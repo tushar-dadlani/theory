@@ -1,0 +1,8 @@
+# Standalone build. Deliberately does NOT inherit the root td-theory _CoqProject:
+# this development must compile on its own, with zero axioms and zero Admitted,
+# independent of the 179 files in the main tree that do not build.
+-Q . ProteinSpectral
+
+AminoAcid.v
+Spectral.v
+Gershgorin.v

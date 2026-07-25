@@ -47,8 +47,33 @@ uv pip install biopython numpy scipy pandas matplotlib
 - `fetch.py` — sample UniProt accessions, download AlphaFold CIFs (resumable)
 - `spectral.py` — KD table, CIF parsing, matrix construction, Gershgorin stability
 - `analyze.py` — E1/E2/E3 + baselines
+- `verify.py` — pipeline sanity checks
+- `figures.py` — the four figures
+- `crosscheck.py` — E4: Coq `Spec` vs the Python implementation, residue by residue
 - `out/prereg.md` — pre-registered prediction, timestamped before analysis
 - `out/report.md` — results
+- `coq/` — standalone Rocq development (see `coq/README.md`)
+
+## The Coq side
+
+`coq/` proves *why* the experiment came out as it did. Two results are the formal
+counterparts of the two empirical findings:
+
+- **`rank_invariance`** — with a constant tridiagonal coupling the model induces
+  exactly the ordering of the hydropathy profile, for any coupling constant
+  whatsoever. It cannot re-rank residues relative to Kyte-Doolittle, which is why
+  the measured rho matched the KD baseline to 4.8e-4.
+- **`stability_antitone_in_coupling`** — adding contacts can only *lower* stability.
+  Since coordination correlates positively with pLDDT in 500/500 proteins, the
+  coupling term enters with the wrong sign by construction, not by accident.
+
+It also proves **Gershgorin's circle theorem** itself, which the main repo only
+assumes, and eliminates `Axiom PhysicochemicalObservable` by writing the
+Kyte-Doolittle table down as a function.
+
+```sh
+cd coq && make && make audit
+```
 
 ## Data
 
