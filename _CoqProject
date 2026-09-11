@@ -1407,3 +1407,4 @@ spectral-theory/XiHlowRelax.v
 spectral-theory/XiRmin.v
 spectral-theory/CSquareNoZero.v
 spectral-theory/CArgSeed.v
+spectral-theory/CArgPath.v
