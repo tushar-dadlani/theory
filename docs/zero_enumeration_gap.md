@@ -104,7 +104,17 @@ exactly, by the same finiteness argument (`gapf`, the coordinate-generic form of
 pair `(|z|, Im z)` determines a zero, so the lexicographic order on those two coordinates is
 a total order **on the zeros** — no third tie-break, and no invented order on `C`.
 
-Remaining: defining `rho` itself from the scan, and the multiplicity lower bound it needs.
+**The analysis is now finished.** `XiPeelExtend.peel_iff_sub_mult` characterises peel lists
+combinatorially — given that its members are zeros, `XiPeel s` holds **iff**
+`count_occ s w <= Mult w` for every `w` (upper half `Mult_count`, lower half
+`sub_mult_peel`, built on `peel_add_one`, which extends a peel list by any not-yet-saturated
+zero). Consequently `XiPeelExtend.ZeroEnum_of_spec` reduces `ZeroEnum rho` to four purely
+combinatorial conditions on `rho`: every term is a zero; no zero is over-counted; the moduli
+escape; each disk is eventually exhausted to full multiplicity. Nothing in that reduction
+differentiates, integrates or estimates anything.
+
+Remaining: exhibit a sequence satisfying those four conditions, from `rjump` (modulus),
+`lex_jump_attained` (ordinate), `zero_determined` (the zero) and `Mult` (the repeat count).
 
 ## 4. What actually blocks it — mathematics, in order
 

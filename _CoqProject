@@ -1401,3 +1401,4 @@ spectral-theory/XiGseqSkolem.v
 spectral-theory/XiLexCount.v
 spectral-theory/XiPeelBuild.v
 spectral-theory/XiMultTransfer.v
+spectral-theory/XiPeelExtend.v
