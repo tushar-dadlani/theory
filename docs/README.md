@@ -14,9 +14,8 @@ hand-worked material such as `ARC_SOLVING_BY_HAND.md`.
   incidents in one session. Read it before writing any new analytic file.
 - **`zero_enumeration_gap.md`** — why the Hadamard chain's `ZeroEnumG` hypothesis is still
   unproved, and what it would take to construct it. The obstruction is **description, not
-  choice**. Blockers 1 and 2 are now closed
-  (`XiInfinitelyManyZeros.xi_zero_outside`, `XiCountData.Ncount`); blocker 3 is reduced to
-  multiplicity-across-radii.
+  choice**. **Gap A is now closed** — `XiGreedyEnum.xi_zero_enumG_exists` constructs the
+  enumeration, unconditionally and axiom-clean. The doc is kept as the audit that led there.
 - **`pnt_endgame_plan.md`** — **PNT is proved** (`NewmanE7.PNT`, axiom-clean). This is the
   brick-by-brick record of how, including where the scoping was wrong and the two structural
   findings that shaped the work.

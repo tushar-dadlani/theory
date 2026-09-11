@@ -1,4 +1,9 @@
-# The zero-enumeration gap (Gap A)
+# The zero-enumeration gap (Gap A) — **CLOSED**
+
+> `XiGreedyEnum.xi_zero_enumG_exists : exists rho Gseq, ZeroEnumG rho Gseq`, unconditional
+> and axiom-clean. The obstruction was description, not choice, and the construction is a
+> greedy sweep in the order (|z|, Im z): at each step take the lex-least zero not yet used
+> to its full multiplicity. What follows is the audit that led there, kept for the record.
 
 What it would take to *construct* an enumeration of `XiC`'s zeros, rather than assume one.
 Written after a direct audit of the axiom budget, the counting machinery, and the
@@ -113,8 +118,15 @@ combinatorial conditions on `rho`: every term is a zero; no zero is over-counted
 escape; each disk is eventually exhausted to full multiplicity. Nothing in that reduction
 differentiates, integrates or estimates anything.
 
-Remaining: exhibit a sequence satisfying those four conditions, from `rjump` (modulus),
-`lex_jump_attained` (ordinate), `zero_determined` (the zero) and `Mult` (the repeat count).
+`XiGreedyEnum` exhibits such a sequence. Greedy — take the lex-least unsaturated zero — and
+the whole thing turns on `grho_mono`: a zero unsaturated now was unsaturated earlier too, so
+if it were lex-smaller it would already have been taken. Hence the sequence is
+lex-nondecreasing, and both remaining conditions are pigeonhole on that, against
+`Ncount B` as the number of slots in a disk.
+
+Note that `rjump`/`rjump_attained` and `lex_jump_attained` are **not used**: greedy takes a
+minimum over a *finite* candidate set rather than a supremum, so no attainment step is
+needed. They remain the sharper statements about where the count jumps.
 
 ## 4. What actually blocks it — mathematics, in order
 
