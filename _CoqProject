@@ -1398,3 +1398,4 @@ spectral-theory/XiCountData.v
 spectral-theory/XiJumpRadius.v
 spectral-theory/XiMultiplicity.v
 spectral-theory/XiGseqSkolem.v
+spectral-theory/XiLexCount.v

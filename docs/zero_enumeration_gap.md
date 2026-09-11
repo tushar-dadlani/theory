@@ -97,9 +97,14 @@ given list is *unique* (`CFiniteCancel.prodfac_cancel`) and a unique object can 
 `choice` we deferred"; it is description. So the whole Hadamard chain now rests on
 `ZeroEnum rho` alone.
 
-Remaining: the angular tie-break within a circle (a lexicographic count `Nlex` on
-`(|z|, Im z)` — note `ZetaOpenStrip` gives `0 < Re z`, so those two coordinates determine a
-zero), and defining `rho` itself from the scan.
+The angular tie-break is `XiLexCount`: `Nlex r t` counts lexicographically below `(r, t)`,
+`Nlex_jump` puts a zero at every jump, and `lex_jump_attained` pins the second coordinate
+exactly, by the same finiteness argument (`gapf`, the coordinate-generic form of `mingap`).
+`zero_determined` closes the design question: since `ZetaOpenStrip` gives `0 < Re z`, the
+pair `(|z|, Im z)` determines a zero, so the lexicographic order on those two coordinates is
+a total order **on the zeros** — no third tie-break, and no invented order on `C`.
+
+Remaining: defining `rho` itself from the scan, and the multiplicity lower bound it needs.
 
 ## 4. What actually blocks it — mathematics, in order
 
