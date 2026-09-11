@@ -134,15 +134,15 @@ Remaining: defining `rho` itself from the scan, and the multiplicity lower bound
    `XiPeel s` mentions no radius, and `XiPeelEntire.xi_XiPeel` now proves it outright for
    the complete list at each radius, the first concrete `XiPeel` in the repo. Set-level
    containment across radii is `XiPeelEntire.peel_incl` (five lines, from completeness).
-   **What genuinely remains** is *multiset* containment — that a zero of multiplicity k
-   inside keeps multiplicity k outside. Half of it is now available:
-   `XiMultiplicity.Mult : C -> nat` is the order of vanishing as **data** (same
-   `prop_dec` + `epsilon_smallest` route as `Ncount`, with `MultLen w k := XiPeel (repeat w k)`),
-   and `Mult_count` shows no peel list can contain `w` more than `Mult w` times. The
-   matching lower bound — that a *maximal* peel actually achieves `Mult w` at each of its
-   zeros — is still open, and it is exactly the obstruction `CZeroListFactor.v:30` names:
-   once `w` already occurs in `l`, `prodfac l w = 0` and the factorisation identity says
-   nothing about the cofactor at `w`. That is the residue.
+   **Multiset containment is now available.** `XiMultiplicity.Mult : C -> nat` is the order
+   of vanishing as **data** (same `prop_dec` + `epsilon_smallest` route as `Ncount`, with
+   `MultLen w k := XiPeel (repeat w k)`); `Mult_count` bounds any peel list's count of `w`
+   above by `Mult w`; and `XiMultTransfer.MultTransfers_holds` supplies the matching lower
+   half — after peeling any list not containing `w`, the full multiplicity of `w` survives
+   in the cofactor. The obstruction `CZeroListFactor.v:30` names ("`F = (z−w)·H` says
+   nothing about `H w`") is sidestepped rather than solved: because `Mult` knows the answer
+   as a number, the two factorisations can be *compared*, the common `(z−w)^k` cancels off
+   `w`, and `CFiniteCancel.ptcont_eq_off_finite` closes the single puncture by continuity.
 4. **`Gseq` needs the derivative at each peeled zero.** In budget, by §2 — this one is
    solved by `CDescription.Cderiv_fun`.
 
