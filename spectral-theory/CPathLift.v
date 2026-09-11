@@ -14,6 +14,21 @@
 (*  u = a, and everything after it is forced.  That is the honest      *)
 (*  content of a continuous argument, and it needs no Clog/Carg.       *)
 (*                                                                    *)
+(*  LOCALISED TO [a,b].  The hypotheses were originally `forall u : R`, *)
+(*  unrestricted -- which docs/rh_routes.md item 2 already flagged as   *)
+(*  "a real obstacle to instantiating it on Xi", since Hne then demands *)
+(*  F non-vanishing on the whole infinite line rather than on the       *)
+(*  segment.  It is also fatal for the other side: the primitives that  *)
+(*  supply Lg and ph come from RiemannInt_P28, which gives the          *)
+(*  derivative only on [a,b] -- outside, `primitive` is affine and its  *)
+(*  derivative is f b, not f x.  So the global form could never be      *)
+(*  satisfied by the very functions it was waiting for.                 *)
+(*                                                                      *)
+(*  Localising costs nothing: null_derivative_loc already needs         *)
+(*  derivability only on the OPEN interval and continuity on the closed *)
+(*  one, so Br_const/Bi_const go through unchanged, and                 *)
+(*  path_polar_lift's own statement was already restricted to [a,b].    *)
+(*                                                                      *)
 (*  Method: the two error functions                                    *)
 (*      Br = (P cos ph + Qi sin ph) e^{-Lg} - 1                        *)
 (*      Bi = (Qi cos ph - P sin ph) e^{-Lg}                            *)
@@ -37,10 +52,12 @@ Section Lift.
 Variables (F Fd : C -> C) (gam gam' : R -> C) (Lg ph : R -> R) (a b : R).
 
 Hypothesis Hab : a <= b.
-Hypothesis HgR : forall u, derivable_pt_lim (fun s => Re (gam s)) u (Re (gam' u)).
-Hypothesis HgI : forall u, derivable_pt_lim (fun s => Im (gam s)) u (Im (gam' u)).
-Hypothesis HF  : forall u, is_Cderiv F (gam u) (Fd (gam u)).
-Hypothesis Hne : forall u, F (gam u) <> C0.
+Hypothesis HgR : forall u, a <= u <= b ->
+  derivable_pt_lim (fun s => Re (gam s)) u (Re (gam' u)).
+Hypothesis HgI : forall u, a <= u <= b ->
+  derivable_pt_lim (fun s => Im (gam s)) u (Im (gam' u)).
+Hypothesis HF  : forall u, a <= u <= b -> is_Cderiv F (gam u) (Fd (gam u)).
+Hypothesis Hne : forall u, a <= u <= b -> F (gam u) <> C0.
 
 Let Qlog (u : R) : C := Cmul (Cmul (Fd (gam u)) (Cinv (F (gam u)))) (gam' u).
 Let q1 (u : R) : R := Re (Qlog u).
@@ -48,33 +65,35 @@ Let q2 (u : R) : R := Im (Qlog u).
 Let P (u : R) : R := Re (F (gam u)).
 Let Qi (u : R) : R := Im (F (gam u)).
 
-Hypothesis HLd : forall u, derivable_pt_lim Lg u (q1 u).
-Hypothesis Hpd : forall u, derivable_pt_lim ph u (q2 u).
+Hypothesis HLd : forall u, a <= u <= b -> derivable_pt_lim Lg u (q1 u).
+Hypothesis Hpd : forall u, a <= u <= b -> derivable_pt_lim ph u (q2 u).
 Hypothesis HstartR : P a = exp (Lg a) * cos (ph a).
 Hypothesis HstartI : Qi a = exp (Lg a) * sin (ph a).
 
 (* ---- the path derivatives of the two components ---- *)
 
-Lemma logderiv_recover : forall u,
+Lemma logderiv_recover : forall u, a <= u <= b ->
   Cmul (Fd (gam u)) (gam' u) = Cmul (Qlog u) (F (gam u)).
-Proof. intro u; unfold Qlog; field; apply Hne. Qed.
+Proof. intros u Hu; unfold Qlog; field; apply Hne; exact Hu. Qed.
 
-Lemma HP : forall u, derivable_pt_lim P u (q1 u * P u - q2 u * Qi u).
+Lemma HP : forall u, a <= u <= b ->
+  derivable_pt_lim P u (q1 u * P u - q2 u * Qi u).
 Proof.
-  intro u.
-  assert (Hd := Cderiv_path_Re F gam gam' u (Fd (gam u)) (HF u) (HgR u) (HgI u)).
+  intros u Hu.
+  assert (Hd := Cderiv_path_Re F gam gam' u (Fd (gam u)) (HF u Hu) (HgR u Hu) (HgI u Hu)).
   assert (Heq : Re (Cmul (Fd (gam u)) (gam' u)) = q1 u * P u - q2 u * Qi u)
-    by (rewrite logderiv_recover; unfold q1, q2, P, Qi;
+    by (rewrite (logderiv_recover u Hu); unfold q1, q2, P, Qi;
         cbn [Re Im Cmul]; ring).
   rewrite <- Heq; exact Hd.
 Qed.
 
-Lemma HQi : forall u, derivable_pt_lim Qi u (q1 u * Qi u + q2 u * P u).
+Lemma HQi : forall u, a <= u <= b ->
+  derivable_pt_lim Qi u (q1 u * Qi u + q2 u * P u).
 Proof.
-  intro u.
-  assert (Hd := Cderiv_path_Im F gam gam' u (Fd (gam u)) (HF u) (HgR u) (HgI u)).
+  intros u Hu.
+  assert (Hd := Cderiv_path_Im F gam gam' u (Fd (gam u)) (HF u Hu) (HgR u Hu) (HgI u Hu)).
   assert (Heq : Im (Cmul (Fd (gam u)) (gam' u)) = q1 u * Qi u + q2 u * P u)
-    by (rewrite logderiv_recover; unfold q1, q2, P, Qi;
+    by (rewrite (logderiv_recover u Hu); unfold q1, q2, P, Qi;
         cbn [Re Im Cmul]; ring).
   rewrite <- Heq; exact Hd.
 Qed.
@@ -85,82 +104,83 @@ Let Ee (u : R) : R := exp (- Lg u).
 Let Br (u : R) : R := (P u * cos (ph u) + Qi u * sin (ph u)) * Ee u - 1.
 Let Bi (u : R) : R := (Qi u * cos (ph u) - P u * sin (ph u)) * Ee u.
 
-Lemma HEe : forall u, derivable_pt_lim Ee u (exp (- Lg u) * (- q1 u)).
+Lemma HEe : forall u, a <= u <= b ->
+  derivable_pt_lim Ee u (exp (- Lg u) * (- q1 u)).
 Proof.
-  intro u; unfold Ee.
+  intros u Hu; unfold Ee.
   apply (derivable_pt_lim_comp (fun s => - Lg s) exp u (- q1 u) (exp (- Lg u)));
-    [ apply derivable_pt_lim_opp; apply HLd | apply derivable_pt_lim_exp ].
+    [ apply derivable_pt_lim_opp; apply HLd; exact Hu | apply derivable_pt_lim_exp ].
 Qed.
 
-Lemma Hcosph : forall u,
+Lemma Hcosph : forall u, a <= u <= b ->
   derivable_pt_lim (fun s => cos (ph s)) u (- sin (ph u) * q2 u).
 Proof.
-  intro u; apply (derivable_pt_lim_comp ph cos u (q2 u) (- sin (ph u)));
-    [ apply Hpd | apply derivable_pt_lim_cos ].
+  intros u Hu; apply (derivable_pt_lim_comp ph cos u (q2 u) (- sin (ph u)));
+    [ apply Hpd; exact Hu | apply derivable_pt_lim_cos ].
 Qed.
 
-Lemma Hsinph : forall u,
+Lemma Hsinph : forall u, a <= u <= b ->
   derivable_pt_lim (fun s => sin (ph s)) u (cos (ph u) * q2 u).
 Proof.
-  intro u; apply (derivable_pt_lim_comp ph sin u (q2 u) (cos (ph u)));
-    [ apply Hpd | apply derivable_pt_lim_sin ].
+  intros u Hu; apply (derivable_pt_lim_comp ph sin u (q2 u) (cos (ph u)));
+    [ apply Hpd; exact Hu | apply derivable_pt_lim_sin ].
 Qed.
 
-Lemma HS : forall u,
+Lemma HS : forall u, a <= u <= b ->
   derivable_pt_lim (fun s => P s * cos (ph s) + Qi s * sin (ph s)) u
     ((q1 u * P u - q2 u * Qi u) * cos (ph u) + P u * (- sin (ph u) * q2 u)
      + ((q1 u * Qi u + q2 u * P u) * sin (ph u) + Qi u * (cos (ph u) * q2 u))).
 Proof.
-  intro u.
+  intros u Hu.
   apply (derivable_pt_lim_plus (fun s => P s * cos (ph s))
            (fun s => Qi s * sin (ph s)) u
            ((q1 u * P u - q2 u * Qi u) * cos (ph u) + P u * (- sin (ph u) * q2 u))
            ((q1 u * Qi u + q2 u * P u) * sin (ph u) + Qi u * (cos (ph u) * q2 u))).
   - apply (derivable_pt_lim_mult P (fun s => cos (ph s)) u
              (q1 u * P u - q2 u * Qi u) (- sin (ph u) * q2 u));
-      [ apply HP | apply Hcosph ].
+      [ apply HP; exact Hu | apply Hcosph; exact Hu ].
   - apply (derivable_pt_lim_mult Qi (fun s => sin (ph s)) u
              (q1 u * Qi u + q2 u * P u) (cos (ph u) * q2 u));
-      [ apply HQi | apply Hsinph ].
+      [ apply HQi; exact Hu | apply Hsinph; exact Hu ].
 Qed.
 
-Lemma HT : forall u,
+Lemma HT : forall u, a <= u <= b ->
   derivable_pt_lim (fun s => Qi s * cos (ph s) - P s * sin (ph s)) u
     ((q1 u * Qi u + q2 u * P u) * cos (ph u) + Qi u * (- sin (ph u) * q2 u)
      - ((q1 u * P u - q2 u * Qi u) * sin (ph u) + P u * (cos (ph u) * q2 u))).
 Proof.
-  intro u.
+  intros u Hu.
   apply (derivable_pt_lim_minus (fun s => Qi s * cos (ph s))
            (fun s => P s * sin (ph s)) u
            ((q1 u * Qi u + q2 u * P u) * cos (ph u) + Qi u * (- sin (ph u) * q2 u))
            ((q1 u * P u - q2 u * Qi u) * sin (ph u) + P u * (cos (ph u) * q2 u))).
   - apply (derivable_pt_lim_mult Qi (fun s => cos (ph s)) u
              (q1 u * Qi u + q2 u * P u) (- sin (ph u) * q2 u));
-      [ apply HQi | apply Hcosph ].
+      [ apply HQi; exact Hu | apply Hcosph; exact Hu ].
   - apply (derivable_pt_lim_mult P (fun s => sin (ph s)) u
              (q1 u * P u - q2 u * Qi u) (cos (ph u) * q2 u));
-      [ apply HP | apply Hsinph ].
+      [ apply HP; exact Hu | apply Hsinph; exact Hu ].
 Qed.
 
-Lemma HBr : forall u, derivable_pt_lim Br u 0.
+Lemma HBr : forall u, a <= u <= b -> derivable_pt_lim Br u 0.
 Proof.
-  intro u; unfold Br; eapply dpl_eq.
+  intros u Hu; unfold Br; eapply dpl_eq.
   - apply (derivable_pt_lim_minus
              (fun s => (P s * cos (ph s) + Qi s * sin (ph s)) * Ee s)
              (fun _ => 1) u).
     + apply (derivable_pt_lim_mult
                (fun s => P s * cos (ph s) + Qi s * sin (ph s)) Ee u);
-        [ apply HS | apply HEe ].
+        [ apply HS; exact Hu | apply HEe; exact Hu ].
     + apply derivable_pt_lim_const.
   - unfold Ee; ring.
 Qed.
 
-Lemma HBi : forall u, derivable_pt_lim Bi u 0.
+Lemma HBi : forall u, a <= u <= b -> derivable_pt_lim Bi u 0.
 Proof.
-  intro u; unfold Bi; eapply dpl_eq.
+  intros u Hu; unfold Bi; eapply dpl_eq.
   - apply (derivable_pt_lim_mult
              (fun s => Qi s * cos (ph s) - P s * sin (ph s)) Ee u);
-      [ apply HT | apply HEe ].
+      [ apply HT; exact Hu | apply HEe; exact Hu ].
   - unfold Ee; ring.
 Qed.
 
@@ -175,11 +195,12 @@ Qed.
 Lemma Br_const : forall u, a <= u <= b -> Br u = Br a.
 Proof.
   intros u Hu.
-  pose (pr := fun (x : R) (_ : a < x < b) =>
-                exist (fun l => derivable_pt_lim Br x l) 0 (HBr x)).
+  pose (pr := fun (x : R) (Hx : a < x < b) =>
+                exist (fun l => derivable_pt_lim Br x l) 0
+                  (HBr x (conj (Rlt_le a x (proj1 Hx)) (Rlt_le x b (proj2 Hx))))).
   assert (Hcont : forall x, a <= x <= b -> continuity_pt Br x)
-    by (intros x _; apply derivable_continuous_pt;
-        exists 0; apply HBr).
+    by (intros x Hx; apply derivable_continuous_pt;
+        exists 0; apply HBr; exact Hx).
   assert (Hd : forall (x : R) (Pf : a < x < b), derive_pt Br x (pr x Pf) = 0)
     by (intros x Pf; unfold pr, derive_pt; cbn [proj1_sig]; reflexivity).
   exact (null_derivative_loc Br a b pr Hcont Hd u Hu).
@@ -188,11 +209,12 @@ Qed.
 Lemma Bi_const : forall u, a <= u <= b -> Bi u = Bi a.
 Proof.
   intros u Hu.
-  pose (pr := fun (x : R) (_ : a < x < b) =>
-                exist (fun l => derivable_pt_lim Bi x l) 0 (HBi x)).
+  pose (pr := fun (x : R) (Hx : a < x < b) =>
+                exist (fun l => derivable_pt_lim Bi x l) 0
+                  (HBi x (conj (Rlt_le a x (proj1 Hx)) (Rlt_le x b (proj2 Hx))))).
   assert (Hcont : forall x, a <= x <= b -> continuity_pt Bi x)
-    by (intros x _; apply derivable_continuous_pt;
-        exists 0; apply HBi).
+    by (intros x Hx; apply derivable_continuous_pt;
+        exists 0; apply HBi; exact Hx).
   assert (Hd : forall (x : R) (Pf : a < x < b), derive_pt Bi x (pr x Pf) = 0)
     by (intros x Pf; unfold pr, derive_pt; cbn [proj1_sig]; reflexivity).
   exact (null_derivative_loc Bi a b pr Hcont Hd u Hu).
