@@ -1403,3 +1403,4 @@ spectral-theory/XiPeelBuild.v
 spectral-theory/XiMultTransfer.v
 spectral-theory/XiPeelExtend.v
 spectral-theory/XiGreedyEnum.v
+spectral-theory/XiHlowRelax.v
