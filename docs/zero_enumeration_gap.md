@@ -83,20 +83,24 @@ no choice is needed.
 
 ## 4. What actually blocks it — mathematics, in order
 
-1. **Infinitude of the zeros.** Clause 3 alone forces it: if `rho` were eventually constant
-   at `w`, every `takeN rho N` being a peel list makes `XiC` divisible by `(z−w)^N` for all
-   `N`, so `XiC ≡ 0`. The scan needs a k-th jump for every k, and `completeness`'s `bound E`
-   hypothesis fails without it. **Nowhere proved.** Nine zeros are known to exist; only
-   *upper* bounds on counts are known. A plausible route: assume finitely many, peel with
-   `CZeroListFactor.DivBy_distinct`, apply `CBorelBound.order_one_step_uncond` to get
-   `ξ = P(z)·A·e^{bz}`, and contradict via Γ's superexponential growth on the real axis
-   (`StirlingSharp.Tlog_sharp` gives `ln(N!) ≥ N ln N − N + 1`). Not attempted.
+1. ~~**Infinitude of the zeros.**~~ — **CLOSED.** `XiInfinitelyManyZeros.xi_zero_outside`:
+   ξ has a zero outside every finite list, unconditionally. The route described here was
+   the one taken: assume every zero lies in `|z| < R0`, peel, show the cofactor entire and
+   zero-free (`XiFiniteFactor`) with sub-quadratic log (`XiFiniteSubQuad`), apply
+   `CBorelBound.order_one_step_uncond` to get `ξ = prodfac l · A · e^{bz}` — exponential on
+   the real axis — and contradict `XiRealGrowth.xi_real_growth`, which is factorial because
+   `Γ(2N/2) = (N−1)!` and `StirlingSharp.Tlog_sharp` gives `ln(N!) ≥ N ln N − N + 1`.
+   No Jensen anywhere; the Hadamard factorisation does the same bookkeeping. ~230 lines.
 2. **No count is ever data.** The one place a list *is* produced is `CZeroFree.v:98`,
    `bounded_has_max` + `classic` — the witness of a classically-chosen maximal length, an
    opaque `Prop` witness. A scan predicate must be rebuilt from scratch.
 3. **No directedness.** Nothing relates peel lists at different radii — no `incl`,
    `Permutation` or sublist lemma in `CPeelBound.v`, `CZeroFree.v` or `CZeroListFactor.v`.
-   This is what blocks upgrading a per-radius cofactor to a single entire one.
+   **Correction:** this was stated as blocking the upgrade of a per-radius cofactor to a
+   single *entire* one. It does not. `cofactor_zero_free`'s factorisation identity is
+   already `forall z`, and off the disk `prodfac l` never vanishes, so G is the quotient
+   there and entire by overlap — `XiFiniteFactor.xi_finite_factor`. Directedness is still
+   needed to make the **list** radius-independent, which is what `XiPeel` asks.
 4. **`Gseq` needs the derivative at each peeled zero.** In budget, by §2 — this one is
    solved by `CDescription.Cderiv_fun`.
 
@@ -136,7 +140,7 @@ list here moves with the radius. Closing that is blocker 3.
 | option | cost |
 |---|---|
 | what is done here | ~230 lines, landed, axiom-clean |
-| infinitude of zeros (blocker 1) | a real theorem; est. 400–800 lines |
+| infinitude of zeros (blocker 1) | **done**, ~230 lines (`XiRealGrowth`, `XiFiniteFactor`, `XiFiniteSubQuad`, `XiInfinitelyManyZeros`) |
 | full polar-scan construction | est. 1500–2000+ lines, gated on blocker 1 |
 | `Hlow` constant 1 → r0 | 18 files, 188 occurrences, load-bearing in exactly one (`XiHadamardUnif.dev_unif:113-121`) |
 | add a fifth axiom (functional choice) | a few lines — but every downstream theorem then carries it |
