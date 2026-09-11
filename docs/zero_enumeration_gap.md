@@ -91,9 +91,16 @@ no choice is needed.
    the real axis — and contradict `XiRealGrowth.xi_real_growth`, which is factorial because
    `Γ(2N/2) = (N−1)!` and `StirlingSharp.Tlog_sharp` gives `ln(N!) ≥ N ln N − N + 1`.
    No Jensen anywhere; the Hadamard factorisation does the same bookkeeping. ~230 lines.
-2. **No count is ever data.** The one place a list *is* produced is `CZeroFree.v:98`,
-   `bounded_has_max` + `classic` — the witness of a classically-chosen maximal length, an
-   opaque `Prop` witness. A scan predicate must be rebuilt from scratch.
+2. ~~**No count is ever data.**~~ — **CLOSED.** `XiCountData.Ncount : R -> nat`, with
+   `Ncount_spec`/`Ncount_max` (it *is* the maximal peel length), `Ncount_mono`, and the
+   payoff `Ncount_jump`: where the count jumps there is a zero. Two things made it
+   reachable — `XiPeelEntire.xi_XiPeel`, which inhabits the predicate
+   `PeelLenR R n := exists l, XiPeel l /\ moduli < R /\ length l = n` (bounded above by
+   `xi_count_peel`), and `CDescription.prop_dec`, which decides any Prop into `Type` from
+   `sig_not_dec` + `classic`, so the axiom-free `ConstructiveEpsilon.epsilon_smallest` can
+   search `nat` for the least `n` with no peel of length `n+1`. The search is over `nat`,
+   exactly the case the budget affords. Checked against the nine certified zeros:
+   `Ncount_50_ge_9`.
 3. **Directedness** — *mostly dissolved; a precise residue remains.* This was twice
    mis-stated. It does **not** block making the cofactor entire: `cofactor_zero_free`'s
    factorisation identity is already `forall z`, and off the disk `prodfac l` never
