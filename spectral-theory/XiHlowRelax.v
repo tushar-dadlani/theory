@@ -36,9 +36,9 @@
 
 From Stdlib Require Import Reals Lra Lia List.
 Require Import ComplexField Cmodulus Holomorphic CDeriv CexpFull
-        CWeierFactor CInfProd CDyadicSum
+        CWeierFactor CSeries CInfProd CDyadicSum
         RiemannXiEntire XiZeroCount XiZeroDensity XiHgrow XiHadamardProd
-        XiPeelEntire.
+        XiPeelEntire XiZeroEnum XiRmin.
 Import ListNotations.
 Open Scope R_scope.
 
@@ -180,6 +180,119 @@ Proof.
 Qed.
 
 Print Assumptions xi_sum_inv_sq_r0.
+
+(* ----------------------------------------------------------------- *)
+(*  Part C -- the majorant instantiated at rmin.                       *)
+(*                                                                    *)
+(*  Downstream (XiHadamardUnif, XiTailProd, XiTMSelect) KR is used     *)
+(*  only as an abstract increasing nonnegative majorant, so swapping   *)
+(*  it for KRm = KRs rmin leaves those proofs intact.                  *)
+(* ----------------------------------------------------------------- *)
+
+Definition KRm (r : R) : R := KRs rmin r.
+
+Lemma KRm_mono : forall r1 r2, 0 <= r1 -> r1 <= r2 -> KRm r1 <= KRm r2.
+Proof. intros. unfold KRm. apply KRs_mono; [ apply rmin_pos | assumption | assumption ]. Qed.
+
+Lemma KRm_pos : forall r, 0 < r -> 0 < KRm r.
+Proof.
+  intros r Hr. unfold KRm, KRs.
+  pose proof rmin_pos as Hm.
+  assert (Hd : 0 <= r / rmin)
+    by (unfold Rdiv; apply Rmult_le_pos;
+        [ lra | left; apply Rinv_0_lt_compat; exact Hm ]).
+  pose proof (exp_pos (r / rmin)).
+  apply Rmult_lt_0_compat; [ nra | nra ].
+Qed.
+
+Lemma KRm_nonneg : forall r, 0 <= r -> 0 <= KRm r.
+Proof.
+  intros r Hr. unfold KRm, KRs.
+  pose proof rmin_pos as Hm.
+  assert (Hd : 0 <= r / rmin)
+    by (unfold Rdiv; apply Rmult_le_pos;
+        [ exact Hr | left; apply Rinv_0_lt_compat; exact Hm ]).
+  pose proof (exp_pos (r / rmin)).
+  apply Rmult_le_pos; [ apply pow_le; exact Hr | nra ].
+Qed.
+
+Lemma Efac_dev_le_m : forall z rho, rmin <= Cmod rho ->
+  Cmod (Cminus (Efac z rho) C1) <= KRm (Cmod z) * / (Cmod rho) ^ 2.
+Proof.
+  intros z rho H. unfold KRm.
+  apply (Efac_dev_le_gen rmin z rho rmin_pos H).
+Qed.
+
+Print Assumptions Efac_dev_le_m.
+
+(* ----------------------------------------------------------------- *)
+(*  Part D -- the enumeration-level bounds, at rmin.                   *)
+(*                                                                    *)
+(*  These replicate XiHadamardProd.enum_invsq_cap / Efac_devsum_cv_gen *)
+(*  / hadamard_prod_cv_gen with 1 relaxed to rmin.  They are written   *)
+(*  here rather than edited in place because XiHadamardProd is         *)
+(*  UPSTREAM of XiRmin: rmin is built from xi_zero_modulus_lower and   *)
+(*  xi_zero_outside, whose own closure would otherwise become cyclic.  *)
+(* ----------------------------------------------------------------- *)
+
+Definition Scap : R := Bxi 1 * / rmin ^ 2 + 4 * agrow.
+
+Lemma enum_invsq_cap_m : forall rho, ZeroEnum rho ->
+  (forall n, rmin <= Cmod (rho n)) ->
+  forall N, sum_f_R0 (fun n => invsq (rho n)) N <= Scap.
+Proof.
+  intros rho He Hl N. rewrite <- sumlist_takeN. unfold Scap.
+  apply xi_sum_inv_sq_r0.
+  - apply rmin_pos.
+  - destruct He as [_ [_ [Hpre _]]]. apply Hpre.
+  - intros x Hx. apply (enum_is_zero rho He x (S N)). exact Hx.
+  - intros x Hx. unfold takeN in Hx. apply in_map_iff in Hx.
+    destruct Hx as [k [Hk _]]. rewrite <- Hk. apply Hl.
+Qed.
+
+Theorem Efac_devsum_cv_gen_m : forall (rho : nat -> C) (Sb : R),
+  (forall n, rmin <= Cmod (rho n)) ->
+  (forall N, sum_f_R0 (fun n => invsq (rho n)) N <= Sb) ->
+  forall z, { T | Un_cv (sum_f_R0 (dev (fun n => Efac z (rho n)))) T }.
+Proof.
+  intros rho Sb Hlow Hsum z.
+  set (g := fun n => Efac z (rho n)).
+  set (Un := sum_f_R0 (dev g)).
+  assert (Hgrow : Un_growing Un).
+  { intro N. unfold Un. rewrite tech5.
+    pose proof (Cmod_nonneg (Cminus (g (S N)) C1)). unfold dev. lra. }
+  assert (Hub : has_ub Un).
+  { exists (KRm (Cmod z) * Sb). intros v [N ->]. unfold Un.
+    apply Rle_trans with (sum_f_R0 (fun n => invsq (rho n) * KRm (Cmod z)) N).
+    - apply sumR0_le. intro i. unfold dev, g, invsq.
+      rewrite Rmult_comm. apply Efac_dev_le_m. apply Hlow.
+    - rewrite <- (scal_sum (fun n => invsq (rho n)) N (KRm (Cmod z))).
+      apply Rmult_le_compat_l;
+        [ apply KRm_nonneg; apply Cmod_nonneg | ]. apply Hsum. }
+  destruct (growing_cv Un Hgrow Hub) as [l Hl]. exists l; exact Hl.
+Defined.
+
+Theorem hadamard_prod_cv_gen_m : forall (rho : nat -> C) (Sb : R),
+  (forall n, rmin <= Cmod (rho n)) ->
+  (forall N, sum_f_R0 (fun n => invsq (rho n)) N <= Sb) ->
+  forall z, { P : C | CUn_cv (Pprod (fun n => Efac z (rho n))) P }.
+Proof.
+  intros rho Sb Hlow Hsum z.
+  destruct (Efac_devsum_cv_gen_m rho Sb Hlow Hsum z) as [T HT].
+  exact (Pprod_cv (fun n => Efac z (rho n)) T HT).
+Defined.
+
+Definition Efac_devsum_cv_m (rho : nat -> C) (He : ZeroEnum rho)
+  (Hl : forall n, rmin <= Cmod (rho n)) (z : C)
+  : { T | Un_cv (sum_f_R0 (dev (fun n => Efac z (rho n)))) T } :=
+  Efac_devsum_cv_gen_m rho Scap Hl (enum_invsq_cap_m rho He Hl) z.
+
+Definition hadamard_prod_cv_m (rho : nat -> C) (He : ZeroEnum rho)
+  (Hl : forall n, rmin <= Cmod (rho n)) (z : C)
+  : { P : C | CUn_cv (Pprod (fun n => Efac z (rho n))) P } :=
+  hadamard_prod_cv_gen_m rho Scap Hl (enum_invsq_cap_m rho He Hl) z.
+
+Print Assumptions hadamard_prod_cv_m.
 
 (* ================================================================= *)
 (*  END XiHlowRelax.v                                                 *)
