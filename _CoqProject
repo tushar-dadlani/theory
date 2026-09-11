@@ -1395,3 +1395,4 @@ spectral-theory/XiFiniteSubQuad.v
 spectral-theory/XiInfinitelyManyZeros.v
 spectral-theory/XiPeelEntire.v
 spectral-theory/XiCountData.v
+spectral-theory/XiJumpRadius.v
