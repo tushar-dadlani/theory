@@ -81,6 +81,17 @@ supremum of a definable set, and `completeness` turns a supremum into data. Then
 ray around each critical circle for the angles. A radar scan, not a selection — which is why
 no choice is needed.
 
+**Status of the scan.** The count is `XiCountData.Ncount` (blocker 2). The radii are
+`XiJumpRadius.rjump n := sup { r >= 0 | Ncount r <= n }`, data via `completeness`, and
+`XiJumpRadius.rjump_attained` proves a zero sits at modulus *exactly* `rjump n` — not
+merely arbitrarily close. That is where a limit would have forced a convergent-subsequence
+extraction, i.e. choice; finiteness is used instead, via `Ncount_left` (the staircase is
+left-continuous, because a peel list at radius `t` has finitely many elements all of modulus
+strictly below `t`, so it is already a peel at a smaller radius) and `mingap` (only finitely
+many moduli occur near `rjump n`, so there is a genuine gap unless a zero sits on it).
+Remaining: the angular tie-break within a circle, multiplicity as data, and assembling
+`rho`/`Gseq`.
+
 ## 4. What actually blocks it — mathematics, in order
 
 1. ~~**Infinitude of the zeros.**~~ — **CLOSED.** `XiInfinitelyManyZeros.xi_zero_outside`:
