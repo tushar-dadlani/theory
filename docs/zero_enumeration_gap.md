@@ -89,8 +89,17 @@ extraction, i.e. choice; finiteness is used instead, via `Ncount_left` (the stai
 left-continuous, because a peel list at radius `t` has finitely many elements all of modulus
 strictly below `t`, so it is already a peel at a smaller radius) and `mingap` (only finitely
 many moduli occur near `rjump n`, so there is a genuine gap unless a zero sits on it).
-Remaining: the angular tie-break within a circle, multiplicity as data, and assembling
-`rho`/`Gseq`.
+Multiplicity as data is `XiMultiplicity.Mult` (same technique). And the `Gseq` half of the
+assembly is **gone**: `XiGseqSkolem.ZeroEnum_to_ZeroEnumG` proves
+`forall rho, ZeroEnum rho -> exists Gseq, ZeroEnumG rho Gseq`, because the cofactor of a
+given list is *unique* (`CFiniteCancel.prodfac_cancel`) and a unique object can be named by
+`C_definite_description` without being chosen. `XiHcof.v:15-22` called that step "exactly the
+`choice` we deferred"; it is description. So the whole Hadamard chain now rests on
+`ZeroEnum rho` alone.
+
+Remaining: the angular tie-break within a circle (a lexicographic count `Nlex` on
+`(|z|, Im z)` — note `ZetaOpenStrip` gives `0 < Re z`, so those two coordinates determine a
+zero), and defining `rho` itself from the scan.
 
 ## 4. What actually blocks it — mathematics, in order
 
