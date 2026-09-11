@@ -1393,3 +1393,4 @@ spectral-theory/XiRealGrowth.v
 spectral-theory/XiFiniteFactor.v
 spectral-theory/XiFiniteSubQuad.v
 spectral-theory/XiInfinitelyManyZeros.v
+spectral-theory/XiPeelEntire.v

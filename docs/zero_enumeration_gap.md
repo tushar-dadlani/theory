@@ -94,13 +94,18 @@ no choice is needed.
 2. **No count is ever data.** The one place a list *is* produced is `CZeroFree.v:98`,
    `bounded_has_max` + `classic` — the witness of a classically-chosen maximal length, an
    opaque `Prop` witness. A scan predicate must be rebuilt from scratch.
-3. **No directedness.** Nothing relates peel lists at different radii — no `incl`,
-   `Permutation` or sublist lemma in `CPeelBound.v`, `CZeroFree.v` or `CZeroListFactor.v`.
-   **Correction:** this was stated as blocking the upgrade of a per-radius cofactor to a
-   single *entire* one. It does not. `cofactor_zero_free`'s factorisation identity is
-   already `forall z`, and off the disk `prodfac l` never vanishes, so G is the quotient
-   there and entire by overlap — `XiFiniteFactor.xi_finite_factor`. Directedness is still
-   needed to make the **list** radius-independent, which is what `XiPeel` asks.
+3. **Directedness** — *mostly dissolved; a precise residue remains.* This was twice
+   mis-stated. It does **not** block making the cofactor entire: `cofactor_zero_free`'s
+   factorisation identity is already `forall z`, and off the disk `prodfac l` never
+   vanishes, so G is the quotient there and entire by overlap
+   (`XiPeelEntire.peel_cofactor_entire`, no hypotheses). Nor is it what `XiPeel` asks —
+   `XiPeel s` mentions no radius, and `XiPeelEntire.xi_XiPeel` now proves it outright for
+   the complete list at each radius, the first concrete `XiPeel` in the repo. Set-level
+   containment across radii is `XiPeelEntire.peel_incl` (five lines, from completeness).
+   **What genuinely remains** is *multiset* containment — that a zero of multiplicity k
+   inside keeps multiplicity k outside. `CZeroListFactor.v:30` records why that is hard:
+   "w has multiplicity ≥ 2" *is* the proposition `H w = C0` for the current cofactor, i.e.
+   it needs an order-of-vanishing theory the development deliberately avoids.
 4. **`Gseq` needs the derivative at each peeled zero.** In budget, by §2 — this one is
    solved by `CDescription.Cderiv_fun`.
 
@@ -131,9 +136,18 @@ xi_peel_complete : forall R, 0 < R -> exists l G,
 xi_zeros_caught : ... /\ (forall z, Cmod z < R -> XiC z = C0 -> In z l)
 ```
 
-This is the **per-radius form of both live clauses**, unconditionally. It is *not* `XiPeel l`:
-`XiPeel` (`XiZeroDensity.v:109`) demands one cofactor holomorphic on *every* disk, and the
-list here moves with the radius. Closing that is blocker 3.
+`XiPeelEntire.v` then upgrades this to `XiPeel` proper, unconditionally:
+
+```coq
+xi_XiPeel : forall R, 0 < R -> exists l,
+  XiPeel l /\ (forall w, In w l -> Cmod w < R)
+           /\ (forall w, In w l -> XiC w = C0)
+           /\ (forall z, Cmod z < R -> XiC z = C0 -> In z l)
+```
+
+with two corollaries that were previously unreachable: `xi_disk_count`
+(`INR (length l) <= Bxi R`, **with multiplicity**, for the actual zeros of a disk) and
+`xi_disk_invsq` (`sumlist invsq l <= 4·agrow`, likewise).
 
 ## 7. Cost
 
