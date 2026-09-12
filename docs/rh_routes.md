@@ -174,25 +174,42 @@ What is genuinely confirmed absent:
    `RectWinding.vseg_winding`/`hseg_winding` as predicted — `atan` bookkeeping, not analysis.
    Multiplicity (`f = (z−a)^m g`) remains unbuilt but is no longer on the critical path; see
    above.
-2. a complex log/argument — still absent, and **partly, not wholly, dispensed with.**
-   `CPolarPath.pathint_logderiv_phase` does show the contour integral of `F'/F` *is* the phase
-   change along the path. `CPathLift.path_polar_lift` then shows that *any* pair of real
-   functions whose derivatives are the two components of the log-derivative, and which match
-   `F` at the **start point**, satisfies `F(γu) = e^{Lg u}(cos ph u, sin ph u)` on the whole
-   interval — one branch choice at `u = a`, everything after forced.
+2. ~~a complex log/argument~~ — **closed.** The phase is now *constructed*, not assumed,
+   and the counting route is assembled end to end.
 
-   **Correction to an earlier version of this file, which claimed `path_polar_lift`
-   "constructs that phase". It does not.** `Lg` and `ph` are *given*, with their derivatives
-   already assumed equal to the log-derivative components; their **existence** (the
-   FTC/primitive step) is nowhere proved. It is a uniqueness/consistency theorem, not an
-   existence theorem. Its hypotheses are also `forall u : R`, unrestricted — so
-   `Hne : forall u, F (gam u) <> C0` demands non-vanishing on the whole infinite line, not
-   just the segment, which is a real obstacle to instantiating it on `Xi`.
+   - `CArgSeed.argseed` — a total function giving the argument of one nonzero complex
+     number, by quadrant, out of `atan`. No description, no choice: `atan` is already a
+     function and the case split is on decidable real comparisons.
+   - `CArgPath.path_arg` — `Lgfun` and `phfun` **defined** as `argseed (F (γa))` /
+     `ln |F (γa)|` plus the real-FTC primitive (`primitive` + `RiemannInt_P28`) of the two
+     log-derivative components, and proved to satisfy `F(γu) = e^{Lg u}(cos ph u, sin ph u)`
+     on `[a,b]`. Exactly one arbitrary decision — the branch at the single point `γa` — and
+     the log-derivative forces everything after it.
+   - `CArgPathInt` — `Re ∮F'/F = ln|F(γb)| − ln|F(γa)|` and `Im ∮F'/F = phfun b − argseed (F (γa))`.
+     The real part is *proved*, so the log-moduli telescoping round a closed loop is a
+     consequence, not an assumption.
+   - `CRectTurning.rect_turning_count` — the payoff:
+     `turn AB + turn BD + turn DE + turn EA = 2π·(length l)`, four honest real numbers
+     summing to `2π` times the number of zeros strictly inside the rectangle.
+     `rect_logmod_zero` is the real part of the same equation.
 
-   So the analytic half of the counting route is *nearly* closed: counting → contour integral
-   (`CArgPrincipleRect`) → phase change (`CPolarPath`) → phase *characterised* but not yet
-   constructed (`CPathLift`). Note also that `CArgPrincipleRect` and `CPathLift` currently
-   have **no downstream consumers at all**.
+   **The branch choice cannot move the count.** Each turning is `phfun 1 − phfun 0`, and the
+   seed is an additive constant, so it cancels identically.
+
+   Two earlier claims in this file were wrong and are corrected here. `path_polar_lift` does
+   **not** construct the phase — `Lg` and `ph` were given, and existence (the FTC step) was
+   nowhere proved; that is what `CArgPath` now supplies. And the `forall u : R` hypotheses
+   were not a cosmetic wart: they were *unsatisfiable* by primitives, since outside `[a,b]`
+   `primitive` is affine with the wrong derivative. Localising `CPathLift` to `[a,b]` was
+   mandatory, and it simultaneously fixed the `Hne` problem (non-vanishing is now demanded on
+   the segment, not the whole infinite line). `CPolarPath`'s polar section could *not* be
+   localised the same way — `polar_Re_deriv` turns its hypothesis into a function equality by
+   `functional_extensionality`, and a derivative at an endpoint is not determined by values on
+   `[a,b]` alone — so `CPolarPath.pathint_phase_loc` extracts the FTC half instead, which is
+   local already.
+
+   What is **not** closed: any bound on an individual turning. That is the analytic content of
+   `S(T)`, and it is item 3, not this one.
 3. the bridge from a contour count to the height count, i.e. `N(T) = θ(T)/π + 1 + S(T)`.
    Encouragingly `θ` is already certified at these heights (`ThetaEnclose.Itheta`, used at
    `t = 49` in `MoreZeros.chk49`), and `θ(49)/π + 1 = 9.0944` against the nine zeros — so
