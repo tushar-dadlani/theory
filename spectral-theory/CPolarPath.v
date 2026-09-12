@@ -147,6 +147,57 @@ Qed.
 End PolarPath.
 
 (* ================================================================= *)
+(*  THE SAME BRIDGE, LOCALISED TO [a,b].                               *)
+(*                                                                    *)
+(*  The section above cannot be localised as it stands: polar_Re_deriv *)
+(*  turns Hre into a function EQUALITY by functional_extensionality,   *)
+(*  which needs Hre everywhere, and no local substitute exists at the  *)
+(*  endpoints -- a derivative at a is not determined by the values on  *)
+(*  [a,b] alone.                                                       *)
+(*                                                                    *)
+(*  But that machinery is only there to PRODUCE integrand_polar.  A    *)
+(*  caller who already has it -- and CArgPath does, definitionally,    *)
+(*  since its Ld and phd ARE the components of the integrand -- needs  *)
+(*  only the FTC half, and that half is local already: FTC_antideriv   *)
+(*  asks for its hypotheses on [a,b] only.  So take integrand_polar as *)
+(*  the hypothesis and keep everything on [a,b].                       *)
+(* ================================================================= *)
+
+Section PolarFTC.
+
+Variables (F Fd : C -> C) (gam gam' : R -> C) (Lg ph Ld phd : R -> R).
+Variables (a b : R).
+
+Hypothesis Hab : a <= b.
+Hypothesis HL : forall u, a <= u <= b -> derivable_pt_lim Lg u (Ld u).
+Hypothesis Hp : forall u, a <= u <= b -> derivable_pt_lim ph u (phd u).
+Hypothesis Hint : forall u, a <= u <= b ->
+  Cmul (Cmul (Fd (gam u)) (Cinv (F (gam u)))) (gam' u) = mkC (Ld u) (phd u).
+
+Theorem pathint_phase_loc : forall
+  (Hf : Ccont (fun u => Cmul (Cmul (Fd (gam u)) (Cinv (F (gam u)))) (gam' u))),
+  pathint gam gam' (fun z => Cmul (Fd z) (Cinv (F z))) Hf a b
+  = mkC (Lg b - Lg a) (ph b - ph a).
+Proof.
+  intro Hf; unfold pathint, Cintf; apply Ceq; cbn [Re Im].
+  - apply (FTC_antideriv _ Lg a b Hab (fun x _ => proj1 Hf x)).
+    split; [ | exact Hab ]; intros x Hx.
+    exists (exist (fun l => derivable_pt_lim Lg x l) (Ld x) (HL x Hx)).
+    unfold derive_pt; cbn [proj1_sig]; cbv beta.
+    rewrite (Hint x Hx); reflexivity.
+  - apply (FTC_antideriv _ ph a b Hab (fun x _ => proj2 Hf x)).
+    split; [ | exact Hab ]; intros x Hx.
+    exists (exist (fun l => derivable_pt_lim ph x l) (phd x) (Hp x Hx)).
+    unfold derive_pt; cbn [proj1_sig]; cbv beta.
+    rewrite (Hint x Hx); reflexivity.
+Qed.
+
+End PolarFTC.
+
+Print Assumptions pathint_phase_loc.
+
+
+(* ================================================================= *)
 (*  What the two halves say together.  Stage 1 gives the left side of  *)
 (*  the first hypothesis, this file the four right sides; the total    *)
 (*  phase change round the contour is 2*pi*n, and the log-moduli       *)

@@ -1408,3 +1408,4 @@ spectral-theory/XiRmin.v
 spectral-theory/CSquareNoZero.v
 spectral-theory/CArgSeed.v
 spectral-theory/CArgPath.v
+spectral-theory/CArgPathInt.v
