@@ -1413,3 +1413,5 @@ spectral-theory/CRectTurning.v
 spectral-theory/CTurnLock.v
 spectral-theory/CRectStretch.v
 spectral-theory/CRectWindingExt.v
+spectral-theory/CArgPrincipleFilter.v
+spectral-theory/CRectNoZero.v
