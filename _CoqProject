@@ -1410,3 +1410,5 @@ spectral-theory/CArgSeed.v
 spectral-theory/CArgPath.v
 spectral-theory/CArgPathInt.v
 spectral-theory/CRectTurning.v
+spectral-theory/CTurnLock.v
+spectral-theory/CRectStretch.v
