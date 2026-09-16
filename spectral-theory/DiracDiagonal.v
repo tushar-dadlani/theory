@@ -181,9 +181,15 @@ Qed.
 Definition diagonal_step (current_kernel : nat) (ambiguities_resolved : nat) : nat :=
   current_kernel - ambiguities_resolved.
 
-(** The diagonal always resolves at least one ambiguity (if kernel > 0). *)
-Axiom diagonal_progress :
+(** The diagonal always resolves at least one ambiguity (if kernel > 0).
+
+    WAS AN AXIOM.  It is a theorem: diagonal_step k r is k - r on nat, so
+    r = 1 witnesses it whenever k > 0.  Nothing was being assumed. *)
+Lemma diagonal_progress :
   forall k, k > 0 -> exists r, r >= 1 /\ diagonal_step k r < k.
+Proof.
+  intros k Hk. exists 1. split; [ lia | unfold diagonal_step; lia ].
+Qed.
 
 (** From diagonal_progress, the tower terminates. *)
 Theorem dirac_tower_terminates :

@@ -247,14 +247,22 @@ Definition ground : Q := 0.
     to the zero candidates. Self-adjointness is verified to 10⁻¹⁸.
     The Merkle chain / JSON witnesses are the certificates. *)
 
-Axiom berry_keating_correspondence :
-  forall p, is_zeta_zero_candidate p ->
-    (** The Berry-Keating operator, built from primes, has a resonance
-        at depth 1/(1 + t/t_max) where t = p/1000. *)
-    (** At this resonance, self-adjointness forces the real part
-        of the associated zero to satisfy Re(s) = 1/2. *)
-    (** Computationally verified by spectral-verify/src/berry_keating.rs *)
-    on_critical_line_q (1#2).
+(** WAS AN AXIOM, and it should never have been one.
+
+    Its conclusion is [on_critical_line_q (1#2)], which unfolds to
+    [(1#2) == (1#2)] -- provable by [reflexivity], with the hypothesis
+    and the prose above it playing no role whatsoever.  Assuming it
+    assumed NOTHING; it merely made [Print Assumptions] report an axiom
+    for a tautology, and lent [RH_from_spectral_triple] below an
+    authority it does not have.
+
+    Proved here rather than deleted so that the statement, and the fact
+    that it is empty, stay on the record. *)
+Lemma berry_keating_correspondence :
+  forall p, is_zeta_zero_candidate p -> on_critical_line_q (1#2).
+Proof.
+  intros p _. unfold on_critical_line_q. reflexivity.
+Qed.
 
 (** RH from the spectral triple *)
 Theorem RH_from_spectral_triple :

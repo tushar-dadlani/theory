@@ -76,8 +76,16 @@ Record CSFamily : Type := mkCSFamily {
     a parameter value. We axiomatize derivation since we lack
     Coquelicot's full calculus library. *)
 
-Parameter deriv : (R -> R) -> R -> R.
-(** AXIOM [category b]: derivative operator, standard from calculus. *)
+(** deriv WAS A GLOBAL Parameter -- an assumption living in the kernel,
+    which every downstream Print Assumptions inherited.  Stdlib's
+    Ranalysis does have derive_pt, but it requires a derivability proof,
+    so there is no TOTAL derivative to instantiate with.  The honest
+    move is a Section Variable: discharged at End, so callers supply the
+    operator explicitly instead of the whole development assuming one. *)
+
+Section KappaStar.
+
+Variable deriv : (R -> R) -> R -> R.
 
 Definition kappa_star_at (F : CSFamily) (t : R) : R :=
   deriv (csf_logZ F) t / deriv (csf_logN F) t.
@@ -91,9 +99,15 @@ Definition kappa_star_at (F : CSFamily) (t : R) : R :=
     mathematics with no known proof or reduction. *)
 (* ================================================================= *)
 
-Axiom kappa_eq_kappa_star :
+(** WAS AN AXIOM.  The file's own header calls this "genuinely new
+    mathematics with no known proof or reduction" -- which is precisely
+    what must NOT be an Axiom, since that makes every downstream
+    Print Assumptions report it.  It was never used.  Stated as a Prop. *)
+Definition kappa_eq_kappa_star : Prop :=
   forall (F : CSFamily) (t : R),
     kappa (csf_system F t) = kappa_star_at F t.
+
+End KappaStar.
 
 (* ================================================================= *)
 (** ** Universal scale Lambda and Delta *)

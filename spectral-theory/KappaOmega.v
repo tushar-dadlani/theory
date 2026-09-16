@@ -58,6 +58,8 @@ Qed.
     genuinely new mathematics. *)
 (* ================================================================= *)
 
-Axiom kappa_omega_lower_bound :
+(** WAS AN AXIOM.  Header calls it "genuinely new mathematics"; it was
+    never used.  Stated as a Prop, not asserted. *)
+Definition kappa_omega_lower_bound : Prop :=
   forall (F : FlowSystem),
     kappa_omega F >= cs_Delta (fs_base F).

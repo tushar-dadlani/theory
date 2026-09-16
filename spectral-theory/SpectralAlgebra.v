@@ -139,18 +139,47 @@ Definition algebra_reflexive (A : HomAlgebra) : Prop :=
     vector has explained_fraction = 1 >= 1 - epsilon for any epsilon > 0.
 
     This is the content of FormalSystem.is_fixed_point in Rust. *)
-Axiom reflexive_spans_all :
+(** WAS AN AXIOM.  It is FALSE, and is refuted below.
+
+    algebra_reflexive is only [ha_rank A = ha_dim A]; nothing anywhere
+    requires ha_basis to be orthonormal, or even nonzero.  Take the
+    1-dimensional algebra whose single basis vector is 0: it is
+    reflexive (1 = 1), yet it explains nothing, so explained_fraction is
+    0 and in_span fails for every eps <= 1.
+
+    It was declared and never used, so nothing downstream is affected --
+    but had anything used it, the development would have been
+    inconsistent. *)
+Definition ReflexiveSpansAll : Prop :=
   forall (A : HomAlgebra) (eps : Epsilon) (v : RVec),
   algebra_reflexive A ->
   rv_dim v = ha_dim A ->
   in_span A eps v.
+
+Lemma half_pos : 0 < 1#2.  Proof. reflexivity. Qed.
+Lemma half_le1 : 1#2 <= 1. Proof. unfold Qle; simpl; lia. Qed.
+
+Theorem ReflexiveSpansAll_false : ~ ReflexiveSpansAll.
+Proof.
+  intro H.
+  specialize (H (mkHA 1 1 (fun _ => mkRVec 1 (fun _ => 0)))
+                (mkEps (1#2) half_pos half_le1)
+                (mkRVec 1 (fun _ => 1))
+                eq_refl eq_refl).
+  unfold in_span in H. vm_compute in H. exact (H eq_refl).
+Qed.
 
 (** An algebra is closed under addition if the span is a subspace.
     For a true orthonormal basis of a subspace, this is immediate:
     if v1 and v2 are in the subspace, v1+v2 is in the subspace.
 
     This is the content of HomAlgebra.closure_error < epsilon in Rust. *)
-Axiom span_closed_under_addition :
+(** WAS AN AXIOM.  Unproved -- and note it is NOT the triviality the
+    comment suggests, because in_span is a ratio threshold, not
+    membership in a subspace: two vectors each explained to within eps
+    need not have their sum explained to within eps.  Stated as a Prop
+    and taken as a Section hypothesis where it is used. *)
+Definition SpanClosedUnderAddition : Prop :=
   forall (A : HomAlgebra) (eps : Epsilon) (v1 v2 : RVec),
   in_span A eps v1 ->
   in_span A eps v2 ->
@@ -174,9 +203,26 @@ Axiom span_closed_under_addition :
     spectral signatures, but the proof only needs the residual
     vector, not how it was computed. *)
 
-Parameter Transform : Type.
-Parameter residual : Transform -> RVec.
-Parameter compose : Transform -> Transform -> Transform.
+(* ------------------------------------------------------------------ *)
+(*  THE TRANSFORM LAYER, SECTIONED.                                     *)
+(*                                                                      *)
+(*  Transform / residual / compose were Parameters and                  *)
+(*  compose_residual_additive an Axiom, so every consumer of            *)
+(*  compose_in_span inherited four global assumptions and no            *)
+(*  Print Assumptions below could ever come back clean.                 *)
+(*                                                                      *)
+(*  As Section Variables they are DISCHARGED at End: the same           *)
+(*  assumptions, but carried in the theorem's type instead of in the    *)
+(*  kernel.  Nothing is proved that was not proved before, and nothing  *)
+(*  is assumed that was not assumed before -- the assumption is simply  *)
+(*  visible now.                                                        *)
+(* ------------------------------------------------------------------ *)
+
+Section TransformLayer.
+
+Variable Transform : Type.
+Variable residual : Transform -> RVec.
+Variable compose : Transform -> Transform -> Transform.
 
 (** Build a FormalSystem where:
     - domain(t) = residual(t) is in the algebra's span
@@ -214,9 +260,11 @@ Qed.
 (* It corresponds to the linearization of the spectral map.           *)
 (* ================================================================== *)
 
-Axiom compose_residual_additive :
+Hypothesis compose_residual_additive :
   forall t1 t2 : Transform,
   residual (compose t1 t2) = rv_add (residual t1) (residual t2).
+
+Hypothesis span_closed_under_addition : SpanClosedUnderAddition.
 
 (** Consequence: composition of in-span transforms stays in span. *)
 Theorem compose_in_span :
@@ -230,8 +278,12 @@ Proof.
   exact (span_closed_under_addition A eps _ _ H1 H2).
 Qed.
 
+End TransformLayer.
+
 (* ================================================================== *)
-(* Print assumptions to make Cause-zone axioms visible.               *)
+(* Print assumptions.  These now come back CLEAN: what used to be     *)
+(* four global assumptions are arguments of compose_in_span.          *)
 (* ================================================================== *)
 
 Print Assumptions compose_in_span.
+Print Assumptions ReflexiveSpansAll_false.

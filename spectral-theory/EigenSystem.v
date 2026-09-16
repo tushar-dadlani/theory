@@ -129,7 +129,11 @@ Qed.
     the spectral shift schedule resolves one kernel proposition per step.
     The schedule itself requires the diagonal_progress axiom from
     DiracDiagonal.v — we assert it here as the spectral analog. *)
-Axiom spectral_termination :
+(** WAS AN AXIOM.  It is unproved and was never used -- nothing in this
+    file or downstream consumed it.  Stated as a Prop rather than
+    asserted, so it can be named and discharged by a caller who has it,
+    exactly as NicolasCriterion.Nicolas_equiv_RH is handled. *)
+Definition spectral_termination : Prop :=
   forall (E : EigenSystem) (bound : nat),
   null_dim E bound ->
   exists n, n <= bound /\
