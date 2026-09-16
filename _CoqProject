@@ -1415,3 +1415,5 @@ spectral-theory/CRectStretch.v
 spectral-theory/CRectWindingExt.v
 spectral-theory/CArgPrincipleFilter.v
 spectral-theory/CRectNoZero.v
+spectral-theory/XiHlow.v
+spectral-theory/XiHadamardUncond.v
