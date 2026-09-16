@@ -1417,3 +1417,5 @@ spectral-theory/CArgPrincipleFilter.v
 spectral-theory/CRectNoZero.v
 spectral-theory/XiHlow.v
 spectral-theory/XiHadamardUncond.v
+spectral-theory/XiEnumOnto.v
+spectral-theory/XiLogDerivUncond.v

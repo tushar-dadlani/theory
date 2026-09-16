@@ -42,6 +42,14 @@ Separately, the honest RH results in the repo are **restatements, not reductions
 `RH_iff_WeilPositive`. Changing coordinates is not progress. `RiemannHypothesisXi.
 RiemannHypothesis` is not proved, and no theorem anywhere has it as a conclusion.
 
+`RH_iff_WeilPositive` deserves a sharper note than "restatement". Its two analytic hypotheses
+say `RH → W ≥ 0` and `¬RH → ¬(W ≥ 0)`; **together they are the conclusion**, so it is a
+*routing* theorem that packages two assumptions into an equivalence. `XiEnumOnto` removes the
+two enumeration hypotheses (they are now theorems), which makes the assumption set minimal and
+honest but does not make the theorem substantive. The content would be a concrete `Wform`,
+which needs the explicit formula — no test-function transform exists anywhere in the repo, and
+the `Ell2` tree is ℓ²(ℕ), not the L² a Weil form lives on.
+
 ## 2. Route A — exhaustion / counting
 
 *Shape*: produce zeros on the line, then show there are no others by counting.
@@ -155,8 +163,11 @@ and then, in its own later sections, closes the entire program (`✅ COMPLETE`,
 - **local factorisation at a zero** — `CZeroFactorDisk.zero_factor_disk`
   (`F z = (z−w)·H z`, `H` disk-holomorphic), and the distinct-zero list version
   `CZeroListFactor.DivBy_distinct`;
-- **log-derivative machinery** — `XiLogDerivZeros.xi_logderiv_zeros` (Hadamard-product form,
-  conditional on a zero enumeration), `ExplicitFormulaXiLogDeriv`;
+- **log-derivative machinery** — `XiLogDerivZeros.xi_logderiv_zeros` (Hadamard-product form).
+  **No longer conditional on a zero enumeration**: `XiLogDerivUncond.xi_logderiv_uncond`
+  discharges both its hypotheses (`ZeroEnumG` from `XiGreedyEnum.xi_zero_enumG_exists`, `Hlow`
+  from `XiHlow.xi_zero_mod_ge1`) and bundles the enumeration's onto-ness with the sum. Also
+  `ExplicitFormulaXiLogDeriv`;
 - finiteness/completeness of the zero set in a compact region — `JensenCountComplete` /
   `XiZeroCount.xi_zero_count` (`forall z, Cmod z < Rj -> XiC z = C0 -> In z l`).
 
