@@ -12,3 +12,6 @@
 **/.coqdeps.d
 Makefile.conf
 .Makefile.d
+
+# macOS
+.DS_Store
