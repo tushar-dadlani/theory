@@ -24,6 +24,7 @@ Only the standard library is used. Nothing here is trusted: step 4 is the check.
 from __future__ import annotations
 
 import argparse
+import json
 import itertools
 import os
 import subprocess
@@ -35,6 +36,7 @@ print = functools.partial(print, flush=True)
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))                  # fp_sim.py (works under python -I too)
 ROOT = HERE.parent.parent                      # worktree root
 BILINEAR = ROOT / "lean/TDLean/Inference/Bilinear.lean"
 CHECK = ROOT / "lean/scripts/check_harness.sh"
@@ -117,12 +119,13 @@ class CNF:
         return "\n".join(out) + "\n"
 
 
-def solve(cnf: CNF, solver: str, timeout: float | None, proof: str | None = None):
+def solve(cnf: CNF, solver: str, timeout: float | None, proof: str | None = None,
+          extra: list[str] | None = None):
     """Return (status, model) with status in {'SAT', 'UNSAT', 'UNKNOWN'}."""
     with tempfile.NamedTemporaryFile("w", suffix=".cnf", delete=False) as f:
         f.write(cnf.dimacs())
         path = f.name
-    cmd = [solver, path] + ([proof] if proof else [])
+    cmd = [solver, *(extra or []), path] + ([proof] if proof else [])
     if proof and Path(solver).name == "kissat":
         cmd.insert(1, "--no-binary")             # textual DRAT
     try:
@@ -269,6 +272,8 @@ def main() -> int:
     ap.add_argument("--proof", help="write a DRAT proof here (UNSAT certificate)")
     ap.add_argument("--lean", type=Path, help="emit a Lean certificate file here")
     ap.add_argument("--check", action="store_true", help="compile the Lean file")
+    ap.add_argument("--seed", type=int, help="solver seed (kissat --seed=S), for distinct schemes")
+    ap.add_argument("--json", type=Path, help="dump the lifted scheme as JSON (for fp_sim.py)")
     args = ap.parse_args()
     n, m, p, r = args.n, args.m, args.p, args.r
 
@@ -278,7 +283,8 @@ def main() -> int:
           f"({time.time() - t0:.1f}s to encode)")
 
     t0 = time.time()
-    status, model = solve(cnf, args.solver, args.timeout, args.proof)
+    extra = [f"--seed={args.seed}"] if args.seed is not None else []
+    status, model = solve(cnf, args.solver, args.timeout, args.proof, extra)
     print(f"GF(2) solve: {status} ({time.time() - t0:.1f}s)")
     if status == "UNSAT":
         print(f"No rank-{r} scheme for <{n},{m},{p}> over GF(2)"
@@ -302,6 +308,16 @@ def main() -> int:
     assert not brent_residual(U, V, W, n, m, p, r, mod=None), "lift bug: not a Z solution"
     nnz = sum(abs(x) for T in (U, V, W) for mat in T for row in mat for x in row)
     print(f"Z scheme verified in Python ({nnz} nonzero coefficients)")
+
+    from fp_sim import Scheme, int8_input_bits, score
+    sch = Scheme(f"r{r}" + (f"s{args.seed}" if args.seed is not None else ""), n, m, p, r, U, V, W)
+    print(f"score: {score(sch)} | int8-input bits needed at L=1,2,3: "
+          f"{[int8_input_bits(sch, L) for L in (1, 2, 3)]}")
+    if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(json.dumps({"name": sch.name, "n": n, "m": m, "p": p, "r": r,
+                                         "U": U, "V": V, "W": W}))
+        print(f"JSON: {args.json}")
 
     if args.lean:
         emit_lean(U, V, W, n, m, p, r, args.lean)
