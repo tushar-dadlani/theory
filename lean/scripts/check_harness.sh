@@ -33,7 +33,7 @@ if [ -e "$LEAN_DIR/.lake/packages/mathlib" ]; then
     exit 2
   fi
   modules=()
-  for f in TDLean/Inference/*.lean TDLean/Omega/*.lean; do
+  for f in TDLean/Inference/*.lean TDLean/Omega/*.lean TDLean/IO/*.lean; do
     m="${f%.lean}"; modules+=("${m//\//.}")
   done
   timed "lake build ${modules[*]}" lake build -q "${modules[@]}"
