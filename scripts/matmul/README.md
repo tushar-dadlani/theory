@@ -87,6 +87,54 @@ What this shows:
 3. **Componentwise accuracy is lost even in fp32** on wide-range data: small entries are
    swamped by large ones in the pre-additions. Classical matmul keeps it.
 
+## Streaming the output head: `stream_argmax.py`
+
+Decode-time inference is matrix-**vector**: limited by weight bits crossing the memory
+bus, and fast-matmul schemes cannot help (reading n² weights already costs n²). For greedy
+decoding the output head only has to **decide an argmax**. So weights stream most
+significant bit-plane first; after each step every logit lies in a guaranteed interval;
+rows whose upper bound falls below the best lower bound are never fetched again. The
+streamed winner is asserted equal to the exact argmax on every run.
+
+Engines: `twos` (two's complement, plane by plane: the hardware baseline); `signmag`
+(sign plane first, per-row intervals); `sm-plane` / `sm-prio` (sign-magnitude in
+(column, bit) slices, either plane order or ordered by `|x_j|·2^p`, since `x` is known
+before `W` is fetched); `-meta` variants store each 32-weight block's bit-length (3 bits,
+counted) so known-zero high bits are never fetched. Self-test: plane encodings, the
+enclosure at every pruning step, and argmax agreement incl. ties and per-row scales.
+
+Synthetic heads (Gaussian W, int8 x; `margin` plants a winner that many logit standard
+deviations ahead). Fraction of weight bits fetched, 8-bit weights:
+
+| V × d | margin | `twos` | `sm-prio-meta` |
+|---|---|---|---|
+| 2048 × 256 | 0 | 68.6% | -- |
+| 2048 × 256 | 8 | 54.5% | -- |
+| 512 × 64 | 4 | 53.9% | 39.8% |
+| 512 × 256 | 4 | 66.3% | 49.6% |
+| 512 × 1024 | 4 | 77.2% | 59.1% |
+| 512 × 64 | 16 | -- | 18.0% |
+| 512 × 256 | 16 | -- | 26.4% |
+| 512 × 1024 | 16 | -- | 37.3% |
+
+What this shows:
+1. **It works, soundly, but less than hoped on random data.** Even a winner 8 std ahead
+   costs half the bits with plane-by-plane two's complement.
+2. **Fixed-point headroom wastes the top planes.** With one scale per matrix, typical
+   weights sit near 28/127, so planes 1-3 are near-all zeros or sign bits that prune
+   nothing. Block bit-length metadata plus activation-ordered slices recover ~15 points.
+3. **Guaranteed bounds get worse with width d.** A sound interval must assume the unread
+   bits align with `x`, so its width scales like `Σ|x_j|` while logit gaps scale like
+   `‖x‖`: a factor ~√d. Measured: +9-10 points fetched per 4× in d. Extrapolated to
+   d ≈ 4096 that is ~68% at margin 4. No bound valid for *every* arrangement of the unread
+   bits can beat Cauchy-Schwarz here; beating √d needs either more information or a
+   probabilistic guarantee (e.g. a random rotation of W, so unread bits behave like noise
+   with probability ≥ 1-δ).
+4. **The real question is empirical:** real heads have outlier activation channels (which
+   priority order exploits) and peaked next-token distributions (large margins). Use
+   `stream_argmax.py real --wfile W.int8 --shape V d --xfile x.int8 [--scales s.f32]`
+   (raw row-major int8; per-row float32 scales).
+
 ## Next
 
 - Symmetry breaking (lexicographic order on terms) to speed up UNSAT.
