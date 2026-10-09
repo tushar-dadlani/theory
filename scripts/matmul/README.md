@@ -135,6 +135,58 @@ What this shows:
    `stream_argmax.py real --wfile W.int8 --shape V d --xfile x.int8 [--scales s.f32]`
    (raw row-major int8; per-row float32 scales).
 
+## The head as an analog circuit: `analog_argmax.py`
+
+A **toy** model (every parameter explicit, none calibrated to a device): weights as
+conductances in a crossbar (Ohm multiplies, Kirchhoff sums), with static programming
+error, per-query read noise, output noise, rail saturation, optional IR drop growing with
+array width, and two readouts -- an ADC per row then digital argmax, or an analog
+winner-take-all (WTA) with static input offsets. Rails track the logit spread (ideal gain
+staging). Noise σ's are relative to the largest weight (or to the rail for output/WTA).
+Metrics: error rate vs the exact argmax (Wilson 95% CI) and **regret** = best logit −
+chosen logit, in logit standard deviations. 300 queries (3 chips × 100) per row below,
+V = 256, nominal margin 0.5.
+
+Self-test: noiseless chains are exact for both readouts; heavy noise does err; regret is
+non-negative; and the planted margin equals its nominal value at d = 64 and 1024. That last
+check exists because the first version planted margin·√d -- it made wide arrays look
+*better*; a mutation test confirms the check catches it.
+
+**Width.** σ_prog = σ_read = 0.05, 6-bit ADC:
+
+| d | error, independent noise | regret | error, IR drop β=0.05 | regret |
+|---|---|---|---|---|
+| 64 | 45.3% | 0.13 | 43.0% | 0.13 |
+| 256 | 43.3% | 0.13 | 43.7% | 0.13 |
+| 1024 | 49.0% | 0.16 | 48.7% | 0.18 |
+| 4096 | 48.3% | 0.18 | **67.0%** | **0.45** |
+
+Independent noise: flat in d within the CIs (the slight regret drift tracks the largest
+weight, which grows like √log(V·d) and sets the noise scale in this model -- not √d).
+IR drop, a correlated width-dependent effect, breaks it at d = 4096.
+
+**Readout.** d = 1024, σ_prog = σ_read = 0.01:
+
+| readout | error | regret | bits leaving analog per query |
+|---|---|---|---|
+| ADC 2 bits | 80.7% | 0.50 | 512 |
+| ADC 4 bits | 33.0% | 0.07 | 1024 |
+| ADC 6 bits | 19.0% | 0.016 | 1536 |
+| ADC 8 bits | 16.3% | 0.013 | 2048 |
+| WTA, offset 1% of rail | 13.7% | 0.011 | **8** |
+| WTA, offset 5% of rail | 29.3% | 0.064 | 8 |
+
+What this shows:
+1. **Random device noise does not pay the √d tax** that guaranteed digital bounds pay
+   (stream_argmax.py): it adds in quadrature, like the logit gaps. Correlated effects
+   (IR drop) are what scale with array size, so they -- not noise -- set the size limit.
+2. **Decide in analog, convert only the answer.** WTA matches an 8-bit ADC per row at
+   256× fewer bits out of the analog domain. In analog in-memory compute, conversion is the
+   expensive gate; multiplications and additions are nearly free.
+3. **Error rate overstates the damage; regret is the metric.** Most "errors" are near-ties
+   (regret ≈ 0.01 std), which barely change the model's distribution. A low-resolution ADC
+   is what makes regret large, by merging near-tied rows into one code.
+
 ## Next
 
 - Symmetry breaking (lexicographic order on terms) to speed up UNSAT.
