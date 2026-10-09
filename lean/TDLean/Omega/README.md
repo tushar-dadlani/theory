@@ -19,6 +19,7 @@ Strassen's theorem, which is **not** formalised here.
 | `Bini.lean` | `LinApprox` + `linB_sound` (kernel-checkable approximate algorithms with degree-1 coefficients); `omega_le_rect_approx` (symmetrisation for approximate algorithms); `bini322` (Bini–Capovani–Lotti–Romani's 10-product approximate ⟨3,2,2⟩, transcribed from arXiv:1209.2184 App. A.1 and checked by `decide +kernel`; a one-sign mutation is rejected); **`omega_le_bini`** (ω ≤ 3·log₁₂ 10 ≈ 2.7799); **`omega_lt_strassen`** (ω < log₂ 7) |
 | `DirectSum.lean` | Direct-sum (block-diagonal) approximate algorithms `ApproxValidBD`: s independent products sharing their multiplications; `restrictBD`; **`kronBD`** (copies multiply, error degrees add); `unitBD` (a scalar products); **`subst`** (run an exact algorithm for ⟨q⟩ on blocks and compute its block products with one direct-sum algorithm whose copies are its terms) |
 | `AsymSum.lean` | `exists_powBD`; `omega_le_of_ds` (the combinatorial core: R(q) ≤ a·s^N ⇒ ω ≤ log_{q·n^N}(a·r^N)); **`asymp_sum_square`** (Schönhage's asymptotic sum inequality for equal summands: s copies of ⟨n,n,n⟩ with border rank ≤ r ⇒ s·n^ω ≤ r); **`asymp_sum_rect`** (s copies of ⟨n,m,p⟩ ⇒ s·(nmp)^{ω/3} ≤ r) |
+| `AsymSumGeneral.lean` | Masked direct sums `ApproxValidM` (summands of different shapes in one padded format); `restrictDep` (copy-dependent embeddings); `powM` (N-th powers indexed by words, `bsum_powM`: the Brent sum of a power is the product of Brent sums); letter counts `cnt`, `prod_word`; `class_bound` (words of one type ⇒ \|class\|·Π xᵢ^μᵢ ≤ r^N); **`asymp_sum`** (Schönhage 1981: ⊕ᵢ⟨nᵢ,mᵢ,pᵢ⟩ with an approximate algorithm of r products ⇒ Σᵢ (nᵢmᵢpᵢ)^{ω/3} ≤ r) |
 | `Exponent.lean` | **L2.** `card_mul_le_of_valid` / `rk_ge` (rank ≥ n·m, by a matrix-rank argument); `sq_le_R`; `omega`; **`two_le_omega`**, **`omega_le_three`**, **`omega_le_logb`** (an r-product algorithm for k×k gives ω ≤ log_k r), **`omega_le_logb_two_seven`**, **`omega_lt_three`** |
 
 All theorems hold for every field `K`; every headline depends only on
@@ -32,6 +33,6 @@ All theorems hold for every field `K`; every headline depends only on
 | L1 | Submultiplicativity, monotonicity, rank attained | **Done** (cyclic symmetry in `Symmetry.lean`; the transpose symmetry is not needed so far) |
 | L2 | 2 ≤ ω ≤ 3, ω ≤ log₂ 7 (Strassen 1969) | **Done** |
 | L3 | Rectangular → square: ω ≤ 3·log R(⟨n,m,p⟩)/log(nmp) | **Done** (cyclic symmetry + Kronecker cube) |
-| L4 | Border rank (Bini, ≤ 2.78); Schönhage's asymptotic sum inequality (≤ 2.52) | **Bini's theorem, ω ≤ 2.7799, and the asymptotic sum inequality for EQUAL summands done.** Unequal summands (needed for Schönhage's own ω ≤ 2.548): next |
+| L4 | Border rank (Bini, ≤ 2.78); Schönhage's asymptotic sum inequality (≤ 2.52) | **Done:** Bini's theorem, ω ≤ 2.7799, and the general asymptotic sum inequality (`asymp_sum`). Schönhage's concrete construction (ω ≤ 2.548) not yet instantiated |
 | L5 | Laser method: Coppersmith–Winograd 2.376 → 2.371339 (uses Behrend / Salem–Spencer sets) | Not started |
 | L6 | Group-theoretic: (nmp)^{ω/3} ≤ Σ dᵢ^ω (Cohn–Umans) | Embedding only (`Inference/TPP.lean`); needs L3 + Wedderburn |
