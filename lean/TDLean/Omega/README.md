@@ -14,6 +14,7 @@ Strassen's theorem, which is **not** formalised here.
 | File | Contents |
 |---|---|
 | `Basic.lean` | **L0–L1.** `Alg K I J L ι` (bilinear algorithm over any commutative ring, any finite index types); `Valid` (Brent equations, same convention as `Inference.Bilinear`); reindexing, restriction, change of rings; `naive_valid`; `rk` (rank, attained: `exists_valid_rk`); `rk_le_card`, `rk_mono`, **`rk_prod_le`** (Kronecker product: rank is submultiplicative); square `R`, `R_mul_le`, `R_pow_le`; `R_le_of_bilinear` (any certified search result bounds `R` over every ring); `R_two_le_seven` (Strassen) |
+| `Symmetry.lean` | **L3.** `Alg.bsum` (the Brent sum), `Alg.cyc` (rotate ⟨n,m,p⟩ → ⟨m,p,n⟩), `rk_cyc`; **`R_le_rk_cube`** (R(nmp) ≤ rk⟨n,m,p⟩³, symmetrisation); **`omega_le_rect`** (an r-product algorithm for ⟨n,m,p⟩ gives ω ≤ 3·log_{nmp} r) |
 | `Exponent.lean` | **L2.** `card_mul_le_of_valid` / `rk_ge` (rank ≥ n·m, by a matrix-rank argument); `sq_le_R`; `omega`; **`two_le_omega`**, **`omega_le_three`**, **`omega_le_logb`** (an r-product algorithm for k×k gives ω ≤ log_k r), **`omega_le_logb_two_seven`**, **`omega_lt_three`** |
 
 All theorems hold for every field `K`; every headline depends only on
@@ -24,9 +25,9 @@ All theorems hold for every field `K`; every headline depends only on
 | Level | Content | Status |
 |---|---|---|
 | L0 | Tensor, rank | **Done** |
-| L1 | Submultiplicativity, monotonicity, rank attained | **Done** (permutation symmetry of ⟨n,m,p⟩: not yet) |
+| L1 | Submultiplicativity, monotonicity, rank attained | **Done** (cyclic symmetry in `Symmetry.lean`; the transpose symmetry is not needed so far) |
 | L2 | 2 ≤ ω ≤ 3, ω ≤ log₂ 7 (Strassen 1969) | **Done** |
-| L3 | Rectangular → square: ω ≤ 3·log R(⟨n,m,p⟩)/log(nmp) | Next: needs the cyclic symmetry of ⟨n,m,p⟩ |
+| L3 | Rectangular → square: ω ≤ 3·log R(⟨n,m,p⟩)/log(nmp) | **Done** (cyclic symmetry + Kronecker cube) |
 | L4 | Border rank (Bini, ≤ 2.78); Schönhage's asymptotic sum inequality (≤ 2.52) | Not started |
 | L5 | Laser method: Coppersmith–Winograd 2.376 → 2.371339 (uses Behrend / Salem–Spencer sets) | Not started |
 | L6 | Group-theoretic: (nmp)^{ω/3} ≤ Σ dᵢ^ω (Cohn–Umans) | Embedding only (`Inference/TPP.lean`); needs L3 + Wedderburn |
