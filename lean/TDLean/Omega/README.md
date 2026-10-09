@@ -16,6 +16,7 @@ Strassen's theorem, which is **not** formalised here.
 | `Basic.lean` | **L0–L1.** `Alg K I J L ι` (bilinear algorithm over any commutative ring, any finite index types); `Valid` (Brent equations, same convention as `Inference.Bilinear`); reindexing, restriction, change of rings; `naive_valid`; `rk` (rank, attained: `exists_valid_rk`); `rk_le_card`, `rk_mono`, **`rk_prod_le`** (Kronecker product: rank is submultiplicative); square `R`, `R_mul_le`, `R_pow_le`; `R_le_of_bilinear` (any certified search result bounds `R` over every ring); `R_two_le_seven` (Strassen) |
 | `Symmetry.lean` | **L3.** `Alg.bsum` (the Brent sum), `Alg.cyc` (rotate ⟨n,m,p⟩ → ⟨m,p,n⟩), `rk_cyc`; **`R_le_rk_cube`** (R(nmp) ≤ rk⟨n,m,p⟩³, symmetrisation); **`omega_le_rect`** (an r-product algorithm for ⟨n,m,p⟩ gives ω ≤ 3·log_{nmp} r) |
 | `Border.lean` | **L4 (part 1).** `Alg.ApproxValid A h` (coefficients in K[ε]; Brent sums = ε^h·δ + O(ε^{h+1})); preserved by reindexing, restriction, `cyc`, and **`kron`** (error degrees add); **`degen`** (the ε^h coefficient: exact algorithm with r·(h+1)² products, `rk_le_of_approx`); border rank `brk`, `brk_le_rk`; **`omega_le_logb_approx`** (Bini 1980: an approximate algorithm with r products for k×k gives ω ≤ log_k r) |
+| `Bini.lean` | `LinApprox` + `linB_sound` (kernel-checkable approximate algorithms with degree-1 coefficients); `omega_le_rect_approx` (symmetrisation for approximate algorithms); `bini322` (Bini–Capovani–Lotti–Romani's 10-product approximate ⟨3,2,2⟩, transcribed from arXiv:1209.2184 App. A.1 and checked by `decide +kernel`; a one-sign mutation is rejected); **`omega_le_bini`** (ω ≤ 3·log₁₂ 10 ≈ 2.7799); **`omega_lt_strassen`** (ω < log₂ 7) |
 | `Exponent.lean` | **L2.** `card_mul_le_of_valid` / `rk_ge` (rank ≥ n·m, by a matrix-rank argument); `sq_le_R`; `omega`; **`two_le_omega`**, **`omega_le_three`**, **`omega_le_logb`** (an r-product algorithm for k×k gives ω ≤ log_k r), **`omega_le_logb_two_seven`**, **`omega_lt_three`** |
 
 All theorems hold for every field `K`; every headline depends only on
@@ -29,6 +30,6 @@ All theorems hold for every field `K`; every headline depends only on
 | L1 | Submultiplicativity, monotonicity, rank attained | **Done** (cyclic symmetry in `Symmetry.lean`; the transpose symmetry is not needed so far) |
 | L2 | 2 ≤ ω ≤ 3, ω ≤ log₂ 7 (Strassen 1969) | **Done** |
 | L3 | Rectangular → square: ω ≤ 3·log R(⟨n,m,p⟩)/log(nmp) | **Done** (cyclic symmetry + Kronecker cube) |
-| L4 | Border rank (Bini, ≤ 2.78); Schönhage's asymptotic sum inequality (≤ 2.52) | **Bini's theorem done** (ω ≤ log of border rank). Concrete BCLR algorithm (ω ≤ 2.7799) and the asymptotic sum inequality: next |
+| L4 | Border rank (Bini, ≤ 2.78); Schönhage's asymptotic sum inequality (≤ 2.52) | **Bini's theorem and ω ≤ 2.7799 done** (`omega_lt_strassen`). Schönhage's asymptotic sum inequality: next |
 | L5 | Laser method: Coppersmith–Winograd 2.376 → 2.371339 (uses Behrend / Salem–Spencer sets) | Not started |
 | L6 | Group-theoretic: (nmp)^{ω/3} ≤ Σ dᵢ^ω (Cohn–Umans) | Embedding only (`Inference/TPP.lean`); needs L3 + Wedderburn |
