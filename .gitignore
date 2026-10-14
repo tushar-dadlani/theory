@@ -15,3 +15,7 @@ Makefile.conf
 
 # macOS
 .DS_Store
+
+# MCP theorem server: generated index (td-mcp index)
+mcp/index.json
+mcp/server/target/

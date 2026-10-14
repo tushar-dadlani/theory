@@ -1,0 +1,64 @@
+{
+  "omega": {
+    "title": "The ω ladder: the matrix multiplication exponent",
+    "nodes": {
+      "TDLean.Inference.Bilinear.apply_eq_mul": "Brent equations ⇒ the scheme computes A·B over every ring",
+      "TDLean.Inference.Bilinear.strassen_brent": "Strassen's 7 products satisfy the Brent equations",
+      "TDLean.Omega.rk_prod_le": "rank is submultiplicative under ⊗",
+      "TDLean.Omega.R_two_le_seven": "R(2) ≤ 7",
+      "TDLean.Omega.two_le_omega": "ω ≥ 2",
+      "TDLean.Omega.omega_le_three": "ω ≤ 3",
+      "TDLean.Omega.omega_le_logb": "R(k) ≤ r ⇒ ω ≤ log_k r",
+      "TDLean.Omega.omega_lt_three": "ω < 3 (Strassen)",
+      "TDLean.Omega.omega_le_rect": "rectangular ⟨n,m,p⟩ rank r ⇒ ω ≤ 3 log_{nmp} r",
+      "TDLean.Omega.Alg.ApproxValid.kron": "approximate algorithms compose under ⊗",
+      "TDLean.Omega.rk_le_of_approx": "border rank ⇒ rank (degeneration)",
+      "TDLean.Omega.omega_le_logb_approx": "Bini: border rank r for k×k ⇒ ω ≤ log_k r",
+      "TDLean.Omega.omega_le_bini": "ω ≤ 2.7799 (Bini et al. ⟨3,2,2⟩, 10 products)",
+      "TDLean.Omega.omega_lt_strassen": "ω < log₂ 7",
+      "TDLean.Omega.Alg.ApproxValidBD.subst": "substitution into direct sums",
+      "TDLean.Omega.omega_le_of_ds": "direct-sum counting core",
+      "TDLean.Omega.asymp_sum_square": "asymptotic sum inequality, equal square summands",
+      "TDLean.Omega.asymp_sum": "Schönhage's asymptotic sum inequality (general)",
+      "TDLean.Omega.QuadDS.quadB_sound": "degree-2 direct-sum checker is sound",
+      "TDLean.Omega.schonhage_check": "Schönhage's 17 products for ⟨4,1,4⟩ ⊕ ⟨1,9,1⟩ (kernel)",
+      "TDLean.Omega.schonhage_ineq": "16^{ω/3} + 9^{ω/3} ≤ 17",
+      "TDLean.Omega.omega_lt_schonhage": "ω < 2.55"
+    },
+    "open": {
+      "L5 laser method (Coppersmith–Winograd, ω < 2.376)": ["TDLean.Omega.asymp_sum", "Behrend / Salem–Spencer sets"],
+      "Behrend / Salem–Spencer sets": []
+    }
+  },
+  "io": {
+    "title": "Communication lower bounds",
+    "nodes": {
+      "TDLean.IO.loomis_whitney": "discrete Loomis–Whitney",
+      "TDLean.IO.hong_kung": "Hong–Kung I/O lower bound for classical matmul",
+      "TDLean.IO.hong_kung_real": "Hong–Kung, real-valued form"
+    },
+    "open": {}
+  },
+  "float": {
+    "title": "Floating-point error",
+    "nodes": {
+      "TDLean.Float.roundNearest_err": "round-to-nearest satisfies |fl x − x| ≤ u|x|",
+      "TDLean.Float.fdot_err": "dot product error θ(u, k+1)",
+      "TDLean.Float.classical_err": "classical matmul error",
+      "TDLean.Float.fast_err": "fast bilinear scheme error via growth factor",
+      "TDLean.Float.strassen_growth_le": "Strassen's growth factor ≤ 12",
+      "TDLean.Float.strassen_err": "one level of Strassen in floating point"
+    },
+    "open": {}
+  },
+  "fourier": {
+    "title": "Kronecker chains / product-group transforms",
+    "nodes": {
+      "TDLean.Fourier.fast_val": "fast transform computes (⊗ Aᵢ)·v",
+      "TDLean.Fourier.fast_cost": "cost |X|·Σ|Xᵢ|",
+      "TDLean.Fourier.walsh_cost": "Walsh–Hadamard: (N+1)·2^(N+2) vs 4^(N+1)",
+      "TDLean.Fourier.dftProd_cost": "DFT on ℤ/n₁ × ℤ/n₂"
+    },
+    "open": {}
+  }
+}
