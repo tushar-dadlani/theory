@@ -11,6 +11,7 @@ use serde::Deserialize;
 use serde_json::Value;
 
 use crate::check;
+use crate::coverage;
 use crate::graph::Graph;
 use crate::index::{self, Index, Paths};
 use crate::picture;
@@ -169,8 +170,26 @@ pub struct NeighborhoodArgs {
     edges: Option<Vec<String>>,
 }
 
+#[derive(Deserialize, JsonSchema)]
+pub struct CoverageArgs {
+    /// A Coq directory, e.g. "number-theory", for per-file detail (missing results, Lean
+    /// counterparts); omit for the per-directory summary.
+    dir: Option<String>,
+}
+
 #[tool_router]
 impl TdServer {
+    #[tool(description = "Migration coverage: which Coq results have a Lean counterpart, read \
+        from the ORACLE links in the Lean sources. Without dir: per-directory totals. With dir: \
+        per file, the results covered (with the Lean declarations) and those still missing. \
+        Covered means a counterpart exists; its statement and trust label say what is proved.")]
+    async fn coverage(&self, Parameters(a): Parameters<CoverageArgs>) -> Result<CallToolResult, McpError> {
+        match self.index().and_then(|ix| coverage::coverage(&self.paths, &ix, a.dir.as_deref().unwrap_or(""))) {
+            Ok(v) => ok(v),
+            Err(e) => fail(e),
+        }
+    }
+
     #[tool(description = "The map of theories (structures and classes): ours, and the mathlib \
         ones the library assumes or instantiates. For each: what it extends, number of models \
         (declarations inhabiting it), results assuming it, and results holding for every model \

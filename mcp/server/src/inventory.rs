@@ -31,7 +31,7 @@ static PATTERNS: LazyLock<[(&str, Regex); 4]> = LazyLock::new(|| {
 });
 
 /// Remove Coq comments, which nest: `(* a (* b *) c *)`. Newlines are kept so `^` anchors work.
-fn strip_comments(src: &str) -> String {
+pub fn strip_comments(src: &str) -> String {
     let b = src.as_bytes();
     let (mut out, mut depth, mut i) = (Vec::with_capacity(b.len()), 0usize, 0usize);
     while i < b.len() {

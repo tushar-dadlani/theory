@@ -35,7 +35,7 @@ def tdSkip (env : Environment) (n : Name) (ci : ConstantInfo) : Bool :=
    | .str _ s => s.startsWith "_" || s.startsWith "eq_" || s.startsWith "match_" ||
        s.startsWith "proof_" ||
        ["sizeOf_spec", "injEq", "inj", "noConfusionType", "ctorIdx", "ctorElim",
-        "ctorElimType"].contains s
+        "ctorElimType", "proxyType", "proxyTypeEquiv"].contains s
    | _ => false)
 
 def tdModule (env : Environment) (n : Name) : Option Name :=
@@ -143,6 +143,69 @@ def tdMentions (env : Environment) (ty : Expr) : MetaM (Array String) := do
     unless out.contains c.toString do out := out.push c.toString
   return out
 
+/-! ## Axioms, memoized
+
+`collectAxioms` walks a declaration's whole dependency closure from scratch, which for a
+thousand declarations over mathlib means walking mathlib a thousand times. `tdAx` computes
+the same set with one memo table shared across declarations. An inductive type, its
+constructors and its recursor reference each other, so they are one node (keyed by the
+first type of the mutual block), whose dependencies are the types of all the types and
+constructors in the block -- exactly what `collectAxioms` visits for any of them. Should any
+other cycle be met, the results it touches are not memoized and the caller falls back to
+`collectAxioms` itself. -/
+
+structure TdAxSt where
+  memo : Std.HashMap Name (Array Name) := {}
+  onstack : NameSet := {}
+
+def tdGroupKey (env : Environment) (c : Name) : Name :=
+  match env.find? c with
+  | some (.ctorInfo v) => match env.find? v.induct with
+    | some (.inductInfo w) => w.all.headD v.induct
+    | _ => v.induct
+  | some (.recInfo v) => v.all.headD c
+  | some (.inductInfo v) => v.all.headD c
+  | _ => c
+
+def tdDeps (env : Environment) (key : Name) : Array Name := Id.run do
+  let consts (e : Expr) : Array Name := e.getUsedConstants
+  match env.find? key with
+  | some (.inductInfo v) =>
+    let mut out := #[]
+    for i in v.all do
+      if let some (.inductInfo w) := env.find? i then
+        out := out ++ consts w.type
+        for c in w.ctors do
+          if let some ci := env.find? c then out := out ++ consts ci.type
+    return out
+  | some (.defnInfo v) => return consts v.type ++ consts v.value
+  | some (.thmInfo v) => return consts v.type ++ consts v.value
+  | some (.opaqueInfo v) => return consts v.type ++ consts v.value
+  | some (.ctorInfo v) => return consts v.type
+  | some (.recInfo v) => return consts v.type
+  | _ => return #[]
+
+/-- The axioms `c` depends on, and whether a cycle was met (then nothing is memoized). -/
+partial def tdAx (env : Environment) (c : Name) : StateM TdAxSt (Array Name × Bool) := do
+  let key := tdGroupKey env c
+  if let some s := (← get).memo[key]? then return (s, false)
+  if (← get).onstack.contains key then return (#[], true)
+  if let some (.axiomInfo _) := env.find? key then
+    modify fun st => { st with memo := st.memo.insert key #[key] }
+    return (#[key], false)
+  modify fun st => { st with onstack := st.onstack.insert key }
+  let mut acc : NameSet := {}
+  let mut taint := false
+  for d in tdDeps env key do
+    if tdGroupKey env d == key then continue  -- a block refers to itself
+    let (s, t) ← tdAx env d
+    for a in s do acc := acc.insert a
+    taint := taint || t
+  modify fun st => { st with onstack := st.onstack.erase key }
+  let out := acc.toList.toArray
+  unless taint do modify fun st => { st with memo := st.memo.insert key out }
+  return (out, taint)
+
 set_option maxHeartbeats 0 in
 run_meta do
   let env ← getEnv
@@ -152,13 +215,16 @@ run_meta do
   let h ← IO.FS.Handle.mk out .write
   let mut count := 0
   let mut theories : Array Name := #[]
+  let mut axst : TdAxSt := {}
   for (n, ci) in env.constants.toList do
     unless tdLocal env n do continue
     if tdSkip env n ci then continue
     let mod := (tdModule env n).get!
     let ty ← tdPP ci.type
     let doc := (← findDocString? env n).getD ""
-    let axs ← collectAxioms n
+    let ((axs0, cyc), st) := (tdAx env n).run axst
+    axst := st
+    let axs ← if cyc then collectAxioms n else pure axs0
     let uses := ci.getUsedConstantsAsSet.toList.filter fun m => m != n && tdLocal env m
     let (l0, l1) ← match (← findDeclarationRanges? n) with
       | some r => pure (r.range.pos.line, r.range.endPos.line)

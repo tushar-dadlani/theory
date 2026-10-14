@@ -4,11 +4,13 @@
 //!   td-mcp index [DIR ...]       extract mcp/index.json from compiled Lean (default: all of TDLean)
 //!   td-mcp picture               write mcp/PICTURE.md (ladders as Mermaid graphs)
 //!   td-mcp coq-inventory         per-directory Coq baseline (Markdown table)
+//!   td-mcp coverage [DIR]        Coq results with a Lean counterpart (ORACLE links)
 //!   td-mcp selftest              start `td-mcp serve` as a child and call its tools over MCP
 //!
 //! The repository root is `TD_ROOT` if set, else the worktree the binary was built in.
 
 mod check;
+mod coverage;
 mod graph;
 mod index;
 mod inventory;
@@ -41,8 +43,12 @@ async fn main() -> Result<()> {
             println!("wrote mcp/PICTURE.md");
         }
         Some("coq-inventory") => print!("{}", inventory::table(&paths)?),
+        Some("coverage") => {
+            let ix = index::Index::load(&paths.index)?;
+            print!("{}", coverage::table(&paths, &ix, args.get(1).map_or("", String::as_str))?);
+        }
         Some("selftest") => selftest().await?,
-        _ => bail!("usage: td-mcp serve | index [DIR ...] | picture | coq-inventory | selftest"),
+        _ => bail!("usage: td-mcp serve | index [DIR ...] | picture | coq-inventory | coverage [DIR] | selftest"),
     }
     Ok(())
 }
