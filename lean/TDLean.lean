@@ -460,4 +460,39 @@ import TDLean.Spectral.ZetaClosureBridge
 import TDLean.Spectral.ZetaTrap
 import TDLean.Spectral.ZmodUnitsCyclic
 
+-- Spectral theory -- wave 6 of `spectral-theory/`
+import TDLean.Spectral.ArchimedeanTower
+import TDLean.Spectral.BandlimitedInterp
+import TDLean.Spectral.BaselZeta8
+import TDLean.Spectral.CCauchyAnalytic
+import TDLean.Spectral.CCauchyCont
+import TDLean.Spectral.CDerivCoeff
+import TDLean.Spectral.CEisensteinGcd
+import TDLean.Spectral.CIntegralD
+import TDLean.Spectral.CLWeightAnti
+import TDLean.Spectral.CZetaDeriv2
+import TDLean.Spectral.CZetaDeriv4
+import TDLean.Spectral.CZetaRegular5
+import TDLean.Spectral.CellAdditivity
+import TDLean.Spectral.DirichletVexpCoprime
+import TDLean.Spectral.Ell2Fock
+import TDLean.Spectral.Ell2MellinVM
+import TDLean.Spectral.Ell2Primes
+import TDLean.Spectral.Ell2Spectral
+import TDLean.Spectral.Ell2ZetaConverge
+import TDLean.Spectral.EulerProductZeta
+import TDLean.Spectral.EulerReindexR
+import TDLean.Spectral.FermatTwoSquares
+import TDLean.Spectral.GammaConst
+import TDLean.Spectral.GaussFull
+import TDLean.Spectral.LegendreSymbol
+import TDLean.Spectral.LocalGlobalCompat
+import TDLean.Spectral.PrimorialWaveSieve
+import TDLean.Spectral.ProductMobius
+import TDLean.Spectral.ProfiniteBridge
+import TDLean.Spectral.QPolyCoeffPIT
+import TDLean.Spectral.SelbergRForm
+import TDLean.Spectral.SelbergSum
+import TDLean.Spectral.TauberianBlock
+
 import TDLean.Audit

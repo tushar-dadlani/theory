@@ -264,3 +264,43 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `dclose`; `zeta_t`/`mobius_t` | `ClosureOperator`, `upperClosure`; `(ℕ → ℚ) ≃ₗ[ℚ] (ℕ → ℚ)` | `ZetaClosureBridge.dcloseOp`, `zetaEquiv` | exact |
 | `htermC s n` | `∑ = zetaCont s − 1/(s−1) − 1/2` (2nd-order Euler–Maclaurin) | `ZetaTrap.htermC_hasSum_zetaCont` | `Re s > 0`, `s ≠ 1` |
 | `expg` | `Multiplicative (ZMod (p−1)) ≃* (ZMod p)ˣ` | `ZmodUnitsCyclic.expgEquiv` | `p` prime, `g` primitive |
+
+## Wave 6 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `/ fabs (primes_upto B) ks` | `(∏_{p ≤ B} padicNorm p n)⁻¹ = n` | `ArchimedeanTower.archimedean_padicNorm` | `0 < n ≤ B` |
+| `newton pts f` | `Lagrange.interpolate pts.toFinset id f` | `BandlimitedInterp.toPoly_newton` | `pts.Nodup` |
+| `e4 rs` | `Multiset.esymm rs 4` | `BaselZeta8.e4_eq_esymm` | exact |
+| (beyond Rocq) `∑ 1/n⁸` | `π⁸/9450`; `TDLean.Zeta.zetaSeries 8` | `BaselZeta8.zetaSeries_eight` | exact |
+| `Cpow_diff_bound`, `Cinv_pow_diff_bound` | `LipschitzOnWith` on a ball / annulus | `CCauchyCont.lipschitzOnWith_pow`, `lipschitzOnWith_inv_pow` | exact |
+| `Cintf (Kwn g R n w)` | `∮ z in C(0,R), g z * ((z − w)^n)⁻¹` | `CCauchyAnalytic.Kwn_integral_eq` | `‖w‖ < R` |
+| `cauchy_type_holo_gen` | `HasDerivAt (w ↦ ∮ g/(z−w)ⁿ) (n ∮ g/(z−w₀)^{n+1}) w₀` | `CCauchyAnalytic.hasDerivAt_circleIntegral` | `g` continuous; clamp unnecessary |
+| `coeff_recur` | `∮ g/z^{n+1} = 2πi/n! · iteratedDeriv n g 0` | `CDerivCoeff.coeff_eq_iteratedDeriv` | `g` entire |
+| `Bez z d` (ℤ[ω]); `eirred π` | `EuclideanDomain.gcd`; `Irreducible` ↔ `Prime` | `CEisensteinGcd.Bez_associated_gcd`, `eirred_iff_prime` | up to units |
+| `vexp (a·b)`, coprime `a, b ≥ 2` | `Λ (a·b) = 0` | `DirichletVexpCoprime.vonMangoldt_mul_coprime` | exact |
+| `CintfD f a b prRe prIm` | `∫ x in a..b, f x` | `CIntegralD.CintfD_eq` | every witness, no continuity |
+| `step_transform J K` | `∫₀^{log(J+2)} ψ(eᵗ) K(t) dt` | `CellAdditivity.step_transform_eq_integral` | `K` continuous |
+| `dgtermC s n` | `deriv (TDLean.Zeta.zetaDiff · n) s` | `CZetaDeriv2.deriv_zetaDiff_eq_dgtermC` | `s ≠ 1` |
+| limit of `d2gtermC_cv` | `ζ'' = 2/(s−1)³ + ∑ d2gtermC` | `CZetaDeriv4.deriv_deriv_zetaCont` | `Re s > 0`, `s ≠ 1` |
+| `G_limit` | `ζ(s) − 1/(s−1) → γ` | `CZetaRegular5.zetaCont_sub_pole_tendsto` | exact |
+| `crea p`, `anni p` | linear isometry `creaL` and its adjoint (not the CCR) | `Ell2Fock.anniL_eq_adjoint`, `not_ccr` | `p ≥ 1` |
+| `vp p n` | `n.factorization p` | `Ell2Fock.vp_eq_factorization` | `p` prime |
+| `Dmul (WLam σ)` | `mvmOp σ`, self-adjoint, positive, `‖·‖ ≤ 1/σ` | `Ell2MellinVM.mvmOp_isPositive` | `σ > 0` |
+| nonzero eigenvalues of `Dmul Lam` | `{log p : p prime}` | `Ell2Primes.vmPointSpectrum_nonzero` | maximal domain |
+| `legendre p a` | `legendreSym p a` | `LegendreSymbol.legendre_eq_legendreSym` | odd prime `p`, every `a` |
+| spectrum of `Dmul a` | `spectrum ℝ (DmulL a M Ha) = closure (range a)` | `Ell2Spectral.spectrum_DmulL` | exact (beyond Rocq) |
+| `diag_trace (z s) N` limit | `(zetaSeries s).re`; converges ↔ `1 < s` | `Ell2ZetaConverge.zeta_partition_converges_iff` | real `s` |
+| `euler_product_zeta2` limit | `π²/6` | `EulerProductZeta.euler_product_zeta2_pi` | exact |
+| (beyond Rocq) `∏ (1 − p^{−s})⁻¹` | `≤ Re zetaSeries s` | `EulerReindexR.euler_factor_le_zetaSeries` | `s > 1`, distinct primes |
+| `ImproperCvR exp_sq √π` | `∫ x : ℝ, e^{−x²} = √π` | `GaussFull.gauss_R_eq_integral` | exact |
+| `gamma_bounds` | `γ ∈ [0.5765495, 0.5774830]` | `GammaConst.eulerMascheroniConstant_bounds` | exact |
+| `Psiform N` | `ψ(N) log N + Σ_{d≤N} Λ(d) ψ(N/d)` (`TDLean.PNT.psi`) | `SelbergRForm.Psiform_eq_PNT` | exact |
+| `Psiform N` vs `Σ Lam2` | `Σ_{n≤N} Lam2 n + Σ Λ(n) log(N/n)`, gap in `[0, Kup·N]` | `SelbergRForm.Psiform_eq_sum_Lam2`, `sum_vonMangoldt_log_div_le` | exact |
+| Selberg's summatory formula | `SelbergRForm.SelbergSummatory` — a `Prop`, **unproved** in Rocq and Lean | `SelbergRForm.selberg_forms_iff` (↔ ψ-form) | statement only |
+| `∫_a^b tint` | `∫_{log a}^{log b} TDLean.PNT.fNewman` | `TauberianBlock.tint_integral_eq_fNewman` | `0 < a ≤ b` |
+| `mu2 a b`; `M2 (Lsum …)` | `μ(p^a q^b)`; `Λ(p^i q^j)` via the incidence μ of `ℕ × ℕ` | `ProductMobius.mu2_eq_moebius`, `vonMangoldt_eq_M2` | distinct primes |
+| `compW p` | ring hom `lim ZMod (n!) →+* ℤ_[p]` | `ProfiniteBridge.zhatToPadic` | `p` prime |
+| `Phi p` on `InvLim ≃o ℕ∞` | `k ↦ p^k`, `⊤ ↦ 0` in `ℤ_[p]` | `ProfiniteBridge.padic_Phi_coe`, `padic_Phi_top` | `p` prime |
+| CRT split of `code (p::ps) (k::ks)` | `ZMod n ≃+* ZMod (p^k) × ZMod m`; `#ZMod (p^k) = |n|_p⁻¹` | `LocalGlobalCompat.crtLocal`, `card_local_eq_inv_padicNorm` | natural primes |
+| `SWl (primorial_primes k) n ≠ 0` | `Nat.Coprime (primorial p_k) n` | `PrimorialWaveSieve.SW_nonzero_iff_coprime_primorial` | exact |

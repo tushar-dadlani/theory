@@ -9,7 +9,8 @@ imports are all done. Headlines are in `TDLean/Audit.lean`.
 **Wave 1**: the foundation layer and every file that imports nothing else from the
 repository — 99 Rocq files, 1,174 results. **Wave 2**: the 88 files whose imports were all
 in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 files — 471
-results. **Wave 5**: 42 files — 408 results. Together 347 files, none pending. `PORTING.md` is the procedure each wave follows.
+results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. Together 380 files,
+none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -132,6 +133,25 @@ bound (constant sharpened 1/6 → 1/12) and `ZetaClosureBridge` a closure operat
 neither concerns ζ's zeros; `FEResidue` places Γ(1/2) at `s = 1/2`, where it is the gamma
 factor at the pole `s = 1`; `BerryKeatingRep`'s "H acts as 0" is false (only the vacuum
 moments vanish); `RemSpike` and `PerronSeriesInt` are elementary.
+
+## Wave 6 findings
+
+Nothing in wave 6 is false. ζ(8) = π⁸/9450 completes ζ(2), ζ(4), ζ(6), ζ(8) from scratch.
+Complex analysis lands on mathlib: differentiation under the circle integral, the Cauchy
+coefficient formula `∮ g/z^{n+1} = 2πi/n!·g⁽ⁿ⁾(0)` (the Rocq header's unproved target);
+`ζ(s) − 1/(s−1) → γ`; `ζ''` as a series. Quadratic reciprocity for the Rocq Legendre symbol
+(`legendre = legendreSym`); the exact spectrum `closure (range a)` of a diagonal operator
+(Rocq's "spectral theorem" is a reconstruction formula); the von Mangoldt operator's nonzero
+point spectrum is `{log p}`; `Ell2Fock`'s operators are isometries, not the CCR
+(`[a, a†] ≠ I`); γ ∈ [0.5765495, 0.5774830].
+
+**Where the Selberg route stops.** `SelbergRForm` and `SelbergSum` have the exact
+identities (`selberg_identity`, `selberg_sum_eq`, and Selberg's pointwise identity from wave
+5) and the conditional R-form. Selberg's summatory formula
+`Σ_{n≤N} (Λ(n) log n + Σ_{d∣n} Λ(d)Λ(n/d)) = 2N log N + O(N)` is stated as
+`SelbergRForm.SelbergSummatory`, a `Prop` proved equivalent to its ψ-form
+(`selberg_forms_iff`), and is proved by neither development. The repository's PNT comes from
+Newman's route (`TDLean.PNT`), not from Selberg.
 
 ## Not yet
 

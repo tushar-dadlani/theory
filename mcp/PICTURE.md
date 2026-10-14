@@ -6,7 +6,7 @@ result to the results that use it, transitively reduced to the curated rungs in
 `mcp/ladders.json`. Green: kernel-checked with only propext, Classical.choice and
 Quot.sound. Grey dashed: not formalized yet.
 
-Library: 9134 declarations in 451 modules; 9134 kernel-checked.
+Library: 9728 declarations in 484 modules; 9728 kernel-checked.
 
 ## The theory map
 
@@ -30,7 +30,7 @@ flowchart BT
   t9{{"CompleteSpace<br/><i>assumed by 1</i>"}}:::mathlib
   t10{{"Configuration.ProjectivePlane"}}:::mathlib
   t11{{"EuclideanDomain"}}:::mathlib
-  t12{{"Fact<br/><i>assumed by 61</i>"}}:::mathlib
+  t12{{"Fact<br/><i>assumed by 74</i>"}}:::mathlib
   t13{{"Field<br/><i>assumed by 38</i>"}}:::mathlib
   t14{{"Fintype<br/><i>assumed by 178</i>"}}:::mathlib
   t15{{"Group<br/><i>assumed by 13</i>"}}:::mathlib
@@ -44,7 +44,7 @@ flowchart BT
   t23{{"Mul<br/><i>assumed by 34</i>"}}:::mathlib
   t24{{"MulOneClass<br/><i>assumed by 1</i>"}}:::mathlib
   t25{{"MulZeroClass<br/><i>assumed by 1</i>"}}:::mathlib
-  t26{{"NeZero<br/><i>assumed by 56</i>"}}:::mathlib
+  t26{{"NeZero<br/><i>assumed by 60</i>"}}:::mathlib
   t27{{"NonAssocSemiring<br/><i>assumed by 1</i>"}}:::mathlib
   t28{{"NonUnitalNonAssocSemiring<br/><i>assumed by 3</i>"}}:::mathlib
   t29{{"NormedAddCommGroup<br/><i>assumed by 2</i>"}}:::mathlib
@@ -119,15 +119,15 @@ flowchart BT
   t98{{"TopologicalSpace<br/><i>assumed by 3</i>"}}:::mathlib
   t99{{"Topology.IsUpperSet<br/><i>assumed by 3</i>"}}:::mathlib
   t100{{"Zero"}}:::mathlib
-  t1 -->|extends| t100
   t1 -->|extends| t0
-  t4 -->|extends| t15
+  t1 -->|extends| t100
   t4 -->|extends| t5
+  t4 -->|extends| t15
   t5 -->|extends| t22
-  t6 -->|extends| t5
   t6 -->|extends| t25
-  t7 -->|extends| t5
+  t6 -->|extends| t5
   t7 -->|extends| t35
+  t7 -->|extends| t5
   t8 -->|extends| t36
   t8 -->|extends| t5
   t11 -->|extends| t7
@@ -137,18 +137,18 @@ flowchart BT
   t22 -->|extends| t24
   t24 -->|extends| t31
   t24 -->|extends| t23
-  t25 -->|extends| t23
   t25 -->|extends| t100
+  t25 -->|extends| t23
   t27 -->|extends| t24
   t27 -->|extends| t28
-  t28 -->|extends| t1
   t28 -->|extends| t25
-  t29 -->|extends| t20
+  t28 -->|extends| t1
   t29 -->|extends| t1
+  t29 -->|extends| t20
   t32 -->|extends| t33
   t35 -->|extends| t36
-  t36 -->|extends| t22
   t36 -->|extends| t27
+  t36 -->|extends| t22
   c0["Float.nearest<br/><i></i>"]:::decl
   c0 -->|construction| t39
   c1["Float.strassenR<br/><i>ℝ Fin 2 Fin 2 Fin 2 Fin 7</i>"]:::decl
@@ -609,7 +609,7 @@ flowchart BT
   a9["<b>Omega</b> · 146<br/><i>for every</i> Fintype, CommRing, Field<br/><i>about</i> Polynomial, Real, Finset.univ, Real.logb"]:::area
   a10["<b>Operator</b> · 109<br/><i>about</i> Complex, PNat, AddSubgroup.zmultiples, PNat.val"]:::area
   a11["<b>PNT</b> · 105<br/><i>about</i> Real, Complex, Complex.ofReal, MeasureTheory.MeasureSpace.volume"]:::area
-  a12["<b>Spectral</b> · 7296<br/><i>for every</i> Fintype, CommMonoid, NeZero<br/><i>about</i> Real, Complex, DFunLike.coe, HasDerivAt"]:::area
+  a12["<b>Spectral</b> · 7890<br/><i>for every</i> Fintype, Fact, CommMonoid<br/><i>about</i> Real, Complex, DFunLike.coe, HasDerivAt"]:::area
   a13["<b>Zeta</b> · 146<br/><i>about</i> Complex, Real, Complex.re, Complex.ofReal"]:::area
   a0 -->|33| a13
   a1 -->|13| a4
@@ -624,8 +624,8 @@ flowchart BT
   a12 -->|34| a6
   a12 -->|54| a7
   a12 -->|3| a10
-  a12 -->|24| a11
-  a12 -->|69| a13
+  a12 -->|40| a11
+  a12 -->|93| a13
   classDef ours fill:#d4e4f7,stroke:#2a4f7a
   classDef mathlib fill:#f7ecd4,stroke:#a73
   classDef decl fill:#d4f7d4,stroke:#2a7a2a
