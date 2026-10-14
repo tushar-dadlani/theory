@@ -415,3 +415,22 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `HolomorphicOn zF inDom` | `DifferentiableOn ℂ zF {s | 0 < s.re ∧ s ≠ 1}` | `ZetaFn.zF_differentiableOn` | exact |
 | `zeta_residue_bound` | `‖(s−1)ζ(s) − 1‖ ≤ 2‖s−1‖`; the sharp slope is γ | `ZetaResidue.zetaCont_residue_bound`, `residue_slope_tendsto` | `‖s−1‖ ≤ 1/2` |
 | `qprod_dvd` | `Finset.prod_dvd_of_coprime`; coprimality automatic | `QPolyProdDvd.qprod_dvd'` | `NoDup` necessary |
+
+## Wave 11 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| (beyond Rocq) `∑ 1/n¹⁸` | `43867π¹⁸/38979295480125`; `TDLean.Zeta.zetaSeries 18` | `BaselZeta18.zetaSeries_eighteen` | exact |
+| `TruncDisk R δ` | `TDLean.Newman.truncDisk R δ` | `CTruncDisk.TruncDisk_eq` | exact |
+| `Cderiv0_const` | `HasDerivAt H 0` on convex `U` ⇒ constant | `CDerivConst.Cderiv0_const_mathlib` | exact |
+| `PrimE` (exceptional point) | `Complex.IsExactOn G V` | `CGoursatExcept.isExactOn_PrimE` | `V` open convex, `G` differentiable off one point |
+| χ_π(ω) (first supplement) | `cubicSymbol (omUnit π) = ω̄^{((p−1)/3) mod 3}` | `CEisensteinCubicSupp.cubicSymbol_omega` | `3 ∣ p − 1` |
+| `BfnT s` | `CZetaRegular.Breg s`; `HasDerivAt BfnT γ 1` | `CZetaRegular6.BfnT_eq_Breg`, `BfnT_deriv1` | `Re s > 0` |
+| `multiplicative f` | `(toAF f).IsMultiplicative` | `DirichletMult.multiplicative_iff_isMultiplicative` | exact |
+| `Dprod n` | `∏ d ∈ n.properDivisors, cyclotomic d ℤ` | `CyclotomicProd.toPoly_Dprod` | exact |
+| stdlib `derivable_pt_lim_CVU` | `hasDerivAt_of_tendstoUniformly` | `GaussLeibnizCVU.fourier_deriv_via_uniform` | exact |
+| `decomp_p2`, `decomp_p3` | `Associated (piTwo ^ k) z`; `Associated (p ^ j) z` | `R2PrimePower.norm_eq_two_pow_iff_associated`, `norm_eq_p3_pow_iff_associated` | exact (↔) |
+| `zDF`; `zD2` | `inDomSet.indicator (deriv zetaCont)`; `deriv (deriv zetaCont)` | `ZetaDeriv.zDF_eq_indicator`, `zD2_eq_deriv_deriv` | exact |
+| `Bfn1` | `(s − 1)·zetaCont s`; holomorphic on `Re s > −1` (beyond Rocq) | `ZetaEMExt.Bfn1_eq_zetaCont`, `Bfn1_differentiableOn` | exact |
+| `zeta_log_bound` | `‖zetaCont s‖ ≤ log|Im s| + 10` on `1 ≤ Re s ≤ 2`, `|Im s| ≥ 2` | `ZetaLogBound.zetaCont_log_bound` | exact |
+| `taun`; ζ(2)² series | `σ 0`; `∑ σ₀(n)/n² = ζ(2)²` | `ZetaSquareConstructive.taun_eq_sigma`, `hasSum_sigma_zero_div_sq` | exact (Rocq constructive: stronger on axioms) |

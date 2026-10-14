@@ -11,7 +11,8 @@ repository — 99 Rocq files, 1,174 results. **Wave 2**: the 88 files whose impo
 in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 files — 471
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
-results. Together 469 files and 4,741 results, none pending. `PORTING.md` is the procedure each wave follows.
+results. **Wave 11**: 18 files — 247 results. Together 487 files and 4,988 results, none
+pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -214,6 +215,16 @@ inclusion–exclusion over `π`, `π̄`) and assembles it. Also: ζ(16) = 3617π
 (`isExactOn_PrimC`); `(3) = (1 − ω)²` in ℤ[ω]; the residue bound `|(s−1)ζ(s) − 1| ≤ 2|s−1|`
 with exact slope γ; Θ_t genuinely C² (Rocq's "C²" lacks continuity of Θ''). `Ell2Chi4`'s
 "unitary" U_χ₄ is only a self-adjoint contraction.
+
+## Wave 11 findings
+
+Nothing in wave 11 is false. ζ(18) = 43867π¹⁸/38979295480125 (ζ(2)…ζ(18) from scratch).
+`(s−1)ζ(s)` continued holomorphically to `Re s > −1` (`ZetaEMExt.Bfn1_differentiableOn` — the
+Rocq header claims regularity at 1 and the continuation; the file proves neither);
+`|ζ(s)| ≤ log|t| + 10` on `1 ≤ Re s ≤ 2`, `|t| ≥ 2` (`ZetaLogBound` bounds |ζ|, not log ζ);
+`Σ σ₀(n)/n² = ζ(2)²`; Goursat with one exceptional point and primitives on open convex sets
+for functions differentiable off a point; `IsMultiplicative` for the Rocq "multiplicative"
+and its closure under convolution; the prime-power values of r₂ in all three cases.
 
 ## Not yet
 

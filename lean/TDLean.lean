@@ -592,4 +592,24 @@ import TDLean.Spectral.QPolyProdDvd
 import TDLean.Spectral.ZetaFn
 import TDLean.Spectral.ZetaResidue
 
+-- Spectral theory -- wave 11 of `spectral-theory/`
+import TDLean.Spectral.BaselZeta18
+import TDLean.Spectral.CDerivConst
+import TDLean.Spectral.CEisensteinCubicSupp
+import TDLean.Spectral.CGoursatExcept
+import TDLean.Spectral.CSegFTCDisk
+import TDLean.Spectral.CTruncDisk
+import TDLean.Spectral.CUnifCont
+import TDLean.Spectral.CZetaRegular6
+import TDLean.Spectral.CyclotomicProd
+import TDLean.Spectral.DirichletMult
+import TDLean.Spectral.DirichletVexpSem
+import TDLean.Spectral.GaussLeibnizCVU
+import TDLean.Spectral.GaussPeriodLip
+import TDLean.Spectral.R2PrimePower
+import TDLean.Spectral.ZetaDeriv
+import TDLean.Spectral.ZetaEMExt
+import TDLean.Spectral.ZetaLogBound
+import TDLean.Spectral.ZetaSquareConstructive
+
 import TDLean.Audit
