@@ -10,7 +10,7 @@ imports are all done. Headlines are in `TDLean/Audit.lean`.
 repository — 99 Rocq files, 1,174 results. **Wave 2**: the 88 files whose imports were all
 in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 files — 471
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
-Together 409 files and 4,083 results, none pending. `PORTING.md` is the procedure each wave follows.
+**Wave 8**: 22 files — 179 results. Together 431 files and 4,262 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -170,6 +170,18 @@ factorization there; Eisenstein's lemma and quadratic reciprocity from the Rocq 
 `Xⁿ − 1` squarefree (claimed in Rocq, not proved); the clamp is 1-Lipschitz (Rocq: 2).
 Names that promise more: `WaveSieveSpectral` has no operator or spectrum;
 `Ell2Partition.partition_function_is_zeta` only shows a limit exists (Lean identifies it).
+
+## Wave 8 findings
+
+Nothing in wave 8 is false. ζ(12) = 691π¹²/638512875 completes ζ(2)…ζ(12) from scratch.
+Goursat in full (the Rocq bisection lemmas, plus star-shaped regions and rectangles via
+mathlib); the Rocq complex ζ (`zetaC`) is the repository's `zetaCont`; the Gaussian is its own
+Fourier transform (`fourier_exp_pi` — the step the Rocq file leaves open); infinitely many
+primes ≡ 1 (mod 4) by the elementary route; the residue field `ZMod p ≃+* ℤ[ω]/(π)` at a split
+prime and the cubic-symbol trichotomy; the Euler product for general real `s > 1`. Names that
+promise more: `Ell2SpectralTriple` builds no spectral triple (no algebra; `D` unbounded);
+`CFEChainCont` is about Cauchy-power integrals, not the functional equation; the Jacobi
+"universal quotient" is not proved, only the value formula and multiplicativity.
 
 ## Not yet
 

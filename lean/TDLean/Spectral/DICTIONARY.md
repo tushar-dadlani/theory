@@ -336,3 +336,30 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | (beyond Rocq) Selberg's formula | `SelbergRForm.SelbergSummatory`, ψ-form, R-form bound | `SumLogSq.selberg_symmetry_formula`, `selberg_psi_form`, `selberg_R_form_bound` | exact |
 | `sum2 n` (full) | `0 ≤ n ∧ ∀ q ≡ 3 (4), Even (v_q n)`; `Nat.eq_sq_add_sq_iff` | `SumTwoSquaresConverse.sum2_iff` | exact |
 | `roots_wave p j` | `Σ_{k : ZMod p} (w_p^j)^k = p·[p ∣ j]` | `WaveSieveSpectral.roots_wave_eq_sum_zmod` | `p ≥ 1` |
+
+## Wave 8 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `recon n B` | `(∏_{p≤B} padicNorm p n)⁻¹ = n` | `ArchimedeanConcrete.recon_eq_prod_padicNorm`, `recon_eq` | `0 < n ≤ B` |
+| (beyond Rocq) `∑ 1/n¹²` | `691π¹²/638512875`; `TDLean.Zeta.zetaSeries 12` | `BaselZeta12.zetaSeries_twelve` | exact |
+| `d3sGC` base derivative | `−(log t)³ t^{−s}` | `CD3sGCKnot.d3sGC_hasDerivAt_cpow` | `t > 0`, `s ≠ 1` |
+| `econg π a b` | equality in `ℤ[ω] ⧸ (π)` | `CEisensteinResidue.econg_iff_mk` | exact |
+| residue field at a split prime | `ZMod p ≃+* ℤ[ω] ⧸ (π)` | `CEisensteinResidue.residueEquiv` | `N(π) = p` prime |
+| `eassoc`; `aperm` | `Associated`; `Multiset.Rel Associated` | `CEisensteinUnique.eassoc_iff_associated`, `aperm_iff_rel` | exact |
+| Cauchy-power integral, Lipschitz in the pole | `LipschitzOnWith` of `p ↦ ∮ g/(z−p)^{m+1}` | `CFEChainCont.pole_lipschitzOnWith` | `ρ < R`, sharp constant |
+| `goursat` (`Hhol`) | `Differentiable ℂ h → tri_int h = 0`; rectangles; star-shaped regions | `CGoursat.goursat_of_differentiable`, `goursat_rect`, `goursat_starAboutZero` | exact |
+| `zetaC s` | `TDLean.Zeta.zetaCont s` | `CZeta.zetaC_eq_zetaCont` | `Re s > 0`, `s ≠ 1` |
+| `dirichlet_1_mod_4` | `Nat.exists_prime_gt_modEq_one`; `{q prime : q % 4 = 1}` infinite | `DirichletMod4.infinite_primes_one_mod_four` | exact |
+| `Tsum` (Eisenstein); `legendre_eisenstein` | `ReciprocityCount.fsum`; `ZMod.eisenstein_lemma` | `EisensteinLemma.Tsum_eq_fsum`, `legendre_eisenstein_mathlib` | odd `a` necessary |
+| Gaussian cosine transform `F` | `∫ e^{−πx²} cos(2πxξ) = e^{−πξ²}`; `𝓕 exp_pi = exp_pi` | `GaussFourier.cosine_transform_exp_pi`, `fourier_exp_pi` | exact (closes Rocq's open step) |
+| parameter-Leibniz | `HasDerivAt (v ↦ ∫ x in a..b, phi v x)` | `LeibnizInterval.leibniz_eventually` | local bound |
+| `jacobi ps a` | `jacobiSym a (∏ ps)`; `jacobiHom : ℕ →* SignType` | `JacobiMonoidHom.jacobi_val_eq_jacobiSym` | odd primes |
+| `euler_subtrace` limit | `Σ_k ⟪Z_s b_{p^k}, b_{p^k}⟫ = (1 − p^{−s})⁻¹` | `Ell2Euler.hasSum_inner_zetaOp_prime_powers` | `p ≥ 2`, `s > 0` |
+| `euler_product_zeta` limit (general `s`) | `Re zetaSeries s`; mathlib `eulerProduct_completely_multiplicative` | `EulerProductZetaCont.euler_product_zetaSeries` | real `s > 1` |
+| `Dop` (Ell2SpectralTriple) | `diag (log n)`, unbounded; `[D, crea p] = log p · crea p` | `Ell2SpectralTriple.Dop_crea_commutator`, `Dop_unbounded` | not a spectral triple |
+| `emb p` | `(IntPoly.toPoly p).map (Int.castRingHom ℚ)`, injective | `QPolyEmbed.toPoly_emb` | exact |
+| `qsqfree M` | `Squarefree (toPoly M)` ↔ `Separable` | `QPolySqfree.qsqfree_iff_squarefree`, `qsqfree_iff_separable` | exact |
+| `q3even n` | `∀ q ≡ 3 (4) prime, Even (padicValInt q n)` | `TwoSquaresFull.q3even_iff_padicValInt` | `n ≠ 0` |
+| `two_squares_iff` | `Nat.eq_sq_add_sq_iff` | `TwoSquaresFull.two_squares_iff_of_nonneg` | `0 ≤ n` (fails at `−1`) |
+| `mu_conv_g`; `Wsum_eval` | `μ * 2(log − ζ) = 2(Λ − 1)`; `= 2 Σ Λ(n)/n − 2` | `WsumEval.moebius_mul_gArith`, `Wsum_eval_arith` | `N ≥ 1` |

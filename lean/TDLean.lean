@@ -526,4 +526,28 @@ import TDLean.Spectral.SumTwoSquaresConverse
 import TDLean.Spectral.SymHyperbola
 import TDLean.Spectral.WaveSieveSpectral
 
+-- Spectral theory -- wave 8 of `spectral-theory/`
+import TDLean.Spectral.ArchimedeanConcrete
+import TDLean.Spectral.BaselZeta12
+import TDLean.Spectral.CD3sGCKnot
+import TDLean.Spectral.CEisensteinResidue
+import TDLean.Spectral.CEisensteinUnique
+import TDLean.Spectral.CFEChainCont
+import TDLean.Spectral.CGoursat
+import TDLean.Spectral.CZeta
+import TDLean.Spectral.DirichletMod4
+import TDLean.Spectral.EisensteinLemma
+import TDLean.Spectral.Ell2Euler
+import TDLean.Spectral.Ell2SpectralTriple
+import TDLean.Spectral.EulerProductZetaCont
+import TDLean.Spectral.GaussCauchy
+import TDLean.Spectral.GaussDeriv
+import TDLean.Spectral.GaussFourier
+import TDLean.Spectral.JacobiMonoidHom
+import TDLean.Spectral.LeibnizInterval
+import TDLean.Spectral.QPolyEmbed
+import TDLean.Spectral.QPolySqfree
+import TDLean.Spectral.TwoSquaresFull
+import TDLean.Spectral.WsumEval
+
 import TDLean.Audit
