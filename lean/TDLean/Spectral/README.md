@@ -8,7 +8,8 @@ imports are all done. Headlines are in `TDLean/Audit.lean`.
 
 **Wave 1**: the foundation layer and every file that imports nothing else from the
 repository — 99 Rocq files, 1,174 results. **Wave 2**: the 88 files whose imports were all
-in wave 1 — 868 results. Together 187 files and 2,042 results, none pending.
+in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. Together 250 files and 2,685
+results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -86,6 +87,22 @@ ML bounds 2 → 1); the remaining names that sound like ζ/RH (`BerryKeating`,
 `BitCountContrast`, `PrimorialRiemann`, `MobiusReciprocal`) are elementary identities, said
 so in their headers. New bridges are in `DICTIONARY.md` ("Wave 2 additions").
 
+## Wave 3 findings
+
+Nothing in wave 3 is false or vacuous. Highlights: Goursat for entire functions
+(`CGoursatFTC.tri_int_eq_zero_of_differentiable`, through the repository's radial
+primitive); `ConstructivePi.constructive_pi_eq_pi` — the identification the Rocq file lists
+as "not formalized" (Rocq's constructive version stays stronger on axioms); the Rocq
+`gtermC` is `TDLean.Zeta.zetaDiff` for every complex `s ≠ 1`, with the sharp bound for
+`Re s ≥ 0`; `ChebyshevBound` gives `ψ(x) ≤ (2 log 2 + 2)x` for real `x`, sharper than the
+repository's earlier constant (≈3.39 vs ≈59); the existence half of unique factorization
+(`PrimeFactorizationN`) and the greatest-ness of the polynomial gcd (`QPolyGcd`), both open
+in Rocq; `ZMod n ≃* WithZero G` iff `n` is prime; a constructive Riemann-integrability
+witness for continuous functions (the converse bridge wave 1 lacked); `MellinElem` (deferred
+in wave 1). Names that sound physical are elementary and say so: `MassGapQ` is the spectral
+gap 1/3 of an 8-state averaging walk; `LandauerQ`'s "heat" is the drop in a sum of squares;
+the Berry–Keating files are 2×2 Pauli matrices and a formal power-series algebra.
+
 ## Not yet
 
-`MellinElem.v` and the remaining 829 files, in waves from the frontier (63 ready).
+The remaining 766 files, in waves from the frontier (55 ready).

@@ -96,8 +96,8 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 * Coq's `Cpw`, `Rpower`, `ln` statements hold for all real bases only because `ln = 0` on
   `(-∞, 0]`; for `c ≤ 0` they are not statements about a complex power.
 * Coq's `Cseries_cv` is conditional (partial-sum) convergence, not mathlib's `HasSum`.
-* Not ported (outside the closure budget): `MellinElem.v` (only `pint1_le_improper` was
-  used; re-proved as `CImproperIntegral.pint1_le_improper`).
+* `MellinElem.v` was deferred in wave 1 and ported in wave 3; its `pint1_le_improper` is
+  `CImproperIntegral.pint1_le_improper` through `ImproperCv1_iff`.
 
 ## Wave 2 additions
 
@@ -121,3 +121,47 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `pabs` | `padicNorm` | `Padic.padicNorm_pow_eq_pabs` | exact |
 | `grouplike` | `IsGroupLikeElem` on `MonoidAlgebra` | `GroupLike.grouplike_iff_isGroupLikeElem` | exact |
 | `Op` (poset opens) | `IsOpen` (Alexandrov / `Topology.IsUpperSet`) | `PosetTopology.Op_iff_isOpen` | exact |
+
+## Wave 3 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `Peval` | `(toPoly p).eval` | `BaselVieta.Peval_eq_eval` | exact |
+| `nth i p 0` | `(toPoly p).coeff i` | `BaselVieta.coeff_toPoly` | exact |
+| `PFR rs` | `∏ (X − C r)` | `BaselVieta.toPoly_PFR` | exact |
+| `Eis`, `enorm` | `QuadraticAlgebra ℤ (-1) (-1)`, its norm | `CEisenstein.toQA`, `enorm_eq_norm` | exact |
+| `Elt` (BerryKeatingFree) | contains `FreeAlgebra ℂ gen` | `BerryKeatingFree.ofFree` | one-way (injective, not surjective) |
+| `Cderiv_fun` | `deriv` | `CDescription.Cderiv_fun_eq_deriv` | exact |
+| arc angle reduction | `toIcoMod` | `CCircleBound.arc_reduce_toIcoMod` | exact |
+| `ZIdvd` | `∣` on `GaussianInt` | `GaussianGCD.ZIdvd_iff_dvd` | exact |
+| Bézout gcd | `EuclideanDomain.gcd`/`gcdA`/`gcdB` | `GaussianGCD.ZI_bezout_mathlib`, `ZI_bezout_associated` | exact, up to units |
+| `Sym`/`op`/`val` (INFMonoid) | `NumberTheory.Sym3`, `SignType`, `SignType.castHom` | `INFMonoid.op_eq`, `val_eq_symVal`, `toZMod3` | exact |
+| `cgp`, `madd`, `msub` | `=`, `+`, `-` in `ZMod p`, read with `.val` | `CycIndex.cgp_iff`, `madd_eq_val`, `msub_eq_val` | exact (`msub`: b ≤ p) |
+| `e i` | `lp.single 2 i 1` / standard `HilbertBasis` | `Ell2Basis.toL2_e`, `stdBasis_apply` | exact |
+| `two` | Sierpiński space `Prop` | `FiniteTopology.twoHomeomorphProp` | exact |
+| `Delta` | `aeval (X + C X)` into ℤ[X][X] | `HopfPoly.toPoly2_Delta` | exact |
+| `Spoly` | `p.comp (-X)` | `HopfPoly.toPoly_Spoly` | exact |
+| `constructive_pi` | `Real.pi` | `ConstructivePi.constructive_pi_eq_pi` | exact (Rocq stronger on axioms) |
+| `cpi n` | `4·Wₙ·(n+1)/(2n+1)` | `ConstructivePi.cpi_eq_wallis` | exact |
+| `improper_integral f` | `∫ x in Ioi 0, F x`, `F` a Lipschitz extension | `ImproperIntegral.improper_integral_eq_integral_Ioi` | exact |
+| `series_limit` | `tsum` | `ImproperIntegral.series_limit_eq_tsum` | exact |
+| stdlib `cos_approx`/`cos_bound` | `Real.hasSum_cos`; bound on all of ℝ | `IntervalCos.cos_approx_tendsto`, `cos_bound'` | exact |
+| `eker a u` | `(max 1 u)^a` | `MellinElem.eker_eq_Rpower` | exact |
+| `ImproperCv1 (eker a) (-/(a+1))` | `∫ x in Ioi 1, x^a = -(a+1)⁻¹` | `MellinElem.eker_improper_Ioi` | exact for `a < -1` |
+| `logb` | `Real.logb` | `LogBaseChange.logb_coq_eq` | positive arguments |
+| `conv` / `qconv` | `(toPoly p * toPoly q).coeff i` | `PolyMonic.conv_eq_coeff_mul` / `QPolyMul.qconv_eq_coeff_mul` | exact |
+| `pdivmod` | `/ₘ`, `%ₘ` on ℤ[X] | `PolyDivComp.pdivmod_eq_divByMonic` | exact for monic g, `1 ≤ d` |
+| `qdivides` | `∣` in ℚ[X] | `QPolyGcd.qdivides_iff_dvd` | exact |
+| `qeuclid` | `EuclideanDomain.gcd` on ℚ[X] | `QPolyGcd.qeuclid_associated_gcd` | up to `Associated`, `qdeg g < fuel` |
+| `agree_upto (digits X) (digits Y) (k+1)` | `‖X − Y‖ ≤ p^(−k)` in `ℤ_[p]` | `PadicMetric.agree_digits_succ_iff_norm_le` | exact, p prime |
+| `Zopp` | negation on `Zp p` / `ℤ_[p]` | `PadicRingOpp.Zopp_eq_neg`, `zpEquivPadicInt_Zopp` | exact |
+| `code ps ks` | `codeN`; `Nat.factorization` | `PrimeFactorizationN.code_natCast`, `codeN_factorization` | exact, distinct primes |
+| `primor` | `primorial p_n` | `PrimorialEuler.primor_nth_prime_succ` | when `P = Nat.nth Nat.Prime` |
+| `Rls (divisors m) f` | `∑ d ∈ Nat.divisors m, f d` | `RealMobius.Rls_divisors` | exact |
+| `heatstep` (LandauerQ) | `heatMatrix *ᵥ ·`, Hermitian | `LandauerQ.heatstep_eq_mulVec` | exact |
+| `Riemann_integrable f a b` | ⇐ `ContinuousOn f (Icc a b)`, `a ≤ b` | `RiemannSumGeneral.riemann_integrable_of_continuousOn` | converse direction for continuous `f` (builds the witness) |
+| `ord p a` | `orderOf (a : ZMod p)` | `ZmodOrder.ord_eq_orderOf` | `1 ≤ a ≤ p − 1` |
+| `Rp`/`Up`/`phi` | `ZMod p` / `(ZMod p)ˣ` / `withZeroUnitsEquiv` | `ZmodMultMonoid.phiEquiv_eq_zmodPrimeEquiv` | exact, p prime |
+| per-prime `dconv` | Dirichlet convolution at `p^n` | `VonMangoldt.dconv_eq_mul_apply` | exact |
+| `gtermC s n` | `TDLean.Zeta.zetaDiff s n` | `CZetaTerm.gtermC_eq_zetaDiff` | exact, complex `s ≠ 1` |
+| `carc c r` | `circleMap c r` | `CWindingCenter.carc_eq_circleMap` | exact |
