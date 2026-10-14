@@ -6,6 +6,7 @@
 use anyhow::{Result, bail};
 use serde_json::{Map, Value, json};
 
+use crate::graph;
 use crate::index::{Index, Paths};
 
 fn ladders(paths: &Paths) -> Result<Map<String, Value>> {
@@ -100,6 +101,31 @@ pub fn picture(ix: &Index, paths: &Paths) -> Result<String> {
                 counts.join(", ")),
         String::new(),
     ];
+    let (theories, areas) = graph::overview(ix);
+    out.extend([
+        "## The theory map".to_string(),
+        String::new(),
+        "Hexagons are theories: ours (blue) and the mathlib classes the library assumes".to_string(),
+        "(orange), with inheritance between them (transitively reduced). Boxes are our specific".to_string(),
+        "constructions; edges between our theories are translations; rounded nodes are types".to_string(),
+        "given an instance. Explore it with the `theories`, `theory`, `connect` and".to_string(),
+        "`neighborhood` tools.".to_string(),
+        String::new(),
+        "```mermaid".to_string(),
+        theories,
+        "```".to_string(),
+        String::new(),
+        "## The area map".to_string(),
+        String::new(),
+        "Which parts of the library build on which: an edge A → B labelled n means n uses of".to_string(),
+        "B's declarations in A's. In each box: the number of declarations, the classes its".to_string(),
+        "results are stated for, and the mathlib concepts its statements mention most.".to_string(),
+        String::new(),
+        "```mermaid".to_string(),
+        areas,
+        "```".to_string(),
+        String::new(),
+    ]);
     for key in ladders(paths)?.keys() {
         let g = ladder(ix, paths, key)?;
         out.push(format!("## {}", g["title"].as_str().unwrap_or(key)));

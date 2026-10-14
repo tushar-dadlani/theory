@@ -11,6 +11,7 @@ use serde::Deserialize;
 use serde_json::Value;
 
 use crate::check;
+use crate::graph::Graph;
 use crate::index::{self, Index, Paths};
 use crate::picture;
 
@@ -130,8 +131,93 @@ pub struct LadderArgs {
     key: Option<String>,
 }
 
+#[derive(Deserialize, JsonSchema)]
+pub struct TheoriesArgs {
+    /// Include every theory in the extends-closure, not just those the library assumes,
+    /// instantiates or defines (default false).
+    all: Option<bool>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct TheoryArgs {
+    /// A structure or class: full name or last components, e.g. "Field", "Omega.Alg".
+    name: String,
+    /// Maximum results listed under holds_for_every_model (default 20).
+    limit: Option<usize>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ConnectArgs {
+    /// A theory, declaration or mathlib concept (full name or unique suffix).
+    from: String,
+    /// A theory, declaration or mathlib concept.
+    to: String,
+    /// Ignore proof dependencies (`uses`); connect only through structure (default false).
+    structural_only: Option<bool>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct NeighborhoodArgs {
+    /// A theory, declaration or mathlib concept.
+    name: String,
+    /// Hops (default 1).
+    depth: Option<usize>,
+    /// Edges followed from any one node, structural ones first (default 25).
+    per_node: Option<usize>,
+    /// Only these edge kinds: extends, instance, equiv, hom, operation, translation,
+    /// construction, from, assumes, mentions, uses (default all).
+    edges: Option<Vec<String>>,
+}
+
 #[tool_router]
 impl TdServer {
+    #[tool(description = "The map of theories (structures and classes): ours, and the mathlib \
+        ones the library assumes or instantiates. For each: what it extends, number of models \
+        (declarations inhabiting it), results assuming it, and results holding for every model \
+        (including those inherited from what it extends).")]
+    async fn theories(&self, Parameters(a): Parameters<TheoriesArgs>) -> Result<CallToolResult, McpError> {
+        match self.index() {
+            Ok(ix) => ok(Graph::new(&ix).theories(a.all.unwrap_or(false))),
+            Err(e) => fail(e),
+        }
+    }
+
+    #[tool(description = "One theory (structure/class): fields, what it extends (and all \
+        ancestors), what extends it, its models grouped by role (instance, equiv, hom, \
+        operation, translation, construction), the results that hold for every model -- \
+        those assuming it or anything it extends, e.g. every CommRing result holds for every \
+        Field -- and the theories below it with results only for those models.")]
+    async fn theory(&self, Parameters(a): Parameters<TheoryArgs>) -> Result<CallToolResult, McpError> {
+        match self.index().and_then(|ix| Graph::new(&ix).theory_info(&a.name, a.limit.unwrap_or(20))) {
+            Ok(v) => ok(v),
+            Err(e) => fail(e),
+        }
+    }
+
+    #[tool(description = "How two things connect: the cheapest path between two theories, \
+        declarations or mathlib concepts through extends, instance/equiv/hom/operation/\
+        translation/construction, assumes, mentions and uses edges (either direction). \
+        Passing through hubs like Real costs more, so the path favours specific mathematics. \
+        Returns the path, each step's edge, and a Mermaid diagram.")]
+    async fn connect(&self, Parameters(a): Parameters<ConnectArgs>) -> Result<CallToolResult, McpError> {
+        match self.index().and_then(|ix| Graph::new(&ix).connect(&a.from, &a.to, a.structural_only.unwrap_or(false))) {
+            Ok(v) => ok(v),
+            Err(e) => fail(e),
+        }
+    }
+
+    #[tool(description = "The theory graph around one node (theory, declaration or mathlib \
+        concept) up to a number of hops: nodes with their kind, labelled edges, and a Mermaid \
+        diagram. Hubs are capped (per_node), structural edges first; filter by edge kind.")]
+    async fn neighborhood(&self, Parameters(a): Parameters<NeighborhoodArgs>) -> Result<CallToolResult, McpError> {
+        let labels = a.edges.unwrap_or_default();
+        match self.index().and_then(|ix| Graph::new(&ix).neighborhood(&a.name, a.depth.unwrap_or(1),
+                                                                     a.per_node.unwrap_or(25), &labels)) {
+            Ok(v) => ok(v),
+            Err(e) => fail(e),
+        }
+    }
+
     #[tool(description = "Find declarations by words in their name, docstring or Lean type. \
         Returns name, kind, Lean type, trust label, file, line and the docstring's first paragraph.")]
     async fn search(&self, Parameters(a): Parameters<SearchArgs>) -> Result<CallToolResult, McpError> {

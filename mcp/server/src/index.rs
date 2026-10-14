@@ -87,6 +87,14 @@ pub struct Decl {
     pub mentions: Vec<String>,
 }
 
+impl Decl {
+    /// The Lean type, cut to a readable length for listings.
+    pub fn type_short(&self) -> String {
+        let t: String = self.ty.split_whitespace().collect::<Vec<_>>().join(" ");
+        if t.chars().count() > 160 { t.chars().take(160).collect::<String>() + " …" } else { t }
+    }
+}
+
 /// A structure or class: one of ours, or a mathlib one our declarations reach.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Theory {

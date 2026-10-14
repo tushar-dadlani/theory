@@ -8,6 +8,117 @@ Quot.sound. Grey dashed: not formalized yet.
 
 Library: 966 declarations in 84 modules; 966 kernel-checked.
 
+## The theory map
+
+Hexagons are theories: ours (blue) and the mathlib classes the library assumes
+(orange), with inheritance between them (transitively reduced). Boxes are our specific
+constructions; edges between our theories are translations; rounded nodes are types
+given an instance. Explore it with the `theories`, `theory`, `connect` and
+`neighborhood` tools.
+
+```mermaid
+flowchart BT
+  t0{{"AddCommMonoid<br/><i>assumed by 1</i>"}}:::mathlib
+  t1{{"CommGroup<br/><i>assumed by 1</i>"}}:::mathlib
+  t2{{"CommMonoid<br/><i>assumed by 2</i>"}}:::mathlib
+  t3{{"CommRing<br/><i>assumed by 91</i>"}}:::mathlib
+  t4{{"Fact<br/><i>assumed by 6</i>"}}:::mathlib
+  t5{{"Field<br/><i>assumed by 28</i>"}}:::mathlib
+  t6{{"Fintype<br/><i>assumed by 60</i>"}}:::mathlib
+  t7{{"Group<br/><i>assumed by 11</i>"}}:::mathlib
+  t8{{"Monad"}}:::mathlib
+  t9{{"Ring<br/><i>assumed by 9</i>"}}:::mathlib
+  t10{{"Semiring<br/><i>assumed by 1</i>"}}:::mathlib
+  t11{{"Float.RoundModel"}}:::ours
+  t12{{"IO.Schedule"}}:::ours
+  t13{{"Inference.Bilinear"}}:::ours
+  t14{{"Inference.Costed"}}:::ours
+  t15{{"Omega.Alg<br/><i>ops: powM, reindex, restrict, map, kron, degen, restrictBD, kronBD, subst, cyc</i>"}}:::ours
+  t16{{"Omega.LinApprox"}}:::ours
+  t17{{"Omega.QuadDS"}}:::ours
+  t1 -->|extends| t7
+  t1 -->|extends| t2
+  t3 -->|extends| t2
+  t3 -->|extends| t9
+  t5 -->|extends| t3
+  t9 -->|extends| t10
+  t10 -->|extends| t0
+  c0["Float.nearest<br/><i></i>"]:::decl
+  c0 -->|construction| t11
+  c1["Float.strassenR<br/><i>ℝ Fin 2 Fin 2 Fin 2 Fin 7</i>"]:::decl
+  c1 -->|construction| t15
+  c2(["T.idx"]):::concept
+  c2 -->|instance| t6
+  c3["IO.tinySchedule<br/><i>Fin 1 Fin 1 Fin 1</i>"]:::decl
+  c3 -->|construction| t12
+  c4["Inference.Bilinear.naive2<br/><i>2 2 2 8</i>"]:::decl
+  c4 -->|construction| t13
+  c5["Inference.Bilinear.strassen<br/><i>2 2 2 7</i>"]:::decl
+  c5 -->|construction| t13
+  c6(["Inference.Costed"]):::concept
+  c6 -->|instance| t8
+  c7["Inference.Costed.tick<br/><i>Unit</i>"]:::decl
+  c7 -->|construction| t14
+  c8["Inference.dot<br/><i>ℤ</i>"]:::decl
+  c8 -->|construction| t14
+  c9["Inference.matVec<br/><i>List ℤ</i>"]:::decl
+  c9 -->|construction| t14
+  c10["Inference.forward<br/><i>List ℤ</i>"]:::decl
+  c10 -->|construction| t14
+  c11(["WithZero α"]):::concept
+  c11 -->|instance| t6
+  c12["Omega.Alg.naive<br/><i>K I J L I × J × L</i>"]:::decl
+  c12 -->|construction| t15
+  t16 -->|"toAlg"| t15
+  c13["Omega.bini322<br/><i>3 2 2 10</i>"]:::decl
+  c13 -->|construction| t16
+  t17 -->|"toAlg"| t15
+  c14["Omega.schonhage<br/><i>4 9 4 17</i>"]:::decl
+  c14 -->|construction| t17
+  classDef ours fill:#d4e4f7,stroke:#2a4f7a
+  classDef mathlib fill:#f7ecd4,stroke:#a73
+  classDef decl fill:#d4f7d4,stroke:#2a7a2a
+  classDef concept fill:#eee,stroke:#999
+  classDef focus fill:#f7d4f0,stroke:#93a,stroke-width:2px
+  classDef area fill:#fff,stroke:#333,stroke-width:2px
+```
+
+## The area map
+
+Which parts of the library build on which: an edge A → B labelled n means n uses of
+B's declarations in A's. In each box: the number of declarations, the classes its
+results are stated for, and the mathlib concepts its statements mention most.
+
+```mermaid
+flowchart BT
+  a0["<b>FE</b> · 139<br/><i>about</i> Complex, Real, Complex.ofReal, Complex.re"]:::area
+  a1["<b>Float</b> · 27<br/><i>for every</i> Fintype<br/><i>about</i> Real, abs, Finset.sum, Finset.univ"]:::area
+  a2["<b>Fourier</b> · 28<br/><i>for every</i> CommRing, Fintype<br/><i>about</i> Matrix, Matrix.mulVec"]:::area
+  a3["<b>IO</b> · 36<br/><i>for every</i> Fintype<br/><i>about</i> Finset, Finset.card, Fintype.card, Finset.image"]:::area
+  a4["<b>Inference</b> · 68<br/><i>for every</i> Group, Ring, Fintype<br/><i>about</i> Matrix, Finset.sum, abs, Finset.univ"]:::area
+  a5["<b>MonoidAlgebra</b> · 22<br/><i>for every</i> Fact, Fintype<br/><i>about</i> Nat.Prime, ZMod, SignType, Units"]:::area
+  a6["<b>Newman</b> · 134<br/><i>about</i> Complex, Real, Set, Complex.ofReal"]:::area
+  a7["<b>Numeric</b> · 6<br/><i>about</i> Real, Complex, MeasureTheory.MeasureSpace.volume, Norm.norm"]:::area
+  a8["<b>Omega</b> · 146<br/><i>for every</i> Fintype, CommRing, Field<br/><i>about</i> Polynomial, Real, Finset.univ, Real.logb"]:::area
+  a9["<b>Operator</b> · 109<br/><i>about</i> Complex, PNat, AddSubgroup.zmultiples, PNat.val"]:::area
+  a10["<b>PNT</b> · 105<br/><i>about</i> Real, Complex, Complex.ofReal, MeasureTheory.MeasureSpace.volume"]:::area
+  a11["<b>Zeta</b> · 146<br/><i>about</i> Complex, Real, Complex.re, Complex.ofReal"]:::area
+  a0 -->|33| a11
+  a1 -->|13| a4
+  a1 -->|26| a8
+  a2 -->|15| a4
+  a8 -->|7| a4
+  a9 -->|9| a11
+  a10 -->|19| a6
+  a10 -->|25| a11
+  classDef ours fill:#d4e4f7,stroke:#2a4f7a
+  classDef mathlib fill:#f7ecd4,stroke:#a73
+  classDef decl fill:#d4f7d4,stroke:#2a7a2a
+  classDef concept fill:#eee,stroke:#999
+  classDef focus fill:#f7d4f0,stroke:#93a,stroke-width:2px
+  classDef area fill:#fff,stroke:#333,stroke-width:2px
+```
+
 ## The ω ladder: the matrix multiplication exponent
 
 ```mermaid

@@ -9,6 +9,7 @@
 //! The repository root is `TD_ROOT` if set, else the worktree the binary was built in.
 
 mod check;
+mod graph;
 mod index;
 mod inventory;
 mod picture;
@@ -81,6 +82,28 @@ async fn selftest() -> Result<()> {
 
     let l = call("ladder", json!({"key": "io"})).await?;
     println!("ladder io edges: {}", l["edges"]);
+
+    let t = call("theories", json!({})).await?;
+    let ours: Vec<&str> = t["theories"].as_array().map(|a| a.iter()
+        .filter(|x| x["ours"] == true).filter_map(|x| x["name"].as_str()).collect()).unwrap_or_default();
+    println!("theories (ours): {ours:?}");
+
+    let th = call("theory", json!({"name": "Field", "limit": 3})).await?;
+    println!("theory Field: extends {} | holds for every field: {} via {}", th["extends"],
+             th["holds_for_every_model"]["count"], th["holds_for_every_model"]["via"]);
+    let th = call("theory", json!({"name": "Omega.Alg"})).await?;
+    let roles: Vec<String> = th["models"].as_object().map(|m| m.iter()
+        .map(|(k, v)| format!("{k}:{}", v.as_array().map_or(0, |a| a.len()))).collect()).unwrap_or_default();
+    println!("theory Omega.Alg: models {roles:?}");
+
+    let p = call("connect", json!({"from": "Bilinear.strassen", "to": "omega_lt_schonhage"})).await?;
+    let path: Vec<&str> = p["path"].as_array().map(|a| a.iter()
+        .filter_map(|x| x["name"].as_str()).collect()).unwrap_or_default();
+    println!("connect strassen → omega_lt_schonhage: {path:?}");
+
+    let nb = call("neighborhood", json!({"name": "Omega.QuadDS", "depth": 1})).await?;
+    println!("neighborhood Omega.QuadDS: {} nodes, {} edges",
+             nb["nodes"].as_array().map_or(0, |a| a.len()), nb["edges"].as_array().map_or(0, |a| a.len()));
 
     let c = call("check", json!({"code": "open TDLean.Omega in\n\
         theorem omega_lt_2_6 {K : Type} [Field K] : omega K < 2.6 := by\n  \

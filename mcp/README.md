@@ -24,6 +24,10 @@ trust label.
 | `check_bilinear(n, m, p, U, V, W)` | Brent equations in Python, then a generated Lean certificate checked by `decide +kernel`: the scheme computes A·B over every ring |
 | `ladder(key)` | a curated chain of headline results (`ladders.json`) as a graph, edges computed from Lean |
 | `rebuild_index()` | re-extract the index after new modules are built |
+| `theories(all?)` | the map of theories: ours and the mathlib classes we assume or instantiate; models, results, results for every model |
+| `theory(name)` | one theory: extends / ancestors / extended_by, models by role, results holding for every model (inherited: every `CommRing` result holds for every `Field`), results only for some models |
+| `connect(from, to, structural_only?)` | cheapest path between two theories / declarations / concepts, hubs like `Real` penalised; Mermaid |
+| `neighborhood(name, depth?, per_node?, edges?)` | the graph around a node, edge kinds filterable; Mermaid |
 
 ## Running it
 
@@ -51,7 +55,8 @@ in. `check` costs one Lean process importing the library (~20 s on an idle machi
 | `ExportIndex.lean.body` | Lean meta-program: every `TDLean.*` declaration with type, docstring, lines, `collectAxioms`, direct dependencies, and its place in the theory graph (below) |
 | `server/src/index.rs` | runs the exporter (default: all of `lean/TDLean`), adds `used_by` and trust labels; `search`, `statement`, `depends` |
 | `server/src/check.rs` | `check` (Lean subprocess, per-run axiom marker, timeout) and `check_bilinear` |
-| `server/src/picture.rs` | ladders as transitively reduced dependency graphs, Mermaid |
+| `server/src/graph.rs` | the theory graph over the index: `theories`, `theory`, `connect`, `neighborhood`, and the overview diagrams |
+| `server/src/picture.rs` | ladders as transitively reduced dependency graphs, plus the theory map and area map, Mermaid |
 | `server/src/inventory.rs` | per-directory Coq baseline for the migration |
 | `server/src/server.rs` | the MCP endpoints |
 | `server/src/main.rs` | subcommands, and the `selftest` MCP client |
@@ -87,7 +92,7 @@ neither a class nor a map (a real number is a `Real`) is a value, not a model, a
 Decidability instances are left out of `assumes`. The full export takes ~13 min.
 
 Not yet: a persistent Lean process (each `check` re-imports the library), a `goals` tool
-for step-by-step proving, server tools over the theory graph, and the `-- ORACLE:` comments
+for step-by-step proving, and the `-- ORACLE:` comments
 (Lean ↔ Coq cross-verification links) as edges.
 
 ## Migration: one engine
