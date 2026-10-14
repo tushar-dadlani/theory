@@ -495,4 +495,35 @@ import TDLean.Spectral.SelbergRForm
 import TDLean.Spectral.SelbergSum
 import TDLean.Spectral.TauberianBlock
 
+-- Spectral theory -- wave 7 of `spectral-theory/` (Selberg symmetry formula)
+import TDLean.Spectral.ArchimedeanCompletion
+import TDLean.Spectral.BaselZeta10
+import TDLean.Spectral.CClampCont
+import TDLean.Spectral.CDerivCoeffDom
+import TDLean.Spectral.CEisensteinInert
+import TDLean.Spectral.CEisensteinSplit
+import TDLean.Spectral.CEisensteinUFD
+import TDLean.Spectral.CGoursatAffine
+import TDLean.Spectral.CHyperbolaSwap
+import TDLean.Spectral.CIntegralDLin
+import TDLean.Spectral.CZetaDeriv3
+import TDLean.Spectral.CZetaDeriv5
+import TDLean.Spectral.Ell2Basel
+import TDLean.Spectral.Ell2Partition
+import TDLean.Spectral.Ell2ZetaCont
+import TDLean.Spectral.GaussLemma
+import TDLean.Spectral.GaussPiValue
+import TDLean.Spectral.LegendreMonoidHom
+import TDLean.Spectral.MobiusMertens
+import TDLean.Spectral.OrderPrimeMod
+import TDLean.Spectral.PrimorialInfinity
+import TDLean.Spectral.ProfiniteLimits
+import TDLean.Spectral.QPolyDeriv
+import TDLean.Spectral.ReciprocityCount
+import TDLean.Spectral.Slog2Swap
+import TDLean.Spectral.SumLogSq
+import TDLean.Spectral.SumTwoSquaresConverse
+import TDLean.Spectral.SymHyperbola
+import TDLean.Spectral.WaveSieveSpectral
+
 import TDLean.Audit

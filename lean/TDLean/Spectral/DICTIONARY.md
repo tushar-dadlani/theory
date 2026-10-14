@@ -297,10 +297,42 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `gamma_bounds` | `γ ∈ [0.5765495, 0.5774830]` | `GammaConst.eulerMascheroniConstant_bounds` | exact |
 | `Psiform N` | `ψ(N) log N + Σ_{d≤N} Λ(d) ψ(N/d)` (`TDLean.PNT.psi`) | `SelbergRForm.Psiform_eq_PNT` | exact |
 | `Psiform N` vs `Σ Lam2` | `Σ_{n≤N} Lam2 n + Σ Λ(n) log(N/n)`, gap in `[0, Kup·N]` | `SelbergRForm.Psiform_eq_sum_Lam2`, `sum_vonMangoldt_log_div_le` | exact |
-| Selberg's summatory formula | `SelbergRForm.SelbergSummatory` — a `Prop`, **unproved** in Rocq and Lean | `SelbergRForm.selberg_forms_iff` (↔ ψ-form) | statement only |
+| Selberg's summatory formula | `SelbergRForm.SelbergSummatory` (↔ ψ-form, `selberg_forms_iff`) | **proved**: `SumLogSq.selberg_symmetry_formula` (wave 7) | exact; not in Rocq |
 | `∫_a^b tint` | `∫_{log a}^{log b} TDLean.PNT.fNewman` | `TauberianBlock.tint_integral_eq_fNewman` | `0 < a ≤ b` |
 | `mu2 a b`; `M2 (Lsum …)` | `μ(p^a q^b)`; `Λ(p^i q^j)` via the incidence μ of `ℕ × ℕ` | `ProductMobius.mu2_eq_moebius`, `vonMangoldt_eq_M2` | distinct primes |
 | `compW p` | ring hom `lim ZMod (n!) →+* ℤ_[p]` | `ProfiniteBridge.zhatToPadic` | `p` prime |
 | `Phi p` on `InvLim ≃o ℕ∞` | `k ↦ p^k`, `⊤ ↦ 0` in `ℤ_[p]` | `ProfiniteBridge.padic_Phi_coe`, `padic_Phi_top` | `p` prime |
 | CRT split of `code (p::ps) (k::ks)` | `ZMod n ≃+* ZMod (p^k) × ZMod m`; `#ZMod (p^k) = |n|_p⁻¹` | `LocalGlobalCompat.crtLocal`, `card_local_eq_inv_padicNorm` | natural primes |
 | `SWl (primorial_primes k) n ≠ 0` | `Nat.Coprime (primorial p_k) n` | `PrimorialWaveSieve.SW_nonzero_iff_coprime_primorial` | exact |
+
+## Wave 7 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| (beyond Rocq) `∑ 1/n¹⁰` | `π¹⁰/93555`; `TDLean.Zeta.zetaSeries 10` | `BaselZeta10.zetaSeries_ten` | exact |
+| `clampw R w₀` | `LipschitzWith 1` (Rocq states 2) | `CClampCont.clampw_lipschitzWith_one` | `0 < R` |
+| `coeff_recur_D` | `∮ g/z^{n+1} = 2πi/n! · iteratedDeriv n g 0` | `CDerivCoeffDom.coeff_eq_iteratedDeriv_D` | `g` differentiable on a ball |
+| (beyond Rocq) rational primes in ℤ[ω] | `Prime (p : ℤ[ω]) ↔ p % 3 = 2`; `(∃ π, norm π = p) ↔ p % 3 ≠ 2` | `CEisensteinSplit.prime_natCast_iff`, `exists_norm_eq_iff` | `p` prime |
+| `exists_factorization` (ℤ[ω]) | `WfDvdMonoid` factorization; uniqueness by `factors_unique` | `CEisensteinUFD.factorization_unique` | exact |
+| `Chyperbola_swap` | `Icc`/`Nat.divisors` sums; `ArithmeticFunction ℂ` convolution | `CHyperbolaSwap.Chyperbola_swap_dirichlet` | exact |
+| `CintfD` linearity | `intervalIntegral.integral_add/_sub/_const_mul` | `CIntegralDLin.CintfD_add`, `CintfD_cmul_l` | no `a ≤ b` |
+| limit of `dgtermC_cv` | `ζ' = −1/(s−1)² + ∑ dgtermC` | `CZetaDeriv3.deriv_zetaCont` | `Re s > 0`, `s ≠ 1` |
+| `d3gtermC s n` | `deriv³ (TDLean.Zeta.zetaDiff · n) s` | `CZetaDeriv5.deriv3_zetaDiff_eq_d3gtermC` | `s ≠ 1` |
+| heat trace `Σ e^{−b log n}` limit | `Re zetaSeries b`; converges ↔ `1 < b` | `Ell2Partition.partition_function_converges_iff` | real `b` |
+| `zeta_cont s` (Ell2ZetaCont) | `TDLean.Zeta.zetaCont s` | `Ell2ZetaCont.zeta_cont_eq_zetaCont` | real `s ≠ 1` |
+| `mu` (Gauss's lemma); `legendre_gauss` | the count in `ZMod.gauss_lemma` | `GaussLemma.mu_eq_card`, `legendre_gauss_of_mathlib` | odd prime, `p ∤ a` |
+| `ord q (a mod q)` | `orderOf (a : ZMod q)` | `OrderPrimeMod.ord_mod_eq_orderOf` | `q` prime, `q ∤ a` |
+| `leg_sym p a` | `legendreSign p : ZMod p →*₀ SignType` (`sign ∘ quadraticChar`) | `LegendreMonoidHom.mulEquiv_leg_sym` | odd prime, every `a` |
+| `reciprocity_count` | `ZMod.sum_mul_div_add_sum_mul_div_eq_mul` | `ReciprocityCount.reciprocity_count_mathlib` | exact |
+| (beyond Rocq) Eisenstein + reciprocity from the count | `legendre p q = (−1)^{fsum p q}` | `ReciprocityCount.reciprocity_via_count` | distinct odd primes |
+| `conv_swap` | `Σ μ(d)/d · Ginv g (N/d) = Σ (μ * g)(n)/n` | `MobiusMertens.conv_swap_arith` | exact |
+| `mob_mertens_one` | `Σ μ(d)/d · harmonic ⌊N/d⌋ = 1` (identity; no bounds) | `MobiusMertens.sum_moebius_div_mul_harmonic` | `N ≥ 1` |
+| `qderiv` | `Polynomial.derivative` on ℚ[X] | `QPolyDeriv.toPoly_qderiv` | exact |
+| `embZp p z` | `(z : ℤ_[p])` | `ProfiniteLimits.zpEquivPadicInt_embZp` | `p` prime |
+| `PrimInf` | a subsingleton (`⊤`, `0` in every `ℤ_[p]`) | `PrimorialInfinity.PrimInf.eq_primorial_infinity` | exact |
+| `Slog2 N` swapped | `Σ_{d≤N} Lam2 d · ⌊N/d⌋` | `Slog2Swap.Slog2_swap_sum` | exact |
+| `Alsq` bracket | `Σ_{m≤y} log² m = y log²y − 2y log y + 2y + E`, `E ∈ [−2, log²y − 2]` | `SumLogSq.Slog2_bracket` | `y ≥ 1` |
+| (beyond Rocq) Möbius sums | `|Σμ(d)/d| ≤ 2`, `|Σμ(d)/d·log(N/d)| ≤ 7`, `Σμ(d)/d·log²(N/d) = 2 log N + O(1)` | `SumLogSq.abs_sum_moebius_div_le`, `abs_sum_moebius_log_le`, `sum_moebius_logsq_asymp` | `N ≥ 1` |
+| (beyond Rocq) Selberg's formula | `SelbergRForm.SelbergSummatory`, ψ-form, R-form bound | `SumLogSq.selberg_symmetry_formula`, `selberg_psi_form`, `selberg_R_form_bound` | exact |
+| `sum2 n` (full) | `0 ≤ n ∧ ∀ q ≡ 3 (4), Even (v_q n)`; `Nat.eq_sq_add_sq_iff` | `SumTwoSquaresConverse.sum2_iff` | exact |
+| `roots_wave p j` | `Σ_{k : ZMod p} (w_p^j)^k = p·[p ∣ j]` | `WaveSieveSpectral.roots_wave_eq_sum_zmod` | `p ≥ 1` |

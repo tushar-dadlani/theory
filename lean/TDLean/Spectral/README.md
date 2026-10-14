@@ -9,8 +9,8 @@ imports are all done. Headlines are in `TDLean/Audit.lean`.
 **Wave 1**: the foundation layer and every file that imports nothing else from the
 repository — 99 Rocq files, 1,174 results. **Wave 2**: the 88 files whose imports were all
 in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 files — 471
-results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. Together 380 files,
-none pending. `PORTING.md` is the procedure each wave follows.
+results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
+Together 409 files and 4,083 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -145,13 +145,31 @@ coefficient formula `∮ g/z^{n+1} = 2πi/n!·g⁽ⁿ⁾(0)` (the Rocq header's 
 point spectrum is `{log p}`; `Ell2Fock`'s operators are isometries, not the CCR
 (`[a, a†] ≠ I`); γ ∈ [0.5765495, 0.5774830].
 
-**Where the Selberg route stops.** `SelbergRForm` and `SelbergSum` have the exact
-identities (`selberg_identity`, `selberg_sum_eq`, and Selberg's pointwise identity from wave
-5) and the conditional R-form. Selberg's summatory formula
-`Σ_{n≤N} (Λ(n) log n + Σ_{d∣n} Λ(d)Λ(n/d)) = 2N log N + O(N)` is stated as
-`SelbergRForm.SelbergSummatory`, a `Prop` proved equivalent to its ψ-form
-(`selberg_forms_iff`), and is proved by neither development. The repository's PNT comes from
-Newman's route (`TDLean.PNT`), not from Selberg.
+**Selberg's formula.** `SelbergRForm` and `SelbergSum` have the exact identities
+(`selberg_identity`, `selberg_sum_eq`, Selberg's pointwise identity from wave 5) and the
+conditional R-form; Selberg's summatory formula is stated there as
+`SelbergRForm.SelbergSummatory` (↔ its ψ-form, `selberg_forms_iff`). Wave 7 proves it — see
+below.
+
+## Wave 7 findings
+
+**Selberg's symmetry formula is proved** (`SumLogSq.selberg_symmetry_formula :
+SelbergRForm.SelbergSummatory`, standard axioms only):
+`∃ C, ∀ N ≥ 1, |Σ_{n≤N} (Λ(n) log n + Σ_{d∣n} Λ(d)Λ(n/d)) − 2N log N| ≤ C·N`, with Λ mathlib's
+`vonMangoldt`. The Rocq files reduce it to Möbius-sum estimates and the asymptotic of
+`Σ log² m` but prove neither; Lean proves `|Σ_{d≤N} μ(d)/d| ≤ 2`,
+`|Σ μ(d)/d·log(N/d)| ≤ 7`, `Σ μ(d)/d·log²(N/d) = 2 log N + O(1)` and the `Σ log² m` bracket,
+and assembles them. Consequences: the ψ-form, and the R-form bound `|Rform N| ≤ C·N`
+unconditionally. The Erdős–Selberg derivation of the PNT from it is not formalised; the
+repository's PNT comes from Newman's route (`TDLean.PNT`).
+
+Also: ζ(10) = π¹⁰/93555 (completing ζ(2)…ζ(10) from scratch); ζ'(s) as a series; the full
+splitting of rational primes in ℤ[ω] (`p` inert ↔ `p ≡ 2 mod 3`, 3 ramifies) and uniqueness of
+factorization there; Eisenstein's lemma and quadratic reciprocity from the Rocq lattice count
+(Rocq has only the count); the full two-squares characterisation over ℤ by valuations;
+`Xⁿ − 1` squarefree (claimed in Rocq, not proved); the clamp is 1-Lipschitz (Rocq: 2).
+Names that promise more: `WaveSieveSpectral` has no operator or spectrum;
+`Ell2Partition.partition_function_is_zeta` only shows a limit exists (Lean identifies it).
 
 ## Not yet
 

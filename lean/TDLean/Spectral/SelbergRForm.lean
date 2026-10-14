@@ -4,7 +4,9 @@
   ORACLE: spectral-theory/SelbergRForm.v
 
   WHAT IS PROVED. An exact algebraic identity and a CONDITIONAL reduction; Selberg's formula
-  itself is not proved (neither in Rocq nor here). With `ψ(N) = Σ_{n≤N} Λ(n)`,
+  itself is not proved in this file (nor in Rocq) — it is proved downstream, in
+  `SumLogSq.selberg_symmetry_formula : SelbergSummatory`, which makes the R-form bound
+  unconditional (`SumLogSq.selberg_R_form_bound`). With `ψ(N) = Σ_{n≤N} Λ(n)`,
   `R(N) = ψ(N) − N` (`SelbergEndgame.Rem`) and integer division `N/d`:
   * `Psiform N = ψ(N) log N + Σ_{d≤N} Λ(d) ψ(N/d)`,
     `Rform N = R(N) log N + Σ_{d≤N} Λ(d) R(N/d)`;
@@ -13,7 +15,7 @@
   * `Tlog_close`: `|N log N − log N!| ≤ N` for `N ≥ 1`;
   * `selberg_R_form`: IF `|Psiform N − 2N log N| ≤ C N` for all `N ≥ 1`, THEN
     `|Rform N| ≤ (C + 1) N` for all `N ≥ 1`. The hypothesis is Selberg's formula in ψ-form;
-    it is assumed, not proved. All 3 Rocq results are ported.
+    it is assumed here (and proved in `SumLogSq`). All 3 Rocq results are ported.
 
   BEYOND ROCQ (linking the ψ-form to the standard form). With `Lam2 n = Λ(n) log n +
   Σ_{d∣n} Λ(d)Λ(n/d)` (`SelbergSymmetry.Lam2`):
@@ -34,7 +36,7 @@
   mathlib's `NumberTheory.Chebyshev` is not used.
 
   FINDINGS. All true as stated; nothing vacuous (the hypothesis of `selberg_R_form` is
-  satisfiable — Selberg's theorem — but unproved here). `selberg_identity` needs no
+  satisfiable — Selberg's theorem, proved in `SumLogSq`). `selberg_identity` needs no
   hypothesis. The header's "self-improving R-form" is only the reduction above; the
   Erdős–Selberg bootstrap is absent. Lean `[propext, Classical.choice, Quot.sound]`.
 -/
@@ -154,7 +156,7 @@ theorem Psiform_eq_sum_Lam2 (N : ℕ) : Psiform N = ∑ n ∈ Icc 1 N, Lam2 n + 
 
 /-- Selberg's symmetry formula (standard summatory form, integer `N ≥ 1`):
 `|Σ_{n≤N} Λ(n) log n + Σ_{mn≤N} Λ(m)Λ(n) − 2N log N| ≤ C N` for some `C`.
-A statement, NOT proved in the repository. -/
+Proved in `TDLean.Spectral.SumLogSq` (`selberg_symmetry_formula`); not in Rocq. -/
 def SelbergSummatory : Prop :=
   ∃ C : ℝ, ∀ N : ℕ, 1 ≤ N →
     |∑ n ∈ Icc 1 N, (Λ n * Real.log n + ∑ d ∈ n.divisors, Λ d * Λ (n / d))

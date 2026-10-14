@@ -12,10 +12,11 @@
     (`dconv_dsum`) and `Rls_add`.
   All 5 Rocq results are ported with their names.
 
-  NOT PROVED (neither in Rocq nor here): the summatory Selberg symmetry formula
+  Not proved in this file (nor in Rocq): the summatory Selberg symmetry formula
   `Σ_{n≤x} Λ(n) log n + Σ_{mn≤x} Λ(m)Λ(n) = 2x log x + O(x)`. Its analytic half — bounds on
-  `Σ_{d≤x} μ(d)/d` and `Σ_{d≤x} μ(d) log(x/d)/d` — is absent. What this module adds toward it
-  is the exact combinatorial first step (`selberg_summatory`, `sum_Lam2_eq_psi`):
+  `Σ_{d≤x} μ(d)/d` and `Σ_{d≤x} μ(d) log(x/d)/d` — is supplied later, in
+  `SumLogSq`, which proves the formula (`SumLogSq.selberg_symmetry_formula`). What this module
+  adds toward it is the exact combinatorial first step (`selberg_summatory`, `sum_Lam2_eq_psi`):
   `Σ_{n≤N} Lam2 n = Σ_{d≤N} μ(d) Σ_{m≤N/d} log² m`, and its left side equals
   `Σ_{n≤N} Λ(n) log n + Σ_{d≤N} Λ(d) ψ(N/d)` with the repository's `ψ = TDLean.PNT.psi`.
   Wave 4's `SelbergEndgame` (the `ψ(N) − N` setup), `MertensVonMangoldt` (`|Σ Λ(d)/d − log N|

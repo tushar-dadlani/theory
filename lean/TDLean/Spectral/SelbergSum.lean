@@ -12,7 +12,8 @@
   Helpers `Rls_seq_cons`, `Rls_seq_const`. All 5 Rocq results ported (plus the definition
   `Slog2`).
 
-  NOT PROVED (neither in Rocq nor here): the summatory Selberg formula
+  Not proved in this file (nor in Rocq) — proved downstream in `SumLogSq.selberg_symmetry_formula`
+  from the ingredients below: the summatory Selberg formula
   `Σ_{n≤N} Λ(n) log n + Σ_{mn≤N} Λ(m)Λ(n) = 2N log N + O(N)`. The Rocq file's closing note
   lists what is missing: the asymptotic of `S(y)` (`= y log² y − 2y log y + 2y + O(log² y)`)
   and the Möbius-sum bounds that turn `Σ_{d≤N} μ(d) S(N/d)` into `2N log N + O(N)`. The
