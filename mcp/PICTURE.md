@@ -6,7 +6,7 @@ result to the results that use it, transitively reduced to the curated rungs in
 `mcp/ladders.json`. Green: kernel-checked with only propext, Classical.choice and
 Quot.sound. Grey dashed: not formalized yet.
 
-Library: 306 declarations in 19 modules; 306 kernel-checked.
+Library: 966 declarations in 84 modules; 966 kernel-checked.
 
 ## The ω ladder: the matrix multiplication exponent
 

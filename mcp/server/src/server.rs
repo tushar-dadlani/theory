@@ -14,10 +14,13 @@ use crate::check;
 use crate::index::{self, Index, Paths};
 use crate::picture;
 
-const INSTRUCTIONS: &str = "A library of Lean 4 + mathlib theorems about matrix multiplication: \
-the exponent ω (rank, border rank, asymptotic sum inequality, Strassen, Bini, Schönhage ω < 2.55), \
-I/O lower bounds (Loomis–Whitney, Hong–Kung), floating-point error bounds, and fast \
-Kronecker/product-group transforms. Use search/statement/depends to find results and their exact \
+const INSTRUCTIONS: &str = "A library of Lean 4 + mathlib theorems: matrix multiplication \
+(the exponent ω, Strassen, Bini, Schönhage ω < 2.55, I/O lower bounds, floating-point error \
+bounds, fast Kronecker transforms) and analytic number theory (the Riemann zeta function, its \
+functional equation, Chebyshev bounds and Newman's route to the prime number theorem, the \
+Bost–Connes operator relations, the primorial tower, rigorous quadrature). \
+Each declaration records its place in the theory graph: the theory it inhabits, the classes it \
+assumes, and the mathlib concepts it mentions. Use search/statement/depends to find results and their exact \
 Lean statements; use check to have the Lean kernel verify new proofs against the library. Trust \
 only labels: 'kernel-checked' means Lean accepted it with the standard axioms only; 'evidence' is \
 a computation, not a proof.";
@@ -199,8 +202,7 @@ impl TdServer {
         are built). Takes about a minute.")]
     async fn rebuild_index(&self) -> Result<CallToolResult, McpError> {
         let paths = self.paths.clone();
-        let dirs: Vec<String> = index::DEFAULT_DIRS.iter().map(|s| s.to_string()).collect();
-        match tokio::task::spawn_blocking(move || index::build(&paths, &dirs)).await {
+        match tokio::task::spawn_blocking(move || index::build(&paths, &[])).await {
             Ok(Ok(s)) => Ok(CallToolResult::success(vec![ContentBlock::text(s)])),
             Ok(Err(e)) => fail(e),
             Err(e) => fail(e),

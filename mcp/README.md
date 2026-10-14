@@ -48,8 +48,8 @@ in. `check` costs one Lean process importing the library (~20 s on an idle machi
 
 | File | Role |
 |---|---|
-| `ExportIndex.lean.body` | Lean meta-program: every `TDLean.*` declaration with type, docstring, lines, `collectAxioms`, direct dependencies |
-| `server/src/index.rs` | runs the exporter (default dirs: Inference, Omega, IO, Float, Fourier), adds `used_by` and trust labels; `search`, `statement`, `depends` |
+| `ExportIndex.lean.body` | Lean meta-program: every `TDLean.*` declaration with type, docstring, lines, `collectAxioms`, direct dependencies, and its place in the theory graph (below) |
+| `server/src/index.rs` | runs the exporter (default: all of `lean/TDLean`), adds `used_by` and trust labels; `search`, `statement`, `depends` |
 | `server/src/check.rs` | `check` (Lean subprocess, per-run axiom marker, timeout) and `check_bilinear` |
 | `server/src/picture.rs` | ladders as transitively reduced dependency graphs, Mermaid |
 | `server/src/inventory.rs` | per-directory Coq baseline for the migration |
@@ -64,9 +64,31 @@ per-run random marker, so a forged report in the submitted code is ignored.
 `check_bilinear` accepts Strassen (kernel-checked certificate) and rejects a one-entry
 mutation with the failing equations listed.
 
+## The theory graph
+
+The index records the mathematical structure as Lean itself has it, with no tags to maintain:
+
+| Field | Meaning | Example |
+|---|---|---|
+| `structure` | a structure/class we define: fields, what it `extends` | `Omega.Alg` (U, V, W) |
+| `inhabits.role = construction` | an element of one of our structures | `strassen : Bilinear 2 2 2 7` |
+| `inhabits.role = operation` | takes one of our structures to itself | `Alg.kron`, `Alg.cyc`, `Alg.reindex` |
+| `inhabits.role = translation` | takes one of our structures to another (`from`) | `LinApprox.toAlg`, `QuadDS.toAlg` |
+| `inhabits.role = instance` | a model of a class | `Costed` is a `Monad` |
+| `inhabits.role = equiv` / `hom` | a bundled map, `source` → `target` | `primorialRingEquiv : ZMod (∏ p) ≃+* Π p, ZMod p` |
+| `assumes` | classes among the instance arguments: holds for every model | `[Field K]` |
+| `mentions` | mathlib concepts in the statement | `Complex.re`, `MeasureTheory.volume` |
+| `theories` (top level) | every structure/class referenced, ours and mathlib's, closed under `extends` | `Field → CommRing, DivisionRing → …` |
+
+Roles are read from types: a def whose type ends in a structure is classified by whether it
+is an instance, a bundled map (mathlib's `…Equiv`/`…Iso`/`Homeomorph`/`…Hom`/`…Map`/`…Embedding`,
+by name), or, for our own structures, by its explicit arguments. A mathlib structure that is
+neither a class nor a map (a real number is a `Real`) is a value, not a model, and is skipped.
+Decidability instances are left out of `assumes`. The full export takes ~13 min.
+
 Not yet: a persistent Lean process (each `check` re-imports the library), a `goals` tool
-for step-by-step proving, and the main-branch Lean modules (FE, Zeta, PNT, Newman), which
-are not compiled in this worktree.
+for step-by-step proving, server tools over the theory graph, and the `-- ORACLE:` comments
+(Lean ↔ Coq cross-verification links) as edges.
 
 ## Migration: one engine
 

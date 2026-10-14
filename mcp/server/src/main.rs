@@ -1,7 +1,7 @@
 //! td-mcp: the TDLean theorem library served over MCP, with the Lean kernel as the only judge.
 //!
 //!   td-mcp serve                 MCP server on stdio
-//!   td-mcp index [DIR ...]       extract mcp/index.json from compiled Lean (default: harness dirs)
+//!   td-mcp index [DIR ...]       extract mcp/index.json from compiled Lean (default: all of TDLean)
 //!   td-mcp picture               write mcp/PICTURE.md (ladders as Mermaid graphs)
 //!   td-mcp coq-inventory         per-directory Coq baseline (Markdown table)
 //!   td-mcp selftest              start `td-mcp serve` as a child and call its tools over MCP
@@ -32,12 +32,7 @@ async fn main() -> Result<()> {
             service.waiting().await?;
         }
         Some("index") => {
-            let dirs: Vec<String> = if args.len() > 1 {
-                args[1..].to_vec()
-            } else {
-                index::DEFAULT_DIRS.iter().map(|s| s.to_string()).collect()
-            };
-            println!("{}", index::build(&paths, &dirs)?);
+            println!("{}", index::build(&paths, &args[1..])?);
         }
         Some("picture") => {
             let ix = index::Index::load(&paths.index)?;

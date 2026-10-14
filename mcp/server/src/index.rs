@@ -3,6 +3,11 @@
 //! `build` runs `ExportIndex.lean.body` (prefixed with the imports) through `lake env lean`,
 //! then adds reverse edges (`used_by`) and a trust label per declaration. Lookups (`search`,
 //! `statement`, `depends`) read the resulting `mcp/index.json`.
+//!
+//! Besides declarations the exporter records the mathematical structure: per declaration the
+//! theory it inhabits (instance / equiv / hom / operation / translation / construction), the
+//! classes it assumes and the mathlib concepts it mentions; and the theories themselves
+//! (every structure/class referenced, closed under `extends`).
 
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -14,9 +19,6 @@ use serde_json::{Value, json};
 
 /// The three axioms every mathlib proof may use.
 pub const STANDARD: [&str; 3] = ["propext", "Classical.choice", "Quot.sound"];
-
-/// Harness directories indexed by default (those compiled on this branch).
-pub const DEFAULT_DIRS: [&str; 5] = ["Inference", "Omega", "IO", "Float", "Fourier"];
 
 pub fn trust(axioms: &[String]) -> &'static str {
     if axioms.iter().any(|a| a == "sorryAx") {
@@ -70,17 +72,45 @@ pub struct Decl {
     pub trust: String,
     #[serde(default)]
     pub file: String,
+    /// The structure/class this declaration defines: `class`, `fields`, `extends`.
+    #[serde(default)]
+    pub structure: Value,
+    /// The theory this def/instance inhabits: `theory`, `role`, `args` (+ `source`/`target`
+    /// for maps, `from` for translations).
+    #[serde(default)]
+    pub inhabits: Value,
+    /// Classes among the instance arguments: `{class, binder}`.
+    #[serde(default)]
+    pub assumes: Vec<Value>,
+    /// Mathlib concepts in the statement.
+    #[serde(default)]
+    pub mentions: Vec<String>,
+}
+
+/// A structure or class: one of ours, or a mathlib one our declarations reach.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Theory {
+    pub name: String,
+    pub class: bool,
+    pub module: String,
+    pub local: bool,
+    pub extends: Vec<String>,
+    pub fields: Vec<String>,
+    pub doc: String,
 }
 
 #[derive(Serialize, Deserialize)]
 struct IndexFile {
     modules: Vec<String>,
     decls: Vec<Decl>,
+    #[serde(default)]
+    theories: Vec<Theory>,
 }
 
 pub struct Index {
     pub modules: Vec<String>,
     pub decls: Vec<Decl>,
+    pub theories: Vec<Theory>,
     by_name: HashMap<String, usize>,
     reach: HashMap<String, HashSet<String>>,
 }
@@ -90,12 +120,12 @@ impl Index {
         let text = std::fs::read_to_string(path)
             .with_context(|| format!("{} missing: run `td-mcp index` first", path.display()))?;
         let f: IndexFile = serde_json::from_str(&text)?;
-        Ok(Index::new(f.modules, f.decls))
+        Ok(Index::new(f.modules, f.decls, f.theories))
     }
 
-    fn new(modules: Vec<String>, decls: Vec<Decl>) -> Index {
+    fn new(modules: Vec<String>, decls: Vec<Decl>, theories: Vec<Theory>) -> Index {
         let by_name = decls.iter().enumerate().map(|(i, d)| (d.name.clone(), i)).collect();
-        let mut ix = Index { modules, decls, by_name, reach: HashMap::new() };
+        let mut ix = Index { modules, decls, theories, by_name, reach: HashMap::new() };
         ix.reach = ix.closure();
         ix
     }
@@ -258,18 +288,28 @@ impl Index {
 
 // ── Building the index from Lean ─────────────────────────────────────────────
 
-/// Modules under `lean/TDLean/<dir>/` for each dir, sorted.
+/// Modules under `lean/TDLean/<dir>/` (recursively) for each dir, or under all of
+/// `lean/TDLean/` when `dirs` is empty; sorted.
 pub fn modules(paths: &Paths, dirs: &[String]) -> Result<Vec<String>> {
-    let mut mods = BTreeSet::new();
-    for dir in dirs {
-        let d = paths.lean_dir.join("TDLean").join(dir);
-        for e in std::fs::read_dir(&d).with_context(|| format!("no directory {}", d.display()))? {
+    fn walk(dir: &Path, prefix: &str, mods: &mut BTreeSet<String>) -> Result<()> {
+        for e in std::fs::read_dir(dir).with_context(|| format!("no directory {}", dir.display()))? {
             let p = e?.path();
-            if p.extension().is_some_and(|x| x == "lean") {
-                let stem = p.file_stem().unwrap().to_string_lossy();
-                mods.insert(format!("TDLean.{dir}.{stem}"));
+            let stem = p.file_stem().unwrap().to_string_lossy().into_owned();
+            if p.is_dir() {
+                walk(&p, &format!("{prefix}.{stem}"), mods)?;
+            } else if p.extension().is_some_and(|x| x == "lean") {
+                mods.insert(format!("{prefix}.{stem}"));
             }
         }
+        Ok(())
+    }
+    let mut mods = BTreeSet::new();
+    let base = paths.lean_dir.join("TDLean");
+    if dirs.is_empty() {
+        walk(&base, "TDLean", &mut mods)?;
+    }
+    for dir in dirs {
+        walk(&base.join(dir.replace('.', "/")), &format!("TDLean.{dir}"), &mut mods)?;
     }
     Ok(mods.into_iter().collect())
 }
@@ -296,10 +336,16 @@ pub fn build(paths: &Paths, dirs: &[String]) -> Result<String> {
             String::from_utf8_lossy(&r.stderr)
         ));
     }
-    let mut decls: Vec<Decl> = std::fs::read_to_string(&out)?
-        .lines()
-        .map(serde_json::from_str)
-        .collect::<Result<_, _>>()?;
+    let (mut decls, mut theories) = (Vec::<Decl>::new(), Vec::<Theory>::new());
+    for line in std::fs::read_to_string(&out)?.lines() {
+        let v: Value = serde_json::from_str(line)?;
+        if v["record"] == "theory" {
+            theories.push(serde_json::from_value(v)?);
+        } else {
+            decls.push(serde_json::from_value(v)?);
+        }
+    }
+    theories.sort_by(|a, b| (!a.local, &a.name).cmp(&(!b.local, &b.name)));
     let names: HashSet<String> = decls.iter().map(|d| d.name.clone()).collect();
     let mut used_by: HashMap<String, Vec<String>> = HashMap::new();
     for d in &mut decls {
@@ -317,15 +363,17 @@ pub fn build(paths: &Paths, dirs: &[String]) -> Result<String> {
         d.used_by = v;
     }
     decls.sort_by(|a, b| (&a.module, a.line).cmp(&(&b.module, b.line)));
-    let ix = Index::new(mods.clone(), decls);
-    let file = IndexFile { modules: mods, decls: ix.decls.clone() };
+    let ix = Index::new(mods.clone(), decls, theories);
+    let file = IndexFile { modules: mods, decls: ix.decls.clone(), theories: ix.theories.clone() };
     std::fs::write(&paths.index, serde_json::to_string(&file)?)?;
     let counts: Vec<String> = ix.trust_counts().iter().map(|(k, v)| format!("{v} {k}")).collect();
     Ok(format!(
-        "wrote {}: {} declarations, {} modules; {}",
+        "wrote {}: {} declarations, {} modules, {} theories ({} ours); {}",
         paths.index.strip_prefix(&paths.root).unwrap_or(&paths.index).display(),
         ix.decls.len(),
         ix.modules.len(),
+        ix.theories.len(),
+        ix.theories.iter().filter(|t| t.local).count(),
         counts.join(", ")
     ))
 }

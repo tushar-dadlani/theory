@@ -5,6 +5,18 @@
   it records: kind, pretty-printed type, docstring, module, source lines, the axioms it
   depends on (`collectAxioms`, the same computation as `#print axioms`), and the TDLean
   declarations it uses directly. One JSON object per line, to the path in TD_INDEX_OUT.
+
+  It also records the mathematical structure, read from the environment:
+    structure  a structure/class it defines: fields and the structures it extends
+    inhabits   for a def/instance whose type is a structure `C args`: the theory `C` and the
+               role -- `instance` (a model of a class), `equiv`/`hom` (a bundled map between
+               the last two type arguments, e.g. `A ≃+* B`), or, for our own structures,
+               `operation` (C → C), `translation` (C' → C) or `construction` (`strassen`)
+    assumes    the classes among its instance arguments (`[Field K]`): it holds for, or is
+               built over, every model of them (decidability instances omitted)
+    mentions   the mathlib concepts its statement is about (instances and classes omitted)
+  and, as `"record": "theory"` lines, every structure/class referenced that way, closed
+  under `extends`, so mathlib's hierarchy above our results is part of the graph.
 -/
 open Lean Meta
 
@@ -26,6 +38,112 @@ def tdSkip (env : Environment) (n : Name) (ci : ConstantInfo) : Bool :=
         "ctorElimType"].contains s
    | _ => false)
 
+def tdModule (env : Environment) (n : Name) : Option Name :=
+  env.getModuleIdxFor? n |>.map fun i => env.header.moduleNames[i.toNat]!
+
+def tdLocal (env : Environment) (n : Name) : Bool :=
+  match tdModule env n with
+  | some m => (`TDLean).isPrefixOf m
+  | none => false
+
+/-- `equiv`, `hom`, or none, for a bundled-map structure such as `RingEquiv`, `LinearMap`.
+  By name: mathlib's bundled maps are named `…Equiv`, `…Iso`, `Homeomorph`, `…Hom`,
+  `…Map`, `…Embedding`. -/
+def tdMapRole (c : Name) : Option String :=
+  match c with
+  | .str _ s =>
+    if (s.splitOn "Equiv").length > 1 || (s.splitOn "Iso").length > 1 || s == "Homeomorph" then
+      some "equiv"
+    else if (s.splitOn "Hom").length > 1 || s.endsWith "Map" || s.endsWith "Embedding" then
+      some "hom"
+    else none
+  | _ => none
+
+def tdPP (e : Expr) : MetaM String := do
+  try return toString (← ppExpr e) catch _ => return "<pp failed>"
+
+/-- Decidability instances: computational side conditions, not mathematics. -/
+def tdBookkeeping (c : Name) : Bool :=
+  [``Decidable, ``DecidableEq, ``DecidablePred, ``DecidableRel].contains c
+
+/-- Classes among the instance-implicit binders (named by the binder's head constant, so
+  `DecidableEq I` stays `DecidableEq`), decidability omitted, with the binder printed. -/
+def tdAssumes (ty : Expr) : MetaM (Array Json) :=
+  forallTelescope ty fun xs _ => do
+    let mut out := #[]
+    for x in xs do
+      let d ← x.fvarId!.getDecl
+      unless d.binderInfo.isInstImplicit do continue
+      unless (← isClass? d.type).isSome do continue
+      let some c := d.type.getForallBody.getAppFn.constName? | continue
+      if tdBookkeeping c then continue
+      out := out.push (Json.mkObj [("class", toJson c.toString),
+        ("binder", toJson (← tdPP d.type))])
+    return out
+
+/-- For a def/instance whose type ends in a structure `C args`: a class instance, a bundled
+  map (`equiv`/`hom`, between the last two type arguments), or -- for our own structures
+  only -- an `operation` (takes a `C`, e.g. `Alg.kron`), a `translation` (takes another of
+  our structures, e.g. `LinApprox.toAlg`; listed in `from`), or a `construction`. A mathlib structure that is neither (a real number is a `Real`,
+  a structure) is a value, not a model of a theory, and is skipped. -/
+def tdInhabits (env : Environment) (n : Name) (ci : ConstantInfo) : MetaM Json := do
+  if ci matches .thmInfo _ then return Json.null
+  let inst ← isInstance n
+  forallTelescope ci.type fun xs body => do
+    let body ← whnfR body
+    let some c := body.getAppFn.constName? | return Json.null
+    unless isStructure env c do return Json.null
+    -- our own structures among the explicit arguments: the inputs of an operation/translation
+    let mut inputs : Array Name := #[]
+    for x in xs do
+      let d ← x.fvarId!.getDecl
+      unless d.binderInfo.isExplicit do continue
+      if let some c' := (← whnfR d.type).getAppFn.constName? then
+        if tdLocal env c' && isStructure env c' && !inputs.contains c' then
+          inputs := inputs.push c'
+    let role := if inst || isClass env c then "instance" else
+      match tdMapRole c with
+      | some r => r
+      | none =>
+        if !tdLocal env c then ""
+        else if inputs.contains c then "operation"
+        else if inputs.size > 0 then "translation"
+        else "construction"
+    if role == "" then return Json.null
+    -- the data arguments (instance arguments dropped), printed in the binders' scope
+    let mut shown := #[]
+    let mut types := #[]
+    for a in body.getAppArgs do
+      if (← isClass? (← inferType a)).isSome then continue
+      shown := shown.push (← tdPP a)
+      if ← isType a then types := types.push (← tdPP a)
+    let mut fields := [("theory", toJson c.toString), ("role", toJson role),
+      ("args", toJson shown)]
+    if role == "translation" then
+      fields := fields ++ [("from", toJson (inputs.toList.map Name.toString))]
+    if (role == "equiv" || role == "hom") && types.size ≥ 2 then
+      fields := fields ++ [("source", toJson types[types.size - 2]!),
+        ("target", toJson types[types.size - 1]!)]
+    return Json.mkObj fields
+
+def tdStructure (env : Environment) (n : Name) : Json :=
+  if !isStructure env n then Json.null else
+  Json.mkObj [("class", toJson (isClass env n)),
+    ("fields", toJson ((getStructureFields env n).toList.map Name.toString)),
+    ("extends", toJson ((getStructureParentInfo env n).toList.map (·.structName.toString)))]
+
+/-- Mathlib constants in the statement: the concepts it is about. Instances and classes are
+  dropped (classes are in `assumes`). -/
+def tdMentions (env : Environment) (ty : Expr) : MetaM (Array String) := do
+  let mut out := #[]
+  for c in ty.getUsedConstants do
+    let some m := tdModule env c | continue
+    unless (`Mathlib).isPrefixOf m do continue
+    if (← isInstance c) || isClass env c || c.isInternal then continue
+    unless out.contains c.toString do out := out.push c.toString
+  return out
+
+set_option maxHeartbeats 0 in
 run_meta do
   let env ← getEnv
   let out ← match (← IO.getEnv "TD_INDEX_OUT") with
@@ -33,27 +151,55 @@ run_meta do
     | none => throwError "set TD_INDEX_OUT"
   let h ← IO.FS.Handle.mk out .write
   let mut count := 0
+  let mut theories : Array Name := #[]
   for (n, ci) in env.constants.toList do
-    let some idx := env.getModuleIdxFor? n | continue
-    let mod := env.header.moduleNames[idx.toNat]!
-    unless (`TDLean).isPrefixOf mod do continue
+    unless tdLocal env n do continue
     if tdSkip env n ci then continue
-    let ty ← try (return toString (← ppExpr ci.type)) catch _ => pure "<pp failed>"
+    let mod := (tdModule env n).get!
+    let ty ← tdPP ci.type
     let doc := (← findDocString? env n).getD ""
     let axs ← collectAxioms n
-    let uses := ci.getUsedConstantsAsSet.toList.filter fun m =>
-      m != n && match env.getModuleIdxFor? m with
-        | some i => (`TDLean).isPrefixOf env.header.moduleNames[i.toNat]!
-        | none => false
+    let uses := ci.getUsedConstantsAsSet.toList.filter fun m => m != n && tdLocal env m
     let (l0, l1) ← match (← findDeclarationRanges? n) with
       | some r => pure (r.range.pos.line, r.range.endPos.line)
       | none => pure (0, 0)
+    let st := tdStructure env n
+    let inh ← try tdInhabits env n ci catch _ => pure Json.null
+    let asm ← try tdAssumes ci.type catch _ => pure #[]
+    let men ← try tdMentions env ci.type catch _ => pure #[]
+    -- theories referenced, for the closure below
+    if isStructure env n then theories := theories.push n
+    if let .ok c := inh.getObjValAs? String "theory" then theories := theories.push c.toName
+    for a in asm do
+      if let .ok c := a.getObjValAs? String "class" then theories := theories.push c.toName
     let j := Json.mkObj [
       ("name", toJson n.toString), ("kind", toJson (tdKind ci)), ("type", toJson ty),
       ("doc", toJson doc), ("module", toJson mod.toString),
       ("line", toJson l0), ("end_line", toJson l1),
       ("axioms", toJson (axs.toList.map Name.toString)),
-      ("uses", toJson (uses.map Name.toString))]
+      ("uses", toJson (uses.map Name.toString)),
+      ("structure", st), ("inhabits", inh), ("assumes", toJson asm),
+      ("mentions", toJson men)]
     h.putStrLn j.compress
     count := count + 1
-  IO.println s!"exported {count} declarations to {out}"
+  -- every referenced structure/class and everything it extends
+  let mut seen : NameSet := {}
+  let mut todo := theories
+  let mut nth := 0
+  while todo.size > 0 do
+    let t := todo.back!
+    todo := todo.pop
+    if seen.contains t || !isStructure env t then continue
+    seen := seen.insert t
+    let parents := (getStructureParentInfo env t).toList.map (·.structName)
+    todo := todo ++ parents.toArray
+    let j := Json.mkObj [("record", toJson "theory"), ("name", toJson t.toString),
+      ("class", toJson (isClass env t)),
+      ("module", toJson ((tdModule env t).map Name.toString |>.getD "")),
+      ("local", toJson (tdLocal env t)),
+      ("extends", toJson (parents.map Name.toString)),
+      ("fields", toJson ((getStructureFields env t).toList.map Name.toString)),
+      ("doc", toJson ((← findDocString? env t).getD ""))]
+    h.putStrLn j.compress
+    nth := nth + 1
+  IO.println s!"exported {count} declarations and {nth} theories to {out}"
