@@ -1,0 +1,6 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+
+# out/*.png is deliberately NOT ignored: report.md embeds the four figures (592K total).
