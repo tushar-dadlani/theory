@@ -1,0 +1,100 @@
+# spectral-theory foundation layer: Coq → mathlib dictionary
+
+How to state a port of any spectral-theory file that imports these: **state it over
+mathlib's objects** (right-hand column). The bridge theorem (namespace
+`TDLean.Spectral.<File>.`) is the kernel-checked identification with the Coq definition.
+All bridges report `[propext, Classical.choice, Quot.sound]`.
+
+Status: **exact** = `↔`/`=` with no hypothesis beyond the Coq one; **cond** = exact under the
+stated condition; **one-way** = only the stated implication (gap documented in the file).
+
+## Field and modulus
+
+| Coq | mathlib | bridge | status |
+|---|---|---|---|
+| `C`, `mkC`, `Re`, `Im` | `ℂ`, `⟨x, y⟩`, `.re`, `.im` | `ComplexField.toComplex : C ≃+* ℂ`, `toComplex_re/_im` | exact |
+| `Cadd Copp Cminus Cmul` | `+ - - *` | `toComplex_Cadd` … `toComplex_Cmul`; `Cadd_eq` … (`C` has the transported `Field`) | exact |
+| `C0 C1 Ci` | `0 1 I` | `toComplex_C0/_C1/_Ci` | exact |
+| `Cinv`, `Cdiv` | `⁻¹`, `/` | `toComplex_Cinv`, `toComplex_Cdiv` | exact, incl. `0` (`Cinv_C0`) |
+| `Cconj` | `starRingEnd ℂ` (`conj`) | `toComplex_Cconj` | exact |
+| `RtoC r` | `(r : ℂ)` | `toComplex_RtoC` | exact |
+| `Cnorm2` | `Complex.normSq` | `Cnorm2_eq_normSq` | exact |
+| `ring_theory`, `field_theory` | `ComplexField.RingTheory`, `FieldTheory` (literal records) | — | transcription |
+| `Cmod` | `‖·‖` | `Cmodulus.Cmod_eq_norm` | exact |
+
+## Derivatives
+
+| Coq | mathlib | bridge | status |
+|---|---|---|---|
+| `is_Cderiv F z d` | `HasDerivAt F d z` | `Holomorphic.is_Cderiv_iff_hasDerivAt` (over `ℂ`); `is_CderivC_iff_hasDerivAt` (record `C`, via `lift`) | exact |
+| `HolomorphicOn F U` | `∀ z, U z → DifferentiableAt ℂ F z` | `Holomorphic.HolomorphicOn_iff` | exact |
+| ″ | `DifferentiableOn ℂ F U` | `HolomorphicOn_iff_differentiableOn` | cond: `IsOpen U` |
+| `derivable_pt_lim f x l` | `HasDerivAt f l x` | `CoqReals.derivable_pt_lim_iff` | exact |
+| `continuity_pt f x`, `continuity f` | `ContinuousAt f x`, `Continuous f` | `CoqReals.continuity_pt_iff`, `continuity_iff` | exact |
+| `antiderivative f G a b` | `(∀ x ∈ Icc a b, HasDerivAt G (f x) x) ∧ a ≤ b` | `CoqReals.antiderivative_iff` | exact |
+| `C1_fun g` | `g, g'` with `∀ t, HasDerivAt g (g' t) t`, `Continuous g'` | (signature of `ContinuousCoV.cov_continuous`) | exact |
+
+## Sequences and series
+
+| Coq | mathlib | bridge | status |
+|---|---|---|---|
+| `Un_cv u l` | `Tendsto u atTop (𝓝 l)` | `CoqReals.Un_cv_iff` | exact |
+| `cv_infty u` | `Tendsto u atTop atTop` | `CoqReals.cv_infty_iff` | exact |
+| `sum_f_R0 f N` | `∑ i ∈ range (N+1), f i` | `CoqReals.sum_f_R0_eq` | exact |
+| `Un_cv (sum_f_R0 b) T` | `Tendsto (fun N ↦ ∑ i ∈ range N, b i) atTop (𝓝 T)` | `CSeries.Un_cv_sum_f_R0_iff` | exact |
+| `CUn_cv u l` | `Tendsto u atTop (𝓝 l)` | `CSeries.CUn_cv_iff` | exact |
+| `Cpsum a N` | `∑ i ∈ range (N+1), a i` | `CSeries.Cpsum_eq` | exact |
+| `Cseries_cv a S` | `Tendsto (fun N ↦ ∑ i ∈ range N, a i) atTop (𝓝 S)` | `CSeries.Cseries_cv_iff` | exact |
+| ″ | `HasSum a S` | `Cseries_cv_of_hasSum` (⇐); `Cseries_cv_iff_hasSum` | one-way; cond: `Summable a`. Counterexample: `Cseries_cv_not_hasSum` |
+| `Cpow a n`, `Csum f n` | `a ^ n`, `∑ k ∈ range n, f k` | `RootsOfUnity.Cpow_eq`, `Csum_eq` | exact |
+
+## Exponential, roots of unity, powers
+
+| Coq | mathlib | bridge | status |
+|---|---|---|---|
+| `Cexp t` (EulerFormula) | `Complex.exp (t * I)` | `EulerFormula.Cexp_eq` | exact |
+| `w N` | `Complex.exp (2πI / N)` | `RootsOfUnity.w_eq_exp` | exact (all `N`, `w 0 = 1`) |
+| `Cexpf w` | `Complex.exp w` | `CexpFull.Cexpf_eq` | exact |
+| `ln x` | `Real.log x` | `CoqReals.ln_of_pos`, `ln_of_nonpos` | cond: `0 < x` (Coq `ln x = 0` for `x ≤ 0`) |
+| `Rpower x y` | `x ^ y` (rpow) | `CoqReals.Rpower_eq_rpow` | cond: `0 < x` |
+| `Cpw c w` | `(c : ℂ) ^ w` (cpow) | `CexpFull.Cpw_eq_cpow` | cond: `0 < c`; `Cpw c w = 1` for `c ≤ 0` (`Cpw_of_nonpos`) |
+| `/ 0` | `(0 : ℝ)⁻¹ = 0` | (`RIneq.Rinv_0`) | exact |
+
+## Integrals
+
+| Coq | mathlib | bridge | status |
+|---|---|---|---|
+| `StepFun`, `RiemannInt_SF φ` | `∫ x in a..b, φ.fe x` | `RiemannInt.StepFun.integral_eq` | exact |
+| `Riemann_integrable f a b` | `IntervalIntegrable f volume a b` | `RiemannInt.Riemann_integrable.intervalIntegrable` | one-way (⇒; Riemann ⊊ Lebesgue) |
+| `RiemannInt pr` | `∫ x in a..b, f x` | `RiemannInt.RiemannInt_eq` | exact, every witness `pr` |
+| `pint f A` / `pint1 f A` | `∫ x in 0..A, f x` / `∫ x in 1..A, f x` | `GaussImproper.pint_coq_eq`, `ImproperCv1.pint1_coq_eq` | exact |
+| `ImproperCv f I` | `Tendsto (fun A ↦ ∫ x in 0..A, f x) atTop (𝓝 I)` | `GaussImproper.ImproperCv_coq_iff` (witness), `ImproperCv_iff` | exact |
+| `ImproperCv1 f Hf I` | `Tendsto (fun A ↦ ∫ x in 1..A, f x) atTop (𝓝 I)` | `ImproperCv1.ImproperCv1_coq_iff` (witness), `ImproperCv1_iff` | exact |
+| ″ | `IntegrableOn f (Ioi 1) ∧ ∫ x in Ioi 1, f x = I` | `ImproperCv1_iff_integral_Ioi`; `ImproperCv1_of_integrableOn` (⇐) | cond: `f ≥ 0` on `[1,∞)`, locally integrable; one-way for signed `f` |
+| `CImp f Hre Him I` | `Tendsto (fun A ↦ ∫ x in 1..A, f x) atTop (𝓝 I)` | `CImproperIntegral.CImp_coq_iff` (witness), `CImp_iff` | exact |
+| `cont_RI` | `Continuous.intervalIntegrable` | `CImproperIntegral.cont_RI` | exact |
+| `Ccont f` | `Continuous f` | `CIntegral2.Ccont_iff` | exact |
+| `Cintf f Hf a b` | `∫ x in a..b, f x` | `CIntegral2.Cintf_coq_eq` (witness), `Cintf_eq` (`Ccont f`) | exact |
+| `pathint gam gam' f a b` | `∫ u in a..b, f (gam u) * gam' u` | `CPathIntegral.pathint_eq` | cond: continuous integrand (`Ccont`, as in Coq) |
+| `seg z0 z1`, `seg'` | `z0 + u * (z1 - z0)`, `z1 - z0`; `TDLean.Newman.chord` | `CPathIntegral.seg_eq_chord`, `hasDerivAt_seg` | exact |
+| `arc r`, `arc' r` | `circleMap 0 r`, `deriv (circleMap 0 r)` | `CPathIntegral.arc_eq_circleMap`, `arc'_eq_deriv_circleMap` | exact |
+| `pathint (arc r) (arc' r) f 0 (2π)` | `∮ z in C(0, r), f z` | `CPathIntegral.pathint_arc_eq_circleIntegral` | cond: continuous integrand |
+| `pathint (arc r) (arc' r) f (-α) α` | `TDLean.Newman.arcIntegral f r α` | `pathint_arc_eq_arcIntegral` | cond: continuous integrand |
+| `seg_int f a b` | `∫ u in 0..1, f (seg a b u) * (b - a)`; `TDLean.Newman.chordIntegral f a b` | `CSegInt.seg_int_eq`, `seg_int_eq_chordIntegral` | cond: `f` continuous along the segment |
+| `CcontC f` | `Continuous f` | `CSegInt.CcontC_of_continuous` (⇐), `continuous_seg_of_CcontC` | one-way (converse true, unformalised, unused) |
+| `mid a c` | `((2⁻¹ : ℝ) : ℂ) * (a + c)` | definition | exact |
+
+## Findings worth knowing when porting
+
+* `Cinv`/`Cdiv` at `0` agree with mathlib; `Cmod_inv`'s hypothesis `c ≠ 0` is unnecessary.
+* The factor `2` in `Cintf_ML`, `pathint_ML` is an artifact; sharp: `Cintf_ML_sharp`,
+  `pathint_ML_sharp` (`‖∫‖ ≤ M (b - a)`).
+* `seg_reverse`, `RInt_reflect_opp` hold with no continuity hypothesis; `Cintf_cov` needs
+  neither `g a ≤ g t ≤ g b` nor continuity of the composite when `G` is continuous.
+* `cov_continuous`/`cov_local`: monotone-into-range is only used to keep `g '' [a,b]` where
+  `f` is continuous (mathlib: `intervalIntegral.integral_comp_mul_deriv''`).
+* Coq's `Cpw`, `Rpower`, `ln` statements hold for all real bases only because `ln = 0` on
+  `(-∞, 0]`; for `c ≤ 0` they are not statements about a complex power.
+* Coq's `Cseries_cv` is conditional (partial-sum) convergence, not mathlib's `HasSum`.
+* Not ported (outside the closure budget): `MellinElem.v` (only `pint1_le_improper` was
+  used; re-proved as `CImproperIntegral.pint1_le_improper`).

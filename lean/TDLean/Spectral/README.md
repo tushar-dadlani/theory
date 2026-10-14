@@ -1,0 +1,76 @@
+# Spectral theory — `spectral-theory/` in Lean (in progress)
+
+The Rocq directory `spectral-theory/` (1,016 files, ~10,000 results; 4 `Admitted`, no global
+axioms) is being restated over mathlib, one module per file, in dependency order. Every
+ported result's docstring starts `ORACLE: spectral-theory/<file>.v : <name>`, so progress is
+`td-mcp coverage spectral-theory`, and `td-mcp frontier spectral-theory` lists the files whose
+imports are all done. Headlines are in `TDLean/Audit.lean`.
+
+**Wave 1** (this commit): the foundation layer and every file that imports nothing else from
+the repository — 99 Rocq files, 1,174 results, none pending.
+
+## The foundation is mathlib (`DICTIONARY.md`)
+
+Rocq's spectral theory builds complex analysis from scratch: `ComplexField.v` (imported by
+461 files) defines `Record C := { Re; Im }`, then modulus, derivatives, holomorphy, series,
+`exp`, and segment/arc integrals on top. Each is now identified with mathlib's, so later
+files are stated over `ℂ` directly:
+
+- `toComplex : C ≃+* ℂ` (Rocq's `Cinv 0 = 0` matches mathlib's), `Cmod = ‖·‖`,
+  `is_Cderiv ↔ HasDerivAt`, `HolomorphicOn ↔ DifferentiableOn` (open sets), `Cexpf = exp`.
+- Rocq's `RiemannInt` (step functions, field by field) equals `∫ x in a..b` for every
+  integrability witness (`RiemannInt.RiemannInt_eq`); the arc integral is `circleIntegral`.
+- Series: partial-sum convergence is exact; against `HasSum` the bridge is one-way, and the
+  gap is real (`CSeries.Cseries_cv_not_hasSum`, the alternating harmonic series).
+- `DICTIONARY.md` lists every Rocq name, its mathlib object, the bridge theorem, and whether
+  the bridge is exact, conditional or one-way. `CoqReals.lean` does the same for the stdlib
+  vocabulary (`Un_cv`, `derivable_pt_lim`, `Rpower`, …).
+
+## Findings
+
+**Admitted.** All 4 `Admitted` in the directory (`DiracOnCategory.v`) are true and now proved.
+`knaster_tarski` there is a bounded ascending chain stabilising, not the lattice theorem.
+
+**Placeholders named after open problems.** These are definitions or theorems whose content
+is trivial, proved as such in Lean:
+
+- `SpectralEvent.v`: `riemann_hypothesis`, `p_vs_np`, `hodge`, `bsd`, `navier_stokes`,
+  `yang_mills_mass_gap` are all defined as `True` (`millennium_defs_trivial`).
+- `SpectralTripleRH_closed.RIEMANN_HYPOTHESIS ↔ True` (`RIEMANN_HYPOTHESIS_iff_true`);
+  `SpectralTripleRH.RH_from_spectral_triple` holds for every predicate.
+- `TriadicSpectral.triadic_RH` says only that no record has phase F, and a constant record
+  satisfies it. `PrimorialSpectralTheory.RH_vacuous_at_primorial_limit` has hypothesis
+  `False` and conclusion `True`.
+- `KroneckerSelfAdjoint`: the "Hilbert–Pólya operator" `N ⊗ I` is an involution with
+  eigenvalues ±1 only; `is_zeta_zero` means "an odd number of N entries".
+
+Nothing in this wave is about ζ's zeros or the Riemann hypothesis.
+
+**False.** `KappaInvariant.kappa_eq_kappa_star` (negation proved for every operator);
+`SpectralAlgebra.SpanClosedUnderAddition` (so `compose_in_span`'s hypothesis can never be
+met); `BiView.shared_reflection` at `n = 0`; FanoSelfAdjoint's master-theorem claim 6.
+
+**Vacuous or mis-stated** (honest versions proved alongside): `DiracDiagonal`'s
+certification results conclude `∃ x, x = 0`; `SpectralTripleRH_closed.has_functional_equation`
+is `P → P`; `TriadicSpectral`'s orbit claim (no 3-cycle exists); `phase_mul` is not
+associative; FanoSelfAdjoint's "polar" map is not a polarity; `PrimorialSpectralTheory`'s
+"number of idempotents = number of primes" (there are `2^(k+1)` idempotents); `LnSeries`'
+"ten terms give 1e-10" (eleven do); FourierSincCore's localiser factor is the reciprocal of
+the one stated.
+
+**Genuine connections.** The Fano incidence structure is `PG(2,2)`
+(`Configuration.ProjectivePlane`, order 2); the Hopf group algebras are mathlib's
+`MonoidAlgebra` with its coalgebra and antipode; `PadicIntegers ≃+* ℤ_[p]` (p prime);
+`ProfiniteInteger` is the inverse limit of `ZMod (n!)`; `VonMangoldtGlobal.Lam` is
+`ArithmeticFunction.vonMangoldt` and the repo's `TDLean.Zeta.LamC`; Walsh–Hadamard is
+`H₂ ⊗ H₂ ⊗ H₂`; `Ell2` is `lp _ 2`; `JacobiTheta` reuses the repo's θ-transform; the Cichoń
+diagram's 15 arrows are correct, and 𝔟, 𝔡 are now defined with `ℵ₀ < 𝔟 ≤ 𝔡`.
+
+**Axioms.** Rocq's "Closed under the global context" (for example `LandauerBoundL`, over ℚ)
+has no Lean counterpart: Lean results report `propext`, `Classical.choice`, `Quot.sound`
+(LEDGER §2). Some finite results here use fewer.
+
+## Not yet
+
+`MellinElem.v` (needs ZetaContinuation) and the remaining 917 files, in waves from the
+frontier.

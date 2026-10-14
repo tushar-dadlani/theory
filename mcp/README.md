@@ -111,10 +111,11 @@ retired once their content is in Lean. Baseline (`td-mcp coq-inventory`, comment
 |---|---:|---:|---:|---:|---:|
 | `main` | 1,406 | 337,671 | 16,961 | 235 | 790 |
 
-Progress (`td-mcp coverage`): **331 of 16,961** Coq results have a Lean counterpart.
-`number-theory/` is complete (306 of 306, 17 of 17 files; findings in
-`lean/TDLean/NumberTheory/README.md`), `spectral-theory/` has 25 (the earlier
-cross-verification bricks).
+Progress (`td-mcp coverage`): **1,480 of 16,961** Coq results have a Lean counterpart.
+`number-theory/` is complete and retired (306 of 306; `lean/TDLean/NumberTheory/README.md`).
+`spectral-theory/`: 99 of 1,016 files complete, 1,174 results (wave 1: the foundation,
+identified with mathlib in `lean/TDLean/Spectral/DICTIONARY.md`, and every file importing
+nothing else; findings in `lean/TDLean/Spectral/README.md`).
 
 Rules, so that the 235 unfinished proofs and 790 assumptions are not silently imported:
 
