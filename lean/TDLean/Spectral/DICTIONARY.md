@@ -574,3 +574,16 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `dchar p g ((p-1)/2)` (quadratic character, odd `p`) | `legendreSym p n`; `(quadraticChar (ZMod p)).ringHomComp (Int.castRingHom ℂ)` | `QuadraticGaussSum.dchar_quadratic_eq_legendreSym`, `dcharMC_quadratic_eq` | exact (odd `p`, primitive root `g`) |
 | `nfix p` (fixed points of `x ↦ x^x mod p`) | `((Icc 1 (p-1)).filter fun x => (x : ZMod p)^x = x).card` | `SelfPowerFixedCount.nfix_eq_card_zmod` | exact |
 | `D N = psi N ln N - Llog N` (SelbergPsiForm) | `SelbergRForm.E N = ∑ n ∈ Icc 1 N, Λ n * log (N/n)` | `SelbergPsiForm.D_eq_E` | exact |
+
+## Wave 20 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `Cyc`, `cmul`, `cpow`, `cdelta`, `beq` (CEisensteinCyc) | `AddMonoidAlgebra (QuadraticAlgebra ℤ (-1) (-1)) (ZMod p)`, its `*`, `^`, `single a 1`, `=` | `CEisensteinCyc.toAMA`, `beq_iff_toAMA`, `toAMA_cmul`, `toAMA_cpow`, `toAMA_cdelta`, `toAMA_surjective` | exact (`1 ≤ p`) |
+| `rr t = finv p (1 + p - t)` (CEisensteinJPrimary) | `(1 - t)⁻¹` in `ZMod p` | `CEisensteinJPrimary.cast_rr` | exact (`2 ≤ t ≤ p - 1`) |
+| `ompow k` (CEisensteinSupp2) | `ω ^ (k % 3).toNat` in `QuadraticAlgebra ℤ (-1) (-1)`; `ompowHom : Multiplicative (ZMod 3) →* EisQA` | `CEisensteinSupp2.toQA_ompow`, `ompowHom_ofAdd` | exact |
+| `Lc c` (limit from a uniform tail bound) / `Lchi1`, `Lchih` | `limUnder atTop (sum_f_R0 c)`; limit of `Σ_{n ∈ Icc 1 N} χ n / n` (resp. `/ √n`), `χ : DirichletCharacter ℂ p` | `CharTailBound.Lc_cv`, `Lchi1_tendsto_Icc`, `Lchih_tendsto_Icc` | exact (under the Rocq hypotheses) |
+| `|zetaC s| ≥ (/zeta_cont σ)^2` (Re s > 1); `fourier_pointwise` | `(zeta_cont σ)⁻¹ ≤ ‖TDLean.Zeta.zetaSeries s‖`; `Tendsto (SN f Cf · x) atTop (𝓝 (f x))` | `CEulerProductZeta.zetaC_lower_sharp`, `zetaSeries_lower`; `FourierConverge.fourier_pointwise_on` | exact; Rocq's square is an artifact; `Hg` needed only on `[−π, π]` |
+| `Bt n = fchi n / sqrt n`; `RS Bt (N*N)` (HyperbolaLower) | `Σ_{n≤X} (Σ_{d∣n} χ d)/√n → ∞`, any `χ : MulChar (ZMod M) ℤ` | `HyperbolaLower.Bt_tendsto_atTop`, `mulChar_tendsto_atTop` | exact; `B_diverges` is only the lower bound `log(N+1)` |
+| `logProd N`, `Rrem N`, `P2` (MertensThirdThm) | `exp (logProd N) = ∏_{p≤N}(1 − 1/p)`; `(∏_{p≤N}(1 − 1/p)) log N → c > 0` | `MertensThirdThm.prod_eq_exp_logProd`, `mertens_third_converges` | exact; `c = e^{−γ}` NOT proved |
+| `s · Σ ψ(k+1) Cintf (cexpzt (−s)) (ln (k+1)) (ln (k+2))` (NewmanPhiTerm) | `s ∫_0^{log(M+2)} ψ(e^t) e^{−st} dt → −ζ'(s)/ζ(s)` (`ψ = TDLean.PNT.psi`) | `NewmanPhiTerm.newman_phi_term_laplace`, `newman_phi_term_neg_logDeriv` | `Re s > 1`, along `M → ∞` |

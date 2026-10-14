@@ -745,6 +745,20 @@ import TDLean.Spectral.QuadraticGaussSum
 import TDLean.Spectral.SelbergPsiForm
 import TDLean.Spectral.SelfPowerFixedCount
 
+-- Spectral theory -- wave 20 of `spectral-theory/`
+import TDLean.Spectral.CEisensteinCyc
+import TDLean.Spectral.CEisensteinJPrimary
+import TDLean.Spectral.CEisensteinSupp2
+import TDLean.Spectral.CEulerProductZeta
+import TDLean.Spectral.CharTailBound
+import TDLean.Spectral.ErdosSelberg
+import TDLean.Spectral.FourierConverge
+import TDLean.Spectral.HyperbolaLower
+import TDLean.Spectral.MertensThirdThm
+import TDLean.Spectral.NewmanPhiTerm
+import TDLean.Spectral.SelbergAverageSigned
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
+import TDLean.Audit.SpectralWave20

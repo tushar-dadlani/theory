@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. Together 604 files and 6,184 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. Together 615 files and 6,355 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -329,6 +329,21 @@ Rocq route. `nfix p` (fixed points of x ↦ x^x mod p) is 1, 2, 3 at p = 11, 13,
 "feasible only up to p = 7" is its unary `nat`. Redundant hypotheses: `7 ≤ p` in
 `cubic_gauss_sum_abs`, `H0`/`H1` in `cEF_cv`. Not proved: L(1,χ) ≠ 0, pointwise Fourier
 convergence.
+
+## Wave 20 findings
+
+Nothing in wave 20 is false. Mertens' third theorem as a limit: `(∏_{p≤N}(1 − 1/p))·log N → c > 0`
+(`MertensThirdThm.mertens_third_converges`; `c = e^{−γ}` is not proved, in Rocq or here).
+`ζ(s) ≠ 0` for Re s > 1 by the Euler product, with the sharp `1/ζ(σ) ≤ |ζ(s)|` (Rocq's square is an
+artifact). Newman's `Φ(s)/s` term as a Laplace integral `s∫₀^{log(M+2)} ψ(eᵗ)e^{−st}dt → −ζ'/ζ`.
+Rocq's cyclic convolution is the group ring `AddMonoidAlgebra EisQA (ZMod p)` (`toAMA_cmul`), and
+mathlib's cubic `jacobiSum χ χ` is primary and associated to π or π̄. Pointwise Fourier
+convergence is proved for a supplied localiser `g` (realised for `f = cos`); Rocq's `Hg` for all
+real `y` silently forces 2π-periodicity, and `y ∈ [−π, π]` suffices (`fourier_pointwise_on`).
+Misnamed or partial: `B_diverges` is a lower bound (divergence: `Bt_tendsto_atTop`);
+`ErdosSelberg` is only the entry inequality, not the bootstrap; `CEisensteinSupp2` proves two
+forms of the second supplementary law equivalent, not the law; `Lchi1` is L(1,χ) by definition,
+nonvanishing not proved. `unit_of_same_norm` needs `p ≠ 0`, which Rocq takes from section context.
 
 ## Not yet
 
