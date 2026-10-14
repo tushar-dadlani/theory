@@ -1,5 +1,5 @@
 /-
-  Body of the index exporter; `build_index.py` prepends the imports.
+  Body of the index exporter; `td-mcp index` (mcp/server) prepends the imports.
 
   For every declaration in a `TDLean.*` module (skipping compiler-generated auxiliaries)
   it records: kind, pretty-printed type, docstring, module, source lines, the axioms it

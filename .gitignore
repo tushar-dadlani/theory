@@ -13,6 +13,6 @@
 Makefile.conf
 .Makefile.d
 
-# MCP theorem server: generated index (python3 mcp/build_index.py)
+# MCP theorem server: generated index (td-mcp index)
 mcp/index.json
-__pycache__/
+mcp/server/target/

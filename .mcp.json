@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "td-theory": {
-      "command": "uv",
-      "args": ["run", "--quiet", "mcp/td_server.py"]
+      "command": "cargo",
+      "args": ["run", "--release", "--quiet", "--manifest-path", "mcp/server/Cargo.toml", "--", "serve"]
     }
   }
 }

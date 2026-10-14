@@ -27,32 +27,40 @@ trust label.
 
 ## Running it
 
+One Rust binary, `td-mcp` (`mcp/server`, on the official Rust SDK `rmcp` 3.5):
+
 ```sh
-cd lean && lake build TDLean.Omega.Schonhage …   # the modules must be compiled first
-python3 mcp/build_index.py                         # → mcp/index.json (~1 min)
-uv run mcp/selftest.py                             # end-to-end over stdio
+cd lean && lake build TDLean.Omega.Schonhage …      # the Lean modules must be compiled first
+cd mcp/server && cargo build --release
+./target/release/td-mcp index           # → mcp/index.json from the Lean environment (~1 min)
+./target/release/td-mcp serve           # the MCP server, stdio
+./target/release/td-mcp picture         # → mcp/PICTURE.md
+./target/release/td-mcp coq-inventory   # the Coq baseline table below
+./target/release/td-mcp selftest        # spawns `serve`, calls every tool over MCP
 ```
 
-`.mcp.json` at the repository root registers the server (`uv run mcp/td_server.py`) with
-Claude Code; other MCP clients take the same command. `check` costs one Lean process
-importing the library (~20 s on an idle machine).
+`.mcp.json` at the repository root registers the server with Claude Code (via `cargo run
+--release`, so it is rebuilt when the source changes); other MCP clients take the same
+command. The repository root is `TD_ROOT` if set, else the worktree the binary was built
+in. `check` costs one Lean process importing the library (~20 s on an idle machine).
 
 ## Files
 
 | File | Role |
 |---|---|
 | `ExportIndex.lean.body` | Lean meta-program: every `TDLean.*` declaration with type, docstring, lines, `collectAxioms`, direct dependencies |
-| `build_index.py` | runs it over the chosen modules (default: Inference, Omega, IO, Float, Fourier), adds `used_by` and trust labels |
-| `tdlib.py` | the tool implementations; `python3 mcp/tdlib.py picture` writes `PICTURE.md` |
-| `td_server.py` | the MCP server (Python SDK 2.x, `MCPServer`) |
+| `server/src/index.rs` | runs the exporter (default dirs: Inference, Omega, IO, Float, Fourier), adds `used_by` and trust labels; `search`, `statement`, `depends` |
+| `server/src/check.rs` | `check` (Lean subprocess, per-run axiom marker, timeout) and `check_bilinear` |
+| `server/src/picture.rs` | ladders as transitively reduced dependency graphs, Mermaid |
+| `server/src/inventory.rs` | per-directory Coq baseline for the migration |
+| `server/src/server.rs` | the MCP endpoints |
+| `server/src/main.rs` | subcommands, and the `selftest` MCP client |
 | `ladders.json` | curated rungs and open problems for the picture |
 | `PICTURE.md` | generated dependency diagrams (Mermaid) |
-| `coq_inventory.py` | per-directory Coq baseline for the migration |
-| `selftest.py` | MCP client: lists tools, calls search / statement / ladder / check |
 
-Tested: `check` labels a direct proof `kernel-checked`, `sorry` as `sorry`, `native_decide`
-and a declared `axiom` as `extra-axioms`, a false `decide` as `error`, and refuses `#eval`;
-the axiom report uses a per-run random marker, so submitted code cannot forge it.
+Tested (`selftest`): `check` labels a new proof from the library `kernel-checked`, `sorry`
+as `sorry`, `native_decide` as `extra-axioms`, and refuses `#eval`; the axiom report uses a
+per-run random marker, so a forged report in the submitted code is ignored.
 `check_bilinear` accepts Strassen (kernel-checked certificate) and rejects a one-entry
 mutation with the failing equations listed.
 
@@ -63,7 +71,7 @@ are not compiled in this worktree.
 ## Migration: one engine
 
 The Coq development is to move under the same Lean kernel, and the Coq files are to be
-retired once their content is in Lean. Baseline (`coq_inventory.py`, comments stripped):
+retired once their content is in Lean. Baseline (`td-mcp coq-inventory`, comments stripped):
 
 | | files | lines | results | `Admitted` | global `Axiom`/`Parameter` |
 |---|---:|---:|---:|---:|---:|
