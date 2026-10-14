@@ -6,7 +6,7 @@ result to the results that use it, transitively reduced to the curated rungs in
 `mcp/ladders.json`. Green: kernel-checked with only propext, Classical.choice and
 Quot.sound. Grey dashed: not formalized yet.
 
-Library: 966 declarations in 84 modules; 966 kernel-checked.
+Library: 1838 declarations in 102 modules; 1838 kernel-checked.
 
 ## The theory map
 
@@ -22,59 +22,190 @@ flowchart BT
   t1{{"CommGroup<br/><i>assumed by 1</i>"}}:::mathlib
   t2{{"CommMonoid<br/><i>assumed by 2</i>"}}:::mathlib
   t3{{"CommRing<br/><i>assumed by 91</i>"}}:::mathlib
-  t4{{"Fact<br/><i>assumed by 6</i>"}}:::mathlib
+  t4{{"Fact<br/><i>assumed by 8</i>"}}:::mathlib
   t5{{"Field<br/><i>assumed by 28</i>"}}:::mathlib
   t6{{"Fintype<br/><i>assumed by 60</i>"}}:::mathlib
   t7{{"Group<br/><i>assumed by 11</i>"}}:::mathlib
   t8{{"Monad"}}:::mathlib
-  t9{{"Ring<br/><i>assumed by 9</i>"}}:::mathlib
-  t10{{"Semiring<br/><i>assumed by 1</i>"}}:::mathlib
-  t11{{"Float.RoundModel"}}:::ours
-  t12{{"IO.Schedule"}}:::ours
-  t13{{"Inference.Bilinear"}}:::ours
-  t14{{"Inference.Costed"}}:::ours
-  t15{{"Omega.Alg<br/><i>ops: powM, reindex, restrict, map, kron, degen, restrictBD, kronBD, subst, cyc</i>"}}:::ours
-  t16{{"Omega.LinApprox"}}:::ours
-  t17{{"Omega.QuadDS"}}:::ours
+  t9{{"Mul"}}:::mathlib
+  t10{{"NeZero<br/><i>assumed by 2</i>"}}:::mathlib
+  t11{{"Repr"}}:::mathlib
+  t12{{"Ring<br/><i>assumed by 9</i>"}}:::mathlib
+  t13{{"Semiring<br/><i>assumed by 1</i>"}}:::mathlib
+  t14{{"Float.RoundModel"}}:::ours
+  t15{{"IO.Schedule"}}:::ours
+  t16{{"Inference.Bilinear"}}:::ours
+  t17{{"Inference.Costed"}}:::ours
+  t18{{"NumberTheory.AdelicCompleteness.FiniteDatum"}}:::ours
+  t19{{"NumberTheory.AdelicFrobenius.ARC_Transform"}}:::ours
+  t20{{"NumberTheory.AdelicFrobenius.FormalSystem<br/><i>ops: tower_step, local_frobenius</i>"}}:::ours
+  t21{{"NumberTheory.DirectedAdic.DirectedElem<br/><i>ops: de_reverse, de_compose</i>"}}:::ours
+  t22{{"NumberTheory.DirectedAdic.Helix6<br/><i>ops: helix_op, helix_inv</i>"}}:::ours
+  t23{{"NumberTheory.ExplainableAdelic.CRTCertificate"}}:::ours
+  t24{{"NumberTheory.ExplainableAdelic.Explanation"}}:::ours
+  t25{{"NumberTheory.ExplainableAdelic.NamedCoord"}}:::ours
+  t26{{"NumberTheory.GaussianPrimesCorollary.GPoint<br/><i>ops: T</i>"}}:::ours
+  t27{{"NumberTheory.OddPadic.DiagPoint<br/><i>ops: map_op</i>"}}:::ours
+  t28{{"NumberTheory.PadicCollapse.PadicCollapseState"}}:::ours
+  t29{{"NumberTheory.PadicCollapse.PadicElem<br/><i>ops: lift_low, lift_high, lift_by</i>"}}:::ours
+  t30{{"NumberTheory.TriadicPrimes.TNum<br/><i>ops: tmul, tadd</i>"}}:::ours
+  t31{{"NumberTheory.TriadicPrimes.TSemiprime"}}:::ours
+  t32{{"Omega.Alg<br/><i>ops: powM, reindex, restrict, map, kron, degen, restrictBD, kronBD, subst, cyc</i>"}}:::ours
+  t33{{"Omega.LinApprox"}}:::ours
+  t34{{"Omega.QuadDS"}}:::ours
   t1 -->|extends| t7
   t1 -->|extends| t2
+  t2 -->|extends| t9
+  t3 -->|extends| t12
   t3 -->|extends| t2
-  t3 -->|extends| t9
   t5 -->|extends| t3
-  t9 -->|extends| t10
-  t10 -->|extends| t0
+  t7 -->|extends| t9
+  t12 -->|extends| t13
+  t13 -->|extends| t9
+  t13 -->|extends| t0
   c0["Float.nearest<br/><i></i>"]:::decl
-  c0 -->|construction| t11
+  c0 -->|construction| t14
   c1["Float.strassenR<br/><i>ℝ Fin 2 Fin 2 Fin 2 Fin 7</i>"]:::decl
-  c1 -->|construction| t15
+  c1 -->|construction| t32
   c2(["T.idx"]):::concept
   c2 -->|instance| t6
   c3["IO.tinySchedule<br/><i>Fin 1 Fin 1 Fin 1</i>"]:::decl
-  c3 -->|construction| t12
+  c3 -->|construction| t15
   c4["Inference.Bilinear.naive2<br/><i>2 2 2 8</i>"]:::decl
-  c4 -->|construction| t13
+  c4 -->|construction| t16
   c5["Inference.Bilinear.strassen<br/><i>2 2 2 7</i>"]:::decl
-  c5 -->|construction| t13
+  c5 -->|construction| t16
   c6(["Inference.Costed"]):::concept
   c6 -->|instance| t8
   c7["Inference.Costed.tick<br/><i>Unit</i>"]:::decl
-  c7 -->|construction| t14
+  c7 -->|construction| t17
   c8["Inference.dot<br/><i>ℤ</i>"]:::decl
-  c8 -->|construction| t14
+  c8 -->|construction| t17
   c9["Inference.matVec<br/><i>List ℤ</i>"]:::decl
-  c9 -->|construction| t14
+  c9 -->|construction| t17
   c10["Inference.forward<br/><i>List ℤ</i>"]:::decl
-  c10 -->|construction| t14
+  c10 -->|construction| t17
   c11(["WithZero α"]):::concept
   c11 -->|instance| t6
-  c12["Omega.Alg.naive<br/><i>K I J L I × J × L</i>"]:::decl
-  c12 -->|construction| t15
-  t16 -->|"toAlg"| t15
-  c13["Omega.bini322<br/><i>3 2 2 10</i>"]:::decl
-  c13 -->|construction| t16
-  t17 -->|"toAlg"| t15
-  c14["Omega.schonhage<br/><i>4 9 4 17</i>"]:::decl
-  c14 -->|construction| t17
+  c12["NumberTheory.AdelicFrobenius.local_gauge_field<br/><i></i>"]:::decl
+  c12 -->|construction| t20
+  c13(["NumberTheory.ArithGeometry.MetaOp"]):::concept
+  c13 -->|instance| t11
+  c14(["NumberTheory.ArithGeometry.MetaOp"]):::concept
+  c14 -->|instance| t6
+  c15(["NumberTheory.DirectedAdic.Helix6"]):::concept
+  c15 -->|instance| t11
+  c16(["NumberTheory.DirectedAdic.Helix6"]):::concept
+  c16 -->|instance| t6
+  c17["NumberTheory.DirectedAdic.helix_identity<br/><i></i>"]:::decl
+  c17 -->|construction| t22
+  c18["NumberTheory.DirectedAdic.helix_generator<br/><i></i>"]:::decl
+  c18 -->|construction| t22
+  c19["NumberTheory.DirectedAdic.helix_terminal<br/><i></i>"]:::decl
+  c19 -->|construction| t22
+  c20(["NumberTheory.DirectedAdic.Direction"]):::concept
+  c20 -->|instance| t6
+  c21(["NumberTheory.DirectedAdic.Direction"]):::concept
+  c21 -->|instance| t11
+  t21 -->|"de_helix"| t22
+  c22(["NumberTheory.DirectedAdic.DirectedElem"]):::concept
+  c22 -->|instance| t6
+  c23(["NumberTheory.DirectedAdic.DirectedElem"]):::concept
+  c23 -->|instance| t11
+  c24(["NumberTheory.DirectedAdic.Direction"]):::concept
+  c24 -->|instance| t9
+  c25["NumberTheory.DirectedAdic.directed_identity<br/><i></i>"]:::decl
+  c25 -->|construction| t21
+  c26["NumberTheory.ExplainableAdelic.coord_parity<br/><i></i>"]:::decl
+  c26 -->|construction| t25
+  c27["NumberTheory.ExplainableAdelic.coord_three<br/><i></i>"]:::decl
+  c27 -->|construction| t25
+  c28["NumberTheory.ExplainableAdelic.certify<br/><i></i>"]:::decl
+  c28 -->|construction| t23
+  c29["NumberTheory.ExplainableAdelic.dflt<br/><i></i>"]:::decl
+  c29 -->|construction| t24
+  c30(["NumberTheory.GaussianPrimesCorollary.GPoint"]):::concept
+  c30 -->|instance| t11
+  c31(["NumberTheory.OddPadic.DiagPoint"]):::concept
+  c31 -->|instance| t11
+  c32(["NumberTheory.PadicCollapse.PadicElem"]):::concept
+  c32 -->|instance| t11
+  c33(["NumberTheory.PadicCollapse.LiftChoice"]):::concept
+  c33 -->|instance| t6
+  c34(["NumberTheory.PadicCollapse.LiftChoice"]):::concept
+  c34 -->|instance| t11
+  c35(["NumberTheory.PadicCollapse.PadicCollapseState"]):::concept
+  c35 -->|instance| t11
+  t29 -->|"padic_collapse"| t28
+  c36["NumberTheory.PadicCollapse.zp_elem<br/><i></i>"]:::decl
+  c36 -->|construction| t29
+  c37(["NumberTheory.Sym3"]):::concept
+  c37 -->|instance| t6
+  c38(["NumberTheory.Sym3"]):::concept
+  c38 -->|instance| t11
+  c39(["NumberTheory.Sym3"]):::concept
+  c39 -->|instance| t9
+  c40(["NumberTheory.Sym3Dir"]):::concept
+  c40 -->|instance| t6
+  c41(["NumberTheory.Sym3Dir"]):::concept
+  c41 -->|instance| t11
+  c42(["NumberTheory.Sym3Dir"]):::concept
+  c42 -->|instance| t9
+  c43(["NumberTheory.Sym2"]):::concept
+  c43 -->|instance| t6
+  c44(["NumberTheory.Sym2"]):::concept
+  c44 -->|instance| t11
+  c45(["NumberTheory.TriadicPrimes.TPhase"]):::concept
+  c45 -->|instance| t6
+  c46(["NumberTheory.TriadicPrimes.TPhase"]):::concept
+  c46 -->|instance| t11
+  c47(["NumberTheory.TriadicPrimes.TNum"]):::concept
+  c47 -->|instance| t11
+  c48["NumberTheory.TriadicPrimes.tn_zero<br/><i></i>"]:::decl
+  c48 -->|construction| t30
+  c49["NumberTheory.TriadicPrimes.tn_one<br/><i></i>"]:::decl
+  c49 -->|construction| t30
+  c50["NumberTheory.TriadicPrimes.tn_omega<br/><i></i>"]:::decl
+  c50 -->|construction| t30
+  c51(["NumberTheory.TriadicPrimes.TPhase"]):::concept
+  c51 -->|instance| t9
+  c52["NumberTheory.TriadicPrimes.i_prime_2<br/><i></i>"]:::decl
+  c52 -->|construction| t30
+  c53["NumberTheory.TriadicPrimes.n_prime_2<br/><i></i>"]:::decl
+  c53 -->|construction| t30
+  c54["NumberTheory.TriadicPrimes.i_prime_3<br/><i></i>"]:::decl
+  c54 -->|construction| t30
+  c55["NumberTheory.TriadicPrimes.n_prime_3<br/><i></i>"]:::decl
+  c55 -->|construction| t30
+  c56["NumberTheory.TriadicPrimes.i_four<br/><i></i>"]:::decl
+  c56 -->|construction| t30
+  c57(["NumberTheory.TriadicPrimes.SemiprimeSpecies"]):::concept
+  c57 -->|instance| t11
+  t31 -->|"sp_val"| t30
+  t31 -->|"sp_p"| t30
+  t31 -->|"sp_q"| t30
+  c58["NumberTheory.TriadicPrimes.sp_6_II<br/><i></i>"]:::decl
+  c58 -->|construction| t31
+  c59["NumberTheory.TriadicPrimes.sp_6_NN<br/><i></i>"]:::decl
+  c59 -->|construction| t31
+  c60["NumberTheory.TriadicPrimes.sp_6_IN<br/><i></i>"]:::decl
+  c60 -->|construction| t31
+  c61["NumberTheory.TriadicPrimes.sp_6_NI<br/><i></i>"]:::decl
+  c61 -->|construction| t31
+  c62["NumberTheory.TriadicPrimes.i_twin_3<br/><i></i>"]:::decl
+  c62 -->|construction| t30
+  c63["NumberTheory.TriadicPrimes.i_twin_5<br/><i></i>"]:::decl
+  c63 -->|construction| t30
+  c64["NumberTheory.TriadicPrimes.n_twin_5<br/><i></i>"]:::decl
+  c64 -->|construction| t30
+  c65["Omega.Alg.naive<br/><i>K I J L I × J × L</i>"]:::decl
+  c65 -->|construction| t32
+  t33 -->|"toAlg"| t32
+  c66["Omega.bini322<br/><i>3 2 2 10</i>"]:::decl
+  c66 -->|construction| t33
+  t34 -->|"toAlg"| t32
+  c67["Omega.schonhage<br/><i>4 9 4 17</i>"]:::decl
+  c67 -->|construction| t34
   classDef ours fill:#d4e4f7,stroke:#2a4f7a
   classDef mathlib fill:#f7ecd4,stroke:#a73
   classDef decl fill:#d4f7d4,stroke:#2a7a2a
@@ -98,19 +229,20 @@ flowchart BT
   a4["<b>Inference</b> · 68<br/><i>for every</i> Group, Ring, Fintype<br/><i>about</i> Matrix, Finset.sum, abs, Finset.univ"]:::area
   a5["<b>MonoidAlgebra</b> · 22<br/><i>for every</i> Fact, Fintype<br/><i>about</i> Nat.Prime, ZMod, SignType, Units"]:::area
   a6["<b>Newman</b> · 134<br/><i>about</i> Complex, Real, Set, Complex.ofReal"]:::area
-  a7["<b>Numeric</b> · 6<br/><i>about</i> Real, Complex, MeasureTheory.MeasureSpace.volume, Norm.norm"]:::area
-  a8["<b>Omega</b> · 146<br/><i>for every</i> Fintype, CommRing, Field<br/><i>about</i> Polynomial, Real, Finset.univ, Real.logb"]:::area
-  a9["<b>Operator</b> · 109<br/><i>about</i> Complex, PNat, AddSubgroup.zmultiples, PNat.val"]:::area
-  a10["<b>PNT</b> · 105<br/><i>about</i> Real, Complex, Complex.ofReal, MeasureTheory.MeasureSpace.volume"]:::area
-  a11["<b>Zeta</b> · 146<br/><i>about</i> Complex, Real, Complex.re, Complex.ofReal"]:::area
-  a0 -->|33| a11
+  a7["<b>NumberTheory</b> · 872<br/><i>for every</i> Fact, NeZero<br/><i>about</i> ZMod, DFunLike.coe, RingEquiv, Equiv"]:::area
+  a8["<b>Numeric</b> · 6<br/><i>about</i> Real, Complex, MeasureTheory.MeasureSpace.volume, Norm.norm"]:::area
+  a9["<b>Omega</b> · 146<br/><i>for every</i> Fintype, CommRing, Field<br/><i>about</i> Polynomial, Real, Finset.univ, Real.logb"]:::area
+  a10["<b>Operator</b> · 109<br/><i>about</i> Complex, PNat, AddSubgroup.zmultiples, PNat.val"]:::area
+  a11["<b>PNT</b> · 105<br/><i>about</i> Real, Complex, Complex.ofReal, MeasureTheory.MeasureSpace.volume"]:::area
+  a12["<b>Zeta</b> · 146<br/><i>about</i> Complex, Real, Complex.re, Complex.ofReal"]:::area
+  a0 -->|33| a12
   a1 -->|13| a4
-  a1 -->|26| a8
+  a1 -->|26| a9
   a2 -->|15| a4
-  a8 -->|7| a4
-  a9 -->|9| a11
-  a10 -->|19| a6
-  a10 -->|25| a11
+  a9 -->|7| a4
+  a10 -->|9| a12
+  a11 -->|19| a6
+  a11 -->|25| a12
   classDef ours fill:#d4e4f7,stroke:#2a4f7a
   classDef mathlib fill:#f7ecd4,stroke:#a73
   classDef decl fill:#d4f7d4,stroke:#2a7a2a

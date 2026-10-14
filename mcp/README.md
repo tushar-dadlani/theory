@@ -28,6 +28,7 @@ trust label.
 | `theory(name)` | one theory: extends / ancestors / extended_by, models by role, results holding for every model (inherited: every `CommRing` result holds for every `Field`), results only for some models |
 | `connect(from, to, structural_only?)` | cheapest path between two theories / declarations / concepts, hubs like `Real` penalised; Mermaid |
 | `neighborhood(name, depth?, per_node?, edges?)` | the graph around a node, edge kinds filterable; Mermaid |
+| `coverage(dir?)` | migration progress: Coq results with a Lean counterpart (read from `ORACLE:` links), per directory, or per file with what is missing |
 
 ## Running it
 
@@ -40,6 +41,7 @@ cd mcp/server && cargo build --release
 ./target/release/td-mcp serve           # the MCP server, stdio
 ./target/release/td-mcp picture         # → mcp/PICTURE.md
 ./target/release/td-mcp coq-inventory   # the Coq baseline table below
+./target/release/td-mcp coverage [DIR]  # Coq results with a Lean counterpart
 ./target/release/td-mcp selftest        # spawns `serve`, calls every tool over MCP
 ```
 
@@ -58,6 +60,7 @@ in. `check` costs one Lean process importing the library (~20 s on an idle machi
 | `server/src/graph.rs` | the theory graph over the index: `theories`, `theory`, `connect`, `neighborhood`, and the overview diagrams |
 | `server/src/picture.rs` | ladders as transitively reduced dependency graphs, plus the theory map and area map, Mermaid |
 | `server/src/inventory.rs` | per-directory Coq baseline for the migration |
+| `server/src/coverage.rs` | `ORACLE:` links parsed from the Lean sources; per Coq file, results covered and missing |
 | `server/src/server.rs` | the MCP endpoints |
 | `server/src/main.rs` | subcommands, and the `selftest` MCP client |
 | `ladders.json` | curated rungs and open problems for the picture |
@@ -89,11 +92,13 @@ Roles are read from types: a def whose type ends in a structure is classified by
 is an instance, a bundled map (mathlib's `…Equiv`/`…Iso`/`Homeomorph`/`…Hom`/`…Map`/`…Embedding`,
 by name), or, for our own structures, by its explicit arguments. A mathlib structure that is
 neither a class nor a map (a real number is a `Real`) is a value, not a model, and is skipped.
-Decidability instances are left out of `assumes`. The full export takes ~13 min.
+Decidability instances are left out of `assumes`. Axioms are computed with one memo table
+shared across declarations (an inductive type and its constructors form one node), falling
+back to `collectAxioms` on any other cycle; it agrees with `collectAxioms` on all 966
+declarations compared, and the full export takes about a minute (it took 13 without it).
 
 Not yet: a persistent Lean process (each `check` re-imports the library), a `goals` tool
-for step-by-step proving, and the `-- ORACLE:` comments
-(Lean ↔ Coq cross-verification links) as edges.
+for step-by-step proving, and the `ORACLE:` links as edges of the theory graph.
 
 ## Migration: one engine
 
@@ -102,8 +107,12 @@ retired once their content is in Lean. Baseline (`td-mcp coq-inventory`, comment
 
 | | files | lines | results | `Admitted` | global `Axiom`/`Parameter` |
 |---|---:|---:|---:|---:|---:|
-| this branch (`matmul-harness`) | 1,015 | 263,594 | 13,096 | 237 | 808 |
-| `td-theory` checkout (`riemann-functional-equation`) | 1,397 | 335,944 | 16,857 | 235 | 790 |
+| `main` | 1,406 | 337,671 | 16,961 | 235 | 790 |
+
+Progress (`td-mcp coverage`): **331 of 16,961** Coq results have a Lean counterpart.
+`number-theory/` is complete (306 of 306, 17 of 17 files; findings in
+`lean/TDLean/NumberTheory/README.md`), `spectral-theory/` has 25 (the earlier
+cross-verification bricks).
 
 Rules, so that the 235 unfinished proofs and 790 assumptions are not silently imported:
 

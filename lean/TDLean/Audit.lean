@@ -73,6 +73,25 @@ import TDLean.FE.Xi
 import TDLean.FE.Growth
 import TDLean.FE.CriticalFormula
 import TDLean.Numeric.Quadrature
+-- Number theory -- the Rocq `number-theory/` directory, ported
+import TDLean.NumberTheory.Symbols
+import TDLean.NumberTheory.TwoFactorsAndAHalf
+import TDLean.NumberTheory.PAdelicRing
+import TDLean.NumberTheory.AdelicPadic
+import TDLean.NumberTheory.ThreePadicSuff
+import TDLean.NumberTheory.ArithGeometry
+import TDLean.NumberTheory.AdelicCompleteness
+import TDLean.NumberTheory.ExplainableAdelic
+import TDLean.NumberTheory.AdelicFrobenius
+import TDLean.NumberTheory.KroneckerBridge
+import TDLean.NumberTheory.AxialPrimalityConjecture
+import TDLean.NumberTheory.DiagonalPrimalityConjecture
+import TDLean.NumberTheory.PrimeSelection
+import TDLean.NumberTheory.DirectedAdic
+import TDLean.NumberTheory.OddPadic
+import TDLean.NumberTheory.PadicCollapse
+import TDLean.NumberTheory.TriadicPrimes
+import TDLean.NumberTheory.GaussianPrimesCorollary
 
 /-! ### Cluster B -- monoid algebra of prime length -/
 
@@ -1971,3 +1990,441 @@ import TDLean.Numeric.Quadrature
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TDLean.Numeric.norm_integral_Ioi_tail_le
+
+/-! ### Number theory -- `number-theory/` ported (17 Rocq files)
+
+Headlines of each module, including the negations proved for the four false `Admitted`
+statements. Whitespace-lax so that the guard does not depend on line wrapping. -/
+
+/-- info: 'TDLean.NumberTheory.Sym3.mulEquiv' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.Sym3.mulEquiv
+
+/-- info: 'TDLean.NumberTheory.Sym3Dir.mulEquiv' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.Sym3Dir.mulEquiv
+
+/-- info: 'TDLean.NumberTheory.Sym2.law_eq_nor' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.Sym2.law_eq_nor
+
+/-- info: 'TDLean.NumberTheory.Sym2.law_not_assoc' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.Sym2.law_not_assoc
+
+/-- info: 'TDLean.NumberTheory.Sym2.law_no_identity' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.Sym2.law_no_identity
+
+/-- info: 'TDLean.NumberTheory.TwoFactorsAndAHalf.two_factors_and_a_half_step' depends on axioms:
+[propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.TwoFactorsAndAHalf.two_factors_and_a_half_step
+
+/-- info: 'TDLean.NumberTheory.TwoFactorsAndAHalf.twoFactorsEquiv_apply' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.TwoFactorsAndAHalf.twoFactorsEquiv_apply
+
+/-- info: 'TDLean.NumberTheory.TwoFactorsAndAHalf.encoding_injective' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.TwoFactorsAndAHalf.encoding_injective
+
+/-- info: 'TDLean.NumberTheory.TwoFactorsAndAHalf.decode_doubled_eq' depends on axioms: [propext,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.TwoFactorsAndAHalf.decode_doubled_eq
+
+/-- info: 'TDLean.NumberTheory.PAdelicRing.ADELIC_REPLACES_WEIGHTS_LOSSLESSLY' depends on axioms:
+[propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.PAdelicRing.ADELIC_REPLACES_WEIGHTS_LOSSLESSLY
+
+/-- info: 'TDLean.NumberTheory.PAdelicRing.adelic_encode_eq' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.PAdelicRing.adelic_encode_eq
+
+/-- info: 'TDLean.NumberTheory.PAdelicRing.adelic_decode_eq' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.PAdelicRing.adelic_decode_eq
+
+/-- info: 'TDLean.NumberTheory.PAdelicRing.adelic_encode_not_injective' depends on axioms: [propext]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.PAdelicRing.adelic_encode_not_injective
+
+/-- info: 'TDLean.NumberTheory.PAdelicRing.adelic_encoding_injective_coprime' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.PAdelicRing.adelic_encoding_injective_coprime
+
+/-- info: 'TDLean.NumberTheory.AdelicPadic.ADELIC_PADIC_DUALITY' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AdelicPadic.ADELIC_PADIC_DUALITY
+
+/-- info: 'TDLean.NumberTheory.AdelicPadic.crt_adelic_iso_honest' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AdelicPadic.crt_adelic_iso_honest
+
+/-- info: 'TDLean.NumberTheory.AdelicPadic.field_full_eq_crt' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AdelicPadic.field_full_eq_crt
+
+/-- info: 'TDLean.NumberTheory.AdelicPadic.padic_inverse_iff' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AdelicPadic.padic_inverse_iff
+
+/-- info: 'TDLean.NumberTheory.AdelicPadic.field_full_not_mul' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AdelicPadic.field_full_not_mul
+
+/-- info: 'TDLean.NumberTheory.ThreePadicSuff.THREE_PADIC_NECESSARY_AND_SUFFICIENT' depends on
+axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ThreePadicSuff.THREE_PADIC_NECESSARY_AND_SUFFICIENT
+
+/-- info: 'TDLean.NumberTheory.ThreePadicSuff.field_full_surjective' does not depend on any axioms
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ThreePadicSuff.field_full_surjective
+
+/-- info: 'TDLean.NumberTheory.ThreePadicSuff.field_full_periodic' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ThreePadicSuff.field_full_periodic
+
+/-- info: 'TDLean.NumberTheory.ThreePadicSuff.field_full_not_periodic' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ThreePadicSuff.field_full_not_periodic
+
+/-- info: 'TDLean.NumberTheory.ThreePadicSuff.adelic_op_eq' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ThreePadicSuff.adelic_op_eq
+
+/-- info: 'TDLean.NumberTheory.ArithGeometry.same_law_at_every_level' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ArithGeometry.same_law_at_every_level
+
+/-- info: 'TDLean.NumberTheory.ArithGeometry.meta_law_eq_nor' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ArithGeometry.meta_law_eq_nor
+
+/-- info: 'TDLean.NumberTheory.ArithGeometry.meta_law_no_identity' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ArithGeometry.meta_law_no_identity
+
+/-- info: 'TDLean.NumberTheory.ArithGeometry.meta_law_not_assoc' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ArithGeometry.meta_law_not_assoc
+
+/-- info: 'TDLean.NumberTheory.ArithGeometry.swap_not_automorphism' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ArithGeometry.swap_not_automorphism
+
+/-- info: 'TDLean.NumberTheory.AdelicCompleteness.ADELIC_IS_COMPLETE' depends on axioms: [propext]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AdelicCompleteness.ADELIC_IS_COMPLETE
+
+/-- info: 'TDLean.NumberTheory.AdelicCompleteness.decode_train' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AdelicCompleteness.decode_train
+
+/-- info: 'TDLean.NumberTheory.AdelicCompleteness.encoding_injective_honest' depends on axioms:
+[Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AdelicCompleteness.encoding_injective_honest
+
+/-- info: 'TDLean.NumberTheory.AdelicCompleteness.coords_logarithmic_honest' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AdelicCompleteness.coords_logarithmic_honest
+
+/-- info: 'TDLean.NumberTheory.ExplainableAdelic.ADELIC_IS_EXPLAINABLE' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ExplainableAdelic.ADELIC_IS_EXPLAINABLE
+
+/-- info: 'TDLean.NumberTheory.ExplainableAdelic.crt_reconstruct_eq_crt_symm' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ExplainableAdelic.crt_reconstruct_eq_crt_symm
+
+/-- info: 'TDLean.NumberTheory.ExplainableAdelic.bezout_are_idempotents' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ExplainableAdelic.bezout_are_idempotents
+
+/-- info: 'TDLean.NumberTheory.ExplainableAdelic.explain_eq_iff' depends on axioms: [propext,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ExplainableAdelic.explain_eq_iff
+
+/-- info: 'TDLean.NumberTheory.ExplainableAdelic.classify_not_mul' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.ExplainableAdelic.classify_not_mul
+
+/-- info: 'TDLean.NumberTheory.AdelicFrobenius.adelic_product_frob_is_crt_classifier' does not
+depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AdelicFrobenius.adelic_product_frob_is_crt_classifier
+
+/-- info: 'TDLean.NumberTheory.AdelicFrobenius.crt_reconstruct_eq_crt_symm' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AdelicFrobenius.crt_reconstruct_eq_crt_symm
+
+/-- info: 'TDLean.NumberTheory.AdelicFrobenius.arc_crt_class_injective' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AdelicFrobenius.arc_crt_class_injective
+
+/-- info: 'TDLean.NumberTheory.AdelicFrobenius.tower_step_idem' depends on axioms: [propext,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AdelicFrobenius.tower_step_idem
+
+/-- info: 'TDLean.NumberTheory.AdelicFrobenius.frob_action_pow' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AdelicFrobenius.frob_action_pow
+
+/-- info: 'TDLean.NumberTheory.KroneckerBridge.complete_bridge' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.KroneckerBridge.complete_bridge
+
+/-- info: 'TDLean.NumberTheory.KroneckerBridge.kronecker_bridge' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.KroneckerBridge.kronecker_bridge
+
+/-- info: 'TDLean.NumberTheory.KroneckerBridge.kron_nat_eq_crt' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.KroneckerBridge.kron_nat_eq_crt
+
+/-- info: 'TDLean.NumberTheory.KroneckerBridge.kron72_bijective_fin72' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.KroneckerBridge.kron72_bijective_fin72
+
+/-- info: 'TDLean.NumberTheory.KroneckerBridge.on_diagonal_iff_crt' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.KroneckerBridge.on_diagonal_iff_crt
+
+/-- info: 'TDLean.NumberTheory.AxialPrimalityConjecture.refined_axial_conjecture' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AxialPrimalityConjecture.refined_axial_conjecture
+
+/-- info: 'TDLean.NumberTheory.AxialPrimalityConjecture.fermat_mod12' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AxialPrimalityConjecture.fermat_mod12
+
+/-- info: 'TDLean.NumberTheory.AxialPrimalityConjecture.mersenne_mod12' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AxialPrimalityConjecture.mersenne_mod12
+
+/-- info: 'TDLean.NumberTheory.AxialPrimalityConjecture.fermat_add_mersenne_zmod12' depends on
+axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AxialPrimalityConjecture.fermat_add_mersenne_zmod12
+
+/-- info: 'TDLean.NumberTheory.AxialPrimalityConjecture.is_stable_iff_coprime' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AxialPrimalityConjecture.is_stable_iff_coprime
+
+/-- info: 'TDLean.NumberTheory.AxialPrimalityConjecture.axial_distance_of_stable' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.AxialPrimalityConjecture.axial_distance_of_stable
+
+/-- info: 'TDLean.NumberTheory.DiagonalPrimalityConjecture.refined_diagonal_conjecture' depends on
+axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.DiagonalPrimalityConjecture.refined_diagonal_conjecture
+
+/-- info: 'TDLean.NumberTheory.DiagonalPrimalityConjecture.fermat_mod6' depends on axioms: [propext,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.DiagonalPrimalityConjecture.fermat_mod6
+
+/-- info: 'TDLean.NumberTheory.DiagonalPrimalityConjecture.mersenne_mod6' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.DiagonalPrimalityConjecture.mersenne_mod6
+
+/-- info: 'TDLean.NumberTheory.DiagonalPrimalityConjecture.prime_gt3_mod6' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.DiagonalPrimalityConjecture.prime_gt3_mod6
+
+/-- info: 'TDLean.NumberTheory.DiagonalPrimalityConjecture.units_mod6_isUnit' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.DiagonalPrimalityConjecture.units_mod6_isUnit
+
+/-- info: 'TDLean.NumberTheory.PrimeSelection.PRIME_SELECTION_FROM_DATA' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.PrimeSelection.PRIME_SELECTION_FROM_DATA
+
+/-- info: 'TDLean.NumberTheory.PrimeSelection.k_min_capacity' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.PrimeSelection.k_min_capacity
+
+/-- info: 'TDLean.NumberTheory.PrimeSelection.k_min_tight_honest' depends on axioms: [propext,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.PrimeSelection.k_min_tight_honest
+
+/-- info: 'TDLean.NumberTheory.PrimeSelection.first_k_primes_fastest' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.PrimeSelection.first_k_primes_fastest
+
+/-- info: 'TDLean.NumberTheory.PrimeSelection.is_prime_eq_true_iff' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.PrimeSelection.is_prime_eq_true_iff
+
+/-- info: 'TDLean.NumberTheory.DirectedAdic.rotate3_is_outbound_step' does not depend on any axioms
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.DirectedAdic.rotate3_is_outbound_step
+
+/-- info: 'TDLean.NumberTheory.DirectedAdic.law3_to_C_means_converging' does not depend on any
+axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.DirectedAdic.law3_to_C_means_converging
+
+/-- info: 'TDLean.NumberTheory.DirectedAdic.helix_op_no_identity' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.DirectedAdic.helix_op_no_identity
+
+/-- info: 'TDLean.NumberTheory.DirectedAdic.helix_pos_helix_inv' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.DirectedAdic.helix_pos_helix_inv
+
+/-- info: 'TDLean.NumberTheory.DirectedAdic.master_direction_theorem' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.DirectedAdic.master_direction_theorem
+
+/-- info: 'TDLean.NumberTheory.OddPadic.ODD_PADIC_CRT' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.OddPadic.ODD_PADIC_CRT
+
+/-- info: 'TDLean.NumberTheory.OddPadic.chineseRemainder_symm_eq_bezout_reconstruct' depends on
+axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.OddPadic.chineseRemainder_symm_eq_bezout_reconstruct
+
+/-- info: 'TDLean.NumberTheory.OddPadic.reconstruction_correct' depends on axioms: [propext,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.OddPadic.reconstruction_correct
+
+/-- info: 'TDLean.NumberTheory.OddPadic.map_fixed_iff_diagonal' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.OddPadic.map_fixed_iff_diagonal
+
+/-- info: 'TDLean.NumberTheory.PadicCollapse.encode_padic_is_encode_relational_at_level0' depends on
+axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.PadicCollapse.encode_padic_is_encode_relational_at_level0
+
+/-- info: 'TDLean.NumberTheory.PadicCollapse.castHom_eq_iff_lift' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.PadicCollapse.castHom_eq_iff_lift
+
+/-- info: 'TDLean.NumberTheory.PadicCollapse.build_padic_sequence_toZModPow' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.PadicCollapse.build_padic_sequence_toZModPow
+
+/-- info: 'TDLean.NumberTheory.PadicCollapse.ring_size_at_level' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.PadicCollapse.ring_size_at_level
+
+/-- info: 'TDLean.NumberTheory.TriadicPrimes.toInt_tmul' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.TriadicPrimes.toInt_tmul
+
+/-- info: 'TDLean.NumberTheory.TriadicPrimes.t_prime_iff_prime_toInt' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.TriadicPrimes.t_prime_iff_prime_toInt
+
+/-- info: 'TDLean.NumberTheory.TriadicPrimes.fta_fails_is_unit_ambiguity' depends on axioms:
+[propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.TriadicPrimes.fta_fails_is_unit_ambiguity
+
+/-- info: 'TDLean.NumberTheory.TriadicPrimes.phase_prod_eq' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.TriadicPrimes.phase_prod_eq
+
+/-- info: 'TDLean.NumberTheory.TriadicPrimes.phase_parity_law' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.TriadicPrimes.phase_parity_law
+
+/-- info: 'TDLean.NumberTheory.GaussianPrimesCorollary.primes_corollary_of_gaussian_line' does not
+depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.GaussianPrimesCorollary.primes_corollary_of_gaussian_line
+
+set_option linter.style.longLine false in
+/-- info: 'TDLean.NumberTheory.GaussianPrimesCorollary.primes_corollary_of_gaussian_line_corrected'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.GaussianPrimesCorollary.primes_corollary_of_gaussian_line_corrected
+
+/-- info: 'TDLean.NumberTheory.GaussianPrimesCorollary.brahmagupta_fibonacci' does not depend on any
+axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.GaussianPrimesCorollary.brahmagupta_fibonacci
+
+/-- info: 'TDLean.NumberTheory.GaussianPrimesCorollary.norm_multiplicative' does not depend on any
+axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.GaussianPrimesCorollary.norm_multiplicative
+
+/-- info: 'TDLean.NumberTheory.GaussianPrimesCorollary.prime_splits_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.GaussianPrimesCorollary.prime_splits_iff
+
+/-- info: 'TDLean.NumberTheory.GaussianPrimesCorollary.irreducible_of_gaussian_irreducible' depends
+on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.NumberTheory.GaussianPrimesCorollary.irreducible_of_gaussian_irreducible

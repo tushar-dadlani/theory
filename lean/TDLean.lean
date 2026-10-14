@@ -81,4 +81,24 @@ import TDLean.Operator.QModZ
 import TDLean.Operator.Rep
 import TDLean.Operator.RootSum
 
+-- Number theory -- the Rocq `number-theory/` directory, ported
+import TDLean.NumberTheory.Symbols
+import TDLean.NumberTheory.TwoFactorsAndAHalf
+import TDLean.NumberTheory.PAdelicRing
+import TDLean.NumberTheory.AdelicPadic
+import TDLean.NumberTheory.ThreePadicSuff
+import TDLean.NumberTheory.ArithGeometry
+import TDLean.NumberTheory.AdelicCompleteness
+import TDLean.NumberTheory.ExplainableAdelic
+import TDLean.NumberTheory.AdelicFrobenius
+import TDLean.NumberTheory.KroneckerBridge
+import TDLean.NumberTheory.AxialPrimalityConjecture
+import TDLean.NumberTheory.DiagonalPrimalityConjecture
+import TDLean.NumberTheory.PrimeSelection
+import TDLean.NumberTheory.DirectedAdic
+import TDLean.NumberTheory.OddPadic
+import TDLean.NumberTheory.PadicCollapse
+import TDLean.NumberTheory.TriadicPrimes
+import TDLean.NumberTheory.GaussianPrimesCorollary
+
 import TDLean.Audit
