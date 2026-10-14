@@ -1,0 +1,59 @@
+/-
+  Body of the index exporter; `build_index.py` prepends the imports.
+
+  For every declaration in a `TDLean.*` module (skipping compiler-generated auxiliaries)
+  it records: kind, pretty-printed type, docstring, module, source lines, the axioms it
+  depends on (`collectAxioms`, the same computation as `#print axioms`), and the TDLean
+  declarations it uses directly. One JSON object per line, to the path in TD_INDEX_OUT.
+-/
+open Lean Meta
+
+def tdKind : ConstantInfo → String
+  | .thmInfo _ => "theorem"
+  | .defnInfo _ => "def"
+  | .inductInfo _ => "inductive"
+  | .axiomInfo _ => "axiom"
+  | .opaqueInfo _ => "opaque"
+  | _ => "other"
+
+def tdSkip (env : Environment) (n : Name) (ci : ConstantInfo) : Bool :=
+  n.isInternal || isAuxRecursor env n || isNoConfusion env n ||
+  (match ci with | .ctorInfo _ | .recInfo _ | .quotInfo _ => true | _ => false) ||
+  (match n with
+   | .str _ s => s.startsWith "_" || s.startsWith "eq_" || s.startsWith "match_" ||
+       s.startsWith "proof_" ||
+       ["sizeOf_spec", "injEq", "inj", "noConfusionType", "ctorIdx", "ctorElim",
+        "ctorElimType"].contains s
+   | _ => false)
+
+run_meta do
+  let env ← getEnv
+  let out ← match (← IO.getEnv "TD_INDEX_OUT") with
+    | some p => pure p
+    | none => throwError "set TD_INDEX_OUT"
+  let h ← IO.FS.Handle.mk out .write
+  let mut count := 0
+  for (n, ci) in env.constants.toList do
+    let some idx := env.getModuleIdxFor? n | continue
+    let mod := env.header.moduleNames[idx.toNat]!
+    unless (`TDLean).isPrefixOf mod do continue
+    if tdSkip env n ci then continue
+    let ty ← try (return toString (← ppExpr ci.type)) catch _ => pure "<pp failed>"
+    let doc := (← findDocString? env n).getD ""
+    let axs ← collectAxioms n
+    let uses := ci.getUsedConstantsAsSet.toList.filter fun m =>
+      m != n && match env.getModuleIdxFor? m with
+        | some i => (`TDLean).isPrefixOf env.header.moduleNames[i.toNat]!
+        | none => false
+    let (l0, l1) ← match (← findDeclarationRanges? n) with
+      | some r => pure (r.range.pos.line, r.range.endPos.line)
+      | none => pure (0, 0)
+    let j := Json.mkObj [
+      ("name", toJson n.toString), ("kind", toJson (tdKind ci)), ("type", toJson ty),
+      ("doc", toJson doc), ("module", toJson mod.toString),
+      ("line", toJson l0), ("end_line", toJson l1),
+      ("axioms", toJson (axs.toList.map Name.toString)),
+      ("uses", toJson (uses.map Name.toString))]
+    h.putStrLn j.compress
+    count := count + 1
+  IO.println s!"exported {count} declarations to {out}"

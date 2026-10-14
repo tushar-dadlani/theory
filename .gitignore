@@ -12,3 +12,7 @@
 **/.coqdeps.d
 Makefile.conf
 .Makefile.d
+
+# MCP theorem server: generated index (python3 mcp/build_index.py)
+mcp/index.json
+__pycache__/

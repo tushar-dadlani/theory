@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "td-theory": {
+      "command": "uv",
+      "args": ["run", "--quiet", "mcp/td_server.py"]
+    }
+  }
+}
