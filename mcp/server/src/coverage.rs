@@ -22,7 +22,7 @@ use regex::Regex;
 use serde_json::{Value, json};
 
 use crate::index::{Index, Paths};
-use crate::inventory::strip_comments;
+use crate::inventory::{is_retired, strip_comments};
 
 static VFILE: LazyLock<Regex> = LazyLock::new(|| {
     // a .v path, optionally `:line`, then the names: `: a, b`, ` a`, ` (`a`, `b`)`
@@ -147,7 +147,7 @@ pub fn coverage(paths: &Paths, ix: &Index, dir: &str) -> Result<Value> {
     let dirs: Vec<Value> = per_dir.iter()
         .filter(|(_, v)| !dir.is_empty() || v[2] > 0)
         .map(|(d, v)| json!({"dir": d, "files": v[0], "results": v[1], "covered": v[2],
-                             "files_complete": v[3]}))
+                             "files_complete": v[3], "retired": is_retired(paths, d)}))
         .collect();
     let (tr, tc) = per_dir.values().fold((0, 0), |a, v| (a.0 + v[1], a.1 + v[2]));
     Ok(json!({"scope": if dir.is_empty() { "all" } else { dir }, "results": tr, "covered": tc,
@@ -164,7 +164,8 @@ pub fn table(paths: &Paths, ix: &Index, dir: &str) -> Result<String> {
     if dir.is_empty() {
         out += "| directory | files | results | covered | files complete |\n|---|---:|---:|---:|---:|\n";
         for d in v["directories"].as_array().into_iter().flatten() {
-            out += &format!("| `{}` | {} | {} | {} | {} |\n", d["dir"].as_str().unwrap_or(""), d["files"],
+            let r = if d["retired"] == true { " (retired)" } else { "" };
+            out += &format!("| `{}`{r} | {} | {} | {} | {} |\n", d["dir"].as_str().unwrap_or(""), d["files"],
                             d["results"], d["covered"], d["files_complete"]);
         }
     } else {

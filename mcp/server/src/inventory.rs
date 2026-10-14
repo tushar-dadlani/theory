@@ -70,6 +70,11 @@ pub fn inventory(paths: &Paths) -> Result<BTreeMap<String, BTreeMap<&'static str
     Ok(rows)
 }
 
+/// A directory is retired (ported to Lean, kept for reference) when it holds `RETIRED.md`.
+pub fn is_retired(paths: &Paths, dir: &str) -> bool {
+    paths.root.join(dir).join("RETIRED.md").exists()
+}
+
 fn thousands(n: usize) -> String {
     let s = n.to_string();
     let mut out = String::new();
@@ -95,7 +100,8 @@ pub fn table(paths: &Paths) -> Result<String> {
             tot[i] += v;
             thousands(v)
         }).collect();
-        out += &format!("| `{d}` | {} |\n", cells.join(" | "));
+        let retired = if is_retired(paths, d) { " (retired)" } else { "" };
+        out += &format!("| `{d}`{retired} | {} |\n", cells.join(" | "));
     }
     let cells: Vec<String> = tot.iter().map(|v| format!("**{}**", thousands(*v))).collect();
     out += &format!("| **total** | {} |\n", cells.join(" | "));

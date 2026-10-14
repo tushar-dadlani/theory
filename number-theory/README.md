@@ -1,5 +1,7 @@
 # Number theory — adelic, p-adic, primes
 
+> **Retired** — ported to Lean in `lean/TDLean/NumberTheory/`; see [RETIRED.md](RETIRED.md).
+
 Adelic and p-adic constructions, prime selection and primality conjectures, Gaussian primes, the Kronecker bridge, and triadic primes.
 
 **17 proof file(s):**

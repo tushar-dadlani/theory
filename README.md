@@ -39,7 +39,7 @@ themes the framework is applied to, the shared library packages, and the prose/s
 |-----|-------|
 | [`number-systems/`](number-systems) | ℕ/ℚ/ℝ interval tower, fields, rings, idempotents, floats, octonions |
 | [`geometry-metric/`](geometry-metric) | Euclidean/Riemannian geometry, manifolds, the metric, Pythagoras |
-| [`number-theory/`](number-theory) | adelic, p-adic, primes, factorization, Kronecker bridge |
+| [`number-theory/`](number-theory) | adelic, p-adic, primes, factorization, Kronecker bridge — **retired**: now in Lean, [`lean/TDLean/NumberTheory/`](lean/TDLean/NumberTheory) |
 | [`spectral-theory/`](spectral-theory) | spectral algebra, Dirac, eigen-systems, the standing wave |
 | [`category-topos/`](category-topos) | categories, functors, monads, limits, topos |
 | [`complexity-sat/`](complexity-sat) | 3-SAT, SAT3, P vs NP |
