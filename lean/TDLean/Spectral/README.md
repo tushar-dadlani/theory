@@ -8,8 +8,8 @@ imports are all done. Headlines are in `TDLean/Audit.lean`.
 
 **Wave 1**: the foundation layer and every file that imports nothing else from the
 repository — 99 Rocq files, 1,174 results. **Wave 2**: the 88 files whose imports were all
-in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. Together 250 files and 2,685
-results, none pending. `PORTING.md` is the procedure each wave follows.
+in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 files — 471
+results. Together 305 files, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -103,6 +103,21 @@ in wave 1). Names that sound physical are elementary and say so: `MassGapQ` is t
 gap 1/3 of an 8-state averaging walk; `LandauerQ`'s "heat" is the drop in a sum of squares;
 the Berry–Keating files are 2×2 Pauli matrices and a formal power-series algebra.
 
+## Wave 4 findings
+
+Nothing in wave 4 is false. **The Basel problem is proved from scratch**: ζ(2) = π²/6
+(`BaselZeta.basel`, `zetaSeries_two`), from the ported cotangent/Vieta pieces, without
+mathlib's banned `ZetaValues`; and beyond Rocq, ζ(4) = π⁴/90 (`BaselZeta4.zetaSeries_four` —
+the Rocq file proves only the cotangent sum). Also: the product formula `|x|·∏|x|_p = 1` for
+ℚ (`ArakelovDegree`; Rocq's "Arakelov degree" is a real number, no divisors);
+`constructive_sqrt_pi = √π = Γ(1/2) = 2∫₀^∞e^{−x²}`; `(s−1)ζ(s)` holomorphic across `s = 1`
+and `→ 1` (deferred in Rocq); `ZMod p`ˣ cyclic; Mertens' `|∑Λ(d)/d − log N| ≤ 2log2 + 2`;
+the grouplike elements of the multiplicative Hopf polynomial algebra are exactly `X^k`;
+the chain-tower inverse limit is `ℕ∞` (Rocq's "ω+1"). Names that promise more:
+`SelbergEndgame` is only the setup (`ψ(N) − N` bounded by Chebyshev; no Selberg formula —
+`ψ(N) − N = o(N)` here comes from the repository's Newman-route PNT);
+`MertensSecond` has no primes; `StirlingSharp` is O(log N) off.
+
 ## Not yet
 
-The remaining 766 files, in waves from the frontier (55 ready).
+The remaining files, in waves from the frontier (`td-mcp frontier spectral-theory`).

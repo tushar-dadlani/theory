@@ -165,3 +165,53 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | per-prime `dconv` | Dirichlet convolution at `p^n` | `VonMangoldt.dconv_eq_mul_apply` | exact |
 | `gtermC s n` | `TDLean.Zeta.zetaDiff s n` | `CZetaTerm.gtermC_eq_zetaDiff` | exact, complex `s ≠ 1` |
 | `carc c r` | `circleMap c r` | `CWindingCenter.carc_eq_circleMap` | exact |
+
+## Wave 4 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `Adj bool`, `aop bool xorb` | `WithZero (Multiplicative (ZMod 2))`, `*` | `AdjBoolINF.phi_eq_adjMulEquiv` | exact |
+| `deg_inf` / `deg_fin` (ArakelovDegree) | `log |x|` / `Σ_{p∈T} log (padicNorm p x)` | `ArakelovDegree.deg_inf_eq_log_abs`, `deg_fin_eq_sum_padicNorm` | exact (primes ⊆ T) |
+| `econj`; `eunit`, `edvd` | `star`; `IsUnit`, `∣` on `QuadraticAlgebra ℤ (-1) (-1)` | `CEisensteinUnits.toQA_econj`, `eunit_iff_isUnit`, `edvd_iff_dvd` | exact |
+| `H` (BerryKeatingH) | `ofFree (ι q·ι p + ι p·ι q)` | `BerryKeatingH.H_eq_ofFree` | exact |
+| `e2 rs` | `Multiset.esymm rs 2` | `BaselZeta4.e2_eq_esymm` | exact |
+| `zeta2_converges` limit | `π²/6`; `TDLean.Zeta.zetaSeries 2` | `BaselZeta.basel`, `zetaSeries_two` | exact |
+| (beyond Rocq) `∑ 1/n⁴` | `π⁴/90`; `TDLean.Zeta.zetaSeries 4` | `BaselZeta4.hasSum_zeta4`, `zetaSeries_four` | exact |
+| stdlib `primitive` | `∫ x in a..u, f x` | `CArgPath.primitive_eq_integral` | on `[a,b]` |
+| `phfun` (CArgPath) | a continuous lift of `Complex.arg` | `CArgPath.arg_eq_toIocMod_phfun` | on `[a,b]` |
+| `CgderivInt a b` | `∫ x in a..b, gderivC s x` | `CFTC.CgderivInt_eq_integral` | `0 < a ≤ b` |
+| `d3kb w t` | `−(log t)³ · (t:ℂ)^w` | `CBaseDeriv3.d3kb_eq_cpow` | `t > 0` |
+| `diam v0 v1 v2`, `mid a c` | `Metric.diam {v0, v1, v2}`, `midpoint ℝ a c` | `CGoursatGeom.diam_eq_metric_diam`, `mid_eq_midpoint` | exact |
+| `Cls l f` | `(l.map f).sum`; `∑ x ∈ l.toFinset, f x` | `CListSum.Cls_eq`, `Cls_eq_finset_sum` | Finset form needs `l.Nodup` |
+| Leibniz `Ig`, `Jg` | `HasDerivAt Ig Jg r0` | `CLeibniz.leibniz_hasDerivAt` | under the uniform estimate |
+| `psiR x`, `floorN x` | `TDLean.PNT.psi x`, `⌊x⌋₊` | `ChebyshevPsiR.psiR_eq_PNT_psi`, `floorN_eq_natFloor` | exact, every real `x` |
+| `bterm s n` | `(s − 1)·TDLean.Zeta.zetaDiff s n` | `CZetaRegular.bterm_eq_zetaDiff` | exact |
+| `Bfn s` | `(s − 1)·TDLean.Zeta.zetaCont s` | `CZetaRegular.Bfn_eq` (`Bfn_at1`) | `Re s > 0`, `s ≠ 1` |
+| `Fpow s u` | `(u:ℂ)^(−s−1)` | `FusionKernel.Fpow_eq_cpow` | `u > 0` |
+| `constructive_sqrt_pi` | `√π = Real.Gamma (1/2)` | `ConstructiveSqrtPi.constructive_sqrt_pi_eq_sqrt_pi`, `_eq_Gamma_half` | exact (Rocq stronger on axioms) |
+| `ip f (e i)` | `⟪toL2 f, stdBasis i⟫` | `Ell2Parseval.ip_coord_eq_inner` | exact |
+| `GTheta t Ht x` | `gaussPer t x = ∑' n : ℤ, e^{−π(x+n)²t}` | `GaussPeriodTotal.GTheta_spec` | `t > 0`, every `x` |
+| `ZIunit` / `ZIassoc` / `ZIirreducible` | `IsUnit` / `Associated` / `Irreducible` (= `Prime`) in `GaussianInt` | `GaussianIrreducible.ZIirreducible_iff_irreducible`, `ZIirreducible_iff_prime` | exact |
+| `Harm N` | `(harmonic N : ℝ)` | `HarmonicSum.Harm_eq_harmonic` | exact |
+| `Deltam` | `aeval (X * C X)`; mathlib `comul` on `AddMonoidAlgebra ℤ ℕ` | `HopfGrouplike.toPoly2_Deltam`, `Bev_comul` | exact |
+| `grouplike` (multiplicative) | `IsGroupLikeElem`; exactly the monomials `X^k` | `HopfGrouplike.grouplike_iff_isGroupLikeElem`, `grouplike_iff_monomial` | exact |
+| `op_n`, `val_n` | `List.zipWith op`, `FreeMonoid.lift val` | `INFProduct.val_n_eq_lift` | exact |
+| `val_n (map sym_of ks)` | `μ (∏ pᵢ^kᵢ)` | `INFProduct.val_n_moebius` | distinct primes |
+| `InvLim` (ChainTower limit) | `ℕ∞` | `InvLimit.orderIsoENat : ℕ∞ ≃o InvLim` | exact |
+| `Slh N` | `∑ m ∈ Icc 1 N, log m / m` | `LogHarmonic.Slh_eq_sum` | exact |
+| `msum N` | `∑ d ∈ Icc 1 N, Λ d / d` | `MertensVonMangoldt.msum_eq` | exact |
+| `Lam_eq_mulog` (Λ = μ * log) | `ArithmeticFunction.moebius_mul_log_eq_vonMangoldt` at `n` | `MuLog.vonMangoldt_eq_sum_moebius_log` | exact, all `n` |
+| `HP` for the primes | `n + 2 ≤ Nat.nth Nat.Prime n` | `PrimorialEulerBound.add_two_le_nthPrime` | exact (mathlib's is in banned `PrimeCounting`) |
+| `psi p d` | `#{a : orderOf (a : ZMod p) = d}` | `PrimitiveRoot.psi_eq_phi` | `= φ d` for `d ∣ p − 1` |
+| `ord p g = p − 1` | `IsPrimitiveRoot (g : ZMod p) (p − 1)` | `PrimitiveRoot.ord_eq_iff_isPrimitiveRoot` | `1 ≤ g ≤ p − 1` |
+| `code ps` on smooth numbers | `Equiv` with inverse `Nat.factorization` | `PrimeFactorizationExists.smoothEquiv` | distinct primes |
+| `muf (n − i)` | `IncidenceAlgebra.mu R i n` on ℕ | `PosetMobiusFTC.incidence_mu_eq_muf` | `i ≤ n` |
+| `mobius_t` | poset Möbius inversion | `PosetMobiusFTC.mobius_t_eq_incidence_mu` | exact |
+| `S` (ObserverSwap) | `Matrix.swap`; `LinearEquiv.funCongrLeft` | `ObserverSwap.Smat_mulVec` | exact |
+| `qcopr f g` | `IsCoprime (toPoly f) (toPoly g)` in ℚ[X] | `QPolyCoprime.qcopr_iff_isCoprime` | exact |
+| `qeval p a = 0` | `X − C a ∣ toPoly p` / `IsRoot` | `QPolyRoot.factor_theorem_iff` | exact |
+| common divisors of `Xn1 a`, `Xn1 b` | divisors of `X^gcd − 1` | `Xn1Gcd.dvd_pow_sub_one_gcd_iff` | exact (iff) |
+| `Rem N` (SelbergEndgame) | `TDLean.PNT.psi N − N` | `SelbergEndgame.Rem_eq_PNT` | exact |
+| `Tlog N − (N ln N − N + ½ ln N)` | `log (Stirling.stirlingSeq N) + ½ log 2` | `StirlingSharp.Tlog_sub_eq_log_stirlingSeq` | exact, `N ≥ 1` |
+| horizontal / vertical `seg` path integrals | `∫ x in p..q, f (x + b*I)` / `I • ∫ y in p..q, f (a + y*I)` | `RectWinding.hseg_eq_integral`, `vseg_eq_integral` | `f` continuous along the segment |
+| rectangle ∮ dz/z | mathlib rectangle-boundary form `= 2πi` | `RectWinding.rect_winding_boundary` | exact |
