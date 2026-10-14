@@ -23,8 +23,9 @@
 
   IDENTIFICATIONS. `zeta2c := ∑' k, 1/(k+1)²` over `ℝ`; `zpartQ N` cast to `ℝ` is
   `ZetaConverge.zpart N` (`zpartQ_cast`); `zeta2c` is the limit of `zpart` and equals
-  `Re (TDLean.Zeta.zetaSeries 2)` (`zeta2c_eq_zetaSeries`). The value `π²/6` is not proved
-  (mathlib's is in the banned `ZetaValues`).
+  `Re (TDLean.Zeta.zetaSeries 2)` (`zeta2c_eq_zetaSeries`). The value `π²/6` is not proved in
+  this file (mathlib's is in the banned `ZetaValues`); it is proved from scratch downstream,
+  `ZetaMasterConstructive.zeta2c_eq_pi_sq_div_six` (via `BaselZeta`).
 
   FINDINGS. All statements true as stated.
 

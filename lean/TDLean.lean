@@ -612,4 +612,24 @@ import TDLean.Spectral.ZetaEMExt
 import TDLean.Spectral.ZetaLogBound
 import TDLean.Spectral.ZetaSquareConstructive
 
+-- Spectral theory -- wave 12 of `spectral-theory/`
+import TDLean.Spectral.BaselZeta20
+import TDLean.Spectral.CCauchyInterior
+import TDLean.Spectral.CEisensteinCubicConv
+import TDLean.Spectral.CEisensteinCubicFun
+import TDLean.Spectral.CHoloCcontC
+import TDLean.Spectral.CPrimitiveDisk
+import TDLean.Spectral.CTruncCauchy
+import TDLean.Spectral.DirichletDivisor
+import TDLean.Spectral.DirichletVonMangoldtGen
+import TDLean.Spectral.FourierHadamard
+import TDLean.Spectral.GaussSelfDual
+import TDLean.Spectral.IntPolyDerivResp
+import TDLean.Spectral.MobiusBound
+import TDLean.Spectral.QPolyQuot
+import TDLean.Spectral.R2PrimePowerSplit
+import TDLean.Spectral.RPowerLogTail
+import TDLean.Spectral.ZetaDerivBound
+import TDLean.Spectral.ZetaMasterConstructive
+
 import TDLean.Audit

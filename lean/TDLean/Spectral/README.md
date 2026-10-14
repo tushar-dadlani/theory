@@ -11,8 +11,8 @@ repository — 99 Rocq files, 1,174 results. **Wave 2**: the 88 files whose impo
 in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 files — 471
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
-results. **Wave 11**: 18 files — 247 results. Together 487 files and 4,988 results, none
-pending. `PORTING.md` is the procedure each wave follows.
+results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. Together 505 files
+and 5,164 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -225,6 +225,17 @@ Rocq header claims regularity at 1 and the continuation; the file proves neither
 `Σ σ₀(n)/n² = ζ(2)²`; Goursat with one exceptional point and primitives on open convex sets
 for functions differentiable off a point; `IsMultiplicative` for the Rocq "multiplicative"
 and its closure under convolution; the prime-power values of r₂ in all three cases.
+
+## Wave 12 findings
+
+Nothing in wave 12 is false. ζ(20) = 174611π²⁰/1531329465290625 (ζ(2)…ζ(20) from scratch).
+The constructive ζ(2) is π²/6 (`ZetaMasterConstructive.zeta2c_eq_pi_sq_div_six`, closing the gap
+`ZetaConstructive` recorded; Rocq's constructive versions stay stronger on axioms), and
+`Σ σ₀(n)/n² = π⁴/36`. `‖ζ'(s)‖ ≤ L² + 12L + 36` with `L = log|Im s|` on `1 ≤ Re s ≤ 2`. The
+interior Cauchy formula; primitives on discs; Euler's criterion for cubes (the cubic symbol's
+kernel is the cubes; nothing toward cubic reciprocity in Rocq or Lean), with the symbol
+executable by the kernel. `MobiusBound` is the pointwise `|μ| ≤ 1` only — the Möbius-sum
+bounds are in `SumLogSq` (wave 7).
 
 ## Not yet
 

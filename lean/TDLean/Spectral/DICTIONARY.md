@@ -434,3 +434,24 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `Bfn1` | `(s − 1)·zetaCont s`; holomorphic on `Re s > −1` (beyond Rocq) | `ZetaEMExt.Bfn1_eq_zetaCont`, `Bfn1_differentiableOn` | exact |
 | `zeta_log_bound` | `‖zetaCont s‖ ≤ log|Im s| + 10` on `1 ≤ Re s ≤ 2`, `|Im s| ≥ 2` | `ZetaLogBound.zetaCont_log_bound` | exact |
 | `taun`; ζ(2)² series | `σ 0`; `∑ σ₀(n)/n² = ζ(2)²` | `ZetaSquareConstructive.taun_eq_sigma`, `hasSum_sigma_zero_div_sq` | exact (Rocq constructive: stronger on axioms) |
+
+## Wave 12 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| (beyond Rocq) `∑ 1/n²⁰` | `174611π²⁰/1531329465290625`; `TDLean.Zeta.zetaSeries 20` | `BaselZeta20.zetaSeries_twenty` | exact |
+| `∀ z, ∃ d, is_Cderiv F z d` | `Differentiable ℂ F` | `CHoloCcontC.forall_hasDerivAt_iff_differentiable` | exact |
+| primitive on a disk | `Complex.IsExactOn F (ball 0 R)` | `CPrimitiveDisk.primitive_on_disk_mathlib` | exact |
+| Cauchy formula at an interior point | `DiffContOnCl.circleIntegral_sub_inv_smul` | `CCauchyInterior.cauchy_interior_circleIntegral` | exact |
+| `chiv p π α` | `cubicSymbol` (executable; kernel-checked examples) | `CEisensteinCubicFun.chiv_eq_cubicSymbol` | `π ∤ α` |
+| Euler's criterion for cubes | `ker cubicSymbol` = cubes | `CEisensteinCubicConv.cubicSymbol_eq_one_iff` | exact |
+| `trunc_cauchy` (conditional) | `TDLean.Newman.trunc_cauchy` (unconditional) | `CTruncCauchy.trunc_cauchy_unconditional` | Lean form stronger |
+| `dsigmak k`, `dsigma`, `dtau` | `σ k`, `σ 1`, `σ 0 = #divisors` | `DirichletDivisor.dsigmak_eq_sigma`, `dtau_eq_card_divisors` | exact |
+| `mu_abs_le_1` | `abs_moebius_le_one` (pointwise only; sum bounds are in `SumLogSq`) | `MobiusBound.mu_abs_le_1`, `moebius_sum_bounds` | exact |
+| `req N a b`; `zeta` | equality in `AdjoinRoot (cyclotomic N ℚ)`; its root is a primitive `N`-th root | `QPolyQuot.req_iff_mk_eq`, `isPrimitiveRoot_root` | `N ≥ 1` |
+| `decomp_p1` | `N z = p^k ↔ ∃ i ≤ k, Associated (π^i π̄^{k−i}) z` | `R2PrimePowerSplit.norm_eq_p1_pow_iff_associated` | `π` prime of norm `p` |
+| `had` (FourierHadamard) | `dslope (ftil t) 0`, `ContDiff ℝ 1` | `FourierHadamard.had_eq_dslope`, `contDiff_had` | `t > 0` |
+| `ln_le_pow` | `log u ≤ u^d/(d e)`, sharp (sharpens `Real.log_le_rpow_div` by `e`) | `RPowerLogTail.ln_le_pow`, `ln_le_pow_eq` | `d > 0`, `u ≥ 1` |
+| `zeta_deriv_log_bound` | `‖deriv zetaCont s‖ ≤ L² + 12L + 36`, `L = log|Im s|` | `ZetaDerivBound.norm_deriv_zetaCont_le` | `1 ≤ Re s ≤ 2`, `|Im s| ≥ 2` |
+| `zeta2c` (constructive ζ(2)) | `π²/6 = Re zetaCont 2` | `ZetaMasterConstructive.zeta2c_eq_pi_sq_div_six`, `zeta2c_eq_zetaCont` | exact (Rocq stronger on axioms) |
+| `zeta_arc_constructive` | `Σ 1/k² = π²/6`; finite sums `< π²/6`; `Σ σ₀(n)/n² = π⁴/36` | `ZetaMasterConstructive.zeta_arc_pi` | exact |
