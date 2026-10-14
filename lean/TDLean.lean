@@ -674,4 +674,18 @@ import TDLean.Spectral.SelbergIterate
 import TDLean.Spectral.SmoothingLemma
 import TDLean.Spectral.ZetaMaster
 
+-- Spectral theory -- wave 15 of `spectral-theory/`
+import TDLean.Spectral.CDirichletProduct
+import TDLean.Spectral.COmegaOrth
+import TDLean.Spectral.COrderOne
+import TDLean.Spectral.CharactersModN
+import TDLean.Spectral.DFTConvolution
+import TDLean.Spectral.DirichletKernel
+import TDLean.Spectral.LiouvilleConcrete
+import TDLean.Spectral.Parseval
+import TDLean.Spectral.PartB
+import TDLean.Spectral.PrimePowerReindex
+import TDLean.Spectral.ZeroFreeMVP
+import TDLean.Spectral.ZetaArcConstructive
+
 import TDLean.Audit

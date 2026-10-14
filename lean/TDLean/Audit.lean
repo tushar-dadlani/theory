@@ -651,6 +651,19 @@ import TDLean.Spectral.R2Jacobi
 import TDLean.Spectral.SelbergIterate
 import TDLean.Spectral.SmoothingLemma
 import TDLean.Spectral.ZetaMaster
+-- Spectral theory -- wave 15 of `spectral-theory/`
+import TDLean.Spectral.CDirichletProduct
+import TDLean.Spectral.COmegaOrth
+import TDLean.Spectral.COrderOne
+import TDLean.Spectral.CharactersModN
+import TDLean.Spectral.DFTConvolution
+import TDLean.Spectral.DirichletKernel
+import TDLean.Spectral.LiouvilleConcrete
+import TDLean.Spectral.Parseval
+import TDLean.Spectral.PartB
+import TDLean.Spectral.PrimePowerReindex
+import TDLean.Spectral.ZeroFreeMVP
+import TDLean.Spectral.ZetaArcConstructive
 
 /-! ### Cluster B -- monoid algebra of prime length -/
 
@@ -13248,3 +13261,242 @@ Quot.sound] -/
 Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.ZetaMaster.zeta_arc_pi
+
+/-! ### Spectral theory -- wave 15 of `spectral-theory/`
+
+Whitespace-lax so the guards do not depend on line wrapping. -/
+
+/-- info: 'TDLean.Spectral.CharactersModN.characters_of_Z_mod_N' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.CharactersModN.characters_of_Z_mod_N
+
+/-- info: 'TDLean.Spectral.CharactersModN.char_orthogonality_row' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.CharactersModN.char_orthogonality_row
+
+/-- info: 'TDLean.Spectral.CharactersModN.dualEquiv' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.CharactersModN.dualEquiv
+
+/-- info: 'TDLean.Spectral.CharactersModN.char_orthogonality_col_via_mathlib' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.CharactersModN.char_orthogonality_col_via_mathlib
+
+/-- info: 'TDLean.Spectral.COmegaOrth.om_orth3' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.COmegaOrth.om_orth3
+
+/-- info: 'TDLean.Spectral.COmegaOrth.residue_split' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.COmegaOrth.residue_split
+
+/-- info: 'TDLean.Spectral.COmegaOrth.residue_split_filter' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.COmegaOrth.residue_split_filter
+
+/-- info: 'TDLean.Spectral.COmegaOrth.om_orth3_isPrimitiveRoot' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.COmegaOrth.om_orth3_isPrimitiveRoot
+
+/-- info: 'TDLean.Spectral.CDirichletProduct.cdirichlet_product' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.CDirichletProduct.cdirichlet_product
+
+/-- info: 'TDLean.Spectral.CDirichletProduct.cdirichlet_product_finset' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.CDirichletProduct.cdirichlet_product_finset
+
+/-- info: 'TDLean.Spectral.CDirichletProduct.cdirichlet_product_arith' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.CDirichletProduct.cdirichlet_product_arith
+
+/-- info: 'TDLean.Spectral.COrderOne.order_one_step' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.COrderOne.order_one_step
+
+/-- info: 'TDLean.Spectral.COrderOne.borelCaratheodory_holds' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.COrderOne.borelCaratheodory_holds
+
+/-- info: 'TDLean.Spectral.COrderOne.order_one_step_unconditional' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.COrderOne.order_one_step_unconditional
+
+/-- info: 'TDLean.Spectral.COrderOne.order_one_mathlib' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.COrderOne.order_one_mathlib
+
+/-- info: 'TDLean.Spectral.DFTConvolution.conv_theorem' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.DFTConvolution.conv_theorem
+
+/-- info: 'TDLean.Spectral.DFTConvolution.conv_theorem_R' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.DFTConvolution.conv_theorem_R
+
+/-- info: 'TDLean.Spectral.DFTConvolution.dft_conv' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.DFTConvolution.dft_conv
+
+/-- info: 'TDLean.Spectral.DFTConvolution.conv_theorem_mathlib' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.DFTConvolution.conv_theorem_mathlib
+
+/-- info: 'TDLean.Spectral.DirichletKernel.dirichlet_kernel_thm' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.DirichletKernel.dirichlet_kernel_thm
+
+/-- info: 'TDLean.Spectral.DirichletKernel.DK_eq_Dsum' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.DirichletKernel.DK_eq_Dsum
+
+/-- info: 'TDLean.Spectral.DirichletKernel.DK_eq_fourier' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.DirichletKernel.DK_eq_fourier
+
+/-- info: 'TDLean.Spectral.DirichletKernel.dk_geom' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.DirichletKernel.dk_geom
+
+/-- info: 'TDLean.Spectral.LiouvilleConcrete.lam_eq_liouville' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.LiouvilleConcrete.lam_eq_liouville
+
+/-- info: 'TDLean.Spectral.LiouvilleConcrete.lam_mult' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.LiouvilleConcrete.lam_mult
+
+/-- info: 'TDLean.Spectral.LiouvilleConcrete.L_split_lam' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.LiouvilleConcrete.L_split_lam
+
+/-- info: 'TDLean.Spectral.LiouvilleConcrete.tosym_lam_hom' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.LiouvilleConcrete.tosym_lam_hom
+
+/-- info: 'TDLean.Spectral.Parseval.plancherel' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.Parseval.plancherel
+
+/-- info: 'TDLean.Spectral.Parseval.parseval_norm' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.Parseval.parseval_norm
+
+/-- info: 'TDLean.Spectral.Parseval.plancherel_zmod' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.Parseval.plancherel_zmod
+
+/-- info: 'TDLean.Spectral.Parseval.parseval_zmod' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.Parseval.parseval_zmod
+
+/-- info: 'TDLean.Spectral.PartB.Pprime_bound' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.PartB.Pprime_bound
+
+/-- info: 'TDLean.Spectral.PartB.Pprime_bound_sharp' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.PartB.Pprime_bound_sharp
+
+/-- info: 'TDLean.Spectral.PartB.psi_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.PartB.psi_id
+
+/-- info: 'TDLean.Spectral.PartB.swap_BdW' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.PartB.swap_BdW
+
+/-- info: 'TDLean.Spectral.PrimePowerReindex.psi_le_picount_lnN' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.PrimePowerReindex.psi_le_picount_lnN
+
+/-- info: 'TDLean.Spectral.PrimePowerReindex.PNT_psi_le_piCount_mul_log' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.PrimePowerReindex.PNT_psi_le_piCount_mul_log
+
+/-- info: 'TDLean.Spectral.PrimePowerReindex.is_pp'_iff' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.PrimePowerReindex.is_pp'_iff
+
+/-- info: 'TDLean.Spectral.PrimePowerReindex.pi_count_eq_piCount' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.PrimePowerReindex.pi_count_eq_piCount
+
+/-- info: 'TDLean.Spectral.ZeroFreeMVP.zero_free_MVP' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.ZeroFreeMVP.zero_free_MVP
+
+/-- info: 'TDLean.Spectral.ZeroFreeMVP.zero_free_MVP_mathlib' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.ZeroFreeMVP.zero_free_MVP_mathlib
+
+/-- info: 'TDLean.Spectral.ZeroFreeMVP.circleAverage_log_norm_entire' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.ZeroFreeMVP.circleAverage_log_norm_entire
+
+/-- info: 'TDLean.Spectral.ZeroFreeMVP.zero_free_MVP_exp' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.ZeroFreeMVP.zero_free_MVP_exp
+
+/-- info: 'TDLean.Spectral.ZetaArcConstructive.zeta_arc_free' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.ZetaArcConstructive.zeta_arc_free
+
+/-- info: 'TDLean.Spectral.ZetaArcConstructive.zeta_arc_free_pi' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.ZetaArcConstructive.zeta_arc_free_pi
+
+/-- info: 'TDLean.Spectral.ZetaArcConstructive.zeta_arc_free_limit_eq_classical' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.ZetaArcConstructive.zeta_arc_free_limit_eq_classical
+
+/-- info: 'TDLean.Spectral.ZetaArcConstructive.DpartQ_tendsto_pi' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Spectral.ZetaArcConstructive.DpartQ_tendsto_pi

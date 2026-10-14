@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. Together 543 files and 5,548 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. Together 555 files and 5,668 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -260,6 +260,19 @@ holomorphic logarithms of entire zero-free functions; products of absolutely con
 Dirichlet series. `SelbergIterate` is only the reindexing identity of the Erdős–Selberg route
 — no inequality, no PNT from it; `SmoothingLemma` gives `Σ Λ₂(n)/n = log²N + O(log N)` from
 Mertens alone.
+
+## Wave 15 findings
+
+Nothing in wave 15 is false. The order-1 Hadamard step is unconditional: the Rocq file
+assumes a Borel–Carathéodory-type statement, which Lean proves from mathlib's
+`Complex.borelCaratheodory` plus Cauchy estimates, so an entire zero-free `H` with
+`log|H| = o(r²)` is `A·e^{bz}` (`COrderOne.order_one_mathlib`). Plancherel/Parseval and the
+convolution theorem for `ZMod.dft` (not in mathlib); additive characters of ℤ/N and the dual
+group `ZMod N ≃+ AddChar (ZMod N) ℂ`; the Dirichlet kernel as mathlib's `fourier` sum;
+`ψ(x) ≤ π(x) log x` over `TDLean.PNT`; Part B of Selberg's main term
+(`Σ μ(d)/d·Q(⌊N/d⌋) = 2 log N + O(1)`). `ZeroFreeMVP` is the mean value property of
+`log|F|` for entire zero-free `F` — not a zero-free region for ζ. The PNT-equivalent "mean of
+Liouville λ → 0" remains a definition only.
 
 ## Not yet
 

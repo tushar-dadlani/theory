@@ -501,3 +501,19 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `selberg2_reindex` | `Σ_n ((Λ∗Λ)(n)/n) f(N/n)`; ψ instance | `SelbergIterate.selberg2_reindex_mathlib`, `selberg2_reindex_psi` | exact (no inequality, no PNT) |
 | `lam2_over_n_bound` | `Σ_{n≤N} Λ₂(n)/n = log² N + O(log N)` | `SmoothingLemma.lam2_over_n_isBigO` | `N ≥ 1` |
 | `zeta_arc` | every movement with the value `π²/6` named | `ZetaMaster.zeta_arc_pi` | exact |
+
+## Wave 15 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `chi N a n` | `ZMod.stdAddChar.mulShift a n`; `ZMod N ≃+ AddChar (ZMod N) ℂ` | `CharactersModN.chi_eq_mulShift`, `dualEquiv` | `N ≠ 0` (additive characters) |
+| `Cconv N f g` | convolution on `ZMod N`; convolution theorem for `ZMod.dft` (not in mathlib) | `DFTConvolution.Cconv_eq_zmod`, `dft_conv` | `N ≠ 0` |
+| `BorelCaratheodory` (Rocq hypothesis) | proved from `Complex.borelCaratheodory` + Cauchy estimates | `COrderOne.borelCaratheodory_holds`, `order_one_mathlib` | exact |
+| `cdirichlet_product` | `Σ_{n≤N} (A * B) n → SA · SB` | `CDirichletProduct.cdirichlet_product_arith` | absolutely summable |
+| `DK n t` | `Σ_{k=−n}^{n} fourier k t`; `= Dsum n t` | `DirichletKernel.DK_eq_fourier`, `DK_eq_Dsum` | exact |
+| `lam` | `(−1)^Ω n` = `LiouvilleSign.liouville`; mean → 0 NOT proved | `LiouvilleConcrete.lam_eq_liouville` | exact |
+| `plancherel`/`parseval` | Plancherel/Parseval for `ZMod.dft` (not in mathlib) | `Parseval.plancherel_zmod`, `parseval_zmod` | `N ≠ 0` |
+| `Pprime N` | `Σ μ(d)/d · Q(⌊N/d⌋) = 2 log N + O(1)` | `PartB.Pprime_bound_sharp` | `N ≥ 1` |
+| `pi_count N`; `psi_le_picount_lnN` | `TDLean.PNT.piCount N`; `ψ(x) ≤ π(x) log x` | `PrimePowerReindex.pi_count_eq_piCount`, `PNT_psi_le_piCount_mul_log` | `x ≥ 2` |
+| `zero_free_MVP` | `circleAverage (log ‖F ·‖) 0 R = log ‖F 0‖` | `ZeroFreeMVP.circleAverage_log_norm_entire` | `F` entire, zero-free (not about ζ) |
+| `zeta_arc_free` | every movement with `π²/6`, `π⁴/36` named | `ZetaArcConstructive.zeta_arc_free_pi` | exact over ℝ (Rocq stronger on axioms) |
