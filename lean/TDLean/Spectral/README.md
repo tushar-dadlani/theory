@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. Together 555 files and 5,668 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. Together 565 files and 5,781 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -273,6 +273,17 @@ group `ZMod N ≃+ AddChar (ZMod N) ℂ`; the Dirichlet kernel as mathlib's `fou
 (`Σ μ(d)/d·Q(⌊N/d⌋) = 2 log N + O(1)`). `ZeroFreeMVP` is the mean value property of
 `log|F|` for entire zero-free `F` — not a zero-free region for ζ. The PNT-equivalent "mean of
 Liouville λ → 0" remains a definition only.
+
+## Wave 16 findings
+
+Nothing in wave 16 is false. The von Mangoldt series is `−ζ'(s)/ζ(s)` for every complex
+`Re s > 1` (`CVonMangoldtSeries.pterm_hasSum_logDeriv`; Rocq proves convergence only); the
+Rocq Chebyshev file behind the `TDLean.PNT.Chebyshev` brick is ported in full, with a better
+upper constant; every complex Dirichlet character mod p is a Rocq `dchar` and is completely
+multiplicative (claimed in Rocq, not proved) — but no file gives primes in progressions beyond
+class 1; finite Poisson summation on ℤ/N (not in mathlib); `λ = 1_□ ∗ μ` and `λ ∗ |μ| = ε`;
+`L(x) = Σ_{e≤√x} M(x/e²)`; higher prime powers contribute `≤ 8` to Mertens' sum.
+`DirichletIntegral` is the kernel normalisation `∫ D_N = 2π`, not `∫ sin x/x`.
 
 ## Not yet
 

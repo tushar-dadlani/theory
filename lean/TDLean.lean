@@ -688,4 +688,16 @@ import TDLean.Spectral.PrimePowerReindex
 import TDLean.Spectral.ZeroFreeMVP
 import TDLean.Spectral.ZetaArcConstructive
 
+-- Spectral theory -- wave 16 of `spectral-theory/`
+import TDLean.Spectral.CConjHalf
+import TDLean.Spectral.CVonMangoldtSeries
+import TDLean.Spectral.CZetaMod3
+import TDLean.Spectral.ChebyshevPrime
+import TDLean.Spectral.DirichletIntegral
+import TDLean.Spectral.DirichletModP
+import TDLean.Spectral.FinitePoisson
+import TDLean.Spectral.FourierRsum
+import TDLean.Spectral.LiouvilleMobius
+import TDLean.Spectral.MertensTailAnalytic
+
 import TDLean.Audit

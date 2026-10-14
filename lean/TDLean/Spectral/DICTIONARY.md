@@ -517,3 +517,18 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `pi_count N`; `psi_le_picount_lnN` | `TDLean.PNT.piCount N`; `ψ(x) ≤ π(x) log x` | `PrimePowerReindex.pi_count_eq_piCount`, `PNT_psi_le_piCount_mul_log` | `x ≥ 2` |
 | `zero_free_MVP` | `circleAverage (log ‖F ·‖) 0 R = log ‖F 0‖` | `ZeroFreeMVP.circleAverage_log_norm_entire` | `F` entire, zero-free (not about ζ) |
 | `zeta_arc_free` | every movement with `π²/6`, `π⁴/36` named | `ZetaArcConstructive.zeta_arc_free_pi` | exact over ℝ (Rocq stronger on axioms) |
+
+## Wave 16 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `Phi s` (von Mangoldt series) | `Σ Λ(n)/n^s = −ζ'(s)/ζ(s)` | `CVonMangoldtSeries.pterm_hasSum_logDeriv` | `Re s > 1` |
+| `zres s r` | `Σ_{n ≡ r mod 3} n^{−s}` via additive characters | `CZetaMod3.zeta_mod3_split_zeta` | `Re s > 1` |
+| `theta N` | `TDLean.PNT.theta N`; Chebyshev's theorem over `piCount` | `ChebyshevPrime.theta_eq_PNT_theta`, `chebyshev_theorem_PNT` | exact |
+| `conj_half_zero` | `∫₀^{2π} conj(G(circleMap 0 R t)) wgt t = 0` | `CConjHalf.conj_half_zero_mathlib` | `G` entire |
+| `dirichlet_integral` | `∫_{−π}^{π} D_N = 2π` (kernel normalisation, not `∫ sin x/x`) | `DirichletIntegral.dirichlet_integral_mathlib` | exact |
+| `dchar p g a` | `DirichletCharacter ℂ p`; every character mod `p` arises | `DirichletModP.dchar_eq_dcharMC`, `exists_dchar_eq` | `p` prime; no primes in progressions |
+| `finite_poisson` | `Σ_{r<m} ZMod.dft Φ (r·d) = m Σ_{a<d} Φ (a·m)` (not in mathlib) | `FinitePoisson.finite_poisson_zmod` | `0 < d, m` |
+| `lam_eq_sq_conv_mu` | `λ = 1_□ * μ`; `λ * |μ| = ε` (beyond Rocq) | `LiouvilleMobius.liouvilleAF_eq_squareAF_mul_moebius`, `liouvilleAF_mul_absMoebius` | exact |
+| `Mert x` | Mertens function; `L(x) = Σ_{e≤√x} M(x/e²)` | `LiouvilleMobius.Mert_eq`, `L_mertens_sqrt` | mean → 0 NOT proved |
+| higher-prime-power tail | `Σ_{p≤N} Σ_{k≥2} log p/p^k ≤ 8` | `MertensTailAnalytic.higher_prime_power_tail_le` | all `N`, `K` |
