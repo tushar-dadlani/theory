@@ -10,7 +10,8 @@ imports are all done. Headlines are in `TDLean/Audit.lean`.
 repository — 99 Rocq files, 1,174 results. **Wave 2**: the 88 files whose imports were all
 in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 files — 471
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
-**Wave 8**: 22 files — 179 results. Together 431 files and 4,262 results, none pending. `PORTING.md` is the procedure each wave follows.
+**Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. Together 453 files and
+4,559 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -182,6 +183,24 @@ prime and the cubic-symbol trichotomy; the Euler product for general real `s > 1
 promise more: `Ell2SpectralTriple` builds no spectral triple (no algebra; `D` unbounded);
 `CFEChainCont` is about Cauchy-power integrals, not the functional equation; the Jacobi
 "universal quotient" is not proved, only the value formula and multiplicativity.
+
+## Wave 9 findings
+
+Nothing in wave 9 is false. ζ(14) = 2π¹⁴/18243225 (ζ(2)…ζ(14) from scratch). **Quadratic
+reciprocity is proved along the Rocq chain itself** (LegendreSymbol → GaussLemma →
+EisensteinLemma → ReciprocityCount → QuadraticReciprocity), with both supplements, and checked
+against `legendreSym.quadratic_reciprocity`, `χ₄`, `χ₈`. Closed-triangle Goursat by bisection
+(`CGoursatConv.tri_int_conv'`; the hull is mathlib's `convexHull`); the cubic residue symbol as
+a hom onto `μ₃`, and primary associates; rational primes in ℤ[i] classified; ζ's derivative
+identified with the Rocq ε–δ witness; the first explicit bound on `‖zetaCont s‖` on `Re s > 0`
+(O(|s|), nothing about zeros); a sharp truncated Euler–Maclaurin error for ζ;
+`Σ_p −log(1 − p⁻²) = 2 log π − log 2 − log 3`. Not proved anywhere: Jacobi's
+`r₂(n) = 4(d₁(n) − d₃(n))` (a finite kernel check for n ≤ 100 only). Names that promise more:
+`Ell2Symmetry`'s "characters" exclude every non-real character and do not form a group
+(`sym_not_injective_example`); `CDirichlet` is the series `Σ n^{−s}`, not characters.
+Note: the older brick `TDLean.Newman.StarPrimitive` names `CGoursatConv.v` as ORACLE (file-level,
+no result names) but proves the open star-shaped version; the closed-triangle theorem is in
+`CGoursatConv`.
 
 ## Not yet
 

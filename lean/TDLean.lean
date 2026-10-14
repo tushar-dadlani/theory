@@ -550,4 +550,28 @@ import TDLean.Spectral.QPolySqfree
 import TDLean.Spectral.TwoSquaresFull
 import TDLean.Spectral.WsumEval
 
+-- Spectral theory -- wave 9 of `spectral-theory/`
+import TDLean.Spectral.BaselZeta14
+import TDLean.Spectral.CDirichlet
+import TDLean.Spectral.CEisensteinFermat
+import TDLean.Spectral.CEisensteinPrimary
+import TDLean.Spectral.CGoursatConv
+import TDLean.Spectral.CPrimitive
+import TDLean.Spectral.CZetaHolo
+import TDLean.Spectral.CZetaTerm3
+import TDLean.Spectral.CauchyRectangle
+import TDLean.Spectral.Ell2Symmetry
+import TDLean.Spectral.FourierSincC1
+import TDLean.Spectral.GaussDerivValue
+import TDLean.Spectral.GaussPeriodDeriv
+import TDLean.Spectral.GaussTransform
+import TDLean.Spectral.GaussianPrimes
+import TDLean.Spectral.LnPiPrimes
+import TDLean.Spectral.QPolyTransfer
+import TDLean.Spectral.QProd
+import TDLean.Spectral.QuadraticReciprocity
+import TDLean.Spectral.R2Count
+import TDLean.Spectral.ZetaEM
+import TDLean.Spectral.ZetaStripBound
+
 import TDLean.Audit

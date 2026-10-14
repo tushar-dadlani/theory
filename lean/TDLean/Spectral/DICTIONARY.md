@@ -363,3 +363,35 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `q3even n` | `∀ q ≡ 3 (4) prime, Even (padicValInt q n)` | `TwoSquaresFull.q3even_iff_padicValInt` | `n ≠ 0` |
 | `two_squares_iff` | `Nat.eq_sq_add_sq_iff` | `TwoSquaresFull.two_squares_iff_of_nonneg` | `0 ≤ n` (fails at `−1`) |
 | `mu_conv_g`; `Wsum_eval` | `μ * 2(log − ζ) = 2(Λ − 1)`; `= 2 Σ Λ(n)/n − 2` | `WsumEval.moebius_mul_gArith`, `Wsum_eval_arith` | `N ≥ 1` |
+
+## Wave 9 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| (beyond Rocq) `∑ 1/n¹⁴` | `2π¹⁴/18243225`; `TDLean.Zeta.zetaSeries 14` | `BaselZeta14.zetaSeries_fourteen` | exact |
+| `cterm s n`; `zetaC_eq_dirichlet` | `1/(n+1)^s`, `HasSum` to `zetaSeries s` / `zetaC s` | `CDirichlet.hasSum_cterm_zetaSeries`, `zetaC_hasSum_dirichlet` | `Re s > 1` |
+| cubic residue symbol | `cubicSymbol : (ℤ[ω]⧸(π))ˣ →* rootsOfUnity 3`; `μ₃ = {1, ω, ω²}` | `CEisensteinFermat.cubicSymbol_value` | `3 ∣ p − 1` |
+| `primary z` | `∃! u : ℤ[ω]ˣ, primary (x·u)` | `CEisensteinPrimary.existsUnique_unit_primary` | `¬ 3 ∣ N x` |
+| `InTri v0 v1 v2` | `convexHull ℝ {v0, v1, v2}` | `CGoursatConv.InTri_iff_mem_convexHull` | exact |
+| `tri_int_conv` (closed-triangle Goursat) | differentiable on the hull ⇒ `tri_int h = 0` | `CGoursatConv.tri_int_eq_zero_of_convexHull` | `sarea ≠ 0` unnecessary |
+| `Prim F z0` | `chordIntegral F z0`; `Complex.IsExactOn F univ` | `CPrimitive.Prim_eq_chordIntegral`, `isExactOn_univ_Prim` | `F` entire |
+| `zetaC_holo` derivative `D` | `deriv zetaCont z = −1/(z−1)² + ∑' dgtermC z n` | `CZetaHolo.zetaCont_hasDerivAt` | `Re z > 0`, `z ≠ 1` |
+| `d3gtermC` | `Summable (deriv³ (zetaDiff · n) s)` | `CZetaTerm3.summable_deriv3_zetaDiff` | `Re s > 0`, `s ≠ 1` |
+| `rect_cauchy` | mathlib rectangle-boundary equation; any quadrilateral | `CauchyRectangle.rect_cauchy_boundary` | `h` entire |
+| `sym χ` | `DmulL χ 1`, self-adjoint, spectrum `closure (range χ)`; not invertible in general | `Ell2Symmetry.spectrum_symL`, `sym_not_injective_example` | `|χ| ≤ 1` |
+| twisted trace limit | `∑' n, χ n · n^{−b}` | `Ell2Symmetry.twisted_partition_tendsto_tsum` | `b > 1` |
+| `sincderiv w` | `deriv Real.sinc w` (not in mathlib) | `FourierSincC1.sincderiv_eq_deriv`, `contDiff_one_real_sinc` | exact |
+| `g_deriv ξ` | `−2πξ e^{−πξ²}`, derivative of the Gaussian cosine transform | `GaussDerivValue.g_deriv_eq`, `hasDerivAt_cosine_transform` | exact (closes Rocq's Phase 3) |
+| `GTheta1 x` | `deriv (GTheta t)`; `Σ_{n∈ℤ} −2πt(x+n) e^{−π(x+n)²t}` | `GaussPeriodDeriv.deriv_GTheta`, `hasSum_GTheta1_int` | `t > 0` |
+| stdlib `CVU fn f x r` | `TendstoUniformlyOn fn f atTop (ball x r)` | `GaussPeriodDeriv.gTheta_deriv_tendstoUniformlyOn` | exact |
+| `F_transform ξ` (cosine transform, not theta) | `∫ e^{−πx²} cos(2πxξ) = e^{−πξ²}` | `GaussTransform.F_transform_eq` | exact |
+| rational primes in ℤ[i] | `Prime (p : ℤ[i]) ↔ p % 4 = 3`; `(∃ π, N π = p) ↔ p % 4 ≠ 3` | `GaussianPrimes.prime_natCast_iff`, `exists_norm_eq_iff` | `p` prime |
+| `PrimeLogSum` limit | `Σ_p −log(1 − p⁻²) = 2 log π − log 2 − log 3` | `LnPiPrimes.hasSum_plog` | exact |
+| `qdiv_gcd` | `(g ∣ X^i−1 ∧ g ∣ X^j−1) ↔ g ∣ X^gcd − 1` in ℚ[X] | `QPolyTransfer.qdiv_gcd_iff` | exact |
+| `qprod l` | `(l.map (cyclotomic · ℚ)).prod` | `QProd.toPoly_qprod` | exact |
+| `quadratic_reciprocity` (Rocq route, complete) | `legendreSym.quadratic_reciprocity` | `QuadraticReciprocity.quadratic_reciprocity_legendreSym` | distinct odd primes |
+| `legendre p (p−1)`, `legendre p 2` | `ZMod.χ₄ p`, `ZMod.χ₈ p` | `QuadraticReciprocity.first_supplement_chi4`, `second_supplement_chi8` | odd prime |
+| `r2 n` | `Nat.card {z : GaussianInt // z.norm = n}` (Jacobi's formula: finite check only) | `R2Count.r2_eq_card_gaussianInt` | exact |
+| `Hsum s` | `zetaCont s − 1/(s−1) − 1/2` | `ZetaEM.Hsum_eq` | `Re s > 0`, `s ≠ 1` |
+| truncated trapezoid ζ | error `≤ |s||s+1| N^{−σ−1}/(12(σ+1))` | `ZetaEM.zetaCont_trapezoid_error_sharp` | `N ≥ 1` |
+| `zetaC_bound` | `‖zetaCont s‖ ≤ 1/|s−1| + |s|(1 + 1/Re s)` | `ZetaStripBound.norm_zetaCont_le_sharp` | `Re s > 0`, `s ≠ 1` |

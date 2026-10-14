@@ -45,8 +45,9 @@ def main() -> None:
         f.write(probe)
     out = subprocess.run(['lake', 'env', 'lean', f.name], capture_output=True, text=True)
     text = (out.stdout + out.stderr).strip()
-    if 'error' in text:
-        sys.exit('probe failed:\n' + '\n'.join(l for l in text.splitlines() if 'error' in l))
+    errors = [l for l in text.splitlines() if re.search(r':\d+:\d+: error|^error', l)]
+    if out.returncode != 0 or errors:  # not a bare 'error' substring: names can contain it
+        sys.exit('probe failed:\n' + '\n'.join(errors or text.splitlines()[-20:]))
     msgs = re.split(r"\n(?=')", text)
     assert len(msgs) == len(names), (len(msgs), len(names))
     block = ['', f'/-! ### {title}', '', 'Whitespace-lax so the guards do not depend on line '
