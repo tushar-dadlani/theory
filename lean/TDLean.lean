@@ -700,4 +700,20 @@ import TDLean.Spectral.FourierRsum
 import TDLean.Spectral.LiouvilleMobius
 import TDLean.Spectral.MertensTailAnalytic
 
+-- Spectral theory -- wave 17 of `spectral-theory/`
+import TDLean.Spectral.CVonMangoldtAbel
+import TDLean.Spectral.CZetaDerivDirichlet
+import TDLean.Spectral.CharModulus
+import TDLean.Spectral.DirichletLEuler
+import TDLean.Spectral.Ell2VMPartition
+import TDLean.Spectral.FourierPartialSum
+import TDLean.Spectral.FpField
+import TDLean.Spectral.LnLimits
+import TDLean.Spectral.MertensPrime
+import TDLean.Spectral.PiUpperSplit
+import TDLean.Spectral.PrimorialChebyshev
+import TDLean.Spectral.PsiThetaTail
+import TDLean.Spectral.SumLogSqRatio
+import TDLean.Spectral.ThetaPiBound
+
 import TDLean.Audit

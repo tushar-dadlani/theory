@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. Together 565 files and 5,781 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. Together 579 files and 5,873 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -284,6 +284,20 @@ multiplicative (claimed in Rocq, not proved) — but no file gives primes in pro
 class 1; finite Poisson summation on ℤ/N (not in mathlib); `λ = 1_□ ∗ μ` and `λ ∗ |μ| = ε`;
 `L(x) = Σ_{e≤√x} M(x/e²)`; higher prime powers contribute `≤ 8` to Mertens' sum.
 `DirichletIntegral` is the kernel normalisation `∫ D_N = 2π`, not `∫ sin x/x`.
+
+## Wave 17 findings
+
+Nothing in wave 17 is false. Several Rocq hypotheses are now theorems: θ/N → 1 (`pnt_theta`,
+an open target in Rocq) from the repository's PNT, so `ThetaPiBound.pi_lower` and
+`PrimorialChebyshev.primorial_rate` (log N#/N → 1) are unconditional; Rocq's assumed
+`HigherPPTailBounded` is proved (`MertensPrime.ppTail_le_eight`), giving Mertens' first theorem
+for primes `|Σ_{p≤N} log p/p − log N| ≤ K + 8` unconditionally. The Dirichlet L-function's Euler
+product holds for `Re s > 1` (`DirichletLEuler.dirichlet_L_euler_hasProd`; Rocq leaves it as
+prose); `Σ −log n/n^s = ζ'(s)` (`CZetaDerivDirichlet`; claimed, not proved, in Rocq); Abel
+summation `Σ_{n≤x} Λ(n)n^{−s} = ψ(x)x^{−s} + s∫₁^x ψ(t)t^{−s−1}dt`; `0 ≤ ψ − θ ≤ √N log N`;
+`Σ_{d≤N} log²(N/d) = 2N + O(log² N)` (Rocq: only `≤ 6N`). Misnamed: `Ell2VMPartition`'s
+"trace is −ζ'/ζ" (Rocq proves a limit exists; Lean identifies it). `dlog_triad`'s first conjunct
+is `x = x`. Mertens' second theorem remains a stated target only.
 
 ## Not yet
 

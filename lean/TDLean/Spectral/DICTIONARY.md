@@ -532,3 +532,17 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `lam_eq_sq_conv_mu` | `λ = 1_□ * μ`; `λ * |μ| = ε` (beyond Rocq) | `LiouvilleMobius.liouvilleAF_eq_squareAF_mul_moebius`, `liouvilleAF_mul_absMoebius` | exact |
 | `Mert x` | Mertens function; `L(x) = Σ_{e≤√x} M(x/e²)` | `LiouvilleMobius.Mert_eq`, `L_mertens_sqrt` | mean → 0 NOT proved |
 | higher-prime-power tail | `Σ_{p≤N} Σ_{k≥2} log p/p^k ≤ 8` | `MertensTailAnalytic.higher_prime_power_tail_le` | all `N`, `K` |
+
+## Wave 17 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `phi_abel` + `cell_increment` | `Σ_{n≤M+1} Λ(n)n^{−s} = ψ(M+1)(M+1)^{−s} + s∫₁^{M+1} ψ(x)x^{−s−1}dx` (`ψ = TDLean.PNT.psi`) | `CVonMangoldtAbel.phi_abel_integral` | every `s`, `M` |
+| `dcterm s n` | `−log(n+1)·(n+1)^{−s}`; `Σ dcterm = ζ'(s)` (`zetaCont`, `zetaSeries`) | `CZetaDerivDirichlet.hasSum_dcterm_deriv_zetaSeries` | `Re s > 1` |
+| `Llocal`, `dirichlet_L_euler_product` | finite Euler product; infinite: `∏_q (1 − χ(q)q^{−s})⁻¹ = Σ χ(n)n^{−s}` via `EulerProduct.eulerProduct_completely_multiplicative_hasProd` | `DirichletLEuler.dirichlet_L_euler_hasProd` | `p` prime, `Re s > 1` |
+| `finv p x = x^(p−2) mod p`; `selfpow p x` | `(x : ZMod p)⁻¹`; `(x : ZMod p)^x` | `FpField.finv_eq_inv`, `FpField.selfpow_cast` | exact, `p` prime, `1 ≤ x ≤ p−1` |
+| `mprime N`; `HigherPPTailBounded` | `∑ p ∈ (Icc 1 N).filter Nat.Prime, log p / p`; holds with `C = 8` | `MertensPrime.mprime_eq`, `MertensPrime.higherPPTailBounded` | exact; unconditional `mertens_prime` (`≤ Kup + 8`) |
+| `pi_count N ≤ M + theta N / L` | `TDLean.PNT.piCount N ≤ M + TDLean.PNT.theta N / L` | `PiUpperSplit.pi_upper_split_PNT` | exact, `L ≤ log n` on `(M, N]` |
+| `Nprimorial N` (PrimorialChebyshev) | `primorial N` (mathlib `N#`) | `PrimorialChebyshev.Nprimorial_eq_primorial` | exact |
+| `pnt_theta` (Rocq: open) | `Tendsto (θ N / N) atTop (𝓝 1)`, proved from `TDLean.PNT.tendsto_theta` | `PrimorialChebyshev.pnt_theta_holds` | exact |
+| `psi N - theta N` | `TDLean.PNT.psiErr N` | `PsiThetaTail.psi_sub_theta_eq_psiErr` | exact |
