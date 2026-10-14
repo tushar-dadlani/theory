@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. Together 592 files and 6,005 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. Together 604 files and 6,184 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -297,7 +297,7 @@ prose); `Σ −log n/n^s = ζ'(s)` (`CZetaDerivDirichlet`; claimed, not proved, 
 summation `Σ_{n≤x} Λ(n)n^{−s} = ψ(x)x^{−s} + s∫₁^x ψ(t)t^{−s−1}dt`; `0 ≤ ψ − θ ≤ √N log N`;
 `Σ_{d≤N} log²(N/d) = 2N + O(log² N)` (Rocq: only `≤ 6N`). Misnamed: `Ell2VMPartition`'s
 "trace is −ζ'/ζ" (Rocq proves a limit exists; Lean identifies it). `dlog_triad`'s first conjunct
-is `x = x`. Mertens' second theorem remains a stated target only.
+is `x = x`. Mertens' second theorem remains a stated target only (proved in wave 19).
 
 ## Wave 18 findings
 
@@ -314,6 +314,21 @@ divergence step and L(1,χ) ≠ 0 itself are not proved. Misnamed: `chisq_sum_ze
 (equal to χ² only for cubic χ; both proved); `CLFamily`'s "infinitely many L-functions" is p − 1
 distinct coefficient sequences per prime plus Euclid. Audit guards now go in one module per
 wave (`TDLean/Audit/SpectralWaveN.lean`), so the 2,645-guard `Audit.lean` is not re-elaborated.
+
+## Wave 19 findings
+
+Nothing in wave 19 is false. Mertens' second theorem: `|Σ_{p≤N} 1/p − log log N| ≤ C`, and
+`Σ_{p≤N} 1/p − log log N` converges (`MertensSecondThm.mertens_second_converges`; the
+`MertensPrime.MertensSecond` target of wave 17 is now a theorem). The truncated Euler product
+tends to ζ(s) for Re s > 1 (`CEulerProductConv`). Quadratic Gauss sums with the sign Rocq leaves
+open: `G² = (−1)^((p−1)/2) p` (`QuadraticGaussSum.gauss_sq_sign`), the character being
+`legendreSym p`. Cubic characters have order exactly 3 (Rocq: only `χ³ = 1` pointwise) and
+`‖g(χ₃)‖ = √p`; `N(J(χ,χ)) = p` for the cubic Jacobi sum, identified with mathlib's `jacobiSum`.
+Pólya-type `‖Σ_{n≤N} χ(n)‖ ≤ p` for non-principal χ. Selberg's inequality in ψ-form along the
+Rocq route. `nfix p` (fixed points of x ↦ x^x mod p) is 1, 2, 3 at p = 11, 13, 17: Rocq's
+"feasible only up to p = 7" is its unary `nat`. Redundant hypotheses: `7 ≤ p` in
+`cubic_gauss_sum_abs`, `H0`/`H1` in `cEF_cv`. Not proved: L(1,χ) ≠ 0, pointwise Fourier
+convergence.
 
 ## Not yet
 

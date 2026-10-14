@@ -560,3 +560,17 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `lam2_sum_bound` (`Σ Lam2 = 2N ln N + O(N)`) | `SelbergRForm.SelbergSummatory`, `Σ (Λ.pmul log + Λ * Λ) n`, const `88 + 2·Kup` (sharp `54 + 4 log 2`) | `SelbergMainTerm.selberg_summatory_rocq_route`, `lam2_sum_bound_arith` | exact, `N ≥ 1` |
 | `orbit p x k`; fixed points of `selfpow` | `(selfpow p)^[k] x`; `orderOf (x : ZMod p) ∣ x − 1`; `Function.IsPeriodicPt` with `i + d ≤ p − 1` | `SelfPowerDynamics.selfpow_fixed_orderOf`, `orbit_isPeriodicPt` | `p` prime, `1 ≤ x ≤ p − 1` |
 | `theta_asymp_of_psi` (Rocq: conditional) | `Tendsto (θ N / N) atTop (𝓝 1)` unconditionally, via `TDLean.PNT.tendsto_psi` | `ThetaLimit.theta_asymp` | exact |
+
+## Wave 19 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `CCubicChar.chi3 p g` (`dchar p g ((p-1)/3)`) | `DirichletCharacter ℂ p` of order 3 | `CCubicChar.chi3_eq_chi3MC`, `orderOf_chi3MC` | exact (p prime, 3 ∣ p−1, g primitive root) |
+| `CEisensteinNormJ.cg p a z` (`p ∣ a − z`) | `(z : ZMod p) = a` | `CEisensteinNormJ.cg_iff` | exact |
+| `CEisensteinJacobi.Jsum p π` (`J(χ,χ)` in `Z[om]`) | `jacobiSum χ χ` for `chnMC`, `QuadraticAlgebra.norm` | `CEisensteinNormJ.Jsum_eq_jacobiSum`, `norm_jacobiSum_chnMC` | exact (via `toQA`) |
+| `cEF s N` (truncated complex Euler product) | `∏_{p ≤ N+1 prime} Σ_{k≤N} ((p:ℂ)^{−s})^k → TDLean.Zeta.zetaSeries s` | `CEulerProductConv.cEF_eq_prod`, `cEF_tendsto_zetaSeries` | `Re s > 1` |
+| `F` completely multiplicative in `Ceuler_reindex_gen` | `χ(m) m^{−s}`, `χ : MulChar (ZMod N) ℂ` | `CEulerReindexGen.Ceuler_reindex_mulChar` | distinct primes |
+| `primeRecip N − ln (ln N)` (Mertens II, `O(1)` in Rocq) | converges: `MertensPrime.MertensSecond` | `MertensSecondThm.mertens_second_converges` | exact (beyond Rocq) |
+| `dchar p g ((p-1)/2)` (quadratic character, odd `p`) | `legendreSym p n`; `(quadraticChar (ZMod p)).ringHomComp (Int.castRingHom ℂ)` | `QuadraticGaussSum.dchar_quadratic_eq_legendreSym`, `dcharMC_quadratic_eq` | exact (odd `p`, primitive root `g`) |
+| `nfix p` (fixed points of `x ↦ x^x mod p`) | `((Icc 1 (p-1)).filter fun x => (x : ZMod p)^x = x).card` | `SelfPowerFixedCount.nfix_eq_card_zmod` | exact |
+| `D N = psi N ln N - Llog N` (SelbergPsiForm) | `SelbergRForm.E N = ∑ n ∈ Icc 1 N, Λ n * log (N/n)` | `SelbergPsiForm.D_eq_E` | exact |

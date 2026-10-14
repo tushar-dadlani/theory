@@ -21,7 +21,8 @@
 
   PENDING / NOT CLAIMED. `MertensSecond` (`Σ_{p ≤ N} 1/p − log log N` converges) is a Rocq
   `Definition` of a target `Prop`, never asserted in Rocq; it is transcribed as a `def` and
-  not proved here (it needs Abel summation against `1/log`).
+  not proved here (it needs Abel summation against `1/log`). Proved downstream:
+  `MertensSecondThm.mertens_second_converges`.
 
   TRANSCRIPTION. Rocq `Lam` is `VonMangoldtGlobal.Lam` (`= Λ`, `Lam_eq_vonMangoldt`);
   `tterm`, `iterm`, `Rsum`, `Kup`, `msum`, `mertens_lam` are the ported ones; `INR` is the cast.
@@ -94,7 +95,7 @@ noncomputable def primeRecip (N : ℕ) : ℝ := Rsum (fun d => iterm d / d) 1 N
 
 /-- ORACLE (definition): spectral-theory/MertensPrime.v : MertensSecond.
 `Σ_{p ≤ N} 1/p − log log N` converges (Mertens' second theorem). A target only: neither the
-Rocq file nor this module asserts it. -/
+Rocq file nor this module asserts it. Proved in `MertensSecondThm.mertens_second_converges`. -/
 def MertensSecond : Prop :=
   ∃ M : ℝ, Filter.Tendsto (fun N : ℕ => primeRecip N - Real.log (Real.log N)) Filter.atTop
     (nhds M)

@@ -731,5 +731,20 @@ import TDLean.Spectral.SelbergMainTerm
 import TDLean.Spectral.SelfPowerDynamics
 import TDLean.Spectral.ThetaLimit
 
+-- Spectral theory -- wave 19 of `spectral-theory/`
+import TDLean.Spectral.CCharSumBound
+import TDLean.Spectral.CCubicChar
+import TDLean.Spectral.CEisensteinNormJ
+import TDLean.Spectral.CEulerProductConv
+import TDLean.Spectral.CEulerReindexGen
+import TDLean.Spectral.CRealCharPos
+import TDLean.Spectral.FourierLocalize
+import TDLean.Spectral.MertensSecondThm
+import TDLean.Spectral.PhiCellRep
+import TDLean.Spectral.QuadraticGaussSum
+import TDLean.Spectral.SelbergPsiForm
+import TDLean.Spectral.SelfPowerFixedCount
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
+import TDLean.Audit.SpectralWave19
