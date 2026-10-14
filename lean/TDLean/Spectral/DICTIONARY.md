@@ -215,3 +215,52 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `Tlog N − (N ln N − N + ½ ln N)` | `log (Stirling.stirlingSeq N) + ½ log 2` | `StirlingSharp.Tlog_sub_eq_log_stirlingSeq` | exact, `N ≥ 1` |
 | horizontal / vertical `seg` path integrals | `∫ x in p..q, f (x + b*I)` / `I • ∫ y in p..q, f (a + y*I)` | `RectWinding.hseg_eq_integral`, `vseg_eq_integral` | `f` continuous along the segment |
 | rectangle ∮ dz/z | mathlib rectangle-boundary form `= 2πi` | `RectWinding.rect_winding_boundary` | exact |
+
+## Wave 5 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `e3 rs` | `Multiset.esymm rs 3` | `BaselZeta6.e3_eq_esymm` | exact |
+| (beyond Rocq) `∑ 1/n⁶` | `π⁶/945`; `TDLean.Zeta.zetaSeries 6` | `BaselZeta6.hasSum_zeta6`, `zetaSeries_six` | exact |
+| `omega0` on `ofFree x` | `FreeAlgebra.algebraMapInv x` (augmentation) | `BerryKeatingRep.omega0_ofFree` | exact |
+| `equo`, `erem` | `/`, `%` of `EuclideanDomain (QuadraticAlgebra ℤ (-1) (-1))` | `CEisensteinDiv.toQA_equo`, `toQA_erem` | exact, incl. `d = 0` |
+| `Eexp` | `dslope Complex.exp 0` | `CExpEntire.Eexp_eq_expQuot` | exact |
+| `g_T`, `g_T'` (CLaplace) | `TDLean.Newman.gT`, `gT'` | `CLaplace.g_T_eq`, `g_T'_eq` | `f` continuous |
+| `Im (pathint … Fd/F)` | `phfun b − Complex.arg (F (γ a))` | `CArgPathInt.path_logderiv_phase_arg` | `F (γ a) ≠ 0` |
+| `phfun u` under `Re F(γ) > 0` | `Complex.arg (F (γ u))` | `CTurnLock.phfun_eq_arg` | on `[a,b]` |
+| off-centre winding `∮ (z − w)⁻¹` | `2πi`; `circleIntegral.integral_sub_inv_of_mem_ball` | `CWindingOffCenter.winding_interior_circleIntegral` | `‖w‖ < R` |
+| `prime (Z.of_nat p)` | `Nat.Prime p` | `EuclidPrimes.zprime_natCast_iff` | exact |
+| `mult_ind` | multiplicative functions are determined by prime powers | `DirichletPeel.multiplicative_eq_of_prime_powers` | exact |
+| `gamma` (EulerMascheroni) | `Real.eulerMascheroniConstant` | `EulerMascheroni.gamma_eq_eulerMascheroniConstant` | exact |
+| `Phi n` (Cyclotomic) | `Polynomial.cyclotomic n ℤ` | `Cyclotomic.toPoly_Phi` | exact, every `n` |
+| `d2gtermC s n` | `deriv (deriv (TDLean.Zeta.zetaDiff · n)) s` | `CZetaTerm2.d2gtermC_eq_deriv_deriv_zetaDiff` | `s ≠ 1` |
+| ζ term at `s = 1` | `zetaDiff 1 n = ell n`; `zetaDiffSum 1 = γ` | `CZetaRegular3.zetaDiff_one`, `zetaDiffSum_one_eq_eulerMascheroni` | exact (Rocq's `gtermC 1 n ≠ ell n`) |
+| `recon f N` | partial sum in `stdBasis`; `→ toL2 f` in `lp _ 2` | `Ell2Reconstruct.toL2_recon`, `recon_tendsto` | exact |
+| `vm_trace N` | `TDLean.PNT.psi N` | `Ell2VonMangoldt.vm_trace_eq_PNT_psi` | exact |
+| `Dmul (z s)` | `zetaOp s : ℓ² →L[ℝ] ℓ²`, self-adjoint, `‖·‖ ≤ 1` | `Ell2Zeta.zetaOp_isSelfAdjoint` | `s ≥ 0` |
+| `dzeta s N`, `dvmzeta s N` limits | `zetaSeries s`, `−ζ'/ζ` | `Ell2Zeta.dzeta_tendsto`, `dvmzeta_tendsto` | real `s > 1` |
+| `Zfactor (map (p ↦ 1/p²) ps)` | `∏ (1 − p^{−2})⁻¹ ≤ π²/6` | `EulerProductZetaBound.euler_factor_le_pi_sq_div_six` | distinct primes |
+| `piR`, `GammaHalf` (FEResidue) | `π`, `√π = Real.Gamma (1/2)` | `FEResidue.piR_eq_pi`, `GammaHalf_eq_Gamma_half` | exact |
+| (beyond Rocq) residue of Λ at 1 | `(s − 1)·TDLean.FE.completedZeta s → 1` | `FEResidue.completedZeta_residue_one` | exact |
+| `period_integral` | `∫_{−(M+1)}^{M+1} sg = ∫_0^1 gTheta_partial · cos` | `GaussPeriodInt.period_integral_integral` | every `t` |
+| `ImproperCv exp_sq (√π/2)` | `∫ x in Ioi 0, e^{−x²} = √π/2` | `GaussValue.gauss_improper_eq_integral_Ioi` | exact |
+| `ZIprod l`; `factor_exists` (+ uniqueness) | list product; `UniqueFactorizationMonoid GaussianInt` | `GaussianFactorization.factor_exists_gaussianInt`, `factor_unique` | up to associates |
+| `stepQ` (Landauer, over ℝ) | `heatMatrix *ᵥ ·`, Hermitian | `Landauer.stepQ_eq_mulVec` | exact |
+| `vp p m` | `multiplicity p m`; `padicValInt p m` | `PadicValuation.vp_eq_padicValInt` | `p ≥ 2`, `m > 0` |
+| `peel ps m` | `ps.map m.natAbs.factorization` | `PadicValuation.peel_eq_factorization` | distinct primes |
+| `fabs ps ks` | `∏ padicNorm p (codeN qs ks)` | `ProductFormulaQ.fabs_eq_prod_padicNorm` | natural primes |
+| `Z2`, `M2` | `∑ y ∈ Iic (m,n)`; `IncidenceAlgebra.mu ℚ` on `ℕ × ℕ` | `ProductFTC.M2_eq_incidence_mu` | exact |
+| `EP` at the primes | `∏_{p < p_n} (1 − p⁻²)⁻¹ → π²/6` | `PrimorialZeta.EP_nthPrime_tendsto` | exact |
+| stdlib `RiemannInt_P24` (Chasles) | `Riemann_integrable_chasles` | `PsiRIntegrable.Riemann_integrable_chasles` | `a ≤ b ≤ c` |
+| `tint t` | `(TDLean.PNT.psi t − t)/(t·t)`; `RiemannInt = ∫` | `PsiRIntegrable.tint_RiemannInt_eq` | `0 < a ≤ b` |
+| `cell_contrib N K` | sum `= ∫₀^{log M} ψ(eᵗ) K` | `PiecewiseTransform.transform_eq_sum_cell_contrib` | `K` continuous |
+| `Cintf_series` | `HasSum (∫ f n) (∫ S)` | `PerronSeriesInt.Cintf_series_hasSum` | M-test hypotheses |
+| `poly_roots_eval` | `toPoly p = 0` | `QPolyPIT.poly_roots_toPoly_eq_zero` | exact |
+| `Lam2 n` (Selberg) | `(Λ.pmul log + Λ * Λ) n` | `SelbergSymmetry.Lam2_eq_arith` | exact |
+| `selberg_symmetry` | `Λ.pmul log + Λ * Λ = μ * log.pmul log` | `SelbergSymmetry.selberg_symmetry_arith` | pointwise identity; no summatory formula |
+| `Σ_{n≤N} Lam2 n` | `Σ Λ(n) log n + Σ_{d≤N} Λ(d)·TDLean.PNT.psi(N/d)` | `SelbergSymmetry.sum_Lam2_eq_psi` | exact |
+| `sum2 n` | `∃ z : GaussianInt, n = z.norm` | `SumTwoSquares.sum2_iff_gaussianInt_norm` | exact |
+| `∃ x, (x·x + 1) mod p = 0` | `IsSquare (−1 : ZMod p)` ↔ `p % 4 ≠ 3` | `SumTwoSquares.neg1_QR_iff` | `p` prime |
+| `dclose`; `zeta_t`/`mobius_t` | `ClosureOperator`, `upperClosure`; `(ℕ → ℚ) ≃ₗ[ℚ] (ℕ → ℚ)` | `ZetaClosureBridge.dcloseOp`, `zetaEquiv` | exact |
+| `htermC s n` | `∑ = zetaCont s − 1/(s−1) − 1/2` (2nd-order Euler–Maclaurin) | `ZetaTrap.htermC_hasSum_zetaCont` | `Re s > 0`, `s ≠ 1` |
+| `expg` | `Multiplicative (ZMod (p−1)) ≃* (ZMod p)ˣ` | `ZmodUnitsCyclic.expgEquiv` | `p` prime, `g` primitive |

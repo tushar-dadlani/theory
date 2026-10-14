@@ -9,7 +9,7 @@ imports are all done. Headlines are in `TDLean/Audit.lean`.
 **Wave 1**: the foundation layer and every file that imports nothing else from the
 repository — 99 Rocq files, 1,174 results. **Wave 2**: the 88 files whose imports were all
 in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 files — 471
-results. Together 305 files, none pending. `PORTING.md` is the procedure each wave follows.
+results. **Wave 5**: 42 files — 408 results. Together 347 files, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -117,6 +117,21 @@ the chain-tower inverse limit is `ℕ∞` (Rocq's "ω+1"). Names that promise mo
 `SelbergEndgame` is only the setup (`ψ(N) − N` bounded by Chebyshev; no Selberg formula —
 `ψ(N) − N = o(N)` here comes from the repository's Newman-route PNT);
 `MertensSecond` has no primes; `StirlingSharp` is O(log N) off.
+
+## Wave 5 findings
+
+Nothing in wave 5 is false. Beyond Rocq: ζ(6) = π⁶/945 from scratch; the Euler product over
+the primes converges to π²/6 (`PrimorialZeta.EP_nthPrime_tendsto` — Rocq has it only on two
+hypotheses); Fermat's two-squares theorem (Rocq: "the next target"); unique factorization in
+ℤ[i] and ℤ[ω] (Euclidean, PID, UFD); the completed ζ has residue 1 at `s = 1`; the ζ
+difference sum at `s = 1` is γ; the von Mangoldt multiplication operator is unbounded on ℓ²
+(the Rocq header claims it). Where names promise more: `SelbergSymmetry` has Selberg's
+pointwise identity `Λ log + Λ∗Λ = μ ∗ log²` (now in `ArithmeticFunction`), not the summatory
+formula `2x log x + O(x)` — neither Rocq nor Lean proves that; `ZetaTrap` is a trapezoid
+bound (constant sharpened 1/6 → 1/12) and `ZetaClosureBridge` a closure operator on ℕ —
+neither concerns ζ's zeros; `FEResidue` places Γ(1/2) at `s = 1/2`, where it is the gamma
+factor at the pole `s = 1`; `BerryKeatingRep`'s "H acts as 0" is false (only the vacuum
+moments vanish); `RemSpike` and `PerronSeriesInt` are elementary.
 
 ## Not yet
 
