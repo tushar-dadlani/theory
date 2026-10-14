@@ -11,8 +11,8 @@ repository — 99 Rocq files, 1,174 results. **Wave 2**: the 88 files whose impo
 in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 files — 471
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
-results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. Together 505 files
-and 5,164 results, none pending. `PORTING.md` is the procedure each wave follows.
+results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
+231 results. Together 524 files and 5,395 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -236,6 +236,17 @@ interior Cauchy formula; primitives on discs; Euler's criterion for cubes (the c
 kernel is the cubes; nothing toward cubic reciprocity in Rocq or Lean), with the symbol
 executable by the kernel. `MobiusBound` is the pointwise `|μ| ≤ 1` only — the Möbius-sum
 bounds are in `SumLogSq` (wave 7).
+
+## Wave 13 findings
+
+Nothing in wave 13 is false. `ζ(s)² = Σ σ₀(n) n^{−s}` for every `Re s > 1`
+(`ZetaSquareAnalytic.hasSum_sigma_zero_cpow`; Rocq has only `s = 2`); the sharp
+`|Σ_{d≤N} μ(d)/d| ≤ 1` (Rocq: 2); `r₂/4 = χ₄ ∗ ζ` is multiplicative; `|ζ(s)|` and `|ζ'(s)|`
+bounds extended to strips of width `1/log|t|` left of `Re s = 1` (nothing about zeros); the
+constructive Euler product converges to π²/6; zero-free holomorphic functions on a disc have
+holomorphic logarithms; the mean value property as mathlib's `circleAverage`; the cubic
+character sums to 0 over `(ZMod p)ˣ` — and still no Gauss/Jacobi sums, so no cubic
+reciprocity.
 
 ## Not yet
 

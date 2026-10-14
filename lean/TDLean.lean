@@ -632,4 +632,25 @@ import TDLean.Spectral.RPowerLogTail
 import TDLean.Spectral.ZetaDerivBound
 import TDLean.Spectral.ZetaMasterConstructive
 
+-- Spectral theory -- wave 13 of `spectral-theory/`
+import TDLean.Spectral.CEisensteinSum
+import TDLean.Spectral.CGcutCont
+import TDLean.Spectral.CIntfLinear
+import TDLean.Spectral.CLogFExp
+import TDLean.Spectral.CMeanValueDisk
+import TDLean.Spectral.CPrimitiveEntire
+import TDLean.Spectral.CycloOrthogonality
+import TDLean.Spectral.DirichletPPow
+import TDLean.Spectral.EulerProductConstructive
+import TDLean.Spectral.FourierLocalizeGauss
+import TDLean.Spectral.GaussScaledTransform
+import TDLean.Spectral.MobiusOverD
+import TDLean.Spectral.PrimeDivisorPhi
+import TDLean.Spectral.R2Multiplicative
+import TDLean.Spectral.RectWindingGen
+import TDLean.Spectral.VonMangoldtReal
+import TDLean.Spectral.ZetaDerivBoundExt
+import TDLean.Spectral.ZetaLogBoundExt
+import TDLean.Spectral.ZetaSquareAnalytic
+
 import TDLean.Audit

@@ -455,3 +455,25 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `zeta_deriv_log_bound` | `‖deriv zetaCont s‖ ≤ L² + 12L + 36`, `L = log|Im s|` | `ZetaDerivBound.norm_deriv_zetaCont_le` | `1 ≤ Re s ≤ 2`, `|Im s| ≥ 2` |
 | `zeta2c` (constructive ζ(2)) | `π²/6 = Re zetaCont 2` | `ZetaMasterConstructive.zeta2c_eq_pi_sq_div_six`, `zeta2c_eq_zetaCont` | exact (Rocq stronger on axioms) |
 | `zeta_arc_constructive` | `Σ 1/k² = π²/6`; finite sums `< π²/6`; `Σ σ₀(n)/n² = π⁴/36` | `ZetaMasterConstructive.zeta_arc_pi` | exact |
+
+## Wave 13 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `logF_exp` | zero-free holomorphic on a ball ⇒ `F = exp ∘ G` | `CLogFExp.exists_log_ball` | exact |
+| `M R` on a disc | `2π · Real.circleAverage F 0 R = 2π F(0)` | `CMeanValueDisk.M_eq_circleAverage`, `mean_value_disk_mathlib` | `F` differentiable on a larger ball |
+| `char_sum_zero` | `Σ_t χ_π(t) = 0` via `sum_hom_units_eq_zero` (no Gauss/Jacobi sums) | `CEisensteinSum.cubicSymbol_sum_eq_zero` | `3 ∣ p − 1` |
+| `r_orthogonality` | `∑_{k<N} root^{kd} = if d = 0 then N else 0` in `AdjoinRoot (cyclotomic N ℚ)` | `CycloOrthogonality.r_orthogonality_adjoinRoot` | `d < N` |
+| `mu`/`dphi`/`dtau`/`dsigma` at `p^k` | `moebius_apply_prime_pow`, `Nat.totient_prime_pow`, `sigma_*_apply_prime_pow` | `DirichletPPow.sigma_ppow_mathlib` | `p` prime |
+| `euler_product_constructive` limit | `π²/6` | `EulerProductConstructive.euler_product_constructive_pi` | exact (Rocq stronger on axioms) |
+| `mu_over_d_bound` | `|Σ_{d≤N} μ(d)/d| ≤ 2`; sharp `≤ 1` (beyond Rocq) | `MobiusOverD.abs_sum_moebius_div_le_one` | every `N` |
+| `phi_primitive` | `IsPrimitiveRoot (a : ZMod q) n` | `PrimeDivisorPhi.isPrimitiveRoot_of_dvd_cyclotomic` | `q` prime, `q ∤ n`, `q ∣ Φₙ(a)` |
+| `Lam` (VonMangoldtReal) | `ArithmeticFunction.vonMangoldt` = `VonMangoldtGlobal.Lam` | `VonMangoldtReal.Lam_eq_vonMangoldt`, `Lam_eq_global` | exact |
+| `scaled_transform` | `∫ e^{−πtx²} cos(2πxξ) = (√t)⁻¹ e^{−πξ²/t}` | `GaussScaledTransform.scaled_cosine_integral` | `t > 0` |
+| `r2_mult`; `r₂/4` | `r₂(m) r₂(n) = 4 r₂(mn)`; `χ₄ * ζ`, `IsMultiplicative` | `R2Multiplicative.r2_mult`, `r2Quarter_isMultiplicative` | coprime |
+| rectangle `∮ dz/(z − w)` | `2πi` for interior `w` | `RectWindingGen.rect_winding_interior_boundary` | `w` interior |
+| `gloc t` | `C¹`; `(ftil y − ftil 0)/sin(−y/2)` off 0 | `FourierLocalizeGauss.gloc_eq_div`, `contDiff_gloc` | `y ∈ [−π, π]` |
+| `zeta_deriv_log_bound_below` | `‖ζ'(s)‖ ≤ e²(L+4)² + 3e² + 16e³L` | `ZetaDerivBoundExt.norm_deriv_zetaCont_le_below` | `L ≥ 4`, `1 − 1/L ≤ Re s ≤ 2` |
+| `zeta_log_bound_ext` | `‖zetaCont s‖ ≤ B(log|Im s| + 15)` | `ZetaLogBoundExt.zetaCont_log_bound_ext` | `0 ≤ d ≤ 1/2`, `1 − d ≤ Re s ≤ 2`, `(|Im s|+3)^d ≤ B` |
+| `Lz` | `Re zetaSeries 2 = π²/6 = zeta2c` | `ZetaSquareAnalytic.Lz_eq_pi_sq_div_six`, `Lz_eq_zeta2c` | exact |
+| (beyond Rocq) `ζ(s)² = Σ σ₀(n) n^{−s}` | `HasSum (σ₀ n / n^s) (zetaSeries s ^ 2)`; `ζ * ζ = σ 0` | `ZetaSquareAnalytic.hasSum_sigma_zero_cpow` | `Re s > 1` |
