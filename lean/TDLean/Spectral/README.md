@@ -6,8 +6,9 @@ ported result's docstring starts `ORACLE: spectral-theory/<file>.v : <name>`, so
 `td-mcp coverage spectral-theory`, and `td-mcp frontier spectral-theory` lists the files whose
 imports are all done. Headlines are in `TDLean/Audit.lean`.
 
-**Wave 1** (this commit): the foundation layer and every file that imports nothing else from
-the repository — 99 Rocq files, 1,174 results, none pending.
+**Wave 1**: the foundation layer and every file that imports nothing else from the
+repository — 99 Rocq files, 1,174 results. **Wave 2**: the 88 files whose imports were all
+in wave 1 — 868 results. Together 187 files and 2,042 results, none pending.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -70,7 +71,21 @@ diagram's 15 arrows are correct, and 𝔟, 𝔡 are now defined with `ℵ₀ < �
 has no Lean counterpart: Lean results report `propext`, `Classical.choice`, `Quot.sound`
 (LEDGER §2). Some finite results here use fewer.
 
+## Wave 2 findings
+
+Nothing in wave 2 is false. It is where the analytic number theory lands on mathlib and on
+the repository's from-scratch ζ: Dirichlet convolution is `*` in `ArithmeticFunction`, Rocq's
+μ is `moebius`, Rocq's ψ is `TDLean.PNT.psi`, the Rocq ζ continuation is
+`TDLean.Zeta.zetaCont` (whose holomorphy the repository proves, which the Rocq file
+disclaims), the limit in `CZetaRegular2` is exactly γ, ∮ dz/z = 2πi is checked against
+mathlib's `circleIntegral`, `#ℤ_[2] = 𝔠`. Other results now proved that Rocq left
+unproved or only checked: `DirichletVonMangoldt`'s identity in general (Rocq: n ≤ 100), the
+p-adic additive inverse (Rocq: deferred), heat-flow convergence and the ℚ decay bound, the
+Wallis asymptotic, `W_{n+1}/W_n → 1`. Several constants are sharpened (exp remainder 3 → 1,
+ML bounds 2 → 1); the remaining names that sound like ζ/RH (`BerryKeating`,
+`BitCountContrast`, `PrimorialRiemann`, `MobiusReciprocal`) are elementary identities, said
+so in their headers. New bridges are in `DICTIONARY.md` ("Wave 2 additions").
+
 ## Not yet
 
-`MellinElem.v` (needs ZetaContinuation) and the remaining 917 files, in waves from the
-frontier.
+`MellinElem.v` and the remaining 829 files, in waves from the frontier (63 ready).

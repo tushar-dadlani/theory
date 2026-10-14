@@ -98,3 +98,26 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 * Coq's `Cseries_cv` is conditional (partial-sum) convergence, not mathlib's `HasSum`.
 * Not ported (outside the closure budget): `MellinElem.v` (only `pint1_le_improper` was
   used; re-proved as `CImproperIntegral.pint1_le_improper`).
+
+## Wave 2 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `argseed c` | `Complex.arg c` | `CArgSeed.argseed_eq_arg` | exact for `c ≠ 0` (`argseed 0 = π/2`) |
+| `Csin` | `Complex.sin` | `CSine.Csin_eq` | exact |
+| `Cpw` derivative | `HasDerivAt` of `cpow` | `CPowBase.cpow_ofReal_hasDerivAt` | real base `> 0` |
+| `PosDir φ c` | `c ≠ 0 ∧ (φ : Real.Angle) = arg c` | `CPolarDir.PosDir_iff_arg` | exact |
+| `Un_cv (sum_f_R0 b) T` | `HasSum b T` | `CInfProd.HT_iff` | exact when `b ≥ 0` |
+| `cintegral f` (constructive, over ℚ) | `∫ x in 0..1, F x` | `CIntegral.cintegral_eq_integral_of_lipschitz` | `F` a Lipschitz extension of `f` |
+| `dconv` (Dirichlet convolution) | `*` in `ArithmeticFunction ℤ` | `DirichletConv.dconv_eq_mul` | exact |
+| `mu` | `ArithmeticFunction.moebius` | `DirichletConv.mu_eq_moebius` | exact |
+| `psi` (Chebyshev) | `TDLean.PNT.psi` | `Chebyshev.psi_eq_PNT_psi` | exact |
+| `Tcheb n` | `Polynomial.Chebyshev.T ℝ n` | `ChebyshevPoly.Tcheb_eq_T` | exact |
+| `gterm s n` | `TDLean.Zeta.zetaDiff s n` | `ZetaContinuation.gterm_eq_zetaDiff` | exact (real `s`) |
+| ζ continuation `(s−1)⁻¹ + ∑' gterm` | `TDLean.Zeta.zetaCont s` | `ZetaContinuation.zetaCont_ofReal` | real `s ≠ 1` |
+| `ellsum` limit | `Real.eulerMascheroniConstant` | `CZetaRegular2.ellsum_eq_eulerMascheroniConstant` | exact |
+| `ZIdiv`, `ZImod` | `/`, `%` on `GaussianInt` | `GaussianDivision.toGaussianInt_ZIdiv` / `_ZImod` | exact, incl. `b = 0` |
+| `qdivmod` | `/`, `%` on `ℚ[X]` | `QPolyDiv.qdivmod_eq_divmod` | exact |
+| `pabs` | `padicNorm` | `Padic.padicNorm_pow_eq_pabs` | exact |
+| `grouplike` | `IsGroupLikeElem` on `MonoidAlgebra` | `GroupLike.grouplike_iff_isGroupLikeElem` | exact |
+| `Op` (poset opens) | `IsOpen` (Alexandrov / `Topology.IsUpperSet`) | `PosetTopology.Op_iff_isOpen` | exact |
