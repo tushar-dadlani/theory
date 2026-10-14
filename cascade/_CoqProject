@@ -1,0 +1,8 @@
+# Standalone. Deliberately does NOT inherit the root td-theory _CoqProject: this
+# development must compile on its own, independent of the files in the main tree
+# that do not build.
+-Q . Cascade
+
+Tower.v
+Cascade.v
+Observable.v
