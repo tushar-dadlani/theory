@@ -5,7 +5,7 @@
 //!   td-mcp picture               write mcp/PICTURE.md (ladders as Mermaid graphs)
 //!   td-mcp coq-inventory         per-directory Coq baseline (Markdown table)
 //!   td-mcp coverage [DIR]        Coq results with a Lean counterpart (ORACLE links)
-//!   td-mcp frontier DIR          Coq files under DIR ready to port (imports all done)
+//!   td-mcp frontier DIR [N]      Coq files under DIR ready to port (imports all done)
 //!   td-mcp selftest              start `td-mcp serve` as a child and call its tools over MCP
 //!
 //! The repository root is `TD_ROOT` if set, else the worktree the binary was built in.
@@ -47,14 +47,15 @@ async fn main() -> Result<()> {
         Some("frontier") => {
             let ix = index::Index::load(&paths.index)?;
             let dir = args.get(1).map_or("spectral-theory", String::as_str);
-            println!("{}", serde_json::to_string_pretty(&coverage::frontier(&paths, &ix, dir, 40)?)?);
+            let limit = args.get(2).and_then(|n| n.parse().ok()).unwrap_or(40);
+            println!("{}", serde_json::to_string_pretty(&coverage::frontier(&paths, &ix, dir, limit)?)?);
         }
         Some("coverage") => {
             let ix = index::Index::load(&paths.index)?;
             print!("{}", coverage::table(&paths, &ix, args.get(1).map_or("", String::as_str))?);
         }
         Some("selftest") => selftest().await?,
-        _ => bail!("usage: td-mcp serve | index [DIR ...] | picture | coq-inventory | coverage [DIR] | frontier DIR | selftest"),
+        _ => bail!("usage: td-mcp serve | index [DIR ...] | picture | coq-inventory | coverage [DIR] | frontier DIR [N] | selftest"),
     }
     Ok(())
 }
