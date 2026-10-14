@@ -546,3 +546,17 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `Nprimorial N` (PrimorialChebyshev) | `primorial N` (mathlib `N#`) | `PrimorialChebyshev.Nprimorial_eq_primorial` | exact |
 | `pnt_theta` (Rocq: open) | `Tendsto (θ N / N) atTop (𝓝 1)`, proved from `TDLean.PNT.tendsto_theta` | `PrimorialChebyshev.pnt_theta_holds` | exact |
 | `psi N - theta N` | `TDLean.PNT.psiErr N` | `PsiThetaTail.psi_sub_theta_eq_psiErr` | exact |
+
+## Wave 18 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `chn p π`; degenerate Jacobi sum (CEisensteinJacobi) | `MulChar (ZMod p) EisQA`; `jacobiSum χ χ⁻¹ = −1` | `CEisensteinJacobi.chnMC_natCast`, `jacobi_degenerate_eq_jacobiSum`, `jacobiSum_chnMC_inv` | exact (`N π = p`, `3 ∣ p−1`, `π ∣ t−ω`) |
+| `Hreal` (real `dchar`); `chz`, `fchi = chz ∗ 1` | `(dcharMC p g A).IsQuadratic`; `fchi n = Σ_{d∣n} chz d ≥ 0`, `fchi (m²) ≥ 1` | `CRealChar.isQuadratic_dcharMC`, `fchi_eq_sum_divisors`, `fchi_nonneg`, `fchi_sq_pos` | exact |
+| `Σ_{a<p−1} dchar p g a n` (CharOrthogonality) | `∑ χ : DirichletCharacter ℂ p, χ n`; `DirichletCharacter.sum_characters_eq` | `CharOrthogonality.sum_dchar_eq_sum_characters`, `char_select` | exact (`g` primitive root) |
+| `gauss p g a0` (GaussSum) | `gaussSum (dcharMC p g a0) ZMod.stdAddChar` | `GaussSum.gauss_eq_gaussSum`; `gaussSum_mul_conj_eq_card` (any nontrivial χ) | exact (`p` prime, `g` primitive root) |
+| `SN N x`, `KN N x` (FourierKernelRep) | `a₀/2 + Σ_{k∈[1,N]} (a_k cos kx + b_k sin kx)`, `(2π)⁻¹ ∫ y in -π..π, f y * Dsum N (x-y)` | `FourierKernelRep.kernel_representation_integral`, `KN_eq`, `acoef_eq`, `bcoef_eq` | exact (`f` continuous) |
+| `is_ppp d`, `lppp N` (MertensTailBound) | `IsPrimePow d ∧ ¬ d.Prime` (proper prime powers in `[1, N]`) | `MertensTailBound.is_ppp_iff` | exact |
+| `lam2_sum_bound` (`Σ Lam2 = 2N ln N + O(N)`) | `SelbergRForm.SelbergSummatory`, `Σ (Λ.pmul log + Λ * Λ) n`, const `88 + 2·Kup` (sharp `54 + 4 log 2`) | `SelbergMainTerm.selberg_summatory_rocq_route`, `lam2_sum_bound_arith` | exact, `N ≥ 1` |
+| `orbit p x k`; fixed points of `selfpow` | `(selfpow p)^[k] x`; `orderOf (x : ZMod p) ∣ x − 1`; `Function.IsPeriodicPt` with `i + d ≤ p − 1` | `SelfPowerDynamics.selfpow_fixed_orderOf`, `orbit_isPeriodicPt` | `p` prime, `1 ≤ x ≤ p − 1` |
+| `theta_asymp_of_psi` (Rocq: conditional) | `Tendsto (θ N / N) atTop (𝓝 1)` unconditionally, via `TDLean.PNT.tendsto_psi` | `ThetaLimit.theta_asymp` | exact |

@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. Together 579 files and 5,873 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. Together 592 files and 6,005 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -298,6 +298,22 @@ summation `Σ_{n≤x} Λ(n)n^{−s} = ψ(x)x^{−s} + s∫₁^x ψ(t)t^{−s−1
 `Σ_{d≤N} log²(N/d) = 2N + O(log² N)` (Rocq: only `≤ 6N`). Misnamed: `Ell2VMPartition`'s
 "trace is −ζ'/ζ" (Rocq proves a limit exists; Lean identifies it). `dlog_triad`'s first conjunct
 is `x = x`. Mertens' second theorem remains a stated target only.
+
+## Wave 18 findings
+
+Nothing in wave 18 is false. Gauss sums: `|τ(χ)|² = p` for every nontrivial character mod p
+(`GaussSum.gaussSum_mul_conj_eq_card`; Rocq's sum is mathlib's `gaussSum`), and for the principal
+character τ = −1, so Rocq's `0 < a₀` is necessary. Rocq's degenerate Jacobi sum is mathlib's
+`jacobiSum χ χ⁻¹ = −1`. `−ζ'/ζ(s) = s∫₁^∞ ψ(x)x^{−s−1}dx` (`CVonMangoldtIntegral`; Rocq has
+only a limit of cell sums). The Fourier partial sum is the Dirichlet-kernel convolution
+(`FourierKernelRep.kernel_representation`). A second, independent proof of Selberg's summatory
+formula along the Rocq route (`SelbergMainTerm.selberg_summatory_rocq_route`); θ(N)/N → 1
+unconditionally (`ThetaLimit.theta_asymp`); Mertens for primes with constant 2 log 2 + 10.
+For a real character, `f = χ ∗ 1 ≥ 0` and `f(m²) ≥ 1` — the positivity half of L(1,χ) ≠ 0; the
+divergence step and L(1,χ) ≠ 0 itself are not proved. Misnamed: `chisq_sum_zero` sums conj χ
+(equal to χ² only for cubic χ; both proved); `CLFamily`'s "infinitely many L-functions" is p − 1
+distinct coefficient sequences per prime plus Euclid. Audit guards now go in one module per
+wave (`TDLean/Audit/SpectralWaveN.lean`), so the 2,645-guard `Audit.lean` is not re-elaborated.
 
 ## Not yet
 

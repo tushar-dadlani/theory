@@ -716,4 +716,20 @@ import TDLean.Spectral.PsiThetaTail
 import TDLean.Spectral.SumLogSqRatio
 import TDLean.Spectral.ThetaPiBound
 
+-- Spectral theory -- wave 18 of `spectral-theory/`
+import TDLean.Spectral.CEisensteinJacobi
+import TDLean.Spectral.CEulerFactorSmooth
+import TDLean.Spectral.CLFamily
+import TDLean.Spectral.CRealChar
+import TDLean.Spectral.CVonMangoldtIntegral
+import TDLean.Spectral.CharOrthogonality
+import TDLean.Spectral.FourierKernelRep
+import TDLean.Spectral.GaussSum
+import TDLean.Spectral.LnLnLimits
+import TDLean.Spectral.MertensTailBound
+import TDLean.Spectral.SelbergMainTerm
+import TDLean.Spectral.SelfPowerDynamics
+import TDLean.Spectral.ThetaLimit
+
 import TDLean.Audit
+import TDLean.Audit.SpectralWave18
