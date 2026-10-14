@@ -10,8 +10,8 @@ imports are all done. Headlines are in `TDLean/Audit.lean`.
 repository — 99 Rocq files, 1,174 results. **Wave 2**: the 88 files whose imports were all
 in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 files — 471
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
-**Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. Together 453 files and
-4,559 results, none pending. `PORTING.md` is the procedure each wave follows.
+**Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
+results. Together 469 files and 4,741 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -194,13 +194,26 @@ against `legendreSym.quadratic_reciprocity`, `χ₄`, `χ₈`. Closed-triangle G
 a hom onto `μ₃`, and primary associates; rational primes in ℤ[i] classified; ζ's derivative
 identified with the Rocq ε–δ witness; the first explicit bound on `‖zetaCont s‖` on `Re s > 0`
 (O(|s|), nothing about zeros); a sharp truncated Euler–Maclaurin error for ζ;
-`Σ_p −log(1 − p⁻²) = 2 log π − log 2 − log 3`. Not proved anywhere: Jacobi's
-`r₂(n) = 4(d₁(n) − d₃(n))` (a finite kernel check for n ≤ 100 only). Names that promise more:
+`Σ_p −log(1 − p⁻²) = 2 log π − log 2 − log 3`. Jacobi's `r₂(n) = 4(d₁(n) − d₃(n))` was
+only a finite kernel check here (n ≤ 100); wave 10 proves it in general. Names that promise more:
 `Ell2Symmetry`'s "characters" exclude every non-real character and do not form a group
 (`sym_not_injective_example`); `CDirichlet` is the series `Σ n^{−s}`, not characters.
 Note: the older brick `TDLean.Newman.StarPrimitive` names `CGoursatConv.v` as ORACLE (file-level,
 no result names) but proves the open star-shaped version; the closed-triangle theorem is in
 `CGoursatConv`.
+
+## Wave 10 findings
+
+Nothing in wave 10 is false. **Jacobi's two-squares formula is proved**
+(`JacobiRHS.jacobi_two_squares`, standard axioms only): for every `n ≥ 1`,
+`#{(a, b) ∈ ℤ² : a² + b² = n} = 4 Σ_{d∣n} χ₄(d)` with mathlib's `ZMod.χ₄`. The Rocq files defer it
+(`JacobiRHS.v`) or build only groundwork; Lean adds the multiplicativity of the Gaussian norm
+count at each prime type (`cnt_two_pow_mul`, `cnt_p3_pow_mul`, `cnt_p1_pow_mul`, the last by
+inclusion–exclusion over `π`, `π̄`) and assembles it. Also: ζ(16) = 3617π¹⁶/325641566250
+(ζ(2)…ζ(16) from scratch); the Cauchy integral formula; primitives on any open convex set
+(`isExactOn_PrimC`); `(3) = (1 − ω)²` in ℤ[ω]; the residue bound `|(s−1)ζ(s) − 1| ≤ 2|s−1|`
+with exact slope γ; Θ_t genuinely C² (Rocq's "C²" lacks continuity of Θ''). `Ell2Chi4`'s
+"unitary" U_χ₄ is only a self-adjoint contraction.
 
 ## Not yet
 

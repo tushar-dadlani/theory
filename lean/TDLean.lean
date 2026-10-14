@@ -574,4 +574,22 @@ import TDLean.Spectral.R2Count
 import TDLean.Spectral.ZetaEM
 import TDLean.Spectral.ZetaStripBound
 
+-- Spectral theory -- wave 10 of `spectral-theory/` (Jacobi two-squares)
+import TDLean.Spectral.BaselZeta16
+import TDLean.Spectral.CCauchyFormula
+import TDLean.Spectral.CEisensteinCubicMul
+import TDLean.Spectral.CEisensteinRamified
+import TDLean.Spectral.CPrimConv
+import TDLean.Spectral.CZetaHolo2
+import TDLean.Spectral.Ell2Chi4
+import TDLean.Spectral.GaussLeibniz
+import TDLean.Spectral.GaussPeriodDeriv2
+import TDLean.Spectral.GaussScaledTail
+import TDLean.Spectral.GaussianNormCount
+import TDLean.Spectral.GaussianPrimePowerCount
+import TDLean.Spectral.JacobiRHS
+import TDLean.Spectral.QPolyProdDvd
+import TDLean.Spectral.ZetaFn
+import TDLean.Spectral.ZetaResidue
+
 import TDLean.Audit

@@ -391,7 +391,27 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `qprod l` | `(l.map (cyclotomic · ℚ)).prod` | `QProd.toPoly_qprod` | exact |
 | `quadratic_reciprocity` (Rocq route, complete) | `legendreSym.quadratic_reciprocity` | `QuadraticReciprocity.quadratic_reciprocity_legendreSym` | distinct odd primes |
 | `legendre p (p−1)`, `legendre p 2` | `ZMod.χ₄ p`, `ZMod.χ₈ p` | `QuadraticReciprocity.first_supplement_chi4`, `second_supplement_chi8` | odd prime |
-| `r2 n` | `Nat.card {z : GaussianInt // z.norm = n}` (Jacobi's formula: finite check only) | `R2Count.r2_eq_card_gaussianInt` | exact |
+| `r2 n` | `Nat.card {z : GaussianInt // z.norm = n}`; Jacobi's formula in wave 10 | `R2Count.r2_eq_card_gaussianInt` | exact |
 | `Hsum s` | `zetaCont s − 1/(s−1) − 1/2` | `ZetaEM.Hsum_eq` | `Re s > 0`, `s ≠ 1` |
 | truncated trapezoid ζ | error `≤ |s||s+1| N^{−σ−1}/(12(σ+1))` | `ZetaEM.zetaCont_trapezoid_error_sharp` | `N ≥ 1` |
 | `zetaC_bound` | `‖zetaCont s‖ ≤ 1/|s−1| + |s|(1 + 1/Re s)` | `ZetaStripBound.norm_zetaCont_le_sharp` | `Re s > 0`, `s ≠ 1` |
+
+## Wave 10 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| (beyond Rocq) `∑ 1/n¹⁶` | `3617π¹⁶/325641566250`; `TDLean.Zeta.zetaSeries 16` | `BaselZeta16.zetaSeries_sixteen` | exact |
+| (beyond Rocq) ζ'' as a derivative | `HasDerivAt (deriv zetaCont) (2/(z−1)³ + ∑' d2gtermC z n) z` | `CZetaHolo2.deriv_zetaCont_hasDerivAt` | `Re z > 0`, `z ≠ 1` |
+| `Convex U`, `Open U`; `PrimC` | `Convex ℝ U`, `IsOpen U`; `Complex.IsExactOn F U` | `CPrimConv.Convex_iff`, `Open_iff`, `isExactOn_PrimC` | `U` open convex |
+| `cauchy_integral_formula` | `∮ F z · z⁻¹ = 2πi F 0`; `DiffContOnCl.circleIntegral_sub_inv_smul` | `CCauchyFormula.cauchy_integral_formula_circleIntegral` | `F` entire |
+| `cuberoot z`; `cubic_symbol_mul` | `z³ = 1`; `map_mul` of `cubicSymbol` | `CEisensteinCubicMul.cuberoot_iff_pow_three`, `cubicSymbol_mul` | exact |
+| `elam = 1 − ω`; `three_factor` | `Prime (1 − ω)`; `(3) = (1 − ω)²` as ideals | `CEisensteinRamified.elam_prime`, `span_three_eq` | exact |
+| `Sfun n` | `∑ d ∈ n.divisors, χ₄ d` | `JacobiRHS.Sfun_eq_sum` | exact |
+| (beyond Rocq) Jacobi's formula | `r₂(n) = 4 ∑_{d ∣ n} χ₄(d)` | `JacobiRHS.jacobi_two_squares`, `r2_eq_four_mul_Sfun` | theorem, `n ≥ 1` |
+| `r2 n` | `(normSet n).ncard`, `normSet n = {z : GaussianInt | z.norm = n}` | `GaussianNormCount.r2_eq_ncard_normSet` | exact |
+| `chi4` | `ZMod.χ₄` | `JacobiRHS.chi4_eq_χ₄`, `Ell2Chi4.chi4_eq_χ₄` | exact |
+| `GTheta2`; "Θ_t is C²" | `ℤ`-sum; `ContDiff ℝ 2 (GTheta t)` | `GaussPeriodDeriv2.hasSum_GTheta2_int`, `contDiff_GTheta_two` | stronger than Rocq |
+| `zF` (ZetaFn) | `inDomSet.indicator TDLean.Zeta.zetaCont` | `ZetaFn.zF_eq_indicator` | exact (`zF 1 = 0`) |
+| `HolomorphicOn zF inDom` | `DifferentiableOn ℂ zF {s | 0 < s.re ∧ s ≠ 1}` | `ZetaFn.zF_differentiableOn` | exact |
+| `zeta_residue_bound` | `‖(s−1)ζ(s) − 1‖ ≤ 2‖s−1‖`; the sharp slope is γ | `ZetaResidue.zetaCont_residue_bound`, `residue_slope_tendsto` | `‖s−1‖ ≤ 1/2` |
+| `qprod_dvd` | `Finset.prod_dvd_of_coprime`; coprimality automatic | `QPolyProdDvd.qprod_dvd'` | `NoDup` necessary |

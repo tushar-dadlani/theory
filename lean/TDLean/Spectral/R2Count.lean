@@ -16,10 +16,11 @@
   Helpers: `NoDup_map_inj`, `NoDup_list_prod`, `zbox_spec`, `zbox_NoDup`, `reps_NoDup`,
   `reps_In`. All 15 Rocq results and the definitions are ported.
 
-  JACOBI'S FORMULA. `r₂(n) = 4(d₁(n) − d₃(n))` is NOT proved, in Rocq or here; the Rocq
-  header says so ("not attempted"). What is proved is the factor 4 and the exact criterion for
-  `r₂(n) > 0`. Lean adds a kernel check of the formula for `1 ≤ n ≤ 100`
-  (`jacobi_formula_check`), which is a finite computation, not a proof of the formula.
+  JACOBI'S FORMULA. `r₂(n) = 4(d₁(n) − d₃(n))` is not proved in this file (nor in Rocq; the
+  Rocq header says "not attempted"); it is proved downstream, for every `n ≥ 1`, in
+  `JacobiRHS.jacobi_two_squares` (and `JacobiRHS.r2_eq_jacobiCount`). What this file proves is
+  the factor 4 and the exact criterion for `r₂(n) > 0`, plus a kernel check of the formula for
+  `1 ≤ n ≤ 100` (`jacobi_formula_check`).
 
   TRANSCRIPTION. Rocq `seq 0 m` is `List.range m`; `list_prod` is `×ˢ` (`List.product`, same
   order); `Z.sqrt` is `Int.sqrt` (both `0` on negatives), `Z.to_nat` is `Int.toNat`;
@@ -297,7 +298,7 @@ def jacobiCount (n : ℕ) : ℤ :=
   4 * (((n.divisors.filter (· % 4 = 1)).card : ℤ) - ((n.divisors.filter (· % 4 = 3)).card : ℤ))
 
 /-- A finite check (not a proof) of Jacobi's formula `r₂(n) = 4(d₁(n) − d₃(n))` for
-`1 ≤ n ≤ 100`. The formula itself is not proved, in Rocq or here. -/
+`1 ≤ n ≤ 100`. The general formula is `JacobiRHS.jacobi_two_squares` (not in Rocq). -/
 theorem jacobi_formula_check :
     ∀ n ∈ Finset.Icc (1 : ℕ) 100, (r2 (n : ℤ) : ℤ) = jacobiCount n := by
   decide +kernel
