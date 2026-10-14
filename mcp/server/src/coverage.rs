@@ -11,7 +11,13 @@
 //! A link belongs to the first Lean declaration starting at most 15 lines below it (its
 //! docstring), else to the module. A Coq result counts as covered when some link names it.
 //! Coverage says a counterpart exists, not that it is equivalent: the Lean statement is the
-//! one to read (and its trust label says whether it is proved).
+//! one to read (and its trust label says whether it is proved). A link written
+//! `ORACLE (pending):` marks a Lean statement of a result not yet proved in Lean (a `Prop`,
+//! never a `sorry`); such results count as pending, not covered.
+//!
+//! The frontier: Coq files not yet complete whose repository imports all are (or are
+//! retired). The namespace is flat (`Require Import X.` is the tracked file `*/X.v`), so
+//! that is what can be ported next.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::process::Command;
@@ -42,6 +48,7 @@ pub struct Link {
     pub decl: Option<String>,
     pub coq_file: String,
     pub names: Vec<String>,
+    pub pending: bool,
 }
 
 fn coq_files(paths: &Paths) -> Result<Vec<String>> {
@@ -93,7 +100,8 @@ pub fn links(paths: &Paths, ix: &Index) -> Result<Vec<Link>> {
                         .take_while(|w| !STOP.contains(&w.as_str()))
                         .collect();
                     out.push(Link { lean_file: rel.clone(), line: lno, decl: decl.clone(),
-                                    coq_file: resolve(&c[1], &files), names });
+                                    coq_file: resolve(&c[1], &files), names,
+                                    pending: line.contains("ORACLE (pending)") });
                 }
             }
         }
@@ -112,45 +120,55 @@ fn results(paths: &Paths, file: &str) -> Vec<String> {
 /// a Lean counterpart (and where), and which do not.
 pub fn coverage(paths: &Paths, ix: &Index, dir: &str) -> Result<Value> {
     let links = links(paths, ix)?;
+    // (file, result) -> Lean declarations proving it; pending ones kept apart
     let mut target: BTreeMap<(&str, &str), Vec<String>> = BTreeMap::new();
+    let mut pending: BTreeMap<(&str, &str), Vec<String>> = BTreeMap::new();
     let mut linked_files: BTreeSet<&str> = BTreeSet::new();
     for l in &links {
         linked_files.insert(&l.coq_file);
         let lean = l.decl.clone().unwrap_or_else(|| format!("{}:{}", l.lean_file, l.line));
         for n in &l.names {
-            target.entry((&l.coq_file, n)).or_default().push(lean.clone());
+            let m = if l.pending { &mut pending } else { &mut target };
+            m.entry((&l.coq_file, n)).or_default().push(lean.clone());
         }
     }
     let prefix = if dir.is_empty() { String::new() } else { format!("{}/", dir.trim_end_matches('/')) };
     let mut rows = Vec::new();
-    let mut per_dir: BTreeMap<String, [usize; 4]> = BTreeMap::new();
+    let mut per_dir: BTreeMap<String, [usize; 5]> = BTreeMap::new();
     for f in coq_files(paths)?.iter().filter(|f| f.starts_with(&prefix)) {
         let res = results(paths, f);
         let covered: Vec<Value> = res.iter()
             .filter_map(|n| target.get(&(f.as_str(), n.as_str())).map(|t| json!({"coq": n, "lean": t})))
             .collect();
-        let missing: Vec<&String> = res.iter()
+        let open: Vec<&String> = res.iter()
             .filter(|n| !target.contains_key(&(f.as_str(), n.as_str())))
             .collect();
+        let pend: Vec<&String> = open.iter().copied()
+            .filter(|n| pending.contains_key(&(f.as_str(), n.as_str())))
+            .collect();
+        let missing: Vec<&String> = open.iter().copied().filter(|n| !pend.contains(n)).collect();
         let top = f.split_once('/').map_or(".", |(t, _)| t).to_string();
         let e = per_dir.entry(top).or_default();
         e[0] += 1;
         e[1] += res.len();
         e[2] += covered.len();
-        e[3] += (linked_files.contains(f.as_str()) && missing.is_empty()) as usize;
+        e[3] += (linked_files.contains(f.as_str()) && open.is_empty()) as usize;
+        e[4] += pend.len();
         if !dir.is_empty() {
             rows.push(json!({"file": f, "results": res.len(), "covered": covered.len(),
                              "linked": linked_files.contains(f.as_str()),
-                             "missing": missing, "links": covered}));
+                             "pending": pend, "missing": missing, "links": covered}));
         }
     }
     let dirs: Vec<Value> = per_dir.iter()
         .filter(|(_, v)| !dir.is_empty() || v[2] > 0)
         .map(|(d, v)| json!({"dir": d, "files": v[0], "results": v[1], "covered": v[2],
-                             "files_complete": v[3], "retired": is_retired(paths, d)}))
+                             "files_complete": v[3], "pending": v[4],
+                             "retired": is_retired(paths, d)}))
         .collect();
-    let (tr, tc) = per_dir.values().fold((0, 0), |a, v| (a.0 + v[1], a.1 + v[2]));
+    let (tr, tc, tp) = per_dir.values().fold((0, 0, 0), |a, v| (a.0 + v[1], a.1 + v[2], a.2 + v[4]));
     Ok(json!({"scope": if dir.is_empty() { "all" } else { dir }, "results": tr, "covered": tc,
+              "pending": tp,
               "directories": dirs, "files": rows, "links": links.len(),
               "note": "covered = some Lean declaration's ORACLE names it; read the Lean \
                        statement and trust label for what is actually proved"}))
@@ -159,24 +177,118 @@ pub fn coverage(paths: &Paths, ix: &Index, dir: &str) -> Result<Value> {
 /// Markdown summary for the CLI.
 pub fn table(paths: &Paths, ix: &Index, dir: &str) -> Result<String> {
     let v = coverage(paths, ix, dir)?;
-    let mut out = format!("Coq results with a Lean counterpart: {} of {} ({} ORACLE links)\n\n",
-                          v["covered"], v["results"], v["links"]);
+    let mut out = format!("Coq results with a Lean counterpart: {} of {}, {} more stated but pending \
+                           ({} ORACLE links)\n\n",
+                          v["covered"], v["results"], v["pending"], v["links"]);
     if dir.is_empty() {
-        out += "| directory | files | results | covered | files complete |\n|---|---:|---:|---:|---:|\n";
+        out += "| directory | files | results | covered | pending | files complete |\n\
+                |---|---:|---:|---:|---:|---:|\n";
         for d in v["directories"].as_array().into_iter().flatten() {
             let r = if d["retired"] == true { " (retired)" } else { "" };
-            out += &format!("| `{}`{r} | {} | {} | {} | {} |\n", d["dir"].as_str().unwrap_or(""), d["files"],
-                            d["results"], d["covered"], d["files_complete"]);
+            out += &format!("| `{}`{r} | {} | {} | {} | {} | {} |\n", d["dir"].as_str().unwrap_or(""),
+                            d["files"], d["results"], d["covered"], d["pending"], d["files_complete"]);
         }
     } else {
-        out += "| file | results | covered | missing |\n|---|---:|---:|---|\n";
+        out += "| file | results | covered | pending | missing |\n|---|---:|---:|---:|---|\n";
         for f in v["files"].as_array().into_iter().flatten() {
             let miss: Vec<&str> = f["missing"].as_array().into_iter().flatten().filter_map(|x| x.as_str()).collect();
             let shown = if miss.len() > 6 { format!("{} … (+{})", miss[..6].join(", "), miss.len() - 6) }
                         else { miss.join(", ") };
-            out += &format!("| `{}` | {} | {} | {} |\n", f["file"].as_str().unwrap_or(""), f["results"],
-                            f["covered"], shown);
+            let np = f["pending"].as_array().map_or(0, |a| a.len());
+            out += &format!("| `{}` | {} | {} | {np} | {} |\n", f["file"].as_str().unwrap_or(""),
+                            f["results"], f["covered"], shown);
         }
     }
     Ok(out)
+}
+
+static REQUIRE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?:From\s+([\w.]+)\s+)?Require\s+(?:Import\s+|Export\s+)?([^.]*(?:\.[A-Za-z_]\w*)*)\s*\.(?:\s|$)").unwrap()
+});
+/// Libraries outside the repository.
+const EXTERNAL: [&str; 9] = ["Coq", "Stdlib", "Corelib", "Ltac2", "mathcomp", "Flocq", "Coquelicot",
+                             "Interval", "Equations"];
+
+/// Repository files a Coq file `Require`s (flat namespace: by base name).
+fn requires(paths: &Paths, file: &str, by_base: &BTreeMap<String, String>) -> Vec<String> {
+    let Ok(bytes) = std::fs::read(paths.root.join(file)) else { return Vec::new() };
+    let body = strip_comments(&String::from_utf8_lossy(&bytes));
+    let mut out = BTreeSet::new();
+    for c in REQUIRE.captures_iter(&body) {
+        if c.get(1).is_some_and(|m| EXTERNAL.contains(&m.as_str().split('.').next().unwrap_or(""))) {
+            continue;
+        }
+        for tok in c[2].split_whitespace() {
+            let b = tok.rsplit('.').next().unwrap_or(tok);
+            if let Some(f) = by_base.get(b).filter(|f| f.as_str() != file) {
+                out.insert(f.clone());
+            }
+        }
+    }
+    out.into_iter().collect()
+}
+
+/// The Coq files under `dir` that can be ported next: not complete, every repository import
+/// complete. Complete = every result covered (pending does not count), or the file has no
+/// results and some ORACLE names it, or its directory is retired.
+pub fn frontier(paths: &Paths, ix: &Index, dir: &str, limit: usize) -> Result<Value> {
+    let files = coq_files(paths)?;
+    let by_base: BTreeMap<String, String> = files.iter()
+        .map(|f| (f.rsplit('/').next().unwrap_or(f).trim_end_matches(".v").to_string(), f.clone()))
+        .collect();
+    let links = links(paths, ix)?;
+    let mut done_names: BTreeSet<(String, String)> = BTreeSet::new();
+    let mut linked: BTreeSet<String> = BTreeSet::new();
+    for l in &links {
+        linked.insert(l.coq_file.clone());
+        if !l.pending {
+            for n in &l.names {
+                done_names.insert((l.coq_file.clone(), n.clone()));
+            }
+        }
+    }
+    let complete = |f: &str| -> bool {
+        let top = f.split_once('/').map_or(".", |(t, _)| t);
+        if is_retired(paths, top) {
+            return true;
+        }
+        let res = results(paths, f);
+        if res.is_empty() {
+            return linked.contains(f);
+        }
+        res.iter().all(|n| done_names.contains(&(f.to_string(), n.clone())))
+    };
+    let prefix = format!("{}/", dir.trim_end_matches('/'));
+    let mut done_cache: BTreeMap<String, bool> = BTreeMap::new();
+    let mut is_done = |f: &str| -> bool { *done_cache.entry(f.to_string()).or_insert_with(|| complete(f)) };
+    let scope: Vec<&String> = files.iter().filter(|f| f.starts_with(&prefix)).collect();
+    let mut used_by: BTreeMap<String, usize> = BTreeMap::new();
+    let mut deps: BTreeMap<&str, Vec<String>> = BTreeMap::new();
+    for f in &scope {
+        let d = requires(paths, f, &by_base);
+        for x in &d {
+            *used_by.entry(x.clone()).or_default() += 1;
+        }
+        deps.insert(f.as_str(), d);
+    }
+    let (mut ready, mut blocked, mut done) = (Vec::new(), 0usize, 0usize);
+    for f in &scope {
+        if is_done(f) {
+            done += 1;
+            continue;
+        }
+        let waiting: Vec<String> = deps[f.as_str()].iter().filter(|d| !is_done(d)).cloned().collect();
+        if waiting.is_empty() {
+            let lines = std::fs::read_to_string(paths.root.join(f.as_str())).map_or(0, |s| s.lines().count());
+            ready.push((used_by.get(f.as_str()).copied().unwrap_or(0), f.to_string(), lines,
+                        results(paths, f).len()));
+        } else {
+            blocked += 1;
+        }
+    }
+    ready.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+    Ok(json!({"dir": dir, "files": scope.len(), "complete": done, "ready": ready.len(), "blocked": blocked,
+              "next": ready.iter().take(limit).map(|(u, f, l, r)| json!({
+                  "file": f, "imported_by": u, "lines": l, "results": r})).collect::<Vec<_>>(),
+              "note": "ready = not complete, every repository import complete; most-imported first"}))
 }

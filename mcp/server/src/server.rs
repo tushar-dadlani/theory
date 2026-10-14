@@ -177,12 +177,32 @@ pub struct CoverageArgs {
     dir: Option<String>,
 }
 
+#[derive(Deserialize, JsonSchema)]
+pub struct FrontierArgs {
+    /// A Coq directory, e.g. "spectral-theory".
+    dir: String,
+    /// Maximum files listed (default 30).
+    limit: Option<usize>,
+}
+
 #[tool_router]
 impl TdServer {
+    #[tool(description = "What to port next: the Coq files under dir that are not yet complete \
+        in Lean but whose repository imports all are (or are retired), most-imported first, with \
+        counts of complete / ready / blocked files. Complete = every result has a proved Lean \
+        counterpart (ORACLE link; pending statements do not count).")]
+    async fn frontier(&self, Parameters(a): Parameters<FrontierArgs>) -> Result<CallToolResult, McpError> {
+        match self.index().and_then(|ix| coverage::frontier(&self.paths, &ix, &a.dir, a.limit.unwrap_or(30))) {
+            Ok(v) => ok(v),
+            Err(e) => fail(e),
+        }
+    }
+
     #[tool(description = "Migration coverage: which Coq results have a Lean counterpart, read \
         from the ORACLE links in the Lean sources. Without dir: per-directory totals. With dir: \
-        per file, the results covered (with the Lean declarations) and those still missing. \
-        Covered means a counterpart exists; its statement and trust label say what is proved.")]
+        per file, the results covered (with the Lean declarations), pending (stated in Lean but \
+        not yet proved) and missing. Covered means a proved counterpart exists; its statement \
+        and trust label say exactly what is proved.")]
     async fn coverage(&self, Parameters(a): Parameters<CoverageArgs>) -> Result<CallToolResult, McpError> {
         match self.index().and_then(|ix| coverage::coverage(&self.paths, &ix, a.dir.as_deref().unwrap_or(""))) {
             Ok(v) => ok(v),

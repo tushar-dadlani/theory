@@ -29,6 +29,7 @@ trust label.
 | `connect(from, to, structural_only?)` | cheapest path between two theories / declarations / concepts, hubs like `Real` penalised; Mermaid |
 | `neighborhood(name, depth?, per_node?, edges?)` | the graph around a node, edge kinds filterable; Mermaid |
 | `coverage(dir?)` | migration progress: Coq results with a Lean counterpart (read from `ORACLE:` links), per directory, or per file with what is missing |
+| `frontier(dir, limit?)` | what to port next: Coq files not yet complete whose repository imports all are, most-imported first |
 
 ## Running it
 
@@ -42,6 +43,7 @@ cd mcp/server && cargo build --release
 ./target/release/td-mcp picture         # → mcp/PICTURE.md
 ./target/release/td-mcp coq-inventory   # the Coq baseline table below
 ./target/release/td-mcp coverage [DIR]  # Coq results with a Lean counterpart
+./target/release/td-mcp frontier DIR    # Coq files ready to port next
 ./target/release/td-mcp selftest        # spawns `serve`, calls every tool over MCP
 ```
 
