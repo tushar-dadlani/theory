@@ -653,4 +653,25 @@ import TDLean.Spectral.ZetaDerivBoundExt
 import TDLean.Spectral.ZetaLogBoundExt
 import TDLean.Spectral.ZetaSquareAnalytic
 
+-- Spectral theory -- wave 14 of `spectral-theory/`
+import TDLean.Spectral.CArcWeight
+import TDLean.Spectral.CDirichletExhaustion
+import TDLean.Spectral.CDirichletTail
+import TDLean.Spectral.CLogFExpEntire
+import TDLean.Spectral.CRectWindingExt
+import TDLean.Spectral.DFTInversion
+import TDLean.Spectral.DirichletAP
+import TDLean.Spectral.DirichletMaster
+import TDLean.Spectral.DirichletZetaSquare
+import TDLean.Spectral.GaussCoeffValue
+import TDLean.Spectral.LambdaConv
+import TDLean.Spectral.LiouvilleSign
+import TDLean.Spectral.MajorantSum
+import TDLean.Spectral.MobiusINFSeam
+import TDLean.Spectral.PrimorialTowerConstructive
+import TDLean.Spectral.R2Jacobi
+import TDLean.Spectral.SelbergIterate
+import TDLean.Spectral.SmoothingLemma
+import TDLean.Spectral.ZetaMaster
+
 import TDLean.Audit

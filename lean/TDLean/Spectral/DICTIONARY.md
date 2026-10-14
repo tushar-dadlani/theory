@@ -477,3 +477,27 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `zeta_log_bound_ext` | `‖zetaCont s‖ ≤ B(log|Im s| + 15)` | `ZetaLogBoundExt.zetaCont_log_bound_ext` | `0 ≤ d ≤ 1/2`, `1 − d ≤ Re s ≤ 2`, `(|Im s|+3)^d ≤ B` |
 | `Lz` | `Re zetaSeries 2 = π²/6 = zeta2c` | `ZetaSquareAnalytic.Lz_eq_pi_sq_div_six`, `Lz_eq_zeta2c` | exact |
 | (beyond Rocq) `ζ(s)² = Σ σ₀(n) n^{−s}` | `HasSum (σ₀ n / n^s) (zetaSeries s ^ 2)`; `ζ * ζ = σ 0` | `ZetaSquareAnalytic.hasSum_sigma_zero_cpow` | `Re s > 1` |
+
+## Wave 14 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `kernel3_wgt` integral | `∮_{C(0,R)} G z · z⁻³ = I ∫₀^{2π} G(arc t) wgt t` | `CArcWeight.circleIntegral_mul_inv_cube` | `R > 0` |
+| `Chyp N A B` | `Σ_{n≤N} (f * g) n` | `CDirichletExhaustion.Chyp_eq_dirichlet` | exact |
+| `corner_cv0` + `Csq_hyp_bound` | `Σ_{n≤N} (f*g) n → (Σ' f)(Σ' g)` | `CDirichletTail.tendsto_sum_dirichlet_mul` | absolutely summable |
+| `logF_exp_entire` | entire zero-free `F = exp ∘ G`, `G` entire | `CLogFExpEntire.exists_log_entire` | exact |
+| exterior rectangle `∮ dz/(z − w)` | `0` | `CRectWindingExt.rect_winding_exterior_boundary` | `w` outside |
+| `DFT N f`, `IDFT N g` | `ZMod.dft (f ∘ val)`, `ZMod.dft.symm` | `DFTInversion.DFT_eq_dft`, `IDFT_eq_invDFT` | `N ≠ 0` |
+| `dirichlet_primes_1_mod_n` | `{q prime : q ≡ 1 [MOD n]}` infinite (`Nat.exists_prime_gt_modEq_one`) | `DirichletAP.infinite_primes_one_mod` | class 1 only; general Dirichlet not proved |
+| `dirichlet_theory` | `*`, `μ`, `ζ`, `σ k`, `φ`, `IsMultiplicative`, `exp ∘ Λ` | `DirichletMaster.dirichlet_theory_mathlib` | exact |
+| `omega n`; `two_om` | `ω n`; `Σ_{d∣n} |μ d| = 2^ω n` | `DirichletZetaSquare.omega_eq_cardDistinctFactors`, `two_om_eq_mathlib` | `n ≠ 0` |
+| (beyond Rocq) ζ² ↔ τ | `HasSum (τ n / n^s) (zetaSeries s ^ 2)` | `DirichletZetaSquare.hasSum_dtau_cpow` | `Re s > 1` |
+| `coeff_value` limit | `∫₀¹ Θ_t(x) cos(2πxm) = (√t)⁻¹ e^{−πm²/t}` | `GaussCoeffValue.gauss_theta_cos_coeff` | `t > 0` |
+| `lambda_conv` | `Σ_{d∣n} Λ(d)G(d)G(n/d) = log n · G(n)` | `LambdaConv.lambda_conv_mathlib` | `G` completely multiplicative |
+| Liouville `g` | `λ = (−1)^Ω`; `λ ∗ 1 = 1_squares`; mean → 0 NOT proved | `LiouvilleSign.sum_divisors_liouville` | `n ≠ 0` |
+| `mu (smooth pks)` | `μ (∏ pᵢ^kᵢ) = SignType.castHom (∏ Sym3.mulEquiv (sym_of kᵢ))` | `MobiusINFSeam.moebius_smooth_signType` | distinct primes |
+| `primorial_tower_zeta2` | `= EulerProductConstructive.euler_product_constructive`; limit `π²/6` | `PrimorialTowerConstructive.primorial_tower_pi` | exact (Rocq stronger on axioms) |
+| `jacobi_full` (Rocq route) | second proof of Jacobi's formula | `R2Jacobi.jacobi_two_squares_card` | `n ≥ 1` |
+| `selberg2_reindex` | `Σ_n ((Λ∗Λ)(n)/n) f(N/n)`; ψ instance | `SelbergIterate.selberg2_reindex_mathlib`, `selberg2_reindex_psi` | exact (no inequality, no PNT) |
+| `lam2_over_n_bound` | `Σ_{n≤N} Λ₂(n)/n = log² N + O(log N)` | `SmoothingLemma.lam2_over_n_isBigO` | `N ≥ 1` |
+| `zeta_arc` | every movement with the value `π²/6` named | `ZetaMaster.zeta_arc_pi` | exact |

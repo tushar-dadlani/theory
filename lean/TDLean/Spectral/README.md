@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. Together 524 files and 5,395 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. Together 543 files and 5,548 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -247,6 +247,19 @@ constructive Euler product converges to π²/6; zero-free holomorphic functions 
 holomorphic logarithms; the mean value property as mathlib's `circleAverage`; the cubic
 character sums to 0 over `(ZMod p)ˣ` — and still no Gauss/Jacobi sums, so no cubic
 reciprocity.
+
+## Wave 14 findings
+
+Nothing in wave 14 is false. A second, independent proof of Jacobi's two-squares formula
+along the Rocq route (`R2Jacobi.jacobi_two_squares_card`); `DirichletAP` proves the residue
+class 1 for every modulus, elementarily via cyclotomic polynomials (Dirichlet's theorem for a
+general class is not proved, in Rocq or Lean; mathlib's is in the banned `LSeries.PrimesInAP`);
+`ζ(s)² = Σ τ(n) n^{−s}`; `Σ_{d∣n} |μ(d)| = 2^ω(n)`; Liouville `λ ∗ 1 = 1_squares` (the PNT
+equivalent "mean of λ → 0" is a definition only); DFT inversion as mathlib's `ZMod.dft`;
+holomorphic logarithms of entire zero-free functions; products of absolutely convergent
+Dirichlet series. `SelbergIterate` is only the reindexing identity of the Erdős–Selberg route
+— no inequality, no PNT from it; `SmoothingLemma` gives `Σ Λ₂(n)/n = log²N + O(log N)` from
+Mertens alone.
 
 ## Not yet
 
