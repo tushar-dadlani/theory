@@ -82,6 +82,7 @@ TDLean/
   MonoidAlgebra/             cluster B -- monoid algebras of prime length
   Newman/                    cluster C -- Newman contour route -> PNT
   Symbols/                   the symbol ladder (00-04): 1, 2, 3 symbols; 2*3 -> primes
+  Core/                      constructive arithmetic core (axiom-free) + mathlib bridge
   Audit.lean                 the enforced axiom roll-call
   Audit/CrossCheck.lean      banned-lemma comparisons; nothing imports this
 scripts/check_sorry.sh       comment-aware syntactic gate + import hygiene

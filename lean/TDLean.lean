@@ -1199,6 +1199,10 @@ import TDLean.NumberTheory.CyclicDistance
 import TDLean.NumberTheory.RSA
 import TDLean.NumberTheory.TrialDivision
 
+-- Constructive arithmetic core -- ArithmeticCore and its mathlib bridge
+import TDLean.Core.ArithmeticCore
+import TDLean.Core.Bridge
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1233,3 +1237,4 @@ import TDLean.Audit.SpectralWave47
 import TDLean.Audit.SymbolsWave1
 import TDLean.Audit.SpectralWave48
 import TDLean.Audit.NumberTheoryWave2
+import TDLean.Audit.CoreWave1

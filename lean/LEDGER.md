@@ -530,6 +530,20 @@ KroneckerBridge,PAdelicRing}`.
   predicate_extensionality`; `QInterval`/`RInterval`/`NatInterval` declare classical axioms
   (`classic_q`, `classic_r`, `classic_nat`, `Q_dense_in_R`).
 
+### 3.6 `TDLean.Core` — a constructive arithmetic core (not a port)
+
+`TDLean/Core/ArithmeticCore.lean` was contributed as a standalone Lean file (no Rocq oracle):
+positive finite collections, explicit matchings, multiplication as pairing, removal certificates.
+Imported with only the namespace changed and `variable`s added for `autoImplicit := false`; all 13
+of its audited declarations are **axiom-free (L0)**, now enforced by `Audit/CoreWave1` (the
+original file printed its axioms but nothing failed if they changed). `TDLean/Core/Bridge.lean`
+links it to mathlib and closes two items of its LIMITS list at L1: cardinality invariance
+(`count_eq_of_matching`) and independence of the remainder (`remainder_unique`). It also gives
+the primes a structural characterisation, `prime_iff_no_grid` (prime size ⇔ ≥ 2 points and no
+matching onto a grid of two collections with ≥ 2 points each), which is the honest form of the
+"primes from symbols" that §3.4 found missing from the Rocq ladder. The ℤ/6 CRT table and the
+Fano plane (`7 = 2³ − 1`) are explicit L0 matchings there. Overview: `TDLean/Core/README.md`.
+
 ---
 
 ## 4. Complete structure vs curated bundle
