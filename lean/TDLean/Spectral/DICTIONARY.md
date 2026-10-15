@@ -662,3 +662,19 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `w N` primitivity (`w_primitive`, `w_pow_eq1_div`) | `IsPrimitiveRoot (w N) N` | `PrimorialDFTEuler.isPrimitiveRoot_w`, `w_pow_eq_one_iff` | exact (`0 < N`) |
 | `ZeroFreeLine` | `∀ t ≠ 0, TDLean.Zeta.zetaCont ⟨1, t⟩ ≠ 0` | `PNTZetaLine.zeroFreeLine_iff` | exact |
 | `CVU` + `CVU_continuity` (M-test) | `continuousOn_tsum` | `RiemannPsiCont.Psi_continuousOn_Ici` | exact |
+
+## Wave 26 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `relation_A` (CEisensteinRelA): `chiv q θ (p·J) = econj (chn p π q)` | the same identity; via the quotient ring `AddMonoidAlgebra ℤ[ω] (ZMod p) ⧸ (N, θ)` | `CEisensteinRelA.relation_A`, `relation_A_toQA` (`star` form in `QuadraticAlgebra ℤ (-1) (-1)`) | exact |
+| `LFun p g A s` (CLHolo1, `proj1_sig` of `Lterm_cv_halfplane`) | `if 0 < Re s then CLContinue.LCont p g A s else 0` (no proof argument); `= CLSeries.LC` (tsum) on `Re s > 1` | `CLHolo1.LFun_series`, `LFun_unique`, `LFun_eq_LC` | exact on `Re s > 0` |
+| `zeta_cont σ H0 H1` bound for `L` (CLLineTools.L_mod_le_zeta) | `‖L‖ ≤ Ell2ZetaCont.zeta_cont σ ≤`… `= Re (TDLean.Zeta.zetaSeries σ)` | `CLLineTools.L_mod_le_zeta`, `norm_LC_le_zeta_cont`, `norm_LC_le_zetaSeries` | exact; `Hg`, `Hord`, `H0`, `H1` unused |
+| `LF` (CTwistedEuler: `∏_{q≤N+1} (1 − χ(q) q^{−s})⁻¹`) | `∏_{q<N+2 prime} (1 − χ q · q^{−s})⁻¹ → Σ' χ(n)/n^s ≠ 0`, any `χ : DirichletCharacter ℂ p` | `CTwistedEuler.LF_eq_prod`, `euler_product_dirichletCharacter`, `tsum_dirichletCharacter_ne_zero` | `p` prime, `Re s > 1` |
+| `Phichi · L` (CVonMangoldtLChi) | `Φ(s,χ) = −L'(s,χ)/L(s,χ)`; `Σ' Λ(n)χ(n)/n^s = −(d/ds Σ' χ(n)/n^s)/Σ' χ(n)/n^s` (`χ = dcharMC`) | `CVonMangoldtLChi.Phichi_eq_neg_logDeriv`, `vonMangoldt_dcharMC_eq_neg_logDeriv` | `Re s > 1` |
+| `wker s`, `T s` (MellinTail) | `T s = ∫ x in Ioi 1, x^{s/2−1} ψ(x)`; as `ℂ`: `∫ x in Ioi 1, (x:ℂ)^{s/2−1} · TDLean.FE.psiNat x` | `MellinTail.T_eq_integral`, `T_eq_psiNat`, `T_spec` | exact, every real `s` |
+| `Bfn s = (s-1)·zF s` (ZetaPoleCancel) | `TDLean.Zeta.zetaPoleFactor` (`1 + (s-1)·zetaDiffSum`) | `ZetaPoleCancel.Bfn_eq_poleFactor`, `Bderiv_eq` | exact on `inDom`; `Bfn 1 = 0 ≠ 1` |
+| `PhiMinus = -B'/B` (ZetaPoleCancel) | `-deriv zetaCont / zetaCont - (s-1)⁻¹`; through `s = 1`: `poleCancel` | `ZetaPoleCancel.PhiMinus_eq_logDeriv_sub`, `PhiMinus_eq_poleCancel` | exact on `zeroFreeSet`; Rocq value at `1` is `0`, limit `-γ` |
+| `ClosedSystems.TerminalCS`, `terminal_universal` (Rocq `Axiom`) | terminal object | `ClosedSystems.terminalCS_isTerminal : IsTerminal TerminalCS` (axiom proved; morphism unique) | exact |
+| `OddTower.Sym3`, `field3` | `WithZero (Multiplicative (ZMod 2))` | `OddTower.sym3MulEquiv : Sym3 ≃* WithZero (Multiplicative (ZMod 2))` | exact |
+| `OddTower.halfstep_encode/_rank/_info` | `ℕ × Fin 2 ≃ ℕ`, `(n / 2, n % 2)` | `OddTower.halfstepEquiv` | exact |

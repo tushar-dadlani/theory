@@ -837,6 +837,21 @@ import TDLean.Spectral.RiemannPsiCont
 import TDLean.Spectral.ThetaTailBounds
 import TDLean.Spectral.ZetaInvHolo
 
+-- Spectral theory -- wave 26 of `spectral-theory/`
+import TDLean.Spectral.CEisensteinRelA
+import TDLean.Spectral.CLHolo1
+import TDLean.Spectral.CLLineTools
+import TDLean.Spectral.CTwistedEuler
+import TDLean.Spectral.CVonMangoldtLChi
+import TDLean.Spectral.ClosedSystems
+import TDLean.Spectral.MellinTail
+import TDLean.Spectral.OddTower
+import TDLean.Spectral.ThetaDerivMajorant
+import TDLean.Spectral.ThetaTailSharp
+import TDLean.Spectral.TowerConstruction
+import TDLean.Spectral.ZetaPoleCancel
+import TDLean.Spectral.four_fundamental_forces
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -846,3 +861,4 @@ import TDLean.Audit.SpectralWave22
 import TDLean.Audit.SpectralWave23
 import TDLean.Audit.SpectralWave24
 import TDLean.Audit.SpectralWave25
+import TDLean.Audit.SpectralWave26

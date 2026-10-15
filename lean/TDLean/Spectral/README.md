@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. Together 684 files and 7,141 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. Together 693 files and 7,225 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -418,6 +418,23 @@ integers (`chiq_int`; Rocq: promised). `−ζ'/ζ` is holomorphic on an open set
 `{Re s ≥ 1} \ {1}`; `ψ(t) ~ e^{−πt}` and `ψ(t) → ∞` as t → 0⁺. `PNTZetaLine`: `NewmanTransfer`, open
 in Rocq, holds — but only because the repository's PNT is already proved, so it isolates
 nothing; likewise `zfl_of_pnt` is redundant here. `ThetaTailBounds`' "first ζ zero" is commentary.
+
+## Wave 26 findings
+
+`L(s,χ) ≠ 0` and `−L'/L = Σ Λ(n)χ(n)n^{−s}` for Re s > 1, every character mod p
+(`CTwistedEuler.tsum_dirichletCharacter_ne_zero` via `L·Σμχn^{−s} = 1` — the Rocq note says infinite
+products are needed; they are not; `CVonMangoldtLChi.vonMangoldt_dcharMC_eq_neg_logDeriv`, closing
+wave 25's open `Φ·L = −L'`). Cubic "relation A" `χ_θ(pJ) = conj χ_π(q)` in the group-ring quotient
+(`CEisensteinRelA.relation_A`). `L(s,χ)` on Re s > 0 agreeing with the series on Re s > 1;
+`ψ'(u) = −Σ πk²e^{−πk²u}`; `(ψ(t) − e^{−πt})e^{4πt} → 1`; `−ζ'/ζ − 1/(s−1) → −γ` at s = 1, while
+Rocq's `PhiMinus` takes the junk value 0 there (discontinuous; `poleCancel` is the honest one).
+Four files outside `spectral-theory/` that seven spectral files `Require` are ported here too
+(`00-foundations/ClosedSystems`, `packages/Stratum/TowerConstruction`, `05-higher-symbols/OddTower`,
+`physics/four_fundamental_forces`): the Rocq `Axiom terminal_universal` is provable (a terminal
+object in mathlib's sense); the header claim "the tower over any F converges to GodelianOne" is
+false (the tower is constant from depth 1; counterexample: empty domain); OddTower's "/∘/ = I" is
+false on the 7-symbol table; the physics names (curvature, Einstein, mass gap, forces) label
+finite-table facts.
 
 ## Not yet
 
