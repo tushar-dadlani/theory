@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. Together 775 files and 8,054 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. Together 801 files and 8,275 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -520,6 +520,21 @@ defines no dilation operator; its `hilbert_polya_target` is exactly "Ξ has a re
 without ZetaValues. Perron: the classical bound `‖V − 1‖ ≤ y^c/(πT log y)` (Rocq: twice it) and
 `Σ Λ(n)V(x/n) = (2π)⁻¹∫(−ζ'/ζ)(s)x^s/s`. Jensen for finitely many zeros; Taylor coefficients are
 `2πi f^{(k)}(0)/k!`; `XiReflection.Xi` is Λ, not ξ; `ExplicitFormulaPole01` contains no ζ.
+
+## Wave 33 findings
+
+Nothing in wave 33 is false; RH is not proved, and **no zero of ζ is located or counted**.
+`ZeroCounting` is conditional throughout: its sign hypotheses (`Ξ(a) < 0 < Ξ(b)`) are never
+established — the only proved sign of Ξ is `Ξ(0) > 0`; the Rocq comment "xir 10 > 0, xir 16 < 0,
+xir 22 > 0" is not a result. Proved: every zero of ξ has `‖z‖ > 2` (`XiHlow.xi_zero_norm_gt_two`;
+Rocq: ≥ 1) by kernel-checked bounds; ξ grows faster than any exponential along the even integers;
+a kernel-checked `−1.47 ≤ Re ζ(½) ≤ −1.45` (`ZetaEnclose`; the Rocq file computes no enclosure);
+quadrature error bounds for Ξ with certified constants (no value of Ξ). Misnamed:
+`DilationBoundary.Bxi_no_offaxis_zero` — its hypothesis is unused; it says `½ + it` has real part ½
+(no operator, boundary or dilation in the file); `SelfAdjointExtension` builds no operator (a
+Cayley phase; target = "Ξ has a real zero", unproved); `XiTwoSided.Xic` is Λ. `ζ(6) = π⁶/945` for
+the holomorphic ζ; Newman's g identity (Rocq: "remaining") and sharp arc bounds tied to the
+repository's Newman PNT; Perron for y < 1; Cauchy/Taylor results from `DiffContOnCl` alone.
 
 ## Not yet
 

@@ -946,6 +946,34 @@ import TDLean.Spectral.ZetaCrit
 import TDLean.Spectral.ZetaLineS
 import TDLean.Spectral.ZetaXiLink
 
+-- Spectral theory -- wave 33 of `spectral-theory/`
+import TDLean.Spectral.BaselZeta6Value
+import TDLean.Spectral.CCoeffTwo
+import TDLean.Spectral.CDerivHoloDisk
+import TDLean.Spectral.CIdentityZero
+import TDLean.Spectral.CLogDerivList
+import TDLean.Spectral.CTaylorRemDom
+import TDLean.Spectral.CTruncKernel
+import TDLean.Spectral.DilationBoundary
+import TDLean.Spectral.ExplicitFormulaResidueThm
+import TDLean.Spectral.JensenCount
+import TDLean.Spectral.LaplacePhi
+import TDLean.Spectral.NewmanArc
+import TDLean.Spectral.NewmanLeft
+import TDLean.Spectral.NewmanLimits
+import TDLean.Spectral.PerronLt1
+import TDLean.Spectral.ReTCQuad
+import TDLean.Spectral.ReTCSimpson
+import TDLean.Spectral.SelfAdjointExtension
+import TDLean.Spectral.XiHlow
+import TDLean.Spectral.XiRealGrowth
+import TDLean.Spectral.XiTwoSided
+import TDLean.Spectral.XirConstants
+import TDLean.Spectral.ZeroCounting
+import TDLean.Spectral.ZeroFreeMVPDisk
+import TDLean.Spectral.ZetaEnclose
+import TDLean.Spectral.ZetaFunctionalEq
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -962,3 +990,4 @@ import TDLean.Audit.SpectralWave29
 import TDLean.Audit.SpectralWave30
 import TDLean.Audit.SpectralWave31
 import TDLean.Audit.SpectralWave32
+import TDLean.Audit.SpectralWave33

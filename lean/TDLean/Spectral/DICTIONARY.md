@@ -773,3 +773,23 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `XirIntegralReduction`: `TC (1 - crit t)`, `xir` via `TC` | `conj (TC (crit t))`; `TDLean.FE.Zline` | `TC_mirror`, `xir_eq_Zline` (`xir = Zline`) | exact |
 | `ZetaLineS.lineC sg t`, `Dts sg t` | `sg + t * I`; `Complex.normSq (s - 1)` | `lineC_eq`, `Dts_eq_normSq`, `Dts_pos_iff_ne_one` | exact |
 | `ZetaXiLink`: `XiC s = ½ s(s−1) π^{−s/2} Gam(s/2) zeta_cont s` (real `s > 1`) | `Real.Gamma`, `TDLean.Zeta.zetaCont` / `zetaSeries` | `XiC_is_completed_zeta_Gamma`, `XiC_is_completed_zeta_zetaCont` | exact (`s > 1`) |
+
+## Wave 33 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `lsum l z` (CLogDerivList) | `(l.map fun w => (z - w)⁻¹).sum`; `logDeriv (prodfac l · G) z = lsum l z + logDeriv G z` | `CLogDerivList.lsum_eq_sum`, `logDeriv_prodfac_mul` | exact (off `l`, `G z ≠ 0`) |
+| `A2` (CCoeffTwo) | `π · iteratedDeriv 2 G 0`; `∮_{C(0,R)} G z / z³ = I · A2` | `CCoeffTwo.iteratedDeriv_two_eq_A2`, `circleIntegral_eq_I_mul_A2` | exact for `G` entire, `R > 0` |
+| `fseq` chain with `fseq (k+1) = (fseq k)'` (CIdentityZero) | `iteratedDeriv k (fseq 0)` | `CIdentityZero.fseq_eq_iteratedDeriv` | exact |
+| arc + chord `pathint` sum (Zagier's truncated contour) of `g` | `TDLean.Newman.truncContour g R α`; `∮_C F·newmanKernel R = 2πi F(0)` for `F` holomorphic on open star-shaped `U ∋ 0` | `CTruncKernel.pathint_trunc_eq_truncContour`, `truncContour_mul_newmanKernel` | exact for `g` continuous along both pieces |
+| `count_le r l` (JensenCount) | `l.countP (‖·‖ ≤ r)`; `#{‖ρ‖ ≤ r}·log(R/r) ≤ circleAverage (log ‖F‖) 0 R − log ‖F 0‖` | `JensenCount.count_le_eq_countP`, `jensen_count_circleAverage` | exact; `G` entire zero-free, `0 < ‖ρ‖ < R`, any `r > 0` |
+| `Sphase t` (DilationBoundary) | `Bxi(−t)·Bxi(t)⁻¹ = if Bxi t = 0 then 0 else 1`; `Bxi t = TDLean.FE.xi (1/2 + t·I)` | `DilationBoundary.Sphase_eq_ite`, `Bxi_eq_xi` | exact |
+| `gfull (fun _ => C1) z` (LaplacePhi) | `∫ t in Ioi 0, exp (−z t) = 1/z`; `TDLean.PNT.integral_cexp_neg_Ioi` | `LaplacePhi.laplace_one`, `laplace_one_eq_PNT` | exact (`Re z > 0`) |
+| `gfull f` for Newman's `f = ψ(eᵗ)e^{−t} − 1` | `TDLean.PNT.gNewman` | `LaplacePhi.gfull_fNewman_eq`, `newman_g_identity` | exact (`Re z > 0`) |
+| right rectangle `∮ y^s/s` (PerronLt1) | `Complex.integral_boundary_rect_eq_zero_of_differentiableOn` | `PerronLt1.right_rect_residue_all`, `right_rect_boundary_cpow` | exact (`c, U > 0`; `y > 0` for cpow) |
+| `cayley`, `icayley`, `ext_point`, `U1` (SelfAdjointExtension) | `(z − I)/(z + I)` on `ℂ`; `ℝ ≃ {u : ℂ // ‖u‖ = 1 ∧ u ≠ 1}` | `SelfAdjointExtension.cayleyEquiv`, `U1_iff`, `ext_point_cayley`, `cayley_icayley` | exact (Möbius algebra; no operator) |
+| `hp_target_via_extension` | `BerryKeatingDilation.hilbert_polya_target`; `∃ t, xir t = 0` | `SelfAdjointExtension.hp_target_via_extension_iff` | exact (neither side proved) |
+| `msum`/`ssum (gint t) 0 (L/n) n` vs `Re TC (crit t)` (ReTCQuad, ReTCSimpson) | `Ξ(t) = xir t = TDLean.FE.Zline t ≈ ½ − (t² + ¼)·sum` | `ReTCQuad.xir_quadrature`, `Zline_quadrature`; `ReTCSimpson.xir_simpson` | error bound (no value of Ξ) |
+| `GamH a`, `zeta_ext x` (XiTwoSided) | `Real.Gamma a`; `TDLean.FE.zetaFE x` (`Λ π^{s/2}/Γ(s/2)`, the continued ζ) | `XiTwoSided.GamH_eq_Gamma`, `zeta_ext_eq_zetaFE` | exact, every real argument |
+| `LambdaC z` (ZetaFunctionalEq, `2 XiC z/(z(z−1))`) | `TDLean.FE.completedZeta z` (Λ); `0` at `z = 0, 1` | `ZetaFunctionalEq.LambdaC_eq_completedZeta`, `LambdaC_zero_one` | exact off `{0, 1}` |
+| `Izeta2 … tq M Bq` (ZetaEnclose) | enclosure of `Re/Im TDLean.Zeta.zetaCont (½ + t i)`; kernel instance `−1.47 ≤ ζ(½) ≤ −1.45` | `ZetaEnclose.Izeta2_sound_zetaCont`, `zetaCont_half_enclosure` | sound (`t ≥ 0`, `r²(M+1) ≥ 1`) |
