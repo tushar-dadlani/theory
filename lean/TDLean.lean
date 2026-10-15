@@ -823,6 +823,20 @@ import TDLean.Spectral.RiemannPsi
 import TDLean.Spectral.ZetaLineNonzero
 import TDLean.Spectral.ZetaLowerBound
 
+-- Spectral theory -- wave 25 of `spectral-theory/`
+import TDLean.Spectral.CEisensteinInertChar
+import TDLean.Spectral.CEisensteinQuotCong
+import TDLean.Spectral.CLContinue
+import TDLean.Spectral.CLPrincipal
+import TDLean.Spectral.CTwistedSmooth
+import TDLean.Spectral.CVonMangoldtChi
+import TDLean.Spectral.EventMonoidZeta
+import TDLean.Spectral.PNTZetaLine
+import TDLean.Spectral.PrimorialDFTEuler
+import TDLean.Spectral.RiemannPsiCont
+import TDLean.Spectral.ThetaTailBounds
+import TDLean.Spectral.ZetaInvHolo
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -831,3 +845,4 @@ import TDLean.Audit.SpectralWave21
 import TDLean.Audit.SpectralWave22
 import TDLean.Audit.SpectralWave23
 import TDLean.Audit.SpectralWave24
+import TDLean.Audit.SpectralWave25

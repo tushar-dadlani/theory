@@ -648,3 +648,17 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `Psi t` (RiemannPsi) | `∑' n, e^{−π(n+1)²t}` = `TDLean.FE.psiNat t` | `RiemannPsi.Psi_eq_tsum`, `Psi_eq_psiNat` | exact, every real `t` |
 | `zetaC (mkC 1 t) ≠ 0` | `TDLean.Zeta.zetaCont ⟨1, t⟩ ≠ 0` (3-4-1 route) | `ZetaLineNonzero.zetaCont_line_nonzero` | `t ≠ 0` |
 | `zeta_lower`, `zeta_lower_log` | `(σ−1)³ ≤ 5831|t|·‖zetaCont(σ+it)‖⁴`, `343(log 2|t|+10)` form | `ZetaLowerBound.zeta_lower_zetaCont`, `zeta_lower_log_zetaCont` | `1 < σ ≤ 2`, `|t| ≥ 1` |
+
+## Wave 25 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `chiq q a = chiv (q·q) q a` (CEisensteinInertChar) | `inertSymbol : (ℤ[ω] ⧸ (q))ˣ →* rootsOfUnity 3`, `u ↦ u^{(q²−1)/3}`; `χ_q(m) = 1` on `ℤ` | `CEisensteinInertChar.chiq_eq_inertSymbol`, `chiq_int` | exact (`q` prime, `q ≡ 2 mod 3`, `q ∤ α`; `q = 2` included) |
+| `qceq d f g` (CEisensteinQuotCong) | `toAMA f − toAMA g ∈ Ideal.span {N, single 0 d}` in `AddMonoidAlgebra ℤ[ω] (ZMod p)` | `CEisensteinQuotCong.qceq_iff_mem_span`, `qceq_iff_mk` | exact (`NeZero p`) |
+| `Lterm_cv_halfplane` / continued `L(s,χ)` (CLContinue) | `LCont := limUnder` of partial sums; `= CLSeries.LC` on `Re s > 1`; any nontrivial `DirichletCharacter ℂ p` | `CLContinue.LCont_spec`, `LCont_eq_LC`, `exists_tendsto_dirichletCharacter` | `p` prime, `Re s > 0` (partial-sum convergence, not `HasSum`) |
+| `efac`; `dchar p g 0` (CLPrincipal) | `1 − p^{−s}` as a Dirichlet series; `dcharMC … 0 = 1`; `LC p g 0 s = (1 − p^{−s})·zetaSeries s` | `CLPrincipal.L0_eq_zeta_factor`, `dcharMC_zero_eq_one`, `LC_zero_eq` | `p ≥ 2`, `Re s > 1` (prime `p` for `dcharMC`) |
+| `cLF` (CTwistedSmooth) | `∏_{q<N+2 prime} Σ_{k≤N} (χ(q) q^{−s})^k → Σ' χ(n)/n^s` (`χ = dcharMC`) | `CTwistedSmooth.cLF_tendsto_LC`, `cLF_eq_prod`, `euler_product_dcharMC` | `Re s > 1`, `p` prime, `g` primitive root |
+| `achi`, `pchi`, `Phichi` (CVonMangoldtChi); `norm` (EventMonoidZeta) | `Σ' Λ(n) χ(n)/n^s`; `Phichi · LC = Σ log n · χ(n) n^{−s}`; `norm s = zHom s` on `n ≥ 1` | `CVonMangoldtChi.Phichi_eq_tsum_dcharMC`, `Phichi_mul_LC`; `EventMonoidZeta.norm_eq_zHom`, `euler_product_norm` | `Re s > 1`; `n ≥ 1` (Rocq `norm s 0 = 1`) |
+| `w N` primitivity (`w_primitive`, `w_pow_eq1_div`) | `IsPrimitiveRoot (w N) N` | `PrimorialDFTEuler.isPrimitiveRoot_w`, `w_pow_eq_one_iff` | exact (`0 < N`) |
+| `ZeroFreeLine` | `∀ t ≠ 0, TDLean.Zeta.zetaCont ⟨1, t⟩ ≠ 0` | `PNTZetaLine.zeroFreeLine_iff` | exact |
+| `CVU` + `CVU_continuity` (M-test) | `continuousOn_tsum` | `RiemannPsiCont.Psi_continuousOn_Ici` | exact |

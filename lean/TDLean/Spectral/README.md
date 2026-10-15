@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. Together 672 files and 7,031 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. Together 684 files and 7,141 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -405,6 +405,19 @@ The Euler product at s = 1 diverges (Rocq: claimed only). Jensen's one-zero form
 divergence hypothesis on the class sum into infinitely many primes `≡ m⁻¹ (mod p)`; the
 hypothesis is not proved, so this is not Dirichlet's theorem. `EulerProductAssembly` takes no
 limit and never uses primality; at the actual primes `euler_prod = p#/φ(p#)`.
+
+## Wave 25 findings
+
+Nothing in wave 25 is false (one header over-requires: `CEisensteinInertChar` says `q ≥ 5` is
+needed; everything but `qq_ge7` holds for every prime q ≡ 2 mod 3, including q = 2). L(s,χ) for
+Re s > 0, every nontrivial χ mod p (`CLContinue.exists_tendsto_dirichletCharacter`), agreeing
+with the series for Re s > 1; the Euler product of L(s,χ) (`CTwistedSmooth.euler_product_dcharMC`;
+Rocq assumes the limit exists); `L(s, χ₀) = (1 − p^{−s})ζ(s)`; `Φ(s,χ)·L(s,χ) = Σ log n χ(n)n^{−s}`
+(the identification with `−L'` is not made). The inert cubic symbol `(ℤ[ω]/(q))ˣ →* μ₃`, trivial on
+integers (`chiq_int`; Rocq: promised). `−ζ'/ζ` is holomorphic on an open set containing
+`{Re s ≥ 1} \ {1}`; `ψ(t) ~ e^{−πt}` and `ψ(t) → ∞` as t → 0⁺. `PNTZetaLine`: `NewmanTransfer`, open
+in Rocq, holds — but only because the repository's PNT is already proved, so it isolates
+nothing; likewise `zfl_of_pnt` is redundant here. `ThetaTailBounds`' "first ζ zero" is commentary.
 
 ## Not yet
 
