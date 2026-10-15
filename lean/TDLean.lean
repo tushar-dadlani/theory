@@ -1178,6 +1178,13 @@ import TDLean.Spectral.XiHlowRelax
 import TDLean.Spectral.XiTMSelect
 import TDLean.Spectral.ZeroFreeRegion
 
+-- Symbol ladder -- wave 1 (steps 1-3 and 2*3 -> primes)
+import TDLean.Symbols.Fano
+import TDLean.Symbols.Line
+import TDLean.Symbols.Point
+import TDLean.Symbols.Primes
+import TDLean.Symbols.Triangle
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1209,3 +1216,4 @@ import TDLean.Audit.SpectralWave44
 import TDLean.Audit.SpectralWave45
 import TDLean.Audit.SpectralWave46
 import TDLean.Audit.SpectralWave47
+import TDLean.Audit.SymbolsWave1

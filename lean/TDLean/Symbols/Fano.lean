@@ -1,0 +1,81 @@
+/-
+  TDLean.Symbols.Fano -- seven symbols as the Fano plane PG(2, 2).
+
+  `03-symbol-triangle/fanoplanetriadic.v` encodes seven symbols as the seven nonzero vectors
+  of `{0,1}³` and calls three of them a line when their XOR is zero; `FanoRayBundle.v` lists
+  the seven lines. Rocq checks the encoding is injective and nonzero, and checks each listed
+  line by evaluation. It never proves the plane axioms. Here, over `(ZMod 2)³`:
+
+  * the encoding is a bijection onto the nonzero vectors (`sym7_equiv_nonzero`);
+  * the seven lines of `FanoRayBundle.v` are exactly the collinear triples
+    (`collinear_iff_mem_lines`);
+  * two distinct points lie on exactly one line (`two_points_one_line`), and two distinct
+    lines meet in exactly one point (`two_lines_one_point`) -- so it is a projective plane.
+
+  `fanoplanetriadic.v : fano_line_Map_I_out_N_in` (Admitted) is **false**:
+  `(1,1,1) + (1,1,0) + (0,1,0) = (0,1,1)` (`fano_line_Map_I_out_N_in_false`). The line through
+  `Map` and `I_out` is `{F_in, I_out, Map}` (`FanoRayBundle.v : fano_line_6`).
+-/
+import Mathlib.Data.ZMod.Defs
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Tactic.DeriveFintype
+
+namespace TDLean.Symbols.Fano
+
+/-- The ambient space `GF(2)³`. -/
+abbrev V := ZMod 2 × ZMod 2 × ZMod 2
+
+/-- ORACLE: 03-symbol-triangle/fanoplanetriadic.v : Sym7, verbatim. -/
+inductive Sym7 | I_in | N_in | F_in | Map | I_out | N_out | F_out
+  deriving DecidableEq, Fintype, Repr
+
+open Sym7
+
+/-- ORACLE: fanoplanetriadic.v : sym7_to_vec (= FanoRayBundle.v : FP_*), verbatim. -/
+def toVec : Sym7 → V
+  | I_in => (1, 0, 0) | N_in => (0, 1, 0) | F_in => (0, 0, 1) | Map => (1, 1, 1)
+  | I_out => (1, 1, 0) | N_out => (0, 1, 1) | F_out => (1, 0, 1)
+
+/-- ORACLE: fanoplanetriadic.v : sym7_exhausts_nonzero_GF2_3 (nonzero) + sym7_vecs_distinct
+  (injective), strengthened: the encoding is onto the nonzero vectors as well. -/
+noncomputable def sym7_equiv_nonzero : Sym7 ≃ {v : V // v ≠ 0} :=
+  Equiv.ofBijective (fun s => ⟨toVec s, by revert s; decide⟩) (by decide)
+
+/-- ORACLE: fanoplanetriadic.v : on_fano_line (XOR of the three vectors is zero). -/
+def OnLine (a b c : Sym7) : Prop := toVec a + toVec b + toVec c = 0
+
+instance (a b c : Sym7) : Decidable (OnLine a b c) := inferInstanceAs (Decidable (_ = _))
+
+/-- ORACLE: 03-symbol-triangle/FanoRayBundle.v : fano_line_1 … fano_line_7, as a list. -/
+def lines : List (Finset Sym7) :=
+  [{I_in, N_in, I_out}, {I_in, F_in, F_out}, {I_in, N_out, Map}, {N_in, F_in, N_out},
+   {N_in, F_out, Map}, {F_in, I_out, Map}, {I_out, N_out, F_out}]
+
+/-- ORACLE: FanoRayBundle.v : fano_line_1 … fano_line_7 (each listed triple XORs to zero),
+  strengthened to: a triple is collinear iff it is one of the seven. (No distinctness
+  hypothesis is needed: if two points coincide the sum is the third, nonzero, vector.) -/
+theorem collinear_iff_mem_lines : ∀ a b c : Sym7, OnLine a b c ↔ {a, b, c} ∈ lines := by
+  decide
+
+/-- ORACLE: 03-symbol-triangle/fanoplanetriadic.v : fano_line_Map_I_out_N_in -- Admitted
+  there, and false: `(1,1,1) + (1,1,0) + (0,1,0) = (0,1,1) ≠ 0`. -/
+theorem fano_line_Map_I_out_N_in_false : ¬ OnLine Map I_out N_in := by decide
+
+/-- Two distinct points lie on exactly one line. -/
+theorem two_points_one_line :
+    ∀ a b : Sym7, a ≠ b → ∃ l ∈ lines, a ∈ l ∧ b ∈ l ∧
+      ∀ l' ∈ lines, a ∈ l' → b ∈ l' → l' = l := by
+  decide
+
+/-- Two distinct lines meet in exactly one point. -/
+theorem two_lines_one_point : ∀ l₁ ∈ lines, ∀ l₂ ∈ lines, l₁ ≠ l₂ → (l₁ ∩ l₂).card = 1 := by
+  decide
+
+/-- Seven lines, three points on each, three lines through each point. -/
+theorem counts :
+    lines.length = 7 ∧ (∀ l ∈ lines, l.card = 3) ∧
+      ∀ p : Sym7, (lines.filter (p ∈ ·)).length = 3 := by
+  decide
+
+end TDLean.Symbols.Fano

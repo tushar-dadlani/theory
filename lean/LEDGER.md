@@ -422,6 +422,63 @@ is the classical free-energy blow-up, not a KMS transition. `millennium-problems
   Both are mathlib ergonomics issues, not td-theory findings, but they cost real time and
   are recorded so the next brick does not rediscover them.
 
+### 3.4 The symbol ladder (`00-foundations/` – `04-symbol-square/`) — Symbols wave 1
+
+Modules `TDLean/Symbols/{Point,Line,Triangle,Fano,Primes}`, guards in
+`TDLean/Audit/SymbolsWave1.lean`; overview in `TDLean/Symbols/README.md`. Surveyed all ~140
+files of steps 0–4; every finding below was re-checked by reading the Rocq source (and,
+where numeric, by computation) before being recorded.
+
+**Headline finding: there is no construction of the primes from symbols.** Every Rocq notion
+of prime is the standard one written out (`AxisSymbolCounts.v:326 is_prime`,
+`number-theory/triadic_primes.v:211 nat_prime`) or takes `Znumtheory.prime` as input (the
+sieve and Legendre results of `spectral-theory/`). `AxisSymbolCounts.v` sets
+`count_90 := 3`, `count_45 := 2`, `count_0 := 5` as literals, not as cardinalities, then
+checks they are prime. What the ladder honestly gives is the arithmetic of ℤ/2, ℤ/3, ℤ/6,
+and that constrains primes (`Primes.prime_mod_six`). Likewise the "triadic natural numbers"
+(`triadic_natural_numbers.v`) are a phase tag on Rocq's `nat`, not a construction of ℕ.
+
+| Lean | Coq oracle | Verdict | Note |
+|---|---|---|---|
+| `Triangle.Composition.crt_correctness`, `COMPOSITION_IS_CRT` | `CompositionIsCRT.v:91 Axiom crt_correctness`, `:279` | **strengthened** | Rocq's capstone rests on `Parameter reconstruct` + `Axiom crt_correctness` (banner: "0 axioms beyond Stdlib"). Here `reconstruct := Nat.chineseRemainder` and the axiom is a theorem; Rocq's hand-rolled `gcd` is shown equal to `Nat.gcd`. |
+| `Triangle.Sym3.compose3_assoc`, `compose3_eq` | `set3sym.v : compose3` | **absent-in-Coq** | `{F, I, N}` is `({0, ±1}, ×)`. Rocq checks identity, `N∘N = I`, absorption — never associativity. Same table as `number-theory`'s `Sym3` (`compose3_eq_numberTheory`). |
+| `Triangle.CRT6.crtClass_mod`, `crtClass_bijective` | `TwoThreeBundle_CRT.v:85 TWO_THREE_BUNDLE_IS_CRT` | **strengthened** | Rocq's headline is `2*3 = 6 ∧ 3 > 2 ∧ 2 < 3 ∧ … ∧ 4+3 = 7` plus one evaluated list. The content: `(4s + 3b) % 6` reduces to `b` mod 2 and `s` mod 3, so it is the CRT inverse `ℤ/2 × ℤ/3 ≅ ℤ/6`. |
+| `Fano.collinear_iff_mem_lines`, `two_points_one_line`, `two_lines_one_point` | `FanoRayBundle.v:88–110`, `fanoplanetriadic.v:31,38` | **strengthened** | Rocq checks seven XORs by evaluation and that the encoding is injective; no plane axiom is proved anywhere in the repo. Here: the seven lines are exactly the collinear triples, and PG(2,2)'s incidence axioms hold. |
+| `Line.IN.mulEquiv` | `HalfStepImplications.v:99 IN_iso_Z2_op` | **confirmed** | `({I, N}, op_IN) ≃* ℤ/2`. |
+| `Line.Sym2.compose2_eq_and` | `set2sym.v : compose2` | **confirmed** | `compose2` is AND. Not the NOR `the_law` of `number-theory/` or of `encoding_any_sym_same_same.v`: three files, one name, two operations. |
+| `Line.half_step_uniquely_determined`, `half_step_in_R` | `HalfStepRecovery.v:146, :225` | **confirmed-but-trivial** | Linear equations with solution ½. |
+| `Line.halfstep_encoding_perfect`, `encode_surjective`, `encode_decode_with_fuel` | `encoding_any_symbol.v:267`, `VariableEncodingPerStep.v:131` | **confirmed** | `2r + i` is `Nat.div_add_mod`; binary round-trip. |
+| `Primes.resonant_iff_position`, `prime_mod_six` | `set_witnessing.v:145` | **confirmed** / **absent-in-Coq** | Units of ℤ/6 are {1, 5}; hence primes `> 3` are `≡ ±1 (mod 6)`. |
+| `Primes.fermat_resonance_position_false`, `fermat_mod_six` | `set_witnessing.v:210 fermat_resonance_position` | **corrected** | **False at `n = 0`** (`F₀ = 3 ≡ 3`). Rests on the Admitted `pow2_exp2_mod3` (`:195`), false at the same point. True for `n ≥ 1`. |
+| `Primes.W_div_7_false`, `W_div_seven_iff` | `FanoGeneratingFunction.v:245 Axiom W_div_7` | **corrected** | "`7 ∣ Σ_{k=1}^{7} kⁿ` for all `n ≥ 1`" is **false**: `W 6 ≡ 6 (mod 7)`; it fails exactly when `6 ∣ n`. The axiom's own comment gives the Fermat argument that shows this. Unused downstream. |
+| `Fano.fano_line_Map_I_out_N_in_false` | `fanoplanetriadic.v:88` (Admitted) | **corrected** | `(1,1,1) + (1,1,0) + (0,1,0) = (0,1,1) ≠ 0`. |
+
+**False or inconsistent, not ported** (re-checked by hand):
+
+- **Inconsistent contexts.** `00-foundations/cascade_conservation.v:17 Axiom A1 : ∀ p q : Prop, p → q`
+  proves `False` outright. `00-foundations/declared_contradiction.v` proves
+  `proves F_C False ∧ ¬ proves F_C False` (`the_open_question`) from its four axioms.
+  `03-symbol-triangle/triadic_real_numbers.v:246 Axiom phase_mixing_limit` (`∀ limit, limit = TRealF`
+  for any phase-mixing sequence) equates distinct constructors once one such sequence exists.
+- **False Admitted lemmas.** `triadic_natural_numbers.v:234 F_is_top` (`(F,5) ≤ (F,0)` needs
+  `5 ≤ 0`) and `:246 tLe_not_total` (`tLe` as defined is total), on which `order_not_total`
+  rests. `encoding_any_sym_same_same.v:58 same_encodes_to_halfstep` (fails at One,One) and
+  `:94 swap_preserves_encoding` (fails at Zero,Zero). `04-symbol-square/diagonal_comparator.v:19`:
+  the "swap" `T` is the identity map, so `fixed_iff_diag` is false at `(0,1)`.
+- **Vacuous or circular.** `vanishing_point.v:85 at_fixed_point` (true ↔ provable) contradicts
+  the record's own `godel_unprov`, so every theorem assuming it is vacuous.
+  `VanishingUnit.v:80` and `HalfBakedKernel.v` define the limit kernel as `fun _ => False`, so
+  "the kernel vanishes" restates a definition. `CompositionIsCRT.v:204 n_fold_composition_exists`
+  is witnessed by `fun _ => 0`.
+- **Wrong banners.** "ZERO Admitted" in `WitnessLemma.v` (admits at `:459`, `:464`),
+  `DualPrism.v` (5, including the capstone `other_side_of_prism` at `:572`),
+  `InfinityThroughApex.v` (4). `CompositionIsCRT.v`: "0 axioms beyond Stdlib" over an `Axiom`.
+- **Duplicates.** `02-symbol-line/encoding_any_symbol_variant.v` ≡ `encoding_any_symbol.v`, and
+  `03-symbol-triangle/three_proofs_1.v` ≡ `three_proofs.v` (byte-identical; both in `_CoqProject`).
+- **Layering inversion.** `00-foundations/BoundaryTheorem.v`/`BoundaryAudit.v` import
+  `spectral-theory/` and `millennium-problems/`, which import `00-foundations/ClosedSystems.v`.
+  `ClosedSystems.v:77 terminal_universal` is an `Axiom` although `fun _ => tt` proves it.
+
 ---
 
 ## 4. Complete structure vs curated bundle
