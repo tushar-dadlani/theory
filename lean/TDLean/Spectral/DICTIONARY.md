@@ -843,3 +843,17 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `IzetaS … (1#2)` vs `Izeta2` (ZetaCertHalf2) | `ZetaEnclose.Izeta2` | `ZetaCertHalf2.IzetaS_half` (all parameters, not one instance) | exact |
 | `zeta_ext (-3)` (ZetaNeg3) | `TDLean.FE.zetaFE (-3) = 1/120 = -bernoulli 4 / 4` | `ZetaNeg3.zetaFE_neg3`, `ZetaNeg3.zeta_ext_neg3_bernoulli` | exact |
 | `hilbert_polya_open` (HilbertPolyaCapstone) | `∃ t, xir t = 0` (proved, kernel-checked) | `HilbertPolyaCapstone.hilbert_polya_open_iff`, `hilbert_polya_open_holds` | exact; not RH |
+
+## Wave 37 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `insideb x0 x1 y0 y1 w` (`Rlt_dec` Boolean), `filter insideb l` | `CArgPrincipleFilter.insideb` (`decide` on the four strict inequalities), `List.filter` | `insideb_iff : insideb … w = true ↔ Inside …` | exact |
+| `OffLines x0 x1 y0 y1 w` | `CArgPrincipleFilter.OffLines` | `offLines_of_inside`; `offlines_edge_ne` | exact |
+| `eturn F Fd P Q M` (edge turning, `phfun 1 − phfun 0`) | `CRectTurning.eturn F Fd P Q` (no witness) = `∫ u in 0..1, (Fd(seg u)/F(seg u)·seg' u).im` | `eturn_eq_integral` (exact); `eturn_coe_angle` (≡ `arg (F Q) − arg (F P)` in `Real.Angle`) | exact |
+| `betaI s N` (`GammaGaussLimit`, `proj1_sig` of an improper limit) | `∫ u in 0..1, u^(s-1) * (1-u)^N`; `N^s · betaI s N = Real.GammaSeq s N` | `GammaGaussLimit.betaI_spec`, `betaI_eq`, `betaI_eq_GammaSeq` | exact (`s > 0`) |
+| `gauss_limit` (`N^s betaI s N → Gam s`) | `Real.GammaSeq_tendsto_Gamma` | `GammaGaussLimit.gauss_limit_Gamma` | exact (`s > 0`) |
+| `PeelLen F R₂ R n` (`CZeroFree`) | maximal peel list ⇒ zeros of `F` in `‖z‖ < R/4` are exactly `l` | `CZeroFree.cofactor_zero_free_iff` | exact |
+| `gnearC z` (GammaNearC; `∫_(0,1] u^{z−1}e^{−u}`, kernel `gnkC z u = Cpw u (z−1)·e^{−u}`) | `∫ t in Ioc 0 1, e^{−t} t^{z−1}` (lower incomplete γ(z,1)); `gnearC z + gtailC z = Complex.Gamma z` | `GammaNearC.gnearC_eq_integral`, `gnearC_add_gtailC`, `gnearC_spec` | exact; convergence/Γ split need `Re z > 0` |
+| `pi_asymp_of_psi` (PNTConditional; `Un_cv (pi_count N/(N/ln N)) 1` given ψ ~ N) | `Tendsto (π(N)/(N/log N)) atTop (𝓝 1)`; = `π(N)·log N/N` (`TDLean.PNT.tendsto_piCount`) | `PNTConditional.pi_asymp`, `pi_asymp_eq_piCount_mul_log`, `pi_asymp_PNT` | exact; hypothesis discharged (unconditional) |
+| `zeta_ext (−5)` (ZetaNeg5) | `−1/252 = −B₆/6` (mathlib `bernoulli 6 = 1/42`); `TDLean.FE.zetaFE (−5)` | `ZetaNeg5.zeta_ext_neg5`, `zetaFE_neg5`, `zeta_ext_neg5_bernoulli` | exact |

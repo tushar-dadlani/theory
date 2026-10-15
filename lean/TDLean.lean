@@ -1034,6 +1034,17 @@ import TDLean.Spectral.ZetaCertHalf2
 import TDLean.Spectral.ZetaCertOff2
 import TDLean.Spectral.ZetaNeg3
 
+-- Spectral theory -- wave 37 of `spectral-theory/`
+import TDLean.Spectral.BaselZeta14Value
+import TDLean.Spectral.CArgPrincipleFilter
+import TDLean.Spectral.CRectTurning
+import TDLean.Spectral.CWalk
+import TDLean.Spectral.CZeroFree
+import TDLean.Spectral.GammaGaussLimit
+import TDLean.Spectral.GammaNearC
+import TDLean.Spectral.PNTConditional
+import TDLean.Spectral.ZetaNeg5
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1054,3 +1065,4 @@ import TDLean.Audit.SpectralWave33
 import TDLean.Audit.SpectralWave34
 import TDLean.Audit.SpectralWave35
 import TDLean.Audit.SpectralWave36
+import TDLean.Audit.SpectralWave37
