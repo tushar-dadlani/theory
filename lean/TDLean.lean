@@ -921,6 +921,31 @@ import TDLean.Spectral.WeilPositivityReduction
 import TDLean.Spectral.ZetaCompleted
 import TDLean.Spectral.ZetaCriticalLine
 
+-- Spectral theory -- wave 32 of `spectral-theory/`
+import TDLean.Spectral.BaselZeta4Value
+import TDLean.Spectral.BerryKeatingDilation
+import TDLean.Spectral.CAnalyticTowerF
+import TDLean.Spectral.CCauchyDeriv
+import TDLean.Spectral.CCentreBound
+import TDLean.Spectral.CSegIntCont
+import TDLean.Spectral.CTaylorRem
+import TDLean.Spectral.CTruncCauchyDom
+import TDLean.Spectral.ExplicitFormulaPole01
+import TDLean.Spectral.IntegrandLip4
+import TDLean.Spectral.JensenMultiZero
+import TDLean.Spectral.LaplaceFull
+import TDLean.Spectral.PerronGt1
+import TDLean.Spectral.PerronIdentity
+import TDLean.Spectral.ReTCTailBound
+import TDLean.Spectral.SelfDualCenter
+import TDLean.Spectral.XSpaceWire
+import TDLean.Spectral.XiGrowthBound
+import TDLean.Spectral.XiReflection
+import TDLean.Spectral.XirIntegralReduction
+import TDLean.Spectral.ZetaCrit
+import TDLean.Spectral.ZetaLineS
+import TDLean.Spectral.ZetaXiLink
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -936,3 +961,4 @@ import TDLean.Audit.SpectralWave28
 import TDLean.Audit.SpectralWave29
 import TDLean.Audit.SpectralWave30
 import TDLean.Audit.SpectralWave31
+import TDLean.Audit.SpectralWave32

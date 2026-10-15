@@ -753,3 +753,23 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `line_defect z` (`(2 Re z − 1)²`) | `dist z (1 − z̄) ^ 2` (`TDLean.Zeta.refl`) | `WeilPositivityReduction.line_defect_eq_dist_sq` | exact |
 | `WeilPositive` (Section, arbitrary `Wform`) | `∀ f, 0 ≤ Wform f`; not Weil's form, unproved | `WeilPositivityReduction.W_hyps_iff_conclusion` | circular: hyps ⇔ conclusion |
 | `Rpower PI (-(s/2)) * Gam (s/2) * zeta_cont s` (`s > 1`) | `TDLean.FE.completedZeta s` | `ZetaCompleted.zeta_completed_eq_completedZeta` | cond: real `s > 1` |
+
+## Wave 32 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `oint F/(z-w)^2` (`cauchy_deriv`) | `∮ z in C(0,R), F z * ((z-w)*(z-w))⁻¹ = 2πi · deriv F w` (mathlib `two_pi_I_inv_smul_circleIntegral_sub_sq_inv_smul_of_differentiable`) | `CCauchyDeriv.cauchy_deriv_circleIntegral`, `cauchy_deriv_eq_circleIntegral` | exact, `F` entire, `‖w‖ < R` |
+| `hilbert_polya_target` (BerryKeatingDilation) | `∃ t, xir t = 0` (one real zero of Ξ); critical zeros countable | `BerryKeatingDilation.hilbert_polya_target_iff`, `countable_critical_zeros` | exact (target itself unproved) |
+| `centre_bound` (`‖G 0‖ ≤ 2M`) | sharp `‖G 0‖ ≤ M` under `DiffContOnCl ℂ G (ball 0 R)` | `CCentreBound.centre_bound_diffContOnCl` | exact, `R > 0` |
+| `seg_int f a ·` (endpoint) | `Continuous fun b ↦ ∫ u in 0..1, f (seg a b u) * (b - a)` | `CSegIntCont.continuous_seg_int` | exact (`f` continuous) |
+| `Cintf (pki k) 0 (2π)` (Taylor coefficient `a_k`) | `∮ z in C(0, R), f z / z^(k+1)` = `2πi/k! · iteratedDeriv k f 0` | `CTaylorRem.pki_integral_eq_circleIntegral`, `pki_integral_eq_iteratedDeriv` | exact (`f` entire) |
+| `K01 y s` | `(y : ℂ) ^ s / (s * (s - 1))` | `ExplicitFormulaPole01.K01_eq_cpow` | cond: `0 < y` |
+| `prodfac l z` (JensenMultiZero) | `(l.map (z − ·)).prod`; `circleAverage (log ‖prodfac l · G‖) 0 R = #l log R + log ‖G 0‖` | `JensenMultiZero.prodfac_eq_prod`, `circleAverage_log_norm_multi_zero` | exact; `G` entire zero-free, `‖ρ‖ < R` |
+| `LT z T`, `gfull z Hz` (LaplaceFull) | `TDLean.Newman.gT f T z`; `∫ t in Ioi 0, f t · e^{−zt}` (limit of `LT z n`) | `LaplaceFull.LT_eq_gT`, `gfull_cv`, `gfull_tail_sharp` | exact; `f` continuous bounded, `Re z > 0`; sharp constant `1` (Rocq `2`) |
+| `Vperron` bound `perron_gt1`; `perron_identity` | `‖(2π)⁻¹∫_{−T}^{T} y^s/s − 1‖ ≤ y^c/(πT log y)`; `HasSum (Λ(n) Vperron(x/n)) ((2π)⁻¹∫ (−ζ'/ζ)(s) x^s/s)` | `PerronGt1.perron_gt1_cpow`; `PerronIdentity.perron_identity_logDeriv` | `y > 1`, `c, T > 0` (sharp, Rocq `2×`); `x > 0`, `c > 1` |
+| `Xi s` (XiReflection) | `J s = TDLean.FE.completedZeta s` (Λ, not ξ); `XiC s = s(s−1)/2 · Xi s` | `XiReflection.Xi_eq_completedZeta`, `XiC_eq_Xi` | exact (real `s`; `XiC_eq_Xi` for `s ≠ 0, 1`) |
+| `Re TC (crit t)` | `Ξ(t) = xir t = ½ − (t² + ¼)·Re TC(½ + it)` (`TDLean.FE.Zline`) | `ReTCTailBound.xir_eq_ReTC` | exact |
+| `wrefl w z` | `(w : ℂ) − z`; `XiC ∘ wrefl w = XiC ↔ w = 1` | `SelfDualCenter.wrefl_symmetry_iff` | exact |
+| `XirIntegralReduction`: `TC (1 - crit t)`, `xir` via `TC` | `conj (TC (crit t))`; `TDLean.FE.Zline` | `TC_mirror`, `xir_eq_Zline` (`xir = Zline`) | exact |
+| `ZetaLineS.lineC sg t`, `Dts sg t` | `sg + t * I`; `Complex.normSq (s - 1)` | `lineC_eq`, `Dts_eq_normSq`, `Dts_pos_iff_ne_one` | exact |
+| `ZetaXiLink`: `XiC s = ½ s(s−1) π^{−s/2} Gam(s/2) zeta_cont s` (real `s > 1`) | `Real.Gamma`, `TDLean.Zeta.zetaCont` / `zetaSeries` | `XiC_is_completed_zeta_Gamma`, `XiC_is_completed_zeta_zetaCont` | exact (`s > 1`) |
