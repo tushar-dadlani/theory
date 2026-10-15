@@ -810,3 +810,20 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `BderivT`, `PhiMinusT` (ZetaPoleCancel2) | `deriv BfnT`; `ZetaPoleCancel.poleCancel = −B'/B`, `B = zetaPoleFactor` (value `−γ` at `1`) | `ZetaPoleCancel2.BderivT_eq_deriv`, `PhiMinusT_eq_poleCancel`, `PhiMinusT_one` | exact on `Re s > 0` |
 | `zeta_ext` at `0` / `zeta_zero` (ZetaZero) | removable value `ζ(0) = −1/2`: `zetaFE = zetaReg` on punctured disc, `zetaReg s = ξ(s)π^{s/2}/((s−1)Γ(s/2+1))` | `ZetaZero.zetaFE_eq_zetaReg`, `tendsto_zetaFE_zero`, `zeta_ext_tendsto_zero` | exact as limit; point values `zeta_ext 0 = zetaFE 0 = 0` are conventions |
 | `zeta_neg1` hypothesis `Gam (1/2) = Rpower PI (1/2)` (ZetaValues) | `Real.Gamma_one_half_eq` | `ZetaValues.Gam_half`, `zeta_ext_neg1`, `zetaFE_neg1` | exact (Rocq conditional, Lean unconditional) |
+
+## Wave 35 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `Cmul (Gd u) (Cinv (G u))` with `G' = Gd` (cofactor log-derivative, `CLoopCofactor`) | `logDeriv G = deriv G / G` | `CLoopCofactor.logDeriv_differentiableOn` (zero-free holomorphic `G` on open `U`) | exact (definitional) |
+| identity-theorem propagation (`CIdentityProp.identity_propagate`, all derivatives vanish at `p`) | `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero` | `CIdentityProp.eqOn_zero_of_iteratedDeriv_eq_zero` (open preconnected `U`, `iteratedDeriv k f p = 0`) | one-way (Rocq's chain is global) |
+| `IzetaS` boolean certificate (`ZetaSBounds.zetaS_bounds`, `Qle_bool`/`andb`) | `decide (a ≤ b) && …` evaluated by `decide +kernel` | `ZetaSBounds.zetaS_bounds_zetaCont` (bounds on `TDLean.Zeta.zetaCont (σ + t i)`) | exact |
+| `DivBy F R₂ l`, `disk_holo`, `ptcont` (CZeroListFactor) | `F = prodfac l · G`, `DifferentiableOn ℂ G (ball 0 R₂)`, `Continuous G` | `CZeroListFactor.disk_holo_iff`, `ptcont_iff`; `DivBy_distinct_open` | exact; location condition `‖w‖ < (R₂−1)/2` is an artifact |
+| `nf a`, `mf a` (GammaContinuity); `gam_shift_bounds` | `1 − t^a`, `e^{(a−1)u−a}`; `1 − a ≤ Real.Gamma (1 + a) ≤ 1 + e^{−1} a/(1−a)` | `GammaContinuity.integral_nf`, `integral_mf_Ioi`, `Gamma_one_add_bounds` | exact (`0 ≤ a`; `a < 1`; `0 < a < 1`) |
+| `scaled_disk_zero` (CScaledDisk) | identity theorem on `{Re > 0}` (`AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero`) | `CScaledDisk.halfplane_zero` | Rocq's disc `‖z−z₀‖ < ε`, `6ε < Re z₀` is an artifact |
+| `Qle_bool a b = true` (Rocq `QArith`) | `decide (a ≤ b) = true` | `FirstZeroBridge.Qbound_hi`/`Qbound_lo` (`of_decide_eq_true` + cast) | exact |
+| `vm_compute` check of `Imsum … n` (`FirstZeroChk*.chk*`) | `decide +kernel` on a checked table of partial sums | `FirstZeroBridge.Imsum_of_steps` (`stepI`, `stepsOk`) | exact (linear kernel cost; direct fold is quadratic) |
+| `jensen_count_D` (disc cofactor) | `Real.circleAverage (log ‖prodfac l · G‖) 0 R` | `JensenCountDisk.jensen_count_circleAverage_disk` | one-way (inequality, any `r > 0`) |
+| `chk22` / `chk26` (`vm_compute` of `Issum`) | `ssum (gint t) 0 h n` bounded by kernel-checked integer certificate | `SecondZeroChk22.chk22_meaning`, `ssum22_le`; `ThirdZeroChk26.chk26_meaning`, `ssum26_ge` | Rocq lemma pending (computation); its meaning proved unconditionally |
+| exact Taylor enclosure of `exp`/`cos` over `ℤ` (beyond Rocq) | `Real.exp`, `Real.cos` via `Complex.exp_bound'` | `SecondZeroChk22.texpR_bound`, `ccos_bound`, `g_sound` | exact (sound enclosure of `gint`) |
+| `Wxi t = cayley (xir t)` "winding" | `exp(i(2 arctan Ξ(t) − π))`, phase in `(−2π, 0)` | `WeylWinding.Wxi_phase`, `phase_mem` | exact; winding number is 0 |

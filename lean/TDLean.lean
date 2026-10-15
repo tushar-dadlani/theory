@@ -995,6 +995,26 @@ import TDLean.Spectral.ZetaTrivialZeros
 import TDLean.Spectral.ZetaValues
 import TDLean.Spectral.ZetaZero
 
+-- Spectral theory -- wave 35 of `spectral-theory/`
+import TDLean.Spectral.BaselZeta10Value
+import TDLean.Spectral.CIdentityProp
+import TDLean.Spectral.CIdentityRealDom
+import TDLean.Spectral.CLoopCofactor
+import TDLean.Spectral.CMoreraDisk
+import TDLean.Spectral.CScaledDisk
+import TDLean.Spectral.CZeroListFactor
+import TDLean.Spectral.FirstZeroBridge
+import TDLean.Spectral.FirstZeroChk10
+import TDLean.Spectral.FirstZeroChk16
+import TDLean.Spectral.GammaContinuity
+import TDLean.Spectral.GammaHalf
+import TDLean.Spectral.JensenCountDisk
+import TDLean.Spectral.RatioLimit
+import TDLean.Spectral.SecondZeroChk22
+import TDLean.Spectral.ThirdZeroChk26
+import TDLean.Spectral.WeylWinding
+import TDLean.Spectral.ZetaSBounds
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1013,3 +1033,4 @@ import TDLean.Audit.SpectralWave31
 import TDLean.Audit.SpectralWave32
 import TDLean.Audit.SpectralWave33
 import TDLean.Audit.SpectralWave34
+import TDLean.Audit.SpectralWave35

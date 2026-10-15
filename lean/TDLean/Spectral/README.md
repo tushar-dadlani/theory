@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. Together 820 files and 8,441 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. Together 835 files and 8,539 results, 3 stated but pending pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -554,6 +554,23 @@ statements. Also: trivial zeros `ζ(−2m) = 0` genuinely (the continuation is d
 `ζ(8) = π⁸/9450`; Borel–Carathéodory without the monotonicity Rocq calls necessary; Morera +
 Weierstrass on the full ball; truncated Perron for ψ. `WeylFunction`/`WeylHerglotz` construct no
 Weyl or Herglotz function (Cayley-map facts); `Smat` is 1 off the zeros and 0 at them.
+
+## Wave 35 findings
+
+**Three zeros of ζ on the critical line, kernel-checked**: ζ(½ + itᵢ) = 0 for some
+14 < t₁ < 15 < t₂ < 22 < t₃ < 26 (`ThirdZeroChk26.three_zeros_critical_line`, ζ = `zetaCont`;
+standard axioms, no `native_decide`) — a lower bound only, nothing about simplicity, other zeros
+or RH. Signs now kernel-checked: Ξ(10) > 0, Ξ(14) > 0, Ξ(15) < 0, Ξ(16) < 0, Ξ(22) > 0, Ξ(26) < 0.
+At t = 22, 26 the per-node `Igint` route is too slow (1025/2049 Simpson nodes forced by the crude
+`M4fin` bounds; margin ≈ 9.5·10⁻¹⁰ at t = 26), so `SecondZeroChk22` adds an exact-integer Taylor
+evaluator for exp/cos with outward rounding (`g_sound`, ≈ 40 ms/node) and a 16-node block
+certificate against exact tables. **Three Rocq results are pending** (`chk16`, `chk22`, `chk26`):
+each is a `vm_compute` boolean over Rocq's interval fold that would take 20+ minutes in Lean's
+kernel; what each implies (the Simpson-sum bound) is proved unconditionally, and the signs they
+serve are proved by the faster certificates. The Rocq `Chk` files themselves state no sign or
+zero. Also: `ζ(10) = π¹⁰/93555`; `Γ(½) = √π` by substitution; the identity theorem on a domain and
+on a half-plane (Rocq: small discs); `WeylWinding` has no winding number (the phase stays in
+(−2π, 0)); `RatioLimit` ("sharp PNT upper bound") uses no primes.
 
 ## Not yet
 
