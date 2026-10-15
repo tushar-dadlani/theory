@@ -793,3 +793,20 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `GamH a`, `zeta_ext x` (XiTwoSided) | `Real.Gamma a`; `TDLean.FE.zetaFE x` (`Λ π^{s/2}/Γ(s/2)`, the continued ζ) | `XiTwoSided.GamH_eq_Gamma`, `zeta_ext_eq_zetaFE` | exact, every real argument |
 | `LambdaC z` (ZetaFunctionalEq, `2 XiC z/(z(z−1))`) | `TDLean.FE.completedZeta z` (Λ); `0` at `z = 0, 1` | `ZetaFunctionalEq.LambdaC_eq_completedZeta`, `LambdaC_zero_one` | exact off `{0, 1}` |
 | `Izeta2 … tq M Bq` (ZetaEnclose) | enclosure of `Re/Im TDLean.Zeta.zetaCont (½ + t i)`; kernel instance `−1.47 ≤ ζ(½) ≤ −1.45` | `ZetaEnclose.Izeta2_sound_zetaCont`, `zetaCont_half_enclosure` | sound (`t ≥ 0`, `r²(M+1) ≥ 1`) |
+
+## Wave 34 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `Fderiv z = fseq F (radz z) 1 z` (CDerivGlobal) | `deriv F` | `CDerivGlobal.Fderiv_eq_deriv` | exact, `F` entire |
+| `second_deriv_bound` `‖A/π‖ ≤ 8/R²(Mf R − Re G 0)` | `‖iteratedDeriv 2 G 0‖ ≤ 4/R²(Mf R − Re G 0)` | `CBorelBound.second_deriv_bound_sharp`, `norm_iteratedDeriv_two_le` | sharp (Rocq's `8` is the `Cintf_dom` artifact) |
+| `BorelCaratheodory` (monotone `Mf`) | entire `G`, `Re G ≤ Mf ‖z‖`, `Mf = o(r²)` ⇒ `G` affine | `CBorelBound.affine_of_re_le_subquad` | exact; monotonicity redundant (max modulus) |
+| `MPrim F z0` (Morera primitive from vanishing `tri_int`) | `Complex.IsExactOn F U`; `= CPrimConv.PrimC F z0` | `CMorera.isExactOn_MPrim`, `MPrim_eq_PrimC` | exact (`F` continuous, `U` open) |
+| uniform limit on `\|w\| < R` (`unif_limit_holo`) | `TendstoUniformlyOn fn g atTop (ball 0 R)` ⇒ `DifferentiableOn ℂ g (ball 0 R)` | `CMorera.tendstoUniformlyOn_of_unif`, `unif_limit_holo_ball` (mathlib `TendstoLocallyUniformlyOn.differentiableOn`) | exact; Rocq's `(R−1)/2` shrink is an artifact |
+| `StepSum M − OneSum M` (NewmanIdentity) | `∫_0^{log(M+2)} (ψ(e^t)e^{−t} − 1) e^{−zt} dt` | `NewmanIdentity.StepSum_sub_OneSum_eq` (so `newman_identity` = `NewmanG.newman_g_cv`) | exact |
+| `Wxi t` (WeylFunction, "Weyl function") | `cayley (TDLean.FE.Zline t)` = `cayleyEquiv (Ξ t)` | `WeylFunction.Wxi_eq_Zline`, `Wxi_eq_cayleyEquiv` | exact (not an operator Weyl function) |
+| `cayley` on `Im z > 0` (WeylHerglotz) | `{z // 0 < z.im} ≃ Metric.ball (0 : ℂ) 1` | `WeylHerglotz.upperDiscEquiv` | exact |
+| `lineC sq tq`, `IzetaS` enclosure | `TDLean.Zeta.zetaCont (σ + t i)` | `ZetaEncloseS.IzetaS_sound_zetaCont` | cond: `σ ≥ ½`, `t ≥ 0`, `s ≠ 1` |
+| `BderivT`, `PhiMinusT` (ZetaPoleCancel2) | `deriv BfnT`; `ZetaPoleCancel.poleCancel = −B'/B`, `B = zetaPoleFactor` (value `−γ` at `1`) | `ZetaPoleCancel2.BderivT_eq_deriv`, `PhiMinusT_eq_poleCancel`, `PhiMinusT_one` | exact on `Re s > 0` |
+| `zeta_ext` at `0` / `zeta_zero` (ZetaZero) | removable value `ζ(0) = −1/2`: `zetaFE = zetaReg` on punctured disc, `zetaReg s = ξ(s)π^{s/2}/((s−1)Γ(s/2+1))` | `ZetaZero.zetaFE_eq_zetaReg`, `tendsto_zetaFE_zero`, `zeta_ext_tendsto_zero` | exact as limit; point values `zeta_ext 0 = zetaFE 0 = 0` are conventions |
+| `zeta_neg1` hypothesis `Gam (1/2) = Rpower PI (1/2)` (ZetaValues) | `Real.Gamma_one_half_eq` | `ZetaValues.Gam_half`, `zeta_ext_neg1`, `zetaFE_neg1` | exact (Rocq conditional, Lean unconditional) |

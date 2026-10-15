@@ -974,6 +974,27 @@ import TDLean.Spectral.ZeroFreeMVPDisk
 import TDLean.Spectral.ZetaEnclose
 import TDLean.Spectral.ZetaFunctionalEq
 
+-- Spectral theory -- wave 34 of `spectral-theory/`
+import TDLean.Spectral.BaselZeta8Value
+import TDLean.Spectral.CBorelBound
+import TDLean.Spectral.CDerivGlobal
+import TDLean.Spectral.CIdentityReal
+import TDLean.Spectral.CIdentityZeroDom
+import TDLean.Spectral.CMorera
+import TDLean.Spectral.CZeroFactorDisk
+import TDLean.Spectral.ExplicitFormulaRegionResidue
+import TDLean.Spectral.JensenMultiZeroDisk
+import TDLean.Spectral.NewmanIdentity
+import TDLean.Spectral.PerronPsi
+import TDLean.Spectral.WeylFunction
+import TDLean.Spectral.WeylHerglotz
+import TDLean.Spectral.XirSignChange
+import TDLean.Spectral.ZetaEncloseS
+import TDLean.Spectral.ZetaPoleCancel2
+import TDLean.Spectral.ZetaTrivialZeros
+import TDLean.Spectral.ZetaValues
+import TDLean.Spectral.ZetaZero
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -991,3 +1012,4 @@ import TDLean.Audit.SpectralWave30
 import TDLean.Audit.SpectralWave31
 import TDLean.Audit.SpectralWave32
 import TDLean.Audit.SpectralWave33
+import TDLean.Audit.SpectralWave34
