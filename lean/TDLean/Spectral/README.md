@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. Together 693 files and 7,225 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. Together 704 files and 7,352 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -233,7 +233,7 @@ The constructive ζ(2) is π²/6 (`ZetaMasterConstructive.zeta2c_eq_pi_sq_div_si
 `ZetaConstructive` recorded; Rocq's constructive versions stay stronger on axioms), and
 `Σ σ₀(n)/n² = π⁴/36`. `‖ζ'(s)‖ ≤ L² + 12L + 36` with `L = log|Im s|` on `1 ≤ Re s ≤ 2`. The
 interior Cauchy formula; primitives on discs; Euler's criterion for cubes (the cubic symbol's
-kernel is the cubes; nothing toward cubic reciprocity in Rocq or Lean), with the symbol
+kernel is the cubes; nothing toward cubic reciprocity in that wave — proved in wave 27), with the symbol
 executable by the kernel. `MobiusBound` is the pointwise `|μ| ≤ 1` only — the Möbius-sum
 bounds are in `SumLogSq` (wave 7).
 
@@ -246,7 +246,7 @@ bounds extended to strips of width `1/log|t|` left of `Re s = 1` (nothing about 
 constructive Euler product converges to π²/6; zero-free holomorphic functions on a disc have
 holomorphic logarithms; the mean value property as mathlib's `circleAverage`; the cubic
 character sums to 0 over `(ZMod p)ˣ` — and still no Gauss/Jacobi sums, so no cubic
-reciprocity.
+reciprocity (Gauss and Jacobi sums came in waves 18–22; cubic reciprocity in wave 27).
 
 ## Wave 14 findings
 
@@ -435,6 +435,21 @@ object in mathlib's sense); the header claim "the tower over any F converges to 
 false (the tower is constant from depth 1; counterexample: empty domain); OddTower's "/∘/ = I" is
 false on the 7-symbol table; the physics names (curvature, Einstein, mass gap, forces) label
 finite-table facts.
+
+## Wave 27 findings
+
+**Cubic reciprocity**: for distinct primary primes π, θ of ℤ[ω] of degree one (norms p, q prime,
+≡ 1 mod 3), `χ_π(θ) = χ_θ(π)` (`CEisensteinReciprocity.cubic_reciprocity`, along the Rocq route
+through `relation_A`; also in mathlib's `QuadraticAlgebra ℤ (−1) (−1)`). Not vacuous (p = 7,
+q = 13: both symbols are ω²), and "primary" is necessary (`not_reciprocity_without_primary`). Inert
+primes are not covered. **`KappaOmega.kappa_omega_lower_bound` is false** (its header: "new
+mathematics"): ν and ‖∇u‖ are unconstrained positives, so `√(ν/‖∇u‖)` takes every positive value
+over every base system (`not_kappa_omega_lower_bound`, `range_kappa_omega`). `MassGap`: the "mass
+gap" is `has_mass_gap excite κ ↔ κ = 1` for a typed-in list padded with 1, a permutation of the
+weights of the 8-state cube's nonzero modes; the actual Laplacian gap is 1/3; no Yang–Mills. The
+Mellin head and tail sum to the completed ζ (`MellinHead.T_add_Hu`); `Gam = Real.Gamma`; the tail
+transform `TC` is entire and is the repository's `mellinTail`; the residue-class selector gives
+`Σ_{n≡r} Λ(n)n^{−s} = (p−1)⁻¹ Σ_a conj χ_a(r)(−L'/L)(s,χ_a)`.
 
 ## Not yet
 

@@ -678,3 +678,17 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `ClosedSystems.TerminalCS`, `terminal_universal` (Rocq `Axiom`) | terminal object | `ClosedSystems.terminalCS_isTerminal : IsTerminal TerminalCS` (axiom proved; morphism unique) | exact |
 | `OddTower.Sym3`, `field3` | `WithZero (Multiplicative (ZMod 2))` | `OddTower.sym3MulEquiv : Sym3 ≃* WithZero (Multiplicative (ZMod 2))` | exact |
 | `OddTower.halfstep_encode/_rank/_info` | `ℕ × Fin 2 ≃ ℕ`, `(n / 2, n % 2)` | `OddTower.halfstepEquiv` | exact |
+
+## Wave 27 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `mellin a c`, `Gam a` (GammaReal; `gnear` + `gtail`, split at 1) | `∫ t in Ioi 0, t^(a-1) * exp (-(c*t)) = (1/c)^a * Real.Gamma a`; `Real.Gamma a` | `GammaReal.mellin_eq_integral`, `mellin_eq_Gamma`, `Gam_eq_Gamma` | cond: `0 < a`, `0 < c` (Lean `gnear`/`gtail` are Lebesgue integrals; `gnear_spec`/`gtail_spec` give the Rocq improper limits) |
+| `Ares p m s n` (CharSelectorSeries) | `if n*m % p = 1 then (Λ n : ℂ) * (n:ℂ)^(-s) else 0`; `HasSum Ares ((p-1)⁻¹ Σ_a χ_a(m) Phi(s,χ_a))` | `CharSelectorSeries.Ares_coq_eq`, `Ares_hasSum`, `select_neg_logDeriv` (class `n ≡ r`, `Phi = −L'/L`) | exact (all `n`); HasSum for `Re s > 1` |
+| `cubic_reciprocity` (`chiv q θ π = chiv p π θ`) | same in `QuadraticAlgebra ℤ (-1) (-1)` via `toQA`; `jacobiSum χ χ = toQA π` for primary `π` | `CEisensteinReciprocity.cubic_reciprocity_toQA`, `Jsum_primary_eq_jacobiSum` | exact; `primary` necessary (`not_reciprocity_without_primary`) |
+| `MellinHead.Hu s` (`T(1−s) − 1/s + 1/(s−1)`, the folded head integral) | `∫ t in Ioo 0 1, t^{s/2−1}·TDLean.FE.psiTheta t`; `T s + Hu s = TDLean.FE.completedZeta s` | `MellinHead.Hu_eq_head` (`s > 1`), `MellinHead.T_add_Hu` (all real `s`), `T_add_Hu_eq_zeta` | exact |
+| `KappaOmega.kappa_omega` (`√(ν/‖∇u‖)`, "Kolmogorov scale") | `Real.sqrt (ν / g)`, range `Set.Ioi 0` | `KappaOmega.range_kappa_omega`; `kappa_omega_lower_bound` false (`not_kappa_omega_lower_bound`) | exact |
+| `MassGap.cube_energy p` (popcount of low 3 bits) | `MassGap.weight (bits p)`; Laplacian `1 − HeatFlow.stepLin` eigenvalue `weight y / 3` on `χ_y` | `MassGap.cube_energy_eq_weight`, `MassGap.laplacian_hasEigenvector` | exact |
+| `DPsi t` (ThetaDeriv) | `−Σ' π(n+1)² e^{−π(n+1)²t}` for `t ≥ 1/2` (else `0`); `= deriv RiemannPsi.Psi t` | `ThetaDeriv.Psi_derivable_of_gt`, `deriv_Psi`, `hasSum_dtheta` | `t > 1/2` (Rocq: `x ≥ 1`) |
+| `wkerC z u`, `TC z` (ThetaTailEntire) | `ψ(max 1 u)(max 1 u)^{z/2−1}`; `TC z = ∫ x in Ioi 1, wkerC z x = TDLean.FE.mellinTail (z/2 − 1)`, entire | `ThetaTailEntire.TC_eq_mellinTail`, `hasDerivAt_TC`, `TC_agree` | exact, every `z ∈ ℂ` |
+| `edkr r u`; `T_growth` (TGrowthBound) | `e^{−ru}`, `∫ x in Ioi 1, e^{−rx} = e^{−r}/r`; `T s ≤ (1−e^{−π})⁻¹(s/π)^{s/2}e^{−s/2}·e^{−π/2}/(π/2)` | `TGrowthBound.edkr_integral_Ioi`, `T_growth_pos` | `r > 0`; `s > 0` (Rocq: `s ≥ 1/2`) |

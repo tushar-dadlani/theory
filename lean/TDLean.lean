@@ -852,6 +852,19 @@ import TDLean.Spectral.TowerConstruction
 import TDLean.Spectral.ZetaPoleCancel
 import TDLean.Spectral.four_fundamental_forces
 
+-- Spectral theory -- wave 27 of `spectral-theory/`
+import TDLean.Spectral.CEisensteinReciprocity
+import TDLean.Spectral.CharSelectorSeries
+import TDLean.Spectral.GammaReal
+import TDLean.Spectral.KappaOmega
+import TDLean.Spectral.MassGap
+import TDLean.Spectral.MellinHead
+import TDLean.Spectral.PsiXSpace
+import TDLean.Spectral.TGrowthBound
+import TDLean.Spectral.ThetaDeriv
+import TDLean.Spectral.ThetaTailEntire
+import TDLean.Spectral.XMomentMajorant
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -862,3 +875,4 @@ import TDLean.Audit.SpectralWave23
 import TDLean.Audit.SpectralWave24
 import TDLean.Audit.SpectralWave25
 import TDLean.Audit.SpectralWave26
+import TDLean.Audit.SpectralWave27
