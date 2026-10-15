@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. Together 894 files and 9,083 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. Together 907 files and 9,179 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -644,6 +644,21 @@ not conditional (`NfCauchy` is a theorem). Σ 1/|ρ|² ≤ 2568 over the zeros o
 continuations of ζ agree on Re s > −1. Γ: `Γ(z+1) = zΓ(z)` unconditional (Rocq: "remaining
 gap"), Γ ≠ 0 on Re z > 0 (Rocq: "standing gap"), `1/Γ(z) = z e^{γz + L(z)}`, the Weierstrass
 product is entire, `arg Γ` as an arctan series. `ζ(20)`, `ζ(−11) = 691/32760 = −B₁₂/12`.
+
+## Wave 41 findings
+
+**ξ has infinitely many zeros**, unconditionally (`XiFiniteFactor.FE_xi_zeros_infinite`,
+standard axioms): ξ is not `prodfac l · G` with G entire and zero-free (G would have
+`log‖G‖ = o(r²)` by ξ's order ≤ 1, hence `G = A e^{bz}` by Borel–Carathéodory, contradicting ξ's
+super-exponential growth along the even integers). So `XiFiniteFactor.xi_finite_factor` is
+**vacuous**: its hypothesis "all zeros of ξ lie in one disc" is false for every R0. Nothing about
+where the zeros lie. L(s,χ) is holomorphic on Re s > 0 for every non-principal χ mod p
+(`CLHolo2.LFun_analyticOnNhd`; uniform convergence on boxes, Weierstrass); 3-4-1 for every mathlib
+Dirichlet character; `ξ(z) = z(z−1)/2 π^{−z/2}Γ(z/2)ζ(z)` on Re z > 0, z ≠ 1 (Rocq: Re z > 1; it
+fails at z = 1 and Re z < 0 for the Rocq definitions); `Wc` vanishes exactly at −1, −2, …;
+Newman's truncated transform → `gNewman`; `ζ(−13) = −1/12 = −B₁₄/14`. The three Selberg files
+this wave are true and Mertens-strength, not routes to PNT; `SelbergDlogControl`'s plan needs
+`Wc = o(log² N)`, false for every δ < α (`wnt_mass_not_littleo`).
 
 ## Not yet
 

@@ -898,3 +898,20 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `Bxi r`, `xi_sum_inv_sq` hypothesis `Hgrow` (XiZeroDensity) | `Bxi (2^{k+1}) ≤ 642 (k+1) 2^k`; `Summable (ρ ↦ ‖ρ‖⁻²)` over `{z | XiC z = 0}` | `XiZeroDensity.Bxi_growth`, `summable_xi_zeros_inv_sq` | exact (Rocq conditional, Lean unconditional) |
 | `XiPeel s` (XiZeroDensity) | `∃ G, Differentiable ℂ G ∧ XiC = prodfac s · G` | `XiZeroDensity.XiPeel_iff` | exact |
 | `Bfn1` (ZetaEMExt/ZetaEMExtHolo) | `(s − 1)·TDLean.FE.zetaFE s` on `Re s > −1`, `s ∉ {0,1}`; `Bfn1 0 = 1/2` | `ZetaEMExtHolo.Bfn1_eq_zetaFE`, `Bfn1_zero` | exact |
+
+## Wave 41 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `L_unif_tail` / `Ebound` (CLHolo2; uniform tail bound of `Σ χ(n) n^{−s}` on `σ₀ ≤ Re s, \|s\| ≤ M`) | `TendstoUniformlyOn (Lpart p g A) (LFun p g A) atTop {σ₀ ≤ Re s ∧ ‖s‖ ≤ M}`; `DifferentiableOn ℂ (LFun p g A) {0 < Re s}` | `CLHolo2.L_tendstoUniformlyOn_box`, `LFun_differentiableOn` (mathlib `TendstoLocallyUniformlyOn.differentiableOn`) | exact; holomorphy of `L(s, χ)` on `Re s > 0` beyond Rocq |
+| `tz0/tz1/tz2`, `tQ`, `tper_prime` (CTwist341) | `‖χ n‖ n^{−a}`, `χ n · n^{−(a+ib)}`, `χ n² · n^{−(a+2ib)}` for `χ : DirichletCharacter ℂ N`; `tQ z = ‖1 − z‖⁻¹` | `CTwist341.three_four_one_dirichletCharacter`, `tz12_eq_dcharMC` | exact; any `n ≥ 2`, `a > 0` |
+| `zeta_ext (-13)` (ZetaNeg13) | `−B₁₄/14 = −1/12`; `TDLean.FE.zetaFE (−13)` | `ZetaNeg13.zeta_ext_neg13_bernoulli`, `zetaFE_neg13` | exact |
+| `RHSz z` (CZetaXiComplex, `½z(z−1)·Cpw π (−z/2)·GammaC(z/2)·zF z`) | `z(z−1)/2 · π^{−z/2} Γ(z/2) TDLean.Zeta.zetaCont z`; `= XiC z = TDLean.FE.xi z` | `CZetaXiComplex.RHSz_eq`, `XiC_eq_RHSz`, `xi_eq_completed` | exact on `{Re z > 0} \ {1}` (Rocq: `Re z > 1`); fails at `z = 1` and `Re z < 0` |
+| `Wc z ≠ 0` (GammaExpLog) | `Wc z = 0 ↔ z ∈ {−1, −2, …}`; `wcf z k = 0 ↔ z = −k` | `GammaExpLog.Wc_eq_zero_iff`, `wcf_eq_zero_iff` | exact, every `z` (Rocq: `Re z > 0`) |
+| `LTN z a b` (NewmanTransform) | `∫ t in a..b, fNewmanC t · exp(−z t)`; `LTN z 0 T = TDLean.Newman.gT fNewmanC T z`; `→ TDLean.PNT.gNewman z` | `NewmanTransform.LTN_eq`, `LTN_eq_gT`, `LTN_tendsto_gNewman` | exact, every witness; limit for `Re z > 0` |
+| `w n = Lam n * ln n / n`, `Dlogf N = Σ w n · Vsig(N/n)` (SelbergDlogControl) | `Λ n * Real.log n / n`; `Σ_{n ∈ Icc 1 N} Λ n log n / n · Vsig (N/n)` | `SelbergDlogControl.Dlogf_eq` (`rfl` + `Rls_seq`) | exact |
+| `wnt α δ N n` (not-a-deep-trough indicator) | `if -α+δ < Vsig (N/n) then 1 else 0` | definitional; `wnt_mass_tendsto`: mass ~ ½ log² N for δ < α (PNT) | exact |
+| `Lam2 − 2 Lam·ln` (signed degree-2 weight) | `(Λ * Λ) n − Λ n * log n` (Dirichlet convolution) | `SelbergStarSigned.signed_weight_eq` | exact |
+| `Hall : ∀ z, XiC z = C0 → Cmod z < R0` (XiFiniteFactor, "all zeros of ξ in one disc") | FALSE for every `R0`: `{z \| ξ z = 0}.Infinite` (`TDLean.FE.xi`) | `XiFiniteFactor.not_Hall`, `xi_zeros_infinite`, `FE_xi_zeros_infinite`, `xi_ne_poly_mul_zeroFree` | negation (Rocq `xi_finite_factor` vacuous) |
+| `xi_good_radius` (`r/(Bxi cov + 1) ≤ del ≤ \|w − ρ\|` on `\|w\| = rr ∈ [2r, 4r]`) | sharp: `del = r/(n(cov) + 1)`, `n(cov) = ncard {‖z‖ < cov, ξ z = 0} ≤ Bxi cov` | `XiGoodRadius.xi_good_radius_ncard`, `xi_ncard_le_Bxi`, `xi_good_radius_explicit` | exact (radial separation only) |
+| `xi_Hgrow` (`Bxi (2^{k+1}) ≤ agrow (k+1) 2^k`, symbolic `agrow`) | same hypothesis as `XiZeroDensity.Bxi_growth` (constant `642`) | `XiHgrow.xi_Hgrow`, `xi_Hgrow_642`, `summable_xi_zeros_inv_sq` | exact |

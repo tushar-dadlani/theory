@@ -1084,6 +1084,21 @@ import TDLean.Spectral.XiZeroDensity
 import TDLean.Spectral.ZetaEMExtHolo
 import TDLean.Spectral.ZetaNeg11
 
+-- Spectral theory -- wave 41 of `spectral-theory/`
+import TDLean.Spectral.CFEChain
+import TDLean.Spectral.CLHolo2
+import TDLean.Spectral.CTwist341
+import TDLean.Spectral.CZetaXiComplex
+import TDLean.Spectral.GammaExpLog
+import TDLean.Spectral.NewmanTransform
+import TDLean.Spectral.SelbergDlogControl
+import TDLean.Spectral.SelbergLambda2Dip
+import TDLean.Spectral.SelbergStarSigned
+import TDLean.Spectral.XiFiniteFactor
+import TDLean.Spectral.XiGoodRadius
+import TDLean.Spectral.XiHgrow
+import TDLean.Spectral.ZetaNeg13
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1108,3 +1123,4 @@ import TDLean.Audit.SpectralWave37
 import TDLean.Audit.SpectralWave38
 import TDLean.Audit.SpectralWave39
 import TDLean.Audit.SpectralWave40
+import TDLean.Audit.SpectralWave41
