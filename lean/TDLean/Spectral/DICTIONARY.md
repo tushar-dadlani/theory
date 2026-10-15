@@ -1002,3 +1002,15 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `XiHcofCoh.Qblk ρ M k z` (factor block after index `M`) | `∏ j ∈ range (k+1), Efac z (ρ (M+j+1))` (`Finset.prod`) | `XiHcofCoh.Qblk_eq_prod` (rfl); `Hcof M = e^{A+Bz} · TM M` (`Hcof_eq_exp_mul_TM`) | exact |
 | `XiTMSelect.natsel f e` (via `sig_forall_dec`), `Msel r` | `Nat.find` (least `n` with `f n < e`), classical | `natsel_spec`, `natsel_le`; `TM (Msel r) = hadProd (rsh ρ (Msel r))` | exact (Lean index is minimal) |
 | `ZeroFreeRegion.region_of_zero'` (β ≤ 1 − 27/(256K), `K` from a bound `M` on ‖ζ'‖) | conditional on `M`; no uniform region | `region_of_zero_zetaCont` (`zetaCont`, `deriv zetaCont`); `region_hyps_of_zero` | conditional (per-zero) |
+
+## Wave 48 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `zeta_zero_free` (ZetaZeroFree; β ≤ 1 − 27/(256 Kg g), `Kg` explicit) | zeros of `TDLean.Zeta.zetaCont` with β > 0, \|g\| ≥ 2; `Kg g ≤ 5488 e⁴ (log(\|g\|+3)+12)⁹` | `ZetaZeroFree.zeta_zero_free_zetaCont`, `Kg_le`, `zeta_zero_free_region` | exact; unconditional |
+| MoreZeros `chk35 … chk49` (`vm_compute` of the CheapSign pipeline) | `decide +kernel` on 10-term blocks of `ISum2`, chained (`run`, `chain`) | `MoreZeros.xir_35_neg … xir_49_neg`, `Zfun_signs` | exact (kernel-checked) |
+| sign alternation ⇒ zeros (not in Rocq `MoreZeros.v`) | `ZeroCounting.alternation_zeros`, `Set.encard` | `MoreZeros.zeros_26_49`, `nine_le_encard_zeros` | lower bound only |
+| `dirichlet_arithmetic_progression` (CDirichletAP; prime p, primitive root g) | `{q \| q.Prime ∧ (q : ZMod p) = m⁻¹}` infinite | `CDirichletAP.dirichlet_ap_infinite`, `dirichlet_ap_noroot`, `dirichlet_ap_modEq` | exact; prime moduli only |
+| `BfnT_ne0_unif`, `gext_holo_strip` (BfnUniform; `deln` box radii, `compact_P3`) | `IsCompact.exists_thickening_subset_open` | `BfnUniform.BfnT_ne0_thickening`, `zF_ne0_unif`, `gext_holo_strip_gNewman` | exact (qualitative δ) |
+| `gN z` (NewmanGN; limit of `LTN z 0 n`, `Re z > 0`) | `TDLean.PNT.gNewman z`; `Tendsto` in real `T` | `NewmanGN.gN_eq_gext`, `gN_eq_gNewman'`, `gN_zero_eq_gext` | exact; also at z = 0 |
+| `Pinf z` (XiHadamardLocal; limit of Hadamard partial products) | `hadProd ρ` (`tprod`) | `XiHadamardLocal.Pinf_eq_hadProd`, `local_H_eq_exp`, `xi_hadamard_global` | exact; local ⇒ global |

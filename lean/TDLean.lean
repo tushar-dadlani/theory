@@ -1185,6 +1185,14 @@ import TDLean.Symbols.Point
 import TDLean.Symbols.Primes
 import TDLean.Symbols.Triangle
 
+-- Spectral theory -- wave 48 of `spectral-theory/`
+import TDLean.Spectral.BfnUniform
+import TDLean.Spectral.CDirichletAP
+import TDLean.Spectral.MoreZeros
+import TDLean.Spectral.NewmanGN
+import TDLean.Spectral.XiHadamardLocal
+import TDLean.Spectral.ZetaZeroFree
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1217,3 +1225,4 @@ import TDLean.Audit.SpectralWave45
 import TDLean.Audit.SpectralWave46
 import TDLean.Audit.SpectralWave47
 import TDLean.Audit.SymbolsWave1
+import TDLean.Audit.SpectralWave48

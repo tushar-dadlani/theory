@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. **Wave 42**: 14 files — 98 results. **Wave 43**: 7 files — 50 results. **Wave 44**: 13 files — 97 results. **Wave 45**: 10 files — 120 results. **Wave 46**: 12 files — 99 results. **Wave 47**: 11 files — 88 results. Together 974 files and 9,731 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. **Wave 42**: 14 files — 98 results. **Wave 43**: 7 files — 50 results. **Wave 44**: 13 files — 97 results. **Wave 45**: 10 files — 120 results. **Wave 46**: 12 files — 99 results. **Wave 47**: 11 files — 88 results. **Wave 48**: 6 files — 61 results. Together 980 files and 9,792 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -765,6 +765,23 @@ holomorphically to an open set containing Re z ≥ 0 and is the repository's `gN
 Re ψ(z) ≤ 3 + ½log(1+(Im z)²) on 0 < Re z ≤ 1; the class sum diverges at 1⁺ (Rocq: lower bound
 only). Stale headers: `XiHlowRelax`'s "Hlow unproved" (`XiHlow`), `XiTMSelect`'s "axiom-clean"
 (Rocq's `sig_forall_dec`).
+
+## Wave 48 findings
+
+**A genuine, unconditional zero-free region, uniform in the height** (`ZetaZeroFree`): every zero
+β + ig of ζ with β > 0, |g| ≥ 3 has β ≤ 1 − c/log⁹|g| (`zeta_zero_free_region`, c ≈ 1.7·10⁻¹⁷;
+Rocq: β ≤ 1 − 27/(256 Kg g), the log⁹ shape is Lean's `Kg_le`). Far from de la Vallée Poussin's
+c/log|t|, so no classical PNT error term, but the first region to the left of Re s = 1 with an
+explicit width (wave 47's `ZeroFreeRegion` is per-zero only). **At least nine zeros of ζ(½+it) in
+(0, 49)** (`MoreZeros.nine_le_encard_zeros`): Rocq's `MoreZeros.v` proves five signs of Ξ and no
+zero; a sixth sign at t = 31.5 (beyond Rocq) separates the zeros near 30.42 and 32.94, and the
+alternation gives the zeros (`zeros_26_49`). Kernel-checked by `decide +kernel` in 10-term blocks
+(~33 min build here). **Dirichlet's theorem, prime moduli only** (`CDirichletAP`): the title
+claims arithmetic progressions in general; composite moduli are proved nowhere in the repository;
+the primitive-root hypotheses are superfluous (`dirichlet_ap_noroot`). **Hadamard glued**
+(`XiHadamardLocal.xi_hadamard_global`): the Rocq header leaves the local-to-global step open; every
+local cofactor is the restriction of e^{A+Bz}. A qualitative zero-free box near Re s = 1 for ζ itself
+(`BfnUniform.zF_ne0_unif`), and Newman's limit gN = gext = gNewman including z = 0 (`NewmanGN`).
 
 ## Not yet
 
