@@ -904,6 +904,23 @@ import TDLean.Spectral.SpectralReflectionBridge
 import TDLean.Spectral.XMomentSum
 import TDLean.Spectral.ZetaZeroQuadruple
 
+-- Spectral theory -- wave 31 of `spectral-theory/`
+import TDLean.Spectral.CCauchyFull
+import TDLean.Spectral.CRemovableExtDom
+import TDLean.Spectral.CSquareNoZero
+import TDLean.Spectral.CoherenceSingularity
+import TDLean.Spectral.CriticalLine
+import TDLean.Spectral.ExplicitFormulaMainTerm
+import TDLean.Spectral.ExplicitFormulaPoleZero
+import TDLean.Spectral.IntervalGint
+import TDLean.Spectral.NewmanNearAxis
+import TDLean.Spectral.PerronEdge
+import TDLean.Spectral.PerronVertical
+import TDLean.Spectral.PsiXDeriv3
+import TDLean.Spectral.WeilPositivityReduction
+import TDLean.Spectral.ZetaCompleted
+import TDLean.Spectral.ZetaCriticalLine
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -918,3 +935,4 @@ import TDLean.Audit.SpectralWave27
 import TDLean.Audit.SpectralWave28
 import TDLean.Audit.SpectralWave29
 import TDLean.Audit.SpectralWave30
+import TDLean.Audit.SpectralWave31

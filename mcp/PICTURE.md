@@ -6,7 +6,7 @@ result to the results that use it, transitively reduced to the curated rungs in
 `mcp/ladders.json`. Green: kernel-checked with only propext, Classical.choice and
 Quot.sound. Grey dashed: not formalized yet.
 
-Library: 16929 declarations in 858 modules; 16929 kernel-checked.
+Library: 17164 declarations in 874 modules; 17164 kernel-checked.
 
 ## The theory map
 
@@ -127,13 +127,13 @@ flowchart BT
   t106{{"Zero"}}:::mathlib
   t1 -->|extends| t106
   t1 -->|extends| t0
-  t4 -->|extends| t15
   t4 -->|extends| t5
+  t4 -->|extends| t15
   t5 -->|extends| t23
-  t6 -->|extends| t26
   t6 -->|extends| t5
-  t7 -->|extends| t36
+  t6 -->|extends| t26
   t7 -->|extends| t5
+  t7 -->|extends| t36
   t8 -->|extends| t5
   t8 -->|extends| t37
   t11 -->|extends| t7
@@ -143,18 +143,18 @@ flowchart BT
   t23 -->|extends| t25
   t25 -->|extends| t32
   t25 -->|extends| t24
-  t26 -->|extends| t24
   t26 -->|extends| t106
-  t28 -->|extends| t25
+  t26 -->|extends| t24
   t28 -->|extends| t29
-  t29 -->|extends| t1
+  t28 -->|extends| t25
   t29 -->|extends| t26
-  t30 -->|extends| t1
+  t29 -->|extends| t1
   t30 -->|extends| t21
+  t30 -->|extends| t1
   t33 -->|extends| t34
   t36 -->|extends| t37
-  t37 -->|extends| t23
   t37 -->|extends| t28
+  t37 -->|extends| t23
   c0["Float.nearest<br/><i></i>"]:::decl
   c0 -->|construction| t40
   c1["Float.strassenR<br/><i>ℝ Fin 2 Fin 2 Fin 2 Fin 7</i>"]:::decl
@@ -497,181 +497,183 @@ flowchart BT
   c164 -->|construction| t78
   c165["Spectral.IntervalCos.Icos_pt<br/><i></i>"]:::decl
   c165 -->|construction| t78
-  c166["Spectral.IntervalLn.Iln_bisect<br/><i></i>"]:::decl
+  c166["Spectral.IntervalGint.Ipi<br/><i></i>"]:::decl
   c166 -->|construction| t78
-  c167["Spectral.IntervalLnSeries.Ilfun<br/><i></i>"]:::decl
+  c167["Spectral.IntervalLn.Iln_bisect<br/><i></i>"]:::decl
   c167 -->|construction| t78
-  c168["Spectral.IntervalLnSeries.Ilnstep<br/><i></i>"]:::decl
+  c168["Spectral.IntervalLnSeries.Ilfun<br/><i></i>"]:::decl
   c168 -->|construction| t78
-  c169["Spectral.IntervalLnSeries.Ilntab<br/><i></i>"]:::decl
+  c169["Spectral.IntervalLnSeries.Ilnstep<br/><i></i>"]:::decl
   c169 -->|construction| t78
-  c170(["Spectral.InvLimit.InvLim"]):::concept
-  c170 -->|instance| t33
+  c170["Spectral.IntervalLnSeries.Ilntab<br/><i></i>"]:::decl
+  c170 -->|construction| t78
+  c171(["Spectral.InvLimit.InvLim"]):::concept
+  c171 -->|instance| t33
   t82 -->|"cs_id"| t81
-  c171["Spectral.KappaInvariant.TerminalCS<br/><i></i>"]:::decl
-  c171 -->|construction| t82
+  c172["Spectral.KappaInvariant.TerminalCS<br/><i></i>"]:::decl
+  c172 -->|construction| t82
   t82 -->|"terminal_universal"| t81
-  c172(["Spectral.KappaInvariant.ClosedSystem"]):::concept
-  c172 -->|instance| t3
+  c173(["Spectral.KappaInvariant.ClosedSystem"]):::concept
+  c173 -->|instance| t3
   t80 -->|"cskm_base"| t81
   t82 -->|"csk_id"| t80
   t79 -->|"csf_system"| t82
-  c173["Spectral.KappaInvariant.twoCS<br/><i></i>"]:::decl
-  c173 -->|construction| t82
+  c174["Spectral.KappaInvariant.twoCS<br/><i></i>"]:::decl
+  c174 -->|construction| t82
   t83 -->|"fs_base"| t82
-  c174["Spectral.KroneckerSelfAdjoint.mat_I<br/><i></i>"]:::decl
-  c174 -->|construction| t84
-  c175["Spectral.KroneckerSelfAdjoint.mat_N<br/><i></i>"]:::decl
+  c175["Spectral.KroneckerSelfAdjoint.mat_I<br/><i></i>"]:::decl
   c175 -->|construction| t84
-  c176["Spectral.KroneckerSelfAdjoint.mat_F<br/><i></i>"]:::decl
+  c176["Spectral.KroneckerSelfAdjoint.mat_N<br/><i></i>"]:::decl
   c176 -->|construction| t84
+  c177["Spectral.KroneckerSelfAdjoint.mat_F<br/><i></i>"]:::decl
+  c177 -->|construction| t84
   t85 -->|"block11"| t84
   t85 -->|"block12"| t84
   t85 -->|"block21"| t84
   t85 -->|"block22"| t84
   t84 -->|"kronecker"| t85
   t85 -->|"blk"| t84
-  c177(["Spectral.KroneckerSelfAdjoint.Phase"]):::concept
-  c177 -->|instance| t24
-  c178["Spectral.KroneckerSelfAdjoint.dirac_operator<br/><i></i>"]:::decl
-  c178 -->|construction| t85
-  c179(["Spectral.KroneckerSelfAdjoint.Sym3"]):::concept
-  c179 -->|instance| t24
-  c180["Spectral.Landauer.e0<br/><i></i>"]:::decl
-  c180 -->|construction| t99
-  c181["Spectral.Landauer.e1<br/><i></i>"]:::decl
+  c178(["Spectral.KroneckerSelfAdjoint.Phase"]):::concept
+  c178 -->|instance| t24
+  c179["Spectral.KroneckerSelfAdjoint.dirac_operator<br/><i></i>"]:::decl
+  c179 -->|construction| t85
+  c180(["Spectral.KroneckerSelfAdjoint.Sym3"]):::concept
+  c180 -->|instance| t24
+  c181["Spectral.Landauer.e0<br/><i></i>"]:::decl
   c181 -->|construction| t99
-  c182["Spectral.LandauerQ.e0<br/><i></i>"]:::decl
-  c182 -->|construction| t103
-  c183["Spectral.LandauerQ.e1<br/><i></i>"]:::decl
+  c182["Spectral.Landauer.e1<br/><i></i>"]:::decl
+  c182 -->|construction| t99
+  c183["Spectral.LandauerQ.e0<br/><i></i>"]:::decl
   c183 -->|construction| t103
-  c184["Spectral.MassGap.E_base<br/><i></i>"]:::decl
-  c184 -->|construction| t73
-  c185["Spectral.MassGap.CubeEigen<br/><i></i>"]:::decl
-  c185 -->|construction| t72
-  c186["Spectral.MassGap.bits<br/><i></i>"]:::decl
-  c186 -->|construction| t102
-  c187(["Spectral.ObserverTriad.Role"]):::concept
-  c187 -->|instance| t14
-  c188(["Spectral.OddTower.Sym1"]):::concept
+  c184["Spectral.LandauerQ.e1<br/><i></i>"]:::decl
+  c184 -->|construction| t103
+  c185["Spectral.MassGap.E_base<br/><i></i>"]:::decl
+  c185 -->|construction| t73
+  c186["Spectral.MassGap.CubeEigen<br/><i></i>"]:::decl
+  c186 -->|construction| t72
+  c187["Spectral.MassGap.bits<br/><i></i>"]:::decl
+  c187 -->|construction| t102
+  c188(["Spectral.ObserverTriad.Role"]):::concept
   c188 -->|instance| t14
-  c189(["Spectral.OddTower.Sym3"]):::concept
+  c189(["Spectral.OddTower.Sym1"]):::concept
   c189 -->|instance| t14
   c190(["Spectral.OddTower.Sym3"]):::concept
-  c190 -->|instance| t24
-  c191(["WithZero (Multiplicative (ZMod 2))"]):::concept
-  c191 -->|instance| t14
-  c192(["Spectral.OddTower.Sym5"]):::concept
+  c190 -->|instance| t14
+  c191(["Spectral.OddTower.Sym3"]):::concept
+  c191 -->|instance| t24
+  c192(["WithZero (Multiplicative (ZMod 2))"]):::concept
   c192 -->|instance| t14
-  c193(["Spectral.OddTower.Sym7"]):::concept
+  c193(["Spectral.OddTower.Sym5"]):::concept
   c193 -->|instance| t14
-  c194(["Spectral.PadicIntegers.Zp p"]):::concept
-  c194 -->|instance| t7
-  c195["Spectral.PrimorialInfinity.primorial_infinity<br/><i></i>"]:::decl
-  c195 -->|construction| t87
-  c196(["Spectral.ProfiniteInteger.Zhat"]):::concept
-  c196 -->|instance| t106
+  c194(["Spectral.OddTower.Sym7"]):::concept
+  c194 -->|instance| t14
+  c195(["Spectral.PadicIntegers.Zp p"]):::concept
+  c195 -->|instance| t7
+  c196["Spectral.PrimorialInfinity.primorial_infinity<br/><i></i>"]:::decl
+  c196 -->|construction| t87
   c197(["Spectral.ProfiniteInteger.Zhat"]):::concept
-  c197 -->|instance| t32
+  c197 -->|instance| t106
   c198(["Spectral.ProfiniteInteger.Zhat"]):::concept
-  c198 -->|instance| t0
+  c198 -->|instance| t32
   c199(["Spectral.ProfiniteInteger.Zhat"]):::concept
-  c199 -->|instance| t24
-  c200["Spectral.R2PrimePowerSplit.base<br/><i></i>"]:::decl
-  c200 -->|construction| t77
-  c201["Spectral.RiemannInt.phi_sequence<br/><i>a b</i>"]:::decl
-  c201 -->|construction| t88
-  c202["Spectral.RiemannInt.psi_sequence<br/><i>a b</i>"]:::decl
+  c199 -->|instance| t0
+  c200(["Spectral.ProfiniteInteger.Zhat"]):::concept
+  c200 -->|instance| t24
+  c201["Spectral.R2PrimePowerSplit.base<br/><i></i>"]:::decl
+  c201 -->|construction| t77
+  c202["Spectral.RiemannInt.phi_sequence<br/><i>a b</i>"]:::decl
   c202 -->|construction| t88
-  c203["Spectral.RiemannInt.constStep<br/><i>a b</i>"]:::decl
+  c203["Spectral.RiemannInt.psi_sequence<br/><i>a b</i>"]:::decl
   c203 -->|construction| t88
-  c204["Spectral.RiemannSumGeneral.gridStep<br/><i>a b</i>"]:::decl
+  c204["Spectral.RiemannInt.constStep<br/><i>a b</i>"]:::decl
   c204 -->|construction| t88
-  c205["Spectral.SpectralAlgebra.rv_zero<br/><i></i>"]:::decl
-  c205 -->|construction| t91
+  c205["Spectral.RiemannSumGeneral.gridStep<br/><i>a b</i>"]:::decl
+  c205 -->|construction| t88
+  c206["Spectral.SpectralAlgebra.rv_zero<br/><i></i>"]:::decl
+  c206 -->|construction| t91
   t90 -->|"ha_basis"| t91
-  c206["Spectral.SpectralAlgebra.epsHalf<br/><i></i>"]:::decl
-  c206 -->|construction| t89
+  c207["Spectral.SpectralAlgebra.epsHalf<br/><i></i>"]:::decl
+  c207 -->|construction| t89
   t93 -->|"derive_axioms"| t92
   t95 -->|"prism"| t94
-  c207["Spectral.SpectralPrism.ZERO<br/><i></i>"]:::decl
-  c207 -->|construction| t94
-  c208["Spectral.SpectralPrism.REAL<br/><i></i>"]:::decl
+  c208["Spectral.SpectralPrism.ZERO<br/><i></i>"]:::decl
   c208 -->|construction| t94
-  c209["Spectral.SpectralPrism.IMAG<br/><i></i>"]:::decl
+  c209["Spectral.SpectralPrism.REAL<br/><i></i>"]:::decl
   c209 -->|construction| t94
-  c210["Spectral.SpectralPrism.DIAG<br/><i></i>"]:::decl
+  c210["Spectral.SpectralPrism.IMAG<br/><i></i>"]:::decl
   c210 -->|construction| t94
-  c211["Spectral.SpectralPrism.FP1<br/><i></i>"]:::decl
-  c211 -->|construction| t95
-  c212["Spectral.SpectralPrism.FP2<br/><i></i>"]:::decl
+  c211["Spectral.SpectralPrism.DIAG<br/><i></i>"]:::decl
+  c211 -->|construction| t94
+  c212["Spectral.SpectralPrism.FP1<br/><i></i>"]:::decl
   c212 -->|construction| t95
-  c213["Spectral.SpectralPrism.FP3<br/><i></i>"]:::decl
+  c213["Spectral.SpectralPrism.FP2<br/><i></i>"]:::decl
   c213 -->|construction| t95
-  c214["Spectral.SpectralPrism.FP4<br/><i></i>"]:::decl
+  c214["Spectral.SpectralPrism.FP3<br/><i></i>"]:::decl
   c214 -->|construction| t95
-  c215["Spectral.SpectralPrism.FP5<br/><i></i>"]:::decl
+  c215["Spectral.SpectralPrism.FP4<br/><i></i>"]:::decl
   c215 -->|construction| t95
-  c216["Spectral.SpectralPrism.FP6<br/><i></i>"]:::decl
+  c216["Spectral.SpectralPrism.FP5<br/><i></i>"]:::decl
   c216 -->|construction| t95
-  c217["Spectral.SpectralPrism.FP7<br/><i></i>"]:::decl
+  c217["Spectral.SpectralPrism.FP6<br/><i></i>"]:::decl
   c217 -->|construction| t95
-  c218["Spectral.SpectralTripleRH.clifford_t<br/><i></i>"]:::decl
-  c218 -->|construction| t96
-  c219["Spectral.SpectralTripleRH.riemann_F0<br/><i></i>"]:::decl
-  c219 -->|construction| t97
-  c220["Spectral.SpectralTripleRH.riemann_triple<br/><i></i>"]:::decl
-  c220 -->|construction| t98
-  c221["Spectral.SpectralTripleRH.critical_line_depth<br/><i></i>"]:::decl
-  c221 -->|construction| t96
-  c222(["Spectral.StandingWaveSpectrum.Q"]):::concept
-  c222 -->|instance| t35
+  c218["Spectral.SpectralPrism.FP7<br/><i></i>"]:::decl
+  c218 -->|construction| t95
+  c219["Spectral.SpectralTripleRH.clifford_t<br/><i></i>"]:::decl
+  c219 -->|construction| t96
+  c220["Spectral.SpectralTripleRH.riemann_F0<br/><i></i>"]:::decl
+  c220 -->|construction| t97
+  c221["Spectral.SpectralTripleRH.riemann_triple<br/><i></i>"]:::decl
+  c221 -->|construction| t98
+  c222["Spectral.SpectralTripleRH.critical_line_depth<br/><i></i>"]:::decl
+  c222 -->|construction| t96
   c223(["Spectral.StandingWaveSpectrum.Q"]):::concept
-  c223 -->|instance| t14
-  c224["Spectral.StandingWaveSpectrum.ZERO<br/><i></i>"]:::decl
-  c224 -->|construction| t99
-  c225["Spectral.StandingWaveSpectrum.REAL<br/><i></i>"]:::decl
+  c223 -->|instance| t35
+  c224(["Spectral.StandingWaveSpectrum.Q"]):::concept
+  c224 -->|instance| t14
+  c225["Spectral.StandingWaveSpectrum.ZERO<br/><i></i>"]:::decl
   c225 -->|construction| t99
-  c226["Spectral.StandingWaveSpectrum.IMAG<br/><i></i>"]:::decl
+  c226["Spectral.StandingWaveSpectrum.REAL<br/><i></i>"]:::decl
   c226 -->|construction| t99
-  c227["Spectral.StandingWaveSpectrum.DIAG<br/><i></i>"]:::decl
+  c227["Spectral.StandingWaveSpectrum.IMAG<br/><i></i>"]:::decl
   c227 -->|construction| t99
-  c228["Spectral.TowerConstruction.GodelianOne<br/><i></i>"]:::decl
-  c228 -->|construction| t73
-  c229["Spectral.TowerConstruction.emptyFS<br/><i></i>"]:::decl
+  c228["Spectral.StandingWaveSpectrum.DIAG<br/><i></i>"]:::decl
+  c228 -->|construction| t99
+  c229["Spectral.TowerConstruction.GodelianOne<br/><i></i>"]:::decl
   c229 -->|construction| t73
-  c230(["Spectral.TriadicSpectral.TPhase"]):::concept
-  c230 -->|instance| t35
-  c231(["Spectral.TriadicSpectral.SymOp"]):::concept
+  c230["Spectral.TowerConstruction.emptyFS<br/><i></i>"]:::decl
+  c230 -->|construction| t73
+  c231(["Spectral.TriadicSpectral.TPhase"]):::concept
   c231 -->|instance| t35
-  c232(["Spectral.TriadicSpectral.CertType"]):::concept
+  c232(["Spectral.TriadicSpectral.SymOp"]):::concept
   c232 -->|instance| t35
-  c233(["Spectral.WalshHadamard.P3"]):::concept
+  c233(["Spectral.TriadicSpectral.CertType"]):::concept
   c233 -->|instance| t35
-  c234["Spectral.WalshHadamard.zero3<br/><i></i>"]:::decl
-  c234 -->|construction| t102
-  c235(["Spectral.WalshHadamard.P3"]):::concept
-  c235 -->|instance| t14
-  c236["Spectral.WalshHadamard.DIAG<br/><i></i>"]:::decl
-  c236 -->|construction| t102
-  c237(["Spectral.WalshHadamardHilbertQ.Sq"]):::concept
-  c237 -->|instance| t35
-  c238["Spectral.WalshHadamardHilbertQ.ZS<br/><i></i>"]:::decl
-  c238 -->|construction| t103
-  c239["Spectral.WalshHadamardHilbertQ.RS<br/><i></i>"]:::decl
+  c234(["Spectral.WalshHadamard.P3"]):::concept
+  c234 -->|instance| t35
+  c235["Spectral.WalshHadamard.zero3<br/><i></i>"]:::decl
+  c235 -->|construction| t102
+  c236(["Spectral.WalshHadamard.P3"]):::concept
+  c236 -->|instance| t14
+  c237["Spectral.WalshHadamard.DIAG<br/><i></i>"]:::decl
+  c237 -->|construction| t102
+  c238(["Spectral.WalshHadamardHilbertQ.Sq"]):::concept
+  c238 -->|instance| t35
+  c239["Spectral.WalshHadamardHilbertQ.ZS<br/><i></i>"]:::decl
   c239 -->|construction| t103
-  c240["Spectral.WalshHadamardHilbertQ.IS<br/><i></i>"]:::decl
+  c240["Spectral.WalshHadamardHilbertQ.RS<br/><i></i>"]:::decl
   c240 -->|construction| t103
-  c241["Spectral.WalshHadamardHilbertQ.DS<br/><i></i>"]:::decl
+  c241["Spectral.WalshHadamardHilbertQ.IS<br/><i></i>"]:::decl
   c241 -->|construction| t103
-  c242(["Spectral.WalshHadamardHilbertQ.Sq"]):::concept
-  c242 -->|instance| t14
-  c243(["Spectral.ZmodMultMonoid.Up p"]):::concept
-  c243 -->|instance| t24
-  c244(["Spectral.ZmodMultMonoid.Rp p"]):::concept
+  c242["Spectral.WalshHadamardHilbertQ.DS<br/><i></i>"]:::decl
+  c242 -->|construction| t103
+  c243(["Spectral.WalshHadamardHilbertQ.Sq"]):::concept
+  c243 -->|instance| t14
+  c244(["Spectral.ZmodMultMonoid.Up p"]):::concept
   c244 -->|instance| t24
-  c245(["Spectral.ZmodMultMonoid.Up p"]):::concept
-  c245 -->|instance| t14
+  c245(["Spectral.ZmodMultMonoid.Rp p"]):::concept
+  c245 -->|instance| t24
+  c246(["Spectral.ZmodMultMonoid.Up p"]):::concept
+  c246 -->|instance| t14
   classDef ours fill:#d4e4f7,stroke:#2a4f7a
   classDef mathlib fill:#f7ecd4,stroke:#a73
   classDef decl fill:#d4f7d4,stroke:#2a7a2a
@@ -700,7 +702,7 @@ flowchart BT
   a9["<b>Omega</b> · 146<br/><i>for every</i> Fintype, CommRing, Field<br/><i>about</i> Polynomial, Real, Finset.univ, Real.logb"]:::area
   a10["<b>Operator</b> · 109<br/><i>about</i> Complex, PNat, AddSubgroup.zmultiples, PNat.val"]:::area
   a11["<b>PNT</b> · 105<br/><i>about</i> Real, Complex, Complex.ofReal, MeasureTheory.MeasureSpace.volume"]:::area
-  a12["<b>Spectral</b> · 15091<br/><i>for every</i> NeZero, Fintype, Fact<br/><i>about</i> Real, Complex, Nat.Prime, DFunLike.coe"]:::area
+  a12["<b>Spectral</b> · 15326<br/><i>for every</i> NeZero, Fintype, Fact<br/><i>about</i> Real, Complex, Nat.Prime, DFunLike.coe"]:::area
   a13["<b>Zeta</b> · 146<br/><i>about</i> Complex, Real, Complex.re, Complex.ofReal"]:::area
   a0 -->|33| a13
   a1 -->|13| a4
@@ -710,13 +712,13 @@ flowchart BT
   a10 -->|9| a13
   a11 -->|19| a6
   a11 -->|25| a13
-  a12 -->|53| a0
+  a12 -->|67| a0
   a12 -->|32| a5
-  a12 -->|60| a6
+  a12 -->|64| a6
   a12 -->|83| a7
   a12 -->|3| a10
   a12 -->|98| a11
-  a12 -->|369| a13
+  a12 -->|380| a13
   classDef ours fill:#d4e4f7,stroke:#2a4f7a
   classDef mathlib fill:#f7ecd4,stroke:#a73
   classDef decl fill:#d4f7d4,stroke:#2a7a2a

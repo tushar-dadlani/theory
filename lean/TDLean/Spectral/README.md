@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. Together 737 files and 7,738 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. Together 752 files and 7,831 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -490,6 +490,21 @@ rectangle integral is 2πi and equals the circle integral. Mertens' third theore
 `e^{−γ}` is still only stated; it is shown equivalent to the all-N product form and to wave 21's
 `mertens_deep_input`. Newman's left-arc integral → 0 (Rocq: in words). `IntegrandLip`'s header
 numerics are stale: `Mfin 16 (log 5) < 9`, not ≈ 190.
+
+## Wave 31 findings
+
+Nothing in wave 31 is false; RH is not proved. **`WeilPositivityReduction` is circular**: given
+`rho_zero`/`rho_onto`, its two W hypotheses hold iff its conclusion `RH ↔ WeilPositive W` does
+(`W_hyps_iff_conclusion`), a trivial W (`0` if RH else `−1`) satisfies them, and `WeilPositive` is
+non-negativity of an arbitrary functional — not Weil's quadratic form. `CoherenceSingularity`
+restates RH; its content is `ξ(1−z̄) = conj ξ(z)` and Riemann's Ξ (`xir = ξ(½+it)`, continuous,
+even, `Ξ(0) > 0`). ξ is real on the critical line and `ξ(½) > 0`; `ζ(½) < 0`, so the only real
+point of the line is not a zero (Rocq's header claims it; not proved there). The "explicit
+formula" files contain no ζ: they are rectangle residues `∮ y^s/(s−a) = 2πi y^a`, now equal to
+mathlib circle integrals, with every Rocq continuity witness unnecessary. Cauchy's interior
+formula from `DiffContOnCl` alone; `√2 M r` replaces Rocq's `4 M r` in the square no-zero lemma;
+Perron's edges as interval integrals (sharp constant 1); a kernel-checked interval enclosure
+`gint 14 (1/2) ∈ [−0.0060, −0.0059]`; Newman's near-axis arc integral → 0 as δ → 0⁺ (Rocq: claimed).
 
 ## Not yet
 

@@ -736,3 +736,20 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | rectangle `∮ y^s/s` (PerronKernel) | `2πi` in mathlib's rectangle-boundary form; `= ∮ z in C(0,R), y^z/z` | `PerronKernel.perron_rect_boundary`, `perron_rect_eq_circleIntegral` | `y > 0`, `c, U, T > 0` (transcribed form: every real `y`, no witnesses) |
 | `Srefl` / `Sbar` (SpectralReflectionBridge) | `AffineEquiv.pointReflection ℝ (1/2)` / `TDLean.Zeta.refl` | `SpectralReflectionBridge.Srefl_eq_pointReflection`, `Sbar_eq_refl` | exact |
 | `Sig i x` (XMomentSum) | `∑' n, (πk²eˣ)^i e^{−πk²eˣ}`; `Sig 0 = GPsi`, `Sig 1 = −DG`; `(Sig i)' = i·Sig i − Sig (i+1)`; stdlib `CVU` ↔ `TendstoUniformlyOn` | `XMomentSum.hasSum_Sig`, `Sig_deriv_of_gt`, `CVU_iff` | `i ≤ 4`, `x ≥ −1/2` (derivative: `x > −1/2`) |
+
+## Wave 31 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `inbox z0 r` (CSquareNoZero) | `reLm ⁻¹' Icc (Re z₀ − r) (Re z₀ + r) ∩ imLm ⁻¹' Icc (Im z₀ − r) (Im z₀ + r)`, convex; `‖f z − f z₀‖ ≤ M‖z − z₀‖ ≤ √2·M·r` | `CSquareNoZero.setOf_inbox`, `convex_inbox`, `box_mvt_lipschitz`, `box_mvt_sharp` | exact (Rocq constant `4` vs sharp `√2`) |
+| `xir t`, `crit t` (CoherenceSingularity) | Riemann's `Ξ(t)`: `TDLean.FE.xi (1/2 + t·I) = xir t`; `crit t = 1/2 + t·I` | `CoherenceSingularity.xir_eq_xi`, `crit_eq`, `xir_zero_pos` | exact |
+| `RH_XiC` (CoherenceSingularity), `Sbar` | `RiemannHypothesisXi.RiemannHypothesis` (`Iff.rfl`), `TDLean.Zeta.RiemannHypothesis`; `TDLean.Zeta.refl` | `CoherenceSingularity.RH_XiC_iff`, `RH_XiC_iff_zeta`, `Sbar_eq_refl` | exact (neither side proved) |
+| `K1 y s` (ExplicitFormulaMainTerm) | `(y : ℂ) ^ s / (s - 1)`; rectangle sum `= ∮ z in C(1, R), K1 y z` | `ExplicitFormulaMainTerm.K1_eq_cpow`, `rect_residue_pole1_eq_circleIntegral` | `y > 0` (circle form every real `y`) |
+| `KpoleC y a s` | `(y : ℂ) ^ s / (s - a)`; rectangle sum `= ∮ z in C(a, R), KpoleC y a z` | `ExplicitFormulaPoleZero.KpoleC_eq_cpow`, `rect_residue_poleC_eq_circleIntegral` | `y > 0` (circle form every real `y`) |
+| `Igint` (guarded interval `gint`) | enclosure of `IntegrandLip.gint t x`, kernel-evaluated | `IntervalGint.Igint_sound`, `gint_enclosure` | sound, `0 ≤ x` |
+| horizontal-edge `y^s/s` bound (PerronEdge) | `‖∫ x in p..q, y^(x+bi)/(x+bi)‖ ≤ \|y^q − y^p\|/(\|b\| log y)` | `PerronEdge.horiz_edge_bound_cpow`, `horiz_edge_bound_sharp` | `y > 1`, `b ≠ 0`; Rocq's factor `2` is an artifact (sharp: `1`) |
+| `Vraw y c T`, `Vperron` (PerronVertical); right edge `= Ci · Vraw` | `∫ t in −T..T, y^(c+ti)/(c+ti)`; `(2πi)⁻¹ ∫_{c−iT}^{c+iT} y^s/s = Vperron` | `PerronVertical.Vraw_eq_integral`, `right_edge_eq_integral`, `right_edge_div_two_pi_I` | `y > 0`, `c ≠ 0`; every real `T` (Rocq: `T > 0`) |
+| `D1G … D4G` (PsiXDeriv3) | `iteratedDeriv k GPsi` (`GPsi x = ψ(eˣ)`), `k = 1…4`; `\|GPsi^{(k)} e^{x/4}\| ≤ B_k` | `PsiXDeriv3.iteratedDeriv_GPsi`, `iteratedDeriv_GPsi_Qe_bound` | `x > −1/2` (bounds: `x ≥ 0`) |
+| `line_defect z` (`(2 Re z − 1)²`) | `dist z (1 − z̄) ^ 2` (`TDLean.Zeta.refl`) | `WeilPositivityReduction.line_defect_eq_dist_sq` | exact |
+| `WeilPositive` (Section, arbitrary `Wform`) | `∀ f, 0 ≤ Wform f`; not Weil's form, unproved | `WeilPositivityReduction.W_hyps_iff_conclusion` | circular: hyps ⇔ conclusion |
+| `Rpower PI (-(s/2)) * Gam (s/2) * zeta_cont s` (`s > 1`) | `TDLean.FE.completedZeta s` | `ZetaCompleted.zeta_completed_eq_completedZeta` | cond: real `s > 1` |
