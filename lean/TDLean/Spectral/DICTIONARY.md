@@ -959,3 +959,17 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | Hadamard factorisation of `ξ` (Rocq: only `ξ = H_N · Pprod_N`) | `ξ z = exp (A + B z) * ∏' n, Efac z ρₙ` | `XiProdFactor.xi_hadamard`, `xi_hadamard_exists` (for `TDLean.FE.xi`) | proved (beyond Rocq) |
 | `Zfun` (XirSignZ.v), Hardy's `Z(t) = Re(Uvec t · ζ(½+it))`, `Uvec = A/\|A\|` | no mathlib Hardy `Z`; `Uvec t = π^{−it/2}Γ(¼+it/2)/\|Γ(¼+it/2)\|` (`= e^{iθ(t)}`) | `XirSignZ.Uvec_eq_cpow`, `Uvec_mul_zF_eq` (product real), `abs_Zfun` (`\|Z\| = \|zetaCont(½+it)\|`) | exact |
 | `xir t = −cpos t · Zfun t` (Ξ vs Hardy Z) | `TDLean.FE.Zline` (= Ξ, not Hardy's `Z`; opposite sign) | `XirSignZ.xir_sign_Z`, `Zline_eq_neg_cpos_mul_Zfun`; `cpos_pos` | exact |
+
+## Wave 45 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `CriticalDepth.expit d = exp d / (1 + exp d)` / `logit s = ln (s/(1−s))` | `Real.sigmoid`; `logitOrderIso : Set.Ioo 0 1 ≃o ℝ` | `CriticalDepth.expit_eq_sigmoid`, `logitOrderIso` | exact |
+| `CListProdBound.prodR f l` | `(l.map f).prod` (and `XiProdFactor.Wlist l z = (l.map (Efac z)).prod`) | `CListProdBound.prodR_eq_prod`, `Wlist_eq_prod` | exact |
+| class sum `CDirichletClass.Ares p m σ` diverging at `1⁺` (Dirichlet, prime modulus) | `{q | q.Prime ∧ (q : ZMod p) = a}.Infinite` (shape of banned `Nat.setOf_prime_and_eq_mod_infinite`) | `CClassPartial.class_sum_tendsto_atTop`, `setOf_prime_and_eq_mod_infinite` | exact (prime `p` only) |
+| `theta t` (GammaArg) | `−(t/2) log π + arg Γ(¼ + it/2)` in `Real.Angle` (Riemann–Siegel θ mod 2π) | `GammaArg.theta_eq_arg_Gamma`, `theta_angle` | cond: `t ≥ 0` |
+| `refl1 z` (ZetaWindowCount) | `1 − starRingEnd ℂ z` | `ZetaWindowCount.refl1_eq` | exact |
+| ζ'/ζ ↔ ξ'/ξ bridge (ExplicitFormulaXiZetaBridge header) | `logDeriv zetaCont = logDeriv XiC − 1/z − 1/(z−1) + ½ log π − ½ logDeriv Γ (z/2)` | `ExplicitFormulaXiZetaBridge.logDeriv_zetaCont_eq` | cond: `Re z > 0`, `z ≠ 1`, `ζ z ≠ 0` |
+| `Hseq rho N z` (`XiC z · (Pprod N)⁻¹`, XiProdLimit) | `→ exp (A + B z)` off the zeros (Hadamard cofactor) | `XiProdLimit.Hseq_tendsto_hadamard`, `Hseq_limit_eq` | pointwise, `z ∉ range ρ` |
+| `rsh M`, `Ttl M` (XiTailProd tail of the zero enumeration) | `n ↦ ρ (n + (M+1))`; `∑' n, ‖ρ (n+M+1)‖⁻²`; tail limit `hadProd (rsh M)` | `XiTailProd.rsh_eq_shift`, `Ttl_eq_tsum`, `hadProd_head_tail`, `tail_tendstoUniformlyOn` | exact |
+| `xi_zero_outside` (no list holds all ξ zeros) | `¬ Bornology.IsBounded {z \| XiC z = 0}` | `XiInfinitelyManyZeros.xi_zeros_not_bounded` | exact (beyond Rocq) |

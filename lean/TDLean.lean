@@ -1139,6 +1139,18 @@ import TDLean.Spectral.ZetaNeg19
 import TDLean.Spectral.ZetaOpenStrip
 import TDLean.Spectral.ZetaStripConfinement
 
+-- Spectral theory -- wave 45 of `spectral-theory/`
+import TDLean.Spectral.CClassPartial
+import TDLean.Spectral.CLPhiBounded
+import TDLean.Spectral.CListProdBound
+import TDLean.Spectral.CriticalDepth
+import TDLean.Spectral.ExplicitFormulaXiZetaBridge
+import TDLean.Spectral.GammaArg
+import TDLean.Spectral.XiInfinitelyManyZeros
+import TDLean.Spectral.XiProdLimit
+import TDLean.Spectral.XiTailProd
+import TDLean.Spectral.ZetaWindowCount
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1167,3 +1179,4 @@ import TDLean.Audit.SpectralWave41
 import TDLean.Audit.SpectralWave42
 import TDLean.Audit.SpectralWave43
 import TDLean.Audit.SpectralWave44
+import TDLean.Audit.SpectralWave45

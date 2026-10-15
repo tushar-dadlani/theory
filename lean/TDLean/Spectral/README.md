@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. **Wave 42**: 14 files — 98 results. **Wave 43**: 7 files — 50 results. **Wave 44**: 13 files — 97 results. Together 941 files and 9,424 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. **Wave 42**: 14 files — 98 results. **Wave 43**: 7 files — 50 results. **Wave 44**: 13 files — 97 results. **Wave 45**: 10 files — 120 results. Together 951 files and 9,544 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -253,7 +253,8 @@ reciprocity (Gauss and Jacobi sums came in waves 18–22; cubic reciprocity in w
 Nothing in wave 14 is false. A second, independent proof of Jacobi's two-squares formula
 along the Rocq route (`R2Jacobi.jacobi_two_squares_card`); `DirichletAP` proves the residue
 class 1 for every modulus, elementarily via cyclotomic polynomials (Dirichlet's theorem for a
-general class is not proved, in Rocq or Lean; mathlib's is in the banned `LSeries.PrimesInAP`);
+general class is not proved there; for prime moduli it is proved in wave 45, without the banned
+`LSeries.PrimesInAP`);
 `ζ(s)² = Σ τ(n) n^{−s}`; `Σ_{d∣n} |μ(d)| = 2^ω(n)`; Liouville `λ ∗ 1 = 1_squares` (the PNT
 equivalent "mean of λ → 0" is a definition only); DFT inversion as mathlib's `ZMod.dft`;
 holomorphic logarithms of entire zero-free functions; products of absolutely convergent
@@ -403,7 +404,7 @@ The Euler product at s = 1 diverges (Rocq: claimed only). Jensen's one-zero form
 (`RiemannPsi.Psi_eq_psiNat`). Frobenius in `ℤ[ω]/(q)` for inert q: `x^q = x̄` and `x^(q²−1) = 1`
 (`CEisensteinInertFermat.inert_fermat_mk`; Rocq's `5 ≤ q` is unused). `CDirichletClass` turns a
 divergence hypothesis on the class sum into infinitely many primes `≡ m⁻¹ (mod p)`; the
-hypothesis is not proved, so this is not Dirichlet's theorem. `EulerProductAssembly` takes no
+hypothesis is not proved there, so this is not Dirichlet's theorem (it is proved in wave 45). `EulerProductAssembly` takes no
 limit and never uses primality; at the actual primes `euler_prod = p#/φ(p#)`.
 
 ## Wave 25 findings
@@ -687,7 +688,7 @@ Re s ≥ 1, `Σ χ(n)n^{−s}` converges to a nonzero limit; standard axioms, no
 Rocq proves it only when χ² is non-principal; the χ² = χ₀ case is closed for t ≠ 0 by
 `L(s,χ²) = (1 − p^{−s})ζ(s)` and for t = 0 by the hyperbola-method `L(1,χ) ≠ 0` for real χ
 (wave 23). This is the analytic input to Dirichlet's theorem for prime moduli; primes in
-progressions are not derived here. −L'/L = Φ(s,χ) as mathlib's `logDeriv` on Re s > 1.
+progressions are derived in wave 45. −L'/L = Φ(s,χ) as mathlib's `logDeriv` on Re s > 1.
 **ξ = hadProd ρ · H** with `hadProd ρ = ∏(1 − z/ρₙ)e^{z/ρₙ}` entire (locally uniform `HasProd`,
 zeros exactly the ρₙ, multiplicities matched) and H entire and nowhere zero
 (`XiHadamardProd.xi_eq_hadProd_mul`); `H = e^{A+Bz}` is NOT proved (needs a minimum-modulus bound
@@ -714,6 +715,22 @@ repository's `FE.Zline` ("Z") is Ξ, opposite in sign to Hardy's Z. ζ zeros lie
 the "collapse" theorems hold unconditionally on (14,15), (15,22), (22,26); the "conditional"
 strip-confinement headers are stale. Rocq's `digamma` is `dG/Γ` for an arbitrary `dG` (a ring
 identity); L(1,χ) ≠ 0 for every χ ≠ 1 mod p in mathlib form; `ζ(−19) = −B₂₀/20`.
+
+## Wave 45 findings
+
+**Dirichlet's theorem for prime moduli**, unconditionally: for p prime and p ∤ a,
+`{q | q.Prime ∧ q ≡ a [MOD p]}.Infinite` (`CClassPartial.primes_modEq_infinite`; also the
+`ZMod p` form `setOf_prime_and_eq_mod_infinite`; standard axioms; mathlib's `LSeries.PrimesInAP`
+is not imported, directly or transitively). Route: the class sum Σ_{q≡a} Λ(q)q^{−σ} =
+Re[(p−1)⁻¹ Σ_χ χ̄(a)Φ(σ,χ)]; the principal term → +∞ as σ → 1⁺ (`CLPhi0Lower`) while each
+non-principal Φ(σ,χ) → −L'(1,χ)/L(1,χ) finite (`CLPhiBounded.Phichi_tendsto`, using
+L(1,χ) ≠ 0 from wave 43), so the class sum diverges and `CDirichletClass.class_primes_infinite`
+applies. Composite moduli are not covered. The explicit-formula bridge
+`ζ'/ζ = ξ'/ξ − 1/z − 1/(z−1) + ½log π − ½(Γ'/Γ)(z/2)` on Re z > 0 (Rocq: announced); the
+Riemann–Siegel θ modulo 2π; zeros of ζ in a unit window at height t: finite, at most
+O(log t) (an upper bound only; ≥ 1 at t = 14.5 from the kernel-checked zero). The ξ-product
+cofactor sequence → e^{A+Bz}; head × tail factorisation. `CriticalDepth` restates RH in a logit
+coordinate (unproved).
 
 ## Not yet
 
