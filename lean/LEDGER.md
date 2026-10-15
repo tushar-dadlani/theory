@@ -479,6 +479,57 @@ and that constrains primes (`Primes.prime_mod_six`). Likewise the "triadic natur
   `spectral-theory/` and `millennium-problems/`, which import `00-foundations/ClosedSystems.v`.
   `ClosedSystems.v:77 terminal_universal` is an `Axiom` although `fun _ => tt` proves it.
 
+### 3.5 `crypto/` and `number-systems/` — Number theory wave 2
+
+Modules `TDLean/NumberTheory/{CRTIdempotents,TrialDivision,RSA,CyclicDistance}`, guards in
+`TDLean/Audit/NumberTheoryWave2.lean`. Both directories were surveyed in full (8 + 25 files);
+each finding below was re-checked against the source, numeric ones by computation.
+
+**Headline finding: `crypto/` contains no cryptography.** `RSA.v` never states
+`m^(ed) ≡ m (mod n)` (its headlines repackage `vanishing_unit` and excluded middle); no
+factoriser proves its output nontrivial or any complexity bound; the SHA-256 "break" attaches a
+phase tag to a value. `number-systems/` is mostly residues mod 6/12/72 under field vocabulary,
+already covered by `NumberTheory/{AxialPrimalityConjecture,DiagonalPrimalityConjecture,
+KroneckerBridge,PAdelicRing}`.
+
+| Lean | Coq oracle | Verdict | Note |
+|---|---|---|---|
+| `RSA.rsa_correct`, `rsa_correct_totient`, `rsa_decrypt_encrypt` | — (`RSA.v` has none) | **absent-in-Coq (overtake)** | `(m^e)^d ≡ m (mod pq)` for EVERY `m`, coprime to `pq` or not, with `ed ≡ 1 (mod lcm(p−1, q−1))`; the `φ` form is a corollary. Fermat per prime + CRT. |
+| `CRTIdempotents.BEZOUT_IDEMPOTENT_STRUCTURE` | `BezoutIdempotents.v:299` | **strengthened** | Rocq rests on `Parameter p q`, 3 axioms on them, and `Parameter inv_Np_mod_p/inv_Nq_mod_q` with `Axiom inv_*_correct` (the inverses are assumed). Here the inverses are `(q : ZMod p)⁻¹.val`, proved. |
+| `CRTIdempotents.idempotent_structure_mod_n`, `crt_reconstruct_unique` | — | **absent-in-Coq** | Rocq checks every identity mod `p` and mod `q` only; here mod `pq`: `e² = e`, `e_p + e_q = 1`, `e_p e_q = 0`, and reconstruction is unique below `pq`. |
+| `TrialDivision.smallest_divisor_eq_minFac`, `smallest_divisor_prime` | `triadic_semiprime_factorizer.v:80,90` | **strengthened** | The Rocq trial division is `Nat.minFac` (`n ≥ 1`), so its output is the least prime factor; Rocq's `prime_smallest_divisor` (Admitted) and `factor_correct` follow. `triadic_factorizer_classical.v`'s `least_div_from`/`f` are the same function verbatim (duplicate). |
+| `TrialDivision.f_minimality_false`, `f_ordered_false`, `minimality_composite` | `triadic_factorizer_classical.v:127,139` (Admitted) | **corrected** | `fst(f n)² ≤ n` and `fst ≤ snd` for `n ≥ 4`: false at every prime `≥ 5` (`f 5 = (5, 1)`). True for composite `n`. |
+| `TrialDivision.liouville_iff`, `liouville_semiprime`, `semiprime_i_phase_false` | `triadic_factorizer_classical.v:341, :377` (Admitted) | **corrected** | `liouville n n = true ↔ Ω(n)` even. `semiprime_i_phase`'s hypothesis (both parts of `f n` are `≥ 2`) means "composite", not "semiprime": false at `8 = 2·4`. True for `pq`. |
+| `TrialDivision.prime_gcd_trivial_false`, `prime_gcd_trivial` | `PrimeFactorizationTriadic.v:206` (Admitted) | **corrected** | Assumes only `p ≥ 2`: false at `p = 6, k = 1` (`gcd(3, 6) = 3`). True for prime `p` and any `a`. File banner: "ZERO Admitted". |
+| `CyclicDistance.cyclic_dist_shift_invariant_false`, `cyclic_dist_shift_invariant(_mod)` | `OneCompositionalRing.v:232`, `MetricInvariantRings.v:80` (Admitted) | **corrected** | Translation invariance for all `a, b`: false (`m = 2, a = 0, b = 3`: `1 ≠ 0`, truncated subtraction). Both capstones rest on it. True for reduced inputs, via the distance on `ZMod m`. |
+| `CyclicDistance.one_tenth_not_dyadic` | `tdfloat_ieee_resolution.v:176` ("proved modulo 1 admit") | **confirmed** | `2ⁿ = 10p` is impossible as `2` is a unit mod `5`. |
+| `TrialDivision.prime_mod3`, `prime_sq_mod3_is_1` | `triadic_sqrt_factor.v:246, :266` | **confirmed-but-trivial** | |
+
+**False, inconsistent or broken, not ported** (re-checked by hand):
+
+- **Inconsistent.** `crypto/triadic_sha256_analysis.v:254 Axiom sha256_not_homomorphism` says the
+  identity is not multiplicative mod `n` for every `n`; at `n = 0` (`a mod 0 = a`) it is, so the
+  axiom proves `False`.
+- **Wrong executable code.** `number-systems/BigIntArith.v`: `sub_bits_nat` computes `1 − 0 = 0`
+  (it drops the top bit even when no overflow bit was produced); `div_step` shifts with
+  `partial ++ [false]`, which on an LSB-first list appends a high zero rather than shifting, so
+  `big_div_mod` is wrong on 300 of 351 cases with `a < 27`, `0 < b < 14` (e.g. `2 mod 3 = 1`);
+  transliterated and run. Its Admitted `sub_bits_via_twos_complement`, `sub_uses_n_strand`,
+  `div_step_remainder_bound` are false (the file's own comments say so); banner "ZERO Admitted".
+- **False Admitted lemmas, already flagged in their own comments.** `set_field_closure.v:220,
+  233, 241, 251` (false at `n = 0`, as in §3.4's `set_witnessing.v`).
+  `crypto/triadic_sqrt_factor.v : sqrt_3step_correct` is false for non-prime inputs the statement
+  allows (`n = 27`), and `triadic_sqrt_factor` takes the factor `q` as input (circular).
+- **Misnamed.** `OneCompositionalRing.v:55 Axiom p_prime : p >= 2` (and `q_prime`, `r_prime`) assume
+  `≥ 2`, not primality. `arithmetic_field_conjecture.v`'s "conjecture" is the proved fact that
+  primes `> 3` are coprime to 12. `NaturalField.v` never claims field axioms (ℤ/6 is not a field);
+  `set_field_closure.v` calls ℤ/2 × ℤ/3 "the field F". `CyclomaticIdempotents.v` has no
+  cyclotomic content, `octonion_kernel_octree.v` no octonion multiplication.
+- **Untrusted base.** `nat_as_gen_obj.v:41 Axiom zero_witness : MapOperator Nat` (inhabits a
+  coinductive type that is empty in the set model); `IntervalEquiv.v:17 Axiom
+  predicate_extensionality`; `QInterval`/`RInterval`/`NatInterval` declare classical axioms
+  (`classic_q`, `classic_r`, `classic_nat`, `Q_dense_in_R`).
+
 ---
 
 ## 4. Complete structure vs curated bundle

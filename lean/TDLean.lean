@@ -1193,6 +1193,12 @@ import TDLean.Spectral.NewmanGN
 import TDLean.Spectral.XiHadamardLocal
 import TDLean.Spectral.ZetaZeroFree
 
+-- Number theory -- wave 2 (crypto/ and number-systems/)
+import TDLean.NumberTheory.CRTIdempotents
+import TDLean.NumberTheory.CyclicDistance
+import TDLean.NumberTheory.RSA
+import TDLean.NumberTheory.TrialDivision
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1226,3 +1232,4 @@ import TDLean.Audit.SpectralWave46
 import TDLean.Audit.SpectralWave47
 import TDLean.Audit.SymbolsWave1
 import TDLean.Audit.SpectralWave48
+import TDLean.Audit.NumberTheoryWave2

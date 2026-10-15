@@ -80,3 +80,17 @@ the product of the first k), `GaussianPrimesCorollary.prime_splits_iff` (p split
 p mod 4 ≠ 3, via Fermat's two squares), `TriadicPrimes.phase_prod_eq` (the n-factor phase
 law), `KroneckerBridge.kron72_bijective_fin72`, `ThreePadicSuff.field_full_not_periodic`
 (6 is the least period), `AdelicCompleteness.decode_train`.
+
+## Wave 2 — `crypto/` and `number-systems/`
+
+Four more modules, from directories outside `number-theory/` (LEDGER.md §3.5). Neither
+directory contains much number theory; these are the results worth having, several of them
+stated by no Rocq file.
+
+| Module | Content |
+|---|---|
+| `RSA` | **RSA is correct for every message** `m`, coprime to `n = pq` or not, with `ed ≡ 1 (mod lcm(p−1, q−1))`. `crypto/RSA.v` never states it. |
+| `CRTIdempotents` | `BezoutIdempotents.v` without its 5 axioms and 4 parameters; the idempotent identities mod `pq` itself, and uniqueness of the reconstruction. |
+| `TrialDivision` | The Rocq trial division is `Nat.minFac`; Liouville's recursion is `(−1)^Ω`; `f_minimality`, `f_ordered`, `semiprime_i_phase`, `prime_gcd_trivial` refuted and corrected. |
+| `CyclicDistance` | `cyclic_dist_shift_invariant` refuted (unreduced inputs) and corrected via `ZMod m`; `1/10` is not dyadic. |
+
