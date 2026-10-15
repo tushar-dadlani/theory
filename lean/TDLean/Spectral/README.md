@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. **Wave 42**: 14 files — 98 results. **Wave 43**: 7 files — 50 results. **Wave 44**: 13 files — 97 results. **Wave 45**: 10 files — 120 results. Together 951 files and 9,544 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. **Wave 42**: 14 files — 98 results. **Wave 43**: 7 files — 50 results. **Wave 44**: 13 files — 97 results. **Wave 45**: 10 files — 120 results. **Wave 46**: 12 files — 99 results. Together 963 files and 9,643 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -731,6 +731,23 @@ Riemann–Siegel θ modulo 2π; zeros of ζ in a unit window at height t: finite
 O(log t) (an upper bound only; ≥ 1 at t = 14.5 from the kernel-checked zero). The ξ-product
 cofactor sequence → e^{A+Bz}; head × tail factorisation. `CriticalDepth` restates RH in a logit
 coordinate (unproved).
+
+## Wave 46 findings
+
+Nothing in wave 46 is false; RH is not proved. **ξ'/ξ and ζ'/ζ as sums over the zeros**: for
+any enumeration ρ there is B with `B + Σ_{n≤N}[1/(z−ρₙ) + 1/ρₙ] → ξ'/ξ(z)` wherever ξ(z) ≠ 0
+(`ExplicitFormulaXiLogDeriv.logDeriv_XiC_hadamard`, from `xi_hadamard` + `hadProd_logDeriv`), and
+ζ'/ζ in the same terms on Re z > 0, z ≠ 1 (`logDeriv_zetaCont_hadamard`); B is not computed.
+**N(T) = O(T log T)**: the zeros of ζ with 0 < Re < 1, 3 ≤ Im ≤ T number at most
+`(22/log(11/9)) T log T` (`ZetaNTBound.NSet_ncard_le_T_log_T`; upper bound only, no asymptotic).
+**`ZeroFreeOpt` proves no zero-free region**: its content is real arithmetic (`quartic_opt`, sharp)
+and a region assumed as a hypothesis; the repository still has only ζ ≠ 0 on Re ≥ 1, and
+`DepthBound`'s sub-strip is per disc, not uniform in height. Kernel-checked
+`5.048 ≤ θ(26) ≤ 5.084` (Riemann–Siegel θ, `ThetaEnclose`; ~10 s, 500 arctan terms over ℚ). The
+digamma series `ψ(z) = −1/z − γ − Σ'…` on Re z > 0; the ξ product's minimum-modulus bound on good
+circles (`XiProdLower`); the cofactors `Hcof N → e^{A+Bz}` for every z, zeros included (Rocq:
+open); the least modulus of a zero of ξ is attained and exceeds 2; Φ(s,χ) bounded uniformly in
+χ near s = 1.
 
 ## Not yet
 

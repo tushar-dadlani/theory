@@ -1151,6 +1151,20 @@ import TDLean.Spectral.XiProdLimit
 import TDLean.Spectral.XiTailProd
 import TDLean.Spectral.ZetaWindowCount
 
+-- Spectral theory -- wave 46 of `spectral-theory/`
+import TDLean.Spectral.CLPhiUniform
+import TDLean.Spectral.DepthBound
+import TDLean.Spectral.DigammaSeries
+import TDLean.Spectral.ExplicitFormulaXiLogDeriv
+import TDLean.Spectral.ThetaEnclose
+import TDLean.Spectral.XiHcof
+import TDLean.Spectral.XiProdLower
+import TDLean.Spectral.XiRmin
+import TDLean.Spectral.XiTMHolo
+import TDLean.Spectral.ZSign
+import TDLean.Spectral.ZeroFreeOpt
+import TDLean.Spectral.ZetaNTBound
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1180,3 +1194,4 @@ import TDLean.Audit.SpectralWave42
 import TDLean.Audit.SpectralWave43
 import TDLean.Audit.SpectralWave44
 import TDLean.Audit.SpectralWave45
+import TDLean.Audit.SpectralWave46

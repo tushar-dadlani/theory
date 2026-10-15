@@ -973,3 +973,18 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `Hseq rho N z` (`XiC z · (Pprod N)⁻¹`, XiProdLimit) | `→ exp (A + B z)` off the zeros (Hadamard cofactor) | `XiProdLimit.Hseq_tendsto_hadamard`, `Hseq_limit_eq` | pointwise, `z ∉ range ρ` |
 | `rsh M`, `Ttl M` (XiTailProd tail of the zero enumeration) | `n ↦ ρ (n + (M+1))`; `∑' n, ‖ρ (n+M+1)‖⁻²`; tail limit `hadProd (rsh M)` | `XiTailProd.rsh_eq_shift`, `Ttl_eq_tsum`, `hadProd_head_tail`, `tail_tendstoUniformlyOn` | exact |
 | `xi_zero_outside` (no list holds all ξ zeros) | `¬ Bornology.IsBounded {z \| XiC z = 0}` | `XiInfinitelyManyZeros.xi_zeros_not_bounded` | exact (beyond Rocq) |
+
+## Wave 46 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `DigammaSeries.digamma_series` (`digamma z dG = −(1/z + γ + Sderiv z)`) | `logDeriv Complex.Gamma z = −(z⁻¹ + γ + Σ' gterm k z)` (`= Complex.digamma`, not imported) | `DigammaSeries.logDeriv_Gamma_eq_series`, `hasSum_logDeriv_Gamma` | exact on `Re z > 0` |
+| `ExplicitFormulaXiLogDeriv.XiC_logderiv` (ξ'/ξ via the four factors, `Re z > 1`) | `logDeriv XiC z = B + Σₙ [1/(z−ρₙ) + 1/ρₙ]` (partial sums, any `ZeroEnum ρ`) | `ExplicitFormulaXiLogDeriv.logDeriv_XiC_hadamard`, `logDeriv_zetaCont_hadamard` | exact off the zeros; `B` not computed |
+| `Itheta pr M Ma tq n` (ThetaEnclose; rational interval for `theta`) | `theta tq ∈ Set.Icc ilo ihi`; `θ(26) ∈ [5.048, 5.084]`, `≡ −13 log π + arg Γ(¼+13i)` mod 2π | `ThetaEnclose.Itheta_sound_mem`, `theta_26_bounds` (`decide +kernel`), `theta_26_angle` | exact, `tq > 0`, `n ≥ 1` |
+| `ZeroEnumG rho Gseq`, `Hcof rho Gseq N` (XiHcof; packaged cofactors, entire cofactor) | `Hcof N = H · hadProd (rsh ρ N)` on all of `ℂ`; `Hcof N z → exp (A + B z)` for every `z` | `XiHcof.zeroEnumG_of_zeroEnum`, `Hcof_eq_tail`, `Hcof_tendsto` | exact; `ZeroEnumG` satisfiable from any `ZeroEnum` |
+| `LBexp rr del K` bound on `Pw` (XiProdLower; min. modulus on a good circle) | `exp (LBexp rr del K) ≤ ‖hadProd ρ w‖`; `‖e^{A+Bw}‖ · exp LBexp ≤ ‖ξ w‖` | `XiProdLower.xi_prod_lower_hadProd`, `xi_prod_lower_circle_uncond`, `cofactor_upper_circle` | cond: `‖w‖ = rr` on the circle of `xi_good_radius` |
+| `rmin` (sup of lower bounds of zero moduli) | `sInf (‖·‖ '' {z | ξ z = 0})` = `‖xiEnum 0‖` | `XiRmin.rmin_eq_sInf`, `rmin_eq_norm_xiEnum_zero` | exact (attained; `2 < rmin`) |
+| `TM` (tail product limit, `proj1_sig`) | `hadProd (rsh ρ M)` = `∏'ₙ Efac z (ρ (M+n+1))` | `XiTMHolo.TM_eq_hadProd` | exact |
+| `IZ` (interval `cos θ·Re ζ − sin θ·Im ζ`) | encloses `XirSignZ.Zfun t` (Hardy's `Z`), `t ≥ 0` | `ZSign.IZ_sound`, `IZ_sound_zetaCont` | one-way (soundness) |
+| `ZetaNTBound.WM T` (monotone majorant of `Wbnd`) | `ZetaNTBound.WM`; `WM T ≤ 11 log T / log (11/9)` | `ZetaNTBound.Wbnd_le_WM`, `WM_le_log` | exact (T ≥ 3) |
+| zero lists `zF z = 0, 0 < Re < 1, 3 ≤ Im ≤ T` (N(T) upper bound) | `ZetaNTBound.NSet T ⊆ ℂ` over `TDLean.Zeta.zetaCont`, `Set.ncard` | `ZetaNTBound.mem_NSet_iff`, `NSet_ncard_le_T_log_T` | exact; upper bound O(T log T) only |
