@@ -932,3 +932,15 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `ZeroEnum rho` (XiZeroEnum.v; enumeration of ξ's zeros with multiplicity, a hypothesis in Rocq) | `XiZeroEnum.ZeroEnum`; witness `xiEnum : ℕ → ℂ`, `Set.range rho = {z \| XiC z = 0}` | `zeroEnum_exists` (sorted by modulus), `ZeroEnum.range_eq`, `ZeroEnum.tendsto` (clause 2 ↔ `Tendsto ‖rho ·‖ atTop atTop`) | exact; hypothesis now constructed |
 | `takeN rho N` (XiZeroEnum.v) | `(List.range N).map rho`; `∑ i ∈ Finset.range N, g (rho i) = sumlist g (takeN rho N)` | `sum_range_eq_sumlist` | exact |
 | `invmod`/`Aser` dyadic sums at ξ (XiSumBounds.v) | `∑ x ∈ t, ‖x‖⁻¹` / `∑' ρ : {ξ ρ = 0 ∧ 2^K ≤ ‖ρ‖}, ‖ρ‖⁻²` | `xi_finset_inv1`, `xi_tsum_tail` (constant 642) | exact |
+
+## Wave 43 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `GammaCNe0.Pc Lf z = z·Cexpf(γz)·Cexpf(Lf z)` (Section-parametrised reciprocal Weierstrass factor) | `(Complex.Gamma z)⁻¹` for `Lf = GammaCLogSum.Lf` | `GammaCNe0.Pc_final_eq_inv_Gamma` | exact on `Re z > 0` |
+| `zeta_ext (-17)` | `-(bernoulli 18)/18 = -43867/14364`; `TDLean.FE.zetaFE (-17)` | `ZetaNeg17.zeta_ext_neg17_bernoulli`, `ZetaNeg17.zetaFE_neg17` | exact |
+| `LFun p g A (mkC 1 t) <> C0` (CLLineNonzero; Rocq needs `χ²` non-principal) | `LFun p g A ⟨1, t⟩ ≠ 0` for every non-principal `χ` mod prime `p`, every `t`; mathlib form: for `χ : DirichletCharacter ℂ p`, `χ ≠ 1`, `Re s ≥ 1`, partial sums of `Σ χ(n) n^{−s}` tend to a nonzero limit | `CLLineNonzero.LFun_line_nonzero_all`, `LFun_ne_zero_of_one_le_re`, `dirichletCharacter_line_ne_zero`, `exists_tendsto_ne_zero` | unconditional (beyond Rocq); `χ²=χ₀, t=0` via `HyperbolaUpper.Lchi1_ne0` |
+| `is_Cderiv LFun s (Copp (Cmul Phichi LFun))` (CLLogDeriv) | `HasDerivAt (LFun p g A) (−Phi·L) s`; `logDeriv (LFun p g A) s = −Phichi`; `Phi = −L'/L` | `CLLogDeriv.LFun_logderiv`, `logDeriv_LFun`, `Phichi_eq_neg_logDeriv_LFun` | `Re s > 1`, χ non-principal |
+| `Efac z rho` (XiHadamardProd) | `(1 - z * rho⁻¹) * Complex.exp (z * rho⁻¹)` = `CWeierFactor.weierFactor1 (z / rho)` | `XiHadamardProd.Efac_eq_weierFactor1` | exact |
+| `Pprod (fun n => Efac z (rho n))` limit (`hadamard_prod_cv`) | `hadProd rho z := ∏' n, Efac z (rho n)` (`HasProd`, locally uniform on `ℂ`, entire) | `XiHadamardProd.hadProd_tendsto`, `hadProd_hasProdLocallyUniformlyOn` | exact for every `ZeroEnum rho` (`zeroEnum_hadSeq`) |
+| `minmod l d` (XiZeroModulus) | `min d (min over l of ‖c‖)` (structural recursion) | `XiZeroModulus.minmod_le_in`, `minmod_le_default` | exact |

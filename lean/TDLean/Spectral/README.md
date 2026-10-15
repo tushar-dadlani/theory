@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. **Wave 42**: 14 files — 98 results. Together 921 files and 9,277 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. **Wave 42**: 14 files — 98 results. **Wave 43**: 7 files — 50 results. Together 928 files and 9,327 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -678,6 +678,23 @@ existing Lean results along the Rocq route.
 The 3-4-1 inequality for L-functions, `1 ≤ ‖L(a,1)‖³‖L(a+ib,χ)‖⁴‖L(a+2ib,χ²)‖` for a > 1 and every
 Dirichlet character mod a prime (`CTwistEuler341.tfo_dirichletCharacter`) — L(1+it,χ) ≠ 0 is not
 proved. ξ(z) = 0 ↔ ζ(z) = 0 on {Re z > 0} \ {1} (`CZetaStripId`); Newman's transform is entire.
+
+## Wave 43 findings
+
+**L(s,χ) ≠ 0 on Re s ≥ 1 for every non-principal Dirichlet character χ mod a prime p**,
+unconditionally (`CLLineNonzero.exists_tendsto_ne_zero`: for `χ : DirichletCharacter ℂ p`, χ ≠ 1,
+Re s ≥ 1, `Σ χ(n)n^{−s}` converges to a nonzero limit; standard axioms, no mathlib `LSeries`).
+Rocq proves it only when χ² is non-principal; the χ² = χ₀ case is closed for t ≠ 0 by
+`L(s,χ²) = (1 − p^{−s})ζ(s)` and for t = 0 by the hyperbola-method `L(1,χ) ≠ 0` for real χ
+(wave 23). This is the analytic input to Dirichlet's theorem for prime moduli; primes in
+progressions are not derived here. −L'/L = Φ(s,χ) as mathlib's `logDeriv` on Re s > 1.
+**ξ = hadProd ρ · H** with `hadProd ρ = ∏(1 − z/ρₙ)e^{z/ρₙ}` entire (locally uniform `HasProd`,
+zeros exactly the ρₙ, multiplicities matched) and H entire and nowhere zero
+(`XiHadamardProd.xi_eq_hadProd_mul`); `H = e^{A+Bz}` is NOT proved (needs a minimum-modulus bound
+for the product, in later Rocq files). Rocq's `hadamard_prod_cv` proves only convergence and
+assumes `Hlow`, a theorem here. ξ and ζ share zeros on Re z > 0, z ≠ 1; `ζ(−17) = −B₁₈/18`.
+Header errors: `XiLxiMajor`'s "Lxi is NOT monotone on [0, ∞)" is false (`Lxi_strictMonoOn`);
+`XiZeroModulus`'s "r0 = 1 needs low-zero numerics" is outdated (`XiHlow`).
 
 ## Not yet
 

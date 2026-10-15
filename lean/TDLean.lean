@@ -1115,6 +1115,15 @@ import TDLean.Spectral.XiSumBounds
 import TDLean.Spectral.XiZeroEnum
 import TDLean.Spectral.ZetaNeg15
 
+-- Spectral theory -- wave 43 of `spectral-theory/`
+import TDLean.Spectral.CLLineNonzero
+import TDLean.Spectral.CLLogDeriv
+import TDLean.Spectral.GammaCNe0
+import TDLean.Spectral.XiHadamardProd
+import TDLean.Spectral.XiLxiMajor
+import TDLean.Spectral.XiZeroModulus
+import TDLean.Spectral.ZetaNeg17
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1141,3 +1150,4 @@ import TDLean.Audit.SpectralWave39
 import TDLean.Audit.SpectralWave40
 import TDLean.Audit.SpectralWave41
 import TDLean.Audit.SpectralWave42
+import TDLean.Audit.SpectralWave43

@@ -29,10 +29,9 @@
 
   FINDINGS. The definition is consistent (`zeroEnum_exists`); it is not a finite enumeration
   (`|rho n| → ∞` forces infinitely many distinct values, matching `xi_zeros_infinite`). The
-  extra hypothesis `∀ n, 1 ≤ |rho n|` of `enum_sum_bound` is true for `ξ` (every zero has
-  `|Im ρ| > 14`) but that is not proved in this repository, so `enum_sum_bound` cannot yet be
-  applied to the constructed enumeration; `enum_sum_bound_filter` and `ZeroEnum.summable`
-  avoid it. "With multiplicity" is meant in the peel sense (prefix divisibility); the
+  extra hypothesis `∀ n, 1 ≤ |rho n|` of `enum_sum_bound` holds for every `ZeroEnum`: every
+  zero of `ξ` has `‖z‖ > 2` (`XiHlow`; see `XiZeroModulus.enum_Hlow`).
+  `enum_sum_bound_filter` and `ZeroEnum.summable` do not need it. "With multiplicity" is meant in the peel sense (prefix divisibility); the
   identification of the number of repetitions with the analytic order is not stated here.
   Nothing about where the zeros lie (no RH content). The Rocq file is choice-free; the Lean
   construction uses `Classical.choice`. Axioms: `[propext, Classical.choice, Quot.sound]`.
