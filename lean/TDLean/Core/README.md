@@ -35,11 +35,29 @@ removal certificate supplied as data. It imports no mathlib, and every declarati
   headlines could be moved to L0 the same way.
 * **Positivity has consequences.** There is no empty collection, so `n − n` has no removal
   certificate (`removal_nonempty_iff` is strict), and exact division or a zero remainder cannot
-  be stated as a `Removal`. Division with remainder in this setting needs either an empty
-  collection or a separate exact case.
+  be stated as a `Removal`. Division with remainder therefore has separate certificate shapes
+  for quotient 0 and remainder 0 (below).
+
+## Division with remainder (`DivisionCore.lean`, `Division.lean`)
+
+Positivity is kept (no empty collection), so a division of `A` by `D` is one of three
+certificates, all structure: `under` (a removal of `A` from `D`: quotient 0), `exact Q`
+(`A ≅ Q × D`: remainder 0), `withRem Q R` (`A ≅ (Q × D) ⊕ R` plus a removal of `R` from `D`,
+the structural `R < D`). `DivisionCore` imports no mathlib and is L0, with `13 = 2·5 + 3`,
+`3 ÷ 5` and `10 ÷ 5` as certificates built from the core's own thirteen-point split.
+
+| Result | Statement | Tier |
+|---|---|---|
+| `Division.spec` | every certificate's quotient and remainder counts are `Nat`'s `/` and `%` | L1 |
+| `Division.unique`, `Division.shape_eq` | so they do not depend on the certificate, and the shape is fixed by the counts | L1 |
+| `divide`, `divide_spec` | a computable division algorithm for every `A`, `D`, returning the matchings (built from `finSumFinEquiv`, `finProdFinEquiv`) | L1 |
+| `divide_thirteen_five` | the algorithm run in the kernel: `13 = 2 · 5 + 3` | L1 |
+
+`divide` and the hand-written certificate for `13 ÷ 5` use different matchings (the algorithm
+fills rows first and puts the remainder last; the core's split removes the first three points),
+and `Division.unique` is what makes them agree.
 
 ## Still open (from the core's LIMITS)
 
-Division with remainder, unique factorisation, and a removal *search* procedure (removal is
-supplied, not found). Cardinality invariance and remainder independence are proved here at L1;
-an L0 proof (pigeonhole on `Fin` without `Fintype`) is possible but not done.
+Unique factorisation, and a removal *search* procedure (removal is supplied, not found).
+Cardinality invariance and remainder independence are proved here at L1; an L0 proof (pigeonhole on `Fin` without `Fintype`) is possible but not done.

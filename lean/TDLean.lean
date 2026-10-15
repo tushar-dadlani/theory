@@ -1203,6 +1203,10 @@ import TDLean.NumberTheory.TrialDivision
 import TDLean.Core.ArithmeticCore
 import TDLean.Core.Bridge
 
+-- Constructive arithmetic core -- division with remainder
+import TDLean.Core.Division
+import TDLean.Core.DivisionCore
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1238,3 +1242,4 @@ import TDLean.Audit.SymbolsWave1
 import TDLean.Audit.SpectralWave48
 import TDLean.Audit.NumberTheoryWave2
 import TDLean.Audit.CoreWave1
+import TDLean.Audit.CoreWave2

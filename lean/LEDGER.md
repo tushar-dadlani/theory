@@ -542,7 +542,11 @@ links it to mathlib and closes two items of its LIMITS list at L1: cardinality i
 the primes a structural characterisation, `prime_iff_no_grid` (prime size ⇔ ≥ 2 points and no
 matching onto a grid of two collections with ≥ 2 points each), which is the honest form of the
 "primes from symbols" that §3.4 found missing from the Rocq ladder. The ℤ/6 CRT table and the
-Fano plane (`7 = 2³ − 1`) are explicit L0 matchings there. Overview: `TDLean/Core/README.md`.
+Fano plane (`7 = 2³ − 1`) are explicit L0 matchings there. Overview: `TDLean/Core/README.md`. Division with remainder
+(`Core/DivisionCore`, `Core/Division`, guards `Audit/CoreWave2`), keeping positivity: three
+certificate shapes (`under` / `exact` / `withRem`, the bound `R < D` being a removal of `R` from
+`D`); every certificate computes `Nat`'s `/` and `%` (`Division.spec`, hence uniqueness), and
+`divide` is a computable algorithm producing the matchings for every `A`, `D`.
 
 ---
 
