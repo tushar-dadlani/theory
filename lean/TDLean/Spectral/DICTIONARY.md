@@ -944,3 +944,18 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `Efac z rho` (XiHadamardProd) | `(1 - z * rho⁻¹) * Complex.exp (z * rho⁻¹)` = `CWeierFactor.weierFactor1 (z / rho)` | `XiHadamardProd.Efac_eq_weierFactor1` | exact |
 | `Pprod (fun n => Efac z (rho n))` limit (`hadamard_prod_cv`) | `hadProd rho z := ∏' n, Efac z (rho n)` (`HasProd`, locally uniform on `ℂ`, entire) | `XiHadamardProd.hadProd_tendsto`, `hadProd_hasProdLocallyUniformlyOn` | exact for every `ZeroEnum rho` (`zeroEnum_hadSeq`) |
 | `minmod l d` (XiZeroModulus) | `min d (min over l of ‖c‖)` (structural recursion) | `XiZeroModulus.minmod_le_in`, `minmod_le_default` | exact |
+
+## Wave 44 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `lterm ρ z n` (CSpecDet) | `(z - ρₙ)⁻¹ + ρₙ⁻¹`; partial sums → `logDeriv (hadProd ρ) z` | `CSpecDet.logDeriv_Pprod`, `CSpecDet.hadProd_logDeriv` | exact (finite `N`); limit cond: `HadSeq ρ`, `z ∉ {ρₙ}` |
+| `Phichi p g 0 s` (principal `χ₀`) | `Phi s − log p · p^{−s}/(1 − p^{−s})` = `−logDeriv zetaCont s − …` | `CLPrincipalLogDeriv.Phichi_zero_eq`, `Phichi_zero_eq_logDeriv_zeta` | cond: `p` prime, `g` primitive root, `Re s > 1` |
+| `digamma w dG` (ExplicitFormulaDigamma, `dG · (GammaC w)⁻¹`) | `logDeriv Complex.Gamma w` (= mathlib's `Complex.digamma w`, not imported: its file pulls in banned `Gamma.Deligne`) | `ExplicitFormulaDigamma.digamma_eq_logDeriv`, `digamma_GammaC`, `logDeriv_Gamma_half` | `Re w > 0`, `dG = Γ'(w)` (any `dG`: just `dG/GammaC w`) |
+| `LambdaC w = Cpw π (−w/2) · GammaC(w/2) · zetaC w` (ZetaStripConfinement) | `π^{−w/2} Γ(w/2) ζ(w)` (`cpow`, `Complex.Gamma`, `TDLean.Zeta.zetaCont`) | `ZetaStripConfinement.LambdaC_completion_strip` | `Re w > 0`, `w ≠ 1` (Rocq: `Re w > 1`) |
+| `ccollapses (ceta_partial (crit t))` at a sign change of `xir` (CritLineZeroCollapse) | `ζ(½+it) = 0 ∧ Σ_{i<N} (−1)^i (i+1)^{−(½+it)} → 0` | `CritLineZeroCollapse.crit_sign_change_gives_zeta_eta`; unconditional `three_zero_collapses` | conditional on `xir a·xir b < 0`; discharged on (14,15), (15,22), (22,26) |
+| `XiProdFactor.Wlist l z`, `Slist l` (list Weierstrass product, `∑ ρ⁻¹`) | `∏_{ρ∈l} Efac z ρ`, `∑_{ρ∈l} ρ⁻¹`; `Wlist (takeN ρ (N+1)) = Pprod_N` | `XiProdFactor.Wlist_takeN`, `prodfac_Wlist` | exact |
+| `hadamard_prod_unif` (ε–N uniform convergence on `‖z‖ ≤ Rr`) | `TendstoUniformlyOn F P atTop (closedBall 0 Rr)` | `XiHadamardUnif.hadamard_prod_unif_iff`, `hadProd_tendstoUniformlyOn` | exact |
+| Hadamard factorisation of `ξ` (Rocq: only `ξ = H_N · Pprod_N`) | `ξ z = exp (A + B z) * ∏' n, Efac z ρₙ` | `XiProdFactor.xi_hadamard`, `xi_hadamard_exists` (for `TDLean.FE.xi`) | proved (beyond Rocq) |
+| `Zfun` (XirSignZ.v), Hardy's `Z(t) = Re(Uvec t · ζ(½+it))`, `Uvec = A/\|A\|` | no mathlib Hardy `Z`; `Uvec t = π^{−it/2}Γ(¼+it/2)/\|Γ(¼+it/2)\|` (`= e^{iθ(t)}`) | `XirSignZ.Uvec_eq_cpow`, `Uvec_mul_zF_eq` (product real), `abs_Zfun` (`\|Z\| = \|zetaCont(½+it)\|`) | exact |
+| `xir t = −cpos t · Zfun t` (Ξ vs Hardy Z) | `TDLean.FE.Zline` (= Ξ, not Hardy's `Z`; opposite sign) | `XirSignZ.xir_sign_Z`, `Zline_eq_neg_cpos_mul_Zfun`; `cpos_pos` | exact |

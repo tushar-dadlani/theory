@@ -1124,6 +1124,21 @@ import TDLean.Spectral.XiLxiMajor
 import TDLean.Spectral.XiZeroModulus
 import TDLean.Spectral.ZetaNeg17
 
+-- Spectral theory -- wave 44 of `spectral-theory/`
+import TDLean.Spectral.CEfacLower
+import TDLean.Spectral.CLPrincipalLogDeriv
+import TDLean.Spectral.CSpecDet
+import TDLean.Spectral.CritLineZeroCollapse
+import TDLean.Spectral.ExplicitFormulaDigamma
+import TDLean.Spectral.LFunOne
+import TDLean.Spectral.XiFiniteSubQuad
+import TDLean.Spectral.XiHadamardUnif
+import TDLean.Spectral.XiProdFactor
+import TDLean.Spectral.XirSignZ
+import TDLean.Spectral.ZetaNeg19
+import TDLean.Spectral.ZetaOpenStrip
+import TDLean.Spectral.ZetaStripConfinement
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1151,3 +1166,4 @@ import TDLean.Audit.SpectralWave40
 import TDLean.Audit.SpectralWave41
 import TDLean.Audit.SpectralWave42
 import TDLean.Audit.SpectralWave43
+import TDLean.Audit.SpectralWave44

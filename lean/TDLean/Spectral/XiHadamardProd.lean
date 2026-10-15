@@ -31,12 +31,10 @@
     `zeroEnum_tail_large` (past the prefix that peels the disc `‖z‖ < R`, every term has
     modulus `≥ R`), proved by uniqueness of the order of vanishing.
 
-  WHAT IS MISSING for Hadamard's `ξ(z) = e^{A + Bz} hadProd ρ z`: that the zero-free entire
-  `H` is `exp` of a polynomial of degree `≤ 1`. That needs (i) a global holomorphic logarithm
-  of `H` and (ii) a growth bound `Re log H = O(‖z‖^{1+ε})`, i.e. a LOWER bound on
-  `‖hadProd ρ‖` on suitable circles (minimum-modulus / Cartan-type estimate), combined with
-  `XiLnBound`/Borel–Carathéodory. (ii) is not in the repository (the Rocq chain does it in
-  later files: `XiHadamardUnif`, `XiProdLower`, `XiHadamardOrderOne`, …).
+  NOT IN THIS FILE: Hadamard's `ξ(z) = e^{A + Bz} hadProd ρ z`, i.e. that the zero-free entire
+  `H` is `exp` of a polynomial of degree `≤ 1`. It is proved downstream as
+  `XiProdFactor.xi_hadamard` (split the zeros at `2R`, maximum principle on the finite part,
+  dominated convergence on the tail, then Borel–Carathéodory), with no minimum-modulus estimate.
 
   FINDINGS. All Rocq results true as stated; `Hlow` is not vacuous and is in fact a theorem
   for every enumeration (`zeroEnum_hadSeq`). The header is accurate (pointwise convergence
@@ -422,7 +420,7 @@ theorem cofactor_unique {rho : ℕ → ℂ} (h : HadSeq rho) {R : ℝ} {Q1 Q2 : 
 
 /-- **Weierstrass factorisation of `ξ` along any enumeration of its zeros**:
 `ξ = hadProd ρ · H` with `H` entire and nowhere zero. (Hadamard's theorem would add
-`H = exp (A + B z)`; that step is not proved here, see the header.) -/
+`H = exp (A + B z)`; that is `XiProdFactor.xi_hadamard`.) -/
 theorem xi_eq_hadProd_mul {rho : ℕ → ℂ} (h : ZeroEnum rho) :
     ∃ H : ℂ → ℂ, Differentiable ℂ H ∧ (∀ z, H z ≠ 0) ∧ ∀ z, XiC z = hadProd rho z * H z := by
   have hs := (zeroEnum_hadSeq h)

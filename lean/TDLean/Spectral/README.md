@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. **Wave 42**: 14 files — 98 results. **Wave 43**: 7 files — 50 results. Together 928 files and 9,327 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. **Wave 42**: 14 files — 98 results. **Wave 43**: 7 files — 50 results. **Wave 44**: 13 files — 97 results. Together 941 files and 9,424 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -695,6 +695,25 @@ for the product, in later Rocq files). Rocq's `hadamard_prod_cv` proves only con
 assumes `Hlow`, a theorem here. ξ and ζ share zeros on Re z > 0, z ≠ 1; `ζ(−17) = −B₁₈/18`.
 Header errors: `XiLxiMajor`'s "Lxi is NOT monotone on [0, ∞)" is false (`Lxi_strictMonoOn`);
 `XiZeroModulus`'s "r0 = 1 needs low-zero numerics" is outdated (`XiHlow`).
+
+## Wave 44 findings
+
+**Hadamard's factorisation of ξ**, unconditionally: for every enumeration ρ of the zeros,
+`ξ(z) = e^{A+Bz} ∏'ₙ (1 − z/ρₙ)e^{z/ρₙ}` for all z (`XiProdFactor.xi_hadamard`; for `FE.xi` along
+the modulus-sorted enumeration, `xi_hadamard_exists`; standard axioms). The proof needs no
+minimum-modulus estimate: split the zeros at |ρ| = 2R, bound the finite part by the maximum
+principle on |z| = 4R, the tail by dominated convergence, so log‖H‖ = o(R²), then
+Borel–Carathéodory. The Rocq files prove only convergence (`XiHadamardUnif`, as
+`TendstoUniformlyOn` on discs) and finite products (`XiProdFactor`, whose header claims the
+cofactor "is forced to converge" — not in the file). `XiFiniteSubQuad` is **vacuous** (the false
+`Hall` again; its conclusion is also false); its honest form `cofactor_subQuadLog` is kept.
+Log-derivative of the product: `Σ [1/(z−ρ) + 1/ρ] → logDeriv hadProd` (`CSpecDet`, which is
+misnamed — no operator or determinant); the product's lower bound off the zeros (`CEfacLower`).
+Hardy's Z identified: `Ξ(t) = −c(t)·Z(t)`, `c > 0`, `|Z(t)| = |ζ(½+it)|` (`XirSignZ`); the
+repository's `FE.Zline` ("Z") is Ξ, opposite in sign to Hardy's Z. ζ zeros lie in the open strip;
+the "collapse" theorems hold unconditionally on (14,15), (15,22), (22,26); the "conditional"
+strip-confinement headers are stale. Rocq's `digamma` is `dG/Γ` for an arbitrary `dG` (a ring
+identity); L(1,χ) ≠ 0 for every χ ≠ 1 mod p in mathlib form; `ζ(−19) = −B₂₀/20`.
 
 ## Not yet
 
