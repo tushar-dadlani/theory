@@ -692,3 +692,17 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `DPsi t` (ThetaDeriv) | `−Σ' π(n+1)² e^{−π(n+1)²t}` for `t ≥ 1/2` (else `0`); `= deriv RiemannPsi.Psi t` | `ThetaDeriv.Psi_derivable_of_gt`, `deriv_Psi`, `hasSum_dtheta` | `t > 1/2` (Rocq: `x ≥ 1`) |
 | `wkerC z u`, `TC z` (ThetaTailEntire) | `ψ(max 1 u)(max 1 u)^{z/2−1}`; `TC z = ∫ x in Ioi 1, wkerC z x = TDLean.FE.mellinTail (z/2 − 1)`, entire | `ThetaTailEntire.TC_eq_mellinTail`, `hasDerivAt_TC`, `TC_agree` | exact, every `z ∈ ℂ` |
 | `edkr r u`; `T_growth` (TGrowthBound) | `e^{−ru}`, `∫ x in Ioi 1, e^{−rx} = e^{−r}/r`; `T s ≤ (1−e^{−π})⁻¹(s/π)^{s/2}e^{−s/2}·e^{−π/2}/(π/2)` | `TGrowthBound.edkr_integral_Ioi`, `T_growth_pos` | `r > 0`; `s > 0` (Rocq: `s ≥ 1/2`) |
+
+## Wave 28 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `chiq q π = chn p π q` (CEisensteinRecInert, inert cubic reciprocity, `q ≡ 2 mod 3`) | `toQA (chiq q π) = chnMC … (q : ZMod p)` (mathlib `MulChar (ZMod p) ℤ[ω]`) | `CEisensteinRecInert.cubic_reciprocity_inert`, `cubic_reciprocity_inert_chnMC` | exact; Rocq's `5 ≤ q` dropped (`q = 2` covered) |
+| `ccong p d f g` for general `d` (CEisensteinRecInert) | `single 0 (toQA d) ∣ toAMA f − toAMA g` in `AddMonoidAlgebra ℤ[ω] (ZMod p)` | `CEisensteinRecInert.ccong_iff_dvd` | exact (`NeZero p`) |
+| `Gam 1`, `Gam (s+1)` (GammaOne, GammaRecur) | `Real.Gamma_one`, `Real.Gamma_add_one` | `GammaOne.Gam_1` (direct, no mathlib Γ), `GammaRecur.Gam_recur` (via `GammaReal.Gam_eq_Gamma`) | exact (`s > 0`) |
+| `gtailC z` (GammaTailC; `∫₁^∞ u^{z−1}e^{−u}`), `dgtailC` | `∫ t in Ioi 1, e^{−t} t^{z−1}` (upper incomplete Γ(z,1)), entire; near piece + `gtailC z = Complex.Gamma z` | `GammaTailC.gtailC_eq_integral`, `differentiable_gtailC`, `gnearC_add_gtailC` | exact; Γ split needs `Re z > 0` |
+| `cov_recip` (MellinCoV; `t = 1/u`), `rk s k` | `∫₁^B f(1/u)/u² = ∫_{1/B}^1 f` (`integral_comp_mul_deriv''`); `∫ u in Ioi 1, rk s k u = gnear (s/2) (π(k+1)²)` | `MellinCoV.cov_recip`, `recip_eq_gnear_Ioi` | cond: `f` continuous on `[1/B,1]`; `s > 0` |
+| `mellin_scale` (MellinKernel) | `mellin a c = c^{−a} · Real.Gamma a` | `MellinKernel.mellin_scale`, `mellin_scale_Gamma` | cond: `0 < a`, `0 < c` |
+| `J s` (RiemannThetaFE: `T s + T(1−s) − 1/s + 1/(s−1)`) | `TDLean.FE.completedZeta s` (`Λ`), every real `s`; `π^{−s/2}Γ(s/2)ζ(s)` for `s > 1` | `RiemannThetaFE.J_eq_completedZeta`, `J_eq_zeta` | exact |
+| `XiC z` (RiemannXiEntire) | `TDLean.FE.xi` (`= z(z−1)/2 · Λ(z)` off `{0,1}`) | `RiemannXiEntire.XiC_eq_xi`, `XiC_eq_completedZeta` | exact, every `z ∈ ℂ` |
+| `Kperron y s`; `perron_residue_circle` | `(y:ℂ)^s / s`; `∮ z in C(0,R), y^z / z = 2πi` | `PerronPower.Kperron_eq_cpow`, `perron_residue_circleIntegral` | cond: `y > 0`, `R > 0` |

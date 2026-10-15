@@ -865,6 +865,18 @@ import TDLean.Spectral.ThetaDeriv
 import TDLean.Spectral.ThetaTailEntire
 import TDLean.Spectral.XMomentMajorant
 
+-- Spectral theory -- wave 28 of `spectral-theory/`
+import TDLean.Spectral.CEisensteinRecInert
+import TDLean.Spectral.GammaOne
+import TDLean.Spectral.GammaRecur
+import TDLean.Spectral.GammaTailC
+import TDLean.Spectral.MellinCoV
+import TDLean.Spectral.MellinKernel
+import TDLean.Spectral.PerronPower
+import TDLean.Spectral.RiemannThetaFE
+import TDLean.Spectral.RiemannXiEntire
+import TDLean.Spectral.ThetaDeriv2
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -876,3 +888,4 @@ import TDLean.Audit.SpectralWave24
 import TDLean.Audit.SpectralWave25
 import TDLean.Audit.SpectralWave26
 import TDLean.Audit.SpectralWave27
+import TDLean.Audit.SpectralWave28

@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. Together 704 files and 7,352 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. Together 714 files and 7,458 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -450,6 +450,18 @@ weights of the 8-state cube's nonzero modes; the actual Laplacian gap is 1/3; no
 Mellin head and tail sum to the completed ζ (`MellinHead.T_add_Hu`); `Gam = Real.Gamma`; the tail
 transform `TC` is entire and is the repository's `mellinTail`; the residue-class selector gives
 `Σ_{n≡r} Λ(n)n^{−s} = (p−1)⁻¹ Σ_a conj χ_a(r)(−L'/L)(s,χ_a)`.
+
+## Wave 28 findings
+
+Nothing in wave 28 is false. **Cubic reciprocity for inert primes**: `χ_q(π) = χ_π(q)` for
+primary π of degree one and q ≡ 2 mod 3 (`CEisensteinRecInert.cubic_reciprocity_inert`), which with
+wave 27 covers both kinds of rational prime. The Rocq hypothesis `5 ≤ q` ("inert primes start at
+5") is unnecessary and silently excludes the inert prime 2; the Lean statement covers q = 2
+(kernel example: both sides ω). Riemann's ξ: Rocq's `XiC` is the repository's `FE.xi`, entire,
+symmetric, with zeros exactly those of Λ and all in `0 ≤ Re z ≤ 1` — no zero is exhibited;
+`xi_eq_J` is misnamed (`Hu + T` is Λ(s), not ξ(s)). Perron's residue `∮ y^z/z = 2πi`. The upper
+incomplete Γ(z, 1) is entire and splits mathlib's Γ (`gnearC_add_gtailC`); `M(a, c) = c^{−a}Γ(a)`;
+`Γ(1) = 1` by FTC and `Γ(s+1) = sΓ(s)`; Ψ'' as a series.
 
 ## Not yet
 
