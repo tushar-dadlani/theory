@@ -6,7 +6,7 @@ result to the results that use it, transitively reduced to the curated rungs in
 `mcp/ladders.json`. Green: kernel-checked with only propext, Classical.choice and
 Quot.sound. Grey dashed: not formalized yet.
 
-Library: 19952 declarations in 1012 modules; 19952 kernel-checked.
+Library: 20292 declarations in 1028 modules; 20292 kernel-checked.
 
 ## The theory map
 
@@ -134,8 +134,8 @@ flowchart BT
   t6 -->|extends| t5
   t7 -->|extends| t36
   t7 -->|extends| t5
-  t8 -->|extends| t5
   t8 -->|extends| t37
+  t8 -->|extends| t5
   t11 -->|extends| t7
   t13 -->|extends| t7
   t15 -->|extends| t23
@@ -143,10 +143,10 @@ flowchart BT
   t23 -->|extends| t25
   t25 -->|extends| t32
   t25 -->|extends| t24
-  t26 -->|extends| t106
   t26 -->|extends| t24
-  t28 -->|extends| t25
+  t26 -->|extends| t106
   t28 -->|extends| t29
+  t28 -->|extends| t25
   t29 -->|extends| t1
   t29 -->|extends| t26
   t30 -->|extends| t21
@@ -704,7 +704,7 @@ flowchart BT
   a9["<b>Omega</b> · 146<br/><i>for every</i> Fintype, CommRing, Field<br/><i>about</i> Polynomial, Real, Finset.univ, Real.logb"]:::area
   a10["<b>Operator</b> · 109<br/><i>about</i> Complex, PNat, AddSubgroup.zmultiples, PNat.val"]:::area
   a11["<b>PNT</b> · 105<br/><i>about</i> Real, Complex, Complex.ofReal, MeasureTheory.MeasureSpace.volume"]:::area
-  a12["<b>Spectral</b> · 18114<br/><i>for every</i> NeZero, Fintype, Fact<br/><i>about</i> Real, Complex, Norm.norm, Complex.re"]:::area
+  a12["<b>Spectral</b> · 18454<br/><i>for every</i> NeZero, Fintype, Fact<br/><i>about</i> Real, Complex, Norm.norm, Complex.re"]:::area
   a13["<b>Zeta</b> · 146<br/><i>about</i> Complex, Real, Complex.re, Complex.ofReal"]:::area
   a0 -->|33| a13
   a1 -->|13| a4
@@ -714,13 +714,13 @@ flowchart BT
   a10 -->|9| a13
   a11 -->|19| a6
   a11 -->|25| a13
-  a12 -->|145| a0
+  a12 -->|153| a0
   a12 -->|32| a5
   a12 -->|104| a6
   a12 -->|83| a7
   a12 -->|3| a10
-  a12 -->|133| a11
-  a12 -->|420| a13
+  a12 -->|142| a11
+  a12 -->|422| a13
   classDef ours fill:#d4e4f7,stroke:#2a4f7a
   classDef mathlib fill:#f7ecd4,stroke:#a73
   classDef decl fill:#d4f7d4,stroke:#2a7a2a

@@ -881,3 +881,20 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `dip_scales L`, `dipw b N` (SelbergDip) | `0 < L` (PNT + Mertens); contradictory with `is_limsup Vrem L` | `SelbergDip.dip_scales_iff_pos`, `dip_hyps_inconsistent` | exact |
 | `TintCauchy` (TauberianSqueeze) | `True`: Cauchy tail of `∫₁^∞ (ψ(t) − t)/t²`, which converges to `Re (gNewman 0)` | `TauberianSqueeze.tint_cauchy`, `tint_integral_tendsto` | exact (proved) |
 | `XiM Rc` / `xi_zero_count` (XiZeroCount) | `{z : ‖z‖ < R ∧ XiC z = 0}.ncard`, finite, `6 ≤ · ≤ (log 4 + 4(8R+2) log(8R+2))/log 3` (`R ≥ 27`) | `XiZeroCount.xi_zeros_ncard_le`, `xi_zeros_ncard_bounds` | upper bound exact; lower bound from ThirdZeroChk26 |
+
+## Wave 40 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `Lf z` (GammaCLogSum) | `∑' k, (Complex.log (1 + z/(k+1)) − z/(k+1))`; `exp (Lf z) = Wc z` | `GammaCLogSum.Lf_eq_tsum_log`, `Wc_eq_exp_Lf` | cond: `0 < Re z` (`Lf = 0` elsewhere) |
+| `Wc z` (GammaCWeierstrass product) | `Complex.exp (−γ z) * (Complex.Gamma (z + 1))⁻¹` | `GammaCHolo.Wc_eq` | exact, every `z` |
+| `wfac n w` | `(1 + w/n) * Complex.exp (−(w/n))` | `GammaCHolo.wcf_wfac` (`wcf w (m+1) = wfac (m+1) w`) | exact (`wfac 0 = 1`) |
+| `wang z k`, `Wangl z`, `Pang z` (GammaDir; arctan angle series of the Weierstrass product) | `HasSum (wang z) (Wangl z)`; `(Pang z : Real.Angle) = −arg (Complex.Gamma z)` | `GammaDir.hasSum_wang`, `Pang_eq_neg_arg_Gamma` | exact for `Re z > 0`, `Im z ≥ 0` |
+| `dlog_total_weight` (`Σ Λ(n) ln n / n`, SelbergDlogWeight) | `\|Σ_{n∈Icc 1 N} Λ n log n / n − log² N / 2\| ≤ 2 Kup log N + 1`; ratio `→ ½` | `SelbergDlogWeight.dlog_total_weight_sum`, `dlog_ratio_tendsto` | exact, `N ≥ 1` (Mertens only) |
+| `signed_pin` (SelbergPin) | vacuous (`is_limsup Vrem α ∧ 0 < α` false, PNT); honest: bounded `u` with bounded signed Selberg average has `limsup u = −liminf u` | `SelbergPin.pin_hyps_inconsistent`, `limsup_eq_neg_liminf`, `signed_pin_noPNT` | exact, PNT-free |
+| `nf t = tint(eᵗ) eᵗ` (TintCoV) | `TDLean.PNT.fNewman t = ψ(eᵗ)e⁻ᵗ − 1` | `TintCoV.nf_eq_fNewman`; `RiemannInt_nf_eq` (`RiemannInt pr = ∫ a..b, fNewman`) | exact, every `t` |
+| `lambda2_dip L` (SelbergSelfImprove) | `0 < L` | `SelbergSelfImprove.lambda2_dip_iff_pos` | exact (`←` uses the PNT) |
+| peel cofactor `G` of `XiC` (XiPeelComplete) | entire `G` with `ξ = (∏ (z − ρ)) · G`, zeros in `‖z‖ < R` = `l` | `XiPeelComplete.xi_peel_entire`, `xi_zeros_eq_list` | exact per radius |
+| `Bxi r`, `xi_sum_inv_sq` hypothesis `Hgrow` (XiZeroDensity) | `Bxi (2^{k+1}) ≤ 642 (k+1) 2^k`; `Summable (ρ ↦ ‖ρ‖⁻²)` over `{z | XiC z = 0}` | `XiZeroDensity.Bxi_growth`, `summable_xi_zeros_inv_sq` | exact (Rocq conditional, Lean unconditional) |
+| `XiPeel s` (XiZeroDensity) | `∃ G, Differentiable ℂ G ∧ XiC = prodfac s · G` | `XiZeroDensity.XiPeel_iff` | exact |
+| `Bfn1` (ZetaEMExt/ZetaEMExtHolo) | `(s − 1)·TDLean.FE.zetaFE s` on `Re s > −1`, `s ∉ {0,1}`; `Bfn1 0 = 1/2` | `ZetaEMExtHolo.Bfn1_eq_zetaFE`, `Bfn1_zero` | exact |

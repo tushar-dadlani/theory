@@ -1067,6 +1067,23 @@ import TDLean.Spectral.TauberianSqueeze
 import TDLean.Spectral.XiZeroCount
 import TDLean.Spectral.ZetaNeg9
 
+-- Spectral theory -- wave 40 of `spectral-theory/`
+import TDLean.Spectral.BaselZeta20Value
+import TDLean.Spectral.GammaCFE
+import TDLean.Spectral.GammaCHolo
+import TDLean.Spectral.GammaCLogSum
+import TDLean.Spectral.GammaCRealAxis
+import TDLean.Spectral.GammaDir
+import TDLean.Spectral.SelbergDlogWeight
+import TDLean.Spectral.SelbergPin
+import TDLean.Spectral.SelbergSelfImprove
+import TDLean.Spectral.SelbergSignedConc
+import TDLean.Spectral.TintCoV
+import TDLean.Spectral.XiPeelComplete
+import TDLean.Spectral.XiZeroDensity
+import TDLean.Spectral.ZetaEMExtHolo
+import TDLean.Spectral.ZetaNeg11
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1090,3 +1107,4 @@ import TDLean.Audit.SpectralWave36
 import TDLean.Audit.SpectralWave37
 import TDLean.Audit.SpectralWave38
 import TDLean.Audit.SpectralWave39
+import TDLean.Audit.SpectralWave40
