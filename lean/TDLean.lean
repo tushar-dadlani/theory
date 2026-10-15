@@ -758,7 +758,23 @@ import TDLean.Spectral.MertensThirdThm
 import TDLean.Spectral.NewmanPhiTerm
 import TDLean.Spectral.SelbergAverageSigned
 
+-- Spectral theory -- wave 21 of `spectral-theory/`
+import TDLean.Spectral.CEisensteinCycQuot
+import TDLean.Spectral.CEisensteinPiDivJ
+import TDLean.Spectral.CVonMangoldtZeta
+import TDLean.Spectral.FourierConvergeLoc
+import TDLean.Spectral.FourierCosSin
+import TDLean.Spectral.FourierMode
+import TDLean.Spectral.GaussCoeffTrue
+import TDLean.Spectral.HyperbolaDouble
+import TDLean.Spectral.LogGeomSeries
+import TDLean.Spectral.MertensThirdReduction
+import TDLean.Spectral.NewmanG
+import TDLean.Spectral.SelbergAverage
+import TDLean.Spectral.SelbergDynamics
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
 import TDLean.Audit.SpectralWave20
+import TDLean.Audit.SpectralWave21

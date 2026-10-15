@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. Together 615 files and 6,355 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. Together 628 files and 6,526 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -344,6 +344,20 @@ Misnamed or partial: `B_diverges` is a lower bound (divergence: `Bt_tendsto_atTo
 `ErdosSelberg` is only the entry inequality, not the bootstrap; `CEisensteinSupp2` proves two
 forms of the second supplementary law equivalent, not the law; `Lchi1` is L(1,χ) by definition,
 nonvanishing not proved. `unit_of_same_norm` needs `p ≠ 0`, which Rocq takes from section context.
+
+## Wave 21 findings
+
+Nothing in wave 21 is false. Newman's g in full (Rocq: a comment): for Re z > 0,
+`∫₀^{log(M+2)} (ψ(eᵗ)e^{−t} − 1)e^{−zt}dt → Φ(z+1)/(z+1) − 1/z` (`NewmanG.newman_g_cv`).
+`Φ·ζ = −ζ'` by the Dirichlet-product route, a second proof of `Φ = −ζ'/ζ`. The cubic Jacobi sum is
+`π·u` with `π·u` primary (`CEisensteinPiDivJ`); Rocq's `ceq` is the quotient by the ideal `(N)` of
+the group ring (`ceq_iff_mem_span`; Rocq proves only "differ by a constant"). The Gaussian theta
+coefficient `∫₀¹ Θ_t cos(2πmx) = t^{−1/2}e^{−πm²/t}`; `Σ rᵏcos kθ/k = −log|1 − re^{iθ}|` via mathlib's
+log series, for all |r| < 1 (Rocq: 0 ≤ r). Trivial convergence: `S_N cos(m·) = cos(m·)` for N ≥ m,
+so `FourierCosSin`/`FourierMode` limits are eventually constant. The local Fourier hypothesis is
+strictly weaker than the global one (`loc_strictly_weaker`). `MertensThirdReduction` is circular:
+its "deep input" is equivalent to `(∏(1 − 1/p))·log N → e^{−γ}` itself, unproved here and in Rocq.
+`sigma_crossing_dip`'s "positive log-measure" is not bounded below.
 
 ## Not yet
 

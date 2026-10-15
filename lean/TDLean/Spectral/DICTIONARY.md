@@ -587,3 +587,16 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `Bt n = fchi n / sqrt n`; `RS Bt (N*N)` (HyperbolaLower) | `Σ_{n≤X} (Σ_{d∣n} χ d)/√n → ∞`, any `χ : MulChar (ZMod M) ℤ` | `HyperbolaLower.Bt_tendsto_atTop`, `mulChar_tendsto_atTop` | exact; `B_diverges` is only the lower bound `log(N+1)` |
 | `logProd N`, `Rrem N`, `P2` (MertensThirdThm) | `exp (logProd N) = ∏_{p≤N}(1 − 1/p)`; `(∏_{p≤N}(1 − 1/p)) log N → c > 0` | `MertensThirdThm.prod_eq_exp_logProd`, `mertens_third_converges` | exact; `c = e^{−γ}` NOT proved |
 | `s · Σ ψ(k+1) Cintf (cexpzt (−s)) (ln (k+1)) (ln (k+2))` (NewmanPhiTerm) | `s ∫_0^{log(M+2)} ψ(e^t) e^{−st} dt → −ζ'(s)/ζ(s)` (`ψ = TDLean.PNT.psi`) | `NewmanPhiTerm.newman_phi_term_laplace`, `newman_phi_term_neg_logDeriv` | `Re s > 1`, along `M → ∞` |
+
+## Wave 21 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `ceq p f g` (quotient of `Cyc` by `cN`) | `toAMA f - toAMA g ∈ Ideal.span {N}`, `N = Σ_x single x 1` in `AddMonoidAlgebra ℤ[ω] (ZMod p)` | `CEisensteinCycQuot.ceq_iff_mem_span`, `toAMA_cN` | exact (`p ≥ 1`) |
+| `Zsum f (seq 0 p)` / `power_sum` | `Σ_{x : ZMod p} f x` / `FiniteField.sum_pow_lt_card_sub_one` | `CEisensteinPiDivJ.cast_Zsum`, `power_sum_zmod` | exact (`p` prime) |
+| `aterm`, `bterm`; `Phi s * zetaC s = -Σ dcterm` | `Λ n · n^{-s}`, `n^{-s}`; `Phi s * zetaSeries s = -deriv zetaSeries s` | `CVonMangoldtZeta.phi_mul_zetaSeries`, `phi_eq_neg_logDeriv` | `Re s > 1` |
+| `CVU fn f 0 ρ` (with `Boule 0 ρ`) | `TendstoUniformlyOn fn f atTop (Metric.ball 0 ρ)` | `LogGeomSeries.logCVU` (stated directly) | exact |
+| `lsum θ · r` limit (log-series) | `(-Complex.log (1 - r e^{iθ})).re`, via `Complex.hasSum_taylorSeries_neg_log` | `LogGeomSeries.neg_log_re`, `hasSum_log_geom` | exact for `|r| < 1` |
+| `ach`, `bh` (`χ(d)/√d`, `1/√e`); `Bt` | `ArithmeticFunction ℝ` (`achAF`, `bhAF`); `Bt = achAF * bhAF` | `HyperbolaDouble.Bt_eq_mul` | exact, all `n` |
+| `Vrem N` (SelbergAverage) | `\|ψ(N) − N\| / N` = `\|Vsig N\|` | `SelbergAverage.Vrem_eq_abs_Vsig`, `Vrem_eq_PNT` | exact |
+| `mertens_deep_input` (MertensThirdReduction) | `(∏_{p≤N}(1 − 1/p))·log N → exp (−Real.eulerMascheroniConstant)` | `MertensThirdReduction.mertens_deep_input_iff_product` | exact (statement not proved) |
