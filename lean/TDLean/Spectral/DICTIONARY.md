@@ -857,3 +857,15 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `gnearC z` (GammaNearC; `∫_(0,1] u^{z−1}e^{−u}`, kernel `gnkC z u = Cpw u (z−1)·e^{−u}`) | `∫ t in Ioc 0 1, e^{−t} t^{z−1}` (lower incomplete γ(z,1)); `gnearC z + gtailC z = Complex.Gamma z` | `GammaNearC.gnearC_eq_integral`, `gnearC_add_gtailC`, `gnearC_spec` | exact; convergence/Γ split need `Re z > 0` |
 | `pi_asymp_of_psi` (PNTConditional; `Un_cv (pi_count N/(N/ln N)) 1` given ψ ~ N) | `Tendsto (π(N)/(N/log N)) atTop (𝓝 1)`; = `π(N)·log N/N` (`TDLean.PNT.tendsto_piCount`) | `PNTConditional.pi_asymp`, `pi_asymp_eq_piCount_mul_log`, `pi_asymp_PNT` | exact; hypothesis discharged (unconditional) |
 | `zeta_ext (−5)` (ZetaNeg5) | `−1/252 = −B₆/6` (mathlib `bernoulli 6 = 1/42`); `TDLean.FE.zetaFE (−5)` | `ZetaNeg5.zeta_ext_neg5`, `zetaFE_neg5`, `zeta_ext_neg5_bernoulli` | exact |
+
+## Wave 38 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `edge_turn_seed` (CRectStretch: `Re F > 0` on an edge ⇒ `eturn = argseed (F Q) − argseed (F P)`) | `Complex.arg (F Q) − Complex.arg (F P)` | `CRectStretch.edge_turn_arg` (via `CArgSeed.argseed_eq_arg`) | exact (under `Re F > 0` on the edge) |
+| `rect_empty_list` (boundary half-plane ⇒ no zeros, all-inside form) | filtered form: `l.filter (insideb …) = []` | `CRectStretch.rect_no_inside_filter` (via `CRectTurning.rect_turning_count_filter`) | exact; strengthens Rocq (only `OffLines` needed) |
+| `Ccont0 k` (`GammaNearCHolo`; Re/Im `continuity_pt` at every `t > 0`) | `∀ t, 0 < t → ContinuousAt k t` | `GammaNearCHolo.Ccont0_iff` | exact |
+| `dgnearC z` (`proj1_sig` of `CImp0_abs`, `∫_{(0,1]} ln u · gnkC z u`) | `deriv gnearC z`; `dgnearC z + GammaTailC.dgtailC z = deriv Complex.Gamma z` | `GammaNearCHolo.deriv_gnearC`, `hasDerivAt_Gamma` | exact for `Re z > 0` |
+| `Pval s = s e^{Winf} e^{γ s}` (`GammaWeierstrass`, Weierstrass product) | `(Real.Gamma s)⁻¹` | `GammaWeierstrass.Pval_eq_inv_Gamma`, `weierstrass_tendsto` | exact for `s > 0` |
+| `jensen_count_complete` list `l` (zeros of `F` in `|z| < R_j`) | `{z | ‖z‖ < R_c/8 ∧ F z = 0}.ncard ≤ log(2M/‖F 0‖)/log 3` | `JensenCountComplete.zeros_ncard_le`, `jensen_count_complete_iff` | exact (completeness `↔`); ncard one-way |
+| `Un_cv Vrem 0` (PsiAsymp) | `Tendsto (fun N ↦ ψ N / N) atTop (𝓝 1)`; `is_limsup Vrem 0` | `PsiAsymp.psi_asymp_iff`, `Vrem_cv0_iff` | exact |

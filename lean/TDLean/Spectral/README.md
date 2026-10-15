@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. Together 861 files and 8,732 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. Together 869 files and 8,831 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -599,6 +599,19 @@ edge as an `Real.Angle`. Gauss's limit for Γ through mathlib's `GammaSeq`; `gne
 beyond mathlib's examples). Misnamed: `CZeroFree` is an abstract one-disc peel factorisation (no
 zero-free region of ζ); `CRectTurning.rect_logmod_zero` is the ring identity `(b−a)+…+(a−e) = 0`;
 `CWalk.reach` follows from the identity theorem from any real interval.
+
+## Wave 38 findings
+
+**`PsiAsymp`'s headline theorems are vacuous**: `psi_asymp_of_avg_below` and `pnt_of_avg_below`
+assume `∀ L, is_limsup Vrem L → avg_below L`, which is false (`not_avg_below_hyp`: limsup Vrem = 0
+and `avg_below 0` fails) — the header's "PNT modulo the one lemma `avg_below (limsup Vrem)`"
+reduces PNT to a false lemma (cf. wave 22's `selberg_collapse`). Its conclusions, ψ(N)/N → 1 and
+π(N) ~ N/ln N, are proved without hypothesis from the repository's PNT. Weierstrass's product
+`s e^{γs} ∏(1 + s/k)e^{−s/k} → 1/Γ(s)` for real s > 0; Γ' = d(gnear) + d(gtail) on Re z > 0
+(`GammaNearC.gnearC_entire` is misnamed: holomorphic on the half-plane only). `ζ(16)`, `ζ(−7) = 1/240
+= −B₈/8`. `CZeroFreeGen`/`JensenCountComplete`: one-disc zero factorisation and Jensen count for
+an abstract F (no ζ, no ξ). `CRectStretch.exp_box_hypotheses_hold` is `nil = nil`; its intended
+content is proved as `exp_box_edges_pos`.
 
 ## Not yet
 

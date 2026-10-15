@@ -1045,6 +1045,16 @@ import TDLean.Spectral.GammaNearC
 import TDLean.Spectral.PNTConditional
 import TDLean.Spectral.ZetaNeg5
 
+-- Spectral theory -- wave 38 of `spectral-theory/`
+import TDLean.Spectral.BaselZeta16Value
+import TDLean.Spectral.CRectStretch
+import TDLean.Spectral.CZeroFreeGen
+import TDLean.Spectral.GammaNearCHolo
+import TDLean.Spectral.GammaWeierstrass
+import TDLean.Spectral.JensenCountComplete
+import TDLean.Spectral.PsiAsymp
+import TDLean.Spectral.ZetaNeg7
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1066,3 +1076,4 @@ import TDLean.Audit.SpectralWave34
 import TDLean.Audit.SpectralWave35
 import TDLean.Audit.SpectralWave36
 import TDLean.Audit.SpectralWave37
+import TDLean.Audit.SpectralWave38
