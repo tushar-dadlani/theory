@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. Together 869 files and 8,831 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. Together 879 files and 8,903 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -612,6 +612,21 @@ reduces PNT to a false lemma (cf. wave 22's `selberg_collapse`). Its conclusions
 = −B₈/8`. `CZeroFreeGen`/`JensenCountComplete`: one-disc zero factorisation and Jensen count for
 an abstract F (no ζ, no ξ). `CRectStretch.exp_box_hypotheses_hold` is `nil = nil`; its intended
 content is proved as `exp_box_edges_pos`.
+
+## Wave 39 findings
+
+**`SelbergDip.dip_avg_below` is vacuous** (`dip_hyps_inconsistent`): `dip_scales L` forces `L > 0`
+(no PNT needed) while limsup Vrem = 0, so the header's "wall isolated to `dip_scales`" is the false
+`dip_scales 0` — the third Rocq Selberg route to PNT with an unsatisfiable hypothesis (after
+`SelbergCollapse`, `PsiAsymp`). **`PNTUnconditional` is misnamed**: it proves PNT from
+"no positive limsup of Vrem", which is equivalent to PNT itself (`self_improve_hyp_iff_psi`) — true
+here, by the repository's PNT, but not a reduction. `TauberianSqueeze`'s hypothesis `TintCauchy`
+is a theorem (`tint_cauchy`, from Newman's `cauchy_tail`), giving PNT along that route too. The
+complex Weierstrass product `Pc z = 1/Γ(z)` for every z ∈ ℂ, `Γ·Pc = 1` on Re z > 0 (Rocq:
+announced); `GammaC_entire` holomorphic on the half-plane only. ξ's zero count:
+`6 ≤ n(R) ≤ (log 4 + 4(8R+2) log(8R+2))/log 3` for R ≥ 27 (`XiZeroCount.xi_zeros_ncard_bounds`;
+the lower bound from the three kernel-checked zeros and their conjugates). `ζ(18)`,
+`ζ(−9) = −1/132 = −B₁₀/10`; a rectangle with `Re G > 0` on its edges has no zero of `prodfac l·G`.
 
 ## Not yet
 

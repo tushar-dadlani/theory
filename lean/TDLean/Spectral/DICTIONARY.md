@@ -869,3 +869,15 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `Pval s = s e^{Winf} e^{γ s}` (`GammaWeierstrass`, Weierstrass product) | `(Real.Gamma s)⁻¹` | `GammaWeierstrass.Pval_eq_inv_Gamma`, `weierstrass_tendsto` | exact for `s > 0` |
 | `jensen_count_complete` list `l` (zeros of `F` in `|z| < R_j`) | `{z | ‖z‖ < R_c/8 ∧ F z = 0}.ncard ≤ log(2M/‖F 0‖)/log 3` | `JensenCountComplete.zeros_ncard_le`, `jensen_count_complete_iff` | exact (completeness `↔`); ncard one-way |
 | `Un_cv Vrem 0` (PsiAsymp) | `Tendsto (fun N ↦ ψ N / N) atTop (𝓝 1)`; `is_limsup Vrem 0` | `PsiAsymp.psi_asymp_iff`, `Vrem_cv0_iff` | exact |
+
+## Wave 39 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `ptcont_at F z` (CPeelAtCentre) | `ContinuousAt F z` | `CPeelAtCentre.ptcont_at_iff` | exact |
+| `EdgeCont F Fd P Q` (CRectNoZero) | `Ccont (fun u => Fd (seg P Q u) * (F (seg P Q u))⁻¹ * seg' P Q u)` (definitional) | `CIntegral2.Ccont_iff` (↔ `Continuous`) | exact |
+| `GammaC z = gnearCt z + gtailC z` (GammaC.v) | `Complex.Gamma z` on `{Re z > 0}` | `GammaC.GammaC_eq_Gamma` | exact on `Re z > 0`; off it `GammaC = gtailC` (not Γ) |
+| `Wc z` (`proj1_sig` of `Pprod_cv` on `wcf z`), `Pc z = z e^{γz} Wc z` | `∏' k, wcf z k` (`tprod`); `(Complex.Gamma z)⁻¹` | `GammaCWeierstrass.Wc_hasProd`, `Pc_eq_inv_Gamma` | exact, every `z ∈ ℂ` (poles: both `0`) |
+| `dip_scales L`, `dipw b N` (SelbergDip) | `0 < L` (PNT + Mertens); contradictory with `is_limsup Vrem L` | `SelbergDip.dip_scales_iff_pos`, `dip_hyps_inconsistent` | exact |
+| `TintCauchy` (TauberianSqueeze) | `True`: Cauchy tail of `∫₁^∞ (ψ(t) − t)/t²`, which converges to `Re (gNewman 0)` | `TauberianSqueeze.tint_cauchy`, `tint_integral_tendsto` | exact (proved) |
+| `XiM Rc` / `xi_zero_count` (XiZeroCount) | `{z : ‖z‖ < R ∧ XiC z = 0}.ncard`, finite, `6 ≤ · ≤ (log 4 + 4(8R+2) log(8R+2))/log 3` (`R ≥ 27`) | `XiZeroCount.xi_zeros_ncard_le`, `xi_zeros_ncard_bounds` | upper bound exact; lower bound from ThirdZeroChk26 |

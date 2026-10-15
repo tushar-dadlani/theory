@@ -1055,6 +1055,18 @@ import TDLean.Spectral.JensenCountComplete
 import TDLean.Spectral.PsiAsymp
 import TDLean.Spectral.ZetaNeg7
 
+-- Spectral theory -- wave 39 of `spectral-theory/`
+import TDLean.Spectral.BaselZeta18Value
+import TDLean.Spectral.CPeelAtCentre
+import TDLean.Spectral.CRectNoZero
+import TDLean.Spectral.GammaC
+import TDLean.Spectral.GammaCWeierstrass
+import TDLean.Spectral.PNTUnconditional
+import TDLean.Spectral.SelbergDip
+import TDLean.Spectral.TauberianSqueeze
+import TDLean.Spectral.XiZeroCount
+import TDLean.Spectral.ZetaNeg9
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1077,3 +1089,4 @@ import TDLean.Audit.SpectralWave35
 import TDLean.Audit.SpectralWave36
 import TDLean.Audit.SpectralWave37
 import TDLean.Audit.SpectralWave38
+import TDLean.Audit.SpectralWave39
