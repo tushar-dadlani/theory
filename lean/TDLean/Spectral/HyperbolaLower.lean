@@ -25,7 +25,7 @@
   `CRealChar.Hreal_zero`). `B_diverges` is misnamed: it is the lower bound
   `log(N+1) ≤ Σ_{n≤N²} Bt n` at perfect squares, not a divergence statement; the divergence
   is `Bt_tendsto_atTop` here. `L(1, χ) ≠ 0` (the header's goal) needs the matching upper
-  bound under `L(1, χ) = 0`, which is not in this file.
+  bound under `L(1, χ) = 0`, which is not in this file (it is `HyperbolaUpper.Lchi1_ne0`).
   Axioms: `[propext, Classical.choice, Quot.sound]`.
 -/
 import TDLean.Spectral.CRealCharPos

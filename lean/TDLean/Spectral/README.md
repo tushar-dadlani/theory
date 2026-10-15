@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. Together 644 files and 6,723 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. Together 658 files and 6,868 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -310,7 +310,7 @@ only a limit of cell sums). The Fourier partial sum is the Dirichlet-kernel conv
 formula along the Rocq route (`SelbergMainTerm.selberg_summatory_rocq_route`); θ(N)/N → 1
 unconditionally (`ThetaLimit.theta_asymp`); Mertens for primes with constant 2 log 2 + 10.
 For a real character, `f = χ ∗ 1 ≥ 0` and `f(m²) ≥ 1` — the positivity half of L(1,χ) ≠ 0; the
-divergence step and L(1,χ) ≠ 0 itself are not proved. Misnamed: `chisq_sum_zero` sums conj χ
+divergence step and L(1,χ) ≠ 0 itself are not proved (both proved in waves 20 and 23). Misnamed: `chisq_sum_zero` sums conj χ
 (equal to χ² only for cubic χ; both proved); `CLFamily`'s "infinitely many L-functions" is p − 1
 distinct coefficient sequences per prime plus Euclid. Audit guards now go in one module per
 wave (`TDLean/Audit/SpectralWaveN.lean`), so the 2,645-guard `Audit.lean` is not re-elaborated.
@@ -327,7 +327,7 @@ open: `G² = (−1)^((p−1)/2) p` (`QuadraticGaussSum.gauss_sq_sign`), the char
 Pólya-type `‖Σ_{n≤N} χ(n)‖ ≤ p` for non-principal χ. Selberg's inequality in ψ-form along the
 Rocq route. `nfix p` (fixed points of x ↦ x^x mod p) is 1, 2, 3 at p = 11, 13, 17: Rocq's
 "feasible only up to p = 7" is its unary `nat`. Redundant hypotheses: `7 ≤ p` in
-`cubic_gauss_sum_abs`, `H0`/`H1` in `cEF_cv`. Not proved: L(1,χ) ≠ 0, pointwise Fourier
+`cubic_gauss_sum_abs`, `H0`/`H1` in `cEF_cv`. Not proved: L(1,χ) ≠ 0 (proved in wave 23), pointwise Fourier
 convergence.
 
 ## Wave 20 findings
@@ -375,6 +375,21 @@ The cubic Gauss sum: `g³ ≡ p·J(χ,χ)` modulo `(N)` in the group ring, with 
 mathlib's `gaussSum` for a universal additive character. Misnamed: `CountTwoCollapse` ("ZFC
 cardinality" is `|{x, y}| = 2`), `JensenIntegral` (no Jensen formula for zeros); the
 `FourierTrigPoly` convergence is eventual equality.
+
+## Wave 23 findings
+
+**`L(1,χ) ≠ 0` for a real non-principal character mod a prime**, by the hyperbola method
+(`HyperbolaUpper.Lchi1_ne0`; `legendre_L1_ne_zero`: `Σ_{n≤N} (n/p)/n → L ≠ 0` for every odd prime p
+with a primitive root), without mathlib's `LSeries`. The positivity half (waves 18–19) and the
+divergence (wave 20) were the inputs; the earlier notes "L(1,χ) ≠ 0 not proved" are superseded.
+Nothing in wave 23 is false. A second, Fourier-route proof of `θ(1/t) = √t θ(t)`
+(`GaussThetaTransform`), checked against the Poisson one. `η(s) = (1 − 2^{1−s})ζ(s)` over all
+partial sums (Rocq: even cutoffs). Jensen's formula (mathlib) restated; the Rocq header calls it
+"absent". 3-4-1 for `Re(−ζ'/ζ)` and for complex z; `−L'/L(σ, χ₀) → +∞`; Rocq's setoid ring is the
+group ring `ℤ[ω][ℤ/p]` (`quotEquivAMA`). Misnamed: `FunctionFieldPNT` never mentions F_q[t] — it
+proves `(q^· ∗ μ)(n) ~ qⁿ`, not a count of irreducibles; `PrimeInfinities` never uses primality;
+`PrimorialGrid` defines no grid or measure; `whole_picture`-style bundles are conjunctions of
+independent facts.
 
 ## Not yet
 

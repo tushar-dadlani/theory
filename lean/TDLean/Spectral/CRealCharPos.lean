@@ -29,7 +29,8 @@
   FINDINGS. All true as stated, none vacuous (`Hreal` holds for `A = 0` and, `p` odd, for
   `A = (p−1)/2`: `CRealChar.Hreal_zero`, `Hreal_half`). `fchi_nonneg` also holds at `n = 0`
   (`f 0 = 0`). As the header says, this is only the arithmetic half: the divergence of
-  `Σ f(n)/√n` and `L(1, χ) ≠ 0` are not proved in this file.
+  `Σ f(n)/√n` and `L(1, χ) ≠ 0` are not proved in this file (they are downstream:
+  `HyperbolaLower.Bt_tendsto_atTop`, `HyperbolaUpper.Lchi1_ne0`).
   Axioms: `[propext, Classical.choice, Quot.sound]`.
 -/
 import TDLean.Spectral.CRealChar

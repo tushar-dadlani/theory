@@ -25,7 +25,8 @@
     (`fchi_prime_pow`) and `neg_one_geom_sum`.
 
   FINDINGS. All true as stated, none vacuous. The divergence `Σ_{n≤x} f(n)/√n → ∞` and the
-  conclusion `L(1, χ) ≠ 0` sketched in the Rocq header are NOT proved, in Rocq or here.
+  conclusion `L(1, χ) ≠ 0` sketched in the Rocq header are not proved in this file; both are
+  proved downstream (`HyperbolaLower.Bt_tendsto_atTop`, `HyperbolaUpper.Lchi1_ne0`).
   `chz` uses classical decidable equality on `ℂ` (Rocq `Ceq_dec2`).
   Axioms: `[propext, Classical.choice, Quot.sound]`.
 -/

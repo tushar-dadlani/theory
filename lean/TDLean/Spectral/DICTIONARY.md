@@ -617,3 +617,17 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `smeas c w a k` (ScaleMeasure) | `∑ n ∈ (Ico a (a+k)).filter (c ≤ Vrem ·), w n`; level set finite for `c > 0` (PNT) | `ScaleMeasure.smeas_eq_sum`, `level_set_finite` | exact |
 | `avg_below L` (SelbergCollapse) | `0 < L` (PNT); with `is_limsup Vrem L` contradictory | `SelbergCollapse.avg_below_iff_pos`, `collapse_hyps_inconsistent` | exact |
 | `V`, `v`, `alpha` (SelbergSignedExtremes) | `limsup \|u\| = max (limsup u) (−liminf u)` (`Filter`); all `0` for `Vsig` (PNT) | `SelbergSignedExtremes.alpha_eq_max_filter`, `extremes_eq_zero` | exact |
+
+## Wave 23 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `cyc_ring` / `cyc_ext` setoid ring on `Cyc`; `bterm`, `binom_thm` (CEisensteinBinomial) | `Quotient (cycSetoid p) ≃ AddMonoidAlgebra EisQA (ZMod p)`; `add_pow` | `CEisensteinBinomial.quotEquivAMA`, `toAMA_bterm`, `binom_thm` | exact (`1 ≤ p`) |
+| `Lc c r` (CTwistPerPrime) | `Lc (Re z/‖z‖) ‖z‖ = −log ‖1 − z‖`; `L θ r = Lc (cos θ) r` | `CTwistPerPrime.Lc_eq_neg_log_norm`, `L_is_Lc`, `Lc_eq_coq` | exact (`Lc_eq_coq`: `|c| ≤ 1`) |
+| `Gchi`, `Fchi` (CTwistedCoeff); `chi0part` (CLPhi0Lower) | `χ(m)/m^s` with `χ = dcharMC`; `Λ(n) n^{−σ}` on `Nat.Coprime n p` | `CTwistedCoeff.Gchi_eq_dcharMC`, `Gchi_eq_coq`, `Fchi_eq_coq`; `CLPhi0Lower.chi0part_eq_coprime` | exact |
+| `Jff q = dconv (powq q) mu` (FunctionFieldPNT) | `toAF (powq q) * μ` in `ArithmeticFunction ℤ`; `Σ_{d ∣ n} J_q(d) = q^n` | `FunctionFieldPNT.toAF_Jff`, `ff_count_divisors` | exact; NOT identified with irreducible counts over `F_q` |
+| `Lchi1 p g A ≠ 0` (HyperbolaUpper) | `Σ_{n≤N} χ(n)/n → L ≠ 0` for `dcharMC`; Legendre: `Σ (n/p)/n → L ≠ 0` | `HyperbolaUpper.Lchi1_limit_ne_zero`, `legendre_L1_ne_zero` | real nonprincipal χ mod prime `p` |
+| alternating sum `Σ (−1)^i z s (i+1)` (EtaZeta) | `HasSum … ((1 − 2^{1−s})·zeta_cont s)`; `= (1 − 2^{1−s})·Re zetaSeries s` | `EtaZeta.hasSum_eta`, `eta_tendsto_all` | real `s > 1` |
+| `zfk Rr a θ` (JensenZeroFactor) | `Real.log ‖(Rr : ℂ) * exp (θ * I) - a‖`; `∫_0^{2π} = 2π · circleAverage (log ‖· − a‖) 0 Rr = 2π log Rr` for `‖a‖ ≤ Rr` | `JensenZeroFactor.zfk_eq_log_norm`, `integral_log_norm_sub_eq_circleAverage`, `jensen_zero_factor_complex` | exact (all real args) |
+| `primorial P k` (PrimeInfinities, PrimorialGrid) | `∏ i ∈ range k, P i`; at `P = Nat.nth Nat.Prime`, `primorial (k+1) = _root_.primorial (nth Prime k)` | `PrimeInfinities.primorial_eq_prod`, `primorial_nth_prime`; `PrimorialGrid.primorial_eq_primeInfinities` | exact |
+| `Qfac a b p`, `EFmod a b N` (ThreeFourOne) | `‖1 − (p : ℂ)^{−(a+ib)}‖⁻¹`; `EFmod a b N = ‖EF ⟨a, b⟩ N‖` | `ThreeFourOne.Qfac_eq_cpow` (cond: `0 < p`), `EFmod_eq` | exact |

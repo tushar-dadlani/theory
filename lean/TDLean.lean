@@ -791,9 +791,26 @@ import TDLean.Spectral.SelbergCollapse
 import TDLean.Spectral.SelbergSignedExtremes
 import TDLean.Spectral.StarInequality
 
+-- Spectral theory -- wave 23 of `spectral-theory/`
+import TDLean.Spectral.CEisensteinBinomial
+import TDLean.Spectral.CLPhi0Lower
+import TDLean.Spectral.CTwistPerPrime
+import TDLean.Spectral.CTwistedCoeff
+import TDLean.Spectral.EtaZeta
+import TDLean.Spectral.FirstPrimeZeta
+import TDLean.Spectral.FunctionFieldPNT
+import TDLean.Spectral.GaussThetaTransform
+import TDLean.Spectral.HyperbolaUpper
+import TDLean.Spectral.JensenZeroFactor
+import TDLean.Spectral.PhiThreeFourOne
+import TDLean.Spectral.PrimeInfinities
+import TDLean.Spectral.PrimorialGrid
+import TDLean.Spectral.ThreeFourOne
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
 import TDLean.Audit.SpectralWave20
 import TDLean.Audit.SpectralWave21
 import TDLean.Audit.SpectralWave22
+import TDLean.Audit.SpectralWave23
