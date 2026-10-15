@@ -889,6 +889,21 @@ import TDLean.Spectral.XiNonzero
 import TDLean.Spectral.ZeroAsLimit
 import TDLean.Spectral.ZetaZeroPairing
 
+-- Spectral theory -- wave 30 of `spectral-theory/`
+import TDLean.Spectral.CAnalyticTower
+import TDLean.Spectral.CClampedTower
+import TDLean.Spectral.CRemovableExt
+import TDLean.Spectral.EtaZetaStrip
+import TDLean.Spectral.GammaCLogTerm
+import TDLean.Spectral.IntegrandLip
+import TDLean.Spectral.MellinHeadSeries
+import TDLean.Spectral.MertensThird
+import TDLean.Spectral.NewmanGLeft
+import TDLean.Spectral.PerronKernel
+import TDLean.Spectral.SpectralReflectionBridge
+import TDLean.Spectral.XMomentSum
+import TDLean.Spectral.ZetaZeroQuadruple
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -902,3 +917,4 @@ import TDLean.Audit.SpectralWave26
 import TDLean.Audit.SpectralWave27
 import TDLean.Audit.SpectralWave28
 import TDLean.Audit.SpectralWave29
+import TDLean.Audit.SpectralWave30

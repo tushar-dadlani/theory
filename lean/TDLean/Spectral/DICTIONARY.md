@@ -719,3 +719,20 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `RiemannHypothesis` (∀ z, `XiC z = C0 → Re z = /2`); `RH_zeta` | `TDLean.Zeta.RiemannHypothesis` (statement, unproved) | `RiemannHypothesisXi.RiemannHypothesis_iff`, `RH_zeta_iff` | exact (equivalence of unproved Props) |
 | zeros of `XiC` | `ζ(z) = 0 ∧ 0 < Re z < 1` (`TDLean.Zeta.zetaCont`) | `RiemannHypothesisXi.XiC_zeros_in_open_strip`, `ZeroAsLimit.nontrivial_zero_iff` | exact |
 | (beyond Rocq) `XiC (Cconj z)` | `conj (XiC z)` | `ZetaZeroPairing.XiC_conj` | exact |
+
+## Wave 30 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `fseq g R k` (CAnalyticTower) | `k!/(2πi) ∮_{|z|=R} g z/(z−w)^{k+1}` = `iteratedDeriv k g w` | `CAnalyticTower.fseq_eq_cauchyTower`, `iteratedDeriv_eq_cauchyTower`, `fseq_eq_iteratedDeriv` | cond: `‖w‖ < R/2`; `= iteratedDeriv` for `g` continuous, holomorphic on the disc |
+| `rphi F w dw` (CRemovableExt) | `dslope F w` | `CRemovableExt.rphi_eq_dslope` | cond: `HasDerivAt F dw w` |
+| `Gclamp F z0 eps` (CClampedTower) | `fun w ↦ F (eps * w + z0)` on `closedBall 0 (11/2)` | `CClampedTower.Gclamp_eqOn` | exact on the ball |
+| `tterm n` (GammaCLogTerm, `PrimC (ghat n) 0`) | `log (1 + z/(n+1)) − z/(n+1)` on `Re z > −½` | `GammaCLogTerm.tterm_eq_log` | cond: `Re z > −½` |
+| `int_diff s n` / `eta_partial` limit on `0 < s`, `s ≠ 1` | `(1 − 2^{1−s}) · Re (TDLean.Zeta.zetaCont s)` | `EtaZetaStrip.eta_zetaCont_strip` | exact (real `s`) |
+| `dgint_lip` (`LipOn … 0 L (Mfin t L)`) | `LipschitzOnWith (Mfin t L) (dgint t) (Icc 0 L)` | `IntegrandLip.dgint_lipschitzOnWith` | exact |
+| `gnl s k`, `Σ_k gnl` (MellinHeadSeries) | `gnear (s/2) (π(k+1)²)`; `HasSum (gnl s) (Hu s)`; `gnl + gtl = (π(k+1)²)^{−s/2} Γ(s/2)` | `MellinHeadSeries.hasSum_gnl`, `gnl_add_gtl`, `hasSum_T_add_Hu` | exact for `s > 1` |
+| `MertProd k` (MertensThird) | `∏_{p ≤ Nat.nth Prime k} (1 − 1/p)` over `(Icc 1 p_k).filter Nat.Prime` | `MertensThird.MertProd_eq_prod` | exact |
+| `MertensThird`, `Nicolas_asymptotic` (MertensThird) | `(∏_{p≤N}(1 − 1/p))·log N → exp (−eulerMascheroniConstant)` over all `N`; `= mertens_deep_input` | `MertensThird.MertensThird_iff_product`, `MertensThird_iff_deep_input`, `MertensThird_iff_Nicolas_asymptotic` | exact (statement not proved; `∃ c > 0` limit proved: `MertProd_log_converges`) |
+| rectangle `∮ y^s/s` (PerronKernel) | `2πi` in mathlib's rectangle-boundary form; `= ∮ z in C(0,R), y^z/z` | `PerronKernel.perron_rect_boundary`, `perron_rect_eq_circleIntegral` | `y > 0`, `c, U, T > 0` (transcribed form: every real `y`, no witnesses) |
+| `Srefl` / `Sbar` (SpectralReflectionBridge) | `AffineEquiv.pointReflection ℝ (1/2)` / `TDLean.Zeta.refl` | `SpectralReflectionBridge.Srefl_eq_pointReflection`, `Sbar_eq_refl` | exact |
+| `Sig i x` (XMomentSum) | `∑' n, (πk²eˣ)^i e^{−πk²eˣ}`; `Sig 0 = GPsi`, `Sig 1 = −DG`; `(Sig i)' = i·Sig i − Sig (i+1)`; stdlib `CVU` ↔ `TendstoUniformlyOn` | `XMomentSum.hasSum_Sig`, `Sig_deriv_of_gt`, `CVU_iff` | `i ≤ 4`, `x ≥ −1/2` (derivative: `x > −1/2`) |

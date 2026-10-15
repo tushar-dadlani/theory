@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. Together 724 files and 7,577 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. Together 737 files and 7,738 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -475,6 +475,21 @@ exhibited. `ZeroAsLimit`'s equivalences are stated only for real s > 1, where bo
 `∫₀^∞ t^{s−1}/(eᵗ − 1) dt = Γ(s)ζ(s)` for s > 1 (Rocq: named, not proved); `GamN = Real.Gamma` on
 `s > −N` including the poles; the Perron kernel's removable singularity gives an entire function
 (Rocq: holomorphic off 0); the Mellin tail is a convergent series for every real s (Rocq: s > 1).
+
+## Wave 30 findings
+
+Nothing in wave 30 is false; RH is not proved. `SpectralReflectionBridge` and `ZetaZeroQuadruple`
+restate RH (no zero with `0 < Re s < ½`; every ξ zero fixed by `z ↦ 1 − z̄`) — equivalences between
+unproved statements; the header's "self-adjoint involution" is an affine point reflection with no
+operator. `EtaZetaStrip` is empty on its domain: s is real, ζ has no zero on (0, 1), so both sides
+of its "collapse ⇔ zero" are false — no non-real s, nothing in the strip of nontrivial zeros.
+Cauchy's formula for every derivative at every interior point,
+`g⁽ᵏ⁾(w) = k!/(2πi)∮ g(z)/(z−w)^{k+1}` (`CAnalyticTower.iteratedDeriv_eq_cauchyTower`; mathlib has
+it only at the centre); `rphi = dslope F w` is entire (Rocq: holomorphic off w); the Perron
+rectangle integral is 2πi and equals the circle integral. Mertens' third theorem with the constant
+`e^{−γ}` is still only stated; it is shown equivalent to the all-N product form and to wave 21's
+`mertens_deep_input`. Newman's left-arc integral → 0 (Rocq: in words). `IntegrandLip`'s header
+numerics are stale: `Mfin 16 (log 5) < 9`, not ≈ 190.
 
 ## Not yet
 
