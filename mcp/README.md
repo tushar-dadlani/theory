@@ -111,9 +111,9 @@ retired once their content is in Lean. Baseline (`td-mcp coq-inventory`, comment
 |---|---:|---:|---:|---:|---:|
 | `main` | 1,406 | 337,671 | 16,961 | 235 | 790 |
 
-Progress (`td-mcp coverage`): **9,531 of 16,961** Coq results have a Lean counterpart.
+Progress (`td-mcp coverage`): **9,629 of 16,961** Coq results have a Lean counterpart.
 `number-theory/` is complete and retired (306 of 306; `lean/TDLean/NumberTheory/README.md`).
-`spectral-theory/`: 907 of 1,016 files complete, 9,179 results (waves 1–41: the foundation,
+`spectral-theory/`: 921 of 1,016 files complete, 9,277 results (waves 1–42: the foundation,
 identified with mathlib in `lean/TDLean/Spectral/DICTIONARY.md`, then dependency order by
 `PORTING.md`; findings in `lean/TDLean/Spectral/README.md`).
 

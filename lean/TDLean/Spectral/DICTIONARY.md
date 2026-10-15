@@ -915,3 +915,20 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `Hall : ∀ z, XiC z = C0 → Cmod z < R0` (XiFiniteFactor, "all zeros of ξ in one disc") | FALSE for every `R0`: `{z \| ξ z = 0}.Infinite` (`TDLean.FE.xi`) | `XiFiniteFactor.not_Hall`, `xi_zeros_infinite`, `FE_xi_zeros_infinite`, `xi_ne_poly_mul_zeroFree` | negation (Rocq `xi_finite_factor` vacuous) |
 | `xi_good_radius` (`r/(Bxi cov + 1) ≤ del ≤ \|w − ρ\|` on `\|w\| = rr ∈ [2r, 4r]`) | sharp: `del = r/(n(cov) + 1)`, `n(cov) = ncard {‖z‖ < cov, ξ z = 0} ≤ Bxi cov` | `XiGoodRadius.xi_good_radius_ncard`, `xi_ncard_le_Bxi`, `xi_good_radius_explicit` | exact (radial separation only) |
 | `xi_Hgrow` (`Bxi (2^{k+1}) ≤ agrow (k+1) 2^k`, symbolic `agrow`) | same hypothesis as `XiZeroDensity.Bxi_growth` (constant `642`) | `XiHgrow.xi_Hgrow`, `xi_Hgrow_642`, `summable_xi_zeros_inv_sq` | exact |
+
+## Wave 42 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `bl2 a n` (CLDeriv) | `Real.log (n+1) ^ 2 * (n+1:ℝ) ^ (-a)`; summable for `a > 1` | `CLDeriv.summable_bl2`, `bl2_sum_cv` | exact |
+| `Cseries_cv (Ldterm p g A s) D` (hypothesis of `LFun_deriv`) | `D = deriv (LFun p g A) s`; the series always converges on `Re s > 0` | `CLDeriv.Ldterm_series_deriv`, `LFun_deriv_halfplane`, `hasSum_neg_deriv_LFun` | exact; hypothesis redundant, `Re s > 1` relaxable to `Re s > 0` |
+| `shwL`, `fnwL`, `gwL` (CLHolo3 clamped chart) | `LFun` holomorphic on `{Re s > 0}` (`DifferentiableOn`) | `CLHolo3.LFun_differentiableOn_of_holo` (Rocq route; agrees with `CLHolo2.LFun_differentiableOn`) | exact |
+| `tEF f N`; `tfo_L` (CTwistEuler341) | `∏_{q ≤ N+1} ‖1 − f q‖⁻¹ = ‖LF N‖`; `1 ≤ ‖L(a,1)‖³‖L(a+ib,χ)‖⁴‖L(a+2ib,χ²)‖`, `L(s,ψ) = Σ' ψ(n)/n^s`, any `χ : DirichletCharacter ℂ p` | `CTwistEuler341.tEF_eq`, `tfo_LC`, `tfo_dirichletCharacter` | `p` prime, `a > 1` (nothing on `Re s = 1`) |
+| `RHSc z` (CZetaStripId) | `z/2 · π^{−z/2} Γ(z/2) · CZetaRegular.Breg z = TDLean.FE.xi z` | `CZetaStripId.XiC_completed_strip`, `xi_eq_Breg_strip`, `xi_eq_zero_iff_zetaCont_eq_zero` | `Re z > 0` (incl. `z = 1`) |
+| `NK K`, `LTN'` (NewmanHolo) | `∫ₐᵇ fNewmanC · K`; `LTN' z 0 T = TDLean.Newman.gT' fNewmanC T z` | `NewmanHolo.NK_eq`, `LTN'_eq_gT'`, `LTN_holo` | `K` continuous, `0 ≤ a ≤ b` |
+| `gN z` (NewmanTail; `R_complete` limit of `LTN z 0 n`) | `limUnder atTop (LTNn z)` = `TDLean.PNT.gNewman z` | `NewmanTail.gN_eq_gNewman`, `gN_tail_sharp` (`‖g − LTN z 0 T‖ ≤ (Kup+1)e^{−xT}/x`) | exact for `Re z > 0`; Rocq constant 2 not sharp |
+| `Lxi t` / `xi_ln_bound` (XiLnBound) | `log ‖ξ z‖ ≤ Lxi ‖z‖ ≤ (\|log M0\| + 3)‖z‖ log ‖z‖` (`‖z‖ ≥ 8`) | `XiLnBound.xi_ln_bound`, `xi_ln_bound_tlogt`; `XiM_neg3` (Rocq `XiM_pos` ∀t false with rpow) | exact (`ln` = `Real.log`, both `0` at `0`) |
+| `incl l1 l2` of peel lists (XiPeelEntire) | `l1.Subperm l2` (multiset containment), from order uniqueness by continuity | `XiPeelEntire.peel_subperm`, `xi_peel_directed_mult`, `order_unique` | exact; Rocq has set containment only |
+| `ZeroEnum rho` (XiZeroEnum.v; enumeration of ξ's zeros with multiplicity, a hypothesis in Rocq) | `XiZeroEnum.ZeroEnum`; witness `xiEnum : ℕ → ℂ`, `Set.range rho = {z \| XiC z = 0}` | `zeroEnum_exists` (sorted by modulus), `ZeroEnum.range_eq`, `ZeroEnum.tendsto` (clause 2 ↔ `Tendsto ‖rho ·‖ atTop atTop`) | exact; hypothesis now constructed |
+| `takeN rho N` (XiZeroEnum.v) | `(List.range N).map rho`; `∑ i ∈ Finset.range N, g (rho i) = sumlist g (takeN rho N)` | `sum_range_eq_sumlist` | exact |
+| `invmod`/`Aser` dyadic sums at ξ (XiSumBounds.v) | `∑ x ∈ t, ‖x‖⁻¹` / `∑' ρ : {ξ ρ = 0 ∧ 2^K ≤ ‖ρ‖}, ‖ρ‖⁻²` | `xi_finset_inv1`, `xi_tsum_tail` (constant 642) | exact |

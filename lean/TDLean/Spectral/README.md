@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. Together 907 files and 9,179 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. **Wave 42**: 14 files — 98 results. Together 921 files and 9,277 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -659,6 +659,25 @@ fails at z = 1 and Re z < 0 for the Rocq definitions); `Wc` vanishes exactly at 
 Newman's truncated transform → `gNewman`; `ζ(−13) = −1/12 = −B₁₄/14`. The three Selberg files
 this wave are true and Mertens-strength, not routes to PNT; `SelbergDlogControl`'s plan needs
 `Wc = o(log² N)`, false for every δ < α (`wnt_mass_not_littleo`).
+
+## Wave 42 findings
+
+**An enumeration of all zeros of ξ, sorted by modulus**: `XiZeroEnum.zeroEnum_exists` constructs
+`rho : ℕ → ℂ` with range exactly the zero set, `|rho n| → ∞`, finite fibres and `Σ |rho n|⁻² < ∞`
+(Rocq assumes `ZeroEnum` as a hypothesis; it is consistent and now built, by staged peeling and
+`xi_zeros_infinite`). Its `enum_sum_bound` hypothesis `1 ≤ |rho n|` holds by `XiHlow`
+(zeros have |z| > 2). Dyadic sums over zeros: `Σ_{|ρ|<2^K} 1/|ρ| = O(K²)` and the tail
+`Σ_{|ρ|≥2^K} 1/|ρ|² ≤ 1284(K+2)/2^K → 0`; peel lists at growing radii are sub-permutations, i.e.
+multiplicity-respecting (`peel_subperm`, by continuity alone — the Rocq header says this "cannot
+be had"); `log‖ξ(z)‖ = O(|z| log|z|)`. −L'(s,χ) = Σ χ(n) log n · n^{−s}, and L' is the termwise
+derivative on all of Re s > 0 (Rocq: Re s > 1 with a redundant convergence hypothesis).
+`ζ(−15) = 3617/8160 = −B₁₆/16`. `SelbergD2Reduce`'s header: D2 = o(log² N) is true (by PNT) but its
+proposed route via `Wc = o(log² N)` is false for δ < α. Rocq's `XiM_pos` holds only through its
+`Rpower` convention (`XiM_neg3` with mathlib's `rpow`). `CLHolo3`/`CGammaComplete` re-prove
+existing Lean results along the Rocq route.
+The 3-4-1 inequality for L-functions, `1 ≤ ‖L(a,1)‖³‖L(a+ib,χ)‖⁴‖L(a+2ib,χ²)‖` for a > 1 and every
+Dirichlet character mod a prime (`CTwistEuler341.tfo_dirichletCharacter`) — L(1+it,χ) ≠ 0 is not
+proved. ξ(z) = 0 ↔ ζ(z) = 0 on {Re z > 0} \ {1} (`CZetaStripId`); Newman's transform is entire.
 
 ## Not yet
 

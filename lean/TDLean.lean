@@ -1099,6 +1099,22 @@ import TDLean.Spectral.XiGoodRadius
 import TDLean.Spectral.XiHgrow
 import TDLean.Spectral.ZetaNeg13
 
+-- Spectral theory -- wave 42 of `spectral-theory/`
+import TDLean.Spectral.CGammaComplete
+import TDLean.Spectral.CLDeriv
+import TDLean.Spectral.CLHolo3
+import TDLean.Spectral.CTwistEuler341
+import TDLean.Spectral.CZetaStripId
+import TDLean.Spectral.NewmanCellSum
+import TDLean.Spectral.NewmanHolo
+import TDLean.Spectral.NewmanTail
+import TDLean.Spectral.SelbergD2Reduce
+import TDLean.Spectral.XiLnBound
+import TDLean.Spectral.XiPeelEntire
+import TDLean.Spectral.XiSumBounds
+import TDLean.Spectral.XiZeroEnum
+import TDLean.Spectral.ZetaNeg15
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1124,3 +1140,4 @@ import TDLean.Audit.SpectralWave38
 import TDLean.Audit.SpectralWave39
 import TDLean.Audit.SpectralWave40
 import TDLean.Audit.SpectralWave41
+import TDLean.Audit.SpectralWave42
