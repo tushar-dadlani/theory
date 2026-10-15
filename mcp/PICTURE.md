@@ -6,7 +6,7 @@ result to the results that use it, transitively reduced to the curated rungs in
 `mcp/ladders.json`. Green: kernel-checked with only propext, Classical.choice and
 Quot.sound. Grey dashed: not formalized yet.
 
-Library: 15126 declarations in 768 modules; 15126 kernel-checked.
+Library: 15426 declarations in 783 modules; 15426 kernel-checked.
 
 ## The theory map
 
@@ -19,13 +19,13 @@ given an instance. Explore it with the `theories`, `theory`, `connect` and
 ```mermaid
 flowchart BT
   t0{{"Add"}}:::mathlib
-  t1{{"AddCommMonoid<br/><i>assumed by 12</i>"}}:::mathlib
+  t1{{"AddCommMonoid<br/><i>assumed by 13</i>"}}:::mathlib
   t2{{"BoundedOrder"}}:::mathlib
   t3{{"CategoryTheory.Category"}}:::mathlib
   t4{{"CommGroup<br/><i>assumed by 18</i>"}}:::mathlib
   t5{{"CommMonoid<br/><i>assumed by 64</i>"}}:::mathlib
   t6{{"CommMonoidWithZero<br/><i>assumed by 1</i>"}}:::mathlib
-  t7{{"CommRing<br/><i>assumed by 128</i>"}}:::mathlib
+  t7{{"CommRing<br/><i>assumed by 132</i>"}}:::mathlib
   t8{{"CommSemiring<br/><i>assumed by 1</i>"}}:::mathlib
   t9{{"CompleteSpace<br/><i>assumed by 1</i>"}}:::mathlib
   t10{{"Configuration.ProjectivePlane"}}:::mathlib
@@ -45,7 +45,7 @@ flowchart BT
   t24{{"Mul<br/><i>assumed by 34</i>"}}:::mathlib
   t25{{"MulOneClass<br/><i>assumed by 1</i>"}}:::mathlib
   t26{{"MulZeroClass<br/><i>assumed by 1</i>"}}:::mathlib
-  t27{{"NeZero<br/><i>assumed by 128</i>"}}:::mathlib
+  t27{{"NeZero<br/><i>assumed by 136</i>"}}:::mathlib
   t28{{"NonAssocSemiring<br/><i>assumed by 1</i>"}}:::mathlib
   t29{{"NonUnitalNonAssocSemiring<br/><i>assumed by 3</i>"}}:::mathlib
   t30{{"NormedAddCommGroup<br/><i>assumed by 3</i>"}}:::mathlib
@@ -81,7 +81,7 @@ flowchart BT
   t60{{"Omega.QuadDS"}}:::ours
   t61{{"Spectral.BerryKeating.DagAlg"}}:::ours
   t62{{"Spectral.BerryKeatingM2.M2<br/><i>ops: M2add, M2mul, M2dag</i>"}}:::ours
-  t63{{"Spectral.CEisenstein.Eis<br/><i>ops: eadd, eopp, emul, chiv, esub, equo, erem, FJ, chn, Jsum, fJ, gJ, K, epow, econj, epow</i>"}}:::ours
+  t63{{"Spectral.CEisenstein.Eis<br/><i>ops: eadd, eopp, emul, chiv, esub, equo, erem, eterm, FJ, chn, Jsum, fJ, gJ, K, epow, econj, epow</i>"}}:::ours
   t64{{"Spectral.CEisensteinBinomial.RingEqExt"}}:::ours
   t65{{"Spectral.CEisensteinBinomial.SRingTheory"}}:::ours
   t66{{"Spectral.ComplexField.C<br/><i>ops: Cadd, Copp, Cminus, Cmul, Cconj, Cinv, Cdiv, Cmulg</i>"}}:::ours
@@ -123,36 +123,36 @@ flowchart BT
   t102{{"TopologicalSpace<br/><i>assumed by 3</i>"}}:::mathlib
   t103{{"Topology.IsUpperSet<br/><i>assumed by 3</i>"}}:::mathlib
   t104{{"Zero"}}:::mathlib
-  t1 -->|extends| t0
   t1 -->|extends| t104
+  t1 -->|extends| t0
   t4 -->|extends| t15
   t4 -->|extends| t5
   t5 -->|extends| t23
-  t6 -->|extends| t5
   t6 -->|extends| t26
+  t6 -->|extends| t5
   t7 -->|extends| t5
   t7 -->|extends| t36
-  t8 -->|extends| t5
   t8 -->|extends| t37
+  t8 -->|extends| t5
   t11 -->|extends| t7
   t13 -->|extends| t7
   t15 -->|extends| t23
   t19 -->|extends| t33
   t23 -->|extends| t25
-  t25 -->|extends| t32
   t25 -->|extends| t24
+  t25 -->|extends| t32
   t26 -->|extends| t24
   t26 -->|extends| t104
   t28 -->|extends| t25
   t28 -->|extends| t29
   t29 -->|extends| t1
   t29 -->|extends| t26
-  t30 -->|extends| t21
   t30 -->|extends| t1
+  t30 -->|extends| t21
   t33 -->|extends| t34
   t36 -->|extends| t37
-  t37 -->|extends| t28
   t37 -->|extends| t23
+  t37 -->|extends| t28
   c0["Float.nearest<br/><i></i>"]:::decl
   c0 -->|construction| t40
   c1["Float.strassenR<br/><i>ℝ Fin 2 Fin 2 Fin 2 Fin 7</i>"]:::decl
@@ -671,7 +671,7 @@ flowchart BT
   a9["<b>Omega</b> · 146<br/><i>for every</i> Fintype, CommRing, Field<br/><i>about</i> Polynomial, Real, Finset.univ, Real.logb"]:::area
   a10["<b>Operator</b> · 109<br/><i>about</i> Complex, PNat, AddSubgroup.zmultiples, PNat.val"]:::area
   a11["<b>PNT</b> · 105<br/><i>about</i> Real, Complex, Complex.ofReal, MeasureTheory.MeasureSpace.volume"]:::area
-  a12["<b>Spectral</b> · 13288<br/><i>for every</i> NeZero, Fintype, Fact<br/><i>about</i> Real, Complex, Nat.Prime, DFunLike.coe"]:::area
+  a12["<b>Spectral</b> · 13588<br/><i>for every</i> NeZero, Fintype, Fact<br/><i>about</i> Real, Complex, Nat.Prime, DFunLike.coe"]:::area
   a13["<b>Zeta</b> · 146<br/><i>about</i> Complex, Real, Complex.re, Complex.ofReal"]:::area
   a0 -->|33| a13
   a1 -->|13| a4
@@ -681,13 +681,13 @@ flowchart BT
   a10 -->|9| a13
   a11 -->|19| a6
   a11 -->|25| a13
-  a12 -->|10| a0
+  a12 -->|12| a0
   a12 -->|32| a5
   a12 -->|58| a6
   a12 -->|83| a7
   a12 -->|3| a10
   a12 -->|98| a11
-  a12 -->|283| a13
+  a12 -->|304| a13
   classDef ours fill:#d4e4f7,stroke:#2a4f7a
   classDef mathlib fill:#f7ecd4,stroke:#a73
   classDef decl fill:#d4f7d4,stroke:#2a7a2a

@@ -631,3 +631,20 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `zfk Rr a θ` (JensenZeroFactor) | `Real.log ‖(Rr : ℂ) * exp (θ * I) - a‖`; `∫_0^{2π} = 2π · circleAverage (log ‖· − a‖) 0 Rr = 2π log Rr` for `‖a‖ ≤ Rr` | `JensenZeroFactor.zfk_eq_log_norm`, `integral_log_norm_sub_eq_circleAverage`, `jensen_zero_factor_complex` | exact (all real args) |
 | `primorial P k` (PrimeInfinities, PrimorialGrid) | `∏ i ∈ range k, P i`; at `P = Nat.nth Nat.Prime`, `primorial (k+1) = _root_.primorial (nth Prime k)` | `PrimeInfinities.primorial_eq_prod`, `primorial_nth_prime`; `PrimorialGrid.primorial_eq_primeInfinities` | exact |
 | `Qfac a b p`, `EFmod a b N` (ThreeFourOne) | `‖1 − (p : ℂ)^{−(a+ib)}‖⁻¹`; `EFmod a b N = ‖EF ⟨a, b⟩ N‖` | `ThreeFourOne.Qfac_eq_cpow` (cond: `0 < p`), `EFmod_eq` | exact |
+
+## Wave 24 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `ccong d f g` (CEisensteinFrobenius) | `∀ x, toQA d ∣ (toAMA f − toAMA g) x`; for `d = eZ q`: `(q : ℤ[ω][ZMod p]) ∣ toAMA f − toAMA g` | `CEisensteinFrobenius.ccong_iff`, `ccong_eZ_iff`, `ccong_eZ_iff_mk` | exact (`NeZero p`) |
+| `cmono c t` | `AddMonoidAlgebra.single (t : ZMod p) (toQA c)` | `CEisensteinFrobenius.toAMA_cmono` | exact |
+| `Lterm`, `LC` (CLSeries) | `χ(n+1)(n+1)^{−s}`, `∑' n, Lterm n` (no proof argument); `= ∑' n, dcharMC … n / n^s` | `CLSeries.LC_hasSum`, `L_is_series`, `LC_eq_tsum_dcharMC` | cond: `1 < Re s` |
+| `ceta_partial s M`, `ccollapses` | `Σ_{i<2M+2} (−1)^i (i+1)^{−s}` → `(1 − 2^{1−s})·TDLean.Zeta.zetaCont s` (all partial sums), `Tendsto · (𝓝 0)` | `EtaZetaStripC.ceta_zeta_strip_zetaCont`, `eta_tendsto_all` | `Re s > 0`, `s ≠ 1` |
+| `euler_prod`, `denom` at `P i = Nat.nth Nat.Prime i` | `n / Nat.totient n`, `n = p_k#` (mathlib `primorial`); `denom k = φ(∏_{i<k} p_i)` | `EulerProductAssembly.euler_prod_nth_prime_succ`, `denom_nth_prime` | exact |
+| `jensen_one_zero` (`F = (z − a)G`) | `Real.circleAverage (log ‖F‖) 0 R = log ‖F 0‖ + log (R/‖a‖)` | `JensenOneZero.circleAverage_log_norm_one_zero` | `G` entire zero-free, complex `0 < ‖a‖ < R` |
+| `csample N j` (PrimorialCircleFourier) | `w N ^ j`; `ZMod.stdAddChar (j : ZMod N)` | `PrimorialCircleFourier.csample_root'`, `csample_eq_stdAddChar` | exact (`NeZero N` for the character) |
+| primorial-grid DFT `N⁻¹ Σ f(j/N) conj χ_m(j)` = `Rsum Fcos − i Rsum Fsin` | limit `fourierCoeffOn zero_lt_one f m` | `PrimorialCircleFourier.dft_eq_Rsum`, `primorial_dft_tendsto_fourierCoeffOn` | `f` continuous on `[0,1]`, `Q i ≥ 2` |
+| `primorial` (PrimeReciprocalCollapse, right fold) | `PrimeInfinities.primorial`; `∏ i ∈ range k, P i` | `PrimeReciprocalCollapse.primorial_eq_PrimeInfinities`, `primorial_eq_prod` | exact |
+| `Psi t` (RiemannPsi) | `∑' n, e^{−π(n+1)²t}` = `TDLean.FE.psiNat t` | `RiemannPsi.Psi_eq_tsum`, `Psi_eq_psiNat` | exact, every real `t` |
+| `zetaC (mkC 1 t) ≠ 0` | `TDLean.Zeta.zetaCont ⟨1, t⟩ ≠ 0` (3-4-1 route) | `ZetaLineNonzero.zetaCont_line_nonzero` | `t ≠ 0` |
+| `zeta_lower`, `zeta_lower_log` | `(σ−1)³ ≤ 5831|t|·‖zetaCont(σ+it)‖⁴`, `343(log 2|t|+10)` form | `ZetaLowerBound.zeta_lower_zetaCont`, `zeta_lower_log_zetaCont` | `1 < σ ≤ 2`, `|t| ≥ 1` |

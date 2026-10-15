@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. Together 658 files and 6,868 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. Together 672 files and 7,031 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -390,6 +390,21 @@ group ring `ℤ[ω][ℤ/p]` (`quotEquivAMA`). Misnamed: `FunctionFieldPNT` never
 proves `(q^· ∗ μ)(n) ~ qⁿ`, not a count of irreducibles; `PrimeInfinities` never uses primality;
 `PrimorialGrid` defines no grid or measure; `whole_picture`-style bundles are conjunctions of
 independent facts.
+
+## Wave 24 findings
+
+Nothing in wave 24 is false. `ζ(1+it) ≠ 0` for t ≠ 0 by the Rocq route (3-4-1, the pole bound,
+the slope at an assumed zero; `ZetaLineNonzero.zetaC_line_nonzero`) — a second proof, via the
+Euler product, of the repository's `TDLean.Zeta.NonVanishing`; no zero-free region, nothing about
+RH, and "equivalent to PNT" is commentary. In the strip `0 < Re s < 1`, `ζ(s) = 0` iff the
+alternating η-series tends to 0 (`EtaZetaStripC.strip_zero_iff_eta_zero`); no zero is located.
+The Euler product at s = 1 diverges (Rocq: claimed only). Jensen's one-zero formula for entire G
+(`JensenOneZero.integral_log_norm_one_zero`); the Riemann Ψ is the repository's `psiNat`
+(`RiemannPsi.Psi_eq_psiNat`). Frobenius in `ℤ[ω]/(q)` for inert q: `x^q = x̄` and `x^(q²−1) = 1`
+(`CEisensteinInertFermat.inert_fermat_mk`; Rocq's `5 ≤ q` is unused). `CDirichletClass` turns a
+divergence hypothesis on the class sum into infinitely many primes `≡ m⁻¹ (mod p)`; the
+hypothesis is not proved, so this is not Dirichlet's theorem. `EulerProductAssembly` takes no
+limit and never uses primality; at the actual primes `euler_prod = p#/φ(p#)`.
 
 ## Not yet
 

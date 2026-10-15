@@ -807,6 +807,22 @@ import TDLean.Spectral.PrimeInfinities
 import TDLean.Spectral.PrimorialGrid
 import TDLean.Spectral.ThreeFourOne
 
+-- Spectral theory -- wave 24 of `spectral-theory/`
+import TDLean.Spectral.CDirichletClass
+import TDLean.Spectral.CEisensteinFrobenius
+import TDLean.Spectral.CEisensteinInertFermat
+import TDLean.Spectral.CLSeries
+import TDLean.Spectral.EtaZetaStripC
+import TDLean.Spectral.EulerProductAssembly
+import TDLean.Spectral.EulerProductZetaS
+import TDLean.Spectral.JensenOneZero
+import TDLean.Spectral.JensenZeroFactorC
+import TDLean.Spectral.PrimeReciprocalCollapse
+import TDLean.Spectral.PrimorialCircleFourier
+import TDLean.Spectral.RiemannPsi
+import TDLean.Spectral.ZetaLineNonzero
+import TDLean.Spectral.ZetaLowerBound
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -814,3 +830,4 @@ import TDLean.Audit.SpectralWave20
 import TDLean.Audit.SpectralWave21
 import TDLean.Audit.SpectralWave22
 import TDLean.Audit.SpectralWave23
+import TDLean.Audit.SpectralWave24
