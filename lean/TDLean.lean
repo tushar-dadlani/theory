@@ -1207,6 +1207,9 @@ import TDLean.Core.Bridge
 import TDLean.Core.Division
 import TDLean.Core.DivisionCore
 
+-- Constructive arithmetic core -- unique factorisation
+import TDLean.Core.Factorisation
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1243,3 +1246,4 @@ import TDLean.Audit.SpectralWave48
 import TDLean.Audit.NumberTheoryWave2
 import TDLean.Audit.CoreWave1
 import TDLean.Audit.CoreWave2
+import TDLean.Audit.CoreWave3

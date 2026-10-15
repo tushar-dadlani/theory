@@ -57,7 +57,23 @@ the structural `R < D`). `DivisionCore` imports no mathlib and is L0, with `13 =
 fills rows first and puts the remainder last; the core's split removes the first three points),
 and `Division.unique` is what makes them agree.
 
+## Unique factorisation (`Factorisation.lean`)
+
+Primes are the structural ones (`IsPrimeCollection`: ≥ 2 points, no nontrivial grid shape), and
+a factorisation `FactorGrid A` is a list of prime collections with a matching of `A` onto
+`gridList [P₁, …, Pₖ] = P₁ × (⋯ × (Pₖ × •))`; the one-point collection is the empty product.
+
+| Result | Statement | Tier |
+|---|---|---|
+| `factorise` | every collection has a factorisation, computably (prime lines from `Nat.primeFactorsList`) | L1 |
+| `FactorGrid.counts_perm`, `counts_unique` | the factor sizes of any factorisation are the prime factors of `A.count`, up to order | L1 |
+| `FactorGrid.unique` | **in grid form**: two factorisations agree after reordering, with corresponding factors matchable | L1 |
+| `twelveFactor` | `line 11 ≅ 2 × 2 × 3` by mixed-radix arithmetic, both inverse laws decided in the kernel | L0 |
+
+The uniqueness rests on mathlib's `Nat.primeFactorsList_unique` (i.e. on Euclid's lemma for
+`Nat`); a proof of Euclid's lemma inside the core, from matchings, is not attempted.
+
 ## Still open (from the core's LIMITS)
 
-Unique factorisation, and a removal *search* procedure (removal is supplied, not found).
+A removal *search* procedure (removal is supplied, not found).
 Cardinality invariance and remainder independence are proved here at L1; an L0 proof (pigeonhole on `Fin` without `Fintype`) is possible but not done.

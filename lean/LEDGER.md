@@ -546,7 +546,11 @@ Fano plane (`7 = 2³ − 1`) are explicit L0 matchings there. Overview: `TDLean/
 (`Core/DivisionCore`, `Core/Division`, guards `Audit/CoreWave2`), keeping positivity: three
 certificate shapes (`under` / `exact` / `withRem`, the bound `R < D` being a removal of `R` from
 `D`); every certificate computes `Nat`'s `/` and `%` (`Division.spec`, hence uniqueness), and
-`divide` is a computable algorithm producing the matchings for every `A`, `D`.
+`divide` is a computable algorithm producing the matchings for every `A`, `D`. Unique factorisation
+in grid form (`Core/Factorisation`, guards `Audit/CoreWave3`): `factorise` (computable), the
+factor sizes of any factorisation are `Nat.primeFactorsList` up to order, and two factorisations
+agree after reordering with corresponding factors matchable (`FactorGrid.unique`); the
+uniqueness uses mathlib's `Nat.primeFactorsList_unique`, not an argument internal to the core.
 
 ---
 
