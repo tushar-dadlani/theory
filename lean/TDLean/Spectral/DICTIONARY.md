@@ -827,3 +827,19 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `chk22` / `chk26` (`vm_compute` of `Issum`) | `ssum (gint t) 0 h n` bounded by kernel-checked integer certificate | `SecondZeroChk22.chk22_meaning`, `ssum22_le`; `ThirdZeroChk26.chk26_meaning`, `ssum26_ge` | Rocq lemma pending (computation); its meaning proved unconditionally |
 | exact Taylor enclosure of `exp`/`cos` over `ℤ` (beyond Rocq) | `Real.exp`, `Real.cos` via `Complex.exp_bound'` | `SecondZeroChk22.texpR_bound`, `ccos_bound`, `g_sound` | exact (sound enclosure of `gint`) |
 | `Wxi t = cayley (xir t)` "winding" | `exp(i(2 arctan Ξ(t) − π))`, phase in `(−2π, 0)` | `WeylWinding.Wxi_phase`, `phase_mem` | exact; winding number is 0 |
+
+## Wave 36 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| four-edge `Cadd (pathint (seg A B) …) …` round `[x0,x1]×[y0,y1]`, `Inside` (CArgPrincipleRect) | `rectLoop x0 x1 y0 y1 f` (definitional abbreviation); with `f = logDeriv (prodfac l · G)` it is `#l · 2πI` | `CArgPrincipleRect.arg_principle_rect`, `arg_principle_rect_logDeriv` | exact (Rocq `Ccont` witnesses dropped); `Convex ℝ`/`IsOpen`/`Continuous h = logDeriv G` on `U` |
+| `Cintf_ext_on` / `pathint_ext_on` (agreement on `(a,b)`) | `setIntegral_congr_fun` on `Ioo` + `integral_Ioc_eq_integral_Ioo` | `CArgPrincipleRect.Cintf_ext_on` | exact, no integrability needed |
+| `ptcont_eq_off_finite`, `prodfac_cancel` (CFiniteCancel); `disk_value_bound`/`disk_deriv_bound` (CCauchyEstimate) | `Continuous.ext_on` + `Set.Countable.dense_compl`; `Complex.norm_le_of_forall_mem_frontier_norm_le`, `Complex.norm_deriv_le_of_forall_mem_sphere_norm_le` | `CFiniteCancel.eq_of_eqOn_compl_countable`; `CCauchyEstimate.disk_value_bound_sharp` (`‖G w‖ ≤ M`), `disk_deriv_bound_sharp` (`≤ 2M/Rr`) | exact / Rocq constants 4, 8 not sharp |
+| `CImp0 f Hre Him I` (CImpZero) | `Tendsto (fun ε ↦ ∫ x in ε..1, f x) (𝓝[>] 0) (𝓝 I)`; `IntegrableOn f (Ioc 0 1)` ⇒ value `∫ x in Ioc 0 1, f x` | `CImpZero.CImp0_coq_iff` (witness), `CImp0_iff`, `CImp0_of_integrableOn` | exact (gated integrability of Re/Im); Lebesgue bridge one-way |
+| `HUmargin` domain (CIdentityPropDom: `U z → ‖z'−z‖ < R+1 → U z'`) | `{z \| U z} = ∅ ∨ = univ`; honest domain version on open preconnected `U` | `CIdentityPropDom.U_empty_or_univ`, `chain_eqOn_zero` | exact; Rocq's "domain" is all of `ℂ` |
+| `peel_decay`, `qpeel` (CPeelBound/Gen) | `‖F 0‖ ≤ M / qpeel^n` for `G ∈ DiffContOnCl ℂ G (ball 0 R)`; `qpeel (1/4) = 3` | `CPeelBound.peel_decay_sharp`, `CPeelBoundGen.peel_decay_gen_sharp`, `qpeel_quarter` | sharp (Rocq's factor 2 is the ML artefact) |
+| `Un_cv (fun N => theta N / INR N) 1` (hypothesis of `PiUpperAssembly`) | `Tendsto (fun N : ℕ => theta N / N) atTop (𝓝 1)`, a theorem | `PiUpperAssembly.theta_ratio_cv1` (from `TDLean.PNT.tendsto_theta`, `theta_eq_PNT_theta`) | exact; discharges the hypothesis |
+| `Dseq N` (`PiUpperAssembly.v`) | `(log N)⁻¹ + θ(N)/N · (log N/(log N − 2 log log N))` | `PiUpperAssembly.Dseq_cv1_uncond` (`→ 1`) | exact |
+| `IzetaS … (1#2)` vs `Izeta2` (ZetaCertHalf2) | `ZetaEnclose.Izeta2` | `ZetaCertHalf2.IzetaS_half` (all parameters, not one instance) | exact |
+| `zeta_ext (-3)` (ZetaNeg3) | `TDLean.FE.zetaFE (-3) = 1/120 = -bernoulli 4 / 4` | `ZetaNeg3.zetaFE_neg3`, `ZetaNeg3.zeta_ext_neg3_bernoulli` | exact |
+| `hilbert_polya_open` (HilbertPolyaCapstone) | `∃ t, xir t = 0` (proved, kernel-checked) | `HilbertPolyaCapstone.hilbert_polya_open_iff`, `hilbert_polya_open_holds` | exact; not RH |

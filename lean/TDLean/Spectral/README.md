@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. Together 835 files and 8,539 results, 3 stated but pending pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. Together 852 files and 8,638 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -571,6 +571,21 @@ serve are proved by the faster certificates. The Rocq `Chk` files themselves sta
 zero. Also: `ζ(10) = π¹⁰/93555`; `Γ(½) = √π` by substitution; the identity theorem on a domain and
 on a half-plane (Rocq: small discs); `WeylWinding` has no winding number (the phase stays in
 (−2π, 0)); `RatioLimit` ("sharp PNT upper bound") uses no primes.
+
+## Wave 36 findings
+
+Nothing in wave 36 is false; RH is not proved. **`HilbertPolyaCapstone`'s "single remaining open
+step" `hilbert_polya_open` is not open**: it is equivalent to "Ξ has a real zero"
+(`hilbert_polya_open_iff`) and is now a theorem from the kernel-checked zero in (14, 15) — neither
+RH nor Hilbert–Pólya; its `rh_conditional_realization` is conditional on `RH_XiC` (unproved), and
+`berry_keating_summary`'s "no zero off the axis" part holds for every t by definition. The upper
+half of PNT unconditionally (`PiUpperAssembly`; Rocq assumes θ(N)/N → 1, a theorem here). The
+argument principle on a rectangle, `∮ (prodfac l · G)'/(prodfac l · G) = #l · 2πi`, over mathlib's
+`logDeriv`. `ζ(12) = 691π¹²/638512875`; `ζ(−3) = 1/120 = −B₄/4` unconditionally; kernel-checked
+enclosures of ζ(½+2i) (≠ 0) and ζ(3/2+2i). `CIdentityPropDom`'s margin hypothesis forces the
+"domain" to be ∅ or ℂ; `CZetaMarchH`/`CRealDisk` are the identity theorem on {Re > 0} (no ζ);
+`IzetaS_matches_Izeta2` holds by definition, so it tests nothing off σ = ½. Sharp constants:
+`‖F(0)‖ ≤ M/3ⁿ` for peeling, Cauchy estimates `M` and `2M/R` (Rocq: 4M, 8M/R).
 
 ## Not yet
 

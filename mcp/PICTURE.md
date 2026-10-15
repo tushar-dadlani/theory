@@ -6,7 +6,7 @@ result to the results that use it, transitively reduced to the curated rungs in
 `mcp/ladders.json`. Green: kernel-checked with only propext, Classical.choice and
 Quot.sound. Grey dashed: not formalized yet.
 
-Library: 19284 declarations in 964 modules; 19284 kernel-checked.
+Library: 19452 declarations in 982 modules; 19452 kernel-checked.
 
 ## The theory map
 
@@ -125,36 +125,36 @@ flowchart BT
   t104{{"TopologicalSpace<br/><i>assumed by 4</i>"}}:::mathlib
   t105{{"Topology.IsUpperSet<br/><i>assumed by 3</i>"}}:::mathlib
   t106{{"Zero"}}:::mathlib
-  t1 -->|extends| t106
   t1 -->|extends| t0
-  t4 -->|extends| t5
+  t1 -->|extends| t106
   t4 -->|extends| t15
+  t4 -->|extends| t5
   t5 -->|extends| t23
-  t6 -->|extends| t5
   t6 -->|extends| t26
-  t7 -->|extends| t36
+  t6 -->|extends| t5
   t7 -->|extends| t5
-  t8 -->|extends| t5
+  t7 -->|extends| t36
   t8 -->|extends| t37
+  t8 -->|extends| t5
   t11 -->|extends| t7
   t13 -->|extends| t7
   t15 -->|extends| t23
   t19 -->|extends| t33
   t23 -->|extends| t25
-  t25 -->|extends| t32
   t25 -->|extends| t24
+  t25 -->|extends| t32
   t26 -->|extends| t24
   t26 -->|extends| t106
-  t28 -->|extends| t25
   t28 -->|extends| t29
-  t29 -->|extends| t26
+  t28 -->|extends| t25
   t29 -->|extends| t1
+  t29 -->|extends| t26
   t30 -->|extends| t1
   t30 -->|extends| t21
   t33 -->|extends| t34
   t36 -->|extends| t37
-  t37 -->|extends| t28
   t37 -->|extends| t23
+  t37 -->|extends| t28
   c0["Float.nearest<br/><i></i>"]:::decl
   c0 -->|construction| t40
   c1["Float.strassenR<br/><i>ℝ Fin 2 Fin 2 Fin 2 Fin 7</i>"]:::decl
@@ -704,7 +704,7 @@ flowchart BT
   a9["<b>Omega</b> · 146<br/><i>for every</i> Fintype, CommRing, Field<br/><i>about</i> Polynomial, Real, Finset.univ, Real.logb"]:::area
   a10["<b>Operator</b> · 109<br/><i>about</i> Complex, PNat, AddSubgroup.zmultiples, PNat.val"]:::area
   a11["<b>PNT</b> · 105<br/><i>about</i> Real, Complex, Complex.ofReal, MeasureTheory.MeasureSpace.volume"]:::area
-  a12["<b>Spectral</b> · 17446<br/><i>for every</i> NeZero, Fintype, Fact<br/><i>about</i> Real, Complex, Norm.norm, Complex.re"]:::area
+  a12["<b>Spectral</b> · 17614<br/><i>for every</i> NeZero, Fintype, Fact<br/><i>about</i> Real, Complex, Norm.norm, Complex.re"]:::area
   a13["<b>Zeta</b> · 146<br/><i>about</i> Complex, Real, Complex.re, Complex.ofReal"]:::area
   a0 -->|33| a13
   a1 -->|13| a4
@@ -714,13 +714,13 @@ flowchart BT
   a10 -->|9| a13
   a11 -->|19| a6
   a11 -->|25| a13
-  a12 -->|138| a0
+  a12 -->|140| a0
   a12 -->|32| a5
   a12 -->|104| a6
   a12 -->|83| a7
   a12 -->|3| a10
-  a12 -->|112| a11
-  a12 -->|410| a13
+  a12 -->|115| a11
+  a12 -->|415| a13
   classDef ours fill:#d4e4f7,stroke:#2a4f7a
   classDef mathlib fill:#f7ecd4,stroke:#a73
   classDef decl fill:#d4f7d4,stroke:#2a7a2a

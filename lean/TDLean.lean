@@ -1015,6 +1015,25 @@ import TDLean.Spectral.ThirdZeroChk26
 import TDLean.Spectral.WeylWinding
 import TDLean.Spectral.ZetaSBounds
 
+-- Spectral theory -- wave 36 of `spectral-theory/`
+import TDLean.Spectral.BaselZeta12Value
+import TDLean.Spectral.CArgPrincipleRect
+import TDLean.Spectral.CCauchyEstimate
+import TDLean.Spectral.CFiniteCancel
+import TDLean.Spectral.CIdentityPropDom
+import TDLean.Spectral.CImpZero
+import TDLean.Spectral.CPeelBound
+import TDLean.Spectral.CPeelBoundGen
+import TDLean.Spectral.CRealDisk
+import TDLean.Spectral.CZetaMarchH
+import TDLean.Spectral.FirstZeroT10
+import TDLean.Spectral.HilbertPolyaCapstone
+import TDLean.Spectral.JensenCountZeros
+import TDLean.Spectral.PiUpperAssembly
+import TDLean.Spectral.ZetaCertHalf2
+import TDLean.Spectral.ZetaCertOff2
+import TDLean.Spectral.ZetaNeg3
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1034,3 +1053,4 @@ import TDLean.Audit.SpectralWave32
 import TDLean.Audit.SpectralWave33
 import TDLean.Audit.SpectralWave34
 import TDLean.Audit.SpectralWave35
+import TDLean.Audit.SpectralWave36
