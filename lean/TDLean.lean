@@ -1165,6 +1165,19 @@ import TDLean.Spectral.ZSign
 import TDLean.Spectral.ZeroFreeOpt
 import TDLean.Spectral.ZetaNTBound
 
+-- Spectral theory -- wave 47 of `spectral-theory/`
+import TDLean.Spectral.CClassLimit
+import TDLean.Spectral.CheapSign
+import TDLean.Spectral.DigammaBound
+import TDLean.Spectral.NewmanGExt
+import TDLean.Spectral.ThirdZeroCheap
+import TDLean.Spectral.XiBubBound
+import TDLean.Spectral.XiGseqSkolem
+import TDLean.Spectral.XiHcofCoh
+import TDLean.Spectral.XiHlowRelax
+import TDLean.Spectral.XiTMSelect
+import TDLean.Spectral.ZeroFreeRegion
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1195,3 +1208,4 @@ import TDLean.Audit.SpectralWave43
 import TDLean.Audit.SpectralWave44
 import TDLean.Audit.SpectralWave45
 import TDLean.Audit.SpectralWave46
+import TDLean.Audit.SpectralWave47

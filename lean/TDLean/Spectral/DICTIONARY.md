@@ -988,3 +988,17 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `IZ` (interval `cos θ·Re ζ − sin θ·Im ζ`) | encloses `XirSignZ.Zfun t` (Hardy's `Z`), `t ≥ 0` | `ZSign.IZ_sound`, `IZ_sound_zetaCont` | one-way (soundness) |
 | `ZetaNTBound.WM T` (monotone majorant of `Wbnd`) | `ZetaNTBound.WM`; `WM T ≤ 11 log T / log (11/9)` | `ZetaNTBound.Wbnd_le_WM`, `WM_le_log` | exact (T ≥ 3) |
 | zero lists `zF z = 0, 0 < Re < 1, 3 ≤ Im ≤ T` (N(T) upper bound) | `ZetaNTBound.NSet T ⊆ ℂ` over `TDLean.Zeta.zetaCont`, `Set.ncard` | `ZetaNTBound.mem_NSet_iff`, `NSet_ncard_le_T_log_T` | exact; upper bound O(T log T) only |
+
+## Wave 47 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `Cinf p g m sig Hs` (CClassLimit; `Re Ftot / (p−1)`) | `∑' k, CDirichletClass.Ares p m σ k` = `Re (CClassPartial.classVal σ)` | `CClassLimit.Cinf_eq_tsum`, `Cinf_eq_classVal`, `class_hasSum` | exact (`σ > 1`) |
+| `digamma z dG` bound `Re ≤ 3 + ½ ln(1+(Im z)²)` (DigammaBound, `0 < Re z ≤ 1`) | `(logDeriv Complex.Gamma z).re ≤ 3 + ½ log(1 + z.im²)` | `DigammaBound.re_logDeriv_Gamma_le`, `re_logDeriv_Gamma_half_le` | exact (witness-free) |
+| CheapSign boolean certificate (`Izeta2` ∘ `Itheta` ∘ `IZ`, `Qle_bool`) | `decide (thr ≤ i.ilo)` evaluated by `decide +kernel` ⇒ sign of `xir`/Hardy `Z` | `CheapSign.xir_pos_cheap_r`, `chk10_cheap`, `xir_10_pos_cheap` | exact |
+| `gext z` (NewmanGExt, `(PhiMinusT (z+1) − 1)/(z+1)`) | `TDLean.PNT.gNewman z`; `= ∫_0^∞ (ψ(e^t)e^{−t} − 1)e^{−zt} dt` on `Re z > 0`; holomorphic on open `gRegion ⊇ {Re z ≥ 0}` | `NewmanGExt.gext_eq_gNewman`, `gext_eq_laplace`, `differentiableOn_gext` | exact on `Re z > −1` |
+| `cofval l z` (XiGseqSkolem, cofactor by description) | `ξ z / ∏_{ρ ∈ l}(z − ρ)` off `l`, its entire extension; `IsCof l G ↔ ξ = prodfac l · G ∧ Differentiable ℂ G` | `XiGseqSkolem.cofval_eq_div`, `IsCof_iff`, `zeroEnumG_xiEnum` | exact (`XiPeel l`) |
+| `Bub`, `negLBexp_bound` (XiBubBound); Rocq `Bxi_nonneg` ∀s | `exp(−Cu r log²r) ≤ ‖hadProd ρ w‖` on a circle `‖w‖ ∈ [2r,4r]`; `Bxi s < 0` for some `s` with `rpow` | `XiBubBound.hadProd_lower_circle`, `Bxi_nonneg_false` | exact for `r ≥ Rbase`; `Bxi_nonneg` ported for `s ≥ −1` |
+| `XiHcofCoh.Qblk ρ M k z` (factor block after index `M`) | `∏ j ∈ range (k+1), Efac z (ρ (M+j+1))` (`Finset.prod`) | `XiHcofCoh.Qblk_eq_prod` (rfl); `Hcof M = e^{A+Bz} · TM M` (`Hcof_eq_exp_mul_TM`) | exact |
+| `XiTMSelect.natsel f e` (via `sig_forall_dec`), `Msel r` | `Nat.find` (least `n` with `f n < e`), classical | `natsel_spec`, `natsel_le`; `TM (Msel r) = hadProd (rsh ρ (Msel r))` | exact (Lean index is minimal) |
+| `ZeroFreeRegion.region_of_zero'` (β ≤ 1 − 27/(256K), `K` from a bound `M` on ‖ζ'‖) | conditional on `M`; no uniform region | `region_of_zero_zetaCont` (`zetaCont`, `deriv zetaCont`); `region_hyps_of_zero` | conditional (per-zero) |

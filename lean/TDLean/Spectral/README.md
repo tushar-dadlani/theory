@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. **Wave 42**: 14 files — 98 results. **Wave 43**: 7 files — 50 results. **Wave 44**: 13 files — 97 results. **Wave 45**: 10 files — 120 results. **Wave 46**: 12 files — 99 results. Together 963 files and 9,643 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. **Wave 30**: 13 files — 161 results. **Wave 31**: 15 files — 93 results. **Wave 32**: 23 files — 223 results. **Wave 33**: 26 files — 221 results. **Wave 34**: 19 files — 166 results. **Wave 35**: 18 files — 98 results. **Wave 36**: 17 files — 99 results. **Wave 37**: 9 files — 94 results. **Wave 38**: 8 files — 99 results. **Wave 39**: 10 files — 72 results. **Wave 40**: 15 files — 180 results. **Wave 41**: 13 files — 96 results. **Wave 42**: 14 files — 98 results. **Wave 43**: 7 files — 50 results. **Wave 44**: 13 files — 97 results. **Wave 45**: 10 files — 120 results. **Wave 46**: 12 files — 99 results. **Wave 47**: 11 files — 88 results. Together 974 files and 9,731 results, 3 stated but pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -748,6 +748,23 @@ digamma series `ψ(z) = −1/z − γ − Σ'…` on Re z > 0; the ξ product's 
 circles (`XiProdLower`); the cofactors `Hcof N → e^{A+Bz}` for every z, zeros included (Rocq:
 open); the least modulus of a zero of ξ is attained and exceeds 2; Φ(s,χ) bounded uniformly in
 χ near s = 1.
+
+## Wave 47 findings
+
+**`ZeroFreeRegion` proves no zero-free region**: it is a per-zero bound β ≤ 1 − 27/(256K) with
+K built from an assumed bound M on ζ' along a segment; for every zero such an M exists
+(`region_hyps_of_zero`), giving only β < 1. The uniform region is Rocq's later `ZetaZeroFree.v`.
+**Independent kernel-checked signs via the Euler–Maclaurin ζ evaluator** (no quadrature):
+`Z(10) ≤ −1` (`CheapSign`, ~14 s) and `Z(26) ≥ ½`, `Ξ(26) < 0`, `‖ζ(½+26i)‖ ≥ ½`
+(`ThirdZeroCheap`, ~2 min build) — agreeing with the Simpson certificates; the Rocq files state
+these as conditional lemmas or a boolean check. **Rocq's `Bxi_nonneg` is false over mathlib's
+`rpow`** (`Bxi_nonneg_false`, via `XiM(−3) < 0`); ported for s ≥ −1, which covers its uses. The
+Hadamard cofactors are M-independent and equal e^{A+Bz} (`Hcof_TM_eq_exp`); the product's lower
+bound `exp(−C r log² r)` on a circle in [2r, 4r] (`hadProd_lower_circle`). Newman's g extends
+holomorphically to an open set containing Re z ≥ 0 and is the repository's `gNewman`, `g(0) = −γ−1`.
+Re ψ(z) ≤ 3 + ½log(1+(Im z)²) on 0 < Re z ≤ 1; the class sum diverges at 1⁺ (Rocq: lower bound
+only). Stale headers: `XiHlowRelax`'s "Hlow unproved" (`XiHlow`), `XiTMSelect`'s "axiom-clean"
+(Rocq's `sig_forall_dec`).
 
 ## Not yet
 
