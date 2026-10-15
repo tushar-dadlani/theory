@@ -600,3 +600,20 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `ach`, `bh` (`χ(d)/√d`, `1/√e`); `Bt` | `ArithmeticFunction ℝ` (`achAF`, `bhAF`); `Bt = achAF * bhAF` | `HyperbolaDouble.Bt_eq_mul` | exact, all `n` |
 | `Vrem N` (SelbergAverage) | `\|ψ(N) − N\| / N` = `\|Vsig N\|` | `SelbergAverage.Vrem_eq_abs_Vsig`, `Vrem_eq_PNT` | exact |
 | `mertens_deep_input` (MertensThirdReduction) | `(∏_{p≤N}(1 − 1/p))·log N → exp (−Real.eulerMascheroniConstant)` | `MertensThirdReduction.mertens_deep_input_iff_product` | exact (statement not proved) |
+
+## Wave 22 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `CDmul a`, `Ce i` (CDiagOperator) | `LinearMap.mulLeft ℂ a` on `ℕ → ℂ`, `Pi.single i 1` | `CDiagOperator.CDmul_eq_mul`, `Ce_eq_single`, `CDmulL_hasEigenvalue_iff` | exact |
+| `gs`, `gsb` (Gauss sum in `Cyc`) | `gaussSum (chnMC.ringHomComp singleZeroRingHom) psiU` in `AddMonoidAlgebra ℤ[ω] (ZMod p)` | `CEisensteinGaussSum.toAMA_gs_eq_gaussSum`, `toAMA_gsb_eq_gaussSum` | exact |
+| `EF s N` (full Euler product) | `∏ p ∈ (range (N+2)).filter Nat.Prime, (1 - (p : ℂ) ^ (-s))⁻¹` | `CEulerProductFull.EF_eq_prod`, `EF_tendsto_zetaSeries` | exact |
+| `bpp n = Lam n - tterm n` (CPPowTail) | `if n.Prime then 0 else Λ n`; `0 < bpp n ↔ IsPrimePow n ∧ ¬ n.Prime` | `CPPowTail.bpp_eq_ite`, `bpp_pos_iff`, `bpp_eq_coq` | exact |
+| `L θ r = -/2 ln(1 - 2r cos θ + r²)` (EulerFactorLog) | `-Real.log ‖1 - r e^{iθ}‖ = (-Complex.log (1 - r e^{iθ})).re` | `EulerFactorLog.L_eq_neg_log_norm`, `L_eq_re_neg_log`, `L_eq_coq` | exact (all θ, r) |
+| `PhiR σ N` (CPhiZetaLower) | `∑ k ∈ range (N+1), ‖pterm σ k‖`; series sum `Re(−ζ'/ζ(σ))` for σ > 1 | `CPhiZetaLower.PhiR_eq_norm_pterm`, `hasSum_PhiR_term`, `PhiR_eq_coq` | exact |
+| `fpoly c0 a b M` (trig polynomial) | `c0 + ∑ m ∈ Icc 1 M, (a m cos(m·) + b m sin(m·))`; `S_N fpoly = fpoly` for `N ≥ M` | `FourierTrigPoly.fpoly_eq_sum`, `SN_trig_poly` | exact |
+| `RiemannInt (logker_int r Hr)` (Jensen kernel integral) | `∫ θ in 0..2π, log ‖1 − a e^{iθ}‖ = 2π · circleAverage (log ‖· − ā‖) 0 1` | `JensenIntegral.jensen_integral_eq_circleAverage`, `jensen_integral_complex` | exact; holds for all `‖a‖ < 1` |
+| `w1s p g A d` | `χ(d)/d` (`chz` cast); `RS w1s (M+1) = sum_f_R0 (ca·w1) M` | `HyperbolaBridges.RS_w1s_bridge`, `w1s_tail_Icc` | exact |
+| `smeas c w a k` (ScaleMeasure) | `∑ n ∈ (Ico a (a+k)).filter (c ≤ Vrem ·), w n`; level set finite for `c > 0` (PNT) | `ScaleMeasure.smeas_eq_sum`, `level_set_finite` | exact |
+| `avg_below L` (SelbergCollapse) | `0 < L` (PNT); with `is_limsup Vrem L` contradictory | `SelbergCollapse.avg_below_iff_pos`, `collapse_hyps_inconsistent` | exact |
+| `V`, `v`, `alpha` (SelbergSignedExtremes) | `limsup \|u\| = max (limsup u) (−liminf u)` (`Filter`); all `0` for `Vsig` (PNT) | `SelbergSignedExtremes.alpha_eq_max_filter`, `extremes_eq_zero` | exact |

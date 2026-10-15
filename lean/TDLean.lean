@@ -773,8 +773,27 @@ import TDLean.Spectral.NewmanG
 import TDLean.Spectral.SelbergAverage
 import TDLean.Spectral.SelbergDynamics
 
+-- Spectral theory -- wave 22 of `spectral-theory/`
+import TDLean.Spectral.CDiagOperator
+import TDLean.Spectral.CEisensteinGaussSum
+import TDLean.Spectral.CEulerProductFull
+import TDLean.Spectral.CPPowTail
+import TDLean.Spectral.CPhiZetaLower
+import TDLean.Spectral.CountTwoCollapse
+import TDLean.Spectral.EulerFactorLog
+import TDLean.Spectral.ExpTailIntegral
+import TDLean.Spectral.FourierTrigPoly
+import TDLean.Spectral.GaussFourierCoeff
+import TDLean.Spectral.HyperbolaBridges
+import TDLean.Spectral.JensenIntegral
+import TDLean.Spectral.ScaleMeasure
+import TDLean.Spectral.SelbergCollapse
+import TDLean.Spectral.SelbergSignedExtremes
+import TDLean.Spectral.StarInequality
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
 import TDLean.Audit.SpectralWave20
 import TDLean.Audit.SpectralWave21
+import TDLean.Audit.SpectralWave22

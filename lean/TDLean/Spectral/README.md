@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. Together 628 files and 6,526 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. Together 644 files and 6,723 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -358,6 +358,23 @@ so `FourierCosSin`/`FourierMode` limits are eventually constant. The local Fouri
 strictly weaker than the global one (`loc_strictly_weaker`). `MertensThirdReduction` is circular:
 its "deep input" is equivalent to `(∏(1 − 1/p))·log N → e^{−γ}` itself, unproved here and in Rocq.
 `sigma_crossing_dip`'s "positive log-measure" is not bounded below.
+
+## Wave 22 findings
+
+**`SelbergCollapse.selberg_collapse` is vacuous**: its hypotheses `is_limsup Vrem L` and
+`avg_below L` are contradictory (`collapse_hyps_inconsistent`, elementary, no PNT — the Rocq proof
+itself derives `False` and never uses the `L > 0` case it splits on). So the header's plan, "PNT
+modulo the single lemma `avg_below (limsup Vrem)`", cannot work: that lemma is refuted. With the
+repository's PNT, `limsup Vrem = 0` directly (`limsup_eq_zero`), and `V = v = α = 0`
+(`SelbergSignedExtremes.extremes_eq_zero`). Otherwise nothing is false. Jensen's integral
+`∫₀^{2π} log|1 − a e^{iθ}| dθ = 0` for every complex |a| < 1 (Rocq: real 0 ≤ r < 1, kernel form);
+the 3-4-1 inequality `‖1−r‖³‖1−re^{iφ}‖⁴‖1−re^{2iφ}‖ ≤ 1`, where `0 ≤ r` is necessary
+(fails at r = −½); `Re(−ζ'/ζ(σ)) → +∞` as σ → 1⁺. The diagonal operator has spectrum exactly
+`{Λ(n)n^{−s}}` (`CDmulL_hasEigenvalue_iff`; Rocq: eigenvectors only) and its trace → −ζ'/ζ.
+The cubic Gauss sum: `g³ ≡ p·J(χ,χ)` modulo `(N)` in the group ring, with Rocq's `gs` identified as
+mathlib's `gaussSum` for a universal additive character. Misnamed: `CountTwoCollapse` ("ZFC
+cardinality" is `|{x, y}| = 2`), `JensenIntegral` (no Jensen formula for zeros); the
+`FourierTrigPoly` convergence is eventual equality.
 
 ## Not yet
 
