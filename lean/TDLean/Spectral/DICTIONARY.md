@@ -706,3 +706,16 @@ stated condition; **one-way** = only the stated implication (gap documented in t
 | `J s` (RiemannThetaFE: `T s + T(1−s) − 1/s + 1/(s−1)`) | `TDLean.FE.completedZeta s` (`Λ`), every real `s`; `π^{−s/2}Γ(s/2)ζ(s)` for `s > 1` | `RiemannThetaFE.J_eq_completedZeta`, `J_eq_zeta` | exact |
 | `XiC z` (RiemannXiEntire) | `TDLean.FE.xi` (`= z(z−1)/2 · Λ(z)` off `{0,1}`) | `RiemannXiEntire.XiC_eq_xi`, `XiC_eq_completedZeta` | exact, every `z ∈ ℂ` |
 | `Kperron y s`; `perron_residue_circle` | `(y:ℂ)^s / s`; `∮ z in C(0,R), y^z / z = 2πi` | `PerronPower.Kperron_eq_cpow`, `perron_residue_circleIntegral` | cond: `y > 0`, `R > 0` |
+
+## Wave 29 additions
+
+| Coq | Lean / mathlib | Bridge | Status |
+|---|---|---|---|
+| `GamN s N`, `prodshift s N` | `Real.Gamma s`; `(ascPochhammer ℝ N).eval s` | `GammaExtend.GamN_eq_Gamma`, `prodshift_eq_ascPochhammer` | exact for `s > −N` (poles: both `0`) |
+| `RH_XiC` (NicolasCriterion) | `TDLean.Zeta.RiemannHypothesis` | `NicolasCriterion.RH_XiC_iff` | exact (neither side proved) |
+| `T s` as `Σ gtl s k` | `HasSum (gtl s) (T s)`; `Γ(s)ζ(s) = ∫₀^∞ t^{s−1}/(e^t−1)` | `MellinTailSeries.hasSum_gtl`, `MellinOperatorBridge.integral_rpow_div_exp_sub_one` | every `s`; `s > 1` |
+| `qy y s`, `phi_ext y s` (PerronRemovable) | `((y : ℂ)^s − 1)/s`; `dslope (fun s ↦ (y : ℂ)^s) 0` (entire) | `PerronRemovable.qy_eq_cpow`, `phi_ext_eq_dslope_cpow`, `differentiable_phi_ext` | exact for `y > 0` (`phi_ext_eq_dslope`: `dslope (Cpw y) 0`, every real `y`) |
+| `GPsi x`, `DG x` (PsiXDeriv) | `RiemannPsi.Psi (exp x)`, `deriv GPsi x`; `HasSum (gterm x) (−DG x)` | `PsiXDeriv.deriv_GPsi`, `hasSum_gterm` | cond: `exp x > 1/2` (resp. `≥ 1/2`) |
+| `RiemannHypothesis` (∀ z, `XiC z = C0 → Re z = /2`); `RH_zeta` | `TDLean.Zeta.RiemannHypothesis` (statement, unproved) | `RiemannHypothesisXi.RiemannHypothesis_iff`, `RH_zeta_iff` | exact (equivalence of unproved Props) |
+| zeros of `XiC` | `ζ(z) = 0 ∧ 0 < Re z < 1` (`TDLean.Zeta.zetaCont`) | `RiemannHypothesisXi.XiC_zeros_in_open_strip`, `ZeroAsLimit.nontrivial_zero_iff` | exact |
+| (beyond Rocq) `XiC (Cconj z)` | `conj (XiC z)` | `ZetaZeroPairing.XiC_conj` | exact |

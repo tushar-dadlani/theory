@@ -12,7 +12,7 @@ in wave 1 — 868 results. **Wave 3**: 63 files — 643 results. **Wave 4**: 55 
 results. **Wave 5**: 42 files — 408 results. **Wave 6**: 33 files — 320 results. **Wave 7**: 29 files — 205 results.
 **Wave 8**: 22 files — 179 results. **Wave 9**: 22 files — 297 results. **Wave 10**: 16 files — 182
 results. **Wave 11**: 18 files — 247 results. **Wave 12**: 18 files — 176 results. **Wave 13**: 19 files —
-231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. Together 714 files and 7,458 results, none pending. `PORTING.md` is the procedure each wave follows.
+231 results. **Wave 14**: 19 files — 153 results. **Wave 15**: 12 files — 120 results. **Wave 16**: 10 files — 113 results. **Wave 17**: 14 files — 92 results. **Wave 18**: 13 files — 132 results. **Wave 19**: 12 files — 179 results. **Wave 20**: 11 files — 171 results. **Wave 21**: 13 files — 171 results. **Wave 22**: 16 files — 197 results. **Wave 23**: 14 files — 145 results. **Wave 24**: 14 files — 163 results. **Wave 25**: 12 files — 110 results. **Wave 26**: 13 files — 84 results. **Wave 27**: 11 files — 127 results. **Wave 28**: 10 files — 106 results. **Wave 29**: 10 files — 119 results. Together 724 files and 7,577 results, none pending. `PORTING.md` is the procedure each wave follows.
 
 ## The foundation is mathlib (`DICTIONARY.md`)
 
@@ -462,6 +462,19 @@ symmetric, with zeros exactly those of Λ and all in `0 ≤ Re z ≤ 1` — no z
 `xi_eq_J` is misnamed (`Hu + T` is Λ(s), not ξ(s)). Perron's residue `∮ y^z/z = 2πi`. The upper
 incomplete Γ(z, 1) is entire and splits mathlib's Γ (`gnearC_add_gtailC`); `M(a, c) = c^{−a}Γ(a)`;
 `Γ(1) = 1` by FTC and `Γ(s+1) = sΓ(s)`; Ψ'' as a series.
+
+## Wave 29 findings
+
+Nothing in wave 29 is false; **RH is not proved**. The Rocq RH statements (`RiemannHypothesis`,
+`RH_zeta`, `RH_XiC`) and the Nicolas criterion are `def … : Prop`, never asserted; they are shown
+equivalent to each other and to `TDLean.Zeta.RiemannHypothesis` (`RiemannHypothesisXi`,
+`NicolasCriterion.RH_XiC_iff`), and the Rocq `Nicolas_equiv_RH` is likewise only a Prop. Proved
+unconditionally: every zero of ξ has `0 < Re z < 1` (Rocq's `RH_implies_strip` is the trivial
+closed-strip consequence), zeros come in quadruples `z, 1−z, z̄, 1−z̄` and are isolated — none is
+exhibited. `ZeroAsLimit`'s equivalences are stated only for real s > 1, where both sides are false.
+`∫₀^∞ t^{s−1}/(eᵗ − 1) dt = Γ(s)ζ(s)` for s > 1 (Rocq: named, not proved); `GamN = Real.Gamma` on
+`s > −N` including the poles; the Perron kernel's removable singularity gives an entire function
+(Rocq: holomorphic off 0); the Mellin tail is a convergent series for every real s (Rocq: s > 1).
 
 ## Not yet
 

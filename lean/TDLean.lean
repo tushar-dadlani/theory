@@ -877,6 +877,18 @@ import TDLean.Spectral.RiemannThetaFE
 import TDLean.Spectral.RiemannXiEntire
 import TDLean.Spectral.ThetaDeriv2
 
+-- Spectral theory -- wave 29 of `spectral-theory/`
+import TDLean.Spectral.GammaExtend
+import TDLean.Spectral.MellinOperatorBridge
+import TDLean.Spectral.MellinTailSeries
+import TDLean.Spectral.NicolasCriterion
+import TDLean.Spectral.PerronRemovable
+import TDLean.Spectral.PsiXDeriv
+import TDLean.Spectral.RiemannHypothesisXi
+import TDLean.Spectral.XiNonzero
+import TDLean.Spectral.ZeroAsLimit
+import TDLean.Spectral.ZetaZeroPairing
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -889,3 +901,4 @@ import TDLean.Audit.SpectralWave25
 import TDLean.Audit.SpectralWave26
 import TDLean.Audit.SpectralWave27
 import TDLean.Audit.SpectralWave28
+import TDLean.Audit.SpectralWave29
