@@ -262,6 +262,37 @@ theorem bottom_le2 {A D c e : Nat} (he : pe (2 * A) 0 ≤ e)
         invSucc, Int.natCast_mul]; push_cast; ring) (Q.add_le_add hq hq)
   exact Q.le_trans (Q.le_of_eqv (tay_respects (grid_zero A D) _)) (upper_of_mul2 hw s hA)
 
+/-! ## The rise with the sharp constant -/
+
+/-- **The rise lemma with the bound of `a` alone**: for `|a| ≤ A` and `|d| ≤ 2A`, at the degree
+  `pdeg (2A) e = pdeg A (A + e)`, `T(a) + d/(2 Cbd A + 1) ≤ T(a + d) + ε` — the lower bound of
+  `T(a)` only needs `|a| ≤ A`, so the constant is `Cbd A ≈ e^A`, not `Cbd (2A)`. -/
+theorem tay_core2 {a d : Q} {A : Nat} (ha : Le (abs a) (mq A)) (hd : Le (abs d) (mq (2 * A)))
+    {g j e : Nat} (hd0 : Le (invSucc g) d) (he1 : pe A 1 ≤ A + e) (hej : pe (2 * A) j ≤ e) :
+    Le (tay a (pdeg (2 * A) e) + invSucc g * invSucc (2 * Cbd A))
+      (tay (a + d) (pdeg (2 * A) e) + invSucc j) := by
+  have hd0' : Le 0 d := Q.le_trans (invSucc_nonneg g) hd0
+  have hpd : pdeg (2 * A) e = pdeg A (A + e) := by unfold pdeg; omega
+  have low : Le (invSucc (2 * Cbd A)) (tay a (pdeg (2 * A) e)) := by
+    rw [hpd]; exact tay_lower ha he1
+  have ha2 : Le (abs a) (mq (2 * A)) := Q.le_trans ha (ofInt_le (Int.ofNat_le.2 (by omega)))
+  have ta0 : Le 0 (tay a (pdeg (2 * A) e)) := Q.le_trans (invSucc_nonneg _) low
+  have hK : pdeg (2 * A) e = (pdeg (2 * A) e - 1) + 1 := by
+    have : 1 ≤ pe A 1 := Nat.le_add_left 1 _
+    unfold pdeg; omega
+  have td : Le (1 + d) (tay d (pdeg (2 * A) e)) := by
+    rw [hK]; exact one_add_le_tay hd0' _
+  have p1 := Q.mul_le_mul ta0 (Q.le_refl _) (add_nonneg one_nonneg hd0') td
+  have p2 := le_add_of_abs_sub_le (tay_mul_close ha2 hd hej)
+  have p3 : Le (tay a (pdeg (2 * A) e) + invSucc g * invSucc (2 * Cbd A))
+      (tay a (pdeg (2 * A) e) * (1 + d)) :=
+    le_of_le_of_eqv (Q.add_le_add (Q.le_refl _)
+      (le_of_le_of_eqv (Q.mul_le_mul (invSucc_nonneg _) hd0 (invSucc_nonneg _) low)
+        (Q.mul_comm _ _)))
+      (by unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)
+  exact Q.le_trans p3 (Q.le_trans p1 p2)
+
 /-! ## The parameters and one level of the search -/
 
 /-- The range `[−A, A]`, `A = ⌊√(2B + 4c + 4)⌋`: then `2B < 2 + 2A + A²` (the top, by
@@ -297,8 +328,9 @@ theorem lgA_mono {B B' : Nat} (c : Nat) (h : B ≤ B') : lgA B c ≤ lgA B' c :=
       isqrt (2 * B + 4 * c + 4) by unfold lgA at h'; omega)
     omega
 
-/-- The constant `C` for the bound `2A` (which covers grid points and their differences). -/
-def lgC (A : Nat) : Nat := Cbd (2 * A)
+/-- The constant `C = Cbd A` (grid points lie in `[−A, A]`): both the Lipschitz constant on the
+  grid and, through `tay_core2`, the inverse Lipschitz constant `2C + 1`. -/
+def lgC (A : Nat) : Nat := Cbd A
 
 /-- The error index at level `k`: every error is at most `1/(8(2C+1)(k+1) + 1)`. -/
 def lgU (A k : Nat) : Nat := 8 * (2 * lgC A + 1) * (k + 1)
@@ -353,10 +385,8 @@ theorem lg_level {B c : Nat} (k : Nat) {τ : Q} (hlo : Le (invSucc c) τ)
     abs_grid_le (by unfold lgN at hlt; omega)
   have hg' : Le (abs (grid (lgA B c) (lgD (lgA B c) k) (i + 1))) (mq (lgA B c)) :=
     abs_grid_le (by unfold lgN at hlt; omega)
-  have up : ∀ {w : Q}, Le (abs w) (mq (lgA B c)) → Le (abs w) (mq (2 * lgA B c)) :=
-    fun hw => Q.le_trans hw (ofInt_le (Int.ofNat_le.2 (by omega)))
   -- `T(t + 1/(D+1)) ≤ T(t) + C/(D+1) ≤ T(t) + 1/(U+1)`
-  have lip := tay_lip (up hg') (up hg) (lgK (lgA B c) k)
+  have lip := tay_lip hg' hg (lgK (lgA B c) k)
   have step : Le (abs (grid (lgA B c) (lgD (lgA B c) k) (i + 1) -
       grid (lgA B c) (lgD (lgA B c) k) i)) (invSucc (lgD (lgA B c) k)) :=
     le_of_eqv_of_le (Q.eqv_symm (Q.eqv_trans (abs_respects (Q.eqv_trans
@@ -443,11 +473,11 @@ theorem lg_side {B c : Nat} {k l m : Nat} (hmk : m ≤ k) (hml : m ≤ l) {τk �
     have hd : Le (abs (a - b)) (mq (2 * A)) :=
       Q.le_trans (abs_sub_le_add _ _) (le_of_le_of_eqv (Q.add_le_add ha hb)
         (Q.eqv_trans (ofInt_add _ _) (by unfold Eqv; simp only [ofInt]; push_cast; ring)))
-    obtain ⟨e, he⟩ : ∃ e, e = pe (2 * A) 1 + pe (2 * A) (lgU A m) + lgK A k + lgK A l :=
+    obtain ⟨e, he⟩ : ∃ e, e = pe A 1 + pe (2 * A) (lgU A m) + lgK A k + lgK A l :=
       ⟨_, rfl⟩
     have hLk : lgK A k ≤ pdeg (2 * A) e := by unfold pdeg; omega
     have hLl : lgK A l ≤ pdeg (2 * A) e := by unfold pdeg; omega
-    have core := le_of_le_of_eqv (tay_core (up hb) hd hd0 (by omega : pe (2 * A) 1 ≤ e)
+    have core := le_of_le_of_eqv (tay_core2 hb hd hd0 (by omega : pe A 1 ≤ A + e)
       (by omega : pe (2 * A) (lgU A m) ≤ e))
       (Q.add_respects (tay_respects (add_sub_cancel' b a) _) (Q.eqv_refl _))
     have em : ∀ {r : Nat}, m ≤ r → Le (invSucc (lgU A r)) (invSucc (lgU A m)) :=

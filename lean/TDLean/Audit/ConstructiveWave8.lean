@@ -123,3 +123,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.Constructive.lgA_mono' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.lgA_mono
+
+/-- info: 'TDLean.Constructive.tay_core2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.tay_core2
