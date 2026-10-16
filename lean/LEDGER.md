@@ -126,6 +126,12 @@ directly and that depend on `Classical.choice`. Of 4,528 headlines, 4,350 use ch
   `Fintype`-based decide, `omega`/`decide` instead of `norm_num` on `ℕ`, no `classical`), 19 also
   need 7 ZMod/CRT lemmas re-proved choice-free, 18 also need ~20 prime/`minFac` lemmas, 5 need
   more (`cardFactors`, parity). Reachable: about 80 more, i.e. 43 → ~123 of 163.
+* **Tier A done (2026-10-16): 42 of the 43 tooling-only headlines are choice-free** (12 in
+  `Symbols`, 30 in `NumberTheory`; 10 now use no axiom at all), statements unchanged, guards
+  re-recorded (42 dropped, none gained). `first_k_primes_fastest` is not tooling-only after all
+  (`Finset.induction_on_max`, `push_neg`, `toFinset` cardinality) and moves to a later tier.
+  New shared helper `Core/ListDecide` (no mathlib): `decide` over small enumerated types through an
+  explicit element list instead of the derived `Fintype`.
 
 ## 2b. Trusted base — what "pure Lean" actually means here
 

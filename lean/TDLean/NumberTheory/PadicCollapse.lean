@@ -417,7 +417,8 @@ theorem encode_padic_is_encode_relational_at_level0 (rank : ℕ) :
     ¬ ∀ s : Sym2, encode_relational rank s s = encode_padic rank High := by
   intro H
   have := H .One
-  simp [encode_relational, relational_info_bit, Sym2.law, encode_padic, choice_bit] at this
+  have h2 : 2 * rank + 0 = 2 * rank + 1 := this
+  omega
 
 /-- `One ↦ High`, `Zero ↦ Low`. -/
 def choice_of_sym : Sym2 → LiftChoice

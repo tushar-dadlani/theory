@@ -127,7 +127,12 @@ theorem field_full_not_periodic (d : ℕ) (hd0 : 0 < d) (hd : d < 6) :
     ¬ Function.Periodic field_full d := fun h => by
   have h0 := h 0
   have h1 := h 1
-  interval_cases d <;> revert h0 h1 <;> decide
+  match d, hd0, hd, h0, h1 with
+  | 1, _, _, h0, h1 => revert h0 h1; decide
+  | 2, _, _, h0, h1 => revert h0 h1; decide
+  | 3, _, _, h0, h1 => revert h0 h1; decide
+  | 4, _, _, h0, h1 => revert h0 h1; decide
+  | 5, _, _, h0, h1 => revert h0 h1; decide
 
 /-- ORACLE: number-theory/three_padic_suff.v : six_cycle_complete. -/
 theorem six_cycle_complete :

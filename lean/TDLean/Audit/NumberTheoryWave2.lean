@@ -58,13 +58,11 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.TrialDivision.prime_smallest_divisor
 
-/-- info: 'TDLean.NumberTheory.TrialDivision.f_minimality_false' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.TrialDivision.f_minimality_false' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.TrialDivision.f_minimality_false
 
-/-- info: 'TDLean.NumberTheory.TrialDivision.f_ordered_false' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.TrialDivision.f_ordered_false' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.TrialDivision.f_ordered_false
 
@@ -83,13 +81,13 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.TrialDivision.liouville_semiprime
 
-/-- info: 'TDLean.NumberTheory.TrialDivision.semiprime_i_phase_false' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.TrialDivision.semiprime_i_phase_false' does not depend on any axioms
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.TrialDivision.semiprime_i_phase_false
 
-/-- info: 'TDLean.NumberTheory.TrialDivision.prime_gcd_trivial_false' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.TrialDivision.prime_gcd_trivial_false' depends on axioms: [propext]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.TrialDivision.prime_gcd_trivial_false
 
@@ -98,8 +96,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.TrialDivision.prime_gcd_trivial
 
-/-- info: 'TDLean.NumberTheory.TrialDivision.prime_mod3' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.TrialDivision.prime_mod3' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.TrialDivision.prime_mod3
 
@@ -127,18 +124,18 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.RSA.rsa_decrypt_encrypt
 
-/-- info: 'TDLean.NumberTheory.CyclicDistance.cyclic_dist_shift_invariant_false' depends on axioms:
-[propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.CyclicDistance.cyclic_dist_shift_invariant_false' does not depend on
+any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CyclicDistance.cyclic_dist_shift_invariant_false
 
 /-- info: 'TDLean.NumberTheory.CyclicDistance.cyclic_dist_shift_invariant' depends on axioms:
-[propext, Classical.choice, Quot.sound] -/
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CyclicDistance.cyclic_dist_shift_invariant
 
 /-- info: 'TDLean.NumberTheory.CyclicDistance.cyclic_dist_shift_invariant_mod' depends on axioms:
-[propext, Classical.choice, Quot.sound] -/
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CyclicDistance.cyclic_dist_shift_invariant_mod
 

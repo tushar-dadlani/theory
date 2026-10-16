@@ -47,6 +47,29 @@ def OnLine (a b c : Sym7) : Prop := toVec a + toVec b + toVec c = 0
 
 instance (a b c : Sym7) : Decidable (OnLine a b c) := inferInstanceAs (Decidable (_ = _))
 
+/-! The plane-axiom checks below are kernel `decide`. mathlib's derived `Fintype Sym7` and
+`Finset.decidableEq` both depend on `Classical.choice` (LEDGER §2), so this file decides
+`∀ a : Sym7` and equality of `Finset Sym7` through the explicit list of the seven points instead;
+the checks are then choice-free. -/
+
+/-- The seven points, listed. -/
+def allSym7 : List Sym7 := [I_in, N_in, F_in, Map, I_out, N_out, F_out]
+
+theorem mem_allSym7 (a : Sym7) : a ∈ allSym7 := by cases a <;> decide
+
+/-- `∀ a : Sym7` decided through `allSym7` (the list instance is passed explicitly: instance
+  search would otherwise pick the derived `Fintype Sym7`, which uses choice). -/
+@[reducible] def decForallSym7 (P : Sym7 → Prop) [DecidablePred P] : Decidable (∀ a, P a) :=
+  @decidable_of_iff _ _ ⟨fun h a => h a (mem_allSym7 a), fun h a _ => h a⟩
+    (List.decidableBAll P allSym7)
+
+/-- Equality of `Finset Sym7` decided pointwise through `allSym7`. -/
+@[reducible] def decEqFinsetSym7 : DecidableEq (Finset Sym7) := fun s t =>
+  @decidable_of_iff _ _ ⟨fun h => Finset.ext fun a => h a (mem_allSym7 a), fun h _ _ => h ▸ Iff.rfl⟩
+    (List.decidableBAll (fun a => a ∈ s ↔ a ∈ t) allSym7)
+
+attribute [local instance high] decForallSym7 decEqFinsetSym7
+
 /-- ORACLE: 03-symbol-triangle/FanoRayBundle.v : fano_line_1 … fano_line_7, as a list. -/
 def lines : List (Finset Sym7) :=
   [{I_in, N_in, I_out}, {I_in, F_in, F_out}, {I_in, N_out, Map}, {N_in, F_in, N_out},

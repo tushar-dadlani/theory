@@ -57,6 +57,10 @@ import Mathlib.Data.Fintype.Prod
 
 namespace TDLean.NumberTheory.DirectedAdic
 
+-- choice-free `decide` over the enumerated types below (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 open TDLean.NumberTheory
 open Sym2 Sym3Dir
 
@@ -79,6 +83,10 @@ structure Helix6 where
   operator : Sym2
   operand : Sym3Dir
   deriving DecidableEq, Fintype, Repr
+
+instance : TDLean.Core.ListDecide.Enum Helix6 :=
+  ⟨[⟨.Zero, .A⟩, ⟨.Zero, .B⟩, ⟨.Zero, .C⟩, ⟨.One, .A⟩, ⟨.One, .B⟩, ⟨.One, .C⟩],
+   fun ⟨o, d⟩ => by cases o <;> cases d <;> decide⟩
 
 /-- `Helix6` is the product `Sym2 × Sym3Dir`. -/
 def Helix6.equivProd : Helix6 ≃ Sym2 × Sym3Dir where
@@ -182,6 +190,9 @@ theorem undirected_law_loses_order (a b : Sym2) : Sym2.law a b = Sym2.law b a :=
 inductive Direction | Outbound | Inbound
   deriving DecidableEq, Fintype, Repr
 
+instance : TDLean.Core.ListDecide.Enum Direction :=
+  ⟨[.Outbound, .Inbound], fun a => by cases a <;> decide⟩
+
 open Direction
 
 /-- ORACLE: directed_adic.v : flip_dir. -/
@@ -198,6 +209,11 @@ structure DirectedElem where
   de_helix : Helix6
   de_dir : Direction
   deriving DecidableEq, Fintype, Repr
+
+instance : TDLean.Core.ListDecide.Enum DirectedElem :=
+  ⟨(TDLean.Core.ListDecide.Enum.elems (α := Helix6)).flatMap fun h =>
+      [⟨h, .Outbound⟩, ⟨h, .Inbound⟩],
+   fun ⟨⟨o, d⟩, r⟩ => by cases o <;> cases d <;> cases r <;> decide⟩
 
 /-- ORACLE: directed_adic.v : de_pos. -/
 def de_pos (e : DirectedElem) : ℕ := helix_pos e.de_helix

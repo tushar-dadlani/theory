@@ -70,11 +70,12 @@ theorem is_prime_iff (p : ℕ) : is_prime p ↔ Nat.Prime p := by
 theorem is_stable_iff_coprime (n : ℕ) : is_stable n ↔ Nat.Coprime n 12 := by
   unfold is_stable
   rw [Nat.Coprime, Nat.gcd_comm, Nat.gcd_rec]
-  have h3 : n % 3 = n % 12 % 3 := (Nat.mod_mod_of_dvd n (by norm_num)).symm
-  have h4 : n % 4 = n % 12 % 4 := (Nat.mod_mod_of_dvd n (by norm_num)).symm
+  have h3 : n % 3 = n % 12 % 3 := (Nat.mod_mod_of_dvd n (by decide)).symm
+  have h4 : n % 4 = n % 12 % 4 := (Nat.mod_mod_of_dvd n (by decide)).symm
   rw [h3, h4]
-  have : n % 12 < 12 := Nat.mod_lt _ (by norm_num)
-  interval_cases n % 12 <;> decide
+  have : n % 12 < 12 := Nat.mod_lt _ (by decide)
+  generalize n % 12 = r at this ⊢
+  revert r; decide
 
 /-! ## Section 1 — the orthogonal axes -/
 
@@ -83,11 +84,11 @@ theorem axes_orthogonal : Nat.gcd 3 4 = 1 := rfl
 
 /-- ORACLE: number-theory/axial_primality_conjecture.v : crt3. -/
 theorem crt3 (n : ℕ) : n % 3 = (n % 12) % 3 :=
-  (Nat.mod_mod_of_dvd n (by norm_num)).symm
+  (Nat.mod_mod_of_dvd n (by decide)).symm
 
 /-- ORACLE: number-theory/axial_primality_conjecture.v : crt4. -/
 theorem crt4 (n : ℕ) : n % 4 = (n % 12) % 4 :=
-  (Nat.mod_mod_of_dvd n (by norm_num)).symm
+  (Nat.mod_mod_of_dvd n (by decide)).symm
 
 /-- ORACLE: number-theory/axial_primality_conjecture.v : crt_unique. -/
 theorem crt_unique (r s : ℕ) (hr : r < 12) (hs : s < 12)
@@ -109,7 +110,7 @@ theorem axial_crt (x : ℕ) :
 
 /-- ORACLE: number-theory/axial_primality_conjecture.v : pow2_mod3_even. -/
 theorem pow2_mod3_even (k : ℕ) : 2 ^ (2 * k) % 3 = 1 := by
-  rw [pow_mul, Nat.pow_mod]; norm_num
+  rw [Nat.pow_mul, Nat.pow_mod, (by decide : 2 ^ 2 % 3 = 1), Nat.one_pow]
 
 /-- ORACLE: number-theory/axial_primality_conjecture.v : pow2_mod3_odd. -/
 theorem pow2_mod3_odd (k : ℕ) : 2 ^ (2 * k + 1) % 3 = 2 := by
@@ -118,7 +119,7 @@ theorem pow2_mod3_odd (k : ℕ) : 2 ^ (2 * k + 1) % 3 = 2 := by
 /-- ORACLE: number-theory/axial_primality_conjecture.v : pow2_mod4_ge2. -/
 theorem pow2_mod4_ge2 (k : ℕ) (hk : k ≥ 2) : 2 ^ k % 4 = 0 := by
   obtain ⟨j, rfl⟩ : ∃ j, k = j + 2 := ⟨k - 2, by omega⟩
-  rw [pow_add]; norm_num
+  rw [Nat.pow_add, (by decide : 2 ^ 2 = 4)]; exact Nat.mul_mod_left _ _
 
 /-! ## Section 3 — subtraction helpers -/
 
@@ -139,7 +140,7 @@ theorem pow2_even (n : ℕ) (hn : n ≥ 1) : ∃ k, 2 ^ n = 2 * k :=
 /-- ORACLE: number-theory/axial_primality_conjecture.v : fermat_exp_ge2. -/
 theorem fermat_exp_ge2 (n : ℕ) (hn : n ≥ 1) : 2 ^ n ≥ 2 := by
   calc 2 = 2 ^ 1 := rfl
-    _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
+    _ ≤ 2 ^ n := Nat.pow_le_pow_right (by decide) hn
 
 /-- ORACLE: number-theory/axial_primality_conjecture.v : fermat_mod3. -/
 theorem fermat_mod3 (n : ℕ) (hn : n ≥ 1) : 2 ^ (2 ^ n) % 3 = 1 := by
@@ -164,7 +165,7 @@ private theorem odd_ge3_facts (p : ℕ) (hp : p ≥ 3) (hodd : p % 2 = 1) :
   obtain ⟨k, rfl⟩ : ∃ k, p = 2 * k + 1 := ⟨p / 2, by omega⟩
   refine ⟨pow2_mod3_odd k, pow2_mod4_ge2 _ (by omega), ?_⟩
   calc 8 = 2 ^ 3 := rfl
-    _ ≤ 2 ^ (2 * k + 1) := Nat.pow_le_pow_right (by norm_num) hp
+    _ ≤ 2 ^ (2 * k + 1) := Nat.pow_le_pow_right (by decide) hp
 
 /-- ORACLE: number-theory/axial_primality_conjecture.v : mersenne_mod12.
   The Coq header says "for odd primes p ≥ 3"; the hypothesis is only `p` odd, `p ≥ 3`. -/
@@ -206,13 +207,13 @@ def reflect4 (b : ℕ) : ℕ := (4 - b % 4) % 4
 /-- `reflect3` is negation in `ZMod 3`. -/
 theorem reflect3_eq_neg (a : ℕ) : reflect3 a = (-(a : ZMod 3)).val := by
   rw [← ZMod.natCast_mod a 3, reflect3]
-  have : a % 3 < 3 := Nat.mod_lt _ (by norm_num)
+  have : a % 3 < 3 := Nat.mod_lt _ (by decide)
   interval_cases a % 3 <;> rfl
 
 /-- `reflect4` is negation in `ZMod 4`. -/
 theorem reflect4_eq_neg (b : ℕ) : reflect4 b = (-(b : ZMod 4)).val := by
   rw [← ZMod.natCast_mod b 4, reflect4]
-  have : b % 4 < 4 := Nat.mod_lt _ (by norm_num)
+  have : b % 4 < 4 := Nat.mod_lt _ (by decide)
   interval_cases b % 4 <;> rfl
 
 /-- ORACLE: number-theory/axial_primality_conjecture.v : fermat_reflects_to_mersenne. -/
@@ -249,9 +250,11 @@ theorem mersenne_axial_dist : axial_distance 7 = 2 := rfl
 theorem axial_distance_of_stable (n : ℕ) (h : is_stable n) : axial_distance n = 2 := by
   obtain ⟨h3, h4⟩ := h
   unfold axial_distance dist3 dist4
-  simp only
-  have : n % 3 < 3 := Nat.mod_lt _ (by norm_num)
-  rcases h4 with h4 | h4 <;> rw [h4] <;> (interval_cases n % 3 <;> simp_all)
+  have : n % 3 < 3 := Nat.mod_lt _ (by decide)
+  generalize n % 3 = r at this h3 ⊢
+  cases h4 with
+  | inl h4 => rw [h4]; revert r; decide
+  | inr h4 => rw [h4]; revert r; decide
 
 /-- Distance 2 does not characterise stability: `6` is unstable with distance 2. -/
 theorem axial_distance_two_not_stable : axial_distance 6 = 2 ∧ ¬ is_stable 6 := by
@@ -285,7 +288,7 @@ theorem mersenne_stable (p : ℕ) (hp : p ≥ 3) (hodd : p % 2 = 1) :
 /-- Mathlib form: a prime `p > 3` is coprime to 12. -/
 theorem prime_gt3_coprime_12 (p : ℕ) (hp : p.Prime) (h : p > 3) : Nat.Coprime p 12 := by
   have h12 : (12 : ℕ) = 2 ^ 2 * 3 := rfl
-  rw [h12, Nat.coprime_mul_iff_right, Nat.coprime_pow_right_iff (by norm_num)]
+  rw [h12, Nat.coprime_mul_iff_right, Nat.coprime_pow_right_iff (by decide)]
   refine ⟨(Nat.coprime_primes hp Nat.prime_two).2 (by omega),
     (Nat.coprime_primes hp Nat.prime_three).2 (by omega)⟩
 

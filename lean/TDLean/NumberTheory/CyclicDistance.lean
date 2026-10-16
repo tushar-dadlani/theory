@@ -40,23 +40,24 @@ def cyclicDist (m a b : ℕ) : ℕ :=
   MetricInvariantRings.v : cyclic_dist_rotation_invariant) -- Admitted there, and false. -/
 theorem cyclic_dist_shift_invariant_false :
     ¬ ∀ m k a b, m > 0 → cyclicDist m ((a + k) % m) ((b + k) % m) = cyclicDist m a b :=
-  fun h => by have := h 2 0 0 3 (by norm_num); revert this; decide
+  fun h => by have := h 2 0 0 3 (by decide); revert this; decide
 
 /-- The distance of `x` from `0` in `ZMod m`. -/
 def zdist {m : ℕ} (x : ZMod m) : ℕ := min x.val (-x).val
 
 theorem zdist_neg {m : ℕ} (x : ZMod m) : zdist (-x) = zdist x := by
-  rw [zdist, zdist, neg_neg, min_comm]
+  rw [zdist, zdist, neg_neg, Nat.min_comm]
 
 theorem zdist_natCast {m d : ℕ} [NeZero m] (hd : d < m) :
     zdist (d : ZMod m) = if d ≤ m - d then d else m - d := by
   have hv : (d : ZMod m).val = d := by rw [ZMod.val_natCast, Nat.mod_eq_of_lt hd]
   rw [zdist, ZMod.neg_val, hv]
-  rcases Nat.eq_zero_or_pos d with rfl | hpos
-  · simp
-  · have hne : (d : ZMod m) ≠ 0 := fun h => by
-      have := congrArg ZMod.val h; rw [hv, ZMod.val_zero] at this; omega
-    rw [if_neg hne, min_def]
+  cases d with
+  | zero => rw [Nat.cast_zero, if_pos rfl, if_pos (Nat.zero_le _), Nat.min_self]
+  | succ d =>
+    have hne : ((d + 1 : ℕ) : ZMod m) ≠ 0 := fun h => by
+      have := congrArg ZMod.val h; rw [hv, ZMod.val_zero] at this; exact Nat.succ_ne_zero d this
+    rw [if_neg hne, Nat.min_def]
 
 /-- On reduced inputs the Rocq formula is the `ZMod m` distance of `a − b`. -/
 theorem cyclicDist_eq_zdist {m a b : ℕ} [NeZero m] (ha : a < m) (hb : b < m) :

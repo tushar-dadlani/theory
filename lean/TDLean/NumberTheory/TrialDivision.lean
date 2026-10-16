@@ -116,11 +116,11 @@ theorem prime_smallest_divisor (p : ℕ) (hp : NatPrime p) : smallestDivisor p =
 /-- ORACLE: triadic_factorizer_classical.v : f_minimality -- Admitted there, and false:
   `f 5 = (5, 1)`, `25 > 5`. -/
 theorem f_minimality_false : ¬ ∀ n, n ≥ 4 → (factor n).1 * (factor n).1 ≤ n := fun h => by
-  have := h 5 (by norm_num); revert this; decide
+  have := h 5 (by decide); revert this; decide
 
 /-- ORACLE: triadic_factorizer_classical.v : f_ordered -- Admitted there, and false at `5`. -/
 theorem f_ordered_false : ¬ ∀ n, n ≥ 4 → (factor n).1 ≤ (factor n).2 := fun h => by
-  have := h 5 (by norm_num); revert this; decide
+  have := h 5 (by decide); revert this; decide
 
 /-- ORACLE: triadic_factorizer_classical.v : f_minimality, f_ordered -- corrected: they hold
   for composite `n`. -/
@@ -179,7 +179,7 @@ theorem liouville_semiprime {p q : ℕ} (hp : p.Prime) (hq : q.Prime) :
   `f 8 = (2, 4)` has both parts `≥ 2`, but `Ω(8) = 3` and `liouville 8 8 = false`. -/
 theorem semiprime_i_phase_false :
     ¬ ∀ n, n ≥ 4 → (factor n).1 ≥ 2 → (factor n).2 ≥ 2 → liouville n n = true := fun h => by
-  have := h 8 (by norm_num); revert this; decide
+  have := h 8 (by decide); revert this; decide
 
 /-! ## `PrimeFactorizationTriadic.v`, `triadic_sqrt_factor.v` -/
 
@@ -187,7 +187,7 @@ theorem semiprime_i_phase_false :
   stated (it assumes only `p ≥ 2`): `gcd(2¹ + 1, 6) = 3`. -/
 theorem prime_gcd_trivial_false :
     ¬ ∀ p k : ℕ, p ≥ 2 → Nat.gcd (2 ^ k + 1) p = 1 ∨ Nat.gcd (2 ^ k + 1) p = p := fun h => by
-  have := h 6 1 (by norm_num); norm_num at this
+  exact absurd (h 6 1 (by decide)) (by decide)
 
 /-- ORACLE: PrimeFactorizationTriadic.v : prime_gcd_trivial, corrected: for prime `p` and
   any `a` (not only `2^k + 1`), `gcd(a, p) ∈ {1, p}`. -/
@@ -200,7 +200,7 @@ theorem prime_gcd_trivial {p : ℕ} (hp : p.Prime) (a : ℕ) :
 /-- ORACLE: crypto/triadic_sqrt_factor.v : prime_mod3, verbatim (primality by trial division). -/
 theorem prime_mod3 (p : ℕ) (hp : p > 3) (hprime : ∀ d, 2 ≤ d → d < p → p % d ≠ 0) :
     p % 3 = 1 ∨ p % 3 = 2 := by
-  have := hprime 3 (by norm_num) hp; omega
+  have := hprime 3 (by decide) hp; omega
 
 /-- ORACLE: triadic_sqrt_factor.v : prime_sq_mod3_is_1, verbatim. -/
 theorem prime_sq_mod3_is_1 (p : ℕ) (h : p % 3 = 1 ∨ p % 3 = 2) : (p * p) % 3 = 1 := by

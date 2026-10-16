@@ -31,8 +31,13 @@ def IsResonant (n : ℕ) : Prop := n % 2 ≠ 0 ∧ n % 3 ≠ 0
 def ResonancePosition (n : ℕ) : Prop := n % 6 = 1 ∨ n % 6 = 5
 
 /-- ORACLE: set_witnessing.v : resonant_iff_position, verbatim. -/
-theorem resonant_iff_position (n : ℕ) : IsResonant n ↔ ResonancePosition n := by
-  unfold IsResonant ResonancePosition; omega
+theorem resonant_iff_position (n : ℕ) : IsResonant n ↔ ResonancePosition n :=
+  ⟨fun ⟨h1, h2⟩ => by unfold ResonancePosition; omega, fun h => by
+    unfold IsResonant
+    unfold ResonancePosition at h
+    cases h with
+    | inl h => exact ⟨by omega, by omega⟩
+    | inr h => exact ⟨by omega, by omega⟩⟩
 
 /-- Every prime above 3 sits at a resonance position: `p ≡ ±1 (mod 6)`. Not in Rocq; the
   honest form of "2 and 3 generate the wheel the primes live on". -/
@@ -89,7 +94,7 @@ def W (n : ℕ) : ℕ := 1 ^ n + 2 ^ n + 3 ^ n + 4 ^ n + 5 ^ n + 6 ^ n + 7 ^ n
 /-- ORACLE: FanoGeneratingFunction.v : W_div_7 -- an `Axiom` there, and false:
   `W 6 = 184820 ≡ 6 (mod 7)`. -/
 theorem W_div_7_false : ¬ ∀ n, 1 ≤ n → W n % 7 = 0 := fun h => by
-  have := h 6 (by norm_num); simp [W] at this
+  exact absurd (h 6 (by decide)) (by decide)
 
 /-- `W` has period 6 mod 7 from `n = 1` on: `k⁶ ≡ 1` for `k = 1, …, 6` and `7ⁿ ≡ 0`. -/
 theorem W_add_six (n : ℕ) (hn : 1 ≤ n) : (W (n + 6) : ZMod 7) = W n := by

@@ -97,14 +97,14 @@ theorem is_prime_aux_iff (n d : ℕ) :
 theorem is_prime_eq_true_iff (n : ℕ) : is_prime n = true ↔ Nat.Prime n := by
   rw [Nat.prime_def_lt']
   unfold is_prime
-  by_cases h : n < 2
-  · simp [h]
-  · simp only [h, if_false, is_prime_aux_iff]
-    constructor
-    · intro H
-      exact ⟨by omega, fun m h2 hm hdvd => H m h2 (by omega) (Nat.mod_eq_zero_of_dvd hdvd)⟩
-    · rintro ⟨_, H⟩ m h2 hm hmod
-      exact H m h2 (by omega) (Nat.dvd_of_mod_eq_zero hmod)
+  cases Nat.decLt n 2 with
+  | isTrue h =>
+    rw [if_pos h]
+    exact ⟨fun h' => absurd h' Bool.false_ne_true, fun ⟨h2, _⟩ => absurd h (Nat.not_lt.2 h2)⟩
+  | isFalse h =>
+    rw [if_neg h, is_prime_aux_iff]
+    exact ⟨fun H => ⟨by omega, fun m h2 hm hdvd => H m h2 (by omega) (Nat.mod_eq_zero_of_dvd hdvd)⟩,
+      fun ⟨_, H⟩ m h2 hm hmod => H m h2 (by omega) (Nat.dvd_of_mod_eq_zero hmod)⟩
 
 /-- ORACLE: PrimeSelection.v : first_primes. -/
 def first_primes : List ℕ := [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
@@ -255,10 +255,19 @@ theorem k_min_tight_honest (y : ℕ) (hlo : y ≥ 2) : modulus_first_k (k_min y 
 /-- `k_min y` is a lower bound for every sufficient prefix length. -/
 theorem k_min_minimal (y k : ℕ) (hk : k < k_min y) : modulus_first_k k < y := by
   have hy : y ≥ 2 := by
-    by_contra h
-    have : k_min y = 0 := by unfold k_min; rw [if_pos (by omega)]
-    omega
-  exact lt_of_le_of_lt (modulus_first_k_mono (by omega)) (k_min_tight_honest y hy)
+    cases Nat.decLe 2 y with
+    | isTrue h => exact h
+    | isFalse h =>
+      exfalso
+      have : k_min y = 0 := by unfold k_min; rw [if_pos (by omega)]
+      omega
+  -- monotonicity from the successor step, by induction on `≤` (mathlib's
+  -- `monotone_nat_of_le_succ` uses `Classical.choice`)
+  have mono : ∀ {a b : ℕ}, a ≤ b → modulus_first_k a ≤ modulus_first_k b := fun hab => by
+    induction hab with
+    | refl => exact Nat.le_refl _
+    | step _ ih => exact Nat.le_trans ih (prime_product_monotone _)
+  exact Nat.lt_of_le_of_lt (mono (by omega)) (k_min_tight_honest y hy)
 
 theorem k_min_le_eight (y : ℕ) : k_min y ≤ 8 := by
   unfold k_min; split_ifs <;> omega
@@ -268,13 +277,17 @@ theorem k_min_of_gt (y : ℕ) (hy : y > 510510) : k_min y = 8 := by
 
 /-- ORACLE: number-theory/PrimeSelection.v : k_min_monotone. -/
 theorem k_min_monotone (y1 y2 : ℕ) (h : y1 ≤ y2) : k_min y1 ≤ k_min y2 := by
-  by_contra hlt
-  push_neg at hlt
-  have h1 := k_min_minimal y1 _ hlt
-  by_cases hy2 : y2 ≤ 9699690
-  · have := k_min_capacity y2 hy2; omega
-  · have := k_min_le_eight y1
-    rw [k_min_of_gt y2 (by omega)] at hlt; omega
+  cases Nat.decLe (k_min y1) (k_min y2) with
+  | isTrue h' => exact h'
+  | isFalse h' =>
+    exfalso
+    have hlt := Nat.lt_of_not_le h'
+    have h1 := k_min_minimal y1 _ hlt
+    cases Nat.decLe y2 9699690 with
+    | isTrue hy2 => have := k_min_capacity y2 hy2; omega
+    | isFalse hy2 =>
+      have := k_min_le_eight y1
+      rw [k_min_of_gt y2 (by omega)] at hlt; omega
 
 /-! ## Header claim (3): the first k primes give the smallest product -/
 
@@ -345,8 +358,14 @@ theorem empty_data_no_information (p : ℕ) (_hp : p ≥ 1) :
 /-- Honest form: a single data point makes every `p ≥ 1` "informative". -/
 theorem single_point_informative_honest (p x y : ℕ) (hp : p ≥ 1) :
     prime_is_informative [(x, y)] p = true := by
-  simp only [prime_is_informative, List.any_eq_true, List.mem_range, beq_iff_eq]
-  exact ⟨x % p, Nat.mod_lt _ hp, by simp [y_residues_given]⟩
+  unfold prime_is_informative
+  refine List.any_eq_true.2 ⟨x % p, List.mem_range.2 (Nat.mod_lt _ hp), ?_⟩
+  -- `decide_eq_true rfl`, not `beq_self_eq_true` (whose `LawfulBEq ℕ` route uses choice)
+  have hx : ((x, y).1 % p == x % p) = true := decide_eq_true rfl
+  unfold y_residues_given
+  rw [List.filter_cons_of_pos (p := fun xy : ℕ × ℕ => xy.1 % p == x % p) hx, List.filter_nil,
+    List.map_cons, List.map_nil]
+  rfl
 
 /-- ORACLE: number-theory/PrimeSelection.v : single_point_makes_prime_informative.
   The hypotheses `p ≥ 2`, `y < p` are superfluous (`single_point_informative_honest`). -/
@@ -387,7 +406,7 @@ theorem selector_capacity_sufficient (D : DataSet) (max_k : ℕ)
     (hy : distinct_y_count D ≤ 9699690) (hmax : max_k ≥ k_min (distinct_y_count D)) :
     list_product (select_primes D max_k) ≥ distinct_y_count D := by
   unfold select_primes
-  rw [min_eq_right hmax]
+  rw [Nat.min_eq_right hmax]
   exact k_min_capacity _ hy
 
 /-- ORACLE: number-theory/PrimeSelection.v : selector_deterministic.

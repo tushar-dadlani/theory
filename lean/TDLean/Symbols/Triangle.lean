@@ -45,7 +45,7 @@ def compose3 : Sym3 → Sym3 → Sym3
   never associativity, so it never shows `compose3` is a monoid law. -/
 theorem compose3_assoc (a b c : Sym3) :
     compose3 (compose3 a b) c = compose3 a (compose3 b c) := by
-  revert a b c; decide
+  cases a <;> cases b <;> cases c <;> rfl
 
 theorem compose3_comm (a b : Sym3) : compose3 a b = compose3 b a := by
   revert a b; decide
@@ -124,7 +124,8 @@ theorem hex_classes_are_all_six :
   and `4 ≡ 1, 3 ≡ 0 mod 3`), which is why it hits all six classes. -/
 theorem crtClass_mod (g : Bit × Tri) :
     crtClass g % 2 = bitToNat g.1 ∧ crtClass g % 3 = triToNat g.2 ∧ crtClass g < 6 := by
-  revert g; decide
+  obtain ⟨b, t⟩ := g
+  cases b <;> cases t <;> exact ⟨rfl, rfl, by decide⟩
 
 /-- So `crt_class` is a bijection `Bit × Sym3 → {0, …, 5}`: ℤ/2 × ℤ/3 ≅ ℤ/6. -/
 theorem crtClass_bijective :

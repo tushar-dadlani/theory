@@ -31,8 +31,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Line.Sym2.set2_duality
 
-/-- info: 'TDLean.Symbols.Line.Sym2.set2_is_line' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Line.Sym2.set2_is_line' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Line.Sym2.set2_is_line
 
@@ -51,13 +50,12 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Line.half_step_in_R
 
-/-- info: 'TDLean.Symbols.Line.halfstep_encoding_perfect' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.Line.halfstep_encoding_perfect' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Line.halfstep_encoding_perfect
 
-/-- info: 'TDLean.Symbols.Line.encode_injective' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Line.encode_injective' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Line.encode_injective
 
@@ -74,8 +72,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Line.encode_decode_with_fuel
 
-/-- info: 'TDLean.Symbols.Triangle.Sym3.compose3_assoc' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.Triangle.Sym3.compose3_assoc' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Triangle.Sym3.compose3_assoc
 
@@ -102,8 +99,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Triangle.CRT6.hex_classes_are_all_six
 
-/-- info: 'TDLean.Symbols.Triangle.CRT6.crtClass_mod' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Triangle.CRT6.crtClass_mod' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Triangle.CRT6.crtClass_mod
 
@@ -131,8 +127,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Fano.sym7_equiv_nonzero
 
-/-- info: 'TDLean.Symbols.Fano.collinear_iff_mem_lines' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.Fano.collinear_iff_mem_lines' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Fano.collinear_iff_mem_lines
 
@@ -141,27 +136,23 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Fano.fano_line_Map_I_out_N_in_false
 
-/-- info: 'TDLean.Symbols.Fano.two_points_one_line' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Fano.two_points_one_line' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Fano.two_points_one_line
 
-/-- info: 'TDLean.Symbols.Fano.two_lines_one_point' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Fano.two_lines_one_point' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Fano.two_lines_one_point
 
-/-- info: 'TDLean.Symbols.Fano.counts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.Fano.counts' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Fano.counts
 
-/-- info: 'TDLean.Symbols.Primes.resonant_iff_position' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.Primes.resonant_iff_position' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Primes.resonant_iff_position
 
-/-- info: 'TDLean.Symbols.Primes.prime_mod_six' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Primes.prime_mod_six' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Primes.prime_mod_six
 
@@ -177,8 +168,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Primes.fermat_mod_six
 
-/-- info: 'TDLean.Symbols.Primes.W_div_7_false' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Primes.W_div_7_false' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Primes.W_div_7_false
 

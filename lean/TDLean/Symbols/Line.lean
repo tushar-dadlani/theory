@@ -64,8 +64,11 @@ theorem set2_duality (a b : Bool) :
   them. Same statement. -/
 theorem set2_is_line :
     S_zero ≠ S_one ∧ (∀ s : Sym2, s = S_zero ∨ s = S_one) ∧
-      (∀ s₁ s₂ s₃ : Sym2, s₁ = s₂ ∨ s₂ = s₃ ∨ s₁ = s₃) := by
-  decide
+      (∀ s₁ s₂ s₃ : Sym2, s₁ = s₂ ∨ s₂ = s₃ ∨ s₁ = s₃) :=
+  ⟨Sym2.noConfusion, fun | .S_zero => .inl rfl | .S_one => .inr rfl,
+   fun s₁ s₂ s₃ => by
+    cases s₁ <;> cases s₂ <;> cases s₃ <;>
+      first | exact .inl rfl | exact .inr (.inl rfl) | exact .inr (.inr rfl)⟩
 
 end Sym2
 
@@ -128,12 +131,12 @@ def encode (rank info : ℕ) : ℕ := 2 * rank + info
   `% 2` recovers rank and info bit. Same statement. -/
 theorem halfstep_encoding_perfect (rank info : ℕ) (hi : info ≤ 1) :
     encode rank info / 2 = rank ∧ encode rank info % 2 = info := by
-  unfold encode; omega
+  unfold encode; exact ⟨by omega, by omega⟩
 
 /-- ORACLE: encoding_any_symbol.v : encode_injective, verbatim. -/
 theorem encode_injective (r₁ r₂ i₁ i₂ : ℕ) (h₁ : i₁ ≤ 1) (h₂ : i₂ ≤ 1)
     (h : encode r₁ i₁ = encode r₂ i₂) : r₁ = r₂ ∧ i₁ = i₂ := by
-  unfold encode at h; omega
+  unfold encode at h; exact ⟨by omega, by omega⟩
 
 /-- Every position is hit: `encode` is a bijection `ℕ × {0,1} → ℕ`. Rocq states only
   `length (seq 0 (2n)) = 2n` (`encoding_covers_2n`); this is the content behind it. -/

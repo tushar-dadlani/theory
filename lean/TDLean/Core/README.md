@@ -113,10 +113,26 @@ enumeration `enum A : A.Point ≅ Fin A.count` (offset for `join`, `i·b + j`/di
 collections to unique factorisation needs only `propext` and `Quot.sound`.
 `scripts/refresh_guards.py` re-records the guards and reports each change (none gained an axiom).
 
-Pitfalls found on the way (each brings in `Classical.choice`): `omega` with an implication
-hypothesis in context, or closing a goal that is not arithmetic (use `exfalso` first); `rcases`
-in some patterns; `classical`; core Lean's `List.perm_cons_erase`; mathlib's `Fintype` instances.
-Safe: `cases`/`match`, `split`, arithmetic-only `omega`, core `List.Perm` lemmas.
+Pitfalls found on the way (each brings in `Classical.choice`), with the replacement used:
+
+| Brings in choice | Use instead |
+|---|---|
+| `omega` with an implication hypothesis in context | apply the implication first, `omega` on the result |
+| `omega` closing a non-arithmetic goal | `exfalso` first |
+| `omega` on a `∧` or `↔` goal | split it: `⟨by omega, by omega⟩` |
+| `decide` over a derived `Fintype` (`List.nodup_range`) | `Core.ListDecide` (`Enum` + local `decForall`/`decExists`), or `cases` |
+| `decide` over `Finset` equality (`Finset.decidableEq`) | a local pointwise decision through an element list (`Symbols/Fano.lean`) |
+| `norm_num` on numerals in `ℕ` | `decide` |
+| `interval_cases` | `generalize n % k = r` then `revert r; decide`, or `match` |
+| `by_contra`/`push_neg`, `by_cases` | `cases Nat.decLe a b` / `Nat.decLt` |
+| mathlib `min_comm`, `min_def`, `min_eq_right`, `lt_of_le_of_lt` on `ℕ` | `Nat.min_comm`, `Nat.min_def`, `Nat.min_eq_right`, `Nat.lt_of_le_of_lt` |
+| `monotone_nat_of_le_succ` | induction on `≤` (`Nat.le.rec`) |
+| `beq_self_eq_true` on `ℕ` | `decide_eq_true rfl` |
+| `simp` with default lemmas, `rcases`, `classical` | `simp only` with definitions, `cases`/`match`, explicit `Decidable` instances |
+| core `List.perm_cons_erase` | `EuclidCore.perm_cons_erase` (`ℕ`) or `ChoiceFree`-style extraction |
+
+Safe: `cases`/`match`, `split`, arithmetic-only `omega`, core `List.Perm` lemmas, `decide` with
+core instances (`Nat.decidableForallFin`, `List.decidableBAll`).
 
 ## Still open (from the core's LIMITS)
 

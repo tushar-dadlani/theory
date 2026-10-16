@@ -52,8 +52,9 @@ def att_proj (n : ℕ) : ℕ := (kron_nat n).2
 /-- ORACLE: kronecker_bridge.v : on_diagonal. -/
 def on_diagonal (n : ℕ) : Prop := kron_nat n = (1, 1)
 
-theorem kron_nat_eq_iff (n a b : ℕ) : kron_nat n = (a, b) ↔ n % 2 = a ∧ n % 3 = b := by
-  simp [kron_nat, Prod.ext_iff]
+theorem kron_nat_eq_iff (n a b : ℕ) : kron_nat n = (a, b) ↔ n % 2 = a ∧ n % 3 = b :=
+  ⟨fun h => ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩, fun ⟨h1, h2⟩ => by
+    change (n % 2, n % 3) = (a, b); rw [h1, h2]⟩
 
 /-! ## Section 2: bijectivity on `{0,…,5}` -/
 
@@ -67,7 +68,7 @@ theorem crt_table :
   `(3a + 4b) mod 6`. -/
 theorem crt_surjective (a b : ℕ) (ha : a < 2) (hb : b < 3) :
     ∃ n, n < 6 ∧ kron_nat n = (a, b) :=
-  ⟨(3 * a + 4 * b) % 6, by omega, by rw [kron_nat_eq_iff]; omega⟩
+  ⟨(3 * a + 4 * b) % 6, by omega, by rw [kron_nat_eq_iff]; exact ⟨by omega, by omega⟩⟩
 
 /-- ORACLE: number-theory/kronecker_bridge.v : crt_injective_fin6. -/
 theorem crt_injective_fin6 (m n : ℕ) (hm : m < 6) (hn : n < 6)
@@ -84,8 +85,8 @@ def kron_add (p q : ℕ × ℕ) (m2 m3 : ℕ) : ℕ × ℕ :=
 /-- ORACLE: number-theory/kronecker_bridge.v : kron_nat_hom. -/
 theorem kron_nat_hom (m n : ℕ) :
     kron_nat (m + n) = kron_add (kron_nat m) (kron_nat n) 2 3 := by
-  simp only [kron_nat, kron_add, Prod.ext_iff]
-  omega
+  simp only [kron_nat, kron_add]
+  exact Prod.ext (by dsimp only; omega) (by dsimp only; omega)
 
 /-- ORACLE: number-theory/kronecker_bridge.v : kron_nat_mul_hom. -/
 theorem kron_nat_mul_hom (m n : ℕ) :
@@ -97,11 +98,13 @@ theorem kron_nat_mul_hom (m n : ℕ) :
 
 /-- ORACLE: number-theory/kronecker_bridge.v : diagonal_is_fiber_1_1. -/
 theorem diagonal_is_fiber_1_1 (n : ℕ) : on_diagonal n ↔ n % 6 = 1 := by
-  rw [on_diagonal, kron_nat_eq_iff]; omega
+  rw [on_diagonal, kron_nat_eq_iff]
+  exact ⟨fun ⟨h1, h2⟩ => by omega, fun h => ⟨by omega, by omega⟩⟩
 
 /-- ORACLE: number-theory/kronecker_bridge.v : second_arm_is_fiber_1_2. -/
 theorem second_arm_is_fiber_1_2 (n : ℕ) : kron_nat n = (1, 2) ↔ n % 6 = 5 := by
-  rw [kron_nat_eq_iff]; omega
+  rw [kron_nat_eq_iff]
+  exact ⟨fun ⟨h1, h2⟩ => by omega, fun h => ⟨by omega, by omega⟩⟩
 
 /-! ## Section 5: div/mod identities -/
 
@@ -151,9 +154,14 @@ theorem kron72_hom (m n : ℕ) : kron72 (m + n) = kron_add (kron72 m) (kron72 n)
   omega
 
 /-- ORACLE: number-theory/kronecker_bridge.v : diagonal72_is_fiber. -/
-theorem diagonal72_is_fiber (n : ℕ) : on_diagonal72 n ↔ n % 72 = 1 := by
-  simp only [on_diagonal72, kron72, Prod.ext_iff]
-  omega
+theorem diagonal72_is_fiber (n : ℕ) : on_diagonal72 n ↔ n % 72 = 1 :=
+  ⟨fun h => by
+    have h1 : n % 8 = 1 := congrArg Prod.fst h
+    have h2 : n % 9 = 1 := congrArg Prod.snd h
+    omega,
+   fun h => by
+    change (n % 8, n % 9) = (1, 1)
+    exact Prod.ext (by dsimp only; omega) (by dsimp only; omega)⟩
 
 /-- ORACLE: number-theory/kronecker_bridge.v : diagonal72_from_projections. -/
 theorem diagonal72_from_projections (n : ℕ) : n % 72 = 8 * ((n / 8) % 9) + n % 8 := by

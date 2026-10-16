@@ -25,8 +25,13 @@ import Mathlib.Data.Sign.Basic
 import Mathlib.Data.ZMod.Defs
 import Mathlib.Algebra.Group.TypeTags.Basic
 import Mathlib.Tactic.DeriveFintype
+import TDLean.Core.ListDecide
 
 namespace TDLean.NumberTheory
+
+-- choice-free `decide` over the enumerated types below (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 /-! ## `Sym3 = {I, N, F}`: the sign monoid -/
 
@@ -70,6 +75,9 @@ end Sym3
 inductive Sym3Dir | A | B | C
   deriving DecidableEq, Fintype, Repr
 
+instance : TDLean.Core.ListDecide.Enum Sym3Dir :=
+  ⟨[.A, .B, .C], fun a => by cases a <;> decide⟩
+
 namespace Sym3Dir
 
 /-- ORACLE: directed_adic.v : the_law3, verbatim. -/
@@ -100,6 +108,8 @@ end Sym3Dir
 /-- ORACLE: number-theory/arithgeometry.v : Sym2 (also directed_adic.v, padic_collapse.v). -/
 inductive Sym2 | Zero | One
   deriving DecidableEq, Fintype, Repr
+
+instance : TDLean.Core.ListDecide.Enum Sym2 := ⟨[.Zero, .One], fun a => by cases a <;> decide⟩
 
 namespace Sym2
 

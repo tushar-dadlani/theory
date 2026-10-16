@@ -189,7 +189,7 @@ theorem certificate_is_reconstruction (r3 r2 : ℕ) :
   property; see `crt_reconstruct_eq_crt_symm` for the identification with mathlib. -/
 theorem certificate_round_trip (r3 r2 : ℕ) (h3 : r3 < 3) (h2 : r2 < 2) :
     (certify r3 r2).cert_value % 3 = r3 ∧ (certify r3 r2).cert_value % 2 = r2 := by
-  simp only [certify, crt_reconstruct]; omega
+  simp only [certify, crt_reconstruct]; exact ⟨by omega, by omega⟩
 
 /-- The CRT ring isomorphism `ℤ/6 ≃+* ℤ/3 × ℤ/2`. -/
 def crt : ZMod 6 ≃+* ZMod 3 × ZMod 2 := ZMod.chineseRemainder (by decide : Nat.Coprime 3 2)

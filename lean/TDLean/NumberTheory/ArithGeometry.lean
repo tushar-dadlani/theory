@@ -32,9 +32,15 @@ import TDLean.NumberTheory.Symbols
 
 namespace TDLean.NumberTheory.ArithGeometry
 
+-- choice-free `decide` over the enumerated types below (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- ORACLE: number-theory/arithgeometry.v : MetaOp. -/
 inductive MetaOp | Fold | Unfold
   deriving DecidableEq, Fintype, Repr
+
+instance : TDLean.Core.ListDecide.Enum MetaOp := ⟨[.Fold, .Unfold], fun a => by cases a <;> decide⟩
 
 open MetaOp
 

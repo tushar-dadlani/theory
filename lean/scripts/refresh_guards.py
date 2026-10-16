@@ -6,7 +6,8 @@
 `audit_section.py` writes guards once. When a proof is changed to need FEWER axioms (e.g. a
 `Classical.choice` removed), its guard no longer matches and the build fails, by design. This
 script re-probes `#print axioms` for every guarded name in the given files (using each file's own
-imports) and rewrites the `/-- info: ... -/` blocks, printing every change so it can be reviewed:
+imports) and rewrites the `/-- info: ... -/` blocks whose axioms changed (as whitespace-lax guards;
+unchanged guards, strict or lax, are left byte for byte), printing every change so it can be reviewed:
 a guard that GAINS an axiom is reported as such and should be investigated, not accepted.
 Run from `lean/` after building the modules.
 """
@@ -16,8 +17,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from audit_section import wrap  # noqa: E402
 
 GUARD = re.compile(
-    r'(?P<info>/-- info: .*?-/)\n(?P<opt>(?:set_option linter\.style\.longLine false in\n)?)'
-    r'#guard_msgs \(whitespace := lax\) in\n#print axioms (?P<name>\S+)', re.S)
+    r'(?P<info>/-- info: (?:(?!-/).)*?-/)\n(?P<opt>(?:set_option linter\.style\.longLine false in\n)?)'
+    r'#guard_msgs(?P<lax> \(whitespace := lax\))? in\n#print axioms (?P<name>\S+)', re.S)
 
 
 def axioms_of(text: str) -> set[str]:
@@ -48,9 +49,10 @@ def refresh(path: pathlib.Path) -> None:
         name, old = mt.group('name'), mt.group('info')
         flat = new[name]
         before, after = axioms_of(old), axioms_of(flat)
-        if before != after:
-            tag = 'GAINED' if after - before else 'dropped'
-            print(f'  {tag:7} {name}: {sorted(before)} -> {sorted(after)}')
+        if before == after:
+            return mt.group(0)  # unchanged: keep the guard byte for byte (strict ones included)
+        tag = 'GAINED' if after - before else 'dropped'
+        print(f'  {tag:7} {name}: {sorted(before)} -> {sorted(after)}')
         doc = wrap(flat)
         opt = 'set_option linter.style.longLine false in\n' if (
             any(len(l) > 100 for l in doc) or len('#print axioms ' + name) > 100) else ''

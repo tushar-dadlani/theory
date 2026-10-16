@@ -3,7 +3,7 @@
 
   Not part of the build. Run through `scripts/choice_report.py`, which writes the headline list
   to `HEADLINES` (one fully qualified name per line, from the `#guard_msgs` axiom guards) and
-  reads the output file `OUT`:
+  reads the output file `OUT` (set `ROOT=<module>` to load one module instead of all of TDLean):
 
       H <headline> <module> <usesChoice:0|1>
       G <gateway>  <module of gateway>          (one line per gateway of the headline above)
@@ -78,7 +78,9 @@ def main : IO Unit := do
   let some outPath := outPath | throw (IO.userError "set OUT")
   let names := (← IO.FS.lines headlinesPath).filter (· ≠ "") |>.map String.toName
   initSearchPath (← findSysroot)
-  let env ← importModules #[{ module := `TDLean }] {} (loadExts := true)
+  -- ROOT (optional): import only this module instead of all of TDLean (faster spot checks)
+  let root := ((← IO.getEnv "ROOT").getD "TDLean").toName
+  let env ← importModules #[{ module := root }] {} (loadExts := true)
   let mut memo : Memo := {}
   let h ← IO.FS.Handle.mk outPath .write
   for n in names do

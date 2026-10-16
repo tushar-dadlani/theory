@@ -92,7 +92,7 @@ theorem reconstruct (pos : ℕ) : pos = encode (decode_rank pos) (decode_info po
 /-- ORACLE: number-theory/TwoFactorsAndAHalf.v : encoding_injective. -/
 theorem encoding_injective (r1 r2 i1 i2 : ℕ) (h1 : i1 ≤ 1) (h2 : i2 ≤ 1)
     (heq : encode r1 i1 = encode r2 i2) : r1 = r2 ∧ i1 = i2 := by
-  unfold encode at heq; omega
+  unfold encode at heq; exact ⟨by omega, by omega⟩
 
 /-- The bound `i ≤ 1` cannot be dropped: `encode 0 2 = encode 1 0`. -/
 theorem encode_not_injective_without_bound :

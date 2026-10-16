@@ -57,11 +57,11 @@ theorem is_prime_iff (p : ℕ) : is_prime p ↔ Nat.Prime p := by
 
 /-- ORACLE: number-theory/diagonal_primality_conjecture.v : crt2. -/
 theorem crt2 (n : ℕ) : n % 2 = (n % 6) % 2 :=
-  (Nat.mod_mod_of_dvd n (by norm_num)).symm
+  (Nat.mod_mod_of_dvd n (by decide)).symm
 
 /-- ORACLE: number-theory/diagonal_primality_conjecture.v : crt3. -/
 theorem crt3 (n : ℕ) : n % 3 = (n % 6) % 3 :=
-  (Nat.mod_mod_of_dvd n (by norm_num)).symm
+  (Nat.mod_mod_of_dvd n (by decide)).symm
 
 /-- ORACLE: number-theory/diagonal_primality_conjecture.v : crt6_unique. -/
 theorem crt6_unique (r s : ℕ) (hr : r < 6) (hs : s < 6)
@@ -96,8 +96,8 @@ theorem units_mod6 (r : ℕ) (hr : r < 6) :
   · rintro ⟨s, hs, h⟩
     interval_cases r <;> interval_cases s <;> simp_all
   · rintro (rfl | rfl)
-    · exact ⟨1, by norm_num, rfl⟩
-    · exact ⟨5, by norm_num, rfl⟩
+    · exact ⟨1, by decide, rfl⟩
+    · exact ⟨5, by decide, rfl⟩
 
 /-- `units_mod6` in mathlib terms: the units of `ZMod 6` are `1` and `5 = -1`. -/
 theorem units_mod6_isUnit (r : ℕ) (hr : r < 6) :
@@ -120,7 +120,7 @@ theorem diagonal_self_inv : (5 * 5) % 6 = 1 := rfl
 
 /-- ORACLE: number-theory/diagonal_primality_conjecture.v : pow2_mod3_even. -/
 theorem pow2_mod3_even (k : ℕ) : 2 ^ (2 * k) % 3 = 1 := by
-  rw [pow_mul, Nat.pow_mod]; norm_num
+  rw [Nat.pow_mul, Nat.pow_mod, (by decide : 2 ^ 2 % 3 = 1), Nat.one_pow]
 
 /-- ORACLE: number-theory/diagonal_primality_conjecture.v : pow2_mod3_odd. -/
 theorem pow2_mod3_odd (k : ℕ) : 2 ^ (2 * k + 1) % 3 = 2 := by
@@ -182,7 +182,7 @@ theorem fermat_zmod6 (n : ℕ) (hn : n ≥ 1) : ((2 ^ (2 ^ n) + 1 : ℕ) : ZMod 
 /-- ORACLE: number-theory/diagonal_primality_conjecture.v : pow2_ge2. -/
 theorem pow2_ge2 (p : ℕ) (hp : p ≥ 1) : 2 ^ p ≥ 2 := by
   calc 2 = 2 ^ 1 := rfl
-    _ ≤ 2 ^ p := Nat.pow_le_pow_right (by norm_num) hp
+    _ ≤ 2 ^ p := Nat.pow_le_pow_right (by decide) hp
 
 /-- ORACLE: number-theory/diagonal_primality_conjecture.v : sub1_mod3. -/
 theorem sub1_mod3 (x : ℕ) (hx : x ≥ 2) (h : x % 3 = 2) : (x - 1) % 3 = 1 := by
@@ -228,7 +228,7 @@ theorem prime_gt3_mod6 (p : ℕ) (hp : is_prime p) (h : p > 3) :
     p % 6 = 1 ∨ p % 6 = 5 := by
   have hc := prime_gt3_coprime_6 p ((is_prime_iff p).1 hp) h
   rw [Nat.Coprime, Nat.gcd_comm, Nat.gcd_rec] at hc
-  have : p % 6 < 6 := Nat.mod_lt _ (by norm_num)
+  have : p % 6 < 6 := Nat.mod_lt _ (by decide)
   interval_cases hr : p % 6 <;> simp_all
 
 /-- ORACLE: number-theory/diagonal_primality_conjecture.v : diagonal_unique.
