@@ -609,6 +609,18 @@ Euclid from division with remainder by descent, unique factorisation of `Nat` li
 contain no `Nat.Prime`, `Nat.Prime.dvd_mul` or `primeFactorsList`: unique factorisation now needs
 from mathlib only cardinality invariance.
 
+### 3.7 `TDLean.Constructive` — a choice-free ladder toward analysis (not a port)
+
+New definitions, no Rocq oracle: rationals by explicit data (`Rat`; Lean core's `Rat` uses
+`Classical.choice`), Bishop reals as regular sequences with their rate (`Real`: `+ − ×`, `1/x`,
+equality as an equivalence, Bishop's eventual-closeness criterion, `√2` with `√2 · √2 = 2`,
+`x · (1/x) = 1`), uniformly continuous functions with a modulus and their extension to the reals
+(`Continuous`), completeness with the modulus of convergence as data (`Complete`: `lim`,
+`lim_spec`), and `e = Σ 1/t!` (`E`). Principle: every witness a classical proof would choose is
+carried by the definition (rates, bounds, moduli, positivity indices). All 42 guarded headlines
+(`Audit/ConstructiveWave1`) use at most `propext` and `Quot.sound`. Everything computes:
+`invSqrt2.seq 1000 = 1002/1417`, `e.seq 3 ≈ 2.7182815`. Overview: `TDLean/Constructive/README.md`.
+
 ---
 
 ## 4. Complete structure vs curated bundle

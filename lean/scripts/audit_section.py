@@ -14,6 +14,7 @@ existing import), and every headline gets a
 
 block whose expected text is what Lean prints *now* -- so this records the current axiom
 footprint, and the build fails if a later change adds `sorryAx` (or any axiom) to it.
+With `--flat`, all modules share the namespace PREFIX (headline `n` of any row is `PREFIX.n`).
 With FILE (e.g. `SpectralWave18`), the guards go in a new module `TDLean/Audit/FILE.lean`
 instead, imported by TDLean.lean right after `TDLean.Audit`. That leaves `TDLean/Audit.lean`
 untouched, so it is not re-elaborated (thousands of guards) each time a section is added.
@@ -38,11 +39,14 @@ def wrap(text: str, width: int = 100) -> list[str]:
 
 
 def main() -> None:
-    headlines, prefix, title = sys.argv[1], sys.argv[2], sys.argv[3]
-    file = sys.argv[4] if len(sys.argv) > 4 else None
+    flat = '--flat' in sys.argv
+    argv = [a for a in sys.argv if a != '--flat']
+    headlines, prefix, title = argv[1], argv[2], argv[3]
+    file = argv[4] if len(argv) > 4 else None
     rows = [l.split() for l in open(headlines) if l.strip()]
     mods = [f'{prefix}.{r[0]}' for r in rows]
-    names = [f'{prefix}.{r[0]}.{t}' for r in rows for t in r[1:]]
+    # --flat: the modules share the namespace `prefix`, so names are `prefix.<name>`
+    names = [f'{prefix}.{t}' if flat else f'{prefix}.{r[0]}.{t}' for r in rows for t in r[1:]]
     probe = ''.join(f'import {m}\n' for m in mods) + '\n' + \
         ''.join(f'#print axioms {n}\n' for n in names)
     with tempfile.NamedTemporaryFile('w', suffix='.lean', delete=False) as f:

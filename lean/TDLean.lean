@@ -1218,6 +1218,13 @@ import TDLean.Core.Factorisation
 -- Constructive arithmetic core -- choice-free counting
 import TDLean.Core.CountingCore
 
+-- Constructive ladder -- rationals to analysis, choice-free
+import TDLean.Constructive.Complete
+import TDLean.Constructive.Continuous
+import TDLean.Constructive.E
+import TDLean.Constructive.Rat
+import TDLean.Constructive.Real
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1257,3 +1264,4 @@ import TDLean.Audit.CoreWave2
 import TDLean.Audit.CoreWave3
 import TDLean.Audit.CoreWave4
 import TDLean.Audit.CoreWave5
+import TDLean.Audit.ConstructiveWave1
