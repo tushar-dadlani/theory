@@ -7,6 +7,10 @@
 
       H <headline> <module> <usesChoice:0|1>
       G <gateway>  <module of gateway>          (one line per gateway of the headline above)
+      T <gateway>  <module of gateway>          (gateways reached from the STATEMENT alone)
+
+  A `T` line means the statement itself (its type, through TDLean definitions it mentions)
+  depends on `Classical.choice`: no change of proof can remove it, only a restatement.
 
   A *gateway* of a headline is a constant defined outside TDLean (mathlib, Batteries, Lean core)
   that is referenced DIRECTLY by a TDLean constant in the headline's dependency closure and that
@@ -88,6 +92,20 @@ def main : IO Unit := do
       memo := memo'
       for g in gs do
         h.putStrLn s!"G {g} {moduleOf env g}"
+      -- statement-level gateways: start from the constants of the type only
+      let some ci := env.find? n | continue
+      let mut ts : Std.HashSet Name := {}
+      for r in ci.type.getUsedConstants do
+        if isInternal env r then
+          let (g, memo') := (gateways env r).run memo
+          memo := memo'
+          for x in g do ts := ts.insert x
+        else
+          let (c, choice') := (usesChoice env r).run memo.choice
+          memo := { memo with choice := choice' }
+          if c then ts := ts.insert r
+      for g in ts do
+        h.putStrLn s!"T {g} {moduleOf env g}"
     h.flush
 
 #eval main

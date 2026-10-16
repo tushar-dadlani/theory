@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Where does `Classical.choice` enter TDLean, and what would it take to remove it?
 
-    scripts/choice_report.py [OUT]
+    scripts/choice_report.py [OUT] [--areas A,B,...]
 
-Without OUT: collects every guarded headline from TDLean/Audit*.lean, runs
-scripts/ChoiceGateways.lean over them (slow: loads all of TDLean), and reports. With OUT (the
-file ChoiceGateways.lean wrote): reports only. Run from `lean/`.
+Without OUT: collects every guarded headline from TDLean/Audit*.lean (only those of the given
+TDLean areas with --areas), runs scripts/ChoiceGateways.lean over them (slow: loads all of
+TDLean), and reports. With OUT (the file ChoiceGateways.lean wrote): reports only. Run from
+`lean/`. The report separates STATEMENT-level choice (the theorem's type already depends on
+choice: only a restatement removes it) from PROOF-level choice (a different proof can), and
+tiers the latter by what avoiding it takes.
 
 A *gateway* of a headline is a non-TDLean constant, referenced directly by TDLean code in the
 headline's dependency closure, that depends on `Classical.choice` (see ChoiceGateways.lean).
@@ -52,10 +55,13 @@ def headlines() -> list[str]:
     return list(dict.fromkeys(re.findall(r'^#print axioms (\S+)', txt, re.M)))
 
 
-def run_gateways() -> str:
+def run_gateways(areas=None) -> str:
     tmp = tempfile.mkdtemp()
     hp, op = os.path.join(tmp, 'headlines.txt'), os.path.join(tmp, 'out.txt')
-    pathlib.Path(hp).write_text('\n'.join(headlines()) + '\n')
+    names = headlines()
+    if areas:
+        names = [n for n in names if n.split('.')[1:2] and n.split('.')[1] in areas]
+    pathlib.Path(hp).write_text('\n'.join(names) + '\n')
     subprocess.run(['lake', 'env', 'lean', 'scripts/ChoiceGateways.lean'], check=True,
                    env={**os.environ, 'HEADLINES': hp, 'OUT': op})
     return op
@@ -68,12 +74,14 @@ def parse(path):
         if not p:
             continue
         if p[0] == 'H':
-            cur = {'name': p[1], 'module': p[2], 'choice': p[3] == '1', 'gw': {}}
+            cur = {'name': p[1], 'module': p[2], 'choice': p[3] == '1', 'gw': {}, 'tg': {}}
             rows.append(cur)
         elif p[0] == 'G':
             cur['gw'][p[1]] = p[2]
+        elif p[0] == 'T':
+            cur['tg'][p[1]] = p[2]
         elif p[0] == 'M':
-            rows.append({'name': p[1], 'module': '?', 'choice': None, 'gw': {}})
+            rows.append({'name': p[1], 'module': '?', 'choice': None, 'gw': {}, 'tg': {}})
     return rows
 
 
@@ -155,9 +163,40 @@ def report(rows):
         if k in (1, 2, 3, 5, 10, 15, 20, 30, 40) or freed != freed_total:
             out.append(f'  k={k:2}  +{best}  freed {freed}/{len(disc)}')
         freed_total = freed
+    out += statement_report(choice)
     return '\n'.join(out)
 
 
+TOOLING = {'finite', 'tactic', 'classical', 'order'}
+
+
+def statement_report(choice):
+    """Statement-level vs proof-level choice, and tiers of the proof-level headlines."""
+    stmt = [r for r in choice if r['tg']]
+    proof = [r for r in choice if not r['tg']]
+    out = [f'\n## Statement-level: {len(stmt)} (only a restatement removes choice); '
+           f'proof-level: {len(proof)}']
+    tc = collections.Counter(g for r in stmt for g in r['tg'])
+    for g, c in tc.most_common(15):
+        out.append(f'  {c:4}  {g}')
+    tiers, extra = collections.Counter(), collections.defaultdict(set)
+    for r in proof:
+        fs = {family(m, g) for g, m in r['gw'].items()}
+        t = ('A tooling only (decide/norm_num/classical/order)' if fs <= TOOLING else
+             'B + choice-free ZMod/CRT lemmas' if fs <= TOOLING | {'zmod/crt'} else
+             'C + choice-free prime lemmas' if fs <= TOOLING | {'zmod/crt', 'primes'} else
+             'D other (Ω, polynomials, ...)')
+        tiers[t] += 1
+        extra[t] |= {g for g, m in r['gw'].items() if family(m, g) not in TOOLING}
+    out.append('\n## Proof-level tiers (headlines; distinct non-tooling gateways to replace)')
+    for t in sorted(tiers):
+        out.append(f'  {tiers[t]:4}  {t}; {len(extra[t])}')
+    return out
+
+
 if __name__ == '__main__':
-    path = sys.argv[1] if len(sys.argv) > 1 else run_gateways()
+    args = [a for a in sys.argv[1:] if not a.startswith('--areas')]
+    areas = next((a.split('=', 1)[1].split(',') for a in sys.argv[1:] if a.startswith('--areas=')),
+                 None)
+    path = args[0] if args else run_gateways(areas)
     print(report(parse(path)))

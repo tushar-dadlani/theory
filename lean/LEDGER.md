@@ -117,6 +117,15 @@ directly and that depend on `Classical.choice`. Of 4,528 headlines, 4,350 use ch
   choice-free headlines 178 → 206 (including the 12 new `CountingCore` ones); Core's discrete
   choice users 34 → 18. Pitfalls that silently bring choice back are listed in
   `TDLean/Core/README.md`.
+* **Symbols + NumberTheory + MonoidAlgebra (163 headlines), measured 2026-10-16**
+  (`choice_report.py --areas=Symbols,NumberTheory,MonoidAlgebra`): 43 choice-free; **35
+  statement-level** (the theorem's type already depends on choice, e.g. statements about
+  `ZMod.chineseRemainder`, `≃* SignType`, `ZMod p` as a field, `PadicInt`, derived `Fintype`;
+  only a restatement removes it, and for identifications with mathlib objects that would defeat
+  the point); **85 proof-level**, tiered: 43 need only tooling changes (core `decide` instead of
+  `Fintype`-based decide, `omega`/`decide` instead of `norm_num` on `ℕ`, no `classical`), 19 also
+  need 7 ZMod/CRT lemmas re-proved choice-free, 18 also need ~20 prime/`minFac` lemmas, 5 need
+  more (`cardFactors`, parity). Reachable: about 80 more, i.e. 43 → ~123 of 163.
 
 ## 2b. Trusted base — what "pure Lean" actually means here
 
