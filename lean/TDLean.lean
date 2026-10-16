@@ -1228,6 +1228,8 @@ import TDLean.Constructive.ExpPos
 import TDLean.Constructive.ExpMono
 import TDLean.Constructive.Log
 import TDLean.Constructive.Deriv
+import TDLean.Constructive.RAlg
+import TDLean.Constructive.DerivRules
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1282,3 +1284,4 @@ import TDLean.Audit.ConstructiveWave6
 import TDLean.Audit.ConstructiveWave7
 import TDLean.Audit.ConstructiveWave8
 import TDLean.Audit.ConstructiveWave9
+import TDLean.Audit.ConstructiveWave10
