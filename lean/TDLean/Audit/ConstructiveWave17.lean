@@ -38,3 +38,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.Constructive.R.integral_inv_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.integral_inv_eq
+
+/-- info: 'TDLean.Constructive.R.HasDerivOnR.ucOn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.HasDerivOnR.ucOn

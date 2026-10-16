@@ -163,4 +163,56 @@ theorem R.integral_inv_eq (c M : Nat) (hM : 1 ≤ M) {a b : Q} (ha : Q.Le (Q.abs
   R.integral_unique (R.integral_spec (R.invC_ucOn c M) ha hb)
     (R.integral_inv c M hM ha hb ha0 hb0)
 
+/-! ## Uniform continuity from differentiability -/
+
+/-- **A differentiable function with bounded derivative is uniformly continuous**: from
+  `|F(x+h) − F(x) − G(x) h| ≤ |h|` (the modulus at `k = 0`) and `|G| ≤ B`,
+  `|F y − F x| ≤ (B + 1)|y − x|` for `|y − x| ≤ 1/(ω 0 + 1)`. -/
+theorem R.HasDerivOnR.ucOn {F G : R → R} {M B : Nat} {ω : Nat → Nat}
+    (hF : R.HasDerivOnR F G M ω) (hFe : ∀ x y, R.Eqv x y → R.Eqv (F x) (F y))
+    (hG : ∀ x, R.Le (R.abs x) (R.ofQ (mq M)) → R.Le (R.abs (G x)) (R.ofQ (mq B))) (hM : 1 ≤ M) :
+    R.UCOn F M (fun k => ω 0 + (B + 1) * (k + 1)) := by
+  intro k x y hx hy hxy
+  -- `h = y − x`
+  have eh : R.Eqv (R.abs (y + -x)) (R.abs (x + -y)) :=
+    RE.eqv [x, y] (e1 := .abs (.add (.var 1) (.neg (.var 0))))
+      (e2 := .abs (.add (.var 0) (.neg (.var 1)))) fun v => by
+      simp only [RE.ev]; exact Q.abs_sub_comm' _ _
+  have hs := R.le_of_eqv_of_le eh hxy
+  have hs0 := R.le_trans hs (R.ofQ_le (invSucc_anti (Nat.le_add_right (ω 0) _)))
+  have hsM := R.le_trans hs (R.ofQ_le (Q.le_trans (invSucc_le_one _)
+    (ofInt_le (Int.ofNat_le.2 hM))))
+  have D := hF 0 x (y + -x) hx hsM hs0
+  have ey : R.Eqv (x + (y + -x)) y :=
+    RE.eqv [x, y] (e1 := .add (.var 0) (.add (.var 1) (.neg (.var 0)))) (e2 := .var 1)
+      fun v => by
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+        Int.natCast_mul]; ring
+  have D' := R.le_of_eqv_of_le (R.abs_respects (R.add_respects (R.add_respects
+    (hFe _ _ (R.eqv_symm ey)) (R.eqv_refl _)) (R.eqv_refl _))) D
+  -- `F x − F y = −(D + G x · h)`
+  have eE : R.Eqv (R.abs (F x + -F y))
+      (R.abs ((F y + -F x + -(G x * (y + -x))) + G x * (y + -x))) :=
+    RE.eqv [F x, F y, G x * (y + -x)] (e1 := .abs (.add (.var 0) (.neg (.var 1))))
+      (e2 := .abs (.add (.add (.add (.var 1) (.neg (.var 0))) (.neg (.var 2))) (.var 2)))
+      fun v => by
+      simp only [RE.ev]
+      refine Q.eqv_trans (Q.abs_sub_comm' _ _) (Q.abs_respects ?_)
+      unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  refine R.le_of_eqv_of_le eE (R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add D'
+    (R.abs_mul_le_of (ofInt_nonneg _) (hG x hx))) ?_))
+  -- `(1 + B) |h| ≤ (B + 1)/(ω' k + 1) ≤ 1/(k+1)`
+  have e2 : R.Eqv (R.ofQ (invSucc 0) * R.abs (y + -x) + R.ofQ (mq B) * R.abs (y + -x))
+      (R.ofQ (mq (B + 1)) * R.abs (y + -x)) :=
+    RE.eqv [y + -x] (e1 := .add (.mul (.const (invSucc 0)) (.abs (.var 0)))
+      (.mul (.const (mq B)) (.abs (.var 0)))) (e2 := .mul (.const (mq (B + 1))) (.abs (.var 0)))
+      fun v => by
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
+        invSucc, Int.natCast_mul]; push_cast; ring
+  refine R.le_of_eqv_of_le e2 (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) hs) ?_)
+  refine R.le_of_eqv_of_le (RE.eqv [] (e1 := .mul (.const (mq (B + 1)))
+    (.const (invSucc (ω 0 + (B + 1) * (k + 1)))))
+    (e2 := .const (mq (B + 1) * invSucc (ω 0 + (B + 1) * (k + 1)))) fun _ => Q.eqv_refl _)
+    (R.ofQ_le (ofInt_mul_invSucc_le (by omega)))
+
 end TDLean.Constructive
