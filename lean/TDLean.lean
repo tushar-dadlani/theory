@@ -1233,6 +1233,7 @@ import TDLean.Constructive.DerivRules
 import TDLean.Constructive.LogDeriv
 import TDLean.Constructive.FTC
 import TDLean.Constructive.Integral
+import TDLean.Constructive.FTC1
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1291,3 +1292,4 @@ import TDLean.Audit.ConstructiveWave10
 import TDLean.Audit.ConstructiveWave11
 import TDLean.Audit.ConstructiveWave12
 import TDLean.Audit.ConstructiveWave13
+import TDLean.Audit.ConstructiveWave14

@@ -46,6 +46,7 @@ gcd-normalising step is a natural next refinement.
 | `LogDeriv` | `R.clampLo q y = max(y, q)` (pointwise, regular; `= y` on `y ≥ q`), `R.logC c`, `R.invC c` (`log`, `1/x` on `x ≥ 1/(c+1)` as functions on `R`); **`R.HasDerivOnPos`** (derivative on `x, x+h ≥ 1/(c+1)`) | `R.logC_bound` (uniform on `\|x\| ≤ M`); `tay_inv_lip`, **`R.exp_inv_lip : \|v − u\| ≤ G \|exp v − exp u\|`** (a priori continuity of `log`); **`R.log_hasDeriv : log' = 1/x`** (remainder `−(1/x) R(d)` with `d = log(x+h) − log x`, by `exp' = exp` and `(1/x) exp(log x) = 1`) |
 | `FTC` | `R.sumR` (finite sums of reals), `R.RS f a b N` (left Riemann sum, `N + 1` steps, rational ends); **`R.IsIntegralOn f a b I δ`**: `I` is an integral with modulus `δ` (mesh `≤ 1/(δ k + 1)` ⇒ `\|I − RS\| ≤ \|b − a\|/(k+1)`) | telescoping `R.sumR_telescope`; `R.eqv_of_small`; **`R.integral_unique`** (any two integrals are equal); **`R.ftc`**: `F' = f` with modulus `ω` ⇒ `F(b) − F(a)` is an integral of `f` with modulus `ω`; **`R.integral_exp : ∫ₐᵇ exp = exp b − exp a`** |
 | `Integral` | **`R.UCOn f M ω`** (uniform continuity on `[−M, M]`, modulus as data); `wmax ω` (a monotone modulus above `ω`); the stage grids `intN`; **`R.intSeq`** (Riemann sums as a `CauchySeq`, modulus `μ k = k`); **`R.integral`** (its limit) | regrouping `R.sumR_nest`; **`R.RS_refine`** (refining each step into `q + 1` moves the sum by `≤ \|b − a\|/(k+1)`); `R.RS_close` (two grids, through the common refinement); **`R.integral_spec`**: the limit is an integral (`R.IsIntegralOn`, modulus `ω(2k+1)`); **`R.integral_eq_of_deriv`**: if `F' = f`, `∫ₐᵇ f = F(b) − F(a)`. Partitions are equal-step, ends rational |
+| `FTC1` | `count_eqv` (a positive rational as `p·X·L` steps of `1/(q·X·L)`); `ftcω ω` (the modulus of `∫ₐˣ f`) | **`R.RS_concat`** (grids with one step size concatenate); **`R.integral_add : ∫ₐᵇ = ∫ₐᶜ + ∫ᶜᵇ`** for `a < c < b` (commensurable rational lengths, common step `1/(q₁q₂L)`); **`R.integral_local`** (`\|∫ᵧᶻ f − f(y)(z − y)\| ≤ \|z − y\|/(k+1)`, the one-step sum); `R.integral_congr`; **`R.ftc1 : (∫ₐˣ f)' = f`** at rational `x`, `x + h > a`, by cases on the sign of `h` |
 | `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`**; **cotransitivity** `Lt.cotrans : x < y → (z : R) → x < z ⊕ z < y`, the constructive replacement for trichotomy, deciding one rational comparison at a computed index |
 
 ## What is avoided, and how
@@ -59,6 +60,6 @@ pitfall table in `TDLean/Core/README.md`).
 ## Next
 
 - smaller witnesses and practical evaluation (gcd-normalised rationals, sharper `C`, bisection with interval bounds);
-- FTC part 1, `(∫ₐˣ f)' = f` (needs real end points, or rational `x` first);
+- the integral and FTC part 1 at real end points;
 - uniform continuity of `exp` on `[−M, M]` at real points (then `∫ exp` is also `R.integral`); arbitrary tagged partitions;
 - `∫ 1/x = log` (FTC on a positive domain).
