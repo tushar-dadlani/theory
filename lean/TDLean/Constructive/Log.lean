@@ -2,7 +2,7 @@
   TDLean.Constructive.Log -- `log` as the inverse of `exp` on `x > 0`, computed by bisection.
 
   `log y` is defined for `y` with a lower bound (`R.PosBound`): with `B = bound y` and the lower
-  bound `1/(c+1)`, `log y` lies in `[−A, A]`, `A = max B (2c + 1)` (at the ends `T(A) ≥ 1 + A >
+  bound `1/(c+1)`, `log y` lies in `[−A, A]`, `A = ⌊√(2B + 4c + 4)⌋` (at the ends `T(A) ≥ 1 + A >
   B` and
   `T(−A) ≤ 2/(A+1) ≤ 1/(c+1)`, by the Cauchy product). At level `k` a bisection over the grid
   `−A + i/D` finds `t` with `T_K(t) ≤ y_q < T_K(t + 1/D)`, every comparison a decidable rational
@@ -182,11 +182,120 @@ theorem bottom_le {A D c e : Nat} (he : pe (2 * A) 0 ≤ e) (hA : 2 * (c + 1) �
     rw [hK]; exact one_add_le_tay (ofInt_nonneg A) _
   exact Q.le_trans (Q.le_of_eqv (tay_respects (grid_zero A D) _)) (upper_of_mul hw s hA)
 
+/-! ## The sharper ends: `T(q) ≥ 1 + q + q²/2` -/
+
+/-- For `q ≥ 0`, `T_{K+2}(q) ≥ 1 + q + q²/2`. -/
+theorem quad_le_tay {q : Q} (hq : Le 0 q) :
+    ∀ K, Le (1 + q + q * q * invSucc 1) (tay q (K + 2))
+  | 0 => by
+    change Le _ ((1 + 1 * q * invSucc 0) + 1 * q * invSucc 0 * q * invSucc 1)
+    refine Q.le_of_eqv (by
+      unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc,
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
+      push_cast; ring)
+  | K + 1 => Q.le_trans (quad_le_tay hq K) (Q.le_add_of_nonneg_right (tm_nonneg_of hq _))
+
+theorem quad_eqv (A : Nat) :
+    Eqv (1 + mq A + mq A * mq A * invSucc 1)
+      (ofInt ((2 + 2 * A + A * A : Nat) : Int) * invSucc 1) := by
+  unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
+  push_cast; ring
+
+/-- At the top: `T(A) ≥ (2 + 2A + A²)/2 > B ≥ τ`. -/
+theorem top_not_le2 {A B D K : Nat} {τ : Q} (hA : 2 * B < 2 + 2 * A + A * A)
+    (hτ : Le τ (ofInt (B : Int))) : ¬ Le (tay (grid A D (2 * A * (D + 1))) (K + 2)) τ := fun h => by
+  have s := Q.le_trans (Q.le_of_eqv_of_le (quad_eqv A) (quad_le_tay (ofInt_nonneg A) K))
+    (Q.le_trans (Q.le_of_eqv (tay_respects (Q.eqv_symm (grid_top A D)) _)) (Q.le_trans h hτ))
+  unfold Le at s
+  change ((2 + 2 * A + A * A : Nat) : Int) * 1 * 1 ≤ (B : Int) * (1 * (1 + 1 : Nat)) at s
+  have := Int.ofNat_lt.2 hA
+  simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one, Int.mul_one,
+    Int.one_mul] at s this
+  omega
+
+/-- `t · w ≤ 2` with `w + w ≥ W` and `4(c+1) ≤ W` give `t ≤ 1/(c+1)`. -/
+theorem upper_of_mul2 {t w : Q} {W c : Nat} (hw : Le (ofInt (W : Int)) (w + w))
+    (h : Le (t * w) (1 + invSucc 0)) (hW : 4 * (c + 1) ≤ W) : Le t (invSucc c) := by
+  cases Q.instDecidableLe 0 t with
+  | isFalse ht => exact Q.le_of_lt (Q.lt_of_lt_of_le (Q.lt_of_not_le ht) (invSucc_nonneg c))
+  | isTrue ht =>
+    have s1 := Q.mul_le_mul ht (Q.le_refl t) (ofInt_nonneg W) hw
+    have s2 := Q.le_trans s1 (Q.le_of_eqv_of_le (Q.eqv_symm (Q.mul_add _ _ _)) (Q.add_le_add h h))
+    have ha := num_nonneg_of_le ht
+    unfold Le at s2 ⊢
+    simp only [mul_num, mul_den, add_num, add_den, ofInt, invSucc,
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl] at s2 ⊢
+    simp only [Nat.cast_add, Nat.cast_one, Int.mul_one, Int.one_mul, Nat.zero_add,
+      Nat.mul_one] at s2 ⊢
+    have hW' := Int.ofNat_le.2 hW
+    simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] at hW'
+    have m := Int.mul_le_mul_of_nonneg_left hW' ha
+    generalize t.num = a at ha s2 m ⊢
+    generalize (t.den : Int) = b at s2 ⊢
+    have e1 : a * (4 * ((c : Int) + 1)) = 4 * (a * ((c : Int) + 1)) := by ring
+    rw [e1] at m
+    have e2 : a * (W : Int) * 1 = a * (W : Int) := Int.mul_one _
+    omega
+
+/-- At the bottom, at the product degree: `T(−A) ≤ 4/(2 + 2A + A²) ≤ 1/(c+1)`. -/
+theorem bottom_le2 {A D c e : Nat} (he : pe (2 * A) 0 ≤ e)
+    (hA : 4 * (c + 1) ≤ 2 + 2 * A + A * A) :
+    Le (tay (grid A D 0) (pdeg (2 * A) e)) (invSucc c) := by
+  have hA2 : Le (abs (mq A)) (mq (2 * A)) := by
+    apply abs_le_of_num
+    · change (A : Int) ≤ ((2 * A : Nat) : Int) * ((1 : Nat) : Int); push_cast; omega
+    · change -(((2 * A : Nat) : Int) * ((1 : Nat) : Int)) ≤ (A : Int); push_cast; omega
+  have pc := tay_mul_close (abs_neg_le hA2) hA2 he
+  have hz : Eqv (tay (-(mq A) + mq A) (pdeg (2 * A) e)) 1 :=
+    Q.eqv_trans (tay_respects (Q.eqv_trans (Q.add_comm _ _) (add_neg_self _)) _) (tay_zero _)
+  have s := le_of_le_of_eqv (le_add_of_abs_sub_le pc) (Q.add_respects hz (Q.eqv_refl _))
+  have hK : pdeg (2 * A) e = (pdeg (2 * A) e - 2) + 2 := by
+    have : 1 ≤ pe (2 * A) 0 := Nat.le_add_left 1 _
+    unfold pdeg; omega
+  have hq : Le (ofInt ((2 + 2 * A + A * A : Nat) : Int) * invSucc 1)
+      (tay (mq A) (pdeg (2 * A) e)) := by
+    rw [hK]; exact Q.le_of_eqv_of_le (quad_eqv A) (quad_le_tay (ofInt_nonneg A) _)
+  have hw : Le (ofInt ((2 + 2 * A + A * A : Nat) : Int))
+      (tay (mq A) (pdeg (2 * A) e) + tay (mq A) (pdeg (2 * A) e)) :=
+    Q.le_of_eqv_of_le (by unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
+        invSucc, Int.natCast_mul]; push_cast; ring) (Q.add_le_add hq hq)
+  exact Q.le_trans (Q.le_of_eqv (tay_respects (grid_zero A D) _)) (upper_of_mul2 hw s hA)
+
 /-! ## The parameters and one level of the search -/
 
-/-- The range `[−A, A]`, `A = max B (2c + 1)`: `B ≤ A` (the top) and `2(c+1) ≤ A + 1`
-  (the bottom). -/
-def lgA (B c : Nat) : Nat := max B (2 * c + 1)
+/-- The range `[−A, A]`, `A = ⌊√(2B + 4c + 4)⌋`: then `2B < 2 + 2A + A²` (the top, by
+  `T(A) ≥ 1 + A + A²/2`) and `4(c+1) ≤ 2 + 2A + A²` (the bottom). -/
+def lgA (B c : Nat) : Nat := isqrt (2 * B + 4 * c + 4)
+
+theorem lgA_spec (B c : Nat) :
+    2 * B + 4 * c + 4 < (lgA B c + 1) * (lgA B c + 1) := (isqrt_spec _).2
+
+theorem lgA_top (B c : Nat) : 2 * B < 2 + 2 * lgA B c + lgA B c * lgA B c := by
+  have := lgA_spec B c
+  have e : (lgA B c + 1) * (lgA B c + 1) = lgA B c * lgA B c + 2 * lgA B c + 1 := by ring
+  omega
+
+theorem lgA_bot (B c : Nat) : 4 * (c + 1) ≤ 2 + 2 * lgA B c + lgA B c * lgA B c := by
+  have := lgA_spec B c
+  have e : (lgA B c + 1) * (lgA B c + 1) = lgA B c * lgA B c + 2 * lgA B c + 1 := by ring
+  omega
+
+theorem lgA_pos (B c : Nat) : 1 ≤ lgA B c := by
+  cases Nat.decEq (lgA B c) 0 with
+  | isTrue h => have := lgA_spec B c; rw [h] at this; omega
+  | isFalse h => omega
+
+theorem lgA_mono {B B' : Nat} (c : Nat) (h : B ≤ B') : lgA B c ≤ lgA B' c := by
+  cases Nat.decLe (lgA B c) (lgA B' c) with
+  | isTrue h' => exact h'
+  | isFalse h' =>
+    exfalso
+    have h1 := (isqrt_spec (2 * B + 4 * c + 4)).1
+    have h2 := (isqrt_spec (2 * B' + 4 * c + 4)).2
+    have := Nat.mul_self_le_mul_self (show isqrt (2 * B' + 4 * c + 4) + 1 ≤
+      isqrt (2 * B + 4 * c + 4) by unfold lgA at h'; omega)
+    omega
 
 /-- The constant `C` for the bound `2A` (which covers grid points and their differences). -/
 def lgC (A : Nat) : Nat := Cbd (2 * A)
@@ -222,19 +331,17 @@ theorem lg_level {B c : Nat} (k : Nat) {τ : Q} (hlo : Le (invSucc c) τ)
     Le τ (tay (grid (lgA B c) (lgD (lgA B c) k) (lgIdx (lgA B c) k τ)) (lgK (lgA B c) k) +
       invSucc (lgU (lgA B c) k)) ∧
     Le (abs (grid (lgA B c) (lgD (lgA B c) k) (lgIdx (lgA B c) k τ))) (mq (lgA B c)) := by
-  have hAB : B ≤ lgA B c := by unfold lgA; omega
-  have hAc : 2 * (c + 1) ≤ lgA B c + 1 := by unfold lgA; omega
   have h0 : lgP (lgA B c) k τ 0 = true :=
-    decide_eq_true (Q.le_trans (bottom_le (Nat.le_add_right _ _) hAc) hlo)
-  have hK : lgK (lgA B c) k = (lgK (lgA B c) k - 1) + 1 := by
+    decide_eq_true (Q.le_trans (bottom_le2 (Nat.le_add_right _ _) (lgA_bot B c)) hlo)
+  have hK : lgK (lgA B c) k = (lgK (lgA B c) k - 2) + 2 := by
     have : 1 ≤ pe (2 * lgA B c) 0 := Nat.le_add_left 1 _
     unfold lgK pdeg; omega
   have h1 : lgP (lgA B c) k τ (lgN (lgA B c) k) = false := by
     unfold lgP lgN
     rw [hK]
-    exact decide_eq_false (top_not_le hAB hhi)
+    exact decide_eq_false (top_not_le2 (lgA_top B c) hhi)
   have hN : 0 < lgN (lgA B c) k := by
-    unfold lgN lgA; exact Nat.mul_pos (Nat.mul_pos (by decide) (by omega)) (Nat.succ_pos _)
+    unfold lgN; exact Nat.mul_pos (Nat.mul_pos (by decide) (lgA_pos B c)) (Nat.succ_pos _)
   obtain ⟨a, b, hlt⟩ := bis_spec h0 h1 hN
   change lgP _ _ _ (lgIdx (lgA B c) k τ) = true at a
   change lgP _ _ _ (lgIdx (lgA B c) k τ + 1) = false at b

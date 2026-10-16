@@ -99,7 +99,7 @@ theorem R.logC_bound (c M : Nat) {y : R} (hy : R.Le (R.abs y) (R.ofQ (mq M))) :
     ((R.clampPB c y).bound _ (Nat.le_add_right _ _))
     (Q.le_trans (le_abs_self _) (R.bound_spec _ _))
   change Q.Le (Q.abs (R.logSeq _ (R.clampPB c y) n)) (mq (lgA (M + 5) c) + (invSucc n + invSucc n))
-  exact Q.le_trans (Q.le_trans hA (ofInt_le (Int.ofNat_le.2 (by unfold lgA; omega))))
+  exact Q.le_trans (Q.le_trans hA (ofInt_le (Int.ofNat_le.2 (lgA_mono c (by omega)))))
     (Q.le_add_of_nonneg_right (add_nonneg (invSucc_nonneg n) (invSucc_nonneg n)))
 
 /-- `|1/x| ≤ c + 1` for the clamped reciprocal. -/

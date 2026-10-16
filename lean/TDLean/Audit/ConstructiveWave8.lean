@@ -52,7 +52,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.lg_side
 
-/-- info: 'TDLean.Constructive.R.logSeq' does not depend on any axioms -/
+/-- info: 'TDLean.Constructive.R.logSeq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.logSeq
 
@@ -95,3 +95,31 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.Constructive.R.log_one' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.log_one
+
+/-- info: 'TDLean.Constructive.quad_le_tay' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.quad_le_tay
+
+/-- info: 'TDLean.Constructive.top_not_le2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.top_not_le2
+
+/-- info: 'TDLean.Constructive.upper_of_mul2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.upper_of_mul2
+
+/-- info: 'TDLean.Constructive.bottom_le2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.bottom_le2
+
+/-- info: 'TDLean.Constructive.lgA_top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.lgA_top
+
+/-- info: 'TDLean.Constructive.lgA_bot' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.lgA_bot
+
+/-- info: 'TDLean.Constructive.lgA_mono' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.lgA_mono
