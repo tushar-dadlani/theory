@@ -1,0 +1,128 @@
+{
+ "Cardinal.not_countable_real": {
+  "from": "mathlib",
+  "type": "¬Set.univ.Countable"
+ },
+ "Classical.choice": {
+  "from": "mathlib",
+  "type": "{α : Sort u_1} → Nonempty α → α"
+ },
+ "Classical.em": {
+  "from": "mathlib",
+  "type": "∀ (p : Prop), p ∨ ¬p"
+ },
+ "Finset.card_union_add_card_inter": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} [inst : DecidableEq α] (s t : Finset α), (s ∪ t).card + (s ∩ t).card = s.card + t.card"
+ },
+ "Finset.sum_range_id_mul_two": {
+  "from": "mathlib",
+  "type": "∀ (n : ℕ), (∑ i ∈ Finset.range n, i) * 2 = n * (n - 1)"
+ },
+ "Function.cantor_surjective": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} (f : α → Set α), ¬Function.Surjective f"
+ },
+ "Nat.even_add": {
+  "from": "mathlib",
+  "type": "∀ {m n : ℕ}, Even (m + n) ↔ (Even m ↔ Even n)"
+ },
+ "Nat.exists_infinite_primes": {
+  "from": "mathlib",
+  "type": "∀ (n : ℕ), ∃ p, n ≤ p ∧ Nat.Prime p"
+ },
+ "Nat.le_induction": {
+  "from": "mathlib",
+  "type": "∀ {m : ℕ} {P : (n : ℕ) → m ≤ n → Prop}, P m ⋯ → (∀ (n : ℕ) (hmn : m ≤ n), P n hmn → P (n + 1) ⋯) → ∀ (n : ℕ) (hmn : m ≤ n), P n hmn"
+ },
+ "Nat.strong_induction_on": {
+  "from": "mathlib",
+  "type": "∀ {p : ℕ → Prop} (n : ℕ), (∀ (n : ℕ), (∀ m < n, p m) → p n) → p n"
+ },
+ "Rat.instDenumerable": {
+  "from": "mathlib",
+  "type": "Denumerable ℚ"
+ },
+ "Set.Subset.antisymm": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} {a b : Set α}, a ⊆ b → b ⊆ a → a = b"
+ },
+ "Set.ext": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} {a b : Set α}, (∀ (x : α), x ∈ a ↔ x ∈ b) → a = b"
+ },
+ "TDLean.Core.Bridge.count_eq_of_matching": {
+  "from": "td",
+  "type": "∀ {A B : TDLean.Core.ArithmeticCore.Collection} (e : TDLean.Core.ArithmeticCore.Matching A.Point B.Point),\n  A.count = B.count",
+  "file": "lean/TDLean/Core/Bridge.lean",
+  "line": 100
+ },
+ "TDLean.Core.Bridge.prime_iff_no_grid": {
+  "from": "td",
+  "type": "∀ (A : TDLean.Core.ArithmeticCore.Collection), Nat.Prime A.count ↔ 2 ≤ A.count ∧ ¬TDLean.Core.Bridge.HasGridShape A",
+  "file": "lean/TDLean/Core/Bridge.lean",
+  "line": 166
+ },
+ "TDLean.Core.Factorisation.FactorGrid.unique_core": {
+  "from": "td",
+  "type": "∀ {A : TDLean.Core.ArithmeticCore.Collection} (F G : TDLean.Core.Factorisation.FactorGrid A),\n  ∃ l,\n    l.Perm G.factors ∧\n      List.Forall₂ (fun P Q => Nonempty (TDLean.Core.ArithmeticCore.Matching P.Point Q.Point)) F.factors l",
+  "file": "lean/TDLean/Core/Euclid.lean",
+  "line": 91
+ },
+ "TDLean.NumberTheory.AdelicPadic.crt_adelic_iso": {
+  "from": "td",
+  "type": "∀ (n p q : ℕ), p > 0 → q > 0 → p.gcd q = 1 → ∀ (m : ℕ), m % p = n % p → m % q = n % q → m % (p * q) = n % (p * q) → True",
+  "file": "lean/TDLean/NumberTheory/AdelicPadic.lean",
+  "line": 80
+ },
+ "TDLean.NumberTheory.TrialDivision.f_ordered_false": {
+  "from": "td",
+  "type": "¬∀ n ≥ 4, (TDLean.NumberTheory.TrialDivision.factor n).1 ≤ (TDLean.NumberTheory.TrialDivision.factor n).2",
+  "file": "lean/TDLean/NumberTheory/TrialDivision.lean",
+  "line": 121
+ },
+ "TDLean.Spectral.PadicUncountable.stream_uncountable_of_cantor": {
+  "from": "td",
+  "type": "∀ (g : ℕ → ℕ → Bool), ¬Function.Surjective g",
+  "file": "lean/TDLean/Spectral/PadicUncountable.lean",
+  "line": 41
+ },
+ "TDLean.Symbols.Primes.W_div_7_false": {
+  "from": "td",
+  "type": "¬∀ (n : ℕ), 1 ≤ n → TDLean.Symbols.Primes.W n % 7 = 0",
+  "file": "lean/TDLean/Symbols/Primes.lean",
+  "line": 94
+ },
+ "TDLean.Symbols.Primes.fermat_resonance_position_false": {
+  "from": "td",
+  "type": "¬∀ (n : ℕ), TDLean.Symbols.Primes.fermatNumber n % 6 = 5",
+  "file": "lean/TDLean/Symbols/Primes.lean",
+  "line": 71
+ },
+ "TDLean.Symbols.Primes.prime_mod_six": {
+  "from": "td",
+  "type": "∀ {p : ℕ}, Nat.Prime p → 3 < p → p % 6 = 1 ∨ p % 6 = 5",
+  "file": "lean/TDLean/Symbols/Primes.lean",
+  "line": 42
+ },
+ "irrational_sqrt_two": {
+  "from": "mathlib",
+  "type": "Irrational √2"
+ },
+ "not_and_or": {
+  "from": "mathlib",
+  "type": "∀ {a b : Prop}, ¬(a ∧ b) ↔ ¬a ∨ ¬b"
+ },
+ "not_exists": {
+  "from": "mathlib",
+  "type": "∀ {α : Sort u_1} {p : α → Prop}, (¬∃ x, p x) ↔ ∀ (x : α), ¬p x"
+ },
+ "not_imp_not": {
+  "from": "mathlib",
+  "type": "∀ {a b : Prop}, ¬a → ¬b ↔ b → a"
+ },
+ "not_not": {
+  "from": "mathlib",
+  "type": "∀ {a : Prop}, ¬¬a ↔ a"
+ }
+}

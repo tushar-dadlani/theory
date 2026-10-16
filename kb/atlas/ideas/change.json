@@ -1,0 +1,1342 @@
+{
+  "area": "change",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Intervals",
+    "Mathlib.Data.Nat.Fib.Basic",
+    "Mathlib.Analysis.SpecificLimits.Basic",
+    "Mathlib.Analysis.PSeries",
+    "Mathlib.Analysis.SpecialFunctions.Exp",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.Analysis.Real.Pi.Bounds"
+  ],
+  "ideas": [
+    {
+      "id": "change.sequences.sequence",
+      "big": "sequences",
+      "name": "Sequence",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A sequence is a list of numbers in order, usually made by a rule. Finding the rule lets you predict any term, not just the next one.",
+      "needs": [],
+      "example": "1, 4, 9, 16, 25, … is the sequence of square numbers: the fifth term is 5 × 5.",
+      "prompts": [
+        {
+          "q": "What comes next: 3, 7, 11, 15, …?",
+          "a": "19: each term is 4 more than the last.",
+          "checks": [
+            {
+              "expression": "15 + 4",
+              "expected": "19"
+            }
+          ]
+        },
+        {
+          "q": "What rule makes 2, 6, 18, 54, …, and what is the next term?",
+          "a": "Multiply by 3 each time; the next term is 162.",
+          "checks": [
+            {
+              "expression": "54 * 3",
+              "expected": "162"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.sequences.arithmetic",
+      "big": "sequences",
+      "name": "Adding the same amount",
+      "kind": "definition",
+      "level": 1,
+      "idea": "An arithmetic sequence adds the same step each time. Its nth term is the first term plus (n − 1) steps.",
+      "needs": [
+        "change.sequences.sequence",
+        "number.operations.multiplication_rectangle"
+      ],
+      "example": "5, 8, 11, 14, … has step 3, so the 10th term is 5 + 9 × 3 = 32.",
+      "prompts": [
+        {
+          "q": "What is the 100th term of 5, 8, 11, 14, …?",
+          "a": "5 + 99 × 3 = 302.",
+          "checks": [
+            {
+              "expression": "5 + 99 * 3",
+              "expected": "302"
+            }
+          ]
+        },
+        {
+          "q": "A taxi charges 4 to start and 2 for each kilometre. Why do the fares for 1, 2, 3, … kilometres form an arithmetic sequence?",
+          "a": "Each extra kilometre adds the same 2: the fares are 6, 8, 10, …"
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.sequences.gauss_sum",
+      "big": "sequences",
+      "name": "Adding 1 to n",
+      "kind": "fact",
+      "level": 2,
+      "idea": "1 + 2 + … + n = n × (n + 1) ÷ 2. Write the sum forwards and backwards: every pair adds to n + 1, and there are n pairs, counting each number twice.",
+      "needs": [
+        "change.sequences.arithmetic"
+      ],
+      "example": "1 + 2 + … + 100: pair 1 with 100, 2 with 99, and so on, 50 pairs of 101, which is 5050.",
+      "prompts": [
+        {
+          "q": "What is 1 + 2 + … + 20?",
+          "a": "20 × 21 ÷ 2 = 210.",
+          "checks": [
+            {
+              "expression": "sum(k, 1, 20, k)",
+              "expected": "210"
+            },
+            {
+              "expression": "20 * 21 / 2",
+              "expected": "210"
+            }
+          ]
+        },
+        {
+          "q": "In a room of 10 people everyone shakes hands once with everyone else. Why is the number of handshakes 1 + 2 + … + 9?",
+          "a": "The 10th person shakes 9 hands, the 9th shakes 8 new ones, and so on: 45 handshakes.",
+          "checks": [
+            {
+              "expression": "sum(k, 1, 9, k)",
+              "expected": "45"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Finset.sum_range_id_mul_two",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "change.sequences.geometric",
+      "big": "sequences",
+      "name": "Multiplying by the same amount",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A geometric sequence multiplies by the same number each time. Its nth term is the first term times that number to the power n − 1.",
+      "needs": [
+        "change.sequences.sequence",
+        "number.operations.powers"
+      ],
+      "example": "3, 6, 12, 24, … doubles each time, so the 10th term is 3 × 2⁹ = 1536.",
+      "prompts": [
+        {
+          "q": "What is the 8th term of 5, 15, 45, …?",
+          "a": "5 × 3⁷ = 10935.",
+          "checks": [
+            {
+              "expression": "5 * 3^7",
+              "expected": "10935"
+            }
+          ]
+        },
+        {
+          "q": "A sheet of paper is folded in half 10 times. How many layers thick is it?",
+          "a": "2¹⁰ = 1024 layers.",
+          "checks": [
+            {
+              "expression": "2^10",
+              "expected": "1024"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.sequences.geometric_sum",
+      "big": "sequences",
+      "name": "Adding a geometric sequence",
+      "kind": "fact",
+      "level": 2,
+      "idea": "1 + r + r² + … + rⁿ⁻¹, multiplied by r − 1, gives rⁿ − 1. With r = 2: 1 + 2 + 4 + … + 2ⁿ⁻¹ = 2ⁿ − 1.",
+      "needs": [
+        "change.sequences.geometric"
+      ],
+      "example": "1 + 2 + 4 + 8 + 16 = 31 = 32 − 1.",
+      "prompts": [
+        {
+          "q": "What is 1 + 2 + 4 + … + 512?",
+          "a": "1023, one less than 1024.",
+          "checks": [
+            {
+              "expression": "sum(k, 0, 9, 2^k)",
+              "expected": "1023"
+            }
+          ]
+        },
+        {
+          "q": "What is 1 + 3 + 9 + 27 + 81? Use the rule rather than adding.",
+          "a": "(3⁵ − 1) ÷ 2 = 242 ÷ 2 = 121.",
+          "checks": [
+            {
+              "expression": "(3^5 - 1) / 2",
+              "expected": "121"
+            },
+            {
+              "expression": "sum(k, 0, 4, 3^k)",
+              "expected": "121"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Spectral.AlgebraicOrthogonality.ageom",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "change.sequences.recursive",
+      "big": "sequences",
+      "name": "Each term from the ones before",
+      "kind": "definition",
+      "level": 2,
+      "idea": "Some sequences are defined by how each term comes from earlier ones. In the Fibonacci sequence each term is the sum of the two before it.",
+      "needs": [
+        "change.sequences.sequence"
+      ],
+      "example": "1, 1, 2, 3, 5, 8, 13, 21, …: 13 = 5 + 8.",
+      "prompts": [
+        {
+          "q": "What is the 10th Fibonacci number, starting 1, 1, 2, 3, …?",
+          "a": "55: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55.",
+          "checks": [
+            {
+              "expression": "21 + 34",
+              "expected": "55"
+            }
+          ]
+        },
+        {
+          "q": "A sequence starts 2 and each term is twice the previous one minus 1. What are the first four terms?",
+          "a": "2, 3, 5, 9.",
+          "checks": [
+            {
+              "expression": "2*5 - 1",
+              "expected": "9"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Nat.fib_add_two",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "change.functions.function",
+      "big": "functions",
+      "name": "Function",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A function is a rule that turns each input into exactly one output. A sequence is a function whose inputs are 1, 2, 3, …",
+      "needs": [
+        "change.sequences.sequence"
+      ],
+      "example": "f(x) = 3x + 1 turns 4 into 13.",
+      "prompts": [
+        {
+          "q": "If f(x) = x × x − 2, what is f(5)?",
+          "a": "23.",
+          "checks": [
+            {
+              "expression": "5*5 - 2",
+              "expected": "23"
+            }
+          ]
+        },
+        {
+          "q": "Is \"a number whose square is x\" a function of x? Think about x = 9.",
+          "a": "No: 9 has two such numbers, 3 and −3, and a function must give exactly one output."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.functions.graph",
+      "big": "functions",
+      "name": "The graph of a function",
+      "kind": "definition",
+      "level": 1,
+      "idea": "The graph of a function is all the points (input, output). Because each input has one output, a vertical line meets the graph at most once.",
+      "needs": [
+        "change.functions.function",
+        "position.coordinates.plane"
+      ],
+      "example": "The graph of y = 2x + 1 contains (0, 1), (1, 3) and (2, 5).",
+      "prompts": [
+        {
+          "q": "Does the point (3, 10) lie on the graph of y = 3x + 1?",
+          "a": "Yes: 3 × 3 + 1 = 10.",
+          "checks": [
+            {
+              "expression": "3*3 + 1",
+              "expected": "10"
+            }
+          ]
+        },
+        {
+          "q": "A circle is drawn on the page. Why is it not the graph of a function?",
+          "a": "A vertical line through the middle meets it twice, so one input would have two outputs."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.functions.linear",
+      "big": "functions",
+      "name": "Straight-line functions",
+      "kind": "definition",
+      "level": 1,
+      "idea": "y = m × x + c has a straight-line graph. The output changes by m for every step of 1 in the input, and c is the output at x = 0.",
+      "needs": [
+        "change.functions.graph",
+        "change.sequences.arithmetic"
+      ],
+      "example": "A phone plan costing 10 plus 2 per gigabyte is y = 2x + 10.",
+      "prompts": [
+        {
+          "q": "A taxi costs 3 plus 2 per kilometre. What does a 7 kilometre ride cost?",
+          "a": "3 + 2 × 7 = 17.",
+          "checks": [
+            {
+              "expression": "3 + 2*7",
+              "expected": "17"
+            }
+          ]
+        },
+        {
+          "q": "Which grows faster as x increases: y = 5x − 2 or y = 3x + 10? When are they equal?",
+          "a": "y = 5x − 2 grows faster; they are equal at x = 6, where both are 28.",
+          "checks": [
+            {
+              "expression": "5*6 - 2",
+              "expected": "28"
+            },
+            {
+              "expression": "3*6 + 10",
+              "expected": "28"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.functions.inverse",
+      "big": "functions",
+      "name": "Undoing a function",
+      "kind": "definition",
+      "level": 2,
+      "idea": "The inverse of a function takes each output back to its input. It exists only if no two inputs give the same output.",
+      "needs": [
+        "change.functions.function"
+      ],
+      "example": "Doubling then adding 3 is undone by subtracting 3 then halving.",
+      "prompts": [
+        {
+          "q": "f(x) = 2x + 3 gives 17. What was the input?",
+          "a": "7: subtract 3 to get 14, then halve.",
+          "checks": [
+            {
+              "expression": "2*7 + 3",
+              "expected": "17"
+            }
+          ]
+        },
+        {
+          "q": "Why can squaring, applied to all numbers including negatives, not be undone?",
+          "a": "3 and −3 both give 9, so from 9 alone you cannot tell which input it came from."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.growth.linear_vs_exponential",
+      "big": "growth",
+      "name": "Adding versus multiplying",
+      "kind": "fact",
+      "level": 1,
+      "idea": "Growth by adding the same amount is linear; growth by multiplying by the same amount is exponential. Repeated doubling eventually overtakes any fixed amount added each step.",
+      "needs": [
+        "change.sequences.arithmetic",
+        "change.sequences.geometric"
+      ],
+      "example": "Ten doublings turn 1 into 1024; twenty turn it into more than a million.",
+      "prompts": [
+        {
+          "q": "Offer A: 100 a day for 30 days. Offer B: 1 on day one, doubling every day. What does B pay on day 30 alone?",
+          "a": "2²⁹ = 536870912, against 3000 in total for A.",
+          "checks": [
+            {
+              "expression": "2^29",
+              "expected": "536870912"
+            },
+            {
+              "expression": "100 * 30",
+              "expected": "3000"
+            }
+          ]
+        },
+        {
+          "q": "How many doublings does it take for 1 to pass a million?",
+          "a": "20: 2¹⁹ = 524288 is still below, 2²⁰ = 1048576 is above.",
+          "checks": [
+            {
+              "expression": "2^19",
+              "expected": "524288"
+            },
+            {
+              "expression": "2^20",
+              "expected": "1048576"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.growth.polynomial",
+      "big": "growth",
+      "name": "Squares and cubes grow faster",
+      "kind": "fact",
+      "level": 2,
+      "idea": "If something grows like n², doubling n multiplies it by 4; if it grows like n³, doubling n multiplies it by 8.",
+      "needs": [
+        "change.growth.linear_vs_exponential",
+        "number.operations.powers"
+      ],
+      "example": "A pizza twice as wide has 4 times the area.",
+      "prompts": [
+        {
+          "q": "A cube's sides are doubled. How many of the old cubes fit inside the new one?",
+          "a": "2 × 2 × 2 = 8.",
+          "checks": [
+            {
+              "expression": "2^3",
+              "expected": "8"
+            }
+          ]
+        },
+        {
+          "q": "10 people shake 45 hands. Roughly how many for 20 people, and exactly?",
+          "a": "About 4 times as many; exactly 20 × 19 ÷ 2 = 190.",
+          "checks": [
+            {
+              "expression": "20 * 19 / 2",
+              "expected": "190"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.growth.exponential_beats_power",
+      "big": "growth",
+      "name": "Exponential beats any power",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Any exponential growth, however slow at first, eventually overtakes any fixed power like n³ or n¹⁰⁰.",
+      "needs": [
+        "change.growth.polynomial"
+      ],
+      "example": "At n = 10, n³ is 1000 and 2ⁿ is 1024; at n = 20, n³ is 8000 and 2ⁿ is over a million.",
+      "prompts": [
+        {
+          "q": "From which n on is 2ⁿ bigger than n²? Try n = 4 and n = 5.",
+          "a": "From n = 5 on: 16 = 16 at n = 4, then 32 > 25.",
+          "checks": [
+            {
+              "expression": "2^4 - 4^2",
+              "expected": "0"
+            },
+            {
+              "expression": "lt(5^2, 2^5)",
+              "expected": "1"
+            }
+          ]
+        },
+        {
+          "q": "Compare n³ and 2ⁿ at n = 9 and n = 10.",
+          "a": "729 > 512 at n = 9, but 1000 < 1024 at n = 10.",
+          "checks": [
+            {
+              "expression": "lt(2^9, 9^3)",
+              "expected": "1"
+            },
+            {
+              "expression": "lt(10^3, 2^10)",
+              "expected": "1"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "change.growth.logarithm",
+      "big": "growth",
+      "name": "Logarithm",
+      "kind": "definition",
+      "level": 2,
+      "idea": "The logarithm base 2 of a number is how many doublings take 1 to that number. It undoes the exponential.",
+      "needs": [
+        "change.growth.linear_vs_exponential",
+        "change.functions.inverse"
+      ],
+      "example": "The logarithm base 2 of 1024 is 10, because 2¹⁰ = 1024.",
+      "prompts": [
+        {
+          "q": "What is the logarithm base 2 of 256?",
+          "a": "8, since 2⁸ = 256.",
+          "checks": [
+            {
+              "expression": "2^8",
+              "expected": "256"
+            }
+          ]
+        },
+        {
+          "q": "How many times must you halve a million to get below 1?",
+          "a": "20 times, since 2²⁰ is just over a million.",
+          "checks": [
+            {
+              "expression": "lt(10^6, 2^20)",
+              "expected": "1"
+            },
+            {
+              "expression": "lt(2^19, 10^6)",
+              "expected": "1"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.growth.log_prime_factors",
+      "big": "growth",
+      "name": "Few prime factors",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Every prime is at least 2, so a number with k prime factors is at least 2ᵏ. A number never has more prime factors than its logarithm base 2.",
+      "needs": [
+        "change.growth.logarithm",
+        "number.primes.factorisation"
+      ],
+      "example": "1000 = 2 × 2 × 2 × 5 × 5 × 5 has 6 prime factors, and 2¹⁰ = 1024 is more than 1000, so it could have at most 9.",
+      "prompts": [
+        {
+          "q": "At most how many prime factors, counted with repeats, can a number below 1000 have?",
+          "a": "9, because 2⁹ = 512 is below 1000 but 2¹⁰ = 1024 is not.",
+          "checks": [
+            {
+              "expression": "2^9",
+              "expected": "512"
+            },
+            {
+              "expression": "2^10",
+              "expected": "1024"
+            }
+          ]
+        },
+        {
+          "q": "Which numbers below 100 have the most prime factors, counted with repeats?",
+          "a": "64 = 2⁶ and 96 = 2⁵ × 3, with 6 each.",
+          "checks": [
+            {
+              "expression": "2^5 * 3",
+              "expected": "96"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.NumberTheory.AdelicCompleteness.coords_logarithmic_honest",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "change.growth.log_slow",
+      "big": "growth",
+      "name": "Logarithms grow slowly",
+      "kind": "fact",
+      "level": 3,
+      "idea": "The logarithm grows more slowly than any power of its input. Multiplying the input by 1000 adds only about 10 to its logarithm base 2.",
+      "needs": [
+        "change.growth.logarithm"
+      ],
+      "example": "The logarithm base 2 of a thousand is about 10, of a million about 20, of a billion about 30.",
+      "prompts": [
+        {
+          "q": "You guess a secret number between 1 and a million, told only higher or lower each time. How many guesses do you need at most, halving the range each time?",
+          "a": "20, since 2²⁰ is more than a million.",
+          "checks": [
+            {
+              "expression": "lt(10^6, 2^20)",
+              "expected": "1"
+            }
+          ]
+        },
+        {
+          "q": "And between 1 and a billion?",
+          "a": "30: a thousand times bigger range, only 10 more guesses.",
+          "checks": [
+            {
+              "expression": "lt(10^9, 2^30)",
+              "expected": "1"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Real.isLittleO_log_id_atTop",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "change.growth.matrix_cost",
+      "big": "growth",
+      "name": "How the work of multiplying grids grows",
+      "kind": "fact",
+      "level": 3,
+      "idea": "Multiplying two n by n grids of numbers the school way takes n³ multiplications. Cleverer methods do it in about n to the power ω, and ω is known to be at least 2 and below 3.",
+      "needs": [
+        "change.growth.polynomial",
+        "structure.matrices.multiplying"
+      ],
+      "example": "For two 10 by 10 grids the school way takes 1000 multiplications.",
+      "prompts": [
+        {
+          "q": "With the school method, how much more work is multiplying 20 by 20 grids than 10 by 10?",
+          "a": "8 times as much: 8000 against 1000.",
+          "checks": [
+            {
+              "expression": "20^3 / 10^3",
+              "expected": "8"
+            }
+          ]
+        },
+        {
+          "q": "Strassen's trick uses 7 multiplications instead of 8 each time the grid size halves. For a 1024 by 1024 grid, halved 10 times, compare 8¹⁰ and 7¹⁰.",
+          "a": "8¹⁰ = 1073741824 against 7¹⁰ = 282475249, almost 4 times fewer.",
+          "checks": [
+            {
+              "expression": "8^10",
+              "expected": "1073741824"
+            },
+            {
+              "expression": "7^10",
+              "expected": "282475249"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Omega.omega_lt_three",
+          "from": "td"
+        },
+        {
+          "decl": "TDLean.Omega.two_le_omega",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "change.limits.approach",
+      "big": "limits",
+      "name": "Getting arbitrarily close",
+      "kind": "definition",
+      "level": 2,
+      "idea": "A sequence has limit L if its terms eventually get, and stay, as close to L as anyone demands.",
+      "needs": [
+        "change.sequences.sequence"
+      ],
+      "example": "1/2, 2/3, 3/4, 4/5, … has limit 1: the gap after n terms is 1/(n + 1).",
+      "prompts": [
+        {
+          "q": "From which term on is 1/n smaller than 1/1000?",
+          "a": "From n = 1001 on."
+        },
+        {
+          "q": "Does the sequence 1, −1, 1, −1, … have a limit?",
+          "a": "No: it never stays close to any single number."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "tendsto_one_div_atTop_nhds_zero_nat",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "change.limits.point_nine",
+      "big": "limits",
+      "name": "0.999… is 1",
+      "kind": "fact",
+      "level": 2,
+      "idea": "The decimal 0.999… with nines forever is exactly 1. It stands for the limit of 0.9, 0.99, 0.999, …, and that limit is 1.",
+      "needs": [
+        "change.limits.approach",
+        "number.fractions.decimals"
+      ],
+      "example": "1/3 = 0.333…, and three times that is 0.999… = 3/3 = 1.",
+      "prompts": [
+        {
+          "q": "How far is 0.999999 (six nines) from 1?",
+          "a": "0.000001, one millionth."
+        },
+        {
+          "q": "If 0.999… were less than 1, there would be a gap. Why can there be no gap?",
+          "a": "The gap would have to be smaller than one tenth, one hundredth, one thousandth and so on, and the only such number is 0."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.limits.geometric_series",
+      "big": "limits",
+      "name": "Infinitely many halves",
+      "kind": "fact",
+      "level": 2,
+      "idea": "1 + 1/2 + 1/4 + 1/8 + … adds up to exactly 2. Infinitely many terms can have a finite total when they shrink fast enough.",
+      "needs": [
+        "change.limits.approach",
+        "change.sequences.geometric_sum"
+      ],
+      "example": "Walk half way to a wall, then half the rest, and so on: the distances add up to the whole way.",
+      "prompts": [
+        {
+          "q": "After the first 10 terms, 1 + 1/2 + … + 1/512, how far short of 2 are you?",
+          "a": "1/512, the size of the last term.",
+          "checks": [
+            {
+              "expression": "2^9",
+              "expected": "512"
+            }
+          ]
+        },
+        {
+          "q": "What does 1 + 1/3 + 1/9 + 1/27 + … add up to?",
+          "a": "3/2. The general rule for multiplying by r each time, with r between 0 and 1, gives 1 ÷ (1 − r)."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "tsum_geometric_two",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "change.limits.harmonic",
+      "big": "limits",
+      "name": "Shrinking terms are not enough",
+      "kind": "fact",
+      "level": 3,
+      "idea": "1 + 1/2 + 1/3 + 1/4 + … grows past every number, even though its terms shrink towards 0.",
+      "needs": [
+        "change.limits.geometric_series"
+      ],
+      "example": "1/3 + 1/4 is more than 1/2, so is 1/5 + … + 1/8, so is 1/9 + … + 1/16: halves keep piling up.",
+      "prompts": [
+        {
+          "q": "Why is 1/5 + 1/6 + 1/7 + 1/8 at least 1/2?",
+          "a": "Each of the four terms is at least 1/8, and 4 × 1/8 = 1/2."
+        },
+        {
+          "q": "If the terms of an infinite sum shrink to 0, must the sum be finite?",
+          "a": "No. This sum is the counterexample."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Real.tendsto_sum_range_one_div_nat_succ_atTop",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "change.limits.squeeze",
+      "big": "limits",
+      "name": "The squeeze",
+      "kind": "fact",
+      "level": 2,
+      "idea": "If a sequence is trapped between two others that both approach the same limit, it approaches that limit too.",
+      "needs": [
+        "change.limits.approach"
+      ],
+      "example": "A number always between 1 − 1/n and 1 + 1/n must approach 1.",
+      "prompts": [
+        {
+          "q": "A sequence is always between 0 and 1/n. What is its limit?",
+          "a": "0, since both 0 and 1/n approach 0."
+        },
+        {
+          "q": "Why is a sequence trapped between 0 and 1 not forced to have a limit?",
+          "a": "The two walls approach different numbers, so there is no squeeze: 0, 1, 0, 1, … stays between them."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Spectral.BaselTrig.Un_cv_squeeze",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "change.limits.basel",
+      "big": "limits",
+      "name": "The Basel sum",
+      "kind": "fact",
+      "level": 3,
+      "idea": "1 + 1/4 + 1/9 + 1/16 + …, the reciprocals of the squares, adds up to π²/6, about 1.645. The circle number appears in a sum about whole numbers.",
+      "needs": [
+        "change.limits.harmonic",
+        "change.limits.squeeze"
+      ],
+      "example": "The first three terms already give 1 + 1/4 + 1/9 = 49/36, about 1.36.",
+      "prompts": [
+        {
+          "q": "What is 1 + 1/4 + 1/9 as a single fraction?",
+          "a": "49/36: over 36 it is 36 + 9 + 4.",
+          "checks": [
+            {
+              "expression": "36 + 9 + 4",
+              "expected": "49"
+            }
+          ]
+        },
+        {
+          "q": "Why can the squares' sum be finite when 1 + 1/2 + 1/3 + … is not?",
+          "a": "Its terms shrink much faster: 1/k² is less than 1/(k − 1) − 1/k, and those differences add up to at most 1 after the first term."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Spectral.BaselZeta.hasSum_zeta2",
+          "from": "td"
+        },
+        {
+          "decl": "TDLean.Spectral.BaselZeta.basel_tendsto",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "change.rates.average_rate",
+      "big": "rates",
+      "name": "Average rate of change",
+      "kind": "definition",
+      "level": 1,
+      "idea": "The average rate of change is the change in output divided by the change in input. Speed is distance changed per time passed.",
+      "needs": [
+        "change.functions.function"
+      ],
+      "example": "Driving 150 kilometres in 3 hours is an average speed of 50 kilometres per hour.",
+      "prompts": [
+        {
+          "q": "The temperature rises from 12 to 20 degrees between 8 and 12 o'clock. What is its average rate?",
+          "a": "2 degrees per hour: 8 degrees in 4 hours.",
+          "checks": [
+            {
+              "expression": "(20 - 12) / (12 - 8)",
+              "expected": "2"
+            }
+          ]
+        },
+        {
+          "q": "A tank holds 900 litres and empties in 30 minutes. What is the average rate?",
+          "a": "30 litres per minute, flowing out.",
+          "checks": [
+            {
+              "expression": "900 / 30",
+              "expected": "30"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.rates.slope",
+      "big": "rates",
+      "name": "Slope",
+      "kind": "definition",
+      "level": 1,
+      "idea": "The slope of a line is rise divided by run. On a straight line it is the same everywhere, and it is the m in y = m × x + c.",
+      "needs": [
+        "change.rates.average_rate",
+        "change.functions.linear",
+        "position.curves.slope"
+      ],
+      "example": "The line through (1, 2) and (4, 11) rises 9 over a run of 3, so its slope is 3.",
+      "prompts": [
+        {
+          "q": "What is the slope of the line through (2, 1) and (6, 9)?",
+          "a": "8 ÷ 4 = 2.",
+          "checks": [
+            {
+              "expression": "(9 - 1) / (6 - 2)",
+              "expected": "2"
+            }
+          ]
+        },
+        {
+          "q": "What does a slope of −2 mean for y = −2x + 5?",
+          "a": "The output falls by 2 for every step of 1 in the input."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.rates.derivative",
+      "big": "rates",
+      "name": "Rate at an instant",
+      "kind": "definition",
+      "level": 2,
+      "idea": "The rate of change at a single moment, the derivative, is the limit of average rates over shorter and shorter intervals.",
+      "needs": [
+        "change.rates.slope",
+        "change.limits.approach"
+      ],
+      "example": "For y = x², the average rate from 3 to 3 + h is ((3 + h)² − 9) ÷ h = 6 + h, which approaches 6. So the rate at x = 3 is 6.",
+      "prompts": [
+        {
+          "q": "A stone falls 5t² metres in t seconds. Its average speed from t = 1 to t = 1 + h is 10 + 5h. What is its speed at t = 1?",
+          "a": "10 metres per second, the limit as h shrinks to 0."
+        },
+        {
+          "q": "Why can't you just divide the change by the time over an interval of length 0?",
+          "a": "Both changes would be 0, and 0 ÷ 0 means nothing. That is why a limit is needed."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.rates.power_rule",
+      "big": "rates",
+      "name": "The rate of a power",
+      "kind": "fact",
+      "level": 2,
+      "idea": "The rate of change of xⁿ is n × xⁿ⁻¹.",
+      "needs": [
+        "change.rates.derivative",
+        "number.operations.powers"
+      ],
+      "example": "The rate of x² is 2x, so at x = 3 it is 6.",
+      "prompts": [
+        {
+          "q": "What is the rate of change of x³ at x = 2?",
+          "a": "3 × 2² = 12.",
+          "checks": [
+            {
+              "expression": "3 * 2^2",
+              "expected": "12"
+            }
+          ]
+        },
+        {
+          "q": "A square's side grows. Explain why its area grows at rate 2 × side.",
+          "a": "The area is side², whose rate is 2 × side: the two thin strips added along two edges."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "hasDerivAt_pow",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "change.rates.exponential_rate",
+      "big": "rates",
+      "name": "Growth in proportion to size",
+      "kind": "fact",
+      "level": 3,
+      "idea": "When something grows at a rate proportional to its size, it grows exponentially. The function eˣ is the one whose rate of change equals itself.",
+      "needs": [
+        "change.rates.derivative",
+        "change.growth.linear_vs_exponential"
+      ],
+      "example": "Bacteria that each split once an hour: the more there are, the faster the count rises.",
+      "prompts": [
+        {
+          "q": "A population grows at a rate of 10% of its size per year. Is that linear or exponential growth?",
+          "a": "Exponential: the yearly increase gets bigger as the population does."
+        },
+        {
+          "q": "What is the rate of change of eˣ at the point where eˣ = 7?",
+          "a": "7: eˣ is its own rate of change."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Real.deriv_exp",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "change.accumulation.area_is_total",
+      "big": "accumulation",
+      "name": "Area under a rate is a total",
+      "kind": "fact",
+      "level": 1,
+      "idea": "The area under a speed-against-time graph is the distance travelled. In general, the area under a rate gives the total amount.",
+      "needs": [
+        "change.rates.average_rate"
+      ],
+      "example": "30 kilometres per hour for 2 hours is a rectangle of area 60: 60 kilometres.",
+      "prompts": [
+        {
+          "q": "A car speeds up steadily from 0 to 20 metres per second over 10 seconds. How far does it go?",
+          "a": "100 metres, the area of a triangle with base 10 and height 20.",
+          "checks": [
+            {
+              "expression": "10 * 20 / 2",
+              "expected": "100"
+            }
+          ]
+        },
+        {
+          "q": "Water flows into a bath at 12 litres per minute for 8 minutes. How much water is in it?",
+          "a": "96 litres.",
+          "checks": [
+            {
+              "expression": "12 * 8",
+              "expected": "96"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.accumulation.rectangles",
+      "big": "accumulation",
+      "name": "Area from thin rectangles",
+      "kind": "method",
+      "level": 2,
+      "idea": "To find the area under a curve, cut it into thin strips and treat each as a rectangle. Using more strips makes the error as small as you like.",
+      "needs": [
+        "change.accumulation.area_is_total"
+      ],
+      "example": "Under y = x from 0 to 4, rectangles of width 1 with heights at the middle of each strip, 0.5, 1.5, 2.5 and 3.5, give total area 8.",
+      "prompts": [
+        {
+          "q": "For a steady enough curve, the error of the middle-of-strip rule shrinks in proportion to the strip width. If 10 strips give error at most 0.4, what about 40 strips?",
+          "a": "At most 0.1: four times as many strips, a quarter of the error."
+        },
+        {
+          "q": "Under y = x² from 0 to 2, two strips with heights taken at the right end give 1 × 1 + 1 × 4. Is 5 too big or too small?",
+          "a": "Too big: the curve rises, so the right end is the highest point of each strip. The true area is 8/3.",
+          "checks": [
+            {
+              "expression": "1*1 + 1*4",
+              "expected": "5"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Numeric.norm_integral_sub_midpointSum_le",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "change.accumulation.integral",
+      "big": "accumulation",
+      "name": "The integral",
+      "kind": "definition",
+      "level": 2,
+      "idea": "The integral is the exact area under a curve: the limit of the strip sums as the strips get thinner. The area under y = x² from 0 to b is b³/3.",
+      "needs": [
+        "change.accumulation.rectangles",
+        "change.limits.approach"
+      ],
+      "example": "The area under y = x from 0 to 10 is a triangle: 50.",
+      "prompts": [
+        {
+          "q": "What is the area under y = x² from 0 to 3?",
+          "a": "3³ ÷ 3 = 9.",
+          "checks": [
+            {
+              "expression": "3^3 / 3",
+              "expected": "9"
+            }
+          ]
+        },
+        {
+          "q": "What is the area under y = x from 0 to 6, worked out as a triangle?",
+          "a": "6 × 6 ÷ 2 = 18.",
+          "checks": [
+            {
+              "expression": "6 * 6 / 2",
+              "expected": "18"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "integral_pow",
+          "from": "mathlib"
+        },
+        {
+          "decl": "integral_id",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "change.accumulation.fundamental_theorem",
+      "big": "accumulation",
+      "name": "Rates and totals undo each other",
+      "kind": "fact",
+      "level": 3,
+      "idea": "The fundamental theorem of calculus: to find the area under a rate, find any function with that rate and subtract its values at the two ends.",
+      "needs": [
+        "change.accumulation.integral",
+        "change.rates.power_rule"
+      ],
+      "example": "x³/3 has rate x², so the area under x² from 1 to 2 is 8/3 − 1/3 = 7/3.",
+      "prompts": [
+        {
+          "q": "x² has rate 2x. What is the area under y = 2x from 1 to 4?",
+          "a": "4² − 1² = 15.",
+          "checks": [
+            {
+              "expression": "4^2 - 1^2",
+              "expected": "15"
+            }
+          ]
+        },
+        {
+          "q": "A car's position is p(t). What does the area under its speed from t = 2 to t = 5 tell you?",
+          "a": "How far it moved between those times: p(5) − p(2)."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "change.estimation.bounds",
+      "big": "estimation",
+      "name": "Upper and lower bounds",
+      "kind": "definition",
+      "level": 1,
+      "idea": "When you cannot find a number exactly, you can often trap it between a lower bound and an upper bound. The closer the bounds, the better you know it.",
+      "needs": [],
+      "example": "7 × 7 = 49 and 8 × 8 = 64, so the square root of 50 is between 7 and 8.",
+      "prompts": [
+        {
+          "q": "Between which two whole numbers is the square root of 200?",
+          "a": "14 and 15: 196 < 200 < 225.",
+          "checks": [
+            {
+              "expression": "14^2",
+              "expected": "196"
+            },
+            {
+              "expression": "15^2",
+              "expected": "225"
+            }
+          ]
+        },
+        {
+          "q": "Without multiplying exactly, bound 37 × 52 above and below.",
+          "a": "Between 30 × 50 = 1500 and 40 × 60 = 2400. It is 1924.",
+          "checks": [
+            {
+              "expression": "37 * 52",
+              "expected": "1924"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.estimation.magnitude",
+      "big": "estimation",
+      "name": "Estimating to the nearest power of ten",
+      "kind": "method",
+      "level": 1,
+      "idea": "Round every number to one significant figure and multiply. The answer is usually right to within a factor of a few, which is often all you need.",
+      "needs": [
+        "change.estimation.bounds",
+        "number.counting.place_value"
+      ],
+      "example": "Seconds in a year: about 400 × 20 × 4000 = 32 million. The exact figure is 31536000.",
+      "prompts": [
+        {
+          "q": "Exactly how many seconds are in a 365-day year?",
+          "a": "365 × 24 × 3600 = 31536000, about 30 million.",
+          "checks": [
+            {
+              "expression": "365 * 24 * 3600",
+              "expected": "31536000"
+            }
+          ]
+        },
+        {
+          "q": "About how many times does a heart beat in 80 years, at 70 beats a minute?",
+          "a": "About 70 × 60 × 24 × 365 × 80, roughly 3 billion.",
+          "checks": [
+            {
+              "expression": "70 * 60 * 24 * 365 * 80",
+              "expected": "2943360000"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "change.estimation.pi",
+      "big": "estimation",
+      "name": "Trapping π",
+      "kind": "fact",
+      "level": 2,
+      "idea": "π can be trapped between the perimeters of shapes drawn inside and outside a circle. A hexagon inside a circle already shows that π is more than 3.",
+      "needs": [
+        "change.estimation.bounds",
+        "shape.circles.pi"
+      ],
+      "example": "A regular hexagon inside a circle of radius 1 has perimeter 6, less than the circumference 2π, so π > 3.",
+      "prompts": [
+        {
+          "q": "Archimedes showed π < 22/7. Write 22/7 as a decimal to three places.",
+          "a": "3.142, just above π = 3.14159…"
+        },
+        {
+          "q": "Why does a hexagon inside the circle give a lower bound and not an upper one?",
+          "a": "Its sides are straight cuts across the arcs, and a straight path is shorter than the curve it cuts."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Real.pi_gt_three",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "change.estimation.rounding",
+      "big": "estimation",
+      "name": "Rounding errors add up",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Rounding a number changes it by at most half its last place. Computers round after every step, and over many steps the small errors can add up.",
+      "needs": [
+        "change.estimation.bounds"
+      ],
+      "example": "Rounding 2.46 to one decimal place gives 2.5, an error of 0.04.",
+      "prompts": [
+        {
+          "q": "1000 amounts are each rounded to the nearest whole number before adding. How far off can the total be at worst?",
+          "a": "500: each can be off by at most one half.",
+          "checks": [
+            {
+              "expression": "1000 / 2",
+              "expected": "500"
+            }
+          ]
+        },
+        {
+          "q": "A computer keeps 10 binary digits. Roughly what fraction of a number can one rounding change it by?",
+          "a": "At most about 1/2048, since 2¹¹ = 2048.",
+          "checks": [
+            {
+              "expression": "2^11",
+              "expected": "2048"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Float.roundNearest_err",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "change.estimation.chebyshev",
+      "big": "estimation",
+      "name": "The primes up to n multiply to at most 4ⁿ",
+      "kind": "fact",
+      "level": 3,
+      "idea": "Multiply all the primes up to n and you never get more than 4ⁿ. This simple bound shows the primes cannot be too crowded.",
+      "needs": [
+        "change.estimation.bounds",
+        "change.growth.logarithm",
+        "number.primes.prime"
+      ],
+      "example": "2 × 3 × 5 × 7 = 210, far below 4⁷ = 16384.",
+      "prompts": [
+        {
+          "q": "Check the bound for n = 13: multiply the primes up to 13 and compare with 4¹³.",
+          "a": "30030 against 67108864.",
+          "checks": [
+            {
+              "expression": "2*3*5*7*11*13",
+              "expected": "30030"
+            },
+            {
+              "expression": "4^13",
+              "expected": "67108864"
+            }
+          ]
+        },
+        {
+          "q": "If there were very many primes below n, what would go wrong with this bound?",
+          "a": "Their product would be too big: each prime is at least 2, so k primes multiply to at least 2ᵏ."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.PNT.theta_le_mul_log4",
+          "from": "td"
+        }
+      ]
+    }
+  ]
+}

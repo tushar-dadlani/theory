@@ -1,0 +1,80 @@
+{
+ "Finset.card_powerset": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} (s : Finset α), s.powerset.card = 2 ^ s.card"
+ },
+ "Finset.card_product": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} {β : Type u_2} (s : Finset α) (t : Finset β), (s ×ˢ t).card = s.card * t.card"
+ },
+ "Finset.card_union_add_card_inter": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} [inst : DecidableEq α] (s t : Finset α), (s ∪ t).card + (s ∩ t).card = s.card + t.card"
+ },
+ "Fintype.card_perm": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Fintype α], Fintype.card (Equiv.Perm α) = (Fintype.card α).factorial"
+ },
+ "Fintype.exists_ne_map_eq_of_card_lt": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] (f : α → β), Fintype.card β < Fintype.card α → ∃ x y, x ≠ y ∧ f x = f y"
+ },
+ "MeasureTheory.integral_add": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} {G : Type u_2} [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G] {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f g : α → G}, MeasureTheory.Integrable f μ → MeasureTheory.Integrable g μ → ∫ (a : α), f a + g a ∂μ = ∫ (a : α), f a ∂μ + ∫ (a : α), g a ∂μ"
+ },
+ "MeasureTheory.measure_union_add_inter": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} {t : Set α} (s : Set α), MeasurableSet t → μ (s ∪ t) + μ (s ∩ t) = μ s + μ t"
+ },
+ "MeasureTheory.prob_compl_eq_one_sub": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {s : Set α} [MeasureTheory.IsProbabilityMeasure μ], MeasurableSet s → μ sᶜ = 1 - μ s"
+ },
+ "Nat.choose_eq_factorial_div_factorial": {
+  "from": "mathlib",
+  "type": "∀ {n k : ℕ}, k ≤ n → n.choose k = n.factorial / (k.factorial * (n - k).factorial)"
+ },
+ "Nat.choose_succ_succ": {
+  "from": "mathlib",
+  "type": "∀ (n k : ℕ), n.succ.choose k.succ = n.choose k + n.choose k.succ"
+ },
+ "Nat.choose_symm": {
+  "from": "mathlib",
+  "type": "∀ {n k : ℕ}, k ≤ n → n.choose (n - k) = n.choose k"
+ },
+ "Nat.descFactorial_eq_div": {
+  "from": "mathlib",
+  "type": "∀ {n k : ℕ}, k ≤ n → n.descFactorial k = n.factorial / (n - k).factorial"
+ },
+ "ProbabilityTheory.cond_eq_inv_mul_cond_mul": {
+  "from": "mathlib",
+  "type": "∀ {Ω : Type u_1} {m : MeasurableSpace Ω} {s t : Set Ω}, MeasurableSet s → MeasurableSet t → ∀ (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsFiniteMeasure μ], μ[t | s] = (μ s)⁻¹ * μ[s | t] * μ t"
+ },
+ "ProbabilityTheory.cond_mul_eq_inter": {
+  "from": "mathlib",
+  "type": "∀ {Ω : Type u_1} {m : MeasurableSpace Ω} {s : Set Ω}, MeasurableSet s → ∀ (t : Set Ω) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsFiniteMeasure μ], μ[t | s] * μ s = μ (s ∩ t)"
+ },
+ "ProbabilityTheory.indepSet_iff_measure_inter_eq_mul": {
+  "from": "mathlib",
+  "type": "∀ {Ω : Type u_1} {_mΩ : MeasurableSpace Ω} {s t : Set Ω}, MeasurableSet s → MeasurableSet t → ∀ (μ : autoParam (MeasureTheory.Measure Ω) ProbabilityTheory.indepSet_iff_measure_inter_eq_mul._auto_1) [MeasureTheory.IsZeroOrProbabilityMeasure μ], ProbabilityTheory.IndepSet s t μ ↔ μ (s ∩ t) = μ s * μ t"
+ },
+ "ProbabilityTheory.meas_ge_le_variance_div_sq": {
+  "from": "mathlib",
+  "type": "∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {X : Ω → ℝ}, MeasureTheory.MemLp X 2 μ → ∀ {c : ℝ}, 0 < c → μ {ω | c ≤ |X ω - ∫ (x : Ω), X x ∂μ|} ≤ ENNReal.ofReal (ProbabilityTheory.variance X μ / c ^ 2)"
+ },
+ "ProbabilityTheory.strong_law_ae": {
+  "from": "mathlib",
+  "type": "∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E] [inst_3 : MeasurableSpace E] [BorelSpace E] (X : ℕ → Ω → E), MeasureTheory.Integrable (X 0) μ → Pairwise (Function.onFun (fun x1 x2 => ProbabilityTheory.IndepFun x1 x2 μ) X) → (∀ (i : ℕ), ProbabilityTheory.IdentDistrib (X i) (X 0) μ μ) → ∀ᵐ (ω : Ω) ∂μ, Filter.Tendsto (fun n => (↑n)⁻¹ • ∑ i ∈ Finset.range n, X i ω) Filter.atTop (nhds (∫ (x : Ω), X 0 x ∂μ))"
+ },
+ "ProbabilityTheory.uniformOn_apply_finset": {
+  "from": "mathlib",
+  "type": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] [MeasurableSingletonClass Ω] [inst_2 : DecidableEq Ω] {s t : Finset Ω}, (ProbabilityTheory.uniformOn ↑s) ↑t = ↑(s ∩ t).card / ↑s.card"
+ },
+ "TDLean.Core.CountingCore.pigeonhole": {
+  "from": "td",
+  "type": "∀ (n m : ℕ) (f : ℕ → ℕ), (∀ i < n, f i < m) → (∀ (i j : ℕ), i < n → j < n → f i = f j → i = j) → n ≤ m",
+  "file": "lean/TDLean/Core/CountingCore.lean",
+  "line": 31
+ }
+}

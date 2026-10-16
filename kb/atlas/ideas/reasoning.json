@@ -1,0 +1,1126 @@
+{
+  "area": "reasoning",
+  "imports": [
+    "Mathlib.Logic.Basic",
+    "Mathlib.Logic.Function.Basic",
+    "Mathlib.Data.Set.Basic",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Algebra.BigOperators.Intervals",
+    "Mathlib.Data.Nat.Prime.Infinite",
+    "Mathlib.NumberTheory.Real.Irrational",
+    "Mathlib.Data.Rat.Denumerable",
+    "Mathlib.SetTheory.Cardinal.Order",
+    "Mathlib.Analysis.Real.Cardinality"
+  ],
+  "ideas": [
+    {
+      "id": "reasoning.statements.statement",
+      "big": "statements",
+      "name": "Statements",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A statement is a sentence that is either true or false, even if we do not yet know which. Questions, commands and opinions are not statements.",
+      "needs": [],
+      "example": "\"17 is prime\" is a true statement. \"20 is prime\" is a false one. \"Is 17 prime?\" is not a statement at all.",
+      "prompts": [
+        {
+          "q": "Which of these are statements: \"7 + 5 = 13\", \"Add 7 and 5\", \"Every even number bigger than 2 is a sum of two primes\"?",
+          "a": "The first and third. The first is false. Nobody knows yet whether the third is true, but it is one or the other. The second is a command."
+        },
+        {
+          "q": "Is \"this number is prime\" a statement?",
+          "a": "Not until we say which number. Once the number is fixed, it becomes true or false."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "reasoning.statements.and",
+      "big": "statements",
+      "name": "And",
+      "kind": "definition",
+      "level": 1,
+      "idea": "\"A and B\" is true only when both A and B are true. If either part is false, the whole statement is false.",
+      "needs": [
+        "reasoning.statements.statement"
+      ],
+      "example": "\"12 is even and 12 is divisible by 5\" is false, because the second part is false.",
+      "prompts": [
+        {
+          "q": "Is \"15 is odd and 15 is divisible by 3\" true?",
+          "a": "Yes: both parts are true.",
+          "checks": [
+            {
+              "expression": "15 % 2",
+              "expected": "1"
+            },
+            {
+              "expression": "15 % 3",
+              "expected": "0"
+            }
+          ]
+        },
+        {
+          "q": "How many of the four true/false combinations of A and B make \"A and B\" true?",
+          "a": "Only one: A true and B true."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "reasoning.statements.or",
+      "big": "statements",
+      "name": "Or",
+      "kind": "definition",
+      "level": 1,
+      "idea": "In mathematics \"A or B\" is true when at least one of them is true, including when both are. It is false only when both are false.",
+      "needs": [
+        "reasoning.statements.statement"
+      ],
+      "example": "\"6 is even or 6 is divisible by 3\" is true, even though both parts are true.",
+      "prompts": [
+        {
+          "q": "Is \"9 is even or 9 is a perfect square\" true?",
+          "a": "Yes: the second part is true, and one true part is enough."
+        },
+        {
+          "q": "A menu says \"soup or salad\" and means you cannot have both. Is that the mathematical or?",
+          "a": "No. The mathematical or allows both. The menu means \"one but not both\", which is a different statement."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "reasoning.statements.not",
+      "big": "statements",
+      "name": "Not",
+      "kind": "definition",
+      "level": 1,
+      "idea": "\"Not A\" is true exactly when A is false. Saying not twice brings you back to where you started.",
+      "needs": [
+        "reasoning.statements.statement"
+      ],
+      "example": "\"Not (10 is prime)\" is true, because 10 is not prime.",
+      "prompts": [
+        {
+          "q": "Write the negation of \"21 is prime\". Which one is true?",
+          "a": "\"21 is not prime\" is true, since 21 = 3 × 7.",
+          "checks": [
+            {
+              "expression": "3 * 7",
+              "expected": "21"
+            }
+          ]
+        },
+        {
+          "q": "What does \"it is not true that 8 is not even\" say, more simply?",
+          "a": "8 is even: the two nots cancel."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "not_not",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.statements.de_morgan",
+      "big": "statements",
+      "name": "Negating and and or",
+      "kind": "fact",
+      "level": 2,
+      "idea": "\"Not (A and B)\" means \"not A or not B\". \"Not (A or B)\" means \"not A and not B\". Negating swaps and with or.",
+      "needs": [
+        "reasoning.statements.and",
+        "reasoning.statements.or",
+        "reasoning.statements.not"
+      ],
+      "example": "\"It is not true that 14 is even and prime\" means \"14 is odd or 14 is not prime\", and the second part holds.",
+      "prompts": [
+        {
+          "q": "Negate \"the number is even and bigger than 10\".",
+          "a": "\"The number is odd or at most 10.\""
+        },
+        {
+          "q": "A sign says \"no food or drink\". Written with not and and, what does it forbid?",
+          "a": "Not food and not drink: both are forbidden, not just one of them."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "not_and_or",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.implication.if_then",
+      "big": "implication",
+      "name": "If, then",
+      "kind": "definition",
+      "level": 1,
+      "idea": "\"If A then B\" promises that whenever A is true, B is true too. It is broken only when A is true and B is false.",
+      "needs": [
+        "reasoning.statements.statement"
+      ],
+      "example": "\"If a number ends in 0, it is even\" is true: every number ending in 0 is even.",
+      "prompts": [
+        {
+          "q": "\"If a number is divisible by 6, then it is divisible by 3.\" Which single number would break this promise, if one existed?",
+          "a": "One divisible by 6 but not by 3. None exists, because 6 = 2 × 3, so the statement is true."
+        },
+        {
+          "q": "\"If it rains, the ground is wet.\" The ground is wet. Must it have rained?",
+          "a": "No. The promise says nothing about what happens when it does not rain; a hose could have wet the ground."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "reasoning.implication.converse",
+      "big": "implication",
+      "name": "The converse",
+      "kind": "fact",
+      "level": 1,
+      "idea": "The converse of \"if A then B\" is \"if B then A\". A true statement can have a false converse, so the two must be checked separately.",
+      "needs": [
+        "reasoning.implication.if_then"
+      ],
+      "example": "\"If a number is divisible by 4, it is even\" is true. Its converse, \"if a number is even, it is divisible by 4\", is false: 6.",
+      "prompts": [
+        {
+          "q": "Write the converse of \"if a number is prime and bigger than 2, it is odd\". Is it true?",
+          "a": "\"If a number is odd, it is prime and bigger than 2.\" False: 9 is odd and 9 = 3 × 3.",
+          "checks": [
+            {
+              "expression": "isPrime(9)",
+              "expected": "0"
+            }
+          ]
+        },
+        {
+          "q": "Give a true if-then statement about numbers whose converse is also true.",
+          "a": "For example: \"if a number ends in 0, it is divisible by 10\". Its converse is also true."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "reasoning.implication.contrapositive",
+      "big": "implication",
+      "name": "The contrapositive",
+      "kind": "fact",
+      "level": 2,
+      "idea": "\"If A then B\" says exactly the same as \"if not B then not A\". Proving one proves the other.",
+      "needs": [
+        "reasoning.implication.if_then",
+        "reasoning.statements.not"
+      ],
+      "example": "\"If n squared is even then n is even\" is the same as \"if n is odd then n squared is odd\", which is easy to check.",
+      "prompts": [
+        {
+          "q": "Write the contrapositive of \"if a number is divisible by 9, it is divisible by 3\".",
+          "a": "\"If a number is not divisible by 3, it is not divisible by 9.\""
+        },
+        {
+          "q": "\"If you live in Paris, you live in France.\" Which follows: \"if you live in France, you live in Paris\" or \"if you do not live in France, you do not live in Paris\"?",
+          "a": "The second, the contrapositive. The first is the converse, which is false."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "not_imp_not",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.implication.iff",
+      "big": "implication",
+      "name": "If and only if",
+      "kind": "definition",
+      "level": 2,
+      "idea": "\"A if and only if B\" means both \"if A then B\" and \"if B then A\". A and B are then always true together or false together.",
+      "needs": [
+        "reasoning.implication.converse"
+      ],
+      "example": "A number is even if and only if its last digit is 0, 2, 4, 6 or 8.",
+      "prompts": [
+        {
+          "q": "Is \"a number is divisible by 10 if and only if it ends in 0\" true? What two things must you check?",
+          "a": "Yes. Every multiple of 10 ends in 0, and every number ending in 0 is a multiple of 10."
+        },
+        {
+          "q": "Why is \"a number is prime if and only if it is odd\" false?",
+          "a": "Both directions fail: 2 is prime but even, and 9 is odd but not prime."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Core.Bridge.prime_iff_no_grid",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.implication.vacuous",
+      "big": "implication",
+      "name": "A promise that says nothing",
+      "kind": "fact",
+      "level": 2,
+      "idea": "If the if-part can never happen, or the then-part is always true, an if-then statement is true but tells you nothing. True is not the same as useful.",
+      "needs": [
+        "reasoning.implication.if_then"
+      ],
+      "example": "\"If 7 is even, then the moon is made of cheese\" is true, because 7 is never even, so the promise is never tested.",
+      "prompts": [
+        {
+          "q": "Is \"every dragon in this room is purple\" true, if there are no dragons in the room?",
+          "a": "Yes, but emptily: there is no dragon that could break it."
+        },
+        {
+          "q": "A theorem concludes \"then 1 = 1\". Is it worth anything?",
+          "a": "No. Its conclusion is always true whatever the assumptions, so proving it shows nothing."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.NumberTheory.AdelicPadic.crt_adelic_iso",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.quantifiers.for_all",
+      "big": "quantifiers",
+      "name": "For every",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A statement \"for every number n, something holds\" makes a claim about infinitely many cases at once. Checking some of them never proves it.",
+      "needs": [
+        "reasoning.statements.statement"
+      ],
+      "example": "\"For every whole number n, n × (n + 1) is even\" is a claim about all n, not just the ones you try.",
+      "prompts": [
+        {
+          "q": "You check that n × n + n + 41 is prime for n = 0 to 39. Have you proved it for every n?",
+          "a": "No, and in fact it fails at n = 40, where it equals 41 × 41.",
+          "checks": [
+            {
+              "expression": "40*40 + 40 + 41",
+              "expected": "1681"
+            },
+            {
+              "expression": "41 * 41",
+              "expected": "1681"
+            }
+          ]
+        },
+        {
+          "q": "How many cases does \"for every whole number n, 2n is even\" cover?",
+          "a": "Infinitely many: one for each whole number."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "reasoning.quantifiers.there_exists",
+      "big": "quantifiers",
+      "name": "There exists",
+      "kind": "definition",
+      "level": 1,
+      "idea": "\"There exists a number with some property\" claims at least one such number. A single example proves it.",
+      "needs": [
+        "reasoning.statements.statement"
+      ],
+      "example": "\"There is a prime bigger than 100\" is proved by pointing to 101.",
+      "prompts": [
+        {
+          "q": "Prove: there exists a number that is both a perfect square and a perfect cube, bigger than 1.",
+          "a": "64 = 8 × 8 = 4 × 4 × 4.",
+          "checks": [
+            {
+              "expression": "8 * 8",
+              "expected": "64"
+            },
+            {
+              "expression": "4^3",
+              "expected": "64"
+            }
+          ]
+        },
+        {
+          "q": "Does \"there exists an even prime\" need a long proof?",
+          "a": "No: 2 is an even prime, and one example is enough."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "reasoning.quantifiers.counterexample",
+      "big": "quantifiers",
+      "name": "One counterexample is enough",
+      "kind": "fact",
+      "level": 1,
+      "idea": "To show that a claim about every case is false, you only need one case where it fails. That case is called a counterexample.",
+      "needs": [
+        "reasoning.quantifiers.for_all",
+        "reasoning.quantifiers.there_exists"
+      ],
+      "example": "\"Every odd number is prime\" is false: 9 is a counterexample.",
+      "prompts": [
+        {
+          "q": "Find a counterexample to \"2 to the power n, plus 1, is always prime\".",
+          "a": "n = 3: 2³ + 1 = 9 = 3 × 3.",
+          "checks": [
+            {
+              "expression": "2^3 + 1",
+              "expected": "9"
+            },
+            {
+              "expression": "isPrime(9)",
+              "expected": "0"
+            }
+          ]
+        },
+        {
+          "q": "Someone shows a claim works for a million numbers. Someone else finds one number where it fails. Who wins?",
+          "a": "The counterexample. A million successes cannot outweigh one failure for a claim about every number."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Symbols.Primes.W_div_7_false",
+          "from": "td"
+        },
+        {
+          "decl": "TDLean.Symbols.Primes.fermat_resonance_position_false",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.quantifiers.negation",
+      "big": "quantifiers",
+      "name": "Negating all and some",
+      "kind": "fact",
+      "level": 2,
+      "idea": "\"Not every number has the property\" means \"some number does not have it\". \"No number has the property\" means \"every number lacks it\".",
+      "needs": [
+        "reasoning.quantifiers.counterexample",
+        "reasoning.statements.not"
+      ],
+      "example": "\"Not every prime is odd\" means \"some prime is even\", and 2 is one.",
+      "prompts": [
+        {
+          "q": "Negate \"every student passed the test\".",
+          "a": "\"Some student did not pass the test.\" Not \"no student passed\"."
+        },
+        {
+          "q": "Negate \"there is a largest prime\".",
+          "a": "\"For every prime there is a larger one.\""
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "not_exists",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.quantifiers.edge_cases",
+      "big": "quantifiers",
+      "name": "Check the edge cases",
+      "kind": "method",
+      "level": 2,
+      "idea": "Many false claims fail at the smallest or most special cases, like 0, 1, 2 or a prime. Try those first, and repair a claim by saying where it applies.",
+      "needs": [
+        "reasoning.quantifiers.counterexample"
+      ],
+      "example": "\"Every prime is odd\" fails only at 2. \"Every prime bigger than 2 is odd\" is true.",
+      "prompts": [
+        {
+          "q": "\"n squared is bigger than n for every whole number n.\" Which cases break it?",
+          "a": "n = 0 and n = 1, where n squared equals n. It is true for every n from 2 on."
+        },
+        {
+          "q": "\"Every number has an even number of factors.\" Try 1, 4 and 9. How would you repair the claim?",
+          "a": "1, 4 and 9 have 1, 3 and 3 factors. The repair: every number that is not a perfect square has an even number of factors."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.NumberTheory.TrialDivision.f_ordered_false",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.proof.examples_not_proof",
+      "big": "proof",
+      "name": "Examples are not a proof",
+      "kind": "fact",
+      "level": 1,
+      "idea": "Checking examples can suggest a pattern and find counterexamples, but it can never prove a statement about infinitely many cases. That needs an argument.",
+      "needs": [
+        "reasoning.quantifiers.for_all"
+      ],
+      "example": "n × n + n + 41 is prime for n = 0 to 39 and then fails at 40.",
+      "prompts": [
+        {
+          "q": "What are examples good for, if not proof?",
+          "a": "Finding a pattern worth proving, and finding counterexamples that kill a false claim."
+        },
+        {
+          "q": "Why does checking every case prove \"every number from 1 to 10 is less than 100\"?",
+          "a": "Because there are only ten cases. Checking examples proves a claim only when the cases can all be listed."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "reasoning.proof.chain",
+      "big": "proof",
+      "name": "A proof is a chain of steps",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A proof starts from what is known and moves in small steps, each one following from earlier ones, until it reaches the statement. If every step is sound, the statement is true in every case.",
+      "needs": [
+        "reasoning.proof.examples_not_proof",
+        "reasoning.implication.if_then"
+      ],
+      "example": "Two even numbers are 2a and 2b. Their sum is 2a + 2b = 2 × (a + b), which is even. That covers every pair at once.",
+      "prompts": [
+        {
+          "q": "Prove that the sum of two odd numbers is even. Write them as 2a + 1 and 2b + 1.",
+          "a": "The sum is 2a + 2b + 2 = 2 × (a + b + 1), which is even."
+        },
+        {
+          "q": "Why does the proof that even plus even is even work for numbers nobody has written down?",
+          "a": "It never uses particular values of a and b, only that the numbers are of the form 2a and 2b."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Nat.even_add",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.proof.letters",
+      "big": "proof",
+      "name": "Letters stand for any number",
+      "kind": "method",
+      "level": 1,
+      "idea": "Writing a general number as a letter, like n, lets one argument cover every case. Whatever you prove about n without choosing its value holds for all numbers.",
+      "needs": [
+        "reasoning.proof.chain",
+        "structure.algebra.unknowns"
+      ],
+      "example": "Three numbers in a row are n, n + 1, n + 2. Their sum is 3n + 3 = 3 × (n + 1), so it is always divisible by 3.",
+      "prompts": [
+        {
+          "q": "Show that the sum of five numbers in a row is divisible by 5.",
+          "a": "n + (n+1) + (n+2) + (n+3) + (n+4) = 5n + 10 = 5 × (n + 2).",
+          "checks": [
+            {
+              "expression": "11 + 12 + 13 + 14 + 15",
+              "expected": "65"
+            },
+            {
+              "expression": "65 % 5",
+              "expected": "0"
+            }
+          ]
+        },
+        {
+          "q": "Is the sum of four numbers in a row always divisible by 4?",
+          "a": "No: 4n + 6 leaves remainder 2. For example 1 + 2 + 3 + 4 = 10.",
+          "checks": [
+            {
+              "expression": "1 + 2 + 3 + 4",
+              "expected": "10"
+            },
+            {
+              "expression": "10 % 4",
+              "expected": "2"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "reasoning.proof.cases",
+      "big": "proof",
+      "name": "Proof by cases",
+      "kind": "method",
+      "level": 2,
+      "idea": "If every possibility falls into one of a few cases, you can prove a statement by proving it in each case separately.",
+      "needs": [
+        "reasoning.proof.letters",
+        "number.divisibility.even_odd"
+      ],
+      "example": "n × (n + 1) is even: if n is even, the first factor is even; if n is odd, then n + 1 is even.",
+      "prompts": [
+        {
+          "q": "Prove that n × n leaves remainder 0 or 1 on dividing by 4. Use the cases n even and n odd.",
+          "a": "If n = 2k, n × n = 4k × k. If n = 2k + 1, n × n = 4k × k + 4k + 1. The remainder is 0 or 1."
+        },
+        {
+          "q": "Why must the cases cover every possibility?",
+          "a": "A case left out could hide a counterexample, and then the proof says nothing about it."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Symbols.Primes.prime_mod_six",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.contradiction.method",
+      "big": "contradiction",
+      "name": "Proof by contradiction",
+      "kind": "method",
+      "level": 2,
+      "idea": "To prove a statement, suppose it is false and follow the consequences until something impossible appears. Then the supposition was wrong, so the statement is true.",
+      "needs": [
+        "reasoning.proof.chain",
+        "reasoning.statements.not"
+      ],
+      "example": "There is no largest whole number: if N were the largest, N + 1 would be larger, which is impossible.",
+      "prompts": [
+        {
+          "q": "Prove by contradiction that there is no smallest positive fraction.",
+          "a": "Suppose q is the smallest. Then q ÷ 2 is positive and smaller, which contradicts the supposition."
+        },
+        {
+          "q": "In a proof by contradiction, what do you assume at the start?",
+          "a": "The opposite of what you want to prove."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "reasoning.contradiction.excluded_middle",
+      "big": "contradiction",
+      "name": "True or false, nothing in between",
+      "kind": "fact",
+      "level": 2,
+      "idea": "In ordinary mathematics every statement is either true or false. That is what lets a contradiction prove something: if the statement cannot be false, it must be true.",
+      "needs": [
+        "reasoning.contradiction.method"
+      ],
+      "example": "Either some even number bigger than 2 is not a sum of two primes, or none is. Nobody knows which, but one of the two holds.",
+      "prompts": [
+        {
+          "q": "Why does ruling out \"the statement is false\" prove that it is true?",
+          "a": "Because there are only two options. Remove one and the other is left."
+        },
+        {
+          "q": "Some mathematicians do not accept this principle for infinite collections. What kind of proof would they reject?",
+          "a": "Proving that something exists only by showing that its non-existence is impossible, without ever finding it."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Classical.em",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.contradiction.infinitely_many_primes",
+      "big": "contradiction",
+      "name": "Euclid's argument, as a contradiction",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Suppose there were only finitely many primes. Multiply them all and add 1. That number has a prime factor, but none of the listed primes divides it. Contradiction.",
+      "needs": [
+        "reasoning.contradiction.method",
+        "number.primes.infinitely_many"
+      ],
+      "example": "If the only primes were 2, 3 and 5, then 2 × 3 × 5 + 1 = 31 would have to be divisible by one of them, and it is not.",
+      "prompts": [
+        {
+          "q": "In Euclid's argument, why can none of the listed primes divide the product plus 1?",
+          "a": "Each one divides the product, so each leaves remainder 1 on the product plus 1."
+        },
+        {
+          "q": "If someone claims 2, 3, 5, 7 and 11 are all the primes, what number shows them wrong?",
+          "a": "2 × 3 × 5 × 7 × 11 + 1 = 2311, which has a prime factor outside the list (in fact 2311 is itself prime).",
+          "checks": [
+            {
+              "expression": "2*3*5*7*11 + 1",
+              "expected": "2311"
+            },
+            {
+              "expression": "isPrime(2311)",
+              "expected": "1"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Nat.exists_infinite_primes",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.contradiction.sqrt_two",
+      "big": "contradiction",
+      "name": "Why the square root of 2 is not a fraction",
+      "kind": "fact",
+      "level": 3,
+      "idea": "Suppose the square root of 2 were a fraction in lowest terms. Then both top and bottom turn out to be even, so it was not in lowest terms after all. Contradiction.",
+      "needs": [
+        "reasoning.contradiction.method",
+        "number.systems.sqrt_two"
+      ],
+      "example": "If a × a = 2 × b × b, then a is even, say a = 2c. Then 4c × c = 2b × b, so b × b = 2c × c and b is even too.",
+      "prompts": [
+        {
+          "q": "In the proof, why is it fine to assume the fraction is in lowest terms?",
+          "a": "Every fraction can be reduced to lowest terms without changing its value."
+        },
+        {
+          "q": "Where exactly does the contradiction appear?",
+          "a": "Top and bottom are both even, so both are divisible by 2, but lowest terms means they share no factor."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "irrational_sqrt_two",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.induction.dominoes",
+      "big": "induction",
+      "name": "Induction",
+      "kind": "method",
+      "level": 2,
+      "idea": "To prove something for every whole number, prove it for the first one, then prove that whenever it holds for a number it holds for the next. Like dominoes, every case falls.",
+      "needs": [
+        "reasoning.proof.chain"
+      ],
+      "example": "Every power of 3 is odd: 3⁰ = 1 is odd, and if 3ⁿ is odd then 3 × 3ⁿ is odd times odd, which is odd.",
+      "prompts": [
+        {
+          "q": "What are the two parts of a proof by induction?",
+          "a": "The first case, and the step from each case to the next."
+        },
+        {
+          "q": "You prove the step \"if it holds for n, it holds for n + 1\" but forget the first case. What have you proved?",
+          "a": "Nothing yet. The dominoes are lined up, but none has been pushed."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Nat.le_induction",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.induction.gauss_sum",
+      "big": "induction",
+      "name": "Proving the sum of 1 to n",
+      "kind": "fact",
+      "level": 2,
+      "idea": "1 + 2 + … + n = n × (n + 1) ÷ 2. Pair the first number with the last, the second with the second-to-last, and so on; or prove it by induction.",
+      "needs": [
+        "reasoning.induction.dominoes",
+        "change.sequences.gauss_sum"
+      ],
+      "example": "1 + 2 + … + 100 = 100 × 101 ÷ 2 = 5050.",
+      "prompts": [
+        {
+          "q": "What is 1 + 2 + … + 20?",
+          "a": "20 × 21 ÷ 2 = 210.",
+          "checks": [
+            {
+              "expression": "sum(k, 1, 20, k)",
+              "expected": "210"
+            },
+            {
+              "expression": "20 * 21 / 2",
+              "expected": "210"
+            }
+          ]
+        },
+        {
+          "q": "In the induction step, you know the sum up to n. What do you add to get the sum up to n + 1, and why does the formula survive?",
+          "a": "Add n + 1. Then n(n+1)/2 + (n+1) = (n+1)(n+2)/2, the formula for n + 1."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Finset.sum_range_id_mul_two",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.induction.strong",
+      "big": "induction",
+      "name": "Strong induction",
+      "kind": "method",
+      "level": 3,
+      "idea": "Sometimes the next case needs more than the one before it. Strong induction lets you assume the statement for every smaller number.",
+      "needs": [
+        "reasoning.induction.dominoes",
+        "number.primes.smallest_factor"
+      ],
+      "example": "Every number bigger than 1 is a product of primes: either it is prime, or it splits into two smaller numbers, which are products of primes already.",
+      "prompts": [
+        {
+          "q": "Why does ordinary induction struggle to show that 12 is a product of primes?",
+          "a": "Knowing it for 11 does not help: 12 splits as 3 × 4, so you need the smaller cases 3 and 4."
+        },
+        {
+          "q": "Use strong induction to explain why 60 is a product of primes.",
+          "a": "60 = 6 × 10, two smaller numbers that are products of primes: 2 × 3 and 2 × 5.",
+          "checks": [
+            {
+              "expression": "2*3*2*5",
+              "expected": "60"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Nat.strong_induction_on",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.induction.pitfall",
+      "big": "induction",
+      "name": "When induction goes wrong",
+      "kind": "fact",
+      "level": 3,
+      "idea": "An induction step must work for every n, including the smallest. A step that quietly fails once breaks the whole chain.",
+      "needs": [
+        "reasoning.induction.dominoes"
+      ],
+      "example": "The famous false proof that all horses are the same colour has a step that fails going from one horse to two.",
+      "prompts": [
+        {
+          "q": "A proof's step from n to n + 1 uses two overlapping groups of n horses. Why does it fail from 1 to 2?",
+          "a": "Two groups of one horse from a set of two do not overlap, so nothing connects their colours."
+        },
+        {
+          "q": "What should you check after writing an induction step?",
+          "a": "That it really works for the smallest values of n, not just for large ones."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "reasoning.sets.set",
+      "big": "sets",
+      "name": "Sets",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A set is a collection of things, called its members. Two sets are equal when they have exactly the same members; order and repetition do not matter.",
+      "needs": [
+        "reasoning.statements.statement"
+      ],
+      "example": "The set of primes less than 10 is {2, 3, 5, 7}, the same as {7, 5, 3, 2}.",
+      "prompts": [
+        {
+          "q": "Is {1, 2, 2, 3} the same set as {3, 2, 1}?",
+          "a": "Yes: both have exactly the members 1, 2 and 3."
+        },
+        {
+          "q": "List the set of factors of 12.",
+          "a": "{1, 2, 3, 4, 6, 12}."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Set.ext",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.sets.subset",
+      "big": "sets",
+      "name": "Subsets",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A is a subset of B when every member of A is a member of B. If each is a subset of the other, they are equal.",
+      "needs": [
+        "reasoning.sets.set"
+      ],
+      "example": "The multiples of 4 are a subset of the even numbers.",
+      "prompts": [
+        {
+          "q": "Are the multiples of 6 a subset of the multiples of 3? Of the multiples of 4?",
+          "a": "Of 3, yes: 6k = 3 × 2k. Of 4, no: 6 is not a multiple of 4."
+        },
+        {
+          "q": "How would you prove two sets equal?",
+          "a": "Show every member of the first is in the second, and every member of the second is in the first."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Set.Subset.antisymm",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.sets.union_intersection",
+      "big": "sets",
+      "name": "Union and intersection",
+      "kind": "fact",
+      "level": 2,
+      "idea": "The union of two sets has everything in either; the intersection has what is in both. Counting a union, add the two sizes and subtract the overlap, which was counted twice.",
+      "needs": [
+        "reasoning.sets.set",
+        "reasoning.statements.and",
+        "reasoning.statements.or"
+      ],
+      "example": "From 1 to 30, 15 numbers are even and 10 are multiples of 3; 5 are both. So 15 + 10 − 5 = 20 are even or a multiple of 3.",
+      "prompts": [
+        {
+          "q": "In a class of 30, 18 play football, 12 play chess and 5 do both. How many do at least one?",
+          "a": "18 + 12 − 5 = 25.",
+          "checks": [
+            {
+              "expression": "18 + 12 - 5",
+              "expected": "25"
+            }
+          ]
+        },
+        {
+          "q": "How many numbers from 1 to 100 are divisible by 2 or by 5?",
+          "a": "50 + 20 − 10 = 60.",
+          "checks": [
+            {
+              "expression": "100/2 + 100/5 - 100/10",
+              "expected": "60"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Finset.card_union_add_card_inter",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.sets.same_size",
+      "big": "sets",
+      "name": "Same size means a perfect matching",
+      "kind": "definition",
+      "level": 2,
+      "idea": "Two sets have the same size when their members can be paired off one to one with nothing left over. This works even for infinite sets.",
+      "needs": [
+        "reasoning.sets.set",
+        "number.counting.matching"
+      ],
+      "example": "The whole numbers 1, 2, 3, … and the even numbers 2, 4, 6, … match up by doubling, so there are as many even numbers as whole numbers.",
+      "prompts": [
+        {
+          "q": "Pair the whole numbers 1, 2, 3, … with the odd numbers. What is the rule?",
+          "a": "n goes with 2n − 1: 1 with 1, 2 with 3, 3 with 5, and so on."
+        },
+        {
+          "q": "A part of a finite set is always smaller. Why is that not true of the whole numbers?",
+          "a": "The even numbers are only part of them, yet they can be matched with all of them."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Core.Bridge.count_eq_of_matching",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.sets.countable",
+      "big": "sets",
+      "name": "Listing an infinite set",
+      "kind": "fact",
+      "level": 3,
+      "idea": "An infinite set is countable when its members can be listed first, second, third and so on, so that each appears somewhere. The fractions, surprisingly, are countable.",
+      "needs": [
+        "reasoning.sets.same_size"
+      ],
+      "example": "List fractions by the sum of top and bottom: 1/1; then 1/2, 2/1; then 1/3, 3/1; and so on. Every positive fraction appears.",
+      "prompts": [
+        {
+          "q": "In the listing by top plus bottom, which fractions come in the group where top plus bottom is 5?",
+          "a": "1/4, 2/3, 3/2, 4/1."
+        },
+        {
+          "q": "Are the whole numbers, positive and negative, countable? Give a listing.",
+          "a": "Yes: 0, 1, −1, 2, −2, 3, −3, …"
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Rat.instDenumerable",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.sets.diagonal",
+      "big": "sets",
+      "name": "Some infinities are bigger",
+      "kind": "fact",
+      "level": 3,
+      "idea": "No list of infinite strings of 0s and 1s can contain them all: flip the first digit of the first string, the second of the second, and so on, and the new string is not on the list. So some infinite sets are bigger than others.",
+      "needs": [
+        "reasoning.sets.countable",
+        "reasoning.contradiction.method"
+      ],
+      "example": "If the list starts 0000…, 1010…, 1111…, the flipped diagonal starts 100…, which differs from each listed string somewhere.",
+      "prompts": [
+        {
+          "q": "The list starts 0110…, 1100…, 0001…, 1111…. What are the first four digits of the diagonal string that is not on it?",
+          "a": "1010: flip 0, 1, 0, 1, the first digit of the first string, the second of the second, and so on."
+        },
+        {
+          "q": "Why can't you fix the list by adding the diagonal string to the front?",
+          "a": "Then the argument runs again on the new list and produces another missing string."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Spectral.PadicUncountable.stream_uncountable_of_cantor",
+          "from": "td"
+        },
+        {
+          "decl": "Function.cantor_surjective",
+          "from": "mathlib"
+        },
+        {
+          "decl": "Cardinal.not_countable_real",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.foundations.definitions",
+      "big": "foundations",
+      "name": "Definitions",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A definition fixes exactly what a word means, so that everyone can check the same thing. Mathematical words do not mean whatever seems natural; they mean what was defined.",
+      "needs": [
+        "reasoning.statements.statement"
+      ],
+      "example": "\"Prime\" is defined to exclude 1. That is a choice, made so that unique factorisation works.",
+      "prompts": [
+        {
+          "q": "Under the definition \"a number is even if 2 divides it\", is 0 even?",
+          "a": "Yes: 0 = 2 × 0."
+        },
+        {
+          "q": "Why might a mathematician change a definition rather than a theorem?",
+          "a": "If the definition makes an important theorem fail for silly reasons, like 1 being prime breaking unique factorisation, changing the definition is cleaner."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "reasoning.foundations.axioms",
+      "big": "foundations",
+      "name": "Axioms",
+      "kind": "definition",
+      "level": 2,
+      "idea": "Every proof must start somewhere. Axioms are the starting statements that are accepted without proof, and everything else is proved from them.",
+      "needs": [
+        "reasoning.foundations.definitions",
+        "reasoning.proof.chain"
+      ],
+      "example": "One axiom about whole numbers says every number has a next one. Another is the principle of induction.",
+      "prompts": [
+        {
+          "q": "Why can't every statement be proved from earlier ones?",
+          "a": "The chain would have to go back forever. It has to start from something accepted, the axioms."
+        },
+        {
+          "q": "What changes if you choose different axioms?",
+          "a": "Different statements become provable. Euclid's parallel axiom, for example, gives ordinary flat geometry; replacing it gives curved geometries."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "reasoning.foundations.choice",
+      "big": "foundations",
+      "name": "The axiom of choice",
+      "kind": "definition",
+      "level": 3,
+      "idea": "The axiom of choice says you can pick one member from each of infinitely many non-empty sets at once, even with no rule for which to pick. It is useful but surprising, so some proofs are written to avoid it.",
+      "needs": [
+        "reasoning.foundations.axioms",
+        "reasoning.sets.set"
+      ],
+      "example": "From infinitely many pairs of shoes you can pick the left shoe each time, which needs no axiom. From infinitely many pairs of socks there is no rule, and that is where choice comes in.",
+      "prompts": [
+        {
+          "q": "Why do shoes not need the axiom of choice but socks do?",
+          "a": "Shoes give a rule: take the left one. Socks in a pair look the same, so there is no rule to name."
+        },
+        {
+          "q": "The library proves unique factorisation of whole numbers without the axiom of choice. Why would anyone bother?",
+          "a": "A proof that avoids it is more concrete: it could in principle be carried out step by step, and it holds even for those who reject the axiom."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Classical.choice",
+          "from": "mathlib"
+        },
+        {
+          "decl": "TDLean.Core.Factorisation.FactorGrid.unique_core",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "reasoning.foundations.formal_proof",
+      "big": "foundations",
+      "name": "Proofs a computer can check",
+      "kind": "fact",
+      "level": 2,
+      "idea": "A proof can be written so precisely that a computer program checks every step against the axioms. If any step does not follow, the program rejects it.",
+      "needs": [
+        "reasoning.foundations.axioms"
+      ],
+      "example": "Every theorem in the library behind 10 min math has been checked this way by the Lean program.",
+      "prompts": [
+        {
+          "q": "What does a proof checker check, and what can it not check?",
+          "a": "It checks that each step follows from the axioms and earlier steps. It cannot check that the statement says what a person meant."
+        },
+        {
+          "q": "A checked theorem concludes something always true, like 1 = 1. Is the checker at fault?",
+          "a": "No. The proof is valid; the statement is just empty. Reading the statement carefully is still a human job."
+        }
+      ],
+      "anchors": []
+    }
+  ]
+}

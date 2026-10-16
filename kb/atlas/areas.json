@@ -1,0 +1,110 @@
+{
+  "_doc": "The atlas of mathematics: 7 areas, each with a handful of big ideas. Small ideas (the unit that is taught and reviewed) live in ideas/<area>.json. Big-idea ids are <area>.<key>; `needs` lists big ideas that should come first. See README.md.",
+  "areas": [
+    {
+      "key": "number",
+      "name": "Number",
+      "question": "How much, how many, and what are numbers made of?",
+      "summary": "Counting, the operations, divisibility and primes, clock arithmetic, fractions, and the number systems beyond the whole numbers.",
+      "big_ideas": [
+        { "key": "counting", "name": "Counting and place value", "summary": "Whole numbers, zero, and writing any number with ten digits.", "needs": [] },
+        { "key": "operations", "name": "The four operations", "summary": "Adding, subtracting, multiplying and dividing, and the rules they obey.", "needs": ["number.counting"] },
+        { "key": "divisibility", "name": "Divisibility", "summary": "Multiples, factors, and what is left over after dividing.", "needs": ["number.operations"] },
+        { "key": "primes", "name": "Primes", "summary": "The numbers that cannot be split, and how every number is built from them.", "needs": ["number.divisibility"] },
+        { "key": "modular", "name": "Clock arithmetic", "summary": "Arithmetic where only the remainder matters.", "needs": ["number.divisibility"] },
+        { "key": "fractions", "name": "Fractions and ratios", "summary": "Parts of a whole, equal fractions, and decimals.", "needs": ["number.divisibility"] },
+        { "key": "systems", "name": "Beyond the whole numbers", "summary": "Negative numbers, irrational numbers like the square root of 2, and the imaginary number i.", "needs": ["number.fractions"] }
+      ]
+    },
+    {
+      "key": "reasoning",
+      "name": "Reasoning",
+      "question": "How can we be sure something is true?",
+      "summary": "Statements, if-then, for all and there exists, and the ways to prove things.",
+      "big_ideas": [
+        { "key": "statements", "name": "Statements", "summary": "Sentences that are true or false, and combining them with and, or, not.", "needs": [] },
+        { "key": "implication", "name": "If, then", "summary": "Implication, its converse and contrapositive, and if-and-only-if.", "needs": ["reasoning.statements"] },
+        { "key": "quantifiers", "name": "All and some", "summary": "Claims about every case or about at least one, and how one counterexample settles a claim about all.", "needs": ["reasoning.statements"] },
+        { "key": "proof", "name": "Direct proof", "summary": "A chain of small steps, each following from the last.", "needs": ["reasoning.implication"] },
+        { "key": "contradiction", "name": "Proof by contradiction", "summary": "Assume the opposite and show it leads to something impossible.", "needs": ["reasoning.proof"] },
+        { "key": "induction", "name": "Induction", "summary": "Prove the first case, prove each case gives the next, and every case is done.", "needs": ["reasoning.proof"] },
+        { "key": "sets", "name": "Sets and sizes", "summary": "Collections of things, matching them up, and the different sizes of infinity.", "needs": ["reasoning.quantifiers"] },
+        { "key": "foundations", "name": "What we assume", "summary": "Definitions, axioms, and the few starting points all of mathematics rests on.", "needs": ["reasoning.proof", "reasoning.sets"] }
+      ]
+    },
+    {
+      "key": "change",
+      "name": "Change",
+      "question": "How do things grow, move and settle down?",
+      "summary": "Sequences, functions, rates, accumulation, limits, and how fast things grow.",
+      "big_ideas": [
+        { "key": "sequences", "name": "Sequences", "summary": "Lists that follow a rule: adding the same amount, or multiplying by the same amount.", "needs": ["number.operations"] },
+        { "key": "functions", "name": "Functions", "summary": "A rule that turns each input into exactly one output, and its graph.", "needs": ["change.sequences"] },
+        { "key": "growth", "name": "How fast things grow", "summary": "Linear, polynomial, exponential and logarithmic growth, and comparing them.", "needs": ["change.functions"] },
+        { "key": "limits", "name": "Getting arbitrarily close", "summary": "Limits, and infinite sums that add up to a finite number.", "needs": ["change.sequences"] },
+        { "key": "rates", "name": "Rates of change", "summary": "Slope, speed, and the derivative.", "needs": ["change.functions", "change.limits"] },
+        { "key": "accumulation", "name": "Accumulation", "summary": "Adding up many small pieces: area under a curve and the integral.", "needs": ["change.rates"] },
+        { "key": "estimation", "name": "Estimates and bounds", "summary": "Saying how big something is without knowing it exactly, and how wrong an approximation can be.", "needs": ["change.growth"] }
+      ]
+    },
+    {
+      "key": "shape",
+      "name": "Shape",
+      "question": "What can we know about shapes and space?",
+      "summary": "Length and area, angles, triangles, circles, polygons, solids, and other geometries.",
+      "big_ideas": [
+        { "key": "measure", "name": "Length, area and volume", "summary": "Measuring how long, how much surface, and how much space.", "needs": ["number.operations"] },
+        { "key": "angles", "name": "Angles", "summary": "Turning, parallel lines, and the angles of a triangle.", "needs": [] },
+        { "key": "triangles", "name": "Triangles", "summary": "Congruent and similar triangles, and Pythagoras' theorem.", "needs": ["shape.angles", "shape.measure"] },
+        { "key": "circles", "name": "Circles", "summary": "Radius, circumference, area, and the number pi.", "needs": ["shape.measure"] },
+        { "key": "polygons", "name": "Polygons and tilings", "summary": "Shapes with straight sides, regular polygons, and which shapes tile the plane.", "needs": ["shape.angles"] },
+        { "key": "solids", "name": "Solids and dimension", "summary": "Three-dimensional shapes, the five regular solids, and Euler's formula.", "needs": ["shape.polygons"] },
+        { "key": "geometries", "name": "Other geometries", "summary": "Geometries with different rules, from finite geometries to curved space.", "needs": ["shape.triangles", "reasoning.foundations"] }
+      ]
+    },
+    {
+      "key": "structure",
+      "name": "Symmetry and structure",
+      "question": "What stays the same, and what patterns do operations follow?",
+      "summary": "Equations, symmetry, combining transformations, groups, invariants, sameness, and matrices.",
+      "big_ideas": [
+        { "key": "algebra", "name": "Unknowns and equations", "summary": "Letters that stand for numbers, and solving equations.", "needs": ["number.operations"] },
+        { "key": "symmetry", "name": "Symmetry", "summary": "Moves that leave a shape looking the same.", "needs": [] },
+        { "key": "composition", "name": "Doing one thing after another", "summary": "Combining moves and operations, and when order matters.", "needs": ["structure.symmetry"] },
+        { "key": "groups", "name": "Groups", "summary": "Systems of moves that can be combined and undone.", "needs": ["structure.composition"] },
+        { "key": "invariants", "name": "Invariants", "summary": "A quantity that never changes, and how it proves something is impossible.", "needs": ["structure.composition"] },
+        { "key": "sameness", "name": "When two things are the same", "summary": "Equivalence, and two systems that are the same in disguise.", "needs": ["structure.groups"] },
+        { "key": "matrices", "name": "Matrices", "summary": "Grids of numbers that describe transformations, and how to multiply them quickly.", "needs": ["structure.algebra", "structure.composition"] }
+      ]
+    },
+    {
+      "key": "position",
+      "name": "Position",
+      "question": "Where are things, and how are they connected?",
+      "summary": "Coordinates, distance, lines and curves, vectors, networks, topology, and the complex plane.",
+      "big_ideas": [
+        { "key": "coordinates", "name": "Coordinates", "summary": "The number line and the plane: naming a point with numbers.", "needs": ["number.systems"] },
+        { "key": "distance", "name": "Distance", "summary": "How far apart two points are.", "needs": ["position.coordinates", "shape.triangles"] },
+        { "key": "curves", "name": "Lines and curves as equations", "summary": "A line or a circle is the set of points whose coordinates satisfy an equation.", "needs": ["position.coordinates", "structure.algebra"] },
+        { "key": "vectors", "name": "Vectors", "summary": "Arrows with a length and direction, which can be added and scaled.", "needs": ["position.coordinates"] },
+        { "key": "networks", "name": "Networks", "summary": "Dots joined by lines: paths, trees, and which routes are possible.", "needs": [] },
+        { "key": "topology", "name": "Topology", "summary": "What stays the same when a shape is stretched without tearing: holes, inside and outside.", "needs": ["position.networks"] },
+        { "key": "complex", "name": "The complex plane", "summary": "Complex numbers as points, where multiplying means rotating and scaling.", "needs": ["position.vectors", "number.systems"] }
+      ]
+    },
+    {
+      "key": "chance",
+      "name": "Chance",
+      "question": "How do we reason about what is uncertain?",
+      "summary": "Counting arrangements, probability, combining events, expected value, data, and the law of large numbers.",
+      "big_ideas": [
+        { "key": "counting", "name": "Counting arrangements", "summary": "The product rule, arrangements, choices, and the pigeonhole principle.", "needs": ["number.operations"] },
+        { "key": "probability", "name": "Probability", "summary": "The chance of an event as a fraction of equally likely outcomes.", "needs": ["chance.counting", "number.fractions"] },
+        { "key": "combining", "name": "Combining events", "summary": "And, or, independence, and conditional probability.", "needs": ["chance.probability"] },
+        { "key": "expectation", "name": "Expected value", "summary": "The long-run average of a random quantity.", "needs": ["chance.probability"] },
+        { "key": "data", "name": "Describing data", "summary": "Mean, median, spread, and what a summary hides.", "needs": ["number.fractions"] },
+        { "key": "large_numbers", "name": "The law of large numbers", "summary": "Why averages settle down over many trials, and what randomness looks like.", "needs": ["chance.expectation", "change.limits"] }
+      ]
+    }
+  ]
+}

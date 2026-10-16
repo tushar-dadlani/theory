@@ -1,0 +1,96 @@
+{
+ "EuclideanGeometry.Sphere.oangle_center_eq_two_zsmul_oangle": {
+  "from": "mathlib",
+  "type": "∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] [hd2 : Fact (Module.finrank ℝ V = 2)] [inst_4 : Module.Oriented ℝ V (Fin 2)] {s : EuclideanGeometry.Sphere P} {p₁ p₂ p₃ : P}, p₁ ∈ s → p₂ ∈ s → p₃ ∈ s → p₂ ≠ p₁ → p₂ ≠ p₃ → EuclideanGeometry.oangle p₁ s.center p₃ = 2 • EuclideanGeometry.oangle p₁ p₂ p₃"
+ },
+ "EuclideanGeometry.Sphere.thales_theorem": {
+  "from": "mathlib",
+  "type": "∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] {p₁ p₂ p₃ : P} {s : EuclideanGeometry.Sphere P}, s.IsDiameter p₁ p₃ → (EuclideanGeometry.angle p₁ p₂ p₃ = Real.pi / 2 ↔ p₂ ∈ s)"
+ },
+ "EuclideanGeometry.angle_add_angle_add_angle_eq_pi": {
+  "from": "mathlib",
+  "type": "∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] {p₁ p₂ : P} (p₃ : P), p₂ ≠ p₁ → EuclideanGeometry.angle p₁ p₂ p₃ + EuclideanGeometry.angle p₂ p₃ p₁ + EuclideanGeometry.angle p₃ p₁ p₂ = Real.pi"
+ },
+ "EuclideanGeometry.angle_add_angle_eq_pi_of_angle_eq_pi": {
+  "from": "mathlib",
+  "type": "∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (p₁ : P) {p₂ p₃ p₄ : P}, EuclideanGeometry.angle p₂ p₃ p₄ = Real.pi → EuclideanGeometry.angle p₁ p₃ p₂ + EuclideanGeometry.angle p₁ p₃ p₄ = Real.pi"
+ },
+ "EuclideanGeometry.angle_eq_angle_of_dist_eq": {
+  "from": "mathlib",
+  "type": "∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] {p₁ p₂ p₃ : P}, dist p₁ p₂ = dist p₁ p₃ → EuclideanGeometry.angle p₁ p₂ p₃ = EuclideanGeometry.angle p₁ p₃ p₂"
+ },
+ "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two": {
+  "from": "mathlib",
+  "type": "∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (p₁ p₂ p₃ : P), dist p₁ p₃ * dist p₁ p₃ = dist p₁ p₂ * dist p₁ p₂ + dist p₃ p₂ * dist p₃ p₂ ↔ EuclideanGeometry.angle p₁ p₂ p₃ = Real.pi / 2"
+ },
+ "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle": {
+  "from": "mathlib",
+  "type": "∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (p₁ p₂ p₃ : P), dist p₁ p₃ * dist p₁ p₃ = dist p₁ p₂ * dist p₁ p₂ + dist p₃ p₂ * dist p₃ p₂ - 2 * dist p₁ p₂ * dist p₃ p₂ * Real.cos (EuclideanGeometry.angle p₁ p₂ p₃)"
+ },
+ "EuclideanGeometry.side_angle_side": {
+  "from": "mathlib",
+  "type": "∀ {V₁ : Type u_1} {V₂ : Type u_2} {P₁ : Type u_3} {P₂ : Type u_4} [inst : NormedAddCommGroup V₁] [inst_1 : NormedAddCommGroup V₂] [inst_2 : InnerProductSpace ℝ V₁] [inst_3 : InnerProductSpace ℝ V₂] [inst_4 : MetricSpace P₁] [inst_5 : MetricSpace P₂] [inst_6 : NormedAddTorsor V₁ P₁] [inst_7 : NormedAddTorsor V₂ P₂] {a b c : P₁} {a' b' c' : P₂}, EuclideanGeometry.angle a b c = EuclideanGeometry.angle a' b' c' → dist a b = dist a' b' → dist b c = dist b' c' → Congruent ![a, b, c] ![a', b', c']"
+ },
+ "EuclideanGeometry.side_side_side": {
+  "from": "mathlib",
+  "type": "∀ {P₁ : Type u_1} {P₂ : Type u_2} [inst : MetricSpace P₁] [inst_1 : MetricSpace P₂] {a b c : P₁} {a' b' c' : P₂}, dist a b = dist a' b' → dist b c = dist b' c' → dist c a = dist c' a' → Congruent ![a, b, c] ![a', b', c']"
+ },
+ "EuclideanGeometry.similar_of_angle_angle": {
+  "from": "mathlib",
+  "type": "∀ {V₁ : Type u_1} {V₂ : Type u_2} {P₁ : Type u_3} {P₂ : Type u_4} [inst : NormedAddCommGroup V₁] [inst_1 : NormedAddCommGroup V₂] [inst_2 : InnerProductSpace ℝ V₁] [inst_3 : InnerProductSpace ℝ V₂] [inst_4 : MetricSpace P₁] [inst_5 : MetricSpace P₂] [inst_6 : NormedAddTorsor V₁ P₁] [inst_7 : NormedAddTorsor V₂ P₂] {a b c : P₁} {a' b' c' : P₂}, ¬Collinear ℝ {a, b, c} → EuclideanGeometry.angle a b c = EuclideanGeometry.angle a' b' c' → EuclideanGeometry.angle b c a = EuclideanGeometry.angle b' c' a' → Similar ![a, b, c] ![a', b', c']"
+ },
+ "EuclideanSpace.volume_ball_fin_three": {
+  "from": "mathlib",
+  "type": "∀ (x : EuclideanSpace ℝ (Fin 3)) (r : ℝ), MeasureTheory.volume (Metric.ball x r) = ENNReal.ofReal r ^ 3 * ENNReal.ofReal (Real.pi * 4 / 3)"
+ },
+ "EuclideanSpace.volume_ball_fin_two": {
+  "from": "mathlib",
+  "type": "∀ (x : EuclideanSpace ℝ (Fin 2)) (r : ℝ), MeasureTheory.volume (Metric.ball x r) = ENNReal.ofReal r ^ 2 * ENNReal.ofReal Real.pi"
+ },
+ "PythagoreanTriple.classification": {
+  "from": "mathlib",
+  "type": "∀ {x y z : ℤ}, PythagoreanTriple x y z ↔ ∃ k m n, (x = k * (m ^ 2 - n ^ 2) ∧ y = k * (2 * m * n) ∨ x = k * (2 * m * n) ∧ y = k * (m ^ 2 - n ^ 2)) ∧ (z = k * (m ^ 2 + n ^ 2) ∨ z = -k * (m ^ 2 + n ^ 2))"
+ },
+ "Real.pi_gt_d2": {
+  "from": "mathlib",
+  "type": "3.14 < Real.pi"
+ },
+ "Real.pi_gt_three": {
+  "from": "mathlib",
+  "type": "3 < Real.pi"
+ },
+ "Real.pi_lt_d2": {
+  "from": "mathlib",
+  "type": "Real.pi < 3.15"
+ },
+ "Real.volume_Icc": {
+  "from": "mathlib",
+  "type": "∀ {a b : ℝ}, MeasureTheory.volume (Set.Icc a b) = ENNReal.ofReal (b - a)"
+ },
+ "Real.volume_Icc_pi": {
+  "from": "mathlib",
+  "type": "∀ {ι : Type u_1} [inst : Fintype ι] {a b : ι → ℝ}, MeasureTheory.volume (Set.Icc a b) = ∏ i, ENNReal.ofReal (b i - a i)"
+ },
+ "TDLean.Symbols.Fano.counts": {
+  "from": "td",
+  "type": "TDLean.Symbols.Fano.lines.length = 7 ∧\n  (∀ l ∈ TDLean.Symbols.Fano.lines, l.card = 3) ∧\n    ∀ (p : TDLean.Symbols.Fano.Sym7), (List.filter (fun x => decide (p ∈ x)) TDLean.Symbols.Fano.lines).length = 3",
+  "file": "lean/TDLean/Symbols/Fano.lean",
+  "line": 98
+ },
+ "TDLean.Symbols.Fano.two_lines_one_point": {
+  "from": "td",
+  "type": "∀ l₁ ∈ TDLean.Symbols.Fano.lines, ∀ l₂ ∈ TDLean.Symbols.Fano.lines, l₁ ≠ l₂ → (l₁ ∩ l₂).card = 1",
+  "file": "lean/TDLean/Symbols/Fano.lean",
+  "line": 94
+ },
+ "TDLean.Symbols.Fano.two_points_one_line": {
+  "from": "td",
+  "type": "∀ (a b : TDLean.Symbols.Fano.Sym7),\n  a ≠ b → ∃ l ∈ TDLean.Symbols.Fano.lines, a ∈ l ∧ b ∈ l ∧ ∀ l' ∈ TDLean.Symbols.Fano.lines, a ∈ l' → b ∈ l' → l' = l",
+  "file": "lean/TDLean/Symbols/Fano.lean",
+  "line": 88
+ },
+ "dist_triangle": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} [inst : PseudoMetricSpace α] (x y z : α), dist x z ≤ dist x y + dist y z"
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "DihedralGroup.card": {
+  "from": "mathlib",
+  "type": "∀ {n : ℕ} [inst : NeZero n], Fintype.card (DihedralGroup n) = 2 * n"
+ },
+ "Equiv.Perm.sign_mul": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Fintype α] (f g : Equiv.Perm α), Equiv.Perm.sign (f * g) = Equiv.Perm.sign f * Equiv.Perm.sign g"
+ },
+ "Equiv.Perm.sign_swap": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Fintype α] {x y : α}, x ≠ y → Equiv.Perm.sign (Equiv.swap x y) = -1"
+ },
+ "Function.comp_assoc": {
+  "from": "mathlib",
+  "type": "∀ {α : Sort u_1} {β : Sort u_2} {φ : Sort u_3} {δ : Sort u_4} (f : φ → δ) (g : β → φ) (h : α → β), (f ∘ g) ∘ h = f ∘ g ∘ h"
+ },
+ "Matrix.det_mul": {
+  "from": "mathlib",
+  "type": "∀ {n : Type u_2} [inst : DecidableEq n] [inst_1 : Fintype n] {R : Type u_1} [inst_2 : CommRing R] (M N : Matrix n n R), (M * N).det = M.det * N.det"
+ },
+ "Matrix.mulVec_mulVec": {
+  "from": "mathlib",
+  "type": "∀ {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type u_1} [inst : NonUnitalSemiring α] [inst_1 : Fintype n] [inst_2 : Fintype o] (v : o → α) (M : Matrix m n α) (N : Matrix n o α), M.mulVec (N.mulVec v) = (M * N).mulVec v"
+ },
+ "Matrix.mul_apply": {
+  "from": "mathlib",
+  "type": "∀ {l : Type u_2} {m : Type u_3} {n : Type u_4} {α : Type u_1} [inst : Fintype m] [inst_1 : Mul α] [inst_2 : AddCommMonoid α] {M : Matrix l m α} {N : Matrix m n α} {i : l} {k : n}, (M * N) i k = ∑ j, M i j * N j k"
+ },
+ "Nat.ModEq.trans": {
+  "from": "mathlib",
+  "type": "∀ {n a b c : ℕ}, a ≡ b [MOD n] → b ≡ c [MOD n] → a ≡ c [MOD n]"
+ },
+ "Nat.card_perm": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} [Finite α], Nat.card (Equiv.Perm α) = (Nat.card α).factorial"
+ },
+ "Subgroup.card_subgroup_dvd_card": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} [inst : Group α] (s : Subgroup α), Nat.card ↥s ∣ Nat.card α"
+ },
+ "TDLean.Inference.Bilinear.naive2_brent": {
+  "from": "td",
+  "type": "TDLean.Inference.Bilinear.naive2.Brent",
+  "file": "lean/TDLean/Inference/Bilinear.lean",
+  "line": 112
+ },
+ "TDLean.Inference.Bilinear.strassen_correct": {
+  "from": "td",
+  "type": "∀ {R : Type u_1} [inst : Ring R] (A B : Matrix (Fin 2) (Fin 2) R), TDLean.Inference.Bilinear.strassen.apply A B = A * B",
+  "file": "lean/TDLean/Inference/Bilinear.lean",
+  "line": 116
+ },
+ "TDLean.NumberTheory.CyclicDistance.cyclic_dist_shift_invariant": {
+  "from": "td",
+  "type": "∀ {m : ℕ} (k a b : ℕ),\n  0 < m →\n    a < m →\n      b < m →\n        TDLean.NumberTheory.CyclicDistance.cyclicDist m ((a + k) % m) ((b + k) % m) =\n          TDLean.NumberTheory.CyclicDistance.cyclicDist m a b",
+  "file": "lean/TDLean/NumberTheory/CyclicDistance.lean",
+  "line": 75
+ },
+ "TDLean.NumberTheory.KroneckerBridge.crt": {
+  "from": "td",
+  "type": "ZMod 6 ≃+* ZMod 2 × ZMod 3",
+  "file": "lean/TDLean/NumberTheory/KroneckerBridge.lean",
+  "line": 189
+ },
+ "TDLean.NumberTheory.Sym3.mulEquiv": {
+  "from": "td",
+  "type": "TDLean.NumberTheory.Sym3 ≃* SignType",
+  "file": "lean/TDLean/NumberTheory/Symbols.lean",
+  "line": 61
+ },
+ "TDLean.Omega.omega_lt_strassen": {
+  "from": "td",
+  "type": "∀ {K : Type u_1} [inst : Field K], TDLean.Omega.omega K < Real.logb 2 7",
+  "file": "lean/TDLean/Omega/Bini.lean",
+  "line": 186
+ },
+ "TDLean.Omega.two_le_omega": {
+  "from": "td",
+  "type": "∀ {K : Type u_1} [inst : Field K], 2 ≤ TDLean.Omega.omega K",
+  "file": "lean/TDLean/Omega/Exponent.lean",
+  "line": 116
+ },
+ "TDLean.Spectral.ComplexField.toComplex": {
+  "from": "td",
+  "type": "TDLean.Spectral.ComplexField.C ≃+* ℂ",
+  "file": "lean/TDLean/Spectral/ComplexField.lean",
+  "line": 267
+ },
+ "TDLean.Spectral.GaussianIntegers.ZIg.ringEquiv": {
+  "from": "td",
+  "type": "(d : ℤ) → TDLean.Spectral.GaussianIntegers.ZIg d ≃+* ℤ√d",
+  "file": "lean/TDLean/Spectral/GaussianIntegers.lean",
+  "line": 260
+ },
+ "TDLean.Spectral.ProfiniteCRT.crtRingEquiv": {
+  "from": "td",
+  "type": "{m n : ℕ} → m.Coprime n → ZMod (m * n) ≃+* ZMod m × ZMod n",
+  "file": "lean/TDLean/Spectral/ProfiniteCRT.lean",
+  "line": 140
+ },
+ "add_sq": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} [inst : CommSemiring α] (a b : α), (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2"
+ },
+ "eq_sub_of_add_eq": {
+  "from": "mathlib",
+  "type": "∀ {G : Type u_1} [inst : AddGroup G] {a b c : G}, a + c = b → a = b - c"
+ },
+ "mul_eq_zero": {
+  "from": "mathlib",
+  "type": "∀ {M₀ : Type u_1} [inst : MulZeroClass M₀] [NoZeroDivisors M₀] {a b : M₀}, a * b = 0 ↔ a = 0 ∨ b = 0"
+ },
+ "mul_inv_rev": {
+  "from": "mathlib",
+  "type": "∀ {G : Type u_1} [inst : DivisionMonoid G] (a b : G), (a * b)⁻¹ = b⁻¹ * a⁻¹"
+ },
+ "mul_left_cancel": {
+  "from": "mathlib",
+  "type": "∀ {G : Type u_1} [inst : Mul G] [IsLeftCancelMul G] {a b c : G}, a * b = a * c → b = c"
+ },
+ "mul_one": {
+  "from": "mathlib",
+  "type": "∀ {M : Type u_1} [inst : MulOneClass M] (a : M), a * 1 = a"
+ },
+ "orderOf_dvd_card": {
+  "from": "mathlib",
+  "type": "∀ {G : Type u_1} [inst : Group G] [inst_1 : Fintype G] {x : G}, orderOf x ∣ Fintype.card G"
+ },
+ "quadratic_eq_zero_iff": {
+  "from": "mathlib",
+  "type": "∀ {K : Type u_1} [inst : Field K] [NeZero 2] {a b c : K}, a ≠ 0 → ∀ {s : K}, discrim a b c = s * s → ∀ (x : K), a * (x * x) + b * x + c = 0 ↔ x = (-b + s) / (2 * a) ∨ x = (-b - s) / (2 * a)"
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "Complex.add_re": {
+  "from": "mathlib",
+  "type": "∀ (z w : ℂ), (z + w).re = z.re + w.re"
+ },
+ "Complex.ext_iff": {
+  "from": "mathlib",
+  "type": "∀ {z w : ℂ}, z = w ↔ z.re = w.re ∧ z.im = w.im"
+ },
+ "Complex.mul_I_im": {
+  "from": "mathlib",
+  "type": "∀ (z : ℂ), (z * Complex.I).im = z.re"
+ },
+ "Complex.mul_I_re": {
+  "from": "mathlib",
+  "type": "∀ (z : ℂ), (z * Complex.I).re = -z.im"
+ },
+ "Complex.norm_I": {
+  "from": "mathlib",
+  "type": "‖Complex.I‖ = 1"
+ },
+ "Complex.norm_exp_ofReal_mul_I": {
+  "from": "mathlib",
+  "type": "∀ (x : ℝ), ‖Complex.exp (↑x * Complex.I)‖ = 1"
+ },
+ "Complex.norm_mul": {
+  "from": "mathlib",
+  "type": "∀ (z w : ℂ), ‖z * w‖ = ‖z‖ * ‖w‖"
+ },
+ "Complex.sq_norm": {
+  "from": "mathlib",
+  "type": "∀ (z : ℂ), ‖z‖ ^ 2 = Complex.normSq z"
+ },
+ "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two": {
+  "from": "mathlib",
+  "type": "∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [inst_2 : MetricSpace P] [inst_3 : NormedAddTorsor V P] (p₁ p₂ p₃ : P), dist p₁ p₃ * dist p₁ p₃ = dist p₁ p₂ * dist p₁ p₂ + dist p₃ p₂ * dist p₃ p₂ ↔ EuclideanGeometry.angle p₁ p₂ p₃ = Real.pi / 2"
+ },
+ "EuclideanSpace.dist_eq": {
+  "from": "mathlib",
+  "type": "∀ {𝕜 : Type u_1} [inst : RCLike 𝕜] {n : Type u_2} [inst_1 : Fintype n] (x y : EuclideanSpace 𝕜 n), dist x y = √(∑ i, dist (x.ofLp i) (y.ofLp i) ^ 2)"
+ },
+ "EuclideanSpace.real_norm_sq_eq": {
+  "from": "mathlib",
+  "type": "∀ {n : Type u_1} [inst : Fintype n] (x : EuclideanSpace ℝ n), ‖x‖ ^ 2 = ∑ i, x.ofLp i ^ 2"
+ },
+ "Real.dist_eq": {
+  "from": "mathlib",
+  "type": "∀ (x y : ℝ), dist x y = |x - y|"
+ },
+ "SimpleGraph.IsTree.card_edgeFinset": {
+  "from": "mathlib",
+  "type": "∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] [inst_1 : Fintype ↑G.edgeSet], G.IsTree → G.edgeFinset.card + 1 = Fintype.card V"
+ },
+ "SimpleGraph.Walk.IsEulerian.even_degree_iff": {
+  "from": "mathlib",
+  "type": "∀ {V : Type u_1} {G : SimpleGraph V} [inst : DecidableEq V] {x u v : V} {p : G.Walk u v}, p.IsEulerian → ∀ [inst : Fintype V] [inst_1 : DecidableRel G.Adj], Even (G.degree x) ↔ u ≠ v → x ≠ u ∧ x ≠ v"
+ },
+ "SimpleGraph.even_card_odd_degree_vertices": {
+  "from": "mathlib",
+  "type": "∀ {V : Type u_1} (G : SimpleGraph V) [inst : Fintype V] [inst_1 : DecidableRel G.Adj], Even {v | Odd (G.degree v)}.card"
+ },
+ "SimpleGraph.isTree_iff_existsUnique_path": {
+  "from": "mathlib",
+  "type": "∀ {V : Type u_1} {G : SimpleGraph V}, G.IsTree ↔ Nonempty V ∧ ∀ (v w : V), ∃! p, p.IsPath"
+ },
+ "SimpleGraph.sum_degrees_eq_twice_card_edges": {
+  "from": "mathlib",
+  "type": "∀ {V : Type u_1} (G : SimpleGraph V) [inst : Fintype V] [inst_1 : DecidableRel G.Adj], ∑ v, G.degree v = 2 * G.edgeFinset.card"
+ },
+ "TDLean.NumberTheory.GaussianPrimesCorollary.brahmagupta_fibonacci_int": {
+  "from": "td",
+  "type": "∀ (a b c d : ℤ),\n  (a * a + b * b) * (c * c + d * d) = (a * c + b * d) * (a * c + b * d) + (a * d - b * c) * (a * d - b * c) ∧\n    (a * a + b * b) * (c * c + d * d) = (a * c - b * d) * (a * c - b * d) + (a * d + b * c) * (a * d + b * c)",
+  "file": "lean/TDLean/NumberTheory/GaussianPrimesCorollary.lean",
+  "line": 138
+ },
+ "TDLean.NumberTheory.GaussianPrimesCorollary.norm_multiplicative_gaussianInt": {
+  "from": "td",
+  "type": "∀ (z w : GaussianInt), Zsqrtd.norm (z * w) = Zsqrtd.norm z * Zsqrtd.norm w",
+  "file": "lean/TDLean/NumberTheory/GaussianPrimesCorollary.lean",
+  "line": 178
+ },
+ "TDLean.NumberTheory.GaussianPrimesCorollary.norm_toGaussianInt": {
+  "from": "td",
+  "type": "∀ (a b : ℕ),\n  Zsqrtd.norm (TDLean.NumberTheory.GaussianPrimesCorollary.toGaussianInt { gp_a := a, gp_b := b }) =\n    ↑(TDLean.NumberTheory.GaussianPrimesCorollary.gnorm_sq a b)",
+  "file": "lean/TDLean/NumberTheory/GaussianPrimesCorollary.lean",
+  "line": 103
+ },
+ "TDLean.Spectral.ComplexField.C.ext_iff": {
+  "from": "td",
+  "type": "∀ {x y : TDLean.Spectral.ComplexField.C}, x = y ↔ x.Re = y.Re ∧ x.Im = y.Im",
+  "file": "lean/TDLean/Spectral/ComplexField.lean",
+  "line": 49
+ },
+ "TDLean.Spectral.ComplexField.Ci_sq": {
+  "from": "td",
+  "type": "TDLean.Spectral.ComplexField.Cmul TDLean.Spectral.ComplexField.Ci TDLean.Spectral.ComplexField.Ci =\n  TDLean.Spectral.ComplexField.Copp TDLean.Spectral.ComplexField.C1",
+  "file": "lean/TDLean/Spectral/ComplexField.lean",
+  "line": 139
+ },
+ "add_comm": {
+  "from": "mathlib",
+  "type": "∀ {G : Type u_1} [inst : AddCommMagma G] (a b : G), a + b = b + a"
+ },
+ "dist_comm": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} [inst : PseudoMetricSpace α] (x y : α), dist x y = dist y x"
+ },
+ "dist_left_midpoint": {
+  "from": "mathlib",
+  "type": "∀ {V : Type u_1} {P : Type u_2} [inst : SeminormedAddCommGroup V] [inst_1 : PseudoMetricSpace P] [inst_2 : NormedAddTorsor V P] {𝕜 : Type u_3} [inst_3 : NormedField 𝕜] [inst_4 : NormedSpace 𝕜 V] [inst_5 : Invertible 2] (p₁ p₂ : P), dist p₁ (midpoint 𝕜 p₁ p₂) = ‖2‖⁻¹ * dist p₁ p₂"
+ },
+ "dist_triangle": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} [inst : PseudoMetricSpace α] (x y z : α), dist x z ≤ dist x y + dist y z"
+ },
+ "norm_add_sq_real": {
+  "from": "mathlib",
+  "type": "∀ {F : Type u_1} [inst : SeminormedAddCommGroup F] [inst_1 : InnerProductSpace ℝ F] (x y : F), ‖x + y‖ ^ 2 = ‖x‖ ^ 2 + 2 * inner ℝ x y + ‖y‖ ^ 2"
+ },
+ "norm_smul": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} {β : Type u_2} [inst : Norm α] [inst_1 : Norm β] [inst_2 : SMul α β] [NormSMulClass α β] (r : α) (x : β), ‖r • x‖ = ‖r‖ * ‖x‖"
+ }
+}

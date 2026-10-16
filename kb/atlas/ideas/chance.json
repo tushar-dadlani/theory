@@ -1,0 +1,1162 @@
+{
+  "area": "chance",
+  "imports": [
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Fintype.Perm",
+    "Mathlib.Data.Nat.Factorial.Basic",
+    "Mathlib.Data.Nat.Choose.Basic",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Data.Fintype.Pigeonhole",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Probability.UniformOn",
+    "Mathlib.MeasureTheory.Measure.Typeclasses.Probability",
+    "Mathlib.MeasureTheory.Measure.MeasureSpace",
+    "Mathlib.Probability.Independence.Basic",
+    "Mathlib.Probability.ConditionalProbability",
+    "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+    "Mathlib.Probability.StrongLaw",
+    "Mathlib.Probability.Moments.Variance"
+  ],
+  "ideas": [
+    {
+      "id": "chance.counting.product_rule",
+      "big": "counting",
+      "name": "The product rule",
+      "kind": "fact",
+      "level": 1,
+      "idea": "If one choice can be made in a ways and a second, independent choice in b ways, the two together can be made in a × b ways.",
+      "needs": [
+        "number.operations.multiplication_rectangle"
+      ],
+      "example": "3 shirts and 4 pairs of trousers make 3 × 4 = 12 different outfits.",
+      "prompts": [
+        {
+          "q": "A café offers 2 starters, 5 mains and 3 desserts. How many different three-course meals are there?",
+          "a": "2 × 5 × 3 = 30.",
+          "checks": [
+            {
+              "expression": "2 * 5 * 3",
+              "expected": "30"
+            }
+          ]
+        },
+        {
+          "q": "A lock has 3 dials, each showing a digit from 0 to 9. How many codes are possible?",
+          "a": "10 × 10 × 10 = 1000.",
+          "checks": [
+            {
+              "expression": "10^3",
+              "expected": "1000"
+            }
+          ]
+        },
+        {
+          "q": "Why is the product rule really the rectangle picture of multiplication?",
+          "a": "Lay the shirts along one side and the trousers along the other: each outfit is one dot of the rectangle."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Finset.card_product",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.counting.sum_rule",
+      "big": "counting",
+      "name": "The sum rule",
+      "kind": "fact",
+      "level": 1,
+      "idea": "If you must do one thing or another, and the two kinds of choice never overlap, the number of ways is the sum.",
+      "needs": [
+        "number.operations.addition_order"
+      ],
+      "example": "You can take one of 4 buses or one of 3 trains, so there are 4 + 3 = 7 ways to travel.",
+      "prompts": [
+        {
+          "q": "A shelf has 6 novels and 9 comics. In how many ways can you pick one book to read?",
+          "a": "6 + 9 = 15.",
+          "checks": [
+            {
+              "expression": "6 + 9",
+              "expected": "15"
+            }
+          ]
+        },
+        {
+          "q": "When do you add the numbers of choices, and when do you multiply?",
+          "a": "Add when you make one choice from either group; multiply when you make one choice from each group."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.counting.arrangements",
+      "big": "counting",
+      "name": "Arrangements in a row",
+      "kind": "fact",
+      "level": 1,
+      "idea": "n different things can be lined up in n × (n − 1) × … × 2 × 1 ways. This number is called n factorial and written n!.",
+      "needs": [
+        "chance.counting.product_rule"
+      ],
+      "example": "4 books can stand on a shelf in 4 × 3 × 2 × 1 = 24 orders.",
+      "prompts": [
+        {
+          "q": "In how many orders can 5 runners cross the finish line, with no ties?",
+          "a": "5! = 120.",
+          "checks": [
+            {
+              "expression": "fact(5)",
+              "expected": "120"
+            }
+          ]
+        },
+        {
+          "q": "Why is the first factor n and the next one n − 1?",
+          "a": "Any of the n things can go first; once it is placed, only n − 1 are left for the second spot, and so on."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Fintype.card_perm",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.counting.ordered_choices",
+      "big": "counting",
+      "name": "Choosing in order",
+      "kind": "method",
+      "level": 2,
+      "idea": "To pick k things in order from n, multiply n × (n − 1) × … with k factors, one for each place filled.",
+      "needs": [
+        "chance.counting.arrangements"
+      ],
+      "example": "Gold, silver and bronze among 8 swimmers can go 8 × 7 × 6 = 336 ways.",
+      "prompts": [
+        {
+          "q": "A club of 10 elects a president and then a secretary, who must be different people. How many outcomes are possible?",
+          "a": "10 × 9 = 90.",
+          "checks": [
+            {
+              "expression": "10 * 9",
+              "expected": "90"
+            }
+          ]
+        },
+        {
+          "q": "Show that 8 × 7 × 6 is the same as 8! divided by 5!.",
+          "a": "8! = 8 × 7 × 6 × 5!, so dividing by 5! leaves 8 × 7 × 6 = 336.",
+          "checks": [
+            {
+              "expression": "fact(8) / fact(5)",
+              "expected": "336"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Nat.descFactorial_eq_div",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.counting.choosing",
+      "big": "counting",
+      "name": "Choosing a group",
+      "kind": "definition",
+      "level": 2,
+      "idea": "The number of ways to choose k things from n when order does not matter is the number of ordered choices divided by k!. Choosing k to keep is the same as choosing n − k to leave out.",
+      "needs": [
+        "chance.counting.ordered_choices"
+      ],
+      "example": "A team of 3 from 5 people: 5 × 4 × 3 = 60 ordered picks, and each team is counted 3! = 6 times, so there are 10 teams.",
+      "prompts": [
+        {
+          "q": "How many ways are there to choose 2 toppings from 6?",
+          "a": "6 × 5 ÷ 2 = 15.",
+          "checks": [
+            {
+              "expression": "binom(6, 2)",
+              "expected": "15"
+            }
+          ]
+        },
+        {
+          "q": "Without calculating, why does choosing 8 people from 10 give the same number as choosing 2 from 10?",
+          "a": "Each group of 8 who go matches exactly one group of 2 who stay behind. Both are 45.",
+          "checks": [
+            {
+              "expression": "binom(10, 8)",
+              "expected": "45"
+            },
+            {
+              "expression": "binom(10, 2)",
+              "expected": "45"
+            }
+          ]
+        },
+        {
+          "q": "Why divide by k! when the order does not matter?",
+          "a": "Each group of k can be put in order in k! ways, so the ordered count counts every group k! times."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Nat.choose_eq_factorial_div_factorial",
+          "from": "mathlib"
+        },
+        {
+          "decl": "Nat.choose_symm",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.counting.pascal",
+      "big": "counting",
+      "name": "Pascal's triangle",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Each number of ways to choose is the sum of two from the row above: to choose k from n + 1, either the new item is in (choose k − 1 from n) or it is out (choose k from n).",
+      "needs": [
+        "chance.counting.choosing",
+        "chance.counting.sum_rule"
+      ],
+      "example": "Row 4 of Pascal's triangle is 1, 4, 6, 4, 1, and 6 = 3 + 3 from row 3.",
+      "prompts": [
+        {
+          "q": "Row 5 of Pascal's triangle starts 1, 5, 10, 10, 5, 1. What is row 6?",
+          "a": "1, 6, 15, 20, 15, 6, 1.",
+          "checks": [
+            {
+              "expression": "binom(6, 3)",
+              "expected": "20"
+            },
+            {
+              "expression": "10 + 10",
+              "expected": "20"
+            }
+          ]
+        },
+        {
+          "q": "Use the rule to explain why choosing 2 from 7 equals choosing 1 from 6 plus choosing 2 from 6.",
+          "a": "Either the seventh item is chosen, and 1 more comes from the other 6, or it is not, and both come from the 6: 6 + 15 = 21.",
+          "checks": [
+            {
+              "expression": "binom(7, 2)",
+              "expected": "21"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Nat.choose_succ_succ",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.counting.subsets",
+      "big": "counting",
+      "name": "Counting all subsets",
+      "kind": "fact",
+      "level": 2,
+      "idea": "A collection of n things has 2ⁿ sub-collections, counting the empty one and the whole: each thing is either in or out.",
+      "needs": [
+        "chance.counting.product_rule",
+        "number.operations.powers",
+        "reasoning.sets.subset"
+      ],
+      "example": "A pizza with 3 possible toppings can be ordered in 2³ = 8 ways, from plain to everything.",
+      "prompts": [
+        {
+          "q": "With 5 possible toppings, how many different pizzas can you order?",
+          "a": "2⁵ = 32.",
+          "checks": [
+            {
+              "expression": "2^5",
+              "expected": "32"
+            }
+          ]
+        },
+        {
+          "q": "Add up row 4 of Pascal's triangle, 1 + 4 + 6 + 4 + 1. Why is the answer a power of 2?",
+          "a": "16 = 2⁴: the row counts the subsets of 4 things by size, so together it counts all subsets.",
+          "checks": [
+            {
+              "expression": "1 + 4 + 6 + 4 + 1",
+              "expected": "16"
+            },
+            {
+              "expression": "sum(k, 0, 4, binom(4, k))",
+              "expected": "16"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Finset.card_powerset",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.counting.pigeonhole",
+      "big": "counting",
+      "name": "The pigeonhole principle",
+      "kind": "fact",
+      "level": 1,
+      "idea": "If more things are put into fewer boxes, some box gets at least two things.",
+      "needs": [
+        "number.counting.matching"
+      ],
+      "example": "Among any 13 people, two were born in the same month.",
+      "prompts": [
+        {
+          "q": "A drawer holds black socks and white socks. How many must you take out in the dark to be sure of a matching pair?",
+          "a": "3: with two colours, three socks cannot all be different."
+        },
+        {
+          "q": "A city has more than a million people, and nobody has more than 200,000 hairs. Why must two people have exactly the same number of hairs?",
+          "a": "There are only 200,001 possible hair counts, from 0 to 200,000, and more people than that."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Core.CountingCore.pigeonhole",
+          "from": "td"
+        },
+        {
+          "decl": "Fintype.exists_ne_map_eq_of_card_lt",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.counting.inclusion_exclusion",
+      "big": "counting",
+      "name": "Counting overlaps once",
+      "kind": "fact",
+      "level": 2,
+      "idea": "To count things in one group or another, add the two groups and subtract the overlap, which was counted twice.",
+      "needs": [
+        "chance.counting.sum_rule",
+        "reasoning.sets.union_intersection"
+      ],
+      "example": "In a class, 12 play football, 9 play tennis and 4 play both, so 12 + 9 − 4 = 17 play at least one.",
+      "prompts": [
+        {
+          "q": "How many numbers from 1 to 30 are divisible by 2 or by 3?",
+          "a": "15 + 10 − 5 = 20: subtract the 5 multiples of 6.",
+          "checks": [
+            {
+              "expression": "30 / 2 + 30 / 3 - 30 / 6",
+              "expected": "20"
+            }
+          ]
+        },
+        {
+          "q": "A survey finds 70 people like tea, 50 like coffee, and 100 people were asked. What is the smallest possible number who like both?",
+          "a": "20: 70 + 50 = 120 is 20 more than 100, so at least 20 are counted twice.",
+          "checks": [
+            {
+              "expression": "70 + 50 - 100",
+              "expected": "20"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Finset.card_union_add_card_inter",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.probability.equally_likely",
+      "big": "probability",
+      "name": "Probability by counting",
+      "kind": "definition",
+      "level": 1,
+      "idea": "When all outcomes are equally likely, the probability of an event is the number of outcomes in it divided by the number of all outcomes.",
+      "needs": [
+        "number.fractions.equal_fractions"
+      ],
+      "example": "A fair die shows an even number with probability 3/6 = 1/2: three of the six faces are even.",
+      "prompts": [
+        {
+          "q": "You draw one card from a full pack of 52. What is the probability it is a heart?",
+          "a": "13/52 = 1/4.",
+          "checks": [
+            {
+              "expression": "gcd(13, 52)",
+              "expected": "13"
+            },
+            {
+              "expression": "52 / 13",
+              "expected": "4"
+            }
+          ]
+        },
+        {
+          "q": "A bag holds 3 red, 5 blue and 2 green marbles. What is the probability of drawing blue?",
+          "a": "5/10 = 1/2.",
+          "checks": [
+            {
+              "expression": "3 + 5 + 2",
+              "expected": "10"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "ProbabilityTheory.uniformOn_apply_finset",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.probability.scale",
+      "big": "probability",
+      "name": "From impossible to certain",
+      "kind": "fact",
+      "level": 1,
+      "idea": "Every probability lies between 0 and 1. Probability 0 means the event cannot happen, and 1 means it must.",
+      "needs": [
+        "chance.probability.equally_likely"
+      ],
+      "example": "Rolling a 7 on an ordinary die has probability 0; rolling a number from 1 to 6 has probability 1.",
+      "prompts": [
+        {
+          "q": "Someone says the chance of rain tomorrow is 1.3. What has gone wrong?",
+          "a": "No probability can be more than 1: the event cannot happen more often than every time."
+        },
+        {
+          "q": "Why can a probability found by counting never be more than 1?",
+          "a": "The outcomes in the event are some of all the outcomes, so the top of the fraction is never bigger than the bottom."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.probability.complement",
+      "big": "probability",
+      "name": "The chance it does not happen",
+      "kind": "fact",
+      "level": 1,
+      "idea": "The probability that an event does not happen is 1 minus the probability that it does. Often the opposite is easier to count.",
+      "needs": [
+        "chance.probability.scale"
+      ],
+      "example": "The chance of not rolling a six is 1 − 1/6 = 5/6.",
+      "prompts": [
+        {
+          "q": "You roll two dice. What is the probability that at least one shows a six? Count the rolls with no six first.",
+          "a": "5 × 5 = 25 of the 36 rolls have no six, so the answer is 1 − 25/36 = 11/36.",
+          "checks": [
+            {
+              "expression": "5 * 5",
+              "expected": "25"
+            },
+            {
+              "expression": "36 - 25",
+              "expected": "11"
+            }
+          ]
+        },
+        {
+          "q": "The probability a train is late is 3/20. What is the probability it is on time?",
+          "a": "17/20.",
+          "checks": [
+            {
+              "expression": "20 - 3",
+              "expected": "17"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "MeasureTheory.prob_compl_eq_one_sub",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.probability.counting_outcomes",
+      "big": "probability",
+      "name": "Counting to find a probability",
+      "kind": "method",
+      "level": 2,
+      "idea": "To find a probability, count all equally likely outcomes and the ones you want, using the product rule or choosing when there are too many to list.",
+      "needs": [
+        "chance.probability.equally_likely",
+        "chance.counting.choosing"
+      ],
+      "example": "Two dice have 6 × 6 = 36 equally likely rolls, and 6 of them add up to 7, so the probability of a 7 is 6/36 = 1/6.",
+      "prompts": [
+        {
+          "q": "A lottery draws 6 numbers from 49. How many different tickets are there, so what is the chance one ticket wins?",
+          "a": "There are 13,983,816 ways to choose 6 from 49, so the chance is 1 in 13,983,816.",
+          "checks": [
+            {
+              "expression": "binom(49, 6)",
+              "expected": "13983816"
+            }
+          ]
+        },
+        {
+          "q": "Three coins are tossed. What is the probability of exactly two heads?",
+          "a": "3/8: there are 2³ = 8 outcomes and 3 ways to choose which two coins are heads.",
+          "checks": [
+            {
+              "expression": "binom(3, 2)",
+              "expected": "3"
+            },
+            {
+              "expression": "2^3",
+              "expected": "8"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.probability.check_equally_likely",
+      "big": "probability",
+      "name": "Outcomes must be equally likely",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Counting only gives a probability when the outcomes you count are equally likely. Listing results that can happen in different numbers of ways leads to wrong answers.",
+      "needs": [
+        "chance.probability.counting_outcomes"
+      ],
+      "example": "The total of two dice can be anything from 2 to 12, but a total of 7 is six times as likely as a total of 2.",
+      "prompts": [
+        {
+          "q": "Someone says: two coins give two heads, two tails, or one of each, so each has chance 1/3. What is wrong?",
+          "a": "One of each happens in two ways, head then tail or tail then head, so it has chance 2/4 = 1/2, and the other two have 1/4 each."
+        },
+        {
+          "q": "In how many of the 36 rolls of two dice is the total 2, and in how many is it 7?",
+          "a": "Only 1 roll gives 2, a double one; 6 rolls give 7."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.combining.or_rule",
+      "big": "combining",
+      "name": "One or the other",
+      "kind": "fact",
+      "level": 2,
+      "idea": "The probability of A or B is the probability of A plus the probability of B, minus the probability of both. If they cannot both happen, just add.",
+      "needs": [
+        "chance.probability.equally_likely",
+        "chance.counting.inclusion_exclusion"
+      ],
+      "example": "Drawing a heart or a king: 13/52 + 4/52 − 1/52 = 16/52, since the king of hearts was counted twice.",
+      "prompts": [
+        {
+          "q": "One die is rolled. What is the probability it shows an even number or a number bigger than 4?",
+          "a": "3/6 + 2/6 − 1/6 = 4/6 = 2/3: the 6 is both.",
+          "checks": [
+            {
+              "expression": "3 + 2 - 1",
+              "expected": "4"
+            }
+          ]
+        },
+        {
+          "q": "Why can you simply add the chances of rolling a 1 and rolling a 2?",
+          "a": "One roll cannot show both, so nothing is counted twice: 1/6 + 1/6 = 1/3."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "MeasureTheory.measure_union_add_inter",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.combining.independent",
+      "big": "combining",
+      "name": "Independent events",
+      "kind": "definition",
+      "level": 2,
+      "idea": "Two events are independent when knowing one happened does not change the chance of the other. Then the chance of both is the product of their chances.",
+      "needs": [
+        "chance.probability.equally_likely",
+        "chance.counting.product_rule"
+      ],
+      "example": "Two fair coins both land heads with probability 1/2 × 1/2 = 1/4.",
+      "prompts": [
+        {
+          "q": "What is the probability of rolling three sixes in a row?",
+          "a": "1/6 × 1/6 × 1/6 = 1/216.",
+          "checks": [
+            {
+              "expression": "6^3",
+              "expected": "216"
+            }
+          ]
+        },
+        {
+          "q": "You draw two cards from a pack without putting the first back. Are 'first is an ace' and 'second is an ace' independent?",
+          "a": "No: if the first is an ace, only 3 aces are left among 51 cards, so the second chance changes from 4/52 to 3/51."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "ProbabilityTheory.indepSet_iff_measure_inter_eq_mul",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.combining.no_memory",
+      "big": "combining",
+      "name": "Coins have no memory",
+      "kind": "fact",
+      "level": 2,
+      "idea": "After a run of heads, a fair coin is still equally likely to land heads or tails. Past results of independent trials do not make the next one due.",
+      "needs": [
+        "chance.combining.independent"
+      ],
+      "example": "After five heads in a row, the chance of a sixth head is still 1/2.",
+      "prompts": [
+        {
+          "q": "A roulette wheel has landed on red 8 times running. Is black now more likely?",
+          "a": "No. The spins are independent, so the chance of black is the same as on any spin."
+        },
+        {
+          "q": "Which is more likely in six coin tosses: HHHHHH or HTTHTH?",
+          "a": "Neither. Each exact sequence has probability 1/64.",
+          "checks": [
+            {
+              "expression": "2^6",
+              "expected": "64"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.combining.conditional",
+      "big": "combining",
+      "name": "Conditional probability",
+      "kind": "definition",
+      "level": 2,
+      "idea": "The probability of A given B is the chance of A when you already know B happened: keep only the outcomes in B and ask what fraction of them are also in A.",
+      "needs": [
+        "chance.combining.or_rule"
+      ],
+      "example": "Given that a die shows an even number, the chance it is a 6 is 1/3: of the outcomes 2, 4, 6, only one is a 6.",
+      "prompts": [
+        {
+          "q": "A family has two children, and at least one is a girl. What is the chance both are girls?",
+          "a": "1/3: of the four equally likely families GG, GB, BG, BB, only three have a girl, and one of those is GG."
+        },
+        {
+          "q": "Two dice are rolled and the total is 8. What is the chance that one of them is a 6?",
+          "a": "2/5: the rolls with total 8 are 2+6, 3+5, 4+4, 5+3, 6+2, and two of them contain a 6."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "ProbabilityTheory.cond_mul_eq_inter",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.combining.birthday",
+      "big": "combining",
+      "name": "The birthday surprise",
+      "kind": "fact",
+      "level": 3,
+      "idea": "In a group of 23 people, it is more likely than not that two share a birthday. There are many pairs, and each pair is a chance for a match.",
+      "needs": [
+        "chance.probability.complement",
+        "chance.combining.independent"
+      ],
+      "example": "With 23 people there are 23 × 22 ÷ 2 = 253 pairs to compare.",
+      "prompts": [
+        {
+          "q": "How many pairs of people are there in a class of 30?",
+          "a": "30 × 29 ÷ 2 = 435.",
+          "checks": [
+            {
+              "expression": "binom(30, 2)",
+              "expected": "435"
+            }
+          ]
+        },
+        {
+          "q": "Why is it easier to work out the chance that nobody shares a birthday?",
+          "a": "Then each new person must avoid all earlier birthdays: 365/365 × 364/365 × 363/365 × …, and the answer is 1 minus that. For 23 people the product is below 1/2.",
+          "checks": [
+            {
+              "expression": "lt(2 * prod(k, 343, 365, k), 365^23)",
+              "expected": "1"
+            },
+            {
+              "expression": "lt(365^22, 2 * prod(k, 344, 365, k))",
+              "expected": "1"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.combining.base_rates",
+      "big": "combining",
+      "name": "Rare things and good tests",
+      "kind": "fact",
+      "level": 3,
+      "idea": "When something is rare, even an accurate test gives many false alarms, because the few true cases are swamped by mistakes on the many others. Count people, not percentages.",
+      "needs": [
+        "chance.combining.conditional"
+      ],
+      "example": "A disease affects 1 in 100 people, and a test is right 99 times in 100. Of 10,000 people, 99 of the 100 sick test positive, and so do 99 of the 9,900 healthy, so only half the positives are sick.",
+      "prompts": [
+        {
+          "q": "In the example, why are there 99 false positives?",
+          "a": "The test is wrong for 1 in 100 healthy people, and 9,900 ÷ 100 = 99.",
+          "checks": [
+            {
+              "expression": "9900 / 100",
+              "expected": "99"
+            }
+          ]
+        },
+        {
+          "q": "A disease affects 1 in 1,000, and the test is right 99 times in 100. Of 100,000 people, roughly how many positives are actually sick?",
+          "a": "About 99 sick people test positive and about 999 healthy ones do, so only about 1 positive in 11 is sick.",
+          "checks": [
+            {
+              "expression": "100000 / 1000",
+              "expected": "100"
+            },
+            {
+              "expression": "(100000 - 100) / 100",
+              "expected": "999"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "ProbabilityTheory.cond_eq_inv_mul_cond_mul",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.expectation.expected_value",
+      "big": "expectation",
+      "name": "Expected value",
+      "kind": "definition",
+      "level": 2,
+      "idea": "The expected value of a random number is each possible value times its probability, all added up. It is the average you would see over many tries.",
+      "needs": [
+        "chance.probability.equally_likely",
+        "number.fractions.adding"
+      ],
+      "example": "A fair die has expected value (1 + 2 + 3 + 4 + 5 + 6) ÷ 6 = 21/6 = 3.5, even though it never shows 3.5.",
+      "prompts": [
+        {
+          "q": "A spinner shows 0, 0, 1 or 7, each equally likely. What is its expected value?",
+          "a": "(0 + 0 + 1 + 7) ÷ 4 = 2.",
+          "checks": [
+            {
+              "expression": "(0 + 0 + 1 + 7) / 4",
+              "expected": "2"
+            }
+          ]
+        },
+        {
+          "q": "Can the expected value be a number that never actually comes up?",
+          "a": "Yes: a die's expected value is 3.5. It is a long-run average, not a likely result."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.expectation.linearity",
+      "big": "expectation",
+      "name": "Expected values add",
+      "kind": "fact",
+      "level": 2,
+      "idea": "The expected value of a sum is the sum of the expected values. This holds even when the parts depend on each other.",
+      "needs": [
+        "chance.expectation.expected_value"
+      ],
+      "example": "The expected total of two dice is 3.5 + 3.5 = 7.",
+      "prompts": [
+        {
+          "q": "What is the expected total when you roll ten dice?",
+          "a": "10 × 3.5 = 35.",
+          "checks": [
+            {
+              "expression": "10 * 21 / 6",
+              "expected": "35"
+            }
+          ]
+        },
+        {
+          "q": "Ten letters are put into their ten envelopes at random. On average, how many reach the right envelope?",
+          "a": "1: each letter has chance 1/10 of the right envelope, and ten chances of 1/10 add to 1, even though the letters depend on each other."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "MeasureTheory.integral_add",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.expectation.fair_game",
+      "big": "expectation",
+      "name": "Fair games",
+      "kind": "fact",
+      "level": 2,
+      "idea": "A game is fair when your expected winnings, minus what you pay to play, are zero. Casino games and lotteries have negative expected winnings for the player.",
+      "needs": [
+        "chance.expectation.expected_value"
+      ],
+      "example": "Pay 1 to roll a die and win 5 on a six: you expect to get back 5/6, so on average you lose 1/6 each time.",
+      "prompts": [
+        {
+          "q": "A game costs 2 to play. You toss a coin and win 3 on heads, nothing on tails. Is it fair?",
+          "a": "No: you expect to win 3/2, which is less than 2, so you lose 1/2 per game on average."
+        },
+        {
+          "q": "In the die game, what prize for a six would make it fair?",
+          "a": "6: then you expect to win 6/6 = 1, exactly the cost."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.expectation.waiting",
+      "big": "expectation",
+      "name": "How long until it happens",
+      "kind": "fact",
+      "level": 3,
+      "idea": "If something has chance 1/n on each independent try, you wait n tries for it on average.",
+      "needs": [
+        "chance.expectation.expected_value",
+        "chance.combining.independent"
+      ],
+      "example": "On average it takes 6 rolls of a die to get a six.",
+      "prompts": [
+        {
+          "q": "On average, how many tosses does it take to get heads?",
+          "a": "2."
+        },
+        {
+          "q": "Each cereal box holds one of 4 toys, equally likely. Once you have 3 different toys, how many more boxes do you expect to buy for the last one?",
+          "a": "4: each box has chance 1/4 of the missing toy."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.data.mean",
+      "big": "data",
+      "name": "The mean",
+      "kind": "definition",
+      "level": 1,
+      "idea": "The mean of a list of numbers is their total divided by how many there are. It is what each would be if they were shared out equally.",
+      "needs": [
+        "number.fractions.equal_fractions"
+      ],
+      "example": "The mean of 4, 7, 9 and 12 is 32 ÷ 4 = 8.",
+      "prompts": [
+        {
+          "q": "Five friends have 3, 8, 6, 2 and 11 sweets. If they share them out equally, how many does each get?",
+          "a": "30 ÷ 5 = 6.",
+          "checks": [
+            {
+              "expression": "(3 + 8 + 6 + 2 + 11) / 5",
+              "expected": "6"
+            }
+          ]
+        },
+        {
+          "q": "The mean of four test scores is 70. What must the fifth score be to bring the mean to 72?",
+          "a": "80: the total must go from 280 to 360.",
+          "checks": [
+            {
+              "expression": "72 * 5 - 70 * 4",
+              "expected": "80"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.data.median",
+      "big": "data",
+      "name": "The median",
+      "kind": "definition",
+      "level": 1,
+      "idea": "The median is the middle value when the numbers are put in order. Unlike the mean, it barely moves when one value is extreme.",
+      "needs": [
+        "chance.data.mean"
+      ],
+      "example": "Salaries 20, 25, 30, 35 and 400: the median is 30, but the mean is 102.",
+      "prompts": [
+        {
+          "q": "What is the median of 9, 2, 7, 4, 15?",
+          "a": "7: in order they are 2, 4, 7, 9, 15."
+        },
+        {
+          "q": "A billionaire moves into a small town. Which changes more, the mean income or the median income?",
+          "a": "The mean, by a lot. The median moves by at most one place in the list.",
+          "checks": [
+            {
+              "expression": "(20 + 25 + 30 + 35 + 400) / 5",
+              "expected": "102"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.data.spread",
+      "big": "data",
+      "name": "Spread",
+      "kind": "definition",
+      "level": 2,
+      "idea": "Two lists can have the same mean but be spread out very differently. The range is the biggest value minus the smallest; the variance is the average squared distance from the mean.",
+      "needs": [
+        "chance.data.mean",
+        "number.operations.powers"
+      ],
+      "example": "5, 5, 5 and 0, 5, 10 both have mean 5, but the first has range 0 and the second range 10.",
+      "prompts": [
+        {
+          "q": "What is the variance of 2, 4, 6, 8? The mean is 5.",
+          "a": "The squared distances are 9, 1, 1, 9, which average to 5.",
+          "checks": [
+            {
+              "expression": "(9 + 1 + 1 + 9) / 4",
+              "expected": "5"
+            }
+          ]
+        },
+        {
+          "q": "Two bus routes both average 10 minutes late. Why might you still prefer one of them?",
+          "a": "One may always be about 10 minutes late, the other sometimes on time and sometimes 30 minutes late. The spread tells you how reliable it is."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.data.simpson",
+      "big": "data",
+      "name": "When totals reverse the story",
+      "kind": "fact",
+      "level": 3,
+      "idea": "A treatment can do better than another within every group and still do worse overall, if the groups are of very different sizes. This is called Simpson's paradox.",
+      "needs": [
+        "chance.data.mean",
+        "number.fractions.equal_fractions"
+      ],
+      "example": "Treatment A cured 81 of 87 small cases and 192 of 263 large ones; B cured 234 of 270 small and 55 of 80 large. A wins in each group, but overall A cured 273 of 350 and B cured 289 of 350.",
+      "prompts": [
+        {
+          "q": "Check that A did better on small cases: compare 81/87 with 234/270 by cross-multiplying.",
+          "a": "81 × 270 = 21,870 is bigger than 234 × 87 = 20,358, so 81/87 is the bigger fraction.",
+          "checks": [
+            {
+              "expression": "81 * 270",
+              "expected": "21870"
+            },
+            {
+              "expression": "234 * 87",
+              "expected": "20358"
+            }
+          ]
+        },
+        {
+          "q": "How can B win overall if it loses in both groups?",
+          "a": "B was mostly given the easy small cases, 270 of its 350, while A mostly got the hard large ones. The totals mix in that difference.",
+          "checks": [
+            {
+              "expression": "81 + 192",
+              "expected": "273"
+            },
+            {
+              "expression": "234 + 55",
+              "expected": "289"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.large_numbers.law",
+      "big": "large_numbers",
+      "name": "The law of large numbers",
+      "kind": "fact",
+      "level": 3,
+      "idea": "If you repeat an independent random experiment many times, the average of the results gets closer and closer to the expected value.",
+      "needs": [
+        "chance.expectation.expected_value",
+        "chance.combining.no_memory",
+        "change.limits.approach"
+      ],
+      "example": "Roll a die thousands of times and the average roll settles near 3.5.",
+      "prompts": [
+        {
+          "q": "A coin lands heads 7 times in 10 tosses. What do you expect the proportion of heads to be after 10,000 tosses?",
+          "a": "Very close to 1/2. Ten tosses is too few for the average to settle."
+        },
+        {
+          "q": "Why can an insurance company predict its costs even though it cannot predict any one customer?",
+          "a": "Over many independent customers the average cost settles near the expected cost."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "ProbabilityTheory.strong_law_ae",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "chance.large_numbers.proportion_not_count",
+      "big": "large_numbers",
+      "name": "Proportions settle, counts do not",
+      "kind": "fact",
+      "level": 3,
+      "idea": "As you toss a fair coin more, the proportion of heads gets closer to 1/2, but the gap between the number of heads and tails typically grows. Nothing pulls the counts back level.",
+      "needs": [
+        "chance.large_numbers.law"
+      ],
+      "example": "520 heads in 1,000 tosses is a gap of 40 and a proportion of 0.52; 5,100 heads in 10,000 is a bigger gap of 200 but a proportion of 0.51.",
+      "prompts": [
+        {
+          "q": "After 100 tosses there are 60 heads. Must tails catch up later?",
+          "a": "No. Later tosses are fair, so the gap of 20 is not corrected; it is just diluted as the total grows.",
+          "checks": [
+            {
+              "expression": "60 - 40",
+              "expected": "20"
+            }
+          ]
+        },
+        {
+          "q": "Which is closer to a half: 30 heads in 50 tosses, or 550 heads in 1,000?",
+          "a": "550 of 1,000, which is 0.55, closer than 30 of 50, which is 0.6, even though its gap of 100 heads over tails is bigger.",
+          "checks": [
+            {
+              "expression": "550 - 450",
+              "expected": "100"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.large_numbers.streaks",
+      "big": "large_numbers",
+      "name": "Randomness has streaks",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Truly random sequences contain longer runs than people expect. A list with no long streaks is often a sign that a person made it up.",
+      "needs": [
+        "chance.combining.no_memory"
+      ],
+      "example": "In 100 tosses of a fair coin, a run of at least five heads in a row happens more often than not.",
+      "prompts": [
+        {
+          "q": "A run of 5 heads starting at a given toss has probability 1/32. About how many places in 100 tosses could such a run start?",
+          "a": "About 96, so even though each chance is small, there are many chances.",
+          "checks": [
+            {
+              "expression": "2^5",
+              "expected": "32"
+            },
+            {
+              "expression": "100 - 5 + 1",
+              "expected": "96"
+            }
+          ]
+        },
+        {
+          "q": "A student hands in 100 coin tosses with no run longer than three. What might you suspect?",
+          "a": "That they were invented: real random tosses almost always have longer runs."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "chance.large_numbers.far_is_rare",
+      "big": "large_numbers",
+      "name": "Far from average is rare",
+      "kind": "fact",
+      "level": 3,
+      "idea": "A random quantity is rarely far from its expected value: the chance of being more than k standard deviations away is at most 1/k². This is Chebyshev's inequality, and it is why averages settle.",
+      "needs": [
+        "chance.data.spread",
+        "chance.expectation.expected_value"
+      ],
+      "example": "Whatever the distribution, at most 1/4 of the probability lies more than 2 standard deviations from the mean.",
+      "prompts": [
+        {
+          "q": "At most what fraction of outcomes can lie more than 3 standard deviations from the mean?",
+          "a": "1/9.",
+          "checks": [
+            {
+              "expression": "3^2",
+              "expected": "9"
+            }
+          ]
+        },
+        {
+          "q": "Exam scores have mean 60 and standard deviation 5. At most what fraction of students scored above 80 or below 40?",
+          "a": "1/16: 20 points is 4 standard deviations.",
+          "checks": [
+            {
+              "expression": "(80 - 60) / 5",
+              "expected": "4"
+            },
+            {
+              "expression": "4^2",
+              "expected": "16"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "ProbabilityTheory.meas_ge_le_variance_div_sq",
+          "from": "mathlib"
+        }
+      ]
+    }
+  ]
+}

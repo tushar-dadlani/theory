@@ -1,0 +1,114 @@
+{
+ "Finset.sum_range_id_mul_two": {
+  "from": "mathlib",
+  "type": "∀ (n : ℕ), (∑ i ∈ Finset.range n, i) * 2 = n * (n - 1)"
+ },
+ "Nat.fib_add_two": {
+  "from": "mathlib",
+  "type": "∀ {n : ℕ}, Nat.fib (n + 2) = Nat.fib n + Nat.fib (n + 1)"
+ },
+ "Real.deriv_exp": {
+  "from": "mathlib",
+  "type": "deriv Real.exp = Real.exp"
+ },
+ "Real.isLittleO_log_id_atTop": {
+  "from": "mathlib",
+  "type": "Real.log =o[Filter.atTop] id"
+ },
+ "Real.pi_gt_three": {
+  "from": "mathlib",
+  "type": "3 < Real.pi"
+ },
+ "Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero": {
+  "from": "mathlib",
+  "type": "∀ (n : ℕ), Filter.Tendsto (fun x => x ^ n * Real.exp (-x)) Filter.atTop (nhds 0)"
+ },
+ "Real.tendsto_sum_range_one_div_nat_succ_atTop": {
+  "from": "mathlib",
+  "type": "Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, 1 / (↑i + 1)) Filter.atTop Filter.atTop"
+ },
+ "TDLean.Float.roundNearest_err": {
+  "from": "td",
+  "type": "∀ (p : ℕ) (x : ℝ), |TDLean.Float.roundNearest p x - x| ≤ 2 ^ (-(↑p + 1)) * |x|",
+  "file": "lean/TDLean/Float/Model.lean",
+  "line": 57
+ },
+ "TDLean.NumberTheory.AdelicCompleteness.coords_logarithmic_honest": {
+  "from": "td",
+  "type": "∀ (l : List ℕ), (∀ p ∈ l, Nat.Prime p) → 2 ^ l.length ≤ l.prod ∧ l.length ≤ Nat.log 2 l.prod",
+  "file": "lean/TDLean/NumberTheory/AdelicCompleteness.lean",
+  "line": 169
+ },
+ "TDLean.Numeric.norm_integral_sub_midpointSum_le": {
+  "from": "td",
+  "type": "∀ {f : ℝ → ℂ} {a b L : ℝ} {n : ℕ},\n  a ≤ b →\n    0 < n →\n      0 ≤ L →\n        IntervalIntegrable f MeasureTheory.volume a b →\n          (∀ x ∈ Set.Icc a b, ∀ y ∈ Set.Icc a b, ‖f x - f y‖ ≤ L * |x - y|) →\n            ‖(∫ (x : ℝ) in a..b, f x) - TDLean.Numeric.midpointSum f a b n‖ ≤ L * (b - a) ^ 2 / ↑n",
+  "file": "lean/TDLean/Numeric/Quadrature.lean",
+  "line": 70
+ },
+ "TDLean.Omega.omega_lt_three": {
+  "from": "td",
+  "type": "∀ {K : Type u_1} [inst : Field K], TDLean.Omega.omega K < 3",
+  "file": "lean/TDLean/Omega/Exponent.lean",
+  "line": 156
+ },
+ "TDLean.Omega.two_le_omega": {
+  "from": "td",
+  "type": "∀ {K : Type u_1} [inst : Field K], 2 ≤ TDLean.Omega.omega K",
+  "file": "lean/TDLean/Omega/Exponent.lean",
+  "line": 116
+ },
+ "TDLean.PNT.theta_le_mul_log4": {
+  "from": "td",
+  "type": "∀ {x : ℝ}, 0 ≤ x → TDLean.PNT.theta x ≤ x * Real.log 4",
+  "file": "lean/TDLean/PNT/Chebyshev.lean",
+  "line": 51
+ },
+ "TDLean.Spectral.AlgebraicOrthogonality.ageom": {
+  "from": "td",
+  "type": "∀ {A : Type u_1} [inst : Field A] (a : A) (n : ℕ), (a - 1) * ∑ k ∈ Finset.range n, a ^ k = a ^ n - 1",
+  "file": "lean/TDLean/Spectral/AlgebraicOrthogonality.lean",
+  "line": 50
+ },
+ "TDLean.Spectral.BaselTrig.Un_cv_squeeze": {
+  "from": "td",
+  "type": "∀ (a b c : ℕ → ℝ) (L : ℝ),\n  Filter.Tendsto a Filter.atTop (nhds L) →\n    Filter.Tendsto c Filter.atTop (nhds L) → (∀ (n : ℕ), a n ≤ b n ∧ b n ≤ c n) → Filter.Tendsto b Filter.atTop (nhds L)",
+  "file": "lean/TDLean/Spectral/BaselTrig.lean",
+  "line": 94
+ },
+ "TDLean.Spectral.BaselZeta.basel_tendsto": {
+  "from": "td",
+  "type": "Filter.Tendsto TDLean.Spectral.ZetaConverge.zpart Filter.atTop (nhds (Real.pi ^ 2 / 6))",
+  "file": "lean/TDLean/Spectral/BaselZeta.lean",
+  "line": 163
+ },
+ "TDLean.Spectral.BaselZeta.hasSum_zeta2": {
+  "from": "td",
+  "type": "HasSum TDLean.Spectral.ZetaConverge.zterm (Real.pi ^ 2 / 6)",
+  "file": "lean/TDLean/Spectral/BaselZeta.lean",
+  "line": 176
+ },
+ "hasDerivAt_pow": {
+  "from": "mathlib",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] (n : ℕ) (x : 𝕜), HasDerivAt (fun x => x ^ n) (↑n * x ^ (n - 1)) x"
+ },
+ "integral_id": {
+  "from": "mathlib",
+  "type": "∀ {a b : ℝ}, ∫ (x : ℝ) in a..b, x = (b ^ 2 - a ^ 2) / 2"
+ },
+ "integral_pow": {
+  "from": "mathlib",
+  "type": "∀ {a b : ℝ} (n : ℕ), ∫ (x : ℝ) in a..b, x ^ n = (b ^ (n + 1) - a ^ (n + 1)) / (↑n + 1)"
+ },
+ "intervalIntegral.integral_eq_sub_of_hasDerivAt": {
+  "from": "mathlib",
+  "type": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {a b : ℝ} [CompleteSpace E] {f f' : ℝ → E}, (∀ x ∈ Set.uIcc a b, HasDerivAt f (f' x) x) → IntervalIntegrable f' MeasureTheory.volume a b → ∫ (y : ℝ) in a..b, f' y = f b - f a"
+ },
+ "tendsto_one_div_atTop_nhds_zero_nat": {
+  "from": "mathlib",
+  "type": "∀ {𝕜 : Type u_1} [inst : DivisionSemiring 𝕜] [inst_1 : CharZero 𝕜] [inst_2 : TopologicalSpace 𝕜] [ContinuousSMul ℚ≥0 𝕜], Filter.Tendsto (fun n => 1 / ↑n) Filter.atTop (nhds 0)"
+ },
+ "tsum_geometric_two": {
+  "from": "mathlib",
+  "type": "∑' (n : ℕ), (1 / 2) ^ n = 2"
+ }
+}

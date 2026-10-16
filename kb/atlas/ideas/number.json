@@ -1,0 +1,541 @@
+{
+  "area": "number",
+  "imports": [
+    "Mathlib.Data.Nat.Prime.Infinite",
+    "Mathlib.Data.Nat.Factors",
+    "Mathlib.Data.Nat.Digits.Defs",
+    "Mathlib.Data.Nat.Digits.Div",
+    "Mathlib.NumberTheory.Real.Irrational",
+    "Mathlib.Data.Complex.Basic",
+    "Mathlib.FieldTheory.Finite.Basic",
+    "Mathlib.Data.Rat.Defs"
+  ],
+  "ideas": [
+    {
+      "id": "number.counting.matching",
+      "big": "counting",
+      "name": "Counting is matching",
+      "kind": "fact",
+      "level": 1,
+      "idea": "Two collections have the same number of things exactly when you can pair them off one to one with nothing left over.",
+      "needs": [],
+      "example": "Five cups and five saucers: put one cup on each saucer and none is left over, so you know there are as many cups as saucers without counting either.",
+      "prompts": [
+        { "q": "A theatre is full and nobody is standing. How do you know there are as many people as seats, without counting?", "a": "Every person is matched with one seat and every seat with one person, so the two numbers are the same." },
+        { "q": "You pair up the children in a class with chairs and two children are left standing. What do you know about the numbers?", "a": "There are two more children than chairs." }
+      ],
+      "anchors": [{ "decl": "TDLean.Core.Bridge.matching_nonempty_iff", "from": "td" }]
+    },
+    {
+      "id": "number.counting.zero",
+      "big": "counting",
+      "name": "Zero",
+      "kind": "definition",
+      "level": 1,
+      "idea": "Zero is the number of things in an empty collection. Adding zero changes nothing.",
+      "needs": [],
+      "example": "The number of whole numbers between 3 and 4 is zero.",
+      "prompts": [
+        { "q": "How many whole numbers lie strictly between 7 and 8?", "a": "Zero." },
+        { "q": "What is 0 + 58, and why?", "a": "58: adding nothing changes nothing.", "checks": [{ "expression": "0 + 58", "expected": "58" }] }
+      ],
+      "anchors": [{ "decl": "Nat.zero_add", "from": "mathlib" }]
+    },
+    {
+      "id": "number.counting.place_value",
+      "big": "counting",
+      "name": "Place value",
+      "kind": "fact",
+      "level": 1,
+      "idea": "In 352 the 3 means three hundreds, the 5 five tens and the 2 two ones. With ten digits and positions you can write every whole number.",
+      "needs": ["number.counting.zero"],
+      "example": "352 = 3 × 100 + 5 × 10 + 2.",
+      "prompts": [
+        { "q": "What does the 4 mean in 4071?", "a": "Four thousands: 4071 = 4 × 1000 + 0 × 100 + 7 × 10 + 1.", "checks": [{ "expression": "4*1000 + 0*100 + 7*10 + 1", "expected": "4071" }] },
+        { "q": "Why do we need the 0 in 205?", "a": "It holds the tens place empty. Without it, 25 would mean two tens and five ones, a different number." }
+      ],
+      "anchors": [{ "decl": "Nat.ofDigits_digits", "from": "mathlib" }]
+    },
+    {
+      "id": "number.counting.other_bases",
+      "big": "counting",
+      "name": "Other bases",
+      "kind": "method",
+      "level": 2,
+      "idea": "Nothing is special about ten. In base two, each position is worth twice the one to its right, and the only digits are 0 and 1.",
+      "needs": ["number.counting.place_value"],
+      "example": "In base two, 1101 means 8 + 4 + 0 + 1 = 13.",
+      "prompts": [
+        { "q": "What number does 111 mean in base two?", "a": "4 + 2 + 1 = 7.", "checks": [{ "expression": "4 + 2 + 1", "expected": "7" }] },
+        { "q": "Write 10 in base two.", "a": "1010, because 10 = 8 + 2.", "checks": [{ "expression": "8 + 2", "expected": "10" }] }
+      ],
+      "anchors": [{ "decl": "Nat.ofDigits_digits", "from": "mathlib" }]
+    },
+    {
+      "id": "number.operations.addition_order",
+      "big": "operations",
+      "name": "Order does not matter for adding",
+      "kind": "fact",
+      "level": 1,
+      "idea": "a + b = b + a, and when adding several numbers you can group them however you like.",
+      "needs": ["number.counting.matching"],
+      "example": "7 + 38 + 3 is easiest as (7 + 3) + 38 = 48.",
+      "prompts": [
+        { "q": "Add 26 + 59 + 4 in your head. Which pair did you add first?", "a": "89. Adding 26 + 4 = 30 first makes it easy.", "checks": [{ "expression": "26 + 59 + 4", "expected": "89" }] },
+        { "q": "Is 10 − 3 the same as 3 − 10? What does that say about subtraction?", "a": "No: one is 7 and the other is −7. Subtraction, unlike addition, depends on the order." }
+      ],
+      "anchors": [{ "decl": "Nat.add_comm", "from": "mathlib" }, { "decl": "Nat.add_assoc", "from": "mathlib" }]
+    },
+    {
+      "id": "number.operations.multiplication_rectangle",
+      "big": "operations",
+      "name": "Multiplication is a rectangle",
+      "kind": "fact",
+      "level": 1,
+      "idea": "3 × 4 counts the dots in a rectangle of 3 rows and 4 columns. Turning the rectangle shows that 3 × 4 = 4 × 3.",
+      "needs": ["number.operations.addition_order"],
+      "example": "A box of eggs in 2 rows of 6 holds 12, the same as 6 rows of 2.",
+      "prompts": [
+        { "q": "A garden has 7 rows of 9 plants. Is that more or fewer than 9 rows of 7?", "a": "The same: 63 either way. It is the same rectangle turned.", "checks": [{ "expression": "7 * 9", "expected": "63" }, { "expression": "9 * 7", "expected": "63" }] },
+        { "q": "Why is any number times 1 the number itself?", "a": "A rectangle with one row is just a line of that many dots." }
+      ],
+      "anchors": [{ "decl": "Nat.mul_comm", "from": "mathlib" }]
+    },
+    {
+      "id": "number.operations.distributive",
+      "big": "operations",
+      "name": "Splitting a product",
+      "kind": "fact",
+      "level": 1,
+      "idea": "a × (b + c) = a × b + a × c: a rectangle cut into two pieces has the same number of dots as the two pieces together.",
+      "needs": ["number.operations.multiplication_rectangle"],
+      "example": "7 × 13 = 7 × 10 + 7 × 3 = 70 + 21 = 91.",
+      "prompts": [
+        { "q": "Work out 6 × 17 by splitting 17 into 10 + 7.", "a": "60 + 42 = 102.", "checks": [{ "expression": "6 * 17", "expected": "102" }, { "expression": "60 + 42", "expected": "102" }] },
+        { "q": "Work out 9 × 99 using 99 = 100 − 1.", "a": "900 − 9 = 891.", "checks": [{ "expression": "9 * 99", "expected": "891" }] }
+      ],
+      "anchors": [{ "decl": "Nat.mul_add", "from": "mathlib" }]
+    },
+    {
+      "id": "number.operations.order_of_operations",
+      "big": "operations",
+      "name": "Order of operations",
+      "kind": "method",
+      "level": 1,
+      "idea": "Brackets first, then powers, then multiplication and division, then addition and subtraction. It is an agreement about how to read, not a fact about numbers.",
+      "needs": ["number.operations.distributive"],
+      "example": "2 + 3 × 4 is 14, not 20, because the multiplication is done first.",
+      "prompts": [
+        { "q": "What is 10 − 2 × 3?", "a": "4.", "checks": [{ "expression": "10 - 2 * 3", "expected": "4" }] },
+        { "q": "Place brackets in 10 − 2 × 3 to make it equal 24.", "a": "(10 − 2) × 3 = 24.", "checks": [{ "expression": "(10 - 2) * 3", "expected": "24" }] }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "number.operations.powers",
+      "big": "operations",
+      "name": "Powers",
+      "kind": "definition",
+      "level": 1,
+      "idea": "2⁵ means 2 multiplied by itself 5 times. Multiplying powers of the same number adds the exponents.",
+      "needs": ["number.operations.multiplication_rectangle"],
+      "example": "2⁵ = 32, and 2³ × 2² = 2⁵.",
+      "prompts": [
+        { "q": "What is 3⁴?", "a": "81.", "checks": [{ "expression": "3^4", "expected": "81" }] },
+        { "q": "Without multiplying out, write 5² × 5³ as a single power.", "a": "5⁵, because the exponents add: 2 + 3 = 5.", "checks": [{ "expression": "5^2 * 5^3", "expected": "3125" }, { "expression": "5^5", "expected": "3125" }] }
+      ],
+      "anchors": [{ "decl": "pow_add", "from": "mathlib" }]
+    },
+    {
+      "id": "number.divisibility.divides",
+      "big": "divisibility",
+      "name": "Divides",
+      "kind": "definition",
+      "level": 1,
+      "idea": "a divides b when b is a whole number of copies of a, that is, b = a × k for some whole number k. Then a is a factor of b and b is a multiple of a.",
+      "needs": ["number.operations.multiplication_rectangle"],
+      "example": "4 divides 28 because 28 = 4 × 7. 4 does not divide 30.",
+      "prompts": [
+        { "q": "Does 6 divide 84?", "a": "Yes: 84 = 6 × 14.", "checks": [{ "expression": "6 * 14", "expected": "84" }, { "expression": "divides(6, 84)", "expected": "1" }] },
+        { "q": "List all the factors of 18.", "a": "1, 2, 3, 6, 9, 18." }
+      ],
+      "anchors": [{ "decl": "TDLean.Core.Euclid.divides_iff", "from": "td" }]
+    },
+    {
+      "id": "number.divisibility.remainder",
+      "big": "divisibility",
+      "name": "Division with remainder",
+      "kind": "fact",
+      "level": 1,
+      "idea": "Dividing a whole number by a positive number always gives a quotient and a remainder smaller than the divisor, and these are the only ones that work.",
+      "needs": ["number.divisibility.divides"],
+      "example": "17 = 3 × 5 + 2: dividing 17 by 5 gives quotient 3 and remainder 2.",
+      "prompts": [
+        { "q": "What is the remainder when 47 is divided by 6?", "a": "5, because 47 = 7 × 6 + 5.", "checks": [{ "expression": "47 % 6", "expected": "5" }, { "expression": "7*6 + 5", "expected": "47" }] },
+        { "q": "100 children form teams of 8. How many full teams are there, and how many children are left over?", "a": "12 teams and 4 left over: 100 = 12 × 8 + 4.", "checks": [{ "expression": "12 * 8 + 4", "expected": "100" }, { "expression": "100 % 8", "expected": "4" }] },
+        { "q": "Why can the remainder on dividing by 5 never be 5 or more?", "a": "If 5 or more were left, you could take out another 5." }
+      ],
+      "anchors": [{ "decl": "TDLean.Core.Division.divide_spec", "from": "td" }, { "decl": "TDLean.Core.DivisionCore.Division.unique", "from": "td" }, { "decl": "Nat.div_add_mod", "from": "mathlib" }]
+    },
+    {
+      "id": "number.divisibility.even_odd",
+      "big": "divisibility",
+      "name": "Even and odd",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A number is even when 2 divides it and odd when dividing by 2 leaves 1. Even plus even and odd plus odd are even; even plus odd is odd.",
+      "needs": ["number.divisibility.remainder"],
+      "example": "13 + 29 = 42 is even, as two odd numbers always add to an even one.",
+      "prompts": [
+        { "q": "Without adding, is 317 + 548 even or odd?", "a": "Odd: odd plus even is odd.", "checks": [{ "expression": "(317 + 548) % 2", "expected": "1" }] },
+        { "q": "Can five odd numbers add up to 100?", "a": "No. Each pair of odd numbers adds to an even number, so five odds is even plus odd, which is odd." }
+      ],
+      "anchors": [{ "decl": "Nat.even_add", "from": "mathlib" }]
+    },
+    {
+      "id": "number.divisibility.digit_tests",
+      "big": "divisibility",
+      "name": "Divisibility tests",
+      "kind": "method",
+      "level": 2,
+      "idea": "A number is divisible by 3, or by 9, exactly when the sum of its digits is. It is divisible by 10 when its last digit is 0.",
+      "needs": ["number.divisibility.remainder", "number.counting.place_value"],
+      "example": "4518: the digits add to 18, so 4518 is divisible by 9.",
+      "prompts": [
+        { "q": "Is 7281 divisible by 3?", "a": "Yes: 7 + 2 + 8 + 1 = 18, which is divisible by 3.", "checks": [{ "expression": "7281 % 3", "expected": "0" }] },
+        { "q": "Why does the digit-sum test work for 9? Hint: what is 10 minus 1?", "a": "Each power of ten is one more than a multiple of 9, so each digit contributes itself plus a multiple of 9." }
+      ],
+      "anchors": [{ "decl": "Nat.three_dvd_iff", "from": "mathlib" }]
+    },
+    {
+      "id": "number.divisibility.gcd",
+      "big": "divisibility",
+      "name": "Greatest common divisor",
+      "kind": "definition",
+      "level": 2,
+      "idea": "The greatest common divisor of two numbers is the largest number that divides both. Two numbers whose greatest common divisor is 1 are called coprime.",
+      "needs": ["number.divisibility.divides"],
+      "example": "The common divisors of 12 and 18 are 1, 2, 3 and 6, so their greatest common divisor is 6.",
+      "prompts": [
+        { "q": "What is the greatest common divisor of 24 and 36?", "a": "12.", "checks": [{ "expression": "gcd(24, 36)", "expected": "12" }] },
+        { "q": "Are 15 and 28 coprime?", "a": "Yes: 15 = 3 × 5 and 28 = 4 × 7 share no factor except 1.", "checks": [{ "expression": "gcd(15, 28)", "expected": "1" }] }
+      ],
+      "anchors": [{ "decl": "Nat.gcd_dvd_left", "from": "mathlib" }]
+    },
+    {
+      "id": "number.divisibility.euclid_algorithm",
+      "big": "divisibility",
+      "name": "Euclid's algorithm",
+      "kind": "method",
+      "level": 2,
+      "idea": "To find the greatest common divisor, replace the larger number by its remainder on dividing by the smaller, and repeat until the remainder is 0.",
+      "needs": ["number.divisibility.gcd", "number.divisibility.remainder"],
+      "example": "gcd(48, 18): 48 leaves 12 after dividing by 18; 18 leaves 6 after dividing by 12; 12 leaves 0 after dividing by 6. So the answer is 6.",
+      "prompts": [
+        { "q": "Use Euclid's algorithm to find the greatest common divisor of 84 and 30.", "a": "84 leaves 24, 30 leaves 6, 24 leaves 0, so it is 6.", "checks": [{ "expression": "84 % 30", "expected": "24" }, { "expression": "30 % 24", "expected": "6" }, { "expression": "24 % 6", "expected": "0" }, { "expression": "gcd(84, 30)", "expected": "6" }] },
+        { "q": "Why does replacing the larger number by the remainder keep the same greatest common divisor?", "a": "Anything dividing both numbers also divides the remainder, which is the larger minus a multiple of the smaller, and the other way round." }
+      ],
+      "anchors": [{ "decl": "Nat.gcd_rec", "from": "mathlib" }]
+    },
+    {
+      "id": "number.divisibility.lcm",
+      "big": "divisibility",
+      "name": "Least common multiple",
+      "kind": "definition",
+      "level": 2,
+      "idea": "The least common multiple of two numbers is the smallest positive number both divide. Multiplied by the greatest common divisor it gives the product of the two numbers.",
+      "needs": ["number.divisibility.gcd"],
+      "example": "lcm(4, 6) = 12, and 12 × gcd(4, 6) = 12 × 2 = 24 = 4 × 6.",
+      "prompts": [
+        { "q": "One bus comes every 6 minutes and another every 8. Both just came. When do they next come together?", "a": "In 24 minutes, the least common multiple of 6 and 8.", "checks": [{ "expression": "lcm(6, 8)", "expected": "24" }] },
+        { "q": "The greatest common divisor of 10 and 15 is 5. What is their least common multiple?", "a": "10 × 15 ÷ 5 = 30.", "checks": [{ "expression": "lcm(10, 15)", "expected": "30" }] }
+      ],
+      "anchors": [{ "decl": "Nat.gcd_mul_lcm", "from": "mathlib" }]
+    },
+    {
+      "id": "number.primes.prime",
+      "big": "primes",
+      "name": "Prime number",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A prime is a whole number bigger than 1 whose only factors are 1 and itself. Equivalently, that many dots cannot be arranged in a rectangle with more than one row and column.",
+      "needs": ["number.divisibility.divides"],
+      "example": "7 is prime: 7 dots make only a single line. 6 is not: 2 rows of 3.",
+      "prompts": [
+        { "q": "Which of 21, 23, 25, 27 is prime?", "a": "23. The others are 3 × 7, 5 × 5 and 3 × 9.", "checks": [{ "expression": "isPrime(23)", "expected": "1" }, { "expression": "isPrime(21) + isPrime(25) + isPrime(27)", "expected": "0" }] },
+        { "q": "Why is 1 not counted as prime?", "a": "If it were, factorisation into primes would not be unique: 6 = 2 × 3 = 1 × 2 × 3." }
+      ],
+      "anchors": [{ "decl": "TDLean.Core.Bridge.prime_iff_no_grid", "from": "td" }]
+    },
+    {
+      "id": "number.primes.trial_division",
+      "big": "primes",
+      "name": "Testing for primes",
+      "kind": "method",
+      "level": 2,
+      "idea": "To test whether a number is prime, try dividing it by 2, 3, 4 and so on. You can stop once the divisor squared is bigger than the number.",
+      "needs": ["number.primes.prime"],
+      "example": "Is 97 prime? 2, 3, 5 and 7 do not divide it, and 11 × 11 = 121 is bigger than 97, so it is prime.",
+      "prompts": [
+        { "q": "To check whether 143 is prime, what is the largest divisor you need to try?", "a": "11, since 12 × 12 = 144 is bigger than 143. And 11 does divide it: 143 = 11 × 13.", "checks": [{ "expression": "143 % 11", "expected": "0" }, { "expression": "11 * 13", "expected": "143" }] },
+        { "q": "Why can you stop at the square root?", "a": "If a number is a product of two factors, they cannot both be bigger than its square root, so the smaller one would already have been found." }
+      ],
+      "anchors": [{ "decl": "TDLean.NumberTheory.TrialDivision.minFac_eq_self_of_no_small", "from": "td" }]
+    },
+    {
+      "id": "number.primes.smallest_factor",
+      "big": "primes",
+      "name": "The smallest factor is prime",
+      "kind": "fact",
+      "level": 2,
+      "idea": "The smallest factor bigger than 1 of any whole number bigger than 1 is always a prime.",
+      "needs": ["number.primes.prime"],
+      "example": "The smallest factor of 91 bigger than 1 is 7, which is prime.",
+      "prompts": [
+        { "q": "What is the smallest factor of 221 bigger than 1?", "a": "13, since 221 = 13 × 17, and 13 is prime.", "checks": [{ "expression": "13 * 17", "expected": "221" }, { "expression": "isPrime(13)", "expected": "1" }] },
+        { "q": "Why must the smallest factor be prime?", "a": "If it split into smaller factors, those would be even smaller factors of the original number." }
+      ],
+      "anchors": [{ "decl": "TDLean.NumberTheory.TrialDivision.smallest_divisor_prime", "from": "td" }]
+    },
+    {
+      "id": "number.primes.infinitely_many",
+      "big": "primes",
+      "name": "There are infinitely many primes",
+      "kind": "fact",
+      "level": 2,
+      "idea": "The primes never run out. Multiply any list of primes and add 1: the result has a prime factor not on the list.",
+      "needs": ["number.primes.smallest_factor"],
+      "example": "2 × 3 × 5 + 1 = 31, which is a new prime.",
+      "prompts": [
+        { "q": "Compute 2 × 3 × 5 × 7 + 1. Why can none of 2, 3, 5, 7 divide it?", "a": "211. Each leaves remainder 1.", "checks": [{ "expression": "2*3*5*7 + 1", "expected": "211" }, { "expression": "211 % 7", "expected": "1" }] },
+        { "q": "2 × 3 × 5 × 7 × 11 × 13 + 1 = 30031 = 59 × 509. Does that break Euclid's argument?", "a": "No. The argument only says there is a new prime factor, not that the number itself is prime. Here 59 and 509 are new.", "checks": [{ "expression": "2*3*5*7*11*13 + 1", "expected": "30031" }, { "expression": "59 * 509", "expected": "30031" }] }
+      ],
+      "anchors": [{ "decl": "Nat.exists_infinite_primes", "from": "mathlib" }]
+    },
+    {
+      "id": "number.primes.euclid_lemma",
+      "big": "primes",
+      "name": "Euclid's lemma",
+      "kind": "fact",
+      "level": 2,
+      "idea": "If a prime divides a product of two numbers, it divides at least one of them. This fails for numbers that are not prime.",
+      "needs": ["number.primes.prime"],
+      "example": "7 divides 14 × 9 = 126, and it divides 14. But 6 divides 4 × 9 = 36 without dividing 4 or 9.",
+      "prompts": [
+        { "q": "5 divides a × b, and 5 does not divide a. What can you say?", "a": "5 divides b." },
+        { "q": "Find two numbers, neither divisible by 10, whose product is divisible by 10.", "a": "For example 2 and 5, with product 10. That is why the lemma needs a prime." }
+      ],
+      "anchors": [{ "decl": "TDLean.Core.EuclidCore.euclid", "from": "td" }]
+    },
+    {
+      "id": "number.primes.factorisation",
+      "big": "primes",
+      "name": "Unique factorisation",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Every whole number bigger than 1 is a product of primes in exactly one way, apart from the order.",
+      "needs": ["number.primes.euclid_lemma", "number.primes.smallest_factor"],
+      "example": "360 = 2 × 2 × 2 × 3 × 3 × 5, and no other list of primes multiplies to 360.",
+      "prompts": [
+        { "q": "Write 84 as a product of primes.", "a": "2 × 2 × 3 × 7.", "checks": [{ "expression": "2*2*3*7", "expected": "84" }] },
+        { "q": "Can a number be both 2 × 2 × 7 × 7 and 3 × something?", "a": "No. The prime factors are fixed, and 3 is not among 2, 2, 7, 7." }
+      ],
+      "anchors": [{ "decl": "TDLean.Core.EuclidCore.unique_factorisation", "from": "td" }, { "decl": "Nat.primeFactorsList_unique", "from": "mathlib" }]
+    },
+    {
+      "id": "number.modular.clock",
+      "big": "modular",
+      "name": "Clock arithmetic",
+      "kind": "definition",
+      "level": 1,
+      "idea": "Working modulo n means keeping only the remainder after dividing by n, like the hours on a clock with n hours.",
+      "needs": ["number.divisibility.remainder"],
+      "example": "Modulo 12, 9 + 5 = 2: five hours after 9 o'clock it is 2 o'clock.",
+      "prompts": [
+        { "q": "It is 10 o'clock. What time is it 50 hours later?", "a": "12 o'clock: 10 + 50 = 60, and 60 leaves 0 on dividing by 12, which on a clock is 12.", "checks": [{ "expression": "(10 + 50) % 12", "expected": "0" }] },
+        { "q": "Today is Monday. What day is it in 100 days?", "a": "Wednesday: 100 leaves 2 on dividing by 7.", "checks": [{ "expression": "100 % 7", "expected": "2" }] }
+      ],
+      "anchors": [{ "decl": "Nat.add_mod", "from": "mathlib" }]
+    },
+    {
+      "id": "number.modular.reduce_first",
+      "big": "modular",
+      "name": "Reduce first, then calculate",
+      "kind": "method",
+      "level": 2,
+      "idea": "To find the remainder of a sum or product, you can replace each number by its remainder first. This keeps huge calculations small.",
+      "needs": ["number.modular.clock"],
+      "example": "The remainder of 1001 × 1003 on dividing by 10 is the remainder of 1 × 3, which is 3.",
+      "prompts": [
+        { "q": "What is the last digit of 2347 × 5839?", "a": "3: the last digits are 7 and 9, and 7 × 9 = 63.", "checks": [{ "expression": "(2347 * 5839) % 10", "expected": "3" }] },
+        { "q": "What is the remainder of 2¹⁰⁰ on dividing by 3? Hint: 2 leaves remainder 2, so 2 × 2 leaves 1.", "a": "1: 2² leaves 1, so 2¹⁰⁰ = (2²)⁵⁰ leaves 1.", "checks": [{ "expression": "2^100 % 3", "expected": "1" }] }
+      ],
+      "anchors": [{ "decl": "Nat.mul_mod", "from": "mathlib" }]
+    },
+    {
+      "id": "number.modular.primes_mod_six",
+      "big": "modular",
+      "name": "Primes and multiples of 6",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Every prime bigger than 3 is one more or one less than a multiple of 6. The other remainders are divisible by 2 or 3.",
+      "needs": ["number.modular.clock", "number.primes.prime"],
+      "example": "29 = 30 − 1 and 37 = 36 + 1.",
+      "prompts": [
+        { "q": "Which remainders on dividing by 6 can a prime bigger than 3 have?", "a": "Only 1 and 5. Remainders 0, 2, 4 make it even, and 3 makes it divisible by 3." },
+        { "q": "Is every number of the form 6k + 1 prime?", "a": "No: 25 = 6 × 4 + 1 = 5 × 5. The rule only goes one way.", "checks": [{ "expression": "6*4 + 1", "expected": "25" }] }
+      ],
+      "anchors": [{ "decl": "TDLean.Symbols.Primes.prime_mod_six", "from": "td" }]
+    },
+    {
+      "id": "number.modular.inverse",
+      "big": "modular",
+      "name": "Dividing on a clock",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Modulo n you can divide by a number exactly when it is coprime to n: then some multiple of it leaves remainder 1.",
+      "needs": ["number.modular.clock", "number.divisibility.gcd"],
+      "example": "Modulo 7, 3 × 5 = 15 leaves 1, so dividing by 3 is multiplying by 5.",
+      "prompts": [
+        { "q": "Find a number that times 4 leaves remainder 1 on dividing by 9.", "a": "7, since 4 × 7 = 28 = 3 × 9 + 1.", "checks": [{ "expression": "4 * 7 % 9", "expected": "1" }] },
+        { "q": "Why is there no number that times 4 leaves remainder 1 on dividing by 10?", "a": "4 times anything is even, and an even number minus a multiple of 10 is still even, never 1.", "checks": [{ "expression": "gcd(4, 10)", "expected": "2" }] }
+      ],
+      "anchors": [{ "decl": "TDLean.NumberTheory.AdelicPadic.padic_inverse_iff", "from": "td" }]
+    },
+    {
+      "id": "number.modular.crt",
+      "big": "modular",
+      "name": "Two clocks tell you a third",
+      "kind": "fact",
+      "level": 3,
+      "idea": "If two numbers are coprime, knowing a number's remainders for each tells you its remainder for their product. This is the Chinese remainder theorem.",
+      "needs": ["number.modular.clock", "number.divisibility.gcd"],
+      "example": "A number that leaves 2 on dividing by 3 and 3 on dividing by 5 leaves 8 on dividing by 15.",
+      "prompts": [
+        { "q": "Find a number less than 12 that leaves 1 on dividing by 3 and 3 on dividing by 4.", "a": "7.", "checks": [{ "expression": "7 % 3", "expected": "1" }, { "expression": "7 % 4", "expected": "3" }] },
+        { "q": "Why does this need the two numbers to be coprime? Try remainders for 2 and 4.", "a": "A number leaving 1 on dividing by 2 and 2 on dividing by 4 cannot exist: the second makes it even. Shared factors make the clocks disagree." }
+      ],
+      "anchors": [{ "decl": "TDLean.NumberTheory.AdelicPadic.crt_adelic_iso_honest", "from": "td" }]
+    },
+    {
+      "id": "number.modular.fermat_little",
+      "big": "modular",
+      "name": "Fermat's little theorem",
+      "kind": "fact",
+      "level": 3,
+      "idea": "If p is prime and a is not a multiple of p, then a raised to the power p − 1 leaves remainder 1 on dividing by p.",
+      "needs": ["number.modular.reduce_first", "number.operations.powers", "number.primes.prime"],
+      "example": "3⁶ = 729 = 104 × 7 + 1, so it leaves 1 on dividing by 7.",
+      "prompts": [
+        { "q": "What is the remainder of 2¹⁰ on dividing by 11?", "a": "1, by Fermat: 11 is prime and 10 = 11 − 1.", "checks": [{ "expression": "2^10 % 11", "expected": "1" }] },
+        { "q": "What is the remainder of 5²⁴ on dividing by 13?", "a": "1: 5¹² leaves 1, so its square does too.", "checks": [{ "expression": "5^24 % 13", "expected": "1" }] }
+      ],
+      "anchors": [{ "decl": "TDLean.NumberTheory.RSA.pow_modEq_self_of_prime", "from": "td" }, { "decl": "ZMod.pow_card_sub_one_eq_one", "from": "mathlib" }]
+    },
+    {
+      "id": "number.fractions.equal_fractions",
+      "big": "fractions",
+      "name": "Equal fractions",
+      "kind": "fact",
+      "level": 1,
+      "idea": "Multiplying or dividing the top and bottom of a fraction by the same number gives the same amount. A fraction is in lowest terms when top and bottom are coprime.",
+      "needs": ["number.divisibility.gcd"],
+      "example": "6/8 = 3/4: halve the top and the bottom.",
+      "prompts": [
+        { "q": "Write 18/24 in lowest terms.", "a": "3/4, dividing top and bottom by 6.", "checks": [{ "expression": "gcd(18, 24)", "expected": "6" }] },
+        { "q": "Which is bigger, 5/8 or 3/5? Write both with bottom 40.", "a": "5/8 = 25/40 and 3/5 = 24/40, so 5/8 is bigger.", "checks": [{ "expression": "5 * 5", "expected": "25" }, { "expression": "3 * 8", "expected": "24" }] }
+      ],
+      "anchors": [{ "decl": "Rat.divInt_mul_right", "from": "mathlib" }]
+    },
+    {
+      "id": "number.fractions.adding",
+      "big": "fractions",
+      "name": "Adding fractions",
+      "kind": "method",
+      "level": 2,
+      "idea": "To add fractions, first rewrite them with a common bottom, then add the tops.",
+      "needs": ["number.fractions.equal_fractions", "number.divisibility.lcm"],
+      "example": "1/4 + 1/6 = 3/12 + 2/12 = 5/12.",
+      "prompts": [
+        { "q": "What is 1/3 + 1/5?", "a": "8/15: 5/15 + 3/15.", "checks": [{ "expression": "5 + 3", "expected": "8" }] },
+        { "q": "Someone says 1/2 + 1/3 = 2/5. How can you tell at once that this is wrong?", "a": "2/5 is less than 1/2, but adding 1/3 to 1/2 must give more than 1/2." }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "number.fractions.decimals",
+      "big": "fractions",
+      "name": "Decimals",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Every fraction is a decimal that either stops or repeats forever. It stops exactly when the bottom, in lowest terms, has no prime factors other than 2 and 5.",
+      "needs": ["number.fractions.equal_fractions", "number.primes.factorisation"],
+      "example": "3/8 = 0.375 stops; 1/3 = 0.333… and 1/7 = 0.142857142857… repeat.",
+      "prompts": [
+        { "q": "Does 7/20 give a stopping decimal?", "a": "Yes: 20 = 2 × 2 × 5, and 7/20 = 0.35." },
+        { "q": "Without dividing, will 1/12 stop or repeat?", "a": "Repeat: 12 = 2 × 2 × 3 has the prime factor 3." }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "number.systems.negatives",
+      "big": "systems",
+      "name": "Negative numbers",
+      "kind": "definition",
+      "level": 1,
+      "idea": "Negative numbers make every subtraction possible. A negative times a negative is positive, so that the rule for splitting products keeps working.",
+      "needs": ["number.operations.distributive"],
+      "example": "3 − 8 = −5, and (−2) × (−3) = 6.",
+      "prompts": [
+        { "q": "The temperature is −4 degrees and rises by 9. What is it now?", "a": "5 degrees." },
+        { "q": "Use (−1) × (1 + (−1)) = 0 to explain why (−1) × (−1) must be 1.", "a": "Splitting the product gives (−1) × 1 + (−1) × (−1) = 0, so (−1) × (−1) = 1." }
+      ],
+      "anchors": [{ "decl": "neg_mul_neg", "from": "mathlib" }]
+    },
+    {
+      "id": "number.systems.rationals_dense",
+      "big": "systems",
+      "name": "Between any two fractions",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Between any two different fractions there is another one, for example their average. So there is no next fraction after a given one.",
+      "needs": ["number.fractions.adding"],
+      "example": "Between 1/3 and 1/2 lies 5/12, their average.",
+      "prompts": [
+        { "q": "Find a fraction between 3/7 and 4/7.", "a": "7/14, which is 1/2, is the average. Any fraction from 6/14 to 8/14 strictly between works too." },
+        { "q": "What is the smallest fraction bigger than 0?", "a": "There is none: halving any positive fraction gives a smaller positive one." }
+      ],
+      "anchors": [{ "decl": "exists_rat_btwn", "from": "mathlib" }]
+    },
+    {
+      "id": "number.systems.sqrt_two",
+      "big": "systems",
+      "name": "The square root of 2 is not a fraction",
+      "kind": "fact",
+      "level": 2,
+      "idea": "No fraction squared gives exactly 2. Numbers like the square root of 2, which are not fractions, are called irrational.",
+      "needs": ["number.fractions.equal_fractions", "number.divisibility.even_odd"],
+      "example": "7/5 squared is 49/25, just under 2; 17/12 squared is 289/144, just over. None hits 2 exactly.",
+      "prompts": [
+        { "q": "If a/b in lowest terms squared equals 2, then a × a = 2 × b × b. Why must a be even?", "a": "a × a is even, and an odd number squared is odd, so a is even." },
+        { "q": "Is 1.4142 the square root of 2?", "a": "No, only close: 14142 × 14142 = 199996164, not 200000000. Every decimal that stops is a fraction, and no fraction works.", "checks": [{ "expression": "14142 * 14142", "expected": "199996164" }] }
+      ],
+      "anchors": [{ "decl": "irrational_sqrt_two", "from": "mathlib" }]
+    },
+    {
+      "id": "number.systems.imaginary",
+      "big": "systems",
+      "name": "The imaginary number i",
+      "kind": "definition",
+      "level": 3,
+      "idea": "No ordinary number squares to −1, so we invent one, called i. Numbers like 3 + 2i add and multiply by the usual rules, with i × i replaced by −1.",
+      "needs": ["number.systems.negatives", "number.operations.distributive"],
+      "example": "(1 + i) × (1 + i) = 1 + 2i + i × i = 2i.",
+      "prompts": [
+        { "q": "What is (2 + i) × (2 − i)?", "a": "4 − i × i = 4 + 1 = 5.", "checks": [{ "expression": "2*2 + 1*1", "expected": "5" }] },
+        { "q": "What are i³ and i⁴?", "a": "i³ = −i and i⁴ = 1." }
+      ],
+      "anchors": [{ "decl": "Complex.I_sq", "from": "mathlib" }, { "decl": "TDLean.Spectral.ComplexField.toComplex", "from": "td" }]
+    }
+  ]
+}

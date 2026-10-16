@@ -1,0 +1,1232 @@
+{
+  "area": "shape",
+  "imports": [
+    "Mathlib.Geometry.Euclidean.Triangle",
+    "Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine",
+    "Mathlib.Geometry.Euclidean.Angle.Unoriented.RightAngle",
+    "Mathlib.Geometry.Euclidean.Congruence",
+    "Mathlib.Geometry.Euclidean.Similarity",
+    "Mathlib.Geometry.Euclidean.Angle.Sphere",
+    "Mathlib.Analysis.Real.Pi.Bounds",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls",
+    "Mathlib.NumberTheory.PythagoreanTriples"
+  ],
+  "ideas": [
+    {
+      "id": "shape.measure.length",
+      "big": "measure",
+      "name": "Length and perimeter",
+      "kind": "definition",
+      "level": 1,
+      "idea": "Length measures how far it is along a line, counted in a chosen unit. The perimeter of a shape is the total length of its edges.",
+      "needs": [],
+      "example": "A rectangle 5 cm by 3 cm has perimeter 5 + 3 + 5 + 3 = 16 cm.",
+      "prompts": [
+        {
+          "q": "A square has sides of 7 m. What is its perimeter?",
+          "a": "28 m: four sides of 7.",
+          "checks": [
+            {
+              "expression": "4 * 7",
+              "expected": "28"
+            }
+          ]
+        },
+        {
+          "q": "A fence around a rectangular field is 50 m long and the field is 15 m wide. How long is the field?",
+          "a": "10 m: the two widths use 30 m, leaving 20 m for the two lengths.",
+          "checks": [
+            {
+              "expression": "(50 - 2*15) / 2",
+              "expected": "10"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Real.volume_Icc",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.measure.area_rectangle",
+      "big": "measure",
+      "name": "Area of a rectangle",
+      "kind": "fact",
+      "level": 1,
+      "idea": "Area counts how many unit squares fit inside a shape. A rectangle of length a and width b holds a × b unit squares.",
+      "needs": [
+        "number.operations.multiplication_rectangle"
+      ],
+      "example": "A floor 4 m by 6 m needs 24 tiles of one square metre.",
+      "prompts": [
+        {
+          "q": "A garden is 12 m long and 8 m wide. What is its area?",
+          "a": "96 square metres.",
+          "checks": [
+            {
+              "expression": "12 * 8",
+              "expected": "96"
+            }
+          ]
+        },
+        {
+          "q": "A rectangle has area 45 and one side 9. How long is the other side?",
+          "a": "5, because 9 × 5 = 45.",
+          "checks": [
+            {
+              "expression": "45 / 9",
+              "expected": "5"
+            }
+          ]
+        },
+        {
+          "q": "Two rectangles both have perimeter 20. Must they have the same area?",
+          "a": "No: 5 by 5 has area 25, but 9 by 1 has area 9.",
+          "checks": [
+            {
+              "expression": "5 * 5",
+              "expected": "25"
+            },
+            {
+              "expression": "9 * 1",
+              "expected": "9"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.measure.area_triangle",
+      "big": "measure",
+      "name": "Area of a triangle",
+      "kind": "fact",
+      "level": 1,
+      "idea": "A triangle has half the area of the rectangle around it: half the base times the height, where the height is measured straight up from the base.",
+      "needs": [
+        "shape.measure.area_rectangle"
+      ],
+      "example": "A triangle with base 10 and height 6 has area 10 × 6 ÷ 2 = 30.",
+      "prompts": [
+        {
+          "q": "What is the area of a triangle with base 8 and height 5?",
+          "a": "20.",
+          "checks": [
+            {
+              "expression": "8 * 5 / 2",
+              "expected": "20"
+            }
+          ]
+        },
+        {
+          "q": "Two triangles share the same base and their top corners lie on a line parallel to the base. Why do they have the same area?",
+          "a": "They have the same base and the same height, and area depends only on those."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.measure.volume_box",
+      "big": "measure",
+      "name": "Volume of a box",
+      "kind": "fact",
+      "level": 1,
+      "idea": "Volume counts how many unit cubes fit inside a solid. A box of length a, width b and height c holds a × b × c of them.",
+      "needs": [
+        "shape.measure.area_rectangle"
+      ],
+      "example": "A box 2 by 3 by 4 holds 24 unit cubes: four layers of 6.",
+      "prompts": [
+        {
+          "q": "A fish tank is 50 cm by 30 cm by 40 cm. How many cubic centimetres of water does it hold?",
+          "a": "60000.",
+          "checks": [
+            {
+              "expression": "50 * 30 * 40",
+              "expected": "60000"
+            }
+          ]
+        },
+        {
+          "q": "If you double every edge of a cube, how many times bigger is its volume?",
+          "a": "8 times, because 2 × 2 × 2 = 8.",
+          "checks": [
+            {
+              "expression": "2 * 2 * 2",
+              "expected": "8"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Real.volume_Icc_pi",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.measure.scaling",
+      "big": "measure",
+      "name": "Scaling lengths, areas and volumes",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Enlarging a shape by a factor k multiplies lengths by k, areas by k × k, and volumes by k × k × k.",
+      "needs": [
+        "shape.measure.volume_box"
+      ],
+      "example": "A photo enlarged to 3 times the width needs 9 times as much paper.",
+      "prompts": [
+        {
+          "q": "A map is drawn at 1 to 1000. A park on the map covers 6 square centimetres. How many square centimetres does it cover in reality?",
+          "a": "6000000: areas scale by 1000 × 1000.",
+          "checks": [
+            {
+              "expression": "6 * 1000 * 1000",
+              "expected": "6000000"
+            }
+          ]
+        },
+        {
+          "q": "A statue is a copy of a small model, 5 times as tall. How many times as much bronze does it need?",
+          "a": "125 times, because volume scales by 5 × 5 × 5.",
+          "checks": [
+            {
+              "expression": "5^3",
+              "expected": "125"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.angles.angle",
+      "big": "angles",
+      "name": "Angle as turning",
+      "kind": "definition",
+      "level": 1,
+      "idea": "An angle measures how much you turn. A full turn is 360 degrees, a half turn 180 and a quarter turn, a right angle, 90.",
+      "needs": [],
+      "example": "Turning from facing north to facing east is a right angle, 90 degrees.",
+      "prompts": [
+        {
+          "q": "How many degrees does the minute hand of a clock turn in 20 minutes?",
+          "a": "120: a third of a full turn.",
+          "checks": [
+            {
+              "expression": "360 / 3",
+              "expected": "120"
+            }
+          ]
+        },
+        {
+          "q": "You face east and turn 270 degrees clockwise. Which way do you face now?",
+          "a": "North: three quarter turns clockwise from east go south, west, north."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.angles.straight_line",
+      "big": "angles",
+      "name": "Angles on a straight line",
+      "kind": "fact",
+      "level": 1,
+      "idea": "The angles on one side of a straight line add up to 180 degrees, and the angles all the way around a point add up to 360.",
+      "needs": [
+        "shape.angles.angle"
+      ],
+      "example": "If a line meets another and makes 65 degrees on one side, the angle beside it is 115.",
+      "prompts": [
+        {
+          "q": "Two angles side by side make a straight line. One is 38 degrees. What is the other?",
+          "a": "142 degrees.",
+          "checks": [
+            {
+              "expression": "180 - 38",
+              "expected": "142"
+            }
+          ]
+        },
+        {
+          "q": "Five equal angles fit exactly around a point. How big is each?",
+          "a": "72 degrees.",
+          "checks": [
+            {
+              "expression": "360 / 5",
+              "expected": "72"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "EuclideanGeometry.angle_add_angle_eq_pi_of_angle_eq_pi",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.angles.vertical",
+      "big": "angles",
+      "name": "Opposite angles",
+      "kind": "fact",
+      "level": 1,
+      "idea": "When two straight lines cross, the angles opposite each other are equal.",
+      "needs": [
+        "shape.angles.straight_line"
+      ],
+      "example": "Two roads cross at 70 degrees: the opposite corner is also 70, and the other two corners are 110 each.",
+      "prompts": [
+        {
+          "q": "Two lines cross and one of the four angles is 25 degrees. What are the other three?",
+          "a": "25, 155 and 155.",
+          "checks": [
+            {
+              "expression": "180 - 25",
+              "expected": "155"
+            }
+          ]
+        },
+        {
+          "q": "Why are opposite angles equal? Use angles on a straight line.",
+          "a": "Each of the two opposite angles adds with the same neighbouring angle to make 180, so they must be equal."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.angles.parallel",
+      "big": "angles",
+      "name": "Parallel lines",
+      "kind": "fact",
+      "level": 2,
+      "idea": "When a line crosses two parallel lines, it makes the same angles with each of them.",
+      "needs": [
+        "shape.angles.vertical"
+      ],
+      "example": "Railway sleepers crossing two parallel rails meet both rails at the same angle.",
+      "prompts": [
+        {
+          "q": "A line crosses two parallel lines, making 50 degrees with the first. What angles does it make with the second?",
+          "a": "50 and 130 degrees, the same as with the first.",
+          "checks": [
+            {
+              "expression": "180 - 50",
+              "expected": "130"
+            }
+          ]
+        },
+        {
+          "q": "A line crosses two lines and makes 60 degrees with one and 62 with the other, measured the same way. Are the lines parallel?",
+          "a": "No. Parallel lines would give equal angles, so the two lines will eventually meet."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.angles.triangle_sum",
+      "big": "angles",
+      "name": "The angles of a triangle",
+      "kind": "fact",
+      "level": 1,
+      "idea": "The three angles of any triangle add up to 180 degrees.",
+      "needs": [
+        "shape.angles.parallel"
+      ],
+      "example": "A triangle with angles 50 and 60 degrees has third angle 70.",
+      "prompts": [
+        {
+          "q": "A triangle has angles of 90 and 35 degrees. What is the third?",
+          "a": "55 degrees.",
+          "checks": [
+            {
+              "expression": "180 - 90 - 35",
+              "expected": "55"
+            }
+          ]
+        },
+        {
+          "q": "Can a triangle have two right angles?",
+          "a": "No: two right angles already make 180, leaving nothing for the third angle."
+        },
+        {
+          "q": "Draw a line through the top corner parallel to the base. How does that show the angles add to 180?",
+          "a": "The two bottom angles reappear at the top, beside the top angle, and the three together lie along a straight line."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "EuclideanGeometry.angle_add_angle_add_angle_eq_pi",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.triangles.isosceles",
+      "big": "triangles",
+      "name": "Isosceles triangles",
+      "kind": "fact",
+      "level": 1,
+      "idea": "A triangle with two equal sides has two equal angles, the ones opposite those sides.",
+      "needs": [
+        "shape.angles.triangle_sum"
+      ],
+      "example": "If two sides are equal and the angle between them is 40 degrees, the other two angles are 70 each.",
+      "prompts": [
+        {
+          "q": "An isosceles triangle has one angle of 100 degrees. What are the other two?",
+          "a": "40 each: they are equal and share the remaining 80.",
+          "checks": [
+            {
+              "expression": "(180 - 100) / 2",
+              "expected": "40"
+            }
+          ]
+        },
+        {
+          "q": "What are the angles of a triangle with all three sides equal?",
+          "a": "60 degrees each: all angles are equal and add to 180.",
+          "checks": [
+            {
+              "expression": "180 / 3",
+              "expected": "60"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "EuclideanGeometry.angle_eq_angle_of_dist_eq",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.triangles.inequality",
+      "big": "triangles",
+      "name": "The triangle inequality",
+      "kind": "fact",
+      "level": 1,
+      "idea": "Any one side of a triangle is shorter than the other two put together: going straight is never longer than going round.",
+      "needs": [
+        "shape.measure.length"
+      ],
+      "example": "Sticks of 2, 3 and 6 cm cannot make a triangle, because 2 + 3 is less than 6.",
+      "prompts": [
+        {
+          "q": "Can sticks of 4, 5 and 10 cm make a triangle?",
+          "a": "No: 4 + 5 = 9 is less than 10.",
+          "checks": [
+            {
+              "expression": "4 + 5",
+              "expected": "9"
+            }
+          ]
+        },
+        {
+          "q": "Two sides of a triangle are 7 and 3. What lengths can the third side have?",
+          "a": "Anything more than 4 and less than 10.",
+          "checks": [
+            {
+              "expression": "7 - 3",
+              "expected": "4"
+            },
+            {
+              "expression": "7 + 3",
+              "expected": "10"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "dist_triangle",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.triangles.congruent",
+      "big": "triangles",
+      "name": "Congruent triangles",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Two triangles are congruent, exactly the same shape and size, if their three sides match. Two sides and the angle between them also suffice.",
+      "needs": [
+        "shape.triangles.inequality",
+        "shape.angles.triangle_sum"
+      ],
+      "example": "A triangle of rods 3, 4 and 5 long cannot wobble: those three lengths fix its shape, which is why frames are built from triangles.",
+      "prompts": [
+        {
+          "q": "Why are bridges and roof frames built from triangles rather than squares?",
+          "a": "Three side lengths fix a triangle's shape, so it cannot bend. A square with the same sides can squash into a diamond."
+        },
+        {
+          "q": "Two triangles have the same three angles. Must they be congruent?",
+          "a": "No: one can be a larger copy of the other. Matching angles gives the same shape, not the same size."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "EuclideanGeometry.side_side_side",
+          "from": "mathlib"
+        },
+        {
+          "decl": "EuclideanGeometry.side_angle_side",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.triangles.similar",
+      "big": "triangles",
+      "name": "Similar triangles",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Triangles with the same angles are similar: one is a scaled copy of the other, so their sides are in the same ratio.",
+      "needs": [
+        "shape.triangles.congruent",
+        "shape.measure.scaling",
+        "number.fractions.equal_fractions"
+      ],
+      "example": "A 2 m pole casts a 3 m shadow while a tree casts a 15 m shadow. The tree is 10 m tall.",
+      "prompts": [
+        {
+          "q": "A 1 m stick casts a 2 m shadow. At the same moment a building casts a 40 m shadow. How tall is it?",
+          "a": "20 m: the sun makes the same angles, so the triangles are similar.",
+          "checks": [
+            {
+              "expression": "40 / 2",
+              "expected": "20"
+            }
+          ]
+        },
+        {
+          "q": "A triangle has sides 3, 4, 5. A similar triangle has shortest side 12. What are its other sides?",
+          "a": "16 and 20: every side is multiplied by 4.",
+          "checks": [
+            {
+              "expression": "4 * 4",
+              "expected": "16"
+            },
+            {
+              "expression": "5 * 4",
+              "expected": "20"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "EuclideanGeometry.similar_of_angle_angle",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.triangles.pythagoras",
+      "big": "triangles",
+      "name": "Pythagoras' theorem",
+      "kind": "fact",
+      "level": 2,
+      "idea": "In a right-angled triangle, the square on the longest side equals the sum of the squares on the other two. It also works backwards: if the squares add up, the angle is right.",
+      "needs": [
+        "shape.triangles.congruent",
+        "shape.measure.area_rectangle",
+        "number.operations.powers"
+      ],
+      "example": "A triangle with sides 3, 4 and 5 is right-angled, because 9 + 16 = 25.",
+      "prompts": [
+        {
+          "q": "A ladder 13 m long reaches 12 m up a wall. How far is its foot from the wall?",
+          "a": "5 m: 13 × 13 − 12 × 12 = 25, which is 5 × 5.",
+          "checks": [
+            {
+              "expression": "13^2 - 12^2",
+              "expected": "25"
+            }
+          ]
+        },
+        {
+          "q": "Is a triangle with sides 6, 8 and 11 right-angled?",
+          "a": "No: 36 + 64 = 100, but 11 × 11 = 121.",
+          "checks": [
+            {
+              "expression": "6^2 + 8^2",
+              "expected": "100"
+            },
+            {
+              "expression": "11^2",
+              "expected": "121"
+            }
+          ]
+        },
+        {
+          "q": "How long is the diagonal of a rectangle 8 by 15?",
+          "a": "17, since 64 + 225 = 289 = 17 × 17.",
+          "checks": [
+            {
+              "expression": "8^2 + 15^2",
+              "expected": "289"
+            },
+            {
+              "expression": "17^2",
+              "expected": "289"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.triangles.pythagorean_triples",
+      "big": "triangles",
+      "name": "Whole-number right triangles",
+      "kind": "fact",
+      "level": 3,
+      "idea": "Right triangles with whole-number sides, like 3, 4, 5, are called Pythagorean triples. Every one comes from a simple recipe: pick two whole numbers m bigger than n, and take m² − n², 2mn and m² + n², or a multiple of these.",
+      "needs": [
+        "shape.triangles.pythagoras"
+      ],
+      "example": "m = 3, n = 2 gives 5, 12 and 13, and 25 + 144 = 169.",
+      "prompts": [
+        {
+          "q": "Use the recipe with m = 4 and n = 1. What triangle do you get?",
+          "a": "15, 8 and 17: 225 + 64 = 289.",
+          "checks": [
+            {
+              "expression": "4^2 - 1^2",
+              "expected": "15"
+            },
+            {
+              "expression": "2*4*1",
+              "expected": "8"
+            },
+            {
+              "expression": "4^2 + 1^2",
+              "expected": "17"
+            },
+            {
+              "expression": "15^2 + 8^2",
+              "expected": "289"
+            }
+          ]
+        },
+        {
+          "q": "Is 20, 21, 29 a Pythagorean triple?",
+          "a": "Yes: 400 + 441 = 841 = 29 × 29. It comes from m = 5, n = 2.",
+          "checks": [
+            {
+              "expression": "20^2 + 21^2",
+              "expected": "841"
+            },
+            {
+              "expression": "29^2",
+              "expected": "841"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "PythagoreanTriple.classification",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.triangles.law_of_cosines",
+      "big": "triangles",
+      "name": "When the angle is not right",
+      "kind": "fact",
+      "level": 3,
+      "idea": "If the angle between two sides is bigger than a right angle, the third side squared is more than the sum of their squares; if smaller, it is less. The law of cosines says exactly by how much.",
+      "needs": [
+        "shape.triangles.pythagoras"
+      ],
+      "example": "Sides 3 and 4 with an angle wider than 90 degrees between them give a third side longer than 5.",
+      "prompts": [
+        {
+          "q": "A triangle has sides 4, 5 and 7. Is the angle opposite the 7 more or less than a right angle?",
+          "a": "More: 16 + 25 = 41 is less than 49.",
+          "checks": [
+            {
+              "expression": "4^2 + 5^2",
+              "expected": "41"
+            },
+            {
+              "expression": "7^2",
+              "expected": "49"
+            }
+          ]
+        },
+        {
+          "q": "A triangle has sides 5, 6 and 7. Is it acute, with all angles less than 90?",
+          "a": "Yes: even for the longest side, 25 + 36 = 61 is more than 49.",
+          "checks": [
+            {
+              "expression": "5^2 + 6^2",
+              "expected": "61"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.circles.parts",
+      "big": "circles",
+      "name": "Parts of a circle",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A circle is all the points at the same distance, the radius, from a centre. The diameter goes straight across through the centre and is twice the radius.",
+      "needs": [
+        "shape.measure.length"
+      ],
+      "example": "A wheel with radius 30 cm has diameter 60 cm.",
+      "prompts": [
+        {
+          "q": "A round table is 1 m 40 cm across. What is its radius?",
+          "a": "70 cm.",
+          "checks": [
+            {
+              "expression": "140 / 2",
+              "expected": "70"
+            }
+          ]
+        },
+        {
+          "q": "You tie a goat to a post with a 5 m rope. What shape does it graze?",
+          "a": "A disc of radius 5 m around the post: all points at most 5 m away."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.circles.pi",
+      "big": "circles",
+      "name": "The number pi",
+      "kind": "definition",
+      "level": 1,
+      "idea": "For every circle, the distance around it divided by the distance across is the same number, called pi, a little more than 3.14.",
+      "needs": [
+        "shape.circles.parts"
+      ],
+      "example": "A wheel 1 m across rolls about 3.14 m in one turn.",
+      "prompts": [
+        {
+          "q": "Roughly how far around is a circular pond 10 m across?",
+          "a": "About 31.4 m: pi times 10."
+        },
+        {
+          "q": "A hexagon drawn inside a circle has perimeter 6 radii, which is 3 diameters. What does that tell you about pi?",
+          "a": "The circle is longer than the hexagon, so pi is more than 3."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Real.pi_gt_three",
+          "from": "mathlib"
+        },
+        {
+          "decl": "Real.pi_gt_d2",
+          "from": "mathlib"
+        },
+        {
+          "decl": "Real.pi_lt_d2",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.circles.area",
+      "big": "circles",
+      "name": "Area of a circle",
+      "kind": "fact",
+      "level": 2,
+      "idea": "A disc of radius r has area pi × r × r. Cut it into thin slices and rearrange them: they nearly form a rectangle, half the circumference long and r high.",
+      "needs": [
+        "shape.circles.pi",
+        "shape.measure.area_rectangle"
+      ],
+      "example": "A pizza of radius 10 cm has area about 314 square centimetres.",
+      "prompts": [
+        {
+          "q": "One pizza has radius 15 cm; two smaller ones have radius 10 cm each. Which gives more pizza?",
+          "a": "The big one: 225 × pi against 2 × 100 × pi = 200 × pi.",
+          "checks": [
+            {
+              "expression": "15^2",
+              "expected": "225"
+            },
+            {
+              "expression": "2 * 10^2",
+              "expected": "200"
+            }
+          ]
+        },
+        {
+          "q": "If you double the radius of a circle, what happens to its area?",
+          "a": "It becomes 4 times as big, because the radius is squared."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "EuclideanSpace.volume_ball_fin_two",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.circles.thales",
+      "big": "circles",
+      "name": "The angle in a semicircle",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Pick any point on a circle and join it to the two ends of a diameter: the angle you make there is always a right angle. This is Thales' theorem.",
+      "needs": [
+        "shape.circles.parts",
+        "shape.triangles.isosceles"
+      ],
+      "example": "A set square placed with its right-angle corner on a circle always has its two edges passing through the ends of a diameter.",
+      "prompts": [
+        {
+          "q": "How can you find the centre of a round plate using only the corner of a sheet of paper?",
+          "a": "Put the corner on the rim and mark where the edges cross the rim: that is a diameter. Do it twice; the diameters cross at the centre."
+        },
+        {
+          "q": "Join the centre to the point on the circle. Why does that split the triangle into two isosceles triangles?",
+          "a": "All three lines from the centre are radii, so they are equal. The angles then add up to make the angle at the point half of 180, which is 90."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "EuclideanGeometry.Sphere.thales_theorem",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.circles.inscribed_angle",
+      "big": "circles",
+      "name": "Angles at the centre and the edge",
+      "kind": "fact",
+      "level": 3,
+      "idea": "The angle an arc makes at the centre of a circle is twice the angle it makes at any point on the rest of the circle.",
+      "needs": [
+        "shape.circles.thales"
+      ],
+      "example": "If two points on a circle make a 100 degree angle at the centre, they make 50 degrees at every point on the far side.",
+      "prompts": [
+        {
+          "q": "Two points on a circle make an angle of 35 degrees at a point on the circle. What angle do they make at the centre?",
+          "a": "70 degrees.",
+          "checks": [
+            {
+              "expression": "2 * 35",
+              "expected": "70"
+            }
+          ]
+        },
+        {
+          "q": "How does this explain the angle in a semicircle?",
+          "a": "A diameter makes 180 degrees at the centre, so it makes half of that, 90, at the edge."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "EuclideanGeometry.Sphere.oangle_center_eq_two_zsmul_oangle",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.polygons.polygon",
+      "big": "polygons",
+      "name": "Polygons",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A polygon is a flat shape made of straight sides joined end to end. It is regular when all its sides and all its angles are equal.",
+      "needs": [
+        "shape.angles.angle"
+      ],
+      "example": "A square is a regular polygon with 4 sides; a rectangle that is not square is a polygon but not regular.",
+      "prompts": [
+        {
+          "q": "Is a rhombus, with four equal sides, always a regular polygon?",
+          "a": "No: its angles need not be equal. Only the square is a regular four-sided shape."
+        },
+        {
+          "q": "What is a polygon with 6 sides called, and where might you see a regular one?",
+          "a": "A hexagon; the cells of a honeycomb."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.polygons.angle_sum",
+      "big": "polygons",
+      "name": "Angles of a polygon",
+      "kind": "fact",
+      "level": 2,
+      "idea": "A polygon with n sides can be cut into n − 2 triangles from one corner, so its angles add up to (n − 2) × 180 degrees.",
+      "needs": [
+        "shape.polygons.polygon",
+        "shape.angles.triangle_sum"
+      ],
+      "example": "A pentagon splits into 3 triangles, so its angles add to 540 degrees.",
+      "prompts": [
+        {
+          "q": "What do the angles of a hexagon add up to?",
+          "a": "720 degrees: 4 triangles.",
+          "checks": [
+            {
+              "expression": "(6 - 2) * 180",
+              "expected": "720"
+            }
+          ]
+        },
+        {
+          "q": "How big is each angle of a regular octagon?",
+          "a": "135 degrees: 1080 shared among 8.",
+          "checks": [
+            {
+              "expression": "(8 - 2) * 180 / 8",
+              "expected": "135"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.polygons.exterior",
+      "big": "polygons",
+      "name": "Walking round a polygon",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Walk round any polygon that bulges outwards, turning at each corner. By the time you are back you have turned exactly once, so the turns add to 360 degrees.",
+      "needs": [
+        "shape.polygons.polygon",
+        "shape.angles.straight_line"
+      ],
+      "example": "Walking round a square you turn 90 degrees four times, which is 360.",
+      "prompts": [
+        {
+          "q": "A regular polygon makes you turn 24 degrees at each corner. How many sides does it have?",
+          "a": "15, because 360 ÷ 24 = 15.",
+          "checks": [
+            {
+              "expression": "360 / 24",
+              "expected": "15"
+            }
+          ]
+        },
+        {
+          "q": "At each corner of a regular pentagon, how much do you turn, and what is the inside angle?",
+          "a": "You turn 72 degrees, so the inside angle is 180 − 72 = 108.",
+          "checks": [
+            {
+              "expression": "360 / 5",
+              "expected": "72"
+            },
+            {
+              "expression": "180 - 72",
+              "expected": "108"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.polygons.tiling",
+      "big": "polygons",
+      "name": "Which regular shapes tile",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Copies of one regular polygon can cover a floor without gaps only if its angle divides 360 exactly. That happens only for triangles, squares and hexagons.",
+      "needs": [
+        "shape.polygons.angle_sum"
+      ],
+      "example": "Hexagons have angles of 120 degrees, and three meet neatly at each corner.",
+      "prompts": [
+        {
+          "q": "Why can regular pentagons not tile a floor?",
+          "a": "Each angle is 108 degrees, and 360 is not a whole number of 108s: three leave a gap, four overlap.",
+          "checks": [
+            {
+              "expression": "3 * 108",
+              "expected": "324"
+            },
+            {
+              "expression": "4 * 108",
+              "expected": "432"
+            }
+          ]
+        },
+        {
+          "q": "How many squares meet at each corner of a square tiling, and how many triangles in a triangle tiling?",
+          "a": "4 squares, since 4 × 90 = 360, and 6 triangles, since 6 × 60 = 360.",
+          "checks": [
+            {
+              "expression": "4 * 90",
+              "expected": "360"
+            },
+            {
+              "expression": "6 * 60",
+              "expected": "360"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.solids.faces_edges",
+      "big": "solids",
+      "name": "Faces, edges and corners",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A solid with flat faces, a polyhedron, has faces, edges where two faces meet, and corners, called vertices, where edges meet.",
+      "needs": [
+        "shape.polygons.polygon"
+      ],
+      "example": "A cube has 6 square faces, 12 edges and 8 corners.",
+      "prompts": [
+        {
+          "q": "How many faces, edges and corners does a square-based pyramid have?",
+          "a": "5 faces, 8 edges and 5 corners."
+        },
+        {
+          "q": "Each face of a cube has 4 edges, and each edge is shared by 2 faces. Use this to count the edges.",
+          "a": "6 × 4 ÷ 2 = 12.",
+          "checks": [
+            {
+              "expression": "6 * 4 / 2",
+              "expected": "12"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.solids.euler_formula",
+      "big": "solids",
+      "name": "Euler's formula",
+      "kind": "fact",
+      "level": 2,
+      "idea": "For any polyhedron without holes, the number of corners minus the number of edges plus the number of faces is always 2.",
+      "needs": [
+        "shape.solids.faces_edges"
+      ],
+      "example": "Cube: 8 − 12 + 6 = 2. Triangular prism: 6 − 9 + 5 = 2.",
+      "prompts": [
+        {
+          "q": "A solid has 12 corners and 30 edges. How many faces does it have?",
+          "a": "20, since 12 − 30 + 20 = 2.",
+          "checks": [
+            {
+              "expression": "2 - 12 + 30",
+              "expected": "20"
+            }
+          ]
+        },
+        {
+          "q": "Check Euler's formula for a square-based pyramid.",
+          "a": "5 − 8 + 5 = 2.",
+          "checks": [
+            {
+              "expression": "5 - 8 + 5",
+              "expected": "2"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.solids.platonic",
+      "big": "solids",
+      "name": "The five regular solids",
+      "kind": "fact",
+      "level": 2,
+      "idea": "There are exactly five solids whose faces are identical regular polygons with the same number meeting at every corner: the tetrahedron, cube, octahedron, dodecahedron and icosahedron.",
+      "needs": [
+        "shape.solids.faces_edges",
+        "shape.polygons.angle_sum"
+      ],
+      "example": "Dice for games come in these five shapes, with 4, 6, 8, 12 and 20 faces.",
+      "prompts": [
+        {
+          "q": "At a corner of a regular solid, the face angles must add to less than 360 degrees. Why can no regular solid have hexagon faces?",
+          "a": "At least three faces meet at a corner, and three hexagon angles already make 3 × 120 = 360, which lies flat.",
+          "checks": [
+            {
+              "expression": "3 * 120",
+              "expected": "360"
+            }
+          ]
+        },
+        {
+          "q": "How many faces does each of the five regular solids have?",
+          "a": "4, 6, 8, 12 and 20."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.solids.sphere",
+      "big": "solids",
+      "name": "Volume of a ball",
+      "kind": "fact",
+      "level": 3,
+      "idea": "A ball of radius r has volume four thirds of pi times r cubed, exactly two thirds of the cylinder that just contains it.",
+      "needs": [
+        "shape.circles.area",
+        "shape.measure.scaling"
+      ],
+      "example": "Archimedes was so proud of the two-thirds discovery that he asked for a sphere in a cylinder on his tomb.",
+      "prompts": [
+        {
+          "q": "A ball has twice the radius of another. How many times the volume?",
+          "a": "8 times, because volume grows with the cube of the radius.",
+          "checks": [
+            {
+              "expression": "2^3",
+              "expected": "8"
+            }
+          ]
+        },
+        {
+          "q": "A ball fits exactly inside a cylinder. What fraction of the cylinder does it fill?",
+          "a": "Two thirds."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "EuclideanSpace.volume_ball_fin_three",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "shape.geometries.axioms",
+      "big": "geometries",
+      "name": "Geometry from a few rules",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Euclid built geometry from a handful of starting rules, such as: through two points there is exactly one line. Everything else is proved from these.",
+      "needs": [
+        "shape.angles.triangle_sum",
+        "reasoning.foundations.axioms"
+      ],
+      "example": "The angle sum of a triangle is proved from Euclid's rule about parallel lines, not measured.",
+      "prompts": [
+        {
+          "q": "Why does a mathematician prove that the angles of a triangle add to 180 instead of measuring many triangles?",
+          "a": "Measuring only shows it is close for the triangles you tried. A proof from the rules shows it holds exactly for every triangle."
+        },
+        {
+          "q": "What is Euclid's rule about parallel lines?",
+          "a": "Through a point not on a line there is exactly one line parallel to it."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "shape.geometries.fano",
+      "big": "geometries",
+      "name": "A geometry with seven points",
+      "kind": "fact",
+      "level": 2,
+      "idea": "The Fano plane has only 7 points and 7 lines, with 3 points on each line, yet it obeys rules like ordinary geometry: any two points lie on exactly one line. Unlike the ordinary plane, any two lines meet; there are no parallel lines.",
+      "needs": [
+        "shape.geometries.axioms"
+      ],
+      "example": "Every pair of the 7 points shares exactly one of the 7 lines.",
+      "prompts": [
+        {
+          "q": "In the Fano plane, how many pairs of points are there, and how many pairs does each line contain?",
+          "a": "21 pairs of points, and each line of 3 points has 3 pairs. 7 lines × 3 pairs = 21, so every pair is on exactly one line.",
+          "checks": [
+            {
+              "expression": "binom(7, 2)",
+              "expected": "21"
+            },
+            {
+              "expression": "7 * binom(3, 2)",
+              "expected": "21"
+            }
+          ]
+        },
+        {
+          "q": "Which rule of ordinary geometry fails in the Fano plane?",
+          "a": "The parallel rule: in the Fano plane any two lines meet in exactly one point."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Symbols.Fano.two_points_one_line",
+          "from": "td"
+        },
+        {
+          "decl": "TDLean.Symbols.Fano.two_lines_one_point",
+          "from": "td"
+        },
+        {
+          "decl": "TDLean.Symbols.Fano.counts",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "shape.geometries.sphere_triangles",
+      "big": "geometries",
+      "name": "Triangles on a sphere",
+      "kind": "fact",
+      "level": 3,
+      "idea": "On a curved surface like the Earth, the straightest paths are great circles, and the angles of a triangle add up to more than 180 degrees.",
+      "needs": [
+        "shape.geometries.axioms",
+        "shape.angles.triangle_sum"
+      ],
+      "example": "Walk from the North Pole down to the equator, a quarter of the way along it, and back up: every corner is a right angle, 270 degrees in all.",
+      "prompts": [
+        {
+          "q": "What do the angles of the North Pole triangle with three right angles add up to?",
+          "a": "270 degrees.",
+          "checks": [
+            {
+              "expression": "3 * 90",
+              "expected": "270"
+            }
+          ]
+        },
+        {
+          "q": "Two lines of longitude both cross the equator at right angles. Are they parallel?",
+          "a": "No: they meet at the poles. On a sphere there are no parallel straight lines."
+        }
+      ],
+      "anchors": []
+    }
+  ]
+}

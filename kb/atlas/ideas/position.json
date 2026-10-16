@@ -1,0 +1,1301 @@
+{
+  "area": "position",
+  "imports": [
+    "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Analysis.Normed.MulAction",
+    "Mathlib.Analysis.Normed.Affine.AddTorsor",
+    "Mathlib.Geometry.Euclidean.Angle.Unoriented.RightAngle",
+    "Mathlib.Analysis.Complex.Norm",
+    "Mathlib.Analysis.Complex.Trigonometric",
+    "Mathlib.Data.Complex.Basic",
+    "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
+    "Mathlib.Combinatorics.SimpleGraph.Trails",
+    "Mathlib.Combinatorics.SimpleGraph.Acyclic"
+  ],
+  "ideas": [
+    {
+      "id": "position.coordinates.number_line",
+      "big": "coordinates",
+      "name": "The number line",
+      "kind": "definition",
+      "level": 1,
+      "idea": "Every number has a place on a line: zero in the middle, positive numbers to the right, negative numbers to the left. Further right means bigger.",
+      "needs": [
+        "number.systems.negatives"
+      ],
+      "example": "On the number line −3 sits three steps left of 0, so −3 is smaller than −1.",
+      "prompts": [
+        {
+          "q": "Which is bigger, −7 or −2? Picture the number line.",
+          "a": "−2: it is further to the right."
+        },
+        {
+          "q": "Which number is halfway between −4 and 10 on the number line?",
+          "a": "3: it is 7 steps from each.",
+          "checks": [
+            {
+              "expression": "(-4 + 10) / 2",
+              "expected": "3"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.coordinates.distance_on_line",
+      "big": "coordinates",
+      "name": "Distance on a line",
+      "kind": "fact",
+      "level": 1,
+      "idea": "The distance between two numbers on the line is the bigger minus the smaller. Written with absolute value, it is the size of their difference, ignoring the sign.",
+      "needs": [
+        "position.coordinates.number_line"
+      ],
+      "example": "The distance from −3 to 5 is 5 − (−3) = 8.",
+      "prompts": [
+        {
+          "q": "A diver is 12 metres below sea level and a bird is 30 metres above it. How far apart are they?",
+          "a": "42 metres: 30 − (−12).",
+          "checks": [
+            {
+              "expression": "30 - (-12)",
+              "expected": "42"
+            }
+          ]
+        },
+        {
+          "q": "Is the distance from 9 to 4 the same as from 4 to 9?",
+          "a": "Yes, 5 either way. Distance does not depend on the direction you measure.",
+          "checks": [
+            {
+              "expression": "abs(9 - 4)",
+              "expected": "5"
+            },
+            {
+              "expression": "abs(4 - 9)",
+              "expected": "5"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Real.dist_eq",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.coordinates.plane",
+      "big": "coordinates",
+      "name": "Coordinates in the plane",
+      "kind": "definition",
+      "level": 1,
+      "idea": "Two number lines crossing at right angles name every point of a flat plane with a pair of numbers: first how far across, then how far up.",
+      "needs": [
+        "position.coordinates.number_line"
+      ],
+      "example": "The point (3, −2) is 3 steps right of the centre and 2 steps down.",
+      "prompts": [
+        {
+          "q": "Are (2, 5) and (5, 2) the same point?",
+          "a": "No. The first is 2 across and 5 up, the second 5 across and 2 up. Order matters."
+        },
+        {
+          "q": "Start at (1, 4), move 3 left and 6 down. Where are you?",
+          "a": "At (−2, −2).",
+          "checks": [
+            {
+              "expression": "1 - 3",
+              "expected": "-2"
+            },
+            {
+              "expression": "4 - 6",
+              "expected": "-2"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.coordinates.quadrants",
+      "big": "coordinates",
+      "name": "Signs tell you the quarter",
+      "kind": "fact",
+      "level": 1,
+      "idea": "The two axes cut the plane into four quarters. The signs of a point's two coordinates tell you which quarter it is in.",
+      "needs": [
+        "position.coordinates.plane"
+      ],
+      "example": "(−4, 3) has a negative first number and a positive second one, so it is in the upper left quarter.",
+      "prompts": [
+        {
+          "q": "In which quarter is (5, −1)?",
+          "a": "Lower right: right of the vertical axis, below the horizontal one."
+        },
+        {
+          "q": "A point is in the lower left quarter. What can you say about its coordinates?",
+          "a": "Both are negative."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.coordinates.three_d",
+      "big": "coordinates",
+      "name": "Three coordinates for space",
+      "kind": "definition",
+      "level": 2,
+      "idea": "A point in space needs three numbers: across, up, and towards you. In general, the number of coordinates you need is the dimension.",
+      "needs": [
+        "position.coordinates.plane"
+      ],
+      "example": "A corner of a room can be the origin; a lamp at (2, 3, 1) is 2 metres along one wall, 3 along the other, and 1 metre up.",
+      "prompts": [
+        {
+          "q": "How many numbers do you need to say where a plane is in the sky?",
+          "a": "Three: two for its position over the ground and one for its height."
+        },
+        {
+          "q": "How many corners does a cube with corners at coordinates made of 0s and 1s have?",
+          "a": "8: each of the three coordinates can be 0 or 1, and 2 × 2 × 2 = 8.",
+          "checks": [
+            {
+              "expression": "2^3",
+              "expected": "8"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.distance.grid_distance",
+      "big": "distance",
+      "name": "Walking along a grid",
+      "kind": "fact",
+      "level": 1,
+      "idea": "On a city grid you can only walk along streets, so the walking distance between two points is the distance across plus the distance up.",
+      "needs": [
+        "position.coordinates.plane",
+        "position.coordinates.distance_on_line"
+      ],
+      "example": "From (1, 2) to (4, 6) on a grid you walk 3 across and 4 up: 7 blocks.",
+      "prompts": [
+        {
+          "q": "How many blocks do you walk from (−2, 1) to (3, −3) along the grid?",
+          "a": "9: 5 across and 4 down.",
+          "checks": [
+            {
+              "expression": "abs(3 - (-2)) + abs(-3 - 1)",
+              "expected": "9"
+            }
+          ]
+        },
+        {
+          "q": "Is there only one shortest grid route from (0, 0) to (2, 1)?",
+          "a": "No, there are 3: the single step up can come first, second or third.",
+          "checks": [
+            {
+              "expression": "binom(3, 1)",
+              "expected": "3"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.distance.straight_line",
+      "big": "distance",
+      "name": "Straight-line distance",
+      "kind": "fact",
+      "level": 2,
+      "idea": "The straight-line distance between two points is found with Pythagoras: square the distance across, square the distance up, add, and take the square root.",
+      "needs": [
+        "position.distance.grid_distance",
+        "number.operations.powers",
+        "shape.triangles.pythagoras"
+      ],
+      "example": "From (1, 2) to (4, 6): across 3, up 4, and 3 × 3 + 4 × 4 = 25, so the distance is 5.",
+      "prompts": [
+        {
+          "q": "How far is (0, 0) from (5, 12) in a straight line?",
+          "a": "13, since 25 + 144 = 169 = 13 × 13.",
+          "checks": [
+            {
+              "expression": "5^2 + 12^2",
+              "expected": "169"
+            },
+            {
+              "expression": "13^2",
+              "expected": "169"
+            }
+          ]
+        },
+        {
+          "q": "From (2, 1) to (8, 9): what is the straight-line distance, and what is the grid distance?",
+          "a": "Straight line 10 (6 across, 8 up, 36 + 64 = 100). Grid 14.",
+          "checks": [
+            {
+              "expression": "6^2 + 8^2",
+              "expected": "100"
+            },
+            {
+              "expression": "6 + 8",
+              "expected": "14"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "EuclideanSpace.dist_eq",
+          "from": "mathlib"
+        },
+        {
+          "decl": "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.distance.symmetric",
+      "big": "distance",
+      "name": "Distance is the same both ways",
+      "kind": "fact",
+      "level": 1,
+      "idea": "The distance from A to B is the same as the distance from B to A, and it is zero only when A and B are the same point.",
+      "needs": [
+        "position.coordinates.distance_on_line"
+      ],
+      "example": "London to Paris is as far as Paris to London.",
+      "prompts": [
+        {
+          "q": "Name a kind of travel 'distance' that is not the same both ways.",
+          "a": "Time walking up a hill versus down it, or a route with one-way streets. They are useful, but not distances in the mathematical sense."
+        },
+        {
+          "q": "The distance from P to Q is 0. What do you know?",
+          "a": "P and Q are the same point."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "dist_comm",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.distance.triangle_inequality",
+      "big": "distance",
+      "name": "No shortcut through a third point",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Going from A to C via B is never shorter than going straight from A to C. This is the triangle inequality.",
+      "needs": [
+        "position.distance.symmetric",
+        "shape.triangles.inequality"
+      ],
+      "example": "If home is 3 km from the shop and the shop is 4 km from school, home is at most 7 km from school.",
+      "prompts": [
+        {
+          "q": "Can a triangle have sides 2, 3 and 6?",
+          "a": "No: 2 + 3 = 5 is less than 6, so the two short sides cannot reach.",
+          "checks": [
+            {
+              "expression": "lt(2 + 3, 6)",
+              "expected": "1"
+            }
+          ]
+        },
+        {
+          "q": "A is 5 from B and B is 8 from C. What are the smallest and largest possible distances from A to C?",
+          "a": "Between 3 and 13.",
+          "checks": [
+            {
+              "expression": "8 - 5",
+              "expected": "3"
+            },
+            {
+              "expression": "8 + 5",
+              "expected": "13"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "dist_triangle",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.distance.midpoint",
+      "big": "distance",
+      "name": "The midpoint",
+      "kind": "method",
+      "level": 2,
+      "idea": "The point halfway between two points has coordinates that are the averages of theirs. It is equally far from both, half the full distance.",
+      "needs": [
+        "position.coordinates.plane"
+      ],
+      "example": "The midpoint of (2, 3) and (8, 7) is (5, 5).",
+      "prompts": [
+        {
+          "q": "What is the midpoint of (−4, 6) and (10, 0)?",
+          "a": "(3, 3).",
+          "checks": [
+            {
+              "expression": "(-4 + 10) / 2",
+              "expected": "3"
+            },
+            {
+              "expression": "(6 + 0) / 2",
+              "expected": "3"
+            }
+          ]
+        },
+        {
+          "q": "The midpoint of A and B is (1, 1), and A is (0, 4). Where is B?",
+          "a": "(2, −2): B is as far beyond the midpoint as A is before it.",
+          "checks": [
+            {
+              "expression": "2 * 1 - 0",
+              "expected": "2"
+            },
+            {
+              "expression": "2 * 1 - 4",
+              "expected": "-2"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "dist_left_midpoint",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.curves.equation_as_set",
+      "big": "curves",
+      "name": "An equation draws a picture",
+      "kind": "definition",
+      "level": 2,
+      "idea": "An equation in x and y picks out the points whose coordinates make it true. Drawing all those points gives a line or a curve.",
+      "needs": [
+        "position.coordinates.plane"
+      ],
+      "example": "The points with y = x + 1 include (0, 1), (2, 3) and (−1, 0); together they form a straight line.",
+      "prompts": [
+        {
+          "q": "Is (3, 7) on the curve y = 2x + 1?",
+          "a": "Yes: 2 × 3 + 1 = 7.",
+          "checks": [
+            {
+              "expression": "2*3 + 1",
+              "expected": "7"
+            }
+          ]
+        },
+        {
+          "q": "Find the point on y = 2x + 1 whose first coordinate is −2.",
+          "a": "(−2, −3).",
+          "checks": [
+            {
+              "expression": "2*(-2) + 1",
+              "expected": "-3"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.curves.slope",
+      "big": "curves",
+      "name": "Slope",
+      "kind": "definition",
+      "level": 2,
+      "idea": "The slope of a line is how much it rises for each step across: the rise divided by the run. In y = mx + c, the number m is the slope and c is where the line crosses the vertical axis.",
+      "needs": [
+        "position.curves.equation_as_set",
+        "number.fractions.equal_fractions"
+      ],
+      "example": "From (1, 2) to (4, 8) the line rises 6 over a run of 3, so its slope is 2.",
+      "prompts": [
+        {
+          "q": "What is the slope of the line through (0, 5) and (4, 13)?",
+          "a": "2: a rise of 8 over a run of 4.",
+          "checks": [
+            {
+              "expression": "(13 - 5) / (4 - 0)",
+              "expected": "2"
+            }
+          ]
+        },
+        {
+          "q": "What does a negative slope look like?",
+          "a": "The line goes down as you move to the right."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.curves.parallel",
+      "big": "curves",
+      "name": "Parallel lines have equal slopes",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Two different lines never meet exactly when they have the same slope. Lines with different slopes cross at exactly one point.",
+      "needs": [
+        "position.curves.slope",
+        "shape.angles.parallel"
+      ],
+      "example": "y = 3x + 1 and y = 3x − 4 never meet; y = 3x and y = x + 2 cross at (1, 3).",
+      "prompts": [
+        {
+          "q": "Where do y = 2x + 1 and y = x + 4 cross?",
+          "a": "At (3, 7): 2x + 1 = x + 4 gives x = 3.",
+          "checks": [
+            {
+              "expression": "2*3 + 1",
+              "expected": "7"
+            },
+            {
+              "expression": "3 + 4",
+              "expected": "7"
+            }
+          ]
+        },
+        {
+          "q": "Do y = 5x − 2 and y = 5x + 9 cross?",
+          "a": "No. Same slope, different starting heights: they stay 11 apart."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.curves.circle",
+      "big": "curves",
+      "name": "The equation of a circle",
+      "kind": "fact",
+      "level": 2,
+      "idea": "A circle is all the points at a fixed distance from a centre. With the centre at (0, 0) and radius r, Pythagoras gives its equation: x² + y² = r².",
+      "needs": [
+        "position.curves.equation_as_set",
+        "position.distance.straight_line"
+      ],
+      "example": "The point (3, 4) is on the circle x² + y² = 25, which has radius 5.",
+      "prompts": [
+        {
+          "q": "Is (6, 8) on the circle with centre (0, 0) and radius 10?",
+          "a": "Yes: 36 + 64 = 100.",
+          "checks": [
+            {
+              "expression": "6^2 + 8^2",
+              "expected": "100"
+            }
+          ]
+        },
+        {
+          "q": "Name four points with whole-number coordinates on x² + y² = 25 that are not on an axis.",
+          "a": "For example (3, 4), (4, 3), (−3, 4) and (3, −4). There are eight in all.",
+          "checks": [
+            {
+              "expression": "3^2 + 4^2",
+              "expected": "25"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.curves.intersection",
+      "big": "curves",
+      "name": "Meeting points solve both equations",
+      "kind": "method",
+      "level": 3,
+      "idea": "Where two curves cross, the point satisfies both equations at once. So finding where pictures meet and solving equations together are the same task.",
+      "needs": [
+        "position.curves.parallel",
+        "position.curves.circle"
+      ],
+      "example": "The line y = x meets the circle x² + y² = 50 where x² + x² = 50, at (5, 5) and (−5, −5).",
+      "prompts": [
+        {
+          "q": "Where does the horizontal line y = 3 meet the circle x² + y² = 25?",
+          "a": "At (4, 3) and (−4, 3), since x² = 25 − 9 = 16.",
+          "checks": [
+            {
+              "expression": "25 - 3^2",
+              "expected": "16"
+            },
+            {
+              "expression": "4^2",
+              "expected": "16"
+            }
+          ]
+        },
+        {
+          "q": "How many points can a line and a circle share at most?",
+          "a": "Two. A line can also touch a circle at one point or miss it entirely."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.vectors.arrow",
+      "big": "vectors",
+      "name": "A vector is a move",
+      "kind": "definition",
+      "level": 2,
+      "idea": "A vector is a move with a size and a direction, written as a pair of numbers: how far across and how far up. The same move can start anywhere.",
+      "needs": [
+        "position.coordinates.plane"
+      ],
+      "example": "The vector (3, −1) means 3 right and 1 down. It takes (0, 0) to (3, −1) and (5, 5) to (8, 4).",
+      "prompts": [
+        {
+          "q": "Which vector takes (2, 7) to (6, 4)?",
+          "a": "(4, −3).",
+          "checks": [
+            {
+              "expression": "6 - 2",
+              "expected": "4"
+            },
+            {
+              "expression": "4 - 7",
+              "expected": "-3"
+            }
+          ]
+        },
+        {
+          "q": "Apply the vector (−2, 5) to the point (1, 1).",
+          "a": "(−1, 6).",
+          "checks": [
+            {
+              "expression": "1 - 2",
+              "expected": "-1"
+            },
+            {
+              "expression": "1 + 5",
+              "expected": "6"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.vectors.adding",
+      "big": "vectors",
+      "name": "Adding vectors",
+      "kind": "method",
+      "level": 2,
+      "idea": "Doing one move after another adds the vectors: add the across parts and add the up parts. The order of the two moves does not change where you end up.",
+      "needs": [
+        "position.vectors.arrow"
+      ],
+      "example": "(2, 1) followed by (3, 4) is the move (5, 5), the same as (3, 4) followed by (2, 1).",
+      "prompts": [
+        {
+          "q": "What single move is (4, −2) followed by (−1, 6)?",
+          "a": "(3, 4).",
+          "checks": [
+            {
+              "expression": "4 + (-1)",
+              "expected": "3"
+            },
+            {
+              "expression": "-2 + 6",
+              "expected": "4"
+            }
+          ]
+        },
+        {
+          "q": "Which vector undoes the move (5, −3)?",
+          "a": "(−5, 3): adding it gives (0, 0), no move at all."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "add_comm",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.vectors.scaling",
+      "big": "vectors",
+      "name": "Scaling a vector",
+      "kind": "definition",
+      "level": 2,
+      "idea": "Multiplying a vector by a number stretches it by that factor; a negative number also turns it round. Both parts are multiplied.",
+      "needs": [
+        "position.vectors.arrow",
+        "number.systems.negatives"
+      ],
+      "example": "3 times (2, −1) is (6, −3): the same direction, three times as long.",
+      "prompts": [
+        {
+          "q": "What is −2 times the vector (3, 4)?",
+          "a": "(−6, −8): twice as long and pointing the opposite way."
+        },
+        {
+          "q": "The vector (3, 4) has length 5. What is the length of 4 times it?",
+          "a": "20: scaling by 4 scales the length by 4.",
+          "checks": [
+            {
+              "expression": "12^2 + 16^2",
+              "expected": "400"
+            },
+            {
+              "expression": "20^2",
+              "expected": "400"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "norm_smul",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.vectors.length",
+      "big": "vectors",
+      "name": "The length of a vector",
+      "kind": "fact",
+      "level": 2,
+      "idea": "The length of the vector (a, b) is the square root of a² + b², by Pythagoras. The distance between two points is the length of the vector from one to the other.",
+      "needs": [
+        "position.vectors.arrow",
+        "position.distance.straight_line"
+      ],
+      "example": "The vector (8, 6) has length 10, because 64 + 36 = 100.",
+      "prompts": [
+        {
+          "q": "What is the length of the vector (−9, 12)?",
+          "a": "15: 81 + 144 = 225.",
+          "checks": [
+            {
+              "expression": "(-9)^2 + 12^2",
+              "expected": "225"
+            },
+            {
+              "expression": "15^2",
+              "expected": "225"
+            }
+          ]
+        },
+        {
+          "q": "Can a vector other than (0, 0) have length 0?",
+          "a": "No: if either part is not zero, its square is positive."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "EuclideanSpace.real_norm_sq_eq",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.vectors.dot_product",
+      "big": "vectors",
+      "name": "Perpendicular vectors",
+      "kind": "fact",
+      "level": 3,
+      "idea": "Two vectors (a, b) and (c, d) are at right angles exactly when a × c + b × d = 0. That sum is called the dot product.",
+      "needs": [
+        "position.vectors.length"
+      ],
+      "example": "(2, 3) and (3, −2) are perpendicular: 2 × 3 + 3 × (−2) = 0.",
+      "prompts": [
+        {
+          "q": "Are (4, 1) and (−1, 4) at right angles?",
+          "a": "Yes: 4 × (−1) + 1 × 4 = 0.",
+          "checks": [
+            {
+              "expression": "4*(-1) + 1*4",
+              "expected": "0"
+            }
+          ]
+        },
+        {
+          "q": "Find a whole number k so that (k, 2) is perpendicular to (3, 6).",
+          "a": "k = −4, since 3k + 12 = 0.",
+          "checks": [
+            {
+              "expression": "(-4)*3 + 2*6",
+              "expected": "0"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "norm_add_sq_real",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.networks.graph",
+      "big": "networks",
+      "name": "A network is dots and lines",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A network, or graph, is a set of dots joined by lines. Only which dots are joined matters, not where the dots are drawn or how the lines bend.",
+      "needs": [],
+      "example": "A map of airline routes is a graph: cities are dots and direct flights are lines.",
+      "prompts": [
+        {
+          "q": "Four friends all shake hands with each other once. Draw it as a graph. How many lines are there?",
+          "a": "6: each pair of the four is one line.",
+          "checks": [
+            {
+              "expression": "binom(4, 2)",
+              "expected": "6"
+            }
+          ]
+        },
+        {
+          "q": "Two drawings of a graph look different, but the same dots are joined in each. Are they the same graph?",
+          "a": "Yes. Only the connections count."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.networks.degree",
+      "big": "networks",
+      "name": "Degree",
+      "kind": "definition",
+      "level": 1,
+      "idea": "The degree of a dot is the number of lines that meet it.",
+      "needs": [
+        "position.networks.graph"
+      ],
+      "example": "In a triangle every dot has degree 2.",
+      "prompts": [
+        {
+          "q": "In a square with both diagonals drawn, what is the degree of each corner?",
+          "a": "3: two sides and one diagonal."
+        },
+        {
+          "q": "In a graph of 10 dots, every dot is joined to every other. What is each dot's degree?",
+          "a": "9.",
+          "checks": [
+            {
+              "expression": "10 - 1",
+              "expected": "9"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.networks.handshake",
+      "big": "networks",
+      "name": "The handshake lemma",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Adding up the degrees of all the dots gives twice the number of lines, because each line has two ends. So the number of dots with odd degree is always even.",
+      "needs": [
+        "position.networks.degree",
+        "number.divisibility.even_odd"
+      ],
+      "example": "A square has 4 lines; its degrees are 2, 2, 2, 2, which add to 8.",
+      "prompts": [
+        {
+          "q": "A graph has degrees 3, 3, 2, 2, 2. How many lines does it have?",
+          "a": "6: the degrees add to 12.",
+          "checks": [
+            {
+              "expression": "(3 + 3 + 2 + 2 + 2) / 2",
+              "expected": "6"
+            }
+          ]
+        },
+        {
+          "q": "At a party, could exactly 5 people have shaken an odd number of hands?",
+          "a": "No: the number of people with an odd count is always even."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "SimpleGraph.sum_degrees_eq_twice_card_edges",
+          "from": "mathlib"
+        },
+        {
+          "decl": "SimpleGraph.even_card_odd_degree_vertices",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.networks.paths",
+      "big": "networks",
+      "name": "Paths and connected graphs",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A path is a route from dot to dot along lines. A graph is connected when there is a path between any two of its dots.",
+      "needs": [
+        "position.networks.graph"
+      ],
+      "example": "A map of islands with no bridges between two groups is not connected.",
+      "prompts": [
+        {
+          "q": "A graph has two triangles with no line between them. Is it connected?",
+          "a": "No: no path goes from one triangle to the other."
+        },
+        {
+          "q": "What is the fewest number of lines needed to connect 5 dots?",
+          "a": "4, for example a single chain.",
+          "checks": [
+            {
+              "expression": "5 - 1",
+              "expected": "4"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.networks.trees",
+      "big": "networks",
+      "name": "Trees",
+      "kind": "fact",
+      "level": 2,
+      "idea": "A tree is a connected graph with no loops. A tree with n dots always has exactly n − 1 lines, and there is exactly one path between any two dots.",
+      "needs": [
+        "position.networks.paths"
+      ],
+      "example": "A family tree with 12 people, each joined to a parent, has 11 lines.",
+      "prompts": [
+        {
+          "q": "A tree has 20 lines. How many dots does it have?",
+          "a": "21.",
+          "checks": [
+            {
+              "expression": "20 + 1",
+              "expected": "21"
+            }
+          ]
+        },
+        {
+          "q": "You add one more line to a tree. What must happen?",
+          "a": "It creates a loop: there were already paths between those two dots, and now there are two."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "SimpleGraph.IsTree.card_edgeFinset",
+          "from": "mathlib"
+        },
+        {
+          "decl": "SimpleGraph.isTree_iff_existsUnique_path",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.networks.euler_path",
+      "big": "networks",
+      "name": "Drawing without lifting the pen",
+      "kind": "fact",
+      "level": 2,
+      "idea": "You can trace every line of a connected graph exactly once, without lifting your pen, only if no more than two dots have odd degree. This is how Euler settled the bridges of Königsberg.",
+      "needs": [
+        "position.networks.handshake",
+        "position.networks.paths"
+      ],
+      "example": "Königsberg's bridges gave four land areas all with odd degree, so no walk crosses each bridge exactly once.",
+      "prompts": [
+        {
+          "q": "Can you trace a square with both diagonals without lifting your pen or repeating a line?",
+          "a": "No: all four corners have degree 3, which is odd."
+        },
+        {
+          "q": "If a tracing starts and ends at the same dot, what must be true of every degree?",
+          "a": "Every degree is even: each time you arrive at a dot you also leave it."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "SimpleGraph.Walk.IsEulerian.even_degree_iff",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.topology.stretching",
+      "big": "topology",
+      "name": "Shapes that stretch",
+      "kind": "definition",
+      "level": 1,
+      "idea": "Topology studies what stays the same when a shape is stretched or bent without tearing or gluing. To a topologist a coffee mug and a ring doughnut are the same: each has one hole.",
+      "needs": [],
+      "example": "A rubber band can be stretched into a square or a triangle, but never into a figure eight without cutting.",
+      "prompts": [
+        {
+          "q": "Thinking of letters as drawn lines, which is the odd one out to a topologist: C, L, O, S?",
+          "a": "O. It is a closed loop; C, L and S can each be bent into a straight segment without tearing."
+        },
+        {
+          "q": "How many holes does a pair of glasses frames have?",
+          "a": "Two, one for each lens."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.topology.inside_outside",
+      "big": "topology",
+      "name": "Inside and outside",
+      "kind": "fact",
+      "level": 2,
+      "idea": "A loop drawn in the plane that does not cross itself splits the plane into an inside and an outside. Any path from inside to outside must cross the loop.",
+      "needs": [
+        "position.topology.stretching"
+      ],
+      "example": "However twisty a fence around a field is, a sheep cannot get out without crossing it.",
+      "prompts": [
+        {
+          "q": "From a point, a straight ray to far away crosses a closed loop 7 times. Is the point inside or outside?",
+          "a": "Inside: each crossing switches between inside and outside, and an odd number of switches leaves you starting inside.",
+          "checks": [
+            {
+              "expression": "7 % 2",
+              "expected": "1"
+            }
+          ]
+        },
+        {
+          "q": "Why is this obvious-sounding fact hard to prove?",
+          "a": "Loops can be extremely wiggly, even wiggly at every scale, so the proof cannot rely on a picture."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.topology.euler_formula_plane",
+      "big": "topology",
+      "name": "Dots, lines and regions",
+      "kind": "fact",
+      "level": 2,
+      "idea": "For a connected graph drawn on paper with no lines crossing, dots minus lines plus regions always equals 2, counting the outside as a region.",
+      "needs": [
+        "position.networks.paths",
+        "position.topology.stretching",
+        "shape.solids.euler_formula"
+      ],
+      "example": "A square has 4 dots, 4 lines and 2 regions (inside and outside): 4 − 4 + 2 = 2.",
+      "prompts": [
+        {
+          "q": "A square with one diagonal: count dots, lines and regions. Does the formula hold?",
+          "a": "4 dots, 5 lines, 3 regions: 4 − 5 + 3 = 2.",
+          "checks": [
+            {
+              "expression": "4 - 5 + 3",
+              "expected": "2"
+            }
+          ]
+        },
+        {
+          "q": "A tree with 6 dots: how many regions does it make?",
+          "a": "1: it has 5 lines, and 6 − 5 + 1 = 2.",
+          "checks": [
+            {
+              "expression": "6 - 5 + 1",
+              "expected": "2"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.topology.three_utilities",
+      "big": "topology",
+      "name": "Some graphs cannot be drawn flat",
+      "kind": "fact",
+      "level": 3,
+      "idea": "Joining three houses to each of three utilities cannot be done on paper without lines crossing. The formula dots minus lines plus regions equals 2 proves it.",
+      "needs": [
+        "position.topology.euler_formula_plane"
+      ],
+      "example": "3 houses and 3 utilities make 6 dots and 9 lines, so a flat drawing would need 5 regions; but each region needs at least 4 sides, and 5 regions need at least 10 lines.",
+      "prompts": [
+        {
+          "q": "With 6 dots and 9 lines, how many regions would a flat drawing have?",
+          "a": "5, from 6 − 9 + 5 = 2.",
+          "checks": [
+            {
+              "expression": "2 - 6 + 9",
+              "expected": "5"
+            }
+          ]
+        },
+        {
+          "q": "Can it be done on the surface of a doughnut?",
+          "a": "Yes. The hole gives an extra route around, which is why the formula changes on a doughnut."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "position.complex.point",
+      "big": "complex",
+      "name": "A complex number is a point",
+      "kind": "definition",
+      "level": 2,
+      "idea": "The complex number a + bi can be drawn as the point (a, b) in the plane. Ordinary numbers lie on the horizontal axis, and i is one step up from 0.",
+      "needs": [
+        "position.coordinates.plane",
+        "number.systems.imaginary"
+      ],
+      "example": "3 − 2i is the point 3 across and 2 down.",
+      "prompts": [
+        {
+          "q": "Which point is the complex number −1 + 4i?",
+          "a": "(−1, 4)."
+        },
+        {
+          "q": "When are two complex numbers equal?",
+          "a": "When their across parts are equal and their up parts are equal, just like two points."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Spectral.ComplexField.C.ext_iff",
+          "from": "td"
+        },
+        {
+          "decl": "Complex.ext_iff",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.complex.adding",
+      "big": "complex",
+      "name": "Adding complex numbers is adding vectors",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Adding complex numbers adds their across parts and their up parts, exactly like adding vectors.",
+      "needs": [
+        "position.complex.point",
+        "position.vectors.adding"
+      ],
+      "example": "(2 + i) + (1 + 3i) = 3 + 4i, the move (2, 1) followed by (1, 3).",
+      "prompts": [
+        {
+          "q": "What is (4 − 2i) + (−1 + 5i)?",
+          "a": "3 + 3i.",
+          "checks": [
+            {
+              "expression": "4 + (-1)",
+              "expected": "3"
+            },
+            {
+              "expression": "-2 + 5",
+              "expected": "3"
+            }
+          ]
+        },
+        {
+          "q": "Which complex number, added to 2 + 7i, gives 0?",
+          "a": "−2 − 7i."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Complex.add_re",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.complex.times_i",
+      "big": "complex",
+      "name": "Multiplying by i turns a quarter",
+      "kind": "fact",
+      "level": 3,
+      "idea": "Multiplying a complex number by i turns its point a quarter turn anticlockwise around 0. Doing it twice is a half turn, which is multiplying by −1.",
+      "needs": [
+        "position.complex.point",
+        "structure.symmetry.rotation"
+      ],
+      "example": "i × (3 + i) = −1 + 3i: the point (3, 1) turns to (−1, 3).",
+      "prompts": [
+        {
+          "q": "Multiply 2 + 5i by i. Where did the point move?",
+          "a": "−5 + 2i: from (2, 5) a quarter turn to (−5, 2)."
+        },
+        {
+          "q": "Why does turning a quarter turn twice explain i × i = −1?",
+          "a": "Two quarter turns are a half turn, which takes every point to the opposite side of 0, the same as multiplying by −1."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Complex.mul_I_re",
+          "from": "mathlib"
+        },
+        {
+          "decl": "Complex.mul_I_im",
+          "from": "mathlib"
+        },
+        {
+          "decl": "TDLean.Spectral.ComplexField.Ci_sq",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "position.complex.norm",
+      "big": "complex",
+      "name": "Size of a complex number",
+      "kind": "definition",
+      "level": 3,
+      "idea": "The size of a + bi is its distance from 0, the square root of a² + b². Its square, a² + b², is called the norm.",
+      "needs": [
+        "position.complex.point",
+        "position.vectors.length"
+      ],
+      "example": "3 + 4i has size 5 and norm 25.",
+      "prompts": [
+        {
+          "q": "What is the norm of 1 + 2i?",
+          "a": "5: 1 + 4.",
+          "checks": [
+            {
+              "expression": "1^2 + 2^2",
+              "expected": "5"
+            }
+          ]
+        },
+        {
+          "q": "Which complex numbers with whole-number parts have norm 1?",
+          "a": "Four: 1, −1, i and −i."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.NumberTheory.GaussianPrimesCorollary.norm_toGaussianInt",
+          "from": "td"
+        },
+        {
+          "decl": "Complex.sq_norm",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.complex.multiply_sizes",
+      "big": "complex",
+      "name": "Multiplying multiplies sizes",
+      "kind": "fact",
+      "level": 3,
+      "idea": "The size of a product of complex numbers is the product of their sizes. Multiplying by a complex number scales by its size and turns by its angle.",
+      "needs": [
+        "position.complex.norm",
+        "position.complex.times_i"
+      ],
+      "example": "(1 + 2i)(2 + i) = 5i: norms 5 × 5 = 25, and 5i has norm 25.",
+      "prompts": [
+        {
+          "q": "The norm of 2 + i is 5 and of 3 + 2i is 13. What is the norm of their product?",
+          "a": "65. Indeed (2 + i)(3 + 2i) = 4 + 7i and 16 + 49 = 65.",
+          "checks": [
+            {
+              "expression": "5 * 13",
+              "expected": "65"
+            },
+            {
+              "expression": "4^2 + 7^2",
+              "expected": "65"
+            }
+          ]
+        },
+        {
+          "q": "This shows that a product of two sums of two squares is again a sum of two squares. Write 5 × 13 as one.",
+          "a": "65 = 4² + 7² (also 1² + 8²).",
+          "checks": [
+            {
+              "expression": "4^2 + 7^2",
+              "expected": "65"
+            },
+            {
+              "expression": "1^2 + 8^2",
+              "expected": "65"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.NumberTheory.GaussianPrimesCorollary.norm_multiplicative_gaussianInt",
+          "from": "td"
+        },
+        {
+          "decl": "TDLean.NumberTheory.GaussianPrimesCorollary.brahmagupta_fibonacci_int",
+          "from": "td"
+        },
+        {
+          "decl": "Complex.norm_mul",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "position.complex.unit_circle",
+      "big": "complex",
+      "name": "Turning by any angle",
+      "kind": "fact",
+      "level": 3,
+      "idea": "The complex numbers of size 1 lie on a circle around 0. Multiplying by one of them turns the plane by its angle without stretching.",
+      "needs": [
+        "position.complex.multiply_sizes",
+        "position.curves.circle"
+      ],
+      "example": "i has size 1 and turns by a quarter; −1 has size 1 and turns by a half.",
+      "prompts": [
+        {
+          "q": "Multiplying by some complex number w four times brings every point back to where it started, and w is not 1 or −1. What can w be?",
+          "a": "i or −i, a quarter turn either way."
+        },
+        {
+          "q": "Is (3 + 4i) divided by 5 on the circle of size 1?",
+          "a": "Yes: 3 + 4i has size 5, so dividing by 5 gives size 1."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Complex.norm_exp_ofReal_mul_I",
+          "from": "mathlib"
+        },
+        {
+          "decl": "Complex.norm_I",
+          "from": "mathlib"
+        }
+      ]
+    }
+  ]
+}

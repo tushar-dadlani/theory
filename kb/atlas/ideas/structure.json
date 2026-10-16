@@ -1,0 +1,1386 @@
+{
+  "area": "structure",
+  "imports": [
+    "Mathlib.Algebra.QuadraticDiscriminant",
+    "Mathlib.GroupTheory.SpecificGroups.Dihedral",
+    "Mathlib.GroupTheory.Perm.Sign",
+    "Mathlib.GroupTheory.OrderOfElement",
+    "Mathlib.GroupTheory.Coset.Card",
+    "Mathlib.Data.Finite.Perm",
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.Data.Matrix.Mul",
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic"
+  ],
+  "ideas": [
+    {
+      "id": "structure.algebra.unknowns",
+      "big": "algebra",
+      "name": "Letters for numbers",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A letter such as x stands for a number we do not know yet, or for any number at all. It lets us write one rule that covers every case.",
+      "needs": [
+        "number.operations.order_of_operations"
+      ],
+      "example": "\"Think of a number, double it, add 3\" is 2 × x + 3. If x is 4, the result is 11.",
+      "prompts": [
+        {
+          "q": "Write \"three more than five times a number\" using x. What is it when x = 6?",
+          "a": "5 × x + 3, which is 33 when x = 6.",
+          "checks": [
+            {
+              "expression": "5 * 6 + 3",
+              "expected": "33"
+            }
+          ]
+        },
+        {
+          "q": "A taxi charges 4 to start plus 2 per kilometre. Write the cost of a ride of k kilometres, and find the cost of 9 kilometres.",
+          "a": "4 + 2 × k, which is 22 for 9 kilometres.",
+          "checks": [
+            {
+              "expression": "4 + 2 * 9",
+              "expected": "22"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "structure.algebra.balance",
+      "big": "algebra",
+      "name": "Keep the balance",
+      "kind": "method",
+      "level": 1,
+      "idea": "An equation is a balance: doing the same thing to both sides keeps it true. To find the unknown, undo what was done to it, last step first.",
+      "needs": [
+        "structure.algebra.unknowns"
+      ],
+      "example": "3 × x + 5 = 20. Take 5 from both sides: 3 × x = 15. Divide both sides by 3: x = 5.",
+      "prompts": [
+        {
+          "q": "Solve 4 × x − 7 = 21.",
+          "a": "Add 7: 4 × x = 28. Divide by 4: x = 7.",
+          "checks": [
+            {
+              "expression": "4 * 7 - 7",
+              "expected": "21"
+            }
+          ]
+        },
+        {
+          "q": "I think of a number, multiply by 6 and subtract 10. I get 50. What was my number?",
+          "a": "10: undo in reverse, 50 + 10 = 60, then 60 ÷ 6 = 10.",
+          "checks": [
+            {
+              "expression": "6 * 10 - 10",
+              "expected": "50"
+            }
+          ]
+        },
+        {
+          "q": "To solve 2 × x + 1 = 9, why do you subtract 1 before dividing by 2?",
+          "a": "The 1 was added last, so it must be undone first, like taking off shoes before socks."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "eq_sub_of_add_eq",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.algebra.identity",
+      "big": "algebra",
+      "name": "Identities and equations",
+      "kind": "definition",
+      "level": 2,
+      "idea": "An identity is true for every value of the letter, like 2 × x = x + x. An equation is true only for some values, which we try to find.",
+      "needs": [
+        "structure.algebra.unknowns"
+      ],
+      "example": "x + x = 2 × x holds for every x, but x + 1 = 5 holds only when x = 4.",
+      "prompts": [
+        {
+          "q": "Is 3 × (x + 2) = 3 × x + 6 an identity or an equation to solve?",
+          "a": "An identity: splitting the product makes the two sides the same for every x."
+        },
+        {
+          "q": "Test x × x = 2 × x with x = 0, 2 and 3. Is it an identity?",
+          "a": "No. It holds for 0 and 2 but not for 3, where 9 is not 6. One failing value is enough.",
+          "checks": [
+            {
+              "expression": "3 * 3",
+              "expected": "9"
+            },
+            {
+              "expression": "2 * 3",
+              "expected": "6"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "structure.algebra.square_of_sum",
+      "big": "algebra",
+      "name": "Squaring a sum",
+      "kind": "fact",
+      "level": 2,
+      "idea": "(a + b) squared is a squared plus 2 × a × b plus b squared, not just a squared plus b squared. Draw a square of side a + b to see the two extra rectangles.",
+      "needs": [
+        "structure.algebra.identity",
+        "number.operations.distributive",
+        "number.operations.powers"
+      ],
+      "example": "13 squared = (10 + 3) squared = 100 + 60 + 9 = 169.",
+      "prompts": [
+        {
+          "q": "Use (20 + 1) squared to work out 21 squared in your head.",
+          "a": "400 + 40 + 1 = 441.",
+          "checks": [
+            {
+              "expression": "21^2",
+              "expected": "441"
+            },
+            {
+              "expression": "400 + 40 + 1",
+              "expected": "441"
+            }
+          ]
+        },
+        {
+          "q": "Someone writes (x + 3) squared = x squared + 9. Find a value of x that shows it is wrong.",
+          "a": "x = 1: the left side is 16 but the right side is 10. The missing piece is 2 × 3 × x.",
+          "checks": [
+            {
+              "expression": "(1 + 3)^2",
+              "expected": "16"
+            },
+            {
+              "expression": "1 + 9",
+              "expected": "10"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "add_sq",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.algebra.zero_product",
+      "big": "algebra",
+      "name": "When a product is zero",
+      "kind": "fact",
+      "level": 2,
+      "idea": "If two numbers multiply to zero, at least one of them is zero. So an equation written as a product equal to zero splits into simpler equations.",
+      "needs": [
+        "structure.algebra.balance",
+        "number.systems.negatives"
+      ],
+      "example": "(x − 2) × (x − 5) = 0 means x − 2 = 0 or x − 5 = 0, so x is 2 or 5.",
+      "prompts": [
+        {
+          "q": "Solve (x − 4) × (x + 1) = 0.",
+          "a": "x = 4 or x = −1."
+        },
+        {
+          "q": "Check that x = 3 solves x × x − 5 × x + 6 = 0, and find the other solution using (x − 2) × (x − 3).",
+          "a": "9 − 15 + 6 = 0. The other solution is 2.",
+          "checks": [
+            {
+              "expression": "3*3 - 5*3 + 6",
+              "expected": "0"
+            },
+            {
+              "expression": "2*2 - 5*2 + 6",
+              "expected": "0"
+            }
+          ]
+        },
+        {
+          "q": "Does this trick work for a product equal to 6? For example (x − 1) × (x − 2) = 6.",
+          "a": "No. Two numbers can multiply to 6 without either being 6. Only zero has this special property."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "mul_eq_zero",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.algebra.quadratic_formula",
+      "big": "algebra",
+      "name": "The quadratic formula",
+      "kind": "fact",
+      "level": 3,
+      "idea": "Any equation a × x squared + b × x + c = 0 can be solved with one formula. The number b squared − 4 × a × c, the discriminant, tells you whether there are two, one or no ordinary solutions.",
+      "needs": [
+        "structure.algebra.zero_product",
+        "structure.algebra.square_of_sum"
+      ],
+      "example": "x squared + x − 6 = 0 has discriminant 1 + 24 = 25, whose square root is 5, giving x = (−1 + 5) ÷ 2 = 2 or x = (−1 − 5) ÷ 2 = −3.",
+      "prompts": [
+        {
+          "q": "What is the discriminant of x squared − 6 × x + 9? How many solutions are there?",
+          "a": "36 − 36 = 0, so exactly one solution, x = 3.",
+          "checks": [
+            {
+              "expression": "6*6 - 4*1*9",
+              "expected": "0"
+            }
+          ]
+        },
+        {
+          "q": "Without solving, does x squared + x + 1 = 0 have an ordinary solution?",
+          "a": "No: the discriminant is 1 − 4 = −3, which is negative, and no ordinary number squares to a negative."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "quadratic_eq_zero_iff",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.symmetry.symmetry",
+      "big": "symmetry",
+      "name": "What a symmetry is",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A symmetry of a shape is a move, such as a turn or a flip, after which the shape looks exactly as it did before.",
+      "needs": [],
+      "example": "Turning a square a quarter turn about its centre leaves it looking the same, so the quarter turn is a symmetry of the square.",
+      "prompts": [
+        {
+          "q": "Is turning a rectangle that is not a square through a quarter turn a symmetry?",
+          "a": "No: its long sides end up where the short sides were. A half turn is a symmetry."
+        },
+        {
+          "q": "Is \"do nothing\" a symmetry of every shape?",
+          "a": "Yes. It leaves every shape looking the same, so it always counts."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "structure.symmetry.reflection",
+      "big": "symmetry",
+      "name": "Mirror lines",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A shape has a mirror line when flipping it over that line leaves it looking the same. A regular shape with n sides has n mirror lines.",
+      "needs": [
+        "structure.symmetry.symmetry"
+      ],
+      "example": "A square has 4 mirror lines: two through the middles of opposite sides and two along the diagonals.",
+      "prompts": [
+        {
+          "q": "How many mirror lines does an equilateral triangle have?",
+          "a": "3, one through each corner and the middle of the opposite side."
+        },
+        {
+          "q": "Which capital letters among A, B, F, H have a vertical mirror line?",
+          "a": "A and H. B has a horizontal one, and F has none."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "structure.symmetry.rotation",
+      "big": "symmetry",
+      "name": "Turning symmetry",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A shape has turning symmetry when some turn of less than a full circle leaves it looking the same. A regular shape with n sides has n such turns, counting the full turn.",
+      "needs": [
+        "structure.symmetry.symmetry"
+      ],
+      "example": "A regular hexagon looks the same after turns of 60, 120, 180, 240, 300 and 360 degrees: 6 turns.",
+      "prompts": [
+        {
+          "q": "What is the smallest turn that leaves a regular pentagon looking the same?",
+          "a": "72 degrees, a fifth of a full turn.",
+          "checks": [
+            {
+              "expression": "360 / 5",
+              "expected": "72"
+            }
+          ]
+        },
+        {
+          "q": "A shape looks the same after a turn of 40 degrees. How many different turns, counting the full turn, leave it the same?",
+          "a": "9, since 40 × 9 = 360.",
+          "checks": [
+            {
+              "expression": "360 / 40",
+              "expected": "9"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "structure.symmetry.counting_symmetries",
+      "big": "symmetry",
+      "name": "Counting symmetries",
+      "kind": "fact",
+      "level": 2,
+      "idea": "A regular shape with n sides has exactly 2 × n symmetries: n turns and n flips.",
+      "needs": [
+        "structure.symmetry.reflection",
+        "structure.symmetry.rotation"
+      ],
+      "example": "A square has 8 symmetries: 4 turns (including doing nothing) and 4 flips.",
+      "prompts": [
+        {
+          "q": "How many symmetries does a regular hexagon have?",
+          "a": "12: 6 turns and 6 flips.",
+          "checks": [
+            {
+              "expression": "2 * 6",
+              "expected": "12"
+            }
+          ]
+        },
+        {
+          "q": "Here is a quick way to count the symmetries of a square. Corner 1 can go to any of 4 places, and then corner 2 must go next to it, on either side. Why does this give 2 × 4?",
+          "a": "4 choices for where corner 1 goes, times 2 choices for which side corner 2 lands on, and then the rest is fixed: 8.",
+          "checks": [
+            {
+              "expression": "4 * 2",
+              "expected": "8"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "DihedralGroup.card",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.composition.one_after_another",
+      "big": "composition",
+      "name": "Combining two moves",
+      "kind": "definition",
+      "level": 1,
+      "idea": "Doing one move and then another is itself a move. For symmetries, combining two symmetries always gives another symmetry.",
+      "needs": [
+        "structure.symmetry.rotation"
+      ],
+      "example": "A quarter turn followed by a half turn of a square is a three-quarter turn.",
+      "prompts": [
+        {
+          "q": "For a regular hexagon, what single turn is a 120-degree turn followed by a 300-degree turn?",
+          "a": "60 degrees: 120 + 300 = 420, which is one full turn plus 60.",
+          "checks": [
+            {
+              "expression": "(120 + 300) % 360",
+              "expected": "60"
+            }
+          ]
+        },
+        {
+          "q": "What single move is two flips of a square over the same mirror line?",
+          "a": "Doing nothing: the second flip puts everything back."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "structure.composition.do_nothing",
+      "big": "composition",
+      "name": "The move that does nothing",
+      "kind": "definition",
+      "level": 1,
+      "idea": "Doing nothing combined with any move gives that same move, just as multiplying by 1 or adding 0 changes nothing.",
+      "needs": [
+        "structure.composition.one_after_another"
+      ],
+      "example": "A quarter turn, then doing nothing, is still a quarter turn.",
+      "prompts": [
+        {
+          "q": "Which number plays the role of \"doing nothing\" for multiplication? And for addition?",
+          "a": "1 for multiplication and 0 for addition."
+        },
+        {
+          "q": "On a 12-hour clock, which turn of the hour hand acts as doing nothing?",
+          "a": "Moving on 12 hours, or 0 hours: the hand ends where it started."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "mul_one",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.composition.order_matters",
+      "big": "composition",
+      "name": "When order matters",
+      "kind": "fact",
+      "level": 2,
+      "idea": "Combining moves does not always give the same result in both orders. Putting on socks then shoes is not the same as shoes then socks.",
+      "needs": [
+        "structure.composition.one_after_another",
+        "structure.symmetry.reflection"
+      ],
+      "example": "For a square, a quarter turn then a flip over the vertical line is not the same move as the flip then the quarter turn.",
+      "prompts": [
+        {
+          "q": "Do \"add 3\" and \"multiply by 2\" give the same result in either order? Try starting from 5.",
+          "a": "No: add then multiply gives 16, multiply then add gives 13.",
+          "checks": [
+            {
+              "expression": "(5 + 3) * 2",
+              "expected": "16"
+            },
+            {
+              "expression": "5 * 2 + 3",
+              "expected": "13"
+            }
+          ]
+        },
+        {
+          "q": "Do two turns of a square ever depend on their order?",
+          "a": "No. Turns add up, and adding does not depend on order. It is mixing turns with flips that can depend on order."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "structure.composition.grouping",
+      "big": "composition",
+      "name": "Grouping does not matter",
+      "kind": "fact",
+      "level": 2,
+      "idea": "When doing three moves in a row, it does not matter whether you first combine the first two or the last two, as long as the order of the moves stays the same.",
+      "needs": [
+        "structure.composition.one_after_another"
+      ],
+      "example": "Add 3, then double, then subtract 1: you get the same result whether you think of it as (add 3, then double), then subtract 1, or as add 3, then (double, then subtract 1).",
+      "prompts": [
+        {
+          "q": "Work out (2 × 3) × 7 and 2 × (3 × 7). What property does this show?",
+          "a": "Both are 42: grouping does not matter.",
+          "checks": [
+            {
+              "expression": "(2 * 3) * 7",
+              "expected": "42"
+            },
+            {
+              "expression": "2 * (3 * 7)",
+              "expected": "42"
+            }
+          ]
+        },
+        {
+          "q": "Is (20 − 5) − 3 the same as 20 − (5 − 3)? What goes wrong?",
+          "a": "No: 12 versus 18. For subtraction, grouping does matter, because 20 − (5 − 3) takes away less than subtracting 5 and then 3.",
+          "checks": [
+            {
+              "expression": "(20 - 5) - 3",
+              "expected": "12"
+            },
+            {
+              "expression": "20 - (5 - 3)",
+              "expected": "18"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Function.comp_assoc",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.composition.undo_in_reverse",
+      "big": "composition",
+      "name": "Undo in reverse order",
+      "kind": "fact",
+      "level": 2,
+      "idea": "To undo a move A followed by a move B, undo B first and then undo A.",
+      "needs": [
+        "structure.composition.order_matters",
+        "structure.composition.do_nothing"
+      ],
+      "example": "To undo \"socks then shoes\", take off shoes first, then socks.",
+      "prompts": [
+        {
+          "q": "A number was multiplied by 3 and then 4 was added, giving 31. Undo the steps in reverse order to find it.",
+          "a": "Subtract 4 to get 27, then divide by 3 to get 9.",
+          "checks": [
+            {
+              "expression": "9 * 3 + 4",
+              "expected": "31"
+            }
+          ]
+        },
+        {
+          "q": "How do you undo \"turn a square a quarter turn clockwise, then flip it over the vertical line\"?",
+          "a": "Flip over the vertical line again first, then turn a quarter turn anticlockwise."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "mul_inv_rev",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.groups.group",
+      "big": "groups",
+      "name": "Group",
+      "kind": "definition",
+      "level": 2,
+      "idea": "A group is a collection of moves where any two combine to another one in the collection, doing nothing is included, every move can be undone, and grouping does not matter.",
+      "needs": [
+        "structure.composition.grouping",
+        "structure.composition.undo_in_reverse"
+      ],
+      "example": "The 8 symmetries of a square form a group: combining two symmetries gives a symmetry, and each can be undone.",
+      "prompts": [
+        {
+          "q": "Do the whole numbers 0, 1, 2, 3, … with adding form a group?",
+          "a": "No: there is no whole number you can add to 3 to get back to 0. With negative numbers included, they do."
+        },
+        {
+          "q": "Name the four requirements for a group.",
+          "a": "Combining stays inside, there is a do-nothing element, everything can be undone, and grouping does not matter."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "structure.groups.clock_group",
+      "big": "groups",
+      "name": "The clock is a group",
+      "kind": "fact",
+      "level": 2,
+      "idea": "The numbers 0 to n − 1 with addition on a clock of n hours form a group. Undoing a move of k hours means moving on n − k hours.",
+      "needs": [
+        "structure.groups.group",
+        "number.modular.clock"
+      ],
+      "example": "On a 12-hour clock, the undo of moving on 5 hours is moving on 7 hours, since 5 + 7 = 12.",
+      "prompts": [
+        {
+          "q": "On a clock with 10 hours, what undoes moving on 3 hours?",
+          "a": "Moving on 7 hours, since 3 + 7 = 10.",
+          "checks": [
+            {
+              "expression": "(3 + 7) % 10",
+              "expected": "0"
+            }
+          ]
+        },
+        {
+          "q": "Do the numbers 1 to 6 with multiplication on a 7-hour clock form a group? Hint: find what undoes 3.",
+          "a": "Yes. For example 3 × 5 = 15 leaves 1, so multiplying by 5 undoes multiplying by 3.",
+          "checks": [
+            {
+              "expression": "3 * 5 % 7",
+              "expected": "1"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "structure.groups.cancel",
+      "big": "groups",
+      "name": "Cancelling",
+      "kind": "fact",
+      "level": 2,
+      "idea": "In a group, if a combined with b gives the same as a combined with c, then b and c are the same: just undo a on both sides.",
+      "needs": [
+        "structure.groups.group"
+      ],
+      "example": "On a 12-hour clock, if 5 + b and 5 + c show the same hour, then b and c show the same hour.",
+      "prompts": [
+        {
+          "q": "Why can you cancel 5 in 5 × b = 5 × c, but not 0 in 0 × b = 0 × c?",
+          "a": "Multiplying by 5 can be undone by dividing by 5. Multiplying by 0 cannot be undone, because 0 × 2 = 0 × 3."
+        },
+        {
+          "q": "On a 6-hour clock with multiplication, 2 × 1 and 2 × 4 both leave 2. Why does cancelling fail here?",
+          "a": "2 cannot be undone on a 6-hour clock, because it shares the factor 2 with 6. So these moves are not a group.",
+          "checks": [
+            {
+              "expression": "2 * 4 % 6",
+              "expected": "2"
+            },
+            {
+              "expression": "gcd(2, 6)",
+              "expected": "2"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "mul_left_cancel",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.groups.permutations",
+      "big": "groups",
+      "name": "Rearrangements",
+      "kind": "fact",
+      "level": 2,
+      "idea": "The ways to rearrange n objects form a group, and there are n × (n − 1) × … × 2 × 1 of them, written n! and called n factorial.",
+      "needs": [
+        "structure.groups.group",
+        "chance.counting.arrangements"
+      ],
+      "example": "Three books can be arranged on a shelf in 3 × 2 × 1 = 6 ways.",
+      "prompts": [
+        {
+          "q": "In how many orders can 5 runners finish a race with no ties?",
+          "a": "120 = 5 × 4 × 3 × 2 × 1.",
+          "checks": [
+            {
+              "expression": "fact(5)",
+              "expected": "120"
+            }
+          ]
+        },
+        {
+          "q": "Why is the number of rearrangements of 4 objects 4 × 3 × 2 × 1?",
+          "a": "4 choices for the first place, then 3 left for the second, then 2, then 1: 24.",
+          "checks": [
+            {
+              "expression": "fact(4)",
+              "expected": "24"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Nat.card_perm",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.groups.order_of_move",
+      "big": "groups",
+      "name": "Repeat a move and you come back",
+      "kind": "fact",
+      "level": 3,
+      "idea": "In a finite group, repeating any move enough times brings you back to the start. The number of repeats needed always divides the size of the group.",
+      "needs": [
+        "structure.groups.group",
+        "number.divisibility.divides"
+      ],
+      "example": "A quarter turn of a square, repeated 4 times, is a full turn; and 4 divides 8, the number of symmetries.",
+      "prompts": [
+        {
+          "q": "On a 12-hour clock, how many times must you move on 8 hours to return to the start?",
+          "a": "3 times: 24 hours is two full rounds. And 3 divides 12.",
+          "checks": [
+            {
+              "expression": "8 * 3 % 12",
+              "expected": "0"
+            },
+            {
+              "expression": "12 / gcd(8, 12)",
+              "expected": "3"
+            }
+          ]
+        },
+        {
+          "q": "Could some symmetry of a square need exactly 3 repeats to come back to the start?",
+          "a": "No. The square has 8 symmetries, and 3 does not divide 8."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "orderOf_dvd_card",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.groups.lagrange",
+      "big": "groups",
+      "name": "Lagrange's theorem",
+      "kind": "fact",
+      "level": 3,
+      "idea": "If a smaller group sits inside a finite group, its size divides the size of the bigger group.",
+      "needs": [
+        "structure.groups.order_of_move"
+      ],
+      "example": "The 4 turns of a square form a smaller group inside the 8 symmetries, and 4 divides 8.",
+      "prompts": [
+        {
+          "q": "A group has 15 elements. What sizes could a smaller group inside it have?",
+          "a": "1, 3, 5 or 15: the divisors of 15."
+        },
+        {
+          "q": "The 6 rearrangements of three objects form a group. Can a smaller group inside it have 4 elements?",
+          "a": "No: 4 does not divide 6.",
+          "checks": [
+            {
+              "expression": "divides(4, 6)",
+              "expected": "0"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Subgroup.card_subgroup_dvd_card",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.invariants.invariant",
+      "big": "invariants",
+      "name": "Invariant",
+      "kind": "definition",
+      "level": 1,
+      "idea": "An invariant is a quantity that stays the same no matter which allowed moves you make.",
+      "needs": [],
+      "example": "If you may only swap two coins on a table, the total value of the coins is an invariant.",
+      "prompts": [
+        {
+          "q": "You may replace any two numbers on a board by their sum. What stays the same?",
+          "a": "The total of all the numbers on the board."
+        },
+        {
+          "q": "Cutting a sheet of paper into pieces and rearranging them: what is the invariant?",
+          "a": "The total area."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "structure.invariants.impossible",
+      "big": "invariants",
+      "name": "Invariants prove impossibility",
+      "kind": "method",
+      "level": 2,
+      "idea": "If an invariant has one value at the start and a different value at the goal, no sequence of allowed moves can reach the goal.",
+      "needs": [
+        "structure.invariants.invariant",
+        "reasoning.contradiction.method"
+      ],
+      "example": "The numbers 1 to 10 are on a board; you may replace two numbers by their sum. The total is always 55, so you can never end with the single number 50.",
+      "prompts": [
+        {
+          "q": "The numbers 1, 2, 3, 4 are on a board. You may replace two of them by their sum. Can you end with the single number 11?",
+          "a": "No: the total starts at 10 and never changes.",
+          "checks": [
+            {
+              "expression": "1 + 2 + 3 + 4",
+              "expected": "10"
+            }
+          ]
+        },
+        {
+          "q": "Does finding an invariant that agrees at the start and the goal prove the goal can be reached?",
+          "a": "No. It only rules out goals where it disagrees."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "structure.invariants.parity",
+      "big": "invariants",
+      "name": "Parity as an invariant",
+      "kind": "method",
+      "level": 2,
+      "idea": "Often the invariant is whether something is even or odd. A move that always changes a count by an even amount never changes its parity.",
+      "needs": [
+        "structure.invariants.impossible",
+        "number.divisibility.even_odd"
+      ],
+      "example": "Remove two opposite corners of a chessboard. Both are the same colour, leaving 32 of one colour and 30 of the other. Every domino covers one of each, so 31 dominoes cannot cover it.",
+      "prompts": [
+        {
+          "q": "In the chessboard puzzle, how many squares are left, and why does that count alone not show the puzzle is impossible?",
+          "a": "62, which is even, so the count fits 31 dominoes. It is the colours that rule it out.",
+          "checks": [
+            {
+              "expression": "64 - 2",
+              "expected": "62"
+            }
+          ]
+        },
+        {
+          "q": "Each move flips exactly two of 7 coins. They start all heads. Can they end all tails?",
+          "a": "No. The number of tails changes by 0 or 2, so it stays even, but 7 is odd."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "structure.invariants.swap_parity",
+      "big": "invariants",
+      "name": "Swaps change the parity of an arrangement",
+      "kind": "fact",
+      "level": 3,
+      "idea": "Every arrangement is either even or odd, and swapping any two objects switches it. So no number of swaps can undo a single swap and come back with an even count.",
+      "needs": [
+        "structure.invariants.parity",
+        "structure.groups.permutations"
+      ],
+      "example": "This is why the 15 sliding-tile puzzle with only tiles 14 and 15 swapped can never be solved.",
+      "prompts": [
+        {
+          "q": "Starting from 1 2 3, you make 5 swaps of two numbers. Can you be back at 1 2 3?",
+          "a": "No. Each swap switches between even and odd, and after 5 swaps you are on the odd side, but 1 2 3 is even."
+        },
+        {
+          "q": "Is 2 1 3 4 an even or odd arrangement of 1 2 3 4?",
+          "a": "Odd: it is one swap away from 1 2 3 4."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Equiv.Perm.sign_swap",
+          "from": "mathlib"
+        },
+        {
+          "decl": "Equiv.Perm.sign_mul",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.invariants.clock_distance",
+      "big": "invariants",
+      "name": "Turning the clock keeps distances",
+      "kind": "fact",
+      "level": 2,
+      "idea": "The distance between two hours on a clock, going the short way round, does not change if you turn both by the same amount.",
+      "needs": [
+        "structure.invariants.invariant",
+        "number.modular.clock"
+      ],
+      "example": "On a 12-hour clock, 3 and 10 are 5 hours apart. Move both on 4 hours, to 7 and 2: still 5 apart.",
+      "prompts": [
+        {
+          "q": "On a 12-hour clock, how far apart are 11 and 2 the short way? And after moving both on 6 hours?",
+          "a": "3 hours. After moving on 6 they are at 5 and 8, still 3 apart.",
+          "checks": [
+            {
+              "expression": "(11 + 6) % 12",
+              "expected": "5"
+            },
+            {
+              "expression": "(2 + 6) % 12",
+              "expected": "8"
+            }
+          ]
+        },
+        {
+          "q": "Is the ordinary difference of the two numbers on the clock face also unchanged by turning?",
+          "a": "No. 10 and 3 differ by 7, but after moving on 4 they are 2 and 7, which differ by 5. Only the short-way distance is kept."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.NumberTheory.CyclicDistance.cyclic_dist_shift_invariant",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "structure.sameness.equivalence",
+      "big": "sameness",
+      "name": "Being alike",
+      "kind": "definition",
+      "level": 2,
+      "idea": "A relation like \"has the same remainder on dividing by 5\" sorts things into families. Everything is alike to itself, alike works both ways, and two things alike to a third are alike to each other.",
+      "needs": [
+        "number.modular.clock"
+      ],
+      "example": "Dividing by 5 sorts all whole numbers into 5 families: remainder 0, 1, 2, 3 or 4.",
+      "prompts": [
+        {
+          "q": "Which of 17, 22, 31 is in the same family as 2 when dividing by 5?",
+          "a": "17 and 22 both leave 2, so they are; 31 leaves 1.",
+          "checks": [
+            {
+              "expression": "17 % 5",
+              "expected": "2"
+            },
+            {
+              "expression": "22 % 5",
+              "expected": "2"
+            },
+            {
+              "expression": "31 % 5",
+              "expected": "1"
+            }
+          ]
+        },
+        {
+          "q": "Is \"is taller than\" a way of being alike? Which rule fails?",
+          "a": "No. Nobody is taller than themselves, and if A is taller than B then B is not taller than A."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Nat.ModEq.trans",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.sameness.disguise",
+      "big": "sameness",
+      "name": "The same in disguise",
+      "kind": "definition",
+      "level": 3,
+      "idea": "Two systems are the same in disguise when their elements can be matched one to one so that combining matched elements gives matched results.",
+      "needs": [
+        "structure.groups.group",
+        "number.counting.matching"
+      ],
+      "example": "The four turns of a square, combined one after another, behave exactly like 0, 1, 2, 3 added on a 4-hour clock: a quarter turn matches 1.",
+      "prompts": [
+        {
+          "q": "Under the match \"quarter turn ↔ 1\", which turn matches 3 on the 4-hour clock, and what is it combined with itself?",
+          "a": "The three-quarter turn. Combined with itself it is a one-and-a-half turn, the same as a half turn, matching 3 + 3 = 6, which is 2 on the clock.",
+          "checks": [
+            {
+              "expression": "(3 + 3) % 4",
+              "expected": "2"
+            }
+          ]
+        },
+        {
+          "q": "The four turns of a square and the four numbers 1, 2, 3, 4 with multiplication on a 5-hour clock: same in disguise? Hint: repeat 2.",
+          "a": "Yes. Powers of 2 leave 2, 4, 3, 1, cycling through all four like repeated quarter turns.",
+          "checks": [
+            {
+              "expression": "2^2 % 5",
+              "expected": "4"
+            },
+            {
+              "expression": "2^3 % 5",
+              "expected": "3"
+            },
+            {
+              "expression": "2^4 % 5",
+              "expected": "1"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.NumberTheory.Sym3.mulEquiv",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "structure.sameness.clock_split",
+      "big": "sameness",
+      "name": "A 6-hour clock is a 2-hour and a 3-hour clock",
+      "kind": "fact",
+      "level": 3,
+      "idea": "Arithmetic on a clock of 6 hours is the same in disguise as doing arithmetic on a 2-hour clock and a 3-hour clock side by side. The same works for any two coprime sizes.",
+      "needs": [
+        "structure.sameness.disguise",
+        "number.modular.crt"
+      ],
+      "example": "5 on the 6-hour clock matches the pair (1, 2): its remainders on dividing by 2 and by 3. Adding 5 + 4 = 9, which is 3, matches (1, 2) + (0, 1) = (1, 0).",
+      "prompts": [
+        {
+          "q": "Which pair matches 4 on the 6-hour clock?",
+          "a": "(0, 1): 4 leaves 0 on dividing by 2 and 1 on dividing by 3.",
+          "checks": [
+            {
+              "expression": "4 % 2",
+              "expected": "0"
+            },
+            {
+              "expression": "4 % 3",
+              "expected": "1"
+            }
+          ]
+        },
+        {
+          "q": "Why does a 4-hour clock not split as a 2-hour clock and a 2-hour clock?",
+          "a": "2 and 2 are not coprime: the numbers 0 and 2 on the 4-hour clock both give the pair (0, 0), so the match is not one to one."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Spectral.ProfiniteCRT.crtRingEquiv",
+          "from": "td"
+        },
+        {
+          "decl": "TDLean.NumberTheory.KroneckerBridge.crt",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "structure.sameness.two_constructions",
+      "big": "sameness",
+      "name": "Two ways to build the same numbers",
+      "kind": "fact",
+      "level": 3,
+      "idea": "The same number system can be built in two different ways, and a matching that respects adding and multiplying shows they are really one system.",
+      "needs": [
+        "structure.sameness.disguise",
+        "number.systems.imaginary"
+      ],
+      "example": "Numbers a + b × i with whole a and b, the Gaussian integers, can be built from scratch as pairs (a, b) or found inside the complex numbers. The library proves the two agree on all arithmetic.",
+      "prompts": [
+        {
+          "q": "In the pair version, multiplication is (a, b) × (c, d) = (a × c − b × d, a × d + b × c). What is (1, 1) × (1, 1)?",
+          "a": "(0, 2), matching (1 + i) × (1 + i) = 2i.",
+          "checks": [
+            {
+              "expression": "1*1 - 1*1",
+              "expected": "0"
+            },
+            {
+              "expression": "1*1 + 1*1",
+              "expected": "2"
+            }
+          ]
+        },
+        {
+          "q": "Why is it not enough for the matching to be one to one?",
+          "a": "It must also respect the arithmetic: the match of a product must be the product of the matches, and the same for sums."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Spectral.GaussianIntegers.ZIg.ringEquiv",
+          "from": "td"
+        },
+        {
+          "decl": "TDLean.Spectral.ComplexField.toComplex",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "structure.matrices.matrix",
+      "big": "matrices",
+      "name": "Matrix",
+      "kind": "definition",
+      "level": 1,
+      "idea": "A matrix is a rectangular grid of numbers arranged in rows and columns. A 2 by 3 matrix has 2 rows and 3 columns.",
+      "needs": [
+        "number.operations.multiplication_rectangle"
+      ],
+      "example": "A table of a shop's sales, with a row for each day and a column for each product, is a matrix.",
+      "prompts": [
+        {
+          "q": "How many numbers are in a 4 by 5 matrix?",
+          "a": "20.",
+          "checks": [
+            {
+              "expression": "4 * 5",
+              "expected": "20"
+            }
+          ]
+        },
+        {
+          "q": "A matrix has 3 rows and 12 numbers in total. How many columns does it have?",
+          "a": "4.",
+          "checks": [
+            {
+              "expression": "12 / 3",
+              "expected": "4"
+            }
+          ]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "structure.matrices.multiplying",
+      "big": "matrices",
+      "name": "Multiplying matrices",
+      "kind": "method",
+      "level": 2,
+      "idea": "To multiply two matrices, each entry of the answer is a row of the first times a column of the second: multiply matching entries and add.",
+      "needs": [
+        "structure.matrices.matrix"
+      ],
+      "example": "Rows (1, 2) and (3, 4) times columns (5, 7) and (6, 8): the top-left entry is 1 × 5 + 2 × 7 = 19, and the whole answer has rows (19, 22) and (43, 50).",
+      "prompts": [
+        {
+          "q": "In the example, check the bottom-right entry: row (3, 4) times column (6, 8).",
+          "a": "3 × 6 + 4 × 8 = 50.",
+          "checks": [
+            {
+              "expression": "3*6 + 4*8",
+              "expected": "50"
+            }
+          ]
+        },
+        {
+          "q": "Multiply rows (2, 0) and (1, 3) by columns (1, 4) and (5, 2). What is the top-right entry?",
+          "a": "Row (2, 0) times column (5, 2): 10.",
+          "checks": [
+            {
+              "expression": "2*5 + 0*2",
+              "expected": "10"
+            }
+          ]
+        },
+        {
+          "q": "How many multiplications does the row-times-column method use for two 2 by 2 matrices?",
+          "a": "8: 4 entries, each needing 2 multiplications.",
+          "checks": [
+            {
+              "expression": "4 * 2",
+              "expected": "8"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Matrix.mul_apply",
+          "from": "mathlib"
+        },
+        {
+          "decl": "TDLean.Inference.Bilinear.naive2_brent",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "structure.matrices.order_matters",
+      "big": "matrices",
+      "name": "Matrix order matters",
+      "kind": "fact",
+      "level": 2,
+      "idea": "For matrices, A times B is usually not the same as B times A.",
+      "needs": [
+        "structure.matrices.multiplying",
+        "structure.composition.order_matters"
+      ],
+      "example": "With A having rows (1, 1), (0, 1) and B having rows (1, 0), (1, 1): A times B has rows (2, 1), (1, 1), but B times A has rows (1, 1), (1, 2).",
+      "prompts": [
+        {
+          "q": "In the example, compute the top-left entry of A times B and of B times A.",
+          "a": "A times B: 1 × 1 + 1 × 1 = 2. B times A: 1 × 1 + 0 × 0 = 1. Different.",
+          "checks": [
+            {
+              "expression": "1*1 + 1*1",
+              "expected": "2"
+            },
+            {
+              "expression": "1*1 + 0*0",
+              "expected": "1"
+            }
+          ]
+        },
+        {
+          "q": "Which everyday fact about combining moves does this match?",
+          "a": "Order matters for moves, like socks and shoes, and matrices describe moves."
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "id": "structure.matrices.transformations",
+      "big": "matrices",
+      "name": "Matrices are moves",
+      "kind": "fact",
+      "level": 3,
+      "idea": "A 2 by 2 matrix describes a move of the plane, such as a turn, a stretch or a flip. Multiplying two matrices gives the matrix of doing one move after the other.",
+      "needs": [
+        "structure.matrices.multiplying",
+        "structure.composition.one_after_another"
+      ],
+      "example": "The matrix with rows (0, −1) and (1, 0) turns the plane a quarter turn. Multiplying it by itself gives rows (−1, 0) and (0, −1), the half turn.",
+      "prompts": [
+        {
+          "q": "The matrix with rows (2, 0) and (0, 2) doubles every distance. What does its square do?",
+          "a": "Multiplies distances by 4: its square has rows (4, 0) and (0, 4).",
+          "checks": [
+            {
+              "expression": "2*2 + 0*0",
+              "expected": "4"
+            }
+          ]
+        },
+        {
+          "q": "Applying matrix N to a point and then M gives the same point as applying which single matrix?",
+          "a": "M times N: the move done second is written first."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Matrix.mulVec_mulVec",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.matrices.determinant",
+      "big": "matrices",
+      "name": "The determinant",
+      "kind": "fact",
+      "level": 3,
+      "idea": "For a 2 by 2 matrix with rows (a, b) and (c, d), the determinant a × d − b × c says how much the move scales areas. The determinant of a product is the product of the determinants.",
+      "needs": [
+        "structure.matrices.transformations"
+      ],
+      "example": "Rows (2, 1) and (1, 3) give determinant 2 × 3 − 1 × 1 = 5: every shape's area is multiplied by 5.",
+      "prompts": [
+        {
+          "q": "What is the determinant of the matrix with rows (4, 2) and (3, 5)?",
+          "a": "4 × 5 − 2 × 3 = 14.",
+          "checks": [
+            {
+              "expression": "4*5 - 2*3",
+              "expected": "14"
+            }
+          ]
+        },
+        {
+          "q": "Matrix A has determinant 3 and B has determinant 4. What is the determinant of A times B, and what does it mean?",
+          "a": "12: doing both moves scales areas by 3 and then by 4.",
+          "checks": [
+            {
+              "expression": "3 * 4",
+              "expected": "12"
+            }
+          ]
+        },
+        {
+          "q": "What does a determinant of 0 tell you about the move?",
+          "a": "It squashes the plane flat onto a line or a point, so it cannot be undone."
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "Matrix.det_mul",
+          "from": "mathlib"
+        }
+      ]
+    },
+    {
+      "id": "structure.matrices.strassen",
+      "big": "matrices",
+      "name": "Seven multiplications instead of eight",
+      "kind": "fact",
+      "level": 3,
+      "idea": "Two 2 by 2 matrices can be multiplied with only 7 multiplications instead of 8, using clever sums and differences. This is Strassen's method.",
+      "needs": [
+        "structure.matrices.multiplying"
+      ],
+      "example": "Strassen's first product is (a + d) × (e + h), which mixes four entries at once. Seven such products, added and subtracted in the right way, give all four entries of the answer.",
+      "prompts": [
+        {
+          "q": "Applied to 4 by 4 matrices split into 2 by 2 blocks, the usual method needs 8 × 8 = 64 multiplications. How many does Strassen's method need, used at both levels?",
+          "a": "7 × 7 = 49.",
+          "checks": [
+            {
+              "expression": "7 * 7",
+              "expected": "49"
+            },
+            {
+              "expression": "8 * 8",
+              "expected": "64"
+            }
+          ]
+        },
+        {
+          "q": "Why does saving one multiplication out of 8 matter so much?",
+          "a": "The saving repeats at every level of splitting: for 1024 by 1024 matrices, 7 to the power 10 is about a quarter of 8 to the power 10.",
+          "checks": [
+            {
+              "expression": "7^10",
+              "expected": "282475249"
+            },
+            {
+              "expression": "8^10",
+              "expected": "1073741824"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Inference.Bilinear.strassen_correct",
+          "from": "td"
+        }
+      ]
+    },
+    {
+      "id": "structure.matrices.exponent",
+      "big": "matrices",
+      "name": "How fast can matrices be multiplied?",
+      "kind": "fact",
+      "level": 3,
+      "idea": "Multiplying two n by n matrices the usual way takes about n cubed steps. The best possible power of n, called omega, is known to be at least 2 and, thanks to Strassen, below 2.81.",
+      "needs": [
+        "structure.matrices.strassen",
+        "number.operations.powers",
+        "change.growth.matrix_cost"
+      ],
+      "example": "For n = 1000, n cubed is a billion steps, while n squared is only a million: the gap between 3 and 2 in the power is huge.",
+      "prompts": [
+        {
+          "q": "Why can omega never be less than 2?",
+          "a": "The answer has n × n entries, and each needs at least one step to write down."
+        },
+        {
+          "q": "For n = 100, how many steps is n cubed compared with n squared?",
+          "a": "1,000,000 against 10,000: a hundred times more.",
+          "checks": [
+            {
+              "expression": "100^3",
+              "expected": "1000000"
+            },
+            {
+              "expression": "100^2",
+              "expected": "10000"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "decl": "TDLean.Omega.two_le_omega",
+          "from": "td"
+        },
+        {
+          "decl": "TDLean.Omega.omega_lt_strassen",
+          "from": "td"
+        }
+      ]
+    }
+  ]
+}

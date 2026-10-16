@@ -1,0 +1,178 @@
+{
+ "Complex.I_sq": {
+  "from": "mathlib",
+  "type": "Complex.I ^ 2 = -1"
+ },
+ "Nat.add_assoc": {
+  "from": "mathlib",
+  "type": "∀ (n m k : ℕ), n + m + k = n + (m + k)"
+ },
+ "Nat.add_comm": {
+  "from": "mathlib",
+  "type": "∀ (n m : ℕ), n + m = m + n"
+ },
+ "Nat.add_mod": {
+  "from": "mathlib",
+  "type": "∀ (a b n : ℕ), (a + b) % n = (a % n + b % n) % n"
+ },
+ "Nat.div_add_mod": {
+  "from": "mathlib",
+  "type": "∀ (m n : ℕ), n * (m / n) + m % n = m"
+ },
+ "Nat.even_add": {
+  "from": "mathlib",
+  "type": "∀ {m n : ℕ}, Even (m + n) ↔ (Even m ↔ Even n)"
+ },
+ "Nat.exists_infinite_primes": {
+  "from": "mathlib",
+  "type": "∀ (n : ℕ), ∃ p, n ≤ p ∧ Nat.Prime p"
+ },
+ "Nat.gcd_dvd_left": {
+  "from": "mathlib",
+  "type": "∀ (m n : ℕ), m.gcd n ∣ m"
+ },
+ "Nat.gcd_mul_lcm": {
+  "from": "mathlib",
+  "type": "∀ (m n : ℕ), m.gcd n * m.lcm n = m * n"
+ },
+ "Nat.gcd_rec": {
+  "from": "mathlib",
+  "type": "∀ (m n : ℕ), m.gcd n = (n % m).gcd m"
+ },
+ "Nat.mul_add": {
+  "from": "mathlib",
+  "type": "∀ (n m k : ℕ), n * (m + k) = n * m + n * k"
+ },
+ "Nat.mul_comm": {
+  "from": "mathlib",
+  "type": "∀ (n m : ℕ), n * m = m * n"
+ },
+ "Nat.mul_mod": {
+  "from": "mathlib",
+  "type": "∀ (a b n : ℕ), a * b % n = a % n * (b % n) % n"
+ },
+ "Nat.ofDigits_digits": {
+  "from": "mathlib",
+  "type": "∀ (b n : ℕ), Nat.ofDigits b (b.digits n) = n"
+ },
+ "Nat.primeFactorsList_unique": {
+  "from": "mathlib",
+  "type": "∀ {n : ℕ} {l : List ℕ}, l.prod = n → (∀ p ∈ l, Nat.Prime p) → l.Perm n.primeFactorsList"
+ },
+ "Nat.three_dvd_iff": {
+  "from": "mathlib",
+  "type": "∀ (n : ℕ), 3 ∣ n ↔ 3 ∣ (Nat.digits 10 n).sum"
+ },
+ "Nat.zero_add": {
+  "from": "mathlib",
+  "type": "∀ (n : ℕ), 0 + n = n"
+ },
+ "Rat.divInt_mul_right": {
+  "from": "mathlib",
+  "type": "∀ {n d a : ℤ}, a ≠ 0 → Rat.divInt (n * a) (d * a) = Rat.divInt n d"
+ },
+ "TDLean.Core.Bridge.matching_nonempty_iff": {
+  "from": "td",
+  "type": "∀ (A B : TDLean.Core.ArithmeticCore.Collection),\n  Nonempty (TDLean.Core.ArithmeticCore.Matching A.Point B.Point) ↔ A.count = B.count",
+  "file": "lean/TDLean/Core/Bridge.lean",
+  "line": 105
+ },
+ "TDLean.Core.Bridge.prime_iff_no_grid": {
+  "from": "td",
+  "type": "∀ (A : TDLean.Core.ArithmeticCore.Collection), Nat.Prime A.count ↔ 2 ≤ A.count ∧ ¬TDLean.Core.Bridge.HasGridShape A",
+  "file": "lean/TDLean/Core/Bridge.lean",
+  "line": 166
+ },
+ "TDLean.Core.Division.divide_spec": {
+  "from": "td",
+  "type": "∀ (A D : TDLean.Core.ArithmeticCore.Collection),\n  (TDLean.Core.Division.divide A D).quotCount = A.count / D.count ∧\n    (TDLean.Core.Division.divide A D).remCount = A.count % D.count",
+  "file": "lean/TDLean/Core/Division.lean",
+  "line": 131
+ },
+ "TDLean.Core.DivisionCore.Division.unique": {
+  "from": "td",
+  "type": "∀ {A D : TDLean.Core.ArithmeticCore.Collection} (c₁ c₂ : TDLean.Core.DivisionCore.Division A D),\n  c₁.quotCount = c₂.quotCount ∧ c₁.remCount = c₂.remCount",
+  "file": "lean/TDLean/Core/Division.lean",
+  "line": 73
+ },
+ "TDLean.Core.Euclid.divides_iff": {
+  "from": "td",
+  "type": "∀ (P A : TDLean.Core.ArithmeticCore.Collection), TDLean.Core.Euclid.Divides P A ↔ P.count ∣ A.count",
+  "file": "lean/TDLean/Core/Euclid.lean",
+  "line": 45
+ },
+ "TDLean.Core.EuclidCore.euclid": {
+  "from": "td",
+  "type": "∀ {p : ℕ}, TDLean.Core.EuclidCore.IsPrimeNat p → ∀ (b a : ℕ), p ∣ a * b → p ∣ a ∨ p ∣ b",
+  "file": "lean/TDLean/Core/EuclidCore.lean",
+  "line": 30
+ },
+ "TDLean.Core.EuclidCore.unique_factorisation": {
+  "from": "td",
+  "type": "∀ (l₁ l₂ : List ℕ),\n  (∀ p ∈ l₁, TDLean.Core.EuclidCore.IsPrimeNat p) →\n    (∀ p ∈ l₂, TDLean.Core.EuclidCore.IsPrimeNat p) →\n      TDLean.Core.EuclidCore.prodNat l₁ = TDLean.Core.EuclidCore.prodNat l₂ → l₁.Perm l₂",
+  "file": "lean/TDLean/Core/EuclidCore.lean",
+  "line": 116
+ },
+ "TDLean.NumberTheory.AdelicPadic.crt_adelic_iso_honest": {
+  "from": "td",
+  "type": "∀ (n p q : ℕ), p.gcd q = 1 → ∀ (m : ℕ), m % p = n % p → m % q = n % q → m % (p * q) = n % (p * q)",
+  "file": "lean/TDLean/NumberTheory/AdelicPadic.lean",
+  "line": 87
+ },
+ "TDLean.NumberTheory.AdelicPadic.padic_inverse_iff": {
+  "from": "td",
+  "type": "∀ (n p : ℕ), IsUnit ↑n ↔ n.gcd p = 1",
+  "file": "lean/TDLean/NumberTheory/AdelicPadic.lean",
+  "line": 148
+ },
+ "TDLean.NumberTheory.RSA.pow_modEq_self_of_prime": {
+  "from": "td",
+  "type": "∀ {p t : ℕ}, Nat.Prime p → 1 ≤ t → p - 1 ∣ t - 1 → ∀ (m : ℕ), m ^ t ≡ m [MOD p]",
+  "file": "lean/TDLean/NumberTheory/RSA.lean",
+  "line": 24
+ },
+ "TDLean.NumberTheory.TrialDivision.minFac_eq_self_of_no_small": {
+  "from": "td",
+  "type": "∀ {n d : ℕ}, 2 ≤ n → (∀ (k : ℕ), 2 ≤ k → k < d → ¬k ∣ n) → n < d * d → n.minFac = n",
+  "file": "lean/TDLean/NumberTheory/TrialDivision.lean",
+  "line": 54
+ },
+ "TDLean.NumberTheory.TrialDivision.smallest_divisor_prime": {
+  "from": "td",
+  "type": "∀ {n : ℕ}, 2 ≤ n → Nat.Prime (TDLean.NumberTheory.TrialDivision.smallestDivisor n)",
+  "file": "lean/TDLean/NumberTheory/TrialDivision.lean",
+  "line": 90
+ },
+ "TDLean.Spectral.ComplexField.toComplex": {
+  "from": "td",
+  "type": "TDLean.Spectral.ComplexField.C ≃+* ℂ",
+  "file": "lean/TDLean/Spectral/ComplexField.lean",
+  "line": 267
+ },
+ "TDLean.Symbols.Primes.prime_mod_six": {
+  "from": "td",
+  "type": "∀ {p : ℕ}, Nat.Prime p → 3 < p → p % 6 = 1 ∨ p % 6 = 5",
+  "file": "lean/TDLean/Symbols/Primes.lean",
+  "line": 42
+ },
+ "ZMod.pow_card_sub_one_eq_one": {
+  "from": "mathlib",
+  "type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {a : ZMod p}, a ≠ 0 → a ^ (p - 1) = 1"
+ },
+ "exists_rat_btwn": {
+  "from": "mathlib",
+  "type": "∀ {K : Type u_1} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K] [Archimedean K] {x y : K}, x < y → ∃ q, x < ↑q ∧ ↑q < y"
+ },
+ "irrational_sqrt_two": {
+  "from": "mathlib",
+  "type": "Irrational √2"
+ },
+ "neg_mul_neg": {
+  "from": "mathlib",
+  "type": "∀ {α : Type u_1} [inst : Mul α] [inst_1 : HasDistribNeg α] (a b : α), -a * -b = a * b"
+ },
+ "pow_add": {
+  "from": "mathlib",
+  "type": "∀ {M : Type u_1} [inst : Monoid M] (a : M) (m n : ℕ), a ^ (m + n) = a ^ m * a ^ n"
+ }
+}

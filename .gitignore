@@ -28,3 +28,4 @@ kb/site/
 kb/issues/.leancheck-cache.json
 # Daily progress extracts (kb/tools/progress.mjs): regenerated from git
 kb/progress/
+kb/atlas/.cache/
