@@ -6,7 +6,9 @@
 -/
 import TDLean.Constructive.Deriv
 
-/-! ### Constructive ladder -- derivatives with a modulus of differentiability; `exp' = exp`
+/-! ### Constructive ladder -- derivatives with a modulus of differentiability
+
+`exp' = exp` at rational and at real points.
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
@@ -45,3 +47,27 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.Constructive.R.id_hasDeriv' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.id_hasDeriv
+
+/-- info: 'TDLean.Constructive.R.le_of_eventually' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.le_of_eventually
+
+/-- info: 'TDLean.Constructive.deriv_core' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.deriv_core
+
+/-- info: 'TDLean.Constructive.quad_to_lin' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.quad_to_lin
+
+/-- info: 'TDLean.Constructive.R.HasDerivOnR' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.HasDerivOnR
+
+/-- info: 'TDLean.Constructive.read_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.read_le
+
+/-- info: 'TDLean.Constructive.R.exp_hasDerivR' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.exp_hasDerivR
