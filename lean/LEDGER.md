@@ -551,6 +551,12 @@ in grid form (`Core/Factorisation`, guards `Audit/CoreWave3`): `factorise` (comp
 factor sizes of any factorisation are `Nat.primeFactorsList` up to order, and two factorisations
 agree after reordering with corresponding factors matchable (`FactorGrid.unique`); the
 uniqueness uses mathlib's `Nat.primeFactorsList_unique`, not an argument internal to the core.
+**Euclid's lemma inside the core** (`Core/EuclidCore`, no mathlib, choice-free; `Core/Euclid`):
+Euclid from division with remainder by descent, unique factorisation of `Nat` lists from it,
+`collection_euclid` (a prime collection dividing `A × B` divides a side), and
+`FactorGrid.unique_core`, whose dependency closure is checked in the build (`Audit/CoreWave4`) to
+contain no `Nat.Prime`, `Nat.Prime.dvd_mul` or `primeFactorsList`: unique factorisation now needs
+from mathlib only cardinality invariance.
 
 ---
 

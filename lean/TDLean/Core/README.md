@@ -70,10 +70,36 @@ a factorisation `FactorGrid A` is a list of prime collections with a matching of
 | `FactorGrid.unique` | **in grid form**: two factorisations agree after reordering, with corresponding factors matchable | L1 |
 | `twelveFactor` | `line 11 ≅ 2 × 2 × 3` by mixed-radix arithmetic, both inverse laws decided in the kernel | L0 |
 
-The uniqueness rests on mathlib's `Nat.primeFactorsList_unique` (i.e. on Euclid's lemma for
-`Nat`); a proof of Euclid's lemma inside the core, from matchings, is not attempted.
+`FactorGrid.unique` rests on mathlib's `Nat.primeFactorsList_unique` (mathlib's Euclid). The
+next section removes that dependency.
+
+## Euclid's lemma inside the core (`EuclidCore.lean`, `Euclid.lean`)
+
+`EuclidCore` imports nothing (no mathlib) and proves, from division with remainder alone, with
+`IsPrimeNat p := 2 ≤ p ∧ ∀ d ∣ p, d = 1 ∨ d = p`:
+
+* `euclid`: `p ∣ a · b → p ∣ a ∨ p ∣ b`, by descent on `a` (for `a ≥ p` pass to `a − p`; for
+  `2 ≤ a < p` divide `p` by `a`: the remainder `r ≠ 0` and `p ∣ r · b` with `r < a`);
+* `unique_factorisation`: two lists of primes with the same product are permutations.
+
+All of it is choice-free (`propext`, `Quot.sound` only; Lean core's `List.perm_cons_erase` uses
+`Classical.choice`, so a `Nat` version is proved here). `Euclid` lifts it to collections:
+
+| Result | Statement | Tier |
+|---|---|---|
+| `isPrimeNat_of_isPrimeCollection` | a structurally prime collection has a size with no proper divisor (a divisor `d·e`, `d, e ≥ 2`, would be a grid shape) | L1 |
+| `divides_iff` | `Divides P A` (`A ≅ Q × P`) is divisibility of counts | L1 |
+| `collection_euclid` | **a prime collection dividing `A × B` divides `A` or `B`** | L1 |
+| `FactorGrid.unique_core` | unique factorisation in grid form, from `EuclidCore` | L1 |
+
+From mathlib these use only cardinality invariance (`count_eq_of_matching`). That is checked,
+not just claimed: `Audit/CoreWave4` walks the full dependency closure of `collection_euclid`,
+`FactorGrid.unique_core` and `EuclidCore.unique_factorisation` and fails the build if it reaches
+`Nat.Prime`, `Nat.Prime.dvd_mul` or `primeFactorsList` (the old `FactorGrid.unique` reaches all
+three).
 
 ## Still open (from the core's LIMITS)
 
 A removal *search* procedure (removal is supplied, not found).
-Cardinality invariance and remainder independence are proved here at L1; an L0 proof (pigeonhole on `Fin` without `Fintype`) is possible but not done.
+Cardinality invariance and remainder independence are proved here at L1, and are now the only
+mathlib input to unique factorisation; an L0 proof (pigeonhole on `Fin` without `Fintype`) is possible but not done.
