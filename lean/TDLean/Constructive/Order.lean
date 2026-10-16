@@ -105,6 +105,66 @@ def Lt.toPos {x : R} (h : Lt (ofQ 0) x) : Pos x where
       (le_of_eqv_of_le (Q.zero_add_eqv _) (Q.le_refl (0 + (invSucc h.n + invSucc h.n)))))
     (Q.le_of_lt h.witness)
 
+/-! ## Cotransitivity: the constructive replacement for trichotomy -/
+
+theorem _root_.TDLean.Constructive.Q.le_of_eqv {a b : Q} (h : Q.Eqv a b) : Q.Le a b :=
+  le_of_le_of_eqv (Q.le_refl a) h
+
+theorem _root_.TDLean.Constructive.Q.lt_trans {a b c : Q} (h₁ : Q.Lt a b) (h₂ : Q.Lt b c) :
+    Q.Lt a c := Q.lt_of_lt_of_le h₁ (Q.le_of_lt h₂)
+
+/-- The gap bookkeeping: `((x_N + (Im + IN)) + 4Im) + (IN + Im) = (x_N + 2IN) + 6/(m+1)`. -/
+theorem cotrans_eqv (xN : Q) (N m : Nat) :
+    Q.Eqv (((xN + (invSucc m + invSucc N)) + ((invSucc m + invSucc m) + (invSucc m + invSucc m))) +
+        (invSucc N + invSucc m)) ((xN + (invSucc N + invSucc N)) + frac 6 m) := by
+  unfold Q.Eqv; simp only [add_num, add_den]
+  simp only [invSucc, frac, Int.natCast_mul]
+  push_cast; ring
+
+/-- At the chosen index `m`, `x_m + 4/(m+1) < y_m`. -/
+theorem cotrans_key {x y : R} (h : Lt x y) :
+    let m := 6 * (x.seq h.n + (invSucc h.n + invSucc h.n)).den * (y.seq h.n).den
+    Q.Lt (x.seq m + ((invSucc m + invSucc m) + (invSucc m + invSucc m))) (y.seq m) := by
+  intro m
+  have L1 := le_add_of_abs_sub_le (x.reg m h.n)
+  have L2 := le_add_of_abs_sub_le (y.reg h.n m)
+  have gap := gap_frac h.witness
+  have s1 := Q.add_le_add
+    (Q.add_le_add L1 (Q.le_refl ((invSucc m + invSucc m) + (invSucc m + invSucc m))))
+    (Q.le_refl (invSucc h.n + invSucc m))
+  have chain := Q.lt_of_le_of_lt (le_of_le_of_eqv s1 (cotrans_eqv (x.seq h.n) h.n m))
+    (Q.lt_of_lt_of_le gap L2)
+  exact Q.lt_of_add_lt_add_right chain
+
+theorem twice_eqv (a u : Q) :
+    Q.Eqv ((a + ((u + u) + (u + u))) + a) ((a + (u + u)) + (a + (u + u))) := by
+  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+
+theorem twice_eqv' (z u : Q) :
+    Q.Eqv ((z + (u + u)) + (z + (u + u))) ((z + z) + ((u + u) + (u + u))) := by
+  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+
+theorem swap_eqv (a b c : Q) : Q.Eqv ((a + b) + c) ((a + c) + b) := by
+  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+
+/-- **Cotransitivity**: from `x < y`, for any `z`, COMPUTE `x < z` or `z < y`. At the index `m`
+  of `cotrans_key`, decide the rational comparison `x_m + y_m ≤ 2 z_m`. -/
+def Lt.cotrans {x y : R} (h : Lt x y) (z : R) : Lt x z ⊕ Lt z y :=
+  let m := 6 * (x.seq h.n + (invSucc h.n + invSucc h.n)).den * (y.seq h.n).den
+  have key : Q.Lt (x.seq m + ((invSucc m + invSucc m) + (invSucc m + invSucc m))) (y.seq m) :=
+    cotrans_key h
+  if hz : Q.Le (x.seq m + y.seq m) (z.seq m + z.seq m) then
+    -- `2(x_m + 2/(m+1)) = (x_m + 4/(m+1)) + x_m < y_m + x_m ≤ 2 z_m`
+    .inl ⟨m, Q.lt_of_double_lt (Q.lt_of_le_of_lt (Q.le_of_eqv (Q.eqv_symm (twice_eqv _ _)))
+      (Q.lt_of_lt_of_le (Q.add_lt_add_of_lt_of_le key (Q.le_refl (x.seq m)))
+        (le_of_eqv_of_le (Q.add_comm _ _) hz)))⟩
+  else
+    -- `2(z_m + 2/(m+1)) = 2 z_m + 4/(m+1) < (x_m + y_m) + 4/(m+1) = (x_m + 4/(m+1)) + y_m < 2 y_m`
+    .inr ⟨m, Q.lt_of_double_lt (Q.lt_of_le_of_lt (Q.le_of_eqv (twice_eqv' _ _))
+      (Q.lt_trans (Q.add_lt_add_of_lt_of_le (Q.lt_of_not_le hz) (Q.le_refl _))
+        (Q.lt_of_le_of_lt (Q.le_of_eqv (swap_eqv _ _ _))
+          (Q.add_lt_add_of_lt_of_le key (Q.le_refl (y.seq m))))))⟩
+
 end R
 
 /-- **`1 < √2`**, witnessed at `N = 7`: `x₇ = isqrt 128 / 8 = 11/8 > 1 + 2/8`. -/

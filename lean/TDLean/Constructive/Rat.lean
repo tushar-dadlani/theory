@@ -701,6 +701,59 @@ theorem invSucc_lt_double (n : Nat) : Lt (invSucc n) (invSucc n + invSucc n) := 
     _ < (N + N) * N := h2
     _ = (1 * N + 1 * N) * N := by ring
 
+/-! ## Lemmas for cotransitivity -/
+
+theorem lt_of_not_le {a b : Q} (h : ¬ Le a b) : Lt b a := by
+  unfold Le Lt at *; omega
+
+/-- Strict cancellation: `u + w < b + w` gives `u < b`. -/
+theorem lt_of_add_lt_add_right {u b w : Q} (h : Lt (u + w) (b + w)) : Lt u b := by
+  unfold Lt at *
+  simp only [add_num, add_den, Int.natCast_mul] at h
+  have hw := w.den_pos_int
+  apply Int.lt_of_mul_lt_mul_right _ (Int.le_of_lt (Int.mul_pos hw hw))
+  have e1 : (u.num * w.den + w.num * u.den) * (b.den * w.den) =
+      u.num * b.den * (w.den * w.den) + w.num * u.den * b.den * w.den := by ring
+  have e2 : (b.num * w.den + w.num * b.den) * (u.den * w.den) =
+      b.num * u.den * (w.den * w.den) + w.num * u.den * b.den * w.den := by ring
+  rw [e1, e2] at h; omega
+
+/-- Halving: `a + a < b + b` gives `a < b`. -/
+theorem lt_of_double_lt {a b : Q} (h : Lt (a + a) (b + b)) : Lt a b := by
+  unfold Lt at *
+  simp only [add_num, add_den, Int.natCast_mul] at h
+  have ha := a.den_pos_int; have hb := b.den_pos_int
+  apply Int.lt_of_mul_lt_mul_right _
+    (Int.le_of_lt (Int.mul_pos (Int.mul_pos ha hb) (by decide : (0:Int) < 2)))
+  have e1 : (a.num * a.den + a.num * a.den) * (b.den * b.den) =
+      a.num * b.den * (a.den * b.den * 2) := by ring
+  have e2 : (b.num * b.den + b.num * b.den) * (a.den * a.den) =
+      b.num * a.den * (a.den * b.den * 2) := by ring
+  rw [e1, e2] at h; exact h
+
+/-- The gap: if `W < Y` then `W + 6/(m+1) < Y` for `m = 6 · W.den · Y.den`. -/
+theorem gap_frac {W Y : Q} (h : Lt W Y) : Lt (W + frac 6 (6 * W.den * Y.den)) Y := by
+  unfold Lt at *
+  simp only [add_num, add_den]
+  change (W.num * ((6 * W.den * Y.den + 1 : Nat) : Int) + 6 * (W.den : Int)) * (Y.den : Int) <
+    Y.num * ((W.den * (6 * W.den * Y.den + 1) : Nat) : Int)
+  simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat]
+  generalize hA : (W.den : Int) = A at h ⊢
+  generalize hB : (Y.den : Int) = B at h ⊢
+  have hA0 : 0 ≤ A := by rw [← hA]; exact Int.natCast_nonneg _
+  have hB0 : 0 ≤ B := by rw [← hB]; exact Int.natCast_nonneg _
+  -- `D = Y.num·A − W.num·B ≥ 1` and `6AB < D (6AB + 1)`
+  have hD : 1 ≤ Y.num * A - W.num * B := by omega
+  have hAB : 0 ≤ 6 * A * B := Int.mul_nonneg (Int.mul_nonneg (by decide) hA0) hB0
+  have hmul := Int.mul_le_mul_of_nonneg_right hD (show (0 : Int) ≤ 6 * A * B + 1 by omega)
+  rw [Int.one_mul] at hmul
+  have e1 : (W.num * (6 * A * B + 1) + 6 * A) * B =
+      W.num * B * (6 * A * B + 1) + 6 * A * B := by ring
+  have e2 : Y.num * (A * (6 * A * B + 1)) = Y.num * A * (6 * A * B + 1) := by ring
+  have e3 : (Y.num * A - W.num * B) * (6 * A * B + 1) =
+      Y.num * A * (6 * A * B + 1) - W.num * B * (6 * A * B + 1) := by ring
+  rw [e1, e2]; rw [e3] at hmul; omega
+
 end Q
 
 end TDLean.Constructive

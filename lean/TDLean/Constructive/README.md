@@ -34,7 +34,7 @@ gcd-normalising step is a natural next refinement.
 | `Continuous` | `UCFun` = function on `Q` with modulus `ω`; `UCFun.apply` = its extension to `R` | regularity of the extension; `double` |
 | `Complete` | `R.Near k` (within `1/(k+1)`); `CauchySeq` = sequence of reals with modulus `μ`; `CauchySeq.lim` = the diagonal `(x_{μ(2n+1)})_{2n+1}` | regularity of the limit; **`lim_spec`: `xᵢ` is within `1/(k+1)` of the limit for `i ≥ μ k`** |
 | `E` | `fact`, `partialE i = Σ_{t≤i} 1/t!`, `eSeq` (Cauchy, modulus `k + 1`), **`e = eSeq.lim`** | the telescoping tail bound `S_{p+1+d} + 1/(p+d+1) ≤ S_{p+1} + 1/(p+1)` |
-| `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`** |
+| `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`**; **cotransitivity** `Lt.cotrans : x < y → (z : R) → x < z ⊕ z < y`, the constructive replacement for trichotomy, deciding one rational comparison at a computed index |
 
 ## What is avoided, and how
 
