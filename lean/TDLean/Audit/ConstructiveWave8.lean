@@ -6,7 +6,9 @@
 -/
 import TDLean.Constructive.Log
 
-/-! ### Constructive ladder -- `log` on `x > 0`, by bisection; `exp ∘ log = id`, `log ∘ exp = id`
+/-! ### Constructive ladder -- `log` on `x > 0`, by bisection
+
+`exp ∘ log = id`, `log ∘ exp = id`, `log (x y) = log x + log y`.
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
@@ -77,3 +79,19 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.Constructive.R.log_respects' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.log_respects
+
+/-- info: 'TDLean.Constructive.invSucc_mul_eqv' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.invSucc_mul_eqv
+
+/-- info: 'TDLean.Constructive.R.PosBound.mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.PosBound.mul
+
+/-- info: 'TDLean.Constructive.R.log_mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.log_mul
+
+/-- info: 'TDLean.Constructive.R.log_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.log_one

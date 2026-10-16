@@ -462,4 +462,38 @@ theorem R.log_respects {y y' : R} (hy : R.PosBound y) (hy' : R.PosBound y') (h :
     R.Eqv (R.log y hy) (R.log y' hy') :=
   R.eqv_of_exp_eqv (R.eqv_trans (R.exp_log y hy) (R.eqv_trans h (R.eqv_symm (R.exp_log y' hy'))))
 
+/-! ## `log (x y) = log x + log y` -/
+
+theorem invSucc_mul_eqv (a b : Nat) :
+    Eqv (invSucc a * invSucc b) (invSucc (a * b + a + b)) := by
+  unfold Eqv; simp only [mul_num, mul_den, invSucc, Int.natCast_mul]; push_cast; ring
+
+/-- **A product of positive reals is bounded below**: `(x y)ₘ ≥ 1/((c_x+1)(c_y+1))` once the
+  product's read index is past both thresholds. -/
+def R.PosBound.mul {x y : R} (hx : R.PosBound x) (hy : R.PosBound y) : R.PosBound (x * y) where
+  K := hx.K + hy.K
+  c := hx.c * hy.c + hx.c + hy.c
+  bound m hm := by
+    change Q.Le _ (x.seq (2 * (R.bound x + R.bound y) * m + 2 * (R.bound x + R.bound y) - 1) *
+      y.seq (2 * (R.bound x + R.bound y) * m + 2 * (R.bound x + R.bound y) - 1))
+    have hB : 1 ≤ R.bound x + R.bound y := by
+      have : 3 ≤ R.bound x := Nat.le_add_left 3 _
+      omega
+    have hr := R.le_mul_idx m hB
+    generalize 2 * (R.bound x + R.bound y) * m + 2 * (R.bound x + R.bound y) - 1 = r at hr ⊢
+    exact le_of_eqv_of_le (invSucc_mul_eqv _ _)
+      (Q.mul_le_mul (invSucc_nonneg _) (hx.bound r (by omega)) (invSucc_nonneg _)
+        (hy.bound r (by omega)))
+
+/-- **`log (x y) = log x + log y`**: both sides have `exp` equal to `x y` (`exp_log`, `exp_add`,
+  `mul_respects`), and `exp` is injective. -/
+theorem R.log_mul {x y : R} (hx : R.PosBound x) (hy : R.PosBound y) :
+    R.Eqv (R.log (x * y) (hx.mul hy)) (R.log x hx + R.log y hy) :=
+  R.eqv_of_exp_eqv (R.eqv_trans (R.exp_log _ _) (R.eqv_symm (R.eqv_trans
+    (R.exp_add _ _) (R.mul_respects (R.exp_log x hx) (R.exp_log y hy)))))
+
+/-- **`log 1 = 0`**, for any lower bound of `1`. -/
+theorem R.log_one (h : R.PosBound (R.ofQ 1)) : R.Eqv (R.log (R.ofQ 1) h) (R.ofQ 0) :=
+  R.eqv_of_exp_eqv (R.eqv_trans (R.exp_log _ _) (R.eqv_symm R.exp_zero))
+
 end TDLean.Constructive
