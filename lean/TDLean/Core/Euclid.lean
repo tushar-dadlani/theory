@@ -28,18 +28,15 @@ open TDLean.Core.ArithmeticCore TDLean.Core.Bridge TDLean.Core.Factorisation
 /-- Structural primality gives "no proper divisor", using only cardinality invariance. -/
 theorem isPrimeNat_of_isPrimeCollection {P : Collection} (hP : IsPrimeCollection P) :
     IsPrimeNat P.count := by
-  refine ⟨hP.1, fun d ⟨e, he⟩ => ?_⟩
-  have hpos := count_pos P
-  rcases d with _ | _ | d
-  · rw [Nat.zero_mul] at he; omega
-  · exact Or.inl rfl
-  · rcases e with _ | _ | e
-    · rw [Nat.mul_zero] at he; omega
-    · rw [Nat.mul_one] at he; exact Or.inr he.symm
-    · exfalso
-      refine hP.2 ⟨.line (d + 1), .line (e + 1), by simp only [Collection.count]; omega,
-        by simp only [Collection.count]; omega, (matching_nonempty_iff _ _).2 ?_⟩
-      simp only [Collection.count]; rw [he]
+  refine ⟨hP.1, fun d hd => ?_⟩
+  match d, hd with
+  | 0, ⟨e, he⟩ => have := CountingCore.count_pos P; rw [Nat.zero_mul] at he; omega
+  | 1, _ => exact Or.inl rfl
+  | d + 2, ⟨0, he⟩ => have := CountingCore.count_pos P; rw [Nat.mul_zero] at he; omega
+  | d + 2, ⟨1, he⟩ => rw [Nat.mul_one] at he; exact Or.inr he.symm
+  | d + 2, ⟨e + 2, he⟩ =>
+    exact absurd ⟨.line (d + 1), .line (e + 1), Nat.le_add_left 2 d, Nat.le_add_left 2 e,
+      ⟨CountingCore.matchOfCount (B := .grid (.line (d + 1)) (.line (e + 1))) he⟩⟩ hP.2
 
 /-- `P` divides `A` exactly: `A` matches a grid `Q × P`. -/
 def Divides (P A : Collection) : Prop :=
@@ -48,16 +45,14 @@ def Divides (P A : Collection) : Prop :=
 /-- Exact division of collections is divisibility of their counts. -/
 theorem divides_iff (P A : Collection) : Divides P A ↔ P.count ∣ A.count := by
   constructor
-  · rintro ⟨Q, ⟨m⟩⟩
-    exact ⟨Q.count, by rw [count_eq_of_matching m, Nat.mul_comm]; rfl⟩
-  · rintro ⟨k, hk⟩
-    have hA := count_pos A
-    have hk1 : 1 ≤ k := by
-      rcases k with _ | k
-      · rw [Nat.mul_zero] at hk; omega
-      · omega
-    refine ⟨.line (k - 1), (matching_nonempty_iff _ _).2 ?_⟩
-    simp only [Collection.count]; rw [hk, Nat.sub_add_cancel hk1, Nat.mul_comm]
+  · intro ⟨Q, ⟨m⟩⟩
+    exact ⟨Q.count, by rw [CountingCore.count_eq_of_matching m, Nat.mul_comm]; rfl⟩
+  · intro ⟨k, hk⟩
+    match k, hk with
+    | 0, hk => exfalso; have := CountingCore.count_pos A; rw [Nat.mul_zero] at hk; omega
+    | k + 1, hk =>
+      exact ⟨.line k, ⟨CountingCore.matchOfCount (B := .grid (.line k) P)
+        (by rw [hk, Nat.mul_comm]; rfl)⟩⟩
 
 /-- **Euclid's lemma for collections**: a prime collection dividing a grid divides a side. -/
 theorem collection_euclid {P A B : Collection} (hP : IsPrimeCollection P)

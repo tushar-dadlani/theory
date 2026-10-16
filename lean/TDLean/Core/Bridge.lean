@@ -32,6 +32,7 @@
   `7 = 2³ − 1` as a removal certificate rather than as numerology.
 -/
 import TDLean.Core.ArithmeticCore
+import TDLean.Core.CountingCore
 import TDLean.Symbols.Fano
 import TDLean.Symbols.Line
 import TDLean.Symbols.Point
@@ -98,14 +99,13 @@ theorem count_pos : ∀ A : Collection, 0 < A.count
 
 /-- Matched collections have the same count. (LIMITS: "general cardinality invariance".) -/
 theorem count_eq_of_matching {A B : Collection} (e : Matching A.Point B.Point) :
-    A.count = B.count := by
-  rw [← card_point, ← card_point]; exact Fintype.card_congr (matchingEquiv _ _ e)
+    A.count = B.count :=
+  CountingCore.count_eq_of_matching e
 
 /-- A matching exists exactly when the counts agree. -/
 theorem matching_nonempty_iff (A B : Collection) :
     Nonempty (Matching A.Point B.Point) ↔ A.count = B.count :=
-  ⟨fun ⟨e⟩ => count_eq_of_matching e, fun h =>
-    ⟨(matchingEquiv _ _).symm (Fintype.equivOfCardEq (by rw [card_point, card_point, h]))⟩⟩
+  CountingCore.matching_nonempty_iff A B
 
 /-! ## Removal -/
 

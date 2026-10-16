@@ -35,7 +35,7 @@ Classical.choice, Quot.sound] -/
 #print axioms TDLean.Core.Factorisation.FactorGrid.counts_unique
 
 /-- info: 'TDLean.Core.Factorisation.exists_perm_forall₂_of_map' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Factorisation.exists_perm_forall₂_of_map
 

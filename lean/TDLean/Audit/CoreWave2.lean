@@ -68,18 +68,15 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Division.pointEquivFin
 
-/-- info: 'TDLean.Core.Division.matchOfCount' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Core.Division.matchOfCount' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Division.matchOfCount
 
-/-- info: 'TDLean.Core.Division.removalOfLt' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Core.Division.removalOfLt' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Division.removalOfLt
 
-/-- info: 'TDLean.Core.Division.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
+/-- info: 'TDLean.Core.Division.divide' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Division.divide
 
@@ -88,8 +85,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Division.divide_spec
 
-/-- info: 'TDLean.Core.Division.divide_thirteen_five' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Core.Division.divide_thirteen_five' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Division.divide_thirteen_five
 

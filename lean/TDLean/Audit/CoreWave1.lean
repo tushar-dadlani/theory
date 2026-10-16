@@ -77,28 +77,23 @@ axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Bridge.count_pos
 
-/-- info: 'TDLean.Core.Bridge.count_eq_of_matching' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Core.Bridge.count_eq_of_matching' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Bridge.count_eq_of_matching
 
-/-- info: 'TDLean.Core.Bridge.matching_nonempty_iff' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Core.Bridge.matching_nonempty_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Bridge.matching_nonempty_iff
 
-/-- info: 'TDLean.Core.Bridge.removal_count_eq' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Core.Bridge.removal_count_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Bridge.removal_count_eq
 
-/-- info: 'TDLean.Core.Bridge.remainder_unique' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Core.Bridge.remainder_unique' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Bridge.remainder_unique
 
-/-- info: 'TDLean.Core.Bridge.removal_nonempty_iff' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Core.Bridge.removal_nonempty_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Bridge.removal_nonempty_iff
 

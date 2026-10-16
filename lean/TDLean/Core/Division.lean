@@ -35,7 +35,7 @@ def pointEquivFin : (A : Collection) → A.Point ≃ Fin A.count
 
 /-- A computable matching between collections of equal count. -/
 def matchOfCount {A B : Collection} (h : A.count = B.count) : Matching A.Point B.Point :=
-  (matchingEquiv _ _).symm ((pointEquivFin A).trans ((finCongr h).trans (pointEquivFin B).symm))
+  CountingCore.matchOfCount h
 
 /-- A computable removal of `B` from `A` when `B` is strictly smaller. -/
 def removalOfLt {A B : Collection} (h : B.count < A.count) : Removal A B where

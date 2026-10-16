@@ -1215,6 +1215,9 @@ import TDLean.Core.Euclid
 import TDLean.Core.EuclidCore
 import TDLean.Core.Factorisation
 
+-- Constructive arithmetic core -- choice-free counting
+import TDLean.Core.CountingCore
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1253,3 +1256,4 @@ import TDLean.Audit.CoreWave1
 import TDLean.Audit.CoreWave2
 import TDLean.Audit.CoreWave3
 import TDLean.Audit.CoreWave4
+import TDLean.Audit.CoreWave5

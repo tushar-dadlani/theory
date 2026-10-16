@@ -98,8 +98,28 @@ not just claimed: `Audit/CoreWave4` walks the full dependency closure of `collec
 `Nat.Prime`, `Nat.Prime.dvd_mul` or `primeFactorsList` (the old `FactorGrid.unique` reaches all
 three).
 
+## Choice-free counting (`CountingCore.lean`) — the choice pilot
+
+LEDGER §2 measures where `Classical.choice` enters TDLean; for the core it entered through
+cardinality invariance, i.e. mathlib's `Fintype` (even `Fin.fintype` uses choice).
+`CountingCore` imports no mathlib and proves, without choice: `pigeonhole` (an injection
+`[0, n) → [0, m)` forces `n ≤ m`, by removing the last point and shifting), an explicit
+enumeration `enum A : A.Point ≅ Fin A.count` (offset for `join`, `i·b + j`/divmod for `grid`),
+`count_eq_of_matching`, `matchOfCount`, and the removal facts.
+
+`Bridge`, `Division`, `Factorisation` and `Euclid` now use it, so **15 existing headlines lost
+`Classical.choice`** with unchanged statements, among them `count_eq_of_matching`,
+`remainder_unique`, `divide`, `collection_euclid` and `FactorGrid.unique_core`: the chain from
+collections to unique factorisation needs only `propext` and `Quot.sound`.
+`scripts/refresh_guards.py` re-records the guards and reports each change (none gained an axiom).
+
+Pitfalls found on the way (each brings in `Classical.choice`): `omega` with an implication
+hypothesis in context, or closing a goal that is not arithmetic (use `exfalso` first); `rcases`
+in some patterns; `classical`; core Lean's `List.perm_cons_erase`; mathlib's `Fintype` instances.
+Safe: `cases`/`match`, `split`, arithmetic-only `omega`, core `List.Perm` lemmas.
+
 ## Still open (from the core's LIMITS)
 
 A removal *search* procedure (removal is supplied, not found).
-Cardinality invariance and remainder independence are proved here at L1, and are now the only
-mathlib input to unique factorisation; an L0 proof (pigeonhole on `Fin` without `Fintype`) is possible but not done.
+Cardinality invariance is now proved without mathlib (`CountingCore`), using `propext` and
+`Quot.sound`; a fully axiom-free (L0) proof would need to avoid `omega` as well.

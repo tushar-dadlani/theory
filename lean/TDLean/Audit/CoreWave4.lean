@@ -41,17 +41,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #print axioms TDLean.Core.EuclidCore.unique_factorisation
 
 /-- info: 'TDLean.Core.Euclid.isPrimeNat_of_isPrimeCollection' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Euclid.isPrimeNat_of_isPrimeCollection
 
-/-- info: 'TDLean.Core.Euclid.divides_iff' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Core.Euclid.divides_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Euclid.divides_iff
 
-/-- info: 'TDLean.Core.Euclid.collection_euclid' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Core.Euclid.collection_euclid' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Euclid.collection_euclid
 
@@ -60,17 +58,17 @@ Quot.sound] -/
 #print axioms TDLean.Core.Euclid.count_gridList_prodNat
 
 /-- info: 'TDLean.Core.Factorisation.FactorGrid.primes_core' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Factorisation.FactorGrid.primes_core
 
 /-- info: 'TDLean.Core.Factorisation.FactorGrid.counts_unique_core' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Factorisation.FactorGrid.counts_unique_core
 
 /-- info: 'TDLean.Core.Factorisation.FactorGrid.unique_core' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Factorisation.FactorGrid.unique_core
 

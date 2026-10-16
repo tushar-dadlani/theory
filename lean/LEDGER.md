@@ -109,6 +109,14 @@ directly and that depend on `Classical.choice`. Of 4,528 headlines, 4,350 use ch
   ZMod/CRT and prime families (what `Core`'s count/matching, `crt6` and `EuclidCore` replace):
   119; adding explicit-classical rewrites: 159; adding order and tactic avoidance: 263. The rest
   need choice-free ℚ, polynomials or monoid algebras.
+* **Pilot (Core).** `Core/CountingCore` (no mathlib) proves pigeonhole, an explicit enumeration
+  of points, and cardinality invariance without choice; `Bridge`, `Division`, `Factorisation` and
+  `Euclid` now use it, and 16 existing headlines lost `Classical.choice` with unchanged statements
+  (`count_eq_of_matching` through `FactorGrid.unique_core`; guards re-recorded by
+  `scripts/refresh_guards.py`, none gained an axiom). Re-measured: choice users 4,350 → 4,334,
+  choice-free headlines 178 → 206 (including the 12 new `CountingCore` ones); Core's discrete
+  choice users 34 → 18. Pitfalls that silently bring choice back are listed in
+  `TDLean/Core/README.md`.
 
 ## 2b. Trusted base — what "pure Lean" actually means here
 

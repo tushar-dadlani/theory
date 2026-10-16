@@ -88,22 +88,34 @@ theorem FactorGrid.counts_unique {A : Collection} (F G : FactorGrid A) :
     (F.factors.map Collection.count).Perm (G.factors.map Collection.count) :=
   F.counts_perm.trans G.counts_perm.symm
 
+/-- If `k` is the size of some element of `l`, pull one such element to the front. Only `Nat`
+  equality is decided: no `DecidableEq` on `α` and no `List.erase`. -/
+theorem extract {α : Type} (f : α → ℕ) (k : ℕ) :
+    ∀ l : List α, k ∈ l.map f → ∃ b l', f b = k ∧ l.Perm (b :: l')
+  | [], h => absurd h (List.not_mem_nil)
+  | x :: xs, h =>
+    if hx : f x = k then ⟨x, xs, hx, List.Perm.refl _⟩ else by
+      have h' : k ∈ xs.map f := by
+        rw [List.map_cons, List.mem_cons] at h
+        exact h.resolve_left (fun e => hx e.symm)
+      obtain ⟨b, l', hb, hp⟩ := extract f k xs h'
+      exact ⟨b, x :: l', hb, (hp.cons x).trans (List.Perm.swap b x l')⟩
+
 /-- If two lists have permuted images under `f`, the second can be reordered to agree with the
-  first pointwise under `f`. -/
+  first pointwise under `f`. Choice-free: `extract` decides only `ℕ` equality (no `classical`,
+  no `List.erase`, which need `DecidableEq α` and bring `Classical.choice`). -/
 theorem exists_perm_forall₂_of_map {α : Type} (f : α → ℕ) :
     ∀ (l₁ l₂ : List α), (l₁.map f).Perm (l₂.map f) →
       ∃ l, l.Perm l₂ ∧ List.Forall₂ (fun a b => f a = f b) l₁ l
-  | [], l₂, h => by
-    have : l₂ = [] := List.map_eq_nil_iff.1 (List.perm_nil.1 h.symm)
-    exact ⟨[], by rw [this], .nil⟩
+  | [], l₂, h => ⟨[], by rw [List.map_eq_nil_iff.1 (List.perm_nil.1 h.symm)], .nil⟩
   | a :: t, l₂, h => by
-    classical
-    obtain ⟨b, hb, hfb⟩ := List.mem_map.1 (h.subset (List.mem_cons_self ..))
-    have hperm : l₂.Perm (b :: l₂.erase b) := List.perm_cons_erase hb
-    have h' := h.trans (hperm.map f)
-    rw [List.map_cons, List.map_cons, hfb] at h'
-    obtain ⟨l, hl, hF⟩ := exists_perm_forall₂_of_map f t _ ((List.perm_cons _).1 h')
-    exact ⟨b :: l, (hl.cons b).trans hperm.symm, .cons hfb.symm hF⟩
+    obtain ⟨b, l', hb, hp⟩ := extract f (f a) l₂ (h.subset (List.mem_cons_self ..))
+    have h' : (f a :: t.map f).Perm (f a :: l'.map f) := by
+      have := h.trans (hp.map f)
+      rw [List.map_cons, List.map_cons, hb] at this
+      exact this
+    obtain ⟨l, hl, hF⟩ := exists_perm_forall₂_of_map f t l' ((List.perm_cons _).1 h')
+    exact ⟨b :: l, (hl.cons b).trans hp.symm, .cons hb.symm hF⟩
 
 /-- **Unique factorisation, in grid form**: any two factorisations of `A` agree up to reordering
   the factors and matching corresponding ones. -/
