@@ -38,6 +38,7 @@ gcd-normalising step is a natural next refinement.
 | `Exp` | `tm q k = q^k/k!`, `tay q K = Σ_{k≤K} q^k/k!`; for `M = R.bound x`: `Abd M = ⌈M^{2M}/(2M)!⌉`, the Lipschitz constant `Cbd M = ⌈T_{2M}(M) + M^{2M}/(2M)!⌉`, the degree `deg M n = 2M + log₂(A(2n+2)) + 1`; **`R.exp x`** with `(exp x)ₙ = T_{deg M n}(x_{C(2n+2)})` | tail bound `tay_close` (terms halve from `2M` on: `2^d · t_{2M+d} ≤ t_{2M}`); Lipschitz bound `tay_lip`, uniform in `K`; regularity of `exp x`; **`R.exp_respects`** (`exp` is a function on `R`); **`R.exp_zero : exp 0 = 1`**; **`R.exp_one : exp 1 = e`** |
 | `ExpAdd` | `sumTo f n = f 0 + ⋯ + f n` (recursive; mathlib's `Finset` sums use choice); `pe M j`, `pdeg M e = 2(2M + 2e)` (the product estimate's degree) | **binomial** `tm_add : (a+b)^n/n! = Σ_{i≤n} (a^i/i!)(b^{n−i}/(n−i)!)`; triangle reindexing `fubini`; `tay_mul_sub : T_K(a)T_K(b) − T_K(a+b) = Σ_i (a^i/i!)(T_K(b) − T_{K−i}(b))`; **`tay_mul_close`** (each term `≤ 2C·M^h/h!`, `K = 2h`); **`R.exp_add : exp (x + y) = exp x · exp y`** |
 | `ExpPos` | **`R.expPosBound x`**: `(exp x)ₘ ≥ 1/(4C+2)` from `m = 2C` on; `R.PosBound.toPos` (witness at `K + c + 1`); **`R.exp_pos : R.Pos (exp x)`**; `R.invExp x = 1/exp x` | `tay_lower`: at the product degree `T_K(q) ≥ 1/(2C+1)` (decide the sign of `q`; if `q < 0`, `T_K(q)T_K(−q) ≥ 1/2` with `1 ≤ T_K(−q) ≤ C`); `x + (−x) = 0`; **`R.exp_mul_exp_neg : exp x · exp (−x) = 1`**; **uniqueness of inverses** `R.eqv_inv_of_mul_eqv_one : u · v = 1 → v = 1/u` (Bishop's criterion, dividing by the computed lower bound); **`R.exp_neg : exp (−x) = 1/exp x`** |
+| `ExpMono` | `R.Lt.gapIdx` (`m₀ = 6·den·den`, as in cotransitivity); `R.Lt.expWit = 8(m₀+1)(2C+1)`; **`R.Lt.exp : x < y → exp x < exp y`** (a function on witnesses) | `R.Lt.gap`: `x_p + 1/(m₀+1) ≤ y_q` past `m₀`; `tay_core`: `T(a) + d/(2C+1) ≤ T(a+d) + ε` (from `T(d) ≥ 1 + d`, `T(a) ≥ 1/(2C+1)` and the Cauchy product); five errors below the rise (`five_lt`). For `1 < √2` the witness index is `146741896` — computed, not small |
 | `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`**; **cotransitivity** `Lt.cotrans : x < y → (z : R) → x < z ⊕ z < y`, the constructive replacement for trichotomy, deciding one rational comparison at a computed index |
 
 ## What is avoided, and how
@@ -50,5 +51,5 @@ pitfall table in `TDLean/Core/README.md`).
 
 ## Next
 
-- `exp` strictly increasing; `log` as an inverse on `x > 0`;
+- `log` as an inverse on `x > 0`; smaller witnesses (gcd-normalised rationals, sharper `C`);
 - derivatives with a modulus of differentiability (`exp' = exp` as a first test).
