@@ -39,6 +39,7 @@ gcd-normalising step is a natural next refinement.
 | `ExpAdd` | `sumTo f n = f 0 + ⋯ + f n` (recursive; mathlib's `Finset` sums use choice); `pe M j`, `pdeg M e = 2(2M + 2e)` (the product estimate's degree) | **binomial** `tm_add : (a+b)^n/n! = Σ_{i≤n} (a^i/i!)(b^{n−i}/(n−i)!)`; triangle reindexing `fubini`; `tay_mul_sub : T_K(a)T_K(b) − T_K(a+b) = Σ_i (a^i/i!)(T_K(b) − T_{K−i}(b))`; **`tay_mul_close`** (each term `≤ 2C·M^h/h!`, `K = 2h`); **`R.exp_add : exp (x + y) = exp x · exp y`** |
 | `ExpPos` | **`R.expPosBound x`**: `(exp x)ₘ ≥ 1/(4C+2)` from `m = 2C` on; `R.PosBound.toPos` (witness at `K + c + 1`); **`R.exp_pos : R.Pos (exp x)`**; `R.invExp x = 1/exp x` | `tay_lower`: at the product degree `T_K(q) ≥ 1/(2C+1)` (decide the sign of `q`; if `q < 0`, `T_K(q)T_K(−q) ≥ 1/2` with `1 ≤ T_K(−q) ≤ C`); `x + (−x) = 0`; **`R.exp_mul_exp_neg : exp x · exp (−x) = 1`**; **uniqueness of inverses** `R.eqv_inv_of_mul_eqv_one : u · v = 1 → v = 1/u` (Bishop's criterion, dividing by the computed lower bound); **`R.exp_neg : exp (−x) = 1/exp x`** |
 | `ExpMono` | `R.Lt.gapIdx` (`m₀ = 6·den·den`, as in cotransitivity); `R.Lt.expWit = 8(m₀+1)(2C+1)`; **`R.Lt.exp : x < y → exp x < exp y`** (a function on witnesses) | `R.Lt.gap`: `x_p + 1/(m₀+1) ≤ y_q` past `m₀`; `tay_core`: `T(a) + d/(2C+1) ≤ T(a+d) + ε` (from `T(d) ≥ 1 + d`, `T(a) ≥ 1/(2C+1)` and the Cauchy product); five errors below the rise (`five_lt`). For `1 < √2` the witness index is `146741896` — computed, not small |
+| `Log` | `bis` (bisection on indices: `P lo ∧ ¬P hi` kept, gap halves; `log₂ N + 1` steps), `grid A D i = −A + i/(D+1)`; for `y` with `R.PosBound` (`y ≥ 1/(c+1)`), range `A = bound y + 2c + 2`; **`R.log y hy`**: at level `k`, bisect for `T_K(t) ≤ y_q < T_K(t + 1/(D+1))` | ends of the range (`T(A) ≥ 1 + A > B`; `T(−A) ≤ 2/(A+1)` by the Cauchy product); `lg_level`; regularity `lg_side` by contradiction from `tay_core` (six errors below the rise); **`R.exp_log : exp (log y) = y`**; `R.le_of_not_lt : ¬(y < x) → x ≤ y`; **`R.eqv_of_exp_eqv`** (injectivity); **`R.log_exp : log (exp x) = x`**; `R.log_respects` (independent of the bound). Computable in principle, but not in practice: for `log 2`, `C ≈ 1.2·10⁶`, degree 448, a grid of `3·10¹⁴` points |
 | `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`**; **cotransitivity** `Lt.cotrans : x < y → (z : R) → x < z ⊕ z < y`, the constructive replacement for trichotomy, deciding one rational comparison at a computed index |
 
 ## What is avoided, and how
@@ -51,5 +52,6 @@ pitfall table in `TDLean/Core/README.md`).
 
 ## Next
 
-- `log` as an inverse on `x > 0`; smaller witnesses (gcd-normalised rationals, sharper `C`);
+- smaller witnesses and practical evaluation (gcd-normalised rationals, sharper `C`, bisection with interval bounds);
+- `log (x y) = log x + log y` (needs a lower bound for products);
 - derivatives with a modulus of differentiability (`exp' = exp` as a first test).
