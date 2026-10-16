@@ -35,6 +35,7 @@
 -/
 import Mathlib.Data.ZMod.QuotientRing
 import Mathlib.Data.Nat.Find
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.NumberTheory.KroneckerBridge
 
@@ -227,7 +228,7 @@ theorem kron_nat_bijective_fin6 :
     Function.Bijective (fun n : Fin 6 => crt (n.val : ZMod 6)) := by
   change Function.Bijective (crt ∘ (fun n : Fin 6 => ((n.val : ℕ) : ZMod 6)))
   refine crt.bijective.comp ⟨fun a b hab => ?_, fun x => ⟨⟨x.val, ZMod.val_lt x⟩, ?_⟩⟩
-  · simpa [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt a.isLt, Nat.mod_eq_of_lt b.isLt,
+  · simpa [ZModChoiceFree.natCast_eq_natCast_iff', Nat.mod_eq_of_lt a.isLt, Nat.mod_eq_of_lt b.isLt,
       Fin.ext_iff] using hab
   · simp
 
@@ -244,20 +245,21 @@ theorem kron72_bijective_fin72 :
     (∀ m n, m < 72 → n < 72 → kron72 m = kron72 n → m = n) ∧
     (∀ a b, a < 8 → b < 9 → ∃ n, n < 72 ∧ kron72 n = (a, b)) := by
   refine ⟨fun m n hm hn h => ?_, fun a b ha hb => ?_⟩
-  · rw [kron72_eq_crt, kron72_eq_crt] at h
-    have h' : crt72 (m : ZMod 72) = crt72 (n : ZMod 72) := by
-      simp only [valPair, Prod.mk.injEq] at h
-      exact Prod.ext (ZMod.val_injective _ h.1) (ZMod.val_injective _ h.2)
-    have := crt72.injective h'
-    rw [ZMod.natCast_eq_natCast_iff'] at this
+  · -- injective: agreement mod 8 and mod 9 is agreement mod 72 (choice-free CRT, no `crt72`)
+    have h1 : m % 8 = n % 8 := congrArg Prod.fst h
+    have h2 : m % 9 = n % 9 := congrArg Prod.snd h
+    have h3 : m % (8 * 9) = n % (8 * 9) :=
+      (ZModChoiceFree.modEq_and_modEq_iff_modEq_mul (by decide)).1 ⟨h1, h2⟩
     omega
-  · refine ⟨(crt72.symm ((a : ZMod 8), (b : ZMod 9))).val, ZMod.val_lt _, ?_⟩
-    rw [kron72_eq_crt, ZMod.natCast_zmod_val, RingEquiv.apply_symm_apply]
-    simp [valPair, ZMod.val_natCast, Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb]
+  · -- surjective, with the explicit idempotents `9 ≡ (1, 0)` and `64 ≡ (0, 1)`
+    refine ⟨(9 * a + 64 * b) % 72, Nat.mod_lt _ (by decide), ?_⟩
+    have key : ∀ a, a < 8 → ∀ b, b < 9 →
+        ((9 * a + 64 * b) % 72 % 8, (9 * a + 64 * b) % 72 % 9) = (a, b) := by decide
+    exact key a ha b hb
 
 /-- The diagonal is the class of `1` in `ZMod 6`. -/
 theorem on_diagonal_iff_zmod (n : ℕ) : on_diagonal n ↔ (n : ZMod 6) = 1 := by
-  rw [diagonal_is_fiber_1_1, ← Nat.cast_one (R := ZMod 6), ZMod.natCast_eq_natCast_iff']
+  rw [diagonal_is_fiber_1_1, ← Nat.cast_one (R := ZMod 6), ZModChoiceFree.natCast_eq_natCast_iff']
 
 /-- The diagonal is the fibre of `crt` over `1 = (1, 1)`. -/
 theorem on_diagonal_iff_crt (n : ℕ) : on_diagonal n ↔ crt (n : ZMod 6) = 1 := by

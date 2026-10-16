@@ -43,6 +43,7 @@
 -/
 import Mathlib.Data.ZMod.QuotientRing
 import Mathlib.FieldTheory.Finite.Basic
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.NumberTheory.AdelicFrobenius
 
@@ -113,7 +114,7 @@ theorem frobenius_zmod_eq_id (p : ℕ) [Fact p.Prime] :
   turns `x ↦ x^p` into the identity (Fermat's little theorem, via `ZMod.pow_card`). -/
 theorem frob_action_pow (p n : ℕ) [Fact p.Prime] : frob_action p (n ^ p) = frob_action p n := by
   unfold frob_action
-  rw [← ZMod.natCast_eq_natCast_iff', Nat.cast_pow, ZMod.pow_card]
+  rw [← ZModChoiceFree.natCast_eq_natCast_iff', Nat.cast_pow, ZMod.pow_card]
 
 /-! ## The CRT pair and its reconstruction -/
 
@@ -191,8 +192,8 @@ theorem adelic_frobenius_2_3_eq_crt (n : ℕ) :
 /-- `crt_reconstruct` is the inverse CRT map, for all `r3 r2` (not only `r3 < 3`, `r2 < 2`). -/
 theorem crt_symm_natCast (r3 r2 : ℕ) :
     crt.symm ((r3 : ZMod 3), (r2 : ZMod 2)) = ((crt_reconstruct r3 r2 : ℕ) : ZMod 6) := by
-  rw [RingEquiv.symm_apply_eq, crt_natCast, Prod.mk.injEq, ZMod.natCast_eq_natCast_iff',
-    ZMod.natCast_eq_natCast_iff']
+  rw [RingEquiv.symm_apply_eq, crt_natCast, Prod.mk.injEq, ZModChoiceFree.natCast_eq_natCast_iff',
+    ZModChoiceFree.natCast_eq_natCast_iff']
   unfold crt_reconstruct
   omega
 

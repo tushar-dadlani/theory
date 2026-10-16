@@ -130,6 +130,10 @@ Pitfalls found on the way (each brings in `Classical.choice`), with the replacem
 | `beq_self_eq_true` on `ℕ` | `decide_eq_true rfl` |
 | `simp` with default lemmas, `rcases`, `classical` | `simp only` with definitions, `cases`/`match`, explicit `Decidable` instances |
 | core `List.perm_cons_erase` | `EuclidCore.perm_cons_erase` (`ℕ`) or `ChoiceFree`-style extraction |
+| `exact_mod_cast`/`norm_cast` between `ℕ` and `ℤ` order facts | `Int.ofNat_le`/`Int.ofNat_lt` then `simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat]` |
+| `push_cast` on a term containing `↑(Int.natAbs _)` (becomes the lattice `\|·\|`) | `generalize` the quantity first, or the `simp only` cast set above |
+| `Equiv.ofBijective` | an explicit inverse (e.g. a lookup table) |
+| `ZMod.fintype`, derived `Fintype` in `decide` over `ZMod n` | `Enum (ZMod (n+1))` = `Enum (Fin (n+1))` (`ZModChoiceFree`) |
 
 Safe: `cases`/`match`, `split`, arithmetic-only `omega`, core `List.Perm` lemmas, `decide` with
 core instances (`Nat.decidableForallFin`, `List.decidableBAll`).

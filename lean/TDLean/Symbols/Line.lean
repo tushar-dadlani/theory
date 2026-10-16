@@ -26,6 +26,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.DeriveFintype
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.Symbols.Line
 
@@ -89,11 +90,18 @@ def op : IN → IN → IN
 instance : Mul IN := ⟨op⟩
 
 /-- ORACLE: HalfStepImplications.v : to_Z2 (0 for I, 1 for N), as an equivalence. -/
+instance : TDLean.Core.ListDecide.Enum IN := ⟨[.elt_I, .elt_N], fun a => by cases a <;> decide⟩
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 def toZ2 : IN ≃ ZMod 2 where
   toFun | elt_I => 0 | elt_N => 1
   invFun x := if x = 0 then elt_I else elt_N
-  left_inv := by decide
-  right_inv := by decide
+  left_inv a := by cases a <;> rfl
+  right_inv := (by decide : ∀ x : ZMod 2,
+    (match (if x = 0 then elt_I else elt_N : IN) with | elt_I => 0 | elt_N => 1) = x)
 
 /-- ORACLE: HalfStepImplications.v : IN_iso_Z2_op + half_step_generates_Z2.
   Rocq checks the group axioms and that `to_Z2` turns `op_IN` into `+ mod 2`; here that is

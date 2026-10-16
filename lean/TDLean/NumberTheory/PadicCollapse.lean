@@ -49,6 +49,7 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Nat.Digits.Defs
 import Mathlib.Data.List.GetD
 import Mathlib.NumberTheory.Padics.RingHoms
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.NumberTheory.PadicCollapse
 
@@ -236,19 +237,28 @@ theorem castHom_eq_iff_lift (n r : ℕ) (hr : r < padic_modulus n) (y : ZMod (2 
   have hM2 : 2 ^ (n + 2) = 2 * M := by rw [hM, pow_succ]; ring
   have hyv : y.val < 2 * M := hM2 ▸ ZMod.val_lt y
   conv_lhs => rw [← ZMod.natCast_zmod_val y, map_natCast]
-  rw [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt hr]
+  rw [ZModChoiceFree.natCast_eq_natCast_iff', Nat.mod_eq_of_lt hr]
   constructor
   · intro h
     have hdm := Nat.div_add_mod y.val M
-    have hq : y.val / M < 2 := Nat.div_lt_of_lt_mul (by rwa [mul_comm] at hyv)
+    have hMpos : 0 < M := hM ▸ Nat.two_pow_pos _
+    have hq : y.val / M < 2 := (Nat.div_lt_iff_lt_mul hMpos).2 hyv
     rw [h] at hdm
-    interval_cases hq' : y.val / M
-    · left; rw [← ZMod.natCast_zmod_val y]; congr 1; omega
-    · right; rw [← ZMod.natCast_zmod_val y]; congr 1; omega
-  · rintro (rfl | rfl)
-    · rw [ZMod.val_natCast, hM2, Nat.mod_eq_of_lt (show r < 2 * M by omega),
+    have hq2 : y.val / M = 0 ∨ y.val / M = 1 := by generalize y.val / M = q at hq; omega
+    cases hq2 with
+    | inl h0 =>
+      left; rw [← ZMod.natCast_zmod_val y]; congr 1
+      rw [h0, Nat.mul_zero, Nat.zero_add] at hdm; exact hdm.symm
+    | inr h1 =>
+      right; rw [← ZMod.natCast_zmod_val y]; congr 1
+      rw [h1, Nat.mul_one] at hdm; exact hdm.symm.trans (Nat.add_comm _ _)
+  · intro hy
+    cases hy with
+    | inl hy => subst hy; rw [ZMod.val_natCast, hM2, Nat.mod_eq_of_lt (show r < 2 * M by omega),
         Nat.mod_eq_of_lt hr]
-    · have e : r + 2 ^ (n + 1) = r + M := rfl
+    | inr hy =>
+      subst hy
+      have e : r + 2 ^ (n + 1) = r + M := rfl
       rw [ZMod.val_natCast, hM2, e, Nat.mod_eq_of_lt (show r + M < 2 * M by omega),
         Nat.add_mod_right, Nat.mod_eq_of_lt hr]
 

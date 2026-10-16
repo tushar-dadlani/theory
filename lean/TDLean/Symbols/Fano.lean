@@ -20,6 +20,7 @@ import Mathlib.Data.ZMod.Defs
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Tactic.DeriveFintype
+import TDLean.Core.ListDecide
 
 namespace TDLean.Symbols.Fano
 
@@ -37,10 +38,31 @@ def toVec : Sym7 → V
   | I_in => (1, 0, 0) | N_in => (0, 1, 0) | F_in => (0, 0, 1) | Map => (1, 1, 1)
   | I_out => (1, 1, 0) | N_out => (0, 1, 1) | F_out => (1, 0, 1)
 
+/-- The inverse of `toVec` on nonzero vectors, as a table (`0` goes to `F_out`, unused). -/
+def ofVec (v : V) : Sym7 :=
+  if v = (1, 0, 0) then I_in else if v = (0, 1, 0) then N_in else if v = (0, 0, 1) then F_in
+  else if v = (1, 1, 1) then Map else if v = (1, 1, 0) then I_out else if v = (0, 1, 1) then N_out
+  else F_out
+
+section
+-- `(ZMod 2)³` enumerated (TDLean.Core.ListDecide), so the check below avoids `ZMod.fintype`
+instance : TDLean.Core.ListDecide.Enum (ZMod 2) :=
+  inferInstanceAs (TDLean.Core.ListDecide.Enum (Fin 2))
+
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+
+theorem toVec_ofVec : ∀ v : V, v ≠ 0 → toVec (ofVec v) = v := by decide
+
+end
+
 /-- ORACLE: fanoplanetriadic.v : sym7_exhausts_nonzero_GF2_3 (nonzero) + sym7_vecs_distinct
-  (injective), strengthened: the encoding is onto the nonzero vectors as well. -/
-noncomputable def sym7_equiv_nonzero : Sym7 ≃ {v : V // v ≠ 0} :=
-  Equiv.ofBijective (fun s => ⟨toVec s, by revert s; decide⟩) (by decide)
+  (injective), strengthened: the encoding is onto the nonzero vectors as well. The inverse is
+  the explicit table `ofVec` (`Equiv.ofBijective` would choose it with `Classical.choice`). -/
+def sym7_equiv_nonzero : Sym7 ≃ {v : V // v ≠ 0} where
+  toFun s := ⟨toVec s, by cases s <;> decide⟩
+  invFun v := ofVec v.1
+  left_inv s := by cases s <;> rfl
+  right_inv v := Subtype.ext (toVec_ofVec v.1 v.2)
 
 /-- ORACLE: fanoplanetriadic.v : on_fano_line (XOR of the three vectors is zero). -/
 def OnLine (a b c : Sym7) : Prop := toVec a + toVec b + toVec c = 0

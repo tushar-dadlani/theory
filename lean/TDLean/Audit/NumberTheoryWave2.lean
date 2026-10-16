@@ -14,27 +14,27 @@ import TDLean.NumberTheory.TrialDivision
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
 /-- info: 'TDLean.NumberTheory.CRTIdempotents.inv_Np_correct' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CRTIdempotents.inv_Np_correct
 
 /-- info: 'TDLean.NumberTheory.CRTIdempotents.inv_Nq_correct' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CRTIdempotents.inv_Nq_correct
 
 /-- info: 'TDLean.NumberTheory.CRTIdempotents.BEZOUT_IDEMPOTENT_STRUCTURE' depends on axioms:
-[propext, Classical.choice, Quot.sound] -/
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CRTIdempotents.BEZOUT_IDEMPOTENT_STRUCTURE
 
 /-- info: 'TDLean.NumberTheory.CRTIdempotents.idempotent_structure_mod_n' depends on axioms:
-[propext, Classical.choice, Quot.sound] -/
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CRTIdempotents.idempotent_structure_mod_n
 
 /-- info: 'TDLean.NumberTheory.CRTIdempotents.crt_reconstruct_unique' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CRTIdempotents.crt_reconstruct_unique
 

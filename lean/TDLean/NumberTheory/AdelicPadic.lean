@@ -42,6 +42,7 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Nat.ModEq
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Algebra.Ring.Periodic
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.NumberTheory.AdelicPadic
 
@@ -88,7 +89,7 @@ theorem crt_adelic_iso (n p q : ℕ) (_ : p > 0) (_ : q > 0) (_ : Nat.gcd p q = 
   mod `p` and mod `q` force agreement mod `p * q`. -/
 theorem crt_adelic_iso_honest (n p q : ℕ) (hpq : Nat.gcd p q = 1) (m : ℕ)
     (hp : m % p = n % p) (hq : m % q = n % q) : m % (p * q) = n % (p * q) :=
-  (Nat.modEq_and_modEq_iff_modEq_mul hpq).1 ⟨hp, hq⟩
+  (ZModChoiceFree.modEq_and_modEq_iff_modEq_mul hpq).1 ⟨hp, hq⟩
 
 /-- The CRT ring isomorphism (mathlib's `ZMod.chineseRemainder`). -/
 def crtEquiv {p q : ℕ} (hpq : Nat.gcd p q = 1) : ZMod (p * q) ≃+* ZMod p × ZMod q :=
@@ -117,7 +118,7 @@ def classify (a : ZMod 3) (b : ZMod 2) : Sym3 :=
 
 /-- `field_full` factors through `ZMod 3 × ZMod 2` (≃+* `ZMod 6` by CRT). -/
 theorem field_full_eq_classify (n : ℕ) : field_full n = classify (n : ZMod 3) (n : ZMod 2) := by
-  simp only [field_full, classify, ZMod.natCast_eq_zero_iff, Nat.dvd_iff_mod_eq_zero]
+  simp only [field_full, classify, ZModChoiceFree.natCast_eq_zero_iff, Nat.dvd_iff_mod_eq_zero]
 
 /-- `field_full` factors through `ZMod 6`. -/
 theorem field_full_eq_crt (n : ℕ) :
@@ -147,7 +148,7 @@ theorem padic_inverse_is_spectral_zero (n p : ℕ) (_ : p > 1) (_ : Nat.gcd n p 
 
 /-- `n` has an inverse mod `p` iff `gcd n p = 1` (mathlib's `ZMod.isUnit_iff_coprime`). -/
 theorem padic_inverse_iff (n p : ℕ) : IsUnit (n : ZMod p) ↔ Nat.gcd n p = 1 :=
-  ZMod.isUnit_iff_coprime n p
+  ZModChoiceFree.isUnit_iff_coprime n p
 
 /-- `prime_axis` on primes: `3 ↦ F`, `2 ↦ I`, any other prime `↦ N`. -/
 theorem prime_axis_prime {p : ℕ} (hp : p.Prime) :

@@ -19,6 +19,7 @@ import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Ring
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.Symbols.Primes
 
@@ -113,14 +114,20 @@ theorem W_add_six (n : ℕ) (hn : 1 ≤ n) : (W (n + 6) : ZMod 7) = W n := by
 /-- ORACLE: FanoGeneratingFunction.v : W_div_7, corrected: for `n ≥ 1`,
   `7 ∣ 1ⁿ + ⋯ + 7ⁿ ↔ 6 ∤ n`. -/
 theorem W_div_seven_iff (n : ℕ) (hn : 1 ≤ n) : 7 ∣ W n ↔ ¬ 6 ∣ n := by
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    by_cases hsmall : n ≤ 6
-    · interval_cases n <;> decide
-    · obtain ⟨m, rfl⟩ : ∃ m, n = m + 6 := ⟨n - 6, by omega⟩
-      have hm : 1 ≤ m := by omega
-      rw [← ZMod.natCast_eq_zero_iff, W_add_six m hm, ZMod.natCast_eq_zero_iff,
-        ih m (by omega) hm]
-      omega
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    match n, hn, ih with
+    | 0, hn, _ => exact absurd hn (by decide)
+    | 1, _, _ => decide
+    | 2, _, _ => decide
+    | 3, _, _ => decide
+    | 4, _, _ => decide
+    | 5, _, _ => decide
+    | 6, _, _ => decide
+    | m + 7, _, ih =>
+      have e := TDLean.NumberTheory.ZModChoiceFree.natCast_eq_zero_iff
+      rw [show m + 7 = (m + 1) + 6 from rfl, ← e, W_add_six (m + 1) (by omega), e,
+        ih (m + 1) (by omega) (by omega)]
+      exact ⟨fun h h' => h (by omega), fun h h' => h (by omega)⟩
 
 end TDLean.Symbols.Primes

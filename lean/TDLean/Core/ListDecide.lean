@@ -34,4 +34,13 @@ class Enum (α : Type) where
   @decidable_of_iff _ _ ⟨fun ⟨a, _, h⟩ => ⟨a, h⟩, fun ⟨a, h⟩ => ⟨a, Enum.complete a, h⟩⟩
     (List.decidableBEx P Enum.elems)
 
+/-- `Fin n` enumerated by `List.finRange`. -/
+instance (n : Nat) : Enum (Fin n) := ⟨List.finRange n, List.mem_finRange⟩
+
+/-- Products of enumerated types. -/
+instance {α β : Type} [Enum α] [Enum β] : Enum (α × β) where
+  elems := (Enum.elems (α := α)).flatMap fun a => (Enum.elems (α := β)).map fun b => (a, b)
+  complete := fun ⟨a, b⟩ =>
+    List.mem_flatMap.2 ⟨a, Enum.complete a, List.mem_map.2 ⟨b, Enum.complete b, rfl⟩⟩
+
 end TDLean.Core.ListDecide

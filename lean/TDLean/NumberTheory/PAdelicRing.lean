@@ -37,6 +37,7 @@ import Mathlib.Data.Nat.ModEq
 import Mathlib.Logic.Function.Iterate
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.NumberTheory.PAdelicRing
 
@@ -92,7 +93,7 @@ theorem adelic_encode_not_injective : ¬ Function.Injective adelic_encode :=
 theorem adelic_encoding_injective_coprime {p q n m : ℕ} (hpq : p.Coprime q)
     (hn : n < p * q) (hm : m < p * q) (h1 : n % p = m % p) (h2 : n % q = m % q) :
     n = m := by
-  have : n ≡ m [MOD p * q] := (Nat.modEq_and_modEq_iff_modEq_mul hpq).1 ⟨h1, h2⟩
+  have : n ≡ m [MOD p * q] := (ZModChoiceFree.modEq_and_modEq_iff_modEq_mul hpq).1 ⟨h1, h2⟩
   rwa [Nat.ModEq, Nat.mod_eq_of_lt hn, Nat.mod_eq_of_lt hm] at this
 
 /-! ## Part 5: ring homomorphism -/

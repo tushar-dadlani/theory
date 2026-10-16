@@ -41,6 +41,7 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Ring.Periodic
 import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.IntervalCases
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.NumberTheory.ThreePadicSuff
 
@@ -108,7 +109,7 @@ def classify (a : ZMod 3) (b : ZMod 2) : Sym3 :=
 
 /-- `field_full` factors through `ZMod 3 × ZMod 2` (≃+* `ZMod 6`, `ZMod.chineseRemainder`). -/
 theorem field_full_eq_classify (n : ℕ) : field_full n = classify (n : ZMod 3) (n : ZMod 2) := by
-  simp only [field_full, classify, ZMod.natCast_eq_zero_iff, Nat.dvd_iff_mod_eq_zero]
+  simp only [field_full, classify, ZModChoiceFree.natCast_eq_zero_iff, Nat.dvd_iff_mod_eq_zero]
 
 /-- `field_full` is 6-periodic. -/
 theorem field_full_periodic : Function.Periodic field_full 6 := fun n => by

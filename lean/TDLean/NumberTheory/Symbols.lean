@@ -26,6 +26,7 @@ import Mathlib.Data.ZMod.Defs
 import Mathlib.Algebra.Group.TypeTags.Basic
 import Mathlib.Tactic.DeriveFintype
 import TDLean.Core.ListDecide
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.NumberTheory
 
@@ -92,7 +93,7 @@ instance : Mul Sym3Dir := ⟨law⟩
 def toZMod3 : Sym3Dir ≃ Multiplicative (ZMod 3) where
   toFun | A => .ofAdd 1 | B => .ofAdd 2 | C => .ofAdd 0
   invFun x := match x.toAdd with | 0 => C | 1 => A | 2 => B
-  left_inv := by decide
+  left_inv a := by cases a <;> rfl
   right_inv x := by
     obtain ⟨y, rfl⟩ : ∃ y : ZMod 3, Multiplicative.ofAdd y = x := ⟨x.toAdd, rfl⟩
     revert y; decide

@@ -35,8 +35,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Line.Sym2.set2_is_line
 
-/-- info: 'TDLean.Symbols.Line.IN.mulEquiv' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Line.IN.mulEquiv' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Line.IN.mulEquiv
 
@@ -122,8 +121,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Triangle.Composition.COMPOSITION_IS_CRT
 
-/-- info: 'TDLean.Symbols.Fano.sym7_equiv_nonzero' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Fano.sym7_equiv_nonzero' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Fano.sym7_equiv_nonzero
 
@@ -172,8 +170,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Primes.W_div_7_false
 
-/-- info: 'TDLean.Symbols.Primes.W_div_seven_iff' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Primes.W_div_seven_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Primes.W_div_seven_iff
 

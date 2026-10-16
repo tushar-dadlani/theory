@@ -2599,8 +2599,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.Sym3.mulEquiv
 
-/-- info: 'TDLean.NumberTheory.Sym3Dir.mulEquiv' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.Sym3Dir.mulEquiv' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.Sym3Dir.mulEquiv
 
@@ -2658,17 +2657,17 @@ Classical.choice, Quot.sound] -/
 #print axioms TDLean.NumberTheory.PAdelicRing.adelic_encode_not_injective
 
 /-- info: 'TDLean.NumberTheory.PAdelicRing.adelic_encoding_injective_coprime' depends on axioms:
-[propext, Classical.choice, Quot.sound] -/
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.PAdelicRing.adelic_encoding_injective_coprime
 
 /-- info: 'TDLean.NumberTheory.AdelicPadic.ADELIC_PADIC_DUALITY' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.AdelicPadic.ADELIC_PADIC_DUALITY
 
 /-- info: 'TDLean.NumberTheory.AdelicPadic.crt_adelic_iso_honest' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.AdelicPadic.crt_adelic_iso_honest
 
@@ -2678,7 +2677,7 @@ Classical.choice, Quot.sound] -/
 #print axioms TDLean.NumberTheory.AdelicPadic.field_full_eq_crt
 
 /-- info: 'TDLean.NumberTheory.AdelicPadic.padic_inverse_iff' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.AdelicPadic.padic_inverse_iff
 
@@ -2687,7 +2686,7 @@ Classical.choice, Quot.sound] -/
 #print axioms TDLean.NumberTheory.AdelicPadic.field_full_not_mul
 
 /-- info: 'TDLean.NumberTheory.ThreePadicSuff.THREE_PADIC_NECESSARY_AND_SUFFICIENT' depends on
-axioms: [propext, Classical.choice, Quot.sound] -/
+axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.ThreePadicSuff.THREE_PADIC_NECESSARY_AND_SUFFICIENT
 
@@ -2697,7 +2696,7 @@ axioms: [propext, Classical.choice, Quot.sound] -/
 #print axioms TDLean.NumberTheory.ThreePadicSuff.field_full_surjective
 
 /-- info: 'TDLean.NumberTheory.ThreePadicSuff.field_full_periodic' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.ThreePadicSuff.field_full_periodic
 
@@ -2818,7 +2817,7 @@ Classical.choice, Quot.sound] -/
 #print axioms TDLean.NumberTheory.KroneckerBridge.kron_nat_eq_crt
 
 /-- info: 'TDLean.NumberTheory.KroneckerBridge.kron72_bijective_fin72' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.KroneckerBridge.kron72_bijective_fin72
 
@@ -2878,7 +2877,7 @@ Quot.sound] -/
 #print axioms TDLean.NumberTheory.DiagonalPrimalityConjecture.prime_gt3_mod6
 
 /-- info: 'TDLean.NumberTheory.DiagonalPrimalityConjecture.units_mod6_isUnit' depends on axioms:
-[propext, Classical.choice, Quot.sound] -/
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.DiagonalPrimalityConjecture.units_mod6_isUnit
 
@@ -2955,7 +2954,7 @@ axioms: [propext, Quot.sound] -/
 #print axioms TDLean.NumberTheory.PadicCollapse.encode_padic_is_encode_relational_at_level0
 
 /-- info: 'TDLean.NumberTheory.PadicCollapse.castHom_eq_iff_lift' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.PadicCollapse.castHom_eq_iff_lift
 

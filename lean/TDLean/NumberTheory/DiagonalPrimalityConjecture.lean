@@ -39,6 +39,7 @@
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.IntervalCases
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.NumberTheory.DiagonalPrimalityConjecture
 
@@ -102,7 +103,8 @@ theorem units_mod6 (r : ℕ) (hr : r < 6) :
 /-- `units_mod6` in mathlib terms: the units of `ZMod 6` are `1` and `5 = -1`. -/
 theorem units_mod6_isUnit (r : ℕ) (hr : r < 6) :
     IsUnit (r : ZMod 6) ↔ (r = 1 ∨ r = 5) := by
-  interval_cases r <;> decide
+  rw [ZModChoiceFree.isUnit_iff_coprime]
+  revert r; decide
 
 /-- `units_mod6` via coprimality. -/
 theorem units_mod6_coprime (r : ℕ) (hr : r < 6) : Nat.Coprime r 6 ↔ (r = 1 ∨ r = 5) := by

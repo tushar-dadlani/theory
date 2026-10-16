@@ -23,6 +23,7 @@
 -/
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Nat.ModEq
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.NumberTheory.CRTIdempotents
 
@@ -44,7 +45,7 @@ theorem inv_correct {a b : ℕ} (ha : 2 ≤ a) (hab : Nat.Coprime b a) :
   have h : (((((b : ZMod a)⁻¹).val * b : ℕ)) : ZMod a) = ((1 : ℕ) : ZMod a) := by
     rw [Nat.cast_mul, ZMod.natCast_zmod_val, Nat.cast_one, mul_comm,
       ZMod.coe_mul_inv_eq_one b hab]
-  rw [ZMod.natCast_eq_natCast_iff'] at h
+  rw [ZModChoiceFree.natCast_eq_natCast_iff'] at h
   rw [h, Nat.mod_eq_of_lt (by omega)]
 
 /-- ORACLE: BezoutIdempotents.v : inv_Np_correct -- an `Axiom` there. -/
@@ -79,7 +80,7 @@ theorem e_q_mod_p : e_q p q % p = 0 := by
 /-- Two residues mod `p` and mod `q` determine the residue mod `pq` (CRT injectivity). -/
 theorem mod_n_eq (hpq : Nat.Coprime p q) {a b : ℕ} (h₁ : a % p = b % p) (h₂ : a % q = b % q) :
     a % n p q = b % n p q :=
-  (Nat.modEq_and_modEq_iff_modEq_mul hpq).1 ⟨h₁, h₂⟩
+  (ZModChoiceFree.modEq_and_modEq_iff_modEq_mul hpq).1 ⟨h₁, h₂⟩
 
 /-- ORACLE: BezoutIdempotents.v : BEZOUT_IDEMPOTENT_STRUCTURE. Same nine conjuncts; Rocq's
   rests on five axioms and two parameters, this one on none of them. -/

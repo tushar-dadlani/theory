@@ -132,6 +132,13 @@ directly and that depend on `Classical.choice`. Of 4,528 headlines, 4,350 use ch
   (`Finset.induction_on_max`, `push_neg`, `toFinset` cardinality) and moves to a later tier.
   New shared helper `Core/ListDecide` (no mathlib): `decide` over small enumerated types through an
   explicit element list instead of the derived `Fintype`.
+* **Tier B done (2026-10-16): 18 of 19 headlines choice-free** (statements unchanged; guards: 18
+  dropped, none gained). New `NumberTheory/ZModChoiceFree`: choice-free proofs of
+  `ZMod.natCast_eq_natCast_iff'`, `ZMod.natCast_eq_zero_iff`, `Nat.modEq_and_modEq_iff_modEq_mul`,
+  `ZMod.isUnit_iff_coprime` (mathlib's statements verbatim), and `Enum (ZMod (n+1))` for `decide`.
+  `kron72_bijective_fin72` re-proved without `ZMod.chineseRemainder` (explicit idempotents 9, 64);
+  `sym7_equiv_nonzero` with an explicit inverse table instead of `Equiv.ofBijective`.
+  `frob_action_pow` needs Fermat's little theorem in `ZMod p` choice-free and moves to tier C.
 
 ## 2b. Trusted base — what "pure Lean" actually means here
 
