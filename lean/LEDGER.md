@@ -89,6 +89,27 @@ All theorems landed so far are **tier L1**. No `sorry`, no `axiom`, no `native_d
 
 ---
 
+### Where `Classical.choice` enters (measured 2026-10-16)
+
+`scripts/choice_report.py` (driving `scripts/ChoiceGateways.lean`) walks the dependency closure of
+every guarded headline and records its *gateways*: library constants that TDLean code references
+directly and that depend on `Classical.choice`. Of 4,528 headlines, 4,350 use choice, 108 use only
+`propext`/`Quot.sound`, 70 use no axiom.
+
+* **3,807 are analytic**: a gateway lies in mathlib's ℝ/ℂ/topology/measure layers, where choice is
+  part of the definitions (`Real.instZero` itself uses it). Not removable by changing TDLean proofs.
+* **543 are discrete**, with **817 distinct gateways**; 240 of them reach ten or more. Choice is
+  diffuse, not concentrated: avoiding the 40 best single gateways frees 101 of the 543. It enters
+  through basic infrastructure, confirmed by `#print axioms`: core Lean's `Rat.instMul` and
+  `List.nodup_range`, mathlib's `Fin.fintype`, `instDistribLatticeOfLinearOrder`,
+  `Int.instIsStrictOrderedRing`, `Polynomial.X`, `ZMod.instField`, and `Classical.propDecidable`
+  (explicit `classical`). By family: finite types 255, orders 250, primes 146, tactics 133,
+  polynomials 127, explicit classical 126, ZMod/CRT 114, ℚ 111 (overlapping).
+* **What the arithmetic core could reach**: headlines whose gateways lie only in the finite,
+  ZMod/CRT and prime families (what `Core`'s count/matching, `crt6` and `EuclidCore` replace):
+  119; adding explicit-classical rewrites: 159; adding order and tactic avoidance: 263. The rest
+  need choice-free ℚ, polynomials or monoid algebras.
+
 ## 2b. Trusted base — what "pure Lean" actually means here
 
 Regenerate with `python3 scripts/trusted_base.py` (exits non-zero if a banned module ever
