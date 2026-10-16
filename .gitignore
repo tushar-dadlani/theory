@@ -19,3 +19,12 @@ Makefile.conf
 # MCP theorem server: generated index (td-mcp index)
 mcp/index.json
 mcp/server/target/
+
+# Knowledge base: toolchain and generated site (kb/tools/build.mjs)
+kb/tools/node_modules/
+kb/site/
+
+# Lean tutorial compile cache (kb/tools/lib/leancheck.mjs)
+kb/issues/.leancheck-cache.json
+# Daily progress extracts (kb/tools/progress.mjs): regenerated from git
+kb/progress/

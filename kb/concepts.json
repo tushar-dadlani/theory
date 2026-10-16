@@ -1,0 +1,165 @@
+{
+  "_doc": "Curated concept registry. Concepts are labels only: every edge shown between them is a Lean declaration read from mcp/index.json. `match` is a regex tested against a bridge's mathlib side (dictionary rows) or its source/target types (equivalences). `members` are our own definitions of the concept; `anchor` is mathlib's.",
+  "concepts": [
+    {
+      "key": "complex-numbers",
+      "title": "Complex numbers",
+      "tex": "\\mathbb{C} = \\mathbb{R}[i]/(i^2+1)",
+      "blurb": "The Rocq record C = mkC {Re; Im} and its field operations, identified with mathlib's ℂ.",
+      "anchor": "Complex",
+      "members": [
+        "TDLean.Spectral.ComplexField.C"
+      ],
+      "match": "ℂ|Complex\\.|\\bconj\\b|normSq|starRingEnd|\\bcpow\\b|\\barg\\b|Real\\.Angle|‖·‖|\\b0 1 I\\b|∮"
+    },
+    {
+      "key": "gaussian-integers",
+      "title": "Gaussian integers",
+      "tex": "\\mathbb{Z}[i] = \\{a+bi : a,b\\in\\mathbb{Z}\\}",
+      "blurb": "Pairs of integers with (a,b)(c,d) = (ac−bd, ad+bc): the record ZI and its generalisation ZIg d ≅ ℤ[√d].",
+      "anchor": "GaussianInt",
+      "members": [
+        "TDLean.Spectral.GaussianIntegers.ZI",
+        "TDLean.Spectral.GaussianIntegers.ZIg"
+      ],
+      "match": "GaussianInt|ℤ√|Zsqrtd"
+    },
+    {
+      "key": "eisenstein-integers",
+      "title": "Eisenstein integers",
+      "tex": "\\mathbb{Z}[\\omega],\\ \\omega^2+\\omega+1=0",
+      "blurb": "a + bω with ω a primitive cube root of unity. Used by 678 declarations, but mathlib has no named type to anchor it to.",
+      "anchor": null,
+      "members": [
+        "TDLean.Spectral.CEisenstein.Eis",
+        "TDLean.Spectral.CEisenstein.EisQA"
+      ],
+      "match": "Eisenstein|\\bEis\\b|EisQA"
+    },
+    {
+      "key": "p-adic",
+      "title": "p-adic numbers",
+      "tex": "\\mathbb{Z}_p = \\varprojlim \\mathbb{Z}/p^n",
+      "blurb": "Coherent residue sequences, the p-adic norm and valuation, identified with mathlib's ℤ_[p] and padicNorm.",
+      "anchor": "PadicInt",
+      "members": [
+        "TDLean.Spectral.PadicIntegers.Zp"
+      ],
+      "match": "[Pp]adic|ℤ_\\[|ℚ_\\[|padicValNat"
+    },
+    {
+      "key": "crt-primorial",
+      "title": "Chinese remainder & primorials",
+      "tex": "\\mathbb{Z}/(mn) \\cong \\mathbb{Z}/m \\times \\mathbb{Z}/n",
+      "blurb": "Ring splittings of ZMod along coprime factors, up to the primorial tower ZMod (∏p) ≃+* Π ZMod p.",
+      "anchor": "ZMod.chineseRemainder",
+      "members": [],
+      "match": "chineseRemainder|ZMod \\(.*\\) ×|ZMod \\d+ × ZMod|ZMod m × ZMod|ZMod \\(p \\^|primorial|Π p, ZMod|→ ZMod ↑p|→ ZMod \\("
+    },
+    {
+      "key": "derivatives",
+      "title": "Derivatives",
+      "tex": "f'(x) = \\lim_{h\\to 0} \\tfrac{f(x+h)-f(x)}{h}",
+      "blurb": "Rocq's derivable_pt_lim, is_Cderiv and HolomorphicOn, identified with HasDerivAt and DifferentiableOn.",
+      "anchor": "HasDerivAt",
+      "members": [],
+      "match": "HasDerivAt|deriv\\b|Differentiable|HasFDerivAt|AnalyticAt"
+    },
+    {
+      "key": "continuity-topology",
+      "title": "Continuity & topology",
+      "tex": "f^{-1}(U)\\ \\text{open}",
+      "blurb": "continuity_pt, Rocq's poset opens and finite topologies, identified with ContinuousAt, IsOpen and Alexandrov topologies.",
+      "anchor": "Continuous",
+      "members": [],
+      "match": "Continu|IsOpen|Topolog|Homeomorph|IsCompact|Metric\\."
+    },
+    {
+      "key": "limits-series",
+      "title": "Limits & series",
+      "tex": "\\textstyle\\sum_{n} a_n = S",
+      "blurb": "Un_cv, Cseries_cv and friends, identified with Filter.Tendsto, HasSum and tsum. Includes one-way cases where mathlib's unconditional sums differ.",
+      "anchor": "HasSum",
+      "members": [],
+      "match": "Tendsto|HasSum|Summable|tsum|∑'|atTop|tprod"
+    },
+    {
+      "key": "integrals",
+      "title": "Integrals",
+      "tex": "\\textstyle\\int_a^b f",
+      "blurb": "Riemann step-function integrals and Rocq RiemannInt, identified with interval and Lebesgue integrals.",
+      "anchor": "intervalIntegral",
+      "members": [
+        "TDLean.Spectral.RiemannInt.StepFun"
+      ],
+      "match": "∫|integral|Integrable|MeasureTheory|volume"
+    },
+    {
+      "key": "zeta-l-functions",
+      "title": "ζ and L-functions",
+      "tex": "\\zeta(s) = \\textstyle\\sum_{n\\ge1} n^{-s}",
+      "blurb": "ζ's continuation, ξ, the Hadamard product and zero counting, and Dirichlet L-functions, bridged to riemannZeta and to the library's own zetaCont.",
+      "anchor": "riemannZeta",
+      "members": [],
+      "match": "[Zz]eta|ξ|\\bxi\\b|LSeries|DirichletCharacter|hadProd|Hadamard"
+    },
+    {
+      "key": "polynomials",
+      "title": "Polynomials",
+      "tex": "R[X]",
+      "blurb": "Coefficient lists, evaluation, division with remainder and Chebyshev polynomials, identified with mathlib's Polynomial.",
+      "anchor": "Polynomial",
+      "members": [],
+      "match": "Polynomial|ℚ\\[X\\]|ℤ\\[X\\]|toPoly|\\(X − C|EuclideanDomain|\\.eval\\b|\\.coeff\\b"
+    },
+    {
+      "key": "arithmetic-functions",
+      "title": "Arithmetic functions",
+      "tex": "\\mu,\\ \\Lambda,\\ \\psi(x)=\\textstyle\\sum_{n\\le x}\\Lambda(n)",
+      "blurb": "Dirichlet convolution, Möbius, von Mangoldt and the Chebyshev functions.",
+      "anchor": "ArithmeticFunction",
+      "members": [],
+      "match": "ArithmeticFunction|moebius|vonMangoldt|Chebyshev|\\bpsi\\b|\\btheta\\b|Nat\\.Prime|primeCounting"
+    },
+    {
+      "key": "bilinear-rank-omega",
+      "title": "Bilinear rank & ω",
+      "tex": "\\omega = \\inf\\{\\tau : n\\times n \\text{ products in } O(n^{\\tau})\\}",
+      "blurb": "Bilinear algorithms, the Brent equations, rank under ⊗ and border rank. The ω ladder from Strassen to Schönhage.",
+      "anchor": "Matrix",
+      "members": [
+        "TDLean.Omega.Alg",
+        "TDLean.Inference.Bilinear",
+        "TDLean.Omega.LinApprox",
+        "TDLean.Omega.QuadDS"
+      ],
+      "match": "TDLean\\.Omega|Bilinear|Brent",
+      "ladder": "omega",
+      "bridges": [
+        {
+          "decl": "TDLean.Inference.Bilinear.apply_eq_mul",
+          "status": "exact",
+          "ours": "Bilinear.apply (Brent equations hold)",
+          "mathlib": "A * B in Matrix, over every Ring",
+          "note": "exact: over any ring"
+        },
+        {
+          "decl": "TDLean.Omega.omega_le_logb",
+          "status": "cond",
+          "ours": "rank R(k) ≤ r",
+          "mathlib": "ω ≤ Real.logb k r",
+          "note": "cond: k ≥ 2"
+        }
+      ]
+    },
+    {
+      "key": "finite-geometry",
+      "title": "Finite geometry",
+      "tex": "\\mathrm{PG}(2,2)",
+      "blurb": "The Fano plane and its lines, identified with the projectivisation of (ZMod 2)³.",
+      "anchor": "Projectivization",
+      "members": [],
+      "match": "Projectivization|Fano|ProjectivePlane"
+    }
+  ]
+}

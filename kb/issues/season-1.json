@@ -1,0 +1,769 @@
+{
+  "_doc": "The list of upcoming issues of 10 min math (season 1). Commissioned by the managing editor; the writer drafts each lesson from its entry. `anchors`: library theorems the lesson is built on (the first is the one decoded line by line in 'See it in the library'). `lean`: the Lean idea the issue's tutorial teaches (one per issue, building up). `terms`: glossary words the lesson introduces (keys in kb/curriculum.json); each is defined exactly once in the season. `seeds`: suggestions for the example and exercise, not requirements. Edit freely before a lesson is drafted; a drafted lesson is checked against its entry.",
+  "season": 1,
+  "title": "10 min math",
+  "audience": "A curious adult with high-school mathematics: fractions, powers, a little algebra. No proofs, no programming assumed.",
+  "minutes": 10,
+  "units": [
+    {
+      "id": "U0",
+      "title": "Getting started",
+      "blurb": "What a theorem is, what a proof is, and how a computer can check one.",
+      "lessons": [
+        {
+          "id": "L01",
+          "title": "A statement you can be sure of",
+          "question": "What makes a mathematical statement different from a very good guess?",
+          "objectives": [
+            "Tell the difference between checking examples and proving a statement for all cases",
+            "Know what 10 min math is and how each issue is built"
+          ],
+          "terms": [
+            "theorem",
+            "proof"
+          ],
+          "anchors": [
+            "TDLean.Core.Division.divide_thirteen_five"
+          ],
+          "seeds": "13 = 2 × 5 + 3 checked by running the algorithm. Contrast: 'n² + n + 41 is prime' holds for n = 0…39 and fails at 40.",
+          "builds_on": [],
+          "lean": "Asking Lean to check a fact: #reduce, example and by decide"
+        },
+        {
+          "id": "L02",
+          "title": "There is always a bigger prime",
+          "question": "How can a proof handle infinitely many cases at once, and who checks it?",
+          "objectives": [
+            "Follow Euclid's proof that primes never run out",
+            "Know what a proof assistant and its kernel do, and what mathlib is"
+          ],
+          "terms": [
+            "proof-assistant",
+            "kernel",
+            "mathlib"
+          ],
+          "anchors": [
+            "TDLean.Spectral.CLFamily.infinitely_many_moduli"
+          ],
+          "seeds": "2 × 3 × 5 × 7 + 1 = 211. Exercise: 2 × 3 × 5 × 7 × 11 × 13 + 1 = 30031 = 59 × 509, not prime, yet its factors are new primes.",
+          "builds_on": [
+            "L01"
+          ],
+          "lean": "Reading a statement: ∀, ∃, ∧ and names such as Nat.Prime"
+        }
+      ]
+    },
+    {
+      "id": "U1",
+      "title": "Divisibility and primes",
+      "blurb": "Whole numbers as rows of dots: dividing, remainders, primes, and why factorisation is unique.",
+      "lessons": [
+        {
+          "id": "L03",
+          "title": "Arranging dots into rectangles",
+          "question": "What does it mean for one number to divide another?",
+          "objectives": [
+            "Read 'a divides b' as 'b dots fill a rows exactly'",
+            "See how the library's core models numbers as collections of points"
+          ],
+          "terms": [
+            "divisibility"
+          ],
+          "anchors": [
+            "TDLean.Core.Euclid.divides_iff"
+          ],
+          "seeds": "12 dots: 1×12, 2×6, 3×4. 7 dots: only 1×7. Exercise: list the divisors of 36.",
+          "builds_on": [
+            "L01"
+          ],
+          "lean": "Divisibility: the ∣ symbol, and deciding it for small numbers"
+        },
+        {
+          "id": "L04",
+          "title": "What is left over",
+          "question": "When one number does not divide another, what can we say?",
+          "objectives": [
+            "Write any number as quotient × divisor + remainder",
+            "Know why the remainder is always smaller than the divisor"
+          ],
+          "terms": [
+            "remainder"
+          ],
+          "anchors": [
+            "TDLean.Core.Division.divide_spec"
+          ],
+          "seeds": "47 = 6 × 7 + 5. Exercise: 100 divided by 7.",
+          "builds_on": [
+            "L03"
+          ],
+          "lean": "Division and remainder: / and % on natural numbers"
+        },
+        {
+          "id": "L05",
+          "title": "Numbers that cannot be split",
+          "question": "What is a prime number, and why is 1 not one?",
+          "objectives": [
+            "Define a prime by its divisors",
+            "See that the smallest divisor above 1 of any number is prime"
+          ],
+          "terms": [
+            "prime"
+          ],
+          "anchors": [
+            "TDLean.NumberTheory.TrialDivision.smallest_divisor_prime"
+          ],
+          "seeds": "Smallest divisors: 91 → 7, 221 → 13. Exercise: smallest divisor of 323.",
+          "builds_on": [
+            "L03"
+          ],
+          "lean": "Definitions: def, and Nat.Prime as something defined"
+        },
+        {
+          "id": "L06",
+          "title": "Testing a number for primality",
+          "question": "To check that a number is prime, how far do you have to search?",
+          "objectives": [
+            "Understand trial division",
+            "See why testing divisors up to the square root is enough"
+          ],
+          "terms": [
+            "trial-division"
+          ],
+          "anchors": [
+            "TDLean.NumberTheory.TrialDivision.minFac_eq_self_of_no_small"
+          ],
+          "seeds": "To test 97 try 2, 3, 5, 7 only, since 10 × 10 = 100 > 97. Exercise: is 221 prime?",
+          "builds_on": [
+            "L05"
+          ],
+          "lean": "Bounded searches: ∀ k < n, and why decide can do them"
+        },
+        {
+          "id": "L07",
+          "title": "Euclid's lemma",
+          "question": "If a prime divides a product, what can you say about the factors?",
+          "objectives": [
+            "State Euclid's lemma and test it",
+            "See why it fails for numbers that are not prime"
+          ],
+          "terms": [
+            "euclids-lemma"
+          ],
+          "anchors": [
+            "TDLean.Core.EuclidCore.euclid"
+          ],
+          "seeds": "7 divides 42 = 6 × 7. But 6 divides 4 × 9 = 36 without dividing 4 or 9. Exercise: does 5 divide 14 × 15?",
+          "builds_on": [
+            "L05",
+            "L04"
+          ],
+          "lean": "Hypotheses: →, and using a fact you are given"
+        },
+        {
+          "id": "L08",
+          "title": "One way to break a number into primes",
+          "question": "Why can every number be built from primes in only one way?",
+          "objectives": [
+            "Factor numbers into primes",
+            "Understand why the factorisation is unique, using Euclid's lemma"
+          ],
+          "terms": [
+            "unique-factorisation"
+          ],
+          "anchors": [
+            "TDLean.Core.EuclidCore.unique_factorisation"
+          ],
+          "seeds": "360 = 2 × 2 × 2 × 3 × 3 × 5 by two different routes. Exercise: factor 1001.",
+          "builds_on": [
+            "L07"
+          ],
+          "lean": "Lists: [2, 2, 3] and multiplying a list"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "Clock arithmetic",
+      "blurb": "When only the remainder matters: patterns in primes, inverses, and reconstructing a number from its remainders.",
+      "lessons": [
+        {
+          "id": "L09",
+          "title": "Arithmetic on a clock",
+          "question": "What happens to arithmetic when only remainders count?",
+          "objectives": [
+            "Compute with remainders",
+            "See that primes above 3 leave remainder 1 or 2 when divided by 3"
+          ],
+          "terms": [
+            "modular-arithmetic"
+          ],
+          "anchors": [
+            "TDLean.NumberTheory.TrialDivision.prime_mod3"
+          ],
+          "seeds": "10 o'clock + 5 hours = 3 o'clock. Exercise: 7 × 8 on a 12-hour clock.",
+          "builds_on": [
+            "L04",
+            "L05"
+          ],
+          "lean": "Clock arithmetic as a type: ZMod n"
+        },
+        {
+          "id": "L10",
+          "title": "Why primes sit next to multiples of 6",
+          "question": "Why is every prime above 3 one more or one less than a multiple of 6?",
+          "objectives": [
+            "Sort numbers by their remainder mod 6",
+            "Rule out four of the six remainders for primes"
+          ],
+          "terms": [],
+          "anchors": [
+            "TDLean.Symbols.Primes.prime_mod_six"
+          ],
+          "seeds": "5, 7, 11, 13, 17, 19, 23, 29. Exercise: is every number of the form 6k ± 1 prime? Try 25.",
+          "builds_on": [
+            "L09"
+          ],
+          "lean": "Several cases: ∨, and checking each remainder"
+        },
+        {
+          "id": "L11",
+          "title": "When can you divide on a clock?",
+          "question": "On a clock with p hours, which numbers can be undone by multiplying?",
+          "objectives": [
+            "Define the greatest common divisor",
+            "Connect inverses on a clock to having no common factor"
+          ],
+          "terms": [
+            "gcd"
+          ],
+          "anchors": [
+            "TDLean.NumberTheory.AdelicPadic.padic_inverse_iff"
+          ],
+          "seeds": "On a 7-hour clock, 3 × 5 = 15 leaves 1, so 5 undoes 3. Exercise: find the number that undoes 4 on an 11-hour clock.",
+          "builds_on": [
+            "L09"
+          ],
+          "lean": "Common divisors: Nat.gcd and Nat.Coprime"
+        },
+        {
+          "id": "L12",
+          "title": "Two clocks tell you a third",
+          "question": "If you know a number's remainder on two clocks, do you know it on a bigger one?",
+          "objectives": [
+            "Reconstruct a number mod 6 from its remainders mod 2 and mod 3",
+            "State the Chinese remainder theorem for coprime clocks"
+          ],
+          "terms": [
+            "chinese-remainder-theorem"
+          ],
+          "anchors": [
+            "TDLean.NumberTheory.AdelicPadic.crt_adelic_iso_honest"
+          ],
+          "seeds": "Remainder 1 mod 2 and 2 mod 3 → 5 mod 6. Exercise: remainder 2 mod 3 and 3 mod 5.",
+          "builds_on": [
+            "L11"
+          ],
+          "lean": "Pairs: (a, b), and two clocks at once"
+        },
+        {
+          "id": "L13",
+          "title": "Fermat's little theorem",
+          "question": "What happens when you raise a number to a power on a prime clock?",
+          "objectives": [
+            "See that m^p and m leave the same remainder mod a prime p",
+            "Use it to compute large powers mod p"
+          ],
+          "terms": [
+            "fermats-little-theorem"
+          ],
+          "anchors": [
+            "TDLean.NumberTheory.RSA.pow_modEq_self_of_prime"
+          ],
+          "seeds": "3^7 = 2187 = 312 × 7 + 3. Exercise: the remainder of 2^100 mod 11.",
+          "builds_on": [
+            "L09"
+          ],
+          "lean": "Powers and congruence: ^ and ≡ [MOD n]"
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "When claims fail",
+      "blurb": "Real statements from the older Rocq project that the Lean port found false, and what that teaches.",
+      "lessons": [
+        {
+          "id": "L14",
+          "title": "One counterexample is enough",
+          "question": "How many examples does it take to disprove a statement about every number?",
+          "objectives": [
+            "Understand counterexamples",
+            "Use Fermat's little theorem to see exactly when a claimed pattern fails"
+          ],
+          "terms": [
+            "counterexample"
+          ],
+          "anchors": [
+            "TDLean.Symbols.Primes.W_div_7_false",
+            "TDLean.Symbols.Primes.W_div_seven_iff"
+          ],
+          "seeds": "1ⁿ + … + 7ⁿ is divisible by 7 for n = 1…5, not for n = 6 (sum 184820). Exercise: check n = 12 by remainders.",
+          "builds_on": [
+            "L13"
+          ],
+          "lean": "Saying no: ¬, and proving a claim false"
+        },
+        {
+          "id": "L15",
+          "title": "The case at the edge",
+          "question": "Why do so many false claims fail at n = 0 or n = 1?",
+          "objectives": [
+            "Check edge cases first",
+            "Repair a claim by restricting where it applies"
+          ],
+          "terms": [],
+          "anchors": [
+            "TDLean.Symbols.Primes.fermat_resonance_position_false",
+            "TDLean.Symbols.Primes.fermat_mod_six"
+          ],
+          "seeds": "Fermat numbers 3, 5, 17, 257, 65537 mod 6. Exercise: find a claim of your own that fails only at 0.",
+          "builds_on": [
+            "L14",
+            "L10"
+          ],
+          "lean": "Restricting a claim: adding 1 ≤ n as a hypothesis"
+        },
+        {
+          "id": "L16",
+          "title": "A theorem that says nothing",
+          "question": "Can a statement be true, checked by a computer, and still useless?",
+          "objectives": [
+            "Recognise a vacuous statement",
+            "Compare it with the honest version that says something"
+          ],
+          "terms": [
+            "vacuous-statement"
+          ],
+          "anchors": [
+            "TDLean.NumberTheory.AdelicPadic.crt_adelic_iso",
+            "TDLean.NumberTheory.AdelicPadic.crt_adelic_iso_honest"
+          ],
+          "seeds": "'If it rains, then 2 + 2 = 4' is true and tells you nothing about rain. Exercise: make an honest version of a vacuous sentence.",
+          "builds_on": [
+            "L12",
+            "L14"
+          ],
+          "lean": "True, and statements that say nothing"
+        }
+      ]
+    },
+    {
+      "id": "U4",
+      "title": "Secrets from primes",
+      "blurb": "How clock arithmetic lets strangers exchange secrets, and a proof that decryption always works.",
+      "lessons": [
+        {
+          "id": "L17",
+          "title": "A lock anyone can close",
+          "question": "How can you publish a lock that only you can open?",
+          "objectives": [
+            "Understand the idea of a public key",
+            "Encrypt and decrypt a small message with tiny primes"
+          ],
+          "terms": [
+            "public-key"
+          ],
+          "anchors": [
+            "TDLean.NumberTheory.RSA.rsa_correct_totient"
+          ],
+          "seeds": "p = 5, q = 11, n = 55, e = 3, d = 27 (3 × 27 = 81 leaves 1 mod 40). Message 8 → 8^3 mod 55 = 17 → 17^27 mod 55 = 8.",
+          "builds_on": [
+            "L13",
+            "L11"
+          ],
+          "lean": "Running RSA on small numbers with #reduce"
+        },
+        {
+          "id": "L18",
+          "title": "Why the message always comes back",
+          "question": "Does RSA decryption work for every message, or only most?",
+          "objectives": [
+            "Combine Fermat's little theorem with two clocks",
+            "See why the library's statement covers every message"
+          ],
+          "terms": [],
+          "anchors": [
+            "TDLean.NumberTheory.RSA.rsa_decrypt_encrypt"
+          ],
+          "seeds": "Message 10 with n = 55 shares the factor 5 with n and still decrypts. Exercise: try message 11.",
+          "builds_on": [
+            "L17",
+            "L12"
+          ],
+          "lean": "Reading a long statement: hypotheses one after another"
+        }
+      ]
+    },
+    {
+      "id": "U5",
+      "title": "Beyond whole numbers",
+      "blurb": "Sums of squares, numbers with an imaginary part, and a geometry with only seven points.",
+      "lessons": [
+        {
+          "id": "L19",
+          "title": "Which primes are a sum of two squares?",
+          "question": "Why can 13 be written as 4 + 9 but 7 cannot be written as a sum of two squares?",
+          "objectives": [
+            "Test Fermat's two-square rule",
+            "Connect it to remainders mod 4"
+          ],
+          "terms": [],
+          "anchors": [
+            "TDLean.NumberTheory.GaussianPrimesCorollary.prime_splits_iff"
+          ],
+          "seeds": "29 = 4 + 25, 31 is not. Exercise: write 37 and 41 as sums of two squares.",
+          "builds_on": [
+            "L09"
+          ],
+          "lean": "Showing something exists: ∃ a b, a^2 + b^2 = p"
+        },
+        {
+          "id": "L20",
+          "title": "A number whose square is −1",
+          "question": "What if there were a number i with i × i = −1?",
+          "objectives": [
+            "Add and multiply complex numbers",
+            "See complex numbers as points in the plane"
+          ],
+          "terms": [
+            "complex-number"
+          ],
+          "anchors": [
+            "TDLean.Spectral.ComplexField.toComplex"
+          ],
+          "seeds": "(2 + i)(2 − i) = 5. Exercise: (1 + i)².",
+          "builds_on": [
+            "L01"
+          ],
+          "lean": "Complex numbers: ℂ, Complex.I, and I * I"
+        },
+        {
+          "id": "L21",
+          "title": "Primes that split",
+          "question": "Why does 5 stop being prime once i is allowed?",
+          "objectives": [
+            "Meet the Gaussian integers",
+            "Use the norm a² + b² to see 5 = (2 + i)(2 − i)"
+          ],
+          "terms": [
+            "gaussian-integer"
+          ],
+          "anchors": [
+            "TDLean.NumberTheory.GaussianPrimesCorollary.norm_toGaussianInt"
+          ],
+          "seeds": "13 = (3 + 2i)(3 − 2i). Exercise: split 29.",
+          "builds_on": [
+            "L19",
+            "L20"
+          ],
+          "lean": "Structures: a record with fields"
+        },
+        {
+          "id": "L22",
+          "title": "A geometry with seven points",
+          "question": "Can a geometry have only seven points and still obey 'two points make a line'?",
+          "objectives": [
+            "Draw the Fano plane",
+            "Check that any two points lie on exactly one line"
+          ],
+          "terms": [
+            "projective-plane"
+          ],
+          "anchors": [
+            "TDLean.Symbols.Fano.two_points_one_line"
+          ],
+          "seeds": "7 points, 7 lines, 3 points per line. Exercise: count the pairs of points (21) and the pairs per line (3).",
+          "builds_on": [
+            "L01"
+          ],
+          "lean": "Finite types: listing every case and letting decide check them"
+        }
+      ]
+    },
+    {
+      "id": "U6",
+      "title": "Multiplying faster",
+      "blurb": "Matrices, a famous trick with seven multiplications, and how fast multiplication can possibly be.",
+      "lessons": [
+        {
+          "id": "L23",
+          "title": "Grids of numbers",
+          "question": "How do you multiply two tables of numbers, and how much work is it?",
+          "objectives": [
+            "Multiply 2 × 2 matrices",
+            "Count the multiplications: 8 for 2 × 2"
+          ],
+          "terms": [
+            "matrix",
+            "matrix-multiplication"
+          ],
+          "anchors": [
+            "TDLean.Inference.Bilinear.apply_eq_mul"
+          ],
+          "seeds": "[[1,2],[3,4]] × [[5,6],[7,8]] = [[19,22],[43,50]]. Exercise: square [[1,1],[1,0]].",
+          "builds_on": [
+            "L01"
+          ],
+          "lean": "Matrices: !![1, 2; 3, 4] and multiplying them"
+        },
+        {
+          "id": "L24",
+          "title": "Seven instead of eight",
+          "question": "Can you multiply 2 × 2 matrices with only seven multiplications?",
+          "objectives": [
+            "Follow Strassen's seven products on an example",
+            "See why saving one product matters for big matrices"
+          ],
+          "terms": [
+            "strassen"
+          ],
+          "anchors": [
+            "TDLean.Inference.Bilinear.strassen_correct"
+          ],
+          "seeds": "Run Strassen's formulas on the lesson-23 matrices and get [[19,22],[43,50]] again.",
+          "builds_on": [
+            "L23"
+          ],
+          "lean": "Checking an identity by computing both sides"
+        },
+        {
+          "id": "L25",
+          "title": "How the work grows",
+          "question": "If a matrix doubles in size, how much more work is it to multiply?",
+          "objectives": [
+            "Compare n³ with n^2.81",
+            "Meet ω, the best possible exponent, with 2 ≤ ω ≤ 3"
+          ],
+          "terms": [
+            "algorithm-cost",
+            "omega"
+          ],
+          "anchors": [
+            "TDLean.Omega.omega_lt_three",
+            "TDLean.Omega.two_le_omega"
+          ],
+          "seeds": "Doubling: school method ×8, Strassen ×7. Exercise: 1024 × 1024 matrices, how many times more work than 512 × 512?",
+          "builds_on": [
+            "L24"
+          ],
+          "lean": "Real numbers and inequalities: ℝ, < and ≤"
+        },
+        {
+          "id": "L26",
+          "title": "Below 2.55",
+          "question": "How did mathematicians push ω down, and where does the library stand?",
+          "objectives": [
+            "See the idea of combining many small multiplications",
+            "Know the library's best bound, ω < 2.55, and what is still open"
+          ],
+          "terms": [],
+          "anchors": [
+            "TDLean.Omega.omega_lt_schonhage"
+          ],
+          "seeds": "16^(ω/3) + 9^(ω/3) ≤ 17. Exercise: check that ω = 3 breaks it (16 + 9 = 25 > 17).",
+          "builds_on": [
+            "L25"
+          ],
+          "lean": "Powers with real exponents"
+        }
+      ]
+    },
+    {
+      "id": "U7",
+      "title": "Infinity, carefully",
+      "blurb": "Adding infinitely many numbers: when it works, what it gives, and when the order of adding changes the answer.",
+      "lessons": [
+        {
+          "id": "L27",
+          "title": "Adding powers",
+          "question": "Is there a shortcut for 1 + 2 + 4 + 8 + … + 512?",
+          "objectives": [
+            "Derive the geometric sum formula",
+            "Use it for any ratio"
+          ],
+          "terms": [
+            "geometric-series"
+          ],
+          "anchors": [
+            "TDLean.Spectral.AlgebraicOrthogonality.ageom"
+          ],
+          "seeds": "1 + 2 + … + 512 = 1023 = 2^10 − 1. Exercise: 1 + 3 + 9 + 27 + 81.",
+          "builds_on": [
+            "L01"
+          ],
+          "lean": "Finite sums: ∑ k ∈ Finset.range n"
+        },
+        {
+          "id": "L28",
+          "title": "Getting arbitrarily close",
+          "question": "What does it mean for an endless sum to equal a number?",
+          "objectives": [
+            "Understand limits through partial sums",
+            "Meet Basel's sum 1 + 1/4 + 1/9 + … = π²/6"
+          ],
+          "terms": [
+            "limit",
+            "series"
+          ],
+          "anchors": [
+            "TDLean.Spectral.BaselZeta.basel_tendsto"
+          ],
+          "seeds": "Partial sums 1, 1.25, 1.36, 1.42… creep toward 1.6449. Exercise: 1/2 + 1/4 + 1/8 + …",
+          "builds_on": [
+            "L27"
+          ],
+          "lean": "Limits: reading Filter.Tendsto aloud"
+        },
+        {
+          "id": "L29",
+          "title": "When the order of adding matters",
+          "question": "Can rearranging an infinite sum change its value?",
+          "objectives": [
+            "See a series that converges only in its given order",
+            "Understand why mathlib's notion of a sum is stricter"
+          ],
+          "terms": [
+            "conditional-convergence"
+          ],
+          "anchors": [
+            "TDLean.Spectral.CSeries.Cseries_cv_not_hasSum"
+          ],
+          "seeds": "1 − 1/2 + 1/3 − 1/4 + … and a rearrangement. Exercise: the first six partial sums.",
+          "builds_on": [
+            "L28"
+          ],
+          "lean": "Two notions of an infinite sum, side by side"
+        }
+      ]
+    },
+    {
+      "id": "U8",
+      "title": "How primes thin out",
+      "blurb": "Counting primes, the prime number theorem, and the function that encodes them.",
+      "lessons": [
+        {
+          "id": "L30",
+          "title": "Counting primes",
+          "question": "How many primes are there below a given number?",
+          "objectives": [
+            "Count primes by hand up to 100",
+            "See Chebyshev's bound on the product of primes"
+          ],
+          "terms": [
+            "prime-counting"
+          ],
+          "anchors": [
+            "TDLean.PNT.theta_le_mul_log4"
+          ],
+          "seeds": "25 primes below 100, 168 below 1000. 2 × 3 × 5 × 7 = 210 ≤ 4^7 = 16384. Exercise: count primes below 50.",
+          "builds_on": [
+            "L05",
+            "L28"
+          ],
+          "lean": "The natural logarithm: Real.log in a statement"
+        },
+        {
+          "id": "L31",
+          "title": "The prime number theorem",
+          "question": "Is there a formula for how often primes appear?",
+          "objectives": [
+            "Compare π(x) with x / ln x",
+            "Read the library's statement of the theorem"
+          ],
+          "terms": [
+            "prime-number-theorem"
+          ],
+          "anchors": [
+            "TDLean.Spectral.PNTConditional.pi_asymp"
+          ],
+          "seeds": "x = 1000: 1000 / ln 1000 ≈ 145 against 168. Exercise: x = 100.",
+          "builds_on": [
+            "L30"
+          ],
+          "lean": "Reading the prime number theorem as Lean writes it"
+        },
+        {
+          "id": "L32",
+          "title": "The zeta function",
+          "question": "How can one function know about every prime?",
+          "objectives": [
+            "Meet ζ(s) = 1 + 1/2ˢ + 1/3ˢ + …",
+            "See ζ(2) = π²/6 and Euler's link to primes"
+          ],
+          "terms": [
+            "zeta-function"
+          ],
+          "anchors": [
+            "TDLean.Spectral.BaselMaster.basel_arc_mathlib"
+          ],
+          "seeds": "Euler's product (1 − 1/4)⁻¹(1 − 1/9)⁻¹… Exercise: the first three terms of ζ(2).",
+          "builds_on": [
+            "L28",
+            "L31"
+          ],
+          "lean": "Infinite sums: HasSum and ∑'"
+        }
+      ]
+    },
+    {
+      "id": "U9",
+      "title": "What we assume",
+      "blurb": "Axioms, the axiom of choice, and how the library keeps track of what its proofs rely on.",
+      "lessons": [
+        {
+          "id": "L33",
+          "title": "Counting by pairing",
+          "question": "What does it mean that two collections have the same size?",
+          "objectives": [
+            "Count by matching items one to one",
+            "Meet axioms as the rules a proof is allowed to start from"
+          ],
+          "terms": [
+            "bijection",
+            "axiom"
+          ],
+          "anchors": [
+            "TDLean.Core.Bridge.count_eq_of_matching"
+          ],
+          "seeds": "Chairs and people. Exercise: pair the even numbers below 20 with the numbers 1 to 9.",
+          "builds_on": [
+            "L03"
+          ],
+          "lean": "Asking what a proof assumes: #print axioms"
+        },
+        {
+          "id": "L34",
+          "title": "Choosing without a rule",
+          "question": "Why do some mathematicians avoid the axiom of choice, and how does the library check?",
+          "objectives": [
+            "Understand the axiom of choice",
+            "See unique factorisation proved without it"
+          ],
+          "terms": [
+            "axiom-of-choice",
+            "constructive-proof"
+          ],
+          "anchors": [
+            "TDLean.Core.Factorisation.FactorGrid.unique_core"
+          ],
+          "seeds": "Socks and shoes. The library lists the axioms of every theorem; unique_core uses only two.",
+          "builds_on": [
+            "L33",
+            "L08"
+          ],
+          "lean": "Comparing the axioms of two proofs"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "id": "L02",
+  "title": "There is always a bigger prime",
+  "recap": "Forty examples in a row can still mislead you: only a proof settles a statement for every case. Today you will read one of the oldest proofs in mathematics, and then see a computer check it.",
+  "question": "How can a proof handle infinitely many cases at once, and who checks it?",
+  "sections": [
+    {
+      "heading": "The question",
+      "body": "A prime is a whole number above 1 that only 1 and itself divide: 2, 3, 5, 7, 11, 13 and so on. They get rarer as numbers grow. So does the list ever stop? Is there a largest prime? Checking examples cannot answer this, because there are always more numbers to check."
+    },
+    {
+      "heading": "Euclid's idea",
+      "body": "About 2,300 years ago Euclid gave an argument that works no matter how far you have gone. Suppose someone hands you a list of primes and claims it is complete. Multiply all of them together and add 1. Call the result N. Dividing N by any prime on the list leaves remainder 1, because N is one more than a multiple of that prime. So no prime on the list divides N."
+    },
+    {
+      "heading": "Why that finishes the proof",
+      "body": "Every whole number above 1 has at least one prime that divides it. So N has a prime divisor, and we just saw it is not on the list. The list was not complete after all. Since this works for any list, no list of primes is ever complete. There is always a bigger prime."
+    },
+    {
+      "heading": "Who checks a proof like this?",
+      "body": "Euclid's readers checked his argument by reading it. The library behind 10 min math goes further: it is written in a programming language for mathematics, and a program checks every single step. If a step is missing, the program says so. That is what lets us trust thousands of results, including this one."
+    }
+  ],
+  "worked_example": {
+    "setup": "Start with the list 2, 3, 5 and 7, and pretend it is every prime.",
+    "steps": [
+      "Multiply them: 2 × 3 × 5 × 7 = 210.",
+      "Add 1 to get N = 211.",
+      "Divide 211 by 2, 3, 5 and 7. Each time the remainder is 1, so none of them divides it.",
+      "In fact 211 is itself prime, a new prime that was missing from the list."
+    ],
+    "checks": [
+      {
+        "expression": "2 * 3 * 5 * 7",
+        "expected": "210"
+      },
+      {
+        "expression": "210 + 1",
+        "expected": "211"
+      },
+      {
+        "expression": "211 % 2 + 211 % 3 + 211 % 5 + 211 % 7",
+        "expected": "4"
+      },
+      {
+        "expression": "isPrime(211)",
+        "expected": "1"
+      }
+    ]
+  },
+  "exercise": {
+    "question": "Take the first six primes, 2, 3, 5, 7, 11 and 13. Multiply them and add 1. Is the result prime? If not, are its prime factors on the original list?",
+    "hint": "The product is 30030, so N is 30031. Try dividing by 59.",
+    "answer": "N = 30031 is not prime: it equals 59 × 509. But neither 59 nor 509 is on the list, and both are prime. So Euclid's argument still works. It never claimed N is prime, only that N's prime factors are new.",
+    "checks": [
+      {
+        "expression": "2 * 3 * 5 * 7 * 11 * 13",
+        "expected": "30030"
+      },
+      {
+        "expression": "30030 + 1",
+        "expected": "30031"
+      },
+      {
+        "expression": "59 * 509",
+        "expected": "30031"
+      },
+      {
+        "expression": "isPrime(59) * isPrime(509)",
+        "expected": "1"
+      },
+      {
+        "expression": "isPrime(30031)",
+        "expected": "0"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "key": "proof-assistant",
+      "term": "proof assistant",
+      "definition": "A computer program that checks proofs. You write each step in a precise language, and the program refuses any step that does not follow. The library behind 10 min math uses one called Lean.",
+      "example": "The whole library is written for Lean. An older version of the same mathematics was written for another proof assistant, called Rocq."
+    },
+    {
+      "key": "kernel",
+      "term": "kernel",
+      "definition": "The small core of a proof assistant that makes the final decision on every proof. It is kept small on purpose, so that people can inspect it and trust it.",
+      "example": "When a theorem on these pages carries the badge 'kernel-checked', the kernel has accepted its proof."
+    },
+    {
+      "key": "mathlib",
+      "term": "mathlib",
+      "definition": "A large shared library of mathematics for Lean, written and checked by many people. It already contains definitions such as what a prime number is.",
+      "example": "In today's statement, the phrase Nat.Prime comes from mathlib. The library behind 10 min math builds on it rather than redefining primes."
+    }
+  ],
+  "next": "Tomorrow we slow down and look at divisibility itself, by arranging dots into rectangles.",
+  "checks": [
+    {
+      "expression": "2300",
+      "expected": "2300"
+    },
+    {
+      "expression": "20 + 0",
+      "expected": "20"
+    },
+    {
+      "expression": "isPrime(23)",
+      "expected": "1"
+    },
+    {
+      "expression": "isPrime(11) * lt(10, 11)",
+      "expected": "1"
+    }
+  ],
+  "writer": "hand-written sample (Claude Code session), not writer.ts",
+  "drafted": "2026-10-16T09:30:00Z",
+  "lean": {
+    "idea": "Reading a statement: for every, there is, and",
+    "intro": "Theorems in Lean are written with a handful of symbols. Once you can read them aloud, every statement in the library opens up. Today: three of the most common.",
+    "steps": [
+      {
+        "explain": "The symbol ∀ means for every. The symbol ℕ stands for the natural numbers 0, 1, 2 and so on. This claim says that adding zero to any natural number changes nothing. The proof introduces an arbitrary n, then rfl says both sides are the same by definition.",
+        "code": "example : ∀ n : ℕ, n + 0 = n := by\n  intro n\n  rfl"
+      },
+      {
+        "explain": "The symbol ∃ means there is, and ∧ means and. To prove that something exists, you show one. Here the claim is that there is a prime bigger than 10. The angle brackets hold three things: the witness 11, a check that 11 is prime, and a check that 10 is less than 11.",
+        "code": "example : ∃ q, Nat.Prime q ∧ 10 < q := ⟨11, by decide, by decide⟩"
+      },
+      {
+        "explain": "Names such as Nat.Prime come from mathlib. The command #check shows what kind of thing a name is. Here Lean says that Nat.Prime takes a natural number p and gives back a statement, which Lean calls a Prop.",
+        "code": "#check Nat.Prime",
+        "lean_says": "Nat.Prime (p : ℕ) : Prop"
+      }
+    ],
+    "new": [
+      {
+        "token": "∀",
+        "meaning": "For every."
+      },
+      {
+        "token": "∃",
+        "meaning": "There is."
+      },
+      {
+        "token": "∧",
+        "meaning": "And: both parts must hold."
+      },
+      {
+        "token": "#check",
+        "meaning": "Show what kind of thing a name or expression is."
+      }
+    ],
+    "real_thing": {
+      "decl": "TDLean.Spectral.CLFamily.infinitely_many_moduli",
+      "intro": "Now read Euclid's result as the library states it. You know every symbol in it already.",
+      "decode": [
+        {
+          "code": "∀ (B : ℕ),",
+          "reading": "For every whole number B, as large as you like,"
+        },
+        {
+          "code": "∃ q,",
+          "reading": "there is a number q"
+        },
+        {
+          "code": "Nat.Prime q",
+          "reading": "such that q is prime (Nat.Prime is mathlib's name for being a prime whole number)"
+        },
+        {
+          "code": "∧",
+          "reading": "and"
+        },
+        {
+          "code": "B < q",
+          "reading": "q is bigger than B."
+        }
+      ],
+      "why_trust": "Notice what the statement does not say: it does not claim N itself is prime. That would be false, as the exercise shows. It only promises a prime above B, which is exactly what Euclid proved. The kernel accepted every step of the proof."
+    },
+    "your_turn": {
+      "task": "Prove that there is a prime bigger than 20.",
+      "hint": "Pick a prime just above 20 and copy the shape of the second step.",
+      "solution": "example : ∃ q, Nat.Prime q ∧ 20 < q := ⟨23, by decide, by decide⟩"
+    }
+  }
+}

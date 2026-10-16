@@ -1,0 +1,412 @@
+{
+  "start": "2026-10-16",
+  "cadence": "daily",
+  "lessons": {
+    "L01": {
+      "status": "published",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        },
+        {
+          "at": "2026-10-16T08:59:11.891Z",
+          "status": "checked",
+          "by": "fact-checker"
+        },
+        {
+          "at": "2026-10-16T08:59:26.644Z",
+          "status": "approved",
+          "by": "sample review (Claude Code)"
+        },
+        {
+          "at": "2026-10-16T08:59:26.806Z",
+          "status": "published",
+          "by": "press"
+        },
+        {
+          "at": "2026-10-16T10:30:00.000Z",
+          "status": "published",
+          "by": "editor (correction)",
+          "note": "Renamed from 'course' to 10 min math; wording only, checked again before republishing."
+        },
+        {
+          "at": "2026-10-16T11:00:00.000Z",
+          "status": "published",
+          "by": "editor (correction)",
+          "note": "'See it in the library' replaced by the Lean tutorial; every snippet compiled before republishing."
+        }
+      ],
+      "date": "2026-10-16"
+    },
+    "L02": {
+      "status": "checked",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        },
+        {
+          "at": "2026-10-16T09:04:45.735Z",
+          "status": "checked",
+          "by": "fact-checker"
+        }
+      ],
+      "date": "2026-10-17"
+    },
+    "L03": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-10-18"
+    },
+    "L04": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-10-19"
+    },
+    "L05": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-10-20"
+    },
+    "L06": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-10-21"
+    },
+    "L07": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-10-22"
+    },
+    "L08": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-10-23"
+    },
+    "L09": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-10-24"
+    },
+    "L10": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-10-25"
+    },
+    "L11": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-10-26"
+    },
+    "L12": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-10-27"
+    },
+    "L13": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-10-28"
+    },
+    "L14": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-10-29"
+    },
+    "L15": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-10-30"
+    },
+    "L16": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-10-31"
+    },
+    "L17": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-01"
+    },
+    "L18": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-02"
+    },
+    "L19": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-03"
+    },
+    "L20": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-04"
+    },
+    "L21": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-05"
+    },
+    "L22": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-06"
+    },
+    "L23": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-07"
+    },
+    "L24": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-08"
+    },
+    "L25": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-09"
+    },
+    "L26": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-10"
+    },
+    "L27": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-11"
+    },
+    "L28": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-12"
+    },
+    "L29": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-13"
+    },
+    "L30": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-14"
+    },
+    "L31": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-15"
+    },
+    "L32": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-16"
+    },
+    "L33": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-17"
+    },
+    "L34": {
+      "status": "commissioned",
+      "history": [
+        {
+          "at": "2026-10-16T08:57:56.402Z",
+          "status": "commissioned",
+          "by": "managing editor"
+        }
+      ],
+      "date": "2026-11-18"
+    }
+  }
+}

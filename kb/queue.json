@@ -1,0 +1,264 @@
+{
+  "computed": "2026-10-16",
+  "note": "Targets computed from gaps in the web. Not yet attempted.",
+  "targets": [
+    {
+      "id": "anchor-eisenstein-integers",
+      "kind": "anchor",
+      "concept": "eisenstein-integers",
+      "title": "Anchor eisenstein integers to mathlib",
+      "detail": "Spectral.CEisenstein.Eis, Spectral.CEisenstein.EisQA are used by 1023 declarations, but no bridge reaches a mathlib type.",
+      "reach": 1023,
+      "priority": 30
+    },
+    {
+      "id": "ladder-omega-L5 laser method (Coppersmith–Winograd, ω < 2.376)",
+      "kind": "ladder",
+      "concept": "bilinear-rank-omega",
+      "title": "L5 laser method (Coppersmith–Winograd, ω < 2.376)",
+      "detail": "Open rung on The ω ladder; 22 rungs below it are kernel-checked.",
+      "reach": 22,
+      "ladder": "omega",
+      "priority": 18.3
+    },
+    {
+      "id": "ladder-omega-Behrend / Salem–Spencer sets",
+      "kind": "ladder",
+      "concept": "bilinear-rank-omega",
+      "title": "Behrend / Salem–Spencer sets",
+      "detail": "Open rung on The ω ladder; 22 rungs below it are kernel-checked.",
+      "reach": 22,
+      "ladder": "omega",
+      "priority": 18.3
+    },
+    {
+      "id": "upgrade-TDLean.Spectral.GaussianIntegers.toGaussianInt",
+      "kind": "upgrade",
+      "concept": "gaussian-integers",
+      "title": "Upgrade Spectral.GaussianIntegers.toGaussianInt to a ring isomorphism",
+      "detail": "Spectral.GaussianIntegers.toGaussianInt : Spectral.GaussianIntegers.ZI ≃ GaussianInt is a plain bijection, and ZI has no ring instance yet.",
+      "reach": 67,
+      "decl": "TDLean.Spectral.GaussianIntegers.toGaussianInt",
+      "priority": 12.2
+    },
+    {
+      "id": "registry-unclaimed",
+      "kind": "registry",
+      "concept": null,
+      "title": "253 bridges belong to no concept",
+      "detail": "Most common mathlib heads: notation (147), TDLean.Newman (5), ZMod (4), IsPrimitiveRoot (3), SelbergRForm.SelbergSummatory (3), F (3).",
+      "reach": 253,
+      "priority": 12
+    },
+    {
+      "id": "upgrade-TDLean.Spectral.GaussianIntegers.toZsqrtd",
+      "kind": "upgrade",
+      "concept": "gaussian-integers",
+      "title": "Upgrade Spectral.GaussianIntegers.toZsqrtd to a ring isomorphism",
+      "detail": "Spectral.GaussianIntegers.toZsqrtd : Spectral.GaussianIntegers.ZI ≃ ℤ√d is a plain bijection, and ZI has no ring instance yet.",
+      "reach": 22,
+      "decl": "TDLean.Spectral.GaussianIntegers.toZsqrtd",
+      "priority": 9.2
+    },
+    {
+      "id": "upgrade-TDLean.Spectral.KroneckerSelfAdjoint.toMatrix",
+      "kind": "upgrade",
+      "concept": null,
+      "title": "Upgrade Spectral.KroneckerSelfAdjoint.toMatrix to a ring isomorphism",
+      "detail": "Spectral.KroneckerSelfAdjoint.toMatrix : Spectral.KroneckerSelfAdjoint.Mat2 ≃ Matrix (Fin 2) (Fin 2) ℕ is a plain bijection, and Mat2 has no ring instance yet.",
+      "reach": 9,
+      "decl": "TDLean.Spectral.KroneckerSelfAdjoint.toMatrix",
+      "priority": 6.9
+    },
+    {
+      "id": "upgrade-TDLean.Spectral.BerryKeatingM2.toMatrix",
+      "kind": "upgrade",
+      "concept": "complex-numbers",
+      "title": "Upgrade Spectral.BerryKeatingM2.toMatrix to a ring isomorphism",
+      "detail": "Spectral.BerryKeatingM2.toMatrix : Spectral.BerryKeatingM2.M2 ≃ Matrix (Fin 2) (Fin 2) ℂ is a plain bijection, and M2 has no ring instance yet.",
+      "reach": 7,
+      "decl": "TDLean.Spectral.BerryKeatingM2.toMatrix",
+      "priority": 6.3
+    },
+    {
+      "id": "oneway-dict-84",
+      "kind": "one-way",
+      "concept": "continuity-topology",
+      "title": "Strengthen a one-way bridge: Spectral.CSegInt.CcontC_of_continuous",
+      "detail": "CcontC f vs Continuous f. Recorded status: one-way (converse true, unformalised, unused)",
+      "reach": 79,
+      "counterexample": false,
+      "priority": 6.3
+    },
+    {
+      "id": "upgrade-TDLean.Spectral.KroneckerSelfAdjoint.toMatrix4",
+      "kind": "upgrade",
+      "concept": null,
+      "title": "Upgrade Spectral.KroneckerSelfAdjoint.toMatrix4 to a ring isomorphism",
+      "detail": "Spectral.KroneckerSelfAdjoint.toMatrix4 : Spectral.KroneckerSelfAdjoint.Mat4 ≃ Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℕ is a plain bijection, and Mat4 has no ring instance yet.",
+      "reach": 6,
+      "decl": "TDLean.Spectral.KroneckerSelfAdjoint.toMatrix4",
+      "priority": 6
+    },
+    {
+      "id": "upgrade-TDLean.NumberTheory.AdelicFrobenius.arcEquiv",
+      "kind": "upgrade",
+      "concept": "crt-primorial",
+      "title": "Upgrade NumberTheory.AdelicFrobenius.arcEquiv to a ring isomorphism",
+      "detail": "NumberTheory.AdelicFrobenius.arcEquiv : NumberTheory.AdelicFrobenius.ARC_Transform ≃ ZMod 3 × ZMod 2 is a plain bijection, and ARC_Transform has no ring instance yet.",
+      "reach": 3,
+      "decl": "TDLean.NumberTheory.AdelicFrobenius.arcEquiv",
+      "priority": 4.6
+    },
+    {
+      "id": "oneway-dict-73",
+      "kind": "one-way",
+      "concept": "integrals",
+      "title": "Strengthen a one-way bridge: Spectral.ImproperCv1.ImproperCv1_iff_integral_Ioi",
+      "detail": "ImproperCv1 f Hf I vs IntegrableOn f (Ioi 1) ∧ ∫ x in Ioi 1, f x = I. Recorded status: cond: f ≥ 0 on [1,∞), locally integrable; one-way for signed f",
+      "reach": 19,
+      "counterexample": false,
+      "priority": 4.4
+    },
+    {
+      "id": "oneway-dict-68",
+      "kind": "one-way",
+      "concept": "integrals",
+      "title": "Strengthen a one-way bridge: Spectral.RiemannInt.Riemann_integrable.intervalIntegrable",
+      "detail": "Riemann_integrable f a b vs IntervalIntegrable f volume a b. Recorded status: one-way (⇒; Riemann ⊊ Lebesgue)",
+      "reach": 15,
+      "counterexample": false,
+      "priority": 4.1
+    },
+    {
+      "id": "upgrade-TDLean.Spectral.ComplexField.equivComplex",
+      "kind": "upgrade",
+      "concept": "complex-numbers",
+      "title": "Upgrade Spectral.ComplexField.equivComplex to a ring isomorphism",
+      "detail": "Spectral.ComplexField.equivComplex : Spectral.ComplexField.C ≃ ℂ is a plain bijection.",
+      "reach": 2,
+      "decl": "TDLean.Spectral.ComplexField.equivComplex",
+      "priority": 4
+    },
+    {
+      "id": "oneway-dict-133",
+      "kind": "one-way",
+      "concept": "complex-numbers",
+      "title": "Strengthen a one-way bridge: Spectral.BerryKeatingFree.ofFree",
+      "detail": "Elt (BerryKeatingFree) vs contains FreeAlgebra ℂ gen. Recorded status: one-way (injective, not surjective)",
+      "reach": 13,
+      "counterexample": false,
+      "priority": 3.9
+    },
+    {
+      "id": "oneway-dict-838",
+      "kind": "one-way",
+      "concept": "limits-series",
+      "title": "Strengthen a one-way bridge: Spectral.CImpZero.CImp0_coq_iff",
+      "detail": "CImp0 f Hre Him I (CImpZero) vs Tendsto (fun ε ↦ ∫ x in ε..1, f x) (𝓝[>] 0) (𝓝 I); IntegrableOn f (Ioc 0 1) ⇒ value ∫ x in Ioc 0 1, f x. Recorded status: exact (gated integrability of Re/Im); Lebesgue bridge one-way",
+      "reach": 9,
+      "counterexample": false,
+      "priority": 3.5
+    },
+    {
+      "id": "upgrade-TDLean.Spectral.IntPoly.quotEquiv",
+      "kind": "upgrade",
+      "concept": "polynomials",
+      "title": "Upgrade Spectral.IntPoly.quotEquiv to a ring isomorphism",
+      "detail": "Spectral.IntPoly.quotEquiv : Spectral.IntPoly.evalSetoid ≃ Polynomial ℤ is a plain bijection, and evalSetoid has no ring instance yet.",
+      "reach": 1,
+      "decl": "TDLean.Spectral.IntPoly.quotEquiv",
+      "priority": 3.2
+    },
+    {
+      "id": "upgrade-TDLean.Symbols.Line.IN.toZ2",
+      "kind": "upgrade",
+      "concept": null,
+      "title": "Upgrade Symbols.Line.IN.toZ2 to a ring isomorphism",
+      "detail": "Symbols.Line.IN.toZ2 : Symbols.Line.IN ≃ ZMod 2 is a plain bijection, and IN has no ring instance yet.",
+      "reach": 1,
+      "decl": "TDLean.Symbols.Line.IN.toZ2",
+      "priority": 3.2
+    },
+    {
+      "id": "oneway-dict-988",
+      "kind": "one-way",
+      "concept": "zeta-l-functions",
+      "title": "Strengthen a one-way bridge: Spectral.ZSign.IZ_sound",
+      "detail": "IZ (interval cos θ·Re ζ − sin θ·Im ζ) vs encloses XirSignZ.Zfun t (Hardy's Z), t ≥ 0. Recorded status: one-way (soundness)",
+      "reach": 6,
+      "counterexample": false,
+      "priority": 3
+    },
+    {
+      "id": "upgrade-TDLean.NumberTheory.PadicCollapse.wfEquivZMod",
+      "kind": "upgrade",
+      "concept": "p-adic",
+      "title": "Upgrade NumberTheory.PadicCollapse.wfEquivZMod to a ring isomorphism",
+      "detail": "NumberTheory.PadicCollapse.wfEquivZMod : NumberTheory.PadicCollapse.padic_modulus ≃ ZMod (2 ^ (n + 1)) is a plain bijection, and padic_modulus has no ring instance yet.",
+      "reach": 0,
+      "decl": "TDLean.NumberTheory.PadicCollapse.wfEquivZMod",
+      "priority": 2
+    },
+    {
+      "id": "upgrade-TDLean.Spectral.FanoSelfAdjoint.squareEquiv",
+      "kind": "upgrade",
+      "concept": "crt-primorial",
+      "title": "Upgrade Spectral.FanoSelfAdjoint.squareEquiv to a ring isomorphism",
+      "detail": "Spectral.FanoSelfAdjoint.squareEquiv : Spectral.FanoSelfAdjoint.SquareVertex ≃ ZMod 2 × ZMod 2 is a plain bijection, and SquareVertex has no ring instance yet.",
+      "reach": 0,
+      "decl": "TDLean.Spectral.FanoSelfAdjoint.squareEquiv",
+      "priority": 2
+    },
+    {
+      "id": "oneway-dict-819",
+      "kind": "one-way",
+      "concept": null,
+      "title": "Strengthen a one-way bridge: Spectral.CIdentityProp.eqOn_zero_of_iteratedDeriv_eq_zero",
+      "detail": "identity-theorem propagation (CIdentityProp.identity_propagate, all derivatives vanish at p) vs AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero. Recorded status: one-way (Rocq's chain is global)",
+      "reach": 1,
+      "counterexample": false,
+      "priority": 1.6
+    },
+    {
+      "id": "oneway-dict-826",
+      "kind": "one-way",
+      "concept": null,
+      "title": "Strengthen a one-way bridge: Spectral.JensenCountDisk.jensen_count_circleAverage_disk",
+      "detail": "jensen_count_D (disc cofactor) vs Real.circleAverage (log ‖prodfac l · G‖) 0 R. Recorded status: one-way (inequality, any r > 0)",
+      "reach": 1,
+      "counterexample": false,
+      "priority": 1.6
+    },
+    {
+      "id": "oneway-dict-48",
+      "kind": "one-way",
+      "concept": "limits-series",
+      "title": "Strengthen a one-way bridge: Spectral.CSeries.Cseries_cv_of_hasSum",
+      "detail": "Cseries_cv a S vs HasSum a S. Recorded status: one-way; cond: Summable a. Counterexample: Cseries_cv_not_hasSum",
+      "reach": 28,
+      "counterexample": true,
+      "priority": 1.5
+    },
+    {
+      "id": "oneway-dict-587",
+      "kind": "one-way",
+      "concept": "limits-series",
+      "title": "Strengthen a one-way bridge: Spectral.HyperbolaLower.Bt_tendsto_atTop",
+      "detail": "Bt n = fchi n / sqrt n; RS Bt (N*N) (HyperbolaLower) vs Σ_{n≤X} (Σ_{d∣n} χ d)/√n → ∞, any χ : MulChar (ZMod M) ℤ. Recorded status: exact; B_diverges is only the lower bound log(N+1)",
+      "reach": 0,
+      "counterexample": false,
+      "priority": 1
+    },
+    {
+      "id": "oneway-dict-1012",
+      "kind": "one-way",
+      "concept": null,
+      "title": "Strengthen a one-way bridge: Spectral.MoreZeros.zeros_26_49",
+      "detail": "sign alternation ⇒ zeros (not in Rocq MoreZeros.v) vs ZeroCounting.alternation_zeros, Set.encard. Recorded status: lower bound only",
+      "reach": 0,
+      "counterexample": false,
+      "priority": 1
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "td-kb-tools",
+  "private": true,
+  "type": "module",
+  "description": "Builds the td-theory knowledge base site and newsletter from kb/ records and mcp/index.json",
+  "scripts": {
+    "build": "node build.mjs",
+    "progress": "node progress.mjs",
+    "editor": "node editor.ts",
+    "daily": "./daily.sh",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.135.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/newsreader": "5.3.0",
+    "@observablehq/plot": "0.6.17",
+    "cytoscape": "3.34.4",
+    "cytoscape-fcose": "2.2.0",
+    "elkjs": "0.12.0",
+    "gray-matter": "4.0.3",
+    "jsdom": "27.0.1",
+    "katex": "0.19.0",
+    "pagefind": "1.5.2",
+    "shiki": "4.5.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "typescript": "7.0.2"
+  }
+}

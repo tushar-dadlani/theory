@@ -1,0 +1,499 @@
+{
+  "_doc": "The glossary registry: every word the course can define, with aliases for linking. Which lesson defines a word, and when, is set by kb/course/season-*.json; definitions come from published lessons.",
+  "audience": "A curious adult with high-school mathematics: fractions, powers, a little algebra. No proofs, no programming assumed.",
+  "terms": [
+    {
+      "key": "theorem",
+      "term": "theorem",
+      "prereqs": [],
+      "hint": "A statement proved true. Contrast with a guess or an observation.",
+      "aliases": [
+        "theorems"
+      ]
+    },
+    {
+      "key": "proof",
+      "term": "proof",
+      "prereqs": [
+        "theorem"
+      ],
+      "hint": "A chain of steps, each following from earlier ones, that leaves no exceptions.",
+      "aliases": [
+        "proofs",
+        "prove",
+        "proves",
+        "proved"
+      ]
+    },
+    {
+      "key": "proof-assistant",
+      "term": "proof assistant",
+      "prereqs": [
+        "proof"
+      ],
+      "hint": "Software (here Lean) that checks every step of a proof. Mention Rocq as a second one.",
+      "aliases": [
+        "proof assistants"
+      ]
+    },
+    {
+      "key": "kernel",
+      "term": "kernel",
+      "prereqs": [
+        "proof-assistant"
+      ],
+      "hint": "The small trusted core that has the final say. What a 'kernel-checked' badge means.",
+      "aliases": [
+        "kernel-checked"
+      ]
+    },
+    {
+      "key": "mathlib",
+      "term": "mathlib",
+      "prereqs": [
+        "proof-assistant"
+      ],
+      "hint": "The large shared library of checked mathematics that td-theory connects to."
+    },
+    {
+      "key": "divisibility",
+      "term": "divisibility",
+      "prereqs": [],
+      "concept": null,
+      "hint": "a divides b when b is a whole multiple of a. Small numbers.",
+      "aliases": [
+        "divides",
+        "divisible",
+        "divide"
+      ]
+    },
+    {
+      "key": "remainder",
+      "term": "division with remainder",
+      "prereqs": [
+        "divisibility"
+      ],
+      "hint": "17 = 3·5 + 2. The remainder is smaller than the divisor.",
+      "aliases": [
+        "remainder",
+        "remainders"
+      ]
+    },
+    {
+      "key": "prime",
+      "term": "prime number",
+      "prereqs": [
+        "divisibility"
+      ],
+      "concept": "arithmetic-functions",
+      "hint": "Exactly two divisors. Why 1 is not prime.",
+      "aliases": [
+        "prime",
+        "primes"
+      ]
+    },
+    {
+      "key": "counterexample",
+      "term": "counterexample",
+      "prereqs": [
+        "theorem"
+      ],
+      "hint": "One case that breaks a 'for all' claim. Ties to the Corrections section.",
+      "aliases": [
+        "counterexamples"
+      ]
+    },
+    {
+      "key": "gcd",
+      "term": "greatest common divisor",
+      "prereqs": [
+        "divisibility"
+      ],
+      "hint": "Largest number dividing both. Euclid's algorithm in one example.",
+      "aliases": [
+        "gcd"
+      ]
+    },
+    {
+      "key": "modular-arithmetic",
+      "term": "modular arithmetic",
+      "prereqs": [
+        "remainder"
+      ],
+      "concept": "crt-primorial",
+      "hint": "Clock arithmetic: only the remainder matters.",
+      "aliases": [
+        "modulo"
+      ]
+    },
+    {
+      "key": "euclids-lemma",
+      "term": "Euclid's lemma",
+      "prereqs": [
+        "prime",
+        "proof"
+      ],
+      "hint": "If a prime divides a product, it divides one of the factors."
+    },
+    {
+      "key": "unique-factorisation",
+      "term": "unique factorisation",
+      "prereqs": [
+        "prime",
+        "euclids-lemma"
+      ],
+      "hint": "Every whole number is a product of primes in exactly one way.",
+      "aliases": [
+        "factorisation",
+        "factorization"
+      ]
+    },
+    {
+      "key": "axiom",
+      "term": "axiom",
+      "prereqs": [
+        "proof"
+      ],
+      "hint": "A starting assumption that is not proved. Why fewer axioms is better.",
+      "aliases": [
+        "axioms"
+      ]
+    },
+    {
+      "key": "axiom-of-choice",
+      "term": "axiom of choice",
+      "prereqs": [
+        "axiom"
+      ],
+      "hint": "Picking one item from each of infinitely many boxes without a rule. Why td-theory tracks where it is used.",
+      "aliases": []
+    },
+    {
+      "key": "constructive-proof",
+      "term": "constructive proof",
+      "prereqs": [
+        "proof",
+        "axiom-of-choice"
+      ],
+      "hint": "A proof that builds the object, rather than only showing it cannot fail to exist."
+    },
+    {
+      "key": "chinese-remainder-theorem",
+      "term": "Chinese remainder theorem",
+      "prereqs": [
+        "modular-arithmetic",
+        "gcd"
+      ],
+      "concept": "crt-primorial",
+      "hint": "Knowing a number mod 2 and mod 3 tells you it mod 6."
+    },
+    {
+      "key": "set",
+      "term": "set",
+      "prereqs": [],
+      "hint": "A collection where order and repetition do not matter.",
+      "aliases": [
+        "sets"
+      ]
+    },
+    {
+      "key": "function",
+      "term": "function",
+      "prereqs": [
+        "set"
+      ],
+      "hint": "A rule giving exactly one output for each input.",
+      "aliases": [
+        "functions"
+      ]
+    },
+    {
+      "key": "bijection",
+      "term": "bijection",
+      "prereqs": [
+        "function"
+      ],
+      "hint": "A perfect pairing: everything matched exactly once. Counting by pairing.",
+      "aliases": [
+        "bijections"
+      ]
+    },
+    {
+      "key": "ring",
+      "term": "ring",
+      "prereqs": [
+        "set"
+      ],
+      "hint": "A number system where you can add, subtract and multiply with the usual rules.",
+      "aliases": [
+        "rings"
+      ]
+    },
+    {
+      "key": "isomorphism",
+      "term": "isomorphism",
+      "prereqs": [
+        "bijection",
+        "ring"
+      ],
+      "hint": "Two systems that are the same up to renaming. What a 'bridge' in this KB usually is.",
+      "aliases": [
+        "isomorphisms",
+        "isomorphic"
+      ]
+    },
+    {
+      "key": "complex-number",
+      "term": "complex number",
+      "prereqs": [
+        "ring"
+      ],
+      "concept": "complex-numbers",
+      "hint": "a + bi with i·i = −1. Points in the plane.",
+      "aliases": [
+        "complex numbers"
+      ]
+    },
+    {
+      "key": "gaussian-integer",
+      "term": "Gaussian integer",
+      "prereqs": [
+        "complex-number",
+        "prime"
+      ],
+      "concept": "gaussian-integers",
+      "hint": "a + bi with whole a, b. 5 = (2+i)(2−i): primes can split.",
+      "aliases": [
+        "Gaussian integers"
+      ]
+    },
+    {
+      "key": "limit",
+      "term": "limit",
+      "prereqs": [
+        "function"
+      ],
+      "concept": "limits-series",
+      "hint": "What a sequence gets arbitrarily close to. 1/2, 1/4, 1/8, … → 0.",
+      "aliases": [
+        "limits"
+      ]
+    },
+    {
+      "key": "series",
+      "term": "infinite series",
+      "prereqs": [
+        "limit"
+      ],
+      "concept": "limits-series",
+      "hint": "Adding infinitely many terms. 1/2 + 1/4 + 1/8 + … = 1.",
+      "aliases": [
+        "series"
+      ]
+    },
+    {
+      "key": "derivative",
+      "term": "derivative",
+      "prereqs": [
+        "limit"
+      ],
+      "concept": "derivatives",
+      "hint": "Rate of change; slope of the tangent line.",
+      "aliases": [
+        "derivatives"
+      ]
+    },
+    {
+      "key": "integral",
+      "term": "integral",
+      "prereqs": [
+        "limit"
+      ],
+      "concept": "integrals",
+      "hint": "Area under a curve, as a limit of rectangles.",
+      "aliases": [
+        "integrals"
+      ]
+    },
+    {
+      "key": "prime-counting",
+      "term": "prime-counting function",
+      "prereqs": [
+        "prime"
+      ],
+      "hint": "π(x) counts primes up to x. π(10) = 4."
+    },
+    {
+      "key": "prime-number-theorem",
+      "term": "prime number theorem",
+      "prereqs": [
+        "prime-counting",
+        "limit"
+      ],
+      "hint": "π(x) behaves like x / ln x. The ratio tends to 1.",
+      "aliases": []
+    },
+    {
+      "key": "zeta-function",
+      "term": "Riemann zeta function",
+      "prereqs": [
+        "series",
+        "complex-number"
+      ],
+      "concept": "zeta-l-functions",
+      "hint": "ζ(s) = 1 + 1/2ˢ + 1/3ˢ + …. Its link to primes.",
+      "aliases": [
+        "zeta function",
+        "ζ"
+      ]
+    },
+    {
+      "key": "zeros-of-zeta",
+      "term": "zeros of ζ",
+      "prereqs": [
+        "zeta-function"
+      ],
+      "concept": "zeta-l-functions",
+      "hint": "Where ζ equals zero; the Riemann hypothesis in one sentence, stated as open."
+    },
+    {
+      "key": "zero-free-region",
+      "term": "zero-free region",
+      "prereqs": [
+        "zeros-of-zeta",
+        "prime-number-theorem"
+      ],
+      "hint": "An area where ζ provably has no zeros, and why that gives information about primes."
+    },
+    {
+      "key": "matrix",
+      "term": "matrix",
+      "prereqs": [],
+      "hint": "A grid of numbers. 2×2 example.",
+      "aliases": [
+        "matrices"
+      ]
+    },
+    {
+      "key": "matrix-multiplication",
+      "term": "matrix multiplication",
+      "prereqs": [
+        "matrix"
+      ],
+      "concept": "bilinear-rank-omega",
+      "hint": "Rows times columns. Counting multiplications: 8 for 2×2."
+    },
+    {
+      "key": "algorithm-cost",
+      "term": "cost of an algorithm",
+      "prereqs": [
+        "matrix-multiplication"
+      ],
+      "hint": "How the work grows with the size of the input. n³ for the school method."
+    },
+    {
+      "key": "strassen",
+      "term": "Strassen's algorithm",
+      "prereqs": [
+        "algorithm-cost"
+      ],
+      "concept": "bilinear-rank-omega",
+      "hint": "Seven multiplications instead of eight, and why that matters for large matrices."
+    },
+    {
+      "key": "omega",
+      "term": "the exponent ω",
+      "prereqs": [
+        "strassen"
+      ],
+      "concept": "bilinear-rank-omega",
+      "hint": "The best possible growth rate for multiplying matrices. Known: 2 ≤ ω < 2.55 in this library."
+    },
+    {
+      "key": "p-adic",
+      "term": "p-adic number",
+      "prereqs": [
+        "modular-arithmetic",
+        "limit"
+      ],
+      "concept": "p-adic",
+      "hint": "Numbers built from remainders mod p, p², p³, …: 'close' means divisible by a high power of p.",
+      "aliases": [
+        "p-adic numbers"
+      ]
+    },
+    {
+      "key": "trial-division",
+      "term": "trial division",
+      "prereqs": [
+        "prime"
+      ],
+      "aliases": [
+        "trial-dividing"
+      ],
+      "hint": "Testing divisors one by one, up to the square root."
+    },
+    {
+      "key": "fermats-little-theorem",
+      "term": "Fermat's little theorem",
+      "prereqs": [
+        "modular-arithmetic",
+        "prime"
+      ],
+      "hint": "m^p leaves the same remainder as m on a p-hour clock."
+    },
+    {
+      "key": "vacuous-statement",
+      "term": "vacuous statement",
+      "prereqs": [
+        "theorem"
+      ],
+      "aliases": [
+        "vacuous"
+      ],
+      "hint": "True, but says nothing."
+    },
+    {
+      "key": "public-key",
+      "term": "public key",
+      "prereqs": [
+        "fermats-little-theorem"
+      ],
+      "aliases": [
+        "public keys",
+        "public-key"
+      ],
+      "hint": "A lock anyone can close and only the owner can open."
+    },
+    {
+      "key": "projective-plane",
+      "term": "projective plane",
+      "prereqs": [],
+      "aliases": [
+        "Fano plane"
+      ],
+      "hint": "Any two points on exactly one line, any two lines meet in exactly one point."
+    },
+    {
+      "key": "geometric-series",
+      "term": "geometric sum",
+      "prereqs": [],
+      "aliases": [
+        "geometric series",
+        "geometric sums"
+      ],
+      "hint": "1 + a + a² + … + aⁿ⁻¹ = (aⁿ − 1)/(a − 1)."
+    },
+    {
+      "key": "conditional-convergence",
+      "term": "conditional convergence",
+      "prereqs": [
+        "series"
+      ],
+      "aliases": [
+        "converges conditionally"
+      ],
+      "hint": "A sum whose value depends on the order of its terms."
+    }
+  ]
+}
