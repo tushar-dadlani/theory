@@ -435,33 +435,33 @@ theorem partialE_eqv : ∀ i, Eqv (partialE i) (tay 1 i)
   | 0 => Q.eqv_refl _
   | i + 1 => Q.add_respects (partialE_eqv i) (Q.eqv_symm (tm_one_eqv (i + 1)))
 
-theorem bound_one : R.bound (R.ofQ 1) = 4 := rfl
+theorem bound_one : R.bound (R.ofQ 1) = 3 := rfl
 
 /-- **`exp 1 = e`**: the function `exp`, at the real `1`, agrees with `e = Σ 1/t!` built by
-  completeness. Through the far degree `K + L`, both tails are small (`M = 4`). -/
+  completeness. Through the far degree `K + L`, both tails are small (`M = 3`). -/
 theorem R.exp_one : R.Eqv (R.exp (R.ofQ 1)) e :=
-  R.eqv_of_eventually _ _ (fun j => Abd 4 * (2 * j + 1 + 1) + 4) fun j m hm => by
+  R.eqv_of_eventually _ _ (fun j => Abd 3 * (2 * j + 1 + 1) + 4) fun j m hm => by
     change Le (abs (tay 1 (deg (R.bound (R.ofQ 1)) m) - partialE (2 * m + 1 + 1))) (invSucc j)
     dsimp only at hm
-    have h1 : Le (abs (1 : Q)) (mq 4) := by unfold Le; decide
+    have h1 : Le (abs (1 : Q)) (mq 3) := by unfold Le; decide
     rw [bound_one]
-    -- `L = 2m + 2 = 8 + d` with `d ≥ A(2j+2)`
-    obtain ⟨d, hd⟩ : ∃ d, 2 * m + 1 + 1 = 2 * 4 + d := ⟨2 * m + 2 - 8, by omega⟩
-    have hdA : Abd 4 * (2 * j + 1 + 1) ≤ d := by omega
+    -- `L = 2m + 2 = 6 + d` with `d ≥ A(2j+2)`
+    obtain ⟨d, hd⟩ : ∃ d, 2 * m + 1 + 1 = 2 * 3 + d := ⟨2 * m + 2 - 6, by omega⟩
+    have hdA : Abd 3 * (2 * j + 1 + 1) ≤ d := by omega
     have hmj : 2 * j + 1 ≤ 2 * m + 1 := by
-      have : 2 * j + 1 + 1 ≤ Abd 4 * (2 * j + 1 + 1) := Nat.le_mul_of_pos_left _ (ceilQ_pos _)
+      have : 2 * j + 1 + 1 ≤ Abd 3 * (2 * j + 1 + 1) := Nat.le_mul_of_pos_left _ (ceilQ_pos _)
       omega
     have t1 := Q.le_trans (Q.le_trans (le_of_eqv_of_le (Q.abs_sub_comm' _ _)
-      (tay_close h1 (le_deg 4 m) (Nat.le_add_right (deg 4 m) (2 * m + 1 + 1)))) (tm_deg_le 4 m))
+      (tay_close h1 (le_deg 3 m) (Nat.le_add_right (deg 3 m) (2 * m + 1 + 1)))) (tm_deg_le 3 m))
       (invSucc_anti hmj)
     rw [hd] at t1
-    have t2 := tay_close h1 (by omega) (Nat.le_add_left (2 * m + 1 + 1) (deg 4 m))
+    have t2 := tay_close h1 (by omega) (Nat.le_add_left (2 * m + 1 + 1) (deg 3 m))
     rw [hd] at t2
     have t2' := Q.le_trans t2 (tm_small hdA)
     rw [hd]
-    have e1 := abs_respects (sub_respects_right (a := tay 1 (deg 4 m)) (partialE_eqv (2 * 4 + d)))
-    have tri := le_of_eqv_of_le (Q.eqv_symm (abs_respects (sub_split (tay 1 (deg 4 m))
-      (tay 1 (deg 4 m + (2 * 4 + d))) (tay 1 (2 * 4 + d))))) (Q.abs_add_le _ _)
+    have e1 := abs_respects (sub_respects_right (a := tay 1 (deg 3 m)) (partialE_eqv (2 * 3 + d)))
+    have tri := le_of_eqv_of_le (Q.eqv_symm (abs_respects (sub_split (tay 1 (deg 3 m))
+      (tay 1 (deg 3 m + (2 * 3 + d))) (tay 1 (2 * 3 + d))))) (Q.abs_add_le _ _)
     exact le_of_eqv_of_le (Q.eqv_symm e1)
       (le_of_le_of_eqv (Q.le_trans tri (Q.add_le_add t1 t2')) (invSucc_double j))
 

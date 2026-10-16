@@ -10,7 +10,7 @@ as the arithmetic core's removal certificates do:
 | Notion | Carried as data |
 |---|---|
 | a real number | its sequence AND its rate `\|xₘ − xₙ\| ≤ 1/(m+1) + 1/(n+1)` |
-| a product of reals | a bound `\|xₙ\| ≤ ⌊\|x₀\|⌋ + 3`, computed from `x₀` |
+| a product of reals | a bound `\|xₙ\| ≤ ⌈\|x₀\|⌉ + 2`, computed from `x₀` |
 | `x > 0` | the index `n` with `xₙ > 1/(n+1)` (a structure, not an `∃`) |
 | `x < y`, `x # y` | the index where the gap is visible; for apartness, also WHICH side |
 | `1/x` | a lower bound `xₘ ≥ 1/(c+1)` for `m ≥ K` (`R.PosBound`), itself computed from a positivity witness |
@@ -64,4 +64,4 @@ pitfall table in `TDLean/Core/README.md`).
 
 ## Next
 
-- a sharper `R.bound` (`⌊|x₀|⌋ + 3`; `⌈|x₀|⌉ + 2` would do), threaded through every product index;
+The list above is done. Possible directions: Taylor's theorem with remainder (`exp` already has one), the mean value inequality, `sin`/`cos` from the same Taylor machinery, and complex numbers as pairs.

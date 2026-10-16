@@ -157,24 +157,39 @@ def neg (x : R) : R where
       (Q.eqv_symm (Q.eqv_trans (abs_respects (neg_sub_neg (x.seq m) (x.seq n))) (abs_neg _)))
       (x.reg m n)
 
-/-- A bound carried as data: `|xₙ| ≤ ⌊|x₀|⌋ + 3` for every `n`. -/
-def bound (x : R) : Nat := (x.seq 0).num.natAbs / (x.seq 0).den + 3
+/-- `|a| ≤ ⌈|a|⌉`, the ceiling `(|num| + den − 1)/den` as data. -/
+theorem abs_le_ceilN (a : Q) :
+    Le (abs a) (ofInt (((a.num.natAbs + a.den - 1) / a.den : Nat) : Int)) := by
+  unfold Le
+  change ((a.num.natAbs : Nat) : Int) * ((1 : Nat) : Int) ≤
+    (((a.num.natAbs + a.den - 1) / a.den : Nat) : Int) * ((a.den : Nat) : Int)
+  rw [Int.natCast_one, Int.mul_one, ← Int.natCast_mul]
+  apply Int.ofNat_le.2
+  have h := Nat.div_add_mod (a.num.natAbs + a.den - 1) a.den
+  have hr := Nat.mod_lt (a.num.natAbs + a.den - 1) a.den_pos
+  have hd := a.den_pos
+  rw [Nat.mul_comm] at h
+  omega
+
+/-- A bound carried as data: `|xₙ| ≤ ⌈|x₀|⌉ + 2` for every `n`. -/
+def bound (x : R) : Nat := ((x.seq 0).num.natAbs + (x.seq 0).den - 1) / (x.seq 0).den + 2
+
+theorem two_le_bound (x : R) : 2 ≤ bound x := Nat.le_add_left 2 _
 
 theorem bound_spec (x : R) (n : Nat) : Le (abs (x.seq n)) (ofInt (bound x)) := by
-  -- |xₙ| ≤ |x₀| + |xₙ − x₀| ≤ (⌊|x₀|⌋ + 1) + (1 + 1)
+  -- |xₙ| ≤ |x₀| + |xₙ − x₀| ≤ ⌈|x₀|⌉ + (1 + 1)
   have h1 : Le (abs (x.seq n)) (abs (x.seq 0) + abs (x.seq n - x.seq 0)) :=
     le_of_eqv_of_le (Q.eqv_symm (abs_respects (eq_add_sub (x.seq n) (x.seq 0)))) (Q.abs_add_le _ _)
   have h2 : Le (abs (x.seq n - x.seq 0)) (1 + 1) :=
     Q.le_trans (x.reg n 0) (Q.add_le_add (invSucc_le_one n) (invSucc_le_one 0))
-  have h3 := Q.add_le_add (abs_le_floor_succ (x.seq 0)) h2
+  have h3 := Q.add_le_add (abs_le_ceilN (x.seq 0)) h2
   refine le_of_le_of_eqv (Q.le_trans h1 h3) ?_
   unfold Q.Eqv bound
-  change (((x.seq 0).num.natAbs / (x.seq 0).den + 1 : Nat) : Int) * (1 * 1) * 1 + (1 * 1 + 1 * 1)
-      * 1 =
-    (((x.seq 0).num.natAbs / (x.seq 0).den + 3 : Nat) : Int) * ((1 * (1 * 1) : Nat) : Int)
-  -- name `⌊|x₀|⌋` first: `push_cast` would otherwise turn `↑(natAbs _)` into the lattice `|·|`,
+  -- name `⌈|x₀|⌉` first: `push_cast` would otherwise turn `↑(natAbs _)` into the lattice `|·|`,
   -- which brings in `Classical.choice`
-  generalize (x.seq 0).num.natAbs / (x.seq 0).den = c
+  generalize ((x.seq 0).num.natAbs + (x.seq 0).den - 1) / (x.seq 0).den = c
+  simp only [add_num, add_den, ofInt, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]
   push_cast; ring
 
 /-- Multiplication: with `B = bound x + bound y`, read both inputs at index `2B(n+1) − 1`, where
@@ -190,7 +205,7 @@ def mul (x y : R) : R where
       Q.le_trans (bound_spec x k) (ofInt_le (Int.ofNat_le.2 hx'))
     have hyB : ∀ k, Le (abs (y.seq k)) (ofInt B) := fun k =>
       Q.le_trans (bound_spec y k) (ofInt_le (Int.ofNat_le.2 hy'))
-    have hB1 : 1 ≤ B := by have : 3 ≤ bound x := Nat.le_add_left 3 _; omega
+    have hB1 : 1 ≤ B := by have : 2 ≤ bound x := Nat.le_add_left 2 _; omega
     -- |x_a y_a − x_b y_b| = |x_a (y_a − y_b) + y_b (x_a − x_b)| ≤ B(1/(a+1) + 1/(b+1)) · 2
     let a := 2 * B * m + 2 * B - 1
     let b := 2 * B * n + 2 * B - 1
@@ -318,13 +333,13 @@ def sqrt2_pos : R.Pos sqrt2 where
     rw [h]; decide
 
 /-- `bound sqrt2 = ⌊|x₀|⌋ + 3 = isqrt 2 + 3 = 4`. -/
-theorem sqrt2_bound : R.bound sqrt2 = 4 := by
+theorem sqrt2_bound : R.bound sqrt2 = 3 := by
   have h : isqrt (2 * (0 + 1) * (0 + 1)) = 1 := isqrt_eq_of (by decide) (by decide)
   unfold R.bound
-  change ((isqrt (2 * (0 + 1) * (0 + 1)) : Int)).natAbs / (0 + 1) + 3 = 4
+  change (((isqrt (2 * (0 + 1) * (0 + 1)) : Int)).natAbs + (0 + 1) - 1) / (0 + 1) + 2 = 3
   rw [h]; rfl
 
-/-- **`√2 · √2 = 2`** as reals. The product reads index `a` with `a + 1 = A = 16(n+1)`; with
+/-- **`√2 · √2 = 2`** as reals. The product reads index `a` with `a + 1 = A = 12(n+1)`; with
   `k = isqrt(2A²)`: `|k² − 2A²| = 2A² − k² < 2k + 1 ≤ 4A + 1`, well inside `2/(n+1)`. -/
 theorem sqrt2_mul_self : R.Eqv (sqrt2 * sqrt2) (R.ofQ 2) := by
   intro n
@@ -346,22 +361,22 @@ theorem sqrt2_mul_self : R.Eqv (sqrt2 * sqrt2) (R.ofQ 2) := by
             1 :
           Nat) : Int)
   have hA : 2 * (R.bound sqrt2 + R.bound sqrt2) * n + 2 * (R.bound sqrt2 + R.bound sqrt2) - 1 + 1 =
-      16 * (n + 1) := by rw [hb]; omega
+      12 * (n + 1) := by rw [hb]; omega
   rw [hA]
-  have spec := isqrt_spec (2 * (16 * (n + 1)) * (16 * (n + 1)))
-  generalize isqrt (2 * (16 * (n + 1)) * (16 * (n + 1))) = k at spec ⊢
+  have spec := isqrt_spec (2 * (12 * (n + 1)) * (12 * (n + 1)))
+  generalize isqrt (2 * (12 * (n + 1)) * (12 * (n + 1))) = k at spec ⊢
   obtain ⟨s1, s2⟩ := spec
   -- `k ≤ 2A`: otherwise `(2A+1)² ≤ k² ≤ 2A²`
-  have hk : k ≤ 2 * (16 * (n + 1)) := by
-    cases Nat.decLe k (2 * (16 * (n + 1))) with
+  have hk : k ≤ 2 * (12 * (n + 1)) := by
+    cases Nat.decLe k (2 * (12 * (n + 1))) with
     | isTrue h => exact h
     | isFalse h =>
       exfalso
-      have h' : 2 * (16 * (n + 1)) + 1 ≤ k := Nat.lt_of_not_le h
+      have h' : 2 * (12 * (n + 1)) + 1 ≤ k := Nat.lt_of_not_le h
       have := Nat.mul_self_le_mul_self h'
-      have e : (2 * (16 * (n + 1)) + 1) * (2 * (16 * (n + 1)) + 1) =
-          4 * (16 * (n + 1) * (16 * (n + 1))) + 4 * (16 * (n + 1)) + 1 := by ring
-      have e2 : 2 * (16 * (n + 1)) * (16 * (n + 1)) = 2 * (16 * (n + 1) * (16 * (n + 1))) := by ring
+      have e : (2 * (12 * (n + 1)) + 1) * (2 * (12 * (n + 1)) + 1) =
+          4 * (12 * (n + 1) * (12 * (n + 1))) + 4 * (12 * (n + 1)) + 1 := by ring
+      have e2 : 2 * (12 * (n + 1)) * (12 * (n + 1)) = 2 * (12 * (n + 1) * (12 * (n + 1))) := by ring
       omega
   -- the error `t = 2A² − k²` satisfies `t < 2k + 1`
   have e3 : (k + 1) * (k + 1) = k * k + 2 * k + 1 := by ring
@@ -371,35 +386,35 @@ theorem sqrt2_mul_self : R.Eqv (sqrt2 * sqrt2) (R.ofQ 2) := by
   have hN0 : 0 ≤ N := by omega
   -- casts by `Int.ofNat_le`/`Int.ofNat_lt` (`exact_mod_cast` goes through choice-using
   -- order lemmas)
-  have hK : (k : Int) ≤ 32 * N := by
-    have := Int.ofNat_le.2 (show k ≤ 32 * (n + 1) by omega)
+  have hK : (k : Int) ≤ 24 * N := by
+    have := Int.ofNat_le.2 (show k ≤ 24 * (n + 1) by omega)
     simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] at this
     rw [← hN]; exact this
-  have hlo : (k : Int) * k ≤ 2 * (16 * N) * (16 * N) := by
+  have hlo : (k : Int) * k ≤ 2 * (12 * N) * (12 * N) := by
     have := Int.ofNat_le.2 s1
     simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] at this
     rw [← hN]; exact this
-  have hhi : 2 * (16 * N) * (16 * N) < (k : Int) * k + 2 * k + 1 := by
+  have hhi : 2 * (12 * N) * (12 * N) < (k : Int) * k + 2 * k + 1 := by
     rw [e3] at s2
     have := Int.ofNat_lt.2 s2
     simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] at this
     rw [← hN]; exact this
-  have e4 : (k : Int) * k * 1 + -2 * (16 * N * (16 * N)) = (k : Int) * k - 2 * (16 * N) * (16 * N)
+  have e4 : (k : Int) * k * 1 + -2 * (12 * N * (12 * N)) = (k : Int) * k - 2 * (12 * N) * (12 * N)
       := by
     ring
   rw [e4]
   generalize hP : (k : Int) * k = P at hlo hhi ⊢
-  generalize hQ : 2 * (16 * N) * (16 * N) = Q at hlo hhi ⊢
+  generalize hQ : 2 * (12 * N) * (12 * N) = Q at hlo hhi ⊢
   -- `|P − Q| = Q − P ≤ 2k ≤ 64N`, and `64N · N² ≤ 2N · (16N)²`
-  have ht : ((P - Q).natAbs : Int) ≤ 64 * N := by
+  have ht : ((P - Q).natAbs : Int) ≤ 48 * N := by
     cases Int.natAbs_eq (P - Q) with
     | inl h => omega
     | inr h => omega
   have hNN : 0 ≤ N * N := Int.mul_nonneg hN0 hN0
-  calc ((P - Q).natAbs : Int) * (N * N) ≤ 64 * N * (N * N) :=
+  calc ((P - Q).natAbs : Int) * (N * N) ≤ 48 * N * (N * N) :=
         Int.mul_le_mul_of_nonneg_right ht hNN
-    _ ≤ (1 * N + 1 * N) * (16 * N * (16 * N) * 1) := by
-        have : (1 * N + 1 * N) * (16 * N * (16 * N) * 1) = 512 * N * (N * N) := by ring
+    _ ≤ (1 * N + 1 * N) * (12 * N * (12 * N) * 1) := by
+        have : (1 * N + 1 * N) * (12 * N * (12 * N) * 1) = 288 * N * (N * N) := by ring
         rw [this]
         exact Int.mul_le_mul_of_nonneg_right (by omega) hNN
 
@@ -508,7 +523,7 @@ theorem R.mul_inv (x : R) (hx : R.PosBound x) : R.Eqv (x * R.inv x hx) (R.ofQ 1)
       (R.inv x hx).seq (2 * (R.bound x + R.bound (R.inv x hx)) * m +
         2 * (R.bound x + R.bound (R.inv x hx)) - 1) - 1)) (invSucc j)
     have hB1 : 1 ≤ R.bound x + R.bound (R.inv x hx) := by
-      have : 3 ≤ R.bound x := Nat.le_add_left 3 _
+      have : 2 ≤ R.bound x := Nat.le_add_left 2 _
       omega
     generalize R.bound x + R.bound (R.inv x hx) = B at hB1 ⊢
     -- `a` is the product's index, `p(a) = hx.idx a ≥ a` the reciprocal's
@@ -576,10 +591,10 @@ theorem R.mul_respects {x x' y y' : R} (hx : R.Eqv x x') (hy : R.Eqv y y') :
         y'.seq (2 * (R.bound x' + R.bound y') * m + 2 * (R.bound x' + R.bound y') - 1)))
       (invSucc j)
     have hB : 1 ≤ R.bound x + R.bound y := by
-      have : 3 ≤ R.bound x := Nat.le_add_left 3 _
+      have : 2 ≤ R.bound x := Nat.le_add_left 2 _
       omega
     have hB' : 1 ≤ R.bound x' + R.bound y' := by
-      have : 3 ≤ R.bound x' := Nat.le_add_left 3 _
+      have : 2 ≤ R.bound x' := Nat.le_add_left 2 _
       omega
     have ha := R.le_mul_idx m hB
     have ha' := R.le_mul_idx m hB'

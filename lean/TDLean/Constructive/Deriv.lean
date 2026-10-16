@@ -156,7 +156,7 @@ theorem R.exp_quad {M : Nat} {a h : Q} (ha : Q.Le (Q.abs a) (mq M)) (hh : Q.Le (
   have hBh : R.bound (R.ofQ h) ≤ R.bound (R.exp (R.ofQ a)) + R.bound (R.ofQ h) :=
     Nat.le_add_left _ _
   have hB : 1 ≤ R.bound (R.exp (R.ofQ a)) + R.bound (R.ofQ h) := by
-    have : 3 ≤ R.bound (R.ofQ h) := Nat.le_add_left 3 _
+    have : 2 ≤ R.bound (R.ofQ h) := Nat.le_add_left 2 _
     omega
   have hr : R.bound (R.ofQ h) * (2 * (2 * n + 1) + 1 + 1) ≤
       2 * (2 * (R.bound (R.exp (R.ofQ a)) + R.bound (R.ofQ h)) * (2 * n + 1) +
@@ -382,10 +382,10 @@ theorem R.exp_hasDerivR (M : Nat) :
       2 * (R.bound (R.ofQ (invSucc k)) + R.bound (R.abs h)) - 1)) + invSucc j)
   -- the indices, all at least `m`
   have hB1 : 1 ≤ R.bound (R.exp x) + R.bound h := by
-    have : 3 ≤ R.bound h := Nat.le_add_left 3 _
+    have : 2 ≤ R.bound h := Nat.le_add_left 2 _
     omega
   have hB2 : 1 ≤ R.bound (R.ofQ (invSucc k)) + R.bound (R.abs h) := by
-    have : 3 ≤ R.bound (R.abs h) := Nat.le_add_left 3 _
+    have : 2 ≤ R.bound (R.abs h) := Nat.le_add_left 2 _
     omega
   have hr := R.le_mul_idx (2 * m + 1) hB1
   have hi := R.le_mul_idx m hB2

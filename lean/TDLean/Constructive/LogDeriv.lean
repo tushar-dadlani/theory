@@ -80,7 +80,10 @@ theorem R.bound_le_of {z : R} {N : Nat} (h : Q.Le (Q.abs (z.seq 0)) (mq N)) :
     rw [Int.natCast_one, Int.mul_one, Int.mul_comm, ← Int.natCast_mul] at h
     exact Int.ofNat_le.1 h
   unfold R.bound
-  exact Nat.add_le_add_right (Nat.div_le_of_le_mul h') 3
+  have hd := (z.seq 0).den_pos
+  have : ((z.seq 0).num.natAbs + (z.seq 0).den - 1) / (z.seq 0).den < N + 1 :=
+    (Nat.div_lt_iff_lt_mul hd).2 (by rw [Nat.add_mul, Nat.one_mul, Nat.mul_comm]; omega)
+  omega
 
 theorem Q.abs_max_le {a q : Q} {N : Nat} (ha : Le (abs a) (mq N)) (hq0 : Le 0 q) (hq : Le q 1)
     (hN : 1 ≤ N) : Le (abs (Q.max a q)) (mq N) := by

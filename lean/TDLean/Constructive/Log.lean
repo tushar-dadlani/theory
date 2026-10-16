@@ -616,7 +616,7 @@ def R.PosBound.mul {x y : R} (hx : R.PosBound x) (hy : R.PosBound y) : R.PosBoun
     change Q.Le _ (x.seq (2 * (R.bound x + R.bound y) * m + 2 * (R.bound x + R.bound y) - 1) *
       y.seq (2 * (R.bound x + R.bound y) * m + 2 * (R.bound x + R.bound y) - 1))
     have hB : 1 ≤ R.bound x + R.bound y := by
-      have : 3 ≤ R.bound x := Nat.le_add_left 3 _
+      have : 2 ≤ R.bound x := Nat.le_add_left 2 _
       omega
     have hr := R.le_mul_idx m hB
     generalize 2 * (R.bound x + R.bound y) * m + 2 * (R.bound x + R.bound y) - 1 = r at hr ⊢

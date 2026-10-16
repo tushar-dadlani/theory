@@ -42,7 +42,7 @@ def pidx (a b : R) (m : Nat) : Nat :=
   2 * (R.bound a + R.bound b) * m + 2 * (R.bound a + R.bound b) - 1
 
 theorem le_pidx (a b : R) (m : Nat) : m ≤ pidx a b m := by
-  have : 3 ≤ R.bound a := Nat.le_add_left 3 _
+  have : 2 ≤ R.bound a := Nat.le_add_left 2 _
   exact R.le_mul_idx m (by omega)
 
 theorem R.mul_seq (a b : R) (m : Nat) : (a * b).seq m = a.seq (pidx a b m) * b.seq (pidx a b m) :=

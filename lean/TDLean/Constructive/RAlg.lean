@@ -193,7 +193,7 @@ theorem approx {xs : Nat → R} {B : Nat} (hB : ∀ i k, Le (Q.abs ((xs i).seq k
         2 * (R.bound (a.toR xs) + R.bound (b.toR xs)) - 1) -
       a.ev (rd xs m) * b.ev (rd xs m))) _
     have hB1 : 1 ≤ R.bound (a.toR xs) + R.bound (b.toR xs) := by
-      have : 3 ≤ R.bound (a.toR xs) := Nat.le_add_left 3 _
+      have : 2 ≤ R.bound (a.toR xs) := Nat.le_add_left 2 _
       omega
     have hr := R.le_mul_idx m hB1
     generalize 2 * (R.bound (a.toR xs) + R.bound (b.toR xs)) * m +

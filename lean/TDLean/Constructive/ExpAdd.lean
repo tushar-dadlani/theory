@@ -353,7 +353,7 @@ theorem R.exp_add (x y : R) : R.Eqv (R.exp (x + y)) (R.exp x * R.exp y) :=
           2 * (R.bound (R.exp x) + R.bound (R.exp y)) - 1)))) (invSucc j)
     dsimp only at hm
     have hB : 1 ≤ R.bound (R.exp x) + R.bound (R.exp y) := by
-      have : 3 ≤ R.bound (R.exp x) := Nat.le_add_left 3 _
+      have : 2 ≤ R.bound (R.exp x) := Nat.le_add_left 2 _
       omega
     have hcm := R.le_mul_idx m hB
     generalize 2 * (R.bound (R.exp x) + R.bound (R.exp y)) * m +

@@ -6,7 +6,8 @@
 -/
 import TDLean.Constructive.Fast
 
-/-! ### Constructive ladder -- normalised rationals; fast `exp` and `log`, the same reals
+/-! ### Constructive ladder -- normalised rationals; fast `exp` and `log`, the same reals;
+the sharper bound `⌈|x₀|⌉ + 2`
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
@@ -53,3 +54,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.Constructive.R.logN_eqv' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.logN_eqv
+
+/-- info: 'TDLean.Constructive.R.abs_le_ceilN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.abs_le_ceilN
+
+/-- info: 'TDLean.Constructive.R.bound_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.bound_spec
+
+/-- info: 'TDLean.Constructive.R.two_le_bound' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.two_le_bound

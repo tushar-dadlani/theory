@@ -181,7 +181,7 @@ theorem R.eqv_inv_of_mul_eqv_one {u v : R} (h : R.Eqv (u * v) (R.ofQ 1)) (hu : R
         (show 0 < (hu.c + 1) * (hu.c + 1) from Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos _))
       omega
     have hB : 1 ≤ R.bound u + R.bound v := by
-      have : 3 ≤ R.bound u := Nat.le_add_left 3 _
+      have : 2 ≤ R.bound u := Nat.le_add_left 2 _
       omega
     have hr := R.le_mul_idx m hB
     have hm1 := h m
