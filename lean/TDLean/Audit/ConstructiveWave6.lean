@@ -1,12 +1,12 @@
 /-
-  TDLean.Audit.ConstructiveWave6 -- axiom guards for: Constructive ladder -- `exp x > 0`.
+  TDLean.Audit.ConstructiveWave6 -- axiom guards for: Constructive ladder -- `exp x > 0`, `exp (−x) = 1/exp x`.
 
   Part of the roll-call in TDLean/Audit.lean (see its header); a separate
   module so that adding it does not re-elaborate the existing guards.
 -/
 import TDLean.Constructive.ExpPos
 
-/-! ### Constructive ladder -- `exp x > 0`, with its witness
+/-! ### Constructive ladder -- `exp x > 0`, with its witness; `exp (−x) = 1/exp x`
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
@@ -49,3 +49,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.Constructive.R.exp_mul_exp_neg' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.exp_mul_exp_neg
+
+/-- info: 'TDLean.Constructive.sub_inv_eqv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.sub_inv_eqv
+
+/-- info: 'TDLean.Constructive.R.eqv_inv_of_mul_eqv_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.eqv_inv_of_mul_eqv_one
+
+/-- info: 'TDLean.Constructive.R.exp_neg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.exp_neg

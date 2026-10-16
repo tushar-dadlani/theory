@@ -145,4 +145,71 @@ theorem R.exp_mul_exp_neg (x : R) : R.Eqv (R.exp x * R.exp (-x)) (R.ofQ 1) :=
   R.eqv_trans (R.eqv_symm (R.exp_add x (-x)))
     (R.eqv_trans (R.exp_respects (R.add_neg_eqv x)) R.exp_zero)
 
+/-! ## Uniqueness of inverses, and `exp (−x) = 1/exp x` -/
+
+/-- `v − 1/a = (a v − 1) · (1/a)`. -/
+theorem sub_inv_eqv (a v : Q) (h : 0 < a.num) : Eqv (v - inv a h) ((a * v - 1) * inv a h) := by
+  have t : ((a.num.toNat : Nat) : Int) = a.num := Int.toNat_of_nonneg (by omega)
+  have h1 : (1 : Q).num = 1 := rfl
+  have h1' : (1 : Q).den = 1 := rfl
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, mul_num, mul_den, inv,
+    Int.natCast_mul, h1, h1', t, Nat.cast_one]
+  ring
+
+/-- The bookkeeping: `((B_u · 2/(m+1) + B_v · 2/(m+1)) + 2/(m+1)) · (c+1) = D/(m+1)`. -/
+theorem inv_unique_arith (Bu Bv c m : Nat) :
+    Eqv ((ofInt (Bu : Int) * (invSucc m + invSucc m) + ofInt (Bv : Int) * (invSucc m + invSucc m) +
+        (invSucc m + invSucc m)) * ofInt ((c + 1 : Nat) : Int))
+      (ofInt (((c + 1) * (2 * Bu + 2 * Bv + 2) : Nat) : Int) * invSucc m) := by
+  unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
+  push_cast; ring
+
+/-- **Inverses are unique**: if `u · v = 1` and `u` is bounded below, then `v = 1/u`. By Bishop's
+  criterion with `N j = D(j+1)`, `D = (c+1)(2B_u + 2B_v + 2)`: at index `m`, with `p` the
+  reciprocal's index and `r` the product's, `|v_m − 1/u_p| = |u_p v_m − 1| / u_p` and
+  `|u_p v_m − 1| ≤ |u_p v_m − u_r v_r| + |u_r v_r − 1|`. -/
+theorem R.eqv_inv_of_mul_eqv_one {u v : R} (h : R.Eqv (u * v) (R.ofQ 1)) (hu : R.PosBound u) :
+    R.Eqv v (R.inv u hu) :=
+  R.eqv_of_eventually _ _
+    (fun j => (hu.c + 1) * (2 * R.bound u + 2 * R.bound v + 2) * (j + 1)) fun j m hm => by
+    dsimp only at hm
+    have hb := hu.bound (hu.idx m) (Nat.le_add_right _ _)
+    change Le (abs (v.seq m - Q.inv (u.seq (hu.idx m)) (num_pos_of_ge hb))) (invSucc j)
+    have hp : m ≤ hu.idx m := by
+      unfold R.PosBound.idx
+      have := Nat.le_mul_of_pos_left (m + 1)
+        (show 0 < (hu.c + 1) * (hu.c + 1) from Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos _))
+      omega
+    have hB : 1 ≤ R.bound u + R.bound v := by
+      have : 3 ≤ R.bound u := Nat.le_add_left 3 _
+      omega
+    have hr := R.le_mul_idx m hB
+    have hm1 := h m
+    change Le (abs (u.seq (2 * (R.bound u + R.bound v) * m + 2 * (R.bound u + R.bound v) - 1) *
+      v.seq (2 * (R.bound u + R.bound v) * m + 2 * (R.bound u + R.bound v) - 1) - 1))
+      (invSucc m + invSucc m) at hm1
+    generalize 2 * (R.bound u + R.bound v) * m + 2 * (R.bound u + R.bound v) - 1 = r at hr hm1
+    -- `|u_p v_m − u_r v_r| ≤ B_u |v_m − v_r| + B_v |u_p − u_r|`
+    have e1 := abs_respects (mul_sub_mul (u.seq (hu.idx m)) (v.seq m) (u.seq r) (v.seq r))
+    have q1 := le_of_eqv_of_le (Q.eqv_symm (abs_mul _ _))
+      (Q.mul_le_mul (abs_nonneg _) (R.bound_spec u (hu.idx m)) (abs_nonneg _)
+        (Q.le_trans (v.reg m r) (Q.add_le_add (Q.le_refl _) (invSucc_anti hr))))
+    have q2 := le_of_eqv_of_le (Q.eqv_symm (abs_mul _ _))
+      (Q.mul_le_mul (abs_nonneg _) (R.bound_spec v r) (abs_nonneg _)
+        (Q.le_trans (u.reg (hu.idx m) r) (Q.add_le_add (invSucc_anti hp) (invSucc_anti hr))))
+    have d1 := le_of_eqv_of_le (Q.eqv_symm e1) (Q.le_trans (Q.abs_add_le _ _) (Q.add_le_add q1 q2))
+    have d2 := le_of_eqv_of_le (Q.eqv_symm (abs_respects (sub_split (u.seq (hu.idx m) * v.seq m)
+      (u.seq r * v.seq r) 1))) (Q.le_trans (Q.abs_add_le _ _) (Q.add_le_add d1 hm1))
+    -- divide by `u_p ≥ 1/(c+1)`
+    have e2 := Q.eqv_trans (abs_respects (sub_inv_eqv (u.seq (hu.idx m)) (v.seq m)
+      (num_pos_of_ge hb))) (abs_mul _ _)
+    have tot := le_of_eqv_of_le (Q.eqv_symm e2)
+      (Q.mul_le_mul (abs_nonneg _) d2 (abs_nonneg _) (abs_inv_le hb))
+    exact Q.le_trans (le_of_le_of_eqv tot (inv_unique_arith _ _ _ m))
+      (ofInt_mul_invSucc_le (Nat.le_trans hm (Nat.le_succ m)))
+
+/-- **`exp (−x) = 1/exp x`**. -/
+theorem R.exp_neg (x : R) : R.Eqv (R.exp (-x)) (R.invExp x) :=
+  R.eqv_inv_of_mul_eqv_one (R.exp_mul_exp_neg x) (R.expPosBound x)
+
 end TDLean.Constructive
