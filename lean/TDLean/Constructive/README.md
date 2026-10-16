@@ -48,6 +48,7 @@ gcd-normalising step is a natural next refinement.
 | `Integral` | **`R.UCOn f M ω`** (uniform continuity on `[−M, M]`, modulus as data); `wmax ω` (a monotone modulus above `ω`); the stage grids `intN`; **`R.intSeq`** (Riemann sums as a `CauchySeq`, modulus `μ k = k`); **`R.integral`** (its limit) | regrouping `R.sumR_nest`; **`R.RS_refine`** (refining each step into `q + 1` moves the sum by `≤ \|b − a\|/(k+1)`); `R.RS_close` (two grids, through the common refinement); **`R.integral_spec`**: the limit is an integral (`R.IsIntegralOn`, modulus `ω(2k+1)`); **`R.integral_eq_of_deriv`**: if `F' = f`, `∫ₐᵇ f = F(b) − F(a)`. Partitions are equal-step, ends rational |
 | `FTC1` | `count_eqv` (a positive rational as `p·X·L` steps of `1/(q·X·L)`); `ftcω ω` (the modulus of `∫ₐˣ f`) | **`R.RS_concat`** (grids with one step size concatenate); **`R.integral_add : ∫ₐᵇ = ∫ₐᶜ + ∫ᶜᵇ`** for `a < c < b` (commensurable rational lengths, common step `1/(q₁q₂L)`); **`R.integral_local`** (`\|∫ᵧᶻ f − f(y)(z − y)\| ≤ \|z − y\|/(k+1)`, the one-step sum); `R.integral_congr`; **`R.ftc1 : (∫ₐˣ f)' = f`** at rational `x`, `x + h > a`, by cases on the sign of `h` |
 | `FTCReal` | `R.clampK K` (readings clamped into `[−K, K]`; changes nothing on `\|x\| ≤ K − 2`); `R.Gq` (`∫_{−(K+1)}` to a clamped reading); **`R.Gr x = ∫_{−(K+1)}^x f`** at real `x` (the limit of `G` at the readings, a `CauchySeq`) | `R.integral_abs_le : \|∫ₚ^q f\| ≤ B\|q − p\|`; `R.Gq_lip` (`G` is `B`-Lipschitz); `R.Gr_approx : \|Gr x − G(x_r)\| ≤ B/(r+1)`; `R.Gr_ofQ` (agrees with the rational integral); `R.le_of_le_add_small`; **`R.ftcR : Gr' = f`** at real points (`R.HasDerivOnR`), for `f` uniformly continuous and bounded |
+| `ExpUC` | — | **`R.exp_lip : \|exp x − exp y\| ≤ C\|x − y\|`** at real points (`C = Cbd (M+2)`); `R.exp_ucOn` (modulus `C(k+1)`), `R.exp_bounded`; **`R.integral_exp_eq`**: the constructed `R.integral` of `exp` is `exp b − exp a`; **`R.ftc_exp`**: `x ↦ ∫ₐˣ exp` has derivative `exp` at real points |
 | `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`**; **cotransitivity** `Lt.cotrans : x < y → (z : R) → x < z ⊕ z < y`, the constructive replacement for trichotomy, deciding one rational comparison at a computed index |
 
 ## What is avoided, and how
@@ -61,5 +62,5 @@ pitfall table in `TDLean/Core/README.md`).
 ## Next
 
 - smaller witnesses and practical evaluation (gcd-normalised rationals, sharper `C`, bisection with interval bounds);
-- uniform continuity of `exp` on `[−M, M]` at real points (then `∫ exp` is also `R.integral`); arbitrary tagged partitions;
+- arbitrary tagged partitions; uniform continuity from differentiability (`HasDerivOnR` with bounded `G` ⇒ `UCOn`);
 - `∫ 1/x = log` (FTC on a positive domain).
