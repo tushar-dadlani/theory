@@ -1222,6 +1222,7 @@ import TDLean.Core.CountingCore
 import TDLean.Constructive.Complete
 import TDLean.Constructive.Continuous
 import TDLean.Constructive.E
+import TDLean.Constructive.Exp
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1270,3 +1271,4 @@ import TDLean.Audit.CoreWave5
 import TDLean.Audit.ConstructiveWave1
 import TDLean.Audit.ConstructiveWave2
 import TDLean.Audit.ConstructiveWave3
+import TDLean.Audit.ConstructiveWave4
