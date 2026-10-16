@@ -12,6 +12,7 @@ as the arithmetic core's removal certificates do:
 | a real number | its sequence AND its rate `\|xₘ − xₙ\| ≤ 1/(m+1) + 1/(n+1)` |
 | a product of reals | a bound `\|xₙ\| ≤ ⌊\|x₀\|⌋ + 3`, computed from `x₀` |
 | `x > 0` | the index `n` with `xₙ > 1/(n+1)` (a structure, not an `∃`) |
+| `x < y`, `x # y` | the index where the gap is visible; for apartness, also WHICH side |
 | `1/x` | a lower bound `xₘ ≥ 1/(c+1)` for `m ≥ K` (`R.PosBound`), itself computed from a positivity witness |
 | a continuous function | its modulus `ω` (`\|a − b\| ≤ 1/(ω k+1) ⇒ \|f a − f b\| ≤ 1/(k+1)`) |
 | a limit | the modulus of convergence `μ`; the limit is then a diagonal, not a choice |
@@ -33,6 +34,7 @@ gcd-normalising step is a natural next refinement.
 | `Continuous` | `UCFun` = function on `Q` with modulus `ω`; `UCFun.apply` = its extension to `R` | regularity of the extension; `double` |
 | `Complete` | `R.Near k` (within `1/(k+1)`); `CauchySeq` = sequence of reals with modulus `μ`; `CauchySeq.lim` = the diagonal `(x_{μ(2n+1)})_{2n+1}` | regularity of the limit; **`lim_spec`: `xᵢ` is within `1/(k+1)` of the limit for `i ≥ μ k`** |
 | `E` | `fact`, `partialE i = Σ_{t≤i} 1/t!`, `eSeq` (Cauchy, modulus `k + 1`), **`e = eSeq.lim`** | the telescoping tail bound `S_{p+1+d} + 1/(p+d+1) ≤ S_{p+1} + 1/(p+1)` |
+| `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`** |
 
 ## What is avoided, and how
 
@@ -44,5 +46,5 @@ pitfall table in `TDLean/Core/README.md`).
 
 ## Next
 
-- multiplication respects `R.Eqv` (its index depends on the bounds, so this needs the Archimedean step); order on `R`, and apartness;
+- multiplication respects `R.Eqv`; cotransitivity (`x < y` ⇒ `x < z ⊕ z < y`, the constructive replacement for trichotomy);
 - `exp` as a series with an explicit tail bound; derivatives with a modulus of differentiability.

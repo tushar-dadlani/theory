@@ -646,6 +646,61 @@ theorem le_of_add_le_add_right {u b w : Q} (h : Le (u + w) (b + w)) : Le u b := 
       b.num * u.den * (w.den * w.den) + w.num * u.den * b.den * w.den := by ring
   rw [e1, e2] at h; omega
 
+/-! ## Strict order -/
+
+theorem lt_irrefl (a : Q) : ¬ Lt a a := Int.lt_irrefl _
+
+theorem le_of_lt {a b : Q} (h : Lt a b) : Le a b := Int.le_of_lt h
+
+theorem lt_of_le_of_lt {a b c : Q} (h₁ : Le a b) (h₂ : Lt b c) : Lt a c := by
+  unfold Le Lt at *
+  apply Int.lt_of_mul_lt_mul_right _ (Int.le_of_lt b.den_pos_int)
+  calc a.num * c.den * b.den = (a.num * b.den) * c.den := by ring
+    _ ≤ (b.num * a.den) * c.den := Int.mul_le_mul_of_nonneg_right h₁ (Int.le_of_lt c.den_pos_int)
+    _ = (b.num * c.den) * a.den := by ring
+    _ < (c.num * b.den) * a.den := Int.mul_lt_mul_of_pos_right h₂ a.den_pos_int
+    _ = c.num * a.den * b.den := by ring
+
+theorem lt_of_lt_of_le {a b c : Q} (h₁ : Lt a b) (h₂ : Le b c) : Lt a c := by
+  unfold Le Lt at *
+  apply Int.lt_of_mul_lt_mul_right _ (Int.le_of_lt b.den_pos_int)
+  calc a.num * c.den * b.den = (a.num * b.den) * c.den := by ring
+    _ < (b.num * a.den) * c.den := Int.mul_lt_mul_of_pos_right h₁ c.den_pos_int
+    _ = (b.num * c.den) * a.den := by ring
+    _ ≤ (c.num * b.den) * a.den := Int.mul_le_mul_of_nonneg_right h₂ (Int.le_of_lt a.den_pos_int)
+    _ = c.num * a.den * b.den := by ring
+
+theorem not_lt_of_le {a b : Q} (h : Le a b) : ¬ Lt b a := fun h' => by
+  unfold Le Lt at *; omega
+
+/-- Strict addition: `a < b` and `c ≤ d` give `a + c < b + d`. -/
+theorem add_lt_add_of_lt_of_le {a b c d : Q} (h₁ : Lt a b) (h₂ : Le c d) : Lt (a + c) (b + d) := by
+  unfold Le Lt at *
+  simp only [add_num, add_den, Int.natCast_mul]
+  have hb := b.den_pos_int; have hd := d.den_pos_int; have ha := a.den_pos_int
+  have hc := c.den_pos_int
+  have e₁ := Int.mul_lt_mul_of_pos_right h₁ (Int.mul_pos hc hd)
+  have e₂ := Int.mul_le_mul_of_nonneg_right h₂ (Int.le_of_lt (Int.mul_pos ha hb))
+  calc (a.num * c.den + c.num * a.den) * (b.den * d.den)
+      = a.num * b.den * (c.den * d.den) + c.num * d.den * (a.den * b.den) := by ring
+    _ < b.num * a.den * (c.den * d.den) + d.num * c.den * (a.den * b.den) :=
+        Int.add_lt_add_of_lt_of_le e₁ e₂
+    _ = (b.num * d.den + d.num * b.den) * (a.den * c.den) := by ring
+
+/-- `2/(n+1) > 1/(n+1)`, as `1/(n+1) < 0 + 2/(n+1)` style facts follow from this. -/
+theorem invSucc_lt_double (n : Nat) : Lt (invSucc n) (invSucc n + invSucc n) := by
+  unfold Lt; simp only [add_num, add_den]
+  change (1 : Int) * (((n + 1) * (n + 1) : Nat) : Int) <
+    (1 * ((n + 1 : Nat) : Int) + 1 * ((n + 1 : Nat) : Int)) * ((n + 1 : Nat) : Int)
+  simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one]
+  generalize hN : (n : Int) + 1 = N
+  have : 0 < N := by omega
+  have h2 : N * N < (N + N) * N := by
+    have := Int.mul_lt_mul_of_pos_right (show N < N + N by omega) this; exact this
+  calc 1 * (N * N) = N * N := Int.one_mul _
+    _ < (N + N) * N := h2
+    _ = (1 * N + 1 * N) * N := by ring
+
 end Q
 
 end TDLean.Constructive

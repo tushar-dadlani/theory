@@ -1225,6 +1225,9 @@ import TDLean.Constructive.E
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
+-- Constructive ladder -- order and apartness
+import TDLean.Constructive.Order
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1265,3 +1268,4 @@ import TDLean.Audit.CoreWave3
 import TDLean.Audit.CoreWave4
 import TDLean.Audit.CoreWave5
 import TDLean.Audit.ConstructiveWave1
+import TDLean.Audit.ConstructiveWave2
