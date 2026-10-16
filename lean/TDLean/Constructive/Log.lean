@@ -2,7 +2,8 @@
   TDLean.Constructive.Log -- `log` as the inverse of `exp` on `x > 0`, computed by bisection.
 
   `log y` is defined for `y` with a lower bound (`R.PosBound`): with `B = bound y` and the lower
-  bound `1/(c+1)`, `log y` lies in `[−A, A]`, `A = B + 2c + 2` (at the ends `T(A) ≥ 1 + A > B` and
+  bound `1/(c+1)`, `log y` lies in `[−A, A]`, `A = max B (2c + 1)` (at the ends `T(A) ≥ 1 + A >
+  B` and
   `T(−A) ≤ 2/(A+1) ≤ 1/(c+1)`, by the Cauchy product). At level `k` a bisection over the grid
   `−A + i/D` finds `t` with `T_K(t) ≤ y_q < T_K(t + 1/D)`, every comparison a decidable rational
   one. Regularity: if two levels' outputs were `1/(m+1)` apart, the rise lemma `tay_core` would
@@ -183,8 +184,9 @@ theorem bottom_le {A D c e : Nat} (he : pe (2 * A) 0 ≤ e) (hA : 2 * (c + 1) �
 
 /-! ## The parameters and one level of the search -/
 
-/-- The range `[−A, A]`, `A = B + 2c + 2`. -/
-def lgA (B c : Nat) : Nat := B + 2 * c + 2
+/-- The range `[−A, A]`, `A = max B (2c + 1)`: `B ≤ A` (the top) and `2(c+1) ≤ A + 1`
+  (the bottom). -/
+def lgA (B c : Nat) : Nat := max B (2 * c + 1)
 
 /-- The constant `C` for the bound `2A` (which covers grid points and their differences). -/
 def lgC (A : Nat) : Nat := Cbd (2 * A)
