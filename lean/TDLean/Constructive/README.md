@@ -36,6 +36,7 @@ gcd-normalising step is a natural next refinement.
 | `Complete` | `R.Near k` (within `1/(k+1)`); `CauchySeq` = sequence of reals with modulus `μ`; `CauchySeq.lim` = the diagonal `(x_{μ(2n+1)})_{2n+1}` | regularity of the limit; **`lim_spec`: `xᵢ` is within `1/(k+1)` of the limit for `i ≥ μ k`** |
 | `E` | `fact`, `partialE i = Σ_{t≤i} 1/t!`, `eSeq` (Cauchy, modulus `k + 1`), **`e = eSeq.lim`** | the telescoping tail bound `S_{p+1+d} + 1/(p+d+1) ≤ S_{p+1} + 1/(p+1)` |
 | `Exp` | `tm q k = q^k/k!`, `tay q K = Σ_{k≤K} q^k/k!`; for `M = R.bound x`: `Abd M = ⌈M^{2M}/(2M)!⌉`, the Lipschitz constant `Cbd M = ⌈T_{2M}(M) + M^{2M}/(2M)!⌉`, the degree `deg M n = 2M + log₂(A(2n+2)) + 1`; **`R.exp x`** with `(exp x)ₙ = T_{deg M n}(x_{C(2n+2)})` | tail bound `tay_close` (terms halve from `2M` on: `2^d · t_{2M+d} ≤ t_{2M}`); Lipschitz bound `tay_lip`, uniform in `K`; regularity of `exp x`; **`R.exp_respects`** (`exp` is a function on `R`); **`R.exp_zero : exp 0 = 1`**; **`R.exp_one : exp 1 = e`** |
+| `ExpAdd` | `sumTo f n = f 0 + ⋯ + f n` (recursive; mathlib's `Finset` sums use choice); `pe M j`, `pdeg M e = 2(2M + 2e)` (the product estimate's degree) | **binomial** `tm_add : (a+b)^n/n! = Σ_{i≤n} (a^i/i!)(b^{n−i}/(n−i)!)`; triangle reindexing `fubini`; `tay_mul_sub : T_K(a)T_K(b) − T_K(a+b) = Σ_i (a^i/i!)(T_K(b) − T_{K−i}(b))`; **`tay_mul_close`** (each term `≤ 2C·M^h/h!`, `K = 2h`); **`R.exp_add : exp (x + y) = exp x · exp y`** |
 | `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`**; **cotransitivity** `Lt.cotrans : x < y → (z : R) → x < z ⊕ z < y`, the constructive replacement for trichotomy, deciding one rational comparison at a computed index |
 
 ## What is avoided, and how
@@ -48,5 +49,5 @@ pitfall table in `TDLean/Core/README.md`).
 
 ## Next
 
-- `exp (x + y) = exp x · exp y`; `exp x > 0` with its witness; `log` as an inverse on `x > 0`;
+- `exp x > 0` with its witness; `log` as an inverse on `x > 0`;
 - derivatives with a modulus of differentiability (`exp' = exp` as a first test).
