@@ -1237,6 +1237,7 @@ import TDLean.Constructive.FTC1
 import TDLean.Constructive.FTCReal
 import TDLean.Constructive.ExpUC
 import TDLean.Constructive.FTCPos
+import TDLean.Constructive.Tagged
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1299,3 +1300,4 @@ import TDLean.Audit.ConstructiveWave14
 import TDLean.Audit.ConstructiveWave15
 import TDLean.Audit.ConstructiveWave16
 import TDLean.Audit.ConstructiveWave17
+import TDLean.Audit.ConstructiveWave18
