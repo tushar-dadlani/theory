@@ -1,12 +1,12 @@
 /-
-  TDLean.Audit.ConstructiveWave3 -- axiom guards for: Constructive ladder -- cotransitivity.
+  TDLean.Audit.ConstructiveWave3 -- axiom guards for: Constructive ladder -- cotransitivity, `*` respects `=`.
 
   Part of the roll-call in TDLean/Audit.lean (see its header); a separate
   module so that adding it does not re-elaborate the existing guards.
 -/
 import TDLean.Constructive.Order
 
-/-! ### Constructive ladder -- cotransitivity
+/-! ### Constructive ladder -- cotransitivity, `*` respects `=`
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
@@ -45,3 +45,19 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.Constructive.R.Lt.cotrans' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.Lt.cotrans
+
+/-- info: 'TDLean.Constructive.R.cross_close' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.cross_close
+
+/-- info: 'TDLean.Constructive.R.err8_eqv' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.err8_eqv
+
+/-- info: 'TDLean.Constructive.R.le_mul_idx' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.le_mul_idx
+
+/-- info: 'TDLean.Constructive.R.mul_respects' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.R.mul_respects

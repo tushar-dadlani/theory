@@ -534,6 +534,73 @@ theorem R.mul_inv (x : R) (hx : R.PosBound x) : R.Eqv (x * R.inv x hx) (R.ofQ 1)
           hb)
     exact le_of_eqv_of_le (Q.eqv_symm (Q.eqv_trans e1 e2)) (Q.le_trans b1 (two_err_le hpa ha))
 
+/-! ## Multiplication respects equality -/
+
+/-- Four errors `1/(m+1)`. -/
+def R.err4 (m : Nat) : Q := (invSucc m + invSucc m) + (invSucc m + invSucc m)
+
+/-- **Cross-index closeness**: if `x = x'`, then `|x_a − x'_b| ≤ 4/(m+1)` for `a, b ≥ m`
+  (through `x_b`: `|x_a − x_b| ≤ 1/(a+1) + 1/(b+1)` and `|x_b − x'_b| ≤ 2/(b+1)`). -/
+theorem R.cross_close {x x' : R} (hx : R.Eqv x x') {a b m : Nat} (ha : m ≤ a) (hb : m ≤ b) :
+    Le (abs (x.seq a - x'.seq b)) (R.err4 m) :=
+  Q.le_trans
+    (le_of_eqv_of_le (Q.eqv_symm (abs_respects (sub_split (x.seq a) (x.seq b) (x'.seq b))))
+      (Q.abs_add_le _ _))
+    (Q.add_le_add
+      (Q.le_trans (x.reg a b) (Q.add_le_add (invSucc_anti ha) (invSucc_anti hb)))
+      (Q.le_trans (hx b) (Q.add_le_add (invSucc_anti hb) (invSucc_anti hb))))
+
+/-- The bookkeeping: `C · 4/(m+1) + C · 4/(m+1) = 8C · 1/(m+1)`. -/
+theorem R.err8_eqv (C m : Nat) :
+    Q.Eqv (ofInt (C : Int) * R.err4 m + ofInt (C : Int) * R.err4 m)
+      (ofInt ((8 * C : Nat) : Int) * invSucc m) := by
+  unfold Q.Eqv R.err4; simp only [add_num, add_den, mul_num, mul_den]
+  simp only [ofInt, invSucc, Int.natCast_mul]
+  push_cast; ring
+
+/-- The product's read index `2B(m+1) − 1` is at least `m`. -/
+theorem R.le_mul_idx {B : Nat} (m : Nat) (hB : 1 ≤ B) : m ≤ 2 * B * m + 2 * B - 1 := by
+  have := Nat.le_mul_of_pos_left m (show 0 < 2 * B by omega)
+  generalize 2 * B * m = T at this ⊢
+  omega
+
+/-- **Multiplication respects equality of reals**: by Bishop's criterion with `N j = 8C(j+1)`,
+  `C = bound x + bound y'`. With `a`, `a'` the two products' read indices (both `≥ m`),
+  `|x_a y_a − x'_{a'} y'_{a'}| ≤ |x_a| |y_a − y'_{a'}| + |y'_{a'}| |x_a − x'_{a'}| ≤ 8C/(m+1)`. -/
+theorem R.mul_respects {x x' y y' : R} (hx : R.Eqv x x') (hy : R.Eqv y y') :
+    R.Eqv (x * y) (x' * y') :=
+  R.eqv_of_eventually _ _ (fun j => 8 * (R.bound x + R.bound y') * (j + 1)) fun j m hm => by
+    change Le (abs (x.seq (2 * (R.bound x + R.bound y) * m + 2 * (R.bound x + R.bound y) - 1) *
+        y.seq (2 * (R.bound x + R.bound y) * m + 2 * (R.bound x + R.bound y) - 1) -
+      x'.seq (2 * (R.bound x' + R.bound y') * m + 2 * (R.bound x' + R.bound y') - 1) *
+        y'.seq (2 * (R.bound x' + R.bound y') * m + 2 * (R.bound x' + R.bound y') - 1)))
+      (invSucc j)
+    have hB : 1 ≤ R.bound x + R.bound y := by
+      have : 3 ≤ R.bound x := Nat.le_add_left 3 _
+      omega
+    have hB' : 1 ≤ R.bound x' + R.bound y' := by
+      have : 3 ≤ R.bound x' := Nat.le_add_left 3 _
+      omega
+    have ha := R.le_mul_idx m hB
+    have ha' := R.le_mul_idx m hB'
+    generalize 2 * (R.bound x + R.bound y) * m + 2 * (R.bound x + R.bound y) - 1 = a at ha ⊢
+    generalize 2 * (R.bound x' + R.bound y') * m + 2 * (R.bound x' + R.bound y') - 1 = a' at ha' ⊢
+    have hC : ∀ {u v : Nat}, u ≤ u + v ∧ v ≤ u + v := fun {u v} =>
+      ⟨Nat.le_add_right u v, Nat.le_add_left v u⟩
+    have bx : Le (abs (x.seq a)) (ofInt ((R.bound x + R.bound y' : Nat) : Int)) :=
+      Q.le_trans (R.bound_spec x a) (ofInt_le (Int.ofNat_le.2 hC.1))
+    have by' : Le (abs (y'.seq a')) (ofInt ((R.bound x + R.bound y' : Nat) : Int)) :=
+      Q.le_trans (R.bound_spec y' a') (ofInt_le (Int.ofNat_le.2 hC.2))
+    have e1 := abs_respects (mul_sub_mul (x.seq a) (y.seq a) (x'.seq a') (y'.seq a'))
+    have t1 := Q.abs_add_le (x.seq a * (y.seq a - y'.seq a')) (y'.seq a' * (x.seq a - x'.seq a'))
+    have p1 := le_of_eqv_of_le (Q.eqv_symm (abs_mul _ _))
+      (Q.mul_le_mul (abs_nonneg _) bx (abs_nonneg _) (R.cross_close hy ha ha'))
+    have p2 := le_of_eqv_of_le (Q.eqv_symm (abs_mul _ _))
+      (Q.mul_le_mul (abs_nonneg _) by' (abs_nonneg _) (R.cross_close hx ha ha'))
+    have tot := le_of_le_of_eqv (Q.le_trans (le_of_eqv_of_le (Q.eqv_symm e1) t1)
+      (Q.add_le_add p1 p2)) (R.err8_eqv _ m)
+    exact Q.le_trans tot (ofInt_mul_invSucc_le (Nat.le_trans hm (Nat.le_succ m)))
+
 /-- Every approximation of `√2` is `≥ 1`: `isqrt(2(m+1)²) ≥ m + 1`. -/
 def sqrt2_posBound : R.PosBound sqrt2 where
   K := 0
