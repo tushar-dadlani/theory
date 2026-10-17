@@ -1274,6 +1274,7 @@ import TDLean.Constructive.DirichletTerm
 import TDLean.Constructive.CxZeta
 import TDLean.Constructive.CxZetaCont
 import TDLean.Constructive.CxZetaDeriv
+import TDLean.Constructive.CxEtaDeriv
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1372,3 +1373,4 @@ import TDLean.Audit.ConstructiveWave50
 import TDLean.Audit.ConstructiveWave51
 import TDLean.Audit.ConstructiveWave52
 import TDLean.Audit.ConstructiveWave53
+import TDLean.Audit.ConstructiveWave54
