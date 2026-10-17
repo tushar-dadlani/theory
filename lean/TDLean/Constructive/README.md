@@ -72,6 +72,7 @@ gcd-normalising step is a natural next refinement.
 | `LogExp` | **`Cx.logUp z = ½ log \|z\|² + i (π/2 − arctan (re/im))`** on `im z > 0`; **`Cx.logDown z = conj (logUp (conj z))`** on `im z < 0` (with `Cx.log`: all of `ℂ ∖ (−∞, 0]`) | `R.exp_sq_norm` (`\|exp w\|² = exp (2 re w)`), `R.div_exp_eq_tan`; **`Cx.log_exp : log (exp w) = w`** for `\|im w\| ≤ 2`, `cos (im w) > 0`; **`Cx.exp_logUp`**, `Cx.exp_conj`, **`Cx.exp_logDown`** |
 | `LogAgree` | — | **`R.arctan_nonneg`** (`arctan t ≥ 0` for `t ≥ 0`, by the comparison mean value inequality with `F = G = arctan`); `R.arctan_add_alg`; **`R.arctan_add_inv : arctan (b/a) + arctan (a/b) = π/2`** for `a, b > 0`; **`Cx.log_eqv_logUp`** (on `re z > 0`, `im z > 0`), **`Cx.log_eqv_logDown`** (on `re z > 0`, `im z < 0`): the three logarithms agree where they overlap |
 | `ExpInj` | — | `cosT_ge3` (`cos q ≥ 1 − q²/2 + q⁴/24 − q⁶/720` on `[0, 2]`, alternating), `cosT3_ge`; **`R.cos_ge_real : cos t ≥ −9/20`** on `[−2, 2]`; `R.eqv_zero_of_mul_pos`; `R.triple_cos` (`(c − 1)(2c + 1)² = 0`), `R.triple_sin`; **`R.eqv_zero_of_cis_one`** (`cis d = 1`, `\|d\| ≤ 6` give `d = 0`, through `d/3`); **`Cx.exp_inj`**: `exp w₁ = exp w₂` with `\|im w₁ − im w₂\| ≤ 6` gives `w₁ = w₂` |
+| `CxDeriv` | **`Cx.norm z = \|re z\| + \|im z\|`**; **`Cx.HasDerivOn F G M ω`** (Bishop's complex derivative, the modulus as data); `Cx.iR t = i t` | `‖z + w‖ ≤ ‖z‖ + ‖w‖`, **`‖z w‖ ≤ ‖z‖ ‖w‖`**; rules `congr`, `const`, `id`, `add`, `const_mul`; `HasDerivOn.line` (along a line); **Cauchy–Riemann**: `re_real`, `im_real` (`(Re F)' = Re G`, `(Im F)' = Im G` on the real axis), `re_imag`, `im_imag` (`−Im G`, `Re G` on the imaginary axis); `R.exp_rem` (`\|eᵃ − 1 − a\| ≤ C a²`), **`Cx.exp_rem`** (`‖exp h − 1 − h‖ ≤ K ‖h‖²`); **`Cx.exp_hasDeriv : exp' = exp`** on `ℂ` |
 | `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`**; **cotransitivity** `Lt.cotrans : x < y → (z : R) → x < z ⊕ z < y`, the constructive replacement for trichotomy, deciding one rational comparison at a computed index |
 
 ## What is avoided, and how
@@ -84,4 +85,4 @@ pitfall table in `TDLean/Core/README.md`).
 
 ## Next
 
-The list above is done. Possible directions: `exp` injective on strips of any width `< 2π` (finer angle divisions), complex derivatives, and power series in `ℂ`.
+The list above is done. Possible directions: `exp` injective on strips of any width `< 2π` (finer angle divisions), the product and chain rules in `ℂ`, `sin'`/`cos'` in `ℂ`, and power series in `ℂ`.

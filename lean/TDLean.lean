@@ -1259,6 +1259,7 @@ import TDLean.Constructive.ArcSin
 import TDLean.Constructive.LogExp
 import TDLean.Constructive.LogAgree
 import TDLean.Constructive.ExpInj
+import TDLean.Constructive.CxDeriv
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1342,3 +1343,4 @@ import TDLean.Audit.ConstructiveWave35
 import TDLean.Audit.ConstructiveWave36
 import TDLean.Audit.ConstructiveWave37
 import TDLean.Audit.ConstructiveWave38
+import TDLean.Audit.ConstructiveWave39
