@@ -65,6 +65,7 @@ gcd-normalising step is a natural next refinement.
 | `PiFacts` | `Q.clamp12` (a reading clamped into `[1, 2]`) | `R.ofQ_le_reflect`; `R.near12`; **`R.sin_ge_third_real`** (`sin t ≥ 1/3` at real `t ∈ [1, 2]`); `R.eqv_one_of_sq`; **`R.sin_piHalf : sin (π/2) = 1`**; `R.HasDerivOnR.id`; **`R.cos_slope_real`** (`cos x − cos y ≥ (y − x)/3` for real `1 ≤ x ≤ y ≤ 2`, by the comparison mean value inequality); `R.le_of_cos_eqv`; **`R.cos_zero_unique`**: `π/2` is the only zero of `cos` in `[1, 2]` |
 | `TaylorLeft` | `R.alt k z = (−1)ᵏ z`; **`R.reflD D k t = (−1)ᵏ D k (−t)`** (the reflected family) | **`R.HasDerivOnR.comp_neg`** (`(F (−t))' = −F' (−t)`); `R.tq_neg` (`(−u)ᵏ/k! = (−1)ᵏ uᵏ/k!`); `R.reflD_hasDeriv`; `R.tsum_refl` (the reflected Taylor sum is the Taylor sum); **`R.taylor_left`**: Taylor for `y ≤ x`, `\|F y − Σ D k x (y − x)ᵏ/k!\| ≤ B (x − y)ⁿ⁺¹/(n+1)!`; `R.exp_taylor_left`, `R.sin_taylor_left` |
 | `Arctan` | `R.atanF t = 1/(1 + t²)` (`R.invC 0`); `R.atanK K x = ∫₀ˣ` from the base `−(K+1)`; **`R.arctan`** (the base from `R.bound x`) | `R.one_add_sq_mul_atanF`; `R.atanF_ucOn`; `R.Gr_respects`; `R.atanK_hasDeriv`; **`R.atanK_indep`** (the base does not matter, by `R.const_of_deriv_zero`); `R.HasDerivOnR.congrF`; **`R.arctan_hasDeriv : arctan' = 1/(1 + x²)`**, `arctan 0 = 0`, `R.arctan_respects`, **`\|arctan x\| ≤ \|x\|`**, **`arctan (−x) = −arctan x`** |
+| `ArctanTan` | `R.atanG = sin ∘ arctan − x · cos ∘ arctan` | `R.tq_bound_tm` (`\|uᵏ/k!\| ≤ Aᵏ/k!`); **`R.gronwall`** (`\|G'\| ≤ L\|G\|`, `G 0 = 0` give `G = 0` on `[−M, M]`: `\|G t\| ≤ B Lⁿtⁿ/n!` to each side, a general point through its clamped reading); `R.atanG_hasDeriv` (`G' = x G/(1 + x²)`); **`R.sin_arctan : sin (arctan x) = x cos (arctan x)`** (`tan ∘ arctan = id`); `R.inv_nonneg`, `R.atanF_ge_half`; `1/2 ≤ arctan 1 ≤ 1`; **`R.pi_eq_four_arctan_one : π = 4 arctan 1`** |
 | `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`**; **cotransitivity** `Lt.cotrans : x < y → (z : R) → x < z ⊕ z < y`, the constructive replacement for trichotomy, deciding one rational comparison at a computed index |
 
 ## What is avoided, and how
@@ -77,4 +78,4 @@ pitfall table in `TDLean/Core/README.md`).
 
 ## Next
 
-The list above is done. Possible directions: inverse trigonometric functions, and the complex logarithm.
+The list above is done. Possible directions: `arctan (tan y) = y` on `(−π/2, π/2)`, `arcsin`/`arccos` through `arctan`, the complex argument and logarithm.
