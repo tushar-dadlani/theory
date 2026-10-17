@@ -1243,6 +1243,7 @@ import TDLean.Constructive.Series
 import TDLean.Constructive.Trig
 import TDLean.Constructive.Pyth
 import TDLean.Constructive.TrigAdd
+import TDLean.Constructive.TrigDeriv
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1310,3 +1311,4 @@ import TDLean.Audit.ConstructiveWave19
 import TDLean.Audit.ConstructiveWave20
 import TDLean.Audit.ConstructiveWave21
 import TDLean.Audit.ConstructiveWave22
+import TDLean.Audit.ConstructiveWave23
