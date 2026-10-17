@@ -231,14 +231,23 @@ theorem geo_drop (W : Cx) : Eqv ((ofR (R.ofQ 1) + -W) + -ofR (R.ofQ 1)) (-W) :=
 /-- Bounded coefficients: `‖aₙ‖ ≤ B`, so radius at least `1`. -/
 def RadCoeffs (a : Nat → Cx) (B : Nat) : Prop := ∀ n, R.Le (norm (a n)) (R.ofQ (mq B))
 
+theorem qpw_nonneg' {q : Q} (hq : Q.Le 0 q) : ∀ n, Q.Le 0 (qpw q n)
+  | 0 => one_nonneg
+  | n + 1 => mul_nonneg (qpw_nonneg' hq n) hq
+
+/-- **`‖zⁿ‖ ≤ qⁿ`** for `‖z‖ ≤ q`. -/
+theorem pow_bound_q {q : Q} (hq : Q.Le 0 q) {z : Cx} (hz : R.Le (norm z) (R.ofQ q)) :
+    ∀ n, R.Le (norm (pow z n)) (R.ofQ (qpw q n))
+  | 0 => R.le_of_le_of_eqv (R.le_of_eqv norm_ofR_one) (R.eqv_refl _)
+  | n + 1 => R.le_trans (norm_mul_le _ _) (R.le_trans (R.mul_le_mul_nonneg (pow_bound_q hq hz n)
+      (norm_nonneg z)) (R.le_trans (R.mul_le_mul_ofQ (qpw_nonneg' hq n) hz) (R.le_of_eqv (RE.eqv []
+        (e1 := .mul (.const (qpw q n)) (.const q)) (e2 := .const (qpw q (n + 1)))
+        fun _ => Q.eqv_refl _))))
+
 /-- **`‖zⁿ‖ ≤ rⁿ`** for `‖z‖ ≤ r = m/(m+1)`. -/
 theorem pow_bound_rad {m : Nat} {z : Cx} (hz : R.Le (norm z) (R.ofQ (rad m))) :
-    ∀ n, R.Le (norm (pow z n)) (R.ofQ (qpw (rad m) n))
-  | 0 => R.le_of_le_of_eqv (R.le_of_eqv norm_ofR_one) (R.eqv_refl _)
-  | n + 1 => R.le_trans (norm_mul_le _ _) (R.le_trans (R.mul_le_mul_nonneg (pow_bound_rad hz n)
-      (norm_nonneg z)) (R.le_trans (R.mul_le_mul_ofQ (qpw_nonneg m n) hz) (R.le_of_eqv (RE.eqv []
-        (e1 := .mul (.const (qpw (rad m) n)) (.const (rad m))) (e2 := .const (qpw (rad m) (n + 1)))
-        fun _ => Q.eqv_refl _))))
+    ∀ n, R.Le (norm (pow z n)) (R.ofQ (qpw (rad m) n)) :=
+  pow_bound_q (rad_nonneg m) hz
 
 theorem term_bound_rad {a : Nat → Cx} {B m : Nat} (hA : RadCoeffs a B) {z : Cx}
     (hz : R.Le (norm z) (R.ofQ (rad m))) (n : Nat) :
@@ -248,8 +257,8 @@ theorem term_bound_rad {a : Nat → Cx} {B m : Nat} (hA : RadCoeffs a B) {z : Cx
       (.const (qpw (rad m) n))) (e2 := .const (mq B * qpw (rad m) n)) fun _ => Q.eqv_refl _)))
 
 /-- **The tail telescopes**: `‖S_{N+d} − S_N‖ ≤ B (m+1) (rᴺ⁺¹ − rᴺ⁺ᵈ⁺¹)`. -/
-theorem rad_tail {a : Nat → Cx} {B m : Nat} (hA : RadCoeffs a B) {z : Cx}
-    (hz : R.Le (norm z) (R.ofQ (rad m))) (N : Nat) : ∀ d,
+theorem rad_tail {a : Nat → Cx} {B m : Nat} {z : Cx}
+    (hT : ∀ n, R.Le (norm (a n * pow z n)) (R.ofQ (mq B * qpw (rad m) n))) (N : Nat) : ∀ d,
     R.Le (norm (psumN a z (N + d) + -psumN a z N))
       (R.ofQ (ofInt ((B * (m + 1) : Nat) : Int) * (qpw (rad m) (N + 1) + -qpw (rad m) (N + d + 1))))
   | 0 => by
@@ -260,7 +269,7 @@ theorem rad_tail {a : Nat → Cx} {B m : Nat} (hA : RadCoeffs a B) {z : Cx}
           Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)))
   | d + 1 => by
     refine R.le_of_eqv_of_le (norm_respects (psum_step_eqv _ _ _)) (R.le_trans (norm_add_le _ _)
-      (R.le_trans (R.add_le_add (rad_tail hA hz N d) (term_bound_rad hA hz _)) (R.le_of_eqv ?_)))
+      (R.le_trans (R.add_le_add (rad_tail hT N d) (hT _)) (R.le_of_eqv ?_)))
     exact RE.eqv [] (e1 := .add (.const (ofInt ((B * (m + 1) : Nat) : Int) *
         (qpw (rad m) (N + 1) + -qpw (rad m) (N + d + 1))))
         (.const (mq B * qpw (rad m) (N + d + 1))))
@@ -273,35 +282,54 @@ theorem rad_tail {a : Nat → Cx} {B m : Nat} (hA : RadCoeffs a B) {z : Cx}
         unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
           rad, Int.natCast_mul]; push_cast; ring
 
-theorem rad_close {a : Nat → Cx} {B m : Nat} (hA : RadCoeffs a B) {z : Cx}
-    (hz : R.Le (norm z) (R.ofQ (rad m))) {N L : Nat} (hNL : N ≤ L) :
+theorem rad_close {a : Nat → Cx} {B m : Nat} {z : Cx}
+    (hT : ∀ n, R.Le (norm (a n * pow z n)) (R.ofQ (mq B * qpw (rad m) n)))
+    {N L : Nat} (hNL : N ≤ L) :
     R.Le (norm (psumN a z L + -psumN a z N))
       (R.ofQ (ofInt ((B * (m + 1) : Nat) : Int) * qpw (rad m) (N + 1))) := by
   obtain ⟨d, rfl⟩ : ∃ d, L = N + d := ⟨L - N, by omega⟩
-  exact R.le_trans (rad_tail hA hz N d) (R.ofQ_le (Q.mul_le_mul_left' (ofInt_nonneg _)
+  exact R.le_trans (rad_tail hT N d) (R.ofQ_le (Q.mul_le_mul_left' (ofInt_nonneg _)
     (sub_le_self' (qpw_nonneg m _))))
 
-/-- The partial sums as a Cauchy sequence, for `‖z‖ ≤ m/(m+1)`. -/
-def radSeq (a : Nat → Cx) (B m : Nat) (hA : RadCoeffs a B) (z : Cx)
-    (hz : R.Le (norm z) (R.ofQ (rad m))) : CauchySeq where
+/-- The partial sums as a Cauchy sequence, for terms bounded by `B rⁿ`, `r = m/(m+1)`. -/
+def radSeq (a : Nat → Cx) (B m : Nat) (z : Cx)
+    (hT : ∀ n, R.Le (norm (a n * pow z n)) (R.ofQ (mq B * qpw (rad m) n))) : CauchySeq where
   zs := psumN a z
   μ := radμ B m
   cauchy k i j hi hj := by
     cases Nat.decLe j i with
-    | isTrue h => exact R.le_trans (rad_close hA hz h) (R.ofQ_le (rad_err hj))
+    | isTrue h => exact R.le_trans (rad_close hT h) (R.ofQ_le (rad_err hj))
     | isFalse h =>
-      exact R.le_of_eqv_of_le (norm_sub_comm _ _) (R.le_trans (rad_close hA hz
+      exact R.le_of_eqv_of_le (norm_sub_comm _ _) (R.le_trans (rad_close hT
         (Nat.le_of_lt (Nat.lt_of_not_le h))) (R.ofQ_le (rad_err hi)))
+
+/-- **`Σ aₙ zⁿ`** for terms bounded by `B rⁿ`, `r = m/(m+1)`. -/
+def psumT (a : Nat → Cx) (B m : Nat) (z : Cx)
+    (hT : ∀ n, R.Le (norm (a n * pow z n)) (R.ofQ (mq B * qpw (rad m) n))) : Cx :=
+  (radSeq a B m z hT).lim
+
+theorem psumT_spec {a : Nat → Cx} {B m : Nat} {z : Cx}
+    (hT : ∀ n, R.Le (norm (a n * pow z n)) (R.ofQ (mq B * qpw (rad m) n)))
+    (k N : Nat) (hN : radμ B m k ≤ N) :
+    R.Le (norm (psumN a z N + -psumT a B m z hT)) (R.ofQ (invSucc k + invSucc k)) :=
+  (radSeq a B m z hT).lim_spec k N hN
+
+/-- **The sum does not depend on the bound used**: any two term bounds give the same value. -/
+theorem psumT_eqv {a : Nat → Cx} {B B' m m' : Nat} {z z' : Cx}
+    (hT : ∀ n, R.Le (norm (a n * pow z n)) (R.ofQ (mq B * qpw (rad m) n)))
+    (hT' : ∀ n, R.Le (norm (a n * pow z' n)) (R.ofQ (mq B' * qpw (rad m') n))) (h : Eqv z z') :
+    Eqv (psumT a B m z hT) (psumT a B' m' z' hT') :=
+  CauchySeq.lim_eqv _ _ (psumN_respects a h)
 
 /-- **`Σ aₙ zⁿ`** for `‖aₙ‖ ≤ B`, on `‖z‖ ≤ m/(m+1)`. -/
 def psumR (a : Nat → Cx) (B m : Nat) (hA : RadCoeffs a B) (z : Cx)
     (hz : R.Le (norm z) (R.ofQ (rad m))) : Cx :=
-  (radSeq a B m hA z hz).lim
+  psumT a B m z (term_bound_rad hA hz)
 
 theorem psumR_spec {a : Nat → Cx} {B m : Nat} (hA : RadCoeffs a B) {z : Cx}
     (hz : R.Le (norm z) (R.ofQ (rad m))) (k N : Nat) (hN : radμ B m k ≤ N) :
     R.Le (norm (psumN a z N + -psumR a B m hA z hz)) (R.ofQ (invSucc k + invSucc k)) :=
-  (radSeq a B m hA z hz).lim_spec k N hN
+  psumT_spec _ k N hN
 
 /-- **`Σ aₙ zⁿ` respects equality** (and does not depend on the radius proof). -/
 theorem psumR_respects {a : Nat → Cx} {B m : Nat} (hA : RadCoeffs a B) {z z' : Cx}
