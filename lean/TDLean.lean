@@ -1253,6 +1253,7 @@ import TDLean.Constructive.PiFacts
 import TDLean.Constructive.TaylorLeft
 import TDLean.Constructive.Arctan
 import TDLean.Constructive.ArctanTan
+import TDLean.Constructive.ComplexLog
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1330,3 +1331,4 @@ import TDLean.Audit.ConstructiveWave29
 import TDLean.Audit.ConstructiveWave30
 import TDLean.Audit.ConstructiveWave31
 import TDLean.Audit.ConstructiveWave32
+import TDLean.Audit.ConstructiveWave33
