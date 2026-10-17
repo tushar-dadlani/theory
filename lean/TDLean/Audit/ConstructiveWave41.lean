@@ -6,7 +6,7 @@
 -/
 import TDLean.Constructive.CxTrig
 
-/-! ### Constructive ladder -- `cos z = ½ (e^{iz} + e^{−iz})`, `sin z`; derivatives; `sin² + cos² = 1`
+/-! ### Constructive ladder -- `cos`, `sin` on `ℂ`; derivatives; `sin² + cos² = 1`
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
