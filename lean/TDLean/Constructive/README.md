@@ -59,6 +59,7 @@ gcd-normalising step is a natural next refinement.
 | `TrigDeriv` | `trigω M k = 2C²(k+1)` (`C = Cbd (M+2)`) | `wquad` (`\|Σ_{n ≤ K+2} wₙ qⁿ/n! − w₀ − w₁q\| ≤ q² T_K(M)`); `cos_quad`, `sin_quad`; **`R.ofSeries_quad`** (a series' quadratic remainder, moved to the reals once); `R.ofSeries_abs_le`; `R.cos_rem : \|cos h − 1\| ≤ C\|h²\|`, `R.sin_rem : \|sin h − h\| ≤ C\|h²\|`; **`R.sin_hasDerivR : sin' = cos`**, **`R.cos_hasDerivR : cos' = −sin`** at real points, from the addition formulas |
 | `MVI` | `R.mvPt x y N i = x + (i/(N+1))(y − x)`, `R.mvStep`; `mvN M ω k = 2M(ω k + 1) + 1` (the number of steps, from the modulus) | `R.mvPt_bound` (convexity: the points stay in `[−M, M]`); `R.mvStep_small`; `R.mv_steps` (`\|F(pᵢ) − F x\| ≤ i(B + 1/(k+1))\|h\|`); **`R.mean_value_le : \|F y − F x\| ≤ B\|y − x\|`** for `F' = G`, `\|G\| ≤ B` on `[−M, M]`; **`R.const_of_deriv_zero`**; **`R.sin_lip`**, **`R.cos_lip`** |
 | `TrigId` | — | **`R.sin_two : sin 2x = 2 sin x cos x`**, **`R.cos_two`** (`cos² − sin²`), `R.cos_two_cos` (`2cos² − 1`), `R.cos_two_sin` (`1 − 2sin²`); **`R.cos_sub`**, **`R.sin_sub`** |
+| `Pi` | `pzA` (left ends of a trisection of `[1, 2]` that keeps genuine signs `cos a ≥ 0 ≥ cos (a + w)`); **`R.piHalf`** (their limit); **`R.pi = 2 · π/2`** | `sinT_ge` (`sin q ≥ q − q³/6` on `[0, 2]`, alternating series); `R.mul_nonneg`, `R.mul_ge`; **`R.cos_slope`** (`cos p − cos (p+d) ≥ d/6` on `[1, 2]`, from `2 sin x sin y`); `R.ofSeries_ofQ_close`; `pzInv_all`, `pz_nest`; **`R.cos_piHalf : cos (π/2) = 0`**; `2 ≤ π ≤ 4`; **`cos π = −1`**, **`sin π = 0`**, `sin (x + π) = −sin x`, `cos (x + π) = −cos x`, **`R.sin_periodic`**, **`R.cos_periodic`**. `R.pi.seq 12 ≈ 3.1415926521` |
 | `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`**; **cotransitivity** `Lt.cotrans : x < y → (z : R) → x < z ⊕ z < y`, the constructive replacement for trichotomy, deciding one rational comparison at a computed index |
 
 ## What is avoided, and how
@@ -71,4 +72,4 @@ pitfall table in `TDLean/Core/README.md`).
 
 ## Next
 
-The list above is done. Possible directions: Taylor's theorem with remainder (`exp` already has one), `π` as a zero of `cos`, and complex numbers as pairs.
+The list above is done. Possible directions: Taylor's theorem with remainder (`exp` already has one), and complex numbers as pairs.

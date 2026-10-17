@@ -1246,6 +1246,7 @@ import TDLean.Constructive.TrigAdd
 import TDLean.Constructive.TrigDeriv
 import TDLean.Constructive.MVI
 import TDLean.Constructive.TrigId
+import TDLean.Constructive.Pi
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1316,3 +1317,4 @@ import TDLean.Audit.ConstructiveWave22
 import TDLean.Audit.ConstructiveWave23
 import TDLean.Audit.ConstructiveWave24
 import TDLean.Audit.ConstructiveWave25
+import TDLean.Audit.ConstructiveWave26
