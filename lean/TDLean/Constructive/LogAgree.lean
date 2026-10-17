@@ -106,7 +106,8 @@ theorem R.arctan_add_alg {u v t s : R} (hts : R.Eqv (t * s) (R.ofQ 1))
   have P2 : R.Le R.piHalf (R.ofQ (mq 2)) := R.piHalf_le_two
   generalize R.piHalf = P at hu hv u1 v1 sd0 cd0 P2 ⊢
   have hd : R.Le (R.abs (u + v + -P)) (R.ofQ (mq 4)) := by
-    refine R.le_trans (R.abs_le_of_both (u := u + v + -P) (B := P) ?_ ?_) (R.le_mq_up P2 (by decide))
+    refine R.le_trans (R.abs_le_of_both (u := u + v + -P) (B := P) ?_ ?_)
+      (R.le_mq_up P2 (by decide))
     · exact R.le_of_le_of_eqv (R.add_le_add (R.add_le_add hu hv) (R.le_refl _))
         (RE.eqv [P] (e1 := .add (.add (.var 0) (.var 0)) (.neg (.var 0))) (e2 := .var 0)
           fun v => by qring)
