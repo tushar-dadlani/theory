@@ -78,6 +78,7 @@ gcd-normalising step is a natural next refinement.
 | `ExpInjWide` | — | `sin (π − e) = sin e`, `π ≤ 16/5`; **`R.eqv_zero_of_sin_wide`** (`sin e = 0`, `\|e\| ≤ π − 1/(j+1)` give `e = 0`: one reading of `e` decides between the zeros near `0` and `π − e`); `R.eqv_zero_of_cis_one_wide` (`cis d = 1` on `\|d\| ≤ 2π − 2/(j+1)`, through `d/2`); **`Cx.exp_inj_wide`**: `exp` is injective on every strip of width `< 2π` |
 | `CxSeries` | **`Cx.CauchySeq`** (a modulus as data), **`Cx.CauchySeq.lim`** (part by part); `Cx.pow`, `Cx.psumN` (partial sums), `Cx.ExpCoeffs a B` (`‖aₙ‖ ≤ B/n!`); **`Cx.psum a z = Σ aₙ zⁿ`** on all of `ℂ` | `lim_spec` (within `2/(k+1)` from `μ k` on), `lim_eqv`; `‖zⁿ‖ ≤ Mⁿ`, `‖aₙ zⁿ‖ ≤ B Mⁿ/n!`; **`Cx.psum_close`** (`‖S_L − S_K‖ ≤ B Mᴷ/K!`, the tail of `exp`), the modulus `deg M (B (k+1))`; **`Cx.psum_spec`**, **`Cx.psum_respects`** |
 | `CxSeriesDeriv` | `Cx.natC`; `Cx.powRem z h n = (z+h)ⁿ⁺¹ − zⁿ⁺¹ − (n+1) zⁿ h`; **`Cx.dCoeffs a n = (n+1) aₙ₊₁`**; `Cx.psumRem` (the remainder of the partial sums) | `powRem_succ` (`Pₙ₊₂ = (z+h) Pₙ₊₁ + (n+1) zⁿ h²`), **`powRem_bound`** (`‖Pₙ₊₁‖ ≤ (2T)ⁿ⁺¹ ‖h‖²`); `psumRem_bound` (`≤ B T_{N+1}(2T) ‖h‖²`, uniformly in `N`); `dCoeffs_exp`; `psum_rem` (`≤ B C ‖h‖²`); **`Cx.psum_hasDeriv`: `(Σ aₙ zⁿ)' = Σ (n+1) aₙ₊₁ zⁿ`** on `‖z‖ ≤ M` |
+| `CxExpSeries` | **`Cx.ecoef n = 1/n!`**; **`Cx.expS z = Σ zⁿ/n!`** | **`Cx.const_of_deriv_zero`** (`F' = 0` on `‖z‖ ≤ M` gives `F c = F 0`, along `t ↦ t c`); `CauchySeq.lim_const`; `psum_coeff`, `psum_at_zero`, `psum_norm` (`‖Σ aₙ zⁿ‖ ≤ B C + 2`); `ecoef_d` (`(n+1)/(n+1)! = 1/n!`); `expS_hasDeriv` (`f' = f`); `expS_mul_hasDeriv_zero` (`(f · exp (−z))' = 0`); **`Cx.exp_eqv_expS`: `exp z = Σ zⁿ/n!`** on all of `ℂ` |
 | `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`**; **cotransitivity** `Lt.cotrans : x < y → (z : R) → x < z ⊕ z < y`, the constructive replacement for trichotomy, deciding one rational comparison at a computed index |
 
 ## What is avoided, and how
@@ -90,4 +91,4 @@ pitfall table in `TDLean/Core/README.md`).
 
 ## Next
 
-The list above is done. Possible directions: `exp z = Σ zⁿ/n!` in `ℂ` (a Cauchy product, and the even and odd terms giving `cos`, `sin`), and series with a finite radius.
+The list above is done. Possible directions: series with a finite radius, and the even and odd terms of `Σ zⁿ/n!` giving `cos`, `sin`.
