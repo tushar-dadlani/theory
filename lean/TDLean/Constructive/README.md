@@ -71,6 +71,7 @@ gcd-normalising step is a natural next refinement.
 | `ArcSin` | **`R.sqrtP y = exp (½ log y)`** (`y > 0`); **`R.arcsin x = arctan (x/√(1 − x²))`**, **`R.arccos x = π/2 − arcsin x`** (`1 − x² > 0`) | `(√y)² = y`, `√y > 0`, `R.sqrtP_of_sq` (`√(c²) = c` for `c ≥ 0`); `cos (arcsin x) = √(1 − x²)`; **`sin (arcsin x) = x`**; **`cos (arccos x) = x`**, `sin (arccos x) = √(1 − x²)`; **`R.arcsin_sin : arcsin (sin y) = y`** for `cos y > 0`, `\|y\| ≤ 2` |
 | `LogExp` | **`Cx.logUp z = ½ log \|z\|² + i (π/2 − arctan (re/im))`** on `im z > 0`; **`Cx.logDown z = conj (logUp (conj z))`** on `im z < 0` (with `Cx.log`: all of `ℂ ∖ (−∞, 0]`) | `R.exp_sq_norm` (`\|exp w\|² = exp (2 re w)`), `R.div_exp_eq_tan`; **`Cx.log_exp : log (exp w) = w`** for `\|im w\| ≤ 2`, `cos (im w) > 0`; **`Cx.exp_logUp`**, `Cx.exp_conj`, **`Cx.exp_logDown`** |
 | `LogAgree` | — | **`R.arctan_nonneg`** (`arctan t ≥ 0` for `t ≥ 0`, by the comparison mean value inequality with `F = G = arctan`); `R.arctan_add_alg`; **`R.arctan_add_inv : arctan (b/a) + arctan (a/b) = π/2`** for `a, b > 0`; **`Cx.log_eqv_logUp`** (on `re z > 0`, `im z > 0`), **`Cx.log_eqv_logDown`** (on `re z > 0`, `im z < 0`): the three logarithms agree where they overlap |
+| `ExpInj` | — | `cosT_ge3` (`cos q ≥ 1 − q²/2 + q⁴/24 − q⁶/720` on `[0, 2]`, alternating), `cosT3_ge`; **`R.cos_ge_real : cos t ≥ −9/20`** on `[−2, 2]`; `R.eqv_zero_of_mul_pos`; `R.triple_cos` (`(c − 1)(2c + 1)² = 0`), `R.triple_sin`; **`R.eqv_zero_of_cis_one`** (`cis d = 1`, `\|d\| ≤ 6` give `d = 0`, through `d/3`); **`Cx.exp_inj`**: `exp w₁ = exp w₂` with `\|im w₁ − im w₂\| ≤ 6` gives `w₁ = w₂` |
 | `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`**; **cotransitivity** `Lt.cotrans : x < y → (z : R) → x < z ⊕ z < y`, the constructive replacement for trichotomy, deciding one rational comparison at a computed index |
 
 ## What is avoided, and how
@@ -83,4 +84,4 @@ pitfall table in `TDLean/Core/README.md`).
 
 ## Next
 
-The list above is done. Possible directions: `exp` injective on strips of width `2π`, complex derivatives, and power series in `ℂ`.
+The list above is done. Possible directions: `exp` injective on strips of any width `< 2π` (finer angle divisions), complex derivatives, and power series in `ℂ`.
