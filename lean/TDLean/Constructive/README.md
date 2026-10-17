@@ -58,6 +58,7 @@ gcd-normalising step is a natural next refinement.
 | `TrigAdd` | `nim n = −Im(iⁿ)`; **`Series.neg`**; `Series.Bdd` (bounded by `Cbd M` on `\|q\| ≤ M`) | `re_add_w : re i re j − im i im j = re(i+j)`, `im_add_w`; `add_tri` (a weighted Cauchy triangle is the weighted sum at `a + b`), `add_rat`; `cos_add_small`, `sin_add_small`; **`R.ofSeries_add`** (an addition formula for any five series from its rational version); **`R.cos_add : cos (x+y) = cos x cos y − sin x sin y`**, **`R.sin_add : sin (x+y) = sin x cos y + cos x sin y`** |
 | `TrigDeriv` | `trigω M k = 2C²(k+1)` (`C = Cbd (M+2)`) | `wquad` (`\|Σ_{n ≤ K+2} wₙ qⁿ/n! − w₀ − w₁q\| ≤ q² T_K(M)`); `cos_quad`, `sin_quad`; **`R.ofSeries_quad`** (a series' quadratic remainder, moved to the reals once); `R.ofSeries_abs_le`; `R.cos_rem : \|cos h − 1\| ≤ C\|h²\|`, `R.sin_rem : \|sin h − h\| ≤ C\|h²\|`; **`R.sin_hasDerivR : sin' = cos`**, **`R.cos_hasDerivR : cos' = −sin`** at real points, from the addition formulas |
 | `MVI` | `R.mvPt x y N i = x + (i/(N+1))(y − x)`, `R.mvStep`; `mvN M ω k = 2M(ω k + 1) + 1` (the number of steps, from the modulus) | `R.mvPt_bound` (convexity: the points stay in `[−M, M]`); `R.mvStep_small`; `R.mv_steps` (`\|F(pᵢ) − F x\| ≤ i(B + 1/(k+1))\|h\|`); **`R.mean_value_le : \|F y − F x\| ≤ B\|y − x\|`** for `F' = G`, `\|G\| ≤ B` on `[−M, M]`; **`R.const_of_deriv_zero`**; **`R.sin_lip`**, **`R.cos_lip`** |
+| `TrigId` | — | **`R.sin_two : sin 2x = 2 sin x cos x`**, **`R.cos_two`** (`cos² − sin²`), `R.cos_two_cos` (`2cos² − 1`), `R.cos_two_sin` (`1 − 2sin²`); **`R.cos_sub`**, **`R.sin_sub`** |
 | `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`**; **cotransitivity** `Lt.cotrans : x < y → (z : R) → x < z ⊕ z < y`, the constructive replacement for trichotomy, deciding one rational comparison at a computed index |
 
 ## What is avoided, and how
@@ -70,4 +71,4 @@ pitfall table in `TDLean/Core/README.md`).
 
 ## Next
 
-The list above is done. Possible directions: Taylor's theorem with remainder (`exp` already has one), the double-angle formulas, `π` as a zero of `cos`, and complex numbers as pairs.
+The list above is done. Possible directions: Taylor's theorem with remainder (`exp` already has one), `π` as a zero of `cos`, and complex numbers as pairs.
