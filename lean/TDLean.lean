@@ -1263,6 +1263,7 @@ import TDLean.Constructive.CxDeriv
 import TDLean.Constructive.CxRules
 import TDLean.Constructive.CxTrig
 import TDLean.Constructive.ExpInjWide
+import TDLean.Constructive.CxSeries
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1350,3 +1351,4 @@ import TDLean.Audit.ConstructiveWave39
 import TDLean.Audit.ConstructiveWave40
 import TDLean.Audit.ConstructiveWave41
 import TDLean.Audit.ConstructiveWave42
+import TDLean.Audit.ConstructiveWave43
