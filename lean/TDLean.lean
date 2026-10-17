@@ -1270,6 +1270,7 @@ import TDLean.Constructive.CxRadius
 import TDLean.Constructive.CxRescale
 import TDLean.Constructive.CxRadiusDeriv
 import TDLean.Constructive.CxZero
+import TDLean.Constructive.DirichletTerm
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1364,3 +1365,4 @@ import TDLean.Audit.ConstructiveWave46
 import TDLean.Audit.ConstructiveWave47
 import TDLean.Audit.ConstructiveWave48
 import TDLean.Audit.ConstructiveWave49
+import TDLean.Audit.ConstructiveWave50
