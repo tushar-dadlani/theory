@@ -14,6 +14,12 @@ def part(e, p):  # p = 0 re, 1 im
         return "(.const 1)" if p == 0 else "(.const 0)"
     if t == 'zero':
         return "(.const 0)"
+    if t == 'conj':
+        return part(e[1], 0) if p == 0 else f"(.neg {part(e[1], 1)})"
+    if t == 'ofR':  # ⟨x, 0⟩ for a real part x of a complex variable: ('ofR', a, q)
+        return part(e[1], e[2]) if p == 0 else "(.const 0)"
+    if t == 'c':  # a complex constant given by its two RE parts
+        return e[1] if p == 0 else e[2]
     if t == 'add':
         return f"(.add {part(e[1],p)} {part(e[2],p)})"
     if t == 'neg':
@@ -37,10 +43,10 @@ def wrap(text, first, indent, width=98):
     lines.append(cur)
     return "\n".join(lines)
 
-def eqv_proof(names, lhs, rhs, indent="    "):
+def eqv_proof(names, lhs, rhs, indent="    ", tac=None):
     """Lean term proving Cx.Eqv lhs rhs for complex variables `names`."""
     vs = ", ".join(f"{n}.re, {n}.im" for n in names)
-    tac = "fun v => by qring"
+    tac = tac or "fun v => by qring"
     out = []
     for p in (0, 1):
         e1 = wrap(f"(e1 := {part(lhs,p)})", indent + "  ", len(indent) + 4)
