@@ -54,6 +54,7 @@ gcd-normalising step is a natural next refinement.
 | `Fast` | **`Q.norm`** (lowest terms, by `Nat.gcd`), `tmN`, `tayN` (normalised at every step); **`R.expN`**, **`R.logN`** | `Q.norm_eqv`, `tayN_eqv`; **`R.expN_eqv : expN x = exp x`**; `lgPN_eq` (the fast test makes the same decisions), **`R.logSeqN_eq`** (`logN` is literally the sequence of `log`), `R.logN_eqv`. `(R.expN (R.ofQ 1)).seq 100000` is instant; `(R.logN (R.ofQ 2) _).seq 1000 ≈ 0.693147` in about 15 s |
 | `Series` | **`Series`** (rational approximations with `exp`'s tail bound `M^K/K!` and a uniform Lipschitz bound `C`); **`R.ofSeries S x`** (the function on `R`, as `exp` is built); `expSeries` | regularity, **`R.ofSeries_respects`** — proved once for every series |
 | `Trig` | `sgn k t = (−1)^k t`; `cosT`, `sinT` (signed Taylor sums from the `exp` terms); `cosSeries`, `sinSeries`; **`R.cos`**, **`R.sin`**; fast `R.cosN`, `R.sinN` | tails from `exp`'s (`\|cosT_L − cosT_K\| + T_{2K}(M) ≤ T_{2L}(M)`), Lipschitz `≤ T_{2K}(M) \|a − b\|`; `R.cos_respects`, `R.sin_respects`; **`cos 0 = 1`, `sin 0 = 0`, `cos (−x) = cos x`, `sin (−x) = −sin x`**; `R.cosN_eqv`, `R.sinN_eqv`. `sin 1 ≈ 0.841471`, `cos 1 ≈ 0.540302`, `cos 3 ≈ −0.989992` at precision 1000, instantly |
+| `Pyth` | `re n = Re(iⁿ)`, `im n = Im(iⁿ)` (weights by `n mod 4`); `pyE` (the degree for a target precision) | `re_im_mul : re i re j + im i im j = re(i+j)(−1)ʲ`; `cosT_sum`, `sinT_sum` (the weighted sums); **`tri_eq_one`** (the Cauchy triangle of `C² + S²` is exactly `1`, via the binomial `tm_add` at `q + (−q)`); `dom_prod_err` (the product error for any coefficients dominated by `Mⁿ/n!`); `pyth_rat`, `pyth_small`; **`R.pyth : sin² x + cos² x = 1`** |
 | `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`**; **cotransitivity** `Lt.cotrans : x < y → (z : R) → x < z ⊕ z < y`, the constructive replacement for trichotomy, deciding one rational comparison at a computed index |
 
 ## What is avoided, and how
@@ -66,4 +67,4 @@ pitfall table in `TDLean/Core/README.md`).
 
 ## Next
 
-The list above is done. Possible directions: Taylor's theorem with remainder (`exp` already has one), the mean value inequality, the addition formulas and `sin² + cos² = 1` (a signed Cauchy product), `sin' = cos`, and complex numbers as pairs.
+The list above is done. Possible directions: Taylor's theorem with remainder (`exp` already has one), the mean value inequality, the addition formulas (the same weighted Cauchy product as `Pyth`), `sin' = cos`, and complex numbers as pairs.
