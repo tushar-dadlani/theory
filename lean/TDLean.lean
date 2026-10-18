@@ -1348,6 +1348,7 @@ import TDLean.Constructive.CxZetaLog
 import TDLean.Constructive.CxPrimorial
 import TDLean.Constructive.CxZetaLip
 import TDLean.Constructive.CxZeroFree
+import TDLean.Constructive.CxTermwise
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1514,3 +1515,4 @@ import TDLean.Audit.ConstructiveWave118
 import TDLean.Audit.ConstructiveWave119
 import TDLean.Audit.ConstructiveWave120
 import TDLean.Audit.ConstructiveWave121
+import TDLean.Audit.ConstructiveWave122
