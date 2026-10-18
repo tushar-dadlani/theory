@@ -35,7 +35,7 @@ theorem Q.steps_eqv (N : Nat) (p q : Q) :
 
 /-- **`|∫ₚ^q f| ≤ C |q − p|`** for `|f| ≤ C`, `C` real. -/
 theorem R.integral_abs_le_R {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f M ω) {C : R}
-    (hC : R.Le (R.ofQ 0) C)
+    (_hC : R.Le (R.ofQ 0) C)
     (hB : ∀ y, R.Le (R.abs y) (R.ofQ (mq M)) → R.Le (R.abs (f y)) C) {p q : Q}
     (hp : Q.Le (Q.abs p) (mq M)) (hq : Q.Le (Q.abs q) (mq M)) :
     R.Le (R.abs (R.integral hf hp hq)) (C * R.ofQ (Q.abs (q - p))) :=
