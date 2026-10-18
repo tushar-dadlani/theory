@@ -1328,6 +1328,7 @@ import TDLean.Constructive.CxHoloFam
 import TDLean.Constructive.CxNewmanW
 import TDLean.Constructive.CxNewmanGlobal
 import TDLean.Constructive.CxNewmanKernel
+import TDLean.Constructive.CxRealPow
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1477,3 +1478,4 @@ import TDLean.Audit.ConstructiveWave101
 import TDLean.Audit.ConstructiveWave102
 import TDLean.Audit.ConstructiveWave103
 import TDLean.Audit.ConstructiveWave104
+import TDLean.Audit.ConstructiveWave105
