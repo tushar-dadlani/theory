@@ -1314,6 +1314,9 @@ import TDLean.Constructive.CxPsiHolo
 import TDLean.Constructive.CxCIFHolo
 import TDLean.Constructive.CxRDeriv
 import TDLean.Constructive.CxThetaHolo
+import TDLean.Constructive.CxHoloCalc
+import TDLean.Constructive.CxNewmanApart
+import TDLean.Constructive.CxNewmanG
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1451,3 +1454,6 @@ import TDLean.Audit.ConstructiveWave89
 import TDLean.Audit.ConstructiveWave90
 import TDLean.Audit.ConstructiveWave91
 import TDLean.Audit.ConstructiveWave92
+import TDLean.Audit.ConstructiveWave93
+import TDLean.Audit.ConstructiveWave94
+import TDLean.Audit.ConstructiveWave95
