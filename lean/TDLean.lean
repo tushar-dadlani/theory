@@ -1341,6 +1341,7 @@ import TDLean.Constructive.CxNewmanEst
 import TDLean.Constructive.CxNewmanSplit
 import TDLean.Constructive.CxNewmanBound
 import TDLean.Constructive.CxNewmanConv
+import TDLean.Constructive.CxPNT
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1500,3 +1501,4 @@ import TDLean.Audit.ConstructiveWave111
 import TDLean.Audit.ConstructiveWave112
 import TDLean.Audit.ConstructiveWave113
 import TDLean.Audit.ConstructiveWave114
+import TDLean.Audit.ConstructiveWave115
