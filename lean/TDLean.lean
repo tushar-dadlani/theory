@@ -1308,6 +1308,7 @@ import TDLean.Constructive.CxHoloDeriv
 import TDLean.Constructive.CxClamp
 import TDLean.Constructive.CxZetaHolo
 import TDLean.Constructive.CxDerivRulesD
+import TDLean.Constructive.CxLogDerivHolo
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1439,3 +1440,4 @@ import TDLean.Audit.ConstructiveWave83
 import TDLean.Audit.ConstructiveWave84
 import TDLean.Audit.ConstructiveWave85
 import TDLean.Audit.ConstructiveWave86
+import TDLean.Audit.ConstructiveWave87
