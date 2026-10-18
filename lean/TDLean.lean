@@ -1302,6 +1302,7 @@ import TDLean.Constructive.CxCauchy
 import TDLean.Constructive.CxCauchyCore
 import TDLean.Constructive.CxFourier
 import TDLean.Constructive.CxGeom
+import TDLean.Constructive.CxTaylor
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1427,3 +1428,4 @@ import TDLean.Audit.ConstructiveWave77
 import TDLean.Audit.ConstructiveWave78
 import TDLean.Audit.ConstructiveWave79
 import TDLean.Audit.ConstructiveWave80
+import TDLean.Audit.ConstructiveWave81
