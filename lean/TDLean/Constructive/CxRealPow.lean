@@ -130,8 +130,8 @@ theorem lg_rem {m : Nat} (hm : 2 ≤ m) (k : Nat) {x h : R} (hx : R.Le (R.abs x)
     (hh : R.Le (R.abs h) (R.ofQ (mq 1))) (hs : R.Le (R.abs h) (R.ofQ (invSucc (lgω m k)))) :
     R.Le (R.abs (lg m (x + h) + -lg m x + -(R.invC 0 (uarg m x) * h)))
       (R.ofQ (invSucc k) * R.abs h) := by
-  have hx2 : R.Le (R.abs x) (R.ofQ (mq 2)) := R.le_trans hx (R.ofQ_le (by unfold Q.Le mq ofInt;
-    decide))
+  have hx2 : R.Le (R.abs x) (R.ofQ (mq 2)) :=
+    R.le_trans hx (R.ofQ_le (by unfold Q.Le mq ofInt; decide))
   have hxh2 : R.Le (R.abs (x + h)) (R.ofQ (mq 2)) :=
     R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add hx hh) (R.le_of_eqv (RE.eqv []
       (e1 := .add (.const (mq 1)) (.const (mq 1))) (e2 := .const (mq 2)) fun v => by qr2)))
