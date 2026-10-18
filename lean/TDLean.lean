@@ -1291,6 +1291,7 @@ import TDLean.Constructive.CxLambdaSeries
 import TDLean.Constructive.CxPathsAgree
 import TDLean.Constructive.CxPrimePowers
 import TDLean.Constructive.CxRHalf
+import TDLean.Constructive.CxZetaDerivAgree
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1405,3 +1406,4 @@ import TDLean.Audit.ConstructiveWave66
 import TDLean.Audit.ConstructiveWave67
 import TDLean.Audit.ConstructiveWave68
 import TDLean.Audit.ConstructiveWave69
+import TDLean.Audit.ConstructiveWave70
