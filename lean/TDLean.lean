@@ -1332,6 +1332,9 @@ import TDLean.Constructive.CxRealPow
 import TDLean.Constructive.CxTailTerm
 import TDLean.Constructive.CxTailBound
 import TDLean.Constructive.CxTailSum
+import TDLean.Constructive.CxIntHolo
+import TDLean.Constructive.CxTruncHolo
+import TDLean.Constructive.CxNewmanHead
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1484,3 +1487,4 @@ import TDLean.Audit.ConstructiveWave104
 import TDLean.Audit.ConstructiveWave105
 import TDLean.Audit.ConstructiveWave106
 import TDLean.Audit.ConstructiveWave107
+import TDLean.Audit.ConstructiveWave108
