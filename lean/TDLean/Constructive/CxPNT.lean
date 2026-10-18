@@ -402,11 +402,17 @@ theorem sq_ge1 {L : Nat} (hL1 : 1 ≤ L) : (1 : Int) ≤ (L : Int) * L := by
   rw [Int.natCast_mul, Int.natCast_mul] at h
   exact h
 
-/-- **The upper bound**: `θ(N) ≤ N + 2⌊N/(D+1)⌋` for all large `N`. -/
-theorem theta_upper (D : Nat) : ∃ N0, ∀ N, N0 ≤ N →
+/-- The threshold of the upper bound. -/
+def NU (D : Nat) : Nat := nC (64 * (D + 1) * (D + 1)) + 3 + 2 * (D + 1)
+
+/-- **The upper bound**: `θ(N) ≤ N + 2⌊N/(D+1)⌋` for `N ≥ NU D`. -/
+theorem theta_upper (D : Nat) : ∀ N, NU D ≤ N →
     R.Le (R.theta N) (R.ofQ (mq (N + 2 * (N / (D + 1))))) := by
-  obtain ⟨n0, hc⟩ := tsum_cauchy (64 * (D + 1) * (D + 1))
-  refine ⟨n0 + 3 + 2 * (D + 1), fun N hN => R.le_of_not_lt fun hlt => ?_⟩
+  have hc := tsum_cauchy (64 * (D + 1) * (D + 1))
+  intro N hN
+  unfold NU at hN
+  generalize nC (64 * (D + 1) * (D + 1)) = n0 at hc hN
+  refine R.le_of_not_lt fun hlt => ?_
   obtain ⟨L, hL⟩ : ∃ L, L = N / (D + 1) := ⟨_, rfl⟩
   rw [← hL] at hlt
   obtain ⟨hL1, hLN, hNL, _⟩ := floor_facts (by omega) (by omega) hL
@@ -452,11 +458,17 @@ theorem theta_upper (D : Nat) : ∃ N0, ∀ N, N0 ≤ N →
   ring_nf at hQ ⊢
   exact hQ
 
-/-- **The lower bound**: `θ(N) ≥ N − 2⌊N/(D+2)⌋` for all large `N`. -/
-theorem theta_lower (D : Nat) : ∃ N0, ∀ N, N0 ≤ N →
+/-- The threshold of the lower bound. -/
+def NL (D : Nat) : Nat := 2 * (nC (64 * (D + 2) * (D + 2)) + 3) + 2 * (D + 2)
+
+/-- **The lower bound**: `θ(N) ≥ N − 2⌊N/(D+2)⌋` for `N ≥ NL D`. -/
+theorem theta_lower (D : Nat) : ∀ N, NL D ≤ N →
     R.Le (R.ofQ (mq (N - 2 * (N / (D + 2))))) (R.theta N) := by
-  obtain ⟨n0, hc⟩ := tsum_cauchy (64 * (D + 2) * (D + 2))
-  refine ⟨2 * (n0 + 3) + 2 * (D + 2), fun N hN => R.le_of_not_lt fun hlt => ?_⟩
+  have hc := tsum_cauchy (64 * (D + 2) * (D + 2))
+  intro N hN
+  unfold NL at hN
+  generalize nC (64 * (D + 2) * (D + 2)) = n0 at hc hN
+  refine R.le_of_not_lt fun hlt => ?_
   obtain ⟨L, hL⟩ : ∃ L, L = N / (D + 2) := ⟨_, rfl⟩
   rw [← hL] at hlt
   obtain ⟨hL1, hLN, hNL, hDL⟩ := floor_facts (by omega) (by omega) hL
@@ -514,14 +526,12 @@ theorem theta_lower (D : Nat) : ∃ N0, ∀ N, N0 ≤ N →
   exact hQ
 
 /-- **The prime number theorem** (Chebyshev's form, with the modulus `D`):
-  `|θ(N) − N| ≤ 2⌊N/(D+2)⌋` for all large `N`, i.e. `θ(N) ~ N`. -/
-theorem pnt_theta (D : Nat) : ∃ N0, ∀ N, N0 ≤ N →
+  `|θ(N) − N| ≤ 2⌊N/(D+2)⌋` for `N ≥ NU (D+1) + NL D` (explicit), i.e. `θ(N) ~ N`. -/
+theorem pnt_theta (D : Nat) : ∀ N, NU (D + 1) + NL D ≤ N →
     R.Le (R.abs (R.theta N + -R.ofQ (mq N))) (R.ofQ (mq (2 * (N / (D + 2))))) := by
-  obtain ⟨N1, h1⟩ := theta_upper (D + 1)
-  obtain ⟨N2, h2⟩ := theta_lower D
-  refine ⟨N1 + N2, fun N hN => ?_⟩
-  have hu := h1 N (by omega)
-  have hl := h2 N (by omega)
+  intro N hN
+  have hu := theta_upper (D + 1) N (by omega)
+  have hl := theta_lower D N (by omega)
   obtain ⟨A, hA⟩ : ∃ A, A = N / (D + 2) := ⟨_, rfl⟩
   have hA' : N / (D + 1 + 1) = A := hA.symm
   rw [hA'] at hu

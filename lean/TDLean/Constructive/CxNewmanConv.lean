@@ -214,13 +214,52 @@ theorem quarter_sum (k : Nat) : Q.Eqv (invSucc (3 * k + 2) + (invSucc (3 * k + 2
     invSucc (6 * k + 5)) + invSucc (6 * k + 5)) (invSucc k) := by
   unfold Q.Eqv invSucc; simp only [add_num, add_den, Int.natCast_mul]; push_cast; ring
 
+/-! ## An explicit bound of `g̃` on Newman's rectangle -/
+
+theorem npow_ball {B n : Nat} {s : Cx} (hs : Ball B s) :
+    R.Le (norm (npow s n)) (R.ofQ (mq (2 * eB (B * R.bound (R.lnat n))))) :=
+  norm_exp_ball (bd_neg (bd_mul hs (ofRL_bd _)))
+
+/-- The bound of `J` on the disk. -/
+abbrev JB (B : Nat) (c : Cx) (L : R) : Nat :=
+  R.bound L * (2 * eB (jBB B c L)) + R.bound L * (2 * eB (jBB B c L))
+
+theorem J_ball {B : Nat} (c : Cx) (L : R) {s : Cx} (hs : Ball B s) :
+    R.Le (norm (J c L s)) (R.ofQ (mq (JB B c L))) :=
+  intI01_bd (jint_ucω c L s) fun τ _ => jint_ball hs c L τ
+
+/-- The bound of the head on the disk. -/
+abbrev hdB (B : Nat) : Nat :=
+  R.bound (R.lnat 1) * (2 * eB (B * R.bound (R.lnat 1))) *
+      JB B (ofR (R.ofQ 0)) (R.lnat 2 + -R.lnat 1) + JB B (-ofR (R.ofQ 1)) (R.lnat 2)
+
+theorem hd_ball {B : Nat} {s : Cx} (hs : Ball B s) : R.Le (norm (hd s)) (R.ofQ (mq (hdB B))) :=
+  bd_add (bd_mul (bd_mul (ofRL_bd _) (npow_ball hs)) (J_ball _ _ hs)) (bd_neg (J_ball _ _ hs))
+
+/-- **An explicit bound of `g̃ = g − hd`** on Newman's rectangle. -/
+abbrev gHB (T X : Nat) : Nat := (rQB (nwReg T X) + nRB + 1) * (2 * (1 + 1)) + hdB (nM T X)
+
+theorem gH_bd {T X : Nat} {s : Cx} (hs : (nwR T X).In s) :
+    R.Le (norm (gH T X s)) (R.ofQ (mq (gHB T X))) :=
+  bd_add (gTot_bd T X s) (bd_neg (hd_ball (nw_ball hs)))
+
+/-- The bound used at precision `1/(k+1)`. -/
+abbrev BGk (k : Nat) : Nat := gHB (Tk k) (Tk k + 1)
+
+/-- **The explicit threshold** for `‖g̃(1) − tsum(1, n)‖ ≤ 1/(k+1)`. -/
+def nC (k : Nat) : Nat :=
+  Tk k + (24 * BGk k * (6 * k + 6) + 1) ^ (4 * (24 * BGk k * (3 * k + 3)) + 3 + 1) +
+    (4 * (Tk k + 1) * (2 * BGk k * (2 * (nwE (Tk k) + 1) + (Tk k + 2))) * (6 * k + 6) + 1) ^
+      (nwE (Tk k) + 1)
+
 /-- **Newman at `s = 1`**: for `T = T(k)` and all large `n`, `‖g̃(1) − tsum(1, n)‖ ≤ 1/(k+1)`. -/
-theorem tsum_close (k : Nat) : ∃ n0, ∀ n, n0 ≤ n →
+theorem tsum_close (k : Nat) : ∀ n, nC k ≤ n →
     R.Le (norm (gH (Tk k) (Tk k + 1) (ctr 1 0) + -tsum (ctr 1 0) n)) (R.ofQ (invSucc k)) := by
-  obtain ⟨_, _, BG, _, _, hb, _⟩ := holo_gH (Tk k) (Tk k + 1)
-  refine ⟨Tk k + (24 * BG * (6 * k + 6) + 1) ^ (4 * (24 * BG * (3 * k + 3)) + 3 + 1) +
-    (4 * (Tk k + 1) * (2 * BG * (2 * (nwE (Tk k) + 1) + (Tk k + 2))) * (6 * k + 6) + 1) ^
-      (nwE (Tk k) + 1), fun n hn => ?_⟩
+  intro n hn
+  unfold nC at hn
+  generalize hBG : BGk k = BG at hn
+  have hb : ∀ z, (nwR (Tk k) (Tk k + 1)).In z → R.Le (norm (gH (Tk k) (Tk k + 1) z))
+      (R.ofQ (mq BG)) := fun z hz => hBG ▸ gH_bd hz
   have hTn : Tk k ≤ n := by omega
   have nb := newman_bound (Tk k) n (24 * BG * (3 * k + 3)) BG hTn (fun z hz => hb z hz)
   have rb := rhs_le (Tk k) n (24 * BG * (3 * k + 3)) BG
@@ -300,11 +339,11 @@ theorem sub2_alg (G A B : Cx) : Eqv (A + -B) ((G + -B) + -(G + -A)) :=
     fun v => by qring⟩
 
 /-- **`∫₃^{n+3} (θ(u) − u)/u² du` is a Cauchy sequence.** -/
-theorem tsum_cauchy (k : Nat) : ∃ n0, ∀ n m, n0 ≤ n → n0 ≤ m →
+theorem tsum_cauchy (k : Nat) : ∀ n m, nC k ≤ n → nC k ≤ m →
     R.Le (norm (tsum (ctr 1 0) n + -tsum (ctr 1 0) m))
       (R.ofQ (invSucc k) + R.ofQ (invSucc k)) := by
-  obtain ⟨n0, h⟩ := tsum_close k
-  refine ⟨n0, fun n m hn hm => ?_⟩
+  have h := tsum_close k
+  intro n m hn hm
   exact R.le_of_eqv_of_le (norm_respects (sub2_alg (gH (Tk k) (Tk k + 1) (ctr 1 0)) _ _))
     (R.le_trans (norm_add_le _ _) (R.add_le_add (h m hm) (R.le_of_eqv_of_le (norm_neg _)
       (h n hn))))

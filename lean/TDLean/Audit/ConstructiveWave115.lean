@@ -50,3 +50,19 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.Constructive.Cx.pnt_theta' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pnt_theta
+
+/-- info: 'TDLean.Constructive.Cx.npow_ball' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.Cx.npow_ball
+
+/-- info: 'TDLean.Constructive.Cx.J_ball' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.Cx.J_ball
+
+/-- info: 'TDLean.Constructive.Cx.hd_ball' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.Cx.hd_ball
+
+/-- info: 'TDLean.Constructive.Cx.gH_bd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.Cx.gH_bd
