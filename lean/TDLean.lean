@@ -1323,6 +1323,10 @@ import TDLean.Constructive.CxRectInt
 import TDLean.Constructive.CxRectCauchy
 import TDLean.Constructive.CxWinding
 import TDLean.Constructive.CxRectCIF
+import TDLean.Constructive.CxZetaApart
+import TDLean.Constructive.CxHoloFam
+import TDLean.Constructive.CxNewmanW
+import TDLean.Constructive.CxNewmanGlobal
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1468,3 +1472,6 @@ import TDLean.Audit.ConstructiveWave97
 import TDLean.Audit.ConstructiveWave98
 import TDLean.Audit.ConstructiveWave99
 import TDLean.Audit.ConstructiveWave100
+import TDLean.Audit.ConstructiveWave101
+import TDLean.Audit.ConstructiveWave102
+import TDLean.Audit.ConstructiveWave103
