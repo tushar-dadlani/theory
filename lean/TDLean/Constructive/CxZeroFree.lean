@@ -340,46 +340,49 @@ abbrev zQ (T : Nat) : Nat := 40 * Kb1 (zS T) * zM
 /-- `G` with `Q² · S < 2^G`. -/
 abbrev zG (T : Nat) : Nat := Nat.log2 (zQ T * zQ T * zS T) + 1
 
-/-- **The explicit admissible bit length** `a = 2^{G+40}`, `G ≈ log₂ T`, so `a = O(log T)` up
-  to the constant `2^40` and the polynomial factors in `G`. -/
-abbrev zA (T : Nat) : Nat := 2 ^ (zG T + 40)
+/-- **The explicit admissible bit length** `a = 128 (G + 8)`, `G ≈ log₂(Q² S) = O(log T)`:
+  so `a = O(log T)` and the region has width `1/(X+1)` with `X = O(a⁹) = O(log⁹ T)`. -/
+abbrev zA (T : Nat) : Nat := 128 * (zG T + 8)
 
 theorem pow_two_ge (c : Nat) : c ≤ 2 ^ c := Nat.le_of_lt (Nat.lt_two_pow_self)
 
+/-- `128 z ≤ 2^{7z}` for `z ≥ 1`. -/
+theorem lin_le_pow {z : Nat} (hz : 1 ≤ z) : 128 * z ≤ 2 ^ (7 * z) := by
+  have h1 : z ≤ 2 ^ (z - 1) := by have := @Nat.lt_two_pow_self (z - 1); omega
+  have h2 : 2 ^ (z - 1) ≤ 2 ^ (7 * z - 7) := Nat.pow_le_pow_right (by omega) (by omega)
+  have e : 2 ^ (7 * z) = 2 ^ 7 * 2 ^ (7 * z - 7) := by
+    rw [← Nat.pow_add]; congr 1; omega
+  rw [e]; have : 2 ^ 7 = 128 := rfl; rw [this]
+  exact Nat.mul_le_mul_left 128 (Nat.le_trans h1 h2)
+
 theorem zA_good (T : Nat) : zGood T (zA T) := by
-  obtain ⟨c, hc⟩ : ∃ c, c = zG T + 40 := ⟨_, rfl⟩
-  obtain ⟨a, ha⟩ : ∃ a, a = 2 ^ c := ⟨_, rfl⟩
-  have hzA : zA T = a := by rw [ha, hc]
+  obtain ⟨z, hz⟩ : ∃ z, z = zG T + 8 := ⟨_, rfl⟩
+  obtain ⟨a, ha⟩ : ∃ a, a = 128 * z := ⟨_, rfl⟩
+  have hzA : zA T = a := by rw [ha, hz]
   rw [hzA]
-  have hc1 : 1 ≤ c := by omega
-  have ha1 : 1 ≤ a := by rw [ha]; exact Nat.one_le_two_pow
-  have hca : c ≤ a := by rw [ha]; exact pow_two_ge c
-  -- `Q² S < 2^G`
+  have hz1 : 1 ≤ z := by omega
+  have ha1 : 1 ≤ a := by omega
   have hQ1 : 1 ≤ zQ T := by
     unfold zQ zM
     have := eN1_ge2
     exact Nat.mul_pos (Nat.mul_pos (by omega) (by unfold Kb1; omega))
       (Nat.mul_pos (Nat.mul_pos (by omega) (Nat.pow_pos (by omega))) (Nat.pow_pos (by omega)))
   have hS0 : 1 ≤ zS T := by unfold zS; omega
-  have hQS : zQ T * zQ T * zS T < 2 ^ zG T :=
-    Nat.lt_log2_self
-  -- `G + 18 c ≤ 2^c`
-  have hcc := sq_le_pow2 c (by omega)
-  have hGc : zG T + 18 * c ≤ c * c := by
-    have : (zG T + 40) * c ≤ c * c := Nat.mul_le_mul_right c (by omega)
-    have e : (zG T + 40) * c = zG T * c + 40 * c := by ring
-    have : zG T ≤ zG T * c := Nat.le_mul_of_pos_right _ hc1
-    omega
-  have hpow : 2 ^ (zG T + 18 * c) ≤ 2 ^ a := Nat.pow_le_pow_right (by omega) (by omega)
-  have e18 : 2 ^ (zG T + 18 * c) = 2 ^ zG T * a ^ 18 := by
-    rw [Nat.pow_add, ha, ← Nat.pow_mul, Nat.mul_comm c 18]
+  have hQS : zQ T * zQ T * zS T < 2 ^ zG T := Nat.lt_log2_self
+  have hGz : 2 ^ zG T ≤ 2 ^ z := Nat.pow_le_pow_right (by omega) (by omega)
+  -- `a¹⁸ ≤ 2^{126 z}`
+  have h18 : a ^ 18 ≤ 2 ^ (126 * z) := by
+    have := Nat.pow_le_pow_left (ha ▸ lin_le_pow hz1) 18
+    rw [← Nat.pow_mul] at this
+    have e : 7 * z * 18 = 126 * z := by ring
+    rw [e] at this; exact this
+  have hfin : 2 ^ z * 2 ^ (126 * z) ≤ 2 ^ a := by
+    rw [← Nat.pow_add]; exact Nat.pow_le_pow_right (by omega) (by omega)
   have hS1 : zS T ≤ zQ T * zQ T * zS T := Nat.le_mul_of_pos_left _ (Nat.mul_pos hQ1 hQ1)
-  have hGa : zG T ≤ a := Nat.le_trans (by omega) hca
-  have hGpow : 2 ^ zG T ≤ 2 ^ a := Nat.pow_le_pow_right (by omega) hGa
+  have hza : 2 ^ z ≤ 2 ^ a := Nat.pow_le_pow_right (by omega) (by omega)
   refine ⟨?_, ?_, a_le_zX ha1, zL_pos a⟩
-  · have := Nat.one_le_two_pow (n := a); omega
-  · -- `(4 K₁ (4(X+1)+1) + 1)² ≤ Q² a¹⁸ ≤ 2^a`
-    have hX := zX_le ha1
+  · omega
+  · have hX := zX_le ha1
     have hK : 1 ≤ Kb1 (zS T) := by unfold Kb1; omega
     have hM : 1 ≤ zM := by
       unfold zM; have := eN1_ge2
@@ -396,9 +399,10 @@ theorem zA_good (T : Nat) : zGood T (zA T) := by
       rw [e2, e3]; omega
     have hsq := Nat.pow_le_pow_left hbase (1 + 1)
     have e : (zQ T * a ^ 9) ^ (1 + 1) = zQ T * zQ T * a ^ 18 := by ring
-    have hQ2 : zQ T * zQ T * a ^ 18 ≤ 2 ^ zG T * a ^ 18 := by
-      have : zQ T * zQ T ≤ zQ T * zQ T * zS T := Nat.le_mul_of_pos_right _ (by unfold zS; omega)
-      exact Nat.mul_le_mul_right _ (by omega)
+    have hQQ : zQ T * zQ T ≤ 2 ^ z := by
+      have : zQ T * zQ T ≤ zQ T * zQ T * zS T := Nat.le_mul_of_pos_right _ hS0
+      omega
+    have hm := Nat.mul_le_mul hQQ h18
     have := Nat.one_le_two_pow (n := a)
     omega
 
