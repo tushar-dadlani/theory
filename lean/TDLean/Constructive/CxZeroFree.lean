@@ -267,6 +267,151 @@ theorem zero_free {T a : Nat} (hg : zGood T a) {σ t : R}
   exact zero_free_core (A := a + 1) hSN hNK' rfl rfl rfl hL1 (by omega) (by unfold zS; omega)
     (lnat_bits_le1 a) (lip_le a) (logb_le a) ht1 htT hσ1 hσ2 hs hS
 
+/-! ## An explicit admissible bit length -/
+
+theorem eN1_ge2 : 2 ≤ eN1 := by
+  have h1 := R.one_add_le_exp (t := R.ofQ 1) (R.ofQ_le (by unfold Q.Le; decide))
+  have h2 : R.Le (R.ofQ (mq 2)) (R.ofQ (mq eN1)) :=
+    R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq 2)) (e2 := .add (.const 1) (.const 1))
+      fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; decide)) (R.le_trans h1 e_le)
+  have h3 := R.ofQ_le_reflect h2
+  unfold Q.Le mq ofInt at h3; simp only at h3; omega
+
+/-- The constant of `X ≤ M a⁹`. -/
+abbrev zM : Nat := 16 * 20 ^ 4 * 9 * eN1 ^ 5 * (zB + 2) ^ 3
+
+theorem zL_le {a : Nat} (ha : 1 ≤ a) : zL a ≤ 20 * eN1 * (a * a) := by
+  have h : 2 * a * (a + 1) + 4 * (a + 1) + 8 ≤ 20 * (a * a) := by
+    have h1 : a ≤ a * a := Nat.le_mul_self a
+    have e : 2 * a * (a + 1) = 2 * (a * a) + 2 * a := by ring
+    omega
+  have := Nat.mul_le_mul_left eN1 h
+  have e : eN1 * (20 * (a * a)) = 20 * eN1 * (a * a) := by ring
+  unfold zL; omega
+
+theorem zD_le {a : Nat} (ha : 1 ≤ a) : zD a ≤ 9 * eN1 * a := by
+  have h2 := eN1_ge2
+  have h : eN1 * (2 * (1 + a) + 4) = 2 * (eN1 * a) + 6 * eN1 := by ring
+  have h3 : eN1 ≤ eN1 * a := Nat.le_mul_of_pos_right _ ha
+  have e : 9 * eN1 * a = 9 * (eN1 * a) := by ring
+  unfold zD; omega
+
+theorem zX_le {a : Nat} (ha : 1 ≤ a) : zX a ≤ zM * a ^ 9 := by
+  have hL := Nat.pow_le_pow_left (zL_le ha) 4
+  have hD := zD_le ha
+  have h1 : zX a ≤ 16 * (20 * eN1 * (a * a)) ^ 4 * (zB + 2) ^ 3 * (9 * eN1 * a) := by
+    unfold zX lX
+    exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left 16 hL) (Nat.le_refl _)) hD
+  have e : 16 * (20 * eN1 * (a * a)) ^ 4 * (zB + 2) ^ 3 * (9 * eN1 * a) = zM * a ^ 9 := by
+    unfold zM; ring
+  omega
+
+theorem zL_pos (a : Nat) : 1 ≤ zL a := by
+  have := eN1_ge2
+  have h : 8 ≤ 2 * a * (a + 1) + 4 * (a + 1) + 8 := by omega
+  have := Nat.mul_le_mul this h
+  unfold zL; omega
+
+theorem a_le_zX {a : Nat} (ha : 1 ≤ a) : a + 1 ≤ 4 * zX a + 4 := by
+  have hL : a ≤ zL a := by
+    have := eN1_ge2
+    have h : a ≤ 2 * a * (a + 1) + 4 * (a + 1) + 8 := by
+      have : a ≤ a * (a + 1) := Nat.le_mul_of_pos_right _ (by omega)
+      have e : 2 * a * (a + 1) = 2 * (a * (a + 1)) := by ring
+      omega
+    have := Nat.mul_le_mul (show 1 ≤ eN1 by omega) h
+    unfold zL; omega
+  have hp := zL_pos a
+  have h4 : zL a ≤ zL a ^ 4 := by
+    have : zL a ^ 4 = zL a * zL a ^ 3 := by ring
+    rw [this]; exact Nat.le_mul_of_pos_right _ (Nat.pow_pos hp)
+  have hD : 1 ≤ zD a := by unfold zD; omega
+  have hB : 1 ≤ (zB + 2) ^ 3 := Nat.pow_pos (by omega)
+  have hX : zL a ^ 4 ≤ zX a := by
+    unfold zX lX
+    have e : 16 * zL a ^ 4 * (zB + 2) ^ 3 * zD a = zL a ^ 4 * (16 * (zB + 2) ^ 3 * zD a) := by
+      ring
+    rw [e]; exact Nat.le_mul_of_pos_right _ (Nat.mul_pos (Nat.mul_pos (by omega) hB) hD)
+  omega
+
+/-- The constant of `(4 K₁ (k+1) + 1)² ≤ Q² a¹⁸`. -/
+abbrev zQ (T : Nat) : Nat := 40 * Kb1 (zS T) * zM
+
+/-- `G` with `Q² · S < 2^G`. -/
+abbrev zG (T : Nat) : Nat := Nat.log2 (zQ T * zQ T * zS T) + 1
+
+/-- **The explicit admissible bit length** `a = 2^{G+40}`, `G ≈ log₂ T`, so `a = O(log T)` up
+  to the constant `2^40` and the polynomial factors in `G`. -/
+abbrev zA (T : Nat) : Nat := 2 ^ (zG T + 40)
+
+theorem pow_two_ge (c : Nat) : c ≤ 2 ^ c := Nat.le_of_lt (Nat.lt_two_pow_self)
+
+theorem zA_good (T : Nat) : zGood T (zA T) := by
+  obtain ⟨c, hc⟩ : ∃ c, c = zG T + 40 := ⟨_, rfl⟩
+  obtain ⟨a, ha⟩ : ∃ a, a = 2 ^ c := ⟨_, rfl⟩
+  have hzA : zA T = a := by rw [ha, hc]
+  rw [hzA]
+  have hc1 : 1 ≤ c := by omega
+  have ha1 : 1 ≤ a := by rw [ha]; exact Nat.one_le_two_pow
+  have hca : c ≤ a := by rw [ha]; exact pow_two_ge c
+  -- `Q² S < 2^G`
+  have hQ1 : 1 ≤ zQ T := by
+    unfold zQ zM
+    have := eN1_ge2
+    exact Nat.mul_pos (Nat.mul_pos (by omega) (by unfold Kb1; omega))
+      (Nat.mul_pos (Nat.mul_pos (by omega) (Nat.pow_pos (by omega))) (Nat.pow_pos (by omega)))
+  have hS0 : 1 ≤ zS T := by unfold zS; omega
+  have hQS : zQ T * zQ T * zS T < 2 ^ zG T :=
+    Nat.lt_log2_self
+  -- `G + 18 c ≤ 2^c`
+  have hcc := sq_le_pow2 c (by omega)
+  have hGc : zG T + 18 * c ≤ c * c := by
+    have : (zG T + 40) * c ≤ c * c := Nat.mul_le_mul_right c (by omega)
+    have e : (zG T + 40) * c = zG T * c + 40 * c := by ring
+    have : zG T ≤ zG T * c := Nat.le_mul_of_pos_right _ hc1
+    omega
+  have hpow : 2 ^ (zG T + 18 * c) ≤ 2 ^ a := Nat.pow_le_pow_right (by omega) (by omega)
+  have e18 : 2 ^ (zG T + 18 * c) = 2 ^ zG T * a ^ 18 := by
+    rw [Nat.pow_add, ha, ← Nat.pow_mul, Nat.mul_comm c 18]
+  have hS1 : zS T ≤ zQ T * zQ T * zS T := Nat.le_mul_of_pos_left _ (Nat.mul_pos hQ1 hQ1)
+  have hGa : zG T ≤ a := Nat.le_trans (by omega) hca
+  have hGpow : 2 ^ zG T ≤ 2 ^ a := Nat.pow_le_pow_right (by omega) hGa
+  refine ⟨?_, ?_, a_le_zX ha1, zL_pos a⟩
+  · have := Nat.one_le_two_pow (n := a); omega
+  · -- `(4 K₁ (4(X+1)+1) + 1)² ≤ Q² a¹⁸ ≤ 2^a`
+    have hX := zX_le ha1
+    have hK : 1 ≤ Kb1 (zS T) := by unfold Kb1; omega
+    have hM : 1 ≤ zM := by
+      unfold zM; have := eN1_ge2
+      exact Nat.mul_pos (Nat.mul_pos (by omega) (Nat.pow_pos (by omega))) (Nat.pow_pos (by omega))
+    have ha9 : 1 ≤ a ^ 9 := Nat.one_le_pow _ _ ha1
+    have hbase : 4 * Kb1 (zS T) * (zk a + 1) + 1 ≤ zQ T * a ^ 9 := by
+      have hMa : 1 ≤ zM * a ^ 9 := Nat.mul_pos hM ha9
+      have h1 : zk a + 1 ≤ 9 * (zM * a ^ 9) := by unfold zk; omega
+      have h2 := Nat.mul_le_mul_left (Kb1 (zS T)) h1
+      have hP : 1 ≤ Kb1 (zS T) * (zM * a ^ 9) := Nat.mul_pos hK hMa
+      have e1 : Kb1 (zS T) * (9 * (zM * a ^ 9)) = 9 * (Kb1 (zS T) * (zM * a ^ 9)) := by ring
+      have e2 : 4 * Kb1 (zS T) * (zk a + 1) = 4 * (Kb1 (zS T) * (zk a + 1)) := by ring
+      have e3 : zQ T * a ^ 9 = 40 * (Kb1 (zS T) * (zM * a ^ 9)) := by unfold zQ; ring
+      rw [e2, e3]; omega
+    have hsq := Nat.pow_le_pow_left hbase (1 + 1)
+    have e : (zQ T * a ^ 9) ^ (1 + 1) = zQ T * zQ T * a ^ 18 := by ring
+    have hQ2 : zQ T * zQ T * a ^ 18 ≤ 2 ^ zG T * a ^ 18 := by
+      have : zQ T * zQ T ≤ zQ T * zQ T * zS T := Nat.le_mul_of_pos_right _ (by unfold zS; omega)
+      exact Nat.mul_le_mul_right _ (by omega)
+    have := Nat.one_le_two_pow (n := a)
+    omega
+
+/-- **The zero-free region, explicit**: for `1 ≤ |t| ≤ T` and
+  `1 − 1/(4X+4) ≤ σ ≤ 1` with `X = zX (zA T) = O(log⁹ T)`, `|ζ(σ+it)| ≥ L/(4X+4)`. -/
+theorem zero_free_explicit {T : Nat} {σ t : R}
+    (ht1 : R.Le (R.ofQ 1) (R.abs t)) (htT : R.Le (R.abs t) (R.ofQ (mq T)))
+    (hσ1 : R.Le (R.ofQ 1 + -R.ofQ (invSucc (4 * zX (zA T) + 3))) σ) (hσ2 : R.Le σ (R.ofQ 1))
+    (hs : ZStrip 1 ⟨σ, t⟩) (hS : R.Le (norm (⟨σ, t⟩ : Cx)) (R.ofQ (mq (zS T)))) :
+    R.Le (R.ofQ (mq (zL (zA T)) * invSucc (4 * zX (zA T) + 3)))
+      (norm (zetaC 1 (zS T) ⟨σ, t⟩ hs hS (apart1 ht1))) :=
+  zero_free (zA_good T) ht1 htT hσ1 hσ2 hs hS
+
 end Cx
 
 end TDLean.Constructive
