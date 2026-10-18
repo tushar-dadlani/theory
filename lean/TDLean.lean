@@ -1345,6 +1345,7 @@ import TDLean.Constructive.CxPNT
 import TDLean.Constructive.CxPNTPi
 import TDLean.Constructive.CxRH
 import TDLean.Constructive.CxZetaLog
+import TDLean.Constructive.CxPrimorial
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1508,3 +1509,4 @@ import TDLean.Audit.ConstructiveWave115
 import TDLean.Audit.ConstructiveWave116
 import TDLean.Audit.ConstructiveWave117
 import TDLean.Audit.ConstructiveWave118
+import TDLean.Audit.ConstructiveWave119
