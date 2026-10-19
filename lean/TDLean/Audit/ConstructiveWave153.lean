@@ -1,6 +1,6 @@
 /-
   TDLean.Audit.ConstructiveWave153 -- axiom guards for: Constructive ladder --
-  the argument principle for rectangles: integrality.
+  the argument principle for rectangles: integrality, and no zeros gives no winding.
 
   Part of the roll-call in TDLean/Audit.lean (see its header); a separate
   module so that adding it does not re-elaborate the existing guards.
@@ -62,3 +62,7 @@ import TDLean.Constructive.CxArgPrin
 /-- info: 'TDLean.Constructive.Cx.arg_int' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.arg_int
+
+/-- info: 'TDLean.Constructive.Cx.arg_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.Cx.arg_zero

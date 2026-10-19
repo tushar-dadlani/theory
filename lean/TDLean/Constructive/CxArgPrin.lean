@@ -182,6 +182,25 @@ theorem arg_int : ∃ n : Int, Eqv (rint (fun z => F' z * inv (F z) ⟨c, hlow z
     (eqv_trans (mul_respects (eqv_refl _) c11) (eqv_trans Sl (eqv_symm c12)))
   exact exp_one_int (cancel_apart ⟨c, hlow _⟩ T)
 
+
+include hF hFe hF'e hB hB' hM1 in
+/-- **No zeros, no winding**: if `F'` is differentiable on the rectangle too, `∮_{∂r} F'/F = 0`. -/
+theorem arg_zero {F'' : Cx → Cx} {ω2 : Nat → Nat} {B'' : Nat}
+    (hD2 : HasDerivOnD r.In (fun z _ => F' z) (fun z _ => F'' z) ω2)
+    (hB'' : ∀ z, R.Le (norm (F'' z)) (R.ofQ (mq B''))) :
+    Eqv (rint (fun z => F' z * inv (F z) ⟨c, hlow z⟩) r hG hM) (ofR (R.ofQ 0)) := by
+  have hI := invD (D := r.In) hF (fun z _ => hB' z) (fun z _ => hlow z)
+  have b1 : ∀ z (_ : r.In z), R.Le (norm (inv (F z) ⟨c, hlow z⟩)) (R.ofQ (mq (2 * (c + 1)))) :=
+    fun z _ => norm_inv_le (F z) ⟨c, hlow z⟩
+  have b2 : ∀ z (_ : r.In z), R.Le (norm (-(F' z * (inv (F z) ⟨c, hlow z⟩ * inv (F z) ⟨c, hlow z⟩))))
+      (R.ofQ (mq (B' * (2 * (c + 1) * (2 * (c + 1)))))) := fun z _ =>
+    bd_neg (bd_mul (hB' z) (bd_mul (norm_inv_le (F z) ⟨c, hlow z⟩) (norm_inv_le (F z) ⟨c, hlow z⟩)))
+  have hP := mulD (BF := B') (BF' := B'') (BG := 2 * (c + 1)) (BG' := B' * (2 * (c + 1) * (2 * (c + 1))))
+    hD2 hI (fun z _ => hB' z) (fun z _ => hB'' z) b1 b2
+  exact eqv_trans (rint_congr _ _ _ _ fun _ _ => eqv_refl _)
+    (rect_cauchy (F := fun z => F' z * inv (F z) ⟨c, hlow z⟩) (fun e => G_resp hFe hF'e hlow e) hG hP hM1 r
+      (fun _ h => h) hM)
+
 end
 
 end Cx
