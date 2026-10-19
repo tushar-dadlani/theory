@@ -143,3 +143,27 @@ core instances (`Nat.decidableForallFin`, `List.decidableBAll`).
 A removal *search* procedure (removal is supplied, not found).
 Cardinality invariance is now proved without mathlib (`CountingCore`), using `propext` and
 `Quot.sound`; a fully axiom-free (L0) proof would need to avoid `omega` as well.
+
+## Division and addition (`DivAddCore.lean`, `DivAdd.lean`)
+
+A second formulation of division in which **multiplication is not a primitive**: dividing `A` by
+`D` is `A ≅ D ⊕ D ⊕ ⋯ ⊕ D ⊕ R`, `q + 1` joined copies of `D` (`copies D q`) and a remainder that
+is smaller than `D` (a removal of `R` from `D`). It uses only `join` and removal certificates, no
+`grid`; the quotient is "how many copies". Primes are defined in the same terms: `IsPrimeDA A`
+says `A` has at least two points and no matching onto two or more copies of a collection with at
+least two points. `DivAddCore` imports no mathlib and is **axiom-free (L0)**, including the
+kernel-checked certificates `13 = 5 + 5 + 3`, `10 = 5 + 5` and `3 ÷ 5`.
+
+| Result | Statement | Tier |
+|---|---|---|
+| `count_copies` | `q + 1` copies of `D` have `(q+1)·D` points | L0 |
+| `thirteenSubFive`, `thirteen_sub_five` | `13 = 5 + 5 + 3` as a certificate | L0 |
+| `copiesGrid`, `gridCopies` | `q + 1` copies of `D` match the grid `line q × D`, and `Q × D` matches `Q.count` copies | L1 (no choice) |
+| `SubDiv.toDivision`, `ofDivision` | the two certificate kinds convert into each other with the same counts | L1 (no choice) |
+| `SubDiv.count_eq`, `SubDiv.spec` | **every repeated-subtraction certificate computes `Nat`'s `/` and `%`**, proved from the counts directly (the grid route `Division.spec` uses choice; this one does not) | L1 (no choice) |
+| `subDivide`, `subDivide_spec` | a computable repeated-subtraction division for every `A`, `D` | L1 (no choice) |
+| `isPrimeDA_iff` | **primes in the division-and-addition view are the structural primes** `IsPrimeCollection` | L1 (no choice) |
+
+Next in this direction: the multiplicative side in exponent coordinates (from `factorise`):
+exact division as subtraction of exponent vectors, divisibility as coordinatewise `≤`, and the
+bridge "exact division in the subtraction view iff the exponent vectors dominate".
