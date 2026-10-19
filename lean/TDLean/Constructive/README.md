@@ -176,6 +176,8 @@ gcd-normalising step is a natural next refinement.
 | `CxLineTrunc` | — | the first pieces are `∫_0^{N+1} f` and `∫_{−(N+1)}^0 f` (`Cx.hpiece_dsum`, `Cx.hpiece_dsum_neg`); **`∫_ℝ f = lim ∫_{−N}^{N} f`** (`Cx.LInt_trunc`) |
 | `CxScale` | `qr p q` (`p/(q+1)`) | **rescaling** `r ∫ₐᵇ f(ru) du = ∫_{ra}^{rb} f` (`R.integral_scale`, `Cx.intI_scale`) and `r ∫_ℝ f(ru) du = ∫_ℝ f` (`Cx.LInt_scale`) for positive rationals |
 | `CxGaussShift` | `Cx.gF` (`e^{−az²}`), `Cx.gHl` (`u ↦ e^{−a(u+iy)²}`), `Cx.rG` | the Gaussian is Lipschitz on bounded sets and holomorphic (`Cx.gF_lip`, `Cx.gF_holo`); Cauchy on `[−N, N] × [0, b]` (`Cx.gauss_rect`) with small vertical sides (`Cx.vert_bound`, `Cx.vexp_small`); **`∫_ℝ e^{−a(u+ib)²} du = ∫_ℝ e^{−au²} du`** for rational `b > 0` (`Cx.gauss_shift`) |
+| `CxFejerPrep` | `Q.clampAB` | **comparison** `|∫ f| ≤ ∫ g` for `|f| ≤ g` (`R.integral_abs_le_int`); `sin t ≥ a/2` at real points of `[a, 1]` and of `[a, π − a]` (`R.sin_ge_half_real`, `R.sin_ge_mid`) |
+| `CxGaussFT` | `x = (p'+1)/(q+1)`, `a = πx`, `b = m/x`, `Cx.gC` (`e^{−πm²/x}`) | `e^{−au²} e(−mu) = e^{−ab²} e^{−a(u+ib)²}` (`Cx.gft_pt`); **the Fourier transform of the Gaussian at integers** `∫ e^{−πxu²} e^{−2πimu} du = e^{−πm²/x} ∫ e^{−πxu²} du` (`Cx.gauss_ft`) |
 | `Order` | `R.Le` (`xₙ ≤ yₙ + 2/(n+1)`), `R.Lt` (index `N` with `x_N + 2/(N+1) < y_N`, as data), `R.Apart` (`Lt x y ⊕ Lt y x`) | `≤` is a preorder whose symmetric part is `R.Eqv`; transitivity via a far index; `<` ⇒ `≤`; irreflexivity; apart ⇒ not equal; `0 < x` ⇒ `Pos x`; **`sqrt2_gt_one : 1 < √2`**; **cotransitivity** `Lt.cotrans : x < y → (z : R) → x < z ⊕ z < y`, the constructive replacement for trichotomy, deciding one rational comparison at a computed index |
 
 ## What is avoided, and how
