@@ -1358,6 +1358,7 @@ import TDLean.Constructive.CxLineShift
 import TDLean.Constructive.CxLineFull
 import TDLean.Constructive.CxLineReal
 import TDLean.Constructive.CxGammaScale
+import TDLean.Constructive.CxLineSeries
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1531,3 +1532,4 @@ import TDLean.Audit.ConstructiveWave125
 import TDLean.Audit.ConstructiveWave126
 import TDLean.Audit.ConstructiveWave127
 import TDLean.Audit.ConstructiveWave128
+import TDLean.Audit.ConstructiveWave129
