@@ -238,6 +238,14 @@ theorem gA_one : Eqv (gA 0 0) (ofR (R.ofQ 1)) := by
   rw [← hE] at n4
   exact eqv_of_norm_sub n4
 
+/-- **The `θ` transformation at rational squares**: for `r = (P+1)/(Qn+1)`,
+`r Σ_{n∈ℤ} e^{−πr²n²} = Σ_{m∈ℤ} e^{−πm²/r²}`. -/
+theorem theta_sq (P Qn : Nat) :
+    Eqv (ofR (R.ofQ (qr (P + 1) Qn)) * gPer (P * P + 2 * P) (Qn * Qn + 2 * Qn) (R.ofQ 0))
+      (gWW (P * P + 2 * P) (Qn * Qn + 2 * Qn)) :=
+  eqv_trans (mul_respects (eqv_refl _) (poisson _ _)) (eqv_trans (eqv_symm (mul_assoc _ _ _))
+    (eqv_trans (mul_respects (eqv_trans (gA_scale P Qn) gA_one) (eqv_refl _)) (one_mul_eqv' _)))
+
 end Cx
 
 end TDLean.Constructive
