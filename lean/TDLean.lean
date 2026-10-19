@@ -1379,6 +1379,7 @@ import TDLean.Constructive.CxFE3
 import TDLean.Constructive.CxFE4
 import TDLean.Constructive.CxIdentity
 import TDLean.Constructive.CxIdentity2
+import TDLean.Constructive.CxStripH
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1570,3 +1571,4 @@ import TDLean.Audit.ConstructiveWave143
 import TDLean.Audit.ConstructiveWave144
 import TDLean.Audit.ConstructiveWave145
 import TDLean.Audit.ConstructiveWave146
+import TDLean.Audit.ConstructiveWave147
