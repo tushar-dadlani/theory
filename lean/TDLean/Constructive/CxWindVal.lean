@@ -405,12 +405,12 @@ theorem wpt_edge (hI : ¬ WIn r (w.re.seq (wNN E B M)) (w.im.seq (wNN E B M)) (i
 /-- **The winding number of `∂r` around `w`**: `k ∈ {0, 1}` with `∮_{∂r} dz/(z − w) = 2πik`, `k = 1`
   exactly when `w` is inside. -/
 def wpt : {k : Nat // Eqv (rint (wkn w (wE E + 1)) r (wkn_ucs w (wE E + 1) (wbw hb)) hM) (c2pi * ofR (R.ofQ (mq k))) ∧
-    (k = 1 → r.In w) ∧ (k = 0 → ¬ r.In w)} :=
+    (k = 0 ∨ k = 1) ∧ (k = 1 → r.In w) ∧ (k = 0 → ¬ r.In w)} :=
   match (inferInstance : Decidable (WIn r (w.re.seq (wNN E B M)) (w.im.seq (wNN E B M)) (invSucc (wE E)))) with
-  | isTrue hI => ⟨1, (wpt_in hb hM hM1 hfar hI).1, fun _ => (wpt_in hb hM hM1 hfar hI).2, fun h => absurd h (by decide)⟩
+  | isTrue hI => ⟨1, (wpt_in hb hM hM1 hfar hI).1, Or.inr rfl, fun _ => (wpt_in hb hM hM1 hfar hI).2, fun h => absurd h (by decide)⟩
   | isFalse hI =>
     match (inferInstance : Decidable (WOut r (w.re.seq (wNN E B M)) (w.im.seq (wNN E B M)) (invSucc (wE E)))) with
-    | isTrue hO => ⟨0, (wpt_out hb hM hM1 hfar hO).1, fun h => absurd h (by decide), fun _ => (wpt_out hb hM hM1 hfar hO).2⟩
+    | isTrue hO => ⟨0, (wpt_out hb hM hM1 hfar hO).1, Or.inl rfl, fun h => absurd h (by decide), fun _ => (wpt_out hb hM hM1 hfar hO).2⟩
     | isFalse hO => False.elim (wpt_edge hfar hI hO)
 
 end Pt
