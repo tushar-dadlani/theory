@@ -1399,6 +1399,7 @@ import TDLean.Constructive.CxLog1p
 import TDLean.Constructive.CxStirR
 import TDLean.Constructive.CxStirTel
 import TDLean.Constructive.CxStirAsym
+import TDLean.Constructive.CxStirSer
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -1600,3 +1601,4 @@ import TDLean.Audit.ConstructiveWave158
 import TDLean.Audit.ConstructiveWave159
 import TDLean.Audit.ConstructiveWave160
 import TDLean.Audit.ConstructiveWave161
+import TDLean.Audit.ConstructiveWave162
