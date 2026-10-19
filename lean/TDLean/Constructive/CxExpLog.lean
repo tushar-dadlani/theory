@@ -117,9 +117,15 @@ theorem el_dec_alg (P G D E I g h : Cx) :
       (e1 := (.add (.var 1) (.neg (.add (.mul (.var 6) (.var 3)) (.mul (.var 7) (.var 2))))))
       (e2 := (.add (.add (.add (.add (.add (.var 1) (.neg (.var 3))) (.neg (.add (.mul (.var 4) (.var 13)) (.mul (.var 5) (.var 12))))) (.neg (.add (.mul (.add (.var 6) (.neg (.add (.const 1) (.var 8)))) (.var 3)) (.mul (.add (.var 7) (.neg (.add (.const 0) (.var 9)))) (.var 2))))) (.neg (.add (.mul (.add (.var 8) (.neg (.add (.mul (.var 10) (.var 12)) (.neg (.mul (.var 11) (.var 13)))))) (.var 3)) (.mul (.add (.var 9) (.neg (.add (.mul (.var 10) (.var 13)) (.mul (.var 11) (.var 12))))) (.var 2))))) (.add (.mul (.add (.var 4) (.neg (.add (.mul (.var 10) (.var 2)) (.neg (.mul (.var 11) (.var 3)))))) (.var 13)) (.mul (.add (.var 5) (.neg (.add (.mul (.var 10) (.var 3)) (.mul (.var 11) (.var 2))))) (.var 12))))) fun v => by qringc⟩
 
+/-- **A derivative along the rational interval `[a, b]`.** -/
+def HasDerivI (γ γ' : R → Cx) (a b : Q) (ω : Nat → Nat) : Prop :=
+  ∀ k (t t' : Q), Q.Le a t → Q.Le t t' → Q.Le t' b → Q.Le (t' + -t) (invSucc (ω k)) →
+    R.Le (norm (γ (R.ofQ t') + -γ (R.ofQ t) + -(γ' (R.ofQ t) * ofR (R.ofQ t' + -R.ofQ t))))
+      (R.ofQ (invSucc k) * R.abs (R.ofQ t' + -R.ofQ t))
+
 section
-variable {γ γ' : R → Cx} {M : Nat} {ωd ωg : Nat → Nat} {c B B' : Nat}
-  (hd : HasDerivRM γ γ' M ωd) (hγe : ∀ x y, R.Eqv x y → Eqv (γ x) (γ y))
+variable {γ γ' : R → Cx} {M : Nat} {ωd ωg : Nat → Nat} {c B B' : Nat} {aI bI : Q}
+  (hd : HasDerivI γ γ' aI bI ωd) (hγe : ∀ x y, R.Eqv x y → Eqv (γ x) (γ y))
   (hlow : ∀ t, R.Le (R.ofQ (invSucc c)) (norm (γ t)))
   (hB : ∀ t, R.Le (norm (γ t)) (R.ofQ (mq B))) (hB' : ∀ t, R.Le (norm (γ' t)) (R.ofQ (mq B')))
   (hgu : UCI (fun t => γ' t * inv (γ t) ⟨c, hlow t⟩) M ωg)
@@ -135,7 +141,7 @@ theorem lg_bd (t : R) : R.Le (norm (γ' t * inv (γ t) ⟨c, hlow t⟩)) (R.ofQ 
 include hd hγe hB hB' hge in
 /-- **The local step**: `‖γ(t') − e^{∫_t^{t'} γ'/γ} γ(t)‖ ≤ Δ(1 + 2B)/(K+1) + 4C²e^{2C}BΔ²`. -/
 theorem lstep (hM : 1 ≤ M) (K : Nat) {t t' : Q} (ht : Q.Le (Q.abs t) (mq M))
-    (ht' : Q.Le (Q.abs t') (mq M)) (htt : Q.Le t t') (hΔd : Q.Le (t' + -t) (invSucc (ωd K)))
+    (ht' : Q.Le (Q.abs t') (mq M)) (htt : Q.Le t t') (hat : Q.Le aI t) (htb : Q.Le t' bI) (hΔd : Q.Le (t' + -t) (invSucc (ωd K)))
     (hΔg : Q.Le (t' + -t) (invSucc (ωg K))) (hΔ1 : Q.Le (t' + -t) 1) :
     R.Le (norm (γ (R.ofQ t') + -(exp (intI _ hgu ht ht') * γ (R.ofQ t))))
       (R.ofQ ((t' + -t) * (invSucc K * mq (1 + 2 * B)) +
@@ -147,11 +153,7 @@ theorem lstep (hM : 1 ≤ M) (K : Nat) {t t' : Q} (ht : Q.Le (Q.abs t) (mq M))
     R.le_of_eqv_of_le (R.abs_respects hh) (R.le_of_eqv (R.abs_of_nonneg (R.ofQ_le hΔ0)))
   have hM1 : Q.Le (t' + -t) (mq M) := Q.le_trans hΔ1 (ofInt_le (Int.ofNat_le.2 hM))
   -- the four terms
-  have T1 := hd K (R.ofQ t) (R.ofQ t' + -R.ofQ t) (abs_ofQ_le ht) (R.le_trans hhabs (R.ofQ_le hM1))
-    (R.le_trans hhabs (R.ofQ_le hΔd))
-  have et : Eqv (γ (R.ofQ t + (R.ofQ t' + -R.ofQ t))) (γ (R.ofQ t')) :=
-    hγe _ _ (RE.eqv [R.ofQ t, R.ofQ t'] (e1 := .add (.var 0) (.add (.var 1) (.neg (.var 0))))
-      (e2 := .var 1) fun v => by qring)
+  have T1 := hd K t t' hat htt htb hΔd
   have T3 := int_dev hgu hge hM ht ht' htt hΔg
   have hI := intI_bound hgu ht ht' (ofInt_nonneg (elC c B')) fun y _ => lg_bd hlow hB' y
   have T2 := exp_rem_sharp (intI _ hgu ht ht')
@@ -185,7 +187,6 @@ theorem lstep (hM : 1 ≤ M) (K : Nat) {t t' : Q} (ht : Q.Le (Q.abs t) (mq M))
       (rexp_le_eB' hI2) (R.mul_nonneg (R.le_trans hn0 hI') (R.le_trans hn0 hI')) (R.exp_nonneg _))
   have hB0 : R.Le (R.ofQ 0) (R.ofQ (mq B)) := R.ofQ_le (ofInt_nonneg _)
   have n1 : R.Le (norm ((γ (R.ofQ t') + -G) + -(D * ofR (R.ofQ t' + -R.ofQ t)))) (R.ofQ (invSucc K * Δ)) :=
-    R.le_of_eqv_of_le (norm_respects (add_respects (add_respects (eqv_symm et) (eqv_refl _)) (eqv_refl _)))
       (R.le_trans T1 (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg K)) hhabs)
         (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (invSucc K)) (.const Δ)) (e2 := .const (invSucc K * Δ))
           fun _ => Q.eqv_refl _))))
@@ -303,13 +304,13 @@ theorem el_neg_alg (S I : Cx) : Eqv (-(S + I) + I) (-S) :=
       (e2 := (.neg (.var 1))) fun v => by qringc⟩
 
 section
-variable {γ γ' : R → Cx} {M : Nat} {ωd ωg : Nat → Nat} {c B B' : Nat}
-  (hd : HasDerivRM γ γ' M ωd) (hγe : ∀ x y, R.Eqv x y → Eqv (γ x) (γ y))
+variable {γ γ' : R → Cx} {M : Nat} {ωd ωg : Nat → Nat} {c B B' : Nat} {a b : Q}
+  (hd : HasDerivI γ γ' a b ωd) (hγe : ∀ x y, R.Eqv x y → Eqv (γ x) (γ y))
   (hlow : ∀ t, R.Le (R.ofQ (invSucc c)) (norm (γ t)))
   (hB : ∀ t, R.Le (norm (γ t)) (R.ofQ (mq B))) (hB' : ∀ t, R.Le (norm (γ' t)) (R.ofQ (mq B')))
   (hgu : UCI (fun t => γ' t * inv (γ t) ⟨c, hlow t⟩) M ωg)
   (hge : ∀ x y, R.Eqv x y → Eqv (γ' x * inv (γ x) ⟨c, hlow x⟩) (γ' y * inv (γ y) ⟨c, hlow y⟩))
-  {a b : Q} (hab : Q.Lt a b) (ha : Q.Le (Q.abs a) (mq M)) (hb : Q.Le (Q.abs b) (mq M))
+  (hab : Q.Lt a b) (ha : Q.Le (Q.abs a) (mq M)) (hb : Q.Le (Q.abs b) (mq M))
 
 /-- The `k`-th piece `∫_{t_k}^{t_{k+1}} γ'/γ`. -/
 def piece (N k : Nat) : Cx :=
@@ -405,7 +406,8 @@ theorem D_step (hM : 1 ≤ M) (K N : Nat) {k : Nat} (hk : k ≤ N)
         pΔ a b N * pΔ a b N * mq (elE2 c B B'))) := by
   have e := pt_step (a := a) (b := b) hk
   have ls := lstep hd hγe hlow hB hB' hgu hge hM K (pt_abs (Q.le_of_lt hab) ha hb N k)
-    (pt_abs (Q.le_of_lt hab) ha hb N (k + 1)) (Q.le_of_lt (pt_lt hab hk)) (Q.le_of_eqv_of_le (Q.eqv_symm e) hΔd)
+    (pt_abs (Q.le_of_lt hab) ha hb N (k + 1)) (Q.le_of_lt (pt_lt hab hk)) (pt_ge (Q.le_of_lt hab) N k)
+    (pt_le (Q.le_of_lt hab) N (k + 1)) (Q.le_of_eqv_of_le (Q.eqv_symm e) hΔd)
     (Q.le_of_eqv_of_le (Q.eqv_symm e) hΔg) (Q.le_of_eqv_of_le (Q.eqv_symm e) hΔ1)
   have hX := norm_exp_ball (bd_neg (psum_mq hlow hB' hgu hab ha hb N (n := k + 1) (by omega)))
   have ls' := R.le_trans ls (R.le_of_eqv (R.ofQ_eqv (Q.add_respects (Q.mul_respects e (Q.eqv_refl _))

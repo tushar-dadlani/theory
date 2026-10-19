@@ -51,6 +51,10 @@ import TDLean.Constructive.CxExpLog
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.el_dec_alg
 
+/-- info: 'TDLean.Constructive.Cx.HasDerivI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.Cx.HasDerivI
+
 /-- info: 'TDLean.Constructive.Cx.lg_bd' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.lg_bd
@@ -111,6 +115,10 @@ import TDLean.Constructive.CxExpLog
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.el_neg_alg
 
+/-- info: 'TDLean.Constructive.Cx.piece' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.Cx.piece
+
 /-- info: 'TDLean.Constructive.Cx.piece_sum' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.piece_sum
@@ -130,6 +138,10 @@ import TDLean.Constructive.CxExpLog
 /-- info: 'TDLean.Constructive.Cx.psum_mq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.psum_mq
+
+/-- info: 'TDLean.Constructive.Cx.Dk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.Cx.Dk
 
 /-- info: 'TDLean.Constructive.Cx.D_core' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -162,11 +174,3 @@ import TDLean.Constructive.CxExpLog
 /-- info: 'TDLean.Constructive.Cx.exp_logderiv' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.exp_logderiv
-
-/-- info: 'TDLean.Constructive.Cx.piece' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.piece
-
-/-- info: 'TDLean.Constructive.Cx.Dk' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.Dk
