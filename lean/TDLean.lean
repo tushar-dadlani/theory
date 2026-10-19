@@ -1386,6 +1386,7 @@ import TDLean.Constructive.Real
 
 -- Constructive ladder -- order and apartness
 import TDLean.Constructive.Order
+import TDLean.Constructive.CxGammaLeft
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -1574,3 +1575,4 @@ import TDLean.Audit.ConstructiveWave145
 import TDLean.Audit.ConstructiveWave146
 import TDLean.Audit.ConstructiveWave147
 import TDLean.Audit.ConstructiveWave148
+import TDLean.Audit.ConstructiveWave149
