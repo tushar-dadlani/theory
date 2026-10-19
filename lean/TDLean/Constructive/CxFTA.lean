@@ -169,11 +169,10 @@ theorem twoM_le {M : Nat} (hM : 1 ≤ M) : R.Le (R.ofQ (mq 2) * R.ofQ (mq M)) (R
   refine R.le_trans (R.le_of_eqv (mq_mul _ _)) (R.le_trans (R.ofQ_le (ofInt_le (Int.ofNat_le.2 ?_))) (R.le_of_eqv (R.eqv_symm (mq_mul _ _))))
   exact Nat.le_trans (Nat.le_mul_of_pos_right _ (by omega)) (Nat.le_refl _)
 
-/-- **The step bound**: `|w|²ⁿ ≤ M qⁱ` gives `‖w‖ ≤ 2M sⁱ`. -/
-theorem step_bound {w : Cx} {c0 : R} {n M i : Nat} (hn : 1 ≤ n) (hM : 1 ≤ M)
-    (hw : R.Le (R.pw (normSq w) n) c0) (hc : R.Le c0 (R.ofQ (mq M) * R.pw (R.ofQ (fq n)) i)) :
+/-- `|w|² ≤ M rⁱ` gives `‖w‖ ≤ 2M sⁱ`. -/
+theorem norm_le_of_fr {w : Cx} {n M i : Nat} (hn : 1 ≤ n) (hM : 1 ≤ M)
+    (h2 : R.Le (normSq w) (R.ofQ (mq M) * R.pw (R.ofQ (fr n)) i)) :
     R.Le (norm w) (R.ofQ (mq (2 * M)) * R.pw (R.ofQ (fs n)) i) := by
-  have h2 := sb_normSq hn hM hw hc
   have hM0 : R.Le (R.ofQ 0) (R.ofQ (mq M)) := R.ofQ_le (ofInt_nonneg _)
   have hr0 : R.Le (R.ofQ 0) (R.ofQ (fr n)) := R.ofQ_le (Q.le_of_lt (fr_pos hn))
   have hs0 : R.Le (R.ofQ 0) (R.ofQ (fs n)) := R.ofQ_le (Q.le_of_lt (fs_pos n))
@@ -193,6 +192,12 @@ theorem step_bound {w : Cx} {c0 : R} {n M i : Nat} (hn : 1 ≤ n) (hM : 1 ≤ M)
       (e2 := .mul (.mul (.const 1) (.mul (.const (mq (2 * M))) (.var 0))) (.mul (.const (mq (2 * M))) (.var 0)))
       fun v => by qringc
   exact R.le_of_pw_le (norm_nonneg w) (ofQ_qpw_pos (fs_pos n) (2 * M) i (by omega)) 1 h3
+
+/-- **The step bound**: `|w|²ⁿ ≤ M qⁱ` gives `‖w‖ ≤ 2M sⁱ`. -/
+theorem step_bound {w : Cx} {c0 : R} {n M i : Nat} (hn : 1 ≤ n) (hM : 1 ≤ M)
+    (hw : R.Le (R.pw (normSq w) n) c0) (hc : R.Le c0 (R.ofQ (mq M) * R.pw (R.ofQ (fq n)) i)) :
+    R.Le (norm w) (R.ofQ (mq (2 * M)) * R.pw (R.ofQ (fs n)) i) :=
+  norm_le_of_fr hn hM (sb_normSq hn hM hw hc)
 
 /-! ## Geometric sums -/
 
