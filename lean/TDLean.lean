@@ -1372,6 +1372,7 @@ import TDLean.Constructive.CxPoisson3
 import TDLean.Constructive.CxPoisson4
 import TDLean.Constructive.CxTheta1
 import TDLean.Constructive.CxTheta2
+import TDLean.Constructive.CxTheta3
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1557,3 +1558,4 @@ import TDLean.Audit.ConstructiveWave137
 import TDLean.Audit.ConstructiveWave138
 import TDLean.Audit.ConstructiveWave139
 import TDLean.Audit.ConstructiveWave140
+import TDLean.Audit.ConstructiveWave141
