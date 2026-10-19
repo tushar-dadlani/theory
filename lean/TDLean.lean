@@ -1365,6 +1365,7 @@ import TDLean.Constructive.CxScale
 import TDLean.Constructive.CxGaussShift
 import TDLean.Constructive.CxFejerPrep
 import TDLean.Constructive.CxGaussFT
+import TDLean.Constructive.CxFejer
 import TDLean.Constructive.Rat
 import TDLean.Constructive.Real
 
@@ -1543,3 +1544,4 @@ import TDLean.Audit.ConstructiveWave130
 import TDLean.Audit.ConstructiveWave131
 import TDLean.Audit.ConstructiveWave132
 import TDLean.Audit.ConstructiveWave133
+import TDLean.Audit.ConstructiveWave134
