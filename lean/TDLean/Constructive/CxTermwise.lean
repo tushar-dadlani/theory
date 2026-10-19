@@ -117,10 +117,10 @@ theorem dsum_trem (g1 g0 g' : Nat → Cx) (h : Cx) : ∀ N,
   | N + 1 => eqv_trans (tstep_alg _ _ _ _ _ _ _) (add_respects (dsum_trem g1 g0 g' h N) (eqv_refl _))
 
 section
-variable {D : Cx → Prop} (f f' : Nat → Cx → Cx) {K K' K2 j : Nat}
+variable {D : Cx → Prop} (f f' : Nat → Cx → Cx) {K K' K2 j m : Nat}
   (hf : ∀ s, D s → DBound (fun n => f n s) K j)
   (hf' : ∀ s, D s → DBound (fun n => f' n s) K' j)
-  (hrem : ∀ n s h, D s → D (s + h) → R.Le (norm h) (R.ofQ 1) →
+  (hrem : ∀ n s h, D s → D (s + h) → R.Le (norm h) (R.ofQ (invSucc m)) →
     R.Le (norm (f n (s + h) + -f n s + -(f' n s * h)))
       ((norm h * norm h * R.ofQ (mq K2)) * R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc j)) n))
 
@@ -131,8 +131,9 @@ def sF (s : Cx) (hs : D s) : Cx := dLim (fun n => f n s) (hf s hs)
 def sF' (s : Cx) (hs : D s) : Cx := dLim (fun n => f' n s) (hf' s hs)
 
 include hrem in
-/-- **The second-order remainder of a series**: `≤ K₂ (j+2) ‖h‖²` for `‖h‖ ≤ 1`. -/
-theorem series_rem {s h : Cx} (hs : D s) (hsh : D (s + h)) (hh : R.Le (norm h) (R.ofQ 1)) :
+/-- **The second-order remainder of a series**: `≤ K₂ (j+2) ‖h‖²` for `‖h‖ ≤ 1/(m+1)`. -/
+theorem series_rem {s h : Cx} (hs : D s) (hsh : D (s + h))
+    (hh : R.Le (norm h) (R.ofQ (invSucc m))) :
     R.Le (norm (sF f hf (s + h) hsh + -sF f hf s hs + -(sF' f' hf' s hs * h)))
       ((norm h * norm h * R.ofQ (mq K2)) * R.ofQ (mq (j + 2))) := by
   have hc : R.Le (R.ofQ 0) (norm h * norm h * R.ofQ (mq K2)) :=
@@ -149,7 +150,7 @@ theorem series_rem {s h : Cx} (hs : D s) (hsh : D (s + h)) (hh : R.Le (norm h) (
     R.le_of_eqv_of_le (norm_respects (dsum_trem _ _ _ h N)) hr
   have hB : R.Le (norm ((dsum (fun n => f' n s) N + -sF' f' hf' s hs) * h))
       (R.ofQ (invSucc k + invSucc k) * R.ofQ 1) :=
-    R.le_trans (norm_mul_le _ _) (rmul_le2 ed hh (R.ofQ_le (add_nonneg (invSucc_nonneg _)
+    R.le_trans (norm_mul_le _ _) (rmul_le2 ed (R.le_trans hh (R.ofQ_le (invSucc_le_one _))) (R.ofQ_le (add_nonneg (invSucc_nonneg _)
       (invSucc_nonneg _))) (norm_nonneg _))
   refine R.le_of_eqv_of_le (norm_respects (tsplit_alg _ _ _ _ (dsum (fun n => f n (s + h)) N)
     (dsum (fun n => f n s) N) (dsum (fun n => f' n s) N))) (R.le_trans (norm_add_le _ _)
@@ -165,13 +166,17 @@ theorem series_rem {s h : Cx} (hs : D s) (hsh : D (s + h)) (hh : R.Le (norm h) (
         Int.natCast_mul]; push_cast; ring
 
 include hrem in
-/-- **Term-by-term differentiation**: `(Σ fₙ)' = Σ fₙ'` on `D`, modulus `K₂(j+2)(k+1)`. -/
+/-- **Term-by-term differentiation**: `(Σ fₙ)' = Σ fₙ'` on `D`, modulus `K₂(j+2)(k+1) + m`
+  (the remainders are needed only for `‖h‖ ≤ 1/(m+1)`). -/
 theorem series_hasDeriv :
     HasDerivOnD D (fun s hs => sF f hf s hs) (fun s hs => sF' f' hf' s hs)
-      (fun k => K2 * (j + 2) * (k + 1)) := by
-  intro k s h hs hsh hh
+      (fun k => K2 * (j + 2) * (k + 1) + m) := by
+  intro k s h hs hsh hh'
   have hn := norm_nonneg h
-  have hh1 : R.Le (norm h) (R.ofQ 1) := R.le_trans hh (R.ofQ_le (invSucc_le_one _))
+  have hh1 : R.Le (norm h) (R.ofQ (invSucc m)) :=
+    R.le_trans hh' (R.ofQ_le (invSucc_anti (Nat.le_add_left _ _)))
+  have hh : R.Le (norm h) (R.ofQ (invSucc (K2 * (j + 2) * (k + 1)))) :=
+    R.le_trans hh' (R.ofQ_le (invSucc_anti (Nat.le_add_right _ _)))
   have r := series_rem f f' hf hf' hrem hs hsh hh1
   refine R.le_trans r ?_
   have hq : R.Le (norm h * R.ofQ (mq (K2 * (j + 2)))) (R.ofQ (invSucc k)) :=
