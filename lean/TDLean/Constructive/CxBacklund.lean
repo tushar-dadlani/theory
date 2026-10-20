@@ -5,7 +5,9 @@
   * **one piece** (`Cx.piece_arg`): for `F` with a derivative on a rectangle, `|F| ≥ 1/(c+1)` on its bottom
     side, and a monic `p` with `‖F − ηp‖ ≤ 1/(8(K+1)(c+1))` there (`η = 1/(K+1)`), the argument of `F` along
     the side changes by at most `(deg p + 1) π`: `(K+1) F/p` stays in `Re ≥ 1/2` (`Cx.arg_ratio_im`), the
-    roots of `p` stay away from the side (`Cx.root_sep`), and `Cx.poly_arg`.
+    roots of `p` stay away from the side (`Cx.root_sep`), and `Cx.poly_arg`;
+  * **the pieces add up** along a global path (`Cx.im_sum`, `Cx.piece_global`): with local functions agreeing
+    with a global integrand on each piece, `|Im ∫ g| ≤ Σᵢ (deg pᵢ + 1) π`.
 
   Nothing here uses `Classical.choice`.
 -/
@@ -183,6 +185,45 @@ theorem piece_arg {r : Rct} {F F' : Cx → Cx} (hF : HoloR r F F') {M : Nat} (hM
     (R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add hra hpa) (R.le_of_eqv ?_)))
   exact RE.eqv [R.piHalf + R.piHalf] (e1 := .add (.var 0) (.mul (.const (mq (m + 1))) (.var 0)))
     (e2 := .mul (.const (mq (m + 2))) (.var 0)) fun v => by qringc
+
+/-! ## Summing the pieces -/
+
+/-- `Σ_{i<n} Bᵢ`. -/
+def bsum (B : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => bsum B n + B n
+
+/-- **Summing the pieces**: per-piece bounds `|Im ∫_{tᵢ}^{tᵢ₊₁} g| ≤ Bᵢ π` add up. -/
+theorem im_sum {g : R → Cx} {M : Nat} {ωg : Nat → Nat} (hgu : UCI g M ωg) (hge : ∀ x y, R.Eqv x y → Eqv (g x) (g y))
+    {t : Nat → Q} (ht : ∀ i, Q.Lt (t i) (t (i + 1))) (htM : ∀ i, Q.Le (Q.abs (t i)) (mq M)) {B : Nat → Nat}
+    (hB : ∀ i, R.Le (R.abs (intI g hgu (htM i) (htM (i + 1))).im) (R.ofQ (mq (B i)) * (R.piHalf + R.piHalf))) :
+    ∀ K, R.Le (R.abs (intI g hgu (htM 0) (htM (K + 1))).im) (R.ofQ (mq (bsum B (K + 1))) * (R.piHalf + R.piHalf))
+  | 0 => R.le_trans (hB 0) (R.le_of_eqv (RE.eqv [R.piHalf + R.piHalf] (e1 := .mul (.const (mq (B 0))) (.var 0))
+      (e2 := .mul (.const (mq (0 + B 0))) (.var 0)) fun v => by qringc))
+  | K + 1 => by
+    have ih := im_sum hgu hge ht htM hB K
+    have h0 : Q.Lt (t 0) (t (K + 1)) := Q.lt_of_le_of_lt (by have h := mono_of_succ ht 0 K; rwa [Nat.zero_add] at h) (ht K)
+    have sp := intI_split hgu hge (htM 0) (htM (K + 1)) (htM (K + 2)) h0 (ht (K + 1))
+    refine R.le_trans (R.le_of_eqv (R.abs_respects sp.2)) (R.le_trans (R.abs_add_le _ _)
+      (R.le_trans (R.add_le_add ih (hB (K + 1))) (R.le_of_eqv ?_)))
+    show R.Eqv _ (R.ofQ (mq (bsum B (K + 1) + B (K + 1))) * (R.piHalf + R.piHalf))
+    exact RE.eqv [R.piHalf + R.piHalf] (e1 := .add (.mul (.const (mq (bsum B (K + 1)))) (.var 0))
+      (.mul (.const (mq (B (K + 1)))) (.var 0))) (e2 := .mul (.const (mq (bsum B (K + 1) + B (K + 1)))) (.var 0))
+      fun v => by qringc
+
+/-- **A piece of a global path**: if the global integrand agrees with the local `F'/F` on the piece, the
+  local bound transfers. -/
+theorem piece_global {g : R → Cx} {M : Nat} {ωg : Nat → Nat} (hgu : UCI g M ωg) {r : Rct} {F F' : Cx → Cx}
+    (hF : HoloR r F F') (hM : r.Bd M) (hM1 : 1 ≤ M) {c : Nat}
+    (hlowF : ∀ t, R.Le (R.ofQ (invSucc c)) (norm (F (hp r.y1 r.x1 r.x2 t))))
+    (hag : ∀ q, Q.Le r.x1 q → Q.Le q r.x2 → Eqv (g (R.ofQ q))
+      (F' (hp r.y1 r.x1 r.x2 (R.ofQ q)) * inv (F (hp r.y1 r.x1 r.x2 (R.ofQ q))) ⟨c, hlowF _⟩))
+    {p : List Cx} {m K : Nat} (hlen : p.length = m + 2) (hlead : Eqv (pcoef p (m + 1)) (ofR (R.ofQ 1)))
+    (hap : ∀ t, R.Le (norm (F (hp r.y1 r.x1 r.x2 t) + -(ofR (R.ofQ (invSucc K)) * peval p (hp r.y1 r.x1 r.x2 t))))
+      (R.ofQ (invSucc (2 * ((K + 1) * (2 * (2 * c + 1 + 1))))))) :
+    R.Le (R.abs (intI g hgu hM.x1 hM.x2).im) (R.ofQ (mq (m + 2)) * (R.piHalf + R.piHalf)) :=
+  R.le_trans (R.le_of_eqv (R.abs_respects (intI_congr_on hgu (sideU hF hlowF M).2 hM.x1 hM.x2 hM.x1 hM.x2
+    (Q.le_of_lt r.hx) hag).2)) (piece_arg hF hM hM1 hlowF hlen hlead hap)
 
 end Cx
 
