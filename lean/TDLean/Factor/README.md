@@ -1,0 +1,69 @@
+# TDLean.Factor — certified multiplicative arithmetic
+
+An implementation of the "Certified Multiplicative Arithmetic" handoff (a specification with an
+uncompiled scaffold, `FactorGraph.lean`). The goal: factorisation as a persistent finite labelled
+graph, certified extensions, the primorial and multiplicity-complete towers with their colimits, and
+later an arithmetic interpretation. **No `Classical.choice`**: every headline is guarded in
+`TDLean/Audit/FactorWave*.lean` (tier L1: at most `propext` and `Quot.sound`).
+
+## Deviation from the scaffold, and why
+
+The scaffold uses mathlib's `Prime →₀ ℕ`. Compiled against the pinned mathlib it fails as written:
+`multiply`, `extendBy` and `reflect` must be marked `noncomputable`. Worse, even the trivial lemmas
+`multiply_extends_left` and `reflect_involution` depend on `Classical.choice`, because `Finsupp`
+addition is classical. That contradicts the handoff's own axiom requirement (A9).
+
+So here a graph is an exponent function **indexed by the prime index** `i` (the exponent of the
+`i`-th prime), with its support bound carried as **data**, modulo pointwise equality
+(`FactorGraph := Quotient repSetoid`, costing only `Quot.sound`). The bound must be data, not an `∃`
+in `Prop`: stage membership and evaluation (a product over `i < len`) need it computationally.
+Indexing by the prime index makes "the first `n` primes" literally `i < n`. The stage and colimit
+theory therefore needs no primes at all, and primes enter only through the enumeration `i ↦ pᵢ`
+(wave 2). An equivalence with mathlib's `{p // p.Prime} →₀ ℕ` can be added in a separate, explicitly
+classical bridge file.
+
+## Status against the acceptance criteria
+
+| Item | Statement | Status | Lean (`TDLean.Factor.FactorGraph.…`) |
+|---|---|---|---|
+| A1 | graphs, identity, composition = exponent addition, a commutative monoid | **done** (wave 1) | `FactorGraph`, `one`, `mul`, `ext`, `bounded`, `CommMonoid` instance |
+| A2 | certified extensions: reflexive, transitive, antisymmetric, compose; `extendBy` | **done** | `Extends`, `extends_refl/trans/antisymm`, `extends_mul`, `CertifiedExtension`, `extendBy`, `CertifiedExtension.comp`, `extendBy_comp` |
+| — | **extension = divisibility in the graph monoid**: `Extends a b ↔ ∃ d, b = a * d` | **done** | `extends_iff_dvd` |
+| A3 | primorial recurrence (index form) P1–P5 | **done** | `primorial_zero` (P1), `primorial_succ` (P2), `primorial_extends` (P3, P4), `primorial_stage` (P5) |
+| A3 | prime enumeration `i ↦ pᵢ`, increasing, exhaustive | open (wave 2) | — |
+| A4 | finite-prime stage monoids, inclusions, transitions, truncation | **done** | `Stage`, `incl`, `incl_injective`, `transition`, `incl_transition`, `restrict`, `restrictHom` |
+| A5 | every graph factors through a finite stage | **done** | `covering` |
+| A6 | universal property of the colimit (existence and uniqueness) | **done** | `CompatFamily`, `colimLift`, `colimLift_spec`, `colimLift_unique` |
+| A7 | truncation a retraction only on its stage; counterexample to a global inverse | **done** | `restrict_incl`, `restrict_agree`, `restrict_not_inverse`, `restrict_compat` |
+| §4A | squarefree tower: stages are sets, not submonoids; covering | **done** | `SqStage`, `sq_not_closed`, `sq_covering` |
+| §6 | direct vs projective limit: graphs embed; the all-ones family is compatible but no graph | **done** | `ProjLim`, `toProj_injective`, `allOnes`, `allOnes_not_graph` |
+| A8 | evaluation to positive integers; injectivity; `Extends a b ↔ eval a ∣ eval b` | open (wave 3) | — |
+| §8 | `ℤ` exponents, reflection `g ↦ −g`, reciprocals | open (wave 4) | — |
+| A9 | axiom audit | **done for wave 1**: no `Classical.choice` | `TDLean/Audit/FactorWave1.lean` |
+
+Not yet done from §4A: the universal property for set maps out of the squarefree tower. Elimination
+from the quotient into maps on `{g // Squarefree g}` needs a dependent recursor. The colimit is
+characterised for now by covering and the inclusions.
+
+## What already exists elsewhere in TDLean
+
+* `TDLean/Core` (choice-free, partly axiom-free): positive collections, division certificates,
+  `factorise` with `FactorGrid.unique` (unique factorisation as lists of prime collections), and a
+  choice-free Euclid lemma. Wave 3's evaluation and injectivity can reuse it. Its queued
+  "layer 2" (exponent vectors, divisibility = coordinatewise ≤) is what A8 asks for.
+* `TDLean/MonoidAlgebra/PrimorialLimit.lean` (classical): the inverse limit of the primorial
+  *rings* `ℤ/pₙ#` is `∏ 𝔽_p`, not `Ẑ = ∏ ℤ_p`. It is the ring-level counterpart of §6.
+* `TDLean/Constructive` (choice-free): Bishop reals as the completion of `ℚ`, `exp` and `e`. Section 9's
+  analytic extension can start there. What is missing is the characterisation of continuous
+  multiplicative flows `F(s+t) = F(s)F(t)`, `F'(0) = 1` as `exp`.
+
+## Next waves
+
+1. **Prime enumeration** (choice-free): `nthPrime` by bounded search (Euclid: a prime in `(n, n!+1]`),
+   strictly increasing, every prime is some `nthPrime i`.
+2. **Evaluation**: `eval g = ∏_{i<len} pᵢ^{gᵢ}`, independent of the representative, a monoid
+   homomorphism to positive integers, injective (unique factorisation via `pᵢ`-adic valuations), P6,
+   P7, and `Extends a b ↔ eval a ∣ eval b`.
+3. **Reflection**: `ℤ`-exponent graphs, `reflect`, involution and homomorphism, reversal of `Extends`,
+   positive rationals.
+4. **Analytic** (§9, last): multiplicative flows on the constructive reals.
