@@ -1509,6 +1509,9 @@ import TDLean.Factor.Mobius
 -- Factor wave 7: Mobius inversion
 import TDLean.Factor.MobiusInv
 
+-- Factor wave 8: the Mertens function and the Mertens-Mobius identity
+import TDLean.Factor.Mertens
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1804,3 +1807,4 @@ import TDLean.Audit.FactorWave4
 import TDLean.Audit.FactorWave5
 import TDLean.Audit.FactorWave6
 import TDLean.Audit.FactorWave7
+import TDLean.Audit.FactorWave8
