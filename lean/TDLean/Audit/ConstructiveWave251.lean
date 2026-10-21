@@ -23,9 +23,9 @@ import TDLean.Constructive.CxDeltaRem
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.Eg_le
 
-/-- info: 'TDLean.Constructive.Cx.shift_alg' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.egshift_alg' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.shift_alg
+#print axioms TDLean.Constructive.Cx.egshift_alg
 
 /-- info: 'TDLean.Constructive.Cx.Eg_shift' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

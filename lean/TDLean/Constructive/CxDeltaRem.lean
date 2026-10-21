@@ -38,7 +38,7 @@ theorem wgapU_le {S : Nat} {u : Cx} (hu : R.Le (norm u) (R.ofQ (mq S))) (n : Nat
 theorem Eg_le {S : Nat} {u : Cx} (hu : R.Le (norm u) (R.ofQ (mq S))) (n : Nat) : R.Le (norm (Eg u n)) (R.ofQ (mq (2 * eB S))) :=
   norm_exp_ball (R.le_of_eqv_of_le (norm_neg _) (wgapU_le hu n))
 
-theorem shift_alg (l s h : Cx) : Eqv (-(l * (s + h))) (-(l * s) + -(l * h)) :=
+theorem egshift_alg (l s h : Cx) : Eqv (-(l * (s + h))) (-(l * s) + -(l * h)) :=
   ⟨RE.eqv [l.re, l.im, s.re, s.im, h.re, h.im]
     (e1 := (.neg (.add (.mul (.var 0) (.add (.var 2) (.var 4))) (.neg (.mul (.var 1) (.add (.var
       3) (.var 5)))))))
@@ -53,7 +53,7 @@ theorem shift_alg (l s h : Cx) : Eqv (-(l * (s + h))) (-(l * s) + -(l * h)) :=
     fun v => by qringc⟩
 
 theorem Eg_shift (s h : Cx) (n : Nat) : Eqv (Eg (s + h) n) (Eg s n * exp (-(ofR (lgap n) * h))) :=
-  eqv_trans (exp_respects (shift_alg _ _ _)) (exp_add _ _)
+  eqv_trans (exp_respects (egshift_alg _ _ _)) (exp_add _ _)
 
 theorem brem_alg (E X l h : Cx) :
     Eqv (ofR (R.ofQ 1) + -(E * X) + -(ofR (R.ofQ 1) + -E) + -((l * E) * h)) (-(E * (X + -(ofR (R.ofQ 1) + -(l * h))))) :=
