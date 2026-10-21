@@ -1494,6 +1494,9 @@ import TDLean.Factor.Primes
 -- Factor wave 3: evaluation, divisibility, unique factorisation, graphs = positive integers
 import TDLean.Factor.Evaluation
 
+-- Factor wave 4: reflection, integer exponents, positive rationals
+import TDLean.Factor.Reflection
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1782,3 +1785,4 @@ import TDLean.Audit.CoreWave6
 import TDLean.Audit.FactorWave1
 import TDLean.Audit.FactorWave2
 import TDLean.Audit.FactorWave3
+import TDLean.Audit.FactorWave4

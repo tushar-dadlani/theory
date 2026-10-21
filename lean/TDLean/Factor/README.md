@@ -42,8 +42,10 @@ classical bridge file.
 | A8 | **`Extends a b ↔ eval a ∣ eval b`**: the extension order is divisibility, not `≤` | **done** | `eval_split` (`pᵢ`-part with `pᵢ ∤` rest), `extends_iff_dvd_eval` |
 | P7 | evaluation is injective (unique factorisation) | **done** | `eval_injective` |
 | A8 | **graphs are the positive integers**, both directions as data | **done** | `ofNat` (least-prime-factor recursion), `eval_ofNat`, `evalEquiv : FactorGraph ≃ {n // 0 < n}` |
-| §8 | `ℤ` exponents, reflection `g ↦ −g`, reciprocals | open (wave 4) | — |
-| A9 | axiom audit | **done for waves 1–3**: no `Classical.choice` | `TDLean/Audit/FactorWave{1,2,3}.lean` |
+| §8 | `ℤ`-exponent graphs, a commutative group; `ℕ` graphs embed, preserving and reflecting extension | **done** (wave 4) | `ZGraph`, `embed`, `embed_injective`, `embed_extends_iff` |
+| §8 | reflection `g ↦ g⁻¹`: involution, `1 ↦ 1`, a homomorphism; **reverses** extension and does not preserve it | **done** | `reflect_reflect`, `reflect_one`, `reflect_mul`, `reflect_reverses`, `reflect_not_monotone` |
+| §8 | **positive rationals**: `g = g⁺/g⁻` with disjoint supports, so coprime values; `ZGraph ≃` reduced fractions, both ways as data; reflection swaps numerator and denominator; multiplication is fraction multiplication | **done** | `decomp`, `coprime_of_disjoint`, `evalQ`, `evalQEquiv`, `evalQ_reflect`, `evalQ_mul` |
+| A9 | axiom audit | **done for waves 1–4**: no `Classical.choice` | `TDLean/Audit/FactorWave{1,2,3,4}.lean` |
 
 Not yet done from §4A: the universal property for set maps out of the squarefree tower. Elimination
 from the quotient into maps on `{g // Squarefree g}` needs a dependent recursor. The colimit is
