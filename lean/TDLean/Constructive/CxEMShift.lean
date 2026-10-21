@@ -9,7 +9,7 @@
 
   Nothing here uses `Classical.choice`.
 -/
-import TDLean.Constructive.CxZetaBelow
+import TDLean.Constructive.CxZetaLow
 
 namespace TDLean.Constructive
 

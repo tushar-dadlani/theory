@@ -3,13 +3,13 @@
 
   At `c = σ + iT₀` take the monic approximant `p = mon K (gpoly c N₀ D)` of `G(s) = (s − 1)ζ_E(s)`, with
   `‖G(c + u) − η p(u)‖ ≤ e` on the box (`Cx.zeta_taylor`, budget `zErr ≤ e`).  The samples give
-  `|p(R₁ω^j)|² ≤ ((K+1)((S+1)z_EB + e))²` (`Cx.zetaE_bd`), the centre `|p(0)|² ≥ ½((K+1)(g₀ − e))²`
+  `|p(R₁ω^j)|² ≤ ((K+1)((S+1)z_EB(S) + e))²` (`Cx.zetaE_bd` at the cut-off `S`, via `Cx.zetaE_indep`), the centre `|p(0)|² ≥ ½((K+1)(g₀ − e))²`
   (`Cx.zetaE_centre_low`), and `Cx.poly_line` picks a height.  If the polynomial lower bound beats `(2e)²`,
   then **`e ≤ (S+1)·|ζ_E(c + x)|`** on that whole line segment (`Cx.zeta_below`).
 
   Nothing here uses `Classical.choice`.
 -/
-import TDLean.Constructive.CxZetaLow
+import TDLean.Constructive.CxEMShift
 
 namespace TDLean.Constructive
 
@@ -35,10 +35,10 @@ theorem nsub_comm (a b : Cx) : R.Eqv (norm (a + -b)) (norm (b + -a)) :=
     ⟨RE.eqv [a.re, b.re] (e1 := .neg (.add (.var 0) (.neg (.var 1)))) (e2 := .add (.var 1) (.neg (.var 0))) fun v => by qringc,
      RE.eqv [a.im, b.im] (e1 := .neg (.add (.var 0) (.neg (.var 1)))) (e2 := .add (.var 1) (.neg (.var 0))) fun v => by qringc⟩)
 
-/-- The sample bound `M_b`. -/
-abbrev zMb (Kη S j N0 : Nat) (e : Q) : R :=
-  (R.ofQ (mq (Kη + 1)) * (R.ofQ (mq ((S + 1) * zEB S 0 j N0)) + R.ofQ e)) *
-    (R.ofQ (mq (Kη + 1)) * (R.ofQ (mq ((S + 1) * zEB S 0 j N0)) + R.ofQ e))
+/-- The sample bound `M_b` (independent of the cut-off `N₀`, by `Cx.zetaE_indep`). -/
+abbrev zMb (Kη S j : Nat) (e : Q) : R :=
+  (R.ofQ (mq (Kη + 1)) * (R.ofQ (mq ((S + 1) * zEB S 0 j S)) + R.ofQ e)) *
+    (R.ofQ (mq (Kη + 1)) * (R.ofQ (mq ((S + 1) * zEB S 0 j S)) + R.ofQ e))
 
 /-- The lower bound `κ` of `Cx.poly_line`. -/
 abbrev zκ (lam0 : R) (nθ : Nat) : R :=
@@ -66,14 +66,14 @@ theorem zeta_below {σ T0 : Q} {Rr N0 D Kη S j i k' : Nat} {R1 e : Q}
     (hcf : 0 < cf.num) (hq : 0 < q.num) (hck : R.Le (R.ofQ (invSucc k)) (R.ofQ cf)) (hm0p : 0 < m0.num)
     (hm0r : R.Le (R.ofQ m0) (R.ofQ (invSucc 1) * ((R.ofQ (mq (Kη + 1)) * (R.ofQ (invSucc (2 * zK 7 + 1)) + -R.ofQ e)) *
       (R.ofQ (mq (Kη + 1)) * (R.ofQ (invSucc (2 * zK 7 + 1)) + -R.ofQ e)))))
-    (hB : R.Lt (R.pw (R.ofQ ρn * R.ofQ ρn) (B + 1) * (R.pw (R.ofQ R1 * R.ofQ R1) (B + 1) * zMb Kη S j N0 e))
+    (hB : R.Lt (R.pw (R.ofQ ρn * R.ofQ ρn) (B + 1) * (R.pw (R.ofQ R1 * R.ofQ R1) (B + 1) * zMb Kη S j e))
       (R.pw (R.ofQ R1 * R.ofQ R1 * (R.ofQ R1 * R.ofQ R1)) (B + 1) * R.ofQ m0))
     (hq0 : Q.Le 0 q) (hqm : R.Le (R.ofQ q + R.ofQ (invSucc mq_)) (R.ofQ 1))
     (hε : R.Le (R.pw (R.ofQ 1 + R.ofQ (lεQ mq_ q K)) (gpoly (ctr σ T0) N0 D).length + -R.ofQ 1) (R.ofQ (invSucc 1)))
     (hK : 2 * K < 2 ^ m) (hθ0 : Q.Le 0 θ) (hθ : R.Le (R.ofQ θ + R.ofQ (invSucc nθ)) (R.ofQ 1))
     (hus : R.Le (R.ofQ (mq 2) * (R.ofQ Rs * R.ofQ Rs)) (R.ofQ q * R.ofQ q * R.ofQ cf))
     {lam0 : R} (hl0 : R.Le (R.ofQ 0) lam0)
-    (hlam : R.Le (R.ofQ (mq 2) * (R.pw (R.ofQ ρn * R.ofQ ρn) B * (R.ofQ (mq (2 ^ m)) * R.ofQ (mq (2 ^ m)) * zMb Kη S j N0 e)))
+    (hlam : R.Le (R.ofQ (mq 2) * (R.pw (R.ofQ ρn * R.ofQ ρn) B * (R.ofQ (mq (2 ^ m)) * R.ofQ (mq (2 ^ m)) * zMb Kη S j e)))
       (R.ofQ (qpw ((R1 + -ρn) * (R1 + -ρn)) B * m0) * (R.exp lam0 * R.exp lam0)))
     (hδ0 : R.Le (R.ofQ 0) (R.ofQ (invSucc 1 * invSucc Sh) + -R.ofQ (invSucc N2)))
     (hδ1 : R.Le ((R.ofQ (invSucc 1 * invSucc Sh) + -R.ofQ (invSucc N2)) * (R.ofQ (invSucc 1 * invSucc Sh) + -R.ofQ (invSucc N2)))
@@ -109,12 +109,14 @@ theorem zeta_below {σ T0 : Q} {Rr N0 D Kη S j i k' : Nat} {R1 e : Q}
     R.le_trans (zeta_taylor hc0 hc1 hc2 (R.le_trans hu hR1u) (bS u hu) (bk u hu) (by omega) (bσ u hu) k') hErr
   -- the samples
   have hMb : ∀ jj, jj < 2 ^ m → R.Le (normSq (peval (mon Kη (gpoly (ctr σ T0) N0 D)) (ofR (R.ofQ R1) * pow (ωm m) jj)))
-      (zMb Kη S j N0 e) := fun jj _ => by
+      (zMb Kη S j e) := fun jj _ => by
     have hu := norm_ωpt_le m hR1r jj
-    have hz := zetaE_bd (bS _ hu) (bk _ hu) (bσ' _ hu) hN0
+    have e := zetaE_indep (N0 := S) (N0' := N0) hN0 ⟨0, bk _ hu⟩
+      (emtail_dbound (bS _ hu) (bk _ hu) (by omega) (bσ' _ hu)) (emtail_dbound (bS _ hu) (bk _ hu) (by omega) (bσ' _ hu))
+    have hz := R.le_of_eqv_of_le (norm_respects (eqv_symm e)) (zetaE_bd (N0 := S) (bS _ hu) (bk _ hu) (bσ' _ hu) (Nat.le_refl S))
     have hG : R.Le (norm ((ctr σ T0 + ofR (R.ofQ R1) * pow (ωm m) jj + -ofR (R.ofQ 1)) *
         zetaE N0 (ctr σ T0 + ofR (R.ofQ R1) * pow (ωm m) jj) ⟨0, bk _ hu⟩ (emtail_dbound (bS _ hu) (bk _ hu) (by omega) (bσ' _ hu))))
-        (R.ofQ (mq ((S + 1) * zEB S 0 j N0))) :=
+        (R.ofQ (mq ((S + 1) * zEB S 0 j S))) :=
       R.le_trans (norm_mul_le _ _) (R.le_of_le_of_eqv (rmul_le2 (norm_sm1_le (bS _ hu)) hz (R.ofQ_le (ofInt_nonneg _))
         (norm_nonneg _)) (lq_mul_eqv _ _))
     exact eta_up (R.le_trans (le_add_sub (tay _ hu)) (R.add_le_add hG (R.le_refl _)))

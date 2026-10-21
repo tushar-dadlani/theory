@@ -1466,8 +1466,8 @@ import TDLean.Constructive.CxPigeon
 import TDLean.Constructive.CxPolyLine
 import TDLean.Constructive.CxZetaTaylor
 import TDLean.Constructive.CxZetaLow
-import TDLean.Constructive.CxZetaBelow
 import TDLean.Constructive.CxEMShift
+import TDLean.Constructive.CxZetaBelow
 
 -- Constructive arithmetic core -- division and addition (division as repeated subtraction)
 import TDLean.Core.DivAdd
@@ -1743,4 +1743,5 @@ import TDLean.Audit.ConstructiveWave228
 import TDLean.Audit.ConstructiveWave229
 import TDLean.Audit.ConstructiveWave230
 import TDLean.Audit.ConstructiveWave231
+import TDLean.Audit.ConstructiveWave232
 import TDLean.Audit.CoreWave6
