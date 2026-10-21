@@ -4,8 +4,8 @@
   `p = Π_L (x − a) · Π_{L'} (x − a)` with near roots `|a| ≤ ρ` and far roots `|a|² ≥ c`.  On the circle
   `|w| = R₁ > ρ` the near factor is `≥ (R₁ − ρ)^{|L|}` (`Cx.dist_circ_in`), so the far factor is bounded there,
   hence on the inner circle `|u| = R_s` (`Cx.max_princ`), and after normalising by its value at `0`
-  (`Cx.prodLin_norm`) Borel–Carathéodory (`Cx.borel_low`) bounds it below at `x`.  With `|x − a|² ≥ δ²` on the
-  near roots: **`(ρ²)^{|L|} |p(x)|² ≥ (δ²)^{|L|} m₀ e^{−2C}/32`** (`Cx.poly_low`), `m₀ ≤ |p(0)|²`.
+  (`Cx.prodLin_norm`) Borel–Carathéodory (`Cx.borel_low`) bounds it below at `x`.  Given `P ≤ |Π_L (x − a)|²` (for instance
+  `(δ²)^{|L|}` when every near root is `δ` away): **`(ρ²)^{|L|} |p(x)|² ≥ P m₀ e^{−2C}/32`** (`Cx.poly_low`), `m₀ ≤ |p(0)|²`.
 
   Nothing here uses `Classical.choice`.
 -/
@@ -80,8 +80,8 @@ theorem poly_low {p : List Cx} {m K nθ mq_ k : Nat} {L L' : List Cx}
       (R.ofQ (qpw ((R1 + -ρn) * (R1 + -ρn)) L.length * m0) * (R.exp lam0 * R.exp lam0)))
     {x : Cx} (hx : R.Le (norm x) (R.ofQ θ * R.ofQ Rs))
     (hxs : R.Le (R.ofQ (mq 2) * normSq x) (R.ofQ q * R.ofQ q * R.ofQ c))
-    {δ2 : R} (hδ0 : R.Le (R.ofQ 0) δ2) (hδ : ∀ a, a ∈ L → R.Le δ2 (normSq (x + -a))) :
-    R.Le (R.pw δ2 L.length * (R.ofQ m0 * (R.ofQ (invSucc 1) *
+    {Plow : R} (hLx : R.Le Plow (normSq (prodLin L x))) :
+    R.Le (Plow * (R.ofQ m0 * (R.ofQ (invSucc 1) *
         ((R.ofQ (invSucc 3) * R.exp (-((R.ofQ (mq 4) * (lam0 + R.ofQ 2)) * R.ofQ (mq (nθ + 1))))) *
          (R.ofQ (invSucc 3) * R.exp (-((R.ofQ (mq 4) * (lam0 + R.ofQ 2)) * R.ofQ (mq (nθ + 1)))))))))
       (R.pw (R.ofQ ρn * R.ofQ ρn) L.length * normSq (peval p x)) := by
@@ -169,7 +169,6 @@ theorem poly_low {p : List Cx} {m K nθ mq_ k : Nat} {L L' : List Cx}
     R.mul_nonneg (R.ofQ_le (invSucc_nonneg 3)) (R.exp_nonneg _)
   have hbx := R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) (rmul_le2 bl bl (norm_nonneg _) hb0))
     (normSq_ge_half _)
-  have hLx := prodLin_circ_low hδ0 L hδ
   refine R.le_of_le_of_eqv (rmul_le2 hLx (rmul_le2 h0 hbx (R.le_trans (R.ofQ_le (qle_of_pos hm0p)) h0)
     (R.mul_nonneg (R.ofQ_le (invSucc_nonneg 1)) (R.mul_nonneg hb0 hb0))) (normSq_nn _) (R.mul_nonneg (R.ofQ_le (qle_of_pos hm0p))
       (R.mul_nonneg (R.ofQ_le (invSucc_nonneg 1)) (R.mul_nonneg hb0 hb0)))) ?_
