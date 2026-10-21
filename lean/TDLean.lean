@@ -1485,6 +1485,7 @@ import TDLean.Constructive.CxNTUncond
 import TDLean.Constructive.CxNTLogT
 import TDLean.Constructive.CxMuSeries
 import TDLean.Constructive.CxMertensSeries
+import TDLean.Constructive.CxDeltaRem
 
 -- Constructive arithmetic core -- division and addition (division as repeated subtraction)
 import TDLean.Core.DivAdd
@@ -1803,6 +1804,7 @@ import TDLean.Audit.ConstructiveWave247
 import TDLean.Audit.ConstructiveWave248
 import TDLean.Audit.ConstructiveWave249
 import TDLean.Audit.ConstructiveWave250
+import TDLean.Audit.ConstructiveWave251
 import TDLean.Audit.CoreWave6
 import TDLean.Audit.FactorWave1
 import TDLean.Audit.FactorWave2
