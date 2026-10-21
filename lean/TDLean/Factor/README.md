@@ -37,9 +37,13 @@ classical bridge file.
 | A7 | truncation a retraction only on its stage; counterexample to a global inverse | **done** | `restrict_incl`, `restrict_agree`, `restrict_not_inverse`, `restrict_compat` |
 | §4A | squarefree tower: stages are sets, not submonoids; covering | **done** | `SqStage`, `sq_not_closed`, `sq_covering` |
 | §6 | direct vs projective limit: graphs embed; the all-ones family is compatible but no graph | **done** | `ProjLim`, `toProj_injective`, `allOnes`, `allOnes_not_graph` |
-| A8 | evaluation to positive integers; injectivity; `Extends a b ↔ eval a ∣ eval b` | open (wave 3) | — |
+| P6 | the primorial graph evaluates to `p₀ ⋯ pₙ₋₁` | **done** (wave 3) | `eval_primorial` |
+| A8 | evaluation `g ↦ ∏ pᵢ^{gᵢ}`: well defined, positive, a monoid homomorphism | **done** | `eval`, `eval_eq`, `eval_pos`, `eval_one`, `eval_mul` |
+| A8 | **`Extends a b ↔ eval a ∣ eval b`**: the extension order is divisibility, not `≤` | **done** | `eval_split` (`pᵢ`-part with `pᵢ ∤` rest), `extends_iff_dvd_eval` |
+| P7 | evaluation is injective (unique factorisation) | **done** | `eval_injective` |
+| A8 | **graphs are the positive integers**, both directions as data | **done** | `ofNat` (least-prime-factor recursion), `eval_ofNat`, `evalEquiv : FactorGraph ≃ {n // 0 < n}` |
 | §8 | `ℤ` exponents, reflection `g ↦ −g`, reciprocals | open (wave 4) | — |
-| A9 | axiom audit | **done for waves 1–2**: no `Classical.choice` | `TDLean/Audit/FactorWave{1,2}.lean` |
+| A9 | axiom audit | **done for waves 1–3**: no `Classical.choice` | `TDLean/Audit/FactorWave{1,2,3}.lean` |
 
 Not yet done from §4A: the universal property for set maps out of the squarefree tower. Elimination
 from the quotient into maps on `{g // Squarefree g}` needs a dependent recursor. The colimit is

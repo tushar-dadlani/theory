@@ -1491,6 +1491,9 @@ import TDLean.Factor.Graph
 -- Factor wave 2: choice-free prime enumeration
 import TDLean.Factor.Primes
 
+-- Factor wave 3: evaluation, divisibility, unique factorisation, graphs = positive integers
+import TDLean.Factor.Evaluation
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1778,3 +1781,4 @@ import TDLean.Audit.ConstructiveWave245
 import TDLean.Audit.CoreWave6
 import TDLean.Audit.FactorWave1
 import TDLean.Audit.FactorWave2
+import TDLean.Audit.FactorWave3
