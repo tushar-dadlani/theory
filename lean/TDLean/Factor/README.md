@@ -45,7 +45,8 @@ classical bridge file.
 | §8 | `ℤ`-exponent graphs, a commutative group; `ℕ` graphs embed, preserving and reflecting extension | **done** (wave 4) | `ZGraph`, `embed`, `embed_injective`, `embed_extends_iff` |
 | §8 | reflection `g ↦ g⁻¹`: involution, `1 ↦ 1`, a homomorphism; **reverses** extension and does not preserve it | **done** | `reflect_reflect`, `reflect_one`, `reflect_mul`, `reflect_reverses`, `reflect_not_monotone` |
 | §8 | **positive rationals**: `g = g⁺/g⁻` with disjoint supports, so coprime values; `ZGraph ≃` reduced fractions, both ways as data; reflection swaps numerator and denominator; multiplication is fraction multiplication | **done** | `decomp`, `coprime_of_disjoint`, `evalQ`, `evalQEquiv`, `evalQ_reflect`, `evalQ_mul` |
-| A9 | axiom audit | **done for waves 1–4**: no `Classical.choice` | `TDLean/Audit/FactorWave{1,2,3,4}.lean` |
+| §9 | **e from a normalised multiplicative flow**, with the extra structure listed: the constructive reals (completion of `ℚ`) and a flow `F` respecting equality, `F(s+t) = F(s)F(t)`, `F(h) = 1 + h + o(h)` with explicit modulus. Then `F(0) = 1`, `F` is bounded on `[−M, M]`, `F' = F`, `F(t)e^{−t}` is constant, so **`F = exp`**; `exp` is such a flow; `e = F(1)`. The normalisation `F'(0) = 1` is a choice (`F'(0) = c` gives `exp(ct)`), not forced by arithmetic | **done** (wave 5) | `MulFlow`, `MulFlow.zero`, `MulFlow.bound`, `MulFlow.deriv`, `MulFlow.P_const`, `MulFlow.eq_exp`, `MulFlow.unique`, `MulFlow.e_eq`, `expFlow` |
+| A9 | axiom audit | **done for waves 1–5**: no `Classical.choice` | `TDLean/Audit/FactorWave{1,…,5}.lean` |
 
 Not yet done from §4A: the universal property for set maps out of the squarefree tower. Elimination
 from the quotient into maps on `{g // Squarefree g}` needs a dependent recursor. The colimit is
@@ -63,13 +64,11 @@ characterised for now by covering and the inclusions.
   analytic extension can start there. What is missing is the characterisation of continuous
   multiplicative flows `F(s+t) = F(s)F(t)`, `F'(0) = 1` as `exp`.
 
-## Next waves
+## Open obligations
 
-1. **Prime enumeration** (choice-free): `nthPrime` by bounded search (Euclid: a prime in `(n, n!+1]`),
-   strictly increasing, every prime is some `nthPrime i`.
-2. **Evaluation**: `eval g = ∏_{i<len} pᵢ^{gᵢ}`, independent of the representative, a monoid
-   homomorphism to positive integers, injective (unique factorisation via `pᵢ`-adic valuations), P6,
-   P7, and `Extends a b ↔ eval a ∣ eval b`.
-3. **Reflection**: `ℤ`-exponent graphs, `reflect`, involution and homomorphism, reversal of `Extends`,
-   positive rationals.
-4. **Analytic** (§9, last): multiplicative flows on the constructive reals.
+* The universal property for set maps out of the squarefree tower (§4A); covering and the inclusions
+  are proved.
+* A classical bridge file: `FactorGraph ≃ ({p // p.Prime} →₀ ℕ)` for interoperability with mathlib.
+* §9 identifies the completion with the reals by construction (`R` *is* the Cauchy completion of
+  `ℚ`). The order and metric on the positive-rational graphs (`ZGraph ≃ PosRat`) are not yet
+  connected to `R`: the map `PosRat → R` and its density in the positive reals remain to be done.

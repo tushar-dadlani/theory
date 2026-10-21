@@ -1497,6 +1497,9 @@ import TDLean.Factor.Evaluation
 -- Factor wave 4: reflection, integer exponents, positive rationals
 import TDLean.Factor.Reflection
 
+-- Factor wave 5: e from a normalised multiplicative flow
+import TDLean.Factor.Flow
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1786,3 +1789,4 @@ import TDLean.Audit.FactorWave1
 import TDLean.Audit.FactorWave2
 import TDLean.Audit.FactorWave3
 import TDLean.Audit.FactorWave4
+import TDLean.Audit.FactorWave5
