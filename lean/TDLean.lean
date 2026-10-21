@@ -1506,6 +1506,9 @@ import TDLean.Factor.Flow
 -- Factor wave 6: the Mobius function through the INF monoid
 import TDLean.Factor.Mobius
 
+-- Factor wave 7: Mobius inversion
+import TDLean.Factor.MobiusInv
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1800,3 +1803,4 @@ import TDLean.Audit.FactorWave3
 import TDLean.Audit.FactorWave4
 import TDLean.Audit.FactorWave5
 import TDLean.Audit.FactorWave6
+import TDLean.Audit.FactorWave7
