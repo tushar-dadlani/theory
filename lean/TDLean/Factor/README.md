@@ -46,7 +46,8 @@ classical bridge file.
 | §8 | reflection `g ↦ g⁻¹`: involution, `1 ↦ 1`, a homomorphism; **reverses** extension and does not preserve it | **done** | `reflect_reflect`, `reflect_one`, `reflect_mul`, `reflect_reverses`, `reflect_not_monotone` |
 | §8 | **positive rationals**: `g = g⁺/g⁻` with disjoint supports, so coprime values; `ZGraph ≃` reduced fractions, both ways as data; reflection swaps numerator and denominator; multiplication is fraction multiplication | **done** | `decomp`, `coprime_of_disjoint`, `evalQ`, `evalQEquiv`, `evalQ_reflect`, `evalQ_mul` |
 | §9 | **e from a normalised multiplicative flow**, with the extra structure listed: the constructive reals (completion of `ℚ`) and a flow `F` respecting equality, `F(s+t) = F(s)F(t)`, `F(h) = 1 + h + o(h)` with explicit modulus. Then `F(0) = 1`, `F` is bounded on `[−M, M]`, `F' = F`, `F(t)e^{−t}` is constant, so **`F = exp`**; `exp` is such a flow; `e = F(1)`. The normalisation `F'(0) = 1` is a choice (`F'(0) = c` gives `exp(ct)`), not forced by arithmetic | **done** (wave 5) | `MulFlow`, `MulFlow.zero`, `MulFlow.bound`, `MulFlow.deriv`, `MulFlow.P_const`, `MulFlow.eq_exp`, `MulFlow.unique`, `MulFlow.e_eq`, `expFlow` |
-| A9 | axiom audit | **done for waves 1–5**: no `Classical.choice` | `TDLean/Audit/FactorWave{1,…,5}.lean` |
+| — | **μ through the INF monoid**: INF `{I, N, F}` a commutative monoid, `val` multiplicative; each exponent's symbol `0 ↦ I, 1 ↦ N, ≥2 ↦ F`, the graph's symbol their product, `μ = val ∘ muSym`; `μ(1) = 1`, `μ(p) = −1`, `μ(p^k) = 0` (`k ≥ 2`), multiplicative on disjoint supports / coprime integers, `μ = 0` iff not squarefree | **done** (wave 6) | `INF.*`, `muSym`, `mu`, `mu_mul_disjoint`, `mu_eq_zero_iff`, `muNat`, `muNat_mul`, `muNat_prime`, `muNat_prime_pow` |
+| A9 | axiom audit | **done for waves 1–6**: no `Classical.choice` | `TDLean/Audit/FactorWave{1,…,6}.lean` |
 
 Not yet done from §4A: the universal property for set maps out of the squarefree tower. Elimination
 from the quotient into maps on `{g // Squarefree g}` needs a dependent recursor. The colimit is
@@ -65,6 +66,9 @@ characterised for now by covering and the inclusions.
   multiplicative flows `F(s+t) = F(s)F(t)`, `F'(0) = 1` as `exp`.
 
 ## Open obligations
+
+* Möbius inversion `Σ_{d ∣ n} μ(d) = [n = 1]` (the box sum over sub-graphs factorises coordinatewise), then
+  the Mertens function and "Mertens bound ⇒ zero-free half-plane".
 
 * The universal property for set maps out of the squarefree tower (§4A); covering and the inclusions
   are proved.
