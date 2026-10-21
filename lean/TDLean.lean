@@ -1448,6 +1448,7 @@ import TDLean.Constructive.CxEMBound
 import TDLean.Constructive.CxEMTermAlg
 import TDLean.Constructive.CxEMTerm
 import TDLean.Constructive.CxEMTail
+import TDLean.Constructive.CxEMAgree
 
 -- Constructive arithmetic core -- division and addition (division as repeated subtraction)
 import TDLean.Core.DivAdd
@@ -1702,4 +1703,5 @@ import TDLean.Audit.ConstructiveWave207
 import TDLean.Audit.ConstructiveWave208
 import TDLean.Audit.ConstructiveWave209
 import TDLean.Audit.ConstructiveWave210
+import TDLean.Audit.ConstructiveWave211
 import TDLean.Audit.CoreWave6
