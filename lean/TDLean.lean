@@ -1454,6 +1454,7 @@ import TDLean.Constructive.CxTaylorSum
 import TDLean.Constructive.CxEMPoly
 import TDLean.Constructive.CxEMMonic
 import TDLean.Constructive.CxJensenCount
+import TDLean.Constructive.CxLogPoly
 
 -- Constructive arithmetic core -- division and addition (division as repeated subtraction)
 import TDLean.Core.DivAdd
@@ -1715,4 +1716,5 @@ import TDLean.Audit.ConstructiveWave214
 import TDLean.Audit.ConstructiveWave215
 import TDLean.Audit.ConstructiveWave216
 import TDLean.Audit.ConstructiveWave217
+import TDLean.Audit.ConstructiveWave218
 import TDLean.Audit.CoreWave6
