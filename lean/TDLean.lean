@@ -1488,6 +1488,9 @@ import TDLean.Core.DivAddCore
 -- Factor wave 1: graphs, certified extensions, stages, colimit, primorial ladder
 import TDLean.Factor.Graph
 
+-- Factor wave 2: choice-free prime enumeration
+import TDLean.Factor.Primes
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1774,3 +1777,4 @@ import TDLean.Audit.ConstructiveWave244
 import TDLean.Audit.ConstructiveWave245
 import TDLean.Audit.CoreWave6
 import TDLean.Audit.FactorWave1
+import TDLean.Audit.FactorWave2

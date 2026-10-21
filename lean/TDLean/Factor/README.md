@@ -30,7 +30,7 @@ classical bridge file.
 | A2 | certified extensions: reflexive, transitive, antisymmetric, compose; `extendBy` | **done** | `Extends`, `extends_refl/trans/antisymm`, `extends_mul`, `CertifiedExtension`, `extendBy`, `CertifiedExtension.comp`, `extendBy_comp` |
 | — | **extension = divisibility in the graph monoid**: `Extends a b ↔ ∃ d, b = a * d` | **done** | `extends_iff_dvd` |
 | A3 | primorial recurrence (index form) P1–P5 | **done** | `primorial_zero` (P1), `primorial_succ` (P2), `primorial_extends` (P3, P4), `primorial_stage` (P5) |
-| A3 | prime enumeration `i ↦ pᵢ`, increasing, exhaustive | open (wave 2) | — |
+| A3 | prime enumeration `i ↦ pᵢ`, increasing, exhaustive (`Nat.minFac` and `Nat.Prime.dvd_mul` use choice, so bounded search, a Boolean primality test and Euclid are rebuilt) | **done** (wave 2) | `TDLean.Factor.`: `bfind`, `primeB_iff`, `prime_dvd_mul`, `ldiv_prime`, `exists_prime_gt`, `nextPrime`, `nthPrime_prime`, `nthPrime_strictMono`, `nthPrime_injective`, `nthPrime_surj` |
 | A4 | finite-prime stage monoids, inclusions, transitions, truncation | **done** | `Stage`, `incl`, `incl_injective`, `transition`, `incl_transition`, `restrict`, `restrictHom` |
 | A5 | every graph factors through a finite stage | **done** | `covering` |
 | A6 | universal property of the colimit (existence and uniqueness) | **done** | `CompatFamily`, `colimLift`, `colimLift_spec`, `colimLift_unique` |
@@ -39,7 +39,7 @@ classical bridge file.
 | §6 | direct vs projective limit: graphs embed; the all-ones family is compatible but no graph | **done** | `ProjLim`, `toProj_injective`, `allOnes`, `allOnes_not_graph` |
 | A8 | evaluation to positive integers; injectivity; `Extends a b ↔ eval a ∣ eval b` | open (wave 3) | — |
 | §8 | `ℤ` exponents, reflection `g ↦ −g`, reciprocals | open (wave 4) | — |
-| A9 | axiom audit | **done for wave 1**: no `Classical.choice` | `TDLean/Audit/FactorWave1.lean` |
+| A9 | axiom audit | **done for waves 1–2**: no `Classical.choice` | `TDLean/Audit/FactorWave{1,2}.lean` |
 
 Not yet done from §4A: the universal property for set maps out of the squarefree tower. Elimination
 from the quotient into maps on `{g // Squarefree g}` needs a dependent recursor. The colimit is
