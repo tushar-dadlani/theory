@@ -1591,6 +1591,8 @@ import TDLean.PureReal.RAlg
 import TDLean.PureReal.Complete
 import TDLean.PureReal.Exp
 import TDLean.PureReal.ExpAdd
+import TDLean.PureReal.Calculus
+import TDLean.PureReal.ExpDeriv
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -1935,3 +1937,4 @@ import TDLean.Audit.PureRealWave2
 import TDLean.Audit.PureRealWave3
 import TDLean.Audit.PureRealWave4
 import TDLean.Audit.PureRealWave5
+import TDLean.Audit.PureRealWave6
