@@ -1561,6 +1561,9 @@ import TDLean.Factor.PureEval
 -- Factor wave 13: unique factorisation with no axioms
 import TDLean.Factor.PureUnique
 
+-- Factor wave 14: the positive rationals as graphs, with no axioms
+import TDLean.Factor.PureRat
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1893,3 +1896,4 @@ import TDLean.Audit.FactorWave10
 import TDLean.Audit.FactorWave11
 import TDLean.Audit.FactorWave12
 import TDLean.Audit.FactorWave13
+import TDLean.Audit.FactorWave14
