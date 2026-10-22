@@ -1568,6 +1568,9 @@ import TDLean.Factor.PureRat
 import TDLean.Factor.PureMobius
 import TDLean.Factor.PureMertens
 
+-- Factor wave 17: the bridge from the axiom-free core to the quotient layer
+import TDLean.Factor.PureBridge
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1903,3 +1906,4 @@ import TDLean.Audit.FactorWave13
 import TDLean.Audit.FactorWave14
 import TDLean.Audit.FactorWave15
 import TDLean.Audit.FactorWave16
+import TDLean.Audit.FactorWave17
