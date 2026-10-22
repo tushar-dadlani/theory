@@ -1555,6 +1555,9 @@ import TDLean.Factor.EuclidBridge
 -- Factor wave 11: exponent vectors with no axioms
 import TDLean.Factor.PureGraph
 
+-- Factor wave 12: the prime enumeration and evaluation with no axioms
+import TDLean.Factor.PureEval
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1885,3 +1888,4 @@ import TDLean.Audit.FactorWave8
 import TDLean.Audit.FactorWave9
 import TDLean.Audit.FactorWave10
 import TDLean.Audit.FactorWave11
+import TDLean.Audit.FactorWave12
