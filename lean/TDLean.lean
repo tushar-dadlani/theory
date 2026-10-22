@@ -1577,6 +1577,13 @@ import TDLean.Factor.PureRatBridge
 -- Factor wave 19: stages, colimit, truncation, primorials, projective limit with no axioms
 import TDLean.Factor.PureStage
 
+-- Axiom-free reals, R1-R2: integers as pairs, ring normalisers
+import TDLean.PureReal.NatRing
+import TDLean.PureReal.Int
+import TDLean.PureReal.ZRing
+import TDLean.PureReal.PRing
+import TDLean.PureReal.RingBench
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1915,3 +1922,5 @@ import TDLean.Audit.FactorWave16
 import TDLean.Audit.FactorWave17
 import TDLean.Audit.FactorWave18
 import TDLean.Audit.FactorWave19
+import TDLean.Audit.PureRealWave1
+import TDLean.Audit.PureRealWave2
