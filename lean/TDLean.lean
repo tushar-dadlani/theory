@@ -1549,6 +1549,9 @@ import TDLean.Factor.Mertens
 -- Factor wave 9: the Euclid loop, axiom-free
 import TDLean.Factor.EuclidLoop
 
+-- Factor wave 10: the Euclid loop meets the factor graphs
+import TDLean.Factor.EuclidBridge
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1877,3 +1880,4 @@ import TDLean.Audit.FactorWave6
 import TDLean.Audit.FactorWave7
 import TDLean.Audit.FactorWave8
 import TDLean.Audit.FactorWave9
+import TDLean.Audit.FactorWave10
