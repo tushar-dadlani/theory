@@ -1546,6 +1546,9 @@ import TDLean.Factor.MobiusInv
 -- Factor wave 8: the Mertens function and the Mertens-Mobius identity
 import TDLean.Factor.Mertens
 
+-- Factor wave 9: the Euclid loop, axiom-free
+import TDLean.Factor.EuclidLoop
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1873,3 +1876,4 @@ import TDLean.Audit.FactorWave5
 import TDLean.Audit.FactorWave6
 import TDLean.Audit.FactorWave7
 import TDLean.Audit.FactorWave8
+import TDLean.Audit.FactorWave9
