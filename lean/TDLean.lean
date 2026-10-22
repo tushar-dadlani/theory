@@ -1574,6 +1574,9 @@ import TDLean.Factor.PureBridge
 -- Factor wave 18: the bridge from the axiom-free rationals to ZGraph
 import TDLean.Factor.PureRatBridge
 
+-- Factor wave 19: stages, colimit, truncation, primorials, projective limit with no axioms
+import TDLean.Factor.PureStage
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1911,3 +1914,4 @@ import TDLean.Audit.FactorWave15
 import TDLean.Audit.FactorWave16
 import TDLean.Audit.FactorWave17
 import TDLean.Audit.FactorWave18
+import TDLean.Audit.FactorWave19
