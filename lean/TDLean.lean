@@ -1552,6 +1552,9 @@ import TDLean.Factor.EuclidLoop
 -- Factor wave 10: the Euclid loop meets the factor graphs
 import TDLean.Factor.EuclidBridge
 
+-- Factor wave 11: exponent vectors with no axioms
+import TDLean.Factor.PureGraph
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -1881,3 +1884,4 @@ import TDLean.Audit.FactorWave7
 import TDLean.Audit.FactorWave8
 import TDLean.Audit.FactorWave9
 import TDLean.Audit.FactorWave10
+import TDLean.Audit.FactorWave11
