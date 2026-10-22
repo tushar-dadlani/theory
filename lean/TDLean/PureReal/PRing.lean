@@ -273,21 +273,90 @@ theorem pring_sound (e1 e2 : ZE) (h : zpbeq (znf e1) (znf e2) = true) (σ : Nat 
 section Meta
 open Lean Meta Elab Tactic
 
-/-- **`pring`**: close a goal `Z.Eqv lhs rhs` by normal forms over `Z`, with no axioms. -/
+/-- A projection of a constructed value, reduced: `(Q.mk n d h).num ↦ n`, after unfolding the
+structure argument (`(a + b).num ↦ a.num * b.den + b.num * a.den`). -/
+def projReduce? (e : Expr) : MetaM (Option Expr) := do
+  match e with
+  | .proj _ i s =>
+    let s' ← whnfD s
+    if s'.isApp then
+      let fn := s'.getAppFn
+      if let .const c _ := fn then
+        if let some ci := (← getEnv).find? c then
+          if let .ctorInfo info := ci then
+            return s'.getAppArgs[info.numParams + i]?
+    return none
+  | _ =>
+    let .const c _ := e.getAppFn | return none
+    let some info ← getProjectionFnInfo? c | return none
+    let args := e.getAppArgs
+    unless args.size = info.numParams + 1 do return none
+    let s' ← whnfD args[info.numParams]!
+    unless s'.isAppOf info.ctorName do return none
+    return s'.getAppArgs[info.numParams + info.i]?
+
+/-- Reify a `Z` term for `pring`: ring operations, numerals, `Z.ofNat` of sums, projections of
+constructed values; anything else is an atom. -/
+partial def reifyZP (e : Expr) : StateT (Array Expr) MetaM Expr := do
+  let e ← instantiateMVars e
+  match e.getAppFnArgs with
+  | (``HAdd.hAdd, #[_, _, _, _, a, b]) | (``Z.add, #[a, b]) =>
+    return mkApp2 (mkConst ``ZE.add) (← reifyZP a) (← reifyZP b)
+  | (``HMul.hMul, #[_, _, _, _, a, b]) | (``Z.mul, #[a, b]) =>
+    return mkApp2 (mkConst ``ZE.mul) (← reifyZP a) (← reifyZP b)
+  | (``HSub.hSub, #[_, _, _, _, a, b]) | (``Z.sub, #[a, b]) =>
+    return mkApp2 (mkConst ``ZE.sub) (← reifyZP a) (← reifyZP b)
+  | (``Neg.neg, #[_, _, a]) | (``Z.neg, #[a]) =>
+    return mkApp (mkConst ``ZE.neg) (← reifyZP a)
+  | (``OfNat.ofNat, #[_, k, _]) =>
+    match ← (Meta.evalNat k).run with
+    | some n => return mkApp (mkConst ``ZE.const) (mkRawNatLit n)
+    | none => atom e
+  | (``Z.ofNat, #[k]) => ofNatE k
+  | _ =>
+    match ← projReduce? e with
+    | some e' => reifyZP e'
+    | none => atom e
+where
+  ofNatE (k : Expr) : StateT (Array Expr) MetaM Expr := do
+    match ← (Meta.evalNat k).run with
+    | some n => return mkApp (mkConst ``ZE.const) (mkRawNatLit n)
+    | none =>
+      match k.getAppFnArgs with
+      | (``HAdd.hAdd, #[_, _, _, _, a, b]) => return mkApp2 (mkConst ``ZE.add) (← ofNatE a) (← ofNatE b)
+      | (``HMul.hMul, #[_, _, _, _, a, b]) => return mkApp2 (mkConst ``ZE.mul) (← ofNatE a) (← ofNatE b)
+      | (``Nat.succ, #[a]) => return mkApp2 (mkConst ``ZE.add) (← ofNatE a) (mkApp (mkConst ``ZE.const) (mkRawNatLit 1))
+      | _ => atom (mkApp (mkConst ``Z.ofNat) k)
+  atom (e : Expr) : StateT (Array Expr) MetaM Expr := do
+    let atoms ← get
+    for h : i in [0:atoms.size] do
+      if ← withNewMCtxDepth (isDefEq atoms[i] e) then
+        return mkApp (mkConst ``ZE.var) (mkRawNatLit i)
+    set (atoms.push e)
+    return mkApp (mkConst ``ZE.var) (mkRawNatLit atoms.size)
+
+/-- **`pring`**: close a goal `Z.Eqv lhs rhs` -- or any goal that unfolds to one, such as an
+equality of rationals -- by normal forms over `Z`, with no axioms. -/
 elab "pring" : tactic => withMainContext do
   let goal ← getMainGoal
-  let t ← whnfR (← instantiateMVars (← goal.getType))
+  let t0 ← instantiateMVars (← goal.getType)
+  let mut t ← whnfR t0
+  for _ in [0:8] do
+    if t.isAppOf ``Z.Eqv then break
+    match ← unfoldDefinition? t with
+    | some t' => t ← whnfR t'
+    | none => break
   let (lhs, rhs) ← match t.getAppFnArgs with
     | (``Z.Eqv, #[l, r]) => pure (l, r)
-    | _ => throwError "pring: goal is not `Z.Eqv _ _`"
+    | _ => throwError "pring: goal does not unfold to `Z.Eqv _ _`"
   let ((e1, e2), atoms) ← (do
-      let e1 ← reifyZ lhs
-      let e2 ← reifyZ rhs
+      let e1 ← reifyZP lhs
+      let e2 ← reifyZP rhs
       return (e1, e2) : StateT (Array Expr) MetaM (Expr × Expr)).run #[]
   let σ := mkApp (mkConst ``zListEnv) (← mkListLit (mkConst ``Z) atoms.toList)
   let pf := mkAppN (mkConst ``pring_sound) #[e1, e2, ← mkEqRefl (mkConst ``Bool.true), σ]
   let pfTy ← inferType pf
-  unless ← isDefEq pfTy t do
+  unless ← isDefEq pfTy t0 do
     throwError "pring: normal forms differ, or the goal is not a ring identity"
   goal.assign pf
 

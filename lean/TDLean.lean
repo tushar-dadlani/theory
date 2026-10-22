@@ -1583,6 +1583,8 @@ import TDLean.PureReal.Int
 import TDLean.PureReal.ZRing
 import TDLean.PureReal.PRing
 import TDLean.PureReal.RingBench
+import TDLean.PureReal.ZOrder
+import TDLean.PureReal.Rat
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -1924,3 +1926,4 @@ import TDLean.Audit.FactorWave18
 import TDLean.Audit.FactorWave19
 import TDLean.Audit.PureRealWave1
 import TDLean.Audit.PureRealWave2
+import TDLean.Audit.PureRealWave3

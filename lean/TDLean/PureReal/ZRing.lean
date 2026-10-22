@@ -55,7 +55,7 @@ def ZE.nn : ZE → NE
   | .var i => .var (dbl i + 1)
   | .const _ => .const 0
   | .add a b => .add a.nn b.nn
-  | .mul a b => .add (.mul a.pp b.nn) (.mul a.nn b.pp)
+  | .mul a b => .add (.mul a.pp b.nn) (.mul b.pp a.nn)
   | .neg a => a.pp
   | .sub a b => .add a.nn b.pp
 end
@@ -85,7 +85,7 @@ theorem comp (σ : Nat → Z) : ∀ e : ZE,
     have hb := comp σ b
     exact ⟨show (a.eval σ).p * (b.eval σ).p + (a.eval σ).n * (b.eval σ).n = _ by
         rw [ha.1, hb.1, ha.2, hb.2]; rfl,
-      show (a.eval σ).p * (b.eval σ).n + (a.eval σ).n * (b.eval σ).p = _ by
+      show (a.eval σ).p * (b.eval σ).n + (b.eval σ).p * (a.eval σ).n = _ by
         rw [ha.1, hb.1, ha.2, hb.2]; rfl⟩
   | .neg a => by
     have ha := comp σ a
@@ -136,7 +136,7 @@ where
   atom (e : Expr) : StateT (Array Expr) MetaM Expr := do
     let atoms ← get
     for h : i in [0:atoms.size] do
-      if ← isDefEq atoms[i] e then
+      if ← withNewMCtxDepth (isDefEq atoms[i] e) then
         return mkApp (mkConst ``ZE.var) (mkRawNatLit i)
     set (atoms.push e)
     return mkApp (mkConst ``ZE.var) (mkRawNatLit atoms.size)

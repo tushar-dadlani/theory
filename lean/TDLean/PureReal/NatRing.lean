@@ -284,7 +284,7 @@ where
   atom (e : Expr) : StateT (Array Expr) MetaM Expr := do
     let atoms ← get
     for h : i in [0:atoms.size] do
-      if ← isDefEq atoms[i] e then
+      if ← withNewMCtxDepth (isDefEq atoms[i] e) then
         return mkApp (mkConst ``NE.var) (mkRawNatLit i)
     set (atoms.push e)
     return mkApp (mkConst ``NE.var) (mkRawNatLit atoms.size)

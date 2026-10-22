@@ -39,7 +39,7 @@ instance decLt (a b : Z) : Decidable (Lt a b) := Nat.decLt _ _
 def add (a b : Z) : Z := ⟨a.p + b.p, a.n + b.n⟩
 def neg (a : Z) : Z := ⟨a.n, a.p⟩
 def sub (a b : Z) : Z := add a (neg b)
-def mul (a b : Z) : Z := ⟨a.p * b.p + a.n * b.n, a.p * b.n + a.n * b.p⟩
+def mul (a b : Z) : Z := ⟨a.p * b.p + a.n * b.n, a.p * b.n + b.p * a.n⟩
 def ofNat (k : Nat) : Z := ⟨k, 0⟩
 
 instance : Add Z := ⟨add⟩
@@ -53,7 +53,7 @@ theorem add_n (a b : Z) : (a + b).n = a.n + b.n := rfl
 theorem neg_p (a : Z) : (-a).p = a.n := rfl
 theorem neg_n (a : Z) : (-a).n = a.p := rfl
 theorem mul_p (a b : Z) : (a * b).p = a.p * b.p + a.n * b.n := rfl
-theorem mul_n (a b : Z) : (a * b).n = a.p * b.n + a.n * b.p := rfl
+theorem mul_n (a b : Z) : (a * b).n = a.p * b.n + b.p * a.n := rfl
 
 theorem add_congr {a b c d : Nat} (h1 : a = b) (h2 : c = d) : a + c = b + d := by rw [h1, h2]
 
@@ -87,15 +87,15 @@ theorem sub_respects {a a' b b' : Z} (h1 : Eqv a a') (h2 : Eqv b b') : Eqv (a - 
   add_respects h1 (neg_respects h2)
 
 theorem mul_respects_left {a a' : Z} (h : Eqv a a') (b : Z) : Eqv (a * b) (a' * b) := by
-  show a.p * b.p + a.n * b.n + (a'.p * b.n + a'.n * b.p) = a'.p * b.p + a'.n * b.n + (a.p * b.n + a.n * b.p)
-  calc a.p * b.p + a.n * b.n + (a'.p * b.n + a'.n * b.p)
+  show a.p * b.p + a.n * b.n + (a'.p * b.n + b.p * a'.n) = a'.p * b.p + a'.n * b.n + (a.p * b.n + b.p * a.n)
+  calc a.p * b.p + a.n * b.n + (a'.p * b.n + b.p * a'.n)
       = (a.p + a'.n) * b.p + (a'.p + a.n) * b.n := by nring
     _ = (a'.p + a.n) * b.p + (a.p + a'.n) * b.n :=
         add_congr (congrArg (· * b.p) h) (congrArg (· * b.n) h.symm)
-    _ = a'.p * b.p + a'.n * b.n + (a.p * b.n + a.n * b.p) := by nring
+    _ = a'.p * b.p + a'.n * b.n + (a.p * b.n + b.p * a.n) := by nring
 
 theorem mul_comm_eqv (a b : Z) : Eqv (a * b) (b * a) := by
-  show a.p * b.p + a.n * b.n + (b.p * a.n + b.n * a.p) = b.p * a.p + b.n * a.n + (a.p * b.n + a.n * b.p)
+  show a.p * b.p + a.n * b.n + (b.p * a.n + a.p * b.n) = b.p * a.p + b.n * a.n + (a.p * b.n + b.p * a.n)
   nring
 
 theorem mul_respects {a a' b b' : Z} (h1 : Eqv a a') (h2 : Eqv b b') : Eqv (a * b) (a' * b') :=
@@ -176,7 +176,7 @@ theorem mul_nonneg {a b : Z} (ha : Le 0 a) (hb : Le 0 b) : Le 0 (a * b) := by
   generalize a.p - a.n = x at wa
   generalize b.p - b.n = y at wb
   refine le_of_witness (x * y) ?_
-  show a.p * b.p + a.n * b.n + 0 = 0 + (a.p * b.n + a.n * b.p) + x * y
+  show a.p * b.p + a.n * b.n + 0 = 0 + (a.p * b.n + b.p * a.n) + x * y
   rw [wa, wb]
   nring
 
@@ -184,7 +184,7 @@ theorem mul_nonneg {a b : Z} (ha : Le 0 a) (hb : Le 0 b) : Le 0 (a * b) := by
 
 theorem ofNat_add (j k : Nat) : Eqv (ofNat (j + k)) (ofNat j + ofNat k) := rfl
 theorem ofNat_mul (j k : Nat) : Eqv (ofNat (j * k)) (ofNat j * ofNat k) := by
-  show j * k + (j * 0 + 0 * k) = j * k + 0 * 0 + 0
+  show j * k + (j * 0 + k * 0) = j * k + 0 * 0 + 0
   nring
 
 theorem ofNat_le {j k : Nat} (h : j ≤ k) : Le (ofNat j) (ofNat k) := by
