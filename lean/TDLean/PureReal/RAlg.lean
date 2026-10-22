@@ -232,8 +232,7 @@ def envB : List R → Nat
   | x :: l => R.bound x + envB l
 
 theorem env_bound : ∀ (l : List R) (i k : Nat), Q.Le (Q.abs ((env l i).seq k)) (qn (envB l))
-  | [], i, _ => by
-    cases i <;> exact Q.le_trans (Q.le_of_eqv (Q.eqv_refl' _)) (Q.le_of_eqv (by pring))
+  | [], i, _ => by cases i <;> (show Q.Le (Q.abs (0 : Q)) (qn 0); decide)
   | x :: _, 0, k => Q.le_trans (R.bound_spec x k) (Q.ofZ_le (Z.ofNat_le (Nat.le_add_right _ _)))
   | _ :: l, i + 1, k => Q.le_trans (env_bound l i k) (Q.ofZ_le (Z.ofNat_le (Nat.le_add_left _ _)))
 

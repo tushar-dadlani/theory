@@ -273,70 +273,122 @@ theorem pring_sound (e1 e2 : ZE) (h : zpbeq (znf e1) (znf e2) = true) (σ : Nat 
 section Meta
 open Lean Meta Elab Tactic
 
+/-- A natural-number literal, read syntactically (raw literals, numerals, and `+`, `*` of
+literals); no evaluation, so no `whnf`. -/
+partial def natLit? (e : Expr) : Option Nat :=
+  match e with
+  | .lit (.natVal n) => some n
+  | _ =>
+    match e.getAppFnArgs with
+    | (``OfNat.ofNat, #[_, k, _]) => natLit? k
+    | (``Nat.zero, #[]) => some 0
+    | (``Nat.succ, #[a]) => (natLit? a).map (· + 1)
+    | (``HAdd.hAdd, #[_, _, _, _, a, b]) | (``Nat.add, #[a, b]) => do return (← natLit? a) + (← natLit? b)
+    | (``HMul.hMul, #[_, _, _, _, a, b]) | (``Nat.mul, #[a, b]) => do return (← natLit? a) * (← natLit? b)
+    | _ => none
+
+/-- Is `e` visibly a constructor value: a literal or numeral, a constructor application, or
+`x + k` with `k` such a value? (Syntactic: no evaluation.) -/
+partial def ctorLike (e : Expr) : MetaM Bool := do
+  if (natLit? e).isSome then return true
+  if let .const c _ := e.getAppFn then
+    if let some (.ctorInfo _) := (← getEnv).find? c then return true
+  match e.getAppFnArgs with
+  | (``HAdd.hAdd, #[_, _, _, _, _, k]) => ctorLike k
+  | _ => return false
+
+/-- Unfold the head of `s` one definition at a time (at most 16 steps), stopping at a constructor
+application; full `whnf` could unfold a recursion such as `tay q (deg M m)` without bound. -/
+def toCtor? (s : Expr) : MetaM (Option Expr) := do
+  let mut t := s
+  for _ in [0:16] do
+    t ← whnfCore t
+    if t.isApp then
+      if let .const c _ := t.getAppFn then
+        if let some (.ctorInfo _) := (← getEnv).find? c then
+          return some t
+        -- a structurally recursive definition unfolds only on a visible constructor argument
+        -- (its recursion argument is the last one here), so `tay q (deg M m)` stays an atom
+        if (← getEnv).contains (c ++ `_sunfold) then
+          unless ← ctorLike t.appArg! do return none
+    match ← unfoldDefinition? t with
+    | some t' => t := t'
+    | none => return none
+  return none
+
 /-- A projection of a constructed value, reduced: `(Q.mk n d h).num ↦ n`, after unfolding the
 structure argument (`(a + b).num ↦ a.num * b.den + b.num * a.den`). -/
 def projReduce? (e : Expr) : MetaM (Option Expr) := do
   match e with
   | .proj _ i s =>
-    let s' ← whnfD s
-    if s'.isApp then
-      let fn := s'.getAppFn
-      if let .const c _ := fn then
-        if let some ci := (← getEnv).find? c then
-          if let .ctorInfo info := ci then
-            return s'.getAppArgs[info.numParams + i]?
-    return none
+    let some s' ← toCtor? s | return none
+    let .const c _ := s'.getAppFn | return none
+    let some (.ctorInfo info) := (← getEnv).find? c | return none
+    return s'.getAppArgs[info.numParams + i]?
   | _ =>
     let .const c _ := e.getAppFn | return none
     let some info ← getProjectionFnInfo? c | return none
     let args := e.getAppArgs
     unless args.size = info.numParams + 1 do return none
-    let s' ← whnfD args[info.numParams]!
+    let some s' ← toCtor? args[info.numParams]! | return none
     unless s'.isAppOf info.ctorName do return none
     return s'.getAppArgs[info.numParams + info.i]?
 
-/-- Reify a `Z` term for `pring`: ring operations, numerals, `Z.ofNat` of sums, projections of
-constructed values; anything else is an atom. -/
-partial def reifyZP (e : Expr) : StateT (Array Expr) MetaM Expr := do
+/-- Reify a `Z` term for `pring`: ring operations, numerals, projections of constructed values;
+`Z.ofNat k` is expanded through `+`, `*`, `succ` of `k` when `expand` is set and is an atom
+otherwise. Returns the expression tree both as an `Expr` (for the proof term) and as a `ZE` value
+(to check the normal forms during elaboration, by the compiled `znf`). -/
+partial def reifyZP (expand : Bool) (e : Expr) : StateT (Array Expr) MetaM (Expr × ZE) := do
   let e ← instantiateMVars e
   match e.getAppFnArgs with
-  | (``HAdd.hAdd, #[_, _, _, _, a, b]) | (``Z.add, #[a, b]) =>
-    return mkApp2 (mkConst ``ZE.add) (← reifyZP a) (← reifyZP b)
-  | (``HMul.hMul, #[_, _, _, _, a, b]) | (``Z.mul, #[a, b]) =>
-    return mkApp2 (mkConst ``ZE.mul) (← reifyZP a) (← reifyZP b)
-  | (``HSub.hSub, #[_, _, _, _, a, b]) | (``Z.sub, #[a, b]) =>
-    return mkApp2 (mkConst ``ZE.sub) (← reifyZP a) (← reifyZP b)
+  | (``HAdd.hAdd, #[_, _, _, _, a, b]) | (``Z.add, #[a, b]) => bin ``ZE.add .add a b
+  | (``HMul.hMul, #[_, _, _, _, a, b]) | (``Z.mul, #[a, b]) => bin ``ZE.mul .mul a b
+  | (``HSub.hSub, #[_, _, _, _, a, b]) | (``Z.sub, #[a, b]) => bin ``ZE.sub .sub a b
   | (``Neg.neg, #[_, _, a]) | (``Z.neg, #[a]) =>
-    return mkApp (mkConst ``ZE.neg) (← reifyZP a)
+    let (x, v) ← reifyZP expand a
+    return (mkApp (mkConst ``ZE.neg) x, .neg v)
   | (``OfNat.ofNat, #[_, k, _]) =>
-    match ← (Meta.evalNat k).run with
-    | some n => return mkApp (mkConst ``ZE.const) (mkRawNatLit n)
+    match natLit? k with
+    | some n => return (mkApp (mkConst ``ZE.const) (mkRawNatLit n), .const n)
     | none => atom e
   | (``Z.ofNat, #[k]) => ofNatE k
   | _ =>
     match ← projReduce? e with
-    | some e' => reifyZP e'
+    | some e' => reifyZP expand e'
     | none => atom e
 where
-  ofNatE (k : Expr) : StateT (Array Expr) MetaM Expr := do
-    match ← (Meta.evalNat k).run with
-    | some n => return mkApp (mkConst ``ZE.const) (mkRawNatLit n)
+  bin (c : Name) (f : ZE → ZE → ZE) (a b : Expr) : StateT (Array Expr) MetaM (Expr × ZE) := do
+    let (x, v) ← reifyZP expand a
+    let (y, w) ← reifyZP expand b
+    return (mkApp2 (mkConst c) x y, f v w)
+  ofNatE (k : Expr) : StateT (Array Expr) MetaM (Expr × ZE) := do
+    match natLit? k with
+    | some n => return (mkApp (mkConst ``ZE.const) (mkRawNatLit n), .const n)
     | none =>
+      if !expand then atom (mkApp (mkConst ``Z.ofNat) k) else
       match k.getAppFnArgs with
-      | (``HAdd.hAdd, #[_, _, _, _, a, b]) => return mkApp2 (mkConst ``ZE.add) (← ofNatE a) (← ofNatE b)
-      | (``HMul.hMul, #[_, _, _, _, a, b]) => return mkApp2 (mkConst ``ZE.mul) (← ofNatE a) (← ofNatE b)
-      | (``Nat.succ, #[a]) => return mkApp2 (mkConst ``ZE.add) (← ofNatE a) (mkApp (mkConst ``ZE.const) (mkRawNatLit 1))
+      | (``HAdd.hAdd, #[_, _, _, _, a, b]) | (``Nat.add, #[a, b]) => nbin ``ZE.add .add a b
+      | (``HMul.hMul, #[_, _, _, _, a, b]) | (``Nat.mul, #[a, b]) => nbin ``ZE.mul .mul a b
+      | (``Nat.succ, #[a]) =>
+        let (x, v) ← ofNatE a
+        return (mkApp2 (mkConst ``ZE.add) x (mkApp (mkConst ``ZE.const) (mkRawNatLit 1)), .add v (.const 1))
       | _ => atom (mkApp (mkConst ``Z.ofNat) k)
-  atom (e : Expr) : StateT (Array Expr) MetaM Expr := do
+  nbin (c : Name) (f : ZE → ZE → ZE) (a b : Expr) : StateT (Array Expr) MetaM (Expr × ZE) := do
+    let (x, v) ← ofNatE a
+    let (y, w) ← ofNatE b
+    return (mkApp2 (mkConst c) x y, f v w)
+  atom (e : Expr) : StateT (Array Expr) MetaM (Expr × ZE) := do
     let atoms ← get
     for h : i in [0:atoms.size] do
-      if ← withNewMCtxDepth (isDefEq atoms[i] e) then
-        return mkApp (mkConst ``ZE.var) (mkRawNatLit i)
+      if atoms[i] == e || (← withReducible (withNewMCtxDepth (isDefEq atoms[i] e))) then
+        return (mkApp (mkConst ``ZE.var) (mkRawNatLit i), .var i)
     set (atoms.push e)
-    return mkApp (mkConst ``ZE.var) (mkRawNatLit atoms.size)
+    return (mkApp (mkConst ``ZE.var) (mkRawNatLit atoms.size), .var atoms.size)
 
 /-- **`pring`**: close a goal `Z.Eqv lhs rhs` -- or any goal that unfolds to one, such as an
-equality of rationals -- by normal forms over `Z`, with no axioms. -/
+equality of rationals -- by normal forms over `Z`, with no axioms. It first treats `ℕ`-casts as
+atoms (small normal forms) and expands them only if that fails; the choice is made by computing
+the normal forms here, so the kernel recomputes only the successful certificate. -/
 elab "pring" : tactic => withMainContext do
   let goal ← getMainGoal
   let t0 ← instantiateMVars (← goal.getType)
@@ -349,16 +401,19 @@ elab "pring" : tactic => withMainContext do
   let (lhs, rhs) ← match t.getAppFnArgs with
     | (``Z.Eqv, #[l, r]) => pure (l, r)
     | _ => throwError "pring: goal does not unfold to `Z.Eqv _ _`"
-  let ((e1, e2), atoms) ← (do
-      let e1 ← reifyZP lhs
-      let e2 ← reifyZP rhs
-      return (e1, e2) : StateT (Array Expr) MetaM (Expr × Expr)).run #[]
-  let σ := mkApp (mkConst ``zListEnv) (← mkListLit (mkConst ``Z) atoms.toList)
-  let pf := mkAppN (mkConst ``pring_sound) #[e1, e2, ← mkEqRefl (mkConst ``Bool.true), σ]
-  let pfTy ← inferType pf
-  unless ← isDefEq pfTy t0 do
-    throwError "pring: normal forms differ, or the goal is not a ring identity"
-  goal.assign pf
+  for expand in [false, true] do
+    let (((e1, v1), (e2, v2)), atoms) ← (do
+        let a ← reifyZP expand lhs
+        let b ← reifyZP expand rhs
+        return (a, b) : StateT (Array Expr) MetaM ((Expr × ZE) × (Expr × ZE))).run #[]
+    if zpbeq (znf v1) (znf v2) then
+      let σ := mkApp (mkConst ``zListEnv) (← mkListLit (mkConst ``Z) atoms.toList)
+      let pf := mkAppN (mkConst ``pring_sound) #[e1, e2, ← mkEqRefl (mkConst ``Bool.true), σ]
+      unless ← isDefEq (← inferType pf) t0 do
+        throwError "pring: the reified identity does not match the goal"
+      goal.assign pf
+      return
+  throwError "pring: not a ring identity (the normal forms differ)"
 
 end Meta
 

@@ -316,7 +316,7 @@ theorem le_of_forall_le_add_frac {a b : Q} (h : ∀ j, Le a (b + frac 6 j)) : Le
     have hD : Z.Le 1 (a.num * b.den - b.num * a.den) := one_le_of_pos (Z.pos_sub (Z.lt_of_not_le hgt))
     have hJ : Z.Eqv (Z.ofNat (Z.natAbs (6 * a.den * b.den) + 1)) (6 * a.den * b.den + 1) :=
       Z.eqv_trans (show Z.Eqv (Z.ofNat (Z.natAbs (6 * a.den * b.den) + 1))
-          (Z.absZ (6 * a.den * b.den) + 1) by pring)
+          (Z.ofNat (Z.natAbs (6 * a.den * b.den)) + 1) by pring)
         (Z.add_respects (Z.absZ_of_nonneg (Z.mul_nonneg (Z.mul_nonneg (Z.ofNat_nonneg 6) a.dnn) b.dnn))
           (Z.eqv_refl _))
     have hj := h (Z.natAbs (6 * a.den * b.den))
@@ -435,7 +435,7 @@ theorem gap_frac {W Y : Q} (h : Lt W Y) : Lt (W + frac 6 (Z.natAbs (6 * W.den * 
   have hD : Z.Le 1 (Y.num * W.den - W.num * Y.den) := one_le_of_pos (Z.pos_sub h)
   have hJ : Z.Eqv (Z.ofNat (Z.natAbs (6 * W.den * Y.den) + 1)) (6 * W.den * Y.den + 1) :=
     Z.eqv_trans (show Z.Eqv (Z.ofNat (Z.natAbs (6 * W.den * Y.den) + 1))
-        (Z.absZ (6 * W.den * Y.den) + 1) by pring)
+        (Z.ofNat (Z.natAbs (6 * W.den * Y.den)) + 1) by pring)
       (Z.add_respects (Z.absZ_of_nonneg (Z.mul_nonneg (Z.mul_nonneg (Z.ofNat_nonneg 6) W.dnn) Y.dnn))
         (Z.eqv_refl _))
   have h6 : Z.Le 0 (6 * W.den * Y.den) := Z.mul_nonneg (Z.mul_nonneg (Z.ofNat_nonneg 6) W.dnn) Y.dnn

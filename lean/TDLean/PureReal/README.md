@@ -19,9 +19,12 @@ with **no axioms at all**. The plan (R1–R8) is in the session memory; status b
 | R4 | `Real` | regular sequences, equality (Bishop's transitivity), `+ − ×` and their congruence, a bound as data, **Bishop's criterion**, positivity witnesses, lower bounds and **the reciprocal** with `x · (1/x) = 1` — 30 headlines. The product reads at `2B(n+1)`, the bound is `\|num x₀\| + 2`, a witness's threshold is `2q(n+1)`: each avoids a `Nat` subtraction or division | **done** |
 | R4 | `Order` | `\|x\|`, `≤`, `<` and apartness as data, transitivity, antisymmetry, Bishop's criterion for `≤`, `0 < x` gives a positivity witness, **cotransitivity** (from `x < y`, compute `x < z` or `z < y`) | **done** |
 | R4 | `RAlg` | **the transfer**: expressions with a real and a rational reading, the approximation lemma, `RE.eqv`/`RE.le` (a rational identity or inequality holds for the reals); real ring laws, each a transferred `pring` | **done** |
-| R5–R8 | — | limits and exp, derivatives, flows, bridge | planned |
+| R5 | `Complete` | Cauchy sequences with their modulus, **the limit as a diagonal**, `lim_spec` | **done** |
+| R5 | `Exp` | Taylor terms and sums, the tail bound, the Lipschitz bound, **`R.exp`**, its congruence, `exp 0 = 1`, boundedness on `[−M, M]`. The ceiling is `\|num\| + 1` and the degree `2M + A(2n+2)` (no `Nat` division, no `Nat.log2`) | **done** |
+| R5 | `ExpAdd` | finite sums, **the binomial identity**, the triangle reindexing, the Cauchy-product estimate, **`exp(x + y) = exp x · exp y`**, lower bounds, **`exp x > 0`** with its witness, **`exp x · exp(−x) = 1`** — 93 headlines in R5 | **done** |
+| R6–R8 | — | derivatives, flows, bridge | planned |
 
-`pring` unfolds goals such as `Q.Eqv x y` to their `Z.Eqv` form and sees through projections of constructed values (`(a + b).num`), so most rational laws are a bare `pring`. `Z.mul`'s minus part is `a.p·b.n + b.p·a.n`, so that `Z.ofNat (a·b)` and `Z.ofNat a · Z.ofNat b` agree by computation.
+`pring` first treats `ℕ`-casts as atoms and expands them only if that fails; it decides which by computing the normal forms itself (the compiled `znf`), so a non-identity fails at elaboration with a clear message. It unfolds a recursive definition only on a visible constructor argument (`tay q (K + 1)`, not `tay q (deg M m)`), and matches atoms syntactically or at reducible transparency, so it never starts an unbounded computation. `pring` unfolds goals such as `Q.Eqv x y` to their `Z.Eqv` form and sees through projections of constructed values (`(a + b).num`), so most rational laws are a bare `pring`. `Z.mul`'s minus part is `a.p·b.n + b.p·a.n`, so that `Z.ofNat (a·b)` and `Z.ofNat a · Z.ofNat b` agree by computation.
 
 The tactics are meta-code: only the proof terms they build (`nring_sound … rfl ρ`,
 `pring_sound … rfl σ`) reach the kernel, which recomputes the normal-form check.

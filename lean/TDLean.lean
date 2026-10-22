@@ -1588,6 +1588,9 @@ import TDLean.PureReal.Rat
 import TDLean.PureReal.Real
 import TDLean.PureReal.Order
 import TDLean.PureReal.RAlg
+import TDLean.PureReal.Complete
+import TDLean.PureReal.Exp
+import TDLean.PureReal.ExpAdd
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -1931,3 +1934,4 @@ import TDLean.Audit.PureRealWave1
 import TDLean.Audit.PureRealWave2
 import TDLean.Audit.PureRealWave3
 import TDLean.Audit.PureRealWave4
+import TDLean.Audit.PureRealWave5
