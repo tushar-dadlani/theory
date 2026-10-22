@@ -1496,6 +1496,7 @@ import TDLean.Constructive.CxGridIVT
 import TDLean.Constructive.CxXiIVT
 import TDLean.Constructive.CxExactIVT
 import TDLean.Constructive.CxZetaLineZero
+import TDLean.Constructive.CxFinDiff
 
 -- Constructive arithmetic core -- division and addition (division as repeated subtraction)
 import TDLean.Core.DivAdd
@@ -1825,6 +1826,7 @@ import TDLean.Audit.ConstructiveWave258
 import TDLean.Audit.ConstructiveWave259
 import TDLean.Audit.ConstructiveWave260
 import TDLean.Audit.ConstructiveWave261
+import TDLean.Audit.ConstructiveWave262
 import TDLean.Audit.CoreWave6
 import TDLean.Audit.FactorWave1
 import TDLean.Audit.FactorWave2
