@@ -1721,6 +1721,9 @@ import TDLean.Constructive.CxPNTGrowth
 import TDLean.Constructive.CxPNTRate
 import TDLean.Constructive.CxPsiDiff
 
+-- Constructive ladder -- W304: psi(X) = X + O(X polylog 2^(-m/2)) in terms of X alone
+import TDLean.Constructive.CxPsiX
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2096,3 +2099,4 @@ import TDLean.Audit.ConstructiveWave299
 import TDLean.Audit.ConstructiveWave300
 import TDLean.Audit.ConstructiveWave301
 import TDLean.Audit.ConstructiveWave303
+import TDLean.Audit.ConstructiveWave304
