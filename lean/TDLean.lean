@@ -1678,6 +1678,9 @@ import TDLean.Dual.Ends
 import TDLean.Dual.Orbit
 import TDLean.Dual.Segment
 
+-- Dual boundary emergence -- the order route: no internal supremum, joint emergence iff cofinal, forced exchange
+import TDLean.Dual.Order
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2044,3 +2047,4 @@ import TDLean.Audit.ConstructiveWave295
 import TDLean.Audit.ConstructiveWave296
 import TDLean.Audit.ConstructiveWave297
 import TDLean.Audit.DualWave1
+import TDLean.Audit.DualWave2
