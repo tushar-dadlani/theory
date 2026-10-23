@@ -1573,6 +1573,7 @@ import TDLean.Constructive.CxLam341
 import TDLean.Constructive.CxLamPole
 import TDLean.Constructive.CxCauchyLip
 import TDLean.Constructive.CxLogDerivG
+import TDLean.Constructive.CxLogDerivCmp
 
 -- Constructive arithmetic core -- division and addition (division as repeated subtraction)
 import TDLean.Core.DivAdd
@@ -2006,3 +2007,4 @@ import TDLean.Audit.ConstructiveWave282
 import TDLean.Audit.ConstructiveWave283
 import TDLean.Audit.ConstructiveWave287
 import TDLean.Audit.ConstructiveWave288
+import TDLean.Audit.ConstructiveWave289
