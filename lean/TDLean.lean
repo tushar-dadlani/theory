@@ -1747,6 +1747,7 @@ import TDLean.Constructive.CxEFEdge
 import TDLean.Constructive.CxEFGT
 import TDLean.Constructive.CxEFZetaT
 import TDLean.Constructive.CxEFParam
+import TDLean.Constructive.CxEFAt
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -2131,3 +2132,4 @@ import TDLean.Audit.ConstructiveWave308
 import TDLean.Audit.ConstructiveWave309
 import TDLean.Audit.ConstructiveWave310
 import TDLean.Audit.ConstructiveWave311
+import TDLean.Audit.ConstructiveWave312
