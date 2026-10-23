@@ -55,6 +55,8 @@ theorem zq_lead (z T : Nat) (u : Cx) : Eqv (pcoef (pquo (zpT z T) u) (DM z T + 2
   exact h
 
 abbrev qZ38 : Q := ⟨3, 8, by decide⟩
+/-- The height tolerance `11/20`. -/
+abbrev qH : Q := ⟨11, 20, by decide⟩
 
 /-- `‖κ‖ ≤ 1`. -/
 theorem κM_bd (z T : Nat) : R.Le (norm (κM z T)) (R.ofQ (mq 1)) :=
@@ -89,7 +91,7 @@ theorem db_half {z0 s : Cx} (h : DB z0 15 s) : R.Le (norm (s + -z0)) (R.ofQ (inv
   R.le_trans h (R.ofQ_le (by decide))
 
 /-- The reading `y₀` of `γ` is within `3/5` of `T`. -/
-theorem read_y0 {T : Nat} {γ : R} (hγ : R.Le (R.abs (γ + -R.ofQ (mq T))) (R.ofQ (invSucc 1))) :
+theorem read_y0 {T : Nat} {γ : R} (hγ : R.Le (R.abs (γ + -R.ofQ (mq T))) (R.ofQ qH)) :
     Q.Le (mq T + -qZ35) (γ.seq 999) ∧ Q.Le (γ.seq 999) (mq T + qZ35) ∧
       R.Le (R.abs (γ + -R.ofQ (γ.seq 999))) (R.ofQ (invSucc 999)) := by
   have a := abs_seq_le γ 999
@@ -100,20 +102,20 @@ theorem read_y0 {T : Nat} {γ : R} (hγ : R.Le (R.abs (γ + -R.ofQ (mq T))) (R.o
   have hi := coord_hi hγ
   -- `y₀ ∈ [γ − 1/1000, γ + 1/1000] ⊂ [T − 3/5, T + 3/5]`
   refine ⟨R.ofQ_le_reflect ?_, R.ofQ_le_reflect ?_, a'⟩
-  · refine R.le_trans (R.ofQ_le ?_) (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const ((mq T + -invSucc 1) + -invSucc 999))
-      (e2 := .add (.const (mq T + -invSucc 1)) (.neg (.const (invSucc 999)))) fun _ => Q.eqv_refl _))
+  · refine R.le_trans (R.ofQ_le ?_) (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const ((mq T + -qH) + -invSucc 999))
+      (e2 := .add (.const (mq T + -qH)) (.neg (.const (invSucc 999)))) fun _ => Q.eqv_refl _))
       (R.le_trans (R.add_le_add lo (R.le_refl _)) (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg ?_))
         (R.le_of_eqv (RE.eqv [γ, R.ofQ (γ.seq 999)] (e1 := .add (.var 0) (.neg (.add (.var 0) (.neg (.var 1)))))
           (e2 := .var 1) fun v => by qrc)))))
-    · unfold Q.Le mq ofInt invSucc; simp only [qZ35, add_num, add_den, neg_num, neg_den]; push_cast; omega
+    · unfold Q.Le mq ofInt invSucc; simp only [qZ35, qH, add_num, add_den, neg_num, neg_den]; push_cast; omega
     · exact R.le_trans (R.le_abs_self' _) (R.le_of_eqv_of_le (R.abs_respects (RE.eqv [γ, R.ofQ (γ.seq 999)]
         (e1 := .add (.var 0) (.neg (.var 1))) (e2 := .add (.var 0) (.neg (.var 1))) fun v => by qrc)) a')
   · refine R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv [γ, R.ofQ (γ.seq 999)] (e1 := .var 1)
       (e2 := .add (.var 0) (.neg (.add (.var 0) (.neg (.var 1))))) fun v => by qrc)) (R.add_le_add hi
         (R.le_trans (R.le_abs_self' _) (R.le_trans (R.le_of_eqv (R.abs_neg_eqv _)) a')))) (R.le_trans (R.le_of_eqv (RE.eqv []
-          (e1 := .add (.const (mq T + invSucc 1)) (.const (invSucc 999))) (e2 := .const ((mq T + invSucc 1) + invSucc 999))
+          (e1 := .add (.const (mq T + qH)) (.const (invSucc 999))) (e2 := .const ((mq T + qH) + invSucc 999))
           fun _ => Q.eqv_refl _)) (R.ofQ_le ?_))
-    unfold Q.Le mq ofInt invSucc; simp only [qZ35, add_num, add_den]; push_cast; omega
+    unfold Q.Le mq ofInt invSucc; simp only [qZ35, qH, add_num, add_den]; push_cast; omega
 
 /-- The last step, for variables (so that the kernel never unfolds the root sum). -/
 theorem fin_lemma {L i I W : Cx} {cq : Q} (hcmp : R.Le (L + -i + (I + W)).re (R.ofQ 1)) (hi : R.Le i.re (R.ofQ 2))
@@ -128,7 +130,7 @@ theorem fin_lemma {L i I W : Cx} {cq : Q} (hcmp : R.Le (L + -i + (I + W)).re (R.
 set_option maxHeartbeats 4000000 in
 /-- **Landau at a zero, step 1**: the model through the zero, the box, and `G`'s derivative data. -/
 theorem point_zero (z T Mm KK : Nat) (hT : 6 ≤ T) (hMm : 1 ≤ Mm) {ρ : Cx} (hρZ : Zone T ρ)
-    (hγ : R.Le (R.abs (ρ.im + -R.ofQ (mq T))) (R.ofQ (invSucc 1)))
+    (hγ : R.Le (R.abs (ρ.im + -R.ofQ (mq T))) (R.ofQ qH))
     (hzero : Eqv (ofR (R.ofQ 1) + (ρ + -ofR (R.ofQ 1)) * eta 1 (T + 6) ρ hρZ.hs hρZ.hS) (ofR (R.ofQ 0)))
     (hX : Q.Lt (mq 4 * ((eM z T + eM z T) * (eM z T + eM z T))) (ℓx Mm * ℓx Mm))
     (hK : Q.Le (mq (KK + 1) * (eM z T + eM z T)) (mq 1))
@@ -311,7 +313,7 @@ theorem point_zero (z T Mm KK : Nat) (hT : 6 ≤ T) (hMm : 1 ≤ Mm) {ρ : Cx} (
         · unfold σc σQ Q.Le invSucc; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
             show (1 : Q).den = 1 from rfl]; push_cast; omega
       exact R.le_trans (R.add_le_add a1 hγ) (R.le_trans (R.le_of_eqv (RE.eqv []
-        (e1 := .add (.const qZ38) (.const (invSucc 1))) (e2 := .const (qZ38 + invSucc 1))
+        (e1 := .add (.const qZ38) (.const qH)) (e2 := .const (qZ38 + qH))
         fun _ => Q.eqv_refl _)) (R.ofQ_le (by decide)))
   -- K: the zero itself is left of the line; `1/(s₁ − ρ)` is real, `w (σ − β) = 1`
   have hβ : R.Le ρ.re (R.ofQ 1 + R.ofQ (invSucc (2 * Mm + 1))) :=

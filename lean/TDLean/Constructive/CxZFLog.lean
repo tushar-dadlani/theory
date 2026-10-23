@@ -161,8 +161,8 @@ theorem final_re {β : R} {Mm : Nat} (h : R.Le (R.ofQ (mq 8 * invSucc (7 * Mm + 
 /-- **The zero-free region, generic in the degree bound `D ≤ a·blen + b`.** -/
 theorem zf_log_gen (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 2) + b) {T1 T2 : Nat} (hT1 : 6 ≤ T1)
     (h12 : T1 ≤ T2) (h21 : T2 ≤ 2 * T1 + 2) (hbig : 2 * blen (4 * CcZ a b C0n) + 32 ≤ blen (T1 + 8)) {ρ : Cx}
-    (hρZ : Zone T1 ρ) (hγ1 : R.Le (R.abs (ρ.im + -R.ofQ (mq T1))) (R.ofQ (invSucc 1)))
-    (hγ2 : R.Le (R.abs ((ρ.im + ρ.im) + -R.ofQ (mq T2))) (R.ofQ (invSucc 1)))
+    (hρZ : Zone T1 ρ) (hγ1 : R.Le (R.abs (ρ.im + -R.ofQ (mq T1))) (R.ofQ qH))
+    (hγ2 : R.Le (R.abs ((ρ.im + ρ.im) + -R.ofQ (mq T2))) (R.ofQ qH))
     (hzero : Eqv (ofR (R.ofQ 1) + (ρ + -ofR (R.ofQ 1)) * eta 1 (T1 + 6) ρ hρZ.hs hρZ.hS) (ofR (R.ofQ 0))) :
     R.Le ρ.re (R.ofQ 1 + -R.ofQ (invSucc (7 * MmL a b C0n (blen (T2 + 8)) + 6))) := by
   have hbig' := big_ok a b C0n h12 h21 hbig
@@ -232,8 +232,8 @@ theorem zf_log_gen (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 2)
 `L = blen(T₂ + 8) = log₂ γ + O(1)`. -/
 theorem zero_free_log {T1 T2 : Nat} (hT1 : 6 ≤ T1) (h12 : T1 ≤ T2) (h21 : T2 ≤ 2 * T1 + 2)
     (hbig : 2 * blen (4 * CcZ (kDz * pbz_C.e) (kDz * blen pbz_C.c + b0Dz) C0n) + 32 ≤ blen (T1 + 8)) {ρ : Cx} (hρZ : Zone T1 ρ)
-    (hγ1 : R.Le (R.abs (ρ.im + -R.ofQ (mq T1))) (R.ofQ (invSucc 1)))
-    (hγ2 : R.Le (R.abs ((ρ.im + ρ.im) + -R.ofQ (mq T2))) (R.ofQ (invSucc 1)))
+    (hγ1 : R.Le (R.abs (ρ.im + -R.ofQ (mq T1))) (R.ofQ qH))
+    (hγ2 : R.Le (R.abs ((ρ.im + ρ.im) + -R.ofQ (mq T2))) (R.ofQ qH))
     (hzero : Eqv (ofR (R.ofQ 1) + (ρ + -ofR (R.ofQ 1)) * eta 1 (T1 + 6) ρ hρZ.hs hρZ.hS) (ofR (R.ofQ 0))) :
     R.Le ρ.re (R.ofQ 1 + -R.ofQ (invSucc (7 * MmL (kDz * pbz_C.e) (kDz * blen pbz_C.c + b0Dz) C0n (blen (T2 + 8)) + 6))) :=
   zf_log_gen (kDz * pbz_C.e) (kDz * blen pbz_C.c + b0Dz) degZ_le hT1 h12 h21 hbig hρZ hγ1 hγ2 hzero

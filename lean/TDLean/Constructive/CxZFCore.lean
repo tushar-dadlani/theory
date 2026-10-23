@@ -28,8 +28,8 @@ abbrev KZ (z1 T1 z2 T2 Mm : Nat) : Q :=
 /-- **The core of the zero-free region**: `σ − β ≥ 4/K`. -/
 theorem zf_core (z1 T1 z2 T2 Mm KK1 KK2 : Nat) (hT1 : 6 ≤ T1) (hT2 : 6 ≤ T2) (hMm : 1 ≤ Mm)
     (hB : 2 * etaB 0 2 ≤ Mm + 1) {ρ : Cx} (hρZ : Zone T1 ρ)
-    (hγ1 : R.Le (R.abs (ρ.im + -R.ofQ (mq T1))) (R.ofQ (invSucc 1)))
-    (hγ2 : R.Le (R.abs ((ρ.im + ρ.im) + -R.ofQ (mq T2))) (R.ofQ (invSucc 1)))
+    (hγ1 : R.Le (R.abs (ρ.im + -R.ofQ (mq T1))) (R.ofQ qH))
+    (hγ2 : R.Le (R.abs ((ρ.im + ρ.im) + -R.ofQ (mq T2))) (R.ofQ qH))
     (hzero : Eqv (ofR (R.ofQ 1) + (ρ + -ofR (R.ofQ 1)) * eta 1 (T1 + 6) ρ hρZ.hs hρZ.hS) (ofR (R.ofQ 0)))
     (hX1 : Q.Lt (mq 4 * ((eM z1 T1 + eM z1 T1) * (eM z1 T1 + eM z1 T1))) (ℓx Mm * ℓx Mm))
     (hK1 : Q.Le (mq (KK1 + 1) * (eM z1 T1 + eM z1 T1)) (mq 1))

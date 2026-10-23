@@ -41,7 +41,7 @@ theorem fin_lemma2 {L i W : Cx} {cq : Q} (hcmp : R.Le (L + -i + W).re (R.ofQ 1))
 set_option maxHeartbeats 4000000 in
 /-- **Landau away from zeros**: `Re(−ζ′/ζ)(σ + iτ) ≤ c₂` for `|τ − T| ≤ 1/2`. -/
 theorem point_free (z T Mm KK : Nat) (hT : 6 ≤ T) (hMm : 1 ≤ Mm) {τ : R}
-    (hγ : R.Le (R.abs (τ + -R.ofQ (mq T))) (R.ofQ (invSucc 1)))
+    (hγ : R.Le (R.abs (τ + -R.ofQ (mq T))) (R.ofQ qH))
     (hX : Q.Lt (mq 4 * (eM z T * eM z T)) (ℓx Mm * ℓx Mm))
     (hK : Q.Le (mq (KK + 1) * eM z T) (mq 1))
     (hg : 0 < (gMz Mm).num) (heg : 0 < (gMz Mm * 1).num)
@@ -206,7 +206,7 @@ theorem point_free (z T Mm KK : Nat) (hT : 6 ≤ T) (hMm : 1 ≤ Mm) {τ : R}
         · unfold σc σQ Q.Le invSucc; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
             show (1 : Q).den = 1 from rfl]; push_cast; omega
       exact R.le_trans (R.add_le_add a1 hγ) (R.le_trans (R.le_of_eqv (RE.eqv []
-        (e1 := .add (.const qZ38) (.const (invSucc 1))) (e2 := .const (qZ38 + invSucc 1))
+        (e1 := .add (.const qZ38) (.const qH)) (e2 := .const (qZ38 + qH))
         fun _ => Q.eqv_refl _)) (R.ofQ_le (by decide)))
   -- L: the size of the root sum
   have hlen := (pfactor (DM z T + 3) (zpT z T) hlp hlead).2.1
