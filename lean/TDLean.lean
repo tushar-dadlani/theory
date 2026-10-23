@@ -1711,6 +1711,11 @@ import TDLean.Constructive.CxZFReg
 import TDLean.Constructive.CxZFDeriv
 import TDLean.Constructive.CxZeroFree
 
+-- Constructive ladder -- W301-302: the contour for psi_1 (Cauchy integral formula at 1, Cauchy's theorem for Q, the sides) and psi_1(X) = X^2/2 + error
+import TDLean.Constructive.CxPNTCont
+import TDLean.Constructive.CxPNTPsi1
+import TDLean.Constructive.CxPNTSides
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2084,3 +2089,4 @@ import TDLean.Audit.EmergeWave1
 import TDLean.Audit.ConstructiveWave298
 import TDLean.Audit.ConstructiveWave299
 import TDLean.Audit.ConstructiveWave300
+import TDLean.Audit.ConstructiveWave301
