@@ -1688,6 +1688,11 @@ import TDLean.Dual.ZBar
 -- Dual boundary emergence -- direction 4: projective coordinates; z is the additive zero, omega the additive infinity, inversion exchanges series and parallel addition
 import TDLean.Dual.Proj
 
+-- Emergence of counting and order -- S1-S4: order from preserved succession, counting as an invariant, minimality, symbols
+import TDLean.Emerge.Count
+import TDLean.Emerge.Succ
+import TDLean.Emerge.Symbols
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2057,3 +2062,4 @@ import TDLean.Audit.DualWave1
 import TDLean.Audit.DualWave2
 import TDLean.Audit.DualWave3
 import TDLean.Audit.DualWave4
+import TDLean.Audit.EmergeWave1
