@@ -1580,6 +1580,9 @@ import TDLean.Constructive.CxZeroModel
 import TDLean.Constructive.CxRootSum
 import TDLean.Constructive.CxLandau
 import TDLean.Constructive.CxZFParts
+import TDLean.Constructive.CxZFModelG
+import TDLean.Constructive.CxZFZone
+import TDLean.Constructive.CxZFExcl
 
 -- Constructive arithmetic core -- division and addition (division as repeated subtraction)
 import TDLean.Core.DivAdd
@@ -2019,3 +2022,4 @@ import TDLean.Audit.ConstructiveWave291
 import TDLean.Audit.ConstructiveWave292
 import TDLean.Audit.ConstructiveWave293
 import TDLean.Audit.ConstructiveWave294
+import TDLean.Audit.ConstructiveWave294b
