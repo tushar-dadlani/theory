@@ -1693,6 +1693,12 @@ import TDLean.Emerge.Count
 import TDLean.Emerge.Succ
 import TDLean.Emerge.Symbols
 
+-- Constructive ladder -- W298: the Perron kernel 1/(s(s+1)) (Cauchy integral formula at 0 and -1, Cauchy's theorem, side bounds)
+import TDLean.Constructive.CxPerronA
+import TDLean.Constructive.CxPerronB
+import TDLean.Constructive.CxPerronC
+import TDLean.Constructive.CxPerronD
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2063,3 +2069,4 @@ import TDLean.Audit.DualWave2
 import TDLean.Audit.DualWave3
 import TDLean.Audit.DualWave4
 import TDLean.Audit.EmergeWave1
+import TDLean.Audit.ConstructiveWave298
