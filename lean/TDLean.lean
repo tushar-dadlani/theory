@@ -1544,6 +1544,21 @@ import TDLean.Constructive.CxThP1_8
 import TDLean.Constructive.CxThP1_9
 import TDLean.Constructive.CxThPAll
 import TDLean.Constructive.CxThetaCoef
+import TDLean.Constructive.CxThetaTrunc
+import TDLean.Constructive.CxThetaPiece
+import TDLean.Constructive.CxThE_0
+import TDLean.Constructive.CxThE_1
+import TDLean.Constructive.CxThE_2
+import TDLean.Constructive.CxThE_3
+import TDLean.Constructive.CxThE_4
+import TDLean.Constructive.CxThE_5
+import TDLean.Constructive.CxThE_6
+import TDLean.Constructive.CxThE_7
+import TDLean.Constructive.CxThE_8
+import TDLean.Constructive.CxThE_9
+import TDLean.Constructive.CxThEAll
+import TDLean.Constructive.CxThetaSeries
+import TDLean.Constructive.CxThetaModel
 
 -- Constructive arithmetic core -- division and addition (division as repeated subtraction)
 import TDLean.Core.DivAdd
@@ -1944,6 +1959,7 @@ import TDLean.Audit.ConstructiveWave279
 import TDLean.Audit.ConstructiveWave280
 import TDLean.Audit.ConstructiveWave280b
 import TDLean.Audit.ConstructiveWave280c
+import TDLean.Audit.ConstructiveWave281
 import TDLean.Audit.CoreWave6
 import TDLean.Audit.FactorWave1
 import TDLean.Audit.FactorWave2
