@@ -1732,6 +1732,11 @@ import TDLean.Constructive.CxEFRoots
 -- Constructive ladder -- W306: explicit formula EF4, the box formula for a logarithmic derivative
 import TDLean.Constructive.CxEFLogd
 
+-- Constructive ladder -- W307: explicit formula EF5a-c, root bounds, root separation, G = (s-1)zeta on a box
+import TDLean.Constructive.CxEFEta
+import TDLean.Constructive.CxEFRootBd
+import TDLean.Constructive.CxEFSep
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2110,3 +2115,4 @@ import TDLean.Audit.ConstructiveWave303
 import TDLean.Audit.ConstructiveWave304
 import TDLean.Audit.ConstructiveWave305
 import TDLean.Audit.ConstructiveWave306
+import TDLean.Audit.ConstructiveWave307
