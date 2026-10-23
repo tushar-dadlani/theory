@@ -1,7 +1,7 @@
 /-
   TDLean.Constructive.CxEFAt -- **EF6e: the residue formula for `ζ` at every height**.
 
-  For every `T ≥ 2Z₀ + 3` there are chosen lines `y₁ = T + y_C(i₁)`, `y₂ = T + 2 + y_C(i₂)` (`Cx.zC_line` at `T` and
+  For every `T ≥ 5` there are chosen lines `y₁ = T + y_C(i₁)`, `y₂ = T + 2 + y_C(i₂)` (`Cx.zC_line` at `T` and
   `T + 2`, with `i₁, i₂ ≤ K_c`) such that on the box `[1/(X_T+1), 9/8] × [y₁, y₂]`, `X_T = 4X(T+3) + 3`, for every
   target `1/(E+1)` and every `F` holomorphic near the box (**`Cx.zeta_box_at`**):
 
@@ -37,7 +37,7 @@ theorem gap_q (T : Nat) : Q.Lt (mq T + invSucc 3) (mq (T + 2) + -invSucc 3) := b
 
 set_option maxHeartbeats 4000000 in
 /-- **The residue formula for `ζ` at every height `T`**, on a box between two chosen lines. -/
-theorem zeta_box_at (T : Nat) (hT : 2 * Z0 + 3 ≤ T) :
+theorem zeta_box_at (T : Nat) (hT : 5 ≤ T) :
     ∃ iy1 iy2 : Nat, iy1 ≤ zKc T ∧ iy2 ≤ zKc (T + 2) ∧ ∃ hy : Q.Lt (yT T iy1) (yT (T + 2) iy2),
       ∀ {r0 : Rct} {F F' : Cx → Cx} (H : HoloR r0 F F') {M : Nat} (hM1 : 1 ≤ M)
         (sub : ∀ z, (boxT (XT T) (yT T iy1) (yT (T + 2) iy2) hy).In z → r0.In z)
@@ -52,9 +52,7 @@ theorem zeta_box_at (T : Nat) (hT : 2 * Z0 + 3 ≤ T) :
           (R.ofQ (Q.abs ((boxT (XT T) (yT T iy1) (yT (T + 2) iy2) hy).x2 - (boxT (XT T) (yT T iy1) (yT (T + 2) iy2) hy).x1)) +
             R.ofQ (Q.abs ((boxT (XT T) (yT T iy1) (yT (T + 2) iy2) hy).y2 -
               (boxT (XT T) (yT T iy1) (yT (T + 2) iy2) hy).y1))))) := by
-  have hZ8 : 8 ≤ Z0 := Nat.le_mul_of_pos_right 8 (Nat.succ_pos _)
-  have h5 : 5 ≤ T :=
-    Nat.le_trans (Nat.le_trans (by decide : 5 ≤ 2 * 8 + 3) (Nat.add_le_add_right (Nat.mul_le_mul_left 2 hZ8) 3)) hT
+  have h5 : 5 ≤ T := hT
   obtain ⟨iy1, hiy1, h1⟩ := zC_line (T := T) h5
   obtain ⟨iy2, hiy2, h2⟩ := zC_line (T := T + 2) (Nat.le_trans h5 (Nat.le_add_right T 2))
   have hL1 : HLine (yT T iy1) (cT T) :=
@@ -68,7 +66,7 @@ theorem zeta_box_at (T : Nat) (hT : 2 * Z0 + 3 ≤ T) :
   have hy : Q.Lt (yT T iy1) (yT (T + 2) iy2) := Q.lt_of_le_of_lt yb (Q.lt_of_lt_of_le (gap_q T) ya2)
   refine ⟨iy1, iy2, hiy1, hiy2, hy, fun H M hM1 sub hM E ω hH => ?_⟩
   exact box_zeta_E H hM1 hy sub hM (Nat.le_trans (by decide : 1 ≤ 3) (Nat.le_add_left 3 (4 * zXT (T + 3)))) (Nat.le_refl _) (Nat.le_trans (by decide) h5) hL1 hL2
-    (Q.le_trans (yZ_q hT) ya) ya yb2 E hH
+    (Q.le_trans (yZ_q (Z := 1) hT) ya) ya yb2 E hH
 
 end Cx
 

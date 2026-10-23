@@ -28,7 +28,7 @@ set_option maxHeartbeats 4000000 in
 theorem box_zeta_T {r0 : Rct} {F F' : Cx → Cx} (H : HoloR r0 F F') {M : Nat} (hM1 : 1 ≤ M)
     {X T c : Nat} {y1 y2 : Q} (hy : Q.Lt y1 y2) (sub : ∀ z, (boxT X y1 y2 hy).In z → r0.In z)
     (hM : (boxT X y1 y2 hy).Bd M) (hX1 : 1 ≤ X) (hXL : 4 * zXT (T + 3) + 3 ≤ X) (hT : 2 ≤ T)
-    (hL1 : HLine y1 c) (hL2 : HLine y2 c) (hZy : Q.Le (mq (2 * (Z0 + 1))) y1)
+    (hL1 : HLine y1 c) (hL2 : HLine y2 c) (hZy : Q.Le (mq (2 * 2)) y1)
     (hy1 : Q.Le (mq T + -invSucc 3) y1) (hy2 : Q.Le y2 (mq (T + 2) + invSucc 3))
     (z : Nat) {m0 n mG : Nat} {e : Q}
     (hρω : Q.Le (invSucc m0) (invSucc (ωGT (2 * X + 1) (T + 8) (T + 1 + 6 + 1) 0)))

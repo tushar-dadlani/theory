@@ -4,12 +4,12 @@
   `ξ(s) = s(s−1)/2·π^{−s/2}Γ(s/2)ζ(s)` on `Re s > 0` (`Cx.Xi_strip`, `w = s/2`) and `ξ(1 − s) = ξ(s)` (`Cx.Xi_symm`).
   Cancelling the common factor `2w(w − ½)`: **`π^{−w}Γ(w)ζ(2w) = π^{−w′}Γ(w′)ζ(2w′)`**, `w′ = ½ − w`
   (`Cx.refl_eqv`). With `|π^{−w}|² ≤ 1` (`Re w ≥ 0`), `|π^{−w′}|² ≥ E₁^{−8}`, an explicit bound for `Γ` from its
-  two series (`Cx.Gam_le`) and a lower bound for `|Γ(w′)|`, this turns a lower bound for `|ζ(1 − s)|` into one for
+  two series (`Cx.Gam_le`) and a lower bound for `|Γ(w′)|` at every height (`Cx.gam_low_all`), this turns a lower bound for `|ζ(1 − s)|` into one for
   `|ζ(s)|` (`Cx.refl_low`).
 
   Nothing here uses `Classical.choice`.
 -/
-import TDLean.Constructive.CxEFZetaC
+import TDLean.Constructive.CxGamAll
 
 namespace TDLean.Constructive
 
@@ -159,11 +159,11 @@ theorem abs_im_one_sub (s : Cx) : R.Eqv (R.abs (ofR (R.ofQ 1) + -s).im) (R.abs s
 
 /-- The constant of `Cx.refl_low`. -/
 abbrev RC (j S c : Nat) : Nat :=
-  GamB (2 * j + 1) S * GamB (2 * j + 1) S * (E1 ^ (8 * 1) * E1 ^ (2 * gK2 1 (S + 1)) * (2 * ((c + 1) * (c + 1)))) - 1
+  GamB (2 * j + 1) S * GamB (2 * j + 1) S * (E1 ^ (8 * 1) * (GLA (S + 1) + 1) * (2 * ((c + 1) * (c + 1)))) - 1
 
-/-- **`|ζ(s)|` from `|ζ(1 − s)|`** for `1/(j+1) ≤ Re s ≤ 1/2`, `|Im s| ≥ 2(Z₀+1)`, `‖s‖ ≤ S`. -/
+/-- **`|ζ(s)|` from `|ζ(1 − s)|`** for `1/(j+1) ≤ Re s ≤ 1/2`, `|Im s| ≥ 4`, `‖s‖ ≤ S`. -/
 theorem refl_low {j S c : Nat} {s : Cx} (hj : R.Le (R.ofQ (invSucc j)) s.re) (hh : R.Le s.re (R.ofQ (invSucc 1)))
-    (hS : R.Le (norm s) (R.ofQ (mq S))) (hY : R.Le (R.ofQ (mq (2 * (Z0 + 1)))) (R.abs s.im))
+    (hS : R.Le (norm s) (R.ofQ (mq S))) (hY : R.Le (R.ofQ (mq (2 * 2))) (R.abs s.im))
     (hz : ∀ {j' S' : Nat} (u : Cx), Eqv u (ofR (R.ofQ 1) + -s) → ∀ (hs : ZStrip j' u)
       (hS : R.Le (norm u) (R.ofQ (mq S'))) (a : Apart u (ofR (R.ofQ 1))),
         R.Le (R.ofQ (invSucc c)) (norm (zetaC j' S' u hs hS a)))
@@ -187,8 +187,7 @@ theorem refl_low {j S c : Nat} {s : Cx} (hj : R.Le (R.ofQ (invSucc j)) s.re) (hh
     have h := R.le_trans (R.le_trans (norm_mul_le _ _) (rmul_le2 norm_hf_le hS (R.ofQ_le (ofInt_nonneg _))
       (norm_nonneg s))) (R.le_of_eqv (mq_mul 1 S))
     rwa [Nat.one_mul] at h
-  have hZ1 : Q.Le (invSucc 0) (mq (Z0 + 1)) :=
-    Q.le_trans (by unfold Q.Le invSucc mq ofInt; decide : Q.Le (invSucc 0) (mq 1)) (mq_le_of (Nat.succ_le_succ (Nat.zero_le Z0)))
+  have hZ1 : Q.Le (invSucc 0) (mq 2) := by unfold Q.Le invSucc mq ofInt; decide
   have hw3 : R.Le (R.ofQ (invSucc 0)) (norm (hf * s + -hf)) :=
     R.le_trans (R.ofQ_le hZ1) (R.le_of_le_of_eqv (half_im_ge (z := s + -ofR (R.ofQ 1)) (R.le_trans hY (R.le_of_eqv (R.eqv_symm (abs_im_sub1 s)))))
       (norm_respects (eqv_symm (rf_wsub_alg s))))
@@ -207,9 +206,6 @@ theorem refl_low {j S c : Nat} {s : Cx} (hj : R.Le (R.ofQ (invSucc j)) s.re) (hh
     R.le_trans (R.ofQ_le hZ1) (R.le_of_le_of_eqv (half_im_ge (z := -s) (R.le_trans hY (R.le_of_eqv (R.eqv_symm (R.abs_neg_eqv _)))))
       (norm_respects (eqv_symm (rf_wpsub_alg s))))
   have hw' : FD 3 (S + 1) 0 (hf + -(hf * s)) := ⟨hw'1, hw'2, hw'3⟩
-  have hZ' : R.Le (R.ofQ (mq Z0)) (norm (hf + -(hf * s))) :=
-    R.le_trans (mq_cast_le (Nat.le_succ Z0)) (R.le_of_le_of_eqv (half_im_ge (z := ofR (R.ofQ 1) + -s) (R.le_trans hY
-      (R.le_of_eqv (R.eqv_symm (abs_im_one_sub s))))) (norm_respects (eqv_symm (rf_wp_alg s))))
   have hK' : R.Le (hf + -(hf * s)).re (R.ofQ (mq 1)) := by
     refine R.le_trans (R.le_of_eqv ew'r) (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg
       (R.mul_le_mul_left' h0 hs0))) (R.le_trans (R.le_of_eqv ?_) (R.ofQ_le (show Q.Le (invSucc 1) (mq 1) by unfold Q.Le invSucc mq ofInt; decide))))
@@ -220,7 +216,7 @@ theorem refl_low {j S c : Nat} {s : Cx} (hj : R.Le (R.ofQ (invSucc j)) s.re) (hh
   have hE := exp_lpi_up (R.le_trans (R.ofQ_le (invSucc_nonneg _)) hw1)
   have hE' := exp_lpi_low (K := 1) (R.le_trans (R.ofQ_le (invSucc_nonneg _)) hw'1) hK'
   have hG := Gam_le (FD_gd hw).1 (FD_gd hw).2
-  have hG' := gam_low (j := 1) hw'1 hw'2 hZ'
+  have hG' := gam_low_all hw'1 hw'2
   have hz' := hz ((hf + -(hf * s)) + (hf + -(hf * s))) (rf_ref_alg s) (FD_cdom hw').1.1 (FD_cdom hw').1.2
     ⟨0, (FD_cdom hw').2⟩
   have eZ : Eqv (zetaC (2 * j + 1) (S + S) (hf * s + hf * s) (FD_cdom hw).1.1 (FD_cdom hw).1.2 ⟨0, (FD_cdom hw).2⟩)
@@ -250,15 +246,17 @@ theorem refl_low {j S c : Nat} {s : Cx} (hj : R.Le (R.ofQ (invSucc j)) s.re) (hh
     R.eqv_trans (R.eqv_symm (R.eqv_trans (normSq_mul _ _) (R.mul_respects (normSq_mul _ _) (R.eqv_refl _))))
       (R.eqv_trans (normSq_respects e) (R.eqv_trans (normSq_mul _ _) (R.mul_respects (normSq_mul _ _) (R.eqv_refl _))))
   have hA : 1 ≤ E1 ^ (8 * 1) := Nat.pow_pos E1_pos
-  have hB : 1 ≤ E1 ^ (2 * gK2 1 (S + 1)) := Nat.pow_pos E1_pos
-  have hP : 1 ≤ E1 ^ (8 * 1) * E1 ^ (2 * gK2 1 (S + 1)) * (2 * ((c + 1) * (c + 1))) :=
+  have hB : 1 ≤ GLA (S + 1) + 1 := Nat.succ_pos _
+  have hP : 1 ≤ E1 ^ (8 * 1) * (GLA (S + 1) + 1) * (2 * ((c + 1) * (c + 1))) :=
     Nat.mul_pos (Nat.mul_pos hA hB) (Nat.mul_pos (by decide) (Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos _)))
   have hB1 : 1 ≤ B * B := Nat.mul_pos hGB hGB
-  have h1 : R.Le (R.ofQ (invSucc (E1 ^ (8 * 1) * E1 ^ (2 * gK2 1 (S + 1)) * (2 * ((c + 1) * (c + 1))) - 1)))
+  have hx := xinv4_eqv (c := c) hA hB
+  rw [Nat.add_sub_cancel] at hx
+  have h1 : R.Le (R.ofQ (invSucc (E1 ^ (8 * 1) * (GLA (S + 1) + 1) * (2 * ((c + 1) * (c + 1))) - 1)))
       (R.ofQ (mq (B * B)) * normSq Z) := by
-    refine R.le_trans (R.le_of_eqv (xinv4_eqv hA hB)) (R.le_trans (R.le_of_eqv ?_) (R.le_trans low
+    refine R.le_trans (R.le_of_eqv hx) (R.le_trans (R.le_of_eqv ?_) (R.le_trans low
       (R.le_trans (R.le_of_eqv (R.eqv_symm eN)) (R.le_trans up (R.le_of_eqv ?_)))))
-    · exact RE.eqv [(R.ofQ (invSucc (E1 ^ (8 * 1) - 1)) * R.ofQ (invSucc (E1 ^ (2 * gK2 1 (S + 1)) - 1))) *
+    · exact RE.eqv [(R.ofQ (invSucc (E1 ^ (8 * 1) - 1)) * R.ofQ (invSucc (GLA (S + 1)))) *
         (R.ofQ (invSucc 1) * (R.ofQ (invSucc c) * R.ofQ (invSucc c)))] (e1 := .mul (.const 1) (.var 0)) (e2 := .var 0)
         fun v => by qringc
     · exact RE.eqv [normSq Z] (e1 := .mul (.mul (.const 1) (.mul (.const (mq B)) (.const (mq B)))) (.var 0))

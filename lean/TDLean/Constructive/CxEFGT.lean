@@ -177,7 +177,7 @@ abbrev kgT (X T c : Nat) : Nat := KZb X (T + 3) c * KZb X (T + 3) c + 2 * KZb X 
 
 /-- **`|G| ≥ 1/(k+1)` on the boundary of the box at height `T`.** -/
 theorem GT_onBdT {X T c : Nat} {y1 y2 : Q} {hy : Q.Lt y1 y2} (hX1 : 1 ≤ X) (hXL : 4 * zXT (T + 3) + 3 ≤ X)
-    (hL1 : HLine y1 c) (hL2 : HLine y2 c) (hZy : Q.Le (mq (2 * (Z0 + 1))) y1)
+    (hL1 : HLine y1 c) (hL2 : HLine y2 c) (hZy : Q.Le (mq (2 * 2)) y1)
     (hy1 : Q.Le (mq T + -invSucc 3) y1) (hy2 : Q.Le y2 (mq (T + 2) + invSucc 3)) :
     OnBd (boxT X y1 y2 hy) (fun x => R.Le (R.ofQ (invSucc (kgT X T c))) (norm (GT mq2_nonneg (boxT_edom X T) x))) := by
   have hy2' : Q.Le y2 (mq (T + 3)) := Q.le_trans hy2 (by qfx)
@@ -185,7 +185,7 @@ theorem GT_onBdT {X T c : Nat} {y1 y2 : Q} {hy : Q.Lt y1 y2} (hX1 : 1 ≤ X) (hX
     (invSucc_anti hXL) (show Q.Le (1 + invSucc 7) σc by qfx) (show Q.Le σc s17 by qfx) hZy hy2'
   refine OnBd_of_in hz hz (fun x hx h _ => GT_low (K := KZb X (T + 3) c) mq2_nonneg (boxT_edom X T)
     (fatT_box (μ := 0) (invSucc_nonneg _) hy1 hy2 (fat_of_near hx (self_near (Q.le_refl 0)))) ?_ h)
-  exact R.le_trans (R.ofQ_le (Q.le_trans (mq_le_of (show 2 ≤ 2 * (Z0 + 1) by omega)) hZy))
+  exact R.le_trans (R.ofQ_le (Q.le_trans (mq_le_of (show 2 ≤ 2 * 2 by decide)) hZy))
     (R.le_trans hx.2.1 (R.le_abs_self' _))
 
 end Cx

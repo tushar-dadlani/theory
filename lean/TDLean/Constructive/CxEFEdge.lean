@@ -1,7 +1,7 @@
 /-
   TDLean.Constructive.CxEFEdge -- **EF6b: `|ζ|` bounded below on the four edges of a box in the strip**.
 
-  For a box `r = [x₁, x₂] × [y₁, y₂]` with `0 < x₁ ≤ 1/2`, `9/8 ≤ x₂ ≤ 17/10` and `2(Z₀+1) ≤ y₁ < y₂ ≤ T′`:
+  For a box `r = [x₁, x₂] × [y₁, y₂]` with `0 < x₁ ≤ 1/2`, `9/8 ≤ x₂ ≤ 17/10` and `4 ≤ y₁ < y₂ ≤ T′`:
   * the right edge `Re s = x₂ ≥ 9/8`: the Euler product (`Cx.zC_right`);
   * the horizontal edges, on lines where `|ζ| ≥ 1/(c+1)` for `1/2 ≤ Re s ≤ 17/10` (`Cx.HLine`, given by
     `Cx.zC_line`): directly where `Re s ≥ 1/2`, and through `ζ(1 − s)` on the conjugate line where `Re s ≤ 1/2`
@@ -53,10 +53,10 @@ theorem le_mul_one {a b : Nat} (hb : 1 ≤ b) : a ≤ b * a := by
 
 theorem le_RC (j S c : Nat) : c ≤ RC j S c := by
   have hGB : 1 ≤ GamB (2 * j + 1) S := by unfold GamB; omega
-  have hX : 1 ≤ E1 ^ (8 * 1) * E1 ^ (2 * gK2 1 (S + 1)) := Nat.mul_pos (Nat.pow_pos E1_pos) (Nat.pow_pos E1_pos)
+  have hX : 1 ≤ E1 ^ (8 * 1) * (GLA (S + 1) + 1) := Nat.mul_pos (Nat.pow_pos E1_pos) (Nat.succ_pos _)
   unfold RC
   generalize GamB (2 * j + 1) S = B at hGB ⊢
-  generalize E1 ^ (8 * 1) * E1 ^ (2 * gK2 1 (S + 1)) = X at hX ⊢
+  generalize E1 ^ (8 * 1) * (GLA (S + 1) + 1) = X at hX ⊢
   have h1 : c + 1 ≤ (c + 1) * (c + 1) := le_mul_one (Nat.succ_pos c)
   have h2 : (c + 1) * (c + 1) ≤ 2 * ((c + 1) * (c + 1)) := le_mul_one (by decide)
   generalize 2 * ((c + 1) * (c + 1)) = P at h2 ⊢
@@ -87,7 +87,7 @@ theorem one_sub_s17 {x : R} (h : R.Le (R.ofQ 0) x) : R.Le (R.ofQ 1 + -x) (R.ofQ 
     (R.ofQ_le (by unfold Q.Le s17; decide)))
 
 /-- **A horizontal edge**: `|ζ(s)| ≥ 1/(RC+1)` on `Im s = y`, `1/(j+1) ≤ Re s ≤ 17/10`. -/
-theorem edge_hz {y : Q} {c j S : Nat} (hL : HLine y c) (hy : Q.Le (mq (2 * (Z0 + 1))) y) {s : Cx}
+theorem edge_hz {y : Q} {c j S : Nat} (hL : HLine y c) (hy : Q.Le (mq (2 * 2)) y) {s : Cx}
     (him : R.Eqv s.im (R.ofQ y)) (hj : R.Le (R.ofQ (invSucc j)) s.re) (hre : R.Le s.re (R.ofQ s17))
     (hS : R.Le (norm s) (R.ofQ (mq S))) {j' S' : Nat} (hs : ZStrip j' s) (hS' : R.Le (norm s) (R.ofQ (mq S')))
     (a : Apart s (ofR (R.ofQ 1))) :
@@ -95,31 +95,31 @@ theorem edge_hz {y : Q} {c j S : Nat} (hL : HLine y c) (hy : Q.Le (mq (2 * (Z0 +
   have hs0 : R.Le (R.ofQ 0) s.re := R.le_trans (R.ofQ_le (invSucc_nonneg j)) hj
   refine R.le_cases (s.re + -R.ofQ (invSucc 1)) (fun h1 => ?_) (fun h2 => ?_)
   · have hh := le_of_sub_le0 h1
-    have hY : R.Le (R.ofQ (mq (2 * (Z0 + 1)))) (R.abs s.im) :=
+    have hY : R.Le (R.ofQ (mq (2 * 2))) (R.abs s.im) :=
       R.le_trans (R.ofQ_le hy) (R.le_trans (R.le_of_eqv (R.eqv_symm him)) (R.le_abs_self' _))
     refine refl_low hj hh hS hY (fun u hu hs1 hS1 a1 => ?_) hs hS' a
     exact hL.cj (one_sub_im hu him) (R.le_trans (one_sub_half hh) (R.le_of_eqv (R.eqv_symm (one_sub_re hu))))
       (R.le_trans (R.le_of_eqv (one_sub_re hu)) (one_sub_s17 hs0)) hs1 hS1 a1
   · exact R.le_trans (R.ofQ_le (invSucc_anti (le_RC j S c))) (hL s him (ge_of_sub_ge0 h2) hre hs hS' a)
 
-/-- **The left edge**: `|ζ(s)| ≥ 1/(RC+1)` on `Re s = x₁ ≤ 1/(4X+4)`, `2(Z₀+1) ≤ Im s ≤ T′`. -/
+/-- **The left edge**: `|ζ(s)| ≥ 1/(RC+1)` on `Re s = x₁ ≤ 1/(4X+4)`, `4 ≤ Im s ≤ T′`. -/
 theorem edge_left {x1 : Q} {j S T' cL : Nat} (hc : 8 * zXT T' + 11 ≤ cL) (hj : Q.Le (invSucc j) x1) (hxh : Q.Le x1 (invSucc 1))
     (hxL : Q.Le x1 (invSucc (4 * zXT T' + 3))) (hST : S ≤ 2 * T' + 2) {s : Cx} (hre : R.Eqv s.re (R.ofQ x1))
-    (hy1 : R.Le (R.ofQ (mq (2 * (Z0 + 1)))) s.im) (hy2 : R.Le s.im (R.ofQ (mq T')))
+    (hy1 : R.Le (R.ofQ (mq (2 * 2))) s.im) (hy2 : R.Le s.im (R.ofQ (mq T')))
     (hS : R.Le (norm s) (R.ofQ (mq S))) {j' S' : Nat} (hs : ZStrip j' s) (hS' : R.Le (norm s) (R.ofQ (mq S')))
     (a : Apart s (ofR (R.ofQ 1))) :
     R.Le (R.ofQ (invSucc (RC j S cL))) (norm (zetaC j' S' s hs hS' a)) := by
   have hpos : R.Le (R.ofQ 0) s.im :=
     R.le_trans (R.ofQ_le (ofInt_nonneg _)) hy1
   have habs : R.Eqv (R.abs s.im) s.im := R.abs_of_nonneg hpos
-  have hY : R.Le (R.ofQ (mq (2 * (Z0 + 1)))) (R.abs s.im) := R.le_trans hy1 (R.le_of_eqv (R.eqv_symm habs))
+  have hY : R.Le (R.ofQ (mq (2 * 2))) (R.abs s.im) := R.le_trans hy1 (R.le_of_eqv (R.eqv_symm habs))
   refine refl_low (R.le_trans (R.ofQ_le hj) (R.le_of_eqv (R.eqv_symm hre))) (R.le_trans (R.le_of_eqv hre)
     (R.ofQ_le hxh)) hS hY (fun u hu hs1 hS1 a1 => ?_) hs hS' a
   have hau : R.Eqv (R.abs u.im) s.im :=
     R.eqv_trans (R.abs_respects hu.2) (R.eqv_trans (abs_im_one_sub s) habs)
   have ht1 : R.Le (R.ofQ 1) (R.abs u.im) :=
     R.le_trans (R.ofQ_le (Q.le_trans (show Q.Le 1 (mq 1) by unfold Q.Le mq ofInt; decide)
-      (mq_le_of (show 1 ≤ 2 * (Z0 + 1) by omega))))
+      (mq_le_of (show 1 ≤ 2 * 2 by decide))))
       (R.le_trans hy1 (R.le_of_eqv (R.eqv_symm hau)))
   have htT : R.Le (R.abs u.im) (R.ofQ (mq T')) := R.le_trans (R.le_of_eqv hau) hy2
   have hur : R.Eqv u.re (R.ofQ 1 + -R.ofQ x1) := R.eqv_trans (one_sub_re hu) (R.add_respects (R.eqv_refl _) (R.neg_respects hre))
@@ -152,15 +152,15 @@ abbrev KZb (j T' c : Nat) : Nat := RC j (T' + 2) (c + (8 * zXT T' + 11)) + zK 7
 theorem zeta_onBd (r : Rct) {c j T' : Nat} (hL1 : HLine r.y1 c) (hL2 : HLine r.y2 c)
     (hj : Q.Le (invSucc j) r.x1) (hxh : Q.Le r.x1 (invSucc 1)) (hxL : Q.Le r.x1 (invSucc (4 * zXT T' + 3)))
     (hx2 : Q.Le (1 + invSucc 7) r.x2) (hx2' : Q.Le r.x2 s17)
-    (hy1 : Q.Le (mq (2 * (Z0 + 1))) r.y1) (hy2 : Q.Le r.y2 (mq T')) :
+    (hy1 : Q.Le (mq (2 * 2)) r.y1) (hy2 : Q.Le r.y2 (mq T')) :
     OnBd r (fun x => ∀ {j' S' : Nat} (hs : ZStrip j' x) (hS : R.Le (norm x) (R.ofQ (mq S')))
       (a : Apart x (ofR (R.ofQ 1))), R.Le (R.ofQ (invSucc (KZb j T' c))) (norm (zetaC j' S' x hs hS a))) := by
   have h0x : Q.Le 0 r.x1 := Q.le_trans (invSucc_nonneg j) hj
   have hx22 : Q.Le r.x2 (mq 2) := Q.le_trans hx2' (by unfold Q.Le s17 mq ofInt; decide)
   have h0y : Q.Le 0 r.y1 := Q.le_trans (ofInt_nonneg _) hy1
-  have hyy : Q.Le (mq (2 * (Z0 + 1))) r.y2 := Q.le_trans hy1 (Q.le_of_lt r.hy)
+  have hyy : Q.Le (mq (2 * 2)) r.y2 := Q.le_trans hy1 (Q.le_of_lt r.hy)
   have hK : RC j (T' + 2) (c + (8 * zXT T' + 11)) ≤ KZb j T' c := Nat.le_add_right _ _
-  have hL : ∀ {y : Q}, HLine y c → Q.Le (mq (2 * (Z0 + 1))) y → ∀ (x : Cx), r.In x → R.Eqv x.im (R.ofQ y) →
+  have hL : ∀ {y : Q}, HLine y c → Q.Le (mq (2 * 2)) y → ∀ (x : Cx), r.In x → R.Eqv x.im (R.ofQ y) →
       ∀ {j' S' : Nat} (hs : ZStrip j' x) (hS : R.Le (norm x) (R.ofQ (mq S'))) (a : Apart x (ofR (R.ofQ 1))),
         R.Le (R.ofQ (invSucc (KZb j T' c))) (norm (zetaC j' S' x hs hS a)) :=
     fun hLy hy x hx him _ _ hs hS a => R.le_trans (R.ofQ_le (invSucc_anti hK))
