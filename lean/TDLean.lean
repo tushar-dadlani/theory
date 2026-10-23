@@ -1724,6 +1724,11 @@ import TDLean.Constructive.CxPsiDiff
 -- Constructive ladder -- W304: psi(X) = X + O(X polylog 2^(-m/2)) in terms of X alone
 import TDLean.Constructive.CxPsiX
 
+-- Constructive ladder -- W305: explicit formula EF1-EF3, residue sums over model roots read as rational points
+import TDLean.Constructive.CxEFBox
+import TDLean.Constructive.CxEFLocal
+import TDLean.Constructive.CxEFRoots
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2100,3 +2105,4 @@ import TDLean.Audit.ConstructiveWave300
 import TDLean.Audit.ConstructiveWave301
 import TDLean.Audit.ConstructiveWave303
 import TDLean.Audit.ConstructiveWave304
+import TDLean.Audit.ConstructiveWave305
