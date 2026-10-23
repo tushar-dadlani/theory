@@ -1681,6 +1681,10 @@ import TDLean.Dual.Segment
 -- Dual boundary emergence -- the order route: no internal supremum, joint emergence iff cofinal, forced exchange
 import TDLean.Dual.Order
 
+-- Dual boundary emergence -- the constructive completion: Z-bar as down-closed predicates and as the inverse limit of clamped stages; classification iff LPO
+import TDLean.Dual.Stages
+import TDLean.Dual.ZBar
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2048,3 +2052,4 @@ import TDLean.Audit.ConstructiveWave296
 import TDLean.Audit.ConstructiveWave297
 import TDLean.Audit.DualWave1
 import TDLean.Audit.DualWave2
+import TDLean.Audit.DualWave3
