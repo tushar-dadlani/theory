@@ -4,6 +4,8 @@
 
   * The certified zero `ζ(1/2 + i·t₁) = 0`, `t₁ = zeta15 ∈ [0, 15]` (`Cx.zeta_zero_15`), lies in the
     hole of W282, so **`|t₁ − 14.134724| ≤ 0.0255`** (`Cx.rho15_loc`).
+  * **The zero is simple** (`Cx.rho15_simple`): `|ξ′(ρ₁)| ≥ 1/192000` (in `|Re| + |Im|`), from
+    injectivity at a short real step and the derivative of `ξ`; so it has multiplicity one.
   * **RH up to height 15** (`Cx.rh_upto_15`): every `s` with `0 ≤ Re s ≤ 1`, `|Im s| ≤ 15` and
     `ξ(s) = 0` has `Re s = 1/2`, and `s` is `ρ₁ = 1/2 + i t₁` or its conjugate. So in that region `ξ`
     has exactly the two zeros `ρ₁, ρ̄₁` (as points): the box of W282 leaves only the hole, where W283
@@ -104,6 +106,15 @@ theorem rho15_hole : R.Le (norm (rho15 + -wZc)) (R.ofQ rH) :=
 /-- **`|t₁ − 14.134724| ≤ 2(hR + η) ≈ 0.0255`.** -/
 theorem rho15_loc : R.Le (R.abs (zeta15 + -R.ofQ (mq 2 * (bC1 + uzC1.2)))) (R.ofQ (mq 2 * rH)) :=
   line_loc rho15_hole
+
+/-- **The first zero is simple**: `|dξ(2w)/dw| ≥ 1/96000` at `w = ρ₁/2`, i.e. `|ξ′(ρ₁)| ≥ 1/192000` (norms `|Re| + |Im|`). -/
+theorem rho15_simple : R.Le (R.ofQ (invSucc 95999)) (norm (Xid rho15)) := by
+  have hB : Ball (8 + 1) rho15 := ball_of_near H1.zC_ball (R.le_trans rho15_hole (R.ofQ_le (by decide)))
+  have h := inj_simple H1.inj (r1 := rH) rho15_hole rho15_zero hB (j := 199) (by decide)
+  refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc 95999))
+    (e2 := .mul (.const (invSucc 47999)) (.const (invSucc 1))) fun v => by qrz)) (R.le_trans
+      (R.mul_le_mul_ofQ (by decide) h) (R.le_of_eqv (RE.eqv [norm (Xid rho15)]
+        (e1 := .mul (.const (invSucc 47999)) (.mul (.const (mq 48000)) (.var 0))) (e2 := .var 0) fun v => by qrz)))
 
 /-! ## RH up to height 15 -/
 

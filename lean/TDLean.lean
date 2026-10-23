@@ -1566,6 +1566,7 @@ import TDLean.Constructive.CxXiCert0
 import TDLean.Constructive.CxXiCert1
 import TDLean.Constructive.CxXiBox
 import TDLean.Constructive.CxLipQ
+import TDLean.Constructive.CxXiHole
 import TDLean.Constructive.CxXiLine
 import TDLean.Constructive.CxRH15
 
