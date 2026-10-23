@@ -1685,6 +1685,9 @@ import TDLean.Dual.Order
 import TDLean.Dual.Stages
 import TDLean.Dual.ZBar
 
+-- Dual boundary emergence -- direction 4: projective coordinates; z is the additive zero, omega the additive infinity, inversion exchanges series and parallel addition
+import TDLean.Dual.Proj
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2053,3 +2056,4 @@ import TDLean.Audit.ConstructiveWave297
 import TDLean.Audit.DualWave1
 import TDLean.Audit.DualWave2
 import TDLean.Audit.DualWave3
+import TDLean.Audit.DualWave4
