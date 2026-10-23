@@ -1673,6 +1673,11 @@ import TDLean.PureReal.Bridge
 import TDLean.Constructive.CxZFRound
 import TDLean.Constructive.CxZFUnc
 
+-- Dual boundary emergence -- phases A-C: torsion-free progressions have no finite invariant orbit; two-ended completion, its universal property, and the segment model
+import TDLean.Dual.Ends
+import TDLean.Dual.Orbit
+import TDLean.Dual.Segment
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2038,3 +2043,4 @@ import TDLean.Audit.ConstructiveWave294e
 import TDLean.Audit.ConstructiveWave295
 import TDLean.Audit.ConstructiveWave296
 import TDLean.Audit.ConstructiveWave297
+import TDLean.Audit.DualWave1
