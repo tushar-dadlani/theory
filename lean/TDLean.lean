@@ -1729,6 +1729,9 @@ import TDLean.Constructive.CxEFBox
 import TDLean.Constructive.CxEFLocal
 import TDLean.Constructive.CxEFRoots
 
+-- Constructive ladder -- W306: explicit formula EF4, the box formula for a logarithmic derivative
+import TDLean.Constructive.CxEFLogd
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2106,3 +2109,4 @@ import TDLean.Audit.ConstructiveWave301
 import TDLean.Audit.ConstructiveWave303
 import TDLean.Audit.ConstructiveWave304
 import TDLean.Audit.ConstructiveWave305
+import TDLean.Audit.ConstructiveWave306
