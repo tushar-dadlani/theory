@@ -1716,6 +1716,11 @@ import TDLean.Constructive.CxPNTCont
 import TDLean.Constructive.CxPNTPsi1
 import TDLean.Constructive.CxPNTSides
 
+-- Constructive ladder -- W303: psi_1 and psi with an explicit error term (rate exp(-c (log X)^(1/10)))
+import TDLean.Constructive.CxPNTGrowth
+import TDLean.Constructive.CxPNTRate
+import TDLean.Constructive.CxPsiDiff
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2090,3 +2095,4 @@ import TDLean.Audit.ConstructiveWave298
 import TDLean.Audit.ConstructiveWave299
 import TDLean.Audit.ConstructiveWave300
 import TDLean.Audit.ConstructiveWave301
+import TDLean.Audit.ConstructiveWave303
