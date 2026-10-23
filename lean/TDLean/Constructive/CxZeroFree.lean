@@ -139,7 +139,7 @@ theorem zero_free_core {T S N A L D X k B : Nat} (hSN : S ≤ N)
     (hDb : R.Le (R.ofQ (mq 2) * R.exp (R.ofQ 1) * (R.ofQ 1 + R.lnat N) +
         R.ofQ (mq 4) * R.exp (R.ofQ 1) + R.ofQ 1) (R.ofQ (mq D))) {σ t : R}
     (ht1 : R.Le (R.ofQ 1) (R.abs t)) (htT : R.Le (R.abs t) (R.ofQ (mq T)))
-    (hσ1 : R.Le (R.ofQ 1 + -R.ofQ (invSucc (4 * X + 3))) σ) (hσ2 : R.Le σ (R.ofQ 1))
+    (hσ1 : R.Le (R.ofQ 1 + -R.ofQ (invSucc (4 * X + 3))) σ) (hσ2 : R.Le σ (R.ofQ 1 + R.ofQ (invSucc X)))
     (hs : ZStrip 1 ⟨σ, t⟩) (hS : R.Le (norm (⟨σ, t⟩ : Cx)) (R.ofQ (mq S))) :
     R.Le (R.ofQ (mq L * invSucc (4 * X + 3)))
       (norm (zetaC 1 S ⟨σ, t⟩ hs hS (apart1 ht1))) := by
@@ -147,10 +147,7 @@ theorem zero_free_core {T S N A L D X k B : Nat} (hSN : S ≤ N)
   refine R.le_of_le_imp fun hx => False.elim ?_
   have q := fun n => R.ofQ_le (ofInt_nonneg n)
   -- the shift `d = 1 + h − σ ∈ [0, h + h/4]`
-  have d0 : R.Le (R.ofQ 0) ((R.ofQ 1 + R.ofQ (invSucc (X))) + -σ) :=
-    R.sub_nonneg (R.le_trans hσ2 (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 1)
-      (e2 := .add (.const 1) (.const 0)) fun v => by qr2)) (R.add_le_add (R.le_refl _)
-        (R.ofQ_le (invSucc_nonneg _)))))
+  have d0 : R.Le (R.ofQ 0) ((R.ofQ 1 + R.ofQ (invSucc (X))) + -σ) := R.sub_nonneg hσ2
   have dle : R.Le ((R.ofQ 1 + R.ofQ (invSucc (X))) + -σ)
       (R.ofQ (invSucc (X) + invSucc (4 * X + 3))) :=
     R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg hσ1)) (R.le_of_eqv (RE.eqv []
@@ -254,11 +251,10 @@ theorem zero_free_core {T S N A L D X k B : Nat} (hSN : S ≤ N)
   exact contra341 (B := B) (L := L) (D := D) (X := X) hXd (normSq_nonneg _)
     (normSq_nonneg _) (normSq_nonneg _) b0 (normSq_le_of_norm n1) b2 (zeta_341 hσX t)
 
-/-- **A zero-free region**: for admissible `a`, `1 ≤ |t| ≤ T` and `1 − h/4 ≤ σ ≤ 1`
-  (`h = 1/(X+1)`, `X = O(a⁹)`), `|ζ(σ+it)| ≥ L h/4`. -/
-theorem zero_free {T a : Nat} (hg : zGood T a) {σ t : R}
+/-- **The region continued to `σ ≤ 1 + h`.** -/
+theorem zero_free' {T a : Nat} (hg : zGood T a) {σ t : R}
     (ht1 : R.Le (R.ofQ 1) (R.abs t)) (htT : R.Le (R.abs t) (R.ofQ (mq T)))
-    (hσ1 : R.Le (R.ofQ 1 + -R.ofQ (invSucc (4 * zX a + 3))) σ) (hσ2 : R.Le σ (R.ofQ 1))
+    (hσ1 : R.Le (R.ofQ 1 + -R.ofQ (invSucc (4 * zX a + 3))) σ) (hσ2 : R.Le σ (R.ofQ 1 + R.ofQ (invSucc (zX a))))
     (hs : ZStrip 1 ⟨σ, t⟩) (hS : R.Le (norm (⟨σ, t⟩ : Cx)) (R.ofQ (mq (zS T)))) :
     R.Le (R.ofQ (mq (zL a) * invSucc (4 * zX a + 3)))
       (norm (zetaC 1 (zS T) ⟨σ, t⟩ hs hS (apart1 ht1))) := by
@@ -266,6 +262,20 @@ theorem zero_free {T a : Nat} (hg : zGood T a) {σ t : R}
   have hNK' : (4 * Kb1 (zS T) * (zk a + 1) + 1) ^ (1 + 1) ≤ 2 ^ a - 1 + 1 := hNK
   exact zero_free_core (A := a + 1) hSN hNK' rfl rfl rfl hL1 (by omega) (by unfold zS; omega)
     (lnat_bits_le1 a) (lip_le a) (logb_le a) ht1 htT hσ1 hσ2 hs hS
+
+theorem le_one_add {σ : R} {q : Q} (hq : Q.Le 0 q) (h : R.Le σ (R.ofQ 1)) : R.Le σ (R.ofQ 1 + R.ofQ q) :=
+  R.le_trans h (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 1) (e2 := .add (.const 1) (.const 0))
+    fun v => by qr2)) (R.add_le_add (R.le_refl _) (R.ofQ_le hq)))
+
+/-- **A zero-free region**: for admissible `a`, `1 ≤ |t| ≤ T` and `1 − h/4 ≤ σ ≤ 1`
+  (`h = 1/(X+1)`, `X = O(a⁹)`), `|ζ(σ+it)| ≥ L h/4`. -/
+theorem zero_free {T a : Nat} (hg : zGood T a) {σ t : R}
+    (ht1 : R.Le (R.ofQ 1) (R.abs t)) (htT : R.Le (R.abs t) (R.ofQ (mq T)))
+    (hσ1 : R.Le (R.ofQ 1 + -R.ofQ (invSucc (4 * zX a + 3))) σ) (hσ2 : R.Le σ (R.ofQ 1))
+    (hs : ZStrip 1 ⟨σ, t⟩) (hS : R.Le (norm (⟨σ, t⟩ : Cx)) (R.ofQ (mq (zS T)))) :
+    R.Le (R.ofQ (mq (zL a) * invSucc (4 * zX a + 3)))
+      (norm (zetaC 1 (zS T) ⟨σ, t⟩ hs hS (apart1 ht1))) :=
+  zero_free' hg ht1 htT hσ1 (le_one_add (invSucc_nonneg _) hσ2) hs hS
 
 /-! ## An explicit admissible bit length -/
 
@@ -415,6 +425,16 @@ theorem zero_free_explicit {T : Nat} {σ t : R}
     R.Le (R.ofQ (mq (zL (zA T)) * invSucc (4 * zX (zA T) + 3)))
       (norm (zetaC 1 (zS T) ⟨σ, t⟩ hs hS (apart1 ht1))) :=
   zero_free (zA_good T) ht1 htT hσ1 hσ2 hs hS
+
+/-- **The explicit region continued to `σ ≤ 1 + h`.** -/
+theorem zero_free_explicit' {T : Nat} {σ t : R}
+    (ht1 : R.Le (R.ofQ 1) (R.abs t)) (htT : R.Le (R.abs t) (R.ofQ (mq T)))
+    (hσ1 : R.Le (R.ofQ 1 + -R.ofQ (invSucc (4 * zX (zA T) + 3))) σ)
+    (hσ2 : R.Le σ (R.ofQ 1 + R.ofQ (invSucc (zX (zA T)))))
+    (hs : ZStrip 1 ⟨σ, t⟩) (hS : R.Le (norm (⟨σ, t⟩ : Cx)) (R.ofQ (mq (zS T)))) :
+    R.Le (R.ofQ (mq (zL (zA T)) * invSucc (4 * zX (zA T) + 3)))
+      (norm (zetaC 1 (zS T) ⟨σ, t⟩ hs hS (apart1 ht1))) :=
+  zero_free' (zA_good T) ht1 htT hσ1 hσ2 hs hS
 
 end Cx
 

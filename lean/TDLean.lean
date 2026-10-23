@@ -1704,6 +1704,13 @@ import TDLean.Constructive.CxPsi1A
 import TDLean.Constructive.CxPsi1B
 import TDLean.Constructive.CxPsi1C
 
+-- Constructive ladder -- W300a-c: |zeta| bounded below on the whole log9 region, the region as a Newman region, Q = -zeta'/zeta - 1/(s-1) on the contour rectangle with one modulus
+import TDLean.Constructive.CxZFLow
+import TDLean.Constructive.CxZFQ
+import TDLean.Constructive.CxZFReg
+import TDLean.Constructive.CxZFDeriv
+import TDLean.Constructive.CxZeroFree
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2076,3 +2083,4 @@ import TDLean.Audit.DualWave4
 import TDLean.Audit.EmergeWave1
 import TDLean.Audit.ConstructiveWave298
 import TDLean.Audit.ConstructiveWave299
+import TDLean.Audit.ConstructiveWave300
