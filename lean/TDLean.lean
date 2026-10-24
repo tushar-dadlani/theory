@@ -1781,6 +1781,7 @@ import TDLean.Constructive.CxZetaLowL
 import TDLean.Constructive.CxZetaModelL
 import TDLean.Constructive.CxZetaLogdL
 import TDLean.Constructive.CxEFDecay
+import TDLean.Constructive.CxDigammaRec
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -2196,3 +2197,4 @@ import TDLean.Audit.ConstructiveWave339
 import TDLean.Audit.ConstructiveWave340
 import TDLean.Audit.ConstructiveWave341
 import TDLean.Audit.ConstructiveWave342
+import TDLean.Audit.ConstructiveWave343
