@@ -147,7 +147,7 @@ theorem XiP_resp (j S k : Nat) : ∀ a b (ha : FD j S k a) (hb : FD j S k b), Eq
 
 /-- **`Ξ′(w) = −Ξ′(½ − w)`.** -/
 theorem XiPD_refl {j S k j' S' k' : Nat} {p : Cx} (hp : FD j S k p ∧ FD j' S' k' (hf + -p))
-    (hsh : ∀ M, FD j S k (p + ofR (R.ofQ (invSucc M))) ∧ FD j' S' k' (hf + -(p + ofR (R.ofQ (invSucc M))))) :
+    {M0 : Nat} (hsh : ∀ M, M0 ≤ M → FD j S k (p + ofR (R.ofQ (invSucc M))) ∧ FD j' S' k' (hf + -(p + ofR (R.ofQ (invSucc M))))) :
     Eqv (XiPD j S k p hp.1) (-XiPD j' S' k' (hf + -p) hp.2) := by
   obtain ⟨ω1, h1⟩ := XiP_hasDeriv j S k
   obtain ⟨ω2, h2⟩ := XiP_hasDeriv j' S' k'
@@ -178,7 +178,7 @@ theorem XiP_inv {j S k : Nat} {w : Cx} (hw : FD j S k w) (aE : Apart0 (exp (-(w 
 
 /-- **The functional equation of `ξ′/ξ`**: `−log π + ψ(w) + 2ζ′/ζ(2w) = −(−log π + ψ(½−w) + 2ζ′/ζ(1−2w))`. -/
 theorem xi_logd_refl {j S k j' S' k' : Nat} {p : Cx} (hp : FD j S k p ∧ FD j' S' k' (hf + -p))
-    (hsh : ∀ M, FD j S k (p + ofR (R.ofQ (invSucc M))) ∧ FD j' S' k' (hf + -(p + ofR (R.ofQ (invSucc M)))))
+    {M0 : Nat} (hsh : ∀ M, M0 ≤ M → FD j S k (p + ofR (R.ofQ (invSucc M))) ∧ FD j' S' k' (hf + -(p + ofR (R.ofQ (invSucc M)))))
     (aE : Apart0 (exp (-(p * ofR R.lpi)))) (aG : Apart0 (Gam j S p (FD_gd hp.1).1 (FD_gd hp.1).2))
     (aZ : Apart0 (zetaC j (S + S) (p + p) (FD_cdom hp.1).1.1 (FD_cdom hp.1).1.2 ⟨k, (FD_cdom hp.1).2⟩))
     (aE' : Apart0 (exp (-((hf + -p) * ofR R.lpi)))) (aG' : Apart0 (Gam j' S' (hf + -p) (FD_gd hp.2).1 (FD_gd hp.2).2))

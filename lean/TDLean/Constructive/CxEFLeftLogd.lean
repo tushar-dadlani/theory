@@ -107,7 +107,7 @@ theorem norm_two_mul (X : Cx) : R.Eqv (norm (X * ofR (R.ofQ 2))) (R.ofQ 2 * norm
 
 /-- **`ζ′/ζ` reflected**: `2‖ζ′/ζ(2p)‖ ≤ 2‖log π‖ + ‖ψ(p)‖ + ‖ψ(½−p)‖ + 2‖ζ′/ζ(1−2p)‖`. -/
 theorem zeta_logd_refl_bd {j S k j' S' k' : Nat} {p : Cx} (hp : FD j S k p ∧ FD j' S' k' (hf + -p))
-    (hsh : ∀ M, FD j S k (p + ofR (R.ofQ (invSucc M))) ∧ FD j' S' k' (hf + -(p + ofR (R.ofQ (invSucc M)))))
+    {M0 : Nat} (hsh : ∀ M, M0 ≤ M → FD j S k (p + ofR (R.ofQ (invSucc M))) ∧ FD j' S' k' (hf + -(p + ofR (R.ofQ (invSucc M)))))
     (aE : Apart0 (exp (-(p * ofR R.lpi)))) (aG : Apart0 (Gam j S p (FD_gd hp.1).1 (FD_gd hp.1).2))
     (aZ : Apart0 (zetaC j (S + S) (p + p) (FD_cdom hp.1).1.1 (FD_cdom hp.1).1.2 ⟨k, (FD_cdom hp.1).2⟩))
     (aE' : Apart0 (exp (-((hf + -p) * ofR R.lpi)))) (aG' : Apart0 (Gam j' S' (hf + -p) (FD_gd hp.2).1 (FD_gd hp.2).2))

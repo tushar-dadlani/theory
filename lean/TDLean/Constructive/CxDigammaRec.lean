@@ -65,15 +65,16 @@ theorem psr3_alg (a x : Cx) : Eqv (ofR (R.ofQ 1) * a + ofR (R.ofQ 1) * x) (x + a
 /-- **Equal functions have equal derivatives** where small real shifts stay in the set. -/
 theorem deriv_agree {E : Cx → Prop} {F G F' G' : (z : Cx) → E z → Cx} {ωF ωG : Nat → Nat}
     (hF : HasDerivOnD E F F' ωF) (hG : HasDerivOnD E G G' ωG) (hFG : ∀ z hz, Eqv (F z hz) (G z hz))
-    {p : Cx} (hp : E p) (hsh : ∀ M, E (p + ofR (R.ofQ (invSucc M)))) : Eqv (F' p hp) (G' p hp) := by
+    {p : Cx} (hp : E p) {M0 : Nat} (hsh : ∀ M, M0 ≤ M → E (p + ofR (R.ofQ (invSucc M)))) :
+    Eqv (F' p hp) (G' p hp) := by
   refine eqv_of_norm_sub (R.le_of_le_add_small (c := 2) fun k => ?_)
-  have hph := hsh (ωF k + ωG k)
-  have hn1 : R.Le (norm (ofR (R.ofQ (invSucc (ωF k + ωG k))))) (R.ofQ (invSucc (ωF k))) :=
+  have hph := hsh (ωF k + ωG k + M0) (Nat.le_add_left _ _)
+  have hn1 : R.Le (norm (ofR (R.ofQ (invSucc (ωF k + ωG k + M0))))) (R.ofQ (invSucc (ωF k))) :=
     R.le_of_eqv_of_le (norm_ofR _) (R.le_of_eqv_of_le (R.abs_of_nonneg (R.ofQ_le (invSucc_nonneg _)))
-      (R.ofQ_le (invSucc_anti (Nat.le_add_right _ _))))
-  have hn2 : R.Le (norm (ofR (R.ofQ (invSucc (ωF k + ωG k))))) (R.ofQ (invSucc (ωG k))) :=
+      (R.ofQ_le (invSucc_anti (by omega))))
+  have hn2 : R.Le (norm (ofR (R.ofQ (invSucc (ωF k + ωG k + M0))))) (R.ofQ (invSucc (ωG k))) :=
     R.le_of_eqv_of_le (norm_ofR _) (R.le_of_eqv_of_le (R.abs_of_nonneg (R.ofQ_le (invSucc_nonneg _)))
-      (R.ofQ_le (invSucc_anti (Nat.le_add_left _ _))))
+      (R.ofQ_le (invSucc_anti (by omega))))
   have r := deriv_unique_core (hF k p _ hp hph hn1) (hG k p _ hp hph hn2) (hFG _ hph) (hFG _ hp)
   exact R.le_trans r (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc k + invSucc k))
     (e2 := .add (.const 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
@@ -135,7 +136,7 @@ theorem GamD_succ {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (R.ofQ (mq S)))
     (fun z hz => hz.2) (fun _ _ => one_bd1) (fun z hz => Gam_le hz.1 hz.2) (fun z hz => GamD_le hz.1 hz.2)
   exact deriv_agree hA hB (fun z hz => Gam_succ hz.1 hz.2 (zs_one hz.1) (bd_add hz.2 one_bd1))
     (p := s) ⟨hs, R.le_trans hS (mq_cast_le (Nat.le_succ S))⟩
-    (fun M => ⟨zs_shift hs (invSucc_nonneg M), bd_add hS (norm_ofR_invSucc_le M)⟩)
+    (M0 := 0) (fun M _ => ⟨zs_shift hs (invSucc_nonneg M), bd_add hS (norm_ofR_invSucc_le M)⟩)
 
 /-- **`ψ(s+1) = ψ(s) + 1/s`.** -/
 theorem psi_succ {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (R.ofQ (mq S)))

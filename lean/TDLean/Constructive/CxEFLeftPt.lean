@@ -29,7 +29,7 @@ variable {j S : Nat} {x0 y0 w : Q} (hw : Q.Le 0 w) (hbox : ∀ s, Box x0 y0 w s 
 theorem left_logd_glue {k : Nat} {s : Cx} (hs : Box x0 y0 w s) (aP : PDom k s)
     (aZ : Apart0 (zetaC j S s (hbox s hs).1 (hbox s hs).2 ⟨k, aP⟩)) (aG : Apart0 (GT hw hbox s))
     {j1 S1 k1 j1' S1' k1' : Nat} {p : Cx} (hps : Eqv (p + p) s) (hp : FD j1 S1 k1 p ∧ FD j1' S1' k1' (hf + -p))
-    (hsh : ∀ M, FD j1 S1 k1 (p + ofR (R.ofQ (invSucc M))) ∧ FD j1' S1' k1' (hf + -(p + ofR (R.ofQ (invSucc M)))))
+    {M0 : Nat} (hsh : ∀ M, M0 ≤ M → FD j1 S1 k1 (p + ofR (R.ofQ (invSucc M))) ∧ FD j1' S1' k1' (hf + -(p + ofR (R.ofQ (invSucc M)))))
     (aE : Apart0 (exp (-(p * ofR R.lpi)))) (aGp : Apart0 (Gam j1 S1 p (FD_gd hp.1).1 (FD_gd hp.1).2))
     (aZp : Apart0 (zetaC j1 (S1 + S1) (p + p) (FD_cdom hp.1).1.1 (FD_cdom hp.1).1.2 ⟨k1, (FD_cdom hp.1).2⟩))
     (aE' : Apart0 (exp (-((hf + -p) * ofR R.lpi)))) (aGq : Apart0 (Gam j1' S1' (hf + -p) (FD_gd hp.2).1 (FD_gd hp.2).2))
