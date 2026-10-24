@@ -106,6 +106,18 @@ theorem fatG_box {X T0 N : Nat} {y1 y2 : Q} {hy : Q.Lt y1 y2} {μ : Q} (hμ : Q.
   exact ⟨abs_subq_le re1 re2 (x0G_lo X (N + 3)) (x0G_hi X (N + 3) (by omega)),
     abs_subq_le im1 im2 (by qfx) (by qfx)⟩
 
+/-- **A rectangle above `1/(X+1)` lies, with its margin, in the clamp square centred on the real axis.** -/
+theorem fatB0 {X W : Nat} (hW : 1 ≤ W) {y1 y2 : Q} {hy : Q.Lt y1 y2} {μ : Q} (hμ : Q.Le μ (invSucc (2 * X + 1)))
+    (hy1 : Q.Le (-mq W + invSucc 1) y1) (hy2 : Q.Le y2 (mq W + -invSucc 1)) {v : Cx}
+    (hv : Fat (boxT X y1 y2 hy) μ v) : Box (x0G X W) (mq 0) (mq W) v := by
+  have hμ1 : Q.Le μ (invSucc 1) := Q.le_trans hμ (invSucc_anti (by omega))
+  obtain ⟨re1, re2⟩ := fatT_re hμ hv
+  have im1 : R.Le (R.ofQ (-mq W + invSucc 1 + -invSucc 1)) v.im :=
+    R.le_trans (R.ofQ_le (Q.add_le_add hy1 (Q.neg_le_neg' hμ1))) hv.2.1
+  have im2 : R.Le v.im (R.ofQ (mq W + -invSucc 1 + invSucc 1)) :=
+    R.le_trans hv.2.2 (R.ofQ_le (Q.add_le_add hy2 hμ1))
+  exact ⟨abs_subq_le re1 re2 (x0G_lo X W) (x0G_hi X W hW), abs_subq_le im1 im2 (by qfx) (by qfx)⟩
+
 /-! ## One choice of lines for all heights -/
 
 /-- **Finitely many chosen lines, chosen once.** -/
@@ -170,10 +182,10 @@ abbrev cSt (T0 k : Nat) : Nat := clT (T0 + 2 * k) + clT (T0 + 2 * (k + 1))
 /-- One clamp for `1/G` on all boxes. -/
 abbrev kgS (T0 N : Nat) : Nat := natSumK (fun k => kgT (XS T0 N) (T0 + 2 * k) (cSt T0 k)) N
 
-/-- **The global integrand** `F·G′/G`, with `η` clamped to one square around the whole rectangle. -/
-abbrev HZt (T0 N : Nat) (F : Cx → Cx) (s : Cx) : Cx :=
-  F s * wF (GT (ofInt_nonneg (N + 3)) (boxG_edom (XS T0 N) (N + 3) (T0 + N + 1)))
-    (GTD (ofInt_nonneg (N + 3)) (boxG_edom (XS T0 N) (N + 3) (T0 + N + 1))) (2 * kgS T0 N + 2) s
+/-- **The global integrand** `F·G′/G`, with `η` clamped to one square of half-width `W` centred on the
+real axis (so it also serves the reflected rectangle below) and `1/G` clamped at index `m`. -/
+abbrev HZt (X W m : Nat) (F : Cx → Cx) (s : Cx) : Cx :=
+  F s * wF (GT (ofInt_nonneg W) (boxG_edom X W 0)) (GTD (ofInt_nonneg W) (boxG_edom X W 0)) m s
 
 /-- The residue sum of box `k`: its model roots, read and kept if inside. -/
 abbrev SZ (T0 N : Nat) (f : Nat → Nat) (F : Cx → Cx) (E M k : Nat) : Cx :=
@@ -189,13 +201,13 @@ abbrev epsZk (B E X : Nat) (y1 y2 : Q) : R :=
 set_option maxHeartbeats 4000000 in
 /-- **One box, against the global integrand.** -/
 theorem zeta_box_k (T0 N : Nat) (hT0 : 5 ≤ T0) (f : Nat → Nat)
-    (hL : ∀ k, k ≤ N + 1 → HLine (yS T0 f k) (clT (T0 + 2 * k)))
-    {r0 : Rct} {F F' : Cx → Cx} (H : HoloR r0 F F') {M : Nat} (hM1 : 1 ≤ M)
+    (hL : ∀ k, k ≤ N + 1 → HLine (yS T0 f k) (clT (T0 + 2 * k))) {W m : Nat} (hW : T0 + 2 * N + 3 ≤ W)
+    (hm : 2 * kgS T0 N + 2 ≤ m) {r0 : Rct} {F F' : Cx → Cx} (H : HoloR r0 F F') {M : Nat} (hM1 : 1 ≤ M)
     (sub : ∀ z, (rtall (qlt_X (XS T0 N)) (yS_lt T0 f) N).In z → r0.In z)
     (hxM1 : Q.Le (Q.abs (invSucc (XS T0 N))) (mq M)) (hxM2 : Q.Le (Q.abs σc) (mq M))
     (hyM : ∀ k, k ≤ N + 1 → Q.Le (Q.abs (yS T0 f k)) (mq M)) (E : Nat) {ω : Nat → Nat}
-    (hH : UCS (rtall (qlt_X (XS T0 N)) (yS_lt T0 f) N).In (HZt T0 N F) ω) (k : Nat) (hk : k ≤ N) :
-    R.Le (norm (rint (HZt T0 N F) (rbox (qlt_X (XS T0 N)) (yS_lt T0 f) k)
+    (hH : UCS (rtall (qlt_X (XS T0 N)) (yS_lt T0 f) N).In (HZt (XS T0 N) W m F) ω) (k : Nat) (hk : k ≤ N) :
+    R.Le (norm (rint (HZt (XS T0 N) W m F) (rbox (qlt_X (XS T0 N)) (yS_lt T0 f) k)
         (UCS.mono (fun z h => box_in_tall (qlt_X (XS T0 N)) (yS_lt T0 f) hk h) hH)
         ⟨hxM1, hxM2, hyM k (Nat.le_succ_of_le hk), hyM (k + 1) (Nat.succ_le_succ hk)⟩ + -SZ T0 N f F E M k))
       (epsZk H.B E (XS T0 N) (yS T0 f k) (yS T0 f (k + 1))) := by
@@ -239,17 +251,18 @@ theorem zeta_box_k (T0 N : Nat) (hT0 : 5 ≤ T0) (f : Nat → Nat)
   have agree : ∀ x, (boxT (XS T0 N) (yS T0 f k) (yS T0 f (k + 1)) hy').In x →
       R.Le (R.ofQ (invSucc (kgT (XS T0 N) (T0 + 2 * k) (cSt T0 k))))
         (norm (GT mq2_nonneg (boxT_edom (XS T0 N) (T0 + 2 * k)) x)) →
-      Eqv (HZt T0 N F x) (F x * wF (GT mq2_nonneg (boxT_edom (XS T0 N) (T0 + 2 * k)))
+      Eqv (HZt (XS T0 N) W m F x) (F x * wF (GT mq2_nonneg (boxT_edom (XS T0 N) (T0 + 2 * k)))
         (GTD mq2_nonneg (boxT_edom (XS T0 N) (T0 + 2 * k))) (2 * kgT (XS T0 N) (T0 + 2 * k) (cSt T0 k) + 2) x) := by
     intro x hx hlow
     have hxk := fatT_box (μ := 0) (invSucc_nonneg _) hy1 hy2 (fat_of_near hx (self_near (Q.le_refl 0)))
-    have hxg : Box (x0G (XS T0 N) (N + 3)) (mq (T0 + N + 1)) (mq (N + 3)) x :=
-      fatG_box (hy := rtall_lt (yS_lt T0 f) N) (μ := 0) (invSucc_nonneg _) hy1g hy2g
+    have hxg : Box (x0G (XS T0 N) W) (mq 0) (mq W) x :=
+      fatB0 (by omega) (hy := rtall_lt (yS_lt T0 f) N) (μ := 0) (invSucc_nonneg _)
+        (Q.le_trans (by qfx) hy1g) (Q.le_trans hy2g (by qfx))
         (fat_of_near (r := boxT (XS T0 N) (yS T0 f 0) (yS T0 f (N + 1)) (rtall_lt (yS_lt T0 f) N))
           (box_in_tall (qlt_X (XS T0 N)) (yS_lt T0 f) hk hx) (self_near (Q.le_refl 0)))
-    have e := GT_agree mq2_nonneg (boxT_edom (XS T0 N) (T0 + 2 * k)) (ofInt_nonneg (N + 3))
-      (boxG_edom (XS T0 N) (N + 3) (T0 + N + 1)) hxk hxg
-    exact mul_respects (eqv_refl _) (eqv_symm (wF_agree e.1 e.2 hlow (Nat.le_refl _) hkg))
+    have e := GT_agree mq2_nonneg (boxT_edom (XS T0 N) (T0 + 2 * k)) (ofInt_nonneg W)
+      (boxG_edom (XS T0 N) W 0) hxk hxg
+    exact mul_respects (eqv_refl _) (eqv_symm (wF_agree e.1 e.2 hlow (Nat.le_refl _) (Nat.le_trans hkg hm)))
   have econg := rint_congr_bd (r := boxT (XS T0 N) (yS T0 f k) (yS T0 f (k + 1)) hy')
     (UCS.mono (fun z h => box_in_tall (qlt_X (XS T0 N)) (yS_lt T0 f) hk h) hH) hHk
     ⟨hxM1, hxM2, hyM k (Nat.le_succ_of_le hk), hyM (k + 1) (Nat.succ_le_succ hk)⟩ hMk
@@ -271,12 +284,13 @@ set_option maxHeartbeats 4000000 in
 /-- **The residue formula for ζ on a tall rectangle**, heights `T₀ … T₀ + 2N + 2`, zeros as model roots. -/
 theorem zeta_stack (T0 N : Nat) (hT0 : 5 ≤ T0) : ∃ f : Nat → Nat,
     (∀ k, k ≤ N + 1 → HLine (yS T0 f k) (clT (T0 + 2 * k))) ∧
-    ∀ {r0 : Rct} {F F' : Cx → Cx} (H : HoloR r0 F F') {M : Nat} (hM1 : 1 ≤ M)
+    ∀ {W m : Nat} (hW : T0 + 2 * N + 3 ≤ W) (hm : 2 * kgS T0 N + 2 ≤ m)
+      {r0 : Rct} {F F' : Cx → Cx} (H : HoloR r0 F F') {M : Nat} (hM1 : 1 ≤ M)
       (sub : ∀ z, (rtall (qlt_X (XS T0 N)) (yS_lt T0 f) N).In z → r0.In z)
       (hxM1 : Q.Le (Q.abs (invSucc (XS T0 N))) (mq M)) (hxM2 : Q.Le (Q.abs σc) (mq M))
       (hyM : ∀ k, k ≤ N + 1 → Q.Le (Q.abs (yS T0 f k)) (mq M)) (E : Nat) {ω : Nat → Nat}
-      (hH : UCS (rtall (qlt_X (XS T0 N)) (yS_lt T0 f) N).In (HZt T0 N F) ω),
-      R.Le (norm (rint (HZt T0 N F) (rtall (qlt_X (XS T0 N)) (yS_lt T0 f) N) hH
+      (hH : UCS (rtall (qlt_X (XS T0 N)) (yS_lt T0 f) N).In (HZt (XS T0 N) W m F) ω),
+      R.Le (norm (rint (HZt (XS T0 N) W m F) (rtall (qlt_X (XS T0 N)) (yS_lt T0 f) N) hH
           ⟨hxM1, hxM2, hyM 0 (Nat.zero_le _), hyM (N + 1) (Nat.le_refl _)⟩ +
           -csumK (SZ T0 N f F E M) (N + 1)))
         (rsumK (fun k => epsZk H.B E (XS T0 N) (yS T0 f k) (yS T0 f (k + 1))) (N + 1)) := by
@@ -285,11 +299,11 @@ theorem zeta_stack (T0 N : Nat) (hT0 : 5 ≤ T0) : ∃ f : Nat → Nat,
     show HLine (yT (T0 + 2 * k) (fcS T0 f k)) _
     rw [show fcS T0 f k = f k from Nat.min_eq_left (hf k hk).1]
     exact (hf k hk).2
-  refine ⟨f, hL, fun {r0 F F'} H M hM1 sub hxM1 hxM2 hyM E ω hH => ?_⟩
-  have hFe : ∀ {a b : Cx}, Eqv a b → Eqv (HZt T0 N F a) (HZt T0 N F b) := fun h =>
+  refine ⟨f, hL, fun {W m} hW hm {r0 F F'} H M hM1 sub hxM1 hxM2 hyM E ω hH => ?_⟩
+  have hFe : ∀ {a b : Cx}, Eqv a b → Eqv (HZt (XS T0 N) W m F a) (HZt (XS T0 N) W m F b) := fun h =>
     mul_respects (H.eF h) (mul_respects (GTD_resp _ _ h) (kern_respects 0 0 _ (GT_resp _ _ h)))
   exact rint_stack (qlt_X (XS T0 N)) (yS_lt T0 f) hFe hH hxM1 hxM2 hyM _ _
-    (fun k hk => zeta_box_k T0 N hT0 f hL H hM1 sub hxM1 hxM2 hyM E hH k hk) N (Nat.le_refl N)
+    (fun k hk => zeta_box_k T0 N hT0 f hL hW hm H hM1 sub hxM1 hxM2 hyM E hH k hk) N (Nat.le_refl N)
 
 end Cx
 
