@@ -4,7 +4,7 @@
   Part of the roll-call in TDLean/Audit.lean (see its header); a separate
   module so that adding it does not re-elaborate the existing guards.
 -/
-import TDLean.Constructive.CxLandau
+import TDLean.Constructive.CxLandauBC
 
 /-! ### Constructive ladder -- W332: EF10a, Landau's lemma for root-free products, the derivative
 
