@@ -76,7 +76,7 @@ theorem dsum_re_lower (s : Cx) : ∀ N, R.Le (-(dsum (lamT ⟨s.re, R.ofQ 0⟩) 
       (e1 := .neg (.add (.var 0) (.var 1))) (e2 := .add (.neg (.var 0)) (.neg (.var 1))) fun v => by qr2)) ?_
     exact R.add_le_add (dsum_re_lower s N) (lamT_re_lower s (N + 1))
 
-theorem re_near {a A : R} {k : Nat} (h : R.Le (R.abs (a + -A)) (R.ofQ (invSucc k + invSucc k))) :
+theorem re_nearL {a A : R} {k : Nat} (h : R.Le (R.abs (a + -A)) (R.ofQ (invSucc k + invSucc k))) :
     R.Le a (A + R.ofQ (invSucc k + invSucc k)) :=
   R.le_trans (R.le_of_eqv (RE.eqv [a, A] (e1 := .var 0) (e2 := .add (.var 1) (.add (.var 0) (.neg (.var 1))))
     fun v => by qr2)) (R.add_le_add (R.le_refl _) (R.le_trans (R.le_abs_self' _) h))
@@ -113,7 +113,7 @@ theorem lam_re_lower {j : Nat} {s : Cx} (hs : ZHalf j s) :
     refine R.le_trans (R.le_of_eqv (RE.eqv [b, B] (e1 := .neg (.var 1))
       (e2 := .add (.neg (.var 0)) (.add (.var 0) (.neg (.var 1)))) fun v => by qr2)) ?_
     exact R.add_le_add (R.le_refl _) this
-  have ha : R.Le a (A + R.ofQ (invSucc k + invSucc k)) := re_near a1
+  have ha : R.Le a (A + R.ofQ (invSucc k + invSucc k)) := re_nearL a1
   refine R.le_trans hb (R.le_trans (R.add_le_add d (R.le_refl _)) (R.le_trans (R.add_le_add ha (R.le_refl _))
     (R.le_of_eqv ?_)))
   exact RE.eqv [A] (e1 := .add (.add (.var 0) (.const (invSucc k + invSucc k))) (.const (invSucc k + invSucc k)))
