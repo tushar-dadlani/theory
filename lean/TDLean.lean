@@ -1771,6 +1771,7 @@ import TDLean.Constructive.CxEFBlocks5
 import TDLean.Constructive.CxEFSharpBox
 import TDLean.Constructive.CxEFSharpPsi
 import TDLean.Constructive.CxLandauBC
+import TDLean.Constructive.CxFarLogd
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -2176,3 +2177,4 @@ import TDLean.Audit.ConstructiveWave329
 import TDLean.Audit.ConstructiveWave330
 import TDLean.Audit.ConstructiveWave331
 import TDLean.Audit.ConstructiveWave332
+import TDLean.Audit.ConstructiveWave333
