@@ -1802,6 +1802,8 @@ import TDLean.Constructive.CxMuPerron
 import TDLean.Constructive.CxMuContour
 import TDLean.Constructive.CxMuRate
 import TDLean.Constructive.CxMertensX
+import TDLean.Constructive.CxZFRoot
+import TDLean.Constructive.CxZFModel
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -2238,3 +2240,5 @@ import TDLean.Audit.ConstructiveWave361
 import TDLean.Audit.ConstructiveWave362
 import TDLean.Audit.ConstructiveWave363
 import TDLean.Audit.ConstructiveWave364
+import TDLean.Audit.ConstructiveWave365
+import TDLean.Audit.ConstructiveWave366
