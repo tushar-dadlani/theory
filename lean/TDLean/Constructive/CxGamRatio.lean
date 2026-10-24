@@ -14,7 +14,7 @@
 
   Nothing here uses `Classical.choice`.
 -/
-import TDLean.Constructive.CxEFJoin3
+import TDLean.Constructive.CxGamAll
 
 namespace TDLean.Constructive
 
