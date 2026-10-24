@@ -1798,6 +1798,7 @@ import TDLean.Constructive.CxEFLeftResL
 import TDLean.Constructive.CxEFPieces
 import TDLean.Constructive.CxEFPsiL
 import TDLean.Constructive.CxMertensHalf
+import TDLean.Constructive.CxMuPerron
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -2230,3 +2231,4 @@ import TDLean.Audit.ConstructiveWave357
 import TDLean.Audit.ConstructiveWave358
 import TDLean.Audit.ConstructiveWave359
 import TDLean.Audit.ConstructiveWave360
+import TDLean.Audit.ConstructiveWave361
