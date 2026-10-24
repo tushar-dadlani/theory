@@ -150,7 +150,7 @@ theorem vp_conj_refl {x y1 y2 q : Q} (h1 : Q.Le y1 q) (h2 : Q.Le q y2) :
 
 /-- **`∮` over the reflected rectangle** of a function with `F(s̄) = conj F(s)`. -/
 theorem rint_conj {F : Cx → Cx} (hFe : ∀ {a b : Cx}, Eqv a b → Eqv (F a) (F b))
-    (hFc : ∀ s, Eqv (F (conj s)) (conj (F s))) (r : Rct) {ω ω' : Nat → Nat} (hF : UCS r.In F ω)
+    (r : Rct) (hFc : ∀ s, r.In s → Eqv (F (conj s)) (conj (F s))) {ω ω' : Nat → Nat} (hF : UCS r.In F ω)
     (hF' : UCS (rconj r).In F ω') {M : Nat} (hM : r.Bd M) (hM' : (rconj r).Bd M) :
     Eqv (rint F (rconj r) hF' hM') (-conj (rint F r hF hM)) := by
   have hge : ∀ (x a b : Q), ∀ s t : R, R.Eqv s t → Eqv (F (vp x a b s) * cI) (F (vp x a b t) * cI) :=
@@ -177,15 +177,16 @@ theorem rint_conj {F : Cx → Cx} (hFe : ∀ {a b : Cx}, Eqv a b → Eqv (F a) (
     refine eqv_trans (intI_endpoints u' u' (hge x (-r.y2) (-r.y1)) e2 e1 hM'.y1 hM'.y2 ha' hb') ?_
     refine eqv_trans (eqv_symm (intI_refl0 u' (hge x (-r.y2) (-r.y1)) hab hM.y1 hM.y2 ha' hb')) ?_
     refine eqv_trans (intI_congr_on _ (uci_negc u) _ _ hM.y1 hM.y2 hab fun q hq1 hq2 =>
-      eqv_trans (mul_respects (eqv_trans (hFe (vp_conj_refl hq1 hq2)) (hFc _)) (eqv_refl cI)) (cjI_alg _)) ?_
+      eqv_trans (mul_respects (eqv_trans (hFe (vp_conj_refl hq1 hq2)) (hFc _ (vp_in r hx1 hx2 (R.ofQ q))))
+        (eqv_refl cI)) (cjI_alg _)) ?_
     exact intI_negc u (uci_negc u) hM.y1 hM.y2
   unfold rint
   refine eqv_trans (add_respects (add_respects (add_respects ?_ (vert r.x2 (Q.le_of_lt r.hx) (Q.le_refl _)))
     (neg_respects ?_)) (neg_respects (vert r.x1 (Q.le_refl _) (Q.le_of_lt r.hx)))) (conj4_alg _ _ _ _)
   · exact eqv_trans (intI_congr _ (uci_conj uT) _ _ hM.x1 hM.x2 fun t =>
-      eqv_trans (hFe (hp_conj r.y2 r.x1 r.x2 t)) (hFc _)) (intI_conj uT (uci_conj uT) hM.x1 hM.x2)
+      eqv_trans (hFe (hp_conj r.y2 r.x1 r.x2 t)) (hFc _ (hp_in r hab (Q.le_refl _) t))) (intI_conj uT (uci_conj uT) hM.x1 hM.x2)
   · exact eqv_trans (intI_congr _ (uci_conj uB) _ _ hM.x1 hM.x2 fun t =>
-      eqv_trans (hFe (hp_conj r.y1 r.x1 r.x2 t)) (hFc _)) (intI_conj uB (uci_conj uB) hM.x1 hM.x2)
+      eqv_trans (hFe (hp_conj r.y1 r.x1 r.x2 t)) (hFc _ (hp_in r (Q.le_refl _) hab t))) (intI_conj uB (uci_conj uB) hM.x1 hM.x2)
 
 end Cx
 
