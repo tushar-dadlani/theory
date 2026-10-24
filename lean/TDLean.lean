@@ -1790,6 +1790,7 @@ import TDLean.Constructive.CxZetaDNear1
 import TDLean.Constructive.CxEFLeftPt
 import TDLean.Constructive.CxEFRightLogd
 import TDLean.Constructive.CxZetaLogdNear1
+import TDLean.Constructive.CxEFLeftEdge
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -2214,3 +2215,4 @@ import TDLean.Audit.ConstructiveWave348
 import TDLean.Audit.ConstructiveWave349
 import TDLean.Audit.ConstructiveWave350
 import TDLean.Audit.ConstructiveWave351
+import TDLean.Audit.ConstructiveWave352
