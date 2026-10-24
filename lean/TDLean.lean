@@ -1794,6 +1794,7 @@ import TDLean.Constructive.CxEFLeftEdge
 import TDLean.Constructive.CxEFLeftGen
 import TDLean.Constructive.CxEFTopLine
 import TDLean.Constructive.CxEFThinBox
+import TDLean.Constructive.CxEFLeftResL
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -2222,3 +2223,4 @@ import TDLean.Audit.ConstructiveWave352
 import TDLean.Audit.ConstructiveWave353
 import TDLean.Audit.ConstructiveWave354
 import TDLean.Audit.ConstructiveWave356
+import TDLean.Audit.ConstructiveWave357
