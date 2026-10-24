@@ -294,6 +294,62 @@ theorem psi_all {j S N : Nat} (hN : Z0 + 1 ≤ N) {w : Cx} (hw : ZStrip j w) (hS
   exact R.le_trans (R.le_of_eqv_of_le (norm_respects (sz_alg _ (phDD 1 (S + N + 2) _ hz))) (norm_add_le _ _))
     (R.add_le_add ps pb)
 
+
+/-- `‖1/w‖ ≤ 2` for `‖w‖ ≥ 1`. -/
+theorem inv_le2 {w : Cx} (hw1 : R.Le (R.ofQ (mq 1)) (norm w)) (a : Apart0 w) : R.Le (norm (inv w a)) (R.ofQ (mq 2)) :=
+  R.le_trans (R.le_of_eqv (RE.eqv [norm (inv w a)] (e1 := .var 0) (e2 := .mul (.const (mq 1)) (.var 0)) fun v => by qrpr))
+    (R.le_trans (R.mul_le_mul_nonneg hw1 (norm_nonneg _)) (norm_mul_norm_inv w a))
+
+/-- `Cx.psi_all` with `‖1/w‖ ≤ 2` for `‖w‖ ≥ 1` in place of `2(j+1)`: no dependence on the strip width.
+  The digamma function at every height: for `Re w ≥ 1/(j+1)`, `‖w‖ ≤ S`, any `N ≥ Z₀ + 1`,
+  `‖ψ(w)‖ ≤ C_stir + ‖φ′(w+1+N)‖ + 8N + 2(j+1)`, with `‖φ′(w+1+N)‖ ≤ log(S+N+3) + const` (`Cx.phDD_log_bd`). -/
+theorem psi_all2 {j S N : Nat} (hN : Z0 + 1 ≤ N) {w : Cx} (hw : ZStrip j w) (hS : R.Le (norm w) (R.ofQ (mq S)))
+    (a : Apart0 (Gam j S w hw hS)) (hw1 : R.Le (R.ofQ (mq 1)) (norm w)) :
+    R.Le (norm (GamD j S w hw hS * inv _ a))
+      (R.ofQ (mq (2 * (1 * 2)) * mq (2 * (15 + 1)) * invSucc 0 * mq (NSt 1 + 1)) +
+        (R.lnat (S + N + 2) + R.lnat (2 * 1 + 1) + R.ofQ 2 + (R.ofQ (mq 1) + R.ofQ (mq (2 * (2 * 1 + 1 + 1)))) +
+          R.ofQ (mq 1)) + R.ofQ (mq (8 * N)) + R.ofQ (mq 2)) := by
+  have hw0 : R.Le (R.ofQ 0) w.re := R.le_trans (R.ofQ_le (invSucc_nonneg j)) hw
+  have h1 : R.Le (norm (w + ofR (R.ofQ 1))) (R.ofQ (mq (S + 1))) := bd_add hS one_bd1
+  have hs3 : ZStrip 3 (w + ofR (R.ofQ 1)) := by
+    show R.Le _ (w.re + R.ofQ 1)
+    exact R.le_trans (R.ofQ_le (invSucc_le_one 3)) (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 1)
+      (e2 := .add (.const 0) (.const 1)) fun v => by simp only [RE.ev]; decide)) (R.add_le_add hw0 (R.le_refl _)))
+  have hS' : S + 1 + N ≤ S + N + 2 := by omega
+  have hS3 : R.Le (norm (w + ofR (R.ofQ 1))) (R.ofQ (mq (S + N + 2))) := R.le_trans h1 (mq_cast_le (by omega))
+  have b := (gaA hs3 hS3).congr (Gam_resp (eqv_refl _) hs3 hS3 (zs_one hw) h1)
+  have st := psi_step hw hS (zs_one hw) h1 a b (apart_of_re hw)
+  have sh := psi_shiftA (S := S + N + 2) (S0 := S + 1) hs3 h1 N hS'
+  have hz := box_SD hN hw0 hS _ (box_self 15 (w + ofR (R.ofQ 1) + ofR (R.ofQ (mq N))))
+  have hS1 : 1 ≤ S + N + 2 := by omega
+  have ag : Apart0 (Gam (2 * 1 + 1) (S + N + 2) (w + ofR (R.ofQ 1) + ofR (R.ofQ (mq N))) hz.1.1 hz.1.2) :=
+    (gaA (zs_shift hs3 (ofInt_nonneg N)) (R.le_trans (bd_add h1 (norm_mq_le N)) (mq_cast_le hS'))).congr
+      (Gam_resp (eqv_refl _) _ _ _ _)
+  have ps := psi_stir (j := 1) (m := 15) hz (box_SD hN hw0 hS) ag
+    ⟨2 * eB (phB 1 (S + N + 2)), exp_neg_low (phD_bd 1 (S + N + 2) hS1 _ hz)⟩ hS1
+  have pb := phDD_log_bd hz
+  -- `ψ(w) = ψ(z) − Σ − 1/w`
+  have eA : Eqv (GamD j (S + 1) (w + ofR (R.ofQ 1)) (zs_one hw) h1 * inv _ b)
+      (GamD 3 (S + N + 2) (w + ofR (R.ofQ 1)) hs3 (R.le_trans h1 (mq_cast_le (Nat.le_trans (Nat.le_add_right (S + 1) N) hS'))) *
+        inv _ (gaA hs3 (R.le_trans h1 (mq_cast_le (Nat.le_trans (Nat.le_add_right (S + 1) N) hS'))))) :=
+    mul_respects (GamD_resp (eqv_refl _) _ _ _ _) (inv_resp (Gam_resp (eqv_refl _) _ _ _ _) _ _)
+  have eP : Eqv (GamD 3 (S + N + 2) (w + ofR (R.ofQ 1) + ofR (R.ofQ (mq N))) (zs_shift hs3 (ofInt_nonneg N))
+        (R.le_trans (bd_add h1 (norm_mq_le N)) (mq_cast_le hS')) *
+        inv _ (gaA (zs_shift hs3 (ofInt_nonneg N)) (R.le_trans (bd_add h1 (norm_mq_le N)) (mq_cast_le hS'))))
+      (GamD (2 * 1 + 1) (S + N + 2) (w + ofR (R.ofQ 1) + ofR (R.ofQ (mq N))) hz.1.1 hz.1.2 * inv _ ag) :=
+    mul_respects (GamD_resp (eqv_refl _) _ _ _ _) (inv_resp (Gam_resp (eqv_refl _) _ _ _ _) _ _)
+  have ew : Eqv (GamD j S w hw hS * inv _ a)
+      ((GamD (2 * 1 + 1) (S + N + 2) (w + ofR (R.ofQ 1) + ofR (R.ofQ (mq N))) hz.1.1 hz.1.2 * inv _ ag +
+        -sumI hs3 N) + -inv w (apart_of_re hw)) := by
+    refine eqv_trans (eqv_symm (dgas_alg _ (inv w (apart_of_re hw)))) (add_respects (eqv_trans (eqv_symm st)
+      (eqv_trans eA ?_)) (eqv_refl _))
+    exact eqv_trans (eqv_symm (dgas_alg _ (sumI hs3 N))) (add_respects (eqv_trans (eqv_symm sh) eP) (eqv_refl _))
+  refine R.le_of_eqv_of_le (norm_respects ew) (R.le_trans (norm_add_le _ _) (R.add_le_add (R.le_trans (norm_add_le _ _)
+    (R.add_le_add ?_ (R.le_of_eqv_of_le (norm_neg _) (sumI_bd hs3 N)))) (R.le_of_eqv_of_le (norm_neg _)
+      (inv_le2 hw1 _))))
+  exact R.le_trans (R.le_of_eqv_of_le (norm_respects (sz_alg _ (phDD 1 (S + N + 2) _ hz))) (norm_add_le _ _))
+    (R.add_le_add ps pb)
+
 end Cx
 
 end TDLean.Constructive

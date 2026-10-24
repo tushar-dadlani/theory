@@ -5,8 +5,8 @@
   `Γ((1−s)/2)` by `Cx.gam_low_all`, `π^{−w}` by `Cx.exp_neg_low`, `ζ(1−s)` by `Cx.zeta_low_reg`; then `Cx.psi_all` twice,
   `Cx.zlogd_near1` and `Cx.left_logd_glue`:
   * **`Cx.left_edge_logd`**: on the clamp box, at `Re s = 1/(X+1)`, `4 ≤ |Im s| ≤ T`, `X ≥ 2a + 3`, `X ≥ 4X_T + 3`:
-    `2‖G′/G(s)‖ ≤ 2·2 + 2‖log π‖ + Ψ(2X+1) + Ψ(3) + 2Z(a, T)`, `Ψ` the digamma bound of `Cx.psi_all`
-    (`O(log T + X)`), `Z` the bound of `Cx.zlogd_near1` (polylogarithmic).
+    `2‖G′/G(s)‖ ≤ 2·2 + 2‖log π‖ + Ψ(S₀+1) + Ψ(S₀+2) + 2Z(a, T)`, `Ψ` the digamma bound of `Cx.psi_all2`
+    (`O(log S₀)`, independent of `X`), `Z` the bound of `Cx.zlogd_near1` (polylogarithmic).
 
   Nothing here uses `Classical.choice`.
 -/
@@ -177,11 +177,11 @@ theorem p_FD0 : FD (2 * X + 1) (S0 + 1) 0 (hf * s) ∧ FD 3 (S0 + 2) 0 (hf + -(h
 
 end
 
-/-- The digamma bound of `Cx.psi_all`. -/
-abbrev PsiB (j S N : Nat) : R :=
+/-- The digamma bound of `Cx.psi_all2`. -/
+abbrev PsiB (S N : Nat) : R :=
   R.ofQ (mq (2 * (1 * 2)) * mq (2 * (15 + 1)) * invSucc 0 * mq (NSt 1 + 1)) +
     (R.lnat (S + N + 2) + R.lnat (2 * 1 + 1) + R.ofQ 2 + (R.ofQ (mq 1) + R.ofQ (mq (2 * (2 * 1 + 1 + 1)))) +
-      R.ofQ (mq 1)) + R.ofQ (mq (8 * N)) + R.ofQ (mq (2 * (j + 1)))
+      R.ofQ (mq 1)) + R.ofQ (mq (8 * N)) + R.ofQ (mq 2)
 
 /-- The `ζ′/ζ` bound of `Cx.zlogd_near1`. -/
 abbrev ZnB (a T : Nat) : R :=
@@ -199,8 +199,8 @@ theorem left_edge_logd {X T a S0 N : Nat} (hN : Z0 + 1 ≤ N) (hX1 : 2 * a + 3 �
     (hsS : R.Le (norm s) (R.ofQ (mq S0))) (hsT : R.Le (norm s) (R.ofQ (mq (T + 1))))
     (aG : Apart0 (GT hw hbox s)) :
     R.Le (R.ofQ 2 * norm (GTD hw hbox s * inv _ aG))
-      (R.ofQ 2 * R.ofQ (mq (2 * (0 + 1))) + (norm (ofR (R.ofQ 1) * ofR R.lpi) + PsiB (2 * X + 1) (S0 + 1) N +
-        (norm (ofR (R.ofQ 1) * ofR R.lpi) + PsiB 3 (S0 + 2) N + R.ofQ 2 * ZnB a T))) := by
+      (R.ofQ 2 * R.ofQ (mq (2 * (0 + 1))) + (norm (ofR (R.ofQ 1) * ofR R.lpi) + PsiB (S0 + 1) N +
+        (norm (ofR (R.ofQ 1) * ofR R.lpi) + PsiB (S0 + 2) N + R.ofQ 2 * ZnB a T))) := by
   have hX : 3 ≤ X := by omega
   have hp := p_FD0 hX hre him hsS
   have hsh := p_FD hX hre him hsS
@@ -251,8 +251,15 @@ theorem left_edge_logd {X T a S0 N : Nat} (hN : Z0 + 1 ≤ N) (hX1 : 2 * a + 3 �
       (FD_cdom hp.2).1.2 ⟨0, (FD_cdom hp.2).2⟩) :=
     ⟨8 * zXT T + 11, R.le_trans lo (R.le_of_eqv (norm_respects (zetaC_eqv2 (eqv_refl _) _ _ _ _ _ _)))⟩
   -- the three bounds
-  have Bp := psi_all (j := 2 * X + 1) (S := S0 + 1) hN (FD_gd hp.1).1 (FD_gd hp.1).2 aGp
-  have Bq := psi_all (j := 3) (S := S0 + 2) hN (FD_gd hp.2).1 (FD_gd hp.2).2 aGq
+  have hpi := hf_im_ge him
+  have hp1 : R.Le (R.ofQ (mq 1)) (norm (hf * s)) :=
+    R.le_trans (R.ofQ_le (by unfold Q.Le mq ofInt; decide)) (R.le_trans hpi (abs_im_le _))
+  have hq1 : R.Le (R.ofQ (mq 1)) (norm (hf + -(hf * s))) :=
+    R.le_trans (R.ofQ_le (by unfold Q.Le mq ofInt; decide)) (R.le_trans hpi (R.le_trans (R.le_of_eqv (R.eqv_symm
+      (R.eqv_trans (R.abs_respects (RE.eqv [(hf * s).im] (e1 := .add (.const 0) (.neg (.var 0))) (e2 := .neg (.var 0))
+        fun v => by qrpr)) (R.abs_neg_eqv _)))) (abs_im_le _)))
+  have Bp := psi_all2 (j := 2 * X + 1) (S := S0 + 1) hN (FD_gd hp.1).1 (FD_gd hp.1).2 aGp hp1
+  have Bq := psi_all2 (j := 3) (S := S0 + 2) hN (FD_gd hp.2).1 (FD_gd hp.2).2 aGq hq1
   have Bz := zlogd_near1 (a := a) (S0 := 1 + S0) (T := T) (by omega) (by rw [show 1 + S0 + 1 = S0 + 2 by omega]; exact hNK)
     hzn hzT (hre1 _ hX1) (hre1 _ hX2) (R.le_trans (R.ofQ_le (by unfold Q.Le mq ofInt; decide))
       (R.le_trans him (R.le_of_eqv (R.eqv_symm hzim)))) (R.le_trans (R.le_of_eqv hzim) himT) (FD_cdom hp.2) aZq
