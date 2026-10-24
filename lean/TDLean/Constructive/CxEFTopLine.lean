@@ -3,6 +3,8 @@
 
   * `Cx.zeta_from_GT`: a lower bound and a `G′/G` bound at `w` give `|ζ(w)| ≥ 1/((K+1)B)` and
     `‖ζ′/ζ(w)‖ ≤ L + 2` for every parameter choice (`Cx.GT_zeta`, `Cx.apart_div`, `Cx.GT_logd`);
+  * `Cx.line_hline_of_H`: the line is an `HLine` (`|ζ| ≥ 1/(c+1)` on `½ ≤ Re s ≤ 17/10`, from `|G|` and `G = (s−1)ζ`
+    left of `9/8`, `Cx.zC_right` right of it); **`Cx.top_line_full`**: one line with both properties;
   * **`Cx.top_line_logd`**: on the Landau line of `Cx.logd_lowL` at height `T`, for `1/(X+1) ≤ Re s ≤ 9/8`:
     `2‖G′/G(s)‖ ≤ 2(e + q_L) + (4 + 2‖log π‖ + Ψ(S₀+1) + Ψ(S₀+2) + 2(e + q_L + 2))`: directly for `Re s ≥ ½`, and for
     `Re s ≤ ½` through `s̄` (`Cx.GT_conj`) and `Cx.left_gen`, whose input at `1 − s̄` lies on the same line.
@@ -245,16 +247,21 @@ theorem kg_eqv (A : Nat) : Q.Eqv (invSucc A * invSucc 7) (invSucc (8 * A + 7)) :
 section
 variable {j S : Nat} {x0 w0 : Q} (hw : Q.Le 0 w0) (hbox : ∀ s, Box x0 (mq 0) w0 s → EDom j S s)
 
-/-- **`G′/G` along the whole top line** `1/(X+1) ≤ Re s ≤ 9/8` of a Landau line at height `T`. -/
-theorem top_line_logd {T X S0 N : Nat} (hT : 5 ≤ T) (hN : Z0 + 1 ≤ N) (hX : 3 ≤ X) (hS0 : T + 3 ≤ S0)
+/-- `G′/G` along the top line, given the line of `Cx.logd_lowL`. `1/(X+1) ≤ Re s ≤ 9/8` of a Landau line at height `T`. -/
+theorem top_line_of_H {T X S0 N iy : Nat} (hT : 5 ≤ T) (hN : Z0 + 1 ≤ N) (hX : 3 ≤ X) (hS0 : T + 3 ≤ S0)
     (hBoxL : ∀ v : Cx, R.Le (R.ofQ (invSucc X)) v.re → R.Le v.re (R.ofQ (mq 2)) →
-      R.Le (R.abs v.im) (R.ofQ (mq (T + 1))) → Box x0 (mq 0) w0 v) :
-    ∃ iy, iy ≤ bpB (zK 7) (T + 6) ∧ ∀ s : Cx, R.Eqv s.im (R.ofQ (mq T + (y0c + mq iy * invSucc (ShL T)))) →
+      R.Le (R.abs v.im) (R.ofQ (mq (T + 1))) → Box x0 (mq 0) w0 v) (hiy : iy ≤ bpB (zK 7) (T + 6))
+    (H : ∀ x : Cx, R.Eqv x.im (R.ofQ (y0c + mq iy * invSucc (ShL T))) → R.Le (norm x) (R.ofQ q910 * R.ofQ 1) →
+      R.Le (R.ofQ (mq 2) * normSq x) (R.ofQ q910 * R.ofQ q910 * R.ofQ cfc) →
+      ∀ {m : Nat}, (∀ v, R.Le (norm (v + -(zcT T + x))) (R.ofQ (mq 8 * rho m)) → ZoneJ T v ∧ Box x0 (mq 0) w0 v) →
+        R.Le (R.ofQ (eML T * invSucc 7)) (norm (GT hw hbox (zcT T + x))) ∧
+        ∀ a : Apart0 (GT hw hbox (zcT T + x)),
+          R.Le (norm (GTD hw hbox (zcT T + x) * inv (GT hw hbox (zcT T + x)) a))
+            (R.ofQ (mq (eoL m T)) + R.ofQ (mq (qLL T)))) :
+    ∀ s : Cx, R.Eqv s.im (R.ofQ (mq T + (y0c + mq iy * invSucc (ShL T)))) →
       R.Le (R.ofQ (invSucc X)) s.re → R.Le s.re (R.ofQ σc) → ∀ aG : Apart0 (GT hw hbox s),
         R.Le (R.ofQ 2 * norm (GTD hw hbox s * inv _ aG)) (TopB T S0 N) := by
-  obtain ⟨iy, hiy, H⟩ := logd_lowL T hw hbox (D := fun v => ZoneJ T v ∧ Box x0 (mq 0) w0 v) (fun _ h => h.1)
-    (fun _ h => h.2) hT
-  refine ⟨iy, hiy, fun s hsim hre1 hre2 aG => ?_⟩
+  intro s hsim hre1 hre2 aG
   have hyl1 := yl_lo (bpB (zK 7) (T + 6)) iy
   have hyl2 := yl_hi hiy
   have hSh : ShL T = 2 * bpB (zK 7) (T + 6) + 1 := rfl
@@ -320,6 +327,80 @@ theorem top_line_logd {T X S0 N : Nat} (hT : 5 ≤ T) (hN : Z0 + 1 ≤ N) (hX : 
       (norm_respects (eqv_symm eq))))) L
   · have c := landau_core hw hbox hT hX hiy hBoxL H hsim (ge_of_sub_ge0 h2) hre2
     exact R.le_trans (R.mul_le_mul_ofQ (by unfold Q.Le; decide) (c.2 aG)) (TopB_ge T S0 N)
+
+/-- The lower-bound constant of the Landau line. -/
+abbrev cLand (T : Nat) : Nat := (8 * (bqA (FL T) (zK 7) (T + 6) - 1) + 7 + 1) * (T + 4) + zK 7
+
+/-- **The Landau line is an `HLine`**: `|ζ| ≥ 1/(c+1)` on `½ ≤ Re s ≤ 17/10`. -/
+theorem line_hline_of_H {T X iy : Nat} (hT : 5 ≤ T) (hX : 3 ≤ X)
+    (hBoxL : ∀ v : Cx, R.Le (R.ofQ (invSucc X)) v.re → R.Le v.re (R.ofQ (mq 2)) →
+      R.Le (R.abs v.im) (R.ofQ (mq (T + 1))) → Box x0 (mq 0) w0 v) (hiy : iy ≤ bpB (zK 7) (T + 6))
+    (H : ∀ x : Cx, R.Eqv x.im (R.ofQ (y0c + mq iy * invSucc (ShL T))) → R.Le (norm x) (R.ofQ q910 * R.ofQ 1) →
+      R.Le (R.ofQ (mq 2) * normSq x) (R.ofQ q910 * R.ofQ q910 * R.ofQ cfc) →
+      ∀ {m : Nat}, (∀ v, R.Le (norm (v + -(zcT T + x))) (R.ofQ (mq 8 * rho m)) → ZoneJ T v ∧ Box x0 (mq 0) w0 v) →
+        R.Le (R.ofQ (eML T * invSucc 7)) (norm (GT hw hbox (zcT T + x))) ∧
+        ∀ a : Apart0 (GT hw hbox (zcT T + x)),
+          R.Le (norm (GTD hw hbox (zcT T + x) * inv (GT hw hbox (zcT T + x)) a))
+            (R.ofQ (mq (eoL m T)) + R.ofQ (mq (qLL T)))) :
+    HLine (mq T + (y0c + mq iy * invSucc (ShL T))) (cLand T) := by
+  intro s hsim hre1 hre2 j' S' hs hS a
+  have hyl2 := yl_hi hiy
+  have hSh : ShL T = 2 * bpB (zK 7) (T + 6) + 1 := rfl
+  have hvi2 : R.Le s.im (R.ofQ (mq T + invSucc 3)) :=
+    R.le_trans (R.le_of_eqv hsim) (R.ofQ_le (Q.add_le_add (Q.le_refl _) (by rw [hSh]; exact hyl2)))
+  have hyl1 := yl_lo (bpB (zK 7) (T + 6)) iy
+  have hvi1 : R.Le (R.ofQ (mq T + -invSucc 3)) s.im :=
+    R.le_trans (R.ofQ_le (Q.add_le_add (Q.le_refl _) (Q.le_trans (Q.le_of_eqv (show Q.Eqv (-invSucc 3) y0c by
+      unfold Q.Eqv y0c invSucc; decide)) (by rw [hSh]; exact hyl1)))) (R.le_of_eqv (R.eqv_symm hsim))
+  have hvi0 : R.Le (R.ofQ 0) s.im := R.le_trans (R.ofQ_le (by unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den,
+    neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; omega)) hvi1
+  have hvabs : R.Eqv (R.abs s.im) s.im := R.abs_of_nonneg hvi0
+  have hsT : R.Le (R.abs s.im) (R.ofQ (mq (T + 1))) := R.le_trans (R.le_of_eqv hvabs) (R.le_trans hvi2 (R.ofQ_le (by
+    unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den]; push_cast; omega)))
+  have hs0 : R.Le (R.ofQ 0) s.re := R.le_trans (R.ofQ_le (invSucc_nonneg 1)) hre1
+  refine R.le_cases (s.re + -R.ofQ (1 + invSucc 7)) (fun h1 => ?_) (fun h2 => ?_)
+  · have hre9 : R.Le s.re (R.ofQ σc) := R.le_trans (le_of_sub_le0 h1) (R.ofQ_le (by unfold σc invSucc Q.Le; decide))
+    have core := landau_core hw hbox hT hX hiy hBoxL H hsim hre1 hre9
+    have hB : Box x0 (mq 0) w0 s := hBoxL s (R.le_trans (R.ofQ_le (invSucc_anti (show 1 ≤ X by omega))) hre1)
+      (R.le_trans hre9 (R.ofQ_le (by unfold σc Q.Le mq ofInt; decide))) hsT
+    have hlow : R.Le (R.ofQ (invSucc (8 * (bqA (FL T) (zK 7) (T + 6) - 1) + 7))) (norm (GT hw hbox s)) :=
+      R.le_trans (R.le_of_eqv (R.eqv_symm (R.ofQ_eqv (kg_eqv _)))) core.1
+    have hsn : R.Le (norm (s + -ofR (R.ofQ 1))) (R.ofQ (mq (T + 4))) := by
+      have hr : R.Le (R.abs s.re) (R.ofQ σc) := R.le_trans (R.le_of_eqv (R.abs_of_nonneg hs0)) hre9
+      refine R.le_trans (bd_add (R.le_trans (R.add_le_add hr hsT) (cle (a := σc + mq (T + 1)) (b := mq (T + 3))
+        (fun _ => rfl) (fun _ => rfl) ?_)) norm_mone_le) (R.le_of_eqv (RE.eqv [] (e1 := .const (mq (T + 3 + 1)))
+          (e2 := .const (mq (T + 4))) fun v => by qrpr))
+      unfold σc Q.Le mq ofInt; simp only [add_num, add_den]; push_cast; omega
+    let aZ := apart_div hsn ((⟨_, hlow⟩ : Apart0 (GT hw hbox s)).congr (GT_zeta hw hbox hB a))
+    exact R.le_trans (R.ofQ_le (invSucc_anti (Nat.le_add_right _ _))) (R.le_trans aZ.bound
+      (R.le_of_eqv (norm_respects (zetaC_eqv2 (eqv_refl s) _ _ _ _ _ _))))
+  · exact R.le_trans (R.ofQ_le (invSucc_anti (Nat.le_add_left _ _))) (zC_right (R.le_trans (R.le_of_eqv
+      (RE.eqv [] (e1 := .add (.const 1) (.const (invSucc 7))) (e2 := .const (1 + invSucc 7)) fun v => Q.eqv_refl _))
+      (ge_of_sub_ge0 h2)) hs hS a)
+
+/-- **`G′/G` along the whole top line** `1/(X+1) ≤ Re s ≤ 9/8` of a Landau line at height `T`. -/
+theorem top_line_logd {T X S0 N : Nat} (hT : 5 ≤ T) (hN : Z0 + 1 ≤ N) (hX : 3 ≤ X) (hS0 : T + 3 ≤ S0)
+    (hBoxL : ∀ v : Cx, R.Le (R.ofQ (invSucc X)) v.re → R.Le v.re (R.ofQ (mq 2)) →
+      R.Le (R.abs v.im) (R.ofQ (mq (T + 1))) → Box x0 (mq 0) w0 v) :
+    ∃ iy, iy ≤ bpB (zK 7) (T + 6) ∧ ∀ s : Cx, R.Eqv s.im (R.ofQ (mq T + (y0c + mq iy * invSucc (ShL T)))) →
+      R.Le (R.ofQ (invSucc X)) s.re → R.Le s.re (R.ofQ σc) → ∀ aG : Apart0 (GT hw hbox s),
+        R.Le (R.ofQ 2 * norm (GTD hw hbox s * inv _ aG)) (TopB T S0 N) := by
+  obtain ⟨iy, hiy, H⟩ := logd_lowL T hw hbox (D := fun v => ZoneJ T v ∧ Box x0 (mq 0) w0 v) (fun _ h => h.1)
+    (fun _ h => h.2) hT
+  exact ⟨iy, hiy, top_line_of_H hw hbox hT hN hX hS0 hBoxL hiy H⟩
+
+
+/-- **The top line**: one Landau line at height `T` which is an `HLine` and carries the `G′/G` bound. -/
+theorem top_line_full {T X S0 N : Nat} (hT : 5 ≤ T) (hN : Z0 + 1 ≤ N) (hX : 3 ≤ X) (hS0 : T + 3 ≤ S0)
+    (hBoxL : ∀ v : Cx, R.Le (R.ofQ (invSucc X)) v.re → R.Le v.re (R.ofQ (mq 2)) →
+      R.Le (R.abs v.im) (R.ofQ (mq (T + 1))) → Box x0 (mq 0) w0 v) :
+    ∃ iy, iy ≤ bpB (zK 7) (T + 6) ∧ HLine (mq T + (y0c + mq iy * invSucc (ShL T))) (cLand T) ∧
+      ∀ s : Cx, R.Eqv s.im (R.ofQ (mq T + (y0c + mq iy * invSucc (ShL T)))) →
+        R.Le (R.ofQ (invSucc X)) s.re → R.Le s.re (R.ofQ σc) → ∀ aG : Apart0 (GT hw hbox s),
+          R.Le (R.ofQ 2 * norm (GTD hw hbox s * inv _ aG)) (TopB T S0 N) := by
+  obtain ⟨iy, hiy, H⟩ := logd_lowL T hw hbox (D := fun v => ZoneJ T v ∧ Box x0 (mq 0) w0 v) (fun _ h => h.1)
+    (fun _ h => h.2) hT
+  exact ⟨iy, hiy, line_hline_of_H hw hbox hT hX hBoxL hiy H, top_line_of_H hw hbox hT hN hX hS0 hBoxL hiy H⟩
 
 end
 
