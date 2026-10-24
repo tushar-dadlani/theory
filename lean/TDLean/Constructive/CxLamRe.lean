@@ -119,6 +119,24 @@ theorem lam_re_lower {j : Nat} {s : Cx} (hs : ZHalf j s) :
   exact RE.eqv [A] (e1 := .add (.add (.var 0) (.const (invSucc k + invSucc k))) (.const (invSucc k + invSucc k)))
     (e2 := .add (.var 0) (.mul (.const (mq 4)) (.const (invSucc k)))) fun v => by qrh2
 
+theorem ghL_alg (G H : Cx) : Eqv (G) (H + (G + -H)) :=
+  ⟨RE.eqv [(G).re, (G).im, (H).re, (H).im]
+      (e1 := (.var 0))
+      (e2 := (.add (.var 2) (.add (.var 0) (.neg (.var 2)))))
+      fun v => by qr2,
+   RE.eqv [(G).re, (G).im, (H).re, (H).im]
+      (e1 := (.var 1))
+      (e2 := (.add (.var 3) (.add (.var 1) (.neg (.var 3)))))
+      fun v => by qr2⟩
+
+
+theorem norm_lower_of_close {G H : Cx} {g e : R} (hG : R.Le g (norm G)) (hd : R.Le (norm (G + -H)) e) :
+    R.Le (g + -e) (norm H) := by
+  have h1 : R.Le (norm G) (norm H + e) :=
+    R.le_trans (R.le_of_eqv (norm_respects (ghL_alg G H))) (R.le_trans (norm_add_le _ _) (R.add_le_add (R.le_refl _) hd))
+  refine R.le_trans (R.add_le_add (R.le_trans hG h1) (R.le_refl _)) (R.le_of_eqv ?_)
+  exact RE.eqv [norm H, e] (e1 := .add (.add (.var 0) (.var 1)) (.neg (.var 1))) (e2 := .var 0) fun v => by qr2
+
 theorem fin_W {L L0 i W : Cx} {P : Q} (hcmp : R.Le (L + -i + W).re (R.ofQ 1)) (hi : R.Le i.re (R.ofQ 2))
     (hlo : R.Le (-L0.re) L.re) (hp : R.Le L0.re (R.ofQ P)) : R.Le W.re (R.ofQ (1 + 2 + P)) := by
   refine R.le_trans (R.le_of_eqv (RE.eqv [L.re, i.re, W.re] (e1 := .var 2)
@@ -140,10 +158,11 @@ theorem point_W (z T Mm KK : Nat) (hT : 6 ≤ T) (hMm : 1 ≤ Mm) (hB : 2 * etaB
       ((gMz Mm * 1) * (gMz Mm * 1))) :
     R.Le (wsumL (pfactor (DM z T + 3) (zpT z T) (zpT_hlp z T) (zpT_hlead z T)).1 (2 * Mm + 2)
         ((⟨σM Mm, τ⟩ : Cx) + -zcT T)).re (R.ofQ (1 + 2 + (mq (Mm + 1) + mq (2 * (etaB 0 2 + etaDB 0 2))))) ∧
-    ∀ zr, zr ∈ (pfactor (DM z T + 3) (zpT z T) (zpT_hlp z T) (zpT_hlead z T)).1 →
+    (∀ zr, zr ∈ (pfactor (DM z T + 3) (zpT z T) (zpT_hlp z T) (zpT_hlead z T)).1 →
       R.Le (R.ofQ (invSucc 0)) (R.ofQ (mq ((2 * Mm + 2) * (2 * Mm + 2))) * dsq 0 0 (((⟨σM Mm, τ⟩ : Cx) + -zcT T) + -zr)) ∧
       (R.Le (R.ofQ 0) (((⟨σM Mm, τ⟩ : Cx) + -zcT T) + -zr).re ∨
-        R.Le (R.ofQ qR52) (norm (((⟨σM Mm, τ⟩ : Cx) + -zcT T) + -zr))) := by
+        R.Le (R.ofQ qR52) (norm (((⟨σM Mm, τ⟩ : Cx) + -zcT T) + -zr)))) ∧
+    R.Le (R.ofQ (gMz Mm) + -R.ofQ (eM z T)) (norm (κM z T * peval (zpT z T) ((⟨σM Mm, τ⟩ : Cx) + -zcT T))) := by
   have he0 : Q.Le 0 (eM z T) := invSucc_nonneg _
   -- A: the plain model at every point of the zone
   have hmod : ∀ a (ha : Zone T a), R.Le (norm ((ofR (R.ofQ 1) + (a + -ofR (R.ofQ 1)) * eta 1 (T + 6) a ha.hs ha.hS) +
@@ -318,8 +337,9 @@ theorem point_W (z T Mm KK : Nat) (hT : 6 ≤ T) (hMm : 1 ≤ Mm) (hB : 2 * etaB
       (δ := invSucc 0) (by decide) zs1.hk) (R.le_of_eqv (R.ofQ_eqv (by decide))))
   have hlo := lam_re_lower hs1H
   have hpole := lam_pole hB
-  refine ⟨?_, rc⟩
-  exact fin_W cmp hi hlo hpole
+  have hHp : R.Le (R.ofQ (gMz Mm) + -R.ofQ (eM z T)) (norm (Hp (zcT T) (κM z T) (zpT z T) ⟨σM Mm, τ⟩)) :=
+    norm_lower_of_close hGl (herr _ hs1DS)
+  refine ⟨fin_W cmp hi hlo hpole, rc, hHp⟩
 
 
 end Cx
