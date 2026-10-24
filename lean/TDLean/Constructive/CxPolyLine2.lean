@@ -91,7 +91,8 @@ theorem poly_line2 {p : List Cx} {n m K nθ mq_ k N B S N2 : Nat} (hlen : p.leng
       R.Le (R.ofQ Rs * norm (wsumL (pfactor n p hlen hlead).1 mw x))
         (R.ofQ Rs * R.ofQ (mq (B * (2 * (kd + 1)))) +
           ((R.ofQ (mq 4) * (lam0 + R.ofQ 2)) * (R.ofQ (mq (nθ + 1)) * R.ofQ (mq (nθ + 1))) +
-            R.ofQ Rs * (R.ofQ (mq n) * (R.ofQ (mq (2 * (k + 1))) * (R.pw (R.ofQ q) K * R.ofQ (mq (2 * (mq_ + 1)))))))) := by
+            R.ofQ Rs * (R.ofQ (mq n) * (R.ofQ (mq (2 * (k + 1))) * (R.pw (R.ofQ q) K * R.ofQ (mq (2 * (mq_ + 1)))))))) ∧
+      ∀ z, z ∈ (pfactor n p hlen hlead).1 → R.Le (R.ofQ (invSucc 0)) (R.ofQ (mq (mw * mw)) * dsq 0 0 (x + -z)) := by
   have hz := (pfactor n p hlen hlead).2.1
   have hp : ∀ x, Eqv (peval p x) (prodLin ((pfactor n p hlen hlead).1.filter (nearB N τ)) x *
       prodLin ((pfactor n p hlen hlead).1.filter (fun a => !nearB N τ a)) x) := fun x =>
@@ -136,17 +137,22 @@ theorem poly_line2 {p : List Cx} {n m K nθ mq_ k N B S N2 : Nat} (hlen : p.leng
     obtain ⟨e, he⟩ : ∃ e, n = L'.length + e := ⟨n - L'.length, by omega⟩
     refine R.le_trans (R.add_le_add (R.pw_mono_exp hε0 L'.length e) (R.le_refl _)) ?_
     rw [← he]; exact hε
-  constructor
+  have hk' : ∀ a, a ∈ L' → R.Le (R.ofQ (invSucc k)) (normSq a) := fun a ha => R.le_trans hck (hfar a ha)
+  have hnd : ∀ a, a ∈ L → R.Le (R.ofQ (invSucc kd)) (norm (x + -a)) := fun a ha =>
+    R.le_trans hkd (R.le_trans (hpig a ha) (R.le_trans (R.le_of_eqv (R.eqv_trans (R.eqv_symm (R.abs_neg_eqv _))
+      (R.abs_respects (R.eqv_trans (RE.eqv [a.im, R.ofQ (y0 + mq i * invSucc S)]
+        (e1 := .neg (.add (.var 0) (.neg (.var 1)))) (e2 := .add (.var 1) (.neg (.var 0))) fun v => by qringc)
+        (R.add_respects (R.eqv_symm hxim) (R.eqv_refl _)))))) (abs_im_le _)))
+  have hmF : ∀ a, a ∈ L' → R.Le (R.ofQ (invSucc 0)) (R.ofQ (mq (mw * mw)) * dsq 0 0 (x + -a)) := fun a ha =>
+    far_dsq_bd (apart_of_normSq (hk' a ha)) hqQ (norm_div_le _ hc hq (hfar a ha) hxs) (hfar a ha) hmwc
+  have hex : ∀ z, z ∈ (pfactor n p hlen hlead).1 →
+      R.Le (R.ofQ (invSucc 0)) (R.ofQ (mq (mw * mw)) * dsq 0 0 (x + -z)) := fun z hz => by
+    cases hb : nearB N τ z
+    · exact hmF z (hL'd ▸ List.mem_filter.mpr ⟨hz, by simp [hb]⟩)
+    · exact dsq_of_far (invSucc_nonneg kd) (hnd z (hLd ▸ List.mem_filter.mpr ⟨hz, hb⟩)) (hmG_mono hmw)
+  refine ⟨?_, ?_, hex⟩
   swap
   ·
-    have hk' : ∀ a, a ∈ L' → R.Le (R.ofQ (invSucc k)) (normSq a) := fun a ha => R.le_trans hck (hfar a ha)
-    have hnd : ∀ a, a ∈ L → R.Le (R.ofQ (invSucc kd)) (norm (x + -a)) := fun a ha =>
-      R.le_trans hkd (R.le_trans (hpig a ha) (R.le_trans (R.le_of_eqv (R.eqv_trans (R.eqv_symm (R.abs_neg_eqv _))
-        (R.abs_respects (R.eqv_trans (RE.eqv [a.im, R.ofQ (y0 + mq i * invSucc S)]
-          (e1 := .neg (.add (.var 0) (.neg (.var 1)))) (e2 := .add (.var 1) (.neg (.var 0))) fun v => by qringc)
-          (R.add_respects (R.eqv_symm hxim) (R.eqv_refl _)))))) (abs_im_le _)))
-    have hmF : ∀ a, a ∈ L' → R.Le (R.ofQ (invSucc 0)) (R.ofQ (mq (mw * mw)) * dsq 0 0 (x + -a)) := fun a ha =>
-      far_dsq_bd (apart_of_normSq (hk' a ha)) hqQ (norm_div_le _ hc hq (hfar a ha) hxs) (hfar a ha) hmwc
     have hβ : ∀ b, b ∈ invL k L' hk' → R.Le (norm b) (R.ofQ (mq (2 * (k + 1)))) :=
       invL_forall (P := fun b => R.Le (norm b) (R.ofQ (mq (2 * (k + 1))))) L' hk' (fun a ha ap =>
         R.le_of_eqv_of_le (norm_respects (inv_resp (eqv_refl a) ap (apart_of_normSq (hk' a ha))))

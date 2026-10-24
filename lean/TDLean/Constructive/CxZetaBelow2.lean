@@ -72,7 +72,9 @@ theorem zeta_below2 {σ T0 : Q} {Rr N0 D Kη S j i k' : Nat} {R1 e : Q}
           (R.ofQ Rs * R.ofQ (mq (B * (2 * (kd + 1)))) +
             ((R.ofQ (mq 4) * (lam0 + R.ofQ 2)) * (R.ofQ (mq (nθ + 1)) * R.ofQ (mq (nθ + 1))) +
               R.ofQ Rs * (R.ofQ (mq (gpoly (ctr σ T0) N0 D).length) * (R.ofQ (mq (2 * (k + 1))) *
-                (R.pw (R.ofQ q) K * R.ofQ (mq (2 * (mq_ + 1)))))))) := by
+                (R.pw (R.ofQ q) K * R.ofQ (mq (2 * (mq_ + 1)))))))) ∧
+        ∀ zr, zr ∈ (pfactor (gpoly (ctr σ T0) N0 D).length (mon Kη (gpoly (ctr σ T0) N0 D))
+            (mon_length Kη _) (mon_lead Kη _)).1 → R.Le (R.ofQ (invSucc 0)) (R.ofQ (mq (mw * mw)) * dsq 0 0 (x + -zr)) := by
   have hR1r : R.Le (R.ofQ 0) (R.ofQ R1) := R.ofQ_le hR10
   -- the box conditions at any `u` with `‖u‖ ≤ 2R₁`
   have bS : ∀ u : Cx, R.Le (norm u) (R.ofQ (mq 2) * R.ofQ R1) → R.Le (norm (ctr σ T0 + u)) (R.ofQ (mq S)) :=
@@ -116,7 +118,7 @@ theorem zeta_below2 {σ T0 : Q} {Rr N0 D Kη S j i k' : Nat} {R1 e : Q}
   obtain ⟨iy, hiy, hline⟩ := poly_line2 (S := Sh) (N2 := N2) (y0 := y0) hlen (mon_lead Kη _) hM hR1 hρn hρR hg hg1 hρ1 hτ hτc
     hRs0 hRsR hcf hq hck hm0p (R.mul_self_nonneg _) hMb hm0 hB hq0 hqm hε hK hθ0 hθ hus hl0 hlam hδ0 hδ1
     hmw hkd hqQ hmwc
-  refine ⟨iy, hiy, fun x hxim hx hxs hS' hk' hσx => ⟨?_, (hline x hxim hx hxs).2⟩⟩
+  refine ⟨iy, hiy, fun x hxim hx hxs hS' hk' hσx => ⟨?_, (hline x hxim hx hxs).2.1, (hline x hxim hx hxs).2.2⟩⟩
   have hx2 : R.Le (norm x) (R.ofQ (mq 2) * R.ofQ R1) := R.le_trans hx hθRs
   have hl := (hline x hxim hx hxs).1
   have hρq : R.Eqv (R.pw (R.ofQ ρn * R.ofQ ρn) B) (R.ofQ (TDLean.Constructive.qpw (ρn * ρn) B)) :=
