@@ -1850,6 +1850,9 @@ import TDLean.Constructive.CxLogF2
 -- Constructive ladder -- W385: the Borel-Caratheodory inequality for holomorphic functions
 import TDLean.Constructive.CxBorelHolo
 
+-- Constructive ladder -- W386: the logarithm of G is bounded by the logarithm of the bound of G
+import TDLean.Constructive.CxLogBC
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2304,3 +2307,4 @@ import TDLean.Audit.ConstructiveWave381
 import TDLean.Audit.ConstructiveWave382
 import TDLean.Audit.ConstructiveWave383
 import TDLean.Audit.ConstructiveWave385
+import TDLean.Audit.ConstructiveWave386
