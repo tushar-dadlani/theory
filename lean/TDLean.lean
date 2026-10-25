@@ -1916,6 +1916,9 @@ import TDLean.Constructive.CxLogThree
 -- Constructive ladder -- W407: the three-circles chain
 import TDLean.Constructive.CxThreeChain
 
+-- Constructive ladder -- W408: the three-circles chain on a chain of disks
+import TDLean.Constructive.CxThreeZeta
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2391,3 +2394,4 @@ import TDLean.Audit.ConstructiveWave404
 import TDLean.Audit.ConstructiveWave405
 import TDLean.Audit.ConstructiveWave406
 import TDLean.Audit.ConstructiveWave407
+import TDLean.Audit.ConstructiveWave408
