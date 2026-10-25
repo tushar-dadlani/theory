@@ -56,15 +56,17 @@ theorem zfhpU_zfhp {σ0 : R} (h : ZeroFreeHalfPlaneU σ0) : ZeroFreeHalfPlane σ
   obtain ⟨k, hk⟩ := h m S
   exact ⟨k, hk j S s hs hS hS hm⟩
 
-/-- **The Riemann hypothesis, uniform form**: on `Re s > 0`, `|Re s − 1/2| ≥ 1/(m+1)`, `‖s‖ ≤ S`, one rate. -/
+/-- **The Riemann hypothesis, uniform form**: for each margin `1/(m+1)` from the critical line, radius `S` and
+  distance `1/(j₀+1)` from `Re s = 0`, one rate serves the whole compact piece of the strip. -/
 def RiemannHypothesisU : Prop :=
-  ∀ m S : Nat, ∃ k : Nat, ∀ (j S' : Nat) (s : Cx) (hs : ZStrip j s) (hS' : R.Le (norm s) (R.ofQ (mq S'))),
-    R.Le (norm s) (R.ofQ (mq S)) → R.Le (R.ofQ (invSucc m)) (R.abs (s.re + -R.ofQ (invSucc 1))) →
-      R.Le (R.ofQ (invSucc k)) (norm (zeta1 j S' s hs hS'))
+  ∀ m S j0 : Nat, ∃ k : Nat, ∀ (j S' : Nat) (s : Cx) (hs : ZStrip j s) (hS' : R.Le (norm s) (R.ofQ (mq S'))),
+    R.Le (norm s) (R.ofQ (mq S)) → R.Le (R.ofQ (invSucc j0)) s.re →
+      R.Le (R.ofQ (invSucc m)) (R.abs (s.re + -R.ofQ (invSucc 1))) →
+        R.Le (R.ofQ (invSucc k)) (norm (zeta1 j S' s hs hS'))
 
 theorem rhU_rh (h : RiemannHypothesisU) : RiemannHypothesis := fun j S s hs hS m hm => by
-  obtain ⟨k, hk⟩ := h m S
-  exact ⟨k, hk j S s hs hS hS hm⟩
+  obtain ⟨k, hk⟩ := h m S j
+  exact ⟨k, hk j S s hs hS hS hs hm⟩
 
 theorem zfhp_mono {σ0 σ1 : R} (h : R.Le σ0 σ1) (hz : ZeroFreeHalfPlane σ0) : ZeroFreeHalfPlane σ1 :=
   fun j S s hs hS m hm => hz j S s hs hS m (R.le_trans (R.add_le_add h (R.le_refl _)) hm)

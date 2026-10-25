@@ -1840,6 +1840,9 @@ import TDLean.Constructive.CxOpen
 import TDLean.Constructive.CxMertensG
 import TDLean.Constructive.CxOpen
 
+-- Constructive ladder -- W382: M(x) = O(x^(1/2+eps)) implies the Riemann hypothesis
+import TDLean.Constructive.CxRHMertens
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2291,3 +2294,4 @@ import TDLean.Audit.ConstructiveWave377
 import TDLean.Audit.ConstructiveWave379
 import TDLean.Audit.ConstructiveWave380
 import TDLean.Audit.ConstructiveWave381
+import TDLean.Audit.ConstructiveWave382
