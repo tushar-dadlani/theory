@@ -1955,6 +1955,18 @@ import TDLean.Constructive.CxMuPS
 -- W420: RH => M(x) = O(x^(1/2+eps)), MertensHalf <=> RH
 import TDLean.Constructive.CxRHMertensHalf
 
+-- W421: the Cauchy estimate on a rectangle
+import TDLean.Constructive.CxCauchyEst
+
+-- W422: zeta << T^eps from the three-circles chain
+import TDLean.Constructive.CxThreeUpperB
+
+-- W423: the convexity rectangle for Lindeloef
+import TDLean.Constructive.CxLindRect
+
+-- W424: the convexity rectangle for zeta at 1/2 + iy0
+import TDLean.Constructive.CxLindZeta
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2443,3 +2455,7 @@ import TDLean.Audit.ConstructiveWave417
 import TDLean.Audit.ConstructiveWave418
 import TDLean.Audit.ConstructiveWave419
 import TDLean.Audit.ConstructiveWave420
+import TDLean.Audit.ConstructiveWave421
+import TDLean.Audit.ConstructiveWave422
+import TDLean.Audit.ConstructiveWave423
+import TDLean.Audit.ConstructiveWave424
