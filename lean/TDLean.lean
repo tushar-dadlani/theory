@@ -1843,6 +1843,10 @@ import TDLean.Constructive.CxOpen
 -- Constructive ladder -- W382: M(x) = O(x^(1/2+eps)) implies the Riemann hypothesis
 import TDLean.Constructive.CxRHMertens
 
+-- Constructive ladder -- W383-384: a holomorphic logarithm of a function apart from 0, along segments
+import TDLean.Constructive.CxLogF
+import TDLean.Constructive.CxLogF2
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2295,3 +2299,4 @@ import TDLean.Audit.ConstructiveWave379
 import TDLean.Audit.ConstructiveWave380
 import TDLean.Audit.ConstructiveWave381
 import TDLean.Audit.ConstructiveWave382
+import TDLean.Audit.ConstructiveWave383
