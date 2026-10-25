@@ -1910,6 +1910,9 @@ import TDLean.Constructive.CxZFHPS
 -- Constructive ladder -- W405: Hadamard's three circles as a two-radius Borel-Caratheodory inequality
 import TDLean.Constructive.CxThreeCircles
 
+-- Constructive ladder -- W406: three circles for the logarithm of a disk of the chain
+import TDLean.Constructive.CxLogThree
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2383,3 +2386,4 @@ import TDLean.Audit.ConstructiveWave402
 import TDLean.Audit.ConstructiveWave403
 import TDLean.Audit.ConstructiveWave404
 import TDLean.Audit.ConstructiveWave405
+import TDLean.Audit.ConstructiveWave406
