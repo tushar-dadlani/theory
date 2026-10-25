@@ -1888,6 +1888,9 @@ import TDLean.Constructive.CxPerron1T
 -- Constructive ladder -- W398: psi through the Perron kernel 1/s
 import TDLean.Constructive.CxPerron1Psi
 
+-- Constructive ladder -- W399: the integral of 1/|t| is a logarithm, by dyadic pieces
+import TDLean.Constructive.CxDyadic
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2354,3 +2357,4 @@ import TDLean.Audit.ConstructiveWave395
 import TDLean.Audit.ConstructiveWave396
 import TDLean.Audit.ConstructiveWave397
 import TDLean.Audit.ConstructiveWave398
+import TDLean.Audit.ConstructiveWave399
