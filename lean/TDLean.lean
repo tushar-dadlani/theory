@@ -1870,6 +1870,12 @@ import TDLean.Constructive.CxZetaCover
 -- Constructive ladder -- W392: step 1, |(s-1)zeta| >= 1/(K0 + kCov(T)) on Re s >= sigma_L', |Im s| <= T
 import TDLean.Constructive.CxZetaCover
 
+-- Constructive ladder -- W393: G'/G on the chain's disks (Borel-Caratheodory + Cauchy estimate)
+import TDLean.Constructive.CxZetaLogDeriv
+
+-- Constructive ladder -- W394: step 2a, |G'| <= (K1 + LTn(T))|G| on the cover
+import TDLean.Constructive.CxZetaLogDeriv
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2330,3 +2336,5 @@ import TDLean.Audit.ConstructiveWave389
 import TDLean.Audit.ConstructiveWave390
 import TDLean.Audit.ConstructiveWave391
 import TDLean.Audit.ConstructiveWave392
+import TDLean.Audit.ConstructiveWave393
+import TDLean.Audit.ConstructiveWave394

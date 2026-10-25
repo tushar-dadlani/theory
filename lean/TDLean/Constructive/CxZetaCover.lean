@@ -4,7 +4,7 @@
   * `Cx.stepK_ge`, `Cx.stepK_mono`, `Cx.iterK_mono`: the chain's rate only grows with the number of steps;
   * `Cx.nfl`, `Cx.nfl_spec`: the floor of a nonnegative rational, `⌊u⌋ ≤ u ≤ ⌊u⌋ + 1`;
   * `Cx.round_lo`, `Cx.round_hi`: the nearest chain centre `2 − Jθ` to a reading `x` is within `θ/2`;
-  * `Cx.chain_upper` (W391): for `σ_L + 4ρ + θ ≤ Re s ≤ 2`, `3 ≤ Im s ≤ T`, the row height `y₀` and the number of
+  * `Cx.upper_read`, `Cx.chain_upper` (W391): for `σ_L + 4ρ + θ ≤ Re s ≤ 2`, `3 ≤ Im s ≤ T`, the row height `y₀` and the number of
     steps `J ≤ 64m+65` are read off rational approximations of `s`, and
     `|(s−1)ζ(s)| ≥ 1/(stepK (iterK 11 A J_max) A 1 + 1)`, `A = A(T)` polynomial in `T`;
   * `Cx.upper_half`, `Cx.lower_half`: `Im s ≥ 3` (chain or `G_right`) and `Im s ≤ −3` (by conjugation);
@@ -176,17 +176,15 @@ theorem q_two_le (m : Nat) : Q.Le 2 (3 + -eS m) := by
 
 /-! ### The cover above height `3` -/
 
-/-- **The chain reaches every point `s` with `σ_L + 4ρ + θ ≤ Re s ≤ 2`, `3 ≤ Im s ≤ T`**: reading `s` to
-precision `θ/4` gives a row height `y₀` and a number of steps `J ≤ 64m+65`, and the chain's lower bound at the
-`J`-th centre covers `s`. -/
-theorem chain_upper {σ0 : Q} (hz : ZeroFreeHalfPlaneU (R.ofQ σ0)) {m0 j m : Nat}
-    (hj : Q.Le (invSucc j) (σ0 + invSucc m0)) (h0 : Q.Le 0 (σ0 + invSucc m0)) (h1 : Q.Le (σ0 + invSucc m0) 1)
-    (hm : Q.Le (mq 4 * rho m) 1) (T : Nat) {s : Cx}
-    (hre : R.Le (R.ofQ (((σ0 + invSucc m0) + mq 4 * rho m) + thS m)) s.re) (hre2 : R.Le s.re (R.ofQ 2))
-    (him : R.Le (R.ofQ 3) s.im) (him2 : R.Le s.im (R.ofQ (mq T)))
-    {j' S' : Nat} (hs' : ZStrip j' s) (hS' : R.Le (norm s) (R.ofQ (mq S'))) :
-    R.Le (R.ofQ (invSucc (stepK (iterK 11 (Az j (T + 1)) (64 * m + 65)) (Az j (T + 1)) 1)))
-      (norm (zeta1 j' S' s hs' hS')) := by
+/-- **Reading a point above height `3`**: for `σ_L + 4ρ + θ ≤ Re s ≤ 2`, `3 ≤ Im s ≤ T`, reading `s` to precision
+`θ/4` gives a row height `y₀ ≥ 2` and a number of steps `J ≤ 64m+65` with `s` within `θ` of the `J`-th centre. -/
+theorem upper_read {σ0 : Q} {m0 m : Nat} (h0 : Q.Le 0 (σ0 + invSucc m0)) (hm : Q.Le (mq 4 * rho m) 1) (T : Nat)
+    {s : Cx} (hre : R.Le (R.ofQ (((σ0 + invSucc m0) + mq 4 * rho m) + thS m)) s.re) (hre2 : R.Le s.re (R.ofQ 2))
+    (him : R.Le (R.ofQ 3) s.im) (him2 : R.Le s.im (R.ofQ (mq T))) :
+    ∃ y : Q, ∃ J : Nat, Q.Le (Q.abs y) (mq (T + 1)) ∧ Q.Le 2 y ∧ J ≤ 64 * m + 65 ∧
+      (∀ i, i ≤ J → Q.Le ((σ0 + invSucc m0) + mq 4 * rho m) (2 + -(mq i * thS m)) ∧
+        Q.Le ((2 + -(mq i * thS m)) + mq 4 * rho m) 3) ∧
+      Reg (σ0 + invSucc m0) y s ∧ R.Le (norm (s + -ctr (2 + -(mq J * thS m)) y)) (R.ofQ (thS m)) := by
   have ex := R.abs_sub_seq s.re (64 * (2 * m + 1) + 63)
   have ey := R.abs_sub_seq s.im (64 * (2 * m + 1) + 63)
   generalize s.re.seq (64 * (2 * m + 1) + 63) = x at ex
@@ -238,6 +236,19 @@ theorem chain_upper {σ0 : Q} (hz : ZeroFreeHalfPlaneU (R.ofQ σ0)) {m0 j m : Na
       (e1 := .add (.add (.const (eS m)) (.const (invSucc 1 * thS m))) (.const (eS m))) (e2 := .const (thS m))
       fun _ => ?_))
     simp only [RE.ev]; qcv
+  exact ⟨y, J, hy, hy2, hJb, hrange, hs, hsJ⟩
+
+/-- **The chain reaches every point `s` with `σ_L + 4ρ + θ ≤ Re s ≤ 2`, `3 ≤ Im s ≤ T`**: the chain's lower bound at
+the `J`-th centre (`J ≤ 64m+65`) covers `s`. -/
+theorem chain_upper {σ0 : Q} (hz : ZeroFreeHalfPlaneU (R.ofQ σ0)) {m0 j m : Nat}
+    (hj : Q.Le (invSucc j) (σ0 + invSucc m0)) (h0 : Q.Le 0 (σ0 + invSucc m0)) (h1 : Q.Le (σ0 + invSucc m0) 1)
+    (hm : Q.Le (mq 4 * rho m) 1) (T : Nat) {s : Cx}
+    (hre : R.Le (R.ofQ (((σ0 + invSucc m0) + mq 4 * rho m) + thS m)) s.re) (hre2 : R.Le s.re (R.ofQ 2))
+    (him : R.Le (R.ofQ 3) s.im) (him2 : R.Le s.im (R.ofQ (mq T)))
+    {j' S' : Nat} (hs' : ZStrip j' s) (hS' : R.Le (norm s) (R.ofQ (mq S'))) :
+    R.Le (R.ofQ (invSucc (stepK (iterK 11 (Az j (T + 1)) (64 * m + 65)) (Az j (T + 1)) 1)))
+      (norm (zeta1 j' S' s hs' hS')) := by
+  obtain ⟨y, J, hy, hy2, hJb, hrange, hs, hsJ⟩ := upper_read h0 hm T hre hre2 him him2
   have hc := zeta_chain_poly hz hj h0 h1 hm hy hy2 J hrange hs hsJ hs' hS'
   exact R.le_trans (R.ofQ_le (invSucc_anti (stepK_mono _ _ (iterK_mono 11 _ (Nat.mul_pos (by omega) (by omega))
     hJb)))) hc
