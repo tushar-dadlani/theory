@@ -43,6 +43,29 @@ def ZeroFreeHalfPlane (σ0 : R) : Prop :=
   ∀ (j S : Nat) (s : Cx) (hs : ZStrip j s) (hS : R.Le (norm s) (R.ofQ (mq S))) (m : Nat),
     R.Le (σ0 + R.ofQ (invSucc m)) s.re → ∃ k, R.Le (R.ofQ (invSucc k)) (norm (zeta1 j S s hs hS))
 
+/-- **The uniform form**: for each margin `1/(m+1)` and radius `S` one rate `k` serves the whole box
+  `Re s ≥ σ₀ + 1/(m+1)`, `‖s‖ ≤ S`. Classically the same statement; constructively stronger than the pointwise
+  `Cx.ZeroFreeHalfPlane` (passing from pointwise to uniform apartness on a compact set needs the fan theorem), and
+  it is the form any quantitative consequence needs. -/
+def ZeroFreeHalfPlaneU (σ0 : R) : Prop :=
+  ∀ m S : Nat, ∃ k : Nat, ∀ (j S' : Nat) (s : Cx) (hs : ZStrip j s) (hS' : R.Le (norm s) (R.ofQ (mq S'))),
+    R.Le (norm s) (R.ofQ (mq S)) → R.Le (σ0 + R.ofQ (invSucc m)) s.re →
+      R.Le (R.ofQ (invSucc k)) (norm (zeta1 j S' s hs hS'))
+
+theorem zfhpU_zfhp {σ0 : R} (h : ZeroFreeHalfPlaneU σ0) : ZeroFreeHalfPlane σ0 := fun j S s hs hS m hm => by
+  obtain ⟨k, hk⟩ := h m S
+  exact ⟨k, hk j S s hs hS hS hm⟩
+
+/-- **The Riemann hypothesis, uniform form**: on `Re s > 0`, `|Re s − 1/2| ≥ 1/(m+1)`, `‖s‖ ≤ S`, one rate. -/
+def RiemannHypothesisU : Prop :=
+  ∀ m S : Nat, ∃ k : Nat, ∀ (j S' : Nat) (s : Cx) (hs : ZStrip j s) (hS' : R.Le (norm s) (R.ofQ (mq S'))),
+    R.Le (norm s) (R.ofQ (mq S)) → R.Le (R.ofQ (invSucc m)) (R.abs (s.re + -R.ofQ (invSucc 1))) →
+      R.Le (R.ofQ (invSucc k)) (norm (zeta1 j S' s hs hS'))
+
+theorem rhU_rh (h : RiemannHypothesisU) : RiemannHypothesis := fun j S s hs hS m hm => by
+  obtain ⟨k, hk⟩ := h m S
+  exact ⟨k, hk j S s hs hS hS hm⟩
+
 theorem zfhp_mono {σ0 σ1 : R} (h : R.Le σ0 σ1) (hz : ZeroFreeHalfPlane σ0) : ZeroFreeHalfPlane σ1 :=
   fun j S s hs hS m hm => hz j S s hs hS m (R.le_trans (R.add_le_add h (R.le_refl _)) hm)
 

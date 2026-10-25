@@ -1836,6 +1836,10 @@ import TDLean.Constructive.CxPiLi
 -- Constructive ladder -- W380: open problems stated (zero-free half-planes, power savings, Mertens 1/2, Lindelof, primes)
 import TDLean.Constructive.CxOpen
 
+-- Constructive ladder -- W381: a Mertens bound gives the uniform zero-free half-plane, down to the real axis
+import TDLean.Constructive.CxMertensG
+import TDLean.Constructive.CxOpen
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2286,3 +2290,4 @@ import TDLean.Audit.ConstructiveWave376
 import TDLean.Audit.ConstructiveWave377
 import TDLean.Audit.ConstructiveWave379
 import TDLean.Audit.ConstructiveWave380
+import TDLean.Audit.ConstructiveWave381
