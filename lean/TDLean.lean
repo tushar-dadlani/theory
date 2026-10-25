@@ -1879,6 +1879,12 @@ import TDLean.Constructive.CxZetaLogDeriv
 -- Constructive ladder -- W395: zeta'/zeta << log T on the cover (t(T) = O(log T))
 import TDLean.Constructive.CxZetaBits
 
+-- Constructive ladder -- W396: the Perron kernel 1/s around rectangles of any width
+import TDLean.Constructive.CxPerron1
+
+-- Constructive ladder -- W397: each Dirichlet term of psi through the kernel 1/s
+import TDLean.Constructive.CxPerron1T
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2342,3 +2348,5 @@ import TDLean.Audit.ConstructiveWave392
 import TDLean.Audit.ConstructiveWave393
 import TDLean.Audit.ConstructiveWave394
 import TDLean.Audit.ConstructiveWave395
+import TDLean.Audit.ConstructiveWave396
+import TDLean.Audit.ConstructiveWave397
