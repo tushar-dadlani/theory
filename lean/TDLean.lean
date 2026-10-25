@@ -1861,6 +1861,9 @@ import TDLean.Constructive.CxLogChain2
 import TDLean.Constructive.CxRegLip
 import TDLean.Constructive.CxZetaChain
 
+-- Constructive ladder -- W390: the disk chain with the polynomial bound for zeta
+import TDLean.Constructive.CxZetaChain
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2318,3 +2321,4 @@ import TDLean.Audit.ConstructiveWave385
 import TDLean.Audit.ConstructiveWave386
 import TDLean.Audit.ConstructiveWave387
 import TDLean.Audit.ConstructiveWave389
+import TDLean.Audit.ConstructiveWave390

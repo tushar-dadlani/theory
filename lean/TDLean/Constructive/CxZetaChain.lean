@@ -215,6 +215,86 @@ theorem zeta_chain_low {σ0 : Q} (hz : ZeroFreeHalfPlaneU (R.ofQ σ0)) {m0 j Sy 
   have fin := C.chain_step _ hlo hhi hcJ hsJ
   exact R.le_of_le_of_eqv fin (norm_respects (Gz_eq hj h0 h3 hy hs hs' hS'))
 
+/-- **The chain for `(s−1)ζ`, with any bound `A` for `|G|` on the strip piece**: under a uniform zero-free half-plane `Re s > σ₀`, at every point `s` of the strip piece
+  `σ_L ≤ Re s ≤ 3`, `|Im s − y₀| ≤ 1` (`σ_L = σ₀ + 1/(m₀+1)`) within `θR₀` of the `J`-th centre `2 − JθR₀ + iy₀`:
+  `|(s−1)ζ(s)| ≥ 1/(stepK (iterK 11 A J) A 1 + 1)`, `A = 1 + (S+5)η_B`, `S ≥ |y₀|` — independent of the apartness rate. -/
+theorem zeta_chain_gen {σ0 : Q} (hz : ZeroFreeHalfPlaneU (R.ofQ σ0)) {m0 j Sy m : Nat} {y0 : Q}
+    (hj : Q.Le (invSucc j) (σ0 + invSucc m0)) (h0 : Q.Le 0 (σ0 + invSucc m0)) (h1 : Q.Le (σ0 + invSucc m0) 1)
+    (h3 : Q.Le (σ0 + invSucc m0) 3)
+    (hm : Q.Le (mq 4 * rho m) 1) (hy : Q.Le (Q.abs y0) (mq Sy)) {A : Nat} (hA1 : 1 ≤ A)
+    (hA : ∀ w, Reg (σ0 + invSucc m0) y0 w → R.Le (norm (Gz hj h0 h3 hy w)) (R.ofQ (mq A))) (J : Nat)
+    (hrange : ∀ i, i ≤ J → Q.Le ((σ0 + invSucc m0) + mq 4 * rho m) (2 + -(mq i * (invSucc 1 * invSucc (8 * (2 * m + 1) + 7)))) ∧
+      Q.Le ((2 + -(mq i * (invSucc 1 * invSucc (8 * (2 * m + 1) + 7)))) + mq 4 * rho m) 3)
+    {s : Cx} (hs : Reg (σ0 + invSucc m0) y0 s)
+    (hsJ : R.Le (norm (s + -ctr (2 + -(mq J * (invSucc 1 * invSucc (8 * (2 * m + 1) + 7)))) y0))
+      (R.ofQ (invSucc 1 * invSucc (8 * (2 * m + 1) + 7))))
+    {j' S' : Nat} (hs' : ZStrip j' s) (hS' : R.Le (norm s) (R.ofQ (mq S'))) :
+    R.Le (R.ofQ (invSucc (stepK (iterK 11 A J) A 1)))
+      (norm (zeta1 j' S' s hs' hS')) := by
+  obtain ⟨K, hK⟩ := hz m0 (Sy + 4)
+  obtain ⟨ω, hd⟩ := zeta1_hasDerivE j (Sy + 4)
+  have hder := Gz_der hj h0 h3 hy hd
+  have low : ∀ w, Reg (σ0 + invSucc m0) y0 w → R.Le (R.ofQ (invSucc K)) (norm (Gz hj h0 h3 hy w)) := fun w _ =>
+    hK j (Sy + 4) (clR (σ0 + invSucc m0) y0 w) (clR_strip hj w) (clR_norm h0 h3 hy w) (clR_norm h0 h3 hy w)
+      (R.le_trans (R.le_of_eqv R.ofQ_add) (R.clampQ_lo _ _ _))
+  have lip : ∀ w w', Reg (σ0 + invSucc m0) y0 w → Reg (σ0 + invSucc m0) y0 w' →
+      R.Le (norm (Gz hj h0 h3 hy w + -Gz hj h0 h3 hy w'))
+        (R.ofQ (mq (0 + (1 * etaB j (Sy + 4) + (Sy + 4 + 1) * etaDB j (Sy + 4)) + 1)) * norm (w + -w')) :=
+    fun w w' hw hw' => reg_lip h0 (fun h => Gz_resp hj h0 h3 hy h)
+      (fun a b ha hb hab => deriv_lip (fun h ha => reg_resp h ha) hder (fun z _ => Gz'_bd hj h0 h3 hy z)
+        (fun h => Gz_resp hj h0 h3 hy h) ha hb hab) hw hw'
+  let C : ChainHyp := ⟨Gz hj h0 h3 hy, Gz' hj h0 h3 hy, σ0 + invSucc m0, y0, m, K,
+    0 + (1 * etaB j (Sy + 4) + (Sy + 4 + 1) * etaDB j (Sy + 4)) + 1, 0 + (1 * etaB j (Sy + 4) + (Sy + 4 + 1) * etaDB j (Sy + 4)),
+    A, ω, fun h => Gz_resp hj h0 h3 hy h, fun h => Gz'_resp hj h0 h3 hy h, hm, hA1,
+    low, lip, hA, fun w _ => Gz'_bd hj h0 h3 hy w, hder⟩
+  have hc2 : Reg (σ0 + invSucc m0) y0 (ctr 2 y0) :=
+    ⟨R.ofQ_le (Q.le_trans h1 (by decide)), R.ofQ_le (by decide), R.le_trans (R.le_of_eqv (R.eqv_trans (R.abs_respects
+      (RE.eqv [] (e1 := .add (.const y0) (.neg (.const y0))) (e2 := .const 0) fun v => by qr2)) (R.abs_of_nonneg (R.le_refl _))))
+      (R.ofQ_le (by decide))⟩
+  have hk0 : R.Le (R.ofQ (invSucc 11)) (norm (C.G (ctr 2 y0))) :=
+    R.le_of_le_of_eqv (zeta1_start (reg_edom hj h0 h3 hy hc2).1 (reg_edom hj h0 h3 hy hc2).2)
+      (norm_respects (eqv_symm (Gz_eq hj h0 h3 hy hc2 _ _)))
+  have hcJ := C.chain_low 2 hk0 J hrange J (Nat.le_succ J)
+  obtain ⟨hlo, hhi⟩ := hrange J (Nat.le_refl J)
+  have fin := C.chain_step _ hlo hhi hcJ hsJ
+  exact R.le_of_le_of_eqv fin (norm_respects (Gz_eq hj h0 h3 hy hs hs' hS'))
+
+/-- The degree bound of `Cx.zeta_poly_bound` at radius `S + 4`. -/
+abbrev Npoly (j Sy : Nat) : Nat := (2 * Kb1 (Sy + 4) * (j + 1) + 1) ^ (j + 1) + (Sy + 4)
+
+/-- **The polynomial bound** `|G| ≤ (S+5)(2(N+1) + 4(N+2) + 1)` on the strip piece at heights `y₀ ≥ 2`. -/
+theorem Gz_poly_bd {σL y0 : Q} {j Sy : Nat} (hj : Q.Le (invSucc j) σL) (h0 : Q.Le 0 σL) (h3 : Q.Le σL 3)
+    (hy : Q.Le (Q.abs y0) (mq Sy)) (hy2 : Q.Le 2 y0) {w : Cx} (hw : Reg σL y0 w) :
+    R.Le (norm (Gz hj h0 h3 hy w)) (R.ofQ (mq ((Sy + 4 + 1) * (2 * (Npoly j Sy + 1) + 4 * (Npoly j Sy + 2) + 1)))) := by
+  have e := reg_edom hj h0 h3 hy hw
+  have ht : R.Le (R.ofQ 1) (R.abs w.im) :=
+    R.le_trans (R.ofQ_le (show Q.Le 1 (y0 + -1) by
+      unfold Q.Le at *; simp only [add_num, add_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
+        show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl] at *; push_cast at *; omega))
+      (R.le_trans (im_band hw.2.2).1 (R.le_abs_self' _))
+  have zp := zeta_poly_bound e.1 e.2 (N := Npoly j Sy) (by unfold Npoly; omega) (by unfold Npoly; omega) ht
+  have eG := zeta1_eq e.1 e.2 (apart1 ht)
+  refine R.le_of_eqv_of_le (norm_respects (eqv_trans (Gz_eq hj h0 h3 hy hw e.1 e.2) (eqv_symm eG)))
+    (bd_mul (bd_add e.2 (bd_neg one_le_mq1)) zp)
+
+/-- **The chain for `(s−1)ζ` with the polynomial bound**: under `ZeroFreeHalfPlaneU σ₀`, at heights `y₀ ≥ 2`,
+  `|(s−1)ζ(s)| ≥ 1/(stepK (iterK 11 A J) A 1 + 1)` with `A = (S+5)(6N+11)`, `N = (2K₁(S+4)(j+1)+1)^{j+1} + S + 4`
+  polynomial in the height bound `S`: a lower bound `≥ S^{−C}` with `C` depending only on the number of steps. -/
+theorem zeta_chain_poly {σ0 : Q} (hz : ZeroFreeHalfPlaneU (R.ofQ σ0)) {m0 j Sy m : Nat} {y0 : Q}
+    (hj : Q.Le (invSucc j) (σ0 + invSucc m0)) (h0 : Q.Le 0 (σ0 + invSucc m0)) (h1 : Q.Le (σ0 + invSucc m0) 1)
+    (hm : Q.Le (mq 4 * rho m) 1) (hy : Q.Le (Q.abs y0) (mq Sy)) (hy2 : Q.Le 2 y0) (J : Nat)
+    (hrange : ∀ i, i ≤ J → Q.Le ((σ0 + invSucc m0) + mq 4 * rho m) (2 + -(mq i * (invSucc 1 * invSucc (8 * (2 * m + 1) + 7)))) ∧
+      Q.Le ((2 + -(mq i * (invSucc 1 * invSucc (8 * (2 * m + 1) + 7)))) + mq 4 * rho m) 3)
+    {s : Cx} (hs : Reg (σ0 + invSucc m0) y0 s)
+    (hsJ : R.Le (norm (s + -ctr (2 + -(mq J * (invSucc 1 * invSucc (8 * (2 * m + 1) + 7)))) y0))
+      (R.ofQ (invSucc 1 * invSucc (8 * (2 * m + 1) + 7))))
+    {j' S' : Nat} (hs' : ZStrip j' s) (hS' : R.Le (norm s) (R.ofQ (mq S'))) :
+    R.Le (R.ofQ (invSucc (stepK (iterK 11 ((Sy + 4 + 1) * (2 * (Npoly j Sy + 1) + 4 * (Npoly j Sy + 2) + 1)) J)
+      ((Sy + 4 + 1) * (2 * (Npoly j Sy + 1) + 4 * (Npoly j Sy + 2) + 1)) 1)))
+      (norm (zeta1 j' S' s hs' hS')) :=
+  zeta_chain_gen hz hj h0 h1 (Q.le_trans h1 (by decide)) hm hy (Nat.mul_pos (by omega) (by omega))
+    (fun w hw => Gz_poly_bd hj h0 (Q.le_trans h1 (by decide)) hy hy2 hw) J hrange hs hsJ hs' hS'
+
 end Cx
 
 end TDLean.Constructive
