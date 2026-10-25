@@ -1907,6 +1907,9 @@ import TDLean.Constructive.CxZFHRate
 -- Constructive ladder -- W404: a uniformly zero-free half-plane gives a power saving
 import TDLean.Constructive.CxZFHPS
 
+-- Constructive ladder -- W405: Hadamard's three circles as a two-radius Borel-Caratheodory inequality
+import TDLean.Constructive.CxThreeCircles
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2379,3 +2382,4 @@ import TDLean.Audit.ConstructiveWave401
 import TDLean.Audit.ConstructiveWave402
 import TDLean.Audit.ConstructiveWave403
 import TDLean.Audit.ConstructiveWave404
+import TDLean.Audit.ConstructiveWave405
