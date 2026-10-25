@@ -1925,6 +1925,12 @@ import TDLean.Constructive.CxThreeBits
 -- Constructive ladder -- W410: iterating the three-circles step along the chain
 import TDLean.Constructive.CxThreeIter
 
+-- W411: the start of the three-circles chain for (s-1)zeta(s)
+import TDLean.Constructive.CxThreeStart
+
+-- W412: the three-circles chain for (s-1)zeta(s) above height 3
+import TDLean.Constructive.CxThreeZetaUp
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2403,3 +2409,5 @@ import TDLean.Audit.ConstructiveWave407
 import TDLean.Audit.ConstructiveWave408
 import TDLean.Audit.ConstructiveWave409
 import TDLean.Audit.ConstructiveWave410
+import TDLean.Audit.ConstructiveWave411
+import TDLean.Audit.ConstructiveWave412
