@@ -1922,6 +1922,9 @@ import TDLean.Constructive.CxThreeZeta
 -- Constructive ladder -- W409: the arithmetic of the three-circles chain
 import TDLean.Constructive.CxThreeBits
 
+-- Constructive ladder -- W410: iterating the three-circles step along the chain
+import TDLean.Constructive.CxThreeIter
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2399,3 +2402,4 @@ import TDLean.Audit.ConstructiveWave406
 import TDLean.Audit.ConstructiveWave407
 import TDLean.Audit.ConstructiveWave408
 import TDLean.Audit.ConstructiveWave409
+import TDLean.Audit.ConstructiveWave410
