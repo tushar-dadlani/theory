@@ -1864,6 +1864,12 @@ import TDLean.Constructive.CxZetaChain
 -- Constructive ladder -- W390: the disk chain with the polynomial bound for zeta
 import TDLean.Constructive.CxZetaChain
 
+-- Constructive ladder -- W391: rounding to the chain's centres, the cover above height 3
+import TDLean.Constructive.CxZetaCover
+
+-- Constructive ladder -- W392: step 1, |(s-1)zeta| >= 1/(K0 + kCov(T)) on Re s >= sigma_L', |Im s| <= T
+import TDLean.Constructive.CxZetaCover
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2322,3 +2328,5 @@ import TDLean.Audit.ConstructiveWave386
 import TDLean.Audit.ConstructiveWave387
 import TDLean.Audit.ConstructiveWave389
 import TDLean.Audit.ConstructiveWave390
+import TDLean.Audit.ConstructiveWave391
+import TDLean.Audit.ConstructiveWave392
