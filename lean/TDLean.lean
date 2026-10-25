@@ -1931,6 +1931,12 @@ import TDLean.Constructive.CxThreeStart
 -- W412: the three-circles chain for (s-1)zeta(s) above height 3
 import TDLean.Constructive.CxThreeZetaUp
 
+-- W413: 1/zeta << T^eps above height 3
+import TDLean.Constructive.CxThreeEps
+
+-- W414: 1/zeta << T^eps on the strip piece
+import TDLean.Constructive.CxZetaEps
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2411,3 +2417,5 @@ import TDLean.Audit.ConstructiveWave409
 import TDLean.Audit.ConstructiveWave410
 import TDLean.Audit.ConstructiveWave411
 import TDLean.Audit.ConstructiveWave412
+import TDLean.Audit.ConstructiveWave413
+import TDLean.Audit.ConstructiveWave414
