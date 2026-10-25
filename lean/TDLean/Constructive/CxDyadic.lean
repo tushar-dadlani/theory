@@ -4,7 +4,8 @@
   * `Cx.uci_clampQ2`, `Cx.intI_piece`: a bound for `h` on `[a, b]` alone bounds `∫ₐᵇ h` (the integrand clamped to
     `[a, b]` has the same integral, `intI_congr_on`);
   * **`Cx.dyad_pos`**: if `‖h(t)‖ ≤ B/2^k` for `t ≥ 2^k`, then `‖∫₁ᵇ h‖ ≤ 4KB` for `1 ≤ b ≤ 2^K` — the piece
-    `[2^k, 2^{k+1}]` contributes at most `2B`, so the integral grows like `log b`, not like `b`.
+    `[2^k, 2^{k+1}]` contributes at most `2B`, so the integral grows like `log b`, not like `b` (the decay is needed
+    only up to an upper limit `U ≥ b`).
 
   This is what keeps the left side of the Perron contour at `x^{σ₁} log T` instead of `x^{σ₁} T`.
 
@@ -75,17 +76,19 @@ theorem p2_pred (k : Nat) : 2 ^ k - 1 + 1 = 2 ^ k := by have := Nat.one_le_two_p
 
 section
 variable {h : R → Cx} {M : Nat} {ω : Nat → Nat} (hh : UCI h M ω) (hhe : ∀ x y, R.Eqv x y → Eqv (h x) (h y))
-  {B : R} (hB0 : R.Le (R.ofQ 0) B)
-  (hdec : ∀ (k : Nat) (t : R), R.Le (R.ofQ (mq (2 ^ k))) t → R.Le (norm (h t)) (B * R.ofQ (invSucc (2 ^ k - 1))))
+  {B : R} (hB0 : R.Le (R.ofQ 0) B) {U : Q}
+  (hdec : ∀ (k : Nat) (t : R), R.Le (R.ofQ (mq (2 ^ k))) t → R.Le t (R.ofQ U) →
+    R.Le (norm (h t)) (B * R.ofQ (invSucc (2 ^ k - 1))))
   (h1 : Q.Le (Q.abs 1) (mq M))
 
 include hh hhe hB0 hdec in
 /-- One dyadic piece `[a, b] ⊆ [2^k, 2^{k+1}]` contributes at most `2B`. -/
 theorem dyad_piece (k : Nat) {a b : Q} (ha2 : Q.Le (mq (2 ^ k)) a) (hab : Q.Le a b) (hb2 : Q.Le b (mq (2 ^ (k + 1))))
-    (ha : Q.Le (Q.abs a) (mq M)) (hb : Q.Le (Q.abs b) (mq M)) :
+    (hbU : Q.Le b U) (ha : Q.Le (Q.abs a) (mq M)) (hb : Q.Le (Q.abs b) (mq M)) :
     R.Le (norm (intI h hh ha hb)) (B * R.ofQ (mq 2)) := by
   have hC := R.mul_nonneg hB0 (R.ofQ_le (invSucc_nonneg (2 ^ k - 1)))
-  have p := intI_piece hh hhe hab ha hb hC fun t ht _ => hdec k t (R.le_trans (R.ofQ_le ha2) ht)
+  have p := intI_piece hh hhe hab ha hb hC fun t ht ht' => hdec k t (R.le_trans (R.ofQ_le ha2) ht)
+    (R.le_trans ht' (R.ofQ_le hbU))
   have hq : Q.Le (invSucc (2 ^ k - 1) * Q.abs (b - a)) 1 := by
     have e := p2_pred k
     refine q_piece (2 ^ k - 1) (by rw [e]; exact ha2) hab ?_
@@ -106,37 +109,39 @@ theorem q_abs_mid {c b : Q} {M : Nat} (h0 : Q.Le 0 c) (hcb : Q.Le c b) (hb : Q.L
 
 include hh hhe hB0 hdec in
 /-- **`‖∫₁ᵇ h‖ ≤ (4K+2)B`** for `1 ≤ b ≤ 2^K`. -/
-theorem dyad_pos (K : Nat) : ∀ {b : Q} (hb1 : Q.Le 1 b) (hbK : Q.Le b (mq (2 ^ K))) (hb : Q.Le (Q.abs b) (mq M)),
+theorem dyad_pos (K : Nat) : ∀ {b : Q} (hb1 : Q.Le 1 b) (hbK : Q.Le b (mq (2 ^ K))) (hbU : Q.Le b U)
+    (hb : Q.Le (Q.abs b) (mq M)),
     R.Le (norm (intI h hh h1 hb)) (B * R.ofQ (mq (4 * K + 2))) := by
   have hmono : ∀ a c : Nat, a ≤ c → R.Le (B * R.ofQ (mq a)) (B * R.ofQ (mq c)) := fun a c h =>
     R.mul_le_mul_left' hB0 (R.ofQ_le (ofInt_le (Int.ofNat_le.mpr h)))
   induction K with
   | zero =>
-    intro b hb1 hbK hb
-    exact dyad_piece hh hhe hB0 hdec 0 (Q.le_refl _) hb1 (Q.le_trans hbK (by unfold Q.Le mq ofInt; decide)) h1 hb
+    intro b hb1 hbK hbU hb
+    exact dyad_piece hh hhe hB0 hdec 0 (Q.le_refl _) hb1 (Q.le_trans hbK (by unfold Q.Le mq ofInt; decide)) hbU h1 hb
   | succ K ih =>
-    intro b hb1 hbK hb
+    intro b hb1 hbK hbU hb
     rcases q_lt_or_le (mq (2 ^ K)) b with hlt | hle
     · rcases Nat.eq_zero_or_pos K with hK | hK
       · subst hK
-        exact R.le_trans (dyad_piece hh hhe hB0 hdec 0 (Q.le_refl _) hb1 hbK h1 hb) (hmono _ _ (by omega))
+        exact R.le_trans (dyad_piece hh hhe hB0 hdec 0 (Q.le_refl _) hb1 hbK hbU h1 hb) (hmono _ _ (by omega))
       · have hc0 : Q.Le 0 (mq (2 ^ K)) := ofInt_nonneg _
         have hcM := q_abs_mid hc0 (Q.le_of_lt hlt) hb
         have e := intI_split hh hhe h1 hcM hb (q_p2_lt K hK) hlt
-        have i1 := ih (q_one_le_p2 _) (Q.le_refl _) hcM
-        have i2 := dyad_piece hh hhe hB0 hdec K (Q.le_refl _) (Q.le_of_lt hlt) hbK hcM hb
+        have i1 := ih (q_one_le_p2 _) (Q.le_refl _) (Q.le_trans (Q.le_of_lt hlt) hbU) hcM
+        have i2 := dyad_piece hh hhe hB0 hdec K (Q.le_refl _) (Q.le_of_lt hlt) hbK hbU hcM hb
         refine R.le_of_eqv_of_le (norm_respects e) (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add i1 i2) ?_))
         refine R.le_trans (R.le_of_eqv (RE.eqv [B] (e1 := .add (.mul (.var 0) (.const (mq (4 * K + 2))))
           (.mul (.var 0) (.const (mq 2)))) (e2 := .mul (.var 0) (.const (mq (4 * K + 2 + 2)))) fun v => by
             simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))
           (hmono _ _ (by omega))
-    · exact R.le_trans (ih hb1 hle hb) (hmono _ _ (by omega))
+    · exact R.le_trans (ih hb1 hle hbU hb) (hmono _ _ (by omega))
 
 /-- **The mirror image**: `‖∫_{−b}^{−1} h‖ ≤ (4K+2)B` if `‖h(t)‖ ≤ B/2^k` for `t ≤ −2^k`. -/
 theorem dyad_neg {h : R → Cx} {M : Nat} {ω : Nat → Nat} (hh : UCI h M ω) (hhe : ∀ x y, R.Eqv x y → Eqv (h x) (h y))
     {B : R} (hB0 : R.Le (R.ofQ 0) B)
-    (hdec : ∀ (k : Nat) (t : R), R.Le t (-R.ofQ (mq (2 ^ k))) → R.Le (norm (h t)) (B * R.ofQ (invSucc (2 ^ k - 1))))
-    (h1 : Q.Le (Q.abs 1) (mq M)) (K : Nat) {b : Q} (hb1 : Q.Le 1 b) (hbK : Q.Le b (mq (2 ^ K)))
+    {U : Q} (hdec : ∀ (k : Nat) (t : R), R.Le t (-R.ofQ (mq (2 ^ k))) → R.Le (-R.ofQ U) t →
+      R.Le (norm (h t)) (B * R.ofQ (invSucc (2 ^ k - 1))))
+    (h1 : Q.Le (Q.abs 1) (mq M)) (K : Nat) {b : Q} (hb1 : Q.Le 1 b) (hbK : Q.Le b (mq (2 ^ K))) (hbU : Q.Le b U)
     (hb : Q.Le (Q.abs b) (mq M)) (hnb : Q.Le (Q.abs (-b)) (mq M)) (hn1 : Q.Le (Q.abs (-1)) (mq M)) :
     R.Le (norm (intI h hh hnb hn1)) (B * R.ofQ (mq (4 * K + 2))) := by
   have eneg : ∀ x : R, R.Eqv (R.abs (R.ofQ 0 + -x)) (R.abs x) := fun x =>
@@ -149,11 +154,12 @@ theorem dyad_neg {h : R → Cx} {M : Nat} {ω : Nat → Nat} (hh : UCI h M ω) (
         (e2 := .neg (.add (.var 0) (.neg (.var 1)))) fun v => by qr2)) (R.abs_neg_eqv _)) hxy)
   have hhe' : ∀ x y, R.Eqv x y → Eqv (h (R.ofQ 0 + -x)) (h (R.ofQ 0 + -y)) := fun x y e =>
     hhe _ _ (R.add_respects (R.eqv_refl _) (R.neg_respects e))
-  have hdec' : ∀ (k : Nat) (t : R), R.Le (R.ofQ (mq (2 ^ k))) t →
-      R.Le (norm (h (R.ofQ 0 + -t))) (B * R.ofQ (invSucc (2 ^ k - 1))) := fun k t ht =>
+  have hdec' : ∀ (k : Nat) (t : R), R.Le (R.ofQ (mq (2 ^ k))) t → R.Le t (R.ofQ U) →
+      R.Le (norm (h (R.ofQ 0 + -t))) (B * R.ofQ (invSucc (2 ^ k - 1))) := fun k t ht htU =>
     hdec k _ (R.le_trans (R.le_of_eqv (RE.eqv [t] (e1 := .add (.const 0) (.neg (.var 0))) (e2 := .neg (.var 0))
-      fun v => by qr2)) (R.neg_le_neg ht))
-  have d := dyad_pos hh' hhe' hB0 hdec' h1 K hb1 hbK hb
+      fun v => by qr2)) (R.neg_le_neg ht)) (R.le_trans (R.neg_le_neg htU) (R.le_of_eqv (RE.eqv [t]
+        (e1 := .neg (.var 0)) (e2 := .add (.const 0) (.neg (.var 0))) fun v => by qr2)))
+  have d := dyad_pos hh' hhe' hB0 hdec' h1 K hb1 hbK hbU hb
   have ha' : Q.Le (Q.abs (0 - b)) (mq M) := Q.le_of_eqv_of_le (Q.abs_respects (by
     unfold Q.Eqv; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
       show (0 : Q).den = 1 from rfl]; ring_nf)) hnb
