@@ -1898,6 +1898,9 @@ import TDLean.Constructive.CxZFHCont
 -- Constructive ladder -- W401: the sides of the Perron contour; psi in a zero-free half-plane before the numbers
 import TDLean.Constructive.CxZFHSides
 
+-- Constructive ladder -- W402: psi from a uniformly zero-free half-plane, explicit
+import TDLean.Constructive.CxZFHPsi
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2367,3 +2370,4 @@ import TDLean.Audit.ConstructiveWave398
 import TDLean.Audit.ConstructiveWave399
 import TDLean.Audit.ConstructiveWave400
 import TDLean.Audit.ConstructiveWave401
+import TDLean.Audit.ConstructiveWave402
