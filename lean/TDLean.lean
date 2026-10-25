@@ -1826,6 +1826,10 @@ import TDLean.Constructive.CxURate
 -- Constructive ladder -- W376: M(X) = O(X exp(-c sqrt(log X))), explicit
 import TDLean.Constructive.CxUMu
 
+-- Constructive ladder -- W377-378: psi - theta = O(sqrt N log^2 N); psi and theta uniformly within X exp(-c sqrt log X)
+import TDLean.Constructive.CxPsiTheta
+import TDLean.Constructive.CxThetaRate
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2273,3 +2277,4 @@ import TDLean.Audit.ConstructiveWave373
 import TDLean.Audit.ConstructiveWave374
 import TDLean.Audit.ConstructiveWave375
 import TDLean.Audit.ConstructiveWave376
+import TDLean.Audit.ConstructiveWave377
