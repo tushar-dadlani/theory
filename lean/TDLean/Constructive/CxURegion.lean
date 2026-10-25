@@ -90,7 +90,7 @@ theorem lamR_anti {M M' : Nat} (C : Nat) (h : M ≤ M') : Q.Le (lamR M' C) (lamR
 /-! ### The region -/
 
 /-- The width at height `T`. -/
-abbrev δU (a b T0 T : Nat) : Q := zδ (T0 + 2) * invSucc (MmR16 a b (T + 1))
+abbrev δU (a b T0 T : Nat) : Q := zδ (T0 + 2) * invSucc (MmR16 a b (T + 1) + zA T)
 
 /-- **The region** `[1 − δ_U, 3] × [−T, T]`. -/
 abbrev URg (a b T0 T : Nat) (s : Cx) : Prop :=
@@ -102,16 +102,23 @@ abbrev Kr (a b T : Nat) : Nat := (2 * (4 * MmR16 a b (T + 1) + 3 + 2) + 2) * 2
 /-- **The apartness constant.** -/
 abbrev KU (a b T0 T : Nat) : Nat := zrK (T0 + 2) + KLm a b T + Kr a b T
 
-theorem δU_le_z (a b T0 T : Nat) : Q.Le (δU a b T0 T) (zδ (T0 + 2)) := by
-  have h := Q.mul_le_mul (zδ_nonneg _) (Q.le_refl (zδ (T0 + 2))) (invSucc_nonneg _) (invSucc_le_one (MmR16 a b (T + 1)))
+theorem δU_le_inv (a b T0 T : Nat) : Q.Le (δU a b T0 T) (invSucc (MmR16 a b (T + 1) + zA T)) := by
+  have h := Q.mul_le_mul (zδ_nonneg (T0 + 2)) (Q.le_trans (zδ_le_eighth (T0 + 2)) (invSucc_le_one 7))
+    (invSucc_nonneg (MmR16 a b (T + 1) + zA T)) (Q.le_refl (invSucc (MmR16 a b (T + 1) + zA T)))
   refine Q.le_trans h (Q.le_of_eqv ?_)
   unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
 
-theorem δU_le_m (a b T0 T : Nat) : Q.Le (δU a b T0 T) (invSucc (MmR16 a b (T + 1))) := by
-  have h := Q.mul_le_mul (zδ_nonneg (T0 + 2)) (Q.le_trans (zδ_le_eighth (T0 + 2)) (invSucc_le_one 7))
-    (invSucc_nonneg (MmR16 a b (T + 1))) (Q.le_refl (invSucc (MmR16 a b (T + 1))))
+theorem δU_le_z (a b T0 T : Nat) : Q.Le (δU a b T0 T) (zδ (T0 + 2)) := by
+  have h := Q.mul_le_mul (zδ_nonneg _) (Q.le_refl (zδ (T0 + 2))) (invSucc_nonneg _)
+    (invSucc_le_one (MmR16 a b (T + 1) + zA T))
   refine Q.le_trans h (Q.le_of_eqv ?_)
   unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+
+theorem δU_le_m (a b T0 T : Nat) : Q.Le (δU a b T0 T) (invSucc (MmR16 a b (T + 1))) :=
+  Q.le_trans (δU_le_inv a b T0 T) (invSucc_anti (Nat.le_add_right _ _))
+
+theorem δU_le_a (a b T0 T : Nat) : Q.Le (δU a b T0 T) (invSucc (zA T)) :=
+  Q.le_trans (δU_le_inv a b T0 T) (invSucc_anti (Nat.le_add_left _ _))
 
 theorem urg_re_lo {a b T0 T : Nat} {s : Cx} (h : URg a b T0 T s) (q : Q) (hq : Q.Le q (1 + -invSucc 7)) :
     R.Le (R.ofQ q) s.re :=
