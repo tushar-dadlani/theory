@@ -1833,6 +1833,9 @@ import TDLean.Constructive.CxThetaRate
 -- Constructive ladder -- W379: pi(N) = Li(N) + O(N exp(-c sqrt log N)), explicit
 import TDLean.Constructive.CxPiLi
 
+-- Constructive ladder -- W380: open problems stated (zero-free half-planes, power savings, Mertens 1/2, Lindelof, primes)
+import TDLean.Constructive.CxOpen
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2282,3 +2285,4 @@ import TDLean.Audit.ConstructiveWave375
 import TDLean.Audit.ConstructiveWave376
 import TDLean.Audit.ConstructiveWave377
 import TDLean.Audit.ConstructiveWave379
+import TDLean.Audit.ConstructiveWave380
