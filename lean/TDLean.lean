@@ -1876,6 +1876,9 @@ import TDLean.Constructive.CxZetaLogDeriv
 -- Constructive ladder -- W394: step 2a, |G'| <= (K1 + LTn(T))|G| on the cover
 import TDLean.Constructive.CxZetaLogDeriv
 
+-- Constructive ladder -- W395: zeta'/zeta << log T on the cover (t(T) = O(log T))
+import TDLean.Constructive.CxZetaBits
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2338,3 +2341,4 @@ import TDLean.Audit.ConstructiveWave391
 import TDLean.Audit.ConstructiveWave392
 import TDLean.Audit.ConstructiveWave393
 import TDLean.Audit.ConstructiveWave394
+import TDLean.Audit.ConstructiveWave395
