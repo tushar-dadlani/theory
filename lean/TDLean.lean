@@ -1901,6 +1901,9 @@ import TDLean.Constructive.CxZFHSides
 -- Constructive ladder -- W402: psi from a uniformly zero-free half-plane, explicit
 import TDLean.Constructive.CxZFHPsi
 
+-- Constructive ladder -- W403: a zero-free half-plane gives psi(x) = x + O(x^sigma1 log^2 x)
+import TDLean.Constructive.CxZFHRate
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2371,3 +2374,4 @@ import TDLean.Audit.ConstructiveWave399
 import TDLean.Audit.ConstructiveWave400
 import TDLean.Audit.ConstructiveWave401
 import TDLean.Audit.ConstructiveWave402
+import TDLean.Audit.ConstructiveWave403
