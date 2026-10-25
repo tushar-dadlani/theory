@@ -1857,6 +1857,10 @@ import TDLean.Constructive.CxLogBC
 import TDLean.Constructive.CxLogChain
 import TDLean.Constructive.CxLogChain2
 
+-- Constructive ladder -- W389: the disk chain for (s-1)zeta in a zero-free half-plane
+import TDLean.Constructive.CxRegLip
+import TDLean.Constructive.CxZetaChain
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2313,3 +2317,4 @@ import TDLean.Audit.ConstructiveWave383
 import TDLean.Audit.ConstructiveWave385
 import TDLean.Audit.ConstructiveWave386
 import TDLean.Audit.ConstructiveWave387
+import TDLean.Audit.ConstructiveWave389

@@ -51,7 +51,7 @@ theorem q_lohi2 (x0 a : Q) (ha : Q.Le 0 a) : Q.Le (x0 + -a) (x0 + a) := by
     omega
   exact Q.add_le_add (Q.le_refl x0) (Q.le_trans hn ha)
 
-theorem clamp_near {x0 a : Q} (ha : Q.Le 0 a) (x : R) :
+theorem sq_clamp_near {x0 a : Q} (ha : Q.Le 0 a) (x : R) :
     R.Le (R.abs (R.clampQ (x0 + -a) (x0 + a) x + -R.ofQ x0)) (R.ofQ a) := by
   have lo := R.clampQ_lo (x0 + -a) (x0 + a) x
   have hi := R.clampQ_hi (q_lohi2 x0 a ha) x
@@ -65,7 +65,7 @@ theorem clamp_near {x0 a : Q} (ha : Q.Le 0 a) (x : R) :
 /-- The square lies in the `L¹`-ball of radius `2a`. -/
 theorem sqP_near (x0 y0 a : Q) (ha : Q.Le 0 a) (w : Cx) :
     R.Le (norm (sqP x0 y0 a w + -ctr x0 y0)) (R.ofQ (a + a)) :=
-  R.le_trans (R.add_le_add (clamp_near ha w.re) (clamp_near ha w.im)) (R.le_of_eqv (RE.eqv []
+  R.le_trans (R.add_le_add (sq_clamp_near ha w.re) (sq_clamp_near ha w.im)) (R.le_of_eqv (RE.eqv []
     (e1 := .add (.const a) (.const a)) (e2 := .const (a + a)) fun _ => Q.eqv_refl _))
 
 theorem clamp_fix {x0 a : Q} (ha : Q.Le 0 a) {x : R} (h : R.Le (R.abs (x + -R.ofQ x0)) (R.ofQ a)) :
