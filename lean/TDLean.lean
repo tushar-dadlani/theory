@@ -1967,6 +1967,12 @@ import TDLean.Constructive.CxLindRect
 -- W424: the convexity rectangle for zeta at 1/2 + iy0
 import TDLean.Constructive.CxLindZeta
 
+-- W425: Lindeloef at rational heights
+import TDLean.Constructive.CxLindRat
+
+-- W426: RH => Lindeloef
+import TDLean.Constructive.CxRHLindelof
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2459,3 +2465,5 @@ import TDLean.Audit.ConstructiveWave421
 import TDLean.Audit.ConstructiveWave422
 import TDLean.Audit.ConstructiveWave423
 import TDLean.Audit.ConstructiveWave424
+import TDLean.Audit.ConstructiveWave425
+import TDLean.Audit.ConstructiveWave426
