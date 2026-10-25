@@ -1819,6 +1819,10 @@ import TDLean.Constructive.CxUDeriv
 import TDLean.Constructive.CxUPsi1
 import TDLean.Constructive.CxUQ
 
+-- Constructive ladder -- W375: psi(X) = X + O(X exp(-c sqrt(log X))), explicit
+import TDLean.Constructive.CxUGrowth
+import TDLean.Constructive.CxURate
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2264,3 +2268,4 @@ import TDLean.Audit.ConstructiveWave371
 import TDLean.Audit.ConstructiveWave372
 import TDLean.Audit.ConstructiveWave373
 import TDLean.Audit.ConstructiveWave374
+import TDLean.Audit.ConstructiveWave375
