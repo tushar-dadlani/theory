@@ -1937,6 +1937,15 @@ import TDLean.Constructive.CxThreeEps
 -- W414: 1/zeta << T^eps on the strip piece
 import TDLean.Constructive.CxZetaEps
 
+-- W415
+import TDLean.Constructive.CxPerron1Mu
+
+-- W416
+import TDLean.Constructive.CxZFHMu
+
+-- W417
+import TDLean.Constructive.CxZFHMuSides
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2419,3 +2428,6 @@ import TDLean.Audit.ConstructiveWave411
 import TDLean.Audit.ConstructiveWave412
 import TDLean.Audit.ConstructiveWave413
 import TDLean.Audit.ConstructiveWave414
+import TDLean.Audit.ConstructiveWave415
+import TDLean.Audit.ConstructiveWave416
+import TDLean.Audit.ConstructiveWave417

@@ -1,0 +1,169 @@
+/-
+  TDLean.Constructive.CxPerron1Mu -- **W415: `M(x)` through the Perron kernel `1/s`**.
+
+  W398's `ψ` identity with `Λ` replaced by the signed coefficients `μ` (as W361 did for the kernel `1/(s(s+1))`):
+  each term's error carries `|μ(d+1)| ≤ 1` (`Cx.combo_genA`), so the errors sum to `Σ n^{−c} ≤ j + 2`.
+  **`Cx.mu_perron1`**: for `x = N + 3/2`, `c = 1 + 1/(j+1)` and any `Φ` equal to `Σ μ(n)n^{−s}` on the line,
+  **`‖∫ Φ(s)·x^s/s ds − 2πi M(N+1)‖ ≤ 16(W+6)/(T+1) · x^c · (j+2)`**, `W + 1 ≥ t(2N+4)`, `(T+1)² ≤ 2^t`.
+
+  Nothing here uses `Classical.choice`.
+-/
+import TDLean.Constructive.CxPerron1Psi
+import TDLean.Constructive.CxMuPerron
+import TDLean.Constructive.CxMuRate
+
+namespace TDLean.Constructive
+
+open Q
+
+set_option linter.unusedSimpArgs false
+
+namespace Cx
+
+/-- `Σ_{d ≤ K} μ(d+1) V(ℓ_d)`, as an integrand. -/
+def JKμ (N : Nat) (c : Q) (T K : Nat) (t : R) : Cx := dsum (fun d => ofR (μr (d + 1)) * pI1 (ℓh N d) c T t) K
+
+theorem JKμ_uci (N : Nat) {c : Q} (hc : Q.Lt 1 c) (hc2 : Q.Le c 2) (T : Nat) :
+    ∀ K, ∃ ω, UCI (JKμ N c T K) (pM T T) ω
+  | 0 => by
+    obtain ⟨ω, h⟩ := pI1_uci (ℓh N 0) hc hc2 T
+    exact ⟨_, puci_cmul (ofR (μr (0 + 1))) h⟩
+  | K + 1 => by
+    obtain ⟨ω1, h1⟩ := JKμ_uci N hc hc2 T K
+    obtain ⟨ω2, h2⟩ := pI1_uci (ℓh N (K + 1)) hc hc2 T
+    exact ⟨_, uci_add h1 (puci_cmul (ofR (μr (K + 1 + 1))) h2)⟩
+
+/-- The error of one term: `|μ(d+1)| · 16(W+6)/(T+1) · e^{cℓ_d}`. -/
+abbrev errTμ (N : Nat) (c : Q) (T W d : Nat) : R :=
+  R.abs (μr (d + 1)) * (R.ofQ (mq (16 * (W + 6)) * invSucc T) * R.exp (R.ofQ c * ℓh N d))
+
+theorem one_termμ (N d : Nat) {c : Q} (hc : Q.Lt 1 c) (hc2 : Q.Le c 2) (T W t : Nat)
+    (hW : t * (2 * N + 4) ≤ W + 1) (ht : (T + 1) * (T + 1) ≤ 2 ^ t) {ω : Nat → Nat}
+    (hg : UCI (fun t => ofR (μr (d + 1)) * pI1 (ℓh N d) c T t) (pM T T) ω) :
+    R.Le (norm (intI (fun t => ofR (μr (d + 1)) * pI1 (ℓh N d) c T t) hg (pI_ha T) (pI_hb T) +
+      -(c2pi * ofR (μr (d + 1) * R.ofQ (mh N d))))) (errTμ N c T W d) := by
+  obtain ⟨ω0, h0⟩ := pI1_uci (ℓh N d) hc hc2 T
+  exact combo_genA (intI_cmul (ofR (μr (d + 1))) h0 hg (pI_ha T) (pI_hb T))
+    (term1_bd N d hc hc2 T W t hW ht h0 (pI_ha T) (pI_hb T))
+
+/-- **The partial sums through the kernel `1/s`.** -/
+theorem JKμ_bd (N : Nat) {c : Q} (hc : Q.Lt 1 c) (hc2 : Q.Le c 2) (T W t : Nat)
+    (hW : t * (2 * N + 4) ≤ W + 1) (ht : (T + 1) * (T + 1) ≤ 2 ^ t) :
+    ∀ K {ω : Nat → Nat} (hg : UCI (JKμ N c T K) (pM T T) ω),
+    R.Le (norm (intI (JKμ N c T K) hg (pI_ha T) (pI_hb T) + -(c2pi * ofR (rs (fun d => μr (d + 1) * R.ofQ (mh N d)) K))))
+      (rs (errTμ N c T W) K)
+  | 0, _, hg => one_termμ N 0 hc hc2 T W t hW ht hg
+  | K + 1, _, hg => by
+    obtain ⟨ω1, h1⟩ := JKμ_uci N hc hc2 T K
+    obtain ⟨ω2, h2⟩ := pI1_uci (ℓh N (K + 1)) hc hc2 T
+    have h3 := puci_cmul (ofR (μr (K + 1 + 1))) h2
+    have hg' : UCI (fun t => JKμ N c T K t + ofR (μr (K + 1 + 1)) * pI1 (ℓh N (K + 1)) c T t) (pM T T) _ := hg
+    have e := intI_add h1 h3 hg' (pI_ha T) (pI_hb T)
+    exact step_gen e (JKμ_bd N hc hc2 T W t hW ht K h1) (one_termμ N (K + 1) hc hc2 T W t hW ht h3)
+
+/-- **The `d`-th term**: `μ(d+1)(d+1)^{−s} g(s) = μ(d+1) e^{sℓ_d}/s · i`. -/
+theorem muT_g1 (N : Nat) (c : Q) (T d : Nat) (t : R) :
+    Eqv (muT (pz c T t) d * gfac1 N c T t) (ofR (μr (d + 1)) * pI1 (ℓh N d) c T t) := by
+  unfold muT cxInt gfac1 pI1
+  exact eqv_trans (rearr1_alg _ _ _ _ _) (mul_respects (eqv_refl _)
+    (mul_respects (mul_respects (npow_ePow1 _ N d) (eqv_refl _)) (eqv_refl _)))
+
+theorem dsumμ_g1 (N : Nat) (c : Q) (T : Nat) (t : R) :
+    ∀ K, Eqv (dsum (muT (pz c T t)) K * gfac1 N c T t) (JKμ N c T K t)
+  | 0 => muT_g1 N c T 0 t
+  | K + 1 => eqv_trans (prdist_alg _ _ _) (add_respects (dsumμ_g1 N c T t K) (muT_g1 N c T (K + 1) t))
+
+theorem errTμ_le (N : Nat) (c : Q) (T W d : Nat) :
+    R.Le (errTμ N c T W d) (pB1 N c T W * R.rpowNeg (R.ofQ c) d) := by
+  have e : R.Eqv (R.exp (R.ofQ c * ℓh N d)) (R.exp (R.ofQ c * xlog N) * R.rpowNeg (R.ofQ c) d) := by
+    unfold R.rpowNeg
+    refine R.eqv_trans (R.exp_respects (R.mul_respects (R.eqv_refl _) (R.eqv_symm (ℓh_eq N d)))) ?_
+    exact R.eqv_trans (R.exp_respects (RE.eqv [xlog N, R.lnat d] (e1 := .mul (.const c) (.add (.var 0) (.neg (.var 1))))
+      (e2 := .add (.mul (.const c) (.var 0)) (.neg (.mul (.const c) (.var 1)))) fun v => by qr2)) (R.exp_add _ _)
+  have h0 : R.Le (R.ofQ 0) (R.ofQ (mq (16 * (W + 6)) * invSucc T) * R.exp (R.ofQ c * ℓh N d)) :=
+    R.mul_nonneg (R.ofQ_le (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _))) (R.exp_nonneg _)
+  refine R.le_trans (R.mul_le_mul_nonneg (abs_mu_le d) h0) (R.le_of_eqv ?_)
+  refine R.eqv_trans (R.mul_respects (R.eqv_refl _) (R.mul_respects (R.eqv_refl _) e)) ?_
+  exact RE.eqv [R.exp (R.ofQ c * xlog N), R.rpowNeg (R.ofQ c) d]
+    (e1 := .mul (.const 1) (.mul (.const (mq (16 * (W + 6)) * invSucc T)) (.mul (.var 0) (.var 1))))
+    (e2 := .mul (.mul (.const (mq (16 * (W + 6)) * invSucc T)) (.var 0)) (.var 1))
+    fun v => by qr2
+
+theorem errsumμ_bd (j N T W K : Nat) : R.Le (rs (errTμ N (cj j) T W) K) (pB1 N (cj j) T W * R.ofQ (SBM j)) := by
+  refine R.le_trans (rs_mono (fun d => errTμ_le N (cj j) T W d) K) (R.le_trans (R.le_of_eqv
+    (rs_cmul (pB1 N (cj j) T W) (fun d => R.rpowNeg (R.ofQ (cj j)) d) K)) (R.mul_le_mul_left' (pB1_nonneg _ _ _ _) ?_))
+  have h2 := rpow_sum j K
+  refine R.le_trans (rs_mono (fun d => R.le_of_eqv (rpow_cj j d)) K) (R.le_trans ?_ h2)
+  exact R.le_trans (R.le_of_eqv (RE.eqv [rs (R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc j))) K]
+    (e1 := .var 0) (e2 := .add (.var 0) (.const 0)) fun v => by qr2)) (R.add_le_add (R.le_refl _)
+      (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.rpow_nonneg _ _)))
+
+theorem mhμ_main (N : Nat) : R.Eqv (rs (fun d => μr (d + 1) * R.ofQ (mh N d)) N) (mertN N) := by
+  unfold mertN
+  refine rs_congr_le N fun d hd => ?_
+  have hm : mh N d = 1 := by unfold mh; rw [if_pos hd]
+  rw [hm]
+  exact RE.eqv [μr (d + 1)] (e1 := .mul (.var 0) (.const 1)) (e2 := .var 0) fun v => by qr2
+
+theorem mhμ_tail (N d : Nat) (h : N < d) : R.Eqv (μr (d + 1) * R.ofQ (mh N d)) (R.ofQ 0) := by
+  have hm : mh N d = 0 := by unfold mh; rw [if_neg (by omega)]
+  rw [hm]
+  exact RE.eqv [μr (d + 1)] (e1 := .mul (.var 0) (.const 0)) (e2 := .const 0) fun v => by qr2
+
+/-- **`M` through the Perron kernel `1/s`**: for `Φ` equal to `Σ μ(n)n^{−s}` on `Re s = c = 1 + 1/(j+1)`,
+`‖∫_{c−i(T+2)}^{c+i(T+2)} Φ(s) x^s/s ds − 2πi M(N+1)‖ ≤ 16(W+6)/(T+1) · x^c · (j+2)`, `x = N + 3/2`. -/
+theorem mu_perron1 (N j T W t : Nat) (hW : t * (2 * N + 4) ≤ W + 1) (ht : (T + 1) * (T + 1) ≤ 2 ^ t)
+    (Φ : R → Cx) (hΦ : ∀ t, Eqv (Φ t) (muSer j (pz (cj j) T t) (hzj j T t))) {ω : Nat → Nat}
+    (hI : UCI (fun t => Φ t * gfac1 N (cj j) T t) (pM T T) ω) :
+    R.Le (norm (intI (fun t => Φ t * gfac1 N (cj j) T t) hI (pI_ha T) (pI_hb T) + -(c2pi * ofR (mertN N))))
+      (pB1 N (cj j) T W * R.ofQ (SBM j)) := by
+  have hc := cj_gt j
+  have hc2 := cj_le2 j
+  refine le_of_small_R (C := R.ofQ (mq 2) * pgB1 N (cj j) * R.ofQ (mq (2 * T + 4)) +
+      R.ofQ (mq 2) * pgB1 N (cj j) * R.ofQ (mq (2 * T + 4)))
+    (R.add_nonneg' (R.mul_nonneg (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (pgB1_nonneg _ _)) (R.ofQ_le (ofInt_nonneg _)))
+      (R.mul_nonneg (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (pgB1_nonneg _ _)) (R.ofQ_le (ofInt_nonneg _)))) fun k => ?_
+  obtain ⟨K, hK⟩ : ∃ K, K = N + dμ 2 j k := ⟨_, rfl⟩
+  obtain ⟨ωJ, hJ⟩ := JKμ_uci N hc hc2 T K
+  have b1 := JKμ_bd N hc hc2 T W t hW ht K hJ
+  have b2 := errsumμ_bd j N T W K
+  have eR : R.Eqv (rs (fun d => μr (d + 1) * R.ofQ (mh N d)) K) (mertN N) := by
+    rw [hK]; exact R.eqv_trans (rs_tail_zero (fun d h => mhμ_tail N d h) _) (mhμ_main N)
+  have hD := uci_add hI (uci_neg hJ)
+  have eD := intI_add hI (uci_neg hJ) hD (pI_ha T) (pI_hb T)
+  have eN := intI_neg hJ (uci_neg hJ) (pI_ha T) (pI_hb T)
+  have hsp : ∀ t, R.Le (norm (dsum (muT (pz (cj j) T t)) K + -muSer j (pz (cj j) T t) (hzj j T t)))
+      (R.ofQ (invSucc k + invSucc k)) := fun t =>
+    dLim_spec (muT_dbound (hzj j T t)) k K (by rw [hK]; exact Nat.le_add_left _ _)
+  have pw : ∀ t, R.Le (R.abs t) (R.ofQ (mq (pM T T))) →
+      R.Le (norm (Φ t * gfac1 N (cj j) T t + -JKμ N (cj j) T K t)) (R.ofQ (invSucc k + invSucc k) * pgB1 N (cj j)) := by
+    intro t _
+    have e1 : Eqv (Φ t * gfac1 N (cj j) T t + -JKμ N (cj j) T K t)
+        ((Φ t + -dsum (muT (pz (cj j) T t)) K) * gfac1 N (cj j) T t) :=
+      eqv_trans (add_respects (eqv_refl _) (neg_respects (eqv_symm (dsumμ_g1 N (cj j) T t K)))) (subm_alg _ _ _)
+    have e2 : R.Le (norm (Φ t + -dsum (muT (pz (cj j) T t)) K)) (R.ofQ (invSucc k + invSucc k)) :=
+      R.le_of_eqv_of_le (R.eqv_trans (norm_respects (add_respects (hΦ t) (eqv_refl _)))
+        (norm_sub_comm _ _)) (hsp t)
+    exact R.le_of_eqv_of_le (norm_respects e1) (R.le_trans (norm_mul_le _ _)
+      (rmul_le2 e2 (gfac1_bd N hc T t) (R.ofQ_le (Q.add_nonneg (invSucc_nonneg k) (invSucc_nonneg k))) (norm_nonneg _)))
+  have b3 := intI_bound_R hD (pI_ha T) (pI_hb T) (R.mul_nonneg (R.ofQ_le (Q.add_nonneg (invSucc_nonneg k)
+    (invSucc_nonneg k))) (pgB1_nonneg _ _)) pw
+  have Wy := R.ofQ_le (wA_y T)
+  have e0 := R.mul_nonneg (R.ofQ_le (Q.add_nonneg (invSucc_nonneg k) (invSucc_nonneg k))) (pgB1_nonneg N (cj j))
+  have b3' : R.Le (norm (intI (fun t => Φ t * gfac1 N (cj j) T t) hI (pI_ha T) (pI_hb T) +
+      -intI (JKμ N (cj j) T K) hJ (pI_ha T) (pI_hb T)))
+      (R.ofQ (invSucc k + invSucc k) * pgB1 N (cj j) * R.ofQ (mq (2 * T + 4)) +
+        R.ofQ (invSucc k + invSucc k) * pgB1 N (cj j) * R.ofQ (mq (2 * T + 4))) :=
+    R.le_of_eqv_of_le (norm_respects (eqv_symm (eqv_trans eD (add_respects (eqv_refl _) eN))))
+      (R.le_trans b3 (R.add_le_add (R.mul_le_mul_left' e0 Wy) (R.mul_le_mul_left' e0 Wy)))
+  have fin := fin_gen eR b3' (R.le_trans b1 b2)
+  refine R.le_trans fin (R.add_le_add (R.le_refl _) (R.le_of_eqv ?_))
+  exact RE.eqv [pgB1 N (cj j)]
+    (e1 := .add (.mul (.mul (.const (invSucc k + invSucc k)) (.var 0)) (.const (mq (2 * T + 4))))
+      (.mul (.mul (.const (invSucc k + invSucc k)) (.var 0)) (.const (mq (2 * T + 4)))))
+    (e2 := .mul (.add (.mul (.mul (.const (mq 2)) (.var 0)) (.const (mq (2 * T + 4))))
+      (.mul (.mul (.const (mq 2)) (.var 0)) (.const (mq (2 * T + 4))))) (.const (invSucc k))) fun v => by qrp
+
+end Cx
+
+end TDLean.Constructive
