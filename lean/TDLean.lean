@@ -1946,6 +1946,15 @@ import TDLean.Constructive.CxZFHMu
 -- W417
 import TDLean.Constructive.CxZFHMuSides
 
+-- W418: M(x) from a zero-free half-plane and a bound for 1/zeta
+import TDLean.Constructive.CxZFHMuRate
+
+-- W419: 1/zeta << T^eps gives a Mertens bound
+import TDLean.Constructive.CxMuPS
+
+-- W420: RH => M(x) = O(x^(1/2+eps)), MertensHalf <=> RH
+import TDLean.Constructive.CxRHMertensHalf
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2431,3 +2440,6 @@ import TDLean.Audit.ConstructiveWave414
 import TDLean.Audit.ConstructiveWave415
 import TDLean.Audit.ConstructiveWave416
 import TDLean.Audit.ConstructiveWave417
+import TDLean.Audit.ConstructiveWave418
+import TDLean.Audit.ConstructiveWave419
+import TDLean.Audit.ConstructiveWave420
