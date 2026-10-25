@@ -1814,6 +1814,11 @@ import TDLean.Constructive.CxZFWide
 import TDLean.Constructive.CxZetaRegionW
 import TDLean.Constructive.CxURegion
 
+-- Constructive ladder -- W374: the psi_1 contour on the region sigma >= 1 - c/log T
+import TDLean.Constructive.CxUDeriv
+import TDLean.Constructive.CxUPsi1
+import TDLean.Constructive.CxUQ
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2258,3 +2263,4 @@ import TDLean.Audit.ConstructiveWave370
 import TDLean.Audit.ConstructiveWave371
 import TDLean.Audit.ConstructiveWave372
 import TDLean.Audit.ConstructiveWave373
+import TDLean.Audit.ConstructiveWave374
