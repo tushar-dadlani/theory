@@ -1853,6 +1853,10 @@ import TDLean.Constructive.CxBorelHolo
 -- Constructive ladder -- W386: the logarithm of G is bounded by the logarithm of the bound of G
 import TDLean.Constructive.CxLogBC
 
+-- Constructive ladder -- W387-388: the chain of disks, |G| bounded below polynomially in A
+import TDLean.Constructive.CxLogChain
+import TDLean.Constructive.CxLogChain2
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2308,3 +2312,4 @@ import TDLean.Audit.ConstructiveWave382
 import TDLean.Audit.ConstructiveWave383
 import TDLean.Audit.ConstructiveWave385
 import TDLean.Audit.ConstructiveWave386
+import TDLean.Audit.ConstructiveWave387
