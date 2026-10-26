@@ -2164,6 +2164,10 @@ import TDLean.Constructive.CxLem13D
 -- Selberg A6a: the rho-decomposition of Y_rho
 import TDLean.Constructive.CxRhoDec
 
+-- Selberg A6b: |Y_rho| << B_rho eta W_rho and the multiplicative bound on W_rho
+import TDLean.Constructive.CxWbound
+import TDLean.Constructive.CxYbound
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2718,3 +2722,4 @@ import TDLean.Audit.ConstructiveWave481
 import TDLean.Audit.ConstructiveWave482
 import TDLean.Audit.ConstructiveWave483
 import TDLean.Audit.ConstructiveWave484
+import TDLean.Audit.ConstructiveWave485
