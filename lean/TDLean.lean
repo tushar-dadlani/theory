@@ -2203,6 +2203,9 @@ import TDLean.Constructive.CxPlanch6
 import TDLean.Constructive.CxPlanch7
 import TDLean.Constructive.CxPlanch8
 
+-- P2 (Selberg): Plancherel inequality, final form
+import TDLean.Constructive.CxPlanch9
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2768,3 +2771,4 @@ import TDLean.Audit.ConstructiveWave492
 import TDLean.Audit.ConstructiveWave493
 import TDLean.Audit.ConstructiveWave494
 import TDLean.Audit.ConstructiveWave495
+import TDLean.Audit.ConstructiveWave496
