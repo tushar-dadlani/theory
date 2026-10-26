@@ -2181,6 +2181,9 @@ import TDLean.Constructive.CxHloc
 -- A6g (Selberg): Euler product of f_N(a)/a^2
 import TDLean.Constructive.CxEulerF
 
+-- A6h (Selberg): sum of h(rho) over rho <= Q
+import TDLean.Constructive.CxHsum
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2740,3 +2743,4 @@ import TDLean.Audit.ConstructiveWave486
 import TDLean.Audit.ConstructiveWave487
 import TDLean.Audit.ConstructiveWave488
 import TDLean.Audit.ConstructiveWave489
+import TDLean.Audit.ConstructiveWave490
