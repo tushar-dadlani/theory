@@ -2138,6 +2138,10 @@ import TDLean.Constructive.CxHardyThm
 import TDLean.Constructive.CxDirMVT
 import TDLean.Constructive.CxDirPoly
 
+-- Selberg A1-A2: multiplicative functions and the local data of zeta^(-1/2)
+import TDLean.Constructive.CxMulFun
+import TDLean.Constructive.CxMulLoc
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2686,3 +2690,4 @@ import TDLean.Audit.ConstructiveWave475
 import TDLean.Audit.ConstructiveWave476
 import TDLean.Audit.ConstructiveWave477
 import TDLean.Audit.ConstructiveWave478
+import TDLean.Audit.ConstructiveWave479
