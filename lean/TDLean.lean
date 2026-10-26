@@ -2187,6 +2187,10 @@ import TDLean.Constructive.CxHsum
 -- A6 complete (Selberg): S(eps) << eta, Titchmarsh Lemma 16
 import TDLean.Constructive.CxSbound
 
+-- P1 (Selberg): finite Schur, Gaussian on blocks
+import TDLean.Constructive.CxPlanch1
+import TDLean.Constructive.CxPlanch2
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2748,3 +2752,4 @@ import TDLean.Audit.ConstructiveWave488
 import TDLean.Audit.ConstructiveWave489
 import TDLean.Audit.ConstructiveWave490
 import TDLean.Audit.ConstructiveWave491
+import TDLean.Audit.ConstructiveWave492
