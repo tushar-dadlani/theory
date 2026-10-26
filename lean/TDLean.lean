@@ -2206,6 +2206,9 @@ import TDLean.Constructive.CxPlanch8
 -- P2 (Selberg): Plancherel inequality, final form
 import TDLean.Constructive.CxPlanch9
 
+-- P3a (Selberg): shifting interval integrals by a real amount
+import TDLean.Constructive.CxRShift
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2772,3 +2775,4 @@ import TDLean.Audit.ConstructiveWave493
 import TDLean.Audit.ConstructiveWave494
 import TDLean.Audit.ConstructiveWave495
 import TDLean.Audit.ConstructiveWave496
+import TDLean.Audit.ConstructiveWave497
