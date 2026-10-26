@@ -2043,6 +2043,9 @@ import TDLean.Constructive.CxThetaI
 -- W449 (Hardy G1): Gaussian under real imaginary shift
 import TDLean.Constructive.CxGaussReal
 
+-- W450 (Hardy G2): Fubini on a rectangle
+import TDLean.Constructive.CxFubini
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2560,3 +2563,4 @@ import TDLean.Audit.ConstructiveWave446
 import TDLean.Audit.ConstructiveWave447
 import TDLean.Audit.ConstructiveWave448
 import TDLean.Audit.ConstructiveWave449
+import TDLean.Audit.ConstructiveWave450
