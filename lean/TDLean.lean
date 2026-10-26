@@ -2046,6 +2046,9 @@ import TDLean.Constructive.CxGaussReal
 -- W450 (Hardy G2): Fubini on a rectangle
 import TDLean.Constructive.CxFubini
 
+-- W451 (Hardy G4): the kernel H on a strip box
+import TDLean.Constructive.CxHardyH
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2564,3 +2567,4 @@ import TDLean.Audit.ConstructiveWave447
 import TDLean.Audit.ConstructiveWave448
 import TDLean.Audit.ConstructiveWave449
 import TDLean.Audit.ConstructiveWave450
+import TDLean.Audit.ConstructiveWave451
