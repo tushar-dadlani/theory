@@ -1,9 +1,7 @@
 /-
   TDLean.Constructive.CxRHUniform -- **W442: the Riemann hypothesis, pointwise ⇒ uniform**.
 
-  * `Cx.fin_max`, `Cx.fin_max2`: finitely many rates `∃ k` combine into one (monotone predicates).
-  * `Cx.grid1`: every `x ∈ [a, a + I/(H+1)]` is within `2/(H+1)` of some grid point `a + i/(H+1)`, `i ≤ I`
-    (an integer floor of a rational approximation).
+  * (`Cx.fin_max2` and `Cx.grid1`, the finite covering, are in `TDLean.Constructive.CxHoloUniform`.)
   * `Cx.right_low`: `‖(s−1)ζ(s)‖ ≥ 1/12` on `Re s ≥ 2`.
   * **`Cx.rh_zfhpU`**: the pointwise Riemann hypothesis gives the uniform half-plane `Re s > 1/2`: the squares of
     `Cx.rh_local` at the grid centres `σ₀ + i·g + i(−S + l·g)` cover `{1/2 + 1/(m+1) ≤ Re s ≤ 5/2, ‖s‖ ≤ S}`, the rest of
@@ -26,102 +24,6 @@ open Q
 set_option linter.unusedSimpArgs false
 
 namespace Cx
-
-/-! ## Finitely many rates -/
-
-theorem fin_max {P : Nat → Nat → Prop} (hm : ∀ i k k', k ≤ k' → P i k → P i k') :
-    ∀ I, (∀ i, i ≤ I → ∃ k, P i k) → ∃ K, ∀ i, i ≤ I → P i K
-  | 0, h => by
-    obtain ⟨k, hk⟩ := h 0 (Nat.le_refl 0)
-    exact ⟨k, fun i hi => by rw [Nat.le_zero.1 hi]; exact hk⟩
-  | I + 1, h => by
-    obtain ⟨K, hK⟩ := fin_max hm I (fun i hi => h i (Nat.le_succ_of_le hi))
-    obtain ⟨k, hk⟩ := h (I + 1) (Nat.le_refl _)
-    refine ⟨K + k, fun i hi => ?_⟩
-    rcases Nat.lt_or_ge i (I + 1) with hlt | hge
-    · exact hm i K (K + k) (Nat.le_add_right _ _) (hK i (Nat.le_of_lt_succ hlt))
-    · rw [show i = I + 1 by omega]; exact hm _ k (K + k) (Nat.le_add_left _ _) hk
-
-theorem fin_max2 {P : Nat → Nat → Nat → Prop} (hm : ∀ i l k k', k ≤ k' → P i l k → P i l k') (I L : Nat)
-    (h : ∀ i, i ≤ I → ∀ l, l ≤ L → ∃ k, P i l k) : ∃ K, ∀ i, i ≤ I → ∀ l, l ≤ L → P i l K :=
-  fin_max (P := fun i k => ∀ l, l ≤ L → P i l k) (fun i k k' hk h l hl => hm i l k k' hk (h l hl)) I
-    (fun i hi => fin_max (P := fun l k => P i l k) (fun l k k' hk h => hm i l k k' hk h) L (h i hi))
-
-/-! ## A grid on an interval -/
-
-/-- `ofQ((q − a)(H+1)) · 1/(H+1) = ofQ q − ofQ a`. -/
-theorem grid_eqv (q a : Q) (H : Nat) : R.Eqv (R.ofQ ((q + -a) * mq (H + 1)) * R.ofQ (invSucc H)) (R.ofQ q + -R.ofQ a) :=
-  RE.eqv [] (e1 := .mul (.const ((q + -a) * mq (H + 1))) (.const (invSucc H))) (e2 := .add (.const q) (.neg (.const a)))
-    fun _ => by simp only [RE.ev]; qeq
-
-/-- From `n ≤ (q − a)(H+1)`: `a + n/(H+1) ≤ q`. -/
-theorem grid_lo {q a : Q} {H : Nat} {n : Q} (h : Q.Le n ((q + -a) * mq (H + 1))) :
-    R.Le (R.ofQ (a + n * invSucc H)) (R.ofQ q) := by
-  have h1 := R.mul_le_mul_nonneg (R.ofQ_le h) (R.ofQ_le (invSucc_nonneg H)) |> fun h => R.le_trans h (R.le_of_eqv (grid_eqv q a H))
-  refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (a + n * invSucc H)) (e2 := .add (.const a) (.mul (.const n) (.const (invSucc H))))
-    fun _ => Q.eqv_refl _)) (R.le_trans (R.add_le_add (R.le_refl _) h1) (R.le_of_eqv ?_))
-  exact RE.eqv [] (e1 := .add (.const a) (.add (.const q) (.neg (.const a)))) (e2 := .const q) fun _ => by simp only [RE.ev]; qeq
-
-/-- From `(q − a)(H+1) ≤ n`: `q ≤ a + n/(H+1)`. -/
-theorem grid_hi {q a : Q} {H : Nat} {n : Q} (h : Q.Le ((q + -a) * mq (H + 1)) n) :
-    R.Le (R.ofQ q) (R.ofQ (a + n * invSucc H)) := by
-  have h1 := R.mul_le_mul_nonneg (R.ofQ_le h) (R.ofQ_le (invSucc_nonneg H)) |> fun h => R.le_trans (R.le_of_eqv (R.eqv_symm (grid_eqv q a H))) h
-  refine R.le_trans (R.le_of_eqv ?_) (R.le_trans (R.add_le_add (R.le_refl _) h1) (R.le_of_eqv (RE.eqv []
-    (e1 := .add (.const a) (.mul (.const n) (.const (invSucc H)))) (e2 := .const (a + n * invSucc H)) fun _ => Q.eqv_refl _)))
-  exact RE.eqv [] (e1 := .const q) (e2 := .add (.const a) (.add (.const q) (.neg (.const a)))) fun _ => by simp only [RE.ev]; qeq
-
-/-- The integer floor of a rational: `⌊r⌋ ≤ r < ⌊r⌋ + 1`. -/
-theorem qfloor_spec (r : Q) : Q.Le (ofInt (r.num / (r.den : Int))) r ∧ Q.Lt r (ofInt (r.num / (r.den : Int) + 1)) := by
-  have hd : (0 : Int) < r.den := Int.ofNat_lt.mpr r.den_pos
-  constructor
-  · unfold Q.Le ofInt; simp only; have := Int.ediv_mul_le r.num (by omega : (r.den : Int) ≠ 0); push_cast; omega
-  · unfold Q.Lt ofInt; simp only; have := Int.lt_ediv_add_one_mul_self r.num hd; push_cast; omega
-
-theorem grid_tau (H : Nat) : Q.Le (invSucc (2 * H + 1)) (invSucc H) := invSucc_anti (by omega)
-
-theorem lem_lo {x : R} {σ c b : Q} (hq : R.Le (R.ofQ b) x) (h : Q.Le (σ + -c) b) : R.Le (R.ofQ σ + -R.ofQ c) x :=
-  R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .add (.const σ) (.neg (.const c))) (e2 := .const (σ + -c)) fun _ => Q.eqv_refl _))
-    (R.le_trans (R.ofQ_le h) hq)
-
-theorem lem_hi {x : R} {σ c b : Q} (hq : R.Le x (R.ofQ b)) (h : Q.Le b (σ + c)) : R.Le x (R.ofQ σ + R.ofQ c) :=
-  R.le_trans hq (R.le_trans (R.ofQ_le h) (R.le_of_eqv (RE.eqv [] (e1 := .const (σ + c)) (e2 := .add (.const σ) (.const c))
-    fun _ => Q.eqv_refl _)))
-
-/-- **A grid on an interval**: every `x ∈ [a, a + I/(H+1)]` is within `2/(H+1)` of a grid point. -/
-theorem grid1 {x : R} {a : Q} {H I : Nat} (h1 : R.Le (R.ofQ a) x) (h2 : R.Le x (R.ofQ (a + mq I * invSucc H))) :
-    ∃ i, i ≤ I ∧ R.Le (R.abs (x + -R.ofQ (a + mq i * invSucc H))) (R.ofQ (invSucc H + invSucc H)) := by
-  have hq1 := seq_hi' x (2 * H + 1)
-  have hq2 := seq_lo' x (2 * H + 1)
-  generalize x.seq (2 * H + 1) = q at hq1 hq2
-  obtain ⟨hf1, hf2⟩ := qfloor_spec ((q + -a) * mq (H + 1))
-  generalize ((q + -a) * mq (H + 1)).num / (((q + -a) * mq (H + 1)).den : Int) = f at hf1 hf2
-  have ht := grid_tau H
-  have hg0 := invSucc_nonneg H
-  have h2g : Q.Le (invSucc (2 * H + 1)) (invSucc H + invSucc H) := Q.le_trans ht (Q.le_add_of_nonneg_right hg0)
-  rcases Int.lt_or_le f 0 with hneg | hpos
-  · -- below the first point
-    have hr : Q.Le ((q + -a) * mq (H + 1)) (mq 0) :=
-      Q.le_trans (Q.le_of_lt hf2) (by unfold Q.Le mq ofInt; simp only; push_cast; omega)
-    have hqa := R.ofQ_le_reflect (grid_hi hr)
-    refine ⟨0, Nat.zero_le _, abs_win (c' := invSucc (2 * H + 1)) (lem_lo h1 ?_) (lem_hi hq1 (Q.add_le_add hqa (Q.le_refl _))) h2g⟩
-    exact Q.le_of_eqv_of_le (a := a + -(invSucc H + invSucc H)) (by qeq) (Q.le_trans (qadd_l a (qneg_nonpos (Q.add_nonneg hg0 hg0)))
-      (Q.le_of_le_of_eqv (Q.le_refl _) (show Q.Eqv (a + 0) a by qeq)))
-  · obtain ⟨n, rfl⟩ : ∃ n : Nat, f = (n : Int) := ⟨f.toNat, by omega⟩
-    rcases Nat.lt_or_ge I n with hbig | hle
-    · -- beyond the last point: impossible
-      exfalso
-      have hI : Q.Le (mq (I + 1)) ((q + -a) * mq (H + 1)) := Q.le_trans (ofInt_le (by omega)) hf1
-      have hl := R.ofQ_le_reflect (grid_lo hI)
-      have hx := R.ofQ_le_reflect (R.le_trans hq2 h2)
-      have hc := Q.le_trans (Q.add_le_add hl (Q.le_refl (-invSucc (2 * H + 1)))) hx
-      have e : Q.Eqv (a + mq (I + 1) * invSucc H + -invSucc (2 * H + 1)) ((a + mq I * invSucc H) + invSucc (2 * H + 1)) := by qeq
-      exact Q.lt_irrefl _ (Q.lt_of_lt_of_le (Q.lt_add_of_pos (invSucc_pos' (2 * H + 1))) (Q.le_of_eqv_of_le e hc))
-    · have hl := R.ofQ_le_reflect (grid_lo hf1)
-      have hh := R.ofQ_le_reflect (grid_hi (Q.le_of_lt hf2))
-      refine ⟨n, hle, abs_win (c' := invSucc H + invSucc (2 * H + 1)) (lem_lo hq2 ?_) (lem_hi hq1 ?_) (Q.add_le_add (Q.le_refl _) ht)⟩
-      · exact Q.le_trans (qadd_l _ (qneg_mono h2g)) (Q.add_le_add hl (Q.le_refl _))
-      · exact Q.le_trans (Q.add_le_add hh (Q.le_refl _)) (Q.le_of_eqv_of_le (Q.eqv_refl _) (Q.le_of_le_of_eqv (Q.le_refl _)
-          (by unfold ofInt; qeq)))
 
 /-! ## The right half -/
 

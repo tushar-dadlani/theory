@@ -2022,6 +2022,9 @@ import TDLean.Constructive.CxRHLocal
 -- W442 RH pointwise iff uniform
 import TDLean.Constructive.CxRHUniform
 
+-- W443 holomorphic pointwise to uniform library
+import TDLean.Constructive.CxHoloUniform
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2532,3 +2535,4 @@ import TDLean.Audit.ConstructiveWave439
 import TDLean.Audit.ConstructiveWave440
 import TDLean.Audit.ConstructiveWave441
 import TDLean.Audit.ConstructiveWave442
+import TDLean.Audit.ConstructiveWave443
