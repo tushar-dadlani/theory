@@ -1,7 +1,7 @@
 /-
   TDLean.Constructive.CxRHLocal -- **W441: pointwise RH gives a uniform rate on a small square**.
 
-  Around a rational centre `z₀ = σ + iy₀` with `1/2 + 1/(m+1) ≤ σ ≤ 2`, take `G = (s−1)ζ` made total on the strip piece
+  Around a rational centre `z₀ = σ + iy₀` with `1/2 + 1/(m+1) ≤ σ ≤ 5/2`, take `G = (s−1)ζ` made total on the strip piece
   `Reg(σ_L, y₀)`, `σ_L = 1/2 + 1/(2m+2)` (`Cx.Gz`), and the Taylor disc of index `m' = 8m + 7`, which lies in it
   (`Cx.db_reg`).  `G` is differentiable there with bounded derivative (`Cx.Gz_der`), hence uniformly continuous on the
   disc (`Cx.gz_uc`).  The pointwise Riemann hypothesis gives `‖G(z₀)‖ ≥ 1/(z+1)` for some `z`, and apartness at every
@@ -30,8 +30,10 @@ abbrev lh (m : Nat) : Q := q15 * invSucc (16 * (8 * m + 7) + 15)
 theorem q4rho (m : Nat) : Q.Eqv (mq 4 * rho (8 * m + 7)) (invSucc (2 * m + 1)) := by
   unfold rho; qeq
 
+def rq52 : Q := ⟨5, 2, by decide⟩
+
 /-- **The Taylor disc lies in the strip piece.** -/
-theorem db_reg {m : Nat} {σ y0 : Q} (hσ1 : Q.Le (invSucc 1 + invSucc m) σ) (hσ2 : Q.Le σ 2) {w : Cx}
+theorem db_reg {m : Nat} {σ y0 : Q} (hσ1 : Q.Le (invSucc 1 + invSucc m) σ) (hσ2 : Q.Le σ rq52) {w : Cx}
     (hw : DB (ctr σ y0) (8 * m + 7) w) : Reg (lσL m) y0 w := by
   have hn : R.Le (norm (w + -ctr σ y0)) (R.ofQ (invSucc (2 * m + 1))) := R.le_trans hw (R.le_of_eqv (R.ofQ_eqv (q4rho m)))
   have hre : R.Le (R.abs (w.re + -R.ofQ σ)) (R.ofQ (invSucc (2 * m + 1))) := R.le_trans (abs_re_le (w + -ctr σ y0)) hn
@@ -45,7 +47,7 @@ theorem db_reg {m : Nat} {σ y0 : Q} (hσ1 : Q.Le (invSucc 1 + invSucc m) σ) (h
     exact R.le_trans (R.ofQ_le (Q.le_trans q1 q2)) (R.le_trans (R.le_of_eqv r1) (lo_absR hre))
   · refine R.le_trans (hi_absR hre) (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .add (.const σ) (.const _))
       (e2 := .const (σ + invSucc (2 * m + 1))) fun _ => Q.eqv_refl _)) (R.ofQ_le ?_))
-    exact Q.le_trans (Q.add_le_add hσ2 (invSucc_le_one _)) (by decide)
+    exact Q.le_trans (Q.add_le_add hσ2 (invSucc_anti (by omega : 1 ≤ 2 * m + 1))) (by unfold rq52 Q.Le invSucc; decide)
 
 theorem ds_db {z0 : Cx} {m : Nat} {w : Cx} (h : DS z0 m w) : DB z0 m w :=
   R.le_trans h (R.ofQ_le (by unfold Q.Le rho mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; omega))
@@ -134,7 +136,7 @@ theorem resc_im (m : Nat) (z0 s : Cx) : R.Eqv (ofR (R.ofQ (rlc m)) * (s + -z0)).
     (.mul (.const 0) (.add (.var 1) (.neg (.var 2))))) (e2 := .mul (.var 0) (.add (.var 3) (.neg (.var 4)))) fun v => by qrc
 
 /-- **Pointwise RH ⇒ one rate on a small square.** -/
-theorem rh_local (hRH : RiemannHypothesis) (m Sy : Nat) {σ y0 : Q} (hσ1 : Q.Le (invSucc 1 + invSucc m) σ) (hσ2 : Q.Le σ 2)
+theorem rh_local (hRH : RiemannHypothesis) (m Sy : Nat) {σ y0 : Q} (hσ1 : Q.Le (invSucc 1 + invSucc m) σ) (hσ2 : Q.Le σ rq52)
     (hy : Q.Le (Q.abs y0) (mq Sy)) :
     ∃ k, ∀ s : Cx, R.Le (R.abs (s.re + -R.ofQ σ)) (R.ofQ (lh m)) → R.Le (R.abs (s.im + -R.ofQ y0)) (R.ofQ (lh m)) →
       ∀ (j' S' : Nat) (hs : ZStrip j' s) (hS : R.Le (norm s) (R.ofQ (mq S'))),

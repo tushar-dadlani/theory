@@ -2019,6 +2019,9 @@ import TDLean.Constructive.CxHurHolo
 -- W441 pointwise RH on a small square
 import TDLean.Constructive.CxRHLocal
 
+-- W442 RH pointwise iff uniform
+import TDLean.Constructive.CxRHUniform
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2528,3 +2531,4 @@ import TDLean.Audit.ConstructiveWave438
 import TDLean.Audit.ConstructiveWave439
 import TDLean.Audit.ConstructiveWave440
 import TDLean.Audit.ConstructiveWave441
+import TDLean.Audit.ConstructiveWave442
