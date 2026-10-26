@@ -33,19 +33,19 @@ abbrev tmC (n : Nat) (u : Cx) : Cx := exp (-(ofR (lamN n)) * exp u)
 /-- Their derivatives `−λₙ eᵘ exp(−λₙ eᵘ)`. -/
 abbrev tdC (n : Nat) (u : Cx) : Cx := (-(ofR (lamN n)) * exp u) * tmC n u
 
-theorem lam_ge (n : Nat) : R.Le (R.ofQ (mq (2 * ((n + 1) * (n + 1))))) (lamN n) :=
+theorem lamN_ge (n : Nat) : R.Le (R.ofQ (mq (2 * ((n + 1) * (n + 1))))) (lamN n) :=
   R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq (2 * ((n + 1) * (n + 1)))))
     (e2 := .mul (.const 2) (.mul (.const (mq (n + 1))) (.const (mq (n + 1))))) fun v => by simp only [RE.ev]; qeq))
     (R.mul_le_mul_nonneg R.two_le_pi (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.ofQ_le (ofInt_nonneg _)))))
     (R.le_of_eqv (R.eqv_symm (R.exp_Lm n)))
 
-theorem lam_le (n : Nat) : R.Le (lamN n) (R.ofQ (mq (4 * ((n + 1) * (n + 1))))) :=
+theorem lamN_le (n : Nat) : R.Le (lamN n) (R.ofQ (mq (4 * ((n + 1) * (n + 1))))) :=
   R.le_trans (R.le_of_eqv (R.exp_Lm n)) (R.le_trans (R.mul_le_mul_nonneg R.pi_le_four
     (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.ofQ_le (ofInt_nonneg _))))
     (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const 4) (.mul (.const (mq (n + 1))) (.const (mq (n + 1)))))
       (e2 := .const (mq (4 * ((n + 1) * (n + 1))))) fun v => by simp only [RE.ev]; qeq)))
 
-theorem lam_nonneg (n : Nat) : R.Le (R.ofQ 0) (lamN n) := R.exp_nonneg _
+theorem lamN_nonneg (n : Nat) : R.Le (R.ofQ 0) (lamN n) := R.exp_nonneg _
 
 theorem re_negmul (a : R) (z : Cx) : R.Eqv (-(ofR a) * z).re (-(a * z.re)) :=
   RE.eqv [a, z.re, z.im] (e1 := .add (.mul (.neg (.var 0)) (.var 1)) (.neg (.mul (.neg (.const 0)) (.var 2))))
@@ -140,12 +140,12 @@ variable {D : Cx → Prop} {Kk X : Nat} (hk : ∀ u, D u → R.Le (R.ofQ (invSuc
 /-- `y = λₙκ`. -/
 abbrev yN (Kk n : Nat) : R := lamN n * R.ofQ (invSucc Kk)
 
-theorem yN_nonneg (Kk n : Nat) : R.Le (R.ofQ 0) (yN Kk n) := R.mul_nonneg (lam_nonneg n) (R.ofQ_le (invSucc_nonneg _))
+theorem yN_nonneg (Kk n : Nat) : R.Le (R.ofQ 0) (yN Kk n) := R.mul_nonneg (lamN_nonneg n) (R.ofQ_le (invSucc_nonneg _))
 
 include hk in
 theorem tmC_bd {u : Cx} (hu : D u) (n : Nat) : R.Le (norm (tmC n u)) (R.ofQ (mq 2) * R.exp (-(yN Kk n))) :=
   R.le_trans (norm_exp_le2 _) (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.exp_mono (R.le_trans
-    (R.le_of_eqv (re_negmul _ _)) (R.neg_le_neg (R.mul_le_mul_left' (lam_nonneg n) (hk u hu))))))
+    (R.le_of_eqv (re_negmul _ _)) (R.neg_le_neg (R.mul_le_mul_left' (lamN_nonneg n) (hk u hu))))))
 
 /-- `(Kk+1)·λκ = λ`. -/
 theorem yN_mul (Kk n : Nat) : R.Eqv (yN Kk n * R.ofQ (mq (Kk + 1))) (lamN n) :=
@@ -155,7 +155,7 @@ theorem yN_mul (Kk n : Nat) : R.Eqv (yN Kk n * R.ofQ (mq (Kk + 1))) (lamN n) :=
 
 /-- `2(n+1)² ≤ (Kk+1)·y`. -/
 theorem sq_le_y (Kk n : Nat) : R.Le (R.ofQ (mq (2 * ((n + 1) * (n + 1))))) (yN Kk n * R.ofQ (mq (Kk + 1))) :=
-  R.le_trans (lam_ge n) (R.le_of_eqv (R.eqv_symm (yN_mul Kk n)))
+  R.le_trans (lamN_ge n) (R.le_of_eqv (R.eqv_symm (yN_mul Kk n)))
 
 theorem inv_sq_eqv (n : Nat) : R.Eqv (R.ofQ (mq ((n + 1) * (n + 1))) * (R.ofQ (invSucc n) * R.ofQ (invSucc n))) (R.ofQ 1) :=
   RE.eqv [] (e1 := .mul (.const (mq ((n + 1) * (n + 1)))) (.mul (.const (invSucc n)) (.const (invSucc n))))
@@ -190,18 +190,18 @@ theorem tmC_dbound {u : Cx} (hu : D u) : DBound (fun n => tmC n u) (Kk + 1) 0 :=
 theorem norm_lam_exp (n : Nat) (u : Cx) : R.Eqv (norm (-(ofR (lamN n)) * exp u)) (lamN n * norm (exp u)) :=
   R.eqv_trans (norm_respects (show Eqv (-(ofR (lamN n)) * exp u) (ofR (-lamN n) * exp u) from
     mul_respects ⟨R.eqv_refl _, RE.eqv [] (e1 := .neg (.const 0)) (e2 := .const 0) fun v => by simp only [RE.ev]; decide⟩ (eqv_refl _)))
-    (R.eqv_trans (norm_ofR_mulE _ _) (R.mul_respects (R.eqv_trans (R.abs_neg_eqv _) (R.abs_of_nonneg (lam_nonneg n)))
+    (R.eqv_trans (norm_ofR_mulE _ _) (R.mul_respects (R.eqv_trans (R.abs_neg_eqv _) (R.abs_of_nonneg (lamN_nonneg n)))
       (R.eqv_refl _)))
 
 include hk hX in
 theorem lamexp_bd {u : Cx} (hu : D u) (n : Nat) : R.Le (norm (-(ofR (lamN n)) * exp u)) (lamN n * R.ofQ (mq X)) :=
-  R.le_trans (R.le_of_eqv (norm_lam_exp n u)) (R.mul_le_mul_left' (lam_nonneg n) (hX u hu))
+  R.le_trans (R.le_of_eqv (norm_lam_exp n u)) (R.mul_le_mul_left' (lamN_nonneg n) (hX u hu))
 
 include hk hX in
 /-- **`‖t_n′(u)‖ ≤ 4X(Kk+1)²/(n+1)²`.** -/
 theorem tdC_dbound {u : Cx} (hu : D u) : DBound (fun n => tdC n u) (4 * X * ((Kk + 1) * (Kk + 1))) 0 := fun n => by
   refine R.le_trans (norm_mul_le _ _) (R.le_trans (rmul_le2 (lamexp_bd hk hX hu n) (tmC_bd hk hu n)
-    (R.mul_nonneg (lam_nonneg n) (R.ofQ_le (ofInt_nonneg _))) (norm_nonneg _)) ?_)
+    (R.mul_nonneg (lamN_nonneg n) (R.ofQ_le (ofInt_nonneg _))) (norm_nonneg _)) ?_)
   refine R.le_trans (div_sq n ?_) (R.le_of_eqv (R.mul_respects (R.eqv_refl _) (R.eqv_symm (rpow2 n))))
   have h1 := exp_neg_sq (yN_nonneg Kk n)
   have h2 := sq_le_y Kk n
@@ -214,7 +214,7 @@ theorem tdC_dbound {u : Cx} (hu : D u) : DBound (fun n => tdC n u) (4 * X * ((Kk
       (e1 := .mul (.mul (.mul (.var 0) (.const (mq X))) (.mul (.const (mq 2)) (.var 1))) (.const (mq ((n + 1) * (n + 1)))))
       (e2 := .mul (.mul (.mul (.const (mq X)) (.var 1)) (.var 0)) (.const (mq (2 * ((n + 1) * (n + 1))))))
       fun v => by simp only [RE.ev]; qeq)) (R.mul_le_mul_left' ?_ h2)
-    exact R.mul_nonneg (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.exp_nonneg _)) (lam_nonneg n)
+    exact R.mul_nonneg (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.exp_nonneg _)) (lamN_nonneg n)
   refine R.le_trans hA (R.le_trans (R.le_of_eqv ?_) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg (X * ((Kk + 1) * (Kk + 1))))) h1)
     (R.le_of_eqv ?_)))
   · refine R.eqv_trans (R.mul_respects (R.mul_respects (R.eqv_refl _) (R.eqv_symm elam)) (R.eqv_refl _)) ?_
@@ -245,7 +245,7 @@ theorem tm_rem1 {u h : Cx} (hu : D u) (huh : D (u + h)) (hh : R.Le (norm h) (R.o
       (norm h * norm h * (R.exp (-yN Kk n) * (R.ofQ (mq (6 * E1 * E1 * E1)) * ((lamN n * R.ofQ (mq X)) * (lamN n * R.ofQ (mq X))) +
         R.ofQ (mq E1) * (lamN n * R.ofQ (mq X))))) := by
   have hn := norm_nonneg h
-  have ha0 : R.Le (R.ofQ 0) (lamN n * R.ofQ (mq X)) := R.mul_nonneg (lam_nonneg n) (R.ofQ_le (ofInt_nonneg _))
+  have ha0 : R.Le (R.ofQ 0) (lamN n * R.ofQ (mq X)) := R.mul_nonneg (lamN_nonneg n) (R.ofQ_le (ofInt_nonneg _))
   have hey := R.exp_nonneg (-yN Kk n)
   have hE1 := one_le_E1R
   have hE10 : R.Le (R.ofQ 0) (R.ofQ (mq E1)) := R.ofQ_le (ofInt_nonneg _)
@@ -347,7 +347,7 @@ theorem rem_coef (Kk X n : Nat) :
   have hT0 : R.Le (R.ofQ 0) (R.exp (-yN Kk n) * (R.ofQ (mq (6 * E1 * E1 * E1)) * ((lamN n * R.ofQ (mq X)) * (lamN n * R.ofQ (mq X))) +
         R.ofQ (mq E1) * (lamN n * R.ofQ (mq X)))) :=
     R.mul_nonneg (R.exp_nonneg _) (R.add_nn (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.mul_self_nonneg _))
-      (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.mul_nonneg (lam_nonneg n) (R.ofQ_le (ofInt_nonneg _)))))
+      (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.mul_nonneg (lamN_nonneg n) (R.ofQ_le (ofInt_nonneg _)))))
   refine R.le_trans (R.mul_le_mul_left' hT0 hsq) ?_
   have el := R.eqv_symm (yN_mul Kk n)
   have e : R.Eqv (R.exp (-yN Kk n) * (R.ofQ (mq (6 * E1 * E1 * E1)) * ((lamN n * R.ofQ (mq X)) * (lamN n * R.ofQ (mq X))) +
