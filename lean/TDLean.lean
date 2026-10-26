@@ -2156,6 +2156,11 @@ import TDLean.Constructive.CxLem13
 import TDLean.Constructive.CxLem13A
 import TDLean.Constructive.CxLem13U
 
+-- Selberg A5c: Lemma 13 (Perron bound for the zeta^(-1/2) sums)
+import TDLean.Constructive.CxLem13B
+import TDLean.Constructive.CxLem13C
+import TDLean.Constructive.CxLem13D
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2708,3 +2713,4 @@ import TDLean.Audit.ConstructiveWave479
 import TDLean.Audit.ConstructiveWave480
 import TDLean.Audit.ConstructiveWave481
 import TDLean.Audit.ConstructiveWave482
+import TDLean.Audit.ConstructiveWave483
