@@ -2052,6 +2052,9 @@ import TDLean.Constructive.CxHardyH
 -- W452 (Hardy G3): moving the line up
 import TDLean.Constructive.CxHardyShift
 
+-- W453 (Hardy G5): Xi in kernel form
+import TDLean.Constructive.CxHardyXi
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2572,3 +2575,4 @@ import TDLean.Audit.ConstructiveWave449
 import TDLean.Audit.ConstructiveWave450
 import TDLean.Audit.ConstructiveWave451
 import TDLean.Audit.ConstructiveWave452
+import TDLean.Audit.ConstructiveWave453
