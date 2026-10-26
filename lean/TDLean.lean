@@ -2073,6 +2073,9 @@ import TDLean.Constructive.CxCosLow
 -- W457 (Hardy G6d): E near i
 import TDLean.Constructive.CxHardyNearI
 
+-- W458 (Hardy G6e): delta near i
+import TDLean.Constructive.CxTrigSmall
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2600,3 +2603,4 @@ import TDLean.Audit.ConstructiveWave455
 import TDLean.Audit.ConstructiveWave456
 import TDLean.Audit.ConstructiveWave457a
 import TDLean.Audit.ConstructiveWave457
+import TDLean.Audit.ConstructiveWave458
