@@ -2110,6 +2110,9 @@ import TDLean.Constructive.CxHardyW
 -- W469 (Hardy G7h): clamped families
 import TDLean.Constructive.CxHardyFam
 
+-- W470 (Hardy G7i): the core inequality
+import TDLean.Constructive.CxHardyCore
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2649,3 +2652,4 @@ import TDLean.Audit.ConstructiveWave466
 import TDLean.Audit.ConstructiveWave467
 import TDLean.Audit.ConstructiveWave468
 import TDLean.Audit.ConstructiveWave469
+import TDLean.Audit.ConstructiveWave470
