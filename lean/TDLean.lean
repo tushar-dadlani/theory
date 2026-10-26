@@ -2161,6 +2161,9 @@ import TDLean.Constructive.CxLem13B
 import TDLean.Constructive.CxLem13C
 import TDLean.Constructive.CxLem13D
 
+-- Selberg A6a: the rho-decomposition of Y_rho
+import TDLean.Constructive.CxRhoDec
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2714,3 +2717,4 @@ import TDLean.Audit.ConstructiveWave480
 import TDLean.Audit.ConstructiveWave481
 import TDLean.Audit.ConstructiveWave482
 import TDLean.Audit.ConstructiveWave483
+import TDLean.Audit.ConstructiveWave484
