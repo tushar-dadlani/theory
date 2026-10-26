@@ -2119,6 +2119,9 @@ import TDLean.Constructive.CxHardyGrid
 -- W472 (Hardy G7k): from the gap to a zero
 import TDLean.Constructive.CxHardyFin
 
+-- W473 (Hardy G7l): the window
+import TDLean.Constructive.CxHardyWin
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2661,3 +2664,4 @@ import TDLean.Audit.ConstructiveWave469
 import TDLean.Audit.ConstructiveWave470
 import TDLean.Audit.ConstructiveWave471
 import TDLean.Audit.ConstructiveWave472
+import TDLean.Audit.ConstructiveWave473
