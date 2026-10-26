@@ -2079,6 +2079,9 @@ import TDLean.Constructive.CxTrigSmall
 -- W459 (Hardy G6f): exponential Gaussian tails
 import TDLean.Constructive.CxGaussTail
 
+-- W460 (Hardy G6g): Delta through the integrals
+import TDLean.Constructive.CxHardyTrans
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2608,3 +2611,4 @@ import TDLean.Audit.ConstructiveWave457a
 import TDLean.Audit.ConstructiveWave457
 import TDLean.Audit.ConstructiveWave458
 import TDLean.Audit.ConstructiveWave459
+import TDLean.Audit.ConstructiveWave460
