@@ -105,10 +105,25 @@ theorem re_exp_ge {u : Cx} (hu : sBox A y0 u) :
   exact R.le_trans (R.le_of_eqv (RE.eqv [R.ofQ (invSucc C0), R.exp u.re] (e1 := .mul (.var 0) (.var 1))
     (e2 := .mul (.var 1) (.var 0)) fun v => by qr2)) (R.mul_le_mul_left' (R.exp_nonneg _) (hcos _ hu.2.1 hu.2.2))
 
+/-- The bound of `ψ(eᵘ)` on `Re u ≥ 0`, independent of the box size. -/
+abbrev bPs0 (C0 : Nat) : Nat := (C0 + 1) * (0 + 2) + 2
+
 include hy0 hcos in
-/-- **`e^{x/2}|ψ(eᵘ)| ≤ (C₀+1)(B + 4)`** for `x = Re u ≥ 0`. -/
+/-- **`|ψ(eᵘ)| ≤ 2(C₀+1) + 2`** for `Re u ≥ 0`: there `Re eᵘ ≥ cos(Im u) ≥ 1/(C₀+1)`. -/
+theorem psiT_bd0 {u : Cx} (hu : sBox A y0 u) (hx : R.Le (R.ofQ 0) u.re) :
+    R.Le (norm (psiT A hy0 hcos u)) (R.ofQ (mq (bPs0 C0))) := by
+  have h1 : R.Le (R.ofQ 1) (R.exp u.re) := R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 1)
+    (e2 := .add (.const 1) (.const 0)) fun v => by qr2)) (R.add_le_add (R.le_refl _) hx)) (R.one_add_le_exp hx)
+  have hk : R.Le (R.ofQ (invSucc C0)) (exp u).re := R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc C0))
+    (e2 := .mul (.const (invSucc C0)) (.const 1)) fun v => by simp only [RE.ev]; qeq)) (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg _)) h1))
+    (re_exp_ge A hcos hu)
+  have h0 := tmC_dbound (D := fun z => R.Le (R.ofQ (invSucc C0)) (exp z).re) (Kk := C0) (fun _ h => h) hk
+  exact R.le_of_eqv_of_le (norm_respects (eqv_trans (psiT_eq A hy0 hcos hu) (dLim_congr _ h0 (fun _ => eqv_refl _)))) (dLim_bd h0)
+
+include hy0 hcos in
+/-- **`e^{x/2}|ψ(eᵘ)| ≤ (C₀+1)(B₀ + 4)`** for `x = Re u ≥ 0`. -/
 theorem psi_decay {u : Cx} (hu : sBox A y0 u) (hx : R.Le (R.ofQ 0) u.re) :
-    R.Le (R.exp (R.ofQ (invSucc 1) * u.re) * norm (psiT A hy0 hcos u)) (R.ofQ (mq ((C0 + 1) * (bPs A C0 + 4)))) := by
+    R.Le (R.exp (R.ofQ (invSucc 1) * u.re) * norm (psiT A hy0 hcos u)) (R.ofQ (mq ((C0 + 1) * (bPs0 C0 + 4)))) := by
   have eL := R.exp_lnat C0
   refine R.le_cases (u.re + -R.lnat C0) (fun h1 => ?_) (fun h2 => ?_)
   · have hxL : R.Le u.re (R.lnat C0) := R.le_trans (R.le_of_eqv (RE.eqv [u.re, R.lnat C0] (e1 := .var 0)
@@ -116,9 +131,9 @@ theorem psi_decay {u : Cx} (hu : sBox A y0 u) (hx : R.Le (R.ofQ 0) u.re) :
         (R.le_of_eqv (RE.eqv [R.lnat C0] (e1 := .add (.const 0) (.var 0)) (e2 := .var 0) fun v => by qr2)))
     have he : R.Le (R.exp (R.ofQ (invSucc 1) * u.re)) (R.ofQ (mq (C0 + 1))) :=
       R.le_trans (exp_half_le hx) (R.le_trans (R.exp_mono hxL) (R.le_of_eqv eL))
-    refine R.le_trans (rmul_le2 he (psiT_bd A hy0 hcos u) (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _))
+    refine R.le_trans (rmul_le2 he (psiT_bd0 A hy0 hcos hu hx) (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _))
       (R.le_trans (R.le_of_eqv (fq_mul _ _)) (R.ofQ_le ?_))
-    generalize bPs A C0 = B
+    generalize bPs0 C0 = B
     unfold Q.Le mq ofInt; simp only [mul_num, mul_den]; push_cast
     have h := Int.mul_le_mul_of_nonneg_left (show (B : Int) ≤ (B : Int) + 4 by omega) (show (0 : Int) ≤ (C0 : Int) + 1 by omega)
     simp only [Int.mul_one, Int.one_mul]; exact h
@@ -148,14 +163,14 @@ theorem psi_decay {u : Cx} (hu : sBox A y0 u) (hx : R.Le (R.ofQ 0) u.re) :
     · exact RE.eqv [R.ofQ (invSucc C0) * R.exp u.re, R.exp (-(R.ofQ (invSucc C0) * R.exp u.re))]
         (e1 := .mul (.mul (.const (mq (C0 + 1))) (.var 0)) (.mul (.mul (.const (mq 2)) (.var 1)) (.const (mq (0 + 2)))))
         (e2 := .mul (.const (mq (4 * (C0 + 1)))) (.mul (.var 1) (.var 0))) fun v => by simp only [RE.ev]; qeq
-    · generalize bPs A C0 = B
+    · generalize bPs0 C0 = B
       unfold Q.Le mq ofInt; simp only [mul_num, mul_den]; push_cast
       have h := Int.mul_le_mul_of_nonneg_left (show (4 : Int) ≤ (B : Int) + 4 by omega) (show (0 : Int) ≤ (C0 : Int) + 1 by omega)
       simp only [Int.mul_one, Int.one_mul]
       have e : 4 * ((C0 : Int) + 1) = ((C0 : Int) + 1) * 4 := by ring
       rw [e]; exact h
 
-abbrev bHD (A C0 : Nat) : Nat := 1 + 2 * ((C0 + 1) * (bPs A C0 + 4))
+abbrev bHD (A C0 : Nat) : Nat := 1 + 2 * ((C0 + 1) * (bPs0 C0 + 4))
 
 include hy0 hcos in
 /-- **`|H(u)| ≤ K e^{−Re u/4}`** for `Re u ≥ 0` in the box. -/
@@ -171,7 +186,7 @@ theorem HT_decay {u : Cx} (hu : sBox A y0 u) (hx : R.Le (R.ofQ 0) u.re) :
     exact RE.eqv [R.exp (-(R.ofQ (invSucc 3) * u.re))] (e1 := .mul (.const (invSucc 1)) (.mul (.const (mq 2)) (.var 0)))
       (e2 := .var 0) fun v => by simp only [RE.ev]; qeq
   have h2 : R.Le (norm (eq4 u * psiT A hy0 hcos u))
-      (R.ofQ (mq 2) * (R.ofQ (mq ((C0 + 1) * (bPs A C0 + 4))) * R.exp (-(R.ofQ (invSucc 3) * u.re)))) := by
+      (R.ofQ (mq 2) * (R.ofQ (mq ((C0 + 1) * (bPs0 C0 + 4))) * R.exp (-(R.ofQ (invSucc 3) * u.re)))) := by
     refine R.le_trans (norm_mul_le _ _) (R.le_trans (R.mul_le_mul_nonneg (eq4_norm_le u) (norm_nonneg _)) ?_)
     refine R.le_trans (R.le_of_eqv (R.mul_respects (R.mul_respects (R.eqv_refl _) (exp_q4_split u.re)) (R.eqv_refl _))) ?_
     refine R.le_trans (R.le_of_eqv ?_) (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.mul_le_mul_nonneg
@@ -181,9 +196,9 @@ theorem HT_decay {u : Cx} (hu : sBox A y0 u) (hx : R.Le (R.ofQ 0) u.re) :
       (e2 := .mul (.const (mq 2)) (.mul (.mul (.var 0) (.var 2)) (.var 1))) fun v => by qring
   refine R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add h1 (R.le_of_eqv_of_le (norm_neg _) h2)) (R.le_of_eqv ?_))
   exact RE.eqv [R.exp (-(R.ofQ (invSucc 3) * u.re))]
-    (e1 := .add (.var 0) (.mul (.const (mq 2)) (.mul (.const (mq ((C0 + 1) * (bPs A C0 + 4)))) (.var 0))))
+    (e1 := .add (.var 0) (.mul (.const (mq 2)) (.mul (.const (mq ((C0 + 1) * (bPs0 C0 + 4)))) (.var 0))))
     (e2 := .mul (.const (mq (bHD A C0))) (.var 0)) fun v => by
-      simp only [RE.ev]; unfold bHD; generalize bPs A C0 = B; unfold Q.Eqv mq ofInt
+      simp only [RE.ev]; unfold bHD; generalize bPs0 C0 = B; unfold Q.Eqv mq ofInt
       simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
 
 end HDecay
