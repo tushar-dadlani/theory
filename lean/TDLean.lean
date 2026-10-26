@@ -2107,6 +2107,9 @@ import TDLean.Constructive.CxHardyPB
 -- W468 (Hardy G7g): the weight bounds
 import TDLean.Constructive.CxHardyW
 
+-- W469 (Hardy G7h): clamped families
+import TDLean.Constructive.CxHardyFam
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2645,3 +2648,4 @@ import TDLean.Audit.ConstructiveWave465
 import TDLean.Audit.ConstructiveWave466
 import TDLean.Audit.ConstructiveWave467
 import TDLean.Audit.ConstructiveWave468
+import TDLean.Audit.ConstructiveWave469
