@@ -2025,6 +2025,9 @@ import TDLean.Constructive.CxRHUniform
 -- W443 holomorphic pointwise to uniform library
 import TDLean.Constructive.CxHoloUniform
 
+-- W444 identity principle from a sequence
+import TDLean.Constructive.CxSegZero
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2536,3 +2539,4 @@ import TDLean.Audit.ConstructiveWave440
 import TDLean.Audit.ConstructiveWave441
 import TDLean.Audit.ConstructiveWave442
 import TDLean.Audit.ConstructiveWave443
+import TDLean.Audit.ConstructiveWave444
