@@ -1991,6 +1991,18 @@ import TDLean.Constructive.CxGronwall
 -- W432
 import TDLean.Constructive.CxPSZFH
 
+-- W433 Rouche counting for rescaled models
+import TDLean.Constructive.CxRoucheSc
+
+-- W434 data pigeonhole
+import TDLean.Constructive.CxPigData
+
+-- W435 Hurwitz boxes
+import TDLean.Constructive.CxHurBox
+
+-- W436 Hurwitz exact zero
+import TDLean.Constructive.CxHurwitz
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2491,3 +2503,7 @@ import TDLean.Audit.ConstructiveWave429
 import TDLean.Audit.ConstructiveWave430
 import TDLean.Audit.ConstructiveWave431
 import TDLean.Audit.ConstructiveWave432
+import TDLean.Audit.ConstructiveWave433
+import TDLean.Audit.ConstructiveWave434
+import TDLean.Audit.ConstructiveWave435
+import TDLean.Audit.ConstructiveWave436
