@@ -2082,6 +2082,9 @@ import TDLean.Constructive.CxGaussTail
 -- W460 (Hardy G6g): Delta through the integrals
 import TDLean.Constructive.CxHardyTrans
 
+-- W461 (Hardy G6h): combining the family
+import TDLean.Constructive.CxHardyComb
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2612,3 +2615,4 @@ import TDLean.Audit.ConstructiveWave457
 import TDLean.Audit.ConstructiveWave458
 import TDLean.Audit.ConstructiveWave459
 import TDLean.Audit.ConstructiveWave460
+import TDLean.Audit.ConstructiveWave461
