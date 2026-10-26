@@ -2142,6 +2142,10 @@ import TDLean.Constructive.CxDirPoly
 import TDLean.Constructive.CxMulFun
 import TDLean.Constructive.CxMulLoc
 
+-- Selberg A3-A4: the Dirichlet series of zeta^(-1/2) and its Perron formula
+import TDLean.Constructive.CxAlPerron
+import TDLean.Constructive.CxAlphaSer
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2691,3 +2695,4 @@ import TDLean.Audit.ConstructiveWave476
 import TDLean.Audit.ConstructiveWave477
 import TDLean.Audit.ConstructiveWave478
 import TDLean.Audit.ConstructiveWave479
+import TDLean.Audit.ConstructiveWave480
