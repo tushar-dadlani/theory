@@ -2151,6 +2151,11 @@ import TDLean.Constructive.CxQSer
 
 -- Selberg A5a: the series over S-smooth numbers
 
+-- Selberg A5b: pointwise bounds for F_S on the Perron line
+import TDLean.Constructive.CxLem13
+import TDLean.Constructive.CxLem13A
+import TDLean.Constructive.CxLem13U
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2702,3 +2707,4 @@ import TDLean.Audit.ConstructiveWave478
 import TDLean.Audit.ConstructiveWave479
 import TDLean.Audit.ConstructiveWave480
 import TDLean.Audit.ConstructiveWave481
+import TDLean.Audit.ConstructiveWave482
