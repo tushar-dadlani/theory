@@ -192,7 +192,7 @@ theorem trans_bd (hy : Q.Le y0 2) {A' m : Nat} {y1 : Q} (hm : 3 ≤ m) (hA : A' 
       Q.Le (Q.abs (bJ α h j + bJ α h j)) y1 ∧ Q.Le (bJ α h j + bJ α h j + invSucc K) p ∧
         Q.Le p (bJ α h j + bJ α h j + mq 3 * invSucc 1 * invSucc K))
     {Ga Gf : R} (hGa : R.Le (R.ofQ 0) Ga) (hGf : R.Le (R.ofQ 0) Gf) (hGall : ∀ s, R.Le (norm (GsF E U T0 M hGP ha hb s)) Ga)
-    (hGfar : ∀ s, R.Le (R.ofQ ξ) (R.abs s) → R.Le (norm (GsF E U T0 M hGP ha hb s)) Gf) :
+    (hGfar : ∀ s, R.Le (R.ofQ ξ) (R.abs s) → R.Le (R.abs s) (R.ofQ (mq (U + 1))) → R.Le (norm (GsF E U T0 M hGP ha hb s)) Gf) :
     R.Le (norm (intI _ hW hc hd))
       (R.ofQ (mq 36) * (Gf * (R.ofQ (mq (2 ^ (n + 1))) * R.ofQ (mq (bHD A C0)))) +
         (R.ofQ (mq 4) * R.ofQ ξ) * (Ga * (R.ofQ (mq (2 ^ (n + 1))) * nearBd K))) := by
@@ -252,7 +252,7 @@ theorem trans_bd (hy : Q.Le y0 2) {A' m : Nat} {y1 : Q} (hm : 3 ≤ m) (hA : A' 
     have e := xs_eqv hUM hyU1 hyU2
     have hx0 := R.le_of_le_of_eqv (R.le_trans hξ0' a) (R.eqv_symm e)
     have hxA := hAx' _ (R.le_of_eqv_of_le (R.abs_respects e) (absU y hyU1 hyU2))
-    have hG := hGfar y (R.le_trans a (R.le_abs_self' y))
+    have hG := hGfar y (R.le_trans a (R.le_abs_self' y)) (absU y hyU1 hyU2)
     exact R.le_trans (far_mul hG (dltE_far_pos A hy0 hcos n hx0 hxA fam0) (exp_le_e0 hx0) hGf hc2 hbH) (R.le_of_eqv (mul_e0 _))
   · intro y a b
     have hyU1 : R.Le (R.ofQ (-(mq (U + 1)))) y := lowU q1U y a
@@ -260,7 +260,7 @@ theorem trans_bd (hy : Q.Le y0 2) {A' m : Nat} {y1 : Q} (hm : 3 ≤ m) (hA : A' 
     have e := xs_eqv hUM hyU1 hyU2
     have hx0 := R.le_of_eqv_of_le e (R.le_trans b (R.ofQ_le nξ0))
     have hxA := hAx _ (R.le_of_eqv_of_le (R.abs_respects e) (absU y hyU1 hyU2))
-    have hG := hGfar y (R.le_trans (le_neg_ofQ b) (negabs y))
+    have hG := hGfar y (R.le_trans (le_neg_ofQ b) (negabs y)) (absU y hyU1 hyU2)
     have hnx0 : R.Le (R.ofQ 0) (-(R.clampQ (-(mq (U + 1))) (mq (U + 1)) (clM M y))) :=
       R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 0) (e2 := .neg (.const 0)) fun v => by simp only [RE.ev]; decide))
         (R.neg_le_neg hx0)
@@ -274,7 +274,7 @@ theorem trans_bd (hy : Q.Le y0 2) {A' m : Nat} {y1 : Q} (hm : 3 ≤ m) (hA : A' 
     have hx1 := R.le_of_le_of_eqv a (R.eqv_symm e)
     have hx0 := R.le_trans (R.ofQ_le (ofInt_nonneg _)) hx1
     have hxA := hAx' _ (R.le_of_eqv_of_le (R.abs_respects e) (absU y hyU1 hyU2))
-    have hG := hGfar y (R.le_trans (R.ofQ_le (ξi i)) (R.le_trans a (R.le_abs_self' y)))
+    have hG := hGfar y (R.le_trans (R.ofQ_le (ξi i)) (R.le_trans a (R.le_abs_self' y))) (absU y hyU1 hyU2)
     exact far_mul hG (dltE_far_pos A hy0 hcos n hx0 hxA fam0) (exp_block hx1) hGf hc2 hbH
   · intro i hi y a b
     have qi : Q.Le (mq (1 + 4 * (i + 1))) (mq (U + 1)) := by unfold Q.Le mq ofInt; simp only []; push_cast; omega
@@ -284,7 +284,7 @@ theorem trans_bd (hy : Q.Le y0 2) {A' m : Nat} {y1 : Q} (hm : 3 ≤ m) (hA : A' 
     have hnx1 := le_neg_ofQ (R.le_of_eqv_of_le e b)
     have hx0 := R.le_of_eqv_of_le e (R.le_trans b (R.ofQ_le (nmq0 _)))
     have hxA := hAx _ (R.le_of_eqv_of_le (R.abs_respects e) (absU y hyU1 hyU2))
-    have hG := hGfar y (R.le_trans (R.ofQ_le (ξi i)) (R.le_trans (le_neg_ofQ b) (negabs y)))
+    have hG := hGfar y (R.le_trans (R.ofQ_le (ξi i)) (R.le_trans (le_neg_ofQ b) (negabs y))) (absU y hyU1 hyU2)
     exact far_mul hG (dltE_far_neg A hy0 hcos hy hm hA hy1 n hx0 hxA famY) (exp_block hnx1) hGf hc2 hbH
 
 end TB

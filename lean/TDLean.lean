@@ -2092,6 +2092,9 @@ import TDLean.Constructive.CxHardyBot
 import TDLean.Constructive.CxHardyGeo
 import TDLean.Constructive.CxHardyTB
 
+-- W464 (Hardy G7c): the Gaussian factor
+import TDLean.Constructive.CxHardyGs
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2625,3 +2628,4 @@ import TDLean.Audit.ConstructiveWave460
 import TDLean.Audit.ConstructiveWave461
 import TDLean.Audit.ConstructiveWave462
 import TDLean.Audit.ConstructiveWave463
+import TDLean.Audit.ConstructiveWave464
