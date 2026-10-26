@@ -2175,6 +2175,9 @@ import TDLean.Constructive.CxLocBd
 import TDLean.Constructive.CxMobR
 import TDLean.Constructive.CxSdec
 
+-- A6f (Selberg): the multiplicative weight h(rho), |J| Y^2 <= K^2 h
+import TDLean.Constructive.CxHloc
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2732,3 +2735,4 @@ import TDLean.Audit.ConstructiveWave484
 import TDLean.Audit.ConstructiveWave485
 import TDLean.Audit.ConstructiveWave486
 import TDLean.Audit.ConstructiveWave487
+import TDLean.Audit.ConstructiveWave488
