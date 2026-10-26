@@ -2128,6 +2128,9 @@ import TDLean.Constructive.CxHardyNum
 -- W475 (Hardy G7n): the concrete parameters
 import TDLean.Constructive.CxHardyPar
 
+-- W476 (Hardy G7o): the gap
+import TDLean.Constructive.CxHardyGap
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2673,3 +2676,4 @@ import TDLean.Audit.ConstructiveWave472
 import TDLean.Audit.ConstructiveWave473
 import TDLean.Audit.ConstructiveWave474
 import TDLean.Audit.ConstructiveWave475
+import TDLean.Audit.ConstructiveWave476
