@@ -2191,6 +2191,10 @@ import TDLean.Constructive.CxSbound
 import TDLean.Constructive.CxPlanch1
 import TDLean.Constructive.CxPlanch2
 
+-- P1 (Selberg): Gaussian-weighted mean square of trigonometric sums
+import TDLean.Constructive.CxPlanch3
+import TDLean.Constructive.CxPlanch4
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2753,3 +2757,4 @@ import TDLean.Audit.ConstructiveWave489
 import TDLean.Audit.ConstructiveWave490
 import TDLean.Audit.ConstructiveWave491
 import TDLean.Audit.ConstructiveWave492
+import TDLean.Audit.ConstructiveWave493
