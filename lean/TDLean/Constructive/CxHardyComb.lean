@@ -93,7 +93,8 @@ end Comb
 theorem intI_split3_bd {f : R → Cx} {M : Nat} {ω : Nat → Nat} (h : UCI f M ω) (hfe : ∀ x y, R.Eqv x y → Eqv (f x) (f y)) {W ξ : Q} (hW : Q.Le (Q.abs (-W)) (mq M))
     (hW' : Q.Le (Q.abs W) (mq M)) (hξ0 : Q.Lt 0 ξ) (hξW : Q.Lt ξ W) {B1 B2 : R} (hB1 : R.Le (R.ofQ 0) B1) (hB2 : R.Le (R.ofQ 0) B2)
     (h1 : ∀ y, R.Le (R.ofQ (-ξ)) y → R.Le y (R.ofQ ξ) → R.Le (norm (f y)) B1)
-    (h2 : ∀ y, R.Le (R.ofQ (-W)) y → R.Le y (R.ofQ W) → R.Le (norm (f y)) B2) :
+    (h2l : ∀ y, R.Le (R.ofQ (-W)) y → R.Le y (R.ofQ (-ξ)) → R.Le (norm (f y)) B2)
+    (h2r : ∀ y, R.Le (R.ofQ ξ) y → R.Le y (R.ofQ W) → R.Le (norm (f y)) B2) :
     R.Le (norm (intI f h hW hW'))
       (((B2 * R.ofQ (Q.abs (-ξ - -W)) + B2 * R.ofQ (Q.abs (-ξ - -W))) + (B1 * R.ofQ (Q.abs (ξ - -ξ)) + B1 * R.ofQ (Q.abs (ξ - -ξ)))) +
         (B2 * R.ofQ (Q.abs (W - ξ)) + B2 * R.ofQ (Q.abs (W - ξ)))) := by
@@ -114,9 +115,9 @@ theorem intI_split3_bd {f : R → Cx} {M : Nat} {ω : Nat → Nat} (h : UCI f M 
   have s1 := intI_split h hfe hW hnξ hW' l1 (Q.lt_trans l2 hξW)
   have s2 := intI_split h hfe hnξ hξ' hW' l2 hξW
   have hle : ∀ {a b : Q}, Q.Lt a b → Q.Le a b := fun h => Q.le_of_lt h
-  have bL := intI_bound_on h hW hnξ (hle l1) hB2 (fun y a b => h2 y a (R.le_trans b (R.ofQ_le (Q.le_trans (hle l2) (hle hξW)))))
+  have bL := intI_bound_on h hW hnξ (hle l1) hB2 h2l
   have bM := intI_bound_on h hnξ hξ' (hle l2) hB1 h1
-  have bR := intI_bound_on h hξ' hW' (hle hξW) hB2 (fun y a b => h2 y (R.le_trans (R.ofQ_le (Q.le_trans (hle l1) (hle l2))) a) b)
+  have bR := intI_bound_on h hξ' hW' (hle hξW) hB2 h2r
   refine R.le_of_eqv_of_le (norm_respects (eqv_trans s1 (add_respects (eqv_refl _) s2))) (R.le_trans (norm_add_le _ _)
     (R.le_trans (R.add_le_add bL (R.le_trans (norm_add_le _ _) (R.add_le_add bM bR))) (R.le_of_eqv ?_)))
   exact RE.eqv [B2 * R.ofQ (Q.abs (-ξ - -W)), B1 * R.ofQ (Q.abs (ξ - -ξ)), B2 * R.ofQ (Q.abs (W - ξ))]

@@ -2088,6 +2088,10 @@ import TDLean.Constructive.CxHardyComb
 -- W462 (Hardy G6i): the kernel integral is Xi
 import TDLean.Constructive.CxHardyBot
 
+-- W463 (Hardy G7a–b): geometric blocks and the transform-side bound
+import TDLean.Constructive.CxHardyGeo
+import TDLean.Constructive.CxHardyTB
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2620,3 +2624,4 @@ import TDLean.Audit.ConstructiveWave459
 import TDLean.Audit.ConstructiveWave460
 import TDLean.Audit.ConstructiveWave461
 import TDLean.Audit.ConstructiveWave462
+import TDLean.Audit.ConstructiveWave463
