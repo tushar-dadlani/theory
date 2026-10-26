@@ -2031,6 +2031,9 @@ import TDLean.Constructive.CxSegZero
 -- W445 theta series at complex arguments
 import TDLean.Constructive.CxThetaCx
 
+-- W446 vanishing climbs a vertical segment
+import TDLean.Constructive.CxStripZero
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2544,3 +2547,4 @@ import TDLean.Audit.ConstructiveWave442
 import TDLean.Audit.ConstructiveWave443
 import TDLean.Audit.ConstructiveWave444
 import TDLean.Audit.ConstructiveWave445
+import TDLean.Audit.ConstructiveWave446
