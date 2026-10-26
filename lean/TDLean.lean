@@ -2067,6 +2067,12 @@ import TDLean.Constructive.CxHardyLam
 -- W456 (Hardy G6c): the difference operator
 import TDLean.Constructive.CxDelta
 
+-- W457a: cos lower bound
+import TDLean.Constructive.CxCosLow
+
+-- W457 (Hardy G6d): E near i
+import TDLean.Constructive.CxHardyNearI
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2592,3 +2598,5 @@ import TDLean.Audit.ConstructiveWave454a
 import TDLean.Audit.ConstructiveWave454
 import TDLean.Audit.ConstructiveWave455
 import TDLean.Audit.ConstructiveWave456
+import TDLean.Audit.ConstructiveWave457a
+import TDLean.Audit.ConstructiveWave457
