@@ -2122,6 +2122,9 @@ import TDLean.Constructive.CxHardyFin
 -- W473 (Hardy G7l): the window
 import TDLean.Constructive.CxHardyWin
 
+-- W474 (Hardy G7m): exponentials beat polynomials, explicit constants
+import TDLean.Constructive.CxHardyNum
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2665,3 +2668,4 @@ import TDLean.Audit.ConstructiveWave470
 import TDLean.Audit.ConstructiveWave471
 import TDLean.Audit.ConstructiveWave472
 import TDLean.Audit.ConstructiveWave473
+import TDLean.Audit.ConstructiveWave474
