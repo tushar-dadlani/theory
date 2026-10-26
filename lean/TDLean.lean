@@ -2098,6 +2098,9 @@ import TDLean.Constructive.CxHardyGs
 -- W465 (Hardy G7d): real parts and the weight
 import TDLean.Constructive.CxHardyPos
 
+-- W466 (Hardy G7e): the kernel integral against Xi, pointwise
+import TDLean.Constructive.CxHardyBX
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2633,3 +2636,4 @@ import TDLean.Audit.ConstructiveWave462
 import TDLean.Audit.ConstructiveWave463
 import TDLean.Audit.ConstructiveWave464
 import TDLean.Audit.ConstructiveWave465
+import TDLean.Audit.ConstructiveWave466
