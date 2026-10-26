@@ -2195,6 +2195,9 @@ import TDLean.Constructive.CxPlanch2
 import TDLean.Constructive.CxPlanch3
 import TDLean.Constructive.CxPlanch4
 
+-- P1 (Selberg): Gaussian mean-value inequality at equally spaced nodes
+import TDLean.Constructive.CxPlanch5
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2758,3 +2761,4 @@ import TDLean.Audit.ConstructiveWave490
 import TDLean.Audit.ConstructiveWave491
 import TDLean.Audit.ConstructiveWave492
 import TDLean.Audit.ConstructiveWave493
+import TDLean.Audit.ConstructiveWave494
