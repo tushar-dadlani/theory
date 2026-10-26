@@ -2055,6 +2055,12 @@ import TDLean.Constructive.CxHardyShift
 -- W453 (Hardy G5): Xi in kernel form
 import TDLean.Constructive.CxHardyXi
 
+-- W454a: joint uniform continuity
+import TDLean.Constructive.CxUC2
+
+-- W454 (Hardy G6a): the Fubini integrand
+import TDLean.Constructive.CxHardyFG
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2576,3 +2582,5 @@ import TDLean.Audit.ConstructiveWave450
 import TDLean.Audit.ConstructiveWave451
 import TDLean.Audit.ConstructiveWave452
 import TDLean.Audit.ConstructiveWave453
+import TDLean.Audit.ConstructiveWave454a
+import TDLean.Audit.ConstructiveWave454
