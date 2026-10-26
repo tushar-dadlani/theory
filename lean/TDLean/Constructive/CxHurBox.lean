@@ -78,7 +78,7 @@ theorem hx_lt (co : Cx → R) (B S : Nat) {L : List Cx} (hL : L.length ≤ B) (b
 def hbox (B S : Nat) (L : List Cx) (hL : L.length ≤ B) (a : Cx) : Rct :=
   ⟨hx1 B S L a, hx2 B S L a, hy1 B S L a, hy2 B S L a, hx_lt _ B S hL _, hx_lt _ B S hL _⟩
 
-macro "qeq" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+macro "qeq" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; push_cast; ring))
 
 theorem qneg_mono {a b : Q} (h : Q.Le a b) : Q.Le (-b) (-a) := by
   unfold Q.Le at h ⊢; simp only [neg_num, neg_den]

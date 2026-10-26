@@ -2028,6 +2028,9 @@ import TDLean.Constructive.CxHoloUniform
 -- W444 identity principle from a sequence
 import TDLean.Constructive.CxSegZero
 
+-- W445 theta series at complex arguments
+import TDLean.Constructive.CxThetaCx
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2540,3 +2543,4 @@ import TDLean.Audit.ConstructiveWave441
 import TDLean.Audit.ConstructiveWave442
 import TDLean.Audit.ConstructiveWave443
 import TDLean.Audit.ConstructiveWave444
+import TDLean.Audit.ConstructiveWave445
