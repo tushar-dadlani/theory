@@ -2076,6 +2076,9 @@ import TDLean.Constructive.CxHardyNearI
 -- W458 (Hardy G6e): delta near i
 import TDLean.Constructive.CxTrigSmall
 
+-- W459 (Hardy G6f): exponential Gaussian tails
+import TDLean.Constructive.CxGaussTail
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2604,3 +2607,4 @@ import TDLean.Audit.ConstructiveWave456
 import TDLean.Audit.ConstructiveWave457a
 import TDLean.Audit.ConstructiveWave457
 import TDLean.Audit.ConstructiveWave458
+import TDLean.Audit.ConstructiveWave459
