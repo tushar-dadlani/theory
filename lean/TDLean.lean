@@ -2104,6 +2104,9 @@ import TDLean.Constructive.CxHardyBX
 -- W467 (Hardy G7f): the positivity bound
 import TDLean.Constructive.CxHardyPB
 
+-- W468 (Hardy G7g): the weight bounds
+import TDLean.Constructive.CxHardyW
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2641,3 +2644,4 @@ import TDLean.Audit.ConstructiveWave464
 import TDLean.Audit.ConstructiveWave465
 import TDLean.Audit.ConstructiveWave466
 import TDLean.Audit.ConstructiveWave467
+import TDLean.Audit.ConstructiveWave468
