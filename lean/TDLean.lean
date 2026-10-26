@@ -2215,6 +2215,9 @@ import TDLean.Constructive.CxKern
 -- P3c (Selberg): one pair of the mollified kernel
 import TDLean.Constructive.CxKern2
 
+-- P3d (Selberg): the whole mollified kernel and averaging
+import TDLean.Constructive.CxKern3
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2784,3 +2787,4 @@ import TDLean.Audit.ConstructiveWave496
 import TDLean.Audit.ConstructiveWave497
 import TDLean.Audit.ConstructiveWave498
 import TDLean.Audit.ConstructiveWave499
+import TDLean.Audit.ConstructiveWave500
