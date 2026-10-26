@@ -2064,6 +2064,9 @@ import TDLean.Constructive.CxHardyFG
 -- W455 (Hardy G6b): the single-beta identity
 import TDLean.Constructive.CxHardyLam
 
+-- W456 (Hardy G6c): the difference operator
+import TDLean.Constructive.CxDelta
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2588,3 +2591,4 @@ import TDLean.Audit.ConstructiveWave453
 import TDLean.Audit.ConstructiveWave454a
 import TDLean.Audit.ConstructiveWave454
 import TDLean.Audit.ConstructiveWave455
+import TDLean.Audit.ConstructiveWave456
