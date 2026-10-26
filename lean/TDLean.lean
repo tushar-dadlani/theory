@@ -2033,10 +2033,12 @@ import TDLean.Constructive.CxThetaCx
 
 -- W446 vanishing climbs a vertical segment
 import TDLean.Constructive.CxStripZero
-import TDLean.Constructive.CxThetaE
 
 -- W447 (Hardy H2c): complex theta transformation
 import TDLean.Constructive.CxThetaE
+
+-- W448 (Hardy R4): theta near i
+import TDLean.Constructive.CxThetaI
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -2553,3 +2555,4 @@ import TDLean.Audit.ConstructiveWave444
 import TDLean.Audit.ConstructiveWave445
 import TDLean.Audit.ConstructiveWave446
 import TDLean.Audit.ConstructiveWave447
+import TDLean.Audit.ConstructiveWave448
