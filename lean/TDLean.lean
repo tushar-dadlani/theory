@@ -2171,6 +2171,10 @@ import TDLean.Constructive.CxYbound
 -- A6d (Selberg): local double sums, W_ρ multiplicative bound
 import TDLean.Constructive.CxLocBd
 
+-- A6e (Selberg): Moebius inversion of real divisor functions, S(eps) = sum J Y^2
+import TDLean.Constructive.CxMobR
+import TDLean.Constructive.CxSdec
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2727,3 +2731,4 @@ import TDLean.Audit.ConstructiveWave483
 import TDLean.Audit.ConstructiveWave484
 import TDLean.Audit.ConstructiveWave485
 import TDLean.Audit.ConstructiveWave486
+import TDLean.Audit.ConstructiveWave487
