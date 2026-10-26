@@ -2212,6 +2212,9 @@ import TDLean.Constructive.CxRShift
 -- P3b (Selberg): Hardy kernel on a horizontal line, extending intervals
 import TDLean.Constructive.CxKern
 
+-- P3c (Selberg): one pair of the mollified kernel
+import TDLean.Constructive.CxKern2
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2780,3 +2783,4 @@ import TDLean.Audit.ConstructiveWave495
 import TDLean.Audit.ConstructiveWave496
 import TDLean.Audit.ConstructiveWave497
 import TDLean.Audit.ConstructiveWave498
+import TDLean.Audit.ConstructiveWave499
