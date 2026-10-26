@@ -2016,6 +2016,9 @@ import TDLean.Constructive.CxHoloBudget
 -- W440 pointwise to uniform near a point
 import TDLean.Constructive.CxHurHolo
 
+-- W441 pointwise RH on a small square
+import TDLean.Constructive.CxRHLocal
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2524,3 +2527,4 @@ import TDLean.Audit.ConstructiveWave437
 import TDLean.Audit.ConstructiveWave438
 import TDLean.Audit.ConstructiveWave439
 import TDLean.Audit.ConstructiveWave440
+import TDLean.Audit.ConstructiveWave441
