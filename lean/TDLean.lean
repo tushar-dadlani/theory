@@ -2049,6 +2049,9 @@ import TDLean.Constructive.CxFubini
 -- W451 (Hardy G4): the kernel H on a strip box
 import TDLean.Constructive.CxHardyH
 
+-- W452 (Hardy G3): moving the line up
+import TDLean.Constructive.CxHardyShift
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2568,3 +2571,4 @@ import TDLean.Audit.ConstructiveWave448
 import TDLean.Audit.ConstructiveWave449
 import TDLean.Audit.ConstructiveWave450
 import TDLean.Audit.ConstructiveWave451
+import TDLean.Audit.ConstructiveWave452
