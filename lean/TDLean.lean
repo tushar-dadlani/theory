@@ -2085,6 +2085,9 @@ import TDLean.Constructive.CxHardyTrans
 -- W461 (Hardy G6h): combining the family
 import TDLean.Constructive.CxHardyComb
 
+-- W462 (Hardy G6i): the kernel integral is Xi
+import TDLean.Constructive.CxHardyBot
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2616,3 +2619,4 @@ import TDLean.Audit.ConstructiveWave458
 import TDLean.Audit.ConstructiveWave459
 import TDLean.Audit.ConstructiveWave460
 import TDLean.Audit.ConstructiveWave461
+import TDLean.Audit.ConstructiveWave462
