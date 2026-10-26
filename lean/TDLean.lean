@@ -2146,6 +2146,11 @@ import TDLean.Constructive.CxMulLoc
 import TDLean.Constructive.CxAlPerron
 import TDLean.Constructive.CxAlphaSer
 
+-- Selberg A5a: the series over S-smooth numbers
+import TDLean.Constructive.CxQSer
+
+-- Selberg A5a: the series over S-smooth numbers
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2696,3 +2701,4 @@ import TDLean.Audit.ConstructiveWave477
 import TDLean.Audit.ConstructiveWave478
 import TDLean.Audit.ConstructiveWave479
 import TDLean.Audit.ConstructiveWave480
+import TDLean.Audit.ConstructiveWave481
