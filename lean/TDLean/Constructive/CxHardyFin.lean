@@ -158,7 +158,7 @@ theorem hardy_of_gap {A' m : Nat} {y1 : Q} (hm : 3 ≤ m) (hA : A' + 1 ≤ A) (h
         have q := R.ofQ_le_reflect h1
         unfold Q.Lt at hc0; unfold Q.Le at q
         simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl] at hc0 q
-        omega
+        exact absurd q (by omega)
   · exfalso
     have core := hardy_core A hy0 hcos hy hm hA hy1 hy10 hEN hTM hUA hUL ha hb hc hd h0 hβ0 n hK hN hp hξ0 hξ1 hξ hfam hσ
       h2 h3 ha1 hb1 ha10 l12 l23 l34 l45 l56 hT1 hh2 (Q.le_of_lt hc0) hXQ hwin

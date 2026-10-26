@@ -10,8 +10,7 @@ import TDLean.Constructive.CxThetaI
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.Cx.split_eo' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.split_eo' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.split_eo
 
@@ -19,18 +18,15 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.expI_lam
 
-/-- info: 'TDLean.Constructive.Cx.theta_shiftI' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.theta_shiftI' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.theta_shiftI
 
-/-- info: 'TDLean.Constructive.Cx.theta_nearI_alg' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.theta_nearI_alg' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.theta_nearI_alg
 
-/-- info: 'TDLean.Constructive.Cx.theta_nearI' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.theta_nearI' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.theta_nearI
 

@@ -10,8 +10,7 @@ import TDLean.Constructive.CxHardyCore
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.Cx.upper_bd' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.upper_bd' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.upper_bd
 
@@ -19,8 +18,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.lower_bd
 
-/-- info: 'TDLean.Constructive.Cx.hardy_core' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.hardy_core' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.hardy_core
 

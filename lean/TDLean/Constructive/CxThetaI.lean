@@ -57,7 +57,7 @@ theorem split_eo {a : Nat → Cx} {K j Ke je Ko jo : Nat} (ha : DBound a K j) (h
   dLim_eqv_of ha (C := 4) (fun k => 2 * (dμ Ke je k + dμ Ko jo k) + 1) fun k N hN0 => by
     have hN : 2 * (dμ Ke je k + dμ Ko jo k) + 1 ≤ N := hN0
     rcases nat_half N with h0 | ⟨M, h1 | h2⟩
-    · omega
+    · exact absurd hN (by rw [h0]; exact Nat.not_succ_le_zero _)
     · subst h1
       exact R.le_of_eqv_of_le (norm_respects (eqv_trans (add_respects (dsum_eo a M) (eqv_refl _)) (addsub4_alg _ _ _ _)))
         (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (dLim_spec he k M (by omega)) (dLim_spec ho k M (by omega)))

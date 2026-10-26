@@ -40,7 +40,8 @@ def wrap(text: str, width: int = 100) -> list[str]:
 
 def main() -> None:
     flat = '--flat' in sys.argv
-    argv = [a for a in sys.argv if a != '--flat']
+    allow_choice = '--allow-choice' in sys.argv
+    argv = [a for a in sys.argv if a not in ('--flat', '--allow-choice')]
     headlines, prefix, title = argv[1], argv[2], argv[3]
     file = argv[4] if len(argv) > 4 else None
     rows = [l.split() for l in open(headlines) if l.strip()]
@@ -58,6 +59,9 @@ def main() -> None:
         sys.exit('probe failed:\n' + '\n'.join(errors or text.splitlines()[-20:]))
     msgs = re.split(r"\n(?=')", text)
     assert len(msgs) == len(names), (len(msgs), len(names))
+    tainted = [re.match(r"'(.+?)'", ' '.join(m.split())).group(1) for m in msgs if 'Classical.choice' in m]
+    if tainted and not allow_choice:  # the constructive tree must stay choice-free; refuse to record it
+        sys.exit('Classical.choice in: ' + ', '.join(tainted) + '  (pass --allow-choice to record anyway)')
     block = ['', f'/-! ### {title}', '', 'Whitespace-lax so the guards do not depend on line '
              'wrapping. -/', '']
     for m in msgs:

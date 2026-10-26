@@ -2131,6 +2131,9 @@ import TDLean.Constructive.CxHardyPar
 -- W476 (Hardy G7o): the gap
 import TDLean.Constructive.CxHardyGap
 
+-- W477 (Hardy): infinitely many zeros of zeta on the critical line
+import TDLean.Constructive.CxHardyThm
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2677,3 +2680,4 @@ import TDLean.Audit.ConstructiveWave473
 import TDLean.Audit.ConstructiveWave474
 import TDLean.Audit.ConstructiveWave475
 import TDLean.Audit.ConstructiveWave476
+import TDLean.Audit.ConstructiveWave477

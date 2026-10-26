@@ -123,10 +123,11 @@ theorem grid_dec (f : R → R) {lo : Q} {w Gm k : Nat}
 
 theorem gp_mono (lo : Q) (w : Nat) {i j : Nat} (h : i ≤ j) : Q.Le (gHp lo w i) (gHp lo w j) := by
   have e : ∀ m : Nat, Q.Eqv (gHp lo w m) (lo + mq m * invSucc w) := fun m => Q.eqv_refl _
-  have d : Q.Le (mq i * invSucc w) (mq j * invSucc w) := by
-    unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-    have : (i : Int) * ((w : Int) + 1) ≤ (j : Int) * ((w : Int) + 1) := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    simpa [Int.mul_one, Int.one_mul, Int.mul_comm] using this
+  have mij : Q.Le (mq i) (mq j) := by
+    unfold Q.Le mq ofInt; simp only []; have := Int.ofNat_le.mpr h; push_cast at this ⊢; omega
+  have d : Q.Le (mq i * invSucc w) (mq j * invSucc w) :=
+    R.ofQ_le_reflect (R.le_trans (R.le_of_eqv (R.eqv_symm (ofQ_mulE _ _))) (R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le mij)
+      (R.ofQ_le (invSucc_nonneg w))) (R.le_of_eqv (ofQ_mulE _ _))))
   exact R.ofQ_le_reflect (R.le_trans (R.le_of_eqv (qofQ_add _ _)) (R.le_trans (R.add_le_add (R.le_refl _) (R.ofQ_le d))
     (R.le_of_eqv (R.eqv_symm (qofQ_add _ _)))))
 
