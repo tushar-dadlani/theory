@@ -1973,6 +1973,12 @@ import TDLean.Constructive.CxLindRat
 -- W426: RH => Lindeloef
 import TDLean.Constructive.CxRHLindelof
 
+-- W427: difference series with coefficients of polynomial size
+import TDLean.Constructive.CxGenSer
+
+-- W428: sum (psi(n+1)-(n+1)) Delta_n = -zeta'/zeta - zeta
+import TDLean.Constructive.CxPsiSer
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2467,3 +2473,5 @@ import TDLean.Audit.ConstructiveWave423
 import TDLean.Audit.ConstructiveWave424
 import TDLean.Audit.ConstructiveWave425
 import TDLean.Audit.ConstructiveWave426
+import TDLean.Audit.ConstructiveWave427
+import TDLean.Audit.ConstructiveWave428
