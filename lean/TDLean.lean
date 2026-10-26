@@ -2040,6 +2040,9 @@ import TDLean.Constructive.CxThetaE
 -- W448 (Hardy R4): theta near i
 import TDLean.Constructive.CxThetaI
 
+-- W449 (Hardy G1): Gaussian under real imaginary shift
+import TDLean.Constructive.CxGaussReal
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2556,3 +2559,4 @@ import TDLean.Audit.ConstructiveWave445
 import TDLean.Audit.ConstructiveWave446
 import TDLean.Audit.ConstructiveWave447
 import TDLean.Audit.ConstructiveWave448
+import TDLean.Audit.ConstructiveWave449
