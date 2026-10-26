@@ -2010,6 +2010,12 @@ import TDLean.Constructive.CxPolyPt
 -- W438 holomorphic functions off model roots
 import TDLean.Constructive.CxHoloPt
 
+-- W439 budget for holomorphic models
+import TDLean.Constructive.CxHoloBudget
+
+-- W440 pointwise to uniform near a point
+import TDLean.Constructive.CxHurHolo
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2516,3 +2522,5 @@ import TDLean.Audit.ConstructiveWave435
 import TDLean.Audit.ConstructiveWave436
 import TDLean.Audit.ConstructiveWave437
 import TDLean.Audit.ConstructiveWave438
+import TDLean.Audit.ConstructiveWave439
+import TDLean.Audit.ConstructiveWave440
