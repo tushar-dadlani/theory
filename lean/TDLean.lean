@@ -2101,6 +2101,9 @@ import TDLean.Constructive.CxHardyPos
 -- W466 (Hardy G7e): the kernel integral against Xi, pointwise
 import TDLean.Constructive.CxHardyBX
 
+-- W467 (Hardy G7f): the positivity bound
+import TDLean.Constructive.CxHardyPB
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2637,3 +2640,4 @@ import TDLean.Audit.ConstructiveWave463
 import TDLean.Audit.ConstructiveWave464
 import TDLean.Audit.ConstructiveWave465
 import TDLean.Audit.ConstructiveWave466
+import TDLean.Audit.ConstructiveWave467
