@@ -2003,6 +2003,13 @@ import TDLean.Constructive.CxHurBox
 -- W436 Hurwitz exact zero
 import TDLean.Constructive.CxHurwitz
 
+-- W437 pointwise polynomial lower bound and rescaling
+import TDLean.Constructive.CxPdil
+import TDLean.Constructive.CxPolyPt
+
+-- W438 holomorphic functions off model roots
+import TDLean.Constructive.CxHoloPt
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2507,3 +2514,5 @@ import TDLean.Audit.ConstructiveWave433
 import TDLean.Audit.ConstructiveWave434
 import TDLean.Audit.ConstructiveWave435
 import TDLean.Audit.ConstructiveWave436
+import TDLean.Audit.ConstructiveWave437
+import TDLean.Audit.ConstructiveWave438

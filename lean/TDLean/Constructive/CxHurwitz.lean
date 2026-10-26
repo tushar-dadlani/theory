@@ -2,10 +2,10 @@
   TDLean.Constructive.CxHurwitz -- **W436: an exact zero from a family of monic models (Hurwitz, constructively)**.
 
   `Cx.HurM G`: monic polynomials `P n` with scales `κ_n ≤ 1`, `‖G − κ_n P_n‖ ≤ e_n = 1/(E_n+1)` on a window `W`
-  (`E_n` non-decreasing, `E_n ≥ n`), and **`‖κ_n P_n(x)‖ ≥ 3e_n` wherever `x` is `1/(4S_n+4)` away from the at most `B`
+  (`E_{n+1} ≥ 2E_n + 1`), and **`‖κ_n P_n(x)‖ ≥ 2e_n` wherever `x` is `1/(4S_n+4)` away from the at most `B`
   listed roots `Near n`** (`S_{n+1} = 2S_n + 1`).  Starting from a root `a₀` of `P 0`:
   * the box `Cx.hbox` around the current root `a_n` (scale `1/(S_n+1)`, edges away from `Near n`) has
-    `‖κ_{n+1}P_{n+1} − κ_n P_n‖ + e_n ≤ 3e_n ≤ ‖κ_n P_n‖` on its boundary, so by Rouché (`Cx.rouche_count_sc2`)
+    `‖κ_{n+1}P_{n+1} − κ_n P_n‖ + e_n/2 ≤ 2e_n ≤ ‖κ_n P_n‖` on its boundary, so by Rouché (`Cx.rouche_count_sc2`)
     `P_{n+1}` has as many roots inside as `P_n`, which has `a_n` (`Cx.ins_pos`);
   * the next root `a_{n+1}` is the first of them (**data**: `Cx.hseq`), within `(2B+3)/(S_n+1)` of `a_n`;
   * the roots form a Cauchy sequence, every box stays in `W`, and the limit `z` has **`G(z) = 0`**, since
@@ -42,8 +42,7 @@ structure HurM (G : Cx → Cx) where
   κpos : ∀ n, Q.Lt 0 (κ n)
   κle : ∀ n, Q.Le (κ n) 1
   E : Nat → Nat
-  Emono : ∀ n, E n ≤ E (n + 1)
-  Egrow : ∀ n, n ≤ E n
+  Edbl : ∀ n, 2 * E n + 1 ≤ E (n + 1)
   B : Nat
   Near : Nat → List Cx
   nearLen : ∀ n, (Near n).length ≤ B
@@ -60,7 +59,7 @@ structure HurM (G : Cx → Cx) where
     R.Le (norm (G x + -G y)) (R.ofQ (invSucc k))
   hmod : ∀ n x, W.In x → R.Le (norm (G x + -(ofR (R.ofQ (κ n)) * peval (P n) x))) (R.ofQ (invSucc (E n)))
   hgood : ∀ n x, W.In x → (∀ a, a ∈ Near n → R.Le (R.ofQ (invSucc (4 * Sc S0 n + 3))) (norm (x + -a))) →
-    R.Le (R.ofQ (mq 3 * invSucc (E n))) (norm (ofR (R.ofQ (κ n)) * peval (P n) x))
+    R.Le (R.ofQ (mq 2 * invSucc (E n))) (norm (ofR (R.ofQ (κ n)) * peval (P n) x))
 
 variable {G : Cx → Cx} (H : HurM G)
 
@@ -178,7 +177,11 @@ def κapart (n : Nat) : Apart0 (ofR (R.ofQ (H.κ n))) :=
   ⟨(H.κ n).den, R.le_trans (R.ofQ_le (κ_low H n)) (R.le_of_eqv (R.eqv_symm (R.eqv_trans (norm_ofR _)
     (R.abs_of_nonneg (R.ofQ_le (Q.le_of_lt (H.κpos n)))))))⟩
 
-theorem e3 (E : Nat) : Q.Eqv (mq 3 * invSucc E) (invSucc E + invSucc E + invSucc E) := by qeq
+theorem e2' (E : Nat) : Q.Eqv (mq 2 * invSucc E) (invSucc E + invSucc E) := by qeq
+
+theorem Egrow : ∀ n, n ≤ H.E n
+  | 0 => Nat.zero_le _
+  | n + 1 => by have := Egrow n; have := H.Edbl n; omega
 
 theorem tri2 (A B G : Cx) : R.Le (norm (A + -B)) (norm (G + -A) + norm (G + -B)) :=
   R.le_trans (R.le_of_eqv (norm_respects (sub_split_eqv A G B))) (R.le_trans (norm_add_le _ _)
@@ -192,25 +195,25 @@ theorem good_low {n : Nat} {x : Cx} (hW : H.W.In x)
     (hf : ∀ a, a ∈ H.Near n → R.Le (R.ofQ (invSucc (4 * Sc H.S0 n + 3))) (norm (x + -a))) :
     R.Le (R.ofQ (invSucc (H.E n))) (norm (peval (pscale (ofR (R.ofQ (H.κ n))) (H.P n)) x)) :=
   R.le_trans (R.ofQ_le (Q.le_of_le_of_eqv (a := invSucc (H.E n))
-      (Q.le_trans (Q.le_add_of_nonneg_right (invSucc_nonneg _)) (Q.le_add_of_nonneg_right (invSucc_nonneg _))) (Q.eqv_symm (e3 _))))
+      (Q.le_add_of_nonneg_right (invSucc_nonneg _)) (Q.eqv_symm (e2' _))))
     (R.le_trans (H.hgood n x hW hf) (R.le_of_eqv (norm_respects (eqv_symm (peval_pscale _ _ x)))))
 
-/-- At a good point: `‖κ_{n+1}P_{n+1} − κ_n P_n‖ + e_n ≤ ‖κ_n P_n‖`. -/
+/-- At a good point: `‖κ_{n+1}P_{n+1} − κ_n P_n‖ + e_n/2 ≤ ‖κ_n P_n‖`. -/
 theorem good_rou {n : Nat} {x : Cx} (hW : H.W.In x)
     (hf : ∀ a, a ∈ H.Near n → R.Le (R.ofQ (invSucc (4 * Sc H.S0 n + 3))) (norm (x + -a))) :
     R.Le (norm (peval (pscale (ofR (R.ofQ (H.κ (n + 1)))) (H.P (n + 1))) x + -peval (pscale (ofR (R.ofQ (H.κ n))) (H.P n)) x) +
-      R.ofQ (invSucc (H.E n))) (norm (peval (pscale (ofR (R.ofQ (H.κ n))) (H.P n)) x)) := by
+      R.ofQ (invSucc (2 * H.E n + 1))) (norm (peval (pscale (ofR (R.ofQ (H.κ n))) (H.P n)) x)) := by
   have h1 := H.hmod (n + 1) x hW
   have h0 := H.hmod n x hW
-  have hmono : R.Le (R.ofQ (invSucc (H.E (n + 1)))) (R.ofQ (invSucc (H.E n))) := R.ofQ_le (invSucc_anti (H.Emono n))
+  have hmono : R.Le (R.ofQ (invSucc (H.E (n + 1)))) (R.ofQ (invSucc (2 * H.E n + 1))) := R.ofQ_le (invSucc_anti (H.Edbl n))
   have hd : R.Le (norm (peval (pscale (ofR (R.ofQ (H.κ (n + 1)))) (H.P (n + 1))) x + -peval (pscale (ofR (R.ofQ (H.κ n))) (H.P n)) x))
-      (R.ofQ (invSucc (H.E n)) + R.ofQ (invSucc (H.E n))) :=
+      (R.ofQ (invSucc (2 * H.E n + 1)) + R.ofQ (invSucc (H.E n))) :=
     R.le_trans (R.le_of_eqv (norm_respects (add_respects (peval_pscale _ _ x) (neg_respects (peval_pscale _ _ x)))))
       (R.le_trans (tri2 _ _ (G x)) (R.add_le_add (R.le_trans h1 hmono) h0))
   refine R.le_trans (R.add_le_add hd (R.le_refl _)) (R.le_trans ?_ (R.le_trans (H.hgood n x hW hf)
     (R.le_of_eqv (norm_respects (eqv_symm (peval_pscale _ _ x))))))
-  exact R.le_of_eqv (RE.eqv [] (e1 := .add (.add (.const (invSucc (H.E n))) (.const (invSucc (H.E n)))) (.const (invSucc (H.E n))))
-    (e2 := .const (mq 3 * invSucc (H.E n))) fun _ => by simp only [RE.ev]; exact Q.eqv_symm (e3 _))
+  exact R.le_of_eqv (RE.eqv [] (e1 := .add (.add (.const (invSucc (2 * H.E n + 1))) (.const (invSucc (H.E n))))
+    (.const (invSucc (2 * H.E n + 1)))) (e2 := .const (mq 2 * invSucc (H.E n))) fun _ => by simp only [RE.ev]; qeq)
 
 /-- The boundary of the box is good. -/
 theorem hb_edges {a0 a : Cx} {n : Nat} (hs : HurStart H a0) (hi : HInv H a0 n a) (t : R) :
@@ -231,7 +234,7 @@ theorem hb_edges {a0 a : Cx} {n : Nat} (hs : HurStart H a0) (hi : HInv H a0 n a)
 
 theorem hb_rou {a0 a : Cx} {n : Nat} (hs : HurStart H a0) (hi : HInv H a0 n a) :
     BdRou (hb H n a) (peval (pscale (ofR (R.ofQ (H.κ (n + 1)))) (H.P (n + 1))))
-      (peval (pscale (ofR (R.ofQ (H.κ n))) (H.P n))) (H.E n) := fun t =>
+      (peval (pscale (ofR (R.ofQ (H.κ n))) (H.P n))) (2 * H.E n + 1) := fun t =>
   have e := hb_edges H hs hi t
   ⟨good_rou H e.1.1 e.1.2, good_rou H e.2.1.1 e.2.1.2, good_rou H e.2.2.1.1 e.2.2.1.2, good_rou H e.2.2.2.1 e.2.2.2.2⟩
 
@@ -428,7 +431,7 @@ theorem hurwitz_zero {a0 : Cx} (hs : HurStart H a0) : ∃ z, H.W.In z ∧ Eqv (G
     (R.le_trans hi (R.ofQ_le (Q.le_of_eqv_of_le (Q.eqv_refl _) (Q.le_of_le_of_eqv (Q.le_refl _) (by qeq)))))
   have hG := G_root H (hseq_win H hs (hμ H (2 * H.ω k + 1) + k)) (hseq H hs (hμ H (2 * H.ω k + 1) + k)).2.1
   have hE : Q.Le (invSucc (H.E (hμ H (2 * H.ω k + 1) + k))) (invSucc k) :=
-    invSucc_anti (Nat.le_trans (by omega) (H.Egrow _))
+    invSucc_anti (Nat.le_trans (by omega) (Egrow H _))
   refine R.le_trans (norm_le_sub' (G (hseq H hs (hμ H (2 * H.ω k + 1) + k)).1) _)
     (R.le_trans (R.add_le_add (R.le_trans hG (R.ofQ_le hE)) hU) (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .add (.const (invSucc k)) (.const (invSucc k)))
