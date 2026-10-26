@@ -32,7 +32,7 @@ theorem normsq_le (z : Cx) : R.Le (norm z * norm z) (R.ofQ (mq 2) * (z * conj z)
       (.mul (.add (.var 0) (.neg (.var 1))) (.add (.var 0) (.neg (.var 1)))))
       (e2 := .mul (.const (mq 2)) (.add (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1)))) fun _ => by simp only [RE.ev]; qeqA
 
-theorem step_nonneg (S Nn : Nat) : Q.Le 0 (R.step (-mq S) (mq S) Nn) := by
+theorem stepS_nonneg (S Nn : Nat) : Q.Le 0 (R.step (-mq S) (mq S) Nn) := by
   unfold R.step Q.Le mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, sub_def,
     show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast
   have : (0 : Int) ≤ S := Int.natCast_nonneg _
@@ -56,7 +56,7 @@ theorem sumRS_le (S Nn Kq : Nat) (hSM : S ≤ M)
       (R.ofQ (mq 2) * R.ofQ (R.step (-mq S) (mq S) Nn) *
         ((intI (fun u => k u * conj (k u)) (kk_uci k hk hBk) (negmq_abs_le' hSM) (mq_abs_le' hSM)).re + epsRS S Kq)) := by
   set st := R.ofQ (R.step (-mq S) (mq S) Nn)
-  have hst : R.Le (R.ofQ 0) st := R.ofQ_le (step_nonneg S Nn)
+  have hst : R.Le (R.ofQ 0) st := R.ofQ_le (stepS_nonneg S Nn)
   -- termwise
   have hterm : ∀ j, R.Le (norm (aRS k S Nn j) * norm (aRS k S Nn j))
       (R.ofQ (mq 2) * st * ((k (xnode S Nn j) * conj (k (xnode S Nn j))).re * st)) := by
@@ -114,7 +114,7 @@ theorem IkP_bd (S : Nat) (hS : S ≤ M) (t : R) : R.Le (norm (IkP k hk hBk S hS 
 include hBk in
 /-- `‖TS(t)‖ ≤ 4B_k S`. -/
 theorem TSk_bd (S Nn : Nat) (t : R) : R.Le (norm (TSk k S Nn t)) (R.ofQ (mq (4 * Bk * S))) := by
-  have hst : R.Le (R.ofQ 0) (R.ofQ (R.step (-mq S) (mq S) Nn)) := R.ofQ_le (step_nonneg S Nn)
+  have hst : R.Le (R.ofQ 0) (R.ofQ (R.step (-mq S) (mq S) Nn)) := R.ofQ_le (stepS_nonneg S Nn)
   have hterm : ∀ j, R.Le (norm (aRS k S Nn j * phH t (xn S Nn j)))
       (R.ofQ (mq Bk) * R.ofQ (R.step (-mq S) (mq S) Nn) * R.ofQ (mq 2)) := fun j =>
     R.le_trans (norm_mul_le _ _) (rmul_le2 (R.le_trans (norm_mul_le _ _) (rmul_le2 (hBk _)
