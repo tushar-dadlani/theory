@@ -2209,6 +2209,9 @@ import TDLean.Constructive.CxPlanch9
 -- P3a (Selberg): shifting interval integrals by a real amount
 import TDLean.Constructive.CxRShift
 
+-- P3b (Selberg): Hardy kernel on a horizontal line, extending intervals
+import TDLean.Constructive.CxKern
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2776,3 +2779,4 @@ import TDLean.Audit.ConstructiveWave494
 import TDLean.Audit.ConstructiveWave495
 import TDLean.Audit.ConstructiveWave496
 import TDLean.Audit.ConstructiveWave497
+import TDLean.Audit.ConstructiveWave498
