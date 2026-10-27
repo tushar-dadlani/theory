@@ -2309,6 +2309,9 @@ import TDLean.Constructive.CxKneg
 -- The two halves of int |k|^2 (Selberg D30)
 import TDLean.Constructive.CxDhalf
 
+-- int_{-S}^{S}|k|^2 split into dyadic halves (Selberg D31)
+import TDLean.Constructive.CxDsplit
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2909,3 +2912,4 @@ import TDLean.Audit.ConstructiveWave527
 import TDLean.Audit.ConstructiveWave528
 import TDLean.Audit.ConstructiveWave529
 import TDLean.Audit.ConstructiveWave530
+import TDLean.Audit.ConstructiveWave531
