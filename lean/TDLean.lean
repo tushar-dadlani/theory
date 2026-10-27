@@ -2395,6 +2395,9 @@ import TDLean.Constructive.CxCountZ
 -- Selberg F10: the sign link for F_K
 import TDLean.Constructive.CxWire5
 
+-- Selberg F11: lower bound for the integral of |Re F_K|
+import TDLean.Constructive.CxLowFK
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3023,3 +3026,4 @@ import TDLean.Audit.ConstructiveWave555
 import TDLean.Audit.ConstructiveWave556
 import TDLean.Audit.ConstructiveWave557
 import TDLean.Audit.ConstructiveWave558
+import TDLean.Audit.ConstructiveWave559
