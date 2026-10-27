@@ -2389,6 +2389,9 @@ import TDLean.Constructive.CxWire4
 -- Selberg F8: mollifier coefficient bounds, pair exponents, height parameter
 import TDLean.Constructive.CxMolBd
 
+-- Selberg F9: from the counting inequality to a list of distinct zeros
+import TDLean.Constructive.CxCountZ
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3015,3 +3018,4 @@ import TDLean.Audit.ConstructiveWave553
 import TDLean.Audit.ConstructiveWave554
 import TDLean.Audit.ConstructiveWave555
 import TDLean.Audit.ConstructiveWave556
+import TDLean.Audit.ConstructiveWave557
