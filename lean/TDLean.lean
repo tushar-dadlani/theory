@@ -2251,6 +2251,9 @@ import TDLean.Constructive.CxOffS
 -- Selberg D11 — the diagonal re-indexed
 import TDLean.Constructive.CxDiagR
 
+-- Selberg D12 — a diagonal term is a theta term
+import TDLean.Constructive.CxDiagT
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2832,3 +2835,4 @@ import TDLean.Audit.ConstructiveWave508
 import TDLean.Audit.ConstructiveWave509
 import TDLean.Audit.ConstructiveWave510
 import TDLean.Audit.ConstructiveWave511
+import TDLean.Audit.ConstructiveWave512
