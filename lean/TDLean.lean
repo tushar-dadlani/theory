@@ -2380,6 +2380,9 @@ import TDLean.Constructive.CxWire1
 -- W553: window sums and second moment against Plancherel; sum_id with shifts bounded only for a,b <= N (Selberg F5)
 import TDLean.Constructive.CxWire2
 
+-- W554: the pointwise chain from the truncated transform to Xi (Selberg F6)
+import TDLean.Constructive.CxWire3
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3003,3 +3006,4 @@ import TDLean.Audit.ConstructiveWave550
 import TDLean.Audit.ConstructiveWave551
 import TDLean.Audit.ConstructiveWave552
 import TDLean.Audit.ConstructiveWave553
+import TDLean.Audit.ConstructiveWave554
