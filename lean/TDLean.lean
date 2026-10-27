@@ -2410,6 +2410,10 @@ import TDLean.Constructive.CxQ2Inst
 -- Selberg G2: PK instantiated
 import TDLean.Constructive.CxPKInst
 
+-- W564: quartic theta remainder and weighted third-order midpoint rule
+import TDLean.Constructive.CxMidpoint3
+import TDLean.Constructive.CxThetaQuart
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3043,3 +3047,4 @@ import TDLean.Audit.ConstructiveWave560
 import TDLean.Audit.ConstructiveWave561
 import TDLean.Audit.ConstructiveWave562
 import TDLean.Audit.ConstructiveWave563
+import TDLean.Audit.ConstructiveWave564
