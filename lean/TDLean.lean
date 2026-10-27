@@ -2288,6 +2288,9 @@ import TDLean.Constructive.CxBlockSum
 -- UCI functions are bounded; parallelogram inequality under a weight
 import TDLean.Constructive.CxUciBd
 
+-- From |K2|^2 to |K|^2, epsilon-weighted (Selberg D24)
+import TDLean.Constructive.CxKwbd
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2881,3 +2884,4 @@ import TDLean.Audit.ConstructiveWave520
 import TDLean.Audit.ConstructiveWave521
 import TDLean.Audit.ConstructiveWave522
 import TDLean.Audit.ConstructiveWave523
+import TDLean.Audit.ConstructiveWave524
