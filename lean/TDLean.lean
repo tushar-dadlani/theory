@@ -2342,6 +2342,9 @@ import TDLean.Constructive.CxFirstMom
 -- W541: the pointwise lower bound |Re F_K| >= kappa0/4 |G3| - err (Selberg L4a)
 import TDLean.Constructive.CxLowPt
 
+-- W542: the lower bound int|Re F_K| >= c(x0 y0^2 (q-p) - 8 sum|x| (sum|y|)^2) - eps(q-p) (Selberg L4b)
+import TDLean.Constructive.CxLowInt
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2953,3 +2956,4 @@ import TDLean.Audit.ConstructiveWave538
 import TDLean.Audit.ConstructiveWave539
 import TDLean.Audit.ConstructiveWave540
 import TDLean.Audit.ConstructiveWave541
+import TDLean.Audit.ConstructiveWave542
