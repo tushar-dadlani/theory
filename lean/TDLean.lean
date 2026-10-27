@@ -2297,6 +2297,9 @@ import TDLean.Constructive.CxKubd
 -- The multiplier m_h (Selberg D26)
 import TDLean.Constructive.CxMh
 
+-- Comparing integrals piece by piece (Selberg D27)
+import TDLean.Constructive.CxIntChain
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2893,3 +2896,4 @@ import TDLean.Audit.ConstructiveWave523
 import TDLean.Audit.ConstructiveWave524
 import TDLean.Audit.ConstructiveWave525
 import TDLean.Audit.ConstructiveWave526
+import TDLean.Audit.ConstructiveWave527
