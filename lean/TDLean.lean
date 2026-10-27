@@ -2321,6 +2321,9 @@ import TDLean.Constructive.CxDnum
 -- The second moment int|K|^2 (Selberg M2)
 import TDLean.Constructive.CxM2
 
+-- The bound on K1 and K3 (Selberg D34)
+import TDLean.Constructive.CxBk
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2925,3 +2928,4 @@ import TDLean.Audit.ConstructiveWave531
 import TDLean.Audit.ConstructiveWave532
 import TDLean.Audit.ConstructiveWave533
 import TDLean.Audit.ConstructiveWave534
+import TDLean.Audit.ConstructiveWave535
