@@ -2273,6 +2273,9 @@ import TDLean.Constructive.CxKdec
 -- Selberg D18 — the theta-part of |K|^2 as a sum over pairs of pairs
 import TDLean.Constructive.CxK2int
 
+-- Selberg D19 — one pair of pairs against its main term
+import TDLean.Constructive.CxPPmain
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2861,3 +2864,4 @@ import TDLean.Audit.ConstructiveWave515
 import TDLean.Audit.ConstructiveWave516
 import TDLean.Audit.ConstructiveWave517
 import TDLean.Audit.ConstructiveWave518
+import TDLean.Audit.ConstructiveWave519
