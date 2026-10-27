@@ -2279,6 +2279,9 @@ import TDLean.Constructive.CxPPmain
 -- Selberg D20 — the eps-weighted theta-part of int |K|^2
 import TDLean.Constructive.CxThetaSum
 
+-- Selberg D21 — the diagonal for any weight and interval; eps=0 pairs
+import TDLean.Constructive.CxDiagQ
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2869,3 +2872,4 @@ import TDLean.Audit.ConstructiveWave517
 import TDLean.Audit.ConstructiveWave518
 import TDLean.Audit.ConstructiveWave519
 import TDLean.Audit.ConstructiveWave520
+import TDLean.Audit.ConstructiveWave521
