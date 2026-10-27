@@ -2315,6 +2315,9 @@ import TDLean.Constructive.CxDsplit
 -- int|k|^2 for the mollified kernel, all pieces inserted (Selberg D32)
 import TDLean.Constructive.CxDmol
 
+-- Summing the dyadic series (Selberg D33)
+import TDLean.Constructive.CxDnum
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2917,3 +2920,4 @@ import TDLean.Audit.ConstructiveWave529
 import TDLean.Audit.ConstructiveWave530
 import TDLean.Audit.ConstructiveWave531
 import TDLean.Audit.ConstructiveWave532
+import TDLean.Audit.ConstructiveWave533
