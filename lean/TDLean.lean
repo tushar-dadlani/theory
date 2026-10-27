@@ -2404,6 +2404,9 @@ import TDLean.Constructive.CxWire6
 -- Selberg F13: the count of zeros conditional on the numerics
 import TDLean.Constructive.CxSelCond
 
+-- Selberg G1: Q2K instantiated
+import TDLean.Constructive.CxQ2Inst
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3035,3 +3038,4 @@ import TDLean.Audit.ConstructiveWave558
 import TDLean.Audit.ConstructiveWave559
 import TDLean.Audit.ConstructiveWave560
 import TDLean.Audit.ConstructiveWave561
+import TDLean.Audit.ConstructiveWave562
