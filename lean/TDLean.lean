@@ -2291,6 +2291,9 @@ import TDLean.Constructive.CxUciBd
 -- From |K2|^2 to |K|^2, epsilon-weighted (Selberg D24)
 import TDLean.Constructive.CxKwbd
 
+-- |K|^2 on blocks and eps-weighted (Selberg D25)
+import TDLean.Constructive.CxKubd
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2885,3 +2888,4 @@ import TDLean.Audit.ConstructiveWave521
 import TDLean.Audit.ConstructiveWave522
 import TDLean.Audit.ConstructiveWave523
 import TDLean.Audit.ConstructiveWave524
+import TDLean.Audit.ConstructiveWave525
