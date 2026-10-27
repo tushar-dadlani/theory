@@ -2227,6 +2227,9 @@ import TDLean.Constructive.CxPsiR
 -- Selberg D3 — the eps-weighted universal profile
 import TDLean.Constructive.CxProfE
 
+-- Selberg D4 — tools for the diagonal integrals
+import TDLean.Constructive.CxDiagI
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2800,3 +2803,4 @@ import TDLean.Audit.ConstructiveWave500
 import TDLean.Audit.ConstructiveWave501
 import TDLean.Audit.ConstructiveWave502
 import TDLean.Audit.ConstructiveWave503
+import TDLean.Audit.ConstructiveWave504
