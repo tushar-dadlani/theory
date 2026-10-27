@@ -2324,6 +2324,9 @@ import TDLean.Constructive.CxM2
 -- The bound on K1 and K3 (Selberg D34)
 import TDLean.Constructive.CxBk
 
+-- W536: |pi^{-w}Gamma(w)| on the critical line from below, (T+1)^{-1/4}e^{-pi|t|/4} (Selberg L1)
+import TDLean.Constructive.CxGamLine
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2929,3 +2932,4 @@ import TDLean.Audit.ConstructiveWave532
 import TDLean.Audit.ConstructiveWave533
 import TDLean.Audit.ConstructiveWave534
 import TDLean.Audit.ConstructiveWave535
+import TDLean.Audit.ConstructiveWave536
