@@ -2254,6 +2254,10 @@ import TDLean.Constructive.CxDiagR
 -- Selberg D12 — a diagonal term is a theta term
 import TDLean.Constructive.CxDiagT
 
+-- Selberg D13 — the diagonal of one pair of pairs
+import TDLean.Constructive.CxDiagB
+import TDLean.Constructive.CxEEmod
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2836,3 +2840,4 @@ import TDLean.Audit.ConstructiveWave509
 import TDLean.Audit.ConstructiveWave510
 import TDLean.Audit.ConstructiveWave511
 import TDLean.Audit.ConstructiveWave512
+import TDLean.Audit.ConstructiveWave513
