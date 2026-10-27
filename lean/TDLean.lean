@@ -2383,6 +2383,9 @@ import TDLean.Constructive.CxWire2
 -- W554: the pointwise chain from the truncated transform to Xi (Selberg F6)
 import TDLean.Constructive.CxWire3
 
+-- Selberg F7: low_pt' and the sign link from the chain
+import TDLean.Constructive.CxWire4
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3007,3 +3010,4 @@ import TDLean.Audit.ConstructiveWave551
 import TDLean.Audit.ConstructiveWave552
 import TDLean.Audit.ConstructiveWave553
 import TDLean.Audit.ConstructiveWave554
+import TDLean.Audit.ConstructiveWave555
