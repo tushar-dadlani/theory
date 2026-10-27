@@ -2312,6 +2312,9 @@ import TDLean.Constructive.CxDhalf
 -- int_{-S}^{S}|k|^2 split into dyadic halves (Selberg D31)
 import TDLean.Constructive.CxDsplit
 
+-- int|k|^2 for the mollified kernel, all pieces inserted (Selberg D32)
+import TDLean.Constructive.CxDmol
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2913,3 +2916,4 @@ import TDLean.Audit.ConstructiveWave528
 import TDLean.Audit.ConstructiveWave529
 import TDLean.Audit.ConstructiveWave530
 import TDLean.Audit.ConstructiveWave531
+import TDLean.Audit.ConstructiveWave532
