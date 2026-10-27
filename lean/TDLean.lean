@@ -2330,6 +2330,15 @@ import TDLean.Constructive.CxGamLine
 -- W537: the pair weights are |phi(1/2+it)|^2; the mollified top is |phi|^2 Top (Selberg L2a)
 import TDLean.Constructive.CxPhiSq
 
+-- W538: the Euler-Maclaurin tail with the factor 1/|s-1| (Selberg L3a)
+import TDLean.Constructive.CxEMSharp
+
+-- W539: zeta(1/2+it) is its head sum_{n<=N0}(n+1)^{-s} up to O(M/T + 1/M) (Selberg L3b)
+import TDLean.Constructive.CxZetaHead
+
+-- W540: the first moment of a triple Dirichlet polynomial, |int G - x0 y0^2 (q-p)| <= 8 sum|x| (sum|y|)^2 (Selberg L3c)
+import TDLean.Constructive.CxFirstMom
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2937,3 +2946,6 @@ import TDLean.Audit.ConstructiveWave534
 import TDLean.Audit.ConstructiveWave535
 import TDLean.Audit.ConstructiveWave536
 import TDLean.Audit.ConstructiveWave537
+import TDLean.Audit.ConstructiveWave538
+import TDLean.Audit.ConstructiveWave539
+import TDLean.Audit.ConstructiveWave540
