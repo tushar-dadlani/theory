@@ -2258,6 +2258,9 @@ import TDLean.Constructive.CxDiagT
 import TDLean.Constructive.CxDiagB
 import TDLean.Constructive.CxEEmod
 
+-- Selberg D14 — one pair of pairs of the kernel
+import TDLean.Constructive.CxPairPP
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2841,3 +2844,4 @@ import TDLean.Audit.ConstructiveWave510
 import TDLean.Audit.ConstructiveWave511
 import TDLean.Audit.ConstructiveWave512
 import TDLean.Audit.ConstructiveWave513
+import TDLean.Audit.ConstructiveWave514
