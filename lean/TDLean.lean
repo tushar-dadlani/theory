@@ -2267,6 +2267,9 @@ import TDLean.Constructive.CxWmatch
 -- Selberg D16 — diagonal main terms sum to S(0), S(eps)
 import TDLean.Constructive.CxQuadS
 
+-- Selberg D17 — the kernel split into its pieces
+import TDLean.Constructive.CxKdec
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2853,3 +2856,4 @@ import TDLean.Audit.ConstructiveWave513
 import TDLean.Audit.ConstructiveWave514
 import TDLean.Audit.ConstructiveWave515
 import TDLean.Audit.ConstructiveWave516
+import TDLean.Audit.ConstructiveWave517
