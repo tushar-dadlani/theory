@@ -22,6 +22,50 @@ theorem rneg_le_of_abs_le {a c : R} (h : R.Le (R.abs a) c) : R.Le (-c) a :=
   R.le_trans (R.neg_le_neg (R.le_trans (R.le_trans (R.le_abs_self' (-a)) (R.le_of_eqv (R.abs_neg_eqv a))) h))
     (R.le_of_eqv (RE.eqv [a] (e1 := .neg (.neg (.var 0))) (e2 := .var 0) fun _ => by simp only [RE.ev]; qeqA))
 
+/-- The inner box is inside the box. -/
+theorem box_of_abs {A A' : Nat} {y0 y1 : Q} (hA : A' + 1 ≤ A) (hy : Q.Le y1 y0) {u : Cx}
+    (hre : R.Le (R.abs u.re) (R.ofQ (mq A'))) (him : R.Le (R.abs u.im) (R.ofQ y1)) : sBox A y0 u := by
+  have hA' : R.Le (R.ofQ (mq A')) (R.ofQ (mq A)) := R.ofQ_le (by unfold Q.Le mq ofInt; push_cast; omega)
+  have hy' : R.Le (R.ofQ y1) (R.ofQ y0) := R.ofQ_le hy
+  refine ⟨⟨?_, R.le_trans (R.le_abs_self' _) (R.le_trans hre hA')⟩, ⟨?_, R.le_trans (R.le_abs_self' _) (R.le_trans him hy')⟩⟩
+  · refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (-(mq A))) (e2 := .neg (.const (mq A))) fun _ => Q.eqv_refl _))
+      (R.le_trans (R.neg_le_neg (R.le_trans hre hA')) (R.neg_abs_le_self' _))
+  · refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (-y0)) (e2 := .neg (.const y0)) fun _ => Q.eqv_refl _))
+      (R.le_trans (R.neg_le_neg (R.le_trans him hy')) (R.neg_abs_le_self' _))
+
+section HAbs
+variable (A : Nat) {C0 : Nat} {y0 : Q} (hy0 : Q.Le 0 y0)
+  (hcos : ∀ y : R, R.Le (R.ofQ (-y0)) y → R.Le y (R.ofQ y0) → R.Le (R.ofQ (invSucc C0)) (R.cos y))
+
+include hy0 hcos in
+/-- **`|H(u)| ≤ b_HD·e^{−|Re u|/4}`** on the inner box, with `b_HD` independent of the box. -/
+theorem HT_abs_le (hy : Q.Le y0 2) {A' m : Nat} {y1 : Q} (hm : 3 ≤ m) (hA : A' + 1 ≤ A)
+    (hy1 : Q.Le (y1 + mq 4 * rho m) y0) {u : Cx} (hre : R.Le (R.abs u.re) (R.ofQ (mq A')))
+    (him : R.Le (R.abs u.im) (R.ofQ y1)) :
+    R.Le (norm (HT A hy0 hcos u)) (R.ofQ (mq (bHD A C0)) * R.exp (-(R.ofQ (invSucc 3) * R.abs u.re))) := by
+  have h4 : Q.Le 0 (mq 4 * rho m) := by
+    unfold Q.Le rho mq ofInt invSucc; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
+      show (0 : Q).den = 1 from rfl]; push_cast; omega
+  have hyy : Q.Le y1 y0 := Q.le_trans (Q.le_add_of_nonneg_right h4) hy1
+  have hu := box_of_abs hA hyy hre him
+  refine R.le_cases u.re (fun hneg => ?_) (fun hpos => ?_)
+  · -- `Re u ≤ 0`: use `H(u) = H(−u)`
+    have hre' : R.Le (R.abs (-u).re) (R.ofQ (mq A')) := R.le_of_eqv_of_le (R.abs_neg_eqv u.re) hre
+    have him' : R.Le (R.abs (-u).im) (R.ofQ y1) := R.le_of_eqv_of_le (R.abs_neg_eqv u.im) him
+    have hE := HT_even A hy0 hcos hy hm hA hy1 hre him
+    have hd := HT_decay A hy0 hcos (box_of_abs hA hyy hre' him') (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 0)
+      (e2 := .neg (.const 0)) fun _ => by simp only [RE.ev]; unfold Q.Eqv; decide)) (R.neg_le_neg hneg))
+    have ea : R.Eqv (-u).re (R.abs u.re) := R.eqv_symm (R.eqv_trans (R.eqv_symm (R.abs_neg_eqv _))
+      (R.abs_of_nonneg (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 0) (e2 := .neg (.const 0)) fun _ => by simp only [RE.ev]; unfold Q.Eqv; decide))
+        (R.neg_le_neg hneg))))
+    refine R.le_of_eqv_of_le (norm_respects (eqv_symm hE)) (R.le_trans hd (R.le_of_eqv ?_))
+    exact R.mul_respects (R.eqv_refl _) (R.exp_respects (R.neg_respects (R.mul_respects (R.eqv_refl _) ea)))
+  · refine R.le_trans (HT_decay A hy0 hcos hu hpos) (R.le_of_eqv ?_)
+    exact R.mul_respects (R.eqv_refl _) (R.exp_respects (R.neg_respects (R.mul_respects (R.eqv_refl _)
+      (R.eqv_symm (R.abs_of_nonneg hpos)))))
+
+end HAbs
+
 section Line
 variable (A : Nat) {C0 : Nat} {y0 : Q} (hy0 : Q.Le 0 y0)
   (hcos : ∀ y : R, R.Le (R.ofQ (-y0)) y → R.Le y (R.ofQ y0) → R.Le (R.ofQ (invSucc C0)) (R.cos y))
@@ -32,70 +76,15 @@ include hy in
 theorem HT_line_bd {A' m : Nat} {y1 : Q} (hm : 3 ≤ m) (hA : A' + 1 ≤ A) (hy1 : Q.Le (y1 + mq 4 * rho m) y0)
     {x : R} {yq : Q} (hx : R.Le (R.abs x) (R.ofQ (mq A'))) (hyq : Q.Le (Q.abs yq) y1) :
     R.Le (norm (HT A hy0 hcos ⟨x, R.ofQ yq⟩))
-      (R.ofQ (mq (bHD A C0 + bHT A C0)) * R.exp (R.ofQ (invSucc 3)) * R.exp (-(R.ofQ (invSucc 3) * R.abs x))) := by
-  have h4 : Q.Le 0 (mq 4 * rho m) := by
-    unfold Q.Le rho mq ofInt invSucc; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; omega
-  have hy10 : Q.Le y1 y0 := Q.le_trans (Q.le_add_of_nonneg_right h4) hy1
-  have hA' : R.Le (R.ofQ (mq A')) (R.ofQ (mq A)) := R.ofQ_le (by unfold Q.Le mq ofInt; push_cast; omega)
+      (R.ofQ (mq (bHD A C0)) * R.exp (R.ofQ (invSucc 3)) * R.exp (-(R.ofQ (invSucc 3) * R.abs x))) := by
   have hyR : R.Le (R.abs (R.ofQ yq)) (R.ofQ y1) := R.le_of_eqv_of_le (rabs_ofQ yq) (R.ofQ_le hyq)
-  have inbox : ∀ u : Cx, R.Le (R.abs u.re) (R.ofQ (mq A')) → R.Le (R.abs u.im) (R.ofQ y1) → sBox A y0 u := fun u h1 h2 =>
-    ⟨⟨R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (-(mq A))) (e2 := .neg (.const (mq A))) fun _ => by
-        simp only [RE.ev]; exact Q.eqv_refl _)) (rneg_le_of_abs_le (R.le_trans h1 hA')),
-      R.le_trans (R.le_abs_self' _) (R.le_trans h1 hA')⟩,
-     ⟨R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (-y0)) (e2 := .neg (.const y0)) fun _ => by
-        simp only [RE.ev]; exact Q.eqv_refl _)) (rneg_le_of_abs_le (R.le_trans h2 (R.ofQ_le hy10))),
-      R.le_trans (R.le_abs_self' _) (R.le_trans h2 (R.ofQ_le hy10))⟩⟩
+  have h := HT_abs_le A hy0 hcos hy hm hA hy1 (u := ⟨x, R.ofQ yq⟩) hx hyR
   have hb1 : R.Le (R.ofQ 1) (R.exp (R.ofQ (invSucc 3))) := R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv []
     (e1 := .const 1) (e2 := .add (.const 1) (.const 0)) fun _ => by simp only [RE.ev]; unfold Q.Eqv; decide)) (R.add_le_add (R.le_refl _)
       (R.ofQ_le (invSucc_nonneg 3)))) (R.one_add_le_exp (R.ofQ_le (invSucc_nonneg 3)))
-  have hsum : ∀ c : Nat, c ≤ bHD A C0 + bHT A C0 → R.Le (R.ofQ (mq c)) (R.ofQ (mq (bHD A C0 + bHT A C0)) * R.exp (R.ofQ (invSucc 3))) :=
-    fun c hc => R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq c)) (e2 := .mul (.const (mq c)) (.const 1)) fun _ => by
-      simp only [RE.ev]; qeqA)) (rmul_le2 (mqle hc) hb1 (R.ofQ_le (ofInt_nonneg _))
-        (R.ofQ_le (by decide)))
-  have hE0 : R.Le (R.ofQ 0) (R.exp (-(R.ofQ (invSucc 3) * R.abs x))) := R.exp_nonneg _
-  have hC0 : R.Le (R.ofQ 0) (R.ofQ (mq (bHD A C0 + bHT A C0)) * R.exp (R.ofQ (invSucc 3))) :=
-    R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.exp_nonneg _)
-  -- `e^{−a/4} ≤ e^{−|x|/4}` when `|x| ≤ a`
-  have expb : ∀ a : R, R.Le (R.abs x) a → R.Le (R.exp (-(R.ofQ (invSucc 3) * a))) (R.exp (-(R.ofQ (invSucc 3) * R.abs x))) :=
-    fun a h => R.exp_mono (R.neg_le_neg (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 3)) h))
-  rcases R.dichQ x 0 1 with hle | hge
-  · rcases R.dichQ x (-1) 1 with hle2 | hge2
-    · -- `x ≤ 0`: evenness
-      have hx0 : R.Le x (R.ofQ 0) := R.le_trans hle2 (R.ofQ_le (by decide))
-      set u : Cx := ⟨-x, -R.ofQ yq⟩
-      have hu : sBox A y0 u := inbox u (R.le_of_eqv_of_le (R.abs_neg_eqv x) hx) (R.le_of_eqv_of_le (R.abs_neg_eqv _) hyR)
-      have hev := HT_even A hy0 hcos hy hm hA hy1 (u := u) (R.le_of_eqv_of_le (R.abs_neg_eqv x) hx) (R.le_of_eqv_of_le (R.abs_neg_eqv _) hyR)
-      have hnn : Eqv (-u) ⟨x, R.ofQ yq⟩ := ⟨RE.eqv [x] (e1 := .neg (.neg (.var 0))) (e2 := .var 0) fun _ => by simp only [RE.ev]; qeqA,
-        RE.eqv [R.ofQ yq] (e1 := .neg (.neg (.var 0))) (e2 := .var 0) fun _ => by simp only [RE.ev]; qeqA⟩
-      have hre : R.Le (R.ofQ 0) u.re := R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 0) (e2 := .neg (.const 0)) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv; decide)) (R.neg_le_neg hx0)
-      have hd := HT_decay A hy0 hcos hu hre
-      have hax : R.Le (R.abs x) (-x) := R.abs_le_of_both (R.le_trans hx0 (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 0)
-        (e2 := .neg (.const 0)) fun _ => by simp only [RE.ev]; unfold Q.Eqv; decide)) (R.neg_le_neg hx0))) (R.le_refl _)
-      refine R.le_of_eqv_of_le (norm_respects (eqv_trans (HT_resp A hy0 hcos (eqv_symm hnn)) hev)) (R.le_trans hd ?_)
-      exact rmul_le2 (hsum _ (Nat.le_add_right _ _)) (expb _ hax) hC0 (R.exp_nonneg _)
-    · -- `−1 ≤ x ≤ 1`: the box bound
-      have hx1 : R.Le (R.abs x) (R.ofQ 1) := R.abs_le_of_both (R.le_trans hle (R.ofQ_le (by
-        unfold Q.Le invSucc; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; decide)))
-        (R.le_trans (R.neg_le_neg hge2) (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (-1))) (e2 := .const 1) fun _ => by
-          simp only [RE.ev]; unfold Q.Eqv; decide)))
-      have hb := HT_bd A hy0 hcos hy (inbox ⟨x, R.ofQ yq⟩ hx hyR)
-      have he : R.Le (R.ofQ 1) (R.exp (R.ofQ (invSucc 3)) * R.exp (-(R.ofQ (invSucc 3) * R.abs x))) := by
-        refine R.le_trans (R.le_of_eqv (R.eqv_symm R.exp_zero)) (R.le_trans (R.exp_mono ?_) (R.le_of_eqv (R.exp_add _ _)))
-        refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 0) (e2 := .add (.const (invSucc 3)) (.neg (.mul (.const (invSucc 3)) (.const 1))))
-          fun _ => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; decide))
-          (R.add_le_add (R.le_refl _) (R.neg_le_neg (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 3)) hx1)))
-      refine R.le_trans hb (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq (bHT A C0))) (e2 := .mul (.const (mq (bHT A C0))) (.const 1))
-        fun _ => by simp only [RE.ev]; qeqA)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) he) (R.le_trans
-          (R.le_of_eqv (R.eqv_symm (R.mul_assoc _ _ _))) (R.mul_le_mul_nonneg (R.mul_le_mul_nonneg (mqle (Nat.le_add_left _ _))
-            (R.exp_nonneg _)) hE0))))
-  · -- `x ≥ 0`
-    have hu : sBox A y0 ⟨x, R.ofQ yq⟩ := inbox _ hx hyR
-    have hd := HT_decay A hy0 hcos hu hge
-    have hax : R.Le (R.abs x) x := R.abs_le_of_both (R.le_refl _) (R.le_trans (R.neg_le_neg hge) (R.le_trans (R.le_of_eqv
-      (RE.eqv [] (e1 := .neg (.const 0)) (e2 := .const 0) fun _ => by simp only [RE.ev]; unfold Q.Eqv; decide)) hge))
-    exact R.le_trans hd (rmul_le2 (hsum _ (Nat.le_add_right _ _)) (expb _ hax) hC0 (R.exp_nonneg _))
+  refine R.le_trans h (R.le_trans (R.le_of_eqv (RE.eqv [R.ofQ (mq (bHD A C0)), R.exp (-(R.ofQ (invSucc 3) * R.abs x))]
+    (e1 := .mul (.var 0) (.var 1)) (e2 := .mul (.mul (.var 0) (.const 1)) (.var 1)) fun _ => by simp only [RE.ev]; qeqA))
+    (R.mul_le_mul_nonneg (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hb1) (R.exp_nonneg _)))
 
 end Line
 

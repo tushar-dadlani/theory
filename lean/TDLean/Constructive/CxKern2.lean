@@ -54,7 +54,7 @@ abbrev Hline (θ : R) (x : R) : Cx := HT A hy0 hcos ⟨x + -θ, R.ofQ yq⟩
 abbrev ωHT (A C0 : Nat) (ωH : Nat → Nat) : Nat → Nat := fun k => ωH 0 + (bHT' A C0 + 1) * (k + 1)
 
 /-- `H` constant `(K₁ + K₂)e^{1/4}` on the line. -/
-abbrev bline (A C0 : Nat) : R := R.ofQ (mq (bHD A C0 + bHT A C0)) * R.exp (R.ofQ (invSucc 3))
+abbrev bline (A C0 : Nat) : R := R.ofQ (mq (bHD A C0)) * R.exp (R.ofQ (invSucc 3))
 
 theorem bline_nonneg (A C0 : Nat) : R.Le (R.ofQ 0) (bline A C0) := R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.exp_nonneg _)
 

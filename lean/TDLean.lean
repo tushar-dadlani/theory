@@ -2366,6 +2366,9 @@ import TDLean.Constructive.CxFk
 -- W549: shift bounds only for a,b <= N (the unrestricted hypothesis was unsatisfiable); grid sums vs integrals; Stirling at y near pi/2; sum of (n+1)^{-1/2} (Selberg F2)
 import TDLean.Constructive.CxRSgrid
 
+-- W550: H does not depend on the box; |H(u)| <= b_HD e^{-|Re u|/4} with b_HD box-free; bline box-free (Selberg Fx2-3)
+import TDLean.Constructive.CxHbox
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2985,3 +2988,4 @@ import TDLean.Audit.ConstructiveWave546
 import TDLean.Audit.ConstructiveWave547
 import TDLean.Audit.ConstructiveWave548
 import TDLean.Audit.ConstructiveWave549
+import TDLean.Audit.ConstructiveWave550
