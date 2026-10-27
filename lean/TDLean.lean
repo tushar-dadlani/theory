@@ -2282,6 +2282,9 @@ import TDLean.Constructive.CxThetaSum
 -- Selberg D21 — the diagonal for any weight and interval; eps=0 pairs
 import TDLean.Constructive.CxDiagQ
 
+-- Selberg D22 — the unweighted theta-part on a block
+import TDLean.Constructive.CxBlockSum
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2873,3 +2876,4 @@ import TDLean.Audit.ConstructiveWave518
 import TDLean.Audit.ConstructiveWave519
 import TDLean.Audit.ConstructiveWave520
 import TDLean.Audit.ConstructiveWave521
+import TDLean.Audit.ConstructiveWave522
