@@ -2221,6 +2221,9 @@ import TDLean.Constructive.CxKern3
 -- Selberg D1 — oscillatory integrals by parts
 import TDLean.Constructive.CxIBP
 
+-- Selberg D2 — the real theta profile
+import TDLean.Constructive.CxPsiR
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2792,3 +2795,4 @@ import TDLean.Audit.ConstructiveWave498
 import TDLean.Audit.ConstructiveWave499
 import TDLean.Audit.ConstructiveWave500
 import TDLean.Audit.ConstructiveWave501
+import TDLean.Audit.ConstructiveWave502
