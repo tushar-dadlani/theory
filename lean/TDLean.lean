@@ -2264,6 +2264,9 @@ import TDLean.Constructive.CxPairPP
 -- Selberg D15 — diagonal weights are the terms of S(eps)
 import TDLean.Constructive.CxWmatch
 
+-- Selberg D16 — diagonal main terms sum to S(0), S(eps)
+import TDLean.Constructive.CxQuadS
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2849,3 +2852,4 @@ import TDLean.Audit.ConstructiveWave512
 import TDLean.Audit.ConstructiveWave513
 import TDLean.Audit.ConstructiveWave514
 import TDLean.Audit.ConstructiveWave515
+import TDLean.Audit.ConstructiveWave516
