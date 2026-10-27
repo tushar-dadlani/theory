@@ -2270,6 +2270,9 @@ import TDLean.Constructive.CxQuadS
 -- Selberg D17 — the kernel split into its pieces
 import TDLean.Constructive.CxKdec
 
+-- Selberg D18 — the theta-part of |K|^2 as a sum over pairs of pairs
+import TDLean.Constructive.CxK2int
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2857,3 +2860,4 @@ import TDLean.Audit.ConstructiveWave514
 import TDLean.Audit.ConstructiveWave515
 import TDLean.Audit.ConstructiveWave516
 import TDLean.Audit.ConstructiveWave517
+import TDLean.Audit.ConstructiveWave518
