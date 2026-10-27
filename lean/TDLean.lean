@@ -2339,6 +2339,9 @@ import TDLean.Constructive.CxZetaHead
 -- W540: the first moment of a triple Dirichlet polynomial, |int G - x0 y0^2 (q-p)| <= 8 sum|x| (sum|y|)^2 (Selberg L3c)
 import TDLean.Constructive.CxFirstMom
 
+-- W541: the pointwise lower bound |Re F_K| >= kappa0/4 |G3| - err (Selberg L4a)
+import TDLean.Constructive.CxLowPt
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2949,3 +2952,4 @@ import TDLean.Audit.ConstructiveWave537
 import TDLean.Audit.ConstructiveWave538
 import TDLean.Audit.ConstructiveWave539
 import TDLean.Audit.ConstructiveWave540
+import TDLean.Audit.ConstructiveWave541
