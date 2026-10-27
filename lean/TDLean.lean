@@ -2276,6 +2276,9 @@ import TDLean.Constructive.CxK2int
 -- Selberg D19 — one pair of pairs against its main term
 import TDLean.Constructive.CxPPmain
 
+-- Selberg D20 — the eps-weighted theta-part of int |K|^2
+import TDLean.Constructive.CxThetaSum
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2865,3 +2868,4 @@ import TDLean.Audit.ConstructiveWave516
 import TDLean.Audit.ConstructiveWave517
 import TDLean.Audit.ConstructiveWave518
 import TDLean.Audit.ConstructiveWave519
+import TDLean.Audit.ConstructiveWave520
