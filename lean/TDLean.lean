@@ -2233,6 +2233,9 @@ import TDLean.Constructive.CxDiagI
 -- Selberg D5 — one eps-weighted diagonal integral
 import TDLean.Constructive.CxDiagE
 
+-- Selberg D6 — the universal constant and the eps=0 blocks
+import TDLean.Constructive.CxDiagC
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2808,3 +2811,4 @@ import TDLean.Audit.ConstructiveWave502
 import TDLean.Audit.ConstructiveWave503
 import TDLean.Audit.ConstructiveWave504
 import TDLean.Audit.ConstructiveWave505
+import TDLean.Audit.ConstructiveWave506
