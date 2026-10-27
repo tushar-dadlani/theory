@@ -2245,6 +2245,9 @@ import TDLean.Constructive.CxPairT
 -- Selberg D9 — one off-diagonal pair
 import TDLean.Constructive.CxOffD
 
+-- Selberg D10 — the off-diagonal of one pair of pairs
+import TDLean.Constructive.CxOffS
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2824,3 +2827,4 @@ import TDLean.Audit.ConstructiveWave506
 import TDLean.Audit.ConstructiveWave507
 import TDLean.Audit.ConstructiveWave508
 import TDLean.Audit.ConstructiveWave509
+import TDLean.Audit.ConstructiveWave510
