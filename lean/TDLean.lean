@@ -2300,6 +2300,9 @@ import TDLean.Constructive.CxMh
 -- Comparing integrals piece by piece (Selberg D27)
 import TDLean.Constructive.CxIntChain
 
+-- |Km|^2 on one block and dyadically (Selberg D28)
+import TDLean.Constructive.CxBlkK
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2897,3 +2900,4 @@ import TDLean.Audit.ConstructiveWave524
 import TDLean.Audit.ConstructiveWave525
 import TDLean.Audit.ConstructiveWave526
 import TDLean.Audit.ConstructiveWave527
+import TDLean.Audit.ConstructiveWave528
