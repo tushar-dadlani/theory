@@ -2318,6 +2318,9 @@ import TDLean.Constructive.CxDmol
 -- Summing the dyadic series (Selberg D33)
 import TDLean.Constructive.CxDnum
 
+-- The second moment int|K|^2 (Selberg M2)
+import TDLean.Constructive.CxM2
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2921,3 +2924,4 @@ import TDLean.Audit.ConstructiveWave530
 import TDLean.Audit.ConstructiveWave531
 import TDLean.Audit.ConstructiveWave532
 import TDLean.Audit.ConstructiveWave533
+import TDLean.Audit.ConstructiveWave534
