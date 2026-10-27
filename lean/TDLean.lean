@@ -2345,6 +2345,12 @@ import TDLean.Constructive.CxLowPt
 -- W542: the lower bound int|Re F_K| >= c(x0 y0^2 (q-p) - 8 sum|x| (sum|y|)^2) - eps(q-p) (Selberg L4b)
 import TDLean.Constructive.CxLowInt
 
+-- W544: sliding windows and the counting inequality (Selberg C2)
+import TDLean.Constructive.CxCount
+
+-- W543: a gap between int|Re g| and |int Re g| forces both signs; a good window contains a zero (Selberg C1)
+import TDLean.Constructive.CxSignSplit
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2957,3 +2963,5 @@ import TDLean.Audit.ConstructiveWave539
 import TDLean.Audit.ConstructiveWave540
 import TDLean.Audit.ConstructiveWave541
 import TDLean.Audit.ConstructiveWave542
+import TDLean.Audit.ConstructiveWave543
+import TDLean.Audit.ConstructiveWave544
