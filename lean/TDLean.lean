@@ -2285,6 +2285,9 @@ import TDLean.Constructive.CxDiagQ
 -- Selberg D22 — the unweighted theta-part on a block
 import TDLean.Constructive.CxBlockSum
 
+-- UCI functions are bounded; parallelogram inequality under a weight
+import TDLean.Constructive.CxUciBd
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2877,3 +2880,4 @@ import TDLean.Audit.ConstructiveWave519
 import TDLean.Audit.ConstructiveWave520
 import TDLean.Audit.ConstructiveWave521
 import TDLean.Audit.ConstructiveWave522
+import TDLean.Audit.ConstructiveWave523
