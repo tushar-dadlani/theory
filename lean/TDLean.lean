@@ -2303,6 +2303,9 @@ import TDLean.Constructive.CxIntChain
 -- |Km|^2 on one block and dyadically (Selberg D28)
 import TDLean.Constructive.CxBlkK
 
+-- The negative side (Selberg D29)
+import TDLean.Constructive.CxKneg
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2901,3 +2904,4 @@ import TDLean.Audit.ConstructiveWave525
 import TDLean.Audit.ConstructiveWave526
 import TDLean.Audit.ConstructiveWave527
 import TDLean.Audit.ConstructiveWave528
+import TDLean.Audit.ConstructiveWave529
