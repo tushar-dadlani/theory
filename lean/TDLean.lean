@@ -2261,6 +2261,9 @@ import TDLean.Constructive.CxEEmod
 -- Selberg D14 — one pair of pairs of the kernel
 import TDLean.Constructive.CxPairPP
 
+-- Selberg D15 — diagonal weights are the terms of S(eps)
+import TDLean.Constructive.CxWmatch
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2845,3 +2848,4 @@ import TDLean.Audit.ConstructiveWave511
 import TDLean.Audit.ConstructiveWave512
 import TDLean.Audit.ConstructiveWave513
 import TDLean.Audit.ConstructiveWave514
+import TDLean.Audit.ConstructiveWave515
