@@ -2360,6 +2360,9 @@ import TDLean.Constructive.CxZeroList
 -- W547: the counting inequality for sliding windows of an integral (Selberg C5)
 import TDLean.Constructive.CxCountMain
 
+-- W548: F_K(t) as a function of t; its windows are averaged transforms; sign link (Selberg F1)
+import TDLean.Constructive.CxFk
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2977,3 +2980,4 @@ import TDLean.Audit.ConstructiveWave544
 import TDLean.Audit.ConstructiveWave545
 import TDLean.Audit.ConstructiveWave546
 import TDLean.Audit.ConstructiveWave547
+import TDLean.Audit.ConstructiveWave548
