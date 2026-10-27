@@ -2398,6 +2398,9 @@ import TDLean.Constructive.CxWire5
 -- Selberg F11: lower bound for the integral of |Re F_K|
 import TDLean.Constructive.CxLowFK
 
+-- Selberg F12: second moments of F_K from small-box mean squares
+import TDLean.Constructive.CxWire6
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3027,3 +3030,4 @@ import TDLean.Audit.ConstructiveWave556
 import TDLean.Audit.ConstructiveWave557
 import TDLean.Audit.ConstructiveWave558
 import TDLean.Audit.ConstructiveWave559
+import TDLean.Audit.ConstructiveWave560
