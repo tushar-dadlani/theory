@@ -2351,6 +2351,12 @@ import TDLean.Constructive.CxCount
 -- W543: a gap between int|Re g| and |int Re g| forces both signs; a good window contains a zero (Selberg C1)
 import TDLean.Constructive.CxSignSplit
 
+-- W545: the clamped grid, windows as sums of cells, AM-GM on windows (Selberg C3)
+import TDLean.Constructive.CxWin
+
+-- W546: pigeonhole over residue classes and a list of distinct zeros, one per good window (Selberg C4)
+import TDLean.Constructive.CxZeroList
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2965,3 +2971,5 @@ import TDLean.Audit.ConstructiveWave541
 import TDLean.Audit.ConstructiveWave542
 import TDLean.Audit.ConstructiveWave543
 import TDLean.Audit.ConstructiveWave544
+import TDLean.Audit.ConstructiveWave545
+import TDLean.Audit.ConstructiveWave546
