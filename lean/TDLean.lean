@@ -2327,6 +2327,9 @@ import TDLean.Constructive.CxBk
 -- W536: |pi^{-w}Gamma(w)| on the critical line from below, (T+1)^{-1/4}e^{-pi|t|/4} (Selberg L1)
 import TDLean.Constructive.CxGamLine
 
+-- W537: the pair weights are |phi(1/2+it)|^2; the mollified top is |phi|^2 Top (Selberg L2a)
+import TDLean.Constructive.CxPhiSq
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2933,3 +2936,4 @@ import TDLean.Audit.ConstructiveWave533
 import TDLean.Audit.ConstructiveWave534
 import TDLean.Audit.ConstructiveWave535
 import TDLean.Audit.ConstructiveWave536
+import TDLean.Audit.ConstructiveWave537
