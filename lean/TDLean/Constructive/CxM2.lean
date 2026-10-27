@@ -69,7 +69,7 @@ variable (A : Nat) {C0 : Nat} {y0 : Q} (hy0 : Q.Le 0 y0)
 include hy hH hm hA hy1 in
 /-- **`Re∫_{−S}^{S}|K(clamp x)|² ≤ e(T⁻ + T⁺)`.** -/
 theorem M2_split (yq : Q) (hyq : Q.Le (Q.abs yq) y1) (hyq' : Q.Le (Q.abs (-yq)) y1) (β : Nat → R) (N : Nat) {Rb : Nat}
-    (hθ : ∀ a b, R.Le (R.abs (θab a b)) (R.ofQ (mq Rb))) (e S S0 SK : Nat) (h0S : 0 < S) (hSS0 : S < S0) (hS0K : S0 ≤ SK)
+    (hθ : ∀ a b, a ≤ N → b ≤ N → R.Le (R.abs (θab a b)) (R.ofQ (mq Rb))) (e S S0 SK : Nat) (h0S : 0 < S) (hSS0 : S < S0) (hS0K : S0 ≤ SK)
     (hSKA : SK + Rb ≤ A') (h1K : 1 ≤ SK) (hε : R.Le (R.ofQ (hqe e) * R.ofQ (mq S)) (R.ofQ 1)) {M : Nat} (hSM : S ≤ M)
     {ωk : Nat → Nat}
     (hkk : UCI (fun u => kK A hy0 hcos yq (cMol β) (fun a b => θab a b) N S u *
@@ -110,8 +110,8 @@ theorem M2_split (yq : Q) (hyq : Q.Le (Q.abs yq) y1) (hyq' : Q.Le (Q.abs (-yq)) 
         (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const 0)) (e2 := .const 0) fun _ => by
           simp only [RE.ev]; first | decide | (unfold Q.Eqv; decide) | qeqA)) (mq_nn S)))
       have hu : R.Le (R.abs (R.ofQ q)) (R.ofQ (mq S)) := R.le_of_eqv_of_le (R.abs_of_nonneg h0) h2
-      have hx : ∀ a b, R.Le (R.abs (R.ofQ q + θab a b)) (R.ofQ (mq A')) := fun a b =>
-        R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add hu (hθ a b))
+      have hx : ∀ a b, a ≤ N → b ≤ N → R.Le (R.abs (R.ofQ q + θab a b)) (R.ofQ (mq A')) := fun a b ha hb =>
+        R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add hu (hθ a b ha hb))
           (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le (by unfold Q.Le mq ofInt; simp only [add_num, add_den]; push_cast; omega))))
       exact mulconj_resp (eqv_trans (Kmol_resp A hy0 hcos yq _ _ N (R.eqv_trans (R.clampQ_eqv l1 l2) (en _)))
         (Kmol_negM A hy0 hcos hy hm hA hy1 yq hyq' β N _ hx)))
@@ -128,7 +128,7 @@ theorem M2_split (yq : Q) (hyq : Q.Le (Q.abs yq) y1) (hyq' : Q.Le (Q.abs (-yq)) 
 include hy hH hm hA hy1 in
 /-- **The second moment for the mollified kernel**: `Re∫_{−S}^{S}|K(clamp x)|² ≤ 2e((e+1)U + V)`. -/
 theorem M2_mol (yq : Q) (hyq : Q.Le (Q.abs yq) y1) (hyq' : Q.Le (Q.abs (-yq)) y1) (η : Q) (N N1 : Nat) {Rb : Nat}
-    (hθ : ∀ a b, R.Le (R.abs (θab a b)) (R.ofQ (mq Rb))) (e : Nat) (he : 1 ≤ e) (S S0 L : Nat) (h0S : 0 < S)
+    (hθ : ∀ a b, a ≤ N → b ≤ N → R.Le (R.abs (θab a b)) (R.ofQ (mq Rb))) (e : Nat) (he : 1 ≤ e) (S S0 L : Nat) (h0S : 0 < S)
     (hSS0 : S < S0) (hS0K : S0 < 4 * (L + 1)) (hSKA : 4 * (L + 1) + Rb ≤ A') (hS02 : 2 * Rb ≤ S0)
     (hS7 : 7 * Rb + 5 ≤ 4 * (L + 1)) {MA : Nat} (hSMA : 4 * (L + 1) + (Rb + 1) ≤ MA) (hMA : MA ≤ A)
     {ℓc : R} (hℓc : R.Eqv (R.exp ℓc) (R.ofQ (mq 2) * R.cos (R.ofQ yq))) (hℓc0 : R.Le ℓc (R.ofQ 0))

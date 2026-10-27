@@ -2363,6 +2363,9 @@ import TDLean.Constructive.CxCountMain
 -- W548: F_K(t) as a function of t; its windows are averaged transforms; sign link (Selberg F1)
 import TDLean.Constructive.CxFk
 
+-- W549: shift bounds only for a,b <= N (the unrestricted hypothesis was unsatisfiable); grid sums vs integrals; Stirling at y near pi/2; sum of (n+1)^{-1/2} (Selberg F2)
+import TDLean.Constructive.CxRSgrid
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2981,3 +2984,4 @@ import TDLean.Audit.ConstructiveWave545
 import TDLean.Audit.ConstructiveWave546
 import TDLean.Audit.ConstructiveWave547
 import TDLean.Audit.ConstructiveWave548
+import TDLean.Audit.ConstructiveWave549

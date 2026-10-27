@@ -18,6 +18,12 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- **A finite sum needs moduli only for its own terms.** -/
+theorem uci_dsum_le {F : Nat → R → Cx} {M : Nat} {ω : Nat → Nat → Nat} :
+    ∀ N, (∀ k, k ≤ N → UCI (F k) M (ω k)) → UCI (fun t => dsum (fun k => F k t) N) M (ωDS ω N)
+  | 0, hF => hF 0 (Nat.le_refl _)
+  | N + 1, hF => uci_add (uci_dsum_le N fun k hk => hF k (by omega)) (hF (N + 1) (Nat.le_refl _))
+
 section Sum
 variable (A : Nat) {C0 : Nat} {y0 : Q} (hy0 : Q.Le 0 y0)
   (hcos : ∀ y : R, R.Le (R.ofQ (-y0)) y → R.Le y (R.ofQ y0) → R.Le (R.ofQ (invSucc C0)) (R.cos y))
@@ -45,6 +51,13 @@ theorem Fsum_uci {Rb M : Nat} (hθ : ∀ a b, R.Le (R.abs (θ a b)) (R.ofQ (mq R
     (hT : R.Le (R.abs t) (R.ofQ (mq T))) : UCI (Fsum A hy0 hcos yq c θ N t) M (ωFs A C0 ωH c N M T) :=
   uci_dsum (fun a => uci_dsum (fun b => uci_cmul (ofR (c a b))
     (Fpair_uci A hy0 hcos hy hH hm hA hy1 yq hyq (θ a b) (hθ a b) hM t hT)) N) N
+
+include hy hH hm hA hy1 hyq in
+/-- `Fsum_uci` with the shifts bounded only for `a, b ≤ N`. -/
+theorem Fsum_uci_r {Rb M : Nat} (hθ : ∀ a b, a ≤ N → b ≤ N → R.Le (R.abs (θ a b)) (R.ofQ (mq Rb))) (hM : M + Rb ≤ A') (t : R)
+    {T : Nat} (hT : R.Le (R.abs t) (R.ofQ (mq T))) : UCI (Fsum A hy0 hcos yq c θ N t) M (ωFs A C0 ωH c N M T) :=
+  uci_dsum_le N fun a _ => uci_dsum_le N fun b hb => uci_cmul (ofR (c a b))
+    (Fpair_uci A hy0 hcos hy hH hm hA hy1 yq hyq (θ a b) (hθ a b (by assumption) hb) hM t hT)
 
 /-- The total pair error `Σ_{a,b}|c_{ab}|·ε`. -/
 abbrev epsSum (A C0 U D Rb : Nat) (c : Nat → Nat → R) (N : Nat) : R :=
@@ -154,7 +167,7 @@ variable (A : Nat) {C0 : Nat} {y0 : Q} (hy0 : Q.Le 0 y0)
   (hH : HasDerivOnD (sBox A y0) (fun u _ => HT A hy0 hcos u) (fun u _ => HT' A hy0 hcos u) ωH)
   {A' m : Nat} {y1 : Q} (hm : 3 ≤ m) (hA : A' + 1 ≤ A) (hy1 : Q.Le (y1 + mq 4 * rho m) y0)
   (yq : Q) (hyq : Q.Le (Q.abs yq) y1) (c θ : Nat → Nat → R) (N : Nat) {Rb Cb : Nat}
-  (hθ : ∀ a b, R.Le (R.abs (θ a b)) (R.ofQ (mq Rb))) (hcB : ∀ a b, R.Le (R.abs (c a b)) (R.ofQ (mq Cb)))
+  (hθ : ∀ a b, a ≤ N → b ≤ N → R.Le (R.abs (θ a b)) (R.ofQ (mq Rb))) (hcB : ∀ a b, R.Le (R.abs (c a b)) (R.ofQ (mq Cb)))
 
 /-- The modulus of `K`. -/
 abbrev ωK (A C0 : Nat) (ωH : Nat → Nat) (c : Nat → Nat → R) (N : Nat) : Nat → Nat :=
@@ -162,19 +175,20 @@ abbrev ωK (A C0 : Nat) (ωH : Nat → Nat) (c : Nat → Nat → R) (N : Nat) : 
 
 include hy hH hm hA hy1 hyq hθ in
 theorem Kmol_uci {M : Nat} (hM : M + Rb ≤ A') : UCI (Kmol A hy0 hcos yq c θ N) M (ωK A C0 ωH c N) :=
-  uci_dsum (fun a => uci_dsum (fun b => uci_cmul (ofR (c a b))
-    (Hline_uci A hy0 hcos hy hH hm hA hy1 yq hyq (θ a b) (hθ a b) hM)) N) N
+  uci_dsum_le N fun a ha => uci_dsum_le N fun b hb => uci_cmul (ofR (c a b))
+    (Hline_uci A hy0 hcos hy hH hm hA hy1 yq hyq (θ a b) (hθ a b ha hb) hM)
 
 include hy hm hA hy1 hyq hθ hcB in
 /-- `‖K(x)‖ ≤ (N+1)²C_b K₂` on `[−M, M]`. -/
 theorem Kmol_bd {M : Nat} (hM : M + Rb ≤ A') (x : R) (hx : R.Le (R.abs x) (R.ofQ (mq M))) :
     R.Le (norm (Kmol A hy0 hcos yq c θ N x)) (R.ofQ (mq ((N + 1) * ((N + 1) * (Cb * bHT A C0))))) := by
-  have hterm : ∀ a b, R.Le (norm (ofR (c a b) * Hline A hy0 hcos yq (θ a b) x)) (R.ofQ (mq (Cb * bHT A C0))) := fun a b => by
-    have hxb : R.Le (R.abs (x + -θ a b)) (R.ofQ (mq A')) := rabsdiff_le hx (hθ a b) hM
+  have hterm : ∀ a b, a ≤ N → b ≤ N → R.Le (norm (ofR (c a b) * Hline A hy0 hcos yq (θ a b) x)) (R.ofQ (mq (Cb * bHT A C0))) :=
+      fun a b ha hb => by
+    have hxb : R.Le (R.abs (x + -θ a b)) (R.ofQ (mq A')) := rabsdiff_le hx (hθ a b ha hb) hM
     refine R.le_trans (R.le_of_eqv (norm_ofR_mul _ _)) (R.le_trans (rmul_le2 (hcB a b) (HT_bd A hy0 hcos hy
       (line_box A hy hm hA hy1 yq hyq hxb)) (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv (mqmul_eqv Cb (bHT A C0))))
-  refine R.le_trans (norm_dsum_le _ N) (R.le_trans (R.sumR_le fun a _ => R.le_trans (norm_dsum_le _ N)
-    (R.le_trans (R.sumR_le fun b _ => hterm a b) (R.le_of_eqv (R.sumR_constR _ N)))) (R.le_trans (R.le_of_eqv (R.sumR_constR _ N))
+  refine R.le_trans (norm_dsum_le _ N) (R.le_trans (R.sumR_le fun a ha => R.le_trans (norm_dsum_le _ N)
+    (R.le_trans (R.sumR_le fun b hb => hterm a b ha hb) (R.le_of_eqv (R.sumR_constR _ N)))) (R.le_trans (R.le_of_eqv (R.sumR_constR _ N))
       (R.le_of_eqv ?_)))
   exact R.eqv_trans (R.mul_respects (R.eqv_refl _) (mqmul_eqv (N + 1) (Cb * bHT A C0))) (mqmul_eqv (N + 1) ((N + 1) * (Cb * bHT A C0)))
 

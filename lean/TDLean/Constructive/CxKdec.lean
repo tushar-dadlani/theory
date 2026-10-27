@@ -88,15 +88,15 @@ theorem K1_bd (x : R) :
 
 include hy0 hcos in
 /-- **On the box, `‖K₃(x)‖ ≤ Σ|c|·2e^{(x−θ)/4}·(K+1)/(N₁+1)`** (`K = bK A C₀`). -/
-theorem K3_bd (x : R) (hbox : ∀ a b, sBox A y0 ⟨x + -θ a b, R.ofQ yq⟩) :
+theorem K3_bd (x : R) (hbox : ∀ a b, a ≤ N → b ≤ N → sBox A y0 ⟨x + -θ a b, R.ofQ yq⟩) :
     R.Le (norm (K3T A hy0 hcos yq c θ N N1 x))
       (R.sumR (fun a => R.sumR (fun b => R.abs (c a b) * (R.ofQ (mq 2) * R.exp (R.ofQ (invSucc 3) * (x + -θ a b)))) N) N *
         (R.ofQ (mq (bK A C0 + 1)) * R.ofQ (invSucc N1))) := by
-  refine R.le_trans (norm_dsum_le _ N) (R.le_trans (R.sumR_le fun a _ => R.le_trans (norm_dsum_le _ N) (R.sumR_le
+  refine R.le_trans (norm_dsum_le _ N) (R.le_trans (R.sumR_le fun a ha => R.le_trans (norm_dsum_le _ N) (R.sumR_le
     (c := fun b => R.abs (c a b) * (R.ofQ (mq 2) * R.exp (R.ofQ (invSucc 3) * (x + -θ a b))) *
-      (R.ofQ (mq (bK A C0 + 1)) * R.ofQ (invSucc N1))) fun b _ => ?_))
+      (R.ofQ (mq (bK A C0 + 1)) * R.ofQ (invSucc N1))) fun b hb => ?_))
     (R.le_trans (R.sumR_le fun a _ => R.le_of_eqv (sumR_mulR _ _ N)) (R.le_of_eqv (sumR_mulR _ _ N))))
-  have hu := hbox a b
+  have hu := hbox a b ha hb
   have hD := tmC_dbound (sbox_hk A hcos) hu
   have ht := dLim_tail_real hD (R.ofQ_le (ofInt_nonneg _)) hD N1
   have hp := psiT_eq A hy0 hcos hu

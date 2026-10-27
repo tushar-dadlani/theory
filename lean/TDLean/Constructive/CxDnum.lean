@@ -223,7 +223,7 @@ variable (A : Nat) {C0 : Nat} {y0 : Q} (hy0 : Q.Le 0 y0)
 include hy hH hm hA hy1 in
 /-- **`∫_{−S}^{S}|k|²` with the dyadic series summed**: `≤ 2(H²·blkR + 64e·(2/x₀)(U + V))`. -/
 theorem D_num (yq : Q) (hyq : Q.Le (Q.abs yq) y1) (hyq' : Q.Le (Q.abs (-yq)) y1) (η : Q) (N N1 : Nat) {Rb Cb : Nat}
-    (hθ : ∀ a b, R.Le (R.abs (θab a b)) (R.ofQ (mq Rb)))
+    (hθ : ∀ a b, a ≤ N → b ≤ N → R.Le (R.abs (θab a b)) (R.ofQ (mq Rb)))
     (hcB : ∀ a b, R.Le (R.abs (cMol (betaM η N) a b)) (R.ofQ (mq Cb)))
     (N0 J S0 L : Nat) (hN0 : 1 ≤ N0) (hS0 : Pmd N0 (J + 1) + 1 < S0) (hS0K : S0 < 4 * (L + 1))
     (hSKA : 4 * (L + 1) + Rb ≤ A') (hS02 : 2 * Rb ≤ S0) (hS7 : 7 * Rb + 5 ≤ 4 * (L + 1)) {MA : Nat}

@@ -33,7 +33,7 @@ variable (A : Nat) {C0 : Nat} {y0 : Q} (hy0 : Q.Le 0 y0)
 include hy hH hm hA hy1 in
 /-- **`∫_{−S}^{S}|k|²` split into the two dyadic halves.** -/
 theorem D_split (yq : Q) (hyq : Q.Le (Q.abs yq) y1) (hyq' : Q.Le (Q.abs (-yq)) y1) (β : Nat → R) (N : Nat) {Rb Cb : Nat}
-    (hθ : ∀ a b, R.Le (R.abs (θab a b)) (R.ofQ (mq Rb))) (hcB : ∀ a b, R.Le (R.abs (cMol β a b)) (R.ofQ (mq Cb)))
+    (hθ : ∀ a b, a ≤ N → b ≤ N → R.Le (R.abs (θab a b)) (R.ofQ (mq Rb))) (hcB : ∀ a b, R.Le (R.abs (cMol β a b)) (R.ofQ (mq Cb)))
     (N0 J S0 SK : Nat) (hS0 : Pmd N0 (J + 1) + 1 < S0) (hS0K : S0 ≤ SK) (hSKA : SK + Rb ≤ A') (h1K : 1 ≤ SK)
     (hq : Q) (hbS : Q.Le (Q.abs hq) (mq (Pmd N0 (J + 1) + 1))) {M : Nat} (hSM : Pmd N0 (J + 1) + 1 ≤ M) {ωk : Nat → Nat}
     (hkk : UCI (fun u => kmol A hy0 hcos yq (cMol β) (fun a b => θab a b) N (Pmd N0 (J + 1) + 1) hq hbS u *

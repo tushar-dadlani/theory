@@ -25,7 +25,7 @@ variable (A : Nat) {C0 : Nat} {y0 : Q} (hy0 : Q.Le 0 y0)
   (hH : HasDerivOnD (sBox A y0) (fun u _ => HT A hy0 hcos u) (fun u _ => HT' A hy0 hcos u) ωH)
   {A' m : Nat} {y1 : Q} (hm : 3 ≤ m) (hA : A' + 1 ≤ A) (hy1 : Q.Le (y1 + mq 4 * rho m) y0)
   (yq : Q) (hyq : Q.Le (Q.abs yq) y1) (c θ : Nat → Nat → R) (N : Nat) {Rb Cb : Nat}
-  (hθ : ∀ a b, R.Le (R.abs (θ a b)) (R.ofQ (mq Rb))) (hcB : ∀ a b, R.Le (R.abs (c a b)) (R.ofQ (mq Cb)))
+  (hθ : ∀ a b, a ≤ N → b ≤ N → R.Le (R.abs (θ a b)) (R.ofQ (mq Rb))) (hcB : ∀ a b, R.Le (R.abs (c a b)) (R.ofQ (mq Cb)))
   {S M : Nat} (hSM : S ≤ M) (hM : M + Rb ≤ A')
 
 theorem abs0_le (T : Nat) : R.Le (R.abs (R.ofQ 0)) (R.ofQ (mq T)) :=
@@ -119,7 +119,7 @@ theorem FKt_IkP {ωk : Nat → Nat} (hk : UCI (kK A hy0 hcos yq c θ N S) M ωk)
 /-- **`F_K` is the integral of `sum_id`** on `|t| ≤ M`. -/
 theorem FKt_Fsum {T : Nat} {t : R} (ht : R.Le (R.abs t) (R.ofQ (mq M))) (hT : R.Le (R.abs t) (R.ofQ (mq T))) :
     Eqv (FKt A hy0 hcos hy hH hm hA hy1 yq hyq c θ N hθ hcB hSM hM t)
-      (intI (Fsum A hy0 hcos yq c θ N t) (Fsum_uci A hy0 hcos hy hH hm hA hy1 yq hyq c θ N hθ (show S + Rb ≤ A' by omega) t hT)
+      (intI (Fsum A hy0 hcos yq c θ N t) (Fsum_uci_r A hy0 hcos hy hH hm hA hy1 yq hyq c θ N hθ (show S + Rb ≤ A' by omega) t hT)
         (negmq_abs_le S) (mq_abs_le S)) := by
   have hF0 := G_uc2 A hy0 hcos hy hH hm hA hy1 yq hyq c θ N hθ hcB hM (R.ofQ 0) (abs0_le 0)
   have e1 := intI_endpoints (uc2_v hF0 t) (uc2_v hF0 t) (fun x y h => mul_respects (Kmol_resp A hy0 hcos yq c θ N h)

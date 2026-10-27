@@ -54,7 +54,7 @@ theorem kmol_pos_pt (yq : Q) (c θ : Nat → Nat → R) (N S : Nat) (hq : Q) (hb
 include hy hm hA hy1 in
 /-- **`|k(−x)|² = |K_{−y}(x)·m_h(−x)|²` on `[0, S]`.** -/
 theorem kmol_neg_pt (yq : Q) (hyq : Q.Le (Q.abs (-yq)) y1) (β : Nat → R) (N S : Nat) (hq : Q) (hbS : Q.Le (Q.abs hq) (mq S))
-    {Rb : Nat} (hθ : ∀ a b, R.Le (R.abs (θab a b)) (R.ofQ (mq Rb))) (hSA : S + Rb ≤ A') {u : R}
+    {Rb : Nat} (hθ : ∀ a b, a ≤ N → b ≤ N → R.Le (R.abs (θab a b)) (R.ofQ (mq Rb))) (hSA : S + Rb ≤ A') {u : R}
     (h0 : R.Le (R.ofQ 0) u) (h2 : R.Le u (R.ofQ (mq S))) :
     Eqv (kmol A hy0 hcos yq (cMol β) (fun a b => θab a b) N S hq hbS (R.ofQ 0 + -u) *
         conj (kmol A hy0 hcos yq (cMol β) (fun a b => θab a b) N S hq hbS (R.ofQ 0 + -u)))
@@ -68,8 +68,8 @@ theorem kmol_neg_pt (yq : Q) (hyq : Q.Le (Q.abs (-yq)) y1) (β : Nat → R) (N S
     (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const 0)) (e2 := .const 0) fun _ => by
       simp only [RE.ev]; first | decide | (unfold Q.Eqv; decide) | qeqA)) (mq_nn S)))
   have hu : R.Le (R.abs u) (R.ofQ (mq S)) := R.le_of_eqv_of_le (R.abs_of_nonneg h0) h2
-  have hx : ∀ a b, R.Le (R.abs (u + θab a b)) (R.ofQ (mq A')) := fun a b =>
-    R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add hu (hθ a b))
+  have hx : ∀ a b, a ≤ N → b ≤ N → R.Le (R.abs (u + θab a b)) (R.ofQ (mq A')) := fun a b ha hb =>
+    R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add hu (hθ a b ha hb))
       (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le (by unfold Q.Le mq ofInt; simp only [add_num, add_den]; push_cast; omega))))
   refine mulconj_resp (mul_respects ?_ (eqv_refl _))
   exact eqv_trans (Kmol_resp A hy0 hcos yq _ _ N (R.eqv_trans (R.clampQ_eqv l1 l2) en))

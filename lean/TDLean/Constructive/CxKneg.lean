@@ -65,10 +65,10 @@ theorem Hline_neg (yq : Q) (hyq : Q.Le (Q.abs (-yq)) y1) (θ x : R) (hx : R.Le (
 
 include hy hm hA hy1 in
 theorem Kmol_neg (yq : Q) (hyq : Q.Le (Q.abs (-yq)) y1) (c θ : Nat → Nat → R) (N : Nat) (x : R)
-    (hx : ∀ a b, R.Le (R.abs (x + θ a b)) (R.ofQ (mq A'))) :
+    (hx : ∀ a b, a ≤ N → b ≤ N → R.Le (R.abs (x + θ a b)) (R.ofQ (mq A'))) :
     Eqv (Kmol A hy0 hcos yq c θ N (-x)) (Kmol A hy0 hcos (-yq) c (fun a b => -θ a b) N x) :=
-  dsum_congr_le N fun a _ => dsum_congr_le N fun b _ => mul_respects (eqv_refl _)
-    (Hline_neg A hy0 hcos hy hm hA hy1 yq hyq (θ a b) x (hx a b))
+  dsum_congr_le N fun a ha => dsum_congr_le N fun b hb => mul_respects (eqv_refl _)
+    (Hline_neg A hy0 hcos hy hm hA hy1 yq hyq (θ a b) x (hx a b ha hb))
 
 /-- **Swapping the double sum.** -/
 theorem Kmol_swap (yq : Q) (c c' θ θ' : Nat → Nat → R) (N : Nat) (hc : ∀ a b, R.Eqv (c' a b) (c b a))
@@ -82,7 +82,7 @@ theorem Kmol_swap (yq : Q) (c c' θ θ' : Nat → Nat → R) (N : Nat) (hc : ∀
 include hy hm hA hy1 in
 /-- **`K_y(−x) = K_{−y}(x)`** for the mollified kernel. -/
 theorem Kmol_negM (yq : Q) (hyq : Q.Le (Q.abs (-yq)) y1) (β : Nat → R) (N : Nat) (x : R)
-    (hx : ∀ a b, R.Le (R.abs (x + θab a b)) (R.ofQ (mq A'))) :
+    (hx : ∀ a b, a ≤ N → b ≤ N → R.Le (R.abs (x + θab a b)) (R.ofQ (mq A'))) :
     Eqv (Kmol A hy0 hcos yq (cMol β) (fun a b => θab a b) N (-x)) (Kmol A hy0 hcos (-yq) (cMol β) (fun a b => θab a b) N x) :=
   eqv_trans (Kmol_neg A hy0 hcos hy hm hA hy1 yq hyq _ _ N x hx)
     (Kmol_swap A hy0 hcos (-yq) _ _ _ _ N (fun a b => cMol_symm β a b) (fun a b => θab_anti a b) x)
