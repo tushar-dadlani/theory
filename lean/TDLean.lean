@@ -2239,6 +2239,9 @@ import TDLean.Constructive.CxDiagC
 -- Selberg D7 — spacing sums of the off-diagonal
 import TDLean.Constructive.CxSpace
 
+-- Selberg D8 — the terms of |K|^2
+import TDLean.Constructive.CxPairT
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -2816,3 +2819,4 @@ import TDLean.Audit.ConstructiveWave504
 import TDLean.Audit.ConstructiveWave505
 import TDLean.Audit.ConstructiveWave506
 import TDLean.Audit.ConstructiveWave507
+import TDLean.Audit.ConstructiveWave508
