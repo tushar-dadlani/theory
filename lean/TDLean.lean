@@ -2407,6 +2407,9 @@ import TDLean.Constructive.CxSelCond
 -- Selberg G1: Q2K instantiated
 import TDLean.Constructive.CxQ2Inst
 
+-- Selberg G2: PK instantiated
+import TDLean.Constructive.CxPKInst
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3039,3 +3042,4 @@ import TDLean.Audit.ConstructiveWave559
 import TDLean.Audit.ConstructiveWave560
 import TDLean.Audit.ConstructiveWave561
 import TDLean.Audit.ConstructiveWave562
+import TDLean.Audit.ConstructiveWave563
