@@ -158,18 +158,18 @@ theorem PB_bounds (b : Q) {m : Q} (h : ptOK m = true) {c : Nat} (hlo : negLoOK (
   obtain ⟨p1, p2⟩ := P_bounds h hlo hhi hn0
   exact ⟨R.le_of_le_of_eqv p1 (R.exp_respects (R.eqv_symm e)), R.le_of_eqv_of_le (R.exp_respects e) p2⟩
 
-/-- The angle `bm`, and its `cos` and `sin` brackets (`|bm| ≤ 23`, 100 terms). -/
+/-- The angle `bm`, and its `cos` and `sin` brackets (`|bm| ≤ 30`, 120 terms). -/
 abbrev zbA (b m : Q) : Q := b * m
-abbrev zbcL (b m : Q) : Q := (cpStep PRC (zbA b m) 100).2.1 + -(tm (mq 23) 100)
-abbrev zbcH (b m : Q) : Q := (cpStep PRC (zbA b m) 100).2.2 + tm (mq 23) 100
-abbrev zbsL (b m : Q) : Q := (spStep PRC (zbA b m) 100).2.1 + -(tm (mq 23) 100)
-abbrev zbsH (b m : Q) : Q := (spStep PRC (zbA b m) 100).2.2 + tm (mq 23) 100
+abbrev zbcL (b m : Q) : Q := (cpStep PRC (zbA b m) 120).2.1 + -(tm (mq 30) 120)
+abbrev zbcH (b m : Q) : Q := (cpStep PRC (zbA b m) 120).2.2 + tm (mq 30) 120
+abbrev zbsL (b m : Q) : Q := (spStep PRC (zbA b m) 120).2.1 + -(tm (mq 30) 120)
+abbrev zbsH (b m : Q) : Q := (spStep PRC (zbA b m) 120).2.2 + tm (mq 30) 120
 
 /-- **The side conditions at `(b, m)`.** -/
-def thOK (b m : Q) : Bool := ptOK m && decide (Q.Le 0 b) && decide (Q.Le (Q.abs (zbA b m)) (mq 23))
+def thOK (b m : Q) : Bool := ptOK m && decide (Q.Le 0 b) && decide (Q.Le (Q.abs (zbA b m)) (mq 30))
 
 theorem thOK_parts {b m : Q} (h : thOK b m = true) :
-    ptOK m = true ∧ Q.Le 0 (zbA b m) ∧ Q.Le (Q.abs (zbA b m)) (mq 23) := by
+    ptOK m = true ∧ Q.Le 0 (zbA b m) ∧ Q.Le (Q.abs (zbA b m)) (mq 30) := by
   unfold thOK at h
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h
   exact ⟨h.1.1, Q.mul_nonneg h.1.2 (ptOK_parts h.1.1).1, h.2⟩

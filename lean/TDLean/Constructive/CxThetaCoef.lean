@@ -192,6 +192,16 @@ theorem mom_cert1 (k : Nat) :
         (sE2 * qpw 3 k * mq 1000) :=
   mom_cert datP1_ok datP1_len k
 
+/-- The certified moments at the centre `1/4 + 75i/8` (W564). -/
+theorem mom_cert2 (k : Nat) :
+    InB (momC k G0 bC2 datP2) (momQ k (momS k (fun p => p.2.1.1) datP2)) (momQ k (momS k (fun p => p.2.1.2) datP2))
+        (sE0 * qpw 3 k * mq 1000) ∧
+      InB (momC k G1 bC2 datP2) (momQ k (momS k (fun p => p.2.2.1.1) datP2)) (momQ k (momS k (fun p => p.2.2.1.2) datP2))
+        (sE1 * qpw 3 k * mq 1000) ∧
+      InB (momC k G2 bC2 datP2) (momQ k (momS k (fun p => p.2.2.2.1) datP2)) (momQ k (momS k (fun p => p.2.2.2.2) datP2))
+        (sE2 * qpw 3 k * mq 1000) :=
+  mom_cert datP2_ok datP2_len k
+
 end Cx
 
 end TDLean.Constructive

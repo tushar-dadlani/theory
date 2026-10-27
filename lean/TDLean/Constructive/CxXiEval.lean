@@ -19,8 +19,9 @@ namespace Cx
 
 /-- The working precision `2^{−80}`. -/
 abbrev PRC : Nat := 80
-abbrev piL : Q := qpiL + qpiL
-abbrev piU : Q := qpiU + qpiU
+/-- The `π` brackets of width `2·10⁻¹⁸` (W564; W280 used the width `2·10⁻¹⁰`). -/
+abbrev piL : Q := qpiL2 + qpiL2
+abbrev piU : Q := qpiU2 + qpiU2
 
 /-- Enclosure of `e^x`, `x ≥ 0`. -/
 abbrev expLo (x : Q) (K : Nat) : Q := rdn PRC ((stepLo PRC x K).2 + -(tm (mq (R.bound (R.ofQ x))) K))
@@ -130,14 +131,14 @@ theorem C_bounds (c : Nat) : R.Le (R.ofQ (zCL c)) (R.exp (R.Lm c)) ∧ R.Le (R.e
     RE.eqv [] (e1 := .mul (.const (mq (c + 1))) (.const (mq (c + 1)))) (e2 := .const (mq ((c + 1) * (c + 1))))
       fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
   have hM0 : R.Le (R.ofQ 0) (R.ofQ (mq ((c + 1) * (c + 1)))) := R.ofQ_le (ofInt_nonneg _)
-  have hpi0 : R.Le (R.ofQ 0) R.pi := R.le_trans (R.ofQ_le piL_nonneg) pi_ge_cert
+  have hpi0 : R.Le (R.ofQ 0) R.pi := R.le_trans (R.ofQ_le piL_nonneg) pi_ge_cert2
   constructor
   · refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq ((c + 1) * (c + 1)) * piL))
       (e2 := .mul (.const piL) (.const (mq ((c + 1) * (c + 1))))) fun _ => Q.mul_comm _ _))
-      (R.le_trans (R.mul_le_mul_nonneg pi_ge_cert hM0) (R.le_of_eqv (R.eqv_symm
+      (R.le_trans (R.mul_le_mul_nonneg pi_ge_cert2 hM0) (R.le_of_eqv (R.eqv_symm
         (R.eqv_trans e (R.mul_respects (R.eqv_refl _) hm)))))
   · refine R.le_trans (R.le_of_eqv (R.eqv_trans e (R.mul_respects (R.eqv_refl _) hm)))
-      (R.le_trans (R.mul_le_mul_nonneg pi_le_cert hM0) (R.le_of_eqv (RE.eqv []
+      (R.le_trans (R.mul_le_mul_nonneg pi_le_cert2 hM0) (R.le_of_eqv (RE.eqv []
         (e1 := .mul (.const piU) (.const (mq ((c + 1) * (c + 1))))) (e2 := .const (mq ((c + 1) * (c + 1)) * piU))
         fun _ => Q.mul_comm _ _)))
 

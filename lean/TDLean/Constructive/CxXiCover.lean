@@ -185,6 +185,8 @@ theorem eRm_ok : expOK (rhoM * 3) 30 = true := by decide +kernel
 /-- The table tolerance `10⁻¹⁵` and the model error budget `9.5·10⁻⁸`, shared by both centres. -/
 abbrev tolC : Q := ⟨1, 10 ^ 15, by decide⟩
 abbrev EbC : Q := ⟨95, 10 ^ 9, by decide⟩
+/-- The model error budget of the third centre (W565), `1.3·10⁻¹⁰`: `E₁ ≈ 1.29·10⁻¹⁰` after W564. -/
+abbrev EbC2 : Q := ⟨13, 10 ^ 11, by decide⟩
 
 /-! ## Locating a real point -/
 

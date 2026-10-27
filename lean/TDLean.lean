@@ -2414,6 +2414,18 @@ import TDLean.Constructive.CxPKInst
 import TDLean.Constructive.CxMidpoint3
 import TDLean.Constructive.CxThetaQuart
 
+-- W565: RH up to height 22.5 -- quartic error certificate, third theta centre, second zero
+import TDLean.Constructive.CxPiCert
+import TDLean.Constructive.CxRH22
+import TDLean.Constructive.CxThEAll
+import TDLean.Constructive.CxThPAll
+import TDLean.Constructive.CxThetaPiece
+import TDLean.Constructive.CxXi22Zero
+import TDLean.Constructive.CxXiBox2
+import TDLean.Constructive.CxXiCert1
+import TDLean.Constructive.CxXiCert2
+import TDLean.Constructive.CxXiLine2
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3048,3 +3060,4 @@ import TDLean.Audit.ConstructiveWave561
 import TDLean.Audit.ConstructiveWave562
 import TDLean.Audit.ConstructiveWave563
 import TDLean.Audit.ConstructiveWave564
+import TDLean.Audit.ConstructiveWave565
