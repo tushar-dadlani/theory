@@ -7,6 +7,7 @@
   module so that adding it does not re-elaborate the existing guards.
 -/
 import TDLean.Constructive.CxThetaCoef
+import TDLean.Constructive.CxThetaMom
 
 /-- info: 'TDLean.Constructive.Cx.cq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -224,9 +225,9 @@ import TDLean.Constructive.CxThetaCoef
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qpw
 
-/-- info: 'TDLean.Constructive.Cx.pos2000' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pos4000' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.pos2000
+#print axioms TDLean.Constructive.Cx.pos4000
 
 /-- info: 'TDLean.Constructive.Cx.mpw' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in

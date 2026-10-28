@@ -34,7 +34,7 @@ theorem qhat_at (b : Q) (tab : List CQ) (u0 : CQ) :
     (eqv_trans (eqv_symm (evalP_shift u0 _ _)) (evalP_at_zero _))
 
 /-- The model at a rational point `u₀` of the region, with error radius `0`. -/
-theorem xi_pt {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 1000) {tab : List CQ} {tol Eb : Q}
+theorem xi_pt {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 2000) {tab : List CQ} {tol Eb : Q}
     (ht : tabOK ps tab tol = true) (heR : expOK (rhoM * 3) 30 = true) (hEb : Q.Le (E1m ps + tol) Eb)
     (hc : ctrOK b = true) {u0 : CQ} (hρ : Q.Le (qcNrm u0) rhoM) (hre : Q.Le (Q.abs u0.1) (invSucc 3)) :
     R.Le (norm (Xi (vB b + cqc u0) + -cqc ((shiftP u0 (Qhat b tab)).headD qc0))) (R.ofQ (tileErr b u0 0 Eb)) := by
@@ -43,7 +43,7 @@ theorem xi_pt {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length =
   exact R.le_of_eqv_of_le (norm_respects (add_respects (eqv_refl _) (neg_respects (eqv_symm (qhat_at b tab u0))))) he
 
 /-- **The sign of `Ξ` from the model, upper bound**: `Re ξ(2(w₀ + u₀)) ≤ Re Q̂(u₀) + tileErr(u₀, 0)`. -/
-theorem re_xi_le {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 1000) {tab : List CQ} {tol Eb : Q}
+theorem re_xi_le {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 2000) {tab : List CQ} {tol Eb : Q}
     (ht : tabOK ps tab tol = true) (heR : expOK (rhoM * 3) 30 = true) (hEb : Q.Le (E1m ps + tol) Eb)
     (hc : ctrOK b = true) {u0 : CQ} (hρ : Q.Le (qcNrm u0) rhoM) (hre : Q.Le (Q.abs u0.1) (invSucc 3)) :
     R.Le (Xi (vB b + cqc u0)).re (R.ofQ (((shiftP u0 (Qhat b tab)).headD qc0).1 + tileErr b u0 0 Eb)) := by
@@ -57,7 +57,7 @@ theorem re_xi_le {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.lengt
     (e2 := .const (((shiftP u0 (Qhat b tab)).headD qc0).1 + tileErr b u0 0 Eb)) fun v => by qrc))
 
 /-- **Lower bound**: `Re ξ(2(w₀ + u₀)) ≥ Re Q̂(u₀) − tileErr(u₀, 0)`. -/
-theorem re_xi_ge {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 1000) {tab : List CQ} {tol Eb : Q}
+theorem re_xi_ge {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 2000) {tab : List CQ} {tol Eb : Q}
     (ht : tabOK ps tab tol = true) (heR : expOK (rhoM * 3) 30 = true) (hEb : Q.Le (E1m ps + tol) Eb)
     (hc : ctrOK b = true) {u0 : CQ} (hρ : Q.Le (qcNrm u0) rhoM) (hre : Q.Le (Q.abs u0.1) (invSucc 3)) :
     R.Le (R.ofQ (((shiftP u0 (Qhat b tab)).headD qc0).1 + -tileErr b u0 0 Eb)) (Xi (vB b + cqc u0)).re := by

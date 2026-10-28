@@ -49,7 +49,7 @@ theorem vshiftG_alg (w V : Cx) : Eqv (V + (w + -V)) w :=
 /-! ## The model error at a point -/
 
 /-- **`‖ξ(2(w₀ + u)) − Q̂(u)‖ ≤ tileErr`** on `‖u − u₀‖ ≤ r` inside the model region. -/
-theorem xi_err {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 1000) {tab : List CQ} {tol Eb : Q}
+theorem xi_err {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 2000) {tab : List CQ} {tol Eb : Q}
     (ht : tabOK ps tab tol = true) (heR : expOK (rhoM * 3) 30 = true) (hEb : Q.Le (E1m ps + tol) Eb)
     (hc : ctrOK b = true) {u0 : CQ} {r : Q} {u : Cx} (hu : R.Le (norm (u + -cqc u0)) (R.ofQ r))
     (hρ1 : R.Le (norm u) (R.ofQ rhoM)) (hre4 : R.Le (R.abs u.re) (R.ofQ (invSucc 3))) :
@@ -180,7 +180,7 @@ structure HoleCert where
   α : Q
   β : Q
   hrun : runP b ps 0 = true
-  hl : ps.length = 1000
+  hl : ps.length = 2000
   ht : tabOK ps tab tol = true
   heR : expOK (rhoM * 3) 30 = true
   hEb : Q.Le (E1m ps + tol) Eb

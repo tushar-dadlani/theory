@@ -134,7 +134,7 @@ theorem lzerr_alg (I1 I2 P1 P2 : Cx) : Eqv ((I1 + I2) + -(P1 + P2)) ((I1 + -P1) 
 
 set_option maxRecDepth 20000 in
 /-- **`‖I(w₀ + h) − T(h)‖ ≤ E₁ + tol`.** -/
-theorem I_tab {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 1000) {tab : List CQ} {tol : Q}
+theorem I_tab {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 2000) {tab : List CQ} {tol : Q}
     (ht : tabOK ps tab tol = true) (heR : expOK (rhoM * 3) 30 = true) {h : Cx}
     (hρ : R.Le (norm h) (R.ofQ rhoM)) (hv : R.Le (vB b + h).re (R.ofQ (invSucc 1)))
     (hN : R.Le (norm (vB b + h)) (R.ofQ wN)) :
@@ -210,7 +210,7 @@ abbrev tabR (tab : List CQ) : List CQ := negArgP (conjP tab)
 
 set_option maxRecDepth 20000 in
 /-- **`‖I(1/2 − w) − T̄(−u)‖ ≤ E₁ + tol`**, by `conj(1/2 − w) = w₀ − ū`. -/
-theorem I2_tab {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 1000) {tab : List CQ} {tol : Q}
+theorem I2_tab {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 2000) {tab : List CQ} {tol : Q}
     (ht : tabOK ps tab tol = true) (heR : expOK (rhoM * 3) 30 = true) {u : Cx}
     (hρ : R.Le (norm (-conj u)) (R.ofQ rhoM)) (hv : R.Le (vB b + -conj u).re (R.ofQ (invSucc 1)))
     (hN : R.Le (norm (vB b + -conj u)) (R.ofQ wN)) :
@@ -262,7 +262,7 @@ theorem addz2_alg (c : Cx) : Eqv (c + ofR (R.ofQ 0)) c :=
       fun v => by qrc⟩
 
 /-- **The model of `ξ` on the disc.** -/
-theorem xi_model {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 1000) {tab : List CQ} {tol : Q}
+theorem xi_model {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 2000) {tab : List CQ} {tol : Q}
     (ht : tabOK ps tab tol = true) (heR : expOK (rhoM * 3) 30 = true) {u : Cx}
     (hρ1 : R.Le (norm u) (R.ofQ rhoM)) (hv1 : R.Le (vB b + u).re (R.ofQ (invSucc 1)))
     (hN1 : R.Le (norm (vB b + u)) (R.ofQ wN))
@@ -325,7 +325,7 @@ theorem trix_alg (X P : Cx) : Eqv P (X + -(X + -P)) :=
 
 /-- **One tile**: under `tileOK`, `‖ξ(2w)‖ ≥ tileLow − tileErr` on the ball `‖u − u₀‖ ≤ r`, for every `u` of
 the model's region `‖u‖ ≤ ρ`, `|Re u| ≤ 1/4`. -/
-theorem tile_nz {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 1000) {tab : List CQ} {tol Eb : Q}
+theorem tile_nz {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 2000) {tab : List CQ} {tol Eb : Q}
     (ht : tabOK ps tab tol = true) (heR : expOK (rhoM * 3) 30 = true) (hEb : Q.Le (E1m ps + tol) Eb)
     (hc : ctrOK b = true) {u0 : CQ} {r : Q} {u : Cx} (hu : R.Le (norm (u + -cqc u0)) (R.ofQ r))
     (hρ1 : R.Le (norm u) (R.ofQ rhoM)) (hre4 : R.Le (R.abs u.re) (R.ofQ (invSucc 3))) :

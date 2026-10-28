@@ -12,7 +12,7 @@
     intervals, constants, `+`, `−`, `×` (`Cx.ball_of_box`, `Cx.ball_real`, `Cx.ball_add`, `Cx.ball_neg`,
     `Cx.ball_mul`), each a rational operation on `(a, b, r)` the kernel computes;
   * **`Cx.balls_spec`**: under `thOK b m`, `G₀, G₁, G₂` lie in the computed balls;
-  * **the stored form** `Cx.chkP`: integers `n` with `‖G − n/10²⁰‖ ≤ 10⁻¹⁵, 10⁻¹⁴, 10⁻¹²`, one Boolean per piece and
+  * **the stored form** `Cx.chkP`: integers `n` with `‖G − n/10²⁰‖ ≤ 10⁻¹⁶, 10⁻¹⁴, 10⁻¹²`, one Boolean per piece and
     centre (`Cx.chkP_spec`), as the certificate files record them.
 
   Nothing here uses `Classical.choice`.
@@ -194,10 +194,10 @@ theorem balls_spec {b m : Q} (h : thOK b m = true) :
 certified enclosure of `π` has width `2·10^{−10}`, which the radii inherit through `e^{−πe^m}`. -/
 abbrev sSC : Nat := 10 ^ 20
 def qS (n : Int) : Q := ⟨n, sSC, by decide⟩
-/-- The storing tolerances `10⁻¹⁵, 10⁻¹⁴, 10⁻¹²` (W564; the radii of `G₂` reach `5·10⁻¹³` where
+/-- The storing tolerances `10⁻¹⁶, 10⁻¹⁴, 10⁻¹²` (W564/W566; the radii of `G₀` stay below `1.5·10⁻¹⁷`; the radii of `G₂` reach `5·10⁻¹³` where
 `Ce^m > 40` and `e^{−Ce^m}` is only known to be below `U40`; W280 used `10⁻¹¹, 10⁻¹⁰, 10⁻⁹`, set by the
 width of the certified `π`). -/
-abbrev sE0 : Q := ⟨1, 10 ^ 15, by decide⟩
+abbrev sE0 : Q := ⟨1, 10 ^ 16, by decide⟩
 abbrev sE1 : Q := ⟨1, 10 ^ 14, by decide⟩
 abbrev sE2 : Q := ⟨1, 10 ^ 12, by decide⟩
 
@@ -221,8 +221,8 @@ theorem near_spec {z : Cx} {u : Bl} {n : Int × Int} {ε : Q} (hz : InBl z u) (h
   refine R.le_of_eqv_of_le (norm_respects e) (R.le_trans (normAddB hz (norm_cq _ _)) (R.ofQ_le ?_))
   exact Q.le_of_le_of_eqv (Q.le_trans (Q.le_of_eqv (Q.add_comm _ _)) h') (Q.eqv_refl _)
 
-/-- The piece midpoints `(6j + 3)/2000`, half-width `3/2000`. -/
-def pMid (j : Nat) : Q := ⟨((6 * j + 3 : Nat) : Int), 2000, by decide⟩
+/-- The piece midpoints `(6j + 3)/4000`, half-width `3/4000` (W566: 2000 pieces on `[0, 3]`). -/
+def pMid (j : Nat) : Q := ⟨((6 * j + 3 : Nat) : Int), 4000, by decide⟩
 
 /-- The stored data of a piece: `(j, G₀, G₁, G₂)` as integer pairs. -/
 abbrev PD := Nat × (Int × Int) × (Int × Int) × (Int × Int)

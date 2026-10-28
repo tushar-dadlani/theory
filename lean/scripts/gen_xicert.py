@@ -1,4 +1,4 @@
-"""Generate the W282 certificates `TDLean/Constructive/CxXiCert{c}.lean` (c = 0, 1).
+"""Generate the W282 certificates `TDLean/Constructive/CxXiCert{c}.lean` (c = 0, 1, and the later centres).
 
 Each file holds, for the centre `w₀ = 1/4 + i·b_c`:
   * the rounded coefficient table `T` of `P_b` (scale 2^-100) and its kernel check `tabOK`,
@@ -7,9 +7,9 @@ Each file holds, for the centre `w₀ = 1/4 + i·b_c`:
     `decide +kernel`, splits by rewriting with their children),
   * the covering statement for the region `|Re u| ≤ 1/4`, `|Im u| ≤ 15/8` (`Cx.cover_real`).
 
-Inputs: the pickled quadtrees from the planner (`qt.pkl`, and `qt2.pkl` for the third centre of W564/W565)
+Inputs: the pickled quadtrees from the planner (`qt.pkl`, and `qt{c}.pkl` for the centres of W565 (c = 2) and W566 (c = 3))
 and the tables `tab{c}.txt`.
-Usage: python3 scripts/gen_xicert.py qt.pkl tab0.txt tab1.txt [qt2.pkl tab2.txt]
+Usage: python3 scripts/gen_xicert.py qt.pkl tab0.txt tab1.txt [qt2.pkl tab2.txt 75/8 uz2 [qt3.pkl tab3.txt 101/8 uz3]]
 """
 import sys, pickle
 from fractions import Fraction as F
@@ -104,7 +104,11 @@ if __name__ == "__main__":
     for c, b, uz in ((0, "15/8", (F(8), F(0))), (1, "45/8", (F(0), F(7067362, 10**6) - F(45, 8)))):
         T, hR = res[c]
         open(f"{DIR}/CxXiCert{c}.lean", "w").write(gen(c, T, hR, tabs[c], b, uz))
-    if len(sys.argv) > 5:
-        T2, hR2 = pickle.load(open(sys.argv[4], 'rb'))
-        tab2 = [l.split() for l in open(sys.argv[5])]
-        open(f"{DIR}/CxXiCert2.lean", "w").write(gen(2, T2, hR2, tab2, "75/8", (F(0), F(1136020, 10**6)), eb="EbC2"))
+    # further centres (W565: c = 2, W566: c = 3): groups `qt{c}.pkl tab{c}.txt b uz_im`, e.g.
+    #   qt2.pkl tab2.txt 75/8 1136020/1000000 qt3.pkl tab3.txt 101/8 -119543/1000000
+    rest = sys.argv[4:]
+    for c in range(2, 2 + len(rest) // 4):
+        qtf, tabf, bq, uzq = rest[4 * (c - 2):4 * (c - 1)]
+        Tc, hRc = pickle.load(open(qtf, 'rb'))
+        tabc = [l.split() for l in open(tabf)]
+        open(f"{DIR}/CxXiCert{c}.lean", "w").write(gen(c, Tc, hRc, tabc, bq, (F(0), F(uzq)), eb=f"EbC{c}"))

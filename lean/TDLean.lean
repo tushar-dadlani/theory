@@ -1213,7 +1213,6 @@ import TDLean.Core.Factorisation
 -- Constructive arithmetic core -- Euclid's lemma inside the core
 import TDLean.Core.Euclid
 import TDLean.Core.EuclidCore
-import TDLean.Core.Factorisation
 
 -- Constructive arithmetic core -- choice-free counting
 import TDLean.Core.CountingCore
@@ -1544,6 +1543,7 @@ import TDLean.Constructive.CxThP1_8
 import TDLean.Constructive.CxThP1_9
 import TDLean.Constructive.CxThPAll
 import TDLean.Constructive.CxThetaCoef
+import TDLean.Constructive.CxThetaMom
 import TDLean.Constructive.CxThetaTrunc
 import TDLean.Constructive.CxThetaPiece
 import TDLean.Constructive.CxThE_0
@@ -1709,7 +1709,6 @@ import TDLean.Constructive.CxZFLow
 import TDLean.Constructive.CxZFQ
 import TDLean.Constructive.CxZFReg
 import TDLean.Constructive.CxZFDeriv
-import TDLean.Constructive.CxZeroFree
 
 -- Constructive ladder -- W301-302: the contour for psi_1 (Cauchy integral formula at 1, Cauchy's theorem for Q, the sides) and psi_1(X) = X^2/2 + error
 import TDLean.Constructive.CxPNTCont
@@ -1838,7 +1837,6 @@ import TDLean.Constructive.CxOpen
 
 -- Constructive ladder -- W381: a Mertens bound gives the uniform zero-free half-plane, down to the real axis
 import TDLean.Constructive.CxMertensG
-import TDLean.Constructive.CxOpen
 
 -- Constructive ladder -- W382: M(x) = O(x^(1/2+eps)) implies the Riemann hypothesis
 import TDLean.Constructive.CxRHMertens
@@ -1862,19 +1860,16 @@ import TDLean.Constructive.CxRegLip
 import TDLean.Constructive.CxZetaChain
 
 -- Constructive ladder -- W390: the disk chain with the polynomial bound for zeta
-import TDLean.Constructive.CxZetaChain
 
 -- Constructive ladder -- W391: rounding to the chain's centres, the cover above height 3
 import TDLean.Constructive.CxZetaCover
 
 -- Constructive ladder -- W392: step 1, |(s-1)zeta| >= 1/(K0 + kCov(T)) on Re s >= sigma_L', |Im s| <= T
-import TDLean.Constructive.CxZetaCover
 
 -- Constructive ladder -- W393: G'/G on the chain's disks (Borel-Caratheodory + Cauchy estimate)
 import TDLean.Constructive.CxZetaLogDeriv
 
 -- Constructive ladder -- W394: step 2a, |G'| <= (K1 + LTn(T))|G| on the cover
-import TDLean.Constructive.CxZetaLogDeriv
 
 -- Constructive ladder -- W395: zeta'/zeta << log T on the cover (t(T) = O(log T))
 import TDLean.Constructive.CxZetaBits
@@ -2415,16 +2410,18 @@ import TDLean.Constructive.CxMidpoint3
 import TDLean.Constructive.CxThetaQuart
 
 -- W565: RH up to height 22.5 -- quartic error certificate, third theta centre, second zero
-import TDLean.Constructive.CxPiCert
 import TDLean.Constructive.CxRH22
-import TDLean.Constructive.CxThEAll
-import TDLean.Constructive.CxThPAll
-import TDLean.Constructive.CxThetaPiece
+import TDLean.Constructive.CxRH29
 import TDLean.Constructive.CxXi22Zero
+import TDLean.Constructive.CxXi25Zero
 import TDLean.Constructive.CxXiBox2
-import TDLean.Constructive.CxXiCert1
+import TDLean.Constructive.CxXiBox3
 import TDLean.Constructive.CxXiCert2
+import TDLean.Constructive.CxXiCert3
 import TDLean.Constructive.CxXiLine2
+import TDLean.Constructive.CxXiLine3
+
+-- W566: RH up to height 29.25 -- 2000-piece grid, split theta-tail bound, fourth theta centre, third zero
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -3061,3 +3058,4 @@ import TDLean.Audit.ConstructiveWave562
 import TDLean.Audit.ConstructiveWave563
 import TDLean.Audit.ConstructiveWave564
 import TDLean.Audit.ConstructiveWave565
+import TDLean.Audit.ConstructiveWave566

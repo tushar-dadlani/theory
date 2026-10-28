@@ -1,14 +1,14 @@
 /-
   TDLean.Constructive.CxThetaModel -- **W281 (part d): the polynomial model of `I(w)`**.
 
-  For a centre `w₀ = 1/4 + ib` with its checked run of 1000 pieces, and `w = w₀ + h` with `‖h‖ ≤ ρ`,
+  For a centre `w₀ = 1/4 + ib` with its checked run of 2000 pieces, and `w = w₀ + h` with `‖h‖ ≤ ρ`,
   `Re w ≤ 1/2`, `‖w‖ ≤ 9`:
 
       ‖I(w) − P_b(h)‖ ≤ E_trunc + Σ e_j + T_K(ρ)·Σⱼ X̄ⱼ(ρ) + M_K(ρ)          (`Cx.I_model`)
 
   where `P_b(h) = Σ_{k≤K} (h^k/k!)(2δ Q₀ₖ + (δ³/3)(Q₂ₖ + 2hQ₁ₖ + h²Q₀ₖ))` has rational coefficients
   `Q_iₖ` computed from the certificate (`Cx.Prat`). The four errors: truncation to two theta terms on
-  `[0, 3]` (W281a), the second-order midpoint rule (the W281 error certificate), the tail of `e^{hm}`
+  `[0, 3]` (W281a, sharpened in W566), the second-order midpoint rule (the W281 error certificate), the tail of `e^{hm}`
   after degree `K` (`Cx.tail_boundT`), and the radii of the certified moments (`Cx.mom_err`). All are
   rationals the kernel evaluates.
 
@@ -89,7 +89,7 @@ theorem xb_le {b : Q} {p : PD} (hc : chkP b p = true) {h : Cx} {ρ : Q} (hρ : R
 /-- **The tail**: `‖Σⱼ (e^{hm_j} − Σ_{k≤K})X_j‖ ≤ T_K(ρ)·Σⱼ X̄ⱼ`. -/
 theorem tail_boundT (b : Q) {h : Cx} {ρ eR : Q} (hρ : R.Le (norm h) (R.ofQ ρ))
     (heR : R.Le (R.exp (R.ofQ (ρ * 3))) (R.ofQ eR)) (K : Nat) (hT : Q.Le 0 (TB ρ eR K)) :
-    ∀ (ps : List PD) (a : Nat), runP b ps a = true → a + ps.length ≤ 1000 →
+    ∀ (ps : List PD) (a : Nat), runP b ps a = true → a + ps.length ≤ 2000 →
       R.Le (norm (lsumP (fun m => (exp (h * ofR (R.ofQ m)) + -psumN ecoef (h * ofR (R.ofQ m)) K) * Xp b h m) ps))
         (R.ofQ (TB ρ eR K * XBsum ρ ps)) := by
   intro ps
@@ -103,8 +103,8 @@ theorem tail_boundT (b : Q) {h : Cx} {ρ eR : Q} (hρ : R.Le (norm h) (R.ofQ ρ)
     have h' : (decide (p.1 = a) && chkP b p && runP b ps (a + 1)) = true := hr
     simp only [Bool.and_eq_true, decide_eq_true_eq] at h'
     obtain ⟨⟨he, hc⟩, hr'⟩ := h'
-    have hl' : a + 1 + ps.length ≤ 1000 := by simp only [List.length_cons] at hl; omega
-    have hj : p.1 < 1000 := by simp only [List.length_cons] at hl; omega
+    have hl' : a + 1 + ps.length ≤ 2000 := by simp only [List.length_cons] at hl; omega
+    have hj : p.1 < 2000 := by simp only [List.length_cons] at hl; omega
     have t := normMulB (rem_bound hρ heR (pMid_nonneg p.1) (pMid_le3 hj) K) (xb_le hc hρ)
     refine R.le_trans (normAddB t (ih (a + 1) hr' hl')) (R.ofQ_le (Q.le_of_eqv ?_))
     show Q.Eqv (TB ρ eR K * XBp ρ p + TB ρ eR K * XBsum ρ ps) (TB ρ eR K * (XBp ρ p + XBsum ρ ps))
@@ -135,9 +135,9 @@ def qsumK (g : Nat → Q) : Nat → Q
   | K + 1 => qsumK g K + g (K + 1)
 
 /-- The radii of the certified moments at degree `k`. -/
-abbrev rad0 (k : Nat) : Q := sE0 * qpw 3 k * mq 1000
-abbrev rad1 (k : Nat) : Q := sE1 * qpw 3 k * mq 1000
-abbrev rad2 (k : Nat) : Q := sE2 * qpw 3 k * mq 1000
+abbrev rad0 (k : Nat) : Q := sE0 * qpw 3 k * mq 2000
+abbrev rad1 (k : Nat) : Q := sE1 * qpw 3 k * mq 2000
+abbrev rad2 (k : Nat) : Q := sE2 * qpw 3 k * mq 2000
 
 /-- **The rational polynomial** `P_b(h)`. -/
 abbrev Prat (h : Cx) (K : Nat) (ps : List PD) : Cx :=
@@ -159,7 +159,7 @@ theorem norm_psumK {f : Nat → Cx} {g : Nat → Q} (h : ∀ k, R.Le (norm (f k)
   | K + 1 => normAddB (norm_psumK h K) (h _)
 
 /-- **Replacing the moments by the stored rationals.** -/
-theorem mom_err {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 1000) {h : Cx} {ρ : Q}
+theorem mom_err {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 2000) {h : Cx} {ρ : Q}
     (hρ : R.Le (norm h) (R.ofQ ρ)) (K : Nat) :
     R.Le (norm (Pex b h K ps + -Prat h K ps)) (R.ofQ (MomErr ρ K)) := by
   refine R.le_of_eqv_of_le (norm_respects (psumK_sub _ _ K)) (norm_psumK (fun k => ?_) K)
@@ -191,19 +191,19 @@ theorem spt_alg (Pe T : Cx) : Eqv ((Pe + T) + -Pe) T :=
       (e2 := (.var 3))
       fun v => by qrc⟩
 
-/-- The truncation error. -/
-abbrev Etr : Q := mq 16 * U40 + mq 24 * U27
+/-- The truncation error (W566: the split tail bound of `Cx.Iw_truncQ`, about `1.5·10⁻¹²`). -/
+abbrev Etr : Q := mq 16 * U40 + (mq 2 * U28 + mq 22 * U34)
 
 /-- **The model of `I(w)` around a centre.** -/
-theorem I_model {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 1000) {h : Cx} {ρ eR : Q}
+theorem I_model {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 2000) {h : Cx} {ρ eR : Q}
     (hρ : R.Le (norm h) (R.ofQ ρ)) (heR : R.Le (R.exp (R.ofQ (ρ * 3))) (R.ofQ eR))
     (hv : R.Le (vB b + h).re (R.ofQ (invSucc 1))) (hN : R.Le (norm (vB b + h)) (R.ofQ wN)) (K : Nat)
     (hT : Q.Le 0 (TB ρ eR K)) :
     R.Le (norm (Iw (vB b + h) + -Prat h K ps))
       (R.ofQ (Etr + (qS (sumE datE) + (TB ρ eR K * XBsum ρ ps + MomErr ρ K)))) := by
-  have t1 := Iw_truncV hv
+  have t1 := Iw_truncQ hv
   -- the midpoint sum
-  have hl0 : 0 + datE.length ≤ 1000 := by rw [datE_len]
+  have hl0 : 0 + datE.length ≤ 2000 := by rw [datE_len]
   have hE := runE_int hv hN datE 0 (fun hn => absurd (show datE.length = 0 by rw [hn]; rfl) (by rw [datE_len]; decide))
     hl0 datE_ok
   have e03 : Eqv (intI (gT (vB b + h)) (gT_uci (vB b + h)) (zero_abs_le 3) (mq_abs_le 3))

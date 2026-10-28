@@ -1,18 +1,18 @@
 /-
-  TDLean.Constructive.CxThetaPiece -- **W281b / W564c: the third-order midpoint rule on every piece,
+  TDLean.Constructive.CxThetaPiece -- **W281b / W564c / W566: the third-order midpoint rule on every piece,
   for every `w` in the box**.
 
-  For `Re w ≤ 1/2`, `‖w‖ ≤ 12` and a piece `[6j/2000, (6j+6)/2000]` with midpoint `m = (6j+3)/2000`:
+  For `Re w ≤ 1/2`, `‖w‖ ≤ 121/8` and a piece `[6j/4000, (6j+6)/4000]` with midpoint `m = (6j+3)/4000`:
 
       |∫_piece g_w − T_j(w)| ≤ e_j,   T_j(w) = 2δ·g_w(m) + (δ³/3)·Σ_c ((w − y_c)² − y_c)Φ_c,w(m)
 
   (`Cx.piece_w`), where `e_j` is a stored integer (scale `10²⁰`) checked by the kernel against
   `(2/5)δ⁵` times the quartic remainder constant `Cx.quart_rem` of both theta terms, with rational
-  data that depend only on `m` (`Cx.errOK`): `‖w‖ ≤ 12` covers the three centres of the model, so one
-  certificate serves all. The midpoint term is that of W281 (the cubic Taylor term integrates to `0`);
+  data that depend only on `m` (`Cx.errOK`): `‖w‖ ≤ 121/8` covers the four centres of the model, so one
+  certificate serves all. W566 doubled the grid to 2000 pieces (half-width `3/4000`). The midpoint term is that of W281 (the cubic Taylor term integrates to `0`);
   only the bound changed, from the second-order rule with the cubic remainder (`Σe_j ≈ 6.8·10⁻⁸` at
   `‖w‖ ≤ 9`) to the weighted third-order rule (`Σe_j ≈ 8·10⁻¹¹` at `‖w‖ ≤ 12`).
-  Runs of pieces glue: `|∫_{6a/2000}^{6(a+n)/2000} g_w − Σⱼ T_j(w)| ≤ Σⱼ e_j` (`Cx.runE_int`).
+  Runs of pieces glue: `|∫_{6a/4000}^{6(a+n)/4000} g_w − Σⱼ T_j(w)| ≤ Σⱼ e_j` (`Cx.runE_int`).
 
   Nothing here uses `Classical.choice`.
 -/
@@ -30,14 +30,14 @@ namespace Cx
 
 /-! ## The piece data -/
 
-/-- Half-width `3/2000` and the piece ends `6j/2000`. -/
-abbrev pdel : Q := ⟨3, 2000, by decide⟩
-def pEnd (j : Nat) : Q := ⟨((6 * j : Nat) : Int), 2000, by decide⟩
+/-- Half-width `3/4000` and the piece ends `6j/4000`. -/
+abbrev pdel : Q := ⟨3, 4000, by decide⟩
+def pEnd (j : Nat) : Q := ⟨((6 * j : Nat) : Int), 4000, by decide⟩
 
 /-- `e^δ ≤ eD`. -/
 abbrev eD : Q := expHi pdel 20
-/-- The norm bound of `w`: `|1/4| + |b| + ρ ≤ 12` for the three centres. -/
-abbrev wN : Q := mq 12
+/-- The norm bound of `w`: `|1/4| + |b| + ρ ≤ 121/8` for the four centres (`b ≤ 101/8`, `ρ = 9/4`). -/
+abbrev wN : Q := ⟨121, 8, by decide⟩
 /-- `‖Φ_c,w(m)‖ ≤ 2 e^{m/4} e^{m/4} e^{−y_c}`. -/
 abbrev pFm (c : Nat) (m : Q) : Q := mq 2 * (ze4H m * (ze4H m * negHi (zyL c m)))
 /-- The argument of `e^{Aδ}` and its bound. -/
@@ -50,12 +50,12 @@ abbrev pKw (m : Q) : Q :=
 
 /-- **The check of the error `e` of piece `j`.** -/
 def errOK (p : Nat × Int) : Bool :=
-  decide (p.1 < 1000) && ptOK (pMid p.1) && expOK pdel 20 && expOK (pAarg 0 (pMid p.1)) 30 &&
+  decide (p.1 < 2000) && ptOK (pMid p.1) && expOK pdel 20 && expOK (pAarg 0 (pMid p.1)) 30 &&
     expOK (pAarg 1 (pMid p.1)) 30 &&
     decide (Q.Le (pKw (pMid p.1) * (pdel * pdel * pdel * pdel * pdel) * (invSucc 4 + invSucc 4)) (qS p.2))
 
 theorem errOK_parts {p : Nat × Int} (h : errOK p = true) :
-    p.1 < 1000 ∧ ptOK (pMid p.1) = true ∧ expOK pdel 20 = true ∧ expOK (pAarg 0 (pMid p.1)) 30 = true ∧
+    p.1 < 2000 ∧ ptOK (pMid p.1) = true ∧ expOK pdel 20 = true ∧ expOK (pAarg 0 (pMid p.1)) 30 = true ∧
       expOK (pAarg 1 (pMid p.1)) 30 = true ∧
       Q.Le (pKw (pMid p.1) * (pdel * pdel * pdel * pdel * pdel) * (invSucc 4 + invSucc 4)) (qS p.2) := by
   unfold errOK at h
@@ -65,8 +65,8 @@ theorem errOK_parts {p : Nat × Int} (h : errOK p = true) :
 
 /-! ## Grid facts -/
 
-theorem pEnd_abs {j : Nat} (hj : j ≤ 1000) : Q.Le (Q.abs (pEnd j)) (mq 3) := by
-  show ((6 * j : Nat) : Int) * 1 ≤ 3 * 2000
+theorem pEnd_abs {j : Nat} (hj : j ≤ 2000) : Q.Le (Q.abs (pEnd j)) (mq 3) := by
+  show ((6 * j : Nat) : Int) * 1 ≤ 3 * 4000
   omega
 
 theorem pm_lo (j : Nat) : Q.Eqv (pMid j + -pdel) (pEnd j) := by
@@ -80,15 +80,15 @@ theorem pm_hi (j : Nat) : Q.Eqv (pMid j + pdel) (pEnd (j + 1)) := by
   push_cast; ring
 
 theorem pEnd_nonneg (j : Nat) : Q.Le 0 (pEnd j) := by
-  show (0 : Int) * 2000 ≤ ((6 * j : Nat) : Int) * 1
+  show (0 : Int) * 4000 ≤ ((6 * j : Nat) : Int) * 1
   omega
 
 theorem pEnd_lt {i j : Nat} (h : i < j) : Q.Lt (pEnd i) (pEnd j) := by
-  show ((6 * i : Nat) : Int) * ((2000 : Nat) : Int) < ((6 * j : Nat) : Int) * ((2000 : Nat) : Int)
+  show ((6 * i : Nat) : Int) * ((4000 : Nat) : Int) < ((6 * j : Nat) : Int) * ((4000 : Nat) : Int)
   omega
 
-theorem pMid_abs {j : Nat} (hj : j < 1000) : Q.Le (Q.abs (pMid j)) (mq 3) := by
-  show ((6 * j + 3 : Nat) : Int) * 1 ≤ 3 * 2000
+theorem pMid_abs {j : Nat} (hj : j < 2000) : Q.Le (Q.abs (pMid j)) (mq 3) := by
+  show ((6 * j + 3 : Nat) : Int) * 1 ≤ 3 * 4000
   omega
 
 /-! ## Bounds at the midpoint -/
@@ -214,12 +214,12 @@ theorem piece_remW {w : Cx} (hv : R.Le w.re (R.ofQ (invSucc 1))) (hN : R.Le (nor
 
 theorem pEnd_le_pMid (j : Nat) : Q.Le (pMid j + -pdel) (pMid j) :=
   Q.le_of_eqv_of_le (Q.eqv_symm (pm_lo j)) (by
-    show ((6 * j : Nat) : Int) * ((2000 : Nat) : Int) ≤ ((6 * j + 3 : Nat) : Int) * ((2000 : Nat) : Int)
+    show ((6 * j : Nat) : Int) * ((4000 : Nat) : Int) ≤ ((6 * j + 3 : Nat) : Int) * ((4000 : Nat) : Int)
     omega)
 
 theorem pMid_le_pEnd (j : Nat) : Q.Le (pMid j) (pMid j + pdel) :=
   Q.le_of_le_of_eqv (by
-    show ((6 * j + 3 : Nat) : Int) * ((2000 : Nat) : Int) ≤ ((6 * (j + 1) : Nat) : Int) * ((2000 : Nat) : Int)
+    show ((6 * j + 3 : Nat) : Int) * ((4000 : Nat) : Int) ≤ ((6 * (j + 1) : Nat) : Int) * ((4000 : Nat) : Int)
     omega) (Q.eqv_symm (pm_hi j))
 
 /-- **The midpoint term of piece `j`.** -/
@@ -228,7 +228,7 @@ abbrev Tj (w : Cx) (j : Nat) : Cx :=
 
 /-- **One certified piece.** -/
 theorem piece_w {w : Cx} (hv : R.Le w.re (R.ofQ (invSucc 1))) (hN : R.Le (norm w) (R.ofQ wN)) {p : Nat × Int}
-    (h : errOK p = true) (hj : p.1 + 1 ≤ 1000) :
+    (h : errOK p = true) (hj : p.1 + 1 ≤ 2000) :
     R.Le (norm (intI (gT w) (gT_uci w) (pEnd_abs (Nat.le_of_succ_le hj)) (pEnd_abs hj) + -Tj w p.1))
       (R.ofQ (qS p.2)) := by
   obtain ⟨hlt, _, _, _, _, h6⟩ := errOK_parts h
@@ -305,7 +305,7 @@ theorem qS_add (n s : Int) : Q.Eqv (qS n + qS s) (qS (n + s)) := by
 
 /-- **A certified run**: `|∫ g_w − Σ T_j(w)| ≤ Σ e_j`. -/
 theorem runE_int {w : Cx} (hv : R.Le w.re (R.ofQ (invSucc 1))) (hN : R.Le (norm w) (R.ofQ wN)) :
-    ∀ (ps : List (Nat × Int)) (a : Nat), ps ≠ [] → (h : a + ps.length ≤ 1000) → runE ps a = true →
+    ∀ (ps : List (Nat × Int)) (a : Nat), ps ≠ [] → (h : a + ps.length ≤ 2000) → runE ps a = true →
       R.Le (norm (intI (gT w) (gT_uci w) (pEnd_abs (Nat.le_trans (Nat.le_add_right a _) h)) (pEnd_abs h) +
         -Tsum w a ps.length)) (R.ofQ (qS (sumE ps))) := by
   intro ps
@@ -316,7 +316,7 @@ theorem runE_int {w : Cx} (hv : R.Le w.re (R.ofQ (invSucc 1))) (hN : R.Le (norm 
     have hok' : (decide (p.1 = a) && errOK p && runE ps (a + 1)) = true := hok
     simp only [Bool.and_eq_true, decide_eq_true_eq] at hok'
     obtain ⟨⟨he, hc⟩, hr⟩ := hok'
-    have h1 : p.1 + 1 ≤ 1000 := by simp only [List.length_cons] at h; omega
+    have h1 : p.1 + 1 ≤ 2000 := by simp only [List.length_cons] at h; omega
     have pg := piece_w hv hN hc h1
     have hs : sumE (p :: ps) = p.2 + sumE ps := rfl
     rw [hs]
@@ -332,7 +332,7 @@ theorem runE_int {w : Cx} (hv : R.Le w.re (R.ofQ (invSucc 1))) (hN : R.Le (norm 
       · show Q.Eqv (qS p.2) (qS (p.2 + 0))
         unfold Q.Eqv qS; simp
     | cons p' ps' =>
-      have h2 : a + 1 + (p' :: ps').length ≤ 1000 := by simp only [List.length_cons] at h ⊢; omega
+      have h2 : a + 1 + (p' :: ps').length ≤ 2000 := by simp only [List.length_cons] at h ⊢; omega
       have ih := ihn (a + 1) (by simp) h2 hr
       have hlt1 : a < a + 1 := Nat.lt_succ_self a
       have hlt2 : a + 1 < a + 1 + (p' :: ps').length := by simp only [List.length_cons]; omega

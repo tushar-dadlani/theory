@@ -41,7 +41,8 @@ theorem rho22_im_hi : R.Le rho22.im (R.ofQ (invSucc 1 * (mq 211 * invSucc 9))) :
 theorem rho22_hole : R.Le (norm (rho22 + -wZc2)) (R.ofQ rH2) := by
   have h3 : R.Le (R.ofQ (-invSucc rdN)) rho22.im := R.le_trans (R.ofQ_le (by decide)) rho22_im_lo
   have h4 : R.Le rho22.im (R.ofQ (mq 45 * invSucc 3)) := R.le_trans rho22_im_hi (R.ofQ_le (by decide))
-  rcases zero_in_hole22 (R.ofQ_le (by decide)) (R.ofQ_le (by decide)) h3 h4 rho22_zero with hh | hh
+  rcases zero_in_hole22 (R.ofQ_le (by decide)) (R.ofQ_le (by decide)) h3 (R.le_trans h4 (R.ofQ_le (by decide)))
+    rho22_zero with hh | hh
   · exfalso
     have hi : R.Le (rho22 + -wZc).im (R.ofQ rH) := R.le_trans (R.le_abs_self' _) (R.le_trans (abs_im_le _) hh)
     have hi' : R.Le rho22.im (R.ofQ (rH + (bC1 + uzC1.2))) := by
@@ -86,7 +87,7 @@ theorem rho22_simple : R.Le (R.ofQ (invSucc (2 * KF2 - 1))) (norm (Xid rho22)) :
 theorem rh22_upper {w : Cx} (h1 : R.Le (R.ofQ 0) w.re) (h2 : R.Le w.re (R.ofQ (invSucc 1)))
     (h3 : R.Le (R.ofQ (-invSucc rdN)) w.im) (h4 : R.Le w.im (R.ofQ (mq 45 * invSucc 3)))
     (hz : Eqv (Xi w) (ofR (R.ofQ 0))) : R.Eqv w.re (R.ofQ (invSucc 3)) ∧ (Eqv w rho15 ∨ Eqv w rho22) := by
-  rcases zero_in_hole22 h1 h2 h3 h4 hz with hw | hw
+  rcases zero_in_hole22 h1 h2 h3 (R.le_trans h4 (R.ofQ_le (by decide))) hz with hw | hw
   · exact ⟨hole_line hw hz, Or.inl (hole_unique hw rho15_hole hz rho15_zero)⟩
   · exact ⟨hole2_line hw hz, Or.inr (hole2_unique hw rho22_hole hz rho22_zero)⟩
 

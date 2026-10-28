@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXiPoly
+import TDLean.Constructive.CxThetaMom
 
 namespace TDLean.Constructive
 
@@ -133,7 +134,7 @@ theorem out_absurd {c : CQ} {a : Q} {q : CQ} (h : inCell c a q) (hs : inShr q)
 theorem tri3c_alg (u q c : Cx) : Eqv (u + -c) ((u + -q) + (q + -c)) := tri_alg _ _ _
 
 /-- **The quadtree covers the shrunk region.** -/
-theorem qt_cover {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 1000) {tab : List CQ} {tol Eb : Q}
+theorem qt_cover {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 2000) {tab : List CQ} {tol Eb : Q}
     (ht : tabOK ps tab tol = true) (heR : expOK (rhoM * 3) 30 = true) (hEb : Q.Le (E1m ps + tol) Eb)
     (hc : ctrOK b = true) {uz : CQ} {hR : Q} {q : CQ} (hs : inShr q) {u : Cx}
     (hq : R.Le (norm (u + -cqc q)) (R.ofQ etaL)) (hρ1 : R.Le (norm u) (R.ofQ rhoM))
@@ -187,6 +188,9 @@ abbrev tolC : Q := ⟨1, 10 ^ 15, by decide⟩
 abbrev EbC : Q := ⟨95, 10 ^ 9, by decide⟩
 /-- The model error budget of the third centre (W565), `1.3·10⁻¹⁰`: `E₁ ≈ 1.29·10⁻¹⁰` after W564. -/
 abbrev EbC2 : Q := ⟨13, 10 ^ 11, by decide⟩
+/-- The model error budget of the fourth centre (W566), `1.2·10⁻¹¹`: `E₁ ≈ 1.126·10⁻¹¹` after the 2000-piece grid
+and the split tail bound. -/
+abbrev EbC3 : Q := ⟨12, 10 ^ 12, by decide⟩
 
 /-! ## Locating a real point -/
 
@@ -238,7 +242,7 @@ theorem reading_abs (y : R) : R.Le (R.abs (y + -R.ofQ (y.seq rdN))) (R.ofQ (invS
     (e2 := .neg (.add (.const (y.seq rdN)) (.neg (.var 0)))) fun v => by qrc)) (R.abs_neg_eqv _)) (abs_seq_le y rdN)
 
 /-- **Every point of the region is in a tile or in the hole.** -/
-theorem cover_real {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 1000) {tab : List CQ} {tol Eb : Q}
+theorem cover_real {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 2000) {tab : List CQ} {tol Eb : Q}
     (ht : tabOK ps tab tol = true) (heR : expOK (rhoM * 3) 30 = true) (hEb : Q.Le (E1m ps + tol) Eb)
     (hc : ctrOK b = true) {uz : CQ} {hR : Q} {T : QT} (hT : chkQT b tab Eb uz hR (0, 0) 2 T = true) {u : Cx}
     (hre : R.Le (R.abs u.re) (R.ofQ (invSucc 3))) (him : R.Le (R.abs u.im) (R.ofQ 2)) :

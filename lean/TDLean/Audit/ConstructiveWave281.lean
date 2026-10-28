@@ -452,7 +452,7 @@ import TDLean.Constructive.CxThetaModel
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.spt_alg
 
-/-- info: 'TDLean.Constructive.Cx.Etr' does not depend on any axioms -/
+/-- info: 'TDLean.Constructive.Cx.Etr' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.Etr
 

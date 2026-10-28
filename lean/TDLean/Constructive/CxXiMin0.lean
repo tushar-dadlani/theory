@@ -29,7 +29,7 @@ def minQT (b : Q) (tab : List CQ) (Eb m0 : Q) : CQ → Q → QT → Bool
       minQT b tab Eb m0 (subC c a false true) (a * invSucc 1) t3 &&
       minQT b tab Eb m0 (subC c a true true) (a * invSucc 1) t4
 
-theorem qt_min {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 1000) {tab : List CQ} {tol Eb : Q}
+theorem qt_min {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 2000) {tab : List CQ} {tol Eb : Q}
     (ht : tabOK ps tab tol = true) (heR : expOK (rhoM * 3) 30 = true) (hEb : Q.Le (E1m ps + tol) Eb)
     (hc : ctrOK b = true) {m0 : Q} {q : CQ} (hs : inShr q) {u : Cx}
     (hq : R.Le (norm (u + -cqc q)) (R.ofQ etaL)) (hρ1 : R.Le (norm u) (R.ofQ rhoM))
@@ -69,7 +69,7 @@ theorem qt_min {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length 
     · exact ih4 _ _ k4 hsub
 
 /-- **The uniform covering**: `‖ξ(2(w₀+u))‖ ≥ m₀` on `|Re u| ≤ 1/4`, `|Im u| ≤ 2`. -/
-theorem cover_min {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 1000) {tab : List CQ} {tol Eb : Q}
+theorem cover_min {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length = 2000) {tab : List CQ} {tol Eb : Q}
     (ht : tabOK ps tab tol = true) (heR : expOK (rhoM * 3) 30 = true) (hEb : Q.Le (E1m ps + tol) Eb)
     (hc : ctrOK b = true) {m0 : Q} {T : QT} (hT : minQT b tab Eb m0 (0, 0) 2 T = true) {u : Cx}
     (hre : R.Le (R.abs u.re) (R.ofQ (invSucc 3))) (him : R.Le (R.abs u.im) (R.ofQ 2)) :

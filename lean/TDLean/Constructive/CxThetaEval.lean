@@ -7,7 +7,7 @@
   * enclosures of a product `P·c` with `P ∈ [PL, PU]`, `PL ≥ 0`, `c ∈ [cL, cH]` of either sign
     (`Cx.encLo`, `Cx.encHi`);
   * **both parts of `Φ_c(m) = e^{w₀m − π(c+1)²eᵐ}`, from below and above**, at a rational midpoint
-    `m` with `ptOK m` and `0 ≤ bm ≤ 23` (`Cx.thRe_lo`, `Cx.thRe_hi`, `Cx.thIm_lo`, `Cx.thIm_hi`).
+    `m` with `ptOK m` and `0 ≤ bm ≤ thAng b` (`Cx.thRe_lo`, `Cx.thRe_hi`, `Cx.thIm_lo`, `Cx.thIm_hi`).
     `Cx.CxXiEval` gave only `Re Φ ≥ …` at `b = 15/2`; off the critical line both parts and both
     directions are needed.
 
@@ -158,18 +158,24 @@ theorem PB_bounds (b : Q) {m : Q} (h : ptOK m = true) {c : Nat} (hlo : negLoOK (
   obtain ⟨p1, p2⟩ := P_bounds h hlo hhi hn0
   exact ⟨R.le_of_le_of_eqv p1 (R.exp_respects (R.eqv_symm e)), R.le_of_eqv_of_le (R.exp_respects e) p2⟩
 
-/-- The angle `bm`, and its `cos` and `sin` brackets (`|bm| ≤ 30`, 120 terms). -/
+/-- The angle `bm`, and its `cos` and `sin` brackets: `|bm| ≤ thAng b` with `thTerms b` terms, where
+`thAng = 30, thTerms = 120` for `b ≤ 10` and `thAng = 38, thTerms = 160` beyond (W566, for `b = 101/8`). -/
 abbrev zbA (b m : Q) : Q := b * m
-abbrev zbcL (b m : Q) : Q := (cpStep PRC (zbA b m) 120).2.1 + -(tm (mq 30) 120)
-abbrev zbcH (b m : Q) : Q := (cpStep PRC (zbA b m) 120).2.2 + tm (mq 30) 120
-abbrev zbsL (b m : Q) : Q := (spStep PRC (zbA b m) 120).2.1 + -(tm (mq 30) 120)
-abbrev zbsH (b m : Q) : Q := (spStep PRC (zbA b m) 120).2.2 + tm (mq 30) 120
+abbrev thAng (b : Q) : Nat := if Q.Le b (mq 10) then 30 else 38
+abbrev thTerms (b : Q) : Nat := if Q.Le b (mq 10) then 120 else 160
+abbrev zbcL (b m : Q) : Q := (cpStep PRC (zbA b m) (thTerms b)).2.1 + -(tm (mq (thAng b)) (thTerms b))
+abbrev zbcH (b m : Q) : Q := (cpStep PRC (zbA b m) (thTerms b)).2.2 + tm (mq (thAng b)) (thTerms b)
+abbrev zbsL (b m : Q) : Q := (spStep PRC (zbA b m) (thTerms b)).2.1 + -(tm (mq (thAng b)) (thTerms b))
+abbrev zbsH (b m : Q) : Q := (spStep PRC (zbA b m) (thTerms b)).2.2 + tm (mq (thAng b)) (thTerms b)
+
+theorem thAng_terms (b : Q) : 2 * thAng b ≤ thTerms b := by
+  unfold thAng thTerms; split <;> decide
 
 /-- **The side conditions at `(b, m)`.** -/
-def thOK (b m : Q) : Bool := ptOK m && decide (Q.Le 0 b) && decide (Q.Le (Q.abs (zbA b m)) (mq 30))
+def thOK (b m : Q) : Bool := ptOK m && decide (Q.Le 0 b) && decide (Q.Le (Q.abs (zbA b m)) (mq (thAng b)))
 
 theorem thOK_parts {b m : Q} (h : thOK b m = true) :
-    ptOK m = true ∧ Q.Le 0 (zbA b m) ∧ Q.Le (Q.abs (zbA b m)) (mq 30) := by
+    ptOK m = true ∧ Q.Le 0 (zbA b m) ∧ Q.Le (Q.abs (zbA b m)) (mq (thAng b)) := by
   unfold thOK at h
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h
   exact ⟨h.1.1, Q.mul_nonneg h.1.2 (ptOK_parts h.1.1).1, h.2⟩
@@ -178,8 +184,8 @@ theorem trig_bounds {b m : Q} (h : thOK b m = true) :
     (R.Le (R.ofQ (zbcL b m)) (R.cos (R.ofQ (zbA b m))) ∧ R.Le (R.cos (R.ofQ (zbA b m))) (R.ofQ (zbcH b m))) ∧
       (R.Le (R.ofQ (zbsL b m)) (R.sin (R.ofQ (zbA b m))) ∧ R.Le (R.sin (R.ofQ (zbA b m))) (R.ofQ (zbsH b m))) := by
   obtain ⟨_, h0, h23⟩ := thOK_parts h
-  exact ⟨⟨cos_lo_step h0 h23 PRC (by decide), cos_hi_step h0 h23 PRC (by decide)⟩,
-    ⟨sin_lo_step h0 h23 PRC (by decide), sin_hi_step h0 h23 PRC (by decide)⟩⟩
+  exact ⟨⟨cos_lo_step h0 h23 PRC (thAng_terms b), cos_hi_step h0 h23 PRC (thAng_terms b)⟩,
+    ⟨sin_lo_step h0 h23 PRC (thAng_terms b), sin_hi_step h0 h23 PRC (thAng_terms b)⟩⟩
 
 /-- `Φ_c(m)` at the centre, written as `P·(cos, sin)` of its exponent's parts. -/
 theorem thB_parts (b : Q) (c : Nat) (m : Q) :
