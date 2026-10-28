@@ -7,7 +7,7 @@
   Tools: `cos`, `sin` are Lipschitz with constant `1` (`Cx.cos_lip1`, `Cx.sin_lip1`, by the mean value bound with
   `|sin|, |cos| ≤ 1` -- `R.cos_lip` has the constant `Cbd (M+2) ≈ e^{M+2}`, useless for a bracket of width `0.02`),
   so the enclosure at the lower end of `[y₁, y₂]` moves to the whole interval at the cost of its width
-  (`Cx.cos_near1`, `Cx.sin_near1`, after removing `k` periods); and the product of two rational intervals of
+  (`Cx.cos_near1`, `Cx.sin_near1`, after adding `m` and removing `k` periods); and the product of two rational intervals of
   arbitrary signs, `x·y = a₁y + (x − a₁)y` (`Cx.ivMul`, `Cx.ivMul_lo`, `Cx.ivMul_hi`).
 
   Nothing here uses `Classical.choice`.
@@ -131,45 +131,72 @@ theorem iv_in_neg {x : R} {i : Q × Q} (hx : R.Le (R.ofQ i.1) x ∧ R.Le x (R.of
 
 /-! ## The sign of `Ξ(t)` -/
 
-/-- `k` periods bring `[B₁, B₂]` into `[0, MT]`. -/
-def sgOK (B1 B2 : Q) (k : Nat) : Bool :=
-  decide (Q.Le 0 (B1 + -(mq k * tpU))) && decide (Q.Le (B1 + -(mq k * tpU)) (B2 + -(mq k * tpL))) &&
-  decide (Q.Le (B2 + -(mq k * tpL)) (mq MT))
+/-- **`cos(x + 2πm) = cos x`.** -/
+theorem cos_add_per (x : R) : ∀ m, R.Eqv (R.cos (x + perK m)) (R.cos x)
+  | 0 => R.cos_respects (RE.eqv [x, R.pi] (e1 := .add (.var 0) (.mul (.const (mq 0)) (.add (.var 1) (.var 1))))
+      (e2 := .var 0) fun v => by qrh2)
+  | m + 1 => R.eqv_trans (R.cos_respects (R.eqv_trans (R.add_respects (R.eqv_refl _) (perK_succ m))
+      (RE.eqv [x, perK m, R.pi + R.pi] (e1 := .add (.var 0) (.add (.var 1) (.var 2)))
+        (e2 := .add (.add (.var 0) (.var 1)) (.var 2)) fun v => by zq)))
+      (R.eqv_trans (R.cos_periodic _) (cos_add_per x m))
+
+theorem sin_add_per (x : R) : ∀ m, R.Eqv (R.sin (x + perK m)) (R.sin x)
+  | 0 => R.sin_respects (RE.eqv [x, R.pi] (e1 := .add (.var 0) (.mul (.const (mq 0)) (.add (.var 1) (.var 1))))
+      (e2 := .var 0) fun v => by qrh2)
+  | m + 1 => R.eqv_trans (R.sin_respects (R.eqv_trans (R.add_respects (R.eqv_refl _) (perK_succ m))
+      (RE.eqv [x, perK m, R.pi + R.pi] (e1 := .add (.var 0) (.add (.var 1) (.var 2)))
+        (e2 := .add (.add (.var 0) (.var 1)) (.var 2)) fun v => by zq)))
+      (R.eqv_trans (R.sin_periodic _) (sin_add_per x m))
+
+/-- The reduced argument `B + 2πm − 2πk` lies in `[sgY1, sgY2]`. -/
+abbrev sgY1 (B1 : Q) (m k : Nat) : Q := B1 + mq m * tpL + -(mq k * tpU)
+abbrev sgY2 (B2 : Q) (m k : Nat) : Q := B2 + mq m * tpU + -(mq k * tpL)
+
+/-- `m` periods added and `k` removed bring `[B₁, B₂]` into `[0, MT]`. -/
+def sgOK (B1 B2 : Q) (m k : Nat) : Bool :=
+  decide (Q.Le 0 (sgY1 B1 m k)) && decide (Q.Le (sgY1 B1 m k) (sgY2 B2 m k)) && decide (Q.Le (sgY2 B2 m k) (mq MT))
 
 /-- The interval of `phX = cos B·Re ζ − sin B·Im ζ`. -/
-def phXBox (B1 B2 : Q) (k : Nat) (zb : ZBox) : Q × Q :=
-  ivAdd (ivMul (sgCos (B1 + -(mq k * tpU)) (B2 + -(mq k * tpL))) zb.1)
-    (ivNeg (ivMul (sgSin (B1 + -(mq k * tpU)) (B2 + -(mq k * tpL))) zb.2))
+def phXBox (B1 B2 : Q) (m k : Nat) (zb : ZBox) : Q × Q :=
+  ivAdd (ivMul (sgCos (sgY1 B1 m k) (sgY2 B2 m k)) zb.1) (ivNeg (ivMul (sgSin (sgY1 B1 m k) (sgY2 B2 m k)) zb.2))
+
+theorem sgY1_le {B : R} {B1 : Q} (m k : Nat) (hB : R.Le (R.ofQ B1) B) : R.Le (R.ofQ (sgY1 B1 m k)) ((B + perK m) + -perK k) :=
+  zx_sub_lo (R.le_of_eqv_of_le (R.eqv_symm R.ofQ_add) (R.add_le_add hB (perK_ge m))) (perK_le k)
+
+theorem sgY2_ge {B : R} {B2 : Q} (m k : Nat) (hB : R.Le B (R.ofQ B2)) : R.Le ((B + perK m) + -perK k) (R.ofQ (sgY2 B2 m k)) :=
+  zx_sub_hi (R.le_of_le_of_eqv (R.add_le_add hB (perK_le m)) R.ofQ_add) (perK_ge k)
 
 /-- **`phX t ∈ phXBox`** from the phase bracket and the `ζ` box. -/
-theorem phX_box {t : R} {B1 B2 : Q} {k : Nat} {zb : ZBox} (hB : R.Le (R.ofQ B1) (phE t).im ∧ R.Le (phE t).im (R.ofQ B2))
-    (hz : InZB (zLine t) zb) (h : sgOK B1 B2 k = true) :
-    R.Le (R.ofQ (phXBox B1 B2 k zb).1) (phX t) ∧ R.Le (phX t) (R.ofQ (phXBox B1 B2 k zb).2) := by
+theorem phX_box {t : R} {B1 B2 : Q} {m k : Nat} {zb : ZBox} (hB : R.Le (R.ofQ B1) (phE t).im ∧ R.Le (phE t).im (R.ofQ B2))
+    (hz : InZB (zLine t) zb) (h : sgOK B1 B2 m k = true) :
+    R.Le (R.ofQ (phXBox B1 B2 m k zb).1) (phX t) ∧ R.Le (phX t) (R.ofQ (phXBox B1 B2 m k zb).2) := by
   simp only [sgOK, Bool.and_eq_true, decide_eq_true_eq] at h
   obtain ⟨⟨h0, h12⟩, h7⟩ := h
-  have hy1 : R.Le (R.ofQ (B1 + -(mq k * tpU))) ((phE t).im + -perK k) := zx_sub_lo hB.1 (perK_le k)
-  have hy2 : R.Le ((phE t).im + -perK k) (R.ofQ (B2 + -(mq k * tpL))) := zx_sub_hi hB.2 (perK_ge k)
-  have hc := cos_near1 h0 h12 h7 hy1 hy2
-  have hs := sin_near1 h0 h12 h7 hy1 hy2
-  have hc' : R.Le (R.ofQ (sgCos (B1 + -(mq k * tpU)) (B2 + -(mq k * tpL))).1) (R.cos (phE t).im) ∧
-      R.Le (R.cos (phE t).im) (R.ofQ (sgCos (B1 + -(mq k * tpU)) (B2 + -(mq k * tpL))).2) :=
-    ⟨R.le_of_le_of_eqv hc.1 (cos_sub_per _ _), R.le_of_eqv_of_le (R.eqv_symm (cos_sub_per _ _)) hc.2⟩
-  have hs' : R.Le (R.ofQ (sgSin (B1 + -(mq k * tpU)) (B2 + -(mq k * tpL))).1) (R.sin (phE t).im) ∧
-      R.Le (R.sin (phE t).im) (R.ofQ (sgSin (B1 + -(mq k * tpU)) (B2 + -(mq k * tpL))).2) :=
-    ⟨R.le_of_le_of_eqv hs.1 (sin_sub_per _ _), R.le_of_eqv_of_le (R.eqv_symm (sin_sub_per _ _)) hs.2⟩
+  have hc := cos_near1 h0 h12 h7 (sgY1_le m k hB.1) (sgY2_ge m k hB.2)
+  have hs := sin_near1 h0 h12 h7 (sgY1_le m k hB.1) (sgY2_ge m k hB.2)
+  have ec : R.Eqv (R.cos (((phE t).im + perK m) + -perK k)) (R.cos (phE t).im) :=
+    R.eqv_trans (cos_sub_per _ _) (cos_add_per _ _)
+  have es : R.Eqv (R.sin (((phE t).im + perK m) + -perK k)) (R.sin (phE t).im) :=
+    R.eqv_trans (sin_sub_per _ _) (sin_add_per _ _)
+  have hc' : R.Le (R.ofQ (sgCos (sgY1 B1 m k) (sgY2 B2 m k)).1) (R.cos (phE t).im) ∧
+      R.Le (R.cos (phE t).im) (R.ofQ (sgCos (sgY1 B1 m k) (sgY2 B2 m k)).2) :=
+    ⟨R.le_of_le_of_eqv hc.1 ec, R.le_of_eqv_of_le (R.eqv_symm ec) hc.2⟩
+  have hs' : R.Le (R.ofQ (sgSin (sgY1 B1 m k) (sgY2 B2 m k)).1) (R.sin (phE t).im) ∧
+      R.Le (R.sin (phE t).im) (R.ofQ (sgSin (sgY1 B1 m k) (sgY2 B2 m k)).2) :=
+    ⟨R.le_of_le_of_eqv hs.1 es, R.le_of_eqv_of_le (R.eqv_symm es) hs.2⟩
   exact iv_in_add ⟨ivMul_lo hc' ⟨hz.1, hz.2.1⟩, ivMul_hi hc' ⟨hz.1, hz.2.1⟩⟩
     (iv_in_neg ⟨ivMul_lo hs' ⟨hz.2.2.1, hz.2.2.2⟩, ivMul_hi hs' ⟨hz.2.2.1, hz.2.2.2⟩⟩)
 
 /-- **`Ξ(t) ≤ 0`** when the interval of `phX` is nonnegative. -/
-theorem xi_nonpos_of_boxes {t : R} {B1 B2 : Q} {k : Nat} {zb : ZBox}
-    (hB : R.Le (R.ofQ B1) (phE t).im ∧ R.Le (phE t).im (R.ofQ B2)) (hz : InZB (zLine t) zb) (h : sgOK B1 B2 k = true)
-    (hpos : Q.Le 0 (phXBox B1 B2 k zb).1) : R.Le (RXi t) (R.ofQ 0) :=
+theorem xi_nonpos_of_boxes {t : R} {B1 B2 : Q} {m k : Nat} {zb : ZBox}
+    (hB : R.Le (R.ofQ B1) (phE t).im ∧ R.Le (phE t).im (R.ofQ B2)) (hz : InZB (zLine t) zb) (h : sgOK B1 B2 m k = true)
+    (hpos : Q.Le 0 (phXBox B1 B2 m k zb).1) : R.Le (RXi t) (R.ofQ 0) :=
   xi_nonpos_of_phase t (R.le_trans (R.ofQ_le hpos) (phX_box hB hz h).1)
 
 /-- **`Ξ(t) ≥ 0`** when the interval of `phX` is nonpositive. -/
-theorem xi_nonneg_of_boxes {t : R} {B1 B2 : Q} {k : Nat} {zb : ZBox}
-    (hB : R.Le (R.ofQ B1) (phE t).im ∧ R.Le (phE t).im (R.ofQ B2)) (hz : InZB (zLine t) zb) (h : sgOK B1 B2 k = true)
-    (hneg : Q.Le (phXBox B1 B2 k zb).2 0) : R.Le (R.ofQ 0) (RXi t) :=
+theorem xi_nonneg_of_boxes {t : R} {B1 B2 : Q} {m k : Nat} {zb : ZBox}
+    (hB : R.Le (R.ofQ B1) (phE t).im ∧ R.Le (phE t).im (R.ofQ B2)) (hz : InZB (zLine t) zb) (h : sgOK B1 B2 m k = true)
+    (hneg : Q.Le (phXBox B1 B2 m k zb).2 0) : R.Le (R.ofQ 0) (RXi t) :=
   xi_nonneg_of_phase t (R.le_trans (phX_box hB hz h).2 (R.ofQ_le hneg))
 
 end Cx

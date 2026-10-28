@@ -33,11 +33,11 @@ theorem zline31_box : InZB (zLine (R.ofQ t31)) zb31 :=
 
 /-- **`Ξ(30) ≤ 0`**: `phX(30) ∈ [0.58, 0.62]`. -/
 theorem xi30_nonpos : R.Le (RXi (R.ofQ t30)) (R.ofQ 0) :=
-  xi_nonpos_of_boxes (k := 1) phase_half30 zline30_box (by decide +kernel) (by decide +kernel)
+  xi_nonpos_of_boxes (m := 0) (k := 1) phase_half30 zline30_box (by decide +kernel) (by decide +kernel)
 
 /-- **`Ξ(31) ≥ 0`**: `phX(31) ∈ [−0.64, −0.60]`. -/
 theorem xi31_nonneg : R.Le (R.ofQ 0) (RXi (R.ofQ t31)) :=
-  xi_nonneg_of_boxes (k := 1) phase_half31 zline31_box (by decide +kernel) (by decide +kernel)
+  xi_nonneg_of_boxes (m := 0) (k := 1) phase_half31 zline31_box (by decide +kernel) (by decide +kernel)
 
 /-- **The sixth zero**: `ζ(½ + iγ) = 0` for some `γ ∈ [30, 31]`. -/
 theorem zeta_zero_30_31 : ∃ γ : R, R.Le (R.ofQ t30) γ ∧ R.Le γ (R.ofQ t31) ∧ Eqv (zLine γ) (ofR (R.ofQ 0)) :=

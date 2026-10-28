@@ -2450,6 +2450,46 @@ import TDLean.Constructive.CxZSign
 import TDLean.Constructive.CxZetaHalf31
 import TDLean.Constructive.CxZetaZero30
 
+-- W574: ten zeros on the critical line below 50
+import TDLean.Constructive.CxPhaseHalf14
+import TDLean.Constructive.CxPhaseHalf15
+import TDLean.Constructive.CxPhaseHalf21
+import TDLean.Constructive.CxPhaseHalf22
+import TDLean.Constructive.CxPhaseHalf25
+import TDLean.Constructive.CxPhaseHalf26
+import TDLean.Constructive.CxPhaseHalf32
+import TDLean.Constructive.CxPhaseHalf33
+import TDLean.Constructive.CxPhaseHalf37
+import TDLean.Constructive.CxPhaseHalf38
+import TDLean.Constructive.CxPhaseHalf40
+import TDLean.Constructive.CxPhaseHalf41
+import TDLean.Constructive.CxPhaseHalf43
+import TDLean.Constructive.CxPhaseHalf44
+import TDLean.Constructive.CxPhaseHalf47
+import TDLean.Constructive.CxPhaseHalf485
+import TDLean.Constructive.CxPhaseHalf49
+import TDLean.Constructive.CxPhaseHalf50
+import TDLean.Constructive.CxZSign
+import TDLean.Constructive.CxZeroList50
+import TDLean.Constructive.CxZetaHalf14
+import TDLean.Constructive.CxZetaHalf15
+import TDLean.Constructive.CxZetaHalf21
+import TDLean.Constructive.CxZetaHalf22
+import TDLean.Constructive.CxZetaHalf25
+import TDLean.Constructive.CxZetaHalf26
+import TDLean.Constructive.CxZetaHalf32
+import TDLean.Constructive.CxZetaHalf33
+import TDLean.Constructive.CxZetaHalf37
+import TDLean.Constructive.CxZetaHalf38
+import TDLean.Constructive.CxZetaHalf40
+import TDLean.Constructive.CxZetaHalf41
+import TDLean.Constructive.CxZetaHalf43
+import TDLean.Constructive.CxZetaHalf44
+import TDLean.Constructive.CxZetaHalf47
+import TDLean.Constructive.CxZetaHalf485
+import TDLean.Constructive.CxZetaHalf49
+import TDLean.Constructive.CxZetaHalf50
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3093,3 +3133,4 @@ import TDLean.Audit.ConstructiveWave570
 import TDLean.Audit.ConstructiveWave571
 import TDLean.Audit.ConstructiveWave572
 import TDLean.Audit.ConstructiveWave573
+import TDLean.Audit.ConstructiveWave574
