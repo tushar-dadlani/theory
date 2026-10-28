@@ -2429,6 +2429,9 @@ import TDLean.Constructive.CxEMTay
 -- W568: the Stirling remainder, sharply
 import TDLean.Constructive.CxStirSharp
 
+-- W569: Stirling's series for every w
+import TDLean.Constructive.CxStirAll
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3067,3 +3070,4 @@ import TDLean.Audit.ConstructiveWave565
 import TDLean.Audit.ConstructiveWave566
 import TDLean.Audit.ConstructiveWave567
 import TDLean.Audit.ConstructiveWave568
+import TDLean.Audit.ConstructiveWave569
