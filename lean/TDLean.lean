@@ -2435,6 +2435,15 @@ import TDLean.Constructive.CxStirAll
 -- W570: the phase of the Gamma factor on the critical line
 import TDLean.Constructive.CxStirPhase
 
+-- W571: a kernel certificate for zeta(1/2 + it)
+import TDLean.Constructive.CxZetaBox
+import TDLean.Constructive.CxZetaCert
+import TDLean.Constructive.CxZetaHalf30
+
+-- W572: a kernel certificate for the phase B(t)
+import TDLean.Constructive.CxPhaseCert
+import TDLean.Constructive.CxPhaseHalf30
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3075,3 +3084,5 @@ import TDLean.Audit.ConstructiveWave567
 import TDLean.Audit.ConstructiveWave568
 import TDLean.Audit.ConstructiveWave569
 import TDLean.Audit.ConstructiveWave570
+import TDLean.Audit.ConstructiveWave571
+import TDLean.Audit.ConstructiveWave572
