@@ -2444,6 +2444,12 @@ import TDLean.Constructive.CxZetaHalf30
 import TDLean.Constructive.CxPhaseCert
 import TDLean.Constructive.CxPhaseHalf30
 
+-- W573: the sign of Xi(t) from the certificates; the sixth zero
+import TDLean.Constructive.CxPhaseHalf31
+import TDLean.Constructive.CxZSign
+import TDLean.Constructive.CxZetaHalf31
+import TDLean.Constructive.CxZetaZero30
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3086,3 +3092,4 @@ import TDLean.Audit.ConstructiveWave569
 import TDLean.Audit.ConstructiveWave570
 import TDLean.Audit.ConstructiveWave571
 import TDLean.Audit.ConstructiveWave572
+import TDLean.Audit.ConstructiveWave573

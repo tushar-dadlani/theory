@@ -35,6 +35,9 @@ namespace Cx
 
 /-! ## Rational boxes -/
 
+/-- A dyadic rational `n/2^80`, for the generated certificate data. -/
+abbrev dy (n : Int) : Q := ⟨n, 1208925819614629174706176, by decide⟩
+
 /-- A box `[reLo, reHi] × [imLo, imHi]`. -/
 abbrev ZBox := (Q × Q) × (Q × Q)
 

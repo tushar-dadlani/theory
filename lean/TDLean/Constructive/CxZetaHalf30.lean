@@ -13,8 +13,6 @@ open Q
 
 namespace Cx
 
-/-- A dyadic rational `n/2^80`. -/
-abbrev dy (n : Int) : Q := ⟨n, 1208925819614629174706176, by decide⟩
 
 abbrev t30 : Q := ⟨30, 1, by decide⟩
 
