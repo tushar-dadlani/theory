@@ -2423,6 +2423,9 @@ import TDLean.Constructive.CxXiLine3
 
 -- W566: RH up to height 29.25 -- 2000-piece grid, split theta-tail bound, fourth theta centre, third zero
 
+-- W567: the sharp Euler–Maclaurin remainder
+import TDLean.Constructive.CxEMTay
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3059,3 +3062,4 @@ import TDLean.Audit.ConstructiveWave563
 import TDLean.Audit.ConstructiveWave564
 import TDLean.Audit.ConstructiveWave565
 import TDLean.Audit.ConstructiveWave566
+import TDLean.Audit.ConstructiveWave567
