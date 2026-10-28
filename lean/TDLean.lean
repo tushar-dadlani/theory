@@ -2426,6 +2426,9 @@ import TDLean.Constructive.CxXiLine3
 -- W567: the sharp Euler–Maclaurin remainder
 import TDLean.Constructive.CxEMTay
 
+-- W568: the Stirling remainder, sharply
+import TDLean.Constructive.CxStirSharp
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3063,3 +3066,4 @@ import TDLean.Audit.ConstructiveWave564
 import TDLean.Audit.ConstructiveWave565
 import TDLean.Audit.ConstructiveWave566
 import TDLean.Audit.ConstructiveWave567
+import TDLean.Audit.ConstructiveWave568
