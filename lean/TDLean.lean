@@ -2490,6 +2490,52 @@ import TDLean.Constructive.CxZetaHalf485
 import TDLean.Constructive.CxZetaHalf49
 import TDLean.Constructive.CxZetaHalf50
 
+-- W575: Backlund's condition at height 51.5 (Re zeta ≥ 1/2 on sigma in [1/2,2])
+import TDLean.Constructive.CxPhaseHalf515
+import TDLean.Constructive.CxZetaSeg
+import TDLean.Constructive.CxZetaSeg515
+import TDLean.Constructive.CxZetaSeg515P0
+import TDLean.Constructive.CxZetaSeg515P1
+import TDLean.Constructive.CxZetaSeg515P10
+import TDLean.Constructive.CxZetaSeg515P11
+import TDLean.Constructive.CxZetaSeg515P12
+import TDLean.Constructive.CxZetaSeg515P13
+import TDLean.Constructive.CxZetaSeg515P14
+import TDLean.Constructive.CxZetaSeg515P15
+import TDLean.Constructive.CxZetaSeg515P16
+import TDLean.Constructive.CxZetaSeg515P17
+import TDLean.Constructive.CxZetaSeg515P18
+import TDLean.Constructive.CxZetaSeg515P19
+import TDLean.Constructive.CxZetaSeg515P2
+import TDLean.Constructive.CxZetaSeg515P20
+import TDLean.Constructive.CxZetaSeg515P21
+import TDLean.Constructive.CxZetaSeg515P22
+import TDLean.Constructive.CxZetaSeg515P23
+import TDLean.Constructive.CxZetaSeg515P24
+import TDLean.Constructive.CxZetaSeg515P25
+import TDLean.Constructive.CxZetaSeg515P26
+import TDLean.Constructive.CxZetaSeg515P27
+import TDLean.Constructive.CxZetaSeg515P28
+import TDLean.Constructive.CxZetaSeg515P29
+import TDLean.Constructive.CxZetaSeg515P3
+import TDLean.Constructive.CxZetaSeg515P30
+import TDLean.Constructive.CxZetaSeg515P31
+import TDLean.Constructive.CxZetaSeg515P32
+import TDLean.Constructive.CxZetaSeg515P33
+import TDLean.Constructive.CxZetaSeg515P34
+import TDLean.Constructive.CxZetaSeg515P35
+import TDLean.Constructive.CxZetaSeg515P36
+import TDLean.Constructive.CxZetaSeg515P37
+import TDLean.Constructive.CxZetaSeg515P38
+import TDLean.Constructive.CxZetaSeg515P39
+import TDLean.Constructive.CxZetaSeg515P4
+import TDLean.Constructive.CxZetaSeg515P40
+import TDLean.Constructive.CxZetaSeg515P5
+import TDLean.Constructive.CxZetaSeg515P6
+import TDLean.Constructive.CxZetaSeg515P7
+import TDLean.Constructive.CxZetaSeg515P8
+import TDLean.Constructive.CxZetaSeg515P9
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3134,3 +3180,4 @@ import TDLean.Audit.ConstructiveWave571
 import TDLean.Audit.ConstructiveWave572
 import TDLean.Audit.ConstructiveWave573
 import TDLean.Audit.ConstructiveWave574
+import TDLean.Audit.ConstructiveWave575
