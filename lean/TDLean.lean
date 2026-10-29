@@ -2551,6 +2551,9 @@ import TDLean.Constructive.CxDivZero
 -- Constructive W579: the winding number of a linear factor, and dividing out a zero
 import TDLean.Constructive.CxWindLin
 
+-- Constructive W580: iterating the division, n apart zeros give winding number at least n
+import TDLean.Constructive.CxWindIter
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3200,3 +3203,4 @@ import TDLean.Audit.ConstructiveWave576
 import TDLean.Audit.ConstructiveWave577
 import TDLean.Audit.ConstructiveWave578
 import TDLean.Audit.ConstructiveWave579
+import TDLean.Audit.ConstructiveWave580
