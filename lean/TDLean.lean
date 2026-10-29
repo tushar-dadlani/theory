@@ -2568,10 +2568,15 @@ import TDLean.Constructive.CxCount200
 import TDLean.Constructive.CxRH200
 import TDLean.Constructive.CxZeroList200
 import TDLean.Constructive.CxRSRotate
+import TDLean.Constructive.CxRSTheta
+import TDLean.Constructive.CxRSThetaHolo
+import TDLean.Constructive.CxRSRot
 
 -- Constructive W584: the Riemann hypothesis up to height 200
 
 -- Constructive W585: Riemann–Siegel RS1, rotating a half-line integral
+
+-- Constructive W585: Riemann–Siegel RS1–RS3a, the rotated representation of Λ₀
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
