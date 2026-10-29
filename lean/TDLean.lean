@@ -2545,6 +2545,9 @@ import TDLean.Constructive.CxZetaHalf515
 -- Constructive W577: the winding number is a natural number
 import TDLean.Constructive.CxWindNonneg
 
+-- Constructive W578: dividing by a linear factor at a zero
+import TDLean.Constructive.CxDivZero
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3192,3 +3195,4 @@ import TDLean.Audit.ConstructiveWave574
 import TDLean.Audit.ConstructiveWave575
 import TDLean.Audit.ConstructiveWave576
 import TDLean.Audit.ConstructiveWave577
+import TDLean.Audit.ConstructiveWave578
