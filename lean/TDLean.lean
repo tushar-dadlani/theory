@@ -2571,12 +2571,17 @@ import TDLean.Constructive.CxRSRotate
 import TDLean.Constructive.CxRSTheta
 import TDLean.Constructive.CxRSThetaHolo
 import TDLean.Constructive.CxRSRot
+import TDLean.Constructive.CxIdentThm
+import TDLean.Constructive.CxThetaCFE
+import TDLean.Constructive.CxThetaArc
 
 -- Constructive W584: the Riemann hypothesis up to height 200
 
 -- Constructive W585: Riemann–Siegel RS1, rotating a half-line integral
 
 -- Constructive W585: Riemann–Siegel RS1–RS3a, the rotated representation of Λ₀
+
+-- Constructive W586: Riemann–Siegel RS3b, the identity theorem and the theta functional equation on the arc
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -3233,3 +3238,4 @@ import TDLean.Audit.ConstructiveWave582
 import TDLean.Audit.ConstructiveWave583
 import TDLean.Audit.ConstructiveWave584
 import TDLean.Audit.ConstructiveWave585
+import TDLean.Audit.ConstructiveWave586
