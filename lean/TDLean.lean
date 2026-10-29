@@ -2542,6 +2542,9 @@ import TDLean.Constructive.CxCountLog
 import TDLean.Constructive.CxCountSides
 import TDLean.Constructive.CxZetaHalf515
 
+-- Constructive W577: the winding number is a natural number
+import TDLean.Constructive.CxWindNonneg
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3188,3 +3191,4 @@ import TDLean.Audit.ConstructiveWave573
 import TDLean.Audit.ConstructiveWave574
 import TDLean.Audit.ConstructiveWave575
 import TDLean.Audit.ConstructiveWave576
+import TDLean.Audit.ConstructiveWave577
