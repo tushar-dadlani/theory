@@ -2583,6 +2583,10 @@ import TDLean.Constructive.CxThetaArc
 
 -- Constructive W586: Riemann–Siegel RS3b, the identity theorem and the theta functional equation on the arc
 
+-- W587: Riemann–Siegel RS3c, the vertical piece converted (complex ring identities by rational evaluation, Ψ(conj u) = conj Ψ(u), the segment identity, Λ₀ = J + conj J' + E₁, Ξ in Riemann–Siegel form)
+import TDLean.Constructive.CxCE
+import TDLean.Constructive.CxRSVert
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3239,3 +3243,4 @@ import TDLean.Audit.ConstructiveWave583
 import TDLean.Audit.ConstructiveWave584
 import TDLean.Audit.ConstructiveWave585
 import TDLean.Audit.ConstructiveWave586
+import TDLean.Audit.ConstructiveWave587
