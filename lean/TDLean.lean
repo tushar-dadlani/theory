@@ -2548,6 +2548,9 @@ import TDLean.Constructive.CxWindNonneg
 -- Constructive W578: dividing by a linear factor at a zero
 import TDLean.Constructive.CxDivZero
 
+-- Constructive W579: the winding number of a linear factor, and dividing out a zero
+import TDLean.Constructive.CxWindLin
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3196,3 +3199,4 @@ import TDLean.Audit.ConstructiveWave575
 import TDLean.Audit.ConstructiveWave576
 import TDLean.Audit.ConstructiveWave577
 import TDLean.Audit.ConstructiveWave578
+import TDLean.Audit.ConstructiveWave579
