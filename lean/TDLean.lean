@@ -2562,6 +2562,11 @@ import TDLean.Constructive.CxZPtGen
 import TDLean.Constructive.CxRH51
 import TDLean.Constructive.CxWindSimple
 
+-- Constructive W583: the Riemann hypothesis up to height 100
+import TDLean.Constructive.CxCount100
+import TDLean.Constructive.CxRH100
+import TDLean.Constructive.CxZeroList100
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3214,3 +3219,4 @@ import TDLean.Audit.ConstructiveWave579
 import TDLean.Audit.ConstructiveWave580
 import TDLean.Audit.ConstructiveWave581
 import TDLean.Audit.ConstructiveWave582
+import TDLean.Audit.ConstructiveWave583
