@@ -2469,7 +2469,6 @@ import TDLean.Constructive.CxPhaseHalf47
 import TDLean.Constructive.CxPhaseHalf485
 import TDLean.Constructive.CxPhaseHalf49
 import TDLean.Constructive.CxPhaseHalf50
-import TDLean.Constructive.CxZSign
 import TDLean.Constructive.CxZeroList50
 import TDLean.Constructive.CxZetaHalf14
 import TDLean.Constructive.CxZetaHalf15
@@ -2559,7 +2558,6 @@ import TDLean.Constructive.CxRH51
 import TDLean.Constructive.CxZPtGen
 
 -- Constructive W582: the zeros below height 51.5 are simple
-import TDLean.Constructive.CxRH51
 import TDLean.Constructive.CxWindSimple
 
 -- Constructive W583: the Riemann hypothesis up to height 100
@@ -2569,11 +2567,11 @@ import TDLean.Constructive.CxZeroList100
 import TDLean.Constructive.CxCount200
 import TDLean.Constructive.CxRH200
 import TDLean.Constructive.CxZeroList200
+import TDLean.Constructive.CxRSRotate
 
 -- Constructive W584: the Riemann hypothesis up to height 200
-import TDLean.Constructive.CxCount200
-import TDLean.Constructive.CxRH200
-import TDLean.Constructive.CxZeroList200
+
+-- Constructive W585: Riemann–Siegel RS1, rotating a half-line integral
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -3229,4 +3227,4 @@ import TDLean.Audit.ConstructiveWave581
 import TDLean.Audit.ConstructiveWave582
 import TDLean.Audit.ConstructiveWave583
 import TDLean.Audit.ConstructiveWave584
-import TDLean.Audit.ConstructiveWave584
+import TDLean.Audit.ConstructiveWave585
