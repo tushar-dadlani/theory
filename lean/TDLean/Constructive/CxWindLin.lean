@@ -1,8 +1,8 @@
 /-
   TDLean.Constructive.CxWindLin -- **the winding number of a linear factor is `2πi`** (W579a).
 
-  For `z*` inside the rectangle `r`, with a rational point `p` within `1/(d+1)` of `z*` whose distance to
-  each side is more than `1/(E₀+1)`, and `1/(d+1) + 1/(c'+1) ≤ 1/(E₀+1)`: `∮_{∂r} dz/(z − z*) = 2πi`
+  For `z*` inside the rectangle `r`, with a rational point `p` within `δ` of `z*` whose distance to
+  each side is more than `1/(E₀+1)`, and `δ + 1/(c'+1) ≤ 1/(E₀+1)`: `∮_{∂r} dz/(z − z*) = 2πi`
   (`Cx.wind_lin`), by Rouché from `z − z*` to `z − p` (`Cx.rouche`, constant `c'`) and the rectangle Cauchy
   integral formula for `F ≡ 1` at the rational point `p` (`Cx.rect_cif`); and `|z − z*| ≥ 1/(c'+1)` on `∂r`
   (`Cx.lin_low`). The linear factor as `HoloR`:
@@ -190,12 +190,12 @@ section Rou
 variable {r : Rct} {M : Nat} (hM : r.Bd M) {zs : Cx} (hzs : r.In zs) {px py : Q} {E0 : Nat}
   (hx1 : Q.Lt r.x1 (px + -invSucc E0)) (hx2 : Q.Lt (px + invSucc E0) r.x2)
   (hy1 : Q.Lt r.y1 (py + -invSucc E0)) (hy2 : Q.Lt (py + invSucc E0) r.y2)
-  {d c' : Nat} (hδ : R.Le (norm (zs + -ctr px py)) (R.ofQ (invSucc d)))
-  (hdc : Q.Le (invSucc d + invSucc c') (invSucc E0))
+  {δ : Q} {c' : Nat} (hδ : R.Le (norm (zs + -ctr px py)) (R.ofQ δ))
+  (hdc : Q.Le (δ + invSucc c') (invSucc E0))
 
 include hx1 hx2 hy1 hy2 hδ hdc in
-/-- **Rouché's condition** between `z − z*` and `z − p` on `∂r`: `‖z* − p‖ ≤ 1/(d+1)` and
-  `1/(d+1) + 1/(c'+1) ≤ 1/(E₀+1)`, the margin of `p`. -/
+/-- **Rouché's condition** between `z − z*` and `z − p` on `∂r`: `‖z* − p‖ ≤ δ` and
+  `δ + 1/(c'+1) ≤ 1/(E₀+1)`, the margin of `p`. -/
 theorem lin_rou : BdRou r (fun z => z + -zs) (fun z => z + -ctr px py) c' := by
   have pt : ∀ z, Far px py E0 z → R.Le (norm ((z + -zs) + -(z + -ctr px py)) + R.ofQ (invSucc c'))
       (norm (z + -ctr px py)) := fun z hz =>
@@ -214,16 +214,13 @@ include hx1 hx2 hy1 hy2 hδ hdc in
 /-- `|z − z*| ≥ 1/(c'+1)` on `∂r`. -/
 theorem lin_low : BdLowF r (fun z => z + -zs) c' := low_of_rou (lin_rou hx1 hx2 hy1 hy2 hδ hdc)
 
-theorem c'_le_E0 {d c' E0 : Nat} (hdc : Q.Le (invSucc d + invSucc c') (invSucc E0)) : E0 ≤ c' := by
-  unfold Q.Le invSucc at hdc; simp only [add_num, add_den] at hdc; push_cast at hdc
-  have h2 : ((d : Int) + 1) * ((E0 : Int) + 1) ≤ (1 * ((c' : Int) + 1) + 1 * ((d : Int) + 1)) * ((E0 : Int) + 1) :=
-    Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-  have A : ((d : Int) + 1) * ((E0 : Int) + 1) ≤ ((d : Int) + 1) * ((c' : Int) + 1) :=
-    calc _ ≤ _ := h2
-      _ ≤ 1 * (((d : Int) + 1) * ((c' : Int) + 1)) := hdc
-      _ = _ := by ring
-  have := Int.le_of_mul_le_mul_left A (by omega)
-  omega
+theorem c'_le_E0 {δ : Q} {c' E0 : Nat} (hδ0 : Q.Le 0 δ) (hdc : Q.Le (δ + invSucc c') (invSucc E0)) : E0 ≤ c' := by
+  have h1 : Q.Le (invSucc c') (invSucc E0) :=
+    Q.le_trans (Q.le_of_eqv_of_le (Q.zero_add_eqv _) (Q.add_le_add hδ0 (Q.le_refl _))) hdc
+  unfold Q.Le invSucc at h1; push_cast at h1; omega
+
+theorem δ_nonneg {zs p : Cx} {δ : Q} (hδ : R.Le (norm (zs + -p)) (R.ofQ δ)) : Q.Le 0 δ :=
+  R.ofQ_le_reflect (R.le_trans (norm_nonneg _) hδ)
 
 include hM hzs hx1 hx2 hy1 hy2 hδ hdc in
 /-- **`∮_{∂r} dz/(z − z*) = 2πi`.** -/
@@ -231,7 +228,7 @@ theorem wind_lin (hM1 : 1 ≤ M) (hpx : Q.Le (Q.abs px) (mq M)) (hpy : Q.Le (Q.a
     (hE : 2 * (2 * c' + 1) + 1 ≤ E') :
     Eqv (windI (linHolo hM hzs) (E' + 1) hM) c2pi :=
   eqv_trans (rouche (linHolo hM hzs) (linHolo hM (ctr_in hx1 hx2 hy1 hy2)) hE hM hM1 (lin_rou hx1 hx2 hy1 hy2 hδ hdc))
-    (wind_lin_q hM hx1 hx2 hy1 hy2 hM1 hpx hpy (Nat.le_trans (by have := c'_le_E0 hdc; omega) hE))
+    (wind_lin_q hM hx1 hx2 hy1 hy2 hM1 hpx hpy (Nat.le_trans (by have := c'_le_E0 (δ_nonneg hδ) hdc; omega) hE))
 
 end Rou
 
@@ -263,8 +260,8 @@ theorem wind_div {r rB : Rct} {F F' : Cx → Cx} (hF : HoloR r F F') (hB : HoloR
     {px py : Q} {E0 : Nat} (hpx : Q.Le (Q.abs px) (mq M)) (hpy : Q.Le (Q.abs py) (mq M))
     (hx1 : Q.Lt r.x1 (px + -invSucc E0)) (hx2 : Q.Lt (px + invSucc E0) r.x2)
     (hy1 : Q.Lt r.y1 (py + -invSucc E0)) (hy2 : Q.Lt (py + invSucc E0) r.y2)
-    {d c' : Nat} (hδ : R.Le (norm (zs + -ctr px py)) (R.ofQ (invSucc d)))
-    (hdc : Q.Le (invSucc d + invSucc c') (invSucc E0)) {c : Nat} (hlow : BdLowF r F c) :
+    {δ : Q} {c' : Nat} (hδ : R.Le (norm (zs + -ctr px py)) (R.ofQ δ))
+    (hdc : Q.Le (δ + invSucc c') (invSucc E0)) {c : Nat} (hlow : BdLowF r F c) :
     Eqv (windI hF (2 * (2 * c + 1) + 1 + 1) hM)
       (c2pi + windI (Gq_holo hB z0 L' hsub (hin zs hzs) hin) (2 * (2 * ((2 * M + 2 * M) * (c + 1) + c) + 1) + 1 + 1) hM) :=
   eqv_trans (windI_mul hF (linHolo hM hzs) (Gq_holo hB z0 L' hsub (hin zs hzs) hin) hM

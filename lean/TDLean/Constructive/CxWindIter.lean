@@ -40,15 +40,15 @@ theorem zero_of_mul_apart {a b : Cx} (ha : Apart0 a) (h : Eqv (a * b) (ofR (R.of
 
 /-! ## The location data of a zero -/
 
-/-- A point of `r` with a rational approximant `p = (px, py)`: `‖z − p‖ ≤ 1/(d+1)`, the margins of `p` to the
-  sides are `> 1/(E₀+1)`, and `1/(d+1) + 1/(c'+1) ≤ 1/(E₀+1)` (the Rouché constant `c'`). -/
+/-- A point of `r` with a rational approximant `p = (px, py)`: `‖z − p‖ ≤ δ`, the margins of `p` to the
+  sides are `> 1/(E₀+1)`, and `δ + 1/(c'+1) ≤ 1/(E₀+1)` (the Rouché constant `c'`). -/
 structure ZPt (r : Rct) (M : Nat) where
   z : Cx
   hz : r.In z
   px : Q
   py : Q
   E0 : Nat
-  d : Nat
+  δ : Q
   c' : Nat
   hpx : Q.Le (Q.abs px) (mq M)
   hpy : Q.Le (Q.abs py) (mq M)
@@ -56,8 +56,8 @@ structure ZPt (r : Rct) (M : Nat) where
   hx2 : Q.Lt (px + invSucc E0) r.x2
   hy1 : Q.Lt r.y1 (py + -invSucc E0)
   hy2 : Q.Lt (py + invSucc E0) r.y2
-  hδ : R.Le (norm (z + -ctr px py)) (R.ofQ (invSucc d))
-  hdc : Q.Le (invSucc d + invSucc c') (invSucc E0)
+  hδ : R.Le (norm (z + -ctr px py)) (R.ofQ δ)
+  hdc : Q.Le (δ + invSucc c') (invSucc E0)
 
 /-! ## The squares -/
 
