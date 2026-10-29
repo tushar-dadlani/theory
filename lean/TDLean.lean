@@ -2558,6 +2558,10 @@ import TDLean.Constructive.CxWindIter
 import TDLean.Constructive.CxRH51
 import TDLean.Constructive.CxZPtGen
 
+-- Constructive W582: the zeros below height 51.5 are simple
+import TDLean.Constructive.CxRH51
+import TDLean.Constructive.CxWindSimple
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3209,3 +3213,4 @@ import TDLean.Audit.ConstructiveWave578
 import TDLean.Audit.ConstructiveWave579
 import TDLean.Audit.ConstructiveWave580
 import TDLean.Audit.ConstructiveWave581
+import TDLean.Audit.ConstructiveWave582

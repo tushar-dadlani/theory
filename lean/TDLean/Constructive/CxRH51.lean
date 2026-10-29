@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZPtGen
+import TDLean.Constructive.CxWindSimple
 import TDLean.Constructive.CxZeroList50
 import TDLean.Constructive.CxCount515
 
@@ -373,6 +374,19 @@ theorem rh_upto_51 {w : Cx} (hw : r515.In w) (h0 : Eqv (Xi w) (ofR (R.ofQ 0))) :
     refine R.le_trans (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (q_two_quarter k)))) ?_
     refine R.le_trans (R.ofQ_le (Q.le_of_lt hlt)) (R.le_trans T ?_)
     exact R.le_of_le_of_eqv (R.add_le_add hq (R.le_refl _)) (R.add_commW _ _)
+
+/-! ## The twenty zeros are simple -/
+
+/-- **Every one of the twenty zeros is simple**, with an explicit positive rational lower bound on `|ξ'|`
+  (indices `< 10`: `ξ'(¼ + iγⱼ/2)`; `10 ≤ index < 20`: the conjugates), from the exact count `20`
+  (`count_515`) and the quantitative minimum-modulus argument (`simple_of_count`, W582). -/
+theorem simple_51 (L1 : LZ t14 t15) (L2 : LZ t21 t22) (L3 : LZ t25 t26) (L4 : LZ t30 t31) (L5 : LZ t32 t33) (L6 : LZ t37 t38) (L7 : LZ t40 t41) (L8 : LZ t43 t44) (L9 : LZ t47 t485) (L10 : LZ t49 t50) : ∀ j, j < 20 → ∃ q : Q, Q.Lt 0 q ∧ R.Le (R.ofQ q) (norm (Xid (zs20 L1 L2 L3 L4 L5 L6 L7 L8 L9 L10 j).z)) :=
+  simple_of_count r515_bd (by decide) hin515 (A := 3) 20 (xiHolo r515_bd)
+    (xiHolo (bigSq_bd (B0 := 1) (by decide) (by decide) _)) (zs20 L1 L2 L3 L4 L5 L6 L7 L8 L9 L10) (h0s20 L1 L2 L3 L4 L5 L6 L7 L8 L9 L10) (hap20 L1 L2 L3 L4 L5 L6 L7 L8 L9 L10) low515 count_515
+
+/-- The first zero `ρ₁ = ½ + iγ₁`, `γ₁ ∈ [14, 15]`, is simple: `ξ'(¼ + iγ₁/2)` is apart from `0`. -/
+theorem simple_51_first (L1 : LZ t14 t15) (L2 : LZ t21 t22) (L3 : LZ t25 t26) (L4 : LZ t30 t31) (L5 : LZ t32 t33) (L6 : LZ t37 t38) (L7 : LZ t40 t41) (L8 : LZ t43 t44) (L9 : LZ t47 t485) (L10 : LZ t49 t50) : ∃ q : Q, Q.Lt 0 q ∧ R.Le (R.ofQ q) (norm (Xid (wLine L1.γ))) :=
+  simple_51 L1 L2 L3 L4 L5 L6 L7 L8 L9 L10 0 (by decide)
 
 end Cx
 
