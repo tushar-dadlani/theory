@@ -2536,6 +2536,12 @@ import TDLean.Constructive.CxZetaSeg515P7
 import TDLean.Constructive.CxZetaSeg515P8
 import TDLean.Constructive.CxZetaSeg515P9
 
+-- W576: Backlund's exact count at height 51.5 (xiCount = 20, ten zeros of zeta below 51.5)
+import TDLean.Constructive.CxCount515
+import TDLean.Constructive.CxCountLog
+import TDLean.Constructive.CxCountSides
+import TDLean.Constructive.CxZetaHalf515
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3181,3 +3187,4 @@ import TDLean.Audit.ConstructiveWave572
 import TDLean.Audit.ConstructiveWave573
 import TDLean.Audit.ConstructiveWave574
 import TDLean.Audit.ConstructiveWave575
+import TDLean.Audit.ConstructiveWave576
