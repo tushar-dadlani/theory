@@ -2637,6 +2637,9 @@ import TDLean.Constructive.CxTrapezoid
 -- The derivative, monotonicity and trapezoid bound of the elementary theta (W600)
 import TDLean.Constructive.CxThetaDeriv
 
+-- theta = theta0R + Im rho at rational heights and the Gram-interval estimate (W601)
+import TDLean.Constructive.CxThetaLink
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3307,3 +3310,4 @@ import TDLean.Audit.ConstructiveWave597
 import TDLean.Audit.ConstructiveWave598
 import TDLean.Audit.ConstructiveWave599
 import TDLean.Audit.ConstructiveWave600
+import TDLean.Audit.ConstructiveWave601
