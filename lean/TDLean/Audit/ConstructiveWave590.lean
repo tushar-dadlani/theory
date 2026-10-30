@@ -11,13 +11,13 @@ import TDLean.Constructive.CxRSTerm
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.Cx.ivMul_spec' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ivMulR_spec' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.ivMul_spec
+#print axioms TDLean.Constructive.Cx.ivMulR_spec
 
-/-- info: 'TDLean.Constructive.Cx.inZB_mul' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.inZB_mulR' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.inZB_mul
+#print axioms TDLean.Constructive.Cx.inZB_mulR
 
 /-- info: 'TDLean.Constructive.Cx.inZB_neg' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

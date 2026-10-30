@@ -3,8 +3,8 @@
 
   The rational boxes of `CxZetaBox` (`ZBox`, `InZB`, sums `zbAdd`, products by rational complex constants `zbMulC`)
   are extended by
-  * the **product of two intervals** `ivMul` (`xy = ac + a(y−c) + c(x−a) + (x−a)(y−c)`, each piece a scaling by a
-    rational or a product of nonnegatives; `Cx.ivMul_spec`) and the **product of two boxes** `zbMul` (`Cx.inZB_mul`);
+  * the **product of two intervals** `ivMulR` (`xy = ac + a(y−c) + c(x−a) + (x−a)(y−c)`, each piece a scaling by a
+    rational or a product of nonnegatives; `Cx.ivMulR_spec`) and the **product of two boxes** `zbMulR` (`Cx.inZB_mulR`);
   * **the exponential of a box** `expBox re im k` for a nonpositive real part: the modulus `e^{Re z}` from the enclosures
     `negLo`/`negHi` of `e^{−y}`, the argument reduced by `k` periods (`[im.1 − k·2πU, im.2 − k·2πL]`, as in `tdBox`) and the
     trigonometric enclosures `cos_near`/`sin_near` (`Cx.expBox_spec`).
@@ -30,13 +30,13 @@ theorem ofQ_sub_eqv (a b : Q) : R.Eqv (R.ofQ a + -R.ofQ b) (R.ofQ (a + -b)) :=
   RE.eqv [] (e1 := .add (.const a) (.neg (.const b))) (e2 := .const (a + -b)) fun _ => Q.eqv_refl _
 
 /-- `−[a, b] = [−b, −a]`. -/
-abbrev ivNeg (i : Q × Q) : Q × Q := (-i.2, -i.1)
+abbrev ivNegR (i : Q × Q) : Q × Q := (-i.2, -i.1)
 
-theorem iv_in_neg {x : R} {i : Q × Q} (hx : InIv x i) : InIv (-x) (ivNeg i) :=
+theorem iv_in_negR {x : R} {i : Q × Q} (hx : InIv x i) : InIv (-x) (ivNegR i) :=
   ⟨R.le_of_eqv_of_le (ofQ_neg_eqv _) (R.neg_le_neg hx.2), R.le_of_le_of_eqv (R.neg_le_neg hx.1) (R.eqv_symm (ofQ_neg_eqv _))⟩
 
 /-- `[a, b]·[c, d]` by `xy = ac + a(y−c) + c(x−a) + (x−a)(y−c)`. -/
-def ivMul (i j : Q × Q) : Q × Q :=
+def ivMulR (i j : Q × Q) : Q × Q :=
   ivAdd (ivAdd (ivAdd (i.1 * j.1, i.1 * j.1) (ivS i.1 (0, j.2 + -j.1))) (ivS j.1 (0, i.2 + -i.1)))
     (0, (i.2 + -i.1) * (j.2 + -j.1))
 
@@ -51,7 +51,7 @@ theorem sub_in {x : R} {a b : Q} (h1 : R.Le (R.ofQ a) x) (h2 : R.Le x (R.ofQ b))
   ⟨R.sub_nonneg h1, R.le_of_le_of_eqv (R.add_le_add h2 (R.le_refl _)) (ofQ_sub_eqv b a)⟩
 
 /-- **The product of intervals.** -/
-theorem ivMul_spec {x y : R} {i j : Q × Q} (hx : InIv x i) (hy : InIv y j) : InIv (x * y) (ivMul i j) := by
+theorem ivMulR_spec {x y : R} {i j : Q × Q} (hx : InIv x i) (hy : InIv y j) : InIv (x * y) (ivMulR i j) := by
   have e := ivmul_alg (R.ofQ i.1) (R.ofQ j.1) x y
   have h0 : InIv (R.ofQ i.1 * R.ofQ j.1) (i.1 * j.1, i.1 * j.1) :=
     ⟨R.le_of_eqv (ofQ_mul2 _ _), R.le_of_eqv (R.eqv_symm (ofQ_mul2 _ _))⟩
@@ -68,23 +68,23 @@ theorem ivMul_spec {x y : R} {i j : Q × Q} (hx : InIv x i) (hy : InIv y j) : In
 /-! ## Boxes -/
 
 /-- The product of boxes. -/
-def zbMul (a b : ZBox) : ZBox :=
-  (ivAdd (ivMul a.1 b.1) (ivNeg (ivMul a.2 b.2)), ivAdd (ivMul a.1 b.2) (ivMul a.2 b.1))
+def zbMulR (a b : ZBox) : ZBox :=
+  (ivAdd (ivMulR a.1 b.1) (ivNegR (ivMulR a.2 b.2)), ivAdd (ivMulR a.1 b.2) (ivMulR a.2 b.1))
 
 /-- **The product of boxes.** -/
-theorem inZB_mul {z w : Cx} {a b : ZBox} (hz : InZB z a) (hw : InZB w b) : InZB (z * w) (zbMul a b) := by
-  have hre : InIv (z.re * w.re + -(z.im * w.im)) (ivAdd (ivMul a.1 b.1) (ivNeg (ivMul a.2 b.2))) :=
-    iv_in_add (ivMul_spec ⟨hz.1, hz.2.1⟩ ⟨hw.1, hw.2.1⟩) (iv_in_neg (ivMul_spec ⟨hz.2.2.1, hz.2.2.2⟩ ⟨hw.2.2.1, hw.2.2.2⟩))
-  have him : InIv (z.re * w.im + z.im * w.re) (ivAdd (ivMul a.1 b.2) (ivMul a.2 b.1)) :=
-    iv_in_add (ivMul_spec ⟨hz.1, hz.2.1⟩ ⟨hw.2.2.1, hw.2.2.2⟩) (ivMul_spec ⟨hz.2.2.1, hz.2.2.2⟩ ⟨hw.1, hw.2.1⟩)
+theorem inZB_mulR {z w : Cx} {a b : ZBox} (hz : InZB z a) (hw : InZB w b) : InZB (z * w) (zbMulR a b) := by
+  have hre : InIv (z.re * w.re + -(z.im * w.im)) (ivAdd (ivMulR a.1 b.1) (ivNegR (ivMulR a.2 b.2))) :=
+    iv_in_add (ivMulR_spec ⟨hz.1, hz.2.1⟩ ⟨hw.1, hw.2.1⟩) (iv_in_negR (ivMulR_spec ⟨hz.2.2.1, hz.2.2.2⟩ ⟨hw.2.2.1, hw.2.2.2⟩))
+  have him : InIv (z.re * w.im + z.im * w.re) (ivAdd (ivMulR a.1 b.2) (ivMulR a.2 b.1)) :=
+    iv_in_add (ivMulR_spec ⟨hz.1, hz.2.1⟩ ⟨hw.2.2.1, hw.2.2.2⟩) (ivMulR_spec ⟨hz.2.2.1, hz.2.2.2⟩ ⟨hw.1, hw.2.1⟩)
   exact ⟨hre.1, hre.2, him.1, him.2⟩
 
 /-- `−box`. -/
-def zbNeg (a : ZBox) : ZBox := (ivNeg a.1, ivNeg a.2)
+def zbNeg (a : ZBox) : ZBox := (ivNegR a.1, ivNegR a.2)
 
 theorem inZB_neg {z : Cx} {a : ZBox} (hz : InZB z a) : InZB (-z) (zbNeg a) :=
-  have h1 := iv_in_neg (x := z.re) ⟨hz.1, hz.2.1⟩
-  have h2 := iv_in_neg (x := z.im) ⟨hz.2.2.1, hz.2.2.2⟩
+  have h1 := iv_in_negR (x := z.re) ⟨hz.1, hz.2.1⟩
+  have h2 := iv_in_negR (x := z.im) ⟨hz.2.2.1, hz.2.2.2⟩
   ⟨h1.1, h1.2, h2.1, h2.2⟩
 
 /-- A real number in an interval, as a box. -/
@@ -113,7 +113,7 @@ def ebSin (im : Q × Q) (k : Nat) : Q × Q :=
 def ebMod (re : Q × Q) : Q × Q := (negLo (-re.1), negHi (-re.2))
 
 /-- **The exponential of a box** (real part nonpositive, argument reduced by `k` periods). -/
-def expBox (re im : Q × Q) (k : Nat) : ZBox := (ivMul (ebMod re) (ebCos im k), ivMul (ebMod re) (ebSin im k))
+def expBox (re im : Q × Q) (k : Nat) : ZBox := (ivMulR (ebMod re) (ebCos im k), ivMulR (ebMod re) (ebSin im k))
 
 def expBoxOK (re im : Q × Q) (k : Nat) : Bool :=
   negLoOK (-re.1) && negHiOK (-re.2) && decide (Q.Le 0 (ebY1 im k)) && decide (Q.Le (ebY1 im k) (ebY2 im k)) &&
@@ -143,14 +143,14 @@ theorem expBox_spec {z : Cx} {re im : Q × Q} {k : Nat} (h : expBoxOK re im k = 
     ⟨R.le_of_le_of_eqv hc.1 (cos_sub_per _ _), R.le_of_eqv_of_le (R.eqv_symm (cos_sub_per _ _)) hc.2⟩
   have hs' : InIv (R.sin z.im) (ebSin im k) :=
     ⟨R.le_of_le_of_eqv hs.1 (sin_sub_per _ _), R.le_of_eqv_of_le (R.eqv_symm (sin_sub_per _ _)) hs.2⟩
-  have hre' : InIv (R.exp z.re * R.cos z.im) (ivMul (ebMod re) (ebCos im k)) := ivMul_spec hm hc'
-  have him' : InIv (R.exp z.re * R.sin z.im) (ivMul (ebMod re) (ebSin im k)) := ivMul_spec hm hs'
+  have hre' : InIv (R.exp z.re * R.cos z.im) (ivMulR (ebMod re) (ebCos im k)) := ivMulR_spec hm hc'
+  have him' : InIv (R.exp z.re * R.sin z.im) (ivMulR (ebMod re) (ebSin im k)) := ivMulR_spec hm hs'
   exact ⟨hre'.1, hre'.2, him'.1, him'.2⟩
 
 /-- **The exponential of a box with a nonpositive imaginary part**: `im` is the box of `−Im z`
   (`cos(Im z) = cos(−Im z)`, `sin(Im z) = −sin(−Im z)`). -/
 def expBoxN (re im : Q × Q) (k : Nat) : ZBox :=
-  (ivMul (ebMod re) (ebCos im k), ivNeg (ivMul (ebMod re) (ebSin im k)))
+  (ivMulR (ebMod re) (ebCos im k), ivNegR (ivMulR (ebMod re) (ebSin im k)))
 
 theorem expBoxN_spec {z : Cx} {re im : Q × Q} {k : Nat} (h : expBoxOK re im k = true)
     (hre : InIv z.re re) (him : InIv (-z.im) im) : InZB (exp z) (expBoxN re im k) := by
@@ -167,9 +167,9 @@ theorem expBoxN_spec {z : Cx} {re im : Q × Q} {k : Nat} (h : expBoxOK re im k =
   have hs' : InIv (-R.sin z.im) (ebSin im k) :=
     ⟨R.le_of_le_of_eqv hs.1 (R.eqv_trans (sin_sub_per _ _) (R.sin_neg _)),
      R.le_of_eqv_of_le (R.eqv_symm (R.eqv_trans (sin_sub_per _ _) (R.sin_neg _))) hs.2⟩
-  have hre' : InIv (R.exp z.re * R.cos z.im) (ivMul (ebMod re) (ebCos im k)) := ivMul_spec hm hc'
-  have him' : InIv (R.exp z.re * R.sin z.im) (ivNeg (ivMul (ebMod re) (ebSin im k))) := by
-    have h := iv_in_neg (ivMul_spec hm hs')
+  have hre' : InIv (R.exp z.re * R.cos z.im) (ivMulR (ebMod re) (ebCos im k)) := ivMulR_spec hm hc'
+  have him' : InIv (R.exp z.re * R.sin z.im) (ivNegR (ivMulR (ebMod re) (ebSin im k))) := by
+    have h := iv_in_negR (ivMulR_spec hm hs')
     exact iv_in_eqv (RE.eqv [R.exp z.re, R.sin z.im] (e1 := .neg (.mul (.var 0) (.neg (.var 1))))
       (e2 := .mul (.var 0) (.var 1)) fun v => by qring) h
   exact ⟨hre'.1, hre'.2, him'.1, him'.2⟩

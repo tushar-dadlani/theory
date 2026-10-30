@@ -68,11 +68,11 @@ theorem sφI_spec {φ : Q} (h0 : Q.Le 0 φ) (h7 : Q.Le φ (mq MT)) : InIv (R.sin
 abbrev sqI (n : Nat) : Q × Q := (mq ((n + 1) * (n + 1)), mq ((n + 1) * (n + 1)))
 
 /-- The interval of `π(n+1)²`. -/
-def pisqI (n : Nat) : Q × Q := ivMul (piL, piU) (sqI n)
+def pisqI (n : Nat) : Q × Q := ivMulR (piL, piU) (sqI n)
 
 /-- `Re λₙ ∈ lamRe`, `Im λₙ ∈ lamIm`. -/
-def lamRe (φ : Q) (n : Nat) : Q × Q := ivMul (pisqI n) (cφI φ)
-def lamIm (φ : Q) (n : Nat) : Q × Q := ivMul (pisqI n) (sφI φ)
+def lamRe (φ : Q) (n : Nat) : Q × Q := ivMulR (pisqI n) (cφI φ)
+def lamIm (φ : Q) (n : Nat) : Q × Q := ivMulR (pisqI n) (sφI φ)
 
 /-- `(n+1)² = (n+1)·(n+1)` as reals. -/
 theorem sq_ofQ (n : Nat) : R.Eqv (R.ofQ (mq ((n + 1) * (n + 1)))) (R.ofQ (mq (n + 1)) * R.ofQ (mq (n + 1))) :=
@@ -81,10 +81,10 @@ theorem sq_ofQ (n : Nat) : R.Eqv (R.ofQ (mq ((n + 1) * (n + 1)))) (R.ofQ (mq (n 
 
 /-- `π(n+1)² ∈ [piL, piU]·(n+1)²`. -/
 theorem pisq_in (n : Nat) : InIv (R.pi * (R.ofQ (mq (n + 1)) * R.ofQ (mq (n + 1)))) (pisqI n) :=
-  ivMul_spec pi_in ⟨R.le_of_eqv (sq_ofQ n), R.le_of_eqv (R.eqv_symm (sq_ofQ n))⟩
+  ivMulR_spec pi_in ⟨R.le_of_eqv (sq_ofQ n), R.le_of_eqv (R.eqv_symm (sq_ofQ n))⟩
 
 /-- `1 ≤ (n+1)²`. -/
-theorem one_le_sq (n : Nat) : R.Le (R.ofQ 1) (R.ofQ (mq (n + 1)) * R.ofQ (mq (n + 1))) := by
+theorem one_le_sqR (n : Nat) : R.Le (R.ofQ 1) (R.ofQ (mq (n + 1)) * R.ofQ (mq (n + 1))) := by
   have h1 : R.Le (R.ofQ 1) (R.ofQ (mq (n + 1))) := R.ofQ_le (Q.le_of_eqv_of_le (by decide : Q.Eqv (mq 1) 1) (mq_le_of (Nat.succ_pos n)))
   have h0 : R.Le (R.ofQ 0) (R.ofQ 1) := R.ofQ_le (by decide)
   exact R.le_trans (R.le_of_eqv (R.eqv_symm (one_mulR _))) (rmul_le2 h1 h1 (R.le_trans h0 h1) h0)
@@ -94,7 +94,7 @@ theorem pisq_ge_two (n : Nat) : R.Le (R.ofQ (mq 2)) (R.pi * (R.ofQ (mq (n + 1)) 
   have h0 : R.Le (R.ofQ 0) (R.ofQ 2) := R.ofQ_le (by decide)
   have h1 : R.Le (R.ofQ 0) (R.ofQ 1) := R.ofQ_le (by decide)
   exact R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq 2)) (e2 := .mul (.const 2) (.const 1)) fun _ => by
-    simp only [RE.ev]; decide)) (rmul_le2 R.two_le_pi (one_le_sq n) (R.le_trans h0 R.two_le_pi) h1)
+    simp only [RE.ev]; decide)) (rmul_le2 R.two_le_pi (one_le_sqR n) (R.le_trans h0 R.two_le_pi) h1)
 
 theorem invSucc_le_mq2 (k : Nat) : Q.Le (invSucc k) (mq 2) :=
   Q.le_trans (invSucc_le_one k) (Q.le_of_eqv_of_le (Q.eqv_symm (by decide : Q.Eqv (mq 1) 1)) (mq_le_of (by decide : 1 ≤ 2)))
@@ -106,23 +106,23 @@ def pisq_posBound (n : Nat) : R.PosBound (R.pi * (R.ofQ (mq (n + 1)) * R.ofQ (mq
 theorem lam_box {φ : Q} (h0 : Q.Le 0 φ) (h7 : Q.Le φ (mq MT)) (n : Nat) :
     InZB (lamRS n φ) (lamRe φ n, lamIm φ n) := by
   have hre : InIv (R.exp (R.Lm n) * R.cos (R.ofQ φ)) (lamRe φ n) :=
-    iv_in_eqv (R.mul_respects (R.eqv_symm (R.exp_Lm n)) (R.eqv_refl _)) (ivMul_spec (pisq_in n) (cφI_spec h0 h7))
+    iv_in_eqv (R.mul_respects (R.eqv_symm (R.exp_Lm n)) (R.eqv_refl _)) (ivMulR_spec (pisq_in n) (cφI_spec h0 h7))
   have him : InIv (R.exp (R.Lm n) * R.sin (R.ofQ φ)) (lamIm φ n) :=
-    iv_in_eqv (R.mul_respects (R.eqv_symm (R.exp_Lm n)) (R.eqv_refl _)) (ivMul_spec (pisq_in n) (sφI_spec h0 h7))
+    iv_in_eqv (R.mul_respects (R.eqv_symm (R.exp_Lm n)) (R.eqv_refl _)) (ivMulR_spec (pisq_in n) (sφI_spec h0 h7))
   exact ⟨hre.1, hre.2, him.1, him.2⟩
 
 /-- **`e^{−λₙ} ∈ expBoxN (−lamRe) lamIm k`.** -/
 theorem elam_box {φ : Q} (h0 : Q.Le 0 φ) (h7 : Q.Le φ (mq MT)) (n k : Nat)
-    (hk : expBoxOK (ivNeg (lamRe φ n)) (lamIm φ n) k = true) :
-    InZB (exp (-lamRS n φ)) (expBoxN (ivNeg (lamRe φ n)) (lamIm φ n) k) := by
+    (hk : expBoxOK (ivNegR (lamRe φ n)) (lamIm φ n) k = true) :
+    InZB (exp (-lamRS n φ)) (expBoxN (ivNegR (lamRe φ n)) (lamIm φ n) k) := by
   have hl := lam_box h0 h7 n
-  refine expBoxN_spec hk (iv_in_neg ⟨hl.1, hl.2.1⟩) ?_
+  refine expBoxN_spec hk (iv_in_negR ⟨hl.1, hl.2.1⟩) ?_
   show InIv (-(-(lamRS n φ).im)) _
   exact iv_in_eqv (RE.eqv [(lamRS n φ).im] (e1 := .var 0) (e2 := .neg (.neg (.var 0))) fun v => by qring) ⟨hl.2.2.1, hl.2.2.2⟩
 
 /-- `1/λₙ = (1/(π(n+1)²)) e^{−iφ}`: the box. -/
 def invlamB (φ : Q) (n : Nat) : ZBox :=
-  zbMul ((qinvS (pisqI n).2, qinvS (pisqI n).1), (0, 0)) (cφI φ, ivNeg (sφI φ))
+  zbMulR ((qinvS (pisqI n).2, qinvS (pisqI n).1), (0, 0)) (cφI φ, ivNegR (sφI φ))
 
 /-- `λₙ e^{−iφ} = π(n+1)²`. -/
 theorem lam_mul_conj (φ : Q) (n : Nat) :
@@ -152,15 +152,15 @@ theorem invlam_box {φ : Q} (h0 : Q.Le 0 φ) (h7 : Q.Le φ (mq MT)) (n : Nat) {K
     (h1 : 0 < (pisqI n).1.num) (h2 : 0 < (pisqI n).2.num) :
     InZB (inv (lamRS n φ) (apart_of_re hlam)) (invlamB φ n) := by
   have e := inv_unique (mul_inv (lamRS n φ) (apart_of_re hlam)) (lam_mul_inv φ n)
-  refine inZB_eqv (eqv_symm e) (inZB_mul (inZB_ofR ?_) ?_)
+  refine inZB_eqv (eqv_symm e) (inZB_mulR (inZB_ofR ?_) ?_)
   · exact inv_in (pisq_posBound n) (R.le_trans (R.ofQ_le (invSucc_le_mq2 1)) (pisq_ge_two n)) (pisq_in n) h1 h2
   · have hc := cφI_spec h0 h7
     have hs := sφI_spec h0 h7
     have hre : InIv (R.exp (R.ofQ 0) * R.cos (-R.ofQ φ)) (cφI φ) :=
       iv_in_eqv (R.eqv_symm (R.eqv_trans (R.mul_respects R.exp_zero (R.cos_neg _)) (one_mulR _))) hc
-    have him : InIv (R.exp (R.ofQ 0) * R.sin (-R.ofQ φ)) (ivNeg (sφI φ)) :=
+    have him : InIv (R.exp (R.ofQ 0) * R.sin (-R.ofQ φ)) (ivNegR (sφI φ)) :=
       iv_in_eqv (R.eqv_symm (R.eqv_trans (R.mul_respects R.exp_zero (R.sin_neg _)) (RE.eqv [R.sin (R.ofQ φ)]
-        (e1 := .mul (.const 1) (.neg (.var 0))) (e2 := .neg (.var 0)) fun v => by qringc))) (iv_in_neg hs)
+        (e1 := .mul (.const 1) (.neg (.var 0))) (e2 := .neg (.var 0)) fun v => by qringc))) (iv_in_negR hs)
     exact ⟨hre.1, hre.2, him.1, him.2⟩
 
 /-! ## The main term `C e^{E − w(Lₙ + iφ)}` -/
@@ -186,7 +186,7 @@ def mReI (t φ : Q) (D : PhaseD) (lI : Q × Q) : Q × Q :=
   ivAdd (ivAdd (phReBox t D) (ivS (-(invSucc 3)) (LmI D lI))) (invSucc 1 * t * φ, invSucc 1 * t * φ)
 def mImI (t φ : Q) (D : PhaseD) (lI : Q × Q) : Q × Q :=
   ivAdd (ivAdd (phBox t D) (ivS (invSucc 1 * t) (lpiI D)))
-    (ivNeg (ivAdd (invSucc 3 * φ, invSucc 3 * φ) (ivS (invSucc 1 * t) (LmI D lI))))
+    (ivNegR (ivAdd (invSucc 3 * φ, invSucc 3 * φ) (ivS (invSucc 1 * t) (LmI D lI))))
 
 /-- `φ(w)` and `ρ(w)` at `w = ¼ + it/2`. -/
 abbrev PHk (t : Q) : Cx := phk (wLine (R.ofQ t)) (wLine_hd (R.ofQ t)) 0
@@ -227,20 +227,20 @@ theorem mexp_im {t φ : Q} (D : PhaseD) (hD : phOK t D = true) {n : Nat} {lI : Q
       -(R.ofQ (invSucc 3 * φ) + R.ofQ (invSucc 1 * t) * R.Lm n)) := by
     show R.Eqv (((PHk t).im + (RHO t).im) + -(R.ofQ (invSucc 3) * R.ofQ φ + R.ofQ (invSucc 1) * R.ofQ t * R.Lm n)) _
     exact R.add_respects (R.eqv_symm eE) (R.neg_respects eX)
-  exact iv_in_eqv (R.eqv_symm e) (iv_in_add (iv_in_add hB (iv_in_S _ hpi)) (iv_in_neg (iv_in_add ⟨R.le_refl _, R.le_refl _⟩ (iv_in_S _ hL))))
+  exact iv_in_eqv (R.eqv_symm e) (iv_in_add (iv_in_add hB (iv_in_S _ hpi)) (iv_in_negR (iv_in_add ⟨R.le_refl _, R.le_refl _⟩ (iv_in_S _ hL))))
 
 /-- The box of the main term `C e^{E − w(Lₙ+iφ)}`: `neg` says that the imaginary part of the exponent is nonpositive. -/
 def mainB (t φ : Q) (D : PhaseD) (cI lI : Q × Q) (neg : Bool) (k : Nat) : ZBox :=
-  zbMul (cI, (0, 0)) (expBoxS neg (mReI t φ D lI) (if neg then ivNeg (mImI t φ D lI) else mImI t φ D lI) k)
+  zbMulR (cI, (0, 0)) (expBoxS neg (mReI t φ D lI) (if neg then ivNegR (mImI t φ D lI) else mImI t φ D lI) k)
 
 /-- **The main term lies in `mainB`.** -/
 theorem main_box {t φ : Q} (D : PhaseD) (hD : phOK t D = true) {cI : Q × Q} (hC : InIv cStir cI) {n : Nat} {lI : Q × Q}
     (hl : InIv (R.lnat n) lI) (neg : Bool) (k : Nat)
-    (hk : expBoxOK (mReI t φ D lI) (if neg then ivNeg (mImI t φ D lI) else mImI t φ D lI) k = true) :
+    (hk : expBoxOK (mReI t φ D lI) (if neg then ivNegR (mImI t φ D lI) else mImI t φ D lI) k = true) :
     InZB (ofR cStir * exp (mExp t n φ)) (mainB t φ D cI lI neg k) := by
-  refine inZB_mul (inZB_ofR hC) (expBoxS_spec hk (mexp_re D hD hl) ?_)
+  refine inZB_mulR (inZB_ofR hC) (expBoxS_spec hk (mexp_re D hD hl) ?_)
   cases neg with
-  | true => exact iv_in_neg (mexp_im D hD hl)
+  | true => exact iv_in_negR (mexp_im D hD hl)
   | false => exact mexp_im D hD hl
 
 /-! ## The term as main term minus the left integral -/
@@ -281,7 +281,7 @@ theorem wk_cq (t : Q) (k : Nat) : Eqv (wk (wLine (R.ofQ t)) k) (cqc (wkq t k)) :
 /-- The box recursion: `kumStep bl bel iw K m` boxes `L(w + (K − m))`, from `‖L(w+K)‖ ≤ 48`. -/
 def kumStep (bl bel : ZBox) (iw : Nat → CQ) (K : Nat) : Nat → ZBox
   | 0 => ((-(mq 48), mq 48), (-(mq 48), mq 48))
-  | m + 1 => zbMulC (iw (K - (m + 1))) (zbAdd bel (zbMul bl (kumStep bl bel iw K m)))
+  | m + 1 => zbMulC (iw (K - (m + 1))) (zbAdd bel (zbMulR bl (kumStep bl bel iw K m)))
 
 theorem wk_re_ge_one {t : Q} {K : Nat} (hK : 1 ≤ K) : R.Le (R.ofQ 1) (wk (wLine (R.ofQ t)) K).re := by
   show R.Le (R.ofQ 1) (R.ofQ (invSucc 3) + R.ofQ (mq K))
@@ -310,8 +310,8 @@ theorem kum_chain {t φ : Q} {Kk : Nat} (hc : CosLow φ Kk) (hφ : Q.Lt 0 φ) (n
     have hnext := Lneg_resp (eqv_symm (wk_succ (wLine (R.ofQ t)) k)) (zstrip_succ k) (re_shift (wLine_hd (R.ofQ t)) (k + 1))
       (lamRS_re_ge hc hφ n)
     have hsum : InZB (exp (-lamRS n φ) + lamRS n φ * Lneg (wk (wLine (R.ofQ t)) k + ofR (R.ofQ 1)) (lamRS n φ) (zstrip_succ k)
-        (lamRS_re_ge hc hφ n)) (zbAdd bel (zbMul bl (kumStep bl bel iw K m))) :=
-      inZB_add hbel (inZB_mul hbl (inZB_eqv (eqv_symm hnext) ih))
+        (lamRS_re_ge hc hφ n)) (zbAdd bel (zbMulR bl (kumStep bl bel iw K m))) :=
+      inZB_add hbel (inZB_mulR hbl (inZB_eqv (eqv_symm hnext) ih))
     have hone := hiw k (by omega)
     have e : Eqv (Lneg (wk (wLine (R.ofQ t)) k) (lamRS n φ) (re_shift (wLine_hd (R.ofQ t)) k) (lamRS_re_ge hc hφ n))
         (cqc (iw k) * (exp (-lamRS n φ) + lamRS n φ * Lneg (wk (wLine (R.ofQ t)) k + ofR (R.ofQ 1)) (lamRS n φ) (zstrip_succ k)
@@ -320,14 +320,14 @@ theorem kum_chain {t φ : Q} {Kk : Nat} (hc : CosLow φ Kk) (hφ : Q.Lt 0 φ) (n
       refine eqv_trans (mul_respects (mul_respects (eqv_refl _) (eqv_symm (wk_cq t k))) (eqv_refl _)) ?_
       exact eqv_trans (mul_assoc _ _ _) (mul_respects (eqv_refl _) hrec)
     have hidx : K - (m + 1) = k := by omega
-    show InZB _ (zbMulC (iw (K - (m + 1))) (zbAdd bel (zbMul bl (kumStep bl bel iw K m))))
+    show InZB _ (zbMulC (iw (K - (m + 1))) (zbAdd bel (zbMulR bl (kumStep bl bel iw K m))))
     rw [hidx]
     exact inZB_eqv (eqv_symm e) (inZB_mulC _ hsum)
 
 /-- **The term by Kummer's chain**: `Tₙ ∈ mainB − kumStep K`. -/
 theorem term_kum {t φ : Q} {Kk : Nat} (hc : CosLow φ Kk) (hφ : Q.Lt 0 φ) {Bb : Nat} (hbB : Q.Le φ (mq Bb)) (D : PhaseD)
     (hD : phOK t D = true) {cI : Q × Q} (hC : InIv cStir cI) {n : Nat} {lI : Q × Q} (hl : InIv (R.lnat n) lI) (neg : Bool)
-    (kM : Nat) (hkM : expBoxOK (mReI t φ D lI) (if neg then ivNeg (mImI t φ D lI) else mImI t φ D lI) kM = true)
+    (kM : Nat) (hkM : expBoxOK (mReI t φ D lI) (if neg then ivNegR (mImI t φ D lI) else mImI t φ D lI) kM = true)
     {bl bel : ZBox} {iw : Nat → CQ} {K : Nat} (hK : 1 ≤ K) (hbl : InZB (lamRS n φ) bl) (hbel : InZB (exp (-lamRS n φ)) bel)
     (hiw : ∀ k, k < K → Eqv (cqc (iw k) * cqc (wkq t k)) (ofR (R.ofQ 1))) :
     InZB (Tint (wLine (R.ofQ t)) (lamRS n φ) (norm_le_cxM _) (lamRS_re_ge hc hφ n))
@@ -373,7 +373,7 @@ theorem wm_re_le {t : Q} {K : Nat} (hK : 2 ≤ K) : R.Le (wm (wLine (R.ofQ t)) K
 /-- The box recursion: `asyStep … m` boxes `T(w − (K − m))`, from `‖T(w−K)‖ ≤ e`. -/
 def asyStep (bl bel binv : ZBox) (t : Q) (K : Nat) (e : Q) : Nat → ZBox
   | 0 => ((-e, e), (-e, e))
-  | m + 1 => zbMul binv (zbAdd bel (zbMulC (wmq t (K - m)) (asyStep bl bel binv t K e m)))
+  | m + 1 => zbMulR binv (zbAdd bel (zbMulC (wmq t (K - m)) (asyStep bl bel binv t K e m)))
 
 /-- **The asymptotic chain.** -/
 theorem asy_chain {t φ : Q} {Kk : Nat} (hc : CosLow φ Kk) (hφ : Q.Lt 0 φ) (n : Nat) {bl bel binv : ZBox} {K : Nat} {e : Q}
@@ -408,9 +408,9 @@ theorem asy_chain {t φ : Q} {Kk : Nat} (hc : CosLow φ Kk) (hφ : Q.Lt 0 φ) (n
       refine eqv_trans (eqv_symm (one_mul_eqv' _)) (eqv_trans (mul_respects (eqv_symm hone) (eqv_refl _)) ?_)
       exact eqv_trans (mul_assoc _ _ _) (mul_respects (eqv_refl _) hrec)
     have hidx : K - m = k + 1 := by omega
-    show InZB _ (zbMul binv (zbAdd bel (zbMulC (wmq t (K - m)) (asyStep bl bel binv t K e m))))
+    show InZB _ (zbMulR binv (zbAdd bel (zbMulC (wmq t (K - m)) (asyStep bl bel binv t K e m))))
     rw [hidx]
-    exact inZB_eqv (eqv_symm e2) (inZB_mul hbinv hsum)
+    exact inZB_eqv (eqv_symm e2) (inZB_mulR hbinv hsum)
 
 /-- **The term by the asymptotic chain**: `Tₙ ∈ asyStep K`. -/
 theorem term_asy {t φ : Q} {Kk : Nat} (hc : CosLow φ Kk) (hφ : Q.Lt 0 φ) (n : Nat) {bl bel binv : ZBox} {K : Nat} {e : Q}
