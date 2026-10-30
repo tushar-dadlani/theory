@@ -5,7 +5,9 @@
     `Ξ(t) = e^{−tφ/2} · [−p(t)·2 Re(e^{iφ/4} S) + Re(w e^{−iφ/4} − (w−½) e^{iφ/4})]` with `p(t) = 1/8 + t²/2` and
     `S = Σₙ T_{λₙ}(w)` (`Cx.RXi_rs`); so the sign of `Ξ(t)` is the sign of the bracket `Cx.rsB` (`Cx.rs_xi_nonneg`,
     `Cx.rs_xi_nonpos`), which lies in a rational interval computed from a box of `S` (`Cx.rsBI`, `Cx.rsBI_spec`).
-  * **The box of `S`**: the term boxes of `CxRSTerm`, checked one term per kernel call (`Cx.rsTermOK`, `Cx.rsTerm_spec`), summed,
+  * **The box of `S`**: the term boxes of `CxRSTerm` -- the chains run in the Euclidean disks of `CxRSDisk` (W592: the
+    boxes inflated by the `ℓ¹` factor per step), cut into checkpointed segments of `L` steps, one kernel call per segment
+    (`Cx.rsSegOK`) and one per term (`Cx.rsTermOK`; `Cx.rsTerm_spec`), summed,
     plus the tail of `CxRSTail` as a rational (`Cx.tailOK`, `Cx.tail_spec`): `Cx.S_box`.
   * **The certificate** `Cx.RSD` (height `t`, angle `φ`, the phase datum, the number of terms, the term data, the tail index,
     the box of `S`) with the global check `Cx.rsOK` and the per-term checks `Cx.RSDTerms`: **`Cx.rs_xi_sign`**.
@@ -13,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRSTail
+import TDLean.Constructive.CxRSDisk
 
 namespace TDLean.Constructive
 
@@ -184,13 +187,16 @@ theorem rsBI_spec {t φ : Q} (h0 : Q.Le 0 (φ * invSucc 3)) (h7 : Q.Le (φ * inv
 
 /-- `log(n+1) ∈ [l₁, l₂]`. -/
 def lnatOK (n : Nat) (l1 l2 : Q) : Bool :=
-  expOK l1 (kE l1) && decide (Q.Le (expHi l1 (kE l1)) (mq (n + 1))) && expOK l2 (kE l2) &&
+  (decide (Q.Le l1 0) || (expOK l1 (kE l1) && decide (Q.Le (expHi l1 (kE l1)) (mq (n + 1))))) && expOK l2 (kE l2) &&
     decide (Q.Le (mq (n + 1)) (expLo l2 (kE l2)))
 
 theorem lnat_in {n : Nat} {l1 l2 : Q} (h : lnatOK n l1 l2 = true) : InIv (R.lnat n) (l1, l2) := by
-  simp only [lnatOK, Bool.and_eq_true, decide_eq_true_eq] at h
-  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
-  exact ⟨lnat_lo h1 h2, lnat_hi h3 h4⟩
+  simp only [lnatOK, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨h1, h3⟩, h4⟩ := h
+  refine ⟨?_, lnat_hi h3 h4⟩
+  rcases h1 with h0 | ⟨h1, h2⟩
+  · exact R.le_trans (R.ofQ_le h0) (R.lnat_nonneg n)
+  · exact lnat_lo h1 h2
 
 /-- The exact inverses `1/(w+k)`, `k < K`: `iwₖ · (w + k) = 1`. -/
 def invsOK (t : Q) (iw : List CQ) : Nat → Bool
@@ -211,7 +217,8 @@ theorem invs_spec {t : Q} {iw : List CQ} : ∀ K, invsOK t iw K = true →
       exact eqv_trans (eqv_symm (qcMul_spec _ _)) (cq_respects h1 h2)
 
 /-- **The data of one term**: the method, the length of the chain, the period counts of `e^{−λₙ}` and of the main
-  term, the sign of the main term's argument, the bracket of `log(n+1)`, the inverses `1/(w+k)`, the claimed box. -/
+  term, the sign of the main term's argument, the bracket of `log(n+1)`, the inverses `1/(w+k)`, the segment length and
+  the checkpoint disks of the chain, the claimed box. -/
 structure RST where
   kum : Bool
   K : Nat
@@ -221,61 +228,92 @@ structure RST where
   l1 : Q
   l2 : Q
   iw : List CQ
+  L : Nat
+  cps : List Dsk
   box : ZBox
 
-def rst0 : RST := ⟨false, 0, 0, 0, false, 0, 0, [], zb0⟩
+def rst0 : RST := ⟨false, 0, 0, 0, false, 0, 0, [], 1, [], zb0⟩
+
+/-- The number of segments of the chain (`cps` holds `J + 1` checkpoints). -/
+abbrev segCount (d : RST) : Nat := d.cps.length - 1
 
 /-- The boxes of `λₙ` and `e^{−λₙ}`. -/
 abbrev blB (φ : Q) (n : Nat) : ZBox := (lamRe φ n, lamIm φ n)
 abbrev belB (φ : Q) (n kE : Nat) : ZBox := expBoxN (ivNegR (lamRe φ n)) (lamIm φ n) kE
 
-/-- The computed box of the term. -/
-def rsTermBox (t φ : Q) (D : PhaseD) (cI : Q × Q) (n : Nat) (d : RST) : ZBox :=
-  if d.kum then
-    zbAdd (mainB t φ D cI (d.l1, d.l2) d.negM d.kM)
-      (zbNeg (kumStep (blB φ n) (belB φ n d.kE) (fun k => d.iw.getD k qc0) d.K d.K))
-  else asyStep (blB φ n) (belB φ n d.kE) (invlamB φ n) t d.K (mq 48 * negHi (lamRe φ n).1) d.K
+/-- The step of the term's chain (Kummer's or the asymptotic one, in disks). -/
+def rsStep (t φ : Q) (n : Nat) (d : RST) : Nat → Dsk → Dsk :=
+  if d.kum then kumStepD (dkOfZB (blB φ n)) (dkOfZB (belB φ n d.kE)) (fun k => d.iw.getD k qc0)
+  else asyStepD (dkOfZB (belB φ n d.kE)) (dkOfZB (invlamB φ n)) t
 
-/-- **The check of one term.** -/
+/-- **The check of segment `j` of term `n`**: one kernel call. -/
+def rsSegOK (t φ : Q) (n : Nat) (d : RST) (j : Nat) : Bool := segOK (rsStep t φ n d) d.K d.L d.cps j
+
+/-- The initial disk of the chain. -/
+def rsInit (φ : Q) (n : Nat) (d : RST) : Dsk := (qc0, if d.kum then mq 48 else mq 48 * negHi (lamRe φ n).1)
+
+/-- The computed box of the term, from the last checkpoint. -/
+def rsTermBox (t φ : Q) (D : PhaseD) (cI : Q × Q) (n : Nat) (d : RST) : ZBox :=
+  if d.kum then zbAdd (mainB t φ D cI (d.l1, d.l2) d.negM d.kM) (zbNeg (dkBox (d.cps.getD (segCount d) dk0)))
+  else dkBox (d.cps.getD (segCount d) dk0)
+
+/-- **The check of one term** (without its segments). -/
 def rsTermOK (t φ : Q) (D : PhaseD) (cI : Q × Q) (n : Nat) (d : RST) : Bool :=
-  expBoxOK (ivNegR (lamRe φ n)) (lamIm φ n) d.kE &&
+  expBoxOK (ivNegR (lamRe φ n)) (lamIm φ n) d.kE && decide (d.K ≤ segCount d * d.L) &&
+  dkSub (rsInit φ n d) (d.cps.getD 0 dk0) &&
   (if d.kum then
     lnatOK n d.l1 d.l2 &&
     expBoxOK (mReI t φ D (d.l1, d.l2)) (if d.negM then ivNegR (mImI t φ D (d.l1, d.l2)) else mImI t φ D (d.l1, d.l2)) d.kM &&
     decide (1 ≤ d.K) && invsOK t d.iw d.K
   else
-    decide (2 ≤ d.K) && decide (0 < (pisqI n).1.num) && decide (0 < (pisqI n).2.num) && negHiOK (lamRe φ n).1) &&
+    decide (2 ≤ d.K) && decide (0 < (pisqI n).1.num) && decide (0 < (pisqI n).2.num) && negHiOK (lamRe φ n).1 &&
+    decide (0 < (mq 48 * negHi (lamRe φ n).1).num)) &&
   zbSub (rsTermBox t φ D cI n d) d.box
 
 /-- **Under the check, `Tₙ` lies in the claimed box.** -/
 theorem rsTerm_spec {t φ : Q} {Kk : Nat} (hc : CosLow φ Kk) (hφ : Q.Lt 0 φ) {Bb : Nat} (hbB : Q.Le φ (mq Bb))
     (h0 : Q.Le 0 φ) (h7 : Q.Le φ (mq MT)) (D : PhaseD) (hD : phOK t D = true) {cI : Q × Q} (hC : InIv cStir cI)
-    (n : Nat) (d : RST) (h : rsTermOK t φ D cI n d = true) :
+    (n : Nat) (d : RST) (h : rsTermOK t φ D cI n d = true)
+    (hs : ∀ j, j < segCount d → rsSegOK t φ n d j = true) :
     InZB (Tint (wLine (R.ofQ t)) (lamRS n φ) (norm_le_cxM _) (lamRS_re_ge hc hφ n)) d.box := by
   unfold rsTermOK at h
-  simp only [Bool.and_eq_true] at h
-  obtain ⟨⟨hE, hbr⟩, hsub⟩ := h
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨⟨⟨hE, hJ⟩, hc0⟩, hbr⟩, hsub⟩ := h
   have hbl := lam_box h0 h7 n
   have hbel := elam_box h0 h7 n d.kE hE
   refine inZB_sub hsub ?_
   unfold rsTermBox
+  unfold rsInit at hc0
   cases hk : d.kum with
   | true =>
-    rw [hk] at hbr
-    simp only [if_true, Bool.and_eq_true, decide_eq_true_eq] at hbr
+    rw [hk] at hbr hc0
+    simp only [if_true, Bool.and_eq_true, decide_eq_true_eq] at hbr hc0
     obtain ⟨⟨⟨hl, hM⟩, hK⟩, hiw⟩ := hbr
-    show InZB _ (zbAdd (mainB t φ D cI (d.l1, d.l2) d.negM d.kM)
-      (zbNeg (kumStep (blB φ n) (belB φ n d.kE) (fun k => d.iw.getD k qc0) d.K d.K)))
-    exact term_kum hc hφ hbB D hD hC (lnat_in hl) d.negM d.kM hM hK hbl hbel (invs_spec d.K hiw)
+    have hs' : ∀ i, i < segCount d →
+        segOK (kumStepD (dkOfZB (blB φ n)) (dkOfZB (belB φ n d.kE)) (fun k => d.iw.getD k qc0)) d.K d.L d.cps i = true := by
+      intro i hi
+      have h := hs i hi
+      unfold rsSegOK rsStep at h
+      rw [hk] at h
+      simpa using h
+    show InZB _ (zbAdd (mainB t φ D cI (d.l1, d.l2) d.negM d.kM) (zbNeg (dkBox (d.cps.getD (segCount d) dk0))))
+    exact term_kumS hc hφ hbB D hD hC (lnat_in hl) d.negM d.kM hM hK hbl hbel (invs_spec d.K hiw) hJ hc0 hs'
   | false =>
-    rw [hk] at hbr
-    simp only [Bool.false_eq_true, if_false, Bool.and_eq_true, decide_eq_true_eq] at hbr
-    obtain ⟨⟨⟨hK, h1⟩, h2⟩, hneg⟩ := hbr
-    show InZB _ (asyStep (blB φ n) (belB φ n d.kE) (invlamB φ n) t d.K (mq 48 * negHi (lamRe φ n).1) d.K)
+    rw [hk] at hbr hc0
+    simp only [Bool.false_eq_true, if_false, Bool.and_eq_true, decide_eq_true_eq] at hbr hc0
+    obtain ⟨⟨⟨⟨hK, h1⟩, h2⟩, hneg⟩, he0⟩ := hbr
+    have hs' : ∀ i, i < segCount d →
+        segOK (asyStepD (dkOfZB (belB φ n d.kE)) (dkOfZB (invlamB φ n)) t) d.K d.L d.cps i = true := by
+      intro i hi
+      have h := hs i hi
+      unfold rsSegOK rsStep at h
+      rw [hk] at h
+      simpa using h
+    show InZB _ (dkBox (d.cps.getD (segCount d) dk0))
     have he : R.Le (R.ofQ (mq 48) * R.exp (-(lamRS n φ).re)) (R.ofQ (mq 48 * negHi (lamRe φ n).1)) :=
       R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.le_trans (R.exp_mono (R.neg_le_neg hbl.1))
         (negHi_spec hneg))) (R.le_of_eqv (R.eqv_symm (ofQ_mul2 _ _)))
-    exact term_asy hc hφ n hK hbl hbel (invlam_box h0 h7 n _ h1 h2) he
+    exact term_asyS hc hφ n hK hbel (invlam_box h0 h7 n _ h1 h2) he0 he hJ hc0 hs'
 
 /-! ## The tail check -/
 
@@ -322,10 +360,11 @@ abbrev tailBox (e : Q) : ZBox := ((-e, e), (-e, e))
 theorem S_box {t φ : Q} {Kk : Nat} (hc : CosLow φ Kk) (hφ : Q.Lt 0 φ) {Bb : Nat} (hbB : Q.Le φ (mq Bb))
     (h0 : Q.Le 0 φ) (h7 : Q.Le φ (mq MT)) (D : PhaseD) (hD : phOK t D = true) {cI : Q × Q} (hC : InIv cStir cI)
     (N j : Nat) (terms : List RST) (hterms : ∀ n, n ≤ N → rsTermOK t φ D cI n (terms.getD n rst0) = true)
+    (hsegs : ∀ n, n ≤ N → ∀ i, i < segCount (terms.getD n rst0) → rsSegOK t φ n (terms.getD n rst0) i = true)
     (ht : tailOK φ N j = true) :
     InZB (Tser (wLine (R.ofQ t)) (norm_le_cxM _) hc hφ hbB) (zbAdd (rsSumB terms N) (tailBox (tailE φ N j))) := by
   have hsum := dsum_rsB (fun n => Tint (wLine (R.ofQ t)) (lamRS n φ) (norm_le_cxM _) (lamRS_re_ge hc hφ n)) terms N
-    fun n hn => rsTerm_spec hc hφ hbB h0 h7 D hD hC n _ (hterms n hn)
+    fun n hn => rsTerm_spec hc hφ hbB h0 h7 D hD hC n _ (hterms n hn) (hsegs n hn)
   have htail := inZB_of_norm (tail_spec (t := t) hc hφ hbB h0 h7 ht)
   exact inZB_eqv (eqv_symm (tel_alg' _ _)) (inZB_add hsum htail)
 
@@ -344,6 +383,10 @@ structure RSD where
 /-- The per-term checks, one kernel call each. -/
 abbrev RSDTerms (Rd : RSD) (cI : Q × Q) : Prop := ∀ n, n ≤ Rd.N → rsTermOK Rd.t Rd.φ Rd.D cI n (Rd.terms.getD n rst0) = true
 
+/-- The per-segment checks, one kernel call each. -/
+abbrev RSDSegs (Rd : RSD) : Prop :=
+  ∀ n, n ≤ Rd.N → ∀ i, i < segCount (Rd.terms.getD n rst0) → rsSegOK Rd.t Rd.φ n (Rd.terms.getD n rst0) i = true
+
 /-- The global check. -/
 def rsOK (Rd : RSD) : Bool :=
   phOK Rd.t Rd.D && decide (Q.Le 0 Rd.φ) && decide (Q.Le Rd.φ (mq MT)) && decide (Q.Le 0 (Rd.φ * invSucc 3)) &&
@@ -355,13 +398,14 @@ def rsI (Rd : RSD) : Q × Q := rsBI Rd.t Rd.φ (rsSb Rd)
 
 /-- **The Riemann–Siegel certificate**: under the checks, `rsI.1 ≥ 0 ⇒ Ξ(t) ≥ 0` and `rsI.2 ≤ 0 ⇒ Ξ(t) ≤ 0`. -/
 theorem rs_xi_sign (Rd : RSD) {cI : Q × Q} (hC : InIv cStir cI) (hok : rsOK Rd = true) (hterms : RSDTerms Rd cI)
+    (hsegs : RSDSegs Rd)
     {b : Q} {Kk : Nat} (hc : CosLow Rd.φ Kk) (hφ : Q.Lt 0 Rd.φ) (hB : BoxLow b Kk) (hb : Q.Le 0 b) {Bb : Nat}
     (hbB : Q.Le b (mq Bb)) {m : Nat} (hm : Q.Le (mq 4 * rho m) 1) {K : Nat}
     (hK : Q.Le (yK m (K + 1) + mq 4 * rho m) b) (hφK : Q.Le Rd.φ (yK m (K + 1))) (hφb : Q.Le Rd.φ b) (hφB : Q.Le Rd.φ (mq Bb)) :
     (Q.Le 0 (rsI Rd).1 → R.Le (R.ofQ 0) (RXi (R.ofQ Rd.t))) ∧ (Q.Le (rsI Rd).2 0 → R.Le (RXi (R.ofQ Rd.t)) (R.ofQ 0)) := by
   simp only [rsOK, Bool.and_eq_true, decide_eq_true_eq] at hok
   obtain ⟨⟨⟨⟨⟨hD, h0⟩, h7⟩, h04⟩, h74⟩, ht⟩ := hok
-  have hS := S_box hc hφ hφB h0 h7 Rd.D hD hC Rd.N Rd.j Rd.terms hterms ht
+  have hS := S_box hc hφ hφB h0 h7 Rd.D hD hC Rd.N Rd.j Rd.terms hterms hsegs ht
   have hI := rsBI_spec (t := Rd.t) h04 h74 hS
   constructor
   · intro hpos

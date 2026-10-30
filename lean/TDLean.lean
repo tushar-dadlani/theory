@@ -2594,7 +2594,10 @@ import TDLean.Constructive.CxStirConst1000
 import TDLean.Constructive.CxRSBox
 import TDLean.Constructive.CxRSTerm
 import TDLean.Constructive.CxRSTail
+import TDLean.Constructive.CxRSDisk
 import TDLean.Constructive.CxRSCert
+import TDLean.Constructive.CxRSAngle
+import TDLean.Constructive.CxRS1000
 
 -- Riemann-Siegel RS4: incomplete-gamma integrals along the ray, the rotated Gamma integral, and the series form of Xi (W588)
 
@@ -2603,6 +2606,13 @@ import TDLean.Constructive.CxRSCert
 -- Riemann-Siegel RS6a-b: box arithmetic for the certificate and the boxes of the terms (W590)
 
 -- Riemann-Siegel RS6c: the tail of the series and the kernel certificate for the sign of Xi (W591)
+
+-- Riemann-Siegel RS7: Euclidean disks with checkpointed segments, cos decreasing on [0, 2], and the first instance Xi(1000.5) <= 0 (W592)
+import TDLean.Constructive.CxRS1000
+import TDLean.Constructive.CxRSAngle
+import TDLean.Constructive.CxRSBox
+import TDLean.Constructive.CxRSCert
+import TDLean.Constructive.CxRSDisk
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -3265,3 +3275,5 @@ import TDLean.Audit.ConstructiveWave588
 import TDLean.Audit.ConstructiveWave589
 import TDLean.Audit.ConstructiveWave590
 import TDLean.Audit.ConstructiveWave591
+import TDLean.Audit.ConstructiveWave592
+import TDLean.Audit.ConstructiveWave592

@@ -7,11 +7,13 @@
     rational or a product of nonnegatives; `Cx.ivMulR_spec`) and the **product of two boxes** `zbMulR` (`Cx.inZB_mulR`);
   * **the exponential of a box** `expBox re im k` for a nonpositive real part: the modulus `e^{Re z}` from the enclosures
     `negLo`/`negHi` of `e^{−y}`, the argument reduced by `k` periods (`[im.1 − k·2πU, im.2 − k·2πL]`, as in `tdBox`) and the
-    trigonometric enclosures `cos_near`/`sin_near` (`Cx.expBox_spec`).
+    trigonometric enclosures `cos_near1`/`sin_near1` of `CxZSign` with Lipschitz constant `1` (`Cx.expBox_spec`; W592 --
+    the constant `CL = 8200` of `cos_near` widened the main terms by `8200 × (the width of the phase box)`).
 
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPhaseCert
+import TDLean.Constructive.CxZSign
 
 namespace TDLean.Constructive
 
@@ -101,13 +103,9 @@ theorem inZB_cqc (c : CQ) : InZB (cqc c) ((c.1, c.1), (c.2, c.2)) :=
 abbrev ebY1 (im : Q × Q) (k : Nat) : Q := im.1 + -(mq k * tpU)
 abbrev ebY2 (im : Q × Q) (k : Nat) : Q := im.2 + -(mq k * tpL)
 
-/-- The cosine and sine enclosures on the reduced argument. -/
-def ebCos (im : Q × Q) (k : Nat) : Q × Q :=
-  ((cpStep PRC (ebY1 im k) KT).2.1 + -(tm (mq MT) KT) + -(CL * (ebY2 im k + -ebY1 im k)),
-   (cpStep PRC (ebY1 im k) KT).2.2 + tm (mq MT) KT + CL * (ebY2 im k + -ebY1 im k))
-def ebSin (im : Q × Q) (k : Nat) : Q × Q :=
-  ((spStep PRC (ebY1 im k) KT).2.1 + -(tm (mq MT) KT) + -(CL * (ebY2 im k + -ebY1 im k)),
-   (spStep PRC (ebY1 im k) KT).2.2 + tm (mq MT) KT + CL * (ebY2 im k + -ebY1 im k))
+/-- The cosine and sine enclosures on the reduced argument (Lipschitz constant `1`, `CxZSign`; W592). -/
+def ebCos (im : Q × Q) (k : Nat) : Q × Q := sgCos (ebY1 im k) (ebY2 im k)
+def ebSin (im : Q × Q) (k : Nat) : Q × Q := sgSin (ebY1 im k) (ebY2 im k)
 
 /-- `e^{Re z}` for `Re z ∈ re`, `re.2 ≤ 0`: `[negLo(−re.1), negHi(−re.2)]`. -/
 def ebMod (re : Q × Q) : Q × Q := (negLo (-re.1), negHi (-re.2))
@@ -137,8 +135,8 @@ theorem expBox_spec {z : Cx} {re im : Q × Q} {k : Nat} (h : expBoxOK re im k = 
   have hm := ebMod_spec h1 h2 hre
   have hy1 : R.Le (R.ofQ (ebY1 im k)) (z.im + -perK k) := zx_sub_lo him.1 (perK_le _)
   have hy2 : R.Le (z.im + -perK k) (R.ofQ (ebY2 im k)) := zx_sub_hi him.2 (perK_ge _)
-  have hc := cos_near h0 h12 h7 hy1 hy2
-  have hs := sin_near h0 h12 h7 hy1 hy2
+  have hc := cos_near1 h0 h12 h7 hy1 hy2
+  have hs := sin_near1 h0 h12 h7 hy1 hy2
   have hc' : InIv (R.cos z.im) (ebCos im k) :=
     ⟨R.le_of_le_of_eqv hc.1 (cos_sub_per _ _), R.le_of_eqv_of_le (R.eqv_symm (cos_sub_per _ _)) hc.2⟩
   have hs' : InIv (R.sin z.im) (ebSin im k) :=
@@ -159,8 +157,8 @@ theorem expBoxN_spec {z : Cx} {re im : Q × Q} {k : Nat} (h : expBoxOK re im k =
   have hm := ebMod_spec h1 h2 hre
   have hy1 : R.Le (R.ofQ (ebY1 im k)) (-z.im + -perK k) := zx_sub_lo him.1 (perK_le _)
   have hy2 : R.Le (-z.im + -perK k) (R.ofQ (ebY2 im k)) := zx_sub_hi him.2 (perK_ge _)
-  have hc := cos_near h0 h12 h7 hy1 hy2
-  have hs := sin_near h0 h12 h7 hy1 hy2
+  have hc := cos_near1 h0 h12 h7 hy1 hy2
+  have hs := sin_near1 h0 h12 h7 hy1 hy2
   have hc' : InIv (R.cos z.im) (ebCos im k) :=
     ⟨R.le_of_le_of_eqv hc.1 (R.eqv_trans (cos_sub_per _ _) (R.cos_neg _)),
      R.le_of_eqv_of_le (R.eqv_symm (R.eqv_trans (cos_sub_per _ _) (R.cos_neg _))) hc.2⟩
