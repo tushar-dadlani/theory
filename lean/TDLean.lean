@@ -2627,6 +2627,9 @@ import TDLean.Constructive.CxWindMoment
 -- The Riemann-Siegel certificate at height 10^4: Xi(10000.5) <= 0 (W597)
 import TDLean.Constructive.CxRS10000
 
+-- Monotonicity of the real integral (W598)
+import TDLean.Constructive.CxIntMono
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3294,3 +3297,4 @@ import TDLean.Audit.ConstructiveWave594
 import TDLean.Audit.ConstructiveWave595
 import TDLean.Audit.ConstructiveWave596
 import TDLean.Audit.ConstructiveWave597
+import TDLean.Audit.ConstructiveWave598
