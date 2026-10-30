@@ -2617,6 +2617,10 @@ import TDLean.Constructive.CxRSZero1000
 import TDLean.Constructive.CxGram647
 import TDLean.Constructive.CxThetaRS
 
+-- Towards Turing's method: sign brackets and the discrete Turing lemma (W595)
+import TDLean.Constructive.CxTuring
+import TDLean.Constructive.CxZeroBrackets
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3281,3 +3285,4 @@ import TDLean.Audit.ConstructiveWave591
 import TDLean.Audit.ConstructiveWave592
 import TDLean.Audit.ConstructiveWave593
 import TDLean.Audit.ConstructiveWave594
+import TDLean.Audit.ConstructiveWave595
