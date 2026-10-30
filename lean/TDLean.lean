@@ -2586,6 +2586,11 @@ import TDLean.Constructive.CxThetaArc
 -- W587: Riemann–Siegel RS3c, the vertical piece converted (complex ring identities by rational evaluation, Ψ(conj u) = conj Ψ(u), the segment identity, Λ₀ = J + conj J' + E₁, Ξ in Riemann–Siegel form)
 import TDLean.Constructive.CxCE
 import TDLean.Constructive.CxRSVert
+import TDLean.Constructive.CxRSGam
+import TDLean.Constructive.CxRSGamRot
+import TDLean.Constructive.CxRSSeries
+
+-- Riemann-Siegel RS4: incomplete-gamma integrals along the ray, the rotated Gamma integral, and the series form of Xi (W588)
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -3244,3 +3249,4 @@ import TDLean.Audit.ConstructiveWave584
 import TDLean.Audit.ConstructiveWave585
 import TDLean.Audit.ConstructiveWave586
 import TDLean.Audit.ConstructiveWave587
+import TDLean.Audit.ConstructiveWave588
