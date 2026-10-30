@@ -2624,6 +2624,9 @@ import TDLean.Constructive.CxZeroBrackets
 -- The weighted winding integral: Littlewood's lemma in contour form (W596)
 import TDLean.Constructive.CxWindMoment
 
+-- The Riemann-Siegel certificate at height 10^4: Xi(10000.5) <= 0 (W597)
+import TDLean.Constructive.CxRS10000
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3290,3 +3293,4 @@ import TDLean.Audit.ConstructiveWave593
 import TDLean.Audit.ConstructiveWave594
 import TDLean.Audit.ConstructiveWave595
 import TDLean.Audit.ConstructiveWave596
+import TDLean.Audit.ConstructiveWave597
