@@ -2613,6 +2613,10 @@ import TDLean.Constructive.CxRSZero1000
 
 -- Riemann-Siegel RS8: the certificate at t = 999.5 and the first zero of zeta certified at sqrt(t) cost (W593)
 
+-- The Riemann-Siegel theta, Z = e^{i theta} zeta, Gram points, and the Gram point g_647 (W594)
+import TDLean.Constructive.CxGram647
+import TDLean.Constructive.CxThetaRS
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3276,3 +3280,4 @@ import TDLean.Audit.ConstructiveWave590
 import TDLean.Audit.ConstructiveWave591
 import TDLean.Audit.ConstructiveWave592
 import TDLean.Audit.ConstructiveWave593
+import TDLean.Audit.ConstructiveWave594
