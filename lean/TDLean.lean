@@ -2640,6 +2640,10 @@ import TDLean.Constructive.CxThetaDeriv
 -- theta = theta0R + Im rho at rational heights and the Gram-interval estimate (W601)
 import TDLean.Constructive.CxThetaLink
 
+-- The second derivative on inner rectangles and the vanishing first moment of a zero-free function (W602)
+import TDLean.Constructive.CxDeriv2
+import TDLean.Constructive.CxMomentZero
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3311,3 +3315,4 @@ import TDLean.Audit.ConstructiveWave598
 import TDLean.Audit.ConstructiveWave599
 import TDLean.Audit.ConstructiveWave600
 import TDLean.Audit.ConstructiveWave601
+import TDLean.Audit.ConstructiveWave602
