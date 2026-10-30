@@ -2634,6 +2634,9 @@ import TDLean.Constructive.CxIntMono
 import TDLean.Constructive.CxMeanValue2
 import TDLean.Constructive.CxTrapezoid
 
+-- The derivative, monotonicity and trapezoid bound of the elementary theta (W600)
+import TDLean.Constructive.CxThetaDeriv
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3303,3 +3306,4 @@ import TDLean.Audit.ConstructiveWave596
 import TDLean.Audit.ConstructiveWave597
 import TDLean.Audit.ConstructiveWave598
 import TDLean.Audit.ConstructiveWave599
+import TDLean.Audit.ConstructiveWave600
