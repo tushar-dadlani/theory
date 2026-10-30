@@ -2589,8 +2589,12 @@ import TDLean.Constructive.CxRSVert
 import TDLean.Constructive.CxRSGam
 import TDLean.Constructive.CxRSGamRot
 import TDLean.Constructive.CxRSSeries
+import TDLean.Constructive.CxStirConst
+import TDLean.Constructive.CxStirConst1000
 
 -- Riemann-Siegel RS4: incomplete-gamma integrals along the ray, the rotated Gamma integral, and the series form of Xi (W588)
+
+-- Riemann-Siegel RS4c: the Stirling constant numerically and Re log Gamma on the critical line (W589)
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -3250,3 +3254,4 @@ import TDLean.Audit.ConstructiveWave585
 import TDLean.Audit.ConstructiveWave586
 import TDLean.Audit.ConstructiveWave587
 import TDLean.Audit.ConstructiveWave588
+import TDLean.Audit.ConstructiveWave589
