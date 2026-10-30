@@ -77,7 +77,7 @@ def kum_K(lam):
     prod = 48.0; K = 0
     while prod >= 1e-9:
         prod *= lam/math.hypot(0.25+K, tf/2); K += 1
-        if K > 900: return None
+        if K > 8000: return None
     return max(K, 1)
 def asy_K(lam, relam):
     prod = 48.0*math.exp(-relam); K = 0
@@ -111,7 +111,8 @@ for n in range(N+1):
 for d in terms:
     d['L'] = SEG; d['J'] = -(-d['K'] // SEG); d['cps'] = []
 # ---- the arc parameters (cosLow_of / boxLow_of): m, K_arc, b, Kk
-m_arc = 3999
+gap_arc = math.pi/2 - phif                      # the room between phi and pi/2
+m_arc = max(3999, 2 * math.ceil(16 / gap_arc / 1000) * 1000 - 1)   # 4/(m+1) <= gap/4 roughly
 Karc = math.ceil(phi * (4*m_arc + 4)) - 1          # phi <= yK m (Karc+1) = (Karc+1)/(4m+4)
 yK = F(Karc + 1, 4*m_arc + 4)
 b_arc = F(math.ceil(float(yK + F(4, m_arc + 1)) * 10**6), 10**6)
@@ -146,7 +147,7 @@ def rst_lit(d, box):
     cpl = "[" + ", ".join(dsk_lit(c) for c in d['cps']) + "]"
     return f"⟨{'true' if d['kum'] else 'false'}, {d['K']}, {d['kE']}, {d['kM']}, {'true' if d['negM'] else 'false'}, {cq(d['l1'])}, {cq(d['l2'])}, {iwl}, {d['L']}, {cpl}, {box}⟩"
 hdr = (f"import TDLean.Constructive.CxRSAngle\nimport TDLean.Constructive.CxStirConst1000\n\nnamespace TDLean.Constructive\n\nopen Q\n\nnamespace Cx\n\n"
-       "set_option Elab.async false\nset_option linter.style.longLine false\nset_option maxRecDepth 100000\n\n"
+       "set_option Elab.async false\nset_option linter.style.longLine false\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n\n"
        f"abbrev t{nm} : Q := {cq(T)}\nabbrev φ{nm} : Q := {cq(phi)}\n\n/-- The phase datum at `t`. -/\ndef ph{nm} : PhaseD := ⟨{qlit(ap)}, {qlit(bp)}, {qlit(v)}, {qlit(al)}, {qlit(bl)}, {qlit(u)}, {qlit(gam)}, {Yp}⟩\n"
        f"abbrev cI{nm} : Q × Q := (⟨25064, 10000, by decide⟩, ⟨25073, 10000, by decide⟩)\n")
 if cps_file is None:
