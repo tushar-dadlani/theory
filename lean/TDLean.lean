@@ -2630,6 +2630,10 @@ import TDLean.Constructive.CxRS10000
 -- Monotonicity of the real integral (W598)
 import TDLean.Constructive.CxIntMono
 
+-- Two-sided mean value comparison, chord inequality and trapezoid bound (W599)
+import TDLean.Constructive.CxMeanValue2
+import TDLean.Constructive.CxTrapezoid
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3298,3 +3302,4 @@ import TDLean.Audit.ConstructiveWave595
 import TDLean.Audit.ConstructiveWave596
 import TDLean.Audit.ConstructiveWave597
 import TDLean.Audit.ConstructiveWave598
+import TDLean.Audit.ConstructiveWave599
