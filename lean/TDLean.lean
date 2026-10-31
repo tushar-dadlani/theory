@@ -2731,6 +2731,9 @@ import TDLean.Constructive.CxGamSideH
 -- two facts about the Stirling logarithm (W631)
 import TDLean.Constructive.CxLxiFacts
 
+-- the folded right side and the zero count of the box below (W632)
+import TDLean.Constructive.CxRgtFold
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3432,3 +3435,4 @@ import TDLean.Audit.ConstructiveWave628
 import TDLean.Audit.ConstructiveWave629
 import TDLean.Audit.ConstructiveWave630
 import TDLean.Audit.ConstructiveWave631
+import TDLean.Audit.ConstructiveWave632
