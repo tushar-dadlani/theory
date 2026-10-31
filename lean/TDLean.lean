@@ -2656,6 +2656,9 @@ import TDLean.Constructive.CxMomentExact
 -- Derivatives at the rational points of an interval (W606)
 import TDLean.Constructive.CxDerivIQ
 
+-- log |F| along a horizontal side and its derivative (W607)
+import TDLean.Constructive.CxSideLog
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3332,3 +3335,4 @@ import TDLean.Audit.ConstructiveWave603
 import TDLean.Audit.ConstructiveWave604
 import TDLean.Audit.ConstructiveWave605
 import TDLean.Audit.ConstructiveWave606
+import TDLean.Audit.ConstructiveWave607
