@@ -2719,6 +2719,9 @@ import TDLean.Constructive.CxGamLeft
 -- the Gamma factor critical line side by parts (W627)
 import TDLean.Constructive.CxThetaIBP
 
+-- the zero count from the top right side alone (W628)
+import TDLean.Constructive.CxCountSym
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3416,3 +3419,4 @@ import TDLean.Audit.ConstructiveWave624
 import TDLean.Audit.ConstructiveWave625
 import TDLean.Audit.ConstructiveWave626
 import TDLean.Audit.ConstructiveWave627
+import TDLean.Audit.ConstructiveWave628
