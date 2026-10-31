@@ -2674,6 +2674,9 @@ import TDLean.Constructive.CxLogScale
 -- The integral of log|zeta| on the lines of zC_line (W612)
 import TDLean.Constructive.CxZetaLogInt
 
+-- The integral of log|zeta| is O(log T) with one constant (W613)
+import TDLean.Constructive.CxZetaLogBd
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3356,3 +3359,4 @@ import TDLean.Audit.ConstructiveWave609
 import TDLean.Audit.ConstructiveWave610
 import TDLean.Audit.ConstructiveWave611
 import TDLean.Audit.ConstructiveWave612
+import TDLean.Audit.ConstructiveWave613
