@@ -2671,6 +2671,9 @@ import TDLean.Constructive.CxSideV
 -- The logarithm on the log scale (W611)
 import TDLean.Constructive.CxLogScale
 
+-- The integral of log|zeta| on the lines of zC_line (W612)
+import TDLean.Constructive.CxZetaLogInt
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3352,3 +3355,4 @@ import TDLean.Audit.ConstructiveWave608
 import TDLean.Audit.ConstructiveWave609
 import TDLean.Audit.ConstructiveWave610
 import TDLean.Audit.ConstructiveWave611
+import TDLean.Audit.ConstructiveWave612
