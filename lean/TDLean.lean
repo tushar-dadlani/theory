@@ -2716,6 +2716,9 @@ import TDLean.Constructive.CxRgtWeight
 -- G = K e^L everywhere and the Gamma factor along the critical line (W626)
 import TDLean.Constructive.CxGamLeft
 
+-- the Gamma factor critical line side by parts (W627)
+import TDLean.Constructive.CxThetaIBP
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3412,3 +3415,4 @@ import TDLean.Audit.ConstructiveWave623
 import TDLean.Audit.ConstructiveWave624
 import TDLean.Audit.ConstructiveWave625
 import TDLean.Audit.ConstructiveWave626
+import TDLean.Audit.ConstructiveWave627
