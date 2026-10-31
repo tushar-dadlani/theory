@@ -2698,6 +2698,9 @@ import TDLean.Constructive.CxGamMom
 -- xi = G zeta(2w) pointwise and the log split (W620)
 import TDLean.Constructive.CxXiSplit
 
+-- zeta exponentially close to one far right (W621)
+import TDLean.Constructive.CxZetaExp
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3388,3 +3391,4 @@ import TDLean.Audit.ConstructiveWave617
 import TDLean.Audit.ConstructiveWave618
 import TDLean.Audit.ConstructiveWave619
 import TDLean.Audit.ConstructiveWave620
+import TDLean.Audit.ConstructiveWave621
