@@ -2751,6 +2751,7 @@ import TDLean.Constructive.CxDerivClose
 import TDLean.Constructive.CxMomSand
 import TDLean.Constructive.CxMomPartial
 import TDLean.Constructive.CxTuringPartial
+import TDLean.Constructive.CxTuringCert
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -3468,3 +3469,4 @@ import TDLean.Audit.ConstructiveWave643
 import TDLean.Audit.ConstructiveWave644
 import TDLean.Audit.ConstructiveWave645
 import TDLean.Audit.ConstructiveWave646
+import TDLean.Audit.ConstructiveWave647
