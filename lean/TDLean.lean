@@ -2686,6 +2686,9 @@ import TDLean.Constructive.CxXiFirst
 -- The first moment of xi folded onto the right half (W616)
 import TDLean.Constructive.CxXiHalf
 
+-- The Gamma factor of xi as a holomorphic function on a rectangle (W617)
+import TDLean.Constructive.CxGamFac
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3372,3 +3375,4 @@ import TDLean.Audit.ConstructiveWave613
 import TDLean.Audit.ConstructiveWave614
 import TDLean.Audit.ConstructiveWave615
 import TDLean.Audit.ConstructiveWave616
+import TDLean.Audit.ConstructiveWave617
