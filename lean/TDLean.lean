@@ -2722,6 +2722,9 @@ import TDLean.Constructive.CxThetaIBP
 -- the zero count from the top right side alone (W628)
 import TDLean.Constructive.CxCountSym
 
+-- log zeta on a horizontal side of the rectangle (W629)
+import TDLean.Constructive.CxSideZLog
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3420,3 +3423,4 @@ import TDLean.Audit.ConstructiveWave625
 import TDLean.Audit.ConstructiveWave626
 import TDLean.Audit.ConstructiveWave627
 import TDLean.Audit.ConstructiveWave628
+import TDLean.Audit.ConstructiveWave629
