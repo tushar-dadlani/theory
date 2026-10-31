@@ -2683,6 +2683,9 @@ import TDLean.Constructive.CxSideVRe
 -- The first moment of xi on a rectangle symmetric about the critical line (W615)
 import TDLean.Constructive.CxXiFirst
 
+-- The first moment of xi folded onto the right half (W616)
+import TDLean.Constructive.CxXiHalf
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3368,3 +3371,4 @@ import TDLean.Audit.ConstructiveWave612
 import TDLean.Audit.ConstructiveWave613
 import TDLean.Audit.ConstructiveWave614
 import TDLean.Audit.ConstructiveWave615
+import TDLean.Audit.ConstructiveWave616
