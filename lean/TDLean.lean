@@ -2707,6 +2707,9 @@ import TDLean.Constructive.CxArgSmall
 -- from interval integrals to a derivative and the weighted bound (W623)
 import TDLean.Constructive.CxIntDeriv
 
+-- the right side for the Gamma factor and xi minus G as delta log zeta (W624)
+import TDLean.Constructive.CxGamRight
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3400,3 +3403,4 @@ import TDLean.Audit.ConstructiveWave620
 import TDLean.Audit.ConstructiveWave621
 import TDLean.Audit.ConstructiveWave622
 import TDLean.Audit.ConstructiveWave623
+import TDLean.Audit.ConstructiveWave624
