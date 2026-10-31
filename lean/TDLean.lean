@@ -2689,6 +2689,9 @@ import TDLean.Constructive.CxXiHalf
 -- The Gamma factor of xi as a holomorphic function on a rectangle (W617)
 import TDLean.Constructive.CxGamFac
 
+-- The Gamma factor of xi bounded below above height 2 (W618)
+import TDLean.Constructive.CxGFLow
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3376,3 +3379,4 @@ import TDLean.Audit.ConstructiveWave614
 import TDLean.Audit.ConstructiveWave615
 import TDLean.Audit.ConstructiveWave616
 import TDLean.Audit.ConstructiveWave617
+import TDLean.Audit.ConstructiveWave618
