@@ -2728,6 +2728,9 @@ import TDLean.Constructive.CxSideZLog
 -- the Gamma factor along a horizontal side (W630)
 import TDLean.Constructive.CxGamSideH
 
+-- two facts about the Stirling logarithm (W631)
+import TDLean.Constructive.CxLxiFacts
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3428,3 +3431,4 @@ import TDLean.Audit.ConstructiveWave627
 import TDLean.Audit.ConstructiveWave628
 import TDLean.Audit.ConstructiveWave629
 import TDLean.Audit.ConstructiveWave630
+import TDLean.Audit.ConstructiveWave631
