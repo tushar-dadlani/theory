@@ -2662,6 +2662,9 @@ import TDLean.Constructive.CxSideLog
 -- Integration by parts along a horizontal side (W608)
 import TDLean.Constructive.CxSideIBP
 
+-- The real part of the first moment along a horizontal side (W609)
+import TDLean.Constructive.CxSideRe
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3340,3 +3343,4 @@ import TDLean.Audit.ConstructiveWave605
 import TDLean.Audit.ConstructiveWave606
 import TDLean.Audit.ConstructiveWave607
 import TDLean.Audit.ConstructiveWave608
+import TDLean.Audit.ConstructiveWave609
