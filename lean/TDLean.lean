@@ -2737,6 +2737,9 @@ import TDLean.Constructive.CxRgtFold
 -- the side split with side-local hypotheses (W633)
 import TDLean.Constructive.CxSideSplitL
 
+-- the algebra of the Turing bound in moment form (W634)
+import TDLean.Constructive.CxTuringAlg
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3440,3 +3443,4 @@ import TDLean.Audit.ConstructiveWave630
 import TDLean.Audit.ConstructiveWave631
 import TDLean.Audit.ConstructiveWave632
 import TDLean.Audit.ConstructiveWave633
+import TDLean.Audit.ConstructiveWave634
