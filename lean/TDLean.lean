@@ -2701,6 +2701,9 @@ import TDLean.Constructive.CxXiSplit
 -- zeta exponentially close to one far right (W621)
 import TDLean.Constructive.CxZetaExp
 
+-- the argument of zeta on the right edge is exponentially small (W622)
+import TDLean.Constructive.CxArgSmall
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3392,3 +3395,4 @@ import TDLean.Audit.ConstructiveWave618
 import TDLean.Audit.ConstructiveWave619
 import TDLean.Audit.ConstructiveWave620
 import TDLean.Audit.ConstructiveWave621
+import TDLean.Audit.ConstructiveWave622
