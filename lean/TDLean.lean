@@ -2644,6 +2644,9 @@ import TDLean.Constructive.CxThetaLink
 import TDLean.Constructive.CxDeriv2
 import TDLean.Constructive.CxMomentZero
 
+-- The minimum modulus of a polynomial with no roots inside a rectangle (W603)
+import TDLean.Constructive.CxMinModPoly
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3316,3 +3319,4 @@ import TDLean.Audit.ConstructiveWave599
 import TDLean.Audit.ConstructiveWave600
 import TDLean.Audit.ConstructiveWave601
 import TDLean.Audit.ConstructiveWave602
+import TDLean.Audit.ConstructiveWave603
