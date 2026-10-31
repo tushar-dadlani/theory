@@ -2677,6 +2677,9 @@ import TDLean.Constructive.CxZetaLogInt
 -- The integral of log|zeta| is O(log T) with one constant (W613)
 import TDLean.Constructive.CxZetaLogBd
 
+-- Littlewood lemma in first-moment form (W614)
+import TDLean.Constructive.CxSideVRe
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3360,3 +3363,4 @@ import TDLean.Audit.ConstructiveWave610
 import TDLean.Audit.ConstructiveWave611
 import TDLean.Audit.ConstructiveWave612
 import TDLean.Audit.ConstructiveWave613
+import TDLean.Audit.ConstructiveWave614
