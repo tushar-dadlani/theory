@@ -2692,6 +2692,9 @@ import TDLean.Constructive.CxGamFac
 -- The Gamma factor of xi bounded below above height 2 (W618)
 import TDLean.Constructive.CxGFLow
 
+-- The first moment of the Gamma factor vanishes on the right half (W619)
+import TDLean.Constructive.CxGamMom
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3380,3 +3383,4 @@ import TDLean.Audit.ConstructiveWave615
 import TDLean.Audit.ConstructiveWave616
 import TDLean.Audit.ConstructiveWave617
 import TDLean.Audit.ConstructiveWave618
+import TDLean.Audit.ConstructiveWave619
