@@ -2668,6 +2668,9 @@ import TDLean.Constructive.CxSideRe
 -- log |F| along a vertical side (W610)
 import TDLean.Constructive.CxSideV
 
+-- The logarithm on the log scale (W611)
+import TDLean.Constructive.CxLogScale
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3348,3 +3351,4 @@ import TDLean.Audit.ConstructiveWave607
 import TDLean.Audit.ConstructiveWave608
 import TDLean.Audit.ConstructiveWave609
 import TDLean.Audit.ConstructiveWave610
+import TDLean.Audit.ConstructiveWave611
