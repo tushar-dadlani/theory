@@ -2650,6 +2650,9 @@ import TDLean.Constructive.CxMinModPoly
 -- Winding number zero gives a uniform lower bound on the rectangle (W604)
 import TDLean.Constructive.CxWindZeroLow
 
+-- The exact first moment of the zeros (W605)
+import TDLean.Constructive.CxMomentExact
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3324,3 +3327,4 @@ import TDLean.Audit.ConstructiveWave601
 import TDLean.Audit.ConstructiveWave602
 import TDLean.Audit.ConstructiveWave603
 import TDLean.Audit.ConstructiveWave604
+import TDLean.Audit.ConstructiveWave605
