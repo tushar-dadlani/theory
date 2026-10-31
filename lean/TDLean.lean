@@ -2725,6 +2725,9 @@ import TDLean.Constructive.CxCountSym
 -- log zeta on a horizontal side of the rectangle (W629)
 import TDLean.Constructive.CxSideZLog
 
+-- the Gamma factor along a horizontal side (W630)
+import TDLean.Constructive.CxGamSideH
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3424,3 +3427,4 @@ import TDLean.Audit.ConstructiveWave626
 import TDLean.Audit.ConstructiveWave627
 import TDLean.Audit.ConstructiveWave628
 import TDLean.Audit.ConstructiveWave629
+import TDLean.Audit.ConstructiveWave630
