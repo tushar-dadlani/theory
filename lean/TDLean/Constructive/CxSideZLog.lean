@@ -66,8 +66,10 @@ theorem R.integral_double {f : R → R} {M M' : Nat} {ω ω' ω2 : Nat → Nat} 
   exact R.mul_respects (R.eqv_refl _) (R.eqv_trans hs he)
 
 /-- **`log|ζ|` on the near part of a horizontal side is `O(log T)`**: for any uniformly continuous `h` agreeing at the
-  rational points of `[¼, 17/20]` with `log|ζ(2t + i h_T)|` (the integrand of `Cx.zeta_logint_log` at `σ = 2t`). -/
+  rational points of `[¼, 17/20]` with `log|ζ(2t + i h_T)|` (the integrand of `Cx.zeta_logint_log` at `σ = 2t`).
+  Also exports the lower bound `|ζ| ≥ 1/(zLB T + 1)` along the segment at that height (`Cx.zC_line`). -/
 theorem side_zlow_bd : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
+    (∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x))) ∧
     ∀ {h : R → R} {M : Nat} {ωh : Nat → Nat} (hh : R.UCOn h M ωh) (h1 : Q.Le (Q.abs (invSucc 3)) (mq M))
       (h2 : Q.Le (Q.abs (qr 17 19)) (mq M)),
       (∀ q, Q.Le (invSucc 3) q → Q.Le q (qr 17 19) →
@@ -77,8 +79,8 @@ theorem side_zlow_bd : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hi
         (R.ofQ (invSucc 1) * R.ofQ (mq (K * lg2N (T + 8)) * Q.abs (s17 - invSucc 1))) := by
   obtain ⟨K, hK⟩ := zeta_logint_log
   refine ⟨K, fun T hT => ?_⟩
-  obtain ⟨iy, hiy, hU, hI⟩ := hK T hT
-  refine ⟨iy, hiy, fun {h M ωh} hh h1 h2 hagree => ?_⟩
+  obtain ⟨iy, hiy, hl, hU, hI⟩ := hK T hT
+  refine ⟨iy, hiy, hl, fun {h M ωh} hh h1 h2 hagree => ?_⟩
   obtain ⟨ω2, hf2⟩ := hU 2
   obtain ⟨ω4, hf4⟩ := hU (2 * 1)
   have hfe : ∀ x y, R.Eqv x y → R.Eqv (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T) x)

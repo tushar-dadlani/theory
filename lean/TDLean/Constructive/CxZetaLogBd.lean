@@ -147,14 +147,15 @@ theorem lg_zLB (T : Nat) : lg2N (c2i (zLB T) + 1) ≤
 /-- **`∫ log |ζ(σ + ih)| dσ = O(log T)` on the lines of `zC_line`**, with one explicit constant: for `T ≥ 5`, at the
   height of `zC_line`, `|∫_{½}^{17/10} log |ζ(σ + ih)| dσ| ≤ (K · lg(T + 8)) · 6/5`. -/
 theorem zeta_logint_log : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
+    (∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x))) ∧
     (∀ M, ∃ ω, R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)) M ω) ∧
     ∀ {M : Nat} (hM1 : Q.Le (Q.abs (invSucc 1)) (mq M)) (hM2 : Q.Le (Q.abs s17) (mq M)) {ω : Nat → Nat}
       (hU : R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)) M ω),
       R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (K * lg2N (T + 8)) * Q.abs (s17 - invSucc 1))) := by
   refine ⟨56 + 2 * lg2N (eB 1) + 58 + 2 * (bpA_polyB (zK 7)).e + 2 + 2 * lg2N (bpA_polyB (zK 7)).c + 6,
     fun T hT => ?_⟩
-  obtain ⟨iy, hiy, hU, hI⟩ := zeta_logint T hT
-  refine ⟨iy, hiy, hU, fun {M} hM1 hM2 {ω} hU' => R.le_trans (hI hM1 hM2 hU') (R.ofQ_le ?_)⟩
+  obtain ⟨iy, hiy, hl, hU, hI⟩ := zeta_logint T hT
+  refine ⟨iy, hiy, hl, hU, fun {M} hM1 hM2 {ω} hU' => R.le_trans (hI hM1 hM2 hU') (R.ofQ_le ?_)⟩
   have hL := lg2N_pos (T + 8)
   have h1 := lg_zUB T
   have h2 := lg_zLB T

@@ -217,6 +217,7 @@ abbrev zUB (T : Nat) : Nat := zEB (T + 1 + 2) 0 0 (T + 1 + 2)
 /-- **`∫ log |ζ(σ + ih)| dσ = O(log T)` on the lines of `zC_line`**: at the height `h = T + y_C` of `zC_line`,
   `|∫_{½}^{17/10} log |ζ(σ + ih)| dσ| ≤ (lg zUB² + lg (c₂(zLB) + 1)) · |17/10 − ½|`, at any uniform-continuity data. -/
 theorem zeta_logint (T : Nat) (hT : 5 ≤ T) : ∃ iy, ∃ hiy : iy ≤ zKc T,
+    (∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x))) ∧
     (∀ M, ∃ ω, R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)) M ω) ∧
     ∀ {M : Nat} (hM1 : Q.Le (Q.abs (invSucc 1)) (mq M)) (hM2 : Q.Le (Q.abs s17) (mq M)) {ω : Nat → Nat}
       (hU : R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)) M ω),
@@ -227,7 +228,7 @@ theorem zeta_logint (T : Nat) (hT : 5 ≤ T) : ∃ iy, ∃ hiy : iy ≤ zKc T,
     fun x => hlow (zsp (zHt T iy) x) (R.eqv_refl _) (zsp_strip _ x) (R.clampQ_hi q_half_le_s17 x)
       (zsp_strip _ x) (zsp_norm (zHt_abs hT hiy) x) (zsp_apart (zHt_ge hT) x)
   have hu := fun x => zseg_upper (zHt_ge hT) (zHt_abs hT hiy) x
-  exact ⟨iy, hiy, fun M => ⟨_, logAbsU_ucOn hl hu (zseg_uc (zHt_ge hT) (zHt_abs hT hiy)) M⟩,
+  exact ⟨iy, hiy, hl, fun M => ⟨_, logAbsU_ucOn hl hu (zseg_uc (zHt_ge hT) (zHt_abs hT hiy)) M⟩,
     fun {M} hM1 hM2 {ω} hU => logAbsU_int_bd hl hu hU hM1 hM2⟩
 
 end Cx
