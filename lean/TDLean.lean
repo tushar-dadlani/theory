@@ -2745,6 +2745,7 @@ import TDLean.Constructive.CxRgtWeightL
 import TDLean.Constructive.CxSideZeta
 import TDLean.Constructive.CxTuringBound
 import TDLean.Constructive.CxTuringList
+import TDLean.Constructive.CxThetaBridge
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -3456,3 +3457,4 @@ import TDLean.Audit.ConstructiveWave637
 import TDLean.Audit.ConstructiveWave638
 import TDLean.Audit.ConstructiveWave639
 import TDLean.Audit.ConstructiveWave640
+import TDLean.Audit.ConstructiveWave641
