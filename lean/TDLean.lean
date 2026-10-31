@@ -2739,6 +2739,8 @@ import TDLean.Constructive.CxSideSplitL
 
 -- the algebra of the Turing bound in moment form (W634)
 import TDLean.Constructive.CxTuringAlg
+import TDLean.Constructive.CxGamBot
+import TDLean.Constructive.CxTuringInst
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -3444,3 +3446,5 @@ import TDLean.Audit.ConstructiveWave631
 import TDLean.Audit.ConstructiveWave632
 import TDLean.Audit.ConstructiveWave633
 import TDLean.Audit.ConstructiveWave634
+import TDLean.Audit.ConstructiveWave635
+import TDLean.Audit.ConstructiveWave636
