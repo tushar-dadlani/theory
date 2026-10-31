@@ -2746,6 +2746,9 @@ import TDLean.Constructive.CxSideZeta
 import TDLean.Constructive.CxTuringBound
 import TDLean.Constructive.CxTuringList
 import TDLean.Constructive.CxThetaBridge
+import TDLean.Constructive.CxPolyMoment
+import TDLean.Constructive.CxDerivClose
+import TDLean.Constructive.CxMomSand
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -3458,3 +3461,6 @@ import TDLean.Audit.ConstructiveWave638
 import TDLean.Audit.ConstructiveWave639
 import TDLean.Audit.ConstructiveWave640
 import TDLean.Audit.ConstructiveWave641
+import TDLean.Audit.ConstructiveWave642
+import TDLean.Audit.ConstructiveWave643
+import TDLean.Audit.ConstructiveWave644
