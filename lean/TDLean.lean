@@ -2713,6 +2713,9 @@ import TDLean.Constructive.CxGamRight
 -- the weighted right side of the rectangle is O(2^-n) (W625)
 import TDLean.Constructive.CxRgtWeight
 
+-- G = K e^L everywhere and the Gamma factor along the critical line (W626)
+import TDLean.Constructive.CxGamLeft
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3408,3 +3411,4 @@ import TDLean.Audit.ConstructiveWave622
 import TDLean.Audit.ConstructiveWave623
 import TDLean.Audit.ConstructiveWave624
 import TDLean.Audit.ConstructiveWave625
+import TDLean.Audit.ConstructiveWave626
