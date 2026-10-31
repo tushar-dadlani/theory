@@ -2659,6 +2659,9 @@ import TDLean.Constructive.CxDerivIQ
 -- log |F| along a horizontal side and its derivative (W607)
 import TDLean.Constructive.CxSideLog
 
+-- Integration by parts along a horizontal side (W608)
+import TDLean.Constructive.CxSideIBP
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -3336,3 +3339,4 @@ import TDLean.Audit.ConstructiveWave604
 import TDLean.Audit.ConstructiveWave605
 import TDLean.Audit.ConstructiveWave606
 import TDLean.Audit.ConstructiveWave607
+import TDLean.Audit.ConstructiveWave608
