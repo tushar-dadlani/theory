@@ -69,7 +69,7 @@ theorem turing_partial {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M)
     (gIT : UCI (fun t => wF (GmT hC) (GmTD hC) (mK (gfLowC S K)) (hp r.y2 (invSucc 3) r.x2 t)) M γIT)
     {kj : Nat} (hFDj : ∀ w, (rHalf r hx2).In w → FD j S kj w)
     (h17 : Q.Lt (qr 17 19) r.x2) (h17M : Q.Le (Q.abs (qr 17 19)) (mq M)) {Bb2 : Nat}
-    (hb2 : Q.Le s17 (qr 2 0 * r.x2)) (hbB2 : Q.Le (Q.abs (qr 2 0 * r.x2)) (mq Bb2))
+    (hb2 : Q.Le s17 (qr 2 0 * r.x2)) (hbB2 : Q.Le (Q.abs (qr 2 0 * r.x2)) (mq Bb2)) {BnF : R} (hF : ∀ {hS : Q} {H : Nat} (hhH : Q.Le (Q.abs hS) (mq H)) {h : R → R} {M : Nat} {ωh : Nat → Nat} (hh : R.UCOn h M ωh) (h1 : Q.Le (Q.abs (qr 17 19)) (mq M)) (h2 : Q.Le (Q.abs r.x2) (mq M)), (∀ q, Q.Le (qr 17 19) q → Q.Le q r.x2 → R.Eqv (h (R.ofQ q)) (logAbsU (zfar hS (qr 2 0 * r.x2) H Bb2 hb2 hbB2 hhH) 7 (R.ofQ (qr 2 0) * R.ofQ q))) → R.Le (R.abs (R.integral hh h1 h2)) BnF)
     {σB : Q} {H1 cL1 : Nat} (hh11 : Q.Le 1 σB) (hhH1 : Q.Le (Q.abs σB) (mq H1)) (hyS1 : Q.Eqv (r.y1 + r.y1) σB)
     (hl1 : ∀ x, R.Le (R.ofQ (invSucc cL1)) (norm (zseg σB H1 hh11 hhH1 x))) {BnB : R}
     (hNB : ∀ {h : R → R} {M : Nat} {ωh : Nat → Nat} (hh : R.UCOn h M ωh) (h1 : Q.Le (Q.abs (invSucc 3)) (mq M))
@@ -95,13 +95,13 @@ theorem turing_partial {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M)
           -(R.integral (lftTheta_uc (rHalf_bd hM h4M hx2) q5_le_q3 hkG heG hZy M) hM.y1 hM.y2 +
             R.integral (lftTheta_uc (rHalf_bd hM h4M hx2) q5_le_q3 hkG heG hZy M) hM.y1 hM.y2) +
           -((R.ofQ r.y2 + -R.ofQ r.y1) * ((R.piHalf + R.piHalf) + -(R.ofQ (ofInt N) * R.pi))))
-        (((((BnT + R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i (zK 7) + 1)) * Q.abs (qr 2 0 * r.x2 - s17))) + (BnT + R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i (zK 7) + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))) + ((BnB + R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i (zK 7) + 1)) * Q.abs (qr 2 0 * r.x2 - s17))) + (BnB + R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i (zK 7) + 1)) * Q.abs (qr 2 0 * r.x2 - s17))))) +
+        (((((BnT + BnF) + (BnT + BnF)) + ((BnB + BnF) + (BnB + BnF))) +
           (R.ofQ r.y2 + -R.ofQ r.y1) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)) + R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
           (((R.abs (R.ofQ r.y2 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) + R.abs (R.ofQ r.y1 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
               (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) * R.ofQ (Q.abs (r.y2 - r.y1))) +
             ((R.abs (R.ofQ r.y2 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) + R.abs (R.ofQ r.y1 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
               (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) * R.ofQ (Q.abs (r.y2 - r.y1))))) ∧
-      R.Le (-(((((BnT + R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i (zK 7) + 1)) * Q.abs (qr 2 0 * r.x2 - s17))) + (BnT + R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i (zK 7) + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))) + ((BnB + R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i (zK 7) + 1)) * Q.abs (qr 2 0 * r.x2 - s17))) + (BnB + R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i (zK 7) + 1)) * Q.abs (qr 2 0 * r.x2 - s17))))) +
+      R.Le (-(((((BnT + BnF) + (BnT + BnF)) + ((BnB + BnF) + (BnB + BnF))) +
           (R.ofQ r.y2 + -R.ofQ r.y1) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)) + R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
           (((R.abs (R.ofQ r.y2 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) + R.abs (R.ofQ r.y1 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
               (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) * R.ofQ (Q.abs (r.y2 - r.y1))) +
@@ -111,7 +111,7 @@ theorem turing_partial {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M)
           -(R.integral (lftTheta_uc (rHalf_bd hM h4M hx2) q5_le_q3 hkG heG hZy M) hM.y1 hM.y2 +
             R.integral (lftTheta_uc (rHalf_bd hM h4M hx2) q5_le_q3 hkG heG hZy M) hM.y1 hM.y2) +
           -((R.ofQ r.y2 + -R.ofQ r.y1) * ((R.piHalf + R.piHalf) + -(R.ofQ (ofInt N) * R.pi)))) := by
-  obtain ⟨N, hN, hB⟩ := turing_moment_bound hM hM1 hx hx1 hx2 h4M hy0 hlow hlowl hlowR h14 hk he hZx hσ hn hσn ha0 hb0 hc hC hsubB hsubR hxK hy2 hkG heG hZy hS1 hSw hw hw2 hwZ hUB hUB' hUT hUT' hWR hWL hIB hIB' hIT hIT' gUB gUT gWR gWL gIB gIT hFDj h17 h17M hb2 hbB2 hh11 hhH1 hyS1 hl1 hNB hh12 hhH2 hyS2 hl2 hNT
+  obtain ⟨N, hN, hB⟩ := turing_moment_bound hM hM1 hx hx1 hx2 h4M hy0 hlow hlowl hlowR h14 hk he hZx hσ hn hσn ha0 hb0 hc hC hsubB hsubR hxK hy2 hkG heG hZy hS1 hSw hw hw2 hwZ hUB hUB' hUT hUT' hWR hWL hIB hIB' hIT hIT' gUB gUT gWR gWL gIB gIT hFDj h17 h17M hb2 hbB2 hF hh11 hhH1 hyS1 hl1 hNB hh12 hhH2 hyS2 hl2 hNT
   obtain ⟨m, hm, lo, hi⟩ := mom_partial_top hM hM1 hxq hyq hin (A := A) (invSucc 3) hc nz (xiHolo hM) (xiHolo hMB) zs h0s hap
     hlow hnz
   exact ⟨N, m, hN, hm, tp_lo lo hB, tp_hi hi hB⟩

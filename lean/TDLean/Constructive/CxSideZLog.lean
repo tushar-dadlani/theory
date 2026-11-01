@@ -162,6 +162,11 @@ theorem zfar_up (x : R) : R.Le (norm (zfar h b H Bb hb hbB hhH x)) (R.ofQ (mq 7)
   R.le_of_eqv_of_le (norm_respects (eqv_symm (zeta_eqv_zetaC (zfp_ZH1 x) _ _ _))) (zeta_norm_le (zfp_ZH1 x))
 
 include hb hbB hhH in
+/-- `|ζ| ≥ 1/8` on the far segment, at every height (`Cx.zeta_lower_mu` on `Re s ≥ 3/2`). -/
+theorem zfar_low7 (x : R) : R.Le (R.ofQ (invSucc 7)) (norm (zfar h b H Bb hb hbB hhH x)) :=
+  R.le_of_le_of_eqv (zeta_lower_mu (zfp_ZH1 x)) (norm_respects (zeta_eqv_zetaC (zfp_ZH1 x) _ _ _))
+
+include hb hbB hhH in
 /-- **`ζ` is uniformly continuous along the far segment.** -/
 theorem zfar_uc : ∀ k x y, R.Le (R.abs (x + -y)) (R.ofQ (invSucc (zLip 1 (Bb + H) 1 * (k + 1) + 7))) →
     R.Le (norm (zfar h b H Bb hb hbB hhH x + -zfar h b H Bb hb hbB hhH y)) (R.ofQ (invSucc k)) := fun k x y hxy => by

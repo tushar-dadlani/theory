@@ -46,7 +46,7 @@ theorem turing_certify_dom : ∃ Kz : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 :
     {kG eG : Nat} (hkG : Q.Le (invSucc kG) r.y1) (heG : Q.Le (invSucc eG) r.y1) (hZy : Q.Le (mq Z0) r.y1)
     (hj : 2 * 1 + 1 ≤ j) (hS : M + M ≤ S)
     (h17 : Q.Lt (qr 17 19) r.x2) (h17M : Q.Le (Q.abs (qr 17 19)) (mq M)) {Bb2 : Nat}
-    (hb2 : Q.Le s17 (qr 2 0 * r.x2)) (hbB2 : Q.Le (Q.abs (qr 2 0 * r.x2)) (mq Bb2))
+    (hb2 : Q.Le s17 (qr 2 0 * r.x2)) (hbB2 : Q.Le (Q.abs (qr 2 0 * r.x2)) (mq Bb2)) {BnF : R} (hF : ∀ {hS : Q} {H : Nat} (hhH : Q.Le (Q.abs hS) (mq H)) {h : R → R} {M : Nat} {ωh : Nat → Nat} (hh : R.UCOn h M ωh) (h1 : Q.Le (Q.abs (qr 17 19)) (mq M)) (h2 : Q.Le (Q.abs r.x2) (mq M)), (∀ q, Q.Le (qr 17 19) q → Q.Le q r.x2 → R.Eqv (h (R.ofQ q)) (logAbsU (zfar hS (qr 2 0 * r.x2) H Bb2 hb2 hbB2 hhH) 7 (R.ofQ (qr 2 0) * R.ofQ q))) → R.Le (R.abs (R.integral hh h1 h2)) BnF)
     (hyS1 : Q.Eqv (r.y1 + r.y1) (zHt T1 iy1)) (hyS2 : Q.Eqv (r.y2 + r.y2) (zHt T2 iy2))
     {x0 y0 : Q} {Kq A MB B0 : Nat} (hxq : Q.Le (Q.abs x0) (mq B0)) (hyq : Q.Le (Q.abs y0) (mq B0))
     (hin : ∀ z, r.In z → R.Le (norm (z + -ctr x0 y0)) (R.ofQ (mq (Kq + 1) * invSucc 7)))
@@ -55,7 +55,7 @@ theorem turing_certify_dom : ∃ Kz : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 :
     (hap : ∀ i j, i < nz → j < nz → i ≠ j → R.Le (R.ofQ (invSucc A)) (norm ((zs i).z + -(zs j).z)))
     {nt : Nat} (hnz : Eqv (windI (xiHolo hM) (2 * (2 * c + 1) + 1 + 1) hM) (c2pi * ofR (R.ofQ (mq nt))))
     (Nf : Int)
-    (hcrit : R.Lt (((((((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T2 + 8)) * Q.abs (s17 - invSucc 1))) + R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i (zK 7) + 1)) * Q.abs (qr 2 0 * r.x2 - s17))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T2 + 8)) * Q.abs (s17 - invSucc 1))) + R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i (zK 7) + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))) + (((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T1 + 8)) * Q.abs (s17 - invSucc 1))) + R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i (zK 7) + 1)) * Q.abs (qr 2 0 * r.x2 - s17))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T1 + 8)) * Q.abs (s17 - invSucc 1))) + R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i (zK 7) + 1)) * Q.abs (qr 2 0 * r.x2 - s17))))) +
+    (hcrit : R.Lt (((((((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T2 + 8)) * Q.abs (s17 - invSucc 1))) + BnF) + ((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T2 + 8)) * Q.abs (s17 - invSucc 1))) + BnF)) + (((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T1 + 8)) * Q.abs (s17 - invSucc 1))) + BnF) + ((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T1 + 8)) * Q.abs (s17 - invSucc 1))) + BnF))) +
           (R.ofQ r.y2 + -R.ofQ r.y1) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)) + R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
           (((R.abs (R.ofQ r.y2 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) + R.abs (R.ofQ r.y1 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
               (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) * R.ofQ (Q.abs (r.y2 - r.y1))) +
@@ -67,7 +67,7 @@ theorem turing_certify_dom : ∃ Kz : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 :
   refine ⟨Kz, fun T1 hT1 T2 hT2 => ?_⟩
   obtain ⟨iy1, hiy1, iy2, hiy2, hC'⟩ := hK T1 hT1 T2 hT2
   refine ⟨iy1, hiy1, iy2, hiy2, ?_⟩
-  intro r M hM hM1 hx hx1 hx2 h4M hy0 c hlow hlowl hlowR k h14 hk he hZx hσ n hn hσn Ba Bb Bc ha0 hb0 hc j S K rC rB hC m m' hsubB hsubR hxK hy2 kG eG hkG heG hZy hj hS h17 h17M Bb2 hb2 hbB2 hyS1 hyS2 x0 y0 Kq A MB B0 hxq hyq hin nz hMB zs h0s hap nt hnz Nf hcrit
+  intro r M hM hM1 hx hx1 hx2 h4M hy0 c hlow hlowl hlowR k h14 hk he hZx hσ n hn hσn Ba Bb Bc ha0 hb0 hc j S K rC rB hC m m' hsubB hsubR hxK hy2 kG eG hkG heG hZy hj hS h17 h17M Bb2 hb2 hbB2 BnF hF hyS1 hyS2 x0 y0 Kq A MB B0 hxq hyq hin nz hMB zs h0s hap nt hnz Nf hcrit
   have hB := rHalf_bd hM h4M hx2
   have hkA : Q.Le (invSucc kG) (Q.abs r.y1) := Q.le_trans hkG (Q.le_abs_self _)
   have hZA : Q.Le (mq Z0) (Q.abs r.y1) := Q.le_trans hZy (Q.le_abs_self _)
@@ -75,7 +75,7 @@ theorem turing_certify_dom : ∃ Kz : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 :
     hkG heG hZy (jw := 1) (Sw := M + M) (kw := kG) (ew := eG) (Sw' := M + M + 1) (by omega) (by omega)
     (fun s h1 h2 => hp_FD hB hM.y1 hkA h1 h1 h2) (fun s h1 h2 => hp_LDmi hB hM.y1 heG h1 h2)
     (fun s _ _ => hp_Z hZA) (kj := kG) (fun w hw => FD_mono hj hS (Nat.le_refl _) (rHalf_FD hM h4M hx2 hkG hw))
-    h17 h17M hb2 hbB2 hyS1 hyS2 hxq hyq hin (A := A) nz hMB zs h0s hap hnz Nf hcrit
+    h17 h17M hb2 hbB2 hF hyS1 hyS2 hxq hyq hin (A := A) nz hMB zs h0s hap hnz Nf hcrit
 
 end Cx
 

@@ -9,7 +9,8 @@
   of the logarithm is that of `Z`'s lower bound). Splitting `[¼, x₂]` at `17/20` (`R.integral_add`), the near part is
   `ζ` along the segment `σ ∈ [½, 17/10]` at the height `2y` (`Cx.zseg`, bounded by the unconditional-height estimate
   `Cx.side_zlow_bd`, passed in as `hN`), and the far part is `ζ` on `σ ∈ [17/10, 2x₂]` (`Cx.zfar`, `Cx.side_zfar_bd`):
-    **`|∫_{¼}^{x₂} log|ξ| − ∫_{¼}^{x₂} log|G|| ≤ B_near + ½ (lg 49 + lg(c₂(zK 7) + 1)) |2x₂ − 17/10|`**   (`Cx.zside_bd`).
+    **`|∫_{¼}^{x₂} log|ξ| − ∫_{¼}^{x₂} log|G|| ≤ B_near + B_far`**   (`Cx.zside_bd`), `B_far` any bound for the far
+    integral of `log|ζ|` taken at the rate `|ζ| ≥ 1/8` (`Cx.zfar_low7`); `Cx.side_zfar_bd` gives one linear in `x₂`.
   `Cx.side_zlow_bd` now also exports the lower bound `|ζ| ≥ 1/(zLB T + 1)` on its segment, which the split needs.
 
   Nothing here uses `Classical.choice`.
@@ -88,9 +89,9 @@ theorem zside_bd {r : Rct} (hx2 : Q.Lt (invSucc 3) r.x2) {M : Nat} (hM : r.Bd M)
       (∀ q, Q.Le (invSucc 3) q → Q.Le q (qr 17 19) →
         R.Eqv (h (R.ofQ q)) (logAbsU (zseg hS H hh1 hhH) cL (R.ofQ (qr 2 0) * R.ofQ q))) →
       R.Le (R.abs (R.integral hh h1 h2)) Bn)
-    (hb : Q.Le s17 (qr 2 0 * r.x2)) (hbB : Q.Le (Q.abs (qr 2 0 * r.x2)) (mq Bb)) :
-    R.Le (R.abs (R.integral hUX h4M hM.x2 + -R.integral hUG h4M hM.x2))
-      (Bn + R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i (zK 7) + 1)) * Q.abs (qr 2 0 * r.x2 - s17))) := by
+    (hb : Q.Le s17 (qr 2 0 * r.x2)) (hbB : Q.Le (Q.abs (qr 2 0 * r.x2)) (mq Bb))
+    {BnF : R} (hF : ∀ {hS : Q} {H : Nat} (hhH : Q.Le (Q.abs hS) (mq H)) {h : R → R} {M : Nat} {ωh : Nat → Nat} (hh : R.UCOn h M ωh) (h1 : Q.Le (Q.abs (qr 17 19)) (mq M)) (h2 : Q.Le (Q.abs r.x2) (mq M)), (∀ q, Q.Le (qr 17 19) q → Q.Le q r.x2 → R.Eqv (h (R.ofQ q)) (logAbsU (zfar hS (qr 2 0 * r.x2) H Bb hb hbB hhH) 7 (R.ofQ (qr 2 0) * R.ofQ q))) → R.Le (R.abs (R.integral hh h1 h2)) BnF) :
+    R.Le (R.abs (R.integral hUX h4M hM.x2 + -R.integral hUG h4M hM.x2)) (Bn + BnF) := by
   have q417 : Q.Lt (invSucc 3) (qr 17 19) := by unfold Q.Lt qr invSucc; decide
   have hd := R.ucOn_add hUX (R.ucOn_negF hUG)
   have hde : ∀ x x', R.Eqv x x' → R.Eqv (sideUs Xi r y c x + -sideUs (GmT hC) (rHalf r hx2) y cG x)
@@ -108,8 +109,8 @@ theorem zside_bd {r : Rct} (hx2 : Q.Lt (invSucc 3) r.x2) {M : Nat} (hM : r.Bd M)
     unfold zseg
     exact zetaC_eqv2 (side_two_eqv h1 h2 (by unfold Q.Eqv qr invSucc; decide) (by unfold Q.Eqv qr s17; decide) hyS
       h1 (Q.le_trans h2 (Q.le_of_lt h17))) _ _ _ _ _ _)
-  have far := side_zfar_bd hb hbB hhH hd h17M hM.x2 (Q.le_of_lt h17) fun q h1 h2 =>
-    pt q (Q.le_trans (Q.le_of_lt q417) h1) h2 (zfar_low hb hbB hhH _) (by
+  have far := hF hhH hd h17M hM.x2 fun q h1 h2 =>
+    pt q (Q.le_trans (Q.le_of_lt q417) h1) h2 (zfar_low7 hb hbB hhH _) (by
       unfold zfar
       exact zetaC_eqv2 (side_two_eqv h1 h2 (by unfold Q.Eqv qr s17; decide) (Q.eqv_refl _) hyS
         (Q.le_trans (Q.le_of_lt q417) h1) h2) _ _ _ _ _ _)
