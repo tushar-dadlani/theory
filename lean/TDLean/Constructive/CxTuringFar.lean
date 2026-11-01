@@ -3,7 +3,7 @@
   part 3).
 
   `Cx.side_zfar_bd7` bounds the far integral of `log|ζ|` along each horizontal side at the rate `|ζ| ≥ 1/8`
-  (`Cx.zfar_low7`) and `|ζ| ≤ 7`: `B_far = ½ (lg 49 + lg(c₂(7) + 1)) |2x₂ − 17/10| = (13/2) |2x₂ − 17/10|`, independent
+  (`Cx.zfar_low7`) and `|ζ| ≤ 7`: `B_far = ½ (lg 49 + lg(c₂(7) + 1)) |2x₂ − 17/10| = 7 |2x₂ − 17/10|`, independent
   of the height. **`Cx.turing_certify_far`** is the criterion of `Cx.turing_certify_gam` with this `B_far`.
 
   Nothing here uses `Classical.choice`.
