@@ -2759,6 +2759,7 @@ import TDLean.Constructive.CxTuringUC
 import TDLean.Constructive.CxTuringLogT
 import TDLean.Constructive.CxTuringDom
 import TDLean.Constructive.CxTuringGam
+import TDLean.Constructive.CxTuringFar
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -3486,3 +3487,4 @@ import TDLean.Audit.ConstructiveWave650
 import TDLean.Audit.ConstructiveWave651
 import TDLean.Audit.ConstructiveWave652
 import TDLean.Audit.ConstructiveWave653
+import TDLean.Audit.ConstructiveWave654

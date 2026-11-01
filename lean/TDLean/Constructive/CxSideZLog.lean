@@ -234,6 +234,38 @@ theorem side_zfar_bd {hS x2 : Q} {H Bb : Nat} (hb : Q.Le s17 (qr 2 0 * x2)) (hbB
     (R.abs_mul_eqv _ _) (R.mul_respects (R.abs_of_nonneg (R.ofQ_le (invSucc_nonneg 1))) (R.eqv_refl _))))
     (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) hbd))
 
+/-- **`log|ζ|` on the far part of a horizontal side, at the rate `|ζ| ≥ 1/8`** (`Cx.zfar_low7`): for any uniformly continuous `h` agreeing at the rational points
+  of `[17/20, x₂]` with `log|ζ(2t + ih)|`, `|∫_{17/20}^{x₂} h| ≤ ½ (lg 49 + lg(c₂7 + 1)) |2x₂ − 17/10|`, at every height. -/
+theorem side_zfar_bd7 {hS x2 : Q} {H Bb : Nat} (hb : Q.Le s17 (qr 2 0 * x2)) (hbB : Q.Le (Q.abs (qr 2 0 * x2)) (mq Bb))
+    (hhH : Q.Le (Q.abs hS) (mq H)) {h : R → R} {M : Nat} {ωh : Nat → Nat} (hh : R.UCOn h M ωh)
+    (h1 : Q.Le (Q.abs (qr 17 19)) (mq M)) (h2 : Q.Le (Q.abs x2) (mq M)) (hx : Q.Le (qr 17 19) x2)
+    (hagree : ∀ q, Q.Le (qr 17 19) q → Q.Le q x2 →
+      R.Eqv (h (R.ofQ q)) (logAbsU (zfar hS (qr 2 0 * x2) H Bb hb hbB hhH) 7 (R.ofQ (qr 2 0) * R.ofQ q))) :
+    R.Le (R.abs (R.integral hh h1 h2)) (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * x2 - s17))) := by
+  have hlow := zfar_low7 hb hbB hhH
+  have hup := zfar_up hb hbB hhH
+  have hU := fun N => logAbsU_ucOn hlow hup (zfar_uc hb hbB hhH) N
+  have hfe : ∀ x y, R.Eqv x y → R.Eqv (logAbsU (zfar hS (qr 2 0 * x2) H Bb hb hbB hhH) 7 x)
+      (logAbsU (zfar hS (qr 2 0 * x2) H Bb hb hbB hhH) 7 y) := fun x y e =>
+    R.mul_respects (R.eqv_refl _) (R.logC_respects _ (normSq_respects (zetaC_resp (zfp_cdom hb hbB hhH x)
+      (zfp_cdom hb hbB hhH y) ⟨R.clampQ_respects _ _ e, R.eqv_refl _⟩)))
+  have hg := R.ucOn_double (hU (2 * M))
+  have ha' := qabs_double h1
+  have hb' := qabs_double h2
+  have ha2 : Q.Le (Q.abs s17) (mq (2 * M)) := Q.le_of_eqv_of_le (Q.abs_respects s17_eqv) ha'
+  have hd := R.integral_double (hU (2 * M)) hg hfe (hU (2 * M)) s17_eqv (Q.eqv_refl _) h1 h2 ha' hb' ha2 hb'
+  have hc : R.Eqv (R.integral hh h1 h2) (R.integral hg h1 h2) :=
+    R.integral_unique (R.integral_spec hh h1 h2)
+      (R.IsIntegralOn_congr_on (f := fun x => logAbsU (zfar hS (qr 2 0 * x2) H Bb hb hbB hhH) 7
+        (R.ofQ (qr 2 0) * x)) (g := h) hx (fun q hq1 hq2 => R.eqv_symm (hagree q hq1 hq2)) (R.integral_spec hg h1 h2))
+  have hbd := logAbsU_int_bd hlow hup (hU (2 * M)) ha2 hb'
+  generalize R.integral (hU (2 * M)) ha2 hb' = J at hd hbd
+  generalize R.integral hh h1 h2 = Ih at hc
+  generalize R.integral hg h1 h2 = Ig at hc hd
+  exact R.le_trans (R.le_of_eqv (R.abs_respects (R.eqv_trans hc hd))) (R.le_trans (R.le_of_eqv (R.eqv_trans
+    (R.abs_mul_eqv _ _) (R.mul_respects (R.abs_of_nonneg (R.ofQ_le (invSucc_nonneg 1))) (R.eqv_refl _))))
+    (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) hbd))
+
 end Cx
 
 end TDLean.Constructive
