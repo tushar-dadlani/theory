@@ -368,7 +368,7 @@ theorem rsOKCxRS1000 : rsOK rsCxRS1000 = true := by decide +kernel
 
 /-- **`Ξ(1000.5) ≤ 0`** (reference `Z(1000.5) ≈ +2.549`). -/
 theorem rsSignCxRS1000 : R.Le (RXi (R.ofQ tCxRS1000)) (R.ofQ 0) :=
-  (rs_xi_sign rsCxRS1000 stir_bracket rsOKCxRS1000 rsTermsCxRS1000 rsSegsCxRS1000
+  (rs_xi_sign rsCxRS1000 (cI := cICxRS1000) stir_bracket rsOKCxRS1000 rsTermsCxRS1000 rsSegsCxRS1000
     (cosLow_of (Kk := 1296) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)
     (boxLow_of (b := bCxRS1000) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide +kernel))

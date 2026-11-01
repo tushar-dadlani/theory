@@ -7,11 +7,11 @@
 -/
 import TDLean.Constructive.CxNTUncond
 
-/-- info: 'TDLean.Constructive.Cx.ntm' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ntm' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ntm
 
-/-- info: 'TDLean.Constructive.Cx.ntK' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ntK' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ntK
 
@@ -31,11 +31,11 @@ import TDLean.Constructive.CxNTUncond
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ntp_le
 
-/-- info: 'TDLean.Constructive.Cx.ntm_Z0' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ntm_Z0' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ntm_Z0
 
-/-- info: 'TDLean.Constructive.Cx.ntm_sig' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ntm_sig' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ntm_sig
 

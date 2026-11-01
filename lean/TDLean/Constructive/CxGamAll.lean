@@ -92,7 +92,7 @@ abbrev GLA (S : Nat) : Nat := GLK S Z0
 /-- **`|Γ(w)|² ≥ 1/(GLA+1)`** for `Re w ≥ 1/4`, `‖w‖ ≤ S`, at every height. -/
 theorem gam_low_all {S : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc 3)) w.re) (hS : R.Le (norm w) (R.ofQ (mq S))) :
     R.Le (R.ofQ (invSucc (GLA S))) (normSq (Gam 3 S w hd hS)) :=
-  gam_low_sh (Nat.le_refl Z0) (Nat.le_trans (by decide) (Nat.le_mul_of_pos_right 8 (Nat.succ_pos (lgK 1 2)))) hd hS
+  gam_low_sh (Nat.le_refl Z0) (Nat.le_trans (by decide) (Nat.le_mul_of_pos_right 8 (Nat.succ_pos (l1pK)))) hd hS
 
 end Cx
 

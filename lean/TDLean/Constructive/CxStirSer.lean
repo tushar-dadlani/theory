@@ -49,8 +49,8 @@ theorem norm_wk_ge_k {j : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1)))
   exact R.le_trans (R.ofQ_le hq) (R.le_trans (R.le_of_eqv (R.eqv_symm R.ofQ_add)) (R.le_trans
     (R.add_le_add hd (R.le_refl _)) (norm_wk_re w k)))
 
-/-- `Z₀ = 8(K+1)`: beyond it every `1/(w+k)` is in the regime of `Cx.rS_bound`. -/
-abbrev Z0 : Nat := 8 * (lgK 1 2 + 1)
+/-- `Z₀ = 8(K+1) = 48` (`K = 5`, `Cx.log1p_sharp`): beyond it every `1/(w+k)` is in the regime of `Cx.rS_bound`. -/
+abbrev Z0 : Nat := 8 * (l1pK + 1)
 
 theorem inv_wk_le2 {j : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) w.re)
     (hZ : R.Le (R.ofQ (mq Z0)) (norm w)) (k : Nat) :
@@ -62,7 +62,7 @@ theorem inv_wk_le2 {j : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) w
 theorem inv_wk_regime {j : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) w.re)
     (hZ : R.Le (R.ofQ (mq Z0)) (norm w)) (k : Nat) :
     R.Le (norm (inv (wk w k) (apart_of_re (re_shift hd k)))) (R.ofQ (invSucc 1)) ∧
-      R.Le (R.ofQ (mq (lgK 1 2)) * norm (inv (wk w k) (apart_of_re (re_shift hd k)))) (R.ofQ (invSucc 3)) := by
+      R.Le (R.ofQ (mq (l1pK)) * norm (inv (wk w k) (apart_of_re (re_shift hd k)))) (R.ofQ (invSucc 3)) := by
   have h := inv_wk_le2 hd hZ k
   have hx := norm_nonneg (inv (wk w k) (apart_of_re (re_shift hd k)))
   generalize norm (inv (wk w k) (apart_of_re (re_shift hd k))) = x at h hx ⊢
@@ -73,24 +73,24 @@ theorem inv_wk_regime {j : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))
       (e2 := .mul (.const (invSucc 3)) (.mul (.const (mq 4)) (.var 0))) fun v => by qrh2))
       (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 3)) h4) (R.le_of_eqv (RE.eqv []
         (e1 := .mul (.const (invSucc 3)) (.const (mq 2))) (e2 := .const (invSucc 1)) fun v => by qrh2)))
-  · have h8 : R.Le (R.ofQ (mq 8) * (R.ofQ (mq (lgK 1 2)) * x)) (R.ofQ (mq 2)) := by
-      refine R.le_trans (R.le_of_eqv (RE.eqv [x] (e1 := .mul (.const (mq 8)) (.mul (.const (mq (lgK 1 2))) (.var 0)))
-        (e2 := .mul (.const (mq (8 * lgK 1 2))) (.var 0)) fun v => by qrh2)) (R.le_trans
+  · have h8 : R.Le (R.ofQ (mq 8) * (R.ofQ (mq (l1pK)) * x)) (R.ofQ (mq 2)) := by
+      refine R.le_trans (R.le_of_eqv (RE.eqv [x] (e1 := .mul (.const (mq 8)) (.mul (.const (mq (l1pK))) (.var 0)))
+        (e2 := .mul (.const (mq (8 * l1pK))) (.var 0)) fun v => by qrh2)) (R.le_trans
           (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_le (Int.ofNat_le.2 (by unfold Z0; omega)))) hx) h)
-    refine R.le_trans (R.le_of_eqv (RE.eqv [R.ofQ (mq (lgK 1 2)) * x] (e1 := .var 0)
+    refine R.le_trans (R.le_of_eqv (RE.eqv [R.ofQ (mq (l1pK)) * x] (e1 := .var 0)
       (e2 := .mul (.const (invSucc 7)) (.mul (.const (mq 8)) (.var 0))) fun v => by qrh2))
       (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 7)) h8) (R.le_of_eqv (RE.eqv []
         (e1 := .mul (.const (invSucc 7)) (.const (mq 2))) (e2 := .const (invSucc 3)) fun v => by qrh2)))
 
 /-- The constant `3CK³ + 1` of `Cx.rS_bound`. -/
 abbrev rCst : R :=
-  R.ofQ (mq 3) * (lcK (eB 1) * (R.ofQ (mq (lgK 1 2)) * R.ofQ (mq (lgK 1 2)) * R.ofQ (mq (lgK 1 2)))) +
+  R.ofQ (mq 3) * (lcK (eB 1) * (R.ofQ (mq (l1pK)) * R.ofQ (mq (l1pK)) * R.ofQ (mq (l1pK)))) +
     R.ofQ (mq 1)
 
 theorem rk_bound {j : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) w.re)
     (hZ : R.Le (R.ofQ (mq Z0)) (norm w)) (k : Nat) :
-    R.Le (norm (rk w hd k)) ((R.ofQ (mq 3) * (lcK (eB 1) * (R.ofQ (mq (lgK 1 2)) * R.ofQ (mq (lgK 1 2)) *
-      R.ofQ (mq (lgK 1 2)))) + R.ofQ (mq 1)) * (norm (inv (wk w k) (apart_of_re (re_shift hd k))) *
+    R.Le (norm (rk w hd k)) ((R.ofQ (mq 3) * (lcK (eB 1) * (R.ofQ (mq (l1pK)) * R.ofQ (mq (l1pK)) *
+      R.ofQ (mq (l1pK)))) + R.ofQ (mq 1)) * (norm (inv (wk w k) (apart_of_re (re_shift hd k))) *
         norm (inv (wk w k) (apart_of_re (re_shift hd k))))) :=
   R.le_of_eqv_of_le (norm_respects (rk_eqv hd k)) (rS_bound (re_shift hd k) (inv_wk_regime hd hZ k).1
     (inv_wk_regime hd hZ k).2)

@@ -229,7 +229,7 @@ else:
     sign_stmt = f"R.Le (RXi (R.ofQ t{nm})) (R.ofQ 0)" if neg else f"R.Le (R.ofQ 0) (RXi (R.ofQ t{nm}))"
     L.append(f"/-- **`Ξ({float(T)}) {'≤' if neg else '≥'} 0`** (reference `Z({float(T)}) ≈ {ZREF}`). -/")
     L.append(f"theorem rsSign{nm} : {sign_stmt} :=")
-    L.append(f"  (rs_xi_sign rs{nm} stir_bracket rsOK{nm} rsTerms{nm} rsSegs{nm}")
+    L.append(f"  (rs_xi_sign rs{nm} (cI := cI{nm}) stir_bracket rsOK{nm} rsTerms{nm} rsSegs{nm}")
     L.append(f"    (cosLow_of (Kk := {Kk}) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)")
     L.append(f"    (boxLow_of (b := b{nm}) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)")
     L.append(f"      (by decide +kernel) (by decide +kernel))")

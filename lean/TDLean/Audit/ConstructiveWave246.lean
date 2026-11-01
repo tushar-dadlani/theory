@@ -87,7 +87,7 @@ import TDLean.Constructive.CxXiLow
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qneg_le
 
-/-- info: 'TDLean.Constructive.Cx.q0_le_of' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.q0_le_of' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.q0_le_of
 

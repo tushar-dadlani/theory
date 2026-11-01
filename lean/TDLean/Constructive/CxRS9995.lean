@@ -368,7 +368,7 @@ theorem rsOKCxRS9995 : rsOK rsCxRS9995 = true := by decide +kernel
 
 /-- **`Ξ(999.5) ≥ 0`** (reference `Z(999.5) ≈ -1.053`). -/
 theorem rsSignCxRS9995 : R.Le (R.ofQ 0) (RXi (R.ofQ tCxRS9995)) :=
-  (rs_xi_sign rsCxRS9995 stir_bracket rsOKCxRS9995 rsTermsCxRS9995 rsSegsCxRS9995
+  (rs_xi_sign rsCxRS9995 (cI := cICxRS9995) stir_bracket rsOKCxRS9995 rsTermsCxRS9995 rsSegsCxRS9995
     (cosLow_of (Kk := 1296) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)
     (boxLow_of (b := bCxRS9995) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide +kernel))

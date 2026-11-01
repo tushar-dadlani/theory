@@ -2,14 +2,14 @@
   TDLean.Constructive.CxStirR -- **the Stirling remainder** `r(z) = (z + ½)(log(z+1) − log z) − 1`
   is `O(1/|z|²)`.
 
-  With `u = 1/z` and `v = log(1 + u) = log(z+1) − log z` (`Cx.log_shift`),
-  `v = u − u²/2 + E`, `‖E‖ ≤ C‖v‖³ ≤ CK³‖u‖³` (`Cx.log_cubic`, `Cx.log1p_lip`), and since `zu = 1`,
+  With `u = 1/z` and `v = log(1 + u) = log(z+1) − log z` (`Cx.log_shift5`),
+  `v = u − u²/2 + E`, `‖E‖ ≤ C‖v‖³ ≤ CK³‖u‖³` (`Cx.log_cubic`, `Cx.log1p_sharp`, `K = 5`), and since `zu = 1`,
   `r = (z + ½)E − ¼u²`; with `‖z‖‖u‖ ≤ 2` (`Cx.norm_mul_norm_inv`) this is `≤ C'‖u‖²`
   (`Cx.rS_bound`).
 
   Nothing here uses `Classical.choice`.
 -/
-import TDLean.Constructive.CxLog1p
+import TDLean.Constructive.CxLog1pSharp
 
 namespace TDLean.Constructive
 
@@ -132,11 +132,11 @@ theorem norm_qhalf_le : R.Le (norm (ofR (R.ofQ qhalf))) (R.ofQ (mq 1)) :=
 /-- **`‖r(z)‖ ≤ C ‖1/z‖²`** for small `1/z`. -/
 theorem rS_bound {e : Nat} {z : Cx} (hz : R.Le (R.ofQ (invSucc e)) z.re)
     (hu : R.Le (norm (inv z (apart_of_re hz))) (R.ofQ (invSucc 1)))
-    (hK : R.Le (R.ofQ (mq (lgK 1 2)) * norm (inv z (apart_of_re hz))) (R.ofQ (invSucc 3))) :
-    R.Le (norm (rS z hz)) ((R.ofQ (mq 3) * (lcK (eB 1) * (R.ofQ (mq (lgK 1 2)) * R.ofQ (mq (lgK 1 2)) *
-      R.ofQ (mq (lgK 1 2)))) + R.ofQ (mq 1)) * (norm (inv z (apart_of_re hz)) * norm (inv z (apart_of_re hz)))) := by
-  have hD := log_shift (R.posBound_of_ge e hz) (R.posBound_of_ge e (re_succ1 hz)) (apart_of_re hz) hu hK
-  have hv := log1p_lip hu
+    (hK : R.Le (R.ofQ (mq (l1pK)) * norm (inv z (apart_of_re hz))) (R.ofQ (invSucc 3))) :
+    R.Le (norm (rS z hz)) ((R.ofQ (mq 3) * (lcK (eB 1) * (R.ofQ (mq (l1pK)) * R.ofQ (mq (l1pK)) *
+      R.ofQ (mq (l1pK)))) + R.ofQ (mq 1)) * (norm (inv z (apart_of_re hz)) * norm (inv z (apart_of_re hz)))) := by
+  have hD := log_shift5 (R.posBound_of_ge e hz) (R.posBound_of_ge e (re_succ1 hz)) (apart_of_re hz) hu hK
+  have hv := log1p_sharp hu (l1p_h8 hK)
   have hv1 : R.Le (norm (lgD 1 2 (ofR (R.ofQ 1) + inv z (apart_of_re hz)) (ld1p hu))) (R.ofQ (mq 1)) :=
     R.le_trans hv (R.le_trans hK (R.ofQ_le (by unfold Q.Le invSucc mq ofInt; decide)))
   have hexp : Eqv (exp (lgD 1 2 (ofR (R.ofQ 1) + inv z (apart_of_re hz)) (ld1p hu)))
@@ -171,7 +171,7 @@ theorem rS_bound {e : Nat} {z : Cx} (hz : R.Le (R.ofQ (invSucc e)) z.re)
       (mul_respects hzu (eqv_refl _))) (mul_respects hhc (eqv_refl _))) (eqv_refl _)) (z2_alg _ _ _ _)))))
     (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hAn hDn) ?_))
   have fin := rS_real (n := norm z) (b := norm u) (vv := norm v)
-    (ev := norm (v + -u + ecoef 2 * pow u 2)) (K := R.ofQ (mq (lgK 1 2))) (L := lcK (eB 1))
+    (ev := norm (v + -u + ecoef 2 * pow u 2)) (K := R.ofQ (mq (l1pK))) (L := lcK (eB 1))
     (norm_nonneg z) (norm_nonneg u) (norm_nonneg v) (R.ofQ_le (ofInt_nonneg _))
     (lcK_nonneg _) (R.le_trans hu (R.ofQ_le (by unfold Q.Le invSucc mq ofInt; decide))) hun hv hcub
   exact fin

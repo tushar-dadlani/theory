@@ -262,7 +262,7 @@ abbrev stirC : Cx :=
     exp (-Sx (gpt Z0) (gpt_re_ge (2 * 1 + 1) Z0) (R.le_trans (mq_cast_le (Nat.le_succ _)) (gpt_norm_ge _)))
 
 /-- `M₀ + 1 = Z₀`. -/
-abbrev stM0 : Nat := 8 * lgK 1 2 + 7
+abbrev stM0 : Nat := 8 * l1pK + 7
 
 theorem Z0_le_M0 : Z0 ≤ stM0 + 1 := by unfold Z0 stM0; omega
 
