@@ -105,7 +105,7 @@ theorem vpR_FD (t : R) : FD (2 * 1 + 1) (M + M) k (vp r.x2 r.y1 r.y2 t) := by
 
 theorem vpR_ZH (t : R) (hσ : Q.Le (mq sig0) (r.x2 + r.x2)) :
     ZHalf 0 (vp r.x2 r.y1 r.y2 t + vp r.x2 r.y1 r.y2 t) :=
-  R.le_trans (R.le_trans (R.le_of_eqv R.ofQ_add) (R.ofQ_le (by unfold Q.Le mq ofInt invSucc sig0 zμ; decide)))
+  R.le_trans (R.le_trans (R.le_of_eqv R.ofQ_add) (R.ofQ_le (by unfold Q.Le mq ofInt invSucc sig0; decide)))
     (R.le_trans (R.ofQ_le hσ) (R.le_of_eqv (R.eqv_symm R.ofQ_add)))
 
 include hM h14 hk hσ in

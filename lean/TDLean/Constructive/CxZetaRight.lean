@@ -1,9 +1,9 @@
 /-
   TDLean.Constructive.CxZetaRight -- **`ζ` on the far right**, for the right side of the `N(T)` contour.
 
-  For `Re s ≥ σ₀ = 2(8N + 1)`, `N = zμ 0 7`: every term `n^{−s}`, `n ≥ 2`, is at most `2/(8N+1)`
-  (`Cx.npow_small`, from `e^{−x} ≤ 1/(m+1)` for `x ≥ m + 1`, `Cx.exp_neg_le_inv`), so
-  **`|ζ(s) − 1| ≤ 1/2`** (`Cx.zeta_near_one`); hence `Re ζ_C(s) ≥ 1/2` and `ζ_C(s)` lies in the log domain
+  For `Re s = σ ≥ 2`, `|ζ(s) − 1| ≤ 2·2^{2−σ}` (`Cx.zeta_near_exp`: `(n+1)^{−σ} ≤ (n+1)^{−2} 2^{−(σ−2)}` and the
+  telescoping sum of `1/(n(n+1))`), so **`|ζ(s) − 1| ≤ 1/2` for `Re s ≥ σ₀ = 4`** (`Cx.zeta_near_one`; until W655
+  `σ₀ = 2(8·zμ(0,7) + 1) = 274`, from a truncated tail without decay); hence `Re ζ_C(s) ≥ 1/2` and `ζ_C(s)` lies in the log domain
   (`Cx.near_one_LD`, `Cx.zetaC_near`) -- the principal logarithm of `ζ` is continuous there, with `|arg ζ| < π/2`.
   Folding `log ζ(2w)` into the continuous logarithm of `Cx.log_ratio_K` (against the constant path `1`), **the
   right side of the contour is `∫ ξ'/ξ = ΔL + Δ log ζ`** with no derivative of `ζ` (`Cx.xi_rgt_far`), and
@@ -82,26 +82,127 @@ theorem zsum_tail {s : Cx} {c : R} (hc : R.Le (R.ofQ 0) c) :
     exact RE.eqv [c] (e1 := .add (.mul (.const (mq N)) (.var 0)) (.var 0)) (e2 := .mul (.const (mq (N + 1))) (.var 0))
       fun v => by qringc
 
-/-- The threshold `σ₀`. -/
-abbrev sig0 : Nat := 2 * (8 * zμ 0 7 + 1)
+theorem rpow_splitR (a b : R) (n : Nat) : R.Eqv (R.rpowNeg (a + b) n) (R.rpowNeg a n * R.rpowNeg b n) :=
+  R.eqv_trans (R.exp_respects (RE.eqv [a, b, R.lnat n]
+    (e1 := .neg (.mul (.add (.var 0) (.var 1)) (.var 2)))
+    (e2 := .add (.neg (.mul (.var 0) (.var 2))) (.neg (.mul (.var 1) (.var 2)))) fun v => by qringc)) (R.exp_add _ _)
 
-/-- **`|ζ(s) − 1| ≤ 1/2` for `Re s ≥ σ₀`.** -/
+/-- **`(n+1)^{−2} ≤ 1/((n+1)²)`.** -/
+theorem rpow2_inv (n : Nat) : R.Le (R.rpowNeg (R.ofQ (mq 2)) n) (R.ofQ (invSucc (n * n + 2 * n))) := by
+  have hE : R.Eqv (R.exp (R.ofQ (mq 2) * R.lnat n)) (R.ofQ (mq (n + 1) * mq (n + 1))) :=
+    R.eqv_trans (R.exp_respects (RE.eqv [R.lnat n] (e1 := .mul (.const (mq 2)) (.var 0))
+      (e2 := .add (.var 0) (.var 0)) fun v => by
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring))
+      (R.eqv_trans (R.exp_add _ _) (R.eqv_trans (R.mul_respects (R.exp_lnat n) (R.exp_lnat n))
+        (RE.eqv [] (e1 := .mul (.const (mq (n + 1))) (.const (mq (n + 1)))) (e2 := .const (mq (n + 1) * mq (n + 1)))
+          fun _ => Q.eqv_refl _)))
+  refine R.le_of_eqv ?_
+  have e1 : R.Eqv (R.rpowNeg (R.ofQ (mq 2)) n)
+      ((R.rpowNeg (R.ofQ (mq 2)) n * R.ofQ (mq (n + 1) * mq (n + 1))) * R.ofQ (invSucc (n * n + 2 * n))) :=
+    RE.eqv [R.rpowNeg (R.ofQ (mq 2)) n] (e1 := .var 0)
+      (e2 := .mul (.mul (.var 0) (.const (mq (n + 1) * mq (n + 1)))) (.const (invSucc (n * n + 2 * n)))) fun v => by
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  refine R.eqv_trans e1 (R.eqv_trans (R.mul_respects (R.mul_respects (R.eqv_refl _) (R.eqv_symm hE)) (R.eqv_refl _)) ?_)
+  refine R.eqv_trans (R.mul_respects (R.eqv_trans (R.mul_comm _ _) (R.exp_mul_exp_neg _)) (R.eqv_refl _)) ?_
+  exact RE.eqv [] (e1 := .mul (.const 1) (.const (invSucc (n * n + 2 * n)))) (e2 := .const (invSucc (n * n + 2 * n)))
+    fun v => by qr2
+
+/-- The constant `2 · 2^{−(σ−2)}`. -/
+abbrev zNc (σ : R) : R := R.ofQ (mq 2) * R.rpowNeg (σ + -R.ofQ (mq 2)) 1
+
+theorem zNc_nonneg (σ : R) : R.Le (R.ofQ 0) (zNc σ) := R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.exp_nonneg _)
+
+/-- One term: `|(N+2)^{−s}| ≤ 2·2^{−(σ−2)}/((N+1)(N+2))`. -/
+theorem npow_near1 {s : Cx} (hσ : R.Le (R.ofQ (mq 2)) s.re) (N : Nat) :
+    R.Le (norm (npow s (N + 1))) (zNc s.re * R.ofQ (invSucc (N * N + 3 * N + 1))) := by
+  have h0 : R.Le (R.ofQ 0) (s.re + -R.ofQ (mq 2)) := R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 0)
+    (e2 := .add (.const (mq 2)) (.neg (.const (mq 2)))) fun v => by qr2)) (R.add_le_add hσ (R.le_refl _))
+  have hsp : R.Eqv (R.rpowNeg s.re (N + 1)) (R.rpowNeg (R.ofQ (mq 2)) (N + 1) * R.rpowNeg (s.re + -R.ofQ (mq 2)) (N + 1)) :=
+    R.eqv_trans (R.exp_respects (R.neg_respects (R.mul_respects (RE.eqv [s.re] (e1 := .var 0)
+      (e2 := .add (.const (mq 2)) (.add (.var 0) (.neg (.const (mq 2))))) fun v => by qringc) (R.eqv_refl _))))
+      (rpow_splitR _ _ _)
+  have hb2 : R.Le (R.rpowNeg (R.ofQ (mq 2)) (N + 1)) (R.ofQ (invSucc (N * N + 3 * N + 1))) := by
+    refine R.le_trans (rpow2_inv (N + 1)) (R.ofQ_le (invSucc_anti ?_))
+    have : (N + 1) * (N + 1) + 2 * (N + 1) = N * N + 3 * N + 1 + (N + 2) := by ring
+    rw [this]; exact Nat.le_add_right _ _
+  refine R.le_trans (norm_npow_le s (N + 1)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
+    (R.le_trans (R.le_of_eqv hsp) (rmul_le2 hb2 (R.rpow_mono_n h0 (Nat.le_add_left 1 N))
+      (R.ofQ_le (invSucc_nonneg _)) (R.exp_nonneg _)))) (R.le_of_eqv ?_))
+  exact RE.eqv [R.rpowNeg (s.re + -R.ofQ (mq 2)) 1]
+    (e1 := .mul (.const (mq 2)) (.mul (.const (invSucc (N * N + 3 * N + 1))) (.var 0)))
+    (e2 := .mul (.mul (.const (mq 2)) (.var 0)) (.const (invSucc (N * N + 3 * N + 1)))) fun v => by qringc
+
+theorem tele_step (N : Nat) : Q.Eqv ((1 - invSucc N) + invSucc (N * N + 3 * N + 1)) (1 - invSucc (N + 1)) := by
+  show Q.Eqv (Q.add (Q.add 1 (Q.neg (invSucc N))) (invSucc (N * N + 3 * N + 1))) (Q.add 1 (Q.neg (invSucc (N + 1))))
+  unfold Q.Eqv Q.add Q.neg invSucc
+  simp only [show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
+  push_cast; ring
+
+/-- **The partial sums: `|Σ_{n=0}^{N} (n+1)^{−s} − 1| ≤ 2·2^{−(σ−2)}(1 − 1/(N+1))`** for `Re s ≥ 2`. -/
+theorem zsum_near1 {s : Cx} (hσ : R.Le (R.ofQ (mq 2)) s.re) :
+    ∀ N, R.Le (norm (zsum s N + -npow s 0)) (zNc s.re * R.ofQ (1 - invSucc N))
+  | 0 => R.le_trans (R.le_of_eqv (norm_zero_eqv (sub_self_zero _))) (R.le_of_eqv (R.eqv_trans
+      (RE.eqv [zNc s.re] (e1 := .const 0) (e2 := .mul (.var 0) (.const 0)) fun v => by qringc)
+      (R.mul_respects (R.eqv_refl _) (R.ofQ_eqv (by unfold Q.Eqv; decide)))))
+  | N + 1 => by
+    have ih := zsum_near1 hσ N
+    refine R.le_of_eqv_of_le (norm_respects (zt_alg _ _ _)) (R.le_trans (norm_add_le _ _)
+      (R.le_trans (R.add_le_add ih (npow_near1 hσ N)) ?_))
+    refine R.le_trans (R.le_of_eqv (RE.eqv [zNc s.re]
+      (e1 := .add (.mul (.var 0) (.const (1 - invSucc N))) (.mul (.var 0) (.const (invSucc (N * N + 3 * N + 1)))))
+      (e2 := .mul (.var 0) (.const ((1 - invSucc N) + invSucc (N * N + 3 * N + 1)))) fun v => by qringc)) ?_
+    exact R.mul_le_mul_left' (zNc_nonneg _) (R.ofQ_le (Q.le_of_eqv (tele_step N)))
+
+/-- `X ≤ c + 1/(i+1)` for every `i`, with `c` real, gives `X ≤ c`. -/
+theorem le_of_le_add_allR {X c : R} (h : ∀ i, R.Le X (c + R.ofQ (invSucc i))) : R.Le X c := by
+  have h0 : R.Le (X + -c) (R.ofQ 0) := R.le_of_le_add_all fun i => R.le_trans (R.add_le_add (h i) (R.le_refl _))
+    (R.le_of_eqv (RE.eqv [c] (e1 := .add (.add (.var 0) (.const (invSucc i))) (.neg (.var 0)))
+      (e2 := .const (0 + invSucc i)) fun v => by qringc))
+  exact R.le_trans (R.le_of_eqv (RE.eqv [X, c] (e1 := .var 0) (e2 := .add (.add (.var 0) (.neg (.var 1))) (.var 1))
+    fun v => by qringc)) (R.le_trans (R.add_le_add h0 (R.le_refl _)) (R.le_of_eqv (RE.eqv [c]
+      (e1 := .add (.const 0) (.var 0)) (e2 := .var 0) fun v => by qringc)))
+
+/-- **`|ζ(s) − 1| ≤ 2·2^{2−σ}`** for `Re s = σ ≥ 2`. -/
+theorem zeta_near_exp {j : Nat} {s : Cx} (hs : ZHalf j s) (hσ : R.Le (R.ofQ (mq 2)) s.re) :
+    R.Le (norm (zeta j s hs + -ofR (R.ofQ 1))) (zNc s.re) := by
+  refine le_of_le_add_allR fun i => ?_
+  have e1 := zeta_spec hs (4 * i + 3) (zμ j (4 * i + 3)) (Nat.le_refl _)
+  have e2 := zsum_near1 hσ (zμ j (4 * i + 3))
+  refine R.le_of_eqv_of_le (norm_respects (zn_alg (zeta j s hs) (zsum s (zμ j (4 * i + 3))) (npow s 0) (npow_zero s)))
+    (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (R.le_of_eqv_of_le (norm_sub_comm _ _) e1) e2) ?_))
+  have hq : Q.Le (invSucc (4 * i + 3) + invSucc (4 * i + 3)) (invSucc i) :=
+    Q.le_trans (Q.le_of_eqv (Q.eqv_symm (inv2_eqv i))) (invSucc_anti (by omega))
+  have h1 : R.Le (zNc s.re * R.ofQ (1 - invSucc (zμ j (4 * i + 3)))) (zNc s.re) := by
+    refine R.le_trans (R.mul_le_mul_left' (zNc_nonneg _) (R.ofQ_le (q := 1) ?_)) (R.le_of_eqv (RE.eqv [zNc s.re]
+      (e1 := .mul (.var 0) (.const 1)) (e2 := .var 0) fun v => by qr2))
+    show Q.Le (Q.add 1 (Q.neg (invSucc _))) 1
+    unfold Q.Le Q.add Q.neg invSucc
+    simp only [show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; omega
+  exact R.le_trans (R.add_le_add (R.ofQ_le hq) h1) (R.le_of_eqv (RE.eqv [zNc s.re]
+    (e1 := .add (.const (invSucc i)) (.var 0)) (e2 := .add (.var 0) (.const (invSucc i))) fun v => by qringc))
+
+/-- `2^{−x} ≤ 1/4` for `x ≥ 2`. -/
+theorem rpow1_two_le {x : R} (h : R.Le (R.ofQ (mq 2)) x) : R.Le (R.rpowNeg x 1) (R.ofQ (invSucc 3)) := by
+  have hl : R.Le (R.ofQ (mq 2) * R.lnat 1) (x * R.lnat 1) :=
+    rmul_le2 h (R.le_refl _) (R.le_trans (R.ofQ_le (ofInt_nonneg _)) h) (R.lnat_nonneg 1)
+  exact R.le_trans (show R.Le (R.exp (-(x * R.lnat 1))) (R.exp (-(R.ofQ (mq 2) * R.lnat 1))) from
+    R.exp_mono (R.neg_le_neg hl)) (rpow2_inv 1)
+
+/-- **The threshold `σ₀ = 4`**: where `2·2^{2−σ} ≤ 1/2` (`Cx.zeta_near_exp`). It was `2(8·zμ(0,7) + 1) = 274`, from a
+  truncated tail with no decay (W655). -/
+abbrev sig0 : Nat := 4
+
+/-- **`|ζ(s) − 1| ≤ 1/2` for `Re s ≥ σ₀ = 4`.** -/
 theorem zeta_near_one {s : Cx} (hs : ZHalf 0 s) (h : R.Le (R.ofQ (mq sig0)) s.re) :
     R.Le (norm (zeta 0 s hs + -ofR (R.ofQ 1))) (R.ofQ (invSucc 1)) := by
-  have e1 := zeta_spec hs 7 (zμ 0 7) (Nat.le_refl _)
-  have hc : R.Le (R.ofQ 0) (R.ofQ (mq 2) * R.ofQ (invSucc (8 * zμ 0 7))) :=
-    R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.ofQ_le (invSucc_nonneg _))
-  have e2 := zsum_tail hc (zμ 0 7) fun n h1 _ => npow_small h h1
-  refine R.le_of_eqv_of_le (norm_respects (zn_alg (zeta 0 s hs) (zsum s (zμ 0 7)) (npow s 0) (npow_zero s)))
-    (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (R.le_of_eqv_of_le (norm_sub_comm _ _) e1) e2) ?_))
-  refine R.le_trans (R.add_le_add (R.le_refl _) (R.le_of_eqv (RE.eqv []
-    (e1 := .mul (.const (mq (zμ 0 7))) (.mul (.const (mq 2)) (.const (invSucc (8 * zμ 0 7)))))
-    (e2 := .const (mq (zμ 0 7) * (mq 2 * invSucc (8 * zμ 0 7)))) fun _ => Q.eqv_refl _))) ?_
-  refine R.le_trans (R.add_le_add (R.le_refl _) (R.ofQ_le (q := invSucc 3) ?_)) (R.le_of_eqv ?_)
-  · generalize zμ 0 7 = N
-    unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; omega
-  · exact RE.eqv [] (e1 := .add (.const (invSucc 7 + invSucc 7)) (.const (invSucc 3))) (e2 := .const (invSucc 1))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; decide
+  have h2 : R.Le (R.ofQ (mq 2)) s.re := R.le_trans (R.ofQ_le (by unfold Q.Le mq ofInt; decide)) h
+  have hx : R.Le (R.ofQ (mq 2)) (s.re + -R.ofQ (mq 2)) :=
+    R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq 2)) (e2 := .add (.const (mq 4)) (.neg (.const (mq 2))))
+      fun v => by qr2)) (R.add_le_add h (R.le_refl _))
+  refine R.le_trans (zeta_near_exp hs h2) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
+    (rpow1_two_le hx)) (R.le_of_eqv ?_))
+  exact RE.eqv [] (e1 := .mul (.const (mq 2)) (.const (invSucc 3))) (e2 := .const (invSucc 1)) fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; decide
+
 theorem one_d_alg (X : Cx) : Eqv (ofR (R.ofQ 1) + -ofR (R.ofQ 1) + -(ofR (R.ofQ 0) * X)) (ofR (R.ofQ 0)) :=
   ⟨RE.eqv [X.re, X.im]
     (e1 := (.add (.add (.const 1) (.neg (.const 1))) (.neg (.add (.mul (.const 0) (.var 0)) (.neg (.mul (.const 0) (.var 1)))))))
@@ -238,7 +339,7 @@ theorem vp_sig {x a b s : Q} (hσ : Q.Le (mq sig0) (x + x)) :
   R.le_trans (R.ofQ_le hσ) (R.le_of_eqv (R.eqv_symm R.ofQ_add))
 
 theorem vp_ZH {x a b s : Q} (hσ : Q.Le (mq sig0) (x + x)) : ZHalf 0 (vp x a b (R.ofQ s) + vp x a b (R.ofQ s)) :=
-  R.le_trans (R.le_trans (R.le_of_eqv R.ofQ_add) (R.ofQ_le (by unfold Q.Le mq ofInt invSucc sig0 zμ; decide)))
+  R.le_trans (R.le_trans (R.le_of_eqv R.ofQ_add) (R.ofQ_le (by unfold Q.Le mq ofInt invSucc sig0; decide)))
     (vp_sig hσ)
 
 theorem vp_zLD {r : Rct} {M : Nat} (hM : r.Bd M) {k : Nat} (h14 : Q.Le (invSucc 3) r.x2)
