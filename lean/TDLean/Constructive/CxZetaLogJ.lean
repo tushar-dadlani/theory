@@ -277,40 +277,59 @@ theorem bpm_F (T : Nat) : bpm (zF T) (T + 6) ≤ 2 * lg2N (T + 8) + 2 * lg2N (lg
   have s := lg_self (lg2N (T + 8))
   omega
 
-theorem zKlo_eq (T : Nat) : zKlo T = 40 * (bpm (zF T) (T + 6) + bpL1 (zK 7) (T + 6) + 2) + 2 * bpB (zK 7) (T + 6) + 11 +
+theorem zKlo_eq (T : Nat) : zKlo T = 40 * (bpm (zF T) (T + 6) + 10 * ((zL1 T + 26) / 27) + 2) + 2 * zB0 T + 11 +
     lg2N (T + 1 + 2 + 1) := rfl
-theorem zB0_eq (T : Nat) : zB0 T = bpB (zK 7) (T + 6) := rfl
+
+/-- `B ≤ 44 + 6 lg X` (W664 budget). -/
+theorem zB0_le (T : Nat) : zB0 T ≤ 44 + 6 * lg2N (bpX (T + 6)) := by
+  show 3 * lg2N (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (bpX (T + 6) * bpX (T + 6))) - 1 ≤ _
+  have h1 := lg2N_mul (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2)) (bpX (T + 6) * bpX (T + 6))
+  have h2 := lg2N_mul (bpX (T + 6)) (bpX (T + 6))
+  have c : lg2N (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2)) ≤ 14 := lg_lt (k := 13) (by decide)
+  omega
+
+/-- `L₁ ≤ 18 + 2 lg X + 11 B`. -/
+theorem zL1_le (T : Nat) : zL1 T ≤ 18 + 2 * lg2N (bpX (T + 6)) + 11 * zB0 T := by
+  show lg2N (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (bpX (T + 6) * bpX (T + 6)) * 1200 ^ zB0 T) ≤ _
+  have h1 := lg2N_mul (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (bpX (T + 6) * bpX (T + 6))) (1200 ^ zB0 T)
+  have h2 := lg2N_mul (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2))) (bpX (T + 6) * bpX (T + 6))
+  have h4 := lg2N_mul (bpX (T + 6)) (bpX (T + 6))
+  have h6 := lg2N_pow 1200 (zB0 T)
+  have c : lg2N (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2))) ≤ 15 := lg_lt (k := 14) (by decide)
+  have c12 : lg2N 1200 ≤ 11 := lg_lt (k := 10) (by decide)
+  have h7 : zB0 T * lg2N 1200 ≤ zB0 T * 11 := Nat.mul_le_mul_left _ c12
+  generalize zB0 T = B at *
+  omega
 
 set_option maxRecDepth 20000 in
-/-- **`lg zUB² + 2B + K_lo ≤ K_J · L`** with `K_J = 66774 + 20 lg lg c ≈ 6.7·10⁴` (`lg lg c = 20`; the closed
+/-- **`lg zUB² + 2B + K_lo ≤ K_J · L`** with `K_J = 17866 + 20 lg lg c ≈ 1.8·10⁴` (W664; `lg lg c = 20`; the closed
   constant `c` is never unfolded: the kernel would try to evaluate it). -/
 theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤
-    (66774 + 20 * lg2N (lg2N (bpA_polyB (zK 7)).c)) * lg2N (T + 8) := by
+    (17866 + 20 * lg2N (lg2N (bpA_polyB (zK 7)).c)) * lg2N (T + 8) := by
   have hU := lg_zUB7 T
   have x := lg_bpX T
-  have hB := bpB_le (zK 7) (T + 6)
-  have hL1 := bpL1_le (zK 7) (T + 6)
+  have hB := zB0_le T
+  have hL1 := zL1_le T
   have hm := bpm_F T
-  have c40 : lg2N (2 * zK 7 + 2) ≤ 6 := lg_lt (k := 5) (by decide)
   have l4 : lg2N (T + 1 + 2 + 1) ≤ lg2N (T + 8) := lg2N_mono (by omega)
   have hL := lg_T8 T
-  rw [zKlo_eq, zB0_eq]
+  rw [zKlo_eq]
   generalize lg2N (lg2N (bpA_polyB (zK 7)).c) = q at *
   have k := Nat.mul_le_mul_left q hL
-  have e : (66774 + 20 * q) * lg2N (T + 8) = 66774 * lg2N (T + 8) + 20 * (q * lg2N (T + 8)) := by
+  have e : (17866 + 20 * q) * lg2N (T + 8) = 17866 * lg2N (T + 8) + 20 * (q * lg2N (T + 8)) := by
     rw [Nat.add_mul, Nat.mul_assoc]
   rw [e]
   generalize q * lg2N (T + 8) = P at k ⊢
   generalize lg2N (zUB T * zUB T) = u at *
   generalize bpm (zF T) (T + 6) = mm at *
-  generalize bpL1 (zK 7) (T + 6) = LL at *
-  generalize bpB (zK 7) (T + 6) = BB at *
+  generalize zL1 T = LL at *
+  generalize zB0 T = BB at *
   generalize lg2N (bpX (T + 6)) = xx at *
-  generalize lg2N (2 * zK 7 + 2) = gg at *
   generalize lg2N (T + 1 + 2 + 1) = l4' at *
   generalize lg2N (T + 8) = L at *
-  have hB' : BB ≤ 80 * L + 240 := by omega
-  have hL1' : LL ≤ 896 * L + 2691 := by omega
+  have hB' : BB ≤ 48 * L + 140 := by omega
+  have hL1' : LL ≤ 544 * L + 1590 := by omega
+  have hLl : 10 * ((LL + 26) / 27) ≤ 202 * L + 599 := by omega
   clear hB hL1 x
   omega
 
@@ -361,7 +380,7 @@ theorem logint_fin {I : R} {u B Klo K L : Nat}
     refine Q.le_of_le_of_eqv ?_ (Q.mul_respects (Q.eqv_refl _) (Q.eqv_symm ed))
     unfold Q.Le s17 invSucc mq ofInt; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; omega
 
-/-- **`|∫ log |ζ|| ≤ K_J lg(T + 8) · 6/5` on the lines of `zC_line`**, `K_J = 66774 + 20 lg lg c ≈ 6.7·10⁴` (W663; W662 had `188866`, was
+/-- **`|∫ log |ζ|| ≤ K_J lg(T + 8) · 6/5` on the lines of `zC_line`**, `K_J = 17866 + 20 lg lg c ≈ 1.8·10⁴` (W664; W663 had `66774`, W662 `188866`, was
   `128 + 2e + 2 lg c ≈ 2.7·10⁶`): the statement of `Cx.zeta_logint_log` with the Jensen constant. -/
 theorem zeta_logint_logJ : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
     (∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x))) ∧
@@ -369,7 +388,7 @@ theorem zeta_logint_logJ : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, �
     ∀ {M : Nat} (hM1 : Q.Le (Q.abs (invSucc 1)) (mq M)) (hM2 : Q.Le (Q.abs s17) (mq M)) {ω : Nat → Nat}
       (hU : R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)) M ω),
       R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (K * lg2N (T + 8)) * Q.abs (s17 - invSucc 1))) :=
-  ⟨66774 + 20 * lg2N (lg2N (bpA_polyB (zK 7)).c), fun T hT => by
+  ⟨17866 + 20 * lg2N (lg2N (bpA_polyB (zK 7)).c), fun T hT => by
     obtain ⟨iy, hiy, hl, hU, -⟩ := zeta_logint T hT
     exact ⟨iy, hiy, hl, hU, fun {M} hM1 hM2 {ω} hU' => logint_fin (zeta_int_lo hT hiy hl hM1 hM2 hU')
       (zeta_int_hi hT hiy hl hM1 hM2 hU') (zKJ_spec T)⟩⟩
