@@ -1,0 +1,506 @@
+/-
+  TDLean.Constructive.CxZetaJensen -- **W661b: `∫ log |ζ|` along the side, bounded below by Jensen** (practical Turing
+  constants, part 11: the Jensen route, step 4b).
+
+  The `ζ` instance of `Cx.near_int_fac`, on the lines of `zC_line`:
+  * `Cx.holo_pt_exact`: `Cx.holo_pt` without the separation, through `Cx.poly_pt_exact` -- a monic model `p` with
+    `‖κp‖ ≤ X` on `‖v‖ ≤ 4` and `‖κp(0)‖ ≥ 1/(2z+2) − e` has at most `B` near roots and
+    `|Π_{near}(x − a)|² m₀ ½(e^{−C}/4)² ≤ (ρ²)^B |p(x)|²`;
+  * the two rates are kept apart: the centre rate `z₀ = z_K` (`|ζ(9/8 + iT)| ≥ 1/(2z₀+2)`) sets the Jensen budget `B`,
+    `m₀` and `λ₀`, while the model precision `1/A(z_F)` is as fine as the lower bound of `ζ` on the line needs
+    (`z_F = zLB T + z_K`); `B` does not see `z_F`, and `λ₀ = m(z_F) + L₁(z₀)` only through the logarithmic `m`.
+
+  Nothing here uses `Classical.choice`.
+-/
+import TDLean.Constructive.CxNearFac
+import TDLean.Constructive.CxHoloPt
+import TDLean.Constructive.CxZModel
+import TDLean.Constructive.CxZetaLogBd
+import TDLean.Constructive.CxEFRootBd
+
+namespace TDLean.Constructive
+
+open Q
+
+set_option linter.unusedSimpArgs false
+
+namespace Cx
+
+/-- **A monic model against its near roots, exactly**: `Cx.holo_pt` through `Cx.poly_pt_exact`, with the sample bound
+  `‖κ p‖ ≤ X` on `‖v‖ ≤ 4` and the centre `‖κ p(0)‖ ≥ 1/(2z+2) − e` as hypotheses. -/
+theorem holo_pt_exact {p : List Cx} {n : Nat} (hlen : p.length = n + 1)
+    (hlead : Eqv (pcoef p n) (ofR (R.ofQ 1))) {Kη z Xb Ee B m K w L0 : Nat}
+    (hup : ∀ v, R.Le (norm v) (R.ofQ (mq 4)) → R.Le (norm (ofR (R.ofQ (invSucc Kη)) * peval p v)) (R.ofQ (mq Xb)))
+    (hc0 : R.Le (R.ofQ (invSucc (2 * z + 1)) + -R.ofQ (invSucc Ee))
+      (norm (ofR (R.ofQ (invSucc Kη)) * peval p (ofR (R.ofQ 0)))))
+    (hE : 2 * (2 * z + 2) ≤ Ee + 1)
+    (hBn : 8 * (2 * z + 2) * (2 * z + 2) * (Xb * Xb) * 3 ^ (B + 1) + 1 ≤ 4 ^ (B + 1))
+    (hM : n + 1 ≤ 2 ^ m) (hKw : K + 1 = 7 * w) (hw : 3 * (n * (4 * eB (9 + 1))) ≤ 2 ^ w) (hK : 2 * K < 2 ^ m)
+    (hlamN : 16 * ((2 * z + 2) * (2 * z + 2)) * (Xb * Xb) * 1200 ^ B * 4 ^ m ≤ 49 ^ B * 4 ^ L0) :
+    ((pfactor n p hlen hlead).1.filter (nearB 15 τc)).length ≤ B ∧
+    ∀ x : Cx, R.Le (norm x) (R.ofQ q910 * R.ofQ 1) → R.Le (R.ofQ (mq 2) * normSq x) (R.ofQ q910 * R.ofQ q910 * R.ofQ cfc) →
+      R.Le (normSq (prodLin ((pfactor n p hlen hlead).1.filter (nearB 15 τc)) x) *
+          (R.ofQ (m0c z Kη) * zκ (R.ofQ (mq L0)) 9))
+        (R.pw (R.ofQ ρc * R.ofQ ρc) B * normSq (peval p x)) := by
+  -- the samples
+  have hMb : ∀ jj, jj < 2 ^ m → R.Le (normSq (peval p (ofR (R.ofQ (mq 2)) * pow (ωm m) jj)))
+      (R.ofQ (mq ((Kη + 1) * Xb * ((Kη + 1) * Xb)))) := fun jj _ => by
+    have hu := norm_ωpt_le m (R.ofQ_le (ofInt_nonneg 2)) jj
+    have hu4 : R.Le (norm (ofR (R.ofQ (mq 2)) * pow (ωm m) jj)) (R.ofQ (mq 4)) := R.le_trans hu (R.le_of_eqv mq22)
+    exact R.le_trans (eta_up (hup _ hu4)) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.mul (.const (mq (Kη + 1))) (.const (mq Xb)))
+      (.mul (.const (mq (Kη + 1))) (.const (mq Xb)))) (e2 := .const (mq ((Kη + 1) * Xb * ((Kη + 1) * Xb))))
+      fun v => by simp only [RE.ev]; qeq))
+  -- the centre
+  have hge := hge_ok z hE
+  have hm0 : R.Le (R.ofQ (m0c z Kη)) (normSq (peval p (ofR (R.ofQ 0)))) :=
+    R.le_trans (hm0r_ok z (Kη := Kη) hE) (eta_low (R.sub_nonneg hge) hc0)
+  exact poly_pt_exact (m := m) (K := K) (nθ := 9) (mq_ := 9) (k := 0) (N := 15) (B := B) (τ := τc) (R1 := mq 2) (ρn := ρc)
+    (Rs := 1) (q := q910) (θ := q910) (c := cfc) (m0 := m0c z Kη) (lam0 := R.ofQ (mq L0))
+    hlen hlead hM (by unfold mq ofInt; decide) (by unfold ρc; decide)
+    (R.ofQ_le (by unfold ρc Q.Le mq ofInt; decide))
+    (by unfold ρc; simp only [add_num, mul_num, neg_num, neg_den, mq, ofInt]; decide)
+    (R.ofQ_le (by unfold ρc Q.Le; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, mq, ofInt]; decide))
+    (cle (a := 1) (b := ρc * ρc) (fun _ => rfl) (fun _ => rfl) (by unfold ρc Q.Le; decide))
+    (cle (a := τc + invSucc 15) (b := ρc * ρc) (fun _ => rfl) (fun _ => rfl) (by unfold τc ρc Q.Le; decide))
+    (cle (a := cfc) (b := τc + -invSucc 15) (fun _ => rfl) (fun _ => rfl) (by unfold τc cfc Q.Le; decide))
+    (by unfold Q.Le; decide)
+    (cle (a := 1 * 1) (b := mq 2 * mq 2) (fun _ => rfl) (fun _ => rfl) (by unfold Q.Le mq ofInt; decide))
+    (by unfold cfc; decide) (by unfold q910; decide)
+    (R.ofQ_le (by unfold cfc Q.Le invSucc; decide))
+    (m0c_pos _ _)
+    (R.ofQ_le (ofInt_nonneg _)) hMb hm0
+    (hB_okG z hBn)
+    (by unfold q910 Q.Le; decide)
+    (cle (a := q910 + invSucc 9) (b := 1) (fun _ => rfl) (fun _ => rfl) (by unfold q910 Q.Le; decide))
+    (heps_ok hKw hw)
+    hK
+    (by unfold q910 Q.Le; decide)
+    (cle (a := q910 + invSucc 9) (b := 1) (fun _ => rfl) (fun _ => rfl) (by unfold q910 Q.Le; decide))
+    (cle (a := mq 2 * (1 * 1)) (b := q910 * q910 * cfc) (fun _ => rfl) (fun _ => rfl) (by unfold q910 cfc Q.Le; decide))
+    (R.ofQ_le (ofInt_nonneg _))
+    (hlam_okG z hlamN)
+
+/-! ## The parameters at height `T` -/
+
+/-- The fine precision parameter: `1/A(z_F) ≤ 1/(4 zLB T + 4)`. -/
+abbrev zF (T : Nat) : Nat := zLB T + zK 7
+/-- The Jensen budget, at the centre rate `z_K`. -/
+abbrev zB0 (T : Nat) : Nat := bpB (zK 7) (T + 6)
+/-- `λ₀ = m(z_F) + L₁(z_K)`. -/
+abbrev zL0 (T : Nat) : Nat := bpm (zF T) (T + 6) + bpL1 (zK 7) (T + 6)
+
+/-- The `λ` inequality with the master parameter `m` of another precision. -/
+theorem bp_hlam_m (z S m : Nat) : 16 * ((2 * z + 2) * (2 * z + 2)) * (bpX S * bpX S) * 1200 ^ bpB z S * 4 ^ m ≤
+    49 ^ bpB z S * 4 ^ (m + bpL1 z S) := by
+  have hY := lt_blen (16 * ((2 * z + 2) * (2 * z + 2)) * (bpX S * bpX S) * 1200 ^ bpB z S)
+  unfold bpL1 at *
+  generalize 16 * ((2 * z + 2) * (2 * z + 2)) * (bpX S * bpX S) * 1200 ^ bpB z S = Y at hY ⊢
+  generalize blen Y = L at hY ⊢
+  have h4 : 2 ^ L ≤ 4 ^ L := Nat.pow_le_pow_left (by decide) _
+  have h49 : 1 ≤ 49 ^ bpB z S := Nat.one_le_pow _ _ (by decide)
+  calc Y * 4 ^ m ≤ 4 ^ L * 4 ^ m := Nat.mul_le_mul_right _ (Nat.le_trans (Nat.le_of_lt hY) h4)
+    _ = 1 * 4 ^ (m + L) := by rw [Nat.pow_add]; ring
+    _ ≤ _ := Nat.mul_le_mul_right _ h49
+
+/-- `5/8`. -/
+def qs58 : Q := ⟨5, 8, by decide⟩
+
+/-! ## The segment in the model's coordinates -/
+
+/-- The box of the side: `|Re x| ≤ 5/8`, `|Im x| ≤ 1/4` gives every condition of `Cx.zmodel` and `Cx.holo_pt_exact`. -/
+theorem zbox {T : Nat} (hT : 5 ≤ T) {x : Cx} (habsr : R.Le (R.abs x.re) (R.ofQ qs58))
+    (habsi : R.Le (R.abs x.im) (R.ofQ (invSucc 3))) :
+    R.Le (norm x) (R.ofQ q910 * R.ofQ 1) ∧ R.Le (R.ofQ (mq 2) * normSq x) (R.ofQ q910 * R.ofQ q910 * R.ofQ cfc) ∧
+    R.Le (norm x) (R.ofQ (mq 4)) ∧ R.Le (norm (zcT T + x)) (R.ofQ (mq (T + 6))) ∧
+    R.Le (R.ofQ (invSucc 0)) (norm (zcT T + x + -ofR (R.ofQ 1))) ∧
+    R.Le (R.ofQ 1 + R.ofQ (invSucc 15) + R.ofQ (invSucc 15)) ((zcT T + x).re + R.ofQ (mq 4)) ∧
+    ZStrip 1 (zcT T + x) := by
+  have hn : R.Le (norm x) (R.ofQ (qs58 + invSucc 3)) :=
+    R.le_trans (R.add_le_add habsr habsi) (R.le_of_eqv (R.eqv_symm (ofQ_add' _ _)))
+  have hn0 : R.Le (R.ofQ 0) (R.ofQ (qs58 + invSucc 3)) := R.ofQ_le (by unfold qs58 Q.Le invSucc; decide)
+  have hnorm : R.Le (norm x) (R.ofQ q910 * R.ofQ 1) :=
+    R.le_trans hn (cle (a := qs58 + invSucc 3) (b := q910 * 1) (fun _ => rfl) (fun _ => rfl)
+      (by unfold qs58 q910 Q.Le invSucc; decide))
+  have hnsq : R.Le (R.ofQ (mq 2) * normSq x) (R.ofQ q910 * R.ofQ q910 * R.ofQ cfc) :=
+    R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.le_trans (normSq_le_norm_sq x)
+      (rmul_le2 hn hn hn0 (R.add_nn (R.abs_nonneg _) (R.abs_nonneg _)))))
+      (cle (a := mq 2 * ((qs58 + invSucc 3) * (qs58 + invSucc 3))) (b := q910 * q910 * cfc)
+        (fun _ => rfl) (fun _ => rfl) (by unfold qs58 q910 cfc Q.Le invSucc mq ofInt; decide))
+  have hn4 : R.Le (norm x) (R.ofQ (mq 4)) :=
+    R.le_trans hn (R.ofQ_le (by unfold qs58 Q.Le invSucc mq ofInt; decide))
+  have hS' : R.Le (norm (ctr σc (mq T) + x)) (R.ofQ (mq (T + 6))) := by
+    refine R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (R.add_le_add (R.abs_ofQ_le (c := σc)
+      (by unfold σc Q.abs Q.Le; decide)) (abs_ofQ_mq T)) hn) ?_)
+    refine cle (a := σc + mq T + (qs58 + invSucc 3)) (b := mq (T + 6)) (fun _ => rfl) (fun _ => rfl) ?_
+    unfold qs58 σc Q.Le; simp only [add_num, add_den, mq, ofInt, invSucc]; push_cast; omega
+  have him_lo : R.Le (-R.ofQ (invSucc 3)) x.im := R.le_trans (R.neg_le_neg habsi) (R.neg_abs_le_self' _)
+  have hk' : R.Le (R.ofQ (invSucc 0)) (norm (ctr σc (mq T) + x + -ofR (R.ofQ 1))) := by
+    refine R.le_trans ?_ (R.le_trans (R.le_abs_self' _) (abs_im_le _))
+    show R.Le (R.ofQ (invSucc 0)) (R.ofQ (mq T) + x.im + -R.ofQ 0)
+    refine R.le_trans (cle (a := invSucc 0) (b := mq T + -invSucc 3 + -0) (fun _ => rfl) (fun _ => rfl) ?_)
+      (R.add_le_add (R.add_le_add (R.le_refl _) him_lo) (R.le_refl _))
+    unfold Q.Le; simp only [add_num, add_den, neg_num, neg_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl,
+      show (0 : Q).den = 1 from rfl]; push_cast; omega
+  have hxr1 : R.Le (-R.ofQ qs58) x.re := R.le_trans (R.neg_le_neg habsr) (R.neg_abs_le_self' _)
+  have hre_lo : R.Le (R.ofQ (σc + -qs58)) (ctr σc (mq T) + x).re :=
+    R.le_trans (R.le_of_eqv (ofQ_sub' _ _)) (R.add_le_add (R.le_refl _) hxr1)
+  have hσx : R.Le (R.ofQ 1 + R.ofQ (invSucc 15) + R.ofQ (invSucc 15)) ((ctr σc (mq T) + x).re + R.ofQ (mq 4)) :=
+    R.le_trans (cle (a := 1 + invSucc 15 + invSucc 15) (b := σc + -qs58 + mq 4) (fun _ => rfl) (fun _ => rfl)
+      (by unfold qs58 σc Q.Le invSucc mq ofInt; decide)) (R.add_le_add hre_lo (R.le_refl _))
+  have hs1 : ZStrip 1 (ctr σc (mq T) + x) :=
+    R.le_trans (R.ofQ_le (by unfold qs58 σc Q.Le invSucc; decide)) hre_lo
+  exact ⟨hnorm, hnsq, hn4, hS', hk', hσx, hs1⟩
+
+/-- The offset of the line from `T`. -/
+abbrev zy (T iy : Nat) : Q := yC y0c (2 * zKc T - 1) iy
+
+/-- The segment point `σ + i(T + y)` in the model's coordinates is in the box. -/
+theorem mpt_box {T iy : Nat} (hiy : iy ≤ zKc T) {σ : Q} (hσ1 : Q.Le (invSucc 1) σ) (hσ2 : Q.Le σ s17) :
+    R.Le (R.abs (mpt σc (zy T iy) σ).re) (R.ofQ qs58) ∧
+    R.Le (R.abs (mpt σc (zy T iy) σ).im) (R.ofQ (invSucc 3)) := by
+  refine ⟨abs_btw (a := invSucc 1 + -σc) (b := s17 + -σc) ?_ ?_ (by unfold qs58 σc Q.Le invSucc; decide)
+    (by unfold qs58 σc s17 Q.Le; decide), abs_btw (R.le_refl _) (R.le_refl _) yC_ge (yC_le (zKc_pos T) hiy)⟩
+  · exact R.le_trans (R.le_of_eqv (ofQ_sub' _ _)) (R.add_le_add (R.ofQ_le hσ1) (R.le_refl _))
+  · exact R.le_trans (R.add_le_add (R.ofQ_le hσ2) (R.le_refl _)) (R.le_of_eqv (R.eqv_symm (ofQ_sub' _ _)))
+
+/-- The segment point in the model's coordinates is the point of `Cx.zsp`. -/
+theorem zsp_eqv {T iy : Nat} {σ : Q} (hσ1 : Q.Le (invSucc 1) σ) (hσ2 : Q.Le σ s17) :
+    Eqv (zcT T + mpt σc (zy T iy) σ) (zsp (zHt T iy) (R.ofQ σ)) :=
+  ⟨R.eqv_trans (RE.eqv [] (e1 := .add (.const σc) (.add (.const σ) (.neg (.const σc)))) (e2 := .const σ) fun v => by qringc)
+    (R.eqv_symm (R.clampQ_eqv (R.ofQ_le hσ1) (R.ofQ_le hσ2))), R.ofQ_add⟩
+
+/-- `(s − 1) ζ(s)` along the segment. -/
+abbrev zGs {T iy : Nat} (hT : 5 ≤ T) (hiy : iy ≤ zKc T) (x : R) : Cx :=
+  (zsp (zHt T iy) x + -ofR (R.ofQ 1)) * zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x
+
+/-- **The model along the segment**: `‖(s − 1)ζ(s) − κ p(s − c)‖ ≤ 1/A(z_F)` at the rational points of the side. -/
+theorem zG_model {T iy : Nat} (hT : 5 ≤ T) (hiy : iy ≤ zKc T) {σ : Q} (hσ1 : Q.Le (invSucc 1) σ) (hσ2 : Q.Le σ s17) :
+    R.Le (norm (zGs hT hiy (R.ofQ σ) + -(ofR (R.ofQ (invSucc (bpKη (zF T) (T + 6)))) *
+      peval (zpT (zF T) T) (mpt σc (zy T iy) σ)))) (R.ofQ (invSucc (bpA (zF T) (T + 6) - 1))) := by
+  obtain ⟨hr, hi⟩ := mpt_box hiy hσ1 hσ2
+  obtain ⟨-, -, hn4, hS, hk, hσ, hs1⟩ := zbox hT hr hi
+  have m := zmodel (zF T) T hn4 hS hk hσ
+  have eZ := zsp_eqv (T := T) (iy := iy) hσ1 hσ2
+  exact R.le_of_eqv_of_le (norm_respects (add_respects (mul_respects (add_respects (eqv_symm eZ) (eqv_refl _))
+    (eqv_trans (zetaC_eqv2 (eqv_symm eZ) (zsp_strip _ _) (zsp_norm (zHt_abs hT hiy) _) (zsp_apart (zHt_ge hT) _) hs1 hS
+      ⟨0, hk⟩) (zetaE_eqv_zetaC hs1 hS ⟨0, hk⟩ _))) (eqv_refl _))) m
+
+/-- The box `‖v‖ ≤ 4` around the centre `9/8 + iT` (`T ≥ 5`): the conditions of `Cx.zmodel` and of `Cx.zetaE_bd`. -/
+theorem zbox4 {T : Nat} (hT : 5 ≤ T) {v : Cx} (hv : R.Le (norm v) (R.ofQ (mq 4))) :
+    R.Le (norm (zcT T + v)) (R.ofQ (mq (T + 6))) ∧ R.Le (R.ofQ (invSucc 0)) (norm (zcT T + v + -ofR (R.ofQ 1))) ∧
+    R.Le (R.ofQ 1 + R.ofQ (invSucc 15) + R.ofQ (invSucc 15)) ((zcT T + v).re + R.ofQ (mq 4)) ∧
+    R.Le (R.ofQ 1 + R.ofQ (invSucc 15)) ((zcT T + v).re + R.ofQ (mq 4)) := by
+  have hS : R.Le (norm (ctr σc (mq T) + v)) (R.ofQ (mq (T + 6))) := by
+    refine R.le_trans (box_norm hv) (R.le_trans (R.add_le_add (R.add_le_add (R.abs_ofQ_le (c := σc)
+      (by unfold σc Q.abs Q.Le; decide)) (abs_ofQ_mq T)) (R.le_refl _)) ?_)
+    refine cle (a := σc + mq T + mq 4) (b := mq (T + 6)) (fun _ => rfl) (fun _ => rfl) ?_
+    unfold σc Q.Le; simp only [add_num, add_den, mq, ofInt]; push_cast; omega
+  have hk : R.Le (R.ofQ (invSucc 0)) (norm (ctr σc (mq T) + v + -ofR (R.ofQ 1))) :=
+    box_im hv (cle (a := 1 + mq 4) (b := mq T) (fun _ => rfl) (fun _ => rfl) (by
+      unfold Q.Le; simp only [add_num, add_den, mq, ofInt, show (1 : Q).num = 1 from rfl,
+        show (1 : Q).den = 1 from rfl]; push_cast; omega))
+  have hσ : R.Le (R.ofQ 1 + R.ofQ (invSucc 15) + R.ofQ (invSucc 15)) ((ctr σc (mq T) + v).re + R.ofQ (mq 4)) :=
+    R.le_trans (cle (a := 1 + invSucc 15 + invSucc 15) (b := σc + -mq 4 + mq 4) (fun _ => rfl) (fun _ => rfl)
+      (by unfold σc Q.Le invSucc mq ofInt; decide)) (R.add_le_add (box_re hv) (R.le_refl _))
+  have hσ' : R.Le (R.ofQ 1 + R.ofQ (invSucc 15)) ((ctr σc (mq T) + v).re + R.ofQ (mq 4)) :=
+    R.le_trans (cle (a := 1 + invSucc 15) (b := σc + -mq 4 + mq 4) (fun _ => rfl) (fun _ => rfl)
+      (by unfold σc Q.Le invSucc mq ofInt; decide)) (R.add_le_add (box_re hv) (R.le_refl _))
+  exact ⟨hS, hk, hσ, hσ'⟩
+
+/-- **The samples**: `‖κ p(v)‖ ≤ X = (S+1) z_EB(S) + 1` on `‖v‖ ≤ 4`, at any precision `z`. -/
+theorem zmodel_up (z : Nat) {T : Nat} (hT : 5 ≤ T) {v : Cx} (hv : R.Le (norm v) (R.ofQ (mq 4))) :
+    R.Le (norm (ofR (R.ofQ (invSucc (bpKη z (T + 6)))) * peval (zpT z T) v)) (R.ofQ (mq (bpX (T + 6)))) := by
+  obtain ⟨hS, hk, hσ, hσ'⟩ := zbox4 hT hv
+  have m := zmodel z T hv hS hk hσ
+  have e := zetaE_indep (N0 := T + 6) (N0' := bpN0 z (T + 6)) (bp_hN0 z (T + 6)) ⟨0, hk⟩
+    (emtail_dbound hS hk (Nat.le_refl _) hσ') (emtail_dbound hS hk (Nat.add_le_add_right (bp_hN0 z (T + 6)) 2) hσ')
+  have hz := R.le_of_eqv_of_le (norm_respects (eqv_symm e)) (zetaE_bd (N0 := T + 6) hS hk hσ' (Nat.le_refl _))
+  have hG := R.le_trans (norm_mul_le _ _) (R.le_of_le_of_eqv (rmul_le2 (norm_sm1_le hS) hz (R.ofQ_le (ofInt_nonneg _))
+    (norm_nonneg _)) (lq_mul_eqv _ _))
+  refine R.le_trans (le_add_sub m) (R.le_trans (R.add_le_add hG (R.ofQ_le (invSucc_le_one _))) (R.le_of_eqv ?_))
+  unfold bpX
+  exact RE.eqv [] (e1 := .add (.const (mq ((T + 6 + 1) * zEB (T + 6) 0 15 (T + 6)))) (.const 1))
+    (e2 := .const (mq ((T + 6 + 1) * zEB (T + 6) 0 15 (T + 6) + 1))) fun v => by
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, show (1 : Q).num = 1 from rfl,
+        show (1 : Q).den = 1 from rfl]; push_cast; ring
+
+theorem q1_le_mqT {T : Nat} (hT : 5 ≤ T) : Q.Le 1 (mq T) := by
+  unfold Q.Le; simp only [mq, ofInt, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; omega
+
+/-- **The centre**: `‖κ p(0)‖ ≥ 1/(2z_K + 2) − 1/A(z)`, at any precision `z`. -/
+theorem zmodel_c0 (z : Nat) {T : Nat} (hT : 5 ≤ T) :
+    R.Le (R.ofQ (invSucc (2 * zK 7 + 1)) + -R.ofQ (invSucc (bpA z (T + 6) - 1)))
+      (norm (ofR (R.ofQ (invSucc (bpKη z (T + 6)))) * peval (zpT z T) (ofR (R.ofQ 0)))) := by
+  have hu0 : R.Le (norm (ofR (R.ofQ 0))) (R.ofQ (mq 4)) :=
+    R.le_of_eqv_of_le (R.eqv_trans (norm_ofR _) (R.abs_of_nonneg (R.le_refl _))) (R.ofQ_le (ofInt_nonneg _))
+  obtain ⟨hS, hk, hσ, hσ'⟩ := zbox4 hT hu0
+  have m := zmodel z T hu0 hS hk hσ
+  have hc := zetaE_centre_low (σ := σc) (T0 := mq T) (N0 := bpN0 z (T + 6))
+    (cle (a := 1 + invSucc 7) (b := σc) (fun _ => rfl) (fun _ => rfl) (by unfold σc Q.Le; decide))
+    (R.ofQ_le (q1_le_mqT hT)) hS hk (Nat.add_le_add_right (bp_hN0 z (T + 6)) 2) hσ'
+  exact R.le_trans (R.add_le_add hc (R.le_refl _)) (sub_le_norm (R.le_of_eqv_of_le (nsub_comm _ _) m))
+
+/-- `‖x‖ ≥ 1`, `‖y‖ ≥ 1/(c+1)` give `‖xy‖ ≥ 1/(2c+2)` (`ℓ¹` norms). -/
+theorem norm_mul_ge1 {x y : Cx} {c : Nat} (hx : R.Le (R.ofQ (invSucc 0)) (norm x))
+    (hy : R.Le (R.ofQ (invSucc c)) (norm y)) : R.Le (R.ofQ (invSucc (2 * c + 1))) (norm (x * y)) := by
+  have h1 := rmul_le2 (normSq_low hx) (normSq_low hy) (normSq_nn _) (R.ofQ_le (invSucc_nonneg _))
+  have h2 : R.Le (R.ofQ (invSucc (2 * c + 1)) * R.ofQ (invSucc (2 * c + 1))) (norm (x * y) * norm (x * y)) := by
+    refine R.le_trans (R.le_of_eqv ?_) (R.le_trans h1 (R.le_trans (R.le_of_eqv (R.eqv_symm (normSq_mul _ _)))
+      (normSq_le_norm_sq _)))
+    refine RE.eqv [] (e1 := .mul (.const (invSucc (2 * c + 1))) (.const (invSucc (2 * c + 1))))
+      (e2 := .mul (.const (invSucc (c2i 0))) (.const (invSucc (c2i c)))) fun v => ?_
+    simp only [RE.ev]; unfold Q.Eqv c2i invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  exact R.ge_of_sq_ge_q (by show (0 : Int) < 1; decide) (norm_nonneg _) h2
+
+section Side
+variable {T iy : Nat} (hT : 5 ≤ T) (hiy : iy ≤ zKc T)
+
+include hT hiy in
+/-- **`(s − 1)ζ` is bounded below on the line** by half the bound of `ζ`. -/
+theorem zGs_low (hl : ∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x)))
+    (x : R) : R.Le (R.ofQ (invSucc (2 * zLB T + 1))) (norm (zGs hT hiy x)) :=
+  norm_mul_ge1 (zsp_far (zHt_ge hT) x) (hl x)
+
+include hT hiy in
+/-- **`|(s − 1)ζ|² ≤ (T + 4)² |ζ|²`** on the segment. -/
+theorem zGs_fac (x : R) : R.Le (normSq (zGs hT hiy x))
+    (R.ofQ (mq ((T + 1 + 2 + 1) * (T + 1 + 2 + 1))) * normSq (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x)) := by
+  have hn := norm_sm1_le (zsp_norm (zHt_abs hT hiy) x)
+  have h1 : R.Le (normSq (zsp (zHt T iy) x + -ofR (R.ofQ 1))) (R.ofQ (mq ((T + 1 + 2 + 1) * (T + 1 + 2 + 1)))) :=
+    R.le_trans (normSq_le_norm_sq _) (R.le_of_le_of_eqv (rmul_le2 hn hn (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _))
+      (lq_mul_eqv _ _))
+  exact R.le_of_eqv_of_le (normSq_mul _ _) (R.mul_le_mul_nonneg h1 (normSq_nn _))
+
+end Side
+
+/-! ## The near/far bound at height `T`, and the explicit constants -/
+
+theorem zp_len (z T : Nat) : (zpT z T).length = bpD z (T + 6) + 3 + 1 := by
+  show (mon _ _).length = _; rw [mon_length, gpoly_length]
+
+theorem zp_lead (z T : Nat) : Eqv (pcoef (zpT z T) (bpD z (T + 6) + 3)) (ofR (R.ofQ 1)) := by
+  have h := mon_lead (bpKη z (T + 6)) (gpoly (zcT T) (bpN0 z (T + 6)) (bpD z (T + 6)))
+  rw [gpoly_length] at h; exact h
+
+/-- **The model of `(s − 1)ζ` at height `T` against its near roots**: at most `B = B(z_K)` near roots, and
+  `|Π_{near}(x − a)|² m₀ ½(e^{−C}/4)² ≤ (ρ²)^B |p(x)|²` on the side's box, with the precision `1/A(z_F)`. -/
+theorem zjensen_pt {T : Nat} (hT : 5 ≤ T) :
+    ((pfactor _ (zpT (zF T) T) (zp_len _ T) (zp_lead _ T)).1.filter (nearB 15 τc)).length ≤ zB0 T ∧
+    ∀ x : Cx, R.Le (norm x) (R.ofQ q910 * R.ofQ 1) → R.Le (R.ofQ (mq 2) * normSq x) (R.ofQ q910 * R.ofQ q910 * R.ofQ cfc) →
+      R.Le (normSq (prodLin ((pfactor _ (zpT (zF T) T) (zp_len _ T) (zp_lead _ T)).1.filter (nearB 15 τc)) x) *
+          (R.ofQ (m0c (zK 7) (bpKη (zF T) (T + 6))) * zκ (R.ofQ (mq (zL0 T))) 9))
+        (R.pw (R.ofQ ρc * R.ofQ ρc) (zB0 T) * normSq (peval (zpT (zF T) T) x)) := by
+  have hE : 2 * (2 * zK 7 + 2) ≤ bpA (zF T) (T + 6) - 1 + 1 := by
+    have h1 := bpA_ge (zF T) (T + 6); have h2 := bpA_succ (zF T) (T + 6)
+    have h3 : zF T = zLB T + zK 7 := rfl
+    omega
+  exact holo_pt_exact (zp_len _ T) (zp_lead _ T) (Kη := bpKη (zF T) (T + 6)) (z := zK 7) (Xb := bpX (T + 6))
+    (Ee := bpA (zF T) (T + 6) - 1) (B := zB0 T) (m := bpm (zF T) (T + 6)) (K := bpK (zF T) (T + 6))
+    (w := bpw (zF T) (T + 6)) (L0 := zL0 T)
+    (fun v hv => zmodel_up (zF T) hT hv) (zmodel_c0 (zF T) hT) hE (bp_hB (zK 7) (T + 6)) (bp_hM _ _) (bp_hKw _ _)
+    (bp_hw _ _) (bp_hK _ _) (bp_hlam_m (zK 7) (T + 6) _)
+
+/-- Every root of `pfactor` is within `4(pBd p + 1) + 1` of a point of norm `≤ 1`. -/
+theorem roots_W {n : Nat} {p : List Cx} (hlen : p.length = n + 1) (hlead : Eqv (pcoef p n) (ofR (R.ofQ 1))) {x : Cx}
+    (hx : R.Le (norm x) (R.ofQ 1)) : ∀ b, b ∈ (pfactor n p hlen hlead).1 →
+      R.Le (normSq (x + -b)) (R.ofQ (mq ((4 * (pBd p + 1) + 1) * (4 * (pBd p + 1) + 1)))) := fun b hb => by
+  have h1 := pfactor_le hlen hlead b hb
+  have h2 : R.Le (norm (x + -b)) (R.ofQ (mq (4 * (pBd p + 1) + 1))) :=
+    R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hx (R.le_of_eqv_of_le (norm_neg _) h1)) (R.le_of_eqv
+      (RE.eqv [] (e1 := .add (.const 1) (.const (mq (4 * (pBd p + 1))))) (e2 := .const (mq (4 * (pBd p + 1) + 1)))
+        fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt,
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)))
+  exact R.le_trans (normSq_le_norm_sq _) (R.le_of_le_of_eqv (rmul_le2 h2 h2 (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _))
+    (lq_mul_eqv _ _))
+
+/-- The separation radius: `ρ = 1/(8(c+1)²P + 1)` has `ρ² P ≤ ½ (1/(2c+2))²`. -/
+theorem qrho (c P : Nat) (hP : 1 ≤ P) :
+    Q.Le (invSucc (8 * (c + 1) * (c + 1) * P) * invSucc (8 * (c + 1) * (c + 1) * P) * mq P)
+      (invSucc 1 * (invSucc (2 * c + 1) * invSucc (2 * c + 1))) := by
+  have h : P * (2 * ((2 * c + 1 + 1) * (2 * c + 1 + 1))) ≤
+      (8 * (c + 1) * (c + 1) * P + 1) * (8 * (c + 1) * (c + 1) * P + 1) := by
+    have e : P * (2 * ((2 * c + 1 + 1) * (2 * c + 1 + 1))) = 8 * (c + 1) * (c + 1) * P := by ring
+    rw [e]; exact Nat.le_trans (Nat.le_succ _) (Nat.le_mul_of_pos_right _ (Nat.succ_pos _))
+  have h' := Int.ofNat_le.mpr h
+  unfold Q.Le invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast at h' ⊢
+  ring_nf at h' ⊢; exact h'
+
+/-- **The separation inequality of `Cx.near_int_fac`** for `ρ = 1/(8(c+1)²W^n + 1)`, `ε ≤ 1/(2c+2)`. -/
+theorem hrho_ok {cg E len W : Nat} (hW : 1 ≤ W) (hE : 2 * cg + 1 ≤ E) :
+    R.Le (R.ofQ (invSucc (8 * (cg + 1) * (cg + 1) * W ^ len)) * R.ofQ (invSucc (8 * (cg + 1) * (cg + 1) * W ^ len)) *
+        R.pw (R.ofQ (mq W)) len)
+      (R.ofQ (invSucc 1) * ((R.ofQ (invSucc cg) + -R.ofQ (invSucc E)) * (R.ofQ (invSucc cg) + -R.ofQ (invSucc E)))) := by
+  have hd : R.Le (R.ofQ (invSucc (2 * cg + 1))) (R.ofQ (invSucc cg) + -R.ofQ (invSucc E)) := by
+    refine R.le_trans (R.le_of_eqv ?_) (R.add_le_add (R.le_refl _) (R.neg_le_neg (R.ofQ_le (invSucc_anti hE))))
+    refine RE.eqv [] (e1 := .const (invSucc (2 * cg + 1))) (e2 := .add (.const (invSucc cg)) (.neg (.const (invSucc (2 * cg + 1)))))
+      fun v => ?_
+    simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  have hd0 : R.Le (R.ofQ 0) (R.ofQ (invSucc (2 * cg + 1))) := R.ofQ_le (invSucc_nonneg _)
+  have hq := qrho cg (W ^ len) (Nat.one_le_pow _ _ hW)
+  refine R.le_trans (R.le_of_eqv ?_) (R.le_trans (R.ofQ_le hq) (R.le_trans (R.le_of_eqv ?_)
+    (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) (rmul_le2 hd hd (R.le_trans hd0 hd) hd0))))
+  · refine R.eqv_trans (R.mul_respects (R.eqv_refl _) (R.eqv_symm (mq_pow W len))) ?_
+    exact RE.eqv [] (e1 := .mul (.mul (.const (invSucc (8 * (cg + 1) * (cg + 1) * W ^ len)))
+      (.const (invSucc (8 * (cg + 1) * (cg + 1) * W ^ len)))) (.const (mq (W ^ len))))
+      (e2 := .const (invSucc (8 * (cg + 1) * (cg + 1) * W ^ len) * invSucc (8 * (cg + 1) * (cg + 1) * W ^ len) *
+        mq (W ^ len))) fun _ => Q.eqv_refl _
+  · exact RE.eqv [] (e1 := .const (invSucc 1 * (invSucc (2 * cg + 1) * invSucc (2 * cg + 1))))
+      (e2 := .mul (.const (invSucc 1)) (.mul (.const (invSucc (2 * cg + 1))) (.const (invSucc (2 * cg + 1)))))
+      fun _ => Q.eqv_refl _
+
+theorem neg_le_absR (u : R) : R.Le (-u) (R.abs u) :=
+  R.le_trans (R.neg_le_neg (R.neg_abs_le_self' u)) (R.le_of_eqv (RE.eqv [R.abs u] (e1 := .neg (.neg (.var 0)))
+    (e2 := .var 0) fun v => by qringc))
+
+/-- **The readings of the near roots** are within `5` of `0`: `|9/8 + Re a|ₙ ≤ 5` for `|a|² ≤ ρ²`. -/
+theorem qr_le5 {a : Cx} (N : Nat) (ha : R.Le (normSq a) (R.ofQ ρc * R.ofQ ρc)) : Q.Le (Q.abs (qr σc N a)) (mq 5) := by
+  have h4 : R.Le (R.abs a.re * R.abs a.re) (R.ofQ (mq 2) * R.ofQ (mq 2)) :=
+    R.le_of_eqv_of_le (abs_sq_eqv _) (R.le_trans (re_sq_le_ns a) (R.le_trans ha (R.le_trans rho_sq_le
+      (R.le_trans (mq_cast_le (by decide : 3 ≤ 4)) (R.le_of_eqv (R.eqv_symm mq22))))))
+  have h2 : R.Le (R.abs a.re) (R.ofQ (mq 2)) := R.le_of_sq_le_q (by show (0 : Int) < 2; decide) (R.abs_nonneg _) h4
+  have hs1 : R.Le (R.abs (a.re + -R.ofQ (a.re.seq N))) (R.ofQ 1) :=
+    R.le_trans (abs_seq_le' a.re N) (R.ofQ_le (invSucc_le_one N))
+  have up : R.Le (R.ofQ (qr σc N a)) (R.ofQ (mq 5)) := by
+    refine R.le_trans (R.le_of_eqv (RE.eqv [a.re] (e1 := .const (σc + a.re.seq N))
+      (e2 := .add (.const σc) (.add (.var 0) (.neg (.add (.var 0) (.neg (.const (a.re.seq N))))))) fun v => by qringc))
+      (R.le_trans (R.add_le_add (R.le_refl _) (R.add_le_add (R.le_trans (R.le_abs_self' _) h2)
+        (R.le_trans (neg_le_absR _) hs1))) ?_)
+    exact cle (a := σc + (mq 2 + 1)) (b := mq 5) (fun _ => rfl) (fun _ => rfl) (by unfold σc Q.Le mq ofInt; decide)
+  have lo : R.Le (-R.ofQ (qr σc N a)) (R.ofQ (mq 5)) := by
+    refine R.le_trans (R.le_of_eqv (RE.eqv [a.re] (e1 := .neg (.const (σc + a.re.seq N)))
+      (e2 := .add (.neg (.const σc)) (.add (.neg (.var 0)) (.add (.var 0) (.neg (.const (a.re.seq N)))))) fun v => by qringc))
+      (R.le_trans (R.add_le_add (R.le_refl _) (R.add_le_add (R.le_trans (neg_le_absR _) h2)
+        (R.le_trans (R.le_abs_self' _) hs1))) ?_)
+    exact cle (a := -σc + (mq 2 + 1)) (b := mq 5) (fun _ => rfl) (fun _ => rfl) (by unfold σc Q.Le mq ofInt; decide)
+  exact R.ofQ_le_reflect (R.le_of_eqv_of_le (R.eqv_symm (R.abs_ofQ_eqv _)) (R.abs_le_of_both up lo))
+
+/-- `e^{−(80(L₀+2) + 2B + 22)} ≤ κ² m₀ ½(e^{−C}/4)² · ⅛ · 4^{−B}` at the centre rate `z_K` (`C = 40(L₀+2)`). -/
+theorem hk_ok (Kη L0 B : Nat) :
+    R.Le (R.exp (-R.ofQ (mq (80 * (L0 + 2) + 2 * B + 22))))
+      (R.ofQ (invSucc Kη * invSucc Kη) * (R.ofQ (m0c (zK 7) Kη) * zκ (R.ofQ (mq L0)) 9) * R.ofQ (invSucc 7) *
+        R.pw (R.ofQ (invSucc 3)) B) := by
+  have hx : R.Eqv ((R.ofQ (mq 4) * (R.ofQ (mq L0) + R.ofQ 2)) * R.ofQ (mq (9 + 1))) (R.ofQ (mq (40 * (L0 + 2)))) :=
+    RE.eqv [] (e1 := .mul (.mul (.const (mq 4)) (.add (.const (mq L0)) (.const 2))) (.const (mq (9 + 1))))
+      (e2 := .const (mq (40 * (L0 + 2)))) fun v => by
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
+          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+  have eX := R.exp_respects (R.neg_respects hx)
+  have eL : R.Eqv (R.exp (-R.ofQ (mq (80 * (L0 + 2) + 2 * B + 22))))
+      ((R.exp (-R.ofQ (mq (40 * (L0 + 2)))) * R.exp (-R.ofQ (mq (40 * (L0 + 2))))) *
+        (R.exp (-R.ofQ (mq (2 * B))) * R.exp (-R.ofQ (mq 22)))) := by
+    refine R.eqv_trans (R.exp_respects (RE.eqv [] (e1 := .neg (.const (mq (80 * (L0 + 2) + 2 * B + 22))))
+      (e2 := .add (.add (.neg (.const (mq (40 * (L0 + 2))))) (.neg (.const (mq (40 * (L0 + 2))))))
+        (.add (.neg (.const (mq (2 * B)))) (.neg (.const (mq 22))))) fun v => by
+          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mq, ofInt]; push_cast; ring)) ?_
+    exact R.eqv_trans (R.exp_add _ _) (R.mul_respects (R.exp_add _ _) (R.exp_add _ _))
+  have e4 : 2 ^ (2 * B) = (3 + 1) ^ B := by rw [Nat.pow_mul]
+  have h2B : R.Le (R.exp (-R.ofQ (mq (2 * B)))) (R.pw (R.ofQ (invSucc 3)) B) := by
+    refine R.le_trans (R.exp_neg_le_pow2 (2 * B)) (R.le_of_eqv ?_)
+    rw [e4]; exact R.eqv_symm (inv_pow 3 B)
+  have h22 : R.Le (R.exp (-R.ofQ (mq 22))) (R.ofQ (invSucc 3276799)) :=
+    R.le_trans (R.exp_neg_le_pow2 22) (R.ofQ_le (invSucc_anti (by decide)))
+  have hE0 := R.exp_nonneg (-R.ofQ (mq (40 * (L0 + 2))))
+  refine R.le_of_eqv_of_le eL (R.le_trans (R.mul_le_mul_left' (R.mul_nonneg hE0 hE0)
+    (rmul_le2 h2B h22 (R.pw_nonneg (R.ofQ_le (invSucc_nonneg 3)) B) (R.exp_nonneg _))) (R.le_of_eqv ?_))
+  refine R.eqv_trans ?_ (R.mul_respects (R.mul_respects (R.mul_respects (R.eqv_refl _) (R.mul_respects (R.eqv_refl _)
+    (R.mul_respects (R.eqv_refl _) (R.mul_respects (R.mul_respects (R.eqv_refl _) (R.eqv_symm eX))
+      (R.mul_respects (R.eqv_refl _) (R.eqv_symm eX)))))) (R.eqv_refl _)) (R.eqv_refl _))
+  refine RE.eqv [R.exp (-R.ofQ (mq (40 * (L0 + 2)))), R.pw (R.ofQ (invSucc 3)) B]
+    (e1 := .mul (.mul (.var 0) (.var 0)) (.mul (.var 1) (.const (invSucc 3276799))))
+    (e2 := .mul (.mul (.mul (.const (invSucc Kη * invSucc Kη)) (.mul (.const (m0c (zK 7) Kη))
+      (.mul (.const (invSucc 1)) (.mul (.mul (.const (invSucc 3)) (.var 0)) (.mul (.const (invSucc 3)) (.var 0))))))
+      (.const (invSucc 7))) (.var 1)) fun v => ?_
+  simp only [RE.ev, m0c]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+
+/-- `(ρ²)^B ≤ e^{2B}`. -/
+theorem hk'_ok (B : Nat) : R.Le (R.pw (R.ofQ ρc * R.ofQ ρc) B) (R.exp (R.ofQ (mq (2 * B)))) := by
+  have h4 : R.Le (R.ofQ ρc * R.ofQ ρc) (R.ofQ (mq 4)) := R.le_trans rho_sq_le (mq_cast_le (by decide))
+  refine R.le_trans (R.pw_mono (R.mul_self_nonneg _) h4 B) (R.le_trans (R.le_of_eqv (R.eqv_symm (mq_pow 4 B))) ?_)
+  have e : 4 ^ B = 2 ^ (2 * B) := by rw [Nat.pow_mul]
+  rw [e]; exact R.pow2_le_exp (2 * B)
+
+/-- `F = n² ≤ e^{2 lg n}`. -/
+theorem hF_ok (n : Nat) : R.Le (R.ofQ (mq (n * n))) (R.exp (R.ofQ (mq (2 * lg2N n)))) := by
+  have hn : n < 2 ^ lg2N n := Nat.lt_log2_self
+  have h : n * n ≤ 2 ^ (2 * lg2N n) := by
+    rw [show 2 * lg2N n = lg2N n + lg2N n by omega, Nat.pow_add]; exact Nat.mul_le_mul (Nat.le_of_lt hn) (Nat.le_of_lt hn)
+  exact R.le_trans (mq_cast_le h) (R.pow2_le_exp _)
+
+/-! ## The integral along the side -/
+
+theorem one_le_mqR {n : Nat} (h : 1 ≤ n) : R.Le (R.ofQ 1) (R.ofQ (mq n)) := by
+  refine R.ofQ_le ?_
+  unfold Q.Le mq ofInt; simp only [show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; omega
+
+/-- The constant of the lower bound: `40(λ₀ + 2) + 2B + 11 + lg(T + 4)`. -/
+abbrev zKlo (T : Nat) : Nat := 40 * (zL0 T + 2) + 2 * zB0 T + 11 + lg2N (T + 1 + 2 + 1)
+
+/-- **`∫_{½}^{17/10} log |ζ(σ + ih)| dσ ≥ −2B − K_lo · 6/5`** on every line of `zC_line` (any `ζ` lower bound `1/(c+1)`
+  there, here `c = zLB T`, only fixes the clamp): the near roots of the model cost `2` each, the far roots and the factor
+  `s − 1` cost `K_lo = 40(λ₀ + 2) + 2B + 11 + lg(T + 4)` per unit length, with `B = B(z_K)` and
+  `λ₀ = m(z_F) + L₁(z_K)` -- logarithmic in `T`, with no `e` or `lg c` of `zC_line` in it. -/
+theorem zeta_int_lo {T iy : Nat} (hT : 5 ≤ T) (hiy : iy ≤ zKc T)
+    (hl : ∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x)))
+    {M : Nat} (hM1 : Q.Le (Q.abs (invSucc 1)) (mq M)) (hM2 : Q.Le (Q.abs s17) (mq M)) {ω : Nat → Nat}
+    (hU : R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)) M ω) :
+    R.Le (-R.ofQ (mq (2 * zB0 T)) + -(R.ofQ (mq (zKlo T)) * R.ofQ (s17 + -invSucc 1))) (R.integral hU hM1 hM2) := by
+  have hu := fun x => zseg_upper (zHt_ge hT) (zHt_abs hT hiy) x
+  have hU5 := logAbsU_ucOn hl hu (zseg_uc (zHt_ge hT) (zHt_abs hT hiy)) 5
+  have ha5 : Q.Le (Q.abs (invSucc 1)) (mq 5) := by unfold Q.abs invSucc Q.Le mq ofInt; decide
+  have hb5 : Q.Le (Q.abs s17) (mq 5) := by unfold Q.abs s17 Q.Le mq ofInt; decide
+  obtain ⟨hcount, hpt⟩ := zjensen_pt hT
+  have hA1 := bpA_ge (zF T) (T + 6)
+  have hA2 := bpA_succ (zF T) (T + 6)
+  have hzF : zF T = zLB T + zK 7 := rfl
+  have hE2 : 2 * (2 * zLB T + 1) + 1 ≤ bpA (zF T) (T + 6) - 1 := by omega
+  have hE1 : 2 * zLB T + 1 ≤ bpA (zF T) (T + 6) - 1 := by omega
+  generalize hroots : (pfactor _ (zpT (zF T) T) (zp_len _ T) (zp_lead _ T)).1 = roots at hcount hpt
+  have hp : ∀ x, Eqv (peval (zpT (zF T) T) x) (prodLin roots x) := fun x => by
+    rw [← hroots]; exact (pfactor _ (zpT (zF T) T) (zp_len _ T) (zp_lead _ T)).2.2 x
+  have hW : ∀ b, b ∈ roots → ∀ {x : Cx}, R.Le (norm x) (R.ofQ 1) →
+      R.Le (normSq (x + -b)) (R.ofQ (mq ((4 * (pBd (zpT (zF T) T) + 1) + 1) * (4 * (pBd (zpT (zF T) T) + 1) + 1)))) :=
+    fun b hb x hx => by rw [← hroots] at hb; exact roots_W (zp_len _ T) (zp_lead _ T) hx b hb
+  generalize hWn : (4 * (pBd (zpT (zF T) T) + 1) + 1) * (4 * (pBd (zpT (zF T) T) + 1) + 1) = Wn at hW
+  have hWn1 : 1 ≤ Wn := by rw [← hWn]; exact Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos _)
+  generalize hMρ : 8 * (2 * zLB T + 1 + 1) * (2 * zLB T + 1 + 1) * Wn ^ roots.length = Mρ
+  have hρ := hrho_ok (cg := 2 * zLB T + 1) (len := roots.length) hWn1 hE2
+  rw [hMρ] at hρ
+  have hρρ : Q.Le (invSucc (2 * Mρ + 1) + invSucc (2 * Mρ + 1)) (invSucc Mρ) :=
+    Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring)
+  have hτ : R.Le (R.ofQ τc + R.ofQ (invSucc 15)) (R.ofQ ρc * R.ofQ ρc) := cle (a := τc + invSucc 15) (b := ρc * ρc) (fun _ => rfl) (fun _ => rfl) (by unfold τc ρc Q.Le; decide)
+  have hKc0 : R.Le (R.ofQ 0) (R.ofQ (m0c (zK 7) (bpKη (zF T) (T + 6))) * zκ (R.ofQ (mq (zL0 T))) 9) :=
+    R.mul_nonneg (R.ofQ_le (qle_of_pos (m0c_pos _ _))) (R.mul_nonneg (R.ofQ_le (invSucc_nonneg 1))
+      (R.mul_nonneg (R.mul_nonneg (R.ofQ_le (invSucc_nonneg 3)) (R.exp_nonneg _))
+        (R.mul_nonneg (R.ofQ_le (invSucc_nonneg 3)) (R.exp_nonneg _))))
+  have hn1 : ∀ σ : Q, Q.Le (invSucc 1) σ → Q.Le σ s17 → R.Le (norm (mpt σc (zy T iy) σ)) (R.ofQ 1) := fun σ s1 s2 =>
+    R.le_trans (zbox hT (mpt_box hiy s1 s2).1 (mpt_box hiy s1 s2).2).1
+      (cle (a := q910 * 1) (b := 1) (fun _ => rfl) (fun _ => rfl) (by unfold q910 Q.Le; decide))
+  have key := near_int_fac (g := zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (G := zGs hT hiy)
+    (cg := 2 * zLB T + 1) hU5 q_half_le_s17 ha5 hb5 (p := zpT (zF T) T) (roots := roots)
+    (near := roots.filter (nearB 15 τc)) (κ := invSucc (bpKη (zF T) (T + 6))) (ε := invSucc (bpA (zF T) (T + 6) - 1))
+    (x0 := σc) (y := zy T iy) (ρ := invSucc Mρ) (ρ' := invSucc (2 * Mρ + 1)) (c := 2 * Mρ + 1) (N := 2 * Mρ + 1)
+    (B := zB0 T) (W := R.ofQ (mq Wn)) (Kc := R.ofQ (m0c (zK 7) (bpKη (zF T) (T + 6))) * zκ (R.ofQ (mq (zL0 T))) 9)
+    (ρB := R.pw (R.ofQ ρc * R.ofQ ρc) (zB0 T)) (k := -R.ofQ (mq (80 * (zL0 T + 2) + 2 * zB0 T + 22)))
+    (k' := R.ofQ (mq (2 * zB0 T))) (F := R.ofQ (mq ((T + 1 + 2 + 1) * (T + 1 + 2 + 1))))
+    (kF := R.ofQ (mq (2 * lg2N (T + 1 + 2 + 1))))
+    hp (fun a ha => (mem_of_mem_filter ha).1) hcount (invSucc_nonneg _) (invSucc_le_one _)
+    (fun σ s1 s2 => zG_model hT hiy s1 s2) (fun σ _ _ => zGs_low hT hiy hl _) (R.ofQ_le (invSucc_anti hE1))
+    (fun σ s1 s2 => hpt _ (zbox hT (mpt_box hiy s1 s2).1 (mpt_box hiy s1 s2).2).1
+      (zbox hT (mpt_box hiy s1 s2).1 (mpt_box hiy s1 s2).2).2.1)
+    hKc0 (R.pw_nonneg (R.mul_self_nonneg _) _)
+    (one_le_mqR hWn1)
+    (fun σ s1 s2 b' hb' => hW b' hb' (hn1 σ s1 s2)) hρ (invSucc_nonneg _) (invSucc_nonneg _) (invSucc_le_one _)
+    (Q.le_refl _) hρρ (Q.le_refl _)
+    (fun a' ha' => qr_le5 _ (near_bd hτ (mem_of_mem_filter ha').2))
+    (hk_ok _ _ _) (hk'_ok _) (fun σ _ _ => hl _) (fun σ _ _ => zGs_fac hT hiy _) (hF_ok _)
+  refine R.le_trans (R.le_of_eqv ?_) (R.le_trans key (R.le_of_eqv (R.integral_reM hU5 hU ha5 hb5 hM1 hM2)))
+  refine RE.eqv [] (e1 := .add (.neg (.const (mq (2 * zB0 T)))) (.neg (.mul (.const (mq (zKlo T))) (.const (s17 + -invSucc 1)))))
+    (e2 := .add (.neg (.const (mq (2 * zB0 T)))) (.mul (.mul (.const qhalf) (.add (.add
+      (.neg (.const (mq (80 * (zL0 T + 2) + 2 * zB0 T + 22)))) (.neg (.const (mq (2 * zB0 T)))))
+      (.neg (.const (mq (2 * lg2N (T + 1 + 2 + 1))))))) (.const (s17 + -invSucc 1)))) fun v => ?_
+  simp only [RE.ev]; unfold Q.Eqv qhalf zKlo
+  simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+
+end Cx
+
+end TDLean.Constructive
