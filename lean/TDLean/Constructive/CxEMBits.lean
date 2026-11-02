@@ -259,6 +259,69 @@ theorem zetaE_bitsG {S k j a d K ch c1 c2 : Nat} {p r : Q} {s : Cx} (hS : R.Le (
       simp only [RE.ev]; generalize 2 ^ c1 = C1
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
 
+/-- The bound of `Cx.zetaE_bitsG3`. -/
+abbrev zSBG3 (a ch c1 c2 c3 S K j : Nat) : Nat :=
+  (S + 1) * (2 ^ a * (2 * 2 ^ ch) + 1 * (2 * 2 ^ c2) + S * (2 * 2 ^ c3) + (K * (j + 2) + 2)) + 2 * 2 ^ c1
+
+/-- **`(s − 1)ζ_E(s)` on `Re s ≥ −p`, any `p ≥ 0`** (W667): `Cx.zetaE_bitsG` with the term `(s/12)(N₀+1)^{−s−1}` bounded
+  through `Re(s + 1) ≥ −p₃`, `p₃(a+1) ≤ c₃` instead of `p ≤ 1`. -/
+theorem zetaE_bitsG3 {S k j a d K ch c1 c2 c3 : Nat} {p r p3 : Q} {s : Cx} (hS : R.Le (norm s) (R.ofQ (mq S)))
+    (hk : R.Le (R.ofQ (invSucc k)) (norm (s + -ofR (R.ofQ 1)))) (hN : S + 2 ≤ 2 ^ a + 1)
+    (hp0 : Q.Le 0 p) (hu : R.Le (-(R.ofQ p)) s.re) (hr : Q.Le 0 r)
+    (hσ : R.Le (R.ofQ 1 + R.ofQ (invSucc j) + R.ofQ r) (s.re + R.ofQ (mq 4))) (hd : Q.Le (mq d) (r * mq a))
+    (hK : emK S k ≤ K * 2 ^ d)
+    (hch : Q.Le (p * mq a) (mq ch)) (hc1 : Q.Le ((p + 1) * mq (a + 1)) (mq c1)) (hc2 : Q.Le (p * mq (a + 1)) (mq c2))
+    (hp3 : Q.Le 0 p3) (hsp : R.Le (-(R.ofQ p3)) (s + ofR (R.ofQ 1)).re) (hc3 : Q.Le (p3 * mq (a + 1)) (mq c3)) :
+    R.Le (norm ((s + -ofR (R.ofQ 1)) * zetaE (2 ^ a - 1) s ⟨k, hk⟩ (emtail_bits hS hk hN hr hσ hd hK)))
+      (R.ofQ (mq (zSBG3 a ch c1 c2 c3 S K j))) := by
+  have h2a := Nat.one_le_two_pow (n := a)
+  have hsm : R.Le (-(R.ofQ (p + 1))) (s + -ofR (R.ofQ 1)).re :=
+    R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (p + 1))) (e2 := .add (.neg (.const p)) (.neg (.const 1)))
+      fun v => by qringc)) (R.add_le_add hu (R.le_refl _))
+  have hn1 : 2 ^ a - 1 + 1 + 1 ≤ 2 ^ (a + 1) := by rw [Nat.pow_succ]; omega
+  have t1 : R.Le (norm (zsum s (2 ^ a - 1))) (R.ofQ (mq (2 ^ a - 1 + 1)) * (R.ofQ (mq 2) * R.ofQ (mq (2 ^ ch)))) :=
+    R.le_of_eqv_of_le (norm_respects (eqv_symm (dsum_npow s _))) (dsum_norm_const _ fun n hn =>
+      npow_bits hp0 hu (by omega) hch)
+  have t2 : R.Le (norm (npow (s + -ofR (R.ofQ 1)) (2 ^ a - 1 + 1))) (R.ofQ (mq 2) * R.ofQ (mq (2 ^ c1))) :=
+    npow_bits (Q.add_nonneg hp0 (by decide)) hsm hn1 hc1
+  have t3 : R.Le (norm (ofR (R.ofQ (invSucc 1)) * npow s (2 ^ a - 1 + 1)))
+      (R.ofQ (mq 1) * (R.ofQ (mq 2) * R.ofQ (mq (2 ^ c2)))) :=
+    R.le_trans (norm_mul_le _ _) (rmul_le2 (norm_q_le1 (by unfold Q.Le Q.abs mq ofInt invSucc; decide))
+      (npow_bits hp0 hu hn1 hc2) (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _))
+  have t4 : R.Le (norm ((s * ofR (R.ofQ (invSucc 11))) * npow (s + ofR (R.ofQ 1)) (2 ^ a - 1 + 1)))
+      ((R.ofQ (mq S) * R.ofQ (mq 1)) * (R.ofQ (mq 2) * R.ofQ (mq (2 ^ c3)))) :=
+    R.le_trans (norm_mul_le _ _) (rmul_le2 (R.le_trans (norm_mul_le _ _) (rmul_le2 hS
+      (norm_q_le1 (by unfold Q.Le Q.abs mq ofInt invSucc; decide)) (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)))
+      (npow_bits hp3 hsp hn1 hc3) (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _))
+        (R.ofQ_le (ofInt_nonneg _))) (norm_nonneg _))
+  have t5 := dLim_bd (emtail_bits hS hk hN hr hσ hd hK)
+  have hW : R.Le (norm ((((zsum s (2 ^ a - 1) + ofR (R.ofQ (invSucc 1)) * npow s (2 ^ a - 1 + 1)) +
+      (s * ofR (R.ofQ (invSucc 11))) * npow (s + ofR (R.ofQ 1)) (2 ^ a - 1 + 1)) +
+      dLim (fun m => emterm s (2 ^ a - 1 + 1 + m)) (emtail_bits hS hk hN hr hσ hd hK))))
+      (R.ofQ (mq (2 ^ a * (2 * 2 ^ ch) + 1 * (2 * 2 ^ c2) + S * (2 * 2 ^ c3) + (K * (j + 2) + 2)))) := by
+    refine R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (R.le_trans (norm_add_le _ _) (R.add_le_add
+      (R.le_trans (norm_add_le _ _) (R.add_le_add t1 t3)) t4)) t5) (R.le_of_eqv ?_))
+    have e1 : 2 ^ a - 1 + 1 = 2 ^ a := by omega
+    rw [e1]
+    exact RE.eqv [] (e1 := .add (.add (.add (.mul (.const (mq (2 ^ a))) (.mul (.const (mq 2)) (.const (mq (2 ^ ch)))))
+        (.mul (.const (mq 1)) (.mul (.const (mq 2)) (.const (mq (2 ^ c2))))))
+        (.mul (.mul (.const (mq S)) (.const (mq 1))) (.mul (.const (mq 2)) (.const (mq (2 ^ c3))))))
+        (.const (mq (K * (j + 2) + 2))))
+      (e2 := .const (mq (2 ^ a * (2 * 2 ^ ch) + 1 * (2 * 2 ^ c2) + S * (2 * 2 ^ c3) + (K * (j + 2) + 2)))) fun v => by
+        simp only [RE.ev]; generalize 2 ^ a = A; generalize 2 ^ ch = H; generalize 2 ^ c2 = C2; generalize 2 ^ c3 = C3
+        unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+  unfold zetaE
+  refine R.le_of_eqv_of_le (norm_respects (eqv_trans (mul_respects (eqv_refl _) (ems_perm _ _ _ _ _))
+    (ems_dist _ _ _))) (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (R.le_trans (norm_mul_le _ _)
+      (rmul_le2 (norm_sm1_le hS) hW (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)))
+      (R.le_of_eqv_of_le (norm_respects (ems_cancel _ _ _ (mul_inv _ _))) t2)) (R.le_of_eqv ?_)))
+  unfold zSBG3
+  generalize 2 ^ a * (2 * 2 ^ ch) + 1 * (2 * 2 ^ c2) + S * (2 * 2 ^ c3) + (K * (j + 2) + 2) = W
+  exact RE.eqv [] (e1 := .add (.mul (.const (mq (S + 1))) (.const (mq W))) (.mul (.const (mq 2)) (.const (mq (2 ^ c1)))))
+    (e2 := .const (mq ((S + 1) * W + 2 * 2 ^ c1))) fun v => by
+      simp only [RE.ev]; generalize 2 ^ c1 = C1
+      unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+
 end Cx
 
 end TDLean.Constructive
