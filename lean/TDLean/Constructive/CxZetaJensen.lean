@@ -8,7 +8,7 @@
     `|Π_{near}(x − a)|² m₀ ½(e^{−C}/4)² ≤ (ρ²)^B |p(x)|²`;
   * the two rates are kept apart: the centre rate `z₀ = z_K` (`|ζ(9/8 + iT)| ≥ 1/(2z₀+2)`) sets the Jensen budget `B`,
     `m₀` and `λ₀`, while the model precision `1/A(z_F)` is as fine as the lower bound of `ζ` on the line needs
-    (`z_F = zLB T + z_K`); `B` does not see `z_F`, and `λ₀ = m(z_F) + 10⌈L₁(z₀)/27⌉` only through the logarithmic `m`.
+    (`z_F = zLB T + z_K`); `B` does not see `z_F`, and `λ₀ = 10⌈(2m(z_F) + L₁(z₀))/27⌉` only through the logarithmic `m`.
 
   Nothing here uses `Classical.choice`.
 -/
@@ -90,10 +90,12 @@ abbrev zF (T : Nat) : Nat := zLB T + zK 7
 /-- **The Jensen budget**, at the centre rate `z_K`: `B = 3 blen(8G²X²) − 1` (W664; `(4/3)³ ≥ 2`, where `Cx.bpB`
   spends `5 blen`). -/
 abbrev zB0 (T : Nat) : Nat := 3 * blen (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (bpX (T + 6) * bpX (T + 6))) - 1
-/-- The bit length of the `λ` inequality at the centre rate. -/
-abbrev zL1 (T : Nat) : Nat := blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (bpX (T + 6) * bpX (T + 6)) * 1200 ^ zB0 T)
-/-- `λ₀ = m(z_F) + 10⌈L₁/27⌉`, in natural units (`e^{20} ≥ 2^{27}`; W664, was `m + L₁` in bits). -/
-abbrev zL0 (T : Nat) : Nat := bpm (zF T) (T + 6) + 10 * ((zL1 T + 26) / 27)
+/-- The bit length of the `λ` inequality at the centre rate: `16G²X²·25^B` (W665: `1200^B ≤ 49^B 25^B`, the `49^B` of
+  the far side cancels; was `1200^B`). -/
+abbrev zL1 (T : Nat) : Nat := blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (bpX (T + 6) * bpX (T + 6)) * 25 ^ zB0 T)
+/-- `λ₀ = 10⌈(2m(z_F) + L₁)/27⌉`, all in natural units (`4^m 2^{L₁} = 2^{2m+L₁}`, `e^{20} ≥ 2^{27}`; W665, W664 had
+  `m + 10⌈L₁/27⌉`). -/
+abbrev zL0 (T : Nat) : Nat := 10 * ((2 * bpm (zF T) (T + 6) + zL1 T + 26) / 27)
 
 /-- Jensen's count for `B = 3b − 1`: `8G²X² 3^{B+1} + 1 ≤ 4^{B+1}`. -/
 theorem zB0_hB (T : Nat) : 8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (bpX (T + 6) * bpX (T + 6)) * 3 ^ (zB0 T + 1) + 1 ≤
@@ -114,13 +116,20 @@ theorem zB0_hB (T : Nat) : 8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (bpX (T + 6) * 
 /-- The `λ` inequality in the form `16G²X² 1200^B 4^m ≤ 49^B (4^m 2^{L₁})`. -/
 theorem zL_hN (T m : Nat) : 16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (bpX (T + 6) * bpX (T + 6)) * 1200 ^ zB0 T * 4 ^ m ≤
     49 ^ zB0 T * (4 ^ m * 2 ^ zL1 T) := by
-  have hY := lt_blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (bpX (T + 6) * bpX (T + 6)) * 1200 ^ zB0 T)
-  have h49 : 1 ≤ 49 ^ zB0 T := Nat.one_le_pow _ _ (by decide)
+  have hY := lt_blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (bpX (T + 6) * bpX (T + 6)) * 25 ^ zB0 T)
+  have h12 : 1200 ^ zB0 T ≤ 49 ^ zB0 T * 25 ^ zB0 T := by
+    rw [← Nat.mul_pow]; exact Nat.pow_le_pow_left (by decide) _
   show _ ≤ 49 ^ zB0 T * (4 ^ m * 2 ^ blen _)
-  generalize 16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (bpX (T + 6) * bpX (T + 6)) * 1200 ^ zB0 T = Y at hY ⊢
-  calc Y * 4 ^ m ≤ 2 ^ blen Y * 4 ^ m := Nat.mul_le_mul_right _ (Nat.le_of_lt hY)
-    _ = 1 * (4 ^ m * 2 ^ blen Y) := by ring
-    _ ≤ _ := Nat.mul_le_mul_right _ h49
+  generalize 16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (bpX (T + 6) * bpX (T + 6)) = G at hY ⊢
+  generalize 49 ^ zB0 T = A at h12 ⊢
+  generalize 25 ^ zB0 T = C at h12 hY ⊢
+  generalize 1200 ^ zB0 T = D at h12 ⊢
+  have hY' := Nat.le_of_lt hY
+  generalize 2 ^ blen (G * C) = P at hY' ⊢
+  calc G * D * 4 ^ m ≤ G * (A * C) * 4 ^ m := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h12)
+    _ = A * ((G * C) * 4 ^ m) := by ring
+    _ ≤ A * (P * 4 ^ m) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hY')
+    _ = A * (4 ^ m * P) := by ring
 
 /-- **The `λ` inequality with a general exponential factor** `P ≤ e^{2λ₀}` (`Cx.hlam_okG` has `P = 4^{L₀}`). -/
 theorem hlam_okP (z : Nat) {Kη B m X P L0 : Nat}
@@ -193,25 +202,14 @@ theorem pow2_27_le (k : Nat) :
       exact R.eqv_trans (R.pw_exp _ k) (R.exp_respects (RE.eqv [] (e1 := .mul (.const (mq k)) (.const (mq 10)))
         (e2 := .const (mq (10 * k))) fun _ => mq10k k))
 
-/-- **The exponential factor in natural units**: `4^m 2^{L₁} ≤ e^{2(m + 10⌈L₁/27⌉)}`. -/
+/-- **The exponential factor in natural units**: `4^m 2^{L₁} = 2^{2m+L₁} ≤ e^{2·10⌈(2m+L₁)/27⌉}` (W665: `m` in natural
+  units as well). -/
 theorem hP_ok (m L1 : Nat) : R.Le (R.ofQ (mq (4 ^ m * 2 ^ L1)))
-    (R.exp (R.ofQ (mq (m + 10 * ((L1 + 26) / 27)))) * R.exp (R.ofQ (mq (m + 10 * ((L1 + 26) / 27))))) := by
-  have h1 : R.Le (R.ofQ (mq (4 ^ m))) (R.exp (R.ofQ (mq m)) * R.exp (R.ofQ (mq m))) :=
-    R.le_of_eqv_of_le (by rw [show (4 : Nat) ^ m = 2 ^ m * 2 ^ m by rw [← Nat.mul_pow]]; exact R.eqv_symm (lq_mul_eqv _ _))
-      (rmul_le2 (exp_ge_two_pow m) (exp_ge_two_pow m) (R.exp_nonneg _) (R.ofQ_le (ofInt_nonneg _)))
-  have h2 : R.Le (R.ofQ (mq (2 ^ L1))) (R.exp (R.ofQ (mq (10 * ((L1 + 26) / 27)))) *
-      R.exp (R.ofQ (mq (10 * ((L1 + 26) / 27))))) :=
-    R.le_trans (mq_cast_le (Nat.pow_le_pow_right (by decide) (by omega))) (pow2_27_le ((L1 + 26) / 27))
-  have e : R.Eqv (R.exp (R.ofQ (mq (m + 10 * ((L1 + 26) / 27)))))
-      (R.exp (R.ofQ (mq m)) * R.exp (R.ofQ (mq (10 * ((L1 + 26) / 27))))) :=
-    R.eqv_trans (R.exp_respects (R.eqv_symm (mq_add_eqv _ _))) (R.exp_add _ _)
-  refine R.le_of_eqv_of_le (R.eqv_symm (lq_mul_eqv _ _)) (R.le_trans (rmul_le2 h1 h2 (R.mul_nonneg (R.exp_nonneg _)
-    (R.exp_nonneg _)) (R.ofQ_le (ofInt_nonneg _))) (R.le_of_eqv ?_))
-  generalize R.exp (R.ofQ (mq m)) = A at e
-  generalize R.exp (R.ofQ (mq (10 * ((L1 + 26) / 27)))) = C at e
-  refine R.eqv_trans ?_ (R.eqv_symm (R.mul_respects e e))
-  exact RE.eqv [A, C] (e1 := .mul (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1)))
-    (e2 := .mul (.mul (.var 0) (.var 1)) (.mul (.var 0) (.var 1))) fun v => by qringc
+    (R.exp (R.ofQ (mq (10 * ((2 * m + L1 + 26) / 27)))) * R.exp (R.ofQ (mq (10 * ((2 * m + L1 + 26) / 27))))) := by
+  have e : 4 ^ m * 2 ^ L1 = 2 ^ (2 * m + L1) := by
+    rw [Nat.pow_add, Nat.pow_mul]
+  rw [e]
+  exact R.le_trans (mq_cast_le (Nat.pow_le_pow_right (by decide) (by omega))) (pow2_27_le ((2 * m + L1 + 26) / 27))
 
 /-- `5/8`. -/
 def qs58 : Q := ⟨5, 8, by decide⟩
