@@ -5,6 +5,8 @@
   * The budget parameters in logarithmic size (`Cx.bpB_le`, `Cx.bpL1_le`, `Cx.bpA0_lg`, `Cx.bpC_lg`, `Cx.bpm_le`):
     every one is linear in `lg(2z + 2)` and `lg X`; the master parameter `m` of the fine precision `z_F` only through
     `lg lg`. At height `T` (`Cx.lg_bpX`, `Cx.lg_zF`), everything is linear in `L = lg(T+8)`.
+  * W663: the Euler–Maclaurin bound is a polynomial of degree 7, `z_EB(S) ≤ (12 + 300(j+2))(S+2)⁷` (`Cx.zEB_dom`), so
+    `lg X ≤ 8L + 16` and `lg zUB² ≤ 14L + 22` (W662 had `29L + 40` and `56L + 64`, through sums of logarithms).
   * The upper side: `log |ζ| ≤ lg zUB²` pointwise, so `∫ log |ζ| ≤ lg zUB² · 6/5` (`Cx.zeta_int_hi`).
   * **`Cx.zeta_logint_logJ`**: the statement of `Cx.zeta_logint_log` with the constant `Cx.zKJ`
     (lower side `Cx.zeta_int_lo`, W661). `Cx.side_zlow_bd` now uses it, so the whole Turing certificate does.
@@ -151,70 +153,64 @@ theorem bpm_lglg (z S : Nat) : bpm z S ≤ 2 * lg2N (lg2N (bpC z S)) + 170 := by
 
 /-! ## At height `T`: everything linear in `L = lg(T+8)` -/
 
-/-- `lg X ≤ 29 L + 40` for the sample bound `X = (S+1) z_EB(S) + 1`, `S = T + 6`. -/
-theorem lg_bpX (T : Nat) : lg2N (bpX (T + 6)) ≤ 29 * lg2N (T + 8) + 40 := by
-  generalize hS : T + 6 = S
-  have hX : bpX S = (S + 1) * ((S + 1) * (2 * (S + 1) ^ 4) + 2 * (S + 2) ^ 4 * (2 * (0 + 1)) + 2 * (S + 2) ^ 4 +
-      S * (2 * (S + 2) ^ 4) + ((2 * (0 + 1) * 2 * (5 * (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * eB 1)) *
-        (S + 2) ^ 5) * (15 + 2) + 2)) + 1 := rfl
-  rw [hX, eB1_eq]
-  have L1 : lg2N (S + 1) ≤ lg2N (T + 8) := lg2N_mono (by omega)
-  have L2 : lg2N (S + 2) ≤ lg2N (T + 8) := lg2N_mono (by omega)
-  have L0 : lg2N S ≤ lg2N (T + 8) := lg2N_mono (by omega)
-  have P1 := lg2N_pow (S + 1) 4
-  have P2 := lg2N_pow (S + 2) 4
-  have P5 := lg2N_pow (S + 2) 5
-  have c2 : lg2N 2 ≤ 2 := lg_lt (k := 1) (by decide)
-  have c1 : lg2N (0 + 1) ≤ 1 := lg_lt (k := 0) (by decide)
-  have c1' : lg2N 1 ≤ 1 := lg_lt (k := 0) (by decide)
-  have c17 : lg2N (15 + 2) ≤ 5 := lg_lt (k := 4) (by decide)
-  have c5 : lg2N 5 ≤ 3 := lg_lt (k := 2) (by decide)
-  have t1 : lg2N ((S + 1) * (2 * (S + 1) ^ 4)) ≤ 5 * lg2N (T + 8) + 3 := by
-    have := lg2N_mul (S + 1) (2 * (S + 1) ^ 4)
-    have := lg2N_mul 2 ((S + 1) ^ 4)
-    omega
-  have t2 : lg2N (2 * (S + 2) ^ 4 * (2 * (0 + 1))) ≤ 4 * lg2N (T + 8) + 6 := by
-    have := lg2N_mul (2 * (S + 2) ^ 4) (2 * (0 + 1))
-    have := lg2N_mul 2 ((S + 2) ^ 4)
-    have := lg2N_mul 2 (0 + 1)
-    omega
-  have t3 : lg2N (2 * (S + 2) ^ 4) ≤ 4 * lg2N (T + 8) + 3 := by
-    have := lg2N_mul 2 ((S + 2) ^ 4)
-    omega
-  have t4 : lg2N (S * (2 * (S + 2) ^ 4)) ≤ 5 * lg2N (T + 8) + 3 := by
-    have := lg2N_mul S (2 * (S + 2) ^ 4)
-    have := lg2N_mul 2 ((S + 2) ^ 4)
-    omega
-  have tC : lg2N ((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) ≤ 5 * lg2N (T + 8) + 1 := by
-    have := lg2N_add ((S + 1) + (S * (S + 1) + S * (S + 1))) 1
-    have := lg2N_add (S + 1) (S * (S + 1) + S * (S + 1))
-    have := lg2N_add (S * (S + 1)) (S * (S + 1))
-    have := lg2N_mul S (S + 1)
-    omega
-  have t5 : lg2N ((2 * (0 + 1) * 2 * (5 * (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * 5)) * (S + 2) ^ 5) * (15 + 2) + 2)
-      ≤ 10 * lg2N (T + 8) + 22 := by
-    have := lg2N_add ((2 * (0 + 1) * 2 * (5 * (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * 5)) * (S + 2) ^ 5) * (15 + 2)) 2
-    have := lg2N_mul (2 * (0 + 1) * 2 * (5 * (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * 5)) * (S + 2) ^ 5) (15 + 2)
-    have := lg2N_mul (2 * (0 + 1) * 2 * (5 * (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * 5))) ((S + 2) ^ 5)
-    have := lg2N_mul (2 * (0 + 1) * 2) (5 * (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * 5))
-    have := lg2N_mul (2 * (0 + 1)) 2
-    have := lg2N_mul 2 (0 + 1)
-    have := lg2N_mul 5 (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * 5)
-    have := lg2N_mul ((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) 5
-    omega
-  have s1 := lg2N_add ((S + 1) * (2 * (S + 1) ^ 4) + 2 * (S + 2) ^ 4 * (2 * (0 + 1)) + 2 * (S + 2) ^ 4 +
-      S * (2 * (S + 2) ^ 4)) ((2 * (0 + 1) * 2 * (5 * (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * 5)) *
-        (S + 2) ^ 5) * (15 + 2) + 2)
-  have s2 := lg2N_add ((S + 1) * (2 * (S + 1) ^ 4) + 2 * (S + 2) ^ 4 * (2 * (0 + 1)) + 2 * (S + 2) ^ 4)
-    (S * (2 * (S + 2) ^ 4))
-  have s3 := lg2N_add ((S + 1) * (2 * (S + 1) ^ 4) + 2 * (S + 2) ^ 4 * (2 * (0 + 1))) (2 * (S + 2) ^ 4)
-  have s4 := lg2N_add ((S + 1) * (2 * (S + 1) ^ 4)) (2 * (S + 2) ^ 4 * (2 * (0 + 1)))
-  have o1 := lg2N_add ((S + 1) * ((S + 1) * (2 * (S + 1) ^ 4) + 2 * (S + 2) ^ 4 * (2 * (0 + 1)) + 2 * (S + 2) ^ 4 +
-      S * (2 * (S + 2) ^ 4) + ((2 * (0 + 1) * 2 * (5 * (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * 5)) *
-        (S + 2) ^ 5) * (15 + 2) + 2))) 1
-  have o2 := lg2N_mul (S + 1) ((S + 1) * (2 * (S + 1) ^ 4) + 2 * (S + 2) ^ 4 * (2 * (0 + 1)) + 2 * (S + 2) ^ 4 +
-      S * (2 * (S + 2) ^ 4) + ((2 * (0 + 1) * 2 * (5 * (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * 5)) *
-        (S + 2) ^ 5) * (15 + 2) + 2))
+/-- **The Euler–Maclaurin bound is a polynomial of degree 7**: `z_EB(S) ≤ (12 + 300(j+2))(S+2)⁷` (`e_B(1) = 5`). -/
+theorem zEB_dom (S j : Nat) : zEB S 0 j S ≤ (12 + 300 * (j + 2)) * (S + 2) ^ 7 := by
+  have hP : 1 ≤ S + 2 := by omega
+  have p4 : (S + 2) ^ 4 ≤ (S + 2) ^ 7 := Nat.pow_le_pow_right hP (by omega)
+  have p5 : (S + 2) ^ 5 ≤ (S + 2) ^ 7 := Nat.pow_le_pow_right hP (by omega)
+  have p0 : 1 ≤ (S + 2) ^ 7 := Nat.one_le_pow _ _ (by omega)
+  have q14 : (S + 1) ^ 4 ≤ (S + 2) ^ 4 := Nat.pow_le_pow_left (by omega) 4
+  have a1 : (S + 1) * (2 * (S + 1) ^ 4) ≤ 2 * (S + 2) ^ 5 := by
+    calc (S + 1) * (2 * (S + 1) ^ 4) ≤ (S + 2) * (2 * (S + 2) ^ 4) :=
+          Nat.mul_le_mul (by omega) (Nat.mul_le_mul_left 2 q14)
+      _ = 2 * (S + 2) ^ 5 := by ring
+  have a4 : S * (2 * (S + 2) ^ 4) ≤ 2 * (S + 2) ^ 5 := by
+    calc S * (2 * (S + 2) ^ 4) ≤ (S + 2) * (2 * (S + 2) ^ 4) := Nat.mul_le_mul_right _ (by omega)
+      _ = 2 * (S + 2) ^ 5 := by ring
+  have hC : (S + 1) + (S * (S + 1) + S * (S + 1)) + 1 ≤ 3 * (S + 2) ^ 2 := by
+    have m1 : S * (S + 1) ≤ (S + 2) * (S + 2) := Nat.mul_le_mul (by omega) (by omega)
+    have m2 : 2 * (S + 2) ≤ (S + 2) * (S + 2) := Nat.mul_le_mul_right _ (by omega)
+    rw [Nat.pow_two]; omega
+  have hK : emK S 0 ≤ 300 * (S + 2) ^ 7 := by
+    unfold emK emCB; rw [eB1_eq]
+    calc 2 * (0 + 1) * 2 * (5 * (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * 5)) * (S + 2) ^ 5
+        ≤ 2 * (0 + 1) * 2 * (5 * ((3 * (S + 2) ^ 2) * 5)) * (S + 2) ^ 5 :=
+          Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hC)))
+      _ = 300 * (S + 2) ^ 7 := by ring
+  have hKj : emK S 0 * (j + 2) ≤ 300 * (S + 2) ^ 7 * (j + 2) := Nat.mul_le_mul_right _ hK
+  have e : (12 + 300 * (j + 2)) * (S + 2) ^ 7 = 12 * (S + 2) ^ 7 + 300 * (S + 2) ^ 7 * (j + 2) := by ring
+  rw [e]
+  show (S + 1) * (2 * (S + 1) ^ 4) + 2 * (S + 2) ^ 4 * (2 * (0 + 1)) + 2 * (S + 2) ^ 4 + S * (2 * (S + 2) ^ 4) +
+    (emK S 0 * (j + 2) + 2) ≤ _
+  generalize 300 * (S + 2) ^ 7 * (j + 2) = W at hKj ⊢
+  omega
+
+/-- `lg z_EB(S) ≤ 7 lg(S+2) + lg(12 + 300(j+2)) + 1`. -/
+theorem lg_zEB7 (S j : Nat) : lg2N (zEB S 0 j S) ≤ 7 * lg2N (S + 2) + lg2N (12 + 300 * (j + 2)) + 1 := by
+  have h1 := lg2N_mono (zEB_dom S j)
+  have h2 := lg2N_mul (12 + 300 * (j + 2)) ((S + 2) ^ 7)
+  have h3 := lg2N_pow (S + 2) 7
+  omega
+
+/-- **`lg X ≤ 8L + 16`** for the sample bound `X = (S+1) z_EB(S) + 1`, `S = T + 6` (was `29L + 40` through sums). -/
+theorem lg_bpX (T : Nat) : lg2N (bpX (T + 6)) ≤ 8 * lg2N (T + 8) + 16 := by
+  show lg2N ((T + 6 + 1) * zEB (T + 6) 0 15 (T + 6) + 1) ≤ _
+  have a := lg2N_add ((T + 6 + 1) * zEB (T + 6) 0 15 (T + 6)) 1
+  have m := lg2N_mul (T + 6 + 1) (zEB (T + 6) 0 15 (T + 6))
+  have z := lg_zEB7 (T + 6) 15
+  have c : lg2N (12 + 300 * (15 + 2)) ≤ 13 := lg_lt (k := 12) (by decide)
+  have c1 : lg2N 1 ≤ 1 := lg_lt (k := 0) (by decide)
+  have l1 : lg2N (T + 6 + 1) ≤ lg2N (T + 8) := lg2N_mono (by omega)
+  have l2 : lg2N (T + 6 + 2) = lg2N (T + 8) := rfl
+  omega
+
+/-- **`lg zUB² ≤ 14L + 22`** (was `56L + 64` through sums). -/
+theorem lg_zUB7 (T : Nat) : lg2N (zUB T * zUB T) ≤ 14 * lg2N (T + 8) + 22 := by
+  have m := lg2N_mul (zUB T) (zUB T)
+  have z := lg_zEB7 (T + 1 + 2) 0
+  have c : lg2N (12 + 300 * (0 + 2)) ≤ 10 := lg_lt (k := 9) (by decide)
+  have l : lg2N (T + 1 + 2 + 2) ≤ lg2N (T + 8) := lg2N_mono (by omega)
+  have e : lg2N (zUB T) = lg2N (zEB (T + 1 + 2) 0 0 (T + 1 + 2)) := rfl
   omega
 
 theorem bpA_e_eq : (bpA_polyB (zK 7)).e = 785220 := by decide
@@ -286,13 +282,11 @@ theorem zKlo_eq (T : Nat) : zKlo T = 40 * (bpm (zF T) (T + 6) + bpL1 (zK 7) (T +
 theorem zB0_eq (T : Nat) : zB0 T = bpB (zK 7) (T + 6) := rfl
 
 set_option maxRecDepth 20000 in
-/-- **`lg zUB² + 2B + K_lo ≤ K_J · L`** with `K_J = 188866 + 20 lg lg c ≈ 1.9·10⁵` (`lg lg c = 20`; the closed
+/-- **`lg zUB² + 2B + K_lo ≤ K_J · L`** with `K_J = 66774 + 20 lg lg c ≈ 6.7·10⁴` (`lg lg c = 20`; the closed
   constant `c` is never unfolded: the kernel would try to evaluate it). -/
 theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤
-    (188866 + 20 * lg2N (lg2N (bpA_polyB (zK 7)).c)) * lg2N (T + 8) := by
-  have hU := lg_zUB T
-  rw [eB1_eq] at hU
-  have c5 : lg2N 5 ≤ 3 := lg_lt (k := 2) (by decide)
+    (66774 + 20 * lg2N (lg2N (bpA_polyB (zK 7)).c)) * lg2N (T + 8) := by
+  have hU := lg_zUB7 T
   have x := lg_bpX T
   have hB := bpB_le (zK 7) (T + 6)
   have hL1 := bpL1_le (zK 7) (T + 6)
@@ -303,7 +297,7 @@ theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤
   rw [zKlo_eq, zB0_eq]
   generalize lg2N (lg2N (bpA_polyB (zK 7)).c) = q at *
   have k := Nat.mul_le_mul_left q hL
-  have e : (188866 + 20 * q) * lg2N (T + 8) = 188866 * lg2N (T + 8) + 20 * (q * lg2N (T + 8)) := by
+  have e : (66774 + 20 * q) * lg2N (T + 8) = 66774 * lg2N (T + 8) + 20 * (q * lg2N (T + 8)) := by
     rw [Nat.add_mul, Nat.mul_assoc]
   rw [e]
   generalize q * lg2N (T + 8) = P at k ⊢
@@ -315,8 +309,8 @@ theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤
   generalize lg2N (2 * zK 7 + 2) = gg at *
   generalize lg2N (T + 1 + 2 + 1) = l4' at *
   generalize lg2N (T + 8) = L at *
-  have hB' : BB ≤ 290 * L + 480 := by omega
-  have hL1' : LL ≤ 3248 * L + 5379 := by omega
+  have hB' : BB ≤ 80 * L + 240 := by omega
+  have hL1' : LL ≤ 896 * L + 2691 := by omega
   clear hB hL1 x
   omega
 
@@ -367,7 +361,7 @@ theorem logint_fin {I : R} {u B Klo K L : Nat}
     refine Q.le_of_le_of_eqv ?_ (Q.mul_respects (Q.eqv_refl _) (Q.eqv_symm ed))
     unfold Q.Le s17 invSucc mq ofInt; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; omega
 
-/-- **`|∫ log |ζ|| ≤ K_J lg(T + 8) · 6/5` on the lines of `zC_line`**, `K_J = 188866 + 20 lg lg c ≈ 1.9·10⁵` (was
+/-- **`|∫ log |ζ|| ≤ K_J lg(T + 8) · 6/5` on the lines of `zC_line`**, `K_J = 66774 + 20 lg lg c ≈ 6.7·10⁴` (W663; W662 had `188866`, was
   `128 + 2e + 2 lg c ≈ 2.7·10⁶`): the statement of `Cx.zeta_logint_log` with the Jensen constant. -/
 theorem zeta_logint_logJ : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
     (∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x))) ∧
@@ -375,7 +369,7 @@ theorem zeta_logint_logJ : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, �
     ∀ {M : Nat} (hM1 : Q.Le (Q.abs (invSucc 1)) (mq M)) (hM2 : Q.Le (Q.abs s17) (mq M)) {ω : Nat → Nat}
       (hU : R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)) M ω),
       R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (K * lg2N (T + 8)) * Q.abs (s17 - invSucc 1))) :=
-  ⟨188866 + 20 * lg2N (lg2N (bpA_polyB (zK 7)).c), fun T hT => by
+  ⟨66774 + 20 * lg2N (lg2N (bpA_polyB (zK 7)).c), fun T hT => by
     obtain ⟨iy, hiy, hl, hU, -⟩ := zeta_logint T hT
     exact ⟨iy, hiy, hl, hU, fun {M} hM1 hM2 {ω} hU' => logint_fin (zeta_int_lo hT hiy hl hM1 hM2 hU')
       (zeta_int_hi hT hiy hl hM1 hM2 hU') (zKJ_spec T)⟩⟩
