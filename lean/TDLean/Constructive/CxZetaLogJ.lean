@@ -15,6 +15,8 @@
     `24(λ₀ + 2)`), with samples at `Re s ≥ −13/8` (`lg X ≈ 6.07L + 16.7`): `K_J = 1553 + 9 lg lg c`.
   * W668: the sample count `2^m` with `m = blen(n + 1)` for the model's degree `n` (`Cx.zmS`, `Cx.zmS_le`:
     `m ≤ 48 + lg lg(T+8) + lg lg c`, was `2L + 2 lg lg c + 154`): `K_J = 1060 + 5 lg lg c`.
+  * W669: the maximum principle inside half the circle, `|p(u)|² ≤ 4 max` for `2|u| ≤ R₁` (`Cx.max_princ4`), so the
+    `λ` inequality pays `4` instead of `4^m` and `λ₀ = 10⌈(L₁ + 28)/27⌉`: **`K_J = 837`**, with no `lg lg c`.
   * The upper side: `log |ζ| ≤ lg zUB²` pointwise, so `∫ log |ζ| ≤ lg zUB² · 6/5` (`Cx.zeta_int_hi`).
   * **`Cx.zeta_logint_logJ`**: the statement of `Cx.zeta_logint_log` with the constant `Cx.zKJ`
     (lower side `Cx.zeta_int_lo`, W661). `Cx.side_zlow_bd` now uses it, so the whole Turing certificate does.
@@ -467,7 +469,7 @@ theorem lg2_half (n : Nat) : 2 * lg2N n ≤ n + 2 := by
     have h2 := two_mul_le_pow2 (Nat.log2 n)
     omega
 
-theorem zKlo_eq (T : Nat) : zKlo T = 24 * (10 * ((2 * zmS T + zL1 T + 26) / 27) + 2) + 2 * zB0 T + 11 +
+theorem zKlo_eq (T : Nat) : zKlo T = 24 * (10 * ((2 * 1 + zL1 T + 26) / 27) + 2) + 2 * zB0 T + 11 +
     lg2N (T + 1 + 2 + 1) := rfl
 
 /-- `B ≤ 14 + 2 lg X` (W667 budget). -/
@@ -488,12 +490,10 @@ theorem zL1_le (T : Nat) : zL1 T ≤ 16 + 2 * lg2N (zXs T) + 2 * zB0 T := by
   have c : lg2N (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2))) ≤ 15 := lg_lt (k := 14) (by decide)
   omega
 
-set_option maxRecDepth 20000 in
-/-- **`lg zUB² + 2B + K_lo ≤ K_J · L`** with `K_J = 1060 + 5 lg lg c ≈ 1.2·10³` (W668, the sample count `Cx.zmS`;
-  W667 had `1553 + 9 lg lg c`, W666 had `6135 + 15 lg lg c`, W665 `8242`, W664 `17866 + 20 lg lg c`; `lg lg c = 20`; the closed
-  constant `c` is never unfolded: the kernel would try to evaluate it). -/
-theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤
-    (1060 + 5 * lg2N (lg2N (bpA_polyB (zK 7)).c)) * lg2N (T + 8) := by
+/-- **`lg zUB² + 2B + K_lo ≤ K_J · L`** with **`K_J = 837`** (W669: `λ₀` free of the sample count, `Cx.max_princ4`, so
+  neither `m` nor the closed constant `c` of the fine precision enters; W668 had `1060 + 5 lg lg c`, W667
+  `1553 + 9 lg lg c`, W666 `6135 + 15 lg lg c`, W665 `8242`, W664 `17866 + 20 lg lg c`). -/
+theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤ 837 * lg2N (T + 8) := by
   have hU := lg_zUB7 T
   have x := lg_zXs T
   have hza : 29 * za T ≤ 8 * zEm T + 28 := by unfold za; omega
@@ -501,19 +501,10 @@ theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤
   have hzE := zEm_le T
   have hB := zB0_le T
   have hL1 := zL1_le T
-  have hm := zmS_le T
-  have hl2 := lg2_half (lg2N (T + 8))
   have l4 : lg2N (T + 1 + 2 + 1) ≤ lg2N (T + 8) := lg2N_mono (by omega)
   have hL := lg_T8 T
   rw [zKlo_eq]
-  generalize lg2N (lg2N (bpA_polyB (zK 7)).c) = q at *
-  have k := Nat.mul_le_mul_left q hL
-  have e : (1060 + 5 * q) * lg2N (T + 8) = 1060 * lg2N (T + 8) + 5 * (q * lg2N (T + 8)) := by
-    rw [Nat.add_mul, Nat.mul_assoc]
-  rw [e]
-  generalize q * lg2N (T + 8) = P at k ⊢
   generalize lg2N (zUB T * zUB T) = u at *
-  generalize zmS T = mm at *
   generalize zL1 T = LL at *
   generalize zB0 T = BB at *
   generalize lg2N (zXs T) = xx at *
@@ -521,15 +512,14 @@ theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤
   generalize za T = aa at *
   generalize zch T = cc at *
   generalize zEm T = EE at *
-  generalize lg2N (lg2N (T + 8)) = ll at *
   generalize lg2N (T + 8) = L at *
   have hac : 232 * (aa + cc) ≤ 1176 * L + 2471 := by omega
   have hx' : 232 * xx ≤ 1408 * L + 3863 := by omega
   have hB' : 232 * BB ≤ 2816 * L + 10974 := by omega
   have hL1' : 232 * LL ≤ 8448 * L + 33386 := by omega
-  have hLl : 27 * (10 * ((2 * mm + LL + 26) / 27)) * 232 ≤ 10 * (8680 * L + 464 * q + 62154) := by omega
-  generalize 10 * ((2 * mm + LL + 26) / 27) = lam at hLl ⊢
-  clear hB hL1 x hza hzc hzE hx' hac hm hl2
+  have hLl : 27 * (10 * ((2 * 1 + LL + 26) / 27)) * 232 ≤ 10 * (8448 * L + 39882) := by omega
+  generalize 10 * ((2 * 1 + LL + 26) / 27) = lam at hLl ⊢
+  clear hB hL1 x hza hzc hzE hx' hac
   omega
 
 /-! ## The upper side and the assembly -/
@@ -579,7 +569,7 @@ theorem logint_fin {I : R} {u B Klo K L : Nat}
     refine Q.le_of_le_of_eqv ?_ (Q.mul_respects (Q.eqv_refl _) (Q.eqv_symm ed))
     unfold Q.Le s17 invSucc mq ofInt; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; omega
 
-/-- **`|∫ log |ζ|| ≤ K_J lg(T + 8) · 6/5` on the lines of `zC_line`**, `K_J = 1060 + 5 lg lg c ≈ 1.2·10³` (W668; W667 had `1553 + 9 lg lg c`, W666 had `6135 + 15 lg lg c`, W665 `8242`, W664 `17866 + 20 lg lg c`, W663 `66774`, W662 `188866`, was
+/-- **`|∫ log |ζ|| ≤ K_J lg(T + 8) · 6/5` on the lines of `zC_line`**, `K_J = 837` (W669; W668 had `1060 + 5 lg lg c`, W667 had `1553 + 9 lg lg c`, W666 had `6135 + 15 lg lg c`, W665 `8242`, W664 `17866 + 20 lg lg c`, W663 `66774`, W662 `188866`, was
   `128 + 2e + 2 lg c ≈ 2.7·10⁶`): the statement of `Cx.zeta_logint_log` with the Jensen constant. -/
 theorem zeta_logint_logJ : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
     (∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x))) ∧
@@ -587,7 +577,7 @@ theorem zeta_logint_logJ : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, �
     ∀ {M : Nat} (hM1 : Q.Le (Q.abs (invSucc 1)) (mq M)) (hM2 : Q.Le (Q.abs s17) (mq M)) {ω : Nat → Nat}
       (hU : R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)) M ω),
       R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (K * lg2N (T + 8)) * Q.abs (s17 - invSucc 1))) :=
-  ⟨1060 + 5 * lg2N (lg2N (bpA_polyB (zK 7)).c), fun T hT => by
+  ⟨837, fun T hT => by
     obtain ⟨iy, hiy, hl, hU, -⟩ := zeta_logint T hT
     exact ⟨iy, hiy, hl, hU, fun {M} hM1 hM2 {ω} hU' => logint_fin (zeta_int_lo hT hiy hl hM1 hM2 hU')
       (zeta_int_hi hT hiy hl hM1 hM2 hU') (zKJ_spec T)⟩⟩

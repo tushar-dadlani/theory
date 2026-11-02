@@ -26,6 +26,7 @@ import TDLean.Constructive.CxZModel
 import TDLean.Constructive.CxZetaLogBd
 import TDLean.Constructive.CxEFRootBd
 import TDLean.Constructive.CxEMBits
+import TDLean.Constructive.CxMaxPrinc4
 
 namespace TDLean.Constructive
 
@@ -299,6 +300,64 @@ theorem holo_pt_exact {p : List Cx} {n : Nat} (hlen : p.length = n + 1)
     (R.ofQ_le (ofInt_nonneg _))
     hlam
 
+
+/-- **`Cx.holo_pt_exact` through `Cx.poly_pt_exact4`** (W669): the `λ` inequality with `4 = 2^1·2^1` for `M² = 4^m`. -/
+theorem holo_pt_exact4 {p : List Cx} {n : Nat} (hlen : p.length = n + 1)
+    (hlead : Eqv (pcoef p n) (ofR (R.ofQ 1))) {Kη z Xb Ee B m K w L0 : Nat}
+    (hup : ∀ jj, jj < 2 ^ m →
+      R.Le (norm (ofR (R.ofQ (invSucc Kη)) * peval p (ofR (R.ofQ R1J) * pow (ωm m) jj))) (R.ofQ (mq Xb)))
+    (hc0 : R.Le (R.ofQ (invSucc (2 * z + 1)) + -R.ofQ (invSucc Ee))
+      (norm (ofR (R.ofQ (invSucc Kη)) * peval p (ofR (R.ofQ 0)))))
+    (hE : 2 * (2 * z + 2) ≤ Ee + 1)
+    (hBn : 8 * (2 * z + 2) * (2 * z + 2) * (Xb * Xb) * 49 ^ (B + 1) + 1 ≤ 121 ^ (B + 1))
+    (hM : n + 1 ≤ 2 ^ m) (hKw : K + 1 = 7 * w) (hw : 3 * (n * (4 * eB (9 + 1))) ≤ 2 ^ w) (hK : 2 * K < 2 ^ m)
+    (hlam : R.Le (R.ofQ (mq 2) * (R.pw (R.ofQ ρJ * R.ofQ ρJ) B * (R.ofQ (mq 2) * R.ofQ (mq 2) *
+      R.ofQ (mq ((Kη + 1) * Xb * ((Kη + 1) * Xb))))))
+      (R.ofQ (TDLean.Constructive.qpw ((R1J + -ρJ) * (R1J + -ρJ)) B * m0c z Kη) *
+        (R.exp (R.ofQ (mq L0)) * R.exp (R.ofQ (mq L0))))) :
+    ((pfactor n p hlen hlead).1.filter (nearB 15 τJ)).length ≤ B ∧
+    ∀ x : Cx, R.Le (norm x) (R.ofQ θJ * R.ofQ RsJ) → R.Le (R.ofQ (mq 2) * normSq x) (R.ofQ q910 * R.ofQ q910 * R.ofQ cJn) →
+      R.Le (normSq (prodLin ((pfactor n p hlen hlead).1.filter (nearB 15 τJ)) x) *
+          (R.ofQ (m0c z Kη) * zκ (R.ofQ (mq L0)) 5))
+        (R.pw (R.ofQ ρJ * R.ofQ ρJ) B * normSq (peval p x)) := by
+  -- the samples
+  have hMb : ∀ jj, jj < 2 ^ m → R.Le (normSq (peval p (ofR (R.ofQ R1J) * pow (ωm m) jj)))
+      (R.ofQ (mq ((Kη + 1) * Xb * ((Kη + 1) * Xb)))) := fun jj hjj => by
+    exact R.le_trans (eta_up (hup jj hjj)) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.mul (.const (mq (Kη + 1))) (.const (mq Xb)))
+      (.mul (.const (mq (Kη + 1))) (.const (mq Xb)))) (e2 := .const (mq ((Kη + 1) * Xb * ((Kη + 1) * Xb))))
+      fun v => by simp only [RE.ev]; qeq))
+  -- the centre
+  have hge := hge_ok z hE
+  have hm0 : R.Le (R.ofQ (m0c z Kη)) (normSq (peval p (ofR (R.ofQ 0)))) :=
+    R.le_trans (hm0r_ok z (Kη := Kη) hE) (eta_low (R.sub_nonneg hge) hc0)
+  exact poly_pt_exact4 (m := m) (K := K) (nθ := 5) (mq_ := 9) (k := 0) (N := 15) (B := B) (τ := τJ) (R1 := R1J)
+    (ρn := ρJ) (Rs := RsJ) (q := q910) (θ := θJ) (c := cJn) (m0 := m0c z Kη) (lam0 := R.ofQ (mq L0))
+    hlen hlead hM (by unfold R1J mq ofInt invSucc; decide) (by unfold ρJ mq ofInt invSucc; decide)
+    (R.ofQ_le (by unfold ρJ R1J Q.Le mq ofInt invSucc; decide))
+    (by unfold R1J ρJ mq ofInt invSucc; decide)
+    (R.ofQ_le (by unfold R1J ρJ Q.Le mq ofInt invSucc; decide))
+    (cle (a := 1) (b := ρJ * ρJ) (fun _ => rfl) (fun _ => rfl) (by unfold ρJ Q.Le mq ofInt invSucc; decide))
+    (cle (a := τJ + invSucc 15) (b := ρJ * ρJ) (fun _ => rfl) (fun _ => rfl) (by unfold τJ ρJ Q.Le mq ofInt invSucc; decide))
+    (cle (a := cJn) (b := τJ + -invSucc 15) (fun _ => rfl) (fun _ => rfl) (by unfold τJ cJn Q.Le mq ofInt invSucc; decide))
+    (by unfold RsJ Q.Le mq ofInt invSucc; decide)
+    (cle (a := mq 2 * mq 2 * (RsJ * RsJ)) (b := R1J * R1J) (fun _ => rfl) (fun _ => rfl)
+      (by unfold RsJ R1J Q.Le mq ofInt invSucc; decide))
+    (by unfold cJn mq ofInt invSucc; decide) (by unfold q910; decide)
+    (R.ofQ_le (by unfold cJn Q.Le mq ofInt invSucc; decide))
+    (m0c_pos _ _)
+    (R.ofQ_le (ofInt_nonneg _)) hMb hm0
+    (hB_okJ z hBn)
+    (by unfold q910 Q.Le; decide)
+    (cle (a := q910 + invSucc 9) (b := 1) (fun _ => rfl) (fun _ => rfl) (by unfold q910 Q.Le; decide))
+    (heps_ok hKw hw)
+    hK
+    (by unfold θJ Q.Le mq ofInt invSucc; decide)
+    (cle (a := θJ + invSucc 5) (b := 1) (fun _ => rfl) (fun _ => rfl) (by unfold θJ Q.Le mq ofInt invSucc; decide))
+    (cle (a := mq 2 * (RsJ * RsJ)) (b := q910 * q910 * cJn) (fun _ => rfl) (fun _ => rfl)
+      (by unfold RsJ q910 cJn Q.Le mq ofInt invSucc; decide))
+    (R.ofQ_le (ofInt_nonneg _))
+    hlam
+
 /-! ## The parameters at height `T` -/
 
 /-- The fine precision parameter: `1/A(z_F) ≤ 1/(4 zLB T + 4)`. -/
@@ -330,8 +389,9 @@ abbrev zL1 (T : Nat) : Nat := blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zX
 /-- **The sample count** `2^m`, `m = blen(n + 1)` for the model's degree `n = D + 3`: the least `m` that
   `Cx.poly_pt_exact` allows (W668; until W667 the budget's `m = 2 blen(a + b) + 10`, about three times as large). -/
 abbrev zmS (T : Nat) : Nat := blen (bpD (zF T) (T + 6) + 4)
-/-- `λ₀ = 10⌈(2m + L₁)/27⌉`, all in natural units (`4^m 2^{L₁} = 2^{2m+L₁}`, `e^{20} ≥ 2^{27}`). -/
-abbrev zL0 (T : Nat) : Nat := 10 * ((2 * zmS T + zL1 T + 26) / 27)
+/-- `λ₀ = 10⌈(2 + L₁)/27⌉`, all in natural units (`4·2^{L₁} = 2^{2+L₁}`, `e^{20} ≥ 2^{27}`; W669: the factor `4`
+  of `Cx.max_princ4` for `4^m`, written `2^1·2^1` so that `Cx.hlam_okJ` applies with `m = 1`). -/
+abbrev zL0 (T : Nat) : Nat := 10 * ((2 * 1 + zL1 T + 26) / 27)
 
 theorem zmS_hM (T : Nat) : bpD (zF T) (T + 6) + 3 + 1 ≤ 2 ^ zmS T := by
   have h := lt_blen (bpD (zF T) (T + 6) + 4)
@@ -835,11 +895,11 @@ theorem zjensen_pt {T : Nat} (hT : 5 ≤ T) :
     have h1 := bpA_ge (zF T) (T + 6); have h2 := bpA_succ (zF T) (T + 6)
     have h3 : zF T = zLB T + zK 7 := rfl
     omega
-  exact holo_pt_exact (zp_len _ T) (zp_lead _ T) (Kη := bpKη (zF T) (T + 6)) (z := zK 7) (Xb := zXs T)
+  exact holo_pt_exact4 (zp_len _ T) (zp_lead _ T) (Kη := bpKη (zF T) (T + 6)) (z := zK 7) (Xb := zXs T)
     (Ee := bpA (zF T) (T + 6) - 1) (B := zB0 T) (m := zmS T) (K := bpK (zF T) (T + 6))
     (w := bpw (zF T) (T + 6)) (L0 := zL0 T)
     (fun jj _ => zmodel_up_s (zF T) hT _ jj) (zmodel_c0 (zF T) hT) hE (zB0_hB T) (zmS_hM T) (bp_hKw _ _)
-    (bp_hw _ _) (zmS_hK T) (hlam_okJ (zK 7) (zL_hN T (zmS T)) (hP_ok _ _))
+    (bp_hw _ _) (zmS_hK T) (hlam_okJ (zK 7) (m := 1) (zL_hN T 1) (hP_ok 1 _))
 
 /-- Every root of `pfactor` is within `4(pBd p + 1) + 1` of a point of norm `≤ 1`. -/
 theorem roots_W {n : Nat} {p : List Cx} (hlen : p.length = n + 1) (hlead : Eqv (pcoef p n) (ofR (R.ofQ 1))) {x : Cx}
