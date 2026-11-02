@@ -84,13 +84,13 @@ theorem near_pt_fac {G g : Cx} {p roots near : List Cx} {κ ε x0 y σ ρ ρ' : 
     (hk : R.Le (R.exp k) (R.ofQ (κ * κ) * Kc * R.ofQ (invSucc 7) * R.pw (R.ofQ (invSucc 3)) B))
     (hk' : R.Le ρB (R.exp k'))
     (hgl : R.Le (R.ofQ (invSucc cg')) (norm g)) (hGg : R.Le (normSq G) (F * normSq g)) (hF : R.Le F (R.exp kF)) :
-    R.Le (sumAbs c ρ' (near.map (qr x0 N)) (R.ofQ σ) + R.ofQ qhalf * (k + -k' + -kF))
+    R.Le (sumAbs c ρ' (near.map (qrd x0 N)) (R.ofQ σ) + R.ofQ qhalf * (k + -k' + -kF))
       (R.ofQ qhalf * R.logC (c2i cg') (normSq g)) := by
   have h := near_pt hp hsub hB hκ0 hκ1 hG hGl hε1 hpx hKc0 hρB0 hW1 hW hρ hρ0 hρ'0 hN h2 hc hk hk'
   have hl := logC_fac hGl hgl hGg hF
   have hq : Q.Le 0 qhalf := by unfold qhalf Q.Le; decide
   have h3 := R.add_le_add (R.le_trans h (R.mul_le_mul_left' (R.ofQ_le hq) hl)) (R.le_refl (-(R.ofQ qhalf * kF)))
-  generalize sumAbs c ρ' (near.map (qr x0 N)) (R.ofQ σ) = S at h3 ⊢
+  generalize sumAbs c ρ' (near.map (qrd x0 N)) (R.ofQ σ) = S at h3 ⊢
   generalize R.logC (c2i cg') (normSq g) = Lg at h3 ⊢
   refine R.le_of_eqv_of_le ?_ (R.le_of_le_of_eqv h3 ?_)
   · exact RE.eqv [S, k, k', kF] (e1 := .add (.var 0) (.mul (.const qhalf) (.add (.add (.var 1) (.neg (.var 2))) (.neg (.var 3)))))
@@ -117,16 +117,16 @@ theorem near_int_fac {g G : R → Cx} {cg cg' M : Nat} {ω : Nat → Nat} (hU : 
     (hρ : R.Le (R.ofQ ρ * R.ofQ ρ * R.pw W roots.length)
       (R.ofQ (invSucc 1) * ((R.ofQ (invSucc cg) + -R.ofQ ε) * (R.ofQ (invSucc cg) + -R.ofQ ε))))
     (hρ0 : Q.Le 0 ρ) (hρ'0 : Q.Le 0 ρ') (hρ'1 : Q.Le ρ' 1) (hN : Q.Le (invSucc N) ρ') (h2 : Q.Le (ρ' + ρ') ρ)
-    (hc : Q.Le (invSucc c) ρ') (hqM : ∀ a', a' ∈ near → Q.Le (Q.abs (qr x0 N a')) (mq M))
+    (hc : Q.Le (invSucc c) ρ') (hqM : ∀ a', a' ∈ near → Q.Le (Q.abs (qrd x0 N a')) (mq M))
     (hk : R.Le (R.exp k) (R.ofQ (κ * κ) * Kc * R.ofQ (invSucc 7) * R.pw (R.ofQ (invSucc 3)) B))
     (hk' : R.Le ρB (R.exp k'))
     (hgl : ∀ σ : Q, Q.Le a σ → Q.Le σ b → R.Le (R.ofQ (invSucc cg')) (norm (g (R.ofQ σ))))
     (hGg : ∀ σ : Q, Q.Le a σ → Q.Le σ b → R.Le (normSq (G (R.ofQ σ))) (F * normSq (g (R.ofQ σ))))
     (hF : R.Le F (R.exp kF)) :
     R.Le (-R.ofQ (mq (2 * B)) + (R.ofQ qhalf * (k + -k' + -kF)) * R.ofQ (b + -a)) (R.integral hU ha hb) := by
-  have hqs : ∀ q, q ∈ near.map (qr x0 N) → Q.Le (Q.abs q) (mq M) := fun q hq => by
+  have hqs : ∀ q, q ∈ near.map (qrd x0 N) → Q.Le (Q.abs q) (mq M) := fun q hq => by
     obtain ⟨a', ha', rfl⟩ := List.mem_map.1 hq; exact hqM a' ha'
-  obtain ⟨ωS, hS⟩ := sumAbs_ucOn c M hρ'0 hρ'1 (near.map (qr x0 N)) hqs
+  obtain ⟨ωS, hS⟩ := sumAbs_ucOn c M hρ'0 hρ'1 (near.map (qrd x0 N)) hqs
   have hCu := R.ucOn_constR (R.ofQ qhalf * (k + -k' + -kF)) M
   have hF' := R.ucOn_add hS hCu
   have hmono := R.integral_mono' hF' hU ha hb hab fun σ s1 s2 =>
@@ -134,8 +134,8 @@ theorem near_int_fac {g G : R → Cx} {cg cg' M : Nat} {ω : Nat → Nat} (hU : 
       hN h2 hc hk hk' (hgl σ s1 s2) (hGg σ s1 s2) hF
   refine R.le_trans ?_ hmono
   refine R.le_of_le_of_eqv ?_ (R.eqv_symm (R.integral_add_fn hS hCu hF' ha hb))
-  have hS2 := int_sumAbs_ge hab ha hb hc hρ'1 (near.map (qr x0 N)) hqs hS
-  have hlen : (near.map (qr x0 N)).length ≤ B := by rw [List.length_map]; exact hB
+  have hS2 := int_sumAbs_ge hab ha hb hc hρ'1 (near.map (qrd x0 N)) hqs hS
+  have hlen : (near.map (qrd x0 N)).length ≤ B := by rw [List.length_map]; exact hB
   refine R.add_le_add (R.le_trans (R.neg_le_neg (R.ofQ_le (mq_le_mq_q (by omega)))) hS2) ?_
   exact R.le_of_eqv (R.eqv_symm (R.eqv_trans (R.integral_constR _ hab ha hb)
     (R.mul_respects (R.eqv_refl _) (qsubR b a))))

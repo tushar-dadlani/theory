@@ -353,20 +353,20 @@ theorem neg_le_absR (u : R) : R.Le (-u) (R.abs u) :=
     (e2 := .var 0) fun v => by qringc))
 
 /-- **The readings of the near roots** are within `5` of `0`: `|9/8 + Re a|ₙ ≤ 5` for `|a|² ≤ ρ²`. -/
-theorem qr_le5 {a : Cx} (N : Nat) (ha : R.Le (normSq a) (R.ofQ ρc * R.ofQ ρc)) : Q.Le (Q.abs (qr σc N a)) (mq 5) := by
+theorem qr_le5 {a : Cx} (N : Nat) (ha : R.Le (normSq a) (R.ofQ ρc * R.ofQ ρc)) : Q.Le (Q.abs (qrd σc N a)) (mq 5) := by
   have h4 : R.Le (R.abs a.re * R.abs a.re) (R.ofQ (mq 2) * R.ofQ (mq 2)) :=
     R.le_of_eqv_of_le (abs_sq_eqv _) (R.le_trans (re_sq_le_ns a) (R.le_trans ha (R.le_trans rho_sq_le
       (R.le_trans (mq_cast_le (by decide : 3 ≤ 4)) (R.le_of_eqv (R.eqv_symm mq22))))))
   have h2 : R.Le (R.abs a.re) (R.ofQ (mq 2)) := R.le_of_sq_le_q (by show (0 : Int) < 2; decide) (R.abs_nonneg _) h4
   have hs1 : R.Le (R.abs (a.re + -R.ofQ (a.re.seq N))) (R.ofQ 1) :=
     R.le_trans (abs_seq_le' a.re N) (R.ofQ_le (invSucc_le_one N))
-  have up : R.Le (R.ofQ (qr σc N a)) (R.ofQ (mq 5)) := by
+  have up : R.Le (R.ofQ (qrd σc N a)) (R.ofQ (mq 5)) := by
     refine R.le_trans (R.le_of_eqv (RE.eqv [a.re] (e1 := .const (σc + a.re.seq N))
       (e2 := .add (.const σc) (.add (.var 0) (.neg (.add (.var 0) (.neg (.const (a.re.seq N))))))) fun v => by qringc))
       (R.le_trans (R.add_le_add (R.le_refl _) (R.add_le_add (R.le_trans (R.le_abs_self' _) h2)
         (R.le_trans (neg_le_absR _) hs1))) ?_)
     exact cle (a := σc + (mq 2 + 1)) (b := mq 5) (fun _ => rfl) (fun _ => rfl) (by unfold σc Q.Le mq ofInt; decide)
-  have lo : R.Le (-R.ofQ (qr σc N a)) (R.ofQ (mq 5)) := by
+  have lo : R.Le (-R.ofQ (qrd σc N a)) (R.ofQ (mq 5)) := by
     refine R.le_trans (R.le_of_eqv (RE.eqv [a.re] (e1 := .neg (.const (σc + a.re.seq N)))
       (e2 := .add (.neg (.const σc)) (.add (.neg (.var 0)) (.add (.var 0) (.neg (.const (a.re.seq N)))))) fun v => by qringc))
       (R.le_trans (R.add_le_add (R.le_refl _) (R.add_le_add (R.le_trans (neg_le_absR _) h2)

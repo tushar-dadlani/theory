@@ -3,7 +3,7 @@
   bound TB5, part 16).
 
   On a horizontal side `Im w = y` of the right half (`w = s/2`), the `ζ`-part of the `log|ξ|`-integrand is
-  `½ log|ζ(2t + 2iy)|²`. Over `t ∈ [¼, 17/20]` (`σ = 2t ∈ [½, 17/10]`) it is the integrand of `Cx.zeta_logint_log` at
+  `½ log|ζ(2t + 2iy)|²`. Over `t ∈ [¼, 17/20]` (`σ = 2t ∈ [½, 17/10]`) it is the integrand of `Cx.zeta_logint_logJ` at
   `σ = 2t`, so:
   * `∫ₐᵇ f(2t) dt = ½ ∫_{2a}^{2b} f` (`Cx.R.integral_double`, from `R.integral_scale` and `R.integral_endpoints`), with the
     uniform continuity of `f(2t)` from that of `f` (`Cx.R.ucOn_double`);
@@ -19,7 +19,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxScale
-import TDLean.Constructive.CxZetaLogBd
+import TDLean.Constructive.CxZetaLogJ
 
 namespace TDLean.Constructive
 
@@ -66,7 +66,7 @@ theorem R.integral_double {f : R → R} {M M' : Nat} {ω ω' ω2 : Nat → Nat} 
   exact R.mul_respects (R.eqv_refl _) (R.eqv_trans hs he)
 
 /-- **`log|ζ|` on the near part of a horizontal side is `O(log T)`**: for any uniformly continuous `h` agreeing at the
-  rational points of `[¼, 17/20]` with `log|ζ(2t + i h_T)|` (the integrand of `Cx.zeta_logint_log` at `σ = 2t`).
+  rational points of `[¼, 17/20]` with `log|ζ(2t + i h_T)|` (the integrand of `Cx.zeta_logint_logJ` at `σ = 2t`; the constant is the Jensen one since W662).
   Also exports the lower bound `|ζ| ≥ 1/(zLB T + 1)` along the segment at that height (`Cx.zC_line`). -/
 theorem side_zlow_bd : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
     (∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x))) ∧
@@ -77,7 +77,7 @@ theorem side_zlow_bd : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hi
           (R.ofQ (qr 2 0) * R.ofQ q))) →
       R.Le (R.abs (R.integral hh h1 h2))
         (R.ofQ (invSucc 1) * R.ofQ (mq (K * lg2N (T + 8)) * Q.abs (s17 - invSucc 1))) := by
-  obtain ⟨K, hK⟩ := zeta_logint_log
+  obtain ⟨K, hK⟩ := zeta_logint_logJ
   refine ⟨K, fun T hT => ?_⟩
   obtain ⟨iy, hiy, hl, hU, hI⟩ := hK T hT
   refine ⟨iy, hiy, hl, fun {h M ωh} hh h1 h2 hagree => ?_⟩
