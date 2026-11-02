@@ -327,8 +327,77 @@ abbrev zXs (T : Nat) : Nat := zSBG3 (za T) (zch T) (zc1 T) (zc2 T) (zc3 T) (T + 
 abbrev zB0 (T : Nat) : Nat := blen (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T)) - 1
 /-- The bit length of the `λ` inequality at the centre rate: `16G²X²·4^B` (W667: `(ρ²)^B ≤ 49^B/16^B`, `49 ≤ 4·16`). -/
 abbrev zL1 (T : Nat) : Nat := blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T) * 2 ^ (2 * zB0 T))
-/-- `λ₀ = 10⌈(2m(z_F) + L₁)/27⌉`, all in natural units (`4^m 2^{L₁} = 2^{2m+L₁}`, `e^{20} ≥ 2^{27}`). -/
-abbrev zL0 (T : Nat) : Nat := 10 * ((2 * bpm (zF T) (T + 6) + zL1 T + 26) / 27)
+/-- **The sample count** `2^m`, `m = blen(n + 1)` for the model's degree `n = D + 3`: the least `m` that
+  `Cx.poly_pt_exact` allows (W668; until W667 the budget's `m = 2 blen(a + b) + 10`, about three times as large). -/
+abbrev zmS (T : Nat) : Nat := blen (bpD (zF T) (T + 6) + 4)
+/-- `λ₀ = 10⌈(2m + L₁)/27⌉`, all in natural units (`4^m 2^{L₁} = 2^{2m+L₁}`, `e^{20} ≥ 2^{27}`). -/
+abbrev zL0 (T : Nat) : Nat := 10 * ((2 * zmS T + zL1 T + 26) / 27)
+
+theorem zmS_hM (T : Nat) : bpD (zF T) (T + 6) + 3 + 1 ≤ 2 ^ zmS T := by
+  have h := lt_blen (bpD (zF T) (T + 6) + 4)
+  show _ ≤ 2 ^ blen (bpD (zF T) (T + 6) + 4)
+  generalize bpD (zF T) (T + 6) = D at h ⊢
+  generalize 2 ^ blen (D + 4) = P at h ⊢
+  omega
+
+theorem lt_two_pow_J : ∀ n : Nat, n < 2 ^ n
+  | 0 => by decide
+  | n + 1 => by rw [Nat.pow_succ]; have := lt_two_pow_J n; omega
+
+/-- `blen n ≤ k + 1` from `n < 2^{k+1}`. -/
+theorem blen_le_lt2 {n k : Nat} (h : n < 2 ^ (k + 1)) : blen n ≤ k + 1 := by
+  have := log2_le_of_lt h; show Nat.log2 n + 1 ≤ k + 1; omega
+
+/-- The Bernoulli width: `w ≤ blen(D + 4) + 19` (`12 e_B(10) < 2^{19}`). -/
+theorem bpw_le (z S : Nat) : bpw z S ≤ blen (bpD z S + 4) + 19 := by
+  unfold bpw
+  rw [show eB (9 + 1) = 22029 from rfl]
+  generalize bpD z S = D
+  have h := lt_blen (D + 4)
+  have h2 : 3 * ((D + 3) * (4 * 22029)) < 2 ^ (blen (D + 4) + 18 + 1) := by
+    rw [show blen (D + 4) + 18 + 1 = blen (D + 4) + 19 by omega, Nat.pow_add,
+      show (2 : Nat) ^ 19 = 524288 by decide]
+    generalize 2 ^ blen (D + 4) = P at h ⊢
+    omega
+  exact blen_le_lt2 h2
+
+/-- The model's degree is at least `882`. -/
+theorem bpD_ge (z S : Nat) : 882 ≤ bpD z S := by
+  have hE : E1 = 6 := by decide
+  have h1 : 1 ≤ blen (bpC z S) + 80 * bE * bpm z S := by have := blen_pos (bpC z S); omega
+  unfold bpD bpr bpr1; rw [hE]
+  generalize blen (bpC z S) + 80 * bE * bpm z S = X at h1 ⊢
+  omega
+
+/-- `14m + 266 ≤ 2^m` for `m ≥ 10`. -/
+theorem pow_big14 {m : Nat} (h : 10 ≤ m) : 14 * m + 266 ≤ 2 ^ m := by
+  obtain ⟨k, rfl⟩ : ∃ k, m = 10 + k := ⟨m - 10, by omega⟩
+  rw [Nat.pow_add, show (2 : Nat) ^ 10 = 1024 by decide]
+  have := lt_two_pow_J k
+  generalize 2 ^ k = P at this ⊢
+  omega
+
+theorem zmS_hK (T : Nat) : 2 * bpK (zF T) (T + 6) < 2 ^ zmS T := by
+  have hKw := bp_hKw (zF T) (T + 6)
+  have hw := bpw_le (zF T) (T + 6)
+  have hD := bpD_ge (zF T) (T + 6)
+  have h10 : 10 ≤ zmS T := by
+    show 10 ≤ blen (bpD (zF T) (T + 6) + 4)
+    generalize bpD (zF T) (T + 6) = D at hD ⊢
+    rcases Nat.lt_or_ge (blen (D + 4)) 10 with h | h
+    · have h1 := Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.le_of_lt_succ h)
+      have h2 := lt_blen (D + 4)
+      rw [show (2 : Nat) ^ 9 = 512 by decide] at h1
+      omega
+    · exact h
+  have hp := pow_big14 h10
+  show 2 * bpK (zF T) (T + 6) < 2 ^ blen (bpD (zF T) (T + 6) + 4)
+  change 14 * blen (bpD (zF T) (T + 6) + 4) + 266 ≤ 2 ^ blen (bpD (zF T) (T + 6) + 4) at hp
+  generalize 2 ^ blen (bpD (zF T) (T + 6) + 4) = P at hp ⊢
+  generalize blen (bpD (zF T) (T + 6) + 4) = m at hw hp
+  generalize bpw (zF T) (T + 6) = w at hKw hw
+  generalize bpK (zF T) (T + 6) = K at hKw
+  omega
 
 /-- Jensen's count for `B + 1 = blen(8G²X²)`: `8G²X² 49^{B+1} + 1 ≤ 121^{B+1}` (`2·49 ≤ 121`). -/
 theorem zB0_hB (T : Nat) : 8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T) * 49 ^ (zB0 T + 1) + 1 ≤
@@ -767,10 +836,10 @@ theorem zjensen_pt {T : Nat} (hT : 5 ≤ T) :
     have h3 : zF T = zLB T + zK 7 := rfl
     omega
   exact holo_pt_exact (zp_len _ T) (zp_lead _ T) (Kη := bpKη (zF T) (T + 6)) (z := zK 7) (Xb := zXs T)
-    (Ee := bpA (zF T) (T + 6) - 1) (B := zB0 T) (m := bpm (zF T) (T + 6)) (K := bpK (zF T) (T + 6))
+    (Ee := bpA (zF T) (T + 6) - 1) (B := zB0 T) (m := zmS T) (K := bpK (zF T) (T + 6))
     (w := bpw (zF T) (T + 6)) (L0 := zL0 T)
-    (fun jj _ => zmodel_up_s (zF T) hT _ jj) (zmodel_c0 (zF T) hT) hE (zB0_hB T) (bp_hM _ _) (bp_hKw _ _)
-    (bp_hw _ _) (bp_hK _ _) (hlam_okJ (zK 7) (zL_hN T (bpm (zF T) (T + 6))) (hP_ok _ _))
+    (fun jj _ => zmodel_up_s (zF T) hT _ jj) (zmodel_c0 (zF T) hT) hE (zB0_hB T) (zmS_hM T) (bp_hKw _ _)
+    (bp_hw _ _) (zmS_hK T) (hlam_okJ (zK 7) (zL_hN T (zmS T)) (hP_ok _ _))
 
 /-- Every root of `pfactor` is within `4(pBd p + 1) + 1` of a point of norm `≤ 1`. -/
 theorem roots_W {n : Nat} {p : List Cx} (hlen : p.length = n + 1) (hlead : Eqv (pcoef p n) (ofR (R.ofQ 1))) {x : Cx}

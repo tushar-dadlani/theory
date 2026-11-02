@@ -13,6 +13,8 @@
     `lg X ≤ L + a + c_h + 6 ≈ 4.39L + 13.5` (`Cx.lg_zXs`; was `8L + 16`), `K_J = 6135 + 15 lg lg c`.
   * W667: the disc geometry `R₁ = 11/4`, `ρ = 7/4`, `θ = 5/6` (`B ≤ 14 + 2 lg X`, `L₁ ≤ 16 + 2 lg X + 2B`, far factor
     `24(λ₀ + 2)`), with samples at `Re s ≥ −13/8` (`lg X ≈ 6.07L + 16.7`): `K_J = 1553 + 9 lg lg c`.
+  * W668: the sample count `2^m` with `m = blen(n + 1)` for the model's degree `n` (`Cx.zmS`, `Cx.zmS_le`:
+    `m ≤ 48 + lg lg(T+8) + lg lg c`, was `2L + 2 lg lg c + 154`): `K_J = 1060 + 5 lg lg c`.
   * The upper side: `log |ζ| ≤ lg zUB²` pointwise, so `∫ log |ζ| ≤ lg zUB² · 6/5` (`Cx.zeta_int_hi`).
   * **`Cx.zeta_logint_logJ`**: the statement of `Cx.zeta_logint_log` with the constant `Cx.zKJ`
     (lower side `Cx.zeta_int_lo`, W661). `Cx.side_zlow_bd` now uses it, so the whole Turing certificate does.
@@ -415,7 +417,57 @@ theorem lg_zXs (T : Nat) : lg2N (zXs T) ≤ lg2N (T + 8) + za T + zch T + 6 := b
     lg_lt (lt_pow2_succ _)
   omega
 
-theorem zKlo_eq (T : Nat) : zKlo T = 24 * (10 * ((2 * bpm (zF T) (T + 6) + zL1 T + 26) / 27) + 2) + 2 * zB0 T + 11 +
+/-- `D + 3 = 211200 m + 880 lg C + 5` (`Cx.bp_len` with `E₁ = 6`). -/
+theorem bpD3_eq (z S : Nat) : bpD z S + 3 = 211200 * bpm z S + (880 * lg2N (bpC z S) + 5) := by
+  rw [bp_len]
+  show (8 * E1 + 7) * 16 * (80 * blen E1) * bpm z S + ((8 * E1 + 7) * 16 * blen (bpC z S) + 5) =
+    211200 * bpm z S + (880 * blen (bpC z S) + 5)
+  generalize blen (bpC z S) = b
+  generalize bpm z S = m
+  have hE : E1 = 6 := by decide
+  have hb : blen 6 = 3 := by decide
+  rw [hE, hb]
+
+/-- The arithmetic of `Cx.zmS_le`, on variables. -/
+theorem zmS_core {D m C c q L l : Nat} (hD : D + 3 = 211200 * m + (880 * C + 5)) (hm : m ≤ 2 * L + 2 * q + 154)
+    (hC : C ≤ 100000000000 * L + 1000000 * c + 10000000) (hc : c < 2 ^ q) (hL : L < 2 ^ l) :
+    D + 4 < 2 ^ (46 + l + q + 1) := by
+  have hq := lt_two_pow_J q
+  have hX : 1 ≤ 2 ^ l := Nat.one_le_two_pow
+  have hY : 1 ≤ 2 ^ q := Nat.one_le_two_pow
+  have hP : 2 ^ (46 + l + q + 1) = 2 ^ 47 * (2 ^ l * 2 ^ q) := by
+    rw [show 46 + l + q + 1 = 47 + l + q by omega, Nat.pow_add, Nat.pow_add, Nat.mul_assoc]
+  have hXP : 2 ^ l ≤ 2 ^ l * 2 ^ q := Nat.le_mul_of_pos_right _ hY
+  have hYP : 2 ^ q ≤ 2 ^ l * 2 ^ q := Nat.le_mul_of_pos_left _ hX
+  rw [hP, show (2 : Nat) ^ 47 = 140737488355328 by decide]
+  generalize 2 ^ l * 2 ^ q = P at hXP hYP
+  generalize 2 ^ l = X at hX hL hXP
+  generalize 2 ^ q = Y at hY hc hq hYP
+  omega
+
+/-- **The sample count is `m ≤ 48 + lg lg(T + 8) + lg lg c`** (W668; the budget's `m` is `≤ 2L + 2 lg lg c + 154`). -/
+theorem zmS_le (T : Nat) : zmS T ≤ 48 + lg2N (lg2N (T + 8)) + lg2N (lg2N (bpA_polyB (zK 7)).c) := by
+  have hb := zmS_core (bpD3_eq (zF T) (T + 6)) (bpm_F2 T) (lgC_F T) (lt_lg2N (lg2N (bpA_polyB (zK 7)).c))
+    (lt_lg2N (lg2N (T + 8)))
+  have h := blen_le_lt2 hb
+  show blen (bpD (zF T) (T + 6) + 4) ≤ _
+  omega
+
+theorem two_mul_le_pow2 : ∀ k : Nat, 2 * k ≤ 2 ^ k
+  | 0 => by decide
+  | k + 1 => by
+    rw [Nat.pow_succ]; have := two_mul_le_pow2 k; have := Nat.one_le_two_pow (n := k); omega
+
+/-- `2 lg n ≤ n + 2`. -/
+theorem lg2_half (n : Nat) : 2 * lg2N n ≤ n + 2 := by
+  show 2 * (Nat.log2 n + 1) ≤ n + 2
+  by_cases h : n = 0
+  · subst h; decide
+  · have h1 := Nat.log2_self_le h
+    have h2 := two_mul_le_pow2 (Nat.log2 n)
+    omega
+
+theorem zKlo_eq (T : Nat) : zKlo T = 24 * (10 * ((2 * zmS T + zL1 T + 26) / 27) + 2) + 2 * zB0 T + 11 +
     lg2N (T + 1 + 2 + 1) := rfl
 
 /-- `B ≤ 14 + 2 lg X` (W667 budget). -/
@@ -437,10 +489,11 @@ theorem zL1_le (T : Nat) : zL1 T ≤ 16 + 2 * lg2N (zXs T) + 2 * zB0 T := by
   omega
 
 set_option maxRecDepth 20000 in
-/-- **`lg zUB² + 2B + K_lo ≤ K_J · L`** with `K_J = 1553 + 9 lg lg c ≈ 1.7·10³` (W667, W666 had `6135 + 15 lg lg c`, W665 `8242`, W664 `17866 + 20 lg lg c`; `lg lg c = 20`; the closed
+/-- **`lg zUB² + 2B + K_lo ≤ K_J · L`** with `K_J = 1060 + 5 lg lg c ≈ 1.2·10³` (W668, the sample count `Cx.zmS`;
+  W667 had `1553 + 9 lg lg c`, W666 had `6135 + 15 lg lg c`, W665 `8242`, W664 `17866 + 20 lg lg c`; `lg lg c = 20`; the closed
   constant `c` is never unfolded: the kernel would try to evaluate it). -/
 theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤
-    (1553 + 9 * lg2N (lg2N (bpA_polyB (zK 7)).c)) * lg2N (T + 8) := by
+    (1060 + 5 * lg2N (lg2N (bpA_polyB (zK 7)).c)) * lg2N (T + 8) := by
   have hU := lg_zUB7 T
   have x := lg_zXs T
   have hza : 29 * za T ≤ 8 * zEm T + 28 := by unfold za; omega
@@ -448,18 +501,19 @@ theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤
   have hzE := zEm_le T
   have hB := zB0_le T
   have hL1 := zL1_le T
-  have hm := bpm_F2 T
+  have hm := zmS_le T
+  have hl2 := lg2_half (lg2N (T + 8))
   have l4 : lg2N (T + 1 + 2 + 1) ≤ lg2N (T + 8) := lg2N_mono (by omega)
   have hL := lg_T8 T
   rw [zKlo_eq]
   generalize lg2N (lg2N (bpA_polyB (zK 7)).c) = q at *
   have k := Nat.mul_le_mul_left q hL
-  have e : (1553 + 9 * q) * lg2N (T + 8) = 1553 * lg2N (T + 8) + 9 * (q * lg2N (T + 8)) := by
+  have e : (1060 + 5 * q) * lg2N (T + 8) = 1060 * lg2N (T + 8) + 5 * (q * lg2N (T + 8)) := by
     rw [Nat.add_mul, Nat.mul_assoc]
   rw [e]
   generalize q * lg2N (T + 8) = P at k ⊢
   generalize lg2N (zUB T * zUB T) = u at *
-  generalize bpm (zF T) (T + 6) = mm at *
+  generalize zmS T = mm at *
   generalize zL1 T = LL at *
   generalize zB0 T = BB at *
   generalize lg2N (zXs T) = xx at *
@@ -467,14 +521,15 @@ theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤
   generalize za T = aa at *
   generalize zch T = cc at *
   generalize zEm T = EE at *
+  generalize lg2N (lg2N (T + 8)) = ll at *
   generalize lg2N (T + 8) = L at *
   have hac : 232 * (aa + cc) ≤ 1176 * L + 2471 := by omega
   have hx' : 232 * xx ≤ 1408 * L + 3863 := by omega
   have hB' : 232 * BB ≤ 2816 * L + 10974 := by omega
   have hL1' : 232 * LL ≤ 8448 * L + 33386 := by omega
-  have hLl : 27 * (10 * ((2 * mm + LL + 26) / 27)) * 232 ≤ 10 * (9376 * L + 928 * q + 110874) := by omega
+  have hLl : 27 * (10 * ((2 * mm + LL + 26) / 27)) * 232 ≤ 10 * (8680 * L + 464 * q + 62154) := by omega
   generalize 10 * ((2 * mm + LL + 26) / 27) = lam at hLl ⊢
-  clear hB hL1 x hza hzc hzE hx' hac
+  clear hB hL1 x hza hzc hzE hx' hac hm hl2
   omega
 
 /-! ## The upper side and the assembly -/
@@ -524,7 +579,7 @@ theorem logint_fin {I : R} {u B Klo K L : Nat}
     refine Q.le_of_le_of_eqv ?_ (Q.mul_respects (Q.eqv_refl _) (Q.eqv_symm ed))
     unfold Q.Le s17 invSucc mq ofInt; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; omega
 
-/-- **`|∫ log |ζ|| ≤ K_J lg(T + 8) · 6/5` on the lines of `zC_line`**, `K_J = 1553 + 9 lg lg c ≈ 1.7·10³` (W667; W666 had `6135 + 15 lg lg c`, W665 `8242`, W664 `17866 + 20 lg lg c`, W663 `66774`, W662 `188866`, was
+/-- **`|∫ log |ζ|| ≤ K_J lg(T + 8) · 6/5` on the lines of `zC_line`**, `K_J = 1060 + 5 lg lg c ≈ 1.2·10³` (W668; W667 had `1553 + 9 lg lg c`, W666 had `6135 + 15 lg lg c`, W665 `8242`, W664 `17866 + 20 lg lg c`, W663 `66774`, W662 `188866`, was
   `128 + 2e + 2 lg c ≈ 2.7·10⁶`): the statement of `Cx.zeta_logint_log` with the Jensen constant. -/
 theorem zeta_logint_logJ : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
     (∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x))) ∧
@@ -532,7 +587,7 @@ theorem zeta_logint_logJ : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, �
     ∀ {M : Nat} (hM1 : Q.Le (Q.abs (invSucc 1)) (mq M)) (hM2 : Q.Le (Q.abs s17) (mq M)) {ω : Nat → Nat}
       (hU : R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)) M ω),
       R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (K * lg2N (T + 8)) * Q.abs (s17 - invSucc 1))) :=
-  ⟨1553 + 9 * lg2N (lg2N (bpA_polyB (zK 7)).c), fun T hT => by
+  ⟨1060 + 5 * lg2N (lg2N (bpA_polyB (zK 7)).c), fun T hT => by
     obtain ⟨iy, hiy, hl, hU, -⟩ := zeta_logint T hT
     exact ⟨iy, hiy, hl, hU, fun {M} hM1 hM2 {ω} hU' => logint_fin (zeta_int_lo hT hiy hl hM1 hM2 hU')
       (zeta_int_hi hT hiy hl hM1 hM2 hU') (zKJ_spec T)⟩⟩
