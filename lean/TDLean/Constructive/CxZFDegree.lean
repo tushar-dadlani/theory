@@ -49,34 +49,20 @@ def pbz_C : PolyB (fun S => bpC (S + 2) S) :=
   ((((((((pb_S1.mul pb_emK).mul (const 17)).mul (const 4)).mul pbz_A0).mul pbz_EL).add
     (((const 4).mul pbz_A0).mul pbz_EL)).add pb_S).add (const 2)).mono fun S => by unfold bpC; exact Nat.le_refl _
 
-/-- `n < 2^k` gives `blen n ≤ k` (for `k ≥ 1`). -/
-theorem blen_le_of_lt {n k : Nat} (hk : 1 ≤ k) (h : n < 2 ^ k) : blen n ≤ k := by
-  show n.log2 + 1 ≤ k
-  by_cases h0 : n = 0
-  · subst h0; simp [Nat.log2_zero]; omega
-  · have := (Nat.log2_lt h0).mpr h; omega
-
-theorem blen_mono {a b : Nat} (h : a ≤ b) : blen a ≤ blen b :=
-  blen_le_of_lt (by show 1 ≤ b.log2 + 1; omega) (Nat.lt_of_le_of_lt h (lt_blen b))
-
-/-- **`blen` of a polynomially bounded function.** -/
-theorem blen_polyB {f : Nat → Nat} (P : PolyB f) (S : Nat) : blen (f S) ≤ blen P.c + P.e * blen (S + 2) := by
-  have h1 := P.le S
-  have h2 : P.c * (S + 2) ^ P.e < 2 ^ (blen P.c + P.e * blen (S + 2)) := by
-    rw [Nat.pow_add, Nat.mul_comm P.e, Nat.pow_mul]
-    have a1 := lt_blen P.c
-    have a2 : (S + 2) ^ P.e ≤ (2 ^ blen (S + 2)) ^ P.e := Nat.pow_le_pow_left (Nat.le_of_lt (lt_blen _)) _
-    have a3 : 0 < (2 ^ blen (S + 2)) ^ P.e := Nat.pow_pos (Nat.pow_pos (by decide))
-    calc P.c * (S + 2) ^ P.e ≤ P.c * (2 ^ blen (S + 2)) ^ P.e := Nat.mul_le_mul_left _ a2
-      _ < 2 ^ blen P.c * (2 ^ blen (S + 2)) ^ P.e := Nat.mul_lt_mul_of_pos_right a1 a3
-  exact blen_le_of_lt (by have := Nat.le_add_right 1 (blen P.c - 1 + P.e * blen (S + 2)); show 1 ≤ P.c.log2 + 1 + _; omega)
-    (Nat.lt_of_le_of_lt h1 h2)
-
-/-- The degree as a linear function of `blen (bpC z S)`. -/
-theorem bpD_eq (z S : Nat) : bpD z S = (8 * E1 + 7) * 16 * (1 + 80 * bE * ((168 * eB (9 + 1) + 1) * ((8 * E1 + 7) * 16))) *
+/-- The degree is at most a linear function of `blen (bpC z S)` (an equality until `bpm` became logarithmic, W657). -/
+theorem bpD_le (z S : Nat) : bpD z S ≤ (8 * E1 + 7) * 16 * (1 + 80 * bE * ((168 * eB (9 + 1) + 1) * ((8 * E1 + 7) * 16))) *
     blen (bpC z S) + ((8 * E1 + 7) * 16 * (80 * bE * (bpa + (168 * eB (9 + 1) + 1) * 5 + 24)) + 2) := by
-  unfold bpD bpr bpr1 bpm bpb' bpβ; generalize E1 = E; generalize eB (9 + 1) = c; generalize blen (bpC z S) = b
-  generalize bE = e; generalize bpa = a; ring
+  have hm := bpm_le z S
+  unfold bpD bpr bpr1
+  unfold bpb' bpβ at hm
+  generalize bpm z S = m at hm ⊢
+  generalize E1 = E at hm ⊢; generalize eB (9 + 1) = c at hm ⊢; generalize blen (bpC z S) = b at hm ⊢
+  generalize bE = e at hm ⊢; generalize bpa = a at hm ⊢
+  calc (8 * E + 7) * (16 * (b + 80 * e * m)) + 2
+      ≤ (8 * E + 7) * (16 * (b + 80 * e * (a + ((168 * c + 1) * ((8 * E + 7) * 16 * b + 5) + 14) + 10))) + 2 :=
+        Nat.add_le_add_right (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.add_le_add_left
+          (Nat.mul_le_mul_left _ hm) _))) _
+    _ = _ := by ring
 
 /-- The factor of `blen (bpC z S)` in the degree, and the constant term. -/
 abbrev kDz : Nat := (8 * E1 + 7) * 16 * (1 + 80 * bE * ((168 * eB (9 + 1) + 1) * ((8 * E1 + 7) * 16)))
@@ -84,7 +70,7 @@ abbrev b0Dz : Nat := (8 * E1 + 7) * 16 * (80 * bE * (bpa + (168 * eB (9 + 1) + 1
 
 theorem degZ_le_gen (P : PolyB (fun S => bpC (S + 2) S)) (S : Nat) :
     bpD (S + 2) S ≤ kDz * P.e * blen (S + 2) + (kDz * blen P.c + b0Dz) := by
-  rw [bpD_eq]
+  refine Nat.le_trans (bpD_le (S + 2) S) ?_
   have h := Nat.mul_le_mul_left kDz (blen_polyB P S)
   show kDz * blen (bpC (S + 2) S) + b0Dz ≤ _
   generalize blen (bpC (S + 2) S) = b at *

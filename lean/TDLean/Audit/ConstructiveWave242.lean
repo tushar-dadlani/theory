@@ -95,9 +95,9 @@ import TDLean.Constructive.CxASize
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pb_C
 
-/-- info: 'TDLean.Constructive.Cx.bpm_exp' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.pb_Ym' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.bpm_exp
+#print axioms TDLean.Constructive.Cx.pb_Ym
 
 /-- info: 'TDLean.Constructive.Cx.bpA_polyB' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

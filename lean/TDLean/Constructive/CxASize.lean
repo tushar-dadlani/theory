@@ -118,16 +118,56 @@ def pb_C (z : Nat) : PolyB (bpC z) :=
   ((((((((pb_S1.mul pb_emK).mul (const 17)).mul (const 4)).mul (pb_A0 z)).mul (pb_EL z)).add
     (((const 4).mul (pb_A0 z)).mul (pb_EL z))).add pb_S).add (const 2)).mono fun S => by unfold bpC; exact Nat.le_refl _
 
-/-- The exponent `80m`, linear in `blen C`. -/
-theorem bpm_exp (z S : Nat) : 80 * bpm z S =
-    80 * (bpa + (168 * eB (9 + 1) + 1) * 5 + 24) + 80 * ((168 * eB (9 + 1) + 1) * ((8 * E1 + 7) * 16)) * blen (bpC z S) := by
-  unfold bpm bpb' bpβ; generalize E1 = E; generalize eB (9 + 1) = c; generalize blen (bpC z S) = b; ring
+/-- `n < 2^k` gives `blen n ≤ k` (for `k ≥ 1`). -/
+theorem blen_le_of_lt {n k : Nat} (hk : 1 ≤ k) (h : n < 2 ^ k) : blen n ≤ k := by
+  show n.log2 + 1 ≤ k
+  by_cases h0 : n = 0
+  · subst h0; simp [Nat.log2_zero]; omega
+  · have := (Nat.log2_lt h0).mpr h; omega
 
-/-- **`A` is polynomial in the box size**, with the constants as data. -/
+theorem blen_mono {a b : Nat} (h : a ≤ b) : blen a ≤ blen b :=
+  blen_le_of_lt (by show 1 ≤ b.log2 + 1; omega) (Nat.lt_of_le_of_lt h (lt_blen b))
+
+/-- **`blen` of a polynomially bounded function.** -/
+theorem blen_polyB {f : Nat → Nat} (P : PolyB f) (S : Nat) : blen (f S) ≤ blen P.c + P.e * blen (S + 2) := by
+  have h1 := P.le S
+  have h2 : P.c * (S + 2) ^ P.e < 2 ^ (blen P.c + P.e * blen (S + 2)) := by
+    rw [Nat.pow_add, Nat.mul_comm P.e, Nat.pow_mul]
+    have a1 := lt_blen P.c
+    have a2 : (S + 2) ^ P.e ≤ (2 ^ blen (S + 2)) ^ P.e := Nat.pow_le_pow_left (Nat.le_of_lt (lt_blen _)) _
+    have a3 : 0 < (2 ^ blen (S + 2)) ^ P.e := Nat.pow_pos (Nat.pow_pos (by decide))
+    calc P.c * (S + 2) ^ P.e ≤ P.c * (2 ^ blen (S + 2)) ^ P.e := Nat.mul_le_mul_left _ a2
+      _ < 2 ^ blen P.c * (2 ^ blen (S + 2)) ^ P.e := Nat.mul_lt_mul_of_pos_right a1 a3
+  exact blen_le_of_lt (by have := Nat.le_add_right 1 (blen P.c - 1 + P.e * blen (S + 2)); show 1 ≤ P.c.log2 + 1 + _; omega)
+    (Nat.lt_of_le_of_lt h1 h2)
+
+theorem blen_le_self {n : Nat} (h : 1 ≤ n) : blen n ≤ n := by
+  show n.log2 + 1 ≤ n
+  have h0 : n ≠ 0 := by omega
+  have := Nat.lt_of_lt_of_le (Nat.lt_two_pow_self (n := n.log2)) (Nat.log2_self_le h0)
+  omega
+
+/-- `blen C` is linear in the box size (`Cx.blen_polyB`). -/
+def pb_blenC (z : Nat) : PolyB (fun S => blen (bpC z S)) :=
+  ⟨blen (pb_C z).c + (pb_C z).e, 1, fun S => by
+    have h := blen_polyB (pb_C z) S
+    have hl := blen_le_self (show 1 ≤ S + 2 by omega)
+    rw [Nat.pow_one]
+    have h1 : (pb_C z).e * blen (S + 2) ≤ (pb_C z).e * (S + 2) := Nat.mul_le_mul_left _ hl
+    have h2 : blen (pb_C z).c ≤ blen (pb_C z).c * (S + 2) := Nat.le_mul_of_pos_right _ (by omega)
+    have e : (blen (pb_C z).c + (pb_C z).e) * (S + 2) = blen (pb_C z).c * (S + 2) + (pb_C z).e * (S + 2) := by ring
+    omega⟩
+
+/-- The quantity `a + b` whose `blen` is `m` (W657). -/
+def pb_Ym (z : Nat) : PolyB (fun S => bpa + bpb' z S) :=
+  (((const bpa).add ((const (168 * eB (9 + 1) + 1)).mul (((const ((8 * E1 + 7) * 16)).mul (pb_blenC z)).add
+    (const 5)))).add (const 14)).mono fun S => Nat.le_of_eq (by unfold bpb' bpβ; ring)
+
+/-- **`A` is polynomial in the box size**, with the constants as data; `E₁^{80m} = E₁^{800}·E₁^{160·blen(a+b)}`. -/
 def bpA_polyB (z : Nat) : PolyB (bpA z) :=
-  (((pb_A0 z).mul (pb_EL z)).mul ((const (E1 ^ (80 * (bpa + (168 * eB (9 + 1) + 1) * 5 + 24)))).mul
-    (blenPow E1 (80 * ((168 * eB (9 + 1) + 1) * ((8 * E1 + 7) * 16))) (pb_C z)))).mono fun S => Nat.le_of_eq (by
-      rw [bpA_eq, bpm_exp, Nat.pow_add])
+  (((pb_A0 z).mul (pb_EL z)).mul ((const (E1 ^ 800)).mul (blenPow E1 160 (pb_Ym z)))).mono fun S => Nat.le_of_eq (by
+      rw [bpA_eq, show bpm z S = 2 * blen (bpa + bpb' z S) + 10 from rfl,
+        show 80 * (2 * blen (bpa + bpb' z S) + 10) = 800 + 160 * blen (bpa + bpb' z S) by ring, Nat.pow_add])
 
 /-- `A ≤ c·(T+8)^e` at `z = z_K`, `S = T + 6`. -/
 theorem zA_le (T : Nat) : bpA (zK 7) (T + 6) ≤ (bpA_polyB (zK 7)).c * (T + 8) ^ (bpA_polyB (zK 7)).e :=

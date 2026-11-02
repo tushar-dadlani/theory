@@ -7,8 +7,9 @@
   * `X = (S+1)z_EB + 1`, `B + 1 = 5·blen(8G²X²)`, `L₁ = blen(16G²X²1200^B)`, `L₀ = m + L₁`,
     `A = 4·3^B·8G²(32E₁)^{2B}·32·E₁^{80(L₀+2)}` (so `e = 1/A`), `r₁ = blen C + 80·blen(E₁)·m`,
     `N₀ + 2 = 2^{16r₁}`, `D = (8E₁+7)·16r₁ + 2`, `w = blen(12·len·e_B)`, `K = 7w − 1`.
-  * The loop `E → L₀ → m → len → D → N₀` is closed by `m = a + b + 10`, since `len` and `14w` are at most
-    `a·m + b` (`Cx.bp_lin`, from `Cx.lin_pow`).
+  * The loop `E → L₀ → m → len → D → N₀` is closed by `m = 2·blen(a + b) + 10`, since `len` and `14w` are at most
+    `a·m + b` (`Cx.bp_lin`, from `Cx.log_pow`). Until W657 it was `m = a + b + 10` (`Cx.lin_pow`), about `7·10¹⁵`
+    instead of about `120`; `A` carries `E₁^{80m}`, so that choice alone put `K_z` at `3·10¹⁸`.
 
   Nothing here uses `Classical.choice`.
 -/
@@ -58,8 +59,9 @@ def bpα : Nat := (8 * E1 + 7) * 16 * (80 * bE)
 def bpβ (z S : Nat) : Nat := (8 * E1 + 7) * 16 * blen (bpC z S) + 5
 def bpa : Nat := (168 * eB (9 + 1) + 1) * bpα
 def bpb' (z S : Nat) : Nat := (168 * eB (9 + 1) + 1) * bpβ z S + 14
-/-- The master parameter `m` (`2^m` exceeds the polynomial length and the Bernoulli count). -/
-def bpm (z S : Nat) : Nat := bpa + bpb' z S + 10
+/-- The master parameter `m` (`2^m` exceeds the polynomial length and the Bernoulli count): logarithmic in
+  `a + b` (W657). -/
+def bpm (z S : Nat) : Nat := 2 * blen (bpa + bpb' z S) + 10
 def bpL0 (z S : Nat) : Nat := bpm z S + bpL1 z S
 /-- `A = 1/e`, the size of the lower bound. -/
 def bpA (z S : Nat) : Nat :=
@@ -238,12 +240,45 @@ theorem lin_pow (a b : Nat) : a * (a + b + 10) + b ≤ 2 ^ (a + b + 10) := by
     omega
   omega
 
+/-- **The logarithmic closure of the loop**: `a·m + b ≤ 2^m` for `m = 2·blen(a + b) + 10`. -/
+theorem log_pow (a b : Nat) : a * (2 * blen (a + b) + 10) + b ≤ 2 ^ (2 * blen (a + b) + 10) := by
+  have hn := lt_blen (a + b)
+  generalize blen (a + b) = k at hn ⊢
+  have hk : k < 2 ^ k := Nat.lt_two_pow_self
+  have e : 2 ^ (2 * k + 10) = 2 ^ k * (2 ^ k * 1024) := by
+    rw [show 2 * k + 10 = k + (k + 10) by omega, Nat.pow_add, Nat.pow_add]
+  rw [e]
+  generalize 2 ^ k = P at hn hk ⊢
+  have h1 : a * (2 * k + 10) + b ≤ (a + b) * (2 * k + 11) := by
+    have hb : b ≤ b * (2 * k + 11) := Nat.le_mul_of_pos_right b (by omega)
+    have e : (a + b) * (2 * k + 11) = a * (2 * k + 10) + a + b * (2 * k + 11) := by ring
+    omega
+  exact Nat.le_trans h1 (Nat.mul_le_mul (show a + b ≤ P by omega) (show 2 * k + 11 ≤ P * 1024 by omega))
+
+theorem two_mul_le_pow : ∀ k : Nat, 2 * (k + 4) ≤ 2 ^ (k + 3)
+  | 0 => by decide
+  | k + 1 => by have := two_mul_le_pow k; rw [show k + 1 + 3 = (k + 3) + 1 by omega, Nat.pow_succ]; omega
+
+theorem two_blen_le {n : Nat} (h : 8 ≤ n) : 2 * blen n ≤ n := by
+  show 2 * (n.log2 + 1) ≤ n
+  have h0 : n ≠ 0 := by omega
+  have h3 : 3 ≤ n.log2 := (Nat.le_log2 h0).mpr (by simpa using h)
+  have hs := Nat.log2_self_le h0
+  have := two_mul_le_pow (n.log2 - 3)
+  rw [show n.log2 - 3 + 4 = n.log2 + 1 by omega, show n.log2 - 3 + 3 = n.log2 by omega] at this
+  omega
+
+/-- The new `m` is at most the old one. -/
+theorem bpm_le (z S : Nat) : bpm z S ≤ bpa + bpb' z S + 10 := by
+  have : 8 ≤ bpa + bpb' z S := by unfold bpb'; omega
+  have := two_blen_le this; unfold bpm; omega
+
 theorem bp_len (z S : Nat) : bpD z S + 3 = bpα * bpm z S + bpβ z S := by
   unfold bpD bpr bpr1 bpα bpβ; ring
 
 theorem bp_lin (z S : Nat) : 14 * bpw z S ≤ 2 ^ bpm z S ∧ bpD z S + 3 + 1 ≤ 2 ^ bpm z S := by
-  have hp := lin_pow bpa (bpb' z S)
-  rw [show bpa + bpb' z S + 10 = bpm z S from rfl] at hp
+  have hp := log_pow bpa (bpb' z S)
+  rw [show 2 * blen (bpa + bpb' z S) + 10 = bpm z S from rfl] at hp
   have hw := blen_le (3 * ((bpD z S + 3) * (4 * eB (9 + 1))))
   have hl := bp_len z S
   unfold bpw; unfold bpa bpb' at hp

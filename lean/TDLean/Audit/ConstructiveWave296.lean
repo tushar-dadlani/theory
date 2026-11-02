@@ -85,9 +85,9 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.blen_polyB
 
-/-- info: 'TDLean.Constructive.Cx.bpD_eq' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.bpD_le' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.bpD_eq
+#print axioms TDLean.Constructive.Cx.bpD_le
 
 /-- info: 'TDLean.Constructive.Cx.degZ_le_gen' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
