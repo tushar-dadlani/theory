@@ -10,6 +10,9 @@
     `m₀` and `λ₀`, while the model precision `1/A(z_F)` is as fine as the lower bound of `ζ` on the line needs
     (`z_F = zLB T + z_K`); `B` does not see `z_F`, and `λ₀ = 10⌈(2m(z_F) + L₁(z₀))/27⌉` only through the logarithmic `m`.
 
+  * W666: the sample bound is needed at the samples `2ω^j` only (`Re s ≥ −7/8`), where the sharp Euler–Maclaurin
+    bound `Cx.zetaE_bitsG` gives `X = zSBG + 1` (`Cx.zmodel_up_s`; was `(S+1) z_EB(S) + 1 ≍ S⁸` on all of `‖v‖ ≤ 4`).
+
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNearFac
@@ -17,6 +20,7 @@ import TDLean.Constructive.CxHoloPt
 import TDLean.Constructive.CxZModel
 import TDLean.Constructive.CxZetaLogBd
 import TDLean.Constructive.CxEFRootBd
+import TDLean.Constructive.CxEMBits
 
 namespace TDLean.Constructive
 
@@ -27,10 +31,11 @@ set_option linter.unusedSimpArgs false
 namespace Cx
 
 /-- **A monic model against its near roots, exactly**: `Cx.holo_pt` through `Cx.poly_pt_exact`, with the sample bound
-  `‖κ p‖ ≤ X` on `‖v‖ ≤ 4` and the centre `‖κ p(0)‖ ≥ 1/(2z+2) − e` as hypotheses. -/
+  `‖κ p‖ ≤ X` at the samples `2ω^j` (W666; was on all of `‖v‖ ≤ 4`) and the centre `‖κ p(0)‖ ≥ 1/(2z+2) − e` as hypotheses. -/
 theorem holo_pt_exact {p : List Cx} {n : Nat} (hlen : p.length = n + 1)
     (hlead : Eqv (pcoef p n) (ofR (R.ofQ 1))) {Kη z Xb Ee B m K w L0 : Nat}
-    (hup : ∀ v, R.Le (norm v) (R.ofQ (mq 4)) → R.Le (norm (ofR (R.ofQ (invSucc Kη)) * peval p v)) (R.ofQ (mq Xb)))
+    (hup : ∀ jj, jj < 2 ^ m →
+      R.Le (norm (ofR (R.ofQ (invSucc Kη)) * peval p (ofR (R.ofQ (mq 2)) * pow (ωm m) jj))) (R.ofQ (mq Xb)))
     (hc0 : R.Le (R.ofQ (invSucc (2 * z + 1)) + -R.ofQ (invSucc Ee))
       (norm (ofR (R.ofQ (invSucc Kη)) * peval p (ofR (R.ofQ 0)))))
     (hE : 2 * (2 * z + 2) ≤ Ee + 1)
@@ -47,10 +52,8 @@ theorem holo_pt_exact {p : List Cx} {n : Nat} (hlen : p.length = n + 1)
         (R.pw (R.ofQ ρc * R.ofQ ρc) B * normSq (peval p x)) := by
   -- the samples
   have hMb : ∀ jj, jj < 2 ^ m → R.Le (normSq (peval p (ofR (R.ofQ (mq 2)) * pow (ωm m) jj)))
-      (R.ofQ (mq ((Kη + 1) * Xb * ((Kη + 1) * Xb)))) := fun jj _ => by
-    have hu := norm_ωpt_le m (R.ofQ_le (ofInt_nonneg 2)) jj
-    have hu4 : R.Le (norm (ofR (R.ofQ (mq 2)) * pow (ωm m) jj)) (R.ofQ (mq 4)) := R.le_trans hu (R.le_of_eqv mq22)
-    exact R.le_trans (eta_up (hup _ hu4)) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.mul (.const (mq (Kη + 1))) (.const (mq Xb)))
+      (R.ofQ (mq ((Kη + 1) * Xb * ((Kη + 1) * Xb)))) := fun jj hjj => by
+    exact R.le_trans (eta_up (hup jj hjj)) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.mul (.const (mq (Kη + 1))) (.const (mq Xb)))
       (.mul (.const (mq (Kη + 1))) (.const (mq Xb)))) (e2 := .const (mq ((Kη + 1) * Xb * ((Kη + 1) * Xb))))
       fun v => by simp only [RE.ev]; qeq))
   -- the centre
@@ -87,23 +90,39 @@ theorem holo_pt_exact {p : List Cx} {n : Nat} (hlen : p.length = n + 1)
 
 /-- The fine precision parameter: `1/A(z_F) ≤ 1/(4 zLB T + 4)`. -/
 abbrev zF (T : Nat) : Nat := zLB T + zK 7
+/-! ### The sample bound (W666): the sharp Euler–Maclaurin bound at the samples, `Re s ≥ −7/8` -/
+
+/-- `7/8`. -/
+def q78 : Q := ⟨7, 8, by decide⟩
+/-- `lg emK(S)`, `S = T + 6`. -/
+abbrev zEm (T : Nat) : Nat := lg2N (emK (T + 6) 0)
+/-- `N₀ + 1 = 2^a`, `a = ⌊(8 lg emK + 30)/31⌋`: the head `≍ 2^{15a/8}` against the tail `≍ emK·2^{−2a}`. -/
+abbrev za (T : Nat) : Nat := (8 * zEm T + 30) / 31
+abbrev zch (T : Nat) : Nat := (7 * za T + 7) / 8
+abbrev zc1 (T : Nat) : Nat := (15 * za T + 22) / 8
+abbrev zc2 (T : Nat) : Nat := (7 * za T + 14) / 8
+/-- The tail constant: `emK ≤ K·2^{2a}`. -/
+abbrev zKs (T : Nat) : Nat := emK (T + 6) 0 / 2 ^ (2 * za T) + 1
+/-- **The sample bound** `X = ‖(s−1)ζ_E‖ + 1` at `Re s ≥ −7/8` (`Cx.zetaE_bitsG`; W666, was `(S+1) z_EB(S) + 1`). -/
+abbrev zXs (T : Nat) : Nat := zSBG (za T) (zch T) (zc1 T) (zc2 T) (T + 6) (zKs T) 7 + 1
+
 /-- **The Jensen budget**, at the centre rate `z_K`: `B = 3 blen(8G²X²) − 1` (W664; `(4/3)³ ≥ 2`, where `Cx.bpB`
   spends `5 blen`). -/
-abbrev zB0 (T : Nat) : Nat := 3 * blen (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (bpX (T + 6) * bpX (T + 6))) - 1
+abbrev zB0 (T : Nat) : Nat := 3 * blen (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T)) - 1
 /-- The bit length of the `λ` inequality at the centre rate: `16G²X²·25^B` (W665: `1200^B ≤ 49^B 25^B`, the `49^B` of
   the far side cancels; was `1200^B`). -/
-abbrev zL1 (T : Nat) : Nat := blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (bpX (T + 6) * bpX (T + 6)) * 25 ^ zB0 T)
+abbrev zL1 (T : Nat) : Nat := blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T) * 25 ^ zB0 T)
 /-- `λ₀ = 10⌈(2m(z_F) + L₁)/27⌉`, all in natural units (`4^m 2^{L₁} = 2^{2m+L₁}`, `e^{20} ≥ 2^{27}`; W665, W664 had
   `m + 10⌈L₁/27⌉`). -/
 abbrev zL0 (T : Nat) : Nat := 10 * ((2 * bpm (zF T) (T + 6) + zL1 T + 26) / 27)
 
 /-- Jensen's count for `B = 3b − 1`: `8G²X² 3^{B+1} + 1 ≤ 4^{B+1}`. -/
-theorem zB0_hB (T : Nat) : 8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (bpX (T + 6) * bpX (T + 6)) * 3 ^ (zB0 T + 1) + 1 ≤
+theorem zB0_hB (T : Nat) : 8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T) * 3 ^ (zB0 T + 1) + 1 ≤
     4 ^ (zB0 T + 1) := by
-  have hZ := lt_blen (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (bpX (T + 6) * bpX (T + 6)))
-  have hb := blen_pos (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (bpX (T + 6) * bpX (T + 6)))
+  have hZ := lt_blen (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T))
+  have hb := blen_pos (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T))
   show _ * 3 ^ (3 * blen _ - 1 + 1) + 1 ≤ 4 ^ (3 * blen _ - 1 + 1)
-  generalize 8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (bpX (T + 6) * bpX (T + 6)) = Z at hZ hb ⊢
+  generalize 8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T) = Z at hZ hb ⊢
   generalize blen Z = b at hZ hb ⊢
   rw [show 3 * b - 1 + 1 = 3 * b by omega, Nat.pow_mul, Nat.pow_mul]
   have h1 : 1 ≤ (3 ^ 3) ^ b := Nat.one_le_pow _ _ (by decide)
@@ -114,13 +133,13 @@ theorem zB0_hB (T : Nat) : 8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (bpX (T + 6) * 
   omega
 
 /-- The `λ` inequality in the form `16G²X² 1200^B 4^m ≤ 49^B (4^m 2^{L₁})`. -/
-theorem zL_hN (T m : Nat) : 16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (bpX (T + 6) * bpX (T + 6)) * 1200 ^ zB0 T * 4 ^ m ≤
+theorem zL_hN (T m : Nat) : 16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T) * 1200 ^ zB0 T * 4 ^ m ≤
     49 ^ zB0 T * (4 ^ m * 2 ^ zL1 T) := by
-  have hY := lt_blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (bpX (T + 6) * bpX (T + 6)) * 25 ^ zB0 T)
+  have hY := lt_blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T) * 25 ^ zB0 T)
   have h12 : 1200 ^ zB0 T ≤ 49 ^ zB0 T * 25 ^ zB0 T := by
     rw [← Nat.mul_pow]; exact Nat.pow_le_pow_left (by decide) _
   show _ ≤ 49 ^ zB0 T * (4 ^ m * 2 ^ blen _)
-  generalize 16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (bpX (T + 6) * bpX (T + 6)) = G at hY ⊢
+  generalize 16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T) = G at hY ⊢
   generalize 49 ^ zB0 T = A at h12 ⊢
   generalize 25 ^ zB0 T = C at h12 hY ⊢
   generalize 1200 ^ zB0 T = D at h12 ⊢
@@ -349,6 +368,106 @@ theorem zmodel_c0 (z : Nat) {T : Nat} (hT : 5 ≤ T) :
     (R.ofQ_le (q1_le_mqT hT)) hS hk (Nat.add_le_add_right (bp_hN0 z (T + 6)) 2) hσ'
   exact R.le_trans (R.add_le_add hc (R.le_refl _)) (sub_le_norm (R.le_of_eqv_of_le (nsub_comm _ _) m))
 
+/-! ### The samples, sharply (W666) -/
+
+/-- The samples `2ω^j` have `Re ≥ −2`, so `Re s ≥ 9/8 − 2 = −7/8` there. -/
+theorem re_two_ω (m jj : Nat) : R.Le (-(R.ofQ (mq 2))) (ofR (R.ofQ (mq 2)) * pow (ωm m) jj).re := by
+  have h1 : R.Le (-(R.ofQ 1)) (pow (ωm m) jj).re := R.le_trans (R.neg_le_neg (ωpow_re_le m jj)) (negabs_le _)
+  have h2 := R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg 2) : R.Le (R.ofQ 0) (R.ofQ (mq 2))) h1
+  refine R.le_trans (R.le_of_eqv ?_) (R.le_trans h2 (R.le_of_eqv ?_))
+  · exact RE.eqv [] (e1 := .neg (.const (mq 2))) (e2 := .mul (.const (mq 2)) (.neg (.const 1))) fun v => by
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; decide
+  · exact RE.eqv [(pow (ωm m) jj).re, (pow (ωm m) jj).im] (e1 := .mul (.const (mq 2)) (.var 0))
+      (e2 := .add (.mul (.const (mq 2)) (.var 0)) (.neg (.mul (.const 0) (.var 1)))) fun v => by qringc
+
+theorem emK_ge (S : Nat) : (S + 2) ^ 5 ≤ emK S 0 := by
+  unfold emK
+  have h5 : 1 ≤ eB 1 := by decide
+  have hC : 1 ≤ emCB S := by unfold emCB; omega
+  have h : 1 ≤ 2 * (0 + 1) * 2 * (5 * (emCB S * eB 1)) :=
+    Nat.le_trans (by decide : 1 ≤ 2 * (0 + 1) * 2 * (5 * (1 * 1)))
+      (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.mul_le_mul hC h5)))
+  exact Nat.le_mul_of_pos_left _ h
+
+/-- `S + 2 ≤ 2^a`: the head starts beyond `S + 1`, as `Cx.emterm_le` needs. -/
+theorem za_hN (T : Nat) : T + 6 + 2 ≤ 2 ^ za T + 1 := by
+  have hK := emK_ge (T + 6)
+  have hs : T + 6 + 2 ≠ 0 := by omega
+  have h1 := Nat.log2_self_le hs
+  have h2 : (2 ^ Nat.log2 (T + 6 + 2)) ^ 5 ≤ emK (T + 6) 0 := Nat.le_trans (Nat.pow_le_pow_left h1 5) hK
+  rw [← Nat.pow_mul] at h2
+  have hE0 : emK (T + 6) 0 ≠ 0 := by have := Nat.one_le_two_pow (n := Nat.log2 (T + 6 + 2) * 5); omega
+  have h3 := (Nat.le_log2 hE0).2 h2
+  have h4 : Nat.log2 (T + 6 + 2) + 1 ≤ za T := by
+    show _ ≤ (8 * (Nat.log2 (emK (T + 6) 0) + 1) + 30) / 31; omega
+  have h5 := Nat.lt_log2_self (n := T + 6 + 2)
+  have h6 := Nat.pow_le_pow_right (by decide : 0 < 2) h4
+  omega
+
+/-- `n ≤ (n/D + 1)·D`. -/
+theorem div_succ_mul_ge (n D : Nat) (hD : 0 < D) : n ≤ (n / D + 1) * D := by
+  have h1 := Nat.div_add_mod n D
+  have h2 := Nat.mod_lt n hD
+  rw [Nat.add_mul, Nat.one_mul, Nat.mul_comm]
+  generalize D * (n / D) = P at h1 ⊢
+  omega
+
+theorem zKs_ok (T : Nat) : emK (T + 6) 0 ≤ zKs T * 2 ^ (2 * za T) :=
+  div_succ_mul_ge _ _ Nat.one_le_two_pow
+
+theorem q78_ch (a c : Nat) (h : 7 * a ≤ 8 * c) : Q.Le (q78 * mq a) (mq c) := by
+  unfold Q.Le q78 mq ofInt; simp only [mul_num, mul_den]; push_cast; omega
+
+theorem q78_c1 (a c : Nat) (h : 15 * (a + 1) ≤ 8 * c) : Q.Le ((q78 + 1) * mq (a + 1)) (mq c) := by
+  unfold Q.Le q78 mq ofInt; simp only [mul_num, mul_den, add_num, add_den, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; push_cast; omega
+
+theorem q_d2 (a : Nat) : Q.Le (mq (2 * a)) (2 * mq a) := by
+  unfold Q.Le mq ofInt; simp only [mul_num, mul_den, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
+  push_cast; omega
+
+/-- `Re s ≥ −7/8` at the samples, `s = 9/8 + iT + 2ω^j`. -/
+theorem zs_re (T m jj : Nat) : R.Le (-(R.ofQ q78)) (zcT T + ofR (R.ofQ (mq 2)) * pow (ωm m) jj).re :=
+  R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const q78)) (e2 := .add (.const σc) (.neg (.const (mq 2))))
+    fun v => by simp only [RE.ev]; unfold Q.Eqv q78 σc mq ofInt; decide)) (R.add_le_add (R.le_refl _) (re_two_ω m jj))
+
+theorem zs_σ {x : R} (h : R.Le (-(R.ofQ q78)) x) :
+    R.Le (R.ofQ 1 + R.ofQ (invSucc 7) + R.ofQ 2) (x + R.ofQ (mq 4)) :=
+  R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .add (.add (.const 1) (.const (invSucc 7))) (.const 2))
+    (e2 := .add (.neg (.const q78)) (.const (mq 4))) fun v => by
+      simp only [RE.ev]; unfold Q.Eqv q78 invSucc mq ofInt; decide)) (R.add_le_add h (R.le_refl _))
+
+/-- **The samples, sharply**: `‖κ p(2ω^j)‖ ≤ X = zSBG + 1` (`Re s ≥ −7/8`, `Cx.zetaE_bitsG` with `N₀ + 1 = 2^a`), at any
+  precision `z`. -/
+theorem zmodel_up_s (z : Nat) {T : Nat} (hT : 5 ≤ T) (m jj : Nat) :
+    R.Le (norm (ofR (R.ofQ (invSucc (bpKη z (T + 6)))) * peval (zpT z T) (ofR (R.ofQ (mq 2)) * pow (ωm m) jj)))
+      (R.ofQ (mq (zXs T))) := by
+  have hv : R.Le (norm (ofR (R.ofQ (mq 2)) * pow (ωm m) jj)) (R.ofQ (mq 4)) :=
+    R.le_trans (norm_ωpt_le m (R.ofQ_le (ofInt_nonneg 2)) jj) (R.le_of_eqv mq22)
+  obtain ⟨hS, hk, hσ, hσ'⟩ := zbox4 hT hv
+  have md := zmodel z T hv hS hk hσ
+  have hu := zs_re T m jj
+  have hG := zetaE_bitsG (S := T + 6) (k := 0) (j := 7) (a := za T) (d := 2 * za T) (K := zKs T) (ch := zch T)
+    (c1 := zc1 T) (c2 := zc2 T) (p := q78) (r := 2) hS hk (za_hN T) (by unfold q78 Q.Le; decide)
+    (by unfold q78 Q.Le; decide) hu (by decide) (zs_σ hu) (q_d2 _) (zKs_ok T) (q78_ch _ _ (by unfold zch; omega))
+    (q78_c1 _ _ (by unfold zc1; omega)) (q78_ch _ _ (by unfold zc2; omega))
+  have h2a := Nat.one_le_two_pow (n := za T)
+  have e1 := zetaE_indep (N0 := bpN0 z (T + 6)) (N0' := bpN0 z (T + 6) + (2 ^ za T - 1)) (Nat.le_add_right _ _) ⟨0, hk⟩
+    (emtail_dbound hS hk (Nat.add_le_add_right (bp_hN0 z (T + 6)) 2) (R.le_trans (R.le_of_eqv_of_le
+      (RE.eqv [R.ofQ 1 + R.ofQ (invSucc 15)] (e1 := .var 0) (e2 := .add (.var 0) (.const 0)) fun v => by qringc)
+      (R.add_le_add (R.le_refl _) (R.ofQ_le (invSucc_nonneg 15)))) hσ))
+    (emtail_dbound hS hk (N0 := bpN0 z (T + 6) + (2 ^ za T - 1)) (by have := bp_hN0 z (T + 6); omega) hσ')
+  have e2 := zetaE_indep (N0 := 2 ^ za T - 1) (N0' := bpN0 z (T + 6) + (2 ^ za T - 1)) (Nat.le_add_left _ _) ⟨0, hk⟩
+    (emtail_bits hS hk (za_hN T) (by decide) (zs_σ hu) (q_d2 _) (zKs_ok T))
+    (emtail_dbound hS hk (N0 := bpN0 z (T + 6) + (2 ^ za T - 1)) (by have := bp_hN0 z (T + 6); omega) hσ')
+  have hG' := R.le_of_eqv_of_le (norm_respects (mul_respects (eqv_refl _) (eqv_trans e1 (eqv_symm e2)))) hG
+  refine R.le_trans (le_add_sub md) (R.le_trans (R.add_le_add hG' (R.ofQ_le (invSucc_le_one _))) (R.le_of_eqv ?_))
+  exact RE.eqv [] (e1 := .add (.const (mq (zSBG (za T) (zch T) (zc1 T) (zc2 T) (T + 6) (zKs T) 7))) (.const 1))
+    (e2 := .const (mq (zXs T))) fun v => by
+      simp only [RE.ev]; unfold zXs; generalize zSBG (za T) (zch T) (zc1 T) (zc2 T) (T + 6) (zKs T) 7 = W
+      unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, show (1 : Q).num = 1 from rfl,
+        show (1 : Q).den = 1 from rfl]; push_cast; ring
+
 /-- `‖x‖ ≥ 1`, `‖y‖ ≥ 1/(c+1)` give `‖xy‖ ≥ 1/(2c+2)` (`ℓ¹` norms). -/
 theorem norm_mul_ge1 {x y : Cx} {c : Nat} (hx : R.Le (R.ofQ (invSucc 0)) (norm x))
     (hy : R.Le (R.ofQ (invSucc c)) (norm y)) : R.Le (R.ofQ (invSucc (2 * c + 1))) (norm (x * y)) := by
@@ -403,10 +522,10 @@ theorem zjensen_pt {T : Nat} (hT : 5 ≤ T) :
     have h1 := bpA_ge (zF T) (T + 6); have h2 := bpA_succ (zF T) (T + 6)
     have h3 : zF T = zLB T + zK 7 := rfl
     omega
-  exact holo_pt_exact (zp_len _ T) (zp_lead _ T) (Kη := bpKη (zF T) (T + 6)) (z := zK 7) (Xb := bpX (T + 6))
+  exact holo_pt_exact (zp_len _ T) (zp_lead _ T) (Kη := bpKη (zF T) (T + 6)) (z := zK 7) (Xb := zXs T)
     (Ee := bpA (zF T) (T + 6) - 1) (B := zB0 T) (m := bpm (zF T) (T + 6)) (K := bpK (zF T) (T + 6))
     (w := bpw (zF T) (T + 6)) (L0 := zL0 T)
-    (fun v hv => zmodel_up (zF T) hT hv) (zmodel_c0 (zF T) hT) hE (zB0_hB T) (bp_hM _ _) (bp_hKw _ _)
+    (fun jj _ => zmodel_up_s (zF T) hT _ jj) (zmodel_c0 (zF T) hT) hE (zB0_hB T) (bp_hM _ _) (bp_hKw _ _)
     (bp_hw _ _) (bp_hK _ _) (hlam_okP (zK 7) (zL_hN T (bpm (zF T) (T + 6))) (hP_ok _ _))
 
 /-- Every root of `pfactor` is within `4(pBd p + 1) + 1` of a point of norm `≤ 1`. -/

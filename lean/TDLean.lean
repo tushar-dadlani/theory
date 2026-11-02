@@ -2764,6 +2764,7 @@ import TDLean.Constructive.CxLogIntBd
 import TDLean.Constructive.CxNearFar
 import TDLean.Constructive.CxNearInt
 import TDLean.Constructive.CxNearFac
+import TDLean.Constructive.CxEMBits
 import TDLean.Constructive.CxZetaJensen
 import TDLean.Constructive.CxZetaLogJ
 
@@ -3505,3 +3506,4 @@ import TDLean.Audit.ConstructiveWave662
 import TDLean.Audit.ConstructiveWave663
 import TDLean.Audit.ConstructiveWave664
 import TDLean.Audit.ConstructiveWave665
+import TDLean.Audit.ConstructiveWave666
