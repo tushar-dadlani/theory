@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaTaylor
+import TDLean.Constructive.CxZetaLowMu
 
 namespace TDLean.Constructive
 

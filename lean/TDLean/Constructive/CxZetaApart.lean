@@ -4,7 +4,7 @@
 
   * `‖Π_{p ≤ P}(1 − p^{−s})‖ ≤ 3^P` (`Cx.eulerP_bd`), and for `P = (4j+4)^{j+1} + 1` the Euler
     product gives `‖E_P ζ − 1‖ ≤ 1/2`; so **`‖ζ(s)‖ ≥ 1/(2·3^P + 2)`** on `Re s ≥ 1 + 1/(j+1)`
-    (`Cx.zeta_lower`).
+    (`Cx.zeta_lower_euler`; the library's rate `Cx.zK` is the Möbius one of `CxZetaLowMu`, W656).
   * Hence `‖1 + (s−1)η(s)‖ = ‖(s−1)ζ(s)‖` is bounded below there too (`Cx.den_right`), and with
     the rectangle `Cx.nden_apart` (split on `σ` by cotransitivity) on the **wide rectangle**
     `1 − δ(T) ≤ σ ≤ X + 1`, `|t| ≤ T` (`Cx.WRect`, `Cx.wden_apart`).
@@ -43,7 +43,7 @@ theorem eulerP_bd {j : Nat} {s : Cx} (hs : ZHalf j s) :
 abbrev zP (j : Nat) : Nat := (4 * j + 4) ^ (j + 1)
 
 /-- **The rate of `ζ` on `Re s ≥ 1 + 1/(j+1)`**: `2·3^{P+1} + 1`. -/
-abbrev zK (j : Nat) : Nat := 2 * 3 ^ (zP j + 1) + 1
+abbrev zKe (j : Nat) : Nat := 2 * 3 ^ (zP j + 1) + 1
 
 /-- From `c ≤ (A+1) Y` and `(A+1)/(K+1) ≤ c`: `1/(K+1) ≤ Y`. -/
 theorem div_out1 {Y : R} {c : Q} {A K : Nat} (h : R.Le (R.ofQ c) (R.ofQ (mq (A + 1)) * Y))
@@ -69,8 +69,8 @@ theorem back1_alg (b : Cx) : Eqv (ofR (R.ofQ 1)) (b + -(b + -ofR (R.ofQ 1))) :=
         Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring⟩
 
 /-- **`‖ζ(s)‖ ≥ 1/(2·3^{P+1} + 2)`** on `Re s ≥ 1 + 1/(j+1)`. -/
-theorem zeta_lower {j : Nat} {s : Cx} (hs : ZHalf j s) :
-    R.Le (R.ofQ (invSucc (zK j))) (norm (zeta j s hs)) := by
+theorem zeta_lower_euler {j : Nat} {s : Cx} (hs : ZHalf j s) :
+    R.Le (R.ofQ (invSucc (zKe j))) (norm (zeta j s hs)) := by
   have hε := R.le_trans (euler_product hs (zP j)) (R.mul_le_mul_ofQ (ofInt_nonneg _)
     (R.rpow_small j (4 * j + 3) (zP j) (Nat.le_succ _)))
   have hE := eulerP_bd hs (zP j + 1)
@@ -99,7 +99,7 @@ theorem zeta_lower {j : Nat} {s : Cx} (hs : ZHalf j s) :
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
 
 /-- The rate of `1 + (s−1)η` on `Re s ≥ 1 + 1/(j+1)`. -/
-abbrev dK (j : Nat) : Nat := 2 * (j + 1) * (zK j + 1)
+abbrev dK (j : Nat) : Nat := 2 * (j + 1) * (zKe j + 1)
 
 /-- **`‖1 + (s−1)η(s)‖ ≥ 1/(dK j + 1)`** on `Re s ≥ 1 + 1/(j+1)` (any strip and disk data). -/
 theorem den_right {j S : Nat} {s : Cx} (hs : ZHalf j s) (hE : EDom 1 S s) :
@@ -115,7 +115,7 @@ theorem den_right {j S : Nat} {s : Cx} (hs : ZHalf j s) (hE : EDom 1 S s) :
         R.ofQ (mq (2 * (j + 1)))) :=
     R.le_of_eqv_of_le (norm_respects (eqv_symm e)) (R.le_trans (norm_mul_le _ _)
       (R.mul_le_mul_left' (norm_nonneg _) (norm_inv_le _ _)))
-  exact div_out (R.le_trans (zeta_lower hs) up) (Q.le_of_eqv_of_le (Q.mul_comm _ _)
+  exact div_out (R.le_trans (zeta_lower_euler hs) up) (Q.le_of_eqv_of_le (Q.mul_comm _ _)
     (ofInt_mul_invSucc_le (Nat.le_succ _)))
 
 /-! ## The wide rectangle -/

@@ -15,9 +15,9 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.eulerP_bd
 
-/-- info: 'TDLean.Constructive.Cx.zeta_lower' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.zeta_lower_euler' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.zeta_lower
+#print axioms TDLean.Constructive.Cx.zeta_lower_euler
 
 /-- info: 'TDLean.Constructive.Cx.den_right' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

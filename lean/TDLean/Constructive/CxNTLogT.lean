@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNTUncond
+import TDLean.Constructive.CxZetaLowMu
 
 namespace TDLean.Constructive
 

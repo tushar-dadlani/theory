@@ -143,6 +143,11 @@ theorem wsum_nonneg {a b c d e : Q} (ha : Q.Le 0 a) (hb : Q.Le 0 b) (hc : Q.Le 0
   Q.le_of_eqv_of_le (by unfold Q.Eqv; decide) (Q.add_le_add ha (Q.mul_nonneg (Q.mul_nonneg
     (Q.le_of_eqv_of_le (by unfold Q.Eqv; decide) (Q.add_le_add hb ha)) hc) he))
 
+/-- Index arithmetic for `box_zeta_E`, stated in a variable so that `omega` never meets `kgT` (W656). -/
+theorem two_4 (k : Nat) : 2 * (2 * k + 1) + 1 ≤ 4 * k + 3 := by omega
+
+theorem le_of_4 {k A : Nat} (h : 4 * k + 3 ≤ A) : 2 * k + 1 ≤ A := by omega
+
 set_option maxHeartbeats 4000000 in
 /-- **The residue formula for `ζ` on the box at height `T`, explicit parameters**: the error is
   `4B·(2/(E+1))·(|Δx| + |Δy|)`. -/
@@ -169,7 +174,7 @@ theorem box_zeta_E {r0 : Rct} {F F' : Cx → Cx} (H : HoloR r0 F F') {M : Nat} (
   have hA := Nat.le_trans hz1 hzA
   have hB := Nat.le_trans hz2 hzA
   have hk4 : 4 * kgT X T c + 3 ≤ bpA (zE X T c E) (T + 1 + 6) - 1 := by
-    have := Nat.le_trans hz3 hzA; omega
+    exact Nat.le_of_succ_le_succ (Nat.le_trans hz3 hzA)
   have hm0 : (BDT X T + 1) * (4 * kgT X T c + 3 + 1) ≤ m0E X T c + 1 :=
     Nat.le_succ_of_le (Nat.le_add_left _ _)
   -- the conditions
@@ -179,10 +184,10 @@ theorem box_zeta_E {r0 : Rct} {F F' : Cx → Cx} (H : HoloR r0 F F') {M : Nat} (
     Q.le_trans (invSucc_anti (Nat.le_trans (Nat.le_add_left (mT X) _) (Nat.le_add_right _ _))) (inv_le_8 _)
   have hsepc : Q.Lt (mq (BDZ (2 * X + 1) (T + 8) (T + 1) + 1) * invSucc (m0E X T c) + eM (zE X T c E) (T + 1))
       (invSucc (kgT X T c)) :=
-    Q.lt_of_le_of_lt (halves_le (a := 4 * kgT X T c + 3) (c := 2 * kgT X T c + 1) (by omega) (qmi_le hm0)
+    Q.lt_of_le_of_lt (halves_le (a := 4 * kgT X T c + 3) (c := 2 * kgT X T c + 1) (two_4 _) (qmi_le hm0)
       (eM_le hk4)) (inv_lt_succ _)
   have hε : Q.Le (eM (zE X T c E) (T + 1) + invSucc (2 * kgT X T c + 1)) (invSucc (kgT X T c)) :=
-    halves_le (a := 2 * kgT X T c + 1) (Nat.le_refl _) (eM_le (by omega)) (Q.le_refl _)
+    halves_le (a := 2 * kgT X T c + 1) (Nat.le_refl _) (eM_le (le_of_4 hk4)) (Q.le_refl _)
   have hw := halves_le (a := 2 * NE X T c E + 1) (c := NE X T c E) (Nat.le_refl _) (epsZ_le hA) (qZeM_le hA hB)
   have hε0 : Q.Le 0 (εZ (zE X T c E) (T + 1) (16 * X + 15)) :=
     Q.mul_nonneg (Q.mul_nonneg (ofInt_nonneg _) (ofInt_nonneg _)) (invSucc_nonneg _)

@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxGamLow
+import TDLean.Constructive.CxZetaLowMu
 
 namespace TDLean.Constructive
 
