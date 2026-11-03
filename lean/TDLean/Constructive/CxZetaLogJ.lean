@@ -25,6 +25,8 @@
     certificate: the slope is no longer charged for the additive constants at `lg(T+8) = 4`.
   * W679: the samples by the functional equation (`Cx.zsamp_bd`, `Cx.E_left_T`): **`lg X ≤ 4L + 23`** (`Cx.lg_zXs`;
     was `L + a + c_h + 6 ≈ 6.07L + 16.7`, now `Cx.lg_zXs0`), so **`K₁ = 165`, `K₀ = 1311`**.
+  * W680–W683: the left samples by Stirling's ratio (`Cx.gam_stir_ratio`, `Cx.E_left_T2`, `T ≥ 24`):
+    **`lg X ≤ ⌊25L/8⌋ + 27`** (`Cx.lg_zXs`), so **`K₁ = 135`, `K₀ = 1425`** (`Cx.kj_small` for `L ≤ 14`).
   * The upper side: `log |ζ| ≤ lg zUB²` pointwise, so `∫ log |ζ| ≤ lg zUB² · 6/5` (`Cx.zeta_int_hi`).
   * **`Cx.zeta_logint_logJ`**: the statement of `Cx.zeta_logint_log` with the constant `Cx.zKJ`
     (lower side `Cx.zeta_int_lo`, W661). `Cx.side_zlow_bd` now uses it, so the whole Turing certificate does.
@@ -496,11 +498,22 @@ theorem zXm_le (T : Nat) : zXm T + 1 ≤ (T + 8) * 2 ^ (zma T + zmch T + 5) := b
 theorem lgX_core {A M Z P : Nat} (hX : A ≤ 2511440 * Z) (hZ : Z ≤ P) (hM : M + 1 ≤ P * 4194304) :
     A + M + 1 < P * 4194304 * 2 := by omega
 
-/-- **`lg X ≤ 4L + 23`** (W678b; was `L + a + c_h + 6 ≈ 6.07L + 16.7`, `Cx.lg_zXs0`): `X_L < 2^{22}·2^{4L}`,
-  `X_m + 1 ≤ 2^{4L + 22}`, and `X₀ ≤ 2^{39}` for `T < 8`. -/
-theorem lg_zXs (T : Nat) : lg2N (zXs T) ≤ 4 * lg2N (T + 8) + 23 := by
+theorem lg5 {T : Nat} (h : 8 ≤ T) : 5 ≤ lg2N (T + 8) := by
+  have : 4 ≤ Nat.log2 (T + 8) := (Nat.le_log2 (by omega)).2 (by omega)
+  show 5 ≤ Nat.log2 (T + 8) + 1; omega
+
+theorem small_core {A Z : Nat} (hA : A ≤ 2511440 * 31 ^ 4) (hZ : Z + 1 ≤ 31 * 2 ^ 19) : A + Z + 1 < 2 ^ (41 + 1) := by
+  have c : 2511440 * 31 ^ 4 + 31 * 2 ^ 19 < 2 ^ (41 + 1) := by decide
+  omega
+
+theorem lgX2_core {A M P : Nat} (hA : A < P) (hM : M + 1 ≤ P) : A + M + 1 < P * 2 := by omega
+
+/-- **`lg X ≤ ⌊25L/8⌋ + 27`** (W683; `4L + 23` in W679, `≈ 6.07L + 16.7` before): `X₀ ≤ 2^{39}` for `T < 8`,
+  `X_L + X_m + 1 < 2^{42}` for `8 ≤ T < 24`, and `X_L′ < 2^{3L + k + 9}`, `X_m + 1 ≤ 2^{L + a + c_h + 5}` beyond. -/
+theorem lg_zXs (T : Nat) : lg2N (zXs T) ≤ 25 * lg2N (T + 8) / 8 + 27 := by
   have hL4 := lg_T8 T
   have hzE := zEm_le T
+  have hL : T + 8 < 2 ^ lg2N (T + 8) := Nat.lt_log2_self
   rcases Nat.lt_or_ge T 8 with h8 | h8
   · have e : zXs T = zXs0 T := if_pos h8
     rw [e]
@@ -509,26 +522,53 @@ theorem lg_zXs (T : Nat) : lg2N (zXs T) ≤ 4 * lg2N (T + 8) + 23 := by
     have hza : 29 * za T ≤ 8 * zEm T + 28 := by unfold za; omega
     have hzc : 8 * zch T ≤ 13 * za T + 7 := by unfold zch; omega
     omega
-  · have e : zXs T = XL T + zXm T + 1 := if_neg (by omega)
+  have hza : 31 * zma T ≤ 8 * zEm T + 30 := by unfold zma; omega
+  have hzc : 8 * zmch T ≤ zma T + 7 := by unfold zmch; omega
+  have hM := zXm_le T
+  have l5 := lg5 h8
+  rcases Nat.lt_or_ge T 24 with h24 | h24
+  · have e : zXs T = XL T + zXm T + 1 := by
+      show (if T < 8 then zXs0 T else if T < 24 then XL T + zXm T + 1 else XL2 T + zXm T + 1) = _
+      rw [if_neg (by omega), if_pos h24]
     rw [e]
-    have hX := XL_le T
-    have hM := zXm_le T
-    have hL : T + 8 < 2 ^ lg2N (T + 8) := Nat.lt_log2_self
-    have h4 : (T + 8) ^ 4 ≤ 2 ^ (4 * lg2N (T + 8)) := by
-      rw [Nat.mul_comm, Nat.pow_mul]; exact Nat.pow_le_pow_left (Nat.le_of_lt hL) 4
-    have hza : 31 * zma T ≤ 8 * zEm T + 30 := by unfold zma; omega
-    have hzc : 8 * zmch T ≤ zma T + 7 := by unfold zmch; omega
-    have hm : 2 ^ lg2N (T + 8) * 2 ^ (zma T + zmch T + 5) ≤ 2 ^ (4 * lg2N (T + 8)) * 4194304 := by
-      rw [← Nat.pow_add, show (4194304 : Nat) = 2 ^ 22 by decide, ← Nat.pow_add]
-      exact Nat.pow_le_pow_right (by decide) (by omega)
-    have hM' : zXm T + 1 ≤ 2 ^ (4 * lg2N (T + 8)) * 4194304 :=
-      Nat.le_trans hM (Nat.le_trans (Nat.mul_le_mul_right _ (Nat.le_of_lt hL)) hm)
-    have ep : 2 ^ (4 * lg2N (T + 8)) * 4194304 * 2 = 2 ^ (4 * lg2N (T + 8) + 22 + 1) := by
-      rw [Nat.pow_add, Nat.pow_add, show (2 : Nat) ^ 22 = 4194304 by decide]
-    have hlt : XL T + zXm T + 1 < 2 ^ (4 * lg2N (T + 8) + 22 + 1) :=
-      Nat.lt_of_lt_of_le (lgX_core hX h4 hM') (Nat.le_of_eq ep)
+    clear e
+    have hl : lg2N (T + 8) ≤ 5 := lg_lt (k := 4) (by show T + 8 < 32; omega)
+    have h31 : (T + 8) ^ 4 ≤ 31 ^ 4 := Nat.pow_le_pow_left (by omega) 4
+    have hMa : zXm T + 1 ≤ 31 * 2 ^ 19 := by
+      have p : 2 ^ (zma T + zmch T + 5) ≤ 2 ^ 19 := Nat.pow_le_pow_right (by decide) (by omega)
+      exact Nat.le_trans hM (Nat.mul_le_mul (by omega) p)
+    have hX : XL T ≤ 2511440 * 31 ^ 4 := Nat.le_trans (XL_le T) (Nat.mul_le_mul_left _ h31)
+    have hlt : XL T + zXm T + 1 < 2 ^ (41 + 1) := small_core hX hMa
     have := lg_lt hlt
     omega
+  · have e : zXs T = XL2 T + zXm T + 1 := by
+      show (if T < 8 then zXs0 T else if T < 24 then XL T + zXm T + 1 else XL2 T + zXm T + 1) = _
+      rw [if_neg (by omega), if_neg (by omega)]
+    rw [e]
+    clear e
+    have hP := Nat.one_le_two_pow (n := 25 * lg2N (T + 8) / 8 + 26)
+    -- `X_L′ < 2^{25L/8 + 26}`
+    have h3 : (T + 8) ^ 3 ≤ (2 ^ lg2N (T + 8)) ^ 3 := Nat.pow_le_pow_left (Nat.le_of_lt hL) 3
+    have hXa : XL2 T < 2 ^ (25 * lg2N (T + 8) / 8 + 26) := by
+      have e1 : (2 ^ lg2N (T + 8)) ^ 3 * 2 ^ kT8 T * 2 ^ 9 = 2 ^ (3 * lg2N (T + 8) + kT8 T + 9) := by
+        rw [← Nat.pow_mul, ← Nat.pow_add, ← Nat.pow_add]; ring_nf
+      have p : 2 ^ (3 * lg2N (T + 8) + kT8 T + 9) ≤ 2 ^ (25 * lg2N (T + 8) / 8 + 26) :=
+        Nat.pow_le_pow_right (by decide) (by unfold kT8; omega)
+      have q : XL2 T ≤ 330 * ((2 ^ lg2N (T + 8)) ^ 3 * 2 ^ kT8 T) := by
+        show 330 * (T + 8) ^ 3 * 2 ^ kT8 T ≤ _
+        rw [← Nat.mul_assoc]; exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h3)
+      have hk1 := Nat.one_le_two_pow (n := kT8 T)
+      have hp1 : 1 ≤ (2 ^ lg2N (T + 8)) ^ 3 := Nat.one_le_pow _ _ Nat.one_le_two_pow
+      have hQ : 1 * 1 ≤ (2 ^ lg2N (T + 8)) ^ 3 * 2 ^ kT8 T := Nat.mul_le_mul hp1 hk1
+      generalize (2 ^ lg2N (T + 8)) ^ 3 * 2 ^ kT8 T = Q at q e1 hQ
+      omega
+    have hMa : zXm T + 1 ≤ 2 ^ (25 * lg2N (T + 8) / 8 + 26) := by
+      have p : 2 ^ lg2N (T + 8) * 2 ^ (zma T + zmch T + 5) ≤ 2 ^ (25 * lg2N (T + 8) / 8 + 26) := by
+        rw [← Nat.pow_add]; exact Nat.pow_le_pow_right (by decide) (by omega)
+      exact Nat.le_trans hM (Nat.le_trans (Nat.mul_le_mul_right _ (Nat.le_of_lt hL)) p)
+    have hlt : XL2 T + zXm T + 1 < 2 ^ (25 * lg2N (T + 8) / 8 + 26 + 1) := by
+      rw [Nat.pow_succ]; exact lgX2_core hXa hMa
+    exact lg_lt hlt
 
 /-- `D + 3 = 211200 m + 880 lg C + 5` (`Cx.bp_len` with `E₁ = 6`). -/
 theorem bpD3_eq (z S : Nat) : bpD z S + 3 = 211200 * bpm z S + (880 * lg2N (bpC z S) + 5) := by
@@ -624,12 +664,76 @@ theorem hk_small : ∀ L k : Nat, 4 ≤ L → L < 19 → 20 * k ≤ 21 * L + 181
   | 18, k, h0, _, h => by omega
   | L + 19, _, _, hL, _ => by omega
 
-/-- **`lg zUB² + 2B + K_lo ≤ K₁ L + K₀`** with **`K₁ = 165`, `K₀ = 1311`** (W679: `lg X ≤ 4L + 23` by the functional
-  equation, `Cx.lg_zXs`; W672 had `K₁ = 242`, `K₀ = 1084` with `lg X ≤ 6.07L + 16.7`, the affine form, the additive constants no
-  longer folded into the slope through `L ≥ 4`; folded, `K_J = 513`, W671: `L₁` with `2^{⌈13B/8⌉}` and `λ₀ = 7⌈(L₁+21)/20⌉`;
-  W670 had `598`, far factor `16(λ₀ + 2)`, Borel–Carathéodory at `q = 26/27`, `θ = 3/4`; W669 had `837`, with `λ₀` free of the sample count, `Cx.max_princ4`; W668 had `1060 + 5 lg lg c`, W667
+/-- The arithmetic of `Cx.zKJ_spec` for `4 ≤ L ≤ 14`, case by case (`omega` lacks the dark shadow). -/
+theorem kj_small : ∀ L xx BB LL k u l : Nat, 4 ≤ L → L < 15 → xx ≤ 25 * L / 8 + 27 → BB ≤ 14 + 2 * xx →
+    LL ≤ 16 + 2 * xx + (13 * BB + 7) / 8 → 20 * k ≤ 2 * 1 + LL + 19 → u ≤ 14 * L + 22 → l ≤ L →
+    u + 2 * BB + (16 * (7 * k + 2) + 2 * BB + 11 + l) ≤ 135 * L + 1425
+  | 0, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 1, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 2, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 3, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 4, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 92 := by omega
+    have b : LL ≤ 244 := by omega
+    have c : k ≤ 13 := by omega
+    omega
+  | 5, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 98 := by omega
+    have b : LL ≤ 260 := by omega
+    have c : k ≤ 14 := by omega
+    omega
+  | 6, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 104 := by omega
+    have b : LL ≤ 275 := by omega
+    have c : k ≤ 14 := by omega
+    omega
+  | 7, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 110 := by omega
+    have b : LL ≤ 291 := by omega
+    have c : k ≤ 15 := by omega
+    omega
+  | 8, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 118 := by omega
+    have b : LL ≤ 312 := by omega
+    have c : k ≤ 16 := by omega
+    omega
+  | 9, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 124 := by omega
+    have b : LL ≤ 328 := by omega
+    have c : k ≤ 17 := by omega
+    omega
+  | 10, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 130 := by omega
+    have b : LL ≤ 344 := by omega
+    have c : k ≤ 18 := by omega
+    omega
+  | 11, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 136 := by omega
+    have b : LL ≤ 359 := by omega
+    have c : k ≤ 19 := by omega
+    omega
+  | 12, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 142 := by omega
+    have b : LL ≤ 375 := by omega
+    have c : k ≤ 19 := by omega
+    omega
+  | 13, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 148 := by omega
+    have b : LL ≤ 391 := by omega
+    have c : k ≤ 20 := by omega
+    omega
+  | 14, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 154 := by omega
+    have b : LL ≤ 407 := by omega
+    have c : k ≤ 21 := by omega
+    omega
+  | L + 15, _, _, _, _, _, _, _, h, _, _, _, _, _, _ => by omega
+
+/-- **`lg zUB² + 2B + K_lo ≤ K₁ L + K₀`** with **`K₁ = 135`, `K₀ = 1425`** (W683: `lg X ≤ ⌊25L/8⌋ + 27` by the Stirling
+  ratio, `Cx.lg_zXs`; W679 had `K₁ = 165`, `K₀ = 1311` with `lg X ≤ 4L + 23`; W672 had `K₁ = 242`, `K₀ = 1084`, the
+  affine form; folded, `K_J = 513`, W671; W670 had `598`, W669 had `837`, W668 had `1060 + 5 lg lg c`, W667
   `1553 + 9 lg lg c`, W666 `6135 + 15 lg lg c`, W665 `8242`, W664 `17866 + 20 lg lg c`). -/
-theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤ 165 * lg2N (T + 8) + 1311 := by
+theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤ 135 * lg2N (T + 8) + 1425 := by
   have hU := lg_zUB7 T
   have x := lg_zXs T
   have hB := zB0_le T
@@ -643,16 +747,11 @@ theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤ 165 *
   generalize lg2N (zXs T) = xx at *
   generalize lg2N (T + 1 + 2 + 1) = l4' at *
   generalize lg2N (T + 8) = L at *
-  have hB' : BB ≤ 8 * L + 60 := by omega
-  have hL1' : LL ≤ 21 * L + 160 := by omega
-  have hk : 20 * ((2 * 1 + LL + 19) / 20) ≤ 21 * L + 181 := by omega
+  have hk : 20 * ((2 * 1 + LL + 19) / 20) ≤ 2 * 1 + LL + 19 := Nat.mul_div_le _ _
   generalize (2 * 1 + LL + 19) / 20 = k at hk ⊢
-  clear hB hL1 x
-  have hk' : 112 * k ≤ 118 * L + 1006 := by
-    rcases Nat.lt_or_ge L 19 with hs | hs
-    · exact hk_small L k hL hs hk
-    · omega
-  omega
+  rcases Nat.lt_or_ge L 15 with hs | hs
+  · exact kj_small L xx BB LL k u l4' hL hs x hB hL1 hk hU l4
+  · omega
 
 /-! ## The upper side and the assembly -/
 
@@ -701,8 +800,8 @@ theorem logint_fin {I : R} {u B Klo W : Nat}
     refine Q.le_of_le_of_eqv ?_ (Q.mul_respects (Q.eqv_refl _) (Q.eqv_symm ed))
     unfold Q.Le s17 invSucc mq ofInt; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; omega
 
-/-- **`|∫ log |ζ|| ≤ (K₁ lg(T + 8) + K₀) · 6/5` on the lines of `zC_line`**, `K₁ = 165`, `K₀ = 1311` (W679, the sample bound by the
-  functional equation; W672 had `K₁ = 242`, `K₀ = 1084`, the affine form;
+/-- **`|∫ log |ζ|| ≤ (K₁ lg(T + 8) + K₀) · 6/5` on the lines of `zC_line`**, `K₁ = 135`, `K₀ = 1425` (W683, the Stirling ratio at the left
+  samples; W679 had `K₁ = 165`, `K₀ = 1311`, the sample bound by the functional equation; W672 had `K₁ = 242`, `K₀ = 1084`, the affine form;
   folded into the slope through `lg(T+8) ≥ 4` this is `K_J = 513`, W671; W670 had `598`, W669 had `837`, W668 had `1060 + 5 lg lg c`, W667 had `1553 + 9 lg lg c`, W666 had `6135 + 15 lg lg c`, W665 `8242`, W664 `17866 + 20 lg lg c`, W663 `66774`, W662 `188866`, was
   `128 + 2e + 2 lg c ≈ 2.7·10⁶`): the statement of `Cx.zeta_logint_log` with the Jensen constant. -/
 theorem zeta_logint_logJ : ∃ K1 K0 : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
@@ -711,7 +810,7 @@ theorem zeta_logint_logJ : ∃ K1 K0 : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy
     ∀ {M : Nat} (hM1 : Q.Le (Q.abs (invSucc 1)) (mq M)) (hM2 : Q.Le (Q.abs s17) (mq M)) {ω : Nat → Nat}
       (hU : R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)) M ω),
       R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (K1 * lg2N (T + 8) + K0) * Q.abs (s17 - invSucc 1))) :=
-  ⟨165, 1311, fun T hT => by
+  ⟨135, 1425, fun T hT => by
     obtain ⟨iy, hiy, hl, hU, -⟩ := zeta_logint T hT
     exact ⟨iy, hiy, hl, hU, fun {M} hM1 hM2 {ω} hU' => logint_fin (zeta_int_lo hT hiy hl hM1 hM2 hU')
       (zeta_int_hi hT hiy hl hM1 hM2 hU') (zKJ_spec T)⟩⟩
