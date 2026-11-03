@@ -68,7 +68,7 @@ theorem R.integral_double {f : R → R} {M M' : Nat} {ω ω' ω2 : Nat → Nat} 
 /-- **`log|ζ|` on the near part of a horizontal side is `O(log T)`**: for any uniformly continuous `h` agreeing at the
   rational points of `[¼, 17/20]` with `log|ζ(2t + i h_T)|` (the integrand of `Cx.zeta_logint_logJ` at `σ = 2t`; the constant is the Jensen one since W662).
   Also exports the lower bound `|ζ| ≥ 1/(zLB T + 1)` along the segment at that height (`Cx.zC_line`). -/
-theorem side_zlow_bd : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
+theorem side_zlow_bd : ∃ K1 K0 : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
     (∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x))) ∧
     ∀ {h : R → R} {M : Nat} {ωh : Nat → Nat} (hh : R.UCOn h M ωh) (h1 : Q.Le (Q.abs (invSucc 3)) (mq M))
       (h2 : Q.Le (Q.abs (qr 17 19)) (mq M)),
@@ -76,9 +76,9 @@ theorem side_zlow_bd : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hi
         R.Eqv (h (R.ofQ q)) (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)
           (R.ofQ (qr 2 0) * R.ofQ q))) →
       R.Le (R.abs (R.integral hh h1 h2))
-        (R.ofQ (invSucc 1) * R.ofQ (mq (K * lg2N (T + 8)) * Q.abs (s17 - invSucc 1))) := by
-  obtain ⟨K, hK⟩ := zeta_logint_logJ
-  refine ⟨K, fun T hT => ?_⟩
+        (R.ofQ (invSucc 1) * R.ofQ (mq (K1 * lg2N (T + 8) + K0) * Q.abs (s17 - invSucc 1))) := by
+  obtain ⟨K1, K0, hK⟩ := zeta_logint_logJ
+  refine ⟨K1, K0, fun T hT => ?_⟩
   obtain ⟨iy, hiy, hl, hU, hI⟩ := hK T hT
   refine ⟨iy, hiy, hl, fun {h M ωh} hh h1 h2 hagree => ?_⟩
   obtain ⟨ω2, hf2⟩ := hU 2

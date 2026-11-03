@@ -21,7 +21,7 @@ namespace Cx
 /-- **Turing's completeness criterion at the unconditional heights**: one constant `K_z`; for `T₁, T₂ ≥ 5` heights
   `zHt Tᵢ iyᵢ` such that, on the rectangle `2y₁ = zHt T₁ iy₁`, `2y₂ = zHt T₂ iy₂`, a list of `nz` zeros with
   `E + 2∫Θ + hπ − 2π Σ (y₂ − γᵢ) < (N_f + 1) hπ` forces the zero count below the rectangle to be at most `N_f`. -/
-theorem turing_certify_logT : ∃ Kz : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 : Nat) (hT2 : 5 ≤ T2),
+theorem turing_certify_logT : ∃ K1 K0 : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 : Nat) (hT2 : 5 ≤ T2),
     ∃ iy1, ∃ hiy1 : iy1 ≤ zKc T1, ∃ iy2, ∃ hiy2 : iy2 ≤ zKc T2,
     ∀ {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M)
     (hx : Q.Eqv (r.x1 + r.x2) (invSucc 1)) (hx1 : Q.Lt r.x1 (invSucc 3)) (hx2 : Q.Lt (invSucc 3) r.x2)
@@ -54,7 +54,7 @@ theorem turing_certify_logT : ∃ Kz : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 
     (hap : ∀ i j, i < nz → j < nz → i ≠ j → R.Le (R.ofQ (invSucc A)) (norm ((zs i).z + -(zs j).z)))
     {nt : Nat} (hnz : Eqv (windI (xiHolo hM) (2 * (2 * c + 1) + 1 + 1) hM) (c2pi * ofR (R.ofQ (mq nt))))
     (Nf : Int)
-    (hcrit : R.Lt (((((((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T2 + 8)) * Q.abs (s17 - invSucc 1))) + BnF) + ((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T2 + 8)) * Q.abs (s17 - invSucc 1))) + BnF)) + (((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T1 + 8)) * Q.abs (s17 - invSucc 1))) + BnF) + ((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T1 + 8)) * Q.abs (s17 - invSucc 1))) + BnF))) +
+    (hcrit : R.Lt (((((((R.ofQ (invSucc 1) * R.ofQ (mq (K1 * lg2N (T2 + 8) + K0) * Q.abs (s17 - invSucc 1))) + BnF) + ((R.ofQ (invSucc 1) * R.ofQ (mq (K1 * lg2N (T2 + 8) + K0) * Q.abs (s17 - invSucc 1))) + BnF)) + (((R.ofQ (invSucc 1) * R.ofQ (mq (K1 * lg2N (T1 + 8) + K0) * Q.abs (s17 - invSucc 1))) + BnF) + ((R.ofQ (invSucc 1) * R.ofQ (mq (K1 * lg2N (T1 + 8) + K0) * Q.abs (s17 - invSucc 1))) + BnF))) +
           (R.ofQ r.y2 + -R.ofQ r.y1) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)) + R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
           (((R.abs (R.ofQ r.y2 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) + R.abs (R.ofQ r.y1 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
               (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) * R.ofQ (Q.abs (r.y2 - r.y1))) +
@@ -62,8 +62,8 @@ theorem turing_certify_logT : ∃ Kz : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 
               (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) * R.ofQ (Q.abs (r.y2 - r.y1))))) + (R.integral (lftTheta_uc (rHalf_bd hM h4M hx2) q5_le_q3 hkG heG hZy M) hM.y1 hM.y2 + R.integral (lftTheta_uc (rHalf_bd hM h4M hx2) q5_le_q3 hkG heG hZy M) hM.y1 hM.y2) + (R.ofQ r.y2 + -R.ofQ r.y1) * (R.piHalf + R.piHalf) + -(R.ofQ 2 * R.pi * sumH (R.ofQ r.y2) zs nz))
       (R.ofQ (ofInt (Nf + 1)) * ((R.ofQ r.y2 + -R.ofQ r.y1) * R.pi))),
     ∃ N : Int, Eqv (xiCount (rLow_bd hM hy0) c) (c2pi * ofR (R.ofQ (ofInt N))) ∧ N ≤ Nf := by
-  obtain ⟨Kz, hK⟩ := side_zlow_bd
-  refine ⟨Kz, fun T1 hT1 T2 hT2 => ?_⟩
+  obtain ⟨K1, K0, hK⟩ := side_zlow_bd
+  refine ⟨K1, K0, fun T1 hT1 T2 hT2 => ?_⟩
   obtain ⟨iy1, hiy1, hl1, hN1⟩ := hK T1 hT1
   obtain ⟨iy2, hiy2, hl2, hN2⟩ := hK T2 hT2
   refine ⟨iy1, hiy1, iy2, hiy2, ?_⟩

@@ -17,7 +17,7 @@ open Q
 namespace Cx
 
 /-- **Turing's completeness criterion** with the far term `B_far = ½ (lg 49 + lg 128) |2x₂ − 17/10|`. -/
-theorem turing_certify_far : ∃ Kz : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 : Nat) (hT2 : 5 ≤ T2),
+theorem turing_certify_far : ∃ K1 K0 : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 : Nat) (hT2 : 5 ≤ T2),
     ∃ iy1, ∃ hiy1 : iy1 ≤ zKc T1, ∃ iy2, ∃ hiy2 : iy2 ≤ zKc T2,
     ∀ {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M)
     (hx : Q.Eqv (r.x1 + r.x2) (invSucc 1)) (hx1 : Q.Lt r.x1 (invSucc 3)) (hx2 : Q.Lt (invSucc 3) r.x2)
@@ -41,7 +41,7 @@ theorem turing_certify_far : ∃ Kz : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 :
     (hap : ∀ i j, i < nz → j < nz → i ≠ j → R.Le (R.ofQ (invSucc A)) (norm ((zs i).z + -(zs j).z)))
     {nt : Nat} (hnz : Eqv (windI (xiHolo hM) (2 * (2 * c + 1) + 1 + 1) hM) (c2pi * ofR (R.ofQ (mq nt))))
     (Nf : Int)
-    (hcrit : R.Lt (((((((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T2 + 8)) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T2 + 8)) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17))))) + (((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T1 + 8)) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (Kz * lg2N (T1 + 8)) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))))) +
+    (hcrit : R.Lt (((((((R.ofQ (invSucc 1) * R.ofQ (mq (K1 * lg2N (T2 + 8) + K0) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (K1 * lg2N (T2 + 8) + K0) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17))))) + (((R.ofQ (invSucc 1) * R.ofQ (mq (K1 * lg2N (T1 + 8) + K0) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (K1 * lg2N (T1 + 8) + K0) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))))) +
           (R.ofQ r.y2 + -R.ofQ r.y1) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)) + R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
           (((R.abs (R.ofQ r.y2 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) + R.abs (R.ofQ r.y1 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
               (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) * R.ofQ (Q.abs (r.y2 - r.y1))) +
@@ -49,8 +49,8 @@ theorem turing_certify_far : ∃ Kz : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 :
               (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) * R.ofQ (Q.abs (r.y2 - r.y1))))) + (R.integral (lftTheta_uc (rHalf_bd hM h4M hx2) q5_le_q3 hkG heG hZy M) hM.y1 hM.y2 + R.integral (lftTheta_uc (rHalf_bd hM h4M hx2) q5_le_q3 hkG heG hZy M) hM.y1 hM.y2) + (R.ofQ r.y2 + -R.ofQ r.y1) * (R.piHalf + R.piHalf) + -(R.ofQ 2 * R.pi * sumH (R.ofQ r.y2) zs nz))
       (R.ofQ (ofInt (Nf + 1)) * ((R.ofQ r.y2 + -R.ofQ r.y1) * R.pi))),
     ∃ N : Int, Eqv (xiCount (rLow_bd hM hy0) c) (c2pi * ofR (R.ofQ (ofInt N))) ∧ N ≤ Nf := by
-  obtain ⟨Kz, hK⟩ := turing_certify_gam
-  refine ⟨Kz, fun T1 hT1 T2 hT2 => ?_⟩
+  obtain ⟨K1, K0, hK⟩ := turing_certify_gam
+  refine ⟨K1, K0, fun T1 hT1 T2 hT2 => ?_⟩
   obtain ⟨iy1, hiy1, iy2, hiy2, hC'⟩ := hK T1 hT1 T2 hT2
   refine ⟨iy1, hiy1, iy2, hiy2, ?_⟩
   intro r M hM hM1 hx hx1 hx2 h4M hy0 c hlow hlowl hlowR k h14 hk he hZx hσ n hn hσn Ba Bb Bc ha0 hb0 hc K hxK hy2 kG eG hkG heG hZy h17 h17M Bb2 hb2 hbB2 hyS1 hyS2 x0 y0 Kq A MB B0 hxq hyq hin nz hMB zs h0s hap nt hnz Nf hcrit

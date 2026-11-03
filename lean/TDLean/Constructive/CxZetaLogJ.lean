@@ -21,6 +21,8 @@
     far factor is `16(λ₀ + 2)` (was `24`): **`K_J = 598`**.
   * W671: `(49/16)^B ≤ 2^{⌈13B/8⌉}` (`Cx.pow49_le`) in `L₁`, and `e ≥ 2718/1000` (`Cx.exp1_ge`) so `2^{20} ≤ e^{14}`,
     `λ₀ = 7⌈(L₁ + 21)/20⌉` (was `10⌈(L₁ + 28)/27⌉`): **`K_J = 513`**.
+  * W672: the affine form **`K₁ lg(T + 8) + K₀`, `K₁ = 242`, `K₀ = 1084`** (`Cx.zKJ_spec`), carried through the Turing
+    certificate: the slope is no longer charged for the additive constants at `lg(T+8) = 4`.
   * The upper side: `log |ζ| ≤ lg zUB²` pointwise, so `∫ log |ζ| ≤ lg zUB² · 6/5` (`Cx.zeta_int_hi`).
   * **`Cx.zeta_logint_logJ`**: the statement of `Cx.zeta_logint_log` with the constant `Cx.zKJ`
     (lower side `Cx.zeta_int_lo`, W661). `Cx.side_zlow_bd` now uses it, so the whole Turing certificate does.
@@ -494,10 +496,11 @@ theorem zL1_le (T : Nat) : zL1 T ≤ 16 + 2 * lg2N (zXs T) + (13 * zB0 T + 7) / 
   have c : lg2N (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2))) ≤ 15 := lg_lt (k := 14) (by decide)
   omega
 
-/-- **`lg zUB² + 2B + K_lo ≤ K_J · L`** with **`K_J = 513`** (W671: `L₁` with `2^{⌈13B/8⌉}` and `λ₀ = 7⌈(L₁+21)/20⌉`;
+/-- **`lg zUB² + 2B + K_lo ≤ K₁ L + K₀`** with **`K₁ = 242`, `K₀ = 1084`** (W672: the affine form, the additive constants no
+  longer folded into the slope through `L ≥ 4`; folded, `K_J = 513`, W671: `L₁` with `2^{⌈13B/8⌉}` and `λ₀ = 7⌈(L₁+21)/20⌉`;
   W670 had `598`, far factor `16(λ₀ + 2)`, Borel–Carathéodory at `q = 26/27`, `θ = 3/4`; W669 had `837`, with `λ₀` free of the sample count, `Cx.max_princ4`; W668 had `1060 + 5 lg lg c`, W667
   `1553 + 9 lg lg c`, W666 `6135 + 15 lg lg c`, W665 `8242`, W664 `17866 + 20 lg lg c`). -/
-theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤ 513 * lg2N (T + 8) := by
+theorem zKJ_spec (T : Nat) : lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤ 242 * lg2N (T + 8) + 1084 := by
   have hU := lg_zUB7 T
   have x := lg_zXs T
   have hza : 29 * za T ≤ 8 * zEm T + 28 := by unfold za; omega
@@ -554,10 +557,10 @@ theorem zeta_int_hi {T iy : Nat} (hT : 5 ≤ T) (hiy : iy ≤ zKc T)
   exact R.le_trans hmono (R.le_of_eqv (R.integral_constR _ q_half_le_s17 hM1 hM2))
 
 /-- The final comparison, with the constant as a variable. -/
-theorem logint_fin {I : R} {u B Klo K L : Nat}
+theorem logint_fin {I : R} {u B Klo W : Nat}
     (hlo : R.Le (-R.ofQ (mq (2 * B)) + -(R.ofQ (mq Klo) * R.ofQ (s17 + -invSucc 1))) I)
-    (hhi : R.Le I (R.ofQ (mq u) * (R.ofQ s17 + -R.ofQ (invSucc 1)))) (hK : u + 2 * B + Klo ≤ K * L) :
-    R.Le (R.abs I) (R.ofQ (mq (K * L) * Q.abs (s17 - invSucc 1))) := by
+    (hhi : R.Le I (R.ofQ (mq u) * (R.ofQ s17 + -R.ofQ (invSucc 1)))) (hK : u + 2 * B + Klo ≤ W) :
+    R.Le (R.abs I) (R.ofQ (mq W * Q.abs (s17 - invSucc 1))) := by
   have ed : Q.Eqv (Q.abs (s17 - invSucc 1)) (s17 + -invSucc 1) := by unfold s17 invSucc Q.Eqv; decide
   refine R.abs_le_of_both ?_ ?_
   · refine R.le_trans hhi (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq u)) (.add (.const s17)
@@ -573,15 +576,16 @@ theorem logint_fin {I : R} {u B Klo K L : Nat}
     refine Q.le_of_le_of_eqv ?_ (Q.mul_respects (Q.eqv_refl _) (Q.eqv_symm ed))
     unfold Q.Le s17 invSucc mq ofInt; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; omega
 
-/-- **`|∫ log |ζ|| ≤ K_J lg(T + 8) · 6/5` on the lines of `zC_line`**, `K_J = 513` (W671; W670 had `598`, W669 had `837`, W668 had `1060 + 5 lg lg c`, W667 had `1553 + 9 lg lg c`, W666 had `6135 + 15 lg lg c`, W665 `8242`, W664 `17866 + 20 lg lg c`, W663 `66774`, W662 `188866`, was
+/-- **`|∫ log |ζ|| ≤ (K₁ lg(T + 8) + K₀) · 6/5` on the lines of `zC_line`**, `K₁ = 242`, `K₀ = 1084` (W672, the affine form;
+  folded into the slope through `lg(T+8) ≥ 4` this is `K_J = 513`, W671; W670 had `598`, W669 had `837`, W668 had `1060 + 5 lg lg c`, W667 had `1553 + 9 lg lg c`, W666 had `6135 + 15 lg lg c`, W665 `8242`, W664 `17866 + 20 lg lg c`, W663 `66774`, W662 `188866`, was
   `128 + 2e + 2 lg c ≈ 2.7·10⁶`): the statement of `Cx.zeta_logint_log` with the Jensen constant. -/
-theorem zeta_logint_logJ : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
+theorem zeta_logint_logJ : ∃ K1 K0 : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
     (∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x))) ∧
     (∀ M, ∃ ω, R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)) M ω) ∧
     ∀ {M : Nat} (hM1 : Q.Le (Q.abs (invSucc 1)) (mq M)) (hM2 : Q.Le (Q.abs s17) (mq M)) {ω : Nat → Nat}
       (hU : R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)) M ω),
-      R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (K * lg2N (T + 8)) * Q.abs (s17 - invSucc 1))) :=
-  ⟨513, fun T hT => by
+      R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (K1 * lg2N (T + 8) + K0) * Q.abs (s17 - invSucc 1))) :=
+  ⟨242, 1084, fun T hT => by
     obtain ⟨iy, hiy, hl, hU, -⟩ := zeta_logint T hT
     exact ⟨iy, hiy, hl, hU, fun {M} hM1 hM2 {ω} hU' => logint_fin (zeta_int_lo hT hiy hl hM1 hM2 hU')
       (zeta_int_hi hT hiy hl hM1 hM2 hU') (zKJ_spec T)⟩⟩
