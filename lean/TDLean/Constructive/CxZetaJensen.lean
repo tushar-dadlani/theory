@@ -474,13 +474,13 @@ abbrev zXs (T : Nat) : Nat := zSBG3 (za T) (zch T) (zc1 T) (zc2 T) (zc3 T) (T + 
   `3 blen − 1` for `R₁²/ρ² ≥ 4/3`). -/
 abbrev zB0 (T : Nat) : Nat := blen (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T)) - 1
 /-- The bit length of the `λ` inequality at the centre rate: `16G²X²·4^B` (W667: `(ρ²)^B ≤ 49^B/16^B`, `49 ≤ 4·16`). -/
-abbrev zL1 (T : Nat) : Nat := blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T) * 2 ^ (2 * zB0 T))
+abbrev zL1 (T : Nat) : Nat := blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T) * 2 ^ ((13 * zB0 T + 7) / 8))
 /-- **The sample count** `2^m`, `m = blen(n + 1)` for the model's degree `n = D + 3`: the least `m` that
   `Cx.poly_pt_exact` allows (W668; until W667 the budget's `m = 2 blen(a + b) + 10`, about three times as large). -/
 abbrev zmS (T : Nat) : Nat := blen (bpD (zF T) (T + 6) + 4)
 /-- `λ₀ = 10⌈(2 + L₁)/27⌉`, all in natural units (`4·2^{L₁} = 2^{2+L₁}`, `e^{20} ≥ 2^{27}`; W669: the factor `4`
   of `Cx.max_princ4` for `4^m`, written `2^1·2^1` so that `Cx.hlam_okJ` applies with `m = 1`). -/
-abbrev zL0 (T : Nat) : Nat := 10 * ((2 * 1 + zL1 T + 26) / 27)
+abbrev zL0 (T : Nat) : Nat := 7 * ((2 * 1 + zL1 T + 19) / 20)
 
 theorem zmS_hM (T : Nat) : bpD (zF T) (T + 6) + 3 + 1 ≤ 2 ^ zmS T := by
   have h := lt_blen (bpD (zF T) (T + 6) + 4)
@@ -607,19 +607,55 @@ theorem zB0_hB (T : Nat) : 8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T)
   have e : (Z + 1) * 49 ^ b = Z * 49 ^ b + 49 ^ b := by ring
   omega
 
+theorem pow49_base : ∀ r, r < 8 → 49 ^ r ≤ 16 ^ r * 2 ^ ((13 * r + 7) / 8)
+  | 0, _ => by decide
+  | 1, _ => by decide
+  | 2, _ => by decide
+  | 3, _ => by decide
+  | 4, _ => by decide
+  | 5, _ => by decide
+  | 6, _ => by decide
+  | 7, _ => by decide
+  | r + 8, h => absurd h (by omega)
+
+theorem pow49_blk (r : Nat) (hr : r < 8) : ∀ k, 49 ^ (8 * k + r) ≤ 16 ^ (8 * k + r) * 2 ^ (13 * k + (13 * r + 7) / 8)
+  | 0 => by
+    rw [show 8 * 0 + r = r by omega, show 13 * 0 + (13 * r + 7) / 8 = (13 * r + 7) / 8 by omega]
+    exact pow49_base r hr
+  | k + 1 => by
+    have ih := pow49_blk r hr k
+    have h8 : 49 ^ 8 ≤ 16 ^ 8 * 2 ^ 13 := by decide
+    have e1 : 8 * (k + 1) + r = (8 * k + r) + 8 := by omega
+    have e2 : 13 * (k + 1) + (13 * r + 7) / 8 = (13 * k + (13 * r + 7) / 8) + 13 := by omega
+    rw [e1, e2, Nat.pow_add 49 (8 * k + r) 8, Nat.pow_add 16 (8 * k + r) 8, Nat.pow_add 2 (13 * k + (13 * r + 7) / 8) 13]
+    have h := Nat.mul_le_mul ih h8
+    generalize 49 ^ (8 * k + r) = A at h ⊢
+    generalize 16 ^ (8 * k + r) = C at h ⊢
+    generalize 2 ^ (13 * k + (13 * r + 7) / 8) = D at h ⊢
+    generalize 49 ^ 8 = A8 at h ⊢
+    generalize 16 ^ 8 = C8 at h ⊢
+    generalize 2 ^ 13 = D8 at h ⊢
+    calc A * A8 ≤ C * D * (C8 * D8) := h
+      _ = C * C8 * (D * D8) := by ring
+
+/-- **`(49/16)^B ≤ 2^{⌈13B/8⌉}`** (`49⁸ ≤ 16⁸·2^{13}`; W671). -/
+theorem pow49_le (B : Nat) : 49 ^ B ≤ 16 ^ B * 2 ^ ((13 * B + 7) / 8) := by
+  have h := pow49_blk (B % 8) (Nat.mod_lt _ (by decide)) (B / 8)
+  rw [show 8 * (B / 8) + B % 8 = B by omega, show 13 * (B / 8) + (13 * (B % 8) + 7) / 8 = (13 * B + 7) / 8 by omega] at h
+  exact h
+
 /-- The `λ` inequality in the form `16G²X²·49^B·4^m ≤ 16^B (4^m 2^{L₁})`. -/
 theorem zL_hN (T m : Nat) : 16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T) * 49 ^ zB0 T * (2 ^ m * 2 ^ m) ≤
     16 ^ zB0 T * (4 ^ m * 2 ^ zL1 T) := by
-  have hY := lt_blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T) * 2 ^ (2 * zB0 T))
-  have h49 : 49 ^ zB0 T ≤ 16 ^ zB0 T * 2 ^ (2 * zB0 T) := by
-    rw [Nat.pow_mul, ← Nat.mul_pow]; exact Nat.pow_le_pow_left (by decide) _
+  have hY := lt_blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T) * 2 ^ ((13 * zB0 T + 7) / 8))
+  have h49 : 49 ^ zB0 T ≤ 16 ^ zB0 T * 2 ^ ((13 * zB0 T + 7) / 8) := pow49_le _
   have e4 : 2 ^ m * 2 ^ m = 4 ^ m := by rw [← Nat.mul_pow]
   show _ ≤ 16 ^ zB0 T * (4 ^ m * 2 ^ blen _)
   rw [e4]
   generalize 16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T) = G at hY ⊢
   generalize 49 ^ zB0 T = A at h49 ⊢
   generalize 16 ^ zB0 T = C at h49 ⊢
-  generalize 2 ^ (2 * zB0 T) = D at h49 hY ⊢
+  generalize 2 ^ ((13 * zB0 T + 7) / 8) = D at h49 hY ⊢
   have hY' := Nat.le_of_lt hY
   generalize 2 ^ blen (G * D) = P at hY' ⊢
   generalize 4 ^ m = F
@@ -707,6 +743,48 @@ theorem hP_ok (m L1 : Nat) : R.Le (R.ofQ (mq (4 ^ m * 2 ^ L1)))
     rw [Nat.pow_add, Nat.pow_mul]
   rw [e]
   exact R.le_trans (mq_cast_le (Nat.pow_le_pow_right (by decide) (by omega))) (pow2_27_le ((2 * m + L1 + 26) / 27))
+
+/-- `e ≥ 2718/1000`, from `Σ_{k ≤ 7} 1/k! ≤ e` (W671). -/
+theorem exp1_ge : R.Le (R.ofQ (mq 2718 * invSucc 999)) (R.exp (R.ofQ 1)) := by
+  have h := R.esum_le_exp (x := R.ofQ 1) (R.ofQ_le (by decide)) 7
+  refine R.le_trans (cle (a := mq 2718 * invSucc 999) (b := (R.esum (R.ofQ 1) 7).seq 0) (fun _ => rfl) (fun _ => rfl)
+    (by unfold Q.Le mq ofInt invSucc; decide)) h
+
+/-- `e^7 ≥ (2718/1000)^7`. -/
+theorem exp7_ge : R.Le (R.ofQ (mq (2718 ^ 7) * invSucc ((999 + 1) ^ 7 - 1))) (R.exp (R.ofQ (mq 7))) := by
+  have hp := R.pw_mono (R.ofQ_le (by unfold Q.Le mq ofInt invSucc; decide)) exp1_ge 7
+  refine R.le_of_eqv_of_le (R.eqv_symm (pw_frac 2718 999 7)) (R.le_trans hp (R.le_of_eqv (R.eqv_trans (R.pw_exp _ 7)
+    (R.exp_respects (RE.eqv [] (e1 := .mul (.const (mq 7)) (.const 1)) (e2 := .const (mq 7)) fun _ => by
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; decide)))))
+
+theorem mq7k (k : Nat) : Q.Eqv (mq k * mq 7) (mq (7 * k)) := by
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+
+/-- **`2^{20k} ≤ e^{14k}`** (W671; `Cx.pow2_27_le` has `2^{27k} ≤ e^{20k}`). -/
+theorem pow2_20_le (k : Nat) :
+    R.Le (R.ofQ (mq (2 ^ (20 * k)))) (R.exp (R.ofQ (mq (7 * k))) * R.exp (R.ofQ (mq (7 * k)))) := by
+  have h1 : 1 ≤ (999 + 1) ^ 7 := Nat.one_le_pow _ _ (by decide)
+  have hq : Q.Le (mq (2 ^ 20)) (mq (2718 ^ 7) * invSucc ((999 + 1) ^ 7 - 1) * (mq (2718 ^ 7) * invSucc ((999 + 1) ^ 7 - 1))) :=
+    Q.le_of_le_of_eqv (Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv mq ofInt invSucc; decide))
+      (frac_leJ (a := 2 ^ 20) (b := 2718 ^ 7 * 2718 ^ 7) (D := 1) (M := (999 + 1) ^ 7 * (999 + 1) ^ 7) (by decide)
+        (Nat.mul_pos h1 h1) (by decide))) (Q.eqv_symm (frac_mul2J h1 h1))
+  have hb : R.Le (R.ofQ (mq (2 ^ 20))) (R.exp (R.ofQ (mq 7)) * R.exp (R.ofQ (mq 7))) :=
+    R.le_trans (R.ofQ_le hq) (R.le_of_eqv_of_le (R.eqv_symm (ofQ_mulE _ _)) (rmul_le2 exp7_ge exp7_ge
+      (R.exp_nonneg _) (R.ofQ_le (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)))))
+  have hk := R.pw_mono (R.ofQ_le (ofInt_nonneg _)) hb k
+  refine R.le_of_eqv_of_le ?_ (R.le_trans hk (R.le_of_eqv ?_))
+  · rw [Nat.pow_mul]; exact mq_pow _ k
+  · refine R.eqv_trans (R.pw_mul _ _ k) (R.mul_respects ?_ ?_) <;>
+      exact R.eqv_trans (R.pw_exp _ k) (R.exp_respects (RE.eqv [] (e1 := .mul (.const (mq k)) (.const (mq 7)))
+        (e2 := .const (mq (7 * k))) fun _ => mq7k k))
+
+/-- **The exponential factor in natural units, W671**: `4^m 2^{L₁} = 2^{2m+L₁} ≤ e^{2·7⌈(2m+L₁)/20⌉}`. -/
+theorem hP_ok20 (m L1 : Nat) : R.Le (R.ofQ (mq (4 ^ m * 2 ^ L1)))
+    (R.exp (R.ofQ (mq (7 * ((2 * m + L1 + 19) / 20)))) * R.exp (R.ofQ (mq (7 * ((2 * m + L1 + 19) / 20))))) := by
+  have e : 4 ^ m * 2 ^ L1 = 2 ^ (2 * m + L1) := by
+    rw [Nat.pow_add, Nat.pow_mul]
+  rw [e]
+  exact R.le_trans (mq_cast_le (Nat.pow_le_pow_right (by decide) (by omega))) (pow2_20_le ((2 * m + L1 + 19) / 20))
 
 /-- `5/8`. -/
 def qs58 : Q := ⟨5, 8, by decide⟩
@@ -1032,7 +1110,7 @@ theorem zjensen_pt {T : Nat} (hT : 5 ≤ T) :
     (Ee := bpA (zF T) (T + 6) - 1) (B := zB0 T) (m := zmS2 T) (K := zKbJ2 T)
     (w := zwJ2 T) (L0 := zL0 T)
     (fun jj _ => zmodel_up_s (zF T) hT _ jj) (zmodel_c0 (zF T) hT) hE (zB0_hB T) (zmS2_hM T) (zKbJ2_hKw T)
-    (zwJ2_hw T) (zKbJ2_hK T) (hlam_okJ (zK 7) (m := 1) (zL_hN T 1) (hP_ok 1 _))
+    (zwJ2_hw T) (zKbJ2_hK T) (hlam_okJ (zK 7) (m := 1) (zL_hN T 1) (hP_ok20 1 _))
 
 /-- Every root of `pfactor` is within `4(pBd p + 1) + 1` of a point of norm `≤ 1`. -/
 theorem roots_W {n : Nat} {p : List Cx} (hlen : p.length = n + 1) (hlead : Eqv (pcoef p n) (ofR (R.ofQ 1))) {x : Cx}
