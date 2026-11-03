@@ -2767,6 +2767,8 @@ import TDLean.Constructive.CxNearFac
 import TDLean.Constructive.CxEMBits
 import TDLean.Constructive.CxMaxPrinc4
 import TDLean.Constructive.CxEMHolo
+import TDLean.Constructive.CxWeier
+import TDLean.Constructive.CxZetaEHolo
 import TDLean.Constructive.CxZetaJensen
 import TDLean.Constructive.CxZetaLogJ
 
@@ -3516,3 +3518,4 @@ import TDLean.Audit.ConstructiveWave670
 import TDLean.Audit.ConstructiveWave671
 import TDLean.Audit.ConstructiveWave672
 import TDLean.Audit.ConstructiveWave673
+import TDLean.Audit.ConstructiveWave674

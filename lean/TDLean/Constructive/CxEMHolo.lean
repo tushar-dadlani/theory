@@ -130,53 +130,50 @@ theorem bracket_hasD (S n : Nat) :
 
 /-! ## Total derivatives with bounds -/
 
-/-- **`F` has the total derivative `F'` on `D`, both bounded** (a total-function `HoloOn`, the form that
-  `Cx.cauchy_formula` and `Cx.ident_disc` take). -/
-def TotH (D : Cx → Prop) (F F' : Cx → Cx) : Prop :=
-  ∃ (ω : Nat → Nat) (B B' : Nat), HasDerivOnD D (fun z _ => F z) (fun z _ => F' z) ω ∧
-    (∀ z, D z → R.Le (norm (F z)) (R.ofQ (mq B))) ∧ (∀ z, D z → R.Le (norm (F' z)) (R.ofQ (mq B')))
+/-- **`F` has the total derivative `F'` on `D`, both bounded**, with the modulus and the bounds as data (a total-function
+  `HoloOn`, the form that `Cx.cauchy_formula` and `Cx.ident_disc` take). -/
+structure TotH (D : Cx → Prop) (F F' : Cx → Cx) where
+  ω : Nat → Nat
+  B : Nat
+  B' : Nat
+  d : HasDerivOnD D (fun z _ => F z) (fun z _ => F' z) ω
+  b : ∀ z, D z → R.Le (norm (F z)) (R.ofQ (mq B))
+  b' : ∀ z, D z → R.Le (norm (F' z)) (R.ofQ (mq B'))
 
 section
 variable {D : Cx → Prop}
 
-theorem totH_add {F F' G G' : Cx → Cx} (hF : TotH D F F') (hG : TotH D G G') :
-    TotH D (fun z => F z + G z) (fun z => F' z + G' z) := by
-  obtain ⟨_, _, _, d1, b1, b1'⟩ := hF
-  obtain ⟨_, _, _, d2, b2, b2'⟩ := hG
-  exact ⟨_, _, _, addD d1 d2, fun z hz => bd_add (b1 z hz) (b2 z hz), fun z hz => bd_add (b1' z hz) (b2' z hz)⟩
+def totH_add {F F' G G' : Cx → Cx} (hF : TotH D F F') (hG : TotH D G G') :
+    TotH D (fun z => F z + G z) (fun z => F' z + G' z) :=
+  ⟨_, _, _, addD hF.d hG.d, fun z hz => bd_add (hF.b z hz) (hG.b z hz), fun z hz => bd_add (hF.b' z hz) (hG.b' z hz)⟩
 
-theorem totH_neg {F F' : Cx → Cx} (hF : TotH D F F') : TotH D (fun z => -F z) (fun z => -F' z) := by
-  obtain ⟨_, _, _, d1, b1, b1'⟩ := hF
-  exact ⟨_, _, _, negD d1, fun z hz => bd_neg (b1 z hz), fun z hz => bd_neg (b1' z hz)⟩
+def totH_neg {F F' : Cx → Cx} (hF : TotH D F F') : TotH D (fun z => -F z) (fun z => -F' z) :=
+  ⟨_, _, _, negD hF.d, fun z hz => bd_neg (hF.b z hz), fun z hz => bd_neg (hF.b' z hz)⟩
 
-theorem totH_mul {F F' G G' : Cx → Cx} (hF : TotH D F F') (hG : TotH D G G') :
-    TotH D (fun z => F z * G z) (fun z => F' z * G z + F z * G' z) := by
-  obtain ⟨_, _, _, d1, b1, b1'⟩ := hF
-  obtain ⟨_, _, _, d2, b2, b2'⟩ := hG
-  exact ⟨_, _, _, mulD d1 d2 (fun z hz => b1 z hz) (fun z hz => b1' z hz) (fun z hz => b2 z hz)
-    (fun z hz => b2' z hz), fun z hz => bd_mul (b1 z hz) (b2 z hz),
-    fun z hz => bd_add (bd_mul (b1' z hz) (b2 z hz)) (bd_mul (b1 z hz) (b2' z hz))⟩
+def totH_mul {F F' G G' : Cx → Cx} (hF : TotH D F F') (hG : TotH D G G') :
+    TotH D (fun z => F z * G z) (fun z => F' z * G z + F z * G' z) :=
+  ⟨_, _, _, mulD hF.d hG.d (fun z hz => hF.b z hz) (fun z hz => hF.b' z hz) (fun z hz => hG.b z hz)
+    (fun z hz => hG.b' z hz), fun z hz => bd_mul (hF.b z hz) (hG.b z hz),
+    fun z hz => bd_add (bd_mul (hF.b' z hz) (hG.b z hz)) (bd_mul (hF.b z hz) (hG.b' z hz))⟩
 
-theorem totH_congr {F F' G G' : Cx → Cx} (hF : TotH D F F') (e : ∀ z, Eqv (F z) (G z))
-    (e' : ∀ z, Eqv (F' z) (G' z)) : TotH D G G' := by
-  obtain ⟨_, B, B', d1, b1, b1'⟩ := hF
-  exact ⟨_, B, B', hasDerivOnD_congrG (hasDerivOnD_congr d1 fun z _ => e z) fun z _ => e' z,
-    fun z hz => R.le_of_eqv_of_le (norm_respects (eqv_symm (e z))) (b1 z hz),
-    fun z hz => R.le_of_eqv_of_le (norm_respects (eqv_symm (e' z))) (b1' z hz)⟩
+def totH_congr {F F' G G' : Cx → Cx} (hF : TotH D F F') (e : ∀ z, Eqv (F z) (G z))
+    (e' : ∀ z, Eqv (F' z) (G' z)) : TotH D G G' :=
+  ⟨hF.ω, hF.B, hF.B', hasDerivOnD_congrG (hasDerivOnD_congr hF.d fun z _ => e z) fun z _ => e' z,
+    fun z hz => R.le_of_eqv_of_le (norm_respects (eqv_symm (e z))) (hF.b z hz),
+    fun z hz => R.le_of_eqv_of_le (norm_respects (eqv_symm (e' z))) (hF.b' z hz)⟩
 
-theorem totH_const (c : Cx) {C : Nat} (hc : R.Le (norm c) (R.ofQ (mq C))) :
+def totH_const (c : Cx) {C : Nat} (hc : R.Le (norm c) (R.ofQ (mq C))) :
     TotH D (fun _ => c) (fun _ => ofR (R.ofQ 0)) :=
   ⟨_, C, 0, const_hasDerivOnD D c, fun _ _ => hc, fun _ _ => zero_le_mq0⟩
 
-theorem totH_id {B : Nat} (hD : ∀ z, D z → R.Le (norm z) (R.ofQ (mq B))) :
+def totH_id {B : Nat} (hD : ∀ z, D z → R.Le (norm z) (R.ofQ (mq B))) :
     TotH D (fun z => z) (fun _ => ofR (R.ofQ 1)) :=
   ⟨_, B, 1, id_hasDerivOnD D, hD, fun _ _ => one_le_mq1⟩
 
-theorem totH_mono {D' : Cx → Prop} (hsub : ∀ z, D' z → D z) {F F' : Cx → Cx} (hF : TotH D F F') :
-    TotH D' F F' := by
-  obtain ⟨_, B, B', d1, b1, b1'⟩ := hF
-  exact ⟨_, B, B', fun k z h hz hzh hh => d1 k z h (hsub z hz) (hsub _ hzh) hh, fun z hz => b1 z (hsub z hz),
-    fun z hz => b1' z (hsub z hz)⟩
+def totH_mono {D' : Cx → Prop} (hsub : ∀ z, D' z → D z) {F F' : Cx → Cx} (hF : TotH D F F') :
+    TotH D' F F' :=
+  ⟨hF.ω, hF.B, hF.B', fun k z h hz hzh hh => hF.d k z h (hsub z hz) (hsub _ hzh) hh, fun z hz => hF.b z (hsub z hz),
+    fun z hz => hF.b' z (hsub z hz)⟩
 
 end
 
@@ -184,7 +181,7 @@ theorem pw_mono2 (n S a : Nat) (h : a ≤ S + 2) : (n + 1) ^ a ≤ (n + 2) ^ (S 
   Nat.le_trans (Nat.pow_le_pow_left (by omega) a) (Nat.pow_le_pow_right (by omega) h)
 
 /-- `(n+1)^{−(s+c)}` on `‖s‖ ≤ S`, `‖c‖ ≤ 1`. -/
-theorem npowAt_totH (S n : Nat) {c : Cx} (hc : R.Le (norm c) (R.ofQ (mq 1))) :
+def npowAt_totH (S n : Nat) {c : Cx} (hc : R.Le (norm c) (R.ofQ (mq 1))) :
     TotH (BallS S) (fun s => npow (s + c) n) (fun s => gterm (s + c) n) := by
   have hu : ∀ z, BallS S z → R.Le (norm (z + c)) (R.ofQ (mq (S + 1))) := fun z hz =>
     R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hz hc) (R.le_of_eqv (RE.eqv []
@@ -197,7 +194,7 @@ theorem norm_zero_le1 : R.Le (norm (ofR (R.ofQ 0))) (R.ofQ (mq 1)) :=
   norm_q_le1 (by unfold Q.Le Q.abs mq ofInt; decide)
 
 /-- `(n+1)^{−s}` on `‖s‖ ≤ S`. -/
-theorem npow_totH (S n : Nat) : TotH (BallS S) (fun s => npow s n) (fun s => gterm s n) :=
+def npow_totH (S n : Nat) : TotH (BallS S) (fun s => npow s n) (fun s => gterm s n) :=
   totH_congr (npowAt_totH S n norm_zero_le1) (fun z => npow_respects (eqv_symm (add_zero' z)) n)
     (fun z => gterm_respects (eqv_symm (add_zero' z)) n)
 
@@ -211,14 +208,14 @@ theorem q_mul_inv_le (a n : Nat) : Q.Le (mq a * invSucc n) (mq a) := by
 theorem r_mul_one (a : Nat) : R.Eqv (R.ofQ (mq a) * R.ofQ 1) (R.ofQ (mq a)) :=
   RE.eqv [] (e1 := .mul (.const (mq a)) (.const 1)) (e2 := .const (mq a)) fun v => by qringc
 
-theorem bracket_totH (S n : Nat) : TotH (BallS S) (fun s => bracket s n) (fun s => bD s n) :=
+def bracket_totH (S n : Nat) : TotH (BallS S) (fun s => bracket s n) (fun s => bD s n) :=
   ⟨_, Kb S, phCd (S + 1), bracket_hasD S n,
     fun z hz => R.le_trans (bracket_le hz n) (R.ofQ_le (q_mul_inv_le _ _)),
     fun z hz => R.le_trans (bD_le hz n) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
       (R.ofQ_le (invSucc_le_one n))) (R.le_of_eqv (r_mul_one _)))⟩
 
 /-- **The term `cₙ(s) = (n+1)^{−s}β(s)`** on `‖s‖ ≤ S`, derivative `c'ₙ`. -/
-theorem cterm_totH (S n : Nat) : TotH (BallS S) (fun s => cterm s n) (fun s => cD s n) :=
+def cterm_totH (S n : Nat) : TotH (BallS S) (fun s => cterm s n) (fun s => cD s n) :=
   totH_mul (npow_totH S n) (bracket_totH S n)
 
 /-- The derivative of the Euler–Maclaurin term. -/
@@ -228,7 +225,7 @@ def emtermD (s : Cx) (n : Nat) : Cx :=
       (s * ofR (R.ofQ (invSucc 11))) * (gterm (s + ofR (R.ofQ 1)) n + -gterm (s + ofR (R.ofQ 1)) (n + 1)))
 
 /-- **The Euler–Maclaurin term is differentiable on `‖s‖ ≤ S`**, any `Re s`. -/
-theorem emterm_totH (S n : Nat) : TotH (BallS S) (fun s => emterm s n) (fun s => emtermD s n) := by
+def emterm_totH (S n : Nat) : TotH (BallS S) (fun s => emterm s n) (fun s => emtermD s n) := by
   have h1 : R.Le (norm (ofR (R.ofQ 1))) (R.ofQ (mq 1)) := norm_q_le1 (by unfold Q.Le Q.abs mq ofInt; decide)
   have hh : R.Le (norm (ofR (R.ofQ (invSucc 1)))) (R.ofQ (mq 1)) :=
     norm_q_le1 (by unfold Q.Le Q.abs mq ofInt invSucc; decide)
@@ -276,11 +273,11 @@ def EMfD (N0 M : Nat) (s : Cx) : Cx :=
       (s * ofR (R.ofQ (invSucc 11))) * gterm (s + ofR (R.ofQ 1)) (N0 + 1)) + emSumD N0 M s) +
   gterm (s + -ofR (R.ofQ 1)) (N0 + 1)
 
-theorem zsum_totH (S : Nat) : ∀ N, TotH (BallS S) (fun s => zsum s N) (fun s => zsumD s N)
+def zsum_totH (S : Nat) : ∀ N, TotH (BallS S) (fun s => zsum s N) (fun s => zsumD s N)
   | 0 => npow_totH S 0
   | N + 1 => totH_add (zsum_totH S N) (npow_totH S (N + 1))
 
-theorem emSum_totH (S N0 : Nat) : ∀ M, TotH (BallS S) (emSum N0 M) (emSumD N0 M)
+def emSum_totH (S N0 : Nat) : ∀ M, TotH (BallS S) (emSum N0 M) (emSumD N0 M)
   | 0 => totH_congr (totH_const (D := BallS S) (ofR (R.ofQ 0)) (C := 0) (R.le_of_eqv_of_le (R.eqv_trans
       (norm_ofR _) (R.abs_of_nonneg (R.ofQ_le (Q.le_refl 0)))) (R.ofQ_le (Q.le_refl _)))) (fun _ => eqv_refl _)
       (fun _ => eqv_refl _)
@@ -290,7 +287,7 @@ theorem norm_neg1_le1 : R.Le (norm (-ofR (R.ofQ 1))) (R.ofQ (mq 1)) :=
   R.le_of_eqv_of_le (norm_neg _) (norm_q_le1 (by unfold Q.Le Q.abs mq ofInt; decide))
 
 /-- **`E_M` is differentiable on `‖s‖ ≤ S`**, derivative `E_M'`, any `Re s`. -/
-theorem EMf_totH (S N0 M : Nat) : TotH (BallS S) (EMf N0 M) (EMfD N0 M) := by
+def EMf_totH (S N0 M : Nat) : TotH (BallS S) (EMf N0 M) (EMfD N0 M) := by
   have h1 : R.Le (norm (ofR (R.ofQ 1))) (R.ofQ (mq 1)) := norm_q_le1 (by unfold Q.Le Q.abs mq ofInt; decide)
   have hh : R.Le (norm (ofR (R.ofQ (invSucc 1)))) (R.ofQ (mq 1)) :=
     norm_q_le1 (by unfold Q.Le Q.abs mq ofInt invSucc; decide)
@@ -362,10 +359,10 @@ theorem EMf_cif (N0 M S : Nat) {m : Nat} {z0 z : Cx} (hsub : ∀ w, DB z0 m w �
     (hG : UC01 (fun t => (EMf N0 M (cpath z0 (R.ofQ (rho m)) t) * civ z0 m z (hz_half hz4) t) *
       dpath (R.ofQ (rho m)) t) ω) :
     Eqv (int01 _ hG) (c2pi * EMf N0 M z) := by
-  obtain ⟨_, B, B', d1, b1, b1'⟩ := EMf_totH S N0 M
-  exact cauchy_formula hz4 (fun k z h hz hzh hh => d1 k z h (hsub z hz) (hsub _ hzh) hh)
-    (fun e => EMf_resp N0 M e) (fun e => EMfD_resp N0 M e) (fun w hw => b1 w (hsub w hw))
-    (fun w hw => b1' w (hsub w hw)) hG
+  have T := EMf_totH S N0 M
+  exact cauchy_formula hz4 (fun k z h hz hzh hh => T.d k z h (hsub z hz) (hsub _ hzh) hh)
+    (fun e => EMf_resp N0 M e) (fun e => EMfD_resp N0 M e) (fun w hw => T.b w (hsub w hw))
+    (fun w hw => T.b' w (hsub w hw)) hG
 
 end Cx
 
