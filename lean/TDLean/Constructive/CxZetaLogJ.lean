@@ -682,13 +682,14 @@ theorem zKlo_eq (T : Nat) : zKlo T = 16 * (7 * ((2 * 1 + zL1 T + 19) / 20) + 2) 
 
 /-- `B ≤ 14 + 2 lg X` (W667 budget). -/
 theorem zB0_le (T : Nat) : zB0 T ≤ 14 + 2 * lg2N (zXs T) := by
-  show lg2N (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T)) - 1 ≤ _
+  show 10 * (lg2N (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T)) / 13) +
+    lg2N (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T)) % 13 - 1 ≤ _
   have h1 := lg2N_mul (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2)) (zXs T * zXs T)
   have h2 := lg2N_mul (zXs T) (zXs T)
   have c : lg2N (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2)) ≤ 14 := lg_lt (k := 13) (by decide)
+  generalize lg2N (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T)) = b at *
   omega
 
-/-- `L₁ ≤ 16 + 2 lg X + 2B` (W667; `2^{2B}` for `4^B`). -/
 theorem zL1_le (T : Nat) : zL1 T ≤ 16 + 2 * lg2N (zXs T) + (13 * zB0 T + 7) / 8 := by
   show lg2N (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T) * 2 ^ ((13 * zB0 T + 7) / 8)) ≤ _
   have h1 := lg2N_mul (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T)) (2 ^ ((13 * zB0 T + 7) / 8))
@@ -967,19 +968,179 @@ theorem logint_fin {I : R} {u B Klo W : Nat}
     refine Q.le_of_le_of_eqv ?_ (Q.mul_respects (Q.eqv_refl _) (Q.eqv_symm ed))
     unfold Q.Le s17 invSucc mq ofInt; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; omega
 
+/-- W687: `13B ≤ 10(14 + 2 lg X) + 23` (`B + 1 = 10⌊b/13⌋ + (b mod 13)`, `b ≤ 14 + 2 lg X`). -/
+theorem zB0_le13 (T : Nat) : 13 * zB0 T ≤ 10 * (14 + 2 * lg2N (zXs T)) + 23 := by
+  show 13 * (10 * (lg2N (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T)) / 13) +
+    lg2N (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T)) % 13 - 1) ≤ _
+  have h1 := lg2N_mul (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2)) (zXs T * zXs T)
+  have h2 := lg2N_mul (zXs T) (zXs T)
+  have c : lg2N (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2)) ≤ 14 := lg_lt (k := 13) (by decide)
+  generalize lg2N (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T)) = b at *
+  omega
+
+/-- The arithmetic of `Cx.zKJ_spec115` for `6 ≤ L ≤ 28`, case by case (W687). -/
+theorem kj_small115 : ∀ L xx BB LL k u l : Nat, 6 ≤ L → L < 29 → xx ≤ 25 * L / 8 + 11 → 13 * BB ≤ 10 * (14 + 2 * xx) + 23 →
+    LL ≤ 16 + 2 * xx + (13 * BB + 7) / 8 → 20 * k ≤ 2 * 1 + LL + 19 → u ≤ 14 * L + 22 → l ≤ L →
+    u + 2 * BB + (16 * (7 * k + 2) + 2 * BB + 11 + l) ≤ 115 * L + 729
+  | 0, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 1, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 2, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 3, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 4, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 5, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 6, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 57 := by omega
+    have b : LL ≤ 167 := by omega
+    have c : k ≤ 9 := by omega
+    omega
+  | 7, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 61 := by omega
+    have b : LL ≤ 180 := by omega
+    have c : k ≤ 10 := by omega
+    omega
+  | 8, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 67 := by omega
+    have b : LL ≤ 197 := by omega
+    have c : k ≤ 10 := by omega
+    omega
+  | 9, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 72 := by omega
+    have b : LL ≤ 211 := by omega
+    have c : k ≤ 11 := by omega
+    omega
+  | 10, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 77 := by omega
+    have b : LL ≤ 226 := by omega
+    have c : k ≤ 12 := by omega
+    omega
+  | 11, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 81 := by omega
+    have b : LL ≤ 238 := by omega
+    have c : k ≤ 12 := by omega
+    omega
+  | 12, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 86 := by omega
+    have b : LL ≤ 252 := by omega
+    have c : k ≤ 13 := by omega
+    omega
+  | 13, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 91 := by omega
+    have b : LL ≤ 266 := by omega
+    have c : k ≤ 14 := by omega
+    omega
+  | 14, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 95 := by omega
+    have b : LL ≤ 279 := by omega
+    have c : k ≤ 15 := by omega
+    omega
+  | 15, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 100 := by omega
+    have b : LL ≤ 293 := by omega
+    have c : k ≤ 15 := by omega
+    omega
+  | 16, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 106 := by omega
+    have b : LL ≤ 311 := by omega
+    have c : k ≤ 16 := by omega
+    omega
+  | 17, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 111 := by omega
+    have b : LL ≤ 325 := by omega
+    have c : k ≤ 17 := by omega
+    omega
+  | 18, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 115 := by omega
+    have b : LL ≤ 337 := by omega
+    have c : k ≤ 17 := by omega
+    omega
+  | 19, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 120 := by omega
+    have b : LL ≤ 351 := by omega
+    have c : k ≤ 18 := by omega
+    omega
+  | 20, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 124 := by omega
+    have b : LL ≤ 364 := by omega
+    have c : k ≤ 19 := by omega
+    omega
+  | 21, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 129 := by omega
+    have b : LL ≤ 378 := by omega
+    have c : k ≤ 19 := by omega
+    omega
+  | 22, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 134 := by omega
+    have b : LL ≤ 392 := by omega
+    have c : k ≤ 20 := by omega
+    omega
+  | 23, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 138 := by omega
+    have b : LL ≤ 405 := by omega
+    have c : k ≤ 21 := by omega
+    omega
+  | 24, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 144 := by omega
+    have b : LL ≤ 422 := by omega
+    have c : k ≤ 22 := by omega
+    omega
+  | 25, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 149 := by omega
+    have b : LL ≤ 437 := by omega
+    have c : k ≤ 22 := by omega
+    omega
+  | 26, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 154 := by omega
+    have b : LL ≤ 451 := by omega
+    have c : k ≤ 23 := by omega
+    omega
+  | 27, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 158 := by omega
+    have b : LL ≤ 463 := by omega
+    have c : k ≤ 24 := by omega
+    omega
+  | 28, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 163 := by omega
+    have b : LL ≤ 477 := by omega
+    have c : k ≤ 24 := by omega
+    omega
+  | L + 29, _, _, _, _, _, _, _, h, _, _, _, _, _, _ => by omega
+
+/-- **`lg zUB² + 2B + K_lo ≤ 115L + 729` for `T ≥ 24`** (W687: the Jensen count at 13 bits per 10 roots,
+  `Cx.zB0_le13`; was `133L + 849`, `Cx.zKJ_spec24`). -/
+theorem zKJ_spec115 {T : Nat} (h24 : 24 ≤ T) :
+    lg2N (zUB T * zUB T) + 2 * zB0 T + zKlo T ≤ 115 * lg2N (T + 8) + 729 := by
+  have hU := lg_zUB7 T
+  have x := lg_zXs24 h24
+  have hB := zB0_le13 T
+  have hL1 := zL1_le T
+  have l4 : lg2N (T + 1 + 2 + 1) ≤ lg2N (T + 8) := lg2N_mono (by omega)
+  have hL := lg6 h24
+  rw [zKlo_eq]
+  generalize lg2N (zUB T * zUB T) = u at *
+  generalize zL1 T = LL at *
+  generalize zB0 T = BB at *
+  generalize lg2N (zXs T) = xx at *
+  generalize lg2N (T + 1 + 2 + 1) = l4' at *
+  generalize lg2N (T + 8) = L at *
+  have hk : 20 * ((2 * 1 + LL + 19) / 20) ≤ 2 * 1 + LL + 19 := Nat.mul_div_le _ _
+  generalize (2 * 1 + LL + 19) / 20 = k at hk ⊢
+  rcases Nat.lt_or_ge L 29 with hs | hs
+  · exact kj_small115 L xx BB LL k u l4' hL hs x hB hL1 hk hU l4
+  · omega
+
 /-- **`zeta_logint_logJ` at a chosen line** (W685): for any line `iy ≤ zKc T` on which `|ζ| ≥ 1/(zLB T + 1)` along
-  `σ ∈ [½, 17/10]` (a hypothesis the caller certifies numerically), `|∫ log|ζ|| ≤ (133 lg(T + 8) + 849)(17/10 − ½)`,
-  with the constants explicit. -/
+  `σ ∈ [½, 17/10]` (a hypothesis the caller certifies numerically), `|∫ log|ζ|| ≤ (115 lg(T + 8) + 729)(17/10 − ½)`,
+  with the constants explicit (W687; `133`, `849` in W685). -/
 theorem zeta_logint_at {T : Nat} (hT : 24 ≤ T) {iy : Nat} (hiy : iy ≤ zKc T)
     (hl : ∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) x))) :
     (∀ M, ∃ ω, R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T)) M ω) ∧
     ∀ {M : Nat} (hM1 : Q.Le (Q.abs (invSucc 1)) (mq M)) (hM2 : Q.Le (Q.abs s17) (mq M)) {ω : Nat → Nat}
       (hU : R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T)) M ω),
-      R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (133 * lg2N (T + 8) + 849) * Q.abs (s17 - invSucc 1))) :=
+      R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (115 * lg2N (T + 8) + 729) * Q.abs (s17 - invSucc 1))) :=
   ⟨fun M => ⟨_, logAbsU_ucOn hl (fun x => zseg_upper (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) x)
       (zseg_uc (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) M⟩,
     fun {M} hM1 hM2 {ω} hU' => logint_fin (zeta_int_lo (le24_5 hT) hiy hl hM1 hM2 hU')
-      (zeta_int_hi (le24_5 hT) hiy hl hM1 hM2 hU') (zKJ_spec24 hT)⟩
+      (zeta_int_hi (le24_5 hT) hiy hl hM1 hM2 hU') (zKJ_spec115 hT)⟩
 
 /-- **`|∫ log |ζ|| ≤ (K₁ lg(T + 8) + K₀) · 6/5` on the lines of `zC_line`**, for `T ≥ 24`, `K₁ = 133`, `K₀ = 849` (W684: only the heights Turing's certificate
   uses, `r.y₁ ≥ Z₀ = 48`, so the small-height fallbacks drop out, `Cx.zKJ_spec24`; W683 had `135`, `1425` for `T ≥ 5`, the

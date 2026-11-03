@@ -115,7 +115,7 @@ theorem turing_moment_bound {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M)
     (R.add_le_add hW hW)
 
 set_option linter.unusedVariables false in
-/-- `turing_moment_logT` at chosen lines `iy₁, iy₂` with the `|ζ|` lower bounds `hl₁, hl₂` supplied and `K₁ = 133`, `K₀ = 849` explicit (W685). -/
+/-- `turing_moment_logT` at chosen lines `iy₁, iy₂` with the `|ζ|` lower bounds `hl₁, hl₂` supplied and `K₁ = 115`, `K₀ = 729` explicit (W685). -/
 theorem turing_moment_logT_at {T1 : Nat} (hT1 : 24 ≤ T1) {T2 : Nat} (hT2 : 24 ≤ T2)
     {iy1 : Nat} (hiy1 : iy1 ≤ zKc T1) {iy2 : Nat} (hiy2 : iy2 ≤ zKc T2)
     (hl1 : ∀ x, R.Le (R.ofQ (invSucc (zLB T1))) (norm (zseg (zHt T1 iy1) (T1 + 1) (zHt_ge (le24_5 hT1)) (zHt_abs (le24_5 hT1) hiy1) x)))
@@ -126,7 +126,7 @@ theorem turing_moment_logT_at {T1 : Nat} (hT1 : 24 ≤ T1) {T2 : Nat} (hT2 : 24 
           -(R.integral (lftTheta_uc (rHalf_bd hM h4M hx2) q5_le_q3 hkG heG hZy M) hM.y1 hM.y2 +
             R.integral (lftTheta_uc (rHalf_bd hM h4M hx2) q5_le_q3 hkG heG hZy M) hM.y1 hM.y2) +
           -((R.ofQ r.y2 + -R.ofQ r.y1) * ((R.piHalf + R.piHalf) + -(R.ofQ (ofInt N) * R.pi)))))
-        ((((((R.ofQ (invSucc 1) * R.ofQ (mq (133 * lg2N (T2 + 8) + 849) * Q.abs (s17 - invSucc 1))) + BnF) + ((R.ofQ (invSucc 1) * R.ofQ (mq (133 * lg2N (T2 + 8) + 849) * Q.abs (s17 - invSucc 1))) + BnF)) + (((R.ofQ (invSucc 1) * R.ofQ (mq (133 * lg2N (T1 + 8) + 849) * Q.abs (s17 - invSucc 1))) + BnF) + ((R.ofQ (invSucc 1) * R.ofQ (mq (133 * lg2N (T1 + 8) + 849) * Q.abs (s17 - invSucc 1))) + BnF))) +
+        ((((((R.ofQ (invSucc 1) * R.ofQ (mq (115 * lg2N (T2 + 8) + 729) * Q.abs (s17 - invSucc 1))) + BnF) + ((R.ofQ (invSucc 1) * R.ofQ (mq (115 * lg2N (T2 + 8) + 729) * Q.abs (s17 - invSucc 1))) + BnF)) + (((R.ofQ (invSucc 1) * R.ofQ (mq (115 * lg2N (T1 + 8) + 729) * Q.abs (s17 - invSucc 1))) + BnF) + ((R.ofQ (invSucc 1) * R.ofQ (mq (115 * lg2N (T1 + 8) + 729) * Q.abs (s17 - invSucc 1))) + BnF))) +
           (R.ofQ r.y2 + -R.ofQ r.y1) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)) + R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
           (((R.abs (R.ofQ r.y2 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) + R.abs (R.ofQ r.y1 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
               (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) * R.ofQ (Q.abs (r.y2 - r.y1))) +
@@ -153,7 +153,7 @@ theorem turing_moment_logT : ∃ K1 K0 : Nat, ∀ (T1 : Nat) (hT1 : 24 ≤ T1) (
               (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) * R.ofQ (Q.abs (r.y2 - r.y1))) +
             ((R.abs (R.ofQ r.y2 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) + R.abs (R.ofQ r.y1 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
               (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) * R.ofQ (Q.abs (r.y2 - r.y1))))) :=
-  ⟨133, 849, fun T1 hT1 T2 hT2 => by
+  ⟨115, 729, fun T1 hT1 T2 hT2 => by
     obtain ⟨iy1, hiy1, hl1, -⟩ := zeta_logint T1 (le24_5 hT1)
     obtain ⟨iy2, hiy2, hl2, -⟩ := zeta_logint T2 (le24_5 hT2)
     exact ⟨iy1, hiy1, iy2, hiy2, turing_moment_logT_at hT1 hT2 hiy1 hiy2 hl1 hl2⟩⟩

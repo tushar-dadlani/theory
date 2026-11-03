@@ -74,7 +74,7 @@ theorem side_zlow_at {T : Nat} (hT : 24 ≤ T) {iy : Nat} (hiy : iy ≤ zKc T)
         R.Eqv (h (R.ofQ q)) (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T)
           (R.ofQ (qr 2 0) * R.ofQ q))) →
       R.Le (R.abs (R.integral hh h1 h2))
-        (R.ofQ (invSucc 1) * R.ofQ (mq (133 * lg2N (T + 8) + 849) * Q.abs (s17 - invSucc 1))) := by
+        (R.ofQ (invSucc 1) * R.ofQ (mq (115 * lg2N (T + 8) + 729) * Q.abs (s17 - invSucc 1))) := by
   intro h M ωh hh h1 h2 hagree
   obtain ⟨hU, hI⟩ := zeta_logint_at hT hiy hl
   obtain ⟨ω2, hf2⟩ := hU 2
@@ -115,7 +115,7 @@ theorem side_zlow_bd : ∃ K1 K0 : Nat, ∀ (T : Nat) (hT : 24 ≤ T), ∃ iy, �
           (R.ofQ (qr 2 0) * R.ofQ q))) →
       R.Le (R.abs (R.integral hh h1 h2))
         (R.ofQ (invSucc 1) * R.ofQ (mq (K1 * lg2N (T + 8) + K0) * Q.abs (s17 - invSucc 1))) :=
-  ⟨133, 849, fun T hT => by
+  ⟨115, 729, fun T hT => by
     obtain ⟨iy, hiy, hl, -⟩ := zeta_logint T (le24_5 hT)
     exact ⟨iy, hiy, hl, side_zlow_at hT hiy hl⟩⟩
 

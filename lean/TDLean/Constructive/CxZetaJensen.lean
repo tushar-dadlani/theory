@@ -485,9 +485,10 @@ abbrev zXm (T : Nat) : Nat := zSBG3 (zma T) (zmch T) (zmc1 T) (zmc2 T) 0 (T + 6)
   `X_m(T)` at `Re s ≥ −1/8`; `X₀` for `T < 8`; from `T ≥ 24` the Stirling-ratio bound `X_L′(T)` (`Cx.E_left_T2`, W683). -/
 abbrev zXs (T : Nat) : Nat := if T < 8 then zXs0 T else if T < 24 then XL T + zXm T + 1 else XL2 T + zXm T + 1
 
-/-- **The Jensen budget**, at the centre rate `z_K`: `B = blen(8G²X²) − 1` (W667: `R₁²/ρ² = 121/49 > 2`; W664 had
-  `3 blen − 1` for `R₁²/ρ² ≥ 4/3`). -/
-abbrev zB0 (T : Nat) : Nat := blen (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T)) - 1
+/-- **The Jensen budget**, at the centre rate `z_K`: `B + 1 = 10⌊b/13⌋ + (b mod 13)`, `b = blen(8G²X²)` (W687:
+  `(121/49)^{10} ≥ 2^{13}`, so 13 bits per 10 roots; W667 had `B = b − 1` from `121/49 > 2`). -/
+abbrev zB0 (T : Nat) : Nat := 10 * (blen (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T)) / 13) +
+  blen (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T)) % 13 - 1
 /-- The bit length of the `λ` inequality at the centre rate: `16G²X²·4^B` (W667: `(ρ²)^B ≤ 49^B/16^B`, `49 ≤ 4·16`). -/
 abbrev zL1 (T : Nat) : Nat := blen (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T) * 2 ^ ((13 * zB0 T + 7) / 8))
 /-- **The sample count** `2^m`, `m = blen(n + 1)` for the model's degree `n = D + 3`: the least `m` that
@@ -607,20 +608,34 @@ theorem zKbJ2_hK (T : Nat) : 2 * zKbJ2 T < 2 ^ zmS2 T := by
   generalize zwJ2 T = w at hw
   omega
 
-/-- Jensen's count for `B + 1 = blen(8G²X²)`: `8G²X² 49^{B+1} + 1 ≤ 121^{B+1}` (`2·49 ≤ 121`). -/
+/-- `(Z + 1)·49^{10j+r} ≤ 121^{10j+r}` from `Z < 2^{13j+r}` (`2^{13}·49^{10} ≤ 121^{10}`, `2·49 ≤ 121`). -/
+theorem jensen_blk (Z j r : Nat) (hZ : Z < 2 ^ (13 * j + r)) : Z * 49 ^ (10 * j + r) + 1 ≤ 121 ^ (10 * j + r) := by
+  have h1 : 1 ≤ 49 ^ (10 * j + r) := Nat.one_le_pow _ _ (by decide)
+  have h2 : (Z + 1) * 49 ^ (10 * j + r) ≤ 2 ^ (13 * j + r) * 49 ^ (10 * j + r) := Nat.mul_le_mul_right _ hZ
+  have e1 : 2 ^ (13 * j + r) * 49 ^ (10 * j + r) = (2 ^ 13 * 49 ^ 10) ^ j * (2 * 49) ^ r := by
+    rw [Nat.pow_add 2 (13 * j) r, Nat.pow_add 49 (10 * j) r, Nat.pow_mul 2 13 j, Nat.pow_mul 49 10 j,
+      Nat.mul_pow (2 ^ 13) (49 ^ 10) j, Nat.mul_pow 2 49 r]
+    ac_rfl
+  have e2 : 121 ^ (10 * j + r) = (121 ^ 10) ^ j * 121 ^ r := by
+    rw [Nat.pow_add 121 (10 * j) r, Nat.pow_mul 121 10 j]
+  have h3 : (2 ^ 13 * 49 ^ 10) ^ j ≤ (121 ^ 10) ^ j := Nat.pow_le_pow_left (by decide) j
+  have h4 : (2 * 49) ^ r ≤ 121 ^ r := Nat.pow_le_pow_left (by decide) r
+  have h5 := Nat.mul_le_mul h3 h4
+  have e : (Z + 1) * 49 ^ (10 * j + r) = Z * 49 ^ (10 * j + r) + 49 ^ (10 * j + r) := by ring
+  omega
+
+/-- Jensen's count: `8G²X² 49^{B+1} + 1 ≤ 121^{B+1}` for `B + 1 = 10⌊b/13⌋ + (b mod 13)` (W687). -/
 theorem zB0_hB (T : Nat) : 8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T) * 49 ^ (zB0 T + 1) + 1 ≤
     121 ^ (zB0 T + 1) := by
   have hZ := lt_blen (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T))
   have hb := blen_pos (8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T))
-  show _ * 49 ^ (blen _ - 1 + 1) + 1 ≤ 121 ^ (blen _ - 1 + 1)
+  show _ * 49 ^ (10 * (blen _ / 13) + blen _ % 13 - 1 + 1) + 1 ≤ 121 ^ (10 * (blen _ / 13) + blen _ % 13 - 1 + 1)
   generalize 8 * (2 * zK 7 + 2) * (2 * zK 7 + 2) * (zXs T * zXs T) = Z at hZ hb ⊢
   generalize blen Z = b at hZ hb ⊢
-  rw [show b - 1 + 1 = b by omega]
-  have h1 : 1 ≤ 49 ^ b := Nat.one_le_pow _ _ (by decide)
-  have h2 : (Z + 1) * 49 ^ b ≤ 2 ^ b * 49 ^ b := Nat.mul_le_mul_right _ hZ
-  have h3 : 2 ^ b * 49 ^ b ≤ 121 ^ b := by rw [← Nat.mul_pow]; exact Nat.pow_le_pow_left (by decide) _
-  have e : (Z + 1) * 49 ^ b = Z * 49 ^ b + 49 ^ b := by ring
-  omega
+  have eb : b = 13 * (b / 13) + b % 13 := (Nat.div_add_mod b 13).symm
+  rw [show 10 * (b / 13) + b % 13 - 1 + 1 = 10 * (b / 13) + b % 13 by omega]
+  rw [eb] at hZ
+  exact jensen_blk Z (b / 13) (b % 13) hZ
 
 theorem pow49_base : ∀ r, r < 8 → 49 ^ r ≤ 16 ^ r * 2 ^ ((13 * r + 7) / 8)
   | 0, _ => by decide
