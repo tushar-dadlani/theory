@@ -27,7 +27,7 @@ theorem rHalf_FD {r : Rct} {M : Nat} (hM : r.Bd M) (h4M : Q.Le (Q.abs (invSucc 3
 
 /-- **Turing's completeness criterion** with the Stirling domains supplied by the rectangle's geometry (`3 ≤ j`,
   `2M ≤ S` for the strip domain of `G`). -/
-theorem turing_certify_dom : ∃ K1 K0 : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 : Nat) (hT2 : 5 ≤ T2),
+theorem turing_certify_dom : ∃ K1 K0 : Nat, ∀ (T1 : Nat) (hT1 : 24 ≤ T1) (T2 : Nat) (hT2 : 24 ≤ T2),
     ∃ iy1, ∃ hiy1 : iy1 ≤ zKc T1, ∃ iy2, ∃ hiy2 : iy2 ≤ zKc T2,
     ∀ {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M)
     (hx : Q.Eqv (r.x1 + r.x2) (invSucc 1)) (hx1 : Q.Lt r.x1 (invSucc 3)) (hx2 : Q.Lt (invSucc 3) r.x2)

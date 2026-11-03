@@ -68,12 +68,12 @@ theorem R.integral_double {f : R → R} {M M' : Nat} {ω ω' ω2 : Nat → Nat} 
 /-- **`log|ζ|` on the near part of a horizontal side is `O(log T)`**: for any uniformly continuous `h` agreeing at the
   rational points of `[¼, 17/20]` with `log|ζ(2t + i h_T)|` (the integrand of `Cx.zeta_logint_logJ` at `σ = 2t`; the constant is the Jensen one since W662).
   Also exports the lower bound `|ζ| ≥ 1/(zLB T + 1)` along the segment at that height (`Cx.zC_line`). -/
-theorem side_zlow_bd : ∃ K1 K0 : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
-    (∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy) x))) ∧
+theorem side_zlow_bd : ∃ K1 K0 : Nat, ∀ (T : Nat) (hT : 24 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
+    (∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) x))) ∧
     ∀ {h : R → R} {M : Nat} {ωh : Nat → Nat} (hh : R.UCOn h M ωh) (h1 : Q.Le (Q.abs (invSucc 3)) (mq M))
       (h2 : Q.Le (Q.abs (qr 17 19)) (mq M)),
       (∀ q, Q.Le (invSucc 3) q → Q.Le q (qr 17 19) →
-        R.Eqv (h (R.ofQ q)) (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)
+        R.Eqv (h (R.ofQ q)) (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T)
           (R.ofQ (qr 2 0) * R.ofQ q))) →
       R.Le (R.abs (R.integral hh h1 h2))
         (R.ofQ (invSucc 1) * R.ofQ (mq (K1 * lg2N (T + 8) + K0) * Q.abs (s17 - invSucc 1))) := by
@@ -83,9 +83,9 @@ theorem side_zlow_bd : ∃ K1 K0 : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, �
   refine ⟨iy, hiy, hl, fun {h M ωh} hh h1 h2 hagree => ?_⟩
   obtain ⟨ω2, hf2⟩ := hU 2
   obtain ⟨ω4, hf4⟩ := hU (2 * 1)
-  have hfe : ∀ x y, R.Eqv x y → R.Eqv (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T) x)
-      (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T) y) := fun x y e =>
-    R.mul_respects (R.eqv_refl _) (R.logC_respects _ (normSq_respects (zetaC_resp (zsp_cdom (zHt_ge hT) (zHt_abs hT hiy) x) (zsp_cdom (zHt_ge hT) (zHt_abs hT hiy) y)
+  have hfe : ∀ x y, R.Eqv x y → R.Eqv (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T) x)
+      (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T) y) := fun x y e =>
+    R.mul_respects (R.eqv_refl _) (R.logC_respects _ (normSq_respects (zetaC_resp (zsp_cdom (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) x) (zsp_cdom (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) y)
       ⟨R.clampQ_respects _ _ e, R.eqv_refl _⟩)))
   have hg := R.ucOn_double hf4
   have q1 : Q.Le (Q.abs (invSucc 3)) (mq 1) := by unfold Q.Le Q.abs invSucc mq ofInt; decide
@@ -96,7 +96,7 @@ theorem side_zlow_bd : ∃ K1 K0 : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, �
     (by unfold Q.Le Q.abs mq ofInt invSucc; decide) (by unfold Q.Le Q.abs mq ofInt s17; decide)
   have hc : R.Eqv (R.integral hh h1 h2) (R.integral hg q1 q2) :=
     R.integral_unique (R.integral_spec hh h1 h2)
-      (R.IsIntegralOn_congr_on (f := fun x => logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge hT) (zHt_abs hT hiy)) (zLB T)
+      (R.IsIntegralOn_congr_on (f := fun x => logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T)
         (R.ofQ (qr 2 0) * x)) (g := h) (by unfold Q.Le qr mq ofInt invSucc; decide)
         (fun q hq1 hq2 => R.eqv_symm (hagree q hq1 hq2)) (R.integral_spec hg q1 q2))
   have hb := hI (by unfold Q.Le Q.abs mq ofInt invSucc; decide) (by unfold Q.Le Q.abs mq ofInt s17; decide) hf2

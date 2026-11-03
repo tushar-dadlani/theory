@@ -65,7 +65,7 @@ theorem grow2_GD {r : Rct} {M : Nat} (hM : r.Bd M) (h4M : Q.Le (Q.abs (invSucc 3
     in_norm_le (grow_bd (grow_bd (rHalf_bd hM h4M hx2))) hw⟩
 
 /-- **Turing's completeness criterion** with the Γ-factor rectangles built from Turing's rectangle. -/
-theorem turing_certify_gam : ∃ K1 K0 : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 : Nat) (hT2 : 5 ≤ T2),
+theorem turing_certify_gam : ∃ K1 K0 : Nat, ∀ (T1 : Nat) (hT1 : 24 ≤ T1) (T2 : Nat) (hT2 : 24 ≤ T2),
     ∃ iy1, ∃ hiy1 : iy1 ≤ zKc T1, ∃ iy2, ∃ hiy2 : iy2 ≤ zKc T2,
     ∀ {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M)
     (hx : Q.Eqv (r.x1 + r.x2) (invSucc 1)) (hx1 : Q.Lt r.x1 (invSucc 3)) (hx2 : Q.Lt (invSucc 3) r.x2)

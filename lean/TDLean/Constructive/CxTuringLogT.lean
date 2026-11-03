@@ -21,7 +21,7 @@ namespace Cx
 /-- **Turing's completeness criterion at the unconditional heights**: one constant `K_z`; for `T₁, T₂ ≥ 5` heights
   `zHt Tᵢ iyᵢ` such that, on the rectangle `2y₁ = zHt T₁ iy₁`, `2y₂ = zHt T₂ iy₂`, a list of `nz` zeros with
   `E + 2∫Θ + hπ − 2π Σ (y₂ − γᵢ) < (N_f + 1) hπ` forces the zero count below the rectangle to be at most `N_f`. -/
-theorem turing_certify_logT : ∃ K1 K0 : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (T2 : Nat) (hT2 : 5 ≤ T2),
+theorem turing_certify_logT : ∃ K1 K0 : Nat, ∀ (T1 : Nat) (hT1 : 24 ≤ T1) (T2 : Nat) (hT2 : 24 ≤ T2),
     ∃ iy1, ∃ hiy1 : iy1 ≤ zKc T1, ∃ iy2, ∃ hiy2 : iy2 ≤ zKc T2,
     ∀ {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M)
     (hx : Q.Eqv (r.x1 + r.x2) (invSucc 1)) (hx1 : Q.Lt r.x1 (invSucc 3)) (hx2 : Q.Lt (invSucc 3) r.x2)
@@ -68,7 +68,7 @@ theorem turing_certify_logT : ∃ K1 K0 : Nat, ∀ (T1 : Nat) (hT1 : 5 ≤ T1) (
   obtain ⟨iy2, hiy2, hl2, hN2⟩ := hK T2 hT2
   refine ⟨iy1, hiy1, iy2, hiy2, ?_⟩
   intro r M hM hM1 hx hx1 hx2 h4M hy0 c hlow hlowl hlowR k h14 hk he hZx hσ n hn hσn Ba Bb Bc ha0 hb0 hc j S K rC rB hC m m' hsubB hsubR hxK hy2 kG eG hkG heG hZy jw Sw kw ew Sw' hS1 hSw hw hw2 hwZ kj hFDj h17 h17M Bb2 hb2 hbB2 BnF hF hyS1 hyS2 x0 y0 Kq A MB B0 hxq hyq hin nz hMB zs h0s hap nt hnz Nf hcrit
-  exact turing_certify_uc hM hM1 hx hx1 hx2 h4M hy0 hlow hlowl hlowR h14 hk he hZx hσ hn hσn ha0 hb0 hc hC hsubB hsubR hxK hy2 hkG heG hZy hS1 hSw hw hw2 hwZ hFDj h17 h17M hb2 hbB2 hF (zHt_ge hT1) (zHt_abs hT1 hiy1) hyS1 hl1 hN1 (zHt_ge hT2) (zHt_abs hT2 hiy2) hyS2 hl2 hN2 hxq hyq hin (A := A) nz hMB zs h0s hap hnz Nf hcrit
+  exact turing_certify_uc hM hM1 hx hx1 hx2 h4M hy0 hlow hlowl hlowR h14 hk he hZx hσ hn hσn ha0 hb0 hc hC hsubB hsubR hxK hy2 hkG heG hZy hS1 hSw hw hw2 hwZ hFDj h17 h17M hb2 hbB2 hF (zHt_ge (le24_5 hT1)) (zHt_abs (le24_5 hT1) hiy1) hyS1 hl1 hN1 (zHt_ge (le24_5 hT2)) (zHt_abs (le24_5 hT2) hiy2) hyS2 hl2 hN2 hxq hyq hin (A := A) nz hMB zs h0s hap hnz Nf hcrit
 
 end Cx
 
