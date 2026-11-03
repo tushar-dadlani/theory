@@ -2,7 +2,7 @@
   TDLean.Constructive.CxZetaEHoloR -- **W675a: `(s − 1)ζ_E` holomorphic on a region** (`HoloOn`, the form that
   `Cx.chain_spread` takes; practical Turing constants, part 24: the functional-equation route for `K₁`, step 3).
 
-  On the region `ERm` (the Euler–Maclaurin region with a margin `1`), the derivative at `s` is that of the Cauchy
+  On the region `ERm` (the Euler–Maclaurin region with a margin: `1` in size and away from `s = 1`, `1/2` in `Re s`), the derivative at `s` is that of the Cauchy
   formula on the box of half-width `1/8` around a rational point within `1/512` of `s` (`Cx.zE_D`, `Cx.zE_hasD`);
   **`Cx.EzE_holo`**: `HoloOn (ERm S k j) (s ↦ (s−1)ζ_E(s))`, any `Re s > −3 + 1/(j+1) + 1`.
 
@@ -99,10 +99,10 @@ theorem erh_sub (p s o : Cx) : Eqv (s + -o) (p + -o + -(p + -s)) :=
 
 /-! ## The region with a margin -/
 
-/-- **The Euler–Maclaurin region with a margin `1`**. -/
+/-- **The Euler–Maclaurin region with a margin** (`1` in size and away from `s = 1`, `1/2` in `Re s`). -/
 abbrev ERm (S k j : Nat) (s : Cx) : Prop :=
   R.Le (norm s + R.ofQ 1) (R.ofQ (mq S)) ∧ R.Le (R.ofQ (invSucc k) + R.ofQ 1) (norm (s + -ofR (R.ofQ 1))) ∧
-    R.Le (R.ofQ 1 + R.ofQ (invSucc j) + R.ofQ 1) (s.re + R.ofQ (mq 4))
+    R.Le (R.ofQ 1 + R.ofQ (invSucc j) + R.ofQ (invSucc 1)) (s.re + R.ofQ (mq 4))
 
 theorem box_norm_le {x0 y0 w : Q} {p : Cx} (h : Box x0 y0 w p) : R.Le (norm (p + -ctr x0 y0)) (R.ofQ (w + w)) :=
   R.le_trans (R.add_le_add h.1 h.2) (R.le_of_eqv R.ofQ_add)
@@ -123,8 +123,10 @@ theorem rle_cancel {X Y Z : R} (h : R.Le (X + Y) (Z + Y)) : R.Le X Z :=
     fun v => by qringc)) (R.le_trans (R.add_le_add h (R.le_refl _)) (R.le_of_eqv (RE.eqv [Z, Y]
       (e1 := .add (.add (.var 0) (.var 1)) (.neg (.var 1))) (e2 := .var 0) fun v => by qringc)))
 
-/-- **Within `1` of the margin region, the region**. -/
-theorem ER_close {S k j : Nat} {s p : Cx} (hs : ERm S k j s) (hp : R.Le (norm (p + -s)) (R.ofQ 1)) : ER S k j p := by
+/-- **Within `1/2` of the margin region, the region**. -/
+theorem ER_close {S k j : Nat} {s p : Cx} (hs : ERm S k j s) (hp' : R.Le (norm (p + -s)) (R.ofQ (invSucc 1))) :
+    ER S k j p := by
+  have hp : R.Le (norm (p + -s)) (R.ofQ 1) := R.le_trans hp' (R.ofQ_le (invSucc_le_one 1))
   refine ⟨?_, ?_, ?_⟩
   · refine R.le_trans (R.le_of_eqv_of_le (norm_respects (wr_back p s)) (R.le_trans (norm_add_le _ _)
       (R.add_le_add hp (R.le_refl _)))) (R.le_trans (R.le_of_eqv (RE.eqv [norm s] (e1 := .add (.const 1) (.var 0))
@@ -132,17 +134,18 @@ theorem ER_close {S k j : Nat} {s p : Cx} (hs : ERm S k j s) (hp : R.Le (norm (p
   · have h2 := R.le_of_eqv_of_le (norm_respects (erh_sub p s (ofR (R.ofQ 1)))) (norm_add_le (p + -ofR (R.ofQ 1))
       (-(p + -s)))
     exact rle_cancel (R.le_trans hs.2.1 (R.le_trans h2 (R.add_le_add (R.le_refl _) (R.le_of_eqv_of_le (norm_neg _) hp))))
-  · have hre : R.Le (-(p + -s).re) (R.ofQ 1) := R.le_trans (R.le_trans (R.le_trans (R.le_abs_self' _)
-      (R.le_of_eqv (R.abs_neg_eqv _))) (abs_re_le _)) hp
+  · have hre : R.Le (-(p + -s).re) (R.ofQ (invSucc 1)) := R.le_trans (R.le_trans (R.le_trans (R.le_abs_self' _)
+      (R.le_of_eqv (R.abs_neg_eqv _))) (abs_re_le _)) hp'
     have h3 := R.add_le_add hs.2.2 (R.neg_le_neg hre)
     refine R.le_trans (R.le_of_eqv ?_) (R.le_trans h3 (R.le_of_eqv ?_))
     · exact RE.eqv [] (e1 := .add (.const 1) (.const (invSucc j)))
-        (e2 := .add (.add (.add (.const 1) (.const (invSucc j))) (.const 1)) (.neg (.const 1))) fun v => by qringc
+        (e2 := .add (.add (.add (.const 1) (.const (invSucc j))) (.const (invSucc 1))) (.neg (.const (invSucc 1))))
+        fun v => by qringc
     · exact RE.eqv [p.re, s.re] (e1 := .add (.add (.var 1) (.const (mq 4))) (.neg (.neg (.add (.var 0) (.neg (.var 1))))))
         (e2 := .add (.var 0) (.const (mq 4))) fun v => by qringc
 
-theorem norm_self_sub (s : Cx) : R.Le (norm (s + -s)) (R.ofQ 1) :=
-  R.le_trans (R.le_of_eqv (norm_zero_eqv (sub_self_zero s))) (R.ofQ_le (by unfold Q.Le; decide))
+theorem norm_self_sub (s : Cx) : R.Le (norm (s + -s)) (R.ofQ (invSucc 1)) :=
+  R.le_trans (R.le_of_eqv (norm_zero_eqv (sub_self_zero s))) (R.ofQ_le (invSucc_nonneg 1))
 
 theorem box_of_normR {x0 y0 w : Q} {p : Cx} (h : R.Le (norm (p + -ctr x0 y0)) (R.ofQ w)) : Box x0 y0 w p :=
   ⟨R.le_trans (abs_re_le (p + -ctr x0 y0)) h, R.le_trans (abs_im_le (p + -ctr x0 y0)) h⟩
@@ -177,7 +180,7 @@ theorem D4_box31 {c : Q × Q} {z : Cx} (h : D4 (ctr c.1 c.2) 31 z) : Box c.1 c.2
 /-- The derivative bound of `(s−1)ζ_E` on the region. -/
 abbrev zE_B' (S N0 kk jj : Nat) : Nat := 2 * (zE_B S N0 kk jj * 2) * (31 + 1) * (2 * 1 + 2) * (2 * 1 + 1) + 2
 
-/-- **`(s − 1)ζ_E(s)` is holomorphic on the margin region**, any `Re s > −2 + 1/(j+1)`. -/
+/-- **`(s − 1)ζ_E(s)` is holomorphic on the margin region**, any `Re s ≥ −5/2 + 1/(j+1)`. -/
 theorem EzE_holo : HoloOn (ERm S kk jj) (fun s hs => EzE N0 S kk jj hN s (ER_close hs (norm_self_sub s))) := by
   refine ⟨fun s hs => zE_D hbw8 hN (hRegS hs) hm31 s (hD4S s),
     fun k => dC (2 * (zE_B S N0 kk jj * 2)) 31 1 * (k + 1) + 255, zE_B S N0 kk jj, zE_B' S N0 kk jj, ?_, ?_, ?_⟩
