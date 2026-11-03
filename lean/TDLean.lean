@@ -2775,6 +2775,7 @@ import TDLean.Constructive.CxGamRealLow
 import TDLean.Constructive.CxFELeftBd
 import TDLean.Constructive.CxFELeftT
 import TDLean.Constructive.CxStirRatio
+import TDLean.Constructive.CxFELeftS
 import TDLean.Constructive.CxZetaJensen
 import TDLean.Constructive.CxZetaLogJ
 
@@ -3531,3 +3532,4 @@ import TDLean.Audit.ConstructiveWave677
 import TDLean.Audit.ConstructiveWave678
 import TDLean.Audit.ConstructiveWave679
 import TDLean.Audit.ConstructiveWave680
+import TDLean.Audit.ConstructiveWave681
