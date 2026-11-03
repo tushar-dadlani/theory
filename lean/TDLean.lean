@@ -2800,6 +2800,8 @@ import TDLean.Constructive.CxZetaSeg200fP8
 import TDLean.Constructive.CxZetaSeg200fP9
 import TDLean.Constructive.CxFar100
 import TDLean.Constructive.CxFar200
+import TDLean.Constructive.CxThetaInt
+import TDLean.Constructive.CxTheta100
 import TDLean.Constructive.CxLogIntBd
 import TDLean.Constructive.CxNearFar
 import TDLean.Constructive.CxNearInt
@@ -3587,3 +3589,4 @@ import TDLean.Audit.ConstructiveWave691
 import TDLean.Audit.ConstructiveWave692
 import TDLean.Audit.ConstructiveWave693
 import TDLean.Audit.ConstructiveWave694
+import TDLean.Audit.ConstructiveWave696
