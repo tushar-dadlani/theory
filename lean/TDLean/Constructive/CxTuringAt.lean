@@ -4,7 +4,7 @@
 
   The chain `zeta_logint_logJ → side_zlow_bd → turing_moment_logT → turing_certify_logT/_dom/_gam/_far` hid the two
   ingredients a computed instance has to name: the constants `K₁, K₀` (behind `∃`) and the heights (a pigeonhole line
-  `iy ≤ zKc T` of `zC_line`, behind `∃`). Each link now has an `_at` form with `K₁ = 115`, `K₀ = 729` written out and the
+  `iy ≤ zKc T` of `zC_line`, behind `∃`). Each link now has an `_at` form with `K₁ = 75`, `K₀ = 449` written out and the
   line `iy` plus the `|ζ|` lower bound on it (`hl`) as inputs; the old `∃` statements are corollaries. Here, on the
   line `iy = 0`, `zHt T 0 = T − ¼` (`zHt_zero`, symbolic in the grid size `zKc T`, which is never evaluated), so
   **`Cx.turing_certify_far0`** asks for `2y₁ = T₁ − ¼`, `2y₂ = T₂ − ¼` and a numerical `|ζ(σ + i(Tᵢ − ¼))| ≥ 1/(zLB Tᵢ + 1)`
@@ -26,7 +26,7 @@ theorem yC_zero (y0 : Q) (S : Nat) : Q.Eqv (yC y0 S 0) y0 := by
 /-- The line `iy = 0` is at height `T − ¼`. -/
 theorem zHt_zero (T : Nat) : Q.Eqv (zHt T 0) (mq T + y0c) := Q.add_respects (Q.eqv_refl _) (yC_zero _ _)
 
-/-- **Turing's completeness criterion at heights `T₁ − ¼`, `T₂ − ¼`** with `K₁ = 115`, `K₀ = 729`: all hypotheses are
+/-- **Turing's completeness criterion at heights `T₁ − ¼`, `T₂ − ¼`** with `K₁ = 75`, `K₀ = 449`: all hypotheses are
   statements a computation can certify. -/
 theorem turing_certify_far0 {T1 : Nat} (hT1 : 24 ≤ T1) {T2 : Nat} (hT2 : 24 ≤ T2)
     (hl1 : ∀ x, R.Le (R.ofQ (invSucc (zLB T1))) (norm (zseg (zHt T1 0) (T1 + 1) (zHt_ge (le24_5 hT1)) (zHt_abs (le24_5 hT1) (Nat.zero_le (zKc T1))) x)))
@@ -53,7 +53,7 @@ theorem turing_certify_far0 {T1 : Nat} (hT1 : 24 ≤ T1) {T2 : Nat} (hT2 : 24 �
     (hap : ∀ i j, i < nz → j < nz → i ≠ j → R.Le (R.ofQ (invSucc A)) (norm ((zs i).z + -(zs j).z)))
     {nt : Nat} (hnz : Eqv (windI (xiHolo hM) (2 * (2 * c + 1) + 1 + 1) hM) (c2pi * ofR (R.ofQ (mq nt))))
     (Nf : Int)
-    (hcrit : R.Lt (((((((R.ofQ (invSucc 1) * R.ofQ (mq (115 * lg2N (T2 + 8) + 729) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (115 * lg2N (T2 + 8) + 729) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17))))) + (((R.ofQ (invSucc 1) * R.ofQ (mq (115 * lg2N (T1 + 8) + 729) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (115 * lg2N (T1 + 8) + 729) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))))) +
+    (hcrit : R.Lt (((((((R.ofQ (invSucc 1) * R.ofQ (mq (75 * lg2N (T2 + 8) + 449) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (75 * lg2N (T2 + 8) + 449) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17))))) + (((R.ofQ (invSucc 1) * R.ofQ (mq (75 * lg2N (T1 + 8) + 449) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (75 * lg2N (T1 + 8) + 449) * Q.abs (s17 - invSucc 1))) + (R.ofQ (invSucc 1) * R.ofQ (mq (lg2N (7 * 7) + lg2N (c2i 7 + 1)) * Q.abs (qr 2 0 * r.x2 - s17)))))) +
           (R.ofQ r.y2 + -R.ofQ r.y1) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)) + R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
           (((R.abs (R.ofQ r.y2 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) + R.abs (R.ofQ r.y1 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
               (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) * R.ofQ (Q.abs (r.y2 - r.y1))) +

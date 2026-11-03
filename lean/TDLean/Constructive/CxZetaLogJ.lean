@@ -36,6 +36,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaJensen
+import TDLean.Constructive.CxZetaJensenB
 
 namespace TDLean.Constructive
 
@@ -1128,19 +1129,97 @@ theorem zKJ_spec115 {T : Nat} (h24 : 24 ≤ T) :
   · exact kj_small115 L xx BB LL k u l4' hL hs x hB hL1 hk hU l4
   · omega
 
+/-! ## W689: the constants with Blaschke factors -/
+
+theorem zKloB_eq (T : Nat) : zKloB T = 16 * (7 * ((2 * 1 + zL1B T + 19) / 20) + 2) + 2 * zB0 T + 11 +
+    lg2N (T + 1 + 2 + 1) := rfl
+
+/-- `L₁ ≤ 16 + 2 lg X` with Blaschke factors (`Cx.zL1B`). -/
+theorem zL1B_le (T : Nat) : zL1B T ≤ 16 + 2 * lg2N (zXs T) := by
+  show lg2N (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T)) ≤ _
+  have h2 := lg2N_mul (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2))) (zXs T * zXs T)
+  have h4 := lg2N_mul (zXs T) (zXs T)
+  have c : lg2N (16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2))) ≤ 15 := lg_lt (k := 14) (by decide)
+  omega
+
+/-- The arithmetic of `Cx.zKJ_specB` for `6 ≤ L ≤ 11`, case by case (W689). -/
+theorem kj_smallB : ∀ L xx BB LL k u l : Nat, 6 ≤ L → L < 12 → xx ≤ 25 * L / 8 + 11 → 13 * BB ≤ 10 * (14 + 2 * xx) + 23 →
+    LL ≤ 16 + 2 * xx → 20 * k ≤ 2 * 1 + LL + 19 → u ≤ 14 * L + 22 → l ≤ L →
+    u + 2 * BB + (16 * (7 * k + 2) + 2 * BB + 11 + l) ≤ 75 * L + 449
+  | 0, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 1, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 2, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 3, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 4, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 5, _, _, _, _, _, _, h, _, _, _, _, _, _, _ => by omega
+  | 6, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 57 := by omega
+    have b : LL ≤ 74 := by omega
+    have c : k ≤ 4 := by omega
+    omega
+  | 7, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 61 := by omega
+    have b : LL ≤ 80 := by omega
+    have c : k ≤ 5 := by omega
+    omega
+  | 8, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 67 := by omega
+    have b : LL ≤ 88 := by omega
+    have c : k ≤ 5 := by omega
+    omega
+  | 9, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 72 := by omega
+    have b : LL ≤ 94 := by omega
+    have c : k ≤ 5 := by omega
+    omega
+  | 10, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 77 := by omega
+    have b : LL ≤ 100 := by omega
+    have c : k ≤ 6 := by omega
+    omega
+  | 11, xx, BB, LL, k, u, l, _, _, h1, h2, h3, h4, h5, h6 => by
+    have a : BB ≤ 81 := by omega
+    have b : LL ≤ 106 := by omega
+    have c : k ≤ 6 := by omega
+    omega
+  | L + 12, _, _, _, _, _, _, _, h, _, _, _, _, _, _ => by omega
+
+/-- **`lg zUB² + 2B + K_lo ≤ 75L + 449` for `T ≥ 24`** (W689: Blaschke factors for the near roots, `Cx.zL1B`;
+  was `115L + 729`, `Cx.zKJ_spec115`). -/
+theorem zKJ_specB {T : Nat} (h24 : 24 ≤ T) :
+    lg2N (zUB T * zUB T) + 2 * zB0 T + zKloB T ≤ 75 * lg2N (T + 8) + 449 := by
+  have hU := lg_zUB7 T
+  have x := lg_zXs24 h24
+  have hB := zB0_le13 T
+  have hL1 := zL1B_le T
+  have l4 : lg2N (T + 1 + 2 + 1) ≤ lg2N (T + 8) := lg2N_mono (by omega)
+  have hL := lg6 h24
+  rw [zKloB_eq]
+  generalize lg2N (zUB T * zUB T) = u at *
+  generalize zL1B T = LL at *
+  generalize zB0 T = BB at *
+  generalize lg2N (zXs T) = xx at *
+  generalize lg2N (T + 1 + 2 + 1) = l4' at *
+  generalize lg2N (T + 8) = L at *
+  have hk : 20 * ((2 * 1 + LL + 19) / 20) ≤ 2 * 1 + LL + 19 := Nat.mul_div_le _ _
+  generalize (2 * 1 + LL + 19) / 20 = k at hk ⊢
+  rcases Nat.lt_or_ge L 12 with hs | hs
+  · exact kj_smallB L xx BB LL k u l4' hL hs x hB hL1 hk hU l4
+  · omega
+
 /-- **`zeta_logint_logJ` at a chosen line** (W685): for any line `iy ≤ zKc T` on which `|ζ| ≥ 1/(zLB T + 1)` along
-  `σ ∈ [½, 17/10]` (a hypothesis the caller certifies numerically), `|∫ log|ζ|| ≤ (115 lg(T + 8) + 729)(17/10 − ½)`,
-  with the constants explicit (W687; `133`, `849` in W685). -/
+  `σ ∈ [½, 17/10]` (a hypothesis the caller certifies numerically), `|∫ log|ζ|| ≤ (75 lg(T + 8) + 449)(17/10 − ½)`,
+  with the constants explicit (W689; `115`, `729` in W687, `133`, `849` in W685). -/
 theorem zeta_logint_at {T : Nat} (hT : 24 ≤ T) {iy : Nat} (hiy : iy ≤ zKc T)
     (hl : ∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) x))) :
     (∀ M, ∃ ω, R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T)) M ω) ∧
     ∀ {M : Nat} (hM1 : Q.Le (Q.abs (invSucc 1)) (mq M)) (hM2 : Q.Le (Q.abs s17) (mq M)) {ω : Nat → Nat}
       (hU : R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T)) M ω),
-      R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (115 * lg2N (T + 8) + 729) * Q.abs (s17 - invSucc 1))) :=
+      R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (75 * lg2N (T + 8) + 449) * Q.abs (s17 - invSucc 1))) :=
   ⟨fun M => ⟨_, logAbsU_ucOn hl (fun x => zseg_upper (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) x)
       (zseg_uc (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) M⟩,
-    fun {M} hM1 hM2 {ω} hU' => logint_fin (zeta_int_lo (le24_5 hT) hiy hl hM1 hM2 hU')
-      (zeta_int_hi (le24_5 hT) hiy hl hM1 hM2 hU') (zKJ_spec115 hT)⟩
+    fun {M} hM1 hM2 {ω} hU' => logint_fin (zeta_int_loB (le24_5 hT) hiy hl hM1 hM2 hU')
+      (zeta_int_hi (le24_5 hT) hiy hl hM1 hM2 hU') (zKJ_specB hT)⟩
 
 /-- **`|∫ log |ζ|| ≤ (K₁ lg(T + 8) + K₀) · 6/5` on the lines of `zC_line`**, for `T ≥ 24`, `K₁ = 133`, `K₀ = 849` (W684: only the heights Turing's certificate
   uses, `r.y₁ ≥ Z₀ = 48`, so the small-height fallbacks drop out, `Cx.zKJ_spec24`; W683 had `135`, `1425` for `T ≥ 5`, the
