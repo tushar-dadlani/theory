@@ -2761,6 +2761,8 @@ import TDLean.Constructive.CxTuringDom
 import TDLean.Constructive.CxTuringGam
 import TDLean.Constructive.CxTuringFar
 import TDLean.Constructive.CxTuringAt
+import TDLean.Constructive.CxZetaFarDecay
+import TDLean.Constructive.CxTuringDec
 import TDLean.Constructive.CxLogIntBd
 import TDLean.Constructive.CxNearFar
 import TDLean.Constructive.CxNearInt
@@ -3539,3 +3541,4 @@ import TDLean.Audit.ConstructiveWave682
 import TDLean.Audit.ConstructiveWave683
 import TDLean.Audit.ConstructiveWave684
 import TDLean.Audit.ConstructiveWave685
+import TDLean.Audit.ConstructiveWave686
