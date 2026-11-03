@@ -42,7 +42,7 @@ theorem one_le_mulR {x y : R} (hx : R.Le (R.ofQ 1) x) (hy : R.Le (R.ofQ 1) y) : 
     (rmul_le2 hx hy (R.le_trans (R.ofQ_le (by decide)) hx) (R.ofQ_le (by decide)))
 
 /-- **The region at height `T`**. -/
-theorem EwT {T : Nat} (hT : 16 ≤ T) {p : Cx} (h1 : R.Le (R.ofQ xLq) p.re) (h2 : R.Le p.re (R.ofQ (invSucc 1)))
+theorem EwT {T : Nat} (hT : 8 ≤ T) {p : Cx} (h1 : R.Le (R.ofQ xLq) p.re) (h2 : R.Le p.re (R.ofQ (invSucc 1)))
     (h3 : R.Le (R.ofQ (yLq T)) p.im) (h4 : R.Le p.im (R.ofQ (yHq T))) : Ew (T + 4) 0 (T + 8) (2 * T + 12) 0 19 p := by
   have are : R.Le (R.abs p.re) (R.ofQ (1 + invSucc 63)) :=
     abs_le_ab h1 h2 (by unfold Q.Le invSucc; simp only [add_num, add_den, neg_num, neg_den]; decide)
@@ -53,9 +53,9 @@ theorem EwT {T : Nat} (hT : 16 ≤ T) {p : Cx} (h1 : R.Le (R.ofQ xLq) p.re) (h2 
   have hp : R.Le (norm p) (R.ofQ (mq (T + 4))) :=
     R.le_trans (norm_le_ab are aim) (R.ofQ_le (by unfold Q.Le yHq invSucc mq ofInt; simp only [add_num, add_den,
       mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; omega))
-  have him : R.Le (R.ofQ (mq 5)) p.im := R.le_trans (R.ofQ_le (show Q.Le (mq 5) (yLq T) by
+  have him : R.Le (R.ofQ (mq 1)) p.im := R.le_trans (R.ofQ_le (show Q.Le (mq 1) (yLq T) by
     unfold Q.Le yLq invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; omega)) h3
-  have h1i : R.Le (R.ofQ 1) p.im := R.le_trans (R.ofQ_le (show Q.Le 1 (mq 5) by decide)) him
+  have h1i : R.Le (R.ofQ 1) p.im := R.le_trans (R.ofQ_le (show Q.Le 1 (mq 1) by decide)) him
   refine ⟨hp, ⟨⟨?_, ?_⟩, ?_⟩, ?_, ?_, ?_⟩
   · -- `Re(p + 3) ≥ 1`
     refine R.le_trans (R.ofQ_le (show Q.Le (invSucc 0) (xLq + mq 3) by
@@ -103,7 +103,7 @@ theorem EwT {T : Nat} (hT : 16 ≤ T) {p : Cx} (h1 : R.Le (R.ofQ xLq) p.re) (h2 
           (R.add_le_add (R.add_le_add h1 h1) (R.le_refl _))))
 
 /-- **The strip at height `T`**. -/
-theorem FDT {T : Nat} (hT : 16 ≤ T) {p : Cx} (h1 : R.Le (R.ofQ (invSucc 7)) p.re) (h2 : R.Le p.re (R.ofQ (invSucc 2)))
+theorem FDT {T : Nat} (hT : 8 ≤ T) {p : Cx} (h1 : R.Le (R.ofQ (invSucc 7)) p.re) (h2 : R.Le p.re (R.ofQ (invSucc 2)))
     (h3 : R.Le (R.ofQ (yLq T)) p.im) (h4 : R.Le p.im (R.ofQ (yHq T))) : FD 7 (T + 4) 0 p := by
   have are : R.Le (R.abs p.re) (R.ofQ 1) :=
     abs_le_ab h1 h2 (by unfold Q.Le invSucc; simp only [neg_num, neg_den]; decide) (by unfold Q.Le invSucc; decide)
@@ -167,7 +167,7 @@ abbrev HhT (T : Nat) : Nat := T / 2 + 5
 abbrev XL (T : Nat) : Nat := XFc (HhT T * HhT T) (2 * (HhT T * HhT T))
 
 /-- **`‖(s − 1)ζ_E(s)‖ ≤ X_L(T)`** for `−13/8 ≤ Re s ≤ −1/16`, `|Im s − T| ≤ 4`. -/
-theorem E_left_T {T : Nat} (hT : 16 ≤ T) {s : Cx} (hre1 : R.Le (R.ofQ (-q13e)) s.re)
+theorem E_left_T {T : Nat} (hT : 8 ≤ T) {s : Cx} (hre1 : R.Le (R.ofQ (-q13e)) s.re)
     (hre2 : R.Le s.re (R.ofQ (-invSucc 15))) (him1 : R.Le (R.ofQ (mq T + -mq 4)) s.im)
     (him2 : R.Le s.im (R.ofQ (mq T + mq 4))) {N0' K' j' : Nat} (a : Apart0 (s + -ofR (R.ofQ 1)))
     (hD : DBound (fun m => emterm s (N0' + 1 + m)) K' j') :
