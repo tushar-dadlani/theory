@@ -43,6 +43,3 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.H_zero
 
-/-- info: 'TDLean.Constructive.Cx.q_floor512' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.q_floor512

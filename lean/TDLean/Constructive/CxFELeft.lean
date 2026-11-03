@@ -179,23 +179,6 @@ theorem zetaE_acongr {N0 K j : Nat} {s : Cx} (a a' : Apart0 (s + -ofR (R.ofQ 1))
   exact add_respects (add_respects (add_respects (add_respects (eqv_refl _) (mul_respects (eqv_refl _)
     (inv_respects (eqv_refl _) _ _))) (eqv_refl _)) (eqv_refl _)) (eqv_refl _)
 
-/-- `∃ I, I/512 ≤ x ≤ (I+1)/512` for a rational `x ≥ 0`. -/
-theorem q_floor512 (x : Q) (hx : 0 ≤ x.num) :
-    ∃ I : Nat, Q.Le (mq I * invSucc 511) x ∧ Q.Le x (mq (I + 1) * invSucc 511) := by
-  have hd : (0 : Int) < (x.den : Int) := by exact_mod_cast x.den_pos
-  have h0 : 0 ≤ (x.num * 512) / (x.den : Int) := Int.ediv_nonneg (by omega) (by omega)
-  refine ⟨((x.num * 512) / (x.den : Int)).toNat, ?_, ?_⟩
-  · have h1 := Int.ediv_mul_le (x.num * 512) (Int.ne_of_gt hd)
-    unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-    rw [Int.toNat_of_nonneg h0]
-    generalize (x.num * 512) / (x.den : Int) = q at h1 h0
-    rw [Int.mul_one]; exact h1
-  · have h1 := Int.lt_ediv_add_one_mul_self (x.num * 512) hd
-    unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-    rw [Int.toNat_of_nonneg h0]
-    generalize (x.num * 512) / (x.den : Int) = q at h1 h0
-    rw [Int.mul_one]; exact Int.le_of_lt h1
-
 section H
 variable {N0 Sx jg Sg Ss ks js : Nat} (hN : Ss + 2 ≤ N0 + 2)
 
@@ -270,20 +253,26 @@ theorem pch_step (I : Nat) (b : Q) (i : Nat) :
   exact R.le_trans (R.add_le_add hre (R.le_of_eqv him)) (R.le_of_eqv (RE.eqv []
     (e1 := .add (.const (invSucc 511)) (.const 0)) (e2 := .const (invSucc 511)) fun v => by qringc))
 
+theorem pch_lo_core (I m : Nat) (h : m ≤ I) : Q.Le (invSucc 3 + -(mq I * invSucc 511) + -invSucc 7)
+    (invSucc 3 + -(mq m * invSucc 511) + -invSucc 7) := by
+  have h' : (m : Int) ≤ (I : Int) := Int.ofNat_le.mpr h
+  unfold Q.Le invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]
+  generalize (m : Int) = x at h' ⊢
+  generalize (I : Int) = y at h' ⊢
+  omega
+
 theorem pch_lo (I i : Nat) : Q.Le (invSucc 3 + -(mq I * invSucc 511) + -invSucc 7)
-    (invSucc 3 + -(mq (min i I) * invSucc 511) + -invSucc 7) := by
-  have h := Nat.min_le_right i I
-  unfold Q.Le invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast
-  have h' : ((min i I : Nat) : Int) ≤ (I : Int) := by exact_mod_cast h
-  generalize ((min i I : Nat) : Int) = a at h' ⊢
+    (invSucc 3 + -(mq (min i I) * invSucc 511) + -invSucc 7) := pch_lo_core I _ (Nat.min_le_right i I)
+
+theorem pch_hi_core (m : Nat) : Q.Le (invSucc 3 + -(mq m * invSucc 511) + invSucc 7 + invSucc 15)
+    (invSucc 3 + invSucc 7 + invSucc 15) := by
+  have h' : (0 : Int) ≤ (m : Int) := Int.natCast_nonneg _
+  unfold Q.Le invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]
+  generalize (m : Int) = x at h' ⊢
   omega
 
 theorem pch_hi (I i : Nat) : Q.Le (invSucc 3 + -(mq (min i I) * invSucc 511) + invSucc 7 + invSucc 15)
-    (invSucc 3 + invSucc 7 + invSucc 15) := by
-  unfold Q.Le invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast
-  have h' : (0 : Int) ≤ ((min i I : Nat) : Int) := Int.natCast_nonneg _
-  generalize ((min i I : Nat) : Int) = a at h' ⊢
-  omega
+    (invSucc 3 + invSucc 7 + invSucc 15) := pch_hi_core _
 
 /-- **`H = 0` along the chain** from the strip (`Re w = 1/4`) to `Re w = 1/4 − I/512`, at height `b`. -/
 theorem H_zero_grid (I : Nat) (b : Q) {jf Sf kf : Nat}
@@ -324,14 +313,15 @@ abbrev pint_t (i : Nat) : Q := mq (min i 1024) * invSucc 1023
 /-- The centres `(1/4 + (a − 1/4)t_i, b)`: from the strip (`t = 0`) to `(a, b)` (`t = 1`). -/
 abbrev Pint (a b : Q) (i : Nat) : Q × Q := (invSucc 3 + (a + -invSucc 3) * pint_t i, b)
 
-theorem pint_t01 (i : Nat) : R.Le (R.ofQ 0) (R.ofQ (pint_t i)) ∧ R.Le (R.ofQ (pint_t i)) (R.ofQ 1) := by
-  have h := Nat.min_le_right i 1024
-  refine ⟨R.ofQ_le (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)), R.ofQ_le ?_⟩
-  unfold Q.Le pint_t mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast
-  have h' : ((min i 1024 : Nat) : Int) ≤ 1024 := by exact_mod_cast h
-  generalize ((min i 1024 : Nat) : Int) = m at h' ⊢
+theorem pint_t_le1 (m : Nat) (h : m ≤ 1024) : Q.Le (mq m * invSucc 1023) 1 := by
+  have h' : (m : Int) ≤ 1024 := Int.ofNat_le.mpr h
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]
+  generalize (m : Int) = x at h' ⊢
   omega
+
+theorem pint_t01 (i : Nat) : R.Le (R.ofQ 0) (R.ofQ (pint_t i)) ∧ R.Le (R.ofQ (pint_t i)) (R.ofQ 1) :=
+  ⟨R.ofQ_le (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)), R.ofQ_le (pint_t_le1 _ (Nat.min_le_right i 1024))⟩
 
 theorem pint_x (a : Q) (i : Nat) : R.Eqv (R.ofQ (Pint a 0 i).1)
     (R.ofQ (invSucc 3) + (R.ofQ a + -R.ofQ (invSucc 3)) * R.ofQ (pint_t i)) :=
@@ -358,22 +348,28 @@ theorem pint_lohi {a : Q} (ha : R.Le (R.ofQ a) (R.ofQ (invSucc 3))) (i : Nat) :
       (e2 := .add (.var 1) (.neg (.add (.var 1) (.mul (.add (.var 0) (.neg (.var 1))) (.var 2))))) fun v => by qringc)
       (R.add_respects (R.eqv_refl _) (R.neg_respects (R.eqv_symm (pint_x a i))))
 
+theorem pint_dt_core (m m' : Nat) (h : m' = m + 1 ∨ m' = m) :
+    Q.Le 0 (mq m' * invSucc 1023 + -(mq m * invSucc 1023)) ∧
+      Q.Le (mq m' * invSucc 1023 + -(mq m * invSucc 1023)) (invSucc 1023) := by
+  have h' : (m' : Int) = (m : Int) + 1 ∨ (m' : Int) = (m : Int) := by
+    rcases h with h | h <;> rw [h]
+    · exact Or.inl (Int.natCast_succ m)
+    · exact Or.inr rfl
+  constructor <;>
+  · unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
+    generalize (m' : Int) = x at h' ⊢
+    generalize (m : Int) = y at h' ⊢
+    omega
+
 theorem pint_dt (i : Nat) : R.Le (R.ofQ 0) (R.ofQ (pint_t (i + 1)) + -R.ofQ (pint_t i)) ∧
     R.Le (R.ofQ (pint_t (i + 1)) + -R.ofQ (pint_t i)) (R.ofQ (invSucc 1023)) := by
   have e : R.Eqv (R.ofQ (pint_t (i + 1)) + -R.ofQ (pint_t i)) (R.ofQ (pint_t (i + 1) + -pint_t i)) :=
     RE.eqv [] (e1 := .add (.const (pint_t (i + 1))) (.neg (.const (pint_t i))))
       (e2 := .const (pint_t (i + 1) + -pint_t i)) fun v => Q.eqv_refl _
-  refine ⟨R.le_of_le_of_eqv (R.ofQ_le ?_) (R.eqv_symm e), R.le_of_eqv_of_le e (R.ofQ_le ?_)⟩ <;>
-  · unfold Q.Le pint_t mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast
-    have h0 : (min (i + 1) (1024 : Nat)) = min i (1024 : Nat) + 1 ∨ (min (i + 1) (1024 : Nat)) = min i (1024 : Nat) := by
-      omega
-    have h1 : ((min (i + 1) (1024 : Nat) : Nat) : Int) = ((min i (1024 : Nat) : Nat) : Int) + 1 ∨
-        ((min (i + 1) (1024 : Nat) : Nat) : Int) = ((min i (1024 : Nat) : Nat) : Int) := by
-      rcases h0 with h | h <;> rw [h] <;> push_cast <;> omega
-    generalize ((min (i + 1) 1024 : Nat) : Int) = m' at h1 ⊢
-    generalize ((min i 1024 : Nat) : Int) = m at h1 ⊢
-    omega
+  have hm : min (i + 1) (1024 : Nat) = min i (1024 : Nat) + 1 ∨ min (i + 1) (1024 : Nat) = min i (1024 : Nat) := by omega
+  have c := pint_dt_core (min i (1024 : Nat)) (min (i + 1) (1024 : Nat)) hm
+  exact ⟨R.le_of_le_of_eqv (R.ofQ_le c.1) (R.eqv_symm e), R.le_of_eqv_of_le e (R.ofQ_le c.2)⟩
 
 /-- **The steps of the interpolating chain are `≤ 1/512`** for `1/4 − 2 ≤ a ≤ 1/4`. -/
 theorem pint_step {a : Q} (b : Q) (ha1 : R.Le (R.ofQ (invSucc 3 + -mq 2)) (R.ofQ a))
