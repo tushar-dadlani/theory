@@ -967,6 +967,20 @@ theorem logint_fin {I : R} {u B Klo W : Nat}
     refine Q.le_of_le_of_eqv ?_ (Q.mul_respects (Q.eqv_refl _) (Q.eqv_symm ed))
     unfold Q.Le s17 invSucc mq ofInt; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; omega
 
+/-- **`zeta_logint_logJ` at a chosen line** (W685): for any line `iy ≤ zKc T` on which `|ζ| ≥ 1/(zLB T + 1)` along
+  `σ ∈ [½, 17/10]` (a hypothesis the caller certifies numerically), `|∫ log|ζ|| ≤ (133 lg(T + 8) + 849)(17/10 − ½)`,
+  with the constants explicit. -/
+theorem zeta_logint_at {T : Nat} (hT : 24 ≤ T) {iy : Nat} (hiy : iy ≤ zKc T)
+    (hl : ∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) x))) :
+    (∀ M, ∃ ω, R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T)) M ω) ∧
+    ∀ {M : Nat} (hM1 : Q.Le (Q.abs (invSucc 1)) (mq M)) (hM2 : Q.Le (Q.abs s17) (mq M)) {ω : Nat → Nat}
+      (hU : R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T)) M ω),
+      R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (133 * lg2N (T + 8) + 849) * Q.abs (s17 - invSucc 1))) :=
+  ⟨fun M => ⟨_, logAbsU_ucOn hl (fun x => zseg_upper (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) x)
+      (zseg_uc (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) M⟩,
+    fun {M} hM1 hM2 {ω} hU' => logint_fin (zeta_int_lo (le24_5 hT) hiy hl hM1 hM2 hU')
+      (zeta_int_hi (le24_5 hT) hiy hl hM1 hM2 hU') (zKJ_spec24 hT)⟩
+
 /-- **`|∫ log |ζ|| ≤ (K₁ lg(T + 8) + K₀) · 6/5` on the lines of `zC_line`**, for `T ≥ 24`, `K₁ = 133`, `K₀ = 849` (W684: only the heights Turing's certificate
   uses, `r.y₁ ≥ Z₀ = 48`, so the small-height fallbacks drop out, `Cx.zKJ_spec24`; W683 had `135`, `1425` for `T ≥ 5`, the
   Stirling ratio at the left samples; W679 had `K₁ = 165`, `K₀ = 1311`, the sample bound by the functional equation; W672 had `K₁ = 242`, `K₀ = 1084`, the affine form;
