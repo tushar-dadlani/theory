@@ -363,42 +363,48 @@ theorem sel_exp_ge {a k : Nat} (h : 2 ^ k ≤ 2 ^ a) : k ≤ a := by
 abbrev selG : Nat := E1 ^ nG (rhoK 1 * 2 + 2) (KAg Z0)
 
 set_option maxHeartbeats 8000000 in
-/-- **Selberg's positive proportion at the special heights** `T + 1 = 2^{40i}`, `i = 3·2^a r`: under Selberg's
-condition `2^{52}G²c_S ≤ 2^a` there is a `δ`-separated list of `ℓ` zeros of `ζ(½+it)`, `0 ≤ t ≤ T`, with
-`9r·2^{40i} ≤ 2^{58}G²c_S·ℓ`. Since `log T ≈ 40i·log 2 = 120·2^a r·log 2`, this is `ℓ ≥ c·T log T`. -/
-theorem selberg_count {a r : Nat} (hr : 1 ≤ r) (hsel : 2 ^ 52 * (selG * selG * cSN) ≤ 2 ^ a) {p : Q}
+/-- **Selberg's positive proportion at the special heights** `T + 1 = 2^{40i}`, `i = 3s` (the first argument `a`
+is the height parameter `s`, W715): under Selberg's condition `2^{52}G²c_S·r ≤ s` there is a `δ`-separated list of
+`ℓ` zeros of `ζ(½+it)`, `0 ≤ t ≤ T`, with `9r·2^{40i} ≤ 2^{59}G²c_S·ℓ`. With `r ≈ s/(2^{52}G²c_S)` and
+`log T ≈ 120 s·log 2`, this is `ℓ ≥ c·T log T` at every `T + 1 = 2^{120 s}`. -/
+theorem selberg_count {a r : Nat} (hr : 1 ≤ r) (hsel : 2 ^ 52 * (selG * selG * cSN) * r ≤ a) {p : Q}
     (hp : R.Le (R.abs (R.piHalf + -R.ofQ p)) (R.ofQ (invSucc (8 * schK a r + 7)))) :
     ∃ l : List R, (∀ γ ∈ l, Eqv (zLine γ) (ofR (R.ofQ 0)) ∧ R.Le (R.ofQ 0) γ ∧ R.Le γ (R.ofQ (mq (schT a r)))) ∧
       (∃ δ : Q, Q.Lt 0 δ ∧ gapsDesc (R.ofQ δ) l) ∧
-      9 * r * 2 ^ (40 * schI a r) ≤ 2 ^ 58 * (selG * selG * cSN) * l.length := by
+      9 * r * 2 ^ (40 * schI a r) ≤ 2 ^ 59 * (selG * selG * cSN) * l.length := by
   obtain ⟨G, hGd⟩ : ∃ G, G = selG := ⟨_, rfl⟩
   rw [← hGd] at hsel ⊢
   obtain ⟨C, hCd⟩ : ∃ C, C = cSN := ⟨_, rfl⟩
   rw [← hCd] at hsel ⊢
   have hG : 1 ≤ G := by rw [hGd]; exact Nat.one_le_pow _ _ (Nat.succ_pos _)
   have hC : 1 ≤ C := by rw [hCd]; exact cSN_pos
-  obtain ⟨A, hAd⟩ : ∃ A, A = 2 ^ a := ⟨_, rfl⟩
+  obtain ⟨A, hAd⟩ : ∃ A, A = 2 ^ 52 * (G * G * C) := ⟨_, rfl⟩
   rw [← hAd] at hsel
   have hGA : G ≤ A := by
-    refine Nat.le_trans ?_ hsel
+    rw [hAd]
     calc G = 1 * (G * 1 * 1) := by ring
       _ ≤ 2 ^ 52 * (G * G * C) := Nat.mul_le_mul Nat.one_le_two_pow (Nat.mul_le_mul (Nat.mul_le_mul (le_refl _) hG) hC)
   have hA52 : 2 ^ 52 ≤ A := by
-    refine Nat.le_trans ?_ hsel
-    exact Nat.le_mul_of_pos_right _ (Nat.mul_pos (Nat.mul_pos hG hG) hC)
-  have ha52 : 52 ≤ a := sel_exp_ge (hAd ▸ hA52)
-  have ha : 1 ≤ a := by omega
-  have ha17 : 17 ≤ a := by omega
+    rw [hAd]; exact Nat.le_mul_of_pos_right _ (Nat.mul_pos (Nat.mul_pos hG hG) hC)
+  have hAr : A ≤ A * r := Nat.le_mul_of_pos_right _ hr
+  have ha : 1 ≤ a := by have : 1 ≤ 2 ^ 52 := Nat.one_le_two_pow
+                        omega
+  have ha18 : 2 ^ 18 * r ≤ schS a r := by
+    have h1 : 2 ^ 18 * r ≤ A * r := Nat.mul_le_mul_right _ (Nat.le_trans (Nat.pow_le_pow_right (by decide) (by decide)) hA52)
+    unfold schS; omega
   -- the sizes
-  have hsd : schS a r = A * r := by unfold schS; rw [hAd]
   obtain ⟨s, hsd'⟩ : ∃ s, s = schS a r := ⟨_, rfl⟩
-  have hsA : A ≤ s := by rw [hsd', hsd]; exact Nat.le_mul_of_pos_right _ hr
-  have hs15 : 15 ≤ schS a r := by rw [← hsd']; have : 15 ≤ 2 ^ 52 := by decide
-                                  omega
+  have hsA : A ≤ s := by rw [hsd']; unfold schS; omega
+  have hs15 : 15 * r ≤ schS a r := by
+    have : 15 ≤ 2 ^ 18 := by decide
+    have := Nat.mul_le_mul_right r this
+    omega
   obtain ⟨i, hid⟩ : ∃ i, i = schI a r := ⟨_, rfl⟩
   have his : i = 3 * s := by rw [hid, hsd']
   have hs1 : 1 ≤ s := by omega
-  have hrG : r * G ≤ s := by rw [hsd', hsd, Nat.mul_comm A r]; exact Nat.mul_le_mul_left _ hGA
+  have hrG : r * G ≤ s := by
+    have := Nat.mul_le_mul_right r hGA
+    rw [hsd']; unfold schS; rw [Nat.mul_comm r G]; omega
   have hs2 : s < 2 ^ s := Nat.lt_two_pow_self
   have hpw : ∀ x y : Nat, x ≤ y → 2 ^ x ≤ 2 ^ y := fun x y h => Nat.pow_le_pow_right (by decide) h
   have hrG2 : r * G ≤ 2 ^ s := by omega
@@ -427,8 +433,8 @@ theorem selberg_count {a r : Nat} (hr : 1 ≤ r) (hsel : 2 ^ 52 * (selG * selG *
       _ ≤ E := by rw [hEd]; exact hpw _ _ (by omega)
   have hsel' : 2 ^ 52 * (G * G * C * r) ≤ s := by
     calc 2 ^ 52 * (G * G * C * r) = 2 ^ 52 * (G * G * C) * r := by ring
-      _ ≤ A * r := Nat.mul_le_mul_right _ hsel
-      _ = s := by rw [hsd', hsd]
+      _ = A * r := by rw [hAd]
+      _ ≤ s := by rw [hsd']; exact hsel
   have hG80 : G ≤ 2 ^ (80 * i) := Nat.le_trans hGA (Nat.le_trans hsA (Nat.le_trans (Nat.le_of_lt hs2) (hpw _ _ (by omega))))
   -- the strip facts
   obtain ⟨_, _, _, _, hy10'⟩ := strip_par hp
@@ -452,12 +458,13 @@ theorem selberg_count {a r : Nat} (hr : 1 ≤ r) (hsel : 2 ^ 52 * (selG * selG *
     rw [← hWd] at this
     unfold schq0; rw [← hGd', ← hid]; exact this
   -- the closed bounds
-  have hPK := sch_PK ha hr hs15 ha17
+  have hPK := sch_PK ha hr hs15 ha18
   rw [← hCd] at hPK
   have hQ2 := sch_Q2 ha hr hs15
   have hE100 := schE_le ha hr hs15 hyq0 hy2
   rw [← hid] at hE100
-  have eQ : 2 ^ (20 * schI a r + 27) * cSN = E * 134217728 * C := by rw [hEd, hCd, ← hid, pow_add]; rfl
+  have eQ : 2 ^ (20 * schI a r + 28) * cSN = E * 134217728 * (2 * C) := by
+    rw [hEd, hCd, ← hid, pow_add, show (2 : Nat) ^ 28 = 134217728 * 2 from rfl]; ring
   rw [eQ] at hQ2
   obtain ⟨X, hXd⟩ : ∃ X, X = 32680 * schS' a r * (schT a r + 1 + 1) := ⟨_, rfl⟩
   have hK : 32680 * schS' a r * (schT a r + 1 + 1) ≤ X - 1 + 1 := by rw [← hXd]; exact Nat.sub_le_iff_le_add.mp (le_refl _)
@@ -467,8 +474,9 @@ theorem selberg_count {a r : Nat} (hr : 1 ≤ r) (hsel : 2 ^ 52 * (selG * selG *
   have hMk : M - 1 + 1 = M := Nat.sub_add_cancel hM1
   have hX8 : 2 ^ (20 * schI a r + 3) = E * 8 := by rw [hEd, ← hid, pow_add]; rfl
   have hsel2 : 2 ^ 52 * (G * G * C * r) ≤ schS a r := by rw [← hsd']; exact hsel'
-  have hν0 : 1 ≤ 1125899906842624 * G * C := Nat.mul_pos (Nat.mul_pos (by decide) hG) hC
-  have hνc : Q.Le (invSucc (W - 1)) (sfr (1125899906842624 * G * C) W) := by
+  have hC2 : 1 ≤ 2 * C := by omega
+  have hν0 : 1 ≤ 1125899906842624 * G * (2 * C) := Nat.mul_pos (Nat.mul_pos (by decide) hG) hC2
+  have hνc : Q.Le (invSucc (W - 1)) (sfr (1125899906842624 * G * (2 * C)) W) := by
     have e := sfr_inv (W - 1); rw [Nat.sub_add_cancel hW] at e
     exact Q.le_trans (Q.le_of_eqv e) (sfr_le hW hW (Nat.mul_le_mul_right _ hν0))
   obtain ⟨l, hl1, hl2, hl3⟩ := selberg_sched ha hr hs15 0 hp (M - 1) (M - 1) (schΛ a r) (X - 1)
@@ -476,13 +484,15 @@ theorem selberg_count {a r : Nat} (hr : 1 ≤ r) (hsel : 2 ^ 52 * (selG * selG *
     (bal1 hG hW hr hL hhd hc hLo)
     (bal2 (s := schS a r) hG hW hC hr hE hWE hLE hX8 hhd hc rfl hsel2 hrGE hK hPK hLo)
     (bal3 hG hW hr hL hhd hMd hMk hMk hLo)
-    (bal4 hG hW hC hE hWE hLE hK hQ2 hLo)
+    (bal4 hG hW hC2 hE hWE hLE hK hQ2 hLo)
   refine ⟨l, hl1, hl2, ?_⟩
   -- read off the count
   have h40 : 2 ^ (40 * i) = schΛ a r * 4 := by
     rw [hLE, hEd]; exact Eq.trans (congrArg (2 ^ ·) (by ring : 40 * i = 20 * i + 20 * i)) (pow_add _ _ _)
   rw [← hid, h40]
-  exact sel_read hG hC hW hr hhd hLo hl3
+  have e2 : 2 ^ 59 * (G * G * C) = 2 ^ 58 * (G * G * (2 * C)) := by ring
+  rw [e2]
+  exact sel_read hG hC2 hW hr hhd hLo hl3
 
 end Cx
 

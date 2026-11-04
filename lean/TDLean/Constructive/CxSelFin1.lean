@@ -82,7 +82,7 @@ theorem rq2i_le {A B C : Nat} (h : A * 2 ^ C ≤ 2 ^ B) : R.Le (R.ofQ (mq A) * R
 /-! ## The first-moment error on the schedule -/
 
 section S
-variable {a r : Nat} (ha : 1 ≤ a) (hr : 1 ≤ r) (hs : 15 ≤ schS a r)
+variable {a r : Nat} (ha : 1 ≤ a) (hr : 1 ≤ r) (hs : 15 * r ≤ schS a r)
 
 include ha hr hs in
 /-- **`64√(N₀+1)(N+1) ≤ Λ/64`.** -/
@@ -147,7 +147,7 @@ theorem q2i_prod5 (E a1 a2 a3 a4 : Nat) :
   unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
 
 section Z
-variable {a r : Nat} (ha : 1 ≤ a) (hr : 1 ≤ r) (hs : 15 ≤ schS a r)
+variable {a r : Nat} (ha : 1 ≤ a) (hr : 1 ≤ r) (hs : 15 * r ≤ schS a r)
 
 include ha hr in
 theorem schN0_succ : schN0 a r + 1 = 2 ^ (72 * schI a r) - 1 := by
@@ -294,7 +294,7 @@ theorem selLinPow (i c m : Nat) (h : c ≤ 2 ^ m) : c * (i + 1) ≤ 2 ^ (m + i) 
   rw [Nat.pow_add]; exact Nat.mul_le_mul h (Nat.lt_two_pow_self)
 
 section E
-variable {a r : Nat} (ha : 1 ≤ a) (hr : 1 ≤ r) (hs : 15 ≤ schS a r)
+variable {a r : Nat} (ha : 1 ≤ a) (hr : 1 ≤ r) (hs : 15 * r ≤ schS a r)
 
 include ha hr in
 theorem schbHD_le : bHD (schA' a r 0 + 1) (schC0 a r) ≤ 2 ^ (80 * schI a r + 11) := by
@@ -331,16 +331,23 @@ theorem schE_le {p : Q} (hyq0 : Q.Le 0 (schyq p a r)) (hy2 : Q.Le (schyq p a r) 
     omega
   have hu : schU a r 0 + 1 = 4 * schu a r 0 := by unfold schU schu; omega
   have a17 : 17 ≤ 80 * i + 15 := by omega
-  have a182 : 182 * i + 20 + 5 * schT a r ≤ schu a r 0 := by unfold schu schS'; omega
+  have hsb := sch_bd ha hr hs
+  rw [← hid] at hsb
+  have a182 : 182 * i + 20 + 5 * schT a r ≤ schu a r 0 := by have := hsb.2.2.1; unfold schu; omega
   have hE1 : R.Le (R.exp (-(R.ofQ (invSucc 3) * R.ofQ (mq (schU a r 0 + 1))))) (R.ofQ (q2i (schu a r 0))) := by
     rw [hu]; exact exp_quarter_le _
   have hu2 : schU a r 0 + 1 + schD a r - (schRb a r + 1) - schRb a r = 4 * schu a r 0 := by
     rw [hu]; unfold schD; omega
   have hE2 : R.Le (R.exp (-(R.ofQ (invSucc 3) * R.ofQ (mq (schU a r 0 + 1 + schD a r - (schRb a r + 1) - schRb a r)))))
       (R.ofQ (q2i (schu a r 0))) := by rw [hu2]; exact exp_quarter_le _
-  have hc0 : schc0 a r = 4 * (244 * i - 1) := by unfold schc0 schS' schRb; omega
   have hE3 : R.Le (R.exp (-(R.ofQ (invSucc 3) * R.ofQ (mq (schc0 a r))))) (R.ofQ (q2i (244 * i - 1))) := by
-    rw [hc0]; exact exp_quarter_le _
+    obtain ⟨k, hk, hk2⟩ : ∃ k, schc0 a r = 4 * k ∧ 244 * i - 1 ≤ k := by
+      have h1 := hsb.2.2.1
+      unfold schc0 schS' schRb at *
+      rw [← hid]
+      generalize r * 2 ^ schA a r = X at *
+      exact ⟨1536 * X - 12 * i - 1, by omega, by omega⟩
+    rw [hk]; exact R.le_trans (exp_quarter_le k) (R.ofQ_le (q2i_anti hk2))
   have h1 := ptE1_le (A := schA' a r 0 + 1) (C0 := schC0 a r) (Dt := schDt a r 0) (invSucc_nonneg (schmη a r)) (N := schN a r)
     hE1 hE2 hE3
   have h2 := ptE2_le (A := schA' a r 0 + 1) (C0 := schC0 a r) (T := schT a r) hyq0 hy2 hE1
@@ -375,7 +382,8 @@ theorem schE_le {p : Q} (hyq0 : Q.Le 0 (schyq p a r)) (hy2 : Q.Le (schyq p a r) 
     refine mq_q2i_le ?_
     rw [hN]
     have hDt : schDt a r 0 ≤ 2 ^ (40 * i + 5) := by
-      unfold schDt; rw [hu]; unfold schu schD schRb schS'
+      have := hsb.2.2.2.1
+      unfold schDt; rw [hu]; unfold schu schD schRb
       have : 2 ^ (40 * i + 5) = 32 * 2 ^ (40 * i) := by rw [Nat.pow_add]; ring
       have h3 : 4096 * i + 200 ≤ 2 ^ (40 * i) := by omega
       omega
@@ -457,7 +465,7 @@ theorem q2i_le_q0 {i : Nat} (hG : E1 ^ nG (rhoK 1 * 2 + 2) (KAg Z0) ≤ 2 ^ (80 
   q2i_le_qG (Nat.one_le_pow _ _ (by decide)) hG hi
 
 section L
-variable {a r : Nat} (ha : 1 ≤ a) (hr : 1 ≤ r) (hs : 15 ≤ schS a r)
+variable {a r : Nat} (ha : 1 ≤ a) (hr : 1 ≤ r) (hs : 15 * r ≤ schS a r)
 
 include ha hr hs in
 /-- **The main term on the schedule**: `Lo ≥ q₀Λ/32`, with the pointwise errors `E` of `schE_le`. -/
