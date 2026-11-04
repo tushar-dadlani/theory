@@ -2,7 +2,7 @@
   TDLean.Constructive.CxSelRat -- **H2e (Selberg): the remaining reals of the race as rationals** (W707).
 
   After W701–W706 the bounds of the race contain three real constants besides the dyadic exponentials:
-  `√(C₀+1)` (from `e^{−ℓ_c/2}`), the arithmetic constant `S_b = 4K₀²e^{1537}/(m+1)` of `Seps_le`, and the Plancherel
+  `√(C₀+1)` (from `e^{−ℓ_c/2}`), the arithmetic constant `S_b = 4K₀²e^{71}/(m+1)` of `Seps_le`, and the Plancherel
   factor `2e(408e^{1/4} + 1)` of `q2E`. Here `√(n+1) ≤ s` for `n+1 ≤ s²` (`sqrt_le_mq`), `S_b ≤ c_S/(m+1)` with an
   explicit rational `c_S` (`SbE_le`, using `e ≤ 5`), and `q2E ≤ 2·5·817·(X + ε) + 2ε²·2A_p` (`q2E_le`).
 
@@ -28,8 +28,8 @@ theorem sqrt_le_mq {n s : Nat} (hs : 1 ≤ s) (h : n + 1 ≤ s * s) :
 abbrev ESq : Q := mq (eN1 ^ 6) * C13q
 /-- The rational bound of `K₀ = 64(e⁶C₁₃)²e³`. -/
 abbrev KSq : Q := mq 64 * (ESq * ESq) * mq (eN1 ^ 3)
-/-- **The arithmetic constant** `c_S = 4K₀²e^{1537}` as a rational. -/
-abbrev cSq : Q := mq 4 * (KSq * KSq) * mq (eN1 ^ 1537)
+/-- **The arithmetic constant** `c_S = 4K₀²e^{71}` as a rational. -/
+abbrev cSq : Q := mq 4 * (KSq * KSq) * mq (eN1 ^ 71)
 
 theorem C13q_nn : Q.Le 0 C13q := ofInt_nonneg _
 
@@ -49,9 +49,9 @@ theorem SbE_le (m : Nat) : R.Le (SbE m) (R.ofQ (cSq * invSucc m)) := by
     R.mul_nonneg (R.mul_nonneg (R.ofQ_le (ofInt_nonneg 64)) (R.mul_self_nonneg _)) (R.exp_nonneg _)
   have hKK : R.Le (KS0 * KS0) (R.ofQ (KSq * KSq)) :=
     R.le_trans (rmul_le2 hK hK (R.le_trans hK0 hK) hK0) (R.le_of_eqv (ofQ_mulE _ _))
-  have h1 : R.Le (R.ofQ (mq 4) * (KS0 * KS0) * R.exp (R.ofQ (mq 1537)))
-      (R.ofQ (mq 4) * R.ofQ (KSq * KSq) * R.ofQ (mq (eN1 ^ 1537))) :=
-    rmul_le2 (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg 4)) hKK) (exp_nat_le 1537)
+  have h1 : R.Le (R.ofQ (mq 4) * (KS0 * KS0) * R.exp (R.ofQ (mq 71)))
+      (R.ofQ (mq 4) * R.ofQ (KSq * KSq) * R.ofQ (mq (eN1 ^ 71))) :=
+    rmul_le2 (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg 4)) hKK) (exp_nat_le 71)
       (R.mul_nonneg (R.ofQ_le (ofInt_nonneg 4)) (R.le_trans (R.mul_self_nonneg _) hKK)) (R.exp_nonneg _)
   refine R.le_trans (R.mul_le_mul_nonneg h1 (R.ofQ_le (invSucc_nonneg m))) (R.le_of_eqv ?_)
   exact R.eqv_trans (R.mul_respects (R.eqv_trans (R.mul_respects (ofQ_mulE _ _) (R.eqv_refl _)) (ofQ_mulE _ _)) (R.eqv_refl _))

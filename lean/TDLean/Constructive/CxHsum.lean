@@ -1,13 +1,13 @@
 /-
-  TDLean.Constructive.CxHsum -- **A6h (Selberg): `Σ_{ρ ≤ Q} h(ρ) ≤ e^{1537}(1 + log(Q+1))`**.
+  TDLean.Constructive.CxHsum -- **A6h (Selberg): `Σ_{ρ ≤ Q} h(ρ) ≤ e^{71}(1 + log(Q+1))`**.
 
   `ρ²h(ρ) ≤ (f_N ⋆ id)(ρ)` (W488) means `h(ρ) ≤ Σ_{ab = ρ} F(a)/b` with `F(a) = f_N(a)/a²` (`h_conv`). Summing over `ρ ≤ Q`
   and reindexing the multiples of `a` (`mult_sum`, from `(m+1)/a = m/a + [a ∣ m+1]`, `succ_div'`):
-  `Σ_{ρ≤Q} h(ρ) ≤ (Σ_{a≤Q} F(a))·H_Q ≤ e^{1537}(1 + log(Q+1))` (`sum_h_le`, W489 `sumF_le`, `Hh_le`).
+  `Σ_{ρ≤Q} h(ρ) ≤ (Σ_{a≤Q} F(a))·H_Q ≤ e^{71}(1 + log(Q+1))` (`sum_h_le`, W489 `sumF_le`, sharpened to `e^{71}` by W717 `sumF_le71`, `Hh_le`).
 
   Nothing here uses `Classical.choice`.
 -/
-import TDLean.Constructive.CxEulerF
+import TDLean.Constructive.CxEulerF2
 import TDLean.Constructive.CxDirMVT
 
 namespace TDLean.Constructive
@@ -114,9 +114,9 @@ theorem h_conv {ρ : Nat} (hρ : 0 < ρ) :
   · rw [if_neg (fun h => hd (Nat.dvd_of_mod_eq_zero h)), if_neg hd]
     exact R.ofQ_eqv (by unfold Q.Eqv; show (0 : Int) * _ = 0 * _; rw [Int.zero_mul, Int.zero_mul])
 
-/-- **`Σ_{ρ ≤ n+1} h(ρ) ≤ e^{1537}(1 + log(n+2))`.** -/
+/-- **`Σ_{ρ ≤ n+1} h(ρ) ≤ e^{71}(1 + log(n+2))`.** -/
 theorem sum_h_le (n : Nat) :
-    R.Le (R.sumR (fun r => R.ofQ (hQ (r + 1))) n) (R.exp (R.ofQ (mq 1537)) * (R.ofQ 1 + R.lnat (n + 1))) := by
+    R.Le (R.sumR (fun r => R.ofQ (hQ (r + 1))) n) (R.exp (R.ofQ (mq 71)) * (R.ofQ 1 + R.lnat (n + 1))) := by
   have hF0 : ∀ d, R.Le (R.ofQ 0) (Fa d) := fun d => R.ofQ_le (by
     unfold Q.Le; show (0 : Int) * _ ≤ mulN fNc (d + 1) * 1
     have : 0 ≤ mulN fNc (d + 1) := by unfold mulN mulV; exact zprod_nonneg' (fun i => fNc_nonneg i _) _
@@ -152,7 +152,7 @@ theorem sum_h_le (n : Nat) :
   refine R.le_trans (R.sumR_le s2) (R.le_trans (R.le_of_eqv (sumR_mulR _ _ n)) ?_)
   have hH0 : R.Le (R.ofQ 0) (Hh (n + 1)) :=
     R.le_trans (Hg_mono Gb hG0 0 (n + 1)) (R.le_of_eqv (by rw [Nat.zero_add]; exact Hg_inv (n + 1)))
-  exact rmul_le2 (sumF_le n) (Hh_le (n + 1)) (R.exp_nonneg _) hH0
+  exact rmul_le2 (sumF_le71 n) (Hh_le (n + 1)) (R.exp_nonneg _) hH0
 
 end Cx
 

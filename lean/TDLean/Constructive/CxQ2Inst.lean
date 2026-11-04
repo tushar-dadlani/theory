@@ -31,8 +31,8 @@ abbrev BkE (A C0 : Nat) (η : Q) (N N1 S0 Rb : Nat) : R :=
       (R.ofQ (mq 2) * R.exp (R.ofQ (invSucc 3) * R.ofQ (mq (S0 + Rb))))) N) N *
       (R.ofQ (mq (bK A C0 + 1)) * R.ofQ (invSucc N1))
 
-/-- The bound `S_b` of `Cx.Seps_le`: `4K₀²e^{1537}/(m+1)`. -/
-abbrev SbE (m : Nat) : R := R.ofQ (mq 4) * (KS0 * KS0) * R.exp (R.ofQ (mq 1537)) * R.ofQ (invSucc m)
+/-- The bound `S_b` of `Cx.Seps_le`: `4K₀²e^{71}/(m+1)`. -/
+abbrev SbE (m : Nat) : R := R.ofQ (mq 4) * (KS0 * KS0) * R.exp (R.ofQ (mq 71)) * R.ofQ (invSucc m)
 
 /-- The value of `Q₂ᴷ`: `2e((e+1)U + V)`. -/
 abbrev q2K (e : Nat) (Bk ℓc : R) (η : Q) (N N1 S0 L Rb : Nat) (Sb : R) : R :=

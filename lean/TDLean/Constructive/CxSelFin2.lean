@@ -19,7 +19,7 @@ namespace Cx
 
 /-- The arithmetic constant `c_S` as a natural number. -/
 abbrev cSN : Nat := 4 * ((64 * ((eN1 ^ 6 * (4608 * etaB 0 2 + 384)) * (eN1 ^ 6 * (4608 * etaB 0 2 + 384))) * eN1 ^ 3) *
-  (64 * ((eN1 ^ 6 * (4608 * etaB 0 2 + 384)) * (eN1 ^ 6 * (4608 * etaB 0 2 + 384))) * eN1 ^ 3)) * eN1 ^ 1537
+  (64 * ((eN1 ^ 6 * (4608 * etaB 0 2 + 384)) * (eN1 ^ 6 * (4608 * etaB 0 2 + 384))) * eN1 ^ 3)) * eN1 ^ 71
 
 theorem cSq_eq : Q.Eqv cSq (mq cSN) := by
   unfold cSq KSq ESq C13q cSN; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
