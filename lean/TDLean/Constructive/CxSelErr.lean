@@ -2,9 +2,9 @@
   TDLean.Constructive.CxSelErr -- **H2d (Selberg): the exponentials of the race as dyadic rationals** (W706).
 
   The pointwise errors of `lowE` (`ptE1`, `ptE2`) carry `e^{−(U+1)/4}`, `e^{−c₀/4}`, `e^{T}`, and the main term carries
-  `κ₀ = 6^{−n_G}·e^{−(¼log(T+1) + ½)}`. Here: `e^{−n} ≤ 2^{−n}` (`exp_neg_nat_le`), `eⁿ ≤ 5ⁿ` (`exp_nat_le`), so
+  `κ₀ = G^{−1}·e^{−(¼log(T+1) + ½)}` (`G = kapG = 8`, W716; it was `6^{n_G}`). Here: `e^{−n} ≤ 2^{−n}` (`exp_neg_nat_le`), `eⁿ ≤ 5ⁿ` (`exp_nat_le`), so
   `e^{−¼·4u} ≤ 2^{−u}` (`exp_quarter_le`); and at the special heights `T = 2^{4n} − 1`, `log(T+1) = 4n·log 2`, so
-  **`κ₀ ≥ 6^{−n_G}·2^{−n}·½`** (`kap0_pow_ge`).
+  **`κ₀ ≥ G^{−1}·2^{−n}·½`** (`kap0_pow_ge`).
 
   Nothing here uses `Classical.choice`.
 -/
@@ -64,9 +64,9 @@ theorem exp_neg_half_ge : R.Le (R.ofQ (invSucc 1)) (R.exp (-R.ofQ (invSucc 1))) 
     (R.eqv_symm hm)) (R.mul_le_mul_nonneg h (R.exp_nonneg _))))
   exact R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv (by decide))
 
-/-- **`κ₀` at the special heights**: `κ₀(2^{4n} − 1) ≥ 6^{−n_G}·2^{−n}·½`. -/
+/-- **`κ₀` at the special heights**: `κ₀(2^{4n} − 1) ≥ G^{−1}·2^{−n}·½`. -/
 theorem kap0_pow_ge (n : Nat) :
-    R.Le (R.ofQ (invSucc (E1 ^ nG (rhoK 1 * 2 + 2) (KAg Z0) - 1)) * (R.ofQ (q2i n) * R.ofQ (invSucc 1)))
+    R.Le (R.ofQ (invSucc (kapG - 1)) * (R.ofQ (q2i n) * R.ofQ (invSucc 1)))
       (kap0 (2 ^ (4 * n) - 1)) := by
   -- `¼log(2^{4n}) = log(2^n)`
   have hl : R.Eqv (R.ofQ (invSucc 3) * R.lnat (2 ^ (4 * n) - 1)) (R.lnat (2 ^ n - 1)) := by

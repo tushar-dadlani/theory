@@ -2,7 +2,7 @@
   TDLean.Constructive.CxLowFK -- **F11 (Selberg): the lower bound for `∫|Re F_K|`**.
 
   Pointwise on `[T_l+1, T]` (`Cx.low_FK_pt`): `|Re F_K(t)| ≥ ¼κ₀‖G₃(t)‖ − (ε₁ + B_φE_mε₂ + ½κ₀B_φE_z)`, from `Cx.pt_wire`
-  (through `Cx.FKt_Fsum`), Stirling at height `y` (`Cx.kappa_lb`, `κ₀ = E₁^{−n_G}e^{−(¼log(T+1)+½)}`), and the ζ-head
+  (through `Cx.FKt_Fsum`), Stirling at height `y` (`Cx.kappa_lb`, `κ₀ = G^{−1}e^{−(¼log(T+1)+½)}`, `G = kapG = 8` since W716), and the ζ-head
   (`Cx.zhead_err`, error `E_z`). Integrated with the first moment (`Cx.low_int`):
   **`∫ₚ^q|Re F_K| ≥ ¼κ₀(x₀y₀²(q−p) − 8Σ|x|(Σ|y|)²) − ε(q−p)`** (`Cx.low_FK`).
 
@@ -20,7 +20,7 @@ namespace Cx
 
 /-- Stirling's `κ₀` at height `T`. -/
 abbrev kap0 (T : Nat) : R :=
-  R.ofQ (invSucc (E1 ^ nG (rhoK 1 * 2 + 2) (KAg Z0) - 1)) * R.exp (-(R.ofQ (invSucc 3) * R.lnat T + R.ofQ (invSucc 1)))
+  R.ofQ (invSucc (kapG - 1)) * R.exp (-(R.ofQ (invSucc 3) * R.lnat T + R.ofQ (invSucc 1)))
 
 /-- The ζ-head error. -/
 abbrev zhE (Tl Tu N0 M : Nat) : R :=

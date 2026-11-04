@@ -9,6 +9,7 @@
 -/
 import TDLean.Constructive.CxFk
 import TDLean.Constructive.CxGamLine
+import TDLean.Constructive.CxGamSharp
 
 namespace TDLean.Constructive
 
@@ -52,14 +53,14 @@ theorem rs_grid {f : R → Cx} {M : Nat} {ω : Nat → Nat} (hf : UCI f M ω) (h
       (R.le_trans I1 (R.le_of_eqv (R.ofQ_eqv (Q.mul_respects (Q.eqv_refl _) hlen))))))
 
 /-- **Stirling at height `y` near `π/2`**: for `0 ≤ t ≤ T`, `π/2 − y ≤ 1/(T+1)`:
-  `e^{ty/2}‖π^{−w}Γ(w)‖ ≥ E₁^{−n_G}·e^{−(¼log(T+1) + ½)}`. -/
+  `e^{ty/2}‖π^{−w}Γ(w)‖ ≥ G^{−1}·e^{−(¼log(T+1) + ½)}`, `G = kapG = 8` (W716, via `Cx.zgam_norm8`). -/
 theorem kappa_lb {t : R} {T : Nat} (ht0 : R.Le (R.ofQ 0) t) (ht : R.Le t (R.ofQ (mq T)))
     (hZ : R.Le (R.ofQ (mq Z0)) (norm (wLine t))) {y : Q} (hy : R.Le R.piHalf (R.ofQ y + R.ofQ (invSucc T))) :
-    R.Le (R.ofQ (invSucc (E1 ^ nG (rhoK 1 * 2 + 2) (KAg Z0) - 1)) * R.exp (-(R.ofQ (invSucc 3) * R.lnat T + R.ofQ (invSucc 1))))
+    R.Le (R.ofQ (invSucc (kapG - 1)) * R.exp (-(R.ofQ (invSucc 3) * R.lnat T + R.ofQ (invSucc 1))))
       (R.exp (R.ofQ (invSucc 1) * t * R.ofQ y) * norm (zGam t)) := by
   have habs : R.Eqv (R.abs t) t := R.abs_of_nonneg ht0
-  have hZG := zgam_norm t (R.le_of_eqv_of_le habs ht) hZ
-  have hc0 : R.Le (R.ofQ 0) (R.ofQ (invSucc (E1 ^ nG (rhoK 1 * 2 + 2) (KAg Z0) - 1))) := R.ofQ_le (invSucc_nonneg _)
+  have hZG := zgam_norm8 t ht0 ht (wLine_im47 ht0 hZ)
+  have hc0 : R.Le (R.ofQ 0) (R.ofQ (invSucc (kapG - 1))) := R.ofQ_le (invSucc_nonneg _)
   -- `π/2·t ≤ y t + 1`
   have h1 : R.Le (R.piHalf * t) (R.ofQ y * t + R.ofQ 1) := by
     refine R.le_trans (R.mul_le_mul_nonneg hy ht0) ?_
@@ -77,7 +78,7 @@ theorem kappa_lb {t : R} {T : Nat} (ht0 : R.Le (R.ofQ 0) t) (ht : R.Le t (R.ofQ 
   refine R.le_trans (R.mul_le_mul_left' hc0 (R.exp_mono hexp)) (R.le_trans (R.le_of_eqv ?_)
     (R.mul_le_mul_left' (R.exp_nonneg _) hZG))
   refine R.eqv_trans (R.mul_respects (R.eqv_refl _) (R.exp_add _ _)) ?_
-  exact RE.eqv [R.ofQ (invSucc (E1 ^ nG (rhoK 1 * 2 + 2) (KAg Z0) - 1)), R.exp (R.ofQ (invSucc 1) * t * R.ofQ y),
+  exact RE.eqv [R.ofQ (invSucc (kapG - 1)), R.exp (R.ofQ (invSucc 1) * t * R.ofQ y),
       R.exp (-(R.ofQ (invSucc 3) * R.lnat T + R.ofQ (invSucc 1) * (R.piHalf * R.abs t)))]
     (e1 := .mul (.var 0) (.mul (.var 1) (.var 2))) (e2 := .mul (.var 1) (.mul (.var 0) (.var 2))) fun _ => by qfm
 

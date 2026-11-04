@@ -1,7 +1,7 @@
 /-
   TDLean.Constructive.CxSelFin3 -- **H5d (Selberg): the balance conditions and the count** (W713).
 
-  On the schedule (W710–W712), with the main-term constant `G = 6^{n_G}` kept abstract (`1 ≤ G ≤ 2^{80i}`) and
+  On the schedule (W710–W712), with the main-term constant `G` kept abstract (`G = 8` since W716, `6^{n_G}` before) (`1 ≤ G ≤ 2^{80i}`) and
   Selberg's condition `2^{52}G²c_S ≤ 2^a`, the remaining hypotheses of `selberg_sched` hold for explicit choices:
   the threshold `θ = 1/(2^{10i+20}Gr)`, `δ_l = θ/2`, the decision indices `kk + 1 = n + 1 = 2^{10i+24}Gr`, the race weights
   `λ = 1/(2^{10i+10}G·24r)` and `ν = 2^{50}Gc_S·2^{−10i}`. All rational comparisons are reduced to natural numbers through
@@ -359,8 +359,8 @@ theorem sel_exp_ge {a k : Nat} (h : 2 ^ k ≤ 2 ^ a) : k ≤ a := by
     omega
   · exact h'
 
-/-- Selberg's main-term constant `G = 6^{n_G}`. -/
-abbrev selG : Nat := E1 ^ nG (rhoK 1 * 2 + 2) (KAg Z0)
+/-- Selberg's main-term constant `G` (`= kapG = 8` since W716, from `Cx.zgam_norm8`). -/
+abbrev selG : Nat := kapG
 
 set_option maxHeartbeats 8000000 in
 /-- **Selberg's positive proportion at the special heights** `T + 1 = 2^{40i}`, `i = 3s` (the first argument `a`
@@ -376,7 +376,7 @@ theorem selberg_count {a r : Nat} (hr : 1 ≤ r) (hsel : 2 ^ 52 * (selG * selG *
   rw [← hGd] at hsel ⊢
   obtain ⟨C, hCd⟩ : ∃ C, C = cSN := ⟨_, rfl⟩
   rw [← hCd] at hsel ⊢
-  have hG : 1 ≤ G := by rw [hGd]; exact Nat.one_le_pow _ _ (Nat.succ_pos _)
+  have hG : 1 ≤ G := by rw [hGd]; decide
   have hC : 1 ≤ C := by rw [hCd]; exact cSN_pos
   obtain ⟨A, hAd⟩ : ∃ A, A = 2 ^ 52 * (G * G * C) := ⟨_, rfl⟩
   rw [← hAd] at hsel
@@ -443,7 +443,7 @@ theorem selberg_count {a r : Nat} (hr : 1 ≤ r) (hsel : 2 ^ 52 * (selG * selG *
   have hy2 : Q.Le (schyq p a r) 2 := Q.le_trans (Q.add_le_add hp2 (Q.neg_le_neg' (invSucc_nonneg _)))
     (by decide : Q.Le (2 + -0) 2)
   -- the main term
-  have hGd' : G = E1 ^ nG (rhoK 1 * 2 + 2) (KAg Z0) := hGd
+  have hGd' : G = kapG := hGd
   have hLo0 := schLo_ge ha hr hs15 hyq0 hy2 (by rw [← hGd', ← hid]; exact hG80)
   have hLo : R.Le (R.ofQ (sfr (schΛ a r) (64 * G * W)))
       (selLo (schT a r) (schN0 a r) (schN a r) (schΛ a r)

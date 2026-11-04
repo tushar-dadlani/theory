@@ -2,7 +2,7 @@
   TDLean.Constructive.CxSelFin1 -- **H5b (Selberg): the main term on the schedule** (W711).
 
   On the schedule of W710, the main term of the race is bounded below by a positive rational multiple of its
-  length: with `q₀ = 6^{−n_G}·2^{−10i}·½ ≤ κ₀` (`kap0_pow_ge`), the first-moment error `64√(N₀+1)(N+1) ≤ Λ/64`
+  length: with `q₀ = G^{−1}·2^{−10i}·½ ≤ κ₀` (`kap0_pow_ge`), the first-moment error `64√(N₀+1)(N+1) ≤ Λ/64`
   (`schX_le`), the ζ-head error `B_φ·zhE ≤ 1/128` (`schZ_le`) and any pointwise error `E ≤ q₀/256`,
   **`Lo ≥ q₀Λ/32`** (`lo_alg`, `schLo_ge`).
 
@@ -435,9 +435,9 @@ theorem schE_le {p : Q} (hyq0 : Q.Le 0 (schyq p a r)) (hy2 : Q.Le (schyq p a r) 
 end E
 
 
-/-- The main-term constant as a real: `q₀ = 6^{−n_G}·2^{−10i}·½`. -/
+/-- The main-term constant as a real: `q₀ = G^{−1}·2^{−10i}·½`, `G = kapG`. -/
 abbrev schq0 (i : Nat) : R :=
-  R.ofQ (invSucc (E1 ^ nG (rhoK 1 * 2 + 2) (KAg Z0) - 1)) * (R.ofQ (q2i (10 * i)) * R.ofQ (invSucc 1))
+  R.ofQ (invSucc (kapG - 1)) * (R.ofQ (q2i (10 * i)) * R.ofQ (invSucc 1))
 
 theorem schq0_nn (i : Nat) : R.Le (R.ofQ 0) (schq0 i) :=
   R.mul_nonneg (R.ofQ_le (invSucc_nonneg _)) (R.mul_nonneg (R.ofQ_le (q2i_nn _)) (R.ofQ_le (invSucc_nonneg _)))
@@ -460,9 +460,9 @@ theorem q2i_le_qG {G i : Nat} (hG1 : 1 ≤ G) (hG : G ≤ 2 ^ (80 * i)) (hi : 1 
   calc ((255 : Int) + 1) * ((G : Int) * ((2 : Int) ^ (10 * i) * (1 + 1))) = 256 * (G * (2 ^ (10 * i) * 2)) := by ring
     _ ≤ 2 ^ (100 * i) := hZ
 
-theorem q2i_le_q0 {i : Nat} (hG : E1 ^ nG (rhoK 1 * 2 + 2) (KAg Z0) ≤ 2 ^ (80 * i)) (hi : 1 ≤ i) :
+theorem q2i_le_q0 {i : Nat} (hG : kapG ≤ 2 ^ (80 * i)) (hi : 1 ≤ i) :
     R.Le (R.ofQ (q2i (100 * i))) (R.ofQ (invSucc 255) * schq0 i) :=
-  q2i_le_qG (Nat.one_le_pow _ _ (by decide)) hG hi
+  q2i_le_qG (by decide) hG hi
 
 section L
 variable {a r : Nat} (ha : 1 ≤ a) (hr : 1 ≤ r) (hs : 15 * r ≤ schS a r)
@@ -470,7 +470,7 @@ variable {a r : Nat} (ha : 1 ≤ a) (hr : 1 ≤ r) (hs : 15 * r ≤ schS a r)
 include ha hr hs in
 /-- **The main term on the schedule**: `Lo ≥ q₀Λ/32`, with the pointwise errors `E` of `schE_le`. -/
 theorem schLo_ge {p : Q} (hyq0 : Q.Le 0 (schyq p a r)) (hy2 : Q.Le (schyq p a r) 2)
-    (hG : E1 ^ nG (rhoK 1 * 2 + 2) (KAg Z0) ≤ 2 ^ (80 * schI a r)) :
+    (hG : kapG ≤ 2 ^ (80 * schI a r)) :
     R.Le (R.ofQ (invSucc 31) * (schq0 (schI a r) * R.ofQ (mq (schΛ a r))))
       (selLo (schT a r) (schN0 a r) (schN a r) (schΛ a r)
         (ptE1 (schA' a r 0 + 1) (schC0 a r) (schU a r 0) (schD a r) (schRb a r) (schc0 a r) (schDt a r 0)

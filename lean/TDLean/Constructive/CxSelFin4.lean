@@ -71,8 +71,7 @@ theorem selberg_interp {k T : Nat} (hk : 120 * (2 ^ 52 * (selG * selG * cSN)) �
   obtain ⟨A, hAd⟩ : ∃ A, A = 2 ^ 52 * (selG * selG * cSN) := ⟨_, rfl⟩
   rw [← hAd] at hk ⊢
   have hA : 1 ≤ A := by
-    rw [hAd]; exact Nat.mul_pos Nat.one_le_two_pow (Nat.mul_pos (Nat.mul_pos (Nat.one_le_pow _ _ (Nat.succ_pos _))
-      (Nat.one_le_pow _ _ (Nat.succ_pos _))) cSN_pos)
+    rw [hAd]; exact Nat.mul_pos Nat.one_le_two_pow (Nat.mul_pos (by decide) cSN_pos)
   obtain ⟨s, m, r, hkd, hm, hr, hAr, hsr⟩ := sel_split2 hA hk
   have hs1 : 1 ≤ s := Nat.le_trans (Nat.mul_le_mul hA hr) hAr
   obtain ⟨p, hp⟩ := sel_pi_approx (8 * schK s r + 7)
