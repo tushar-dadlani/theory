@@ -171,6 +171,23 @@ theorem rcl_prod (M N r : Nat) (τ : Q) (L : List Cx) (x : Cx) :
   eqv_trans (prodLin_filter (fIn M N r τ) x L) (mul_respects (eqv_refl _)
     (eqv_trans (prodLin_filter (inR M N r) x _) (eqv_symm (prodLin_append _ _ x))))
 
+theorem filter_len_split {α : Type} (f : α → Bool) : ∀ L : List α,
+    (L.filter f).length + (L.filter (fun a => !f a)).length = L.length
+  | [] => rfl
+  | a :: L => by
+    have ih := filter_len_split f L
+    unfold List.filter
+    cases f a
+    · show (L.filter f).length + ((L.filter (fun a => !f a)).length + 1) = L.length + 1; omega
+    · show ((L.filter f).length + 1) + (L.filter (fun a => !f a)).length = L.length + 1; omega
+
+theorem rcl_len (M N r : Nat) (τ : Q) (L : List Cx) :
+    (rLi M N r τ L).length + ((rLo M N r τ L).length + (rLf M N r τ L).length) = L.length := by
+  have h1 := filter_len_split (fIn M N r τ) L
+  have h2 := filter_len_split (inR M N r) (L.filter (fun a => !fIn M N r τ a))
+  unfold rLi rLo rLf
+  omega
+
 theorem mem_rLi {M N r : Nat} {τ : Q} {L : List Cx} {a : Cx} (h : a ∈ rLi M N r τ L) :
     a ∈ L ∧ inR M N r a = true ∧ nearB N τ a = true := by
   have h1 := mem_of_mem_filter h
