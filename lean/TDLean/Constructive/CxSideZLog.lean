@@ -67,7 +67,7 @@ theorem R.integral_double {f : R → R} {M M' : Nat} {ω ω' ω2 : Nat → Nat} 
   exact R.mul_respects (R.eqv_refl _) (R.eqv_trans hs he)
 
 /-- `side_zlow_bd` at a chosen line `iy` with the `|ζ|` lower bound `hl` supplied, constants explicit (W685); since W735
-  `K₁ = 8`, `K₀ = 28` by Poisson–Jensen (W737; `17`, `44` in W735, `41` in W736) (`Cx.zeta_logint_atPJ`; `75`, `449` by Jensen before). -/
+  `K₁ = 3`, `K₀ = 24` by Poisson–Jensen and the sharp Euler–Maclaurin bound (W738; `8`, `28` in W737, `17`, `44` in W735, `41` in W736) (`Cx.zeta_logint_atPJ`; `75`, `449` by Jensen before). -/
 theorem side_zlow_at {T : Nat} (hT : 24 ≤ T) {iy : Nat} (hiy : iy ≤ zKc T)
     (hl : ∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) x))) :
     ∀ {h : R → R} {M : Nat} {ωh : Nat → Nat} (hh : R.UCOn h M ωh) (h1 : Q.Le (Q.abs (invSucc 3)) (mq M))
@@ -76,7 +76,7 @@ theorem side_zlow_at {T : Nat} (hT : 24 ≤ T) {iy : Nat} (hiy : iy ≤ zKc T)
         R.Eqv (h (R.ofQ q)) (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T)
           (R.ofQ (qr 2 0) * R.ofQ q))) →
       R.Le (R.abs (R.integral hh h1 h2))
-        (R.ofQ (invSucc 1) * R.ofQ (mq (8 * lg2N (T + 8) + 28) * Q.abs (s17 - invSucc 1))) := by
+        (R.ofQ (invSucc 1) * R.ofQ (mq (3 * lg2N (T + 8) + 24) * Q.abs (s17 - invSucc 1))) := by
   intro h M ωh hh h1 h2 hagree
   obtain ⟨hU, hI⟩ := zeta_logint_atPJ hT hiy hl
   obtain ⟨ω2, hf2⟩ := hU 2
@@ -106,7 +106,7 @@ theorem side_zlow_at {T : Nat} (hT : 24 ≤ T) {iy : Nat} (hiy : iy ≤ zKc T)
     (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) hb))
 
 /-- **`log|ζ|` on the near part of a horizontal side is `O(log T)`**: for any uniformly continuous `h` agreeing at the
-  rational points of `[¼, 17/20]` with `log|ζ(2t + i h_T)|` (the integrand of `Cx.zeta_logint_logJ` at `σ = 2t`; the constant is the Poisson–Jensen one since W735, `8 lg(T + 8) + 28` since W737).
+  rational points of `[¼, 17/20]` with `log|ζ(2t + i h_T)|` (the integrand of `Cx.zeta_logint_logJ` at `σ = 2t`; the constant is the Poisson–Jensen one since W735, `3 lg(T + 8) + 24` since W738).
   Also exports the lower bound `|ζ| ≥ 1/(zLB T + 1)` along the segment at that height (`Cx.zC_line`). -/
 theorem side_zlow_bd : ∃ K1 K0 : Nat, ∀ (T : Nat) (hT : 24 ≤ T), ∃ iy, ∃ hiy : iy ≤ zKc T,
     (∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) x))) ∧
@@ -117,7 +117,7 @@ theorem side_zlow_bd : ∃ K1 K0 : Nat, ∀ (T : Nat) (hT : 24 ≤ T), ∃ iy, �
           (R.ofQ (qr 2 0) * R.ofQ q))) →
       R.Le (R.abs (R.integral hh h1 h2))
         (R.ofQ (invSucc 1) * R.ofQ (mq (K1 * lg2N (T + 8) + K0) * Q.abs (s17 - invSucc 1))) :=
-  ⟨8, 28, fun T hT => by
+  ⟨3, 24, fun T hT => by
     obtain ⟨iy, hiy, hl, -⟩ := zeta_logint T (le24_5 hT)
     exact ⟨iy, hiy, hl, side_zlow_at hT hiy hl⟩⟩
 
