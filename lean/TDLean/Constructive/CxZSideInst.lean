@@ -9,10 +9,10 @@
     `R₁ ∈ [49/20, 5/2]`; the truncation `J`, `w`, `w′` and the sample count `2^m` from `n < 2^n`;
   * the samples `X = X_L′ + X_m + 1 ≤ (T − 1)·2^k`, `k = ⌊25L/8⌋ + 13 − L`, `L = lg(T + 8)` (`Cx.zXk_le`, from
     `Cx.lg_zXs24`);
-  * **`∫_{½}^{17/10} log|ζ(σ + ih)| dσ ≥ −(c + (8/5)(7/10)k)`** (`Cx.zeta_int_loPJ`), `c ≈ 10.4`: about
+  * **`∫_{½}^{17/10} log|ζ(σ + ih)| dσ ≥ −(c + (8/5)(7/10)k)`** (`Cx.zeta_int_loPJ`), `c ≈ 7.22` (`≈ 10.4` before the sharp centre, W736): about
     `−(2.4 L + 25)`; the Jensen route (`Cx.zeta_int_loB`) had `−(2B + K_lo·6/5)` with `B, K_lo` of size `≈ 60 L`;
-  * with the upper side `lg zUB² ≤ 14L + 22` unchanged (`Cx.zeta_int_hi`): **`|∫_{½}^{17/10} log|ζ|| ≤ (17L + 44)·6/5`**
-    (`Cx.zeta_logint_atPJ`; was `(75L + 449)·6/5`, `Cx.zeta_logint_at`).
+  * with the upper side `lg zUB² ≤ 14L + 22` unchanged (`Cx.zeta_int_hi`): **`|∫_{½}^{17/10} log|ζ|| ≤ (17L + 41)·6/5`**
+    (`Cx.zeta_logint_atPJ`; `17L + 44` in W734, was `(75L + 449)·6/5`, `Cx.zeta_logint_at`).
 
   Nothing here uses `Classical.choice`.
 -/
@@ -162,30 +162,37 @@ theorem zeta_int_loPJ
     (by unfold Q.Eqv; decide) (by unfold Q.Eqv; decide) ha' hb' hM1 hM2
   exact R.le_trans key (R.le_of_eqv (R.eqv_trans e1 e2))
 
-/-- The lower side in the form of `Cx.logint_fin`: `−(c + (8/5)(7/10)k) ≥ −(k + 9)·6/5`. -/
-theorem lo_form (k : Nat) :
-    R.Le (-R.ofQ (mq (2 * 0)) + -(R.ofQ (mq (k + 9)) * R.ofQ (s17 + -invSucc 1)))
+/-- The lower side in the form of `Cx.logint_fin`: `−(c + (8/5)(7/10)k) ≥ −(k + 6)·6/5` for `k ≥ 13` (`k + 9` before
+  W736). -/
+theorem lo_form (k : Nat) (hk : 13 ≤ k) :
+    R.Le (-R.ofQ (mq (2 * 0)) + -(R.ofQ (mq (k + 6)) * R.ofQ (s17 + -invSucc 1)))
       (-(R.ofQ cZS + R.ofQ (mq 8 * invSucc 4) * (R.ofQ (mq k) * R.ofQ L2q))) := by
+  obtain ⟨k, rfl⟩ : ∃ k', k = k' + 13 := ⟨k - 13, by omega⟩
   have h0 : R.Le (R.ofQ 0) (R.ofQ (mq k)) := R.ofQ_le (ofInt_nonneg _)
   have X1 := R.mul_nonneg (R.ofQ_le (by unfold Q.Le mq ofInt invSucc s17; decide :
     Q.Le 0 (s17 + -invSucc 1 + -(mq 8 * invSucc 4 * L2q)))) h0
-  have X2 : R.Le (R.ofQ 0) (R.ofQ (mq 9 * (s17 + -invSucc 1) + -cZS)) := R.ofQ_le (by unfold Q.Le; decide)
-  have ek : R.Eqv (R.ofQ (mq (k + 9))) (R.ofQ (mq k) + R.ofQ (mq 9)) :=
-    RE.eqv [] (e1 := .const (mq (k + 9))) (e2 := .add (.const (mq k)) (.const (mq 9))) fun v => by qringc
-  refine R.le_trans (R.le_of_eqv (R.add_respects (R.eqv_refl _) (R.neg_respects (R.mul_respects ek (R.eqv_refl _))))) ?_
+  have X2 : R.Le (R.ofQ 0) (R.ofQ (mq 19 * (s17 + -invSucc 1) + -(cZS + mq 8 * invSucc 4 * (mq 13 * L2q)))) :=
+    R.ofQ_le (by unfold Q.Le; decide)
+  have ek : R.Eqv (R.ofQ (mq (k + 13 + 6))) (R.ofQ (mq k) + R.ofQ (mq 19)) :=
+    RE.eqv [] (e1 := .const (mq (k + 13 + 6))) (e2 := .add (.const (mq k)) (.const (mq 19))) fun v => by qringc
+  have ek2 : R.Eqv (R.ofQ (mq (k + 13))) (R.ofQ (mq k) + R.ofQ (mq 13)) :=
+    RE.eqv [] (e1 := .const (mq (k + 13))) (e2 := .add (.const (mq k)) (.const (mq 13))) fun v => by qringc
+  refine R.le_trans (R.le_of_eqv (R.add_respects (R.eqv_refl _) (R.neg_respects (R.mul_respects ek (R.eqv_refl _)))))
+    (R.le_of_le_of_eqv ?_ (R.neg_respects (R.add_respects (R.eqv_refl _) (R.mul_respects (R.eqv_refl _)
+      (R.mul_respects (R.eqv_symm ek2) (R.eqv_refl _))))))
   refine R.le_of_sub_nonneg (R.le_of_le_of_eqv (R.add_nn X1 X2) ?_)
   exact RE.eqv [R.ofQ (mq k)] (e1 := .add (.mul (.const (s17 + -invSucc 1 + -(mq 8 * invSucc 4 * L2q))) (.var 0))
-      (.const (mq 9 * (s17 + -invSucc 1) + -cZS)))
-    (e2 := .add (.neg (.add (.const cZS) (.mul (.const (mq 8 * invSucc 4)) (.mul (.var 0) (.const L2q)))))
-      (.neg (.add (.neg (.const (mq (2 * 0)))) (.neg (.mul (.add (.var 0) (.const (mq 9))) (.add (.const s17) (.neg (.const (invSucc 1)))))))))
+      (.const (mq 19 * (s17 + -invSucc 1) + -(cZS + mq 8 * invSucc 4 * (mq 13 * L2q)))))
+    (e2 := .add (.neg (.add (.const cZS) (.mul (.const (mq 8 * invSucc 4)) (.mul (.add (.var 0) (.const (mq 13))) (.const L2q)))))
+      (.neg (.add (.neg (.const (mq (2 * 0)))) (.neg (.mul (.add (.var 0) (.const (mq 19))) (.add (.const s17) (.neg (.const (invSucc 1)))))))))
     fun v => by
       simp only [RE.ev]; generalize cZS = c; generalize L2q = l; generalize s17 = σ
       unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
       push_cast; ring
 
-/-- `lg zUB² + (k + 9) ≤ 17L + 44`. -/
+/-- `lg zUB² + (k + 6) ≤ 17L + 41`. -/
 theorem zKPJ_spec (T : Nat) :
-    lg2N (zUB T * zUB T) + 2 * 0 + (zkX T + 9) ≤ 17 * lg2N (T + 8) + 44 := by
+    lg2N (zUB T * zUB T) + 2 * 0 + (zkX T + 6) ≤ 17 * lg2N (T + 8) + 41 := by
   have hU := lg_zUB7 T
   unfold zkX
   have : 25 * lg2N (T + 8) / 8 ≤ 4 * lg2N (T + 8) := by omega
@@ -193,17 +200,17 @@ theorem zKPJ_spec (T : Nat) :
 
 end Line
 
-/-- **`|∫ log|ζ|| ≤ (17 lg(T + 8) + 44)(17/10 − ½)`** on a line of `Cx.zC_line` (W734; was `75 lg(T + 8) + 449`,
+/-- **`|∫ log|ζ|| ≤ (17 lg(T + 8) + 41)(17/10 − ½)`** on a line of `Cx.zC_line` (W734, `+ 44` until W736; was `75 lg(T + 8) + 449`,
   `Cx.zeta_logint_at`): the lower side by Poisson–Jensen (`Cx.zeta_int_loPJ`), the upper side `lg zUB²` as before. -/
 theorem zeta_logint_atPJ {T : Nat} (hT : 24 ≤ T) {iy : Nat} (hiy : iy ≤ zKc T)
     (hl : ∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) x))) :
     (∀ M, ∃ ω, R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T)) M ω) ∧
     ∀ {M : Nat} (hM1 : Q.Le (Q.abs (invSucc 1)) (mq M)) (hM2 : Q.Le (Q.abs s17) (mq M)) {ω : Nat → Nat}
       (hU : R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T)) M ω),
-      R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (17 * lg2N (T + 8) + 44) * Q.abs (s17 - invSucc 1))) :=
+      R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (17 * lg2N (T + 8) + 41) * Q.abs (s17 - invSucc 1))) :=
   ⟨fun M => ⟨_, logAbsU_ucOn hl (fun x => zseg_upper (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) x)
       (zseg_uc (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) M⟩,
-    fun {M} hM1 hM2 {ω} hU' => logint_fin (R.le_trans (lo_form (zkX T)) (zeta_int_loPJ hT hiy hl hM1 hM2 hU'))
+    fun {M} hM1 hM2 {ω} hU' => logint_fin (R.le_trans (lo_form (zkX T) (by unfold zkX; omega)) (zeta_int_loPJ hT hiy hl hM1 hM2 hU'))
       (zeta_int_hi (le24_5 hT) hiy hl hM1 hM2 hU') (zKPJ_spec T)⟩
 
 end Cx

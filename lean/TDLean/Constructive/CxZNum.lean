@@ -7,7 +7,7 @@
     `Cx.exp_pw_ge`): upper and lower bounds of `exp` at rationals;
   * the weights: **`e^{2·23/20} ≤ (640/617)^{64} ≤ 10.41`** (`Cx.exp_l0`, the inner weight `ℓ₀ = 23/20`),
     `e^{2·47/50} ≥ 25/4` (`Cx.exp_LR`, `L_R = 47/50 ≥ log 5/2`), `e^{2/15} ≥ (17/16)²` (`Cx.exp_Ll`),
-    `log(3/5) ≥ −13/25` (`Cx.log35`), `e^{36/5} ≥ 1300` (`Cx.exp_c1`), `e^{13/100} ≥ (9/8)(1 + 1/529)` (`Cx.exp_c2`),
+    `log(3/5) ≥ −13/25` (`Cx.log35`), `e^{49/10} ≥ 130` (`Cx.exp_c1`; `e^{36/5} ≥ 1300` before W736), `e^{13/100} ≥ (9/8)(1 + 1/529)` (`Cx.exp_c2`),
     `e^{7/10} ≥ 2` (`Cx.exp_L2`);
   * the kernel on the symmetric segment: `β^{n} − (−β)^{n} ∈ {0, 2βⁿ}` (`Cx.qpw_neg`), so the coefficients of
     `Cx.segc` are `0 ≤ c_k ≤ 2β (qi β)^k`, and **`Re H_j[c] ≤ (4/5)/2^m`** for `qi β ≤ 1/4`, `β ≤ 3/5`
@@ -80,8 +80,8 @@ theorem exp_pw_ge {y : Q} (hy : Q.Le 0 y) (k : Nat) :
 abbrev l0q : Q := mq 23 * invSucc 19
 /-- `L_R = 47/50`. -/
 abbrev LRq : Q := mq 47 * invSucc 49
-/-- `c₁ = 18/5`. -/
-abbrev c1q : Q := mq 18 * invSucc 4
+/-- `c₁ = 49/20` (`18/5` before W736). -/
+abbrev c1q : Q := mq 49 * invSucc 19
 /-- `c₂ = 13/200`. -/
 abbrev c2q : Q := mq 13 * invSucc 199
 /-- `L₂ = 7/10 ≥ log 2`. -/
@@ -132,20 +132,19 @@ theorem log35 {c : Nat} (hc : Q.Le (invSucc c) (mq 3 * invSucc 4)) :
     (e2 := .neg (.const (mq 13 * invSucc 24))) fun v => Q.eqv_refl _))) (expn_le_inv (by unfold mq ofInt invSucc; decide) h2 ?_)
   unfold Q.Le mq ofInt invSucc; decide
 
-/-- **`e^{2c₁} ≥ 1300`** (`e ≥ 2.718`, `e^{1/5} ≥ 6/5`). -/
-theorem exp_c1 : R.Le (R.ofQ (mq 1300)) (R.exp (R.ofQ c1q + R.ofQ c1q)) := by
-  have h7 : R.Le (R.ofQ (TDLean.Constructive.qpw (mq 2718 * invSucc 999) 7)) (R.exp (R.ofQ (mq 7))) :=
-    R.le_trans (R.le_of_eqv (R.eqv_symm (pw_ofQc _ 7))) (R.le_trans (R.pw_mono (R.ofQ_le (by unfold Q.Le mq ofInt invSucc; decide))
-      exp1_ge 7) (R.le_of_eqv (R.eqv_trans (R.pw_exp _ 7) (R.exp_respects (RE.eqv [] (e1 := .mul (.const (mq 7)) (.const 1))
-        (e2 := .const (mq 7)) fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; decide)))))
-  have h5 : R.Le (R.ofQ (1 + invSucc 4)) (R.exp (R.ofQ (invSucc 4))) :=
-    R.le_trans (R.le_of_eqv (R.eqv_symm R.ofQ_add)) (R.one_add_le_exp (R.ofQ_le (invSucc_nonneg 4)))
-  have h := rmul_le2 h7 h5 (R.exp_nonneg _) (R.ofQ_le (by unfold Q.Le invSucc; decide))
+/-- **`e^{2c₁} ≥ 130`** (`e ≥ 2.718`, `e^{9/10} ≥ (1 + 9/640)^{64}`; `1300` with `c₁ = 18/5` before W736). -/
+theorem exp_c1 : R.Le (R.ofQ (mq 130)) (R.exp (R.ofQ c1q + R.ofQ c1q)) := by
+  have h4 : R.Le (R.ofQ (TDLean.Constructive.qpw (mq 2718 * invSucc 999) 4)) (R.exp (R.ofQ (mq 4))) :=
+    R.le_trans (R.le_of_eqv (R.eqv_symm (pw_ofQc _ 4))) (R.le_trans (R.pw_mono (R.ofQ_le (by unfold Q.Le mq ofInt invSucc; decide))
+      exp1_ge 4) (R.le_of_eqv (R.eqv_trans (R.pw_exp _ 4) (R.exp_respects (RE.eqv [] (e1 := .mul (.const (mq 4)) (.const 1))
+        (e2 := .const (mq 4)) fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; decide)))))
+  have h9 := exp_pw_ge (y := mq 9 * invSucc 639) (by unfold Q.Le mq ofInt invSucc; decide) 64
+  have h := rmul_le2 h4 h9 (R.exp_nonneg _) (R.ofQ_le (by unfold Q.Le mq ofInt invSucc; decide))
   refine R.le_trans (R.ofQ_le (by unfold Q.Le mq ofInt invSucc; decide :
-    Q.Le (mq 1300) (TDLean.Constructive.qpw (mq 2718 * invSucc 999) 7 * (1 + invSucc 4))))
+    Q.Le (mq 130) (TDLean.Constructive.qpw (mq 2718 * invSucc 999) 4 * TDLean.Constructive.qpw (1 + mq 9 * invSucc 639) 64)))
     (R.le_trans (R.le_of_eqv (R.eqv_symm (ofQ_mulE _ _))) (R.le_trans h (R.le_of_eqv ?_)))
   refine R.eqv_trans (R.eqv_symm (R.exp_add _ _)) (R.exp_respects ?_)
-  exact RE.eqv [] (e1 := .add (.const (mq 7)) (.const (invSucc 4))) (e2 := .add (.const c1q) (.const c1q))
+  exact RE.eqv [] (e1 := .add (.const (mq 4)) (.const (mq 64 * (mq 9 * invSucc 639)))) (e2 := .add (.const c1q) (.const c1q))
     fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; decide
 
 /-- `e^{2c₂} ≥ (9/8)(1 + 1/529)`. -/

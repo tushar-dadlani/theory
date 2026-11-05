@@ -4,10 +4,10 @@
 
   `Cx.pj_side` with every parameter fixed: segment `[−3/5, 3/5]`, circle `R₁ = r/K ∈ [49/20, 5/2]` from
   `Cx.rad_pig`, inner threshold `τ = 57/100`, `N D = 8/5`, `ℓ₀ = 23/20`, `L_R = 47/50`, all truncation errors `1/16`
-  (`η = 1/14`). For a monic model `p = Π (u − a)` with `|κ p| ≤ X` at the samples, `|κ p(0)|² ≥ h²/1300`, every root at
+  (`η = 1/14`). For a monic model `p = Π (u − a)` with `|κ p| ≤ X` at the samples, `|κ p(0)|² ≥ h²/130` (`h²/1300` before W736), every root at
   distance `≥ ρ` from the segment, and any `g` dominating `log|p|` on the segment up to `L_c`
   (`e^{2L_c} ≥ (K_η + 1)²(9/8)(h² + 1)`), **`∫_{−3/5}^{3/5} g(x + 11/10) dx ≥ −(c_PJ + (8/5)(7/10) k)`** with
-  `X ≤ h 2^k` (`Cx.pj_core`), `c_PJ = (14/5)(18/5) + (8/5)/14 + (6/5)(2/14) + (6/5)(13/200) ≈ 10.4` (`Cx.cZS`).
+  `X ≤ h 2^k` (`Cx.pj_core`), `c_PJ = (14/5)(49/20) + (8/5)/14 + (6/5)(2/14) + (6/5)(13/200) ≈ 7.22` (`≈ 10.4` with `18/5` before W736) (`Cx.cZS`).
   The `log(K_η + 1)` and `log h` of the centre, the samples and the domination cancel exactly (`W = ℓ + N D`).
   * `R₁ = (s + 2)/K ∈ [49/20, 5/2]`, `1/R₁ = K/(s + 2)`, `1/R₁² ≤ (20/49)²` (`Cx.rR1_ge`, `Cx.rR1_le`, `Cx.rR1_qi`,
     `Cx.rqi_beta`, `Cx.riR_le`); inner roots `|a|² ≤ τ + 1/401`, `|Re a| ≤ 19/25`, outer `|a|² ≥ τ − 1/401`
@@ -185,12 +185,12 @@ theorem ub_samp {Kη X kX : Nat} {h : Q} (hh : Q.Le (mq 23) h) (hX : Q.Le (mq X)
       (.mul (.mul (.var 0) (.var 1)) (.mul (.var 0) (.var 1))))
     (e2 := .mul (.const (mq ((Kη + 1) * (Kη + 1)))) (.mul (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1)))) fun v => by qringc
 
-/-- **The centre**: `e^{2P₀} ≤ |p(0)|²`, `P₀ = log(K_η + 1) + log h − 18/5`, from `|κ p(0)|² ≥ h²/1300`. -/
+/-- **The centre**: `e^{2P₀} ≤ |p(0)|²`, `P₀ = log(K_η + 1) + log h − 49/20`, from `|κ p(0)|² ≥ h²/130`. -/
 theorem p0_cen {Kη : Nat} {h : Q} (hh : Q.Le (mq 23) h) {P : Cx}
-    (hP : R.Le (R.ofQ h * R.ofQ h * R.ofQ (invSucc 1299)) (normSq (ofR (R.ofQ (invSucc Kη)) * P))) :
+    (hP : R.Le (R.ofQ h * R.ofQ h * R.ofQ (invSucc 129)) (normSq (ofR (R.ofQ (invSucc Kη)) * P))) :
     R.Le (R.exp ((zLk Kη + zLh hh + -R.ofQ c1q) + (zLk Kη + zLh hh + -R.ofQ c1q))) (normSq P) := by
   have e1 := normSq_eta Kη P
-  have hc := expn_le_inv (x := R.ofQ c1q + R.ofQ c1q) (L := mq 1300) (by decide) exp_c1 (u := invSucc 1299)
+  have hc := expn_le_inv (x := R.ofQ c1q + R.ofQ c1q) (L := mq 130) (by decide) exp_c1 (u := invSucc 129)
     (by unfold Q.Le mq ofInt invSucc; decide)
   have eU : R.Eqv (R.exp ((zLk Kη + zLh hh + -R.ofQ c1q) + (zLk Kη + zLh hh + -R.ofQ c1q)))
       (R.exp (zLk Kη + zLk Kη) * (R.exp (zLh hh + zLh hh) * R.exp (-(R.ofQ c1q + R.ofQ c1q)))) := by
@@ -247,7 +247,7 @@ theorem pj_core {p roots : List Cx} (hp : ∀ x, Eqv (peval p x) (prodLin roots 
     {Kη X kX : Nat} {h : Q} (hh : Q.Le (mq 23) h) (hX : Q.Le (mq X) (h * mq (2 ^ kX)))
     (hU : ∀ j, j < 2 ^ m → R.Le (norm (ofR (R.ofQ (invSucc Kη)) * peval p (ofR (R.ofQ (rR1 s K)) * pow (ωm m) j)))
       (R.ofQ (mq X)))
-    (hc0 : R.Le (R.ofQ h * R.ofQ h * R.ofQ (invSucc 1299)) (normSq (ofR (R.ofQ (invSucc Kη)) * peval p (ofR (R.ofQ 0)))))
+    (hc0 : R.Le (R.ofQ h * R.ofQ h * R.ofQ (invSucc 129)) (normSq (ofR (R.ofQ (invSucc Kη)) * peval p (ofR (R.ofQ 0)))))
     {Ms : Nat} (hMs : 32 ≤ Ms)
     (hsep : ∀ a, a ∈ roots → ∀ t : Q, Q.Le (-βq) t → Q.Le t βq →
       R.Le (R.ofQ (invSucc Ms) * R.ofQ (invSucc Ms)) (normSq (ofR (R.ofQ t) + -a)))

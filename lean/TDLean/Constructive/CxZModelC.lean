@@ -8,8 +8,8 @@
     (`Cx.zpH`), for any rational height `|h − T| ≤ 1/4`, `T ≥ 24`;
   * the box `‖v‖ ≤ 4`, `Re v ≥ −5/2` (`Cx.zboxH`): every condition of `Cx.zeta_taylor` (`Re(c + v) ≥ −7/5`);
   * **`‖(s − 1)ζ_E(s) − κ p(s − c)‖ ≤ 1/A`** there (`Cx.zmodelH`);
-  * the centre without losing the height: `|ζ(c)| ≥ 1/24` (`Cx.zeta_lower` at `Re c = 1 + 1/10`) and `|c − 1| ≥ h`, so
-    **`|(c − 1)ζ(c)|² ≥ h²/1152`** (`Cx.zcentreH`), and **`|κ p(0)|² ≥ h²/1300`** for `A ≥ 26` (`Cx.zmodelH_c0`, by
+  * the centre without losing the height: `|ζ(c)|² ≥ 1/121` (`Cx.zeta_lower_sq` at `Re c = 1 + 1/10`, W736; was `‖ζ‖₁ ≥ 1/24`) and `|c − 1| ≥ h`, so
+    **`|(c − 1)ζ(c)|² ≥ h²/121`** (`Cx.zcentreH`), and **`|κ p(0)|² ≥ h²/130`** for `A ≥ 26` (`Cx.zmodelH_c0`, by
     `α|x + y|² ≤ α(1 + α)|x|² + (1 + α)|y|²` at `α = 1/16`). The Jensen route kept only `‖(c − 1)ζ(c)‖ ≥ 1/(2z_K + 2)`;
     the Poisson–Jensen bound weighs the centre by `W ≈ 2.6`, so the `log h` is needed;
   * the samples `R₁ω^j`, `R₁ ≤ 5/2`: **`‖κ p(R₁ω^j)‖ ≤ X_L′ + X_m + 1`** (`Cx.zmodelH_up`, from `Cx.zsamp_s`, the bound
@@ -18,6 +18,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaJensen
+import TDLean.Constructive.CxZetaLowSq
 
 namespace TDLean.Constructive
 
@@ -173,12 +174,12 @@ theorem zmodelH (z : Nat) {u : Cx} (hu : R.Le (norm u) (R.ofQ (mq 4))) (hre : R.
   exact zErr_le (Nat.le_of_eq (bp_hr _ _)) (bp_hD _ _) (bp_hD2 _ _) (bp_hr1 _ _) (bp_hT5 _ _) (bp_hk _ _) (bp_hKη _ _)
 
 include hT hh1 in
-/-- **The centre, keeping the height**: `|(c − 1)ζ(c)|² ≥ h²/1152` at `c = 11/10 + ih` (`|ζ(c)| ≥ 1/24` by
-  `Cx.zeta_lower` at `Re c = 1 + 1/10`, `|c − 1| ≥ h`). -/
+/-- **The centre, keeping the height**: `|(c − 1)ζ(c)|² ≥ h²/121` at `c = 11/10 + ih` (`|ζ(c)|² ≥ 1/121` by
+  `Cx.zeta_lower_sq` at `Re c = 1 + 1/10`, `|c − 1| ≥ h`; was `h²/1152` before W736). -/
 theorem zcentreH {S N0 K j' : Nat} (hS : R.Le (norm (zcS h + ofR (R.ofQ 0))) (R.ofQ (mq S)))
     (hk : R.Le (R.ofQ (invSucc 0)) (norm (zcS h + ofR (R.ofQ 0) + -ofR (R.ofQ 1))))
     (hD : DBound (fun m => emterm (zcS h + ofR (R.ofQ 0)) (N0 + 1 + m)) K j') :
-    R.Le (R.ofQ h * R.ofQ h * R.ofQ (invSucc 1151))
+    R.Le (R.ofQ h * R.ofQ h * R.ofQ (invSucc ((9 + 2) * (9 + 2) - 1)))
       (normSq ((zcS h + ofR (R.ofQ 0) + -ofR (R.ofQ 1)) * zetaE N0 (zcS h + ofR (R.ofQ 0)) ⟨0, hk⟩ hD)) := by
   have hre : R.Eqv (zcS h + ofR (R.ofQ 0)).re (R.ofQ qC) :=
     RE.eqv [] (e1 := .add (.const qC) (.const 0)) (e2 := .const qC) fun v => by qringc
@@ -188,29 +189,21 @@ theorem zcentreH {S N0 K j' : Nat} (hS : R.Le (norm (zcS h + ofR (R.ofQ 0))) (R.
     (fun _ => rfl) (fun _ => rfl) (by unfold qC Q.Le mq ofInt invSucc; decide)) (R.eqv_symm hre)
   have ez : Eqv (zetaE N0 (zcS h + ofR (R.ofQ 0)) ⟨0, hk⟩ hD) (zeta 9 (zcS h + ofR (R.ofQ 0)) h9) :=
     eqv_trans (eqv_symm (zetaE_eqv_zetaC h0 hS ⟨0, hk⟩ hD)) (eqv_symm (zeta_eqv_zetaC h9 h0 hS ⟨0, hk⟩))
-  have hz := R.le_of_le_of_eqv (zeta_lower h9) (norm_respects (eqv_symm ez))
-  have hz0 := R.ofQ_le (invSucc_nonneg (zK 9))
-  have hns : R.Le (R.ofQ (invSucc 1) * (R.ofQ (invSucc (zK 9)) * R.ofQ (invSucc (zK 9))))
-      (normSq (zetaE N0 (zcS h + ofR (R.ofQ 0)) ⟨0, hk⟩ hD)) :=
-    R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) (rmul_le2 hz hz (R.le_trans hz0 hz) hz0))
-      (normSq_ge_half _)
+  have hns : R.Le (R.ofQ (invSucc ((9 + 2) * (9 + 2) - 1))) (normSq (zetaE N0 (zcS h + ofR (R.ofQ 0)) ⟨0, hk⟩ hD)) :=
+    R.le_of_le_of_eqv (zeta_lower_sq h9) (normSq_respects (eqv_symm ez))
   have hh0 : R.Le (R.ofQ 0) (R.ofQ h) := R.ofQ_le (Q.le_trans (by unfold Q.Le mq ofInt; decide) (zh_ge hT hh1))
   have hc1 : R.Le (R.ofQ h * R.ofQ h) (normSq (zcS h + ofR (R.ofQ 0) + -ofR (R.ofQ 1))) := by
     refine R.le_trans ?_ (im_sq_le _)
     have e : R.Eqv (zcS h + ofR (R.ofQ 0) + -ofR (R.ofQ 1)).im (R.ofQ h) :=
       R.eqv_trans (im_cu1 qC h _) (RE.eqv [] (e1 := .add (.const h) (.const 0)) (e2 := .const h) fun v => by qringc)
     exact R.le_of_eqv (R.mul_respects (R.eqv_symm e) (R.eqv_symm e))
-  refine R.le_trans ?_ (R.le_of_le_of_eqv (rmul_le2 hc1 hns (normSq_nonneg _) (R.mul_nonneg (R.ofQ_le (invSucc_nonneg 1))
-    (R.mul_self_nonneg _))) (R.eqv_symm (normSq_mul (zcS h + ofR (R.ofQ 0) + -ofR (R.ofQ 1))
-      (zetaE N0 (zcS h + ofR (R.ofQ 0)) ⟨0, hk⟩ hD))))
-  exact R.le_of_eqv (RE.eqv [R.ofQ h] (e1 := .mul (.mul (.var 0) (.var 0)) (.const (invSucc 1151)))
-    (e2 := .mul (.mul (.var 0) (.var 0)) (.mul (.const (invSucc 1)) (.mul (.const (invSucc 23)) (.const (invSucc 23)))))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring)
+  exact R.le_of_le_of_eqv (rmul_le2 hc1 hns (normSq_nonneg _) (R.ofQ_le (invSucc_nonneg _)))
+    (R.eqv_symm (normSq_mul (zcS h + ofR (R.ofQ 0) + -ofR (R.ofQ 1)) (zetaE N0 (zcS h + ofR (R.ofQ 0)) ⟨0, hk⟩ hD)))
 
 include hT hh1 hh2 in
-/-- **The model at the centre**: `|κ p(0)|² ≥ h²/1300` for `A ≥ 26`. -/
+/-- **The model at the centre**: `|κ p(0)|² ≥ h²/130` for `A ≥ 26`. -/
 theorem zmodelH_c0 (z : Nat) (hA : 26 ≤ bpA z (T + 6)) :
-    R.Le (R.ofQ h * R.ofQ h * R.ofQ (invSucc 1299))
+    R.Le (R.ofQ h * R.ofQ h * R.ofQ (invSucc 129))
       (normSq (ofR (R.ofQ (invSucc (bpKη z (T + 6)))) * peval (zpH z T h) (ofR (R.ofQ 0)))) := by
   have hu0 : R.Le (norm (ofR (R.ofQ 0))) (R.ofQ (mq 4)) :=
     R.le_of_eqv_of_le (R.eqv_trans (norm_ofR _) (R.abs_of_nonneg (R.le_refl _))) (R.ofQ_le (ofInt_nonneg _))
@@ -244,9 +237,9 @@ theorem zmodelH_c0 (z : Nat) (hA : 26 ≤ bpA z (T + 6)) :
   generalize R.ofQ h * R.ofQ h = H at hH hG ⊢
   -- `0 ≤ X₀ + X₁ + X₂ + X₃ + X₄ = (17/256)(nP − y₀H)`
   refine cancel_qmul (q := invSucc 15 * (1 + invSucc 15)) (by unfold invSucc; decide) (R.le_of_sub_nonneg ?_)
-  have d0 : Q.Le 0 (invSucc 15 * invSucc 1151 + -(invSucc 15 * (1 + invSucc 15) * invSucc 1299)) := by
+  have d0 : Q.Le 0 (invSucc 15 * invSucc 120 + -(invSucc 15 * (1 + invSucc 15) * invSucc 129)) := by
     unfold Q.Le invSucc; decide
-  have X0 : R.Le (R.ofQ 0) (R.ofQ ((invSucc 15 * invSucc 1151 + -(invSucc 15 * (1 + invSucc 15) * invSucc 1299)) * mq 529 +
+  have X0 : R.Le (R.ofQ 0) (R.ofQ ((invSucc 15 * invSucc 120 + -(invSucc 15 * (1 + invSucc 15) * invSucc 129)) * mq 529 +
       -((1 + invSucc 15) * (invSucc 25 * invSucc 25)))) := R.ofQ_le (by unfold Q.Le mq ofInt invSucc; decide)
   have X1 := R.sub_nonneg (R.mul_le_mul_left' (R.ofQ_le d0) hH)
   have X2 := R.sub_nonneg (R.mul_le_mul_left' (R.add_nn (R.ofQ_le (by decide : Q.Le 0 1)) (R.ofQ_le (invSucc_nonneg 15))) hE)
@@ -254,17 +247,17 @@ theorem zmodelH_c0 (z : Nat) (hA : 26 ≤ bpA z (T + 6)) :
   have X4 := R.sub_nonneg hsp'
   refine R.le_of_le_of_eqv (R.add_nn (R.add_nn (R.add_nn (R.add_nn X0 X1) X2) X3) X4) ?_
   exact RE.eqv [H, nP, nE, nG]
-    (e1 := .add (.add (.add (.add (.const ((invSucc 15 * invSucc 1151 + -(invSucc 15 * (1 + invSucc 15) * invSucc 1299)) * mq 529 +
+    (e1 := .add (.add (.add (.add (.const ((invSucc 15 * invSucc 120 + -(invSucc 15 * (1 + invSucc 15) * invSucc 129)) * mq 529 +
       -((1 + invSucc 15) * (invSucc 25 * invSucc 25))))
-      (.add (.mul (.const (invSucc 15 * invSucc 1151 + -(invSucc 15 * (1 + invSucc 15) * invSucc 1299))) (.var 0))
-        (.neg (.mul (.const (invSucc 15 * invSucc 1151 + -(invSucc 15 * (1 + invSucc 15) * invSucc 1299))) (.const (mq 529))))))
+      (.add (.mul (.const (invSucc 15 * invSucc 120 + -(invSucc 15 * (1 + invSucc 15) * invSucc 129))) (.var 0))
+        (.neg (.mul (.const (invSucc 15 * invSucc 120 + -(invSucc 15 * (1 + invSucc 15) * invSucc 129))) (.const (mq 529))))))
       (.add (.mul (.add (.const 1) (.const (invSucc 15))) (.mul (.const (invSucc 25)) (.const (invSucc 25))))
         (.neg (.mul (.add (.const 1) (.const (invSucc 15))) (.var 2)))))
-      (.add (.mul (.const (invSucc 15)) (.var 3)) (.neg (.mul (.const (invSucc 15)) (.mul (.var 0) (.const (invSucc 1151)))))))
+      (.add (.mul (.const (invSucc 15)) (.var 3)) (.neg (.mul (.const (invSucc 15)) (.mul (.var 0) (.const (invSucc 120)))))))
       (.add (.add (.mul (.mul (.const (invSucc 15)) (.add (.const 1) (.const (invSucc 15)))) (.var 1))
         (.mul (.add (.const 1) (.const (invSucc 15))) (.var 2))) (.neg (.mul (.const (invSucc 15)) (.var 3)))))
     (e2 := .add (.mul (.const (invSucc 15 * (1 + invSucc 15))) (.var 1))
-      (.neg (.mul (.const (invSucc 15 * (1 + invSucc 15))) (.mul (.var 0) (.const (invSucc 1299)))))) fun v => by qrc
+      (.neg (.mul (.const (invSucc 15 * (1 + invSucc 15))) (.mul (.var 0) (.const (invSucc 129)))))) fun v => by qrc
 
 include hT hh1 hh2 in
 /-- **The samples**: `‖κ p(R₁ω^j)‖ ≤ X_L′ + X_m + 1` for `0 ≤ R₁ ≤ 5/2`, at any precision `z`. -/

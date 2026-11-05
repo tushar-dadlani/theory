@@ -44,7 +44,7 @@ theorem turing_certify_dec_at {T1 : Nat} (hT1 : 24 ≤ T1) {T2 : Nat} (hT2 : 24 
     (hap : ∀ i j, i < nz → j < nz → i ≠ j → R.Le (R.ofQ (invSucc A)) (norm ((zs i).z + -(zs j).z)))
     {nt : Nat} (hnz : Eqv (windI (xiHolo hM) (2 * (2 * c + 1) + 1 + 1) hM) (c2pi * ofR (R.ofQ (mq nt))))
     (Nf : Int)
-    (hcrit : R.Lt (((((((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T2 + 8) + 44) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T2 + 8) + 44) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8)))) + (((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T1 + 8) + 44) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T1 + 8) + 44) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8))))) +
+    (hcrit : R.Lt (((((((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T2 + 8) + 41) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T2 + 8) + 41) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8)))) + (((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T1 + 8) + 41) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T1 + 8) + 41) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8))))) +
           (R.ofQ r.y2 + -R.ofQ r.y1) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)) + R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
           (((R.abs (R.ofQ r.y2 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) + R.abs (R.ofQ r.y1 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
               (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) * R.ofQ (Q.abs (r.y2 - r.y1))) +
@@ -57,7 +57,7 @@ theorem turing_certify_dec_at {T1 : Nat} (hT1 : 24 ≤ T1) {T2 : Nat} (hT2 : 24 
     h17 h17M hb2 hbB2 (fun hhH _ _ _ hh h1 h2 hag => side_zfar_dec hb2 hbB2 hhH hh h1 h2 (Q.lt_of_lt_of_le (mq_lt_mq (by decide : 8 < Z0)) hZx) hag)
     hyS1 hyS2 hxq hyq hin (A := A) nz hMB zs h0s hap hnz Nf hcrit
 
-/-- **Turing's completeness criterion at heights `T₁ − ¼`, `T₂ − ¼`, decaying far bound**: `K₁ = 17`, `K₀ = 44` (W735), far
+/-- **Turing's completeness criterion at heights `T₁ − ¼`, `T₂ − ¼`, decaying far bound**: `K₁ = 17`, `K₀ = 41` (W736; `44` in W735), far
   terms `179/10 + (x₂ − 8)/8000`. -/
 theorem turing_certify_dec0 {T1 : Nat} (hT1 : 24 ≤ T1) {T2 : Nat} (hT2 : 24 ≤ T2)
     (hl1 : ∀ x, R.Le (R.ofQ (invSucc (zLB T1))) (norm (zseg (zHt T1 0) (T1 + 1) (zHt_ge (le24_5 hT1)) (zHt_abs (le24_5 hT1) (Nat.zero_le (zKc T1))) x)))
@@ -84,7 +84,7 @@ theorem turing_certify_dec0 {T1 : Nat} (hT1 : 24 ≤ T1) {T2 : Nat} (hT2 : 24 �
     (hap : ∀ i j, i < nz → j < nz → i ≠ j → R.Le (R.ofQ (invSucc A)) (norm ((zs i).z + -(zs j).z)))
     {nt : Nat} (hnz : Eqv (windI (xiHolo hM) (2 * (2 * c + 1) + 1 + 1) hM) (c2pi * ofR (R.ofQ (mq nt))))
     (Nf : Int)
-    (hcrit : R.Lt (((((((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T2 + 8) + 44) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T2 + 8) + 44) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8)))) + (((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T1 + 8) + 44) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T1 + 8) + 44) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8))))) +
+    (hcrit : R.Lt (((((((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T2 + 8) + 41) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T2 + 8) + 41) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8)))) + (((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T1 + 8) + 41) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8))) + ((R.ofQ (invSucc 1) * R.ofQ (mq (17 * lg2N (T1 + 8) + 41) * Q.abs (s17 - invSucc 1))) + R.ofQ (qr 179 9 + invSucc 7999 * Q.abs (r.x2 - mq 8))))) +
           (R.ofQ r.y2 + -R.ofQ r.y1) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)) + R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
           (((R.abs (R.ofQ r.y2 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) + R.abs (R.ofQ r.y1 + -R.ofQ r.y2) * (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1)))) +
               (R.ofQ (mq 2) * R.ofQ (mq 2 * invSucc (2 ^ n - 1))) * R.ofQ (Q.abs (r.y2 - r.y1))) +
