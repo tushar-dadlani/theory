@@ -11,13 +11,14 @@
     `Cx.lg_zXs24`);
   * **`∫_{½}^{17/10} log|ζ(σ + ih)| dσ ≥ −(c + (8/5)(7/10)k)`** (`Cx.zeta_int_loPJ`), `c ≈ 7.22` (`≈ 10.4` before the sharp centre, W736): about
     `−(2.4 L + 25)`; the Jensen route (`Cx.zeta_int_loB`) had `−(2B + K_lo·6/5)` with `B, K_lo` of size `≈ 60 L`;
-  * with the upper side `lg zUB² ≤ 14L + 22` unchanged (`Cx.zeta_int_hi`): **`|∫_{½}^{17/10} log|ζ|| ≤ (17L + 41)·6/5`**
-    (`Cx.zeta_logint_atPJ`; `17L + 44` in W734, was `(75L + 449)·6/5`, `Cx.zeta_logint_at`).
+  * with the upper side `⌈(7/10) lg zUB⌉ ≤ (49L + 86)/10` (`Cx.zeta_int_hi7`, W737; `lg zUB² ≤ 14L + 22` by `Cx.zeta_int_hi`
+    before): **`|∫_{½}^{17/10} log|ζ|| ≤ (8L + 28)·6/5`** (`Cx.zeta_logint_atPJ`; `17L + 44` in W734, `17L + 41` in W736, was `(75L + 449)·6/5`, `Cx.zeta_logint_at`).
 
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZSidePJ
 import TDLean.Constructive.CxZetaLogJ
+import TDLean.Constructive.CxZSideHi
 
 namespace TDLean.Constructive
 
@@ -190,28 +191,27 @@ theorem lo_form (k : Nat) (hk : 13 ≤ k) :
       unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
       push_cast; ring
 
-/-- `lg zUB² + (k + 6) ≤ 17L + 41`. -/
+/-- `u + (k + 6) ≤ 8L + 28`, `u = ⌈(7/10) lg zUB⌉` (`lg zUB² + (k + 6) ≤ 17L + 41` before W737). -/
 theorem zKPJ_spec (T : Nat) :
-    lg2N (zUB T * zUB T) + 2 * 0 + (zkX T + 6) ≤ 17 * lg2N (T + 8) + 41 := by
-  have hU := lg_zUB7 T
-  unfold zkX
-  have : 25 * lg2N (T + 8) / 8 ≤ 4 * lg2N (T + 8) := by omega
+    zUu T + 2 * 0 + (zkX T + 6) ≤ 8 * lg2N (T + 8) + 28 := by
+  have hU := lg_zUB1 T
+  unfold zkX zUu
   omega
 
 end Line
 
-/-- **`|∫ log|ζ|| ≤ (17 lg(T + 8) + 41)(17/10 − ½)`** on a line of `Cx.zC_line` (W734, `+ 44` until W736; was `75 lg(T + 8) + 449`,
-  `Cx.zeta_logint_at`): the lower side by Poisson–Jensen (`Cx.zeta_int_loPJ`), the upper side `lg zUB²` as before. -/
+/-- **`|∫ log|ζ|| ≤ (8 lg(T + 8) + 28)(17/10 − ½)`** on a line of `Cx.zC_line` (W737; `17 lg(T + 8) + 44` in W734, `+ 41` in W736; was `75 lg(T + 8) + 449`,
+  `Cx.zeta_logint_at`): the lower side by Poisson–Jensen (`Cx.zeta_int_loPJ`), the upper side `⌈(7/10) lg zUB⌉` (`Cx.zeta_int_hi7`; `lg zUB²` before W737). -/
 theorem zeta_logint_atPJ {T : Nat} (hT : 24 ≤ T) {iy : Nat} (hiy : iy ≤ zKc T)
     (hl : ∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) x))) :
     (∀ M, ∃ ω, R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T)) M ω) ∧
     ∀ {M : Nat} (hM1 : Q.Le (Q.abs (invSucc 1)) (mq M)) (hM2 : Q.Le (Q.abs s17) (mq M)) {ω : Nat → Nat}
       (hU : R.UCOn (logAbsU (zseg (zHt T iy) (T + 1) (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) (zLB T)) M ω),
-      R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (17 * lg2N (T + 8) + 41) * Q.abs (s17 - invSucc 1))) :=
+      R.Le (R.abs (R.integral hU hM1 hM2)) (R.ofQ (mq (8 * lg2N (T + 8) + 28) * Q.abs (s17 - invSucc 1))) :=
   ⟨fun M => ⟨_, logAbsU_ucOn hl (fun x => zseg_upper (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy) x)
       (zseg_uc (zHt_ge (le24_5 hT)) (zHt_abs (le24_5 hT) hiy)) M⟩,
     fun {M} hM1 hM2 {ω} hU' => logint_fin (R.le_trans (lo_form (zkX T) (by unfold zkX; omega)) (zeta_int_loPJ hT hiy hl hM1 hM2 hU'))
-      (zeta_int_hi (le24_5 hT) hiy hl hM1 hM2 hU') (zKPJ_spec T)⟩
+      (zeta_int_hi7 (le24_5 hT) hiy hl hM1 hM2 hU') (zKPJ_spec T)⟩
 
 end Cx
 
