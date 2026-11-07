@@ -1,0 +1,461 @@
+/-
+  TDLean.PureReal.CRectCIF308 -- **H150: the Cauchy integral formula for rectangles, with no axioms at all** (the
+  parts of `TDLean.Constructive.CxRectCIF` the height-308 chain uses).
+
+  For `F` with a derivative on a rectangle `r₀` (one modulus, bounded derivative) and a rational point `p` inside a
+  rectangle `r ⊆ r₀`: **`∮_{∂r} F(z) · kern(z) dz = 2πi F(p)`** (`C.rect_cif`), where `kern = 1/(z − p)` on `∂r`.
+  The rectangle is cut at `p ± ε`: the four pieces away from `p` give `0` by Cauchy's theorem for rectangles
+  (`C.far_zero`, through `C.rect_cauchy`); on the square, `F = F(p) + (F − F(p))`, the winding number is `2πi`
+  (`C.winding_square`, H149) and the rest is `O(ε)` (`C.square_est`).
+
+  * `C.ucs_mul`, `C.ucs_const`, `C.rint_cmul` (`∮ c F = c ∮ F`), `C.rint_congr_bd` (`∮` sees only the boundary),
+    `C.kern_norm_le`, `C.kern_bd_box`, `C.Far` / `C.kern_far` (far from `p` the kernels of any two scales agree).
+  * The scale `E = E₀ + 2 ω(0) + n + 2` is built without `omega` (`C.rcE` and its three inequalities).
+
+  Guards: `TDLean/Audit/PureRealWave190.lean` (every headline: "does not depend on any axioms").
+-/
+import TDLean.PureReal.CWinding308
+
+set_option Elab.async false
+
+namespace TDLean.PureReal
+
+open Q (invSucc)
+open R (qn)
+
+namespace C
+
+/-! ### General lemmas -/
+
+theorem ucs_mul {D : C → Prop} {F G : C → C} {ω1 ω2 : Nat → Nat} {B1 B2 : Nat}
+    (h1 : UCS D F ω1) (h2 : UCS D G ω2) (hB1 : ∀ z, D z → R.Le (n1 (F z)) (R.ofQ (qn B1)))
+    (hB2 : ∀ z, D z → R.Le (n1 (G z)) (R.ofQ (qn B2))) :
+    UCS D (fun z => F z * G z) (fun k => ω1 (B2 * (2 * k + 1 + 1)) + ω2 (B1 * (2 * k + 1 + 1))) := by
+  intro k s t hs ht hst
+  have e1 := h1 _ s t hs ht (R.le_trans hst (R.ofQ_le (Q.invSucc_anti (Nat.le_add_right _ _))))
+  have e2 := h2 _ s t hs ht (R.le_trans hst (R.ofQ_le (Q.invSucc_anti (Nat.le_add_left _ _))))
+  have T1 := R.le_trans (n1_mul_le_of e1 (hB2 s hs)) (R.ofQ_le (Q.le_trans (Q.le_of_eqv (Q.mul_comm _ _))
+    (Q.ofNat_mul_invSucc_le (Nat.le_succ _))))
+  have T2 := R.le_trans (n1_mul_le_of (hB1 t ht) e2) (R.ofQ_le (Q.ofNat_mul_invSucc_le (Nat.le_succ _)))
+  exact R.le_of_eqv_of_le (n1_respects (uci_alg _ _ _ _)) (R.le_trans (n1_add_le _ _)
+    (R.le_trans (R.add_le_add T1 T2) (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (Q.invSucc_double k))))))
+
+/-- `‖kern z‖ ≤ m² ‖z − p‖`. -/
+theorem kern_norm_le (px py : Q) (m : Nat) (z : C) :
+    R.Le (n1 (kern px py m z)) (n1 (z + -ctr px py) * R.ofQ (qn (m * m))) := by
+  change R.Le (R.abs ((z.re + -R.ofQ px) * wK px py m z) +
+    R.abs (-((z.im + -R.ofQ py) * wK px py m z))) _
+  refine R.le_trans (R.add_le_add (R.le_trans (R.le_of_eqv (R.abs_mul_eqv _ _))
+    (R.mul_le_mul_left' (R.abs_nonneg _) (wK_bd px py m z))) (R.le_trans (R.le_of_eqv
+      (R.eqv_trans (R.abs_neg_eqv _) (R.abs_mul_eqv _ _))) (R.mul_le_mul_left' (R.abs_nonneg _)
+        (wK_bd px py m z)))) (R.le_of_eqv ?_)
+  change R.Eqv _ ((R.abs (z.re + -R.ofQ px) + R.abs (z.im + -R.ofQ py)) * R.ofQ (qn (m * m)))
+  exact RE.eqvQ [R.abs (z.re + -R.ofQ px), R.abs (z.im + -R.ofQ py), R.ofQ (qn (m * m))]
+    (e1 := .add (.mul (.var 0) (.var 2)) (.mul (.var 1) (.var 2)))
+    (e2 := .mul (.add (.var 0) (.var 1)) (.var 2)) (by decide +kernel)
+
+/-- `∮` depends only on the boundary. -/
+theorem rint_congr_bd {F G : C → C} {r : Rct} {ω1 ω2 : Nat → Nat} (hF : UCS r.In F ω1)
+    (hG : UCS r.In G ω2) {M1 M2 : Nat} (hM1 : r.Bd M1) (hM2 : r.Bd M2)
+    (eh : ∀ y t, (y = r.y1 ∨ y = r.y2) → Eqv (F (hp y r.x1 r.x2 t)) (G (hp y r.x1 r.x2 t)))
+    (ev : ∀ x t, (x = r.x1 ∨ x = r.x2) → Eqv (F (vp x r.y1 r.y2 t)) (G (vp x r.y1 r.y2 t))) :
+    Eqv (rint F r hF hM1) (rint G r hG hM2) :=
+  add_respects (add_respects (add_respects
+    (intI_congr _ _ _ _ _ _ fun t => eh _ t (Or.inl rfl))
+    (intI_congr _ _ _ _ _ _ fun t => mul_respects (ev _ t (Or.inr rfl)) (eqv_refl _)))
+    (neg_respects (intI_congr _ _ _ _ _ _ fun t => eh _ t (Or.inr rfl))))
+    (neg_respects (intI_congr _ _ _ _ _ _ fun t => mul_respects (ev _ t (Or.inl rfl))
+      (eqv_refl _)))
+
+def cm4L : CE := .add (.add (.add (.mul (.var 0) (.var 1)) (.mul (.var 0) (.var 2))) (.neg (.mul (.var 0) (.var 3))))
+  (.neg (.mul (.var 0) (.var 4)))
+def cm4R : CE := .mul (.var 0) (.add (.add (.add (.var 1) (.var 2)) (.neg (.var 3))) (.neg (.var 4)))
+
+theorem cmul4_alg (c B V T L : C) :
+    Eqv (c * B + c * V + -(c * T) + -(c * L)) (c * (B + V + -T + -L)) := by
+  have h : Eqv (cm4L.toC [c, B, V, T, L]) (cm4R.toC [c, B, V, T, L]) :=
+    CE.eqvQ _ (by decide +kernel) (by decide +kernel)
+  exact h
+
+/-- **`∮ c F = c ∮ F`.** -/
+theorem rint_cmul (c : C) {F : C → C} {r : Rct} {ω ω' : Nat → Nat} (hF : UCS r.In F ω)
+    (hcF : UCS r.In (fun z => c * F z) ω') {M : Nat} (hM : r.Bd M) :
+    Eqv (rint (fun z => c * F z) r hcF hM) (c * rint F r hF hM) := by
+  have hx := Q.le_of_lt' r.hx
+  have hy := Q.le_of_lt' r.hy
+  have uR := vp_uci hcF hx (Q.le_refl _) M
+  have uL := vp_uci hcF (Q.le_refl _) hx M
+  have uR' := uci_congr uR fun t => mul_assoc c (F (vp r.x2 r.y1 r.y2 t)) I
+  have uL' := uci_congr uL fun t => mul_assoc c (F (vp r.x1 r.y1 r.y2 t)) I
+  have eR := eqv_trans (intI_congr uR uR' hM.y1 hM.y2 hM.y1 hM.y2 fun t => mul_assoc _ _ _)
+    (intI_cmul c (vp_uci hF hx (Q.le_refl _) M) uR' hM.y1 hM.y2)
+  have eL := eqv_trans (intI_congr uL uL' hM.y1 hM.y2 hM.y1 hM.y2 fun t => mul_assoc _ _ _)
+    (intI_cmul c (vp_uci hF (Q.le_refl _) hx M) uL' hM.y1 hM.y2)
+  have eB := intI_cmul c (hp_uci hF (Q.le_refl _) hy M) (hp_uci hcF (Q.le_refl _) hy M) hM.x1 hM.x2
+  have eT := intI_cmul c (hp_uci hF hy (Q.le_refl _) M) (hp_uci hcF hy (Q.le_refl _) M) hM.x1 hM.x2
+  exact eqv_trans (add_respects (add_respects (add_respects eB eR) (neg_respects eT))
+    (neg_respects eL)) (cmul4_alg _ _ _ _ _)
+
+/-! ### Points far from `p` -/
+
+/-- `z` is at `ℓ^∞`-distance at least `1/(E+1)` from `p`. -/
+abbrev Far (px py : Q) (E : Nat) (z : C) : Prop :=
+  R.Le (R.ofQ (invSucc E)) (R.abs (z.re + -R.ofQ px)) ∨
+    R.Le (R.ofQ (invSucc E)) (R.abs (z.im + -R.ofQ py))
+
+theorem sq_ge {a : R} {e : Q} (he : Q.Le 0 e) (h : R.Le (R.ofQ e) (R.abs a)) :
+    R.Le (R.ofQ (e * e)) (a * a) :=
+  R.le_trans (R.le_of_eqv (R.eqv_symm (R.ofQ_mulE e e))) (R.le_trans (rmul_le2 h h (R.abs_nonneg a) (R.ofQ_le he))
+    (R.le_of_eqv (R.eqv_trans (R.eqv_symm (R.abs_mul_eqv a a)) (R.abs_of_nonneg' (R.mul_self_nonneg a)))))
+
+theorem sq_one (E : Nat) : Q.Eqv (invSucc 0) (qn ((E + 1) * (E + 1)) * (invSucc E * invSucc E)) := by pring
+
+theorem far_key {E E' : Nat} (hE : E ≤ E') {a b : R} (ha : R.Le (R.ofQ (invSucc E)) (R.abs a)) :
+    R.Le (R.ofQ (invSucc 0)) (R.ofQ (qn ((E' + 1) * (E' + 1))) * (a * a + b * b)) := by
+  have h2 := sq_ge (Q.invSucc_nonneg E') (R.le_trans (R.ofQ_le (Q.invSucc_anti hE)) ha)
+  have h3 : R.Le (a * a) (a * a + b * b) :=
+    R.le_trans (R.le_of_eqv (RE.eqvQ [a * a] (e1 := .var 0) (e2 := .add (.var 0) (.const 0))
+      (by decide +kernel))) (R.add_le_add (R.le_refl _) (R.mul_self_nonneg b))
+  exact R.le_trans (R.le_of_eqv (R.eqv_trans (R.ofQ_eqv (sq_one E')) (R.eqv_symm (R.ofQ_mulE _ _))))
+    (R.mul_le_mul_left' (R.ofQ_le (Q.ofNat_nonneg _)) (R.le_trans h2 h3))
+
+theorem far_dsq {px py : Q} {E E' : Nat} (hE : E ≤ E') {z : C} (h : Far px py E z) :
+    R.Le (R.ofQ (invSucc 0)) (R.ofQ (qn ((E' + 1) * (E' + 1))) * dsq px py z) := by
+  rcases h with h | h
+  · exact far_key hE h
+  · exact R.le_trans (far_key hE h) (R.le_of_eqv (R.mul_respects (R.eqv_refl _)
+      (RE.eqvQ [z.re + -R.ofQ px, z.im + -R.ofQ py]
+        (e1 := .add (.mul (.var 1) (.var 1)) (.mul (.var 0) (.var 0)))
+        (e2 := .add (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1))) (by decide +kernel))))
+
+theorem far_norm {px py : Q} {E : Nat} {z : C} (h : Far px py E z) :
+    R.Le (R.ofQ (invSucc E)) (n1 (z + -ctr px py)) := by
+  change R.Le _ (R.abs (z.re + -R.ofQ px) + R.abs (z.im + -R.ofQ py))
+  rcases h with h | h
+  · exact R.le_trans h (R.le_trans (R.le_of_eqv (RE.eqvQ [R.abs (z.re + -R.ofQ px)]
+      (e1 := .var 0) (e2 := .add (.var 0) (.const 0)) (by decide +kernel)))
+      (R.add_le_add (R.le_refl _) (R.abs_nonneg _)))
+  · exact R.le_trans h (R.le_trans (R.le_of_eqv (RE.eqvQ [R.abs (z.im + -R.ofQ py)]
+      (e1 := .var 0) (e2 := .add (.const 0) (.var 0)) (by decide +kernel)))
+      (R.add_le_add (R.abs_nonneg _) (R.le_refl _)))
+
+/-- On far points, the two kernels agree. -/
+theorem kern_far {px py : Q} {E E' : Nat} (hE : E ≤ E') {z : C} (h : Far px py E z) :
+    Eqv (kern px py (E' + 1) z) (kern px py (E + 1) z) :=
+  eqv_trans (kern_eq_inv (far_dsq hE h) ⟨E, far_norm h⟩)
+    (eqv_symm (kern_eq_inv (far_dsq (Nat.le_refl E) h) ⟨E, far_norm h⟩))
+
+theorem ucs_const (D : C → Prop) (c : C) : UCS D (fun _ => c) (fun k => k) :=
+  fun k _ _ _ _ _ => R.le_trans (R.le_of_eqv (n1_zero_eqv (sub_self_zero c)))
+    (R.ofQ_le (Q.invSucc_nonneg k))
+
+theorem pb_alg (B : Nat) : Q.Eqv (qn B + qn B) (qn (2 * B)) := by pring
+
+theorem pbox_norm {px py : Q} {B : Nat} {z : C} (hz : PBox px py B z) :
+    R.Le (n1 (z + -ctr px py)) (R.ofQ (qn (2 * B))) :=
+  R.le_trans (R.add_le_add hz.1 hz.2) (R.le_of_eqv (RE.eqv []
+    (e1 := .add (.const (qn B)) (.const (qn B))) (e2 := .const (qn (2 * B))) fun _ => pb_alg B))
+
+theorem kb_alg (B m : Nat) : Q.Eqv (qn (2 * B) * qn (m * m)) (qn (2 * B * (m * m))) := by pring
+
+theorem kern_bd_box {px py : Q} {m B : Nat} {z : C} (hz : PBox px py B z) :
+    R.Le (n1 (kern px py m z)) (R.ofQ (qn (2 * B * (m * m)))) :=
+  R.le_trans (kern_norm_le px py m z) (R.le_trans (rmul_le2 (pbox_norm hz) (R.le_refl _)
+    (R.ofQ_le (Q.ofNat_nonneg _)) (R.ofQ_le (Q.ofNat_nonneg _))) (R.le_of_eqv (R.eqv_trans (R.ofQ_mulE _ _)
+      (R.ofQ_eqv (kb_alg B m)))))
+
+section
+variable {F : C → C} (hFe : ∀ {a b : C}, Eqv a b → Eqv (F a) (F b)) {r0 : Rct} {ω : Nat → Nat}
+  (hF : UCS r0.In F ω) {G : (z : C) → r0.In z → C} {ωd : Nat → Nat}
+  (hD : HasDerivOnD r0.In (fun z _ => F z) G ωd) {BF BG : Nat}
+  (hFB : ∀ z, r0.In z → R.Le (n1 (F z)) (R.ofQ (qn BF)))
+  (hGB : ∀ z hz, R.Le (n1 (G z hz)) (R.ofQ (qn BG))) {M : Nat} (hM1 : 1 ≤ M)
+
+include hFe hD hFB hGB hM1 in
+/-- **Rectangles away from `p` contribute `0`.** -/
+theorem far_zero {px py : Q} {E E' : Nat} (hE : E ≤ E') (q : Rct) (sub : ∀ z, q.In z → r0.In z)
+    (hfar : ∀ z, q.In z → Far px py E z) {ωK : Nat → Nat}
+    (hH : UCS q.In (fun z => F z * kern px py (E' + 1) z) ωK) (hMq : q.Bd M) :
+    Eqv (rint (fun z => F z * kern px py (E' + 1) z) q hH hMq) (ofR (R.ofQ 0)) := by
+  have hS := addD (D := q.In) (id_hasDerivOnD q.In) (const_hasDerivOnD q.In (-ctr px py))
+  have hI := invD (F := fun z _ => z + -ctr px py) hS (fun _ _ => bd_add one_le_mq1 zero_le_mq0)
+    (fun z hz => far_norm (hfar z hz))
+  have hK := hasDerivOnD_congr hI (F' := fun z _ => kern px py (E' + 1) z) fun z hz =>
+    eqv_symm (kern_eq_inv (far_dsq hE (hfar z hz)) ⟨E, far_norm (hfar z hz)⟩)
+  have hFd := hasDerivOnD_mono (D' := q.In) (fun z hz => sub z hz) hD
+  have hKb : ∀ z (hz : q.In z), R.Le (n1 (kern px py (E' + 1) z)) (R.ofQ (qn (2 * (E + 1)))) :=
+    fun z hz => R.le_of_eqv_of_le (n1_respects (kern_eq_inv (far_dsq hE (hfar z hz))
+      ⟨E, far_norm (hfar z hz)⟩)) (inv_bdK ⟨E, far_norm (hfar z hz)⟩ rfl)
+  have hM := mulD hFd hK (fun z hz => hFB z (sub z hz)) (fun z hz => hGB z (sub z hz)) hKb
+    (fun z hz => bd_neg (bd_mul (bd_add one_le_mq1 zero_le_mq0)
+      (bd_mul (inv_bdK ⟨E, far_norm (hfar z hz)⟩ rfl) (inv_bdK ⟨E, far_norm (hfar z hz)⟩ rfl))))
+  exact rect_cauchy (F := fun z => F z * kern px py (E' + 1) z)
+    (fun h => mul_respects (hFe h) (kern_respects _ _ _ h)) hH hM hM1 q (fun _ hz => hz) hMq
+
+end
+
+def sp3L : CE := .mul (.var 0) (.var 2)
+def sp3R : CE := .add (.mul (.var 1) (.var 2)) (.mul (.add (.var 0) (.neg (.var 1))) (.var 2))
+
+theorem split3_alg (a b k : C) : Eqv (a * k) (b * k + (a + -b) * k) := by
+  have h : Eqv (sp3L.toC [a, b, k]) (sp3R.toC [a, b, k]) := CE.eqvQ _ (by decide +kernel) (by decide +kernel)
+  exact h
+
+def ccL : CE := .add (.add (.mul (.var 0) (.var 1)) (.var 2)) (.neg (.mul (.var 1) (.var 0)))
+
+theorem cancelc_alg (b c X : C) : Eqv ((b * c + X) + -(c * b)) X := by
+  have h : Eqv (ccL.toC [b, c, X]) ((CE.var 2).toC [b, c, X]) := CE.eqvQ _ (by decide +kernel) (by decide +kernel)
+  exact h
+
+theorem se_alg (BG E : Nat) :
+    Q.Eqv (qn (BG + 1) * (invSucc E + invSucc E) * ((invSucc E + invSucc E) * qn ((E + 1) * (E + 1))))
+      (qn (4 * (BG + 1))) := by pring
+
+section
+variable {F : C → C} (hFe : ∀ {a b : C}, Eqv a b → Eqv (F a) (F b)) {r0 : Rct} {ω : Nat → Nat}
+  (hF : UCS r0.In F ω) {G : (z : C) → r0.In z → C} {ωd : Nat → Nat}
+  (hD : HasDerivOnD r0.In (fun z _ => F z) G ωd) {BF BG : Nat}
+  (hFB : ∀ z, r0.In z → R.Le (n1 (F z)) (R.ofQ (qn BF)))
+  (hGB : ∀ z hz, R.Le (n1 (G z hz)) (R.ofQ (qn BG))) {M : Nat} (hM1 : 1 ≤ M)
+
+include hFe hF hD hFB hGB hM1 in
+/-- **The square estimate**: `‖∮_S F kern − 2πi F(p)‖ ≤ 16 (B' + 1) (|Δx| + |Δy|)`. -/
+theorem square_est {px py : Q} {E Cb : Nat} (subS : ∀ z, (sqR px py E).In z → r0.In z)
+    (hp0 : r0.In (ctr px py)) (hεd : Q.Le (invSucc E + invSucc E) (invSucc (ωd 0)))
+    (hpx : Q.Le (Q.abs px) (qn Cb)) (hpy : Q.Le (Q.abs py) (qn Cb)) (hMS : (sqR px py E).Bd M)
+    {ωK : Nat → Nat} (hH : UCS (sqR px py E).In (fun z => F z * kern px py (E + 1) z) ωK) :
+    R.Le (n1 (rint (fun z => F z * kern px py (E + 1) z) (sqR px py E) hH hMS +
+        -(c2pi * F (ctr px py))))
+      (R.ofQ (qn 4 * qn (4 * (BG + 1)) * (Q.abs ((sqR px py E).x2 - (sqR px py E).x1) +
+        Q.abs ((sqR px py E).y2 - (sqR px py E).y1)))) := by
+  have hK : UCS (sqR px py E).In (kern px py (E + 1)) _ :=
+    (kern_ucs px py (E + 1) 1).mono fun _ hz => sq_box px py E hz
+  have hKb : ∀ z, (sqR px py E).In z →
+      R.Le (n1 (kern px py (E + 1) z)) (R.ofQ (qn (2 * 1 * ((E + 1) * (E + 1))))) :=
+    fun z hz => kern_bd_box (sq_box px py E hz)
+  have hFS := hF.mono subS
+  have hA := ucs_mul (ucs_const _ (F (ctr px py))) hK (fun _ _ => hFB _ hp0) hKb
+  have hErr := ucs_mul (ucs_add hFS (ucs_neg (ucs_const _ (F (ctr px py))))) hK
+    (fun z hz => bd_add (hFB z (subS z hz)) (bd_neg (hFB _ hp0))) hKb
+  have hSum := ucs_add hA hErr
+  have e1 := rint_congr hH hSum hMS hMS fun z _ => split3_alg (F z) (F (ctr px py))
+    (kern px py (E + 1) z)
+  have e2 := rint_add hA hErr hSum hMS
+  have e3 := rint_cmul (F (ctr px py)) hK hA hMS
+  have e4 := winding_square px py E hpx hpy hMS hM1
+  have hE : ∀ z, (sqR px py E).In z → R.Le (n1 ((F z + -F (ctr px py)) * kern px py (E + 1) z))
+      (R.ofQ (qn (4 * (BG + 1)))) := by
+    intro z hz
+    have hn : R.Le (n1 (z + -ctr px py)) (R.ofQ (invSucc E + invSucc E)) :=
+      R.le_trans (R.add_le_add (abs_le_half_width hz.1.1 hz.1.2)
+        (abs_le_half_width hz.2.1 hz.2.2)) (R.le_of_eqv R.ofQ_add)
+    have d := hD 0 (ctr px py) (z + -ctr px py) hp0
+      (Rct.In_respects (eqv_symm (cz_alg _ _)) (subS z hz)) (R.le_trans hn (R.ofQ_le hεd))
+    have dl := diff_le_of_rem (hGB _ hp0) d
+    have hFd : R.Le (n1 (F z + -F (ctr px py)))
+        (R.ofQ (qn (BG + 1)) * n1 (z + -ctr px py)) :=
+      R.le_of_eqv_of_le (n1_respects (add_respects (hFe (eqv_symm (cz_alg _ _)))
+        (eqv_refl _))) dl
+    have hKz := kern_norm_le px py (E + 1) z
+    have hn0 := n1_nonneg (z + -ctr px py)
+    refine R.le_trans (n1_mul_le _ _) (R.le_trans (rmul_le2 hFd hKz
+      (R.ofQ_mul_nonneg (Q.ofNat_nonneg _) hn0) (n1_nonneg _)) ?_)
+    refine R.le_trans (rmul_le2 (R.mul_le_mul_left' (R.ofQ_le (Q.ofNat_nonneg _)) hn)
+      (rmul_le2 hn (R.le_refl _) (R.ofQ_le (Q.add_nonneg (Q.invSucc_nonneg _) (Q.invSucc_nonneg _)))
+        (R.ofQ_le (Q.ofNat_nonneg _)))
+      (R.ofQ_mul_nonneg (Q.ofNat_nonneg _) (R.ofQ_le (Q.add_nonneg (Q.invSucc_nonneg _)
+        (Q.invSucc_nonneg _)))) (R.mul_nonneg hn0 (R.ofQ_le (Q.ofNat_nonneg _)))) ?_
+    exact R.le_of_eqv (RE.eqv []
+      (e1 := .mul (.mul (.const (qn (BG + 1))) (.const (invSucc E + invSucc E)))
+        (.mul (.const (invSucc E + invSucc E)) (.const (qn ((E + 1) * (E + 1))))))
+      (e2 := .const (qn (4 * (BG + 1)))) fun _ => se_alg BG E)
+  have b := rint_bound hErr hMS (Q.ofNat_nonneg _) hE
+  refine R.le_of_eqv_of_le (n1_respects (eqv_trans (add_respects (eqv_trans e1 (eqv_trans e2
+    (add_respects (eqv_trans e3 (mul_respects (eqv_refl _) e4)) (eqv_refl _)))) (eqv_refl _))
+    (cancelc_alg _ _ _))) b
+
+end
+
+theorem Q.add_neg_le {c a b : Q} (h : Q.Le b a) : Q.Le (c + -a) (c + -b) :=
+  Q.add_le_add (Q.le_refl c) (Q.neg_le_neg' h)
+
+theorem frl_alg1 (c e : Q) : Q.Eqv e (c + -(c + -e)) := by pring
+theorem frl_alg2 (c e : Q) : Q.Eqv e ((c + e) + -c) := by pring
+
+theorem far_re_le {x : R} {c e : Q} (h : R.Le x (R.ofQ (c + -e))) :
+    R.Le (R.ofQ e) (R.abs (x + -R.ofQ c)) :=
+  R.le_trans (R.le_trans (R.le_of_eqv (R.eqv_trans (R.ofQ_eqv (frl_alg1 c e)) (RE.eqv []
+    (e1 := .const (c + -(c + -e))) (e2 := .add (.const c) (.neg (.const (c + -e)))) fun _ => Q.eqv_refl' _)))
+    (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg h))
+      (R.le_of_eqv (RE.eqvQ [x, R.ofQ c] (e1 := .add (.var 1) (.neg (.var 0)))
+        (e2 := .neg (.add (.var 0) (.neg (.var 1)))) (by decide +kernel)))))
+    (R.le_trans (R.le_abs_self' _) (R.le_of_eqv (R.abs_neg_eqv _)))
+
+theorem far_re_ge {x : R} {c e : Q} (h : R.Le (R.ofQ (c + e)) x) :
+    R.Le (R.ofQ e) (R.abs (x + -R.ofQ c)) :=
+  R.le_trans (R.le_trans (R.le_of_eqv (R.eqv_trans (R.ofQ_eqv (frl_alg2 c e)) (RE.eqv []
+    (e1 := .const ((c + e) + -c)) (e2 := .add (.const (c + e)) (.neg (.const c))) fun _ => Q.eqv_refl' _)))
+    (R.add_le_add h (R.le_refl _))) (R.le_abs_self' _)
+
+theorem mid_sym (c e : Q) : Q.Eqv (Q.mid (c + -e) (c + e)) c := by
+  show Q.Eqv ((c + -e + (c + e)) * invSucc 1) c
+  pring
+
+theorem ctr_in_sq (px py : Q) (E : Nat) : (sqR px py E).In (ctr px py) :=
+  ⟨⟨R.ofQ_le (Q.le_of_le_of_eqv (Q.le_of_lt (Q.mid_gt (Q.sq_lt px E))) (mid_sym px _)),
+    R.ofQ_le (Q.le_of_eqv_of_le (mid_sym px _) (Q.le_of_lt (Q.mid_lt (Q.sq_lt px E))))⟩,
+   ⟨R.ofQ_le (Q.le_of_le_of_eqv (Q.le_of_lt (Q.mid_gt (Q.sq_lt py E))) (mid_sym py _)),
+    R.ofQ_le (Q.le_of_eqv_of_le (mid_sym py _) (Q.le_of_lt (Q.mid_lt (Q.sq_lt py E))))⟩⟩
+
+theorem eps_alg (BG E : Nat) (px py : Q) :
+    Q.Eqv (qn 4 * qn (4 * (BG + 1)) * ((px + invSucc E + -(px + -invSucc E)) +
+      (py + invSucc E + -(py + -invSucc E)))) (qn (64 * (BG + 1)) * invSucc E) := by pring
+
+theorem eps_bd {E n : Nat} (hn : n ≤ E) (BG : Nat) (px py : Q) :
+    Q.Le (qn 4 * qn (4 * (BG + 1)) * ((px + invSucc E + -(px + -invSucc E)) +
+      (py + invSucc E + -(py + -invSucc E)))) (qn (64 * (BG + 1)) * invSucc n) :=
+  Q.le_trans (Q.le_of_eqv (eps_alg BG E px py))
+    (Q.mul_le_mul (Q.ofNat_nonneg _) (Q.le_refl _) (Q.invSucc_nonneg E) (Q.invSucc_anti hn))
+
+theorem ed_alg (E : Nat) : Q.Eqv (invSucc E + invSucc E) (qn 2 * invSucc E) := by pring
+
+theorem eps_d {E K : Nat} (hE : 2 * (K + 1) ≤ E + 1) : Q.Le (invSucc E + invSucc E) (invSucc K) :=
+  Q.le_trans (Q.le_of_eqv (ed_alg E)) (Q.ofNat_mul_invSucc_le hE)
+
+/-- The scale of the cut, `E₀ + 2 ω(0) + n + 2`. -/
+abbrev rcE (E0 K n : Nat) : Nat := E0 + 2 * K + n + 2
+
+theorem rcE_ge (E0 K n : Nat) : E0 ≤ rcE E0 K n :=
+  Nat.le_trans (Nat.le_add_right E0 (2 * K)) (Nat.le_trans (Nat.le_add_right _ n) (Nat.le_add_right _ 2))
+
+theorem rcE_d (E0 K n : Nat) : 2 * (K + 1) ≤ rcE E0 K n + 1 :=
+  Nat.le_succ_of_le (Nat.le_trans (Nat.add_le_add_right (Nat.le_add_left (2 * K) E0) 2)
+    (Nat.add_le_add_right (Nat.le_add_right (E0 + 2 * K) n) 2))
+
+theorem rcE_n (E0 K n : Nat) : n ≤ rcE E0 K n :=
+  Nat.le_trans (Nat.le_add_left n (E0 + 2 * K)) (Nat.le_add_right _ 2)
+
+theorem rc_alg (X : Q) : Q.Eqv X (0 + X) := by pring
+
+section
+variable {F : C → C} (hFe : ∀ {a b : C}, Eqv a b → Eqv (F a) (F b)) {r0 : Rct} {ω : Nat → Nat}
+  (hF : UCS r0.In F ω) {G : (z : C) → r0.In z → C} {ωd : Nat → Nat}
+  (hD : HasDerivOnD r0.In (fun z _ => F z) G ωd) {BF BG : Nat}
+  (hFB : ∀ z, r0.In z → R.Le (n1 (F z)) (R.ofQ (qn BF)))
+  (hGB : ∀ z hz, R.Le (n1 (G z hz)) (R.ofQ (qn BG))) {M : Nat} (hM1 : 1 ≤ M)
+
+include hFe hF hD hFB hGB hM1 in
+/-- **The Cauchy integral formula for rectangles**: for a rational point `p` inside `r`,
+  `∮_{∂r} F(z) kern(z) dz = 2πi F(p)`, `kern = 1/(z − p)` on `∂r`. -/
+theorem rect_cif {px py : Q} {Cb B E0 : Nat} (hpx : Q.Le (Q.abs px) (qn Cb))
+    (hpy : Q.Le (Q.abs py) (qn Cb)) (r : Rct) (sub : ∀ z, r.In z → r0.In z) (hM : r.Bd M)
+    (hbox : ∀ z, r.In z → PBox px py B z)
+    (hx1 : Q.Lt r.x1 (px + -invSucc E0)) (hx2 : Q.Lt (px + invSucc E0) r.x2)
+    (hy1 : Q.Lt r.y1 (py + -invSucc E0)) (hy2 : Q.Lt (py + invSucc E0) r.y2)
+    {ωH : Nat → Nat} (hH : UCS r.In (fun z => F z * kern px py (E0 + 1) z) ωH) :
+    Eqv (rint (fun z => F z * kern px py (E0 + 1) z) r hH hM) (c2pi * F (ctr px py)) := by
+  refine eqv_of_n1_sub (R.le_of_le_add_small (c := 64 * (BG + 1)) fun n => ?_)
+  have hE0 := rcE_ge E0 (ωd 0) n
+  generalize hEdef : rcE E0 (ωd 0) n = E at hE0
+  have hEd : 2 * (ωd 0 + 1) ≤ E + 1 := hEdef ▸ rcE_d E0 (ωd 0) n
+  have hEn : n ≤ E := hEdef ▸ rcE_n E0 (ωd 0) n
+  have hε := Q.invSucc_anti hE0
+  have c1 : Q.Lt r.x1 (px + -invSucc E) := Q.lt_of_lt_of_le hx1 (Q.add_neg_le hε)
+  have c2 := Q.sq_lt px E
+  have c3 : Q.Lt (px + invSucc E) r.x2 := Q.lt_of_le_of_lt (Q.add_le_add (Q.le_refl _) hε) hx2
+  have d1 : Q.Lt r.y1 (py + -invSucc E) := Q.lt_of_lt_of_le hy1 (Q.add_neg_le hε)
+  have d2 := Q.sq_lt py E
+  have d3 : Q.Lt (py + invSucc E) r.y2 := Q.lt_of_le_of_lt (Q.add_le_add (Q.le_refl _) hε) hy2
+  have c23 : Q.Lt (px + -invSucc E) r.x2 := Q.lt_of_le_of_lt (Q.le_of_lt c2) c3
+  have c12 : Q.Lt r.x1 (px + invSucc E) := Q.lt_of_lt_of_le c1 (Q.le_of_lt c2)
+  have d23 : Q.Lt (py + -invSucc E) r.y2 := Q.lt_of_le_of_lt (Q.le_of_lt d2) d3
+  have d12 : Q.Lt r.y1 (py + invSucc E) := Q.lt_of_lt_of_le d1 (Q.le_of_lt d2)
+  have bx1 := Q.abs_le_between hM.x1 hM.x2 (Q.le_of_lt c1) (Q.le_of_lt c23)
+  have bx2 := Q.abs_le_between hM.x1 hM.x2 (Q.le_of_lt c12) (Q.le_of_lt c3)
+  have by1 := Q.abs_le_between hM.y1 hM.y2 (Q.le_of_lt d1) (Q.le_of_lt d23)
+  have by2 := Q.abs_le_between hM.y1 hM.y2 (Q.le_of_lt d12) (Q.le_of_lt d3)
+  have hHe : ∀ {a b : C}, Eqv a b →
+      Eqv (F a * kern px py (E + 1) a) (F b * kern px py (E + 1) b) :=
+    fun h => mul_respects (hFe h) (kern_respects _ _ _ h)
+  have hHr : UCS r.In (fun z => F z * kern px py (E + 1) z) _ :=
+    ucs_mul (hF.mono sub) ((kern_ucs px py (E + 1) B).mono hbox) (fun z hz => hFB z (sub z hz))
+      (fun z hz => kern_bd_box (hbox z hz))
+  -- the boundary only sees the coarse kernel
+  have e0 := rint_congr_bd hH hHr hM hM
+    (fun y t hy => by
+      rcases hy with rfl | rfl
+      · exact mul_respects (eqv_refl _) (eqv_symm (kern_far hE0
+          (Or.inr (far_re_le (R.ofQ_le (Q.le_of_lt hy1))))))
+      · exact mul_respects (eqv_refl _) (eqv_symm (kern_far hE0
+          (Or.inr (far_re_ge (R.ofQ_le (Q.le_of_lt hy2)))))))
+    (fun x t hx => by
+      rcases hx with rfl | rfl
+      · exact mul_respects (eqv_refl _) (eqv_symm (kern_far hE0
+          (Or.inl (far_re_le (R.ofQ_le (Q.le_of_lt hx1))))))
+      · exact mul_respects (eqv_refl _) (eqv_symm (kern_far hE0
+          (Or.inl (far_re_ge (R.ofQ_le (Q.le_of_lt hx2)))))))
+  -- the cuts
+  have g1 := glueV hHe hHr hM c1 c23 bx1
+  have hR1 : UCS (r.right _ c23).In (fun z => F z * kern px py (E + 1) z) _ :=
+    hHr.mono fun _ hz => right_in (r := r) (h := c23) (Q.le_of_lt c1) hz
+  have g2 := glueV hHe hR1 ⟨bx1, hM.x2, hM.y1, hM.y2⟩ (r := r.right _ c23) c2 c3 bx2
+  have hRM : UCS ((r.right _ c23).left _ c2).In (fun z => F z * kern px py (E + 1) z) _ :=
+    hR1.mono fun _ hz => left_in (r := r.right _ c23) (h := c2) (Q.le_of_lt c3) hz
+  have g3 := glueH hHe hRM ⟨bx1, bx2, hM.y1, hM.y2⟩ (r := (r.right _ c23).left _ c2) d1 d23 by1
+  have hRM1 : UCS (((r.right _ c23).left _ c2).up _ d23).In (fun z => F z * kern px py (E + 1) z) _ :=
+    hRM.mono fun _ hz => up_in (r := (r.right _ c23).left _ c2) (h := d23) (Q.le_of_lt d1) hz
+  have g4 := glueH hHe hRM1 ⟨bx1, bx2, by1, hM.y2⟩ (r := ((r.right _ c23).left _ c2).up _ d23) d2 d3 by2
+  -- the far pieces vanish
+  have z1 := far_zero hFe hD hFB hGB hM1 (Nat.le_refl E) (r.left _ c1)
+    (fun z hz => sub z (left_in (r := r) (h := c1) (Q.le_of_lt c23) hz))
+    (fun z hz => Or.inl (far_re_le hz.1.2))
+    (hHr.mono fun _ hz => left_in (r := r) (h := c1) (Q.le_of_lt c23) hz)
+    ⟨hM.x1, bx1, hM.y1, hM.y2⟩
+  have z2 := far_zero hFe hD hFB hGB hM1 (Nat.le_refl E) ((r.right _ c23).right _ c3)
+    (fun z hz => sub z (right_in (r := r) (h := c23) (Q.le_of_lt c1)
+      (right_in (r := r.right _ c23) (h := c3) (Q.le_of_lt c2) hz)))
+    (fun z hz => Or.inl (far_re_ge hz.1.1))
+    (hR1.mono fun _ hz => right_in (r := r.right _ c23) (h := c3) (Q.le_of_lt c2) hz)
+    ⟨bx2, hM.x2, hM.y1, hM.y2⟩
+  have z3 := far_zero hFe hD hFB hGB hM1 (Nat.le_refl E) (((r.right _ c23).left _ c2).down _ d1)
+    (fun z hz => sub z (right_in (r := r) (h := c23) (Q.le_of_lt c1)
+      (left_in (r := r.right _ c23) (h := c2) (Q.le_of_lt c3) (down_in (r :=
+        (r.right _ c23).left _ c2) (h := d1) (Q.le_of_lt d23) hz))))
+    (fun z hz => Or.inr (far_re_le hz.2.2))
+    (hRM.mono fun _ hz => down_in (r := (r.right _ c23).left _ c2) (h := d1) (Q.le_of_lt d23) hz)
+    ⟨bx1, bx2, hM.y1, by1⟩
+  have z4 := far_zero hFe hD hFB hGB hM1 (Nat.le_refl E) ((((r.right _ c23).left _ c2).up _ d23).up _ d3)
+    (fun z hz => sub z (right_in (r := r) (h := c23) (Q.le_of_lt c1)
+      (left_in (r := r.right _ c23) (h := c2) (Q.le_of_lt c3) (up_in (r := (r.right _ c23).left _ c2)
+        (h := d23) (Q.le_of_lt d1)
+        (up_in (r := ((r.right _ c23).left _ c2).up _ d23) (h := d3) (Q.le_of_lt d2) hz)))))
+    (fun z hz => Or.inr (far_re_ge hz.2.1))
+    (hRM1.mono fun _ hz => up_in (r := ((r.right _ c23).left _ c2).up _ d23) (h := d3) (Q.le_of_lt d2) hz)
+    ⟨bx1, bx2, by2, hM.y2⟩
+  -- the square
+  have subS : ∀ z, (sqR px py E).In z → r0.In z := fun z hz =>
+    sub z (right_in (r := r) (h := c23) (Q.le_of_lt c1)
+      (left_in (r := r.right _ c23) (h := c2) (Q.le_of_lt c3) (up_in (r := (r.right _ c23).left _ c2)
+        (h := d23) (Q.le_of_lt d1)
+        (down_in (r := ((r.right _ c23).left _ c2).up _ d23) (h := d2) (Q.le_of_lt d3) hz))))
+  have sq := square_est hFe hF hD hFB hGB hM1 subS (subS _ (ctr_in_sq px py E))
+    (eps_d (K := ωd 0) hEd) hpx hpy (M := M) ⟨bx1, bx2, by1, by2⟩
+    (hRM1.mono fun _ hz => down_in (r := ((r.right _ c23).left _ c2).up _ d23) (h := d2) (Q.le_of_lt d3) hz)
+  have hM1' := eqv_trans (eqv_symm g4) (eqv_trans (add_respects (eqv_refl _) z4)
+    (eqv_symm (add_zero' _)))
+  have hM' := eqv_trans (eqv_symm g3) (eqv_trans (add_respects z3 hM1') (zero_add' _))
+  have hR1' := eqv_trans (eqv_symm g2) (eqv_trans (add_respects hM' z2) (eqv_symm (add_zero' _)))
+  have chain := eqv_trans (eqv_symm g1) (eqv_trans (add_respects z1 hR1') (zero_add' _))
+  refine R.le_of_eqv_of_le (n1_respects (add_respects (eqv_trans e0 chain) (eqv_refl _)))
+    (R.le_trans sq (R.le_trans (R.ofQ_le ?_) (R.le_of_eqv (R.eqv_trans (R.ofQ_eqv (rc_alg _)) (RE.eqv []
+      (e1 := .const (0 + qn (64 * (BG + 1)) * invSucc n))
+      (e2 := .add (.const 0) (.const (qn (64 * (BG + 1)) * invSucc n))) fun _ => Q.eqv_refl' _)))))
+  exact Q.le_trans (Q.mul_le_mul (Q.mul_nonneg (Q.ofNat_nonneg 4) (Q.ofNat_nonneg _)) (Q.le_refl _)
+    (Q.add_nonneg (Q.abs_nonneg _) (Q.abs_nonneg _)) (Q.add_le_add (abs_side_le (Q.le_of_lt c2))
+      (abs_side_le (Q.le_of_lt d2)))) (eps_bd hEn BG px py)
+
+end
+
+end C
+
+end TDLean.PureReal
