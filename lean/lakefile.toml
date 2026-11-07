@@ -21,3 +21,38 @@ rev = "v4.29.0-rc6"
 
 [[lean_lib]]
 name = "TDLean"
+# Build every module directly (the root TDLean.lean maps ~16 GB of oleans, over the 8 GB compile cap).
+# TDLean.Omega.Schonhage is left out: it was never in the root build and needs more than 8 GB.
+globs = [
+  "TDLean.Audit.+",
+  "TDLean.Audit",
+  "TDLean.Basic",
+  "TDLean.Constructive.+",
+  "TDLean.Core.+",
+  "TDLean.Dual.+",
+  "TDLean.Emerge.+",
+  "TDLean.FE.+",
+  "TDLean.Factor.+",
+  "TDLean.Float.+",
+  "TDLean.Fourier.+",
+  "TDLean.IO.+",
+  "TDLean.Inference.+",
+  "TDLean.MonoidAlgebra.+",
+  "TDLean.Newman.+",
+  "TDLean.NumberTheory.+",
+  "TDLean.Numeric.+",
+  "TDLean.Omega.AsymSum",
+  "TDLean.Omega.AsymSumGeneral",
+  "TDLean.Omega.Basic",
+  "TDLean.Omega.Bini",
+  "TDLean.Omega.Border",
+  "TDLean.Omega.DirectSum",
+  "TDLean.Omega.Exponent",
+  "TDLean.Omega.Symmetry",
+  "TDLean.Operator.+",
+  "TDLean.PNT.+",
+  "TDLean.PureReal.+",
+  "TDLean.Spectral.+",
+  "TDLean.Symbols.+",
+  "TDLean.Zeta.+",
+]
