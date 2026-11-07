@@ -1,9 +1,9 @@
 /-
-  TDLean.PureReal.CStripId -- **H91: `π^{−w}Γ(w)ζ_C(2w) = Λ(w)` on the whole strip domain, with no axioms at all** (the
-  parts of `TDLean.Constructive.CxStripId` the RH chain uses): for every `w` with `Re w ≥ 1/(j+1)`, `n1 w ≤ S`,
-  `n1 (w − 1/2) ≥ 1/(k+1)` (**`C.strip_identity`**, **`C.zeta_strip`**), by spreading the zeros of
-  `H = π^{−w}Γ(w)ζ_C(2w) − Λ(w)` from `Re w ≥ 3/4` along a two-leg chain of disks (`C.Pth`): horizontally at height
-  `Im w ± 1`, then vertically towards `w` without crossing the real axis.
+  TDLean.PureReal.CStripId -- **H91: the first part of the strip identity, with no axioms at all** (the first part of
+  `TDLean.Constructive.CxStripId` the RH chain uses): the two-leg chain of disks (`C.Pth`) along which the zeros of
+  `H = π^{−w}Γ(w)ζ_C(2w) − Λ(w)` are spread from `Re w ≥ 3/4`, horizontally at height `Im w ± 1` and then vertically
+  towards `w` without crossing the real axis, and its constants (`C.cM`, `C.c0`). The identity itself,
+  `C.strip_identity` and `C.zeta_strip`, is completed in `CXi` (H96).
 
   Guards: `TDLean/Audit/PureRealWave131.lean` (every headline: "does not depend on any axioms").
 -/
