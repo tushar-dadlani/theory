@@ -357,7 +357,11 @@ abbrev Z0 : Nat := 8 * (l1pK + 1)
 abbrev rCst : R :=
   R.ofQ (qn 3) * (lcK (eB 1) * (R.ofQ (qn (l1pK)) * R.ofQ (qn (l1pK)) * R.ofQ (qn (l1pK)))) +
     R.ofQ (qn 1)
-abbrev rhoK (j : Nat) : Nat := R.bound rCst * ((4 * j + 4) * (4 * j + 4))
+/-- The constant of the Stirling tail. Irreducible: unfolding it would make the elaborator evaluate `R.bound rCst`,
+the integer bound of a real built from `exp` and `log`, with enormous intermediate integers (out of memory). -/
+@[irreducible] def rhoK (j : Nat) : Nat := R.bound rCst * ((4 * j + 4) * (4 * j + 4))
+
+theorem rhoK_eq (j : Nat) : rhoK j = R.bound rCst * ((4 * j + 4) * (4 * j + 4)) := by unfold rhoK; rfl
 theorem norm_wk_re (w : C) (k : Nat) : R.Le (w.re + R.ofQ (qn k)) (n1 (wk w k)) := by
   change R.Le _ (R.abs (w.re + R.ofQ (qn k)) + R.abs (w.im + R.ofQ 0))
   exact R.le_trans (R.le_abs_self' _) (R.le_trans (R.le_of_eqv (RE.eqv [R.abs (w.re + R.ofQ (qn k))] (e1 := .var 0) (e2 := .add (.var 0) (.const 0)) fun v => by
