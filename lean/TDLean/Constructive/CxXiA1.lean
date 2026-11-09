@@ -75,7 +75,7 @@ theorem one_le_mul2 {x y : R} {a b : Nat} (hx : R.Le (R.ofQ 1) (R.ofQ (mq a) * x
     (e2 := .mul (.const (mq (a * b))) (.mul (.var 0) (.var 1))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
 
-theorem cancel_add_alg (a b : Cx) : Eqv ((a + b) + -a) b :=
+theorem xa1_cancel_add_alg (a b : Cx) : Eqv ((a + b) + -a) b :=
   ⟨RE.eqv [a.re, a.im, b.re, b.im] (e1 := .add (.add (.var 0) (.var 2)) (.neg (.var 0))) (e2 := .var 2)
       fun v => by qrh,
    RE.eqv [a.re, a.im, b.re, b.im] (e1 := .add (.add (.var 1) (.var 3)) (.neg (.var 1))) (e2 := .var 3)
@@ -138,7 +138,7 @@ theorem xi_near_half {w : Cx} (hw : R.Le (norm w) (R.ofQ (mq 4)))
         (e2 := .const (mq 2 * (mq 4 * invSucc nHalf) * mq (IB 5 + IB 5))) fun _ => Q.eqv_refl _)) (R.ofQ_le ?_)
       exact near_qa (IB 5 + IB 5)
   have hX : Eqv (Xi w + -((ofR (R.ofQ 2) * (w * (w + -hf))) * Lz w)) hf :=
-    cancel_add_alg ((ofR (R.ofQ 2) * (w * (w + -hf))) * Lz w) hf
+    xa1_cancel_add_alg ((ofR (R.ofQ 2) * (w * (w + -hf))) * Lz w) hf
   have t : R.Le (norm hf) (norm (Xi w) + R.ofQ (invSucc 3)) :=
     R.le_trans (R.le_of_eqv (norm_respects (eqv_symm hX))) (R.le_trans (norm_add_le _ _)
       (R.add_le_add (R.le_refl _) (R.le_of_eqv_of_le (norm_neg _) hPL)))
