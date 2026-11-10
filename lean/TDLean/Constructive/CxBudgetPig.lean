@@ -77,7 +77,8 @@ theorem bq_hdom (F z S : Nat) : bqA F z S ≤ (bqA F z S - 1 + 1) * (bqA F z S -
 theorem bq_hge (F z S : Nat) : 2 * (2 * z + 2) ≤ bqA F z S - 1 + 1 := by
   rw [bqA_succ]
   have e : bqA F z S = (8 * (2 * z + 2) * (2 * z + 2)) * (4 * 3 ^ bpB z S * ((F + 1) ^ bpB z S * (F + 1) ^ bpB z S) * 32 *
-      (E1 ^ (40 * (bqL0 F z S + 2)) * E1 ^ (40 * (bqL0 F z S + 2)))) := by unfold bqA; ring
+      (E1 ^ (40 * (bqL0 F z S + 2)) * E1 ^ (40 * (bqL0 F z S + 2)))) := by
+    unfold bqA; generalize E1 = E; generalize bqL0 F z S = L; generalize bpB z S = B; ring
   have h32 : 0 < F + 1 := Nat.succ_pos F
   have hR : 1 ≤ 4 * 3 ^ bpB z S * ((F + 1) ^ bpB z S * (F + 1) ^ bpB z S) * 32 *
       (E1 ^ (40 * (bqL0 F z S + 2)) * E1 ^ (40 * (bqL0 F z S + 2))) :=
