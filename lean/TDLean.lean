@@ -3097,6 +3097,12 @@ import TDLean.Constructive.CxFELeftT2
 import TDLean.Constructive.CxZetaJensen
 import TDLean.Constructive.CxZetaLogJ
 
+-- Factor wave 20: the Redheffer determinant is the Mertens function, with no axioms (no Classical.choice, no propext, no Quot.sound)
+import TDLean.Factor.PureRedheffer
+
+-- the Redheffer determinant in the Constructive tower: det R_N = M(N) over the integers, its unconditional bound, and RH as a growth bound on the determinant (a reformulation)
+import TDLean.Constructive.CxRedheffer
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -4202,3 +4208,5 @@ import TDLean.Audit.ConstructiveWave757
 import TDLean.Audit.ConstructiveWave758
 import TDLean.Audit.ConstructiveWave759
 import TDLean.Audit.ConstructiveWave760
+import TDLean.Audit.FactorWave20
+import TDLean.Audit.ConstructiveWave761
