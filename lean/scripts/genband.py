@@ -416,12 +416,12 @@ def check(out, mods, asm, tiles_of, ax=''):
         open(src, 'w').write(s)
         o, dt, rss, rc = run_lean(src, olean=ol, chk=chk)
         errs = [l for l in o.split('\n') if 'error' in l]
-        ax = [l for l in o.split('\n') if 'depends on axioms' in l or 'does not depend' in l]
+        axl = [l for l in o.split('\n') if 'depends on axioms' in l or 'does not depend' in l]
         rows.append(dict(module=m, seconds=round(dt, 1), rss_gb=round(rss, 2), exit=rc, errors=len(errs),
                          tiles=len(tiles_of.get(m, [])), calls=sum(t.N0 + 3 for t in tiles_of.get(m, []))))
         print(f"  CHECK {m}: exit {rc} errors {len(errs)} {dt:.0f} s peakRSS {rss:.2f} GB", flush=True)
         for l in errs[:10]: print("    ", l)
-        for l in ax: print("    ", l)
+        for l in axl: print("    ", l)
         if rc != 0 or errs: ok = False; break
     return ok, rows
 
