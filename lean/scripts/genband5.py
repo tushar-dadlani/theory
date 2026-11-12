@@ -29,6 +29,18 @@ whose data have at most --bud cells (N0 + 2) * (K + 1) in total (a single root m
   _fam<J>m2.json        : the state (KB, roots, groups) and, with --check, seconds and peak resident memory per module
 --check kernel-checks the modules one at a time into the scratch root DIR/.chk (compile lock, FULLBUILD wait,
 8 GB watchdog); a module that was checked before and is unchanged is not checked again.
+
+W763 (a strip closer to the line; the defaults above are those of W762):
+  genband5.py --j 10 --nmin 98 --minw 22 --tmin 0.000001 --errfrac 0.25 --strip --refine --wave W763 --top 104.5 --out DIR
+      --strip    also states the bound on the whole rectangle (`Cx.StripBound`, TDLean.Constructive.CxRHStrip) at the
+                 top of each group: below height 100 the strip 1/2 + 1/1024 reaches no box that W762 did not reach
+      --minw m   the search for leaves stops splitting at width 2^-m (12 is too coarse next to a zero at distance 2^-10)
+      --tmin, --errfrac   the error target of a root may fall below 0.0035, and the Taylor part of the error (the
+                 order K) follows it
+      --refine   the float minimum on the left edge is refined around its smallest samples
+      --survey   plan, evaluate and search only (untrusted Lean evaluation, nothing kernel-checked): leaf counts and
+                 series lengths for other distances (--j 4 … 14), to measure how the cover grows as the strip
+                 approaches the line
 Nothing here proves RH: an instance is one box of bounded height."""
 import sys, math, os, argparse, json, time, re
 from fractions import Fraction as F
@@ -51,11 +63,23 @@ class Chk5(Chk):
         return s.replace("import TDLean.Constructive.CxZExp", "import BandChk.CxZExp").replace(
             "import TDLean.Constructive.CxBandC", "import BandChk.CxBandC") + extra
 
-def edge_min(s1, s2, t1, t2, per=1100):
-    """Float least |G|_1 on a rectangle: its left edge finely, the interior coarsely."""
+def edge_min(s1, s2, t1, t2, per=1100, refine=False):
+    """Float least |G|_1 on a rectangle: its left edge finely, the interior coarsely.
+    refine (W763): the left edge is sampled again, twice, around its four smallest samples (a strip at distance
+    below 1/per from a zero has its minimum between two samples)."""
     s1, s2, t1, t2 = float(s1), float(s2), float(t1), float(t2)
     nt = max(8, int(per * (t2 - t1)))
-    m = min(n1(G_f(complex(s1, t1 + (t2 - t1) * k / nt))) for k in range(nt + 1))
+    f = lambda t: n1(G_f(complex(s1, t)))
+    v = [f(t1 + (t2 - t1) * k / nt) for k in range(nt + 1)]
+    m = min(v)
+    if refine:
+        h = (t2 - t1) / nt
+        for k in sorted(range(nt + 1), key=lambda k: v[k])[:4]:
+            c = t1 + h * k; w = h
+            for _ in range(2):
+                pts = [min(t2, max(t1, c + w * (u - 32) / 32)) for u in range(65)]
+                vals = [f(t) for t in pts]; u = min(range(65), key=lambda u: vals[u])
+                m = min(m, vals[u]); c = pts[u]; w = w / 16
     ni = max(8, int(per * (t2 - t1) / 8))
     for i in range(1, 13):
         m = min(m, min(n1(G_f(complex(s1 + (s2 - s1) * i / 12, t1 + (t2 - t1) * k / ni))) for k in range(ni + 1)))
@@ -70,7 +94,7 @@ class Fam:
         try: self.st = json.load(open(self.meta))
         except Exception: self.st = dict(roots=[], groups=[])
         if 'KB' not in self.st:
-            mn = edge_min(self.s1, self.s2, 0, 30)
+            mn = edge_min(self.s1, self.s2, 0, 30, refine=a.refine)
             self.st['mn'] = mn; self.st['KB'] = a.KB if a.KB is not None else max(1, math.ceil(1.6 / mn) - 1)
             self.save()
         self.KB = self.st['KB']; self.q0 = F(1, self.KB + 1)
@@ -85,12 +109,14 @@ class Fam:
     def plan(self, i):
         """The target error and the expansion of root i."""
         a = self.a; s1, s2, t1, t2 = self.rect(i)
-        mn = edge_min(s1, s2, t1, t2)
+        mn = edge_min(s1, s2, t1, t2, refine=a.refine)
         assert mn > 1.2 * float(self.q0), f"root {i}: least |G|_1 ~ {mn:.4g} is too close to 1/(KB+1) = {float(self.q0):.4g}"
-        tgt = min(a.cap, max(0.0035, 0.25 * (mn - float(self.q0))))
+        tgt = min(a.cap, max(a.tmin, 0.25 * (mn - float(self.q0))))
+        if a.errfrac is not None:       # W763: the Taylor part of the error follows the target of the root
+            a = argparse.Namespace(**vars(a)); a.err = min(a.err, a.errfrac * tgt)
         S = max(1, math.ceil(s2 + t2))
         N0 = max(math.ceil((CMODEL * S ** 5 / (0.85 * tgt)) ** (1 / 3.5)), math.ceil(a.floor * S) + 3, 3 * math.ceil(t2) + 3 if t2 <= 12 else 0, 4)
-        e = Exp(self.j, self.mul, i, a, N0=N0); e.mn = mn; e.tgt = tgt
+        e = Exp(self.j, self.mul, i, a, N0=N0); e.mn = mn; e.tgt = tgt; e.a = a
         return e
     def new_group(self, i0, nroots):
         """Plan, evaluate and write the group that starts at root i0."""
@@ -113,21 +139,21 @@ class Fam:
                 if err > 1.25 * e.tgt:
                     N0 = math.ceil(e.N0 * max(1.06, (err / e.tgt) ** (1 / 3.5) * 1.03))
                     print(f"   {e.nm}: error {err:.4g} above the target, N0 {e.N0} -> {N0}", flush=True)
-                    e2 = Exp(self.j, self.mul, e.i, a, N0=N0); e2.mn = e.mn; e2.tgt = e.tgt
+                    e2 = Exp(self.j, self.mul, e.i, e.a, N0=N0); e2.mn = e.mn; e2.tgt = e.tgt; e2.a = e.a
                     exps[exps.index(e)] = e2; nxt.append(e2)
             todo = nxt
             if not todo: break
         assert not todo, "the error target was not reached"
         rng = f"`{exps[0].t1} ≤ Im s ≤ {exps[-1].t2}`"
         open(os.path.join(self.out, self.dmod(g) + '.lean'), 'w').write(
-            f"/-\n  TDLean.Constructive.{self.dmod(g)} -- data of {len(exps)} expansions of `(s − 1) ζ(s)` (W762, generated by\n"
+            f"/-\n  TDLean.Constructive.{self.dmod(g)} -- data of {len(exps)} expansions of `(s − 1) ζ(s)` ({a.wave}, generated by\n"
             f"  `scripts/genband5.py`): the strip `{self.s1} ≤ Re s ≤ {self.s2}`, {rng}. No theorem here; the term checks are in\n"
             f"  `{self.emod(g)}`.\n\n  The tables are marked `noncomputable` only so that Lean generates no executable code for them (that code\n"
             f"  was most of the compiled size of the W760 modules); they are literals, the kernel evaluates them, and nothing\n"
             f"  here uses `Classical.choice`.\n-/\n" + HDRD + "\n" + "\n".join(NC(e.data_text()) for e in exps) + FTR)
         calls = sum(e.N0 + 3 for e in exps)
         open(os.path.join(self.out, self.emod(g) + '.lean'), 'w').write(
-            f"/-\n  TDLean.Constructive.{self.emod(g)} -- term checks of {len(exps)} expansions of `(s − 1) ζ(s)` (W762, generated by\n"
+            f"/-\n  TDLean.Constructive.{self.emod(g)} -- term checks of {len(exps)} expansions of `(s − 1) ζ(s)` ({a.wave}, generated by\n"
             f"  `scripts/genband5.py`): {calls} kernel calls, one per term (`Cx.tchk3`) and one for the coefficient row of each\n  expansion (`Cx.gsChk`), giving `Cx.ZTTerms` and `Cx.ZTCoef` for each expansion of\n"
             f"  `{self.dmod(g)}` (the strip `{self.s1} ≤ Re s ≤ {self.s2}`, {rng}). Every rectangle inside the disc\n"
             f"  of an expansion is then checked by one call (`Cx.zgLow4`).\n\n  Nothing here uses `Classical.choice`.\n-/\n"
@@ -153,7 +179,7 @@ class Fam:
             L.append(Exp(self.j, self.mul, i, self.a, N0=R['N0'], K=R['K']).defs())
         for i in G['roots']:
             nm = self.st['roots'][i]['nm']; s1, s2, t1, t2 = self.rect(i)
-            L.append(f"#eval srch4 \"{nm}\" zt{nm} (invSucc {self.KB}) {dyn(F(1, 2 ** 12))} {dyn(s1)} {dyn(s2)} {dyn(t1)} {dyn(t2)} \"\"")
+            L.append(f"#eval srch4 \"{nm}\" zt{nm} (invSucc {self.KB}) {dyn(F(1, 2 ** self.a.minw))} {dyn(s1)} {dyn(s2)} {dyn(t1)} {dyn(t2)} \"\"")
         open(p, 'w').write("\n".join(L) + "\n" + FTR)
         o, dt, rss, rc = run_lean(p)
         byname = {self.st['roots'][i]['nm']: i for i in G['roots']}; res = {i: [] for i in G['roots']}
@@ -222,18 +248,26 @@ class Fam:
                     f"/-- The cover is a passing certificate of instance {n} of the system `Cx.tileSys4`. -/\n"
                     f"theorem tileSys4_passesS{n} : tileSys4.Passes {n} :=\n  tileSys4_passes (KB := {KB}) trP{j}_{m} tkP{j}_{m} {small}\n")
         i0, i1 = G['roots'][0], G['roots'][-1]; top = (i1 + 1) * hR
+        if self.a.strip:
+            B.append(
+                f"/-- **The strip bound up to height {top}**: `‖(s − 1) ζ(s)‖ ≥ 1/{KB+1}` for `{s1} ≤ Re s ≤ 5/4`, `|Im s| ≤ {top}`\n"
+                f"(the cover of {i1 + 1} roots; a bounded rectangle, not the Riemann hypothesis). -/\n"
+                f"theorem strip_tiles{j}_{i1 + 1} : StripBound {qa(s1)} {qa(top)} {KB} :=\n"
+                f"  strip_of_tiles4 trP{j}_{i1 + 1} tkP{j}_{i1 + 1} (by decide +kernel) (by decide +kernel)\n")
         bx = (f"the boxes `n = {boxes[0]} … {boxes[-1]}`" if len(boxes) > 1 else f"the box `n = {boxes[0]}`") if boxes else "no new box"
-        doc = (f"/-\n  TDLean.Constructive.{self.cmod(g)} -- **the cover of the strip `Re s ≥ {s1}` of the target, part {g}** (W762 instance,\n"
+        doc = (f"/-\n  TDLean.Constructive.{self.cmod(g)} -- **the cover of the strip `Re s ≥ {s1}` of the target, part {g}** ({self.a.wave} instance,\n"
                f"  generated by `scripts/genband5.py`): `{nleaves}` rectangles on `[{s1}, {s2}] × [{i0 * hR}, {top}]` (roots {i0} … {i1}),\n"
                f"  each checked by one kernel call (`Cx.zgLow4`) against the expansion of `(s − 1) ζ(s)` of its root (`{self.emod(g)}`,\n"
                f"  `{G['calls']}` term and coefficient checks), every bound `≥ 1/{KB+1}` (the least box bound here is `{float(ming):.4g}`).\n"
                f"  The parts `0 … {g}` together cover `[{s1}, {s2}] × [0, {top}]` (`trP{j}_{i1 + 1}`), and one cover serves every box\n"
                f"  below its top: the side conditions of `Cx.band_of_tiles4` are inequalities. This part reaches {bx}:\n"
                f"  `Cx.BandBound n n {KB}` and the test `rhTest n K = true` for every `K ≥ 3·modKbox {KB} + 2`; the constants\n"
-               f"  `pfxKA`, `etaB` are not evaluated.\n\n"
+               f"  `pfxKA`, `etaB` are not evaluated.\n"
+               + (f"  `Cx.strip_tiles{j}_{i1 + 1}` is the bound on the whole rectangle `|Im s| ≤ {top}` (`Cx.StripBound`).\n" if self.a.strip else "")
+               + f"\n"
                f"  These are boxes of bounded height (`‖s‖ ≤ n + 4`, `Re s ≥ 1/2 + 1/(2n+2)`), not the Riemann hypothesis.\n"
                f"  Nothing here uses `Classical.choice`.\n-/\n")
-        imp = (f"import TDLean.Constructive.{self.cmod(g - 1)}\n" if g > 0 else "") + f"import TDLean.Constructive.{self.emod(g)}\nimport TDLean.Constructive.CxRHTile4\n\n"
+        imp = (f"import TDLean.Constructive.{self.cmod(g - 1)}\n" if g > 0 else "") + f"import TDLean.Constructive.{self.emod(g)}\nimport TDLean.Constructive.{'CxRHStrip' if self.a.strip else 'CxRHTile4'}\n\n"
         open(os.path.join(self.out, self.cmod(g) + '.lean'), 'w').write(doc + imp + AHDR + "\n".join(L) + "\n" + "\n".join(B) + FTR)
         G.update(leaves=nleaves, leaves_per_root=lpr, min_glow=float(ming), boxes=boxes, search_seconds=round(tsearch), top=float(top))
         self.save()
@@ -253,13 +287,15 @@ class Fam:
                 if i0 >= nroots: break
                 self.new_group(i0, nroots)
             G = self.st['groups'][g]
-            rd = self.chk.run(self.dmod(g))
-            assert rd['exit'] == 0 and rd['errors'] == 0, "data module failed"
+            if not a.survey:
+                rd = self.chk.run(self.dmod(g))
+                assert rd['exit'] == 0 and rd['errors'] == 0, "data module failed"
             if 'leaves' not in G or not os.path.exists(os.path.join(self.out, self.cmod(g) + '.lean')): self.cover(g)
             if a.check:
                 re_ = self.chk.run(self.emod(g), info=dict(calls=G['calls'], kind='terms'))
                 assert re_['exit'] == 0 and re_['errors'] == 0, "term module failed"
                 ax = "".join(f"open TDLean.Constructive.Cx in\n#print axioms {x}S{n}\n" for n in G['boxes'][-1:] for x in ('band_tiles', 'rhTest_tiles', 'tileSys4_passes'))
+                if a.strip: ax += f"open TDLean.Constructive.Cx in\n#print axioms strip_tiles{self.j}_{G['roots'][-1] + 1}\n"
                 rc = self.chk.run(self.cmod(g), extra="\n" + ax, info=dict(calls=G['leaves'], kind='cover'))
                 assert rc['exit'] == 0 and rc['errors'] == 0, "cover module failed"
                 G['cost'] = dict(data_seconds=rd['seconds'], data_rss=rd['rss_gb'], terms_seconds=re_['seconds'], terms_rss=re_['rss_gb'],
@@ -279,7 +315,15 @@ def main():
     ap.add_argument('--floor', type=float, default=2.2)
     ap.add_argument('--err', type=float, default=0.004); ap.add_argument('--n0mul', type=float, default=3.0)
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--survey', action='store_true', help='plan, evaluate and search only: nothing is compiled or kernel-checked')
+    ap.add_argument('--strip', action='store_true', help='also state the bound on the whole rectangle (Cx.StripBound) at the top of each group')
+    ap.add_argument('--minw', type=int, default=12, help='the search stops splitting at width 2^-minw')
+    ap.add_argument('--tmin', type=float, default=0.0035, help='floor of the error target of a root')
+    ap.add_argument('--errfrac', type=float, default=None, help='Taylor error budget of a root as a fraction of its target (default: --err alone)')
+    ap.add_argument('--wave', default='W762')
+    ap.add_argument('--refine', action='store_true', help='refine the float minimum on the left edge (strips closer than about 1/1024)')
     a = ap.parse_args()
+    assert not (a.survey and a.check)
     os.makedirs(a.out, exist_ok=True)
     Fam(a).run(a.top)
 
