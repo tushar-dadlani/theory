@@ -1,5 +1,10 @@
 # Three routes to RH, and where this development sits on each
 
+> **Note (2026-11-13).** This note describes the Rocq development (`spectral-theory/`). For the
+> status of the Lean towers, where the Riemann hypothesis is verified up to height 308, see
+> [`rh_status.md`](rh_status.md). The warning below still applies: verified zeros are not a
+> proof of RH.
+
 This note exists because the work in this repository is easy to over-read. Nine zeros of
 `Xi` have been certified on the critical line. That is an **existential** result, and RH is
 **universal**. The two are almost unrelated, and saying so precisely is more useful than

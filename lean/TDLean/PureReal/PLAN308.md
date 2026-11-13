@@ -58,6 +58,13 @@ every declaration in the closure of the two 308 theorems that is not in the clos
   rather than port a second EM.
 - **Scale.** About 6,150 analytic declarations is roughly the size of the whole RH-15 port (6,261).
 
+## Status (2026-11-13)
+
+Committed through H249 (`b9b8a77`, 2026-11-09); the port is paused. About 121 of the 258 analytic modules (3,420 of
+6,152 declarations) are ported. The `PZH*` certificate family (200 files) is generated and compiles, but is not yet
+committed or guarded. Stage-by-stage status and the proposed order of the remaining work: `docs/rh_status.md`,
+section 8 and move 3 of section 10. The progress notes below stop at H148.
+
 ## Progress (2026-11-07, porting agent)
 - H146 `CTrig308` (W186): sin/cos shifted by π, period 2π, `C.cis`, Euler, `C.cexp_I_mul`. 8 decls, 5 s.
 - H147 `CHoloBase308` (W187): `C.bk3`, `C.neg_abs_le`, `C.uci_mul`, `C.deriv_lip_dep`. 7 decls, 7 s.
