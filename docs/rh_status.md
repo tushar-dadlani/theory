@@ -1,6 +1,6 @@
 # The Riemann hypothesis in this repository: status and next moves
 
-Status date: 2026-11-14. Repository state: commit `7fc10cd` (Constructive wave 803, PureReal
+Status date: 2026-11-14. Repository state: commit `a55c78d` (Constructive wave 805, PureReal
 wave 297). This note covers the Lean towers under `lean/TDLean/`. The older note `rh_routes.md`
 describes the Rocq development.
 
@@ -9,7 +9,8 @@ section 10. The owner then chose moves 1 and 2 of that plan. Both are done: move
 783–785, move 2 in waves 786–799. Sections 1, 2, 4, 5, 7, 9, 10, 11 and 12 were updated to match.
 Section 10 now also lists proposals for what can follow (move 6). On 2026-11-14 the owner chose
 move 0 and the follow-ups 6d and 6a. All three are done: PureReal H250 and Constructive waves
-800–803. Sections 1, 2, 4, 5, 7, 8, 9, 10 and 11 were updated again.
+800–803. Sections 1, 2, 4, 5, 7, 8, 9, 10 and 11 were updated again. The owner then chose 6b;
+its criterion is proved (waves 804–805), and the certificate is designed but not built (section 10).
 
 **The Riemann hypothesis (RH) is open. Nothing in this repository proves it, and no line of work
 here is, today, a route to a proof.** The repository holds a verified finite range, a set of
@@ -47,7 +48,7 @@ Contents
 | Which theorems hold at all heights? | Hardy (infinitely many zeros on the line), Selberg (a positive proportion of zeros on the line), the zero-free region of width c/log t, the prime number theorem with error exp(−c√log X), Turing's criterion with explicit constants. | section 4.2 |
 | Which equivalent forms are proved? | Mertens with exponent ½ + ε, power saving in the prime number theorem, uniform and local forms, a determinant form, halting searches, and one explicit Π⁰₁ sentence. Since W799 also three forms about the size of ξ to the right of the critical line: its modulus never decreases as one moves to the right (`rh_iff_mono`), the same with a rate (`rh_iff_monoS`), and Re(ξ′·conj ξ) ≥ 0 (`rh_iff_sign`). Since W800 a second Π⁰₁ sentence, over rational tuples and with no level function (`rh_iff_monoTest`). Each form restates RH. None is proved. | sections 5, 6 and 10 |
 | How far is the Π⁰₁ sentence verified? | Its instances n ≤ 302 are proved. They follow from the height-308 theorem. They are not evaluated. | `Cx.pi01_prefix` (W755) |
-| Is the code healthy? | The last full build finished without errors (9,643 jobs). There are 23,257 axiom guards in 1,156 audit files. The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
+| Is the code healthy? | The last full build finished without errors (9,647 jobs). There are 23,269 axiom guards in 1,158 audit files. The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
 
 ### 1.2 Assessment in five points
 
@@ -81,7 +82,7 @@ Details, costs and exit criteria are in section 10.
 | 3 | Resume the axiom-free port to height 308 | proved, no axioms | large: about 2,700 declarations plus certificates | not started; recommended as a parallel track |
 | 4 | One more measurement for Conjecture B (a strip at distance 1/4096 from the line) | measurement | about a day of kernel time | not started; optional |
 | 5 | Speiser's converse, more height, deeper classical theory | varies | large | deferred |
-| 6 | Follow-ups to the ladder: (a) the Laguerre inequality on the line, under RH; (b) the sign criterion on one window of heights, as a certificate; (c) a partial-fraction formula for ξ′/ξ; (d) the monotonicity form as a Π⁰₁ sentence | (a) consequence of RH; (b) proved instance and measurement; (c) unconditional tool; (d) reformulation | one or two waves for (d); a few waves each for (a) and (b); large for (c) | (d) **done** (W800); (a) **done** (W801–W803); (b) and (c) proposed, not started |
+| 6 | Follow-ups to the ladder: (a) the Laguerre inequality on the line, under RH; (b) the sign criterion on one window of heights, as a certificate; (c) a partial-fraction formula for ξ′/ξ; (d) the monotonicity form as a Π⁰₁ sentence | (a) consequence of RH; (b) proved instance and measurement; (c) unconditional tool; (d) reformulation | one or two waves for (d); a few waves each for (a) and (b); large for (c) | (d) **done** (W800); (a) **done** (W801–W803); (b) **in progress**: the criterion is proved (W804–W805), the certificate is designed, not built; (c) not started |
 
 ---
 
@@ -104,10 +105,10 @@ Conventions used below.
 
   | Tower | Directory | Axioms its theorems use | Size | Role |
   |---|---|---|---|---|
-  | Constructive | `lean/TDLean/Constructive` | `propext`, `Quot.sound`. Never `Classical.choice` | 2,618 files, 1.64 million lines, waves W1–W803 | main line. All headline theorems live here, in namespace `TDLean.Constructive.Cx` |
+  | Constructive | `lean/TDLean/Constructive` | `propext`, `Quot.sound`. Never `Classical.choice` | 2,620 files, 1.64 million lines, waves W1–W805 | main line. All headline theorems live here, in namespace `TDLean.Constructive.Cx` |
   | PureReal | `lean/TDLean/PureReal` | none | 990 files, all committed, 0.77 million lines, waves 1–297 | axiom-free rebuild, namespace `TDLean.PureReal.C` |
   | Factor | `lean/TDLean/Factor` | none in its `Pure*` part | 21 files | factor graphs. Holds the axiom-free Redheffer determinant |
-  | Audit | `lean/TDLean/Audit` | not applicable | 1,156 files | the axiom guards, compiled in every full build |
+  | Audit | `lean/TDLean/Audit` | not applicable | 1,158 files | the axiom guards, compiled in every full build |
 
 - **Wave.** One numbered unit of work: a few modules, one audit file, one row in the tower's
   `README.md`. "W739" is Constructive wave 739. PureReal rows are also numbered H1–H250 (the RH
@@ -230,8 +231,8 @@ Guard text: "does not depend on any axioms".
 
 ### 4.4 What "proved" rests on
 
-- The declaration is in a module compiled by the last full build (9,643 jobs, exit code 0, on
-  2026-11-14, covering W803 and H250).
+- The declaration is in a module compiled by the last full build (9,647 jobs, exit code 0, on
+  2026-11-14, covering W805 and H250).
 - An audit file records its axiom footprint, and the build checks that record.
 - Certificates are checked by kernel reduction. No `native_decide` is used, so no compiled code is
   trusted.
@@ -374,6 +375,7 @@ this kind has no slack to spare.
 | W781–W782 | functional equation for ζ′/ζ and a sign in the strip | proved (tools) |
 | W783–W785 (move 1) | a list of located zeros as long as the count is the complete list (`zero_listed`, `simple_all`); one more certified sign of Ξ′ just below 51.5 gives 21 sign changes (`xid_full_515`) | proved. Deficit of ξ′ at 51.5: 0. All 21 zeros of ξ′ in the rectangle are on the line and simple (`xid_online_515`, `xid_simple_515`) |
 | W786–W799 (move 2) | monotonicity ladder. Tools: strip principle, far-right sign, growth bounds. Reformulations: RH ⇔ the modulus of ξ never decreases to the right of the line ⇔ the same with a rate ⇔ Re(ξ′·conj ξ) ≥ 0 right of the line (`rh_iff_mono`, `rh_iff_monoS`, `rh_iff_sign`). Under RH every zero of ξ′ is on the line (`rh_xid_online`) | proved tools, three reformulations, consequences of RH (sections 5 and 10) |
+| W804–W805 (move 6b, criterion) | if Re(ξ′·conj ξ) ≥ 0 on ½ ≤ Re s ≤ 5/2 within a window of heights, every zero of ξ in the window is on the line (`sw_online`); the same from convexity of abs(ξ)² in Re s on the window (`conv_online`). No count is used | criteria with a hypothesis; no instance yet |
 | W800–W803 (moves 6d, 6a) | RH as a Π⁰₁ sentence over rational tuples (`rh_iff_monoTest`). Under RH: the Laguerre inequality on the line (`rh_laguerre`, `rh_laguerre_t`), simple zeros of ξ′ where ξ ≠ 0 (`rh_xidd_apart`), and no two zeros of Ξ′ at the ends of a fine grid on which Ξ stays apart from 0 (`rh_xid_not_two`) | a reformulation and consequences of RH |
 | R6 | Speiser's theorem: RH ⇔ ζ′ has no zero with 0 < Re s < ½ | **one direction, in part** (W798–W799): RH ⇒ ζ′(s) ≠ 0 for 0 < Re s < ½ and height ≥ 12 (`rh_speiser12`, conditional). Not done: the heights below 12, and the converse (deferred) |
 
@@ -813,6 +815,32 @@ with a measured cost. Cost: a few waves for the theorem; the kernel time is not 
 - *Expectation.* Turing's method should stay far cheaper: it works on the line, and this
   certificate covers an area. The result would be a second, independent proof of RH on one short
   window, and one measurement. It would say nothing above the window.
+- *Status: in progress.* The owner chose 6b on 2026-11-14.
+  - Proved (W804–W805): `XiSignW y₁ y₂` (the sign on ¼ ≤ Re w ≤ 5/4, y₁ ≤ Im w ≤ y₂) gives
+    `sw_online`: every zero of ξ in the window has Re w = ¼. `XiConvW y₁ y₂` (Re(ξ″·conj ξ) +
+    |ξ′|² ≥ 0 there, that is, |ξ(x + iy)|² convex in x) gives `XiSignW` (`conv_sign`), because
+    Re(ξ′·conj ξ) = 0 on the line. The argument of `mono_rh` localises: the sign is needed only on
+    a short segment left of a zero, and the chain of discs to Re w ≥ 1 needs no hypothesis
+    (`chain_of_seg`). No count of zeros is used.
+  - Measured in floating point (not a proof), for the window 10 ≤ Im s ≤ 20, which contains the
+    first zero: the convexity expression is positive on the whole region, with relative margin at
+    least 0.17. The tower cannot yet enclose it, because ξ″ needs ψ′ (the second derivative of
+    Γ), which the tower lacks.
+  - The design for the certificate. Away from the zeros on the line, exclude zeros directly with
+    tiles that give |G(2w)| ≥ 1/(K+1) for G(s) = (s − 1)ζ(s) (the tile machinery of W757–W780).
+    Around each zero on the line (one, ρ₁, in this window) take a small box that starts on the
+    line. Inside it, |ξ′|² − |ξ″|·|ξ| ≥ 0 suffices, with ξ″ bounded only by a Cauchy estimate from
+    sup |ξ| on a circle. In floating point a box of half-width 0.02 to 0.04 (in w) and a circle
+    of radius 0.2 to 0.3 leave 40 to 70 % of |ξ′|² as margin. A zero in a tile contradicts the
+    tile. A zero in the box with Re w > ¼ contradicts convexity in the box (the criterion
+    localises to boxes that start on the line).
+  - Still to do, in about four to six waves plus kernel time: (1) the box form of the criterion,
+    and the cover of the window by tiles and the box; (2) the bounds in the box: |ξ′| from below
+    (W777 for G′, `psi_shift_far` for ψ, a bound for |Γ|), and |ξ| and the Cauchy bound for ξ″
+    from above; (3) a generator for the tiles and the box; (4) the kernel run and its cost; (5)
+    the instance: every zero of ξ with 10 ≤ Im s ≤ 20 is on the critical line, by a method that
+    uses no count. The expectation is unchanged: Turing's method stays cheaper; the value is an
+    independent proof on one window, and one measurement.
 
 **6c. A partial-fraction formula for ξ′/ξ.** Label: unconditional tool. Cost: large.
 
@@ -850,9 +878,9 @@ with a measured cost. Cost: a few waves for the theorem; the kernel time is not 
 ### Decisions for the owner
 
 1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
-   2026-11-14: move 0, then 6d and 6a. All are done. Open: either 6b (a certificate for the sign
-   criterion on one window of heights) or the port (move 3). The earlier suggestion left this
-   choice to the owner.
+   2026-11-14: move 0, then 6d and 6a, all done; then 6b, in progress (criterion proved, certificate
+   designed). Open: whether to build the 6b certificate as designed (about four to six waves plus
+   kernel time), and the port (move 3) afterwards or in parallel.
 2. Done on 2026-11-14: the 201 `PZH*` files are committed with guards and their generator
    (move 0).
 3. Open: whether to run the port (move 3) as a second agent alongside the main line. It is still
@@ -869,16 +897,16 @@ For this note (2026-11-13 and 2026-11-14, first version and three updates):
 
 - The headline statements were read in the source files named above.
 - Axiom footprints were read from the audit files. `lean/scripts/axiom_census.py` gives the
-  census: 1,156 audit files, 23,257 `#print axioms` commands, 22,713 distinct names. Of the 9,490
-  distinct names guarded for the Constructive tower, 8,932 have `[propext, Quot.sound]`, 305 have
+  census: 1,158 audit files, 23,269 `#print axioms` commands, 22,725 distinct names. Of the 9,502
+  distinct names guarded for the Constructive tower, 8,944 have `[propext, Quot.sound]`, 305 have
   `[propext]`, 253 have no axioms, and none has `Classical.choice`. Of the 10,727 for the PureReal
   tower, 10,683 have no axioms; the other 44 are in `PureRealWave8.lean`, the bridge to the
   Constructive tower, by design. The 1,732 names that do use `Classical.choice` belong to the
   mathlib-based areas and to bridges into mathlib (Spectral 1,693, Core 18, NumberTheory 13,
   Symbols 8).
-- The last full build log ends with "Build completed successfully (9643 jobs)" and exit code 0.
-  It was run on 2026-11-14 after wave 803 and includes H250. After it, `scripts/check_sorry.sh`
-  reported 5,908 files clean.
+- The last full build log ends with "Build completed successfully (9647 jobs)" and exit code 0.
+  It was run on 2026-11-14 after wave 805 and includes H250. After it, `scripts/check_sorry.sh`
+  reported 5,912 files clean.
 - Costs, timings and memory figures are quoted from the wave notes and README rows. They were not
   measured again.
 - The plan in move 2 was a paper sketch in the first version of this note. All its steps are Lean
@@ -895,7 +923,7 @@ To check again, from `lean/`:
 
 ```sh
 python3 scripts/axiom_census.py
-cat TDLean/Audit/*.lean | grep -c '^#print axioms'                        # 23257
+cat TDLean/Audit/*.lean | grep -c '^#print axioms'                        # 23269
 cat TDLean/Audit/ConstructiveWave*.lean | grep -c 'Classical.choice'      # 0
 grep -l 'depends on axioms' TDLean/Audit/PureRealWave*.lean               # only PureRealWave8.lean
 grep -rnw sorry TDLean/Constructive TDLean/PureReal TDLean/Factor --include='*.lean' | wc -l   # 0
