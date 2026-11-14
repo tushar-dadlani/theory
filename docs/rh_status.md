@@ -858,7 +858,8 @@ with a measured cost. Cost: a few waves for the theorem; the kernel time is not 
 3. Open: whether to run the port (move 3) as a second agent alongside the main line. It is still
    the only move whose results need no hypothesis and no axiom.
 4. The thesis document and the progress map were brought up to date with move 2 on 2026-11-13.
-   They do not yet mention move 0 or the follow-ups 6a and 6d.
+   The progress map also shows move 0 and the follow-ups 6a and 6d (2026-11-14); the thesis
+   document does not yet.
 
 ---
 
