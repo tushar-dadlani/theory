@@ -82,7 +82,7 @@ Details, costs and exit criteria are in section 10.
 | 3 | Resume the axiom-free port to height 308 | proved, no axioms | large: about 2,700 declarations plus certificates | not started; recommended as a parallel track |
 | 4 | One more measurement for Conjecture B (a strip at distance 1/4096 from the line) | measurement | about a day of kernel time | not started; optional |
 | 5 | Speiser's converse, more height, deeper classical theory | varies | large | deferred |
-| 6 | Follow-ups to the ladder: (a) the Laguerre inequality on the line, under RH; (b) the sign criterion on one window of heights, as a certificate; (c) a partial-fraction formula for ξ′/ξ; (d) the monotonicity form as a Π⁰₁ sentence | (a) consequence of RH; (b) proved instance and measurement; (c) unconditional tool; (d) reformulation | one or two waves for (d); a few waves each for (a) and (b); large for (c) | (d) **done** (W800); (a) **done** (W801–W803); (b) the criterion is proved (W804–W805); the certificate is paused (the theta-model route already covers the line without a count, see section 10); (c) not started |
+| 6 | Follow-ups to the ladder: (a) the Laguerre inequality on the line, under RH; (b) the sign criterion on one window of heights, as a certificate; (c) a partial-fraction formula for ξ′/ξ; (d) the monotonicity form as a Π⁰₁ sentence | (a) consequence of RH; (b) proved instance and measurement; (c) unconditional tool; (d) reformulation | one or two waves for (d); a few waves each for (a) and (b); large for (c) | (d) **done** (W800); (a) **done** (W801–W803); (b) criteria and hole tools proved (W804–W807); the instance at ρ₁ fails with the current Cauchy constants; stopped (section 10); (c) not started |
 
 ---
 
@@ -853,6 +853,18 @@ with a measured cost. Cost: a few waves for the theorem; the kernel time is not 
     `HoleCert` already uses for `FE_lip`, and a box form of the criterion. Estimate: two or three
     waves, little kernel time. The result would be a second proof of the part of RH up to height
     15 that concerns ρ₁, by a different hole argument. Paused: waits for the owner's decision.
+  - Outcome on 2026-11-14 (the owner chose to finish 6b this way). Proved as tools: W806
+    (`hole_conv_line`: convexity on the right half of a disc centred on the line puts every zero
+    of the disc on the line; `conv_of_bounds`), W807 (`cauchy_step`, the models of ξ′ and ξ″ from
+    a hole certificate, the check `holeConvChk`, `HoleCert.conv_line`). **The instance at ρ₁ fails
+    the check.** The polynomial bounds are good (on the hole, ‖P′‖ ≥ 2.68·10⁻³, ‖P‖ ≤ 3.6·10⁻⁵,
+    ‖P″‖ ≤ 6.5·10⁻³), but the model error is about 10⁻⁵ (scale K = 48000; the theta run allows
+    at most about 8·10⁴), and the tower's Cauchy estimate loses a factor of about 24 per
+    derivative (`deriv_err_pt`; the Taylor coefficients use (m+1)ⁿ on a disc of radius
+    3/(m+1)). The resulting error for ξ′, about 8·10⁻³, exceeds ‖ξ′‖. With optimal Cauchy
+    constants the check would pass with a margin of about 8. Finishing would need sharper Cauchy
+    or Taylor bounds (one or two waves) or a more precise theta run. 6b is stopped here; the owner
+    chose the port next.
 
 **6c. A partial-fraction formula for ξ′/ξ.** Label: unconditional tool. Cost: large.
 
@@ -890,9 +902,8 @@ with a measured cost. Cost: a few waves for the theorem; the kernel time is not 
 ### Decisions for the owner
 
 1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
-   2026-11-14: move 0, then 6d and 6a, all done; then 6b, in progress (criterion proved, certificate
-   designed). Open: whether to build the 6b certificate as designed (about four to six waves plus
-   kernel time), and the port (move 3) afterwards or in parallel.
+   2026-11-14: move 0, then 6d and 6a, all done; then 6b, stopped after W807 (tools proved, the
+   instance fails with the current Cauchy constants). Next, chosen on 2026-11-14: the port (move 3).
 2. Done on 2026-11-14: the 201 `PZH*` files are committed with guards and their generator
    (move 0).
 3. Open: whether to run the port (move 3) as a second agent alongside the main line. It is still
