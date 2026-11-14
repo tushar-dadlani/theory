@@ -1,13 +1,15 @@
 # The Riemann hypothesis in this repository: status and next moves
 
-Status date: 2026-11-13. Repository state: commit `b314320` (Constructive wave 799, PureReal
-wave 296). This note covers the Lean towers under `lean/TDLean/`. The older note `rh_routes.md`
+Status date: 2026-11-14. Repository state: commit `7fc10cd` (Constructive wave 803, PureReal
+wave 297). This note covers the Lean towers under `lean/TDLean/`. The older note `rh_routes.md`
 describes the Rocq development.
 
 History of this note. It was written as a review at commit `b2fc008` (wave 782), with the plan of
 section 10. The owner then chose moves 1 and 2 of that plan. Both are done: move 1 in waves
 783–785, move 2 in waves 786–799. Sections 1, 2, 4, 5, 7, 9, 10, 11 and 12 were updated to match.
-Section 10 now also lists proposals for what can follow (move 6).
+Section 10 now also lists proposals for what can follow (move 6). On 2026-11-14 the owner chose
+move 0 and the follow-ups 6d and 6a. All three are done: PureReal H250 and Constructive waves
+800–803. Sections 1, 2, 4, 5, 7, 8, 9, 10 and 11 were updated again.
 
 **The Riemann hypothesis (RH) is open. Nothing in this repository proves it, and no line of work
 here is, today, a route to a proof.** The repository holds a verified finite range, a set of
@@ -41,11 +43,11 @@ Contents
 | Up to what height is RH verified? | 308. Every zero of ξ with −95 ≤ Re s ≤ 96 and height at most 308 has Re s = ½. There are 143 such zeros above the real axis (286 with their conjugates), counted exactly. The proof uses `propext` and `Quot.sound`, and no axiom of choice. | `Cx.rh_upto_308T`, `Cx.count_exact_W308` (W739) |
 | And with no axioms at all? | 15. The first zero ρ₁ is on the line, is simple, and is the only zero up to height 15. | `PureReal.C.rh_upto_15`, `C.rho15_simple` |
 | Are the zeros simple? | Proved up to height 308. Every zero of ξ in that range is one of the 286 located zeros, and all are simple, with one positive lower bound for the modulus of ξ′ at all of them. | `Cx.zeros_listed_308`, `Cx.simple_308` (W784) |
-| Where are the zeros of ξ′? | Up to height 51.5 there are exactly 21 with −1 ≤ Re s ≤ 2. All are on the critical line and simple. Above that height nothing is proved without a hypothesis. Under RH every zero of ξ′ is on the critical line, at every height (conditional). | `Cx.xid_online_515`, `Cx.xid_simple_515` (W785); `Cx.rh_xid_online` (W799) |
+| Where are the zeros of ξ′? | Up to height 51.5 there are exactly 21 with −1 ≤ Re s ≤ 2. All are on the critical line and simple. Above that height nothing is proved without a hypothesis. Under RH every zero of ξ′ is on the critical line, at every height; it is simple wherever ξ ≠ 0; and Ξ′ cannot vanish at both ends of a fine grid on which Ξ stays apart from 0, which with Rolle gives one zero of Ξ′ between consecutive zeros of Ξ (all conditional). | `Cx.xid_online_515`, `Cx.xid_simple_515` (W785); `Cx.rh_xid_online` (W799); `Cx.rh_xidd_apart` (W801); `Cx.rh_xid_not_two` (W803) |
 | Which theorems hold at all heights? | Hardy (infinitely many zeros on the line), Selberg (a positive proportion of zeros on the line), the zero-free region of width c/log t, the prime number theorem with error exp(−c√log X), Turing's criterion with explicit constants. | section 4.2 |
-| Which equivalent forms are proved? | Mertens with exponent ½ + ε, power saving in the prime number theorem, uniform and local forms, a determinant form, halting searches, and one explicit Π⁰₁ sentence. Since W799 also three forms about the size of ξ to the right of the critical line: its modulus never decreases as one moves to the right (`rh_iff_mono`), the same with a rate (`rh_iff_monoS`), and Re(ξ′·conj ξ) ≥ 0 (`rh_iff_sign`). Each form restates RH. None is proved. | sections 5, 6 and 10 |
+| Which equivalent forms are proved? | Mertens with exponent ½ + ε, power saving in the prime number theorem, uniform and local forms, a determinant form, halting searches, and one explicit Π⁰₁ sentence. Since W799 also three forms about the size of ξ to the right of the critical line: its modulus never decreases as one moves to the right (`rh_iff_mono`), the same with a rate (`rh_iff_monoS`), and Re(ξ′·conj ξ) ≥ 0 (`rh_iff_sign`). Since W800 a second Π⁰₁ sentence, over rational tuples and with no level function (`rh_iff_monoTest`). Each form restates RH. None is proved. | sections 5, 6 and 10 |
 | How far is the Π⁰₁ sentence verified? | Its instances n ≤ 302 are proved. They follow from the height-308 theorem. They are not evaluated. | `Cx.pi01_prefix` (W755) |
-| Is the code healthy? | The last full build finished without errors (9,633 jobs). There are 22,999 axiom guards in 1,151 audit files. The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
+| Is the code healthy? | The last full build finished without errors (9,643 jobs). There are 23,257 axiom guards in 1,156 audit files. The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
 
 ### 1.2 Assessment in five points
 
@@ -62,7 +64,8 @@ Contents
    RH or stronger than RH. The monotonicity ladder (move 2, done) is of the same kind: it
    restates RH in three more forms and derives consequences of RH.
 5. The weak points today are mostly organisational. The axiom-free port to height 308 is paused
-   at about half. 200 generated files are compiled but not committed. Of Speiser's theorem only
+   at about half. Its generated ζ boxes are committed with guards since 2026-11-14 (H250). Of
+   Speiser's theorem only
    one direction is proved, and only for height at least 12: RH ⇒ ζ′(s) ≠ 0 for 0 < Re s < ½
    (`rh_speiser12`, W799). The converse is deferred.
 
@@ -72,13 +75,13 @@ Details, costs and exit criteria are in section 10.
 
 | # | Move | Kind of result | Rough cost | Status on 2026-11-13 |
 |---|---|---|---|---|
-| 0 | Housekeeping: integrate and commit the `PZH*` family, refresh `PLAN308.md`, ignore `__pycache__` | none (hygiene) | hours | open; waits for the owner's decision. This note and the census script are committed |
+| 0 | Housekeeping: integrate and commit the `PZH*` family, refresh `PLAN308.md`, ignore `__pycache__` | none (hygiene) | hours | **done** (H250, 2026-11-14): the `PZH*` family at all 201 heights with guards, README row and generator; `PLAN308.md` progress through H250; `__pycache__` ignored |
 | 1 | Close the two open ends of the latest waves: all zeros of ξ′ on the line up to height 51.5 (deficit 2 → 0), and `simple_308` | proved, finite height | 3 waves | **done** (W783–W785) |
 | 2 | **Monotonicity ladder.** RH ⇔ "the modulus of ξ never decreases as you move away from the critical line". Then: RH ⇒ all zeros of ξ′ are on the line, and one direction of Speiser's theorem | reformulations, consequences of RH, unconditional tools | 14 waves (estimate: 10–15) | **done** (W786–W799). Three reformulations: `rh_iff_mono`, `rh_iff_monoS`, `rh_iff_sign`. Under RH: `rh_xid_online`, `rh_speiser12`. Unconditional tools: the strip principle, the far-right sign, the growth bounds. None of the equivalent statements is proved |
 | 3 | Resume the axiom-free port to height 308 | proved, no axioms | large: about 2,700 declarations plus certificates | not started; recommended as a parallel track |
 | 4 | One more measurement for Conjecture B (a strip at distance 1/4096 from the line) | measurement | about a day of kernel time | not started; optional |
 | 5 | Speiser's converse, more height, deeper classical theory | varies | large | deferred |
-| 6 | Follow-ups to the ladder: (a) the Laguerre inequality on the line, under RH; (b) the sign criterion on one window of heights, as a certificate; (c) a partial-fraction formula for ξ′/ξ; (d) the monotonicity form as a Π⁰₁ sentence | (a) consequence of RH; (b) proved instance and measurement; (c) unconditional tool; (d) reformulation | one or two waves for (d); a few waves each for (a) and (b); large for (c) | proposed on 2026-11-13; not started; waits for the owner's decision |
+| 6 | Follow-ups to the ladder: (a) the Laguerre inequality on the line, under RH; (b) the sign criterion on one window of heights, as a certificate; (c) a partial-fraction formula for ξ′/ξ; (d) the monotonicity form as a Π⁰₁ sentence | (a) consequence of RH; (b) proved instance and measurement; (c) unconditional tool; (d) reformulation | one or two waves for (d); a few waves each for (a) and (b); large for (c) | (d) **done** (W800); (a) **done** (W801–W803); (b) and (c) proposed, not started |
 
 ---
 
@@ -101,13 +104,13 @@ Conventions used below.
 
   | Tower | Directory | Axioms its theorems use | Size | Role |
   |---|---|---|---|---|
-  | Constructive | `lean/TDLean/Constructive` | `propext`, `Quot.sound`. Never `Classical.choice` | 2,614 files, 1.64 million lines, waves W1–W799 | main line. All headline theorems live here, in namespace `TDLean.Constructive.Cx` |
-  | PureReal | `lean/TDLean/PureReal` | none | 989 files (789 committed), 0.77 million lines, waves 1–296 | axiom-free rebuild, namespace `TDLean.PureReal.C` |
+  | Constructive | `lean/TDLean/Constructive` | `propext`, `Quot.sound`. Never `Classical.choice` | 2,618 files, 1.64 million lines, waves W1–W803 | main line. All headline theorems live here, in namespace `TDLean.Constructive.Cx` |
+  | PureReal | `lean/TDLean/PureReal` | none | 990 files, all committed, 0.77 million lines, waves 1–297 | axiom-free rebuild, namespace `TDLean.PureReal.C` |
   | Factor | `lean/TDLean/Factor` | none in its `Pure*` part | 21 files | factor graphs. Holds the axiom-free Redheffer determinant |
-  | Audit | `lean/TDLean/Audit` | not applicable | 1,151 files | the axiom guards, compiled in every full build |
+  | Audit | `lean/TDLean/Audit` | not applicable | 1,156 files | the axiom guards, compiled in every full build |
 
 - **Wave.** One numbered unit of work: a few modules, one audit file, one row in the tower's
-  `README.md`. "W739" is Constructive wave 739. PureReal rows are also numbered H1–H249 (the RH
+  `README.md`. "W739" is Constructive wave 739. PureReal rows are also numbered H1–H250 (the RH
   port), L1–L3 and SV1–SV4.
 - **Guard.** A block `#guard_msgs in #print axioms <name>` in an audit file. The audit files are
   imported from `lean/TDLean.lean`, so the build fails if a theorem's axiom footprint changes.
@@ -227,8 +230,8 @@ Guard text: "does not depend on any axioms".
 
 ### 4.4 What "proved" rests on
 
-- The declaration is in a module compiled by the last full build (9,633 jobs, exit code 0, on
-  2026-11-13, covering W799).
+- The declaration is in a module compiled by the last full build (9,643 jobs, exit code 0, on
+  2026-11-14, covering W803 and H250).
 - An audit file records its axiom footprint, and the build checks that record.
 - Certificates are checked by kernel reduction. No `native_decide` is used, so no compiled code is
   trusted.
@@ -269,6 +272,10 @@ these rows makes RH easier, and none is evidence for it.
 | RH ⇒ the sign with a rate: c·(Re w − ¼)·abs(ξ(w))² ≤ Re(ξ′(w)·conj ξ(w)) for Re w ≥ ¼, with c = 2/(20b + 95) and b a natural number that bounds Re w | `rh_sign_bd`, `rh_sign_gap` | W797, W799 | conditional |
 | RH ⇒ every zero of ξ′ is on the critical line | `rh_xid_online`; off the line `rh_xid_nozero`, `rh_xid_nozero_left` | W797, W799 | conditional. Classical. Without a hypothesis this is proved only up to height 51.5 (W785) |
 | RH ⇒ ζ′(s) ≠ 0 for 0 < Re s < ½ and height at least 12 | `rh_speiser12`, `rh_speiser12_apart` | W798, W799 | conditional. One direction of Speiser's theorem (1934), without the heights below 12. The converse is not proved |
+| Monotonicity at rational points, and RH as a Π⁰₁ sentence over rational tuples (γ, a, b, n): for each tuple a Boolean test compares the n-th rational approximations of abs(ξ(a − γ + bi))² and abs(ξ(a + bi))² | `rh_iff_monoQ`, `rh_iff_monoTest` | W800 | reformulation. No level function is needed. No instance is evaluated |
+| RH ⇒ the Laguerre inequality on the line: Ξ′(t)² − Ξ(t)·Ξ″(t) ≥ Ξ(t)²/192 for every real t | `rh_laguerre` (in w = s/2), `rh_laguerre_t` | W801, W802 | conditional. Without the constant this is classical (Laguerre–Pólya class) |
+| RH ⇒ a zero of ξ′ on the line at which ξ ≠ 0 is simple, with an explicit bound | `rh_laguerre_crit`, `rh_xidd_apart` | W801 | conditional |
+| RH ⇒ Ξ′ does not vanish at both ends of a fine grid on which Ξ stays apart from 0 | `rh_xid_not_two`, `rh_xid_not_two_neg` | W803 | conditional. With Rolle: one zero of Ξ′ between consecutive zeros of Ξ, in a grid form |
 
 ---
 
@@ -299,6 +306,11 @@ Three limits of the prefix, to keep it in proportion.
   an explicit one.
 - The Π⁰₁ sentence is exactly as hard as RH. Its value is that RH becomes a statement about one
   computable Boolean function, on definitions that are fixed in the code.
+
+A second Π⁰₁ form came out of the monotonicity ladder (W800): RH ⇔ every `monoTest γ a b n` passes
+(`rh_iff_monoTest`), for rational γ, a, b and natural n. It needs no level function. Its tests
+compare rational approximations of abs(ξ)² at two rational points. No instance is evaluated, and
+there is no reason to expect that evaluating one is feasible.
 
 ### 6.1 Tile certificates (Conjecture B)
 
@@ -362,6 +374,7 @@ this kind has no slack to spare.
 | W781–W782 | functional equation for ζ′/ζ and a sign in the strip | proved (tools) |
 | W783–W785 (move 1) | a list of located zeros as long as the count is the complete list (`zero_listed`, `simple_all`); one more certified sign of Ξ′ just below 51.5 gives 21 sign changes (`xid_full_515`) | proved. Deficit of ξ′ at 51.5: 0. All 21 zeros of ξ′ in the rectangle are on the line and simple (`xid_online_515`, `xid_simple_515`) |
 | W786–W799 (move 2) | monotonicity ladder. Tools: strip principle, far-right sign, growth bounds. Reformulations: RH ⇔ the modulus of ξ never decreases to the right of the line ⇔ the same with a rate ⇔ Re(ξ′·conj ξ) ≥ 0 right of the line (`rh_iff_mono`, `rh_iff_monoS`, `rh_iff_sign`). Under RH every zero of ξ′ is on the line (`rh_xid_online`) | proved tools, three reformulations, consequences of RH (sections 5 and 10) |
+| W800–W803 (moves 6d, 6a) | RH as a Π⁰₁ sentence over rational tuples (`rh_iff_monoTest`). Under RH: the Laguerre inequality on the line (`rh_laguerre`, `rh_laguerre_t`), simple zeros of ξ′ where ξ ≠ 0 (`rh_xidd_apart`), and no two zeros of Ξ′ at the ends of a fine grid on which Ξ stays apart from 0 (`rh_xid_not_two`) | a reformulation and consequences of RH |
 | R6 | Speiser's theorem: RH ⇔ ζ′ has no zero with 0 < Re s < ½ | **one direction, in part** (W798–W799): RH ⇒ ζ′(s) ≠ 0 for 0 < Re s < ½ and height ≥ 12 (`rh_speiser12`, conditional). Not done: the heights below 12, and the converse (deferred) |
 
 What the rest of R6 still needs: ζ and ζ′/ζ for Re s ≤ 0 (the tower defines ζ only on Re s > 0,
@@ -389,9 +402,12 @@ beyond this rectangle.
 
 How the two halves fit. Rolle's theorem works on the line: between two zeros of Ξ it puts a zero
 of Ξ′. The monotonicity ladder works off the line: under RH the modulus of ξ grows to the right of
-the line, with a rate, so ξ′ has no zero there. One piece is still missing, even under RH: the
-count between two consecutive zeros of Ξ, that is, that Ξ′ has exactly one zero there. Section 10
-proposes it as a follow-up (move 6a, the Laguerre inequality).
+the line, with a rate, so ξ′ has no zero there. The count between two consecutive zeros of Ξ
+comes from the Laguerre inequality Ξ′² − ΞΞ″ ≥ Ξ²/192, which under RH is proved for every real t
+(W801–W802, move 6a). It says that Ξ′/Ξ decreases where Ξ ≠ 0. In Lean this is used on a grid and
+without dividing by Ξ: Ξ′ cannot vanish at both ends of a fine grid on which Ξ stays apart from 0
+(`rh_xid_not_two`, W803). With Rolle this gives one zero of Ξ′ between consecutive zeros of Ξ, in
+a grid form. All of this is conditional on RH.
 
 ---
 
@@ -403,7 +419,8 @@ thesis on those definitions.
 **Height 15: done.** The port of the height-15 proof is complete (6,261 declarations in 230 modules,
 plus 70 certificate modules).
 
-**Height 308: about half done, paused since 2026-11-09** (last commit `b9b8a77`, row H249). The
+**Height 308: about half done, paused since 2026-11-09** (last analytic row H249, `b9b8a77`; the
+certificate family `PZH*` followed on 2026-11-14 as H250). The
 plan is `lean/TDLean/PureReal/PLAN308.md`. The targets are axiom-free counterparts of
 `Cx.rh_upto_308T` and `Cx.count_exact_W308`. Of the 258 analytic modules (6,152 declarations),
 about 121 modules (3,420 declarations, 56 %) are ported. The counts below are rough: they compare
@@ -419,12 +436,12 @@ the plan's module list with the README rows.
 | 6 | Turing's bound | numeric sides ported (H235–H248); the theoretical chain is not | about 285 or more |
 | 7 | assembly: zero lists and the final theorems | not started | about 1,200 semi-generated, plus about 170 |
 | certificates | ζ lines at 308 and 344, far parts, the phase family `PPH*` | done | |
-| certificates | `PZH*`: ζ(½+it) boxes, 200 of 201 heights | generated and compiled, **not committed, no guards, no README row** | the member for height 51.5 |
+| certificates | `PZH*`: ζ(½+it) boxes at all 201 heights | **done** (H250, guards `PureRealWave297`, generator `scripts/genzh_pure.py`) | |
 | certificates | Riemann–Siegel heights (132 modules in the Constructive tower) | not started | needs stage 5 first |
 
 Total left on the analytic side: about 137 modules and 2,730 declarations. `PLAN308.md` estimated
 25 to 150 hours of serial kernel time for the two big certificate families together; the first of
-them (`PZH*`) is now built.
+them (`PZH*`) is now built and committed (H250).
 
 ---
 
@@ -462,7 +479,7 @@ density estimates, or the proportions of Levinson and Conrey.
 | 5 | `GoodHeights` assumes located simple zeros at every height | the deficit reformulation is conditional on something open |
 | 6 | Closed on 2026-11-13: `simple_308` (W784) | no longer a gap |
 | 7 | Speiser's theorem (R6) is half open. One direction is proved for height ≥ 12 (`rh_speiser12`, W799). The heights below 12 are not covered. The converse needs ζ on Re s ≤ 0 and an input of Hadamard type | the sign-change programme still has no closing theorem |
-| 8 | The axiom-free port is paused at about 56 %. 200 `PZH*` files (39 MB) are compiled by every build but are untracked. The progress section of `PLAN308.md` stopped at H148 | risk of losing generated work, and the plan no longer matched the code. A pointer was added today |
+| 8 | The axiom-free port is paused at about 56 %. Closed on 2026-11-14: the `PZH*` files are committed with guards (H250), and the progress section of `PLAN308.md` reaches H250 | the port itself is still paused |
 | 9 | Documentation drift: `rh_routes.md` describes the Rocq development; `lean/README.md` opens with the older framing (a mathlib-based second check of the Rocq results); three older `RiemannHypothesis` definitions exist in mathlib-based directories | a reader can pick up the wrong statement or the wrong status |
 | 10 | Partly closed. The tower now has a maximum principle on rectangles, a Phragmén–Lindelöf principle and a three-lines theorem for vertical strips (W786–W788). It still has no Hadamard product, no partial-fraction formula for ξ′/ξ and no Harnack inequality | each is a tool a future argument is likely to need. In move 2 the three-lines theorem with a rate took the place of a Harnack inequality. The missing partial-fraction formula is the reason why RH up to height 308 gives no instance of the monotonicity or sign forms (section 10, move 6c) |
 
@@ -482,14 +499,16 @@ Working rules that shape the plan: one Lean build at a time on the machine; 8 GB
 per process; a commit only after a full build with no errors; certificate files are generated,
 then checked in the kernel.
 
-Status on 2026-11-13: the owner chose moves 1 and 2. Both are done. Moves 0, 3, 4 and 5 are as
-they were, except that this note is now committed. Move 6 is new: four proposals that build on
-move 2. They wait for the owner's decision.
+Status on 2026-11-13: the owner chose moves 1 and 2. Both are done. Move 6 is new: four proposals
+that build on move 2. Status on 2026-11-14: the owner chose move 0 and the follow-ups 6d and 6a;
+all three are done. Moves 3, 4 and 5 and the follow-ups 6b and 6c are as they were.
 
-### Move 0. Housekeeping
+### Move 0. Housekeeping (done, 2026-11-14)
 
-- **`PZH*` family.** 200 generated files under `lean/TDLean/PureReal/` are untracked, yet every
-  full build compiles them, because the lakefile builds by directory. Add the audit guards and a
+The plan, as written on 2026-11-13:
+
+- **`PZH*` family.** 200 generated files under `lean/TDLean/PureReal/` were untracked, yet every
+  full build compiled them, because the lakefile builds by directory. Add the audit guards and a
   README row (H250), generate the missing member for height 51.5, and commit them with their
   generator `lean/scripts/genzh_pure.py`.
 - Add `__pycache__/` to `.gitignore`.
@@ -497,7 +516,10 @@ move 2. They wait for the owner's decision.
 - Commit this note, its pointers, and `lean/scripts/axiom_census.py`. Done with the update of
   2026-11-13.
 
-Cost: hours. The other items still need the owner's go-ahead.
+Cost: hours. Done on 2026-11-14 as PureReal H250: the 201 `PZH*` modules (the member at 51.5
+came from an older certificate format and needed a two-line change of the generator), the guard
+file `PureRealWave297` (one guard per height, `zeta_half`, no axioms), a README row, the
+generator, the `PLAN308.md` progress through H250, and `__pycache__/` in `.gitignore`.
 
 ### Move 1. Close the two open ends (done, W783–W785)
 
@@ -550,7 +572,7 @@ functional equation |ξ| depends only on the height and on the distance from the
    instance fails, a finite computation shows it. So `rh_iff_mono` is a form of RH of Π⁰₁ type,
    and unlike the one in section 6 it needs no level function. One step is not written down in
    Lean: `XiMono` speaks about all complex points, and the restriction to rational points, which
-   makes it a Π⁰₁ sentence in the strict sense, is missing (move 6d).
+   makes it a Π⁰₁ sentence in the strict sense, was added later (move 6d, W800).
 2. It supplies the half of the ξ′ picture that Rolle cannot. Rolle puts zeros of ξ′ on the line,
    between zeros of ξ. Monotonicity excludes zeros of ξ′ off the line, under RH.
 3. It reaches one direction of Speiser's theorem without ζ on Re s ≤ 0, which is what blocks the
@@ -694,10 +716,10 @@ certificates.
   unbounded, so the strip argument needs the absence of zeros at every height. The classical way
   from finitely many verified zeros to the sign goes through the partial-fraction formula for
   ξ′/ξ, which the tower lacks (move 6c).
-- Under RH the zeros of ξ′ are on the line. That they are simple, and that exactly one lies
-  between two consecutive zeros of Ξ, is not proved (move 6a).
+- Under RH the zeros of ξ′ are on the line. That they are simple where ξ ≠ 0, and the count
+  between consecutive zeros of Ξ in a grid form, came later (move 6a, W801–W803).
 - Speiser's theorem: the heights below 12 and the converse are missing.
-- `XiMono` is not yet written as a Π⁰₁ sentence over rational points (move 6d).
+- `XiMono` as a Π⁰₁ sentence over rational points came later (move 6d, W800).
 
 ### Move 3. Resume the axiom-free port to height 308 (parallel track)
 
@@ -735,11 +757,12 @@ hope that cost is flat in the distance.
 - **Jensen polynomials and the Pólya criterion.** They would fit the sign-variation calculus
   (SV1–SV4). Not evaluated for this note.
 
-### Move 6. Follow-ups to the ladder (proposals, not started)
+### Move 6. Follow-ups to the ladder (6a and 6d done; 6b and 6c proposed)
 
-Four proposals that build on move 2. They are sketches on paper: none is checked in Lean. None is
-a route to RH. They wait for the owner's decision. They are listed in the order in which they
-came up; a suggested order of work is under "Decisions for the owner".
+Four follow-ups that build on move 2. None is a route to RH. They were written as sketches on
+paper on 2026-11-13. The owner chose 6d and 6a on 2026-11-14, and both are Lean theorems now; each
+has a status paragraph below its sketch. 6b and 6c are still sketches and wait for the owner's
+decision.
 
 **6a. The Laguerre inequality on the line, under RH.** Label: consequence of RH. Cost: a few
 waves.
@@ -758,6 +781,17 @@ waves.
   except multiple zeros of ξ, if there are any.
 - *Needs.* The second derivative of ξ near the line, and the tool `R.ms_deriv_ge` (W797) once
   more.
+- *Status: done* (W801–W803). `rh_laguerre`: under RH, (1/48)·|ξ(w)|² ≤ Re(ξ″(w)·conj ξ(w)) +
+  |ξ′(w)|² at every w = ¼ + iy. The formal route differs from the sketch in one point: the rate
+  comes from `monoS_sign` with X = 5, which gives the constant 1/48 for ¼ ≤ Re w ≤ 4, and the
+  modulus of ξ at the line is held fixed with `rh_mono`, so `R.ms_deriv_ge` applies with a
+  constant. `rh_laguerre_t`: Ξ′(t)² − Ξ(t)·Ξ″(t) ≥ Ξ(t)²/192 for every real t, with
+  Ξ″ = `RXdd` and its derivative relation `RXd_der` (W802). `rh_xidd_apart`: a zero of ξ′ on the
+  line where |ξ|² ≥ 1/(k+1) has Re(ξ″·conj ξ) ≥ 1/(48(k+1)), so it is simple. `rh_xid_not_two`
+  (W803): Ξ′ does not vanish at both ends of a fine grid on which Ξ ≥ 1/(m+1) (or ≤ −1/(m+1)).
+  The proof walks along the grid with Ξ′ ≤ −jκh·Ξ and cancels the positive factor Ξ; it never
+  divides by Ξ. The grid step is explicit. What is not formalised: the statement between grid
+  points, and "consecutive zeros" as such.
 
 **6b. The sign criterion on one window of heights, as a certificate.** Label: proved instance,
 with a measured cost. Cost: a few waves for the theorem; the kernel time is not known.
@@ -806,43 +840,52 @@ with a measured cost. Cost: a few waves for the theorem; the kernel time is not 
 - *What it gives.* A second Π⁰₁ form of RH in the strict sense, with no level function (the form
   of section 6 needs the function `kbX`). Like the first one it is exactly as hard as RH, and
   there is no reason to expect that its instances can be evaluated in the kernel.
+- *Status: done* (W800). `XiMonoQ` is `XiMono` at rational points; `mono_of_monoQ` shows that
+  they suffice. A point w is approximated by the rational points (x_K + 1/(K+1)) +
+  (y_K + 1/(K+1))i, where x_K and y_K are approximants of Re w and Im w. Their real part stays
+  above ¼ + γ/2, so no comparison of reals is decided. The uniform continuity of |ξ|² on balls
+  comes from `Xi_ucs` and `normSq_lip`. `monoTest γ a b n` is the Boolean test, and
+  `rh_iff_monoTest`: RH ⇔ every test passes.
 
 ### Decisions for the owner
 
-1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Both are done.
-   Open: what comes next. A suggested order: move 0 (hours; it protects generated work), then the
-   two small follow-ups 6d and 6a, then either 6b or the port (move 3).
-2. This note and its pointers are committed. Open: whether to integrate and commit the 200
-   `PZH*` files with their generator (move 0).
+1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
+   2026-11-14: move 0, then 6d and 6a. All are done. Open: either 6b (a certificate for the sign
+   criterion on one window of heights) or the port (move 3). The earlier suggestion left this
+   choice to the owner.
+2. Done on 2026-11-14: the 201 `PZH*` files are committed with guards and their generator
+   (move 0).
 3. Open: whether to run the port (move 3) as a second agent alongside the main line. It is still
    the only move whose results need no hypothesis and no axiom.
 4. The thesis document and the progress map were brought up to date with move 2 on 2026-11-13.
+   They do not yet mention move 0 or the follow-ups 6a and 6d.
 
 ---
 
 ## 11. How this was checked
 
-For this note (2026-11-13, first version and two updates):
+For this note (2026-11-13 and 2026-11-14, first version and three updates):
 
 - The headline statements were read in the source files named above.
 - Axiom footprints were read from the audit files. `lean/scripts/axiom_census.py` gives the
-  census: 1,151 audit files, 22,999 `#print axioms` commands, 22,455 distinct names. Of the 9,433
-  distinct names guarded for the Constructive tower, 8,882 have `[propext, Quot.sound]`, 302 have
-  `[propext]`, 249 have no axioms, and none has `Classical.choice`. Of the 10,526 for the PureReal
-  tower, 10,482 have no axioms; the other 44 are in `PureRealWave8.lean`, the bridge to the
+  census: 1,156 audit files, 23,257 `#print axioms` commands, 22,713 distinct names. Of the 9,490
+  distinct names guarded for the Constructive tower, 8,932 have `[propext, Quot.sound]`, 305 have
+  `[propext]`, 253 have no axioms, and none has `Classical.choice`. Of the 10,727 for the PureReal
+  tower, 10,683 have no axioms; the other 44 are in `PureRealWave8.lean`, the bridge to the
   Constructive tower, by design. The 1,732 names that do use `Classical.choice` belong to the
   mathlib-based areas and to bridges into mathlib (Spectral 1,693, Core 18, NumberTheory 13,
   Symbols 8).
-- The last full build log ends with "Build completed successfully (9633 jobs)" and exit code 0.
-  It was run on 2026-11-13 after wave 799 and includes all modules of move 2. After it,
-  `scripts/check_sorry.sh` reported 5,898 files clean.
+- The last full build log ends with "Build completed successfully (9643 jobs)" and exit code 0.
+  It was run on 2026-11-14 after wave 803 and includes H250. After it, `scripts/check_sorry.sh`
+  reported 5,908 files clean.
 - Costs, timings and memory figures are quoted from the wave notes and README rows. They were not
   measured again.
 - The plan in move 2 was a paper sketch in the first version of this note. All its steps are Lean
   theorems now (section 10). Two numbers had been checked in floating point for the first
   version: the margin 0.1056 in step M2 (the proved margin is 0.1024), and the zero of Ξ′ at
   height 50.84 (W785 proves the sign change).
-- The proposals of move 6 are paper sketches. They are not checked in Lean or numerically.
+- The proposals 6b and 6c of move 6 are paper sketches. They are not checked in Lean or
+  numerically. 6a and 6d are Lean theorems (W800–W803).
 - References for move 2: the entry for Lagarias (1999) was checked against the journal's page.
   The attribution of the sign criterion to Hinkkanen comes from secondary sources; the original
   paper was not read for this note.
@@ -851,7 +894,7 @@ To check again, from `lean/`:
 
 ```sh
 python3 scripts/axiom_census.py
-cat TDLean/Audit/*.lean | grep -c '^#print axioms'                        # 22999
+cat TDLean/Audit/*.lean | grep -c '^#print axioms'                        # 23257
 cat TDLean/Audit/ConstructiveWave*.lean | grep -c 'Classical.choice'      # 0
 grep -l 'depends on axioms' TDLean/Audit/PureRealWave*.lean               # only PureRealWave8.lean
 grep -rnw sorry TDLean/Constructive TDLean/PureReal TDLean/Factor --include='*.lean' | wc -l   # 0
