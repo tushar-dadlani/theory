@@ -3743,6 +3743,7 @@ import TDLean.Audit.PureRealWave293
 import TDLean.Audit.PureRealWave294
 import TDLean.Audit.PureRealWave295
 import TDLean.Audit.PureRealWave296
+import TDLean.Audit.PureRealWave297
 import TDLean.Audit.ConstructiveWave282
 import TDLean.Audit.ConstructiveWave283
 import TDLean.Audit.ConstructiveWave287

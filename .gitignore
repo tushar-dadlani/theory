@@ -19,3 +19,6 @@ Makefile.conf
 # MCP theorem server: generated index (td-mcp index)
 mcp/index.json
 mcp/server/target/
+
+# Python bytecode
+__pycache__/

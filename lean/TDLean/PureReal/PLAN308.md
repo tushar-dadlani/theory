@@ -60,10 +60,36 @@ every declaration in the closure of the two 308 theorems that is not in the clos
 
 ## Status (2026-11-13)
 
-Committed through H249 (`b9b8a77`, 2026-11-09); the port is paused. About 121 of the 258 analytic modules (3,420 of
-6,152 declarations) are ported. The `PZH*` certificate family (200 files) is generated and compiles, but is not yet
-committed or guarded. Stage-by-stage status and the proposed order of the remaining work: `docs/rh_status.md`,
-section 8 and move 3 of section 10. The progress notes below stop at H148.
+Committed through H250 (2026-11-14); the port is paused. About 121 of the 258 analytic modules (3,420 of
+6,152 declarations) are ported. H250 is the `PZH*` certificate family: the boxes of `ζ(1/2 + it)` at all 201 heights
+(`PPZHt.zeta_half`, guards `Audit/PureRealWave297`), with the generator `scripts/genzh_pure.py`. Stage-by-stage status
+and the proposed order of the remaining work: `docs/rh_status.md`, section 8 and move 3 of section 10. Per-wave
+details are in the rows of `README.md`; the progress notes below summarise H149–H250.
+
+## Progress (2026-11-08 to 2026-11-14), H149–H250
+
+- H149–H161 (winding and the argument principle): `CWinding308`, `CRectCIF308`, `CExpOneInt`, `CWindPt308`,
+  `CExpLogD308`, `CWindPtInt308`, `CArgSide308`, `CWindF308`, `CRouche308`, `CArgMul308`, `CXiSym308`, `CPoly308`,
+  `CRoot308`.
+- H162, H177–H178 (ζ far to the right): `CZetaFar`, `CZetaFarMod`, `CZetaFarTab`.
+- H163–H176 (Kneser, the fundamental theorem of algebra, roots): `CKnSel308` … `CKneser308`, `CPolyBd308`,
+  `CFTA308`, `CFTA2308`, `CFactor308`, `CWindVal308`, `CWindPoly308`, `CRootBd308`, `CRootSep308`,
+  `CRouchePoly308`, `CArgSeg308`.
+- H179–H204 (logarithms, ξ as a holomorphic package, the contour, winding counts, first moments): `CArgRatio308`
+  … `CXiData308`, `CXiGamma308`, `CRightHalf308`, `CRightRegion308`, `CWindNonneg308`, `CDivZero308`,
+  `CWindLin308`, `CWindIter308`, `CWindMoment308`, `CMomentZero308`, `CMomentExact308`, `CLogHolo308`.
+- H205–H218, H221, H228 (sharp Stirling and the sharp Euler–Maclaurin ζ): `CStirSharp308`, `CStirAll308`,
+  `CStirPhase308`, `CEMTerm308`, `CEMTail308`, `CEMAgree308`, `CEMBd308`, `CEMTay308`, `CEMTayE308`,
+  `CEMBridge308` and their preliminaries.
+- H219–H227, H229–H234 (certificates on the line): `CHardyFin308`, `ZLine344`, `CZetaBox308`, `CZetaCert308`,
+  `CPhaseCert308`, `CZSign308`, `CZetaSegN308`, `CGamAll308`, `CZetaConj308`, `CCountLog308`, `CRSBox308`,
+  `CRSRotate308`, `CThetaCx308`, and the phase family `PPH` (H234, 201 heights).
+- H235–H249 (Turing's sides by certified quadrature, Riemann–Siegel theta): `CZetaLogInt308`, `CSideZLog308`,
+  `CZetaFarDecay308`, `CQuadEnc308`, `CTuringNum308`, `CSideQuad308`, `CSideFarNum308`, `CSideBox308`,
+  `CSide308`, `CSideBoxL`, `CSide344`, `CFarNS`, `CFar308`, `CFar344`, `CRSTheta308`.
+- H250 (2026-11-14): the ζ boxes `PZH*` at the 201 heights, committed with guards; the member at 51.5 added.
+- Not ported yet: the sign certificates of Ξ at the listed heights (they combine `PZH*` and `PPH`), the
+  Riemann–Siegel certificates (`CxRSH*`), Turing's assembly at 308 and 344, and the final count.
 
 ## Progress (2026-11-07, porting agent)
 - H146 `CTrig308` (W186): sin/cos shifted by π, period 2π, `C.cis`, Euler, `C.cexp_I_mul`. 8 decls, 5 s.
