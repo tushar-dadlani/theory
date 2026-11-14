@@ -82,7 +82,7 @@ Details, costs and exit criteria are in section 10.
 | 3 | Resume the axiom-free port to height 308 | proved, no axioms | large: about 2,700 declarations plus certificates | not started; recommended as a parallel track |
 | 4 | One more measurement for Conjecture B (a strip at distance 1/4096 from the line) | measurement | about a day of kernel time | not started; optional |
 | 5 | Speiser's converse, more height, deeper classical theory | varies | large | deferred |
-| 6 | Follow-ups to the ladder: (a) the Laguerre inequality on the line, under RH; (b) the sign criterion on one window of heights, as a certificate; (c) a partial-fraction formula for ξ′/ξ; (d) the monotonicity form as a Π⁰₁ sentence | (a) consequence of RH; (b) proved instance and measurement; (c) unconditional tool; (d) reformulation | one or two waves for (d); a few waves each for (a) and (b); large for (c) | (d) **done** (W800); (a) **done** (W801–W803); (b) **in progress**: the criterion is proved (W804–W805), the certificate is designed, not built; (c) not started |
+| 6 | Follow-ups to the ladder: (a) the Laguerre inequality on the line, under RH; (b) the sign criterion on one window of heights, as a certificate; (c) a partial-fraction formula for ξ′/ξ; (d) the monotonicity form as a Π⁰₁ sentence | (a) consequence of RH; (b) proved instance and measurement; (c) unconditional tool; (d) reformulation | one or two waves for (d); a few waves each for (a) and (b); large for (c) | (d) **done** (W800); (a) **done** (W801–W803); (b) the criterion is proved (W804–W805); the certificate is paused (the theta-model route already covers the line without a count, see section 10); (c) not started |
 
 ---
 
@@ -812,6 +812,11 @@ with a measured cost. Cost: a few waves for the theorem; the kernel time is not 
 - *What would be different.* The tile certificates of section 6.1 stay at a positive distance
   from the line, and the method of section 4.1 counts all zeros from height 0 up to the top of
   the window. This certificate would cover the line itself and would need no count.
+  *Correction (2026-11-14):* this comparison missed the theta-model route. RH up to heights 15,
+  22 and 29 (W280–W286, W564–W566) already covers the line without a count: tiles bound ξ from
+  below on a box, and each zero sits in a small hole centred on the line where ξ is shown
+  injective (`HoleCert`, `inj_line`), so the hole holds one zero and it is on the line. So the
+  kind of result 6b aimed at exists; a 6b certificate would be a second way to close a hole.
 - *Expectation.* Turing's method should stay far cheaper: it works on the line, and this
   certificate covers an area. The result would be a second, independent proof of RH on one short
   window, and one measurement. It would say nothing above the window.
@@ -841,6 +846,13 @@ with a measured cost. Cost: a few waves for the theorem; the kernel time is not 
     the instance: every zero of ξ with 10 ≤ Im s ≤ 20 is on the critical line, by a method that
     uses no count. The expectation is unchanged: Turing's method stays cheaper; the value is an
     independent proof on one window, and one measurement.
+  - Revised on 2026-11-14, after the correction above. The cheapest instance reuses the
+    theta-model cover of RH up to 15 (tiles and the hole at ρ₁) and replaces only the hole
+    argument: convexity on the right half of the hole instead of injectivity. It needs bounds for
+    ξ′ and ξ″ in the hole from the polynomial model, through the Taylor series of K(ξ − P) that
+    `HoleCert` already uses for `FE_lip`, and a box form of the criterion. Estimate: two or three
+    waves, little kernel time. The result would be a second proof of the part of RH up to height
+    15 that concerns ρ₁, by a different hole argument. Paused: waits for the owner's decision.
 
 **6c. A partial-fraction formula for ξ′/ξ.** Label: unconditional tool. Cost: large.
 
