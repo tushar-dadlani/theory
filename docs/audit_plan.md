@@ -1,6 +1,7 @@
 # Audit plan for the Lean towers (November 2026)
 
-Status: plan written on 2026-11-14; stage A done (no defect found); stage C next. Findings go to `docs/audit_2026-11.md`.
+Status: plan written on 2026-11-14; stage A done (no defect found); the proof database built and validated on
+2026-11-15 (`lean/scripts/proofdb/`); stage C next, on top of the database. Findings go to `docs/audit_2026-11.md`.
 
 The Riemann hypothesis is open, and this audit does not change that. Its purpose is to check that what the
 repository claims about its own results is true.
