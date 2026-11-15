@@ -1,9 +1,14 @@
-"""genside_pure.py T H : regenerate Constructive CxSide{T} on the pure tower as wip/CSide{T}.lean (H = H number).
+"""genside_pure.py T H [OUTDIR] : regenerate Constructive CxSide{T} on the pure tower as OUTDIR/CSide{T}*.lean (H = H number;
+default OUTDIR lean/.lake/gen/side; existing files are not overwritten).
 Boxes of zeta come from the pure Euler-Maclaurin pieces ZE{T}P{k} (C.zcBoxN), the piece numbers (p, q, m, A, B, alpha,
 beta) are the constructive ones, re-checked against the pure boxes by the kernel (C.pcChk)."""
-import re,sys
+import re,sys,os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+from paths import TDLEAN, scratch
 T=sys.argv[1]; H=int(sys.argv[2]); W=H+40
-src=open(f'/shared/repos/theory/lean/TDLean/Constructive/CxSide{T}.lean').read()
+OUTDIR=sys.argv[3] if len(sys.argv)>3 else scratch('side')
+os.makedirs(OUTDIR, exist_ok=True)
+src=open(f'{TDLEAN}/Constructive/CxSide{T}.lean').read()
 cut={'308':618,'344':690}[T]
 Q=r'(?:⟨(-?\d+), (\d+), by decide⟩|\((-?\d+) : Q\))'
 def q(n,d,a=None,b=None):
@@ -103,7 +108,7 @@ namespace C
     c.append('end C\n\nend TDLean.PureReal\n')
     txt=''.join(c); i=txt.index('namespace C\n')
     c=[txt[:i]+'\n'.join(l[4:] if l.startswith('    ') else l for l in txt[i:].split('\n'))]
-    out=f'/home/dev/pureport/wip/CSide{T}P{ci}.lean'
+    out=f'{OUTDIR}/CSide{T}P{ci}.lean'
     import os
     assert not os.path.exists(out), out
     open(out,'w').write(''.join(c))
@@ -127,7 +132,7 @@ end C
 
 end TDLean.PureReal
 ''')
-out=f'/home/dev/pureport/wip/CSide{T}.lean'
+out=f'{OUTDIR}/CSide{T}.lean'
 import os
 assert not os.path.exists(out), out
 open(out,'w').write(''.join(o)); print(out, len(ks))

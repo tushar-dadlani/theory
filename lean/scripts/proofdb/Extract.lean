@@ -12,8 +12,8 @@
   The dependencies are exactly the constants that `Lean.CollectAxioms.collect` (behind `#print axioms`)
   visits from this constant: statement and body for theorems, definitions and opaques; statement only for
   axioms, constructors and recursors; statement and constructors for inductives; nothing for the quotient
-  primitives. The hashes are Lean's structural `Expr.hash` (64 bits) mixed with the full value of every numeral
-  `≥ 2^64` (`fullHash`); they detect changes and are not a security device. Nothing here is trusted: the database built from this file is checked against the kernel's
+  primitives. The hashes are 64-bit structural hashes (`fullHash`; Lean's own `Expr.hash` is a 32-bit value);
+  they detect changes and are not a security device. Nothing here is trusted: the database built from this file is checked against the kernel's
   own axiom messages (scripts/proofdb/build_db.py).
 -/
 import Lean
@@ -39,27 +39,51 @@ def bigNatDigest (n : Nat) : UInt64 := Id.run do
     m := m / 18446744073709551616
   return h
 
-/-- `Expr.hash` mixed with the full values of the numerals `≥ 2^64` in the expression, in a fixed traversal order.
-  Shared subterms are visited once (pointer set); the traversal uses an explicit work list. -/
+/-- **A 64-bit structural hash** of an expression. Lean's `Expr.hash` is a 32-bit value (the hash field of
+  `Expr.Data`) and reduces numerals mod `2^64`; both caused collisions between different statements. Here every
+  node is hashed with 64-bit mixing: constants by their name (`Name.hash`, 64 bits) and universe levels (Lean's
+  `Level` hash), numerals
+  by all their digits (`bigNatDigest`), strings by their content; binder names, binder information and metadata
+  are ignored, so terms equal up to renaming of bound variables hash alike. Computed bottom-up with an explicit
+  stack; each shared subterm (by pointer) is hashed once. -/
 unsafe def fullHash (e : Expr) : UInt64 := Id.run do
-  let mut acc : UInt64 := e.hash
-  let mut seen : PtrSet Expr := mkPtrSet
-  let mut work : Array Expr := #[e]
-  while h : work.size > 0 do
-    let x := work.back
-    work := work.pop
-    if seen.contains x then continue
-    seen := seen.insert x
-    match x with
-    | .lit (.natVal n) => if n ≥ 18446744073709551616 then acc := mixHash acc (bigNatDigest n)
-    | .app f a => work := (work.push a).push f
-    | .lam _ t b _ => work := (work.push b).push t
-    | .forallE _ t b _ => work := (work.push b).push t
-    | .letE _ t v b _ => work := ((work.push b).push v).push t
-    | .mdata _ b => work := work.push b
-    | .proj _ _ b => work := work.push b
-    | _ => pure ()
-  return acc
+  let mut memo : Std.HashMap USize UInt64 := {}
+  let mut stack : Array (Expr × Bool) := #[(e, false)]
+  let key (x : Expr) : USize := ptrAddrUnsafe x
+  while h : stack.size > 0 do
+    let (x, ready) := stack.back
+    stack := stack.pop
+    if memo.contains (key x) then continue
+    let kids : Array Expr := match x with
+      | .app f a => #[f, a]
+      | .lam _ t b _ => #[t, b]
+      | .forallE _ t b _ => #[t, b]
+      | .letE _ t v b _ => #[t, v, b]
+      | .mdata _ b => #[b]
+      | .proj _ _ b => #[b]
+      | _ => #[]
+    if !ready && kids.any (fun k => !memo.contains (key k)) then
+      stack := stack.push (x, true)
+      for k in kids do
+        unless memo.contains (key k) do stack := stack.push (k, false)
+      continue
+    let hk (k : Expr) : UInt64 := memo.getD (key k) 0
+    let hx : UInt64 := match x with
+      | .bvar i => mixHash 11 (UInt64.ofNat i)
+      | .fvar f => mixHash 12 f.name.hash
+      | .mvar m => mixHash 13 m.name.hash
+      | .sort u => mixHash 14 (hash u)
+      | .const n us => mixHash (mixHash 15 n.hash) (hash us)
+      | .app f a => mixHash (mixHash 16 (hk f)) (hk a)
+      | .lam _ t b _ => mixHash (mixHash 17 (hk t)) (hk b)
+      | .forallE _ t b _ => mixHash (mixHash 18 (hk t)) (hk b)
+      | .letE _ t v b _ => mixHash (mixHash (mixHash 19 (hk t)) (hk v)) (hk b)
+      | .lit (.natVal n) => mixHash 20 (bigNatDigest n)
+      | .lit (.strVal s) => mixHash 21 (hash s)
+      | .mdata _ b => hk b
+      | .proj s i b => mixHash (mixHash (mixHash 22 s.hash) (UInt64.ofNat i)) (hk b)
+    memo := memo.insert (key x) hx
+  return memo.getD (key e) 0
 
 /-- The constants `CollectAxioms.collect` visits from `ci`, and the hash of the body if it is visited. -/
 unsafe def depsOf (ci : ConstantInfo) : Array Name × UInt64 :=

@@ -17,7 +17,7 @@ inside a root is a rectangle checked against that expansion by one kernel call (
 by bisection (the longer side is halved until the lower bound of `Cx.zgBox4` is >= 1/(KB+1)), by Lean `#eval` on
 the data. The roots depend only on j (not on N): boxes with the same s1 share their expansion modules.
 
-Output (DIR, default /home/dev/pureport/wipC/band4, NOT the repo tree):
+Output (DIR, default lean/.lake/gen/band4, NOT the source tree):
   CxZExpD<j>m<mul>_<g>.lean : the data of the roots g*group .. g*group + group - 1 (no theorem)
   CxZExp<j>m<mul>_<g>.lean  : their term checks (`Cx.ZTTerms`), one `decide +kernel` per term, and coefficient checks
   CxBandS<N>.lean           : the leaves of box N (one `decide +kernel` each), the tree, the headline theorems
@@ -30,6 +30,7 @@ from fractions import Fraction as F
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gentile import qlit, FTR
 from genband import Tile, Node, run_lean, low, qa, G_f, n1, etaB_levels, AHDR
+import paths   # lib/paths.py, put on sys.path by genband
 
 D80 = 2 ** 80
 sys.set_int_max_str_digits(0)
@@ -399,7 +400,7 @@ def calib(a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('n', nargs='*', type=int)
-    ap.add_argument('--out', default='/home/dev/pureport/wipC/band4')
+    ap.add_argument('--out', default=paths.scratch('band4'))
     ap.add_argument('--KB', type=int, default=None)
     ap.add_argument('--mul', type=int, default=2); ap.add_argument('--group', type=int, default=2)
     ap.add_argument('--n0mul', type=float, default=3.0); ap.add_argument('--err', type=float, default=0.004)

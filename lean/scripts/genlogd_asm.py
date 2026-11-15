@@ -1,9 +1,21 @@
 #!/usr/bin/env python3
-"""W780: the assembly module CxRolle515U (RQ515 and TQ515 from the segment certificates CxXiLd_*)."""
-import sys, json
-sys.path.insert(0, '/home/dev/pureport/wipC/logd')
-from genlogd import plan, g12, YTOP, OUT
-roots = json.load(open(OUT + '/_roots.json'))
+"""W780: the assembly module CxRolle515U (RQ515 and TQ515 from the segment certificates CxXiLd_*).
+
+usage: genlogd_asm.py [--out OUT] [--roots ROOTS]
+  OUT   : the output directory of genlogd.py (default as there: $GENLOGD_OUT, else lean/.lake/gen/logd); the module
+          is written to OUT/CxRolle515U.lean
+  ROOTS : the _roots.json written by `genlogd.py plan` (default OUT/_roots.json); it records, per root, the leaves
+          and the number of kernel calls, which only enter the counts printed in the module's header
+"""
+import sys, os, json, argparse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import genlogd
+from genlogd import plan, g12, YTOP
+_ap = argparse.ArgumentParser(); _ap.add_argument('--out', default=None); _ap.add_argument('--roots', default=None)
+_a = _ap.parse_args()
+if _a.out: genlogd.set_out(_a.out)
+OUT = genlogd.OUT
+roots = json.load(open(_a.roots or OUT + '/_roots.json'))
 ps = plan(); R = [p['nm'] for p in ps if p['kind'] != 'top']; T = [p['nm'] for p in ps if p['kind'] == 'top']
 def merge(names, Pp, st):
     body = f"sg{names[-1]}"

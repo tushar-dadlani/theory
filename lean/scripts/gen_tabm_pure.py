@@ -1,8 +1,10 @@
 """gen_tabm.py C : print the moment-table block for centre C (replaces `tabC<C>_ok` by decide over 2000 pieces).
 Moments momS k f datP<C> = Σ (6j+3)^k * f(piece j) as Z pairs <Σ x·a, Σ x·b>, k = 0..40, six component functions;
 each checked by its own `decide +kernel`, so no single kernel check holds all 41 degrees at once."""
-import re,sys
-c=sys.argv[1]; L='/shared/repos/theory/lean/TDLean/PureReal'
+import re,sys,os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+from paths import TDLEAN
+c=sys.argv[1]; L=f'{TDLEAN}/PureReal'
 ent=[]
 z=r'⟨(\d+), (\d+)⟩'
 pat=re.compile(r'^\s*\((\d+), \('+z+', '+z+r'\), \('+z+', '+z+r'\), \('+z+', '+z+r'\)\),?\]?\s*$')

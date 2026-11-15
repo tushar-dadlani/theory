@@ -39,11 +39,11 @@ every declaration in the closure of the two 308 theorems that is not in the clos
 | Family | Modules | Decls | What it certifies | Pure status |
 |---|---|---|---|---|
 | CxZetaSeg308P* | 54 | 68,327 | Re ζ(σ+308i) ≥ ½ on [½, 33/16] (bottom side) | **done** (ZE308P0–53, PZLine308, F11) |
-| CxZetaSeg308fP* | 10 | 12,645 | the same on [33/16, 37/16] | to do (F11 generator) |
-| CxZetaSeg344P* | 52 | 73,652 | Re ζ(σ+344i) ≥ ½ (top side) | to do (F11 generator at t = 344) |
-| CxZetaSeg344fP* | 10 | 14,084 | the same, σ ≥ 33/16 | to do |
-| CxZetaHalf* | 198 | 116,040 | ζ(½+it) boxes at the listed heights (zero lists up to 235) | to do; needs the stage-2/3 checkers |
-| CxPhaseHalf* | 198 | 1,920 | phase brackets at the same heights | to do |
+| CxZetaSeg308fP* | 10 | 12,645 | the same on [33/16, 37/16] | started (`ZE308fP0`) |
+| CxZetaSeg344P* | 52 | 73,652 | Re ζ(σ+344i) ≥ ½ (top side) | done (`ZE344P0`–`ZE344P51`, `ZE344P*D`) |
+| CxZetaSeg344fP* | 10 | 14,084 | the same, σ ≥ 33/16 | started (`ZE344fP0`) |
+| CxZetaHalf* | 198 | 116,040 | ζ(½+it) boxes at the listed heights (zero lists up to 235) | done (`PZH*`, H250) |
+| CxPhaseHalf* | 198 | 1,920 | phase brackets at the same heights | done (`PPH`, H234) |
 | CxRSH* | 132 | 67,253 | Riemann–Siegel sign of Ξ at heights in [235, 344] | to do; needs stage 5 |
 
 ## Risks
@@ -58,7 +58,7 @@ every declaration in the closure of the two 308 theorems that is not in the clos
   rather than port a second EM.
 - **Scale.** About 6,150 analytic declarations is roughly the size of the whole RH-15 port (6,261).
 
-## Status (2026-11-13)
+## Status (2026-11-14)
 
 Committed through H250 (2026-11-14); the port is paused. About 121 of the 258 analytic modules (3,420 of
 6,152 declarations) are ported. H250 is the `PZH*` certificate family: the boxes of `ζ(1/2 + it)` at all 201 heights
@@ -97,7 +97,7 @@ details are in the rows of `README.md`; the progress notes below summarise H149�
 - H148 `CWindKern` (W188): the truncated kernel of CxWinding (`C.dsq`, `C.wK`, `C.kern`, `C.kern_mul`,
   `C.kern_eq_inv` via `invA`, `C.PBox`, `C.wK_bd`, `C.sq_sub_le`, `C.wK_lip`, `C.prod_lip`, `C.kL`, `C.kern_lip`,
   `C.kern_ucs`, `R.invC0_respects`). 22 decls, 9 s.
-- Next in order: rest of CxWinding (sides of the square, arcF, winding_square, two_arctan_one), then CxRectCIF,
+- (Historical; done in H149–H161.) Next in order: rest of CxWinding (sides of the square, arcF, winding_square, two_arctan_one), then CxRectCIF,
   CxWindF (HoloR, windI_int — needs a rounding `Q.rnd` without Int division lemmas, and the cos lower bounds behind
   `exp_one_int`), CxWindPt/WindVal/WindPoly, Rouché.
 - Pitfall: an `RE.eqvQ` whose right side must unify with a projection like `(z + -w).re` inside a larger term timed out

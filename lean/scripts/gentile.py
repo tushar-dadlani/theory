@@ -6,7 +6,7 @@ usage: gentile.py S1 S2 T1 T2 NAME [--N0 n] [--K k] [--rtol r] [--out DIR] [--no
   S1 S2 T1 T2 : the tile sigma in [S1, S2], tau in [T1, T2], exact rationals "p/q" (dyadic for a quadtree),
                 0 <= S1 < S2, 0 <= T1 < T2 (T1 = 0 and S1 < 1 < S2 are allowed; s = 1 itself must be outside
                 for the zeta box, i.e. the box of s - 1 must exclude 0)
-  NAME        : the module is written to DIR/NAME.lean (default DIR = /home/dev/pureport/wipC, NOT the repo tree);
+  NAME        : the module is written to DIR/NAME.lean (default DIR = lean/.lake/gen/tile, NOT the source tree);
                 the declarations are suffixed by NAME
   --N0 n      : cut of the Euler-Maclaurin sum (default: max(S, 3*ceil(T2) + 3, 4), S = ceil(S2 + T2));
                 the tail error does not shrink with the tile, only with N0
@@ -25,15 +25,19 @@ each, and the theorems
   tile_low<NAME>   : q <= |zeta(s)|                (1-norm)
   tile_Glow<NAME>  : qG <= |(s-1) zeta(s)|         (zeta1)
 Lean is run twice: once to evaluate the data (#eval, not kernel), once for the kernel check (--check). Every run
-goes through pc.sh (compile lock, FULLBUILD wait, memory watchdog).
+goes through lib/leanrun.py (compile lock, optional FULLBUILD wait and memory watchdog, see lib/paths.py), or through
+the script named by the environment variable GENTILE_PC (same interface: FILE argument, summary line last).
 The script prints `RESULT ...` with N0, K, the boxes, the error terms and the lower bounds."""
 import sys, math, os, subprocess, argparse, re
 from fractions import Fraction as F
 from decimal import Decimal, getcontext
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+from paths import scratch
 getcontext().prec = 60
 PI = Decimal('3.14159265358979323846264338327950288419716939937510582097494459')
 P = 80; D2 = 2**P
-PC = os.environ.get('GENTILE_PC', '/home/dev/pureport/wipC/pc.sh')
+PC = os.environ.get('GENTILE_PC')
+LEANRUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib', 'leanrun.py')
 
 def rdn(x): return F(math.floor(x * D2), D2)
 def rup(x): return F(-math.floor(-x * D2), D2)
@@ -47,8 +51,9 @@ def qlit(fr):
     return f"⟨{fr.numerator}, {fr.denominator}, by decide⟩"
 
 def run_lean(path):
-    """Compile `path` through pc.sh; return (output of Lean, summary line of pc.sh)."""
-    r = subprocess.run([PC, path], capture_output=True, text=True)
+    """Compile `path` through lib/leanrun.py (or $GENTILE_PC); return (output of Lean, its summary line)."""
+    path = os.path.abspath(path)
+    r = subprocess.run([PC, path] if PC else [sys.executable, LEANRUN, path], capture_output=True, text=True)
     return open(path + '.log').read(), r.stdout.strip().split('\n')[-1]
 
 HDR = ("import TDLean.Constructive.CxZetaTile\n\nnamespace TDLean.Constructive\n\nopen Q\n\nnamespace Cx\n\n"
@@ -60,10 +65,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('s1'); ap.add_argument('s2'); ap.add_argument('t1'); ap.add_argument('t2'); ap.add_argument('name')
     ap.add_argument('--N0', type=int, default=None); ap.add_argument('--K', type=int, default=None)
-    ap.add_argument('--out', default='/home/dev/pureport/wipC'); ap.add_argument('--rtol', type=float, default=0.02)
+    ap.add_argument('--out', default=scratch('tile')); ap.add_argument('--rtol', type=float, default=0.02)
     ap.add_argument('--noG', action='store_true'); ap.add_argument('--noZ', action='store_true')
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
     s1, s2, t1, t2 = F(a.s1), F(a.s2), F(a.t1), F(a.t2); nm = a.name
     assert 0 <= s1 < s2 and 0 <= t1 < t2
     c1 = (s1 + s2) / 2; c2 = (t1 + t2) / 2

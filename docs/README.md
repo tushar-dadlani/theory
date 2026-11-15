@@ -6,9 +6,11 @@ hand-worked material such as `ARC_SOLVING_BY_HAND.md`.
 ## Start here
 
 - **`rh_status.md`** — the current status of the Riemann-hypothesis work in the Lean towers
-  (`lean/TDLean/Constructive`, `lean/TDLean/PureReal`) as of 2026-11-13, with the plan for the
+  (`lean/TDLean/Constructive`, `lean/TDLean/PureReal`) as of its status date, with the plan for the
   next moves. RH is open; the note says what is proved, what is only a reformulation, and what
   is a measurement. Start here; `rh_routes.md` below describes the older Rocq development.
+- **`audit_2026-11.md`** — the November 2026 audit of the Lean towers: the plan (`audit_plan.md`), the
+  ledgers (`audit/`), the proof database (`lean/scripts/proofdb/`), and the findings.
 - **`rh_routes.md`** — what the Riemann-side formalization does and does not prove, the three
   distinct RH proof programs and how they differ, and where the certified zeros actually sit
   (none of the three). Read this before trusting a status claim elsewhere.

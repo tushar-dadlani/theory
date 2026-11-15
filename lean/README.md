@@ -1,5 +1,11 @@
 # TDLean — a Lean 4 second verification of td-theory
 
+> **Note (2026-11-15).** This README describes the original mathlib scaffold. The main content of `TDLean`
+> today is the choice-free Constructive tower and the axiom-free PureReal tower (the Riemann-hypothesis work:
+> RH verified to height 308, axiom-free to 15; RH itself is open). For the current state read
+> `docs/rh_status.md`; for the audit, `docs/audit_2026-11.md`. The axiom checks now live in `TDLean/Audit/`
+> (1,160 files); for the two towers they assert `[propext, Quot.sound]` or no axioms, never `Classical.choice`.
+
 An **independent re-verification**, in Lean 4 + mathlib, of results already machine-checked
 in Rocq 9.1.1 elsewhere in this repository. Same worktree, same git history, different
 prover.

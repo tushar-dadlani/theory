@@ -52,10 +52,12 @@ axiom set of a constant is what `#print axioms` would print.
 **Axiom sets and tree hashes** are computed once per strongly connected component (inductive types and their
 constructors refer to each other), children before parents. The tree hash is SHA-256 over the component's own
 data (names, kinds, statement and body hashes) and the tree hashes of everything it uses. Statement and body
-hashes are Lean's 64-bit structural `Expr.hash` mixed with the full value of every numeral `≥ 2^64`
-(`fullHash` in `Extract.lean`). Plain `Expr.hash` reduces numerals mod `2^64`, and certificate statements that
-differ only in large numbers then hash alike (found on 2026-11-15 with the `dupes` query: 47 different
-`strip_tiles10_*` statements had one hash). The hashes detect change; they are not a security device.
+hashes are 64-bit structural hashes computed by the extractor (`fullHash` in `Extract.lean`): constants by
+their 64-bit name hash, numerals by all their digits, bound-variable names and metadata ignored. Lean's own
+`Expr.hash` is not used: it is a 32-bit value and reduces numerals mod `2^64`, and both caused collisions
+between different statements (found on 2026-11-15: 47 different `strip_tiles10_*` statements with one hash,
+and 22 colliding groups among the duplicates, found by the stage E audit). The hashes detect change; they are
+not a security device.
 
 ## Queries
 

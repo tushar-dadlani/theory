@@ -1,7 +1,11 @@
-"""conv_xicert.py K H W: TDLean/Constructive/CxXiCert{K}.lean -> TDLean/PureReal/CXiCert{K}.lean."""
+"""conv_xicert.py K H W [OUTDIR]: TDLean/Constructive/CxXiCert{K}.lean -> OUTDIR/CXiCert{K}.lean
+(OUTDIR defaults to TDLean/PureReal, the place the module was installed; the file must not exist yet)."""
 import sys, re, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+from paths import TDLEAN
 K, H, W = sys.argv[1:4]
-L = '/shared/repos/theory/lean/TDLean'
+L = TDLEAN
+OUTDIR = sys.argv[4] if len(sys.argv) > 4 else f'{L}/PureReal'
 s = open(f'{L}/Constructive/CxXiCert{K}.lean').read()
 body = s[s.index('-/\n') + 3:]
 cen = {'0': '15', '1': '45'}[K]
@@ -25,7 +29,7 @@ body = body.replace('2 ^ 100', str(2 ** 100))
 body = re.sub(r'\{u : Cx\}', '{u : C}', body)
 body = re.sub(r'\bnorm \(', 'n1 (', body)
 assert '^' not in body.replace('2 ^ 100', ''), [l for l in body.split('\n') if '^' in l][:3]
-out = f'{L}/PureReal/CXiCert{K}.lean'
+out = f'{OUTDIR}/CXiCert{K}.lean'
 assert not os.path.exists(out)
 open(out, 'w').write(hdr + body)
 print('ok', out)

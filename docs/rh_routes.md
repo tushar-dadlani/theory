@@ -5,8 +5,8 @@
 > [`rh_status.md`](rh_status.md). The warning below still applies: verified zeros are not a
 > proof of RH.
 
-This note exists because the work in this repository is easy to over-read. Nine zeros of
-`Xi` have been certified on the critical line. That is an **existential** result, and RH is
+This note exists because the work in this repository is easy to over-read. In the Rocq development, nine zeros of
+`Xi` have been certified on the critical line (the Lean towers go much further; see `rh_status.md`). That is an **existential** result, and RH is
 **universal**. The two are almost unrelated, and saying so precisely is more useful than
 any further zero.
 
@@ -325,7 +325,8 @@ small. `HilbertPolyaCapstone.rh_conditional_realization` runs the other way — 
 **None of the three.** They are `∃` statements: nine points shown to be zeros and shown to
 lie on the line. Route A wants `∀` by exhaustion, B by exclusion, C by structure. Existence
 of zeros *on* the line places no constraint on zeros *off* it — every result in this
-repository is consistent with a zero at `0.6 + 100i`.
+Rocq development is consistent with a zero at `0.6 + 100i` (the Lean towers exclude it: RH holds
+there up to height 308, `Cx.rh_upto_308T`; see `rh_status.md`).
 
 The one genuine connection is to Route A's lower half:
 `WeylWinding.weyl_winding_count` recasts the same sign changes as half-windings of the Weyl
@@ -334,7 +335,7 @@ before it says anything at all about RH at any height — and which cannot reach
 
 ## 6. Scope honesty
 
-Completing Route A at height 49 would give a machine-checked "RH up to height 49". That is
+Completing Route A at height 49 would give a machine-checked "RH up to height 49" (done in Lean, to height 308; see `rh_status.md`, section 4). That is
 about eleven orders of magnitude below what has been verified numerically since the 1980s
 (all zeros to height ~3×10¹², isolated zeros near 10²⁴). Its value would be that it is
 machine-checked, not the height reached.

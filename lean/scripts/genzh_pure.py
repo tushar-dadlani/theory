@@ -5,11 +5,13 @@ rationals; each term is checked by the tower's term check at σ = 1/2 (`C.tchk`,
 checks `C.zdOK` and the comparison of `C.zdBox` with the stored endpoints by one kernel call each.
 """
 import sys, re
-sys.path.insert(0, '/home/dev/pureport/gen')
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+from paths import TDLEAN
 from conv_em import split_top, qval, plit, parse_list, strip_br
 
 name = sys.argv[1]; outdir = sys.argv[2]
-src = f'/shared/repos/theory/lean/TDLean/Constructive/CxZetaHalf{name}.lean'
+src = f'{TDLEAN}/Constructive/CxZetaHalf{name}.lean'
 text = open(src).read()
 # the height is `t{name}`, or `th{name}` in the older W571 instance (CxZetaHalf515)
 T = qval(re.search(rf'abbrev th?{name} : Q := (.*)', text).group(1))

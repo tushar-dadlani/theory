@@ -20,7 +20,7 @@ quarter of its float slack (least |G|_1 on the root minus 1/(KB+1)), at most --c
 least --floor * S (default 2.2); the evaluated error is then read back from Lean and N0 is raised if it is too
 large. (genband4.py used N0 = 3 * height with one KB per box, which stops working near height 35.)
 
-Output (DIR, default /home/dev/pureport/wipC/band5, NOT the repo tree); a group is a run of consecutive roots
+Output (DIR, default lean/.lake/gen/band5, NOT the source tree); a group is a run of consecutive roots
 whose data have at most --bud cells (N0 + 2) * (K + 1) in total (a single root may exceed it):
   CxZExpD<J>m2_<g>.lean : the data of the expansions of group g (no theorem; `noncomputable` literals: no compiled code)
   CxZExp<J>m2_<g>.lean  : their term checks (`Cx.ZTTerms`), one `decide +kernel` per term, and coefficient checks
@@ -48,6 +48,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gentile import qlit, FTR
 from genband import run_lean, low, qa, G_f, n1, etaB_levels, AHDR
 from genband4 import Exp, eval_exps, Chk, SRCH, dyn, subtree, geom, HDR4, HDRD
+import paths   # lib/paths.py, put on sys.path by genband
 
 sys.set_int_max_str_digits(0)
 CMODEL = 0.0065 * 1.06      # PTAIL ~ CMODEL * S^5 / N0^3.5 (measured at (N0, S) = (66, 22), (111, 37), (420, 102))
@@ -307,7 +308,7 @@ class Fam:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--top', type=float, required=True)
-    ap.add_argument('--out', default='/home/dev/pureport/wipC/band5')
+    ap.add_argument('--out', default=paths.scratch('band5'))
     ap.add_argument('--j', type=int, default=8); ap.add_argument('--mul', type=int, default=2)
     ap.add_argument('--nmin', type=int, default=32)
     ap.add_argument('--KB', type=int, default=None)

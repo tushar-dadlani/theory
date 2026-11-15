@@ -16,11 +16,12 @@ usage:
       the quadtree of zeta tiles toward the pole alone: a lower bound for |zeta(s)| on
       [7/8, 9/8] x [0, 1/8] minus the hole [1 - 2^-D, 1 + 2^-D] x [0, 2^-D]; one module per level (6 tiles).
 
-  --out DIR   : where the modules are written (default /home/dev/pureport/wipC/band, NOT the repo tree)
+  --out DIR   : where the modules are written (default lean/.lake/gen/band, NOT the source tree)
   --KB k      : the bound index, all tile bounds are >= 1/(k+1) (default: ceil(1.6/m) - 1 with m a floating
                 estimate of min |G| on the region, at least 1; 15 with --pole zeta, whose conversion loses a
                 factor: the converted bound of a zeta tile at distance rho from 1 is q_zeta * rho / 2)
-  --check     : kernel-check the modules one at a time (compile lock, FULLBUILD wait, 8 GB watchdog) into a
+  --check     : kernel-check the modules one at a time (compile lock, optional FULLBUILD wait and memory watchdog
+                from THEORY_LOCK / THEORY_FULLBUILD / THEORY_WATCH, see lib/paths.py) into a
                 scratch root DIR/.chk (the imports of the generated modules are rewritten to that root; the
                 files in DIR keep their final names TDLean.Constructive.<module>), and print the cost; a tile
                 module that was checked before and is unchanged is not checked again. The cost (seconds and
@@ -43,12 +44,14 @@ from fractions import Fraction as F
 from decimal import Decimal, getcontext
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gentile import rdn, rup, dec2frac, qlit, PI, HDR, FTR
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+import paths
 getcontext().prec = 60
 
-REPO = os.environ.get('GENBAND_REPO', '/shared/repos/theory/lean')
-LOCK = '/home/dev/pureport/work/compile.lock'
-FULL = '/home/dev/pureport/work/FULLBUILD'
-WATCH = '/home/dev/pureport/work/rsswatch.sh'
+REPO = os.environ.get('GENBAND_REPO', paths.LEAN_DIR)
+LOCK = paths.LOCK      # machine-local build orchestration: see lib/paths.py (THEORY_LOCK, THEORY_FULLBUILD,
+FULL = paths.FULL      # THEORY_WATCH); without them a lock in lean/.lake, no full-build wait, no watchdog
+WATCH = paths.WATCH
 _env = None
 
 def lean_env():
@@ -62,13 +65,14 @@ def lean_env():
 def run_lean(src, olean=None, chk=None, timeout=3000):
     """One Lean process on `src` under the compile lock and the memory watchdog.
     Returns (output, seconds, peak RSS in GB, exit code)."""
-    while os.path.exists(FULL): time.sleep(30)
+    while FULL and os.path.exists(FULL): time.sleep(30)
     env = lean_env()
     if chk: env['LEAN_PATH'] = chk + ':' + env['LEAN_PATH']
     cmd = ['lean'] + (['-R', chk] if chk else []) + [src] + (['-o', olean] if olean else [])
+    os.makedirs(os.path.dirname(LOCK), exist_ok=True)
     with open(LOCK, 'a') as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
-        w = subprocess.Popen([WATCH]) if os.path.exists(WATCH) else None
+        w = subprocess.Popen([WATCH]) if WATCH and os.path.exists(WATCH) else None
         t = time.time()
         with open(src + '.log', 'w') as lg:
             p = subprocess.Popen(cmd, cwd=REPO, env=env, stdout=lg, stderr=subprocess.STDOUT)
@@ -580,7 +584,7 @@ def zpole(a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('n', nargs='?', type=int)
-    ap.add_argument('--out', default='/home/dev/pureport/wipC/band')
+    ap.add_argument('--out', default=paths.scratch('band'))
     ap.add_argument('--KB', type=int, default=None)
     ap.add_argument('--pole', choices=['G', 'zeta'], default='G'); ap.add_argument('--pole-depth', type=int, default=8)
     ap.add_argument('--zpole', type=int, default=None)

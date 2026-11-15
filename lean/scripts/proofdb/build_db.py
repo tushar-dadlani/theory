@@ -40,9 +40,15 @@ def tower_of(mod):
     return mod.split('.')[0]
 
 
+GEN_FAMILIES = re.compile(r'^(CxZetaSeg|CxZetaHalf|CxRSH|CxPhaseHalf|CxBand|CxPoleZ|CxZExp|CxXiLd_|CxThE_|CxThP|CxXi15C|'
+                         r'CxXiCert|PZH|PPH|PThE|PThP|PXi15|ZE3)')
+
+
 def generated(mod):
     if not mod.startswith('TDLean.'):
         return 0
+    if GEN_FAMILIES.match(mod.split('.')[-1]):
+        return 1
     f = os.path.join(ROOT, *mod.split('.')) + '.lean'
     try:
         head = open(f, encoding='utf-8').read(1500).lower()
@@ -210,11 +216,15 @@ def main():
     db.executemany('INSERT INTO guards VALUES (?,?,?,?,?)', rows)
     doc = os.path.join(ROOT, '..', 'docs', 'rh_status.md')
     crow = []
+    by_short = {}
+    for nm in names:
+        if nm.startswith('TDLean.'):
+            by_short.setdefault(nm.split('.')[-1], []).append(nm)
     for tok, line in cited(doc).items():
         res = tok if tok in nid else None
         if res is None:
-            suff = '.' + tok
-            cands = [nm for nm in gm if nm.endswith(suff)]
+            cands = by_short.get(tok.split('.')[-1], [])
+            cands = [nm for nm in cands if nm == tok or nm.endswith('.' + tok)]
             res = ';'.join(cands[:4]) if cands else None
         crow.append((tok, 'docs/rh_status.md', line, res))
     db.executemany('INSERT INTO claims VALUES (?,?,?,?)', crow)

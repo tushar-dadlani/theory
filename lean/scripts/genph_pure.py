@@ -6,12 +6,14 @@ The constructive datum brackets arctan(1/(2t)) by γ; the pure check `C.atOK` br
 `|2t|, tan γ' ≤ M` for `c = M = ⌈2t⌉ + 1`. The other fields (log π, v, log v, Y') are kept.
 """
 import sys, re, math
-sys.path.insert(0, '/home/dev/pureport/gen')
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+from paths import TDLEAN
 from fractions import Fraction as F
 from conv_em import split_top, qval, plit
 
 name = sys.argv[1]; outdir = sys.argv[2]
-src = f'/shared/repos/theory/lean/TDLean/Constructive/CxPhaseHalf{name}.lean'
+src = f'{TDLEAN}/Constructive/CxPhaseHalf{name}.lean'
 text = open(src).read()
 T = qval(re.search(rf'abbrev t{name}p : Q := (.*)', text).group(1))
 m = re.search(rf'def ph{name} : PhaseD := ⟨(.*)⟩\n', text)

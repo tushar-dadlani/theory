@@ -1,9 +1,11 @@
 """genem.py FAM K OUTDIR : pure module ZE{FAM}P{K} (FAM in 308f, 344, 344f) from Constructive CxZetaSeg{FAM}P{K}."""
 import sys
-sys.path.insert(0,'/home/dev/pureport/gen')
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+from paths import TDLEAN
 from conv_em import piece, plit
 fam=sys.argv[1]; k=int(sys.argv[2]); outdir=sys.argv[3]
-src=f'/shared/repos/theory/lean/TDLean/Constructive/CxZetaSeg{fam}P{k}.lean'
+src=f'{TDLEAN}/Constructive/CxZetaSeg{fam}P{k}.lean'
 nm=f'{fam}_{k}'
 T,sa,sb,D,B=piece(src,nm)
 N=len(D); assert N in (620,692), N; N0=N-2; tt=int(T)

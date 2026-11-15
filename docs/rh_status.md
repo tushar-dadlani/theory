@@ -47,8 +47,8 @@ Contents
 | Where are the zeros of ξ′? | Up to height 51.5 there are exactly 21 with −1 ≤ Re s ≤ 2. All are on the critical line and simple. Above that height nothing is proved without a hypothesis. Under RH every zero of ξ′ is on the critical line, at every height; it is simple wherever ξ ≠ 0; and Ξ′ cannot vanish at both ends of a fine grid on which Ξ stays apart from 0, which with Rolle gives one zero of Ξ′ between consecutive zeros of Ξ (all conditional). | `Cx.xid_online_515`, `Cx.xid_simple_515` (W785); `Cx.rh_xid_online` (W799); `Cx.rh_xidd_apart` (W801); `Cx.rh_xid_not_two` (W803) |
 | Which theorems hold at all heights? | Hardy (infinitely many zeros on the line), Selberg (a positive proportion of zeros on the line), the zero-free region of width c/log t, the prime number theorem with error exp(−c√log X), Turing's criterion with explicit constants. | section 4.2 |
 | Which equivalent forms are proved? | Mertens with exponent ½ + ε, power saving in the prime number theorem, uniform and local forms, a determinant form, halting searches, and one explicit Π⁰₁ sentence. Since W799 also three forms about the size of ξ to the right of the critical line: its modulus never decreases as one moves to the right (`rh_iff_mono`), the same with a rate (`rh_iff_monoS`), and Re(ξ′·conj ξ) ≥ 0 (`rh_iff_sign`). Since W800 a second Π⁰₁ sentence, over rational tuples and with no level function (`rh_iff_monoTest`). Each form restates RH. None is proved. | sections 5, 6 and 10 |
-| How far is the Π⁰₁ sentence verified? | Its instances n ≤ 302 are proved. They follow from the height-308 theorem. They are not evaluated. | `Cx.pi01_prefix` (W755) |
-| Is the code healthy? | The last full build finished without errors (9,647 jobs). There are 23,269 axiom guards in 1,158 audit files. The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
+| How far is the Π⁰₁ sentence verified? | For the `kbY` form of the sentence, its instances n ≤ 302 are proved. They follow from the height-308 theorem. They are not evaluated. For the `kbX` form the same prefix holds only under a comparison of constants that is not proved. | `Cx.pi01_prefix` (W755) |
+| Is the code healthy? | The last full build finished without errors (9,651 jobs, at W807). There are 23,296 axiom checks in 1,160 audit files (23,038 distinct names). The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
 
 ### 1.2 Assessment in five points
 
@@ -106,10 +106,15 @@ Conventions used below.
   | Tower | Directory | Axioms its theorems use | Size | Role |
   |---|---|---|---|---|
   | Constructive | `lean/TDLean/Constructive` | `propext`, `Quot.sound`. Never `Classical.choice` | 2,620 files, 1.64 million lines, waves W1–W805 | main line. All headline theorems live here, in namespace `TDLean.Constructive.Cx` |
-  | PureReal | `lean/TDLean/PureReal` | none | 990 files, all committed, 0.77 million lines, waves 1–297 | axiom-free rebuild, namespace `TDLean.PureReal.C` |
-  | Factor | `lean/TDLean/Factor` | none in its `Pure*` part | 21 files | factor graphs. Holds the axiom-free Redheffer determinant |
-  | Audit | `lean/TDLean/Audit` | not applicable | 1,158 files | the axiom guards, compiled in every full build |
+  | PureReal | `lean/TDLean/PureReal` | none for every result. Exceptions, none used by a result: the bridge modules (`Bridge`, `OneBridge`, `UncountableBridge`), the `One` demonstrations, Lean-generated `injEq` lemmas, and the ring tactics' meta code (which uses `Classical.choice` but occurs in no proof) | 990 files, all committed, 0.77 million lines, waves 1–297 | axiom-free rebuild, namespace `TDLean.PureReal.C` |
+  | Factor | `lean/TDLean/Factor` | none for the results of its `Pure*` part (the bridges `PureBridge`, `PureRatBridge` and generated `injEq` lemmas excepted) | 21 files | factor graphs. Holds the axiom-free Redheffer determinant |
+  | Audit | `lean/TDLean/Audit` | not applicable | 1,160 files | the axiom guards, compiled in every full build |
 
+- **The two towers are bridged only up to exp** (audit, 2026-11-15). A Lean bridge proves that Q, R, the
+  orders and exp agree between PureReal and Constructive. Above exp (complex numbers, π, log, Γ, ζ, ξ and the
+  RH statements) the two towers have parallel definitions that agree by porting and by separate
+  characterisations, not by a proof. A result listed with both versions is two theorems about two sets of
+  definitions: read it as "ported", not as "the same theorem".
 - **Wave.** One numbered unit of work: a few modules, one audit file, one row in the tower's
   `README.md`. "W739" is Constructive wave 739. PureReal rows are also numbered H1–H250 (the RH
   port), L1–L3 and SV1–SV4.
@@ -199,13 +204,13 @@ W597, about one hour of kernel time).
 | Theorem | Name | Waves | Remarks |
 |---|---|---|---|
 | Hardy: zeros on the critical line beyond every height | `hardy_inf` | W477 | |
-| Selberg: a positive proportion of the zeros is on the line, N₀(T) ≥ c·T·log T | `selberg_positive` | W479–W717 | the constants are explicit and very weak: c is about 10⁻²⁷³, and the bound starts at T ≥ 2^k₀ with k₀ about 2³⁹⁵ |
+| Selberg: a positive proportion of the zeros is on the line, N₀(T) ≥ c·T·log T | `selberg_positive` (an existence statement); the explicit form is `selberg_interp` | W479–W717 | the constants are explicit and very weak: c is about 10⁻²⁷³, and the bound starts at T ≥ 2^k₀ with k₀ about 2³⁹⁵ (these magnitudes are read off `selberg_interp`, not stated in `selberg_positive`). What is proved is the lower bound N₀(T) ≥ c·T·log T; calling it a positive proportion also uses N(T) ≪ T log T, which is classical but not cited here as an unconditional Lean theorem |
 | Zero-free region of width c/log t, at every height | `zero_free_unc` | W287–W297 | explicit constants |
 | ψ(X) = X + O(X·exp(−c√log X)) | `psi_sqrt` | W365–W375 | also `mertens_sqrt` (W376) and `pi_li_sqrt` for π(X) − Li(X) (W379) |
 | Explicit formula for ψ₁ over a Landau contour | `psi1_explicit_L` | W359 | pointwise pieces. Not in closed asymptotic form |
 | No zero-free half-plane and no Mertens bound below exponent ½ | `no_zfhp_below_half`, `no_mertens_below_half` | W380, W360 | both follow from the first zero. This is the sense in which ½ is the best possible exponent |
-| Turing's criterion: a completeness test for a zero list from values on the line | `turing_certify_wideF` and its chain | W598–W738 | the error term is 3·lg(T+8) + 24 (after the sharpening of W715–W738). Instances at 100, 200, 308 give the exact counts above |
-| Lower bound for ξ near the line at small height: below height 50, the modulus of ξ is at least δ/10⁸⁹ at distance δ | `xi_A2print` | W746 | far from sharp |
+| Turing's criterion: a completeness test for a zero list from values on the line | `turing_certify_wideF` (a criterion: the side and far integral bounds, the winding identity and one numeric inequality are its hypotheses) and its chain; the side bound is `zeta_logint_atPJ`, `side_zlow_bd` | W598–W738 | the error term is 3·lg(T+8) + 24 (after the sharpening of W715–W738). Instances at 100, 200, 308 give the exact counts above |
+| Lower bound for ξ near the line at small height. In w = s/2: for 0 ≤ δ ≤ 1/16, abs(Re w − ¼) ≥ δ, −¼ ≤ Re w ≤ ¾ and abs(Im w) ≤ 25, abs(Re ξ(w)) + abs(Im ξ(w)) ≥ δ/10⁸⁹ (in s: distance 2δ from the line, height up to 50) | `xi_A2print` | W746 | far from sharp |
 | Functional equation for ζ′/ζ in the strip, and Re ζ′/ζ(s) + Re ζ′/ζ(1−s) ≤ −3/20 for height at least 12 | `logd_fe`, `logd_fe_sign12` | W781–W782 | tools |
 | Maximum modulus principle on a rectangle. Phragmén–Lindelöf principle and three-lines theorem on a vertical strip, for growth of exponential type in the height | `max_mod_rect`, `strip_pl`, `strip_three` | W786–W788 | general tools of complex analysis, for any holomorphic function. New in the tower |
 | Bounds for ξ on vertical strips at every height, in the coordinate w = s/2: the square of the modulus of ξ is at most exp(4k + B(X)) for abs(Re w) ≤ X and abs(Im w) ≤ k, and at least exp(−4k − 10X − 291) for 1 ≤ Re w ≤ X and abs(Im w) ≤ k | `xi_strip_upE`, `xi_strip_right_lowE` | W789–W790 | crude on purpose: exponential type is all that the strip principle needs. The lower bound lives in Re s ≥ 2, where ζ has no zeros for an elementary reason |
@@ -224,7 +229,7 @@ Guard text: "does not depend on any axioms".
 | RH up to height 15; the zero is ρ₁ or its conjugate | `C.rh_upto_15` | `PureReal/CRH15.lean:140` |
 | ρ₁ is a simple zero | `C.rho15_simple` | PureReal wave 182 |
 | Re ζ(x + 308i) ≥ ½ for x in [½, 33/16], through an axiom-free Euler–Maclaurin continuation | `PZLine308.re_zeta_ge` | PureReal wave 38 and the F1–F11 rows |
-| The numeric side terms of Turing's bound at 308 and 344 | `C.side308`, `C.far308` | rows H235–H248 |
+| The numeric side terms of Turing's bound at 308 and 344 | `C.side308`, `C.far308`, `C.side344`, `C.far344` | rows H235–H248 |
 | The logarithm is forced by order | `LogLike.eq_scale_mul` | rows L1–L3 |
 | A finite sign-variation calculus (variation, closure, Descartes) | `SignVar`, `SignVarQ`, `SignClosed`, `Descartes` | rows SV1–SV4 |
 | The determinant of the Redheffer matrix equals the Mertens function M(N) | `Factor.Pure.redheffer_det` | Factor wave 20 |
@@ -267,8 +272,8 @@ these rows makes RH easier, and none is evidence for it.
 | Sign changes account for all zeros at every height | `deficit_iff`, `deficit_zero_iff` | W764 | reformulation, conditional on `GoodHeights`. That hypothesis implies that every zero is simple (`gd_simple`, W752), which is itself open |
 | RH ⇒ a lower bound for ξ right of the line at every height: 1 ≤ exp(7k + B)·(modulus of ξ)² for ¼ + 1/(2(d+1)) ≤ Re w ≤ X and abs(Im w) ≤ k, with w = s/2 | `xi_low_RHE` | W791 | conditional. B is computed from the rates in the hypothesis |
 | No exact zero right of the line gives RH with its rates | `rh_of_nozero` | W792 | conditional (one direction; the other is immediate). The hypothesis is negative: (s−1)ζ(s) = 0 is impossible for Re s ≥ ½ + 1/(m+1). The rates are found by a finite walk from Re s = 5/2 to the left |
-| Monotonicity (`XiMono`): for c > 0 and Re s ≥ (1+c)/2, the modulus of ξ(s − c) is at most the modulus of ξ(s) | `rh_iff_mono`, from `rh_mono` and `mono_rh` | W793, W796 | reformulation. Classical (Sondow and Dumitrescu 2010). The direction RH ⇒ monotonicity uses the Phragmén–Lindelöf principle on a strip, and no Hadamard product |
-| Monotonicity with a rate (`XiMonoS`), in the coordinate w = s/2: for γ > 0, X ≥ 4 + γ and ¼ + γ/2 ≤ Re w ≤ X, exp(2κ·(Re w − ¼ − γ/2))·abs(ξ(w − γ))² ≤ abs(ξ(w))², for every κ with 2κ·(X − ¼ − γ/2) ≤ γ/5 | `rh_iff_monoS`, from `rh_monoS` and `monoS_mono` | W796, W797, W799 | reformulation. The rate comes from the far right (W795) through the three-lines theorem |
+| Monotonicity (`XiMono`): for rational c > 0 and Re s ≥ (1+c)/2, the modulus of ξ(s − c) is at most the modulus of ξ(s) | `rh_iff_mono`, from `rh_mono` and `mono_rh` | W793, W796 | reformulation. Classical (Sondow and Dumitrescu 2010). The direction RH ⇒ monotonicity uses the Phragmén–Lindelöf principle on a strip, and no Hadamard product |
+| Monotonicity with a rate (`XiMonoS`), in the coordinate w = s/2: for rational γ > 0, rational X ≥ 4 + γ and ¼ + γ/2 ≤ Re w ≤ X, exp(2κ·(Re w − ¼ − γ/2))·abs(ξ(w − γ))² ≤ abs(ξ(w))², for every κ with 2κ·(X − ¼ − γ/2) ≤ γ/5 | `rh_iff_monoS`, from `rh_monoS` and `monoS_mono` | W796, W797, W799 | reformulation. The rate comes from the far right (W795) through the three-lines theorem |
 | Sign (`XiSign`), in w = s/2 with ξ′ the derivative in w: Re(ξ′(w)·conj ξ(w)) ≥ 0 for Re w ≥ ¼. Where ξ(w) ≠ 0 this says Re ξ′/ξ(w) ≥ 0 | `rh_iff_sign`, from `rh_sign` and `sign_mono` | W797, W799 | reformulation. A form without division of the classical criterion Re ξ′/ξ(s) > 0 for Re s > ½ (attributed to Hinkkanen; see Lagarias 1999) |
 | RH ⇒ the sign with a rate: c·(Re w − ¼)·abs(ξ(w))² ≤ Re(ξ′(w)·conj ξ(w)) for Re w ≥ ¼, with c = 2/(20b + 95) and b a natural number that bounds Re w | `rh_sign_bd`, `rh_sign_gap` | W797, W799 | conditional |
 | RH ⇒ every zero of ξ′ is on the critical line | `rh_xid_online`; off the line `rh_xid_nozero`, `rh_xid_nozero_left` | W797, W799 | conditional. Classical. Without a hypothesis this is proved only up to height 51.5 (W785) |
@@ -286,15 +291,17 @@ This is the form chosen as the official target on 2026-11-09.
 
 `rhTest n k : Bool` (`CxRHTarget.lean`) is a decidable test. On a finite mesh of rational points
 of box n it checks that an approximation of |(s−1)ζ(s)| at level k stays above a threshold. Box n
-is the region Re s ≥ ½ + 1/(2n+2), |s| ≤ n. The boxes are nested and exhaust the part of the
+is the region Re s ≥ ½ + 1/(n+1), ‖s‖ ≤ n, with ‖s‖ = |Re s| + |Im s|; a certificate for box n bounds
+(s−1)ζ(s) on the larger region Re s ≥ ½ + 1/(2n+2), ‖s‖ ≤ n + 4. The boxes are nested and exhaust the part of the
 half-plane to the right of the critical line.
 
 | Statement | Theorem | Label |
 |---|---|---|
 | RH ⇔ ∀ n ∃ k, `rhTest n k = true`: every search halts | `rh_iff_halts` (W749) | reformulation |
 | If some function K has `rhTest n (K n) = true` for all n, then RH | `rh_of_bound` (W749) | proved (implication) |
-| RH ⇔ ∀ n, `rhTest n (3·modKbox (kbX n) + 2) = true`, with `kbX` a closed-form function | `rh_iff_pi01X` (W754), `rh_iff_pi01Y` (W755) | reformulation |
-| The instances n ≤ 302 of that sentence hold | `pi01_prefix` (W755) | proved |
+| RH ⇔ ∀ n, `rhTest n (3·modKbox (kbX n) + 2) = true`, with `kbX` a closed-form function | `rh_iff_pi01X` (W754) | reformulation |
+| The same with `kbY n = kbX n + KB₃₀₈ n` in place of `kbX n` | `rh_iff_pi01Y` (W755) | reformulation |
+| The instances n ≤ 302 of the `kbY` sentence hold. For the `kbX` sentence the same prefix holds only under the comparison KB₃₀₈ n ≤ kbX n, which is not proved | `pi01_prefix` (W755); `pi01X_prefix_of_le` | proved |
 | Any verified rectangle proves the instances that fit inside it | `refl_test` (W756) | proved |
 
 Three limits of the prefix, to keep it in proportion.
@@ -347,8 +354,12 @@ The thesis document (kept outside the repository) frames two conjectures.
   from the line are proved under RH (W742–W744). As the distance tends to 0 there is only a
   finite-height result (W745–W746). **Open** beyond that.
 - **Conjecture B: cheap certificates exist.** In target form this is `PolyB`: every box has a
-  certificate of polynomial size. `PolyB ⇒ RH` is proved. Nothing is known in the other
-  direction, so `PolyB` may be strictly stronger than RH. The only evidence is the table above.
+  certificate of polynomial size. `PolyB ⇒ RH` is proved. Caution (audit, 2026-11-15): in Lean,
+  `PolyB S size` is a schema over a certificate system and a size function. For a degenerate
+  size (for example size 0) it is equivalent to RH, so "stronger than RH" only has a meaning for
+  one fixed system and size, which are not yet named. The conjecture is meant for the tile
+  system with size = number of tiles; it should be stated as one named proposition. The only
+  evidence is the table above.
   **Open.**
 
 ---
@@ -365,12 +376,12 @@ this kind has no slack to spare.
 |---|---|---|
 | L1–L3 (PureReal W290–W292) | the logarithm is forced by order | proved, no axioms |
 | SV1–SV4 (PureReal W293–W296) | finite sign-variation calculus | proved, no axioms |
-| W764 | the deficit: zeros counted minus sign changes located. RH ⇔ the deficit is 0 at every height | reformulation, conditional on `GoodHeights` |
-| W765–W766 | bridge "sign changes ≤ zeros"; first sample: 20 sign changes = 20 zeros below 51.5, deficit 0 | proved (one instance; it says nothing new about zeros) |
+| W764 | the deficit: zeros counted minus sign changes located. RH ⇔ the deficit is 0 at every height | reformulation, conditional on `GoodHeights`. `GoodHeights` contains the simplicity of all zeros, which is open and not known to follow from RH; if some zero is multiple, the equivalence is vacuous |
+| W765–W766 | bridge "sign changes ≤ zeros"; first sample: 20 sign changes = 20 zeros with abs(Im s) ≤ 51.5 (ten above the axis), deficit 0 | proved (one instance; it says nothing new about zeros) |
 | R1 (W767) | Rolle link: a sample of Ξ with V sign changes gives a sample of Ξ′ with V − 1 | proved |
-| R2, R3 (W768–W770) | counting for ξ′: 19 exact zeros of ξ′ on the line below 51.5 (`xid_zeros51`); the identity D′ + N = D + 1 + N′ between the deficits and counts of ξ and ξ′ (`ddeficit_eq`) | proved |
-| R4 (W771–W772) | on the line, 2·Re ζ′/ζ(½+it) = log π − Re ψ(¼ + it/2) (`speiser_line_id`); it is ≤ −1/3 for t ≥ 100 (`speiser_sign`) | proved. The true threshold, near 6.29, is not proved |
-| R5 (W773–W774) | box theorems: under sign conditions on the boundary, N′ = N + 1 (`speiser_box`, `rolle_box`) | proved (tools) |
+| R2, R3 (W768–W770) | counting for ξ′: 19 exact zeros of ξ′ on the line with abs(Im s) ≤ 51.5 (`xid_zeros51`); the identity D′ + N = D + 1 + N′ between the deficits and counts of ξ and ξ′ (`ddeficit_eq`) | proved |
+| R4 (W771–W772) | on the line, 2·Re ζ′/ζ(½+it) = log π − Re ψ(¼ + it/2) (`speiser_line_id`); it is ≤ −1/3 for t ≥ 100 (`speiser_sign`); both where ζ(½ + it) ≠ 0 | proved. The true threshold, near 6.29, is not proved |
+| R5 (W773–W774) | box theorems: under sign conditions on the boundary, N′ = N (`speiser_box`, Re F′/F < 0 on the boundary) and N′ = N + 1 (`rolle_box`, F′/F pointing outwards) | proved (tools) |
 | W775–W780 | the conditions hold at height 51.5, from 37 certified expansions: N′ = 21 for ξ′ | proved. Deficit of ξ′ at that stage: 2 |
 | W781–W782 | functional equation for ζ′/ζ and a sign in the strip | proved (tools) |
 | W783–W785 (move 1) | a list of located zeros as long as the count is the complete list (`zero_listed`, `simple_all`); one more certified sign of Ξ′ just below 51.5 gives 21 sign changes (`xid_full_515`) | proved. Deficit of ξ′ at 51.5: 0. All 21 zeros of ξ′ in the rectangle are on the line and simple (`xid_online_515`, `xid_simple_515`) |
@@ -478,12 +489,13 @@ density estimates, or the proportions of Levinson and Conrey.
 | 2 | The prefix n ≤ 302 holds by proof, at levels far too large to run. `rhTest` cannot be evaluated in the kernel, and its monotonicity in k is not proved | the "halting search" is a definition one reasons about. It is not a program one runs |
 | 3 | Tile cost grows like T^2.1 to T^2.2 at fixed distance, and the target needs shrinking distance. Peak memory is 5.42 GB of 8 GB. The covers reach height 105, and beyond about 130 a new correction term is needed | Conjecture B has no supporting law, only three data points |
 | 4 | The measured cost exponent of a Riemann–Siegel sign certificate is 0.74, above the expected 0.5, and unexplained | affects any plan for more height |
-| 5 | `GoodHeights` assumes located simple zeros at every height | the deficit reformulation is conditional on something open |
+| 5 | `GoodHeights` assumes located simple zeros at every height, so it contains the simple-zero conjecture, which is open and not implied by RH | the deficit reformulation is conditional on something open, and vacuous if some zero is multiple |
 | 6 | Closed on 2026-11-13: `simple_308` (W784) | no longer a gap |
 | 7 | Speiser's theorem (R6) is half open. One direction is proved for height ≥ 12 (`rh_speiser12`, W799). The heights below 12 are not covered. The converse needs ζ on Re s ≤ 0 and an input of Hadamard type | the sign-change programme still has no closing theorem |
 | 8 | The axiom-free port is paused at about 56 %. Closed on 2026-11-14: the `PZH*` files are committed with guards (H250), and the progress section of `PLAN308.md` reaches H250 | the port itself is still paused |
 | 9 | Documentation drift: `rh_routes.md` describes the Rocq development; `lean/README.md` opens with the older framing (a mathlib-based second check of the Rocq results); three older `RiemannHypothesis` definitions exist in mathlib-based directories | a reader can pick up the wrong statement or the wrong status |
 | 10 | Partly closed. The tower now has a maximum principle on rectangles, a Phragmén–Lindelöf principle and a three-lines theorem for vertical strips (W786–W788). It still has no Hadamard product, no partial-fraction formula for ξ′/ξ and no Harnack inequality | each is a tool a future argument is likely to need. In move 2 the three-lines theorem with a rate took the place of a Harnack inequality. The missing partial-fraction formula is the reason why RH up to height 308 gives no instance of the monotonicity or sign forms (section 10, move 6c) |
+| 11 | Found by the audit (2026-11-15): no named theorem says that `RiemannHypothesis` (lower bounds of (s−1)ζ(s) off the line) is equivalent to "every zero of ξ in the strip has Re s = ½". The link exists only inside proofs (`xi_zero_of_zeta1`, `rh_of_nozero`). The definition itself is classically equivalent to RH (audit stage B) | a reader must trust the proofs, not one statement, for the ξ form. A short theorem would close it |
 
 ### 9.4 What would change the assessment
 
@@ -552,7 +564,7 @@ calls, 65 minutes and 4.88 GB, so expect a few hours.
 
 **Goal (reached).** Proved in the Constructive tower:
 
-- `rh_mono`: RH ⇒ for every c > 0 and every s with Re s ≥ (1+c)/2, |ξ(s − c)| ≤ |ξ(s)|;
+- `rh_mono`: RH ⇒ for every rational c > 0 and every s with Re s ≥ (1+c)/2, |ξ(s − c)| ≤ |ξ(s)|;
 - the converse `mono_rh`, hence `rh_iff_mono`;
 - three consequences of RH: Re ξ′/ξ ≥ 0 to the right of the line, with a rate (`rh_sign`,
   `rh_sign_bd`); every zero of ξ′ is on the line (`rh_xid_online`); ζ′(s) ≠ 0 for 0 < Re s < ½
@@ -854,7 +866,7 @@ with a measured cost. Cost: a few waves for the theorem; the kernel time is not 
     waves, little kernel time. The result would be a second proof of the part of RH up to height
     15 that concerns ρ₁, by a different hole argument. Paused: waits for the owner's decision.
   - Outcome on 2026-11-14 (the owner chose to finish 6b this way). Proved as tools: W806
-    (`hole_conv_line`: convexity on the right half of a disc centred on the line puts every zero
+    (`hole_conv_line`: convexity on the right half of a ball (in the norm |Re| + |Im|) centred on the line puts every zero
     of the disc on the line; `conv_of_bounds`), W807 (`cauchy_step`, the models of ξ′ and ξ″ from
     a hole certificate, the check `holeConvChk`, `HoleCert.conv_line`). **The instance at ρ₁ fails
     the check.** The polynomial bounds are good (on the hole, ‖P′‖ ≥ 2.68·10⁻³, ‖P‖ ≤ 3.6·10⁻⁵,

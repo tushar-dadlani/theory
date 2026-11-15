@@ -7,10 +7,10 @@ Leaves: segments of w = s/2 checked against a root by one kernel call (`Cx.xlReO
 Lean `#eval` (untrusted) finds the data; the kernel checks are separate modules.
 
 usage:
-  genlogd.py list                 the planned roots
-  genlogd.py plan [NAME ...]      evaluate the roots (untrusted), choose the error bound and the leaves, write modules
-  genlogd.py check [NAME ...]     kernel-check the modules one at a time into the scratch root OUT/.chk
-Output: /home/dev/pureport/wipC/logd (NOT the repo tree):
+  genlogd.py [--out OUT] list                 the planned roots
+  genlogd.py [--out OUT] plan [NAME ...]      evaluate the roots (untrusted), choose the error bound and the leaves, write modules
+  genlogd.py [--out OUT] check [NAME ...]     kernel-check the modules one at a time into the scratch root OUT/.chk
+Output: OUT (default $GENLOGD_OUT, else lean/.lake/gen/logd; NOT the source tree):
   CxZExpDL_<R>.lean  data of the expansion of root R (no theorem)
   CxZExpL_<R>.lean   its term checks, one `decide +kernel` per term
   CxXiLd_<R>.lean    the root (`Cx.XRoot`), its leaves, and the bound of xi'/xi on the segment of the root
@@ -18,14 +18,20 @@ Nothing here proves RH."""
 import sys, math, os, json, time
 from fractions import Fraction as F
 from decimal import Decimal, getcontext
-sys.path.insert(0, '/shared/repos/theory/lean/scripts')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gentile import rdn, rup, dec2frac, qlit, PI, FTR
 from genband import run_lean
 from genband4 import Exp, HDR4, HDRD
+import paths   # lib/paths.py, put on sys.path by gentile
 getcontext().prec = 60
 sys.set_int_max_str_digits(0)
-OUT = '/home/dev/pureport/wipC/logd'
+OUT = os.environ.get('GENLOGD_OUT') or paths.scratch('logd')
 CHK = os.path.join(OUT, '.chk')
+
+def set_out(d):
+    """Set the output directory OUT (and the scratch root OUT/.chk)."""
+    global OUT, CHK
+    OUT = d; CHK = os.path.join(OUT, '.chk')
 M = 31
 HDRL = ("import TDLean.Constructive.CxXiLogdBox\n\nnamespace TDLean.Constructive\n\nopen Q\n\nnamespace Cx\n\n"
         "set_option Elab.async false\nset_option linter.style.longLine false\nset_option maxRecDepth 20000\n")
@@ -297,7 +303,10 @@ def do_check(names):
             if rc != 0 or errs: raise SystemExit(f"{m} failed")
 
 if __name__ == '__main__':
-    mode = sys.argv[1]; names = sys.argv[2:]
+    argv = sys.argv[1:]
+    if argv[:1] == ['--out']: set_out(argv[1]); argv = argv[2:]
+    os.makedirs(OUT, exist_ok=True)
+    mode = argv[0]; names = argv[1:]
     if mode == 'list':
         for p in plan(): print(p['nm'], p['kind'], float(p['lo']), float(p['hi']), 'N0', n0guess(p))
     elif mode == 'plan': do_plan(names)
