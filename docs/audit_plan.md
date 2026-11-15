@@ -1,7 +1,8 @@
 # Audit plan for the Lean towers (November 2026)
 
 Status (2026-11-15): stages A, B, C and E done, with five parallel agents for B, C and E; stage D part 1
-(portability, determinism, numeric checks) done; the full build from a fresh clone is still to do. The proof
+(portability, determinism, numeric checks) done; the full build from a fresh clone was skipped by the owner's
+decision (estimated one to two days of machine time). The audit is complete as planned otherwise. The proof
 database is in `lean/scripts/proofdb/`. Findings: `docs/audit_2026-11.md`. Findings go to `docs/audit_2026-11.md`.
 
 The Riemann hypothesis is open, and this audit does not change that. Its purpose is to check that what the
@@ -84,6 +85,6 @@ script of stage A is `lean/scripts/audit_trust.py`.
 ## Open decisions
 
 1. Depth of stage B: all fifteen definitions in full (recommended), or a sample of the riskiest.
-2. The clean build of stage D: about 80 minutes of the build slot.
+2. The clean build of stage D: skipped (2026-11-15); the estimate is one to two days, not 80 minutes.
 3. Parallel agents for stages B and C: approved on 2026-11-15 and used.
 4. The axiom-free port: paused during the audit, or interleaved.
