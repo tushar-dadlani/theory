@@ -21,8 +21,9 @@ python3 scripts/proofdb/build_db.py /tmp/proofdb.tsv .lake/proofdb/proofdb.sqlit
 ```
 
 The database lives in `.lake/proofdb/` (ignored by git, next to the build it is derived from). On
-2026-11-15: 11,682 modules, about 1.7 million constants and 38 million edges; extraction about 8 minutes in
-20 batches, loading about 4 minutes at 4.7 GB peak, 2.2 GB on disk.
+2026-11-15: 11,682 modules, about 1.7 million constants and 38 million edges; extraction about 63 minutes in
+20 batches (the 64-bit structural hash walks every term), loading about 4 minutes at 4.7 GB peak, 2.2 GB on
+disk.
 
 `extract_all.py` walks the import closure and runs `Extract.lean` once per batch of about 3 GB of `.olean`
 data, each process under an 8 GB address-space limit: the library's `.olean` files total about 26 GB, and the
