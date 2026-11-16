@@ -49,3 +49,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.PureReal.C.rh_upto_308T' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.PureReal.C.rh_upto_308T
+
+/-- info: 'TDLean.PureReal.C.ZCut308' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.PureReal.C.ZCut308
+
+/-- info: 'TDLean.PureReal.C.QCut' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.PureReal.C.QCut
+
+/-- info: 'TDLean.PureReal.C.theta308_cut' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.PureReal.C.theta308_cut

@@ -932,7 +932,13 @@ with a measured cost. Cost: a few waves for the theorem; the kernel time is not 
 **6e. Θ, the supremum of the real parts of the zeros, as a lower Dedekind cut.** Label:
 reformulation (RH ⇔ Θ ≤ ½), plus proved instances (Θ₃₀₈ = ½ with no axioms; a two-sided bracket
 for every Θ_T). Cost: three or four waves for parts (a)–(c); part (d) is optional and larger.
-Sketched on 2026-11-16 at the owner's request; not started.
+Sketched on 2026-11-16 at the owner's request.
+*Status (2026-11-16):* (a) done (W809, `CxThetaCut`: `ZCut`, `zcut_down`, `zcut_open`, `zcut_quarter`,
+`rh_iff_zcut`, all with `[propext, Quot.sound]`); (b) done (`C.theta308_cut` in `CRH308308`, no axioms);
+(c) in progress (W810). Two corrections to the sketch: the cut is defined with an explicit rational margin
+(q + 1/(k+1) ≤ Re w), since the tower's strict order is data, not a proposition; and the upper side of (c)
+comes out with the fixed width δ(T) of the zero-free rectangle (`nδ`, `wden_apart`), not with c/log T, which
+would need the zeros of ξ converted to zeros of ζ first.
 
 - *Why cuts.* Neither tower uses Dedekind cuts: a real is a sequence of rationals with an explicit
   rate. Θ = sup{Re ρ : ζ(ρ) = 0, 0 < Re ρ < 1} is the natural quantity behind RH, but it is not such

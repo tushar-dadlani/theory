@@ -5,7 +5,8 @@
   to height 50, 100, 200, 235 and the Riemann–Siegel certificates to 308), pairwise `1/8` apart (`hapW3`,
   `CRH308Key308`), give **`count_exact_W308`**: the zero count of `ξ` on `[−95/2, 48] × [−154, 154]` is `2πi·286`, and
   **`rh_upto_308T`**: every zero of `ξ` there has `Re w = 1/4` (the zeros of `ζ` with `|Im s| ≤ 308`, `−95 ≤ Re s ≤ 96`
-  lie on the critical line). RH itself stays open.
+  lie on the critical line). As a Dedekind cut: **`theta308_cut`**, the supremum of the real parts of
+  the zeros in the box is exactly `1/2` (follow-up 6e (b)). RH itself stays open.
 
   Built under a 10.5 GB address cap (owner's exception for this one module; its imports need more than 9 GB of address space). Resident memory stays under 8 GB.
   Guards: `TDLean/Audit/PureRealWave345.lean` (every headline: "does not depend on any axioms").
@@ -315,6 +316,26 @@ theorem rh_upto_308T {w : C} (hw : rW308.In w) (h0 : Eqv (Xi w) (ofR (R.ofQ 0)))
     refine R.le_trans (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (q_two_quarter k)))) ?_
     refine R.le_trans (R.ofQ_le (Q.le_of_lt hlt)) (R.le_trans T ?_)
     exact R.le_of_le_of_eqv (R.add_le_add hq (R.le_refl _)) (R.add_commW _ _)
+
+
+/-! ## `Θ₃₀₈ = 1/2` as a Dedekind cut (follow-up 6e (b)) -/
+
+/-- **The lower cut of `Θ₃₀₈/2`** (`Θ₃₀₈` the supremum of the real parts of the zeros of `ξ` in the box `rW308`, in `s`;
+  here `w = s/2`): some zero in the box lies to the right of `q` with a rational margin. -/
+def ZCut308 (q : Q) : Prop :=
+  ∃ w : C, rW308.In w ∧ Eqv (Xi w) (ofR (R.ofQ 0)) ∧ ∃ k : Nat, R.Le (R.ofQ (q + invSucc k)) w.re
+
+/-- The lower cut of a rational `a`, in the same form. -/
+def QCut (a q : Q) : Prop := ∃ k : Nat, Q.Le (q + invSucc k) a
+
+/-- **`Θ₃₀₈ = 1/2`**: the lower cut of `Θ₃₀₈/2` is the cut of the rational `1/4`. "⇒" by `rh_upto_308T`, "⇐" by the
+  first located zero of `lzsW3` (on the line, in the box). -/
+theorem theta308_cut (q : Q) : ZCut308 q ↔ QCut (invSucc 3) q :=
+  ⟨fun ⟨_, hw, h0, k, hk⟩ => ⟨k, R.le_of_ofQ_le (R.le_trans hk (R.le_of_eqv (rh_upto_308T hw h0)))⟩,
+   fun ⟨k, hk⟩ => by
+    obtain ⟨Ls⟩ := lzsW3
+    refine ⟨(zsW3 Ls 0).z, (zsW3 Ls 0).hz, h0sW3 Ls 0 (by decide), k, ?_⟩
+    rw [reW3 Ls (by decide)]; exact R.ofQ_le hk⟩
 
 end C
 
