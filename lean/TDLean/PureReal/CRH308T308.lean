@@ -8,6 +8,7 @@
   Guards: `TDLean/Audit/PureRealWave328.lean` (every headline: "does not depend on any axioms").
 -/
 import TDLean.PureReal.CRHPrep308
+import TDLean.PureReal.CRT344308
 import TDLean.PureReal.CRH51LZ308
 import TDLean.PureReal.CTuringInst308
 import TDLean.PureReal.CWinding308
@@ -23,11 +24,6 @@ open R (qn)
 namespace C
 
 set_option maxRecDepth 20000
-
-/-- **Turing's rectangle** `[−95/2, 48] × [154, 172]` in `w = s/2` (`s`-heights `308`, `344`). -/
-def rT344 : Rct := ⟨-(Q.frac (Z.ofNat 95) 1), qn 48, qn 154, qn 172, by decide, by decide⟩
-
-theorem rT344_bd : rT344.Bd 173 := ⟨by decide, by decide, by decide, by decide⟩
 
 /-- `i − 143 < 143` for `143 ≤ i < 286`. -/
 theorem w3_sub_lt {i : Nat} (h1 : ¬ i < 143) (h2 : i < 286) : i - 143 < 143 :=

@@ -30,15 +30,6 @@ open R (qn)
 
 namespace C
 
-/-- Two points whose imaginary parts are `1/(A+1)` apart are `1/(A+1)` apart. -/
-theorem rh3_apart_of_im_gapE {z w : C} {hi lo : Q} {A : Nat} (hz : R.Le z.im (R.ofQ hi)) (hw : R.Le (R.ofQ lo) w.im)
-    (h : Q.Le (hi + invSucc A) lo) : R.Le (R.ofQ (invSucc A)) (n1 (z + -w)) :=
-  R.le_trans (R.le_of_eqv_of_le (RE.eqv [R.ofQ hi, R.ofQ lo] (e1 := .const (invSucc A)) (e2 := .add (.add (.var 0) (.const (invSucc A))) (.neg (.var 0))) fun _ => by dsimp only [RE.ev]; pring)
-    (R.le_trans (R.add_le_add (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le h)) (R.le_refl _))
-      (R.le_trans (R.add_le_add hw (R.neg_le_neg hz)) (R.le_trans (R.le_abs_self' _) (R.le_of_eqv (R.eqv_trans (R.abs_respects
-        (RE.eqvQ [w.im, z.im] (e1 := .add (.var 0) (.neg (.var 1))) (e2 := .neg (.add (.var 1) (.neg (.var 0)))) (by decide +kernel)))
-        (R.abs_neg_eqv _))))))) (abs_im_le (z + -w))
-
 theorem rhk_ex_add {m r : Nat} (h : m ≤ r) : ∃ s, r = m + s := by
   induction h with
   | refl => exact ⟨0, rfl⟩
