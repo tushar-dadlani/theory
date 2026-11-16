@@ -10,6 +10,7 @@ import TDLean.PureReal.CTuringNum308
 import TDLean.PureReal.CWindMoment308
 
 set_option Elab.async false
+set_option autoImplicit false
 
 namespace TDLean.PureReal
 

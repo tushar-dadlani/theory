@@ -7,6 +7,7 @@
 import TDLean.PureReal.CSideIBP308
 
 set_option Elab.async false
+set_option autoImplicit false
 
 namespace TDLean.PureReal
 

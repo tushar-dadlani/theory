@@ -8,6 +8,7 @@ import TDLean.PureReal.CMomentExact308
 import TDLean.PureReal.CSideV308
 
 set_option Elab.async false
+set_option autoImplicit false
 
 namespace TDLean.PureReal
 
