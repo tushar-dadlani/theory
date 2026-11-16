@@ -789,7 +789,7 @@ hope that cost is flat in the distance.
 - **Jensen polynomials and the Pólya criterion.** They would fit the sign-variation calculus
   (SV1–SV4). Not evaluated for this note.
 
-### Move 6. Follow-ups to the ladder (6a and 6d done; 6b and 6c proposed)
+### Move 6. Follow-ups to the ladder (6a and 6d done; 6b stopped; 6c and 6e proposed)
 
 Four follow-ups that build on move 2. None is a route to RH. They were written as sketches on
 paper on 2026-11-13. The owner chose 6d and 6a on 2026-11-14, and both are Lean theorems now; each
@@ -928,6 +928,61 @@ with a measured cost. Cost: a few waves for the theorem; the kernel time is not 
   above ¼ + γ/2, so no comparison of reals is decided. The uniform continuity of |ξ|² on balls
   comes from `Xi_ucs` and `normSq_lip`. `monoTest γ a b n` is the Boolean test, and
   `rh_iff_monoTest`: RH ⇔ every test passes.
+
+**6e. Θ, the supremum of the real parts of the zeros, as a lower Dedekind cut.** Label:
+reformulation (RH ⇔ Θ ≤ ½), plus proved instances (Θ₃₀₈ = ½ with no axioms; a two-sided bracket
+for every Θ_T). Cost: three or four waves for parts (a)–(c); part (d) is optional and larger.
+Sketched on 2026-11-16 at the owner's request; not started.
+
+- *Why cuts.* Neither tower uses Dedekind cuts: a real is a sequence of rationals with an explicit
+  rate. Θ = sup{Re ρ : ζ(ρ) = 0, 0 < Re ρ < 1} is the natural quantity behind RH, but it is not such
+  a sequence: nobody can compute its rational approximations, because that would decide RH. What
+  can be stated honestly is one side of it, the rationals below it. That is a lower Dedekind cut (a
+  "lower real"): it needs no choice, no excluded middle and no knowledge of where the zeros are.
+- *Definitions.* In the coordinate s (Re s = 2 Re w), for a rational q:
+  - L(q) :⇔ there is a w with ξ(w) = 0 and q < Re s;
+  - L_T(q) :⇔ the same with |Im s| ≤ T (for the box of the height theorems: w in `rW308` when
+    T = 308).
+  These are the lower cuts of Θ and of the truncated Θ_T. RH is about the upper side: "Θ ≤ ½"
+  means ¬L(q) for every rational q > ½.
+- *(a) Θ is a lower real, and RH ⇔ Θ ≤ ½* (Constructive tower). The cut is
+  - downward closed: L(q) and q′ < q give L(q′);
+  - open: L(q) gives L(q′) for a rational q′ > q, by a rational between q and Re s;
+  - inhabited: L(q) for every q < ½, by ρ₁ (`rho15`, a zero with Re s = ½);
+  - bounded: ¬L(1), since ξ has no zero with Re s ≥ 1: `zero_free_unc` (W297) gives Re s < 1 for
+    every zero of ζ with Re s ≤ 2, the Dirichlet series excludes Re s > 2, and the link between
+    zeros of ξ and of ζ (`xi_zero_of_zeta1` and its converse) carries this over.
+  The equivalence goes through `rh_iff_xi_online` (W808). If every zero has Re s = ½, a zero with
+  Re s > q > ½ is impossible. Conversely, if ¬L(q) for all q > ½, a zero w with Re s > ½ gives a
+  rational q in between, so L(q), a contradiction; a zero with Re s < ½ is excluded by its mirror
+  image 1 − s̄ (`sw_refl`). So Re s = ½ follows from two negative statements, as in W808.
+  Nothing is decided about reals, so no choice and no excluded middle are used.
+- *(b) Θ₃₀₈ = ½ with no axioms* (PureReal). L₃₀₈(q) ⇔ q < ½ for every rational q. "⇐" holds by
+  ρ₁ (`C.rho15_zero`, height 14.13). "⇒" holds by `C.rh_upto_308T`: every zero in the box has
+  Re s = ½. So the lower cut of Θ₃₀₈ is the decidable cut of the rational ½. In words: up to height
+  308, the supremum of the real parts of the zeros exists as an exact real, and it is ½. This
+  restates the result of 2026-11-16 as a value; it adds no new zero information.
+- *(c) A two-sided bracket for every T* (Constructive). For T ≥ 15: ½ ≤ Θ_T ≤ 1 − c/log T. The
+  lower side holds by ρ₁; with Hardy's theorem (`hardy_inf`) it also holds above any height. The
+  upper side is the unconditional zero-free region (`zero_free_unc`, W297; its explicit width is
+  1/(K·bitlength(2T + 10)) with fixed constants, i.e. c/log T), read as a
+  bound on the cut: ¬L_T(q) for every q > 1 − c/log T. Both sides are proved theorems; the gap
+  between them is exactly RH below height T.
+- *(d) Optional: L(q) is semi-decidable (Σ⁰₁).* L(q) ⇔ some rational rectangle with Re s > q has
+  a non-zero winding number of ξ around its boundary. "⇐" exists in the towers: a winding
+  certificate gives a located zero (`ZPt`, `CZPtGen308`). "⇒" needs a rectangle around a given
+  zero whose boundary keeps ξ apart from 0. Constructively that means choosing one of several
+  radii, which works because the zeros in a disc are finitely many (Jensen) and the comparisons are
+  only approximate. This part explains why every form of RH found so far is Π⁰₁: "Θ ≤ ½" is the
+  negation of a Σ⁰₁ statement. It costs several waves.
+- *What it does not give.* Cuts add no computational content: membership of a rational in the cut
+  of a value of ζ can be confirmed but not refuted in general, so the kernel cannot evaluate it the
+  way it evaluates the certificates. Equality of cuts must be pointwise (↔), as for the existing
+  reals; set equality would bring in `propext` and function extensionality.
+- *Related, not proposed.* The de Bruijn–Newman constant Λ is also one-sided (RH ⇔ Λ ≤ 0, and
+  Λ ≥ 0 by Rodgers–Tao). It needs the heat flow of Ξ, which the towers do not have. The open item
+  of `TDLean/Dual` (the Dedekind completion of `G∞`) is a separate use of cuts, with no bearing on
+  RH.
 
 ### Decisions for the owner
 
