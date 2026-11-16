@@ -48,7 +48,7 @@ Contents
 | Which theorems hold at all heights? | Hardy (infinitely many zeros on the line), Selberg (a positive proportion of zeros on the line), the zero-free region of width c/log t, the prime number theorem with error exp(−c√log X), Turing's criterion with explicit constants. | section 4.2 |
 | Which equivalent forms are proved? | Mertens with exponent ½ + ε, power saving in the prime number theorem, uniform and local forms, a determinant form, halting searches, and one explicit Π⁰₁ sentence. Since W799 also three forms about the size of ξ to the right of the critical line: its modulus never decreases as one moves to the right (`rh_iff_mono`), the same with a rate (`rh_iff_monoS`), and Re(ξ′·conj ξ) ≥ 0 (`rh_iff_sign`). Since W800 a second Π⁰₁ sentence, over rational tuples and with no level function (`rh_iff_monoTest`). Each form restates RH. None is proved. | sections 5, 6 and 10 |
 | How far is the Π⁰₁ sentence verified? | For the `kbY` form of the sentence, its instances n ≤ 302 are proved. They follow from the height-308 theorem. They are not evaluated. For the `kbX` form the same prefix holds only under a comparison of constants that is not proved. | `Cx.pi01_prefix` (W755) |
-| Is the code healthy? | The last full build finished without errors (9,651 jobs, at W807). There are 23,296 axiom checks in 1,160 audit files (23,038 distinct names). The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
+| Is the code healthy? | The last full build finished without errors (9,473 jobs, on 2026-11-16, after W808 and the removal of the W758/W759 modules). There are 23,213 axiom checks in 1,161 audit files. The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
 
 ### 1.2 Assessment in five points
 
@@ -105,10 +105,10 @@ Conventions used below.
 
   | Tower | Directory | Axioms its theorems use | Size | Role |
   |---|---|---|---|---|
-  | Constructive | `lean/TDLean/Constructive` | `propext`, `Quot.sound`. Never `Classical.choice` | 2,620 files, 1.64 million lines, waves W1–W805 | main line. All headline theorems live here, in namespace `TDLean.Constructive.Cx` |
+  | Constructive | `lean/TDLean/Constructive` | `propext`, `Quot.sound`. Never `Classical.choice` | 2,443 files, waves W1–W808 (the W758/W759 tile covers removed on 2026-11-16) | main line. All headline theorems live here, in namespace `TDLean.Constructive.Cx` |
   | PureReal | `lean/TDLean/PureReal` | none for every result. Exceptions, none used by a result: the bridge modules (`Bridge`, `OneBridge`, `UncountableBridge`), the `One` demonstrations, Lean-generated `injEq` lemmas, and the ring tactics' meta code (which uses `Classical.choice` but occurs in no proof) | 990 files, all committed, 0.77 million lines, waves 1–297 | axiom-free rebuild, namespace `TDLean.PureReal.C` |
   | Factor | `lean/TDLean/Factor` | none for the results of its `Pure*` part (the bridges `PureBridge`, `PureRatBridge` and generated `injEq` lemmas excepted) | 21 files | factor graphs. Holds the axiom-free Redheffer determinant |
-  | Audit | `lean/TDLean/Audit` | not applicable | 1,160 files | the axiom guards, compiled in every full build |
+  | Audit | `lean/TDLean/Audit` | not applicable | 1,161 files | the axiom guards, compiled in every full build |
 
 - **The two towers are bridged only up to exp** (audit, 2026-11-15). A Lean bridge proves that Q, R, the
   orders and exp agree between PureReal and Constructive. Above exp (complex numbers, π, log, Γ, ζ, ξ and the
@@ -236,8 +236,8 @@ Guard text: "does not depend on any axioms".
 
 ### 4.4 What "proved" rests on
 
-- The declaration is in a module compiled by the last full build (9,647 jobs, exit code 0, on
-  2026-11-14, covering W805 and H250).
+- The declaration is in a module compiled by the last full build (9,473 jobs, exit code 0, on
+  2026-11-16, covering W808 and H250).
 - An audit file records its axiom footprint, and the build checks that record.
 - Certificates are checked by kernel reduction. No `native_decide` is used, so no compiled code is
   trusted.
@@ -937,16 +937,16 @@ For this note (2026-11-13 and 2026-11-14, first version and three updates):
 
 - The headline statements were read in the source files named above.
 - Axiom footprints were read from the audit files. `lean/scripts/axiom_census.py` gives the
-  census: 1,158 audit files, 23,269 `#print axioms` commands, 22,725 distinct names. Of the 9,502
-  distinct names guarded for the Constructive tower, 8,944 have `[propext, Quot.sound]`, 305 have
+  census: 1,161 audit files, 23,213 `#print axioms` commands, 22,669 distinct names. Of the 9,446
+  distinct names guarded for the Constructive tower, 8,883 have `[propext, Quot.sound]`, 305 have
   `[propext]`, 253 have no axioms, and none has `Classical.choice`. Of the 10,727 for the PureReal
   tower, 10,683 have no axioms; the other 44 are in `PureRealWave8.lean`, the bridge to the
   Constructive tower, by design. The 1,732 names that do use `Classical.choice` belong to the
   mathlib-based areas and to bridges into mathlib (Spectral 1,693, Core 18, NumberTheory 13,
   Symbols 8).
-- The last full build log ends with "Build completed successfully (9647 jobs)" and exit code 0.
-  It was run on 2026-11-14 after wave 805 and includes H250. After it, `scripts/check_sorry.sh`
-  reported 5,912 files clean.
+- The last full build log ends with "Build completed successfully (9473 jobs)" and exit code 0.
+  It was run on 2026-11-16 after wave 808 and the removal of the W758/W759 modules. After it, `scripts/check_sorry.sh`
+  reported 5,738 files clean.
 - Costs, timings and memory figures are quoted from the wave notes and README rows. They were not
   measured again.
 - The plan in move 2 was a paper sketch in the first version of this note. All its steps are Lean
@@ -963,7 +963,7 @@ To check again, from `lean/`:
 
 ```sh
 python3 scripts/axiom_census.py
-cat TDLean/Audit/*.lean | grep -c '^#print axioms'                        # 23269
+cat TDLean/Audit/*.lean | grep -c '^#print axioms'                        # 23213
 cat TDLean/Audit/ConstructiveWave*.lean | grep -c 'Classical.choice'      # 0
 grep -l 'depends on axioms' TDLean/Audit/PureRealWave*.lean               # only PureRealWave8.lean
 grep -rnw sorry TDLean/Constructive TDLean/PureReal TDLean/Factor --include='*.lean' | wc -l   # 0
