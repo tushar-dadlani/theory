@@ -4322,15 +4322,15 @@ axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.SpectralTripleRH.RH_from_spectral_triple_any_predicate
 
-/-- info: 'TDLean.Spectral.SpectralTripleRH_closed.RIEMANN_HYPOTHESIS' depends on axioms: [propext,
+/-- info: 'TDLean.Spectral.SpectralTripleRH_closed.vacuous_spectral_statement' depends on axioms: [propext,
 Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Spectral.SpectralTripleRH_closed.RIEMANN_HYPOTHESIS
+#print axioms TDLean.Spectral.SpectralTripleRH_closed.vacuous_spectral_statement
 
-/-- info: 'TDLean.Spectral.SpectralTripleRH_closed.RIEMANN_HYPOTHESIS_iff_true' depends on axioms:
+/-- info: 'TDLean.Spectral.SpectralTripleRH_closed.vacuous_spectral_statement_iff_true' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Spectral.SpectralTripleRH_closed.RIEMANN_HYPOTHESIS_iff_true
+#print axioms TDLean.Spectral.SpectralTripleRH_closed.vacuous_spectral_statement_iff_true
 
 /-- info: 'TDLean.Spectral.StandingWave.standing_wave_equation' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in

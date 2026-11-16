@@ -331,6 +331,10 @@ W756–W763). These runs are **proved instances** with **measured** costs.
 |---|---|---|---|---|
 | W758 | boxes 0–14, one at a time | | 96 s (box 0) to 1,629 s (box 14) per box | 4.3 GB |
 | W759 | boxes 15–22 | 60,061 for boxes 0–22 | about 10.4 h for boxes 0–22 | 4.63 GB |
+
+The W758 and W759 modules were removed from the build on 2026-11-16 (about 8.4 GB of build output): W760 proves
+the same band bounds, with the same constants, for boxes 0–31, and nothing else used them. Their rows above are
+historical measurements; the modules remain in the git history.
 | W760 | boxes 0–31 again, with shared expansions | 4,222 | about 70 min | 4.40 GB |
 | W762 | one strip at distance 1/256 from the line, up to height 101: boxes 32–97 | 11,072 | 4.24 h | 4.90 GB |
 | W763 | a second strip at distance 1/1024: boxes 98–101 | 14,672 | 6.07 h | 5.42 GB |

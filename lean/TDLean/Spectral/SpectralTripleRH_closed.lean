@@ -15,8 +15,8 @@
     * `spectral_zeros_satisfy_anything`, `RH_at_fixed_point_vacuous`: ex falso from an
       empty kernel (the latter's conclusion is literally `True`);
     * `reflection_fixed_point` / `reflection_to_critical_line`: `s = 1 − s → s = 1/2` in ℚ;
-    * `RIEMANN_HYPOTHESIS`: the conjunction of the above. It is VACUOUS/TRIVIAL — equivalent
-      to `True` (`RIEMANN_HYPOTHESIS_iff_true`) and independent of `F₀`; no zeta function,
+    * `vacuous_spectral_statement` (the Rocq file calls it `RIEMANN_HYPOTHESIS`): the conjunction of the above.
+      It is VACUOUS/TRIVIAL — equivalent to `True` (`vacuous_spectral_statement_iff_true`) and independent of `F₀`; no zeta function,
       no complex number, and no zero of anything appear in it. The Coq file's own header
       says "vacuously true"; LEDGER.md §2 already cites it as the cautionary case.
   Further: `has_functional_equation` holds for every `F` (`has_functional_equation_trivial`)
@@ -92,10 +92,11 @@ theorem reflection_to_critical_line (s : ℚ) (h : s = 1 - s) : s = 1 / 2 :=
   reflection_fixed_point s h
 
 /-- ORACLE: spectral-theory/SpectralTripleRH_closed.v : RIEMANN_HYPOTHESIS.
-  Despite the name, NOT the Riemann hypothesis and not about `ζ` at all: two definitional
+  Renamed on 2026-11-16 (it was `RIEMANN_HYPOTHESIS`, after the Rocq name) because the name invited a misreading.
+  NOT the Riemann hypothesis and not about `ζ` at all: two definitional
   facts about an empty predicate plus `s = 1 − s → s = 1/2` in ℚ. Equivalent to `True`
-  (`RIEMANN_HYPOTHESIS_iff_true`). -/
-theorem RIEMANN_HYPOTHESIS (F0 : FormalSystem) :
+  (`vacuous_spectral_statement_iff_true`). -/
+theorem vacuous_spectral_statement (F0 : FormalSystem) :
     at_fixed_point (tower_limit F0) ∧
     (∀ p, ¬ is_spectral_zero (tower_limit F0) p) ∧
     (∀ p, is_spectral_zero (tower_limit F0) p → False) ∧
@@ -103,13 +104,13 @@ theorem RIEMANN_HYPOTHESIS (F0 : FormalSystem) :
   ⟨tower_limit_is_fixed_point F0, no_zeros_at_limit F0, no_zeros_at_limit F0,
     reflection_fixed_point⟩
 
-/-- The statement of `RIEMANN_HYPOTHESIS` is equivalent to `True`, for every `F₀`. -/
-theorem RIEMANN_HYPOTHESIS_iff_true (F0 : FormalSystem) :
+/-- The statement of `vacuous_spectral_statement` is equivalent to `True`, for every `F₀`. -/
+theorem vacuous_spectral_statement_iff_true (F0 : FormalSystem) :
     (at_fixed_point (tower_limit F0) ∧
       (∀ p, ¬ is_spectral_zero (tower_limit F0) p) ∧
       (∀ p, is_spectral_zero (tower_limit F0) p → False) ∧
       (∀ s : ℚ, s = 1 - s → s = 1 / 2)) ↔ True :=
-  iff_true_intro (RIEMANN_HYPOTHESIS F0)
+  iff_true_intro (vacuous_spectral_statement F0)
 
 /-- `on_critical_line` is "depth `1/2`". -/
 theorem on_critical_line_iff (d : Depth) : on_critical_line d ↔ d.depth_val = 1 / 2 := by

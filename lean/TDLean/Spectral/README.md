@@ -41,7 +41,7 @@ is trivial, proved as such in Lean:
 
 - `SpectralEvent.v`: `riemann_hypothesis`, `p_vs_np`, `hodge`, `bsd`, `navier_stokes`,
   `yang_mills_mass_gap` are all defined as `True` (`millennium_defs_trivial`).
-- `SpectralTripleRH_closed.RIEMANN_HYPOTHESIS ↔ True` (`RIEMANN_HYPOTHESIS_iff_true`);
+- `SpectralTripleRH_closed.vacuous_spectral_statement ↔ True` (`vacuous_spectral_statement_iff_true`; the Rocq name is `RIEMANN_HYPOTHESIS`, renamed in Lean on 2026-11-16);
   `SpectralTripleRH.RH_from_spectral_triple` holds for every predicate.
 - `TriadicSpectral.triadic_RH` says only that no record has phase F, and a constant record
   satisfies it. `PrimorialSpectralTheory.RH_vacuous_at_primorial_limit` has hypothesis
