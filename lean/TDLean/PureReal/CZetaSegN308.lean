@@ -24,11 +24,11 @@ theorem R.le_abs_selfZ (x : R) : R.Le x (R.abs x) := fun n =>
   Q.le_trans (Q.le_abs_self _) (Q.le_add_of_nonneg_right (Q.add_nonneg (Q.invSucc_nonneg n) (Q.invSucc_nonneg n)))
 
 /-- The square box `[−K, K]²` of the tail. -/
-def tailBox (K : Q) : TC.PBox := ((-K, K), (-K, K))
+def tailBoxN (K : Q) : TC.PBox := ((-K, K), (-K, K))
 
 /-- **The value box** of `ζ_E` over the σ-interval: head (terms and corrections) plus the tail box. -/
 def zBoxN (σ1 σ2 τ p2 : Q) (N0 J : Nat) (bs : Nat → TC.PBox) : TC.PBox :=
-  normB (pbAdd (pbAdd (sumBN bs (N0 + 1)) (corrBoxN σ1 σ2 τ N0 (bs (N0 + 1)))) (tailBox (KqOfN σ1 σ2 τ p2 N0 J * invSucc N0)))
+  normB (pbAdd (pbAdd (sumBN bs (N0 + 1)) (corrBoxN σ1 σ2 τ N0 (bs (N0 + 1)))) (tailBoxN (KqOfN σ1 σ2 τ p2 N0 J * invSucc N0)))
 
 /-- **The certificate gives a box**: for every real `x ∈ [σ₁, σ₂]` and any apartness datum, `ζ_E(x + iτ)` with the cut
 `N₀` lies in `zBoxN`. -/
@@ -75,7 +75,7 @@ theorem zcertBoxN {σ1 σ2 τ p2 c : Q} {N0 J : Nat} {bs : Nat → TC.PBox} {ds 
   have hhead := inPB_add hzp hcorr
   have htail : TC.InPB (tailC ⟨x, R.ofQ τ⟩ a N0 _ (emtail_hu (zokN_h0 ⟨h1, h12, hτ, hN, hρ, hinv, hc⟩) hS
       (zokN_hσ ⟨h1, h12, hτ, hN, hρ, hinv, hc⟩ hx1) a (zokN_hN ⟨h1, h12, hτ, hN, hρ, hinv, hc⟩)))
-      (tailBox (KqOfN σ1 σ2 τ p2 N0 J * invSucc N0)) :=
+      (tailBoxN (KqOfN σ1 σ2 τ p2 N0 J * invSucc N0)) :=
     ⟨neg_le_of_abs htt.1, R.le_trans (R.le_abs_selfZ _) htt.1, neg_le_of_abs htt.2, R.le_trans (R.le_abs_selfZ _) htt.2⟩
   exact inPB_normB (inPB_add hhead htail)
 

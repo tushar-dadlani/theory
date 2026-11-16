@@ -42,13 +42,13 @@ Contents
 |---|---|---|
 | Is RH proved here? | No. `Cx.RiemannHypothesis` is a definition. No theorem concludes it without a hypothesis that is at least as strong. | `lean/TDLean/Constructive/CxRH.lean:39` |
 | Up to what height is RH verified? | 308. Every zero of ξ with −95 ≤ Re s ≤ 96 and height at most 308 has Re s = ½. There are 143 such zeros above the real axis (286 with their conjugates), counted exactly. The proof uses `propext` and `Quot.sound`, and no axiom of choice. | `Cx.rh_upto_308T`, `Cx.count_exact_W308` (W739) |
-| And with no axioms at all? | 15. The first zero ρ₁ is on the line, is simple, and is the only zero up to height 15. | `PureReal.C.rh_upto_15`, `C.rho15_simple` |
+| And with no axioms at all? | 308, since 2026-11-16: the same statement and the same exact count (286), with no axiom at all. The final module was compiled under a 10.5 GB address cap, an exception the owner allowed for that one module (section 8). Earlier: height 15, where ρ₁ is on the line, simple, and the only zero. | `PureReal.C.rh_upto_308T`, `C.count_exact_W308` (H298); `C.rh_upto_15`, `C.rho15_simple` |
 | Are the zeros simple? | Proved up to height 308. Every zero of ξ in that range is one of the 286 located zeros, and all are simple, with one positive lower bound for the modulus of ξ′ at all of them. | `Cx.zeros_listed_308`, `Cx.simple_308` (W784) |
 | Where are the zeros of ξ′? | Up to height 51.5 there are exactly 21 with −1 ≤ Re s ≤ 2. All are on the critical line and simple. Above that height nothing is proved without a hypothesis. Under RH every zero of ξ′ is on the critical line, at every height; it is simple wherever ξ ≠ 0; and Ξ′ cannot vanish at both ends of a fine grid on which Ξ stays apart from 0, which with Rolle gives one zero of Ξ′ between consecutive zeros of Ξ (all conditional). | `Cx.xid_online_515`, `Cx.xid_simple_515` (W785); `Cx.rh_xid_online` (W799); `Cx.rh_xidd_apart` (W801); `Cx.rh_xid_not_two` (W803) |
 | Which theorems hold at all heights? | Hardy (infinitely many zeros on the line), Selberg (a positive proportion of zeros on the line), the zero-free region of width c/log t, the prime number theorem with error exp(−c√log X), Turing's criterion with explicit constants. | section 4.2 |
 | Which equivalent forms are proved? | Mertens with exponent ½ + ε, power saving in the prime number theorem, uniform and local forms, a determinant form, halting searches, and one explicit Π⁰₁ sentence. Since W799 also three forms about the size of ξ to the right of the critical line: its modulus never decreases as one moves to the right (`rh_iff_mono`), the same with a rate (`rh_iff_monoS`), and Re(ξ′·conj ξ) ≥ 0 (`rh_iff_sign`). Since W800 a second Π⁰₁ sentence, over rational tuples and with no level function (`rh_iff_monoTest`). Each form restates RH. None is proved. | sections 5, 6 and 10 |
 | How far is the Π⁰₁ sentence verified? | For the `kbY` form of the sentence, its instances n ≤ 302 are proved. They follow from the height-308 theorem. They are not evaluated. For the `kbX` form the same prefix holds only under a comparison of constants that is not proved. | `Cx.pi01_prefix` (W755) |
-| Is the code healthy? | The last full build finished without errors (9,473 jobs, on 2026-11-16, after W808 and the removal of the W758/W759 modules). There are 23,213 axiom checks in 1,161 audit files. The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
+| Is the code healthy? | The last full build finished without errors (9,794 jobs, on 2026-11-16, after the axiom-free port to height 308). There are 25,588 axiom checks in 1,256 audit files. The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
 
 ### 1.2 Assessment in five points
 
@@ -57,16 +57,16 @@ Contents
 2. What it adds is certainty and explicitness. RH up to height 308, Hardy's theorem, Selberg's
    theorem, the classical zero-free region and the prime number theorem with error term are
    checked by the Lean kernel, starting from a construction of the real numbers that never uses
-   the axiom of choice. Up to height 15 no axiom is used at all.
+   the axiom of choice. Up to height 308 no axiom is used at all (since 2026-11-16; before, up to
+   height 15).
 3. RH has been restated in several machine-checkable forms. The sharpest is one explicit Π⁰₁
    sentence whose first 303 instances are proved.
 4. The three lines of work that go beyond classical material (cheap certificates, the modulus,
    sign changes) are explorations. Each one currently ends at a statement that is equivalent to
    RH or stronger than RH. The monotonicity ladder (move 2, done) is of the same kind: it
    restates RH in three more forms and derives consequences of RH.
-5. The weak points today are mostly organisational. The axiom-free port to height 308 is paused
-   at about half. Its generated ζ boxes are committed with guards since 2026-11-14 (H250). Of
-   Speiser's theorem only
+5. The weak points today are mostly organisational. The axiom-free port to height 308 is
+   finished (2026-11-16, H251–H346). Of Speiser's theorem only
    one direction is proved, and only for height at least 12: RH ⇒ ζ′(s) ≠ 0 for 0 < Re s < ½
    (`rh_speiser12`, W799). The converse is deferred.
 
@@ -226,6 +226,8 @@ Guard text: "does not depend on any axioms".
 
 | Result | Name | Where |
 |---|---|---|
+| RH up to height 308: every zero of ξ in the box with height at most 308 has Re s = ½ | `C.rh_upto_308T` | `PureReal/CRH308308.lean` (H298) |
+| The exact count: 286 zeros (143 with their conjugates) up to height 308 | `C.count_exact_W308` | `PureReal/CRH308308.lean` (H298) |
 | RH up to height 15; the zero is ρ₁ or its conjugate | `C.rh_upto_15` | `PureReal/CRH15.lean:140` |
 | ρ₁ is a simple zero | `C.rho15_simple` | PureReal wave 182 |
 | Re ζ(x + 308i) ≥ ½ for x in [½, 33/16], through an axiom-free Euler–Maclaurin continuation | `PZLine308.re_zeta_ge` | PureReal wave 38 and the F1–F11 rows |
@@ -437,31 +439,39 @@ thesis on those definitions.
 **Height 15: done.** The port of the height-15 proof is complete (6,261 declarations in 230 modules,
 plus 70 certificate modules).
 
-**Height 308: about half done, paused since 2026-11-09** (last analytic row H249, `b9b8a77`; the
-certificate family `PZH*` followed on 2026-11-14 as H250). The
-plan is `lean/TDLean/PureReal/PLAN308.md`. The targets are axiom-free counterparts of
-`Cx.rh_upto_308T` and `Cx.count_exact_W308`. Of the 258 analytic modules (6,152 declarations),
-about 121 modules (3,420 declarations, 56 %) are ported. The counts below are rough: they compare
-the plan's module list with the README rows.
+**Height 308: done (2026-11-16).** `PureReal.C.rh_upto_308T` and `PureReal.C.count_exact_W308`
+(module `CRH308308`, H298, guards `Audit/PureRealWave345`) are the axiom-free counterparts of
+`Cx.rh_upto_308T` and `Cx.count_exact_W308`: every zero of ξ with −95 ≤ Re s ≤ 96 and height at most
+308 has Re s = ½, and there are exactly 286 of them counting conjugates. Every declaration they use
+is guarded "does not depend on any axioms".
 
-| Stage | Content | Status | Left (declarations) |
-|---|---|---|---|
-| 1 | winding-number core | ported (H146–H179) | 0 |
-| 2 | ζ to the right of the line, sharp Euler–Maclaurin | ported (H206–H230) | 0 |
-| 3 | Stirling, phase, sign of Z | ported except two constant modules | about 57 |
-| 4 | counting zeros | partly (H180–H205) | about 97 |
-| 5 | Riemann–Siegel | started (H231–H233, H249) | about 590 |
-| 6 | Turing's bound | numeric sides ported (H235–H248); the theoretical chain is not | about 285 or more |
-| 7 | assembly: zero lists and the final theorems | not started | about 1,200 semi-generated, plus about 170 |
-| certificates | ζ lines at 308 and 344, far parts, the phase family `PPH*` | done | |
-| certificates | `PZH*`: ζ(½+it) boxes at all 201 heights | **done** (H250, guards `PureRealWave297`, generator `scripts/genzh_pure.py`) | |
-| certificates | Riemann–Siegel heights (132 modules in the Constructive tower) | not started | needs stage 5 first |
+How it was done (2026-11-16, rows H251–H346 of `PureReal/README.md`):
 
-Total left on the analytic side: about 137 modules and 2,730 declarations. `PLAN308.md` estimated
-25 to 150 hours of serial kernel time for the two big certificate families together; the first of
-them (`PZH*`) is now built and committed (H250).
+| Part | Rows | Content |
+|---|---|---|
+| Riemann–Siegel chain (stage 5) | H251–H269 | theta integrand, rotation, identity theorem, theta functional equation, Γ steps, series, terms, tail, disks, certificate checker |
+| Turing chain (stage 6) | H300–H346 | derivative of log, sides, Γ factor, moments, sandwich, certificates, far term, theta integral, theta at 344 |
+| Zero lists and located zeros | H270–H279 | zero lists to 50, 100, 200, 235 and 308, located zeros to 100, 235 and in the window 308–344 |
+| Riemann–Siegel certificates | H297 | 132 modules `PRSH*` (heights in [235, 344]), about 70 kernel calls each, 165–281 s and 2.4 GB per module, 7 h serial |
+| Assembly | H280–H296, H298 | tables, the 286 key rows in 13 blocks, Turing's method at 308/344, the exact count, RH to 308 |
 
----
+The list of remaining work came from the proof database (`lean/scripts/proofdb`): the closure of
+the two Constructive theorems, matched by name against the pure tower. Two agents ported the two
+chains in parallel; every module was compiled under the shared lock and checked by `#print axioms`
+before it was committed.
+
+**The one exception to the 8 GB rule.** The final module must load about 5.8 GB of compiled
+certificates (the Euler–Maclaurin pieces of the sides 2.8 GB, the ζ boxes, the Riemann–Siegel
+certificates). Loading them needs more than 9 GB of address space, so `CRH308308` was compiled
+under `ulimit -v 10500000` with the owner's approval of 2026-11-16. Its resident memory peaked at
+3.6 GB. Every other module of the tower compiles under the 8 GB cap. A smaller footprint would need
+more compact certificate families or Lean's module system.
+
+Statement changes against the Constructive tower, all of form only: counts are integers of the pure
+type `Z` instead of `Int`; certificate checks are propositions decided by the kernel instead of
+Boolean equations; lists are read with `lGet`/`dkGet` (`List.getD` uses `propext`); one Stirling
+certificate squares five times instead of four (the kernel stack overflows beyond about 400–600
+Taylor steps).
 
 ## 9. Assessment
 
@@ -497,7 +507,7 @@ density estimates, or the proportions of Levinson and Conrey.
 | 5 | `GoodHeights` assumes located simple zeros at every height, so it contains the simple-zero conjecture, which is open and not implied by RH | the deficit reformulation is conditional on something open, and vacuous if some zero is multiple |
 | 6 | Closed on 2026-11-13: `simple_308` (W784) | no longer a gap |
 | 7 | Speiser's theorem (R6) is half open. One direction is proved for height ≥ 12 (`rh_speiser12`, W799). The heights below 12 are not covered. The converse needs ζ on Re s ≤ 0 and an input of Hadamard type | the sign-change programme still has no closing theorem |
-| 8 | The axiom-free port is paused at about 56 %. Closed on 2026-11-14: the `PZH*` files are committed with guards (H250), and the progress section of `PLAN308.md` reaches H250 | the port itself is still paused |
+| 8 | Closed on 2026-11-16: the axiom-free port reaches height 308 (`C.rh_upto_308T`, `C.count_exact_W308`, H298). One exception to the 8 GB rule: the final module needs more than 9 GB of address space to load its imports and was compiled under a 10.5 GB cap (resident 3.6 GB) | no longer a gap; the exception stays recorded |
 | 9 | Documentation drift: `rh_routes.md` describes the Rocq development; `lean/README.md` opens with the older framing (a mathlib-based second check of the Rocq results); three older `RiemannHypothesis` definitions exist in mathlib-based directories | a reader can pick up the wrong statement or the wrong status |
 | 10 | Partly closed. The tower now has a maximum principle on rectangles, a Phragmén–Lindelöf principle and a three-lines theorem for vertical strips (W786–W788). It still has no Hadamard product, no partial-fraction formula for ξ′/ξ and no Harnack inequality | each is a tool a future argument is likely to need. In move 2 the three-lines theorem with a rate took the place of a Harnack inequality. The missing partial-fraction formula is the reason why RH up to height 308 gives no instance of the monotonicity or sign forms (section 10, move 6c) |
 | 11 | Closed on 2026-11-15 (W808): `rh_iff_xi_online` states that `RiemannHypothesis` (lower bounds of (s−1)ζ(s) off the line) is equivalent to `XiOnLine`, "every zero of ξ has Re s = ½". The audit had found that this link existed only inside proofs | no longer a gap |
@@ -740,7 +750,10 @@ certificates.
 - Speiser's theorem: the heights below 12 and the converse are missing.
 - `XiMono` as a Π⁰₁ sentence over rational points came later (move 6d, W800).
 
-### Move 3. Resume the axiom-free port to height 308 (parallel track)
+### Move 3. Resume the axiom-free port to height 308 (done, 2026-11-16)
+
+Done: `PureReal.C.rh_upto_308T` and `C.count_exact_W308` (H298), see section 8. The plan below is kept
+as written.
 
 - Why: it is the standing goal of 2026-11-07, it is half done, and it is the only move whose
   result is unconditional and at the strictest foundation level.
@@ -923,8 +936,8 @@ with a measured cost. Cost: a few waves for the theorem; the kernel time is not 
    instance fails with the current Cauchy constants). Next, chosen on 2026-11-14: the port (move 3).
 2. Done on 2026-11-14: the 201 `PZH*` files are committed with guards and their generator
    (move 0).
-3. Open: whether to run the port (move 3) as a second agent alongside the main line. It is still
-   the only move whose results need no hypothesis and no axiom.
+3. Done on 2026-11-16: the port (move 3), with two agents in parallel; the final module compiled
+   under a 10.5 GB address cap by the owner's decision.
 4. The thesis document and the progress map were brought up to date with move 2 on 2026-11-13.
    The progress map also shows move 0 and the follow-ups 6a and 6d (2026-11-14); the thesis
    document does not yet.

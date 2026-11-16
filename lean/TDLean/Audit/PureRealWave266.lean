@@ -14,9 +14,9 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.PureReal.C.R.le_abs_selfZ
 
-/-- info: 'TDLean.PureReal.C.tailBox' does not depend on any axioms -/
+/-- info: 'TDLean.PureReal.C.tailBoxN' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.PureReal.C.tailBox
+#print axioms TDLean.PureReal.C.tailBoxN
 
 /-- info: 'TDLean.PureReal.C.zBoxN' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in

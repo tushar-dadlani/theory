@@ -58,6 +58,15 @@ every declaration in the closure of the two 308 theorems that is not in the clos
   rather than port a second EM.
 - **Scale.** About 6,150 analytic declarations is roughly the size of the whole RH-15 port (6,261).
 
+## Status (2026-11-16): done
+
+`C.rh_upto_308T` and `C.count_exact_W308` are proved with no axioms (`CRH308308`, H298, guards
+`Audit/PureRealWave345`). Rows H251–H346 of `README.md`: the Riemann–Siegel chain (H251–H269), the zero lists
+and located zeros (H270–H279), the assembly (H280–H296, H298), the 132 Riemann–Siegel certificates `PRSH*`
+(H297, generator `/home/dev/pureport/port308/rsh/conv_rsh.py`), and the Turing chain (H300–H346). The final
+module needs more than 9 GB of address space for its imports and is compiled under a 10.5 GB cap (owner's
+exception, resident 3.6 GB). Summary in `docs/rh_status.md`, section 8.
+
 ## Status (2026-11-14)
 
 Committed through H250 (2026-11-14); the port is paused. About 121 of the 258 analytic modules (3,420 of

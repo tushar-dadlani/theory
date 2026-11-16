@@ -2042,6 +2042,9 @@ import TDLean.PureReal.CRH308K11308
 import TDLean.PureReal.CRH308K12308
 import TDLean.PureReal.CRH308Key308
 import TDLean.PureReal.CRT344308
+import TDLean.PureReal.CZeroList308308
+import TDLean.PureReal.CZeroT344308
+import TDLean.PureReal.CRH308308
 
 -- Constructive ladder -- W297: the zero-free region sigma >= 1 - c/log t, unconditional in the height (rounding, low zeros by the fixed rectangle, conjugate zeros)
 import TDLean.Constructive.CxZFRound
@@ -3862,6 +3865,8 @@ import TDLean.Audit.PureRealWave321
 import TDLean.Audit.PureRealWave322
 import TDLean.Audit.PureRealWave323
 import TDLean.Audit.PureRealWave324
+import TDLean.Audit.PureRealWave325
+import TDLean.Audit.PureRealWave326
 import TDLean.Audit.PureRealWave327
 import TDLean.Audit.PureRealWave328
 import TDLean.Audit.PureRealWave329
@@ -3879,6 +3884,8 @@ import TDLean.Audit.PureRealWave340
 import TDLean.Audit.PureRealWave341
 import TDLean.Audit.PureRealWave342
 import TDLean.Audit.PureRealWave343
+import TDLean.Audit.PureRealWave344
+import TDLean.Audit.PureRealWave345
 import TDLean.Audit.PureRealWave400
 import TDLean.Audit.PureRealWave401
 import TDLean.Audit.PureRealWave402
