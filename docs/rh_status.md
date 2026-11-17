@@ -1042,6 +1042,13 @@ would need the zeros of ξ converted to zeros of ζ first.
   (#inside = winding number of ξ), and under RH all within δ of the line (RH ⇒ |ξ| ≥ c_δ off the line). Then
   ∮ tfW·P′/P = 2πi·Σ tfW(roots) with Re tfW ≥ −Bδ near the line, the model error is controlled by |ξ| ≥ c on the
   boundary, and δ → 0 gives Re W(g) ≥ 0. About 9–11 waves; the global polynomial model of ξ is the main cost.
+  *Stage 4 done (W874–W879, 2026-11-17):* `rh_weil_nonneg : RiemannHypothesis → 0 ≤ Re WArith` for the test weight
+  h = |f̂|² of the hat function. Route: under RH |ξ| is bounded below off the line (`rh_xi_off`); a polynomial model
+  of ξ (`xi_modelW`) gives one list of root readings that represents ∮ F·ξ′/ξ for every weight (`box_xi`); under RH
+  every reading is near the line where Re tfW ≥ −1/(k+1) (`rh_read_pos`); the number of readings is bounded
+  independently of the model accuracy (`count_le`), so Im ∮ ≥ 0 (`rh_windW_pos`) and the limit of `weil_explicit`
+  gives the result. A consequence of RH, one direction of Weil's criterion for one test function. Open: stage 5 (the
+  converse), and the certified value of wPsi (stage D of the digamma identity, in progress).
 
 ### Move 8. The quasi-RH ladder Q(σ) (started 2026-11-17)
 
