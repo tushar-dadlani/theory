@@ -939,7 +939,10 @@ Sketched on 2026-11-16 at the owner's request.
 `[propext, Quot.sound]`; δ(20) ≈ 2^−1311). (d) done (W811–W814): `zcut_sigma01`, the cut is Σ⁰₁ — q is in it
 exactly when some finite certificate passes a computable Bool check (Hurwitz dichotomy on a window, reached by a
 chain of rational centres from ξ(½) = ½) — and `rh_iff_zcert`: RH ⇔ no certificate to the right of the line passes,
-a Π⁰₁ form. The certificates exist but cannot be run in practice (their rates grow like an iterated tower). Two corrections to the sketch: the cut is defined with an explicit rational margin
+a Π⁰₁ form. The certificates exist but cannot be run in practice (their rates grow like an iterated tower).
+Also done (W815, `CxThetaLog`): the upper side with the width W(T) of `zero_free_unc`, `theta_bracket_log`:
+½ ≤ Θ_{2T} ≤ 1 − max(W(2T), δ(2T)). W(T) has the c/log T shape, but its constant (den of nδ(2^482 + 2)) is so
+large that it beats δ(2T) only far above height 2^482; at every computable height δ(2T) is the better bound. Two corrections to the sketch: the cut is defined with an explicit rational margin
 (q + 1/(k+1) ≤ Re w), since the tower's strict order is data, not a proposition; and the upper side of (c)
 comes out with the fixed width δ(T) of the zero-free rectangle (`nδ`, `wden_apart`), not with c/log T, which
 would need the zeros of ξ converted to zeros of ζ first.
