@@ -1005,6 +1005,29 @@ would need the zeros of ξ converted to zeros of ζ first.
   of `TDLean/Dual` (the Dedekind completion of `G∞`) is a separate use of cuts, with no bearing on
   RH.
 
+### Move 7. Weil's positivity criterion (the precise form of the Hilbert–Pólya route; started 2026-11-17)
+
+- *Why.* The naive Hilbert–Pólya statement ("a self-adjoint operator has the γ as spectrum") is a tautology:
+  under RH the diagonal operator with entries γₙ does it. Its real content, in the form Connes works with, is
+  Weil's criterion: **RH ⇔ W(f ∗ f̃) ≥ 0 for every test function f**, where W is the arithmetic side of the
+  explicit formula and f̃(x) = conj f(−x). The `Spectral` area holds only vocabulary for this route (section on
+  the audit); the analytic tower has most of the ingredients.
+- *Stages.*
+  1. **Weighted argument principle** (2–4 waves): on a rectangle with |ξ| ≥ c on the boundary,
+     (1/2πi)∮ h·ξ′/ξ = Σ h(ρ) over the zeros inside, for h holomorphic near the rectangle. Generalises
+     `wind1_exact` (h(z) = z, W605) through the factorisation of `CxDivZero`.
+  2. **Test functions** (2–3 waves): f a fixed-degree spline supported in [−a, a], g = f ∗ f̃, and
+     h = ĝ = |f̂|² on ℝ, entire, with explicit bounds |h(x+iy)| ≤ C·e^{a|y|}/(1+x²)².
+  3. **The explicit formula over all zeros** (8–15 waves, the bulk): Σ_{|γ| ≤ T_k} h(γ) = W(g) + error → 0
+     along good heights T_k. Needs horizontal bounds for ξ′/ξ (the Turing chain's sides), the functional
+     equation (`logd_fe`), −ζ′/ζ = Σ Λ(n) n^{−s} right of the line, the Γ term (digamma), and N(T) to control the
+     zeros. No Hadamard product is needed.
+  4. **RH ⇒ positivity** (1 wave): under RH every γ is real, so h(γ) = |f̂(γ)|² ≥ 0 and W(f ∗ f̃) ≥ 0.
+  5. **Positivity ⇒ RH** (2–5 waves, harder): for a zero off the line, construct f with W(f ∗ f̃) < 0.
+- *Labels.* Stage 3 is an unconditional theorem (the Weil explicit formula). Stages 4–5 together are a
+  reformulation of RH; RH stays open. A by-product: a measured truncated Weil form from the 286 certified
+  zeros below 308 (evidence only).
+
 ### Decisions for the owner
 
 1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
