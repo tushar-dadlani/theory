@@ -110,7 +110,7 @@ theorem subc_sub_alg (H1 H0 a : Cx) : Eqv ((H1 + -a) + -(H0 + -a)) (H1 + -H0) :=
     (e2 := .add (.var 0) (.neg (.var 1))) (fun v => by cering) (fun v => by cering)
 
 /-- **`h − a` keeps the holomorphy data of `h`.** -/
-def HoloR.subc {rB : Rct} {h h' : Cx → Cx} (hH : HoloR rB h h') (a : Cx) {Ba : Nat}
+def HoloR.subcW {rB : Rct} {h h' : Cx → Cx} (hH : HoloR rB h h') (a : Cx) {Ba : Nat}
     (ha : R.Le (norm a) (R.ofQ (mq Ba))) : HoloR rB (fun z => h z + -a) h' :=
   ⟨hH.ωd, hH.ωF, hH.ωF', hH.B + Ba, hH.B',
     fun k z w hz hzw hw => R.le_of_eqv_of_le (norm_respects (subc_der_alg _ _ _ _ _)) (hH.der k z w hz hzw hw),
@@ -152,7 +152,7 @@ theorem zs_in_rB : rB.In zs := hsub zs (R.le_trans (hin zs hzs) (R.ofQ_le (q_qua
 
 /-- The weight minus its value at `z*`, on the big square. -/
 abbrev hsubB : HoloR rB (fun z => h z + -h zs) h' :=
-  hHB.subc (h zs) (hHB.bF zs (zs_in_rB hzs z0 L' hsub hin))
+  hHB.subcW (h zs) (hHB.bF zs (zs_in_rB hzs z0 L' hsub hin))
 
 /-- The quotient `Q = (h − h(z*))/(z − z*)`. -/
 abbrev Qh : Cx → Cx := Gq (hsubB hzs hHB z0 L' hsub hin) z0 L' hsub (hin zs hzs)
