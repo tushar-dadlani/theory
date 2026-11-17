@@ -17,3 +17,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.PureReal.C.datP0_ok' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.PureReal.C.datP0_ok
+
+/-- info: 'TDLean.PureReal.C.datP0' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.PureReal.C.datP0

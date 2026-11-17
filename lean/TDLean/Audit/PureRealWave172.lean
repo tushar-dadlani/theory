@@ -205,3 +205,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.PureReal.C.tile_nz' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.PureReal.C.tile_nz
+
+/-- info: 'TDLean.PureReal.C.E1m' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.PureReal.C.E1m

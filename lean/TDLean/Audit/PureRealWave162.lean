@@ -37,3 +37,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.PureReal.C.runP_append' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.PureReal.C.runP_append
+
+/-- info: 'TDLean.PureReal.C.runP' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.PureReal.C.runP

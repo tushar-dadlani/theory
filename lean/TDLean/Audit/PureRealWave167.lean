@@ -201,3 +201,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.PureReal.C.runE_int' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.PureReal.C.runE_int
+
+/-- info: 'TDLean.PureReal.C.runE' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.PureReal.C.runE
+
+/-- info: 'TDLean.PureReal.C.sumEr' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.PureReal.C.sumEr
