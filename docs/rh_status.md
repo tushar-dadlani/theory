@@ -1028,6 +1028,27 @@ would need the zeros of ξ converted to zeros of ζ first.
   reformulation of RH; RH stays open. A by-product: a measured truncated Weil form from the 286 certified
   zeros below 308 (evidence only).
 
+### Move 8. The quasi-RH ladder Q(σ) (started 2026-11-17)
+
+- *Aim.* One family of statements Q(σ), σ rational in [½, 1), with every quasi-RH language as a rung and the
+  rungs proved equivalent at each σ (classically all are "Θ ≤ σ"; at σ = ½ each is RH):
+  - zeros: no rational above σ in the cut `ZCut` (W809; Σ⁰₁ by W814 for any q);
+  - zero-free half-plane: `ZeroFreeHalfPlaneU σ` (already general);
+  - primes: `PNTPowerSaving θ` for every θ > σ (already general; `ps_zfhp` is the bridge to zero-free);
+  - Möbius: `MertensBound θ C` for every θ > σ (`zfh_mertens` general; only `mertensHalf_zfhp` is fixed at ½);
+  - size of 1/ζ: 1/ζ ≪ t^ε on Re s ≥ σ + ε (`zeta_epsX`, general);
+  - monotonicity: |ξ| non-decreasing to the right on Re s ≥ σ (`XiMono` is fixed at ½);
+  - certificates: no zero certificate to the right of σ passes (`zcertChk`).
+- *What the foundations add.* Each rung is a one-sided real (an exponent as a Dedekind cut); the bridges are
+  constructive maps between witnesses, so constants pass between languages; the rungs differ in logical form
+  (Π⁰₁ for the zero rung, Π⁰₂ for the growth rungs) and the bridges show they coincide anyway.
+- *Stages.* (1) definitions at general σ for the monotonicity and certificate rungs (1 wave); (2) generalise
+  `mertensHalf_zfhp` and close the loop Mertens ⇔ zero-free ⇔ ψ ⇔ 1/ζ-size ⇔ Θ ≤ σ for every σ (2–4 waves);
+  (3) monotone on Re ≥ σ ⇒ Θ ≤ σ (1 wave; the converse needs the partial-fraction formula, 6c); (4) the
+  quantitative transfer maps as functions between witness data (1–2 waves); (5) the unconditional anchors (Θ ≤ 1,
+  Θ_T ≤ 1 − δ(T), the √log error terms) recorded on the ladder; (6) optionally the axiom-free port.
+- *Label.* A map between approaches: it does not move σ; Θ < 1 stays open.
+
 ### Decisions for the owner
 
 1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
