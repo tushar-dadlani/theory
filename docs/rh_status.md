@@ -1052,6 +1052,10 @@ would need the zeros of ξ converted to zeros of ζ first.
   each term, the closed form wPsi = (2π/3)(S − γ) − (3π/8)ζ(4,¼) + (π/2)ζ(3,¼) + (π/8)G, and `wPsi_in'`: wPsi ∈
   [−2.449750581138950, −2.449750581138549]. With the prime terms (W881), log π and the pole term, every term of
   W(g) for the test weight now has a certified value.
+  **First move-10 rung (W907):** `WArith_in`: Re W(g) ∈ [0.001061508662758, 0.001061508668759], Im W(g) = 0, and
+  `weil_pos_hat`: Weil's functional is positive at g = f ∗ f̃ (f the hat function), unconditionally. By
+  `weil_explicit` it equals π·Σ h(γ) over the zeros; the margin (about 10⁻³) is dominated by the first zero pair.
+  A proved instance of the positivity RH predicts — one test function, not a family; RH stays open.
 
 ### Move 8. The quasi-RH ladder Q(σ) (started 2026-11-17)
 
