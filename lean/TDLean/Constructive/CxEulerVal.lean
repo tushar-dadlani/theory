@@ -3,7 +3,7 @@
   about `10⁻¹⁶`**: `57721566490153259·10⁻¹⁷ ≤ Re γ ≤ 57721566490153291·10⁻¹⁷`.
 
   With `g(N) = H_{N+1} − log(N+2)` (`Cx.gN`) and `z = N + 2`, `N = 20 + m`:
-  * upper certificate `Φ_U(m) = g(20+m) + log((A_m+1)/(B_m+1))`, nonincreasing (`Cx.PhiU_step`: one
+  * upper certificate `Φ_U(m) = g(20+m) + log((A_m+1)/(B_m+1))`, nonincreasing (`Cx.eulPhiU_step`: one
     exponentiated step with `e^{1/z} ≤ T_10(1/z) + 2/(11! z^{11})`, a polynomial inequality in `m`
     of degree 21 with natural remainder), `A_m ≥ B_m`, so `g(20+d) ≤ Φ_U(0)`;
   * lower certificate `Φ_L(m)`, nondecreasing (with `T_10(1/z) ≤ e^{1/z}`), and
@@ -39,9 +39,9 @@ def gAU (m : Nat) : Nat := ((((((((((2786918400 * m + 614515507200) * m + 609755
 def gBU (m : Nat) : Nat := ((((((((((2786918400 * m + 613122048000) * m + 60699082752000) * m + 3561012854784000) * m + 137098994909184000) * m + 3619413465602457600) * m + 66355913536045056000) * m + 834188627310280704000) * m + 6882056175309815808000) * m + 33645607968181321728000) * m + 74020337529998907801599)
 def r0U (m : Nat) : Nat := (((((((((1393459200 * m + 276485529600) * m + 24381994291200) * m + 1254249745620480) * m + 41477681446306560) * m + 914439209203999680) * m + 13440181097660361120) * m + 126990444830974380878) * m + 699930514296553528423) * m + 1714578816916472219234)
 theorem gAU_eq (m : Nat) : gAU m = gBU m + r0U m := by simp only [gAU, gBU, r0U]; ring
-def PhiU (m : Nat) : R := gN (20 + m) + (R.lnat (gAU m) + -R.lnat (gBU m))
+def eulPhiU (m : Nat) : R := gN (20 + m) + (R.lnat (gAU m) + -R.lnat (gBU m))
 
-theorem PhiU_step (m : Nat) : R.Le (PhiU (m + 1)) (PhiU m) :=
+theorem eulPhiU_step (m : Nat) : R.Le (eulPhiU (m + 1)) (eulPhiU m) :=
   rearr_up (H := tqsum invSucc (20 + m)) (c := invSucc (20 + m + 1))
     (lnat_lin (p1 := 20 + m + 1) (p2 := gAU (m + 1)) (p3 := gBU m) (q1 := 20 + m + 1 + 1)
       (q2 := gAU m) (q3 := gBU (m + 1)) (exp_inv_le (20 + m + 1) 10) (by
@@ -54,9 +54,9 @@ def gAL (m : Nat) : Nat := ((((((((((45660871065600 * m + 10068222069964800) * m
 def gBL (m : Nat) : Nat := ((((((((((45660871065600 * m + 10045391634432000) * m + 994493771808768000) * m + 58343634612781056000) * m + 2246229932592070656000) * m + 59300470220430665318400) * m + 1087175287374562197504000) * m + 13667346469851639054336000) * m + 112755608376276022198272000) * m + 551249640950682775191552000) * m + 1212749210091502105421414399)
 def r0L (m : Nat) : Nat := (((((((((22830435532800 * m + 4529938916966400) * m + 399474594467020800) * m + 20549627832245944320) * m + 679570332816286679040) * m + 14982172003598330757120) * m + 220203927104067356590080) * m + 2080611448110684256305152) * m + 11467661546234733009682432) * m + 28091659336359124114332131)
 theorem gAL_eq (m : Nat) : gAL m = gBL m + r0L m := by simp only [gAL, gBL, r0L]; ring
-def PhiL (m : Nat) : R := gN (20 + m) + (R.lnat (gAL m) + -R.lnat (gBL m))
+def eulPhiL (m : Nat) : R := gN (20 + m) + (R.lnat (gAL m) + -R.lnat (gBL m))
 
-theorem PhiL_step (m : Nat) : R.Le (PhiL m) (PhiL (m + 1)) :=
+theorem eulPhiL_step (m : Nat) : R.Le (eulPhiL m) (eulPhiL (m + 1)) :=
   rearr_lo (H := tqsum invSucc (20 + m)) (c := invSucc (20 + m + 1))
     (lnat_lin_ge (p1 := 20 + m + 1) (p2 := gAL (m + 1)) (p3 := gBL m) (q1 := 20 + m + 1 + 1)
       (q2 := gAL m) (q3 := gBL (m + 1)) (exp_inv_ge (20 + m + 1) 10) (by
@@ -64,10 +64,10 @@ theorem PhiL_step (m : Nat) : R.Le (PhiL m) (PhiL (m + 1)) :=
         apply le_of_sub_eq_nat ((((((((((((((((((((510046159053311484840734883840000 * m + 227493572037185925485022979031040000) * m + 48196555399626617961456609659977728000) * m + 6448877793791307358322268526985871360000) * m + 611200391048131266468581914506204020736000) * m + 43615194788382298995922960718482926206976000) * m + 2431508132782105965764971842164358471745536000) * m + 108441952537098828754164678271785971259487027200) * m + 3929488511845369259266470453371470011502166016000) * m + 116829853065146790925503539734296131726564602675200) * m + 2865624917430067354885392423133227286170225868800000) * m + 58088915069097391896217756208452625586227817480192000) * m + 971437642180334140566491610472059505533889603751116800) * m + 13329558746411447703296303876552664336658379883675648000) * m + 148605134829269147866210700265589773869112533627751628800) * m + 1325365591438503277894934346509088384886863983926050816000) * m + 9234671674729468435959849113389231493029115439234416640000) * m + 48446471821573656631562421126490798974825952595189484748800) * m + 180025665403176072731286737094208805715287584173333676032000) * m + 422501497213818741670645435859871769662901184461395512524800) * m + 470987756647549444114235348911101243521710656777407692800000)
         push_cast; ring))
 
-theorem gN_le_PhiU (d : Nat) : R.Le (gN (20 + d)) (PhiU d) :=
+theorem gN_le_PhiU (d : Nat) : R.Le (gN (20 + d)) (eulPhiU d) :=
   le_add_nonneg' (R.sub_nonneg (R.lnat_le (by rw [gAU_eq d]; exact Nat.le_add_right _ _)))
 
-theorem PhiL_small (d : Nat) : R.Le (PhiL d) (gN (20 + d) + R.ofQ ⟨1, d + 1, Nat.succ_pos d⟩) := by
+theorem eulPhiL_small (d : Nat) : R.Le (eulPhiL d) (gN (20 + d) + R.ofQ ⟨1, d + 1, Nat.succ_pos d⟩) := by
   have h := lnat_sub_le (gBL d) (r0L d)
   rw [← gAL_eq d] at h
   refine R.add_le_add (R.le_refl _) (R.le_trans h (R.ofQ_le (q_le_frac ?_)))
@@ -91,20 +91,20 @@ theorem numU_q : Q.Le (EUv * mq ((gAU 0 + 1) * (0 + 1) * (0 + 1))) (mq ((21 + 1)
   decide +kernel
 theorem numL_q : Q.Le (mq ((21 + 1) * (gBL 0 + 1) * (0 + 1))) (ELv * mq ((gAL 0 + 1) * (0 + 1) * (0 + 1))) := by
   decide +kernel
-theorem PhiU0_eq : PhiU 0 = R.ofQ (tqsum invSucc 20) + -R.lnat 21 + (R.lnat (gAU 0) + -R.lnat (gBU 0)) := rfl
-theorem PhiL0_eq : PhiL 0 = R.ofQ (tqsum invSucc 20) + -R.lnat 21 + (R.lnat (gAL 0) + -R.lnat (gBL 0)) := rfl
+theorem eulPhiU0_eq : eulPhiU 0 = R.ofQ (tqsum invSucc 20) + -R.lnat 21 + (R.lnat (gAU 0) + -R.lnat (gBU 0)) := rfl
+theorem eulPhiL0_eq : eulPhiL 0 = R.ofQ (tqsum invSucc 20) + -R.lnat 21 + (R.lnat (gAL 0) + -R.lnat (gBL 0)) := rfl
 
-theorem PhiU_num : R.Le (PhiU 0) (R.ofQ uQ) := by
-  rw [PhiU0_eq]; exact num_up (H := tqsum invSucc 20) (u := uQ) expU numU_q
+theorem eulPhiU_num : R.Le (eulPhiU 0) (R.ofQ uQ) := by
+  rw [eulPhiU0_eq]; exact num_up (H := tqsum invSucc 20) (u := uQ) expU numU_q
 
-theorem PhiL_num : R.Le (R.ofQ wQ) (PhiL 0) := by
-  rw [PhiL0_eq]; exact num_lo (H := tqsum invSucc 20) (w := wQ) expL numL_q
+theorem eulPhiL_num : R.Le (R.ofQ wQ) (eulPhiL 0) := by
+  rw [eulPhiL0_eq]; exact num_lo (H := tqsum invSucc 20) (w := wQ) expL numL_q
 
 /-- **`Re γ ≤ 57721566490153291·10⁻¹⁷`**. -/
 theorem eulerGamma_le : R.Le eulerGamma.re (R.ofQ uQ) := R.le_of_le_add_all fun i => by
   have hc := gam_close (2 * i + 1) (20 + dμ (2 * Kb 1) 0 (2 * i + 1)) (by omega)
   have h2 := R.le_trans (gN_le_PhiU (dμ (2 * Kb 1) 0 (2 * i + 1)))
-    (R.le_trans (rtele_dn PhiU_step (dμ (2 * Kb 1) 0 (2 * i + 1))) PhiU_num)
+    (R.le_trans (rtele_dn eulPhiU_step (dμ (2 * Kb 1) 0 (2 * i + 1))) eulPhiU_num)
   refine R.le_trans (ga_up hc) (R.le_of_le_of_eqv (R.add_le_add h2 (R.le_refl _)) ?_)
   exact R.eqv_trans R.ofQ_add (R.ofQ_eqv (Q.add_respects (Q.eqv_refl _) (invSucc_double i)))
 
@@ -112,8 +112,8 @@ theorem eulerGamma_le : R.Le eulerGamma.re (R.ofQ uQ) := R.le_of_le_add_all fun 
 theorem eulerGamma_ge : R.Le (R.ofQ wQ) eulerGamma.re := R.ge_of_all_sub fun i => by
   have hc := gam_close (4 * i + 3) (20 + (dμ (2 * Kb 1) 0 (4 * i + 3) + 1 * (2 * i + 1 + 1))) (by omega)
   have h1 := ga_dn hc
-  have h3 := R.le_trans PhiL_num (R.le_trans (rtele_up PhiL_step (dμ (2 * Kb 1) 0 (4 * i + 3) + 1 * (2 * i + 1 + 1)))
-    (PhiL_small (dμ (2 * Kb 1) 0 (4 * i + 3) + 1 * (2 * i + 1 + 1))))
+  have h3 := R.le_trans eulPhiL_num (R.le_trans (rtele_up eulPhiL_step (dμ (2 * Kb 1) 0 (4 * i + 3) + 1 * (2 * i + 1 + 1)))
+    (eulPhiL_small (dμ (2 * Kb 1) 0 (4 * i + 3) + 1 * (2 * i + 1 + 1))))
   have ha : Q.Le (⟨1, dμ (2 * Kb 1) 0 (4 * i + 3) + 1 * (2 * i + 1 + 1) + 1, Nat.succ_pos _⟩ : Q)
       (invSucc (2 * i + 1)) := frac_le_inv (Nat.le_succ_of_le (Nat.le_add_left _ _))
   have hb := invSucc_double (2 * i + 1)

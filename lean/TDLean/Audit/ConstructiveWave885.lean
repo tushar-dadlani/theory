@@ -34,13 +34,13 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.gAU_eq
 
-/-- info: 'TDLean.Constructive.Cx.PhiU' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.eulPhiU' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.PhiU
+#print axioms TDLean.Constructive.Cx.eulPhiU
 
-/-- info: 'TDLean.Constructive.Cx.PhiU_step' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.eulPhiU_step' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.PhiU_step
+#print axioms TDLean.Constructive.Cx.eulPhiU_step
 
 /-- info: 'TDLean.Constructive.Cx.gAL' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
@@ -58,21 +58,21 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.gAL_eq
 
-/-- info: 'TDLean.Constructive.Cx.PhiL' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.eulPhiL' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.PhiL
+#print axioms TDLean.Constructive.Cx.eulPhiL
 
-/-- info: 'TDLean.Constructive.Cx.PhiL_step' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.eulPhiL_step' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.PhiL_step
+#print axioms TDLean.Constructive.Cx.eulPhiL_step
 
 /-- info: 'TDLean.Constructive.Cx.gN_le_PhiU' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.gN_le_PhiU
 
-/-- info: 'TDLean.Constructive.Cx.PhiL_small' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.eulPhiL_small' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.PhiL_small
+#print axioms TDLean.Constructive.Cx.eulPhiL_small
 
 /-- info: 'TDLean.Constructive.Cx.uQ' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
@@ -130,21 +130,21 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.numL_q
 
-/-- info: 'TDLean.Constructive.Cx.PhiU0_eq' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.eulPhiU0_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.PhiU0_eq
+#print axioms TDLean.Constructive.Cx.eulPhiU0_eq
 
-/-- info: 'TDLean.Constructive.Cx.PhiL0_eq' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.eulPhiL0_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.PhiL0_eq
+#print axioms TDLean.Constructive.Cx.eulPhiL0_eq
 
-/-- info: 'TDLean.Constructive.Cx.PhiU_num' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.eulPhiU_num' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.PhiU_num
+#print axioms TDLean.Constructive.Cx.eulPhiU_num
 
-/-- info: 'TDLean.Constructive.Cx.PhiL_num' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.eulPhiL_num' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.PhiL_num
+#print axioms TDLean.Constructive.Cx.eulPhiL_num
 
 /-- info: 'TDLean.Constructive.Cx.eulerGamma_le' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
