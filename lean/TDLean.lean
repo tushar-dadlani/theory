@@ -2055,6 +2055,11 @@ import TDLean.PureReal.CRExprDeriv308
 import TDLean.PureReal.CThreeFourOne308
 import TDLean.PureReal.CEulerProd308
 import TDLean.PureReal.CZetaLineEP308
+import TDLean.PureReal.PRamPack
+import TDLean.PureReal.PRamA5
+import TDLean.PureReal.PRamCayley
+import TDLean.PureReal.PRamPaley
+import TDLean.PureReal.PRamanujan
 import TDLean.PureReal.CXiOnRH308
 import TDLean.PureReal.CZCertComp308
 import TDLean.PureReal.CZCertStep308
@@ -3997,6 +4002,11 @@ import TDLean.Audit.PureRealWave485
 import TDLean.Audit.PureRealWave486
 import TDLean.Audit.PureRealWave487
 import TDLean.Audit.PureRealWave488
+import TDLean.Audit.PureRealWave500
+import TDLean.Audit.PureRealWave501
+import TDLean.Audit.PureRealWave502
+import TDLean.Audit.PureRealWave503
+import TDLean.Audit.PureRealWave504
 import TDLean.Audit.PureRealWave484
 import TDLean.Audit.PureRealWave485
 import TDLean.Audit.ConstructiveWave282

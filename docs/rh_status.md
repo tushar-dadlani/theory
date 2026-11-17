@@ -1083,7 +1083,11 @@ would need the zeros of ξ converted to zeros of ζ first.
   the Ihara zeta ⇔ Ramanujan, factorwise and in product form, and the σ-ladder |λ| ≤ q^σ + q^{1−σ}; eigenvalues of
   symmetric matrices are real given an eigenvector. The Ihara zeta is *defined* by its spectral product; the
   non-backtracking-walk definition, the Ihara–Bass identity and det = Π over eigenvalues are open (no determinant
-  theory in the Constructive tower). Stages 1–2 (PureReal certificates) in progress.
+  theory in the Constructive tower). Stages 1–2 done in PureReal with no axioms (H400–H404, 128 declarations):
+  `Ramanujan N q` as a quadratic form over rational vectors, an exact Bareiss checker `ramChk` with soundness, and
+  certified instances — Paley graphs p = 13, 17, 29, 37 and a cubic Cayley graph of A₅ (60 vertices: every
+  nontrivial eigenvalue |λ| ≤ 2√2). One kernel call costs about n³; n = 60 takes 30 s and 3.95 GB. PSL(2,7)
+  (168 vertices) would need about 16 chunked calls and 6–7 MB of generated data (not built).
 
 ### Decisions for the owner
 
