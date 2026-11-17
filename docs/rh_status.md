@@ -1132,6 +1132,12 @@ would need the zeros of ξ converted to zeros of ζ first.
 - *Order (owner's decision, 2026-11-17).* (1) finish move 7 stage 2; (2) move 7 stage 3; (3) move 10 certificates,
   starting in the small-support range; (4) in parallel: certified non-Ramanujan graphs as negative instances for
   testing any proposed RH mechanism on the graph side.
+- *Status (2026-11-17):* item (4) done and the PSD side of (3) prepared, in PureReal with no axioms (H470–H474):
+  certified non-Ramanujan graphs by decidable violating vectors (Q₃, two copies of K₄, a circulant C₂₀, a quartic
+  Cayley graph of A₅), with a matched Ramanujan partner (same group and degree, other generators, `a5b_ram`); an
+  interval PSD checker (`box_psd`, `box_psd_real`: every real matrix in a certified rational box is positive
+  semidefinite on rational vectors); the closed-form error 2(n−1)(k+1)(1+(q−1)k)q^{⌈k/2⌉} for the graph prime-cycle
+  theorem. Items (1)–(2), move 7 stages 2–3, in progress.
 
 ### Decisions for the owner
 
