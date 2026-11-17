@@ -4007,6 +4007,7 @@ import TDLean.Audit.PureRealWave501
 import TDLean.Audit.PureRealWave502
 import TDLean.Audit.PureRealWave503
 import TDLean.Audit.PureRealWave504
+import TDLean.Audit.PureRealWave505
 import TDLean.Audit.PureRealWave484
 import TDLean.Audit.PureRealWave485
 import TDLean.Audit.ConstructiveWave282
@@ -4565,3 +4566,7 @@ import TDLean.Audit.ConstructiveWave845
 import TDLean.Audit.ConstructiveWave846
 import TDLean.Audit.ConstructiveWave847
 import TDLean.Audit.ConstructiveWave848
+import TDLean.Audit.ConstructiveWave849
+import TDLean.Audit.ConstructiveWave850
+import TDLean.Audit.ConstructiveWave851
+import TDLean.Audit.ConstructiveWave852

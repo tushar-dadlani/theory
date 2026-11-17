@@ -1091,8 +1091,13 @@ would need the zeros of ξ converted to zeros of ζ first.
   End to end (W845–W848): with the Ihara zeta defined by Hashimoto's Z⁻¹ = det(I − uB), the per-instance
   Ihara–Bass identity and the factorisation of χ_A are checked by the kernel, giving RH for the Ihara zeta of K₄
   (`k4_rh`) and of the 5-cycle (`c5_rh`, irrational eigenvalues). Laplace determinants limit this to small graphs;
-  a Sturm checker and a general "χ_A = Π(x−λ) ⇒ Ihara factorisation" theorem are open. PSL(2,7) is being built
-  (owner's decision, 2026-11-17).
+  a Sturm checker and a general "χ_A = Π(x−λ) ⇒ Ihara factorisation" theorem are open. PSL(2,7) done (H405–H432,
+  no axioms): a cubic Cayley graph on 168 vertices is Ramanujan, by 26 chained kernel checks (2,850 s, at most
+  5.25 GB, about 9 MB of checkpoint data). W849–W852: with the Ihara zeta in its walk-count form (equivalent to the
+  Euler product), 1/Z is certified by Newton identities from a trace recursion, with no determinant theory; RH for
+  the Ihara zeta of K₃,₃, the Petersen graph and Paley 13 (`k33_rh`, `pet_rh`, `pal_rh`). Open: Hashimoto's
+  determinant formula, and a formal link between the trace-certified spectrum and the quadratic-form predicate
+  (the spectral theorem for symmetric matrices).
 
 ### Decisions for the owner
 
