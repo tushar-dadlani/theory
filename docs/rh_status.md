@@ -1058,6 +1058,28 @@ would need the zeros of ξ converted to zeros of ζ first.
   them (the converse needs the partial-fraction formula, 6c); `qladder_half_iff_rh`. Not done: data-valued transfer
   maps (the bridges are Prop-level ∃-witnesses).
 
+### Move 9. The spectral-gap bridge to group theory (started 2026-11-17)
+
+- *Idea.* For groups and graphs, "RH" is a spectral-gap statement, and the quasi-RH ladder has exact analogues
+  whose rungs are partly proved: a (q+1)-regular graph satisfies RH for its Ihara zeta (poles on |u| = q^{−½})
+  exactly when it is Ramanujan (every nontrivial adjacency eigenvalue has |λ| ≤ 2√q); a pole at |u| = q^{−σ}
+  corresponds to an eigenvalue of size q^σ + q^{1−σ}, so "Θ ≤ σ" is a gap bound. Selberg's λ₁ ≥ 3/16 and
+  Kim–Sarnak are proved rungs for hyperbolic surfaces; Lubotzky–Phillips–Sarnak Cayley graphs are proved
+  Ramanujan. Finite groups and graphs are fully decidable, so here an RH-type statement can be proved outright,
+  with no axioms, by kernel computation.
+- *Ramanujan as a quadratic form.* To avoid eigenvalue existence, "Ramanujan" is stated as: for every real vector
+  v orthogonal to the trivial eigenvectors, ‖Av‖² ≤ 4q‖v‖². For a non-bipartite graph this is positive
+  semidefiniteness of M = 4qI − A² + (((q+1)² − 4q)/n)·J, which has an exact rational certificate (an LDLᵀ
+  factorisation with D ≥ 0) that the kernel can check.
+- *Stages.* (1, PureReal) finite graphs, regularity, the quadratic-form Ramanujan predicate, the LDLᵀ certificate
+  checker and its soundness; (2, PureReal) certified instances: Paley graphs, Cayley graphs of small groups (A₅,
+  PSL(2,7)) built from permutation generators; (3, Constructive) the Ihara zeta of a regular graph, the Ihara–Bass
+  determinant formula, and RH for the Ihara zeta ⇔ Ramanujan, through the real roots of the characteristic
+  polynomial of a symmetric matrix; (4) the σ-ladder for graphs (|λ| ≤ q^σ + q^{1−σ}); (5, optional) the ladder for
+  Dirichlet characters, and the Hasse bound for elliptic curves.
+- *Label.* Proved instances of RH-type statements for groups and graphs, and a common formal frame with the ζ
+  ladder. Nothing new about ζ itself.
+
 ### Decisions for the owner
 
 1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
