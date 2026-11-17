@@ -1088,6 +1088,11 @@ would need the zeros of ξ converted to zeros of ζ first.
   certified instances — Paley graphs p = 13, 17, 29, 37 and a cubic Cayley graph of A₅ (60 vertices: every
   nontrivial eigenvalue |λ| ≤ 2√2). One kernel call costs about n³; n = 60 takes 30 s and 3.95 GB. PSL(2,7)
   (168 vertices) would need about 16 chunked calls and 6–7 MB of generated data (not built).
+  End to end (W845–W848): with the Ihara zeta defined by Hashimoto's Z⁻¹ = det(I − uB), the per-instance
+  Ihara–Bass identity and the factorisation of χ_A are checked by the kernel, giving RH for the Ihara zeta of K₄
+  (`k4_rh`) and of the 5-cycle (`c5_rh`, irrational eigenvalues). Laplace determinants limit this to small graphs;
+  a Sturm checker and a general "χ_A = Π(x−λ) ⇒ Ihara factorisation" theorem are open. PSL(2,7) is being built
+  (owner's decision, 2026-11-17).
 
 ### Decisions for the owner
 

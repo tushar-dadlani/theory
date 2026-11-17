@@ -2,7 +2,7 @@
   TDLean.Constructive.CxIharaZeta -- **the Ihara zeta of a regular graph, determinant form; RH ⇔ Ramanujan**
   (Move 9, stage 3; W843).
 
-  For a connected `(q+1)`-regular graph (`q = g + 1`) with `r = |E| − |V| ≥ 1`, the Ihara–Bass formula reads
+  For a connected `(q+1)`-regular graph (`q = g + 1`) with `r = |E| − |V| + 1` (the rank of the fundamental group), the Ihara–Bass formula reads
   `Z(u)⁻¹ = (1 − u²)^{r−1} · det(I − Au + qu²I)`, and with the adjacency spectrum
   `{q + 1 (kp = 1), −(q + 1) (km = 1 iff bipartite), λ₁, …, λ_k (nontrivial)}` the determinant is the product of the
   Ihara factors `1 − λu + qu²` (`Cx.ihF`). **Here `Z⁻¹` is defined by this product (`Cx.ihZinv`)**: the
@@ -48,7 +48,7 @@ abbrev ihTP (g : Nat) (u : Cx) : Cx := (ofR (R.ofQ 1) + -u) * (ofR (R.ofQ 1) + -
 abbrev ihTN (g : Nat) (u : Cx) : Cx := (ofR (R.ofQ 1) + u) * (ofR (R.ofQ 1) + ofR (R.ofQ (mq (g + 1))) * u)
 
 /-- **The reciprocal Ihara zeta in determinant form** (definition):
-  `(1 − u²)^m · ((1 − u)(1 − qu))^kp · ((1 + u)(1 + qu))^km · Π(1 − λᵢu + qu²)`, `m = r − 1`. -/
+  `(1 − u²)^m · ((1 − u)(1 − qu))^kp · ((1 + u)(1 + qu))^km · Π(1 − λᵢu + qu²)`, `m = r − 1 = |E| − |V|`. -/
 def ihZinv (g m kp km : Nat) (lams : List R) (u : Cx) : Cx :=
   ihPw (ofR (R.ofQ 1) + -(u * u)) m * ihPw (ihTP g u) kp * ihPw (ihTN g u) km * ihProd g lams u
 
