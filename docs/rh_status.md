@@ -48,7 +48,7 @@ Contents
 | Which theorems hold at all heights? | Hardy (infinitely many zeros on the line), Selberg (a positive proportion of zeros on the line), the zero-free region of width c/log t, the prime number theorem with error exp(−c√log X), Turing's criterion with explicit constants. | section 4.2 |
 | Which equivalent forms are proved? | Mertens with exponent ½ + ε, power saving in the prime number theorem, uniform and local forms, a determinant form, halting searches, and one explicit Π⁰₁ sentence. Since W799 also three forms about the size of ξ to the right of the critical line: its modulus never decreases as one moves to the right (`rh_iff_mono`), the same with a rate (`rh_iff_monoS`), and Re(ξ′·conj ξ) ≥ 0 (`rh_iff_sign`). Since W800 a second Π⁰₁ sentence, over rational tuples and with no level function (`rh_iff_monoTest`). Each form restates RH. None is proved. | sections 5, 6 and 10 |
 | How far is the Π⁰₁ sentence verified? | For the `kbY` form of the sentence, its instances n ≤ 302 are proved. They follow from the height-308 theorem. They are not evaluated. For the `kbX` form the same prefix holds only under a comparison of constants that is not proved. | `Cx.pi01_prefix` (W755) |
-| Is the code healthy? | The last full build finished without errors (9,794 jobs, on 2026-11-16, after the axiom-free port to height 308). There are 25,588 axiom checks in 1,256 audit files. The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
+| Is the code healthy? | The last full build finished without errors (9,870 jobs, on 2026-11-17, after the axiom-free port of follow-up 6e). There are 26,658 axiom checks in 1,294 audit files. The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
 
 ### 1.2 Assessment in five points
 
@@ -942,7 +942,15 @@ chain of rational centres from ξ(½) = ½) — and `rh_iff_zcert`: RH ⇔ no ce
 a Π⁰₁ form. The certificates exist but cannot be run in practice (their rates grow like an iterated tower).
 Also done (W815, `CxThetaLog`): the upper side with the width W(T) of `zero_free_unc`, `theta_bracket_log`:
 ½ ≤ Θ_{2T} ≤ 1 − max(W(2T), δ(2T)). W(T) has the c/log T shape, but its constant (den of nδ(2^482 + 2)) is so
-large that it beats δ(2T) only far above height 2^482; at every computable height δ(2T) is the better bound. Two corrections to the sketch: the cut is defined with an explicit rational margin
+large that it beats δ(2T) only far above height 2^482; at every computable height δ(2T) is the better bound.
+*Axiom-free port (2026-11-17, PureReal H347–H368 and H380–H388):* the counterparts with no axioms at all of
+`rh_iff_zcut`, `theta_bracket`, `zcut_sigma01` and `rh_iff_zcert`, plus `C.rh_iff_xi_online` (RH ⇔ every zero
+of ξ is on the line) for a literal transcription of the RH definition (`C.RiemannHypothesis`, H348). Two
+differences from the Constructive tower: the direction "every zero on the line ⇒ RH" is re-proved through the
+Hurwitz dichotomy rather than ported (`C.xi_low_at`, H368); and the checker `zcertChk` with its budget
+functions is declared `noncomputable` in the pure tower, because Lean's code generator would otherwise evaluate
+e^{N+1} — the kernel terms and statements are the same explicit Bool functions. The log-width bracket (W815)
+is not ported; it would need the W297 zero-free region in the pure tower (about 1,100 declarations). Two corrections to the sketch: the cut is defined with an explicit rational margin
 (q + 1/(k+1) ≤ Re w), since the tower's strict order is data, not a proposition; and the upper side of (c)
 comes out with the fixed width δ(T) of the zero-free rectangle (`nδ`, `wden_apart`), not with c/log T, which
 would need the zeros of ξ converted to zeros of ζ first.
