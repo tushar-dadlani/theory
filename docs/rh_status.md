@@ -1027,6 +1027,10 @@ would need the zeros of ξ converted to zeros of ζ first.
 - *Labels.* Stage 3 is an unconditional theorem (the Weil explicit formula). Stages 4–5 together are a
   reformulation of RH; RH stays open. A by-product: a measured truncated Weil form from the 286 certified
   zeros below 308 (evidence only).
+- *Status (2026-11-17):* stage 1 done (W816, `windh_exact`); stage 2 mostly done (W817–W821: the test weight
+  h = |f̂|² for the hat function, its decay, the residue of e^{cz}/z⁴, the rectangle FTC); still open in stage 2: the
+  line integral and contour shift giving ∫ h(x+i)e^{ixu} dx = 2π g(u)e^u (about 2–3 waves); stage 3 planned (9–13
+  waves, all ingredients named).
 
 ### Move 8. The quasi-RH ladder Q(σ) (started 2026-11-17)
 
@@ -1048,6 +1052,11 @@ would need the zeros of ξ converted to zeros of ζ first.
   quantitative transfer maps as functions between witness data (1–2 waves); (5) the unconditional anchors (Θ ≤ 1,
   Θ_T ≤ 1 − δ(T), the √log error terms) recorded on the ladder; (6) optionally the axiom-free port.
 - *Label.* A map between approaches: it does not move σ; Θ < 1 stays open.
+- *Status (2026-11-17): done* (W830–W835, 63 declarations, `[propext, Quot.sound]`). `QLadder σ`: at every rational
+  σ ∈ [½, 1) the rungs are equivalent — uniform and pointwise zero-free half-plane, no exact zeros, Θ ≤ σ, no passing
+  certificate, M(x) = O(x^θ) and ψ(x) = x + O(x^θ) for every θ > σ, 1/ζ ≪ T^ε for every θ > σ; `MonoFrom σ` implies
+  them (the converse needs the partial-fraction formula, 6c); `qladder_half_iff_rh`. Not done: data-valued transfer
+  maps (the bridges are Prop-level ∃-witnesses).
 
 ### Decisions for the owner
 
