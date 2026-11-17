@@ -789,7 +789,7 @@ hope that cost is flat in the distance.
 - **Jensen polynomials and the Pólya criterion.** They would fit the sign-variation calculus
   (SV1–SV4). Not evaluated for this note.
 
-### Move 6. Follow-ups to the ladder (6a, 6d, 6e (a)–(c) done; 6b stopped; 6c and 6e (d) proposed)
+### Move 6. Follow-ups to the ladder (6a, 6d, 6e done; 6b stopped; 6c proposed)
 
 Four follow-ups that build on move 2. None is a route to RH. They were written as sketches on
 paper on 2026-11-13. The owner chose 6d and 6a on 2026-11-14, and both are Lean theorems now; each
@@ -936,7 +936,10 @@ Sketched on 2026-11-16 at the owner's request.
 *Status (2026-11-16):* (a) done (W809, `CxThetaCut`: `ZCut`, `zcut_down`, `zcut_open`, `zcut_quarter`,
 `rh_iff_zcut`, all with `[propext, Quot.sound]`); (b) done (`C.theta308_cut` in `CRH308308`, no axioms);
 (c) done (W810, `CxThetaBracket`: `theta_bracket`, ½ ≤ Θ_{2T} ≤ 1 − δ(2T) for T ≥ 8, both sides unconditional,
-`[propext, Quot.sound]`; δ(20) ≈ 2^−1311). (d) not started. Two corrections to the sketch: the cut is defined with an explicit rational margin
+`[propext, Quot.sound]`; δ(20) ≈ 2^−1311). (d) done (W811–W814): `zcut_sigma01`, the cut is Σ⁰₁ — q is in it
+exactly when some finite certificate passes a computable Bool check (Hurwitz dichotomy on a window, reached by a
+chain of rational centres from ξ(½) = ½) — and `rh_iff_zcert`: RH ⇔ no certificate to the right of the line passes,
+a Π⁰₁ form. The certificates exist but cannot be run in practice (their rates grow like an iterated tower). Two corrections to the sketch: the cut is defined with an explicit rational margin
 (q + 1/(k+1) ≤ Re w), since the tower's strict order is data, not a proposition; and the upper side of (c)
 comes out with the fixed width δ(T) of the zero-free rectangle (`nδ`, `wden_apart`), not with c/log T, which
 would need the zeros of ξ converted to zeros of ζ first.
