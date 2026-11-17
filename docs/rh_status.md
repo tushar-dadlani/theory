@@ -1098,6 +1098,13 @@ would need the zeros of ξ converted to zeros of ζ first.
   the Ihara zeta of K₃,₃, the Petersen graph and Paley 13 (`k33_rh`, `pet_rh`, `pal_rh`). Open: Hashimoto's
   determinant formula, and a formal link between the trace-certified spectrum and the quadratic-form predicate
   (the spectral theorem for symmetric matrices).
+- *Next (started 2026-11-17): the moment link and the growth rung for graphs.* Iterating the quadratic-form bound
+  gives |tr(A^k) − (q+1)^k| ≤ (n−1)(4q)^{k/2} with no eigenvectors; with a trace-certified spectrum this forces
+  λ² ≤ 4q for every nontrivial λ (an explicit power where a violation would overtake the bound), joining the two
+  tracks without the spectral theorem. The same bounds, through the non-backtracking recursion A₁ = A,
+  A₂ = A² − (q+1)I, A_{m+1} = A·A_m − q·A_{m−1} and the tail correction for N_m, give the graph prime number theorem
+  with RH-quality error, N_m = main term + O(n·q^{m/2}) — the growth rung of the graph ladder, for every certified
+  Ramanujan graph (PSL(2,7) included) without computing a spectrum.
 
 ### Decisions for the owner
 
