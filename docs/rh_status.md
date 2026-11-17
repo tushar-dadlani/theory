@@ -1048,7 +1048,10 @@ would need the zeros of ξ converted to zeros of ζ first.
   every reading is near the line where Re tfW ≥ −1/(k+1) (`rh_read_pos`); the number of readings is bounded
   independently of the model accuracy (`count_le`), so Im ∮ ≥ 0 (`rh_windW_pos`) and the limit of `weil_explicit`
   gives the result. A consequence of RH, one direction of Weil's criterion for one test function. Open: stage 5 (the
-  converse), and the certified value of wPsi (stage D of the digamma identity, in progress).
+  converse). **The digamma term is certified** (W890–W906): ψ(1) = −γ, the Weierstrass series, contour residues for
+  each term, the closed form wPsi = (2π/3)(S − γ) − (3π/8)ζ(4,¼) + (π/2)ζ(3,¼) + (π/8)G, and `wPsi_in'`: wPsi ∈
+  [−2.449750581138950, −2.449750581138549]. With the prime terms (W881), log π and the pole term, every term of
+  W(g) for the test weight now has a certified value.
 
 ### Move 8. The quasi-RH ladder Q(σ) (started 2026-11-17)
 

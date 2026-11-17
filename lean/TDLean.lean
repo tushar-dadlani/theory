@@ -4668,3 +4668,10 @@ import TDLean.Audit.ConstructiveWave896
 import TDLean.Audit.ConstructiveWave897
 import TDLean.Audit.ConstructiveWave898
 import TDLean.Audit.ConstructiveWave899
+import TDLean.Audit.ConstructiveWave900
+import TDLean.Audit.ConstructiveWave901
+import TDLean.Audit.ConstructiveWave902
+import TDLean.Audit.ConstructiveWave903
+import TDLean.Audit.ConstructiveWave904
+import TDLean.Audit.ConstructiveWave905
+import TDLean.Audit.ConstructiveWave906

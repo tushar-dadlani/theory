@@ -76,9 +76,9 @@ theorem eulPhiL_small (d : Nat) : R.Le (eulPhiL d) (gN (20 + d) + R.ofQ ⟨1, d 
   simp only [r0L, gBL]; push_cast; ring
 
 def uQ : Q := ⟨57721566490153291, 100000000000000000, by decide⟩
-def wQ : Q := ⟨57721566490153259, 100000000000000000, by decide⟩
+def eulwQ : Q := ⟨57721566490153259, 100000000000000000, by decide⟩
 def xU : Q := tqsum invSucc 20 + -uQ
-def xL : Q := tqsum invSucc 20 + -wQ
+def xL : Q := tqsum invSucc 20 + -eulwQ
 def EUv : Q := (stepHi 80 xU 50).2 + tm (mq (R.bound (R.ofQ xU))) 50
 def ELv : Q := (stepLo 80 xL 50).2 + -(tm (mq (R.bound (R.ofQ xL))) 50)
 theorem xU_nn : Q.Le 0 xU := by decide +kernel
@@ -97,8 +97,8 @@ theorem eulPhiL0_eq : eulPhiL 0 = R.ofQ (tqsum invSucc 20) + -R.lnat 21 + (R.lna
 theorem eulPhiU_num : R.Le (eulPhiU 0) (R.ofQ uQ) := by
   rw [eulPhiU0_eq]; exact num_up (H := tqsum invSucc 20) (u := uQ) expU numU_q
 
-theorem eulPhiL_num : R.Le (R.ofQ wQ) (eulPhiL 0) := by
-  rw [eulPhiL0_eq]; exact num_lo (H := tqsum invSucc 20) (w := wQ) expL numL_q
+theorem eulPhiL_num : R.Le (R.ofQ eulwQ) (eulPhiL 0) := by
+  rw [eulPhiL0_eq]; exact num_lo (H := tqsum invSucc 20) (w := eulwQ) expL numL_q
 
 /-- **`Re γ ≤ 57721566490153291·10⁻¹⁷`**. -/
 theorem eulerGamma_le : R.Le eulerGamma.re (R.ofQ uQ) := R.le_of_le_add_all fun i => by
@@ -109,7 +109,7 @@ theorem eulerGamma_le : R.Le eulerGamma.re (R.ofQ uQ) := R.le_of_le_add_all fun 
   exact R.eqv_trans R.ofQ_add (R.ofQ_eqv (Q.add_respects (Q.eqv_refl _) (invSucc_double i)))
 
 /-- **`57721566490153259·10⁻¹⁷ ≤ Re γ`**. -/
-theorem eulerGamma_ge : R.Le (R.ofQ wQ) eulerGamma.re := R.ge_of_all_sub fun i => by
+theorem eulerGamma_ge : R.Le (R.ofQ eulwQ) eulerGamma.re := R.ge_of_all_sub fun i => by
   have hc := gam_close (4 * i + 3) (20 + (dμ (2 * Kb 1) 0 (4 * i + 3) + 1 * (2 * i + 1 + 1))) (by omega)
   have h1 := ga_dn hc
   have h3 := R.le_trans eulPhiL_num (R.le_trans (rtele_up eulPhiL_step (dμ (2 * Kb 1) 0 (4 * i + 3) + 1 * (2 * i + 1 + 1)))
@@ -117,7 +117,7 @@ theorem eulerGamma_ge : R.Le (R.ofQ wQ) eulerGamma.re := R.ge_of_all_sub fun i =
   have ha : Q.Le (⟨1, dμ (2 * Kb 1) 0 (4 * i + 3) + 1 * (2 * i + 1 + 1) + 1, Nat.succ_pos _⟩ : Q)
       (invSucc (2 * i + 1)) := frac_le_inv (Nat.le_succ_of_le (Nat.le_add_left _ _))
   have hb := invSucc_double (2 * i + 1)
-  have hq : Q.Le (wQ + -invSucc i) (wQ +
+  have hq : Q.Le (eulwQ + -invSucc i) (eulwQ +
       -⟨1, dμ (2 * Kb 1) 0 (4 * i + 3) + 1 * (2 * i + 1 + 1) + 1, Nat.succ_pos _⟩ +
       -(invSucc (2 * (2 * i + 1) + 1) + invSucc (2 * (2 * i + 1) + 1))) :=
     qfin (Q.le_of_le_of_eqv (Q.add_le_add ha (Q.le_of_le_of_eqv (Q.le_refl _) hb)) (invSucc_double i))
