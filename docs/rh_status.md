@@ -1079,6 +1079,11 @@ would need the zeros of ξ converted to zeros of ζ first.
   Dirichlet characters, and the Hasse bound for elliptic curves.
 - *Label.* Proved instances of RH-type statements for groups and graphs, and a common formal frame with the ζ
   ladder. Nothing new about ζ itself.
+- *Status (2026-11-17):* stage 3 done in spectral form (W840–W844, 108 declarations, `[propext, Quot.sound]`): RH for
+  the Ihara zeta ⇔ Ramanujan, factorwise and in product form, and the σ-ladder |λ| ≤ q^σ + q^{1−σ}; eigenvalues of
+  symmetric matrices are real given an eigenvector. The Ihara zeta is *defined* by its spectral product; the
+  non-backtracking-walk definition, the Ihara–Bass identity and det = Π over eigenvalues are open (no determinant
+  theory in the Constructive tower). Stages 1–2 (PureReal certificates) in progress.
 
 ### Decisions for the owner
 
