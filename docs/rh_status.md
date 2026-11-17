@@ -1105,6 +1105,14 @@ would need the zeros of ξ converted to zeros of ζ first.
   A₂ = A² − (q+1)I, A_{m+1} = A·A_m − q·A_{m−1} and the tail correction for N_m, give the graph prime number theorem
   with RH-quality error, N_m = main term + O(n·q^{m/2}) — the growth rung of the graph ladder, for every certified
   Ramanujan graph (PSL(2,7) included) without computing a spectrum.
+- *Status (2026-11-17):* proved with no axioms (PureReal H440–H446, H460–H469). Moments: for a certified Ramanujan
+  graph, (q+1)^{2m} ≤ tr(A^{2m}) ≤ (q+1)^{2m} + (n−1)(4q)^m (`moment_even`); spectral link: a trace-certified spectrum
+  then has λ² ≤ 4q for every nontrivial λ (`spectrum_ram`), with no spectral theorem. Walk matrices: (A_m)_{xy} counts
+  non-backtracking walks (`nbA_walk`), A_m is a Chebyshev polynomial in A. **Growth rung for closed non-backtracking
+  walks**: |tr A_k − (q+1)q^{k−1}| ≤ 2(n−1)(k+1)q^{⌈k/2⌉} for every k, by an energy identity for the Chebyshev
+  recursion — instances for Paley 13/17/29/37, A₅ and PSL(2,7). Tail correction N_m = tr A_m − (q−1)Σ tr A_{m−2k}
+  proved for every simple regular graph without loops (`tail_thm`; the earlier statement without the no-loop
+  hypothesis is false, `tailConj_false`). Open: the bound in the prime-cycle form N_m (`nm_of_tail` is ready).
 
 ### Decisions for the owner
 
