@@ -1031,7 +1031,12 @@ would need the zeros of ξ converted to zeros of ζ first.
   h = |f̂|² for the hat function, its decay, the residue of e^{cz}/z⁴, the rectangle FTC); still open in stage 2: the
   line integral and contour shift giving ∫ h(x+i)e^{ixu} dx = 2π g(u)e^u (about 2–3 waves); stage 3 planned (9–13
   waves, all ingredients named).
-- *Status update (2026-11-17):* stage 2 done (W822–W825: contour shift, the two sign cases, `spline_ft`). Stage 3 started.
+- *Status update (2026-11-17):* stage 2 done (W822–W825: contour shift, the two sign cases, `spline_ft`). **Stage 3
+  done (W860–W873): Weil's explicit formula for the test weight, unconditional** — `weil_explicit`: along good
+  heights the weighted contour integral of ξ′/ξ converges to 2i·WArith, WArith = wPole + wLogPi + wPsi − 2·(prime
+  sum), with wPole = π(h(i/2) + h(−i/2)) by residues, the prime side a finite sum over n ≤ 7, and the zero side
+  Σ h(γ) for any certified zero list (`zerosW_pi`). Stage 4 (RH ⇒ W ≥ 0) and stage 5 open; the certified value of
+  wPsi is in progress (move 10).
 
 ### Move 8. The quasi-RH ladder Q(σ) (started 2026-11-17)
 
