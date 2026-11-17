@@ -7,7 +7,7 @@
       ξ′/ξ(w) = (1/w + 1/(w − 1/2)) + (−log π + ψ(w) − 2·L(2w)),     L = Σ Λ(n) n^{−s} = −ζ′/ζ
 
   * `Cx.ws_xi_logd`: a local copy of `Cx.xi_logd` (W776, `CxXiQuot`), which cannot be imported together with
-    `CxWeilPrimeSum` (`CxXiQuot` imports `CxPsiODE`, whose `Cx.pF` clashes with the `Cx.pF` of W862);
+    `CxWeilPrimeSum` (`CxXiQuot` imports `CxPsiODE`, whose `Cx.wpF` clashes with the `Cx.wpF` of W862);
   * **`Cx.zlogd_lam`**: `ζ′/ζ = −L` on `Re s > 1` in the continued form `ζ_C′·(1/ζ_C)` (from `Lam_zeta`,
     `zeta_eqv_zetaC`, `zetaD_eq_zetaCD`);
   * `Cx.SE t`, `Cx.rE_fd`: the right edge lies in the domain `FD 3 (SE t) 3`, small real shifts too;

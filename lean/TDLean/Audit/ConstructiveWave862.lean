@@ -22,29 +22,29 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tfW_rE_bd
 
-/-- info: 'TDLean.Constructive.Cx.pF' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.wpF' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.pF
+#print axioms TDLean.Constructive.Cx.wpF
 
 /-- info: 'TDLean.Constructive.Cx.zh_rE' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.zh_rE
 
-/-- info: 'TDLean.Constructive.Cx.pF_lam' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.wpF_lam' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.pF_lam
+#print axioms TDLean.Constructive.Cx.wpF_lam
 
-/-- info: 'TDLean.Constructive.Cx.pF_tpb' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.wpF_tpb' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.pF_tpb
+#print axioms TDLean.Constructive.Cx.wpF_tpb
 
-/-- info: 'TDLean.Constructive.Cx.pF_loc' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.wpF_loc' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.pF_loc
+#print axioms TDLean.Constructive.Cx.wpF_loc
 
-/-- info: 'TDLean.Constructive.Cx.pF_sum' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.wpF_sum' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.pF_sum
+#print axioms TDLean.Constructive.Cx.wpF_sum
 
 /-- info: 'TDLean.Constructive.Cx.wPrimeT' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

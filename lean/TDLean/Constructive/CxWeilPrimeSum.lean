@@ -4,8 +4,8 @@
 
   On `Re w = 3/4` the Dirichlet series `L(2w) = −ζ′/ζ(2w) = Σ Λ(n) n^{−2w}` (`Cx.Lam`) against the weight:
   * `Cx.tfW_rE_bd`: `‖tfW(3/4 + it)‖ ≤ 8C²/(n+1)²` for `|t| ≥ n` (`Cx.tfH_decay`);
-  * `Cx.pF_tpb`: the terms `Λ(m+1)·tfW·(m+1)^{−2w}` satisfy the product bound of `Cx.LInt_tsum`;
-  * `Cx.pF_sum`: their sum is `tfW(3/4 + it)·L(3/2 + 2it)`;
+  * `Cx.wpF_tpb`: the terms `Λ(m+1)·tfW·(m+1)^{−2w}` satisfy the product bound of `Cx.LInt_tsum`;
+  * `Cx.wpF_sum`: their sum is `tfW(3/4 + it)·L(3/2 + 2it)`;
   * **`Cx.prime_sum`**: `∫_ℝ tfW(3/4 + it)·L(3/2 + 2it) dt = Σ_{n ≤ 7} wPrimeT(n)` with the named terms
     **`Cx.wPrimeT m = Λ(m+1)·e^{−log(m+1)/2}·π·g(log(m+1))`** (`g = Cx.gSpl`, the cubic B-spline), i.e.
     `π·Λ(n)·g(log n)/√n`; the terms with `n ≥ 8` vanish because `g = 0` beyond `2`.
@@ -79,20 +79,20 @@ theorem tfW_rE_bd {t : R} {n : Nat} (hn : R.Le (R.ofQ (mq n)) (R.abs t)) :
 /-! ## The terms -/
 
 /-- `Λ(m+1)·tfW(3/4 + it)·(m+1)^{−2w}`. -/
-abbrev pF (m : Nat) (t : R) : Cx := ofR (R.vonM (m + 1)) * (tfW (rE t) * npow (rE t + rE t) m)
+abbrev wpF (m : Nat) (t : R) : Cx := ofR (R.vonM (m + 1)) * (tfW (rE t) * npow (rE t + rE t) m)
 
 theorem zh_rE (t : R) : ZHalf 1 (rE t + rE t) :=
   R.le_of_eqv (RE.eqv [] (e1 := .add (.const 1) (.const (invSucc 1)))
     (e2 := .add (.const (invSucc 3 + invSucc 1)) (.const (invSucc 3 + invSucc 1))) fun v => by simp only [RE.ev]; decide)
 
-theorem pF_lam (m : Nat) (t : R) : Eqv (pF m t) (tfW (rE t) * lamT (rE t + rE t) m) :=
+theorem wpF_lam (m : Nat) (t : R) : Eqv (wpF m t) (tfW (rE t) * lamT (rE t + rE t) m) :=
   CE.eqv [ofR (R.vonM (m + 1)), tfW (rE t), npow (rE t + rE t) m] (e1 := .mul (.var 0) (.mul (.var 1) (.var 2)))
     (e2 := .mul (.var 1) (.mul (.var 0) (.var 2))) (fun v => by cering) (fun v => by cering)
 
 /-- **The product bound** for the prime terms. -/
-theorem pF_tpb : TPB pF (CW * (2 * (8 * 1 + 8))) (2 * 1 + 1) := by
+theorem wpF_tpb : TPB wpF (CW * (2 * (8 * 1 + 8))) (2 * 1 + 1) := by
   intro m n t hn
-  refine R.le_trans (R.le_of_eqv (norm_respects (pF_lam m t))) (R.le_trans (norm_mul_le _ _) ?_)
+  refine R.le_trans (R.le_of_eqv (norm_respects (wpF_lam m t))) (R.le_trans (norm_mul_le _ _) ?_)
   have a := tfW_rE_bd hn
   have b := lamT_bound (zh_rE t) m
   refine R.le_trans (rmul_le2 a b (R.ofQ_le (Q.mul_nonneg (ofInt_nonneg _) (Q.mul_nonneg (invSucc_nonneg _)
@@ -105,14 +105,14 @@ theorem pF_tpb : TPB pF (CW * (2 * (8 * 1 + 8))) (2 * 1 + 1) := by
       simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
 
 /-- Line data of one term. -/
-def pF_loc (m : Nat) : (ω : Nat → Nat → Nat) ×' LocUC (pF m) ω :=
+def wpF_loc (m : Nat) : (ω : Nat → Nat → Nat) ×' LocUC (wpF m) ω :=
   have U := locuc_cmul (ofR (R.vonM (m + 1))) (locuc_cmul (ofR (R.exp (-(R.lnat m * R.ofQ (invSucc 1)))))
     (locuc_neg (locuc_sc2 (hl_loc (lnat_absB m)).2)))
   ⟨_, locuc_congr (fun t => mul_respects (eqv_refl _) (eqv_symm (wP_point t m))) U⟩
 
 /-- **`Σ_m Λ(m+1)·tfW·(m+1)^{−2w} = tfW·L(2w)`** pointwise. -/
-theorem pF_sum (t : R) : Eqv (tsumF pF pF_tpb t) (tfW (rE t) * Lam 1 (rE t + rE t) (zh_rE t)) := by
-  refine eqv_trans (dLim_congr _ (lamT_bound (zh_rE t) |> fun hb => dbound_cmul_tfW hb) fun m => pF_lam m t) ?_
+theorem wpF_sum (t : R) : Eqv (tsumF wpF wpF_tpb t) (tfW (rE t) * Lam 1 (rE t + rE t) (zh_rE t)) := by
+  refine eqv_trans (dLim_congr _ (lamT_bound (zh_rE t) |> fun hb => dbound_cmul_tfW hb) fun m => wpF_lam m t) ?_
   exact dLim_cmul _ (lamT_bound (zh_rE t)) _
 where
   dbound_cmul_tfW {t : R} (hb : DBound (lamT (rE t + rE t)) (2 * (8 * 1 + 8)) (2 * 1 + 1)) :
@@ -199,19 +199,19 @@ theorem prime_sum {ω : Nat → Nat → Nat} {K : Nat}
     (hU : LocUC (fun t => tfW (rE t) * Lam 1 (rE t + rE t) (zh_rE t)) ω)
     (hD : TDecay (fun t => tfW (rE t) * Lam 1 (rE t + rE t) (zh_rE t)) K) :
     Eqv (LInt _ hU hD) (dsum (fun m => ofR (wPrimeT m)) 6) := by
-  have hUm : ∀ m, LocUC (pF m) (pF_loc m).1 := fun m => (pF_loc m).2
-  have c1 := LInt_congr hU hD (locuc_tsum hUm pF_tpb) (tdecay_tsum pF_tpb) (fun t => eqv_symm (pF_sum t))
-  have c2 := LInt_tsum hUm pF_tpb
+  have hUm : ∀ m, LocUC (wpF m) (wpF_loc m).1 := fun m => (wpF_loc m).2
+  have c1 := LInt_congr hU hD (locuc_tsum hUm wpF_tpb) (tdecay_tsum wpF_tpb) (fun t => eqv_symm (wpF_sum t))
+  have c2 := LInt_tsum hUm wpF_tpb
   refine eqv_trans c1 (eqv_trans c2 ?_)
-  have hval : ∀ m, Eqv (LInt (pF m) (hUm m) (tdecay_m pF_tpb m)) (ofR (wPrimeT m)) := by
+  have hval : ∀ m, Eqv (LInt (wpF m) (hUm m) (tdecay_m wpF_tpb m)) (ofR (wPrimeT m)) := by
     intro m
     have U0 := locuc_neg (locuc_sc2 (hl_loc (lnat_absB m)).2)
     have D0 := decay_neg (decay_sc2 (hl_dec (lnat_absB m)).2)
     have Up := locuc_congr (fun t => eqv_symm (wP_point t m)) (locuc_cmul (ofR (R.exp (-(R.lnat m * R.ofQ (invSucc 1))))) U0)
     have Dp := decay_congr (fun t => eqv_symm (wP_point t m)) (decay_cmul (ofR (R.exp (-(R.lnat m * R.ofQ (invSucc 1))))) D0)
-    have k1 := LInt_cmul (ofR (R.vonM (m + 1))) Up Dp (hUm m) (tdecay_m pF_tpb m)
+    have k1 := LInt_cmul (ofR (R.vonM (m + 1))) Up Dp (hUm m) (tdecay_m wpF_tpb m)
     exact eqv_trans k1 (eqv_trans (mul_respects (eqv_refl _) (prime_line m Up Dp)) (wP_val m))
-  refine eqv_trans (dLim_congr _ (dbound_of hval (lint_dbound hUm pF_tpb)) hval) ?_
+  refine eqv_trans (dLim_congr _ (dbound_of hval (lint_dbound hUm wpF_tpb)) hval) ?_
   refine dLim_fin _ fun m hm => ?_
   show Eqv (ofR (R.vonM (m + 1) * R.exp (-(R.lnat m * R.ofQ (invSucc 1))) * R.pi * gSpl (R.lnat m))) _
   exact ⟨R.eqv_trans (R.mul_respects (R.eqv_refl _) (gSpl_big (by omega))) (RE.eqv [R.vonM (m + 1) *

@@ -285,7 +285,7 @@ abbrev QfE (t : R) : Cx :=
 def QfE_loc : (ω : Nat → Nat → Nat) ×' LocUC QfE ω :=
   have U3 := locuc_rE_ent tfWEnt
   have U2 := locuc_mul U3 polE_loc tfW_rE_bd0 polE_bd
-  have U4 := locuc_congr pF_sum (locuc_tsum (fun m => (pF_loc m).2) pF_tpb)
+  have U4 := locuc_congr wpF_sum (locuc_tsum (fun m => (wpF_loc m).2) wpF_tpb)
   ⟨_, locuc_add (locuc_negf U2) (locuc_add (locuc_cmul (ofR R.lpi) U3) (locuc_cmul (ofR (R.ofQ 2)) U4))⟩
 
 theorem psw_alg (W P p L Z : Cx) :
