@@ -10,6 +10,10 @@ import TDLean.PureReal.CZetaLineEP308
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
+/-- info: 'TDLean.PureReal.C.R.le_mq_upB' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.PureReal.C.R.le_mq_upB
+
 /-- info: 'TDLean.PureReal.C.lX' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.PureReal.C.lX

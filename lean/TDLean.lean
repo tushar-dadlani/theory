@@ -2055,6 +2055,9 @@ import TDLean.PureReal.CRExprDeriv308
 import TDLean.PureReal.CThreeFourOne308
 import TDLean.PureReal.CEulerProd308
 import TDLean.PureReal.CZetaLineEP308
+import TDLean.PureReal.CThetaBracket308
+import TDLean.PureReal.CZetaApart308
+import TDLean.PureReal.CNewmanApart308
 import TDLean.PureReal.CZetaNear308
 import TDLean.PureReal.CZetaNear308
 import TDLean.PureReal.CZeta341308
@@ -3959,6 +3962,9 @@ import TDLean.Audit.PureRealWave482
 import TDLean.Audit.PureRealWave483
 import TDLean.Audit.PureRealWave484
 import TDLean.Audit.PureRealWave485
+import TDLean.Audit.PureRealWave486
+import TDLean.Audit.PureRealWave487
+import TDLean.Audit.PureRealWave488
 import TDLean.Audit.PureRealWave484
 import TDLean.Audit.PureRealWave485
 import TDLean.Audit.ConstructiveWave282

@@ -18,6 +18,9 @@ set_option linter.unusedSimpArgs false
 
 namespace C
 
+theorem R.le_mq_upB {z : R} {a b : Nat} (h : R.Le z (R.ofQ (qn a))) (hab : a ≤ b) : R.Le z (R.ofQ (qn b)) :=
+  R.le_trans h (R.ofQ_le (Q.ofZ_le (Z.ofNat_le hab)))
+
 /-! ## `|z|² ≤ ‖z‖²` -/
 
 /-! ## Bounds away from the pole -/
@@ -164,7 +167,7 @@ theorem ls1 (T : Nat) : 1 + T ≤ lineS T :=
 
 theorem line_s {m T : Nat} {t : R} (hm : R.Le (R.ofQ (invSucc m)) (R.abs t))
     (hT : R.Le (R.abs t) (R.ofQ (qn T))) : CDom 0 (lineS T) m ⟨R.ofQ 1, t⟩ :=
-  ⟨⟨R.ofQ_le one_le_two_q, R.le_mq_up (norm_mk_le abs_one_le hT) (ls1 T)⟩,
+  ⟨⟨R.ofQ_le one_le_two_q, R.le_mq_upB (norm_mk_le abs_one_le hT) (ls1 T)⟩,
     pdom_of_im hm⟩
 
 /-- **`ζ(1+it)`**, for `1/(m+1) ≤ |t| ≤ T`. -/
@@ -217,7 +220,7 @@ theorem czetal_re7  (X : Nat) :
 
 theorem W_sigma (T X : Nat) :
     CDom 0 (lineS T) X ⟨R.ofQ 1 + R.ofQ (invSucc X), R.ofQ 0⟩ :=
-  ⟨⟨sigma_ge_one (Q.invSucc_nonneg X), R.le_mq_up (norm_mk_le (abs_sigma_le (Q.invSucc_nonneg X)
+  ⟨⟨sigma_ge_one (Q.invSucc_nonneg X), R.le_mq_upB (norm_mk_le (abs_sigma_le (Q.invSucc_nonneg X)
     (Q.invSucc_le_one X)) (R.abs_zero_le 0)) (Nat.le_add_left 2 (2 * T))⟩,
     R.le_trans (R.le_of_eqv_of_le (RE.eqv [] (e1 := .const (invSucc X))
       (e2 := .add (.add (.const 1) (.const (invSucc X))) (.neg (.const 1))) fun v => czetal_re7 X)
@@ -227,14 +230,14 @@ theorem W_sigma (T X : Nat) :
 theorem W_two {m T X : Nat} {t : R} (hm : R.Le (R.ofQ (invSucc m)) (R.abs t))
     (hT : R.Le (R.abs t) (R.ofQ (qn T))) :
     CDom 0 (lineS T) m ⟨R.ofQ 1 + R.ofQ (invSucc X), t + t⟩ :=
-  ⟨⟨sigma_ge_one (Q.invSucc_nonneg X), R.le_mq_up (norm_mk_le (abs_sigma_le (Q.invSucc_nonneg X)
+  ⟨⟨sigma_ge_one (Q.invSucc_nonneg X), R.le_mq_upB (norm_mk_le (abs_sigma_le (Q.invSucc_nonneg X)
     (Q.invSucc_le_one X)) (R.le_trans (R.abs_add_le _ _) (RE.le_mq_sum hT hT)))
       (Nat.le_of_eq ((Nat.add_comm 2 (T + T)).trans (congrArg (· + 2) (Nat.two_mul T).symm)))⟩, pdom_of_im (R.le_trans hm (abs_add_self_ge t))⟩
 
 theorem W_shift {m T X : Nat} {t : R} (hm : R.Le (R.ofQ (invSucc m)) (R.abs t))
     (hT : R.Le (R.abs t) (R.ofQ (qn T))) :
     CDom 0 (lineS T) m (⟨R.ofQ 1, t⟩ + ofR (R.ofQ (invSucc X))) :=
-  ⟨⟨sigma_ge_one (Q.invSucc_nonneg X), R.le_mq_up (norm_mk_le (abs_sigma_le (Q.invSucc_nonneg X)
+  ⟨⟨sigma_ge_one (Q.invSucc_nonneg X), R.le_mq_upB (norm_mk_le (abs_sigma_le (Q.invSucc_nonneg X)
     (Q.invSucc_le_one X)) (R.le_of_eqv_of_le (R.abs_respects (R.eqv_symm (t_add_zero t))) hT))
       (Nat.le_trans (Nat.le_of_eq (Nat.add_comm 2 T)) (Nat.add_le_add_right (Nat.le_trans (Nat.le_add_left T T)
         (Nat.le_of_eq (Nat.two_mul T).symm)) 2))⟩,

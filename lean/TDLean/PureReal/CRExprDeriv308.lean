@@ -6,7 +6,6 @@
 -/
 import TDLean.PureReal.CArctan
 import TDLean.PureReal.CDeriv
-import TDLean.PureReal.CGamFac308
 import TDLean.PureReal.Rotation
 
 set_option Elab.async false

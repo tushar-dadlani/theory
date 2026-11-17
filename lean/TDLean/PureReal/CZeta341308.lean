@@ -6,6 +6,7 @@
 -/
 import TDLean.PureReal.CEulerProd308
 import TDLean.PureReal.CThreeFourOne308
+import TDLean.PureReal.CFdPoint
 
 set_option Elab.async false
 
@@ -19,6 +20,32 @@ set_option linter.unusedSimpArgs false
 namespace C
 
 /-! ## `normSq` -/
+
+theorem z341_normSq_one : R.Eqv (normSq (ofR (R.ofQ 1))) (R.ofQ 1) :=
+  RE.eqvQ [] (e1 := .add (.mul (.const 1) (.const 1)) (.mul (.const 0) (.const 0))) (e2 := .const 1) (by decide +kernel)
+
+theorem z341_bern_re (v0 : Q) (k : Nat) :
+    Q.Eqv ((1 + -(qn k * v0)) * (1 + -v0)) ((1 + -(qn (k + 1) * v0)) + qn k * (v0 * v0)) := by pring
+
+/-- **Bernoulli**: `1 − nη ≤ (1 − η)ⁿ` for `0 ≤ η ≤ 1`. -/
+theorem R.z341_bernoulli {y : R} (hy0 : R.Le (R.ofQ 0) y) (hy1 : R.Le y (R.ofQ 1)) :
+    ∀ n, R.Le (R.ofQ 1 + -(R.ofQ (qn n) * y)) (R.pw (R.ofQ 1 + -y) n)
+  | 0 => R.le_of_eqv (RE.eqvQ [y] (e1 := .add (.const 1) (.neg (.mul (.const 0) (.var 0)))) (e2 := .const 1)
+      (by decide +kernel))
+  | k + 1 => by
+    have ih := R.z341_bernoulli hy0 hy1 k
+    have hs : R.Le (R.ofQ 0) (R.ofQ 1 + -y) := R.sub_nonneg hy1
+    have e : R.Eqv ((R.ofQ 1 + -(R.ofQ (qn k) * y)) * (R.ofQ 1 + -y))
+        ((R.ofQ 1 + -(R.ofQ (qn (k + 1)) * y)) + R.ofQ (qn k) * (y * y)) :=
+      RE.eqv [y] (e1 := .mul (.add (.const 1) (.neg (.mul (.const (qn k)) (.var 0)))) (.add (.const 1) (.neg (.var 0))))
+        (e2 := .add (.add (.const 1) (.neg (.mul (.const (qn (k + 1))) (.var 0)))) (.mul (.const (qn k)) (.mul (.var 0) (.var 0))))
+        fun v => z341_bern_re (v 0) k
+    have hk : R.Le (R.ofQ 0) (R.ofQ (qn k) * (y * y)) :=
+      R.mul_nonneg (R.ofQ_le (Q.ofNat_nonneg k)) (R.mul_self_nonneg y)
+    have a1 : R.Le (R.ofQ 1 + -(R.ofQ (qn (k + 1)) * y)) ((R.ofQ 1 + -(R.ofQ (qn (k + 1)) * y)) + R.ofQ (qn k) * (y * y)) :=
+      R.le_trans (R.le_of_eqv (RE.eqvQ [R.ofQ 1 + -(R.ofQ (qn (k + 1)) * y)] (e1 := .var 0) (e2 := .add (.var 0) (.const 0))
+        (by decide +kernel))) (R.add_le_add (R.le_refl _) hk)
+    exact R.le_trans a1 (R.le_trans (R.le_of_eqv (R.eqv_symm e)) (R.mul_le_mul_right_r ih hs))
 
 /-! ## One Euler factor -/
 
@@ -150,8 +177,8 @@ theorem triple_split (a0 a1 a2 b0 b1 b2 : R) :
 theorem triple_le_one {σ : R} (hσ : R.Le (R.ofQ 1) σ) (τ : R) : ∀ P,
     R.Le (triple σ τ P) (R.ofQ 1)
   | 0 => R.le_of_eqv (R.eqv_trans (R.mul_respects (R.mul_respects (R.eqv_trans
-      (R.pw_respects normSq_one 3) (R.pw_one 3)) (R.eqv_trans (R.pw_respects normSq_one 4)
-        (R.pw_one 4))) normSq_one) (RE.eqvQ [] (e1 := .mul (.mul (.const 1) (.const 1)) (.const 1))
+      (R.pw_respects z341_normSq_one 3) (R.pw_one 3)) (R.eqv_trans (R.pw_respects z341_normSq_one 4)
+        (R.pw_one 4))) z341_normSq_one) (RE.eqvQ [] (e1 := .mul (.mul (.const 1) (.const 1)) (.const 1))
           (e2 := .const 1) (by decide +kernel)))
   | P + 1 => by
     cases h : isPrimeB (P + 1) with
@@ -266,7 +293,7 @@ theorem zeta_341 {j : Nat} {σ : R} (hσ : R.Le (R.ofQ 1 + R.ofQ (invSucc j)) σ
         (R.ofQ_le (show Q.Le 1 (qn 8) by decide)) hη0)) h8)
     (R.ofQ_le (Q.le_of_eqv_of_le (show Q.Eqv (invSucc k) (qn 1 * invSucc k) by generalize invSucc k = X; pring) (Q.invSucc_le_one k)))
   have hprod := prod_lower (R.sub_nonneg hη1) hN0 hN1 hN2
-  have hb := R.bernoulli hη0 hη1 8
+  have hb := R.z341_bernoulli hη0 hη1 8
   have hsplit := R.eqv_trans (R.mul_respects (R.mul_respects
     (R.pw_respects (normSq_mul (eulerP ⟨σ, R.ofQ 0⟩ ((32 * (j + 1) * (k + 1) + 1) ^ (j + 1) + 1))
       (zeta j ⟨σ, R.ofQ 0⟩ hσ)) 3)

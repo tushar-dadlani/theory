@@ -119,7 +119,7 @@ theorem ls2 (T : Nat) : 2 + T ≤ lineS T :=
 theorem near_dom' {m T : Nat} {t x : R} (hm : R.Le (R.ofQ (invSucc m)) (R.abs t))
     (hT : R.Le (R.abs t) (R.ofQ (qn T))) (hx : R.Le (R.abs (x + -R.ofQ 1)) (R.ofQ (invSucc 7))) :
     CDom 1 (lineS T) m ⟨x, t⟩ :=
-  ⟨⟨near_lower_re hx, R.le_mq_up (norm_mk_le (near_abs_le hx) hT) (ls2 T)⟩,
+  ⟨⟨near_lower_re hx, R.le_mq_upB (norm_mk_le (near_abs_le hx) hT) (ls2 T)⟩,
     pdom_of_im hm⟩
 
 theorem near_dom {m T : Nat} {t σ : R} (hm : R.Le (R.ofQ (invSucc m)) (R.abs t))

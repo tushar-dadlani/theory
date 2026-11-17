@@ -10,6 +10,18 @@ import TDLean.PureReal.CZeta341308
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
+/-- info: 'TDLean.PureReal.C.z341_normSq_one' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.PureReal.C.z341_normSq_one
+
+/-- info: 'TDLean.PureReal.C.z341_bern_re' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.PureReal.C.z341_bern_re
+
+/-- info: 'TDLean.PureReal.C.R.z341_bernoulli' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.PureReal.C.R.z341_bernoulli
+
 /-- info: 'TDLean.PureReal.C.normSq_one_sub_exp' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.PureReal.C.normSq_one_sub_exp
