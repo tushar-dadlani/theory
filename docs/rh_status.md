@@ -1037,6 +1037,11 @@ would need the zeros of ξ converted to zeros of ζ first.
   sum), with wPole = π(h(i/2) + h(−i/2)) by residues, the prime side a finite sum over n ≤ 7, and the zero side
   Σ h(γ) for any certified zero list (`zerosW_pi`). Stage 4 (RH ⇒ W ≥ 0) and stage 5 open; the certified value of
   wPsi is in progress (move 10).
+  *Stage 4 plan (2026-11-17, route M):* the zeros of ξ are not data and not known to be simple, so instead use
+  the roots of a polynomial model P of ξ on each rectangle — data by the constructive FTA, counted by Rouché
+  (#inside = winding number of ξ), and under RH all within δ of the line (RH ⇒ |ξ| ≥ c_δ off the line). Then
+  ∮ tfW·P′/P = 2πi·Σ tfW(roots) with Re tfW ≥ −Bδ near the line, the model error is controlled by |ξ| ≥ c on the
+  boundary, and δ → 0 gives Re W(g) ≥ 0. About 9–11 waves; the global polynomial model of ξ is the main cost.
 
 ### Move 8. The quasi-RH ladder Q(σ) (started 2026-11-17)
 
