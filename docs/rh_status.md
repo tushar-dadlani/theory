@@ -1118,6 +1118,21 @@ would need the zeros of ξ converted to zeros of ζ first.
   ζ rung ψ(x) = x + O(√x). (The classical main term is q^m plus a bounded correction; the stated main terms differ
   from it by a constant inside the error.)
 
+### Move 10. A Weil-positivity ladder by finite certificates (planned 2026-11-17)
+
+- *Idea.* Move 9 showed the template: one positive quadratic form, certified by an exact decidable check, drives the
+  whole chain from spectral gap to prime counts with square-root error. For ζ the corresponding form is Weil's,
+  W(f ∗ f̃) ≥ 0, and RH ⇔ positivity for all test functions. Take finitely many test functions f₁, …, f_k supported
+  in [−a, a], form the Gram matrix W_ij = W(f_i ∗ f̃_j) with certified interval entries (Λ(n), digamma integrals,
+  log π), and certify it positive semidefinite as `ramChk` certifies a graph.
+- *What it gives.* Each passing certificate is a theorem: Weil's form is positive on that test space. As a grows,
+  these rungs approach RH; small a is known unconditionally (Yoshida) and serves as a check. A new measure of
+  progress in the currency a Hilbert–Pólya proof would need. RH stays open.
+- *Needs.* Move 7 stages 2–3 (the explicit formula); an interval version of the PSD checker (move 9).
+- *Order (owner's decision, 2026-11-17).* (1) finish move 7 stage 2; (2) move 7 stage 3; (3) move 10 certificates,
+  starting in the small-support range; (4) in parallel: certified non-Ramanujan graphs as negative instances for
+  testing any proposed RH mechanism on the graph side.
+
 ### Decisions for the owner
 
 1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
