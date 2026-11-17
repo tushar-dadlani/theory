@@ -1031,6 +1031,7 @@ would need the zeros of ξ converted to zeros of ζ first.
   h = |f̂|² for the hat function, its decay, the residue of e^{cz}/z⁴, the rectangle FTC); still open in stage 2: the
   line integral and contour shift giving ∫ h(x+i)e^{ixu} dx = 2π g(u)e^u (about 2–3 waves); stage 3 planned (9–13
   waves, all ingredients named).
+- *Status update (2026-11-17):* stage 2 done (W822–W825: contour shift, the two sign cases, `spline_ft`). Stage 3 started.
 
 ### Move 8. The quasi-RH ladder Q(σ) (started 2026-11-17)
 
@@ -1137,7 +1138,10 @@ would need the zeros of ξ converted to zeros of ζ first.
   Cayley graph of A₅), with a matched Ramanujan partner (same group and degree, other generators, `a5b_ram`); an
   interval PSD checker (`box_psd`, `box_psd_real`: every real matrix in a certified rational box is positive
   semidefinite on rational vectors); the closed-form error 2(n−1)(k+1)(1+(q−1)k)q^{⌈k/2⌉} for the graph prime-cycle
-  theorem. Items (1)–(2), move 7 stages 2–3, in progress.
+  theorem. Interval checker completed (H475–H477): per-entry radii in Gershgorin form and positivity on real
+  vectors (`boxG_psd_realv`), worked on the 4×4 Hilbert matrix given only by 9-digit intervals. Item (1) done:
+  move 7 stage 2 (W822–W825, `spline_ft`: ∫ h(x+i)e^{iu(x+i)} dx = 2π·g(u) for the cubic B-spline). Item (2), the
+  explicit formula, in progress.
 
 ### Decisions for the owner
 
