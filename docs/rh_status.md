@@ -1112,7 +1112,11 @@ would need the zeros of ξ converted to zeros of ζ first.
   walks**: |tr A_k − (q+1)q^{k−1}| ≤ 2(n−1)(k+1)q^{⌈k/2⌉} for every k, by an energy identity for the Chebyshev
   recursion — instances for Paley 13/17/29/37, A₅ and PSL(2,7). Tail correction N_m = tr A_m − (q−1)Σ tr A_{m−2k}
   proved for every simple regular graph without loops (`tail_thm`; the earlier statement without the no-loop
-  hypothesis is false, `tailConj_false`). Open: the bound in the prime-cycle form N_m (`nm_of_tail` is ready).
+  hypothesis is false, `tailConj_false`). **Prime-cycle form** (H447–H448): for the six certified graphs,
+  |N_m − (q^m + q)| ≤ err(m) for even m and |N_m − (q^m + q²)| ≤ err(m) for odd m, with err(m) = O(n·m²·q^{m/2+1})
+  explicit (recursive form) — the graph prime number theorem with square-root error, the counterpart of the open
+  ζ rung ψ(x) = x + O(√x). (The classical main term is q^m plus a bounded correction; the stated main terms differ
+  from it by a constant inside the error.)
 
 ### Decisions for the owner
 
