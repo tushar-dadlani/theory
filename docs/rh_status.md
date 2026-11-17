@@ -1142,6 +1142,12 @@ would need the zeros of ξ converted to zeros of ζ first.
   vectors (`boxG_psd_realv`), worked on the 4×4 Hilbert matrix given only by 9-digit intervals. Item (1) done:
   move 7 stage 2 (W822–W825, `spline_ft`: ∫ h(x+i)e^{iu(x+i)} dx = 2π·g(u) for the cubic B-spline). Item (2), the
   explicit formula, in progress.
+  Numeric plan for (3) done (H478–H479 and /home/dev/pureport/port308/weil/): `gram_psd_of_cert` packages the interval
+  certificate for Gram matrices; a high-precision generator for Weil Gram matrices of hat translates (validated
+  against the first 300–400 zeros to 10⁻⁸) finds every family tested positive definite (support A = ½ to 6, up to
+  16 functions), with the smallest eigenvalue falling from about 10⁻⁴ to 6·10⁻⁸ as A grows; certificates pass when
+  the entries are enclosed to about λmin/(2k), i.e. 7–10 correct decimals. A data-only demo certificate (A = 2,
+  k = 8) passes in one kernel call; the enclosure of the true Weil entries stays a hypothesis until move 7 stage 3.
 
 ### Decisions for the owner
 
