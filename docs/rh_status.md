@@ -1209,6 +1209,11 @@ would need the zeros of ξ converted to zeros of ζ first.
   (W938), a reflective interval checker (W940–W941) and 3552 kernel-checked intervals (W943–W948, about 1¾ h).
   This range is classical (Yoshida); the proof here is the first formal one we know of. Next: phase B (the cut
   a*_cert ≥ 1/5) and higher rungs (1/4, 3/10, …, approaching log 2/2 where the primes enter). RH stays open.
+- *Status (2026-11-19): phase B DONE, rung 1/4 DONE (W951–W961).* The frontier cut `WCut` (Σ⁰₁, downward closed,
+  sound with a uniform margin; completeness a conjecture) contains 1/5 and 1/4 (`weil_pos_P14`, margin 1/250,
+  6560 kernel intervals, about 81 min). A faster checker (blocks, angle addition, grouping; 5.6–7.2×) is proved sound.
+  Exponential atoms stall near a ≈ 0.27–0.28; oscillatory atoms reach 3/10 numerically (ε ≈ 0.0036 with 92 atoms);
+  checker generation 3 (oscillatory atoms, period reduction) in progress. Proved frontier: a*_cert ≥ 1/4.
 ### Decisions for the owner
 
 1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
