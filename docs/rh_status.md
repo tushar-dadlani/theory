@@ -1060,7 +1060,11 @@ would need the zeros of ξ converted to zeros of ζ first.
   covering translates, dilates and combinations of the hat) with the whole arithmetic side redone for any admissible
   weight; the cross entry W₁ (weight cos z·h) certified, and **`weil_gram2`**: Weil's form is positive definite on
   span{hat, hat(x−1)} (both eigenvalues W₀ ± W₁ ≥ 8.1·10⁻⁴), by a kernel-checked interval certificate. Arithmetic
-  side; the explicit-formula link for the cross weight (W922+) is next.
+  side. **Meaning and third rung (W922–W930):** the explicit formula for every admissible weight (`gweil_explicit`)
+  and linearity in the weight, so for F = c₀·hat + c₁·hat(·−1) the weight of F∗F̃ has arithmetic side
+  qG2 ≥ 8.1·10⁻⁴(c₀²+c₁²) and π·Σ H_F(γ) over the zeros tends to it (`weil_gram2_meaning`, `weil_gram2_zeros`); the
+  same for span{hat, hat(x−½), hat(x−1)} with bound 5·10⁻⁴(c₀²+c₁²+c₂²) (`weil_gram3_meaning`). Unconditional proved
+  instances of Weil positivity on finite-dimensional test spaces; RH needs it on all test functions, so RH stays open.
 
 ### Move 8. The quasi-RH ladder Q(σ) (started 2026-11-17)
 
