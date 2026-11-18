@@ -1225,6 +1225,11 @@ would need the zeros of ξ converted to zeros of ζ first.
   show as a negative margin at a support large enough to isolate an off-line zero (beyond any height checked so far).
   Plan: a cheaper checker, one rung past log 2/2 to handle the prime terms, then stop climbing; further effort toward
   RH belongs to the structural question of why the zero sum stays nonnegative for every a.
+- *Status (2026-11-20): DONE as scoped (W979–W994).* Checker generation 4 on integer fixed-point arithmetic (6.4×
+  faster per interval, proved sound), the prime term of n = 2 in the certificate (2a ≤ log 3), the cut `WCutY` over
+  generations 1–4, and **`weil_pos_P720`: positivity on PWL(7/20), margin 10⁻⁴, past log 2/2 with the prime term**
+  (8779 kernel intervals, about 2 h 38 min). **Proved frontier: a*_cert ≥ 7/20.** Numeric margins: 4.3·10⁻⁴ at 0.35,
+  4.6·10⁻⁴ at 0.36, 1.6·10⁻⁴ at 0.38. The climb stops here, as decided. RH stays open.
 ### Decisions for the owner
 
 1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
