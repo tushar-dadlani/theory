@@ -1214,6 +1214,11 @@ would need the zeros of ξ converted to zeros of ζ first.
   6560 kernel intervals, about 81 min). A faster checker (blocks, angle addition, grouping; 5.6–7.2×) is proved sound.
   Exponential atoms stall near a ≈ 0.27–0.28; oscillatory atoms reach 3/10 numerically (ε ≈ 0.0036 with 92 atoms);
   checker generation 3 (oscillatory atoms, period reduction) in progress. Proved frontier: a*_cert ≥ 1/4.
+- *Status (2026-11-20): rung 3/10 DONE (W962–W978).* Oscillatory extension pairs, period-reduced block starts and a
+  second-order slope checker (all proved sound); the cut `WCutX` over all certificate generations. `weil_pos_P310`:
+  positivity on PWL(3/10) with margin 1/1000 (1694 kernel intervals, about 63 min). **Proved frontier: a*_cert ≥ 3/10.**
+  Numerically a certificate exists at 693/2000, just below log 2/2 ≈ 0.3466 where the first prime enters (margin
+  6·10⁻⁴, 127 atoms), at an estimated 20–25 h of kernel time — not run. RH stays open.
 ### Decisions for the owner
 
 1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
