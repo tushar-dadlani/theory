@@ -1065,6 +1065,8 @@ would need the zeros of ξ converted to zeros of ζ first.
   qG2 ≥ 8.1·10⁻⁴(c₀²+c₁²) and π·Σ H_F(γ) over the zeros tends to it (`weil_gram2_meaning`, `weil_gram2_zeros`); the
   same for span{hat, hat(x−½), hat(x−1)} with bound 5·10⁻⁴(c₀²+c₁²+c₂²) (`weil_gram3_meaning`). Unconditional proved
   instances of Weil positivity on finite-dimensional test spaces; RH needs it on all test functions, so RH stays open.
+  W931–W933 close the identification: the spectral weights equal the hat weight, cos z and cos(z/2) times it at every
+  point (no apartness from 0 needed), and the zero side of both certificates is stated with the weight written out.
 
 ### Move 8. The quasi-RH ladder Q(σ) (started 2026-11-17)
 
