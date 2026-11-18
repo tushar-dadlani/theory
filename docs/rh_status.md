@@ -1184,6 +1184,16 @@ would need the zeros of ξ converted to zeros of ζ first.
   the entries are enclosed to about λmin/(2k), i.e. 7–10 correct decimals. A data-only demo certificate (A = 2,
   k = 8) passes in one kernel call; the enclosure of the true Weil entries stays a hypothesis until move 7 stage 3.
 
+
+### Move 11. Weil positivity for all test functions of small support (planned 2026-11-18)
+
+- *Idea.* Move 10 proves positivity on finite spans. Move 11 proves it on a whole space: P(a) := W(f ∗ f̃) ≥ 0
+  for every f in a fixed class supported in [−a, a]. RH ⇔ P(a) for all a; small a is known (Yoshida; Connes–Consani
+  for the archimedean range, where 2a < log 2 and no prime terms enter).
+- *What it gives.* A frontier number a* (the cut of the a with P(a) proved, cf. the Θ cut of 6e) with a proved lower
+  bound a* ≥ a₀, so progress becomes "push a* up"; RH ⇔ a* = ∞. The move-10 certificates (support reaching primes
+  up to 19) act as probes ahead of the uniform result. RH stays open.
+- *Status (2026-11-18):* scoping (plan + numeric prototype, no Lean yet).
 ### Decisions for the owner
 
 1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
