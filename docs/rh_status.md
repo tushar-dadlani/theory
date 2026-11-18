@@ -1219,6 +1219,12 @@ would need the zeros of ξ converted to zeros of ζ first.
   positivity on PWL(3/10) with margin 1/1000 (1694 kernel intervals, about 63 min). **Proved frontier: a*_cert ≥ 3/10.**
   Numerically a certificate exists at 693/2000, just below log 2/2 ≈ 0.3466 where the first prime enters (margin
   6·10⁻⁴, 127 atoms), at an estimated 20–25 h of kernel time — not run. RH stays open.
+- *Scope decision (2026-11-20).* Under RH the margin is ≥ 0 at every a but tends to 0 faster than exponentially
+  (functions of wider support can concentrate f̂ below the first zero γ₁ ≈ 14.13 and vanish at the first few zeros —
+  the uncertainty principle), so certificate cost grows steeply and no finite rung approaches RH; a failure of RH would
+  show as a negative margin at a support large enough to isolate an off-line zero (beyond any height checked so far).
+  Plan: a cheaper checker, one rung past log 2/2 to handle the prime terms, then stop climbing; further effort toward
+  RH belongs to the structural question of why the zero sum stays nonnegative for every a.
 ### Decisions for the owner
 
 1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
