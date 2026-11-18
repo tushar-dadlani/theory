@@ -1202,7 +1202,13 @@ would need the zeros of ξ converted to zeros of ζ first.
   where resolved, collapsing once primes enter; without the pole term the even sector is negative from a ≈ 0.1.
   Literature: Yoshida (1992) proves the archimedean range (a = log2/2) with f̂(±i/2) = 0; Connes–Consani (2021)
   semi-local trace formula, partly numerical; nothing in this range is formalised. RH stays open.
-- *Status (2026-11-18):* phase A (P(1/5)) in progress.
+- *Status (2026-11-19): phase A DONE (W934–W950).* **`weil_pos_P15`**: for every continuous piecewise-linear f with
+  rational knots in [−1/5, 1/5], (1/100)·∫|f̂|² ≤ 2·Re W(f∗f̃); so Weil's functional is nonnegative on this whole
+  infinite-dimensional class, unconditionally (`weil_nonneg_hat15` checks a concrete member). Route: |f̂|² ≥ 0 on ℝ
+  (W934), the Paley–Wiener residue lemma (W935), the digamma terms on the line (W936), the dual-certificate form
+  (W938), a reflective interval checker (W940–W941) and 3552 kernel-checked intervals (W943–W948, about 1¾ h).
+  This range is classical (Yoshida); the proof here is the first formal one we know of. Next: phase B (the cut
+  a*_cert ≥ 1/5) and higher rungs (1/4, 3/10, …, approaching log 2/2 where the primes enter). RH stays open.
 ### Decisions for the owner
 
 1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
