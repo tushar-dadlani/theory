@@ -48,7 +48,7 @@ Contents
 | Which theorems hold at all heights? | Hardy (infinitely many zeros on the line), Selberg (a positive proportion of zeros on the line), the zero-free region of width c/log t, the prime number theorem with error exp(−c√log X), Turing's criterion with explicit constants. | section 4.2 |
 | Which equivalent forms are proved? | Mertens with exponent ½ + ε, power saving in the prime number theorem, uniform and local forms, a determinant form, halting searches, and one explicit Π⁰₁ sentence. Since W799 also three forms about the size of ξ to the right of the critical line: its modulus never decreases as one moves to the right (`rh_iff_mono`), the same with a rate (`rh_iff_monoS`), and Re(ξ′·conj ξ) ≥ 0 (`rh_iff_sign`). Since W800 a second Π⁰₁ sentence, over rational tuples and with no level function (`rh_iff_monoTest`). Each form restates RH. None is proved. | sections 5, 6 and 10 |
 | How far is the Π⁰₁ sentence verified? | For the `kbY` form of the sentence, its instances n ≤ 302 are proved. They follow from the height-308 theorem. They are not evaluated. For the `kbX` form the same prefix holds only under a comparison of constants that is not proved. | `Cx.pi01_prefix` (W755) |
-| Is the code healthy? | The last full build finished without errors (10,113 jobs, on 2026-11-17, after W907 and PureReal H479). There are 30,057 axiom checks in 1,402 audit files. The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
+| Is the code healthy? | The last full build finished without errors (10,287 jobs, on 2026-11-18, after W994 and PureReal H479). There are 71,703 axiom checks in 1,489 audit files; most of the growth since W907 is the per-interval guards of the move-11 certificates (W994's audit file alone has 10,765). The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
 
 ### 1.2 Assessment in five points
 
@@ -1202,30 +1202,30 @@ would need the zeros of ξ converted to zeros of ζ first.
   where resolved, collapsing once primes enter; without the pole term the even sector is negative from a ≈ 0.1.
   Literature: Yoshida (1992) proves the archimedean range (a = log2/2) with f̂(±i/2) = 0; Connes–Consani (2021)
   semi-local trace formula, partly numerical; nothing in this range is formalised. RH stays open.
-- *Status (2026-11-19): phase A DONE (W934–W950).* **`weil_pos_P15`**: for every continuous piecewise-linear f with
+- *Status (2026-11-18): phase A DONE (W934–W950).* **`weil_pos_P15`**: for every continuous piecewise-linear f with
   rational knots in [−1/5, 1/5], (1/100)·∫|f̂|² ≤ 2·Re W(f∗f̃); so Weil's functional is nonnegative on this whole
   infinite-dimensional class, unconditionally (`weil_nonneg_hat15` checks a concrete member). Route: |f̂|² ≥ 0 on ℝ
   (W934), the Paley–Wiener residue lemma (W935), the digamma terms on the line (W936), the dual-certificate form
   (W938), a reflective interval checker (W940–W941) and 3552 kernel-checked intervals (W943–W948, about 1¾ h).
   This range is classical (Yoshida); the proof here is the first formal one we know of. Next: phase B (the cut
   a*_cert ≥ 1/5) and higher rungs (1/4, 3/10, …, approaching log 2/2 where the primes enter). RH stays open.
-- *Status (2026-11-19): phase B DONE, rung 1/4 DONE (W951–W961).* The frontier cut `WCut` (Σ⁰₁, downward closed,
+- *Status (2026-11-18): phase B DONE, rung 1/4 DONE (W951–W961).* The frontier cut `WCut` (Σ⁰₁, downward closed,
   sound with a uniform margin; completeness a conjecture) contains 1/5 and 1/4 (`weil_pos_P14`, margin 1/250,
   6560 kernel intervals, about 81 min). A faster checker (blocks, angle addition, grouping; 5.6–7.2×) is proved sound.
   Exponential atoms stall near a ≈ 0.27–0.28; oscillatory atoms reach 3/10 numerically (ε ≈ 0.0036 with 92 atoms);
   checker generation 3 (oscillatory atoms, period reduction) in progress. Proved frontier: a*_cert ≥ 1/4.
-- *Status (2026-11-20): rung 3/10 DONE (W962–W978).* Oscillatory extension pairs, period-reduced block starts and a
+- *Status (2026-11-18): rung 3/10 DONE (W962–W978).* Oscillatory extension pairs, period-reduced block starts and a
   second-order slope checker (all proved sound); the cut `WCutX` over all certificate generations. `weil_pos_P310`:
   positivity on PWL(3/10) with margin 1/1000 (1694 kernel intervals, about 63 min). **Proved frontier: a*_cert ≥ 3/10.**
   Numerically a certificate exists at 693/2000, just below log 2/2 ≈ 0.3466 where the first prime enters (margin
   6·10⁻⁴, 127 atoms), at an estimated 20–25 h of kernel time — not run. RH stays open.
-- *Scope decision (2026-11-20).* Under RH the margin is ≥ 0 at every a but tends to 0 faster than exponentially
+- *Scope decision (2026-11-18).* Under RH the margin is ≥ 0 at every a but tends to 0 faster than exponentially
   (functions of wider support can concentrate f̂ below the first zero γ₁ ≈ 14.13 and vanish at the first few zeros —
   the uncertainty principle), so certificate cost grows steeply and no finite rung approaches RH; a failure of RH would
   show as a negative margin at a support large enough to isolate an off-line zero (beyond any height checked so far).
   Plan: a cheaper checker, one rung past log 2/2 to handle the prime terms, then stop climbing; further effort toward
   RH belongs to the structural question of why the zero sum stays nonnegative for every a.
-- *Status (2026-11-20): DONE as scoped (W979–W994).* Checker generation 4 on integer fixed-point arithmetic (6.4×
+- *Status (2026-11-18): DONE as scoped (W979–W994).* Checker generation 4 on integer fixed-point arithmetic (6.4×
   faster per interval, proved sound), the prime term of n = 2 in the certificate (2a ≤ log 3), the cut `WCutY` over
   generations 1–4, and **`weil_pos_P720`: positivity on PWL(7/20), margin 10⁻⁴, past log 2/2 with the prime term**
   (8779 kernel intervals, about 2 h 38 min). **Proved frontier: a*_cert ≥ 7/20.** Numeric margins: 4.3·10⁻⁴ at 0.35,
