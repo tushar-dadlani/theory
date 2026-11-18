@@ -1193,7 +1193,16 @@ would need the zeros of ξ converted to zeros of ζ first.
 - *What it gives.* A frontier number a* (the cut of the a with P(a) proved, cf. the Θ cut of 6e) with a proved lower
   bound a* ≥ a₀, so progress becomes "push a* up"; RH ⇔ a* = ∞. The move-10 certificates (support reaching primes
   up to 19) act as probes ahead of the uniform result. RH stays open.
-- *Status (2026-11-18):* scoping (plan + numeric prototype, no Lean yet).
+- *Plan (2026-11-18).* Class PLC(a): continuous piecewise-linear f with rational knots in [−a, a] (contains every
+  move-10 family). Route: a dual certificate. Q(f) = (1/2π)∫|f̂|²Φ with Φ = Ω + (pole part) − 2Σ_{log n<2a} Λ(n)n^{−½}
+  cos(t log n) + μ̂, μ any measure supported in |u| ≥ 2a (it pairs to zero with every admissible g); one interval check
+  Φ ≥ ε on ℝ gives Q(f) ≥ ε‖f‖² for all f in the class. First rung P(1/5) with ε ≈ 0.04 (5 parameters), about 13–15
+  waves; then the Σ⁰₁ cut a*_cert (certified lower bound for the frontier) and further rungs by generator.
+  Numerics: λmin(a) = 0.46, 0.097, 0.0076, 1.3·10⁻³, 1.9·10⁻⁴, ≈10⁻⁶ at a = 0.1, 0.2, 0.3, log2/2, 0.4, 0.5 — positive
+  where resolved, collapsing once primes enter; without the pole term the even sector is negative from a ≈ 0.1.
+  Literature: Yoshida (1992) proves the archimedean range (a = log2/2) with f̂(±i/2) = 0; Connes–Consani (2021)
+  semi-local trace formula, partly numerical; nothing in this range is formalised. RH stays open.
+- *Status (2026-11-18):* phase A (P(1/5)) in progress.
 ### Decisions for the owner
 
 1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
