@@ -1056,6 +1056,11 @@ would need the zeros of ξ converted to zeros of ζ first.
   `weil_pos_hat`: Weil's functional is positive at g = f ∗ f̃ (f the hat function), unconditionally. By
   `weil_explicit` it equals π·Σ h(γ) over the zeros; the margin (about 10⁻³) is dominated by the first zero pair.
   A proved instance of the positivity RH predicts — one test function, not a family; RH stays open.
+  **Second rung, a family (W908–W921, 2026-11-18):** spectral test weights (z⁴H = c₀ + Σ c_j(e^{iλ_j z} + e^{−iλ_j z}),
+  covering translates, dilates and combinations of the hat) with the whole arithmetic side redone for any admissible
+  weight; the cross entry W₁ (weight cos z·h) certified, and **`weil_gram2`**: Weil's form is positive definite on
+  span{hat, hat(x−1)} (both eigenvalues W₀ ± W₁ ≥ 8.1·10⁻⁴), by a kernel-checked interval certificate. Arithmetic
+  side; the explicit-formula link for the cross weight (W922+) is next.
 
 ### Move 8. The quasi-RH ladder Q(σ) (started 2026-11-17)
 
