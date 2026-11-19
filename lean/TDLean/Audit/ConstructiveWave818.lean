@@ -50,9 +50,9 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tfscale_term_alg
 
-/-- info: 'TDLean.Constructive.Cx.psumN_scale' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.tdPsumN_scale' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.psumN_scale
+#print axioms TDLean.Constructive.Cx.tdPsumN_scale
 
 /-- info: 'TDLean.Constructive.Cx.psum_scale' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

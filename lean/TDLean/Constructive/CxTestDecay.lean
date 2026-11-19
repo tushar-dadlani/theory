@@ -83,14 +83,14 @@ theorem tfscale_term_alg (a P Q : Cx) : Eqv (a * (P * Q)) ((a * P) * Q) :=
   CE.eqv [a, P, Q] (e1 := .mul (.var 0) (.mul (.var 1) (.var 2))) (e2 := .mul (.mul (.var 0) (.var 1)) (.var 2))
     (fun v => by cering) (fun v => by cering)
 
-theorem psumN_scale (a : Nat → Cx) (c z : Cx) : ∀ N, Eqv (psumN a (c * z) N) (psumN (fun n => a n * pow c n) z N)
+theorem tdPsumN_scale (a : Nat → Cx) (c z : Cx) : ∀ N, Eqv (psumN a (c * z) N) (psumN (fun n => a n * pow c n) z N)
   | 0 => eqv_trans (mul_respects (eqv_refl _) (tfpow_cmul c z 0)) (tfscale_term_alg _ _ _)
-  | N + 1 => add_respects (psumN_scale a c z N) (eqv_trans (mul_respects (eqv_refl _) (tfpow_cmul c z _)) (tfscale_term_alg _ _ _))
+  | N + 1 => add_respects (tdPsumN_scale a c z N) (eqv_trans (mul_respects (eqv_refl _) (tfpow_cmul c z _)) (tfscale_term_alg _ _ _))
 
 /-- **`Σ aₙ (cz)ⁿ = Σ (aₙ cⁿ) zⁿ`** for `‖c‖ ≤ 1`. -/
 theorem psum_scale {a : Nat → Cx} {A : Nat} (hA : ExpCoeffs a A) {c : Cx} (hc : R.Le (norm c) (R.ofQ (mq 1))) (z : Cx) :
     Eqv (psum a A hA (c * z)) (psum (fun n => a n * pow c n) A (expC_scale hA hc) z) :=
-  CauchySeq.lim_eqv _ _ (psumN_scale a c z)
+  CauchySeq.lim_eqv _ _ (tdPsumN_scale a c z)
 
 /-- The shift by two: `tfsh2 a = (0, 0, a₀, a₁, …)`. -/
 def tfsh2 (a : Nat → Cx) : Nat → Cx
