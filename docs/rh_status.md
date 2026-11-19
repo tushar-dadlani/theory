@@ -1374,5 +1374,6 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   (8–12 waves, riskiest). Not new mathematics (Johansson certified n ≤ 100,000); no zero-free region beyond height 308.
 - *Status (2026-11-19):* W1031–W1042 `li_pos_100`: the coefficients liL n defined from theta moments by the exact
   recursion are ≥ explicit positive rationals for 1 ≤ n ≤ 100 (moment certificates, an a-posteriori certificate for the
-  recursion). **Open link (L1a):** that the moment coefficients are the Taylor coefficients of ξ at s = 1, so that
-  liL n is Li's λ_n — in progress, with structural positivity (L1b) and li_rh (L3).
+  recursion). W1043–W1050: the link is proved (`li_xi_ser`: ξ(1+u) = Σ xiA_j uʲ; `li_unique`: liL n is the coefficient of
+  z^{n−1} in φ′/φ), so `li_pos_100` is about Li's λ_n; and **`li_rh`: (∀n ≥ 1, λ_n ≥ 0) → RH**, with no zeros and no
+  Hadamard product (a reciprocal-series argument). Next: L4, RH ⇒ λ_n ≥ 0 (then `rh_iff_li`). RH stays open.
