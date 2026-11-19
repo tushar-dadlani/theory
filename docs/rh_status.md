@@ -1381,3 +1381,19 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   k (`ro_resid`), the Taylor series of ξ′/ξ at s = 1 (`lxd_li`, `li_match`), the pole term −2πi·λ_n (`lb_res`), and a
   Gaussian-damped symmetric contour (no zero counts) with route M under RH (`li_contour`, `li_small`). Together with
   `li_pos_100`, RH is now indexed by n with growing margins. A reformulation; RH stays open.
+
+### Move 15. Jensen polynomials of Ξ (scoped 2026-11-19)
+
+- *Setup (GORZ normalisation):* 8ξ(½ + z) = Σ γ(n) z^{2n}/n!, J^{d,n}(X) = Σ C(d,j) γ(n+j) X^j. Pólya: RH ⇔ every
+  J^{d,n} is real-rooted ⇔ every J^{d,0} is real-rooted. Plan: /home/dev/pureport/port308/move15_plan.md.
+- *Honest map:* Griffin–Ono–Rolen–Zagier (fixed d, all large n) covers the corner far from RH and contributes nothing
+  toward it; RH needs all d at n = 0. Every J^{d,n} anyone could compute is already covered by "RH to height T ⇒
+  d ≤ T²" (Chasse; Griffin–Ono–Rolen–Thorner–Tripp–Wagner). Unlike Li's coefficients, the margins shrink as d grows
+  (≈ 0.63d digits of precision at n = 0). Known all-n families: d = 2 (Csordas–Norfolk–Varga 1986), d = 3
+  (Dimitrov–Lucas 2011).
+- *Numerics:* γ(0..130) two ways (agree to 10⁻⁶⁹); every J^{d,n} with d ≤ 20, n ≤ 50 and J^{d,0} with d ≤ 60 has d
+  simple real roots.
+- *Cheapest first theorem:* `jensen_rh : (∀ d ≥ 1, J^{d,0} real-rooted) → RH` (5–8 waves) — via positive coefficients,
+  factorisation, monotonicity of |Q_d| in (Re z)², the Pólya limit and the existing `rh_iff_mono` (W799); then
+  certificates for small d, and the Turán family d = 2 for all n (needs log-concavity of Φ(√s)). The converse (RH ⇒
+  real-rooted) is 15–25 risky waves. All reformulations or instances; RH stays open.
