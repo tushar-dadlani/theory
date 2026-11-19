@@ -43,9 +43,9 @@ theorem tfadd_mul_alg (x y p : Cx) : Eqv ((x + y) * p) (x * p + y * p) :=
   CE.eqv [x, y, p] (e1 := .mul (.add (.var 0) (.var 1)) (.var 2)) (e2 := .add (.mul (.var 0) (.var 2)) (.mul (.var 1) (.var 2)))
     (fun v => by cering) (fun v => by cering)
 
-theorem psumN_add (a b : Nat → Cx) (z : Cx) : ∀ N, Eqv (psumN (fun n => a n + b n) z N) (psumN a z N + psumN b z N)
+theorem tdPsumN_add (a b : Nat → Cx) (z : Cx) : ∀ N, Eqv (psumN (fun n => a n + b n) z N) (psumN a z N + psumN b z N)
   | 0 => tfadd_mul_alg _ _ _
-  | N + 1 => eqv_trans (add_respects (psumN_add a b z N) (eqv_refl _)) (tfadd4_alg _ _ _ _ _)
+  | N + 1 => eqv_trans (add_respects (tdPsumN_add a b z N) (eqv_refl _)) (tfadd4_alg _ _ _ _ _)
 
 theorem expC_add {a b : Nat → Cx} {A B : Nat} (hA : ExpCoeffs a A) (hB : ExpCoeffs b B) :
     ExpCoeffs (fun n => a n + b n) (A + B) := fun n =>
@@ -57,7 +57,7 @@ theorem expC_add {a b : Nat → Cx} {A B : Nat} (hA : ExpCoeffs a A) (hB : ExpCo
 /-- **`Σ (aₙ + bₙ) zⁿ = Σ aₙ zⁿ + Σ bₙ zⁿ`.** -/
 theorem psum_add {a b : Nat → Cx} {A B : Nat} (hA : ExpCoeffs a A) (hB : ExpCoeffs b B) (z : Cx) :
     Eqv (psum (fun n => a n + b n) (A + B) (expC_add hA hB) z) (psum a A hA z + psum b B hB z) :=
-  CauchySeq.lim_add _ _ _ (psumN_add a b z)
+  CauchySeq.lim_add _ _ _ (tdPsumN_add a b z)
 
 theorem tfpow_mul_alg (P Q c z : Cx) : Eqv ((P * Q) * (c * z)) ((P * c) * (Q * z)) :=
   CE.eqv [P, Q, c, z] (e1 := .mul (.mul (.var 0) (.var 1)) (.mul (.var 2) (.var 3)))

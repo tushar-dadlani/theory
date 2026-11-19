@@ -100,12 +100,12 @@ theorem windh_mul {r : Rct} {h h' F F' A A' B B' : Cx → Cx} (hH : HoloR r h h'
 
 /-! ## The weight minus a constant -/
 
-theorem subc_der_alg (H1 H0 D w a : Cx) : Eqv ((H1 + -a) + -(H0 + -a) + -(D * w)) (H1 + -H0 + -(D * w)) :=
+theorem ww_subc_der_alg (H1 H0 D w a : Cx) : Eqv ((H1 + -a) + -(H0 + -a) + -(D * w)) (H1 + -H0 + -(D * w)) :=
   CE.eqv [H1, H0, D, w, a] (e1 := .add (.add (.add (.var 0) (.neg (.var 4))) (.neg (.add (.var 1) (.neg (.var 4)))))
       (.neg (.mul (.var 2) (.var 3))))
     (e2 := .add (.add (.var 0) (.neg (.var 1))) (.neg (.mul (.var 2) (.var 3)))) (fun v => by cering) (fun v => by cering)
 
-theorem subc_sub_alg (H1 H0 a : Cx) : Eqv ((H1 + -a) + -(H0 + -a)) (H1 + -H0) :=
+theorem ww_subc_sub_alg (H1 H0 a : Cx) : Eqv ((H1 + -a) + -(H0 + -a)) (H1 + -H0) :=
   CE.eqv [H1, H0, a] (e1 := .add (.add (.var 0) (.neg (.var 2))) (.neg (.add (.var 1) (.neg (.var 2)))))
     (e2 := .add (.var 0) (.neg (.var 1))) (fun v => by cering) (fun v => by cering)
 
@@ -113,8 +113,8 @@ theorem subc_sub_alg (H1 H0 a : Cx) : Eqv ((H1 + -a) + -(H0 + -a)) (H1 + -H0) :=
 def HoloR.subcW {rB : Rct} {h h' : Cx → Cx} (hH : HoloR rB h h') (a : Cx) {Ba : Nat}
     (ha : R.Le (norm a) (R.ofQ (mq Ba))) : HoloR rB (fun z => h z + -a) h' :=
   ⟨hH.ωd, hH.ωF, hH.ωF', hH.B + Ba, hH.B',
-    fun k z w hz hzw hw => R.le_of_eqv_of_le (norm_respects (subc_der_alg _ _ _ _ _)) (hH.der k z w hz hzw hw),
-    fun k a1 b h1 h2 hle => R.le_of_eqv_of_le (norm_respects (subc_sub_alg _ _ _)) (hH.uF k a1 b h1 h2 hle),
+    fun k z w hz hzw hw => R.le_of_eqv_of_le (norm_respects (ww_subc_der_alg _ _ _ _ _)) (hH.der k z w hz hzw hw),
+    fun k a1 b h1 h2 hle => R.le_of_eqv_of_le (norm_respects (ww_subc_sub_alg _ _ _)) (hH.uF k a1 b h1 h2 hle),
     hH.uF', fun z hz => bd_add (hH.bF z hz) (bd_neg ha), hH.bF',
     fun e => add_respects (hH.eF e) (eqv_refl _), hH.eF'⟩
 

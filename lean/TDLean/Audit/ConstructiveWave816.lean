@@ -34,13 +34,13 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.windh_mul
 
-/-- info: 'TDLean.Constructive.Cx.subc_der_alg' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ww_subc_der_alg' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.subc_der_alg
+#print axioms TDLean.Constructive.Cx.ww_subc_der_alg
 
-/-- info: 'TDLean.Constructive.Cx.subc_sub_alg' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ww_subc_sub_alg' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.subc_sub_alg
+#print axioms TDLean.Constructive.Cx.ww_subc_sub_alg
 
 /-- info: 'TDLean.Constructive.Cx.HoloR.subcW' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

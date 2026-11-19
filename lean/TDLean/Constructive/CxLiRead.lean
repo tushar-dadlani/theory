@@ -165,7 +165,7 @@ theorem lr_sq_ge {x : R} {c : Q} (hc : Q.Le 0 c) (h : R.Le (R.ofQ c) (R.abs x)) 
     (R.le_of_eqv ?_))
   exact R.eqv_trans (R.eqv_symm (R.abs_mul_eqv _ _)) (R.abs_of_nonneg (R.mul_self_nonneg x))
 
-theorem lr_q1 (n k : Nat) : Q.Le (mq (2 * n) * (mq 64 * invSucc (128 * n * (k + 1)))) (mq 1) := by
+theorem lrd_q1 (n k : Nat) : Q.Le (mq (2 * n) * (mq 64 * invSucc (128 * n * (k + 1)))) (mq 1) := by
   refine Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring :
     Q.Eqv (mq (2 * n) * (mq 64 * invSucc (128 * n * (k + 1)))) (mq (128 * n) * invSucc (128 * n * (k + 1)))))
     (Q.le_trans (lxd_qfrac (c := 0) (Q.le_refl _) ?_) (Q.le_of_eqv (by decide)))
@@ -241,7 +241,7 @@ theorem lr_read (n k E0 : Nat) (hE0 : 7 ≤ E0) (q : Cx)
   have hpw : R.Le (normSq (pow (ofR (R.ofQ 1) + hf * lbK E0 q) n))
       (R.ofQ (1 + mq (2 * n) * (mq 64 * invSucc (128 * n * (k + 1))))) :=
     R.le_of_eqv_of_le (normSq_pow _ n) (R.le_trans (R.pw_mono (normSq_nonneg _) hzs n)
-      (lr_bern hx (lr_q1 n k) n (Nat.le_refl n)))
+      (lr_bern hx (lrd_q1 n k) n (Nat.le_refl n)))
   exact R.le_of_le_of_eqv (lr_fin (lr_ht hpw)) (R.eqv_symm (lr_W n E0 q).1)
 
 end Cx

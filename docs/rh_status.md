@@ -1376,4 +1376,8 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   recursion are ≥ explicit positive rationals for 1 ≤ n ≤ 100 (moment certificates, an a-posteriori certificate for the
   recursion). W1043–W1050: the link is proved (`li_xi_ser`: ξ(1+u) = Σ xiA_j uʲ; `li_unique`: liL n is the coefficient of
   z^{n−1} in φ′/φ), so `li_pos_100` is about Li's λ_n; and **`li_rh`: (∀n ≥ 1, λ_n ≥ 0) → RH**, with no zeros and no
-  Hadamard product (a reciprocal-series argument). Next: L4, RH ⇒ λ_n ≥ 0 (then `rh_iff_li`). RH stays open.
+  Hadamard product (a reciprocal-series argument). **DONE (W1051–W1069): `rh_li_nonneg` (RH ⇒ λ_n ≥ 0) and
+  `rh_iff_li : RiemannHypothesis ↔ ∀ n ≥ 1, 0 ≤ λ_n`** — Li's criterion in the tower. Route: order-k residues uniform in
+  k (`ro_resid`), the Taylor series of ξ′/ξ at s = 1 (`lxd_li`, `li_match`), the pole term −2πi·λ_n (`lb_res`), and a
+  Gaussian-damped symmetric contour (no zero counts) with route M under RH (`li_contour`, `li_small`). Together with
+  `li_pos_100`, RH is now indexed by n with growing margins. A reformulation; RH stays open.
