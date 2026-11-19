@@ -1399,4 +1399,8 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   real-rooted) is 15–25 risky waves. All reformulations or instances; RH stays open.
 - *Status (2026-11-19):* W1070–W1078: γ(n) in the tower, γ(n) > 0 for every n with an explicit lower bound (a moment
   recursion with a visibly nonnegative integrand), the Pólya limit with rate C/d, and **`jensen_rh : (∀ d ≥ 1, J^{d,0}
-  hyperbolic) → RH`** through `mono_rh` (no zeros, no Hurwitz). Next: `turan_all` (P4). RH stays open.
+  hyperbolic) → RH`** through `mono_rh` (no zeros, no Hurwitz). W1079–W1081: `turan_ge2` — the Turán inequalities for
+  n ≥ 2, **conditional** on a log-concavity hypothesis `JgLC`. Stall: near u = 0, log-concavity needs the exact
+  identities Φ̃′(0) = Φ̃‴(0) = 0 from the theta functional equation (a single theta term is not log-concave there; the
+  next term cancels it exactly), so no numeric certificate suffices; n = 1 needs the identity 4ψ′(1) + ψ(1) = −½.
+  Estimated 5–8 more waves (owner's decision). RH stays open.
