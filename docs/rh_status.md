@@ -1327,7 +1327,15 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   (Hasse for elliptic curves, Weil in general; elementary proofs by Manin and by Stepanov–Bombieri). Formalise the
   most elementary route in the tower as a worked example where the Euler product forces positivity, to compare with
   the Weil route for ζ (moves 7, 10, 11) and the graph side (move 9, where Ramanujan ⇔ RH for the Ihara zeta).
-- *Status:* planning (route choice and first module). This is RH for curves, not for ζ; RH for ζ stays open.
+- *Status (2026-11-19): DONE (PureReal H480–H498, no axioms).* **`Hasse.hasse`**: for every odd prime p and all a, b
+  with p ∤ 4a³ + 27b², (#E(𝔽_p) − p − 1)² ≤ 4p, with #E the literal point count; **`Hasse.hasse_rh`**: every zero of
+  the zeta numerator 1 − a_pT + pT² has |T| = p^{−1/2}. Manin's elementary proof on x-coordinates only (no group law,
+  no gcd algorithm): the heights of the multiples satisfy the parallelogram law d₊ + d₋ = 2d + 2 (`Manin.step`), so
+  they form a quadratic form n² + a_p n + p whose discriminant a_p² − 4p must be ≤ 0; the point count enters as one
+  height, N + 1. *The comparison:* here positivity is free (a degree is ≥ 0) and the content is that the degree is a
+  quadratic form; for ζ, Weil's form is a quadratic form fed by the primes, but no "degree" is known that makes it
+  nonnegative for free — moves 10–11 certify it piece by piece. Rationality of Z(E,T) is not formalised. This is RH for
+  curves, not for ζ; RH for ζ stays open.
 
 ### Move 13. A prime-by-prime ladder: the semi-local Weil form (started 2026-11-19)
 
