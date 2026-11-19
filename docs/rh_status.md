@@ -1352,4 +1352,7 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   nonnegative-frequency spectral weight, and certified test functions showing W_∞ alone is not positive on PWL(2/5)
   (`arch_not_pos_25`), the prime 3 is needed on PWL(3/5) (`semi2_not_pos_35`) and the prime 5 on PWL(9/10)
   (`semi23_not_pos_910`). Negative statements about partial forms; positivity of the full form at those supports is
-  numerical only (optional: a 19/50 positivity rung, owner's decision). RH stays open.
+  numerical only. W1016–W1030 (owner's go-ahead): **`prime2_nec_suff_1950`** — on PWL(19/50), where only the prime 2
+  is in the window, W = W_∞ + W₂ ≥ (1/20000)·π‖f‖² for every f, while W_∞ alone is ≤ −(1/100)·π‖f‖² for an explicit f:
+  the prime 2 is necessary and sufficient on this class. The frontier cut now contains 19/50 (8717 kernel intervals,
+  about 3 h; a regularised LP keeps certificates small). Move 13 done as planned. RH stays open.
