@@ -1364,4 +1364,11 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   vanish faster than exponentially. Li's coefficients λ_n (Keiper–Li: RH ⇔ λ_n ≥ 0 for all n) index RH differently:
   each instance is one number, and under RH λ_n grows like (n/2)·log n, so certificates get relatively easier. A
   second track, Jensen polynomials of Ξ (Pólya; Griffin–Ono–Rolen–Zagier for fixed degree), is kept for later.
-- *Status:* scoping (literature, numerics, Lean design). Moving the infinity does not remove it; RH stays open.
+- *Plan (2026-11-19, /home/dev/pureport/port308/move14_plan.md).* λ_n defined from the Taylor coefficients of ξ at
+  s = 1 (coefficient of z^{n−1} in φ′/φ, φ(z) = ξ(1/(1−z)); no zeros, no log). Numerics (two independent routes agree
+  to 10⁻⁴⁷): λ₁…λ₁₀₀₀ > 0, λ_n − ((n/2) log n + C₁n) stays in [−6.2, 9.2] — margins grow. The archimedean part of the
+  Bombieri–Lagarias split is negative exactly for n = 1…7 (the counterpart of move 13). Li's test functions are not
+  in the admissible class (poles at z = ±i/2, slow decay), so moves 10–13 say nothing about λ_n. Plan: L0–L2
+  `li_pos_100` (λ₁…λ₁₀₀ > 0 by theta-moment certificates, ~6–8 waves, < 1 h kernel); L3 (∀n λ_n ≥ 0) ⇒ RH by a
+  quantitative Pringsheim argument, no zeros needed (5–8 waves); L4 RH ⇒ λ_n ≥ 0 via a Li explicit formula and route M
+  (8–12 waves, riskiest). Not new mathematics (Johansson certified n ≤ 100,000); no zero-free region beyond height 308.
