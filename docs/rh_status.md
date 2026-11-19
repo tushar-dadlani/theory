@@ -1356,3 +1356,12 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   is in the window, W = W_∞ + W₂ ≥ (1/20000)·π‖f‖² for every f, while W_∞ alone is ≤ −(1/100)·π‖f‖² for an explicit f:
   the prime 2 is necessary and sufficient on this class. The frontier cut now contains 19/50 (8717 kernel intervals,
   about 3 h; a regularised LP keeps certificates small). Move 13 done as planned. RH stays open.
+
+### Move 14. Li's criterion: an indexing of RH with growing margins (started 2026-11-19)
+
+- *Idea.* The infinite dimension splits into two infinities: at a fixed support the Weil form is finite-dimensional
+  plus a controllable tail (move 11 handles it); the real obstruction is uniformity as the support grows, where margins
+  vanish faster than exponentially. Li's coefficients λ_n (Keiper–Li: RH ⇔ λ_n ≥ 0 for all n) index RH differently:
+  each instance is one number, and under RH λ_n grows like (n/2)·log n, so certificates get relatively easier. A
+  second track, Jensen polynomials of Ξ (Pólya; Griffin–Ono–Rolen–Zagier for fixed degree), is kept for later.
+- *Status:* scoping (literature, numerics, Lean design). Moving the infinity does not remove it; RH stays open.
