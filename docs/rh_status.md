@@ -1320,3 +1320,19 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
 - B. Rodgers, T. Tao, *The de Bruijn–Newman constant is non-negative*, Forum Math. Pi 8 (2020).
 - D. Platt, T. Trudgian, *The Riemann hypothesis is true up to 3·10¹²*, Bull. London Math. Soc. 53
   (2021).
+
+### Move 12. RH where it is a theorem: curves over finite fields (started 2026-11-19)
+
+- *Idea.* The zeta function of a curve over 𝔽_q is an Euler product over its closed points, and its RH is proved
+  (Hasse for elliptic curves, Weil in general; elementary proofs by Manin and by Stepanov–Bombieri). Formalise the
+  most elementary route in the tower as a worked example where the Euler product forces positivity, to compare with
+  the Weil route for ζ (moves 7, 10, 11) and the graph side (move 9, where Ramanujan ⇔ RH for the Ihara zeta).
+- *Status:* planning (route choice and first module). This is RH for curves, not for ζ; RH for ζ stays open.
+
+### Move 13. A prime-by-prime ladder: the semi-local Weil form (started 2026-11-19)
+
+- *Idea.* Weil's form splits by places, W = W_∞ + Σ_p W_p; a support-a rung of move 11 uses exactly the primes
+  p ≤ e^{2a}. Measure positivity of the semi-local forms W_∞ + Σ_{p∈S} W_p as S grows: from which support the
+  primes are needed (numerically W_∞ alone fails near a ≈ 0.37), and how much margin each prime contributes. First
+  Lean target: a certified test function on which W_∞ alone is negative (the primes are necessary).
+- *Status:* numerics and plan. RH stays open.
