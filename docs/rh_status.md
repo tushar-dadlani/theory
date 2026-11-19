@@ -1397,3 +1397,6 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   factorisation, monotonicity of |Q_d| in (Re z)², the Pólya limit and the existing `rh_iff_mono` (W799); then
   certificates for small d, and the Turán family d = 2 for all n (needs log-concavity of Φ(√s)). The converse (RH ⇒
   real-rooted) is 15–25 risky waves. All reformulations or instances; RH stays open.
+- *Status (2026-11-19):* W1070–W1078: γ(n) in the tower, γ(n) > 0 for every n with an explicit lower bound (a moment
+  recursion with a visibly nonnegative integrand), the Pólya limit with rate C/d, and **`jensen_rh : (∀ d ≥ 1, J^{d,0}
+  hyperbolic) → RH`** through `mono_rh` (no zeros, no Hurwitz). Next: `turan_all` (P4). RH stays open.
