@@ -1372,3 +1372,7 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   `li_pos_100` (λ₁…λ₁₀₀ > 0 by theta-moment certificates, ~6–8 waves, < 1 h kernel); L3 (∀n λ_n ≥ 0) ⇒ RH by a
   quantitative Pringsheim argument, no zeros needed (5–8 waves); L4 RH ⇒ λ_n ≥ 0 via a Li explicit formula and route M
   (8–12 waves, riskiest). Not new mathematics (Johansson certified n ≤ 100,000); no zero-free region beyond height 308.
+- *Status (2026-11-19):* W1031–W1042 `li_pos_100`: the coefficients liL n defined from theta moments by the exact
+  recursion are ≥ explicit positive rationals for 1 ≤ n ≤ 100 (moment certificates, an a-posteriori certificate for the
+  recursion). **Open link (L1a):** that the moment coefficients are the Taylor coefficients of ξ at s = 1, so that
+  liL n is Li's λ_n — in progress, with structural positivity (L1b) and li_rh (L3).

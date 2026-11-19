@@ -4822,3 +4822,15 @@ import TDLean.Audit.ConstructiveWave1027
 import TDLean.Audit.ConstructiveWave1028
 import TDLean.Audit.ConstructiveWave1029
 import TDLean.Audit.ConstructiveWave1030
+import TDLean.Audit.ConstructiveWave1031
+import TDLean.Audit.ConstructiveWave1032
+import TDLean.Audit.ConstructiveWave1033
+import TDLean.Audit.ConstructiveWave1034
+import TDLean.Audit.ConstructiveWave1035
+import TDLean.Audit.ConstructiveWave1036
+import TDLean.Audit.ConstructiveWave1037
+import TDLean.Audit.ConstructiveWave1038
+import TDLean.Audit.ConstructiveWave1039
+import TDLean.Audit.ConstructiveWave1040
+import TDLean.Audit.ConstructiveWave1041
+import TDLean.Audit.ConstructiveWave1042
