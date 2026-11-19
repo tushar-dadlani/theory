@@ -1340,5 +1340,8 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   (2: enters 0.347, needed ≈ 0.373; 3: 0.549 / ≈ 0.560; 4: 0.693 / ≈ 0.70; 5: 0.805 / ≈ 0.814); one prime alone
   (W_∞ + W₃) does not rescue; W_p is indefinite (it lowers the even ground state and lifts the odd one). A numerical
   shadow of the Euler product, not a mechanism. W1010 `primes_needed3`: a certified test function (support 3/2) where
-  W_∞ ≤ −5 while W ≥ 10⁻³, so the primes are necessary there. Next: the same at support 2/5 and for primes 3 and 5
-  (W1011–W1017). RH stays open.
+  W_∞ ≤ −5 while W ≥ 10⁻³, so the primes are necessary there. W1011–W1015: the digamma term in closed form for every
+  nonnegative-frequency spectral weight, and certified test functions showing W_∞ alone is not positive on PWL(2/5)
+  (`arch_not_pos_25`), the prime 3 is needed on PWL(3/5) (`semi2_not_pos_35`) and the prime 5 on PWL(9/10)
+  (`semi23_not_pos_910`). Negative statements about partial forms; positivity of the full form at those supports is
+  numerical only (optional: a 19/50 positivity rung, owner's decision). RH stays open.
