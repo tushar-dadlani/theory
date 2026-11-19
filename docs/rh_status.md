@@ -1335,4 +1335,10 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   p ≤ e^{2a}. Measure positivity of the semi-local forms W_∞ + Σ_{p∈S} W_p as S grows: from which support the
   primes are needed (numerically W_∞ alone fails near a ≈ 0.37), and how much margin each prime contributes. First
   Lean target: a certified test function on which W_∞ alone is negative (the primes are necessary).
-- *Status:* numerics and plan. RH stays open.
+- *Status (2026-11-19):* numerics done (plan /home/dev/pureport/port308/move13_plan.md). On PWL(a), the archimedean
+  part W_∞ alone fails from a ≈ 0.372 (odd sector); each prime power is needed soon after it enters the window
+  (2: enters 0.347, needed ≈ 0.373; 3: 0.549 / ≈ 0.560; 4: 0.693 / ≈ 0.70; 5: 0.805 / ≈ 0.814); one prime alone
+  (W_∞ + W₃) does not rescue; W_p is indefinite (it lowers the even ground state and lifts the odd one). A numerical
+  shadow of the Euler product, not a mechanism. W1010 `primes_needed3`: a certified test function (support 3/2) where
+  W_∞ ≤ −5 while W ≥ 10⁻³, so the primes are necessary there. Next: the same at support 2/5 and for primes 3 and 5
+  (W1011–W1017). RH stays open.
