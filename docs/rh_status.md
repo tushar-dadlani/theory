@@ -1419,7 +1419,7 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   (Conrey–Li 2000; first violation at the zero γ ≈ 111.03, inside our certified range).
 - *Ranked testable hypotheses (numeric only, all to be checked):* H1 a fixed-mesh Toeplitz ladder (conjecturally
   equivalent to RH, margins fall only polynomially ≈ a⁻⁴; an indexing like Li's, every certifiable rung follows from RH
-  to height 308); H2 an odd-sector ladder (Yoshida: odd positivity ⇒ RH; odd margins 30–200× even); H3
+  to height 308); H2 an odd-sector ladder (Yoshida: odd positivity ⇒ RH; odd margins 29–360× even — corrected in H2 phase A); H3
   Pisarenko/Carathéodory–Fejér approximants of the zeros from primes 2, 3 (γ₁ to 6·10⁻⁵ at a = 0.6); H4 negative-
   eigenvalue counts of W_∞ (≈ 4a) and "every prime power is needed" at a = 2; H5 an edge-parity lemma explaining move
   13's even/odd pattern; H6 archimedean positivity under extra vanishing constraints. Control to run first: the same
@@ -1432,3 +1432,12 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   attained and aliased poles accumulating on an uncountable set — nothing known excludes it. Kept as conjecture H1′.
   Numerics match (arithmetic vs zero side to 10⁻¹⁰ at d = 1); a fake off-line zero at height 200 makes sections fail at
   N ≈ 200. Lean: only RH ⇒ PSD and finite rungs are cheap (8–16 waves); not an RH-equivalent index unless H1′ is settled.
+- *H2 phase A (paper + numerics, 2026-11-20, /home/dev/pureport/port308/move16_h2.md):* Yoshida's Prop. 1 (quoted via
+  Suzuki; original not read) — positivity on all odd test functions (in log-variable) implies RH; reconstructed on paper
+  via the explicit formula and Landau's theorem. Corrections to the memo: all supports are needed (a single support is
+  only a rung RH implies); for ζ the even sector is RH-equivalent too, so the odd ladder is not stronger, just larger
+  margins (29–360×); the prime-3 odd rung is NOT within reach (margin ≈ 8·10⁻⁶ at a ≈ 0.56, no LP found, > 100 h).
+  New: a one-parameter form — RH ⇔ q(u) ≤ q(0) for all real u ⇔ q bounded above, q(u) = W(g(· − u)) for a fixed
+  B-spline g — which is H1 in the continuum, where H1's aliasing gap disappears. Proposed: (B) `rh_iff_qshift`, both
+  directions (17–27 waves, high risk: Laplace transform of the archimedean term, a constructive Landau step); (A) an
+  odd/mean-zero rung at 11/25 as a demonstration (9–12 waves). Reformulations; RH stays open.
