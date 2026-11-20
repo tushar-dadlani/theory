@@ -1407,3 +1407,21 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   n = 1, exact positivity of E_M and log-concavity (93 kernel cells), and **`turan_all : ∀ n ≥ 1, γ(n−1)γ(n+1) ≤ γ(n)²`**,
   unconditional — the tower's first proved infinite family on this track (Csordas–Norfolk–Varga 1986, formalised). Move
   15 done as planned (P0–P2, P4). It does not bear on RH, which stays open.
+
+### Move 16. The structural question, scoped (memo 2026-11-20)
+
+- *Question.* What object would make Weil's form a norm ‖Tf‖² with T built from arithmetic, not from the zeros?
+  Memo: /home/dev/pureport/port308/move16_memo.md (literature, numerics E1–E8, labelled).
+- *Answer from the literature:* none is known. Published work is small-window positivity (Yoshida; Connes–Consani),
+  restatements (Krein extension, de Branges, Sonin, Toeplitz positivity) or conjectures without a finite prediction
+  (Deninger, F₁). Each place acts as a Toeplitz operator; the places interact only through the shared Krein extension μ
+  supported in |u| ≥ 2a — exactly move 11's dual certificate. De Branges' specific positivity conditions are false
+  (Conrey–Li 2000; first violation at the zero γ ≈ 111.03, inside our certified range).
+- *Ranked testable hypotheses (numeric only, all to be checked):* H1 a fixed-mesh Toeplitz ladder (conjecturally
+  equivalent to RH, margins fall only polynomially ≈ a⁻⁴; an indexing like Li's, every certifiable rung follows from RH
+  to height 308); H2 an odd-sector ladder (Yoshida: odd positivity ⇒ RH; odd margins 30–200× even); H3
+  Pisarenko/Carathéodory–Fejér approximants of the zeros from primes 2, 3 (γ₁ to 6·10⁻⁵ at a = 0.6); H4 negative-
+  eigenvalue counts of W_∞ (≈ 4a) and "every prime power is needed" at a = 2; H5 an edge-parity lemma explaining move
+  13's even/odd pattern; H6 archimedean positivity under extra vanishing constraints. Control to run first: the same
+  ladder for a curve over 𝔽_p, where RH holds. Note: move-13 readings above a ≈ 0.55 sit at the fixed-mesh floor.
+  None of these is a route to a proof; RH stays open.
