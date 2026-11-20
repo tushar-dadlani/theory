@@ -1403,4 +1403,7 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   n ≥ 2, **conditional** on a log-concavity hypothesis `JgLC`. Stall: near u = 0, log-concavity needs the exact
   identities Φ̃′(0) = Φ̃‴(0) = 0 from the theta functional equation (a single theta term is not log-concave there; the
   next term cancels it exactly), so no numeric certificate suffices; n = 1 needs the identity 4ψ′(1) + ψ(1) = −½.
-  Estimated 5–8 more waves (owner's decision). RH stays open.
+  Owner chose to finish: W1082–W1097 — the exact theta identities (Σ(λ−¼)e^{−λ} = 1/8, Φ̃′(0) = Φ̃‴(0) = 0), the case
+  n = 1, exact positivity of E_M and log-concavity (93 kernel cells), and **`turan_all : ∀ n ≥ 1, γ(n−1)γ(n+1) ≤ γ(n)²`**,
+  unconditional — the tower's first proved infinite family on this track (Csordas–Norfolk–Varga 1986, formalised). Move
+  15 done as planned (P0–P2, P4). It does not bear on RH, which stays open.
