@@ -1425,3 +1425,10 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   13's even/odd pattern; H6 archimedean positivity under extra vanishing constraints. Control to run first: the same
   ladder for a curve over 𝔽_p, where RH holds. Note: move-13 readings above a ≈ 0.55 sit at the fixed-mesh floor.
   None of these is a route to a proof; RH stays open.
+- *H1 phase A (paper, 2026-11-20, /home/dev/pureport/port308/move16_h1.md):* the fixed-mesh equivalence is NOT proved.
+  Proved on paper: RH ⇒ PSD at every mesh d (trivial); no exact cancellation between aliased zeros (the residue of an
+  aliasing class has positive real part, using that off-line zeros lie above height 308); PSD at one d ⇒ any zero of
+  maximal real part is on the line, so PSD_d + "Θ attained" ⇒ RH. Obstruction: infinitely many off-line zeros with Θ not
+  attained and aliased poles accumulating on an uncountable set — nothing known excludes it. Kept as conjecture H1′.
+  Numerics match (arithmetic vs zero side to 10⁻¹⁰ at d = 1); a fake off-line zero at height 200 makes sections fail at
+  N ≈ 200. Lean: only RH ⇒ PSD and finite rungs are cheap (8–16 waves); not an RH-equivalent index unless H1′ is settled.
