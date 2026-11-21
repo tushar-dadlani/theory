@@ -1,0 +1,16 @@
+"""Rationalise an lp5 solution to a dyadic certificate (den 2^cb for c). usage: mkcert_f.py lp5.json out.json [cb] [pr]"""
+import sys, json
+from fractions import Fraction as F
+j = json.load(open(sys.argv[1])); cb = int(sys.argv[3]) if len(sys.argv) > 3 else 16
+pr = int(sys.argv[4]) if len(sys.argv) > 4 else 1
+def dy(x, b): return F(round(x * 2 ** b), 2 ** b)
+exp = []; pairs = []
+for b, w, c in j['atoms']:
+    cq = dy(c, cb)
+    if cq == 0: continue
+    bq = F(b).limit_denominator(64); wq = F(w).limit_denominator(64)
+    assert (bq.denominator & (bq.denominator - 1)) == 0 and (wq.denominator & (wq.denominator - 1)) == 0
+    if w == 0: exp.append([str(bq), str(cq)])
+    else: pairs.append([str(bq), str(wq), str(cq)])
+json.dump({'a': j['a'], 'T': j['T'], 'K': j['K'], 'pr': pr, 'exp': exp, 'pairs': pairs}, open(sys.argv[2], 'w'))
+print('exp', len(exp), 'pairs', len(pairs))

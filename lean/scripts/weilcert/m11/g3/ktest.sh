@@ -1,0 +1,3 @@
+#!/bin/bash
+# ktest.sh blocks.json idx  -> time one block theorem in the kernel
+cd /home/dev/pureport/port308/weil/m11/g3 && CHK=${CHK:-ps} python3 mkrung3.py $1 t310 T310 990 50 $2 >/dev/null && cd /home/dev/pureport/port308/weil/fam && ./cc.sh CxWeilT310 20 >/dev/null && cd /shared/repos/theory/lean && export PATH=~/.elan/bin:$PATH && ulimit -v 8000000 && s=$(date +%s) && timeout ${TO:-1500} flock /home/dev/pureport/work/compile.lock python3 /tmp/p6/rss.py lake env lean /home/dev/pureport/port308/weil/m11/g3/test_t310.lean 2>&1 | grep -v "^warning" | tail -3; echo "elapsed $(( $(date +%s) - s ))"
