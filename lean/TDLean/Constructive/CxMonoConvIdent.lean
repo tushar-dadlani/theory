@@ -92,13 +92,13 @@ theorem mono_seg (hM : XiMono) {w : Cx} {n : Nat} (hre : R.Le (R.ofQ (invSucc 3 
 
 /-! ## The identity theorem for `ξ` -/
 
-theorem rho4_le (m : Nat) : Q.Le (mq 4 * rho m) (mq 4) := by
+theorem mcRho4_le (m : Nat) : Q.Le (mq 4 * rho m) (mq 4) := by
   unfold Q.Le rho mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; omega
 
 /-- A Taylor disc of any index around a point of `‖w‖ ≤ S` lies in `‖w‖ ≤ S + 4`. -/
 theorem db_ball4 {S m : Nat} {z0 w : Cx} (h0 : Ball S z0) (hw : DB z0 m w) : Ball (S + 4) w :=
   R.le_trans (R.le_of_eqv (norm_respects (bk3 w z0))) (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hw h0)
-    (R.le_trans (R.add_le_add (R.ofQ_le (rho4_le m)) (R.le_refl _))
+    (R.le_trans (R.add_le_add (R.ofQ_le (mcRho4_le m)) (R.le_refl _))
       (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq 4)) (.const (mq S))) (e2 := .const (mq (S + 4))) fun v => by
         simp only [RE.ev]; qeq)))))
 
