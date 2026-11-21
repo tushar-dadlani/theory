@@ -48,7 +48,7 @@ Contents
 | Which theorems hold at all heights? | Hardy (infinitely many zeros on the line), Selberg (a positive proportion of zeros on the line), the zero-free region of width c/log t, the prime number theorem with error exp(−c√log X), Turing's criterion with explicit constants. | section 4.2 |
 | Which equivalent forms are proved? | Mertens with exponent ½ + ε, power saving in the prime number theorem, uniform and local forms, a determinant form, halting searches, and one explicit Π⁰₁ sentence. Since W799 also three forms about the size of ξ to the right of the critical line: its modulus never decreases as one moves to the right (`rh_iff_mono`), the same with a rate (`rh_iff_monoS`), and Re(ξ′·conj ξ) ≥ 0 (`rh_iff_sign`). Since W800 a second Π⁰₁ sentence, over rational tuples and with no level function (`rh_iff_monoTest`). Each form restates RH. None is proved. | sections 5, 6 and 10 |
 | How far is the Π⁰₁ sentence verified? | For the `kbY` form of the sentence, its instances n ≤ 302 are proved. They follow from the height-308 theorem. They are not evaluated. For the `kbX` form the same prefix holds only under a comparison of constants that is not proved. | `Cx.pi01_prefix` (W755) |
-| Is the code healthy? | The last full build finished without errors (10,287 jobs, on 2026-11-18, after W994 and PureReal H479). There are 71,703 axiom checks in 1,489 audit files; most of the growth since W907 is the per-interval guards of the move-11 certificates (W994's audit file alone has 10,765). The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
+| Is the code healthy? | The last full build finished without errors (on 2026-11-21, after W1157 and PureReal H498). There are 126,030 axiom checks in 1,647 audit files; most are per-interval guards of the certificate rungs. The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
 
 ### 1.2 Assessment in five points
 
@@ -1471,5 +1471,9 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   isometry of the pairing and ⟨T(u)g, g⟩ = q(u). RH ⇔ the pairing is positive ⇔ the flow is unitary (after GNS); if RH
   fails, the off-line zeros are exactly the negative directions (a Krein space). Also: visibility — the hat weight
   vanishes on the real line only at nonzero multiples of 2π, and off-line zeros always carry nonzero weight.
-- *Status:* (a) the flow and `rh_iff_wflow_pos`, (b) visibility, in progress (waves W1158+). A reformulation; RH
-  stays open.
+- *Status (2026-11-21): DONE (W1158–W1159).* `CxWFlow`: vectors are finite combinations of real shifts of g, the
+  pairing `wflowP` is Weil's arithmetic side at the combined weight (no zeros), translation `wflowT`; unconditionally a
+  symmetric bilinear form, translation invariant, with ⟨T(u)g, g⟩ = q(u); **`rh_iff_wflow_pos : RH ↔ ∀ F, 0 ≤ ⟨F, F⟩`**.
+  `CxWFlowVis`: z⁴ĝ = (2 − e^{iz} − e^{−iz})², the hat weight vanishes on the line exactly at 2πℤ∖{0}, and is bounded
+  below at every off-line zero position — off-line zeros are always visible. Not built: the GNS completion / Krein
+  space. A reformulation; RH stays open.
