@@ -1455,3 +1455,11 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   a checker with a sinc channel, the cut `WCutZ`, and **`weil_pos_z1125`**: Weil positivity (margin 10⁻⁴) for every
   mean-zero piecewise-linear f supported in [−11/25, 11/25] — including every odd f; 0.06 past the full-class frontier.
   Move 16 built as planned. RH stays open.
+- *The structural question, sharpest form (memo /home/dev/pureport/port308/move16_struct.md, 2026-11-21):* what forces
+  q(u) ≤ q(0)? Answer: up to equivalence only a unitary flow whose generator has the zeros as spectrum (GNS is unique) —
+  i.e. a Hilbert–Pólya operator; a weaker sufficient target is any flow of subexponential growth with q as a matrix
+  coefficient (Landau). The hierarchy collapses: q positive-definite ⇔ |q| ≤ q(0) ⇔ q(u) ≤ q(0) ⇔ sup q < ∞ ⇔ inf q > −∞
+  ⇔ q(u) ≤ C_ε e^{εu} ⇔ RH (paper; several pieces in the tower). Known constructions sit on either side of the gap:
+  Meyer (2005) unconditional but only e^{|u|/2}; Connes (1999) unitary but identifying its coefficients with q is
+  RH-equivalent. No finite set of places gives PD (q_S grows like cosh(u/2)); limsup q/q(0) ≥ 1 unconditionally, so no
+  uniform margin exists; the curve control behaves as expected (rank 2g). RH stays open.
