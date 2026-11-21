@@ -1580,3 +1580,15 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   Weil contour into the zero-free region; hence **`qgrowth_iff_nozero`**: on θ ∈ [½, ¾) the growth exponent of the
   uncancelled part is exactly Θ − ½ (in length terms: the primes of length L cancel all but about (Θ − ½)·L nats).
   Extending the forward direction to [¾, 1) would give the equivalence on all of [½, 1) (3–5 waves).
+
+### Move 19. The Davenport–Heilbronn control (started 2026-11-21)
+
+- *Idea.* The Davenport–Heilbronn function (coefficients (1, κ, −κ, −1, 0) mod 5) has a functional equation of the
+  same kind as ζ's but no Euler product, and zeros off the line (first at 0.808517 + 85.699348i). Its analogue of the
+  Weil pairing must therefore go negative somewhere. Numerics (memo /home/dev/pureport/port308/dh_control.md): a vector
+  of 109 shifts (step 1/36) has ⟨F, F⟩_DH ≈ −4.32·10⁻⁵ from the arithmetic side alone (only n ≤ 148 enter), while the
+  same vector is positive for ζ; the zero-side breakdown attributes the negative part to the off-line quartet at 85.70.
+- *Plan:* certify `dh_wflow_neg` (an explicit negative upper bound) in the Constructive tower, and in Audit the DH
+  functional equation via Mathlib's `ZMod.LFunction`. A control on a function known to violate its own RH: it shows the
+  positivity criterion is a real constraint not implied by the functional equation; it says nothing about ζ. RH stays
+  open.
