@@ -1564,5 +1564,9 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   with pole(u) ∝ cosh(u/2). Each value is a semi-local quantity over the places {∞} ∪ {primes in the window}; RH ⇔ the
   window sums cancel the pole up to a bounded error, one-sidedly and uniformly as the window slides (from
   `rh_iff_qshift`). Isolates the global cancellation (hurdle 2) as a statement about primes in fixed-ratio windows.
-- *Status:* design note, `qSh_window`, `rh_iff_window`, numerics of the window error, reading note (in progress,
-  waves W1160+). A reformulation; RH stays open.
+- *Status (2026-11-21): DONE (W1160–W1162).* `qSh_window` (q(u) = pole + arch − 2·window sum, only e^{u−2} < n < e^{u+2})
+  and `rh_iff_window` (RH ⇔ window sums ≥ ½(pole + arch) − C for all u). Numerics (primes to e^18; /home/dev/pureport/port308/m18):
+  the windows cancel the pole to |1 − S/pole| ≈ 1.8·10⁻², 3.4·10⁻⁴, 6.8·10⁻⁶, 1.5·10⁻⁷ at u = 4, 8, 12, 16 — about e^{−u/2},
+  the RH rate (this range is already implied by RH to height 308). Reading: the windows are long (ratio e⁴), so
+  short-interval results are not the bottleneck; the best unconditional input (Vinogradov–Korobov) gives
+  exp(−c u^{3/5}(log u)^{−1/5}), an exponential gap to the e^{−u/2} RH needs. A reformulation; RH stays open.
