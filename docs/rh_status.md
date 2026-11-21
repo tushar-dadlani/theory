@@ -1418,6 +1418,17 @@ would need the zeros of ξ converted to zeros of ζ first.
   RH-equivalent. No finite set of places gives PD (q_S grows like cosh(u/2)); limsup q/q(0) ≥ 1 unconditionally, so no
   uniform margin exists; the curve control behaves as expected (rank 2g). RH stays open.
 
+### The statement checked against Mathlib (2026-11-21)
+
+- `Cx.RiemannHypothesis` (CxRH.lean:39), the statement every headline equivalence uses, is proved equivalent to
+  Mathlib's `RiemannHypothesis` (`∀ s, riemannZeta s = 0 → s not a trivial zero → s ≠ 1 → s.re = ½`):
+  `TDLean.Audit.BridgeCx.cx_rh_iff_mathlib`, the composition of `cx_rh_iff_zeta_rh` (the constructive statement ↔ the
+  classical one on Mathlib's ℂ, via a map from the constructive reals to ℝ; the tower's η matches the classical
+  continuation term by term) and `BridgeMathlibRH.zeta_rh_iff_mathlib` (the from-scratch ζ equals Mathlib's
+  `riemannZeta` on Re s > 0 by the identity theorem; zeros with Re s ≤ 0 are trivial by Mathlib's functional
+  equation). Files under `lean/TDLean/Audit/` (the only place Mathlib's ζ is allowed); classical axioms there. So
+  every result labelled as an equivalence with RH in this document is an equivalence with Mathlib's RH. RH stays open.
+
 ### Move 17. The Weil flow: the missing object made concrete (started 2026-11-21)
 
 - *Idea.* Define, from the arithmetic side only, the space of finite combinations of real shifts of the hat f (so
