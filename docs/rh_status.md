@@ -1463,3 +1463,13 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   Meyer (2005) unconditional but only e^{|u|/2}; Connes (1999) unitary but identifying its coefficients with q is
   RH-equivalent. No finite set of places gives PD (q_S grows like cosh(u/2)); limsup q/q(0) ≥ 1 unconditionally, so no
   uniform margin exists; the curve control behaves as expected (rank 2g). RH stays open.
+
+### Move 17. The Weil flow: the missing object made concrete (started 2026-11-21)
+
+- *Idea.* Define, from the arithmetic side only, the space of finite combinations of real shifts of the B-spline g,
+  the pairing ⟨F, F′⟩ = W(F ∗ F̃′) (primes, π, Γ, pole — no zeros), and the translation flow T(u). Translation is an
+  isometry of the pairing and ⟨T(u)g, g⟩ = q(u). RH ⇔ the pairing is positive ⇔ the flow is unitary (after GNS); if RH
+  fails, the off-line zeros are exactly the negative directions (a Krein space). Also: visibility — the hat weight
+  vanishes on the real line only at nonzero multiples of 2π, and off-line zeros always carry nonzero weight.
+- *Status:* (a) the flow and `rh_iff_wflow_pos`, (b) visibility, in progress (waves W1158+). A reformulation; RH
+  stays open.
