@@ -1556,3 +1556,13 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   J. 127 (2005) (details to check).
 - M. Griffin, K. Ono, L. Rolen, D. Zagier, *Jensen polynomials for the Riemann zeta function and other sequences*,
   Proc. Natl. Acad. Sci. USA 116 (2019).
+
+### Move 18. The sliding-window (semi-local) form (started 2026-11-21)
+
+- *Idea.* In q(u) the prime power n enters only through g(log n ∓ u), and g = hat ∗ hat is supported in [−2, 2], so
+  only n in the multiplicative window e^{u−2} < n < e^{u+2} contribute: q(u) = pole(u) + arch(u) − 2·(window sum),
+  with pole(u) ∝ cosh(u/2). Each value is a semi-local quantity over the places {∞} ∪ {primes in the window}; RH ⇔ the
+  window sums cancel the pole up to a bounded error, one-sidedly and uniformly as the window slides (from
+  `rh_iff_qshift`). Isolates the global cancellation (hurdle 2) as a statement about primes in fixed-ratio windows.
+- *Status:* design note, `qSh_window`, `rh_iff_window`, numerics of the window error, reading note (in progress,
+  waves W1160+). A reformulation; RH stays open.
