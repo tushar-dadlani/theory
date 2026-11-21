@@ -1570,3 +1570,9 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   the RH rate (this range is already implied by RH to height 308). Reading: the windows are long (ratio e⁴), so
   short-interval results are not the bottleneck; the best unconditional input (Vinogradov–Korobov) gives
   exp(−c u^{3/5}(log u)^{−1/5}), an exponential gap to the e^{−u/2} RH needs. A reformulation; RH stays open.
+- *Θ link and length form (W1163–W1181, 2026-11-21):* `qgrowth_zerofree` — for rational θ ∈ [½, ¾), if q(u) ≤ C·e^{(θ−½)u}
+  (window error relatively ≪ x^{θ−1}) then ζ has no zero with Re s > θ, i.e. Θ ≤ θ; at θ = ½ this is RH. One direction
+  only (converse and θ ≥ ¾ not done). `rh_iff_length` — RH ⇔ the window bound at centres u = L + j/(lenΩ(L)+1), a mesh
+  refining with the length L; `rh_length_nat` (RH ⇒ the bound at every integer length) and instances L ≤ 3 certified;
+  the converse over integer lengths alone is open (no uniform modulus; aliasing). In length terms: at length L the
+  primes must cancel about L/2 nats, and a growth exponent θ − ½ bounds the zeros by Θ ≤ θ. RH stays open.
