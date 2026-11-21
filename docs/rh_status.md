@@ -1441,3 +1441,10 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   B-spline g — which is H1 in the continuum, where H1's aliasing gap disappears. Proposed: (B) `rh_iff_qshift`, both
   directions (17–27 waves, high risk: Laplace transform of the archimedean term, a constructive Landau step); (A) an
   odd/mean-zero rung at 11/25 as a demonstration (9–12 waves). Reformulations; RH stays open.
+- *Option (B) DONE (W1099–W1123, 2026-11-21):* **`rh_iff_qshift : RiemannHypothesis ↔ ∀ u ≥ 0, q(u) ≤ q(0)`**, with
+  q(u) = W((g(·−u) + g(·+u))/2) for the cubic B-spline g — Weil positivity reduced to one real function of one
+  variable, both directions proved. Direct direction: route M for every admissible weight (`grh_weil_nonneg`).
+  Converse (`qshift_rh`, even "q bounded above ⇒ RH"): Laplace moments and Fubini, a box certificate giving moments
+  ≤ M·k!/3^{k+1}, a constructive Landau sum, holomorphy and a Taylor expansion of the Laplace transform, a local
+  identity at rational points extended by density and chains, Grönwall, `rh_of_nozero`. A reformulation (Yoshida's
+  odd-positivity criterion in smoothed Landau form); RH stays open.
