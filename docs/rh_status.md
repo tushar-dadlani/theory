@@ -1576,3 +1576,7 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   refining with the length L; `rh_length_nat` (RH ⇒ the bound at every integer length) and instances L ≤ 3 certified;
   the converse over integer lengths alone is open (no uniform modulus; aliasing). In length terms: at length L the
   primes must cancel about L/2 nats, and a growth exponent θ − ½ bounds the zeros by Θ ≤ θ. RH stays open.
+- *Θ converse (W1182–W1187):* `nozero_qgrowth` — no zero with Re s > θ ⇒ q(u) ≪ e^{(θ+ε−½)u} (θ ∈ [½, 1)), by shifting the
+  Weil contour into the zero-free region; hence **`qgrowth_iff_nozero`**: on θ ∈ [½, ¾) the growth exponent of the
+  uncancelled part is exactly Θ − ½ (in length terms: the primes of length L cancel all but about (Θ − ½)·L nats).
+  Extending the forward direction to [¾, 1) would give the equivalence on all of [½, 1) (3–5 waves).
