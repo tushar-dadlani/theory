@@ -1,7 +1,8 @@
 # The Riemann hypothesis in this repository: status and next moves
 
-Status date: 2026-11-14. Repository state: commit `a55c78d` (Constructive wave 805, PureReal
-wave 297). This note covers the Lean towers under `lean/TDLean/`. The older note `rh_routes.md`
+Status date: 2026-11-21. Repository state: commit `172758c0` (latest Constructive wave W1159,
+latest PureReal wave H498). Sections 1.1 and 1.3, the move sections 6e–17 and section 5 are current to
+that state; the other sections were last revised on 2026-11-14 or 2026-11-16, as noted in them. This note covers the Lean towers under `lean/TDLean/`. The older note `rh_routes.md`
 describes the Rocq development.
 
 History of this note. It was written as a review at commit `b2fc008` (wave 782), with the plan of
@@ -11,6 +12,9 @@ Section 10 now also lists proposals for what can follow (move 6). On 2026-11-14 
 move 0 and the follow-ups 6d and 6a. All three are done: PureReal H250 and Constructive waves
 800–803. Sections 1, 2, 4, 5, 7, 8, 9, 10 and 11 were updated again. The owner then chose 6b;
 its criterion is proved (waves 804–805), and the certificate is designed but not built (section 10).
+From 2026-11-16 to 2026-11-21 the port (move 3) was finished and moves 6e and 7–17 were added (section
+10). On 2026-11-21 the stage-C audit was re-run on W809–W1159 and H347–H498 (0 defects, 0 mislabels);
+its wording fixes are applied here (`docs/audit_2026-11.md`).
 
 **The Riemann hypothesis (RH) is open. Nothing in this repository proves it, and no line of work
 here is, today, a route to a proof.** The repository holds a verified finite range, a set of
@@ -46,7 +50,7 @@ Contents
 | Are the zeros simple? | Proved up to height 308. Every zero of ξ in that range is one of the 286 located zeros, and all are simple, with one positive lower bound for the modulus of ξ′ at all of them. | `Cx.zeros_listed_308`, `Cx.simple_308` (W784) |
 | Where are the zeros of ξ′? | Up to height 51.5 there are exactly 21 with −1 ≤ Re s ≤ 2. All are on the critical line and simple. Above that height nothing is proved without a hypothesis. Under RH every zero of ξ′ is on the critical line, at every height; it is simple wherever ξ ≠ 0; and Ξ′ cannot vanish at both ends of a fine grid on which Ξ stays apart from 0, which with Rolle gives one zero of Ξ′ between consecutive zeros of Ξ (all conditional). | `Cx.xid_online_515`, `Cx.xid_simple_515` (W785); `Cx.rh_xid_online` (W799); `Cx.rh_xidd_apart` (W801); `Cx.rh_xid_not_two` (W803) |
 | Which theorems hold at all heights? | Hardy (infinitely many zeros on the line), Selberg (a positive proportion of zeros on the line), the zero-free region of width c/log t, the prime number theorem with error exp(−c√log X), Turing's criterion with explicit constants. | section 4.2 |
-| Which equivalent forms are proved? | Mertens with exponent ½ + ε, power saving in the prime number theorem, uniform and local forms, a determinant form, halting searches, and one explicit Π⁰₁ sentence. Since W799 also three forms about the size of ξ to the right of the critical line: its modulus never decreases as one moves to the right (`rh_iff_mono`), the same with a rate (`rh_iff_monoS`), and Re(ξ′·conj ξ) ≥ 0 (`rh_iff_sign`). Since W800 a second Π⁰₁ sentence, over rational tuples and with no level function (`rh_iff_monoTest`). Each form restates RH. None is proved. | sections 5, 6 and 10 |
+| Which equivalent forms are proved? | Mertens with exponent ½ + ε, power saving in the prime number theorem, uniform and local forms, a determinant form, halting searches, and one explicit Π⁰₁ sentence. Since W799 also three forms about the size of ξ to the right of the critical line: its modulus never decreases as one moves to the right (`rh_iff_mono`), the same with a rate (`rh_iff_monoS`), and Re(ξ′·conj ξ) ≥ 0 (`rh_iff_sign`). Since W800 a second Π⁰₁ sentence, over rational tuples and with no level function (`rh_iff_monoTest`). Since W809–W1158 also: Θ ≤ ½ as a lower Dedekind cut (`rh_iff_zcut`, `rh_iff_zcert`), Li's criterion (`rh_iff_li`), the one-parameter Weil function (`rh_iff_qshift`) and the Weil flow (`rh_iff_wflow_pos`). Each form restates RH. None is proved. | sections 5, 6 and 10 |
 | How far is the Π⁰₁ sentence verified? | For the `kbY` form of the sentence, its instances n ≤ 302 are proved. They follow from the height-308 theorem. They are not evaluated. For the `kbX` form the same prefix holds only under a comparison of constants that is not proved. | `Cx.pi01_prefix` (W755) |
 | Is the code healthy? | The last full build finished without errors (on 2026-11-21, after W1157 and PureReal H498). There are 126,030 axiom checks in 1,647 audit files; most are per-interval guards of the certificate rungs. The three towers contain no `sorry`, no `native_decide` and no `axiom` declaration. No guard of the Constructive tower mentions `Classical.choice`. | section 11 |
 
@@ -74,15 +78,26 @@ Contents
 
 Details, costs and exit criteria are in section 10.
 
-| # | Move | Kind of result | Rough cost | Status on 2026-11-13 |
+| # | Move | Kind of result | Rough cost | Status on 2026-11-21 |
 |---|---|---|---|---|
 | 0 | Housekeeping: integrate and commit the `PZH*` family, refresh `PLAN308.md`, ignore `__pycache__` | none (hygiene) | hours | **done** (H250, 2026-11-14): the `PZH*` family at all 201 heights with guards, README row and generator; `PLAN308.md` progress through H250; `__pycache__` ignored |
 | 1 | Close the two open ends of the latest waves: all zeros of ξ′ on the line up to height 51.5 (deficit 2 → 0), and `simple_308` | proved, finite height | 3 waves | **done** (W783–W785) |
 | 2 | **Monotonicity ladder.** RH ⇔ "the modulus of ξ never decreases as you move away from the critical line". Then: RH ⇒ all zeros of ξ′ are on the line, and one direction of Speiser's theorem | reformulations, consequences of RH, unconditional tools | 14 waves (estimate: 10–15) | **done** (W786–W799). Three reformulations: `rh_iff_mono`, `rh_iff_monoS`, `rh_iff_sign`. Under RH: `rh_xid_online`, `rh_speiser12`. Unconditional tools: the strip principle, the far-right sign, the growth bounds. None of the equivalent statements is proved |
-| 3 | Resume the axiom-free port to height 308 | proved, no axioms | large: about 2,700 declarations plus certificates | not started; recommended as a parallel track |
+| 3 | Resume the axiom-free port to height 308 | proved, no axioms | large: about 2,700 declarations plus certificates | **done** (2026-11-16, H251–H346): `C.rh_upto_308T`, `C.count_exact_W308` with no axioms |
 | 4 | One more measurement for Conjecture B (a strip at distance 1/4096 from the line) | measurement | about a day of kernel time | not started; optional |
 | 5 | Speiser's converse, more height, deeper classical theory | varies | large | deferred |
-| 6 | Follow-ups to the ladder: (a) the Laguerre inequality on the line, under RH; (b) the sign criterion on one window of heights, as a certificate; (c) a partial-fraction formula for ξ′/ξ; (d) the monotonicity form as a Π⁰₁ sentence | (a) consequence of RH; (b) proved instance and measurement; (c) unconditional tool; (d) reformulation | one or two waves for (d); a few waves each for (a) and (b); large for (c) | (d) **done** (W800); (a) **done** (W801–W803); (b) criteria and hole tools proved (W804–W807); the instance at ρ₁ fails with the current Cauchy constants; stopped (section 10); (c) not started |
+| 6 | Follow-ups to the ladder: (a) the Laguerre inequality on the line, under RH; (b) the sign criterion on one window of heights, as a certificate; (c) a partial-fraction formula for ξ′/ξ; (d) the monotonicity form as a Π⁰₁ sentence | (a) consequence of RH; (b) proved instance and measurement; (c) unconditional tool; (d) reformulation | one or two waves for (d); a few waves each for (a) and (b); large for (c) | (d) **done** (W800); (a) **done** (W801–W803); (b) criteria and hole tools proved (W804–W807); the instance at ρ₁ fails with the current Cauchy constants; stopped (section 10); (c) not started; 6e (Θ as a lower Dedekind cut) **done** (W809–W815, H347–H368, H380–H388) |
+| 7 | Weil's positivity criterion: the explicit formula and RH ⇒ positivity | unconditional tool; consequence of RH | 8–15 waves (stage 3) | **done** for stages 1–4 (W816–W879: `weil_explicit` unconditional, `rh_weil_nonneg` a consequence of RH); stage 5 (the converse) not done |
+| 8 | The quasi-RH ladder Q(σ) | map between approaches | 5–8 waves | **done** (W830–W835, `qladder_half_iff_rh`); not done: data-valued transfer maps and stage (5), the anchors |
+| 9 | The spectral-gap bridge to graphs | proved instances (graphs), nothing about ζ | large | **done** as scoped (W840–W852, H400–H469): Ihara RH ⇔ Ramanujan, certified Ramanujan graphs, the graph prime number theorem with square-root error |
+| 10 | Weil positivity on finite spans, by certificates | proved instances | several waves per rung | **done** (W880–W933): the hat (`weil_pos_hat`), 2- and 3-function Gram certificates |
+| 11 | Weil positivity for all test functions of small support | proved instances (infinite classes) | 13–15 waves for the first rung | **done** as scoped (W934–W994): proved frontier a*_cert ≥ 7/20 |
+| 12 | RH for elliptic curves over prime fields (Hasse) | proved (RH for curves, not for ζ) | — | **done** (H480–H498, no axioms) |
+| 13 | The semi-local Weil form, prime by prime | proved instances, negative statements about partial forms | — | **done** as planned (W1010–W1030): `prime2_nec_suff_1950` |
+| 14 | Li's criterion | reformulation; numeric instance | 20–30 waves | **done** (W1031–W1069): `rh_iff_li`, `li_pos_100` |
+| 15 | Jensen polynomials of Ξ | one direction; unconditional (Turán, literature) | — | **done** as planned (W1070–W1098): `jensen_rh`, `turan_all`; the converse not done |
+| 16 | The structural question: one-parameter and fixed-mesh forms | reformulation; consequence of RH; proved instances | — | **done** as scoped (W1099–W1157): `rh_iff_qshift`, `rh_mesh_psd`, `weil_pos_z1125`; H1′ stays a conjecture |
+| 17 | The Weil flow | reformulation | 2 waves | **done** (W1158–W1159): `rh_iff_wflow_pos`; the GNS completion is not built |
 
 ---
 
@@ -285,6 +300,15 @@ these rows makes RH easier, and none is evidence for it.
 | RH ⇒ the Laguerre inequality on the line: Ξ′(t)² − Ξ(t)·Ξ″(t) ≥ Ξ(t)²/192 for every real t | `rh_laguerre` (in w = s/2), `rh_laguerre_t` | W801, W802 | conditional. Without the constant this is classical (Laguerre–Pólya class) |
 | RH ⇒ a zero of ξ′ on the line at which ξ ≠ 0 is simple, with an explicit bound | `rh_laguerre_crit`, `rh_xidd_apart` | W801 | conditional |
 | RH ⇒ Ξ′ does not vanish at both ends of a fine grid on which Ξ stays apart from 0 | `rh_xid_not_two`, `rh_xid_not_two_neg` | W803 | conditional. With Rolle: one zero of Ξ′ between consecutive zeros of Ξ, in a grid form |
+| Θ as a lower Dedekind cut: RH ⇔ no rational q > ¼ (in w = s/2) is in the cut `ZCut`; RH ⇔ no zero certificate right of the line passes (Π⁰₁) | `rh_iff_zcut`, `rh_iff_zcert` | W809, W814 | reformulation; also with no axioms in PureReal (H368) |
+| The quasi-RH ladder at σ = ½ | `qladder_half_iff_rh` | W834 | reformulation (a map between approaches) |
+| RH ⇒ Weil positivity at the hat test function (`0 ≤ Re WArith`) | `rh_weil_nonneg` | W879 | consequence of RH (one direction of Weil's criterion, one test function) |
+| RH ⇒ Weil positivity for every admissible weight that is nonnegative on the real line | `grh_weil_nonneg` | W1099 | consequence of RH |
+| Li's criterion: RH ⇔ λ_n ≥ 0 for every n ≥ 1 | `rh_iff_li`, from `li_rh` and `rh_li_nonneg` | W1049, W1068, W1069 | `rh_iff_li`: reformulation; `li_rh`: one direction (positivity ⇒ RH); `rh_li_nonneg`: consequence of RH. λ₁ … λ₁₀₀ > 0 is proved (`li_pos_100`) |
+| Pólya: if every Jensen polynomial J^{d,0} of Ξ is hyperbolic, RH holds | `jensen_rh` | W1078 | one direction (the converse is not proved) |
+| The one-parameter Weil function: RH ⇔ q(u) ≤ q(0) for all u ≥ 0 (q(u) = W((g(·−u) + g(·+u))/2), g the cubic B-spline; Lean units `qSh = π·q`) | `rh_iff_qshift`, from `rh_qshift_le` and `qshift_rh` | W1100, W1123 | `rh_iff_qshift`: reformulation; `rh_qshift_le`: consequence of RH; `qshift_rh` (q bounded above ⇒ RH): one direction |
+| RH ⇒ every fixed-mesh Toeplitz section [q(\|i−j\|)] is positive semidefinite | `rh_mesh_psd` | W1124 | consequence of RH. The converse (H1′) is a conjecture |
+| The Weil flow: RH ⇔ the arithmetic pairing on finite combinations of real shifts of the hat is positive | `rh_iff_wflow_pos` | W1158 | reformulation |
 
 ---
 
@@ -850,7 +874,7 @@ with a measured cost. Cost: a few waves for the theorem; the kernel time is not 
 - *Expectation.* Turing's method should stay far cheaper: it works on the line, and this
   certificate covers an area. The result would be a second, independent proof of RH on one short
   window, and one measurement. It would say nothing above the window.
-- *Status: in progress.* The owner chose 6b on 2026-11-14.
+- *Status: in progress (stopped after W807; see the last item below).* The owner chose 6b on 2026-11-14.
   - Proved (W804–W805): `XiSignW y₁ y₂` (the sign on ¼ ≤ Re w ≤ 5/4, y₁ ≤ Im w ≤ y₂) gives
     `sw_online`: every zero of ξ in the window has Re w = ¼. `XiConvW y₁ y₂` (Re(ξ″·conj ξ) +
     |ξ′|² ≥ 0 there, that is, |ξ(x + iy)|² convex in x) gives `XiSignW` (`conv_sign`), because
@@ -970,7 +994,8 @@ would need the zeros of ξ converted to zeros of ζ first.
   - downward closed: L(q) and q′ < q give L(q′);
   - open: L(q) gives L(q′) for a rational q′ > q, by a rational between q and Re s;
   - inhabited: L(q) for every q < ½, by ρ₁ (`rho15`, a zero with Re s = ½);
-  - bounded: ¬L(1), since ξ has no zero with Re s ≥ 1: `zero_free_unc` (W297) gives Re s < 1 for
+  - bounded: ¬L(1) (sketch only: not stated as a theorem for the untruncated `ZCut`; it follows from
+    `theta_bracket` at the height of the zero), since ξ has no zero with Re s ≥ 1: `zero_free_unc` (W297) gives Re s < 1 for
     every zero of ζ with Re s ≤ 2, the Dirichlet series excludes Re s > 2, and the link between
     zeros of ξ and of ζ (`xi_zero_of_zeta1` and its converse) carries this over.
   The equivalence goes through `rh_iff_xi_online` (W808). If every zero has Re s = ½, a zero with
@@ -983,13 +1008,15 @@ would need the zeros of ξ converted to zeros of ζ first.
   Re s = ½. So the lower cut of Θ₃₀₈ is the decidable cut of the rational ½. In words: up to height
   308, the supremum of the real parts of the zeros exists as an exact real, and it is ½. This
   restates the result of 2026-11-16 as a value; it adds no new zero information.
-- *(c) A two-sided bracket for every T* (Constructive). For T ≥ 15: ½ ≤ Θ_T ≤ 1 − c/log T. The
+- *(c) A two-sided bracket for every T* (Constructive). Sketch (superseded; the proved form is `theta_bracket`,
+  ½ ≤ Θ_{2T} ≤ 1 − δ(2T) for T ≥ 8, see the status above). For T ≥ 15: ½ ≤ Θ_T ≤ 1 − c/log T. The
   lower side holds by ρ₁; with Hardy's theorem (`hardy_inf`) it also holds above any height. The
   upper side is the unconditional zero-free region (`zero_free_unc`, W297; its explicit width is
   1/(K·bitlength(2T + 10)) with fixed constants, i.e. c/log T), read as a
   bound on the cut: ¬L_T(q) for every q > 1 − c/log T. Both sides are proved theorems; the gap
   between them is exactly RH below height T.
-- *(d) Optional: L(q) is semi-decidable (Σ⁰₁).* L(q) ⇔ some rational rectangle with Re s > q has
+- *(d) Optional: L(q) is semi-decidable (Σ⁰₁).* Sketch (superseded; the proved route is the Hurwitz-certificate
+  one of W811–W814, see the status above). L(q) ⇔ some rational rectangle with Re s > q has
   a non-zero winding number of ξ around its boundary. "⇐" exists in the towers: a winding
   certificate gives a located zero (`ZPt`, `CZPtGen308`). "⇒" needs a rectangle around a given
   zero whose boundary keeps ξ apart from 0. Constructively that means choosing one of several
@@ -1029,14 +1056,14 @@ would need the zeros of ξ converted to zeros of ζ first.
   zeros below 308 (evidence only).
 - *Status (2026-11-17):* stage 1 done (W816, `windh_exact`); stage 2 mostly done (W817–W821: the test weight
   h = |f̂|² for the hat function, its decay, the residue of e^{cz}/z⁴, the rectangle FTC); still open in stage 2: the
-  line integral and contour shift giving ∫ h(x+i)e^{ixu} dx = 2π g(u)e^u (about 2–3 waves); stage 3 planned (9–13
-  waves, all ingredients named).
+  line integral and contour shift giving ∫ h(x+i)e^{ixu} dx = 2π g(u)e^u (about 2–3 waves; done: W822–W825); stage 3
+  planned (9–13 waves, all ingredients named; done: W860–W873).
 - *Status update (2026-11-17):* stage 2 done (W822–W825: contour shift, the two sign cases, `spline_ft`). **Stage 3
   done (W860–W873): Weil's explicit formula for the test weight, unconditional** — `weil_explicit`: along good
   heights the weighted contour integral of ξ′/ξ converges to 2i·WArith, WArith = wPole + wLogPi + wPsi − 2·(prime
   sum), with wPole = π(h(i/2) + h(−i/2)) by residues, the prime side a finite sum over n ≤ 7, and the zero side
-  Σ h(γ) for any certified zero list (`zerosW_pi`). Stage 4 (RH ⇒ W ≥ 0) and stage 5 open; the certified value of
-  wPsi is in progress (move 10).
+  Σ h(γ) for any certified zero list (`zerosW_pi`). Stage 4 (RH ⇒ Re W ≥ 0) and stage 5 open; the certified value of
+  wPsi is in progress (move 10). (Done since: stage 4 at W879, wPsi at W906; stage 5 is still open.)
   *Stage 4 plan (2026-11-17, route M):* the zeros of ξ are not data and not known to be simple, so instead use
   the roots of a polynomial model P of ξ on each rectangle — data by the constructive FTA, counted by Rouché
   (#inside = winding number of ξ), and under RH all within δ of the line (RH ⇒ |ξ| ≥ c_δ off the line). Then
@@ -1052,9 +1079,15 @@ would need the zeros of ξ converted to zeros of ζ first.
   each term, the closed form wPsi = (2π/3)(S − γ) − (3π/8)ζ(4,¼) + (π/2)ζ(3,¼) + (π/8)G, and `wPsi_in'`: wPsi ∈
   [−2.449750581138950, −2.449750581138549]. With the prime terms (W881), log π and the pole term, every term of
   W(g) for the test weight now has a certified value.
-  **First move-10 rung (W907):** `WArith_in`: Re W(g) ∈ [0.001061508662758, 0.001061508668759], Im W(g) = 0, and
-  `weil_pos_hat`: Weil's functional is positive at g = f ∗ f̃ (f the hat function), unconditionally. By
-  `weil_explicit` it equals π·Σ h(γ) over the zeros; the margin (about 10⁻³) is dominated by the first zero pair.
+  *Units.* In Lean the arithmetic sides `WArith`, `gWArith A`, `qG2`, `qG3` (and `qSh` of move 16) are π times the
+  classical Weil functional W(g) (resp. q) defined by Σ h(γ) = W(g): `WArith = π·W(g)` (by `zerosW_pi`). Signs and
+  positivity are unaffected.
+  **First move-10 rung (W907):** `WArith_in`: Re WArith (= π·W(g)) ∈ [0.001061508662758, 0.001061508668759],
+  Im WArith = 0, and `weil_pos_hat`: Weil's functional is positive at g = f ∗ f̃ (f the hat function),
+  unconditionally. By `weil_explicit` and `zerosW_pi`, at every good height where the zeros in the rectangle are given
+  as a certified list (separated, count = winding number), π·Σ h(γ) over that list is within C/(n′+1) of WArith;
+  such lists exist where the zeros are simple (proved to height 308, open in general). The margin (about 10⁻³) is
+  dominated by the first zero pair.
   A proved instance of the positivity RH predicts — one test function, not a family; RH stays open.
   **Second rung, a family (W908–W921, 2026-11-18):** spectral test weights (z⁴H = c₀ + Σ c_j(e^{iλ_j z} + e^{−iλ_j z}),
   covering translates, dilates and combinations of the hat) with the whole arithmetic side redone for any admissible
@@ -1062,7 +1095,9 @@ would need the zeros of ξ converted to zeros of ζ first.
   span{hat, hat(x−1)} (both eigenvalues W₀ ± W₁ ≥ 8.1·10⁻⁴), by a kernel-checked interval certificate. Arithmetic
   side. **Meaning and third rung (W922–W930):** the explicit formula for every admissible weight (`gweil_explicit`)
   and linearity in the weight, so for F = c₀·hat + c₁·hat(·−1) the weight of F∗F̃ has arithmetic side
-  qG2 ≥ 8.1·10⁻⁴(c₀²+c₁²) and π·Σ H_F(γ) over the zeros tends to it (`weil_gram2_meaning`, `weil_gram2_zeros`); the
+  qG2 ≥ 8.1·10⁻⁴(c₀²+c₁²), and at good heights π·Σ H_F(γ) over a certified zero list (separated, count = winding
+  number; available where the zeros in the rectangle are simple) is within C/(n′+1) of it (`weil_gram2_meaning`,
+  `weil_gram2_zeros`); the
   same for span{hat, hat(x−½), hat(x−1)} with bound 5·10⁻⁴(c₀²+c₁²+c₂²) (`weil_gram3_meaning`). Unconditional proved
   instances of Weil positivity on finite-dimensional test spaces; RH needs it on all test functions, so RH stays open.
   W931–W933 close the identification: the spectral weights equal the hat weight, cos z and cos(z/2) times it at every
@@ -1077,7 +1112,7 @@ would need the zeros of ξ converted to zeros of ζ first.
   - primes: `PNTPowerSaving θ` for every θ > σ (already general; `ps_zfhp` is the bridge to zero-free);
   - Möbius: `MertensBound θ C` for every θ > σ (`zfh_mertens` general; only `mertensHalf_zfhp` is fixed at ½);
   - size of 1/ζ: 1/ζ ≪ t^ε on Re s ≥ σ + ε (`zeta_epsX`, general);
-  - monotonicity: |ξ| non-decreasing to the right on Re s ≥ σ (`XiMono` is fixed at ½);
+  - monotonicity: |ξ| non-decreasing under rational shifts to the right on Re s ≥ σ (`XiMono` is fixed at ½);
   - certificates: no zero certificate to the right of σ passes (`zcertChk`).
 - *What the foundations add.* Each rung is a one-sided real (an exponent as a Dedekind cut); the bridges are
   constructive maps between witnesses, so constants pass between languages; the rungs differ in logical form
@@ -1090,9 +1125,10 @@ would need the zeros of ξ converted to zeros of ζ first.
 - *Label.* A map between approaches: it does not move σ; Θ < 1 stays open.
 - *Status (2026-11-17): done* (W830–W835, 63 declarations, `[propext, Quot.sound]`). `QLadder σ`: at every rational
   σ ∈ [½, 1) the rungs are equivalent — uniform and pointwise zero-free half-plane, no exact zeros, Θ ≤ σ, no passing
-  certificate, M(x) = O(x^θ) and ψ(x) = x + O(x^θ) for every θ > σ, 1/ζ ≪ T^ε for every θ > σ; `MonoFrom σ` implies
+  certificate, M(x) = O(x^θ) and ψ(x) = x + O(x^θ) for every θ > σ, 1/ζ ≪ T^ε on θ ≤ Re s ≤ 2 for every θ > σ; `MonoFrom σ` implies
   them (the converse needs the partial-fraction formula, 6c); `qladder_half_iff_rh`. Not done: data-valued transfer
-  maps (the bridges are Prop-level ∃-witnesses).
+  maps (the bridges are Prop-level ∃-witnesses), and stage (5): the unconditional anchors are not recorded on the
+  ladder in Lean (`ThetaLe` is only proved from hypotheses).
 
 ### Move 9. The spectral-gap bridge to group theory (started 2026-11-17)
 
@@ -1103,10 +1139,11 @@ would need the zeros of ξ converted to zeros of ζ first.
   Kim–Sarnak are proved rungs for hyperbolic surfaces; Lubotzky–Phillips–Sarnak Cayley graphs are proved
   Ramanujan. Finite groups and graphs are fully decidable, so here an RH-type statement can be proved outright,
   with no axioms, by kernel computation.
-- *Ramanujan as a quadratic form.* To avoid eigenvalue existence, "Ramanujan" is stated as: for every real vector
-  v orthogonal to the trivial eigenvectors, ‖Av‖² ≤ 4q‖v‖². For a non-bipartite graph this is positive
-  semidefiniteness of M = 4qI − A² + (((q+1)² − 4q)/n)·J, which has an exact rational certificate (an LDLᵀ
-  factorisation with D ≥ 0) that the kernel can check.
+- *Ramanujan as a quadratic form.* To avoid eigenvalue existence, "Ramanujan" is stated as: for every rational
+  vector v with Σv = 0, ‖Av‖² ≤ 4q‖v‖² (`Ram.Ramanujan`; classically equivalent to the real form by density). For a
+  non-bipartite graph this is checked as positive semidefiniteness of M = c·J + 4qI − AᵀA for an integer c (the J
+  term vanishes on Σv = 0), which has an exact rational certificate (fraction-free elimination with nonnegative
+  pivots) that the kernel can check.
 - *Stages.* (1, PureReal) finite graphs, regularity, the quadratic-form Ramanujan predicate, the LDLᵀ certificate
   checker and its soundness; (2, PureReal) certified instances: Paley graphs, Cayley graphs of small groups (A₅,
   PSL(2,7)) built from permutation generators; (3, Constructive) the Ihara zeta of a regular graph, the Ihara–Bass
@@ -1118,20 +1155,25 @@ would need the zeros of ξ converted to zeros of ζ first.
 - *Status (2026-11-17):* stage 3 done in spectral form (W840–W844, 108 declarations, `[propext, Quot.sound]`): RH for
   the Ihara zeta ⇔ Ramanujan, factorwise and in product form, and the σ-ladder |λ| ≤ q^σ + q^{1−σ}; eigenvalues of
   symmetric matrices are real given an eigenvector. The Ihara zeta is *defined* by its spectral product; the
-  non-backtracking-walk definition, the Ihara–Bass identity and det = Π over eigenvalues are open (no determinant
+  non-backtracking-walk definition, the general Ihara–Bass identity and det = Π over eigenvalues are open (per-instance
+  Ihara–Bass checks: W847) (no determinant
   theory in the Constructive tower). Stages 1–2 done in PureReal with no axioms (H400–H404, 128 declarations):
   `Ramanujan N q` as a quadratic form over rational vectors, an exact Bareiss checker `ramChk` with soundness, and
   certified instances — Paley graphs p = 13, 17, 29, 37 and a cubic Cayley graph of A₅ (60 vertices: every
   nontrivial eigenvalue |λ| ≤ 2√2). One kernel call costs about n³; n = 60 takes 30 s and 3.95 GB. PSL(2,7)
-  (168 vertices) would need about 16 chunked calls and 6–7 MB of generated data (not built).
+  (168 vertices) would need about 16 chunked calls and 6–7 MB of generated data (not built at that point; done:
+  H405–H432, below).
   End to end (W845–W848): with the Ihara zeta defined by Hashimoto's Z⁻¹ = det(I − uB), the per-instance
   Ihara–Bass identity and the factorisation of χ_A are checked by the kernel, giving RH for the Ihara zeta of K₄
-  (`k4_rh`) and of the 5-cycle (`c5_rh`, irrational eigenvalues). Laplace determinants limit this to small graphs;
+  (`k4_rh`) and of the 5-cycle (`c5_rh`, irrational eigenvalues; q = 1, a degenerate case). In Lean these
+  instances say: every zero of the nontrivial factor of 1/Z (`k4NT`, …) has |u|² = 1/q; constructively a zero of
+  the product need not be a zero of a factor. Laplace determinants limit this to small graphs;
   a Sturm checker and a general "χ_A = Π(x−λ) ⇒ Ihara factorisation" theorem are open. PSL(2,7) done (H405–H432,
   no axioms): a cubic Cayley graph on 168 vertices is Ramanujan, by 26 chained kernel checks (2,850 s, at most
   5.25 GB, about 9 MB of checkpoint data). W849–W852: with the Ihara zeta in its walk-count form (equivalent to the
   Euler product), 1/Z is certified by Newton identities from a trace recursion, with no determinant theory; RH for
-  the Ihara zeta of K₃,₃, the Petersen graph and Paley 13 (`k33_rh`, `pet_rh`, `pal_rh`). Open: Hashimoto's
+  the Ihara zeta of K₃,₃, the Petersen graph and Paley 13 (`k33_rh`, `pet_rh`, `pal_rh`; each about the zeros of
+  the named nontrivial factor, `k33NT`, `petNT`, `palNT`). Open: Hashimoto's
   determinant formula, and a formal link between the trace-certified spectrum and the quadratic-form predicate
   (the spectral theorem for symmetric matrices).
 - *Next (started 2026-11-17): the moment link and the growth rung for graphs.* Iterating the quadratic-form bound
@@ -1176,18 +1218,19 @@ would need the zeros of ξ converted to zeros of ζ first.
   theorem. Interval checker completed (H475–H477): per-entry radii in Gershgorin form and positivity on real
   vectors (`boxG_psd_realv`), worked on the 4×4 Hilbert matrix given only by 9-digit intervals. Item (1) done:
   move 7 stage 2 (W822–W825, `spline_ft`: ∫ h(x+i)e^{iu(x+i)} dx = 2π·g(u) for the cubic B-spline). Item (2), the
-  explicit formula, in progress.
+  explicit formula, in progress (done: W860–W873).
   Numeric plan for (3) done (H478–H479 and /home/dev/pureport/port308/weil/): `gram_psd_of_cert` packages the interval
   certificate for Gram matrices; a high-precision generator for Weil Gram matrices of hat translates (validated
   against the first 300–400 zeros to 10⁻⁸) finds every family tested positive definite (support A = ½ to 6, up to
   16 functions), with the smallest eigenvalue falling from about 10⁻⁴ to 6·10⁻⁸ as A grows; certificates pass when
   the entries are enclosed to about λmin/(2k), i.e. 7–10 correct decimals. A data-only demo certificate (A = 2,
-  k = 8) passes in one kernel call; the enclosure of the true Weil entries stays a hypothesis until move 7 stage 3.
+  k = 8) passes in one kernel call; the enclosure of the true Weil entries stays a hypothesis until move 7 stage 3 (done since: W873; the
+  entries are certified in W907–W933).
 
 
 ### Move 11. Weil positivity for all test functions of small support (planned 2026-11-18)
 
-- *Idea.* Move 10 proves positivity on finite spans. Move 11 proves it on a whole space: P(a) := W(f ∗ f̃) ≥ 0
+- *Idea.* Move 10 proves positivity on finite spans. Move 11 proves it on a whole space: P(a) := Re W(f ∗ f̃) ≥ 0
   for every f in a fixed class supported in [−a, a]. RH ⇔ P(a) for all a; small a is known (Yoshida; Connes–Consani
   for the archimedean range, where 2a < log 2 and no prime terms enter).
 - *What it gives.* A frontier number a* (the cut of the a with P(a) proved, cf. the Θ cut of 6e) with a proved lower
@@ -1203,17 +1246,17 @@ would need the zeros of ξ converted to zeros of ζ first.
   Literature: Yoshida (1992) proves the archimedean range (a = log2/2) with f̂(±i/2) = 0; Connes–Consani (2021)
   semi-local trace formula, partly numerical; nothing in this range is formalised. RH stays open.
 - *Status (2026-11-18): phase A DONE (W934–W950).* **`weil_pos_P15`**: for every continuous piecewise-linear f with
-  rational knots in [−1/5, 1/5], (1/100)·∫|f̂|² ≤ 2·Re W(f∗f̃); so Weil's functional is nonnegative on this whole
-  infinite-dimensional class, unconditionally (`weil_nonneg_hat15` checks a concrete member). Route: |f̂|² ≥ 0 on ℝ
-  (W934), the Paley–Wiener residue lemma (W935), the digamma terms on the line (W936), the dual-certificate form
+  rational knots in [−1/5, 1/5], (1/100)·∫|f̂|² ≤ 2·Re W(f∗f̃) (knots listed in increasing order, a
+  normalisation); so Re W(f∗f̃) ≥ 0 on this whole infinite-dimensional class, unconditionally
+  (`weil_nonneg_hat15` checks a concrete member). Route: |f̂|² ≥ 0 on ℝ (W934), the Paley–Wiener residue lemma (W935), the digamma terms on the line (W936), the dual-certificate form
   (W938), a reflective interval checker (W940–W941) and 3552 kernel-checked intervals (W943–W948, about 1¾ h).
   This range is classical (Yoshida); the proof here is the first formal one we know of. Next: phase B (the cut
-  a*_cert ≥ 1/5) and higher rungs (1/4, 3/10, …, approaching log 2/2 where the primes enter). RH stays open.
+  a*_cert ≥ 1/5) and higher rungs (1/4, 3/10, …, approaching log 2/2 where the primes enter) (done: W951–W994). RH stays open.
 - *Status (2026-11-18): phase B DONE, rung 1/4 DONE (W951–W961).* The frontier cut `WCut` (Σ⁰₁, downward closed,
   sound with a uniform margin; completeness a conjecture) contains 1/5 and 1/4 (`weil_pos_P14`, margin 1/250,
   6560 kernel intervals, about 81 min). A faster checker (blocks, angle addition, grouping; 5.6–7.2×) is proved sound.
   Exponential atoms stall near a ≈ 0.27–0.28; oscillatory atoms reach 3/10 numerically (ε ≈ 0.0036 with 92 atoms);
-  checker generation 3 (oscillatory atoms, period reduction) in progress. Proved frontier: a*_cert ≥ 1/4.
+  checker generation 3 (oscillatory atoms, period reduction) in progress (done: W962–W978). Proved frontier: a*_cert ≥ 1/4.
 - *Status (2026-11-18): rung 3/10 DONE (W962–W978).* Oscillatory extension pairs, period-reduced block starts and a
   second-order slope checker (all proved sound); the cut `WCutX` over all certificate generations. `weil_pos_P310`:
   positivity on PWL(3/10) with margin 1/1000 (1694 kernel intervals, about 63 min). **Proved frontier: a*_cert ≥ 3/10.**
@@ -1230,96 +1273,6 @@ would need the zeros of ξ converted to zeros of ζ first.
   generations 1–4, and **`weil_pos_P720`: positivity on PWL(7/20), margin 10⁻⁴, past log 2/2 with the prime term**
   (8779 kernel intervals, about 2 h 38 min). **Proved frontier: a*_cert ≥ 7/20.** Numeric margins: 4.3·10⁻⁴ at 0.35,
   4.6·10⁻⁴ at 0.36, 1.6·10⁻⁴ at 0.38. The climb stops here, as decided. RH stays open.
-### Decisions for the owner
-
-1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
-   2026-11-14: move 0, then 6d and 6a, all done; then 6b, stopped after W807 (tools proved, the
-   instance fails with the current Cauchy constants). Next, chosen on 2026-11-14: the port (move 3).
-2. Done on 2026-11-14: the 201 `PZH*` files are committed with guards and their generator
-   (move 0).
-3. Done on 2026-11-16: the port (move 3), with two agents in parallel; the final module compiled
-   under a 10.5 GB address cap by the owner's decision.
-4. The thesis document and the progress map were brought up to date with move 2 on 2026-11-13.
-   The progress map also shows move 0 and the follow-ups 6a and 6d (2026-11-14); the thesis
-   document does not yet.
-
----
-
-## 11. How this was checked
-
-For this note (2026-11-13 and 2026-11-14, first version and three updates):
-
-- The headline statements were read in the source files named above.
-- Axiom footprints were read from the audit files. `lean/scripts/axiom_census.py` gives the
-  census: 1,161 audit files, 23,213 `#print axioms` commands, 22,669 distinct names. Of the 9,446
-  distinct names guarded for the Constructive tower, 8,883 have `[propext, Quot.sound]`, 305 have
-  `[propext]`, 253 have no axioms, and none has `Classical.choice`. Of the 10,727 for the PureReal
-  tower, 10,683 have no axioms; the other 44 are in `PureRealWave8.lean`, the bridge to the
-  Constructive tower, by design. The 1,732 names that do use `Classical.choice` belong to the
-  mathlib-based areas and to bridges into mathlib (Spectral 1,693, Core 18, NumberTheory 13,
-  Symbols 8).
-- The last full build log ends with "Build completed successfully (9473 jobs)" and exit code 0.
-  It was run on 2026-11-16 after wave 808 and the removal of the W758/W759 modules. After it, `scripts/check_sorry.sh`
-  reported 5,738 files clean.
-- Costs, timings and memory figures are quoted from the wave notes and README rows. They were not
-  measured again.
-- The plan in move 2 was a paper sketch in the first version of this note. All its steps are Lean
-  theorems now (section 10). Two numbers had been checked in floating point for the first
-  version: the margin 0.1056 in step M2 (the proved margin is 0.1024), and the zero of Ξ′ at
-  height 50.84 (W785 proves the sign change).
-- The proposals 6b and 6c of move 6 are paper sketches. They are not checked in Lean or
-  numerically. 6a and 6d are Lean theorems (W800–W803).
-- References for move 2: the entry for Lagarias (1999) was checked against the journal's page.
-  The attribution of the sign criterion to Hinkkanen comes from secondary sources; the original
-  paper was not read for this note.
-
-To check again, from `lean/`:
-
-```sh
-python3 scripts/axiom_census.py
-cat TDLean/Audit/*.lean | grep -c '^#print axioms'                        # 23213
-cat TDLean/Audit/ConstructiveWave*.lean | grep -c 'Classical.choice'      # 0
-grep -l 'depends on axioms' TDLean/Audit/PureRealWave*.lean               # only PureRealWave8.lean
-grep -rnw sorry TDLean/Constructive TDLean/PureReal TDLean/Factor --include='*.lean' | wc -l   # 0
-grep -rn native_decide TDLean/Constructive TDLean/PureReal TDLean/Factor --include='*.lean' | wc -l   # 0
-grep -rn -B2 '#print axioms TDLean.Constructive.Cx.rh_upto_308T$' TDLean/Audit/
-grep -rn -B2 '#print axioms TDLean.PureReal.C.rh_upto_15$' TDLean/Audit/
-```
-
-A full build remains the real check. Run one at a time, under the memory watchdog.
-
-Local tooling, outside the repository, on the build machine: the tooling of moves 1 and 2 in
-`/home/dev/pureport/wipM` (`install.sh` and `full.sh` run one build at a time under a lock,
-`wave.py` writes the guard file of a wave, `commit_waves.py` makes one commit per wave), older
-wave tooling in `/home/dev/pureport/wipE` (`cc.sh`), the certificate generator for ξ′/ξ in
-`/home/dev/pureport/wipC/logd`, port tools `/home/dev/pureport/pwave.py`, `mkrow.py`, `check.sh`,
-the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchdog
-`/home/dev/pureport/work/rsswatch.sh`. Tile generators are in the repository:
-`lean/scripts/genband4.py`, `genband5.py`.
-
----
-
-## 12. References
-
-- R. Backlund, *Sur les zéros de la fonction ζ(s) de Riemann*, C. R. Acad. Sci. Paris 158 (1914).
-- G. H. Hardy, *Sur les zéros de la fonction ζ(s) de Riemann*, C. R. Acad. Sci. Paris 158 (1914).
-- J. I. Hutchinson, *On the roots of the Riemann zeta function*, Trans. Amer. Math. Soc. 27 (1925).
-- A. Speiser, *Geometrisches zur Riemannschen Zetafunktion*, Math. Ann. 110 (1934).
-- E. C. Titchmarsh, *The zeros of the Riemann zeta-function*, Proc. Roy. Soc. London A 151 (1935)
-  and 157 (1936).
-- A. Selberg, *On the zeros of Riemann's zeta-function*, Skr. Norske Vid. Akad. Oslo (1942).
-- A. M. Turing, *Some calculations of the Riemann zeta-function*, Proc. London Math. Soc. 3 (1953).
-- N. Levinson, H. L. Montgomery, *Zeros of the derivatives of the Riemann zeta-function*, Acta
-  Math. 133 (1974).
-- J. C. Lagarias, *On a positivity property of the Riemann ξ-function*, Acta Arith. 89 (1999)
-  217–234.
-- J. Sondow, C. Dumitrescu, *A monotonicity property of Riemann's xi function and a reformulation
-  of the Riemann hypothesis*, Period. Math. Hungar. 60 (2010) 37–40. arXiv:1005.1104.
-- Yu. Matiyasevich, F. Saidak, P. Zvengrowski, *Horizontal monotonicity of the modulus of the zeta
-  function, L-functions, and related functions*, Acta Arith. 166 (2014) 189–200. arXiv:1205.2773.
-- B. Rodgers, T. Tao, *The de Bruijn–Newman constant is non-negative*, Forum Math. Pi 8 (2020).
-- D. Platt, T. Trudgian, *The Riemann hypothesis is true up to 3·10¹²*, Bull. London Math. Soc. 53
-  (2021).
 
 ### Move 12. RH where it is a theorem: curves over finite fields (started 2026-11-19)
 
@@ -1329,7 +1282,8 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   the Weil route for ζ (moves 7, 10, 11) and the graph side (move 9, where Ramanujan ⇔ RH for the Ihara zeta).
 - *Status (2026-11-19): DONE (PureReal H480–H498, no axioms).* **`Hasse.hasse`**: for every odd prime p and all a, b
   with p ∤ 4a³ + 27b², (#E(𝔽_p) − p − 1)² ≤ 4p, with #E the literal point count; **`Hasse.hasse_rh`**: every zero of
-  the zeta numerator 1 − a_pT + pT² has |T| = p^{−1/2}. Manin's elementary proof on x-coordinates only (no group law,
+  the zeta numerator 1 − a_pT + pT² has |T| = p^{−1/2} (stated for 1 − |a_p|T + pT²; the sign of a_p does not change
+  the moduli of the roots). Manin's elementary proof on x-coordinates only (no group law,
   no gcd algorithm): the heights of the multiples satisfy the parallelogram law d₊ + d₋ = 2d + 2 (`Manin.step`), so
   they form a quadratic form n² + a_p n + p whose discriminant a_p² − 4p must be ≤ 0; the point count enters as one
   height, N + 1. *The comparison:* here positivity is free (a degree is ≥ 0) and the content is that the degree is a
@@ -1418,7 +1372,7 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   supported in |u| ≥ 2a — exactly move 11's dual certificate. De Branges' specific positivity conditions are false
   (Conrey–Li 2000; first violation at the zero γ ≈ 111.03, inside our certified range).
 - *Ranked testable hypotheses (numeric only, all to be checked):* H1 a fixed-mesh Toeplitz ladder (conjecturally
-  equivalent to RH, margins fall only polynomially ≈ a⁻⁴; an indexing like Li's, every certifiable rung follows from RH
+  equivalent to RH, margins fall only polynomially ≈ a⁻⁴; an indexing like Li's; every certifiable rung is expected — heuristically, not proved — to follow from RH
   to height 308); H2 an odd-sector ladder (Yoshida: odd positivity ⇒ RH; odd margins 29–360× even — corrected in H2 phase A); H3
   Pisarenko/Carathéodory–Fejér approximants of the zeros from primes 2, 3 (γ₁ to 6·10⁻⁵ at a = 0.6); H4 negative-
   eigenvalue counts of W_∞ (≈ 4a) and "every prime power is needed" at a = 2; H5 an edge-parity lemma explaining move
@@ -1466,14 +1420,128 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
 
 ### Move 17. The Weil flow: the missing object made concrete (started 2026-11-21)
 
-- *Idea.* Define, from the arithmetic side only, the space of finite combinations of real shifts of the B-spline g,
-  the pairing ⟨F, F′⟩ = W(F ∗ F̃′) (primes, π, Γ, pole — no zeros), and the translation flow T(u). Translation is an
-  isometry of the pairing and ⟨T(u)g, g⟩ = q(u). RH ⇔ the pairing is positive ⇔ the flow is unitary (after GNS); if RH
-  fails, the off-line zeros are exactly the negative directions (a Krein space). Also: visibility — the hat weight
+- *Idea.* Define, from the arithmetic side only, the space of finite combinations of real shifts of the hat f (so
+  that f ∗ f̃ = g, the cubic B-spline), the pairing ⟨F, F′⟩ = W(F ∗ F̃′) (primes, π, Γ, pole — no zeros), and the
+  translation flow T(u). Translation is an isometry of the pairing and ⟨T(u)f, f⟩ = q(u). RH ⇔ the pairing is
+  positive ⇔ the flow is unitary (after GNS). Heuristic, on paper and not formalised: if RH fails, the off-line zeros
+  are exactly the negative directions (a Krein space). Also: visibility — the hat weight
   vanishes on the real line only at nonzero multiples of 2π, and off-line zeros always carry nonzero weight.
-- *Status (2026-11-21): DONE (W1158–W1159).* `CxWFlow`: vectors are finite combinations of real shifts of g, the
+- *Status (2026-11-21): DONE (W1158–W1159).* `CxWFlow`: vectors are finite combinations of real shifts of the hat f, the
   pairing `wflowP` is Weil's arithmetic side at the combined weight (no zeros), translation `wflowT`; unconditionally a
-  symmetric bilinear form, translation invariant, with ⟨T(u)g, g⟩ = q(u); **`rh_iff_wflow_pos : RH ↔ ∀ F, 0 ≤ ⟨F, F⟩`**.
+  symmetric bilinear form, translation invariant, with ⟨T(u)f, f⟩ = q(u) (Lean units `qSh = π·q`); **`rh_iff_wflow_pos : RH ↔ ∀ F, 0 ≤ ⟨F, F⟩`**.
   `CxWFlowVis`: z⁴ĝ = (2 − e^{iz} − e^{−iz})², the hat weight vanishes on the line exactly at 2πℤ∖{0}, and is bounded
   below at every off-line zero position — off-line zeros are always visible. Not built: the GNS completion / Krein
   space. A reformulation; RH stays open.
+
+### Decisions for the owner
+
+1. The main line. Decided on 2026-11-13: moves 1 and 2 (the monotonicity ladder). Decided on
+   2026-11-14: move 0, then 6d and 6a, all done; then 6b, stopped after W807 (tools proved, the
+   instance fails with the current Cauchy constants). Next, chosen on 2026-11-14: the port (move 3).
+2. Done on 2026-11-14: the 201 `PZH*` files are committed with guards and their generator
+   (move 0).
+3. Done on 2026-11-16: the port (move 3), with two agents in parallel; the final module compiled
+   under a 10.5 GB address cap by the owner's decision.
+4. The thesis document and the progress map were brought up to date with move 2 on 2026-11-13.
+   The progress map also shows move 0 and the follow-ups 6a and 6d (2026-11-14); the thesis
+   document does not yet.
+
+---
+
+## 11. How this was checked
+
+For this note (2026-11-13 and 2026-11-14, first version and three updates):
+
+- The headline statements were read in the source files named above.
+- Axiom footprints were read from the audit files. `lean/scripts/axiom_census.py` gives the
+  census: 1,161 audit files, 23,213 `#print axioms` commands, 22,669 distinct names. Of the 9,446
+  distinct names guarded for the Constructive tower, 8,883 have `[propext, Quot.sound]`, 305 have
+  `[propext]`, 253 have no axioms, and none has `Classical.choice`. Of the 10,727 for the PureReal
+  tower, 10,683 have no axioms; the other 44 are in `PureRealWave8.lean`, the bridge to the
+  Constructive tower, by design. The 1,732 names that do use `Classical.choice` belong to the
+  mathlib-based areas and to bridges into mathlib (Spectral 1,693, Core 18, NumberTheory 13,
+  Symbols 8).
+- The last full build log ends with "Build completed successfully (9473 jobs)" and exit code 0.
+  It was run on 2026-11-16 after wave 808 and the removal of the W758/W759 modules. After it, `scripts/check_sorry.sh`
+  reported 5,738 files clean.
+- Costs, timings and memory figures are quoted from the wave notes and README rows. They were not
+  measured again.
+- The plan in move 2 was a paper sketch in the first version of this note. All its steps are Lean
+  theorems now (section 10). Two numbers had been checked in floating point for the first
+  version: the margin 0.1056 in step M2 (the proved margin is 0.1024), and the zero of Ξ′ at
+  height 50.84 (W785 proves the sign change).
+- The proposals 6b and 6c of move 6 are paper sketches. They are not checked in Lean or
+  numerically. 6a and 6d are Lean theorems (W800–W803).
+- References for moves 12–17 (Li, Bombieri–Lagarias, Pólya, Griffin–Ono–Rolen–Zagier, Csordas–Norfolk–Varga,
+  Yoshida, Manin, Hasse, Connes, Meyer) were added on 2026-11-21 from memory, not checked against the journals;
+  entries marked "(details to check)" are the least certain.
+- References for move 2: the entry for Lagarias (1999) was checked against the journal's page.
+  The attribution of the sign criterion to Hinkkanen comes from secondary sources; the original
+  paper was not read for this note.
+
+To check again, from `lean/`:
+
+```sh
+python3 scripts/axiom_census.py
+cat TDLean/Audit/*.lean | grep -c '^#print axioms'                        # 23213
+cat TDLean/Audit/ConstructiveWave*.lean | grep -c 'Classical.choice'      # 0
+grep -l 'depends on axioms' TDLean/Audit/PureRealWave*.lean               # only PureRealWave8.lean
+grep -rnw sorry TDLean/Constructive TDLean/PureReal TDLean/Factor --include='*.lean' | wc -l   # 0
+grep -rn native_decide TDLean/Constructive TDLean/PureReal TDLean/Factor --include='*.lean' | wc -l   # 0
+grep -rn -B2 '#print axioms TDLean.Constructive.Cx.rh_upto_308T$' TDLean/Audit/
+grep -rn -B2 '#print axioms TDLean.PureReal.C.rh_upto_15$' TDLean/Audit/
+```
+
+A full build remains the real check. Run one at a time, under the memory watchdog.
+
+Local tooling, outside the repository, on the build machine: the tooling of moves 1 and 2 in
+`/home/dev/pureport/wipM` (`install.sh` and `full.sh` run one build at a time under a lock,
+`wave.py` writes the guard file of a wave, `commit_waves.py` makes one commit per wave), older
+wave tooling in `/home/dev/pureport/wipE` (`cc.sh`), the certificate generator for ξ′/ξ in
+`/home/dev/pureport/wipC/logd`, port tools `/home/dev/pureport/pwave.py`, `mkrow.py`, `check.sh`,
+the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchdog
+`/home/dev/pureport/work/rsswatch.sh`. Tile generators are in the repository:
+`lean/scripts/genband4.py`, `genband5.py`.
+
+---
+
+## 12. References
+
+- R. Backlund, *Sur les zéros de la fonction ζ(s) de Riemann*, C. R. Acad. Sci. Paris 158 (1914).
+- G. H. Hardy, *Sur les zéros de la fonction ζ(s) de Riemann*, C. R. Acad. Sci. Paris 158 (1914).
+- J. I. Hutchinson, *On the roots of the Riemann zeta function*, Trans. Amer. Math. Soc. 27 (1925).
+- A. Speiser, *Geometrisches zur Riemannschen Zetafunktion*, Math. Ann. 110 (1934).
+- E. C. Titchmarsh, *The zeros of the Riemann zeta-function*, Proc. Roy. Soc. London A 151 (1935)
+  and 157 (1936).
+- A. Selberg, *On the zeros of Riemann's zeta-function*, Skr. Norske Vid. Akad. Oslo (1942).
+- A. M. Turing, *Some calculations of the Riemann zeta-function*, Proc. London Math. Soc. 3 (1953).
+- N. Levinson, H. L. Montgomery, *Zeros of the derivatives of the Riemann zeta-function*, Acta
+  Math. 133 (1974).
+- J. C. Lagarias, *On a positivity property of the Riemann ξ-function*, Acta Arith. 89 (1999)
+  217–234.
+- J. Sondow, C. Dumitrescu, *A monotonicity property of Riemann's xi function and a reformulation
+  of the Riemann hypothesis*, Period. Math. Hungar. 60 (2010) 37–40. arXiv:1005.1104.
+- Yu. Matiyasevich, F. Saidak, P. Zvengrowski, *Horizontal monotonicity of the modulus of the zeta
+  function, L-functions, and related functions*, Acta Arith. 166 (2014) 189–200. arXiv:1205.2773.
+- B. Rodgers, T. Tao, *The de Bruijn–Newman constant is non-negative*, Forum Math. Pi 8 (2020).
+- D. Platt, T. Trudgian, *The Riemann hypothesis is true up to 3·10¹²*, Bull. London Math. Soc. 53
+  (2021).
+- H. Hasse, *Zur Theorie der abstrakten elliptischen Funktionenkörper I–III*, J. Reine Angew. Math. 175 (1936)
+  (details to check).
+- Yu. I. Manin, *On cubic congruences to a prime modulus*, Izv. Akad. Nauk SSSR Ser. Mat. 20 (1956), in Russian;
+  English translation in Amer. Math. Soc. Transl. (details to check).
+- G. Pólya, *Über die algebraisch-funktionentheoretischen Untersuchungen von J. L. W. V. Jensen*, Kgl. Danske
+  Vidensk. Selsk. Math.-Fys. Medd. 7 (1927) (details to check).
+- G. Csordas, T. S. Norfolk, R. S. Varga, *The Riemann hypothesis and the Turán inequalities*, Trans. Amer. Math.
+  Soc. 296 (1986).
+- H. Yoshida, *On Hermitian forms attached to zeta functions*, in: Zeta Functions in Geometry, Adv. Stud. Pure
+  Math. 21 (1992) (details to check).
+- X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, J. Number Theory 65 (1997).
+- E. Bombieri, J. C. Lagarias, *Complements to Li's criterion for the Riemann hypothesis*, J. Number Theory 77
+  (1999).
+- A. Connes, *Trace formula in noncommutative geometry and the zeros of the Riemann zeta function*, Selecta Math.
+  (N.S.) 5 (1999).
+- R. Meyer, *On a representation of the idele class group related to primes and zeros of L-functions*, Duke Math.
+  J. 127 (2005) (details to check).
+- M. Griffin, K. Ono, L. Rolen, D. Zagier, *Jensen polynomials for the Riemann zeta function and other sequences*,
+  Proc. Natl. Acad. Sci. USA 116 (2019).

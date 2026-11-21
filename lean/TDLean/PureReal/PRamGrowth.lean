@@ -4,7 +4,7 @@
 
   For `w` of length `n` let `x₀ = w`, `x₁ = Aw`, `x_{m+2} = A x_{m+1} − q x_m` (`Ram.uP`, so `x_m = u_m(A) w` with
   `u_m` the scaled Chebyshev polynomials of the second kind). For a symmetric `A` with rows summing to `q + 1`:
-  * the recursion is linear (`Ram.uP_vadd`, `Ram.uP_vscale`) and keeps `Σ = 0` (`Ram.uP_inv`);
+  * the recursion is linear (`Ram.uP_vadd`, `Ram.uP_vscale`) and keeps `Σ = 0` (`Ram.uP_sum`);
   * **the energy** `F_m = ‖x_{m+1}‖² − ⟨x_{m+1}, A x_m⟩ + q‖x_m‖²` satisfies `F_{m+1} = q·F_m`, `F₀ = q‖w‖²`
     (`Ram.energy`, by self-adjointness only);
   * `F_m = ‖x_{m+1} − ½A x_m‖² + q‖x_m‖² − ¼‖A x_m‖²`, so on `1⊥` the Ramanujan form gives

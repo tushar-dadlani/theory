@@ -1,9 +1,9 @@
 /-
   TDLean.PureReal.CPigeon308 -- **H357: choosing a height away from finitely many roots, with no axioms at all** (the
   parts of `TDLean.Constructive.CxPigeon`, `CxPolyLine`, `CxPigData` and `CxPolyPt` that the Hurwitz chain uses): a
-  list of length `≤ B` misses some `i ≤ B` (`C.exists_not_mem`), splitting a root product by a filter
-  (`C.prodLin_filter`), rounding (`C.qround_far`), the height pigeonhole (`C.height_pigeon`), its data form
-  (`C.dpig`), and the polynomial bounds on a line (`C.poly_pt`). The list lemmas are proved by structural recursion
+  list of length `≤ B` misses some `i ≤ B` (`C.pg_kill`), splitting a root product by a filter
+  (`C.prodLin_filter`), rounding and uniqueness (`C.pg_unique`), the height pigeonhole (`C.pgFind_spec`), its data form
+  (`C.dpig_spec`), and the polynomial bounds on a line (`C.poly_pt`). The list lemmas are proved by structural recursion
   (`List.mem_filter` and `List.length_filter_le` carry `propext`).
 
   Guards: `TDLean/Audit/PureRealWave457.lean` (every headline: "does not depend on any axioms").

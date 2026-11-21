@@ -9,7 +9,7 @@
     `(q+1)`-regular symmetric non-bipartite graph this says that every nontrivial adjacency eigenvalue has
     `|λ| ≤ 2√q`. (For a bipartite graph the sign vector has `‖Av‖² = (q+1)²‖v‖²`, so the predicate fails: bipartite
     graphs are excluded by the statement itself, and no certificate can pass for them.)
-  * `Ram.qf M v = vᵀMv` for an integer matrix (rows as lists) and a rational vector. `Ram.qf_build`: for
+  * `Ram.qf M v = vᵀMv` for an integer matrix (rows as lists) and a rational vector. `Ram.qf_ramM`: for
     `M = c·11ᵀ + 4q·I − AᵀA` (`Ram.ramM`, built by rank-one updates) `vᵀMv = c(Σv)² + 4q‖v‖² − ‖Av‖²`.
   * **`Ram.psdChk`**: fraction-free Gaussian elimination (Bareiss) of a symmetric integer matrix, every division
     verified by a multiplication (`Ram.schurRows`), pivots `> 0` (or a zero pivot with a zero row). **`Ram.psd_sound`**:

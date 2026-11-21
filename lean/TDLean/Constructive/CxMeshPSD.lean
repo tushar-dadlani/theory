@@ -12,7 +12,7 @@
     along good heights (W922).
 
   Meaning: Weil's functional is positive on the lattice splines `Σ_{j<N} c_j·hat(· − j)` (support `N + 1`) for
-  `N = 3, 4`, unconditionally — a finite-dimensional positivity statement implied by RH to height 308. It is not an
+  `N = 3, 4`, unconditionally — a finite-dimensional positivity statement (expected, heuristically and not proved, to follow from RH to height 308). It is not an
   RH-equivalent index: “PSD at one fixed mesh for all `N` ⇒ RH” is conjecture H1′ of move 16, open; only the dyadic
   family is RH-equivalent and its converse is Weil's criterion, open in the tower. RH stays open.
 
