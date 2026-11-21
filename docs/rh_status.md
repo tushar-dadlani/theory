@@ -1448,3 +1448,6 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   ≤ M·k!/3^{k+1}, a constructive Landau sum, holomorphy and a Taylor expansion of the Laplace transform, a local
   identity at rational points extended by density and chains, Grönwall, `rh_of_nozero`. A reformulation (Yoshida's
   odd-positivity criterion in smoothed Landau form); RH stays open.
+- *H1 in Lean (W1124–W1129, 2026-11-21):* `rh_mesh_psd` (RH ⇒ every fixed-mesh section PSD, d = 1), the entries
+  q(0)…q(3) certified, the explicit-formula meaning of each section, and certified rungs `mesh_psd3` (≥ 10⁻⁴|c|²) and
+  `mesh_psd4` (≥ 3·10⁻⁵|c|²). H1′ (the converse) stays a conjecture.
