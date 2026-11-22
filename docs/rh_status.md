@@ -1663,3 +1663,13 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   go negative individually; true characters never did (0 of ≈ 4000, consistent with GRH). Single L-functions are
   tight from σ ≈ 1, like ζ. Averaging discards each function's prime terms rather than repairing them, so it says
   nothing about any single L-function or ζ. Proposed certifiable statement S1 (7–11 waves), not started.
+
+### Move 21. Families of L-functions (started 2026-11-22)
+
+- *Goal (owner):* use families to shrink the problem space. *Family track (W1290–W1295, unconditional, arithmetic side):*
+  the explicit-formula functional averaged over the nontrivial characters mod q is ≥ [log(q/π) + αψ(¼) + βψ(¾) − 2E]‖f‖²
+  (`fam_F1`, every q and f ∈ PWL(a)), with 2E ≤ 8√N log N/(q−2); instances: q ≥ 10007 gives ≥ 1.5‖f‖² on PWL(6)
+  (`fam_inst6`). Next: characters as data, per-member functionals, and a count of members below δ‖f‖² (F2).
+  *L-function layer (`CxLch*`, W1330+):* periodic L-functions continued into the strip, Euler product, functional
+  equation, explicit formula, toward a first zero-density statement for the family mod q — planned. None of this is
+  about ζ alone (a family of size 1, conductor 1, with no slack); RH and GRH stay open.
