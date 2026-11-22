@@ -2055,6 +2055,8 @@ import TDLean.PureReal.CRExprDeriv308
 import TDLean.PureReal.CThreeFourOne308
 import TDLean.PureReal.CEulerProd308
 import TDLean.PureReal.CZetaLineEP308
+import TDLean.PureReal.PCurveFlowPos
+import TDLean.PureReal.PCurveFlow
 import TDLean.PureReal.PHasse
 import TDLean.PureReal.PManinInitBez
 import TDLean.PureReal.PManinInitDeg
@@ -4104,6 +4106,8 @@ import TDLean.Audit.PureRealWave595
 import TDLean.Audit.PureRealWave596
 import TDLean.Audit.PureRealWave597
 import TDLean.Audit.PureRealWave598
+import TDLean.Audit.PureRealWave599
+import TDLean.Audit.PureRealWave600
 import TDLean.Audit.PureRealWave484
 import TDLean.Audit.PureRealWave485
 import TDLean.Audit.ConstructiveWave282
