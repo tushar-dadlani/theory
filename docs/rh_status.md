@@ -1625,4 +1625,12 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   archimedean negative space (≈ 2 log X) and the near-null space of the full form (≈ 2X, the zero-count excess). The
   curve control shows the same drop-one fragility for any degenerate positive form, so that part is not ζ-specific;
   what is ζ-specific is a growing archimedean deficit and a near-null space growing like 2X with no finite cohomology.
-  Certifiable next: ν_∅ ≥ 4a − 1 at quarter-integer supports up to 4 (5–8 waves).
+  *Certified (W1240–W1249):* for a = 1/2, 3/4, …, 4 the archimedean form is negative definite on an explicit
+  (4a − 1)-dimensional subspace of PWL(a) (`arch_negdim_a*`), so fewer than 4a − 1 rational linear constraints never
+  force W_∞ ≥ 0 (`arch_cons_a*`), and three moment conditions do not suffice at a = 1 (`arch_mom_neg`).
+- *Axis C formalised (W1270–W1275, reformulations):* RH ⇔ q grows subexponentially (`rh_iff_window_subexp`, P_½ one-sided)
+  ⇔ its mean square grows subexponentially (`rh_iff_window_L2`, also the weighted form `rh_iff_window_L2w`); under RH
+  |q(u)| ≤ q(0) (`rh_qshift_ge`).
+- *Heat flow (de Bruijn, Λ ≤ ½; unconditional, about the deformed H_t, not ζ):* part A, the polynomial strip lemma, done
+  (W1210–W1212: `dbn_step`, `dbn_iter`, `dbn_iter_mono`); parts B–E (H_t in moment form, Rademacher form of e^{−tD²},
+  polynomial models of Ξ with roots in a strip without the Hadamard product, assembly) in progress.
