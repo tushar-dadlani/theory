@@ -1633,4 +1633,9 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   |q(u)| ≤ q(0) (`rh_qshift_ge`).
 - *Heat flow (de Bruijn, Λ ≤ ½; unconditional, about the deformed H_t, not ζ):* part A, the polynomial strip lemma, done
   (W1210–W1212: `dbn_step`, `dbn_iter`, `dbn_iter_mono`); parts B–E (H_t in moment form, Rademacher form of e^{−tD²},
-  polynomial models of Ξ with roots in a strip without the Hadamard product, assembly) in progress.
+  polynomial models of Ξ with roots in a strip without the Hadamard product, assembly) DONE W1213–W1227:
+  **`dbn_mono : ½ ≤ t → HMono t`** (de Bruijn 1950, Λ ≤ ½, monotonicity form; |H_t|² nondecreasing in (Im z)²), with
+  `dbn_H0` (H_0 = Ξ(z/2)/8). The first infinite positive flow attached to ζ's kernel proved unconditionally; ζ itself
+  is t = 0, and Λ ≤ 0 is RH (open; Rodgers–Tao: Λ ≥ 0). Zero form `dbn_real` (identity-theorem step) not done.
+  Numerics (heatflow_memo.md): smoothing to t = ½ buys only a factor 1.4–3 in section margins; for t < 0 sections
+  fail abruptly at span ≈ 4.2|t|^{−0.62}.
