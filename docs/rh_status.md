@@ -1639,3 +1639,12 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   is t = 0, and Λ ≤ 0 is RH (open; Rodgers–Tao: Λ ≥ 0). Zero form `dbn_real` (identity-theorem step) not done.
   Numerics (heatflow_memo.md): smoothing to t = ½ buys only a factor 1.4–3 in section margins; for t < 0 sections
   fail abruptly at span ≈ 4.2|t|^{−0.62}.
+- *Commutant search (memo /home/dev/pureport/port308/commute_memo.md, numerics + an elementary lemma):* does the
+  Weil form on PWL(a) commute with a second-order differential operator, as Slepian–Pollak's kernel commutes with the
+  prolate operator? **No.** Once 2a > log 2 a prime-power shift forces p(y + log n) = p(y), so no polynomial
+  −∂(p∂) + q commutes with any form containing a prime (ζ, W_S, DH) except scalars (paper lemma, not refereed). The
+  apparently tiny banded commutators for full ζ come from its ≈ 2X near-null degeneracy (rank-spectrum test), not
+  from structure; ζ is no better than DH or fake-prime controls. What survives is generic: the archimedean negative
+  space is ≈ the first ν prolate functions at c = t₀ ≈ 2π (overlap ≈ 0.98–0.99), moving with the conductor, with no
+  Euler-product content; primes destroy the alignment. Verdict: this class of strategies is ruled out in log variables
+  (Connes–Moscovici's prolate operator lives in the additive variable and is not contradicted).
