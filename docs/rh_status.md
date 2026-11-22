@@ -1597,3 +1597,13 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   `ZMod.LFunction`): the coefficient vector is a DFT eigenvector and the DH functional equation holds (`dh_fe`,
   `dhLam_fe`), with the same coefficients. Caveats: the archimedean closed form is used as a definition; the explicit
   formula for DH and the bridge between the two κ's are not formalised; shifts are rational. Says nothing about ζ.
+
+### Move 20. Narrowing the structure (started 2026-11-22)
+
+- *Goal (owner):* narrow what forces Weil positivity, along three axes. (A) Axioms, by controls: the negative control
+  (DH, move 19) is done; the positive control is the lattice Weil flow of an elliptic curve over 𝔽_p — positive iff
+  a² ≤ 4p, hence always positive by Hasse (move 12), of rank 2 — bracketing ζ between a provably positive and a provably
+  negative example. (B) Local data: a "negative budget" ledger — how many negative directions the archimedean form has
+  at support a, and how many each prime power removes (numerics, then certifiable rungs). (C) Pseudorandomness: which
+  property of the primes the window form needs, compared with random multiplicative models and the parity barrier
+  (memo with numerics). None of this proves RH; each narrows what a proof must explain.
