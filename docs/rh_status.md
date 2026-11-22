@@ -1592,3 +1592,8 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   functional equation via Mathlib's `ZMod.LFunction`. A control on a function known to violate its own RH: it shows the
   positivity criterion is a real constraint not implied by the functional equation; it says nothing about ζ. RH stays
   open.
+- *Status (2026-11-22): DONE (W1188–W1199, Audit/BridgeDH).* **`dh_wflow_neg`**: ⟨F, F⟩_DH ≤ −1.3·10⁸ (Lean units) for an
+  explicit 109-shift vector, certified from the coefficients of −f′/f for n ≤ 148; `dh_not_pos`. In Audit (Mathlib's
+  `ZMod.LFunction`): the coefficient vector is a DFT eigenvector and the DH functional equation holds (`dh_fe`,
+  `dhLam_fe`), with the same coefficients. Caveats: the archimedean closed form is used as a definition; the explicit
+  formula for DH and the bridge between the two κ's are not formalised; shifts are rational. Says nothing about ζ.
