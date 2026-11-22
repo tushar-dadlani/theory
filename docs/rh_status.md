@@ -1607,3 +1607,13 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   at support a, and how many each prime power removes (numerics, then certifiable rungs). (C) Pseudorandomness: which
   property of the primes the window form needs, compared with random multiplicative models and the parity barrier
   (memo with numerics). None of this proves RH; each narrows what a proof must explain.
+- *Axis A done (PureReal H499–H500):* the curve Weil flow is the binary form 2(U² + aUV + pV²) (rank 2), positive ⇔ a² ≤ 4p,
+  hence always positive by Hasse (`curve_flow_pos`) — the positive bracket to the DH control.
+- *Axis C done (memo /home/dev/pureport/port308/random_memo.md):* the minimal pseudorandomness property is P_½ — the primes
+  cancel in every window at least as well as an independent random model, up to x^ε (one-sided, or in mean square);
+  RH ⇔ P_½ ⇔ bounded window error (P₀). Random models (Cramér, random Euler products) satisfy P_½ almost surely but not
+  P₀; for ζ the stronger rigidity P₀ follows from the discrete spectrum (explicit formula + Landau), not from randomness.
+  Numerics (u ≤ 16): ζ's window error is far below random and matches the zero-sum prediction to 0.1–1%; the Möbius
+  windows match the random-multiplicative variance (the Gonek–Hejhal constant). Not a correlation property in any
+  known sense (Hardy–Littlewood errors would also have to cancel across shifts). In reach: random models, averages over
+  characters, exp(−c u^{3/5}) relative precision; blocked by parity: sieve-only routes; the gap stays exponential.
