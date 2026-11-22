@@ -1648,3 +1648,10 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   space is ≈ the first ν prolate functions at c = t₀ ≈ 2π (overlap ≈ 0.98–0.99), moving with the conductor, with no
   Euler-product content; primes destroy the alignment. Verdict: this class of strategies is ruled out in log variables
   (Connes–Moscovici's prolate operator lives in the additive variable and is not contradicted).
+- *Near-null space described (memo /home/dev/pureport/port308/nearnull_memo.md, numerics; not new in substance):* the
+  ≈ 2X near-flat directions are exactly (cos² ≈ 0.999–1.000) the restrictions to [−a, a] of Eφ(x) = Σ n^{−½}φ(x + log n)
+  with small tail — the log-variable form of Connes–Consani's map ℰ (arXiv 2106.01715). Since (Eφ)^ = φ̂·ζ(½ − it), the
+  form vanishes on Eφ exactly; the small eigenvalues are aliasing errors of the tail. Count 2(X − 1) (DH: 2(X − 1)/5,
+  predicted and observed); zero side: f̂ ≈ 0 at the zeros up to 2πX (Gram points fail, so positions matter);
+  ζ-specific in depth (weight noise ε raises it like ε²). It explains why the eigenvalues are small, not their sign:
+  RH on PWL(a) becomes a Schur complement involving the infinite-dimensional complement, with no per-prime structure.
