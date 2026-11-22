@@ -1617,3 +1617,12 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   windows match the random-multiplicative variance (the Gonek–Hejhal constant). Not a correlation property in any
   known sense (Hardy–Littlewood errors would also have to cancel across shifts). In reach: random models, averages over
   characters, exp(−c u^{3/5}) relative precision; blocked by parity: sieve-only routes; the gap stays exponential.
+- *Axis B done (memo /home/dev/pureport/port308/budget_memo.md, numerics):* the archimedean form alone has
+  ν_∅(a) = ⌊4a − 0.44⌋ negative directions on PWL(a) (≈ 2 log X, X = e^{2a}: one per sector per factor e — the
+  smoothed zero density log(t/2π) is negative below 2π). The full form has none, but there is **no per-prime ledger**:
+  partial prime sets increase the count (to ≈ 0.7X), dropping any single prime power leaves ≈ 0.7X negative
+  directions, and a 0.1% change of one weight already breaks positivity. The meaningful finite objects are global: the
+  archimedean negative space (≈ 2 log X) and the near-null space of the full form (≈ 2X, the zero-count excess). The
+  curve control shows the same drop-one fragility for any degenerate positive form, so that part is not ζ-specific;
+  what is ζ-specific is a growing archimedean deficit and a near-null space growing like 2X with no finite cohomology.
+  Certifiable next: ν_∅ ≥ 4a − 1 at quarter-integer supports up to 4 (5–8 waves).
