@@ -1655,3 +1655,11 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   predicted and observed); zero side: f̂ ≈ 0 at the zeros up to 2πX (Gram points fail, so positions matter);
   ζ-specific in depth (weight noise ε raises it like ε²). It explains why the eigenvalues are small, not their sign:
   RH on PWL(a) becomes a Schur complement involving the infinite-dimensional complement, with no per-prime structure.
+- *Family averages (memo /home/dev/pureport/port308/family_memo.md, numerics + an elementary theorem on paper):* the
+  Weil functional averaged over the nontrivial characters mod a prime q is ≥ (log(q/8πe^γ) − O(a e^a/q))‖f‖² for
+  support up to σ = 2a/log q → 2 (the positivity reading of Hughes–Rudnick; numerically ≈ 0.5–0.78·log q, past σ = 2).
+  The slack is the conductor term log q, merely shielded from the prime terms by orthogonality: fake families
+  (additive characters, random phases, random multiplicative functions) have the same average, though their members
+  go negative individually; true characters never did (0 of ≈ 4000, consistent with GRH). Single L-functions are
+  tight from σ ≈ 1, like ζ. Averaging discards each function's prime terms rather than repairing them, so it says
+  nothing about any single L-function or ζ. Proposed certifiable statement S1 (7–11 waves), not started.
