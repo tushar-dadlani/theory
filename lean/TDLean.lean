@@ -3301,6 +3301,9 @@ import TDLean.Constructive.CxLchPer
 -- W1332: partial-sum approximation and polynomial growth in the strip (lch_approx, lch_grow); Move 21 L-function layer
 import TDLean.Constructive.CxLchGrow
 
+-- W1333: the Euler product for completely multiplicative coefficient data with a rate (lch_euler), and L(s, a) apart from 0 on Re s > 1 (lch_lower); Move 21 L-function layer
+import TDLean.Constructive.CxLchEuler
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5027,3 +5030,4 @@ import TDLean.Audit.ConstructiveWave1295
 import TDLean.Audit.ConstructiveWave1330
 import TDLean.Audit.ConstructiveWave1331
 import TDLean.Audit.ConstructiveWave1332
+import TDLean.Audit.ConstructiveWave1333
