@@ -1676,7 +1676,7 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   Re s > 1); characters mod q as data DONE W1334 (`LchChar`; `lchChar_euler`/`lchChar_lower` for L(s, χ)
   defined on Re s > 0; real characters mod 3, 4, 5, 7, 8 by `decide`); functional equation started: twisted Poisson summation
   DONE W1335–W1337 (`poissonT`, rational x and shift); Gauss sums of character tables W1338; theta transformation for even
-  characters at rational x DONE W1339–W1341 (`theta_char`: θ_v(x) = τ A(x) θ*_v(x); instances mod 5, 8); next: real x
-  and A(x) = x^{−1/2}, the Mellin fold (functional equation of L(s, χ) for even χ), |τ|² = N, odd characters; then explicit formula, toward a first zero-density statement for the family
+  characters at rational x DONE W1339–W1341 (`theta_char`: θ_v(x) = τ A(x) θ*_v(x); instances mod 5, 8); at real
+  points DONE W1342–W1343 (`theta_chi_real`: y Ψ_w(y²/N²) = τ Ψ_w(1/y²), A(r²) = 1/r); next: the Mellin fold (functional equation of L(s, χ) for even χ), |τ|² = N, odd characters; then explicit formula, toward a first zero-density statement for the family
   mod q — planned. None of this is
   about ζ alone (a family of size 1, conductor 1, with no slack); RH and GRH stay open.

@@ -3328,6 +3328,12 @@ import TDLean.Constructive.CxThChi1
 -- W1341: the theta transformation for an even character at rational x, theta_v = tau A theta*_v (theta_char; instances mod 5 and 8); Move 21 L-function layer
 import TDLean.Constructive.CxThChi2
 
+-- W1342: weighted Psi of a character, continuity (psiw_close), rational identity r Psi_w(r^2/N^2) = tau Psi_w(1/r^2) (theta_chi_rat); Move 21 L-function layer
+import TDLean.Constructive.CxThChi3
+
+-- W1343: theta transformation of an even character at real y, y Psi_w(y^2/N^2) = tau Psi_w(1/y^2) (theta_chi_real); Move 21 L-function layer
+import TDLean.Constructive.CxThChi4
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5063,3 +5069,5 @@ import TDLean.Audit.ConstructiveWave1338
 import TDLean.Audit.ConstructiveWave1339
 import TDLean.Audit.ConstructiveWave1340
 import TDLean.Audit.ConstructiveWave1341
+import TDLean.Audit.ConstructiveWave1342
+import TDLean.Audit.ConstructiveWave1343
