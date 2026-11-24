@@ -3349,6 +3349,12 @@ import TDLean.Constructive.CxLMellin4
 -- W1348: Root number sign and functional equation of L(s,chi)
 import TDLean.Constructive.CxLMellin5
 
+-- W1349: Lambda(s,chi) is entire
+import TDLean.Constructive.CxLMellin6
+
+-- W1350: Gauss sign tau = +sqrt N for N = 5, 8
+import TDLean.Constructive.CxLMellin7
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5091,3 +5097,5 @@ import TDLean.Audit.ConstructiveWave1345
 import TDLean.Audit.ConstructiveWave1346
 import TDLean.Audit.ConstructiveWave1347
 import TDLean.Audit.ConstructiveWave1348
+import TDLean.Audit.ConstructiveWave1349
+import TDLean.Audit.ConstructiveWave1350

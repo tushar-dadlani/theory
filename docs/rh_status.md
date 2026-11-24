@@ -1681,7 +1681,9 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   characters DONE W1344–W1348 (`mellin_psiw_N`: ∫_ℝ e^{wu}Ψ(e^u/N) du = N^w π^{−w}Γ(w)L(2w, χ); `fe_mellin_chi`: = I(w) + ε I(1/2 − w)
   with I(v) = ∫_0^∞ e^{vu}Ψ(e^u/N) du defined for every v, ε = τ/√N; `eps_one`: ε² = 1, i.e. τ² = N, by the theta
   transformation applied twice and Ψ(1) apart from 0; **`LamChi_fe`: Λ(s, χ) = ε Λ(1 − s, χ)** for the continuation
-  Λ(w) = I(w) + ε I(1/2 − w), s = 2w; instances mod 5 and 8; holomorphy of I(v) not yet proved, sign ε = +1 not
-  determined); next: odd characters, holomorphy of Λ(s, χ), then explicit formula, toward a first zero-density statement for the family
+  Λ(w) = I(w) + ε I(1/2 − w), s = 2w; instances mod 5 and 8); Λ(s, χ) entire DONE W1349 (`LamChi_holo`: I(v) holomorphic on every disk);
+  root number ε = 1 whenever Ψ(1/N) is apart from 0 DONE W1350 (`eps_eq_one`, from the theta transformation at its
+  fixed point u = 0), so τ = +√N and Λ(1 − s, χ) = Λ(s, χ) for χ mod 5 and 8 (`LamChi_fe_one_chi5`/`_chi8a`;
+  Ψ(1/N) apart from 0 by exact Taylor certificates); the general sign theorem not proved; next: odd characters, then explicit formula, toward a first zero-density statement for the family
   mod q — planned. None of this is
   about ζ alone (a family of size 1, conductor 1, with no slack); RH and GRH stay open.
