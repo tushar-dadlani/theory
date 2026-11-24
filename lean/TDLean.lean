@@ -3292,6 +3292,15 @@ import TDLean.Factor.PureRedheffer
 -- the Redheffer determinant in the Constructive tower: det R_N = M(N) over the integers, its unconditional bound, and RH as a growth bound on the determinant (a reformulation)
 import TDLean.Constructive.CxRedheffer
 
+-- W1330: Dirichlet series with coefficient data continued by Abel summation (lchL, lch_abel, lchL_eq); Move 21 L-function layer
+import TDLean.Constructive.CxLchDef
+
+-- W1331: L(s, a) for periodic coefficient data on Re s > 0 (lch_per_psb, lchL0, lchP, lchP_eq); Move 21 L-function layer
+import TDLean.Constructive.CxLchPer
+
+-- W1332: partial-sum approximation and polynomial growth in the strip (lch_approx, lch_grow); Move 21 L-function layer
+import TDLean.Constructive.CxLchGrow
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5015,3 +5024,6 @@ import TDLean.Audit.ConstructiveWave1292
 import TDLean.Audit.ConstructiveWave1293
 import TDLean.Audit.ConstructiveWave1294
 import TDLean.Audit.ConstructiveWave1295
+import TDLean.Audit.ConstructiveWave1330
+import TDLean.Audit.ConstructiveWave1331
+import TDLean.Audit.ConstructiveWave1332

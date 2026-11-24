@@ -1670,6 +1670,8 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   the explicit-formula functional averaged over the nontrivial characters mod q is ≥ [log(q/π) + αψ(¼) + βψ(¾) − 2E]‖f‖²
   (`fam_F1`, every q and f ∈ PWL(a)), with 2E ≤ 8√N log N/(q−2); instances: q ≥ 10007 gives ≥ 1.5‖f‖² on PWL(6)
   (`fam_inst6`). Next: characters as data, per-member functionals, and a count of members below δ‖f‖² (F2).
-  *L-function layer (`CxLch*`, W1330+):* periodic L-functions continued into the strip, Euler product, functional
-  equation, explicit formula, toward a first zero-density statement for the family mod q — planned. None of this is
+  *L-function layer (`CxLch*`, W1330+):* periodic L-functions continued into the strip DONE W1330–W1332
+  (`lchL0`/`lchP`: L(s, a) on Re s > 0 for periodic data, `lch_approx`, `lch_grow`: ‖L‖ ≪ q|s|/σ); next: Euler
+  product for characters, functional equation, explicit formula, toward a first zero-density statement for the family
+  mod q — planned. None of this is
   about ζ alone (a family of size 1, conductor 1, with no slack); RH and GRH stay open.
