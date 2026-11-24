@@ -3316,6 +3316,9 @@ import TDLean.Constructive.CxTwP2
 -- W1337: twisted Poisson summation for the Gaussian, sum e^{-pi x (n+a)^2} = A sum e(ma) e^{-pi m^2/x} (poissonT); Move 21 L-function layer
 import TDLean.Constructive.CxTwP3
 
+-- W1338: Gauss sums of separable character tables, G(m) = v(m mod q) tau (gauss_table), instances mod 5 and 8 by decide; Move 21 L-function layer
+import TDLean.Constructive.CxGaussSum
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5047,3 +5050,4 @@ import TDLean.Audit.ConstructiveWave1334
 import TDLean.Audit.ConstructiveWave1335
 import TDLean.Audit.ConstructiveWave1336
 import TDLean.Audit.ConstructiveWave1337
+import TDLean.Audit.ConstructiveWave1338
