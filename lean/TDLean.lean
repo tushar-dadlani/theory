@@ -3319,6 +3319,15 @@ import TDLean.Constructive.CxTwP3
 -- W1338: Gauss sums of separable character tables, G(m) = v(m mod q) tau (gauss_table), instances mod 5 and 8 by decide; Move 21 L-function layer
 import TDLean.Constructive.CxGaussSum
 
+-- W1339: regrouping a dominated series by residue classes (dLim_regroup); Move 21 L-function layer
+import TDLean.Constructive.CxRegroup
+
+-- W1340: tools for character theta functions, rescaled Gaussians (gG_resR, gG_resL), finite sums of series (esum_dLim); Move 21 L-function layer
+import TDLean.Constructive.CxThChi1
+
+-- W1341: the theta transformation for an even character at rational x, theta_v = tau A theta*_v (theta_char; instances mod 5 and 8); Move 21 L-function layer
+import TDLean.Constructive.CxThChi2
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5051,3 +5060,6 @@ import TDLean.Audit.ConstructiveWave1335
 import TDLean.Audit.ConstructiveWave1336
 import TDLean.Audit.ConstructiveWave1337
 import TDLean.Audit.ConstructiveWave1338
+import TDLean.Audit.ConstructiveWave1339
+import TDLean.Audit.ConstructiveWave1340
+import TDLean.Audit.ConstructiveWave1341
