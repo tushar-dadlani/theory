@@ -3304,6 +3304,9 @@ import TDLean.Constructive.CxLchGrow
 -- W1333: the Euler product for completely multiplicative coefficient data with a rate (lch_euler), and L(s, a) apart from 0 on Re s > 1 (lch_lower); Move 21 L-function layer
 import TDLean.Constructive.CxLchEuler
 
+-- W1334: Dirichlet characters as data (LchChar, chZ_char, instances mod 3, 4, 5, 7, 8); L(s, chi) on Re s > 0 meets its Euler product (lchChar_euler, lchChar_lower); Move 21 L-function layer
+import TDLean.Constructive.CxLchChar
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5031,3 +5034,4 @@ import TDLean.Audit.ConstructiveWave1330
 import TDLean.Audit.ConstructiveWave1331
 import TDLean.Audit.ConstructiveWave1332
 import TDLean.Audit.ConstructiveWave1333
+import TDLean.Audit.ConstructiveWave1334
