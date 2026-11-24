@@ -1677,6 +1677,11 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   defined on Re s > 0; real characters mod 3, 4, 5, 7, 8 by `decide`); functional equation started: twisted Poisson summation
   DONE W1335–W1337 (`poissonT`, rational x and shift); Gauss sums of character tables W1338; theta transformation for even
   characters at rational x DONE W1339–W1341 (`theta_char`: θ_v(x) = τ A(x) θ*_v(x); instances mod 5, 8); at real
-  points DONE W1342–W1343 (`theta_chi_real`: y Ψ_w(y²/N²) = τ Ψ_w(1/y²), A(r²) = 1/r); next: the Mellin fold (functional equation of L(s, χ) for even χ), |τ|² = N, odd characters; then explicit formula, toward a first zero-density statement for the family
+  points DONE W1342–W1343 (`theta_chi_real`: y Ψ_w(y²/N²) = τ Ψ_w(1/y²), A(r²) = 1/r); functional equation for even real
+  characters DONE W1344–W1348 (`mellin_psiw_N`: ∫_ℝ e^{wu}Ψ(e^u/N) du = N^w π^{−w}Γ(w)L(2w, χ); `fe_mellin_chi`: = I(w) + ε I(1/2 − w)
+  with I(v) = ∫_0^∞ e^{vu}Ψ(e^u/N) du defined for every v, ε = τ/√N; `eps_one`: ε² = 1, i.e. τ² = N, by the theta
+  transformation applied twice and Ψ(1) apart from 0; **`LamChi_fe`: Λ(s, χ) = ε Λ(1 − s, χ)** for the continuation
+  Λ(w) = I(w) + ε I(1/2 − w), s = 2w; instances mod 5 and 8; holomorphy of I(v) not yet proved, sign ε = +1 not
+  determined); next: odd characters, holomorphy of Λ(s, χ), then explicit formula, toward a first zero-density statement for the family
   mod q — planned. None of this is
   about ζ alone (a family of size 1, conductor 1, with no slack); RH and GRH stay open.

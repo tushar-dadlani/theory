@@ -3334,6 +3334,21 @@ import TDLean.Constructive.CxThChi3
 -- W1343: theta transformation of an even character at real y, y Psi_w(y^2/N^2) = tau Psi_w(1/y^2) (theta_chi_real); Move 21 L-function layer
 import TDLean.Constructive.CxThChi4
 
+-- W1344: Mellin transform of a twisted theta series
+import TDLean.Constructive.CxLMellin1
+
+-- W1345: Half-line integrands at scale 1/N
+import TDLean.Constructive.CxLMellin2
+
+-- W1346: Folded Mellin transform of an even character
+import TDLean.Constructive.CxLMellin3
+
+-- W1347: Functional equation up to the root number
+import TDLean.Constructive.CxLMellin4
+
+-- W1348: Root number sign and functional equation of L(s,chi)
+import TDLean.Constructive.CxLMellin5
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5071,3 +5086,8 @@ import TDLean.Audit.ConstructiveWave1340
 import TDLean.Audit.ConstructiveWave1341
 import TDLean.Audit.ConstructiveWave1342
 import TDLean.Audit.ConstructiveWave1343
+import TDLean.Audit.ConstructiveWave1344
+import TDLean.Audit.ConstructiveWave1345
+import TDLean.Audit.ConstructiveWave1346
+import TDLean.Audit.ConstructiveWave1347
+import TDLean.Audit.ConstructiveWave1348
