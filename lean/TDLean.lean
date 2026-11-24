@@ -3307,6 +3307,15 @@ import TDLean.Constructive.CxLchEuler
 -- W1334: Dirichlet characters as data (LchChar, chZ_char, instances mod 3, 4, 5, 7, 8); L(s, chi) on Re s > 0 meets its Euler product (lchChar_euler, lchChar_lower); Move 21 L-function layer
 import TDLean.Constructive.CxLchChar
 
+-- W1335: twisted Poisson part 1, the twisted double sums S^a_M within 8K of M W_a (twS_close'); Move 21 L-function layer
+import TDLean.Constructive.CxTwP1
+
+-- W1336: twisted Poisson part 2, periodizations are periodic (perH_per), the shifted Gaussian periodization and its Fourier coefficients (coefS, int_FKS); Move 21 L-function layer
+import TDLean.Constructive.CxTwP2
+
+-- W1337: twisted Poisson summation for the Gaussian, sum e^{-pi x (n+a)^2} = A sum e(ma) e^{-pi m^2/x} (poissonT); Move 21 L-function layer
+import TDLean.Constructive.CxTwP3
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5035,3 +5044,6 @@ import TDLean.Audit.ConstructiveWave1331
 import TDLean.Audit.ConstructiveWave1332
 import TDLean.Audit.ConstructiveWave1333
 import TDLean.Audit.ConstructiveWave1334
+import TDLean.Audit.ConstructiveWave1335
+import TDLean.Audit.ConstructiveWave1336
+import TDLean.Audit.ConstructiveWave1337

@@ -1674,6 +1674,8 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   (`lchL0`/`lchP`: L(s, a) on Re s > 0 for periodic data, `lch_approx`, `lch_grow`: ‖L‖ ≪ q|s|/σ); Euler product
   with a rate for completely multiplicative data DONE W1333 (`lch_euler`; `lch_lower`: L(s, a) apart from 0 on
   Re s > 1); characters mod q as data DONE W1334 (`LchChar`; `lchChar_euler`/`lchChar_lower` for L(s, χ)
-  defined on Re s > 0; real characters mod 3, 4, 5, 7, 8 by `decide`); next: Gauss sums and the functional equation, explicit formula, toward a first zero-density statement for the family
+  defined on Re s > 0; real characters mod 3, 4, 5, 7, 8 by `decide`); functional equation started: twisted Poisson summation
+  DONE W1335–W1337 (`poissonT`, rational x and shift); next: residue-class splitting and Gauss sums (theta
+  transformation for even characters), real x, the Mellin fold, odd characters; then explicit formula, toward a first zero-density statement for the family
   mod q — planned. None of this is
   about ζ alone (a family of size 1, conductor 1, with no slack); RH and GRH stay open.
