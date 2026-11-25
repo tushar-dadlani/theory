@@ -3445,6 +3445,9 @@ import TDLean.Constructive.CxLExpl11
 -- Uniform lower bound for Lambda on the edges
 import TDLean.Constructive.CxLExpl12
 
+-- Top edge from bottom edge
+import TDLean.Constructive.CxLExpl13
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5219,3 +5222,4 @@ import TDLean.Audit.ConstructiveWave1377
 import TDLean.Audit.ConstructiveWave1378
 import TDLean.Audit.ConstructiveWave1379
 import TDLean.Audit.ConstructiveWave1380
+import TDLean.Audit.ConstructiveWave1381
