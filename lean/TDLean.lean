@@ -3355,6 +3355,18 @@ import TDLean.Constructive.CxLMellin6
 -- W1350: Gauss sign tau = +sqrt N for N = 5, 8
 import TDLean.Constructive.CxLMellin7
 
+-- W1351: Gaussian second-order Taylor bounds
+import TDLean.Constructive.CxOddP1
+
+-- W1352: shift derivative of the Gaussian periodization
+import TDLean.Constructive.CxOddP2
+
+-- W1353: shift derivative of the twisted theta side
+import TDLean.Constructive.CxOddP3
+
+-- W1354: odd twisted Poisson summation
+import TDLean.Constructive.CxOddP4
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5099,3 +5111,7 @@ import TDLean.Audit.ConstructiveWave1347
 import TDLean.Audit.ConstructiveWave1348
 import TDLean.Audit.ConstructiveWave1349
 import TDLean.Audit.ConstructiveWave1350
+import TDLean.Audit.ConstructiveWave1351
+import TDLean.Audit.ConstructiveWave1352
+import TDLean.Audit.ConstructiveWave1353
+import TDLean.Audit.ConstructiveWave1354
