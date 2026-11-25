@@ -3373,6 +3373,27 @@ import TDLean.Constructive.CxOddT1
 -- W1356: theta transformation for odd characters
 import TDLean.Constructive.CxOddT2
 
+-- W1357: weighted odd Psi_1, continuity, rational odd theta in Psi_1 form
+import TDLean.Constructive.CxOddR1
+
+-- W1358: odd theta transformation at real points
+import TDLean.Constructive.CxOddR2
+
+-- W1359: Mellin transform of a weighted twisted theta series
+import TDLean.Constructive.CxOddM1
+
+-- W1360: half-line integrands of the weighted twisted theta series
+import TDLean.Constructive.CxOddM2
+
+-- W1361: folded Mellin transform of an odd character
+import TDLean.Constructive.CxOddM3
+
+-- W1362: functional equation and Gauss sign for odd characters mod 3, 4
+import TDLean.Constructive.CxOddM4
+
+-- W1363: Lambda(s, chi) entire for odd real characters
+import TDLean.Constructive.CxOddH
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5123,3 +5144,10 @@ import TDLean.Audit.ConstructiveWave1353
 import TDLean.Audit.ConstructiveWave1354
 import TDLean.Audit.ConstructiveWave1355
 import TDLean.Audit.ConstructiveWave1356
+import TDLean.Audit.ConstructiveWave1357
+import TDLean.Audit.ConstructiveWave1358
+import TDLean.Audit.ConstructiveWave1359
+import TDLean.Audit.ConstructiveWave1360
+import TDLean.Audit.ConstructiveWave1361
+import TDLean.Audit.ConstructiveWave1362
+import TDLean.Audit.ConstructiveWave1363
