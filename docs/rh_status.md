@@ -1707,6 +1707,10 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   `wFh_arithO`: the kernel integrand of ∮ h Λ′/Λ on the right half-plane in arithmetic form); planned: E5c the right edge as
   an integral of the arithmetic integrand (continuity and decay along the edge); E5 the explicit formula on one rectangle
   (zero side = right edge + reflected left edge + horizontal edges); E6 good heights for L(s, χ) (|L| bounded below
-  and L′/L bounded on horizontal lines, by the generic monic-model route of `holo_pt`/`far_logd`; the largest step);
+  and L′/L bounded on horizontal lines, by the generic monic-model route of `holo_pt`/`far_logd`; the largest step:
+  E6a DONE W1374, `holo_line_low`: for any holomorphic F with |F(z₀)| ≥ 1/(z+1), one of B + 1 heights carries
+  |F| ≥ 1/A along the whole line in the rescaled window; E6b DONE W1375, `holo_line2`: on that line the monic model's
+  root sum obeys Landau's bound and every root is separated from the line; E6c next, F′/F bounded on the line via
+  the model's derivative error and `logd_line_bd`; E6d instantiate for Λ(s, χ));
   E7 the limit form along good heights, toward a first zero-density statement for the family mod q. None of this is
   about ζ alone (a family of size 1, conductor 1, with no slack); RH and GRH stay open.

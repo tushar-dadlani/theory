@@ -3424,6 +3424,12 @@ import TDLean.Constructive.CxLExpl9
 -- W1373: the contour symmetry for odd real characters
 import TDLean.Constructive.CxLExpl10
 
+-- W1374: a lower bound along a whole line for any holomorphic function
+import TDLean.Constructive.CxGoodLine1
+
+-- W1375: a good line for the model of any holomorphic function
+import TDLean.Constructive.CxGoodLine2
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5191,3 +5197,5 @@ import TDLean.Audit.ConstructiveWave1370
 import TDLean.Audit.ConstructiveWave1371
 import TDLean.Audit.ConstructiveWave1372
 import TDLean.Audit.ConstructiveWave1373
+import TDLean.Audit.ConstructiveWave1374
+import TDLean.Audit.ConstructiveWave1375
