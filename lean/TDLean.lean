@@ -3430,6 +3430,12 @@ import TDLean.Constructive.CxGoodLine1
 -- W1375: a good line for the model of any holomorphic function
 import TDLean.Constructive.CxGoodLine2
 
+-- W1376: good lines for any holomorphic function: |G| >= 1/A and G'/G bounded
+import TDLean.Constructive.CxGoodLine3
+
+-- W1377: stretched entire functions and good lines for entire data
+import TDLean.Constructive.CxGoodLine4
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5199,3 +5205,5 @@ import TDLean.Audit.ConstructiveWave1372
 import TDLean.Audit.ConstructiveWave1373
 import TDLean.Audit.ConstructiveWave1374
 import TDLean.Audit.ConstructiveWave1375
+import TDLean.Audit.ConstructiveWave1376
+import TDLean.Audit.ConstructiveWave1377

@@ -1710,7 +1710,12 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   and L′/L bounded on horizontal lines, by the generic monic-model route of `holo_pt`/`far_logd`; the largest step:
   E6a DONE W1374, `holo_line_low`: for any holomorphic F with |F(z₀)| ≥ 1/(z+1), one of B + 1 heights carries
   |F| ≥ 1/A along the whole line in the rescaled window; E6b DONE W1375, `holo_line2`: on that line the monic model's
-  root sum obeys Landau's bound and every root is separated from the line; E6c next, F′/F bounded on the line via
-  the model's derivative error and `logd_line_bd`; E6d instantiate for Λ(s, χ));
+  root sum obeys Landau's bound and every root is separated from the line; E6c DONE W1376, `holo_logd_line`: on that line
+  |G| ≥ 1/A and ‖G′/G‖ ≤ 2(32 + q) + q with q the Landau bound, via the model's derivative error (`deriv_err_pt`,
+  chain rule `affDc`) and `logd_line_bd`, the factor 1/A cancelling; E6d-i DONE W1377, `Ent.aff`, `ent_logd_line`:
+  the same for any entire data at any scale, by stretching u ↦ F(z₀ + Lu) first (the bare window has radius ≈ 1/70,
+  a contour edge crosses the strip); E6d-ii next, instantiate for Λ(s, χ) with the centre at Re w = 2 and L large
+  enough that one window covers the horizontal edge; note |Λ| ≈ e^{−πT/4} at the centre, so the zero budget B is
+  O(T) rather than the classical O(log T), which needs L(s, χ) itself);
   E7 the limit form along good heights, toward a first zero-density statement for the family mod q. None of this is
   about ζ alone (a family of size 1, conductor 1, with no slack); RH and GRH stay open.
