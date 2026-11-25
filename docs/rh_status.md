@@ -1699,7 +1699,8 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   on Re s > 1, twisted Λ ∗ 1 = log by `dmul_lim`); E3b DONE W1367 (`lch_hasDeriv`, `lamChi_logd_div`: −L′/L(s, χ) = Σ χ(n)Λ(n)n^{−s}
   on Re s > 1); E4 DONE W1368 (`lam_logd_arith`: Λ′/Λ(w) = log(N/π) + ψ(w) − 2Σ χ(n)Λ(n)n^{−2w} on Re w > ½ for even
   real χ, by the product rule and uniqueness of derivatives; instance mod 5; the apartness of e^{−wc}, Γ(w), L(2w, χ)
-  is still a hypothesis); planned: E4b discharge those apartness hypotheses, and the odd case; E5 the explicit formula on one rectangle
+  discharged in E4b DONE W1369, `lamE_apart`, `lam_logd_unc`: Λ(w) apart from 0 and the formula unconditional on
+  Re w > ½); planned: E4c the odd case; E5 the explicit formula on one rectangle
   (zero side = right edge + reflected left edge + horizontal edges); E6 good heights for L(s, χ) (|L| bounded below
   and L′/L bounded on horizontal lines, by the generic monic-model route of `holo_pt`/`far_logd`; the largest step);
   E7 the limit form along good heights, toward a first zero-density statement for the family mod q. None of this is

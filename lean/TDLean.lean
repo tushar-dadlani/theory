@@ -3409,6 +3409,9 @@ import TDLean.Constructive.CxLExpl4
 -- W1368: Lambda'/Lambda = log(N/pi) + psi(w) - 2 sum chi Lambda n^-2w on the right half-plane
 import TDLean.Constructive.CxLExpl5
 
+-- W1369: the right-edge formula for Lambda'/Lambda without apartness hypotheses
+import TDLean.Constructive.CxLExpl6
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5171,3 +5174,4 @@ import TDLean.Audit.ConstructiveWave1365
 import TDLean.Audit.ConstructiveWave1366
 import TDLean.Audit.ConstructiveWave1367
 import TDLean.Audit.ConstructiveWave1368
+import TDLean.Audit.ConstructiveWave1369
