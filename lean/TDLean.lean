@@ -3412,6 +3412,12 @@ import TDLean.Constructive.CxLExpl5
 -- W1369: the right-edge formula for Lambda'/Lambda without apartness hypotheses
 import TDLean.Constructive.CxLExpl6
 
+-- W1370: the right-edge formula for an odd real character
+import TDLean.Constructive.CxLExpl7
+
+-- W1371: the symmetry of the explicit-formula contour for L(s, chi)
+import TDLean.Constructive.CxLExpl8
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5175,3 +5181,5 @@ import TDLean.Audit.ConstructiveWave1366
 import TDLean.Audit.ConstructiveWave1367
 import TDLean.Audit.ConstructiveWave1368
 import TDLean.Audit.ConstructiveWave1369
+import TDLean.Audit.ConstructiveWave1370
+import TDLean.Audit.ConstructiveWave1371

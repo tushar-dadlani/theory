@@ -1700,7 +1700,10 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   on Re s > 1); E4 DONE W1368 (`lam_logd_arith`: Λ′/Λ(w) = log(N/π) + ψ(w) − 2Σ χ(n)Λ(n)n^{−2w} on Re w > ½ for even
   real χ, by the product rule and uniqueness of derivatives; instance mod 5; the apartness of e^{−wc}, Γ(w), L(2w, χ)
   discharged in E4b DONE W1369, `lamE_apart`, `lam_logd_unc`: Λ(w) apart from 0 and the formula unconditional on
-  Re w > ½); planned: E4c the odd case; E5 the explicit formula on one rectangle
+  Re w > ½); E4c DONE W1370 (`lamO_logd_unc`: the same for odd real χ with
+  L(2w − 1, χ), instance mod 3); E5a DONE W1371 (`windh_sym_lam`: ∮ h Λ′/Λ = 2·(bottom + right) on rectangles symmetric
+  about w = ¼, for even χ with ε = 1 and symmetric weights; instances mod 5, 8); planned: E5b the right edge in
+  arithmetic form inside the contour integral; E5 the explicit formula on one rectangle
   (zero side = right edge + reflected left edge + horizontal edges); E6 good heights for L(s, χ) (|L| bounded below
   and L′/L bounded on horizontal lines, by the generic monic-model route of `holo_pt`/`far_logd`; the largest step);
   E7 the limit form along good heights, toward a first zero-density statement for the family mod q. None of this is
