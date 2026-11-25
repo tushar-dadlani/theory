@@ -1719,5 +1719,5 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   stretched by L, one of B + 1 heights carries |Λ(s)| ≥ 1/A and (L/64)‖Λ′/Λ(s)‖ ≤ 2(32 + q) + q along the whole
   window |s − w₀| ≤ 9L/640; note |Λ| ≈ e^{−πT/4} at the centre, so the zero budget B is
   O(T) rather than the classical O(log T), which needs L(s, χ) itself);
-  E5c/E5 next on top of E6: the explicit formula on rectangles whose horizontal edges are good lines; E7 the limit form along good heights, toward a first zero-density statement for the family mod q. None of this is
+  E5 DONE W1379 (`expl_rect_lam`/`expl_rect_lamO`: 2πi Σ h(ρ) = 2·(∫_{bottom} + ∫_{right}) h Λ′/Λ on one rectangle symmetric about the centre of the functional equation, with |Λ| bounded below on the boundary; instances mod 5, 8, 3, 4); next E5c/E6e: the boundary lower bound from good lines (horizontal edges) and the half-plane of absolute convergence (right edge, reflected left edge), and the bottom edge bounded by length × sup|h| × sup|Λ′/Λ|; E7 the limit form along good heights, toward a first zero-density statement for the family mod q. None of this is
   about ζ alone (a family of size 1, conductor 1, with no slack); RH and GRH stay open.

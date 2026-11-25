@@ -3439,6 +3439,9 @@ import TDLean.Constructive.CxGoodLine4
 -- W1378: good lines for Lambda(s, chi)
 import TDLean.Constructive.CxGoodLine5
 
+-- Explicit formula on one symmetric rectangle
+import TDLean.Constructive.CxLExpl11
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5211,3 +5214,4 @@ import TDLean.Audit.ConstructiveWave1375
 import TDLean.Audit.ConstructiveWave1376
 import TDLean.Audit.ConstructiveWave1377
 import TDLean.Audit.ConstructiveWave1378
+import TDLean.Audit.ConstructiveWave1379
