@@ -3454,6 +3454,9 @@ import TDLean.Constructive.CxLExpl14
 -- Explicit formula with a good bottom edge
 import TDLean.Constructive.CxLExpl15
 
+-- Bottom edge of the explicit formula bounded
+import TDLean.Constructive.CxLExpl16
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5231,3 +5234,4 @@ import TDLean.Audit.ConstructiveWave1380
 import TDLean.Audit.ConstructiveWave1381
 import TDLean.Audit.ConstructiveWave1382
 import TDLean.Audit.ConstructiveWave1383
+import TDLean.Audit.ConstructiveWave1384
