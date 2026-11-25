@@ -3367,6 +3367,12 @@ import TDLean.Constructive.CxOddP3
 -- W1354: odd twisted Poisson summation
 import TDLean.Constructive.CxOddP4
 
+-- W1355: odd theta function regrouped
+import TDLean.Constructive.CxOddT1
+
+-- W1356: theta transformation for odd characters
+import TDLean.Constructive.CxOddT2
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5115,3 +5121,5 @@ import TDLean.Audit.ConstructiveWave1351
 import TDLean.Audit.ConstructiveWave1352
 import TDLean.Audit.ConstructiveWave1353
 import TDLean.Audit.ConstructiveWave1354
+import TDLean.Audit.ConstructiveWave1355
+import TDLean.Audit.ConstructiveWave1356

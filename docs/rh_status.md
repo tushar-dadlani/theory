@@ -1686,7 +1686,8 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   fixed point u = 0), so τ = +√N and Λ(1 − s, χ) = Λ(s, χ) for χ mod 5 and 8 (`LamChi_fe_one_chi5`/`_chi8a`;
   Ψ(1/N) apart from 0 by exact Taylor certificates); the general sign theorem not proved; odd characters started: twisted Poisson summation for u e^{−πxu²} DONE W1351–W1354
   (`poissonOdd`: Σ_n (n+a) e^{−πx(n+a)²} = −(iA/x) Σ_m m e(ma) e^{−πm²/x}, by differentiating `poissonT` in the shift
-  along rational steps with explicit second-order remainders); next: the odd theta transformation, its Mellin
-  transform and Λ(s, χ) for odd χ, then explicit formula, toward a first zero-density statement for the family
+  along rational steps with explicit second-order remainders); odd theta transformation at rational x DONE W1355–W1356
+  (`theta_oddC`: −2πx Σ v(n) n e^{−πxn²/N²} = N τ 2πi A(x) Σ v(m) m e^{−πm²/x}; instances mod 3, 4); next: real points,
+  the Mellin transform and Λ(s, χ) for odd χ, then explicit formula, toward a first zero-density statement for the family
   mod q — planned. None of this is
   about ζ alone (a family of size 1, conductor 1, with no slack); RH and GRH stay open.
