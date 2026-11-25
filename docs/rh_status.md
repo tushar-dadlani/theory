@@ -1696,9 +1696,10 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   its derivative; `windh_exact_lam`/`_lamO`: ∮ h Λ′/Λ = 2πi Σ h(ρ) on any rectangle with |Λ| bounded below on the
   boundary and a certified zero list); E2 DONE W1365 (`lamE_logd_fe`/`lamOE_logd_fe`: Λ′/Λ(w) = −Λ′/Λ(a − w) when
   ε² = 1, instances mod 3, 4, 5, 8); E3a DONE W1366 (`lamChi_series`: (Σ χ(n)Λ(n)n^{−s})(Σ χ(n)n^{−s}) = Σ χ(n) log n·n^{−s}
-  on Re s > 1, twisted Λ ∗ 1 = log by `dmul_lim`); planned: E3b the derivative of the twisted series (as in
-  `zeta_hasDeriv`), giving −L′/L(s, χ) = Σ χ(n)Λ(n)n^{−s}; E4 Λ′/Λ = log(N/π) + ψ(w) + 2L′/L on the
-  right half-plane (derivative uniqueness, the Γ data of the ξ tower); E5 the explicit formula on one rectangle
+  on Re s > 1, twisted Λ ∗ 1 = log by `dmul_lim`); E3b DONE W1367 (`lch_hasDeriv`, `lamChi_logd_div`: −L′/L(s, χ) = Σ χ(n)Λ(n)n^{−s}
+  on Re s > 1); E4 DONE W1368 (`lam_logd_arith`: Λ′/Λ(w) = log(N/π) + ψ(w) − 2Σ χ(n)Λ(n)n^{−2w} on Re w > ½ for even
+  real χ, by the product rule and uniqueness of derivatives; instance mod 5; the apartness of e^{−wc}, Γ(w), L(2w, χ)
+  is still a hypothesis); planned: E4b discharge those apartness hypotheses, and the odd case; E5 the explicit formula on one rectangle
   (zero side = right edge + reflected left edge + horizontal edges); E6 good heights for L(s, χ) (|L| bounded below
   and L′/L bounded on horizontal lines, by the generic monic-model route of `holo_pt`/`far_logd`; the largest step);
   E7 the limit form along good heights, toward a first zero-density statement for the family mod q. None of this is

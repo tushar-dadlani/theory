@@ -3403,6 +3403,12 @@ import TDLean.Constructive.CxLExpl2
 -- W1366: the twisted von Mangoldt series, (chi Lambda) * chi = chi log
 import TDLean.Constructive.CxLExpl3
 
+-- W1367: L'(s, chi) as a Dirichlet series and -L'/L = sum chi Lambda n^-s
+import TDLean.Constructive.CxLExpl4
+
+-- W1368: Lambda'/Lambda = log(N/pi) + psi(w) - 2 sum chi Lambda n^-2w on the right half-plane
+import TDLean.Constructive.CxLExpl5
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5163,3 +5169,5 @@ import TDLean.Audit.ConstructiveWave1363
 import TDLean.Audit.ConstructiveWave1364
 import TDLean.Audit.ConstructiveWave1365
 import TDLean.Audit.ConstructiveWave1366
+import TDLean.Audit.ConstructiveWave1367
+import TDLean.Audit.ConstructiveWave1368
