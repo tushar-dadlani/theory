@@ -3460,6 +3460,9 @@ import TDLean.Constructive.CxLExpl16
 -- Right edge of the explicit formula split
 import TDLean.Constructive.CxLExpl17
 
+-- Right edge as a series of integrals
+import TDLean.Constructive.CxLExpl18
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5239,3 +5242,4 @@ import TDLean.Audit.ConstructiveWave1382
 import TDLean.Audit.ConstructiveWave1383
 import TDLean.Audit.ConstructiveWave1384
 import TDLean.Audit.ConstructiveWave1385
+import TDLean.Audit.ConstructiveWave1386
