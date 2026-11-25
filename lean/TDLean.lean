@@ -3451,6 +3451,9 @@ import TDLean.Constructive.CxLExpl13
 -- Good-line window on the bottom edge
 import TDLean.Constructive.CxLExpl14
 
+-- Explicit formula with a good bottom edge
+import TDLean.Constructive.CxLExpl15
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5227,3 +5230,4 @@ import TDLean.Audit.ConstructiveWave1379
 import TDLean.Audit.ConstructiveWave1380
 import TDLean.Audit.ConstructiveWave1381
 import TDLean.Audit.ConstructiveWave1382
+import TDLean.Audit.ConstructiveWave1383

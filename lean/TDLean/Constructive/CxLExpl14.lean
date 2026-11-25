@@ -169,10 +169,9 @@ set_option maxHeartbeats 2000000 in
 stretched by `L = Lp + 1` so that `(64/L)·|x − a₀| ≤ 3/10` on `[x₁, x₂]`, one of `B + 1` heights
 `y₁ = b₀ + (L/64)·i/(Sh+1)` carries `|Λ| ≥ 1/A` and `(L/64)‖Λ′/Λ‖ ≤ M` along the whole edge `[x₁, x₂] + i y₁`. -/
 theorem lam_good_bot {j S : Nat} {a0 b0 : Q} (hw : LDr j (S + 1) (⟨R.ofQ a0, R.ofQ b0⟩ : Cx)) (Lp Sh : Nat)
-    {x1 x2 : Q} (hx12 : Q.Le x1 x2)
-    (hre1 : Q.Le (kapQ Lp * a0 + -(kapQ Lp * x1)) q310) (hre2 : Q.Le (kapQ Lp * x2 + -(kapQ Lp * a0)) q310)
     (hSh : Q.Le (mq (lamB P v hb h0 hz hev hfib hneg hcm h1 hw (Lp + 1)) * invSucc Sh) q310) :
-    ∃ i, i ≤ lamB P v hb h0 hz hev hfib hneg hcm h1 hw (Lp + 1) ∧ ∀ t : R,
+    ∃ i, i ≤ lamB P v hb h0 hz hev hfib hneg hcm h1 hw (Lp + 1) ∧ ∀ x1 x2 : Q, Q.Le x1 x2 →
+      Q.Le (kapQ Lp * a0 + -(kapQ Lp * x1)) q310 → Q.Le (kapQ Lp * x2 + -(kapQ Lp * a0)) q310 → ∀ t : R,
       R.Le (R.ofQ (invSucc (lamAg P v hb h0 hz hev hfib hneg hcm h1 hw (Lp + 1) Sh)))
         (norm (LamE P v hb (hp (b0 + mq (Lp + 1) * (invSucc (16 * 3 + 15) * (0 + mq i * invSucc Sh))) x1 x2 t))) ∧
       ∀ a : Apart0 (LamE P v hb (hp (b0 + mq (Lp + 1) * (invSucc (16 * 3 + 15) * (0 + mq i * invSucc Sh))) x1 x2 t)),
@@ -181,7 +180,7 @@ theorem lam_good_bot {j S : Nat} {a0 b0 : Q} (hw : LDr j (S + 1) (⟨R.ofQ a0, R
               inv _ a))
           (lamMg P v hb h0 hz hev hfib hneg hcm h1 hw (Lp + 1) Sh) := by
   obtain ⟨i, hi, H⟩ := lam_good_line P v hb h0 hz hev hfib hneg hcm h1 hw (Lp + 1) Sh 0
-  refine ⟨i, hi, fun t => ?_⟩
+  refine ⟨i, hi, fun x1 x2 hx12 hre1 hre2 t => ?_⟩
   have hn := bwin_norm (a0 := a0) (b0 := b0) Lp hx12 hre1 hre2 (eta_nonneg i Sh) (eta_le hi hSh) t
   have hE := bwin_eqv (⟨R.ofQ a0, R.ofQ b0⟩ : Cx)
     (hp (b0 + mq (Lp + 1) * (invSucc (16 * 3 + 15) * (0 + mq i * invSucc Sh))) x1 x2 t) Lp
@@ -219,10 +218,9 @@ set_option maxHeartbeats 2000000 in
 stretched by `L = Lp + 1` so that `(64/L)·|x − a₀| ≤ 3/10` on `[x₁, x₂]`, one of `B + 1` heights
 `y₁ = b₀ + (L/64)·i/(Sh+1)` carries `|Λ| ≥ 1/A` and `(L/64)‖Λ′/Λ‖ ≤ M` along the whole edge `[x₁, x₂] + i y₁`. -/
 theorem lamO_good_bot {j S : Nat} {a0 b0 : Q} (hw : LDo j (S + 1) (⟨R.ofQ a0, R.ofQ b0⟩ : Cx)) (Lp Sh : Nat)
-    {x1 x2 : Q} (hx12 : Q.Le x1 x2)
-    (hre1 : Q.Le (kapQ Lp * a0 + -(kapQ Lp * x1)) q310) (hre2 : Q.Le (kapQ Lp * x2 + -(kapQ Lp * a0)) q310)
     (hSh : Q.Le (mq (lamOB P v hb h0 hodd hfib hnegO hcm h1 hw (Lp + 1)) * invSucc Sh) q310) :
-    ∃ i, i ≤ lamOB P v hb h0 hodd hfib hnegO hcm h1 hw (Lp + 1) ∧ ∀ t : R,
+    ∃ i, i ≤ lamOB P v hb h0 hodd hfib hnegO hcm h1 hw (Lp + 1) ∧ ∀ x1 x2 : Q, Q.Le x1 x2 →
+      Q.Le (kapQ Lp * a0 + -(kapQ Lp * x1)) q310 → Q.Le (kapQ Lp * x2 + -(kapQ Lp * a0)) q310 → ∀ t : R,
       R.Le (R.ofQ (invSucc (lamAgO P v hb h0 hodd hfib hnegO hcm h1 hw (Lp + 1) Sh)))
         (norm (LamOE P v hb (hp (b0 + mq (Lp + 1) * (invSucc (16 * 3 + 15) * (0 + mq i * invSucc Sh))) x1 x2 t))) ∧
       ∀ a : Apart0 (LamOE P v hb (hp (b0 + mq (Lp + 1) * (invSucc (16 * 3 + 15) * (0 + mq i * invSucc Sh))) x1 x2 t)),
@@ -231,7 +229,7 @@ theorem lamO_good_bot {j S : Nat} {a0 b0 : Q} (hw : LDo j (S + 1) (⟨R.ofQ a0, 
               inv _ a))
           (lamMgO P v hb h0 hodd hfib hnegO hcm h1 hw (Lp + 1) Sh) := by
   obtain ⟨i, hi, H⟩ := lamO_good_line P v hb h0 hodd hfib hnegO hcm h1 hw (Lp + 1) Sh 0
-  refine ⟨i, hi, fun t => ?_⟩
+  refine ⟨i, hi, fun x1 x2 hx12 hre1 hre2 t => ?_⟩
   have hn := bwin_norm (a0 := a0) (b0 := b0) Lp hx12 hre1 hre2 (eta_nonneg i Sh) (eta_le hi hSh) t
   have hE := bwin_eqv (⟨R.ofQ a0, R.ofQ b0⟩ : Cx)
     (hp (b0 + mq (Lp + 1) * (invSucc (16 * 3 + 15) * (0 + mq i * invSucc Sh))) x1 x2 t) Lp
