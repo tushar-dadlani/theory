@@ -18,9 +18,9 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.half_exp_alg
 
-/-- info: 'TDLean.Constructive.Cx.PsiN' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.PsiNc' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.PsiN
+#print axioms TDLean.Constructive.Cx.PsiNc
 
 /-- info: 'TDLean.Constructive.Cx.PsiN_respects' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

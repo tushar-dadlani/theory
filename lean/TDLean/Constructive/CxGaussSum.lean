@@ -5,7 +5,7 @@
   * `e_q` is `q`-periodic (`Cx.eQ_mod`) and `e(−n/q) = e_q(pn)` (`Cx.eQ_neg`);
   * **`Cx.esum_fiber`**: `Σ_{r<n} v(r) X(σ r) = Σ_{t<q} (Σ_{r<n, σ r = t} v r) X(t)` for integer weights — a finite
     sum regrouped by the fibres of `σ`, for any values `X`;
-  * the Gauss sums `G(m) = Σ_{r<q} v(r) e_q(mr)` (`Cx.gaussG`), `τ = G(1)` (`Cx.tauG`), and **`Cx.gauss_table`**:
+  * the Gauss sums `G(m) = Σ_{r<q} v(r) e_q(mr)` (`Cx.gaussG`), `τ = G(1)` (`Cx.tauGc`), and **`Cx.gauss_table`**:
     if the integer fibre sums of `r ↦ mr mod q` match `v(m)v(t)` for every `m, t < q` (finitely many decidable
     checks), then `G(m) = v(m mod q) τ` for every `m`. For a real primitive character this is the classical
     `Σ_r χ(r) e(mr/q) = χ(m) τ(χ)`; the hypothesis fails exactly when the table is not separable.
@@ -101,7 +101,7 @@ theorem eQ_neg (n : Nat) : Eqv (ee (-R.ofQ (mq n * invSucc p))) (eQ p (p * n)) :
 def gaussG (v : Nat → Int) (m : Nat) : Cx := esum (fun r => ofZ (v r) * eQ p (m * r)) (p + 1)
 
 /-- `τ = Σ_{t<q} v(t) e_q(t)`. -/
-def tauG (v : Nat → Int) : Cx := esum (fun t => ofZ (v t) * eQ p t) (p + 1)
+def tauGc (v : Nat → Int) : Cx := esum (fun t => ofZ (v t) * eQ p t) (p + 1)
 
 theorem mul_mod_red (m r : Nat) (hr : r < p + 1) : (m * r) % (p + 1) = ((m % (p + 1)) * r) % (p + 1) := by
   rw [Nat.mul_mod, Nat.mod_eq_of_lt hr]
@@ -109,7 +109,7 @@ theorem mul_mod_red (m r : Nat) (hr : r < p + 1) : (m * r) % (p + 1) = ((m % (p 
 /-- **Gauss sums of a separable table**: `G(m) = v(m mod q) τ` for every `m`. -/
 theorem gauss_table (v : Nat → Int)
     (hfib : ∀ m, m < p + 1 → ∀ t, t < p + 1 → fibZ v (fun r => (m * r) % (p + 1)) (p + 1) t = v m * v t)
-    (m : Nat) : Eqv (gaussG p v m) (ofZ (v (m % (p + 1))) * tauG p v) := by
+    (m : Nat) : Eqv (gaussG p v m) (ofZ (v (m % (p + 1))) * tauGc p v) := by
   have hm : m % (p + 1) < p + 1 := Nat.mod_lt _ (by omega)
   have e1 : Eqv (gaussG p v m)
       (esum (fun r => ofZ (v r) * eQ p ((fun r => ((m % (p + 1)) * r) % (p + 1)) r)) (p + 1)) :=

@@ -46,13 +46,13 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.PureReal.C.norm_negcI_le
 
-/-- info: 'TDLean.PureReal.C.ctheta_re1' does not depend on any axioms -/
+/-- info: 'TDLean.PureReal.C.ctheta_re1a' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.PureReal.C.ctheta_re1
+#print axioms TDLean.PureReal.C.ctheta_re1a
 
-/-- info: 'TDLean.PureReal.C.ctheta_re2' does not depend on any axioms -/
+/-- info: 'TDLean.PureReal.C.ctheta_re2a' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.PureReal.C.ctheta_re2
+#print axioms TDLean.PureReal.C.ctheta_re2a
 
 /-- info: 'TDLean.PureReal.C.segPt_real' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in

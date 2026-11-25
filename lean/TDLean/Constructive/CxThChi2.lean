@@ -8,7 +8,7 @@
   the real even characters mod 5 and mod 8 satisfy them (W1338).
   * `θ_v(x) = Σ_{n≥0} v(n mod N) e^{−πx n²/N²}` (`Cx.thetaC`, written with the Gaussian for `x/N²`, `Cx.qSq`) and
     `θ*_v(x) = Σ_{m≥0} v(m mod N) e^{−πm²/x}` (`Cx.thetaD`);
-  * **`Cx.theta_char`**: `θ_v(x) = τ · A(x) · θ*_v(x)`, `τ = Σ_{t<N} v(t) e(t/N)` (`Cx.tauG`),
+  * **`Cx.theta_char`**: `θ_v(x) = τ · A(x) · θ*_v(x)`, `τ = Σ_{t<N} v(t) e(t/N)` (`Cx.tauGc`),
     `A(x) = ∫_ℝ e^{−πxu²} du`.
   With `A(x) = x^{−1/2}` and `y = x/N`, this is the classical `θ_χ(y) = τ(χ)(Ny)^{−1/2} θ_χ(1/y)` for an even
   primitive real character. Route: regroup `θ_v` by residues (`dLim_regroup`), apply twisted Poisson (`poissonT`) to
@@ -165,7 +165,7 @@ theorem twd_char (h0 : v 0 = 0)
     (hfib : ∀ m, m < P + 1 → ∀ t, t < P + 1 → fibZ v (fun r => (m * r) % (P + 1)) (P + 1) t = v m * v t)
     (hneg : ∀ m, m < P + 1 → v ((P * m) % (P + 1)) = v m) (i : Nat) :
     Eqv (esum (fun r => ofZ (vN P v (r + 1)) * twd p' q (R.ofQ (aR P r)) i) P)
-      ((tauG P v + tauG P v) * (ofZ (vN P v (i + 1)) * gC p' q (i + 1))) := by
+      ((tauGc P v + tauGc P v) * (ofZ (vN P v (i + 1)) * gC p' q (i + 1))) := by
   have pt : ∀ r, Eqv (ofZ (vN P v (r + 1)) * twd p' q (R.ofQ (aR P r)) i)
       ((ofZ (vN P v (r + 1)) * eQ P ((i + 1) * (r + 1)) +
         ofZ (vN P v (r + 1)) * eQ P ((P * (i + 1)) * (r + 1))) * gC p' q (i + 1)) := fun r => by
@@ -204,9 +204,9 @@ theorem twd_sum (h0 : v 0 = 0)
     (hfib : ∀ m, m < P + 1 → ∀ t, t < P + 1 → fibZ v (fun r => (m * r) % (P + 1)) (P + 1) t = v m * v t)
     (hneg : ∀ m, m < P + 1 → v ((P * m) % (P + 1)) = v m) {K : Nat}
     (hS : DBound (fun i => esum (fun r => ofZ (vN P v (r + 1)) * twd p' q (R.ofQ (aR P r)) i) P) K 0) :
-    Eqv (dLim _ hS) ((tauG P v + tauG P v) * thetaD p' q P v hb) := by
+    Eqv (dLim _ hS) ((tauGc P v + tauGc P v) * thetaD p' q P v hb) := by
   have hT := dbound_ofZ_mul (z := fun i => vN P v (i + 1)) (fun i => vN_bd P v hb _) (gCs_dbound p' q)
-  have hT2 := DBound_cmul (tauG P v + tauG P v) hT
+  have hT2 := DBound_cmul (tauGc P v + tauGc P v) hT
   exact eqv_trans (dLim_congr hS hT2 fun i => twd_char p' q P v h0 hfib hneg i) (eqv_trans (dLim_cmul _ hT hT2)
     (mul_respects (eqv_refl _) (thetaD_succ p' q P v hb h0)))
 
@@ -214,14 +214,14 @@ theorem rhs_sum (h0 : v 0 = 0) (hz : chIsum (fun r => vN P v (r + 1)) P = 0)
     (hfib : ∀ m, m < P + 1 → ∀ t, t < P + 1 → fibZ v (fun r => (m * r) % (P + 1)) (P + 1) t = v m * v t)
     (hneg : ∀ m, m < P + 1 → v ((P * m) % (P + 1)) = v m) :
     Eqv (esum (fun r => ofZ (vN P v (r + 1)) * (gA p' q * twW p' q (R.ofQ (aR P r)))) P)
-      ((tauG P v + tauG P v) * (gA p' q * thetaD p' q P v hb)) := by
+      ((tauGc P v + tauGc P v) * (gA p' q * thetaD p' q P v hb)) := by
   have hf : ∀ r, DBound (fun i => ofZ (vN P v (r + 1)) * twd p' q (R.ofQ (aR P r)) i) (4 * gKc p') 0 :=
     fun r => dbound_ofZ_mul (z := fun _ => vN P v (r + 1)) (fun _ => vN_bd P v hb _) (twd_dbound _ _ _)
   have hD : ∀ r, Eqv (ofZ (vN P v (r + 1)) * twD p' q (R.ofQ (aR P r)))
       (dLim (fun i => ofZ (vN P v (r + 1)) * twd p' q (R.ofQ (aR P r)) i) (hf r)) := fun r =>
     eqv_symm (dLim_cmul _ (twd_dbound _ _ _) (hf r))
   have hS : Eqv (esum (fun r => ofZ (vN P v (r + 1)) * twD p' q (R.ofQ (aR P r))) P)
-      ((tauG P v + tauG P v) * thetaD p' q P v hb) := by
+      ((tauGc P v + tauGc P v) * thetaD p' q P v hb) := by
     refine eqv_trans (esum_respects' fun r _ => hD r) (eqv_trans (esum_dLim hf P) ?_)
     exact twd_sum p' q P v hb h0 hfib hneg _
   have hc : Eqv (esum (fun r => ofZ (vN P v (r + 1))) P) (ofR (R.ofQ 0)) := by
@@ -229,7 +229,7 @@ theorem rhs_sum (h0 : v 0 = 0) (hz : chIsum (fun r => vN P v (r + 1)) P = 0)
     rw [hz]; exact eqv_symm ofZ_zero
   refine eqv_trans (esum_respects' fun r _ => rhs_alg _ _ _) (eqv_trans (eqv_symm (mul_esum' _ _ _))
     (eqv_trans (mul_respects (eqv_refl _) (eqv_trans (esum_add2 _ _ _) (add_respects hc hS))) ?_))
-  generalize gA p' q = A; generalize tauG P v + tauG P v = T; generalize thetaD p' q P v hb = Th
+  generalize gA p' q = A; generalize tauGc P v + tauGc P v = T; generalize thetaD p' q P v hb = Th
   exact eqv_trans (mul_respects (eqv_refl _) (zero_add' _)) (eqv_trans (eqv_symm (mul_assoc _ _ _))
     (eqv_trans (mul_respects (mul_comm _ _) (eqv_refl _)) (mul_assoc _ _ _)))
 
@@ -238,7 +238,7 @@ theorem theta_char (h0 : v 0 = 0) (hz : chIsum (fun r => vN P v (r + 1)) P = 0)
     (hev : ∀ r, r < P → v (P - r) = v (r + 1))
     (hfib : ∀ m, m < P + 1 → ∀ t, t < P + 1 → fibZ v (fun r => (m * r) % (P + 1)) (P + 1) t = v m * v t)
     (hneg : ∀ m, m < P + 1 → v ((P * m) % (P + 1)) = v m) :
-    Eqv (thetaC p' q P v hb) (tauG P v * (gA p' q * thetaD p' q P v hb)) := by
+    Eqv (thetaC p' q P v hb) (tauGc P v * (gA p' q * thetaD p' q P v hb)) := by
   refine eqv_trans (theta_regroup p' q P v hb h0) (half_eqvC ?_)
   refine eqv_trans (add_respects (eqv_refl _) (eqv_symm (lhs_fold p' q P v hev))) (eqv_trans
     (eqv_symm (esum_add2 _ _ _)) (eqv_trans (esum_respects' fun r hr => eqv_trans
@@ -254,14 +254,14 @@ theorem chi5_bd : ∀ r, r < 4 + 1 → -1 ≤ chi5v r ∧ chi5v r ≤ 1 := by de
 
 /-- **`θ_{χ₅}(x) = τ(χ₅) A(x) θ*_{χ₅}(x)`** for every rational `x > 0` (the Legendre symbol mod 5). -/
 theorem theta_chi5 (p' q : Nat) :
-    Eqv (thetaC p' q 4 chi5v chi5_bd) (tauG 4 chi5v * (gA p' q * thetaD p' q 4 chi5v chi5_bd)) :=
+    Eqv (thetaC p' q 4 chi5v chi5_bd) (tauGc 4 chi5v * (gA p' q * thetaD p' q 4 chi5v chi5_bd)) :=
   theta_char p' q 4 chi5v chi5_bd (by decide) (by decide) (by decide) chi5_gauss (by decide)
 
 theorem chi8a_bd : ∀ r, r < 7 + 1 → -1 ≤ chi8av r ∧ chi8av r ≤ 1 := by decide
 
 /-- **`θ_{χ₈}(x) = τ(χ₈) A(x) θ*_{χ₈}(x)`** for every rational `x > 0` (`χ₈ = (2/·)`). -/
 theorem theta_chi8a (p' q : Nat) :
-    Eqv (thetaC p' q 7 chi8av chi8a_bd) (tauG 7 chi8av * (gA p' q * thetaD p' q 7 chi8av chi8a_bd)) :=
+    Eqv (thetaC p' q 7 chi8av chi8a_bd) (tauGc 7 chi8av * (gA p' q * thetaD p' q 7 chi8av chi8a_bd)) :=
   theta_char p' q 7 chi8av chi8a_bd (by decide) (by decide) (by decide) chi8a_gauss (by decide)
 
 end Cx

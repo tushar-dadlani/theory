@@ -41,16 +41,16 @@ theorem dsumC_le (C : Nat → R) (len : Nat → Q) (hlen : ∀ k, len k = mq (4 
         (e2 := .const (sumQv v a n + v (a + n))) fun _ => Q.eqv_refl _))
 
 /-- `192/2ᵏ`. -/
-def vN (k : Nat) : Q := ⟨192, 2 ^ k, Nat.two_pow_pos k⟩
+def vN13 (k : Nat) : Q := ⟨192, 2 ^ k, Nat.two_pow_pos k⟩
 
-theorem sum_vN : ∀ n, Q.Eqv (sumQv vN 0 n + ⟨384, 2 ^ n, Nat.two_pow_pos n⟩) 384
+theorem sum_vN : ∀ n, Q.Eqv (sumQv vN13 0 n + ⟨384, 2 ^ n, Nat.two_pow_pos n⟩) 384
   | 0 => by decide
   | n + 1 => by
     refine Q.eqv_trans ?_ (sum_vN n)
-    show Q.Eqv (sumQv vN 0 n + vN (0 + n) + ⟨384, 2 ^ (n + 1), _⟩) (sumQv vN 0 n + ⟨384, 2 ^ n, _⟩)
-    unfold Q.Eqv vN; simp only [add_num, add_den, Nat.zero_add]; push_cast; ring
+    show Q.Eqv (sumQv vN13 0 n + vN13 (0 + n) + ⟨384, 2 ^ (n + 1), _⟩) (sumQv vN13 0 n + ⟨384, 2 ^ n, _⟩)
+    unfold Q.Eqv vN13; simp only [add_num, add_den, Nat.zero_add]; push_cast; ring
 
-theorem sum_vN_le (n : Nat) : Q.Le (sumQv vN 0 n) 384 := by
+theorem sum_vN_le (n : Nat) : Q.Le (sumQv vN13 0 n) 384 := by
   refine Q.le_trans ?_ (Q.le_of_eqv (sum_vN n))
   refine Q.le_add_of_nonneg_right ?_
   unfold Q.Le; simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; omega
@@ -225,7 +225,7 @@ theorem invmq_eq (D : Nat) (h : 0 < (mq D).num) : Q.inv (mq D) h = ⟨1, D, by u
 
 theorem near_term (k : Nat) :
     R.Eqv (((lam S L m * R.ofQ (mq (2 ^ (k + 1) - 1 + 1))) * G4 (m := m) N E k) * R.ofQ (lenA k))
-      ((lam S L m * R.exp (R.ofQ 2 * ℓY (invSucc m) N E)) * R.ofQ (vN k)) := by
+      ((lam S L m * R.exp (R.ofQ 2 * ℓY (invSucc m) N E)) * R.ofQ (vN13 k)) := by
   set e := R.exp (R.ofQ 2 * ℓY (invSucc m) N E)
   set lamv := lam S L m
   refine R.eqv_trans (RE.eqv [lamv, e]
@@ -236,7 +236,7 @@ theorem near_term (k : Nat) :
       (mq 2 * Q.inv (mq (4 ^ k)) (mq_pos (4 ^ k) (pow4_pos k)) * (mq 2 * Q.inv (mq (4 ^ k)) (mq_pos (4 ^ k) (pow4_pos k)))) * lenA k)))
     fun _ => by simp only [RE.ev]; qeqB) (R.mul_respects (R.eqv_refl _) (R.ofQ_eqv ?_))
   rw [invmq_eq]
-  unfold Q.Eqv vN lenA; rw [len_eq, Nat.sub_add_cancel Nat.one_le_two_pow]
+  unfold Q.Eqv vN13 lenA; rw [len_eq, Nat.sub_add_cancel Nat.one_le_two_pow]
   unfold mq ofInt; simp only [mul_num, mul_den]; push_cast
   have h4 : (4 : Int) ^ k = 2 ^ k * 2 ^ k := Int.mul_pow (a := 2) (b := 2) (n := k)
   rw [h4]; ring
@@ -302,7 +302,7 @@ theorem fI_center_int {ω : Nat → Nat} (hf : UCI (fI S hε0 hε N E T) (pM T T
 theorem near_sum_le (k1 : Nat) :
     R.Le (dsumC (fun k => (lam S L m * R.ofQ (mq (2 ^ (k + 1) - 1 + 1))) * G4 (m := m) N E k) 0 k1)
       ((lam S L m * R.exp (R.ofQ 2 * ℓY (invSucc m) N E)) * R.ofQ (mq 384)) :=
-  R.le_trans (dsumC_le _ lenA (fun _ => rfl) (R.mul_nonneg (lamS_nonneg S L m) (R.exp_nonneg _)) vN 0 k1
+  R.le_trans (dsumC_le _ lenA (fun _ => rfl) (R.mul_nonneg (lamS_nonneg S L m) (R.exp_nonneg _)) vN13 0 k1
     (fun i _ => R.le_of_eqv (near_term S N E (0 + i)))) (R.mul_le_mul_left' (R.mul_nonneg (lamS_nonneg S L m) (R.exp_nonneg _))
       (R.ofQ_le (Q.le_trans (sum_vN_le k1) (by decide))))
 

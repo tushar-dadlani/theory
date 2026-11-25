@@ -201,7 +201,7 @@ end
 /-! ## The rational identity -/
 
 /-- `τ' = −iτ`. -/
-def tauO (P : Nat) (v : Nat → Int) : Cx := -(I * tauG P v)
+def tauO (P : Nat) (v : Nat → Int) : Cx := -(I * tauGc P v)
 
 /-- `2π`, apart from `0`. -/
 def twoPi_ap : Apart0 (ofR (R.ofQ 2 * R.pi)) where
@@ -275,7 +275,7 @@ theorem theta_odd_rat (S T P : Nat) (v : Nat → Int) (hb : ∀ r, r < P + 1 →
   generalize dLim _ h1 = D1 at eC ⊢
   generalize dLim _ h2 = D2 at eD ⊢
   unfold tauO
-  generalize tauG P v = τ at th2 ⊢
+  generalize tauGc P v = τ at th2 ⊢
   generalize I = i at th2 ⊢
   have s1 : Eqv (a * (r * (r * (r * Th)))) (-(r * ((-(a * (r * r))) * Th))) :=
     CE.eqv [a, r, Th] (e1 := .mul (.var 0) (.mul (.var 1) (.mul (.var 1) (.mul (.var 1) (.var 2)))))

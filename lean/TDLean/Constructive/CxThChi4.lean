@@ -27,7 +27,7 @@ namespace Cx
 /-! ## Small estimates -/
 
 theorem tauG_bd (P : Nat) (v : Nat → Int) (hb : ∀ r, r < P + 1 → -1 ≤ v r ∧ v r ≤ 1) :
-    R.Le (norm (tauG P v)) (R.ofQ (mq (2 * (P + 1)))) := by
+    R.Le (norm (tauGc P v)) (R.ofQ (mq (2 * (P + 1)))) := by
   refine R.le_trans (esum_le_const (c := mq 2) (P + 1) fun t ht => ?_) (R.le_of_eqv (RE.eqv []
     (e1 := .const (mq (P + 1) * mq 2)) (e2 := .const (mq (2 * (P + 1)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))
@@ -234,7 +234,7 @@ theorem theta_chi_real (P : Nat) (v : Nat → Int) (hb : ∀ r, r < P + 1 → -1
     (hy0 : R.Le (R.ofQ (invSucc L)) y) (hy1 : R.Le y (R.ofQ (mq (L + 1))))
     {K j K' j' : Nat} (h1 : DBound (ptw (vN P v) (y * y * R.ofQ (invSucc P * invSucc P))) K j)
     (h2 : DBound (ptw (vN P v) (z * z)) K' j') :
-    Eqv (ofR y * dLim _ h1) (tauG P v * dLim _ h2) := by
+    Eqv (ofR y * dLim _ h1) (tauGc P v * dLim _ h2) := by
   have hw := vN_bd' P v hb
   have hBL0 : Q.Le 0 (mq (thBL L)) := ofInt_le (Int.ofNat_le.2 (Nat.zero_le _))
   have hc0 : Q.Le 0 (invSucc (2 * L + 1)) := invSucc_nonneg _

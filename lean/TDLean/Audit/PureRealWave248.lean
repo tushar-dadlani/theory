@@ -26,13 +26,13 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.PureReal.C.wl_im_alg
 
-/-- info: 'TDLean.PureReal.C.xp_re1' does not depend on any axioms -/
+/-- info: 'TDLean.PureReal.C.xp_re1s' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.PureReal.C.xp_re1
+#print axioms TDLean.PureReal.C.xp_re1s
 
-/-- info: 'TDLean.PureReal.C.xp_re2' does not depend on any axioms -/
+/-- info: 'TDLean.PureReal.C.xp_re2s' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.PureReal.C.xp_re2
+#print axioms TDLean.PureReal.C.xp_re2s
 
 /-- info: 'TDLean.PureReal.C.ss_neg_resp' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
@@ -66,9 +66,9 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.PureReal.C.rhoS_im_real
 
-/-- info: 'TDLean.PureReal.C.xp_re3' does not depend on any axioms -/
+/-- info: 'TDLean.PureReal.C.xp_re3s' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.PureReal.C.xp_re3
+#print axioms TDLean.PureReal.C.xp_re3s
 
 /-- info: 'TDLean.PureReal.C.phk0_im' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in

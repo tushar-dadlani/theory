@@ -135,7 +135,7 @@ theorem expneg_le_ofW {x : R} (n : Nat) (hB : R.Le (R.ofQ (mq (4 * ((n + 1) * (n
 /-- **The tail terms of `Ψ₁(1/N)`**: `(m+2) e^{−π(m+2)²/N} ≤ e^{−π/N} (1/4)(m+1)^{−2}` once
   `4(m+1)²(m+2) ≤ e^{3(m+1)(m+3)/N}`. -/
 theorem qtoN_bd (P m : Nat)
-    (hB : R.Le (R.ofQ (mq (4 * ((m + 1) * (m + 1)) * (m + 1 + 1)))) (R.exp (R.ofQ (qN P m)))) :
+    (hB : R.Le (R.ofQ (mq (4 * ((m + 1) * (m + 1)) * (m + 1 + 1)))) (R.exp (R.ofQ (qNc P m)))) :
     R.Le (norm (qto (-R.lnat P) (m + 1)))
       (R.exp (-(R.pi * R.ofQ (invSucc P))) * (R.ofQ (invSucc 3) * R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc 0)) m)) := by
   have hA0 : R.Le (R.ofQ 0) (R.ofQ (mq (m + 1 + 1))) := R.ofQ_le (ofInt_nonneg _)
@@ -173,7 +173,7 @@ theorem exp_ge_of_cube {q : Q} (hq0 : Q.Le 0 q) {A : Nat} (h : Q.Le (mq 6 * mq A
 /-- `4(m+1)²(m+2) ≤ e^{3(m+1)(m+3)/N}` from `24N³(m+2) ≤ 27(m+1)(m+3)³`. -/
 theorem qN_cube (P m : Nat)
     (h : 24 * ((P + 1) * (P + 1) * (P + 1)) * (m + 2) ≤ 27 * (m + 1) * ((m + 3) * (m + 3) * (m + 3))) :
-    R.Le (R.ofQ (mq (4 * ((m + 1) * (m + 1)) * (m + 1 + 1)))) (R.exp (R.ofQ (qN P m))) := by
+    R.Le (R.ofQ (mq (4 * ((m + 1) * (m + 1)) * (m + 1 + 1)))) (R.exp (R.ofQ (qNc P m))) := by
   refine exp_ge_of_cube (Q.mul_nonneg (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)) (ofInt_nonneg _)) ?_
   have hn := Nat.mul_le_mul_left ((m + 1) * (m + 1)) h
   have h3 := Int.ofNat_le.2 hn
@@ -196,7 +196,7 @@ theorem psiO_head (P : Nat) (v : Nat → Int) (hv1 : vN P v (0 + 1) = 1) :
 
 /-- A tail term of `Ψ₁(1/N)` from the exponential certificate. -/
 theorem psiO_tail (P : Nat) (v : Nat → Int) (hb : ∀ r, r < P + 1 → -1 ≤ v r ∧ v r ≤ 1) (m : Nat)
-    (hB : R.Le (R.ofQ (mq (4 * ((m + 1) * (m + 1)) * (m + 1 + 1)))) (R.exp (R.ofQ (qN P m)))) :
+    (hB : R.Le (R.ofQ (mq (4 * ((m + 1) * (m + 1)) * (m + 1 + 1)))) (R.exp (R.ofQ (qNc P m)))) :
     R.Le (norm (ofZ (vN P v (m + 1 + 1)) * qto (-R.lnat P) (m + 1)))
       ((R.exp (-(R.pi * R.ofQ (invSucc P))) * R.ofQ (invSucc 3)) *
         R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc 0)) m) :=
@@ -216,10 +216,10 @@ theorem psiO_tail0 (P : Nat) (v : Nat → Int) (m : Nat) (hz : vN P v (m + 1 + 1
     (R.le_of_eqv_of_le (R.abs_of_nonneg (R.le_refl _)) (R.mul_nonneg (R.mul_nonneg (R.exp_nonneg _)
       (R.ofQ_le (invSucc_nonneg _))) (R.rpow_nonneg _ m))))
 
-theorem cert3o_0 : R.Le (R.ofQ (mq (4 * ((0 + 1) * (0 + 1)) * (0 + 1 + 1)))) (R.exp (R.ofQ (qN 2 0))) :=
+theorem cert3o_0 : R.Le (R.ofQ (mq (4 * ((0 + 1) * (0 + 1)) * (0 + 1 + 1)))) (R.exp (R.ofQ (qNc 2 0))) :=
   exp_ge_cert (by unfold Q.Le; decide) 30 (K := 30) (by decide) (by decide +kernel)
 
-theorem cert4o_1 : R.Le (R.ofQ (mq (4 * ((1 + 1) * (1 + 1)) * (1 + 1 + 1)))) (R.exp (R.ofQ (qN 3 1))) :=
+theorem cert4o_1 : R.Le (R.ofQ (mq (4 * ((1 + 1) * (1 + 1)) * (1 + 1 + 1)))) (R.exp (R.ofQ (qNc 3 1))) :=
   exp_ge_cert (by unfold Q.Le; decide) 30 (K := 30) (by decide) (by decide +kernel)
 
 theorem cube3_tail (k : Nat) :

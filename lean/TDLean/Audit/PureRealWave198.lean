@@ -58,9 +58,9 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.PureReal.C.amR
 
-/-- info: 'TDLean.PureReal.C.addmul_alg' does not depend on any axioms -/
+/-- info: 'TDLean.PureReal.C.addmul_alg308' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.PureReal.C.addmul_alg
+#print axioms TDLean.PureReal.C.addmul_alg308
 
 /-- info: 'TDLean.PureReal.C.inv_mul_split' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in

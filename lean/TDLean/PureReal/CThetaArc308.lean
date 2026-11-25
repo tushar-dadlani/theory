@@ -82,17 +82,17 @@ theorem norm_negcI_pow_mul (a : C) : ∀ n, R.Eqv (n1 (pow (-I) n * a)) (n1 a)
 theorem norm_negcI_le : R.Le (n1 (-I)) (R.ofQ 1) := R.le_trans norm_mcI_le1 (R.ofQ_le (by decide))
 
 /-- The point `i y₀ + 1/(j+1)` is the real point `(1/(j+1), 0)` when `y₀ = 0`. -/
-theorem ctheta_re1  (j : Nat) :
+theorem ctheta_re1a  (j : Nat) :
     Q.Eqv ((0) + (((1) * (invSucc j)) + (-((0) * (0))))) (invSucc j) := by pring
 
-theorem ctheta_re2  (j : Nat) :
+theorem ctheta_re2a  (j : Nat) :
     Q.Eqv ((0) + (((1) * (0)) + ((0) * (invSucc j)))) (0) := by pring
 
 theorem segPt_real (j : Nat) : Eqv (segPt (ctrI 0) (ofR (R.ofQ 1)) j) ⟨R.ofQ (invSucc j), R.ofQ 0⟩ :=
   ⟨RE.eqv [] (e1 := .add (.const 0) (.add (.mul (.const 1) (.const (invSucc j))) (.neg (.mul (.const 0) (.const 0)))))
-      (e2 := .const (invSucc j)) fun v => ctheta_re1 j,
+      (e2 := .const (invSucc j)) fun v => ctheta_re1a j,
    RE.eqv [] (e1 := .add (.const 0) (.add (.mul (.const 1) (.const 0)) (.mul (.const 0) (.const (invSucc j)))))
-      (e2 := .const 0) fun v => ctheta_re2 j⟩
+      (e2 := .const 0) fun v => ctheta_re2a j⟩
 
 /-- The point `i y₀ − i/(j+1)` is `(0, y₀ − 1/(j+1))`. -/
 theorem ctheta_re3  (j : Nat) :

@@ -155,7 +155,7 @@ include hb h0 hz hev hfib hneg in
 theorem theta_u_chi (u : R) {K j K' j' : Nat}
     (hA : DBound (fun m => ofZ (vN P v (m + 1)) * qt (-u + -R.lnat P) m) K j)
     (hB : DBound (fun m => ofZ (vN P v (m + 1)) * qt (u + -R.lnat P) m) K' j') :
-    Eqv (dLim _ hA) (ofR (R.exp (R.ofQ (invSucc 1) * (u + -R.lnat P))) * (tauG P v * dLim _ hB)) := by
+    Eqv (dLim _ hA) (ofR (R.exp (R.ofQ (invSucc 1) * (u + -R.lnat P))) * (tauGc P v * dLim _ hB)) := by
   generalize hhd : R.ofQ (invSucc 1) * (u + -R.lnat P) = h
   have hu2 : R.Eqv (h + h) (u + -R.lnat P) := by rw [← hhd]; exact half_add _
   have hb' := exp_two_bounds (R.abs_le_bound1 (-h))
@@ -174,12 +174,12 @@ theorem theta_u_chi (u : R) {K j K' j' : Nat}
     hb'.1 hb'.2 h1 h2
   have c1 := dLim_congr h1 hA t1
   have c2 := dLim_congr h2 hB t2
-  have th' : Eqv (ofR (R.exp (-h)) * dLim _ hA) (tauG P v * dLim _ hB) :=
+  have th' : Eqv (ofR (R.exp (-h)) * dLim _ hA) (tauGc P v * dLim _ hB) :=
     eqv_trans (mul_respects (eqv_refl _) (eqv_symm c1)) (eqv_trans th (mul_respects (eqv_refl _) c2))
   exact eqv_trans (eqv_symm (ofR_one_mul _ _ _ (R.exp_mul_exp_neg h))) (mul_respects (eqv_refl _) th')
 
 /-- **`ε = τ/√N = τ e^{−ℓ/2}`**. -/
-def epsT : Cx := tauG P v * ofR (R.exp (-(R.ofQ (invSucc 1) * R.lnat P)))
+def epsT : Cx := tauGc P v * ofR (R.exp (-(R.ofQ (invSucc 1) * R.lnat P)))
 
 include hb h0 hz hev hfib hneg in
 /-- **The fold** (for `u ≥ 0`): `e^{−wu}Ψ(e^{−u}/N) = ε e^{(1/2−w)u} Ψ(e^u/N)`. -/

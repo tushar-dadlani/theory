@@ -154,7 +154,7 @@ def apart_of_head {f : Nat → Cx} {K : Nat} (hf : DBound f K 0) {E : R} {B : Na
 
 include hP h1 in
 /-- **`Ψ(1) = Σ_{m≥1} v(m) e^{−πm²}` is apart from `0`.** -/
-def psiN0_apart : Apart0 (PsiN P v hb (R.ofQ 0)) :=
+def psiN0_apart : Apart0 (PsiNc P v hb (R.ofQ 0)) :=
   have hc := vN_bd' P v hb
   have hv1 : vN P v (0 + 1) = 1 := by
     show v ((0 + 1) % (P + 1)) = 1

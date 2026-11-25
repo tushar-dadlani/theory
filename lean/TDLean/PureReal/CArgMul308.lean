@@ -49,7 +49,7 @@ theorem onesum_alg (x y : C) : Eqv (x * ofR (R.ofQ 1) + y * ofR (R.ofQ 1)) (x + 
 def amL : CE := .mul (.add (.var 0) (.var 1)) (.var 2)
 def amR : CE := .add (.mul (.var 0) (.var 2)) (.mul (.var 1) (.var 2))
 
-theorem addmul_alg (x y p : C) : Eqv ((x + y) * p) (x * p + y * p) := by
+theorem addmul_alg308 (x y p : C) : Eqv ((x + y) * p) (x * p + y * p) := by
   have e : Eqv (amL.toC [x, y, p]) (amR.toC [x, y, p]) := CE.eqvQ _ (by decide +kernel) (by decide +kernel)
   exact e
 
@@ -112,7 +112,7 @@ theorem intI_ld_mulI {F F' A A' B B' : C → C} {γ : R → C} {cA cB cF EA EB E
     (hb : Q.Le (Q.abs b) (qn M)) :
     Eqv (intI _ uF ha hb) (intI _ uA ha hb + intI _ uB ha hb) :=
   intI_split3 uF uA uB ha hb fun t => eqv_trans (mul_respects (wF_mul hEA hEB hEF (e t) (e' t) (hA t) (hB t) (hF t))
-    (eqv_refl _)) (addmul_alg _ _ _)
+    (eqv_refl _)) (addmul_alg308 _ _ _)
 
 /-- **`∮_{∂r} F'/F = ∮_{∂r} A'/A + ∮_{∂r} B'/B`** for `F = AB` on `r`, all three bounded below on `∂r`. -/
 theorem windI_mul {r : Rct} {F F' A A' B B' : C → C} (hF : HoloR r F F') (hA : HoloR r A A') (hB : HoloR r B B')

@@ -159,7 +159,7 @@ theorem theta_chi_rat (S T P : Nat) (v : Nat → Int) (hb : ∀ r, r < P + 1 →
     (hneg : ∀ m, m < P + 1 → v ((P * m) % (P + 1)) = v m) {K j K' j' : Nat}
     (h1 : DBound (ptw (vN P v) (R.ofQ (qr (S + 1) T * qr (S + 1) T * (invSucc P * invSucc P)))) K j)
     (h2 : DBound (ptw (vN P v) (R.ofQ (qr (T + 1) S * qr (T + 1) S))) K' j') :
-    Eqv (ofR (R.ofQ (qr (S + 1) T)) * dLim _ h1) (tauG P v * dLim _ h2) := by
+    Eqv (ofR (R.ofQ (qr (S + 1) T)) * dLim _ h1) (tauGc P v * dLim _ h2) := by
   have c1 : ∀ n, Eqv (ptw (vN P v) (R.ofQ (gx (S * S + 2 * S) (qSq (T * T + 2 * T) P))) n)
       (ptw (vN P v) (R.ofQ (qr (S + 1) T * qr (S + 1) T * (invSucc P * invSucc P))) n) := fun n =>
     mul_respects (eqv_refl _) (pt_respects (R.ofQ_eqv (gx_chi S T P)) n)

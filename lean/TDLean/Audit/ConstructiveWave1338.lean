@@ -38,9 +38,9 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.gaussG
 
-/-- info: 'TDLean.Constructive.Cx.tauG' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.tauGc' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TDLean.Constructive.Cx.tauG
+#print axioms TDLean.Constructive.Cx.tauGc
 
 /-- info: 'TDLean.Constructive.Cx.gauss_table' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

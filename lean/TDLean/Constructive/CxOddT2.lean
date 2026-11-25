@@ -57,7 +57,7 @@ theorem twd1_char (h0 : v 0 = 0)
     (hfib : ∀ m, m < P + 1 → ∀ t, t < P + 1 → fibZ v (fun r => (m * r) % (P + 1)) (P + 1) t = v m * v t)
     (hnegO : ∀ m, m < P + 1 → v ((P * m) % (P + 1)) = -v m) (i : Nat) :
     Eqv (esum (fun r => ofZ (vN P v (r + 1)) * twd1 p' q (R.ofQ (aR P r)) i) P)
-      ((tauG P v + tauG P v) * (c2pi * (ofZ (vN P v (i + 1)) * (ofR (mIo i) * gC p' q (i + 1))))) := by
+      ((tauGc P v + tauGc P v) * (c2pi * (ofZ (vN P v (i + 1)) * (ofR (mIo i) * gC p' q (i + 1))))) := by
   have pt : ∀ r, Eqv (ofZ (vN P v (r + 1)) * twd1 p' q (R.ofQ (aR P r)) i)
       ((ofZ (vN P v (r + 1)) * eQ P ((i + 1) * (r + 1)) +
         -(ofZ (vN P v (r + 1)) * eQ P ((P * (i + 1)) * (r + 1)))) * ((ofR (mIo i) * c2pi) * gC p' q (i + 1))) :=
@@ -90,7 +90,7 @@ theorem twD1_sum (h0 : v 0 = 0)
     (hfib : ∀ m, m < P + 1 → ∀ t, t < P + 1 → fibZ v (fun r => (m * r) % (P + 1)) (P + 1) t = v m * v t)
     (hnegO : ∀ m, m < P + 1 → v ((P * m) % (P + 1)) = -v m) :
     Eqv (esum (fun r => ofZ (vN P v (r + 1)) * twD1 p' q (R.ofQ (aR P r))) P)
-      ((tauG P v + tauG P v) * (c2pi * thetaOD p' q P v hb)) := by
+      ((tauGc P v + tauGc P v) * (c2pi * thetaOD p' q P v hb)) := by
   have hf : ∀ r, DBound (fun i => ofZ (vN P v (r + 1)) * twd1 p' q (R.ofQ (aR P r)) i) (32 * kCo p' q) 0 :=
     fun r => dbound_ofZ_mul (z := fun _ => vN P v (r + 1)) (fun _ => vN_bd P v hb _) (twd1_dbound _ _ _)
   have hD : ∀ r, Eqv (ofZ (vN P v (r + 1)) * twD1 p' q (R.ofQ (aR P r)))
@@ -98,7 +98,7 @@ theorem twD1_sum (h0 : v 0 = 0)
     eqv_symm (dLim_cmul _ (twd1_dbound _ _ _) (hf r))
   have hT := dbound_ofZ_mul (z := fun i => vN P v (i + 1)) (fun i => vN_bd P v hb _) (mgC_dbound p' q)
   have hT1 := DBound_cmul c2pi hT
-  have hT2 := DBound_cmul (tauG P v + tauG P v) hT1
+  have hT2 := DBound_cmul (tauGc P v + tauGc P v) hT1
   refine eqv_trans (esum_respects' fun r _ => hD r) (eqv_trans (esum_dLim hf P) ?_)
   refine eqv_trans (dLim_congr _ hT2 fun i => twd1_char p' q P v h0 hfib hnegO i) ?_
   exact eqv_trans (dLim_cmul _ hT1 hT2) (mul_respects (eqv_refl _) (dLim_cmul _ hT hT1))
@@ -131,7 +131,7 @@ theorem theta_oddC (h0 : v 0 = 0) (hodd : ∀ r, r < P → v (P - r) = -v (r + 1
     (hfib : ∀ m, m < P + 1 → ∀ t, t < P + 1 → fibZ v (fun r => (m * r) % (P + 1)) (P + 1) t = v m * v t)
     (hnegO : ∀ m, m < P + 1 → v ((P * m) % (P + 1)) = -v m) :
     Eqv (ofR (-(ga p' q + ga p' q)) * thetaO p' q P v hb)
-      (ofR (R.ofQ (mq (P + 1))) * (tauG P v * (c2pi * (gA p' q * thetaOD p' q P v hb)))) := by
+      (ofR (R.ofQ (mq (P + 1))) * (tauGc P v * (c2pi * (gA p' q * thetaOD p' q P v hb)))) := by
   refine half_eqvC (odd_fin_alg _ _ _ _ _ _ _ ?_)
   have h2 : Eqv (thetaO p' q P v hb + thetaO p' q P v hb)
       (esum (fun r => ofZ (vN P v (r + 1)) * ORr p' q P r + -(ofZ (vN P v (r + 1)) * OLr p' q P r)) P) :=
@@ -166,13 +166,13 @@ theorem chi4_gauss : ∀ m, m < 3 + 1 → ∀ t, t < 3 + 1 →
 /-- **The odd theta transformation for `χ₃`**: `−2πx Θ₁ = 3τ · 2πi · A Θ₁*`. -/
 theorem theta_odd_chi3 (p' q : Nat) :
     Eqv (ofR (-(ga p' q + ga p' q)) * thetaO p' q 2 chi3v chi3_bd)
-      (ofR (R.ofQ (mq (2 + 1))) * (tauG 2 chi3v * (c2pi * (gA p' q * thetaOD p' q 2 chi3v chi3_bd)))) :=
+      (ofR (R.ofQ (mq (2 + 1))) * (tauGc 2 chi3v * (c2pi * (gA p' q * thetaOD p' q 2 chi3v chi3_bd)))) :=
   theta_oddC p' q 2 chi3v chi3_bd (by decide) (by decide) chi3_gauss (by decide)
 
 /-- **The odd theta transformation for `χ₄`**: `−2πx Θ₁ = 4τ · 2πi · A Θ₁*`. -/
 theorem theta_odd_chi4 (p' q : Nat) :
     Eqv (ofR (-(ga p' q + ga p' q)) * thetaO p' q 3 chi4v chi4_bd)
-      (ofR (R.ofQ (mq (3 + 1))) * (tauG 3 chi4v * (c2pi * (gA p' q * thetaOD p' q 3 chi4v chi4_bd)))) :=
+      (ofR (R.ofQ (mq (3 + 1))) * (tauGc 3 chi4v * (c2pi * (gA p' q * thetaOD p' q 3 chi4v chi4_bd)))) :=
   theta_oddC p' q 3 chi4v chi4_bd (by decide) (by decide) chi4_gauss (by decide)
 
 

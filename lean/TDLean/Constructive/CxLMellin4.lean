@@ -3,7 +3,7 @@
   number** (Dirichlet L-function layer, rung L2l).
 
   UNCONDITIONAL. Data as in `Cx.fe_mellin_chi`; `ε = τ/√N` (`Cx.epsT`), `Ψ_N(t) = Σ_{m≥1} v(m) e^{−πm²e^t}`
-  (`Cx.PsiN`), so `Ψ_N(u − ℓ) = Ψ(e^u/N)`.
+  (`Cx.PsiNc`), so `Ψ_N(u − ℓ) = Ψ(e^u/N)`.
   * **`Cx.theta_twice`**: applying the theta transformation at `u` and at `−u`, `ε² Ψ(e^u/N) = Ψ(e^u/N)`;
   * **`Cx.eps_sq`**: hence `ε² = 1` (that is, `τ² = N`) as soon as `Ψ(e^u/N)` is apart from `0` at one `u`;
   * `Cx.LamChi w = I(w) + ε I(1/2 − w)`, defined for every `w`, equal to `N^w π^{−w} Γ(w) L(2w, v)` on
@@ -50,18 +50,18 @@ variable (P : Nat) (v : Nat → Int) (hb : ∀ r, r < P + 1 → -1 ≤ v r ∧ v
   (hneg : ∀ m, m < P + 1 → v ((P * m) % (P + 1)) = v m)
 
 /-- `Ψ_N(t) = Σ_{m≥1} v(m) e^{−πm²e^t}`. -/
-def PsiN (t : R) : Cx :=
+def PsiNc (t : R) : Cx :=
   dLim (fun m => ofZ (vN P v (m + 1)) * qt t m) (dbound_ofZ_mul (z := fun i => vN P v (i + 1))
     (fun i => vN_bd' P v hb (i + 1)) (qt_dbound (R.abs_le_bound1 t)))
 
-theorem PsiN_respects {t t' : R} (h : R.Eqv t t') : Eqv (PsiN P v hb t) (PsiN P v hb t') :=
+theorem PsiN_respects {t t' : R} (h : R.Eqv t t') : Eqv (PsiNc P v hb t) (PsiNc P v hb t') :=
   dLim_congr _ _ fun m => mul_respects (eqv_refl _) (ofR_respects' (R.exp_respects (R.neg_respects
     (R.mul_respects (R.eqv_refl _) (R.exp_respects h)))))
 
 include h0 hz hev hfib hneg in
 /-- **The theta transformation applied twice**: `ε² Ψ(e^u/N) = Ψ(e^u/N)`. -/
 theorem theta_twice (u : R) :
-    Eqv ((epsT P v * epsT P v) * PsiN P v hb (u + -R.lnat P)) (PsiN P v hb (u + -R.lnat P)) := by
+    Eqv ((epsT P v * epsT P v) * PsiNc P v hb (u + -R.lnat P)) (PsiNc P v hb (u + -R.lnat P)) := by
   have T1 := theta_u_chi P v hb h0 hz hev hfib hneg u
     (dbound_ofZ_mul (z := fun i => vN P v (i + 1)) (fun i => vN_bd' P v hb (i + 1))
       (qt_dbound (R.abs_le_bound1 (-u + -R.lnat P))))
@@ -72,9 +72,9 @@ theorem theta_twice (u : R) :
       (qt_dbound (R.abs_le_bound1 (-(-u) + -R.lnat P))))
     (dbound_ofZ_mul (z := fun i => vN P v (i + 1)) (fun i => vN_bd' P v hb (i + 1))
       (qt_dbound (R.abs_le_bound1 (-u + -R.lnat P))))
-  change Eqv (PsiN P v hb (-u + -R.lnat P)) _ at T1
-  change Eqv (PsiN P v hb (-(-u) + -R.lnat P)) (ofR _ * (tauG P v * PsiN P v hb (-u + -R.lnat P))) at T2
-  have r : Eqv (PsiN P v hb (u + -R.lnat P)) (PsiN P v hb (-(-u) + -R.lnat P)) :=
+  change Eqv (PsiNc P v hb (-u + -R.lnat P)) _ at T1
+  change Eqv (PsiNc P v hb (-(-u) + -R.lnat P)) (ofR _ * (tauGc P v * PsiNc P v hb (-u + -R.lnat P))) at T2
+  have r : Eqv (PsiNc P v hb (u + -R.lnat P)) (PsiNc P v hb (-(-u) + -R.lnat P)) :=
     PsiN_respects P v hb (RE.eqv [u, R.lnat P] (e1 := .add (.var 0) (.neg (.var 1)))
       (e2 := .add (.neg (.neg (.var 0))) (.neg (.var 1))) fun v => by qring)
   refine eqv_symm (eqv_trans r (eqv_trans T2 (eqv_trans (mul_respects (eqv_refl _) (mul_respects
@@ -84,10 +84,10 @@ theorem theta_twice (u : R) :
 
 include h0 hz hev hfib hneg in
 /-- **`ε² = 1`** (i.e. `τ² = N`) once `Ψ(e^u/N)` is apart from `0` at a single `u`. -/
-theorem eps_sq (u : R) (a : Apart0 (PsiN P v hb (u + -R.lnat P))) :
+theorem eps_sq (u : R) (a : Apart0 (PsiNc P v hb (u + -R.lnat P))) :
     Eqv (epsT P v * epsT P v) (ofR (R.ofQ 1)) := by
   have t := theta_twice P v hb h0 hz hev hfib hneg u
-  generalize PsiN P v hb (u + -R.lnat P) = B at t a
+  generalize PsiNc P v hb (u + -R.lnat P) = B at t a
   exact eqv_trans (ru_m1 _) (eqv_trans (mul_respects (eqv_refl _) (eqv_symm (mul_inv B a)))
     (eqv_trans (eqv_symm (mul_assoc _ _ _)) (eqv_trans (mul_respects t (eqv_refl _)) (mul_inv B a))))
 

@@ -60,15 +60,15 @@ theorem wl_im_alg (w : C) (l : R) :
     (by decide +kernel)
 
 
-theorem xp_re1 (v0 : Q) :
+theorem xp_re1s (v0 : Q) :
     Q.Eqv (-(v0)) ((-1) * (v0)) := by pring
 
-theorem xp_re2 (v0 : Q) :
+theorem xp_re2s (v0 : Q) :
     Q.Eqv ((-1) * (v0)) (-(v0)) := by pring
 
 theorem ss_neg_resp {a b : R} (h : R.Eqv a b) : R.Eqv (-a) (-b) :=
-  R.eqv_trans (RE.eqv [a] (e1 := .neg (.var 0)) (e2 := .mul (.const (-1)) (.var 0)) fun v => xp_re1 (v 0))
-    (R.eqv_trans (R.mul_respects (R.eqv_refl _) h) (RE.eqv [b] (e1 := .mul (.const (-1)) (.var 0)) (e2 := .neg (.var 0)) fun v => xp_re2 (v 0)))
+  R.eqv_trans (RE.eqv [a] (e1 := .neg (.var 0)) (e2 := .mul (.const (-1)) (.var 0)) fun v => xp_re1s (v 0))
+    (R.eqv_trans (R.mul_respects (R.eqv_refl _) h) (RE.eqv [b] (e1 := .mul (.const (-1)) (.var 0)) (e2 := .neg (.var 0)) fun v => xp_re2s (v 0)))
 
 theorem ss_zero_add_zero : R.Eqv (R.ofQ 0 + R.ofQ 0) (R.ofQ 0) :=
   RE.eqvQ [] (e1 := .add (.const 0) (.const 0)) (e2 := .const 0) (by decide +kernel)
@@ -109,7 +109,7 @@ theorem rhoS_im_real {j : Nat} {w : C} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) 
   dLim_im_zero (rk_dbound hd hZ) (rk_im_real hd hw)
 
 /-- `Im φ(w) = (Re w − ½) Im log w + Im w · Re log w − Im w`. -/
-theorem xp_re3 (v0 v1 v2 v3 : Q) :
+theorem xp_re3s (v0 v1 v2 v3 : Q) :
     Q.Eqv ((((((v0) + (qn 0)) + (-(qhalf))) * (v3)) + (((v1) + (0)) * (v2))) + (-((v1) + (0)))) (((((v0) + (-(qhalf))) * (v3)) + ((v1) * (v2))) + (-(v1))) := by pring
 
 theorem phk0_im {j : Nat} {w : C} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) w.re) :
@@ -118,7 +118,7 @@ theorem phk0_im {j : Nat} {w : C} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) w.re)
   exact RE.eqv [w.re, w.im, (lzk w hd 0).re, (lzk w hd 0).im]
     (e1 := .add (.add (.mul (.add (.add (.var 0) (.const (qn 0))) (.neg (.const qhalf))) (.var 3)) (.mul (.add (.var 1) (.const 0)) (.var 2)))
       (.neg (.add (.var 1) (.const 0))))
-    (e2 := .add (.add (.mul (.add (.var 0) (.neg (.const qhalf))) (.var 3)) (.mul (.var 1) (.var 2))) (.neg (.var 1))) fun v => xp_re3 (v 0) (v 1) (v 2) (v 3)
+    (e2 := .add (.add (.mul (.add (.var 0) (.neg (.const qhalf))) (.var 3)) (.mul (.var 1) (.var 2))) (.neg (.var 1))) fun v => xp_re3s (v 0) (v 1) (v 2) (v 3)
 
 theorem phk0_im_real {j : Nat} {w : C} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) w.re) (hw : R.Eqv w.im (R.ofQ 0)) :
     R.Eqv (phk w hd 0).im (R.ofQ 0) := by
