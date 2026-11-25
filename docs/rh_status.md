@@ -1692,6 +1692,14 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   W1359–W1362 (`mellin_psio_N`: ∫_ℝ e^{wu}Ψ₁(e^u/N) du = N^w π^{−w}Γ(w)L(2w − 1, χ), the weight m absorbed by a
   log 2 shift; `fe_mellin_odd`: = I₁(w) + ε I₁(3/2 − w), I₁ defined for every w, ε = −iτ/√N; `epsO_eq_one`: ε = 1 once
   Ψ₁(1/N) is apart from 0; **`LamO_fe_chi3`/`_chi4`: Λ(1 − s, χ) = Λ(s, χ)** for χ mod 3 and 4, s = 2w − 1, with
-  τ(χ₃) = i√3, τ(χ₄) = 2i); odd Λ(s, χ) entire DONE W1363 (`LamO_holo`; instances mod 3, 4); next: explicit formula, toward a first zero-density statement for the family
-  mod q — planned. None of this is
+  τ(χ₃) = i√3, τ(χ₄) = 2i); odd Λ(s, χ) entire DONE W1363 (`LamO_holo`; instances mod 3, 4); explicit formula for L(s, χ) started (2026-11-25): E1 DONE W1364 (`lamEnt`/`lamOEnt`: Λ(s, χ) as entire data with
+  its derivative; `windh_exact_lam`/`_lamO`: ∮ h Λ′/Λ = 2πi Σ h(ρ) on any rectangle with |Λ| bounded below on the
+  boundary and a certified zero list); E2 DONE W1365 (`lamE_logd_fe`/`lamOE_logd_fe`: Λ′/Λ(w) = −Λ′/Λ(a − w) when
+  ε² = 1, instances mod 3, 4, 5, 8); E3a DONE W1366 (`lamChi_series`: (Σ χ(n)Λ(n)n^{−s})(Σ χ(n)n^{−s}) = Σ χ(n) log n·n^{−s}
+  on Re s > 1, twisted Λ ∗ 1 = log by `dmul_lim`); planned: E3b the derivative of the twisted series (as in
+  `zeta_hasDeriv`), giving −L′/L(s, χ) = Σ χ(n)Λ(n)n^{−s}; E4 Λ′/Λ = log(N/π) + ψ(w) + 2L′/L on the
+  right half-plane (derivative uniqueness, the Γ data of the ξ tower); E5 the explicit formula on one rectangle
+  (zero side = right edge + reflected left edge + horizontal edges); E6 good heights for L(s, χ) (|L| bounded below
+  and L′/L bounded on horizontal lines, by the generic monic-model route of `holo_pt`/`far_logd`; the largest step);
+  E7 the limit form along good heights, toward a first zero-density statement for the family mod q. None of this is
   about ζ alone (a family of size 1, conductor 1, with no slack); RH and GRH stay open.

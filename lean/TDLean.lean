@@ -3394,6 +3394,15 @@ import TDLean.Constructive.CxOddM4
 -- W1363: Lambda(s, chi) entire for odd real characters
 import TDLean.Constructive.CxOddH
 
+-- W1364: Lambda(s, chi) as entire data and the weighted argument principle for it
+import TDLean.Constructive.CxLExpl1
+
+-- W1365: the functional equation of Lambda'/Lambda for real characters
+import TDLean.Constructive.CxLExpl2
+
+-- W1366: the twisted von Mangoldt series, (chi Lambda) * chi = chi log
+import TDLean.Constructive.CxLExpl3
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5151,3 +5160,6 @@ import TDLean.Audit.ConstructiveWave1360
 import TDLean.Audit.ConstructiveWave1361
 import TDLean.Audit.ConstructiveWave1362
 import TDLean.Audit.ConstructiveWave1363
+import TDLean.Audit.ConstructiveWave1364
+import TDLean.Audit.ConstructiveWave1365
+import TDLean.Audit.ConstructiveWave1366
