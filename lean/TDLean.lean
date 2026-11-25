@@ -3436,6 +3436,9 @@ import TDLean.Constructive.CxGoodLine3
 -- W1377: stretched entire functions and good lines for entire data
 import TDLean.Constructive.CxGoodLine4
 
+-- W1378: good lines for Lambda(s, chi)
+import TDLean.Constructive.CxGoodLine5
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5207,3 +5210,4 @@ import TDLean.Audit.ConstructiveWave1374
 import TDLean.Audit.ConstructiveWave1375
 import TDLean.Audit.ConstructiveWave1376
 import TDLean.Audit.ConstructiveWave1377
+import TDLean.Audit.ConstructiveWave1378

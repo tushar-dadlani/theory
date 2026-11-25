@@ -1714,8 +1714,10 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   |G| ≥ 1/A and ‖G′/G‖ ≤ 2(32 + q) + q with q the Landau bound, via the model's derivative error (`deriv_err_pt`,
   chain rule `affDc`) and `logd_line_bd`, the factor 1/A cancelling; E6d-i DONE W1377, `Ent.aff`, `ent_logd_line`:
   the same for any entire data at any scale, by stretching u ↦ F(z₀ + Lu) first (the bare window has radius ≈ 1/70,
-  a contour edge crosses the strip); E6d-ii next, instantiate for Λ(s, χ) with the centre at Re w = 2 and L large
-  enough that one window covers the horizontal edge; note |Λ| ≈ e^{−πT/4} at the centre, so the zero budget B is
+  a contour edge crosses the strip); E6d-ii DONE W1378, `lam_good_line`/`lamO_good_line`: for Λ(s, χ),
+  even or odd real χ, centred at w₀ in the half-plane of absolute convergence (rate from `lamE_apart`) and
+  stretched by L, one of B + 1 heights carries |Λ(s)| ≥ 1/A and (L/64)‖Λ′/Λ(s)‖ ≤ 2(32 + q) + q along the whole
+  window |s − w₀| ≤ 9L/640; note |Λ| ≈ e^{−πT/4} at the centre, so the zero budget B is
   O(T) rather than the classical O(log T), which needs L(s, χ) itself);
-  E7 the limit form along good heights, toward a first zero-density statement for the family mod q. None of this is
+  E5c/E5 next on top of E6: the explicit formula on rectangles whose horizontal edges are good lines; E7 the limit form along good heights, toward a first zero-density statement for the family mod q. None of this is
   about ζ alone (a family of size 1, conductor 1, with no slack); RH and GRH stay open.
