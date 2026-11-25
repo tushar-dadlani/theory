@@ -3442,6 +3442,9 @@ import TDLean.Constructive.CxGoodLine5
 -- Explicit formula on one symmetric rectangle
 import TDLean.Constructive.CxLExpl11
 
+-- Uniform lower bound for Lambda on the edges
+import TDLean.Constructive.CxLExpl12
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5215,3 +5218,4 @@ import TDLean.Audit.ConstructiveWave1376
 import TDLean.Audit.ConstructiveWave1377
 import TDLean.Audit.ConstructiveWave1378
 import TDLean.Audit.ConstructiveWave1379
+import TDLean.Audit.ConstructiveWave1380
