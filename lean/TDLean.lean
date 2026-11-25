@@ -3421,6 +3421,9 @@ import TDLean.Constructive.CxLExpl8
 -- W1372: the kernel integrand on the right edge in arithmetic form
 import TDLean.Constructive.CxLExpl9
 
+-- W1373: the contour symmetry for odd real characters
+import TDLean.Constructive.CxLExpl10
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5187,3 +5190,4 @@ import TDLean.Audit.ConstructiveWave1369
 import TDLean.Audit.ConstructiveWave1370
 import TDLean.Audit.ConstructiveWave1371
 import TDLean.Audit.ConstructiveWave1372
+import TDLean.Audit.ConstructiveWave1373

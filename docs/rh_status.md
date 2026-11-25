@@ -1702,7 +1702,8 @@ the full-build wrapper `/home/dev/pureport/work/full4.sh`, and the memory watchd
   discharged in E4b DONE W1369, `lamE_apart`, `lam_logd_unc`: Λ(w) apart from 0 and the formula unconditional on
   Re w > ½); E4c DONE W1370 (`lamO_logd_unc`: the same for odd real χ with
   L(2w − 1, χ), instance mod 3); E5a DONE W1371 (`windh_sym_lam`: ∮ h Λ′/Λ = 2·(bottom + right) on rectangles symmetric
-  about w = ¼, for even χ with ε = 1 and symmetric weights; instances mod 5, 8); E5b (pointwise) DONE W1372 (`wFh_arith`,
+  about w = ¼, for even χ with ε = 1 and symmetric weights; instances mod 5, 8; odd case W1373, `windh_sym_lamO`, centre ¾,
+  instances mod 3, 4); E5b (pointwise) DONE W1372 (`wFh_arith`,
   `wFh_arithO`: the kernel integrand of ∮ h Λ′/Λ on the right half-plane in arithmetic form); planned: E5c the right edge as
   an integral of the arithmetic integrand (continuity and decay along the edge); E5 the explicit formula on one rectangle
   (zero side = right edge + reflected left edge + horizontal edges); E6 good heights for L(s, χ) (|L| bounded below
