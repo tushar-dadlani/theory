@@ -3499,6 +3499,10 @@ import TDLean.Constructive.CxLamLine
 -- W1398: truncating the theta integral of Lambda mod 5
 import TDLean.Constructive.CxLamTrunc
 
+-- W1399: certified zeros of L(s, chi_5) on the critical line
+import TDLean.Constructive.CxLamEval
+import TDLean.Constructive.CxLamCert
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5291,3 +5295,4 @@ import TDLean.Audit.ConstructiveWave1395
 import TDLean.Audit.ConstructiveWave1396
 import TDLean.Audit.ConstructiveWave1397
 import TDLean.Audit.ConstructiveWave1398
+import TDLean.Audit.ConstructiveWave1399
