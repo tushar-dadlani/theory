@@ -3475,6 +3475,9 @@ import TDLean.Constructive.CxLExpl21
 -- W1390: the explicit formula in contour form, with no zero list
 import TDLean.Constructive.CxLExpl22
 
+-- W1391: the explicit formula for an abstract system
+import TDLean.Constructive.CxLExpl23
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5259,3 +5262,4 @@ import TDLean.Audit.ConstructiveWave1387
 import TDLean.Audit.ConstructiveWave1388
 import TDLean.Audit.ConstructiveWave1389
 import TDLean.Audit.ConstructiveWave1390
+import TDLean.Audit.ConstructiveWave1391
