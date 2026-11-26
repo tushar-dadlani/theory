@@ -3490,6 +3490,9 @@ import TDLean.Constructive.CxBeurlingLink
 -- W1395: infinite Euler product, sum over generated integers
 import TDLean.Constructive.CxBeurlingLim
 
+-- W1396: regular primes give a zero-free continuation
+import TDLean.Constructive.CxBeurlingNice
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5279,3 +5282,4 @@ import TDLean.Audit.ConstructiveWave1392
 import TDLean.Audit.ConstructiveWave1393
 import TDLean.Audit.ConstructiveWave1394
 import TDLean.Audit.ConstructiveWave1395
+import TDLean.Audit.ConstructiveWave1396
