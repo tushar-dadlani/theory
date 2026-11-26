@@ -3496,6 +3496,9 @@ import TDLean.Constructive.CxBeurlingNice
 -- W1397: Lambda(s, chi) real on the critical line, line function
 import TDLean.Constructive.CxLamLine
 
+-- W1398: truncating the theta integral of Lambda mod 5
+import TDLean.Constructive.CxLamTrunc
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5287,3 +5290,4 @@ import TDLean.Audit.ConstructiveWave1394
 import TDLean.Audit.ConstructiveWave1395
 import TDLean.Audit.ConstructiveWave1396
 import TDLean.Audit.ConstructiveWave1397
+import TDLean.Audit.ConstructiveWave1398
