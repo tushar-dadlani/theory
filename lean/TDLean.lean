@@ -3478,6 +3478,9 @@ import TDLean.Constructive.CxLExpl22
 -- W1391: the explicit formula for an abstract system
 import TDLean.Constructive.CxLExpl23
 
+-- W1392: generalized primes satisfy the Euler-product inputs
+import TDLean.Constructive.CxBeurling
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5263,3 +5266,4 @@ import TDLean.Audit.ConstructiveWave1388
 import TDLean.Audit.ConstructiveWave1389
 import TDLean.Audit.ConstructiveWave1390
 import TDLean.Audit.ConstructiveWave1391
+import TDLean.Audit.ConstructiveWave1392
