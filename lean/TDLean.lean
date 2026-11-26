@@ -3472,6 +3472,9 @@ import TDLean.Constructive.CxLExpl20
 -- W1389: the explicit formula with the Gaussian test function
 import TDLean.Constructive.CxLExpl21
 
+-- W1390: the explicit formula in contour form, with no zero list
+import TDLean.Constructive.CxLExpl22
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5255,3 +5258,4 @@ import TDLean.Audit.ConstructiveWave1386
 import TDLean.Audit.ConstructiveWave1387
 import TDLean.Audit.ConstructiveWave1388
 import TDLean.Audit.ConstructiveWave1389
+import TDLean.Audit.ConstructiveWave1390
