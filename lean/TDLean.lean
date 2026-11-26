@@ -3466,6 +3466,9 @@ import TDLean.Constructive.CxLExpl18
 -- W1387: the explicit formula with the arithmetic right edge and explicit errors
 import TDLean.Constructive.CxLExpl19
 
+-- W1388: a Gaussian test function for the explicit formula
+import TDLean.Constructive.CxLExpl20
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5247,3 +5250,4 @@ import TDLean.Audit.ConstructiveWave1384
 import TDLean.Audit.ConstructiveWave1385
 import TDLean.Audit.ConstructiveWave1386
 import TDLean.Audit.ConstructiveWave1387
+import TDLean.Audit.ConstructiveWave1388
