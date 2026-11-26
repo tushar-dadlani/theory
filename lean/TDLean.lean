@@ -3463,6 +3463,9 @@ import TDLean.Constructive.CxLExpl17
 -- Right edge as a series of integrals
 import TDLean.Constructive.CxLExpl18
 
+-- W1387: the explicit formula with the arithmetic right edge and explicit errors
+import TDLean.Constructive.CxLExpl19
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5243,3 +5246,4 @@ import TDLean.Audit.ConstructiveWave1383
 import TDLean.Audit.ConstructiveWave1384
 import TDLean.Audit.ConstructiveWave1385
 import TDLean.Audit.ConstructiveWave1386
+import TDLean.Audit.ConstructiveWave1387
