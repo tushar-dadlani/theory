@@ -3487,6 +3487,9 @@ import TDLean.Constructive.CxBeurlingInt
 -- W1394: Euler factor, finite Euler product, a non-integer evenly spaced system
 import TDLean.Constructive.CxBeurlingLink
 
+-- W1395: infinite Euler product, sum over generated integers
+import TDLean.Constructive.CxBeurlingLim
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5275,3 +5278,4 @@ import TDLean.Audit.ConstructiveWave1391
 import TDLean.Audit.ConstructiveWave1392
 import TDLean.Audit.ConstructiveWave1393
 import TDLean.Audit.ConstructiveWave1394
+import TDLean.Audit.ConstructiveWave1395
