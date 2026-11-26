@@ -3481,6 +3481,9 @@ import TDLean.Constructive.CxLExpl23
 -- W1392: generalized primes satisfy the Euler-product inputs
 import TDLean.Constructive.CxBeurling
 
+-- W1393: evenly spaced generalized integers continue zeta past Re w = 1
+import TDLean.Constructive.CxBeurlingInt
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5267,3 +5270,4 @@ import TDLean.Audit.ConstructiveWave1389
 import TDLean.Audit.ConstructiveWave1390
 import TDLean.Audit.ConstructiveWave1391
 import TDLean.Audit.ConstructiveWave1392
+import TDLean.Audit.ConstructiveWave1393
