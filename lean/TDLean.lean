@@ -3503,6 +3503,9 @@ import TDLean.Constructive.CxLamTrunc
 import TDLean.Constructive.CxLamEval
 import TDLean.Constructive.CxLamCert
 
+-- W1400: the theta integral of Lambda(s, chi_5) for Re w <= 1, certified
+import TDLean.Constructive.CxLamCertK
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5296,3 +5299,4 @@ import TDLean.Audit.ConstructiveWave1396
 import TDLean.Audit.ConstructiveWave1397
 import TDLean.Audit.ConstructiveWave1398
 import TDLean.Audit.ConstructiveWave1399
+import TDLean.Audit.ConstructiveWave1400
