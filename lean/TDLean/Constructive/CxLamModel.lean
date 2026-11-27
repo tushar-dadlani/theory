@@ -505,6 +505,11 @@ theorem I_modelK {b : Q} {ps : List PD} (hr : runK b ps 0 = true) (hl : ps.lengt
   have t4 := mom_errK hr hl hρ K
   exact R.le_of_eqv_of_le (norm_respects (chainL_alg _ _ _ _)) (normAddB t1' (normAddB t3 t4))
 
+/-- The three centres `w₀ = 1/4 + ib` of the zero count: `b = 3/2, 9/2, 15/2`. -/
+def lc0 : Q := ⟨3, 2, by decide⟩
+def lc1 : Q := ⟨9, 2, by decide⟩
+def lc2 : Q := ⟨15, 2, by decide⟩
+
 end Cx
 
 end TDLean.Constructive

@@ -3512,6 +3512,13 @@ import TDLean.Constructive.CxLamPoly
 -- W1402: the winding integral from half-plane pieces, counted in quarter turns
 import TDLean.Constructive.CxWindLoop
 
+-- W1403: every zero of L(s, chi_5) with |Im s| <= 16.75 is on the critical line, eight in all
+import TDLean.Constructive.CxLamCount
+import TDLean.Constructive.CxLamMom
+import TDLean.Constructive.CxLamSym
+import TDLean.Constructive.CxLamTab
+import TDLean.Constructive.CxLamTiles
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5308,3 +5315,4 @@ import TDLean.Audit.ConstructiveWave1399
 import TDLean.Audit.ConstructiveWave1400
 import TDLean.Audit.ConstructiveWave1401
 import TDLean.Audit.ConstructiveWave1402
+import TDLean.Audit.ConstructiveWave1403

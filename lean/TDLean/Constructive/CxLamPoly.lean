@@ -11,7 +11,7 @@
     no polynomial factor and no constant: `ε = 1` for `χ₅`;
   * **a half-plane tile** (`Cx.htileOK`, **`Cx.lam_half`**): for a rational direction `(p, q)` with `|p| + |q| ≤ 1`
     and the Taylor shift of `Q̂` at `u₀`, `Re((p + iq)·Λ(w₀ + u)) ≥ Re((p + iq) c₀) − r B_r(Q̂'_{u₀}) − 2E` and
-    `‖Λ(w₀ + u)‖ ≤ ‖c₀‖ + r B_r + 2E` on `‖u − u₀‖ ≤ r`: the input of the winding count by half-plane pieces.
+    `‖Λ(w₀ + u)‖ ≤ ‖c₀‖ + r B_r + 2E` on `‖u − u₀‖ ≤ r`, `|Re u| ≤ 3/4`: the input of the winding count by half-plane pieces.
 
   Nothing here uses `Classical.choice`.
 -/
@@ -180,7 +180,7 @@ theorem re_rot_low {p q : Q} (hpq : Q.Le (Q.abs p + Q.abs q) 1) {z : Cx} {c : CQ
 
 /-- The side conditions of a tile `‖u − u₀‖ ≤ r` around the centre `w₀ = 1/4 + ib`. -/
 def tileCtr (b : Q) (u0 : CQ) (r : Q) : Bool :=
-  decide (Q.Le 0 r) && decide (Q.Le (qcNrm u0 + r) rhoL) && decide (Q.Le (Q.abs u0.1 + r) (invSucc 3 + invSucc 1)) &&
+  decide (Q.Le 0 r) && decide (Q.Le (qcNrm u0 + r) rhoL) &&
     decide (Q.Le (Q.abs (invSucc 3) + Q.abs b + (qcNrm u0 + r)) wNk)
 
 /-- The tile's distance to the shifted value: `r B_r(Q̂'_{u₀}) + 2E`. -/
@@ -193,22 +193,16 @@ theorem abs_re_sub_le (u : Cx) (c : CQ) : R.Le (R.abs (u.re + -R.ofQ c.1)) (norm
 theorem lam_tile {b : Q} {ps : List PD} (hr : runK b ps 0 = true) (hl : ps.length = 1000)
     {psE : List (Nat × Int)} (hE : runEk psE 0 = true) (hlE : psE.length = 1000) {tab : List CQ} {tol Eb : Q}
     (ht : tabOKL ps tab tol = true) (heR : expOK (rhoL * 5) 60 = true) (hEb : Q.Le (E1L psE ps + tol) Eb)
-    {u0 : CQ} {r : Q} (hc : tileCtr b u0 r = true) {u : Cx} (hu : R.Le (norm (u + -cqc u0)) (R.ofQ r)) :
+    {u0 : CQ} {r : Q} (hc : tileCtr b u0 r = true) {u : Cx} (hu : R.Le (norm (u + -cqc u0)) (R.ofQ r))
+    (hre' : R.Le (R.abs u.re) (R.ofQ (invSucc 3 + invSucc 1))) :
     R.Le (norm (LamE 4 chi5v chi5_bd (vB b + u) + -cqc (tileC tab u0))) (R.ofQ (tileD tab u0 r Eb)) := by
   unfold tileCtr at hc
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hc
-  obtain ⟨⟨⟨hr0, hρ⟩, hre⟩, hw⟩ := hc
+  obtain ⟨⟨hr0, hρ⟩, hw⟩ := hc
   have hU : R.Le (norm u) (R.ofQ (qcNrm u0 + r)) :=
     R.le_of_eqv_of_le (norm_respects (udec_alg u u0)) (normAddB (norm_cq _ _) hu)
   have hρ1 : R.Le (norm u) (R.ofQ rhoL) := R.le_trans hU (R.ofQ_le hρ)
   have hρ2 : R.Le (norm (-conj u)) (R.ofQ rhoL) := R.le_of_eqv_of_le (R.eqv_trans (norm_neg _) (norm_conj _)) hρ1
-  have hure : R.Le (R.abs u.re) (R.ofQ (Q.abs u0.1 + r)) := by
-    have a1 := R.le_trans (abs_re_sub_le u u0) hu
-    have e : R.Eqv u.re (R.ofQ u0.1 + (u.re + -R.ofQ u0.1)) :=
-      RE.eqv [u.re] (e1 := .var 0) (e2 := .add (.const u0.1) (.add (.var 0) (.neg (.const u0.1)))) fun v => by qrc
-    exact R.le_trans (R.le_of_eqv (R.abs_respects e)) (R.le_trans (R.abs_add_le _ _)
-      (R.le_trans (R.add_le_add (R.le_of_eqv (R.abs_ofQ_eqv _)) a1) (R.le_of_eqv (R.eqv_symm (ofQ_add' _ _)))))
-  have hre' : R.Le (R.abs u.re) (R.ofQ (invSucc 3 + invSucc 1)) := R.le_trans hure (R.ofQ_le hre)
   have hv1 : R.Le (vB b + u).re (R.ofQ 1) := by
     show R.Le (R.ofQ (invSucc 3) + u.re) _
     refine R.le_trans (R.add_le_add (R.le_refl _) (R.le_trans (R.le_abs_self' _) hre')) (R.le_of_eqv (RE.eqv []
@@ -245,7 +239,8 @@ def htileOK (b : Q) (tab : List CQ) (Eb : Q) (pq : CQ) (u0 : CQ) (r : Q) : Bool 
 theorem lam_half {b : Q} {ps : List PD} (hr : runK b ps 0 = true) (hl : ps.length = 1000)
     {psE : List (Nat × Int)} (hE : runEk psE 0 = true) (hlE : psE.length = 1000) {tab : List CQ} {tol Eb : Q}
     (ht : tabOKL ps tab tol = true) (heR : expOK (rhoL * 5) 60 = true) (hEb : Q.Le (E1L psE ps + tol) Eb)
-    {pq u0 : CQ} {r : Q} (hc : htileOK b tab Eb pq u0 r = true) {u : Cx} (hu : R.Le (norm (u + -cqc u0)) (R.ofQ r)) :
+    {pq u0 : CQ} {r : Q} (hc : htileOK b tab Eb pq u0 r = true) {u : Cx} (hu : R.Le (norm (u + -cqc u0)) (R.ofQ r))
+    (hre : R.Le (R.abs u.re) (R.ofQ (invSucc 3 + invSucc 1))) :
     R.Le (R.ofQ ((pq.1 * (tileC tab u0).1 + -(pq.2 * (tileC tab u0).2)) + -tileD tab u0 r Eb))
         (cq pq.1 pq.2 * LamE 4 chi5v chi5_bd (vB b + u)).re ∧
       R.Le (norm (LamE 4 chi5v chi5_bd (vB b + u))) (R.ofQ (qcNrm (tileC tab u0) + tileD tab u0 r Eb)) ∧
@@ -253,7 +248,7 @@ theorem lam_half {b : Q} {ps : List PD} (hr : runK b ps 0 = true) (hl : ps.lengt
   unfold htileOK at hc
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hc
   obtain ⟨⟨hc1, hpq⟩, hpos⟩ := hc
-  have t := lam_tile hr hl hE hlE ht heR hEb hc1 hu
+  have t := lam_tile hr hl hE hlE ht heR hEb hc1 hu hre
   refine ⟨re_rot_low hpq t, ?_, hpos⟩
   exact R.le_of_eqv_of_le (norm_respects (decomp_alg _ (tileC tab u0).1 (tileC tab u0).2))
     (R.le_trans (normAddB t (norm_cq _ _)) (R.le_of_eqv (R.ofQ_eqv (Q.add_comm _ _))))

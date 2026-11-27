@@ -73,9 +73,9 @@ def dirR : Nat → CQ
   | _ => (0, -1)
 
 abbrev dirQ (q : Nat) : CQ := dirR (q % 4)
-abbrev uQ (q : Nat) : Cx := cqc (dirQ q)
+abbrev uDir (q : Nat) : Cx := cqc (dirQ q)
 
-theorem dirQ_norm (q : Nat) : R.Le (norm (uQ q)) (R.ofQ (mq 1)) := by
+theorem dirQ_norm (q : Nat) : R.Le (norm (uDir q)) (R.ofQ (mq 1)) := by
   refine R.le_trans (norm_cq _ _) (R.ofQ_le ?_)
   have : q % 4 = 0 ∨ q % 4 = 1 ∨ q % 4 = 2 ∨ q % 4 = 3 := by omega
   rcases this with h | h | h | h <;> (show Q.Le (Q.abs (dirR (q % 4)).1 + Q.abs (dirR (q % 4)).2) (mq 1); rw [h]; decide)
@@ -87,7 +87,7 @@ theorem rot_gen (p q : Q) (z : Cx) : Eqv (cq (-q) p * z) ⟨-(cq p q * z).im, (c
     RE.eqv [z.re, z.im] (e1 := .add (.mul (.const (-q)) (.var 1)) (.mul (.const p) (.var 0)))
       (e2 := .add (.mul (.const p) (.var 0)) (.neg (.mul (.const q) (.var 1)))) fun v => by qrc⟩
 
-theorem rot_succ (q : Nat) (z : Cx) : Eqv (uQ (q + 1) * z) ⟨-(uQ q * z).im, (uQ q * z).re⟩ := by
+theorem rot_succ (q : Nat) (z : Cx) : Eqv (uDir (q + 1) * z) ⟨-(uDir q * z).im, (uDir q * z).re⟩ := by
   have hs : (q + 1) % 4 = (q % 4 + 1) % 4 := by omega
   have : q % 4 = 0 ∨ q % 4 = 1 ∨ q % 4 = 2 ∨ q % 4 = 3 := by omega
   show Eqv (cqc (dirR ((q + 1) % 4)) * z) ⟨-(cqc (dirR (q % 4)) * z).im, (cqc (dirR (q % 4)) * z).re⟩
@@ -111,23 +111,23 @@ theorem lgD_same {e S e' S' : Nat} {z w : Cx} (h : LD e S z) (h' : LD e' S' w) (
 
 /-- **The junction identity**: `log(i^{q'} z) − log(i^q z) = i(π/2)·d` for the quarter step `d`. -/
 theorem junction {e S e' S' : Nat} {q q' : Nat} {z : Cx} {d : Int} (hd : qstep q q' = some d)
-    (h : LD e S (uQ q * z)) (h' : LD e' S' (uQ q' * z)) :
+    (h : LD e S (uDir q * z)) (h' : LD e' S' (uDir q' * z)) :
     Eqv (lgD e' S' _ h' + -lgD e S _ h) (Yq d) := by
   unfold qstep at hd
   split_ifs at hd with h1 h2 h3
   · cases hd
-    have eu : uQ q' = uQ q := by show cqc (dirR (q' % 4)) = cqc (dirR (q % 4)); rw [h1]
+    have eu : uDir q' = uDir q := by show cqc (dirR (q' % 4)) = cqc (dirR (q % 4)); rw [h1]
     have e := lgD_same h' h (by rw [eu]; exact eqv_refl _)
     refine eqv_trans (add_respects e (eqv_refl _)) (eqv_trans (sub_self_zero _) ?_)
     exact ⟨R.eqv_refl _, RE.eqv [R.piHalf] (e1 := .const 0) (e2 := .mul (.const (ofInt 0)) (.var 0)) fun v => by qrc⟩
   · cases hd
-    have eu : uQ q' = uQ (q + 1) := by show cqc (dirR (q' % 4)) = cqc (dirR ((q + 1) % 4)); rw [h2]
-    have hr : Eqv (uQ q' * z) ⟨-(uQ q * z).im, (uQ q * z).re⟩ := by rw [eu]; exact rot_succ q z
+    have eu : uDir q' = uDir (q + 1) := by show cqc (dirR (q' % 4)) = cqc (dirR ((q + 1) % 4)); rw [h2]
+    have hr : Eqv (uDir q' * z) ⟨-(uDir q * z).im, (uDir q * z).re⟩ := by rw [eu]; exact rot_succ q z
     refine eqv_trans (junction_up h h' hr) ⟨R.eqv_refl _, ?_⟩
     exact RE.eqv [R.piHalf] (e1 := .var 0) (e2 := .mul (.const (ofInt 1)) (.var 0)) fun v => by qrc
   · cases hd
-    have eu : uQ q = uQ (q' + 1) := by show cqc (dirR (q % 4)) = cqc (dirR ((q' + 1) % 4)); rw [h3]
-    have hr : Eqv (uQ q * z) ⟨-(uQ q' * z).im, (uQ q' * z).re⟩ := by rw [eu]; exact rot_succ q' z
+    have eu : uDir q = uDir (q' + 1) := by show cqc (dirR (q % 4)) = cqc (dirR ((q' + 1) % 4)); rw [h3]
+    have hr : Eqv (uDir q * z) ⟨-(uDir q' * z).im, (uDir q' * z).re⟩ := by rw [eu]; exact rot_succ q' z
     have j := junction_up h' h hr
     refine eqv_trans (eqv_trans (CE.eqv [lgD e' S' _ h', lgD e S _ h] (e1 := .add (.var 0) (.neg (.var 1)))
       (e2 := .neg (.add (.var 1) (.neg (.var 0)))) (fun v => by cering) (fun v => by cering)) (neg_respects j)) ?_
@@ -161,8 +161,8 @@ variable {γ γ' : R → Cx} {M : Nat} {ωd ωg ωγ : Nat → Nat} {c B B' : Na
 /-- **A side certificate**: from `a` in direction `q`, breakpoints `(t₁, q₁), …`, to `b`; every rational point of
 every piece has `i^{q_k} γ` in `LD e S`, and consecutive directions differ by at most a quarter turn. -/
 def SideOK (γ : R → Cx) (e S : Nat) : Q → Nat → List (Q × Nat) → Q → Prop
-  | a, q, [], b => Q.Lt a b ∧ ∀ t : Q, Q.Le a t → Q.Le t b → LD e S (uQ q * γ (R.ofQ t))
-  | a, q, (t1, q1) :: rest, b => Q.Lt a t1 ∧ (∀ t : Q, Q.Le a t → Q.Le t t1 → LD e S (uQ q * γ (R.ofQ t))) ∧
+  | a, q, [], b => Q.Lt a b ∧ ∀ t : Q, Q.Le a t → Q.Le t b → LD e S (uDir q * γ (R.ofQ t))
+  | a, q, (t1, q1) :: rest, b => Q.Lt a t1 ∧ (∀ t : Q, Q.Le a t → Q.Le t t1 → LD e S (uDir q * γ (R.ofQ t))) ∧
       (qstep q q1).isSome = true ∧ SideOK γ e S t1 q1 rest b
 
 /-- The last direction of a side. -/
@@ -181,12 +181,12 @@ theorem SideOK_lt {γ : R → Cx} {e S : Nat} : ∀ (rest : List (Q × Nat)) (a 
   | (_, q1) :: rest, _, _, b, h => Q.lt_trans h.1 (SideOK_lt rest _ q1 b h.2.2.2)
 
 theorem SideOK_start {γ : R → Cx} {e S : Nat} : ∀ (rest : List (Q × Nat)) (a : Q) (q : Nat) (b : Q),
-    SideOK γ e S a q rest b → LD e S (uQ q * γ (R.ofQ a))
+    SideOK γ e S a q rest b → LD e S (uDir q * γ (R.ofQ a))
   | [], _, _, _, h => h.2 _ (Q.le_refl _) (Q.le_of_lt h.1)
   | _ :: _, _, _, _, h => h.2.1 _ (Q.le_refl _) (Q.le_of_lt h.1)
 
 theorem SideOK_end {γ : R → Cx} {e S : Nat} : ∀ (rest : List (Q × Nat)) (a : Q) (q : Nat) (b : Q),
-    SideOK γ e S a q rest b → LD e S (uQ (lastQ q rest) * γ (R.ofQ b))
+    SideOK γ e S a q rest b → LD e S (uDir (lastQ q rest) * γ (R.ofQ b))
   | [], _, _, _, h => h.2 _ (Q.le_of_lt h.1) (Q.le_refl _)
   | (_, q1) :: rest, _, _, b, h => SideOK_end rest _ q1 b h.2.2.2
 
