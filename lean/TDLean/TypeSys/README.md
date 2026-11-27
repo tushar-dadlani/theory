@@ -20,6 +20,8 @@ unsound: both systems are data, and the theorems are about their derivations.
 | `Sn.lean` | **Strong normalisation of System F** (Girard) by reducibility candidates: `Cand` (CR1–CR3), the interpretation `interp` of types (an arrow is a function space, `Π X : *. B` the intersection over all candidates, an impredicative quantifier over `Tm → Prop`), `interp_cand`, `interp_lift`, `interp_inst`, `interp_mask`; parallel substitution `sub`; **`fund`**: the fundamental theorem; **`lam2_sn`**: every typed term in any context is strongly normalising; `lam2_wn`: it reduces to a β-normal term of its type; **`nat_all_canonical`**, **`nat_all_exact`**: every closed term of type `Nat` is β-convertible to a numeral or `λX f. f`, and βη-convertible to `n̄` for exactly one `n` |
 | `Frege.lean` | Induction made internal: `lamP2` (System F plus families `Nat → *`: rules `(*,*)`, `(□,*)`, `(*,□)`), containing `lam2` (`der_mono`, `lam2_le`); Frege–Dedekind numbers `Ind n = Π P : Nat → *. P 0 → (Π m. P m → P (S m)) → P n`; **`indPrin_check`**: the induction principle `Π P. P 0 → (Π m. P m → P (S m)) → Π n. Ind n → P n` is a closed term, checked by the kernel-run checker; `ind0_check`, `indS_check`, **`num_ind`**: every numeral is inductive; **`addZero_check`**: `Π n. Ind n → add n 0 = n` (Leibniz) proved inside `λP2` by induction, while `add x 0` and `x` are not β-convertible (`addZero_not_conv`) |
 | `LamP2.lean` | **`lamP2_consistent`**: `λP2` has no closed term of `⊥`, so its internal induction is not vacuous; a truth-value model that forgets term dependencies (`evP`), with classes of constructors and kinds (`CK`); types of `λP2` are not normal, so conversion goes through `ck_par` (a parallel step keeps class and value) and Church–Rosser (`ck_conv`); `lamP2_main` |
+| `SnP2.lean` | **`lamP2_sn`**: strong normalisation of `λP2`, for every typed term, type, family and kind in any context; the candidates of `Sn.lean` with an interpretation `ip` that forgets term dependencies as `evP` does (`T a` is `T`, `λx:A. T` is `T`, `Π X : K. B` ranges over the candidate of the kind `K` and all candidates for `X`); `ip_cand`, `ip_lift`, `ip_inst`, `ip_mask`; **`ip_conv`**: convertible classified types have the same candidate (through `ck_par` and Church–Rosser); **`fundP`**: the fundamental theorem |
+| `Leibniz.lean` | **`subred_ctx`**: subject reduction for every PTS, for a step in the subject or in the context (`pi_inj`: Π-injectivity; `gen_pi`; `der_ty`: correctness of types); **`leibniz_neq`**: for distinct closed normal `a`, `b`, no closed term of `λP2` has type `Π Q : Nat → *. Q a → Q b` (normal form by `lamP2_sn`, kept typed by `subred_pts_star`; a normal `c : Q b` under `x : Q a` can only be `x`); **`zero_ne_one`**, `num_neq`: `λP2` does not prove `0 = 1`, nor `m = n` for `m ≠ n`; `Eq_db`: this is `Fr.Eq` of `Frege.lean` |
 
 ## The point
 
@@ -42,15 +44,15 @@ term the checker gives that type, and `nat_canonical` shows the type means exact
 against it. Induction does not come with the type: for Church numerals, `P 0 → (∀ n, P n → P (succ n)) → ∀ n, P n`
 is not provable inside System F (or the Calculus of Constructions; Geuvers 2001, cited from memory). Here
 induction is used only in the meta-theory (Lean's `Nat`, e.g. `num_typed`, `iter_pred`); inside the object system
-it would have to be added as a rule, as Lean does with inductive types. `Frege.lean` makes it internal the other way, by definition: in `λP2` a number is a term `n` with a proof of `Ind n` (every property closed under `0` and `S` holds of `n`), and induction is then a closed term of the system; `num_ind` shows every numeral qualifies and `LamP2.lean` shows the system is consistent. The cost: `Π n : Nat. Ind n` is not provable, so the proof of `Ind n` travels with `n`.
+it would have to be added as a rule, as Lean does with inductive types. `Frege.lean` makes it internal the other way, by definition: in `λP2` a number is a term `n` with a proof of `Ind n` (every property closed under `0` and `S` holds of `n`), and induction is then a closed term of the system; `num_ind` shows every numeral qualifies, `LamP2.lean` shows the system is consistent, and `Leibniz.lean` that it does not prove `0 = 1`. The cost: `Π n : Nat. Ind n` is not provable, so the proof of `Ind n` travels with `n`.
 
 ## Limits
 
 * Consistency is proved only for System F (`lam2`), a system much weaker than Lean, by a
   two-valued model. By Gödel's second theorem no such proof exists inside Lean for a system as
   strong as Lean itself.
-* The model of `λP2` forgets terms, so it shows `⊥` unprovable but cannot refute `0 = 1`; strong normalisation of `λP2` is not proved.
-* Strong normalisation (`lam2_sn`) is proved for System F only. Each stronger system (e.g. the Calculus of
+* The model of `λP2` forgets terms, so it shows `⊥` unprovable but cannot refute `0 = 1`; that needs strong normalisation (`lamP2_sn`) and subject reduction, which give `zero_ne_one`. It is a fact about `λP2`, proved in Lean: `λP2` cannot prove `0 ≠ 1` itself (there is no large elimination).
+* Strong normalisation is proved for System F (`lam2_sn`) and `λP2` (`lamP2_sn`) only. Each stronger system (e.g. the Calculus of
   Constructions) needs its own proof. By Gödel's second theorem no such proof exists inside Lean for a system as
   strong as Lean itself.
 * The checker is incomplete by design (fuel, bounded normalisation); it is used only to produce

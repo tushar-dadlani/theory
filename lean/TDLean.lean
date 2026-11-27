@@ -3554,6 +3554,10 @@ import TDLean.TypeSys.Sn
 import TDLean.TypeSys.Frege
 import TDLean.TypeSys.LamP2
 
+-- TypeSys W7: strong normalisation of lambda P2, subject reduction for every PTS, and lambda P2 does not prove 0 = 1
+import TDLean.TypeSys.Leibniz
+import TDLean.TypeSys.SnP2
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5361,3 +5365,4 @@ import TDLean.Audit.TypeSysWave4
 import TDLean.Audit.TypeSysWave5a
 import TDLean.Audit.TypeSysWave5b
 import TDLean.Audit.TypeSysWave6
+import TDLean.Audit.TypeSysWave7
