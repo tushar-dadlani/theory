@@ -3525,6 +3525,9 @@ import TDLean.TypeSys.Hurkens
 import TDLean.TypeSys.Pts
 import TDLean.TypeSys.SystemF
 
+-- W1404: the explicit formula for L(s, chi_5) over all its zeros up to height 16.75
+import TDLean.Constructive.CxLamExpl5
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5323,3 +5326,4 @@ import TDLean.Audit.ConstructiveWave1401
 import TDLean.Audit.ConstructiveWave1402
 import TDLean.Audit.ConstructiveWave1403
 import TDLean.Audit.TypeSysWave1
+import TDLean.Audit.ConstructiveWave1404
