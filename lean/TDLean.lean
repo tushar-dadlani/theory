@@ -3531,6 +3531,10 @@ import TDLean.Constructive.CxLamExpl5
 -- W1405: the bottom edge of the explicit formula for L(s, chi_5) bounded by 1e-80
 import TDLean.Constructive.CxLamBot5
 
+-- TypeSys W2: definitions are conservative, and a library grown by a sound kernel is sound
+import TDLean.TypeSys.Defs
+import TDLean.TypeSys.Library
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5331,3 +5335,4 @@ import TDLean.Audit.ConstructiveWave1403
 import TDLean.Audit.TypeSysWave1
 import TDLean.Audit.ConstructiveWave1404
 import TDLean.Audit.ConstructiveWave1405
+import TDLean.Audit.TypeSysWave2

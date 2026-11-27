@@ -11,12 +11,21 @@ unsound: both systems are data, and the theorems are about their derivations.
 | `Church.lean` | The de Bruijn lemmas (`lift_fuse`, `lift_comm`, `lift_inst`, `inst_inst`, …), parallel reduction, the complete development and the triangle; **`conv_join`**: Church–Rosser |
 | `SystemF.lean` | `lam2` (System F: `* : □`, rules `(*,*)`, `(□,*)`) and `lamStar` (the same with `* : *`); the types of System F are normal, so convertible shapes are equal (`sh_conv`); a truth-value model; **`lam2_consistent`**: no closed term of `⊥ = Π P : *. P` |
 | `Hurkens.lean` | Hurkens' paradox, written with named binders and compiled to de Bruijn form; **`lamStar_bot`**: `⊢ paradox : ⊥` in `lamStar`, by the checker run in the kernel; `lamStar_all`: every closed type is inhabited; **`one_axiom`**: the two systems differ only in the axiom of `*`, and exactly one of them proves `⊥` |
+| `Defs.lean` | Definitions as a conservative extension: terms with constants `dc k`, typing with δ-conversion (`DerD`); derivable terms are well scoped (`der_scoped`), unfolding commutes with `lift`/`inst` and preserves conversion and derivations (`der_unf`); **`conservative`**: a judgement of the old language derivable with typed definitions is derivable without them, so `lam2` with any definitions stays consistent (`lam2_defs_consistent`); **`size_unf`**, **`promote_pays`**: unfolding adds `|b| − 1` per use, and a definition used `n` times shortens the proof exactly when `|b| < n·(|b| − 1)` |
+| `Library.lean` | `KSys`: a Boolean kernel sound for label extensions; **`KSys.lib_sound`**: every entry of a library grown by admitting kernel-accepted pairs is in its label, whoever proposed it; `KSys.end_to_end`: plus a faithful label, it is in the intent; `ptsSys`, `pts_lib_sound`: the PTS checker as such a kernel; `lamStar_lib`: a sound kernel for an inconsistent system admits `⊢ paradox : ⊥` |
 
 ## The point
 
 `one_axiom` states, in one theorem, that soundness is a property of the rule set and not of the
 checker or of the conversion relation: replacing `* : □` by `* : *` turns a consistent system
 into one in which every closed type is inhabited.
+
+`Defs.lean` and `Library.lean` check the core of *A Theory of Definition: Search, Verification,
+and the Cost of Precision* (draft, Nov 2026) for pure type systems: Corollary 8.10 (definitions
+change cost, not truth) as `conservative` beside `one_axiom` (an axiom changes truth), Proposition
+7.4 with proof size as the cost (`promote_pays`), and Theorems 8.1 and 8.3 (`KSys.lib_sound`,
+`KSys.end_to_end`). `lamStar_lib` separates the two trust conditions: a sound kernel guarantees
+that entries are derivable, not that the rules are consistent.
 
 ## Limits
 
