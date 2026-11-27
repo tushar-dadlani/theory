@@ -3558,6 +3558,12 @@ import TDLean.TypeSys.LamP2
 import TDLean.TypeSys.Leibniz
 import TDLean.TypeSys.SnP2
 
+-- TypeSys W8: a primitive Nat with a dependent recursor in lambda P2; induction internal for every number, and the system consistent
+import TDLean.TypeSys.NatCons
+import TDLean.TypeSys.NatInd
+import TDLean.TypeSys.NatSyn
+import TDLean.TypeSys.NatTy
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5366,3 +5372,4 @@ import TDLean.Audit.TypeSysWave5a
 import TDLean.Audit.TypeSysWave5b
 import TDLean.Audit.TypeSysWave6
 import TDLean.Audit.TypeSysWave7
+import TDLean.Audit.TypeSysWave8
