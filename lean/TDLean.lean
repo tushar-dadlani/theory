@@ -3509,6 +3509,9 @@ import TDLean.Constructive.CxLamCertK
 -- W1401: Lambda(s, chi_5) as a polynomial on discs, and half-plane tiles
 import TDLean.Constructive.CxLamPoly
 
+-- W1402: the winding integral from half-plane pieces, counted in quarter turns
+import TDLean.Constructive.CxWindLoop
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5304,3 +5307,4 @@ import TDLean.Audit.ConstructiveWave1398
 import TDLean.Audit.ConstructiveWave1399
 import TDLean.Audit.ConstructiveWave1400
 import TDLean.Audit.ConstructiveWave1401
+import TDLean.Audit.ConstructiveWave1402
