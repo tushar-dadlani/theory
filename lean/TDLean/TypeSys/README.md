@@ -15,6 +15,7 @@ unsound: both systems are data, and the theorems are about their derivations.
 | `Library.lean` | `KSys`: a Boolean kernel sound for label extensions; **`KSys.lib_sound`**: every entry of a library grown by admitting kernel-accepted pairs is in its label, whoever proposed it; `KSys.end_to_end`: plus a faithful label, it is in the intent; `ptsSys`, `pts_lib_sound`: the PTS checker as such a kernel; `lamStar_lib`: a sound kernel for an inconsistent system admits `⊢ paradox : ⊥` |
 | `Numerals.lean` | Numbers from types: in System F a term is a number when the checker derives `⊢ t : Nat`, `Nat = Π X : *. (X → X) → X → X`; convertible normal forms are equal (`conv_nf`, by Church–Rosser), so distinct numerals are not convertible (`num_inj`); **`num_typed`**: every numeral `λX f x. fⁿ x` has type `Nat`; **`num_app`**: a numeral is its own iterator; `succ`, `add`, `mul`, `iszero`, `pred` (through pairs), `sub` and `leq`, each typed by the kernel-run checker, compute correctly for all inputs (`add_conv`, `mul_conv`, `pred_conv`, `sub_conv`, `leq_conv`); **`leq_decides`**: `leq m̄ n̄ : Bool` converts to `tt` exactly when `m ≤ n`. Order is a separate definition, not part of `Nat` |
 | `Canon.lean` | Thinning at any depth (`thin`), generation lemmas (`gen_var`, `gen_app`, `gen_lam`, `gen_sp`); in System F a type convertible to a normal term is that term (`conv_sh_nf`); **`nat_canonical`**: a β-normal closed term of type `Nat` is a numeral `λX f x. fⁿ x` or `λX f. f` (the η-short `1`, not β-convertible to `1̄`, `etaOne_ne_one`); **`nat_counts`**, `count_unique`: every such term acts as `Fⁿ x` for exactly one `n` |
+| `Eta.lean` | η and βη-conversion (`EStep`, `ConvE`); βη is not Church–Rosser on annotated terms (`annot_not_cr`, Nederpelt: `λx:*. (λy:□. y) x`); on terms with erased annotations β and η commute (`be_comm`), η is subcommutative (`eta_local`), and by Hindley–Rosen **`cr_er`**: βη-confluence; `convE_join`: βη-convertible terms have erasures with a common reduct; **`convE_num_inj`**: distinct numerals are not βη-convertible; **`nat_exact`**: a β-normal closed term of type `Nat` is βη-convertible to `n̄` for exactly one `n`; **`nat_canonical_bn`**, `cnum_bn`, `cnum_inj`: the βη-normal closed terms of type `Nat` are exactly `cnum n` (`λX f. f` for `1`, `n̄` otherwise), one for each `n` |
 
 ## The point
 
@@ -33,7 +34,7 @@ that entries are derivable, not that the rules are consistent.
 
 `Numerals.lean` and `Canon.lean` take nothing as a number by assumption: `Nat` is a System F type, a number is a
 term the checker gives that type, and `nat_canonical` shows the type means exactly the counts (up to one
-η-variant). Counting (`succ`, `add`, `mul`) comes with the type; order (`leq`) is a separate definition checked
+η-variant; with η, `nat_exact` and `nat_canonical_bn` make it exact: one βη-class, and one βη-normal form, per `n`). Counting (`succ`, `add`, `mul`) comes with the type; order (`leq`) is a separate definition checked
 against it. Induction does not come with the type: for Church numerals, `P 0 → (∀ n, P n → P (succ n)) → ∀ n, P n`
 is not provable inside System F (or the Calculus of Constructions; Geuvers 2001, cited from memory). Here
 induction is used only in the meta-theory (Lean's `Nat`, e.g. `num_typed`, `iter_pred`); inside the object system
@@ -44,7 +45,7 @@ it would have to be added as a rule, as Lean does with inductive types.
 * Consistency is proved only for System F (`lam2`), a system much weaker than Lean, by a
   two-valued model. By Gödel's second theorem no such proof exists inside Lean for a system as
   strong as Lean itself.
-* `nat_canonical` is about β-normal terms; that every typed term has a normal form (strong normalisation of
+* `nat_canonical`, `nat_exact` and `nat_canonical_bn` are about β-normal terms; that every typed term has a normal form (strong normalisation of
   System F, Girard) is not proved here.
 * The checker is incomplete by design (fuel, bounded normalisation); it is used only to produce
   derivations, and no theorem depends on its completeness.
