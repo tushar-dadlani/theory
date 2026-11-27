@@ -37,6 +37,7 @@ globs = [
   "TDLean.Fourier.+",
   "TDLean.IO.+",
   "TDLean.Inference.+",
+  "TDLean.TypeSys.+",
   "TDLean.MonoidAlgebra.+",
   "TDLean.Newman.+",
   "TDLean.NumberTheory.+",

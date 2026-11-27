@@ -3519,6 +3519,12 @@ import TDLean.Constructive.CxLamSym
 import TDLean.Constructive.CxLamTab
 import TDLean.Constructive.CxLamTiles
 
+-- TypeSys W1: System F consistent and Type:Type inconsistent, in one set of PTS rules
+import TDLean.TypeSys.Church
+import TDLean.TypeSys.Hurkens
+import TDLean.TypeSys.Pts
+import TDLean.TypeSys.SystemF
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5316,3 +5322,4 @@ import TDLean.Audit.ConstructiveWave1400
 import TDLean.Audit.ConstructiveWave1401
 import TDLean.Audit.ConstructiveWave1402
 import TDLean.Audit.ConstructiveWave1403
+import TDLean.Audit.TypeSysWave1
