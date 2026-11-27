@@ -16,6 +16,8 @@ unsound: both systems are data, and the theorems are about their derivations.
 | `Numerals.lean` | Numbers from types: in System F a term is a number when the checker derives `⊢ t : Nat`, `Nat = Π X : *. (X → X) → X → X`; convertible normal forms are equal (`conv_nf`, by Church–Rosser), so distinct numerals are not convertible (`num_inj`); **`num_typed`**: every numeral `λX f x. fⁿ x` has type `Nat`; **`num_app`**: a numeral is its own iterator; `succ`, `add`, `mul`, `iszero`, `pred` (through pairs), `sub` and `leq`, each typed by the kernel-run checker, compute correctly for all inputs (`add_conv`, `mul_conv`, `pred_conv`, `sub_conv`, `leq_conv`); **`leq_decides`**: `leq m̄ n̄ : Bool` converts to `tt` exactly when `m ≤ n`. Order is a separate definition, not part of `Nat` |
 | `Canon.lean` | Thinning at any depth (`thin`), generation lemmas (`gen_var`, `gen_app`, `gen_lam`, `gen_sp`); in System F a type convertible to a normal term is that term (`conv_sh_nf`); **`nat_canonical`**: a β-normal closed term of type `Nat` is a numeral `λX f x. fⁿ x` or `λX f. f` (the η-short `1`, not β-convertible to `1̄`, `etaOne_ne_one`); **`nat_counts`**, `count_unique`: every such term acts as `Fⁿ x` for exactly one `n` |
 | `Eta.lean` | η and βη-conversion (`EStep`, `ConvE`); βη is not Church–Rosser on annotated terms (`annot_not_cr`, Nederpelt: `λx:*. (λy:□. y) x`); on terms with erased annotations β and η commute (`be_comm`), η is subcommutative (`eta_local`), and by Hindley–Rosen **`cr_er`**: βη-confluence; `convE_join`: βη-convertible terms have erasures with a common reduct; **`convE_num_inj`**: distinct numerals are not βη-convertible; **`nat_exact`**: a β-normal closed term of type `Nat` is βη-convertible to `n̄` for exactly one `n`; **`nat_canonical_bn`**, `cnum_bn`, `cnum_inj`: the βη-normal closed terms of type `Nat` are exactly `cnum n` (`λX f. f` for `1`, `n̄` otherwise), one for each `n` |
+| `Subred.lean` | The substitution lemma for any PTS at any depth of the context (`der_subst`); **`subred`**: subject reduction for System F (Π-injectivity from Church–Rosser; types are normal and never step); **`typed_nf`**: a typed term with no β-step is β-normal; `SN` (strong normalisation, an inductive predicate) and `sn_nf`; canonicity for strongly normalising closed terms of type `Nat` (`nat_sn_canonical`, `nat_sn_exact`) |
+| `Sn.lean` | **Strong normalisation of System F** (Girard) by reducibility candidates: `Cand` (CR1–CR3), the interpretation `interp` of types (an arrow is a function space, `Π X : *. B` the intersection over all candidates, an impredicative quantifier over `Tm → Prop`), `interp_cand`, `interp_lift`, `interp_inst`, `interp_mask`; parallel substitution `sub`; **`fund`**: the fundamental theorem; **`lam2_sn`**: every typed term in any context is strongly normalising; `lam2_wn`: it reduces to a β-normal term of its type; **`nat_all_canonical`**, **`nat_all_exact`**: every closed term of type `Nat` is β-convertible to a numeral or `λX f. f`, and βη-convertible to `n̄` for exactly one `n` |
 
 ## The point
 
@@ -34,7 +36,7 @@ that entries are derivable, not that the rules are consistent.
 
 `Numerals.lean` and `Canon.lean` take nothing as a number by assumption: `Nat` is a System F type, a number is a
 term the checker gives that type, and `nat_canonical` shows the type means exactly the counts (up to one
-η-variant; with η, `nat_exact` and `nat_canonical_bn` make it exact: one βη-class, and one βη-normal form, per `n`). Counting (`succ`, `add`, `mul`) comes with the type; order (`leq`) is a separate definition checked
+η-variant; with η, `nat_exact` and `nat_canonical_bn` make it exact: one βη-class, and one βη-normal form, per `n`). With strong normalisation (`lam2_sn`) and subject reduction (`subred`) this holds for every closed term of type `Nat`, normal or not (`nat_all_exact`). Counting (`succ`, `add`, `mul`) comes with the type; order (`leq`) is a separate definition checked
 against it. Induction does not come with the type: for Church numerals, `P 0 → (∀ n, P n → P (succ n)) → ∀ n, P n`
 is not provable inside System F (or the Calculus of Constructions; Geuvers 2001, cited from memory). Here
 induction is used only in the meta-theory (Lean's `Nat`, e.g. `num_typed`, `iter_pred`); inside the object system
@@ -45,8 +47,9 @@ it would have to be added as a rule, as Lean does with inductive types.
 * Consistency is proved only for System F (`lam2`), a system much weaker than Lean, by a
   two-valued model. By Gödel's second theorem no such proof exists inside Lean for a system as
   strong as Lean itself.
-* `nat_canonical`, `nat_exact` and `nat_canonical_bn` are about β-normal terms; that every typed term has a normal form (strong normalisation of
-  System F, Girard) is not proved here.
+* Strong normalisation (`lam2_sn`) is proved for System F only. Each stronger system (e.g. the Calculus of
+  Constructions) needs its own proof. By Gödel's second theorem no such proof exists inside Lean for a system as
+  strong as Lean itself.
 * The checker is incomplete by design (fuel, bounded normalisation); it is used only to produce
   derivations, and no theorem depends on its completeness.
 * Axioms: `propext` and `Quot.sound` (from `simp` and `omega`); no `Classical.choice`.

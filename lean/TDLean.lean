@@ -3544,6 +3544,12 @@ import TDLean.TypeSys.Canon
 -- TypeSys W4: exact canonicity with eta
 import TDLean.TypeSys.Eta
 
+-- TypeSys W5a: subject reduction
+import TDLean.TypeSys.Subred
+
+-- TypeSys W5b: strong normalisation of System F
+import TDLean.TypeSys.Sn
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5348,3 +5354,5 @@ import TDLean.Audit.TypeSysWave2
 import TDLean.Audit.TypeSysWave3
 import TDLean.Audit.TypeSysWave3b
 import TDLean.Audit.TypeSysWave4
+import TDLean.Audit.TypeSysWave5a
+import TDLean.Audit.TypeSysWave5b
