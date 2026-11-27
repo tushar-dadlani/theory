@@ -3550,6 +3550,10 @@ import TDLean.TypeSys.Subred
 -- TypeSys W5b: strong normalisation of System F
 import TDLean.TypeSys.Sn
 
+-- TypeSys W6: internal induction (Frege numbers in lambda P2)
+import TDLean.TypeSys.Frege
+import TDLean.TypeSys.LamP2
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5356,3 +5360,4 @@ import TDLean.Audit.TypeSysWave3b
 import TDLean.Audit.TypeSysWave4
 import TDLean.Audit.TypeSysWave5a
 import TDLean.Audit.TypeSysWave5b
+import TDLean.Audit.TypeSysWave6
