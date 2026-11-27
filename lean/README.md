@@ -90,7 +90,7 @@ TDLean/
   Symbols/                   the symbol ladder (00-04): 1, 2, 3 symbols; 2*3 -> primes
   Core/                      constructive arithmetic core (axiom-free) + mathlib bridge
   Constructive/              choice-free rationals, Bishop reals, continuity, limits, e
-  TypeSys/                   pure type systems as object languages: System F consistent, Type:Type not; definitions conservative
+  TypeSys/                   pure type systems as object languages: System F consistent, Type:Type not; definitions conservative; Nat from types (canonicity)
   Audit.lean                 the enforced axiom roll-call
   Audit/CrossCheck.lean      banned-lemma comparisons; nothing imports this
 scripts/check_sorry.sh       comment-aware syntactic gate + import hygiene

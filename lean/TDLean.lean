@@ -3538,6 +3538,9 @@ import TDLean.TypeSys.Library
 -- TypeSys W3a: numbers, counting and order from the types of System F
 import TDLean.TypeSys.Numerals
 
+-- TypeSys W3b: canonicity for Nat in System F
+import TDLean.TypeSys.Canon
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5340,3 +5343,4 @@ import TDLean.Audit.ConstructiveWave1404
 import TDLean.Audit.ConstructiveWave1405
 import TDLean.Audit.TypeSysWave2
 import TDLean.Audit.TypeSysWave3
+import TDLean.Audit.TypeSysWave3b

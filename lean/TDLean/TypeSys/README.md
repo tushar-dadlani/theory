@@ -14,6 +14,7 @@ unsound: both systems are data, and the theorems are about their derivations.
 | `Defs.lean` | Definitions as a conservative extension: terms with constants `dc k`, typing with δ-conversion (`DerD`); derivable terms are well scoped (`der_scoped`), unfolding commutes with `lift`/`inst` and preserves conversion and derivations (`der_unf`); **`conservative`**: a judgement of the old language derivable with typed definitions is derivable without them, so `lam2` with any definitions stays consistent (`lam2_defs_consistent`); **`size_unf`**, **`promote_pays`**: unfolding adds `|b| − 1` per use, and a definition used `n` times shortens the proof exactly when `|b| < n·(|b| − 1)` |
 | `Library.lean` | `KSys`: a Boolean kernel sound for label extensions; **`KSys.lib_sound`**: every entry of a library grown by admitting kernel-accepted pairs is in its label, whoever proposed it; `KSys.end_to_end`: plus a faithful label, it is in the intent; `ptsSys`, `pts_lib_sound`: the PTS checker as such a kernel; `lamStar_lib`: a sound kernel for an inconsistent system admits `⊢ paradox : ⊥` |
 | `Numerals.lean` | Numbers from types: in System F a term is a number when the checker derives `⊢ t : Nat`, `Nat = Π X : *. (X → X) → X → X`; convertible normal forms are equal (`conv_nf`, by Church–Rosser), so distinct numerals are not convertible (`num_inj`); **`num_typed`**: every numeral `λX f x. fⁿ x` has type `Nat`; **`num_app`**: a numeral is its own iterator; `succ`, `add`, `mul`, `iszero`, `pred` (through pairs), `sub` and `leq`, each typed by the kernel-run checker, compute correctly for all inputs (`add_conv`, `mul_conv`, `pred_conv`, `sub_conv`, `leq_conv`); **`leq_decides`**: `leq m̄ n̄ : Bool` converts to `tt` exactly when `m ≤ n`. Order is a separate definition, not part of `Nat` |
+| `Canon.lean` | Thinning at any depth (`thin`), generation lemmas (`gen_var`, `gen_app`, `gen_lam`, `gen_sp`); in System F a type convertible to a normal term is that term (`conv_sh_nf`); **`nat_canonical`**: a β-normal closed term of type `Nat` is a numeral `λX f x. fⁿ x` or `λX f. f` (the η-short `1`, not β-convertible to `1̄`, `etaOne_ne_one`); **`nat_counts`**, `count_unique`: every such term acts as `Fⁿ x` for exactly one `n` |
 
 ## The point
 
@@ -28,11 +29,23 @@ change cost, not truth) as `conservative` beside `one_axiom` (an axiom changes t
 `KSys.end_to_end`). `lamStar_lib` separates the two trust conditions: a sound kernel guarantees
 that entries are derivable, not that the rules are consistent.
 
+## Numbers from types, and what the type does not give
+
+`Numerals.lean` and `Canon.lean` take nothing as a number by assumption: `Nat` is a System F type, a number is a
+term the checker gives that type, and `nat_canonical` shows the type means exactly the counts (up to one
+η-variant). Counting (`succ`, `add`, `mul`) comes with the type; order (`leq`) is a separate definition checked
+against it. Induction does not come with the type: for Church numerals, `P 0 → (∀ n, P n → P (succ n)) → ∀ n, P n`
+is not provable inside System F (or the Calculus of Constructions; Geuvers 2001, cited from memory). Here
+induction is used only in the meta-theory (Lean's `Nat`, e.g. `num_typed`, `iter_pred`); inside the object system
+it would have to be added as a rule, as Lean does with inductive types.
+
 ## Limits
 
 * Consistency is proved only for System F (`lam2`), a system much weaker than Lean, by a
   two-valued model. By Gödel's second theorem no such proof exists inside Lean for a system as
   strong as Lean itself.
+* `nat_canonical` is about β-normal terms; that every typed term has a normal form (strong normalisation of
+  System F, Girard) is not proved here.
 * The checker is incomplete by design (fuel, bounded normalisation); it is used only to produce
   derivations, and no theorem depends on its completeness.
 * Axioms: `propext` and `Quot.sound` (from `simp` and `omega`); no `Classical.choice`.
