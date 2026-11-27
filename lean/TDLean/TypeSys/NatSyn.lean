@@ -10,6 +10,7 @@
   * parallel βι-reduction `Par`, stable under lifting and instantiation;
   * the complete development `dev` (β- and ι-redexes) and the triangle `par_triangle`; **`conv_join`**:
     βι-convertible terms have a common reduct;
+  * `step_lift`, `step_inst`, `conv_lift`, `conv_inst`: steps and conversion survive lifting and instantiation;
   * **`num_inj`**: the numerals `succⁿ zero` are pairwise not convertible.
 
   A separate namespace `PN`, so the names of `Pts.lean` are free.
@@ -506,6 +507,73 @@ theorem conv_join {t u : Tm} (h : Conv t u) : Join t u := by
     obtain ⟨w2, a2, b2⟩ := ih2
     obtain ⟨w, c1, c2⟩ := par_confl b1 a2
     exact ⟨w, Star.trans a1 c1, Star.trans b2 c2⟩
+
+/-! ## Steps under lifting and instantiation -/
+
+theorem step_lift {t u : Tm} (h : Step t u) : ∀ d c, Step (lift d c t) (lift d c u) := by
+  induction h with
+  | beta A b a =>
+    intro d c
+    have e := lift_inst d c 0 a b (Nat.zero_le _)
+    rw [Nat.sub_zero] at e
+    show Step (app (lam (lift d c A) (lift d (c + 1) b)) (lift d c a)) _
+    rw [e]
+    exact Step.beta _ _ _
+  | iz P a f => intro d c; exact Step.iz _ _ _
+  | is P a f n => intro d c; exact Step.is _ _ _ _
+  | piL B _ ih => intro d c; exact Step.piL _ (ih d c)
+  | piR A _ ih => intro d c; exact Step.piR _ (ih d (c + 1))
+  | lamL b _ ih => intro d c; exact Step.lamL _ (ih d c)
+  | lamR A _ ih => intro d c; exact Step.lamR _ (ih d (c + 1))
+  | appL a _ ih => intro d c; exact Step.appL _ (ih d c)
+  | appR f _ ih => intro d c; exact Step.appR _ (ih d c)
+  | succ _ ih => intro d c; exact Step.succ (ih d c)
+  | recP a f n _ ih => intro d c; exact Step.recP _ _ _ (ih d c)
+  | recA P f n _ ih => intro d c; exact Step.recA _ _ _ (ih d c)
+  | recF P a n _ ih => intro d c; exact Step.recF _ _ _ (ih d c)
+  | recN P a f _ ih => intro d c; exact Step.recN _ _ _ (ih d c)
+
+theorem conv_lift {t u : Tm} (h : Conv t u) (d c : Nat) : Conv (lift d c t) (lift d c u) := by
+  induction h with
+  | refl t => exact .refl _
+  | step s => exact .step (step_lift s d c)
+  | symm _ ih => exact .symm ih
+  | trans _ _ i1 i2 => exact .trans i1 i2
+
+theorem step_inst {t u : Tm} (h : Step t u) : ∀ (j : Nat) (s : Tm), Step (inst j s t) (inst j s u) := by
+  induction h with
+  | beta A b a =>
+    intro j s
+    have e := inst_inst s j 0 a b (Nat.zero_le _)
+    rw [Nat.sub_zero] at e
+    show Step (app (lam (inst j s A) (inst (j + 1) s b)) (inst j s a)) _
+    rw [e]
+    exact Step.beta _ _ _
+  | iz P a f => intro j s; exact Step.iz _ _ _
+  | is P a f n => intro j s; exact Step.is _ _ _ _
+  | piL B _ ih => intro j s; exact Step.piL _ (ih j s)
+  | piR A _ ih => intro j s; exact Step.piR _ (ih (j + 1) s)
+  | lamL b _ ih => intro j s; exact Step.lamL _ (ih j s)
+  | lamR A _ ih => intro j s; exact Step.lamR _ (ih (j + 1) s)
+  | appL a _ ih => intro j s; exact Step.appL _ (ih j s)
+  | appR f _ ih => intro j s; exact Step.appR _ (ih j s)
+  | succ _ ih => intro j s; exact Step.succ (ih j s)
+  | recP a f n _ ih => intro j s; exact Step.recP _ _ _ (ih j s)
+  | recA P f n _ ih => intro j s; exact Step.recA _ _ _ (ih j s)
+  | recF P a n _ ih => intro j s; exact Step.recF _ _ _ (ih j s)
+  | recN P a f _ ih => intro j s; exact Step.recN _ _ _ (ih j s)
+
+theorem conv_inst {t u : Tm} (h : Conv t u) (j : Nat) (s : Tm) : Conv (inst j s t) (inst j s u) := by
+  induction h with
+  | refl t => exact .refl _
+  | step s' => exact .step (step_inst s' j s)
+  | symm _ ih => exact .symm ih
+  | trans _ _ i1 i2 => exact .trans i1 i2
+
+theorem star_conv {t u : Tm} (h : Star Step t u) : Conv t u := by
+  induction h with
+  | refl => exact .refl _
+  | tail _ s ih => exact ih.trans (.step s)
 
 /-! ## Numerals -/
 

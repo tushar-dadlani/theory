@@ -3564,6 +3564,19 @@ import TDLean.TypeSys.NatInd
 import TDLean.TypeSys.NatSyn
 import TDLean.TypeSys.NatTy
 
+-- TypeSys W9: strong normalisation, subject reduction and canonicity for lambda P2 with nat
+import TDLean.TypeSys.NatCanon
+import TDLean.TypeSys.NatSn
+import TDLean.TypeSys.NatSubred
+
+-- TypeSys W10: large elimination for nat, a realizability model, and 0 = 1 refuted inside and outside
+import TDLean.TypeSys.LargeInd
+import TDLean.TypeSys.LargeModel
+import TDLean.TypeSys.LargeShape
+import TDLean.TypeSys.LargeSyn
+import TDLean.TypeSys.LargeTy
+import TDLean.TypeSys.NatEmb
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5373,3 +5386,5 @@ import TDLean.Audit.TypeSysWave5b
 import TDLean.Audit.TypeSysWave6
 import TDLean.Audit.TypeSysWave7
 import TDLean.Audit.TypeSysWave8
+import TDLean.Audit.TypeSysWave9
+import TDLean.Audit.TypeSysWave10
