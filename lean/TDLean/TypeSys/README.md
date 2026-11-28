@@ -34,6 +34,7 @@ unsound: both systems are data, and the theorems are about their derivations.
 | `LargeModel.lean` | **`lamPL_consistent`**: `λP2` with `nat`, its recursor and large elimination has no closed term of `⊥`, by a realizability model: a type is a set of terms closed under conversion, a family of kind `nat → *` a function from terms to such sets, `nat` the terms convertible to numerals, `ncase A B n` decided by whether `n[σ]` converts to `zero` or `succ m`; `ip_inst` (the substitution lemma), **`ip_conv`**, **`fundL`** |
 | `LargeInd.lean` | **`zns_check`**: `Π n : nat. zero = succ n → ⊥` inside the system (Leibniz equality at `IsZ k = ncase ⊤ (λ_. ⊥) k`); **`succInj_check`**: `succ m = succ n → m = n`; **`zero_ne_one`**: no closed term of `zero = succ zero` |
 | `NatEmb.lean` | `emb`: `lamPN` inside `lamPL` (**`emb_der`**); **`PN.zero_ne_one`**: `λP2` with `nat` (small elimination) does not prove `0 = 1` either |
+| `PrimeCert.lean` | **certified primes** in `lamPL`: a trial-division test `isPrimeP : nat → nat` by the small recursor (`isPrimeP_check`), computing `primeL` (**`isPrime_conv`**), which is `1` exactly at primes (**`primeL_spec`**); **`leibniz_sound`**: a closed proof of `a = b` makes `a`, `b` convertible (realizability model); **`certifies`**: a closed term of `isPrimeP n̄ = 1̄` makes `n` prime; `prime7_check`, `prime13_check`: `refl` certificates accepted by the kernel-run checker |
 
 ## The point
 
@@ -67,6 +68,7 @@ it would have to be added as a rule, as Lean does with inductive types. `Frege.l
 * Strong normalisation is proved for System F (`lam2_sn`), `λP2` (`lamP2_sn`) and `λP2` with `nat` (`lamPN_sn`), not for the system with large elimination (`lamPL`), whose consistency comes from a realizability model without normalisation. `0 ≠ 1` is provable inside `lamPL` only; for `lamPN` it is a theorem about the system (`PN.zero_ne_one`). Each stronger system (e.g. the Calculus of
   Constructions) needs its own proof. By Gödel's second theorem no such proof exists inside Lean for a system as
   strong as Lean itself.
+* A prime certificate (`PrimeCert.lean`) means "prime" through the Lean theorem `certifies`; inside `lamPL` it says only that `isPrimeP n̄` computes `1`. Numerals are unary and the checker normalises leftmost-outermost, so kernel checking is practical only for small primes (13 takes seconds, 31 over a minute).
 * The checker is incomplete by design (fuel, bounded normalisation); it is used only to produce
   derivations, and no theorem depends on its completeness.
 * Axioms: `propext` and `Quot.sound` (from `simp` and `omega`); no `Classical.choice`.

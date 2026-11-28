@@ -3577,6 +3577,9 @@ import TDLean.TypeSys.LargeSyn
 import TDLean.TypeSys.LargeTy
 import TDLean.TypeSys.NatEmb
 
+-- TypeSys W11: certified primes
+import TDLean.TypeSys.PrimeCert
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -5388,3 +5391,4 @@ import TDLean.Audit.TypeSysWave7
 import TDLean.Audit.TypeSysWave8
 import TDLean.Audit.TypeSysWave9
 import TDLean.Audit.TypeSysWave10
+import TDLean.Audit.TypeSysWave11
