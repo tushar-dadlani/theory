@@ -1,0 +1,106 @@
+# Millennium: the seven problems, stated
+
+One module per Clay problem, stated as faithfully as the pinned mathlib (`v4.29.0-rc6`) allows,
+each with sanity or non-vacuity theorems. **Nothing here proves or makes progress on any open
+problem**: these are statements, written so that later work has a fixed target.
+They replace the placeholders of `Spectral/SpectralEvent.lean`, where all six open problems are
+defined as `True` (`millennium_defs_trivial`).
+
+Classical tier: everything sits on mathlib's ℝ, ℂ, Turing machines and Weierstrass curves, so
+the guards (`Audit/MillenniumWave1.lean`) read `[propext, Classical.choice, Quot.sound]`.
+
+## The statements
+
+| Problem | Lean | Faithful? | Sanity / non-vacuity |
+|---|---|---|---|
+| Riemann hypothesis | `Millennium.RH` (`RH.lean`) = `Constructive.Cx.RiemannHypothesis` | **yes**: `Audit.MillenniumWave1.rh_iff_mathlib : RH ↔ _root_.RiemannHypothesis` | the RH towers, `docs/rh_status.md` |
+| P vs NP | `PvsNP.P_ne_NP`, `PvsNP.P_eq_NP` (`PvsNP.lean`) | **yes**, on mathlib's polynomial-time multi-stack TMs (`TM2ComputableInPolyTime`); NP via polynomial-time verifiers with polynomial-length certificates | `const_polyTime` (a real machine, linear time), `empty_inP`, `univ_inP`, `empty_inNP`, `univ_inNP` |
+| Navier–Stokes | `NavierStokes.Millennium = A ∨ B ∨ C ∨ D` (`NavierStokes.lean`) | **yes**, Fefferman's (A)–(D) exactly: Schwartz initial data, smoothness on `ℝ³ × [0, ∞)`, energy bound with integrability explicit | `zero_solves`, `zero_smooth`, `zero_energy` |
+| Birch–Swinnerton-Dyer | `BSD.BirchSwinnertonDyer` (`BSD.lean`) | **yes, rank form** (the Clay statement): global minimal model, `a_p = p + 1 − #Ẽ(𝔽_p)` (correct at bad primes too), `L` as an `LSeries`, entire continuation, `analyticOrderAt F 1 = rank_ℤ E(ℚ)`. The refined leading-coefficient formula is not stated | `ap11_2` … `ap11_11`: the curve 11a1 gives the coefficients of `η(q)²η(q¹¹)²`, bad prime included, by `decide` |
+| Poincaré (solved) | `Poincare3` (`Poincare.lean`) | **yes**: mathlib's own `proof_wanted` statement, made a `Prop` | none needed |
+| Hodge | `Hodge.HodgeStructure`, `hodgeClasses`, `HodgeFor` (`Hodge.lean`) | **partial**: the linear-algebra core is exact; the variety side (`H^{2k}(X, ℚ)`, the Hodge decomposition, cycle classes) does not exist in mathlib | `weight0` (Hodge structures exist), `hodgeClasses_weight0` |
+| Yang–Mills mass gap | `YangMills.EuclideanTheory`, `HasMassGap` (`YangMills.lean`) | **partial**: the mass gap of an OS-reconstructed theory (`‖e^{−tH}ψ‖ ≤ e^{−tΔ}‖ψ‖` on `Ω^⊥`), exact; "a quantum Yang–Mills theory for `G` exists" has no formal definition, not even in the official statement | `trivial_hasMassGap` (cautionary: the trivial theory has every gap); `twoVacua_noGap` (the condition is not vacuous) |
+
+Modelling choices worth knowing:
+
+* P vs NP. mathlib's halting configuration requires every non-output stack to be empty, so even a
+  constant machine reads its whole input (`constTM`). Certificates are encoded `x ++ [sep] ++ w`
+  over `Option Bool`.
+* Navier–Stokes. Fefferman's decay (4) is exactly "Schwartz", so `u⁰ : 𝓢(ℝ³, ℝ³)`. A Bochner
+  integral of a non-integrable function is `0`, so the energy bound requires integrability.
+* BSD. Minimality is prime by prime among `ℤ`-models; over `ℚ` this agrees with the usual
+  definition. The statement has the form `∃ W minimal, …`, so an error in `IsMinimalModel` makes it
+  false, not vacuous. mathlib has no `L(E, s)`; the one here is new.
+
+## Machinery that can help
+
+What exists now, in this repository and in the pinned mathlib, ranked by leverage. "Progress"
+means formal partial results that are known in the literature, or kernel-checked instances.
+None of them closes a problem.
+
+### 1. RH: the towers (already in use)
+
+See `docs/rh_status.md`. It has the most machinery by far: certified evaluation of ξ and of
+Dirichlet `Λ(s, χ)`, winding-number zero counts, Turing's method, explicit formulas for abstract
+systems (`ExplSys`), Weil-positivity certificates.
+
+### 2. BSD: shortest path to new theorems
+
+| Tool | Where | Use |
+|---|---|---|
+| Hasse's theorem with no axioms, literal point counts | `PureReal/PHasse.lean` (`Hasse.hasse`: short form `y² = x³ + ax + b`, odd `p`, `p ∤ 4a³ + 27b²`) | bridge to `BSD.ap`: `a_p² ≤ 4p` at good `p ≥ 5`, after a change of variables to short form. At `p = 2, 3` and bad primes the trivial bound `\|a_p\| ≤ p + 1` suffices. Together these give absolute convergence of `BSD.L` on `Re s > 3/2`. **The first real theorem about our `L`.** |
+| Abstract descent theorem (heights + finite `G/nG` ⇒ finitely generated) | mathlib `GroupTheory/Descent.lean` | Mordell's theorem `E(ℚ)` finitely generated, once weak Mordell–Weil (`E(ℚ)/2E(ℚ)` finite, by 2-descent) and the naive height are supplied. Then `Module.rank` in `BSDAt` becomes `finrank`. |
+| Group law on rational points | mathlib `EllipticCurve/Affine/Point.lean` | torsion, explicit points; `rank E(ℚ) = 0` for 11a1 once descent is in |
+| Dedekind η, q-expansions, Eisenstein series | mathlib `NumberTheory/ModularForms/` | `f = η(z)²η(11z)²` as a modular form of level 11. The analytic side of 11a1 needs modularity (the Eichler–Shimura relation), which is a research-scale formalisation |
+| Periodic L-functions, Euler products with rates, theta/Mellin functional equations, certified zero counts | Constructive `CxLch*`, `CxLam*` (W1330–W1405) | template for certified evaluation of `Λ(f, s)` for a weight-2 form, once `f` is available |
+
+### 3. P vs NP: the claim in `docs/pnp_rh_msw_theorem.md` can be tested
+
+| Tool | Where | Use |
+|---|---|---|
+| TM2 machines, polynomial-time computability | mathlib `Computability/` | missing pieces: composition of polynomial-time machines (needed even for `P ⊆ NP`), a SAT encoding, Cook–Levin (done in Isabelle and Coq, not in mathlib) |
+| Kernel-checked finite search (`decide`), certificate checkers | throughout the repo | **falsification of the MSW "O(n·m) 3-SAT" claim**: write its algorithm as a Lean function and compare it with brute force on all small formulas by `decide`. One counterexample refutes it. Cheap and decisive |
+| Matrix-multiplication algebraic complexity: Brent equations, TPP, the abelian barrier ω ≤ 3 | `Inference/Bilinear.lean`, `Inference/TPP.lean`, `Omega/` | unconditional lower bounds in restricted models (algebraic, monotone, AC⁰) are the formalisable kind of progress |
+| Proof theory: PTS consistency and normalisation | `TypeSys/` | relevant to barriers (what a proof system can show), not to P vs NP directly |
+
+### 4. Yang–Mills: finite lattice gauge theory is formalisable
+
+| Tool | Where | Use |
+|---|---|---|
+| Spectral gaps of finite transfer matrices | `Spectral/MassGap.lean`, `MassGapQ.lean` | the same notion as `HasMassGap`, on a finite state space |
+| Positivity certificates for quadratic forms (Gram, Toeplitz) | Constructive Weil-positivity waves (W880–W994, W1124) | reflection positivity is a positivity statement of the same shape |
+| Hilbert spaces, adjoints, Schwartz space and its dual | mathlib | the OS axioms could be stated (Schwinger functions as tempered distributions) |
+
+Known theorems in reach: reflection positivity of Wilson's lattice action for a compact group
+(Osterwalder–Seiler), and the mass gap at strong coupling on the lattice (cluster expansion).
+Neither touches the continuum limit, which is the Millennium problem.
+
+### 5. Navier–Stokes: mathlib has the analysis; the repo brings certificates
+
+| Tool | Where | Use |
+|---|---|---|
+| Schwartz space, Fourier transform, Fourier series on tori (`AddCircleMulti`), Laplacian, Gagliardo–Nirenberg–Sobolev | mathlib | energy equality for smooth bounded-energy solutions; Galerkin truncation on the torus, where the nonlinear term conserves energy (a finite identity) |
+| Kernel-checked interval certificates at scale (~10⁵ guards) | Constructive / PureReal | the method of computer-assisted blowup proofs (Chen–Hou for 3D Euler with boundary, not NS) |
+
+### 6. Hodge: farthest from reach
+
+mathlib has singular homology, schemes, Kähler differentials and complex manifolds, but no
+cohomology with coefficients, no de Rham comparison, no Hodge decomposition, and no cycles.
+The first meaningful formal step would be weight-1 Hodge structures of complex tori, using
+mathlib's Weierstrass ℘ (`Analysis/SpecialFunctions/Elliptic/Weierstrass.lean`). Even that is
+far from Lefschetz (1,1).
+
+### Poincaré
+
+Solved (Perelman). A formal proof would need Ricci flow with surgery. Not a target.
+
+## Suggested order
+
+1. **BSD-1**: bridge `PureReal` Hasse to `BSD.ap` and prove absolute convergence of `BSD.L`.
+2. **P vs NP-1**: a SAT encoding and the brute-force falsifier for the MSW algorithm; then
+   composition of polynomial-time machines and `P ⊆ NP`.
+3. **BSD-2**: weak Mordell–Weil by 2-descent, then Mordell via mathlib's descent theorem;
+   `E(ℚ) ≅ ℤ/5` for 11a1.
+4. **YM-1**: ℤ/2 (then compact-group) lattice gauge theory on a finite lattice: reflection positivity and
+   strong-coupling gap.
+5. **NS-1**: Galerkin energy identity on the torus; energy equality on ℝ³ for smooth solutions.
