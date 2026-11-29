@@ -90,7 +90,7 @@ TDLean/
   Symbols/                   the symbol ladder (00-04): 1, 2, 3 symbols; 2*3 -> primes
   Core/                      constructive arithmetic core (axiom-free) + mathlib bridge
   Constructive/              choice-free rationals, Bishop reals, continuity, limits, e
-  Millennium/                the seven Clay problems stated (RH bridged to mathlib's; P vs NP on mathlib TMs, MSW 3-SAT algorithm refuted; Navier–Stokes (A)–(D); BSD with L(E,s) from point counts, Hasse bound and absolute convergence on Re s > 3/2; Poincaré; Hodge and Yang–Mills partial), with sanity theorems; see its README
+  Millennium/                the seven Clay problems stated (RH bridged to mathlib's; P vs NP on mathlib TMs, MSW 3-SAT algorithm refuted; Navier–Stokes (A)–(D); BSD with L(E,s) from point counts, Hasse bound (choice-free for every integral model) and absolute convergence on Re s > 3/2; Poincaré; Hodge and Yang–Mills partial), with sanity theorems; see its README
   TypeSys/                   pure type systems as object languages: System F consistent, Type:Type not; definitions conservative; Nat from types (canonicity, exact up to βη); strong normalisation of System F and λP2; internal induction (Frege numbers in λP2), and λP2 does not prove 0 = 1; a primitive Nat with a dependent recursor: induction for every number, strong normalisation and canonicity; large elimination: 0 ≠ 1 inside, consistent by a realizability model; certified primes (a primality test whose refl certificates the checker accepts)
   Audit.lean                 the enforced axiom roll-call
   Audit/CrossCheck.lean      banned-lemma comparisons; nothing imports this

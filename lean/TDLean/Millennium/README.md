@@ -6,8 +6,16 @@ problem**: these are statements, written so that later work has a fixed target.
 They replace the placeholders of `Spectral/SpectralEvent.lean`, where all six open problems are
 defined as `True` (`millennium_defs_trivial`).
 
-Classical tier: everything sits on mathlib's ℝ, ℂ, Turing machines and Weierstrass curves, so
-the guards (`Audit/MillenniumWave1.lean`, `…Wave2`, `…Wave3`) read `[propext, Classical.choice, Quot.sound]`.
+Tiers. The statements sit on mathlib's ℝ, ℂ, Turing machines and Weierstrass curves (classical,
+`[propext, Classical.choice, Quot.sound]`). The results are being moved to the choice-free tier
+of the rest of the repository (`[propext, Quot.sound]`, as in the Constructive tower), with
+classical bridges back to the statements:
+
+| Choice-free (`[propext, Quot.sound]`) | Bridge (classical) | Guards |
+|---|---|---|
+| `PvsNPMSW.lean`: the MSW refutation, all of it | none needed (the algorithm is defined there) | `Audit/MillenniumWave4` |
+| `BSDCount.lean`: `a_p` from literal counts over `[0, p)²`, `\|a_p\| ≤ p`, **Hasse `a_p² ≤ 4p` for every integral model** (`hasseZ`, on the axiom-free `PureReal.Hasse.hasse`), `a_{pᵏ}² ≤ (k+1)²pᵏ` (good), `≤ p^{2k}` (bad) | `BSDCountBridge.lean`: `apZ_eq : CF.apZ = BSD.ap`, `apkZ_eq : CF.apkZ = BSD.apk` | `Audit/MillenniumWave5` |
+| still classical: `BSDHasse.lean` (superseded by `BSDCount`), `BSDConv.lean` (convergence uses mathlib's ℝ) | | `Audit/MillenniumWave2`, `…Wave3` |
 
 ## The statements
 
@@ -116,3 +124,7 @@ Solved (Perelman). A formal proof would need Ricci flow with surgery. Not a targ
 4. **YM-1**: ℤ/2 (then compact-group) lattice gauge theory on a finite lattice: reflection positivity and
    strong-coupling gap.
 5. **NS-1**: Galerkin energy identity on the torus; energy equality on ℝ³ for smooth solutions.
+
+Choice-free track (current priority): `BSDCount` is done; next, convergence of `L(E, s)` over
+the Constructive reals from the integer bounds `a_{pᵏ}² ≤ (k+1)²pᵏ`, then the remaining
+classical results.
