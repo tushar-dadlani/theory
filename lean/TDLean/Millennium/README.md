@@ -15,7 +15,8 @@ classical bridges back to the statements:
 |---|---|---|
 | `PvsNPMSW.lean`: the MSW refutation, all of it | none needed (the algorithm is defined there) | `Audit/MillenniumWave4` |
 | `BSDCount.lean`: `a_p` from literal counts over `[0, p)²`, `\|a_p\| ≤ p`, **Hasse `a_p² ≤ 4p` for every integral model** (`hasseZ`, on the axiom-free `PureReal.Hasse.hasse`), `a_{pᵏ}² ≤ (k+1)²pᵏ` (good), `≤ p^{2k}` (bad) | `BSDCountBridge.lean`: `apZ_eq : CF.apZ = BSD.ap`, `apkZ_eq : CF.apkZ = BSD.apk` | `Audit/MillenniumWave5` |
-| still classical: `BSDHasse.lean` (superseded by `BSDCount`), `BSDConv.lean` (convergence uses mathlib's ℝ) | | `Audit/MillenniumWave2`, `…Wave3` |
+| `BSDSeries.lean`: `aₙ` as `Cx.mulN` of the local data, **`aₙ² ≤ n³`**, and **convergence of `L(E, s)` on `Re s > 5/2`** in the Constructive reals (`lT_dbound`, `Lfive`, explicit modulus) | `BSDSeriesBridge.lean`: `aN_eq : CF.aN = BSD.an` (factorisation graph = `Nat.factorization`) | `Audit/MillenniumWave6` |
+| still classical: `BSDHasse.lean` (superseded by `BSDCount`), `BSDConv.lean` (`Re s > 3/2`, mathlib's ℝ) | | `Audit/MillenniumWave2`, `…Wave3` |
 
 ## The statements
 
@@ -125,6 +126,6 @@ Solved (Perelman). A formal proof would need Ricci flow with surgery. Not a targ
    strong-coupling gap.
 5. **NS-1**: Galerkin energy identity on the torus; energy equality on ℝ³ for smooth solutions.
 
-Choice-free track (current priority): `BSDCount` is done; next, convergence of `L(E, s)` over
-the Constructive reals from the integer bounds `a_{pᵏ}² ≤ (k+1)²pᵏ`, then the remaining
-classical results.
+Choice-free track (current priority): `BSDCount` and `BSDSeries` (`Re s > 5/2`) are done; next,
+`Re s > 3/2` choice-free: a divisor bound `(k+1)^{2m} ≤ C_p pᵏ` and the bad primes (`|a_p| ≤ 1`, or
+splitting off the finite bad-prime factor with `dmul_lim`).
