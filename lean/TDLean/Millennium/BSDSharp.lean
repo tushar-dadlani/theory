@@ -232,16 +232,18 @@ theorem zprod_ind_le (B : ℤ) (hB : 1 ≤ B) (M : ℕ) : ∀ n,
       zprod (fun i => if i < M then B else 1) (n + 1) from rfl, hle]
     exact pow_le_pow_right' hB (by omega)
 
-/-- **The divisor bound**: `(aₙ²)^m ≤ K_m n^{m+1}` for `n ≥ 1`. -/
-theorem aN_pow_le (m : ℕ) {n : ℕ} (hn : 0 < n) : (aN W n ^ 2) ^ m ≤ Km m * (n : ℤ) ^ (m + 1) := by
-  have hloc : ∀ i k, -(cMaj m i k) ≤ (cW W i k ^ 2) ^ m ∧ (cW W i k ^ 2) ^ m ≤ cMaj m i k := by
+/-- **The divisor bound** for any multiplicative function whose local data satisfy the local
+bound `(c²)^m ≤ cMaj`: `(f(n)²)^m ≤ K_m n^{m+1}`. -/
+theorem mulN_pow_le (c : ℕ → ℕ → ℤ) (m : ℕ) (hc : ∀ i k, (c i k ^ 2) ^ m ≤ cMaj m i k) {n : ℕ}
+    (hn : 0 < n) : (mulN c n ^ 2) ^ m ≤ Km m * (n : ℤ) ^ (m + 1) := by
+  have hloc : ∀ i k, -(cMaj m i k) ≤ (c i k ^ 2) ^ m ∧ (c i k ^ 2) ^ m ≤ cMaj m i k := by
     intro i k
-    have h := local_maj W m i k
-    have h0 : 0 ≤ (cW W i k ^ 2) ^ m := Int.pow_nonneg (by rw [sq]; exact sq_nonneg' _)
+    have h := hc i k
+    have h0 : 0 ≤ (c i k ^ 2) ^ m := Int.pow_nonneg (by rw [sq]; exact sq_nonneg' _)
     exact ⟨by omega, h⟩
   have h := mulN_abs_le hloc n
-  have e1 : mulN (fun i k => (cW W i k ^ 2) ^ m) n = (aN W n ^ 2) ^ m := by
-    rw [mulN_pow (fun i k => cW W i k ^ 2) n m, mulN_pow (cW W) n 2]; rfl
+  have e1 : mulN (fun i k => (c i k ^ 2) ^ m) n = (mulN c n ^ 2) ^ m := by
+    rw [mulN_pow (fun i k => c i k ^ 2) n m, mulN_pow c n 2]
   have e2 : mulN (cMaj m) n =
       (n : ℤ) ^ (m + 1) * zprod (fun i => if i < 4 ^ m then Bm m else 1) n := by
     unfold cMaj
@@ -250,11 +252,15 @@ theorem aN_pow_le (m : ℕ) {n : ℕ} (hn : 0 < n) : (aN W n ^ 2) ^ m ≤ Km m *
   rw [e1, e2] at h
   have hz := zprod_ind_le (Bm m) (one_le_Bm m) (4 ^ m) n
   have hn0 : (0 : ℤ) ≤ (n : ℤ) ^ (m + 1) := Int.pow_nonneg (by omega)
-  have h3 : (aN W n ^ 2) ^ m ≤ ((aN W n ^ 2) ^ m).natAbs := by omega
-  calc (aN W n ^ 2) ^ m ≤ ((aN W n ^ 2) ^ m).natAbs := h3
+  have h3 : (mulN c n ^ 2) ^ m ≤ ((mulN c n ^ 2) ^ m).natAbs := by omega
+  calc (mulN c n ^ 2) ^ m ≤ ((mulN c n ^ 2) ^ m).natAbs := h3
     _ ≤ (n : ℤ) ^ (m + 1) * zprod (fun i => if i < 4 ^ m then Bm m else 1) n := h
     _ ≤ (n : ℤ) ^ (m + 1) * Bm m ^ (4 ^ m) := Int.mul_le_mul_of_nonneg_left hz hn0
     _ = Km m * (n : ℤ) ^ (m + 1) := by unfold Km; ring
+
+/-- **The divisor bound**: `(aₙ²)^m ≤ K_m n^{m+1}` for `n ≥ 1`. -/
+theorem aN_pow_le (m : ℕ) {n : ℕ} (hn : 0 < n) : (aN W n ^ 2) ^ m ≤ Km m * (n : ℤ) ^ (m + 1) :=
+  mulN_pow_le (cW W) m (local_maj W m) hn
 
 end Global
 
@@ -374,18 +380,20 @@ theorem exp_cmp (t j : ℕ) {s : Cx} (hs : ZSharp t j s) :
       (.mul (.const (ofInt (2 ^ (t + 1)))) (.add (.add (.const (hq t)) (.const 1))
         (.const (invSucc j))))) fun _ => by qhq
 
-/-- **`|a_{n+1}| (n+1)^{−σ} ≤ K_m (n+1)^{−1−1/(j+1)}`**, by comparing `2m`-th powers. -/
-theorem key_bound (t j : ℕ) {s : Cx} (hs : ZSharp t j s) (n : ℕ) :
-    R.Le (R.ofQ (ofInt ((aN W (n + 1)).natAbs : ℤ)) * R.rpowNeg s.re n)
+/-- **`|A(n+1)| (n+1)^{−σ} ≤ K_m (n+1)^{−1−1/(j+1)}`**, by comparing `2m`-th powers. -/
+theorem key_bound_gen (A : ℕ → ℤ) (t j : ℕ)
+    (hA : ∀ n : ℕ, (A (n + 1) ^ 2) ^ (2 ^ t) ≤ Km (2 ^ t) * ((n + 1 : ℕ) : ℤ) ^ (2 ^ t + 1))
+    {s : Cx} (hs : ZSharp t j s) (n : ℕ) :
+    R.Le (R.ofQ (ofInt ((A (n + 1)).natAbs : ℤ)) * R.rpowNeg s.re n)
       (R.ofQ (ofInt (Km (2 ^ t))) * R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc j)) n) := by
   set m := 2 ^ t
-  set a := aN W (n + 1)
+  set a := A (n + 1)
   set K := Km m
   have hK1 : 1 ≤ K := one_le_pow' (one_le_Bm m) _
   have hm2 : 2 ^ (t + 1) = 2 * m := by rw [pow_succ]; ring
   -- the integer comparison `|a|^{2m} ≤ K^{2m} N^{m+1}`
   have hint : (a.natAbs : ℤ) ^ (2 ^ (t + 1)) ≤ K ^ (2 ^ (t + 1)) * ((n : ℤ) + 1) ^ (2 ^ t + 1) := by
-    have h := aN_pow_le W m (Nat.succ_pos n)
+    have h := hA n
     have e1 : (a.natAbs : ℤ) ^ (2 ^ (t + 1)) = (a ^ 2) ^ m := by
       rw [hm2, _root_.pow_mul, Int.natAbs_sq]
     have hKK : K ≤ K ^ (2 ^ (t + 1)) := by
@@ -437,22 +445,28 @@ theorem key_bound (t j : ℕ) {s : Cx} (hs : ZSharp t j s) (n : ℕ) :
     (R.le_of_eqv_of_le eA (R.mul_le_mul_left' hKq0 s2))
 
 
-/-- **The terms of `L(E, s)` are dominated by `2K_m (n+1)^{−1−1/(j+1)}` on
-`Re s ≥ 3/2 + 2^{−(t+1)} + 1/(j+1)`.** Absolute convergence, in the tower's `DBound` form. -/
-theorem lT_dbound_sharp (t j : ℕ) {s : Cx} (hs : ZSharp t j s) :
-    DBound (lT W s) (2 * KmN (2 ^ t)) j := fun n => by
-  set A := R.ofQ (ofInt ((aN W (n + 1)).natAbs : ℤ))
+theorem key_bound (t j : ℕ) {s : Cx} (hs : ZSharp t j s) (n : ℕ) :
+    R.Le (R.ofQ (ofInt ((aN W (n + 1)).natAbs : ℤ)) * R.rpowNeg s.re n)
+      (R.ofQ (ofInt (Km (2 ^ t))) * R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc j)) n) :=
+  key_bound_gen (aN W) t j (fun n => aN_pow_le W _ (Nat.succ_pos n)) hs n
+
+/-- The `DBound` for any integer coefficients with the divisor bound. -/
+theorem dbound_gen (A : ℕ → ℤ) (t j : ℕ)
+    (hA : ∀ n : ℕ, (A (n + 1) ^ 2) ^ (2 ^ t) ≤ Km (2 ^ t) * ((n + 1 : ℕ) : ℤ) ^ (2 ^ t + 1))
+    {s : Cx} (hs : ZSharp t j s) :
+    DBound (fun n => cxInt (A (n + 1)) * npow s n) (2 * KmN (2 ^ t)) j := fun n => by
+  set Aq := R.ofQ (ofInt ((A (n + 1)).natAbs : ℤ))
   set rs := R.rpowNeg s.re n
   set rt := R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc j)) n
-  have hA : R.Le (norm (cxInt (aN W (n + 1)))) A :=
+  have hAq : R.Le (norm (cxInt (A (n + 1)))) Aq :=
     R.le_of_eqv (R.eqv_trans (norm_ofR _) (R.abs_ofQ_eqv _))
-  have hA0 : R.Le (R.ofQ 0) A := R.ofQ_le (ofInt_nonneg _)
-  have h1 : R.Le (norm (lT W s n)) (A * (R.ofQ (mq 2) * rs)) :=
-    R.le_trans (norm_mul_le _ _) (rmul_le2 hA (norm_npow_le s n) hA0 (norm_nonneg _))
-  have hk := key_bound W t j hs n
+  have hA0 : R.Le (R.ofQ 0) Aq := R.ofQ_le (ofInt_nonneg _)
+  have h1 : R.Le (norm (cxInt (A (n + 1)) * npow s n)) (Aq * (R.ofQ (mq 2) * rs)) :=
+    R.le_trans (norm_mul_le _ _) (rmul_le2 hAq (norm_npow_le s n) hA0 (norm_nonneg _))
+  have hk := key_bound_gen A t j hA hs n
   rw [Km_eq] at hk
-  have e1 : R.Eqv (A * (R.ofQ (mq 2) * rs)) (R.ofQ (mq 2) * (A * rs)) :=
-    RE.eqv [A, rs] (e1 := .mul (.var 0) (.mul (.const (mq 2)) (.var 1)))
+  have e1 : R.Eqv (Aq * (R.ofQ (mq 2) * rs)) (R.ofQ (mq 2) * (Aq * rs)) :=
+    RE.eqv [Aq, rs] (e1 := .mul (.var 0) (.mul (.const (mq 2)) (.var 1)))
       (e2 := .mul (.const (mq 2)) (.mul (.var 0) (.var 1))) fun _ => by qemS
   have e2 : R.Eqv (R.ofQ (mq 2) * (R.ofQ (ofInt (KmN (2 ^ t) : ℤ)) * rt))
       (R.ofQ (mq (2 * KmN (2 ^ t))) * rt) :=
@@ -460,6 +474,12 @@ theorem lT_dbound_sharp (t j : ℕ) {s : Cx} (hs : ZSharp t j s) :
       (e2 := .mul (.const (mq (2 * KmN (2 ^ t)))) (.var 0)) fun _ => by qemS
   exact R.le_trans h1 (R.le_of_eqv_of_le e1 (R.le_of_le_of_eqv
     (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg 2)) hk) e2))
+
+/-- **The terms of `L(E, s)` are dominated by `2K_m (n+1)^{−1−1/(j+1)}` on
+`Re s ≥ 3/2 + 2^{−(t+1)} + 1/(j+1)`.** Absolute convergence, in the tower's `DBound` form. -/
+theorem lT_dbound_sharp (t j : ℕ) {s : Cx} (hs : ZSharp t j s) :
+    DBound (lT W s) (2 * KmN (2 ^ t)) j :=
+  dbound_gen (aN W) t j (fun n => aN_pow_le W _ (Nat.succ_pos n)) hs
 
 /-- **`L(E, s)` on `Re s ≥ 3/2 + 2^{−(t+1)} + 1/(j+1)`**, choice-free, with explicit modulus. -/
 def Lsharp (t j : ℕ) {s : Cx} (hs : ZSharp t j s) : Cx := dLim (lT W s) (lT_dbound_sharp W t j hs)
