@@ -89,6 +89,25 @@ Known theorems in reach: reflection positivity of Wilson's lattice action for a 
 (Osterwalder–Seiler), and the mass gap at strong coupling on the lattice (cluster expansion).
 Neither touches the continuum limit, which is the Millennium problem.
 
+**YM-1, done (choice-free, `Audit/MillenniumYM1.lean`): ℤ/2 lattice gauge theory on a finite
+periodic lattice** `ℤ/2N × Σ`, `Σ` any finite spatial 2-complex (instances: the circle `ℤ/L`,
+`d = 2`, and the torus `ℤ/L₁ × ℤ/L₂`, `d = 3`). Weights are exact integers
+`Π_p (b + a σ_p)`, `t = a/b = tanh β`; configuration sums are explicit recursions (mathlib's
+`Fintype` on function spaces uses `Classical.choice`).
+
+| Result | Where |
+|---|---|
+| plaquette variables and the weight are gauge invariant (`plqT_gauge`, `plqS_gauge`, `weight_gauge`, `torus2_closed`) | `YMLattice.lean`, `YMLatticeTransfer.lean` |
+| **reflection positivity** `Σ_U w(U) F(U) F(θU) ≥ 0` for the time reflection through two time slices, every observable `F` of the half `0 ≤ t ≤ N`, all `N`, all `Σ`, all `t ∈ [−1, 1]` (`reflection_positivity`) | `YMLattice.lean` (core: `rp_abstract` in `YMLatticeSum.lean`) |
+| the configuration sum is over every configuration exactly once (`idx_inj`, `idx_surj`); `Z > 0` (`Z_pos`) | `YMLattice.lean` |
+| transfer matrix `K`: symmetric, nonnegative entries (`tK_symm`, `tK_nonneg`); **`Z = Σ_{s,s'} D(s) D(s') P(s,s')²`**, `P = K D ⋯ D K`, every period (`Z_slices`, `expNum_plane`) | `YMLatticeTransfer.lean`, `YMLatticeSlices.lean` |
+| exact spectrum of `K` on the rings `ℤ/2`, `ℤ/3`, symbolic in `a, b` (`ring2_spectrum`, `ring3_spectrum`); gap `16a² < 16b²` for `0 ≤ t < 1` (`ring2_gap`) | `YMLatticeTransfer.lean` |
+| exact solution of `ℤ/2N × ℤ/2`: `Z = 4^{4N}(a^{4N} + b^{4N})`; **exponential decay** `t^{2N} ≤ ⟨W₀ W_N⟩ ≤ 2 t^{2N}` of the Wilson-loop correlation (`Z_ring2`, `wilson_ring2`, `wilson_decay`, `wilson_lower`) | `YMLatticeExact.lean` |
+
+Not done: reflection through a plane between time slices (the site reflection is proved), the
+general Walsh-character spectrum of `K` on `ℤ/L`, a strong-coupling (cluster-expansion) gap in
+`d ≥ 3`, non-abelian groups. The continuum limit is untouched.
+
 ### 5. Navier–Stokes: mathlib has the analysis; the repo brings certificates
 
 | Tool | Where | Use |
