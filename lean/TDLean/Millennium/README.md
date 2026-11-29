@@ -16,7 +16,7 @@ the guards (`Audit/MillenniumWave1.lean`) read `[propext, Classical.choice, Quot
 | Riemann hypothesis | `Millennium.RH` (`RH.lean`) = `Constructive.Cx.RiemannHypothesis` | **yes**: `Audit.MillenniumWave1.rh_iff_mathlib : RH ↔ _root_.RiemannHypothesis` | the RH towers, `docs/rh_status.md` |
 | P vs NP | `PvsNP.P_ne_NP`, `PvsNP.P_eq_NP` (`PvsNP.lean`) | **yes**, on mathlib's polynomial-time multi-stack TMs (`TM2ComputableInPolyTime`); NP via polynomial-time verifiers with polynomial-length certificates | `const_polyTime` (a real machine, linear time), `empty_inP`, `univ_inP`, `empty_inNP`, `univ_inNP` |
 | Navier–Stokes | `NavierStokes.Millennium = A ∨ B ∨ C ∨ D` (`NavierStokes.lean`) | **yes**, Fefferman's (A)–(D) exactly: Schwartz initial data, smoothness on `ℝ³ × [0, ∞)`, energy bound with integrability explicit | `zero_solves`, `zero_smooth`, `zero_energy` |
-| Birch–Swinnerton-Dyer | `BSD.BirchSwinnertonDyer` (`BSD.lean`) | **yes, rank form** (the Clay statement): global minimal model, `a_p = p + 1 − #Ẽ(𝔽_p)` (correct at bad primes too), `L` as an `LSeries`, entire continuation, `analyticOrderAt F 1 = rank_ℤ E(ℚ)`. The refined leading-coefficient formula is not stated | `ap11_2` … `ap11_11`: the curve 11a1 gives the coefficients of `η(q)²η(q¹¹)²`, bad prime included, by `decide` |
+| Birch–Swinnerton-Dyer | `BSD.BirchSwinnertonDyer` (`BSD.lean`) | **yes, rank form** (the Clay statement): global minimal model, `a_p = p + 1 − #Ẽ(𝔽_p)` (correct at bad primes too), `L` as an `LSeries`, entire continuation, `analyticOrderAt F 1 = rank_ℤ E(ℚ)`. The refined leading-coefficient formula is not stated | `ap11_2` … `ap11_11`: the curve 11a1 gives the coefficients of `η(q)²η(q¹¹)²`, bad prime included, by `decide`; **`BSDHasse.ap_sq_le`**: `a_p² ≤ 4p` at every good prime (BSD-1, below) |
 | Poincaré (solved) | `Poincare3` (`Poincare.lean`) | **yes**: mathlib's own `proof_wanted` statement, made a `Prop` | none needed |
 | Hodge | `Hodge.HodgeStructure`, `hodgeClasses`, `HodgeFor` (`Hodge.lean`) | **partial**: the linear-algebra core is exact; the variety side (`H^{2k}(X, ℚ)`, the Hodge decomposition, cycle classes) does not exist in mathlib | `weight0` (Hodge structures exist), `hodgeClasses_weight0` |
 | Yang–Mills mass gap | `YangMills.EuclideanTheory`, `HasMassGap` (`YangMills.lean`) | **partial**: the mass gap of an OS-reconstructed theory (`‖e^{−tH}ψ‖ ≤ e^{−tΔ}‖ψ‖` on `Ω^⊥`), exact; "a quantum Yang–Mills theory for `G` exists" has no formal definition, not even in the official statement | `trivial_hasMassGap` (cautionary: the trivial theory has every gap); `twoVacua_noGap` (the condition is not vacuous) |
@@ -96,7 +96,11 @@ Solved (Perelman). A formal proof would need Ricci flow with surgery. Not a targ
 
 ## Suggested order
 
-1. **BSD-1**: bridge `PureReal` Hasse to `BSD.ap` and prove absolute convergence of `BSD.L`.
+1. **BSD-1**: bridge `PureReal` Hasse to `BSD.ap` (**done**, `BSDHasse.lean`: `ap_sq_le`, via
+   `ptN_eq`, `pointCount_eq_short`, `short_good`, and `small_two`/`small_three` by `decide`).
+   Still to do for absolute convergence of `BSD.L` on `Re s > 3/2`: `|a_{pᵏ}| ≤ (k+1)p^{k/2}` at good
+   `p` (the roots of `1 − a_pT + pT²` have modulus `p^{−1/2}`), `|a_p| ≤ p` at bad `p` (at most two
+   `y` per `x`), and summation of a multiplicative bound.
 2. **P vs NP-1**: a SAT encoding and the brute-force falsifier for the MSW algorithm; then
    composition of polynomial-time machines and `P ⊆ NP`.
 3. **BSD-2**: weak Mordell–Weil by 2-descent, then Mordell via mathlib's descent theorem;
