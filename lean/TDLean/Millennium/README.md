@@ -14,7 +14,7 @@ the guards (`Audit/MillenniumWave1.lean`, `…Wave2`, `…Wave3`) read `[propext
 | Problem | Lean | Faithful? | Sanity / non-vacuity |
 |---|---|---|---|
 | Riemann hypothesis | `Millennium.RH` (`RH.lean`) = `Constructive.Cx.RiemannHypothesis` | **yes**: `Audit.MillenniumWave1.rh_iff_mathlib : RH ↔ _root_.RiemannHypothesis` | the RH towers, `docs/rh_status.md` |
-| P vs NP | `PvsNP.P_ne_NP`, `PvsNP.P_eq_NP` (`PvsNP.lean`) | **yes**, on mathlib's polynomial-time multi-stack TMs (`TM2ComputableInPolyTime`); NP via polynomial-time verifiers with polynomial-length certificates | `const_polyTime` (a real machine, linear time), `empty_inP`, `univ_inP`, `empty_inNP`, `univ_inNP` |
+| P vs NP | `PvsNP.P_ne_NP`, `PvsNP.P_eq_NP` (`PvsNP.lean`) | **yes**, on mathlib's polynomial-time multi-stack TMs (`TM2ComputableInPolyTime`); NP via polynomial-time verifiers with polynomial-length certificates | `const_polyTime` (a real machine, linear time), `empty_inP`, `univ_inP`, `empty_inNP`, `univ_inNP`; **`PvsNPMSW.msw_incomplete`**: the MSW "O(n·m) 3-SAT" algorithm of `docs/pnp_rh_msw_theorem.md` returns UNSAT on a satisfiable 3-variable 3-CNF, under every reading (P vs NP-1, below) |
 | Navier–Stokes | `NavierStokes.Millennium = A ∨ B ∨ C ∨ D` (`NavierStokes.lean`) | **yes**, Fefferman's (A)–(D) exactly: Schwartz initial data, smoothness on `ℝ³ × [0, ∞)`, energy bound with integrability explicit | `zero_solves`, `zero_smooth`, `zero_energy` |
 | Birch–Swinnerton-Dyer | `BSD.BirchSwinnertonDyer` (`BSD.lean`) | **yes, rank form** (the Clay statement): global minimal model, `a_p = p + 1 − #Ẽ(𝔽_p)` (correct at bad primes too), `L` as an `LSeries`, entire continuation, `analyticOrderAt F 1 = rank_ℤ E(ℚ)`. The refined leading-coefficient formula is not stated | `ap11_2` … `ap11_11`: the curve 11a1 gives the coefficients of `η(q)²η(q¹¹)²`, bad prime included, by `decide`; **`BSDHasse.ap_sq_le`**: `a_p² ≤ 4p` at every good prime; **`BSDConv.L_summable_of_model`**: `L` converges absolutely on `Re s > 3/2` at every model of an elliptic curve (BSD-1, below) |
 | Poincaré (solved) | `Poincare3` (`Poincare.lean`) | **yes**: mathlib's own `proof_wanted` statement, made a `Prop` | none needed |
@@ -103,8 +103,14 @@ Solved (Perelman). A formal proof would need Ricci flow with surgery. Not a targ
    (two roots per quadratic), `|a_{pᵏ}| ≤ (k+1)p^{k/2}` at good `p` from the invariant
    `a_{p^{k+1}}² − a_p a_{p^{k+1}}a_{pᵏ} + p a_{pᵏ}² = p^{k+1}` (no complex roots needed), and
    mathlib's smooth-number Euler product for the summation.
-2. **P vs NP-1**: a SAT encoding and the brute-force falsifier for the MSW algorithm; then
-   composition of polynomial-time machines and `P ⊆ NP`.
+2. **P vs NP-1**: the falsifier for the MSW algorithm (**done**, `PvsNPMSW.lean`:
+   `msw_incomplete`). On `F = (x₁∨x₂∨x₃) ∧ (x₁∨x₂∨¬x₃) ∧ (¬x₁∨x₂∨x₃)`, satisfied by `x₂ = 1`,
+   `MSW-SOLVE` returns UNSAT for either lex convention, any lex-minimal `ρ*`, and *any*
+   minimisation step that only turns true variables off (every tie-break, both readings of
+   `min`, any fallback). Reason (`run_le_union`): true variables only come from the residues
+   `ρ*(Cᵢ)`, here `{x₃}, ∅, ∅`, so `x₂` is never set. The MSW claims built on it (k-SAT, HAM,
+   all of NP, and the RH argument of §9, which applies `MSW-SOLVE`) lose their basis.
+   Still to do: composition of polynomial-time machines and `P ⊆ NP`.
 3. **BSD-2**: weak Mordell–Weil by 2-descent, then Mordell via mathlib's descent theorem;
    `E(ℚ) ≅ ℤ/5` for 11a1.
 4. **YM-1**: ℤ/2 (then compact-group) lattice gauge theory on a finite lattice: reflection positivity and
