@@ -19,6 +19,7 @@ classical bridges back to the statements:
 | `BSDBad.lean`: **`\|a_p\| ≤ 1` at every bad prime** (`apZ_bad`; `p ≥ 5`: the singular short cubic is `(X − r)²(X + 2r)` and `a_p = #{Y² ≡ 3r} − 1`; `p = 2, 3`: every singular curve checked by `decide +kernel`) | via `BSDCountBridge` | `Audit/MillenniumWave7` |
 | `BSDSharp.lean`: a divisor bound, **`(aₙ²)^m ≤ K_m n^{m+1}`**, and **absolute convergence of `L(E, s)` on `Re s > 3/2`** (`lT_dbound_sharp`, `Lsharp`, explicit modulus): the choice-free counterpart of `BSDConv` | via `BSDSeriesBridge` | `Audit/MillenniumWave7` |
 | still classical: `BSDHasse.lean` (superseded by `BSDCount`), `BSDConv.lean` (superseded by `BSDSharp`) | | `Audit/MillenniumWave2`, `…Wave3` |
+| (classical) `BSDEuler.lean`: **the Euler product** `L(E, s) = Π_p (1 − a_p p^{−s} + 1_{good} p^{1−2s})^{−1}` on `Re s > 3/2` (`L_euler`; local factor from the `apk` recursion, `local_factor`) | `Audit/BridgeBSDL.lean`: **`toC_Lsharp : toC (Lsharp …) = BSD.L W (toC s)`**, every `Re z > 3/2` reached (`Lsharp_eq_L`), and `Lsharp_euler` | `Audit/MillenniumWave8` |
 
 ## The statements
 
@@ -129,5 +130,8 @@ Solved (Perelman). A formal proof would need Ricci flow with surgery. Not a targ
 5. **NS-1**: Galerkin energy identity on the torus; energy equality on ℝ³ for smooth solutions.
 
 Choice-free track (current priority): BSD-1 is now entirely choice-free (`BSDCount`, `BSDBad`,
-`BSDSeries`, `BSDSharp`: Hasse, `|a_p| ≤ 1` at bad primes, convergence on `Re s > 3/2`). Natural
-next steps: the Euler product of `Lsharp`, and a Cx-to-ℂ bridge identifying `Lsharp` with `BSD.L`.
+`BSDSeries`, `BSDSharp`: Hasse, `|a_p| ≤ 1` at bad primes, convergence on `Re s > 3/2`). The
+Cx-to-ℂ bridge (`toC_Lsharp`) and the Euler product (`L_euler`, `Lsharp_euler`) are done
+(classical); a choice-free Euler product inside the tower (partial products over primes `< P`
+converging to `Lsharp`, as `CxEuler.euler_product` does for ζ) is the remaining choice-free step
+for BSD-1.
