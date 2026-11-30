@@ -10,13 +10,15 @@ import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 For mathlib's curve `E800 : y² = x³ − 25x` (Cremona 800, the congruent-number curve for `5`):
 
 * **`E800_good`**: for every rational point `R`, `2R ∈ ℤP`, `P = (−4, 6)` (strong induction on the
-  naive height: `BSD800Step.good_step` above `157`, the enumeration `good_small` below);
-* **`P_not_torsion`**: `nP ≠ 0` for `n ≠ 0` (the heights of `2ᵏP` increase: `ht(2R) ≥ ht(R)⁴/4`
-  while `5 ∤ num x`, which `2R` inherits);
+  naive height of the reduced integer triple of `R`, `BSD800Step.good_red`; the number theory is
+  the choice-free `CF800.step800` above `157` and the enumeration `CF800.small800` below);
+* **`P_not_torsion`**: `nP ≠ 0` for `n ≠ 0` (the heights of `2ᵏP` increase, `CF800.grow800`:
+  `ht(2R) ≥ ht(R)⁴/4` while `5 ∤ a`, which `2R` inherits);
 * **`E800_rank`**: `Module.rank ℤ E800(ℚ) = 1`;
 * **`W800_minimal`**: `y² = x³ − 25x` over `ℤ` (`Δ = 2⁶ · 5⁶`) is a global minimal model of `E800`.
 
-Classical tier (mathlib's `ℚ`, point group and `Module.rank`).
+Classical tier (mathlib's `ℚ`, point group and `Module.rank`); the classical part is only the
+translation between mathlib's points and integer triples and the group-theoretic induction.
 -/
 
 namespace TDLean.Millennium.BSD
@@ -25,62 +27,45 @@ open WeierstrassCurve WeierstrassCurve.Affine
 
 namespace E8
 
-/-- **Every rational point is good: `2R ∈ ℤP`.** -/
+/-- **Every rational point is good: `2R ∈ ℤP`** (`good_red`: the choice-free descent
+`CF800.step800`, `CF800.small800` on the reduced triple of the point). -/
 theorem E800_good (R : Pt) : Good R := by
   rcases R with _ | ⟨x, y, h⟩
   · exact good_zero
-  · induction hn : ht x using Nat.strong_induction_on generalizing x y with
-    | _ n ih =>
-      by_cases hH : ht x ≤ 157
-      · exact good_small h hH
-      · exact good_step h (by omega) fun x' y' h' hlt => ih (ht x') (hn ▸ hlt) x' y' h' rfl
+  · obtain ⟨t, ht, e⟩ := exists_red h
+    rw [e]; exact good_red _ t ht rfl
 
 /-- The height of a point (`0` at infinity). -/
 def htP : Pt → ℕ
   | .zero => 0
   | .some x _ _ => ht x
 
-theorem dbl_chain (k : ℕ) : ∃ (x y : ℚ) (h : E800.toAffine.Nonsingular x y),
-    (2 ^ k) • P = Point.some x y h ∧ y ≠ 0 ∧ ¬ (5 : ℤ) ∣ x.num ∧ k + 4 ≤ ht x := by
+theorem htP_pm {R : Pt} {t : CF800.Tr800} (ht : CF800.Red800 t) (h : PM R (ptT t ht.1)) :
+    htP R = CF800.ht800 t := by
+  rcases h with rfl | rfl
+  · exact ht_red ht
+  · simp only [ptT]; rw [Point.neg_some]; exact ht_red ht
+
+/-- The height chain of `2ᵏP` (`CF800.grow800`). -/
+theorem dbl_chain (k : ℕ) : ∃ (t : CF800.Tr800) (ht : CF800.Red800 t), t.b ≠ 0 ∧
+    ¬ (5 : ℤ) ∣ t.a ∧ k + 4 ≤ CF800.ht800 t ∧ PM ((2 ^ k) • P) (ptT t ht.1) := by
   induction k with
   | zero =>
-    refine ⟨-4, 6, ns (by norm_num), by simp [P, mk], by norm_num, by decide, ?_⟩
-    decide +kernel
+    obtain ⟨h, hb, h5, h4⟩ := CF800.P800_red
+    refine ⟨CF800.P800, h, hb, h5, by rw [h4], ?_⟩
+    rw [pow_zero, one_smul]
+    exact pm_of_x _ _ (by simp only [xT, CF800.P800]; norm_num)
   | succ k ih =>
-    obtain ⟨x, y, h, e, hy, h5, hk⟩ := ih
-    obtain ⟨y2, h2, e2⟩ := dbl_x h hy
-    have hx3 : x ^ 3 - 25 * x ≠ 0 := by rw [← eqn_of_ns h]; exact pow_ne_zero 2 hy
-    obtain ⟨hd, h5'⟩ := ht_dbl_ge hx3 h5
-    set X := (x ^ 2 + 25) ^ 2 / (4 * (x ^ 3 - 25 * x))
-    have hk' : (k : ℤ) + 4 ≤ ht x := by exact_mod_cast hk
-    have h4 : (4 : ℤ) ≤ ht x := by omega
-    have hgrow : (ht x : ℤ) * 16 ≤ ht X := by
-      have : (ht x : ℤ) * 64 ≤ (ht x : ℤ) ^ 4 := by
-        have : (64 : ℤ) ≤ (ht x : ℤ) ^ 3 := by
-          calc (64 : ℤ) = 4 ^ 3 := by norm_num
-            _ ≤ (ht x : ℤ) ^ 3 := pow_le_pow_left₀ (by norm_num) h4 3
-        nlinarith
-      linarith
-    refine ⟨X, y2, h2, ?_, ?_, h5', ?_⟩
-    · rw [pow_succ, mul_two, add_nsmul, e, e2]
-    · intro hy2
-      have hX : X ^ 3 - 25 * X = 0 := by rw [← eqn_of_ns h2, hy2]; ring
-      have : X = 0 ∨ X = 5 ∨ X = -5 := by
-        have : X * (X - 5) * (X + 5) = 0 := by linear_combination hX
-        rcases mul_eq_zero.mp this with h0 | h0
-        · rcases mul_eq_zero.mp h0 with h0 | h0
-          · exact Or.inl h0
-          · exact Or.inr (Or.inl (by linear_combination h0))
-        · exact Or.inr (Or.inr (by linear_combination h0))
-      have hsm : (ht X : ℤ) ≤ 5 := by
-        rcases this with h0 | h0 | h0 <;> rw [h0] <;> norm_cast
-      omega
-    · have : ((k + 1 + 4 : ℕ) : ℤ) ≤ ht X := by push_cast; omega
-      exact_mod_cast this
+    obtain ⟨t, ht, hb, h5, hk, hp⟩ := ih
+    obtain ⟨t', ht', hb', h5', hk', e'⟩ := CF800.grow800 ht hb h5 (by omega)
+    refine ⟨t', ht', hb', h5', by omega, ?_⟩
+    rw [pow_succ, mul_two, add_nsmul]
+    exact pm_trans (pm_trans (pm_dbl hp) (pt_dbl ht.1 hb))
+      (pt_eqv (CF800.onc_dbl800 ht.1 hb) ht'.1 (CF800.eqv_symm800 e'))
 
 theorem htP_dbl (k : ℕ) : k + 4 ≤ htP ((2 ^ k) • P) := by
-  obtain ⟨x, y, h, e, -, -, hk⟩ := dbl_chain k
-  rw [e]; exact hk
+  obtain ⟨t, ht, -, -, hk, hp⟩ := dbl_chain k
+  rw [htP_pm ht hp]; exact hk
 
 /-- **`P = (−4, 6)` has infinite order.** -/
 theorem P_not_torsion {n : ℤ} (hn : n • P = 0) : n = 0 := by

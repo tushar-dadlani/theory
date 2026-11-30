@@ -1,7 +1,8 @@
 /-
   TDLean.Audit.MillenniumBSD10 -- axiom guards for the rank-1 BSD instance `y² = x³ − 25x` (Cremona 800):
   the algebraic rank is `1` (`Millennium/BSD800RankBridge`, classical), from the descent step
-  (`Millennium/BSD800Step`), the heights (`Millennium/BSD800Height`) and the kernel enumeration of
+  (`Millennium/BSD800Step`, a classical translation of the choice-free integer descent
+  `Millennium/BSD800DescentCF1`–`CF6`, guarded in `MillenniumBSD13`) and the kernel enumeration of
   the small points (`Millennium/BSD800Descent`, choice-free).
 -/
 import TDLean.Millennium.BSD800RankBridge
@@ -27,18 +28,6 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.Millennium.BSD.E8.halve' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.E8.halve
-
-/-- info: 'TDLean.Millennium.BSD.E8.vclass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TDLean.Millennium.BSD.E8.vclass
-
-/-- info: 'TDLean.Millennium.BSD.E8.ht_dbl_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TDLean.Millennium.BSD.E8.ht_dbl_ge
-
-/-- info: 'TDLean.Millennium.BSD.E8.ht_add_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TDLean.Millennium.BSD.E8.ht_add_le
 
 /-- info: 'TDLean.Millennium.BSD.E8.good_small' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

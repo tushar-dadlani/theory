@@ -1,19 +1,20 @@
-import TDLean.Millennium.BSD800Height
-import TDLean.Millennium.BSD800Descent
+import TDLean.Millennium.BSD800Curve
+import TDLean.Millennium.BSD800DescentCF5
 
 /-!
-# `y² = x³ − 25x`: the descent step (classical)
+# `y² = x³ − 25x`: the descent step, classical translation layer
 
-`Good R :⇔ ∃ n, 2R = nP` for `P = (−4, 6)`.
+`Good R :⇔ ∃ n, 2R = nP` for `P = (−4, 6)`. All the number theory of the descent is choice-free
+over `ℤ` (`BSD800DescentCF1`–`CF5`, on integer triples `(a, b, d)`, `x = a/d²`, `y = b/d³`); this
+file only translates between triples and mathlib's points `E800.toAffine.Point`:
 
-* `good_small`: every point of height `≤ 157` is good (the kernel enumeration
-  `CF800.small_pos`, `CF800.small_neg`: such points are 2-torsion, `±P` or `±(P + T)`);
-* `tstar`: among the four halves `R' + T` of `2R'`, one has `5 ∤ num x`;
-* `to_square`: some `R + T` (`T ∈ E[2]`) has `x(R + T)` a square;
-* **`good_step`**: if `ht x(R) ≥ 158` and all points of smaller height are good, so is `R`. With
-  `R + T = R₀`, `x(R₀) = r²`, either `x(R₀) − 5` is a square (`R₀ = 2R'`) or five times a square
-  (`R₀ + S₁ = 2R'` by the line identity, `S₁ = P + T₁`). Then `R + S = 2R''` with
-  `S ∈ {T, S₁ + T}`, `5 ∤ num x(R'')`, and `ht(R'')⁴ ≤ 4 ht(R + S) ≤ 4 · 6220 ht(R)² < ht(R)⁴`.
+* `ptT t`: the point of a triple on the curve; `pt_eqv`, `pt_tr`, `pt_addS1`, `pt_dbl`: the triple
+  formulas `Eqv800`, `trT800`, `addS1_800`, `dbl800` compute `x` of the same point, `R + Tₖ`,
+  `R + S₁`, `2R` (so the points agree up to sign, `PM`, which is all the descent needs);
+* `exists_red`: every affine point is `ptT t` for a reduced triple, with `ht x = ht800 t`;
+* **`good_red`**: every reduced triple gives a good point (strong induction on `ht800`, with
+  `CF800.small800` below `158` and `CF800.step800` above);
+* `good_small`, `good_step`: the two cases.
 -/
 
 set_option linter.unusedSimpArgs false
@@ -21,6 +22,9 @@ set_option linter.unusedSimpArgs false
 namespace TDLean.Millennium.BSD.E8
 
 open WeierstrassCurve WeierstrassCurve.Affine
+open CF800 (Tr800 OnC800 Red800 Eqv800 ht800 trT800 addS1_800 dbl800 eG800 HalfOf800)
+
+/-! ## Good points -/
 
 /-- `2R ∈ ℤP`. -/
 def Good (R : Pt) : Prop := ∃ n : ℤ, R + R = n • P
@@ -50,472 +54,377 @@ theorem good_S1 : Good S1 := by rw [S1_eq]; exact good_add_tors T1_T1 good_P
 theorem good_S2 : Good S2 := by rw [← S1_T2]; exact good_add_tors T2_T2 good_S1
 theorem good_S3 : Good S3 := by rw [← S1_T3]; exact good_add_tors T3_T3 good_S1
 
+/-- `2X = 2Y + m·P` and `Y` good ⇒ `X` good. -/
+theorem good_of_dbl {X Y : Pt} {m : ℤ} (h : X + X = Y + Y + m • P) (hY : Good Y) : Good X := by
+  obtain ⟨n, hn⟩ := hY
+  exact ⟨n + m, by rw [h, hn, add_zsmul]⟩
+
+theorem good_two {X : Pt} (h : Good X) : Good (X + X) := by
+  obtain ⟨n, hn⟩ := h
+  exact ⟨n + n, by rw [hn, add_zsmul]⟩
+
+theorem good_of_tors_add {X T : Pt} (hT : T + T = 0) (h : Good (X + T)) : Good X := by
+  have := good_add_tors hT h
+  rwa [add_assoc, hT, add_zero] at this
+
+/-- `R = ±S`. -/
+def PM (R S : Pt) : Prop := R = S ∨ R = -S
+
+theorem pm_symm {R S : Pt} (h : PM R S) : PM S R := by
+  rcases h with rfl | rfl
+  · exact Or.inl rfl
+  · exact Or.inr (neg_neg _).symm
+
+theorem pm_trans {R S U : Pt} (h1 : PM R S) (h2 : PM S U) : PM R U := by
+  rcases h1 with rfl | rfl <;> rcases h2 with rfl | rfl
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+  · exact Or.inr rfl
+  · exact Or.inl (neg_neg _)
+
+theorem pm_dbl {R S : Pt} (h : PM R S) : PM (R + R) (S + S) := by
+  rcases h with rfl | rfl
+  · exact Or.inl rfl
+  · exact Or.inr (neg_add _ _).symm
+
+theorem good_pm {R S : Pt} (h : PM R S) (hS : Good S) : Good R := by
+  rcases h with rfl | rfl
+  · exact hS
+  · exact good_neg hS
+
 theorem neg_some' {x y : ℚ} (h : E800.toAffine.Nonsingular x y) :
     ∃ h', -(Point.some x y h) = Point.some x (-y) h' := by
   rw [Point.neg_some]
   exact some_congr _ rfl (by simp [negY, E800])
 
 /-- A point is determined by `x` up to sign. -/
-theorem pm_of_x {x y x₀ y₀ : ℚ} (h : E800.toAffine.Nonsingular x y) (h₀ : y₀ ^ 2 = x₀ ^ 3 - 25 * x₀)
-    (hx : x = x₀) : Point.some x y h = mk x₀ y₀ h₀ ∨ Point.some x y h = -(mk x₀ y₀ h₀) := by
+theorem pm_of_x {x y x₀ y₀ : ℚ} (h : E800.toAffine.Nonsingular x y)
+    (h₀ : E800.toAffine.Nonsingular x₀ y₀) (hx : x = x₀) :
+    PM (Point.some x y h) (Point.some x₀ y₀ h₀) := by
   have e := eqn_of_ns h
-  have : y ^ 2 = y₀ ^ 2 := by rw [e, h₀, hx]
+  have : y ^ 2 = y₀ ^ 2 := by rw [e, eqn_of_ns h₀, hx]
   rcases sq_eq_sq_iff_eq_or_eq_neg.mp this with hy | hy
   · exact Or.inl (some_eq _ _ hx hy)
   · right
-    obtain ⟨h', e'⟩ := neg_some' (ns h₀)
-    simp only [mk]; rw [e']; exact some_eq _ _ hx hy
+    obtain ⟨h', e'⟩ := neg_some' h₀
+    rw [e']; exact some_eq _ _ hx hy
 
-theorem good_of_x {x y x₀ y₀ : ℚ} (h : E800.toAffine.Nonsingular x y)
-    (h₀ : y₀ ^ 2 = x₀ ^ 3 - 25 * x₀) (hG : Good (mk x₀ y₀ h₀)) (hx : x = x₀) :
-    Good (Point.some x y h) := by
-  rcases pm_of_x h h₀ hx with e | e <;> rw [e]
-  · exact hG
-  · exact good_neg hG
+theorem y0_tors {x : ℚ} (h : E800.toAffine.Nonsingular x 0) : Good (Point.some x 0 h) :=
+  good_of_tors (tors_of_y0 h)
 
-theorem y_ne_of_dbl {x y x' y' : ℚ} (h : E800.toAffine.Nonsingular x y) (hy : y ≠ 0)
-    (h' : E800.toAffine.Nonsingular x' y')
-    (e : Point.some x y h + Point.some x y h = Point.some x' y' h' + Point.some x' y' h') : y' ≠ 0 := by
-  intro h0
-  subst h0
-  rw [tors_of_y0] at e
-  exact hy ((two_tors_iff h).mp e)
+/-! ## Triples as points -/
 
-theorem x_ne_of_y {x y : ℚ} (h : y ^ 2 = x ^ 3 - 25 * x) (hy : y ≠ 0) (c : ℚ) (hc : c ^ 3 - 25 * c = 0) :
-    x ≠ c := by
-  rintro rfl; rw [hc] at h; exact hy (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h)
+/-- `x = a/d²`. -/
+def xT (t : Tr800) : ℚ := (t.a : ℚ) / (t.d : ℚ) ^ 2
 
-theorem num_dvd_of {N D : ℤ} (hD : D ≠ 0) : ((N : ℚ) / D).num ∣ N :=
-  (num_den_cop _).dvd_of_dvd_mul_right ⟨D, by rw [← num_mul_eq hD]⟩
+/-- `y = b/d³`. -/
+def yT (t : Tr800) : ℚ := (t.b : ℚ) / (t.d : ℚ) ^ 3
 
-theorem not5_q {p q : ℤ} (hpq : IsCoprime p q) (hp : (5 : ℤ) ∣ p) : ¬ (5 : ℤ) ∣ q := by
-  intro hq
-  obtain ⟨a, b, hab⟩ := hpq
-  have : (5 : ℤ) ∣ a * p + b * q := dvd_add (dvd_mul_of_dvd_right hp _) (dvd_mul_of_dvd_right hq _)
-  rw [hab] at this; norm_num at this
+theorem onc_q {t : Tr800} (h : OnC800 t) : yT t ^ 2 = xT t ^ 3 - 25 * xT t := by
+  have hd : (t.d : ℚ) ≠ 0 := by exact_mod_cast h.2
+  have hc : (t.b : ℚ) ^ 2 = (t.a : ℚ) ^ 3 - 25 * t.a * (t.d : ℚ) ^ 4 := by exact_mod_cast h.1
+  simp only [xT, yT]
+  field_simp
+  linear_combination hc
 
-/-- **`T*`**: one of the four halves of `2R` has `5 ∤ num x`. -/
-theorem tstar {x y : ℚ} (h : E800.toAffine.Nonsingular x y) (hy : y ≠ 0) :
-    ∃ x'' y'' h'', Point.some x y h + Point.some x y h =
-      Point.some x'' y'' h'' + Point.some x'' y'' h'' ∧ y'' ≠ 0 ∧ ¬ (5 : ℤ) ∣ x''.num := by
-  have e := eqn_of_ns h
-  obtain ⟨c, -, hc⟩ := int_coords e
-  have hxpq := x_eq x
-  set p := x.num
-  set q : ℤ := (x.den : ℤ) with hqdef
-  have hq : 0 < q := by rw [hqdef]; exact_mod_cast x.den_pos
-  have hq0 : (q : ℚ) ≠ 0 := by exact_mod_cast hq.ne'
-  have hcop : IsCoprime p q := num_den_cop x
-  by_cases h5 : (5 : ℤ) ∣ p
-  swap
-  · exact ⟨x, y, h, rfl, hy, h5⟩
-  have h5q := not5_q hcop h5
-  obtain ⟨p1, hp1⟩ := h5
-  -- generic finish from a translate
-  have fin : ∀ (T : Pt), T + T = 0 → ∀ x'' y'' (h'' : E800.toAffine.Nonsingular x'' y''),
-      Point.some x y h + T = Point.some x'' y'' h'' → ¬ (5 : ℤ) ∣ x''.num →
-      ∃ x'' y'' h'', Point.some x y h + Point.some x y h =
-        Point.some x'' y'' h'' + Point.some x'' y'' h'' ∧ y'' ≠ 0 ∧ ¬ (5 : ℤ) ∣ x''.num := by
-    intro T hT x'' y'' h'' eT h5''
-    have e2 : Point.some x y h + Point.some x y h = Point.some x'' y'' h'' + Point.some x'' y'' h'' := by
-      rw [← eT, add_tors_twice hT]
-    exact ⟨x'', y'', h'', e2, y_ne_of_dbl h hy h'' e2, h5''⟩
-  rcases five_cases hcop hc hp1 with h1 | h1 | h1
-  · -- `25 ∣ p`: translate by `T₁`
-    obtain ⟨p2, rfl⟩ := h1
-    have hx0 : x ≠ 0 := x_ne_of_y e hy 0 (by norm_num)
-    have hp2 : p2 ≠ 0 := by intro h0; apply hx0; rw [hxpq, hp1, h0]; simp
-    obtain ⟨y', h', e'⟩ := addT1 h hx0
-    refine fin T1 T1_T1 _ _ h' e' ?_
-    have : -25 / x = ((-q : ℤ) : ℚ) / ((p2 : ℤ) : ℚ) := by
-      rw [hxpq, hp1]; push_cast; field_simp; ring
-    rw [this]
-    exact fun h5 => h5q (by have := h5.trans (num_dvd_of hp2); simpa using this)
-  · -- `p/5 ≡ q (mod 5)`: translate by `T₂`
-    obtain ⟨e1, he1⟩ := h1
-    have hx5 : x ≠ 5 := x_ne_of_y e hy 5 (by norm_num)
-    have he10 : e1 ≠ 0 := by
-      intro h0; apply hx5; rw [hxpq, hp1]
-      have : p1 = q := by linear_combination he1 + 5 * h0
-      rw [this]; push_cast; field_simp
-    obtain ⟨y', h', e'⟩ := addT2 h hx5
-    refine fin T2 T2_T2 _ _ h' e' ?_
-    have hx5' : (x - 5) ≠ 0 := sub_ne_zero.mpr hx5
-    have : 5 * (x + 5) / (x - 5) = ((p1 + q : ℤ) : ℚ) / ((e1 : ℤ) : ℚ) := by
-      have hx' : x = 5 * p1 / q := by rw [hxpq, hp1]; push_cast; ring
-      have hpe : (p1 : ℚ) = q + 5 * e1 := by
-        have : ((p1 - q : ℤ) : ℚ) = ((5 * e1 : ℤ) : ℚ) := by rw [he1]
-        push_cast at this; linear_combination this
-      rw [div_eq_div_iff hx5' (by exact_mod_cast he10)]
-      rw [hx']; push_cast; rw [hpe]; field_simp; ring
-    rw [this]
-    intro h5
-    have h5' : (5 : ℤ) ∣ p1 + q := h5.trans (num_dvd_of he10)
-    have : (5 : ℤ) ∣ 2 * q := by
-      have := dvd_sub h5' ⟨e1, he1⟩; convert this using 1; ring
-    rcases prime5.dvd_or_dvd this with h2 | h2
-    · norm_num at h2
-    · exact h5q h2
-  · -- `p/5 ≡ −q (mod 5)`: translate by `T₃`
-    obtain ⟨e1, he1⟩ := h1
-    have hx5 : x ≠ -5 := x_ne_of_y e hy (-5) (by norm_num)
-    have he10 : e1 ≠ 0 := by
-      intro h0; apply hx5; rw [hxpq, hp1]
-      have : p1 = -q := by linear_combination he1 + 5 * h0
-      rw [this]; push_cast; field_simp
-    obtain ⟨y', h', e'⟩ := addT3 h hx5
-    refine fin T3 T3_T3 _ _ h' e' ?_
-    have hx5' : (x + 5) ≠ 0 := by intro h0; apply hx5; linear_combination h0
-    have : -5 * (x - 5) / (x + 5) = ((-(p1 - q) : ℤ) : ℚ) / ((e1 : ℤ) : ℚ) := by
-      have hx' : x = 5 * p1 / q := by rw [hxpq, hp1]; push_cast; ring
-      have hpe : (p1 : ℚ) = -q + 5 * e1 := by
-        have : ((p1 + q : ℤ) : ℚ) = ((5 * e1 : ℤ) : ℚ) := by rw [he1]
-        push_cast at this; linear_combination this
-      rw [div_eq_div_iff hx5' (by exact_mod_cast he10)]
-      rw [hx']; push_cast; rw [hpe]; field_simp; ring
-    rw [this]
-    intro h5
-    have h5' : (5 : ℤ) ∣ p1 - q := by
-      have := h5.trans (num_dvd_of he10); rwa [dvd_neg] at this
-    have : (5 : ℤ) ∣ 2 * q := by
-      have := dvd_sub ⟨e1, he1⟩ h5'; convert this using 1; ring
-    rcases prime5.dvd_or_dvd this with h2 | h2
-    · norm_num at h2
-    · exact h5q h2
+/-- The point of a triple on the curve. -/
+noncomputable def ptT (t : Tr800) (h : OnC800 t) : Pt := Point.some (xT t) (yT t) (ns (onc_q h))
 
-/-- **Points of height `≤ 157` are good** (kernel enumeration). -/
-theorem good_small {x y : ℚ} (h : E800.toAffine.Nonsingular x y) (hH : ht x ≤ 157) :
-    Good (Point.some x y h) := by
-  by_cases hy : y = 0
-  · exact good_of_tors ((two_tors_iff h).mpr hy)
-  have e := eqn_of_ns h
-  obtain ⟨c, -, hc⟩ := int_coords e
-  have hxpq := x_eq x
-  have hHc := ht_cast x
-  set p := x.num
-  set q : ℤ := (x.den : ℤ) with hqdef
-  have hq : 0 < q := by rw [hqdef]; exact_mod_cast x.den_pos
-  have hcop : IsCoprime p q := num_den_cop x
-  obtain ⟨d0, hd0⟩ := q_sq hq hcop hc
-  set dn := d0.natAbs with hdn
-  have hqd : q = (dn : ℤ) ^ 2 := by rw [hd0, hdn, Int.natCast_natAbs, sq_abs]
-  have hH' : (ht x : ℤ) ≤ 157 := by exact_mod_cast hH
-  have hp157 : |p| ≤ 157 := (le_max_left _ _).trans (hHc ▸ hH')
-  have hq157 : q ≤ 157 := (le_max_right _ _).trans (hHc ▸ hH')
-  have hdn1 : 1 ≤ dn := by
-    rcases Nat.eq_zero_or_pos dn with h0 | h0
-    · rw [h0] at hqd; simp at hqd; omega
-    · exact h0
-  have hdn12 : dn ≤ 12 := by
-    by_contra hc'; push_neg at hc'
-    have : (13 : ℤ) ≤ dn := by exact_mod_cast hc'
-    nlinarith
-  have hc2 : c ^ 2 = (dn : ℤ) ^ 2 * (p * (p ^ 2 - 25 * (dn : ℤ) ^ 4)) := by rw [hc, hqd]; ring
-  obtain ⟨k, hk⟩ : (dn : ℤ) ∣ c :=
-    (Int.pow_dvd_pow_iff two_ne_zero).mp ⟨_, hc2⟩
-  have hk2 : k ^ 2 = p * (p ^ 2 - 25 * (dn : ℤ) ^ 4) := by
-    have hd0' : ((dn : ℤ)) ^ 2 ≠ 0 := by positivity
-    apply mul_left_cancel₀ hd0'
-    rw [← hc2, hk]; ring
-  have hgcd : Nat.gcd p.natAbs dn = 1 := by
-    have h1 : IsCoprime p ((dn : ℤ) * dn) := by rw [← sq, ← hqd]; exact hcop
-    have := Int.isCoprime_iff_gcd_eq_one.mp h1.of_mul_right_left
-    rwa [Int.gcd_eq_natAbs, Int.natAbs_natCast] at this
-  have hxpd : x = (p : ℚ) / ((dn : ℚ) ^ 2) := by
-    rw [hxpq, hqd]; push_cast; ring
-  have ha157 : p.natAbs ≤ 157 := by
-    have : (p.natAbs : ℤ) ≤ 157 := by rw [Int.natCast_natAbs]; exact hp157
-    exact_mod_cast this
-  rcases lt_trichotomy p 0 with hneg | hz | hpos
-  · have ha : (p.natAbs : ℤ) = -p := Int.ofNat_natAbs_of_nonpos hneg.le
-    have hle : p.natAbs * p.natAbs ≤ 25 * dn ^ 4 := by
-      have : (p.natAbs : ℤ) * p.natAbs ≤ 25 * (dn : ℤ) ^ 4 := by
-        rw [ha]; nlinarith [sq_nonneg k]
+theorem pm_x {x y : ℚ} (h' : E800.toAffine.Nonsingular x y) {t : Tr800} (h : OnC800 t)
+    (hx : x = xT t) : PM (Point.some x y h') (ptT t h) := pm_of_x _ _ hx
+
+theorem pt_eqv {t t' : Tr800} (h : OnC800 t) (h' : OnC800 t') (e : Eqv800 t t') :
+    PM (ptT t h) (ptT t' h') := by
+  apply pm_x
+  have hd : (t.d : ℚ) ≠ 0 := by exact_mod_cast h.2
+  have hd' : (t'.d : ℚ) ≠ 0 := by exact_mod_cast h'.2
+  have e1 : (t.a : ℚ) * (t'.d : ℚ) ^ 2 = (t'.a : ℚ) * (t.d : ℚ) ^ 2 := by exact_mod_cast e.1
+  simp only [xT]
+  rw [div_eq_div_iff (pow_ne_zero 2 hd) (pow_ne_zero 2 hd')]
+  exact e1
+
+theorem pt_y0 {t : Tr800} (h : OnC800 t) (hb : t.b = 0) : Good (ptT t h) := by
+  apply good_of_tors
+  apply (two_tors_iff _).mpr
+  simp only [yT, hb, Int.cast_zero, zero_div]
+
+/-- The 2-torsion point `Tₖ` (`T₀ = 0`). -/
+noncomputable def Tk : ℕ → Pt
+  | 1 => T1
+  | 2 => T2
+  | 3 => T3
+  | _ => 0
+
+theorem Tk_tors {k : ℕ} : Tk k + Tk k = 0 := by
+  rcases Nat.lt_or_ge k 4 with hk | hk
+  · rcases CF800.lt4_800 hk with rfl | rfl | rfl | rfl
+    · simp [Tk]
+    · exact T1_T1
+    · exact T2_T2
+    · exact T3_T3
+  · have : Tk k = 0 := by
+      match k, hk with
+      | k + 4, _ => rfl
+    rw [this, add_zero]
+
+theorem xeq {u : Tr800} {X : ℚ} (hd : u.d ≠ 0) (h : X * (u.d : ℚ) ^ 2 = u.a) : X = xT u := by
+  have hd' : (u.d : ℚ) ≠ 0 := by exact_mod_cast hd
+  simp only [xT]; rw [eq_div_iff (pow_ne_zero 2 hd')]; exact h
+
+theorem xT_mul {t : Tr800} (h : OnC800 t) : (t.a : ℚ) = xT t * (t.d : ℚ) ^ 2 := by
+  have hd : (t.d : ℚ) ≠ 0 := by exact_mod_cast h.2
+  simp only [xT]; field_simp
+
+theorem yT_mul {t : Tr800} (h : OnC800 t) : (t.b : ℚ) = yT t * (t.d : ℚ) ^ 3 := by
+  have hd : (t.d : ℚ) ≠ 0 := by exact_mod_cast h.2
+  simp only [yT]; field_simp
+
+/-- **`trT800 k` is translation by `Tₖ`.** -/
+theorem pt_tr {t : Tr800} (h : OnC800 t) (hb : t.b ≠ 0) {k : ℕ} (hk : k < 4) :
+    PM (ptT t h + Tk k) (ptT (trT800 k t) (CF800.onc_tr800 h hb hk).1) := by
+  obtain ⟨ha0, ha5, ha5'⟩ := CF800.a_ne_of_b800 h hb
+  have hd : (t.d : ℚ) ≠ 0 := by exact_mod_cast h.2
+  have ha : (t.a : ℚ) ≠ 0 := by exact_mod_cast ha0
+  have hx0 : xT t ≠ 0 := by simp only [xT]; exact div_ne_zero ha (pow_ne_zero 2 hd)
+  have hxa := xT_mul h
+  rcases CF800.lt4_800 hk with rfl | rfl | rfl | rfl
+  · rw [show Tk 0 = 0 from rfl, add_zero]; exact Or.inl rfl
+  · obtain ⟨y', h', e'⟩ := addT1 (ns (onc_q h)) hx0
+    rw [show Tk 1 = T1 from rfl]
+    simp only [ptT]; rw [e']
+    refine pm_of_x _ _ (xeq (CF800.onc_tr800 h hb (k := 1) (by decide)).1.2 ?_)
+    have u1 : (trT800 1 t).a = -25 * t.a * t.d ^ 2 := by simp only [trT800, CF800.nG800]; ring
+    have u2 : (trT800 1 t).d = t.a := by simp only [trT800, CF800.eG800]; ring
+    rw [u1, u2]; push_cast; rw [hxa]
+    generalize xT t = x at hx0 ⊢
+    field_simp
+    try ring
+  · have hx5 : xT t ≠ 5 := by
+      intro h0; apply ha5; have : (t.a : ℚ) = 5 * (t.d : ℚ) ^ 2 := by rw [hxa, h0]
+      have : ((t.a - 5 * t.d ^ 2 : ℤ) : ℚ) = 0 := by push_cast; linear_combination this
       exact_mod_cast this
-    have hkN : p.natAbs * (25 * dn ^ 4 - p.natAbs * p.natAbs) = k.natAbs * k.natAbs := by
-      zify [hle]; rw [abs_of_neg hneg, abs_mul_abs_self]; linear_combination (-1 : ℤ) * hk2
-    have hg := CF800.small_neg ha157 hdn1 hdn12 hgcd hle hkN
-    simp only [CF800.goodN, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at hg
-    have hp : p = -(p.natAbs : ℤ) := by rw [ha]; ring
-    rcases hg with ((⟨h1, h2⟩ | ⟨h1, h2⟩) | ⟨h1, h2⟩) | ⟨h1, h2⟩
-    · omega
-    · exfalso; apply x_ne_of_y e hy (-5) (by norm_num)
-      rw [hxpd, hp, h1, h2]; norm_num
-    · exact good_of_x h _ good_P (by rw [hxpd, hp, h1, h2]; norm_num)
-    · exact good_of_x h _ good_S3 (by rw [hxpd, hp, h1, h2]; norm_num)
-  · exfalso; apply x_ne_of_y e hy 0 (by norm_num); rw [hxpd, hz]; simp
-  · have ha : (p.natAbs : ℤ) = p := Int.natAbs_of_nonneg hpos.le
-    have hle : 25 * dn ^ 4 ≤ p.natAbs * p.natAbs := by
-      have : 25 * (dn : ℤ) ^ 4 ≤ (p.natAbs : ℤ) * p.natAbs := by
-        rw [ha]; nlinarith [sq_nonneg k]
+    have hx5' : xT t - 5 ≠ 0 := sub_ne_zero.mpr hx5
+    obtain ⟨y', h', e'⟩ := addT2 (ns (onc_q h)) hx5
+    rw [show Tk 2 = T2 from rfl]
+    simp only [ptT]; rw [e']
+    refine pm_of_x _ _ (xeq (CF800.onc_tr800 h hb (k := 2) (by decide)).1.2 ?_)
+    have u1 : (trT800 2 t).a = 5 * (t.a - 5 * t.d ^ 2) * (t.a + 5 * t.d ^ 2) := by
+      simp only [trT800, CF800.nG800]; ring
+    have u2 : (trT800 2 t).d = t.a - 5 * t.d ^ 2 := by simp only [trT800, CF800.eG800]; ring
+    rw [u1, u2]; push_cast; rw [hxa]
+    generalize xT t = x at hx5' ⊢
+    field_simp
+    try ring
+  · have hx5 : xT t ≠ -5 := by
+      intro h0; apply ha5'; have : (t.a : ℚ) = -5 * (t.d : ℚ) ^ 2 := by rw [hxa, h0]
+      have : ((t.a + 5 * t.d ^ 2 : ℤ) : ℚ) = 0 := by push_cast; linear_combination this
       exact_mod_cast this
-    have hkN : p.natAbs * (p.natAbs * p.natAbs - 25 * dn ^ 4) = k.natAbs * k.natAbs := by
-      zify [hle]; rw [abs_of_pos hpos, abs_mul_abs_self]; linear_combination (-1 : ℤ) * hk2
-    have hg := CF800.small_pos ha157 hdn1 hdn12 hgcd hle hkN
-    simp only [CF800.goodP, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at hg
-    have hp : p = (p.natAbs : ℤ) := ha.symm
-    rcases hg with ((⟨h1, h2⟩ | ⟨h1, h2⟩) | ⟨h1, h2⟩) | ⟨h1, h2⟩
-    · omega
-    · exfalso; apply x_ne_of_y e hy 5 (by norm_num)
-      rw [hxpd, hp, h1, h2]; norm_num
-    · exact good_of_x h _ good_S2 (by rw [hxpd, hp, h1, h2]; norm_num)
-    · exact good_of_x h _ good_S1 (by rw [hxpd, hp, h1, h2]; norm_num)
+    have hx5' : xT t + 5 ≠ 0 := by intro h0; apply hx5; linear_combination h0
+    obtain ⟨y', h', e'⟩ := addT3 (ns (onc_q h)) hx5
+    rw [show Tk 3 = T3 from rfl]
+    simp only [ptT]; rw [e']
+    refine pm_of_x _ _ (xeq (CF800.onc_tr800 h hb (k := 3) (by decide)).1.2 ?_)
+    have u1 : (trT800 3 t).a = -5 * (t.a + 5 * t.d ^ 2) * (t.a - 5 * t.d ^ 2) := by
+      simp only [trT800, CF800.nG800]; ring
+    have u2 : (trT800 3 t).d = t.a + 5 * t.d ^ 2 := by simp only [trT800, CF800.eG800]; ring
+    rw [u1, u2]; push_cast; rw [hxa]
+    generalize xT t = x at hx5' ⊢
+    field_simp
+    try ring
 
-/-! ## Reaching a square `x` by a 2-torsion translate -/
-
-theorem to_square {x y : ℚ} (h : E800.toAffine.Nonsingular x y) (hy : y ≠ 0) :
-    ∃ (T : Pt) (x₀ y₀ : ℚ) (h₀ : E800.toAffine.Nonsingular x₀ y₀) (r : ℚ),
-      T + T = 0 ∧ (T = 0 ∨ T = T1 ∨ T = T2 ∨ T = T3) ∧
-      Point.some x y h + T = Point.some x₀ y₀ h₀ ∧ y₀ ≠ 0 ∧ x₀ = r ^ 2 := by
-  have e := eqn_of_ns h
-  obtain ⟨c, -, hc⟩ := int_coords e
-  have hxpq := x_eq x
-  set p := x.num
-  set q : ℤ := (x.den : ℤ) with hqdef
-  have hq : 0 < q := by rw [hqdef]; exact_mod_cast x.den_pos
-  have hq0 : (q : ℚ) ≠ 0 := by exact_mod_cast hq.ne'
-  have hx0 : x ≠ 0 := x_ne_of_y e hy 0 (by norm_num)
-  have hp : p ≠ 0 := by intro h0; apply hx0; rw [hxpq, h0]; simp
-  have hxw : x = ((p * q : ℤ) : ℚ) / (q : ℚ) ^ 2 := by rw [hxpq]; push_cast; field_simp
-  have fin : ∀ T : Pt, T + T = 0 → (T = 0 ∨ T = T1 ∨ T = T2 ∨ T = T3) → ∀ x₀ y₀
-      (h₀ : E800.toAffine.Nonsingular x₀ y₀) (r : ℚ), Point.some x y h + T = Point.some x₀ y₀ h₀ →
-      x₀ = r ^ 2 → ∃ (T : Pt) (x₀ y₀ : ℚ) (h₀ : E800.toAffine.Nonsingular x₀ y₀) (r : ℚ),
-      T + T = 0 ∧ (T = 0 ∨ T = T1 ∨ T = T2 ∨ T = T3) ∧
-      Point.some x y h + T = Point.some x₀ y₀ h₀ ∧ y₀ ≠ 0 ∧ x₀ = r ^ 2 := by
-    intro T hT hT4 x₀ y₀ h₀ r eT hr
-    refine ⟨T, x₀, y₀, h₀, r, hT, hT4, eT, y_ne_of_dbl h hy h₀ ?_, hr⟩
-    rw [← eT, add_tors_twice hT]
-  obtain ⟨n, hn | hn | hn | hn⟩ := uclass hq (num_den_cop x) hc hp
-  · refine fin 0 (add_zero 0) (Or.inl rfl) x y h (n / q) (add_zero _) ?_
-    rw [hxw, hn]; push_cast; ring
-  · have hn0 : (n : ℚ) ≠ 0 := by
-      intro h0; apply hx0; rw [hxw, hn]; push_cast; rw [h0]; ring
-    obtain ⟨y', h', e'⟩ := addT1 h hx0
-    refine fin T1 T1_T1 (Or.inr (Or.inl rfl)) _ _ h' (5 * q / n) e' ?_
-    rw [hxw, hn]; push_cast; field_simp; ring
-  · have hn0 : (n : ℚ) ≠ 0 := by
-      intro h0; apply hx0; rw [hxw, hn]; push_cast; rw [h0]; ring
-    have hx5 : x ≠ 5 := x_ne_of_y e hy 5 (by norm_num)
-    have hx5' : x - 5 ≠ 0 := sub_ne_zero.mpr hx5
-    obtain ⟨y', h', e'⟩ := addT2 h hx5
-    refine fin T2 T2_T2 (Or.inr (Or.inr (Or.inl rfl))) _ _ h' (y / (n / q * (x - 5))) e' ?_
-    have hw : x = 5 * (n / q) ^ 2 := by rw [hxw, hn]; push_cast; ring
-    rw [div_pow, e]
-    have hw0 : (n : ℚ) / q ≠ 0 := div_ne_zero hn0 hq0
-    rw [div_eq_div_iff hx5' (pow_ne_zero 2 (mul_ne_zero hw0 hx5'))]
-    rw [hw]; ring
-  · have hn0 : (n : ℚ) ≠ 0 := by
-      intro h0; apply hx0; rw [hxw, hn]; push_cast; rw [h0]; ring
-    have hx5 : x ≠ -5 := x_ne_of_y e hy (-5) (by norm_num)
-    have hx5' : x + 5 ≠ 0 := by intro h0; apply hx5; linear_combination h0
-    obtain ⟨y', h', e'⟩ := addT3 h hx5
-    refine fin T3 T3_T3 (Or.inr (Or.inr (Or.inr rfl))) _ _ h' (y / (n / q * (x + 5))) e' ?_
-    have hw : x = -(5 * (n / q) ^ 2) := by rw [hxw, hn]; push_cast; ring
-    rw [div_pow, e]
-    have hw0 : (n : ℚ) / q ≠ 0 := div_ne_zero hn0 hq0
-    rw [div_eq_div_iff hx5' (pow_ne_zero 2 (mul_ne_zero hw0 hx5'))]
-    rw [hw]; ring
-
-/-! ## Admissible translates and the height drop -/
-
-/-- `S` is `0` or an explicit point of height `≤ 157` with the bound `6220` of `ht_add_le`. -/
-def HtOK (S : Pt) : Prop :=
-  S = 0 ∨ ∃ (xs ys : ℚ) (hs : E800.toAffine.Nonsingular xs ys) (α δ β : ℤ),
-    S = Point.some xs ys hs ∧ 0 < δ ∧ xs = (α : ℚ) / (δ : ℚ) ^ 2 ∧ ys = (β : ℚ) / (δ : ℚ) ^ 3 ∧
-    (|α| + 25 * δ ^ 2) * (δ ^ 2 + |α|) + 10 * |β| * δ ≤ 6220 ∧ (δ ^ 2 + |α|) ^ 2 ≤ 6220 ∧
-    ht xs ≤ 157
-
-theorem htok_mk {xs ys : ℚ} (hs : ys ^ 2 = xs ^ 3 - 25 * xs) (α δ β : ℤ) (hδ : 0 < δ)
-    (hxs : xs = (α : ℚ) / (δ : ℚ) ^ 2) (hys : ys = (β : ℚ) / (δ : ℚ) ^ 3)
-    (h1 : (|α| + 25 * δ ^ 2) * (δ ^ 2 + |α|) + 10 * |β| * δ ≤ 6220) (h2 : (δ ^ 2 + |α|) ^ 2 ≤ 6220)
-    (h3 : ht xs ≤ 157) : HtOK (mk xs ys hs) :=
-  Or.inr ⟨xs, ys, ns hs, α, δ, β, rfl, hδ, hxs, hys, h1, h2, h3⟩
-
-theorem htok_neg {S : Pt} (h : HtOK S) : HtOK (-S) := by
-  rcases h with rfl | ⟨xs, ys, hs, α, δ, β, rfl, hδ, hxs, hys, h1, h2, h3⟩
-  · left; simp
-  · obtain ⟨h', e'⟩ := neg_some' hs
-    right
-    refine ⟨xs, -ys, h', α, δ, -β, e', hδ, hxs, by rw [hys]; push_cast; ring, ?_, h2, h3⟩
-    rwa [abs_neg]
-
-theorem htok_T1 : HtOK T1 := htok_mk _ 0 1 0 one_pos (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num) (by decide +kernel)
-theorem htok_T2 : HtOK T2 := htok_mk _ 5 1 0 one_pos (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num) (by decide +kernel)
-theorem htok_T3 : HtOK T3 := htok_mk _ (-5) 1 0 one_pos (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num) (by decide +kernel)
-theorem htok_P : HtOK P := htok_mk _ (-4) 1 6 one_pos (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num) (by decide +kernel)
-theorem htok_S1 : HtOK S1 := htok_mk _ 25 2 75 two_pos (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num) (by decide +kernel)
-theorem htok_S2 : HtOK S2 := htok_mk _ 45 1 (-300) one_pos (by norm_num) (by norm_num)
-  (by norm_num) (by norm_num) (by decide +kernel)
-theorem htok_S3 : HtOK S3 := htok_mk _ (-5) 3 (-100) (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num) (by norm_num) (by decide +kernel)
-
-/-- **The height drops**: `R + S = 2R''` with `5 ∤ num x(R'')` forces `ht(R'') < ht(R)`. -/
-theorem finish {x y : ℚ} (h : E800.toAffine.Nonsingular x y) (hH : 158 ≤ ht x) {S : Pt}
-    (hS : HtOK S) {x'' y'' : ℚ} (h'' : E800.toAffine.Nonsingular x'' y'') (hy'' : y'' ≠ 0)
-    (h5 : ¬ (5 : ℤ) ∣ x''.num)
-    (e : Point.some x y h + S = Point.some x'' y'' h'' + Point.some x'' y'' h'') : ht x'' < ht x := by
-  obtain ⟨y2, h2, e2⟩ := dbl_x h'' hy''
-  rw [e2] at e
-  have hx3 : x'' ^ 3 - 25 * x'' ≠ 0 := by rw [← eqn_of_ns h'']; exact pow_ne_zero 2 hy''
-  obtain ⟨hd, -⟩ := ht_dbl_ge hx3 h5
-  have hb : (ht ((x'' ^ 2 + 25) ^ 2 / (4 * (x'' ^ 3 - 25 * x''))) : ℤ) ≤ 6220 * (ht x : ℤ) ^ 2 := by
-    rcases hS with rfl | ⟨xs, ys, hs, α, δ, β, rfl, hδ, hxs, hys, h1, h2, h3⟩
-    · rw [add_zero] at e
-      simp only [Point.some.injEq] at e
-      rw [← e.1]
-      have : (1 : ℤ) ≤ ht x := by exact_mod_cast (by omega : 1 ≤ ht x)
-      nlinarith
-    · have hx : x ≠ xs := by rintro rfl; omega
-      obtain ⟨y3, h3', e3⟩ := add_x h hs hx
-      rw [e3] at e
-      simp only [Point.some.injEq] at e
-      rw [← e.1]
-      exact ht_add_le (eqn_of_ns h) hx hδ hxs hys h1 h2
-  have hH' : (158 : ℤ) ≤ ht x := by exact_mod_cast hH
-  by_contra hcon
-  push_neg at hcon
-  have hc' : (ht x : ℤ) ≤ ht x'' := by exact_mod_cast hcon
-  have h4 : (ht x : ℤ) ^ 4 ≤ (ht x'' : ℤ) ^ 4 := pow_le_pow_left₀ (by positivity) hc' 4
-  have hb2 : (24964 : ℤ) ≤ (ht x : ℤ) ^ 2 := by nlinarith
-  have h6 : (ht x : ℤ) ^ 2 * 24964 ≤ (ht x : ℤ) ^ 2 * (ht x : ℤ) ^ 2 :=
-    mul_le_mul_of_nonneg_left hb2 (sq_nonneg _)
-  have h7 : (ht x : ℤ) ^ 4 = (ht x : ℤ) ^ 2 * (ht x : ℤ) ^ 2 := by ring
-  have h8 : (0 : ℤ) < (ht x : ℤ) ^ 2 := by positivity
-  linarith
-
-/-- `S` with `2S ∈ {0, 2P}`. -/
-def Rep (S : Pt) : Prop := S + S = 0 ∨ S + S = P + P
-
-theorem good_of_half {R S R'' : Pt} (hS : Rep S) (e : R + S = R'' + R'') (hG : Good R'') : Good R := by
-  obtain ⟨n, hn⟩ := hG
-  have hR : R = (R'' + R'') - S := eq_sub_of_add_eq e
-  have h2 : R + R = ((R'' + R'') + (R'' + R'')) - (S + S) := by rw [hR]; abel
-  rcases hS with hS | hS
-  · exact ⟨n + n, by rw [h2, hS, hn, add_zsmul]; abel⟩
-  · exact ⟨n + n - 2, by rw [h2, hS, hn, sub_zsmul, add_zsmul, two_zsmul, sub_eq_add_neg]⟩
-
-theorem sq_of_mul {a c W V : ℚ} (h : a * c = W ^ 2) (hV : a = V ^ 2) (hV0 : V ≠ 0) :
-    c = (W / V) ^ 2 := by
-  rw [hV] at h; rw [div_pow, eq_div_iff (pow_ne_zero 2 hV0)]; linear_combination h
-
-/-- **The descent step.** -/
-theorem good_step {x y : ℚ} (h : E800.toAffine.Nonsingular x y) (hH : 158 ≤ ht x)
-    (ih : ∀ x' y' (h' : E800.toAffine.Nonsingular x' y'), ht x' < ht x → Good (Point.some x' y' h')) :
-    Good (Point.some x y h) := by
-  by_cases hy : y = 0
-  · exact good_of_tors ((two_tors_iff h).mpr hy)
-  have key : ∀ S : Pt, HtOK S → Rep S → ∀ x' y' (h' : E800.toAffine.Nonsingular x' y'), y' ≠ 0 →
-      Point.some x y h + S = Point.some x' y' h' + Point.some x' y' h' → Good (Point.some x y h) := by
-    intro S hS hR x' y' h' hy' e
-    obtain ⟨x'', y'', h'', e2, hy'', h5⟩ := tstar h' hy'
-    have hlt := finish h hH hS h'' hy'' h5 (e.trans e2)
-    exact good_of_half hR (e.trans e2) (ih x'' y'' h'' hlt)
-  obtain ⟨T, x₀, y₀, h₀, r, hTT, hT4, eT, hy₀, hr⟩ := to_square h hy
-  have hTok : HtOK T := by
-    rcases hT4 with rfl | rfl | rfl | rfl
-    exacts [Or.inl rfl, htok_T1, htok_T2, htok_T3]
-  have e₀ := eqn_of_ns h₀
-  have hr0 : r ≠ 0 := by
-    rintro rfl; apply x_ne_of_y e₀ hy₀ 0 (by norm_num); rw [hr]; ring
-  have hrmd := x_eq r
-  set m := r.num
-  set d : ℤ := (r.den : ℤ) with hddef
-  have hd : 0 < d := by rw [hddef]; exact_mod_cast r.den_pos
-  have hd0 : (d : ℚ) ≠ 0 := by exact_mod_cast hd.ne'
-  have hm0 : (m : ℚ) ≠ 0 := by intro h0; apply hr0; rw [hrmd, h0]; simp
-  have hk : (y₀ * (d : ℚ) ^ 3 / m) ^ 2 = ((m ^ 4 - 25 * d ^ 4 : ℤ) : ℚ) := by
-    rw [div_pow, mul_pow, e₀, hr, hrmd]; push_cast; field_simp
-  have hk' := int_of_sq_int hk
-  set k := (y₀ * (d : ℚ) ^ 3 / m).num
-  have hkk : m ^ 4 - 25 * d ^ 4 = k ^ 2 := by
-    have : ((m ^ 4 - 25 * d ^ 4 : ℤ) : ℚ) = ((k ^ 2 : ℤ) : ℚ) := by rw [← hk, hk']; push_cast; ring
+/-- **`addS1_800` is addition of `S₁`.** -/
+theorem pt_addS1 {t : Tr800} (h : OnC800 t) (hE : eG800 25 2 t ≠ 0) :
+    PM (ptT t h + S1) (ptT (addS1_800 t) (CF800.onc_addS1_800 h hE)) := by
+  have hd : (t.d : ℚ) ≠ 0 := by exact_mod_cast h.2
+  have hxa := xT_mul h
+  have hyb := yT_mul h
+  have hx : xT t ≠ 25 / 4 := by
+    intro h0; apply hE
+    have : (t.a : ℚ) * 4 - 25 * (t.d : ℚ) ^ 2 = 0 := by rw [hxa, h0]; ring
+    have : ((t.a * 2 ^ 2 - 25 * t.d ^ 2 : ℤ) : ℚ) = 0 := by push_cast; linear_combination this
     exact_mod_cast this
-  have hk0 : k ≠ 0 := by
-    intro h0
-    have : y₀ * (d : ℚ) ^ 3 / m = 0 := by rw [hk', h0]; simp
-    rcases div_eq_zero_iff.mp this with h1 | h1
-    · rcases mul_eq_zero.mp h1 with h2 | h2
-      · exact hy₀ h2
-      · exact hd0 (pow_eq_zero_iff (n := 3) (by norm_num) |>.mp h2)
-    · exact hm0 h1
-  have hx5 : x₀ ≠ 5 := x_ne_of_y e₀ hy₀ 5 (by norm_num)
-  have hx5' : x₀ - 5 ≠ 0 := sub_ne_zero.mpr hx5
-  obtain ⟨n, hn | hn⟩ := vclass (num_den_cop r) hd.ne' hkk hk0
-  · -- `x₀ − 5 = (n/d)²`: `R + T = 2R'`
-    have hs : ((n : ℚ) / d) ^ 2 = x₀ - 5 := by
-      have : ((m ^ 2 - 5 * d ^ 2 : ℤ) : ℚ) = ((n ^ 2 : ℤ) : ℚ) := by rw [hn]
-      push_cast at this
-      rw [hr, hrmd]; field_simp; linear_combination -this
-    have hs0 : (n : ℚ) / d ≠ 0 := by
-      intro h0; apply hx5'; rw [← hs, h0]; ring
-    have ht : (y₀ / (r * ((n : ℚ) / d))) ^ 2 = x₀ + 5 := by
-      rw [div_pow, mul_pow, hs, e₀, hr]
-      have : r ^ 2 ≠ 0 := pow_ne_zero 2 hr0
-      have h5 : r ^ 2 - 5 ≠ 0 := by rw [← hr]; exact hx5'
-      field_simp; ring
-    have hrst : r * ((n : ℚ) / d) * (y₀ / (r * ((n : ℚ) / d))) = y₀ := by
-      have hn0 : (n : ℚ) ≠ 0 := fun h0 => hs0 (by rw [h0, zero_div])
-      field_simp
-    obtain ⟨x', y', h', e', hy'⟩ := halve h₀ hr.symm hs ht hrst
-    exact key T hTok (Or.inl hTT) x' y' h' hy' (by rw [eT, e'])
-  · -- `x₀ − 5 = 5(n/d)²`
-    have hR : Point.some x y h = Point.some x₀ y₀ h₀ + T := by
-      rw [← eT, add_assoc, hTT, add_zero]
-    by_cases hx₀ : x₀ = 25 / 4
-    · rw [hR]; exact good_add_tors hTT (good_of_x h₀ _ good_S1 hx₀)
-    have hs : 5 * ((n : ℚ) / d) ^ 2 = x₀ - 5 := by
-      have : ((m ^ 2 - 5 * d ^ 2 : ℤ) : ℚ) = ((5 * n ^ 2 : ℤ) : ℚ) := by rw [hn]
-      push_cast at this
-      rw [hr, hrmd]; field_simp; linear_combination -this
-    have hs0 : (n : ℚ) / d ≠ 0 := by
-      intro h0; apply hx5'; rw [← hs, h0]; ring
-    have hS1 : (75 / 8 : ℚ) ^ 2 = (25 / 4) ^ 3 - 25 * (25 / 4) := by norm_num
-    obtain ⟨hQ, eQ⟩ := add_ne h₀ (ns hS1) hx₀
-    have l0 := line_id e₀ hS1 hx₀ (e := 0) (by norm_num)
-    have l5 := line_id e₀ hS1 hx₀ (e := 5) (by norm_num)
-    have lm := line_id e₀ hS1 hx₀ (e := -5) (by norm_num)
-    generalize (y₀ - 75 / 8) / (x₀ - 25 / 4) = L at hQ eQ l0 l5 lm
-    generalize hxQ : L ^ 2 - x₀ - 25 / 4 = xQ at hQ eQ l0 l5 lm
-    generalize -(L * (xQ - x₀) + y₀) = yQ at hQ eQ
-    have eQ' := eqn_of_ns hQ
-    generalize (n : ℚ) / d = s at hs hs0
-    have r1 := sq_of_mul l0 (V := 5 * r / 2) (by rw [hr]; ring)
-      (div_ne_zero (mul_ne_zero (by norm_num) hr0) (by norm_num))
-    have r2 := sq_of_mul l5 (V := 5 * s / 2) (by linear_combination (-5 / 4 : ℚ) * hs)
-      (div_ne_zero (mul_ne_zero (by norm_num) hs0) (by norm_num))
-    have hV : (x₀ - -5) * (25 / 4 - -5) = (3 * y₀ / (2 * r * s)) ^ 2 := by
-      rw [div_pow, eq_div_iff (pow_ne_zero 2 (mul_ne_zero (mul_ne_zero two_ne_zero hr0) hs0))]
-      linear_combination 9 * r ^ 2 * (x₀ + 5) * hs - 9 * e₀ - 9 * (x₀ ^ 2 - 25) * hr
-    have r3 := sq_of_mul lm hV
-      (div_ne_zero (mul_ne_zero (by norm_num) hy₀) (mul_ne_zero (mul_ne_zero two_ne_zero hr0) hs0))
-    set ρ₁ := (L * (0 - x₀) + y₀) / (5 * r / 2)
-    set ρ₂ := (L * (5 - x₀) + y₀) / (5 * s / 2)
-    set ρ₃ := (L * (-5 - x₀) + y₀) / (3 * y₀ / (2 * r * s))
-    have hρ : (ρ₁ * ρ₂ * ρ₃) ^ 2 = yQ ^ 2 := by
-      calc (ρ₁ * ρ₂ * ρ₃) ^ 2 = ρ₁ ^ 2 * ρ₂ ^ 2 * ρ₃ ^ 2 := by ring
-        _ = (xQ - 0) * (xQ - 5) * (xQ - -5) := by rw [← r1, ← r2, ← r3]
-        _ = yQ ^ 2 := by linear_combination -eQ'
-    have hS : HtOK (T + S1) := by
-      rcases hT4 with rfl | rfl | rfl | rfl
-      · rw [zero_add]; exact htok_S1
-      · rw [add_comm, S1_T1]; exact htok_P
-      · rw [add_comm, S1_T2]; exact htok_S2
-      · rw [add_comm, S1_T3]; exact htok_S3
-    have hRep : Rep (T + S1) := Or.inr (by rw [add_comm T S1, add_tors_twice hTT, S1_S1])
-    have eS : Point.some x y h + (T + S1) = Point.some xQ yQ hQ := by
-      rw [← add_assoc, eT]; simp only [S1, mk]; rw [eQ]
-    rcases sq_eq_sq_iff_eq_or_eq_neg.mp hρ with hp | hp
-    · obtain ⟨x', y', h', e', hy'⟩ := halve hQ (r₁ := ρ₁) (r₂ := ρ₂) (r₃ := ρ₃)
-        (by linear_combination -r1) (by linear_combination -r2) (by linear_combination -r3) hp
-      exact key _ hS hRep x' y' h' hy' (by rw [eS, e'])
-    · obtain ⟨x', y', h', e', hy'⟩ := halve hQ (r₁ := -ρ₁) (r₂ := ρ₂) (r₃ := ρ₃)
-        (by linear_combination -r1) (by linear_combination -r2) (by linear_combination -r3)
-        (by rw [neg_mul, neg_mul, hp, neg_neg])
-      exact key _ hS hRep x' y' h' hy' (by rw [eS, e'])
+  have hx' : xT t - 25 / 4 ≠ 0 := sub_ne_zero.mpr hx
+  obtain ⟨y₃, h₃, e₃⟩ := add_x (ns (onc_q h)) (ns (x := 25 / 4) (y := 75 / 8) (by norm_num)) hx
+  simp only [ptT, S1, mk]; rw [e₃]
+  refine pm_of_x _ _ (xeq hE ?_)
+  simp only [addS1_800, CF800.nG800, CF800.eG800]
+  push_cast; rw [hxa, hyb]
+  generalize xT t = x at hx' ⊢
+  generalize yT t = y
+  rw [div_mul_eq_mul_div, div_eq_iff (pow_ne_zero 2 hx')]
+  ring
+
+/-- **`dbl800` is doubling.** -/
+theorem pt_dbl {t : Tr800} (h : OnC800 t) (hb : t.b ≠ 0) :
+    PM (ptT t h + ptT t h) (ptT (dbl800 t) (CF800.onc_dbl800 h hb)) := by
+  have hd : (t.d : ℚ) ≠ 0 := by exact_mod_cast h.2
+  have hb' : (t.b : ℚ) ≠ 0 := by exact_mod_cast hb
+  have hy : yT t ≠ 0 := by simp only [yT]; exact div_ne_zero hb' (pow_ne_zero 3 hd)
+  have hxa := xT_mul h
+  have hyb := yT_mul h
+  obtain ⟨y₃, h₃, e₃⟩ := dbl_x (ns (onc_q h)) hy
+  simp only [ptT]; rw [e₃]
+  refine pm_of_x _ _ (xeq (CF800.onc_dbl800 h hb).2 ?_)
+  rw [← onc_q h]
+  simp only [dbl800]
+  push_cast; rw [hxa, hyb]
+  generalize xT t = x
+  generalize yT t = y at hy ⊢
+  field_simp
+  ring
+
+/-! ## Every point is a reduced triple -/
+
+theorem exists_red {x y : ℚ} (h : E800.toAffine.Nonsingular x y) :
+    ∃ (t : Tr800) (ht : Red800 t), Point.some x y h = ptT t ht.1 := by
+  have e := eqn_of_ns h
+  set T : Tr800 := ⟨x.num * x.den * y.den ^ 2, y.num * x.den ^ 3 * y.den ^ 2, x.den * y.den⟩
+  have hxd : (x.den : ℚ) ≠ 0 := by exact_mod_cast x.den_nz
+  have hyd : (y.den : ℚ) ≠ 0 := by exact_mod_cast y.den_nz
+  have hx : x = (x.num : ℚ) / (x.den : ℚ) := (Rat.num_div_den x).symm
+  have hy : y = (y.num : ℚ) / (y.den : ℚ) := (Rat.num_div_den y).symm
+  have hT : OnC800 T := by
+    refine ⟨?_, by simp only [T]; exact_mod_cast mul_ne_zero x.den_nz y.den_nz⟩
+    have : ((T.b : ℤ) : ℚ) ^ 2 = ((T.a : ℤ) : ℚ) ^ 3 - 25 * (T.a : ℚ) * ((T.d : ℤ) : ℚ) ^ 4 := by
+      simp only [T]; push_cast
+      rw [hx, hy] at e
+      field_simp at e
+      linear_combination (x.den : ℚ) ^ 3 * (y.den : ℚ) ^ 4 * e
+    exact_mod_cast this
+  obtain ⟨t, ht, et⟩ := CF800.norm800 hT
+  refine ⟨t, ht, ?_⟩
+  have hd : (t.d : ℚ) ≠ 0 := by exact_mod_cast ht.1.2
+  have hD : ((T.d : ℤ) : ℚ) ≠ 0 := by simp only [T]; push_cast; exact mul_ne_zero hxd hyd
+  have e1 : (t.a : ℚ) * ((T.d : ℤ) : ℚ) ^ 2 = ((T.a : ℤ) : ℚ) * (t.d : ℚ) ^ 2 := by
+    exact_mod_cast et.1
+  have e2 : (t.b : ℚ) * ((T.d : ℤ) : ℚ) ^ 3 = ((T.b : ℤ) : ℚ) * (t.d : ℚ) ^ 3 := by
+    exact_mod_cast et.2
+  simp only [T] at e1 e2 hD
+  push_cast at e1 e2 hD
+  apply some_eq
+  · simp only [xT]
+    rw [hx, div_eq_div_iff hxd (pow_ne_zero 2 hd)]
+    apply mul_left_cancel₀ (mul_ne_zero (pow_ne_zero 2 hyd) hxd)
+    linear_combination -e1
+  · simp only [yT]
+    rw [hy, div_eq_div_iff hyd (pow_ne_zero 3 hd)]
+    apply mul_left_cancel₀ (mul_ne_zero (pow_ne_zero 3 hxd) (pow_ne_zero 2 hyd))
+    linear_combination -e2
+
+/-! ## Heights -/
+
+/-- `ht x = max(|num x|, den x)`. -/
+def ht (x : ℚ) : ℕ := max x.num.natAbs x.den
+
+theorem ht_red {t : Tr800} (h : Red800 t) : ht (xT t) = ht800 t := by
+  have hd : 0 < t.d ^ 2 := CF800.sq_pos800 h.1.2
+  have hc : Nat.Coprime t.a.natAbs (t.d ^ 2).natAbs :=
+    CF800.gcd_of_cop800 (CF800.cop_pow800 h.2.2 2)
+  have hx : xT t = ((t.a : ℤ) : ℚ) / ((t.d ^ 2 : ℤ) : ℚ) := by simp only [xT]; push_cast; rfl
+  have h1 := Rat.num_div_eq_of_coprime hd hc
+  have h2 := Rat.den_div_eq_of_coprime hd hc
+  rw [← hx] at h1 h2
+  have h3 : (xT t).den = t.d.natAbs ^ 2 := by
+    have : ((t.d.natAbs ^ 2 : ℕ) : ℤ) = t.d ^ 2 := by rw [Int.natCast_pow]; exact Int.natAbs_sq t.d
+    exact_mod_cast h2.trans this.symm
+  unfold ht ht800
+  rw [h1, h3]
+
+/-! ## The descent -/
+
+/-- The four non-torsion points of height `≤ 157` are good. -/
+theorem good_small {t : Tr800} (h : Red800 t) (hH : ht800 t ≤ 157) : Good (ptT t h.1) := by
+  by_cases hb : t.b = 0
+  · exact pt_y0 h.1 hb
+  rcases CF800.small800 h hH hb with ⟨ha, hd⟩ | ⟨ha, hd⟩ | ⟨ha, hd⟩ | ⟨ha, hd⟩
+  · refine good_pm (pm_symm (pm_x (ns (x := -4) (y := 6) (by norm_num)) h.1 ?_)) good_P
+    simp only [xT, ha, hd]; norm_num
+  · refine good_pm (pm_symm (pm_x (ns (x := 25 / 4) (y := 75 / 8) (by norm_num)) h.1 ?_)) good_S1
+    simp only [xT, ha, hd]; norm_num
+  · refine good_pm (pm_symm (pm_x (ns (x := 45) (y := -300) (by norm_num)) h.1 ?_)) good_S2
+    simp only [xT, ha, hd]; norm_num
+  · refine good_pm (pm_symm (pm_x (ns (x := -5 / 9) (y := -100 / 27) (by norm_num)) h.1 ?_))
+      good_S3
+    simp only [xT, ha, hd]; norm_num
+
+/-- A `HalfOf800` certificate gives `Q = ±2R''`. -/
+theorem pm_half {Q R'' : Tr800} (hQ : OnC800 Q) (h'' : Red800 R'') (hh : HalfOf800 Q R'') :
+    PM (ptT Q hQ) (ptT R'' h''.1 + ptT R'' h''.1) := by
+  obtain ⟨R', R3, k, hk, hR', hb', e', h3, hb3, e3, e''⟩ := hh
+  have p1 := pt_eqv (CF800.onc_dbl800 hR' hb') hQ e'
+  have p2 := pt_dbl hR' hb'
+  have p3 := pt_eqv h3.1 hR' e3
+  have p4 := pt_eqv h''.1 (CF800.onc_tr800 h3.1 hb3 hk).1 e''
+  have p5 := pt_tr h3.1 hb3 hk
+  -- `2R'' = ±2(R₃ + T) = ±2R₃ = ±2R' = ±Q`
+  have q1 : PM (ptT R'' h''.1 + ptT R'' h''.1) (ptT R3 h3.1 + ptT R3 h3.1) := by
+    have := pm_dbl (pm_trans p4 (pm_symm p5))
+    rwa [add_tors_twice Tk_tors] at this
+  have q2 := pm_trans q1 (pm_dbl p3)
+  exact pm_symm (pm_trans q2 (pm_trans p2 p1))
+
+/-- **The descent step** (`ht ≥ 158`, all smaller reduced triples good). -/
+theorem good_step {t : Tr800} (h : Red800 t) (hH : 158 ≤ ht800 t)
+    (ih : ∀ t' (h' : Red800 t'), ht800 t' < ht800 t → Good (ptT t' h'.1)) :
+    Good (ptT t h.1) := by
+  by_cases hb : t.b = 0
+  · exact pt_y0 h.1 hb
+  obtain ⟨k, hk, R0, h0, hb0, e0, hc⟩ := CF800.step800 h hb hH
+  set R := ptT t h.1
+  -- `R + Tₖ = ±R₀`
+  have pR0 : PM (R + Tk k) (ptT R0 h0.1) :=
+    pm_trans (pt_tr h.1 hb hk) (pm_symm (pt_eqv h0.1 (CF800.onc_tr800 h.1 hb hk).1 e0))
+  -- `Good (R + Tₖ) ⇒ Good R`
+  have back : Good (R + Tk k) → Good R := good_of_tors_add Tk_tors
+  rcases hc with ⟨R'', h'', -, hlt, hh⟩ | hE | ⟨hE, hbQ⟩ | ⟨hE, R'', h'', -, hlt, hh⟩
+  · apply back
+    exact good_pm (pm_trans pR0 (pm_half h0.1 h'' hh)) (good_two (ih R'' h'' hlt))
+  · -- `x(R₀) = 25/4`: `R₀ = ±S₁`
+    apply back
+    refine good_pm pR0 (good_pm (pm_x (ns (x := 25 / 4) (y := 75 / 8) (by norm_num)) h0.1 ?_
+      |> pm_symm) good_S1)
+    have hd : (R0.d : ℚ) ≠ 0 := by exact_mod_cast h0.1.2
+    have : ((CF800.eG800 25 2 R0 : ℤ) : ℚ) = 0 := by exact_mod_cast hE
+    simp only [CF800.eG800] at this; push_cast at this
+    simp only [xT]; field_simp; linear_combination -this
+  · -- `R₀ + S₁` is 2-torsion
+    apply back
+    have g : Good (ptT R0 h0.1 + S1) :=
+      good_pm (pt_addS1 h0.1 hE) (pt_y0 (CF800.onc_addS1_800 h0.1 hE) hbQ)
+    have g' : Good (ptT R0 h0.1) := by
+      obtain ⟨n, hn⟩ := g
+      refine ⟨n - 2, ?_⟩
+      have : ptT R0 h0.1 + ptT R0 h0.1 = (ptT R0 h0.1 + S1) + (ptT R0 h0.1 + S1) - (S1 + S1) := by
+        abel
+      rw [this, hn, S1_S1, sub_zsmul, two_zsmul]; try abel
+    exact good_pm pR0 g'
+  · -- `R₀ + S₁ = ±2R''`
+    apply back
+    have pQ := pm_trans (pt_addS1 h0.1 hE) (pm_half (CF800.onc_addS1_800 h0.1 hE) h'' hh)
+    obtain ⟨n, hn⟩ := ih R'' h'' hlt
+    have g' : Good (ptT R0 h0.1) := by
+      have e2 : (ptT R0 h0.1 + S1) + (ptT R0 h0.1 + S1) = n • P + n • P ∨
+          (ptT R0 h0.1 + S1) + (ptT R0 h0.1 + S1) = -(n • P + n • P) := by
+        rcases pm_dbl pQ with e | e <;> rw [e]
+        · left; rw [add_add_add_comm, hn]
+        · right; rw [add_add_add_comm, hn]
+      have : ptT R0 h0.1 + ptT R0 h0.1 =
+          (ptT R0 h0.1 + S1) + (ptT R0 h0.1 + S1) - (P + P) := by
+        rw [← S1_S1]; abel
+      rcases e2 with e2 | e2
+      · exact ⟨n + n - 2, by rw [this, e2, sub_zsmul, add_zsmul, two_zsmul]; try abel⟩
+      · exact ⟨-(n + n) - 2, by
+          rw [this, e2, sub_zsmul, neg_zsmul, add_zsmul, two_zsmul]; try abel⟩
+    exact good_pm pR0 g'
+
+/-- **Every reduced triple is a good point.** -/
+theorem good_red : ∀ (n : ℕ) (t : Tr800) (h : Red800 t), ht800 t = n → Good (ptT t h.1) := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro t h hn
+    rcases Nat.lt_or_ge (ht800 t) 158 with hs | hs
+    · exact good_small h (by omega)
+    · exact good_step h hs fun t' h' hlt => ih _ (hn ▸ hlt) t' h' rfl
 
 end TDLean.Millennium.BSD.E8
