@@ -4,6 +4,7 @@
   rational certificate `Re Λ_E(1) ≥ 1/4`, `Im Λ_E(1) = 0` (`Millennium/BSDLOneCx2`).
 -/
 import TDLean.Millennium.BSDLOneCx2
+import TDLean.Millennium.BSD32Cx
 
 /-! ### BSD-3: the central value `Λ_E(1)`, choice-free
 
@@ -68,3 +69,9 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.Millennium.BSD.MCx.L_W32_rank0' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.MCx.L_W32_rank0
+
+/-! ### BSD (rank 0) for `y² = x³ − x`, choice-free -/
+
+/-- info: 'TDLean.Millennium.BSD.MCx.BSD_W32_cf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.BSD_W32_cf
