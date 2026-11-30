@@ -2,9 +2,11 @@
   TDLean.Audit.MillenniumBSD7 -- axiom guards for BSD-3 (theta series as a `q`-series), choice-free:
   the Cauchy product of dominated series (`Constructive/CxCauchyMul`), sparse reindexing (`Constructive/CxSparse`),
   the coefficient identity `c_n = regB n + 2 Σ_{d+e=n} regA d regB e` (`Millennium/BSDThetaReg`) and
-  `Ψ_B + 2Ψ_AΨ_B = Σ c_n q^n` in the tower (`Millennium/BSDThetaRegCx`).
+  `Ψ_B + 2Ψ_AΨ_B = Σ c_n q^n` in the tower (`Millennium/BSDThetaRegCx`); the glue of the theta and Mellin
+  sides and the unconditional entire continuation and functional equation of `L(E, s)` (`Millennium/BSDThetaGlue`).
 -/
 import TDLean.Millennium.BSDThetaRegCx
+import TDLean.Millennium.BSDThetaGlue
 
 /-! ### BSD-3: the theta function as a `q`-series, choice-free
 
@@ -69,3 +71,37 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 /-- info: 'TDLean.Millennium.BSD.CF.theta_qseries' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.CF.theta_qseries
+
+/-! ### The glue: `L(y² = x³ − x, s)` entire with functional equation, choice-free -/
+
+/-- info: 'TDLean.Millennium.BSD.MCx.core_exp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.core_exp
+
+/-- info: 'TDLean.Millennium.BSD.MCx.qB_tN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.qB_tN
+
+/-- info: 'TDLean.Millennium.BSD.MCx.PhiE_qseries' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.PhiE_qseries
+
+/-- info: 'TDLean.Millennium.BSD.MCx.psi_term' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.psi_term
+
+/-- info: 'TDLean.Millennium.BSD.MCx.thA_term' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.thA_term
+
+/-- info: 'TDLean.Millennium.BSD.MCx.PhiE_eq_Phi32' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.PhiE_eq_Phi32
+
+/-- info: 'TDLean.Millennium.BSD.MCx.PhiE_feq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.PhiE_feq
+
+/-- info: 'TDLean.Millennium.BSD.MCx.L_W32_continuation' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.L_W32_continuation
