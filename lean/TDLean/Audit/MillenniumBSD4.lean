@@ -10,6 +10,7 @@
 import TDLean.Millennium.BSDThetaCoeffBridge
 import TDLean.Millennium.BSDTheta
 import TDLean.Millennium.BSDLOneGlue
+import TDLean.Millennium.BSD32
 
 /-! ### BSD-3: theta coefficients, choice-free
 
@@ -190,3 +191,21 @@ General Poisson summation and an own Mellin argument; no Hurwitz kernels, no `Ab
 /-- info: 'TDLean.Millennium.BSD.LOne.L_W32_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.LOne.L_W32_one
+
+/-! ### BSD for `y² = x³ − x`: minimal model and `BSDAt` (classical) -/
+
+/-- info: 'TDLean.Millennium.BSD.W32_model' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.W32_model
+
+/-- info: 'TDLean.Millennium.BSD.W32_minimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.W32_minimal
+
+/-- info: 'TDLean.Millennium.BSD.BSD_W32' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.BSD_W32
+
+/-- info: 'TDLean.Millennium.BSD.BSD_E32' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.BSD_E32
