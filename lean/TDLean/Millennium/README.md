@@ -21,6 +21,7 @@ classical bridges back to the statements:
 | `BSDEulerCx.lean`: **the Euler product in the tower**, `‖Π_{i<I} (1 − a_{p_i} p_i^{−s} + 1_{good} p_i^{1−2s}) · L(E, s) − 1‖ ≤ 2K_m(j+1)(p_I − 1)^{−1/(j+1)}` (`euler_product_explicit`, `euler_product_small`), by Dirichlet convolution of local data (`cconv_step`: the Euler factor at `p` kills `p` in the local data, by the `apk` recursion) | the classical `HasProd` form is `Audit/BridgeBSDL.Lsharp_euler` | `Audit/MillenniumWave9` |
 | `BSDRank.lean` (BSD-2): **`y² = x³ − x` has only the four 2-torsion rational points** (`curve_points`), by Fermat's descent (`fermat_quartic`, `no_square_triangle`, own Pythagorean parametrisation) | `BSDRankBridge.lean`: **`E32_rank : Module.rank ℤ E32(ℚ) = 0`** | `Audit/MillenniumWave10` |
 | `BSDGauss*.lean` (BSD-3, first wave): **Gauss's formula for `y² = x³ − x`**: `a_p = 0` at every prime `p ≡ 3 (mod 4)` (`ap_W32_three`), **`a_p = 2a` at every prime `p = a² + b² ≡ 1 (mod 4)`, `b` even, `a + b ≡ 1 (mod 4)`** (`gauss_formula`, `gauss_theorem`), via Euler's criterion, the Legendre symbol, Jacobsthal's identity `a_p² + B² = 4p`, `a_p ≡ 3 − p (mod 8)` and uniqueness of two-squares representations; Fermat's two-squares theorem falls out (`fermat_two_sq`) | via `BSDCountBridge` | `Audit/MillenniumBSD3` |
+| `BSDThetaCoeff.lean` (BSD-3, theta series): **`aN_W32_eq : aₙ(y² = x³ − x) = c_n`**, the coefficients of `f = Σ_{a ≡ 1 (4), c} (−1)^c a q^{a² + 4c²} = η(4τ)²η(8τ)²`, for every `n ≥ 1` (Hecke relations for primary Gaussian integers, by hand) | `BSDThetaCoeffBridge.lean`: `an_W32_eq_theta`. Cross-check only (banned imports, not in the build): `Audit/CrossCheckBSDTheta.lean` proves `F(1/(32y)) = 32y²F(y)`, `Λ(2 − s) = Λ(s)` and the entire continuation of `L(E, s)` from mathlib's Hurwitz kernels and `AbstractFuncEq` | `Audit/MillenniumBSD4` |
 | still classical: `BSDHasse.lean` (superseded by `BSDCount`), `BSDConv.lean` (superseded by `BSDSharp`) | | `Audit/MillenniumWave2`, `…Wave3` |
 | (classical) `BSDEuler.lean`: **the Euler product** `L(E, s) = Π_p (1 − a_p p^{−s} + 1_{good} p^{1−2s})^{−1}` on `Re s > 3/2` (`L_euler`; local factor from the `apk` recursion, `local_factor`) | `Audit/BridgeBSDL.lean`: **`toC_Lsharp : toC (Lsharp …) = BSD.L W (toC s)`**, every `Re z > 3/2` reached (`Lsharp_eq_L`), and `Lsharp_euler` | `Audit/MillenniumWave8` |
 
@@ -157,6 +158,8 @@ Cx-to-ℂ bridge (`toC_Lsharp`) and the classical Euler product (`L_euler`, `Lsh
 done, and the Euler product is also proved inside the tower, choice-free, with a rate
 (`BSDEulerCx`). BSD-1 is complete on the choice-free track. BSD-2/3 target the CM curve
 `y² = x³ − x` (32a2) rather than 11a1, whose analytic side needs Eichler–Shimura: BSD-2 (rank 0,
-`BSDRank`) is done; BSD-3 has `a_p` in closed form (Gauss, `BSDGaussMain`) and still needs the theta series over
-`ℤ[i]` with its functional equation (the tower's theta/Mellin pattern), `L(E, 1) ≠ 0` by certified
+`BSDRank`) is done; BSD-3 has `a_p` in closed form (Gauss, `BSDGaussMain`), `L(E, s)` equal to the CM theta
+series coefficientwise (choice-free, `BSDThetaCoeff`), and a cross-check of the continuation and functional equation
+on mathlib's banned theta/FE modules (`Audit/CrossCheckBSDTheta`); it still needs a from-scratch
+continuation and functional equation (general Poisson summation, own Mellin argument), `L(E, 1) ≠ 0` by certified
 evaluation, and the minimal model.
