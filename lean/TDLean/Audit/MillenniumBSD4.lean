@@ -2,9 +2,14 @@
   TDLean.Audit.MillenniumBSD4 -- axiom guards for BSD-3 (theta series): the L-series coefficients
   of `y² = x³ − x` are the coefficients of the CM theta series
   `Σ_{a ≡ 1 (4), c} (−1)^c a q^{a² + 4c²}` (`Millennium/BSDThetaCoeff.lean`), choice-free;
-  the `Finset` form and `BSD.an` corollary (`BSDThetaCoeffBridge.lean`) are classical.
+  the `Finset` form and `BSD.an` corollary (`BSDThetaCoeffBridge.lean`) are classical, and so is
+  the analytic half (`BSDTheta.lean`: theta transformation, entire continuation and functional
+  equation of `L(E, s)`, from general Poisson summation and an own Mellin argument) and the
+  certified value `L(E, 1) = 2S > 0` (`BSDLOne`, `BSDLOneInt`, `BSDLOneGlue`).
 -/
 import TDLean.Millennium.BSDThetaCoeffBridge
+import TDLean.Millennium.BSDTheta
+import TDLean.Millennium.BSDLOneGlue
 
 /-! ### BSD-3: theta coefficients, choice-free
 
@@ -108,3 +113,80 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.an_W32_eq_theta
 
+/-! ### BSD-3, analytic half (`BSDTheta`): from scratch, classical
+
+General Poisson summation and an own Mellin argument; no Hurwitz kernels, no `AbstractFuncEq`. -/
+
+/-- info: 'TDLean.Millennium.BSD.Theta.thB_transform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.Theta.thB_transform
+
+/-- info: 'TDLean.Millennium.BSD.Theta.thO_transform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.Theta.thO_transform
+
+/-- info: 'TDLean.Millennium.BSD.Theta.F_transform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.Theta.F_transform
+
+/-- info: 'TDLean.Millennium.BSD.Theta.differentiable_Lambda' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.Theta.differentiable_Lambda
+
+/-- info: 'TDLean.Millennium.BSD.Theta.Lambda_feq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.Theta.Lambda_feq
+
+/-- info: 'TDLean.Millennium.BSD.Theta.Lambda_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.Theta.Lambda_eq
+
+/-- info: 'TDLean.Millennium.BSD.Theta.L_W32_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.Theta.L_W32_eq
+
+/-- info: 'TDLean.Millennium.BSD.Theta.L_W32_entire' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.Theta.L_W32_entire
+
+/-- info: 'TDLean.Millennium.BSD.Theta.L_W32_functional_equation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.Theta.L_W32_functional_equation
+
+/-! ### BSD-3: `L(E, 1) = 2S > 0`, certified (classical) -/
+
+/-- info: 'TDLean.Millennium.BSD.LOne.S_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.LOne.S_ge
+
+/-- info: 'TDLean.Millennium.BSD.LOne.S_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.LOne.S_pos
+
+/-- info: 'TDLean.Millennium.BSD.LOne.integral_split_feq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.LOne.integral_split_feq
+
+/-- info: 'TDLean.Millennium.BSD.LOne.integral_Ioi_one_lattice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.LOne.integral_Ioi_one_lattice
+
+/-- info: 'TDLean.Millennium.BSD.LOne.Lambda_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.LOne.Lambda_one
+
+/-- info: 'TDLean.Millennium.BSD.LOne.Lcont_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.LOne.Lcont_one
+
+/-- info: 'TDLean.Millennium.BSD.LOne.Lcont_one_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.LOne.Lcont_one_ne_zero
+
+/-- info: 'TDLean.Millennium.BSD.LOne.analyticOrderAt_Lcont_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.LOne.analyticOrderAt_Lcont_one
+
+/-- info: 'TDLean.Millennium.BSD.LOne.L_W32_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.LOne.L_W32_one
