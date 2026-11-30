@@ -5391,6 +5391,7 @@ import TDLean.Audit.MillenniumWave10
 import TDLean.Audit.MillenniumYM1
 import TDLean.Audit.MillenniumBSD3
 import TDLean.Audit.MillenniumBSD4
+import TDLean.Audit.MillenniumBSD7
 import TDLean.Audit.ConstructiveWave1404
 import TDLean.Audit.ConstructiveWave1405
 import TDLean.Audit.TypeSysWave2
