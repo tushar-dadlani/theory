@@ -1,5 +1,5 @@
 /-
-  TDLean.Audit.MillenniumBSDpBirch -- axiom guards for **Birch's formula for `L(E_p, 1)`, `E_p : y² = x³ − p²x`,
+  TDLean.Audit.MillenniumBSD29 -- axiom guards for **Birch's formula for `L(E_p, 1)`, `E_p : y² = x³ − p²x`,
   uniform in the odd prime `p`** (`Millennium/BSDpZeroCx1–4`, `BSDpBirch`): the Gauss sum `τ_p` (`τ_p² = χ_p(−1)p`,
   `Σ_a χ_p(a)e(am/p) = χ_p(m)τ_p`), Birch's twist, the cusp limits at every `4a/p`, `τ_p (β/p) Λ_p(1) = S_p Φ̂`
   (root number `1`), and `Λ_p(1) = 0 ↔ S_p = 0`.
