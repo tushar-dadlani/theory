@@ -29,9 +29,10 @@ set_option linter.unusedSimpArgs false
 
 /-- `c(k+1)` for `k ≤ 95`, `c = cP 3` (`aₙ(E_3)`). -/
 def ct3L : List Int :=
-  [1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, -2, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0,
-   -2, 0, 0, 0, -10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0,
-   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0]
+  [1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, -2, 0, 0, 0, 0, 0, 0, 0,
+   -1, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, -2, 0, 0, 0, -10, 0, 0, 0, 0, 0, 0, 0,
+   -7, 0, 0, 0, -14, 0, 0, 0, 0, 0, 0, 0, -10, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0,
+   -6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0, -10, 0, 0, 0, 0, 0, 0, 0]
 
 def ct3 (k : Nat) : Int := ct3L.getD k 0
 
@@ -45,10 +46,10 @@ abbrev nYU (m : Q) : Q := rup PRC (lamUG * zeH m)
 abbrev nqL (m : Q) : Q := negLo (nYU m)
 abbrev nqH (m : Q) : Q := negHi (nYL m)
 
-/-- Rounded powers. -/
+/-- Rounded powers (the upper ones to `2^{−400}`, so that they stay small next to the growth of `e^{Aδ}`). -/
 def pwU (U : Q) : Nat → Q
   | 0 => 1
-  | n + 1 => rup PRC (pwU U n * U)
+  | n + 1 => rup 400 (pwU U n * U)
 def pwL (L : Q) : Nat → Q
   | 0 => 1
   | n + 1 => rdn PRC (pwL L n * L)
@@ -89,7 +90,7 @@ theorem qm_bounds {m : Q} (h : nodeOK m = true) :
 
 theorem pwU_nonneg {U : Q} (hU : Q.Le 0 U) : ∀ n, Q.Le 0 (pwU U n)
   | 0 => by unfold pwU; decide
-  | n + 1 => Q.le_trans (Q.mul_nonneg (pwU_nonneg hU n) hU) (rup_ge PRC _)
+  | n + 1 => Q.le_trans (Q.mul_nonneg (pwU_nonneg hU n) hU) (rup_ge 400 _)
 
 theorem pwL_nonneg {L : Q} (hL : Q.Le 0 L) : ∀ n, Q.Le 0 (pwL L n)
   | 0 => by unfold pwL; decide
@@ -107,7 +108,7 @@ theorem pw_hiG {B : R} {U : Q} (hB : R.Le (R.exp B) (R.ofQ U)) : ∀ n, R.Le (R.
   | n + 1 => by
     have ih := pw_hiG hB n
     exact R.le_trans (R.le_of_eqv (exp_mq_succ n B)) (R.le_trans (prod_hi ih hB (R.exp_nonneg _) (R.exp_nonneg _))
-      (R.ofQ_le (rup_ge PRC _)))
+      (R.ofQ_le (rup_ge 400 _)))
 
 /-- **`L^n ≤ e^{nB}`** (rounded down) from `L ≤ e^B`, `L ≥ 0`. -/
 theorem pw_loG {B : R} {L : Q} (hB : R.Le (R.ofQ L) (R.exp B)) (hL : Q.Le 0 L) :
@@ -759,5 +760,17 @@ theorem lam3_valG {b : Q} (hq : Q.Le (Q.abs 1 + Q.abs b) wNG) (psE : List (Nat �
       fun _ => by qrc)))
 
 end Lam
+
+
+/-! ## The sample heights `t = b` -/
+
+abbrev gb0 : Q := 0
+abbrev gb1 : Q := ⟨11, 5, by decide⟩
+abbrev gb2 : Q := ⟨37, 10, by decide⟩
+abbrev gb3 : Q := ⟨51, 10, by decide⟩
+abbrev gb4 : Q := ⟨63, 10, by decide⟩
+abbrev gb5 : Q := ⟨36, 5, by decide⟩
+abbrev gb6 : Q := ⟨42, 5, by decide⟩
+abbrev gb7 : Q := ⟨93, 10, by decide⟩
 
 end TDLean.Millennium.BSD.MCx
