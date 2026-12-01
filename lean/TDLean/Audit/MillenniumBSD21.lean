@@ -5,9 +5,11 @@
   global minimal model. The number theory of the complete 2-descent is choice-free on integer
   triples (`Millennium/BSD41DescentCF1`–`CF5`: square classes, the group law, the line identity,
   halving, weighted heights, the descent step and certificate `desc41`; `Millennium/BSD41Descent`:
-  the kernel enumeration of the points of weighted height `≤ 29540`). The classical layer is
-  `Millennium/BSD41Curve` (mathlib's point group), `Millennium/BSD41CurveIndep` (independence of
-  `P₁ = (−9, 120)`, `P₂ = (841, 24360)`) and `Millennium/BSD41Step` (triples ↔ points).
+  the kernel enumeration of the points of weighted height `≤ 29540`; `Millennium/BSD41DescentCF6`:
+  2-torsion, the fifteen non-doubles and `algebraic41`, guarded in `MillenniumBSD23`). The
+  classical layer is translation: `Millennium/BSD41Curve` (mathlib's point group),
+  `Millennium/BSD41Step` (triples ↔ points) and `Millennium/BSD41CurveIndep` (the group theory of
+  the independence of `P₁ = (−9, 120)`, `P₂ = (841, 24360)`).
 -/
 import TDLean.Millennium.BSD41RankBridge
 

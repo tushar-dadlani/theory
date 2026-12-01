@@ -1,14 +1,17 @@
-import TDLean.Millennium.BSD41Curve
-import Mathlib.Tactic.NormNum.IsSquare
+import TDLean.Millennium.BSD41Step
 import Mathlib.Tactic.Abel
 
 /-!
 # `y² = x³ − 1681x`: `P₁ = (−9, 120)` and `P₂ = (841, 24360)` are independent (classical)
 
-* `tors2`: `E(ℚ)[2] = {0, T₁, T₂, T₃}`;
-* `dbl_sq`: the `x`-coordinate of a double satisfies `x = r²`, `x − 41 = s²` in `ℚ`;
+The arithmetic is choice-free on integer triples (`BSD41DescentCF6`: `tors41`, `dbl_sq41`,
+`no_half41`); this file translates it to mathlib's points and does the group theory:
+
+* `tors2`: `E(ℚ)[2] = {0, T₁, T₂, T₃}` (from `CF41.tors41`);
+* `nh_ptT`: a point `±ptT Q` with `Q` not (`x`-equal to) a double of a triple is not a double;
+* `pm_cls`: the classes `ε₁P₁ + ε₂P₂ + Tₖ` (`clsP`) are `±ptT (CF41.cls41 j k)`;
 * `no_half`: none of the fifteen points `ε₁P₁ + ε₂P₂ + t` (`εᵢ ∈ {0, 1}`, `t ∈ {0, T₁, T₂, T₃}`,
-  not all trivial) is a double (in each case `x < 0`, or `x` or `x − 41` is not a rational square);
+  not all trivial) is a double (`CF41.no_half41`);
 * `mod2`: `aP₁ + bP₂ + t` is a double only for `a, b` even and `t = 0`;
 * **`P12_indep`**: `aP₁ + bP₂ = 0 ⇒ a = b = 0` (infinite descent on `|a| + |b|`).
 
@@ -18,6 +21,8 @@ Classical tier (mathlib's `ℚ` and point group).
 namespace TDLean.Millennium.BSD.Q41
 
 open WeierstrassCurve WeierstrassCurve.Affine
+open CF800 (Tr800 XE800)
+open CF41 (OnC41 Red41 dbl41 tPt41 trT41 cls41)
 
 /-- `E(ℚ)[2] = {0, T₁, T₂, T₃}`. -/
 theorem tors2 {Y : Pt} (h : Y + Y = 0) : Y = 0 ∨ Y = T1 ∨ Y = T2 ∨ Y = T3 := by
@@ -25,81 +30,72 @@ theorem tors2 {Y : Pt} (h : Y + Y = 0) : Y = 0 ∨ Y = T1 ∨ Y = T2 ∨ Y = T3 
   · exact Or.inl rfl
   · right
     have hy := (two_tors_iff hY).mp h
-    subst hy
-    have e := eqn_of_ns hY
-    have : x * ((x - 41) * (x + 41)) = 0 := by linear_combination -e
-    rcases mul_eq_zero.mp this with h0 | h0
-    · left; simp only [T1, mk]; exact some_eq _ _ h0 rfl
-    · rcases mul_eq_zero.mp h0 with h0 | h0
-      · right; left; simp only [T2, mk]; exact some_eq _ _ (by linear_combination h0) rfl
-      · right; right; simp only [T3, mk]; exact some_eq _ _ (by linear_combination h0) rfl
+    obtain ⟨t, ht, e⟩ := exists_red hY
+    have hb : t.b = 0 := by
+      have hd : (t.d : ℚ) ≠ 0 := by exact_mod_cast ht.1.2
+      have : yT t = 0 := by
+        simp only [ptT, Point.some.injEq] at e; rw [← e.2, hy]
+      simp only [yT] at this
+      exact_mod_cast (div_eq_zero_iff.mp this).resolve_right (pow_ne_zero 3 hd)
+    rw [e]
+    rcases CF41.tors41 ht hb with rfl | rfl | rfl
+    · left; exact ptT_tPt (k := 1) (by decide) (by decide)
+    · right; left; exact ptT_tPt (k := 2) (by decide) (by decide)
+    · right; right; exact ptT_tPt (k := 3) (by decide) (by decide)
 
-/-- **The `x`-coordinate of a double**: `x = r²`, `x − 41 = s²`. -/
-theorem dbl_sq {x₀ y₀ : ℚ} {h₀ : E41.toAffine.Nonsingular x₀ y₀} {W : Pt}
-    (hW : W + W = Point.some x₀ y₀ h₀) : ∃ r s : ℚ, x₀ = r ^ 2 ∧ x₀ - 41 = s ^ 2 := by
-  rcases W with _ | ⟨x, y, h⟩
-  · change (0 : Pt) + 0 = _ at hW
-    rw [zero_add] at hW; exact absurd hW.symm (Point.some_ne_zero _)
-  · by_cases hy : y = 0
-    · subst hy; rw [tors_of_y0] at hW; exact absurd hW.symm (Point.some_ne_zero _)
-    obtain ⟨y₃, h₃, e⟩ := dbl_x h hy
-    rw [e] at hW
-    simp only [Point.some.injEq] at hW
-    rw [← hW.1]
-    have e1 := eqn_of_ns h
-    have hd : x ^ 3 - 1681 * x ≠ 0 := by rw [← e1]; exact pow_ne_zero 2 hy
-    refine ⟨(x ^ 2 + 1681) / (2 * y), (x ^ 2 - 82 * x - 1681) / (2 * y), ?_, ?_⟩
-    · rw [div_pow, mul_pow, e1]; ring
-    · have h4 : (4 : ℚ) * (x ^ 3 - 1681 * x) ≠ 0 := mul_ne_zero (by norm_num) hd
-      have h4' : (2 : ℚ) ^ 2 * (x ^ 3 - 1681 * x) ≠ 0 := mul_ne_zero (by norm_num) hd
-      rw [div_pow, mul_pow, e1, eq_div_iff h4', sub_mul, div_mul_eq_mul_div,
-        show (2 : ℚ) ^ 2 = 4 by norm_num, mul_div_assoc, div_self h4, mul_one]
-      ring
-
-theorem nh_some {x y : ℚ} {h : E41.toAffine.Nonsingular x y}
-    (hn : ¬ IsSquare x ∨ ¬ IsSquare (x - 41)) (W : Pt) : W + W ≠ Point.some x y h := by
+/-- **`±ptT Q` is not a double** when `Q` is not `x`-equal to the double of a triple. -/
+theorem nh_ptT {Q : Tr800} (hQ : OnC41 Q)
+    (hn : ∀ R : Tr800, OnC41 R → R.b ≠ 0 → ¬ XE800 Q (dbl41 R)) {C : Pt} (hC : PM C (ptT Q hQ))
+    (W : Pt) : W + W ≠ C := by
   intro hW
-  obtain ⟨r, s, h1, h2⟩ := dbl_sq hW
-  rcases hn with hn | hn
-  · exact hn ⟨r, by rw [h1]; ring⟩
-  · exact hn ⟨s, by rw [h2]; ring⟩
+  have hne : ∀ D : Pt, PM D (ptT Q hQ) → D ≠ 0 := by
+    intro D hD h0
+    rcases hD with hD | hD
+    · rw [h0] at hD; exact Point.some_ne_zero _ hD.symm
+    · rw [h0] at hD; exact Point.some_ne_zero _ (neg_eq_zero.mp hD.symm)
+  rcases W with _ | ⟨x, y, h⟩
+  · exact hne C hC (by rw [← hW]; rfl)
+  · by_cases hy : y = 0
+    · subst hy; exact hne C hC (by rw [← hW]; exact tors_of_y0 h)
+    obtain ⟨R, hR, e⟩ := exists_red h
+    have hb : R.b ≠ 0 := by
+      intro hb0; apply hy
+      simp only [ptT, Point.some.injEq] at e; rw [e.2]; simp only [yT, hb0, Int.cast_zero, zero_div]
+    rw [e] at hW
+    have p := pt_dbl hR.1 hb
+    rw [hW] at p
+    exact hn R hR.1 hb (CF800.xe_symm800 (xe_of_pm _ _ (pm_trans (pm_symm p) hC)))
 
-theorem nh_pm {Q : Pt} {x y : ℚ} {h : E41.toAffine.Nonsingular x y} (hQ : PM Q (Point.some x y h))
-    (hn : ¬ IsSquare x ∨ ¬ IsSquare (x - 41)) (W : Pt) : W + W ≠ Q := by
-  rcases hQ with rfl | rfl
-  · exact nh_some hn W
-  · intro hW
-    apply nh_some hn (-W)
-    rw [← neg_add, hW, neg_neg]
+/-- The class `ε₁P₁ + ε₂P₂ + Tₖ` (`j = 0, 1, 2, 3`: `0, P₁, P₂, P₁ + P₂`). -/
+noncomputable def clsP : ℕ → ℕ → Pt
+  | 0, k => Tk k
+  | 1, k => P1 + Tk k
+  | 2, k => P2 + Tk k
+  | _, k => P1 + P2 + Tk k
 
-/-- `x(P₁ + P₂) = −135424/7225`. -/
-theorem P1P2_x : ∃ y h, P1 + P2 = Point.some (-135424 / 7225) y h := by
-  simp only [P1, P2, mk]
-  obtain ⟨y₃, h₃, e⟩ := add_x (ns (x := -9) (y := 120) (by norm_num))
-    (ns (x := 841) (y := 24360) (by norm_num)) (by norm_num)
-  rw [e]
-  obtain ⟨h', e'⟩ := some_congr h₃ (x' := -135424 / 7225) (by norm_num) rfl
-  exact ⟨_, h', e'⟩
+theorem onc_cls {j k : ℕ} (hk : k < 4) : OnC41 (cls41 j k) := by
+  match j with
+  | 0 => exact CF41.onc_tPt41 k
+  | 1 => exact (CF41.onc_tr41 CF41.gens41.1.1.1 CF41.gens41.1.2 hk).1
+  | 2 => exact (CF41.onc_tr41 CF41.gens41.2.1.1.1 CF41.gens41.2.1.2 hk).1
+  | j + 3 => exact (CF41.onc_tr41 CF41.gens41.2.2.2.1.1 CF41.gens41.2.2.2.1.2 hk).1
 
-theorem pm_T1 {x y : ℚ} (h : E41.toAffine.Nonsingular x y) (hx : x ≠ 0) {x' : ℚ}
-    (e : -1681 / x = x') : ∃ y' h', Point.some x y h + T1 = Point.some x' y' h' := by
-  obtain ⟨y', h', e'⟩ := addT1 h hx
-  subst e; exact ⟨y', h', e'⟩
+/-- **The classes as triples.** -/
+theorem pm_cls {j k : ℕ} (hj : j < 4) (hk : k < 4) (h0 : j ≠ 0 ∨ k ≠ 0) :
+    PM (clsP j k) (ptT (cls41 j k) (onc_cls hk)) := by
+  rcases CF41.lt4_41 hj with rfl | rfl | rfl | rfl
+  · have hk0 : k ≠ 0 := h0.resolve_left (by decide)
+    exact Or.inl (ptT_tPt hk hk0).symm
+  · have := pt_tr CF41.gens41.1.1.1 CF41.gens41.1.2 hk
+    rw [ptT_P1] at this; exact this
+  · have := pt_tr CF41.gens41.2.1.1.1 CF41.gens41.2.1.2 hk
+    rw [ptT_P2] at this; exact this
+  · exact pm_trans (pm_add_tors pm_P12 Tk_tors)
+      (pt_tr CF41.gens41.2.2.2.1.1 CF41.gens41.2.2.2.1.2 hk)
 
-theorem pm_T2 {x y : ℚ} (h : E41.toAffine.Nonsingular x y) (hx : x ≠ 41) {x' : ℚ}
-    (e : 41 * (x + 41) / (x - 41) = x') : ∃ y' h', Point.some x y h + T2 = Point.some x' y' h' := by
-  obtain ⟨y', h', e'⟩ := addT2 h hx
-  subst e; exact ⟨y', h', e'⟩
-
-theorem pm_T3 {x y : ℚ} (h : E41.toAffine.Nonsingular x y) (hx : x ≠ -41) {x' : ℚ}
-    (e : -41 * (x - 41) / (x + 41) = x') :
-    ∃ y' h', Point.some x y h + T3 = Point.some x' y' h' := by
-  obtain ⟨y', h', e'⟩ := addT3 h hx
-  subst e; exact ⟨y', h', e'⟩
-
-theorem nh_eq {Q : Pt} {x y : ℚ} {h : E41.toAffine.Nonsingular x y} (hQ : Q = Point.some x y h)
-    (hn : ¬ IsSquare x ∨ ¬ IsSquare (x - 41)) (W : Pt) : W + W ≠ Q := by
-  rw [hQ]; exact nh_some hn W
+theorem nh_cls {j k : ℕ} (hj : j < 4) (hk : k < 4) (h0 : j ≠ 0 ∨ k ≠ 0) (W : Pt) :
+    W + W ≠ clsP j k :=
+  nh_ptT (onc_cls hk) (fun _ hR hb => CF41.no_half41 hj hk hR hb) (pm_cls hj hk h0) W
 
 /-- **The fifteen nonzero classes `ε₁P₁ + ε₂P₂ + t` are not doubles.** -/
 theorem no_half (W : Pt) :
@@ -107,36 +103,23 @@ theorem no_half (W : Pt) :
     W + W ≠ P1 ∧ W + W ≠ P1 + T1 ∧ W + W ≠ P1 + T2 ∧ W + W ≠ P1 + T3 ∧
     W + W ≠ P2 ∧ W + W ≠ P2 + T1 ∧ W + W ≠ P2 + T2 ∧ W + W ≠ P2 + T3 ∧
     W + W ≠ P1 + P2 ∧ W + W ≠ P1 + P2 + T1 ∧ W + W ≠ P1 + P2 + T2 ∧ W + W ≠ P1 + P2 + T3 := by
-  have hP1 : P1 = Point.some (-9) 120 (ns (by norm_num)) := rfl
-  have hP2 : P2 = Point.some 841 24360 (ns (by norm_num)) := rfl
-  obtain ⟨y12, h12, e12⟩ := P1P2_x
-  refine ⟨nh_eq rfl (by right; norm_num) W, nh_eq rfl (by left; norm_num) W,
-    nh_eq rfl (by left; norm_num) W, nh_eq rfl (by left; norm_num) W, ?_, ?_, ?_,
-    nh_eq rfl (by right; norm_num) W, ?_, ?_, ?_, nh_eq e12 (by left; norm_num) W, ?_, ?_, ?_⟩
-  · obtain ⟨y', h', e'⟩ := pm_T1 (ns (x := -9) (y := 120) (by norm_num)) (by norm_num)
-      (x' := 1681 / 9) (by norm_num)
-    rw [hP1]; exact nh_eq e' (by right; norm_num) W
-  · obtain ⟨y', h', e'⟩ := pm_T2 (ns (x := -9) (y := 120) (by norm_num)) (by norm_num)
-      (x' := -656 / 25) (by norm_num)
-    rw [hP1]; exact nh_eq e' (by left; norm_num) W
-  · obtain ⟨y', h', e'⟩ := pm_T3 (ns (x := -9) (y := 120) (by norm_num)) (by norm_num)
-      (x' := 1025 / 16) (by norm_num)
-    rw [hP1]; exact nh_eq e' (by left; norm_num) W
-  · obtain ⟨y', h', e'⟩ := pm_T1 (ns (x := 841) (y := 24360) (by norm_num)) (by norm_num)
-      (x' := -1681 / 841) (by norm_num)
-    rw [hP2]; exact nh_eq e' (by left; norm_num) W
-  · obtain ⟨y', h', e'⟩ := pm_T2 (ns (x := 841) (y := 24360) (by norm_num)) (by norm_num)
-      (x' := 18081 / 400) (by norm_num)
-    rw [hP2]; exact nh_eq e' (by left; norm_num) W
-  · obtain ⟨y', h', e'⟩ := pm_T3 (ns (x := 841) (y := 24360) (by norm_num)) (by norm_num)
-      (x' := -32800 / 882) (by norm_num)
-    rw [hP2]; exact nh_eq e' (by left; norm_num) W
-  · obtain ⟨y', h', e'⟩ := pm_T1 h12 (by norm_num) (x' := 12145225 / 135424) (by norm_num)
-    rw [e12]; exact nh_eq e' (by right; norm_num) W
-  · obtain ⟨y', h', e'⟩ := pm_T2 h12 (by norm_num) (x' := -6592841 / 431649) (by norm_num)
-    rw [e12]; exact nh_eq e' (by left; norm_num) W
-  · obtain ⟨y', h', e'⟩ := pm_T3 h12 (by norm_num) (x' := 17697609 / 160801) (by norm_num)
-    rw [e12]; exact nh_eq e' (by left; norm_num) W
+  have n : ∀ j k : ℕ, j < 4 → k < 4 → j ≠ 0 ∨ k ≠ 0 → W + W ≠ clsP j k :=
+    fun j k hj hk h0 => nh_cls hj hk h0 W
+  have z : ∀ X : Pt, X + Tk 0 = X := fun X => add_zero X
+  refine ⟨n 0 1 (by decide) (by decide) (by decide), n 0 2 (by decide) (by decide) (by decide),
+    n 0 3 (by decide) (by decide) (by decide), ?_,
+    n 1 1 (by decide) (by decide) (by decide), n 1 2 (by decide) (by decide) (by decide),
+    n 1 3 (by decide) (by decide) (by decide), ?_,
+    n 2 1 (by decide) (by decide) (by decide), n 2 2 (by decide) (by decide) (by decide),
+    n 2 3 (by decide) (by decide) (by decide), ?_,
+    n 3 1 (by decide) (by decide) (by decide), n 3 2 (by decide) (by decide) (by decide),
+    n 3 3 (by decide) (by decide) (by decide)⟩
+  · have := n 1 0 (by decide) (by decide) (by decide)
+    rwa [show clsP 1 0 = P1 from z P1] at this
+  · have := n 2 0 (by decide) (by decide) (by decide)
+    rwa [show clsP 2 0 = P2 from z P2] at this
+  · have := n 3 0 (by decide) (by decide) (by decide)
+    rwa [show clsP 3 0 = P1 + P2 from z (P1 + P2)] at this
 
 theorem T1_ne : T1 ≠ 0 := by simp [T1, mk]
 theorem T2_ne : T2 ≠ 0 := by simp [T2, mk]

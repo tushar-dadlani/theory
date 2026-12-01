@@ -14,7 +14,8 @@ For mathlib's curve `E41 : y² = x³ − 1681x` (the congruent-number curve for 
 * **`E41_good`** (`BSD41Step`): for every rational point `R`, `2R ∈ ℤP₁ + ℤP₂`, `P₁ = (−9, 120)`,
   `P₂ = (841, 24360)` (the choice-free descent `CF41.desc41` on the reduced integer triple of `R`);
 * `P12_indep` (`BSD41CurveIndep`): `aP₁ + bP₂ = 0 ⇒ a = b = 0` (none of the fifteen classes
-  `ε₁P₁ + ε₂P₂ + T ≠ 0` is a double, then infinite descent);
+  `ε₁P₁ + ε₂P₂ + T ≠ 0` is a double — the choice-free `CF41.no_half41` on integer triples — then
+  infinite descent);
 * **`E41_rank`**: `Module.rank ℤ E41(ℚ) = 2`;
 * **`W41_minimal`**: `y² = x³ − 1681x` over `ℤ` (`Δ = 2⁶ · 41⁶`) is a global minimal model of `E41`.
 

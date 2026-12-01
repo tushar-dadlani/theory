@@ -1,19 +1,22 @@
 import TDLean.Millennium.BSD41Curve
-import TDLean.Millennium.BSD41DescentCF5
+import TDLean.Millennium.BSD41DescentCF6
 import Mathlib.Tactic.Abel
 
 /-!
 # `y² = x³ − 1681x`: the descent, classical translation layer
 
 `Good R :⇔ ∃ m n, 2R = mP₁ + nP₂` for `P₁ = (−9, 120)`, `P₂ = (841, 24360)`. All the number
-theory of the descent is choice-free over `ℤ` (`BSD41DescentCF1`–`CF5`, `BSD41Descent`, on integer
+theory of the descent is choice-free over `ℤ` (`BSD41DescentCF1`–`CF6`, `BSD41Descent`, on integer
 triples `(a, b, d)`, `x = a/d²`, `y = b/d³`); this file only translates between triples and
 mathlib's points `E41.toAffine.Point`:
 
-* `ptT t`: the point of a triple on the curve; `pt_eqv`, `pt_addG`, `pt_dbl`: the triple formulas
-  `Eqv800`, `addG41`, `dbl41` compute `x` of the same point, `R + S`, `2R` (so the points agree
-  up to sign, `PM`, which is all the descent needs); `pt_tr`, `pt_addS`: translation by `Tₖ` and
-  addition of `S_c ∈ {P₂, S_A, S_C}`;
+* `ptT t`: the point of a triple on the curve; `pt_xe`, `pt_eqv`, `pt_addG`, `pt_dbl`: the triple
+  relations and formulas `XE800`, `Eqv800`, `addG41`, `dbl41` compute `x` of the same point,
+  `R + S`, `2R` (so the points agree up to sign, `PM`, which is all the descent needs); `pt_tr`,
+  `pt_addS`: translation by `Tₖ` and addition of `S_c ∈ {P₂, S_A, S_C}`; `ptT_neg`: negation;
+* `SA_pm`, `SC_pm`: `S_A = ±(P₁ + T₁)`, `S_C = ±((P₁ − P₂) + T₁)` (from the integer identities
+  `CF41.sA_xe41`, `CF41.sC_xe41`);
+* `good_small`: the eight small points are good (`CF41.small_cls41`: `±S_c` after a translate);
 * `exists_red`: every affine point is `ptT t` for a reduced triple;
 * **`good_desc`**: a descent certificate `CF41.Desc41 t` makes `ptT t` good (induction on the
   certificate);
@@ -25,7 +28,7 @@ set_option linter.unusedSimpArgs false
 namespace TDLean.Millennium.BSD.Q41
 
 open WeierstrassCurve WeierstrassCurve.Affine
-open CF800 (Tr800 Eqv800)
+open CF800 (Tr800 Eqv800 XE800)
 open CF41 (OnC41 Red41 addG41 dbl41 trT41 tPt41 sPt41 addS41 nG41 eG41 HalfOf41 Desc41 SmallX41)
 
 /-! ## Good points -/
@@ -71,10 +74,6 @@ theorem good_of_add {X S : Pt} (hS : Good S) (h : Good (X + S)) : Good X := by
 
 theorem good_P1 : Good P1 := ⟨2, 0, by rw [two_zsmul, zero_zsmul, add_zero]⟩
 theorem good_P2 : Good P2 := ⟨0, 2, by rw [two_zsmul, zero_zsmul, zero_add]⟩
-theorem good_SA : Good SA := good_pm SA_pm (good_add_tors T1_T1 good_P1)
-theorem good_SC : Good SC := by
-  refine good_pm SC_pm (good_add_tors T1_T1 ⟨2, -2, ?_⟩)
-  rw [two_zsmul, neg_zsmul, two_zsmul]; abel
 
 theorem y0_tors {x : ℚ} (h : E41.toAffine.Nonsingular x 0) : Good (Point.some x 0 h) :=
   good_of_tors (tors_of_y0 h)
@@ -100,15 +99,42 @@ noncomputable def ptT (t : Tr800) (h : OnC41 t) : Pt := Point.some (xT t) (yT t)
 theorem pm_x {x y : ℚ} (h' : E41.toAffine.Nonsingular x y) {t : Tr800} (h : OnC41 t)
     (hx : x = xT t) : PM (Point.some x y h') (ptT t h) := pm_of_x _ _ hx
 
-theorem pt_eqv {t t' : Tr800} (h : OnC41 t) (h' : OnC41 t') (e : Eqv800 t t') :
+theorem pt_xe {t t' : Tr800} (h : OnC41 t) (h' : OnC41 t') (e : XE800 t t') :
     PM (ptT t h) (ptT t' h') := by
   apply pm_x
   have hd : (t.d : ℚ) ≠ 0 := by exact_mod_cast h.2
   have hd' : (t'.d : ℚ) ≠ 0 := by exact_mod_cast h'.2
-  have e1 : (t.a : ℚ) * (t'.d : ℚ) ^ 2 = (t'.a : ℚ) * (t.d : ℚ) ^ 2 := by exact_mod_cast e.1
+  have e1 : (t.a : ℚ) * (t'.d : ℚ) ^ 2 = (t'.a : ℚ) * (t.d : ℚ) ^ 2 := by exact_mod_cast e
   simp only [xT]
   rw [div_eq_div_iff (pow_ne_zero 2 hd) (pow_ne_zero 2 hd')]
   exact e1
+
+theorem pt_eqv {t t' : Tr800} (h : OnC41 t) (h' : OnC41 t') (e : Eqv800 t t') :
+    PM (ptT t h) (ptT t' h') := pt_xe h h' e.1
+
+/-- Points of the same `x` give `x`-equivalent triples. -/
+theorem xe_of_pm {t t' : Tr800} (h : OnC41 t) (h' : OnC41 t') (e : PM (ptT t h) (ptT t' h')) :
+    XE800 t t' := by
+  have hx : xT t = xT t' := by
+    rcases e with e | e
+    · simp only [ptT, Point.some.injEq] at e; exact e.1
+    · obtain ⟨h'', e''⟩ := neg_some' (ns (onc_q h'))
+      simp only [ptT] at e; rw [e''] at e
+      simp only [Point.some.injEq] at e; exact e.1
+  have hd : (t.d : ℚ) ≠ 0 := by exact_mod_cast h.2
+  have hd' : (t'.d : ℚ) ≠ 0 := by exact_mod_cast h'.2
+  simp only [xT] at hx
+  rw [div_eq_div_iff (pow_ne_zero 2 hd) (pow_ne_zero 2 hd')] at hx
+  unfold XE800; exact_mod_cast hx
+
+/-- `negT41` is negation. -/
+theorem ptT_neg {t : Tr800} (h : OnC41 t) (h' : OnC41 (CF41.negT41 t)) :
+    ptT (CF41.negT41 t) h' = -ptT t h := by
+  obtain ⟨h'', e''⟩ := neg_some' (ns (onc_q h))
+  simp only [ptT]; rw [e'']
+  apply some_eq
+  · simp only [xT, CF41.negT41]
+  · simp only [yT, CF41.negT41]; push_cast; ring
 
 theorem pt_y0 {t : Tr800} (h : OnC41 t) (hb : t.b = 0) : Good (ptT t h) := by
   apply good_of_tors
@@ -202,12 +228,6 @@ noncomputable def Sc : ℕ → Pt
   | 2 => SA
   | _ => SC
 
-theorem good_Sc (c : ℕ) : Good (Sc c) := by
-  unfold Sc; split
-  · exact good_P2
-  · exact good_SA
-  · exact good_SC
-
 theorem ptT_tPt {k : ℕ} (hk : k < 4) (hk0 : k ≠ 0) : ptT (tPt41 k) (CF41.onc_tPt41 k) = Tk k := by
   rcases CF41.lt4_41 hk with rfl | rfl | rfl | rfl
   · exact absurd rfl hk0
@@ -246,6 +266,56 @@ theorem pt_addS {t : Tr800} (h : OnC41 t) {c : ℕ} (hc : c < 4) (hc0 : c ≠ 0)
   have := pt_addG (CF41.onc_sPt41 c) h hE
   rw [ptT_sPt hc hc0] at this
   exact this
+
+/-! ## `S_A`, `S_C` -/
+
+theorem ptT_P1 : ptT CF41.P1t41 CF41.gens41.1.1.1 = P1 := by
+  simp only [ptT, P1, mk]; apply some_eq <;> simp only [xT, yT, CF41.P1t41] <;> norm_num
+
+theorem ptT_P2 : ptT CF41.P2t41 CF41.gens41.2.1.1.1 = P2 := by
+  simp only [ptT, P2, mk]; apply some_eq <;> simp only [xT, yT, CF41.P2t41] <;> norm_num
+
+theorem pm_add_tors {A B T : Pt} (h : PM A B) (hT : T + T = 0) : PM (A + T) (B + T) := by
+  rcases h with rfl | rfl
+  · exact Or.inl rfl
+  · right; rw [neg_add, ← eq_neg_of_add_eq_zero_left hT]
+
+/-- `P₁ + P₂ = ±(P12t41)`. -/
+theorem pm_P12 : PM (P1 + P2) (ptT CF41.P12t41 CF41.gens41.2.2.2.1.1) := by
+  have := pt_addG CF41.gens41.2.1.1.1 CF41.gens41.1.1.1 CF41.gens41.2.2.1.2.1
+  rwa [ptT_P1, ptT_P2] at this
+
+/-- `P₁ − P₂ = ±(P1m2t41)`. -/
+theorem pm_P1m2 : PM (P1 + -P2) (ptT CF41.P1m2t41 CF41.gens41.2.2.2.2.1) := by
+  have := pt_addG CF41.gens41.2.2.1.1 CF41.gens41.1.1.1 CF41.gens41.2.2.1.2.2
+  rwa [ptT_P1, ptT_neg CF41.gens41.2.1.1.1, ptT_P2] at this
+
+theorem SA_pm : PM SA (P1 + T1) := by
+  have p1 := pt_tr CF41.gens41.1.1.1 CF41.gens41.1.2 (k := 1) (by decide)
+  rw [ptT_P1] at p1
+  have p2 := pt_xe (CF41.onc_sPt41 2) (CF41.onc_tr41 CF41.gens41.1.1.1 CF41.gens41.1.2
+    (k := 1) (by decide)).1 CF41.sA_xe41
+  rw [ptT_sPt (by decide) (by decide)] at p2
+  exact pm_trans p2 (pm_symm p1)
+
+theorem SC_pm : PM SC ((P1 + -P2) + T1) := by
+  have p1 := pt_tr CF41.gens41.2.2.2.2.1 CF41.gens41.2.2.2.2.2 (k := 1) (by decide)
+  have p0 := pm_add_tors pm_P1m2 (T := Tk 1) Tk_tors
+  have p2 := pt_xe (CF41.onc_sPt41 3) (CF41.onc_tr41 CF41.gens41.2.2.2.2.1
+    CF41.gens41.2.2.2.2.2 (k := 1) (by decide)).1 CF41.sC_xe41
+  rw [ptT_sPt (by decide) (by decide)] at p2
+  exact pm_trans p2 (pm_symm (pm_trans p0 p1))
+
+theorem good_SA : Good SA := good_pm SA_pm (good_add_tors T1_T1 good_P1)
+theorem good_SC : Good SC := by
+  refine good_pm SC_pm (good_add_tors T1_T1 ⟨2, -2, ?_⟩)
+  rw [two_zsmul, neg_zsmul, two_zsmul]; abel
+
+theorem good_Sc (c : ℕ) : Good (Sc c) := by
+  unfold Sc; split
+  · exact good_P2
+  · exact good_SA
+  · exact good_SC
 
 /-! ## Every point is a reduced triple -/
 
@@ -290,34 +360,14 @@ theorem exists_red {x y : ℚ} (h : E41.toAffine.Nonsingular x y) :
 theorem good_via {R T S : Pt} (hT : T + T = 0) (h : PM (R + T) S) (hS : Good S) : Good R :=
   good_of_tors_add hT (good_pm h hS)
 
-/-- **The eight small points are good.** -/
+/-- **The eight small points are good** (`CF41.small_cls41`). -/
 theorem good_small {t : Tr800} (h : OnC41 t) (hs : SmallX41 t.a t.d) : Good (ptT t h) := by
-  have hx : ∀ a d : ℤ, t.a = a → t.d = d → xT t = (a : ℚ) / (d : ℚ) ^ 2 := by
-    intro a d ha hd; simp only [xT, ha, hd]
-  simp only [ptT]
-  rcases hs with ⟨ha, hd⟩ | ⟨ha, hd⟩ | ⟨ha, hd⟩ | ⟨ha, hd⟩ | ⟨ha, hd⟩ | ⟨ha, hd⟩ | ⟨ha, hd⟩ |
-    ⟨ha, hd⟩ <;> have e := hx _ _ ha hd <;> push_cast at e
-  · refine good_pm (pm_symm ?_) good_P2
-    simp only [P2, mk]; exact pm_of_x _ _ (by rw [e]; norm_num)
-  · refine good_pm (pm_symm ?_) good_SA
-    simp only [SA, mk]; exact pm_of_x _ _ (by rw [e]; norm_num)
-  · obtain ⟨y', h', e'⟩ := addT2 (ns (onc_q h)) (by rw [e]; norm_num)
-    refine good_via T2_T2 (by rw [e']; simp only [SA, mk]; exact pm_of_x _ _ (by rw [e]; norm_num))
-      good_SA
-  · obtain ⟨y', h', e'⟩ := addT2 (ns (onc_q h)) (by rw [e]; norm_num)
-    refine good_via T2_T2 (by rw [e']; simp only [P2, mk]; exact pm_of_x _ _ (by rw [e]; norm_num))
-      good_P2
-  · refine good_pm (pm_symm ?_) good_P1
-    simp only [P1, mk]; exact pm_of_x _ _ (by rw [e]; norm_num)
-  · obtain ⟨y', h', e'⟩ := addT3 (ns (onc_q h)) (by rw [e]; norm_num)
-    refine good_via T3_T3 (by rw [e']; simp only [SA, mk]; exact pm_of_x _ _ (by rw [e]; norm_num))
-      good_SA
-  · obtain ⟨y', h', e'⟩ := addT1 (ns (onc_q h)) (by rw [e]; norm_num)
-    refine good_via T1_T1 (by rw [e']; simp only [SC, mk]; exact pm_of_x _ _ (by rw [e]; norm_num))
-      good_SC
-  · obtain ⟨y', h', e'⟩ := addT3 (ns (onc_q h)) (by rw [e]; norm_num)
-    refine good_via T3_T3 (by rw [e']; simp only [P2, mk]; exact pm_of_x _ _ (by rw [e]; norm_num))
-      good_P2
+  by_cases hb : t.b = 0
+  · exact pt_y0 h hb
+  obtain ⟨k, c, hk, hc, hc0, e⟩ := CF41.small_cls41 hs
+  refine good_of_tors_add Tk_tors (good_pm (pm_trans (pt_tr h hb hk)
+    (pt_xe (CF41.onc_tr41 h hb hk).1 (CF41.onc_sPt41 c) e)) ?_)
+  rw [ptT_sPt hc hc0]; exact good_Sc c
 
 /-- A `HalfOf41` certificate gives `Q = ±2R''`. -/
 theorem pm_half {Q R'' : Tr800} (hQ : OnC41 Q) (h'' : Red41 R'') (hh : HalfOf41 Q R'') :
@@ -357,17 +407,7 @@ theorem good_desc : ∀ t : Tr800, Desc41 t → ∀ h : OnC41 t, Good (ptT t h) 
     · exact pt_y0 h hb
     refine good_back h hb hk h0 e0 (good_pm ?_ (good_Sc c))
     rw [← ptT_sPt hc hc0]
-    simp only [ptT]
-    refine pm_of_x _ _ ?_
-    have hd : (R0.d : ℚ) ≠ 0 := by exact_mod_cast h0.1.2
-    have hds : ((sPt41 c).d : ℚ) ≠ 0 := by exact_mod_cast (CF41.onc_sPt41 c).2
-    have e1 : R0.a * (sPt41 c).d ^ 2 = (sPt41 c).a * R0.d ^ 2 := by
-      unfold eG41 at hE; linear_combination hE
-    have e2 : (R0.a : ℚ) * ((sPt41 c).d : ℚ) ^ 2 = ((sPt41 c).a : ℚ) * (R0.d : ℚ) ^ 2 := by
-      exact_mod_cast e1
-    simp only [xT]
-    rw [div_eq_div_iff (pow_ne_zero 2 hd) (pow_ne_zero 2 hds)]
-    exact e2
+    exact pt_xe h0.1 (CF41.onc_sPt41 c) (by unfold eG41 at hE; unfold XE800; linear_combination hE)
   | @torsS t R0 k c hk hc hc0 h0 e0 hE hbQ =>
     intro h
     by_cases hb : t.b = 0

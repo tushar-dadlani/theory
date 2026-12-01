@@ -7,10 +7,12 @@ import Mathlib.Tactic.NormNum
 # `y² = x³ − 1681x` (congruent number `41`): the group law in coordinates (classical)
 
 Mathlib's curve `E41 : y² = x³ − 1681x` over `ℚ` and its affine point group. The addition and
-doubling formulas, specialised (`add_ne`, `dbl`, `add_x`, `dbl_x`), the translates by the 2-torsion
-points `T₁ = (0, 0)`, `T₂ = (41, 0)`, `T₃ = (−41, 0)` (`addT1`, `addT2`, `addT3`, Möbius in `x`),
-the explicit points `P₁ = (−9, 120)`, `P₂ = (841, 24360)`, `S_A = (1681/9, 67240/27) = ±(P₁ + T₁)`,
-`S_C = (42025/64, 8598315/512) = ±((P₁ − P₂) + T₁)`, and the sign-ambiguity layer `PM`.
+doubling formulas, specialised (`add_ne`, `dbl`, `add_x`, `dbl_x`), the 2-torsion points
+`T₁ = (0, 0)`, `T₂ = (41, 0)`, `T₃ = (−41, 0)`, the explicit points `P₁ = (−9, 120)`,
+`P₂ = (841, 24360)`, `S_A = (1681/9, 67240/27)`, `S_C = (42025/64, 8598315/512)`, and the
+sign-ambiguity layer `PM`. This is only the interface to mathlib's group law; the arithmetic of
+the descent (including `S_A = ±(P₁ + T₁)`, `S_C = ±((P₁ − P₂) + T₁)`, proved in `BSD41Step`) is on
+integer triples (`BSD41DescentCF1`–`CF6`).
 -/
 
 set_option linter.unusedSimpArgs false
@@ -141,34 +143,6 @@ theorem T1_T1 : T1 + T1 = 0 := tors_of_y0 _
 theorem T2_T2 : T2 + T2 = 0 := tors_of_y0 _
 theorem T3_T3 : T3 + T3 = 0 := tors_of_y0 _
 
-/-! ## Translation by 2-torsion (Möbius in `x`) -/
-
-theorem addT1 {x y : ℚ} (h : E41.toAffine.Nonsingular x y) (hx : x ≠ 0) :
-    ∃ y' h', Point.some x y h + T1 = Point.some (-1681 / x) y' h' := by
-  obtain ⟨y₃, h₃, e⟩ := add_x h (ns (x := 0) (y := 0) (by norm_num)) hx
-  simp only [T1, mk]; rw [e]
-  obtain ⟨h', e'⟩ := some_congr h₃ (x' := -1681 / x)
-    (by simp only [sub_zero, add_zero, mul_zero, sub_neg_eq_add, mul_neg]; field_simp; ring) rfl
-  exact ⟨_, h', e'⟩
-
-theorem addT2 {x y : ℚ} (h : E41.toAffine.Nonsingular x y) (hx : x ≠ 41) :
-    ∃ y' h', Point.some x y h + T2 = Point.some (41 * (x + 41) / (x - 41)) y' h' := by
-  obtain ⟨y₃, h₃, e⟩ := add_x h (ns (x := 41) (y := 0) (by norm_num)) hx
-  have hx' : x - 41 ≠ 0 := sub_ne_zero.mpr hx
-  simp only [T2, mk]; rw [e]
-  obtain ⟨h', e'⟩ := some_congr h₃ (x' := 41 * (x + 41) / (x - 41))
-    (by simp only [sub_zero, add_zero, mul_zero, sub_neg_eq_add, mul_neg]; field_simp; ring) rfl
-  exact ⟨_, h', e'⟩
-
-theorem addT3 {x y : ℚ} (h : E41.toAffine.Nonsingular x y) (hx : x ≠ -41) :
-    ∃ y' h', Point.some x y h + T3 = Point.some (-41 * (x - 41) / (x + 41)) y' h' := by
-  obtain ⟨y₃, h₃, e⟩ := add_x h (ns (x := -41) (y := 0) (by norm_num)) hx
-  have hx' : x + 41 ≠ 0 := by intro h0; apply hx; linear_combination h0
-  simp only [T3, mk]; rw [e]
-  obtain ⟨h', e'⟩ := some_congr h₃ (x' := -41 * (x - 41) / (x + 41))
-    (by simp only [sub_zero, add_zero, mul_zero, sub_neg_eq_add, mul_neg]; field_simp; ring) rfl
-  exact ⟨_, h', e'⟩
-
 /-! ## Points up to sign -/
 
 /-- `R = ±S`. -/
@@ -214,31 +188,6 @@ theorem pm_of_x {x y x₀ y₀ : ℚ} (h : E41.toAffine.Nonsingular x y)
   · right
     obtain ⟨h', e'⟩ := neg_some' h₀
     rw [e']; exact some_eq _ _ hx hy
-
-/-! ## `S_A`, `S_C` -/
-
-theorem SA_pm : PM SA (P1 + T1) := by
-  obtain ⟨y', h', e'⟩ := addT1 (ns (x := -9) (y := 120) (by norm_num)) (by norm_num)
-  simp only [P1, mk]; rw [e']
-  simp only [SA, mk]
-  exact pm_of_x _ _ (by norm_num)
-
-/-- `x(P₁ − P₂) = −64/25`. -/
-theorem P1mP2_x : ∃ y h, P1 + -P2 = Point.some (-64 / 25) y h := by
-  obtain ⟨h', e'⟩ := neg_some' (ns (x := 841) (y := 24360) (by norm_num))
-  simp only [P1, P2, mk]; rw [e']
-  obtain ⟨y₃, h₃, e⟩ := add_x (ns (x := -9) (y := 120) (by norm_num)) h' (by norm_num)
-  rw [e]
-  obtain ⟨h'', e''⟩ := some_congr h₃ (x' := -64 / 25) (by norm_num) rfl
-  exact ⟨_, h'', e''⟩
-
-theorem SC_pm : PM SC ((P1 + -P2) + T1) := by
-  obtain ⟨y, h, e⟩ := P1mP2_x
-  rw [e]
-  obtain ⟨y', h', e'⟩ := addT1 h (by norm_num)
-  rw [e']
-  simp only [SC, mk]
-  exact pm_of_x _ _ (by norm_num)
 
 end Q41
 
