@@ -1,5 +1,6 @@
 import TDLean.Millennium.BSD41ContCx
 import TDLean.Millennium.BSD41DescentCF6
+import TDLean.Millennium.BSD41ZeroCx12
 
 /-!
 # BSD rank 2 for `y² = x³ − 1681x` (conductor 53792): the analytic side, choice-free
@@ -20,7 +21,9 @@ For `E₄₁ : y² = x³ − 1681x` (`CF.W41`, the `χ₄₁`-twist of `32a2`, r
 * **`Λ'(1) = 0`** (`LamTwo'_one`) and **`Re Λ''(1) ≥ 100`** (`Lam41''_one_ge`: the certificate `LamTwo''_one_ge41`
   with `c41 1 = 1`, the sign table `hneg41` and `c41_bd : CBd c41 6`).
 
-**`BSD_W41_cf`** states these together (the algebraic descent as its third conjunct). `Λ(1) = 0` (the genuinely hard input of analytic rank 2) is not part of it.
+**`BSD_W41_cf`** states these together (the algebraic descent as its third conjunct), with **`Λ(1) = 0`** (`Lam41_one_zero41`, `Millennium/BSD41ZeroCx*`: the
+Eichler integral of `32a2`, its Fricke rule on the half-plane by the constructive identity theorem, the cusp values
+`κ(4a/41)Φ̂`, Birch's sum `S₄₁ = 0` and `τ(χ₄₁)² = 41`).
 
 Nothing here uses `Classical.choice`.
 -/
@@ -61,8 +64,9 @@ theorem BSD_W41_cf :
     (∃ ω : Nat → Nat, HasDerivOnD (Ball 2) (fun w _ => LamTwo' 40 c41 c41_bd w)
       (fun w _ => LamTwo'' 40 c41 c41_bd w) ω) ∧
     Ball 2 oneB ∧ Eqv (LamTwo' 40 c41 c41_bd oneB) (ofR (R.ofQ 0)) ∧
-    R.Le (R.ofQ (invSucc 0)) (LamTwo'' 40 c41 c41_bd oneB).re :=
+    R.Le (R.ofQ (invSucc 0)) (LamTwo'' 40 c41 c41_bd oneB).re ∧
+    Eqv (Lam41 c41 c41_bd oneB) (ofR (R.ofQ 0)) :=
   ⟨by decide, by decide, CF41.algebraic41, L_W41_cont', Lam41_LamTwo c41 c41_bd, Lam41_hasDeriv c41 c41_bd 2,
-    LamTwo'_hasDeriv 40 c41 c41_bd 2, oneB_ball2', LamTwo'_one 40 c41 c41_bd, Lam41''_one_pos⟩
+    LamTwo'_hasDeriv 40 c41 c41_bd 2, oneB_ball2', LamTwo'_one 40 c41 c41_bd, Lam41''_one_pos, Lam41_one_zero41⟩
 
 end TDLean.Millennium.BSD.MCx
