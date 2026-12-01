@@ -31,7 +31,14 @@ set_option maxRecDepth 100000 in
 theorem cPL3_d : ∀ k, k < 24 → cPL 3 (72 + k + 1) = ct3 (72 + k) := by decide +kernel
 
 theorem split4G (k : Nat) (hk : k ≤ 95) :
-    k < 24 ∨ (24 ≤ k ∧ k < 48) ∨ (48 ≤ k ∧ k < 72) ∨ (72 ≤ k ∧ k ≤ 95) := by omega
+    k < 24 ∨ (24 ≤ k ∧ k < 48) ∨ (48 ≤ k ∧ k < 72) ∨ (72 ≤ k ∧ k ≤ 95) :=
+  match Nat.lt_or_ge k 24 with
+  | Or.inl h => Or.inl h
+  | Or.inr h1 => match Nat.lt_or_ge k 48 with
+    | Or.inl h2 => Or.inr (Or.inl ⟨h1, h2⟩)
+    | Or.inr h2 => match Nat.lt_or_ge k 72 with
+      | Or.inl h3 => Or.inr (Or.inr (Or.inl ⟨h2, h3⟩))
+      | Or.inr h3 => Or.inr (Or.inr (Or.inr ⟨h3, hk⟩))
 
 theorem sub_addG {k a : Nat} (h : a ≤ k) : k = a + (k - a) := by omega
 
