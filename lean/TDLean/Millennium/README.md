@@ -1,10 +1,36 @@
 # Millennium: the seven problems, stated
 
 One module per Clay problem, stated as faithfully as the pinned mathlib (`v4.29.0-rc6`) allows,
-each with sanity or non-vacuity theorems. **Nothing here proves or makes progress on any open
-problem**: these are statements, written so that later work has a fixed target.
-They replace the placeholders of `Spectral/SpectralEvent.lean`, where all six open problems are
-defined as `True` (`millennium_defs_trivial`).
+each with sanity or non-vacuity theorems. They replace the placeholders of
+`Spectral/SpectralEvent.lean`, where all six open problems are defined as `True`
+(`millennium_defs_trivial`).
+
+**What is and is not here.** No open problem is closed, and no result here is new as mathematics.
+What the directory adds is machine-checked known mathematics against faithful statements, built by
+one method: a choice-free proof in the tower (`[propext, Quot.sound]`), a classical bridge to the
+statement, and kernel-pinned axiom guards.
+
+**The spine is L-functions.** RH and BSD are both statements about an L-function with a functional
+equation (`ζ` under `s ↦ 1 − s`, `L(E, s)` under `s ↦ 2 − s`, BSD at the centre `s = 1`), and they share
+the machinery: Mellin transforms, theta functional equations by Poisson summation, Gauss sums,
+certified evaluation in the constructive reals, the constructive identity theorem. The other four
+problems do not share this structure.
+
+| Problem | Strongest results | Kind |
+|---|---|---|
+| RH | verified to height 308 with no axioms; Hardy, Selberg, zero-free region, PNT with error; many equivalent forms (`docs/rh_status.md`) | known theorems, finite verification, reformulations |
+| BSD | the rank statement `BSDAt` for `y² = x³ − x`, `− 25x`, `− 1681x` (ranks 0, 1, 2) and **`BSD_Ep` for every prime `p ≡ 3 (mod 8)`** (an infinite family) | known theorems about the conjecture itself |
+| P vs NP | the statement; the MSW "O(n·m) 3-SAT" claim refuted (`PvsNPMSW.msw_incomplete`) | refutation of a claimed proof |
+| Yang–Mills | ℤ/2 lattice gauge theory on finite lattices: reflection positivity, exact small cases | finite model; no continuum |
+| Navier–Stokes, Hodge, Poincaré | statements (Hodge: linear-algebra core only) | — |
+
+**Not part of this theory.** `docs/millennium_metric_recovery.md` (all seven problems as "metric
+recovery" in a triadic I/N/F geometry) and `docs/pnp_rh_msw_theorem.md` (MSW: polynomial-time 3-SAT and
+an RH argument) are speculative documents that the formal work does not support: the MSW algorithm is
+refuted, and the formal I/N/F files (`Spectral/TriadicSpectral`, `NumberTheory/TriadicPrimes`) prove only
+table lookups, with a phase table that is not associative (`phase_mul_not_assoc`). The one true residue
+is that `{I, N, F}` is the sign monoid and the Legendre symbol is a monoid map into it
+(`Spectral/LegendreMonoidHom`).
 
 Tiers. The statements sit on mathlib's ℝ, ℂ, Turing machines and Weierstrass curves (classical,
 `[propext, Classical.choice, Quot.sound]`). The results are being moved to the choice-free tier

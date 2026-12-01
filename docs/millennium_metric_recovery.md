@@ -1,3 +1,11 @@
+> **Status (2026-12-01): speculative, not supported by the formal development.** Nothing in the Lean
+> towers formalizes the claims below. The formal I/N/F files (`lean/TDLean/Spectral/TriadicSpectral.lean`,
+> `lean/TDLean/NumberTheory/TriadicPrimes.lean`) prove only table lookups and constructor distinctness, and
+> the phase table is not associative (`phase_mul_not_assoc`), so it is not the angle algebra described
+> here. The one true residue: `{I, N, F}` is the sign monoid, and the Legendre symbol is a monoid map into
+> it (`Spectral/LegendreMonoidHom.lean`). For what is actually proved about the Millennium problems, see
+> `lean/TDLean/Millennium/README.md`.
+
 # Metric Tensor Recovery and the Millennium Problems
 
 ## A Unified Framework from Triadic Geometry

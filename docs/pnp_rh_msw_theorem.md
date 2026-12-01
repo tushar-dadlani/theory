@@ -1,3 +1,9 @@
+> **Status (2026-12-01): refuted.** The MSW algorithm of this document returns UNSAT on the satisfiable
+> 3-CNF `(x₁∨x₂∨x₃) ∧ (x₁∨x₂∨¬x₃) ∧ (¬x₁∨x₂∨x₃)`, under every reading of its lex order, minimisation step
+> and fallback (`lean/TDLean/Millennium/PvsNPMSW.lean`, `msw_incomplete`; guards in
+> `Audit/MillenniumWave4`). The claims built on it (k-SAT, Hamiltonian path, all of NP, and the RH
+> argument of §9) lose their basis. Kept for the record; see `lean/TDLean/Millennium/README.md`.
+
 # The Minimum Sufficient Witness Theorem
 ## Polynomial-Time 3-SAT, NP, and the Riemann Hypothesis
 ### via Equivalence-Residue Logic — Final Complete Version
