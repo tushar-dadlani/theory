@@ -158,10 +158,10 @@ theorem ballsG {b m : Q} (ha : angOKG b m = true) (hn : nodeOK m = true) :
 
 end Balls
 
-/-- The storing tolerances `10⁻¹⁶, 10⁻¹⁴, 10⁻¹²` of `G₀, G₁, G₂`. -/
-abbrev sG0 : Q := ⟨1, 10 ^ 16, by decide⟩
-abbrev sG1 : Q := ⟨1, 10 ^ 14, by decide⟩
-abbrev sG2 : Q := ⟨1, 10 ^ 12, by decide⟩
+/-- The storing tolerances `10⁻¹⁴, 10⁻¹², 10⁻¹⁰` of `G₀, G₁, G₂` (beyond `m ≈ 4.7`, `e^{−λeᵐ}` is only bounded above). -/
+abbrev sG0 : Q := ⟨1, 10 ^ 14, by decide⟩
+abbrev sG1 : Q := ⟨1, 10 ^ 12, by decide⟩
+abbrev sG2 : Q := ⟨1, 10 ^ 10, by decide⟩
 
 /-- **The check of one piece** at the centre `1 + ib`. -/
 def chkG (b : Q) (p : PD) : Bool :=
