@@ -5400,6 +5400,9 @@ import TDLean.Audit.MillenniumBSD10
 import TDLean.Audit.BridgeBSDCx
 import TDLean.Audit.BridgeBSD800
 import TDLean.Audit.BridgeBSD800Final
+import TDLean.Audit.BridgeBSD41Zero
+import TDLean.Audit.BridgeBSD41
+import TDLean.Audit.BridgeBSD41Final
 import TDLean.Audit.BridgeCxGamma
 import TDLean.Audit.BridgeCxInt
 import TDLean.Audit.BridgeCxHolo
