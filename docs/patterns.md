@@ -34,6 +34,7 @@ That is 2639 objects at first, more after the rerun. The rules below have no cou
 | P11 | `C₊₊ ≡ 5 (mod 16)` for `n = pq` | 195 pairs | special case of P9 |
 | P12 | `m_{np}` is not related to `m_n m_p` mod 8 | — | negative: no multiplicative shortcut |
 | P13 | **lifting identity**: for `d \| n`, `Σ_{(a,n)=1} (a/d) κ(4a/n) = ∏_{ℓ \| n/d} (−2(ℓ/d)) · S_d` (with `S_1 = 1`); e.g. `Σ κ(4a/p) = −2`, `Σ κ(4a/pq) = 4`, `Σ (a/p) κ(4a/pq) = −2(q/p) S_p` | 20 primes, 51 pairs | the Hecke relation (`a_ℓ(32a2) = 0`); explains P9–P10; unproved in Lean |
+| P15 | Iskra triples `n < 12000`: `S_n ∈ {64i, 576i}`; the first Iskra quadruples (`n ≥ 161601`): `S_n ∈ 256·{1, 9, 25}` | 17 + 6 | consistent with P3 and P7 (from the Iskra agent) |
 | P14 | **sum over squares**: with `Q_n = Σ_{(b,n)=1} κ(4b²/n)`, `S_p = Q_p + 2` and `S_pq = Q_pq − 4 + 2(q/p)(S_p − S_q)` | 20 primes, 60 pairs | follows from P13 (a class indicator is `∏(1 + vᵢ(a/pᵢ))/2`) |
 
 ## What follows
@@ -71,8 +72,15 @@ This is the elementary face of Tunnell/Waldspurger, and by P1 `S_n` is the *squa
   concrete.
 - **Even `n`** (`2p`, `2pq`, twists of conductor 64). Rerun the table once the Birch sum for even `n`
   exists, using Tunnell's even forms, and test P1, P3 and P7.
-- **R2 probe.** Look for an explicit linear `L_n` (a sum over `b` or over representations) with
-  `S_n = u·L_n²` and `L_n = ±(A − 2B)/2`, by testing candidate theta-type sums against the data.
+- **R2 probe, first result: negative** (`scripts/explore/r2.py`). `t_n = (A − 2B)/2` is *not* a fixed
+  linear combination of counts of reduced binary forms of discriminant `−cn` (`c ∈ {4, 8, 16, 32}`),
+  bucketed by `(a, c) mod 4` or `mod 8`. Elimination over 𝔽_P was inconsistent in all 17 configurations,
+  on 234 products of primes ≡ 3 (mod 8) and 502 general `n`. This is expected: `A − 2B` is the
+  coefficient of a weight-3/2 *cusp* form, and class-number data only sees the Eisenstein part. The
+  elementary square root is the signed count itself, `t_n = −½ Σ_{x²+2y²+8z²=n} (−1)^z`. So R2 *is* the
+  identity `S_n = u·t_n²`: a modular-symbol sum equals the square of a theta coefficient. The natural proof
+  is a constructive theta correspondence (Shimura lift / Rankin–Selberg with theta series of `ℚ(i)`).
+  That is large, but it is built from the theta/Mellin machinery the repo already has choice-free.
 - **Lean: P13.** The lifting identity is needed by any uniform proof. It is a Hecke relation on κ, provable
   from `kapO`'s recursion or from the Gauss-sum layer.
 - **The odd part `m`.** Compare it with `h(−n)` and `h(−2n)` (Sha structure). This is low priority for Lean.

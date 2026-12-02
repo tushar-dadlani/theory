@@ -5411,6 +5411,9 @@ import TDLean.Audit.BridgeBSDnL
 import TDLean.Audit.BridgeBSDnTheta
 import TDLean.Audit.BridgeBSDnBirch
 import TDLean.Audit.BridgeBSDnFinal
+import TDLean.Audit.BridgeBSDkRank
+import TDLean.Audit.BridgeBSDkL
+import TDLean.Audit.BridgeBSDkFinal
 import TDLean.Audit.BridgeCxGamma
 import TDLean.Audit.BridgeCxInt
 import TDLean.Audit.BridgeCxHolo
@@ -5514,3 +5517,6 @@ import TDLean.Audit.MillenniumBSD31
 import TDLean.Audit.MillenniumBSD32
 import TDLean.Audit.MillenniumBSD33
 import TDLean.Audit.MillenniumBSD34
+import TDLean.Audit.MillenniumBSD35
+import TDLean.Audit.MillenniumBSD37
+import TDLean.Audit.MillenniumBSD39
