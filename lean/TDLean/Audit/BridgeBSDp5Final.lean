@@ -12,6 +12,7 @@ import TDLean.Audit.BridgeBSDp5L
   root number `−1` gives `Λ_p(1) = 0` (`MCx.LamP_one_zero_odd`), the continuation `FP_eq_L`, the
   minimal model `Wp_minimal`;
 * **`rank_E13`**: `rank E₁₃(ℚ) = 1` (the point `(−36/25, 1938/125)`), unconditionally;
+* `rank_E29`, `rank_E37` likewise;
 * `BSD_E13_of_deriv`: BSD for `E₁₃` from the derivative certificate.
 -/
 
@@ -51,6 +52,18 @@ theorem BSD_E13_of_deriv {k : ℕ}
     ∃ W : WeierstrassCurve ℤ, IsMinimalModel W (Ep 13) ∧ BSDAt W (Ep 13) :=
   BSD_Ep5_of_point_deriv isPrime_13' (by decide) (x := -36 / 25) (y := 1938 / 125) (by norm_num)
     (by norm_num) hre
+
+theorem isPrime_29 : IsPrime 29 := Nat.prime_def.mp (by decide)
+theorem isPrime_37 : IsPrime 37 := Nat.prime_def.mp (by decide)
+
+/-- **`rank E₂₉(ℚ) = 1`**: `y² = x³ − 841x` has the point `(−4900/13², 6930/13³)`. -/
+theorem rank_E29 : Module.rank ℤ (Ep 29).toAffine.Point = 1 :=
+  rank_Ep5 isPrime_29 (by decide) (x := -4900 / 169) (y := 6930 / 2197) (by norm_num) (by norm_num)
+
+/-- **`rank E₃₇(ℚ) = 1`**: `y² = x³ − 1369x` has the point `(−1764/145², 32672766/145³)`. -/
+theorem rank_E37 : Module.rank ℤ (Ep 37).toAffine.Point = 1 :=
+  rank_Ep5 isPrime_37 (by decide) (x := -1764 / 21025) (y := 32672766 / 3048625) (by norm_num)
+    (by norm_num)
 
 end TDLean.Audit.BridgeBSDp5
 
