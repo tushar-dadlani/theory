@@ -9,3 +9,4 @@ targets for the Lean provers. Findings and their status are recorded in `docs/pa
 | `table.py` | object/attribute table: all odd squarefree `n < N` + products of primes ≡ 3 (mod 8) below `M` | `python3 table.py 6000 120000 fca.json` (≈ 7 min; add a 4th argument E for even n = 2m, m < E) |
 | `fca.py` | exact implications with minimal premises (≤ 2 attributes) | `python3 fca.py fca.json` |
 | `classes.py` | class sums by Legendre vector; the pq reduction | `python3 classes.py` (≈ 1 min) |
+| `discover.py` | discovery loop: fit the simplest exact formula on `n < split`, **reject unless it holds on all held-out** `split ≤ n < limit`, then **novelty** (OEIS lookup with `--oeis`, a literature field for hand-checking); also multiplicativity candidates | `python3 discover.py 1500 500 --oeis` (≈ 20 s; writes `discover_report.json` to the cwd) |

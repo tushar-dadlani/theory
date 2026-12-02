@@ -94,3 +94,26 @@ This is the elementary face of Tunnell/Waldspurger, and by P1 `S_n` is the *squa
 - **Lean: P13.** The lifting identity is needed by any uniform proof. It is a Hecke relation on κ, provable
   from `kapO`'s recursion or from the Gauss-sum layer.
 - **The odd part `m`.** Compare it with `h(−n)` and `h(−2n)` (Sha structure). This is low priority for Lean.
+
+## Discovery loop: held-out and novelty steps (`scripts/explore/discover.py`)
+
+Every candidate now goes through three gates:
+1. **Fit.** Find the simplest exact formula on a training range: rational combinations of at most 3
+   basis functions (`1, n, σ, φ, ψ, d, a_n, a⋆μ, a⋆μ⋆μ, χ₋₄, h(−4n), …`), or multiplicativity.
+2. **Held-out.** The formula must hold on *every* n in a disjoint larger range, or it is rejected.
+3. **Novelty.**
+   - An automatic OEIS lookup of the sequence (trivial sequences skipped).
+   - A literature search by hand, recorded as *known* / *reformulation* / *apparently new*.
+
+First run on κ (train n < 500, held out 500 ≤ n < 1500):
+
+| # | candidate | held-out | OEIS | literature | status |
+|---|---|---|---|---|---|
+| D1 | `Σ_{a<n} κ(4a/n) = (a⋆μ)(n)` for every odd `n` (so `= a_p − 1` at primes, `−1` for `p ≡ 3 (4)`) | 500/500 | no hit | **known**: the Hecke relation on modular symbols, `a_ℓ[r] = [ℓr] + Σ_{i<ℓ} [(r+i)/ℓ]`, at `r = 0`, iterated multiplicatively ([Stein, *Modular symbols*](https://wstein.org/books/modform/modform/modular_symbols.html); [Merel, arXiv math/0001021](https://arxiv.org/pdf/math/0001021)) | known, in our normalisation; generalises the proved `lift_p` (only `p ≡ 3 mod 4` so far) |
+| D2 | `Σ_{(a,n)=1} κ(4a/n) = (a⋆μ⋆μ)(n)` for every odd `n` | 500/500 | no hit | follows from D1 by Möbius inversion over `gcd(a, n)` together with κ scaling (`kappa_scH`) | reformulation of D1 |
+| D3 | multiplicativity of both sums on coprime odd factors | 521/521 | — | consequence of D1/D2 | — |
+| D4 | `Σ_a \|κ(4a/n)\|²` and `Re Σ_a κ(4a/n)²`: **no** formula within the basis | — | — | second moments of modular symbols are not elementary in the literature either (Petridis–Risager; [Diamantis et al., arXiv 1905.10743](https://arxiv.org/pdf/1905.10743)) | negative; expected |
+
+So the loop rediscovered a known theorem blind, and the novelty step labelled it known. That is the
+calibration we wanted. A Lean consequence: D1 for primes `p ≡ 1 (mod 4)` is the Hecke relation with
+`a_p ≠ 0`, which `heckeK` does not yet cover.
