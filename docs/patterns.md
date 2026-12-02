@@ -117,3 +117,36 @@ First run on κ (train n < 500, held out 500 ≤ n < 1500):
 So the loop rediscovered a known theorem blind, and the novelty step labelled it known. That is the
 calibration we wanted. A Lean consequence: D1 for primes `p ≡ 1 (mod 4)` is the Hecke relation with
 `a_p ≠ 0`, which `heckeK` does not yet cover.
+
+### Round 2: generated features and richer targets (`scripts/explore/discover2.py`)
+
+**Features.** About 560 multiplicative functions, each a Dirichlet convolution of up to 3 primitives from
+`{1, μ, id, idμ, χ₋₄, χ₈, χ₋₈ (and their μ-twists), a, aχ₈, aχ₋₄}`. Multiplicative targets are matched
+against them on prime powers. Linear fits use library functions, `n×` library functions, simple terms,
+and Tunnell's `(A−2B)²/4`.
+
+**Targets.** Each sum runs over `a < n`, Re and Im separately, on odd `n` and on odd squarefree `n`:
+character twists `χ₋₄(a), χ₈(a), χ₋₈(a), (a/n), (−1)^a`; the first moment `a·κ`; the Euclid-length
+parity; sums over squares `κ(4c·a²/n)` for `c = 1, 2, 3`; the Fricke-type product `κ(4a/n)κ(4a⁻¹/n)`.
+
+| # | survivor (held out on all `400 ≤ n < 1000`) | literature / status |
+|---|---|---|
+| D5 | `Re Σ (a/n)κ = ½(1 + χ₋₄(n))·(A−2B)²/4` and `Im Σ (a/n)κ = ½(1 − χ₋₄(n))·(A−2B)²/4` (odd squarefree `n`) | **Tunnell** (= P1 with its unit), rediscovered blind once `(A−2B)²/4` was a feature: calibration |
+| D6 | `Re Σ a·κ(4a/n) = (n/2)((a⋆μ)(n) − 1)` | follows from D1 and `κ(−x) = conj κ(x)` (pair `a ↔ n−a`); elementary |
+| D7 | `Re Σ (−1)^a κ = 1` | follows from `κ(−x) = conj κ(x)`; elementary |
+| — | `Σ (−1)^{len} κ = −(a⋆μ)(n)` | **artifact**: the Euclid length of `(4a, n)` is always odd, so the weight is constant. The loop now flags constant weights (`DEGENERATE`) |
+
+**No candidate within the generated features** (open targets, held for the next round):
+- the character twists `Σ χ(a)κ` for `χ = χ₋₄, χ₈, χ₋₈`. These are presumably twisted central values `L(E ⊗ ψ, 1)`
+  mixing the moduli `n` and 8, and would need Tunnell-type counts for other ternary forms as features;
+- `Im Σ a·κ`, the genuine first moment;
+- the sums over squares `Σ κ(4c·a²/n)`. By P14 these are the irreducible core of the uniform BSD problem;
+- the product moment `Σ κ(4a/n)κ(4a⁻¹/n)`.
+
+**Lessons recorded in the loop.**
+1. *Degeneracy check*: flag weights constant on the domain (caught the Euclid-length artifact).
+2. *Rank-deficient windows*: a fast fitting window can miss a sparse feature; retry other windows (bug
+   found and fixed while calibrating on Tunnell).
+3. *OEIS false positives*: sparse sequences (mostly zeros) match unrelated theta series on their first
+   terms, so OEIS hits on sparse data are not evidence.
+4. *Domain matters*: Tunnell's formula only appears on squarefree `n`.
