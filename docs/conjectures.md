@@ -1,0 +1,25 @@
+# Conjecture ledger
+
+The pipeline:
+1. **Generate.** Run a data search over formula shapes (`scripts/explore/discover*.py`, `sha2.py`, `conj_classno.py`).
+2. **Falsify.** Hold out data the fit never saw; push to larger ranges; test generalisations (more primes, other classes mod 8).
+3. **Locate.** Literature check: known, a reformulation, or apparently new.
+4. **Rank.** Score on three axes: *useful* (does it unlock a Lean result?), *provable* (is there a route?), *novel*.
+5. **Attempt.** Write an informal proof sketch, then a Lean proof (choice-free core plus a classical bridge). Failed
+   attempts are recorded with the obstruction, which feeds back into step 1 as a new target.
+
+Status values: `conjectured` → `tested` (held out) → `located` / `new?` → `proving` → `proved (Lean)` or `refuted`.
+
+| id | statement | evidence | literature | useful for | status |
+|---|---|---|---|---|---|
+| C1 (= D14) | prime `p ≡ 1 (8)`: `S_p ≡ 4·h(−4p) (mod 32)`; false mod 64 | trained `p < 3000`, held out on 240 primes `< 12000`, 0 failures | Zhao / Tian–Yuan–Zhang style; not located | with Barrucand–Cohn: `v₂(S_p) = 4` for `p ≠ x² + 32y²`, so `L(E_p,1) ≠ 0` | tested; **proving** (Barrucand–Cohn half with an agent) |
+| C2 | `n = pq ≡ 1 (8)` (`p, q` odd primes): `S_n ≡ 4·h(−4n) (mod 32)` | 137 `n < 5000`, held out on the second half | not located | the same mechanism as C1, so a `pq` family with non-trivial `Ш[2]` | tested |
+| C3 | `n = pq ≡ 3 (8)`: `Im S_n ≡ 8·h(−n) (mod 32)` | 143 `n < 5000`, held out | not located | `pq ≡ 3 (8)` with Selmer rank 2 (D10 table: 54 with `e = 2`) | tested |
+| C4 | `n = pqr ≡ 1 (8)`: `S_n ≡ 8·h(−4n) (mod 128)` | 156 `n < 9000`, held out | not located | suggests a family `S_n ≡ c_k·h(−4n) (mod 2^{m_k})` | tested, weak (small primes only); `m_k` pattern unclear |
+| — | prime `p ≡ 3 (8)`: `Im S_p ≡ 4 (mod 32)` | found as `16h(−p) + 20` with `h(−p)` odd | follows from Tunnell (`S_p/4` an odd square) | — | reformulation |
+
+## Attempts and obstructions
+- **C1, termwise route:** fails. `κ mod 8` is not determined by residues (`docs/patterns.md` round 5), so the
+  `p ≡ 3 (8)` method (`kap_mod4` table) cannot reach mod 32. Needed: the global correction term in `κ mod 8`,
+  or the Hecke/class-number route. **Next generated target:** find `κ(4a/p) mod 8 − table` as a function
+  of `(a, p)`, using Dedekind-sum or class-number-type features.
