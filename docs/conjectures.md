@@ -34,3 +34,15 @@ Status values: `conjectured` → `tested` (held out) → `located` / `new?` → 
   Eisenstein series mod 2^k, so its modular symbols are congruent to generalised Dedekind sums **with
   characters mod 4 and 8**, and only the *sum* `Σ (a/p) κ` needs to match. **Next generated target:**
   fit `Σ_a (a/p) κ(4a/p) mod 32` against character-twisted Dedekind-sum totals, rather than κ termwise.
+- **C1, reformulation (classical input):** `h(−4p) = 2·Σ_{0<a<p/4} (a/p)` for `p ≡ 1 (8)` (checked `p < 3000`), so
+  **C1 ⟺ `S_p ≡ 8·Σ_{0<a<p/4} (a/p) (mod 32)`**, a statement purely about sums over `a`. The quarter sums
+  `q_i = Σ_{a ∈ [ip/4, (i+1)p/4)} (a/p) Re κ(4a/p)` satisfy `q₀ = q₃` and `q₁ = q₂`. But no single quarter is
+  congruent to its own Legendre count mod 8, so there is no quarter-by-quarter proof.
+- **E1 (structure): `a_p(32a2) ≡ ½(1 + χ₋₄(p))(1 + p) (mod 8)` for every odd prime `p`** (checked `p < 3000`). It is
+  ≡ `χ(p) + χ(p)p` mod 4 for each `χ ∈ {1, χ₋₄, χ₈, χ₋₈}`, and no single `χ(p) + ψ(p)p` works mod 8. So
+  32a2 is congruent mod 8 to **half the sum of the Eisenstein series `E(1,1)` and `E(χ₋₄, χ₋₄)`**, the expected CM
+  shape for `Q(i)`. This is the mechanism C1 should come from: modular symbols mod 8 ≡ ½(Eisenstein symbols),
+  whose `(a/p)`-twisted totals are `B_{1,χ}`-type class-number sums. Route for (A): Stevens/Vatsal-style
+  "congruence of periods" at the level of `Σ (a/p) κ`, **not** termwise. The termwise search with twisted
+  Dedekind sums was inconclusive: the untwisted sum nearly separates every `(a, p)`, so it overfits, and my
+  χ₋₄-twisted variants were degenerate.
