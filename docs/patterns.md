@@ -36,6 +36,9 @@ That is 2639 objects at first, more after the rerun. The rules below have no cou
 | P13 | **lifting identity**: for `d \| n`, `Σ_{(a,n)=1} (a/d) κ(4a/n) = ∏_{ℓ \| n/d} (−2(ℓ/d)) · S_d` (with `S_1 = 1`); e.g. `Σ κ(4a/p) = −2`, `Σ κ(4a/pq) = 4`, `Σ (a/p) κ(4a/pq) = −2(q/p) S_p` | 20 primes, 51 pairs | the Hecke relation (`a_ℓ(32a2) = 0`); explains P9–P10; unproved in Lean |
 | P15 | Iskra triples `n < 12000`: `S_n ∈ {64i, 576i}`; the first Iskra quadruples (`n ≥ 161601`): `S_n ∈ 256·{1, 9, 25}` | 17 + 6 | consistent with P3 and P7 (from the Iskra agent) |
 | P14 | **sum over squares**: with `Q_n = Σ_{(b,n)=1} κ(4b²/n)`, `S_p = Q_p + 2` and `S_pq = Q_pq − 4 + 2(q/p)(S_p − S_q)` | 20 primes, 60 pairs | follows from P13 (a class indicator is `∏(1 + vᵢ(a/pᵢ))/2`) |
+| P16 | **exact square-root identity**: `S_n = u_n·c(n)²`, `c(n) = (2B − A)/2 = ½ Σ_{x²+2y²+8z²=n} (−1)^z` = the `qⁿ` coefficient of `η(8z)η(16z)θ(2z)` (`= −t_n`), `u_n = 1, i` for `n ≡ 1, 3 (8)`, both sides 0 for `n ≡ 5, 7 (8)`; never sign −1 | 1213 odd squarefree `n < 3000` | Tunnell/Waldspurger; *kernel-checked* for all odd squarefree `n < 120` (`Th3h.idOk_*`); `c(n) = 0` for `n ≡ 5, 7 (8)` *proved* (`repA_repB_zero_mod8`) |
+| P17 | **Fricke symmetry of κ**: `κ(4a/n) = κ(4a*/n)` when `32aa* ≡ −1 (mod n)`; hence `S_n = (−2/n) S_n`, so `S_n = 0` for every odd squarefree `n ≡ 5, 7 (8)` | 129 758 pairs, odd `n < 800` | *kernel-checked* for `n < 60` (`frickeOk_lt60`); general proof = a reversal lemma for the κ recursion |
+| P18 | **linear formula for `c(n)`** (Shintani cycle integrals): `c(n)` is a signed sum of κ values `r_Q = κ(2(t − bu)/(au))` over `Γ₀(32)`-classes of forms `[a, b, c]`, `128 \| a`, of discriminant `16nm` (`m = 1, 3`), selected by the genus character `χ_{−4n}` and `c mod 4` (see `docs/theta_correspondence_plan.md`) | fitted on 238 `n`, then exact on 203 fresh `n` | new (numerical); proof needs an indefinite theta transformation + weight-3/2 Sturm bound |
 
 ## What follows
 
@@ -72,6 +75,10 @@ This is the elementary face of Tunnell/Waldspurger, and by P1 `S_n` is the *squa
   concrete.
 - **Even `n`** (`2p`, `2pq`, twists of conductor 64). Rerun the table once the Birch sum for even `n`
   exists, using Tunnell's even forms, and test P1, P3 and P7.
+- **R2: outcome** (`docs/theta_correspondence_plan.md`). The square root *is* linear in κ (P18), via Shintani
+  cycle integrals rather than class counts, so the remaining step is the quadratic identity `S_n = −¼(Σ r_Q)²`.
+  That is Waldspurger / Gross–Kohnen–Zagier, and no finite mechanism is known, so it blocks for `n ≡ 1, 3 (8)`.
+  The classes `n ≡ 5, 7 (8)` are feasible (P16 + P17).
 - **R2 probe, first result: negative** (`scripts/explore/r2.py`). `t_n = (A − 2B)/2` is *not* a fixed
   linear combination of counts of reduced binary forms of discriminant `−cn` (`c ∈ {4, 8, 16, 32}`),
   bucketed by `(a, c) mod 4` or `mod 8`. Elimination over 𝔽_P was inconsistent in all 17 configurations,
