@@ -1,4 +1,27 @@
+/-
+  TDLean.Millennium.BSDHecke2 -- **the lifting identities for the Birch sums of the congruent-number curves**
+  (pattern P13 of `docs/patterns.md`) and the sums over squares (P14), choice-free.
+
+  From the Hecke relation `Σ_{b<ℓ} κ(4(a + nb)/(nℓ)) = −κ(4ℓa/n)` (`BSDHecke1.heckeK`, `ℓ ≡ 3 mod 4` prime),
+  the periodicity `κ(x + 4) = κ(x)` (`kappa_perH`), the scaling `κ(4ma/mn) = κ(4a/n)` (`kappa_scH`) and
+  `κ(0) = 1` (`kappa_zeroH`), by finite reindexing (blocks `a = a' + pb`, permutations `a ↦ qa mod p`, CRT):
+
+  * **`lift_p`**: `Σ_{0<a<p} κ(4a/p) = −2` for every prime `p ≡ 3 (mod 4)`;
+  * **`lift_pq`**: `Σ_{(a,pq)=1} κ(4a/pq) = 4`,
+    **`lift_pq_p`**: `Σ_{(a,pq)=1} (a/p) κ(4a/pq) = −2 (q/p) S_p`, **`lift_pq_q`** symmetrically,
+    for distinct primes `p, q ≡ 3 (mod 4)`;
+  * **`S_eq_Q`**: `S_p = Q_p + 2`, `Q_n = Σ_{(b,n)=1} κ(4b²/n)` (the number of square roots of `a` is `1 + (a/p)`);
+  * **`QN_eq`**: `Q_{pq} = 4 − 2(q/p) S_p − 2(p/q) S_q + S_{pq}`, i.e. `S_{pq} = Q_{pq} − 4 + 2(q/p) S_p + 2(p/q) S_q`;
+  * **`Cpp_eq`**: the class sum `C₊₊ = Σ_{(a/p)=(a/q)=1} κ(4a/pq)` satisfies `4C₊₊ = 4 − 2(q/p) S_p − 2(p/q) S_q + S_{pq}`.
+
+  With quadratic reciprocity `(p/q) = −(q/p)` for `p ≡ q ≡ 3 (mod 4)` (not proved in the repo for this case) the
+  last two read `S_{pq} = Q_{pq} − 4 + 2(q/p)(S_p − S_q)` and `4C₊₊ = 4 − 2(q/p)(S_p − S_q) + S_{pq}`.
+  `S_p = K41.S p`, `S_{pq} = KN.SN p q`; `(a/p) = chiP p a` (Euler's criterion; `K41.leg a p = chiP p a`).
+
+  Nothing here uses `Classical.choice`.
+-/
 import TDLean.Millennium.BSDHecke1
+import TDLean.Millennium.BSDnBirchSum
 
 namespace TDLean.Millennium.BSD.MCx
 
@@ -152,10 +175,10 @@ theorem tcS_negH (f : Nat → Int) : ∀ n, CF.tcS (fun i => -f i) n = -CF.tcS f
     rw [tcS_negH f n]; omega
 
 theorem gsH_tcS (f : Nat → K41.GI) :
-    ∀ n, gsH f n = (CF.tcS (fun i => (f i).1) n, CF.tcS (fun i => (f i).2) n)
+    ∀ n, gsumH f n = (CF.tcS (fun i => (f i).1) n, CF.tcS (fun i => (f i).2) n)
   | 0 => rfl
   | n + 1 => by
-    show gaddH (gsH f n) (f n) = _
+    show gaddH (gsumH f n) (f n) = _
     rw [gsH_tcS f n]; rfl
 
 theorem ofZ_tcSH (f : Nat → Int) : ∀ n, Eqv (ofZ (CF.tcS f n)) (esum (fun a => ofZ (f a)) n)
@@ -374,7 +397,7 @@ theorem S_tcSH (P : Nat) : K41.S (P + 1) =
 
 /-- **Lifting identity, `k = 1`**: `Σ_{0<a<p} κ(4a/p) = −2` for every prime `p ≡ 3 (mod 4)`. -/
 theorem lift_p {p : Nat} (hp : IsPrime p) (h3 : p % 4 = 3) :
-    gsH (fun a => K41.kappa (a + 1) p) (p - 1) = (-2, 0) := by
+    gsumH (fun a => K41.kappa (a + 1) p) (p - 1) = (-2, 0) := by
   obtain ⟨P, rfl⟩ : ∃ P, p = P + 1 := ⟨p - 1, by have := hp.1; omega⟩
   rw [Nat.add_sub_cancel, gsH_tcS]
   have e1 := sum1H _ P (hk1H hp h3) 1 (congrArg Prod.fst (kappa_zeroH _ (Nat.succ_pos P))) (congrArg Prod.fst (kappa_zeroH _ Nat.one_pos))
@@ -383,7 +406,7 @@ theorem lift_p {p : Nat} (hp : IsPrime p) (h3 : p % 4 = 3) :
 
 /-- **Lifting identity for `pq`, trivial character**: `Σ_{(a,pq)=1} κ(4a/pq) = 4`, `p ≠ q` primes `≡ 3 (mod 4)`. -/
 theorem lift_pq {p q : Nat} (hp : IsPrime p) (hq : IsPrime q) (h3p : p % 4 = 3) (h3q : q % 4 = 3) (hpq : p ≠ q) :
-    gsH (fun a => smulH (uH p a * uH q a) (K41.kappa a (p * q))) (p * q) = (4, 0) := by
+    gsumH (fun a => smulH (uH p a * uH q a) (K41.kappa a (p * q))) (p * q) = (4, 0) := by
   have hqp := ndvd_primeH hp hq hpq
   obtain ⟨P, rfl⟩ : ∃ P, p = P + 1 := ⟨p - 1, by have := hp.1; omega⟩
   obtain ⟨Q, rfl⟩ : ∃ Q, q = Q + 1 := ⟨q - 1, by have := hq.1; omega⟩
@@ -397,7 +420,7 @@ theorem lift_pq {p q : Nat} (hp : IsPrime p) (hq : IsPrime q) (h3p : p % 4 = 3) 
 /-- **Lifting identity for `pq`, character `χ_p`**: `Σ_{(a,pq)=1} (a/p) κ(4a/pq) = −2 (q/p) S_p`. -/
 theorem lift_pq_p {p q : Nat} (hp : IsPrime p) (hq : IsPrime q) (h3p : p % 4 = 3) (h3q : q % 4 = 3)
     (hpq : p ≠ q) :
-    gsH (fun a => smulH (chiP p a * uH q a) (K41.kappa a (p * q))) (p * q) = smulH (-2 * chiP p q) (K41.S p) := by
+    gsumH (fun a => smulH (chiP p a * uH q a) (K41.kappa a (p * q))) (p * q) = smulH (-2 * chiP p q) (K41.S p) := by
   have hqp := ndvd_primeH hp hq hpq
   obtain ⟨P, rfl⟩ : ∃ P, p = P + 1 := ⟨p - 1, by have := hp.1; omega⟩
   obtain ⟨Q, rfl⟩ : ∃ Q, q = Q + 1 := ⟨q - 1, by have := hq.1; omega⟩
@@ -409,7 +432,7 @@ theorem lift_pq_p {p q : Nat} (hp : IsPrime p) (hq : IsPrime q) (h3p : p % 4 = 3
 /-- **Lifting identity for `pq`, character `χ_q`**: `Σ_{(a,pq)=1} (a/q) κ(4a/pq) = −2 (p/q) S_q`. -/
 theorem lift_pq_q {p q : Nat} (hp : IsPrime p) (hq : IsPrime q) (h3p : p % 4 = 3) (h3q : q % 4 = 3)
     (hpq : p ≠ q) :
-    gsH (fun a => smulH (chiP q a * uH p a) (K41.kappa a (p * q))) (p * q) = smulH (-2 * chiP q p) (K41.S q) := by
+    gsumH (fun a => smulH (chiP q a * uH p a) (K41.kappa a (p * q))) (p * q) = smulH (-2 * chiP q p) (K41.S q) := by
   have h := lift_pq_p hq hp h3q h3p (Ne.symm hpq)
   rw [Nat.mul_comm q p] at h
   exact h
@@ -502,7 +525,7 @@ theorem sumSQH (k : Nat → Nat → Int) (P : Nat) (hp : IsPrime (P + 1)) (h3 : 
   omega
 
 /-- `Q_p = Σ_{p ∤ b} κ(4b²/p)`. -/
-def QH (p : Nat) : K41.GI := gsH (fun b => smulH (uH p b) (K41.kappa (b * b) p)) p
+def QH (p : Nat) : K41.GI := gsumH (fun b => smulH (uH p b) (K41.kappa (b * b) p)) p
 
 /-- **The sum over squares**: `S_p = Q_p + 2` for every prime `p ≡ 3 (mod 4)`. -/
 theorem S_eq_Q {p : Nat} (hp : IsPrime p) (h3 : p % 4 = 3) : K41.S p = gaddH (QH p) (2, 0) := by
@@ -514,6 +537,252 @@ theorem S_eq_Q {p : Nat} (hp : IsPrime p) (h3 : p % 4 = 3) : K41.S p = gaddH (QH
     (congrArg Prod.snd (kappa_zeroH _ (Nat.succ_pos P))) (congrArg Prod.snd (kappa_zeroH _ Nat.one_pos))
   unfold gaddH
   exact Prod.ext (e1.trans (by rfl)) (e2.trans (by rfl))
+
+
+/-! ## 6. The sum over squares for `pq`: `Q_{pq} = 4 − 2(q/p)S_p − 2(p/q)S_q + S_{pq}` -/
+
+/-- CRT reindexing for integer sums. -/
+theorem crtZH {p q : Nat} (hp : IsPrime p) (hqp : q % p ≠ 0) (F : Nat → Nat → Int) :
+    CF.tcS (fun r => F (r % p) (r % q)) (p * q) = CF.tcS (fun u => CF.tcS (fun v => F u v) q) p := by
+  apply ofZ_injH
+  refine eqv_trans (ofZ_tcSH _ _) (eqv_trans (crtN hp (ndvd_intH hqp) (fun u v => ofZ (F u v)))
+    (eqv_symm (eqv_trans (ofZ_tcSH _ _) (esum_respects' fun u _ => ofZ_tcSH _ _))))
+
+theorem int_dvd_subH {m x a : Nat} (h : x % m = a % m) : (m : Int) ∣ (x : Int) - a := by
+  apply Int.dvd_of_emod_eq_zero
+  rw [← Int.emod_eq_emod_iff_emod_sub_eq_zero, ← Int.natCast_mod, ← Int.natCast_mod, h]
+
+theorem crt_backH {p q : Nat} (hp : IsPrime p) (hqp : q % p ≠ 0) (x a : Nat) (ha : a < p * q)
+    (h1 : x % p = a % p) (h2 : x % q = a % q) : x % (p * q) = a := by
+  obtain ⟨m, hm⟩ := int_dvd_subH h2
+  have hpm : (p : Int) ∣ (q : Int) * m := hm ▸ int_dvd_subH h1
+  rcases CF.zdvd_mul hp _ _ hpm with h | ⟨m', hm'⟩
+  · exact absurd h (ndvd_intH hqp)
+  · have e : (x : Int) = a + ((p * q : Nat) : Int) * m' := by
+      rw [show ((p * q : Nat) : Int) * m' = (q : Int) * ((p : Int) * m') by push_cast; ring, ← hm', ← hm]; ring
+    have e2 : ((x % (p * q) : Nat) : Int) = (a : Int) := by
+      rw [Int.natCast_mod, e, Int.add_mul_emod_self_left, Int.emod_eq_of_lt (Int.natCast_nonneg a) (by omega)]
+    omega
+
+/-- The indicator of `x ≡ a (mod pq)` is the product of the indicators mod `p` and mod `q`. -/
+theorem crt_indH {p q : Nat} (hp : IsPrime p) (hqp : q % p ≠ 0) (x a : Nat) (ha : a < p * q) :
+    (if x % (p * q) = a then (1 : Int) else 0) =
+      (if x % p = a % p then (1 : Int) else 0) * (if x % q = a % q then (1 : Int) else 0) := by
+  by_cases h : x % (p * q) = a
+  · have h1 : x % p = a % p := by rw [← h, Nat.mod_mul_right_mod]
+    have h2 : x % q = a % q := by rw [← h, Nat.mod_mul_left_mod]
+    rw [if_pos h, if_pos h1, if_pos h2]; rfl
+  · rw [if_neg h]
+    by_cases h1 : x % p = a % p
+    · by_cases h2 : x % q = a % q
+      · exact absurd (crt_backH hp hqp x a ha h1 h2) h
+      · rw [if_neg h2, Int.mul_zero]
+    · rw [if_neg h1, Int.zero_mul]
+
+/-- `#{b < pq : b² ≡ a (pq)} = #{u < p : u² ≡ a (p)} · #{v < q : v² ≡ a (q)}`. -/
+theorem cnt_pqH {p q : Nat} (hp : IsPrime p) (hq : IsPrime q) (hqp : q % p ≠ 0) (a : Nat) (ha : a < p * q) :
+    CF.tcS (fun b => if (b * b) % (p * q) = a then 1 else 0) (p * q) =
+      ((CF.sqc p ((a % p : Nat) : Int) : Nat) : Int) * ((CF.sqc q ((a % q : Nat) : Int) : Nat) : Int) := by
+  have hp0 : 0 < p := by have := hp.1; omega
+  have hq0 : 0 < q := by have := hq.1; omega
+  have e : CF.tcS (fun b => if (b * b) % (p * q) = a then 1 else 0) (p * q) =
+      CF.tcS (fun b => (fun u v => (if (u * u) % p = a % p then (1 : Int) else 0) *
+        (if (v * v) % q = a % q then (1 : Int) else 0)) (b % p) (b % q)) (p * q) :=
+    CF.tcS_congr _ fun b _ => by
+      show _ = (if (b % p * (b % p)) % p = a % p then (1 : Int) else 0) *
+        (if (b % q * (b % q)) % q = a % q then (1 : Int) else 0)
+      rw [← Nat.mul_mod, ← Nat.mul_mod]; exact crt_indH hp hqp _ a ha
+  rw [e.trans (crtZH hp hqp (fun u v => (if (u * u) % p = a % p then (1 : Int) else 0) *
+        (if (v * v) % q = a % q then (1 : Int) else 0))), sqc_cntH p _ hp0 (Nat.mod_lt _ hp0), sqc_cntH q _ hq0 (Nat.mod_lt _ hq0), ← tcS_mulR]
+  exact CF.tcS_congr _ fun u _ => CF.tcS_mul _ _ _
+
+theorem chi_u_absH (x u : Int) (hu : u = x * x) (h : x = -1 ∨ x = 0 ∨ x = 1) : (1 + x) * u = u + x := by
+  rcases h with rfl | rfl | rfl <;> subst hu <;> rfl
+
+/-- Generic form of the `pq` sum over squares. -/
+theorem sumSQpqH (k : Nat → Nat → Int) (P Q : Nat) (hp : IsPrime (P + 1)) (hq : IsPrime (Q + 1))
+    (h3p : 3 ≤ P + 1) (h3q : 3 ≤ Q + 1) (hqp : (Q + 1) % (P + 1) ≠ 0)
+    (hpern : ∀ a c, k (a + (P + 1) * (Q + 1) * c) ((P + 1) * (Q + 1)) = k a ((P + 1) * (Q + 1))) :
+    CF.tcS (fun b => uH (P + 1) b * uH (Q + 1) b * k (b * b) ((P + 1) * (Q + 1))) ((P + 1) * (Q + 1)) =
+      CF.tcS (fun a => (uH (P + 1) a + chiP (P + 1) a) * (uH (Q + 1) a + chiP (Q + 1) a) *
+        k a ((P + 1) * (Q + 1))) ((P + 1) * (Q + 1)) := by
+  generalize hN : (P + 1) * (Q + 1) = N at hpern
+  have hN0 : 0 < N := by rw [← hN]; exact Nat.mul_pos (Nat.succ_pos P) (Nat.succ_pos Q)
+  have e1 : CF.tcS (fun b => uH (P + 1) b * uH (Q + 1) b * k (b * b) N) N =
+      CF.tcS (fun b => (fun a => uH (P + 1) a * uH (Q + 1) a * k a N) ((b * b) % N)) N :=
+    CF.tcS_congr _ fun b _ => by
+      show _ = uH (P + 1) ((b * b) % N) * uH (Q + 1) ((b * b) % N) * k ((b * b) % N) N
+      have hk : k (b * b) N = k ((b * b) % N) N := by
+        conv_lhs => rw [← Nat.mod_add_div (b * b) N]
+        exact hpern _ _
+      have hu : ∀ (l : Nat), IsPrime l → 3 ≤ l → (b * b) % N % l = (b * b) % l → uH l ((b * b) % N) = uH l b :=
+        fun l hl h3 hm => by
+          rw [← uH_mod, hm, uH_mod, uH_chi l b, uH_chi l (b * b), chiP_mulP hl h3,
+            (chi_cubeH _ (chiP_valsP _ b)).2]
+      rw [hk, hu _ hp h3p (by rw [← hN, Nat.mod_mul_right_mod]), hu _ hq h3q (by rw [← hN, Nat.mod_mul_left_mod])]
+  rw [e1.trans (fibH (fun b => (b * b) % N) (fun a => uH (P + 1) a * uH (Q + 1) a * k a N) N N
+    (fun b _ => Nat.mod_lt _ hN0))]
+  refine CF.tcS_congr _ fun a ha => ?_
+  rw [← hN] at ha
+  have hc := cnt_pqH hp hq hqp a ha
+  rw [hN] at hc
+  rw [hc]
+  beta_reduce
+  have hlp : chiP (P + 1) a = (CF.sqc (P + 1) ((a % (P + 1) : Nat) : Int) : Int) - 1 := by
+    rw [← chiP_modP]; exact chiP_legP hp h3p _
+  have hlq : chiP (Q + 1) a = (CF.sqc (Q + 1) ((a % (Q + 1) : Nat) : Int) : Int) - 1 := by
+    rw [← chiP_modP]; exact chiP_legP hq h3q _
+  have cp := chi_u_absH (chiP (P + 1) a) (uH (P + 1) a) (uH_chi _ _) (chiP_valsP _ _)
+  have cq := chi_u_absH (chiP (Q + 1) a) (uH (Q + 1) a) (uH_chi _ _) (chiP_valsP _ _)
+  rw [show ((CF.sqc (P + 1) ((a % (P + 1) : Nat) : Int) : Nat) : Int) = 1 + chiP (P + 1) a by omega,
+    show ((CF.sqc (Q + 1) ((a % (Q + 1) : Nat) : Int) : Nat) : Int) = 1 + chiP (Q + 1) a by omega]
+  generalize chiP (P + 1) a = x at cp
+  generalize chiP (Q + 1) a = y at cq
+  generalize uH (P + 1) a = u at cp
+  generalize uH (Q + 1) a = v at cq
+  generalize k a N = z
+  rw [show (1 + x) * (1 + y) * (u * v * z) = ((1 + x) * u) * ((1 + y) * v) * z by ring, cp, cq]
+
+theorem leg_chiH (a p : Nat) (hp : 0 < p) : K41.leg a p = chiP p a := by
+  unfold K41.leg chiP
+  by_cases h : a % p = 0
+  · rw [if_pos h, if_pos h]
+  · rw [if_neg h, if_neg h, Nat.pow_mod]
+
+/-- `S_{pq} = Σ_{a<pq} χ_p(a) χ_q(a) κ(4a/pq)` as integer sums. -/
+theorem SNsum_tcSH (p q : Nat) (hp : 0 < p) (hq : 0 < q) : ∀ m, KN.SNsum p q m =
+    (CF.tcS (fun r => chiP p r * chiP q r * (K41.kappa r (p * q)).1) (m + 1),
+     CF.tcS (fun r => chiP p r * chiP q r * (K41.kappa r (p * q)).2) (m + 1))
+  | 0 => by
+    show ((0 : Int), (0 : Int)) = ((0 : Int) + chiP p 0 * chiP q 0 * _, (0 : Int) + chiP p 0 * chiP q 0 * _)
+    rw [chiP_zeroP, Int.zero_mul, Int.zero_mul, Int.zero_mul]; rfl
+  | m + 1 => by
+    show ((KN.SNsum p q m).1 + KN.jacPQ p q (m + 1) * (K41.kappa (m + 1) (p * q)).1,
+      (KN.SNsum p q m).2 + KN.jacPQ p q (m + 1) * (K41.kappa (m + 1) (p * q)).2) = _
+    rw [SNsum_tcSH p q hp hq m]
+    unfold KN.jacPQ
+    rw [leg_chiH _ _ hp, leg_chiH _ _ hq]; rfl
+
+theorem SN_tcSH (p q : Nat) (hp : 0 < p) (hq : 0 < q) : KN.SN p q =
+    (CF.tcS (fun r => chiP p r * chiP q r * (K41.kappa r (p * q)).1) (p * q),
+     CF.tcS (fun r => chiP p r * chiP q r * (K41.kappa r (p * q)).2) (p * q)) := by
+  unfold KN.SN
+  rw [SNsum_tcSH p q hp hq]
+  rw [Nat.sub_add_cancel (Nat.mul_pos hp hq)]
+
+/-- `Q_{pq} = Σ_{(b,pq)=1} κ(4b²/pq)`. -/
+def QNH (p q : Nat) : K41.GI := gsumH (fun b => smulH (uH p b * uH q b) (K41.kappa (b * b) (p * q))) (p * q)
+
+theorem kpern1H (N a c : Nat) (hN : 0 < N) : (K41.kappa (a + N * c) N).1 = (K41.kappa a N).1 := by
+  rw [kappa_perH _ _ _ hN]
+theorem kpern2H (N a c : Nat) (hN : 0 < N) : (K41.kappa (a + N * c) N).2 = (K41.kappa a N).2 := by
+  rw [kappa_perH _ _ _ hN]
+
+/-- Generic class-sum form: `Σ (u_p + χ_p)(u_q + χ_q) k = 4c₀ − 2χ_p(q) S_p − 2χ_q(p) S_q + S_{pq}`. -/
+theorem sumCpqH (k : Nat → Nat → Int) (P Q : Nat) (hp : IsPrime (P + 1)) (hq : IsPrime (Q + 1))
+    (h3p : 3 ≤ P + 1) (h3q : 3 ≤ Q + 1) (hqp : (Q + 1) % (P + 1) ≠ 0) (hpq : (P + 1) % (Q + 1) ≠ 0)
+    (hHp : HkH k (P + 1)) (hHq : HkH k (Q + 1))
+    (hperp : ∀ a c, k (a + (P + 1) * c) (P + 1) = k a (P + 1))
+    (hperq : ∀ a c, k (a + (Q + 1) * c) (Q + 1) = k a (Q + 1))
+    (hscp : ∀ c, k ((Q + 1) * c) ((P + 1) * (Q + 1)) = k c (P + 1))
+    (hscq : ∀ c, k ((P + 1) * c) ((Q + 1) * (P + 1)) = k c (Q + 1))
+    (c0 : Int) (hzp : k 0 (P + 1) = c0) (hzq : k 0 (Q + 1) = c0) (hz1 : k 0 1 = c0) :
+    CF.tcS (fun a => (uH (P + 1) a + chiP (P + 1) a) * (uH (Q + 1) a + chiP (Q + 1) a) *
+        k a ((P + 1) * (Q + 1))) ((P + 1) * (Q + 1)) =
+      4 * c0 - 2 * chiP (P + 1) (Q + 1) * CF.tcS (fun r => chiP (P + 1) r * k r (P + 1)) (P + 1)
+        - 2 * chiP (Q + 1) (P + 1) * CF.tcS (fun r => chiP (Q + 1) r * k r (Q + 1)) (Q + 1)
+        + CF.tcS (fun r => chiP (P + 1) r * chiP (Q + 1) r * k r ((P + 1) * (Q + 1))) ((P + 1) * (Q + 1)) := by
+  have h0 := sumPQ0H k P Q hp h3p hqp hHp hHq hperp hscp c0 hzp hz1
+  have h1 := sumPQ1H k P Q hp h3p hqp hHq hperp hscp
+  have h2 := sumPQ1H k Q P hq h3q hpq hHp hperq hscq
+  rw [Nat.mul_comm (Q + 1) (P + 1)] at h2
+  generalize (P + 1) * (Q + 1) = N at h0 h1 h2 ⊢
+  have e : CF.tcS (fun a => (uH (P + 1) a + chiP (P + 1) a) * (uH (Q + 1) a + chiP (Q + 1) a) * k a N) N =
+      CF.tcS (fun a => (uH (P + 1) a * uH (Q + 1) a * k a N + chiP (P + 1) a * uH (Q + 1) a * k a N) +
+        (chiP (Q + 1) a * uH (P + 1) a * k a N + chiP (P + 1) a * chiP (Q + 1) a * k a N)) N :=
+    CF.tcS_congr _ fun a _ => by ring
+  rw [e, CF.tcS_add, CF.tcS_add, CF.tcS_add, h0, h1, h2]
+  ring
+
+/-- Generic: `Q_{pq} = 4c₀ − 2χ_p(q) S_p − 2χ_q(p) S_q + S_{pq}`. -/
+theorem sumQpqH (k : Nat → Nat → Int) (P Q : Nat) (hp : IsPrime (P + 1)) (hq : IsPrime (Q + 1))
+    (h3p : 3 ≤ P + 1) (h3q : 3 ≤ Q + 1) (hqp : (Q + 1) % (P + 1) ≠ 0) (hpq : (P + 1) % (Q + 1) ≠ 0)
+    (hHp : HkH k (P + 1)) (hHq : HkH k (Q + 1))
+    (hperp : ∀ a c, k (a + (P + 1) * c) (P + 1) = k a (P + 1))
+    (hperq : ∀ a c, k (a + (Q + 1) * c) (Q + 1) = k a (Q + 1))
+    (hpern : ∀ a c, k (a + (P + 1) * (Q + 1) * c) ((P + 1) * (Q + 1)) = k a ((P + 1) * (Q + 1)))
+    (hscp : ∀ c, k ((Q + 1) * c) ((P + 1) * (Q + 1)) = k c (P + 1))
+    (hscq : ∀ c, k ((P + 1) * c) ((Q + 1) * (P + 1)) = k c (Q + 1))
+    (c0 : Int) (hzp : k 0 (P + 1) = c0) (hzq : k 0 (Q + 1) = c0) (hz1 : k 0 1 = c0) :
+    CF.tcS (fun b => uH (P + 1) b * uH (Q + 1) b * k (b * b) ((P + 1) * (Q + 1))) ((P + 1) * (Q + 1)) =
+      4 * c0 - 2 * chiP (P + 1) (Q + 1) * CF.tcS (fun r => chiP (P + 1) r * k r (P + 1)) (P + 1)
+        - 2 * chiP (Q + 1) (P + 1) * CF.tcS (fun r => chiP (Q + 1) r * k r (Q + 1)) (Q + 1)
+        + CF.tcS (fun r => chiP (P + 1) r * chiP (Q + 1) r * k r ((P + 1) * (Q + 1))) ((P + 1) * (Q + 1)) := by
+  rw [sumSQpqH k P Q hp hq h3p h3q hqp hpern]
+  exact sumCpqH k P Q hp hq h3p h3q hqp hpq hHp hHq hperp hperq hscp hscq c0 hzp hzq hz1
+
+/-- **The sum over squares for `pq`**: for distinct primes `p, q ≡ 3 (mod 4)`,
+  `Q_{pq} = 4 − 2(q/p) S_p − 2(p/q) S_q + S_{pq}`, i.e. `S_{pq} = Q_{pq} − 4 + 2(q/p) S_p + 2(p/q) S_q`
+  (with quadratic reciprocity `(p/q) = −(q/p)` this is `S_{pq} = Q_{pq} − 4 + 2(q/p)(S_p − S_q)`). -/
+theorem QN_eq {p q : Nat} (hp : IsPrime p) (hq : IsPrime q) (h3p : p % 4 = 3) (h3q : q % 4 = 3) (hpq : p ≠ q) :
+    QNH p q = gaddH (gaddH (gaddH (4, 0) (smulH (-2 * chiP p q) (K41.S p))) (smulH (-2 * chiP q p) (K41.S q)))
+      (KN.SN p q) := by
+  have hqp' := ndvd_primeH hp hq hpq
+  have hpq' := ndvd_primeH hq hp (Ne.symm hpq)
+  obtain ⟨P, rfl⟩ : ∃ P, p = P + 1 := ⟨p - 1, by have := hp.1; omega⟩
+  obtain ⟨Q, rfl⟩ : ∃ Q, q = Q + 1 := ⟨q - 1, by have := hq.1; omega⟩
+  rw [QNH, gsH_tcS, S_tcSH, S_tcSH, SN_tcSH _ _ (Nat.succ_pos P) (Nat.succ_pos Q)]
+  have hN : 0 < (P + 1) * (Q + 1) := Nat.mul_pos (Nat.succ_pos P) (Nat.succ_pos Q)
+  have e1 := sumQpqH (fun a n => (K41.kappa a n).1) P Q hp hq (by omega) (by omega) hqp' hpq'
+    (hk1H hp h3p) (hk1H hq h3q) (kper1H P) (kper1H Q) (fun a c => by
+      show (K41.kappa (a + (P + 1) * (Q + 1) * c) _).1 = _; exact kpern1H _ a c hN)
+    (ksc1H P Q) (ksc1H Q P) 1 (congrArg Prod.fst (kappa_zeroH _ (Nat.succ_pos P)))
+    (congrArg Prod.fst (kappa_zeroH _ (Nat.succ_pos Q))) (congrArg Prod.fst (kappa_zeroH _ Nat.one_pos))
+  have e2 := sumQpqH (fun a n => (K41.kappa a n).2) P Q hp hq (by omega) (by omega) hqp' hpq'
+    (hk2H hp h3p) (hk2H hq h3q) (kper2H P) (kper2H Q) (fun a c => by
+      show (K41.kappa (a + (P + 1) * (Q + 1) * c) _).2 = _; exact kpern2H _ a c hN)
+    (ksc2H P Q) (ksc2H Q P) 0 (congrArg Prod.snd (kappa_zeroH _ (Nat.succ_pos P)))
+    (congrArg Prod.snd (kappa_zeroH _ (Nat.succ_pos Q))) (congrArg Prod.snd (kappa_zeroH _ Nat.one_pos))
+  unfold gaddH smulH
+  refine Prod.ext (e1.trans ?_) (e2.trans ?_) <;> (show _ = _ ; ring)
+
+
+theorem cls4H (x y z : Int) (hx : x = -1 ∨ x = 0 ∨ x = 1) (hy : y = -1 ∨ y = 0 ∨ y = 1) :
+    4 * ((if x = 1 ∧ y = 1 then (1 : Int) else 0) * z) = (x * x + x) * (y * y + y) * z := by
+  rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
+    first | (rw [if_pos (by decide)]; ring) | (rw [if_neg (by decide)]; ring)
+
+/-- The class sum `C₊₊ = Σ_{(a/p) = (a/q) = 1} κ(4a/pq)`. -/
+def CppH (p q : Nat) : K41.GI :=
+  gsumH (fun a => smulH (if chiP p a = 1 ∧ chiP q a = 1 then 1 else 0) (K41.kappa a (p * q))) (p * q)
+
+/-- **The class-sum form**: `4 C₊₊ = 4 − 2(q/p) S_p − 2(p/q) S_q + S_{pq}` for distinct primes `p, q ≡ 3 (mod 4)`
+  (with reciprocity `(p/q) = −(q/p)`: `4 C₊₊ = 4 − 2(q/p)(S_p − S_q) + S_{pq}`). -/
+theorem Cpp_eq {p q : Nat} (hp : IsPrime p) (hq : IsPrime q) (h3p : p % 4 = 3) (h3q : q % 4 = 3) (hpq : p ≠ q) :
+    smulH 4 (CppH p q) = gaddH (gaddH (gaddH (4, 0) (smulH (-2 * chiP p q) (K41.S p)))
+      (smulH (-2 * chiP q p) (K41.S q))) (KN.SN p q) := by
+  have hqp' := ndvd_primeH hp hq hpq
+  have hpq' := ndvd_primeH hq hp (Ne.symm hpq)
+  obtain ⟨P, rfl⟩ : ∃ P, p = P + 1 := ⟨p - 1, by have := hp.1; omega⟩
+  obtain ⟨Q, rfl⟩ : ∃ Q, q = Q + 1 := ⟨q - 1, by have := hq.1; omega⟩
+  rw [CppH, gsH_tcS, S_tcSH, S_tcSH, SN_tcSH _ _ (Nat.succ_pos P) (Nat.succ_pos Q)]
+  have e1 := sumCpqH (fun a n => (K41.kappa a n).1) P Q hp hq (by omega) (by omega) hqp' hpq'
+    (hk1H hp h3p) (hk1H hq h3q) (kper1H P) (kper1H Q)
+    (ksc1H P Q) (ksc1H Q P) 1 (congrArg Prod.fst (kappa_zeroH _ (Nat.succ_pos P)))
+    (congrArg Prod.fst (kappa_zeroH _ (Nat.succ_pos Q))) (congrArg Prod.fst (kappa_zeroH _ Nat.one_pos))
+  have e2 := sumCpqH (fun a n => (K41.kappa a n).2) P Q hp hq (by omega) (by omega) hqp' hpq'
+    (hk2H hp h3p) (hk2H hq h3q) (kper2H P) (kper2H Q)
+    (ksc2H P Q) (ksc2H Q P) 0 (congrArg Prod.snd (kappa_zeroH _ (Nat.succ_pos P)))
+    (congrArg Prod.snd (kappa_zeroH _ (Nat.succ_pos Q))) (congrArg Prod.snd (kappa_zeroH _ Nat.one_pos))
+  have hc : ∀ (j : Nat → Int), CF.tcS (fun a => (uH (P + 1) a + chiP (P + 1) a) * (uH (Q + 1) a + chiP (Q + 1) a) *
+      j a) ((P + 1) * (Q + 1)) = 4 * CF.tcS (fun a => (if chiP (P + 1) a = 1 ∧ chiP (Q + 1) a = 1 then 1 else 0) *
+      j a) ((P + 1) * (Q + 1)) := fun j => by
+    rw [← CF.tcS_mul]
+    refine CF.tcS_congr _ fun a _ => ?_
+    rw [cls4H _ _ _ (chiP_valsP _ _) (chiP_valsP _ _), uH_chi, uH_chi]
+  rw [hc] at e1 e2
+  unfold gaddH smulH
+  refine Prod.ext (e1.trans ?_) (e2.trans ?_) <;> (show _ = _ ; ring)
 
 
 end TDLean.Millennium.BSD.MCx

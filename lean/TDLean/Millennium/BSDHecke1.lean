@@ -228,9 +228,9 @@ theorem heckeR {L : Nat} (hl : IsPrime (L + 1)) (h3 : (L + 1) % 4 = 3) (t y : R)
 def gaddH (u v : K41.GI) : K41.GI := (u.1 + v.1, u.2 + v.2)
 
 /-- `Σ_{b<n} f b` in `ℤ[i]`. -/
-def gsH (f : Nat → K41.GI) : Nat → K41.GI
+def gsumH (f : Nat → K41.GI) : Nat → K41.GI
   | 0 => (0, 0)
-  | n + 1 => gaddH (gsH f n) (f n)
+  | n + 1 => gaddH (gsumH f n) (f n)
 
 theorem gZ41_addH (u v : K41.GI) : Eqv (gZ41 (gaddH u v)) (gZ41 u + gZ41 v) :=
   ⟨RE.eqv [] (e1 := .const (ofInt (u.1 + v.1))) (e2 := .add (.const (ofInt u.1)) (.const (ofInt v.1)))
@@ -239,28 +239,28 @@ theorem gZ41_addH (u v : K41.GI) : Eqv (gZ41 (gaddH u v)) (gZ41 u + gZ41 v) :=
       fun v' => by simp only [RE.ev]; exact Q.eqv_symm (ofInt_add _ _)⟩
 
 theorem gsH_mul (f : Nat → K41.GI) (Φ : Cx) :
-    ∀ n, Eqv (gZ41 (gsH f n) * Φ) (esum (fun b => gZ41 (f b) * Φ) n)
+    ∀ n, Eqv (gZ41 (gsumH f n) * Φ) (esum (fun b => gZ41 (f b) * Φ) n)
   | 0 => eqv_trans (mul_respects ⟨R.eqv_refl _, R.eqv_refl _⟩ (eqv_refl _)) (zero_mul_eqv Φ)
   | n + 1 => by
     refine eqv_trans (mul_respects (gZ41_addH _ _) (eqv_refl _)) (eqv_trans ?_
       (add_respects (gsH_mul f Φ n) (eqv_refl _)))
-    exact CE.eqv [gZ41 (gsH f n), gZ41 (f n), Φ] (e1 := .mul (.add (.var 0) (.var 1)) (.var 2))
+    exact CE.eqv [gZ41 (gsumH f n), gZ41 (f n), Φ] (e1 := .mul (.add (.var 0) (.var 1)) (.var 2))
       (e2 := .add (.mul (.var 0) (.var 2)) (.mul (.var 1) (.var 2))) (fun v => by cering) (fun v => by cering)
 
 /-! ## 7. The cusp limits: the Hecke relation for `κ` -/
 
 /-- The modulus `q + 1 = nℓ`, `n = N + 1`, `ℓ = L + 1`. -/
-abbrev qH (N L : Nat) : Nat := N * (L + 1) + L
+abbrev qmodH (N L : Nat) : Nat := N * (L + 1) + L
 
-theorem qH_succ (N L : Nat) : qH N L + 1 = (N + 1) * (L + 1) := by unfold qH; ring
+theorem qH_succ (N L : Nat) : qmodH N L + 1 = (N + 1) * (L + 1) := by unfold qmodH; ring
 
 theorem wbH_cusp (N L a b : Nat) (s : R) :
     Eqv (wbH L s (R.ofQ (-(mq (4 * a) * invSucc N))) b)
-      ⟨s * R.ofQ (invSucc L), R.ofQ (-(mq (4 * (a + (N + 1) * b)) * invSucc (qH N L)))⟩ :=
+      ⟨s * R.ofQ (invSucc L), R.ofQ (-(mq (4 * (a + (N + 1) * b)) * invSucc (qmodH N L)))⟩ :=
   ⟨R.eqv_refl _, RE.eqv []
     (e1 := .mul (.add (.const (-(mq (4 * a) * invSucc N))) (.neg (.const (mq (4 * b))))) (.const (invSucc L)))
-    (e2 := .const (-(mq (4 * (a + (N + 1) * b)) * invSucc (qH N L)))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc qH
+    (e2 := .const (-(mq (4 * (a + (N + 1) * b)) * invSucc (qmodH N L)))) fun v => by
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc qmodH
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring⟩
 
 theorem wlH_cusp (N L a : Nat) (s : R) :
@@ -309,9 +309,9 @@ theorem heckeK_hMM (L M : Nat) : M ≤ M * (L + 1) + L := by
 
 /-- **The cusp-limit estimate**: `‖Σ_{b<ℓ} κ(4(a+nb)/(nℓ)) Φ̂ + κ(4ℓa/n) Φ̂‖ ≤ 1/(e+1)`. -/
 theorem heckeK_small {L : Nat} (hl : IsPrime (L + 1)) (h3 : (L + 1) % 4 = 3) (N a e : Nat) :
-    R.Le (norm (esum (fun b => gZ41 (K41.kappa (a + (N + 1) * b) (qH N L + 1)) * PhZ41) (L + 1) +
+    R.Le (norm (esum (fun b => gZ41 (K41.kappa (a + (N + 1) * b) (qmodH N L + 1)) * PhZ41) (L + 1) +
       gZ41 (K41.kappa ((L + 1) * a) (N + 1)) * PhZ41)) (R.ofQ (invSucc e)) := by
-  obtain ⟨T1, h1⟩ := cusp_unifH (qH N L) ((L + 1) * (2 * e + 2)) (fun b => a + (N + 1) * b) (L + 1)
+  obtain ⟨T1, h1⟩ := cusp_unifH (qmodH N L) ((L + 1) * (2 * e + 2)) (fun b => a + (N + 1) * b) (L + 1)
   obtain ⟨T2, h2⟩ := cuspP N ((L + 1) * a) (2 * e + 1)
   have hM := heckeK_hM L (T1 + T2)
   have hMM := heckeK_hMM L ((L + 1) * (T1 + T2 + 1) + L)
@@ -341,13 +341,13 @@ theorem heckeK_small {L : Nat} (hl : IsPrime (L + 1)) (h3 : (L + 1) % 4 = 3) (N 
   have hH := heckeR hl h3 (R.ofQ (invSucc M)) (R.ofQ (-(mq (4 * a) * invSucc N))) _ _ hk hk'
   have hal := lim_algH (fun b => RZ41 (CF.aN CF.W32) aN_W32_bd (M * (L + 1) + L)
       (wbH L (R.ofQ (invSucc M)) (R.ofQ (-(mq (4 * a) * invSucc N))) b))
-    (fun b => gZ41 (K41.kappa (a + (N + 1) * b) (qH N L + 1)) * PhZ41) _
+    (fun b => gZ41 (K41.kappa (a + (N + 1) * b) (qmodH N L + 1)) * PhZ41) _
     (gZ41 (K41.kappa ((L + 1) * a) (N + 1)) * PhZ41) hH
   refine R.le_trans (R.le_of_eqv (R.eqv_trans (norm_respects hal) (norm_neg _))) ?_
   refine R.le_trans (norm_add_le _ _) ?_
   have hE := esum_normP (fun b => RZ41 (CF.aN CF.W32) aN_W32_bd (M * (L + 1) + L)
       (wbH L (R.ofQ (invSucc M)) (R.ofQ (-(mq (4 * a) * invSucc N))) b) +
-      -(gZ41 (K41.kappa (a + (N + 1) * b) (qH N L + 1)) * PhZ41))
+      -(gZ41 (K41.kappa (a + (N + 1) * b) (qmodH N L + 1)) * PhZ41))
     (R.ofQ (invSucc ((L + 1) * (2 * e + 2)))) (L + 1) (fun b hb => R.le_trans (R.le_of_eqv (norm_respects
       (add_respects (RZ41_respects _ aN_W32_bd _ (wbH_cusp N L a b _)) (eqv_refl _))))
       (h1 b hb _ _ hk ht1)) (L + 1) (Nat.le_refl _)
@@ -374,19 +374,19 @@ theorem gi_negH {s1 s2 k1 k2 : Int} (h : gaddH (s1, s2) (k1, k2) = (0, 0)) : (s1
   for every `n = N + 1 ≥ 1` and every `a`,
     `Σ_{b<ℓ} κ(4(a + nb)/(nℓ)) = −κ(4ℓa/n)`. -/
 theorem heckeK {L : Nat} (hl : IsPrime (L + 1)) (h3 : (L + 1) % 4 = 3) (N a : Nat) :
-    gsH (fun b => K41.kappa (a + (N + 1) * b) ((N + 1) * (L + 1))) (L + 1) =
+    gsumH (fun b => K41.kappa (a + (N + 1) * b) ((N + 1) * (L + 1))) (L + 1) =
       (-(K41.kappa ((L + 1) * a) (N + 1)).1, -(K41.kappa ((L + 1) * a) (N + 1)).2) := by
   rw [← qH_succ N L]
-  have hsmall : ∀ e, R.Le (norm (gZ41 (gaddH (gsH (fun b => K41.kappa (a + (N + 1) * b) (qH N L + 1)) (L + 1))
+  have hsmall : ∀ e, R.Le (norm (gZ41 (gaddH (gsumH (fun b => K41.kappa (a + (N + 1) * b) (qmodH N L + 1)) (L + 1))
       (K41.kappa ((L + 1) * a) (N + 1))) * PhZ41)) (R.ofQ (invSucc e)) := fun e => by
     refine R.le_trans (R.le_of_eqv (norm_respects ?_)) (heckeK_small hl h3 N a e)
     exact eqv_trans (mul_respects (gZ41_addH _ _) (eqv_refl _)) (eqv_trans (CE.eqv
-      [gZ41 (gsH (fun b => K41.kappa (a + (N + 1) * b) (qH N L + 1)) (L + 1)),
+      [gZ41 (gsumH (fun b => K41.kappa (a + (N + 1) * b) (qmodH N L + 1)) (L + 1)),
         gZ41 (K41.kappa ((L + 1) * a) (N + 1)), PhZ41]
       (e1 := .mul (.add (.var 0) (.var 1)) (.var 2)) (e2 := .add (.mul (.var 0) (.var 2)) (.mul (.var 1) (.var 2)))
       (fun v => by cering) (fun v => by cering)) (add_respects (gsH_mul _ _ _) (eqv_refl _)))
   have hz := eqv_zero_of_smallZ41 hsmall
-  generalize gsH (fun b => K41.kappa (a + (N + 1) * b) (qH N L + 1)) (L + 1) = S at hz
+  generalize gsumH (fun b => K41.kappa (a + (N + 1) * b) (qmodH N L + 1)) (L + 1) = S at hz
   generalize K41.kappa ((L + 1) * a) (N + 1) = K at hz
   have hD : gaddH S K = (0, 0) := by
     by_cases h : gaddH S K = (0, 0)
