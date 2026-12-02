@@ -5527,3 +5527,4 @@ import TDLean.Audit.MillenniumTheta1
 import TDLean.Audit.MillenniumBSD36
 import TDLean.Audit.MillenniumHecke1
 import TDLean.Audit.MillenniumHecke2
+import TDLean.Audit.MillenniumFricke1
