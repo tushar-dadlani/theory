@@ -218,3 +218,33 @@ should be `v₂ |Ш(E_n)|`. The Tamagawa factors account for the `4^k`. Our rank
 `L(E_p, 1) ≠ 0`. With a second descent showing rank 0 (Bastien's argument, elementary but
 long), it would give **BSD for a family of primes with Selmer rank 2** (non-trivial `Ш`). That
 would be the first family where `Ш[2] ≠ 0`.
+
+### Round 5: toward `v₂(S_p) = 4` for `p ≢ x² + 32y²` (the proof route)
+- **κ mod 8 is not local.** `κ(4a/p) mod 4` is a table on `(a mod 8, p mod 8)` (`kap_mod4`), which is
+  what proves `Im S_p ≡ 4 (mod 8)` for `p ≡ 3 (8)` (`BSDpMod8`). Mod 8 there is **no** such table:
+  - no table on `(a, p) mod 2^m` for any `m ≤ 8`;
+  - not even with the number of recursion steps or the sum of its partial quotients mod 8 added.
+  So `S_p mod 32` cannot be computed termwise from residues; it needs a global input.
+- **D14: `S_p ≡ 4·h(−4p) (mod 32)` for every prime `p ≡ 1 (8)`.** Trained on `p < 3000`; held out on all
+  240 primes `3000 < p < 12000` with 0 failures. It **fails** mod 64 (129/240), so mod 32 is exact.
+  A congruence search found it with three unknown coefficients
+  (`α h(−4p) + β h(−8p) + γ`): the only solutions are `α ≡ 4 (mod 8)`, `β ≡ 0`, `γ ≡ 0`.
+  Status: congruences between `L(E_n, 1)` and class numbers mod powers of 2 are in the style of
+  Zhao and of Tian–Yuan–Zhang. **Literature check pending; treat as known-type, not yet located.**
+- **Consequence (route).** By Barrucand–Cohn, `8 ∣ h(−4p) ⟺ p = x² + 32y²` (for `p ≡ 1 (8)`; also
+  `4 ∣ h(−4p)` always, by genus theory). With D14 this gives exactly D11:
+  `p ≠ x² + 32y² ⟹ S_p ≡ 16 (mod 32) ⟹ v₂(S_p) = 4`.
+
+**Proof plan.**
+- **(A) D14 in Lean, choice-free:** `S_p ≡ 4·h(−4p) (mod 32)`. Two candidate routes:
+  - via an elementary formula for `h(−4p)` as a Legendre-symbol sum
+    (`h(−4p) = Σ_{0<a<p/2} (a/p)`-type, Dirichlet) and a matching formula for `κ mod 8`
+    (table + 4·(global correction));
+  - via the Hecke structure (`BSDHecke*`).
+
+  Identifying the global correction term is the first concrete sub-target.
+- **(B) Barrucand–Cohn, choice-free:** `h(−4p) ≡ 4 (mod 8)` for `p ≡ 1 (8)`, `p ≠ x² + 32y²`. This is
+  classical: Rédei 4-rank plus a quartic-symbol computation, or Hasse's elementary proof. It needs
+  reduced forms of discriminant `−4p`, which can be enumerated.
+- **(C) The bridge:** `v₂(S_p) = 4 ⟹ S_p ≠ 0 ⟹ L(E_p, 1) ≠ 0`, through the existing prime-`p` Birch
+  machinery (`BSDpBirch`, `Audit/BridgeBSDpL`).
