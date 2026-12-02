@@ -111,7 +111,7 @@ theorem is32B_sound {p : Nat} (h : is32B p = true) : ∃ x y : Nat, p = x ^ 2 + 
 
 /-- The Barrucand–Cohn check at `p`. -/
 def chk (p : Nat) : Bool :=
-  p % 8 != 1 || hasDiv p ||
+  p % 8 != 1 || hasDiv p || decide (p < 2) ||
     (classNo (4 * p) % 4 == 0 && (is32B p || classNo (4 * p) % 8 == 4))
 
 /-- `chk` holds on `[lo, lo + k)`. -/
@@ -151,12 +151,15 @@ theorem rangeOk_cons {lo m n : Nat} (h1 : rangeOk lo m = true) (h2 : rangeOk (lo
 theorem chk_main {p : Nat} (h : chk p = true) (hp : IsPrime p) (h8 : p % 8 = 1) :
     classNo (4 * p) % 4 = 0 ∧ (is32B p = true ∨ classNo (4 * p) % 8 = 4) := by
   unfold chk at h
-  rw [Bool.or_eq_true, Bool.or_eq_true] at h
+  rw [Bool.or_eq_true, Bool.or_eq_true, Bool.or_eq_true] at h
   cases h with
   | inl h =>
     cases h with
-    | inl h => rw [h8] at h; exact absurd h (by decide)
-    | inr h => exact absurd hp (hasDiv_sound h)
+    | inl h =>
+      cases h with
+      | inl h => rw [h8] at h; exact absurd h (by decide)
+      | inr h => exact absurd hp (hasDiv_sound h)
+    | inr h => exact absurd hp.1 (by have := of_decide_eq_true h; omega)
   | inr h =>
     rw [Bool.and_eq_true, Bool.or_eq_true] at h
     obtain ⟨h1, h2⟩ := h
