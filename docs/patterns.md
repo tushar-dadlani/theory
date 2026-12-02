@@ -33,6 +33,8 @@ That is 2639 objects at first, more after the rerun. The rules below have no cou
 | P10 | `S_pq = 4C₊₊ − 4 + 2(q/p)(S_p − S_q)` exactly | 195 pairs | from the Hecke relation (`a_ℓ(32a2) = 0`, ℓ ≡ 3 mod 4); unproved in Lean |
 | P11 | `C₊₊ ≡ 5 (mod 16)` for `n = pq` | 195 pairs | special case of P9 |
 | P12 | `m_{np}` is not related to `m_n m_p` mod 8 | — | negative: no multiplicative shortcut |
+| P13 | **lifting identity**: for `d \| n`, `Σ_{(a,n)=1} (a/d) κ(4a/n) = ∏_{ℓ \| n/d} (−2(ℓ/d)) · S_d` (with `S_1 = 1`); e.g. `Σ κ(4a/p) = −2`, `Σ κ(4a/pq) = 4`, `Σ (a/p) κ(4a/pq) = −2(q/p) S_p` | 20 primes, 51 pairs | the Hecke relation (`a_ℓ(32a2) = 0`); explains P9–P10; unproved in Lean |
+| P14 | **sum over squares**: with `Q_n = Σ_{(b,n)=1} κ(4b²/n)`, `S_p = Q_p + 2` and `S_pq = Q_pq − 4 + 2(q/p)(S_p − S_q)` | 20 primes, 60 pairs | follows from P13 (a class indicator is `∏(1 + vᵢ(a/pᵢ))/2`) |
 
 ## What follows
 
@@ -41,19 +43,26 @@ That is 2639 objects at first, more after the rerun. The rules below have no cou
 For `k = 1` this is the proved `S_p ≡ 4i (mod 8)`. For `k = 2` it is `S_pq ≡ 16 (mod 32)`, the step that
 blocked a uniform `BSD_Epq`.
 
-**An elementary route for pq.** By P10, `S_pq ≡ 16 (mod 32)` follows from three inputs:
-1. `C₊₊ ≡ 5 (mod 8)`, a class-sum congruence. By P9/P11 it is "local" (it holds mod 16 for every pair).
-2. `S_p ≡ S_q (mod 16)`, which follows from P8 mod 16.
-3. The identity P10 itself, from the Hecke relation on κ.
+**The class-sum route is circular (P13).** A class indicator is `∏(1 + vᵢ(a/pᵢ))/2`, so every class sum
+is a signed combination of the partial sums in P13. That makes P9–P11 consequences of P13 plus the
+congruences for `S_d`, `d | n`, including `d = n`. In particular `C₊₊ ≡ 5 (mod 8)` is *equivalent* to
+`S_pq ≡ 16 (mod 32)`, not a reduction of it. What survives is the identity P13, which a uniform proof
+needs anyway.
 
-Each input looks more tractable than the original statement. Individual κ values are not local mod 8 (no
-residue table up to `2^7`), but the class sums are local mod 16. So the proof must sum over a class before
-reducing. The averaging is the mechanism, and a termwise residue table cannot be.
+**The irreducible core is a sum over squares (P14).** With the smaller `S_d` known, the uniform target
+becomes a congruence for `Q_n = Σ_b κ(4b²/n)` alone. For `n = p` this is `Q_p ≡ 4i − 2 (mod 32)`; mod 8
+it is the proved `S_p ≡ 4i (mod 8)`. Sums over squares are where theta series and ternary forms enter.
+This is the elementary face of Tunnell/Waldspurger, and by P1 `S_n` is the *square* `((A − 2B)/2)²`
+(times a unit). Two routes follow:
 
-**The limit of this route.** Class sums are *not* local mod 32 (P9). So for `k ≥ 3`, which needs
-`S_n mod 2^{2k+1} ≥ 128`, the class-sum route alone runs out. An induction would need a P10-type identity
-at each step, expressing `S_{np}` through class sums of `n` and `S_p`, together with the class-sum
-locality mod 16.
+- **R1, a direct 2-adic proof for `Q_n`.** The terms `κ(4b²/p) mod 8` take only the four values
+  `3 ± 2i, 7 ± 2i` (seen for `p = 67`). A route would count the four classes 2-adically, but individual κ
+  values are not local mod 8, so the counts need a mechanism of their own.
+- **R2, a square-root formula.** Prove `S_n = u·((A(n) − 2B(n))/2)²` elementarily for this CM curve: a
+  Rodriguez-Villegas–Zagier-type identity via theta series of `ℚ(i)`, with `Q_n` as the theta-lift. Then
+  the 2-adic statement is about the linear count `A − 2B` of a ternary form, `v₂(A − 2B) = k + 1 ⟺ s(n) = 0`.
+  That is a statement about quadratic forms, plausibly provable by genus theory and 2-adic orbit counting.
+  The square-root identity is the hard part.
 
 ## Next candidates
 
@@ -62,6 +71,8 @@ locality mod 16.
   concrete.
 - **Even `n`** (`2p`, `2pq`, twists of conductor 64). Rerun the table once the Birch sum for even `n`
   exists, using Tunnell's even forms, and test P1, P3 and P7.
-- **Why the class sums are local.** Find the mechanism behind P9. It is probably a Hecke- or Gauss-sum
-  averaging, and the mechanism *is* the proof of input 1.
+- **R2 probe.** Look for an explicit linear `L_n` (a sum over `b` or over representations) with
+  `S_n = u·L_n²` and `L_n = ±(A − 2B)/2`, by testing candidate theta-type sums against the data.
+- **Lean: P13.** The lifting identity is needed by any uniform proof. It is a Hecke relation on κ, provable
+  from `kapO`'s recursion or from the Gauss-sum layer.
 - **The odd part `m`.** Compare it with `h(−n)` and `h(−2n)` (Sha structure). This is low priority for Lean.
