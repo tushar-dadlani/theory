@@ -10,7 +10,9 @@
   * `Γ(w)` is apart from `0` on `Re w ≥ 1/4` (`Cx.gaA`) and `e^z` is invertible, so
     **`LamWp_ne_right`**: `Λ(E_p, w) = 0` is impossible on `Re w ≥ 3/2 + 2^{−(t+1)} + 2/(j+1)` (any `Re w > 3/2`);
   * **`LamWp_ne_left`**: by `Λ(2 − w) = ε Λ(w)`, `Λ(E_p, w) = 0` is impossible on
-    `Re w ≤ 1/2 − 2^{−(t+1)} − 2/(j+1)` (any `Re w < 1/2`).
+    `Re w ≤ 1/2 − 2^{−(t+1)} − 2/(j+1)` (any `Re w < 1/2`);
+  * **`LamWp_ne_gt`**, **`LamWp_ne_lt`**: the same on `Re w ≥ 3/2 + 1/(n+1)` and `Re w ≤ 1/2 − 1/(n+1)`, for every `n`
+    (`t = n`, `j = 4n + 3`, from `2ⁿ ≥ n + 1`).
 
   Nothing here uses `Classical.choice`.
 -/
@@ -115,5 +117,43 @@ theorem LamWp_ne_left {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) {t j : Nat} {w :
   have fe := LamP_symm p (rootNP p) (cP p) (cP_bd (by omega)) (rootP_sq h3 (sgnP_sq p)) w
   refine LamWp_ne_right hp h3 hσ' (eqv_trans fe (eqv_trans (mul_respects (eqv_refl _) h0) ?_))
   exact CE.eqv [ofZ (rootNP p)] (e1 := .mul (.var 0) (.const 0)) (e2 := .const 0) (fun v => by cering) (fun v => by cering)
+
+/-! ## Every `Re w > 3/2`, every `Re w < 1/2` -/
+
+/-- `3/2 + 2^{−(n+1)} + 2/(4n+4) ≤ 3/2 + 1/(n+1)` (from `2ⁿ ≥ n + 1`). -/
+theorem kL_gap (n : Nat) : Q.Le (kL n (4 * n + 3) + invSucc (4 * n + 3)) (⟨3, 2, by decide⟩ + invSucc n) := by
+  unfold kL CF.hq Q.Le invSucc
+  simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
+  push_cast
+  have hT : (n : Int) + 1 ≤ 2 ^ n := by
+    have := @Nat.lt_two_pow_self n
+    have h : ((n + 1 : Nat) : Int) ≤ ((2 ^ n : Nat) : Int) := Int.ofNat_le.2 this
+    push_cast at h; exact h
+  generalize (2 : Int) ^ n = T at *
+  have h1 : ((n : Int) + 1) * (((n : Int) + 1) * ((n : Int) + 1)) ≤ T * (((n : Int) + 1) * ((n : Int) + 1)) :=
+    Int.mul_le_mul_of_nonneg_right hT (Int.mul_nonneg (by omega) (by omega))
+  ring_nf at h1 ⊢
+  generalize T * (n : Int) ^ 3 = A at *
+  generalize T * (n : Int) ^ 2 = B at *
+  generalize T * (n : Int) = C at *
+  generalize (n : Int) ^ 3 = D at *
+  generalize (n : Int) ^ 2 = E at *
+  omega
+/-- **`Λ(E_p, w)` has no zero on `Re w ≥ 3/2 + 1/(n+1)`**, for every odd prime `p` and every `n`. -/
+theorem LamWp_ne_gt {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) (n : Nat) {w : Cx}
+    (hσ : R.Le (R.ofQ (⟨3, 2, by decide⟩ + invSucc n)) w.re)
+    (h0 : Eqv (LamP p (rootNP p) (cP p) (cP_bd (by omega)) w) (ofR (R.ofQ 0))) : False :=
+  LamWp_ne_right (t := n) (j := 4 * n + 3) hp h3 (R.le_trans (R.ofQ_le (kL_gap n)) hσ) h0
+
+/-- **`Λ(E_p, w)` has no zero on `Re w ≤ 1/2 − 1/(n+1)`**, for every odd prime `p` and every `n`. -/
+theorem LamWp_ne_lt {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) (n : Nat) {w : Cx}
+    (hσ : R.Le w.re (R.ofQ (⟨1, 2, by decide⟩ + -invSucc n)))
+    (h0 : Eqv (LamP p (rootNP p) (cP p) (cP_bd (by omega)) w) (ofR (R.ofQ 0))) : False := by
+  refine LamWp_ne_left (t := n) (j := 4 * n + 3) hp h3 (R.le_trans hσ ?_) h0
+  refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (⟨1, 2, by decide⟩ + -invSucc n))
+    (e2 := .add (.const (mq 2)) (.neg (.const (⟨3, 2, by decide⟩ + invSucc n)))) fun v => by qrv))
+    (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg (R.ofQ_le (kL_gap n)))) (R.le_of_eqv ?_))
+  exact RE.eqv [] (e1 := .add (.const (mq 2)) (.neg (.const (kL n (4 * n + 3) + invSucc (4 * n + 3)))))
+    (e2 := .const (mq 2 + -(kL n (4 * n + 3) + invSucc (4 * n + 3)))) fun v => by qrv
 
 end TDLean.Millennium.BSD.MCx
