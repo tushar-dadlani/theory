@@ -414,9 +414,106 @@ theorem lift_pq_q {p q : Nat} (hp : IsPrime p) (hq : IsPrime q) (h3p : p % 4 = 3
   rw [Nat.mul_comm q p] at h
   exact h
 
-#print axioms lift_p
-#print axioms lift_pq
-#print axioms lift_pq_p
-#print axioms lift_pq_q
+
+/-! ## 5. The sum over squares: `S_p = Q_p + 2` -/
+
+theorem tcS_mulR (f : Nat → Int) (c : Int) (n : Nat) : CF.tcS (fun i => f i * c) n = CF.tcS f n * c := by
+  rw [show (fun i => f i * c) = (fun i => c * f i) from funext fun i => Int.mul_comm _ _, CF.tcS_mul, Int.mul_comm]
+
+/-- Fibres: `Σ_{b<n} G(σ b) = Σ_{a<m} #{b < n : σ b = a} G(a)` when `σ` maps `[0, n)` into `[0, m)`. -/
+theorem fibH (σ : Nat → Nat) (G : Nat → Int) (m n : Nat) (hσ : ∀ b, b < n → σ b < m) :
+    CF.tcS (fun b => G (σ b)) n =
+      CF.tcS (fun a => CF.tcS (fun b => if σ b = a then 1 else 0) n * G a) m := by
+  have e : CF.tcS (fun b => G (σ b)) n =
+      CF.tcS (fun b => CF.tcS (fun a => (if σ b = a then 1 else 0) * G a) m) n :=
+    CF.tcS_congr _ fun b hb => by
+      exact (show G (σ b) = (if σ b = σ b then (1 : Int) else 0) * G (σ b) by rw [if_pos rfl, Int.one_mul]).trans
+        (CF.tcS_one (f := fun a => (if σ b = a then 1 else 0) * G a) (i0 := σ b) m (hσ b hb)
+          fun i _ hne => by
+            show (if σ b = i then (1 : Int) else 0) * G i = 0
+            rw [if_neg (fun h => hne h.symm), Int.zero_mul]).symm
+  rw [e, CF.tcS_swap (fun b a => (if σ b = a then (1 : Int) else 0) * G a) m n]
+  refine CF.tcS_congr _ fun a _ => ?_
+  rw [← tcS_mulR]
+
+theorem sumN_tcSH (g : Nat → Nat) : ∀ n, ((CF.sumN g n : Nat) : Int) = CF.tcS (fun i => (g i : Int)) n
+  | 0 => rfl
+  | n + 1 => by
+    show ((CF.sumN g n + g n : Nat) : Int) = CF.tcS (fun i => (g i : Int)) n + (g n : Int)
+    rw [Int.natCast_add, sumN_tcSH g n]
+
+theorem sq_iffH (p Y a : Nat) (hp : 0 < p) (ha : a < p) :
+    CF.zmodz p ((Y : Int) ^ 2 - a) = true ↔ (Y * Y) % p = a := by
+  rw [CF.zmodz_iff, Int.dvd_iff_emod_eq_zero, ← Int.emod_eq_emod_iff_emod_sub_eq_zero,
+    show (Y : Int) ^ 2 = ((Y * Y : Nat) : Int) by push_cast; ring, ← Int.natCast_mod,
+    Int.emod_eq_of_lt (Int.natCast_nonneg a) (by omega)]
+  constructor
+  · intro h; omega
+  · intro h; omega
+
+/-- The number of square roots of `a` mod `p`: `sqc p a = #{b < p : b² ≡ a}`. -/
+theorem sqc_cntH (p a : Nat) (hp : 0 < p) (ha : a < p) :
+    ((CF.sqc p a : Nat) : Int) = CF.tcS (fun b => if (b * b) % p = a then 1 else 0) p := by
+  unfold CF.sqc
+  rw [sumN_tcSH]
+  refine CF.tcS_congr _ fun Y _ => ?_
+  by_cases h : (Y * Y) % p = a
+  · rw [if_pos h, (sq_iffH p Y a hp ha).mpr h]; rfl
+  · have h' : CF.zmodz p ((Y : Int) ^ 2 - a) = false := by
+      cases e : CF.zmodz p ((Y : Int) ^ 2 - a) with
+      | false => rfl
+      | true => exact absurd ((sq_iffH p Y a hp ha).mp e) h
+    rw [if_neg h, h']; rfl
+
+theorem chi_cubeH (x : Int) (h : x = -1 ∨ x = 0 ∨ x = 1) : x * (x * x) = x ∧ (x * x) * (x * x) = x * x := by
+  rcases h with rfl | rfl | rfl <;> exact ⟨rfl, rfl⟩
+
+/-- Generic form: `Σ_r χ_p(r) k(r, p) = Σ_{p ∤ b} k(b², p) + 2c₀`. -/
+theorem sumSQH (k : Nat → Nat → Int) (P : Nat) (hp : IsPrime (P + 1)) (h3 : 3 ≤ P + 1) (hH : HkH k (P + 1))
+    (hper : ∀ a c, k (a + (P + 1) * c) (P + 1) = k a (P + 1)) (c0 : Int) (hz : k 0 (P + 1) = c0)
+    (hz1 : k 0 1 = c0) :
+    CF.tcS (fun r => chiP (P + 1) r * k r (P + 1)) (P + 1) =
+      CF.tcS (fun b => uH (P + 1) b * k (b * b) (P + 1)) (P + 1) + 2 * c0 := by
+  have e1 : CF.tcS (fun b => uH (P + 1) b * k (b * b) (P + 1)) (P + 1) =
+      CF.tcS (fun b => (fun r => uH (P + 1) r * k r (P + 1)) ((b * b) % (P + 1))) (P + 1) :=
+    CF.tcS_congr _ fun b _ => by
+      show uH (P + 1) b * k (b * b) (P + 1) = uH (P + 1) ((b * b) % (P + 1)) * k ((b * b) % (P + 1)) (P + 1)
+      have hk : k (b * b) (P + 1) = k ((b * b) % (P + 1)) (P + 1) := by
+        conv_lhs => rw [← Nat.mod_add_div (b * b) (P + 1)]
+        exact hper _ _
+      rw [hk, uH_mod, uH_chi (P + 1) b, uH_chi (P + 1) (b * b), chiP_mulP hp h3, (chi_cubeH _ (chiP_valsP _ b)).2]
+  rw [e1.trans (fibH (fun b => (b * b) % (P + 1)) (fun r => uH (P + 1) r * k r (P + 1)) (P + 1) (P + 1)
+    (fun b _ => Nat.mod_lt _ (Nat.succ_pos P)))]
+  have e2 : CF.tcS (fun a => CF.tcS (fun b => if (b * b) % (P + 1) = a then 1 else 0) (P + 1) *
+      (uH (P + 1) a * k a (P + 1))) (P + 1) =
+      CF.tcS (fun a => uH (P + 1) a * k a (P + 1) + chiP (P + 1) a * k a (P + 1)) (P + 1) :=
+    CF.tcS_congr _ fun a ha => by
+      rw [← sqc_cntH _ _ (Nat.succ_pos P) ha]
+      have hl : chiP (P + 1) a = (CF.sqc (P + 1) a : Int) - 1 := chiP_legP hp h3 a
+      have hc := (chi_cubeH _ (chiP_valsP (P + 1) a)).1
+      rw [uH_chi]
+      generalize chiP (P + 1) a = x at hl hc
+      have hs : (CF.sqc (P + 1) a : Int) = x + 1 := by omega
+      rw [hs]
+      generalize k a (P + 1) = y
+      rw [show (x + 1) * (x * x * y) = (x * (x * x)) * y + x * x * y by ring, hc]
+      ring
+  rw [e2, CF.tcS_add, sum1uH k P hH c0 hz hz1]
+  omega
+
+/-- `Q_p = Σ_{p ∤ b} κ(4b²/p)`. -/
+def QH (p : Nat) : K41.GI := gsH (fun b => smulH (uH p b) (K41.kappa (b * b) p)) p
+
+/-- **The sum over squares**: `S_p = Q_p + 2` for every prime `p ≡ 3 (mod 4)`. -/
+theorem S_eq_Q {p : Nat} (hp : IsPrime p) (h3 : p % 4 = 3) : K41.S p = gaddH (QH p) (2, 0) := by
+  obtain ⟨P, rfl⟩ : ∃ P, p = P + 1 := ⟨p - 1, by have := hp.1; omega⟩
+  rw [S_tcSH, QH, gsH_tcS]
+  have e1 := sumSQH _ P hp (by omega) (hk1H hp h3) (kper1H P) 1
+    (congrArg Prod.fst (kappa_zeroH _ (Nat.succ_pos P))) (congrArg Prod.fst (kappa_zeroH _ Nat.one_pos))
+  have e2 := sumSQH _ P hp (by omega) (hk2H hp h3) (kper2H P) 0
+    (congrArg Prod.snd (kappa_zeroH _ (Nat.succ_pos P))) (congrArg Prod.snd (kappa_zeroH _ Nat.one_pos))
+  unfold gaddH
+  exact Prod.ext (e1.trans (by rfl)) (e2.trans (by rfl))
+
 
 end TDLean.Millennium.BSD.MCx
