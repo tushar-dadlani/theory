@@ -191,3 +191,30 @@ None of these targets is in a square class on any class mod 8, so **no single Wa
 6. *Equivalent rediscovery*: the loop found Tunnell in a basis we didn't give it (`r₃` instead of
    `x² + 2y² + 8z²`). Candidates should be reduced modulo the known linear relations among theta
    series before novelty is claimed.
+
+### Round 4: the 2-adic excess `v₂(S_n) − 2k` (`scripts/explore/sha2.py`)
+By BSD, for odd squarefree `n` with `k` prime factors and `S_n ≠ 0`, the excess `e(n) = v₂(S_n) − 2k`
+should be `v₂ |Ш(E_n)|`. The Tamagawa factors account for the `4^k`. Our rank-0 results use only
+`e = 0`, so this round asks what decides `e` beyond that. Data: odd squarefree `n ≡ 1, 3 (8)` below
+4000, and primes `p ≡ 1 (8)` below 20000.
+
+| `n mod 8` | Selmer rank `s` | `S = 0` | `e = 0` | `e = 2` | `e = 4` | `e = 6` |
+|---|---|---|---|---|---|---|
+| 1 | 0 | — | 126 | — | — | — |
+| 1 | 2 | 78 | — | 136 | 51 | 7 |
+| 1 | 4 | 2 | — | — | 1 | — |
+| 3 | 0 | — | 287 | — | — | — |
+| 3 | 2 | 47 | — | 54 | 17 | — |
+
+| # | finding | literature / status |
+|---|---|---|
+| D10 | `e(n)` is always even, and `e(n) ≥ s` whenever `S_n ≠ 0`; `s = 0 ⟹ e = 0` | consistent with `|Ш|` a square and `Ш[2] ≅ (ℤ/2)^s` for rank 0 (Cassels); `s = 0 ⟹ e = 0` is P2 |
+| D11 | **for primes `p ≡ 1 (8)`: `p ≠ x² + 32y²` ⟹ `e(p) = 2` exactly** (285/285 primes below 20000). Equivalent forms found in the data: `(2/p)₄ ≠ (−1)^{(p−1)/8}`; `p = a² + b²` with `a + b ≢ ±1 (8)` | **known**: `p = x² + 32y² ⟺ ((1+i)/p)₄ = 1`, and `((1+i)/p)₄ = −1` ⟹ `p` non-congruent (Bastien; Tunnell; Hemenway's `(a+b)² ≡ 9 (16)` form; see Evink, arXiv:2105.01450). `Ш[2^∞] ≅ (ℤ/2)²` is the Cassels-pairing (Li–Tian type) criterion. Rediscovered blind |
+| D12 | inside the branch `p = x² + 32y²`, the outcome (`S = 0` 27%, `e = 4` 50%, `e = 6` 21%, `e = 8` 1.5%) is **not** decided by `p mod 32`, by `(2/p)₈`, or by `x, y, a, b` mod 16 | consistent with the random-matrix (Swinnerton-Dyer / Kane / Smith) heuristics for 4-Selmer: the next level is "random". **Stop searching here** |
+| D13 | for `n = pq` with `s = 2`, single quartic-symbol conjunctions only cut sub-families (largest exact rule covers 33/232) | the uniform rule is a rank condition on a matrix of quartic symbols (Tian–Yuan–Zhang 2017; Smith). A data search for monomial rules is the wrong shape |
+
+**Next proving target suggested by D11.** In Lean, prove `v₂(S_p) = 4` for primes `p ≡ 1 (8)` with
+`p ≠ x² + 32y²`: a 2-adic congruence for the Birch sum, like `SN` mod 32 for pq. This gives
+`L(E_p, 1) ≠ 0`. With a second descent showing rank 0 (Bastien's argument, elementary but
+long), it would give **BSD for a family of primes with Selmer rank 2** (non-trivial `Ш`). That
+would be the first family where `Ш[2] ≠ 0`.
