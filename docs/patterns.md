@@ -150,3 +150,44 @@ parity; sums over squares `κ(4c·a²/n)` for `c = 1, 2, 3`; the Fricke-type pro
 3. *OEIS false positives*: sparse sequences (mostly zeros) match unrelated theta series on their first
    terms, so OEIS hits on sparse data are not evidence.
 4. *Domain matters*: Tunnell's formula only appears on squarefree `n`.
+
+### Round 3: generated ternary-form features (`scripts/explore/discover3.py`)
+**Features.** Theta counts `r_Q(n)` for every diagonal ternary form `Q = ax² + by² + cz²`, with
+`a ≤ b ≤ c` in `{1, 2, 3, 4, 6, 8, 12, 16, 24, 32}` and at least one coefficient odd. That gives 100
+forms with distinct counts on odd `n`, plus the base `{1, a_n, (a⋆μ)(n)}`.
+
+**Shapes.** Linear (≤ 2 features, or 2 base features + 1 form); `c·r_Q²`; and the Tunnell/Waldspurger
+shape `c₁r_{Q₁}² + c₂r_{Q₁}r_{Q₂} + c₃r_{Q₂}²`. The quadratic shape is tried only when the target
+passes a **square-class prefilter**: all nonzero values have the same sign and are rational squares of
+each other. Domains are odd squarefree `n` in one class mod 8, so the units are constant.
+Training uses `n < 350`, held-out data `350 ≤ n < 900`.
+
+| # | survivor | literature / status |
+|---|---|---|
+| D8 | `Σ (a/n)κ = (r₃(n)/6 − r_{1,2,32}(n))²` for `n ≡ 1 (8)` (real part) and `(r₃(n)/4 − r_{1,2,32}(n))²` for `n ≡ 3 (8)` (imaginary part); `0` for `n ≡ 5, 7 (8)` | **Tunnell again**, in a different but equivalent form: blind calibration with ~5000 quadratic candidates per domain |
+| D8′ | `#{x² + 2y² + 8z² = n} = r₃(n)/3` (`n ≡ 1 (8)`), `= r₃(n)/2` (`n ≡ 3 (8)`): checked on every odd `n < 3000` | elementary. Mod 8 forces the parity pattern of `(x, y, z)`, and `y ↦ 2w` gives `x² + 8w² + 8z²`, a rotation of `r₃` restricted to one odd coordinate |
+| D9 | `Im Σ κ(4a/n)κ(4a⁻¹/n) = 0` | elementary: conjugate, use `κ(−x) = conj κ(x)`, `(−a)⁻¹ = −a⁻¹`, and reindex `a ↦ n − a` |
+
+**Negative results.** No candidate fits any of these:
+- the twists `Σ χ(a)κ` for `χ = χ₋₄, χ₈, χ₋₈`;
+- `Σ a·κ`;
+- `Σ κ(4a²/n)`, `Σ κ(12a²/n)`;
+- `Re Σ κ(4a/n)κ(4a⁻¹/n)`.
+
+None of these targets is in a square class on any class mod 8, so **no single Waldspurger-type formula
+(a constant times a square) exists for them**. This tells us something:
+- **The χ-twists:** the weight `χ(a)` on `0 ≤ a < n` is not periodic mod `n`, so these sums are not
+  twisted `L`-values of a single form. They are incomplete sums, and no closed formula is expected.
+  **Retire them.**
+- **The sums over squares `Q_n`:** they are square-class on primes. For example `Im Q_p = 4·□` for
+  `p ≡ 3 (8)`, and on primes `p ≡ 5 (8)` with `p = x² + y²`, `x ≡ 3 (4)`, we get `Re Q_p = 2x − 1`. On
+  composite `n` the square class breaks, as P14 predicts: `Q_n` is a divisor sum of lifted `S_d`. So the
+  next shape to try for `Q_n` is `Σ_{d|n} (unit)·(Tunnell square of d)`, not a single square. This is
+  exactly the Hecke/`QN_eq` structure, so it is a calibration rather than a discovery target.
+
+**Lessons.**
+5. *The square-class prefilter* is the right gate for Waldspurger-shaped searches. It is cheap, it
+   kills ~95% of the targets before the quadratic search, and it explains *why* there is no formula.
+6. *Equivalent rediscovery*: the loop found Tunnell in a basis we didn't give it (`r₃` instead of
+   `x² + 2y² + 8z²`). Candidates should be reduced modulo the known linear relations among theta
+   series before novelty is claimed.
