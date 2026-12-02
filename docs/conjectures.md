@@ -12,7 +12,7 @@ Status values: `conjectured` → `tested` (held out) → `located` / `new?` → 
 
 | id | statement | evidence | literature | useful for | status |
 |---|---|---|---|---|---|
-| C1 (= D14) | prime `p ≡ 1 (8)`: `S_p ≡ 4·h(−4p) (mod 32)`; false mod 64 | trained `p < 3000`, held out on 240 primes `< 12000`, 0 failures | Zhao / Tian–Yuan–Zhang style; not located | with Barrucand–Cohn: `v₂(S_p) = 4` for `p ≠ x² + 32y²`, so `L(E_p,1) ≠ 0` | tested; **proving** (Barrucand–Cohn half with an agent) |
+| C1 (= D14) | prime `p ≡ 1 (8)`: `S_p ≡ 4·h(−4p) (mod 32)`; false mod 64 | trained `p < 3000`, held out on 240 primes `< 12000`, 0 failures | Zhao / Tian–Yuan–Zhang style; not located | with Barrucand–Cohn: `v₂(S_p) = 4` for `p ≠ x² + 32y²`, so `L(E_p,1) ≠ 0` | tested; **proving**: chain `C1 ⟹ Λ_p(1) ≠ 0` in Lean (`BSDpV2Chain`), Barrucand–Cohn for `p < 20000` (`ClassNoBC4`), `2 ∣ h(−4p)` uniform; C1 itself open |
 | C2 | `n = pq ≡ 1 (8)` (`p, q` odd primes): `S_n ≡ 4·h(−4n) (mod 32)` | 137 `n < 5000`, held out on the second half | not located | the same mechanism as C1, so a `pq` family with non-trivial `Ш[2]` | tested |
 | C3 | `n = pq ≡ 3 (8)`: `Im S_n ≡ 8·h(−n) (mod 32)` | 143 `n < 5000`, held out | not located | `pq ≡ 3 (8)` with Selmer rank 2 (D10 table: 54 with `e = 2`) | tested |
 | C4 | `n = pqr ≡ 1 (8)`: `S_n ≡ 8·h(−4n) (mod 128)` | 156 `n < 9000`, held out | not located | suggests a family `S_n ≡ c_k·h(−4n) (mod 2^{m_k})` | tested, weak (small primes only); `m_k` pattern unclear |
@@ -46,3 +46,16 @@ Status values: `conjectured` → `tested` (held out) → `located` / `new?` → 
   "congruence of periods" at the level of `Σ (a/p) κ`, **not** termwise. The termwise search with twisted
   Dedekind sums was inconclusive: the untwisted sum nearly separates every `(a, p)`, so it overfits, and my
   χ₋₄-twisted variants were degenerate.
+
+## Lean status of the C1 chain (2026-12-02)
+Everything below is choice-free and registered in `Audit/MillenniumV2`.
+- **`ClassNoBC1`:** `classNo N = h(−N)` by reduced forms. `classNo_four_p_even` (uniform): `2 ∣ h(−4p)` for primes
+  `p ≡ 1 (4)`. Inversion on reduced forms has exactly two boundary fixed points, `(1,0,p)` and `(2,2,(p+1)/2)`.
+- **`ClassNoBC2–4`:** Barrucand–Cohn by a sound Boolean checker, kernel-checked on `[0, 20000)`. That gives
+  `bc_lt_20000` and `four_dvd_lt_20000`. Note: `4 ∣ h(−4p)` is **false** for `p ≡ 5 (8)` (`h(−20) = 2`).
+- **`BSDpV2Chain`:** `S_mod32_of_C1`, `LamP_one_ne_of_C1` (uniform, given C1 and Barrucand–Cohn), and
+  `LamP_one_ne_of_C1_lt20000` (only C1 assumed).
+- **Remaining gaps:**
+  - (A) C1;
+  - uniform Barrucand–Cohn: reduction theory and composition, genus theory, then the quartic step;
+  - rank 0 (a second descent) to turn `Λ_p(1) ≠ 0` into BSD.
