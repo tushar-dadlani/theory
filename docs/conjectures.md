@@ -23,3 +23,14 @@ Status values: `conjectured` → `tested` (held out) → `located` / `new?` → 
   `p ≡ 3 (8)` method (`kap_mod4` table) cannot reach mod 32. Needed: the global correction term in `κ mod 8`,
   or the Hecke/class-number route. **Next generated target:** find `κ(4a/p) mod 8 − table` as a function
   of `(a, p)`, using Dedekind-sum or class-number-type features.
+- **C1, global-correction search (round 1): negative.** κ(4a/p) mod 8 is **not** determined by `(a, p) mod 16`
+  together with any one of:
+  - `(a/p)`;
+  - the Dedekind sums `12p·s(4a, p)` and `12p·s(a, p)` mod 8, 16 or 32, or `s(a*, p)`;
+  - the position `⌊4a/p⌋`, `⌊8a/p⌋` or `⌊16a/p⌋`.
+
+  The conflict counts fall only as fast as the partition gets finer (p < 400). **Read-out:** a termwise
+  formula for κ mod 8 is unlikely. The expected mechanism is an *Eisenstein congruence*: 32a2 ≡ an
+  Eisenstein series mod 2^k, so its modular symbols are congruent to generalised Dedekind sums **with
+  characters mod 4 and 8**, and only the *sum* `Σ (a/p) κ` needs to match. **Next generated target:**
+  fit `Σ_a (a/p) κ(4a/p) mod 32` against character-twisted Dedekind-sum totals, rather than κ termwise.
