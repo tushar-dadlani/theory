@@ -59,3 +59,24 @@ Everything below is choice-free and registered in `Audit/MillenniumV2`.
   - (A) C1;
   - uniform Barrucand–Cohn: reduction theory and composition, genus theory, then the quartic step;
   - rank 0 (a second descent) to turn `Λ_p(1) ≠ 0` into BSD.
+
+## What C1 is (2026-12-02): Tunnell mod 32
+For primes `p ≡ 1 (8)`, with `h = h(−4p)`, `A = #{x² + 2y² + 8z² = p}` and `B = #{x² + 2y² + 32z² = p}`:
+- `A = r₃(p)/3` (D8′, elementary), and `r₃(p) = 12h` (Gauss). So **`A = 4h`**: checked on all 556 primes `< 20000`.
+- Tunnell (D5): `S_p = (A − 2B)²/4`. Hence **`S_p = (2h − B)²`**: checked on the first 300 primes.
+- **C3′: `B ≡ h(−4p) (mod 8)`**: 556/556 primes `< 20000`. It is false mod 16 (277 failures).
+  This is a purely arithmetic statement about the form `x² + 2y² + 32z²` and the class number. It is not located
+  in the literature yet, and is genus-theory flavoured.
+- With `4 ∣ h`: `(2h − B)² ≡ 4h (mod 32) ⟺ B ≡ h (mod 8)`. So **C1 ⟺ Tunnell's formula (mod 32) + C3′**.
+
+**Consequence for the Lean route.** C1 is not cheaper than Tunnell unless "Tunnell mod 32" can be proved without
+Waldspurger. Possible ways to do that:
+- an Eisenstein congruence for the Birch sum itself (E1);
+- a Sturm-bound argument. This still needs `S_n` identified as a coefficient of a weight-3/2 form, i.e. the
+  Shimura/Waldspurger link that is blocker L4 in `docs/theta_correspondence_plan.md`.
+
+**Status:** the uniform `v₂(S_p) = 4` theorem is blocked by the same L4 as uniform nonvanishing. The bounded
+version is already available directly, since `S_p` can be computed.
+
+Rejected source: arXiv:1504.07507 (math.GM). It contains none of this 2-adic material and claims to settle the
+congruent number problem; do not cite it.
