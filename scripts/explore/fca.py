@@ -15,7 +15,7 @@ def closure(P):
     for a in P: e &= ext[a]
     return {a for a in attrs if e and e <= ext[a]}, e
 
-T = ['S=0', 'A=2B', 'Selmer=0', 'Selmer=2', 'v2(S)=2k', 'v2(S)>2k', '|S|=(A-2B)^2/4',
+T = ['S=0', 'A=2B', 'Selmer=0', 'Selmer=2', 'v2(S)=min', 'v2(S)>min', 'Tunnell',
      'odd(S) square', 'Iskra', 'root+', 'S real', 'S imag']
 cand = [a for a in attrs if not a.startswith('n%16')]
 g = defaultdict(list)
@@ -32,6 +32,12 @@ for t in T:
     for P, s in sorted(g[t], key=lambda x: -x[1])[:12]:
         print('     %-55s support %d' % (' & '.join(P) or '(always)', s))
 eq = lambda a, b: ext.get(a, set()) == ext.get(b, set())
-print('Selmer=0 <-> v2(S)=2k :', eq('Selmer=0', 'v2(S)=2k'))
-print('S=0 <-> A=2B          :', eq('S=0', 'A=2B'))
-print('v2(S)<2k occurrences  :', len(ext.get('v2(S)<2k', ())))
+print('Selmer=0 <-> v2(S)=min :', eq('Selmer=0', 'v2(S)=min'))
+print('S=0 <-> A=2B           :', eq('S=0', 'A=2B'))
+print('v2(S)<min occurrences  :', len(ext.get('v2(S)<min', ())))
+for par in ('odd n', 'even n'):
+    if par in ext:
+        E_ = ext[par]
+        print('[%s] %d objects; Selmer=0 <-> v2=min: %s; Tunnell always: %s' % (par, len(E_),
+              all(('Selmer=0' in objs[n]) == ('v2(S)=min' in objs[n]) for n in E_),
+              all('Tunnell' in objs[n] for n in E_)))

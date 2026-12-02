@@ -41,10 +41,11 @@ That is 2639 objects at first, more after the rerun. The rules below have no cou
 | P18 | **linear formula for `c(n)`** (Shintani cycle integrals): `c(n)` is a signed sum of κ values `r_Q = κ(2(t − bu)/(au))` over `Γ₀(32)`-classes of forms `[a, b, c]`, `128 \| a`, of discriminant `16nm` (`m = 1, 3`), selected by the genus character `χ_{−4n}` and `c mod 4` (see `docs/theta_correspondence_plan.md`) | fitted on 238 `n`, then exact on 203 fresh `n` | new (numerical); proof needs an indefinite theta transformation + weight-3/2 Sturm bound |
 | P19 | even `n`: `S_{2p} = 16·k²`, `k` odd, for all 110 primes `p ≡ 5 (8)` below 3000; `S_{2pq} = 64·k²`, `k` odd (91 pairs, `pq < 6000`); `p ≡ 3, 7 (8)` give 0 | 201 | the same shape as P7 with `4^k` replaced by `4^{k+1}`; from the even-`n` agent (`BSDeBirch2`: `S = Σ_{a<8m} χ₈χ_m(a)κ(4a/8m)`) |
 | P20 | **Tunnell for even `n = 2m`**: `\|S_{2m}\| = (A − 2B)²` with `A = #{x²+4y²+8z² = m}`, `B = #{x²+4y²+32z² = m}` (`S_{2m}` real); both 0 for `m ≡ 3, 7 (8)` | all 244 odd squarefree `m < 600` | Tunnell's even-`n` formula, in the even-`n` Birch normalisation (no ¼, unlike P1) |
+| P21 | **even `n` obeys the same laws**: with Monsky's even matrix `[[D₂, A+D₂], [Aᵀ+D₂, D₋₁]]` (the only candidate tested that satisfies 2-Selmer parity on all 609 `m < 1500`), for `n = 2m`: `s(n) = 0 ⟺ v₂(S_{2m}) = 2k + 2`; never below; `s(n) = 2 ⇒ S = 0` or `v₂ > 2k + 2`; `s(n)` odd `⟺ n ≡ 6, 14 (16)` `⇒ S = 0`; all primes `≡ 5 (8)` (the `2p`, `2pq`, … family) `⇒ s(n) = 0` | 610 even `n` (and the 1452 odd `n` again) | the 2-part of BSD for even `n`; the uniform target for the even families is `S_{2m}/4^{k+1}` odd |
 
 ## What follows
 
-**The uniform target.** By P3 and P7, BSD for every family of products of primes ≡ 3 (mod 8) with
+**The uniform target.** (For even `n` see P21: the same statement with `4^{k+1}`.) By P3 and P7, BSD for every family of products of primes ≡ 3 (mod 8) with
 `s(n) = 0` reduces to a single parity statement: **`S_n / 4^k` is odd** (equivalently `v₂(A − 2B) = k + 1`).
 For `k = 1` this is the proved `S_p ≡ 4i (mod 8)`. For `k = 2` it is `S_pq ≡ 16 (mod 32)`, the step that
 blocked a uniform `BSD_Epq`.

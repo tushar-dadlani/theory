@@ -6,6 +6,6 @@ targets for the Lean provers. Findings and their status are recorded in `docs/pa
 | script | what it does | typical run |
 |---|---|---|
 | `arith.py` | Birch sum `S(n)` (same κ recursion as Lean `K41.S` / `KN.SN`), Tunnell counts, Monsky Selmer rank, Iskra test | library |
-| `table.py` | object/attribute table: all odd squarefree `n < N` + products of primes ≡ 3 (mod 8) below `M` | `python3 table.py 6000 120000 fca.json` (≈ 7 min) |
+| `table.py` | object/attribute table: all odd squarefree `n < N` + products of primes ≡ 3 (mod 8) below `M` | `python3 table.py 6000 120000 fca.json` (≈ 7 min; add a 4th argument E for even n = 2m, m < E) |
 | `fca.py` | exact implications with minimal premises (≤ 2 attributes) | `python3 fca.py fca.json` |
 | `classes.py` | class sums by Legendre vector; the pq reduction | `python3 classes.py` (≈ 1 min) |

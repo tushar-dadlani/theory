@@ -84,6 +84,40 @@ def selmer(ps):
           for i in range(k)]
     return 2*k - rankF2(M)
 
+def selmer_even(ps):
+    """2-Selmer rank of E_{2m}, m = prod ps odd: Monsky's even matrix [[D2, A+D2], [A^T+D2, D-1]]
+    (the unique candidate among those tested that satisfies 2-Selmer parity on all odd squarefree m < 1500)."""
+    k = len(ps)
+    A = [[int(i != j and leg(ps[j], ps[i]) == -1) for j in range(k)] for i in range(k)]
+    for i in range(k): A[i][i] = sum(A[i]) % 2
+    d2 = [int(leg(2, p) == -1) for p in ps]; d1 = [int(leg(-1, p) == -1) for p in ps]
+    M = [[(i == j)*d2[i] for j in range(k)] + [(A[i][j] + (i == j)*d2[i]) % 2 for j in range(k)]
+         for i in range(k)]
+    M += [[(A[j][i] + (i == j)*d2[i]) % 2 for j in range(k)] + [(i == j)*d1[i] for j in range(k)]
+          for i in range(k)]
+    return 2*k - rankF2(M)
+
+def S_even(m):
+    """Birch sum of E_{2m} in the even-n normalisation (BSDeBirch2): sum_{a<8m} chi_8(a) (a/m) kappa(4a/8m)."""
+    s = [0, 0]
+    for a in range(1, 8*m, 2):
+        j = jacobi(a, m) if m > 1 else 1
+        if j == 0: continue
+        c8 = 1 if a % 8 in (1, 7) else -1
+        c = kap(4*a, 8*m); s[0] += c8*j*c[0]; s[1] += c8*j*c[1]
+    return tuple(s)
+
+def tunnell_even(m):
+    """Tunnell's counts for n = 2m: A = #{x^2+4y^2+8z^2 = m}, B = #{x^2+4y^2+32z^2 = m}."""
+    A = B = 0
+    for x in range(-math.isqrt(m), math.isqrt(m) + 1):
+        for y in range(-math.isqrt(m // 4), math.isqrt(m // 4) + 1):
+            r = m - x*x - 4*y*y
+            if r < 0: continue
+            if r % 8 == 0 and 8*math.isqrt(r // 8)**2 == r: A += 1 if r == 0 else 2
+            if r % 32 == 0 and 32*math.isqrt(r // 32)**2 == r: B += 1 if r == 0 else 2
+    return A, B
+
 def iskra(ps):
     return all(p % 8 == 3 for p in ps) and any(
         all(leg(o[j], o[i]) == -1 for i in range(len(o)) for j in range(i))
