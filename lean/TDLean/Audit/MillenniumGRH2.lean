@@ -2,9 +2,12 @@
   TDLean.Audit.MillenniumGRH2 -- axiom guards for **GRH for `L(E_3, s)`, counting** (`Millennium/GRHp3Trunc2G`,
   `GRHp3Eval2G`, `GRHp3ModelG`, `GRHp3PolyG`, `GRHp3SymG`, `GRHp3ACountG`): the truncation and the midpoint-rule
   errors for `Re v ≤ 2`, the polynomial model of `Λ_3` on a disc, half-plane tiles, the boundary data of the counting
-  rectangle, and the first rung: no zero of `Λ(E_3, w)` with `1/4 ≤ Re w ≤ 7/4`, `|Im w| ≤ 1`.
+  rectangle, the first rung (no zero of `Λ(E_3, w)` with `1/4 ≤ Re w ≤ 7/4`, `|Im w| ≤ 1`), and the count to height
+  7.3 (`GRHp3BTilesG`, `GRHp3BCountG`): winding number 10, every zero with `1/4 ≤ Re w ≤ 7/4`, `|Im w| ≤ 73/10` on
+  `Re w = 1`, all simple.
 -/
 import TDLean.Millennium.GRHp3ACountG
+import TDLean.Millennium.GRHp3BCountG
 
 /-- info: 'TDLean.Millennium.BSD.MCx.IvP3_trunc2G' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -129,3 +132,51 @@ import TDLean.Millennium.GRHp3ACountG
 /-- info: 'TDLean.Millennium.BSD.MCx.E3_nozero_lowG' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.MCx.E3_nozero_lowG
+
+/-- info: 'TDLean.Millennium.BSD.MCx.lmodB0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.lmodB0
+
+/-- info: 'TDLean.Millennium.BSD.MCx.lmodB1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.lmodB1
+
+/-- info: 'TDLean.Millennium.BSD.MCx.lmodB2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.lmodB2
+
+/-- info: 'TDLean.Millennium.BSD.MCx.bdB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.bdB
+
+/-- info: 'TDLean.Millennium.BSD.MCx.windB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.windB
+
+/-- info: 'TDLean.Millennium.BSD.MCx.cdB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.cdB
+
+/-- info: 'TDLean.Millennium.BSD.MCx.RF3_eqv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.RF3_eqv
+
+/-- info: 'TDLean.Millennium.BSD.MCx.sampB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.sampB
+
+/-- info: 'TDLean.Millennium.BSD.MCx.stB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.stB
+
+/-- info: 'TDLean.Millennium.BSD.MCx.E3_all_listedG' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.E3_all_listedG
+
+/-- info: 'TDLean.Millennium.BSD.MCx.E3_all_simpleG' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.E3_all_simpleG
+
+/-- info: 'TDLean.Millennium.BSD.MCx.E3_grh_uptoG' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.MCx.E3_grh_uptoG

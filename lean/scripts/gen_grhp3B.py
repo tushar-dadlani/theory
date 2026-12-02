@@ -312,7 +312,7 @@ end TDLean.Millennium.BSD.MCx
 w('GRHp3BTilesG', s)
 print('tiles module written')
 signs = ['pos', 'neg', 'pos', 'neg', 'pos', 'neg']   # gb0 … gb5
-mB = 1500
+mB = 2000
 pts = []
 for i in reversed(range(1, 6)):
     pts.append((f'-(gb{i} + gb{i})', signs[i], i, True))
@@ -360,9 +360,16 @@ open TDLean.PureReal (Sg SV.V SV.cnt)
 set_option linter.style.longLine false
 
 /-- `F(1/4 + i(b + b)/2) = Λ_3(1 + ib)`. -/
-theorem RF3_eqv (b : Q) : R.Eqv (RF3 (R.ofQ (b + b))) (LamP 3 1 (cP 3) c3S (wPG (R.ofQ b))).re :=
-  R.eqv_trans (FG_line _).1 (LamP3_resp ⟨R.eqv_refl _, RE.eqv [] (e1 := .mul (.const (invSucc 1)) (.const (b + b)))
-    (e2 := .const b) fun _ => by qrcG⟩).1
+theorem RF3_eqv (b : Q) : R.Eqv (RF3 (R.ofQ (b + b))) (LamP 3 1 (cP 3) c3S (wPG (R.ofQ b))).re := by
+  have hq : Q.Eqv (invSucc 1 * (b + b)) b := by
+    unfold Q.Eqv invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+  have hi : R.Eqv (R.ofQ (invSucc 1) * R.ofQ (b + b)) (R.ofQ b) :=
+    R.eqv_trans (RE.eqv [] (e1 := .mul (.const (invSucc 1)) (.const (b + b))) (e2 := .const (invSucc 1 * (b + b)))
+      fun _ => Q.eqv_refl _) (R.ofQ_eqv hq)
+  have hw : Eqv (wPG (R.ofQ (invSucc 1) * R.ofQ (b + b))) (wPG (R.ofQ b)) := ⟨R.eqv_refl _, hi⟩
+  have h1 : Eqv (FG (wLine (R.ofQ (b + b)))) (LamP 3 1 (cP 3) c3S (wPG (R.ofQ (invSucc 1) * R.ofQ (b + b)))) :=
+    FG_line _
+  exact R.eqv_trans h1.1 (LamP3_resp hw).1
 
 /-- **`Λ_3(1 − it/2) = Λ_3(1 + it/2)`.** -/
 theorem RF3_neg (t : R) : R.Eqv (RF3 (-t)) (RF3 t) := by
@@ -377,7 +384,7 @@ theorem RF3_negQ (x : Q) : R.Eqv (RF3 (R.ofQ (-x))) (RF3 (R.ofQ x)) := by
       (e2 := .mul (.const (invSucc 1)) (.neg (.const x))) fun v => by qrcG⟩
   exact R.eqv_trans (FG_resp e).1 (RF3_neg _)
 
-/-- The precision of the signs: `1/1501`. -/
+/-- The precision of the signs: `1/2001`. -/
 abbrev mB : Nat := ''' + str(mB) + '''
 
 theorem fposB {x lo : Q} (hlo : R.Le (R.ofQ lo) (LamP 3 1 (cP 3) c3S (wPG (R.ofQ x))).re)
