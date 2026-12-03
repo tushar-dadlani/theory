@@ -82,6 +82,10 @@ version is already available directly, since `S_p` can be computed.
 `v₂(S_p) = 4 ⟺ p ≠ x² + 32y²` for primes `p ≡ 1 (8)`, by Hecke's Eisenstein formula over ℤ[i] and 2-integrality of
 division values, with no Waldspurger. The reduction is checked numerically on all 1029 such primes below 40000.
 See `docs/l4_scoping.md`.
+**Probe (2026-12-03, `l4_scoping.md` §7):** the half-digit (I2) follows from μ₄-orbit sums and an elementary lemma on odd
+torsion of `y² = x³ − x`, which also gives `v₂(S_p) ≥ 4` for all `p ≡ 1 (8)`. But (I1) needs the full partial trace and is
+**equivalent to T1** for `p ≠ x² + 32y²`, so route Z does not yet bound T1. The missing digit is Zhao 2001's actual argument
+(paywalled, unread).
 
 Rejected source: arXiv:1504.07507 (math.GM). It contains none of this 2-adic material and claims to settle the
 congruent number problem; do not cite it.

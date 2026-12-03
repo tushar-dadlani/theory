@@ -317,3 +317,180 @@ as a parameter.
   distribution part: https://arxiv.org/abs/1511.03813.
 - Kezuka and Kezuka–Li (Doc. Math. 25 (2020) 2115–2147) generalise Zhao's method 3-adically. Not used
   here.
+
+## 7. Integrality probe (2026-12-03)
+
+**Question (§5).** Is the 2-integrality behind (I1)/(I2) *termwise* (single Eisenstein values, or sums
+over a small explicit orbit), or does it only appear for the full partial trace? This decides whether
+Z2/Z3 need the CM main theorem.
+
+**Verdict.**
+
+- **(I2): small group.** The sums over `μ₄`-orbits already satisfy the bound. The reason is an elementary
+  lemma about odd-order torsion on `y² = x³ − x` (Lemma A below), which needs no Galois theory.
+- **(I1): full partial trace only.** Singletons, `±` pairs, `μ₄`-orbits, `μ₄ × μ₄`, complex-conjugate
+  pairs, and `H ∩ D` (with `D` the decomposition group at 2) all fail. In the case that matters
+  (`δ = 1`), no proper subgroup of `H` works in general.
+- **(I1) is not an independent input in the `δ = 1` case.** Given (I2) and (L), we have
+  `Y₁ ≡ S_p − 16 (mod 32·O_J)`, so for `δ = 1` primes (I1) is *equivalent* to (T1). The reduction in §2.2
+  is therefore a reformulation, not a decomposition into easier pieces.
+- **The claim that CKLZ-style termwise integrality transfers is false here** (§2.1 item 3, §2.1(c)). Every
+  single term has `ord₂ = −1/2` exactly. *numerical, all conjugates, 9 primes.*
+
+### 7.1 Method: exact, not PSLQ
+
+`mpmath` is not installed and `pip` is unavailable, so the probe uses no transcendental numerics. All of
+the following identities are algebraic:
+
+- `E(u+v) = E(u) + E(v) + slope(u,v)` for `E = E₁*(·, ϖℤ[i])` on the model `y² = x³ − x`;
+- `E([i]u) = −iE(u)`;
+- `E(−u) = −E(u)`;
+- `E(u₂) = (1+i)/2` for `u₂ = ϖ/(2+2i) = (i, 1−i)`, a `K`-rational point.
+
+So every value `e(β) = E₁*(β/g)/ϖ` can be computed exactly in `𝔽_l`:
+
+- the primes are `l = N(λ)`, `λ ≡ 1 (mod 4p)`, so `E[p] ⊂ E(𝔽_l)`;
+- both embeddings `i ↦ ±r` are used.
+
+The `K`-conjugates of a coset sum `s_{γA} = Σ_{β∈γA} e(β)` are the other coset sums. The probe recovers
+the characteristic polynomial over `ℚ(i)` by CRT and rational reconstruction (checked against a fresh
+prime) and reads off the minimal valuation over all conjugates from the Newton polygon.
+
+Cross-checks:
+
+- The `s_H` characteristic polynomial reproduces the analytic `Y₁` of §2.2 for `p = 17, 41, 73` (roots
+  agree to `10⁻⁶`).
+- `s_{H′}` reproduces `λ_π` (for example `λ₁₇ = ±4i`).
+- The `μ₄`-orbit formula below was checked pointwise mod `l`.
+
+Normalisation: `Y₁ = (16√p/g)·s_H` and `Y′ = (8√π/g′)·s_{H′}`. So **(I1) ⟺ `ord₂ s_H ≥ 5/2`** and
+**(I2) ⟺ `ord₂ s_{H′} ≥ 1`**.
+
+### 7.2 Evidence (minimal `ord₂` over all conjugates; `D = ⟨i, 1+i⟩ ⊂ (O/p)ˣ`)
+
+All entries are *numerical, exact*. Each `s_A` column means the coset sums of the subgroup `A`. "—" means
+not computed (the characteristic-polynomial degree was too large).
+
+| p | δ | \|D\| | single | ± | μ₄ | μ₄² | H∩D | D | **s_H** (≥5/2) | π-level μ₄ (≥1) | s_{H′} |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 17 | 1 | 32 | −1/2 | 1/2 | 1 | 3/2 | 3/2 | 5/2 | 7/2 | 1 | 3/2 |
+| 41 | 0 | 80 | −1/2 | 1/2 | 1 | 3/2 | 5/2 | 5/2 | 5/2 | 1 | 1 |
+| 73 | 1 | 72 | — | — | — | 3/2 | 1 | **3/2** | 5/2 | 1 | 1 |
+| 89 | 1 | 88 | — | — | — | 3/2 | 1 | **3/2** | 5/2 | 1 | 1 |
+| 97 | 1 | 192 | — | — | — | 3/2 | 3/2 | 5/2 | 7/2 | 1 | 3/2 |
+| 113 | 0 | 112 | — | — | — | 3/2 | 5/2 | 5/2 | 7/2 | 1 | 2 |
+| 137 | 0 | 272 | — | — | — | 3/2 | 5/2 | 5/2 | 5/2 | 1 | 1 |
+| 193 | 1 | 384 | — | — | — | 3/2 | 3/2 | 5/2 | 7/2 | 1 | 3/2 |
+| 233 | 1 | 232 | — | — | — | 3/2 | 1 | **3/2** | 5/2 | 1 | 1 |
+
+- **Singletons at the π-level** are also exactly `−1/2` for all nine primes.
+- **Complex-conjugate pairs** (`p = 17`, all pair families `{β, βδ}` with `δ` of norm 1) give at most `5/8`.
+- **Subgroup lattice** (`probe_lattice.py`): for each prime, which subgroups `A ⊆ H` reach `5/2`?
+  - `p = 17`: all 83 subgroups of `(O/p)ˣ` were tested. Only `H` reaches `5/2`. The two order-32 groups
+    that also reach it (`D` and one other) are not inside `H`.
+  - `p = 41, 113, 137` (`δ = 0`): the minimal ones contain `D`, and `D ⊆ H`.
+  - `p = 89` (`δ = 1`): only `H`.
+  - `p = 73, 97` (`δ = 1`): one subgroup of index 3 in `H`, plus `H` itself.
+- **Fact:** `D ⊆ H ⟺ (1+i | π)₂ = 1 ⟺ δ = 0`. *proved:* `(1+i)² = 2i`, and the symbol is `(2/p)₄·i^{(p−1)/4}`.
+- **The `D`-cosets are local traces** (`D` = the decomposition group at 2; *literature, standard reciprocity,
+  not verified*). They reach `5/2` exactly when `v₂(|D|/4) ≥ 2` (observed; 73, 89 and 233 fail).
+  - So for `δ = 0` (I1) follows from local traces. For `δ = 1`, `D ⊄ H` and nothing local suffices.
+- **Full trace** (elementary): `s_all = N(π−1)·(1+i)/2`, by the distribution relation, since `p, π, π̄ ≡ 1
+  (mod 2+2i)`. It matches the table: `7/2` for `δ = 1`, and `9/2` or `13/2` for `δ = 0`.
+
+### 7.3 The lemma for (I2) (termwise after `μ₄`)
+
+**Lemma A.** Let `F ⊇ ℚ(i)` be a field with a valuation `v`, `v(2) > 0`. Let `P ≠ O` be a point of odd
+order on `y² = x³ − x`. Then
+
+    v(x) = 0,      v(x² − 1) = v(2),      v(x² + 1) = 3v(2)/2.
+
+*numerical:* every conjugate, for all 9 primes. Finer: `v(x ∓ 1) = v(y) = v(2)/2` and `v(x ∓ i) = 3v(2)/4`.
+
+*Proof sketch* (verified on paper, not in Lean):
+
+1. Doubling gives `x(2P) = (x²+1)²/(4x(x²−1))`.
+2. If `v(x) < 0`, then `v(x(2P)) = v(x) − 2v(2) < v(x)`. But `P ↦ 2P` permutes the finitely many points
+   `2ᵏP`, so it cannot strictly decrease `v(x)` forever. Contradiction.
+3. If `v(x) > 0`, then `v(x(2P)) < 0`, which contradicts step 2 for `2P`.
+4. From `x((1+i)P) = (x²−1)/(2ix)`, a unit by steps 2–3, we get `v(x²−1) = v(2)`.
+5. Then `x(2P)` being a unit gives `2v(x²+1) = 3v(2)`.
+
+No formal groups, division polynomials or Galois theory are used.
+
+**`μ₄`-orbit identity** (algebraic, from the addition law and `E(u₂) = (1+i)/2`). For odd-order `w`:
+
+    e(β) + e(−β) = (1+i)(x_w + i)/(x_w − i),
+    Σ_{ζ∈μ₄} E(u₂ + [ζ]w) = 2(1+i)(x_w² − 1)/(x_w² + 1),    of ord₂ exactly 1 by Lemma A.
+
+Here `ζ` acts on the odd part only.
+
+**Consequences:**
+
+- `μ₄ ⊆ H′` (because `p ≡ 1 (8)`), so `ord₂ s_{H′} ≥ 1`. That is (I2), at every place at once, so no
+  conjugation argument is needed.
+- The same bound gives `ord₂ Y₁ ≥ 7/2`. With the Euler terms (which need only `ord λ ≥ 2`, not
+  `λ ∈ ℤ[i]`), this gives **`v₂(S_p) ≥ 4` for all `p ≡ 1 (8)`**: the lowest-power half.
+- Exactly the last factor of 2 is missing for (T1).
+- **Equivalent form of (I1):** `T_H = Σ_{w∈H·P₀/μ₄} 1/(x_w² + 1)` is 2-integral, while each term has
+  `ord −3/2`. The terms `u_w = (1+i)³/(x_w²+1)` satisfy `u_w ≡ 1 (mod 1+i)` exactly. So the second and
+  third 2-adic digits are residue-field data, and only global structure over `H` controls their sum.
+
+Size: Lemma A plus the identity is about 0.4–0.8 kloc of Lean. It is pure field and valuation algebra:
+`field_simp` / `linear_combination` on the curve formulas.
+
+### 7.4 What (I1) would need (`δ = 1`)
+
+1. **Galois structure.**
+   - The `H`-coset sums are the `J`-conjugates, with `J = K(√π, √π̄)`.
+   - The map `Gal(K(E[p])/K) ↪ (O/p)ˣ` is elementary: Galois commutes with `[i]`.
+   - Knowing that `s_H ∈ J`, and that `J_w = K_v(√π)` is the unramified quadratic extension when
+     `δ = 1`, needs the quadratic subfields of `K(E[π])`. That is Shimura reciprocity for `√π`, or a
+     Kummer plus ramification argument (*unverified* which is cheaper).
+2. **The integrality itself.**
+   - Writing `2s_H = s_{HD} + (s_{χ_π} + s_{χ_π̄})/2` (local traces plus `λ`-terms) gives only `ord s_H ≥ 3/2`.
+   - The missing congruence is (T1) itself.
+   - The resolvent form `T_H = −F_H′(−1)/F_H(−1)`, with `F_H` the `H`-period factor of the `x²`-division
+     polynomial over `J`, restates the problem. It is not uniform in `p`.
+   - **No finite workaround was found.** Zhao 2001's actual argument for the "second-lowest digit" (some
+     global count over `H`) remains the missing mathematics.
+
+### 7.5 Bad reduction at 2 versus CKLZ (where the corrections enter)
+
+- (a) `ψ` has conductor `(1+i)³`, so every term carries the `K`-rational 2-part `u₂` with
+  `E(u₂) = (1+i)/2`, and `ord = −1/2`.
+- (b) All odd-order torsion reduces to the cusp `(1, 0)` of `y′² = x³ + x (mod 1+i)`. The chord
+  denominators `x_P − x_Q` are non-units, so CKLZ's "all `℘`-values integral, hence termwise" fails.
+- (c) The correction is wild inertia `μ₄`, a gain of exactly `3/2` (Lemma A). Locally, Frobenius gives a
+  further gain only when `v₂(|D|/4) ≥ 2`.
+- (d) There is no Euler factor at 2, since `ψ` is ramified there. The constant `16√p/g` contributes
+  `2^{5/2}`.
+
+### 7.6 Revised Lean picture
+
+| piece | estimate | status |
+|---|---|---|
+| Z0 (L) | 0.3–0.8 kloc | unchanged |
+| Lemma A plus the `μ₄` identity | 0.4–0.8 kloc | **elementary, recommended first** |
+| Z1 plus the algebraic `E₁*` calculus | 5–10 kloc | analytic; gives (I2) and `v₂(S_p) ≥ 4` |
+| `λ_π ∈ ℤ[i]`, needed by (L) | 1–3 kloc | reciprocity for `√π`, or Kummer theory |
+| **(I1) for `δ = 1`** | **no estimate** | equivalent to (T1); mathematics not identified |
+
+Route Z does **not** currently bound (T1). The 12–30 kloc range assumed a classical integrality lemma
+that the probe shows does not exist in termwise or small-group form.
+
+**Next steps:**
+
+- Obtain Zhao 2001 (MPCPS 131) and check how it gets `Ψ₊₊` modulo the next power.
+- Only then commit to Z1.
+
+**First Lean module:** `LemniscateOddTorsion` (Lemma A plus the orbit identity). It is cheap, self-contained,
+and needed in any variant.
+
+### 7.7 Scripts (new)
+
+| file | content |
+|---|---|
+| `probe_modl.py` | exact library: `e(β)` mod split primes, coset families, CRT over `ℚ(i)`, Newton slopes. Self-test: `python3 probe_modl.py P` |
+| `probe_run.py` | the §7.2 table: `python3 probe_run.py P1 P2 … [--maxsmall N]` |
+| `probe_lattice.py` | subgroup lattice: `python3 probe_lattice.py P [H|all]` |
