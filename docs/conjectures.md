@@ -78,5 +78,10 @@ Waldspurger. Possible ways to do that:
 **Status:** the uniform `v₂(S_p) = 4` theorem is blocked by the same L4 as uniform nonvanishing. The bounded
 version is already available directly, since `S_p` can be computed.
 
+**Update (2026-12-03): a route around L4.** Zhao's 2001 "second lowest 2-power" theorem gives exactly
+`v₂(S_p) = 4 ⟺ p ≠ x² + 32y²` for primes `p ≡ 1 (8)`, by Hecke's Eisenstein formula over ℤ[i] and 2-integrality of
+division values, with no Waldspurger. The reduction is checked numerically on all 1029 such primes below 40000.
+See `docs/l4_scoping.md`.
+
 Rejected source: arXiv:1504.07507 (math.GM). It contains none of this 2-adic material and claims to settle the
 congruent number problem; do not cite it.
