@@ -10,6 +10,5 @@ They were written by agents during the runs for p ≤ 293 and are kept here so t
 | `gen3.py`, `gen3_files.py` | the same for `BSDp5Gen3` (used for p = 61, 101) |
 | `gen_br.py` | emit the classical bridge from a rational point: `python3 gen_br.py <p> <x> <y> '<file list>' <bound>`; asserts the point is on the curve |
 
-**Open:** for p = 173, 197, 269, 277, 293 the choice-free certificates (`BSDp5E<p>b`) are in the repo. Only the bridge is
-missing, because no rational point is known yet. `scripts/explore/ep_points.py` and `ep_points_sieve.py` found nothing
-up to their bounds (conic parameters ≤ 1500). The next step is a Heegner-point computation.
+**Points:** small generators come from `scripts/explore/ep_points.py`. For large ones (p = 173, 197, 269, 277, 293), use
+`scripts/explore/heegner_ep.py`: twisted Heegner points on X₀(32) at discriminant −3p, about 0.15 s per prime.
