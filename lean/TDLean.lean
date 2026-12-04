@@ -5606,3 +5606,5 @@ import TDLean.Millennium.MonomialSpan
 import TDLean.Millennium.V5Assembly
 import TDLean.Millennium.V5BirchSum
 import TDLean.Millennium.HeckeC5Split
+import TDLean.Millennium.QRChoiceFree
+import TDLean.Millennium.QRChoiceFreeC5
