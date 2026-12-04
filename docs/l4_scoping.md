@@ -484,6 +484,8 @@ that the probe shows does not exist in termwise or small-group form.
 - Obtain Zhao 2001 (MPCPS 131) and check how it gets `Ψ₊₊` modulo the next power.
 - Only then commit to Z1.
 
+**Hecke step scoped (2026-12-04, `docs/hecke_scoping.md`):** κ satisfies an exact termwise finite identity with E₁* at torsion points of ℂ/ℤ[i] (checked exactly for every odd n < 400), so Hecke's formula for S_p needs no L-functions. The recommended route C goes through `cuspP` (5–10 kloc). A new gap V (2–5 kloc) is a concrete 2-adic setting for Lemma A.
+
 **Done (2026-12-04):** `Millennium/LemniscateOddTorsion.lean` proves Lemma A, the finer valuations and the `μ₄` corollary, choice-free. Odd order is taken as a periodic doubling orbit.
 
 **First Lean module (as planned):** `LemniscateOddTorsion` (Lemma A plus the orbit identity). It is cheap, self-contained,
