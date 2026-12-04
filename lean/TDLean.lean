@@ -5602,3 +5602,4 @@ import TDLean.Millennium.LocalNakayama
 import TDLean.Millennium.LemniscateIntegral
 import TDLean.Millennium.LemniscateIntegralMu4
 import TDLean.Constructive.CxQ
+import TDLean.Millennium.MonomialSpan
