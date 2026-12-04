@@ -5603,3 +5603,5 @@ import TDLean.Millennium.LemniscateIntegral
 import TDLean.Millennium.LemniscateIntegralMu4
 import TDLean.Constructive.CxQ
 import TDLean.Millennium.MonomialSpan
+import TDLean.Millennium.V5Assembly
+import TDLean.Millennium.V5BirchSum
