@@ -5596,3 +5596,5 @@ import TDLean.Audit.BridgeBSDp5E269
 import TDLean.Audit.BridgeBSDp5E277
 import TDLean.Audit.BridgeBSDp5E293
 import TDLean.Millennium.LemniscateOddTorsion
+import TDLean.Millennium.HeckeC4Cocycle
+import TDLean.Millennium.HeckeC4
