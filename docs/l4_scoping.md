@@ -484,7 +484,9 @@ that the probe shows does not exist in termwise or small-group form.
 - Obtain Zhao 2001 (MPCPS 131) and check how it gets `Ψ₊₊` modulo the next power.
 - Only then commit to Z1.
 
-**First Lean module:** `LemniscateOddTorsion` (Lemma A plus the orbit identity). It is cheap, self-contained,
+**Done (2026-12-04):** `Millennium/LemniscateOddTorsion.lean` proves Lemma A, the finer valuations and the `μ₄` corollary, choice-free. Odd order is taken as a periodic doubling orbit.
+
+**First Lean module (as planned):** `LemniscateOddTorsion` (Lemma A plus the orbit identity). It is cheap, self-contained,
 and needed in any variant.
 
 ### 7.7 Scripts (new)
