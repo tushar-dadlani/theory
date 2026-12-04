@@ -4,6 +4,8 @@
 written and no Lean build was run. The tags are those of `docs/l4_scoping.md`: *literature*,
 *numerical* (with range), *unverified*. Scripts: `scripts/explore/hecke/` (§6).
 
+**Gap V scoped (2026-12-04, `docs/v_scoping.md`):** drop valuations. Use integrality from the doubling recursion (Φ_k has odd leading coefficient and constant term 1), then a local Nakayama-style elimination in `Cx`. About 1.2–2.4 kloc at low-medium risk; the next Lean step is `LocalNakayama`.
+
 ## 0. Summary
 
 - **A termwise finite identity exists, and it is exact.** For every rational `x = P/Q`,
