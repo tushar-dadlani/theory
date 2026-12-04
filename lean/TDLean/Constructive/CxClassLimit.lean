@@ -33,9 +33,9 @@
   The dual side is `Σ_{λ} λ e(⟨λ, β/g⟩)-type phases × e^{−π|λ|²…}`; its `λ = 0` term vanishes because
   `Ocl41 P 0 = 0` (`Cx.Ocl_zeroP`).
 
-  What remains for C2 (docs/c13_scoping.md §3.2): the class sums `Cls g β t` as lattice series with the
-  non-product weight `1/ᾱ`, the termwise integration `Cls(t) = π ∫_t^∞ Θ`, the tail bound and the class limit
-  `Lg`. See `CxClassLimit2` and the module docstring there for the status.
+  Continued in `CxClassLimit2` (lattice class sums, `Θ` as a lattice series), `CxClassLimit3` (termwise
+  integration over ℤ²) and `CxClassLimit4` (the class sum as `π∫Θ`); the remaining C2 items (tail bound,
+  class limit `Lg`, closed form) are listed in the `CxClassLimit4` docstring.
 
   Nothing here uses `Classical.choice`.
 -/

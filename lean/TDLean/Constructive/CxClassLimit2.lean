@@ -250,34 +250,54 @@ theorem cl_mul_le {a b c d : R} (hab : R.Le a b) (hcd : R.Le c d) (ha : R.Le (R.
 /-- The rational `1/Nα`, `Nα = a² + b²` (`1` at `α = 0`, where the weight vanishes anyway). -/
 abbrev clnq (a b : Int) : Q := invSucc ((a * a + b * b).toNat - 1)
 
-/-- The weight `α/Nα = 1/ᾱ` with rational parts. -/
-def wA (a b : Int) : Cx := ⟨R.ofQ (ofInt a * clnq a b), R.ofQ (ofInt b * clnq a b)⟩
+/-- The weight `α/Nα = 1/ᾱ` (the rational `1/Nα` times `α = a + bi`). -/
+def wA (a b : Int) : Cx := ofR (R.ofQ (clnq a b)) * (ofZ a + I * ofZ b)
 
 theorem nat_le_sq (a : Int) : (a.natAbs : Int) ≤ a * a := by
   have h := Nat.le_mul_self a.natAbs
   have e : ((a.natAbs * a.natAbs : Nat) : Int) = a * a := by rw [Int.natCast_mul, Int.natAbs_mul_self' a]
   omega
 
-theorem wq_le_one (a b : Int) : Q.Le (Q.abs (ofInt a * clnq a b)) 1 := by
-  unfold Q.Le Q.abs ofInt clnq invSucc
+/-- `‖a + bi‖ ≤ |a| + |b|`. -/
+theorem alpha_le (a b : Int) : R.Le (norm (ofZ a + I * ofZ b)) (R.ofQ (mq (a.natAbs + b.natAbs))) := by
+  refine R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (ofZ_nat_le (Nat.le_refl _))
+    (R.le_trans (norm_mul_le_of norm_I) (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
+      (ofZ_nat_le (Nat.le_refl _))))) (R.le_of_eqv ?_))
+  exact RE.eqv [] (e1 := .add (.const (mq a.natAbs)) (.mul (.const (mq 1)) (.const (mq b.natAbs))))
+    (e2 := .const (mq (a.natAbs + b.natAbs))) fun v => by
+      simp only [RE.ev]; generalize a.natAbs = A; generalize b.natAbs = B; unfold Q.Eqv mq ofInt
+      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+
+theorem wq_le (a b : Int) : Q.Le (clnq a b * mq (a.natAbs + b.natAbs)) (mq 2) := by
+  unfold Q.Le clnq invSucc mq ofInt
   simp only [mul_num, mul_den]
   have h1 := nat_le_sq a
-  have h2 := bsq_nn b
+  have h2 := nat_le_sq b
+  show 1 * ((a.natAbs + b.natAbs : Nat) : Int) * 1 ≤ 2 * ((((a * a + b * b).toNat - 1 + 1) * 1 : Nat) : Int)
   have h3 := bsq_nn a
-  show ((a * 1).natAbs : Int) * 1 ≤ 1 * ((1 * ((a * a + b * b).toNat - 1 + 1) : Nat) : Int)
-  rw [Int.mul_one, Int.mul_one, Int.one_mul, Nat.one_mul]
+  have h4 := bsq_nn b
+  have hT : (((a * a + b * b).toNat : Nat) : Int) = a * a + b * b := Int.toNat_of_nonneg (by omega)
+  rw [Int.natCast_mul, Int.natCast_add]
+  generalize (a * a + b * b).toNat = T at *
+  generalize a.natAbs = A at *
+  generalize b.natAbs = B at *
   generalize a * a = X at *
   generalize b * b = Y at *
   omega
 
+theorem cl_norm_ofQ {q : Q} (hq : Q.Le 0 q) : R.Le (norm (ofR (R.ofQ q))) (R.ofQ q) :=
+  R.le_of_eqv (R.eqv_trans (norm_ofR _) (R.abs_of_nonneg (R.ofQ_le hq)))
+
+theorem clnq_nonneg (a b : Int) : Q.Le 0 (clnq a b) := invSucc_nonneg _
+
+theorem rq_mul (p q : Q) : R.Eqv (R.ofQ p * R.ofQ q) (R.ofQ (p * q)) :=
+  RE.eqv [] (e1 := .mul (.const p) (.const q)) (e2 := .const (p * q)) fun _ => Q.eqv_refl _
+
 /-- **`‖1/ᾱ‖ ≤ 2`** (L¹ norm). -/
-theorem wA_le (a b : Int) : R.Le (norm (wA a b)) (R.ofQ (mq 2)) := by
-  have hb : Q.Le (Q.abs (ofInt b * clnq b a)) 1 := wq_le_one b a
-  have hb' : Q.Le (Q.abs (ofInt b * clnq a b)) 1 := by
-    have e : clnq a b = clnq b a := by unfold clnq; rw [Int.add_comm]
-    rw [e]; exact hb
-  refine R.le_trans (R.add_le_add (R.abs_ofQ_le (wq_le_one a b)) (R.abs_ofQ_le hb')) (R.le_of_eqv ?_)
-  exact RE.eqv [] (e1 := .add (.const 1) (.const 1)) (e2 := .const (mq 2)) fun v => by qr2
+theorem wA_le (a b : Int) : R.Le (norm (wA a b)) (R.ofQ (mq 2)) :=
+  R.le_trans (norm_mul_le_of (cl_norm_ofQ (clnq_nonneg a b))) (R.le_trans (R.mul_le_mul_left'
+    (R.ofQ_le (clnq_nonneg a b)) (alpha_le a b)) (R.le_trans (R.le_of_eqv (rq_mul _ _))
+      (R.ofQ_le (wq_le a b))))
 
 /-- **The class-sum summand** `(a + bi)/(a² + b²) e^{−π(a²+b²)y}`. -/
 def cgT (y : R) (a b : Int) : Cx := wA a b * (gq y (a * a) * gq y (b * b))

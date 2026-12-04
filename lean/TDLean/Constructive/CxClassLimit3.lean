@@ -186,4 +186,22 @@ end HB
 
 end Cx
 
+/-! ## Axiom audit -/
+
+/-- info: 'TDLean.Constructive.Cx.HInt_bzs2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TDLean.Constructive.Cx.HInt_bzs2
+
+/-- info: 'TDLean.Constructive.Cx.hb_inner' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TDLean.Constructive.Cx.hb_inner
+
+/-- info: 'TDLean.Constructive.Cx.hb_int_dom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TDLean.Constructive.Cx.hb_int_dom
+
+/-- info: 'TDLean.Constructive.Cx.hb_tpb_out' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TDLean.Constructive.Cx.hb_tpb_out
+
 end TDLean.Constructive
