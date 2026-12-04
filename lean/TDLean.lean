@@ -5599,3 +5599,5 @@ import TDLean.Millennium.LemniscateOddTorsion
 import TDLean.Millennium.HeckeC4Cocycle
 import TDLean.Millennium.HeckeC4
 import TDLean.Millennium.LocalNakayama
+import TDLean.Millennium.LemniscateIntegral
+import TDLean.Millennium.LemniscateIntegralMu4
