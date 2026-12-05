@@ -302,8 +302,9 @@ results (`curve_pointsP1`, `zhao_iff_lt20000`, `cTT_mod8_prime`, `LamP_one_ne_of
 
 **Non-vacuity of the Tunnell hypothesis.** `TunO.Tunnell p` is stated with exact counts over ℤ³ (no square-root
 fuel), and is shown equal to the repo's older `Th3h.predS` form for `p < 2⁶⁴` (`Tunnell_of_predS`, `isqrtN_ok`).
-It is consistent with every kernel-computed Birch sum: the 80 values `S_p ∈ {16, 144}` below 5000 are squares of
-`c ≡ 4 (mod 8)`, and `cTT 17 = −4`, `S_17 = 16`. The hypothesis is a theorem in the literature, not a conjecture.
+It is consistent with the kernel-computed Birch sums as far as checked here: the 80 values `S_p ∈ {16, 144}` below
+5000 are squares of integers `≡ 4 (mod 8)`, as `cTT_mod8_prime` predicts (the individual `c(p)` were not compared in
+Lean except `cTT 17 = −4`, `S_17 = 16`); `docs/conjectures.md` records `S_p = c²` numerically for the first 300 primes. The hypothesis is a theorem in the literature, not a conjecture.
 
 **Literature caveat.** The identification of the descent family with Razar's / Bastien's criterion, and Barrucand–
 Cohn itself, were seen in secondary sources only (`docs/rank0_p1mod8_scoping.md`); the Lean results do not depend
