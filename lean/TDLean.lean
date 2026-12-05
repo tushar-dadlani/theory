@@ -5620,6 +5620,7 @@ import TDLean.Audit.EllLinkGuards
 import TDLean.Audit.EllCMGuards
 import TDLean.Audit.EllDistGuards
 import TDLean.Audit.EllLinkGuards2
+import TDLean.Audit.EllWpGuards
 import TDLean.Millennium.LemniscateOddTorsion
 import TDLean.Millennium.HeckeC4Cocycle
 import TDLean.Millennium.HeckeC4
@@ -5735,3 +5736,4 @@ import TDLean.Constructive.CxEllLinkJ
 import TDLean.Constructive.CxEllLinkK
 import TDLean.Constructive.CxEllLinkV
 import TDLean.Constructive.CxEllLink
+import TDLean.Constructive.CxEllWp
