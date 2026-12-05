@@ -196,3 +196,63 @@ new: `rank 1: `y² = x³ − p²x` for **every prime `p ≡ 5 (mod 8)` below 300
 - **M1: addressed.** `HeckeC5Birch.sixteen_dvd_birch` instantiates `sixteen_dvd_Sp` with `κ := K41.kappa` (cast into `CxQ`) and `S := (K41.S p).1`, discharging (S) (`birch_rsum`, `birch_hS`); the conclusion is `16 ∣ Re S_p ∧ Im S_p = 0`. The remaining hypotheses are still open (C1–C3).
 - **M2: reduced, not closed.** `HeckeC5NonVacuity`: `InvOrbit CxQ` is inhabited (`orb3`, `invOrbit_nonempty`); `coc_even` (necessary condition) and `hyps_of_rho` / `sixteen_dvd_Sp_reduced` (sufficiency, with `ζ = 1`, `S = 0`, `Ev = Y = 0`) reduce joint satisfiability to a labelling `X` by odd-order torsion x-coordinates, odd under `σ`, whose `ρ = (X+i)/(X−i)` satisfies (Dist). The analytic labels at `p = 17` satisfy this to about `10⁻¹³` (`scripts/explore/audit/rho_true.py`); a Lean model needs 17-torsion values in `CxQ`. Small-torsion labellings (3-torsion, `(2±i)`-torsion) fail row 0 (`r0_search.py`). Note: since `ζ` is only required to satisfy `ζ^p = 1`, `ζ = 1` is allowed, which makes (S)/(K′) trivially satisfiable with `S = 0` in `sixteen_dvd_Sp`; this is why the Birch corollary, not `sixteen_dvd_Sp` itself, is the meaningful statement.
 - **M6: closed.** `Audit/MillenniumAuditGuards` pins the 8 footprints (6 classical, 2 choice-free).
+
+## Progress update (2026-12-05, commit `11c314d9`)
+
+### Stage A re-run
+
+`lean/scripts/audit_millennium.py` re-run at `11c314d9`; the ledger `docs/audit/millennium_trust_ledger_2026-12.md`
+is replaced by its output.
+
+| Check | `cc9ac027` (first run) | `11c314d9` (now) |
+|---|---|---|
+| Millennium modules compiled | 409 / 409 | 411 / 411 |
+| Millennium/Bridge/CrossCheck audit files compiled | 112 / 114 | 113 / 115 (same two exceptions: `BridgeDH`, `CrossCheckBSDTheta`) |
+| Guard blocks / unpaired | 135,048 / 0 | 135,195 / 0 |
+| README identifiers cited | 674 | 729 |
+| Cited theorems without a guard (M6) | 8 | **0** |
+| "Not found" | 20 (notation: `a_p`, `E_p`, `S_p`, …) | 22: the same, plus `hDp`, `hDpb` (hypothesis names, not declarations) |
+| Classical name in `Millennium/` with a row that does not say classical | 33 (M7) | 33 (unchanged; M7) |
+
+Every identifier added to the README today resolves to a guarded name of the stated tier. All of today's route-C
+modules live in `Constructive/` or `Millennium/` with guards `[propext, Quot.sound]`; none uses `Classical.choice`.
+`check_sorry.sh` is clean on 7,927 files; the last full build is 11,743 jobs.
+
+### Route C: what was added today (all choice-free, all registered)
+
+| Modules | Result | Label |
+|---|---|---|
+| `CxEllTheta`, `CxEllProd` | complex-argument θ₁–θ₄; P1, P3; **T1** for all complex `a, b` | proved |
+| `CxEllSym`, `CxEllDeriv`, `CxEllWr` | parity, half periods, quasi-periods; termwise derivatives of every order; **A4** (`ell_A4m`, multiplied ζ-addition), **A5** (`ell_A5`, Wronskian) | proved |
+| `CxEllSpecial` | `θ₂(0) = θ₄(0)` (`ell_eps`), `π θ₃″(0) = −θ₃(0)` (`ell_kappa`) | proved |
+| `CxEllFejU`, `CxEllCoef`, `CxEllCore`, `CxEllLiouville` | **elliptic Liouville** `ell_liouville` (entire + `ℤ[i]`-periodic ⇒ constant), `ell_liouville_odd` | proved |
+| `CxSplitH`, `CxSplitH2` | split series `Hs` off `ℤ[i]`; uniform second-order remainder `Hs_rem` | proved (holomorphy itself open: `hsB = −π`) |
+| `CxDist1`–`4` | `dist_t`, `dist_lim`: distribution relations for the class sums and class limits | proved |
+| `CxDistLabel` | `dist_Dp`, `dist_Dpb`: (Dist) in the exact shape of `hDp`/`hDpb`, over `Cx` | proved (`Cx`, not `CxQ`) |
+| `CxC1Cls`, `CxKg` | `c1_classes` (C1 class regrouping); `kg_of_c1`, `kg_phi`, `kg_of_lattice`: (Kg) | **conditional** on the lattice form of C1 (C1b open); the README says so |
+| `HeckeC5Birch`, `HeckeC5NonVacuity` | `sixteen_dvd_birch`; `invOrbit_nonempty`, `coc_even`, `hyps_of_rho`, `sixteen_dvd_Sp_reduced` | M1, M2 follow-ups (above) |
+| `Audit/MillenniumAuditGuards` | the 8 missing guards | M6 closed |
+
+### Status of the hypotheses of `sixteen_dvd_birch` (the meaningful form of `sixteen_dvd_Sp`)
+
+| Hypothesis | Status at `11c314d9` |
+|---|---|
+| (S) `S = Σ (a/p)κ(a)` | **discharged** for Birch's sum (`birch_hS`) |
+| (K′) `p·κ(a) = (1−i)Σ ζ^{a(u²+v²)} e(φ1, φ2)` | (Kg) proved from the lattice form of C1 (`kg_of_lattice`, over `Cx`); open: C1b (choice-free `a_N/N = Σ_{Nα=N} 1/ᾱ` and a shell rearrangement), the normalisation `κ ↔ (1−i)/p, Φ̂`, the `Cx → CxQ` transfer |
+| (Dist) `hDp`, `hDpb` | **proved over `Cx`** in the exact shape (`dist_Dp`, `dist_Dpb`) for `e = LgG ∘ β`; open: the `Cx → CxQ` identification (C3) |
+| `2e(0,0) = 1 + i` | open (C3 normalisation) |
+| cocycle at `u₂`, the `[i]`-action on `E`, `X`, `Y` | open (C3-5/C3-6: X identities, ID4) |
+| `InvOrbit` data at every label | type inhabited (`orb3`); the analytic orbits are C3-7 |
+
+C3 progress toward these: C3-0, C3-1, C3-2 and the special values done; C3-4's Liouville lemma done; C3-3 has the
+remainder bound, with `hsB = −π` (theta transformation at real shifts), the local form at 0, symmetries and the
+link to C2 open; C3-5 to C3-8 not started.
+
+### New findings
+
+| # | Severity | Finding | Fix |
+|---|---|---|---|
+| M12 | low (documentation) | The `HeckeC5Assembly` docstring describes `r` as "`r ≡ i mod π`" (`p ∣ a₀ + b₀r`). Under that convention the analytic table satisfies (Dist) with `π` and `π̄` exchanged (`dist_Dp_conj`, `dist_Dpb_conj`), not `hDp`/`hDpb` as written. Not a defect in the theorem: `sign_choice` shows `p ∣ a₀ − b₀r` or `p ∣ a₀ + b₀r`, and the other hypotheses are invariant under `b₀ ↦ −b₀`, so choosing the sign of `b₀` puts the data in the form `hDp`/`hDpb` expect | change the docstring to `r ≡ i mod π̄` (`p ∣ a₀ − b₀r`), or state both conventions |
+| M13 | info | `sixteen_dvd_Sp` allows `ζ = 1` (only `ζ^p = 1` is required), which makes (S)/(K′) satisfiable with `S = 0`; recorded in the M2 follow-up. `sixteen_dvd_birch` fixes `κ`, so it is unaffected | none needed; optionally require `ζ ≠ 1` (primitive root) |
+
+No defect in any headline claim. Remaining open items from the first run: M7, M8, M9, M10, M11 (unchanged).
