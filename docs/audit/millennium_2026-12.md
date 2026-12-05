@@ -423,3 +423,53 @@ native_decide, full capped build green with 11830 jobs, `check_sorry` clean on 8
 The caveat stands: even complete, route C gives `16 ∣ S_p`, not `S_p ≠ 0`. BSD status for the family
 `p ≡ 1 (mod 8)`, `p ≠ x² + 32y²` is unchanged. Open findings: M7–M12 and M17 (unchanged). No new findings; no defect in
 any headline claim.
+
+### Update (2026-12-05, end of day): C3-6, C3-7, C3-8 merged; name clashes
+
+All merges verified by the merge routine (guard footprints counted on the branch diff, no sorry / axiom /
+native_decide, full capped build green, `check_sorry` clean; last build 11848 jobs, 8032 files).
+
+1. **C3-6, ID4 by route (γ)** (`CxEllID4`, `CxEllID4b`; 16 guards, all `[propext, Quot.sound]`). (E2) `ell_E2m` /
+   `ell_E2`; `S(v₀) = −2h`, `S(½) = 2ih`; `ell_ID0` (`X(z₂) = i`, `d = −4ih`, `z₂ = (1−i)/4`); **`ell_ID4`**
+   `(S(w) + S(iw))(x² + 1) = 4h(x² − 1)`; **`ell_ORB`**, the C5 form `ORB/ϖ = 2(1+i)(x² − 1)s`. Non-vanishing enters
+   only as explicit inverse data.
+2. **C3-7, apartness and orbit data** (`CxEllApart`, `CxEllApart2`, `CxEllApart3`, `CxEllOrbit`; 46 guards, all
+   choice-free). `ap_th1_box`: `‖θ₁(π(A+Bi)/(N+1))‖ ≥ (1/48)(|A|+|B|)/(N+1)`; inverses of `θ₁(πw)`, `θ₁(πw)²` at every
+   rational point off `ℤ[i]`, and of `XN`, `X ∓ 1` at `p`-torsion; `apOrbit`, a Cx-level `InvOrbit` with period `k`
+   (`2ᵏ ≡ ±1 mod p`, a hypothesis).
+3. **C3-8, transfer to `CxQ`** (`HeckeC3Cx*`; 66 guards, 65 at `[propext, Quot.sound]`, `mulmod_ne` at `[propext]`).
+   Generic `Cx → CxQ` transfer; torsion points `wpt` with `wpt_sig` (the label action is `w ↦ iw` mod `ℤ[i]`; the
+   naive point `(x + yi)/p` is wrong); assembly through `sixteen_dvd_Sp_of_orb` (the (ORB) route needs no cocycle,
+   `Ev` or `Y`); `hXsig_torOrbit` (the transferred `hXσ` for C3-7's orbits, given the period).
+
+**Finding M18 (medium, latent): declaration-name clashes are not checked by the build.** The lakefile builds every
+module by glob and never compiles the root `TDLean.lean` (it maps more than the memory cap), so two modules defining
+the same name are only caught when some file imports both. Route C hit three (`Cx.cmW`, `Cx.ellHD`, `Cx.elK`), which
+forced C3-8 to split its assembly across three import worlds.
+- **Fixed for route C** (`a0305854`): renamed to `cmQW` (`CxEllThInt`, `CxEllCM`, `CxEllDist`), `ellHDr` (`CxEllWr`),
+  `elKc` (`CxEllCore`). A test file importing all 16 route-C modules together (the C5 targets, all `HeckeC3Cx*`, the
+  orbit, ID4, `℘`, link and Liouville modules) compiles cleanly. M17 is closed by the same commit.
+- **Still latent elsewhere:** a textual scan finds 71 duplicate fully-qualified names. 58 are the intentional copies in
+  `Audit/CrossCheckBSDTheta` of `BSDTheta`; about 13 are scattered (`Cx.gq`, `Cx.hsB`, `Cx.lamI`, `Cx.BT`,
+  `Cx.exp_ge_one`, `Cx.qfin`, `Cx.rint_sub_right2`, `BSD.CF.sq_inj`, `BSD.MCx.TP_bd`, `PureReal.C.n1_one_le`,
+  `PureReal.C.zetaC_strip`, `PureReal.Q.mul_pos`, `PureReal.Q.one_nonneg`). No soundness impact; they only block
+  future joint imports. Suggested fix: rename, and add the scan to CI.
+
+**Route C, current status.**
+
+| Step | Status |
+|---|---|
+| C3-3 theta identities, C3-4 link, C3-5 X identities / `℘ = ϖ_θ²X` | proved, unconditional |
+| C3-6 ID4 | proved, with non-vanishing as hypotheses |
+| C3-7 apartness, orbit data | proved; inverses of `X² + 1` and `h` in progress |
+| C3-8 transfer, (ORB)-route assembly | proved, modulo the items below |
+
+**Open for a complete route C:**
+- **`heH`**: the identification `e(v) = H(z₂ + w_v)/ϖ` of C2's `L_g` table with C3's `H`. It is not proved anywhere and
+  was not one of the scoped C3 steps; scoping is in progress (including whether C5 can take the `H`-table directly).
+- Inverses of `h` and of `θ₁(π·)²` at `z₂`, `v₀`, `½`; apartness of `z₂ + w_v` from the lattice; the period
+  `2ᵏ ≡ ±1 (mod p)`.
+
+The caveat stands: even complete, route C gives `16 ∣ S_p`, not `S_p ≠ 0`. BSD status for the family
+`p ≡ 1 (mod 8)`, `p ≠ x² + 32y²` is unchanged. Open findings: M7–M12, M18 (partly fixed). No defect in any headline
+claim.
