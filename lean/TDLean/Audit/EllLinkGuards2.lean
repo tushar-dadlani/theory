@@ -2,7 +2,7 @@
   TDLean.Audit.EllLinkGuards2 -- axiom guards for the C3-4 analytic link, steps C1-C4
   (`CxEllLinkF`, `CxEllLinkN`, ...).
 -/
-import TDLean.Constructive.CxEllLinkK
+import TDLean.Constructive.CxEllLinkV
 
 open TDLean.Constructive
 
@@ -129,4 +129,20 @@ open TDLean.Constructive
 /-- info: 'TDLean.Constructive.Cx.lnkA_zero' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Cx.lnkA_zero
+
+/-- info: 'TDLean.Constructive.Cx.lnkD_bdLAB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkD_bdLAB
+
+/-- info: 'TDLean.Constructive.Cx.lnk_coef_pt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnk_coef_pt
+
+/-- info: 'TDLean.Constructive.Cx.lnk_coef_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnk_coef_zero
+
+/-- info: 'TDLean.Constructive.Cx.lnkD_zero_rat' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkD_zero_rat
 
