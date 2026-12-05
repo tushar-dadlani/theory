@@ -5617,6 +5617,8 @@ import TDLean.Audit.CxSplitHWave2
 import TDLean.Audit.HeckeC3QWave1
 import TDLean.Audit.CxEllXWave1
 import TDLean.Audit.EllLinkGuards
+import TDLean.Audit.EllCMGuards
+import TDLean.Audit.EllDistGuards
 import TDLean.Millennium.LemniscateOddTorsion
 import TDLean.Millennium.HeckeC4Cocycle
 import TDLean.Millennium.HeckeC4
@@ -5722,3 +5724,7 @@ import TDLean.Constructive.CxEllDup
 import TDLean.Constructive.CxEllLinkD
 import TDLean.Constructive.CxEllLinkB
 import TDLean.Constructive.CxEllPer
+import TDLean.Constructive.CxEllUniq
+import TDLean.Constructive.CxEllThInt
+import TDLean.Constructive.CxEllCM
+import TDLean.Constructive.CxEllDist
