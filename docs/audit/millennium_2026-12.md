@@ -396,3 +396,30 @@ caveat stands: even complete, route C gives `16 ∣ S_p`, not `S_p ≠ 0`.
 BSD unconditional below 20000, 285 curves; BSD for all `p` conditional only on Tunnell's identity).
 
 No defect in any headline claim.
+
+### Update (2026-12-05, latest): C3-5 complete
+
+Merged and verified by the merge routine (`52aae459`; guard footprints counted on the branch diff, no sorry / axiom /
+native_decide, full capped build green with 11830 jobs, `check_sorry` clean on 8014 files).
+
+- **`℘ = ϖ_θ²X` with `κ = 0`** (`CxEllWp`; 8 guards, all `[propext, Quot.sound]`). `ell_wp`:
+  `θ₃(0)²·(−ζ_H′(z))·θ₁(πz)² = (π·θ₁′(0))²·θ₃(πz)²` for `z` off `ℤ[i]`, where `ζ_H′` is `hsA`, the derivative from
+  `zH_hasDeriv`; value form `ell_wp_val` given inverses of `θ₃(0)` and of `θ₁(πz)²`. The proof differentiates the
+  link (`ewp_dlink`), then applies the existing Wronskian `ell_A5` and `ell_kappa` (`π·θ₃″(0) = −θ₃(0)`). New
+  supporting lemmas: `ewp_hsA_rate` (`ζ_H′` does not depend on the convergence rate) and `ewp_unique` (derivative
+  uniqueness on general sets). `κ = 0` is built into `ell_wp`; there is no separate statement `℘ − ϖ_θ²X ≈ 0`.
+
+**Route C, current status.**
+
+| Step | Status |
+|---|---|
+| C3-3 theta identities | proved |
+| C3-4 the link (`ell_link`) | proved |
+| C3-5 X identities, ID2, ID3, DUP, orbit closure, `℘ = ϖ_θ²X` | **proved, all unconditional** |
+| C3-6 ID4 (route γ) | in progress, apartness taken as hypotheses |
+| C3-7 θ₁ lower bounds, `InvOrbit` data at `p`-torsion | in progress |
+| C3-8 transfer from `Cx` to `CxQ`, discharge of `hXσ` | in progress |
+
+The caveat stands: even complete, route C gives `16 ∣ S_p`, not `S_p ≠ 0`. BSD status for the family
+`p ≡ 1 (mod 8)`, `p ≠ x² + 32y²` is unchanged. Open findings: M7–M12 and M17 (unchanged). No new findings; no defect in
+any headline claim.
