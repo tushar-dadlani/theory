@@ -2,7 +2,7 @@
   TDLean.Audit.EllLinkGuards2 -- axiom guards for the C3-4 analytic link, steps C1-C4
   (`CxEllLinkF`, `CxEllLinkN`, ...).
 -/
-import TDLean.Constructive.CxEllLinkV
+import TDLean.Constructive.CxEllLink
 
 open TDLean.Constructive
 
@@ -145,4 +145,40 @@ open TDLean.Constructive
 /-- info: 'TDLean.Constructive.Cx.lnkD_zero_rat' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Cx.lnkD_zero_rat
+
+/-- info: 'TDLean.Constructive.Cx.lnkAp_close' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkAp_close
+
+/-- info: 'TDLean.Constructive.Cx.lnkAp_split' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkAp_split
+
+/-- info: 'TDLean.Constructive.Cx.la_shift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.la_shift
+
+/-- info: 'TDLean.Constructive.Cx.lnk_la_neg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnk_la_neg
+
+/-- info: 'TDLean.Constructive.Cx.Zr_shift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.Zr_shift
+
+/-- info: 'TDLean.Constructive.Cx.Zr_pt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.Zr_pt
+
+/-- info: 'TDLean.Constructive.Cx.la_near' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.la_near
+
+/-- info: 'TDLean.Constructive.Cx.lnkD_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkD_zero
+
+/-- info: 'TDLean.Constructive.Cx.ell_link' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.ell_link
 
