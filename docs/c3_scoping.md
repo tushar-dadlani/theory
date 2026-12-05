@@ -70,8 +70,8 @@ elliptic variable `x = πz` (Whittaker–Watson normalisation), and `θ̃_k = θ
 - **Apartness (§4).** On `|Im z| ≤ ½`, `|θ₁(πz) − 2q^{1/4}sin πz| ≤ δ·|2q^{1/4} sin πz|` with
   `δ = q²(1 + 2cosh π) + … = 0.04517` (*proved (paper)*; the observed sup is `0.04516`).
   - Hence `|θ₁(πz)| ≥ c₀·dist(z, L)` for **all** `z`, with `c₀ = 4q^{1/4}(1−δ) = 1.741`.
-  - With the T1 factorisations, at `p`-torsion: `|X| ≥ 4.4·10⁻⁵·(5/p)²`, `|X ± 1| ≥ 1.4·10⁻³·(5/p)²`,
-    `|X² + 1| ≥ 1.9·10⁻⁶·(5/p)⁴`. These are explicit and crude, but enough for `Apart0`.
+  - With the T1 factorisations, at `p`-torsion: `|X| ≥ 4.8·10⁻⁵·(5/p)²`, `|X ± 1| ≥ 1.6·10⁻³·(5/p)²`,
+    `|X² + 1| ≥ 2.3·10⁻⁶·(5/p)⁴`. These are explicit and crude, but enough for `Apart0`.
 - **Lean estimate for C3-min: 2.6–4.6 kloc, central about 3.5** (c13: 2.8–5). The risk now sits in the
   link (holomorphy of `ζ_H`, Fourier–Liouville), not in ID4 (§5).
 - **Single best next Lean step:** `Constructive/CxEllProd.lean`, together with the minimal θ definitions
@@ -366,9 +366,9 @@ are `≥ 1/p`, `1/(2p)`, `1/(4p)`. With `θ₃(0)² = 1.180341`, `θ₂(0)² = 0
 
 | p | min `|θ₁(πw)|` (bound) | min `|X|` (bound) | min `|X ± 1|` (bound) | min `|X²+1|` (bound) |
 |---|---|---|---|---|
-| 5 | 0.534 (0.33) | 0.138 (4.4e−5) | 0.148 (1.4e−3) | 0.981 (1.9e−6) |
-| 17 | 0.167 (0.098) | 0.0119 (3.8e−6) | 0.0120 (1.2e−4) | 0.362 (1.4e−8) |
-| 41 | 0.0694 (0.041) | 0.00205 (6.5e−7) | 0.00205 (2.1e−5) | 0.137 (4.2e−10) |
+| 5 | 0.534 (0.35) | 0.138 (4.8e−5) | 0.148 (1.6e−3) | 0.981 (2.3e−6) |
+| 17 | 0.167 (0.10) | 0.0119 (4.2e−6) | 0.0120 (1.4e−4) | 0.362 (1.7e−8) |
+| 41 | 0.0694 (0.042) | 0.00205 (7.1e−7) | 0.00205 (2.3e−5) | 0.137 (5.1e−10) |
 
 - The bounds scale as `p⁻¹`, `p⁻²`, `p⁻²` and `p⁻⁴`.
 - In Lean each is an explicit `R.ofQ` lower bound. `Apart0` (`CxZero:60`) then gives the inverses.
