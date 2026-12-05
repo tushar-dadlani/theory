@@ -5620,3 +5620,5 @@ import TDLean.Constructive.CxClassLimit5
 import TDLean.Constructive.CxClassLimit6
 import TDLean.Constructive.CxClassLimit7
 import TDLean.Constructive.CxClassLimit8
+import TDLean.Constructive.CxEllTheta
+import TDLean.Constructive.CxEllProd
