@@ -5612,3 +5612,7 @@ import TDLean.Constructive.CxClassLimit
 import TDLean.Constructive.CxClassLimit2
 import TDLean.Constructive.CxClassLimit3
 import TDLean.Constructive.CxClassLimit4
+import TDLean.Millennium.HeckeC5NT
+import TDLean.Millennium.HeckeC5Orbit
+import TDLean.Millennium.HeckeC5CRT
+import TDLean.Millennium.HeckeC5Assembly
