@@ -332,3 +332,34 @@ prime `p ≡ 1 (mod 8)`, `[propext, Quot.sound]`). `Audit/BridgeBSDp1BC` restate
 BSD results with the single hypothesis `p ≠ x² + 32y²` (`rank_Ep1_ne`, `BSD_Ep1_of_Tunnell_ne`). **M15 closed.**
 The only hypothesis left for BSD on the whole family is Tunnell's identity at `p` (a published theorem, taken as a
 hypothesis).
+
+### Update (2026-12-05, night): three merges
+
+All three verified by the merge routine (guard footprints counted on the branch diff, no sorry / axiom /
+native_decide, full capped build green, `check_sorry` clean).
+
+1. **C3-5, X identities** (`CxEllX`, `CxEllX2`, `CxEllX3`, `CxEllDup`; 48 guards, all `[propext, Quot.sound]`).
+   `X = θ₃(πz)²/θ₁(πz)²` is handled as a numerator/denominator pair, so nothing divides and no apartness is used.
+   Unconditional: evenness, `ℤ[i]`-periodicity, `X(v₀) = 0`, `ε = X(½) = 1`, the duplication formula
+   `ellX_dup` (`X(2z)·4X(X²−1) = (X²+1)²`), the doubling recursion `ellX_rec`, orbit closure `ellPhi_hom` /
+   `ellPhi_rev`. **Conditional:** ID2 (`ellX_ID2m`, `X(iz) = −X(z)`) and ID3 (`ellX_ID3m`) take the θ
+   transformation laws `EllCM`, `EllDist` as explicit hypotheses (checked numerically to ~69 digits, not in Lean).
+   κ = 0 and `℘ = ϖ_θ²X` are not done.
+2. **C3-4, link groundwork** (`CxEllLinkD`, `CxEllLinkB`, `CxEllPer`; 18 guards, all choice-free). `D` is defined
+   off the lattice with `lnkD_eq`, its symmetries (antiperiodic, `i`-shift factor, even), holomorphy and uniform
+   continuity bounds, and periodic-integral lemmas. **The link itself (`D ≡ 0`) is not proved**; the planned route is
+   Fourier analysis on horizontal strips.
+3. **Fast κ** (`BSDp1FastS`, `BSDp1FastS1`–`S14`, `BSDp1FastSAll`, `Audit/BridgeBSDp1Fast`). `fastNe_sound` and
+   `S_ne_lt20000` are `[propext, Quot.sound]`; the soundness argument is that `S_p ≢ 0 (mod 2⁶⁴ + 1)` implies
+   `S_p ≠ 0`, via the ring map `ℤ[i] → ℤ/(2⁶⁴+1)`, `i ↦ 2³²`. `BSD_Ep1_lt20000` (classical bridge,
+   `[propext, Classical.choice, Quot.sound]`): **unconditional BSD for all 285 primes `p ≡ 1 (mod 8)` below 20000 with
+   `p ≠ x² + 32y²`** (80 before). Completeness of the prime list is kernel-checked (`mem_zhaoL20000F`).
+
+**Status of the family `p ≡ 1 (mod 8)`, `p ≠ x² + 32y²`:** rank 0 for all `p`; BSD unconditional for `p < 20000`;
+BSD for all `p` conditional only on Tunnell's identity at `p`.
+
+**Route C:** the honest status is unchanged in kind. Open: the link (`D ≡ 0`), `EllCM` / `EllDist`, C3-6 (ID4), C3-7
+(apartness / `InvOrbit` data), C3-8 (setoid-to-ring transfer). Even when complete, route C gives only `16 ∣ S_p`, not
+`S_p ≠ 0`.
+
+No new findings; no defect in any headline claim.
