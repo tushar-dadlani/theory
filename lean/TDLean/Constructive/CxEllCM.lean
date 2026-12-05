@@ -57,7 +57,7 @@ theorem cmH_1 (z : Cx) : Eqv (cmH (z + ofR (R.ofQ 1))) (cmH z) := by
     refine eqv_trans (ellTh3_congr (CE.eqv [ofR R.pi, z] (e1 := .mul (.var 0) (.mul .ci (.add (.var 1) (.const 1))))
       (e2 := .add (.mul (.var 0) (.mul .ci (.var 1))) (.mul .ci (.var 0))) (fun v => by cering) (fun v => by cering)))
       (eqv_trans (ellTh3_pI _) ?_)
-    exact mul_respects (mul_respects cmW_exp (exp_respects (mul_respects cm_ofZm2 (eqv_refl _)))) (eqv_refl _)
+    exact mul_respects (mul_respects cmQW_exp (exp_respects (mul_respects cm_ofZm2 (eqv_refl _)))) (eqv_refl _)
   refine eqv_trans (mul_respects (eqv_refl _) hT) ?_
   refine eqv_trans (CE.eqv [cmGau (z + ofR (R.ofQ 1)), exp (ofR R.pi), exp (-ofR (R.ofQ 2) * (cI * (ofR R.pi * (cI * z)))),
       ellTh3 (ofR R.pi * (cI * z))]
@@ -70,13 +70,13 @@ theorem cmH_1 (z : Cx) : Eqv (cmH (z + ofR (R.ofQ 1))) (cmH z) := by
     (e2 := .neg (.mul (.var 0) (.mul (.var 1) (.var 1)))) (fun v => by cering) (fun v => by cering)
 
 /-- **`h(z + i) = e^{π}e^{−2πiz}h(z)`.** -/
-theorem cmH_i (z : Cx) : Eqv (cmH (z + cI)) (cmW * (exp (euK (-1) * z) * cmH z)) := by
+theorem cmH_i (z : Cx) : Eqv (cmH (z + cI)) (cmQW * (exp (euK (-1) * z) * cmH z)) := by
   have hT : Eqv (ellTh3 (ofR R.pi * (cI * (z + cI)))) (ellTh3 (ofR R.pi * (cI * z))) :=
     eqv_symm (eqv_trans (ellTh3_congr (CE.eqv [ofR R.pi, z] (e1 := .mul (.var 0) (.mul .ci (.var 1)))
       (e2 := .add (.mul (.var 0) (.mul .ci (.add (.var 1) .ci))) (.var 0)) (fun v => by cering) (fun v => by cering)))
       (ellTh3_pR _))
-  have hG : Eqv (cmW * (exp (euK (-1) * z) * cmGau z)) (cmGau (z + cI)) := by
-    refine eqv_trans (mul_respects cmW_exp (eqv_refl _)) (cm_exp3 ?_)
+  have hG : Eqv (cmQW * (exp (euK (-1) * z) * cmGau z)) (cmGau (z + cI)) := by
+    refine eqv_trans (mul_respects cmQW_exp (eqv_refl _)) (cm_exp3 ?_)
     refine eqv_trans (add_respects (eqv_refl _) (add_respects (mul_respects (mul_respects cm_c2pi cm_ofZm1) (eqv_refl _))
       (eqv_refl _))) ?_
     exact CE.eqv [ofR R.pi, z]
@@ -84,7 +84,7 @@ theorem cmH_i (z : Cx) : Eqv (cmH (z + cI)) (cmW * (exp (euK (-1) * z) * cmH z))
         (.neg (.mul (.var 0) (.mul (.var 1) (.var 1))))))
       (e2 := .neg (.mul (.var 0) (.mul (.add (.var 1) .ci) (.add (.var 1) .ci)))) (fun v => by cering) (fun v => by cering)
   refine eqv_trans (mul_respects (eqv_symm hG) hT) ?_
-  exact CE.eqv [cmW, exp (euK (-1) * z), cmGau z, ellTh3 (ofR R.pi * (cI * z))]
+  exact CE.eqv [cmQW, exp (euK (-1) * z), cmGau z, ellTh3 (ofR R.pi * (cI * z))]
     (e1 := .mul (.mul (.var 0) (.mul (.var 1) (.var 2))) (.var 3))
     (e2 := .mul (.var 0) (.mul (.var 1) (.mul (.var 2) (.var 3)))) (fun v => by cering) (fun v => by cering)
 
@@ -109,9 +109,9 @@ theorem cm_coef_lin {FA FA' FB FB' : Cx → Cx} (EA : Ent FA FA') (EB : Ent FB F
 theorem cmG_1 (z : Cx) : Eqv (cmG (z + ofR (R.ofQ 1))) (cmG z) :=
   add_respects (cmH_1 z) (mul_respects (eqv_refl _) (cmTh_1 z))
 
-theorem cmG_i (z : Cx) : Eqv (cmG (z + cI)) (cmW * (exp (euK (-1) * z) * cmG z)) := by
+theorem cmG_i (z : Cx) : Eqv (cmG (z + cI)) (cmQW * (exp (euK (-1) * z) * cmG z)) := by
   refine eqv_trans (add_respects (cmH_i z) (mul_respects (eqv_refl _) (cmTh_i z))) ?_
-  exact CE.eqv [cmW, exp (euK (-1) * z), cmH z, cmC, cmTh z]
+  exact CE.eqv [cmQW, exp (euK (-1) * z), cmH z, cmC, cmTh z]
     (e1 := .add (.mul (.var 0) (.mul (.var 1) (.var 2))) (.mul (.neg (.var 3)) (.mul (.var 0) (.mul (.var 1) (.var 4)))))
     (e2 := .mul (.var 0) (.mul (.var 1) (.add (.var 2) (.mul (.neg (.var 3)) (.var 4))))) (fun v => by cering) (fun v => by cering)
 
@@ -123,7 +123,7 @@ theorem cmG_c0 : Eqv (elCoef cmGE 0) (ofR (R.ofQ 0)) := by
 
 /-- **`h(z) = c·θ₃(πz)`** for every `z`. -/
 theorem cmH_eq (z : Cx) : Eqv (cmH z) (cmC * cmTh z) := by
-  have u := eu_zero cmGE cmW_inv cmG_1 cmG_i cmG_c0 z
+  have u := eu_zero cmGE cmQW_inv cmG_1 cmG_i cmG_c0 z
   refine eqv_trans ?_ (eqv_trans (add_respects u (eqv_refl _)) (zero_add' _))
   exact CE.eqv [cmH z, cmC, cmTh z] (e1 := .var 0)
     (e2 := .add (.add (.var 0) (.mul (.neg (.var 1)) (.var 2))) (.mul (.var 1) (.var 2)))

@@ -4,8 +4,8 @@
 
   * Small closure rules for entire functions (`Cx.Ent.cmulE`, `Cx.Ent.addU`, `Cx.Ent.compU`, `Cx.linU`).
   * `θ₃` is entire (`Cx.th3Ent`), hence `Cx.cmTh z = θ₃(πz)` (`Cx.cmThE`); it is `1`-periodic
-    (`Cx.cmTh_1`) and `θ₃(π(z + i)) = e^{π}·e^{−2πiz}·θ₃(πz)` (`Cx.cmTh_i`, with `Cx.cmW = q^{−1} = e^{π}`,
-    inverse `Cx.cmW'`).
+    (`Cx.cmTh_1`) and `θ₃(π(z + i)) = e^{π}·e^{−2πiz}·θ₃(πz)` (`Cx.cmTh_i`, with `Cx.cmQW = q^{−1} = e^{π}`,
+    inverse `Cx.cmQW'`).
   * **`Cx.cmTh_c0`**: `∫₀¹ θ₃(πu) du = 1`, by termwise integration (`Cx.int01_sum01`) of the paired terms
     `q^{4n²}e^{2πinu} + q^{4(n+1)²}e^{−2πi(n+1)u}` and orthogonality (`Cx.ortho`).
 
@@ -115,14 +115,14 @@ theorem cm_ofZm2 : Eqv (ofZ (-2)) (-ofR (R.ofQ 2)) :=
    RE.eqv [] (e1 := .const 0) (e2 := .neg (.const 0)) fun v => by qrell⟩
 
 /-- `q^{−1} = e^{π}`, the constant of the `i`-multiplier. -/
-abbrev cmW : Cx := gq (R.ofQ (invSucc 3)) (-4)
+abbrev cmQW : Cx := gq (R.ofQ (invSucc 3)) (-4)
 /-- Its inverse `q`. -/
-abbrev cmW' : Cx := gq (R.ofQ (invSucc 3)) 4
+abbrev cmQW' : Cx := gq (R.ofQ (invSucc 3)) 4
 
-theorem cmW_inv : Eqv (cmW * cmW') (ofR (R.ofQ 1)) :=
+theorem cmQW_inv : Eqv (cmQW * cmQW') (ofR (R.ofQ 1)) :=
   eqv_trans (gq_mul _ _ _) (eqv_trans (gq_congr _ (by decide)) (gq_zero _))
 
-theorem cmW_exp : Eqv cmW (exp (ofR R.pi)) :=
+theorem cmQW_exp : Eqv cmQW (exp (ofR R.pi)) :=
   eqv_symm (eqv_trans (exp_ofR _) (ofR_respects (R.exp_respects (RE.eqv [R.pi] (e1 := .var 0)
     (e2 := .neg (.mul (.mul (.var 0) (.const (ofInt (-4)))) (.const (invSucc 3)))) fun v => by qrell))))
 
@@ -138,12 +138,12 @@ theorem cmTh_1 (z : Cx) : Eqv (cmTh (z + ofR (R.ofQ 1))) (cmTh z) :=
   eqv_trans (ellTh3_congr (CE.eqv [ofR R.pi, z] (e1 := .mul (.var 0) (.add (.var 1) (.const 1)))
     (e2 := .add (.mul (.var 0) (.var 1)) (.var 0)) (fun v => by cering) (fun v => by cering))) (ellTh3_pR _)
 
-theorem cmTh_i (z : Cx) : Eqv (cmTh (z + cI)) (cmW * (exp (euK (-1) * z) * cmTh z)) := by
+theorem cmTh_i (z : Cx) : Eqv (cmTh (z + cI)) (cmQW * (exp (euK (-1) * z) * cmTh z)) := by
   refine eqv_trans (ellTh3_congr (CE.eqv [ofR R.pi, z] (e1 := .mul (.var 0) (.add (.var 1) .ci))
     (e2 := .add (.mul (.var 0) (.var 1)) (.mul .ci (.var 0))) (fun v => by cering) (fun v => by cering)))
     (eqv_trans (ellTh3_pI _) ?_)
   refine eqv_trans (mul_respects (mul_respects (eqv_refl _) (cm_ph2 z)) (eqv_refl _)) ?_
-  exact CE.eqv [cmW, exp (euK (-1) * z), cmTh z] (e1 := .mul (.mul (.var 0) (.var 1)) (.var 2))
+  exact CE.eqv [cmQW, exp (euK (-1) * z), cmTh z] (e1 := .mul (.mul (.var 0) (.var 1)) (.var 2))
     (e2 := .mul (.var 0) (.mul (.var 1) (.var 2))) (fun v => by cering) (fun v => by cering)
 
 /-! ## `∫₀¹ θ₃(πu) du = 1` -/

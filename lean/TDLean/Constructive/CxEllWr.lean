@@ -13,7 +13,7 @@
     `c₀(θ₁(a)θ₁''(a) − θ₁'(a)²) = θ₁(a)²·θ₃(0)θ₃''(0) − θ₃(a)²·θ₁'(0)²`,
     i.e. `Z₁′ = θ₃''(0)/θ₃(0) − (θ₁'(0)/θ₃(0))²·P`.
   Method: both sides of T1 (resp. of `∂_b T1`) are differentiated on a strip `|Im| ≤ B` by the product,
-  sum, constant, translation and reflection rules (`Cx.ellHD_*`, from `mulD`, `addD`, `negD`), and
+  sum, constant, translation and reflection rules (`Cx.ellHDr_*`, from `mulD`, `addD`, `negD`), and
   derivatives of pointwise-equal functions agree (`Cx.ell_unique`, from `deriv_unique_core`). At `b = 0`,
   `θ₃'(0) = 0` and `θ₁(0) = 0` kill the extra terms.
 
@@ -34,7 +34,7 @@ namespace Cx
 /-! ## A calculus for total functions on strips -/
 
 /-- `F` has the derivative `G` on the strip `|Im x| ≤ B` (some modulus). -/
-def ellHD (B : Nat) (F G : Cx → Cx) : Prop :=
+def ellHDr (B : Nat) (F G : Cx → Cx) : Prop :=
   ∃ ω : Nat → Nat, HasDerivOnD (ImB B) (fun x _ => F x) (fun x _ => G x) ω
 
 /-- `F` is bounded by `M` on the strip `|Im x| ≤ B`. -/
@@ -44,26 +44,26 @@ section Calc
 
 variable {B : Nat}
 
-theorem ellHD_congr {F F2 G G2 : Cx → Cx} (h : ellHD B F G) (eF : ∀ x, Eqv (F x) (F2 x))
-    (eG : ∀ x, Eqv (G x) (G2 x)) : ellHD B F2 G2 :=
+theorem ellHDr_congr {F F2 G G2 : Cx → Cx} (h : ellHDr B F G) (eF : ∀ x, Eqv (F x) (F2 x))
+    (eG : ∀ x, Eqv (G x) (G2 x)) : ellHDr B F2 G2 :=
   let ⟨_, d⟩ := h; ⟨_, ell_hdF d eF eG⟩
 
-theorem ellHD_add {F F' G G' : Cx → Cx} (hF : ellHD B F F') (hG : ellHD B G G') :
-    ellHD B (fun x => F x + G x) (fun x => F' x + G' x) :=
+theorem ellHDr_add {F F' G G' : Cx → Cx} (hF : ellHDr B F F') (hG : ellHDr B G G') :
+    ellHDr B (fun x => F x + G x) (fun x => F' x + G' x) :=
   let ⟨_, a⟩ := hF; let ⟨_, b⟩ := hG; ⟨_, addD a b⟩
 
-theorem ellHD_neg {F F' : Cx → Cx} (hF : ellHD B F F') : ellHD B (fun x => -F x) (fun x => -F' x) :=
+theorem ellHDr_neg {F F' : Cx → Cx} (hF : ellHDr B F F') : ellHDr B (fun x => -F x) (fun x => -F' x) :=
   let ⟨_, a⟩ := hF; ⟨_, negD a⟩
 
-theorem ellHD_cmul {F F' : Cx → Cx} (c : Cx) (hF : ellHD B F F') : ellHD B (fun x => c * F x) (fun x => c * F' x) :=
+theorem ellHDr_cmul {F F' : Cx → Cx} (c : Cx) (hF : ellHDr B F F') : ellHDr B (fun x => c * F x) (fun x => c * F' x) :=
   let ⟨_, a⟩ := hF; ⟨_, ell_hdC a c (norm_le_cxM c)⟩
 
-theorem ellHD_mulc {F F' : Cx → Cx} (c : Cx) (hF : ellHD B F F') : ellHD B (fun x => F x * c) (fun x => F' x * c) :=
-  ellHD_congr (ellHD_cmul c hF) (fun _ => mul_comm _ _) fun _ => mul_comm _ _
+theorem ellHDr_mulc {F F' : Cx → Cx} (c : Cx) (hF : ellHDr B F F') : ellHDr B (fun x => F x * c) (fun x => F' x * c) :=
+  ellHDr_congr (ellHDr_cmul c hF) (fun _ => mul_comm _ _) fun _ => mul_comm _ _
 
-theorem ellHD_mul {F F' G G' : Cx → Cx} {BF BF' BG BG' : Nat} (hF : ellHD B F F') (hG : ellHD B G G')
+theorem ellHDr_mul {F F' G G' : Cx → Cx} {BF BF' BG BG' : Nat} (hF : ellHDr B F F') (hG : ellHDr B G G')
     (hBF : ellTB B F BF) (hBF' : ellTB B F' BF') (hBG : ellTB B G BG) (hBG' : ellTB B G' BG') :
-    ellHD B (fun x => F x * G x) (fun x => F' x * G x + F x * G' x) :=
+    ellHDr B (fun x => F x * G x) (fun x => F' x * G x + F x * G' x) :=
   let ⟨_, a⟩ := hF; let ⟨_, b⟩ := hG; ⟨_, mulD a b hBF hBF' hBG hBG'⟩
 
 theorem ell_tr_alg (z h c : Cx) : Eqv ((z + h) + c) ((z + c) + h) :=
@@ -80,9 +80,9 @@ theorem ell_rf_alg2 (A1 A0 G h : Cx) : Eqv (A1 + -A0 + -((-G) * h)) (A1 + -A0 + 
     (fun v => by cering) (fun v => by cering)
 
 /-- **Translation**: `x ↦ F(x + c)`. -/
-theorem ellHD_trans {F G : Cx → Cx} (hFe : ∀ {a b : Cx}, Eqv a b → Eqv (F a) (F b)) {B' : Nat}
-    (hd : ellHD B' F G) (c : Cx) (hc : ∀ x, ImB B x → ImB B' (x + c)) :
-    ellHD B (fun x => F (x + c)) (fun x => G (x + c)) := by
+theorem ellHDr_trans {F G : Cx → Cx} (hFe : ∀ {a b : Cx}, Eqv a b → Eqv (F a) (F b)) {B' : Nat}
+    (hd : ellHDr B' F G) (c : Cx) (hc : ∀ x, ImB B x → ImB B' (x + c)) :
+    ellHDr B (fun x => F (x + c)) (fun x => G (x + c)) := by
   obtain ⟨ω, d⟩ := hd
   refine ⟨ω, fun k z h hz hzh hh => ?_⟩
   have e := d k (z + c) h (hc z hz) (imB_respects (ell_tr_alg z h c) (hc _ hzh)) hh
@@ -90,19 +90,19 @@ theorem ellHD_trans {F G : Cx → Cx} (hFe : ∀ {a b : Cx}, Eqv a b → Eqv (F 
     (eqv_refl _))) e
 
 /-- **Translation on the left**: `x ↦ F(c + x)`. -/
-theorem ellHD_transL {F G : Cx → Cx} (hFe : ∀ {a b : Cx}, Eqv a b → Eqv (F a) (F b))
+theorem ellHDr_transL {F G : Cx → Cx} (hFe : ∀ {a b : Cx}, Eqv a b → Eqv (F a) (F b))
     (hGe : ∀ {a b : Cx}, Eqv a b → Eqv (G a) (G b)) {B' : Nat}
-    (hd : ellHD B' F G) (c : Cx) (hc : ∀ x, ImB B x → ImB B' (c + x)) :
-    ellHD B (fun x => F (c + x)) (fun x => G (c + x)) :=
-  ellHD_congr (ellHD_trans hFe hd c fun x hx => imB_respects (mul_comm' c x) (hc x hx))
+    (hd : ellHDr B' F G) (c : Cx) (hc : ∀ x, ImB B x → ImB B' (c + x)) :
+    ellHDr B (fun x => F (c + x)) (fun x => G (c + x)) :=
+  ellHDr_congr (ellHDr_trans hFe hd c fun x hx => imB_respects (mul_comm' c x) (hc x hx))
     (fun x => hFe (mul_comm' x c)) (fun x => hGe (mul_comm' x c))
 where mul_comm' (a b : Cx) : Eqv (a + b) (b + a) :=
   CE.eqv [a, b] (e1 := .add (.var 0) (.var 1)) (e2 := .add (.var 1) (.var 0)) (fun v => by cering) (fun v => by cering)
 
 /-- **Reflection**: `x ↦ F(c − x)` has the derivative `−G(c − x)`. -/
-theorem ellHD_refl {F G : Cx → Cx} (hFe : ∀ {a b : Cx}, Eqv a b → Eqv (F a) (F b)) {B' : Nat}
-    (hd : ellHD B' F G) (c : Cx) (hc : ∀ x, ImB B x → ImB B' (c + -x)) :
-    ellHD B (fun x => F (c + -x)) (fun x => -G (c + -x)) := by
+theorem ellHDr_refl {F G : Cx → Cx} (hFe : ∀ {a b : Cx}, Eqv a b → Eqv (F a) (F b)) {B' : Nat}
+    (hd : ellHDr B' F G) (c : Cx) (hc : ∀ x, ImB B x → ImB B' (c + -x)) :
+    ellHDr B (fun x => F (c + -x)) (fun x => -G (c + -x)) := by
   obtain ⟨ω, d⟩ := hd
   refine ⟨ω, fun k z h hz hzh hh => ?_⟩
   have e := d k (c + -z) (-h) (hc z hz) (imB_respects (ell_rf_alg c z h) (hc _ hzh))
@@ -124,7 +124,7 @@ theorem ellTB_neg {F : Cx → Cx} {M : Nat} (hB : ellTB B F M) : ellTB B (fun x 
   fun x hx => R.le_of_eqv_of_le (norm_neg _) (hB x hx)
 
 /-- **Derivatives of pointwise-equal functions agree** on a strip. -/
-theorem ell_unique {F1 F2 G1 G2 : Cx → Cx} (h1 : ellHD B F1 G1) (h2 : ellHD B F2 G2)
+theorem ell_unique {F1 F2 G1 G2 : Cx → Cx} (h1 : ellHDr B F1 G1) (h2 : ellHDr B F2 G2)
     (hF : ∀ x, Eqv (F1 x) (F2 x)) {p : Cx} (hp : ImB B p) : Eqv (G1 p) (G2 p) := by
   obtain ⟨ω1, d1⟩ := h1
   obtain ⟨ω2, d2⟩ := h2
@@ -144,10 +144,10 @@ end Calc
 
 /-! ## The theta functions in this calculus -/
 
-theorem hd1 (B : Nat) : ellHD B ellTh1 ellTh1d := ⟨_, ellTh1_hasDeriv B⟩
-theorem hd1d (B : Nat) : ellHD B ellTh1d ellTh1dd := ⟨_, ellTh1d_hasDeriv B⟩
-theorem hd3 (B : Nat) : ellHD B ellTh3 ellTh3d := ⟨_, ellTh3_hasDeriv B⟩
-theorem hd3d (B : Nat) : ellHD B ellTh3d ellTh3dd := ⟨_, ellTh3d_hasDeriv B⟩
+theorem hd1 (B : Nat) : ellHDr B ellTh1 ellTh1d := ⟨_, ellTh1_hasDeriv B⟩
+theorem hd1d (B : Nat) : ellHDr B ellTh1d ellTh1dd := ⟨_, ellTh1d_hasDeriv B⟩
+theorem hd3 (B : Nat) : ellHDr B ellTh3 ellTh3d := ⟨_, ellTh3_hasDeriv B⟩
+theorem hd3d (B : Nat) : ellHDr B ellTh3d ellTh3dd := ⟨_, ellTh3d_hasDeriv B⟩
 
 theorem tb1 (B : Nat) : ellTB B ellTh1 (ellDB 0 B) := fun _ hx => ellTh1_bd hx
 theorem tb1d (B : Nat) : ellTB B ellTh1d (ellDB 1 B) := fun _ hx => ellTh1d_bd hx
@@ -157,9 +157,9 @@ theorem tb3d (B : Nat) : ellTB B ellTh3d (ellDB 1 B) := fun _ hx => ellTh3d_bd h
 theorem tb3dd (B : Nat) : ellTB B ellTh3dd (ellDB 2 B) := fun _ hx => ellTh3dd_bd hx
 
 /-- The square rule `(FF)' = F'F + FF'` for `θ`. -/
-theorem ellHD_sq {F F' : Cx → Cx} {B M0 M1 : Nat} (hF : ellHD B F F') (hB0 : ellTB B F M0) (hB1 : ellTB B F' M1) :
-    ellHD B (fun x => F x * F x) (fun x => F' x * F x + F x * F' x) :=
-  ellHD_mul hF hF hB0 hB1 hB0 hB1
+theorem ellHDr_sq {F F' : Cx → Cx} {B M0 M1 : Nat} (hF : ellHDr B F F') (hB0 : ellTB B F M0) (hB1 : ellTB B F' M1) :
+    ellHDr B (fun x => F x * F x) (fun x => F' x * F x + F x * F' x) :=
+  ellHDr_mul hF hF hB0 hB1 hB0 hB1
 
 /-! ## A4: `∂_a T1` -/
 
@@ -171,14 +171,14 @@ theorem ell_dT1a (a b : Cx) :
         -((ellTh3d a * ellTh3 a + ellTh3 a * ellTh3d a) * (ellTh1 b * ellTh1 b))) := by
   have hb : ∀ x, ImB (cxM a) x → ImB (cxM a + cxM b) (x + b) := fun x hx => imB_add hx (imB_cxM b)
   have hb' : ∀ x, ImB (cxM a) x → ImB (cxM a + cxM b) (x + -b) := fun x hx => imB_add hx (imB_neg (imB_cxM b))
-  have P := ellHD_trans ellTh1_congr (hd1 (cxM a + cxM b)) b hb
-  have M := ellHD_trans ellTh1_congr (hd1 (cxM a + cxM b)) (-b) hb'
-  have L := ellHD_cmul (ellTh3 (ofR (R.ofQ 0)) * ellTh3 (ofR (R.ofQ 0)))
-    (ellHD_mul P M (ellTB_trans (tb1 _) hb) (ellTB_trans (tb1d _) hb) (ellTB_trans (tb1 _) hb')
+  have P := ellHDr_trans ellTh1_congr (hd1 (cxM a + cxM b)) b hb
+  have M := ellHDr_trans ellTh1_congr (hd1 (cxM a + cxM b)) (-b) hb'
+  have L := ellHDr_cmul (ellTh3 (ofR (R.ofQ 0)) * ellTh3 (ofR (R.ofQ 0)))
+    (ellHDr_mul P M (ellTB_trans (tb1 _) hb) (ellTB_trans (tb1d _) hb) (ellTB_trans (tb1 _) hb')
       (ellTB_trans (tb1d _) hb'))
-  have R1 := ellHD_mulc (ellTh3 b * ellTh3 b) (ellHD_sq (hd1 (cxM a)) (tb1 _) (tb1d _))
-  have R3 := ellHD_neg (ellHD_mulc (ellTh1 b * ellTh1 b) (ellHD_sq (hd3 (cxM a)) (tb3 _) (tb3d _)))
-  exact ell_unique L (ellHD_add R1 R3) (fun x => ell_T1 x b) (imB_cxM a)
+  have R1 := ellHDr_mulc (ellTh3 b * ellTh3 b) (ellHDr_sq (hd1 (cxM a)) (tb1 _) (tb1d _))
+  have R3 := ellHDr_neg (ellHDr_mulc (ellTh1 b * ellTh1 b) (ellHDr_sq (hd3 (cxM a)) (tb3 _) (tb3d _)))
+  exact ell_unique L (ellHDr_add R1 R3) (fun x => ell_T1 x b) (imB_cxM a)
 
 theorem ell_A4_alg1 (c0 M N u u' : Cx) :
     Eqv (c0 * (ofR (R.ofQ 2) * (u * u') * M + -(u * u * N)))
@@ -222,14 +222,14 @@ theorem ell_dT1b (a y : Cx) :
         -(ellTh3 a * ellTh3 a * (ellTh1d y * ellTh1 y + ellTh1 y * ellTh1d y))) := by
   have hp : ∀ x, ImB (cxM y) x → ImB (cxM a + cxM y) (a + x) := fun x hx => imB_add (imB_cxM a) hx
   have hm : ∀ x, ImB (cxM y) x → ImB (cxM a + cxM y) (a + -x) := fun x hx => imB_add (imB_cxM a) (imB_neg hx)
-  have P := ellHD_transL ellTh1_congr ellTh1d_congr (hd1 (cxM a + cxM y)) a hp
-  have M := ellHD_refl ellTh1_congr (hd1 (cxM a + cxM y)) a hm
-  have L := ellHD_cmul (ellTh3 (ofR (R.ofQ 0)) * ellTh3 (ofR (R.ofQ 0)))
-    (ellHD_mul P M (ellTB_transL (tb1 _) hp) (ellTB_transL (tb1d _) hp) (ellTB_refl (tb1 _) hm)
+  have P := ellHDr_transL ellTh1_congr ellTh1d_congr (hd1 (cxM a + cxM y)) a hp
+  have M := ellHDr_refl ellTh1_congr (hd1 (cxM a + cxM y)) a hm
+  have L := ellHDr_cmul (ellTh3 (ofR (R.ofQ 0)) * ellTh3 (ofR (R.ofQ 0)))
+    (ellHDr_mul P M (ellTB_transL (tb1 _) hp) (ellTB_transL (tb1d _) hp) (ellTB_refl (tb1 _) hm)
       (ellTB_neg (ellTB_refl (tb1d _) hm)))
-  have R3 := ellHD_cmul (ellTh1 a * ellTh1 a) (ellHD_sq (hd3 (cxM y)) (tb3 _) (tb3d _))
-  have R1 := ellHD_neg (ellHD_cmul (ellTh3 a * ellTh3 a) (ellHD_sq (hd1 (cxM y)) (tb1 _) (tb1d _)))
-  exact ell_unique L (ellHD_add R3 R1) (fun x => ell_T1 a x) (imB_cxM y)
+  have R3 := ellHDr_cmul (ellTh1 a * ellTh1 a) (ellHDr_sq (hd3 (cxM y)) (tb3 _) (tb3d _))
+  have R1 := ellHDr_neg (ellHDr_cmul (ellTh3 a * ellTh3 a) (ellHDr_sq (hd1 (cxM y)) (tb1 _) (tb1d _)))
+  exact ell_unique L (ellHDr_add R3 R1) (fun x => ell_T1 a x) (imB_cxM y)
 
 theorem ell_A5_algL (c0 U U1 U2 : Cx) :
     Eqv (c0 * ((U2 * U + U1 * -U1) + (U1 * -U1 + U * -(-U2))))
@@ -278,22 +278,22 @@ theorem ell_A5 (a : Cx) :
   have hm : ∀ x, ImB (cxM (ofR (R.ofQ 0))) x → ImB (cxM a + cxM (ofR (R.ofQ 0))) (a + -x) :=
     fun x hx => imB_add (imB_cxM a) (imB_neg hx)
   -- the left side of `∂_b T1`, differentiated once more
-  have A := ellHD_transL ellTh1d_congr ellTh1dd_congr (hd1d (cxM a + cxM (ofR (R.ofQ 0)))) a hp
-  have Bm := ellHD_refl ellTh1_congr (hd1 (cxM a + cxM (ofR (R.ofQ 0)))) a hm
-  have C := ellHD_transL ellTh1_congr ellTh1d_congr (hd1 (cxM a + cxM (ofR (R.ofQ 0)))) a hp
-  have E := ellHD_neg (ellHD_refl ellTh1d_congr (hd1d (cxM a + cxM (ofR (R.ofQ 0)))) a hm)
-  have L1 := ellHD_mul A Bm (ellTB_transL (tb1d _) hp) (ellTB_transL (tb1dd _) hp) (ellTB_refl (tb1 _) hm)
+  have A := ellHDr_transL ellTh1d_congr ellTh1dd_congr (hd1d (cxM a + cxM (ofR (R.ofQ 0)))) a hp
+  have Bm := ellHDr_refl ellTh1_congr (hd1 (cxM a + cxM (ofR (R.ofQ 0)))) a hm
+  have C := ellHDr_transL ellTh1_congr ellTh1d_congr (hd1 (cxM a + cxM (ofR (R.ofQ 0)))) a hp
+  have E := ellHDr_neg (ellHDr_refl ellTh1d_congr (hd1d (cxM a + cxM (ofR (R.ofQ 0)))) a hm)
+  have L1 := ellHDr_mul A Bm (ellTB_transL (tb1d _) hp) (ellTB_transL (tb1dd _) hp) (ellTB_refl (tb1 _) hm)
     (ellTB_neg (ellTB_refl (tb1d _) hm))
-  have L2 := ellHD_mul C E (ellTB_transL (tb1 _) hp) (ellTB_transL (tb1d _) hp)
+  have L2 := ellHDr_mul C E (ellTB_transL (tb1 _) hp) (ellTB_transL (tb1d _) hp)
     (ellTB_neg (ellTB_refl (tb1d _) hm)) (ellTB_neg (ellTB_neg (ellTB_refl (tb1dd _) hm)))
-  have L := ellHD_cmul (ellTh3 (ofR (R.ofQ 0)) * ellTh3 (ofR (R.ofQ 0))) (ellHD_add L1 L2)
+  have L := ellHDr_cmul (ellTh3 (ofR (R.ofQ 0)) * ellTh3 (ofR (R.ofQ 0))) (ellHDr_add L1 L2)
   -- the right side
-  have R3a := ellHD_mul (hd3d (cxM (ofR (R.ofQ 0)))) (hd3 _) (tb3d _) (tb3dd _) (tb3 _) (tb3d _)
-  have R3b := ellHD_mul (hd3 (cxM (ofR (R.ofQ 0)))) (hd3d _) (tb3 _) (tb3d _) (tb3d _) (tb3dd _)
-  have R1a := ellHD_mul (hd1d (cxM (ofR (R.ofQ 0)))) (hd1 _) (tb1d _) (tb1dd _) (tb1 _) (tb1d _)
-  have R1b := ellHD_mul (hd1 (cxM (ofR (R.ofQ 0)))) (hd1d _) (tb1 _) (tb1d _) (tb1d _) (tb1dd _)
-  have Rr := ellHD_add (ellHD_cmul (ellTh1 a * ellTh1 a) (ellHD_add R3a R3b))
-    (ellHD_neg (ellHD_cmul (ellTh3 a * ellTh3 a) (ellHD_add R1a R1b)))
+  have R3a := ellHDr_mul (hd3d (cxM (ofR (R.ofQ 0)))) (hd3 _) (tb3d _) (tb3dd _) (tb3 _) (tb3d _)
+  have R3b := ellHDr_mul (hd3 (cxM (ofR (R.ofQ 0)))) (hd3d _) (tb3 _) (tb3d _) (tb3d _) (tb3dd _)
+  have R1a := ellHDr_mul (hd1d (cxM (ofR (R.ofQ 0)))) (hd1 _) (tb1d _) (tb1dd _) (tb1 _) (tb1d _)
+  have R1b := ellHDr_mul (hd1 (cxM (ofR (R.ofQ 0)))) (hd1d _) (tb1 _) (tb1d _) (tb1d _) (tb1dd _)
+  have Rr := ellHDr_add (ellHDr_cmul (ellTh1 a * ellTh1 a) (ellHDr_add R3a R3b))
+    (ellHDr_neg (ellHDr_cmul (ellTh3 a * ellTh3 a) (ellHDr_add R1a R1b)))
   have U := ell_unique L Rr (fun x => ell_dT1b a x) (imB_cxM (ofR (R.ofQ 0)))
   -- evaluate at `0`
   have ea : Eqv (a + ofR (R.ofQ 0)) a := eqv_symm (add_zero' a)
