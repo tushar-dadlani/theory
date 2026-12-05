@@ -5623,6 +5623,9 @@ import TDLean.Audit.EllLinkGuards2
 import TDLean.Audit.EllWpGuards
 import TDLean.Audit.EllID4Guards
 import TDLean.Audit.EllApartGuards
+import TDLean.Audit.HeckeC3CxGuards
+import TDLean.Audit.HeckeC3CxEllGuards
+import TDLean.Audit.HeckeC3CxWGuards
 import TDLean.Millennium.LemniscateOddTorsion
 import TDLean.Millennium.HeckeC4Cocycle
 import TDLean.Millennium.HeckeC4
@@ -5648,6 +5651,13 @@ import TDLean.Millennium.HeckeC5NonVacuity
 import TDLean.Millennium.HeckeC5Birch
 import TDLean.Millennium.HeckeC3Transfer
 import TDLean.Millennium.HeckeC3Norm
+import TDLean.Millennium.HeckeC3Cx
+import TDLean.Millennium.HeckeC3CxTor
+import TDLean.Millennium.HeckeC3CxDup
+import TDLean.Millennium.HeckeC3CxBirch
+import TDLean.Millennium.HeckeC3CxOrb
+import TDLean.Millennium.HeckeC3CxEll
+import TDLean.Millennium.HeckeC3CxW
 import TDLean.Millennium.BSDp1Leg
 import TDLean.Millennium.BSDp1Kill
 import TDLean.Millennium.BSDp1Descent
