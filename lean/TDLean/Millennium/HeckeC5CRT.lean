@@ -236,7 +236,8 @@ end crt
 /-! ## 3. Hecke's formula over a double index, and in CRT coordinates -/
 
 theorem rsum_mul_left2 (c : A) (F : ℕ → ℕ → A) (p n : ℕ) :
-    c * rsum (fun u => rsum (fun v => F u v) p) n = rsum (fun u => rsum (fun v => c * F u v) p) n := by
+    c * rsum (fun u => rsum (fun v => F u v) p) n
+      = rsum (fun u => rsum (fun v => c * F u v) p) n := by
   rw [← rsum_mul_left]
   exact rsum_congr n fun u _ => (rsum_mul_left c (fun v => F u v) p).symm
 
