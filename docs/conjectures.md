@@ -69,6 +69,23 @@ For primes `p ≡ 1 (8)`, with `h = h(−4p)`, `A = #{x² + 2y² + 8z² = p}` an
   in the literature yet, and is genus-theory flavoured.
 - With `4 ∣ h`: `(2h − B)² ≡ 4h (mod 32) ⟺ B ≡ h (mod 8)`. So **C1 ⟺ Tunnell's formula (mod 32) + C3′**.
 
+**Update (2026-12-05, `docs/c3prime_scoping.md`): C3′ is proved on paper and is equivalent to Barrucand–Cohn.**
+- Orbit count under sign changes (`x` odd): `B ≡ 4(P₂ + P₃₂) (mod 8)` with `P_k = #{x, y > 0 : x² + ky² = p}`;
+  `P₂ = 1`, `P₃₂ = e := [p = x² + 32y²]`, so `B ≡ 4(1 + e) (mod 8)`. Barrucand–Cohn is `h ≡ 4(1 + e) (mod 8)`.
+  Hence **C3′ ⟺ BC**, and C1 ⟺ Tunnell mod 32 + BC: all of C1's difficulty is the mod-32 part.
+- The same count gives `A ≡ 0 (mod 16)` and **`c := (2B − A)/2 ≡ 4(1 + e) (mod 8)`, with no class numbers**
+  (re-checked independently on the 186 primes `p ≡ 1 (8)` below 6000). So **Tunnell's identity `S_p = c²` alone gives
+  `v₂(S_p) = 4 ⟺ p ≠ x² + 32y²`** (Zhao's `k = 1` statement without Zhao, and without BC). Lean target:
+  `LamP_one_ne_of_Tunnell` (about 1–1.7 kloc; needs `isqrtN` correctness, the orbit lemmas, and a choice-free
+  Fermat theorem for `x² + 16y²`). The remaining gap is then the Tunnell identity itself (L4).
+- Exact formula: the genus of `x² + 2y² + 32z²` has two classes (the other is `2x² + (2y − z)² + 8z²`), one spinor
+  genus, and `B = 2h + c` (genus average plus Tunnell's cusp coefficient).
+
+| id | statement | evidence | literature | useful for | status |
+|---|---|---|---|---|---|
+| C3′ | `B ≡ h(−4p) (mod 8)` | 19552 primes `< 10⁶` | equivalent to Barrucand–Cohn (1969) | — | **proved (paper)**, ⟺ BC |
+| M16 | `c ≡ h + 8(1 − (2/p)₄) (mod 16)`, equivalently `B ≡ 3h + 8·[p ≠ x² + 64y²] (mod 16)`; on Birch sums `S_p ≡ (h + 8[p ≠ x² + 64y²])² (mod 128)` | 19552 primes `< 10⁶` (held out above 50000); Birch-sum form `p < 30000` without assuming Tunnell | not located | next level of C1: for `p = x² + 32y²`, `v₂(S_p) ≥ 8 ⟺ h ≡ 8[p ≠ x² + 64y²] (mod 16)` | tested, new? |
+
 **Consequence for the Lean route.** C1 is not cheaper than Tunnell unless "Tunnell mod 32" can be proved without
 Waldspurger. Possible ways to do that:
 - an Eisenstein congruence for the Birch sum itself (E1);
