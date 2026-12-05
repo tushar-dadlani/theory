@@ -363,3 +363,36 @@ BSD for all `p` conditional only on Tunnell's identity at `p`.
 `S_p ≠ 0`.
 
 No new findings; no defect in any headline claim.
+
+### Update (2026-12-05, later): theta transformation laws and the link
+
+Both merges verified by the merge routine (guard footprints counted on the branch diff, no sorry / axiom /
+native_decide, full capped build green, `check_sorry` clean).
+
+1. **`EllCM`, `EllDist` proved** (`CxEllUniq`, `CxEllThInt`, `CxEllCM`, `CxEllDist`; `16ec532e`; 46 guards, 45 at
+   `[propext, Quot.sound]` and `eu_floor` at `[propext]`). The engine is a uniqueness theorem `eu_zero` (an entire
+   `G` with `G(z+1) = G(z)`, `G(z+i) = w·e^{−2πiz}·G(z)`, `∫₀¹ G = 0` vanishes) plus `∫₀¹ θ₃(πu) du = 1`. For
+   `EllDist`, `e^{−π(1+i)w²/2}·θ₂θ₄(πuw)` has θ₃'s multipliers; invertibility of the constant uses
+   `θ₃(0)⁴ = 2θ₂(0)²θ₄(0)²` and the new bound `1 ≤ Re θ₃(0)`. **ID2 and ID3 of C3-5 are now unconditional**
+   (`ellX_ID2m_uncond`, `ellX_ID3m_uncond`). The earlier numerical-only status of these laws is superseded.
+2. **The link proved** (`CxEllLinkF/N/J/K/V`, `CxEllLink`; `ed622762`; 44 guards, all `[propext, Quot.sound]`).
+   `ell_link`: `θ₁(πz)·(Hs(z) − 2πi·Im z) = π·θ₁′(πz)` for every `z` off `ℤ[i]` (rate-`k` hypothesis `LA k z`), via
+   `lnkD_zero`. The proof is Fourier analysis on horizontal strips (coefficient constancy, `i`-shift recursion,
+   reflection, no jump across `y = 0` using a bound on `D` near the lattice, Fejér at rational points, then lattice
+   shifts and uniform continuity). It avoids deciding whether a rational is an integer.
+
+**Minor finding.**
+
+| # | Severity | Finding | Fix |
+|---|---|---|---|
+| M17 | low (maintainability) | `CxEllCore` (hence `CxEllLiouville`) and the `CxEllX` chain both define `Cx.elK`, so they cannot be imported together; `CxEllUniq` duplicates the needed Liouville helpers under `eu_*` names | rename one `elK` and dedupe; not urgent, no soundness impact |
+
+**Route C, current status.** Proved: C3-3 theta identities, C3-4 the link, C3-5 apart from `℘ = ϖ_θ²X`
+(κ = 0 is `ell_kappa`; the assembly is in progress). In progress: C3-6 (ID4, route γ, apartness taken as hypotheses),
+C3-7 (θ₁ lower bounds and `InvOrbit` data at `p`-torsion). Open: C3-8 (setoid-to-ring transfer into `CxQ`). The
+caveat stands: even complete, route C gives `16 ∣ S_p`, not `S_p ≠ 0`.
+
+**BSD family `p ≡ 1 (mod 8)`, `p ≠ x² + 32y²`:** unchanged since the night update (rank 0 for all `p`;
+BSD unconditional below 20000, 285 curves; BSD for all `p` conditional only on Tunnell's identity).
+
+No defect in any headline claim.
