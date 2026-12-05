@@ -58,3 +58,7 @@ import TDLean.Constructive.CxDistLabel
 /-- info: 'TDLean.Constructive.Cx.dist_Dpb_conj' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dist_Dpb_conj
+
+/-- info: 'TDLean.Constructive.Cx.dlC_lab' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.Cx.dlC_lab

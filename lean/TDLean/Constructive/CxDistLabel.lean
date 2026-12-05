@@ -20,6 +20,8 @@
         Σ_{y<p} eLab(x, y) = (a₀ − b₀ i) · eLab(c x mod p, 0).
 
     The second is `dist_row` for `π̄` (also primary) with `r ↦ p − r` and the coordinates swapped.
+  * **`Cx.dlC1`, `Cx.dlC2`, `Cx.lgG_phi`**: the label `u + v i` lifted to `≡ 1 (mod 2+2i)` has `LgG` equal to
+    `eLab` at `φ(u, v) = ((u + r v) mod p, (u + (p − r) v) mod p)` (`HeckeC5CRT.φ1`, `φ2`): the bridge to (K′).
   * **`Cx.bez_of_prime`**, **`Cx.sign_choice`**: Bézout `u a₀ + w b₀ = 1` from `p` prime, and for every `r`
     with `p ∣ r² + 1` one of `p ∣ a₀ − b₀ r`, `p ∣ a₀ + b₀ r` (so the side condition only fixes the sign of `b₀`).
 
@@ -528,6 +530,55 @@ theorem dist_Dpb {p : Nat} (hp : IsPrime p) (h8 : p % 8 = 1) {a0 b0 : Int}
   intro x hx
   exact dist_row hsum' hbez' hm hA' hr' hc π1 π2 (fun x' y' => dlB1 (q + 1) y' x')
     (fun x' y' => dlB2 (q + 1) r y' x') (fun x' y' _ _ => dlLab_swap hrp.le (dlB_lab hm hr y' x')) x hx
+
+/-! ## Labels by `u + v i` and the CRT map `φ` -/
+
+/-- **The label `u + v i` lifted to `≡ 1 (mod 2+2i)`**: first component `≡ u (mod p)`, `≡ 1 (mod 4)`. -/
+def dlC1 (p u : Nat) : Nat := ((u : Int) + (p : Int) * ((1 - (u : Int)) % 4)).toNat
+
+/-- Second component `≡ v (mod p)`, `≡ 0 (mod 4)`. -/
+def dlC2 (p v : Nat) : Nat := ((v : Int) + (p : Int) * ((0 - (v : Int)) % 4)).toNat
+
+/-- `u + v i` (lifted) has CRT coordinates `φ(u, v) = ((u + r v) mod p, (u + (p − r) v) mod p)`
+(`HeckeC5CRT.φ1`, `φ2`). -/
+theorem dlC_lab {p r : Nat} {m : Int} (hm : (p : Int) = 4 * m + 1) (hrp : r ≤ p) (u v : Nat) :
+    dlLab p r (((u + r * v) % p : Nat) : Int) (((u + (p - r) * v) % p : Nat) : Int) (dlC1 p u) (dlC2 p v) := by
+  have hp : 0 < p := by omega
+  have e1 : ((dlC1 p u : Nat) : Int) = (u : Int) + (p : Int) * ((1 - (u : Int)) % 4) :=
+    Int.toNat_of_nonneg (Int.add_nonneg (by omega) (Int.mul_nonneg (by omega) (Int.emod_nonneg _ (by decide))))
+  have e2 : ((dlC2 p v : Nat) : Int) = (v : Int) + (p : Int) * ((0 - (v : Int)) % 4) :=
+    Int.toNat_of_nonneg (Int.add_nonneg (by omega) (Int.mul_nonneg (by omega) (Int.emod_nonneg _ (by decide))))
+  have m1 := lift_mod4 hm (u : Int) 1
+  have m2 := lift_mod4 hm (v : Int) 0
+  have d1 := dvd_sub_emod ((u + r * v : Nat) : Int) (p : Int)
+  have d2 := dvd_sub_emod ((u + (p - r) * v : Nat) : Int) (p : Int)
+  have er : (((p - r : Nat)) : Int) = (p : Int) - r := by omega
+  unfold dlLab
+  rw [e1, e2, Int.natCast_emod, Int.natCast_emod]
+  rw [Nat.cast_add, Nat.cast_mul] at d1 ⊢
+  rw [Nat.cast_add, Nat.cast_mul, er] at d2
+  rw [Nat.cast_add, Nat.cast_mul, er]
+  generalize (1 - (u : Int)) % 4 = t1 at *
+  generalize (0 - (v : Int)) % 4 = t2 at *
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact dvd_of_eq_lin _ (Int.dvd_add d1 (Int.dvd_mul_right (p : Int) (t1 + r * t2))) (by ring)
+  · exact dvd_of_eq_lin _ (Int.dvd_add (Int.dvd_sub d2 (Int.dvd_mul_right (p : Int) (v : Int)))
+      (Int.dvd_mul_right (p : Int) (t1 - r * t2))) (by ring)
+  · exact dvd_of_eq_lin _ (Int.dvd_add m1 m2) (by ring)
+  · exact dvd_of_eq_lin _ (Int.dvd_sub m2 m1) (by ring)
+
+/-- **`LgG` of the lifted `u + v i` is the CRT table at `φ(u, v)`**: the bridge from labels `u + v i`
+(the shape of (K′)/(Kg)) to `eLab` (the shape of (Dist)). -/
+theorem lgG_phi {p r : Nat} {m : Int} (hm : (p : Int) = 4 * m + 1) (hr : (p : Int) ∣ (r : Int) * r + 1)
+    (hrp : r ≤ p) (u v : Nat) :
+    Eqv (LgG (4 * p - 1) (2 * p) (dlC1 p u) (dlC2 p v)) (eLab p r ((u + r * v) % p) ((u + (p - r) * v) % p)) := by
+  have hd : 4 * p - 1 + 1 = 2 * (2 * p) := by omega
+  have hMI : ((4 * p - 1 : Nat) : Int) + 1 = 4 * (p : Int) := by omega
+  obtain ⟨u1, u2⟩ := dlLab_uniq hm hr (dlC_lab hm hrp u v) (dlB_lab hm hr ((u + r * v) % p) ((u + (p - r) * v) % p))
+    ⟨0, by ring⟩ ⟨0, by ring⟩
+  refine lgG_class _ _ _ _ _ _ hd ⟨?_, ?_⟩
+  · rw [hMI]; exact emz_iff.2 u1
+  · rw [hMI]; exact emz_iff.2 u2
 
 /-! ## The other convention (`r ≡ i mod π`, i.e. `p ∣ a₀ + b₀ r`) -/
 
