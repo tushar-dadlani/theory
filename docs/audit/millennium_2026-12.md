@@ -510,3 +510,23 @@ stands: route C gives `16 ∣ S_p`, not `S_p ≠ 0`.
 BSD status for the family `p ≡ 1 (mod 8)`, `p ≠ x² + 32y²` is unchanged. Open findings: M7–M12, M18 (partly fixed).
 M19 is resolved in the sense that the false form is no longer used; heH′ itself is open. No defect in any headline
 claim.
+
+### Update (2026-12-05, final): route C closed
+
+`HeckeC3HeH` (S4 of `docs/heH_scoping.md`; 11 guards, all `[propext, Quot.sound]`; full build green, 11861 jobs,
+`check_sorry` clean on 8045 files) proves heH′ (`heHB`) and closes route C:
+
+**`HeckeC3Cx.sixteen_dvd_birch_uncond`**: for every prime `p ≡ 1 (mod 8)` and any `a₀, b₀, r, c` with
+`p = a₀² + b₀²`, `b₀` even, `a₀ + b₀ ≡ 1 (mod 4)`, `p ∣ r² + 1`, `p ∣ c − 2a₀`:
+`16 ∣ (K41.S p).1 ∧ (K41.S p).2 = 0`. Choice-free.
+
+- **Statement check (principle 2).** The conclusion is about the real Birch sum `K41.S p` (this resolves M1's concern
+  for the final result: `κ` and `S` are no longer free). The inputs always exist for such `p` (two squares, a square
+  root of `−1`); they are taken as data, not constructed. Consistent with the kernel evaluations: `S_41 = 0`,
+  `S_17 = 16`, and `S_p ∈ {16, 144}` for the 80 family primes below 5000.
+- **Non-vacuity (M2).** The orbit data are now built (`apOrbit`, `torOrbitB`), and every analytic hypothesis of the
+  C5 assembly is discharged, so M2 is closed for the route actually used.
+- **What it is not.** A divisibility, not `S_p ≠ 0`; it proves BSD for no new curve. It is a machine-checked,
+  choice-free proof of known mathematics (the Hecke-character route to `16 ∣ S_p`).
+
+Open findings: M7–M12, M18 (partly fixed). M1 and M2 closed for the final route. No defect in any headline claim.

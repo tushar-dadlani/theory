@@ -262,3 +262,11 @@ All choice-free, by reindexing with existing templates. Costs are in lines of Le
 | `heh_common.py` | library: `Hs` (theta form and split series), `X`, the Lean labels (`dlU`, `dlV`, `dlB`, `wpt`, σ, τ), `eLab`/`eT` through L1 | — |
 | `heh_check.py [dps] [p …]` | heH candidates A–D and (ORB) with `X(w′)` vs `X(wpt)` at all nonzero labels | ≈ 6 min at 60 dps for the five primes |
 | `heh_lgc_def.py` | L1 against the Lean definition of `LgC` (float, all classes p = 17; 45 digits, 6 classes); L2 (definition level and `Hs` level); exact L5 label identities | ≈ 20 s |
+
+## Status update (2026-12-05): done
+
+S1–S5 and S4 are all in main: `CxHsConj` (`Hs_conj`), `CxLgHs`/`CxLgHs2` (`LgC_Hs`), `CxLgIsog` (`lgG_isog`),
+`HeckeC3CxB*` (the corrected points `wB`, `orbShapeB_W`), and `HeckeC3HeH` (`eLab_Hs`, `heHB`: heH′ proved).
+The final theorem `HeckeC3Cx.sixteen_dvd_birch_uncond` gives `16 ∣ Re S_p` and `Im S_p = 0` for every prime
+`p ≡ 1 (mod 8)`, `[propext, Quot.sound]`, with no hypothesis beyond the always-existing data
+`p = a₀² + b₀²`, `r² ≡ −1`, `c ≡ 2a₀ (mod p)`.

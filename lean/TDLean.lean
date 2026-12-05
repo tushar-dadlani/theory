@@ -5663,6 +5663,7 @@ import TDLean.Millennium.HeckeC3CxW
 import TDLean.Millennium.HeckeC3CxB
 import TDLean.Millennium.HeckeC3CxBW
 import TDLean.Millennium.HeckeC3CxBFinal
+import TDLean.Millennium.HeckeC3HeH
 import TDLean.Millennium.BSDp1Leg
 import TDLean.Millennium.BSDp1Kill
 import TDLean.Millennium.BSDp1Descent
