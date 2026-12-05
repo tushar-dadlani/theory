@@ -5623,6 +5623,7 @@ import TDLean.Audit.EllLinkGuards2
 import TDLean.Audit.EllWpGuards
 import TDLean.Audit.EllID4Guards
 import TDLean.Audit.EllApartGuards
+import TDLean.Audit.EllApart4Guards
 import TDLean.Audit.HeckeC3CxGuards
 import TDLean.Audit.HeckeC3CxEllGuards
 import TDLean.Audit.HeckeC3CxWGuards
@@ -5755,3 +5756,6 @@ import TDLean.Constructive.CxEllApart
 import TDLean.Constructive.CxEllApart2
 import TDLean.Constructive.CxEllApart3
 import TDLean.Constructive.CxEllOrbit
+import TDLean.Constructive.CxEllHInv
+import TDLean.Constructive.CxEllApart4
+import TDLean.Constructive.CxEllOrbTors
