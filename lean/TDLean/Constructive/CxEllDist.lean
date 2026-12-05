@@ -193,12 +193,12 @@ theorem dH_1 (w : Cx) : Eqv (dH (w + ofR (R.ofQ 1))) (dH w) := by
   exact mul_respects (eqv_refl _) (mul_comm _ _)
 
 theorem dGau_i (w : Cx) :
-    Eqv (dGau (w + cI) * (cI * (ellE (dX w) * ellE (dX w)))) (-(cmW * (exp (euK (-1) * w) * dGau w))) := by
+    Eqv (dGau (w + cI) * (cI * (ellE (dX w) * ellE (dX w)))) (-(cmQW * (exp (euK (-1) * w) * dGau w))) := by
   refine eqv_trans (mul_respects (eqv_refl _) (mul_respects d_I (mul_respects (d_E _) (d_E _)))) ?_
   refine eqv_trans (mul_respects (eqv_refl _) (mul_respects (eqv_refl _) (eqv_trans (mul_respects (d_e2 _ _) (d_e2 _ _))
     (d_e2 _ _)))) ?_
   refine eqv_trans (mul_respects (eqv_refl _) (d_e2 _ _)) (eqv_trans (d_e2 _ _) ?_)
-  refine eqv_symm (eqv_trans (neg_respects (mul_respects cmW_exp (eqv_refl _))) ?_)
+  refine eqv_symm (eqv_trans (neg_respects (mul_respects cmQW_exp (eqv_refl _))) ?_)
   refine eqv_trans (CE.eqv [exp (ofR R.pi), exp (euK (-1) * w), dGau w]
     (e1 := .neg (.mul (.var 0) (.mul (.var 1) (.var 2)))) (e2 := .mul (.neg (.const 1)) (.mul (.var 0) (.mul (.var 1) (.var 2))))
     (fun v => by cering0) (fun v => by cering0)) ?_
@@ -221,7 +221,7 @@ theorem d_g4 (a b c d : Cx) : Eqv (-(-(a * (b * c)) * d)) (a * (b * (c * d))) :=
     (e2 := .mul (.var 0) (.mul (.var 1) (.mul (.var 2) (.var 3)))) (fun v => by cering0) (fun v => by cering0)
 
 /-- **`dH(w + i) = e^{π}e^{−2πiw}dH(w)`.** -/
-theorem dH_i (w : Cx) : Eqv (dH (w + cI)) (cmW * (exp (euK (-1) * w) * dH w)) := by
+theorem dH_i (w : Cx) : Eqv (dH (w + cI)) (cmQW * (exp (euK (-1) * w) * dH w)) := by
   have hs := dX_i w
   have f2 : Eqv (ellTh2 (dX (w + cI))) (-(cI * (ellE (dX w) * ellTh4 (dX w)))) :=
     eqv_trans (ellTh2_congr hs) (eqv_trans (ellTh2_hR _) (neg_respects (ellTh1_hI _)))
@@ -245,9 +245,9 @@ def dGE := dHE.addU (cmThE.cmulE (-dCo))
 theorem dG_1 (z : Cx) : Eqv (dH (z + ofR (R.ofQ 1)) + -dCo * cmTh (z + ofR (R.ofQ 1))) (dH z + -dCo * cmTh z) :=
   add_respects (dH_1 z) (mul_respects (eqv_refl _) (cmTh_1 z))
 
-theorem dG_i (z : Cx) : Eqv (dH (z + cI) + -dCo * cmTh (z + cI)) (cmW * (exp (euK (-1) * z) * (dH z + -dCo * cmTh z))) := by
+theorem dG_i (z : Cx) : Eqv (dH (z + cI) + -dCo * cmTh (z + cI)) (cmQW * (exp (euK (-1) * z) * (dH z + -dCo * cmTh z))) := by
   refine eqv_trans (add_respects (dH_i z) (mul_respects (eqv_refl _) (cmTh_i z))) ?_
-  exact CE.eqv [cmW, exp (euK (-1) * z), dH z, dCo, cmTh z]
+  exact CE.eqv [cmQW, exp (euK (-1) * z), dH z, dCo, cmTh z]
     (e1 := .add (.mul (.var 0) (.mul (.var 1) (.var 2))) (.mul (.neg (.var 3)) (.mul (.var 0) (.mul (.var 1) (.var 4)))))
     (e2 := .mul (.var 0) (.mul (.var 1) (.add (.var 2) (.mul (.neg (.var 3)) (.var 4))))) (fun v => by cering0) (fun v => by cering0)
 
@@ -259,7 +259,7 @@ theorem dG_c0 : Eqv (elCoef dGE 0) (ofR (R.ofQ 0)) := by
 
 /-- **`dH(w) = C·θ₃(πw)`** for every `w`. -/
 theorem dH_eq (w : Cx) : Eqv (dH w) (dCo * cmTh w) := by
-  have u := eu_zero dGE cmW_inv dG_1 dG_i dG_c0 w
+  have u := eu_zero dGE cmQW_inv dG_1 dG_i dG_c0 w
   refine eqv_trans ?_ (eqv_trans (add_respects u (eqv_refl _)) (zero_add' _))
   exact CE.eqv [dH w, dCo, cmTh w] (e1 := .var 0)
     (e2 := .add (.add (.var 0) (.mul (.neg (.var 1)) (.var 2))) (.mul (.var 1) (.var 2)))

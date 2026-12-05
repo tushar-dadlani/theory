@@ -32,7 +32,7 @@ set_option linter.style.longLine false
 
 namespace Cx
 
-/-! ## Helpers (independent of `CxEllCore`, whose `elK` clashes with `CxEllX`) -/
+/-! ## Helpers (independent of `CxEllCore`, whose `elK` clashed with `CxEllX` (since renamed `elKc`)) -/
 
 theorem eu_expadd (c a b : Cx) : Eqv (exp (c * (a + b))) (exp (c * a) * exp (c * b)) :=
   eqv_trans (exp_respects (CE.eqv [c, a, b] (e1 := .mul (.var 0) (.add (.var 1) (.var 2)))

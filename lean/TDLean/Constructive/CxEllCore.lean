@@ -24,12 +24,12 @@ set_option linter.unusedSimpArgs false
 namespace Cx
 
 /-- `κ = j − l` as a real number. -/
-abbrev elK (j l : Nat) : R := R.ofQ (mq j) + -R.ofQ (mq l)
+abbrev elKc (j l : Nat) : R := R.ofQ (mq j) + -R.ofQ (mq l)
 
 /-- `c = 2πiκ`. -/
-abbrev elCw (j l : Nat) : Cx := c2pi * ofR (elK j l)
+abbrev elCw (j l : Nat) : Cx := c2pi * ofR (elKc j l)
 
-theorem el_absK (j l : Nat) : R.Le (R.abs (elK j l)) (R.ofQ (mq (j + l))) :=
+theorem el_absK (j l : Nat) : R.Le (R.abs (elKc j l)) (R.ofQ (mq (j + l))) :=
   R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add (abs_mq_R j) (abs_negmq_R l))
     (R.le_of_eqv (mq_add _ _)))
 
@@ -116,7 +116,7 @@ theorem el_coefF_zero {j l : Nat} (hjl : j ≠ l) (y : Q) :
   rcases Nat.lt_or_gt_of_ne hjl with h | h
   · obtain ⟨n, rfl⟩ : ∃ n, l = j + (n + 1) := ⟨l - j - 1, by omega⟩
     have v1 := el_vper1 (elFE E j (j + (n + 1))) (fun z => el_Fi hi (elCw j (j + (n + 1))) z)
-    have hk : R.Eqv (-(R.ofQ 2 * R.pi * elK j (j + (n + 1))))
+    have hk : R.Eqv (-(R.ofQ 2 * R.pi * elKc j (j + (n + 1))))
         (R.ofQ 2 * R.pi * R.ofQ (mq (n + 1))) :=
       RE.eqv [R.pi] (e1 := .neg (.mul (.mul (.const 2) (.var 0)) (.add (.const (mq j))
         (.neg (.const (mq (j + (n + 1))))))))
@@ -129,7 +129,7 @@ theorem el_coefF_zero {j l : Nat} (hjl : j ≠ l) (y : Q) :
     exact el_fix_zero (eqv_trans (eqv_symm h10) v1) hv (el_two_pi_m n)
   · obtain ⟨n, rfl⟩ : ∃ n, j = l + (n + 1) := ⟨j - l - 1, by omega⟩
     have v2 := el_vper2 (elFE E (l + (n + 1)) l) (fun z => el_Fi2 hi (elCw (l + (n + 1)) l) z)
-    have hk : R.Eqv (-(-(R.ofQ 2 * R.pi * elK (l + (n + 1)) l)))
+    have hk : R.Eqv (-(-(R.ofQ 2 * R.pi * elKc (l + (n + 1)) l)))
         (R.ofQ 2 * R.pi * R.ofQ (mq (n + 1))) :=
       RE.eqv [R.pi] (e1 := .neg (.neg (.mul (.mul (.const 2) (.var 0))
         (.add (.const (mq (l + (n + 1)))) (.neg (.const (mq l)))))))
@@ -153,7 +153,7 @@ theorem el_hpq {y q : Q} (h0 : Q.Le 0 q) (h1' : Q.Le q 1) :
 
 theorem el_phi (j l : Nat) (q : Q) :
     Eqv (exp (elCw j l * ofR (R.ofQ q))) (phiJL j l (R.ofQ q)) :=
-  eqv_trans (exp_respects (eqv_trans (CE.eqv [c2pi, ofR (elK j l), ofR (R.ofQ q)]
+  eqv_trans (exp_respects (eqv_trans (CE.eqv [c2pi, ofR (elKc j l), ofR (R.ofQ q)]
     (e1 := .mul (.mul (.var 0) (.var 1)) (.var 2)) (e2 := .mul (.var 0) (.mul (.var 1) (.var 2)))
     (fun v => by cering) (fun v => by cering)) (mul_respects (eqv_refl _)
       (eqv_symm (ofR_mul' _ _))))) (eqv_symm (fefc j l (R.ofQ q)))
