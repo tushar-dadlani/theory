@@ -1,4 +1,4 @@
-import TDLean.Millennium.HeckeC3CxSig
+import TDLean.Millennium.HeckeC3CxTor
 import TDLean.Millennium.HeckeC3Norm
 
 /-!
@@ -12,7 +12,7 @@ import TDLean.Millennium.HeckeC3Norm
   not both `0`, the four `Eqv` laws
   - cocycle `(x₀ − i)(e(x,y) − e(0,0) − E(x,y)) ≈ Y(x,y) − (1 − i)`,
   - `E(σv) ≈ −i·E(v)`, `x₀(σv) ≈ −x₀(v)`, `Y(σv) ≈ i·Y(v)`;
-* **`sixteen_dvd_birch_cx`**: the same with **`hXσ` discharged** (`HeckeC3CxSig.hXsig_of_ell`): instead of
+* **`sixteen_dvd_birch_cx`**: the same with **`hXσ` discharged** (`HeckeC3CxTor.hXsig_of_ell`): instead of
   `x₀(σv) ≈ −x₀(v)` it takes the CM law `hCM : Cx.EllCM` (the theorem `Cx.ellCM` of `CxEllCM`, which cannot be
   imported next to `HeckeC3Norm` because of a `Cx.cmW` name clash), the value form
   `XN(wpt v) ≈ x₀(v)·XD(wpt v)` of `x₀(v) = X(wpt v)` at the torsion point `wpt v = β/p`, and inverses of
