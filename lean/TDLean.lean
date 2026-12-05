@@ -5624,6 +5624,7 @@ import TDLean.Audit.EllWpGuards
 import TDLean.Audit.EllID4Guards
 import TDLean.Audit.EllApartGuards
 import TDLean.Audit.EllApart4Guards
+import TDLean.Audit.Topology3DGuards
 import TDLean.Audit.HeckeC3CxGuards
 import TDLean.Audit.HeckeC3CxEllGuards
 import TDLean.Audit.HeckeC3CxWGuards
