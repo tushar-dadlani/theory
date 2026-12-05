@@ -23,7 +23,7 @@ problems do not share this structure.
 | P vs NP | the statement; the MSW "O(n·m) 3-SAT" claim refuted (`PvsNPMSW.msw_incomplete`) | refutation of a claimed proof |
 | Yang–Mills | ℤ/2 lattice gauge theory on finite lattices: reflection positivity, exact small cases | finite model; no continuum |
 | Navier–Stokes, Hodge | statements (Hodge: linear-algebra core only) | — |
-| Poincaré | statement (`Poincare3`); choice-free combinatorial kernel `Topology3D/` (M2 of `docs/poincare_scoping.md`): closed 3-manifold check, edge-path presentation, simple connectivity by witness (sound and complete), ℤ/2 homology, Pachner moves, the statement `PoincareComb` and `PoincareCombUpTo N` | combinatorial statement, no proof |
+| Poincaré | statement (`Poincare3`); **2-D analogue proved choice-free** (`Topology2D/`: `sphere_of_chi`, a closed connected combinatorial surface with χ = 2 is move-equivalent to ∂Δ³; `chi_of_acyc`, H₁(F₂) = 0 ⇒ χ = 2); choice-free combinatorial kernel `Topology3D/` (M2 of `docs/poincare_scoping.md`): closed 3-manifold check, edge-path presentation, simple connectivity by witness (sound and complete), ℤ/2 homology, Pachner moves, the statement `PoincareComb` and `PoincareCombUpTo N` | combinatorial statement, no proof |
 
 **Not part of this theory.** `docs/millennium_metric_recovery.md` (all seven problems as "metric
 recovery" in a triadic I/N/F geometry) and `docs/pnp_rh_msw_theorem.md` (MSW: polynomial-time 3-SAT and
