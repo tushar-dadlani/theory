@@ -5606,6 +5606,7 @@ import TDLean.Audit.CxEllSpecialWave1
 import TDLean.Audit.CxSplitHWave1
 import TDLean.Audit.CxC1bWave1
 import TDLean.Audit.CxSplitHWave2
+import TDLean.Audit.HeckeC3QWave1
 import TDLean.Millennium.LemniscateOddTorsion
 import TDLean.Millennium.HeckeC4Cocycle
 import TDLean.Millennium.HeckeC4
@@ -5629,6 +5630,8 @@ import TDLean.Millennium.HeckeC5CRT
 import TDLean.Millennium.HeckeC5Assembly
 import TDLean.Millennium.HeckeC5NonVacuity
 import TDLean.Millennium.HeckeC5Birch
+import TDLean.Millennium.HeckeC3Transfer
+import TDLean.Millennium.HeckeC3Norm
 import TDLean.Constructive.CxClassLimit5
 import TDLean.Constructive.CxClassLimit6
 import TDLean.Constructive.CxClassLimit7

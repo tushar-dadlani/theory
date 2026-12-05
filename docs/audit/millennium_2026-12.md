@@ -256,3 +256,12 @@ link to C2 open; C3-5 to C3-8 not started.
 | M13 | info | `sixteen_dvd_Sp` allows `ζ = 1` (only `ζ^p = 1` is required), which makes (S)/(K′) satisfiable with `S = 0`; recorded in the M2 follow-up. `sixteen_dvd_birch` fixes `κ`, so it is unaffected | none needed; optionally require `ζ ≠ 1` (primitive root) |
 
 No defect in any headline claim. Remaining open items from the first run: M7, M8, M9, M10, M11 (unchanged).
+
+### Update (2026-12-05, later): `sixteen_dvd_birch_analytic`
+
+`HeckeC3Transfer`, `HeckeC3Norm` make ζ, κ and e concrete (`ζ = e(1/p)`, `κ = κ(4a/p)`, `e = eT = cN·LgG∘β`) and
+discharge (S), (K′), (Dist) and `2e(0,0) = 1 + i`. `sixteen_dvd_birch_analytic` (guarded, `[propext, Quot.sound]`)
+concludes `16 ∣ Re S_p ∧ Im S_p = 0` for every prime `p ≡ 1 (mod 8)`, with remaining hypotheses only `hcoc`, `hEσ`,
+`hXσ`, `hYσ`, `Ob`, all about the concrete table `eT` (C3-5 to C3-8). M13 no longer applies to this form (ζ is fixed
+to `e(1/p)`). Label: **conditional**; the README says so. The result `16 ∣ S_p` is a lower bound and gives no
+`S_p ≠ 0` by itself (`docs/hecke_scoping.md`).
