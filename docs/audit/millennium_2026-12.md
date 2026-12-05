@@ -238,7 +238,7 @@ modules live in `Constructive/` or `Millennium/` with guards `[propext, Quot.sou
 | Hypothesis | Status at `11c314d9` |
 |---|---|
 | (S) `S = Σ (a/p)κ(a)` | **discharged** for Birch's sum (`birch_hS`) |
-| (K′) `p·κ(a) = (1−i)Σ ζ^{a(u²+v²)} e(φ1, φ2)` | (Kg) proved from the lattice form of C1 (`kg_of_lattice`, over `Cx`); open: C1b (choice-free `a_N/N = Σ_{Nα=N} 1/ᾱ` and a shell rearrangement), the normalisation `κ ↔ (1−i)/p, Φ̂`, the `Cx → CxQ` transfer |
+| (K′) `p·κ(a) = (1−i)Σ ζ^{a(u²+v²)} e(φ1, φ2)` | **(Kg) proved outright over `Cx`** (`kg_c1b`, `CxC1Shell`/`CxC1b`, merged after `11c314d9`); open: the normalisation `κ ↔ (1−i)/p, Φ̂` and the `Cx → CxQ` transfer (C3) |
 | (Dist) `hDp`, `hDpb` | **proved over `Cx`** in the exact shape (`dist_Dp`, `dist_Dpb`) for `e = LgG ∘ β`; open: the `Cx → CxQ` identification (C3) |
 | `2e(0,0) = 1 + i` | open (C3 normalisation) |
 | cocycle at `u₂`, the `[i]`-action on `E`, `X`, `Y` | open (C3-5/C3-6: X identities, ID4) |
