@@ -265,3 +265,61 @@ concludes `16 ∣ Re S_p ∧ Im S_p = 0` for every prime `p ≡ 1 (mod 8)`, with
 `hXσ`, `hYσ`, `Ob`, all about the concrete table `eT` (C3-5 to C3-8). M13 no longer applies to this form (ζ is fixed
 to `e(1/p)`). Label: **conditional**; the README says so. The result `16 ∣ S_p` is a lower bound and gives no
 `S_p ≠ 0` by itself (`docs/hecke_scoping.md`).
+
+## Progress update (2026-12-05, evening, commit `3d1ce5a4`)
+
+### Stage A re-run
+
+| Check | `11c314d9` (noon) | `3d1ce5a4` (now) |
+|---|---|---|
+| Millennium modules compiled | 411 / 411 | 438 / 438 |
+| Millennium/Bridge/CrossCheck audit files compiled | 113 / 115 | 117 / 119 (same two exceptions: `BridgeDH`, `CrossCheckBSDTheta`) |
+| Guard blocks / unpaired | 135,195 / 0 | 135,425 / 0 |
+| README identifiers cited | 729 | 801 |
+| Cited theorems without a guard | 0 | 0 |
+| "Not found" | 22 | 24: notation, plus hypothesis names (`hDp`, `hDpb`, `hcoc`) and a file-name fragment (`S13`) |
+| Classical name in `Millennium/` with a row that does not say classical (M7) | 33 | 33 |
+
+Every identifier added since noon resolves to a guarded name of the tier the README states: the new choice-free
+results (`curve_pointsP1`, `zhao_iff_lt20000`, `cTT_mod8_prime`, `LamP_one_ne_of_Tunnell`, `kg_c1b`, `zH_hasDeriv`,
+`sixteen_dvd_birch_analytic`, …) are `[propext, Quot.sound]` or less; the new BSD statements (`rank_Ep1`,
+`BSD_Ep17`, `BSD_Ep1_lt5000`, `BSD_Ep1_of_Tunnell`, …) are classical bridges in `Audit/`. Full build 11,783 jobs;
+`check_sorry.sh` clean on 7,967 files. The kernel range checks use `decide +kernel`, never `native_decide`.
+
+### New headline claims since noon, ledger
+
+| Claim | Lean name | Label | Hypotheses (checked in source) |
+|---|---|---|---|
+| Only 2-torsion rational points on `y² = x³ − p²x`, every prime `p ≡ 1 (8)` with `(−4)^((p−1)/8) ≢ 1 (p)` | `P1.curve_pointsP1` | **proved**, uniform in `p` | `IsPrime p`, `p % 8 = 1`, `P1.Zhao p` |
+| rank `E_p(ℚ) = 0` on that family | `rank_Ep1` | **proved** (classical bridge) | same |
+| BSD for `E_17` | `BSD_Ep17` | **proved**, unconditional | none |
+| `P1.Zhao p ↔ p ≠ x² + 32y²` for `p < 20000` | `zhao_iff_lt20000` | **finite verification** (sound + complete checker, kernel) | `p < 20000`, prime, `p ≡ 1 (8)` |
+| BSD for every prime `p ≡ 1 (8)`, `p < 5000`, `p ≠ x² + 32y²` (80 curves) | `BSD_Ep1_lt5000`, `BSD_Ep1_lt5000Q` | **proved**, unconditional (finite verification of `S_p ≠ 0` plus the uniform descent) | `p < 5000`; completeness of the 80-prime list is kernel-checked (`mem_zhaoL5000`) |
+| BSD on the whole family from `S_p ≠ 0` | `BSD_Ep1_of_S` | **conditional** on `S_p ≠ 0` | — |
+| `Λ_p(1) ≠ 0`, and BSD, for every prime `p ≡ 1 (8)`, `p ≠ x² + 32y²` | `LamP_one_ne_of_Tunnell`, `BSD_Ep1_of_Tunnell` | **conditional** on Tunnell's identity `TunO.Tunnell p : S_p = c(p)²` (a published theorem, Tunnell 1983 via Waldspurger; assumed, not axiomatised) and, for BSD, on both `P1.Zhao p` and `p ≠ x² + 32y²` (equivalent by Barrucand–Cohn; proved only below 20000) | stated as hypotheses; the README says so |
+| (Kg) outright | `kg_c1b` | **proved** (over `Cx`) | `p ≡ 1 (4)`, `p ∣ r² + 1` |
+| `16 ∣ Re S_p ∧ Im S_p = 0`, every prime `p ≡ 1 (8)` | `sixteen_dvd_birch_analytic` | **conditional** on `hcoc`, `hEσ`, `hXσ`, `hYσ`, `Ob` for the concrete table (C3-5..8) | a lower bound; gives no `S_p ≠ 0` |
+
+**Non-vacuity of the Tunnell hypothesis.** `TunO.Tunnell p` is stated with exact counts over ℤ³ (no square-root
+fuel), and is shown equal to the repo's older `Th3h.predS` form for `p < 2⁶⁴` (`Tunnell_of_predS`, `isqrtN_ok`).
+It is consistent with every kernel-computed Birch sum: the 80 values `S_p ∈ {16, 144}` below 5000 are squares of
+`c ≡ 4 (mod 8)`, and `cTT 17 = −4`, `S_17 = 16`. The hypothesis is a theorem in the literature, not a conjecture.
+
+**Literature caveat.** The identification of the descent family with Razar's / Bastien's criterion, and Barrucand–
+Cohn itself, were seen in secondary sources only (`docs/rank0_p1mod8_scoping.md`); the Lean results do not depend
+on them (the family is defined by `P1.Zhao`, and the equivalence with `p ≠ x² + 32y²` is kernel-checked where used).
+
+### Off-Lean findings recorded today
+
+- C3′ (`docs/c3prime_scoping.md`): proved on paper, equivalent to Barrucand–Cohn; the orbit count gives
+  `c ≡ 4(1 + e) (mod 8)` without class numbers (now in Lean as `cTT_mod8_prime`, one direction).
+- New tested conjecture M16 (`docs/conjectures.md`): `S_p ≡ (h + 8[p ≠ x² + 64y²])² (mod 128)`.
+
+### Findings
+
+| # | Severity | Finding | Fix |
+|---|---|---|---|
+| M14 | low (stale summary, understating) | The README's top summary row for BSD did not mention the `p ≡ 1 (mod 8)` results | **fixed** in this commit |
+| M15 | info | `BSD_Ep1_of_Tunnell` takes both quartic hypotheses (`P1.Zhao p`, `p ≠ x² + 32y²`); they are equivalent, but the equivalence is formalised only below 20000 | a uniform Barrucand–Cohn proof is in progress |
+
+No defect in any headline claim. Open from earlier: M7–M11 (unchanged), M12 (docstring convention, unchanged).
