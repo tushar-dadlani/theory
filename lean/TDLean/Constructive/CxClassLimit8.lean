@@ -1,15 +1,33 @@
 /-
-  TDLean.Constructive.CxClassLimit8 -- **C2, part 8: the tail bound and the class limit `Cls → Lg` as
-  `y → 0`**, choice-free.
+  TDLean.Constructive.CxClassLimit8 -- **C2, part 8: the tail bound and the class limit `Cls → LgC` as
+  `y → 0`; the class modulo `g`; the self-dual split point**, choice-free.
 
-  UNCONDITIONAL, for every class `(k, l) mod M` and `Y ≥ 1/(L+1)`:
-  * **`Cx.cls_tail`**: `‖Cls1 P k l (Y)‖ ≤ CT(L) · e^{−πY/2}`, `CT(L) = 32 KEt²`, `KEt = latKP(2L+1) + 1`
-    (the `α = 0` term vanishes; for `α ≠ 0`, `e^{−π|α|²Y} ≤ e^{−πY/2} e^{−π|α|²Y/2}`, then the Jacobi
-    domination at `Y/2`);
-  * **`Cx.dual_tail`**: `‖(−i/M) DualS P r s (Y)‖ ≤ B · e^{−πY/2}` with an explicit natural `B` (`|ẑ| ≤ 4`);
-  * **`Cx.cls_split`**: for `t ≤ 0` (`y = eᵗ`), `‖Cls1 P r s (eᵗ) − LgC P r s‖ ≤ B · e^{−(π/2) e^{−t}/M²}`;
-  * **`Cx.cls_lim`** (the class limit, in the style of `cuspP`): for every `e` there is `T` with
-    `‖Cls1 P r s (y) − LgC P r s‖ ≤ 1/(e+1)` for all `y` with `1/(k+1) ≤ y ≤ 1/(T+1)` (any `k`).
+  UNCONDITIONAL, for every class `(k, l) mod M` (`M = P + 1`, `ℓ = log M`) and `Y ≥ 1/(L+1)`:
+  * **`Cx.cls_tail`**: `‖Cls1 P k l (Y)‖ ≤ 32 KEt(L)² · e^{−πY/2}`, `KEt L = latKP(2L+1) + 1`
+    (the `α = 0` term vanishes; for `α ≠ 0`, `e^{−π|α|²Y} ≤ e^{−πY/2} e^{−π|α|²Y/2}`, `Cx.tail_exp`, then the
+    Jacobi domination at `Y/2`, `Cx.cgS_tail`);
+  * **`Cx.dual_tail`**: `‖(−i/M) DualS P r s (Y)‖ ≤ BB · e^{−πY/2}` with the explicit natural `Cx.BB`
+    (`|ẑ| ≤ 4`, `Cx.zhat_le`);
+  * **`Cx.cls_split`**: for `t ≤ 0` (`y = eᵗ`),
+    `‖Cls1 P r s (eᵗ) − LgC P r s‖ ≤ BB · e^{−(π/2) e^{−t−2ℓ}}`  (`e^{−t−2ℓ} = 1/(M² y)`);
+  * **`Cx.cls_lim`** (the class limit, in the style of `cuspP`): for every `e`, with `m = BB·(e+1)` and
+    `T = 2m M²`, `‖Cls1 P r s (y) − LgC P r s‖ ≤ 1/(e+1)` for all `y` with `1/(k+1) ≤ y ≤ 1/(T+1)` (any `k`);
+  * **`Cx.ClsG`, `Cx.LgG`, `Cx.clsG_lim`**: the same for the class `β = b₁ + b₂ i mod g` (`M = 4n`, `d = 2n`,
+    `g = (2+2i)n`), the sum of the two classes mod `M` of `Cx.cgW`;
+  * **`Cx.LgC_sym`**: at the self-dual split point `y = 1/M²`,
+    `LgC P r s = Cls1 P r s (1/M²) + (−i/M) Σ_{k,l<M} ẑ(k,l) Cls1 P k l (1)`.
+    Relation to the split series `Hs(z) = Σ_γ e^{−π|z+γ|²}/(z+γ) − i Σ_{λ≠0} e^{−π|λ|²} e(Re(λ̄z))/λ`: at
+    `z = β/M`, `α = M(z+γ)` gives `Cls1 P r s (1/M²) = (1/M)·conj(Σ_γ e^{−π|z+γ|²}/(z+γ))`, and the dual sum is
+    the class-grouped (`λ mod M`) form of the second series with its `M`-scaling (paper; not formalised: `Hs`
+    as a function of a continuous `z` is not defined here).
+
+  WHAT REMAINS for C2 / (Dist) / (Kg) (docs/c13_scoping.md §3.2–3.3):
+  * `Hs` as a total function of a continuous `z` and the reindexing `LgC = (1/M) conj(Hs(β/M))`-type identity
+    (C3 interface request, docs/c3_scoping.md §2) — needs shifted-lattice (non-integral) Gaussian sums;
+  * (Dist-t): the lattice bijection `α ↦ π̄α` at fixed `y` (a rearrangement lemma for product-dominated
+    `ℤ²` `bzs` sums under an explicit `ℤ`-linear bijection, templates `bzs_shift`, `bzs_fubini`), and then
+    (Dist) from `Cx.clsG_lim` at `y` and `y/p`;
+  * (Kg) from C1, `Cx.clsG_lim` and `cuspP` by uniqueness of limits, and C1 itself.
 
   Nothing here uses `Classical.choice`.
 -/
@@ -304,6 +322,68 @@ theorem cls_lim (P r s : Nat) (hr : r < P + 1) (hs : s < P + 1) (e : Nat) :
   exact R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hEm)
     (R.le_trans (R.le_of_eqv (rq_mul _ _)) (R.ofQ_le (q_lim2 _ _)))
 
+/-! ## The Gaussian class `β mod g` -/
+
+/-- **The class sum modulo `g`** (`M = 4n`, `d = 2n`, `g = (2+2i)n`, `β = b₁ + b₂ i`): the two classes mod `M`
+of `Cx.cgW`, `(b₁, b₂)` and `(b₁ + d, b₂ + d)`. -/
+def ClsG (P d b1 b2 : Nat) {L : Nat} {y : R} (hy : R.Le (R.ofQ (invSucc L)) y) : Cx :=
+  Cls1 P (b1 % (P + 1)) (b2 % (P + 1)) hy + Cls1 P ((b1 + d) % (P + 1)) ((b2 + d) % (P + 1)) hy
+
+/-- **The class limit modulo `g`**, in closed form (sum of the two `Cx.LgC`). -/
+def LgG (P d b1 b2 : Nat) : Cx :=
+  LgC P (b1 % (P + 1)) (b2 % (P + 1)) + LgC P ((b1 + d) % (P + 1)) ((b2 + d) % (P + 1))
+
+theorem addsub_alg8 (A B C D : Cx) : Eqv ((A + B) + -(C + D)) ((A + -C) + (B + -D)) :=
+  CE.eqv [A, B, C, D] (e1 := .add (.add (.var 0) (.var 1)) (.neg (.add (.var 2) (.var 3))))
+    (e2 := .add (.add (.var 0) (.neg (.var 2))) (.add (.var 1) (.neg (.var 3)))) (fun v => by cering)
+    (fun v => by cering)
+
+theorem half_q8 (e : Nat) : R.Le (R.ofQ (invSucc (2 * e + 1)) + R.ofQ (invSucc (2 * e + 1))) (R.ofQ (invSucc e)) :=
+  R.le_of_eqv (RE.eqv [] (e1 := .add (.const (invSucc (2 * e + 1))) (.const (invSucc (2 * e + 1))))
+    (e2 := .const (invSucc e)) fun v => by
+      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring)
+
+/-- **The class limit modulo `g`**: `ClsG P d b₁ b₂ (y) → LgG P d b₁ b₂` as `y → 0`, explicit moduli. -/
+theorem clsG_lim (P d b1 b2 e : Nat) :
+    ∃ T : Nat, ∀ (y : R) (k : Nat) (hy : R.Le (R.ofQ (invSucc k)) y), R.Le y (R.ofQ (invSucc T)) →
+      R.Le (norm (ClsG P d b1 b2 hy + -LgG P d b1 b2)) (R.ofQ (invSucc e)) := by
+  obtain ⟨T1, h1⟩ := cls_lim P (b1 % (P + 1)) (b2 % (P + 1)) (Nat.mod_lt _ (Nat.succ_pos P)) (Nat.mod_lt _ (Nat.succ_pos P)) (2 * e + 1)
+  obtain ⟨T2, h2⟩ := cls_lim P ((b1 + d) % (P + 1)) ((b2 + d) % (P + 1)) (Nat.mod_lt _ (Nat.succ_pos P))
+    (Nat.mod_lt _ (Nat.succ_pos P)) (2 * e + 1)
+  refine ⟨T1 + T2, fun y k hy hT => ?_⟩
+  have a1 := h1 y k hy (R.le_trans hT (R.ofQ_le (invSucc_anti (Nat.le_add_right _ _))))
+  have a2 := h2 y k hy (R.le_trans hT (R.ofQ_le (invSucc_anti (Nat.le_add_left _ _))))
+  unfold ClsG LgG
+  exact R.le_of_eqv_of_le (norm_respects (addsub_alg8 _ _ _ _)) (R.le_trans (norm_add_le _ _)
+    (R.le_trans (R.add_le_add a1 a2) (half_q8 e)))
+
+/-! ## The self-dual split point -/
+
+theorem DualS_resp (P r s : Nat) {L L' : Nat} {Y Y' : R} (e : R.Eqv Y Y') (hY : R.Le (R.ofQ (invSucc L)) Y)
+    (hY' : R.Le (R.ofQ (invSucc L')) Y') : Eqv (DualS P r s hY) (DualS P r s hY') :=
+  esum_respects' fun k _ => esum_respects' fun l _ => mul_respects (eqv_refl _) (Cls1_resp P k l e hY hY')
+
+/-- `e^{−2ℓ} = 1/M² ≥ 1/(P² + 2P + 1)`. -/
+theorem hyS (P : Nat) : R.Le (R.ofQ (invSucc (P * P + 2 * P))) (R.exp (-(R.lnat P + R.lnat P))) :=
+  R.le_trans (hYt P zero_le_zero) (R.le_of_eqv (R.exp_respects (RE.eqv [R.lnat P]
+    (e1 := .add (.neg (.const 0)) (.neg (.add (.var 0) (.var 0)))) (e2 := .neg (.add (.var 0) (.var 0)))
+    fun v => by qringc)))
+
+theorem ltwo_nonpos (P : Nat) : R.Le (-(R.lnat P + R.lnat P)) (R.ofQ 0) :=
+  R.le_trans (R.neg_le_neg (R.add_le_add (R.lnat_nonneg P) (R.lnat_nonneg P)))
+    (R.le_of_eqv (RE.eqv [] (e1 := .neg (.add (.const 0) (.const 0))) (e2 := .const 0) fun v => by qr2))
+
+/-- **The class limit at the self-dual split point** `y = 1/M²` (`Y = 1`):
+`LgC P r s = Cls1 P r s (1/M²) + (−i/M) Σ_{k,l<M} ẑ(k,l) Cls1 P k l (1)`.
+With `z = β/M` (`β = r + si`) and `α = M(z + γ)`: `Cls1 P r s (1/M²) = (1/M) conj(Σ_γ e^{−π|z+γ|²}/(z+γ))`, the
+first series of the scoping doc's `H(z)`; the second is its dual series (`λ` running over the classes `(k,l)`). -/
+theorem LgC_sym (P r s : Nat) (hr : r < P + 1) (hs : s < P + 1) :
+    Eqv (LgC P r s) (Cls1 P r s (hyS P) + cDM P * DualS P r s hy0) := by
+  refine eqv_trans (eqv_symm (cls_exact P r s hr hs (ltwo_nonpos P) (hyS P)))
+    (add_respects (eqv_refl _) (mul_respects (eqv_refl _) (DualS_resp P r s ?_ _ _)))
+  exact R.exp_respects (RE.eqv [R.lnat P] (e1 := .add (.neg (.neg (.add (.var 0) (.var 0))))
+    (.neg (.add (.var 0) (.var 0)))) (e2 := .const 0) fun v => by qringc)
+
 end Cx
 
 end TDLean.Constructive
@@ -333,3 +413,11 @@ end TDLean.Constructive
 /-- info: 'TDLean.Constructive.Cx.cls_lim' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cls_lim
+
+/-- info: 'TDLean.Constructive.Cx.clsG_lim' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.Cx.clsG_lim
+
+/-- info: 'TDLean.Constructive.Cx.LgC_sym' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Constructive.Cx.LgC_sym

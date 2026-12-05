@@ -16,10 +16,10 @@
       `Cls1 P r s (eᵗ) + (−i/M) Σ_{k,l} ẑ(k,l) Cls1 P k l (e^{−t}/M²) = LgC P r s`,
 
     by real-translation invariance of `∫_ℝ` (`Cx.LInt_shiftNeg`) and the continuity/decay of `fT`
-    (`Cx.fT_locuc`, `Cx.fT_tdecay`). `Lg` is given in closed form by two absolutely convergent lattice sums:
+    (`Cx.fT_locuc`, `Cx.fT_tdecay`). `LgC` is given in closed form by two absolutely convergent lattice sums:
     this is the Riemann-split formula `H(z)` of the scoping doc at the class `β = r + si mod M`.
 
-  The tail bound and the limit `Cls1 → Lg` as `y → 0` are in `CxClassLimit8`.
+  The tail bound and the limit `Cls1 → LgC` as `y → 0` are in `CxClassLimit8`.
 
   Nothing here uses `Classical.choice`.
 -/
