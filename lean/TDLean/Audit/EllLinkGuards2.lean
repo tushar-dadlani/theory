@@ -1,0 +1,80 @@
+/-
+  TDLean.Audit.EllLinkGuards2 -- axiom guards for the C3-4 analytic link, steps C1-C4
+  (`CxEllLinkF`, `CxEllLinkN`, ...).
+-/
+import TDLean.Constructive.CxEllLinkN
+
+open TDLean.Constructive
+
+/-- info: 'TDLean.Constructive.Cx.lnkG_add1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkG_add1
+
+/-- info: 'TDLean.Constructive.Cx.la_strip' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.la_strip
+
+/-- info: 'TDLean.Constructive.Cx.lnkRw_uci' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkRw_uci
+
+/-- info: 'TDLean.Constructive.Cx.lnkF_ucs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkF_ucs
+
+/-- info: 'TDLean.Constructive.Cx.lnkF_der' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkF_der
+
+/-- info: 'TDLean.Constructive.Cx.lnkA_const' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkA_const
+
+/-- info: 'TDLean.Constructive.Cx.lnkG_addI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkG_addI
+
+/-- info: 'TDLean.Constructive.Cx.lnkA_addI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkA_addI
+
+/-- info: 'TDLean.Constructive.Cx.lnkG_neg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkG_neg
+
+/-- info: 'TDLean.Constructive.Cx.lnkA_neg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkA_neg
+
+/-- info: 'TDLean.Constructive.Cx.ent_lip0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.ent_lip0
+
+/-- info: 'TDLean.Constructive.Cx.lnkT_lip' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkT_lip
+
+/-- info: 'TDLean.Constructive.Cx.lnk_nmi' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnk_nmi
+
+/-- info: 'TDLean.Constructive.Cx.lnk_far' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnk_far
+
+/-- info: 'TDLean.Constructive.Cx.lnkMk_dom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkMk_dom
+
+/-- info: 'TDLean.Constructive.Cx.Hs1_split' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.Hs1_split
+
+/-- info: 'TDLean.Constructive.Cx.lnkD_bd0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkD_bd0
+
+/-- info: 'TDLean.Constructive.Cx.lnkG_bd0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkG_bd0
+
