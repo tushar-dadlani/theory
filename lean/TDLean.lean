@@ -5596,6 +5596,8 @@ import TDLean.Audit.BridgeBSDp5E269
 import TDLean.Audit.BridgeBSDp5E277
 import TDLean.Audit.BridgeBSDp5E293
 import TDLean.Audit.CxEllLiouvilleGuards
+import TDLean.Audit.CxEllSymDerivAudit
+import TDLean.Audit.CxEllWrAudit
 import TDLean.Millennium.LemniscateOddTorsion
 import TDLean.Millennium.HeckeC4Cocycle
 import TDLean.Millennium.HeckeC4
@@ -5627,3 +5629,6 @@ import TDLean.Constructive.CxEllFejU
 import TDLean.Constructive.CxEllCoef
 import TDLean.Constructive.CxEllCore
 import TDLean.Constructive.CxEllLiouville
+import TDLean.Constructive.CxEllSym
+import TDLean.Constructive.CxEllDeriv
+import TDLean.Constructive.CxEllWr
