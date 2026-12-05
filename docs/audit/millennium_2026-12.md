@@ -1,0 +1,192 @@
+# Audit of `lean/TDLean/Millennium/`, December 2026: findings
+
+Scope: `lean/TDLean/Millennium/README.md` (tables and prose), the statement modules (`RH`, `BSD`, `PvsNP`,
+`NavierStokes`, `Hodge`, `YangMills`, `Poincare`), the classical bridges `lean/TDLean/Audit/Bridge*.lean`, the
+guard files `Audit/Millennium*.lean`, and the route-C conditional results (`V5Assembly`, `V5BirchSum`,
+`HeckeC5*`). Commit audited: `cc9ac027`. Same four principles as `docs/audit_plan.md`: (1) the kernel accepts it
+with only the claimed axioms; (2) the statement means what the docs say; (3) hypotheses are as stated and
+neither vacuous nor false; (4) rebuildable.
+
+Nothing was built. Stage A is `lean/scripts/audit_millennium.py` (new; adapted from `audit_trust.py`), whose
+output is `docs/audit/millennium_trust_ledger_2026-12.md`. To repeat it, from `lean/`:
+`python3 scripts/audit_millennium.py --mathlib <path to mathlib source> > ../docs/audit/millennium_trust_ledger_2026-12.md`
+(about 2 minutes; the mathlib path defaults to `lean/.lake/packages/mathlib`). Stages B and C are by reading
+source: every statement quoted below was read in the `.lean` file.
+
+The Riemann hypothesis and BSD are open. Nothing below says otherwise, and the audit found no place where the
+repository says otherwise.
+
+## Summary, ranked by risk to the headline claims
+
+**No defect in the headline theorems.** The kernel guards, the statements of `BSDAt`/`BirchSwinnertonDyer`,
+the bridges to mathlib's curves, and the quantifiers of the "every prime" claims all check out. The defects are
+in how two conditional results and several older table rows are described.
+
+| # | Severity | Finding | Fix |
+|---|---|---|---|
+| M1 | **medium** (mislabel of a conditional result) | `HeckeC5Assembly.sixteen_dvd_Sp` concludes `16 ∣ S` for an **arbitrary integer `S`** and an **arbitrary `κ : ℕ → CxQ`** that satisfy (S) and (K′). Nothing ties `κ` to the modular symbols `κ(4a/p)` or `S` to Birch's sum `K41.S p`. The README says "`16 ∣ S_p` from analytic hypotheses only", which reads as a statement about `S_p`. The link to the true `S_p` is a further hypothesis (instantiate `κ`, use `V5BirchSum.S_im_zero`), and no theorem in the repository makes it | README wording (W1). Optional Lean: a corollary with `S := (K41.S p).1` and `κ a := ` the image of `K41.kappa` in `CxQ`, the remaining hypotheses kept |
+| M2 | **medium** (non-vacuity not shown) | `sixteen_dvd_Sp` takes `Ob : ℕ → ℕ → InvOrbit CxQ`: a periodic doubling orbit with explicit inverses at **every** label, `(0, 0)` and labels `≥ p` included. The repository builds no term of type `InvOrbit CxQ` (only `shift1`/`mapM` transformers), and no model of the hypotheses (S), (K′), (Dist), `2e(0,0) = 1 + i`, cocycle and `[i]`-action. The hypotheses are not visibly contradictory: at `a = 0`, (K′) + (Dist) + `2e(0,0) = 1+i` force `κ(0) = 1`, consistently. Nor do they assume the conclusion. But joint satisfiability is not machine-checked. The true label `(0,0)` is the origin (`x = ∞`), so it must be filled with a dummy orbit, which the hypotheses allow (cocycle and `[i]`-action are only imposed at nonzero labels) | Lean: a witness `InvOrbit CxQ` (for example the 3-torsion fixed point, `x² = 1 + 2/√3`), and state in the README that the hypotheses are not shown jointly satisfiable |
+| M3 | low (understatement, stale) | Several BSD table rows still say "open" / "not yet" / "in progress" for things that later rows prove: row `CxBSDpDefs…` ("uniform-in-`p` analytic side in progress"), row `CxBSDpQ1–2…` ("`LatPoissonP p s` for general `p` in progress"), row `BSDnGenocchi…` ("**Not yet `BSDAt`**…"), row `BSDnCoeff…` ("Open: `ThetaFEPQ` … and Birch's formula for `pq`"), row `BSDnFour…` ("Open: Birch's formula for `pq`"), row `V5Assembly` ("Open: the hypothesis (C5-out) itself"; `c5_out` now derives it from the analytic hypotheses) | README wording (W3–W8) |
+| M4 | low (mislabel) | Top table: "rank `E_p = 1` for every prime `p ≡ 5 (mod 8)` with a rational point". Every `E_p` has the rational points `(0,0)`, `(±p, 0)`. The theorem (`rank_Ep5`) needs a point with `y ≠ 0`, that is, of infinite order. The detailed row says `y ≠ 0` correctly | README wording (W2) |
+| M5 | low (wording) | "even `n = 2p`, `2pq` (`p, q ≡ 5 mod 8`) below 500": the theorems bound `p < 500` (`BSD_E2p_small`, so `n < 1000`) and `pq < 500` (`BSD_E2pq_small`, `n < 1000`), not `n` | README wording (W9) |
+| M6 | low (trust hygiene) | 8 cited theorems have no guard of their own: `L_analyticOnNhd`, `tendsto_toC_HInt`, `Wp_minimal`, `mem_pairsLt1000`, `rank_Ep5`, `BSD_E13_of_deriv` (all in `Audit/`, classical tier), `QRChoiceFree.leg_gauss`, `CxEllProd.ell_prod`. Each one is used by a guarded theorem (`BSD_E800_of`, `toC_Lam41_one`, `BSD_Ep`, `BSD_Epq_small`, `rank_eq_one`, `BSD_E13`, `qr`, `ell_P1`/`ell_P3`), so it is kernel-checked and its footprint is bounded by that theorem's. Only the per-name pin is missing | Lean: add the 8 guards (optional) |
+| M7 | low (policy, disclosed) | The stated rule "classical only in `TDLean/Audit/`" holds for the `Bridge*` files, but about 30 Millennium modules are classical tier inside `Millennium/`. These are the statement modules, and `BSDCountBridge`, `BSDSeriesBridge`, `BSDThetaCoeffBridge`, `BSD800CoeffBridge`, `BSD17CoeffBridge`, `BSD41CoeffBridge`, `BSD*RankBridge`, `BSD800Curve`, `BSD17Curve`/`Quad`/`Arith`, `BSD41Curve`, `BSDTheta`, `BSDLOne*`, `BSD32`, `BSD41Eichler`/`Cusp`/`Birch`/`Lambda`, `BSDEuler`, `BSDHasse`, `BSDConv`. The README labels every one of them classical, either in its row or by "is itself classical" | none needed. The README already says it; the tier table could say "bridges in `Audit/` or in `Millennium/*Bridge*.lean`" |
+| M8 | low (two ban lists disagree) | `Millennium/BSD.lean` and `BSDTheta.lean` import `Mathlib.NumberTheory.LSeries.Basic`. The gate (`scripts/check_sorry.sh`) bans only `LSeries.{RiemannZeta, HurwitzZeta, Nonvanishing, AbstractFuncEq}`, so the build passes. `scripts/trusted_base.py` bans `^Mathlib.NumberTheory.LSeries.` and would report 2 violations. `LSeries.Basic` only defines the series (it is how `BSD.L` is written) and discharges no headline. The transitive closure of every Millennium module contains no other module on either list (checked against the mathlib source) | make the two lists agree. Either add `LSeries.Basic` as an allowed exception in `trusted_base.py`, or note it in `lean/LEDGER.md` |
+| M9 | low (rebuildability of generators) | The committed `.lean` certificates check themselves, so the build needs no generator. To regenerate: `scripts/bsdp5/README.md` points to `mk_v2.py` and `split_b.py` ("come with the p = 300..500 batch"), which are not in the repository; the per-`p` arguments `(a, b, e0, k, N0, T, …)` used for `p ≤ 293` are not recorded (only recoverable from the generated files); the GRH generators `gen_grhp3B.py`, `gen_grhp3C.py` read hand-written tile specs `W/tiles_B<i>.in`, `W/tiles_C.in` that are not committed. No generator for Millennium certificates has an absolute path. The only absolute-path literals in `scripts/` are 6 exploration scripts in `scripts/explore/l4/`, which point to `/shared/repos/theory/scripts/explore` | commit the tile specs and a parameter table (`scripts/bsdp5/params.json`), or remove the reference to `mk_v2.py` |
+| M10 | info | `Audit/BridgeDH.lean` is not compiled (not imported by `TDLean.lean`). It is not a Millennium file (Davenport–Heilbronn, RH side), but it matches the `Bridge*` pattern. `Audit/CrossCheckBSDTheta.lean` is not compiled on purpose (banned imports; the README says "not in the build") | `BridgeDH`: import it or document it |
+| M11 | info | `LemniscateOddTorsion` declares the top-level namespace `LemniscateOddTorsion`, not `TDLean.Millennium.…` (its guards print `'LemniscateOddTorsion.lemnA_v_x'`) | hygiene only |
+
+## Stage A: trust base
+
+| Check | Result |
+|---|---|
+| Every Millennium module is compiled (in the import closure of `TDLean.lean`) | yes: 409 of 409 |
+| Every `Audit/Millennium*`, `Audit/Bridge*` file is compiled | 112 of 114; the two exceptions are `CrossCheckBSDTheta` (by design) and `BridgeDH` (not Millennium; M10) |
+| Every expected-message block is paired with `#guard_msgs` and a `#print axioms` of the same name, in `Audit/`, `Millennium/` and `Constructive/Cx*` (in-file guards included) | yes, 0 unpaired. No file has a `#print axioms` without an expected message |
+| Cited identifiers in the README | 674. Of these, 614 resolve to guarded names, 8 are theorems without their own guard (M6), and the rest are definitions, module names or notation (`a_p`, `E_p`, `S_p`, `B_m`, …). `millennium_defs_trivial` and `phase_mul_not_assoc` are guarded in `TDLean/Audit.lean` (`Spectral/` names, outside the scan) |
+| Footprints of the cited choice-free names | `[propext, Quot.sound]` or less (`[propext]`, none) throughout. No `Classical.choice` on any name the README places in the choice-free column |
+| Footprints of the bridges | `[propext, Classical.choice, Quot.sound]`, as stated: every `BSD_E*`, `BSD_Ep`, `BSD_Epq_*`, `BSD_Ek_*`, `BSD_E2p*`, `rank_*` |
+| `sorry`, `native_decide`, `axiom`, `opaque`, `unsafe`, `implemented_by`, `@[extern]`, `ofReduceBool`, `trustCompiler`, `skipKernelTC`, `syntax`/`macro_rules`/`elab` in `Millennium/` and the Millennium/Bridge audit files (comments removed) | none |
+| `Classical.*` in source | 2 occurrences, both in `Audit/BridgeBSDp5Trip.lean` (a classical bridge; allowed) |
+| `set_option maxRecDepth` | 776, in certificate files (benign; raises a recursion limit of the elaborator, not a kernel setting) |
+| Banned imports (gate list) outside `Audit/` | none, direct or transitive. Stricter `trusted_base.py` list: `LSeries.Basic` in 2 modules (M8) |
+| Theorem modules importing an audit file | none |
+
+## Stage B: statement fidelity
+
+| Problem | Lean | Verdict |
+|---|---|---|
+| RH | `Millennium.RH := Constructive.Cx.RiemannHypothesis`; `Audit.MillenniumWave1.rh_iff_mathlib : RH ↔ _root_.RiemannHypothesis` | faithful (covered by the November audit; the equivalence to mathlib's statement is kernel-checked) |
+| BSD | `BSD.BSDAt W E := ∃ F, Differentiable ℂ F ∧ (∀ s, 3/2 < s.re → F s = L W s) ∧ ∃ r : ℕ, Module.rank ℤ E.toAffine.Point = r ∧ analyticOrderAt F 1 = r`; `BirchSwinnertonDyer := ∀ E, E.IsElliptic → ∃ W, IsMinimalModel W E ∧ BSDAt W E` | **faithful to the Clay rank statement.** Checked: (i) `a_p = p + 1 − #Ẽ(𝔽_p)` counting the singular point gives the standard 1/−1/0 at bad primes; (ii) `apk` recursion with `1_{good}` gives the right Euler factors at the minimal model, where `p ∣ Δ_min` is exactly bad reduction; (iii) `L` is mathlib's `LSeries`, which is `0` off its domain of convergence, but `BSDConv.L_summable_of_model` shows absolute convergence on `Re s > 3/2` at every model, so the condition "`F = L` on `Re s > 3/2`" is not vacuous and determines `F` by the identity theorem; (iv) `analyticOrderAt F 1 = (r : ℕ∞)` excludes `F ≡ 0`; (v) rank is `Module.rank ℤ` of mathlib's affine point group of the **rational** curve `E`; (vi) `IsMinimalModel` is minimality at every prime among integral models, and since it sits under an `∃`, an error would make the statement false, not vacuous. The refined formula (leading coefficient) is not stated, and the README says so |
+| `BSD_Ep` | `∀ p, IsPrime p → p % 8 = 3 → ∃ W, IsMinimalModel W (Ep p) ∧ BSDAt W (Ep p)`, `Ep p = ⟨0, 0, 0, −p², 0⟩ : WeierstrassCurve ℚ`, `IsPrime p := 2 ≤ p ∧ ∀ d ∣ p, d = 1 ∨ d = p` | faithful; really universally quantified (no range) |
+| GRH for `L(E_3, s)` | `E3_grh_strip_upto94G : |Im w| ≤ 47/5 → LamP 3 … w ≈ 0 → Re w ≈ 1` (tower `Cx`, zeros of the completed `Λ`, so trivial zeros of `L` are excluded, as usual) | faithful as a statement about `Λ_3 = LamP 3`. Its identification with `L(E_3, s)` is `L_Wp_cf` (tower: entire, FE, `Λ = (√288/2π)^w Γ(w) Σ aₙ n^{−w}` on a half-plane) with `cP_eq_aN`/`BridgeBSDpL.FP_eq_L` (classical, `BSD.L` of the minimal model). There is no classical restatement of the GRH theorem itself; the README marks the bridge column "—", which is accurate |
+| `L(E_p, s)` zero-free off the strip | `LamWp_ne_gt : Re w ≥ 3/2 + 1/(n+1) → LamP p … w ≈ 0 → False` (every odd prime `p`, every `n`), `LamWp_ne_lt` (`Re w ≤ 1/2 − 1/(n+1)`) | faithful ("off the strip" = `Re w ∉ [1/2, 3/2]`) |
+| P vs NP | `InP`/`InNP` on mathlib's `TM2ComputableInPolyTime`, binary alphabet, NP by polynomial-time verifiers over `Option Bool` with polynomial-length certificates; `P_ne_NP := ∃ L, InNP L ∧ ¬ InP L` | faithful (standard verifier definition of NP) |
+| Navier–Stokes | `Millennium := StatementA ∨ B ∨ C ∨ D` | faithful to Fefferman (A)–(D): Schwartz data, smoothness of `u` and `p` on `ℝ³ × [0, ∞)`, energy bound with explicit integrability, force decay through iterated derivatives. The PDE is imposed for `t > 0`, which is equivalent given smoothness on the closed half-space |
+| Hodge, Yang–Mills | as the README says: **partial** (linear-algebra core; OS mass-gap condition) | correctly labelled partial; no `True` placeholders here. The `True` placeholders live in `Spectral/SpectralEvent.lean` (`millennium_defs_trivial`), which the README disclaims |
+| Poincaré | mathlib's `proof_wanted` statement as a `Prop` | faithful |
+
+Bridges. `BridgeBSDpRank.Ep_rank` translates the choice-free integer-point classification `CF.curve_pointsP` into
+`Module.rank ℤ (Ep p)(ℚ) = 0` on mathlib's point group. `BridgeBSDpL` builds `FP` from the tower `Λ_p`, shows it
+entire and equal to `BSD.L (CF.Wp p)` on `Re s > 3/2` (`FP_eq_L`, via `cP_eq_an`: tower coefficients equal
+`BSD.an`), and transfers order of vanishing. The rank-1 bridges (`BSD_Ep5_of_point_deriv`) get order exactly 1
+from `Λ_p(1) = 0` (root number −1) and the tower derivative certificate `Re Λ_p′(1) ≥ 1/(k+1)`. So the bridges
+connect the choice-free results to the statement as claimed.
+
+## Stage C: claim ledger (headline and conditional claims)
+
+Labels: **proved** (unconditional theorem); **finite** (finite verification or finite family, kernel-checked);
+**conditional** (hypotheses not discharged); **reformulation**. Axioms: CF = `[propext, Quot.sound]`, Cl =
+`[propext, Classical.choice, Quot.sound]`. The full per-identifier coverage is in
+`millennium_trust_ledger_2026-12.md`.
+
+| Claim (README) | Lean name | Statement (as read in source) | Axioms | Label | README label OK? |
+|---|---|---|---|---|---|
+| BSD for `y² = x³ − x` (rank 0) | `BSD.BSD_E32`; `BSD_W32_cf` | `∃ W, IsMinimalModel W E32 ∧ BSDAt W E32`; tower version | Cl; CF | proved (instance) | yes |
+| BSD for `y² = x³ − 25x` (rank 1) | `BridgeBSD800.BSD_E800` | `∃ W, IsMinimalModel W E800 ∧ BSDAt W E800` | Cl | proved (instance) | yes |
+| BSD for `y² = x³ − 1681x` (rank 2) | `BridgeBSD41Final.BSD_E41` | same shape | Cl | proved (instance) | yes |
+| BSD for every prime `p ≡ 3 (8)` | `BridgeBSDpFinal.BSD_Ep` | `∀ p, IsPrime p → p % 8 = 3 → ∃ W, …` | Cl | proved (infinite family) | yes |
+| BSD for `n = pq`, `pq < 1000` | `BridgeBSDnFinal.BSD_Epq_small` | `∀ p q prime, ≡ 3 (8), p < q, pq < 1000 → …`; completeness `mem_pairsLt1000` (23 pairs; independently recounted: 23) | Cl | finite | yes |
+| BSD for `pq` given `S_pq ≠ 0` | `BSD_Epq_of_S` | `p ≠ q`, both `≡ 3 (8)`, `KN.SN p q ≠ (0,0) → …` | Cl | conditional (on a computable sum) | yes |
+| Iskra, any number of primes, `S_n ≠ 0` | `BridgeBSDkFinal.BSD_Ek_of_S` | `CF.Iskra ps → ps ≠ [] → MCx.SK ps ≠ (0,0) → …` | Cl | conditional | yes |
+| Iskra triples `pqr < 10000` | `BSD_Ek_triple_lt10000` | `CF.Iskra [p,q,r] → pqr < 10000 → …` (17 lists; independently recounted: 17) | Cl | finite | yes |
+| `2p`, `p ≡ 5 (8)` | `BridgeBSDeFinal.BSD_E2p_small` | `IsPrime p → p % 8 = 5 → p < 500 → …` for `Ep (2p)` | Cl | finite (24 primes) | wording (M5) |
+| `2pq` | `BSD_E2pq_small` | `p < q`, `≡ 5 (8)`, `pq < 500` | Cl | finite (7 pairs) | wording (M5) |
+| rank 1, every prime `p ≡ 5 (8)` below 300 | `BSD_E800` (p = 5) and `BSD_E13`, `E29`, `E37`, `E53`, `E61`, `E101`, `E109`, `E149`, `E157`, `E173`, `E181`, `E197`, `E229`, `E269`, `E277`, `E293` | 17 separate instances `∃ W, IsMinimalModel W (Ep p) ∧ BSDAt W (Ep p)`. Independently: the primes `≡ 5 (8)` below 300 are exactly these 17. Certificate bounds `Re Λ′(1) ≥ 16, 14, 20, 40, 20, 10, 40, 80, 200, 200, 100, 100, 200, 200, 100` match the source (`mq k + mq k`) | Cl | finite (no single `∀ p < 300` theorem; the list is complete by enumeration) | yes |
+| rank `E_p = 1` given a point | `BridgeBSDp5Final.rank_Ep5` | `IsPrime p → p % 8 = 5 → y² = x³ − p²x → y ≠ 0 → rank = 1` | Cl (via guarded `rank_eq_one`) | proved (conditional on a point) | top table wording (M4) |
+| BSD for `E_p`, `p ≡ 5 (8)`, given point + certificate | `BSD_Ep5_of_point_deriv` | point with `y ≠ 0` and `Re LamPD p … 1 ≥ 1/(k+1)` → BSD | Cl | conditional | yes |
+| `Λ_p(1) ≠ 0`, `p ≡ 3 (8)` | `KM8.LamP_one_ne_p3` | every prime `p ≡ 3 (8)` | CF | proved | yes |
+| `Λ_p(1) ≠ 0` from C1 | `V2.LamP_one_ne_of_C1`, `…_lt20000` | `C1 p → h(−4p) ≡ 4 (8) → …`; below 20000 only `C1 p` (Barrucand–Cohn by `bc_lt_20000`) | CF | conditional on conjecture C1 | yes ("Open: C1 itself") |
+| GRH `E_3` to height 9.4 | `E3_grh_strip_upto94G` (box `E3_grh_upto94G`) | `|Im w| ≤ 47/5`, `Λ_3(w) ≈ 0` → `Re w ≈ 1` | CF | finite verification | yes |
+| zeros on the line | `E3_zeros_lineG` | seven sign-change zeros on `Re s = 1` | CF | finite verification | yes |
+| zero-free off the strip | `LamWp_ne_gt`, `LamWp_ne_lt` | every odd prime `p` | CF | proved | yes |
+| entire continuation + FE for `L(E_p,s)` | `L_Wp_cf` | every odd prime `p`, unconditional | CF | proved | yes |
+| Birch formula | `LamP_one_zero_iff` | `Λ_p(1) ≈ 0 ↔ S_p = 0`, root number `+1` | CF | proved | yes |
+| Birch sum vanishes `n ≡ 5, 7 (8)` | `SK_fricke_zero` | any product of odd primes | CF | proved | yes |
+| V5: `16 ∣ s` from (C5-out) | `V5Assembly.sixteen_dvd_cxq`, `V5BirchSum.sixteen_dvd_S` | `Tower`, `z ∈ B_m`, `N` odd, `N·s = (1+i)⁷·z ⇒ 16 ∣ s`; `sixteen_dvd_S` is about the true `K41.S p` | CF | conditional on (C5-out) | yes; "Open: (C5-out)" stale (M3) |
+| C5: `16 ∣ S_p` from analytic inputs | `HeckeC5Assembly.sixteen_dvd_Sp` | see below | CF | conditional; **abstract `S`, `κ`** | **no** (M1, M2) |
+| MSW refuted | `PvsNP.MSW.msw_incomplete` (+ `msw_incomplete_instance`, non-vacuity) | MSW-SOLVE returns UNSAT on a satisfiable 3-CNF | CF | proved | yes |
+| YM ℤ/2 lattice | `reflection_positivity`, `wilson_decay`, … | finite lattices | CF / none | proved (finite model) | yes ("no continuum") |
+| RH | `rh_iff_mathlib`; numerics per `docs/rh_status.md` | — | — | reformulation / finite | covered by the November audit |
+
+### The hypotheses of `sixteen_dvd_Sp`
+
+`theorem sixteen_dvd_Sp {p} (hp : IsPrime p) (h8 : p % 8 = 1) {a₀ b₀ : ℤ} … : 16 ∣ S`. Each hypothesis:
+
+| Hypothesis | Content | Satisfiable? | Non-vacuous / not the conclusion? |
+|---|---|---|---|
+| `hp`, `h8` | `p` prime, `p ≡ 1 (8)` | yes | — |
+| `hsum`, `hb2`, `hprim` | `p = a₀² + b₀²`, `b₀` even, `a₀ + b₀ ≡ 1 (4)` (primary `π`) | yes (Fermat; e.g. `17 = 1 + 16`, `a₀ = 1, b₀ = 4`) | — |
+| `hrp`, `hr` | `r < p`, `p ∣ r² + 1` | yes | — |
+| `hc` | `p ∣ c − 2a₀` | yes | — |
+| `hζ` | `ζ^p = 1` in `CxQ` | yes. Note that `ζ = 1` is allowed: (K′) then gives `κ ≡ 1` on `a < p` and `S = 0`. The theorem is stated more generally than needed, which is harmless | — |
+| `κ`, `S`, `e`, `Ev`, `Y`, `Ob` | **free variables**; nothing identifies `κ` with `κ(4a/p)` or `S` with `K41.S p` | — | M1: the README should not call `S` "S_p" without that link |
+| `hS` (S) | `(S : CxQ) = Σ_{a<p} (a/p)·κ a` | defines `S` from `κ` | not the conclusion |
+| `hK` (K′) | `p·κ a = (1 − i) Σ_{u,v<p} ζ^{a(u²+v²)} e(φ(u,v))`, `a < p` | analytic input (C1–C3) | not the conclusion |
+| `hDpb`, `hDp` (Dist) | `Σ_y e(x,y) = π̄·e(cx mod p, 0)`, `Σ_x e(x,y) = π·e(0, cy mod p)` | analytic input. Consistency check: summing gives `Σ e = p·e(0,0)` both ways; with `h2e` and (K′) at `a = 0`, `κ(0) = 1`. No contradiction found | not the conclusion. Note that `e ≡ (1+i)/2 · δ₀₀` violates (Dist) (it would force `π̄ = 1`), so the trivial model is excluded |
+| `h2e` | `2e(0,0) = 1 + i` | yes | — |
+| `hcoc`, `hEσ`, `hXσ`, `hYσ` | cocycle at `u₂` and `[i]`-action at nonzero labels | analytic input | not the conclusion |
+| `Ob` | `InvOrbit CxQ` at every label, including `(0,0)` and labels `≥ p` | needs at least one constructive periodic doubling orbit with `x`, `x² − 1` invertible. True mathematically (3-torsion: `x² = 1 + 2/√3`), **not constructed in Lean** | M2 |
+
+Verdict: correctly conditional, choice-free (guard `[propext, Quot.sound]`), no hypothesis assumes `16 ∣ S`. Two gaps
+in the description: `S`/`κ` are abstract (M1), and joint satisfiability is not machine-checked (M2). The README does
+say the inputs are "owed by C1–C3".
+
+## Stage D: rebuildability
+
+* The Lean certificates (`BSDp5E*a/b`, `GRHp3*`, `SN_ne_lt1000`, `SK_ne_lt10000`, `bc_lt_20000`, …) are committed
+  and check themselves under `decide +kernel`, so rebuilding needs no generator.
+* Generators: `scripts/bsdp5/*.py`, `lean/scripts/gen_grhp3*.py`, `scripts/explore/heegner_ep.py`,
+  `ep_points.py`. None has an absolute path; all write relative to the script directory or to an `outdir`
+  argument. What is missing to regenerate is listed in M9.
+
+## Proposed README fixes (old → new), `lean/TDLean/Millennium/README.md`
+
+W1 (row `HeckeC5NT, HeckeC5Orbit, HeckeC5CRT, HeckeC5Assembly`):
+old: `and **`sixteen_dvd_Sp`: `16 ∣ S_p` from analytic hypotheses only** ((S), (K′) in CRT form, (Dist), `E(u₂) = (1+i)/2`, the cocycle at `u₂`, the [i]-action on E/X/Y, and `InvOrbit` data), owed by C1–C3`
+new: `and **`sixteen_dvd_Sp`: `16 ∣ S` for every integer `S` and data `κ, e, E, Y, Ob` satisfying** (S) `S = Σ (a/p)κ(a)`, (K′) in CRT form, (Dist), `E(u₂) = (1+i)/2`, the cocycle at `u₂`, the [i]-action on E/X/Y, and `InvOrbit` data at every label, all owed by C1–C3. Conditional: `κ` is not yet identified with the modular symbols `κ(4a/p)` (so `S` with Birch's sum `S_p`), and joint satisfiability of the hypotheses is not machine-checked`
+
+W2 (top table, BSD row):
+old: `and rank `E_p = 1` for every prime `p ≡ 5 (mod 8)` with a rational point`
+new: `and rank `E_p = 1` for every prime `p ≡ 5 (mod 8)` with a rational point of infinite order (`y ≠ 0`)`
+
+W3 (row `CxBSDpDefs, BSDpRecip, …`, bridge column):
+old: `uniform-in-`p` analytic side in progress`
+new: `uniform-in-`p` analytic side: `L_Wp_cf` (below)`
+
+W4 (row `CxBSDpQ1–2, …`, bridge column):
+old: ``LatPoissonP p s` for general `p` in progress`
+new: ``LatPoissonP p s` for general `p`: `Cx.LatP_transform` (below)`
+
+W5 (row `BSDnGenocchi, BSDnBirchSum`):
+old: `**Not yet `BSDAt`**: needs the analytic tower (continuation, FE, Birch formula) for composite modulus and a uniform `S_pq ≠ 0``
+new: `(The analytic tower for `pq` and `BSDAt` came later: `BSD_Epq_of_S`, `BSD_Epq_small` below. Open: a uniform `S_pq ≠ 0`)`
+
+W6 (row `BSDnCoeff, BSDnCont`):
+old: `Open: `ThetaFEPQ` (the 2-D Fourier transform mod `4pq`) and Birch's formula for `pq``
+new: `(`ThetaFEPQ` and Birch's formula for `pq` were proved later: `ThetaFEPQ_holds`, `birchPQ` below)`
+
+W7 (row `CxBSDnFour1–3, BSDnTheta1–3`):
+old: `Open: Birch's formula for `pq``
+new: `(Birch's formula for `pq`: `birchPQ`, next row)`
+
+W8 (row `V5Assembly, V5BirchSum`):
+old: `Open: the hypothesis (C5-out) itself, see `docs/c5_scoping.md``
+new: `(C5-out) is derived from the analytic hypotheses of C5 by `HeckeC5Assembly.c5_out` (below); those hypotheses are open, see `docs/c5_scoping.md``
+
+W9 (top table, BSD row):
+old: `even `n = 2p`, `2pq` (`p, q ≡ 5 mod 8`) below 500`
+new: `even `n = 2p` (`p ≡ 5 mod 8`, `p < 500`) and `n = 2pq` (`p, q ≡ 5 mod 8`, `pq < 500`)`
+
+W10 (top table, BSD row, optional precision):
+old: `rank 1: `y² = x³ − p²x` for **every prime `p ≡ 5 (mod 8)` below 300**`
+new: `rank 1: `y² = x³ − p²x` for **every prime `p ≡ 5 (mod 8)` below 300** (17 separate instances)`
+
+## Proposed Lean changes (none required for correctness)
+
+1. `sixteen_dvd_Sp` (M1): a corollary stated with `S := (K41.S p).1` and `κ a :=` the image of `K41.kappa (4a) p`
+   in `CxQ`, so that the conditional result is about Birch's sum itself.
+2. Non-vacuity (M2): a term of type `InvOrbit CxQ`, and ideally a model of (S), (K′), (Dist), `h2e` at `p = 17`, or
+   a remark in the docstring that none exists yet.
+3. Guards for the 8 unguarded cited theorems (M6).
+4. `trusted_base.py`/`check_sorry.sh` agreement on `LSeries.Basic` (M8); `BridgeDH` imported or documented (M10).
