@@ -190,3 +190,9 @@ new: `rank 1: `y² = x³ − p²x` for **every prime `p ≡ 5 (mod 8)` below 300
    a remark in the docstring that none exists yet.
 3. Guards for the 8 unguarded cited theorems (M6).
 4. `trusted_base.py`/`check_sorry.sh` agreement on `LSeries.Basic` (M8); `BridgeDH` imported or documented (M10).
+
+## Follow-ups (2026-12-05)
+
+- **M1: addressed.** `HeckeC5Birch.sixteen_dvd_birch` instantiates `sixteen_dvd_Sp` with `κ := K41.kappa` (cast into `CxQ`) and `S := (K41.S p).1`, discharging (S) (`birch_rsum`, `birch_hS`); the conclusion is `16 ∣ Re S_p ∧ Im S_p = 0`. The remaining hypotheses are still open (C1–C3).
+- **M2: reduced, not closed.** `HeckeC5NonVacuity`: `InvOrbit CxQ` is inhabited (`orb3`, `invOrbit_nonempty`); `coc_even` (necessary condition) and `hyps_of_rho` / `sixteen_dvd_Sp_reduced` (sufficiency, with `ζ = 1`, `S = 0`, `Ev = Y = 0`) reduce joint satisfiability to a labelling `X` by odd-order torsion x-coordinates, odd under `σ`, whose `ρ = (X+i)/(X−i)` satisfies (Dist). The analytic labels at `p = 17` satisfy this to about `10⁻¹³` (`scripts/explore/audit/rho_true.py`); a Lean model needs 17-torsion values in `CxQ`. Small-torsion labellings (3-torsion, `(2±i)`-torsion) fail row 0 (`r0_search.py`). Note: since `ζ` is only required to satisfy `ζ^p = 1`, `ζ = 1` is allowed, which makes (S)/(K′) trivially satisfiable with `S = 0` in `sixteen_dvd_Sp`; this is why the Birch corollary, not `sixteen_dvd_Sp` itself, is the meaningful statement.
+- **M6: closed.** `Audit/MillenniumAuditGuards` pins the 8 footprints (6 classical, 2 choice-free).
