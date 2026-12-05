@@ -5763,3 +5763,7 @@ import TDLean.Constructive.CxEllOrbit
 import TDLean.Constructive.CxEllHInv
 import TDLean.Constructive.CxEllApart4
 import TDLean.Constructive.CxEllOrbTors
+import TDLean.Constructive.CxHsConj
+import TDLean.Constructive.CxLgHs
+import TDLean.Constructive.CxLgHs2
+import TDLean.Constructive.CxLgIsog
