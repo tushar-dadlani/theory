@@ -324,3 +324,11 @@ on them (the family is defined by `P1.Zhao`, and the equivalence with `p ≠ x²
 | M15 | info | `BSD_Ep1_of_Tunnell` takes both quartic hypotheses (`P1.Zhao p`, `p ≠ x² + 32y²`); they are equivalent, but the equivalence is formalised only below 20000 | a uniform Barrucand–Cohn proof is in progress |
 
 No defect in any headline claim. Open from earlier: M7–M11 (unchanged), M12 (docstring convention, unchanged).
+
+### Update (2026-12-05, late): M15 closed
+
+`BSDp1BC*` prove Barrucand–Cohn's quartic step uniformly (`BC.zhao_iff`: `P1.Zhao p ↔ p ≠ x² + 32y²` for every
+prime `p ≡ 1 (mod 8)`, `[propext, Quot.sound]`). `Audit/BridgeBSDp1BC` restates the rank-0 and Tunnell-conditional
+BSD results with the single hypothesis `p ≠ x² + 32y²` (`rank_Ep1_ne`, `BSD_Ep1_of_Tunnell_ne`). **M15 closed.**
+The only hypothesis left for BSD on the whole family is Tunnell's identity at `p` (a published theorem, taken as a
+hypothesis).

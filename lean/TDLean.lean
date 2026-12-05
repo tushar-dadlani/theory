@@ -5411,6 +5411,8 @@ import TDLean.Audit.BridgeBSDp1Final
 import TDLean.Audit.BSDp1TunnellWave1
 import TDLean.Audit.BridgeBSDp1Tunnell
 import TDLean.Audit.BridgeBSDp1Small
+import TDLean.Audit.BSDp1BCWave1
+import TDLean.Audit.BridgeBSDp1BC
 import TDLean.Audit.BridgeBSDnRank
 import TDLean.Audit.BridgeBSDnL
 import TDLean.Audit.BridgeBSDnTheta
@@ -5662,6 +5664,10 @@ import TDLean.Millennium.BSDp1SmallS11
 import TDLean.Millennium.BSDp1SmallS12
 import TDLean.Millennium.BSDp1SmallS13
 import TDLean.Millennium.BSDp1SmallSAll
+import TDLean.Millennium.BSDp1BCCong
+import TDLean.Millennium.BSDp1BCRep
+import TDLean.Millennium.BSDp1BC
+import TDLean.Millennium.BSDp1BCCurve
 import TDLean.Constructive.CxClassLimit5
 import TDLean.Constructive.CxClassLimit6
 import TDLean.Constructive.CxClassLimit7
