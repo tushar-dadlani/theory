@@ -2,7 +2,7 @@
   TDLean.Audit.EllLinkGuards2 -- axiom guards for the C3-4 analytic link, steps C1-C4
   (`CxEllLinkF`, `CxEllLinkN`, ...).
 -/
-import TDLean.Constructive.CxEllLinkN
+import TDLean.Constructive.CxEllLinkJ
 
 open TDLean.Constructive
 
@@ -77,4 +77,32 @@ open TDLean.Constructive
 /-- info: 'TDLean.Constructive.Cx.lnkG_bd0' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Cx.lnkG_bd0
+
+/-- info: 'TDLean.Constructive.Cx.intI_small' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.intI_small
+
+/-- info: 'TDLean.Constructive.Cx.intI_diff_small' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.intI_diff_small
+
+/-- info: 'TDLean.Constructive.Cx.per_cross' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.per_cross
+
+/-- info: 'TDLean.Constructive.Cx.strip_pos' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.strip_pos
+
+/-- info: 'TDLean.Constructive.Cx.strip_neg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.strip_neg
+
+/-- info: 'TDLean.Constructive.Cx.la_mid' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.la_mid
+
+/-- info: 'TDLean.Constructive.Cx.lnkA_cross' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Cx.lnkA_cross
 
