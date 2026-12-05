@@ -473,3 +473,40 @@ forced C3-8 to split its assembly across three import worlds.
 The caveat stands: even complete, route C gives `16 ∣ S_p`, not `S_p ≠ 0`. BSD status for the family
 `p ≡ 1 (mod 8)`, `p ≠ x² + 32y²` is unchanged. Open findings: M7–M12, M18 (partly fixed). No defect in any headline
 claim.
+
+### Update (2026-12-05, night 2): heH finding, C3-7 complete, route C reduced to heH′
+
+All merges verified by the merge routine (guard footprints counted on the branch diff, no sorry / axiom /
+native_decide, full capped build green, `check_sorry` clean; last build 11856 jobs, 8040 files).
+
+**Finding M19 (high for route C, caught before any claim depended on it): the identification heH as first
+stated is false.** C3-8's assembly took `e(v) = H(z₂ + wpt v)/ϖ` as its remaining hypothesis. The heH scoping
+(`docs/heH_scoping.md`, `56877a7a`) found it fails numerically by an amount of order `p` (17.8 at `p = 17`, 104 at
+`p = 97`, 60-digit arithmetic), for two reasons: C2's class sums produce `conj(H)`, not `H`; and the class of `β` sits
+at `β/g`, `g = (2+2i)p`, not at `β/p`. **Corrected identity heH′:** `e(v) = H(z₂ + w′_v)/ϖ` with
+`z₂ + w′_v = conj(β_v)/g` exactly. *Numerical:* ≥ 56 digits at all labels, `p = 17, 41, 73, 89, 97`, both `r`
+(≈ 49,000 checks); (ORB) holds with `X(w′_v)` to 10⁻⁵⁷. *Paper proof* L1–L5, each step checked against the Lean
+definitions. No theorem in main asserted the false form (it was only ever a hypothesis), so no headline claim was
+affected; the `wpt`-based concrete instance (`torData`, `orbShape_W`, `HvW`) is superseded by the `wB` versions below.
+Route (b) (feeding H-values to C5 directly) does not avoid heH′: the table reaches `S_p` only through (K′).
+
+1. **C3-7 complete** (`CxEllHInv`, `CxEllApart4`, `CxEllOrbTors`; `002b89f0`; 36 guards, all `[propext, Quot.sound]`).
+   `id4h_inv` (inverse of `h` via the link at `z₂` and a one-variable theta series, `‖M⁻¹G‖ ≥ 1/3`; the route through
+   `ell_ID0` was circular and avoided); `ell_ID0_uncond` (`X(z₂) = i`); inverses of `X ∓ i`, `X² + 1`; `z₂ ± w`,
+   `z₂ ± iw` off the lattice; **`ell_ORB_tors`**, **`ell_ID4_tors`** at every `w = (A+Bi)/p`, `p` odd,
+   `¬(p ∣ A ∧ p ∣ B)`, with every non-vanishing hypothesis discharged.
+2. **heH′ step S5** (`HeckeC3CxB`, `HeckeC3CxBW`, `HeckeC3CxBFinal`; `31311088`; 39 guards: 36 at
+   `[propext, Quot.sound]`, `per2_of_cast` at `[propext]`, `wbA`/`wbB` axiom-free). Corrected points `wB` with
+   `wB_conj` (`z₂ + w′ = conj(β)/g`), σ acting by `−i`, `orbShapeB_W` with no remaining analytic hypotheses; the
+   period is discharged (`two_pow_half` from `CF.euler_leg`, `P1.leg_two_p1`). **`sixteen_dvd_birch_heH`:
+   `16 ∣ Re S_p` and `Im S_p = 0` for every prime `p ≡ 1 (mod 8)`, conditional only on heH′** (plus the global data
+   `a₀, b₀, r, c` that every route-C assembly takes).
+
+**Route C, current status.** Every analytic step C3-3 … C3-8 is proved. The single remaining hypothesis is heH′, the
+identification of C2's `L_g` table with C3's `H` at `w′_v`: steps S1–S3 (class sum = `(1/M)·conj(Hs)`, the
+`(1+i)`-isogeny, `Hs(z̄) = conj Hs(z)`) are in progress, and S4 (assembly, est. 0.25–0.4 kloc) follows. The caveat
+stands: route C gives `16 ∣ S_p`, not `S_p ≠ 0`.
+
+BSD status for the family `p ≡ 1 (mod 8)`, `p ≠ x² + 32y²` is unchanged. Open findings: M7–M12, M18 (partly fixed).
+M19 is resolved in the sense that the false form is no longer used; heH′ itself is open. No defect in any headline
+claim.
