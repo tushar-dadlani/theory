@@ -5695,6 +5695,8 @@ import TDLean.Millennium.HeckeC3PolyQuot
 import TDLean.Millennium.HeckeC3Frob
 import TDLean.Millennium.HeckeC3PseudoDiv
 import TDLean.Millennium.HeckeC3GoodU
+import TDLean.Millennium.HeckeC3GroupG
+import TDLean.Millennium.HeckeC3TorU
 import TDLean.Millennium.BSDp1Leg
 import TDLean.Millennium.BSDp1Kill
 import TDLean.Millennium.BSDp1Descent
