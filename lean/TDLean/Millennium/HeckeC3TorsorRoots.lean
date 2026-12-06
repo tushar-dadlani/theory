@@ -280,7 +280,7 @@ def sgx (p r x : ℕ) : ℕ := r * x % p
 def sgy (p r y : ℕ) : ℕ := (p - r) * y % p
 
 /-- **The σ-invariance polynomial** `N_{σh}D_h − N_hD_{σh}`. -/
-def sigP (j t : A) (p r x y : ℕ) : A :=
+def sigPoly (j t : A) (p r x y : ℕ) : A :=
   Nn j t p r (sgx p r x) (sgy p r y) * Dd j t p r x y - Nn j t p r x y * Dd j t p r (sgx p r x) (sgy p r y)
 
 theorem Wtot_eq (j : A) (p r : ℕ) (q₁ q₂ : ℤ) (a : ℕ → ℕ → A) :
@@ -371,11 +371,11 @@ theorem eform_of (j t : A) (p r : ℕ) (q₁ q₂ S : ℤ) (a : ℕ → ℕ → 
   ring
 
 /-- **σ-invariance, algebraically**: if `a_h D_h = N_h` and `a_{σh}D_{σh} = N_{σh}` and `a_{σh} = a_h`
-then `sigP = 0`. -/
+then `sigPoly = 0`. -/
 theorem sigP_of (j t : A) (p r x y : ℕ) (w : A) (h1 : w * Dd j t p r x y = Nn j t p r x y)
     (h2 : w * Dd j t p r (sgx p r x) (sgy p r y) = Nn j t p r (sgx p r x) (sgy p r y)) :
-    sigP j t p r x y = 0 := by
-  unfold sigP; rw [← h1, ← h2]; ring
+    sigPoly j t p r x y = 0 := by
+  unfold sigPoly; rw [← h1, ← h2]; ring
 
 end forms
 
@@ -437,8 +437,8 @@ theorem Eform_map (j t : A) (p r : ℕ) (q₁ q₂ S : ℤ) :
   unfold Eform
   simp only [rh_sub, φ.map_mul, φ.map_pow, φ.map_add, φ.map_one, rh_nat, rh_int, Den_map, Wlin_map, ahat_map]
 
-theorem sigP_map (j t : A) (p r x y : ℕ) : φ (sigP j t p r x y) = sigP (φ j) (φ t) p r x y := by
-  unfold sigP
+theorem sigP_map (j t : A) (p r x y : ℕ) : φ (sigPoly j t p r x y) = sigPoly (φ j) (φ t) p r x y := by
+  unfold sigPoly
   rw [rh_sub, φ.map_mul, φ.map_mul, Nn_map, Nn_map, Dd_map, Dd_map]
 
 end naturality
@@ -503,10 +503,10 @@ theorem mod_mul_mod' (a b c p : ℕ) : a * b % p * c % p = a * (b * c % p) % p :
   rw [Nat.mod_mul_mod, Nat.mul_mod_mod, Nat.mul_assoc]
 
 include hp hrp hP hr' in
-/-- **σ-invariance at every unit root**: `sigP(CxQ, i, x(g), h) = 0` for nonzero labels `h`. -/
+/-- **σ-invariance at every unit root**: `sigPoly(CxQ, i, x(g), h) = 0` for nonzero labels `h`. -/
 theorem sigP_root {g1 g2 : ℕ} (hg1 : g1 < 2 * P + 1) (hg2 : g2 < 2 * P + 1) (hg10 : g1 ≠ 0)
     (hg20 : g2 ≠ 0) {x y : ℕ} (hx : x < 2 * P + 1) (hy : y < 2 * P + 1) (hne : x ≠ 0 ∨ y ≠ 0) :
-    sigP CxQ.i (xv P r hP hm hr' h2k (g1, g2)) (2 * P + 1) r x y = 0 := by
+    sigPoly CxQ.i (xv P r hP hm hr' h2k (g1, g2)) (2 * P + 1) r x y = 0 := by
   have hp0 : 0 < 2 * P + 1 := Nat.succ_pos _
   have hsne := HeckeC3Cx.sig_ne hp hrp.le hr' hx hy hne
   have h1 := wl_rel hp hP hm hr' h2k hg1 hg2 hg10 hg20 hx hy hne
