@@ -20,8 +20,7 @@ Scripts are `scripts/explore/sp_nonzero/pa2_*.py` (§9).
    - **(S1, unramified at 2)** comes from an explicit change of variable. The orbit coordinate is
      `y_O = (w_O − 1)/(1+i) = (1+i)/2 − 2/(x_O² + 1)`. With it, the polynomial `F_y = ∏_O (T − y_O)` has
      2-integral coefficients **and is separable mod (1+i)**. So `ℤ₂[i][T]/F_y` is étale over `ℤ₂[i]`.
-     - *exact*, for `p = 17, 41, 73`, with the factor degrees matching the predicted residue degrees;
-       `p = 89` is in §3.1.
+     - *exact*, for `p = 17, 41, 73, 89`, with the factor degrees matching the predicted residue degrees.
      - The uniform reason is a **good model of the quartic twist `y² = x³ − (1+2i)x` over `ℤ₂[i]`**, which
        reduces to `Ȳ: Y² + Y = X³ + X²` over `F₂`. In that model, `F_y mod (1+i)` is exactly the
        `p`-division polynomial of `Ȳ` rewritten in `X² + X`. Both facts are *exact* for `p = 17, 41`. The
@@ -155,7 +154,7 @@ exactly mod `2^K`. It is even in `x`, so `ψ_p = p·F_t(x²)` with `F_t = ∏_O 
 | 17 | 72 | 144 | 216 | yes | **yes** | 4², 8⁸ | 4², 8⁸ |
 | 41 | 420 | 840 | 1260 | yes | **yes** | 5⁴, 20²⁰ | 5⁴, 20²⁰ |
 | 73 | 1332 | 2664 | 3996 | yes | **yes** | 18⁷⁴ | 18⁷⁴ |
-| 89 | 1980 | *(see the log line in §9; run in progress at the time of writing)* | | | | | |
+| 89 | 1980 | 3960 | 5940 | yes | **yes** | 22⁹⁰ | 22⁹⁰ |
 
 How to read the table:
 - **Naive generator.** `F_t ≡ (T−1)^n (mod 1+i)`, and `v(F_t(1)) = 2n ≫ 1`. So the Kummer–Dedekind
@@ -321,7 +320,7 @@ addition theorem for route C's `x(u)`.
 
 - In the good model (§3.2), every `x(P)` with `P ∈ E[p]` is `≡ δ^{−2} (mod 2O)`. Therefore:
   - `x_P x_{(1+i)P} + 1 ≡ 0 (mod 2)`;
-  - `y_O` is integral at every place. This is K2, and it is *exact* for `p ≤ 73`.
+  - `y_O` is integral at every place. This is K2, and it is *exact* for `p ≤ 89`.
 - In the torsor approach, `ResA` is just "`F_y` has integral coefficients". The `rad` hypothesis of
   `resA_of_lemmaA` holds in every `B_j = O_U[i]`, because the residue field is perfect of characteristic 2.
 - With the explicit étale algebra, `ResA` and `rad` together cost about 0.3 kloc of glue.
@@ -356,7 +355,7 @@ and leading coefficients but no discriminant. I do not recommend it ahead of (b)
 
 | script | what it does | run |
 |---|---|---|
-| `pa2_etale.py` | exact `ψ_p` mod `2^K`; K1 (Lemma A valuations, Kummer–Dedekind failure for `x²`), K2 (`F_y` integral), K3 (`F_y mod (1+i)` separable, i.e. étale), K4 (factor degrees vs CM-Frobenius prediction) | `python3 -I pa2_etale.py 17 41` (seconds); 73: about 8 min; 89: about 25 min |
+| `pa2_etale.py` | exact `ψ_p` mod `2^K`; K1 (Lemma A valuations, Kummer–Dedekind failure for `x²`), K2 (`F_y` integral), K3 (`F_y mod (1+i)` separable, i.e. étale), K4 (factor degrees vs CM-Frobenius prediction) | `python3 -I pa2_etale.py 17 41` (seconds); 73: about 8 min; 89: about 35 min |
 | `pa2_goodmodel.py` | G1 good model of `y² = x³ − (1+2i)x` over `ℤ₂[i]`, `Ȳ: Y²+Y = X³+X²`; G2 `y ≡ X²+X+1`; G3 `ψ̄_n` separable for odd `n ≤ N`; G4 `F_y mod (1+i) = Q(T+1)` with `ψ̄_p = Q(X²+X)` | `python3 -I pa2_goodmodel.py 151 17 41` (about 15 s) |
 
-Log of the long run: `p=73 … K3 separable: True | K4 factor degrees {18: 74}, predicted {18: 74} [490.6s]`.
+Log of the long runs: `p=73 … K4 {18: 74} = predicted [490.6s]`; `p=89 … K3 separable: True | K4 {22: 90} = predicted [2125.0s]`; ALL OK.
