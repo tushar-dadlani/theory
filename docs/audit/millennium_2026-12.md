@@ -530,3 +530,54 @@ claim.
   choice-free proof of known mathematics (the Hecke-character route to `16 ∣ S_p`).
 
 Open findings: M7–M12, M18 (partly fixed). M1 and M2 closed for the final route. No defect in any headline claim.
+
+### Update (2026-12-06): uniform S_p ≠ 0 reduced to one statement; Poincaré pilots
+
+All Lean merges verified by the merge routine (guard footprints counted on the branch diff, no sorry / axiom /
+native_decide, full capped build green, `check_sorry` clean; last build 11880 jobs, 8064 files).
+
+**BSD, uniform `S_p ≠ 0` for `p ≡ 1 (mod 8)`, `p ≠ x² + 32y²`.**
+- **Scoping** (`docs/sp_nonzero_scoping.md`, `94b3c664`). Verdict: not reachable with mathematics identified so far.
+  The gap is one 2-adic digit beyond route C (`S_p ≢ 0 mod 32`). *Exact computation* with the Lean κ recursion (no
+  Tunnell assumed), all 2384 primes `p ≡ 1 (mod 8)` below 10⁵: `16 ∣ S_p`, `Im S_p = 0` everywhere; on the family
+  `S_p ≡ 16 (mod 128)` with `S_p/16` an odd square; for `p = x² + 32y²`, `S_p ≡ 0 (mod 64)`. No local refinement of
+  route C's orbit count can give the digit (the decomposition group at 2 is not contained in the relevant subgroup);
+  it is a global trace congruence. The only known Waldspurger-free proof is Zhao 2001 (MPCPS 131), step 4, which is
+  paywalled and has not been read here.
+- **`HeckeC3Digit`** (`ef59e525`; 10 guards `[propext, Quot.sound]`; bridge `BridgeBSDp1Digit` classical). The
+  digit lemma `mod32_of_step4`; the named condition `ZhaoStep4 p` on route C's quantity `z = τ_p·W`;
+  `birch_mod32_of_zhao`, `S_ne_of_zhao`, `LamP_one_ne_of_zhao`; `BSD_Ep1_of_ZhaoStep4`. **Uniform BSD for the family
+  now rests on exactly one named, unproved statement.** It is stated on `z` rather than `W` because `τ_p² = p` in
+  `CxQ` is not formalised. It cannot be kernel-checked even at `p = 17` (`z` is built from limits).
+- A probe of whether the `(1+i)`-distribution relation across 2-power torsion forces the digit is running.
+
+**Poincaré (scoping and two choice-free pilots).**
+- **Scoping** (`docs/poincare_scoping.md`, `5de81bcb`). The combinatorial statement is Π⁰₂ (Π⁰₁ with Mijatović's
+  bound), so choice and excluded middle are removable in principle (Shoenfield; Friedman/Dragalin), assuming
+  Perelman's proof formalises in second-order arithmetic (plausible, unchecked). In practice the breaking point is
+  nested compactness-and-contradiction arguments (Cheeger–Gromov, κ-solutions, canonical neighbourhoods), which need
+  dependent choice; our tier excludes even countable choice. Full choice-free Perelman: a research programme
+  (10⁵–10⁶ lines), not a project. Bridge to `Poincare3`: 60–170 kloc (Moise), *uncertain*.
+- **2-D pilot** (`Topology2D/`, `b88961fb`; 33 guards, 25 `[propext, Quot.sound]`, 8 axiom-free; ~3.1 kloc).
+  `sphere_of_chi`: a closed connected combinatorial surface with χ = 2 is move-equivalent to ∂Δ³; `chi_of_acyc`
+  (H₁(F₂) = 0 ⇒ χ = 2), `chi_le_two`. "Simply connected" is replaced by H₁(F₂) = 0; the π₁ version needs a
+  Hurewicz-type lemma. Move-equivalence is not proved equal to PL-homeomorphism (Pachner's theorem, cited only).
+- **M2, 3-manifold kernel** (`Topology3D/`, `3d1b76e1`; 165 guards, all ≤ `[propext, Quot.sound]`, 18 axiom-free;
+  ~2.1 kloc, Lean core only). The statement `PoincareComb` and `PoincareCombUpTo N`; simple connectivity by witness,
+  sound and complete for the word problem; ℤ/2 homology; Pachner moves; kernel checks on ∂Δ⁴, a 13-tetrahedron
+  subdivision, S²×S¹. **Not proved:** relabelling invariance, agreement of the two Betti computations, Pachner moves
+  preserving closedness; the vertex-link condition ("closed surface with χ = 2") is not yet connected to
+  `sphere_of_chi`.
+- **Lesson.** Combinatorial topology fits the choice-free tier; every leak came from library conveniences
+  (`beq_self_eq_true`, list `erase` lemmas, `simp` on length mismatches, `omega` on ¬/↔/∨ goals), never from the
+  mathematics.
+
+**Finding M20 (low, build hygiene).** New top-level directories are invisible to the build until a lakefile glob is
+added (the root `TDLean.lean` is not compiled; see M18). `Topology2D` and `Topology3D` globs were added at merge.
+
+**Process note (info).** A worktree hook blocks shell commands containing the substring `git`; the module name
+`HeckeC3Digit` tripped it, and the agent ran its capped builds through a scratchpad script instead (inspected: it
+only runs `lake build` on its own modules). No git command was run through it.
+
+Open findings: M7–M12, M18 (partly fixed), M20. No defect in any headline claim. BSD status: unconditional for 285
+curves below 20000; for the rest of the family conditional on Tunnell's identity, or on `ZhaoStep4`.
