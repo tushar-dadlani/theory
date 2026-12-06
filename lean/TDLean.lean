@@ -5679,6 +5679,8 @@ import TDLean.Millennium.HeckeC3Delta
 import TDLean.Millennium.HeckeC3PlaceFinal
 import TDLean.Millennium.HeckeC5Relabel
 import TDLean.Millennium.HeckeC3PairCong
+import TDLean.Millennium.HeckeC3CxMul
+import TDLean.Millennium.HeckeC3Label
 import TDLean.Millennium.BSDp1Leg
 import TDLean.Millennium.BSDp1Kill
 import TDLean.Millennium.BSDp1Descent
@@ -5779,6 +5781,7 @@ import TDLean.Constructive.CxEllOrbit
 import TDLean.Constructive.CxEllHInv
 import TDLean.Constructive.CxEllApart4
 import TDLean.Constructive.CxEllOrbTors
+import TDLean.Constructive.EllMulAlg
 import TDLean.Constructive.CxHsConj
 import TDLean.Constructive.CxLgHs
 import TDLean.Constructive.CxLgHs2
