@@ -5690,6 +5690,11 @@ import TDLean.Millennium.HeckeC3LocalPC
 import TDLean.Millennium.HeckeC3TorsorApart
 import TDLean.Millennium.HeckeC3TorBridge
 import TDLean.Millennium.HeckeC3EdsRoot
+import TDLean.Millennium.HeckeC3OddLoc
+import TDLean.Millennium.HeckeC3PolyQuot
+import TDLean.Millennium.HeckeC3Frob
+import TDLean.Millennium.HeckeC3PseudoDiv
+import TDLean.Millennium.HeckeC3GoodU
 import TDLean.Millennium.BSDp1Leg
 import TDLean.Millennium.BSDp1Kill
 import TDLean.Millennium.BSDp1Descent
