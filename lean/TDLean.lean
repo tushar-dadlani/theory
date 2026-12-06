@@ -5689,6 +5689,7 @@ import TDLean.Millennium.HeckeC3TorsorRoots
 import TDLean.Millennium.HeckeC3LocalPC
 import TDLean.Millennium.HeckeC3TorsorApart
 import TDLean.Millennium.HeckeC3TorBridge
+import TDLean.Millennium.HeckeC3EdsRoot
 import TDLean.Millennium.BSDp1Leg
 import TDLean.Millennium.BSDp1Kill
 import TDLean.Millennium.BSDp1Descent
