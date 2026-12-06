@@ -5415,6 +5415,7 @@ import TDLean.Audit.BSDp1BCWave1
 import TDLean.Audit.BridgeBSDp1BC
 import TDLean.Audit.BridgeBSDp1Fast
 import TDLean.Audit.BridgeBSDp1Digit
+import TDLean.Audit.BridgeBSDp1Place
 import TDLean.Audit.BridgeBSDnRank
 import TDLean.Audit.BridgeBSDnL
 import TDLean.Audit.BridgeBSDnTheta
@@ -5672,6 +5673,10 @@ import TDLean.Millennium.HeckeC3Digit
 import TDLean.Millennium.HeckeC3Conj
 import TDLean.Millennium.HeckeC3Pair
 import TDLean.Millennium.HeckeC3Place
+import TDLean.Millennium.HeckeC3GaussSq
+import TDLean.Millennium.HeckeC3Comb
+import TDLean.Millennium.HeckeC3Delta
+import TDLean.Millennium.HeckeC3PlaceFinal
 import TDLean.Millennium.BSDp1Leg
 import TDLean.Millennium.BSDp1Kill
 import TDLean.Millennium.BSDp1Descent
