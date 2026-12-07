@@ -5409,6 +5409,9 @@ import TDLean.Audit.BridgeBSDpFinal
 import TDLean.Audit.BridgeBSDp1Rank
 import TDLean.Audit.BridgeBSDp1Final
 import TDLean.Audit.BridgeBSDp1Family
+import TDLean.Audit.BSDHyp
+import TDLean.Audit.BSDCM
+import TDLean.Audit.BSDLedger
 import TDLean.Audit.BSDp1TunnellWave1
 import TDLean.Audit.BridgeBSDp1Tunnell
 import TDLean.Audit.BridgeBSDp1Small
