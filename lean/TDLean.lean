@@ -5408,6 +5408,7 @@ import TDLean.Audit.BridgeBSDpL
 import TDLean.Audit.BridgeBSDpFinal
 import TDLean.Audit.BridgeBSDp1Rank
 import TDLean.Audit.BridgeBSDp1Final
+import TDLean.Audit.BridgeBSDp1Family
 import TDLean.Audit.BSDp1TunnellWave1
 import TDLean.Audit.BridgeBSDp1Tunnell
 import TDLean.Audit.BridgeBSDp1Small
@@ -5764,6 +5765,9 @@ import TDLean.Millennium.HeckeC3PseudoInv
 import TDLean.Millennium.HeckeC3Ladder
 import TDLean.Millennium.HeckeC3AxisAn
 import TDLean.Millennium.HeckeC3AxisRoute
+import TDLean.Millennium.HeckeC3WLab
+import TDLean.Millennium.HeckeC3TorBridgeU
+import TDLean.Millennium.HeckeC3PairCongFamily
 import TDLean.Millennium.BSDp1Leg
 import TDLean.Millennium.BSDp1Kill
 import TDLean.Millennium.BSDp1Descent
