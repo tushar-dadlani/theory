@@ -61,16 +61,20 @@ theorem Phi_twoC {c a : ℕ → ℤ} (h : ∀ m, c (m + 1) = 2 * a (m + 1)) {B B
   rw [h m]
   exact eqv_trans (mul_respects (ofZ_mul _ _) (eqv_refl _)) (Cx.mul_assoc _ _ _)
 
-/-- **The self-dual theta transformation of `y² + y = x³ − 169`** (`x³ + y³ = 5`), in `aₙ`. -/
-theorem thetaFE_A5 : ThetaFEPE (scC 5 (p_ge5C isPrime5C p9_5)) 1 a5 a5_bd := fun v => by
-  have F := thetaFE_C isPrime5C p9_5 v
-  have h1 := Phi_twoC th5_eq (tI_bd isPrime5C p9_5) a5_bd (-v + -(scC 5 (p_ge5C isPrime5C p9_5)).ℓ)
-  have h2 := Phi_twoC th5_eq (tI_bd isPrime5C p9_5) a5_bd (v + -(scC 5 (p_ge5C isPrime5C p9_5)).ℓ)
-  refine QG.cancel2 (eqv_trans (eqv_symm h1) (eqv_trans F ?_))
+/-- A theta transformation for `c = 2a` is one for `a`. -/
+theorem thetaFE_two {sc : ScaleE} {ε : ℤ} {c a : ℕ → ℤ} (h : ∀ m, c (m + 1) = 2 * a (m + 1)) {B B' : ℕ}
+    (hc : CBd c B) (ha : CBd a B') (F : ThetaFEPE sc ε c hc) : ThetaFEPE sc ε a ha := fun v => by
+  have h1 := Phi_twoC h hc ha (-v + -sc.ℓ)
+  have h2 := Phi_twoC h hc ha (v + -sc.ℓ)
+  refine QG.cancel2 (eqv_trans (eqv_symm h1) (eqv_trans (F v) ?_))
   refine eqv_trans (mul_respects (eqv_refl _) (mul_respects (eqv_refl _) h2)) ?_
-  exact CE.eqv [ofZ 1, exp (ofR (R.ofQ (mq 2) * v)), MCx.Phi a5 a5_bd (v + -(scC 5 (p_ge5C isPrime5C p9_5)).ℓ)]
+  exact CE.eqv [ofZ ε, exp (ofR (R.ofQ (mq 2) * v)), MCx.Phi a ha (v + -sc.ℓ)]
     (e1 := .mul (.var 0) (.mul (.var 1) (.mul (.const (ofInt 2)) (.var 2))))
     (e2 := .mul (.const (ofInt 2)) (.mul (.var 0) (.mul (.var 1) (.var 2)))) (fun w => by cering2) (fun w => by cering2)
+
+/-- **The self-dual theta transformation of `y² + y = x³ − 169`** (`x³ + y³ = 5`), in `aₙ`. -/
+theorem thetaFE_A5 : ThetaFEPE (scC 5 (p_ge5C isPrime5C p9_5)) 1 a5 a5_bd :=
+  thetaFE_two th5_eq (tI_bd isPrime5C p9_5) a5_bd (thetaFE_C isPrime5C p9_5)
 
 /-- The scale of `x³ + y³ = 5`. -/
 abbrev sc5 : ScaleE := scC 5 (p_ge5C isPrime5C p9_5)
@@ -426,6 +430,10 @@ end TDLean.Millennium.BSD.SX.CS
 /-- info: 'TDLean.Millennium.BSD.SX.CS.isPrime5C' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.SX.CS.isPrime5C
+
+/-- info: 'TDLean.Millennium.BSD.SX.CS.thetaFE_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.SX.CS.thetaFE_two
 
 /-- info: 'TDLean.Millennium.BSD.SX.CS.thetaFE_A5' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
