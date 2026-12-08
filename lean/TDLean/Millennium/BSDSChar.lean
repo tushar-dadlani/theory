@@ -592,6 +592,22 @@ theorem ap_ED_psiS : apZ (ED D) p = trW (psiS D (-⟨a, b⟩)) := by
 
 end AtPrime
 
+/-- **Every prime `p ≡ 1 (mod 3)` has a primary prime factor** `π = a + bω` (`a ≡ 2`, `b ≡ 0
+mod 3`, `N π = p`) and a root `w` of `w² + w + 1` mod `p` with `p ∣ a + bw`: take `π = J`, the
+cubic Jacobi sum. -/
+theorem prim_exists {p : ℕ} (hp : IsPrime p) (h1 : p % 3 = 1) :
+    ∃ w a b : ℤ, (p : ℤ) ∣ w ^ 2 + w + 1 ∧ nW ⟨a, b⟩ = p ∧ a % 3 = 2 ∧ b % 3 = 0 ∧
+      (p : ℤ) ∣ a + b * w := by
+  have h7 := p7_of hp h1
+  haveI : NeZero p := ⟨by omega⟩
+  have hw := wS_spec hp h1
+  obtain ⟨h3r, h3i⟩ := wdvd_iff.mp (J_mod3 hp h1 hw)
+  rw [re_add, re_one] at h3r
+  rw [im_add, im_one] at h3i
+  refine ⟨wS p, (jJ p (wS p)).re, (jJ p (wS p)).im, hw, J_norm hp h1 hw, ?_, ?_, J_rho hp h1 hw⟩
+  · obtain ⟨c, hc⟩ := h3r; omega
+  · obtain ⟨c, hc⟩ := h3i; omega
+
 end TDLean.Millennium.BSD.SX
 
 /-- info: 'TDLean.Millennium.BSD.SX.pf_eval' depends on axioms: [propext, Quot.sound] -/
@@ -645,3 +661,7 @@ end TDLean.Millennium.BSD.SX
 /-- info: 'TDLean.Millennium.BSD.SX.ap_ED_psiS' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms TDLean.Millennium.BSD.SX.ap_ED_psiS
+
+/-- info: 'TDLean.Millennium.BSD.SX.prim_exists' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TDLean.Millennium.BSD.SX.prim_exists
