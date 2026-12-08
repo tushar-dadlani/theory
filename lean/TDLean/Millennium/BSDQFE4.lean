@@ -304,6 +304,66 @@ theorem LamD_feq {D : ℤ} (hD0 : D ≠ 0) (hfree : ∀ m : ℕ, 2 ≤ m → ¬ 
         ((exp (-(w * ofR (lB + -(scD D).ℓ))) * Gam 1 S w (zstripB hσ) hS) * LB (thetaCoeffQ D) (tcQ_bd hD0) hσ) :=
   LamP_continuationE _ _ _ _ (epsD_sq hD0 hfree) (thetaFE_self_D hD0 hfree)
 
+/-! ## 7. The scale is the conductor -/
+
+theorem ND_pD {D : ℤ} (hD0 : D ≠ 0) (hfree : ∀ m : ℕ, 2 ≤ m → ¬ m ^ 4 ∣ D.natAbs) :
+    ND D = (if K2 D then 32 else 64) * (pD D * pD D) := by
+  unfold ND a2D pD
+  rw [M0D_eq hD0 hfree]
+  unfold M0e
+  cases hK : K2 D
+  · rw [if_neg Bool.false_ne_true, if_neg Bool.false_ne_true]
+    by_cases he : eD D % 2 = 1
+    · rw [if_pos he, if_neg (show ¬ (eD D % 2 = 0) by omega), show (8 : ℕ) / 4 = 2 from rfl,
+        show (2 : ℕ) ^ 8 = 256 from rfl]
+      ring
+    · rw [if_neg he, if_pos (show eD D % 2 = 0 by omega), show (4 : ℕ) / 4 = 1 from rfl,
+        show (2 : ℕ) ^ 6 = 64 from rfl]
+      ring
+  · have he : eD D % 2 = 0 := by
+      unfold K2 at hK
+      simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at hK
+      rcases hK with ⟨h1, _⟩ | ⟨h1, _⟩ <;> rw [h1]
+    rw [if_pos rfl, if_pos rfl, if_neg (show ¬ (eD D % 2 = 1) by omega), show (4 : ℕ) / 4 = 1 from rfl,
+      show (2 : ℕ) ^ 5 = 32 from rfl]
+    ring
+
+/-- **`32 e^{2ℓ} = N_D`**: the scale of `Λ_D` is `e^{ℓ − lB} = √N_D / 2π`. -/
+theorem scD_ND {D : ℤ} (hD0 : D ≠ 0) (hfree : ∀ m : ℕ, 2 ≤ m → ¬ m ^ 4 ∣ D.natAbs) :
+    R.Eqv (R.ofQ (mq 32) * R.exp ((scD D).ℓ + (scD D).ℓ)) (R.ofQ (mq (ND D))) := by
+  obtain ⟨_, hp⟩ := pD_spec hD0 hfree
+  have hE := R.exp_lnat (pD D - 1)
+  rw [show pD D - 1 + 1 = pD D by omega] at hE
+  have hQ : ∀ a : ℕ, R.Eqv (R.ofQ (mq a) * (R.ofQ (mq (pD D)) * R.ofQ (mq (pD D))))
+      (R.ofQ (mq (a * (pD D * pD D)))) := fun a =>
+    RE.eqv [] (e1 := .mul (.const (mq a)) (.mul (.const (mq (pD D))) (.const (mq (pD D)))))
+      (e2 := .const (mq (a * (pD D * pD D)))) fun v => by
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+  have hN := ND_pD hD0 hfree
+  unfold scD
+  cases hK : K2 D
+  · rw [hK, if_neg Bool.false_ne_true] at hN
+    rw [hN]
+    show R.Eqv (R.ofQ (mq 32) * R.exp ((R.lnat (max 1 (pD D) - 1) + R.ofQ (invSucc 1) * R.lnat 1) +
+      (R.lnat (max 1 (pD D) - 1) + R.ofQ (invSucc 1) * R.lnat 1))) (R.ofQ (mq (64 * (pD D * pD D))))
+    rw [show max 1 (pD D) = pD D by omega]
+    have e1 : R.Eqv ((R.lnat (pD D - 1) + R.ofQ (invSucc 1) * R.lnat 1) + (R.lnat (pD D - 1) + R.ofQ (invSucc 1) * R.lnat 1))
+        ((R.lnat (pD D - 1) + R.lnat (pD D - 1)) + R.lnat 1) :=
+      RE.eqv [R.lnat (pD D - 1), R.lnat 1]
+        (e1 := .add (.add (.var 0) (.mul (.const (invSucc 1)) (.var 1))) (.add (.var 0) (.mul (.const (invSucc 1)) (.var 1))))
+        (e2 := .add (.add (.var 0) (.var 0)) (.var 1)) fun v => by
+          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc]; push_cast; ring
+    refine R.eqv_trans (R.mul_respects (R.eqv_refl _) (R.eqv_trans (R.exp_respects e1) (R.eqv_trans (R.exp_add _ _)
+      (R.mul_respects (R.eqv_trans (R.exp_add _ _) (R.mul_respects hE hE)) (R.exp_lnat 1))))) ?_
+    refine R.eqv_trans ?_ (hQ 64)
+    exact RE.eqv [] (e1 := .mul (.const (mq 32)) (.mul (.mul (.const (mq (pD D))) (.const (mq (pD D)))) (.const (mq (1 + 1)))))
+      (e2 := .mul (.const (mq 64)) (.mul (.const (mq (pD D))) (.const (mq (pD D))))) fun v => by
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+  · rw [hK, if_pos rfl] at hN
+    rw [hN]
+    show R.Eqv (R.ofQ (mq 32) * R.exp (R.lnat (pD D - 1) + R.lnat (pD D - 1))) (R.ofQ (mq (32 * (pD D * pD D))))
+    exact R.eqv_trans (R.mul_respects (R.eqv_refl _) (R.eqv_trans (R.exp_add _ _) (R.mul_respects hE hE))) (hQ 32)
+
 end TDLean.Millennium.BSD.QG
 
 /-- info: 'TDLean.Millennium.BSD.QG.PhiK' depends on axioms: [propext, Quot.sound] -/
@@ -321,3 +381,7 @@ end TDLean.Millennium.BSD.QG
 /-- info: 'TDLean.Millennium.BSD.QG.LamD_feq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms TDLean.Millennium.BSD.QG.LamD_feq
+
+/-- info: 'TDLean.Millennium.BSD.QG.scD_ND' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TDLean.Millennium.BSD.QG.scD_ND
