@@ -8,7 +8,7 @@
     `e^{−λ₁} ∈ [0.970932, 0.970944]`, head `a₁, …, a_169`, `Re Λ_41(1) ≥ 2·3.681`
     (numerically `Λ_41(1)/2 ≈ 34.7367`);
   * `V41`: the decidable conditions (`decide +kernel`); `htb41`: the head against the theta table on small
-    boxes (`ThOK`, in chunks of 100);
+    boxes (`ThOK`, in chunks of at most 20000 box points);
   * **`LamA41_one_apart`**: `Λ_41(1)` is apart from `0`.
 
   Nothing here uses `Classical.choice`.
@@ -58,6 +58,20 @@ def C41 : CCert 41 where
   lw := lw41
 
 set_option maxRecDepth 100000 in
+theorem hlw41_0 : ∀ m, m < 100 → Q.Le (lwQ C41 m) (lowG C41 (C41.tbl.getD m 0) m) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem hlw41_1 : ∀ i, i < 69 → Q.Le (lwQ C41 (100 + i)) (lowG C41 (C41.tbl.getD (100 + i) 0) (100 + i)) := by decide +kernel
+
+/-- The rounded head lower bounds (in chunks of 100). -/
+theorem hlw41 : ∀ m, m < C41.N0 + 1 → Q.Le (lwQ C41 m) (lowG C41 (C41.tbl.getD m 0) m) := fun m hm => by
+  have hm' : m < 169 := hm
+  rcases Nat.lt_or_ge m 100 with h0 | h0
+  · exact hlw41_0 m h0
+  have h := hlw41_1 (m - 100) (by omega)
+  rwa [show 100 + (m - 100) = m by omega] at h
+
+set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V41 : C41.Valid (p_ge5C isPrime41C p9_41) where
   hEh0 := by decide +kernel
@@ -80,23 +94,19 @@ theorem V41 : C41.Valid (p_ge5C isPrime41C p9_41) where
   hrL0 := by decide +kernel
   hD0 := by decide +kernel
   hDr := by decide +kernel
-  hlw := by decide +kernel
+  hlw := hlw41
   hhead := by decide +kernel
   hinv := by decide +kernel
   hT := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem htb41_0 : ∀ m, m < 100 → ThOK 41 C41.tbl m := by decide +kernel
+theorem htb41_0 : ∀ m, m < 169 → ThOK 41 C41.tbl m := by decide +kernel
 
-set_option maxRecDepth 100000 in
-theorem htb41_1 : ∀ i, i < 69 → ThOK 41 C41.tbl (100 + i) := by decide +kernel
-
+/-- The head against the theta table on small boxes (chunks of at most 20000 box points). -/
 theorem htb41 : ∀ m, m < C41.N0 + 1 → ThOK 41 C41.tbl m := fun m hm => by
   have hm' : m < 169 := hm
-  rcases Nat.lt_or_ge m 100 with h0 | h0
-  · exact htb41_0 m h0
-  have h := htb41_1 (m - 100) (by omega)
-  rwa [show 100 + (m - 100) = m by omega] at h
+  exact htb41_0 m hm'
+
 
 /-- **`Λ_41(1)` is apart from `0`**: `Λ_41 = LamPE (scC 41) 1 aₙ`, `aₙ = aₙ(y² + y = x³ − 11347)`. -/
 def LamA41_one_apart : Apart0 (LamPE (scC 41 (p_ge5C isPrime41C p9_41)) 1 (CF.aN (SX.WXc (-11347))) (a_kC_bd isPrime41C p9_41 hk41) oneB) :=

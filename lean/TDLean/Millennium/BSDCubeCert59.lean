@@ -8,7 +8,7 @@
     `e^{−λ₁} ∈ [0.979709, 0.979719]`, head `a₁, …, a_267`, `Re Λ_59(1) ≥ 2·4.52`
     (numerically `Λ_59(1)/2 ≈ 44.1972`);
   * `V59`: the decidable conditions (`decide +kernel`); `htb59`: the head against the theta table on small
-    boxes (`ThOK`, in chunks of 100);
+    boxes (`ThOK`, in chunks of at most 20000 box points);
   * **`LamA59_one_apart`**: `Λ_59(1)` is apart from `0`.
 
   Nothing here uses `Classical.choice`.
@@ -58,6 +58,26 @@ def C59 : CCert 59 where
   lw := lw59
 
 set_option maxRecDepth 100000 in
+theorem hlw59_0 : ∀ m, m < 100 → Q.Le (lwQ C59 m) (lowG C59 (C59.tbl.getD m 0) m) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem hlw59_1 : ∀ i, i < 100 → Q.Le (lwQ C59 (100 + i)) (lowG C59 (C59.tbl.getD (100 + i) 0) (100 + i)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem hlw59_2 : ∀ i, i < 67 → Q.Le (lwQ C59 (200 + i)) (lowG C59 (C59.tbl.getD (200 + i) 0) (200 + i)) := by decide +kernel
+
+/-- The rounded head lower bounds (in chunks of 100). -/
+theorem hlw59 : ∀ m, m < C59.N0 + 1 → Q.Le (lwQ C59 m) (lowG C59 (C59.tbl.getD m 0) m) := fun m hm => by
+  have hm' : m < 267 := hm
+  rcases Nat.lt_or_ge m 100 with h0 | h0
+  · exact hlw59_0 m h0
+  rcases Nat.lt_or_ge m 200 with h1 | h1
+  · have h := hlw59_1 (m - 100) (by omega)
+    rwa [show 100 + (m - 100) = m by omega] at h
+  have h := hlw59_2 (m - 200) (by omega)
+  rwa [show 200 + (m - 200) = m by omega] at h
+
+set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V59 : C59.Valid (p_ge5C isPrime59C p9_59) where
   hEh0 := by decide +kernel
@@ -80,29 +100,25 @@ theorem V59 : C59.Valid (p_ge5C isPrime59C p9_59) where
   hrL0 := by decide +kernel
   hD0 := by decide +kernel
   hDr := by decide +kernel
-  hlw := by decide +kernel
+  hlw := hlw59
   hhead := by decide +kernel
   hinv := by decide +kernel
   hT := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem htb59_0 : ∀ m, m < 100 → ThOK 59 C59.tbl m := by decide +kernel
+theorem htb59_0 : ∀ m, m < 207 → ThOK 59 C59.tbl m := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem htb59_1 : ∀ i, i < 100 → ThOK 59 C59.tbl (100 + i) := by decide +kernel
+theorem htb59_1 : ∀ i, i < 60 → ThOK 59 C59.tbl (207 + i) := by decide +kernel
 
-set_option maxRecDepth 100000 in
-theorem htb59_2 : ∀ i, i < 67 → ThOK 59 C59.tbl (200 + i) := by decide +kernel
-
+/-- The head against the theta table on small boxes (chunks of at most 20000 box points). -/
 theorem htb59 : ∀ m, m < C59.N0 + 1 → ThOK 59 C59.tbl m := fun m hm => by
   have hm' : m < 267 := hm
-  rcases Nat.lt_or_ge m 100 with h0 | h0
+  rcases Nat.lt_or_ge m 207 with h0 | h0
   · exact htb59_0 m h0
-  rcases Nat.lt_or_ge m 200 with h1 | h1
-  · have h := htb59_1 (m - 100) (by omega)
-    rwa [show 100 + (m - 100) = m by omega] at h
-  have h := htb59_2 (m - 200) (by omega)
-  rwa [show 200 + (m - 200) = m by omega] at h
+  have h := htb59_1 (m - 207) (by omega)
+  rwa [show 207 + (m - 207) = m by omega] at h
+
 
 /-- **`Λ_59(1)` is apart from `0`**: `Λ_59 = LamPE (scC 59) 1 aₙ`, `aₙ = aₙ(y² + y = x³ − 23497)`. -/
 def LamA59_one_apart : Apart0 (LamPE (scC 59 (p_ge5C isPrime59C p9_59)) 1 (CF.aN (SX.WXc (-23497))) (a_kC_bd isPrime59C p9_59 hk59) oneB) :=

@@ -23,6 +23,7 @@ IQ = F(90033, 100000)
 ILO = F(90025, 100000)
 K = 22
 CHUNK = 100
+BOX = 20000
 
 
 def an_table(p, M):
@@ -154,7 +155,7 @@ def lean_file(d):
     `e^{{−λ₁}} ∈ [{float(d['rL']):.6f}, {float(d['rH']):.6f}]`, head `a₁, …, a_{N0 + 1}`, `Re Λ_{p}(1) ≥ 2·{float(d['T'])}`
     (numerically `Λ_{p}(1)/2 ≈ {float(d['S']):.4f}`);
   * `V{p}`: the decidable conditions (`decide +kernel`); `htb{p}`: the head against the theta table on small
-    boxes (`ThOK`, in chunks of {CHUNK});
+    boxes (`ThOK`, in chunks of at most {BOX} box points);
   * **`LamA{p}_one_apart`**: `Λ_{p}(1)` is apart from `0`.
 
   Nothing here uses `Classical.choice`.
@@ -203,34 +204,59 @@ def C{p} : CCert {p} where
   tbl := tbl{p}
   lw := lw{p}
 """)
+    def chunked(name, pred, doc, bounds):
+        nch = len(bounds) - 1
+        for c in range(nch):
+            A, L = bounds[c], bounds[c + 1] - bounds[c]
+            w("set_option maxRecDepth 100000 in")
+            if c == 0:
+                w(f"theorem {name}_{c} : ∀ m, m < {L} → {pred('m')} := by decide +kernel\n")
+            else:
+                w(f"theorem {name}_{c} : ∀ i, i < {L} → {pred(f'({A} + i)')} := by decide +kernel\n")
+        w(f"/-- {doc} -/")
+        w(f"theorem {name} : ∀ m, m < C{p}.N0 + 1 → {pred('m')} := fun m hm => by")
+        w(f"  have hm' : m < {N0 + 1} := hm")
+        for c in range(nch):
+            A = bounds[c]
+            last = c == nch - 1
+            pre = "  " if last else "  · "
+            cont = "  " if last else "    "
+            if not last:
+                w(f"  rcases Nat.lt_or_ge m {bounds[c + 1]} with h{c} | h{c}")
+            if c == 0:
+                w(f"{pre}exact {name}_0 m {'hm' + chr(39) if last else 'h0'}")
+            else:
+                w(f"{pre}have h := {name}_{c} (m - {A}) (by omega)")
+                w(f"{cont}rwa [show {A} + (m - {A}) = m by omega] at h")
+        w("")
+
+    def even_bounds(step):
+        b = list(range(0, N0 + 1, step))
+        return b + [N0 + 1]
+
+    def box_bounds(budget):
+        b, acc = [0], 0
+        for m in range(N0 + 1):
+            n = m + 1
+            M = 0
+            while not 4 * n < 3 * (M + 1) * (M + 1):
+                M += 1
+            pts = (2 * ((M + 3) // 3) + 1) ** 2
+            if acc + pts > budget and m > b[-1]:
+                b.append(m)
+                acc = 0
+            acc += pts
+        return b + [N0 + 1]
+
+    chunked(f"hlw{p}", lambda m: f"Q.Le (lwQ C{p} {m}) (lowG C{p} (C{p}.tbl.getD {m} 0) {m})",
+            f"The rounded head lower bounds (in chunks of {CHUNK}).", even_bounds(CHUNK))
     w(f"set_option maxRecDepth 100000 in\nset_option maxHeartbeats 4000000 in")
     w(f"theorem V{p} : C{p}.Valid (p_ge5C isPrime{p}C p9_{p}) where")
     for f in fields:
-        w(f"  {f} := by decide +kernel")
+        w(f"  {f} := " + (f"hlw{p}" if f == "hlw" else "by decide +kernel"))
     w("")
-    nch = (N0 + 1 + CHUNK - 1) // CHUNK
-    for c in range(nch):
-        A = c * CHUNK
-        L = min(CHUNK, N0 + 1 - A)
-        w("set_option maxRecDepth 100000 in")
-        if c == 0:
-            w(f"theorem htb{p}_{c} : ∀ m, m < {L} → ThOK {p} C{p}.tbl m := by decide +kernel\n")
-        else:
-            w(f"theorem htb{p}_{c} : ∀ i, i < {L} → ThOK {p} C{p}.tbl ({A} + i) := by decide +kernel\n")
-    w(f"theorem htb{p} : ∀ m, m < C{p}.N0 + 1 → ThOK {p} C{p}.tbl m := fun m hm => by")
-    w(f"  have hm' : m < {N0 + 1} := hm")
-    for c in range(nch):
-        A = c * CHUNK
-        last = c == nch - 1
-        pre = "  " if last else "  · "
-        cont = "  " if last else "    "
-        if not last:
-            w(f"  rcases Nat.lt_or_ge m {A + CHUNK} with h{c} | h{c}")
-        if c == 0:
-            w(f"{pre}exact htb{p}_0 m {'hm' + chr(39) if last else 'h0'}")
-        else:
-            w(f"{pre}have h := htb{p}_{c} (m - {A}) (by omega)")
-            w(f"{cont}rwa [show {A} + (m - {A}) = m by omega] at h")
+    chunked(f"htb{p}", lambda m: f"ThOK {p} C{p}.tbl {m}",
+            f"The head against the theta table on small boxes (chunks of at most {BOX} box points).", box_bounds(BOX))
     w(f"""
 /-- **`Λ_{p}(1)` is apart from `0`**: `Λ_{p} = LamPE (scC {p}) 1 aₙ`, `aₙ = aₙ(y² + y = x³ − {-k})`. -/
 def LamA{p}_one_apart : Apart0 (LamPE (scC {p} (p_ge5C isPrime{p}C p9_{p})) 1 (CF.aN (SX.WXc ({k}))) (a_kC_bd isPrime{p}C p9_{p} hk{p}) oneB) :=

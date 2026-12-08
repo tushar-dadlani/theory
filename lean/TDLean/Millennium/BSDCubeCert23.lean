@@ -8,7 +8,7 @@
     `e^{−λ₁} ∈ [0.948777, 0.948791]`, head `a₁, …, a_107`, `Re Λ_23(1) ≥ 2·0.826`
     (numerically `Λ_23(1)/2 ≈ 5.9122`);
   * `V23`: the decidable conditions (`decide +kernel`); `htb23`: the head against the theta table on small
-    boxes (`ThOK`, in chunks of 100);
+    boxes (`ThOK`, in chunks of at most 20000 box points);
   * **`LamA23_one_apart`**: `Λ_23(1)` is apart from `0`.
 
   Nothing here uses `Classical.choice`.
@@ -58,6 +58,20 @@ def C23 : CCert 23 where
   lw := lw23
 
 set_option maxRecDepth 100000 in
+theorem hlw23_0 : ∀ m, m < 100 → Q.Le (lwQ C23 m) (lowG C23 (C23.tbl.getD m 0) m) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem hlw23_1 : ∀ i, i < 7 → Q.Le (lwQ C23 (100 + i)) (lowG C23 (C23.tbl.getD (100 + i) 0) (100 + i)) := by decide +kernel
+
+/-- The rounded head lower bounds (in chunks of 100). -/
+theorem hlw23 : ∀ m, m < C23.N0 + 1 → Q.Le (lwQ C23 m) (lowG C23 (C23.tbl.getD m 0) m) := fun m hm => by
+  have hm' : m < 107 := hm
+  rcases Nat.lt_or_ge m 100 with h0 | h0
+  · exact hlw23_0 m h0
+  have h := hlw23_1 (m - 100) (by omega)
+  rwa [show 100 + (m - 100) = m by omega] at h
+
+set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V23 : C23.Valid (p_ge5C isPrime23C p9_23) where
   hEh0 := by decide +kernel
@@ -80,23 +94,19 @@ theorem V23 : C23.Valid (p_ge5C isPrime23C p9_23) where
   hrL0 := by decide +kernel
   hD0 := by decide +kernel
   hDr := by decide +kernel
-  hlw := by decide +kernel
+  hlw := hlw23
   hhead := by decide +kernel
   hinv := by decide +kernel
   hT := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem htb23_0 : ∀ m, m < 100 → ThOK 23 C23.tbl m := by decide +kernel
+theorem htb23_0 : ∀ m, m < 107 → ThOK 23 C23.tbl m := by decide +kernel
 
-set_option maxRecDepth 100000 in
-theorem htb23_1 : ∀ i, i < 7 → ThOK 23 C23.tbl (100 + i) := by decide +kernel
-
+/-- The head against the theta table on small boxes (chunks of at most 20000 box points). -/
 theorem htb23 : ∀ m, m < C23.N0 + 1 → ThOK 23 C23.tbl m := fun m hm => by
   have hm' : m < 107 := hm
-  rcases Nat.lt_or_ge m 100 with h0 | h0
-  · exact htb23_0 m h0
-  have h := htb23_1 (m - 100) (by omega)
-  rwa [show 100 + (m - 100) = m by omega] at h
+  exact htb23_0 m hm'
+
 
 /-- **`Λ_23(1)` is apart from `0`**: `Λ_23 = LamPE (scC 23) 1 aₙ`, `aₙ = aₙ(y² + y = x³ − 3571)`. -/
 def LamA23_one_apart : Apart0 (LamPE (scC 23 (p_ge5C isPrime23C p9_23)) 1 (CF.aN (SX.WXc (-3571))) (a_kC_bd isPrime23C p9_23 hk23) oneB) :=

@@ -13,7 +13,8 @@
   * `qEl ≤ e^ℓ ≤ qEh`, `qFl ≤ e^{−ℓ} ≤ qFh` (`32 e^{2ℓ} = 27p²`, `scC_N`);
   * `λₘ ∈ [(m+1)·lamL, (m+1)·lamH]` and `rL^{m+1} ≤ e^{−λₘ} ≤ rH^{m+1}` (Taylor enclosures of `exp`);
   * the head `a₁, …, a_{N0+1}`, read off the theta table on a *small* box (`thetaG_smallG`: the box
-    `[−M, M]²` with `3(M+1)² > 4n` already contains every `x² − xy + y² = n`), each term bounded below by
+    `[−M, M]²` with `3(M+1)² > 4n` already contains every `x² − xy + y² = n`; `tcBox_three`: only
+    `x ≡ 1`, `y ≡ 0 (mod 3)` count, so `(3i + 1, 3j)` over `[−M₃, M₃]²`), each term bounded below by
     a rational `lw` (`lowG`), and the geometric tail `|aₙ| ≤ 4n` (`tail_invC`, invariant `T + D·rH^{N+1}`).
 
   Each new prime is then only a kernel table (`decide +kernel`) plus rational bounds.
@@ -124,8 +125,34 @@ def mbCc (n : ℕ) : ℕ → ℕ → ℕ
 /-- The small box radius for `n`. -/
 def mbSc (n : ℕ) : ℕ := mbCc n n 0
 
-/-- The theta coefficient on the small box. -/
-def thSc (l n : ℕ) : ℤ := tcBox (mbSc n) (tsW n fun x y => trW (psiG (chiI l) ⟨x, y⟩))
+/-- **Only `x ≡ 1`, `y ≡ 0 (mod 3)` count**: the box sum over `[−M, M]²` is the sum of
+`(i, j) ↦ F(3i + 1, 3j)` over `[−M₃, M₃]²` when `M + 1 ≤ 3M₃` (a ninth of the points). -/
+theorem tcBox_three {n M M3 : ℕ} (W : ℤ → ℤ → ℤ) (h1 : 4 * n < 3 * ((M + 1) * (M + 1)))
+    (h3 : M + 1 ≤ 3 * M3) :
+    tcBox M (tsW n W) = tcBox M3 (fun i j => tsW n W (3 * i + 1) (3 * j)) := by
+  refine tcBox_reindex (fun x _ => (x - 1) / 3) (fun _ y => y / 3) (fun i _ => 3 * i + 1) (fun _ j => 3 * j)
+    (fun a c hne => ?_) (fun x y hne => ?_)
+  · obtain ⟨ha, hc, hN⟩ := tsW_ne hne
+    clear hne
+    have ba := norm_bdCc hN h1
+    have bc := norm_bdCc (x := c) (y := a) (by rw [← hN]; ring) h1
+    unfold tcIn at ba bc
+    have e1 : 3 * ((a - 1) / 3) + 1 = a := by omega
+    have e2 : 3 * (c / 3) = c := by omega
+    refine ⟨(⟨by omega, by omega⟩ : tcIn M3 ((a - 1) / 3)), (⟨by omega, by omega⟩ : tcIn M3 (c / 3)), e1, e2, ?_⟩
+    show tsW n W (3 * ((a - 1) / 3) + 1) (3 * (c / 3)) = tsW n W a c
+    rw [e1, e2]
+  · obtain ⟨-, -, hN⟩ := tsW_ne hne
+    clear hne
+    refine ⟨norm_bdCc hN h1, norm_bdCc (x := 3 * y) (y := 3 * x + 1) (by rw [← hN]; ring) h1,
+      by show (3 * x + 1 - 1) / 3 = x; omega, by show 3 * y / 3 = y; omega, rfl⟩
+
+/-- The `(mod 3)`-reduced box radius. -/
+def mb3c (n : ℕ) : ℕ := (mbSc n + 3) / 3
+
+/-- The theta coefficient on the small `(mod 3)` box. -/
+def thSc (l n : ℕ) : ℤ :=
+  tcBox (mb3c n) (fun i j => tsW n (fun x y => trW (psiG (chiI l) ⟨x, y⟩)) (3 * i + 1) (3 * j))
 
 /-- The kernel-checkable statement for one table entry. -/
 abbrev ThOK (l : ℕ) (tbl : List ℤ) (m : ℕ) : Prop :=
@@ -134,7 +161,7 @@ abbrev ThOK (l : ℕ) (tbl : List ℤ) (m : ℕ) : Prop :=
 
 theorem ThOK.theta {l : ℕ} {tbl : List ℤ} {m : ℕ} (h : ThOK l tbl m) :
     thetaG (chiI l) (m + 1) = 2 * tbl.getD m 0 := by
-  rw [thetaG_smallG (chiI l) h.1 h.2.1]
+  rw [thetaG_smallG (chiI l) h.1 h.2.1, tcBox_three (M3 := mb3c (m + 1)) _ h.1 (by unfold mb3c; omega)]
   exact h.2.2
 
 /-! ## 1. The data -/
@@ -176,6 +203,43 @@ def lwSum {p : ℕ} (C : CCert p) : ℕ → Q
   | 0 => lwQ C 0
   | N + 1 => lwSum C N + lwQ C (N + 1)
 
+/-- Partial sums of the numerators `lw_m` (an integer sum, cheap for the kernel). -/
+def lwNum {p : ℕ} (C : CCert p) : ℕ → ℤ
+  | 0 => C.lw.getD 0 0
+  | N + 1 => lwNum C N + C.lw.getD (N + 1) 0
+
+/-- `l₀ + ⋯ + l_{k−1}`, by structural recursion on the list (linear for the kernel). -/
+def sumUpTo : List ℤ → ℕ → ℤ
+  | [], _ => 0
+  | _ :: _, 0 => 0
+  | a :: l, k + 1 => a + sumUpTo l k
+
+theorem sumUpTo_zero : ∀ l : List ℤ, sumUpTo l 0 = 0
+  | [] => rfl
+  | _ :: _ => rfl
+
+theorem sumUpTo_succ : ∀ (l : List ℤ) (k : ℕ), sumUpTo l (k + 1) = sumUpTo l k + l.getD k 0
+  | [], _ => rfl
+  | a :: l, 0 => by
+    show a + sumUpTo l 0 = 0 + a
+    rw [sumUpTo_zero]; omega
+  | a :: l, k + 1 => by
+    show a + sumUpTo l (k + 1) = (a + sumUpTo l k) + l.getD k 0
+    rw [sumUpTo_succ l k]; omega
+
+theorem lwNum_eq {p : ℕ} (C : CCert p) : ∀ N, lwNum C N = sumUpTo C.lw (N + 1)
+  | 0 => by rw [sumUpTo_succ, sumUpTo_zero, Int.zero_add]; rfl
+  | N + 1 => by rw [sumUpTo_succ, ← lwNum_eq C N]; rfl
+
+theorem lwSum_eqv {p : ℕ} (C : CCert p) : ∀ N, Q.Eqv (lwSum C N) ⟨lwNum C N, C.ld + 1, Nat.succ_pos _⟩
+  | 0 => Q.eqv_refl _
+  | N + 1 => by
+    have ih : (lwSum C N).num * ((C.ld + 1 : ℕ) : ℤ) = lwNum C N * ((lwSum C N).den : ℤ) := lwSum_eqv C N
+    show ((lwSum C N).num * ((C.ld + 1 : ℕ) : ℤ) + C.lw.getD (N + 1) 0 * ((lwSum C N).den : ℤ)) * ((C.ld + 1 : ℕ) : ℤ) =
+      (lwNum C N + C.lw.getD (N + 1) 0) * (((lwSum C N).den * (C.ld + 1) : ℕ) : ℤ)
+    rw [Nat.cast_mul]
+    linear_combination ((C.ld + 1 : ℕ) : ℤ) * ih
+
 /-- The decidable conditions of a certificate. -/
 structure CCert.Valid {p : ℕ} (h5 : 5 ≤ p) (C : CCert p) : Prop where
   hEh0 : 0 < C.qEh.num
@@ -199,7 +263,7 @@ structure CCert.Valid {p : ℕ} (h5 : 5 ≤ p) (C : CCert p) : Prop where
   hD0 : Q.Le 0 C.D
   hDr : Q.Eqv (C.D * C.rH) (C.D + -4 * (C.qEh * iq17) * C.rH)
   hlw : ∀ m, m < C.N0 + 1 → Q.Le (lwQ C m) (lowG C (C.tbl.getD m 0) m)
-  hhead : Q.Le (C.T + C.D * powC C.rH (C.N0 + 1)) (lwSum C C.N0)
+  hhead : Q.Le (C.T + C.D * powC C.rH (C.N0 + 1)) ⟨sumUpTo C.lw (C.N0 + 1), C.ld + 1, Nat.succ_pos _⟩
   hinv : Q.Le (invSucc C.Ki) C.qFl
   hT : Q.Le (invSucc C.dd) (C.T + C.T)
 
@@ -436,7 +500,7 @@ theorem tail_invC {a : ℕ → ℤ} (hb : CBd a 4) (ha : ∀ m, m < C.N0 + 1 →
   | base =>
     have e : R.Eqv (R.ofQ (C.T + C.D * powC C.rH (C.N0 + 1))) (R.ofQ C.T + R.ofQ C.D * R.ofQ (powC C.rH (C.N0 + 1))) :=
       R.eqv_trans (ofQ_addC C.T (C.D * powC C.rH (C.N0 + 1))) (R.add_respects (R.eqv_refl _) (ofQ_mulC C.D (powC C.rH (C.N0 + 1))))
-    exact R.le_trans (R.le_of_eqv (R.eqv_symm e)) (R.le_trans (R.ofQ_le V.hhead) (head_sumC V ha C.N0 (Nat.lt_succ_self _)))
+    exact R.le_trans (R.le_of_eqv (R.eqv_symm e)) (R.le_trans (R.ofQ_le (Q.le_of_le_of_eqv V.hhead (Q.eqv_symm (by have h := lwSum_eqv C C.N0; rw [lwNum_eq] at h; exact h)))) (head_sumC V ha C.N0 (Nat.lt_succ_self _)))
   | succ N _ ih =>
     have ht : R.Le (R.ofQ (-4 * (C.qEh * iq17) * (powC C.rH (N + 1) * C.rH))) (fC p a (N + 1)).re := f_tailC V hb (N + 1)
     have hs : R.Le ((R.ofQ C.T + R.ofQ C.D * R.ofQ (powC C.rH (N + 1))) + R.ofQ (-4 * (C.qEh * iq17) * (powC C.rH (N + 1) * C.rH)))
@@ -501,6 +565,10 @@ end TDLean.Millennium.BSD.SX.CS
 /-- info: 'TDLean.Millennium.BSD.SX.CS.thetaG_smallG' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.SX.CS.thetaG_smallG
+
+/-- info: 'TDLean.Millennium.BSD.SX.CS.tcBox_three' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.SX.CS.tcBox_three
 
 /-- info: 'TDLean.Millennium.BSD.SX.CS.ThOK.theta' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
