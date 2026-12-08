@@ -581,3 +581,90 @@ only runs `lake build` on its own modules). No git command was run through it.
 
 Open findings: M7–M12, M18 (partly fixed), M20. No defect in any headline claim. BSD status: unconditional for 285
 curves below 20000; for the rest of the family conditional on Tunnell's identity, or on `ZhaoStep4`.
+
+### Update (2026-12-06 evening – 2026-12-08): uniform S_p ≠ 0 proved; BSD split; quartic and sextic twists
+
+All Lean merges verified by the merge routine (guard footprints counted on the branch diff, no sorry / axiom /
+native_decide, grep for the known choice leaks, full capped build green, `check_sorry` clean; last build 12013 jobs,
+8194 files, `c25ebe2d`).
+
+**Correction to the 2026-12-06 status line.** That update said uniform BSD on the family rests on `ZhaoStep4`. Later
+the same day route C+ was re-reduced, first to `PlaceAt2` (`320a5be8`, `HeckeC3PlaceFinal`), then to the weaker
+consumer interface `PairCong` (`2474d5d7`, `pairCong_of_placeAt2`, `S_ne_of_pairCong`), which needs no map out of
+`CxQ`. `ZhaoStep4` and `PlaceAt2` are no longer on the critical path; both remain as stated alternatives.
+
+**BSD, uniform `S_p ≠ 0` for `p ≡ 1 (mod 8)`, `p ≠ x² + 32y²`: proved.**
+- **Consolidation scoping** (`docs/paircong_consolidation.md`, `c4bbdcf2`): route C's `x₀` is ramified at 2 (B1),
+  so the existing `TorBridge.localWit_of_torAct` cannot be applied (see M21). Plan: base ring ℤ₍₂₎[i], algebra
+  A = R[T]/F_off, generator u = (1 − Dx₀²)/4, extension B′ = A[1/u][S]/(S² − (1−4T)/D); Frobenius σ_{1+i}u ≡ u²
+  gives separability, decidability and reducedness.
+- **Built** (`5ffaa6ec` … `7452376c`; about 25 modules `HeckeC3*`, ≈ 280 guards, all `[propext, Quot.sound]` or
+  smaller): `edsRoot` (ψ_p vanishes at route C's p-torsion, via the θ₁ EDS relation), L0/L1 (ℤ₍₂₎[i], R[T]/F,
+  Frobenius lemmas, pseudo-division), L2 (`psiU_root`, `FOffData`, `rootPoly_route`: `RootPoly` from primality alone,
+  a, b from Fermat's two-squares theorem), L3 (`torAct_u`, `routeCHyp_nonempty`, `localPC_eI` at inertia,
+  `HeckeC3WLab`: labels are units 1 + (1+i)y), **`localWit_of_torAct_u`** (`den_can` replaces the unsatisfiable
+  `hden`), **`pairCong_family : IsPrime p → p % 8 = 1 → PairCong p`** (no further hypothesis), **`S_ne_family`**.
+- **Bridge** `Audit/BridgeBSDp1Family.BSD_Ep1_family` (classical): `∃ W, IsMinimalModel W E_p ∧ BSDAt W E_p` for
+  every prime p ≡ 1 (mod 8) with p ≠ x² + 32y². Supersedes `BSD_Ep1_lt20000` and the Tunnell- and `ZhaoStep4`-
+  conditional forms.
+
+**BSD, rank-1 family p ≡ 5 (mod 8).** `BSDp5E317 … E461` (`7053fcaf`, `75e830ec`, `cf9ab48e`): unconditional BSD for
+every prime p ≡ 5 (mod 8) below 500 (24 curves, one certificate each: Re Λ′(1) ≥ 100 and a Heegner point). Still
+prime by prime; no uniform statement.
+
+**The Clay statement split, and the CM class** (`Audit/BSDHyp`, `BSDCM`, `BSDLedger`, `0e9a61f5`; 15 guards,
+classical). `BSD_iff_hyps : BirchSwinnertonDyer ↔ ∀ E elliptic, ContinuationHyp E ∧ BSDRankHyp E` (exact;
+`L_eq_of_minimal`: global minimal models differ by an integral change with u = ±1 and give the same `L`; uniqueness
+of the continuation by the identity theorem). `IsCMoverQ E := E.j ∈ cmJ13` (the 13 CM j-invariants),
+`BirchSwinnertonDyerCM`, sanity `Ep_CM`, `E11_not_CM`. Ledger: both hypotheses for y² = x³ − x, every p ≡ 3 (mod 8),
+the p ≡ 1 family, p = 41, the 24 primes p ≡ 5 (mod 8) below 500 (`ledger_p5_complete`); `ledger_nonvacuous`
+(infinitely many CM curves, via Dirichlet). Not shown: that either hypothesis is non-trivial (only satisfiability).
+
+**CM continuation scoping** (`docs/cm_continuation_scoping.md`, `c0c49c51`; scripts `scripts/explore/cm/`). The 13
+j-invariants tabulated with orders, base curves, minimal models, conductors, root numbers and Hecke characters,
+checked numerically (a_p for p < 1500, aₙ for n ≤ 400; labels without * are cited, unchecked). The theta/Mellin side
+is uniform over the class-number-1 fields; the arithmetic step a_p = Tr ψ(𝔭) is elementary for j = 0, 1728 and their
+isogenous orders, plausibly elementary but high-risk for d = −7, −8, and needs Deuring's theorem for d = −11, −19,
+−43, −67, −163. Correction to the brief recorded there: j = −3375 is the maximal order of ℚ(√−7).
+
+**Quartic twists y² = x³ − Dx (j = 1728): `ContinuationHyp` for every fourth-power-free D.**
+- Arithmetic (`BSDQFrob/Gauss/Jac/Recip/Ap/Char/Hecke`, `93f0d82b`; 25 guards CF): quartic reciprocity against
+  rational primes and the supplements at −1, 2 (only what a_p needs); `ap_WD`; **`aN_WD`: aₙ(y² = x³ − Dx) = Hecke
+  coefficients of ψ_D = conj((D/·)₄)·id, every D ≠ 0**.
+- Continuation (`BSDQTheta1/Mellin/Table/Cont`, `81f53b37`; 13 guards CF): theta transformation for any bounded
+  table in two-table form (no Gauss sum), **`L_WD_cont`**. `Audit/BSDQMinimal.WD_minimal`, `Audit/BridgeBSDQuartic`:
+  **`ledger_quartic_cont`: `ContinuationHyp` for every quartic twist, D fourth-power-free**.
+- Functional equation, first part (`BSDQGauss1–4`, `BSDQEps`, `c25ebe2d`; 14 guards CF): the family-wide Gauss-sum
+  identity `gaussD`; explicit `ND`, `epsD`, `epsD_pm`, kernel-checked against the classical table for all 38 D with
+  |D| ≤ 20. **`LamD_feq` is not proved yet**: `ND`/`epsD` are not yet tied to Λ_D (agent running).
+
+**Sextic twists y² = x³ + D (j = 0), first part** (`BSDSRing/Chi/Jac/Ap/ApZ`, `Audit/BSDSMinimal`, `89d9579c`; 23
+guards CF + 1 classical). Choice-free ℤ[ω], sextic residue symbol, Jacobi sum J = π; **`ap_ED`: a_p = Tr(−conj((4D/π)₆)·π)**
+at good p ≡ 1 (mod 3) (congruence with C(3n, 2n)·Dⁿ, Hasse pin; no cubic reciprocity needed), a_p = 0 elsewhere;
+`WS_minimal` (y² = x³ + D, or y² + y = x³ + (D − 16)/64 when D ≡ 16 mod 64). Open: ψ_D on all ideals (needs cubic
+reciprocity), aₙ = Hecke coefficients, continuation, bridge (agent running).
+
+**Finding M21 (high for route C, caught before any claim depended on it).** `TorBridge.localWit_of_torAct`
+(merged 2026-12-06, `587681f3`) assumes `hden: D_h(T)` a unit in A and `hF: F(T) = 0` in the x₀-coordinate. Both are
+unsatisfiable at 2 (v₂ D_h(x₀) = 2d + 3/2 > 0; x₀ is ramified), so the bridge was vacuous for route C. It is
+superseded by `TorBridgeU.localWit_of_torAct_u` (`den_can`, t := S ∈ B′). No headline theorem used the old bridge.
+Lesson: a bridge's hypotheses need a satisfiability check on the intended instance before merge, not only after.
+
+**Finding M22 (low, process).** `omega` closing a *conjunction* goal can pull in `Classical.choice` (found in
+`BSDSAp`, `p7_of`); added to the leak list (split into separate `omega` calls). Also `exact_mod_cast` is not always a
+leak (`BSDQGauss4.LD_W1` uses it and its guard reads `[propext, Quot.sound]`); the guards, not the tactic list, are
+authoritative.
+
+**Finding M23 (low, generator).** The p ≡ 5 generator predicted the guard text `[propext]` for `tU461__all`; the real
+footprint is `[propext, Quot.sound]`. One guard comment corrected at merge; still choice-free. Generators should
+read footprints from a build rather than predict them.
+
+**Process note (info).** On 2026-12-06 two agents copied the full 34 GB build cache into worktrees on /shared and
+filled the NFS disk; the main build then failed with empty `.setup.json` files. Agents now copy only the import
+closure to local disk (`/var/tmp`). No source was affected.
+
+Open findings: M7–M12, M18 (partly fixed), M20, M22, M23. M21 resolved by supersession. No defect in any headline
+claim. **BSD status:** unconditional for every prime p ≡ 3 (mod 8), every prime p ≡ 1 (mod 8) with p ≠ x² + 32y², the
+24 primes p ≡ 5 (mod 8) below 500, and the curves n = 1, 5, 41; `ContinuationHyp` (the modularity half) for every
+quartic twist of j = 1728. Open on the family: p ≡ 5 (mod 8) uniformly, p ≡ 7 (mod 8), p = x² + 32y²; open in
+general: `BSDRankHyp`, and `ContinuationHyp` outside the CM class (modularity).
