@@ -668,3 +668,68 @@ claim. **BSD status:** unconditional for every prime p ≡ 3 (mod 8), every prim
 24 primes p ≡ 5 (mod 8) below 500, and the curves n = 1, 5, 41; `ContinuationHyp` (the modularity half) for every
 quartic twist of j = 1728. Open on the family: p ≡ 5 (mod 8) uniformly, p ≡ 7 (mod 8), p = x² + 32y²; open in
 general: `BSDRankHyp`, and `ContinuationHyp` outside the CM class (modularity).
+
+### Update (2026-12-08, later): quartic FE, sextic continuation for every D, cube sums, BSD for x³ + y³ = 5
+
+All Lean merges verified by the merge routine (guard footprints counted on the branch diff, no sorry / axiom /
+native_decide / opaque / unsafe, grep for the known choice leaks, full capped build green, `check_sorry` clean; last
+build 12050 jobs, 8231 files, `d93684a4`). Every Millennium file listed below has guards reading `[propext,
+Quot.sound]` or smaller; `Classical.choice` appears only in the named `Audit/` bridges.
+
+**Quartic twists y² = x³ − Dx: functional equation for every fourth-power-free D** (`BSDQFE1–4`, `0c287e66`; 17
+guards CF + 3 classical). `thetaFE_self_D` (self-dual theta transformation, ε = ε_D), `LamD_feq`, `scD_ND` (scale
+matches the conductor `ND`). Bridge `Audit/BridgeBSDQuarticFE.quartic_FE`: ∃ entire Λ, Λ(2 − s) = ε_D Λ(s),
+Λ(s) = (√N_D/2π)^s Γ(s) L(W_D, s) on Re s > 3/2. Supersedes the "LamD_feq not proved yet" line of the previous update.
+
+**Sextic twists y² = x³ + D: `ContinuationHyp` for every D ≠ 0.**
+- Continuation (`BSDSGauss/Local/Recip/Char`, `BSDSLat/Hecke/Theta1/Theta2/Mellin/Table/Cont`, `09830cb1`; 27 + 3
+  guards): ψ_D on all ideals, **`aN_ED`: aₙ(y² = x³ + D) = Hecke coefficients of ψ_D**, two-table theta transform for
+  u² + 3v² (no Gauss sum), **`L_ED_cont`**. `Audit/BridgeBSDSextic`: `contAt_ED` for every D ≠ 0;
+  `ledger_sextic_cont` for sixth-power-free D ≢ 16 (mod 64).
+- Gap D ≡ 16 (mod 64) closed (`BSDSXChar/Table/Hecke/Cont`, `4002c46e`; 17 + 5 guards). There the minimal model
+  y² + y = x³ + k is good at 2, so its L differs from L(y² = x³ + D) by 1 + 2^{1−2s} and the continuation does not
+  transfer. A character χ̃ unramified at 2 (`chiX_eq_chiD` on odd norms, `chiX_neg2`) gives
+  **`thetaX_eq_aN`: Hecke coefficients = 2aₙ(y² + y = x³ + k)** and `L_WX_cont`. `Audit/BridgeBSDSexticGap`:
+  `ledger_sextic_cont_all` (every sixth-power-free D), **`ledger_sextic_cont_every` (every D ≠ 0)**,
+  **`ledger_cubesum_cont`: `ContinuationHyp (EQ (−432N²))` for x³ + y³ = N, every N ≠ 0** (incl. N = 1729).
+- Correction recorded: an earlier brief claimed L(WX((D − 16)/64)) = L(E_D); false (Euler factor at 2). Caught by the
+  agent before any Lean depended on it. A second guess, that cube sums avoid the gap class, was also false: for every
+  odd N the sixth-power-free part of −432N² is ≡ 16 (mod 64).
+- No functional equation for general sextic twists yet.
+
+**Cube sums x³ + y³ = p** (scoping `docs/cubesum_scoping.md`, `dd44c367`).
+- **Rank 0 (A1)** (`BSDCubeEuclid`, `BSDCubeSPL`, `c5568f6c`; 17 + 5 guards). Sylvester–Pépin–Lucas, choice-free:
+  ℤ[ω] norm-Euclidean (`zw_bezout`), coprime factors of a cube are cubes (`zw_cube`), descent with mod-9 / mod-27
+  obstructions; **`spl_int`: x³ + y³ = p z³ forces z = 0 or (p = 2, x = y = z)** for every prime p ≡ 2, 5 (mod 9).
+  No cubic characters mod p were needed (only p ∤ x² − xy + y² for coprime x, y). Mathlib's
+  `Int.eq_one_or_neg_one_of_mul_eq_one'` leaks choice and was replaced. `Audit/BridgeBSDCubeRank`: `Ecs_rank`,
+  `Ecs_minimal` (y² + y = x³ − (27p² + 1)/4), `rank_Ecs`, **`bsdRank_Ecs_iff`: the rank half of BSD for x³ + y³ = p is
+  exactly "continuation of L at 1 is ≠ 0"**.
+- **Functional equation (A2) for every prime p ≡ 5 (mod 9)** (`BSDCubeChar/Table`, `BSDCubeGauss1–3`, `BSDCubeFE1–4`;
+  `736f580a`, `9dd32a71`, `d93684a4`; 7 + 14 + 13 guards CF). Local Gauss sum over ℤ[ω] (`dftW_one`, root number +1
+  `dftW_lamC`), closed form of the dual table (`Uh_TC`), dual coefficients (`cUK_VC`), collapse to 128·Φ_θ (`PhiKC`),
+  **`thetaFE_C`, `LamC_feq`, `scC_N : 32e^{2ℓ} = 27p²`**. Bridge `Audit/BridgeBSDCubeFE.cube_FE`: ∃ entire Λ,
+  Λ(2 − s) = Λ(s), Λ = (√(27p²)/2π)^s Γ(s) L(W_p, s) on Re s > 3/2. Numerics for all classes (N_p = 9p² / 27p²,
+  ε_p) in `scripts/explore/cubesum/cube_fe.py`; p ≡ 2 (mod 9) (κ = √−3) and p ≡ 1 (mod 3) are not formalised.
+- **BSD for x³ + y³ = 5, unconditional** (`BSDCube5Cert`, `Audit/BridgeBSDCube5`, `Audit/BridgeBSDCubeFE`;
+  `b367cf0e`, `d93684a4`). `BSD_E5_iff` (BSD ⟺ Λ₅(1) ≠ 0); certificate **`LamA5_one_re`: Re Λ₅(1) ≥ 3** (head a₁…a₃₁ by
+  `decide +kernel`, tail |aₙ| ≤ 4n); **`BSD_E5 : ∃ W, IsMinimalModel W (Ecs 5) ∧ BSDAt W (Ecs 5)`** with no
+  hypotheses, `ledger_E5`. First cube-sum curve with BSD in the repo (conductor 675, rank 0).
+
+**Finding M24 (info, method).** A per-prime L(1) certificate needs the *self-dual* functional equation, not just the
+continuation. With the two-table (non-self-dual) continuation, Λ₅(1) needed about 4·10⁶ head terms, and bounding the
+dual side needed the very Gauss-sum evaluation that gives the FE (`scripts/explore/cubesum/cube5_split.py`). With the
+FE the head was 31 terms. Continuation without a Gauss sum is therefore enough for `ContinuationHyp`, but every
+`BSDRankHyp` instance at rank 0 goes through the FE.
+
+**Finding M25 (low, process).** Partial agent deliveries (A3 reduction, A2 parts 1–2) were merged as clean,
+guard-checked steps with the open remainder recorded in the README row. This kept main green between steps; each
+README row states what is still open.
+
+Open findings: M7–M12, M18 (partly fixed), M20, M22, M23. No defect in any headline claim. **BSD status:**
+unconditional for every prime p ≡ 3 (mod 8), every prime p ≡ 1 (mod 8) with p ≠ x² + 32y², the 24 primes p ≡ 5 (mod 8)
+below 500, the curves n = 1, 5, 41, and **x³ + y³ = 5**. **`ContinuationHyp`:** every quartic twist of j = 1728 (with
+FE) and every sextic twist of j = 0 (FE for x³ + y³ = p, p ≡ 5 mod 9), hence every cube sum x³ + y³ = N. Open: further
+cube-sum primes (agent running: certificates for p ≡ 5 mod 9), p ≡ 2 (mod 9), uniform L(E_p, 1) ≠ 0 (research-scale,
+§2.2 of the scoping note), x³ + y³ = 1729 (needs exact Λ(1) = 0), the other CM j-invariants (Deuring), and outside the
+CM class `ContinuationHyp` (modularity) and `BSDRankHyp` in general.
