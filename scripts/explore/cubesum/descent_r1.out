@@ -1,0 +1,12 @@
+p=  7 p%9=7 S=(2/1,-1/1) #SelA=3 #SelD=3 rank<=1 lowpt=3S ids=True unitclass=None
+p= 13 p%9=4 S=(7/3,2/3) #SelA=3 #SelD=3 rank<=1 lowpt=3S ids=True unitclass=None
+p= 17 p%9=8 S=(18/7,-1/7) #SelA=3 #SelD=3 rank<=1 lowpt=3S ids=True unitclass=(2, (Fraction(6, 1), Fraction(4, 1)))
+p= 31 p%9=4 S=(137/42,-65/42) #SelA=3 #SelD=3 rank<=1 lowpt=1S ids=True unitclass=None
+p= 43 p%9=7 S=(7/2,1/2) #SelA=3 #SelD=3 rank<=1 lowpt=1S ids=True unitclass=None
+p= 53 p%9=8 S=(1872/217,-1819/217) #SelA=3 #SelD=3 rank<=1 lowpt=3S ids=True unitclass=(2, (Fraction(39, 1), Fraction(19, 1)))
+p= 61 p%9=7 S=(5/1,-4/1) #SelA=3 #SelD=3 rank<=1 lowpt=3S ids=True unitclass=None
+p= 67 p%9=4 S=(5353/1323,1208/1323) #SelA=3 #SelD=3 rank<=1 lowpt=3S ids=True unitclass=None
+p= 71 p%9=8 S=(197/43,-126/43) #SelA=3 #SelD=3 rank<=1 lowpt=3S ids=True unitclass=(1, (Fraction(18, 1), Fraction(-8, 1)))
+p= 79 p%9=7 S=(13/3,-4/3) #SelA=3 #SelD=3 rank<=1 lowpt=3S ids=True unitclass=None
+p= 89 p%9=8 S=(53/13,36/13) #SelA=3 #SelD=3 rank<=1 lowpt=3S ids=True unitclass=(1, (Fraction(12, 1), Fraction(-2, 1)))
+p= 97 p%9=7 S=(14/3,-5/3) #SelA=3 #SelD=3 rank<=1 lowpt=3S ids=True unitclass=None
