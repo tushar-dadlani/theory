@@ -25,6 +25,7 @@ BOXBUDGET = 30000      # box points per table chunk (prime powers only)
 ENTRIES = 300          # max entries per table chunk
 ROWS = os.environ.get("CERTM_ROWS", "1") == "1"   # theta coefficients by rows (BSDCubeCertM3), else boxes
 ROWBUDGET = 4000       # box rows per table chunk (rows mode)
+STRICT_N0 = 6000       # heads longer than this use the strict pass of BSDCubeCertM4 (stack depth)
 
 
 def floordiv(a, b):
@@ -129,6 +130,7 @@ def mbs(n):
 
 def lean_file(d):
     p, k, N0 = d["p"], d["k"], d["N0"]
+    strict = N0 > STRICT_N0
     cert, certmod, tbok, unit = (("cube_certR_apart", "BSDCubeCertM3", "TbOKR", "rows") if ROWS else
                                  ("cube_certM_apart", "BSDCubeCertM2", "TbOKT", "boxes"))
     fields = ["hEh0", "hEhnn", "hEh", "hFl", "hFl0", "hFh0", "hFhnn", "hFh", "hEl", "hEl0", "hlamL", "hlamH", "hKL",
@@ -152,7 +154,7 @@ def lean_file(d):
 
   Nothing here uses `Classical.choice`.
 -/
-import TDLean.Millennium.{certmod}
+import TDLean.Millennium.{"BSDCubeCertM4" if strict else certmod}
 
 namespace TDLean.Millennium.BSD.SX.CS
 
@@ -211,7 +213,10 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem VM{p} : CM{p}.Valid (p_ge5C isPrimeM{p} p9M_{p}) where""")
     for f in fields:
-        w(f"  {f} := by decide +kernel")
+        if f == "hheadM" and strict:
+            w(f"  {f} := CCertM.hhead_of_F CM{p} (by decide +kernel)")
+        else:
+            w(f"  {f} := by decide +kernel")
     w("")
 
     # table chunks
