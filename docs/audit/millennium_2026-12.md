@@ -598,8 +598,8 @@ consumer interface `PairCong` (`2474d5d7`, `pairCong_of_placeAt2`, `S_ne_of_pair
   so the existing `TorBridge.localWit_of_torAct` cannot be applied (see M21). Plan: base ring ℤ₍₂₎[i], algebra
   A = R[T]/F_off, generator u = (1 − Dx₀²)/4, extension B′ = A[1/u][S]/(S² − (1−4T)/D); Frobenius σ_{1+i}u ≡ u²
   gives separability, decidability and reducedness.
-- **Built** (`5ffaa6ec` … `7452376c`; about 25 modules `HeckeC3*`, ≈ 280 guards, all `[propext, Quot.sound]` or
-  smaller): `edsRoot` (ψ_p vanishes at route C's p-torsion, via the θ₁ EDS relation), L0/L1 (ℤ₍₂₎[i], R[T]/F,
+- **Built** (`5ffaa6ec` … `7452376c`; 21 modules `HeckeC3*`, 221 guards counted at the registration commits, all
+  `[propext, Quot.sound]` or smaller): `edsRoot` (ψ_p vanishes at route C's p-torsion, via the θ₁ EDS relation), L0/L1 (ℤ₍₂₎[i], R[T]/F,
   Frobenius lemmas, pseudo-division), L2 (`psiU_root`, `FOffData`, `rootPoly_route`: `RootPoly` from primality alone,
   a, b from Fermat's two-squares theorem), L3 (`torAct_u`, `routeCHyp_nonempty`, `localPC_eI` at inertia,
   `HeckeC3WLab`: labels are units 1 + (1+i)y), **`localWit_of_torAct_u`** (`den_can` replaces the unsatisfiable
