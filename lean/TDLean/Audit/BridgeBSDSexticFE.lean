@@ -23,7 +23,7 @@
 -/
 import TDLean.Audit.BridgeBSDCubeFE
 import TDLean.Audit.BridgeBSDCube2FE
-import TDLean.Millennium.BSDAdelSextic4
+import TDLean.Millennium.BSDAdelSextic5
 
 namespace TDLean.Audit.BridgeBSDSexticFE
 
@@ -32,7 +32,7 @@ open TDLean.Millennium.BSD
 open TDLean.Audit.BSDHyp
 open TDLean.Factor.EuclidLoop (IsPrime)
 open TDLean.Millennium.BSD.SX.CS.AD (SF6 tcond tW lam3X lamTm s3X f3X k3X e3X k3 e3 s3 f3 lam2 lam3 Loc2
-  thetaFE_X thetaFE_D)
+  thetaFE_X thetaFE_D thetaFE_Dfull e2)
 open TDLean.Millennium.BSD.SX.CS (delC delK)
 
 /-! ## 1. The continuation package with a root number `ε` -/
@@ -283,6 +283,76 @@ theorem sextic_FE_of {D : ℤ} (hD : D ≠ 0) (hsf : SF6 D.natAbs) (H2 : Loc2 D)
   · exact FE_of_theta sc ε ha hε (fun _ => rfl) FA (by rw [if_neg (by decide)]; exact N_of_C hQ (h1 hk))
   · exact FE_of_theta sc ε ha hε (fun _ => rfl) FA (by rw [if_pos rfl]; exact N_of_K hQ (hK hk))
 
+/-! ## 5. The self-dual scale exists once `Q ≥ 6`; the unconditional statements -/
+
+/-- A scale `ℓ = log 2Q + δ` with `0 ≤ ℓ ≤ log 2Q`. -/
+def scQ (Q : ℕ) (d : R) (h0 : 0 ≤ toReal (R.lnat (2 * Q - 1)) + toReal d) (hd : toReal d ≤ 0) :
+    MCx.ScaleE where
+  ℓ := R.lnat (2 * Q - 1) + d
+  J := 2 * Q - 1
+  K := 2 * Q - 1 + 1
+  h0 := le_iff.2 (by
+    have hq0 : qR (0 : TDLean.Constructive.Q) = 0 := by
+      unfold qR; rw [show (0 : TDLean.Constructive.Q).num = 0 from rfl]; simp
+    rw [toReal_ofQ, toReal_add, hq0]; exact h0)
+  hJ := R.le_trans (le_iff.2 (by rw [toReal_add]; linarith)) (Cx.lnat_le_pow _)
+  hK := by
+    refine le_iff.2 ?_
+    rw [toReal_exp, toReal_ofQ, qR_mq', toReal_add]
+    calc Real.exp (toReal (R.lnat (2 * Q - 1)) + toReal d) ≤ Real.exp (toReal (R.lnat (2 * Q - 1))) :=
+          Real.exp_le_exp.2 (by linarith)
+      _ = _ := by rw [toReal_lnat, Real.exp_log (by positivity)]; push_cast; ring
+
+theorem exists_sc (Q : ℕ) (hQ : 6 ≤ Q) (b : Bool) : ∃ sc : MCx.ScaleE,
+    (b = false → R.Eqv sc.ℓ (R.lnat (2 * Q - 1) + delC)) ∧ (b = true → R.Eqv sc.ℓ (R.lnat (2 * Q - 1) + delK)) := by
+  have hL := toReal_lnat2 (Q := Q) (by omega)
+  have hQr : (6 : ℝ) ≤ Q := by exact_mod_cast hQ
+  have l128 : Real.log 128 ≤ Real.log ((2 * Q) ^ 2) := Real.log_le_log (by norm_num) (by nlinarith)
+  rw [Real.log_pow] at l128
+  have l3 : 0 ≤ Real.log 3 := Real.log_nonneg (by norm_num)
+  have l3' : Real.log 3 ≤ Real.log 128 := Real.log_le_log (by norm_num) (by norm_num)
+  have l0 : 0 ≤ Real.log 128 := Real.log_nonneg (by norm_num)
+  cases b
+  · refine ⟨scQ Q delC (by rw [hL, toReal_delC]; push_cast at l128; linarith)
+      (by rw [toReal_delC]; linarith), fun _ => R.eqv_refl _, fun h => absurd h (by decide)⟩
+  · refine ⟨scQ Q delK (by rw [hL, toReal_delK]; push_cast at l128; linarith)
+      (by rw [toReal_delK]; linarith), fun h => absurd h (by decide), fun _ => R.eqv_refl _⟩
+
+/-- **The functional equation of `y² + y = x³ + k`**, no hypothesis beyond `SF6` and `Q ≥ 6`. -/
+theorem sextic_FE_X' (k : ℤ) (hsf : SF6 (4 * k + 1).natAbs) (hQ : 6 ≤ QX (4 * k + 1)) :
+    ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
+      (ε : SX.ZW) = s3X (4 * k + 1) * lam3X (4 * k + 1) (tW (4 * k + 1)) * lamTm (4 * k + 1) (f3X (4 * k + 1)) ∧
+      ∃ Λ : ℂ → ℂ, Differentiable ℂ Λ ∧ (∀ s, Λ (2 - s) = (ε : ℂ) * Λ s) ∧
+        ∀ s : ℂ, 3 / 2 < s.re →
+          Λ s = ((Real.sqrt (if k3X (4 * k + 1) then (QX (4 * k + 1) : ℝ) ^ 2 else 3 * (QX (4 * k + 1) : ℝ) ^ 2) /
+            (2 * Real.pi) : ℝ) : ℂ) ^ s * Complex.Gamma s * L (SX.WXc k) s := by
+  obtain ⟨sc, h1, hK⟩ := exists_sc _ hQ (k3X (4 * k + 1))
+  exact sextic_FE_X k hsf sc h1 hK
+
+/-- **The functional equation of `y² = x³ + D`, both local halves instantiated**: `e₂(D) ≠ 0`,
+`D` sixth-power free at the tame primes, `Q = 2^{e₂} 3^{e₃} tcond|D| ≥ 6`; `N = 3Q²` (`κ₃ = 1`) or `Q²`
+(`κ₃ = √−3`); `ε = s₃ λ₂(f₃ t) λ₃(2^{e₂} t) λ_T(f₃) = ±1`. -/
+theorem sextic_FE {D : ℤ} (hD : D ≠ 0) (h0 : e2 D ≠ 0) (hsf : SF6 D.natAbs)
+    (hQ : 6 ≤ 2 ^ e2 D * (3 ^ e3 D * tcond D.natAbs)) :
+    ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
+      (ε : SX.ZW) = s3 D * lam2 D (f3 D * tW D) * lam3 D (((2 ^ e2 D : ℕ) : SX.ZW) * tW D) * lamTm D (f3 D) ∧
+      ∃ Λ : ℂ → ℂ, Differentiable ℂ Λ ∧ (∀ s, Λ (2 - s) = (ε : ℂ) * Λ s) ∧
+        ∀ s : ℂ, 3 / 2 < s.re →
+          Λ s = ((Real.sqrt (if k3 D then ((2 ^ e2 D * (3 ^ e3 D * tcond D.natAbs) : ℕ) : ℝ) ^ 2
+              else 3 * ((2 ^ e2 D * (3 ^ e3 D * tcond D.natAbs) : ℕ) : ℝ) ^ 2) /
+            (2 * Real.pi) : ℝ) : ℂ) ^ s * Complex.Gamma s * L (SX.ED D) s := by
+  obtain ⟨sc, h1, hK⟩ := exists_sc _ hQ (k3 D)
+  obtain ⟨ε, hε, hεu, F⟩ := thetaFE_Dfull hD h0 hsf
+  have hcf : ∀ m, SX.thetaS D (m + 1) = 2 * CF.aN (SX.ED D) (m + 1) :=
+    fun m => SX.thetaS_eq_aN D hD (m + 1) (Nat.succ_pos m)
+  have ha := cbd_half (SXT.tS_bd hD) hcf
+  have hQ1 : 1 ≤ 2 ^ e2 D * (3 ^ e3 D * tcond D.natAbs) := by omega
+  refine ⟨ε, hε, hεu, ?_⟩
+  have FA := SX.CS.thetaFE_two hcf (SXT.tS_bd hD) ha (F sc h1 hK)
+  cases hk : k3 D
+  · exact FE_of_theta sc ε ha hε (fun _ => rfl) FA (by rw [if_neg (by decide)]; exact N_of_C hQ1 (h1 hk))
+  · exact FE_of_theta sc ε ha hε (fun _ => rfl) FA (by rw [if_pos rfl]; exact N_of_K hQ1 (hK hk))
+
 /-! ## 4. Acceptance: the cube sums `x³ + y³ = p` -/
 
 section Cube
@@ -525,3 +595,8 @@ Quot.sound] -/
 Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Audit.BridgeBSDSexticFE.cube_FE2_of_sextic
+
+/-- info: 'TDLean.Audit.BridgeBSDSexticFE.sextic_FE' depends on axioms: [propext, Classical.choice,
+Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Audit.BridgeBSDSexticFE.sextic_FE
