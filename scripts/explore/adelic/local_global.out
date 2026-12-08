@@ -1,0 +1,175 @@
+sextic D: 132  (D = 16 mod 64 among them: 14 )
+  done 19 s
+cube sums x^3 + y^3 = N: 64
+  done 30 s
+quartic D: 150
+  done 51 s
+
+Local tables (class -> {(eps_l, conductor exponent of lambda, N_l)}):
+  ('quartic', 'l0') classes: 32 non-local classes: []
+     (0, 1) [(-1.0, 3, 32)]
+     (0, 3) [(-1.0, 4, 64)]
+     (0, 5) [(-1.0, 3, 32)]
+     (0, 7) [(-1.0, 4, 64)]
+     (0, 9) [(1.0, 3, 32)]
+     (0, 11) [(-1.0, 4, 64)]
+     (0, 13) [(1.0, 3, 32)]
+     (0, 15) [(-1.0, 4, 64)]
+     (1, 1) [(1.0, 6, 256)]
+     (1, 3) [(1.0, 6, 256)]
+     (1, 5) [(-1.0, 6, 256)]
+     (1, 7) [(-1.0, 6, 256)]
+     (1, 9) [(1.0, 6, 256)]
+     (1, 11) [(1.0, 6, 256)]
+     (1, 13) [(-1.0, 6, 256)]
+     (1, 15) [(-1.0, 6, 256)]
+     (2, 1) [(-1.0, 4, 64)]
+     (2, 3) [(1.0, 3, 32)]
+     (2, 5) [(-1.0, 4, 64)]
+     (2, 7) [(1.0, 3, 32)]
+     (2, 9) [(-1.0, 4, 64)]
+     (2, 11) [(-1.0, 3, 32)]
+     (2, 13) [(-1.0, 4, 64)]
+     (2, 15) [(-1.0, 3, 32)]
+     (3, 1) [(-1.0, 6, 256)]
+     (3, 3) [(-1.0, 6, 256)]
+     (3, 5) [(1.0, 6, 256)]
+     (3, 7) [(1.0, 6, 256)]
+     (3, 9) [(-1.0, 6, 256)]
+     (3, 11) [(-1.0, 6, 256)]
+     (3, 13) [(1.0, 6, 256)]
+     (3, 15) [(1.0, 6, 256)]
+  ('sextic', '2') classes: 22 non-local classes: []
+     (0, 1) [(-1.0, 1, 4)]
+     (0, 3) [(-1.0, 2, 16)]
+     (0, 5) [(-1.0, 1, 4)]
+     (0, 7) [(-1.0, 2, 16)]
+     (1, 1) [(1.0, 3, 64)]
+     (1, 3) [(-1.0, 3, 64)]
+     (1, 5) [(1.0, 3, 64)]
+     (1, 7) [(-1.0, 3, 64)]
+     (2, 1) [(-1.0, 1, 4)]
+     (2, 3) [(-1.0, 2, 16)]
+     (2, 5) [(-1.0, 1, 4)]
+     (2, 7) [(-1.0, 2, 16)]
+     (3, 1) [(1.0, 3, 64)]
+     (3, 3) [(-1.0, 3, 64)]
+     (3, 5) [(1.0, 3, 64)]
+     (3, 7) [(-1.0, 3, 64)]
+     (4, 1) [(1.0, 0, 1)]
+     (4, 3) [(-1.0, 2, 16)]
+     (4, 5) [(1.0, 0, 1)]
+     (4, 7) [(-1.0, 2, 16)]
+     (5, 1) [(1.0, 3, 64)]
+     (5, 7) [(-1.0, 3, 64)]
+  ('sextic', 'l0') classes: 26 non-local classes: []
+     (0, 1) [(1.0, 1, 9)]
+     (0, 2) [(1.0, 2, 27)]
+     (0, 4) [(1.0, 2, 27)]
+     (0, 5) [(-1.0, 2, 27)]
+     (0, 7) [(-1.0, 2, 27)]
+     (0, 8) [(1.0, 1, 9)]
+     (1, 1) [(-1.0, 4, 243)]
+     (1, 2) [(1.0, 4, 243)]
+     (1, 4) [(-1.0, 4, 243)]
+     (1, 5) [(1.0, 4, 243)]
+     (1, 7) [(-1.0, 4, 243)]
+     (1, 8) [(1.0, 4, 243)]
+     (2, 1) [(-1.0, 4, 243)]
+     (2, 2) [(1.0, 4, 243)]
+     (2, 4) [(-1.0, 4, 243)]
+     (2, 5) [(1.0, 4, 243)]
+     (2, 7) [(-1.0, 4, 243)]
+     (2, 8) [(1.0, 4, 243)]
+     (3, 1) [(1.0, 1, 9)]
+     (3, 2) [(-1.0, 2, 27)]
+     (3, 5) [(1.0, 2, 27)]
+     (3, 7) [(1.0, 2, 27)]
+     (3, 8) [(1.0, 1, 9)]
+     (5, 2) [(-1.0, 4, 243)]
+     (5, 5) [(-1.0, 4, 243)]
+     (5, 8) [(-1.0, 4, 243)]
+
+Cube sums x^3 + y^3 = N: conductor, its 3-part, eps, kappa (kappa = +-sqrt(-3) iff N = +-2 mod 9)
+   N=  1  N mod 9=1  cond=27  3-part=27  eps=+1  kappa=(-1, 0)
+   N=  2  N mod 9=2  cond=36  3-part=9  eps=+1  kappa=(-1, -2)
+   N=  3  N mod 9=3  cond=243  3-part=243  eps=+1  kappa=(1, 0)
+   N=  4  N mod 9=4  cond=108  3-part=27  eps=+1  kappa=(-1, 0)
+   N=  5  N mod 9=5  cond=675  3-part=27  eps=+1  kappa=(-1, 0)
+   N=  6  N mod 9=6  cond=972  3-part=243  eps=-1  kappa=(1, 0)
+   N=  7  N mod 9=7  cond=441  3-part=9  eps=-1  kappa=(-1, -2)
+   N=  8  N mod 9=8  cond=27  3-part=27  eps=+1  kappa=(-1, 0)
+   N=  9  N mod 9=0  cond=243  3-part=243  eps=-1  kappa=(1, 0)
+   N= 10  N mod 9=1  cond=2700  3-part=27  eps=+1  kappa=(-1, 0)
+   N= 11  N mod 9=2  cond=1089  3-part=9  eps=+1  kappa=(-1, -2)
+   N= 12  N mod 9=3  cond=972  3-part=243  eps=-1  kappa=(1, 0)
+   N= 13  N mod 9=4  cond=4563  3-part=27  eps=-1  kappa=(-1, 0)
+   N= 14  N mod 9=5  cond=5292  3-part=27  eps=+1  kappa=(-1, 0)
+   N= 15  N mod 9=6  cond=6075  3-part=243  eps=-1  kappa=(1, 0)
+   N= 16  N mod 9=7  cond=36  3-part=9  eps=+1  kappa=(-1, -2)
+   N= 17  N mod 9=8  cond=7803  3-part=27  eps=-1  kappa=(-1, 0)
+   N= 18  N mod 9=0  cond=972  3-part=243  eps=+1  kappa=(1, 0)
+   N= 19  N mod 9=1  cond=9747  3-part=27  eps=+1  kappa=(-1, 0)
+   N= 20  N mod 9=2  cond=900  3-part=9  eps=-1  kappa=(-1, -2)
+   N= 21  N mod 9=3  cond=11907  3-part=243  eps=+1  kappa=(1, 0)
+   N= 22  N mod 9=4  cond=13068  3-part=27  eps=-1  kappa=(-1, 0)
+   N= 23  N mod 9=5  cond=14283  3-part=27  eps=+1  kappa=(-1, 0)
+   N= 24  N mod 9=6  cond=243  3-part=243  eps=+1  kappa=(1, 0)
+   N= 25  N mod 9=7  cond=225  3-part=9  eps=+1  kappa=(-1, -2)
+   N= 26  N mod 9=8  cond=18252  3-part=27  eps=-1  kappa=(-1, 0)
+   N= 27  N mod 9=0  cond=27  3-part=27  eps=+1  kappa=(-1, 0)
+   N= 28  N mod 9=1  cond=5292  3-part=27  eps=-1  kappa=(-1, 0)
+   N= 29  N mod 9=2  cond=7569  3-part=9  eps=+1  kappa=(-1, -2)
+   N= 30  N mod 9=3  cond=24300  3-part=243  eps=+1  kappa=(1, 0)
+   N= 31  N mod 9=4  cond=25947  3-part=27  eps=-1  kappa=(-1, 0)
+   N= 32  N mod 9=5  cond=108  3-part=27  eps=+1  kappa=(-1, 0)
+   N= 33  N mod 9=6  cond=29403  3-part=243  eps=-1  kappa=(1, 0)
+   N= 34  N mod 9=7  cond=10404  3-part=9  eps=-1  kappa=(-1, -2)
+   N= 35  N mod 9=8  cond=33075  3-part=27  eps=-1  kappa=(-1, 0)
+   N= 36  N mod 9=0  cond=972  3-part=243  eps=+1  kappa=(1, 0)
+   N= 37  N mod 9=1  cond=36963  3-part=27  eps=+1  kappa=(-1, 0)
+   N= 38  N mod 9=2  cond=12996  3-part=9  eps=+1  kappa=(-1, -2)
+   N= 39  N mod 9=3  cond=41067  3-part=243  eps=+1  kappa=(1, 0)
+   N= 40  N mod 9=4  cond=675  3-part=27  eps=+1  kappa=(-1, 0)
+   N= 41  N mod 9=5  cond=45387  3-part=27  eps=+1  kappa=(-1, 0)
+   N= 42  N mod 9=6  cond=47628  3-part=243  eps=-1  kappa=(1, 0)
+   N= 43  N mod 9=7  cond=16641  3-part=9  eps=-1  kappa=(-1, -2)
+   N= 44  N mod 9=8  cond=13068  3-part=27  eps=+1  kappa=(-1, 0)
+   N= 45  N mod 9=0  cond=6075  3-part=243  eps=+1  kappa=(1, 0)
+   N= 46  N mod 9=1  cond=57132  3-part=27  eps=+1  kappa=(-1, 0)
+   N= 47  N mod 9=2  cond=19881  3-part=9  eps=+1  kappa=(-1, -2)
+   N= 48  N mod 9=3  cond=972  3-part=243  eps=-1  kappa=(1, 0)
+   N= 49  N mod 9=4  cond=1323  3-part=27  eps=-1  kappa=(-1, 0)
+   N= 50  N mod 9=5  cond=2700  3-part=27  eps=-1  kappa=(-1, 0)
+   N= 51  N mod 9=6  cond=70227  3-part=243  eps=-1  kappa=(1, 0)
+   N= 52  N mod 9=7  cond=6084  3-part=9  eps=+1  kappa=(-1, -2)
+   N= 53  N mod 9=8  cond=75843  3-part=27  eps=-1  kappa=(-1, 0)
+   N= 54  N mod 9=0  cond=36  3-part=9  eps=+1  kappa=(-1, -2)
+   N= 55  N mod 9=1  cond=81675  3-part=27  eps=+1  kappa=(-1, 0)
+   N= 56  N mod 9=2  cond=441  3-part=9  eps=-1  kappa=(-1, -2)
+   N= 57  N mod 9=3  cond=87723  3-part=243  eps=+1  kappa=(1, 0)
+   N= 58  N mod 9=4  cond=90828  3-part=27  eps=-1  kappa=(-1, 0)
+   N= 59  N mod 9=5  cond=93987  3-part=27  eps=+1  kappa=(-1, 0)
+   N= 60  N mod 9=6  cond=24300  3-part=243  eps=+1  kappa=(1, 0)
+   N= 65  N mod 9=2  cond=38025  3-part=9  eps=+1  kappa=(-1, -2)
+   N= 70  N mod 9=7  cond=44100  3-part=9  eps=-1  kappa=(-1, -2)
+   N= 77  N mod 9=5  cond=160083  3-part=27  eps=+1  kappa=(-1, 0)
+   N= 91  N mod 9=1  cond=223587  3-part=27  eps=+1  kappa=(-1, 0)
+
+Check counts:
+  FE fails at N*l0, N/l0                        692
+  FE holds at N = |d_K| N(f)                    346
+  W = eps * conj(f)                             346
+  a_p = point count                             15036
+  curves: cube sums                             64
+  curves: quartic                               150
+  curves: sextic                                132
+  eps_l(E) = Rohrlich, l >= 5                   288
+  global box identity L_Q(gamma)                2270
+  lambda = prod lambda_l                        6355
+  local identity L_l(gamma)                     47631
+  locality classes (quartic at l0)              32
+  locality classes (sextic at 2)                22
+  locality classes (sextic at l0)               26
+  unramified bad place (q_l = 1)                51
+total time 51 s
