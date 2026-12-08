@@ -12,7 +12,7 @@
   * `sumGoM`: one pass over the table, returning `(PH (N0+1), Σ lo)` (`sumGo_eq`);
   * `CCertM`, `CCertM.Valid`: the data and decidable conditions, `CCertM.toC`/`Valid.toV` the old
     certificate with `lw` computed (no `lw` table and no `hlw` checks);
-  * **`cube_certM_apart`**: with the table check `TbOKM` of `BSDCubeCertM1`,
+  * **`cube_certM_apart`**: with the tree table check `TbOKT` of `BSDCubeCertM1`,
     `Λ_p(1) = LamPE (scC p) 1 aₙ (1)` is apart from `0` -- the same conclusion as `cube_cert_apart`.
 
   Nothing here uses `Classical.choice`.
@@ -195,7 +195,7 @@ end Pass
 /-! ## 4. The certificate data and its conditions -/
 
 /-- The rational data of a cheap certificate for `x³ + y³ = p`: as `CCert`, without the `lw` table, with the
-multiplicative split table `sp`. The rounding denominator is `ld + 1`. -/
+multiplicative split table `st` (both tables are Braun trees, `BTM`). The rounding denominator is `ld + 1`. -/
 structure CCertM (p : ℕ) where
   qEl : Q
   qEh : Q
@@ -213,12 +213,17 @@ structure CCertM (p : ℕ) where
   Ki : ℕ
   dd : ℕ
   ld : ℕ
-  tbl : List ℤ
-  sp : List ℕ
+  tr : BTM ℤ
+  st : BTM ℕ
 
 namespace CCertM
 
 variable {p : ℕ} (C : CCertM p)
+
+/-- The head table `[a₁, …, a_{N0+1}]` read off the tree. -/
+def tbl : List ℤ := C.tr.toL (C.N0 + 1)
+
+theorem tbl_len : C.tbl.length = C.N0 + 1 := BTM.toL_len _ _
 
 /-- The computed head lower bounds. -/
 def lwL : List ℤ :=
@@ -273,7 +278,6 @@ structure CCertM.Valid {p : ℕ} (h5 : 5 ≤ p) (C : CCertM p) : Prop where
   hrL0 : Q.Le 0 C.rL
   hD0 : Q.Le 0 C.D
   hDr : Q.Eqv (C.D * C.rH) (C.D + -4 * (C.qEh * iq17) * C.rH)
-  hlen : C.tbl.length = C.N0 + 1
   hheadM : Q.Le (C.T + C.D * ⟨C.fin.1, C.ld + 1, Nat.succ_pos _⟩) ⟨C.fin.2, C.ld + 1, Nat.succ_pos _⟩
   hinv : Q.Le (invSucc C.Ki) C.qFl
   hT : Q.Le (invSucc C.dd) (C.T + C.T)
@@ -286,7 +290,7 @@ include V
 theorem fin_eq : C.fin = (PHM C.rH (C.ld + 1 : ℕ) (C.N0 + 1), sumUpTo C.lwL (C.N0 + 1)) := by
   unfold CCertM.fin CCertM.lwL
   have h := sumGo_eq C.rL C.rH (C.qEl * ilo17) (C.qEh * iq17) (C.ld + 1 : ℕ) C.tbl 0 0
-  rw [Nat.zero_add, Int.zero_add, V.hlen] at h
+  rw [Nat.zero_add, Int.zero_add, C.tbl_len] at h
   exact h
 
 theorem hXL : 0 ≤ (C.qEl * ilo17).num :=
@@ -298,7 +302,7 @@ theorem hXH : 0 ≤ (C.qEh * iq17).num :=
 theorem hlwM : ∀ m, m < C.N0 + 1 → Q.Le (lwQ C.toC m) (lowG C.toC (C.toC.tbl.getD m 0) m) := fun m hm => by
   have hr := Q.num_nonneg_of_le V.hrL0
   have hr' := Q.num_nonneg_of_le V.hrH0
-  have e := lwGo_get C.rL C.rH (C.qEl * ilo17) (C.qEh * iq17) (C.ld + 1 : ℕ) C.tbl 0 m (by rw [V.hlen]; exact hm)
+  have e := lwGo_get C.rL C.rH (C.qEl * ilo17) (C.qEh * iq17) (C.ld + 1 : ℕ) C.tbl 0 m (by rw [C.tbl_len]; exact hm)
   rw [Nat.zero_add] at e
   unfold lwQ
   show Q.Le ⟨C.lwL.getD m 0, C.ld + 1, Nat.succ_pos _⟩ _
@@ -356,10 +360,12 @@ include hp hp9 hk
 /-- **The cheap certificate**: from a valid `CCertM p` and its multiplicative theta table, `Λ_p(1)` is apart
 from `0` (the conclusion of `cube_cert_apart`). -/
 def cube_certM_apart (C : CCertM p) (V : C.Valid (p_ge5C hp hp9))
-    (htb : ∀ m, m < C.N0 + 1 → TbOKM p C.tbl C.sp m) :
+    (htb : ∀ m, m < C.N0 + 1 → TbOKT p C.tr C.st m) :
     Apart0 (LamPE (scC p (p_ge5C hp hp9)) 1 (CF.aN (SX.WXc k)) (a_kC_bd hp hp9 hk) oneB) :=
   apart_of_re (d := C.dd) (R.le_trans (R.ofQ_le V.hT)
-    (Lam_one_reC V.toV (a_kC_bd hp hp9 hk) (tb_aNM hp hp9 hk htb)))
+    (Lam_one_reC V.toV (a_kC_bd hp hp9 hk) fun m hm => by
+      rw [tb_aNT hp hp9 hk htb m hm]
+      exact (BTM.toL_get C.tr hm).symm))
 
 end Cube
 

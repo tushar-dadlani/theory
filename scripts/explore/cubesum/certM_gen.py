@@ -1,6 +1,6 @@
 """Generate the cheap choice-free certificate `Λ_p(1) # 0` for x³ + y³ = p, p ≡ 5 (mod 9) prime, as a Lean file
 `lean/TDLean/Millennium/BSDCubeCertM<p>.lean` instantiating `BSDCubeCertM2` (`CCertM`, `CCertM.Valid`,
-`cube_certM_apart`) with the table check `TbOKM` of `BSDCubeCertM1`.
+`cube_certM_apart`) with the table check `TbOKT` of `BSDCubeCertM1`.
 
 Same analytic design as cert_gen.py (e^ℓ, λ, rL, rH, tail D), but
   * the head lower bounds are computed by the kernel in one pass (`sumGoM`): running powers
@@ -21,8 +21,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cert_gen as cg  # noqa: E402
 
 BLO, QBU, IQ, ILO, K = cg.BLO, cg.QBU, cg.IQ, cg.ILO, cg.K
-BOXBUDGET = 60000      # box points per table chunk (prime powers only)
-ENTRIES = 400          # max entries per table chunk
+BOXBUDGET = 30000      # box points per table chunk (prime powers only)
+ENTRIES = 300          # max entries per table chunk
 
 
 def floordiv(a, b):
@@ -106,6 +106,14 @@ def mb3(n):
     return (M + 3) // 3
 
 
+def braun(vals):
+    """Lean literal of the Braun tree (`BTM`) with get i = vals[i]: root vals[0], left subtree the tree of
+    vals[1], vals[3], …, right subtree the tree of vals[2], vals[4], … (`BTM.get`)."""
+    if not vals:
+        return ".lf"
+    return f"(.nd {braun(vals[1::2])} ({vals[0]}) {braun(vals[2::2])})"
+
+
 def qlit(q):
     return f"⟨{q.numerator}, {q.denominator}, by decide⟩"
 
@@ -113,7 +121,7 @@ def qlit(q):
 def lean_file(d):
     p, k, N0 = d["p"], d["k"], d["N0"]
     fields = ["hEh0", "hEhnn", "hEh", "hFl", "hFl0", "hFh0", "hFhnn", "hFh", "hEl", "hEl0", "hlamL", "hlamH", "hKL",
-              "hrH", "hrH0", "hKH", "hrL", "hrL0", "hD0", "hDr", "hlen", "hheadM", "hinv", "hT"]
+              "hrH", "hrH0", "hKH", "hrL", "hrL0", "hD0", "hDr", "hheadM", "hinv", "hT"]
     nbox = sum(1 for m in range(N0 + 1) if (m + 1) % 3 == 1 and d["sp"][m] == 0)
     out = []
     w = out.append
@@ -127,7 +135,7 @@ def lean_file(d):
     `e^{{−λ₁}} ∈ [{float(d['rL']):.6f}, {float(d['rH']):.6f}]`, head `a₁, …, a_{N0 + 1}`, `Re Λ_{p}(1) ≥ 2·{float(d['T'])}`
     (numerically `Λ_{p}(1)/2 ≈ {float(d['S']):.4f}`);
   * `VM{p}`: the decidable conditions (`decide +kernel`; the head bounds in one pass `sumGoM`);
-  * `htbM{p}`: the table (`TbOKM`): zero off `n ≡ 1 (mod 3)`, coprime splits, and {nbox} theta boxes with the
+  * `htbM{p}`: the table (`TbOKT`): zero off `n ≡ 1 (mod 3)`, coprime splits, and {nbox} theta boxes with the
     fast cubic symbol (prime powers);
   * **`LamAM{p}_one_apart`**: `Λ_{p}(1)` is apart from `0`.
 
@@ -161,11 +169,11 @@ theorem joinM{p} {{P : ℕ → Prop}} {{B L : ℕ}} (h1 : ∀ m, m < B → P m) 
 
 set_option maxHeartbeats 4000000 in
 /-- `a₁, …, a_{N0 + 1}` of `y² + y = x³ − {-k}`. -/
-def tblM{p} : List ℤ := {d['tbl']}
+def trM{p} : BTM ℤ := {braun(d['tbl'])}
 
 set_option maxHeartbeats 4000000 in
 /-- The multiplicative splits (`0`: theta box or `n ≢ 1 (mod 3)`). -/
-def spM{p} : List ℕ := {d['sp']}
+def stM{p} : BTM ℕ := {braun(d['sp'])}
 
 /-- The certificate data for `x³ + y³ = {p}`. -/
 def CM{p} : CCertM {p} where
@@ -185,8 +193,8 @@ def CM{p} : CCertM {p} where
   Ki := {d['Ki']}
   dd := {d['dd']}
   ld := {d['ld']}
-  tbl := tblM{p}
-  sp := spM{p}
+  tr := trM{p}
+  st := stM{p}
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -207,7 +215,7 @@ theorem VM{p} : CM{p}.Valid (p_ge5C isPrimeM{p} p9M_{p}) where""")
         cnt += 1
     bounds.append(N0 + 1)
     name = f"htbM{p}"
-    pred = lambda m: f"TbOKM {p} CM{p}.tbl CM{p}.sp {m}"  # noqa: E731
+    pred = lambda m: f"TbOKT {p} CM{p}.tr CM{p}.st {m}"  # noqa: E731
     nch = len(bounds) - 1
     for c in range(nch):
         A, L = bounds[c], bounds[c + 1] - bounds[c]

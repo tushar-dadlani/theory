@@ -267,6 +267,107 @@ theorem tb_aNM {tbl : List ℤ} {sp : List ℕ} {N : ℕ} (h : ∀ m, m < N + 1 
 
 end Tb
 
+/-! ## 5. Tables as trees (logarithmic lookups) -/
+
+/-- A binary tree with Braun indexing: `0` at the root, `2i + 1` left, `2i + 2` right. -/
+inductive BTM (α : Type) where
+  | lf : BTM α
+  | nd : BTM α → α → BTM α → BTM α
+
+/-- Lookup (`d` off the tree). -/
+def BTM.get {α : Type} (d : α) : BTM α → ℕ → α
+  | .lf, _ => d
+  | .nd _ v _, 0 => v
+  | .nd l _ r, i + 1 => if i % 2 = 0 then BTM.get d l (i / 2) else BTM.get d r (i / 2)
+
+/-- `[f 0, …, f (k − 1)] ++ acc`, built back to front (linear). -/
+def mkGoM {α : Type} (f : ℕ → α) : ℕ → List α → List α
+  | 0, acc => acc
+  | k + 1, acc => mkGoM f k (f k :: acc)
+
+theorem mkGo_len {α : Type} (f : ℕ → α) : ∀ k (acc : List α), (mkGoM f k acc).length = k + acc.length
+  | 0, acc => by rw [Nat.zero_add]; rfl
+  | k + 1, acc => by
+    show (mkGoM f k (f k :: acc)).length = _
+    rw [mkGo_len f k, List.length_cons]; omega
+
+theorem mkGo_get {α : Type} (f : ℕ → α) (d : α) : ∀ k (acc : List α) (i : ℕ),
+    (mkGoM f k acc).getD i d = if i < k then f i else acc.getD (i - k) d
+  | 0, acc, i => by
+    rw [if_neg (Nat.not_lt_zero i), Nat.sub_zero]; rfl
+  | k + 1, acc, i => by
+    show (mkGoM f k (f k :: acc)).getD i d = _
+    rw [mkGo_get f d k]
+    by_cases h : i < k
+    · rw [if_pos h, if_pos (Nat.lt_succ_of_lt h)]
+    · rw [if_neg h]
+      by_cases h2 : i = k
+      · subst h2; rw [if_pos (Nat.lt_succ_self i), Nat.sub_self, List.getD_cons_zero]
+      · rw [if_neg (by omega), show i - k = (i - (k + 1)) + 1 by omega, List.getD_cons_succ]
+
+/-- The list `[tr 0, …, tr (n − 1)]` of a tree table. -/
+def BTM.toL (tr : BTM ℤ) (n : ℕ) : List ℤ := mkGoM (BTM.get 0 tr) n []
+
+theorem BTM.toL_len (tr : BTM ℤ) (n : ℕ) : (tr.toL n).length = n := by
+  unfold BTM.toL; rw [mkGo_len]; rfl
+
+theorem BTM.toL_get (tr : BTM ℤ) {n i : ℕ} (h : i < n) : (tr.toL n).getD i 0 = tr.get 0 i := by
+  unfold BTM.toL; rw [mkGo_get, if_pos h]
+
+/-- The theta box for one entry with value `v` (fast symbol). -/
+abbrev ThOKV (l : ℕ) (v : ℤ) (m : ℕ) : Prop :=
+  4 * (m + 1) < 3 * ((mbSc (m + 1) + 1) * (mbSc (m + 1) + 1)) ∧ mbSc (m + 1) ≤ m + 1 ∧
+    thScM l (m + 1) = 2 * v
+
+theorem ThOKV.theta {l : ℕ} {v : ℤ} {m : ℕ} (h : ThOKV l v m) : thetaG (chiI l) (m + 1) = 2 * v := by
+  have e : (List.replicate (m + 1) v).getD m 0 = v := by
+    rw [List.getD_eq_getElem?_getD, List.getElem?_replicate, if_pos (Nat.lt_succ_self m)]; rfl
+  have hb : ThOK l (List.replicate (m + 1) v) m := ⟨h.1, h.2.1, by unfold thSc; rw [chiIM_eq, e]; exact h.2.2⟩
+  rw [← e]
+  exact hb.theta
+
+/-- One table entry, tree tables `tr` (values) and `st` (splits). -/
+abbrev TbOKT (l : ℕ) (tr : BTM ℤ) (st : BTM ℕ) (m : ℕ) : Prop :=
+  ((m + 1) % 3 = 1 ∨ tr.get 0 m = 0) ∧
+  ((m + 1) % 3 = 1 →
+    (st.get 0 m = 0 ∧ ThOKV l (tr.get 0 m) m) ∨
+    (1 < st.get 0 m ∧ 1 < (m + 1) / st.get 0 m ∧ st.get 0 m * ((m + 1) / st.get 0 m) = m + 1 ∧
+      Nat.gcd (st.get 0 m) ((m + 1) / st.get 0 m) = 1 ∧
+      tr.get 0 m = tr.get 0 (st.get 0 m - 1) * tr.get 0 ((m + 1) / st.get 0 m - 1)))
+
+section TbT
+
+variable {p : ℕ} (hp : IsPrime p) (hp9 : p % 9 = 5) {k : ℤ} (hk : 4 * k + 1 = Ec p)
+include hp hp9 hk
+
+/-- **The head coefficients from a tree table**: `aₙ = tr[n − 1]` for `n ≤ N + 1`. -/
+theorem tb_aNT {tr : BTM ℤ} {st : BTM ℕ} {N : ℕ} (h : ∀ m, m < N + 1 → TbOKT p tr st m) :
+    ∀ m, m < N + 1 → CF.aN (SX.WXc k) (m + 1) = tr.get 0 m := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+    intro hm
+    have hth := th_kC hp hp9 hk m
+    obtain ⟨h1, h2⟩ := h m hm
+    by_cases h3 : (m + 1) % 3 = 1
+    · rcases h2 h3 with ⟨-, hb⟩ | ⟨hu, hv, huv, hg, ht⟩
+      · have := hb.theta
+        omega
+      · generalize st.get 0 m = u at hu hv huv hg ht
+        generalize (m + 1) / u = v at hv huv hg ht
+        obtain ⟨lu, lv⟩ := lt_of_mul_gt1M hu hv huv
+        have iu := ih (u - 1) (by omega) (by omega)
+        have iv := ih (v - 1) (by omega) (by omega)
+        rw [show u - 1 + 1 = u by omega] at iu
+        rw [show v - 1 + 1 = v by omega] at iv
+        rw [ht, ← huv, aN_copM _ (by omega) (by omega) hg, iu, iv]
+    · have h0 := thetaG_mod3M (chiI p) h3
+      rcases h1 with h1 | h1
+      · exact absurd h1 h3
+      · omega
+
+end TbT
+
 end TDLean.Millennium.BSD.SX.CS
 
 /-- info: 'TDLean.Millennium.BSD.SX.CS.chiIM_eq' depends on axioms: [propext, Quot.sound] -/
@@ -288,3 +389,15 @@ end TDLean.Millennium.BSD.SX.CS
 /-- info: 'TDLean.Millennium.BSD.SX.CS.tb_aNM' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.SX.CS.tb_aNM
+
+/-- info: 'TDLean.Millennium.BSD.SX.CS.BTM.toL_get' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.SX.CS.BTM.toL_get
+
+/-- info: 'TDLean.Millennium.BSD.SX.CS.ThOKV.theta' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.SX.CS.ThOKV.theta
+
+/-- info: 'TDLean.Millennium.BSD.SX.CS.tb_aNT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.SX.CS.tb_aNT
