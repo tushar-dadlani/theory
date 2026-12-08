@@ -22,8 +22,8 @@ QBU = F(11108, 10000)
 IQ = F(90033, 100000)
 ILO = F(90025, 100000)
 K = 22
-CHUNK = 100
-BOX = 20000
+CHUNK = 50
+BOX = 12000
 
 
 def an_table(p, M):
@@ -168,6 +168,8 @@ open TDLean.Constructive TDLean.Constructive.Cx Q MCx
 open TDLean.Factor.EuclidLoop (IsPrime)
 
 set_option linter.style.longLine false
+-- elaborate the kernel checks one at a time (parallel elaboration multiplies their peak memory)
+set_option Elab.async false
 
 theorem isPrime{p}C : IsPrime {p} := ⟨by decide, fun d hd => by
   have h := Nat.le_of_dvd (by decide) hd
@@ -177,9 +179,18 @@ theorem p9_{p} : {p} % 9 = 5 := rfl
 
 theorem hk{p} : 4 * ({k} : ℤ) + 1 = Ec {p} := by decide
 
+/-- Joining two consecutive chunks of a kernel check. -/
+theorem joinC{p} {{P : ℕ → Prop}} {{B L : ℕ}} (h1 : ∀ m, m < B → P m) (h2 : ∀ i, i < L → P (B + i)) :
+    ∀ m, m < B + L → P m := fun m hm =>
+  (Nat.lt_or_ge m B).elim (h1 m) fun h => by
+    have h3 := h2 (m - B) (by omega)
+    rwa [Nat.add_sub_of_le h] at h3
+
+set_option maxHeartbeats 4000000 in
 /-- `a₁, …, a_{N0 + 1}` of `y² + y = x³ − {-k}`. -/
 def tbl{p} : List ℤ := {d['tbl']}
 
+set_option maxHeartbeats 4000000 in
 /-- The rounded lower bounds of the head terms (denominator `10¹²`). -/
 def lw{p} : List ℤ := {d['lw']}
 
@@ -213,21 +224,14 @@ def C{p} : CCert {p} where
                 w(f"theorem {name}_{c} : ∀ m, m < {L} → {pred('m')} := by decide +kernel\n")
             else:
                 w(f"theorem {name}_{c} : ∀ i, i < {L} → {pred(f'({A} + i)')} := by decide +kernel\n")
+        w("set_option maxHeartbeats 4000000 in")
         w(f"/-- {doc} -/")
-        w(f"theorem {name} : ∀ m, m < C{p}.N0 + 1 → {pred('m')} := fun m hm => by")
-        w(f"  have hm' : m < {N0 + 1} := hm")
-        for c in range(nch):
-            A = bounds[c]
-            last = c == nch - 1
-            pre = "  " if last else "  · "
-            cont = "  " if last else "    "
-            if not last:
-                w(f"  rcases Nat.lt_or_ge m {bounds[c + 1]} with h{c} | h{c}")
-            if c == 0:
-                w(f"{pre}exact {name}_0 m {'hm' + chr(39) if last else 'h0'}")
-            else:
-                w(f"{pre}have h := {name}_{c} (m - {A}) (by omega)")
-                w(f"{cont}rwa [show {A} + (m - {A}) = m by omega] at h")
+        w(f"theorem {name} : ∀ m, m < C{p}.N0 + 1 → {pred('m')} := by")
+        P = f"(P := fun m => {pred('m')})"
+        w(f"  have H0 := {name}_0")
+        for c in range(1, nch):
+            w(f"  have H{c} := joinC{p} {P} H{c - 1} {name}_{c}")
+        w(f"  exact H{nch - 1}")
         w("")
 
     def even_bounds(step):
