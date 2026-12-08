@@ -394,7 +394,8 @@ theorem lamTm_two_pow (D : ℤ) (e : ℕ) : lamTm D (((2 ^ e : ℕ) : ℤ) : ZW)
 /-- **The global box datum of `λ_D`** from the local data at `2`, `3` and the tame block. -/
 theorem glue_sextic {D : ℤ} (hD : D ≠ 0) (hsf : SF6 D.natAbs) (H : Loc23 D) :
     ∃ B : BoxD, B.q = 2 ^ H.e2 * (3 ^ H.e3 * tcond D.natAbs) ∧ B.κ = H.B3.κ ∧
-      B.f = H.B2.f * (H.B3.f * tW D) ∧ (∀ z, B.lam z = lamD D z) ∧ B.W = epsU H * cjW B.f := by
+      B.f = H.B2.f * (H.B3.f * tW D) ∧ (∀ z, B.lam z = lamD D z) ∧ B.W = epsU H * cjW B.f ∧
+      ∀ z t : ZW, B.lam (z + B.f * t) = B.lam z := by
   obtain ⟨T, hTq, hTκ, hTf, hTW, hTl⟩ := tame_block D.natAbs (Int.natAbs_pos.mpr hD) hsf
   have h3T : Cop H.B3.q T.q := by
     refine cop_of_primes H.B3.hq T.hq fun p hp h3 hT => ?_
@@ -412,7 +413,7 @@ theorem glue_sextic {D : ℤ} (hD : D ≠ 0) (hsf : SF6 D.natAbs) (H : Loc23 D) 
     · have := (tcond_dvd hp h).1; omega
   have hf2 : H.B2.f = (((2 ^ H.e2 : ℕ) : ℤ) : ZW) := by
     have := H.B2.hκf; rw [H.κ2, _root_.one_mul, H.q2] at this; rw [this, Int.cast_natCast]
-  refine ⟨BoxD.glue2 H.B2 G3 h2G (Or.inl H.κ2), ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨BoxD.glue2 H.B2 G3 h2G (Or.inl H.κ2), ?_, ?_, ?_, ?_, ?_, ?_⟩
   · show H.B2.q * (H.B3.q * T.q) = _
     rw [H.q2, H.q3, hTq]
   · show H.B2.κ * (H.B3.κ * T.κ) = _
@@ -435,18 +436,28 @@ theorem glue_sextic {D : ℤ} (hD : D ≠ 0) (hsf : SF6 D.natAbs) (H : Loc23 D) 
     unfold epsU
     rw [_root_.mul_comm H.B2.f (tW D), lam3_mul]
     ring
+  · intro z t
+    show H.B2.lam (z + H.B2.f * (H.B3.f * T.f) * t) * (H.B3.lam (z + H.B2.f * (H.B3.f * T.f) * t) *
+      T.lam (z + H.B2.f * (H.B3.f * T.f) * t)) = H.B2.lam z * (H.B3.lam z * T.lam z)
+    have hfq2 : H.B2.f = ((H.B2.q : ℕ) : ZW) := by
+      have := H.B2.hκf; rwa [H.κ2, _root_.one_mul] at this
+    have hfqT : T.f = ((T.q : ℕ) : ZW) := by rw [hTf, hTq]
+    rw [H.B2.cong _ z ⟨H.B3.f * T.f * t, by rw [hfq2]; push_cast; ring⟩,
+      show z + H.B2.f * (H.B3.f * T.f) * t = z + H.B3.f * (H.B2.f * T.f * t) by ring, H.per3,
+      T.cong _ z ⟨H.B2.f * H.B3.f * t, by rw [hfqT]; push_cast; ring⟩]
 
 /-- **The global box datum of `λ̃_E`** (`E` odd) from the local datum at `3` and the tame block. -/
 theorem glue_sexticX {E : ℤ} (hE : E % 2 = 1) (hsf : SF6 E.natAbs) (H : Loc3X E) :
     ∃ B : BoxD, B.q = 3 ^ H.e3 * tcond E.natAbs ∧ B.κ = H.B3.κ ∧
-      B.f = H.B3.f * tW E ∧ (∀ z, B.lam z = lamX E z) ∧ B.W = epsUX H * cjW B.f := by
+      B.f = H.B3.f * tW E ∧ (∀ z, B.lam z = lamX E z) ∧ B.W = epsUX H * cjW B.f ∧
+      ∀ z t : ZW, B.lam (z + B.f * t) = B.lam z := by
   have hE0 : E ≠ 0 := fun h => by rw [h] at hE; exact absurd hE (by decide)
   obtain ⟨T, hTq, hTκ, hTf, hTW, hTl⟩ := tame_block E.natAbs (Int.natAbs_pos.mpr hE0) hsf
   have h3T : Cop H.B3.q T.q := by
     refine cop_of_primes H.B3.hq T.hq fun p hp h3 hT => ?_
     rw [H.q3] at h3; rw [hTq] at hT
     have := prime_dvd_pow3 hp h3; have := (tcond_dvd hp hT).1; omega
-  refine ⟨BoxD.glue2 H.B3 T h3T (Or.inr hTκ), ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨BoxD.glue2 H.B3 T h3T (Or.inr hTκ), ?_, ?_, ?_, ?_, ?_, ?_⟩
   · show H.B3.q * T.q = _
     rw [H.q3, hTq]
   · show H.B3.κ * T.κ = _
@@ -463,6 +474,11 @@ theorem glue_sexticX {E : ℤ} (hE : E % 2 = 1) (hsf : SF6 E.natAbs) (H : Loc3X 
     rw [H.W3, hTW, e4, cjW_mul, e3, H.lam3e, hTf]
     unfold epsUX
     ring
+  · intro z t
+    show H.B3.lam (z + H.B3.f * T.f * t) * T.lam (z + H.B3.f * T.f * t) = H.B3.lam z * T.lam z
+    have hfqT : T.f = ((T.q : ℕ) : ZW) := by rw [hTf, hTq]
+    rw [show z + H.B3.f * T.f * t = z + H.B3.f * (T.f * t) by ring, H.per3,
+      T.cong _ z ⟨H.B3.f * t, by rw [hfqT]; push_cast; ring⟩]
 
 end TDLean.Millennium.BSD.SX.CS.AD
 
