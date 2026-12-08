@@ -1,0 +1,14 @@
+class (s3, s5, c) -> e2, tau, tau / 2^e2, box identity
+  (1, 1, 0): e2 = 0, tau = +0.000000+0.000000i, tau/q = +0.000, box True, periodic mod q False
+  (1, 1, 1): e2 = 1, tau = +2.000000-0.000000i, tau/q = +1.000, box True, periodic mod q True
+  (1, 1, 2): e2 = 1, tau = +2.000000-0.000000i, tau/q = +1.000, box True, periodic mod q True
+  (1, -1, 0): e2 = 3, tau = +8.000000-0.000000i, tau/q = +1.000, box True, periodic mod q True
+  (1, -1, 1): e2 = 3, tau = +8.000000+0.000000i, tau/q = +1.000, box True, periodic mod q True
+  (1, -1, 2): e2 = 3, tau = +8.000000-0.000000i, tau/q = +1.000, box True, periodic mod q True
+  (-1, 1, 0): e2 = 2, tau = +4.000000-0.000000i, tau/q = +1.000, box True, periodic mod q True
+  (-1, 1, 1): e2 = 2, tau = +4.000000-0.000000i, tau/q = +1.000, box True, periodic mod q True
+  (-1, 1, 2): e2 = 2, tau = +4.000000-0.000000i, tau/q = +1.000, box True, periodic mod q True
+  (-1, -1, 0): e2 = 3, tau = +8.000000-0.000000i, tau/q = +1.000, box True, periodic mod q True
+  (-1, -1, 1): e2 = 3, tau = +8.000000-0.000000i, tau/q = +1.000, box True, periodic mod q True
+  (-1, -1, 2): e2 = 3, tau = +8.000000-0.000000i, tau/q = +1.000, box True, periodic mod q True
+acceptance: 146 sixth-power-free D, mismatches 0
