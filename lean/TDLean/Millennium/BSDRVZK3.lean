@@ -141,9 +141,9 @@ end
 /-! ## 3. The limit -/
 
 /-- The bound `C = Cbd(8A² + 2) ≥ e^{|c|}` and the inner accuracy `k' = 12 C (k+1)`. -/
-abbrev rkC (A : Nat) : Nat := Cbd (rkCc A + 2)
+abbrev rkCe (A : Nat) : Nat := Cbd (rkCc A + 2)
 
-abbrev rkk (A k : Nat) : Nat := 12 * rkC A * (k + 1)
+abbrev rkk (A k : Nat) : Nat := 12 * rkCe A * (k + 1)
 
 /-- The threshold `N₀(A, k)`. -/
 abbrev rkN0K (A k : Nat) : Nat := rkNb A (rkN0 (rkk A k)) + 1
@@ -195,11 +195,11 @@ theorem rkK_lim {α β : R} {A : Nat} (hα0 : R.Le (R.ofQ (invSucc A)) α) (hα 
     (R.le_of_eqv_of_le (R.abs_neg_eqv _) (R.abs_mul_le_of (ofInt_nonneg _) c2))) ?_
   refine R.le_trans (R.add_le_add (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) t1)
     (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) t2)) ?_
-  refine R.le_trans (R.le_of_eqv ?_) (R.ofQ_le (rk_err_q (rkC A) k))
-  exact RE.eqv [] (e1 := .add (.mul (.const (mq (rkC A))) (.const (ofInt ((4 : Nat) : Int) * invSucc (rkk A k))))
-      (.mul (.const (mq (rkC A))) (.const (ofInt ((8 : Nat) : Int) * invSucc (rkk A k)))))
-    (e2 := .const (mq (rkC A) * (ofInt ((4 : Nat) : Int) * invSucc (12 * rkC A * (k + 1))) +
-      mq (rkC A) * (ofInt ((8 : Nat) : Int) * invSucc (12 * rkC A * (k + 1))))) fun v => Q.eqv_refl _
+  refine R.le_trans (R.le_of_eqv ?_) (R.ofQ_le (rk_err_q (rkCe A) k))
+  exact RE.eqv [] (e1 := .add (.mul (.const (mq (rkCe A))) (.const (ofInt ((4 : Nat) : Int) * invSucc (rkk A k))))
+      (.mul (.const (mq (rkCe A))) (.const (ofInt ((8 : Nat) : Int) * invSucc (rkk A k)))))
+    (e2 := .const (mq (rkCe A) * (ofInt ((4 : Nat) : Int) * invSucc (12 * rkCe A * (k + 1))) +
+      mq (rkCe A) * (ofInt ((8 : Nat) : Int) * invSucc (12 * rkCe A * (k + 1))))) fun v => Q.eqv_refl _
 
 /-- The integral of a function equal to `0`. -/
 theorem rk_integral_zero {f : R → R} {M : Nat} {ω : Nat → Nat} (h : R.UCOn f M ω) (hz : ∀ x, R.Eqv (f x) (R.ofQ 0))
