@@ -199,13 +199,134 @@ theorem LwE_ge_step {g : GQ} {U L : List Q} {A : List Int} {N k : Nat} {x X : Q}
     (h1 : Q.Le x (LwE g U L A N)) (h2 : Q.Le X (LwEF g U L A x N k)) : Q.Le X (LwE g U L A (N + k)) := by
   rw [LwE_LwEF g U L A N k]; exact Q.le_trans h2 (LwEF_mono g U L A h1 N k)
 
+/-! The same continuation as one pass over the list suffixes (no indexed lookups in the kernel). -/
+
+theorem dropS_tail {α : Type} : ∀ (l : List α) (n : Nat), (l.drop n).tail = l.drop (n + 1)
+  | [], 0 => rfl
+  | [], _ + 1 => rfl
+  | _ :: _, 0 => rfl
+  | _ :: l, n + 1 => dropS_tail l n
+
+theorem dropS_head {α : Type} : ∀ (l : List α) (n : Nat) (d : α), (l.drop n).headD d = l.getD n d
+  | [], 0, _ => rfl
+  | [], _ + 1, _ => rfl
+  | _ :: _, 0, _ => rfl
+  | _ :: l, n + 1, d => (dropS_head l n d).trans List.getD_cons_succ.symm
+
+/-- The head term from its data. -/
+def hdV (g : GQ) (u l : Q) (a : Int) (m : Nat) : Q :=
+  if a < 0 then -(mq (-a).toNat * (UmE g m * u)) else mq a.toNat * (iLoE g m * l)
+
+/-- One step of the head sum. -/
+def stpE (g : GQ) (u l : Q) (a : Int) (m : Nat) (x : Q) : Q := if a = 0 then x else x + hdV g u l a m
+
+/-- `k` steps of the head sum from `x`, the data read off the fronts of the lists, the term index from `m`. -/
+def LwS (g : GQ) : List Q → List Q → List Int → Nat → Nat → Q → Q
+  | _, _, _, _, 0, x => x
+  | Us, Ls, As, m, k + 1, x => LwS g Us.tail Ls.tail As.tail (m + 1) k (stpE g (Us.headD 0) (Ls.headD 0) (As.headD 0) m x)
+
+theorem LwEF_succ_left (g : GQ) (U L : List Q) (A : List Int) : ∀ (k : Nat) (x : Q) (N : Nat),
+    LwEF g U L A x N (k + 1) =
+      LwEF g U L A (stpE g (lgQ U (N + 1)) (lgQ L (N + 1)) (A.getD (N + 1) 0) (N + 1) x) (N + 1) k
+  | 0, _, _ => rfl
+  | k + 1, x, N => by
+    show stpE g (lgQ U (N + (k + 1) + 1)) (lgQ L (N + (k + 1) + 1)) (A.getD (N + (k + 1) + 1) 0) (N + (k + 1) + 1)
+        (LwEF g U L A x N (k + 1)) =
+      stpE g (lgQ U (N + 1 + k + 1)) (lgQ L (N + 1 + k + 1)) (A.getD (N + 1 + k + 1) 0) (N + 1 + k + 1)
+        (LwEF g U L A (stpE g (lgQ U (N + 1)) (lgQ L (N + 1)) (A.getD (N + 1) 0) (N + 1) x) (N + 1) k)
+    rw [LwEF_succ_left g U L A k x N, show N + (k + 1) + 1 = N + 1 + k + 1 by omega]
+
+theorem LwEF_eq_LwS (g : GQ) (U L : List Q) (A : List Int) : ∀ (k : Nat) (x : Q) (N : Nat),
+    LwEF g U L A x N k = LwS g (U.drop (N + 1)) (L.drop (N + 1)) (A.drop (N + 1)) (N + 1) k x
+  | 0, _, _ => rfl
+  | k + 1, x, N => by
+    rw [LwEF_succ_left, LwEF_eq_LwS g U L A k _ (N + 1)]
+    show _ = LwS g (U.drop (N + 1)).tail (L.drop (N + 1)).tail (A.drop (N + 1)).tail (N + 1 + 1) k
+      (stpE g ((U.drop (N + 1)).headD 0) ((L.drop (N + 1)).headD 0) ((A.drop (N + 1)).headD 0) (N + 1) x)
+    rw [dropS_tail, dropS_tail, dropS_tail, dropS_head, dropS_head, dropS_head]
+    rfl
+
+/-- A checkpoint step with the streamed continuation. -/
+theorem LwE_ge_stepS {g : GQ} {U L : List Q} {A : List Int} {N k : Nat} {x X : Q}
+    (h1 : Q.Le x (LwE g U L A N))
+    (h2 : Q.Le X (LwS g (U.drop (N + 1)) (L.drop (N + 1)) (A.drop (N + 1)) (N + 1) k x)) :
+    Q.Le X (LwE g U L A (N + k)) :=
+  LwE_ge_step h1 (by rw [LwEF_eq_LwS]; exact h2)
+
+/-! ## 5. The tables `U`, `L` in one pass with running powers
+
+The conditions `hU`, `hL` of `TabsE` at `m` contain `r^{m+1}` (and `e₀^{m+2}`), recomputed from scratch at every
+index by `pwQ`; here a chunk of entries is one pass carrying the powers (`pwQ r (m + 2) = pwQ r (m + 1) · r`
+definitionally) over the list suffixes. -/
+
+/-- The condition `hU` of `TabsE` at `m`. -/
+abbrev PU (g : GQ) (r : Q) (k : Nat) (U : List Q) (m : Nat) : Prop :=
+  Q.Le (lgQ U (m + 1) + invSucc m * (pwQ r (m + 1) + invSucc k * (UmE g m * pwQ r (m + 1)))) (lgQ U m)
+
+/-- The condition `hL` of `TabsE` at `m`. -/
+abbrev PL (g : GQ) (r e0 : Q) (k : Nat) (L : List Q) (m : Nat) : Prop :=
+  Q.Le (lgQ L m) (lgQ L (m + 1) + invSucc (m + 1) * (pwQ e0 (m + 2) + -(invSucc k * (UmE g (m + 1) * pwQ r (m + 2)))))
+
+/-- `c` entries of `hU` from `m`, with `pr = r^{m+1}` and `Us` the suffix of `U` at `m`. -/
+def chkU (g : GQ) (r : Q) (k : Nat) : List Q → Nat → Q → Nat → Bool
+  | _, _, _, 0 => true
+  | Us, m, pr, c + 1 =>
+    if Q.Le (Us.tail.headD 0 + invSucc m * (pr + invSucc k * (UmE g m * pr))) (Us.headD 0) then
+      chkU g r k Us.tail (m + 1) (pr * r) c
+    else false
+
+/-- `c` entries of `hL` from `m`, with `pe = e₀^{m+2}`, `pr = r^{m+2}`. -/
+def chkL (g : GQ) (r e0 : Q) (k : Nat) : List Q → Nat → Q → Q → Nat → Bool
+  | _, _, _, _, 0 => true
+  | Ls, m, pe, pr, c + 1 =>
+    if Q.Le (Ls.headD 0) (Ls.tail.headD 0 + invSucc (m + 1) * (pe + -(invSucc k * (UmE g (m + 1) * pr)))) then
+      chkL g r e0 k Ls.tail (m + 1) (pe * e0) (pr * r) c
+    else false
+
+theorem chkU_ok (g : GQ) (r : Q) (k : Nat) (U : List Q) :
+    ∀ (c m : Nat), chkU g r k (U.drop m) m (pwQ r (m + 1)) c = true → ∀ i, i < c → PU g r k U (m + i)
+  | 0, _, _, _, hi => absurd hi (Nat.not_lt_zero _)
+  | c + 1, m, h, i, hi => by
+    have e1 : (U.drop m).tail = U.drop (m + 1) := dropS_tail U m
+    have e2 : (U.drop m).headD 0 = lgQ U m := dropS_head U m 0
+    have e3 : (U.drop (m + 1)).headD 0 = lgQ U (m + 1) := dropS_head U (m + 1) 0
+    unfold chkU at h
+    rw [e1, e2, e3] at h
+    split at h
+    · rename_i hq
+      cases i with
+      | zero => exact hq
+      | succ j =>
+        have := chkU_ok g r k U c (m + 1) h j (by omega)
+        rwa [show m + 1 + j = m + (j + 1) by omega] at this
+    · exact absurd h (by decide)
+
+theorem chkL_ok (g : GQ) (r e0 : Q) (k : Nat) (L : List Q) :
+    ∀ (c m : Nat), chkL g r e0 k (L.drop m) m (pwQ e0 (m + 2)) (pwQ r (m + 2)) c = true →
+      ∀ i, i < c → PL g r e0 k L (m + i)
+  | 0, _, _, _, hi => absurd hi (Nat.not_lt_zero _)
+  | c + 1, m, h, i, hi => by
+    have e1 : (L.drop m).tail = L.drop (m + 1) := dropS_tail L m
+    have e2 : (L.drop m).headD 0 = lgQ L m := dropS_head L m 0
+    have e3 : (L.drop (m + 1)).headD 0 = lgQ L (m + 1) := dropS_head L (m + 1) 0
+    unfold chkL at h
+    rw [e1, e2, e3] at h
+    split at h
+    · rename_i hq
+      cases i with
+      | zero => exact hq
+      | succ j =>
+        have := chkL_ok g r e0 k L c (m + 1) h j (by omega)
+        rwa [show m + 1 + j = m + (j + 1) by omega] at this
+    · exact absurd h (by decide)
+
 /-- The last check: `X ≤ LwE N` and `T ≤ X − Kt·At·r^{N+2}` give `T ≤ CcE … N`. -/
 theorem CcE_of_Lw {g : GQ} {a b Bt : Nat} {U L : List Q} {A : List Int} {N : Nat} {X T : Q}
     (hX : Q.Le X (LwE g U L A N)) (hT : Q.Le T (X + -(Ktg a b * AtE g Bt (N + 1) * pwQ (rr a b) (N + 2)))) :
     Q.Le T (CcE g a b Bt U L A N) :=
   Q.le_trans hT (Q.add_le_add hX (Q.le_refl _))
 
-/-! ## 5. The certificates -/
+/-! ## 6. The certificates -/
 
 section Cert
 
@@ -255,3 +376,15 @@ end TDLean.Millennium.BSD.SX.CS.AD
 /-- info: 'TDLean.Millennium.BSD.SX.CS.AD.cube_der_apartKM' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.SX.CS.AD.cube_der_apartKM
+
+/-- info: 'TDLean.Millennium.BSD.SX.CS.AD.LwE_ge_stepS' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.SX.CS.AD.LwE_ge_stepS
+
+/-- info: 'TDLean.Millennium.BSD.SX.CS.AD.chkU_ok' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.SX.CS.AD.chkU_ok
+
+/-- info: 'TDLean.Millennium.BSD.SX.CS.AD.chkL_ok' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TDLean.Millennium.BSD.SX.CS.AD.chkL_ok

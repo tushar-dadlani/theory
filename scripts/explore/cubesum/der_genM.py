@@ -22,6 +22,7 @@ from certM_gen import split, braun, mbs  # noqa: E402
 CH = 250            # head terms per rational check
 ROWBUDGET = 4000    # theta rows per table chunk
 ENTRIES = 300       # entries per table chunk
+TBS = 400           # entries per streamed U, L chunk
 
 
 def wS(p):
@@ -165,11 +166,13 @@ theorem he0D{p} : R.Le (R.ofQ e0D{p}) (R.exp (-R.exp (LbPE ({sc}) 0))) :=
   e0E ({sc}) {g} VD{p}.ok (qbU * {g}.fH) e0D{p} (K := {K}) (by decide +kernel) (Q.le_refl _)
     (by unfold e0D{p}; decide +kernel) (by unfold e0D{p}; decide)
 
+set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 /-- The upper table (numerators over `10¹²`). -/
 def UD{p}n : List Int :=
 {wrap_ints(d['U'])}
 
+set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 /-- The lower table (numerators over `10¹²`). -/
 def LD{p}n : List Int :=
@@ -178,10 +181,12 @@ def LD{p}n : List Int :=
 def UD{p} : List Q := UD{p}n.map qDD{p}
 def LD{p} : List Q := LD{p}n.map qDD{p}
 
+set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 /-- `a₁, …, a_{N0 + 1}` of `y² + y = x³ − {-kC}` (Braun tree). -/
 def trD{p} : BTM ℤ := {braun(tbl)}
 
+set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 /-- The coprime splits (`0`: rows or zero). -/
 def stD{p} : BTM ℕ := {braun(sp)}
@@ -227,8 +232,29 @@ abbrev AD{p} : List ℤ := trD{p}.toL {N0 + 1}
                        f"(UmE {g} {m} * pwQ {rr} ({m} + 1)))) (lgQ UD{p} {m})")
     propL = lambda m: (f"Q.Le (lgQ LD{p} {m}) (lgQ LD{p} ({m} + 1) + invSucc ({m} + 1) * (pwQ e0D{p} ({m} + 2) + "  # noqa
                        f"-(invSucc {d['k']} * (UmE {g} ({m} + 1) * pwQ {rr} ({m} + 2)))))")
-    chunked(f"tUD{p}", propU, even_bounds(M, TB), M)
-    chunked(f"tLD{p}", propL, even_bounds(M, TB), M)
+    def streamed(name, pred, proof, bounds, total):
+        nch = len(bounds) - 1
+        for c in range(nch):
+            A0, Ln = bounds[c], bounds[c + 1] - bounds[c]
+            w("set_option maxRecDepth 100000 in")
+            w(f"theorem {name}_{c} : ∀ i, i < {Ln} → {pred(f'({A0} + i)')} :=")
+            w(f"  {proof(Ln, A0)} (by decide +kernel)\n")
+        w("set_option maxHeartbeats 4000000 in")
+        w(f"theorem {name} : ∀ m, m < {total} → {pred('m')} := by")
+        P = f"(P := fun m => {pred('m')})"
+        w(f"  have H0 : ∀ m, m < {bounds[1]} → {pred('m')} := fun m hm => by")
+        w(f"    have h := {name}_0 m hm")
+        w("    rwa [Nat.zero_add] at h")
+        for c in range(1, nch):
+            w(f"  have H{c} := joinD{p} {P} H{c - 1} {name}_{c}")
+        w(f"  exact H{nch - 1}")
+        w("")
+
+    propU = lambda m: f"PU {g} {rr} {d['k']} UD{p} {m}"  # noqa: E731
+    propL = lambda m: f"PL {g} {rr} e0D{p} {d['k']} LD{p} {m}"  # noqa: E731
+    streamed(f"tUD{p}", propU, lambda Ln, A0: f"chkU_ok {g} {rr} {d['k']} UD{p} {Ln} {A0}", even_bounds(M, TBS), M)
+    streamed(f"tLD{p}", propL, lambda Ln, A0: f"chkL_ok {g} {rr} e0D{p} {d['k']} LD{p} {Ln} {A0}",
+             even_bounds(M, TBS), M)
     w(f"""set_option maxRecDepth 100000 in
 theorem tabsD{p} : TabsE {g} {rr} e0D{p} {d['k']} UD{p} LD{p} {M} where
   hU := tUD{p}
@@ -246,10 +272,11 @@ theorem tabsD{p} : TabsE {g} {rr} e0D{p} {d['k']} UD{p} LD{p} {M} where
     for i in range(1, len(bnd)):
         Nk, kk = bnd[i - 1], bnd[i] - bnd[i - 1]
         w("set_option maxRecDepth 100000 in")
-        w(f"theorem lwFD{p}_{i} : Q.Le XD{p}_{i} (LwEF {args} XD{p}_{i - 1} {Nk} {kk}) := by")
+        dr = f"(UD{p}.drop {Nk + 1}) (LD{p}.drop {Nk + 1}) (AD{p}.drop {Nk + 1}) {Nk + 1} {kk}"
+        w(f"theorem lwFD{p}_{i} : Q.Le XD{p}_{i} (LwS {g} {dr} XD{p}_{i - 1}) := by")
         w(f"  unfold XD{p}_{i} XD{p}_{i - 1}; decide +kernel\n")
         w(f"theorem lwD{p}_{i} : Q.Le XD{p}_{i} (LwE {args} {bnd[i]}) :=")
-        w(f"  LwE_ge_step (N := {Nk}) (k := {kk}) lwD{p}_{i - 1} lwFD{p}_{i}\n")
+        w(f"  LwE_ge_stepS (N := {Nk}) (k := {kk}) lwD{p}_{i - 1} lwFD{p}_{i}\n")
     last = len(bnd) - 1
     w(f"""set_option maxRecDepth 100000 in
 /-- **The rational check** `CcE ≥ {T}` (in {len(bnd)} pieces). -/
@@ -263,8 +290,8 @@ def LamD{p}_der_apart : Apart0 (LamPED ({sc}) (-1) (CF.aN (SX.WXc ({kC}))) (a_kX
 
 end TDLean.Millennium.BSD.SX.CS.AD
 """)
-    for nm, ax in [(f"isPrimeD{p}", "[propext]"), (f"tabsD{p}", "[propext, Quot.sound]" if M > TB else "[propext]"),
-                   (f"htbD{p}", "[propext, Quot.sound]"), (f"CcD{p}_ge", "[propext]"),
+    for nm, ax in [(f"isPrimeD{p}", "[propext]"), (f"tabsD{p}", "[propext, Quot.sound]"),
+                   (f"htbD{p}", "[propext, Quot.sound]"), (f"CcD{p}_ge", "[propext, Quot.sound]"),
                    (f"LamD{p}_der_apart", "[propext, Quot.sound]")]:
         w(f"/-- info: 'TDLean.Millennium.BSD.SX.CS.AD.{nm}' depends on axioms: {ax} -/")
         w("#guard_msgs (whitespace := lax) in")
