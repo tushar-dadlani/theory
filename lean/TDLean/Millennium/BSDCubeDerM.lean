@@ -10,7 +10,7 @@
 
   * **`chiX_eqM`**: `χ̃_{−27p²} = chiXM p w` for a prime `p ≥ 5` and `w = wS p`, with the local symbol at `p`
     by powers mod `p` (`chiSM`, `chiIM`) and the factors at `3`, `p` written out;
-  * **`ThRowX.theta`**: the theta coefficient by rows (`row_eqM`, `O(√n)` points);
+  * **`ThRowXM.theta`**: the theta coefficient by rows (`row_eqM`, `O(√n)` points);
   * **`tb_aNX`**: from the decidable `TbOKXR` (zero off `n ≡ 1 (mod 3)`, a coprime split, or rows),
     `aₙ = tr[n − 1]` for the whole head;
   * `LwEF`, **`LwE_ge_step`**, **`CcE_of_Lw`**: the head sum `LwE` continued from checkpoints, so the
@@ -101,22 +101,22 @@ theorem chiX_eqM {p : ℕ} (hp : IsPrime p) (h5 : 5 ≤ p) {w : ℤ} (hw : wS p 
 /-! ## 2. Theta coefficients by rows -/
 
 /-- The theta weight of `χ̃_{−27p²}` with the fast symbol. -/
-abbrev WfX (p : ℕ) (w : ℤ) : ℤ → ℤ → ℤ := fun x y => trW (psiG (chiXM p w) ⟨x, y⟩)
+abbrev WfXM (p : ℕ) (w : ℤ) : ℤ → ℤ → ℤ := fun x y => trW (psiG (chiXM p w) ⟨x, y⟩)
 
 /-- **The row statement for one table entry** with value `v`. -/
-abbrev ThRowX (p : ℕ) (w : ℤ) (v : ℤ) (m : ℕ) : Prop :=
+abbrev ThRowXM (p : ℕ) (w : ℤ) (v : ℤ) (m : ℕ) : Prop :=
   4 * (m + 1) < 3 * ((mbSc (m + 1) + 1) * (mbSc (m + 1) + 1)) ∧ mbSc (m + 1) ≤ m + 1 ∧
     (∀ i, i < 2 * mbSc (m + 1) + 1 → rowOKM (m + 1) ((i : ℤ) - mbSc (m + 1))) ∧
-    tcS (fun i => rowVM (m + 1) (WfX p w) ((i : ℤ) - mbSc (m + 1))) (2 * mbSc (m + 1) + 1) = 2 * v
+    tcS (fun i => rowVM (m + 1) (WfXM p w) ((i : ℤ) - mbSc (m + 1))) (2 * mbSc (m + 1) + 1) = 2 * v
 
-instance (p : ℕ) (w v : ℤ) (m : ℕ) : Decidable (ThRowX p w v m) := by unfold ThRowX; infer_instance
+instance (p : ℕ) (w v : ℤ) (m : ℕ) : Decidable (ThRowXM p w v m) := by unfold ThRowXM; infer_instance
 
-theorem ThRowX.theta {p : ℕ} (hp : IsPrime p) (h5 : 5 ≤ p) {w : ℤ} (hw : wS p = w) {v : ℤ} {m : ℕ}
-    (h : ThRowX p w v m) : thetaG (chiX (Ec p)) (m + 1) = 2 * v := by
+theorem ThRowXM.theta {p : ℕ} (hp : IsPrime p) (h5 : 5 ≤ p) {w : ℤ} (hw : wS p = w) {v : ℤ} {m : ℕ}
+    (h : ThRowXM p w v m) : thetaG (chiX (Ec p)) (m + 1) = 2 * v := by
   obtain ⟨h1, h2, h3, h4⟩ := h
   rw [chiX_eqM hp h5 hw, thetaG_smallG (chiXM p w) h1 h2, ← h4]
   unfold tcBox
-  exact tcS_congr _ fun i hi => row_eqM (WfX p w) h1 (h3 i hi)
+  exact tcS_congr _ fun i hi => row_eqM (WfXM p w) h1 (h3 i hi)
 
 /-! ## 3. The table check -/
 
@@ -124,7 +124,7 @@ theorem ThRowX.theta {p : ℕ} (hp : IsPrime p) (h5 : 5 ≤ p) {w : ℤ} (hw : w
 abbrev TbOKXR (p : ℕ) (w : ℤ) (tr : BTM ℤ) (st : BTM ℕ) (m : ℕ) : Prop :=
   ((m + 1) % 3 = 1 ∨ tr.get 0 m = 0) ∧
   ((m + 1) % 3 = 1 →
-    (st.get 0 m = 0 ∧ ThRowX p w (tr.get 0 m) m) ∨
+    (st.get 0 m = 0 ∧ ThRowXM p w (tr.get 0 m) m) ∨
     (1 < st.get 0 m ∧ 1 < (m + 1) / st.get 0 m ∧ st.get 0 m * ((m + 1) / st.get 0 m) = m + 1 ∧
       Nat.gcd (st.get 0 m) ((m + 1) / st.get 0 m) = 1 ∧
       tr.get 0 m = tr.get 0 (st.get 0 m - 1) * tr.get 0 ((m + 1) / st.get 0 m - 1)))
