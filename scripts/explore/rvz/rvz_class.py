@@ -186,6 +186,37 @@ def main():
             xr, yr = reduce_rep(xt, yt, Qm)
             terms.append(om[(sign * j) % 3] * Ecal(cx(xr, yr) / Qm))
         agg = S3 / (2 * pi) * complex(fsum(t.real for t in terms), fsum(t.imag for t in terms))
+        # (5) the Lean-native form: lam(z) = chi(u z) * conj(u) (u z = 1 mod 3), 6 a_n = sum_{N z = n} (lam z).re Tr z
+        #     (ZW coordinate .re, as in `circ m (fun z => (lam z).re * trW z)`), and
+        #     Lambda(1) = (1/6) sum_{g mod Q} (lam g).re * J^tr_g = (1/6) sum_g (lam g).re (sqrt3/pi) Re E(g/Q).
+        lam_terms, an6_ok = [], True
+        unitsW = [(1, 0), (0, 1), (-1, -1), (-1, 0), (0, -1), (1, 1)]
+
+        def wmul(u, v):
+            return (u[0] * v[0] - u[1] * v[1], u[0] * v[1] + u[1] * v[0] - u[1] * v[1])
+
+        def lamW(gx, gy):
+            for u in unitsW:
+                v = wmul(u, (gx, gy))
+                if v[0] % 3 == 1 and v[1] % 3 == 0:
+                    key = (v[0] % p, v[1] % p)
+                    if key not in chi:
+                        return (0, 0)
+                    uc = (u[0] - u[1], -u[1])
+                    return wmul([(1, 0), (0, 1), (-1, -1)][(sign * chi[key]) % 3], uc)
+            return (0, 0)
+        for nn in range(1, 60):
+            r = int(2 * sqrt(nn)) + 2
+            s6 = sum(lamW(x, y)[0] * (2 * x - y) for x in range(-r, r + 1) for y in range(-r, r + 1)
+                     if x * x - x * y + y * y == nn)
+            an6_ok = an6_ok and s6 == 6 * an[nn]
+        for gx in range(Qm):
+            for gy in range(Qm):
+                w = lamW(gx, gy)[0]
+                if w:
+                    xr, yr = reduce_rep(gx, gy, Qm)
+                    lam_terms.append(w * (S3 / pi) * Ecal(cx(xr, yr) / Qm).real)
+        agg_lean = fsum(lam_terms) / 6
         # (4) row decomposition on one class with b in (0, 1)
         gx, gy = 1, 3 * ((p + 1) // 4 % p) + 3       # some x~ = 1 (3) with nonzero omega-coordinate
         x, y = reduce_rep(gx, gy, Qm)
@@ -205,6 +236,8 @@ def main():
         print("       per class (%d classes): |J^c - k'E| = %.1e  |J^tr - 2k' Re E| = %.1e  |E - E1*| = %.1e" % (
             len(sample), e_c, e_tr, e_E))
         print("       aggregate: |Lam(1) - k' sum chi E| = %.1e   (imag part of sum %.1e)" % (abs(agg - lam1), agg.imag))
+        print("       Lean form: 6 a_n = circ (lam.re * Tr): %s   |Lam(1) - (1/6) sum_g (lam g).re (sqrt3/pi) Re E| = %.1e" % (
+            an6_ok, abs(agg_lean - lam1)))
         print("       rows (b = %.4f): |int F0 + (i pi (1-2b))/cQ| = %.1e  |J^c - int F0 - int F#| = %.1e" % (
             bb, abs(IF0 + 1j * pi * (1 - 2 * bb) / cQ), abs(Jc - IF0 - IFs)))
         sys.stdout.flush()
