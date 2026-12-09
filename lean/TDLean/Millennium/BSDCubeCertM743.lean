@@ -14,7 +14,7 @@
 
   Nothing here uses `Classical.choice`.
 -/
-import TDLean.Millennium.BSDCubeCertM3
+import TDLean.Millennium.BSDCubeCertM4
 
 namespace TDLean.Millennium.BSD.SX.CS
 
@@ -92,7 +92,7 @@ theorem VM743 : CM743.Valid (p_ge5C isPrimeM743 p9M_743) where
   hrL0 := by decide +kernel
   hD0 := by decide +kernel
   hDr := by decide +kernel
-  hheadM := by decide +kernel
+  hheadM := CCertM.hhead_of_F CM743 (by decide +kernel)
   hinv := by decide +kernel
   hT := by decide +kernel
 
