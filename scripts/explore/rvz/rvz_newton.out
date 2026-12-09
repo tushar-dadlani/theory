@@ -1,0 +1,15 @@
+p = 5  q = 2: v_q(psi_p(12)) = 24, v_q(lead) = 0, degree 12, slope 2, one segment: yes
+p = 5  q = 3: v_q(psi_p(12)) = 16, v_q(lead) = 0, degree 12, slope 4/3, one segment: yes
+p = 5  q = 5: v_q(psi_p(12)) = 0, v_q(lead) = 1, degree 12, slope -1/12, one segment: yes
+p = 7  q = 2: v_q(psi_p(12)) = 48, v_q(lead) = 0, degree 24, slope 2, one segment: yes
+p = 7  q = 3: v_q(psi_p(12)) = 32, v_q(lead) = 0, degree 24, slope 4/3, one segment: yes
+p = 7  q = 7: v_q(psi_p(12)) = 0, v_q(lead) = 1, degree 24, slope -1/24, one segment: NO (3 bad)
+p = 13  q = 2: v_q(psi_p(12)) = 168, v_q(lead) = 0, degree 84, slope 2, one segment: yes
+p = 13  q = 3: v_q(psi_p(12)) = 112, v_q(lead) = 0, degree 84, slope 4/3, one segment: yes
+p = 13  q = 13: v_q(psi_p(12)) = 0, v_q(lead) = 1, degree 84, slope -1/84, one segment: NO (6 bad)
+p = 19  q = 2: v_q(psi_p(12)) = 360, v_q(lead) = 0, degree 180, slope 2, one segment: yes
+p = 19  q = 3: v_q(psi_p(12)) = 240, v_q(lead) = 0, degree 180, slope 4/3, one segment: yes
+p = 19  q = 19: v_q(psi_p(12)) = 0, v_q(lead) = 1, degree 180, slope -1/180, one segment: NO (9 bad)
+p = 37  q = 2: v_q(psi_p(12)) = 1368, v_q(lead) = 0, degree 684, slope 2, one segment: yes
+p = 37  q = 3: v_q(psi_p(12)) = 912, v_q(lead) = 0, degree 684, slope 4/3, one segment: yes
+p = 37  q = 37: v_q(psi_p(12)) = 0, v_q(lead) = 1, degree 684, slope -1/684, one segment: NO (18 bad)
