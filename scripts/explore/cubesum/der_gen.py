@@ -285,7 +285,7 @@ def LamD{p}_der_apart : Apart0 (LamPED ({sc}) (-1) (CF.aN (SX.WXc ({kC}))) (a_kX
 
 end TDLean.Millennium.BSD.SX.CS.AD
 """)
-    for nm, ax in [(f"isPrimeD{p}", "[propext]"), (f"tabsD{p}", "[propext]"),
+    for nm, ax in [(f"isPrimeD{p}", "[propext]"), (f"tabsD{p}", "[propext, Quot.sound]" if M > TB else "[propext]"),
                    (f"htbD{p}", "[propext, Quot.sound]"), (f"CcD{p}_ge", "[propext]"),
                    (f"LamD{p}_der_apart", "[propext, Quot.sound]")]:
         w(f"/-- info: 'TDLean.Millennium.BSD.SX.CS.AD.{nm}' depends on axioms: {ax} -/")
