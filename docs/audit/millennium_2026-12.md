@@ -733,3 +733,108 @@ FE) and every sextic twist of j = 0 (FE for x³ + y³ = p, p ≡ 5 mod 9), hence
 cube-sum primes (agent running: certificates for p ≡ 5 mod 9), p ≡ 2 (mod 9), uniform L(E_p, 1) ≠ 0 (research-scale,
 §2.2 of the scoping note), x³ + y³ = 1729 (needs exact Λ(1) = 0), the other CM j-invariants (Deuring), and outside the
 CM class `ContinuationHyp` (modularity) and `BSDRankHyp` in general.
+
+### Update (2026-12-09): finite-adelic FE layer, every sextic twist and cube sum, BSD certificates, rank-1 BSD
+
+Covers `d93684a4..e3d4d38c`. This update is docs-only: statements were read in the `.lean` files and footprints
+taken from the in-file guards; nothing was rebuilt for it. **Tier:** every `Millennium/` module named below
+(`BSDCube2*`, `BSDCube11Cert`, `BSDAdel*`, `BSDCubeCert*`, `BSDCubeCertM*`, `BSDCube2Cert*`, `BSDCubeDer*`) has
+guards reading `[propext, Quot.sound]` or smaller. Every `Audit/Bridge*` named below is classical
+(`Classical.choice` in its guards); this includes all the BSD summaries and the whole Mordell–Weil / rank-1 chain.
+
+**Functional equation for x³ + y³ = p, every prime p ≡ 2 (mod 9)** (`BSDCube2Gauss1–2`, `BSDCube2FE1–4`,
+`c8bb0318`; CF). Gauss sums at κ = 1 + 2ω (`dftW_lamK`), dual coefficients `cUK_VK`, **`thetaFE_CK` (ε = +1),
+`LamCK_feq`, `scK_N : 32e^{2ℓ} = 9p²`**. Bridge `Audit/BridgeBSDCube2FE.cube_FE2` (p prime, p % 9 = 2, p ≠ 2):
+∃ entire Λ, Λ(2 − s) = Λ(s), Λ = (√(9p²)/2π)^s Γ(s) L(WX(−(27p² + 1)/4), s) on Re s > 3/2. Closes the
+"p ≡ 2 (mod 9) not formalised" line of the previous update.
+
+**Finite-adelic layer over ℤ[ω]** (`docs/adelic_scoping.md`; all CF).
+- Stage 1 (`BSDAdelGlue`, `BSDAdelFE1–4`, `BSDAdelCube`): `crt_dftW`, `BoxD`/`LocD`, **glue with cross terms
+  W = ∏ τ_ℓ λ_ℓ(f/f_ℓ)**, `SelfDual`; generic `thetaFE_L` (κ = 1), `thetaFE_LK` (κ = 1 + 2ω) for any box modulus and
+  root number; acceptance `thetaFE_C'`, `thetaFE_CK'` re-derive the two cube-sum FEs.
+- Stage 2 (`BSDAdelTame1–3`, `BSDAdelChi1`): **`dftW_tame`: τ_ℓ = ℓ at every tame place ℓ ≥ 5**;
+  **`lamD_regroup`: λ_D = λ₂ · λ₃ · ∏_{ℓ≥5} λ_ℓ**, `lamX_regroup`.
+- Place 3 (`BSDAdelThree1–4`): 9 classes, `loc3 D`, `loc3X E` with q = 3^{e3}, `loc3_W : W = s3 · conj f`,
+  s3 = ±1; all 36 classes covered.
+- Place 2 (`BSDAdelTwo1–4`): 12 classes, `loc2 D` with q = 2^{e2}, κ = 1, `loc2_W : W = conj f`; exception
+  e₂(D) = 0, where `lam2 D` is principal mod 2 (`lam2_good`, `e2_sixteen`, `e2_cube`).
+- Glue F2 (`BSDAdelSextic1–5`): `glue_sextic`, `glue_sexticX`; **`box_real`: if W = u · conj f with u a unit, λ
+  conjugation-equivariant and λ(−1) = −1, then u = ±1**; `thetaFE_X`, `thetaFE_Dfull`. Bridge
+  `Audit/BridgeBSDSexticFE.sextic_FE` (e₂ D ≠ 0, Q ≥ 6, no ℓ⁶ ∣ D), `sextic_FE_X'`; acceptance `cube_FE_of_sextic`,
+  `cube_FE2_of_sextic`.
+- Every D (`BSDAdelScale1`, CF; `Audit/BridgeBSDSexticAll`, classical): theta FE at a bare real scale, dilation by 2
+  (`thetaFER_sp2`), `thetaFE_X2` with no bound on Q. **`sextic_FE_all`: ∀ D ≠ 0, D = u⁶D₀ with D₀ sixth-power-free,
+  `WS D₀` a global minimal model of y² = x³ + D, ∃ ε ∈ {1, −1}, Λ entire, Λ(2 − s) = εΛ(s),
+  Λ = (√NS(D₀)/2π)^s Γ(s) L(WS D₀, s) on Re s > 3/2**; `sextic_FE_every_min`; **`ledger_sextic_FE_every :
+  ∀ D ≠ 0, ContFEHyp (EQ D)`**. ε is not explicit in this summary (only in `sextic_FE`, `sextic_FE_X2`).
+
+**Every cube sum x³ + y³ = N: FE with explicit root number and conductor** (`BSDAdelCubeAll1–2`, CF;
+`Audit/BridgeBSDCubeAll`, classical; `e1e4facb`). `lamTm_Ec_kap` (the p ≡ 2 (mod 9) step), `lam3c_int`. For
+N = 2^a 3^j m: **`rootCS a j m`** (= s₃ · χ₋₃(2^{[a>0]} tcond m)) and **`condCS a j m`** (3^{e₃}-and-tame part
+squared, times 4 if a > 0, times 3 in one place-3 class). **`cube_FE_all`** (N > 0 cube-free): N = 2^a 3^j m with
+a, j ≤ 2, gcd(m, 6) = 1, a global minimal model W of y² = x³ − 432N², ε ∈ {1, −1}, ε = `rootCS a j m`,
+`FEAt W (condCS a j m) ε`. **`cube_FE_every`**: the same for every N ≠ 0 via the cube-free part.
+`ledger_cubesum_FE : ContFEHyp (EQ (−432N²))`. `rootCS_prime`: ε = +1 iff p ≡ 1, 2, 5 (mod 9). `cube_FE2_eps`
+re-derives `cube_FE2` with ε = +1 from local data. Numerics: `scripts/explore/cubesum/root_numbers.py`, 0 mismatches.
+
+**BSD (rank part), rank 0, x³ + y³ = p** (certificates CF, bridges classical).
+- p ≡ 5 (mod 9), every prime below 400 (`BSDCubeCert*`, `Audit/BridgeBSDCubeE.BSD_cube_proved`, 14 primes), then
+  **every prime below 1400** (`BSDCubeCertM1–4` + 25 per-prime files; `Audit/BridgeBSDCubeEM.BSD_cube_provedM`,
+  `ledger_cube_provedM`, 38 primes, an explicit disjunction p = 5 ∨ … ∨ p = 1373). The M certificates are **about 34×
+  cheaper** (p = 383: 36.5 min → 65 s): cubic symbol mod p, coprime multiplicativity (`aN_copM`), theta checked only at
+  prime powers ≡ 1 (mod 3), Braun-tree tables, row-wise theta, strict head pass `sumGoF` (N0 > 6000 overflowed the
+  stack).
+- p ≡ 2 (mod 9), **every prime below 400** (`BSDCube2Cert`, `BSDCube2Cert{29 … 389}`, `BSDCube11Cert`;
+  `Audit/BridgeBSDCube2E.BSD_cube2_proved`, `ledger_cube2_proved`, 14 primes, p = 11 via `BridgeBSDCube11.BSD_E11`).
+- Each conclusion is `∃ W, IsMinimalModel W (Ecs p) ∧ BSDAt W (Ecs p)`, no hypotheses.
+
+**BSD (rank part), rank 1, x³ + y³ = p, unconditional: every prime p ≡ 4, 7, 8 (mod 9) below 100** (12 primes).
+- Analytic half (`BSDCubeDer1–3`, `BSDCubeDer{7 … 97}`, CF): Λ′ at an arbitrary scale (`LamPED_one : Λ′(1) = 2I′(1)`),
+  theta FE with ε = −1 (`thetaFE_derC/K`), **per-prime Λ′_p(1) ≠ 0 certificates** `LamD<p>_der_apart`.
+  `Audit/BridgeBSDCubeR1An` (classical): `order_one_theta` (analytic order exactly 1), `BSD_E<p>_of_rank_one`.
+- Algebraic half (`Audit/BridgeBSDCubeR1Low/Group/Kum/Trip/Alg/Img`, classical): rank ≥ 1 from explicit points
+  (2-adic doubling), 3-isogeny descent (`cls_add`, `cls_zero_trip`), `img_inert` (p ≡ 2 mod 3).
+- **Mordell–Weil proved directly for these curves** (`Audit/BridgeBSDCubeMWDesc/MWHt/MWTrip/MW`): `fg_of_descent`
+  (finite A/3A cover + finite height balls + height inequalities ⇒ FG), `ht_add_le`, `ht_trip` (two resultant
+  certificates). **`fg_Ecs`: p prime, p ≠ 2, p % 3 = 2 ⇒ `AddGroup.FG E(ℚ)`**, generic in p. Split p:
+  `Audit/BridgeBSDCubeR1Split/R1SplitImg/R1S`: `beta_split`, `img_split`, **`fg_split`** (p % 3 = 1, given
+  `SplitData p` and one point whose Kummer class is ξ; supplied per prime).
+- Summaries: **`BridgeBSDCubeR1.BSD_cube_rank1_proved`** (p ∈ {17, 53, 71, 89}, inert) and
+  **`BridgeBSDCubeR1S.BSD_cube_rank1_split_proved`** (p ∈ {7, 13, 31, 43, 61, 67, 79, 97}, split), both
+  `∃ W, IsMinimalModel W (Ecs p) ∧ BSDAt W (Ecs p)` with no hypotheses; per-prime `rank_one_E<p>_uncond`.
+  Together these are all primes p ≡ 4, 7, 8 (mod 9) below 100 (checked against the list of primes). Not uniform in p:
+  the Λ′(1) certificates and the split data are per prime.
+
+**Finding M26 (medium, recorded error in the plan).** "ε = ∏ ε_v" is false for the table data unless the cross terms
+are included. The per-place Gauss sums τ_ℓ are not the local root numbers; the global constant is
+W = ∏ τ_ℓ λ_ℓ(f/f_ℓ) = ε · conj f, with cross terms λ_ℓ(f/f_ℓ) from the CRT multipliers (quartic D = 5: box factors
+i and i, only the product −1 is right). The layer states the glue with cross terms (`BSDAdelGlue`) and never
+"ε = ∏ ε_v". Caught at scoping (`docs/adelic_scoping.md` §2.3, §7), before any Lean depended on it.
+
+**Finding M27 (info, method).** The root number is ±1 from conjugation symmetry alone (`box_real`): no explicit
+evaluation of local root numbers is needed to get a self-dual FE. Explicit ε needs the local data
+(`rootCS`, `epsX_CS`, `epsD_CS`), which is why `sextic_FE_all` states only ε = ±1.
+
+**Finding M28 (info).** The place-2 exception class e₂(D) = 0 (lam2 principal mod 2) coincides, for sixth-power-free
+D, with the WX class D ≡ 16 (mod 64) that the continuation already had to treat separately: `e2_sixteen`
+(D = 16E, E ≡ 1 mod 4 ⇒ e₂ = 0) and `e2_ne_of_sf` (D ≢ 16 mod 64 ⇒ e₂ ≠ 0). So the y² = x³ + D route and the WX route
+split the D exactly, and every odd cube sum lies in the WX class (`e2_cube`).
+
+**Finding M29 (low, recorded error).** The self-dual scale `ScaleE` needs N ≥ 32. The two conductor-27 curves
+y² + y = x³ (D = 16) and y² + y = x³ − 7 (D = −432, x³ + y³ = 1), the only sixth-power-free D with Q < 6, have
+ℓ = ½ log(27/32) < 0 and fell outside `sextic_FE`. They needed the dilation by 2 (`thetaFER_sp2`, `FE_of_theta2`:
+Σ c₂(n) n^{−s} = 2^{−s} L(W, s)), which gives a valid scale for every Q ≥ 3.
+
+**Finding M30 (low, tier).** The rank-0 and rank-1 BSD results rest on choice-free certificates, but every
+statement of the form `BSDAt W (Ecs p)` is in `Audit/` and classical, as are `fg_Ecs`/`fg_split` and
+`sextic_FE_all` (guards read `[propext, Classical.choice, Quot.sound]`). The Millennium layer itself proves only the analytic facts
+(FE, Λ(1) or Λ′(1) apart from 0).
+
+Open findings: M7–M12, M18 (partly fixed), M20, M22, M23. M26, M29 resolved before merge; M27, M28, M30 info. No
+defect in any headline claim. **BSD status:** unconditional for every prime p ≡ 3 (mod 8), every prime p ≡ 1 (mod 8)
+with p ≠ x² + 32y², the 24 primes p ≡ 5 (mod 8) below 500, the curves n = 1, 5, 41; and for x³ + y³ = p at **every
+prime p ≡ 5 (mod 9) below 1400 and p ≡ 2 (mod 9) below 400 (rank 0)** and **every prime p ≡ 4, 7, 8 (mod 9) below
+100 (rank 1)**. **FE (`ContFEHyp`):** every quartic twist of j = 1728, every sextic twist of j = 0 (ε = ±1), every
+cube sum x³ + y³ = N (explicit ε = `rootCS`, N = `condCS`). Open: cube-sum primes beyond these bounds (tail bound
+|aₙ| ≤ 4n sets N0), p ≡ 1 (mod 9), uniform L(E_p, 1) ≠ 0 or Λ′(1) ≠ 0, x³ + y³ = 1729 (needs exact Λ(1) = 0), the
+other CM j-invariants (Deuring), and outside the CM class `ContinuationHyp` (modularity) and `BSDRankHyp` in general.
