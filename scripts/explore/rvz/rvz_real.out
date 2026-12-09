@@ -1,0 +1,14 @@
+(iii) real classes: Re lam and their total contribution
+19 1 nonzero real classes 36 distinct lam {(1, 0), (-1, 0)} sum ReLam*J 36.05200201839158
+19 -1 nonzero real classes 36 distinct lam {(1, 0), (-1, 0)} sum ReLam*J 36.05200201839158
+37 1 nonzero real classes 72 distinct lam {(1, 0), (-1, 0)} sum ReLam*J 72.05200201839159
+37 -1 nonzero real classes 72 distinct lam {(1, 0), (-1, 0)} sum ReLam*J 72.05200201839159
+433 1 nonzero real classes 864 distinct lam {(1, 0), (-1, 0)} sum ReLam*J 864.0520020183918
+433 -1 nonzero real classes 864 distinct lam {(1, 0), (-1, 0)} sum ReLam*J 864.0520020183918
+(ii)/(i) row decompositions
+p=19  (ii) |J - row0 - rest|,|J - target| <= 5.0e-15   (i) rotated |J_rot - J| <= 7.1e-15   row0 quadrature err 1.6e-12
+p=37  (ii) |J - row0 - rest|,|J - target| <= 7.1e-15   (i) rotated |J_rot - J| <= 7.1e-15   row0 quadrature err 0.0e+00
+p=433  (ii) |J - row0 - rest|,|J - target| <= 5.7e-14   (i) rotated |J_rot - J| <= 2.3e-13   row0 quadrature err 0.0e+00
+Abel dual b=0.1000: [0.07858292638927677, 0.0008055438294141126, 8.057459684351898e-06, 8.057479927714439e-08]
+Abel dual b=0.0175: [8.190911870371695, 0.1481000321122572, 0.0014930658079919112, 1.4931874559920288e-05]
+Abel dual b=0.3000: [0.002766881549382094, 2.7750626417022417e-05, 2.7751446862733786e-07, 2.775145557798453e-09]
