@@ -1,0 +1,48 @@
+Route T (H)=>(R)=>(T): S_p = Re(c T_p), c = -(3/2) u^2 wp'(1/3), u^2 wp(1/3) = 12
+Omega1 = 1.766638750285451, eta(1) = 2pi/sqrt3 = 3.627598728468
+p = 19
+  python lamX vs Lean #eval dump: 3249 classes, mismatches 0
+  lam periodic mod 3p (spot): True;  lam(w z) = conj(w) lam(z): True
+  conj lam(p + 3y) = chiL p y for all y mod p: True
+  chi trivial on Z: True; even: True; sum chi = (0, 0); chi(conj y) = conj chi(y): True
+  u = 2/Omega1 = 1.132093360726: u^6 g3(O) = 1728.0000000000, u^2 wp(1/3) = 12.000000000000 (+-2.6e-17i), u^3 wp'(1/3)/2 = -36.0000000000
+  c = -(3/2) u^2 wp'(1/3) = 95.398492515414  (54 Omega1 = 95.398492515414)
+  S_p = sum Re lam Re E1* = -0.000000000000
+  3 Re sum chi(y) E1*(1/3+y/p) = -0.000000000000   (Im -8.34e-14)
+  T_p = 0.000000000000 + 4.4e-16 i;  c T_p = 0.000000000002
+  |S - Re(c T_p)| = 2.02e-12;  |S - mid| = 2.48e-15;  5184 T_p^3 = 0.000000
+  (control) with conj chi: c T = 381.842242070581
+p = 37
+  lam periodic mod 3p (spot): True;  lam(w z) = conj(w) lam(z): True
+  conj lam(p + 3y) = chiL p y for all y mod p: True
+  chi trivial on Z: True; even: True; sum chi = (0, 0); chi(conj y) = conj chi(y): True
+  u = 2/Omega1 = 1.132093360726: u^6 g3(O) = 1728.0000000000, u^2 wp(1/3) = 12.000000000000 (+-2.6e-17i), u^3 wp'(1/3)/2 = -36.0000000000
+  c = -(3/2) u^2 wp'(1/3) = 95.398492515414  (54 Omega1 = 95.398492515414)
+  S_p = sum Re lam Re E1* = -0.000000000000
+  3 Re sum chi(y) E1*(1/3+y/p) = 0.000000000004   (Im -4.16e-14)
+  T_p = 0.000000000000 + 8.6e-16 i;  c T_p = 0.000000000007
+  |S - Re(c T_p)| = 6.58e-12;  |S - mid| = 4.19e-12;  5184 T_p^3 = 0.000000
+  (control) with conj chi: c T = 476.833412060922
+p = 73
+  lam periodic mod 3p (spot): True;  lam(w z) = conj(w) lam(z): True
+  conj lam(p + 3y) = chiL p y for all y mod p: True
+  chi trivial on Z: True; even: True; sum chi = (0, 0); chi(conj y) = conj chi(y): True
+  u = 2/Omega1 = 1.132093360726: u^6 g3(O) = 1728.0000000000, u^2 wp(1/3) = 12.000000000000 (+-2.6e-17i), u^3 wp'(1/3)/2 = -36.0000000000
+  c = -(3/2) u^2 wp'(1/3) = 95.398492515414  (54 Omega1 = 95.398492515414)
+  S_p = sum Re lam Re E1* = 2499.470475974489
+  3 Re sum chi(y) E1*(1/3+y/p) = 2499.470475974504   (Im -2.78e-13)
+  T_p = 26.200314177613 + 1.9e-15 i;  c T_p = 2499.470475974505
+  |S - Re(c T_p)| = 1.59e-11;  |S - mid| = 1.46e-11;  5184 T_p^3 = 93236184.000001
+  (control) with conj chi: c T = 598.053988568054
+p = 109
+  lam periodic mod 3p (spot): True;  lam(w z) = conj(w) lam(z): True
+  conj lam(p + 3y) = chiL p y for all y mod p: True
+  chi trivial on Z: True; even: True; sum chi = (0, 0); chi(conj y) = conj chi(y): True
+  u = 2/Omega1 = 1.132093360726: u^6 g3(O) = 1728.0000000000, u^2 wp(1/3) = 12.000000000000 (+-2.6e-17i), u^3 wp'(1/3)/2 = -36.0000000000
+  c = -(3/2) u^2 wp'(1/3) = 95.398492515414  (54 Omega1 = 95.398492515414)
+  S_p = sum Re lam Re E1* = 3265.254999343657
+  3 Re sum chi(y) E1*(1/3+y/p) = 3265.254999343665   (Im 9.87e-12)
+  T_p = 34.227532461439 + 2.0e-15 i;  c T_p = 3265.254999343660
+  |S - Re(c T_p)| = 3.18e-12;  |S - mid| = 8.19e-12;  5184 T_p^3 = 207869976.000001
+  (control) with conj chi: c T = 0.000000000063
+worst |S_p - Re(c T_p)| = 1.59e-11  (< 1e-10: True)
