@@ -1,0 +1,151 @@
+p = 19 (mod 9 = 1): pi = 2 + (-3)w, r = 7, xi = pi pibar^2 = (Fraction(133, 2), Fraction(57, 2))
+    point (5, 3, 2) X = 57 Y = 171 class (k1,k2) = (1, 1)
+    point ('desc', 2, 2, (-8, -7, Fraction(-19, 1))) X = 57 Y = -171 class (k1,k2) = (2, 2)
+    point (8, 1, 3) X = 76 Y = 532 class (k1,k2) = (1, 0)
+    point ('desc', 2, 0, (-5, -2, Fraction(-19, 2))) X = 76 Y = -532 class (k1,k2) = (2, 0)
+    point (36, -17, 13) X = 156 Y = 1908 class (k1,k2) = (0, 2)
+    point ('desc', 0, 1, (-7, -2, Fraction(-1, 2))) X = 156 Y = -1908 class (k1,k2) = (0, 1)
+    point (3, -2, 1) X = 228 Y = 3420 class (k1,k2) = (1, 2)
+    point ('desc', 2, 1, (-8, -7, Fraction(19, 2))) X = 228 Y = -3420 class (k1,k2) = (2, 1)
+  CHOSEN (5, 3, 2) X = 57 Y = 171 class (1, 1) gamma (Fraction(3, 2), Fraction(-1, 2))
+  CHOSEN (8, 1, 3) X = 76 Y = 532 class (1, 0) gamma (Fraction(2, 1), Fraction(0, 1))
+  non-cube (0, 1) c = (Fraction(-1, 2), Fraction(1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (0, 2) c = (Fraction(-1, 2), Fraction(-1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (1, 0) c = (Fraction(133, 2), Fraction(57, 2)) N0 = 19 C = 133 l = 5
+  non-cube (1, 1) c = (Fraction(-76, 1), Fraction(19, 1)) N0 = 19 C = -152 l = 5
+  non-cube (1, 2) c = (Fraction(19, 2), Fraction(-95, 2)) N0 = 19 C = 19 l = 7
+  non-cube (2, 0) c = (Fraction(3971, 2), Fraction(7581, 2)) N0 = 361 C = 3971 l = 5
+  non-cube (2, 1) c = (Fraction(-13357, 2), Fraction(-1805, 2)) N0 = 361 C = -13357 l = 7
+  non-cube (2, 2) c = (Fraction(4693, 1), Fraction(-2888, 1)) N0 = 361 C = 9386 l = 5
+p = 37 (mod 9 = 1): pi = 3 + (-4)w, r = 10, xi = pi pibar^2 = (Fraction(185, 1), Fraction(74, 1))
+    point (19, 18, 7) X = 84 Y = 36 class (k1,k2) = (0, 1)
+    point ('desc', 0, 2, (-5, -1, Fraction(1, 2))) X = 84 Y = -36 class (k1,k2) = (0, 2)
+    point (10, -1, 3) X = 148 Y = 1628 class (k1,k2) = (2, 2)
+    point ('desc', 1, 1, (-1, -1, Fraction(1, 2))) X = 148 Y = -1628 class (k1,k2) = (1, 1)
+    point (4, -3, 1) X = 444 Y = 9324 class (k1,k2) = (1, 2)
+    point ('desc', 2, 1, (-11, -10, Fraction(37, 2))) X = 444 Y = -9324 class (k1,k2) = (2, 1)
+    point (69, -61, 14) X = 777 Y = 21645 class (k1,k2) = (1, 0)
+    point ('desc', 2, 0, (-32, -19, Fraction(-37, 1))) X = 777 Y = -21645 class (k1,k2) = (2, 0)
+  CHOSEN (19, 18, 7) X = 84 Y = 36 class (0, 1) gamma (Fraction(9, 1), Fraction(-1, 1))
+  CHOSEN (10, -1, 3) X = 148 Y = 1628 class (2, 2) gamma (Fraction(11, 37), Fraction(3, 37))
+  non-cube (0, 1) c = (Fraction(-1, 2), Fraction(1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (0, 2) c = (Fraction(-1, 2), Fraction(-1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (1, 0) c = (Fraction(185, 1), Fraction(74, 1)) N0 = 37 C = 370 l = 7
+  non-cube (1, 1) c = (Fraction(-407, 2), Fraction(111, 2)) N0 = 37 C = -407 l = 5
+  non-cube (1, 2) c = (Fraction(37, 2), Fraction(-259, 2)) N0 = 37 C = 37 l = 5
+  non-cube (2, 0) c = (Fraction(17797, 1), Fraction(27380, 1)) N0 = 1369 C = 35594 l = 7
+  non-cube (2, 1) c = (Fraction(-99937, 2), Fraction(-9583, 2)) N0 = 1369 C = -99937 l = 5
+  non-cube (2, 2) c = (Fraction(64343, 2), Fraction(-45177, 2)) N0 = 1369 C = 64343 l = 5
+p = 127 (mod 9 = 1): pi = 6 + (-7)w, r = 19, xi = pi pibar^2 = (Fraction(2413, 2), Fraction(889, 2))
+    point ('desc', 0, 1, (-16, -5, Fraction(-1, 2))) X = 804 Y = -22644 class (k1,k2) = (0, 1)
+    point ('desc', 0, 2, (-16, -11, Fraction(-1, 2))) X = 804 Y = 22644 class (k1,k2) = (0, 2)
+    point (7, -6, 1) X = 1524 Y = 59436 class (k1,k2) = (1, 2)
+    point ('desc', 2, 1, (-20, -19, Fraction(127, 2))) X = 1524 Y = -59436 class (k1,k2) = (2, 1)
+    point ('desc', 1, 1, (-6, -1, Fraction(-1, 1))) X = 3937 Y = -247015 class (k1,k2) = (1, 1)
+    point ('desc', 2, 2, (-23, 48, Fraction(127, 1))) X = 3937 Y = 247015 class (k1,k2) = (2, 2)
+    point ('desc', 1, 0, (-5, -4, Fraction(-1, 2))) X = 10668 Y = -1101852 class (k1,k2) = (1, 0)
+    point ('desc', 2, 0, (-59, -37, Fraction(127, 2))) X = 10668 Y = 1101852 class (k1,k2) = (2, 0)
+  CHOSEN ('desc', 0, 1, (-16, -5, Fraction(-1, 2))) X = 804 Y = -22644 class (0, 1) gamma (Fraction(27, 1), Fraction(5, 1))
+  CHOSEN (7, -6, 1) X = 1524 Y = 59436 class (1, 2) gamma (Fraction(3, 1), Fraction(1, 1))
+  non-cube (0, 1) c = (Fraction(-1, 2), Fraction(1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (0, 2) c = (Fraction(-1, 2), Fraction(-1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (1, 0) c = (Fraction(2413, 2), Fraction(889, 2)) N0 = 127 C = 2413 l = 5
+  non-cube (1, 1) c = (Fraction(-1270, 1), Fraction(381, 1)) N0 = 127 C = -2540 l = 7
+  non-cube (1, 2) c = (Fraction(127, 2), Fraction(-1651, 2)) N0 = 127 C = 127 l = 5
+  non-cube (2, 0) c = (Fraction(1725803, 2), Fraction(2145157, 2)) N0 = 16129 C = 1725803 l = 5
+  non-cube (2, 1) c = (Fraction(-4080637, 2), Fraction(-209677, 2)) N0 = 16129 C = -4080637 l = 5
+  non-cube (2, 2) c = (Fraction(1177417, 1), Fraction(-967740, 1)) N0 = 16129 C = 2354834 l = 7
+p = 163 (mod 9 = 1): pi = 3 + (-11)w, r = 104, xi = pi pibar^2 = (Fraction(2771, 2), Fraction(1793, 2))
+    point (90, 73, 19) X = 228 Y = 612 class (k1,k2) = (0, 2)
+    point ('desc', 0, 1, (-8, -7, Fraction(1, 2))) X = 228 Y = -612 class (k1,k2) = (0, 1)
+    point (11, -3, 2) X = 489 Y = 10269 class (k1,k2) = (1, 2)
+    point ('desc', 2, 1, (-25, -17, Fraction(163, 1))) X = 489 Y = -10269 class (k1,k2) = (2, 1)
+    point (17, -8, 3) X = 652 Y = 16300 class (k1,k2) = (2, 2)
+    point ('desc', 1, 1, (-1, -1, Fraction(1, 2))) X = 652 Y = -16300 class (k1,k2) = (1, 1)
+    point ('desc', 1, 0, (-7, -5, Fraction(-1, 2))) X = 25428 Y = -4054788 class (k1,k2) = (1, 0)
+    point ('desc', 2, 0, (-43, 49, Fraction(-163, 2))) X = 25428 Y = 4054788 class (k1,k2) = (2, 0)
+  CHOSEN (90, 73, 19) X = 228 Y = 612 class (0, 2) gamma (Fraction(9, 1), Fraction(-7, 1))
+  CHOSEN (11, -3, 2) X = 489 Y = 10269 class (1, 2) gamma (Fraction(3, 2), Fraction(1, 2))
+  non-cube (0, 1) c = (Fraction(-1, 2), Fraction(1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (0, 2) c = (Fraction(-1, 2), Fraction(-1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (1, 0) c = (Fraction(2771, 2), Fraction(1793, 2)) N0 = 163 C = 2771 l = 5
+  non-cube (1, 1) c = (Fraction(-4075, 2), Fraction(489, 2)) N0 = 163 C = -4075 l = 7
+  non-cube (1, 2) c = (Fraction(652, 1), Fraction(-1141, 1)) N0 = 163 C = 1304 l = 5
+  non-cube (2, 0) c = (Fraction(-983053, 2), Fraction(4968403, 2)) N0 = 26569 C = -983053 l = 5
+  non-cube (2, 1) c = (Fraction(-3480539, 1), Fraction(-1487864, 1)) N0 = 26569 C = -6961078 l = 5
+  non-cube (2, 2) c = (Fraction(7944131, 2), Fraction(-1992675, 2)) N0 = 26569 C = 7944131 l = 7
+p = 271 (mod 9 = 1): pi = 9 + (-10)w, r = 28, xi = pi pibar^2 = (Fraction(3794, 1), Fraction(1355, 1))
+    point ('desc', 0, 1, (-17, -7, Fraction(1, 2))) X = 876 Y = 25308 class (k1,k2) = (0, 1)
+    point ('desc', 0, 2, (-17, -10, Fraction(1, 2))) X = 876 Y = -25308 class (k1,k2) = (0, 2)
+    point (10, -9, 1) X = 3252 Y = 185364 class (k1,k2) = (1, 2)
+    point ('desc', 2, 1, (-29, -28, Fraction(271, 2))) X = 3252 Y = -185364 class (k1,k2) = (2, 1)
+    point ('desc', 1, 1, (-6, -1, Fraction(-3, 2))) X = 33604/9 Y = -6158204/27 class (k1,k2) = (1, 1)
+    point ('desc', 1, 0, (-14, -1, Fraction(-11, 1))) X = 49593/121 Y = 8109675/1331 class (k1,k2) = (1, 0)
+    point ('desc', 1, 2, (-19, -8, Fraction(19, 2))) X = 295932/361 Y = -156281364/6859 class (k1,k2) = (1, 2)
+    point ('desc', 1, 1, (-55, 32, Fraction(-141, 2))) X = 6296956/19881 Y = 613410668/2803221 class (k1,k2) = (1, 1)
+  CHOSEN ('desc', 0, 1, (-17, -7, Fraction(1, 2))) X = 876 Y = 25308 class (0, 1) gamma (Fraction(24, 1), Fraction(-10, 1))
+  CHOSEN (10, -9, 1) X = 3252 Y = 185364 class (1, 2) gamma (Fraction(3, 1), Fraction(1, 1))
+  non-cube (0, 1) c = (Fraction(-1, 2), Fraction(1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (0, 2) c = (Fraction(-1, 2), Fraction(-1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (1, 0) c = (Fraction(3794, 1), Fraction(1355, 1)) N0 = 271 C = 7588 l = 13
+  non-cube (1, 1) c = (Fraction(-7859, 2), Fraction(2439, 2)) N0 = 271 C = -7859 l = 5
+  non-cube (1, 2) c = (Fraction(271, 2), Fraction(-5149, 2)) N0 = 271 C = 271 l = 5
+  non-cube (2, 0) c = (Fraction(8886361, 1), Fraction(10281740, 1)) N0 = 73441 C = 17772722 l = 13
+  non-cube (2, 1) c = (Fraction(-39731581, 2), Fraction(-1395379, 2)) N0 = 73441 C = -39731581 l = 5
+  non-cube (2, 2) c = (Fraction(21958859, 2), Fraction(-19168101, 2)) N0 = 73441 C = 21958859 l = 5
+p = 379 (mod 9 = 1): pi = 7 + (-15)w, r = 51, xi = pi pibar^2 = (Fraction(10991, 2), Fraction(5685, 2))
+    point (15, -7, 2) X = 1137 Y = 37521 class (k1,k2) = (1, 2)
+    point ('desc', 2, 1, (-37, -29, Fraction(379, 1))) X = 1137 Y = -37521 class (k1,k2) = (2, 1)
+    point ('desc', 0, 1, (-25, -8, Fraction(-1, 2))) X = 1956 Y = -86148 class (k1,k2) = (0, 1)
+    point ('desc', 0, 2, (-25, -17, Fraction(-1, 2))) X = 1956 Y = 86148 class (k1,k2) = (0, 2)
+    point ('desc', 1, 0, (-4, -3, Fraction(1, 2))) X = 19708 Y = 2766700 class (k1,k2) = (1, 0)
+    point ('desc', 2, 0, (-43, 38, Fraction(379, 2))) X = 19708 Y = -2766700 class (k1,k2) = (2, 0)
+    point ('desc', 1, 2, (-23, -22, Fraction(-22, 1))) X = 192153/484 Y = -7698627/10648 class (k1,k2) = (1, 2)
+    point ('desc', 1, 1, (-35, -34, Fraction(49, 2))) X = 1805556/2401 Y = -2242159452/117649 class (k1,k2) = (1, 1)
+  CHOSEN (15, -7, 2) X = 1137 Y = 37521 class (1, 2) gamma (Fraction(3, 2), Fraction(1, 2))
+  CHOSEN ('desc', 0, 1, (-25, -8, Fraction(-1, 2))) X = 1956 Y = -86148 class (0, 1) gamma (Fraction(42, 1), Fraction(8, 1))
+  non-cube (0, 1) c = (Fraction(-1, 2), Fraction(1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (0, 2) c = (Fraction(-1, 2), Fraction(-1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (1, 0) c = (Fraction(10991, 2), Fraction(5685, 2)) N0 = 379 C = 10991 l = 7
+  non-cube (1, 1) c = (Fraction(-14023, 2), Fraction(2653, 2)) N0 = 379 C = -14023 l = 5
+  non-cube (1, 2) c = (Fraction(1516, 1), Fraction(-4169, 1)) N0 = 379 C = 3032 l = 5
+  non-cube (2, 0) c = (Fraction(11922203, 2), Fraction(62483835, 2)) N0 = 143641 C = 11922203 l = 7
+  non-cube (2, 1) c = (Fraction(-49843427, 1), Fraction(-12640408, 1)) N0 = 143641 C = -99686854 l = 5
+  non-cube (2, 2) c = (Fraction(87764651, 2), Fraction(-37203019, 2)) N0 = 143641 C = 87764651 l = 5
+p = 397 (mod 9 = 1): pi = 11 + (-12)w, r = 34, xi = pi pibar^2 = (Fraction(6749, 1), Fraction(2382, 1))
+    point ('desc', 0, 1, (-13, -2, Fraction(-1, 2))) X = 588 Y = -11628 class (k1,k2) = (0, 1)
+    point ('desc', 0, 2, (-13, -11, Fraction(-1, 2))) X = 588 Y = 11628 class (k1,k2) = (0, 2)
+    point (12, -11, 1) X = 4764 Y = 328716 class (k1,k2) = (1, 2)
+    point ('desc', 2, 1, (-35, -34, Fraction(397, 2))) X = 4764 Y = -328716 class (k1,k2) = (2, 1)
+    point ('desc', 1, 0, (-4, -3, Fraction(-2, 1))) X = 5161/4 Y = -364843/8 class (k1,k2) = (1, 0)
+    point ('desc', 2, 0, (-56, 25, Fraction(-794, 1))) X = 5161/4 Y = 364843/8 class (k1,k2) = (2, 0)
+    point ('desc', 1, 1, (-17, -10, Fraction(29, 2))) X = 347772/841 Y = 39517380/24389 class (k1,k2) = (1, 1)
+    point ('desc', 1, 2, (-23, -10, Fraction(23, 2))) X = 633612/529 Y = -494260236/12167 class (k1,k2) = (1, 2)
+  CHOSEN ('desc', 0, 1, (-13, -2, Fraction(-1, 2))) X = 588 Y = -11628 class (0, 1) gamma (Fraction(24, 1), Fraction(2, 1))
+  CHOSEN (12, -11, 1) X = 4764 Y = 328716 class (1, 2) gamma (Fraction(3, 1), Fraction(1, 1))
+  non-cube (0, 1) c = (Fraction(-1, 2), Fraction(1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (0, 2) c = (Fraction(-1, 2), Fraction(-1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (1, 0) c = (Fraction(6749, 1), Fraction(2382, 1)) N0 = 397 C = 13498 l = 5
+  non-cube (1, 1) c = (Fraction(-13895, 2), Fraction(4367, 2)) N0 = 397 C = -13895 l = 13
+  non-cube (1, 2) c = (Fraction(397, 2), Fraction(-9131, 2)) N0 = 397 C = 397 l = 5
+  non-cube (2, 0) c = (Fraction(28527229, 1), Fraction(32152236, 1)) N0 = 157609 C = 57054458 l = 5
+  non-cube (2, 1) c = (Fraction(-124983937, 2), Fraction(-3625007, 2)) N0 = 157609 C = -124983937 l = 5
+  non-cube (2, 2) c = (Fraction(67929479, 2), Fraction(-60679465, 2)) N0 = 157609 C = 67929479 l = 13
+p = 433 (mod 9 = 1): pi = 11 + (-13)w, r = 234, xi = pi pibar^2 = (Fraction(15155, 2), Fraction(5629, 2))
+    point (37, 35, 6) X = 433 Y = 433 class (k1,k2) = (2, 1)
+    point ('desc', 1, 2, (-1, -1, Fraction(-1, 1))) X = 433 Y = -433 class (k1,k2) = (1, 2)
+    point ('desc', 0, 1, (-11, -10, Fraction(1, 2))) X = 444 Y = -2556 class (k1,k2) = (0, 1)
+    point ('desc', 0, 2, (-11, -1, Fraction(1, 2))) X = 444 Y = 2556 class (k1,k2) = (0, 2)
+    point ('desc', 1, 0, (-5, -4, Fraction(1, 2))) X = 36372 Y = 6936660 class (k1,k2) = (1, 0)
+    point ('desc', 1, 2, (-35, 37, Fraction(-2, 1))) X = 1683937/4 Y = -2185187759/8 class (k1,k2) = (1, 2)
+    point ('desc', 1, 1, (-49, -26, Fraction(83, 2))) X = 3122796/6889 Y = 1993097268/571787 class (k1,k2) = (1, 1)
+  CHOSEN (37, 35, 6) X = 433 Y = 433 class (2, 1) gamma (Fraction(35, 866), Fraction(-13, 866))
+  CHOSEN ('desc', 0, 1, (-11, -10, Fraction(1, 2))) X = 444 Y = -2556 class (0, 1) gamma (Fraction(21, 1), Fraction(-1, 1))
+  non-cube (0, 1) c = (Fraction(-1, 2), Fraction(1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (0, 2) c = (Fraction(-1, 2), Fraction(-1, 2)) N0 = 1 C = -1 l = 5
+  non-cube (1, 0) c = (Fraction(15155, 2), Fraction(5629, 2)) N0 = 433 C = 15155 l = 11
+  non-cube (1, 1) c = (Fraction(-16021, 2), Fraction(4763, 2)) N0 = 433 C = -16021 l = 5
+  non-cube (1, 2) c = (Fraction(433, 1), Fraction(-5196, 1)) N0 = 433 C = 866 l = 5
+  non-cube (2, 0) c = (Fraction(67308551, 2), Fraction(85307495, 2)) N0 = 187489 C = 67308551 l = 11
+  non-cube (2, 1) c = (Fraction(-80807759, 1), Fraction(-4499736, 1)) N0 = 187489 C = -161615518 l = 5
+  non-cube (2, 2) c = (Fraction(94306967, 2), Fraction(-76308023, 2)) N0 = 187489 C = 94306967 l = 5
