@@ -14,9 +14,19 @@ Improvements (the ones implemented are marked *):
        at coprime splits, a theta box only at prime powers n ≡ 1 (mod 3)  (~ N0/(2 log N0) boxes);
   (C*) linear analytic head: running powers rounded at a fixed denominator, one kernel pass (`sumGoM`), no lw table;
   (D)  tail with aₙ = 0 unless n ≡ 1 (mod 3) (tail constant / ~3): N0 shrinks by ~λ⁻¹ log 3 (~10%);
-  (E)  row boxes (O(√n) per theta coefficient instead of O(n)).
+  (E*) row boxes (O(√n) per theta coefficient instead of O(n)), `BSDCubeCertM3`.
 After (A)-(C) the kernel time is ~ c_box · Σ_{prime powers n ≡ 1 (3), n ≤ N0} (2·mb3c(n)+1)² + O(N0) and
 N0 ≈ 1.07·p·(log stuff); (D)/(E) are only needed well beyond p ≈ 1000.
+
+Measured with the implementation (lake build wall clock incl. ~1 min of lake/olean loading; peak RSS):
+  p = 383: old 36.5 min; (A)-(C) with theta boxes 155 s (module), 2:48 wall; + (E) rows 65 s (module), 2:19 wall
+           -> 34x on the module.  The rows (E) were implemented after all (`BSDCubeCertM3`): a row costs one
+           Newton isqrt (kernel-checked s² ≤ D < (s+1)²) instead of ~0.6 √n box points.
+  rows, all p ≡ 5 (mod 9) in (400, 1400): 1:20 (401) ... 10:28 (1283, N0 = 12360), peak ≤ 5.9 GB;
+  heads > ~6500 terms need the strict pass `BSDCubeCertM4.sumGoF` (stack overflow otherwise).
+  Remaining cost: ~ N0 table entries (tree lookups, splits, rows at prime powers with the fast symbol), linear-ish
+  in N0 ~ 1.07 p log(...); N0 itself is fixed by the crude tail |aₙ| ≤ 4n -- the next lever is (D) and a sharper
+  tail (|aₙ| ≤ r₃(n) √n with a lattice-point count).
 
 Run: python3 -I certM_plan.py [pmax]
 """
