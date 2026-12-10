@@ -1,6 +1,8 @@
 # Error and cost model for the analytic BSD certificates of `x³ + y³ = p`
 
-**Status (2026-12-10):** phase 1 (model + calibration). Nothing here changes a committed module. Scripts are in
+**Status (2026-12-10):** phase 1 (model + calibration, §0–§8) and phase 2 (recommendations 1–3 implemented,
+re-fitted, frontiers extended: **§9**, which supersedes the cost model of §4 and the predictions of §6). Phase 1
+changed no committed module. Scripts are in
 `scripts/explore/cubesum/frontier/` (§8). They are pure Python, run with `python3 -I`.
 
 Tags used throughout:
@@ -358,3 +360,129 @@ The calibration Lean files are not committed. Regenerate them with `gen.py KIND 
 - `r1 1021 --chunk-lists`
 - `r2 523`
 - `u 523`
+
+## 9. 2026-12-10, phase 2: recommendations 1–3 implemented, re-fit and new frontiers
+
+Everything in this section was built under the same conditions as §4.1: `lake build` under `/usr/bin/time -v`,
+capped unit (8 GB, no swap), one build at a time, imports from a local copy of the import closure. Times are the
+module times lake prints; RSS is the peak of the process. The in-file axiom guards passed in every build. During
+the extension batches (§9.4) the machine also ran point searches on 5 of its 8 cores, so those times are ≈ 10–40%
+high; the calibration rows of §9.2 were built with the machine otherwise idle.
+
+### 9.1 What changed
+
+- **Generators (rec. 1)**, every change behind a flag; the defaults still reproduce the committed files byte for
+  byte (checked: `certM_gen` 383, `certM2_gen` 641, `der_genM` 103 and 499, `der2_gen` 37 and 433, `rvz_u_gen` 37
+  and 433):
+  - `certM_gen.py` / `certM2_gen.py --d6=9` (rate rationals at 10⁹);
+  - `der_genM.py --chunk` (`List Int` literals in 1500-entry chunks joined by `++`), `--frac`, `--k`;
+    `der_gen.plan(p, frac, k)` passes `k` through;
+  - `--fast` in all five generators (below).
+- **Prime coefficients by the character formula (rec. 3)**, `Millennium/BSDCubeApFast.lean` (choice-free):
+  - `TbOKF E tr st pd m`: the check of table entry m + 1. Zero off n ≡ 1 (mod 3); 1 at n = 1; a prime q
+    (trial division `primeF`, fuel 1000) has `a_q = trW (−conj(χ₆(4E)) · (a + bω))` with the primary
+    π = a + bω and w = −a·b⁻¹ mod q supplied as data (`pd`), checked by `N(π) = q`, `π ≡ 2 mod 3`,
+    `w² + w + 1 ≡ 0`, `a + bw ≡ 0 (mod q)`; χ₆ is the fast power-mod `chiK6M`; bad primes give 0; prime powers
+    the Hecke recursion; composites the coprime split recorded in `st`;
+  - `tb_aNF`: `(∀ m < N+1, TbOKF …) → ∀ m < N+1, CF.aN (WXc k) (m+1) = tr.get 0 m`, the conclusion every
+    certificate needs. Its proof goes through `SX.ap_ED` (`BSDSApZ`), `SX.apkZ_change`, `CF.aN_split`,
+    `thetaX_eq_aN` / `thetaG_mod3M` (n ≢ 1 mod 3) and the Hecke recursion;
+  - wrappers with the same conclusions as the committed ones: `cube_certF_apart`, `cube2_certF_apart` (rank 0),
+    `cube_der_apartCF` / `KF` (rank 1), `BSDCubeApFast2.cube_der2_apartF` (Λ″); route T uses `tb_aNF` directly.
+- **Rank-0 head pass in checkpoints**: `goT` (the strict pass reading the tree), `goT_add`, `goT_step`,
+  `CCertM.hhead_of_T`. The generators emit 2000-term chunks `hg…_j` (each its own `decide +kernel`) and a
+  chain; `hheadM` then needs only the end state.
+- **Compact literals**, `Millennium/BSDCubeTreeLit.lean`: term elaborators `btmZ%`, `btmN%`, `btmZ3%`, `listZ%`
+  build the Braun trees / lists from a string as one `Expr`. Finding [M]: with written-out trees half of the
+  module time was spent writing the `.ilean` (info trees of ~10⁵ syntax nodes): `BSDCubeCertF1409` wrote its
+  `.olean` at 3 min and its `.ilean` at 6 min. `noncomputable` alone did not help; the elaborators did.
+- **Split modules (rec. 2)**, `scripts/explore/cubesum/modsplit.py` + `certF_gen.py`: `<M>a` holds the data and
+  every definition, `<M>b`, `<M>c`, … the heavy kernel checks (theorems `…_<j>` proved by `decide +kernel`), grouped
+  to ≤ 240 estimated seconds each (`certF_gen.COST`), and `<M>` the assembly, the certificate and the axiom guards.
+  Parts import only `<M>a`, so the 10-minute limit is now per part.
+  `python3 -I certF_gen.py {r0,r0b,r1,r2,u} p OUTDIR [--parts=N] [--budget=S] [--profile]`.
+- **Generator speed**: `certF_gen.design1_int` is `der_gen.design` with the U/L tables in integer floor/ceil
+  (identical output, checked at 103 and 499). The `Fraction` version is cubic in N0 because of the exact rᵐ
+  (minutes at N0 ≈ 6000); the integer one takes 3 s at 1021.
+
+### 9.2 Calibration, before and after [M]
+
+| file | p | N0 / M | before (§4.1): module, RSS | after: modules (a + b [+ c] + final), RSS | profile after (b parts) |
+|---|---|---|---|---|---|
+| rank 0, `BSDCubeCertF1409` | 1409 | 12 947 | 569 s, 5.77 GB | 12 + 52 + 63 + 14 = **141 s**, **4.49 GB** | table 7 × 2000 entries ≈ 12 s each, head pass 7 × 2000 terms ≈ 3 s each |
+| rank 0, `BSDCube2CertF2963` | 2963 | 15 356 | 715 s, 6.50 GB | 12 + 128 + 14 = **154 s**, **4.49 GB** | table 10.6–13.1 s per 2000, head pass 2.0–3.3 s per 2000 |
+| rank 1, `BSDCubeDerF1021` (frac 0.3, k 10⁴, as §4.1) | 1021 | 6 366 | 389 s, 4.87 GB | 13 + 179 + 17 = **209 s**, **4.74 GB** | table 35 s (was 120), head checkpoints 53 s (83), U/L 73 s (81) |
+| Λ″, `BSDCubeDer2ndF523` | 523 | 3 668 | 438 s, 6.49 GB | 13 + 87 + 13 = **113 s**, **4.29 GB** | table 18 s (was 206), Tabs2 rows 53 s |
+| route T, `BSDRVZUF523` | 523 | 8 150 | 254 s, 4.29 GB | 12 + 71 + 13 = **96 s**, 4.43 GB | table 46 s (was 152), pass 12.5 s |
+
+Intermediate rank-0 steps at 1409 [M]: fast table with written-out trees 360 s / 6.10 GB (table 80 s, ≈ 190 s
+writing the `.ilean`); plus compact literals, one module: 104 s / 5.53 GB. Per-declaration RSS then showed the
+memory carrier: the single-declaration head pass `VF1409` took the process from 3.3 GB to 5.5 GB. With the head
+pass in checkpoints the peak is 4.5 GB at every N0 built (up to 18 421, §9.4). This settles the [E] of §7.
+
+### 9.3 Re-fitted costs [D]
+
+| family | heavy kernel time (split over parts) | per-part peak RSS | imports + overhead per part |
+|---|---|---|---|
+| rank 0 | ≈ 0.0063 s per table entry + 0.0016 s per head term ≈ **0.008·N0** | **4.5 GB, flat** in N0 (12 000–18 400) | ≈ 12 s (data part, 3.3 GB) + 14 s (final) |
+| rank 1 | table ≈ 0.0055·N0 + U/L tables and head checkpoints ≈ 3.1–3.5·10⁻⁶·N0² | 4.7 GB at N0 = 6366 | same |
+| Λ″ | table ≈ 0.005·N0 + Tabs2 rows ≈ 0.0144·N0 | 4.3 GB at 3668 (was 6.49) | same |
+| route T | table ≈ 0.0056·M + pass ≈ 0.0015·M | 4.4 GB at 8150 | same |
+
+The coefficient table is no longer the dominant term in any family: per entry it costs 4.6× less than the theta
+rows at 1409 (6.3 ms against 29 ms) and grows only mildly with n (the q-th power-mod). The remaining quadratic
+terms are the rank-1 U/L tables and head checkpoints (rec. 4, not done).
+
+### 9.4 Extension batches [M]
+
+**Rank 0** (`certF_gen.py r0 / r0b`, D6 = 10⁹, one heavy part each, budget 240 s):
+
+| family | primes built | N0 | heavy part (b) | data part (a) | final | peak RSS |
+|---|---|---|---|---|---|---|
+| p ≡ 5 | 16: 1409, 1427, 1481, 1499, 1553, 1571, 1607, 1697, 1733, 1787, 1823, 1877, 1913, 1931, 1949, 2003 | 11 001 – 18 421 | 80 – 206 s | 12 – 15 s | 11 – 17 s | 4.46 – 4.58 GB |
+| p ≡ 2 | 23: 2207, 2243, 2297, 2333, 2351, 2423, 2441, 2459, 2477, 2531, 2549, 2621, 2657, 2693, 2711, 2729, 2801, 2819, 2837, 2909, 2927, 2963, 2999 | 9 487 – 15 356 | 74 – 120 s | 11 – 13 s | ≈ 13 s | 4.42 – 4.52 GB |
+
+The heavy part fits 0.0078·N0 (idle) to 0.011·N0 (loaded). The Audit bridges `BridgeBSDCubeEF` /
+`BridgeBSDCube2EF` took 249 s / 283 s and 4.7 / 4.8 GB (they import every certificate of the family).
+
+**Rank 1** (`certF_gen.py r1`, frac = 0.05, k = 10⁶, 1 or 2 heavy parts):
+
+| primes built | N0 | heavy parts (b [+ c]) | data / final | peak RSS |
+|---|---|---|---|---|
+| 43: 503, 521, 547, 557, 571, 593, 601, 607, 619, 643, 647, 673, 683, 691, 701, 709, 719, 727, 733, 751, 769, 773, 787, 809, 823, 827, 853, 859, 863, 877, 881, 907, 953, 967, 971, 997, 1021, 1033, 1051, 1069, 1087, 1093, 1097 | 1 476 – 6 270 | 28 s (547) – 180 s (1097) | 12 – 14 s / 13 – 18 s | 3.93 – 4.80 GB |
+
+Fit [D]: heavy ≈ 10 s + 0.0055·N0 + 3.5·10⁻⁶·N0². 607 (L′(1) = 1.42, where the committed frac-0.3 rule had no
+head) built at N0 = 5046 with frac 0.05. Points (`points_r1x.run`, the 3-cover box search): found with B = 4000
+for 36 of the 46 rank-1 primes in (500, 1100), with B = 40 000 for the five inert 557, 647, 773, 809, 881, with B = 12 000 for 571 and 967; **not found** for 661 and 1039 (B = 12 000, ≈ 17 min each) and 1061
+(inert, B = 2·10⁵, 22 min). Those three are left out.
+
+### 9.5 New predicted frontier per family [D]
+
+Limits per part: ≤ 7 GB, ≤ 10 min. With the split every family's time is now total CPU, not a per-module wall.
+
+| family | now proved (Audit) | binding constraint after recs 1–3 | predicted frontier |
+|---|---|---|---|
+| rank 0, p ≡ 5 | every prime < 2010 (`BridgeBSDCubeEF.BSD_cube_provedF`) | none analytic or per module below 5000: RSS 4.5 GB flat, ≈ 0.008·N0 s per prime (N0 ≤ 45 005 below 5000 with D6 = 10⁹, so ≤ 6 min CPU in ≤ 2 parts) | **every p ≡ 5 below 5000** (58 more primes, ≈ 4 CPU-hours) |
+| rank 0, p ≡ 2 | every prime < 3000 (`BridgeBSDCube2EF.BSD_cube2_provedF`) | same | **every p ≡ 2 below 5000** (35 more primes, N0 ≤ 27 234) |
+| rank 0, p ≡ 1, L(1) ≠ 0 | none | **not analytic**: the bridge needs rank E(ℚ) = 0, and descent cannot give it (§9.6) | none without a new rank-0 argument |
+| rank 1 | every p ≡ 4, 7, 8 < 1100 except 661, 1039, 1061 (`BridgeBSDCubeR1Y.BSD_cube_rank1_allF`, 85 primes) | **points** (3-cover box search fails at 661, 1039 with B = 12 000 and at 1061 with B = 2·10⁵); then the loss floor at 1129 (k = 10⁶ needed) and 1489 (hard) | analytic certificates to ≈ 1450 (≈ 10 s + 0.0055·N0 + 3.5·10⁻⁶·N0² per prime, N0 ≈ 9000 at 1450: ≈ 6 min CPU in 2–3 parts); BSD statements limited by points from ≈ 1000 (doc §5 prediction confirmed) |
+| rank 2, Λ″ | 8 primes < 500 (unchanged) | the loss floor (1657, 1801); memory no longer binds (4.3 GB at 523) | ≈ 1650 analytically; 523 and 631 now buildable |
+| rank 2, route T | 8 primes < 500 (unchanged) | CPU only (≈ 0.007·M s, M ≈ X ln(800X²)) | the T_p = 0 certificate for every p ≡ 1 below 5000 (M ≤ 95 500 → ≈ 11 min CPU in parts); rank-2 BSD as a whole stays bounded by Λ″ (≈ 1650) |
+
+New Lean modules of this phase: `BSDCubeTreeLit`, `BSDCubeApFast`, `BSDCubeApFast2`; certificates
+`BSDCubeCertF<p>{a,b,}` (16), `BSDCube2CertF<p>{a,b,}` (23), `BSDCubeDerF<p>{a,b,[c,]}` (43); Audit
+`BridgeBSDCubeEF`, `BridgeBSDCube2EF`, `BridgeBSDCubeR1An3`, `BridgeBSDCubeR1Y`. Scripts: `certF_gen.py`,
+`certF_audit.py`, `r1y_gen.py`, `apfast.py`, `modsplit.py`.
+
+Rank 2 at 523 was not carried to an Audit statement: it needs the Λ″ and route-T certificates (both built here as
+calibration, not committed), the rank-2 points and the RVZFinal-style glue; that is a separate step.
+
+### 9.6 p ≡ 1 (mod 9), L(1) ≠ 0: skipped
+
+The rank-0 bridge `BridgeBSDeL.BSDAt_of_apartE` needs `Module.rank ℤ E(ℚ) = 0`. For p ≡ 2, 5 that comes from
+`BridgeBSDCubeRank.Ecs_rank` (the descent shows E(ℚ) is torsion: `Ecs_two_torsion`). For p ≡ 1 the descent in the
+repo (`img_split2`) has image of order 9 for every such p and so bounds the rank by 2, not 0. At a prime with
+L(1) ≠ 0 the rank is 0, so the gap is a nontrivial Ш[φ]-part (consistent with the measured L(1)/Ω ∈ {9, 36, 81},
+§0): no descent through this isogeny can prove rank 0, at any of the 68 such primes below 5000. Rank 0 there
+needs Coates–Wiles-type input (L(1) ≠ 0 ⇒ E(ℚ) finite for CM curves), which is not formalised (`BSDLedger`). The analytic certificate (L(1) ≠ 0) would build with the rank-0 machinery, but it would prove
+nothing about BSD, so it was not generated.
