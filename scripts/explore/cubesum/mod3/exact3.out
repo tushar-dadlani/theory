@@ -1,0 +1,36 @@
+selftest ok (degrees, leading coefficients, f_n(4 wp(Omega/n)) = 0 for n = 4, 5, 7)
+dynamics_check ok: e' identity on 200 random rationals; f_n | f_n o phi (mod 1000003) for n <= 14, 3 not dividing n
+n=  2: no roots off the 2-torsion
+n=  4: deg Phi=   2  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n=  5: deg Phi=   4  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n=  7: deg Phi=   8  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n=  8: deg Phi=  10  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 10: deg Phi=  16  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 11: deg Phi=  20  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 13: deg Phi=  28  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 14: deg Phi=  32  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 16: deg Phi=  42  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 17: deg Phi=  48  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 19: deg Phi=  60  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 20: deg Phi=  66  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 22: deg Phi=  80  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 23: deg Phi=  88  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 25: deg Phi= 104  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 26: deg Phi= 112  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 28: deg Phi= 130  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 29: deg Phi= 140  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 31: deg Phi= 160  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 32: deg Phi= 170  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 34: deg Phi= 192  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 35: deg Phi= 204  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 37: deg Phi= 228  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 38: deg Phi= 240  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 40: deg Phi= 266  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 41: deg Phi= 280  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 43: deg Phi= 308  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 44: deg Phi= 322  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 46: deg Phi= 352  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 47: deg Phi= 368  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 49: deg Phi= 400  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+n= 50: deg Phi= 416  v3(X^3-16) root valuations ['3/2']  v3(X^3-64): ['1']  OK
+min v3(X^3 - 16) over all roots tested: 3/2
