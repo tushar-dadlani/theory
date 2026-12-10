@@ -847,3 +847,16 @@ p ≡ 2 (mod 9) with 11 ≤ p ≤ 2153 (`BSDCube2CertM*`, 55 primes); rank 1 for
 below 500 (`BSD_cube_rank1_all`, 45 primes); rank 2 at p = 19, 37, 127, 163, 271, 379, 397, 433
 (`BSD_cube_rank2_proved`, route T). `docs/bsd_cube_frontier_model.md` records the error/cost model for
 these certificates and the predicted frontier per family (no Lean changes). No new findings.
+
+### Update (2026-12-10, later): uniform BSD for x³ + y³ = p, p ≡ 5 (mod 9); route T gap
+
+- **`RVZInert.BSD_cube5_all`** (`Audit/RVZInert1–5`, `Millennium/BSDCube5Hecke`): rank-part BSD for x³ + y³ = p at
+  **every** prime p ≡ 5 (mod 9), one unconditional theorem (hypotheses only `IsPrime p`, `p % 9 = 5`; checked by `#print`
+  on main: the witness is `WX (−(27p²+1)/4)`, axioms `[propext, Classical.choice, Quot.sound]`). Proof: route T at an
+  inert prime plus the mod-3 argument of S. Zhang / Kezuka–Li. Supersedes the per-prime certificates for this class.
+- **`RVZGap.lam_cube_gap`**: for every prime p ≡ 1 (mod 9), Λ_p(1) = 0 or |Λ_p(1)| ≥ 3/8; **`RVZCertLen.LZero_iff_head`**:
+  a head of length ≤ p(2 log p + 5) + 1 decides L(E_p, 1) = 0.
+
+BSD status for x³ + y³ = p: rank 0 at every prime p ≡ 5 (mod 9) and every prime p ≡ 2 (mod 9) below 3000; rank 1 at
+every prime p ≡ 4, 7, 8 (mod 9) below 1100 except 661, 1039, 1061; rank 2 at p = 19, 37, 127, 163, 271, 379, 397, 433.
+No new findings.
