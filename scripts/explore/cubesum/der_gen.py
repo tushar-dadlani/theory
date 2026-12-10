@@ -87,14 +87,14 @@ def design(p, N0, k=10000, Dr=10 ** 8, a_all=None):
                 Lw=Lw, Cc=Cc)
 
 
-def plan(p, frac=0.3):
-    """The shortest head (in steps of 0.1 √N) with CcE ≥ frac · I'(1)."""
+def plan(p, frac=0.3, k=10000):
+    """The shortest head (in steps of 0.1 √N) with CcE ≥ frac · I'(1) (ε = 1/(k + 1))."""
     _, I1 = deriv_values(p)
     s = sqrt(conductor(p))
     a_all = an_table(p, int(3 * s) + 5)
     f = 0.5
     while True:
-        d = design(p, int(f * s), a_all=a_all)
+        d = design(p, int(f * s), k=k, a_all=a_all)
         if d["Cc"] >= frac * I1:
             d["I1"] = I1
             T = F(floor(d["Cc"] * 1000), 1000)

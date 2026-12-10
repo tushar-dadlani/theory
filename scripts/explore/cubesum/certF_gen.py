@@ -1,0 +1,188 @@
+"""Fast, split certificates for x³ + y³ = p (docs/bsd_cube_frontier_model.md, 2026-12-10 section).
+
+    python3 -I certF_gen.py KIND p OUTDIR [--d6=E] [--frac=F] [--k=K] [--budget=S] [--parts=N] [--profile]
+                                          [--naive]
+      KIND = r0  (certM_gen  --fast, p ≡ 5 mod 9, module BSDCubeCertF<p>)
+             r0b (certM2_gen --fast, p ≡ 2 mod 9, module BSDCube2CertF<p>)
+             r1  (der_genM   --fast, p ≡ 4, 7, 8 mod 9, module BSDCubeDerF<p>; default --frac=0.05 --k=1000000)
+             r2  (der2_gen   --fast, p ≡ 1 mod 9, Λ'', module BSDCubeDer2ndF<p>)
+             u   (rvz_u_gen  --fast, p ≡ 1 mod 9, route T, module BSDRVZUF<p>)
+
+Every generator runs in its `--fast` mode (the table check `TbOKF` of `BSDCubeApFast`, compact literals of
+`BSDCubeTreeLit`, noncomputable data, rank 0: the head pass in checkpoints). The monolithic text is then split by
+`modsplit.split` into `<M>a` (data), `<M>b`, `<M>c`, … (heavy kernel checks, at most `--budget` estimated seconds
+each, default 240) and `<M>` (assembly and axiom guards). The number of parts follows from the cost estimates
+below (per-block seconds, fitted on the calibration builds of the doc), or is forced with `--parts`.
+
+Coefficients come from frontier/fastan (identical to the generators' own, `fastan.selftest`); `--naive` uses the
+generators' point counts instead. Without `--profile` the files carry no profiler options.
+"""
+import math
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "frontier"))
+sys.path.insert(0, os.path.join(HERE, "..", "rvz"))
+import modsplit  # noqa: E402
+
+# seconds per unit of each heavy block kind (measured: BSDCubeCertF1409 and the rank-1/2/T calibrations)
+COST = {
+    "htb": 0.0065,   # table entries (TbOKF)
+    "hg": 0.0016,    # rank-0 head-pass terms (goT)
+    "tUD": 0.006, "tLD": 0.006,   # rank-1 U/L entries (grow ~ linearly with m; mean)
+    "lwFD": 0.012,   # rank-1 head checkpoint terms
+    "rowD2": 0.02,   # rank-2 Tabs2 rows
+    "gpU": 0.002,    # route-T pass terms
+}
+
+
+def block_cost(b):
+    nm = b["name"] or ""
+    base = re.sub(r"F?\d+(_\d+)?$", "", nm)
+    for key, c in COST.items():
+        if base.startswith(key) or base.startswith("hg"):
+            m = re.search(r"[mi] < (\d+)", b["text"]) or re.search(r"\.tr (\d+) \d+ ", b["text"]) or \
+                re.search(r"\) (\d+) \(", b["text"])
+            n = int(m.group(1)) if m else 1000
+            return (COST["hg"] if base.startswith("hg") else c) * n
+    return 5.0
+
+
+def design1_int(p, N0, k=10000, Dr=10 ** 8, a_all=None):
+    """`der_gen.design` with the same output, the tables U, L by integer floor/ceil instead of `Fraction`s
+    (the exact powers rᵐ make the `Fraction` version cubic in N0: minutes at N0 ≈ 6000)."""
+    import der_gen as g
+    from fractions import Fraction as F
+    N, eL, eH, fL, fH, Ki = g.scale(p)
+    q0 = g.BLO * fL
+    assert 2 * g.bound(q0) <= g.K
+    lo = g.tay(q0, g.K) - g.tm(F(g.bound(q0)), g.K)
+    a = math.ceil(Dr / lo) + 1
+    b = Dr - a - 1
+    assert a + b + 1 == Dr and 1 <= F(a, Dr) * lo
+    x = g.QBU * fH
+    assert 2 * g.bound(x) <= g.K
+    hi = g.tay(x, g.K) + g.tm(F(g.bound(x)), g.K)
+    e0 = F(math.floor(Dr / hi) - 1, Dr)
+    assert e0 * hi <= 1 and e0 >= 0
+    e0n = e0.numerator * (Dr // e0.denominator)   # e0 = e0n / Dr
+    c = g.IQ * eH                                 # Um(m) = c / (m + 1)
+    cn, cd = c.numerator, c.denominator
+    D, M, k1 = g.D, N0, k + 1
+    pa, pe, pd = [1], [1], [1]
+    for _ in range(M + 3):
+        pa.append(pa[-1] * a)
+        pe.append(pe[-1] * e0n)
+        pd.append(pd[-1] * Dr)
+    cdiv = lambda n, d: -((-n) // d)  # noqa: E731
+    U = [0] * (M + 1)
+    L = [0] * (M + 1)
+    U[M] = cdiv(cn * pa[M + 1] * D, cd * (M + 1) * pd[M + 1])
+    for m in range(M - 1, -1, -1):
+        U[m] = U[m + 1] + cdiv(D * pa[m + 1] * (k1 * cd * (m + 1) + cn), (m + 1) ** 2 * k1 * cd * pd[m + 1])
+        L[m] = L[m + 1] + (D * (pe[m + 2] * k1 * cd * (m + 2) - cn * pa[m + 2])) // ((m + 2) ** 2 * k1 * cd * pd[m + 2])
+    A = (a_all or g.an_table(p, N0 + 2))[1:N0 + 2]
+    Um = lambda m: c * F(1, m + 1)  # noqa: E731
+    iLo = lambda m: g.ILO * (eL * F(1, m + 1))  # noqa: E731
+
+    def hd(m):
+        t = A[m]
+        return t * (Um(m) * F(U[m], D)) if t < 0 else t * (iLo(m) * F(L[m], D))
+    Lw = hd(0)
+    for m in range(1, N0 + 1):
+        if A[m] != 0:
+            Lw += hd(m)
+    Kt = F(a + b + 1, b + 1)
+    At = g.BT * (g.IQ * eH) * Um(N0 + 1)
+    Cc = Lw - Kt * At * F(pa[N0 + 2], pd[N0 + 2])
+    return dict(p=p, N=N, eL=eL, eH=eH, fL=fL, fH=fH, Ki=Ki, a=a, b=b, e0=e0, k=k, M=M, N0=N0, U=U, L=L, A=A,
+                Lw=Lw, Cc=Cc)
+
+
+def generate(kind, p, flags):
+    import fastan
+    X = fastan.scaleX(p)
+    naive = "--naive" in flags
+    T = None if naive else fastan.Tables(int(45 * X) + 4 * p + 2000)
+    fl = [a for a in flags if a.startswith("--d6=") or a.startswith("--frac=") or a.startswith("--k=")]
+    if kind in ("r0", "r0b"):
+        import cert_gen
+        g = __import__("certM_gen" if kind == "r0" else "certM2_gen")
+        if T is not None:
+            g.cg.an_table = lambda q, m: T.an(q, m)
+        d6 = [int(a.split("=")[1]) for a in fl if a.startswith("--d6=")]
+        d = g.design(p, D6=10 ** (d6[0] if d6 else 9))
+        d["flags"] = " --fast --d6=" + str(d6[0] if d6 else 9)
+        txt = g.lean_file(d, fast=True)
+        name = f"BSDCubeCertF{p}" if kind == "r0" else f"BSDCube2CertF{p}"
+        info = f"N0={d['N0']} T={d['T']}"
+        del cert_gen
+    elif kind == "r1":
+        import der_gen
+        import der_genM
+        frac = [float(a.split("=")[1]) for a in fl if a.startswith("--frac=")]
+        kk = [int(a.split("=")[1]) for a in fl if a.startswith("--k=")]
+        frac, kk = (frac[0] if frac else 0.05), (kk[0] if kk else 10 ** 6)
+        if T is not None:
+            der_gen.an_table = lambda q, m: T.an(q, m)
+            a = T.an(p, int(30 * X) + 10)
+            _, L1, _, _ = fastan.lam_values(p, a)
+            der_gen.deriv_values = lambda q: (None, L1 / 2)
+        der_gen.design = design1_int  # same output (checked on 103, 499), integer tables
+        d = der_gen.plan(p, frac=frac, k=kk)
+        d["flags"] = f" --fast --frac={frac} --k={kk}"
+        txt = der_genM.lean_file(d, fast=True)
+        name = f"BSDCubeDerF{p}"
+        info = f"N0={d['N0']} Cc={float(d['Cc']):.4f} I1={d['I1']:.4f} T={d['T']}"
+    elif kind == "r2":
+        import der2_gen
+        if T is not None:
+            a = T.an(p, int(16 * X * 2 * math.pi / math.sqrt(27) / p * p) + 10)
+            L0, L1, L2, _ = fastan.lam_values(p, a)
+            der2_gen.an_table = lambda q, m: T.an(q, m)
+            der2_gen.values = lambda q, an=None: dict(I2=L2 / 2, L2=L2 / X, L1=L0 / X)
+        d = der2_gen.plan(p)
+        txt = der2_gen.lean_file(d, fast=True)
+        name = f"BSDCubeDer2ndF{p}"
+        info = f"N0={d['N0']} Cc={float(d['Cc']):.4f} T={d['T']}"
+    elif kind == "u":
+        import rvz_u_gen
+        if T is not None:
+            rvz_u_gen.an_list = lambda q, m: T.an(q, m)
+        sc, an, M = rvz_u_gen.plan(p)
+        txt, inf = rvz_u_gen.lean_file(p, sc, an, M, fast=True)
+        name = f"BSDRVZUF{p}"
+        info = f"M={M} {inf}"
+    else:
+        raise SystemExit("unknown kind")
+    return name, txt, info
+
+
+EXTRA = {"r0": (), "r0b": (), "r1": (), "r2": (), "u": ()}
+
+
+def main():
+    kind, p, outdir = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+    flags = sys.argv[4:]
+    name, txt, info = generate(kind, p, flags)
+    budget = [float(a.split("=")[1]) for a in flags if a.startswith("--budget=")]
+    parts = [int(a.split("=")[1]) for a in flags if a.startswith("--parts=")]
+    extra = ()
+    if kind == "r2":
+        extra = (f"CcD2F{p}_ge",)
+    mods, sinfo = modsplit.split(txt, name, cost=block_cost, budget=budget[0] if budget else 240,
+                                 parts=parts[0] if parts else None, extra=extra)
+    if "--profile" in flags:
+        import gen
+        mods = {k: gen.add_profile(v) for k, v in mods.items()}
+    modsplit.write(mods, outdir)
+    est = ", ".join(f"{x:.0f}" for x in sinfo["est"])
+    print(f"{kind} p={p} {info} -> {name}: {sinfo['parts']} parts (est. s: {est}), "
+          f"{sinfo['heavy']} heavy blocks; modules {' '.join(mods)}")
+
+
+if __name__ == "__main__":
+    main()
