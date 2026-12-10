@@ -1,0 +1,139 @@
+== R0/5: 96 primes; N0/X = ln(K X²/margin) + c, c = 0.592 ± 0.699 (sd), max 3.699
+   smallest margin/X^(1/3) (margin ~ X^(1/3) for rank 0 by BSD, Ω ~ p^(-2/3)):
+     p=    5 margin=     4.2720 X=     4.1 N0=    14 N0/X=  3.39
+     p=   23 margin=    11.8159 X=    19.0 N0=   106 N0/X=  5.57
+     p=  113 margin=    34.1483 X=    93.5 N0=   722 N0/X=  7.73
+     p=  149 margin=    41.0620 X=   123.2 N0=   999 N0/X=  8.11
+     p=  167 margin=    44.3058 X=   138.1 N0=  1141 N0/X=  8.26
+     p=  239 margin=    56.2663 X=   197.7 N0=  1730 N0/X=  8.75
+     p=  257 margin=    59.0571 X=   212.5 N0=  1882 N0/X=  8.85
+     p=  293 margin=    64.4508 X=   242.3 N0=  2189 N0/X=  9.03
+   N0 by p (every 10th prime) and the largest:
+     p=    5 N0=    14 rows=      21 nth=    3
+     p=  257 N0=  1882 rows=   10096 nth=  162
+     p=  563 N0=  3971 rows=   26828 nth=  296
+     p=  977 N0=  7522 rows=   62513 nth=  501
+     p= 1319 N0= 10659 rows=  101390 nth=  678
+     p= 1697 N0= 14338 rows=  150569 nth=  869
+     p= 2039 N0= 17691 rows=  204022 nth= 1052
+     p= 2741 N0= 20201 rows=  245976 nth= 1184
+     p= 3533 N0= 35033 rows=  523205 nth= 1909
+     p= 4001 N0= 43304 rows=  707324 nth= 2312
+     p= 4649 N0= 39684 rows=  624516 nth= 2136
+     p= 4721 N0= 54928 rows=  981257 nth= 2847
+   NO head found (generator rule fails): [2399, 2543, 2633, 2687, 2903, 2957, 3119, 3137, 3191, 3299, 3371, 3677, 4073, 4127, 4289, 4793]
+== R0/2: 109 primes; N0/X = ln(K X²/margin) + c, c = 0.362 ± 0.537 (sd), max 4.561
+   smallest margin/X^(1/3) (margin ~ X^(1/3) for rank 0 by BSD, Ω ~ p^(-2/3)):
+     p=   11 margin=     8.3441 X=     5.3 N0=    17 N0/X=  3.24
+     p=   29 margin=    15.9240 X=    13.8 N0=    64 N0/X=  4.62
+     p=   47 margin=    21.9711 X=    22.4 N0=   118 N0/X=  5.26
+     p=   83 margin=    32.1000 X=    39.6 N0=   240 N0/X=  6.06
+     p=  173 margin=    52.3781 X=    82.6 N0=   582 N0/X=  7.05
+     p=  191 margin=    55.9510 X=    91.2 N0=   655 N0/X=  7.18
+     p=  227 margin=    62.7774 X=   108.4 N0=   804 N0/X=  7.42
+     p=  281 margin=    72.3752 X=   134.2 N0=  1034 N0/X=  7.71
+   N0 by p (every 10th prime) and the largest:
+     p=   11 N0=    17 rows=      30 nth=    4
+     p=  281 N0=  1034 rows=    4519 nth=   99
+     p=  659 N0=  2792 rows=   16598 nth=  220
+     p= 1091 N0=  4244 rows=   29351 nth=  313
+     p= 1487 N0=  5088 rows=   37094 nth=  362
+     p= 2027 N0= 10328 rows=   97126 nth=  660
+     p= 2423 N0= 12597 rows=  127296 nth=  782
+     p= 2729 N0= 12331 rows=  122652 nth=  764
+     p= 3323 N0= 18890 rows=  223354 nth= 1114
+     p= 3863 N0= 22376 rows=  282725 nth= 1293
+     p= 4457 N0= 33712 rows=  497098 nth= 1848
+     p= 4457 N0= 33712 rows=  497098 nth= 1848
+   NO head found (generator rule fails): [4349, 4637, 4673, 4871]
+== R0/1: 68 primes; N0/X = ln(K X²/margin) + c, c = 0.339 ± 0.220 (sd), max 0.963
+   smallest margin/X^(1/3) (margin ~ X^(1/3) for rank 0 by BSD, Ω ~ p^(-2/3)):
+     p=   73 margin=   229.6717 X=    60.4 N0=   298 N0/X=  4.94
+     p=  109 margin=   300.0382 X=    90.1 N0=   494 N0/X=  5.48
+     p=  181 margin=   420.7376 X=   149.7 N0=   922 N0/X=  6.16
+     p=  199 margin=   448.1888 X=   164.6 N0=  1035 N0/X=  6.29
+     p=  307 margin=   598.3903 X=   253.9 N0=  1744 N0/X=  6.87
+     p=  487 margin=   813.9135 X=   402.7 N0=  3020 N0/X=  7.50
+     p=  541 margin=   873.0192 X=   447.4 N0=  3418 N0/X=  7.64
+     p=  577 margin=   911.3310 X=   477.2 N0=  3689 N0/X=  7.73
+   N0 by p (every 10th prime) and the largest:
+     p=   73 N0=   298 rows=     905 nth=   37
+     p=  541 N0=  3418 rows=   21365 nth=  257
+     p=  991 N0=  5789 rows=   44089 nth=  403
+     p= 1423 N0= 10604 rows=  100197 nth=  673
+     p= 1999 N0= 13294 rows=  137274 nth=  820
+     p= 2251 N0= 15295 rows=  165177 nth=  921
+     p= 2521 N0= 20572 rows=  251914 nth= 1202
+     p= 2971 N0= 21237 rows=  262606 nth= 1234
+     p= 3511 N0= 30515 rows=  431732 nth= 1690
+     p= 3853 N0= 34167 rows=  506464 nth= 1870
+     p= 4483 N0= 34522 rows=  514595 nth= 1889
+     p= 4969 N0= 46475 rows=  775349 nth= 2451
+     p= 4969 N0= 46475 rows=  775349 nth= 2451
+== R1: 314 primes; N0/X = ln(K X²/margin) + c, c = -0.803 ± 0.534 (sd), max 5.684
+   smallest margin/X^(1/3) (margin ~ X^(1/3) for rank 0 by BSD, Ω ~ p^(-2/3)):
+     p=    7 margin=     5.5206 X=     3.3 N0=    12 N0/X=  3.59 floor=0.615
+     p=   13 margin=    31.7520 X=    10.8 N0=    47 N0/X=  4.37 floor=0.707
+     p=   17 margin=    55.8494 X=    14.1 N0=    61 N0/X=  4.34 floor=0.756
+     p=   61 margin=    72.0671 X=    29.1 N0=   164 N0/X=  5.63 floor=0.577
+     p=   43 margin=    69.3941 X=    20.5 N0=    90 N0/X=  4.38 floor=0.713
+     p=  139 margin=   219.2507 X=   115.0 N0=   866 N0/X=  7.53 floor=0.426
+     p=   79 margin=   160.1809 X=    37.7 N0=   189 N0/X=  5.01 floor=0.747
+     p=   31 margin=   142.6363 X=    25.6 N0=   112 N0/X=  4.37 floor=0.812
+   smallest loss floor Cc(∞)/I (the generator can only certify if floor > target 0.3 / 0.05):
+     p= 2749 floor=0.300 margin=5498.39 sab/margin=18.1
+     p= 2833 floor=0.329 margin=3003.82 sab/margin=14.7
+     p= 1699 floor=0.358 margin=1733.41 sab/margin=11.8
+     p= 2879 floor=0.384 margin=6506.19 sab/margin=14.0
+     p= 4801 floor=0.401 margin=12476.49 sab/margin=13.7
+     p= 1987 floor=0.419 margin=2098.56 sab/margin=10.2
+   N0 by p (every 10th prime) and the largest:
+     p=    7 N0=    12 rows=      21 nth=    3
+     p=  337 N0=  1575 rows=    7594 nth=  136
+     p=  727 N0=  2180 rows=   11877 nth=  179
+     p= 1201 N0=  6240 rows=   48753 nth=  429
+     p= 1637 N0= 10207 rows=   95953 nth=  655
+     p= 2137 N0= 13325 rows=  137808 nth=  822
+     p= 2789 N0= 17390 rows=  198825 nth= 1035
+     p= 3301 N0=  9902 rows=   92476 nth=  640
+     p= 3823 N0= 13762 rows=  143997 nth=  845
+     p= 4363 N0= 18324 rows=  215802 nth= 1090
+     p= 4931 N0= 30746 rows=  436987 nth= 1703
+     p= 4801 N0= 42409 rows=  687244 nth= 2270
+   NO head found (generator rule fails): [607, 1129, 1489, 2203, 2213, 2347, 2357, 2389, 2609, 3527, 3571, 3779, 4153, 4219, 4621, 4723, 4751, 4787, 4993]
+== R2: 33 primes; N0/X = ln(K X²/margin) + c, c = 3.390 ± 0.915 (sd), max 6.354
+   smallest margin/X^(1/3) (margin ~ X^(1/3) for rank 0 by BSD, Ω ~ p^(-2/3)):
+     p=   19 margin=   149.6885 X=    15.7 N0=   148 N0/X=  9.42 floor=0.220
+     p=   37 margin=   417.9809 X=    30.6 N0=   269 N0/X=  8.79 floor=0.309
+     p=  163 margin=  2372.7130 X=   134.8 N0=  1312 N0/X=  9.73 floor=0.196
+     p=  127 margin=  2772.9727 X=   105.0 N0=   857 N0/X=  8.16 floor=0.531
+     p=  271 margin=  7086.0468 X=   224.1 N0=  1830 N0/X=  8.17 floor=0.512
+     p=  397 margin=  9114.1992 X=   328.3 N0=  2991 N0/X=  9.11 floor=0.381
+     p=  379 margin= 10634.3558 X=   313.4 N0=  2560 N0/X=  8.17 floor=0.538
+     p=  433 margin= 11811.2981 X=   358.1 N0=  3037 N0/X=  8.48 floor=0.505
+   smallest loss floor Cc(∞)/I (the generator can only certify if floor > target 0.3 / 0.05):
+     p= 2557 floor=0.153 margin=67725.79 sab/margin=1.3
+     p=  163 floor=0.196 margin=2372.71 sab/margin=0.7
+     p=  919 floor=0.205 margin=19716.31 sab/margin=1.1
+     p= 2539 floor=0.215 margin=72528.81 sab/margin=1.2
+     p=   19 floor=0.220 margin=149.69 sab/margin=0.5
+     p= 2791 floor=0.230 margin=85752.94 sab/margin=1.2
+   N0 by p (every 10th prime) and the largest:
+     p=   19 N0=   148 rows=     359 nth=   21 MU=200
+     p=  163 N0=  1312 rows=    6099 nth=  119 MU=2250
+     p=  397 N0=  2991 rows=   17836 nth=  230 MU=6000
+     p=  631 N0=  4426 rows=   30567 nth=  321 MU=10050
+     p=  919 N0=  7879 rows=   66766 nth=  522 MU=15200
+     p= 1171 N0=  8822 rows=   78389 nth=  577 MU=19800
+     p= 1567 N0= 12620 rows=  128073 nth=  785 MU=27250
+     p= 2539 N0= 21768 rows=  272090 nth= 1262 MU=46200
+     p= 2791 N0= 23929 rows=  309465 nth= 1369 MU=51200
+     p= 3547 N0= 25803 rows=  342975 nth= 1461 MU=66450
+     p= 4231 N0= 29679 rows=  416105 nth= 1651 MU=80500
+     p= 4951 N0= 42448 rows=  687719 nth= 2271 MU=95500
+   NO head found (generator rule fails): [1657, 1801, 2269, 3313, 3907, 3943, 4177, 4933]
+errors: [(2399, "RuntimeError('head too long')"), (2543, "RuntimeError('head too long')"), (2633, "RuntimeError('head too long')"), (2687, "RuntimeError('head too long')"), (2903, "RuntimeError('head too long')"), (2957, "RuntimeError('head too long')"), (3119, "RuntimeError('head too long')"), (3137, "RuntimeError('head too long')"), (3191, "RuntimeError('head too long')"), (3299, "RuntimeError('head too long')")]
+p ≡ 1 (mod 9): 41 rank-2 (|Λ(1)| < θ/2) and 68 rank-0 primes below 5000
+  rank 2: 19 37 127 163 271 379 397 433 523 631 829 883 919 937 1063 1171 1459 1531 1567 1621 1657 1801 2089 2269 2539 2557 2647 2791 3169 3313 3457 3547 3691 3709 3907 3943 4177 4231 4447 4933 4951
+  min |Λ(1)| over the rank-0 ones: (229.67171610973327, 73)
+  max |Λ(1)| over the rank-2 ones: (1.2104034746723489e-11, 3907)

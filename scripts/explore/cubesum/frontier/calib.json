@@ -1,0 +1,23 @@
+[
+{"kind": "r0", "p": 1409, "d6": 9, "N0": 12947, "rows": 132514, "module_s": 569, "wall_s": 591.0, "rss_kb": 5766464,
+ "parts": {"table": 376.1, "head": 23.1, "lint_trees": 22.9},
+ "dominant": "theta-row table htbM_* 376 s (66%), head pass VM 23 s, tree-literal linting 23 s",
+ "log": "/var/tmp/agM_logs/b1409.log"},
+{"kind": "r0b", "p": 2963, "d6": 9, "N0": 15356, "rows": 166604, "module_s": 715, "wall_s": 730.7, "rss_kb": 6495264,
+ "parts": {"table": 452.5, "head": 30.2, "lint_trees": 28.8},
+ "dominant": "theta-row table htbKM_* 453 s (63%), head pass VKM 30 s, tree-literal linting 29 s",
+ "log": "/var/tmp/agM_logs/b2963.log"},
+{"kind": "r1", "p": 1021, "N0": 6366, "rows": 50221, "module_s": 389, "wall_s": 402.2, "rss_kb": 4865976,
+ "parts": {"table": 119.7, "checkpoints": 82.7, "UL_tables": 81.1, "lint_trees": 11.4},
+ "dominant": "theta rows htbD_* 120 s (31%), head checkpoints lwFD_* 83 s, U/L tables tUD/tLD 81 s (both grow linearly per chunk: quadratic in N0)",
+ "note": "first attempt (der_genM output as is) died after 48 s: 'Stack overflow detected' elaborating the 6367-entry List Int literals UD/LD; built after splitting them into 1500-entry chunks joined by ++ (gen.py --chunk-lists)",
+ "log": "/var/tmp/agM_logs/b1021c.log"},
+{"kind": "r2", "p": 523, "N0": 3668, "rows": 23976, "module_s": 438, "wall_s": 454.8, "rss_kb": 6493216,
+ "parts": {"table": 206.2, "Tabs2_rows": 61.9, "final": 4.4, "lint_trees": 40},
+ "dominant": "coefficient table htbD2_* 206 s (47%, 21 s per 400-entry chunk), Tabs2 row checks 62 s, tree linting ~40 s",
+ "log": "/var/tmp/agM_logs/b523.log"},
+{"kind": "u", "p": 523, "N0": 8150, "rows": 69242, "module_s": 254, "wall_s": 266.4, "rss_kb": 4289244,
+ "parts": {"table": 151.5, "pass": 15.2},
+ "dominant": "theta-row table htbU_* 152 s (60%), head pass gpU_* 15 s (N0 here = the route-T head M)",
+ "log": "/var/tmp/agM_logs/bU523.log"}
+]

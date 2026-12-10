@@ -1,0 +1,127 @@
+== Fits (MEASURED → DERIVED)
+rank 0 time   t ≈ 0.0070·N0 + 0.00379·rows   (rms 39 s, 19 builds; forms with an intercept, rows only or N0 only fit equally, rms 38–40 s)
+rank 0 memory m ≈ 3.19 GB + 0.205 MB·N0         (rms 0.08 GB)
+rank 1 time   t ≈ 106 s + 0.00238·rows + 4.04e-06·N0²   (profile of p = 1021; predicts 22/33 committed builds above their parallel-build upper bound)
+rank 1 memory m ≈ 3.27 GB + 0.251 MB·N0  (p = 1021 and the README's 4.0 GB at N0 = 2911)
+rank 2 Λ″ time   t ≈ 0.119·N0 + 0 s;  memory m ≈ 3.04 GB + 0.940 MB·N0  (time: p = 523 through 0; memory: p = 433 README ≤ 5.9 GB and p = 523)
+route-T M4    t ≈ 0.0311·M + 8 s   (rms 5 s, 9 builds)
+route-T M4 memory at M = 8150: 4.29 GB
+
+== First prime over each constraint, below 5000 (frontier = the smallest of them)
+  rank 0, p ≡ 5 (mod 9), committed generator (D6 = 10⁶): {'time>600s': 1373, 'RSS>7GB': 1733, 'no head': 2399}
+  rank 0, p ≡ 5 (mod 9), D6 = 10⁹:                      {'time>600s': 1427, 'RSS>7GB': 2273}
+  rank 0, p ≡ 2 (mod 9), committed generator (D6 = 10⁶): {'time>600s': 2549, 'RSS>7GB': 3323, 'no head': 4349}
+  rank 0, p ≡ 2 (mod 9), D6 = 10⁹:                      {'time>600s': 2693, 'RSS>7GB': 3701}
+  rank 0, p ≡ 1 (mod 9), committed generator (D6 = 10⁶): {'time>600s': 1783, 'RSS>7GB': 2503}
+  rank 0, p ≡ 1 (mod 9), D6 = 10⁹:                      {'time>600s': 1783, 'RSS>7GB': 2503}
+  rank 1, committed der_genM (frac 0.3, k = 10⁴):    {'points: log|γ|>ln3000': 431, 'List literal > 2912 (stack, unless chunked)': 503, 'no head': 607, 'points: log|γ|>ln1e6': 1039, 'time>600s': 1223, 'RSS>7GB': 2141}
+  rank 1, frac 0.05, k = 10⁶, chunked lists:       {'no head': 1129, 'time>600s': 1367, 'RSS>7GB': 2213}
+  rank 2 Λ″ (der2_gen, frac 0.05):                 {'RSS>7GB': 631, 'time>600s': 829, 'no head (floor<0.05)': 1657}
+  rank 2 route-T M4 (rvz_u_gen):                   {'time>600s': 1171}
+
+== Calibration builds (MEASURED)
+  r0   p= 1409 N0= 12947 rows= 132514: module 569 s, wall 591.0 s, peak RSS 5.77 GB — theta-row table htbM_* 376 s (66%), head pass VM 23 s, tree-literal linting 23 s
+  r0b  p= 2963 N0= 15356 rows= 166604: module 715 s, wall 730.7 s, peak RSS 6.50 GB — theta-row table htbKM_* 453 s (63%), head pass VKM 30 s, tree-literal linting 29 s
+  r1   p= 1021 N0=  6366 rows=  50221: module 389 s, wall 402.2 s, peak RSS 4.87 GB — theta rows htbD_* 120 s (31%), head checkpoints lwFD_* 83 s, U/L tables tUD/tLD 81 s (both grow linearly per chunk: quadratic in N0)
+  r2   p=  523 N0=  3668 rows=  23976: module 438 s, wall 454.8 s, peak RSS 6.49 GB — coefficient table htbD2_* 206 s (47%, 21 s per 400-entry chunk), Tabs2 row checks 62 s, tree linting ~40 s
+  u    p=  523 N0=  8150 rows=  69242: module 254 s, wall 266.4 s, peak RSS 4.29 GB — theta-row table htbU_* 152 s (60%), head pass gpU_* 15 s (N0 here = the route-T head M)
+
+== Predicted cost per prime (DERIVED), every ~8th prime of each family
+  rank0 p≡5 p=    5 N0(D6=1e9)=    14 t=      0 s RSS= 3.19 GB
+  rank0 p≡5 p=  239 N0(D6=1e9)=  1725 t=     45 s RSS= 3.54 GB
+  rank0 p≡5 p=  491 N0(D6=1e9)=  2807 t=     84 s RSS= 3.76 GB
+  rank0 p≡5 p=  797 N0(D6=1e9)=  6817 t=    257 s RSS= 4.59 GB
+  rank0 p≡5 p= 1193 N0(D6=1e9)=  7991 t=    313 s RSS= 4.83 GB
+  rank0 p≡5 p= 1481 N0(D6=1e9)= 11977 t=    535 s RSS= 5.65 GB
+  rank0 p≡5 p= 1823 N0(D6=1e9)= 17274 t=    866 s RSS= 6.73 GB
+  rank0 p≡5 p= 2129 N0(D6=1e9)= 18070 t=    926 s RSS= 6.90 GB
+  rank0 p≡5 p= 2579 N0(D6=1e9)= 17081 t=    854 s RSS= 6.69 GB
+  rank0 p≡5 p= 3011 N0(D6=1e9)= 26711 t=   1548 s RSS= 8.67 GB
+  rank0 p≡5 p= 3389 N0(D6=1e9)= 30512 t=   1851 s RSS= 9.45 GB
+  rank0 p≡5 p= 3803 N0(D6=1e9)= 34733 t=   2210 s RSS=10.31 GB
+  rank0 p≡5 p= 4091 N0(D6=1e9)= 37692 t=   2474 s RSS=10.92 GB
+  rank0 p≡5 p= 4523 N0(D6=1e9)= 42165 t=   2873 s RSS=11.84 GB
+  rank0 p≡2 p=   11 N0(D6=1e9)=    17 t=      0 s RSS= 3.19 GB
+  rank0 p≡2 p=  227 N0(D6=1e9)=   803 t=     18 s RSS= 3.35 GB
+  rank0 p≡2 p=  479 N0(D6=1e9)=  1924 t=     52 s RSS= 3.58 GB
+  rank0 p≡2 p=  857 N0(D6=1e9)=  2625 t=     75 s RSS= 3.73 GB
+  rank0 p≡2 p= 1163 N0(D6=1e9)=  5330 t=    186 s RSS= 4.28 GB
+  rank0 p≡2 p= 1487 N0(D6=1e9)=  5076 t=    176 s RSS= 4.23 GB
+  rank0 p≡2 p= 1901 N0(D6=1e9)=  6787 t=    256 s RSS= 4.58 GB
+  rank0 p≡2 p= 2243 N0(D6=1e9)=  9732 t=    409 s RSS= 5.19 GB
+  rank0 p≡2 p= 2531 N0(D6=1e9)= 11177 t=    489 s RSS= 5.48 GB
+  rank0 p≡2 p= 2819 N0(D6=1e9)= 14518 t=    685 s RSS= 6.17 GB
+  rank0 p≡2 p= 3323 N0(D6=1e9)= 17467 t=    883 s RSS= 6.77 GB
+  rank0 p≡2 p= 3701 N0(D6=1e9)= 19709 t=   1038 s RSS= 7.23 GB
+  rank0 p≡2 p= 4133 N0(D6=1e9)= 16803 t=    833 s RSS= 6.64 GB
+  rank0 p≡2 p= 4583 N0(D6=1e9)= 25033 t=   1422 s RSS= 8.32 GB
+  rank0 p≡2 p= 4943 N0(D6=1e9)= 27234 t=   1583 s RSS= 8.78 GB
+  rank1 p=    7 N0(s1)=    10 t=    106 s RSS= 3.27 GB  Q=2
+  rank1 p=  103 N0(s1)=   428 t=    110 s RSS= 3.38 GB  Q=13
+  rank1 p=  241 N0(s1)=   578 t=    112 s RSS= 3.42 GB  Q=23
+  rank1 p=  409 N0(s1)=  1912 t=    144 s RSS= 3.75 GB  Q=34
+  rank1 p=  557 N0(s1)=  2604 t=    168 s RSS= 3.92 GB  Q=54
+  rank1 p=  701 N0(s1)=  3642 t=    216 s RSS= 4.18 GB  Q=43
+  rank1 p=  853 N0(s1)=  2303 t=    158 s RSS= 3.85 GB  Q=46
+  rank1 p= 1039 N0(s1)=  4858 t=    283 s RSS= 4.49 GB  Q=93
+  rank1 p= 1213 N0(s1)=  3638 t=    216 s RSS= 4.18 GB  Q=36
+  rank1 p= 1381 N0(s1)=  9328 t=    659 s RSS= 5.61 GB  Q=19
+  rank1 p= 1579 N0(s1)=  9025 t=    627 s RSS= 5.53 GB  Q=71
+  rank1 p= 1723 N0(s1)= 10743 t=    816 s RSS= 5.96 GB  Q=38
+  rank1 p= 1907 N0(s1)= 10899 t=    835 s RSS= 6.00 GB  Q=70
+  rank1 p= 2113 N0(s1)=  8240 t=    548 s RSS= 5.34 GB  Q=17
+  rank1 p= 2339 N0(s1)= 13369 t=   1158 s RSS= 6.62 GB  Q=106
+  rank1 p= 2591 N0(s1)= 16155 t=   1588 s RSS= 7.32 GB  Q=44
+  rank1 p= 2749 N0(s1)= 19997 t=   2298 s RSS= 8.28 GB  Q=19
+  rank1 p= 2887 N0(s1)=  8660 t=    590 s RSS= 5.44 GB  Q=124
+  rank1 p= 3163 N0(s1)= 21366 t=   2581 s RSS= 8.63 GB  Q=35
+  rank1 p= 3319 N0(s1)= 12944 t=   1099 s RSS= 6.51 GB  Q=27
+  rank1 p= 3517 N0(s1)= 11606 t=    921 s RSS= 6.18 GB  Q=119
+  rank1 p= 3697 N0(s1)= 13309 t=   1150 s RSS= 6.61 GB  Q=44
+  rank1 p= 3877 N0(s1)= 15120 t=   1416 s RSS= 7.06 GB  Q=30
+  rank1 p= 4099 N0(s1)= 23428 t=   3036 s RSS= 9.14 GB  Q=164
+  rank1 p= 4273 N0(s1)= 12818 t=   1081 s RSS= 6.48 GB  Q=167
+  rank1 p= 4481 N0(s1)= 27940 t=   4168 s RSS=10.27 GB  Q=89
+  rank1 p= 4651 N0(s1)= 13952 t=   1241 s RSS= 6.77 GB  Q=204
+  rank1 p= 4831 N0(s1)= 15942 t=   1553 s RSS= 7.27 GB  Q=108
+  rank2 p=   19 N0=148 t(Λ″)=     18 s RSS= 3.18 GB  M4 head 200 t=    15 s
+  rank2 p=   37 N0=269 t(Λ″)=     32 s RSS= 3.30 GB  M4 head 450 t=    22 s
+  rank2 p=  127 N0=857 t(Λ″)=    102 s RSS= 3.85 GB  M4 head 1700 t=    61 s
+  rank2 p=  163 N0=1312 t(Λ″)=    157 s RSS= 4.28 GB  M4 head 2250 t=    78 s
+  rank2 p=  271 N0=1830 t(Λ″)=    219 s RSS= 4.77 GB  M4 head 3950 t=   131 s
+  rank2 p=  379 N0=2560 t(Λ″)=    306 s RSS= 5.45 GB  M4 head 5700 t=   186 s
+  rank2 p=  397 N0=2991 t(Λ″)=    357 s RSS= 5.86 GB  M4 head 6000 t=   195 s
+  rank2 p=  433 N0=3037 t(Λ″)=    363 s RSS= 5.90 GB  M4 head 6650 t=   215 s
+  rank2 p=  523 N0=3668 t(Λ″)=    438 s RSS= 6.49 GB  M4 head 8150 t=   262 s
+  rank2 p=  631 N0=4426 t(Λ″)=    529 s RSS= 7.21 GB  M4 head 10050 t=   321 s
+  rank2 p=  829 N0=5599 t(Λ″)=    669 s RSS= 8.31 GB  M4 head 13550 t=   430 s
+  rank2 p=  883 N0=5964 t(Λ″)=    712 s RSS= 8.65 GB  M4 head 14550 t=   461 s
+  rank2 p=  919 N0=7879 t(Λ″)=    941 s RSS=10.45 GB  M4 head 15200 t=   481 s
+  rank2 p=  937 N0=6329 t(Λ″)=    756 s RSS= 8.99 GB  M4 head 15500 t=   490 s
+  rank2 p= 1063 N0=7180 t(Λ″)=    857 s RSS= 9.79 GB  M4 head 17800 t=   562 s
+  rank2 p= 1171 N0=8822 t(Λ″)=   1053 s RSS=11.34 GB  M4 head 19800 t=   624 s
+  rank2 p= 1459 N0=9855 t(Λ″)=   1177 s RSS=12.31 GB  M4 head 25200 t=   792 s
+  rank2 p= 1531 N0=11535 t(Λ″)=   1377 s RSS=13.89 GB  M4 head 26600 t=   835 s
+  rank2 p= 1567 N0=12620 t(Λ″)=   1507 s RSS=14.91 GB  M4 head 27250 t=   856 s
+  rank2 p= 1621 N0=10949 t(Λ″)=   1307 s RSS=13.34 GB  M4 head 28300 t=   888 s
+  rank2 p= 1657 N0=None t(Λ″)=    nan s RSS=  nan GB  M4 head 29000 t=   910 s
+  rank2 p= 1801 N0=None t(Λ″)=    nan s RSS=  nan GB  M4 head 31750 t=   995 s
+  rank2 p= 2089 N0=15196 t(Λ″)=   1815 s RSS=17.33 GB  M4 head 37350 t=  1170 s
+  rank2 p= 2269 N0=None t(Λ″)=    nan s RSS=  nan GB  M4 head 40850 t=  1278 s
+  rank2 p= 2539 N0=21768 t(Λ″)=   2599 s RSS=23.51 GB  M4 head 46200 t=  1445 s
+  rank2 p= 2557 N0=23251 t(Λ″)=   2776 s RSS=24.90 GB  M4 head 46550 t=  1456 s
+  rank2 p= 2647 N0=19255 t(Λ″)=   2299 s RSS=21.15 GB  M4 head 48350 t=  1511 s
+  rank2 p= 2791 N0=23929 t(Λ″)=   2857 s RSS=25.54 GB  M4 head 51200 t=  1600 s
+  rank2 p= 3169 N0=23876 t(Λ″)=   2851 s RSS=25.49 GB  M4 head 58800 t=  1836 s
+  rank2 p= 3313 N0=None t(Λ″)=    nan s RSS=  nan GB  M4 head 61700 t=  1926 s
+  rank2 p= 3457 N0=25148 t(Λ″)=   3003 s RSS=26.69 GB  M4 head 64650 t=  2018 s
+  rank2 p= 3547 N0=25803 t(Λ″)=   3081 s RSS=27.30 GB  M4 head 66450 t=  2074 s
+  rank2 p= 3691 N0=26850 t(Λ″)=   3206 s RSS=28.29 GB  M4 head 69400 t=  2166 s
+  rank2 p= 3709 N0=27945 t(Λ″)=   3337 s RSS=29.32 GB  M4 head 69800 t=  2178 s
+  rank2 p= 3907 N0=None t(Λ″)=    nan s RSS=  nan GB  M4 head 73850 t=  2304 s
+  rank2 p= 3943 N0=None t(Λ″)=    nan s RSS=  nan GB  M4 head 74600 t=  2327 s
+  rank2 p= 4177 N0=None t(Λ″)=    nan s RSS=  nan GB  M4 head 79400 t=  2477 s
+  rank2 p= 4231 N0=29679 t(Λ″)=   3544 s RSS=30.95 GB  M4 head 80500 t=  2511 s
+  rank2 p= 4447 N0=35816 t(Λ″)=   4277 s RSS=36.72 GB  M4 head 85000 t=  2651 s
+  rank2 p= 4933 N0=None t(Λ″)=    nan s RSS=  nan GB  M4 head 95150 t=  2966 s
+  rank2 p= 4951 N0=42448 t(Λ″)=   5069 s RSS=42.95 GB  M4 head 95500 t=  2977 s

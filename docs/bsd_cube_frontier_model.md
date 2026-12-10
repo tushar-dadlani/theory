@@ -1,0 +1,360 @@
+# Error and cost model for the analytic BSD certificates of `x³ + y³ = p`
+
+**Status (2026-12-10):** phase 1 (model + calibration). Nothing here changes a committed module. Scripts are in
+`scripts/explore/cubesum/frontier/` (§8). They are pure Python, run with `python3 -I`.
+
+Tags used throughout:
+- **[M]** measured: computed from the coefficients, or read from a build log;
+- **[D]** derived: a formula or fit built from [M] data;
+- **[E]** estimate: not probed.
+
+**Correction to the brief.** The p ≡ 2 (mod 9) rank-0 frontier on main is **2153**, not 400
+(`BSDCube2CertM{641,…,2153}`, `Audit/BridgeBSDCube2E2`, 55 primes). The audit doc's last status line still says 400.
+
+## 0. Summary
+
+| family | on main | binding constraint (first prime where it fails) | predicted frontier |
+|---|---|---|---|
+| rank 0, p ≡ 5 (mod 9) | < 1400 | **module time** (table rows); 1409 measured at 569 s | committed generator ≈ 1420; with `D6 = 10⁹` still ≈ 1420 (time), but no longer stuck at 2399 |
+| rank 0, p ≡ 2 (mod 9) | ≤ 2153 | **module time**; 2963 measured at 715 s | ≈ 2690 with the current machinery (`D6 = 10⁹`) |
+| rank 0, p ≡ 1 (mod 9), L(1) ≠ 0 | none | module time | ≈ 1780 (68 such primes below 5000, none certified yet) |
+| rank 1, p ≡ 4, 7, 8 (mod 9) | < 500 | three limits close together: the List-literal stack limit (N0 > 2912, **first at p = 503**), the loss floor (generator rule fails at **607**; hard at **1129**), the point search (**≈ 1040**) | ≈ 600 as is; ≈ 1100 with generator-only fixes; beyond that, see §6 |
+| rank 2, p ≡ 1 (mod 9), Λ″ | 8 primes < 500 | **memory per process** of `der2_gen` files (0.94 MB per head term): 523 measured at 6.49 GB; 631 predicted 7.2 GB | 523 (next: 631 is borderline) |
+| rank 2, route T (M4) | 8 primes < 500 | module time, 0.031 s per head term | ≈ 1170 |
+
+Main findings:
+1. **Margins are never near zero at rank 0, and they are quantised [M].** L(1)/Ω = c·Ш exactly, for every rank-0
+   prime below 5000:
+   - p ≡ 5: c·Ш ∈ {1, 4, 16, 25, 49, 64};
+   - p ≡ 2: c·Ш ∈ {2, 8, 32, 50};
+   - p ≡ 1: c·Ш ∈ {9, 36, 81}.
+
+   The margin enters N0 only through `ln(1/Λ(1))`. The head length follows a closed form to ±0.02·X (§2.1).
+2. **For rank 1 and rank 2 the binding analytic quantity is L^{(r)}(1) itself, not the tail.** The
+   telescoped Tₘ tables (a first-order Riemann bound on the grid λₘ = (m+1)/X) lose a fixed amount:
+   - rank 1: ≈ 0.74·X absolute;
+   - rank 2: ≈ 1.7·X ln X.
+
+   So a certificate exists only if L′(1) ≳ 1.5, or L″(1) ≳ 3.4·ln X [D, fitted on all primes]. A longer head
+   cannot help. This fails at 6 rank-1 primes and 8 rank-2 primes below 5000. The first ones are
+   **p = 1129, 1489 (rank 1)** and **p = 1657, 1801 (rank 2)**.
+3. **Generator-only bugs/limits found** (no Lean change needed, both checked by a build):
+   - the rank-0 rate rounding `D6 = 10⁶` makes the head diverge for X ≳ 2000 (no head at 16 + 4 primes);
+     `D6 = 10⁹` fixes it and shortens heads by 4–25% (`BSDCubeCertM1409`, `BSDCube2CertM2963` built with it);
+   - `der_genM` emits U/L tables as `List Int` literals. At 6367 entries the elaborator dies with
+     *Stack overflow* (`BSDCubeDer1021`, first attempt). Splitting the literal into 1500-entry chunks joined by
+     `++` builds (389 s, 4.87 GB).
+4. **Cost [M]: the theta-row coefficient table dominates every family** (47–66% of module time). The second
+   term differs by family:
+   - rank 0: the one-declaration head pass and tree linting;
+   - rank 1: two quadratic terms, the exact powers rᵐ in the U/L tables and the list `drop`s in the head
+     checkpoints;
+   - rank 2: the Tabs2 row checks, with peak memory growing 0.94 MB per head term.
+5. **Non-analytic limits [D]:**
+   - descent is uniform in p for all three families (`img_inert`, `img_split`, `img_split2`), so it never binds;
+   - rank 1: the generator height ĥ = L′(1)/(Ω·c·Ш) with c·Ш ∈ {3, 6, 12} [M]. It reaches 27 by p ≈ 1000 and
+     87 by p ≈ 5000, so the 3-cover box search becomes infeasible from p ≈ 1040;
+   - rank 2: points have ĥ ≲ 12 up to 5000, so they never bind;
+   - the mod-ℓ T_p = 0 certificate cannot replace M4 at scale: it costs about p² point operations per ℓ, against
+     ≈ p log p for M4.
+
+## 1. Normalisation and families
+
+`E_p : x³ + y³ = p`, minimal model `y² + y = x³ + k`, `4k + 1 = −27p²`. The conductor is N = 9p² for
+p ≡ 2, 7 (mod 9) and N = 27p² otherwise. The root number is ε = +1 for p ≡ 1, 2, 5 and −1 for p ≡ 4, 7, 8. Write
+
+    X = √N / 2π  ( = 0.8270 p  or  0.4775 p ),        Λ(s) = X^s Γ(s) L(E_p, s).
+
+All generators share the grid λₘ = (m+1)/X. In rational bounds this is e^ℓ = √(N/32), β = π/√8 ∈ [1.1106, 1.1108].
+
+Basic series:
+
+    Λ(1)  = 2X Σ aₙ/n e^{−n/X}          (ε = +1)
+    Λ′(1) = 2X Σ aₙ/n E₁(n/X)           (ε = −1)
+    Λ″(1) = 4X Σ aₙ/n G₂(n/X)           (ε = +1, Λ(1) = 0)
+
+with G₂(x) = ∫₀^∞ u e^{−x eᵘ} du. `fastan.py` computes these for all 667 primes 5 ≤ p < 5000 in 3 minutes. It uses
+a_q from the sextic character with a per-q table of the six unit values. It reproduces `cert_gen.an_table` exactly
+(self-test) and `rvz_u_theta.md`'s Λ₇₃(1) = 229.67171….
+
+Classification [M]:
+- p ≡ 1 (mod 9): |Λ(1)| < 10⁻¹¹ at **41 primes** below 5000 (rank 2); |Λ(1)| ≥ 229 at the other 68 (rank 0).
+  The route-T gap is θ = κ/5184^{1/3} = 0.5065, so the split is unambiguous.
+- The rank-2 primes are 19 37 127 163 271 379 397 433 523 631 829 883 919 937 1063 1171 1459 1531 1567 1621 1657
+  1801 2089 2269 2539 2557 2647 2791 3169 3313 3457 3547 3691 3709 3907 3943 4177 4231 4447 4933 4951.
+
+## 2. Error budgets per family
+
+N0 is the last head index: the head is a₁ … a_{N0+1}. "Target" is the generator's stopping rule. Every rule below
+was mirrored exactly (rank 0, rank 2, route T: the generators' own `design`/`plan` with fast coefficients) or in
+floating point (rank 1: `margins.design1f`). Each was checked against **every committed N0** of these generators: 61 cheap rank-0 files
+(25 `BSDCubeCertM<p>` + 36 `BSDCube2CertM<p>`), 45 rank-1, 8 Λ″, 8 M4. All match.
+
+### 2.1 Rank 0 (`certM_gen.py`, `certM2_gen.py`)
+
+Ingredients:
+- **Head:** a one-pass rounded sum, Σ ⌊t·X·rᵐ/(m+1)⌋ at denominator DEN = 10¹². The running powers
+  r_L^m and r_H^m are floored and ceiled.
+- **Tail:** |aₙ| ≤ 4n, so tail(N0) = 4X_H r_H^{N0+2}/(1 − r_H) ≈ 4X² e^{−N0/X}.
+- **Target:** S − tail > 0.1·S with S = head ≈ Λ(1)/2. So [D]:
+
+      N0 ≈ X · ( ln(8X²/Λ(1)) + c ),    c = 0.11 ± 0.02 (all 293 rank-0 primes < 5000, D6 = 10⁹) [M]
+
+- **Rounding:**
+  - DEN: ≤ N0·10⁻¹², negligible;
+  - **rate rationals at denominator D6:** |r − e^{−λ}| ≤ 2/D6 relative to λ ≈ 1/X. This biases term n by
+    e^{±2n/D6} against the margin. The bias acts on Σ|terms| ≈ 60–330 × Λ(1)/2 [M]. With the committed
+    D6 = 10⁶ the constant c is 0.59 ± 0.70 (p ≡ 5) and grows with X. For X ≳ 2000 the generator finds no head
+    at all: 16 primes p ≡ 5 (first **2399**) and 4 primes p ≡ 2 (first **4349**) [M]. With D6 = 10⁹ every rank-0
+    prime below 5000 closes, and N0 drops: 1373: 13114 → 12573; 2381: 29152 → 23259; 4091: 49807 → 37692.
+- **Margin:** Λ(1) = X·Ω·(c·Ш) with the integers of §0 [M] (`L(1)/Ω` from `cslib.real_period`, exact to 10⁻³).
+  So Λ(1) ≈ X·Ω ∝ p^{1/3}. The smallest margins belong to the Ш = 1 primes, e.g. p ≡ 5: 1877, 2633, 2687, 3119,
+  3371, 4127 with L(1)/Ω = 1. Their only cost is +X·ln(1/(c·Ш)) ≲ 0 to +4X relative to the Ш = 64 primes.
+  **Rank-0 margins never set the frontier.**
+
+### 2.2 Rank 2, route T (`rvz_u_gen.py`, M4)
+
+- **Target:** |Re Λ(1)| ≤ δ = 1/20 against the p-independent gap θ = 0.5065 (5184·T_p³ ∈ ℤ, Λ = κT_p).
+- **Rule:** stop (in steps of 50) when the tail 2X_H·D_u·r^M ≤ 0.6δ = 0.03, with D_u = 12/(1−r) (|aₙ| ≤ 12n).
+  So [D]:
+
+      M ≈ X · ln(800 X²)                      (matches all 8 committed heads and p = 523: M = 8150)
+
+- **Rounding:** DEN = 10¹⁸ for the running powers and terms (the enclosure at 523 is ±0.0294 [M]). The margin is
+  structural, so there are no near-zero cases. The head grows like p ln p, reaching 95 500 at p = 4951.
+
+### 2.3 Rank 1 (`der_gen.py` design, `der_genM.py` emitter)
+
+`Λ′(1) = 2I′(1)` and `I′(1) = Σ aₙ ιₙ ∫ u e^{u−λₙeᵘ} du`.
+
+- **Head:** term m is bounded by aₙ·ιₘ·Tₘ(±ε) (ε = 1/(k+1), k = 10⁴). The tables Uₘ ≥ Tₘ(ε) and Lₘ ≤ Tₘ(−ε) are
+  **telescoped first-order along the grid**: Tₘ ≤ Tₘ₊₁ + (r^{m+1} + εTₘ)/(m+1). U starts at
+  U_{N0} = Um(N0)·r^{N0+1} and L at L_{N0} = 0.
+- **Tail:** |aₙ| ≤ 12n, so 12X³/(N0+2)·e^{−N0/X} [D].
+- **Target:** Cc ≥ 0.3·I′(1), with N0 = ⌊f√N⌋, f = 0.5, 0.6, ….
+- **Loss floor [M/D]:** Cc(N0 → ∞)/I′(1) = 1 − κ₁·X/I′(1) with κ₁ = 0.736 (fit over 314 primes, residual
+  sd 0.066). That is,
+
+      floor = 1 − 1.47 / L′(1).
+
+  The loss comes from the Riemann telescoping of the first few Tₘ: relative error ≈ Σ_{j≥m} 1/(2j²) at small m.
+  ε and the 10⁻⁴ slack in β contribute < 0.2 together (k = 10⁶ raises the floor by 0.03–0.2).
+  - The committed rule needs a floor above 0.3, i.e. L′(1) > 2.1. It fails at **19 primes below 5000, the first
+    at 607**.
+  - Any positive target works for the Lean side. With frac = 0.05 and k = 10⁶ the hard failures are only
+    **1489, 4153** (floor ≤ 0.02); with k = 10⁴: 1129, 1489, 4153, 4219, 4751, 4787 [M].
+- **Margin:** L′(1) = Ω·ĥ·c·Ш [M: c·Ш ∈ {3, 6, 12} on the 45 committed points]. Its median is ≈ 7 at all p, but
+  the lower tail reaches 1.0 (4153), 1.18 (1489), 1.25 (1129), 1.42 (607). These small-regulator primes set the
+  rank-1 frontier. The tail constant does not.
+- **Closed form [D]:** for N0 away from the floor, N0 ≈ X·(ln(24X²/Λ′(1)) + c₁) with c₁ = −0.8 ± 0.5.
+
+### 2.4 Rank 2, Λ″ (`der2_gen.py`)
+
+- **Head:** the same structure with six tables (D⁺, D⁻ from T(±ε), T(±2ε)).
+- **Tail:** |aₙ| ≤ 12n, u² ≤ 0.5414eᵘ, so ≈ 6.5X² e^{−N0/X}.
+- **Target:** frac = 0.05.
+- **Loss floor [M/D]:** floor = 1 − 1.72·X ln X/I″(1) = 1 − 3.4 ln X / L″(1) (residual sd 0.11). ε is irrelevant
+  (K₂ = 5·10⁵ changes nothing, [M] at 163, 523, 1657).
+  - Floor < 0.05 at **1657, 1801, 2269, 3313, 3907, 3943, 4177, 4933**.
+  - The committed 163 and 19 already sit at 0.20 and 0.22.
+
+## 3. Measured margins: where they are small
+
+From `report.out` and `r1floor.out`; all [M].
+
+| family | smallest (normalised) margin | consequence |
+|---|---|---|
+| rank 0 p ≡ 5 | L(1)/Ω = 1 (Ш = 1): 40 of 112 primes, e.g. 1877, 2633, 2687, 3119, 3371, 4127 | +≤ 4X head terms vs Ш = 64; never blocking |
+| rank 0 p ≡ 2 | L(1)/Ω = 2: 52 of 113, e.g. 2423, 2477, 3863, 4457, 4583, 4943 | same |
+| rank 0 p ≡ 1 | L(1)/Ω = 9: 53 of 68, e.g. 1693, 2521, 2719, 3061 | same |
+| rank 1 | L′(1) = 1.01 (4153), 1.18 (1489), 1.25 (1129), 1.42 (607), 1.48 (4219), 1.53 (3571), 1.74 (2203) | loss floor ≤ 0.3 → committed rule fails |
+| rank 2 | L″(1) = 9.5 (19), 13.7 (37), 16.0 (3907), 16.1 (1801), 16.2 (1657), 17.1 (4933), 17.6 (163) | floor < 0.05 at the four large ones |
+| route T | none (θ/δ ≈ 10 for every p) | — |
+
+## 4. Cost model
+
+### 4.1 Calibration builds of this study [M]
+
+Each build was one module, `lake build` under `/usr/bin/time -v` in a capped systemd unit (8 GB, no swap), one at a
+time. Imports came from a local copy of the import closure (`/var/tmp/agM_build`, 3.2 GB). Every file was produced
+by the committed generators, with coefficients from `fastan` and `set_option profiler true`. The in-file
+`#guard_msgs` axiom guards passed in every build (`[propext, Quot.sound]`).
+
+| file | p | N0 (head) | theta rows | module | wall | peak RSS | breakdown (profiler, declarations ≥ 1 s) |
+|---|---|---|---|---|---|---|---|
+| `BSDCubeCertM1409` (D6 = 10⁹) | 1409 | 12 947 | 132 514 | 569 s | 9:51 | 5.77 GB | table 376 s (66%), head pass 23 s, tree linting 23 s |
+| `BSDCube2CertM2963` (D6 = 10⁹) | 2963 | 15 356 | 166 604 | 715 s | 12:11 | 6.50 GB | table 453 s (63%), head pass 30 s, linting 29 s |
+| `BSDCubeDer1021`, as generated | 1021 | 6 366 | 50 221 | — | 0:48 | 3.49 GB | **Stack overflow** elaborating the 6367-entry `List Int` UD/LD |
+| `BSDCubeDer1021`, lists chunked | 1021 | 6 366 | 50 221 | 389 s | 6:42 | 4.87 GB | table 120 s, head checkpoints 83 s, U/L tables 81 s |
+| `BSDCubeDer2nd523` | 523 | 3 668 | 23 976 | 438 s | 7:35 | 6.49 GB | coefficient table 206 s (21 s per 400 entries), Tabs2 rows 62 s, linting ≈ 40 s |
+| `BSDRVZU523` | 523 | M = 8 150 | 69 242 | 254 s | 4:26 | 4.29 GB | table 152 s (60%), head pass 15 s |
+
+Per-chunk growth [M]:
+- rank 1 U/L chunks of 400 entries go from 1.0 s to 4.9 s, and head checkpoints of 250 terms from 1.1 s to 4.4 s.
+  Both grow linearly in m, so the totals are **quadratic in N0**. The causes are the exact running powers
+  r^{m+1} = (a/10⁸)^{m+1} in `chkU`/`chkL`, and `UD.drop k` / `trD.toL` at every checkpoint;
+- rank-0 table chunks (4000 rows) go from 3.6 s to 10–19 s: the per-row cost grows with n.
+
+### 4.2 Fitted curves [D]
+
+Inputs: 17 committed p ≡ 5 builds (b4 logs) plus the calibration builds above, and 8 committed route-T builds
+(build logs). The rank-1 builds on main ran in parallel, so their logged times are only upper bounds; they are used
+as a check.
+
+| family | module time | peak RSS |
+|---|---|---|
+| rank 0 | t ≈ 0.0070·N0 + 0.00379·rows (rms 39 s, 19 builds) | m ≈ 3.19 GB + 0.205 MB·N0 (rms 0.08 GB) |
+| rank 1 | t ≈ 106 s + 0.00238·rows + 4.0·10⁻⁶·N0² | m ≈ 3.27 GB + 0.25 MB·N0 |
+| rank 2 Λ″ | t ≈ 0.119·N0 | m ≈ 3.04 GB + **0.94 MB·N0** (433 ≤ 5.9 GB, 523 6.49 GB) |
+| route T M4 | t ≈ 0.031·M + 8 s (rms 5 s, 9 builds) | 4.3 GB at M = 8150 |
+
+Here rows = Σ (2·mbs(n) + 1) over prime powers n ≡ 1 (mod 3), n ≤ N0 + 1, which grows like N0^{1.5}/ln N0. With
+N0 ≈ X·ln X, every family's dominant term is ≈ (p ln p)^{1.5}.
+
+**What binds.**
+- **Rank 0:** module time binds first. The 600 s line is N0 ≈ 13 000; 7 GB is N0 ≈ 18 600. The memory slope
+  (0.2 MB per head term, on top of a 3.2–3.4 GB import baseline) is probably a per-declaration effect. The single-declaration head pass (`VM`, `hhead_of_F`) is the likely carrier [E].
+- **Rank 1:** the quadratic terms overtake the table near N0 ≈ 7000.
+- **Rank 2 Λ″:** memory per process binds at N0 ≈ 4200 (p ≈ 630). The coefficient chunks (`TbOKRX`, 400 entries)
+  cost 3× the rank-1 `TbOKXR` per row and are the probable memory carrier [E].
+- **Route T:** time only.
+
+## 5. Non-analytic limits
+
+- **Descent.** It is uniform in p for every family, so it never binds:
+  - rank 1: `img_inert` (p ≡ 8) and `img_split` (p ≡ 4, 7, given `SplitData`: two small constants);
+  - rank 2: `img_split2` (image of order 9).
+
+  The per-prime inputs are FG (`fg_Ecs` / `fg_split`, generic) and the points.
+- **Points, rank 1 [M/D].** On all 45 committed points, L′(1)/(Ω·ĥ(S)) is an integer: 3, 6 or 12. So the generator
+  height is ĥ = Q/(c·Ш) ≤ Q/3 with Q = Λ′(1)/(XΩ) (`heights.py`). The 3-cover witness γ of `points_r1x.py` has
+  log max|γ| ≈ 0.33–0.9 × ĥ (median 0.5) [M]. The search with B = 3000 covers ĥ ≲ 16. Predicted ĥ = Q/3 [D]:
+
+  | p range | max ĥ | primes needing B > 3000 | needing B > 10⁶ |
+  |---|---|---|---|
+  | < 500 | 17.5 | 1 | 0 |
+  | 500–1000 | 27 | 12 of 37 | 0 |
+  | 1000–1500 | 37 | 15 of 36 | 8 (first 1039) |
+  | 3000–5000 | 87 | 97 of 126 | 59 |
+
+  Box search cost is ≈ B²/p. **Points bind rank 1 from p ≈ 1000.** Beyond that you need Heegner points (as
+  `heegner_ep.py` does for the congruent family) or a 9-cover / 3-descent on the 3-cover.
+- **Points, rank 2.** The regulator is det of a 2×2 pairing, R ≤ Q/3 ≤ 140 up to 5000, so generator heights are
+  ≈ √R ≲ 12. Small solutions of x³ + y³ = pz³ suffice (`r2_points.py`); points never bind.
+- **Mod-ℓ T_p = 0 instead of M4 [E, not probed].** `rvz_modl_cert.py` evaluates
+  T̃ = Σ_{x∈(O/p)^*} χ(x)/(X([x]P) − 12) in F_ℓ for ℓ = N(1 + 3pβ).
+  - Replacing M4 also needs:
+    - an a-priori bound 5184|T_p|³ < Πℓ. A crude series bound |Λ(1)| ≤ 24X² gives ≈ 3·10⁴·p⁶, so three ℓ of
+      ≈ 10⁹ at p = 5000;
+    - the Lean glue (reduction hom on E[p], a prime above ℓ; ≈ 0.5–1 kloc Audit, not in the repo).
+  - Cost: (p² − 1) point evaluations per ℓ, ≈ 15–20 modular multiplications each. At the kernel's measured
+    ≈ 3 ms per theta row (one modexp mod p), that is hours at p ≈ 1000 (1.4·10⁶ points × 3 ℓ). M4 there costs
+    10 min, and its head grows only like p ln p.
+  - **Verdict:** keep M4. Mod-ℓ is a cross-check for small p (and splittable across modules), not a scaling route.
+
+## 6. Predicted frontier per family (≤ 7 GB per process, ≤ 10 min per module) and recommendations
+
+From `costmodel.out`: the first prime at which each constraint fails [D].
+
+**Rank 0, p ≡ 5.**
+- Committed generator: time 1373 (built at 568 s: at the line), RSS 1733, no head 2399.
+- D6 = 10⁹: time **1427**, RSS 2273, no head never.
+- So "every p ≡ 5 below 1400" is already at the time line. 1409 builds in 569 s with D6 = 10⁹, and the next few
+  are marginal.
+
+**Rank 0, p ≡ 2.**
+- Committed: time 2549, RSS 3323, no head 4349.
+- D6 = 10⁹: time **2693**, RSS 3701.
+- Extending from 2153 to ≈ 2690 with the existing generator plus D6 = 10⁹ is about 14 primes at 6–10 min each.
+
+**Rank 0, p ≡ 1 (L(1) ≠ 0).** Not certified at all yet. The same machinery reaches ≈ 1780 by time.
+
+**Rank 1.** The committed generator stops at three nearby points:
+- N0 > 2912 at **503**: the List literal stack limit, somewhere between 2912 and 6367 entries [M];
+- the frac-0.3 rule fails at **607**;
+- time reaches 600 s at 1223, and the point search needs B > 10⁶ from ≈ 1040.
+
+With generator-only fixes (frac 0.05, k = 10⁶, chunked lists):
+- the first hard failure is **1489** (1129 needs k = 10⁶; its floor is 0.05);
+- time binds at **1367**.
+
+So the realistic rank-1 frontier is ≈ 1000–1100, **set jointly by the point search and the 1129/1489 small-L′
+primes**.
+
+**Rank 2.**
+- Λ″: memory 631 (predicted 7.2 GB), time 829, no head 1657.
+- Route T M4: time 1171.
+- Points and descent never bind.
+
+So 523 is certifiable now. Build `BSDCubeDer2nd523` (6.49 GB, 438 s) and `BSDRVZU523` (254 s), then add the
+Audit glue. 631 needs the Λ″ memory fix below.
+
+Recommendations, ordered by value per effort:
+1. **Generator-only (no Lean change):**
+   - add D6 = 10⁹ to `certM_gen` / `certM2_gen`;
+   - chunk the `List Int` literals in `der_genM` (and check `der2_gen`/`rvz_u_gen` tables, which are Braun
+     trees);
+   - lower the rank-1 target to frac 0.05 with k = 10⁶.
+
+   These are all exercised by `frontier/gen.py`. They unlock rank 1 to ≈ 1100 and prevent the rank-0 cliff at 2399.
+2. **Split certificates across modules.** The table chunks `htb*_c` and the U/L chunks are independent theorems
+   over shared data. Put the data (trees, tables) in one module, the chunks in k modules, and the join in a last
+   one. This removes the 10-min-per-module limit for every family; only per-process memory and total CPU remain.
+   No new mathematics needed.
+3. **Prime coefficients from the character formula instead of theta rows.** `ap_ED` (`BSDSApZ`) gives
+   a_q = −Tr(conj(χ)π); supply π per prime as data. This replaces Σ√n rows by O(N0·log p) work and removes the
+   dominant term of every family (47–66% now). After 2 + 3 the rank-0 limit becomes memory at N0 ≈ 18 600
+   (p ≡ 5 ≈ 2270, p ≡ 2 ≈ 3700). Splitting the head pass `sumGoF` into checkpoints (as rank 1 does) would push that
+   further.
+4. **Rank 1/2 tables:**
+   - round the running powers rᵐ to 10⁻¹² as `der2_gen`'s PU table does, and index the head checkpoints into the
+     tree instead of `List.drop`. This removes both N0² terms;
+   - replace the first-order Riemann telescoping by a second-order (trapezoid/convexity) bound, or by a
+     sub-grid for the first ~X/10 indices. That shrinks the loss floor and closes 1129, 1489, 4153, … (rank 1) and
+     1657, 1801, … (rank 2), which no head length can fix today.
+5. **Rank 1 points beyond ≈ 1000:** a Heegner-point generator (high-precision modular parametrisation) or a deeper
+   descent. A larger box search will not do it.
+6. Do not pursue mod-ℓ as a replacement for M4.
+
+## 7. What is measured vs derived
+
+- **[M]:**
+  - every margin, classification and head length below 5000 (`margins.json`, `r0d6.json`, `r1floor.json`);
+  - the c·Ш quantisation;
+  - the point heights of the committed points;
+  - all build times, RSS and profiles (§4.1, b4 logs, build logs).
+- **[D]:**
+  - the closed forms for N0;
+  - the loss-floor fits;
+  - the cost curves;
+  - the predicted-ĥ table;
+  - the frontier predictions;
+  - the rank-2 time model, which rests on one calibration point; its memory slope rests on two (one of them a
+    README upper bound).
+- **[E]:**
+  - the mod-ℓ cost;
+  - which declaration carries peak memory (no per-declaration RSS was measured);
+  - the effect of recommendations 2–5.
+
+## 8. Scripts (`scripts/explore/cubesum/frontier/`)
+
+| script | what it does | output |
+|---|---|---|
+| `fastan.py` | fast aₙ, Λ, Λ′, Λ″ (self-test vs `cert_gen.an_table`, E₁, G₂) | — |
+| `margins.py` | per prime < 5000: family, margin, generator N0 (exact or mirrored), rows, loss floor, M4 head | `margins.json` (3 min, 8 cores) |
+| `report.py` | per-family tables, closed-form constants, smallest margins | `report.out` |
+| `r0d6.py` | rank-0 N0 with D6 = 10⁹ | `r0d6.json` |
+| `r1floor.py` | rank-1 loss floors (k = 10⁴, 10⁶) and N0 under frac 0.05 | `r1floor.json`, `r1floor.out` |
+| `heights.py` | BSD regulator bounds, calibration on the committed points | `heights.out`, `heights.json` |
+| `gen.py` | runs the committed generators with fast coefficients; `--profile`, `--d6=9`, `--chunk-lists` | Lean files |
+| `calib_build.sh` | one capped calibration build | build log |
+| `profsum.py` | profiler log → seconds per declaration kind | — |
+| `costmodel.py` | fits and frontier prediction | `costmodel.out` |
+| `calib.json` | the calibration measurements of §4.1 | — |
+
+The calibration Lean files are not committed. Regenerate them with `gen.py KIND p OUTDIR --profile [...]`:
+- `r0 1409 --d6=9`
+- `r0b 2963 --d6=9`
+- `r1 1021 --chunk-lists`
+- `r2 523`
+- `u 523`
