@@ -838,3 +838,12 @@ prime p ≡ 5 (mod 9) below 1400 and p ≡ 2 (mod 9) below 400 (rank 0)** and **
 cube sum x³ + y³ = N (explicit ε = `rootCS`, N = `condCS`). Open: cube-sum primes beyond these bounds (tail bound
 |aₙ| ≤ 4n sets N0), p ≡ 1 (mod 9), uniform L(E_p, 1) ≠ 0 or Λ′(1) ≠ 0, x³ + y³ = 1729 (needs exact Λ(1) = 0), the
 other CM j-invariants (Deuring), and outside the CM class `ContinuationHyp` (modularity) and `BSDRankHyp` in general.
+
+### Update (2026-12-10): status line corrected; frontier model
+
+The status line of the 2026-12-09 update understated two bounds that were already on main. **BSD status
+(rank part), x³ + y³ = p, unconditional:** rank 0 for every prime p ≡ 5 (mod 9) below 1400 and every prime
+p ≡ 2 (mod 9) with 11 ≤ p ≤ 2153 (`BSDCube2CertM*`, 55 primes); rank 1 for every prime p ≡ 4, 7, 8 (mod 9)
+below 500 (`BSD_cube_rank1_all`, 45 primes); rank 2 at p = 19, 37, 127, 163, 271, 379, 397, 433
+(`BSD_cube_rank2_proved`, route T). `docs/bsd_cube_frontier_model.md` records the error/cost model for
+these certificates and the predicted frontier per family (no Lean changes). No new findings.
