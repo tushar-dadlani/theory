@@ -860,3 +860,14 @@ these certificates and the predicted frontier per family (no Lean changes). No n
 BSD status for x³ + y³ = p: rank 0 at every prime p ≡ 5 (mod 9) and every prime p ≡ 2 (mod 9) below 3000; rank 1 at
 every prime p ≡ 4, 7, 8 (mod 9) below 1100 except 661, 1039, 1061; rank 2 at p = 19, 37, 127, 163, 271, 379, 397, 433.
 No new findings.
+
+### Update (2026-12-11): uniform BSD for x³ + y³ = p, p ≡ 2 (mod 9)
+
+- **`RVZInert.BSD_cube2_all`** and **`RVZInert.BSD_cube25_all`** (`Audit/RVZInert6–8`, `Millennium/BSDRVZG1`,
+  `BSDCube2Hecke`): rank-part BSD for x³ + y³ = p at every prime p ≡ 2 or 5 (mod 9), p ≠ 2, one unconditional theorem
+  (checked by `#check`/`#print axioms` on main: hypotheses `IsPrime p`, `p % 9 = 2 ∨ p % 9 = 5`, `p ≠ 2`; axioms
+  `[propext, Classical.choice, Quot.sound]`). The Hecke-trick reduction is now proved at any scale (`t1aTargetR`,
+  choice-free).
+
+BSD status for x³ + y³ = p: rank 0 at every prime p ≡ 2, 5 (mod 9) (p ≠ 2); rank 1 at every prime p ≡ 4, 7, 8 (mod 9)
+below 1100 except 661, 1039, 1061; rank 2 at p = 19, 37, 127, 163, 271, 379, 397, 433. No new findings.
