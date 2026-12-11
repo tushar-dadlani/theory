@@ -1,0 +1,6 @@
+primes p = 1 mod 9 below 3000 : 71  max rounding err: 3.410605131648481e-13
+analytic rank 0: 43   L(1) = 0 (rank 2 expected): 28
+  p =  1 mod 27: n =  14  v2(Lalg) counts [(0, 10), (2, 4)]
+  p = 10 mod 27: n =  15  v2(Lalg) counts [(0, 11), (2, 4)]
+  p = 19 mod 27: n =  14  v2(Lalg) counts [(0, 11), (2, 3)]
+Lalg values: [(9, 32), (36, 11)]
