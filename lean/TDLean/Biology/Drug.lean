@@ -152,7 +152,8 @@ theorem store_binding_site_sound_false :
   exact h [⟨.ALA, 0, [], false⟩] (by simp) rfl
 
 /-- Every clause generated from a binding site has a positive literal, so the constant-`true`
-  assignment satisfies it. -/
+  assignment satisfies it.
+  ORACLE: biology/DrugDiscovery.v -- auxiliary to this port -/
 theorem propClause_true (pos : Nat) (p : ResidueProperty) :
     evalClause (fun _ => true) (propClause pos p) = true := by
   cases p <;> rfl
@@ -410,9 +411,11 @@ def severity (p : DsmProfile) : Severity :=
 def Severity.toNat : Severity → Nat
   | .none => 0 | .mild => 1 | .moderate => 2 | .severe => 3
 
+/-- ORACLE: biology/dsm5.v -- auxiliary to this port -/
 theorem maxLevel_toNat (a b : Level) : (maxLevel a b).toNat = max a.toNat b.toNat := by
   cases a <;> cases b <;> rfl
 
+/-- ORACLE: biology/dsm5.v -- auxiliary to this port -/
 theorem severity_toNat (p : DsmProfile) :
     (severity p).toNat = min 3 (max (max p.identity.toNat p.selfDirection.toNat)
       (max p.empathy.toNat p.intimacy.toNat)) := by

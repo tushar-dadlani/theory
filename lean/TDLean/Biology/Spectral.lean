@@ -50,6 +50,7 @@ theorem diracOperator (N : ℕ) (h : ℕ → ℤ) (_ : 0 < N)
 /-- ORACLE: biology/bio_spectral_axioms.v:84 SpectralTripleWellFormed -/
 theorem spectralTripleWellFormed (N : ℕ) (_ : 0 < N) : ∃ c : ℤ, c > 0 := ⟨1, one_pos⟩
 
+/-- ORACLE: biology/bio_spectral_axioms.v -- auxiliary to this port -/
 theorem le_sum_of_mem : ∀ {l : List ℕ} {x : ℕ}, x ∈ l → x ≤ l.sum
   | _ :: _, _, List.Mem.head _ => by simp
   | y :: _, _, List.Mem.tail _ h => by have := le_sum_of_mem h; simp; omega

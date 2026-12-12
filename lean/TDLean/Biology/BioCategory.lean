@@ -122,10 +122,12 @@ def neg : SignClass → SignClass
 def flipAt (v : SignVec) (p : ℕ) : SignVec :=
   v.take p ++ [neg (signAt v p)] ++ v.drop (p + 1)
 
+/-- ORACLE: biology/bio_bioproto_category.v -- auxiliary to this port -/
 theorem flipAt_eq_set {v : SignVec} {p : ℕ} (hp : p < v.length) :
     flipAt v p = v.set p (neg (signAt v p)) := by
   rw [List.set_eq_take_append_cons_drop, if_pos hp, flipAt, List.append_assoc]; rfl
 
+/-- ORACLE: biology/bio_bioproto_category.v -- auxiliary to this port -/
 theorem signAt_set (v : SignVec) (p : ℕ) (s : SignClass) (hp : p < v.length) (i : ℕ) :
     signAt (v.set p s) i = if p = i then s else signAt v i := by
   simp only [signAt, List.getD_eq_getElem?_getD, List.getElem?_set]
@@ -146,9 +148,11 @@ theorem signFlip_breaks_selfMap {v : SignVec} {p : ℕ} (hp : p < v.length) :
 
 /-! ### The isomorphism invariant -/
 
-/-- Ordered positions. -/
+/-- Ordered positions.
+  ORACLE: biology/bio_bioproto_category.v -- auxiliary to this port -/
 def ordPos (σ : SignVec) : Finset ℕ := (Finset.range σ.length).filter (signAt σ · = ordered)
 
+/-- ORACLE: biology/bio_bioproto_category.v -- auxiliary to this port -/
 theorem mem_ordPos {σ : SignVec} {i : ℕ} : i ∈ ordPos σ ↔ signAt σ i = ordered := by
   simp only [ordPos, Finset.mem_filter, Finset.mem_range, and_iff_right_iff_imp]
   intro h
@@ -157,6 +161,7 @@ theorem mem_ordPos {σ : SignVec} {i : ℕ} : i ∈ ordPos σ ↔ signAt σ i = 
     Option.getD_none] at h
   cases h
 
+/-- ORACLE: biology/bio_bioproto_category.v -- auxiliary to this port -/
 theorem iso_parts {f g : BioMorphism} (h : compose f g = idBio) (i : ℕ) :
     ∃ j, f i = some j ∧ g j = some i := by
   have := congrFun h i
@@ -165,6 +170,7 @@ theorem iso_parts {f g : BioMorphism} (h : compose f g = idBio) (i : ℕ) :
   | none => simp [hfi] at this
   | some j => exact ⟨j, rfl, by simpa [hfi] using this⟩
 
+/-- ORACLE: biology/bio_bioproto_category.v -- auxiliary to this port -/
 theorem ordPos_card_le {a b : SignVec} {f g : BioMorphism} (hf : SignPreserving a b f)
     (h : compose f g = idBio) : (ordPos a).card ≤ (ordPos b).card := by
   classical
@@ -214,7 +220,8 @@ theorem signFlip_not_iso {v : SignVec} {p : ℕ} (hp : p < v.length) : ¬ Iso v 
     rw [this, Finset.card_insert_of_notMem (by rw [mem_ordPos, hs]; decide)] at hc
     omega
 
-/-- Isomorphism is coarser than equality: positions may be permuted. -/
+/-- Isomorphism is coarser than equality: positions may be permuted.
+  ORACLE: biology/bio_bioproto_category.v -- auxiliary to this port -/
 theorem iso_swap : Iso [ordered, transition] [transition, ordered] := by
   let f : BioMorphism := fun i => if i = 0 then some 1 else if i = 1 then some 0 else some i
   have hff : compose f f = idBio := by
@@ -250,6 +257,7 @@ def signEquivBool : SignClass ≃ Bool where
   left_inv s := by cases s <;> rfl
   right_inv b := by cases b <;> rfl
 
+/-- ORACLE: biology/bio_category_limits.v -- auxiliary to this port -/
 theorem signEquivBool_ops (a b : SignClass) :
     signEquivBool (meet a b) = (signEquivBool a && signEquivBool b) ∧
       signEquivBool (join a b) = (signEquivBool a || signEquivBool b) ∧
@@ -276,6 +284,7 @@ theorem vec_ops (a b : SignVec) :
     conv_rhs => rw [← List.map_id a]
     congr; funext x; cases x <;> rfl
 
+/-- ORACLE: biology/bio_category_limits.v -- auxiliary to this port -/
 theorem signAt_zipWith (op : SignClass → SignClass → SignClass) :
     ∀ (a b : SignVec) (i : ℕ), i < min a.length b.length →
       signAt (List.zipWith op a b) i = op (signAt a i) (signAt b i)
@@ -316,6 +325,7 @@ def applySignAt : SignVec → ℕ → SignClass → SignVec
   | _ :: vs, 0, s => s :: vs
   | x :: vs, p + 1, s => x :: applySignAt vs p s
 
+/-- ORACLE: biology/bio_category_limits.v -- auxiliary to this port -/
 theorem applySignAt_eq_set : ∀ (v : SignVec) (p : ℕ) (s : SignClass), applySignAt v p s = v.set p s
   | [], _, _ => rfl
   | _ :: _, 0, _ => rfl
@@ -363,6 +373,7 @@ theorem agreement_self : ∀ a : SignVec, agreement a a = a.length
   | [] => rfl
   | x :: xs => by simp only [agreement, if_true, agreement_self xs, List.length_cons]; omega
 
+/-- ORACLE: biology/bio_category_limits.v -- auxiliary to this port -/
 theorem agreement_facts : ∀ a b : SignVec,
     agreement a b = agreement b a ∧ agreement a a = a.length ∧
       agreement a b ≤ min a.length b.length

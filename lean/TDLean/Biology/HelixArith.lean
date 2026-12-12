@@ -74,6 +74,7 @@ def addBitsHelix : List Bool → List Bool → Bool → List Bool
       let r := helixFullAdder (makeHelix x xs.length) (makeHelix y xs.length) c
       r.1 :: addBitsHelix xs ys r.2
 
+/-- ORACLE: biology/HelixArithClosed.v -- auxiliary to this port -/
 theorem adder_step (x y c : Bool) (k : Nat) (rest : Nat → Nat)
     (hrest : ∀ c' : Bool, rest c'.toNat = rest 0 + c'.toNat) :
     (helixFullAdder (makeHelix x k) (makeHelix y k) c).1.toNat +
@@ -135,7 +136,8 @@ theorem complement_gates (a : Bool) (k : Nat) :
 
 /-! ## Two's complement and comparison -/
 
-/-- Rocq's `Nat.log2_up`: `⌈log₂ a⌉` (and 0 for `a ≤ 1`). -/
+/-- Rocq's `Nat.log2_up`: `⌈log₂ a⌉` (and 0 for `a ≤ 1`).
+  ORACLE: biology/HelixArithClosed.v -- auxiliary to this port -/
 def log2Up (a : Nat) : Nat := if 1 < a then Nat.log2 (a - 1) + 1 else 0
 
 /-- **False at `n = 0`**: `0 + (2 − 0) mod 2 = 0 ≠ 2`.
@@ -144,6 +146,7 @@ theorem twos_comp_self_is_zero_false :
     ¬ ∀ n : Nat, n + (2 ^ (log2Up n + 1) - n) % 2 ^ (log2Up n + 1) = 2 ^ (log2Up n + 1) := by
   intro h; have := h 0; revert this; decide
 
+/-- ORACLE: biology/HelixArithClosed.v -- auxiliary to this port -/
 theorem lt_two_pow_log2Up (n : Nat) : n < 2 ^ (log2Up n + 1) := by
   unfold log2Up
   split
@@ -246,7 +249,8 @@ theorem div_loop_correct_false :
         (divLoopSemantic b bits p).2 < b := by
   intro h; have := h [true, false] 1 0 (by decide) (by decide); revert this; decide
 
-/-- Long division with a quotient accumulator. -/
+/-- Long division with a quotient accumulator.
+  ORACLE: biology/HelixArithClosed.v -- auxiliary to this port -/
 def divLoop (b : Nat) : List Bool → Nat → Nat → Nat × Nat
   | [], p, q => (q, p)
   | d :: rest, p, q =>
@@ -273,7 +277,8 @@ theorem divLoop_correct (b : Nat) : ∀ (bits : List Bool) (p q : Nat), p < b �
         refine ⟨?_, (divLoop_correct b rest _ _ (by omega)).2⟩
         congr 1; unfold shiftedVal at *; ring
 
-/-- Starting from `p = q = 0`: quotient and remainder of the value by `b`. -/
+/-- Starting from `p = q = 0`: quotient and remainder of the value by `b`.
+  ORACLE: biology/HelixArithClosed.v -- auxiliary to this port -/
 theorem divLoop_div_mod (b : Nat) (hb : 0 < b) (bits : List Bool) :
     divLoop b bits 0 0 = (valBits bits 0 / b, valBits bits 0 % b) := by
   obtain ⟨h1, h2⟩ := divLoop_correct b bits 0 0 hb
@@ -297,6 +302,7 @@ def binGcd : Nat → Nat → Nat → Nat
         | true, false => binGcd a (b / 2) f
         | true, true => if a ≤ b then binGcd a (b - a) f else binGcd (a - b) b f
 
+/-- ORACLE: biology/HelixHigherOrder.v -- auxiliary to this port -/
 theorem gcd_half_odd {a b : Nat} (ha : a % 2 = 0) (hb : b % 2 = 1) :
     Nat.gcd (a / 2) b = Nat.gcd a b := by
   have hc : Nat.Coprime 2 b := by
@@ -341,6 +347,7 @@ def weightSum : List Bool → Nat → Nat
   | [], _ => 0
   | b :: rest, k => (if b then weight k else 0) + weightSum rest (k + 1)
 
+/-- ORACLE: biology/HelixHigherOrder.v -- auxiliary to this port -/
 theorem two_pow_mod_three (k : Nat) : 2 ^ k % 3 = weight k := by
   induction k with
   | zero => rfl

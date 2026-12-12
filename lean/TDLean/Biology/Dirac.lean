@@ -46,9 +46,11 @@ structure QRat where
   den : ℕ+
   deriving DecidableEq
 
-/-- The denominator as an integer. -/
+/-- The denominator as an integer.
+  ORACLE: biology/bio_dirac_proofs.v -- auxiliary to this port -/
 def QRat.d (r : QRat) : ℤ := ((r.den : ℕ) : ℤ)
 
+/-- ORACLE: biology/bio_dirac_proofs.v -- auxiliary to this port -/
 theorem QRat.d_pos (r : QRat) : 0 < r.d := by
   unfold QRat.d; exact_mod_cast r.den.pos
 
@@ -61,8 +63,11 @@ def ratLt (r s : QRat) : Prop := r.num * s.d < s.num * r.d
 /-- ORACLE: biology/bio_dirac_proofs.v : rat_le -/
 def ratLe (r s : QRat) : Prop := r.num * s.d ≤ s.num * r.d
 
+/-- ORACLE: biology/bio_dirac_proofs.v -- auxiliary to this port -/
 instance (r s : QRat) : Decidable (ratEq r s) := inferInstanceAs (Decidable (_ = _))
+/-- ORACLE: biology/bio_dirac_proofs.v -- auxiliary to this port -/
 instance (r s : QRat) : Decidable (ratLt r s) := inferInstanceAs (Decidable (_ < _))
+/-- ORACLE: biology/bio_dirac_proofs.v -- auxiliary to this port -/
 instance (r s : QRat) : Decidable (ratLe r s) := inferInstanceAs (Decidable (_ ≤ _))
 
 /-- ORACLE: biology/bio_dirac_proofs.v : rat_add -/
@@ -89,6 +94,7 @@ def qabs (r : QRat) : QRat := if 0 ≤ r.num then r else ⟨-r.num, r.den⟩
 @[simp] theorem d_mul (r s : QRat) : (QRat.d ⟨r.num * s.num, r.den * s.den⟩) = r.d * s.d := by
   simp [QRat.d, PNat.mul_coe]
 
+/-- ORACLE: biology/bio_dirac_proofs.v -- auxiliary to this port -/
 theorem d_mk (n : ℤ) (p q : ℕ+) : QRat.d ⟨n, p * q⟩ = (p : ℤ) * (q : ℤ) := by
   simp [QRat.d, PNat.mul_coe]
 
@@ -251,6 +257,7 @@ theorem discSep_symm (D : ℕ → ℕ → QRat) (n i j : ℕ) : discSep D n i j 
   simp only [discSep]
   rw [sub_swap (D i i) (D j j), qabs_neg, add_comm' (rowRadius D n i)]
 
+/-- ORACLE: biology/bio_dirac_proofs.v -- auxiliary to this port -/
 theorem rowRadiusAux_nonneg (D : ℕ → ℕ → QRat) (i : ℕ) : ∀ j, 0 ≤ (rowRadiusAux D i j).num
   | 0 => le_rfl
   | j + 1 => by

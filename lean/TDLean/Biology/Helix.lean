@@ -156,7 +156,8 @@ def law3 : Sym3 → Sym3 → Sym3
 def tritOf : Sym3 → Nat
   | A => 0 | B => 1 | C => 2
 
-/-- The value of `the_law3` in ℤ/3: `A ↦ 1`, `B ↦ 2`, `C ↦ 0`. -/
+/-- The value of `the_law3` in ℤ/3: `A ↦ 1`, `B ↦ 2`, `C ↦ 0`.
+  ORACLE: biology/double_helix.v -- auxiliary to this port -/
 def z3 : Sym3 → Fin 3
   | A => 1 | B => 2 | C => 0
 
@@ -165,6 +166,7 @@ def z3 : Sym3 → Fin 3
 theorem law3_hom (a b : Sym3) : z3 (law3 a b) = z3 a + z3 b := by
   cases a <;> cases b <;> decide
 
+/-- ORACLE: biology/double_helix.v -- auxiliary to this port -/
 theorem z3_bijective : Function.Bijective z3 := by decide
 
 /-- The identity of `the_law3` is `C`.
@@ -256,16 +258,19 @@ theorem encodeHelix_facts (rank : Nat) (h : Helix6) :
 
 /-! ### The repaired group: XOR on `Sym2`, `the_law3` on `Sym3`, the genuine CRT map -/
 
-/-- XOR on `Sym2`: the group ℤ/2. -/
+/-- XOR on `Sym2`: the group ℤ/2.
+  ORACLE: biology/double_helix.v -- auxiliary to this port -/
 def xor2 : Sym2 → Sym2 → Sym2
   | zero, a => a
   | one, zero => one
   | one, one => zero
 
-/-- The repaired product law. -/
+/-- The repaired product law.
+  ORACLE: biology/double_helix.v -- auxiliary to this port -/
 def fixedOp (h₁ h₂ : Helix6) : Helix6 := (xor2 h₁.1 h₂.1, law3 h₁.2 h₂.2)
 
-/-- The CRT map `ℤ/2 × ℤ/3 → ℤ/6`, `(b, t) ↦ 3b + 4t mod 6`. -/
+/-- The CRT map `ℤ/2 × ℤ/3 → ℤ/6`, `(b, t) ↦ 3b + 4t mod 6`.
+  ORACLE: biology/double_helix.v -- auxiliary to this port -/
 def crtPos (h : Helix6) : Nat := (3 * bitOf h.1 + 4 * (z3 h.2).val) % 6
 
 /-- The CRT map is a homomorphism to addition mod 6 and a bijection onto `{0,…,5}`: this is

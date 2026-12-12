@@ -48,7 +48,8 @@ def op : Sym3 → Sym3 → Sym3
   | F, _ => F
   | _, F => F
 
-/-- The value in `({1, −1, 0}, ×)`. -/
+/-- The value in `({1, −1, 0}, ×)`.
+  ORACLE: biology/ProteinPrime.v -- auxiliary to this port -/
 def toInt : Sym3 → ℤ
   | I => 1 | N => -1 | F => 0
 
@@ -57,6 +58,7 @@ def toInt : Sym3 → ℤ
 theorem toInt_op (a b : Sym3) : toInt (op a b) = toInt a * toInt b := by
   cases a <;> cases b <;> decide
 
+/-- ORACLE: biology/ProteinPrime.v -- auxiliary to this port -/
 theorem toInt_injective : Function.Injective toInt := by decide
 
 /-- ORACLE: biology/ProteinPrime.v : level3_flat -/
@@ -66,13 +68,15 @@ theorem op_assoc (a b c : Sym3) : op (op a b) c = op a (op b c) := by
 /-- ORACLE: biology/ProteinPrime.v : protein_reduce -/
 def reduce (s : List Sym3) : Sym3 := s.foldl op I
 
+/-- ORACLE: biology/ProteinPrime.v -- auxiliary to this port -/
 theorem toInt_foldl (s : List Sym3) (a : Sym3) :
     toInt (s.foldl op a) = toInt a * (s.map toInt).prod := by
   induction s generalizing a with
   | nil => simp
   | cons x xs ih => simp [ih, toInt_op, mul_assoc]
 
-/-- The fold is the product. -/
+/-- The fold is the product.
+  ORACLE: biology/ProteinPrime.v -- auxiliary to this port -/
 theorem toInt_reduce (s : List Sym3) : toInt (reduce s) = (s.map toInt).prod := by
   rw [reduce, toInt_foldl, show toInt I = 1 from rfl, one_mul]
 
@@ -87,10 +91,12 @@ theorem left_right_fold (s : List Sym3) : s.foldl op I = s.foldr op I := by
 /-- ORACLE: biology/ProteinPrime.v : is_stable_fold -/
 def Stable (s : List Sym3) : Prop := reduce s = I
 
+/-- ORACLE: biology/ProteinPrime.v -- auxiliary to this port -/
 theorem stable_iff_prod (s : List Sym3) : Stable s ↔ (s.map toInt).prod = 1 := by
   rw [Stable, ← toInt_reduce]
   exact ⟨fun h => by rw [h]; rfl, fun h => toInt_injective (by rw [h]; rfl)⟩
 
+/-- ORACLE: biology/ProteinPrime.v -- auxiliary to this port -/
 theorem prod_spec (s : List Sym3) :
     (F ∈ s ∧ (s.map toInt).prod = 0) ∨
       (F ∉ s ∧ (s.map toInt).prod = if s.count N % 2 = 0 then 1 else -1) := by
@@ -148,6 +154,7 @@ def IsProteinPrime (s : List Sym3) : Prop :=
     ∀ s₁ s₂ : List Sym3, s = s₁ ++ s₂ → 1 ≤ s₁.length → 1 ≤ s₂.length →
       ¬ (Stable s₁ ∧ Stable s₂)
 
+/-- ORACLE: biology/ProteinPrime.v -- auxiliary to this port -/
 theorem first_N {u : List Sym3} (h : N ∈ u) : ∃ p q, u = p ++ N :: q ∧ N ∉ p := by
   induction u with
   | nil => simp at h
@@ -161,6 +168,7 @@ theorem first_N {u : List Sym3} (h : N ∈ u) : ∃ p q, u = p ++ N :: q ∧ N �
         obtain ⟨p, q, rfl, hp⟩ := ih ht
         exact ⟨a :: p, q, rfl, by simp [hp, Ne.symm ha]⟩
 
+/-- ORACLE: biology/ProteinPrime.v -- auxiliary to this port -/
 theorem prod_all_I {l : List Sym3} (h : ∀ y ∈ l, y = I) : (l.map toInt).prod = 1 :=
   List.prod_eq_one (by
     intro x hx

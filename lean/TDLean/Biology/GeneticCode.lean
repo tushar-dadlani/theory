@@ -62,7 +62,8 @@ def bondStrength : Nucleotide → BondStrength
   | G | C => .strong
   | A | T => .weak
 
-/-- Hydrogen bonds with the complement. -/
+/-- Hydrogen bonds with the complement.
+  ORACLE: biology/bio_nucleotide_spectral.v -- auxiliary to this port -/
 def hBonds : Nucleotide → ℤ
   | G | C => 3
   | A | T => 2
@@ -133,7 +134,8 @@ theorem base_editors (n : Nucleotide) :
 
 /-! ## The standard genetic code -/
 
-/-- The 20 amino acids and Stop. -/
+/-- The 20 amino acids and Stop.
+  ORACLE: biology/bio_nucleotide_spectral.v -- auxiliary to this port -/
 inductive AminoAcid
   | Ala | Arg | Asn | Asp | Cys | Gln | Glu | Gly | His | Ile
   | Leu | Lys | Met | Phe | Pro | Ser | Thr | Trp | Tyr | Val | Stop
@@ -141,7 +143,8 @@ inductive AminoAcid
 
 open AminoAcid
 
-/-- Third-position pyrimidine (T or C). -/
+/-- Third-position pyrimidine (T or C).
+  ORACLE: biology/bio_nucleotide_spectral.v -- auxiliary to this port -/
 def py3 : Nucleotide → Bool
   | T | C => true
   | _ => false
@@ -174,7 +177,8 @@ def translate : Nucleotide → Nucleotide → Nucleotide → AminoAcid
   | A, G, n => if py3 n then Ser else Arg
   | G, G, _ => Gly
 
-/-- Kyte–Doolittle hydropathy × 1000 (Stop := 0). -/
+/-- Kyte–Doolittle hydropathy × 1000 (Stop := 0).
+  ORACLE: biology/bio_genetic_code_functor.v -- auxiliary to this port -/
 def kd : AminoAcid → ℤ
   | Ile => 4500 | Val => 4200 | Leu => 3800 | Phe => 2800 | Cys => 2500
   | Met => 1900 | Ala => 1800 | Gly => -400 | Thr => -700 | Ser => -800
@@ -206,7 +210,8 @@ def codonSign (n1 n2 n3 : Nucleotide) : AminoSign :=
       | _ => .transition
     | _ => .transition
 
-/-- The sign class of an amino acid: ordered iff KD > 0 (Stop: transition). -/
+/-- The sign class of an amino acid: ordered iff KD > 0 (Stop: transition).
+  ORACLE: biology/bio_genetic_code_functor.v -- auxiliary to this port -/
 def aminoSign (a : AminoAcid) : AminoSign := if 0 < kd a then .ordered else .transition
 
 /-- Rocq's hand-written `codon_sign` is exactly `sign ∘ KD ∘ translate` on all 64 codons.
@@ -221,7 +226,8 @@ theorem ordered_iff (a : AminoAcid) :
     aminoSign a = .ordered ↔ a ∈ [Ile, Val, Leu, Phe, Cys, Met, Ala] := by
   cases a <;> decide
 
-/-- The table has 20 amino acids and 3 stop codons; every amino acid is coded. -/
+/-- The table has 20 amino acids and 3 stop codons; every amino acid is coded.
+  ORACLE: biology/bio_genetic_code_functor.v -- auxiliary to this port -/
 theorem translate_surjective : Function.Surjective (fun c : Nucleotide × Nucleotide × Nucleotide =>
     translate c.1 c.2.1 c.2.2) := by
   intro a
@@ -232,6 +238,7 @@ theorem translate_surjective : Function.Surjective (fun c : Nucleotide × Nucleo
     ⟨(C, C, C), rfl⟩, ⟨(T, C, T), rfl⟩, ⟨(A, C, A), rfl⟩, ⟨(T, G, G), rfl⟩, ⟨(T, A, T), rfl⟩,
     ⟨(G, T, G), rfl⟩, ⟨(T, A, A), rfl⟩]
 
+/-- ORACLE: biology/bio_genetic_code_functor.v -- auxiliary to this port -/
 theorem stop_codons :
     (Finset.univ.filter (fun c : Nucleotide × Nucleotide × Nucleotide =>
       translate c.1 c.2.1 c.2.2 = Stop)).card = 3 := by decide
@@ -254,7 +261,8 @@ theorem middle_strong_exceptions (n1 n2 n3 : Nucleotide) (h : n2 = C ∨ n2 = G)
       translate n1 n2 n3 = Ala ∨ translate n1 n2 n3 = Cys := by
   rcases h with rfl | rfl <;> cases n1 <;> cases n3 <;> decide
 
-/-- The majority class of the middle base: ordered for T, transition otherwise. -/
+/-- The majority class of the middle base: ordered for T, transition otherwise.
+  ORACLE: biology/bio_genetic_code_functor.v -- auxiliary to this port -/
 def middleRule : Nucleotide → AminoSign
   | T => .ordered
   | _ => .transition
