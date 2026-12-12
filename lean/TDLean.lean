@@ -5877,3 +5877,16 @@ import TDLean.Constructive.CxHsConj
 import TDLean.Constructive.CxLgHs
 import TDLean.Constructive.CxLgHs2
 import TDLean.Constructive.CxLgIsog
+
+-- Synthesis and the symbol ladder -- one wave (06-synthesis/; 00-04 of the ladder completed)
+import TDLean.Foundations.AxiomSets
+import TDLean.Foundations.Diagonal
+import TDLean.Foundations.Tables
+import TDLean.Synthesis.Cores
+import TDLean.Synthesis.Tower
+import TDLean.Symbols.Polygon
+import TDLean.Symbols.Refutations
+import TDLean.Symbols.Square
+import TDLean.Audit.FoundationsWave1
+import TDLean.Audit.SynthesisWave1
+import TDLean.Audit.SymbolsWave2
