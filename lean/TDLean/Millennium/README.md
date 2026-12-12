@@ -359,3 +359,24 @@ against mathlib's banned theta/FE modules in `Audit/CrossCheckBSDTheta`), and th
 `L(E, 1) = 2S > 0` (`BSDLOneGlue`, analytic rank `0`). **BSD-3 is done**: `BSD_E32` (`BSD32`) is the
 conclusion of `BirchSwinnertonDyer` for this curve, at its global minimal model (classical tier), and
 `BSD_W32_cf` (`BSD32Cx`) is the same rank-0 statement with every ingredient choice-free.
+
+## The Rocq `millennium-problems/` directory, ported (wave 11)
+
+All 18 files of the Rocq directory were surveyed against the statements above
+(`docs/migration/wave_geometry_sat_millennium.md`, guards in `Audit/MillenniumWave11.lean`).
+**None of them proves anything about RH, BSD, Hodge, Navier–Stokes, Yang–Mills, Poincaré or
+P vs NP.** Every "resolution" is one of: an axiom that is the conjecture about an uninterpreted
+`Parameter` (`Riemann.v : RH_from_kappa`, `RiemannHypothesisSpectral.v : spectral_flow_converges`,
+`YangMills.v : YangMills_quantum_bridge`, `CrossVerify.v`'s `*_in_framework`); a placeholder whose
+body is `True` (`Hodge.v : HodgeConjecture`, provable); an identity `A ↔ A` over the `FormalSystem`
+tower, which is constant after one step; or a reflexivity table. Three files are inconsistent.
+
+| Module | Rocq source | Content |
+|---|---|---|
+| `OctonionTable` | `OctonionMillennium.v` | its table is a commutative magma, not the octonions; **`oct_non_associative` (Admitted) is false** (both sides `e₇`): file inconsistent; the genuine octonions (signed Fano lines), non-associative; the Rocq orientation has zero divisors |
+| `TriadicMetric` | `triadic_riemannian_geometry.v` | **three false Admitted** (`i_metric_i_phase`, `n_metric_i_phase`, `cross_layer_via_omega`) and `both_layers_same_metric_phase`: file inconsistent; phase of a product = product of phases in `SignType` |
+| `PoincareGodel` | `poincare_godel_space.v` | **`perelman_theorem` + `topology_cannot_prove_poincare` prove `False`**; `template_from_poincare` (Admitted) false (per-orbit ≠ uniform convergence), true for finitely many objects |
+| `TowerCollapse` | `BirchSD.v`, `HodgeConjecture.v`, `Poincare.v`, `EulerZeta.v` (and `geometry-metric/` files) | the tower is constant after one step: positive "rank" impossible, "cohomology classes" empty, `simply_connected` holds of every system |
+| `Bogomolny` | `YangMills.v` | the instanton bound the file axiomatizes, pointwise: `\|⟨F, ⋆F⟩\| ≤ ‖F‖²`, equality iff (anti-)self-dual |
+| `CriticalLine` | `RiemannHypothesisSpectral.v`, `Riemann.v` | critical line = fixed set of `s ↦ 1 − s̄`; the Hilbert–Pólya mechanism; `HilbertPolyaHyp` (stated, not asserted) |
+| `CoqHyps` | `BSD.v`, `NavierStokes.v`, `EulerZeta.v` | `GrossZagierKolyvaginHyp` (theorem, not formalized) vs `RankLeOneConverse` (the direction the Rocq `Axiom Kolyvagin` asserts; open), both against `BSDAt`, not asserted; `Kolmogorov_scaling` is vacuous; `prime_factorization` provable; prime-sequence facts |
