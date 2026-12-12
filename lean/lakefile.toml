@@ -32,6 +32,7 @@ globs = [
   "TDLean.Dual.+",
   "TDLean.Emerge.+",
   "TDLean.FE.+",
+  "TDLean.Foundations.+",
   "TDLean.Factor.+",
   "TDLean.Float.+",
   "TDLean.Fourier.+",
@@ -58,5 +59,6 @@ globs = [
   "TDLean.PureReal.+",
   "TDLean.Spectral.+",
   "TDLean.Symbols.+",
+  "TDLean.Synthesis.+",
   "TDLean.Zeta.+",
 ]
