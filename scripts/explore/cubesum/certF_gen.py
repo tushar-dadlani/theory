@@ -1,7 +1,10 @@
 """Fast, split certificates for x³ + y³ = p (docs/bsd_cube_frontier_model.md, 2026-12-10 section).
 
     python3 -I certF_gen.py KIND p OUTDIR [--d6=E] [--frac=F] [--k=K] [--budget=S] [--parts=N] [--profile]
-                                          [--naive] [--stage=S] [--tel2]
+                                          [--naive] [--stage=S] [--tel2] [--cost=fit]
+      --cost=fit: split by the re-fitted block costs of frontier/cost_fit.py (`block_cost_fit`, §9.9 of the doc:
+               U/L entries cost ≈ (m/1000)^1.5, head checkpoints grow with their index) instead of `COST`;
+               default off (the committed splits).
       --stage=S (r1 only): stage the kernel's evaluation of `pwQ r n` at multiples of S (BSDCubeDerStage), needed
                for heads N0 ≳ 6400 (stack overflow at 6578); default off (the committed outputs).
       --tel2 (r1 only): the second-order tables `TabsE2` of BSDCubeApFast3 (`design2_int`, `cube_der_apartCF2/KF2`):
@@ -54,6 +57,21 @@ def block_cost(b):
             n = int(m.group(1)) if m else 1000
             return (COST["hg"] if base.startswith("hg") else c) * n
     return 5.0
+
+
+# re-fit on the measured rank-1 parts (frontier/cost_fit.py, gamma = 1.5; docs/bsd_cube_frontier_model.md §9.9):
+# part ≈ 10.9 s + Σ_blocks; U/L entry m: 0.00089·(m/1000)^1.5 (first order), 0.00128·(m/1000)^1.5 (tel2, tel3);
+# table entry 0.0077; head checkpoint i: 0.182·i
+COST_FIT = dict(part=10.9, ul1=0.00089, ul2=0.00128, htb=0.0077, lwi=0.182, gamma=1.5)
+
+
+def block_cost_fit(b):
+    """Estimated seconds of one heavy block, from `COST_FIT` (rank 1 only: U/L chunks, table, head checkpoints)."""
+    import cost_fit
+    f = cost_fit.features(b["text"], COST_FIT["gamma"])
+    c = COST_FIT
+    t = c["ul1"] * f[2] + c["ul2"] * f[3] + c["htb"] * f[4] + c["lwi"] * f[6]
+    return t if t > 0 else block_cost(b)
 
 
 def design1_int(p, N0, k=10000, Dr=10 ** 8, a_all=None):
@@ -263,7 +281,8 @@ def main():
     extra = ()
     if kind == "r2":
         extra = (f"CcD2F{p}_ge",)
-    mods, sinfo = modsplit.split(txt, name, cost=block_cost, budget=budget[0] if budget else 240,
+    cost = block_cost_fit if "--cost=fit" in flags else block_cost
+    mods, sinfo = modsplit.split(txt, name, cost=cost, budget=budget[0] if budget else 240,
                                  parts=parts[0] if parts else None, extra=extra)
     if "--profile" in flags:
         import gen
