@@ -5904,3 +5904,14 @@ import TDLean.Symbols.Square
 import TDLean.Audit.FoundationsWave1
 import TDLean.Audit.SynthesisWave1
 import TDLean.Audit.SymbolsWave2
+
+-- ARC-AGI and biology -- one wave (arc-agi/, biology/)
+import TDLean.Biology.Helix
+import TDLean.Biology.HelixArith
+import TDLean.Biology.Protein
+import TDLean.Biology.Drug
+import TDLean.Biology.GeneticCode
+import TDLean.Biology.BioCategory
+import TDLean.Biology.Spectral
+import TDLean.Biology.Dirac
+import TDLean.Audit.BiologyWave1

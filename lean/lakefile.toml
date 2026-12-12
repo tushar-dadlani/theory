@@ -62,5 +62,7 @@ globs = [
   "TDLean.Synthesis.+",
   "TDLean.Packages.+",
   "TDLean.Category.+",
+  "TDLean.ARC.+",
+  "TDLean.Biology.+",
   "TDLean.Zeta.+",
 ]
