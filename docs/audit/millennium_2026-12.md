@@ -897,3 +897,16 @@ below 1100 except 661, 1039, 1061; rank 2 at p = 19, 37, 127, 163, 271, 379, 397
   - 4153 needs a stronger (trapezoid) bound; its floor is −0.300.
   - The rank-2 floors at 1657 and 1801 become only marginally positive.
   - See `docs/bsd_cube_frontier_model.md` §9.8.
+
+## Update (2026-12-12): uniform rank-part BSD for x³ + y³ = p², every prime p ≡ 2, 5 (mod 9)
+
+- **`RVZInert.BSD_cube_sq25_all`**: for every p with `IsPrime p`, `p % 9 ∈ {2, 5}` and `p ≠ 2`, there is a W with `IsMinimalModel W (Ecs (p^2)) ∧ BSDAt W (Ecs (p^2))`.
+- **`L_cube_sq25_ne`**: under the same hypotheses, L(E, 1) ≠ 0 for every analytic continuation F.
+- **Axioms:** both theorems depend on `[propext, Classical.choice, Quot.sound]`. The Hecke-trick core (`RVZ.hecke_trick_sq2_aN`, `RVZ.hecke_trick_sq5_aN`) and the descent (`CS.curve_pointsSq`) depend only on `[propext, Quot.sound]`.
+- **Verification:** checked on main. The build passes (5196 jobs), and `#check` and `#print axioms` confirm the statements above.
+- **Proof:** the proof for x³ + y³ = p carries over with χ ↦ χ², where χ² = conj χ on primary elements.
+  - The mod-3 collapse identities (36·T and 144·T) are now proved once for an abstract character, in `Audit/RVZCollapse`.
+  - Relative to x³ + y³ = p the twist classes swap: p ≡ 2 uses the 36 identity and p ≡ 5 the 144 identity.
+  - The case p ≡ 5 reuses the generic `thetaFE_X` at conductor 9p², so the `BSDCube2FE1–4` chain did not have to be copied.
+- **Size:** 2050 new lines. The descent `spl_intSq` (x³ + y³ = p²z³ forces z = 0) is new.
+- **Probe:** `docs/cube_family_probe.md`. The companion family x³ + y³ = 2p (p ≡ 5) stays open; it needs a second 3-adic digit and a new descent.
