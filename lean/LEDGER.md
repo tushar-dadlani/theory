@@ -804,6 +804,44 @@ Lawvere's fixed-point theorem appears in both `Category.Lawvere` and `Foundation
 
 **Also refuted:** 29 false closed Admitted statements, including `Transformer.v`'s wall theorem and the three-body capstone.
 
+### 3.12 `arc-agi/`, `biology/`: ARC and Biology wave 1
+
+All 55 Coq files are covered: 54 ported and 1 duplicate. Full write-up: `docs/migration/wave_arc_biology.md`.
+
+**Modules**
+- `TDLean/ARC/`: 27 modules, built on the shared core `ARC/Grid`.
+- `TDLean/Biology/`: 8 modules.
+
+**Guards:** `Audit/{ARCWave1,ARCWave2,BiologyWave1}`. They cover 454 headlines, all at L1 or better; 62 depend on no axioms.
+
+**Verdicts (243 rows)**
+
+| Verdict | Count |
+|---|---:|
+| confirmed | 47 |
+| confirmed-but-trivial | 36 |
+| strengthened | 48 |
+| corrected | 80 |
+| absent-in-Coq | 32 |
+
+**Headline finding: no ARC file proves anything about a test grid that is not a demo input.**
+- Every solver first looks the test grid up among the demos (`Bench.lookupThen_bind`), so every "recovers the demo" theorem is circular.
+- The "SOUNDNESS / GENERALIZATION" banner is false (`Soundness.ground_truth_generalization_false`). The true version needs identifiability (`identifiable_generalizes`).
+- The multi-demo solvers compose the per-demo transforms, so two flip demos cancel each other.
+- The geometric benchmark is the honest exception: 7 of its 8 tasks are solved by detection, not lookup.
+
+**Biology contains no biology.**
+- The genetic code never appears in the Rocq files. Lean now has the explicit 64-codon table.
+- "Wobble is synonymous" is refuted by TGT/TGA and TTT/TTA.
+
+**Inconsistent axioms and closed admits:** 27, across 8 files, each refuted by a named theorem. Among them are `double_helix.v` (7), `bio_dirac_proofs.v` (6), `HelixArithClosed.v` (5), `ARC_AGI_GHS.v` (2) and `fredholm_arc.v` (2).
+
+**Interface axioms:** the remaining ones are carried as structure fields and are never asserted.
+
+### 3.13 Status: every Coq directory has a Lean home
+
+After §3.8–§3.12, every `.v` file outside `lean/` has a recorded disposition in Lean. Index: `docs/migration/README.md`. The Coq sources stay in place as the oracle.
+
 ## 4. Complete structure vs curated bundle
 
 Kept from the Coq LEDGER's third axis, in spirit: a theorem of the form
