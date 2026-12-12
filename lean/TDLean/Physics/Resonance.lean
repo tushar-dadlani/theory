@@ -12,7 +12,7 @@
   `Parameter`s, two `Axiom`s and one `Admitted`).
 
   FINDINGS.
-  * `separatrix_times_exist` (`:116`, Admitted) is **false** at `p = q = 1` (`t mod 1 = 1` is
+  * `separatrix_times_exist` (`:127`, Admitted) is **false** at `p = q = 1` (`t mod 1 = 1` is
     impossible), which its hypotheses `p ≥ 1`, `q ≥ 1` allow (`separatrix_times_exist_false`).
     True for `p, q ≥ 2` coprime (`separatrix_times`, CRT).
   * The header's "the joint phase fills all `pq` cells of `ℤ/p × ℤ/q`" is muddled: the joint
@@ -34,7 +34,7 @@ import Mathlib.Tactic.Linarith
 
 namespace TDLean.Physics.Resonance
 
-/-- `OrbitalResonanceStructure.v:63 joint_phase`, with the periods as arguments. -/
+/-- `OrbitalResonanceStructure.v:65 joint_phase`, with the periods as arguments. -/
 def jointPhase (T₁ T₂ t : ℕ) : ℕ × ℕ := (t % T₁, t % T₂)
 
 /-- **`p·T₁` is a period of the joint phase under a `p : q` resonance** (confirmed). No

@@ -5904,3 +5904,31 @@ import TDLean.Symbols.Square
 import TDLean.Audit.FoundationsWave1
 import TDLean.Audit.SynthesisWave1
 import TDLean.Audit.SymbolsWave2
+
+-- AI/ML, physics, cascade, experiments -- one wave (ai-ml/, physics/, cascade/, experiments/plddt_spectral/coq/)
+import TDLean.AIML.Agents
+import TDLean.AIML.AgentsProofLimits
+import TDLean.AIML.Codec
+import TDLean.AIML.ComputerBalanced
+import TDLean.AIML.ComputerCodeGen
+import TDLean.AIML.ComputerIso
+import TDLean.AIML.Language
+import TDLean.AIML.Learning
+import TDLean.AIML.LearningDiamond
+import TDLean.AIML.Memory
+import TDLean.AIML.SAT3
+import TDLean.AIML.SAT3English
+import TDLean.AIML.SAT3Operations
+import TDLean.AIML.Transformer
+import TDLean.AIML.TransformerTemporal
+import TDLean.Physics.Resonance
+import TDLean.Physics.Tables
+import TDLean.Physics.ThreeBody
+import TDLean.Cascade.Observable
+import TDLean.Cascade.Tower
+import TDLean.Experiments.Gershgorin
+import TDLean.Experiments.PLDDT
+import TDLean.Audit.AIMLWave1
+import TDLean.Audit.PhysicsWave1
+import TDLean.Audit.CascadeWave1
+import TDLean.Audit.ExperimentsWave1

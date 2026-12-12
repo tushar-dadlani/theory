@@ -11,7 +11,7 @@
   Banner: "ALL PROOFS CLOSED. ZERO Admitted." -- two results are Admitted.
 
   FINDINGS.
-  * `:262 stable_cells_count` (Admitted) and the capstone `:461 TRIADIC_THREE_BODY_MASTER`
+  * `:289 stable_cells_count` (Admitted) and the capstone `:463 TRIADIC_THREE_BODY_MASTER`
     (Admitted, item 7) are **false**: the 3×3 domain table has **four** `I_in` cells
     (`I∘I`, `I∘N`, `N∘I`, `N∘N`), not two; "stability probability = 2/9" is `4/9`
     (`stable_cells_count_false`, `stable_cells_count`). Both are closed statements, so
@@ -37,7 +37,7 @@ namespace TDLean.Physics.ThreeBody
 
 open TDLean.Packages.GHS (Sym7 compose7)
 
-/-- `TriadicThreeBody.v:76 compose`, verbatim (first match wins; F absorbs first). -/
+/-- `TriadicThreeBody.v:67 compose`, verbatim (first match wins; F absorbs first). -/
 def compose : Sym7 → Sym7 → Sym7
   | .Fin, _ => .Fin
   | _, .Fin => .Fin
@@ -88,17 +88,17 @@ theorem compose_eq_compose7_off :
 theorem compose_not_assoc :
     compose (compose .Map .Iin) .Iin ≠ compose .Map (compose .Iin .Iin) := by decide
 
-/-- `TriadicThreeBody.v:220 Stability`. -/
+/-- `TriadicThreeBody.v:154 Stability`. -/
 inductive Stability | Stable | Resonant | Absorbed | Transient
   deriving DecidableEq
 
-/-- `TriadicThreeBody.v:227 stability_of`. -/
+/-- `TriadicThreeBody.v:254 stability_of`. -/
 def stabilityOf : Sym7 → Stability
   | .Iin | .Iout | .Map => .Stable
   | .Nin | .Nout => .Transient
   | .Fin | .Fout => .Absorbed
 
-/-- `TriadicThreeBody.v:245 system_stability` on the three body letters (the `gauge` and
+/-- `TriadicThreeBody.v:272 system_stability` on the three body letters (the `gauge` and
   `table` fields are not read). -/
 def systemStability (a b c : Sym7) : Stability :=
   match stabilityOf a, stabilityOf b, stabilityOf c with
@@ -118,7 +118,7 @@ def systemStability (a b c : Sym7) : Stability :=
 theorem system_stability_ne_resonant (a b c : Sym7) : systemStability a b c ≠ .Resonant := by
   revert a b c; decide
 
-/-- `TriadicThreeBody.v:203 field_classify_body`. -/
+/-- `TriadicThreeBody.v:201 field_classify_body`. -/
 def classify (n : ℕ) : Sym7 :=
   if n % 3 = 0 then .Fin else if n % 2 = 0 then .Iin else .Nin
 
