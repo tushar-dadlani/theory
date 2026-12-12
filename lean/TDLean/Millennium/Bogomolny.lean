@@ -43,7 +43,8 @@ theorem inner_hstar (F : Fin 6 → ℝ) :
     ∑ i, F i * hstar F i = 2 * (F 0 * F 3 + F 1 * F 4 + F 2 * F 5) := by
   simp [Fin.sum_univ_six, hstar]; ring
 
-theorem sum_sq (F : Fin 6 → ℝ) : ∑ i, F i ^ 2 = F 0 ^ 2 + F 1 ^ 2 + F 2 ^ 2 + F 3 ^ 2 + F 4 ^ 2 + F 5 ^ 2 := by
+theorem sum_sq (F : Fin 6 → ℝ) :
+    ∑ i, F i ^ 2 = F 0 ^ 2 + F 1 ^ 2 + F 2 ^ 2 + F 3 ^ 2 + F 4 ^ 2 + F 5 ^ 2 := by
   simp [Fin.sum_univ_six]
 
 /-- ORACLE: YangMills.v : self_dual_action -- the pointwise **Bogomolny inequality**
@@ -62,15 +63,21 @@ theorem bogomolny_eq (F : Fin 6 → ℝ) :
     rcases abs_eq (by positivity) |>.1 h with h' | h'
     · left
       have h0 : (F 0 - F 3) ^ 2 + (F 1 - F 4) ^ 2 + (F 2 - F 5) ^ 2 = 0 := by nlinarith
-      have a : F 0 = F 3 := by nlinarith [sq_nonneg (F 0 - F 3), sq_nonneg (F 1 - F 4), sq_nonneg (F 2 - F 5)]
-      have b : F 1 = F 4 := by nlinarith [sq_nonneg (F 0 - F 3), sq_nonneg (F 1 - F 4), sq_nonneg (F 2 - F 5)]
-      have c : F 2 = F 5 := by nlinarith [sq_nonneg (F 0 - F 3), sq_nonneg (F 1 - F 4), sq_nonneg (F 2 - F 5)]
+      have a : F 0 = F 3 := by
+        nlinarith [sq_nonneg (F 0 - F 3), sq_nonneg (F 1 - F 4), sq_nonneg (F 2 - F 5)]
+      have b : F 1 = F 4 := by
+        nlinarith [sq_nonneg (F 0 - F 3), sq_nonneg (F 1 - F 4), sq_nonneg (F 2 - F 5)]
+      have c : F 2 = F 5 := by
+        nlinarith [sq_nonneg (F 0 - F 3), sq_nonneg (F 1 - F 4), sq_nonneg (F 2 - F 5)]
       funext i; fin_cases i <;> simp [hstar, a, b, c]
     · right
       have h0 : (F 0 + F 3) ^ 2 + (F 1 + F 4) ^ 2 + (F 2 + F 5) ^ 2 = 0 := by nlinarith
-      have a : F 3 = -F 0 := by nlinarith [sq_nonneg (F 0 + F 3), sq_nonneg (F 1 + F 4), sq_nonneg (F 2 + F 5)]
-      have b : F 4 = -F 1 := by nlinarith [sq_nonneg (F 0 + F 3), sq_nonneg (F 1 + F 4), sq_nonneg (F 2 + F 5)]
-      have c : F 5 = -F 2 := by nlinarith [sq_nonneg (F 0 + F 3), sq_nonneg (F 1 + F 4), sq_nonneg (F 2 + F 5)]
+      have a : F 3 = -F 0 := by
+        nlinarith [sq_nonneg (F 0 + F 3), sq_nonneg (F 1 + F 4), sq_nonneg (F 2 + F 5)]
+      have b : F 4 = -F 1 := by
+        nlinarith [sq_nonneg (F 0 + F 3), sq_nonneg (F 1 + F 4), sq_nonneg (F 2 + F 5)]
+      have c : F 5 = -F 2 := by
+        nlinarith [sq_nonneg (F 0 + F 3), sq_nonneg (F 1 + F 4), sq_nonneg (F 2 + F 5)]
       funext i; fin_cases i <;> simp [hstar, a, b, c]
   · rintro (h | h)
     · have a := congrFun h 0; have b := congrFun h 1; have c := congrFun h 2

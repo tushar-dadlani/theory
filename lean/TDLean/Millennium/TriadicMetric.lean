@@ -87,7 +87,8 @@ def toSign : TVal → SignType
   | F => 0
 
 /-- **The honest core**: the phase of a product is the product of phases (`SignType`). -/
-theorem phase_mul (x y : TReal) : toSign (phase (tmul x y)) = toSign (phase x) * toSign (phase y) := by
+theorem phase_mul (x y : TReal) :
+    toSign (phase (tmul x y)) = toSign (phase x) * toSign (phase y) := by
   cases x <;> cases y <;> rfl
 
 /-- ORACLE: triadic_riemannian_geometry.v : i_metric_i_phase -- Admitted there, and **false**:

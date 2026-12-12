@@ -1199,6 +1199,27 @@ import TDLean.NumberTheory.CyclicDistance
 import TDLean.NumberTheory.RSA
 import TDLean.NumberTheory.TrialDivision
 
+-- Geometry, complexity, millennium -- wave 1 of geometry-metric/, complexity-sat/,
+-- millennium-problems/ (docs/migration/wave_geometry_sat_millennium.md)
+import TDLean.Complexity.ThreeSAT
+import TDLean.Complexity.ConcreteTM
+import TDLean.Complexity.TriadicCost
+import TDLean.Complexity.Liftoff
+import TDLean.Geometry.SymbolTables
+import TDLean.Geometry.SetMetric
+import TDLean.Geometry.Euclid
+import TDLean.Geometry.Flow
+import TDLean.Millennium.OctonionTable
+import TDLean.Millennium.TriadicMetric
+import TDLean.Millennium.PoincareGodel
+import TDLean.Millennium.TowerCollapse
+import TDLean.Millennium.Bogomolny
+import TDLean.Millennium.CriticalLine
+import TDLean.Millennium.CoqHyps
+import TDLean.Audit.ComplexityWave1
+import TDLean.Audit.GeometryWave1
+import TDLean.Audit.MillenniumWave11
+
 -- Constructive arithmetic core -- ArithmeticCore and its mathlib bridge
 import TDLean.Core.ArithmeticCore
 import TDLean.Core.Bridge

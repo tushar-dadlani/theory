@@ -72,6 +72,7 @@ theorem nth_prime_facts :
 
 /-- ORACLE: EulerZeta.v : prime_factorization -- an `Axiom` there, and **provable** (`k = 0`,
   `e = 1`): its body `∃ k e, e > 0 ∧ True` is not the fundamental theorem of arithmetic. -/
-theorem prime_factorization (m : ℕ) (_ : m > 1) : ∃ k e : ℕ, e > 0 ∧ True := ⟨0, 1, one_pos, trivial⟩
+theorem prime_factorization (m : ℕ) (_ : m > 1) : ∃ _k e : ℕ, e > 0 ∧ True :=
+  ⟨0, 1, one_pos, trivial⟩
 
 end TDLean.Millennium.CoqHyps

@@ -94,7 +94,8 @@ theorem expDecay_converges : HasUniqueFixedPoint expDecay := by
   have ht : Filter.Tendsto (fun t => (x * exp (-t)) ^ 2) Filter.atTop (nhds 0) := by
     have := (tendsto_exp_neg_atTop_nhds_zero.const_mul x).pow 2
     simpa using this
-  obtain ⟨T, hT⟩ := Filter.eventually_atTop.1 (ht.eventually (ge_mem_nhds (show (0 : ℝ) < ε from hε)))
+  obtain ⟨T, hT⟩ :=
+    Filter.eventually_atTop.1 (ht.eventually (ge_mem_nhds (show (0 : ℝ) < ε from hε)))
   refine ⟨T, fun t htT => ?_⟩
   show (x * exp (-t)) ^ 2 ≤ (0 : ℝ) ^ 2 + ε
   rw [zero_pow two_ne_zero, zero_add]; exact hT t htT

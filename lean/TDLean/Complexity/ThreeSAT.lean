@@ -38,7 +38,8 @@ namespace TDLean.Complexity.ThreeSAT
 
 /-! ## The model (shared by the three `ThreeSAT_*.v` files) -/
 
-/-- ORACLE: ThreeSAT_InverseConstruction.v : Literal (= ThreeSAT_Instances.v, ThreeSAT_Polynomial.v). -/
+/-- ORACLE: ThreeSAT_InverseConstruction.v : Literal
+  (= ThreeSAT_Instances.v, ThreeSAT_Polynomial.v). -/
 structure Literal where
   var : ℕ
   pol : Bool
@@ -313,5 +314,52 @@ set_option maxRecDepth 100000 in
 theorem fano_not_two_colourable (R : Fin 8 → Bool) :
     ∃ a b : Fin 8, a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧ R a = R b ∧ R b = R (a ^^^ b) := by
   revert R; decide +kernel
+
+/-! ## `ThreeSAT_complete.v`: the composition axiom is inconsistent -/
+
+/-- ORACLE: ThreeSAT_complete.v : Hash. -/
+inductive Hash
+  | leafHash : List Bool → Hash
+  | nodeHash : Hash → Hash → Hash
+
+/-- ORACLE: ThreeSAT_complete.v : MerkleNode. -/
+inductive MerkleNode
+  | leaf : Hash → MerkleNode
+  | branch : Hash → MerkleNode → MerkleNode → MerkleNode
+
+/-- ORACLE: ThreeSAT_complete.v : root_hash. -/
+def rootHash : MerkleNode → Hash
+  | .leaf h => h
+  | .branch h _ _ => h
+
+/-- ORACLE: ThreeSAT_complete.v : combine. -/
+def combine (l r : MerkleNode) : MerkleNode := .branch (.nodeHash (rootHash l) (rootHash r)) l r
+
+/-- ORACLE: ThreeSAT_complete.v : DAGMorphism -- three generators, not closed under composition. -/
+inductive DAGMorphism : MerkleNode → MerkleNode → Type
+  | idMorph (m : MerkleNode) : DAGMorphism m m
+  | combMorph (l r : MerkleNode) : DAGMorphism l (combine l r)
+  | dagMorph (l r : MerkleNode) : DAGMorphism (combine l r) l
+
+theorem morph_shape {A B : MerkleNode} (f : DAGMorphism A B) :
+    A = B ∨ (∃ x, B = combine A x) ∨ (∃ x, A = combine B x) := by
+  cases f with
+  | idMorph => exact Or.inl rfl
+  | combMorph l r => exact Or.inr (Or.inl ⟨r, rfl⟩)
+  | dagMorph l r => exact Or.inr (Or.inr ⟨r, rfl⟩)
+
+/-- ORACLE: ThreeSAT_complete.v : compose_morph -- an `Axiom` there (banner: "No external axioms"),
+  and **inconsistent**: composing `CombMorph l l` with `CombMorph (combine l l) l` would inhabit
+  `DAGMorphism l (combine (combine l l) l)`, which is empty for a leaf `l`. -/
+theorem compose_morph_inconsistent :
+    (∀ {A B C : MerkleNode}, DAGMorphism A B → DAGMorphism B C → DAGMorphism A C) → False := by
+  intro comp
+  let l : MerkleNode := .leaf (.leafHash [])
+  have f := comp (DAGMorphism.combMorph l l) (DAGMorphism.combMorph (combine l l) l)
+  rcases morph_shape f with h | ⟨x, h⟩ | ⟨x, h⟩
+  · exact MerkleNode.noConfusion h
+  · simp only [combine, l, MerkleNode.branch.injEq] at h
+    exact MerkleNode.noConfusion h.2.1
+  · exact MerkleNode.noConfusion h
 
 end TDLean.Complexity.ThreeSAT
