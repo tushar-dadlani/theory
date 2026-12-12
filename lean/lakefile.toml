@@ -68,5 +68,7 @@ globs = [
   "TDLean.Physics.+",
   "TDLean.Cascade.+",
   "TDLean.Experiments.+",
+  "TDLean.ARC.+",
+  "TDLean.Biology.+",
   "TDLean.Zeta.+",
 ]
