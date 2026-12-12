@@ -623,6 +623,39 @@ carried by the definition (rates, bounds, moduli, positivity indices). All 42 gu
 
 ---
 
+### 3.8 `06-synthesis/` and the rest of the ladder (`00`–`04`): Foundations, Synthesis, Symbols wave 2
+
+Full write-up, including the verdict table, the not-ported list and a disposition for every file (126 of 126): `docs/migration/wave_synthesis_ladder.md`.
+
+**Modules**
+- `TDLean/Foundations/{Diagonal,AxiomSets,Tables}`
+- `TDLean/Synthesis/{Tower,Cores}`
+- `TDLean/Symbols/{Polygon,Refutations,Square}`
+
+**Guards:** `Audit/{FoundationsWave1,SynthesisWave1,SymbolsWave2}`. They cover 125 headlines, all at L1 or below; 48 are axiom-free (L0).
+
+**Verdicts (63):** corrected 29, absent-in-Coq 13, strengthened 9, confirmed 8, confirmed-but-trivial 4.
+
+**Headline findings**
+- **`00-foundations/` derives nothing it postulates.**
+  - Its honest core is Lawvere's fixed-point theorem (`Foundations.Diagonal`, not in mathlib).
+  - From that theorem: a reflexive type is at most a point (`holonomy_axiom_reduction.v:110 ReflexiveType` is `Unit`), and naive comprehension is Russell's paradox (`triadic_set_theory.v`).
+  - A sound provability predicate makes its diagonal sentence true and unprovable.
+- **The capstone tower is constant from stage 1.** With `kernel ⊆ domain` as a record field, one step returns `(D, ∅)`, and every "tower converges / kernel vanishes" result rests on that. `PERELMAN` restates a definition. The only non-literal field of `CAPSTONE` is `[0,1] \ (0,1] = {0}`.
+- **No Millennium problem is stated faithfully in `06-synthesis/`.**
+  - `CrossVerify.v` asserts them as axioms, and Hodge is `True`.
+  - `UniversalTheorem.v` re-exports them as "PROVABLE".
+  - `Unified.v` reaches its theorems through a false Admitted lemma.
+  - Compare the faithful statements in `TDLean/Millennium/`.
+
+**Inconsistent axiom sets:** 23 more files, counting a false Admitted lemma as an axiom. Among them `ObserverInstability`, `PhilosopherGap`, `foldcollapse`, `HumanTriple`, `DualPrism`, `triadic_set_theory`, `Unified` and `GeneratorAttractor`; the full list is in the write-up.
+
+**Corrections to §3.4**
+- `set_witnessing.v` and `FanoGeneratingFunction.v` are inconsistent, not merely false at one point.
+- `InfinityThroughApex.v` has 2 admits, not 4.
+- `tLe` is total.
+- `diagonal_comparator.v:23` is also false.
+
 ## 4. Complete structure vs curated bundle
 
 Kept from the Coq LEDGER's third axis, in spirit: a theorem of the form
