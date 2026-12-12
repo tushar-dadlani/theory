@@ -883,3 +883,17 @@ below 1100 except 661, 1039, 1061; rank 2 at p = 19, 37, 127, 163, 271, 379, 397
   - A kernel stack overflow at head length N0 ≈ 6500 is avoided by staged evaluation (`BSDCubeDerStage.stage_ok`).
 - **Exceptions:** 1129 and 1489 have small L′(1). The integer certificate's loss floor is negative there (−0.012 and −0.158, even at k = 10¹⁰). Closing them needs a sharper tail (telescoping) bound; see `docs/bsd_cube_frontier_model.md` §9.7.
 - **Verified on main:** the build passes (5236 jobs), `#check` and `#print axioms` confirm the statements above, and `check_sorry.sh` passed on the agent branch (8949 files clean).
+
+## Update (2026-12-12): rank 1 for x³ + y³ = p at every prime p ≡ 4, 7, 8 (mod 9) below 1500, no exceptions
+
+- **`TDLean.Audit.BridgeBSDCubeR1Z2.BSD_cube_rank1_below1500`**: for every p with `IsPrime p`, `p % 9 ∈ {4, 7, 8}` and `p < 1500`, there is a W with `IsMinimalModel W (Ecs p) ∧ BSDAt W (Ecs p)`.
+  - The axioms are `[propext, Classical.choice, Quot.sound]`.
+  - Verified on main: the build passes (5252 jobs), and `#check` and `#print axioms` confirm the statement.
+- **The new bound.** `Millennium/BSDCubeApFast3` (choice-free) replaces the first-order Riemann telescoping in the L′ certificate with a second-order bound:
+  - upper: e^{−a} − e^{−b} ≤ (b−a)(¾e^{−a} + ¼e^{−b});
+  - lower: e^{−a} − e^{−b} ≥ e^{−b}((b−a) + ¼(b−a)²).
+- **Effect on the loss floors:** 1129 goes from −0.014 to +0.376, and 1489 from −0.160 to +0.270. Both primes are now certified, with points from PARI Heegner points used as an untrusted oracle.
+- **Still open:**
+  - 4153 needs a stronger (trapezoid) bound; its floor is −0.300.
+  - The rank-2 floors at 1657 and 1801 become only marginally positive.
+  - See `docs/bsd_cube_frontier_model.md` §9.8.
