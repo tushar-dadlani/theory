@@ -1,0 +1,240 @@
+/-
+  TDLean.Cascade.Tower -- `cascade/Tower.v` and `cascade/Cascade.v`: a graded tower of
+  generators with partial "bridges" to the level below, decidable coherence, and the cascade
+  theorem (a generator is broken iff some descent from it reaches an orphan).
+
+  ORACLE: cascade/Tower.v, cascade/Cascade.v
+
+  WHAT THE ROCQ FILES DO. This is the one directory in this wave whose Rocq development is
+  sound as written: zero axioms, zero admits, honest banners, and an explicit audit file.
+  Objects are exponent vectors `nat → nat`, reachability `Reach` is the submonoid generated
+  by the coherent generators (stated up to pointwise equality to avoid funext), and coherence
+  is a bounded Boolean recursion.
+
+  FINDINGS.
+  * Every result is **confirmed**: the lattice laws, support confinement, `reach_complete`,
+    `reach_iff`, `coherent_descends`, `cascade_upward`, `cascade_root`, `broken_iff_orphan`,
+    `orphan_confines`.
+  * **Strengthened**: over finitely supported vectors (`ℕ →₀ ℕ`) reachability is literally
+    `AddSubmonoid.closure` of the coherent unit vectors, and it is characterised by support
+    with no bound hypothesis (`mem_reach_iff`); the bound `bounded n x` that Rocq's
+    `reach_iff` needs is what finite support provides. Pointwise equality is not needed
+    since Lean has funext.
+  * `gcd · lcm = product` in exponent form (`vmeet_vjoin_vadd`) is `min + max = sum`.
+-/
+import Mathlib.Data.Finsupp.Basic
+import Mathlib.Algebra.Group.Submonoid.Operations
+import Mathlib.Algebra.BigOperators.Finsupp.Basic
+import Mathlib.Order.Lattice
+
+namespace TDLean.Cascade
+
+/-! ## Objects at a level -/
+
+/-- `Tower.v:46 Vec`: an exponent vector. -/
+abbrev Vec := ℕ → ℕ
+
+/-- `Tower.v:61 supp`. -/
+def supp (x : Vec) (g : ℕ) : Prop := 0 < x g
+
+/-- `Tower.v:62 bounded`. -/
+def Bounded (n : ℕ) (x : Vec) : Prop := ∀ i, n ≤ i → x i = 0
+
+/-- **Divisibility of exponent vectors is a lattice with meet = `min` (gcd) and join = `max`
+  (lcm), and `gcd · lcm = product`** (`min + max = sum`). In Lean `ℕ → ℕ` is a lattice
+  under the pointwise order, so the Rocq lemmas are instances (confirmed).
+  ORACLE: cascade/Tower.v : vle_refl, vle_trans, vmeet_lb_l, vmeet_lb_r, vmeet_glb,
+  vjoin_ub_l, vjoin_ub_r, vjoin_lub, vmeet_vjoin_vadd -/
+theorem vmeet_vjoin_vadd (x y : Vec) (i : ℕ) : (x ⊓ y) i + (x ⊔ y) i = x i + y i := by
+  simp only [Pi.inf_apply, Pi.sup_apply]
+  omega
+
+/-! ## The tower -/
+
+/-- `Tower.v:115 Tower`: `size l` bounds the generators at level `l`; `br l g` is the
+  factorisation of generator `g` of level `l` into level `l - 1`, `none` = orphan. -/
+structure Tower where
+  size : ℕ → ℕ
+  br : ℕ → ℕ → Option Vec
+
+/-- `Tower.v:120 Orphan`. -/
+def Orphan (T : Tower) (lvl g : ℕ) : Prop := T.br lvl g = none
+
+/-- `Tower.v:134 chk_aux`: every generator `k < n` in the support of `v` passes `f`. -/
+def chkAux (f : ℕ → Bool) (v : Vec) : ℕ → Bool
+  | 0 => true
+  | k + 1 => (!(decide (0 < v k)) || f k) && chkAux f v k
+
+/-- `Tower.v:140 cohb`: decidable coherence, recursively down to level 0. -/
+def cohb (T : Tower) : ℕ → ℕ → Bool
+  | 0, _ => true
+  | l + 1, g =>
+    match T.br (l + 1) g with
+    | none => false
+    | some v => chkAux (cohb T l) v (T.size l)
+
+/-- `Tower.v:159 coh`. -/
+def Coh (T : Tower) (lvl g : ℕ) : Prop := cohb T lvl g = true
+
+/-- `Tower.v:160 Broken`. -/
+def Broken (T : Tower) (lvl g : ℕ) : Prop := cohb T lvl g = false
+
+theorem not_coh_iff_broken (T : Tower) (lvl g : ℕ) : ¬ Coh T lvl g ↔ Broken T lvl g := by
+  simp [Coh, Broken]
+
+/-- **An orphan is broken; level 0 is coherent** (confirmed).
+  ORACLE: cascade/Tower.v : orphan_broken, coh_zero, coh_dec, not_coh_broken -/
+theorem orphan_broken (T : Tower) (l g : ℕ) (h : Orphan T (l + 1) g) : Broken T (l + 1) g := by
+  have h' : T.br (l + 1) g = none := h
+  simp only [Broken, cohb, h']
+
+theorem coh_zero (T : Tower) (g : ℕ) : Coh T 0 g := rfl
+
+theorem chkAux_true {f : ℕ → Bool} {v : Vec} {n k : ℕ} (h : chkAux f v n = true) (hk : k < n)
+    (hv : 0 < v k) : f k = true := by
+  induction n with
+  | zero => omega
+  | succ m ih =>
+    simp only [chkAux, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true',
+      decide_eq_false_iff_not, not_lt] at h
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hk with hk | rfl
+    · exact ih h.2 hk
+    · rcases h.1 with h1 | h1
+      · omega
+      · exact h1
+
+theorem chkAux_false {f : ℕ → Bool} {v : Vec} {n : ℕ} (h : chkAux f v n = false) :
+    ∃ k, k < n ∧ 0 < v k ∧ f k = false := by
+  induction n with
+  | zero => simp [chkAux] at h
+  | succ m ih =>
+    simp only [chkAux, Bool.and_eq_false_iff, Bool.or_eq_false_iff, Bool.not_eq_false',
+      decide_eq_true_eq] at h
+    rcases h with ⟨hv, hf⟩ | h
+    · exact ⟨m, Nat.lt_succ_self m, hv, hf⟩
+    · obtain ⟨k, hk, hv, hf⟩ := ih h
+      exact ⟨k, Nat.lt_succ_of_lt hk, hv, hf⟩
+
+/-! ## Reachability -/
+
+/-- `Tower.v:191 Reach`, over finitely supported vectors: the additive submonoid generated by
+  the unit vectors of the coherent generators. -/
+noncomputable def reach (T : Tower) (lvl : ℕ) : AddSubmonoid (ℕ →₀ ℕ) :=
+  AddSubmonoid.closure {x | ∃ g, Coh T lvl g ∧ x = Finsupp.single g 1}
+
+/-- **Reachability is exactly "supported on coherent generators"** -- support confinement
+  and its converse at once, with no boundedness hypothesis (strengthened: Rocq's `reach_iff`
+  needs `bounded n x`, `reach_complete` an induction on the bound).
+  ORACLE: cascade/Tower.v : support_confinement, reach_complete, reach_iff, reach_scaled,
+  orphan_blocks_reach -/
+theorem mem_reach_iff (T : Tower) (lvl : ℕ) (x : ℕ →₀ ℕ) :
+    x ∈ reach T lvl ↔ ∀ g ∈ x.support, Coh T lvl g := by
+  constructor
+  · intro hx
+    induction hx using AddSubmonoid.closure_induction with
+    | mem y hy =>
+      obtain ⟨g, hg, rfl⟩ := hy
+      intro g' hg'
+      rw [Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at hg'
+      exact hg' ▸ hg
+    | zero => simp
+    | add y z _ _ hy hz =>
+      intro g hg
+      rcases Finset.mem_union.mp (Finsupp.support_add hg) with h | h
+      · exact hy g h
+      · exact hz g h
+  · intro h
+    rw [← Finsupp.sum_single x]
+    refine AddSubmonoid.sum_mem _ fun g hg => ?_
+    have hg' : Coh T lvl g := h g (by simpa using hg)
+    have h1 : Finsupp.single g 1 ∈ reach T lvl :=
+      AddSubmonoid.subset_closure (show Finsupp.single g 1 ∈
+        {x | ∃ g, Coh T lvl g ∧ x = Finsupp.single g 1} from ⟨g, hg', rfl⟩)
+    generalize x g = k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [show k + 1 = k + 1 from rfl, Finsupp.single_add]
+      exact AddSubmonoid.add_mem _ ih h1
+
+/-- **Support confinement, contrapositive** (confirmed): an object using a broken generator is
+  unreachable.
+  ORACLE: cascade/Tower.v : orphan_blocks_reach, support_confinement -/
+theorem orphan_blocks_reach (T : Tower) (lvl : ℕ) (x : ℕ →₀ ℕ) (g : ℕ) (hs : g ∈ x.support)
+    (hb : Broken T lvl g) : x ∉ reach T lvl := fun hx =>
+  (not_coh_iff_broken T lvl g).mpr hb ((mem_reach_iff T lvl x).mp hx g hs)
+
+/-! ## The cascade (`Cascade.v`) -/
+
+/-- `Cascade.v:84 WF`: bridges land on existing generators. -/
+def WF (T : Tower) : Prop := ∀ lvl g v, T.br (lvl + 1) g = some v → Bounded (T.size lvl) v
+
+/-- `Cascade.v:104 Descends`: `g` at level `lvl` factors through bridges into `h` at `m`. -/
+inductive Descends (T : Tower) : ℕ → ℕ → ℕ → ℕ → Prop
+  | refl (lvl g : ℕ) : Descends T lvl g lvl g
+  | step {l g h m k : ℕ} (v : Vec) : T.br (l + 1) g = some v → supp v h →
+      Descends T l h m k → Descends T (l + 1) g m k
+
+/-- **Descent is transitive** (confirmed).
+  ORACLE: cascade/Cascade.v : descends_trans -/
+theorem Descends.trans {T : Tower} {a x b y c z : ℕ} (h₁ : Descends T a x b y)
+    (h₂ : Descends T b y c z) : Descends T a x c z := by
+  induction h₁ with
+  | refl => exact h₂
+  | step v hbr hs _ ih => exact .step v hbr hs (ih h₂)
+
+theorem wf_supp_lt {T : Tower} (hwf : WF T) {l g h : ℕ} {v : Vec} (hbr : T.br (l + 1) g = some v)
+    (hs : supp v h) : h < T.size l := by
+  by_contra hge
+  have := hwf l g v hbr h (Nat.le_of_not_lt hge)
+  simp [supp, this] at hs
+
+/-- **Coherence is a subcoalgebra: it passes to every descendant** (confirmed).
+  ORACLE: cascade/Cascade.v : coherent_descends -/
+theorem coherent_descends {T : Tower} (hwf : WF T) {lvl g m h : ℕ} (hd : Descends T lvl g m h)
+    (hc : Coh T lvl g) : Coh T m h := by
+  induction hd with
+  | refl => exact hc
+  | @step l g h m k v hbr hs _ ih =>
+    apply ih
+    simp only [Coh, cohb, hbr] at hc
+    exact chkAux_true hc (wf_supp_lt hwf hbr hs) hs
+
+/-- **The cascade: a break below forces a break above** (confirmed).
+  ORACLE: cascade/Cascade.v : cascade_upward -/
+theorem cascade_upward {T : Tower} (hwf : WF T) {lvl g m h : ℕ} (hd : Descends T lvl g m h)
+    (hb : Broken T m h) : Broken T lvl g :=
+  (not_coh_iff_broken T lvl g).mp fun hc =>
+    (not_coh_iff_broken T m h).mpr hb (coherent_descends hwf hd hc)
+
+/-- **Every break traces to an orphan at a positive level** (confirmed). `WF` is not needed
+  for this direction.
+  ORACLE: cascade/Cascade.v : cascade_root -/
+theorem cascade_root (T : Tower) : ∀ (lvl g : ℕ), Broken T lvl g →
+    ∃ m h, Descends T lvl g (m + 1) h ∧ Orphan T (m + 1) h
+  | 0, g, hb => by simp [Broken, cohb] at hb
+  | l + 1, g, hb => by
+    simp only [Broken, cohb] at hb
+    cases hbr : T.br (l + 1) g with
+    | none => exact ⟨l, g, .refl _ _, hbr⟩
+    | some v =>
+      rw [hbr] at hb
+      obtain ⟨k, -, hv, hf⟩ := chkAux_false hb
+      obtain ⟨m, h, hd, ho⟩ := cascade_root T l k hf
+      exact ⟨m, h, .step v hbr hv hd, ho⟩
+
+/-- **The cascade theorem: a generator is broken iff some descent from it reaches an
+  orphan** (confirmed).
+  ORACLE: cascade/Cascade.v : broken_iff_orphan, cascade_computable -/
+theorem broken_iff_orphan {T : Tower} (hwf : WF T) (lvl g : ℕ) :
+    Broken T lvl g ↔ ∃ m h, Descends T lvl g (m + 1) h ∧ Orphan T (m + 1) h :=
+  ⟨cascade_root T lvl g, fun ⟨m, h, hd, ho⟩ => cascade_upward hwf hd (orphan_broken T m h ho)⟩
+
+/-- **An orphan below a generator confines every object using it** (confirmed).
+  ORACLE: cascade/Cascade.v : orphan_confines -/
+theorem orphan_confines {T : Tower} (hwf : WF T) {lvl g m h : ℕ} (x : ℕ →₀ ℕ)
+    (hd : Descends T lvl g (m + 1) h) (ho : Orphan T (m + 1) h) (hs : g ∈ x.support) :
+    x ∉ reach T lvl :=
+  orphan_blocks_reach T lvl x g hs ((broken_iff_orphan hwf lvl g).mpr ⟨m, h, hd, ho⟩)
+
+end TDLean.Cascade
