@@ -1,0 +1,68 @@
+== (a) D = p^2, m = p, chi_D = chi_p^2
+p=   5 (mod 9 = 5) chi_D(w)=w^1  Lalg=+2.0000000000 ref 2 err 7.1e-15 ImT 1e-16  collapse(k=2) err 2.9e-16  H/P ratio +24.811657095198-5e-15i (vs -wp'(1/3)/2: 1e-13)
+p=  11 (mod 9 = 2) chi_D(w)=w^2  Lalg=+1.0000000000 ref 1 err 2.5e-14 ImT 1e-16  collapse(k=1) err 2.0e-15  H/P ratio +24.811657095198-2e-14i (vs -wp'(1/3)/2: 7e-13)
+p=  23 (mod 9 = 5) chi_D(w)=w^1  Lalg=+8.0000000000 ref 8 err 4.7e-14 ImT 6e-16  collapse(k=2) err 1.6e-16  H/P ratio +24.811657095198-5e-15i (vs -wp'(1/3)/2: 9e-14)
+p=  29 (mod 9 = 2) chi_D(w)=w^2  Lalg=+4.0000000000 ref 4 err 8.5e-14 ImT 1e-15  collapse(k=1) err 2.4e-15  H/P ratio +24.811657095198-2e-15i (vs -wp'(1/3)/2: 3e-13)
+p=  41 (mod 9 = 5) chi_D(w)=w^1  Lalg=+2.0000000000 ref 2 err 6.3e-14 ImT 4e-15  collapse(k=2) err 8.3e-15  H/P ratio +24.811657095199+3e-14i (vs -wp'(1/3)/2: 1e-12)
+p=  47 (mod 9 = 2) chi_D(w)=w^2  Lalg=+25.0000000000 ref 25 err 1.9e-13 ImT 7e-15  collapse(k=1) err 4.5e-16  H/P ratio +24.811657095198+6e-15i (vs -wp'(1/3)/2: 8e-14)
+p=  59 (mod 9 = 5) chi_D(w)=w^1  Lalg=+8.0000000000 ref 8 err 6.0e-13 ImT 3e-15  collapse(k=2) err 3.0e-15  H/P ratio +24.811657095199+1e-13i (vs -wp'(1/3)/2: 1e-12)
+p=  83 (mod 9 = 2) chi_D(w)=w^2  Lalg=+4.0000000000 ref 4 err 4.1e-13 ImT 2e-14  collapse(k=1) err 2.0e-14
+p= 101 (mod 9 = 2) chi_D(w)=w^2  Lalg=+1.0000000000 ref 1 err 3.7e-13 ImT 6e-15  collapse(k=1) err 4.6e-14
+p= 113 (mod 9 = 5) chi_D(w)=w^1  Lalg=+2.0000000000 ref 2 err 4.7e-13 ImT 4e-14  collapse(k=2) err 5.7e-14
+p= 131 (mod 9 = 5) chi_D(w)=w^1  Lalg=+50.0000000000 ref 50 err 1.2e-12 ImT 6e-15  collapse(k=2) err 3.9e-15
+p= 137 (mod 9 = 2) chi_D(w)=w^2  Lalg=+16.0000000000 ref 16 err 2.4e-12 ImT 2e-14  collapse(k=1) err 2.2e-14
+p= 149 (mod 9 = 5) chi_D(w)=w^1  Lalg=+50.0000000000 ref 50 err 1.9e-12 ImT 2e-14  collapse(k=2) err 2.1e-15
+p= 167 (mod 9 = 5) chi_D(w)=w^1  Lalg=+2.0000000000 ref 2 err 5.4e-13 ImT 8e-14  collapse(k=2) err 2.2e-13
+p= 173 (mod 9 = 2) chi_D(w)=w^2  Lalg=+64.0000000000 ref 64 err 2.2e-12 ImT 3e-14  collapse(k=1) err 1.9e-15
+p= 191 (mod 9 = 2) chi_D(w)=w^2  Lalg=+49.0000000000 ref 49 err 3.0e-12 ImT 7e-14  collapse(k=1) err 6.6e-15
+p= 227 (mod 9 = 2) chi_D(w)=w^2  Lalg=+1.0000000000 ref 1 err 4.8e-12 ImT 3e-15  collapse(k=1) err 3.2e-13
+p= 239 (mod 9 = 5) chi_D(w)=w^1  Lalg=+8.0000000000 ref 8 err 2.9e-12 ImT 4e-14  collapse(k=2) err 1.8e-14
+p= 257 (mod 9 = 5) chi_D(w)=w^1  Lalg=+32.0000000000 ref 32 err 4.0e-12 ImT 2e-14  collapse(k=2) err 3.8e-15
+p= 263 (mod 9 = 2) chi_D(w)=w^2  Lalg=+1.0000000000 ref 1 err 5.0e-12 ImT 1e-13  collapse(k=1) err 2.8e-13
+p= 281 (mod 9 = 2) chi_D(w)=w^2  Lalg=+64.0000000000 ref 64 err 4.1e-12 ImT 2e-14  collapse(k=1) err 9.9e-15
+p= 293 (mod 9 = 5) chi_D(w)=w^1  Lalg=+8.0000000000 ref 8 err 5.1e-12 ImT 2e-13  collapse(k=2) err 2.0e-14
+p= 311 (mod 9 = 5) chi_D(w)=w^1  Lalg=+2.0000000000 ref 2 err 6.7e-12 ImT 1e-13  collapse(k=2) err 3.0e-14
+p= 317 (mod 9 = 2) chi_D(w)=w^2  Lalg=+169.0000000000 ref 169 err 5.6e-12 ImT 3e-14  collapse(k=1) err 1.2e-15
+p= 347 (mod 9 = 5) chi_D(w)=w^1  Lalg=+50.0000000000 ref 50 err 8.8e-12 ImT 3e-13  collapse(k=2) err 2.1e-14
+p= 353 (mod 9 = 2) chi_D(w)=w^2  Lalg=+16.0000000000 ref 16 err 7.6e-12 ImT 6e-13  collapse(k=1) err 2.1e-14
+p= 383 (mod 9 = 5) chi_D(w)=w^1  Lalg=+98.0000000000 ref 98 err 1.2e-11 ImT 1e-13  collapse(k=2) err 1.8e-14
+p= 389 (mod 9 = 2) chi_D(w)=w^2  Lalg=+49.0000000000 ref 49 err 6.5e-12 ImT 1e-13  collapse(k=1) err 2.2e-14
+p= 401 (mod 9 = 5) chi_D(w)=w^1  Lalg=+50.0000000000 ref 50 err 7.5e-12 ImT 3e-14  collapse(k=2) err 9.1e-15
+p= 419 (mod 9 = 5) chi_D(w)=w^1  Lalg=+32.0000000000 ref 32 err 4.5e-12 ImT 2e-13  collapse(k=2) err 8.7e-15
+p= 443 (mod 9 = 2) chi_D(w)=w^2  Lalg=+49.0000000000 ref 49 err 1.4e-11 ImT 1e-12  collapse(k=1) err 2.4e-14
+p= 461 (mod 9 = 2) chi_D(w)=w^2  Lalg=+4.0000000000 ref 4 err 6.5e-12 ImT 2e-13  collapse(k=1) err 2.5e-13
+p= 479 (mod 9 = 2) chi_D(w)=w^2  Lalg=+25.0000000000 ref 25 err 1.1e-11 ImT 9e-14  collapse(k=1) err 4.9e-14
+p= 491 (mod 9 = 5) chi_D(w)=w^1  Lalg=+32.0000000000 ref 32 err 5.5e-12 ImT 2e-13  collapse(k=2) err 1.1e-14
+p= 509 (mod 9 = 5) chi_D(w)=w^1  Lalg=+50.0000000000 ref 50 err 5.4e-12 ImT 2e-13  collapse(k=2) err 1.0e-14
+p= 563 (mod 9 = 5) chi_D(w)=w^1  Lalg=+32.0000000000 ref 32 err 2.4e-11 ImT 2e-13  collapse(k=2) err 3.4e-14
+p= 569 (mod 9 = 2) chi_D(w)=w^2  Lalg=+25.0000000000 ref 25 err 2.0e-11 ImT 3e-13  collapse(k=1) err 5.5e-14
+p= 587 (mod 9 = 2) chi_D(w)=w^2  Lalg=+25.0000000000 ref 25 err 1.6e-11 ImT 3e-14  collapse(k=1) err 8.4e-14
+p= 599 (mod 9 = 5) chi_D(w)=w^1  Lalg=+50.0000000000 ref 50 err 1.5e-11 ImT 2e-14  collapse(k=2) err 3.8e-14
+p= 617 (mod 9 = 5) chi_D(w)=w^1  Lalg=+32.0000000000 ref 32 err 1.4e-11 ImT 8e-15  collapse(k=2) err 2.0e-14
+p= 641 (mod 9 = 2) chi_D(w)=w^2  Lalg=+1.0000000000 ref 1 err 3.7e-11 ImT 1e-12  collapse(k=1) err 6.5e-12
+p= 653 (mod 9 = 5) chi_D(w)=w^1  Lalg=+2.0000000000 ref 2 err 1.4e-11 ImT 9e-14  collapse(k=2) err 4.5e-13
+p= 659 (mod 9 = 2) chi_D(w)=w^2  Lalg=+64.0000000000 ref 64 err 1.3e-11 ImT 9e-16  collapse(k=1) err 1.6e-14
+p= 677 (mod 9 = 2) chi_D(w)=w^2  Lalg=+25.0000000000 ref 25 err 3.0e-11 ImT 4e-14  collapse(k=1) err 5.9e-14
+p= 743 (mod 9 = 5) chi_D(w)=w^1  Lalg=+32.0000000000 ref 32 err 2.0e-11 ImT 4e-13  collapse(k=2) err 1.8e-14
+p= 761 (mod 9 = 5) chi_D(w)=w^1  Lalg=+200.0000000000 ref 200 err 2.4e-11 ImT 4e-13  collapse(k=2) err 5.1e-15
+p= 797 (mod 9 = 5) chi_D(w)=w^1  Lalg=+32.0000000000 ref 32 err 3.1e-11 ImT 2e-12  collapse(k=2) err 1.3e-14
+== (b) D = 2p, m = 2p, chi_D = chi_2^e2 chi_p^ep  (p = 5 mod 9); Lalg = +D^{1/3} S/(2m) (sign: lift 3c + 2p)
+p=   5 ref 3: chi_2 chi_p: Lalg=+3.00000000000 err 7.1e-15 ImT 2e-16 chi_D(w)=w^0 [9T = sum chi (X^3-16)/(X^3-64): err 3e-16]  N0=72  T=+2.320794  decomp err 3.8e-15  H/P +24.811657095198 (vs -wp'(1/3)/2: 5e-15)   others: (2,2):+1.3925 (1,2):+0.0000 (2,1):+0.0000
+p=  23 ref 3: chi_2 chi_p: Lalg=+3.00000000000 err 6.0e-14 ImT 5e-16 chi_D(w)=w^0 [9T = sum chi (X^3-16)/(X^3-64): err 9e-15]  N0=1584  T=+6.419116  decomp err 3.0e-14  H/P +24.811657095197 (vs -wp'(1/3)/2: 6e-13)   others: (2,2):+0.8373 (1,2):+0.0000 (2,1):+0.0000
+p=  41 ref 3: chi_2 chi_p: Lalg=+3.00000000000 err 1.1e-13 ImT 5e-15 chi_D(w)=w^0 [9T = sum chi (X^3-16)/(X^3-64): err 1e-15]  N0=5040  T=+9.437260  decomp err 5.0e-14  H/P +24.811657095196 (vs -wp'(1/3)/2: 1e-12)   others: (2,2):+11.0485 (1,2):+0.0000 (2,1):+0.0000
+p=  59 ref 3: chi_2 chi_p: Lalg=+3.00000000000 err 1.2e-13 ImT 2e-14 chi_D(w)=w^0 [9T = sum chi (X^3-16)/(X^3-64): err 5e-15]  N0=10440  T=+12.028866  decomp err 3.2e-14  H/P +24.811657095197 (vs -wp'(1/3)/2: 3e-13)   others: (2,2):+9.7862 (1,2):+0.0000 (2,1):+0.0000
+p= 113 ref 12: chi_2 chi_p: Lalg=+12.00000000000 err 2.1e-13 ImT 6e-15 chi_D(w)=w^0 [9T = sum chi (X^3-16)/(X^3-64): err 8e-15]  N0=38304  T=+74.205419  decomp err 2.0e-14   others: (2,2):+12.3128 (1,2):+0.0000 (2,1):+0.0000
+p= 131 ref 12: chi_2 chi_p: Lalg=+12.00000000000 err 9.1e-13 ImT 5e-14 chi_D(w)=w^0 [9T = sum chi (X^3-16)/(X^3-64): err 1e-14]  N0=51480  T=+81.889997  decomp err 1.0e-13   others: (2,2):+7.5014 (1,2):+0.0000 (2,1):+0.0000
+p= 149 ref 12: chi_2 chi_p: Lalg=+12.00000000000 err 5.6e-13 ImT 5e-13 chi_D(w)=w^0 [9T = sum chi (X^3-16)/(X^3-64): err 4e-15]  N0=66600  T=+89.229304  decomp err 8.4e-14   others: (2,2):+11.2285 (1,2):+0.0000 (2,1):+0.0000
+p= 167 ref 3: chi_2 chi_p: Lalg=+3.00000000000 err 8.8e-13 ImT 1e-13 chi_D(w)=w^0 [9T = sum chi (X^3-16)/(X^3-64): err 7e-15]  N0=83664  T=+24.069532  decomp err 3.6e-13   others: (2,2):+21.1870 (1,2):+0.0000 (2,1):+0.0000
+p= 239 ref 3: chi_2 chi_p: Lalg=+3.00000000000 err 5.7e-13 ImT 3e-13 chi_D(w)=w^0 [9T = sum chi (X^3-16)/(X^3-64): err 5e-14]  N0=171360  T=+30.567173  decomp err 3.1e-13   others: (2,2):+9.5922 (1,2):+0.0000 (2,1):+0.0000
+p= 257 ref 3: chi_2 chi_p: Lalg=+3.00000000000 err 1.4e-12 ImT 3e-13 chi_D(w)=w^0 [9T = sum chi (X^3-16)/(X^3-64): err 2e-13]  N0=198144  T=+32.083279  decomp err 6.9e-13   others: (2,2):+0.3745 (1,2):+0.0000 (2,1):+0.0000
+p= 293 ref 12: chi_2 chi_p: Lalg=+12.00000000000 err 1.1e-12 ImT 7e-13 chi_D(w)=w^0 [9T = sum chi (X^3-16)/(X^3-64): err 5e-14]  N0=257544  T=+140.053857  decomp err 1.4e-13   others: (2,2):+43.3785 (1,2):+0.0000 (2,1):+0.0000
+(a) max err vs PARI: 3.73889808003014e-11  max |Im T|: 1.6585282174350894e-12  max collapse err: 6.536534397089591e-12
+(b) max decomposition err: 6.929146555333595e-13
+(b) matching characters: [(1, 1)]  primes matched: 11 of 11
+    max err: 1.4273027204581012e-12  max |Im T|: 7.263031875233333e-13  chi_D(omega) exponents: [0]  max err of 9T = sum chi_D (X^3-16)/(X^3-64): 1.5245558793811112e-13
+
+real	1m47.337s
+user	1m46.214s
+sys	0m1.072s
