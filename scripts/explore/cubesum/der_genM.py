@@ -133,6 +133,8 @@ def _lean_file(d, fast=False, chunk=False):
     if fast:
         sp, pdF = apfast.fast_data(4 * kC + 1, tbl)
         apart = apart[:-1] + "F"
+    T2 = "2" if d.get("tel2") else ""   # second-order tables (BSDCubeApFast3, `--tel2`)
+    apart += T2
     out = []
     w = out.append
     w(f"""/-
@@ -144,7 +146,7 @@ def _lean_file(d, fast=False, chunk=False):
 
   * `{g}`: `e^ℓ ∈ [{float(d['eL']):.6f}, {float(d['eH']):.6f}]`, `r = {d['a']}/{d['a'] + d['b'] + 1} ≥ e^{{−λ₀}}`,
     `e₀ = {float(d['e0']):.8f} ≤ e^{{−λ₀}}`, `ε = 1/{d['k'] + 1}`;
-  * the tables `UD{p}`, `LD{p}` (`m ≤ {M}`, denominators `10¹²`, `TabsE`), the head `a₁, …, a_{N0 + 1}` as the tree
+  * the tables `UD{p}`, `LD{p}` (`m ≤ {M}`, denominators `10¹²`, `TabsE{T2}`), the head `a₁, …, a_{N0 + 1}` as the tree
     `trD{p}` ({"`TbOKF`: zeros, coprime splits and prime powers `stD" + str(p) + "`, the character formula at the primes `pdD" + str(p) + "`" if fast else f"`TbOKXR`: zeros, coprime splits `stD{p}`, theta rows of `chiXM {p} {w0}`, `wS {p} = {w0}`"});
   * `CcD{p}_ge`: `CcE ≥ {T}` (numerically `CcE ≈ {float(d['Cc']):.4f}`, `I'(1) ≈ {d['I1']:.4f}`), checked in
     {len(bnd)} pieces from checkpoints; so **`LamD{p}_der_apart`**: `Λ_{p}'(1) = LamPED ({sc}) (−1) aₙ (1)` is
@@ -152,7 +154,7 @@ def _lean_file(d, fast=False, chunk=False):
 
   Nothing here uses `Classical.choice`.
 -/
-import TDLean.Millennium.{"BSDCubeApFast" if fast else "BSDCubeDerM"}{chr(10) + "import TDLean.Millennium.BSDCubeDerStage" if S else ""}
+import TDLean.Millennium.{("BSDCubeApFast" + ("3" if T2 else "")) if fast else "BSDCubeDerM"}{chr(10) + "import TDLean.Millennium.BSDCubeDerStage" if S else ""}
 
 namespace TDLean.Millennium.BSD.SX.CS.AD
 
@@ -304,15 +306,15 @@ abbrev AD{p} : List ℤ := trD{p}.toL {N0 + 1}
         w(f"  exact H{nch - 1}")
         w("")
 
-    propU = lambda m: f"PU {g} {rr} {d['k']} UD{p} {m}"  # noqa: E731
-    propL = lambda m: f"PL {g} {rr} e0D{p} {d['k']} LD{p} {m}"  # noqa: E731
-    streamed(f"tUD{p}", propU, lambda Ln, A0: f"chkU_ok {g} {rr} {d['k']} UD{p} {Ln} {A0} {dec(A0 + 1, [rr])}",
+    propU = lambda m: f"PU{T2} {g} {rr} {d['k']} UD{p} {m}"  # noqa: E731
+    propL = lambda m: f"PL{T2} {g} {rr} e0D{p} {d['k']} LD{p} {m}"  # noqa: E731
+    streamed(f"tUD{p}", propU, lambda Ln, A0: f"chkU{T2}_ok {g} {rr} {d['k']} UD{p} {Ln} {A0} {dec(A0 + 1, [rr])}",
              even_bounds(M, TBS), M)
     streamed(f"tLD{p}", propL,
-             lambda Ln, A0: f"chkL_ok {g} {rr} e0D{p} {d['k']} LD{p} {Ln} {A0} {dec(A0 + 2, [rr, f'e0D{p}'])}",
+             lambda Ln, A0: f"chkL{T2}_ok {g} {rr} e0D{p} {d['k']} LD{p} {Ln} {A0} {dec(A0 + 2, [rr, f'e0D{p}'])}",
              even_bounds(M, TBS), M)
     w(f"""set_option maxRecDepth 100000 in
-theorem tabsD{p} : TabsE {g} {rr} e0D{p} {d['k']} UD{p} LD{p} {M} where
+theorem tabsD{p} : TabsE{T2} {g} {rr} e0D{p} {d['k']} UD{p} LD{p} {M} where
   hU := tUD{p}
   hUe := {dec(M + 1, [rr])[1:-1] if S else "by decide +kernel"}
   hL := tLD{p}

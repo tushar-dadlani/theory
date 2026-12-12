@@ -1,9 +1,12 @@
 """Fast, split certificates for x³ + y³ = p (docs/bsd_cube_frontier_model.md, 2026-12-10 section).
 
     python3 -I certF_gen.py KIND p OUTDIR [--d6=E] [--frac=F] [--k=K] [--budget=S] [--parts=N] [--profile]
-                                          [--naive] [--stage=S]
+                                          [--naive] [--stage=S] [--tel2]
       --stage=S (r1 only): stage the kernel's evaluation of `pwQ r n` at multiples of S (BSDCubeDerStage), needed
                for heads N0 ≳ 6400 (stack overflow at 6578); default off (the committed outputs).
+      --tel2 (r1 only): the second-order tables `TabsE2` of BSDCubeApFast3 (`design2_int`, `cube_der_apartCF2/KF2`):
+               the loss floor of the first-order telescoping (1129, 1489, docs/bsd_cube_frontier_model.md §2.3)
+               drops from ≈ 0.74·X to ≈ 0.4·X; default off (the committed outputs).
       KIND = r0  (certM_gen  --fast, p ≡ 5 mod 9, module BSDCubeCertF<p>)
              r0b (certM2_gen --fast, p ≡ 2 mod 9, module BSDCube2CertF<p>)
              r1  (der_genM   --fast, p ≡ 4, 7, 8 mod 9, module BSDCubeDerF<p>; default --frac=0.05 --k=1000000)
@@ -104,6 +107,83 @@ def design1_int(p, N0, k=10000, Dr=10 ** 8, a_all=None):
                 Lw=Lw, Cc=Cc)
 
 
+def design2_int(p, N0, k=10000, Dr=10 ** 8, a_all=None):
+    """`design1_int` with the second-order steps of BSDCubeApFast3 (`PU2`, `PL2`): with `h = 1/(m+1)`,
+    `h' = 1/(m+2)`, `ε = 1/(k+1)`, `c = 0.90033·eH` (`UmE g m = c/(m+1)`), `q0 = 1.1106·fL`:
+        U[m] = U[m+1] + ¾h(r^{m+1} + εc h r^{m+1}) + ¼h'(r^{m+2} + εc h' r^{m+2})        (rounded up),
+        L[m] = L[m+1] + h'Y + ¼h'(q0 e0^{m+2} + (1 − ε)h'Y),  Y = e0^{m+2} − εc h' r^{m+2}  (rounded down),
+    at denominator D = 10¹², in exact integers."""
+    import der_gen as g
+    from fractions import Fraction as F
+    N, eL, eH, fL, fH, Ki = g.scale(p)
+    q0 = g.BLO * fL
+    assert 2 * g.bound(q0) <= g.K
+    lo = g.tay(q0, g.K) - g.tm(F(g.bound(q0)), g.K)
+    a = math.ceil(Dr / lo) + 1
+    b = Dr - a - 1
+    assert a + b + 1 == Dr and 1 <= F(a, Dr) * lo
+    x = g.QBU * fH
+    assert 2 * g.bound(x) <= g.K
+    hi = g.tay(x, g.K) + g.tm(F(g.bound(x)), g.K)
+    e0 = F(math.floor(Dr / hi) - 1, Dr)
+    assert e0 * hi <= 1 and e0 >= 0
+    e0n = e0.numerator * (Dr // e0.denominator)   # e0 = e0n / Dr
+    c = g.IQ * eH                                 # Um(m) = c / (m + 1)
+    cn, cd = c.numerator, c.denominator
+    qn, qd = q0.numerator, q0.denominator
+    D, M, k1 = g.D, N0, k + 1
+    pa, pe, pd = [1], [1], [1]
+    for _ in range(M + 3):
+        pa.append(pa[-1] * a)
+        pe.append(pe[-1] * e0n)
+        pd.append(pd[-1] * Dr)
+    cdiv = lambda n, d: -((-n) // d)  # noqa: E731
+    U = [0] * (M + 1)
+    L = [0] * (M + 1)
+    U[M] = cdiv(cn * pa[M + 1] * D, cd * (M + 1) * pd[M + 1])
+    for m in range(M - 1, -1, -1):
+        m1, m2 = m + 1, m + 2
+        nU = (3 * pa[m1] * Dr * (k1 * cd * m1 + cn) * m2 * m2 + pa[m2] * (k1 * cd * m2 + cn) * m1 * m1)
+        U[m] = U[m + 1] + cdiv(D * nU, 4 * m1 * m1 * m2 * m2 * k1 * cd * pd[m2])
+        Yn = pe[m2] * m2 * k1 * cd - cn * pa[m2]
+        nL = Yn * 4 * m2 * k1 * qd + qn * pe[m2] * m2 * m2 * k1 * k1 * cd + (k1 - 1) * Yn * qd
+        L[m] = L[m + 1] + (D * nL) // (4 * pd[m2] * m2 ** 3 * k1 * k1 * cd * qd)
+    A = (a_all or g.an_table(p, N0 + 2))[1:N0 + 2]
+    Um = lambda m: c * F(1, m + 1)  # noqa: E731
+    iLo = lambda m: g.ILO * (eL * F(1, m + 1))  # noqa: E731
+
+    def hd(m):
+        t = A[m]
+        return t * (Um(m) * F(U[m], D)) if t < 0 else t * (iLo(m) * F(L[m], D))
+    Lw = hd(0)
+    for m in range(1, N0 + 1):
+        if A[m] != 0:
+            Lw += hd(m)
+    Kt = F(a + b + 1, b + 1)
+    At = g.BT * (g.IQ * eH) * Um(N0 + 1)
+    Cc = Lw - Kt * At * F(pa[N0 + 2], pd[N0 + 2])
+    return dict(p=p, N=N, eL=eL, eH=eH, fL=fL, fH=fH, Ki=Ki, a=a, b=b, e0=e0, k=k, M=M, N0=N0, U=U, L=L, A=A,
+                Lw=Lw, Cc=Cc, tel2=True)
+
+
+def check_tel2(d, upto=40):
+    """Exact `Fraction` check of `PU2`, `PL2` (as the Lean statements) for the first `upto` entries."""
+    import der_gen as g
+    from fractions import Fraction as F
+    D, k1, r, e0 = g.D, d["k"] + 1, F(d["a"], d["a"] + d["b"] + 1), d["e0"]
+    eps, q0 = F(1, k1), g.BLO * d["fL"]
+    Um = lambda m: g.IQ * (d["eH"] * F(1, m + 1))  # noqa: E731
+    U = [F(u, D) for u in d["U"]]
+    L = [F(x, D) for x in d["L"]]
+    for m in range(min(upto, d["M"])):
+        h, h2 = F(1, m + 1), F(1, m + 2)
+        assert U[m + 1] + F(3, 4) * (h * (r ** (m + 1) + eps * (Um(m) * r ** (m + 1)))) + \
+            F(1, 4) * (h2 * (r ** (m + 2) + eps * (Um(m + 1) * r ** (m + 2)))) <= U[m], m
+        Y = e0 ** (m + 2) + -(eps * (Um(m + 1) * r ** (m + 2)))
+        assert L[m] <= L[m + 1] + h2 * Y + F(1, 4) * (h2 * (q0 * e0 ** (m + 2) + (1 - eps) * (h2 * Y))), m
+    return True
+
+
 def generate(kind, p, flags):
     import fastan
     X = fastan.scaleX(p)
@@ -133,9 +213,13 @@ def generate(kind, p, flags):
             a = T.an(p, int(30 * X) + 10)
             _, L1, _, _ = fastan.lam_values(p, a)
             der_gen.deriv_values = lambda q: (None, L1 / 2)
-        der_gen.design = design1_int  # same output (checked on 103, 499), integer tables
+        tel2 = "--tel2" in flags
+        der_gen.design = design2_int if tel2 else design1_int  # design1_int: same output as der_gen (103, 499)
         d = der_gen.plan(p, frac=frac, k=kk)
         d["flags"] = f" --fast --frac={frac} --k={kk}"
+        if tel2:
+            assert check_tel2(d)
+            d["flags"] += " --tel2"
         st = [int(a.split("=")[1]) for a in flags if a.startswith("--stage=")]
         if st:
             d["stage"] = st[0]
