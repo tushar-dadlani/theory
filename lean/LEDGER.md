@@ -656,6 +656,54 @@ Full write-up, including the verdict table, the not-ported list and a dispositio
 - `tLe` is total.
 - `diagonal_comparator.v:23` is also false.
 
+### 3.9 `packages/`, `category-topos/`, `05-higher-symbols/`: Packages, Category, Symbols wave 3
+
+Full write-up: `docs/migration/wave_packages_category_higher.md`. It covers all 60 files: 45 ported, 12 not ported with a stated reason, and 3 duplicates.
+
+**Modules**
+- `TDLean/Packages/{GHS,DIM,Stratum}`
+- `TDLean/Category/{Lawvere,Cylindric,FormalTower}`
+- `TDLean/Symbols/{HigherTables,HigherCounts,TheoryTower}`
+
+**Guards:** `Audit/{PackagesWave1,CategoryWave1,SymbolsWave3}`. They cover 97 headlines, all L1 or better. 23 are axiom-free (L0), and 36 use only `propext` and/or `Quot.sound`.
+
+**Verdicts (68 rows):**
+
+| Verdict | Count |
+|---|---|
+| confirmed | 9 |
+| confirmed-but-trivial | 9 |
+| strengthened | 13 |
+| corrected | 29 |
+| absent-in-Coq | 13 |
+
+**Headline finding: none of the three directories contains the mathematics its names cite.**
+- `category-topos/` builds no category, functor, limit or topos. Its Ω is `Prop`, and no pullback square is ever stated.
+- In Lean: no element of a nontrivial Heyting algebra is its own negation, so none of the 3-valued Ω's is a truth-value object.
+- `GHS_MetaTheorem` ("implies all Millennium problems") is a provable `Axiom`, so it says nothing.
+- There is no nine-symbol type anywhere.
+
+**Eleven inconsistent contexts, each refuted by a named Lean theorem:**
+- `FormalCategory.v:239`
+- `Limit.v:306–315`
+- `dim_snark_threshold.v:68`
+- `dim_hash_safety.v` + `dim_crypto.v`
+- `L6_InitVerification.v:266`
+- `RecursiveResolutionTower.v:254` (0 = 1)
+- `Layers.v:159`
+- `TheoryTower.v:412`
+- `triadic_predicate_algebra.v:84/89`
+- `SelfReferentialTopos.v:350/496`
+- `SOL.v:101`
+
+**Proved, where Coq assumed or admitted:**
+- `pullback_c1_naturality`
+- `bridge_completeness`
+- `finite_kernel_halts`
+- the DiffFunctor monoid laws
+
+Lawvere's fixed-point theorem appears in both `Category.Lawvere` and `Foundations.Diagonal` (§3.8, landed in parallel). The two import together without name clashes; merging them is a follow-up.
+
 ## 4. Complete structure vs curated bundle
 
 Kept from the Coq LEDGER's third axis, in spirit: a theorem of the form
