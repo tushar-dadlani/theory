@@ -756,6 +756,54 @@ Lawvere's fixed-point theorem appears in both `Category.Lawvere` and `Foundation
 
 **Checking method:** `coqc` is not installed here. Every "the file proves False" claim is derived from the source and then made formal in Lean, by refuting the offending statement over a faithful transliteration.
 
+### 3.11 `ai-ml/`, `physics/`, `cascade/`, `experiments/plddt_spectral/coq/`: AIML, Physics, Cascade, Experiments wave 1
+
+**Full write-up:** `docs/migration/wave_aiml_physics_cascade.md`. All 42 Coq files have a disposition.
+
+**Modules (22 in total)**
+- `TDLean/AIML/`: 15 modules
+- `TDLean/Physics/{Tables,Resonance,ThreeBody}`
+- `TDLean/Cascade/{Tower,Observable}`
+- `TDLean/Experiments/{PLDDT,Gershgorin}`
+
+**Guards:** `Audit/{AIMLWave1,PhysicsWave1,CascadeWave1,ExperimentsWave1}`, covering 243 headlines, all L1 or better. 39 of them use no axioms at all.
+
+**Verdicts (229 rows)**
+
+| Verdict | Count |
+|---|---|
+| confirmed | 70 |
+| confirmed-but-trivial | 25 |
+| strengthened | 31 |
+| corrected | 63 |
+| absent-in-Coq | 40 |
+
+**Headline finding: two directories are honest, two are not.**
+- **Sound as written:** `cascade/` and the pLDDT experiment's Coq.
+  - Added the missing link `Experiments.Gershgorin.stability_pos_spectrum`.
+- **No real mathematics:** `ai-ml/` and `physics/` contain no softmax, attention matrix, gradient, running time, mass, force or Lie group.
+  - All three "P = NP" theorems are vacuous.
+
+**Proved here as absent-in-Coq:**
+- Scaled dot-product attention on real matrices:
+  - it is row-stochastic;
+  - its outputs lie in the coordinatewise convex hull of the values;
+  - it is invariant under permuting the key/value pairs and equivariant under permuting the queries.
+- Gradient descent on a quadratic: closed form and convergence.
+- 3-SAT: decidable by finite search, and no bounded-prefix procedure decides it.
+  - `SAT3PolyTimeConjecture` is stated as a Prop and never asserted.
+- Newton: the total internal force on n bodies is zero.
+- Joint phase period: lcm.
+- SU(3) is infinite, so "SU(3) = Aut(Fano)" is false; |GL(3,𝔽₂)| = 168.
+
+**Inconsistent axiom sets (9):**
+- `SAT3Computer.v`: `d_bounded`, `locate_deterministic`
+- `SAT3Operations.v`: `locate_is_minimum`, `detect_cause_zone_linear`, `merkle_root_injective`
+- `iso_computer.v`: `rank_difference_decreases`, `np_encode`, `bootstrap_spans_gl`
+- `AIProofLimits.v`: `godel_ceiling` (refuted using choice)
+
+**Also refuted:** 29 false closed Admitted statements, including `Transformer.v`'s wall theorem and the three-body capstone.
+
 ## 4. Complete structure vs curated bundle
 
 Kept from the Coq LEDGER's third axis, in spirit: a theorem of the form
