@@ -144,7 +144,9 @@ theorem euclidGcd_eq_gcd : ∀ fuel a b, b ≤ fuel → euclidGcd a b fuel = Nat
   | f + 1, a, 0, _ => by simp [euclidGcd]
   | f + 1, a, b' + 1, h => by
     simp only [euclidGcd]
-    rw [euclidGcd_eq_gcd f _ _ (by have := Nat.mod_lt a (Nat.zero_lt_succ b'); simp only [Nat.succ_eq_add_one] at this; omega),
+    have hm := Nat.mod_lt a (Nat.zero_lt_succ b')
+    simp only [Nat.succ_eq_add_one] at hm
+    rw [euclidGcd_eq_gcd f _ _ (by omega),
       Nat.gcd_comm, ← Nat.gcd_rec, Nat.gcd_comm]
 
 /-! ## `Layers.v` -/

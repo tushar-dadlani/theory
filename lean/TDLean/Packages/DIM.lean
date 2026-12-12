@@ -77,7 +77,9 @@ theorem snark_no_keypair {Key Priv Hash Stmt Proof : Type} (KeyPair : Key → Pr
     ¬ ∃ k sk, KeyPair k sk := by
   rintro ⟨k, sk, hk⟩
   obtain ⟨π, hπ⟩ := completeness 2 [k, k] (by simp)
-    ⟨[(k, sk), (k, sk)], by simp, fun k' sk' h => by simp at h; obtain ⟨rfl, rfl⟩ := h; simp [hk]⟩
+    ⟨[(k, sk), (k, sk)], by simp, fun k' sk' h => by
+      simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, Prod.mk.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h; simp [hk]⟩
   obtain ⟨vk, hlen, hnd, hin⟩ := soundness _ π hπ
   match vk, hlen, hnd, hin with
   | a :: b :: _, _, hnd, hin =>

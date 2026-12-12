@@ -1199,6 +1199,17 @@ import TDLean.NumberTheory.CyclicDistance
 import TDLean.NumberTheory.RSA
 import TDLean.NumberTheory.TrialDivision
 
+-- Migration wave: packages/, category-topos/, 05-higher-symbols/
+import TDLean.Packages.DIM
+import TDLean.Packages.GHS
+import TDLean.Packages.Stratum
+import TDLean.Category.Cylindric
+import TDLean.Category.FormalTower
+import TDLean.Category.Lawvere
+import TDLean.Symbols.HigherCounts
+import TDLean.Symbols.HigherTables
+import TDLean.Symbols.TheoryTower
+
 -- Constructive arithmetic core -- ArithmeticCore and its mathlib bridge
 import TDLean.Core.ArithmeticCore
 import TDLean.Core.Bridge
@@ -3614,6 +3625,9 @@ import TDLean.Audit.SpectralWave47
 import TDLean.Audit.SymbolsWave1
 import TDLean.Audit.SpectralWave48
 import TDLean.Audit.NumberTheoryWave2
+import TDLean.Audit.PackagesWave1
+import TDLean.Audit.CategoryWave1
+import TDLean.Audit.SymbolsWave2
 import TDLean.Audit.CoreWave1
 import TDLean.Audit.CoreWave2
 import TDLean.Audit.CoreWave3
