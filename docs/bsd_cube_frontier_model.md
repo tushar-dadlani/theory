@@ -576,3 +576,51 @@ the 85-element `Finset` literal, and on `Nat.decidableBallLT` at bound 1100 (max
 **Frontier now.** Rank 1 is proved for every p ≡ 4, 7, 8 below 1500 except 1129 and 1489. The analytic side
 binds next: the floor (1129, 1489, then 4153, …) and CPU (§9.4 fit: heavy ≈ 10 s + 0.0055·N0 + 3.5·10⁻⁶·N0²
 per prime, plus ≈ 30 s for the data and final modules). Points do not bind anymore.
+
+### 9.8 2026-12-12, second-order telescoping: 1129 and 1489 closed [M]
+
+**Which inequality loses.** The rank-1 tables bound `Tₘ(±ε) = ∫ e^{±εu − λₘeᵘ} du` by telescoping along the grid
+with `e^{−a} − e^{−b} ≤ (b − a)e^{−a}` (upper, `telUE`) and `≥ (b − a)e^{−b}` (lower, `telLE`). For ε → 0 the
+increments are `∫_{λₘ}^{λₘ₊₁} e^{−t}/t dt`, bounded by left/right Riemann sums: the loss at small m is
+`Σ (1/j − log(1 + 1/j)) = γ ≈ 0.58` (U) and `1 − γ ≈ 0.42` (L), times `ιₘ ≈ X/(m+1)` and |aₙ|: the 0.74·X of §2.3.
+
+**Second-order steps** (`Millennium/BSDCubeApFast3`, choice-free):
+- upper (`tel_pt2`): split at the midpoint and use AM-GM `2e^{−(a+b)/2} ≤ e^{−a} + e^{−b}`:
+  `e^{−a} − e^{−b} ≤ (b − a)(¾e^{−a} + ¼e^{−b})`;
+- lower (`tel_ptL2`): `e^{d} ≥ (1 + d/2)²`: `e^{−a} − e^{−b} ≥ e^{−b}((b − a) + ¼(b − a)²)`;
+- on the grid (`telUE2`, `telLE2`, with `TQ_rec` for `T(x+1)`, `T(x+2)` and `q₀ ≤ λₘ₊₁ − λₘ`) these give the local
+  checks `PU2`, `PL2` (`TabsE2`), the chains `chainUE2`, `chainLE2`, and `LamPED_one_geE2`, `cube_der_apartCF2/KF2`.
+
+**Loss floor Cc/I′(1)** (float mirror of the integer design, head 4√N, k = 10⁶; `old` reproduces §9.7):
+
+| p | L′(1) | old | U2 + L¼ (built) | U4 + L⅜ | trapezoid + L½ |
+|---|---|---|---|---|---|
+| 607 | 1.42 | +0.120 | +0.473 | +0.685 | +0.826 |
+| 1129 | 1.25 | −0.014 | **+0.376** | +0.611 | +0.765 |
+| 1489 | 1.18 | −0.160 | **+0.270** | +0.527 | +0.699 |
+| 4153 | 1.01 | −0.802 | −0.300 | +0.002 | +0.203 |
+| 4219 | 1.48 | +0.016 | +0.363 | +0.570 | +0.709 |
+| 4751 | | −0.101 | +0.180 | +0.348 | +0.460 |
+
+"U4 + L⅜" (four-point dyadic AM-GM, `(1 + d/4)⁴`) and the exact trapezoid are not formalised; 4153 needs at least
+U4 + L⅜ (margin 0.002) — more realistically the trapezoid bound (`(2 − d)eᵈ ≤ 2 + d`).
+
+**Rank 2 (Λ″, not formalised).** The same steps in the base tables of `der2_gen` and in its D-chain
+(`P = e^{xu} − e^{yu} ≥ 0`, same pointwise lemmas) give, at head 3·√N: 1657: −0.461 → −0.287 (base only) → +0.039
+(base + D); 1801: −0.492 → −0.318 → +0.014; 163: +0.197 → +0.515. Positive but too thin to rely on; rank 2 needs
+the higher-order variant.
+
+**Certificates** (`certF_gen.py r1 p --tel2 --stage=2000`, frac 0.05; without `--tel2` the outputs are byte-identical,
+checked 1097, 1151 staged, `der_genM 499`, `r1z_gen` B):
+- 1129: N0 = 8213, `CcE ≥ 959/25` (Cc ≈ 38.36, I′(1) ≈ 583.1); modules a / b / c / d / final = 13 / 268 / 44 / 79 / 21 s,
+  peak RSS 5.31 GB (parts in parallel);
+- 1489: N0 = 11605, `CcE ≥ 9743/250` (Cc ≈ 38.97, I′(1) ≈ 724.8), `--budget=150` (6 heavy parts, built two at a
+  time): a 15 s; b / c 394 / 195 s (6.43 GB); d / e 40 / 63 s; f / g 78 / 116 s; final 27 s (4.37 GB). Part `b`
+  again takes ≈ 3× its estimate (table `htb` plus the first U/L chunks): at N0 ≈ 11 600 it is 394 s, so `COST`
+  needs rebalancing before larger heads.
+
+**Audit.** `r1z_gen.py points_heegner.jsonl 1500 --extend 1129 1489` (points from §9.7's `points_heegner.jsonl`):
+`BridgeBSDCubeR1An5` (analytic rank 1), `BridgeBSDCubeR1Z2`: `BSD_E1129_rank1`, `BSD_E1489_rank1` and
+**`BSD_cube_rank1_below1500`**: `∀ p, IsPrime p → p % 9 = 4 ∨ p % 9 = 7 ∨ p % 9 = 8 → p < 1500 →
+∃ W, IsMinimalModel W (Ecs p) ∧ BSDAt W (Ecs p)`, no exceptions.
+Build: R1An5 72 s, R1Z2 56 s, peak 5.11 GB. **Rank 1 is now proved for every prime p ≡ 4, 7, 8 (mod 9) below 1500.**
