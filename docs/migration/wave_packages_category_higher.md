@@ -7,7 +7,7 @@ Modules:
 - `lean/TDLean/Category/{Lawvere,Cylindric,FormalTower}`
 - `lean/TDLean/Symbols/{HigherTables,HigherCounts,TheoryTower}`
 
-Guards are in `lean/TDLean/Audit/{PackagesWave1,CategoryWave1,SymbolsWave2}.lean`. There are 97 headlines:
+Guards are in `lean/TDLean/Audit/{PackagesWave1,CategoryWave1,SymbolsWave3}.lean`. There are 97 headlines:
 
 | Axioms | Count |
 |---|---:|

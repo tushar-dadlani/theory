@@ -1,5 +1,5 @@
 /-
-  TDLean.Audit.SymbolsWave2 -- axiom guards for: Symbol ladder -- wave 2 (`05-higher-symbols/`).
+  TDLean.Audit.SymbolsWave3 -- axiom guards for: Symbol ladder -- wave 3 (`05-higher-symbols/`).
 
   Part of the roll-call in TDLean/Audit.lean (see its header); a separate
   module so that adding it does not re-elaborate the existing guards.
@@ -8,7 +8,7 @@ import TDLean.Symbols.HigherTables
 import TDLean.Symbols.HigherCounts
 import TDLean.Symbols.TheoryTower
 
-/-! ### Symbol ladder -- wave 2 (`05-higher-symbols/`)
+/-! ### Symbol ladder -- wave 3 (`05-higher-symbols/`)
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 

@@ -3627,7 +3627,7 @@ import TDLean.Audit.SpectralWave48
 import TDLean.Audit.NumberTheoryWave2
 import TDLean.Audit.PackagesWave1
 import TDLean.Audit.CategoryWave1
-import TDLean.Audit.SymbolsWave2
+import TDLean.Audit.SymbolsWave3
 import TDLean.Audit.CoreWave1
 import TDLean.Audit.CoreWave2
 import TDLean.Audit.CoreWave3

@@ -45,7 +45,7 @@ are arithmetic identities by `reflexivity` (`set2_halfstep_forced : 1 + 1 = 2`,
 `triadic_{natural,rational,real,…}` wrappers (a phase tag on Rocq's `nat`; no
 construction of ℕ), and all of `04-symbol-square/`.
 
-## Wave 2 — `05-higher-symbols/` (guards: `TDLean/Audit/SymbolsWave2.lean`)
+## Wave 2 — `05-higher-symbols/` (guards: `TDLean/Audit/SymbolsWave3.lean`)
 
 Steps 5–9 of the ladder are composition tables on five, seven and "nine" symbols (no
 nine-symbol type exists; `9` is a sum of literals), and arithmetic stated by `reflexivity`.
