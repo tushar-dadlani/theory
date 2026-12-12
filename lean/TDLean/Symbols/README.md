@@ -49,3 +49,27 @@ are arithmetic identities by `reflexivity` (`set2_halfstep_forced : 1 + 1 = 2`,
 construction of ℕ). Wave 2 (`Square`, `Polygon`, `Refutations`, guards in
 `TDLean/Audit/SymbolsWave2.lean`) completes steps 0–4: every file has a disposition in
 `docs/migration/wave_synthesis_ladder.md`.
+
+## Wave 3 — `05-higher-symbols/` (guards: `TDLean/Audit/SymbolsWave3.lean`)
+
+Steps 5–9 of the ladder are composition tables on five, seven and "nine" symbols (no
+nine-symbol type exists; `9` is a sum of literals), and arithmetic stated by `reflexivity`.
+`05-higher-symbols/OddTower.v` was already ported as `TDLean/Spectral/OddTower.lean`. Full
+disposition: `docs/migration/wave_packages_category_higher.md`.
+
+| Module | Content |
+|---|---|
+| `HigherTables` | `compose5`: identity `Y`, zero `M`, all idempotent, neither commutative nor associative; **the three monoids with zero on three elements** (the honest "L3 is forced"); the 5 → 7 "homomorphisms" are not; invariance under the in↔out involution; the pyramid's "Fano face" is not a projective plane; conjugation vs. the axis swap in `ℤ[i]` |
+| `HigherCounts` | **closed form of `sim_step`** (`7ⁿ⁺¹ − 6ⁿ⁺¹, 2·6ⁿ, …`) and the base distribution as a fibre count over `F₂³`; **Pell's identity for the √2 convergents**; Euclid = `Nat.gcd`; `Sym90 ⊕ Sym45 ≃ Sym0`; the halving-tree residues sum to `N` mod 3; refutations below |
+| `TheoryTower` | the Gödel extension of any `GodelSystem` is complete, so the Admitted "still incomplete" is false |
+
+| Rocq | Status | Lean |
+|---|---|---|
+| `RecursiveResolutionTower.v:254 sqrt2_convergent_3` (Admitted) | **`0 = 1` in ℕ; context inconsistent** | `HigherCounts.sqrt2_convergent_3_false` |
+| `Layers.v:159 uniqueness_of_hopf_coord` (Admitted) | **false, even with continuity and monotonicity; context inconsistent** | `HigherCounts.hopf_uniqueness_false` |
+| `L6_InitVerification.v:266 Axiom founding_axioms_unprovable` | **inconsistent** | `HigherCounts.founding_axioms_inconsistent` |
+| `TheoryTower.v:412 godel_extension_still_incomplete` (Admitted) | **false**; with the file's classical imports, `False` | `TheoryTower.still_incomplete_false` |
+| `full_9sym_invariant.v:61 L5_missing_F_out` (Admitted) | **false** at `s = Y` | `HigherTables.L5_missing_F_out_false` |
+| `PyramidFanoFixed.v` "each face is a Fano plane" | **false** | `HigherTables.pyramid_lines_not_fano` |
+| `n_to_m_symbols.v` "leaf residues sum to `N mod 3`" (comment) | **false** at `N = 4`; true mod 3 | `HigherCounts.leafSum_four`, `leafSum_mod_three` |
+| `SelfSimilarRays.v` banner `6·3^(N−1)` | **false** at `N = 1` | `HigherCounts.banner_live_false` |
