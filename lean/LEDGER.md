@@ -704,6 +704,58 @@ Full write-up: `docs/migration/wave_packages_category_higher.md`. It covers all 
 
 Lawvere's fixed-point theorem appears in both `Category.Lawvere` and `Foundations.Diagonal` (§3.8, landed in parallel). The two import together without name clashes; merging them is a follow-up.
 
+### 3.10 `geometry-metric/`, `complexity-sat/`, `millennium-problems/`: Geometry, Complexity, Millennium wave 11
+
+**Full write-up:** `docs/migration/wave_geometry_sat_millennium.md`. All 57 Coq files have a disposition.
+
+**Modules:**
+- `TDLean/Complexity/{ThreeSAT,ConcreteTM,TriadicCost,Liftoff}`
+- `TDLean/Geometry/{SymbolTables,SetMetric,Euclid,Flow}`
+- `TDLean/Millennium/{OctonionTable,TriadicMetric,PoincareGodel,TowerCollapse,Bogomolny,CriticalLine,CoqHyps}`
+
+**Guards:** `Audit/{ComplexityWave1,GeometryWave1,MillenniumWave11}`, with 132 headlines, all L1 or below. 58 of them are below L1.
+
+**Verdicts:**
+
+| Verdict | Count |
+|---|---|
+| confirmed | 6 |
+| confirmed-but-trivial | 6 |
+| strengthened | 9 |
+| corrected | 21 (7 of them inconsistencies) |
+| absent-in-Coq | 11 |
+
+**Headline finding:** none of the 57 files proves anything about any Millennium problem.
+
+- **P vs NP**
+  - No file mentions a Turing machine or a time bound.
+  - "P = NP_construct" is refuted by `x₀ ∧ ¬x₀`. Its true core is the pure-literal rule.
+  - `PvsNP_Concrete.v` puts every language in both "concrete P" and "concrete NP" (`cin_P_all`, `cin_NP_all`), so its `cP_ne_NP` is false.
+- **RH**
+  - `Riemann.v` is RH for an uninterpreted `zeta`.
+  - `EulerZeta.v` contains no ζ.
+- **BSD**
+  - `BSD.v`'s `Axiom Kolyvagin` is stated in the open direction. Both directions are now unasserted Props (`GrossZagierKolyvaginHyp`, `RankLeOneConverse`).
+  - `BSD_FunctionalEquation` is false for the real L-function: for 11a1, L(3) ≈ 0.75 but L(−1) = 0. This is checked by computation only.
+- **The other four problems**
+  - `Hodge.v`'s conjecture is `True`.
+  - The `FormalSystem` tower is constant after one step (`TowerCollapse`).
+  - Yang–Mills' gap is a circular bridge axiom. The genuine Bogomolny inequality is ported as absent-in-Coq.
+- **Geometry**
+  - No file uses ℝ² points, an inner product or an angle.
+  - Four "metric" files share one table, which is `SignType` under multiplication.
+
+**Inconsistent:**
+- `metricpole.v`
+- `triadic_geometry.v`
+- `ThreeSAT_InverseConstruction.v`
+- `ThreeSAT_complete.v`
+- `OctonionMillennium.v`
+- `poincare_godel_space.v` (two ways)
+- `triadic_riemannian_geometry.v`
+
+**Checking method:** `coqc` is not installed here. Every "the file proves False" claim is derived from the source and then made formal in Lean, by refuting the offending statement over a faithful transliteration.
+
 ## 4. Complete structure vs curated bundle
 
 Kept from the Coq LEDGER's third axis, in spirit: a theorem of the form
