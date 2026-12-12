@@ -1,7 +1,9 @@
 """Fast, split certificates for x³ + y³ = p (docs/bsd_cube_frontier_model.md, 2026-12-10 section).
 
     python3 -I certF_gen.py KIND p OUTDIR [--d6=E] [--frac=F] [--k=K] [--budget=S] [--parts=N] [--profile]
-                                          [--naive]
+                                          [--naive] [--stage=S]
+      --stage=S (r1 only): stage the kernel's evaluation of `pwQ r n` at multiples of S (BSDCubeDerStage), needed
+               for heads N0 ≳ 6400 (stack overflow at 6578); default off (the committed outputs).
       KIND = r0  (certM_gen  --fast, p ≡ 5 mod 9, module BSDCubeCertF<p>)
              r0b (certM2_gen --fast, p ≡ 2 mod 9, module BSDCube2CertF<p>)
              r1  (der_genM   --fast, p ≡ 4, 7, 8 mod 9, module BSDCubeDerF<p>; default --frac=0.05 --k=1000000)
@@ -134,6 +136,10 @@ def generate(kind, p, flags):
         der_gen.design = design1_int  # same output (checked on 103, 499), integer tables
         d = der_gen.plan(p, frac=frac, k=kk)
         d["flags"] = f" --fast --frac={frac} --k={kk}"
+        st = [int(a.split("=")[1]) for a in flags if a.startswith("--stage=")]
+        if st:
+            d["stage"] = st[0]
+            d["flags"] += f" --stage={st[0]}"
         txt = der_genM.lean_file(d, fast=True)
         name = f"BSDCubeDerF{p}"
         info = f"N0={d['N0']} Cc={float(d['Cc']):.4f} I1={d['I1']:.4f} T={d['T']}"

@@ -11,6 +11,8 @@
 Nothing from PARI is trusted: the point, its class and the odd-numerator multiple are checked by Lean.
 
 Run: python3 -I r1z_gen.py POINTS.jsonl BOUND [--except=p1,p2,...] p1 p2 ...
+     committed outputs: A (1100): `points_heegner.jsonl 1100 661 1039 1061`;
+     B (1500): `points_heegner.jsonl 1500 --except=1129,1489` and the 28 primes of BridgeBSDCubeR1Z
      (POINTS.jsonl: the output of points_heegner.py, lines [p, repr(record)])
 """
 import json
@@ -80,6 +82,14 @@ def zfile(ps, pts, bound, exc):
     assert sorted(old + ps) == want, (sorted(set(want) - set(old + ps)), sorted(set(old + ps) - set(want)))
     excs = ", ".join(map(str, exc))
     exc_doc = f", `p ∉ {{{excs}}}`" if exc else ""
+    exc_why = ""
+    if exc:
+        e0 = min(exc)
+        exc_why = (f"\n\nThe exceptions {excs}: no analytic certificate, the rank-1 design of `certF_gen.py r1` has a negative "
+                   f"loss floor\n(`Cc(N0 → ∞)/I′(1) < 0` for every head length and every `k`; "
+                   f"docs/bsd_cube_frontier_model.md §9.7).\n"
+                   f"**`BSD_cube_rank1_below{e0}`**: the same statement below the first exception, without exception "
+                   f"hypotheses.")
     out = [f'''import TDLean.Audit.BridgeBSDCubeR1Y
 import TDLean.Audit.BridgeBSDCubeR1An4
 
@@ -98,7 +108,7 @@ analytic part is `BridgeBSDCubeR1An4`. For `p ∈ {{{", ".join(map(str, ps))}}}`
 Summary: **`BSD_cube_rank1_below`**: for every prime `p ≡ 4, 7, 8 (mod 9)` with `p < {bound}`{exc_doc}, BSD (rank
 part) holds at a minimal model of `x³ + y³ = p`. The case split is a kernel check (`okZ_all`, `coverZ`) that
 every such `p` (no divisor in `[2, p)`, `hasDivZ`) is a prime of `BridgeBSDCubeR1Y.BSD_cube_rank1_allF` or of this
-file.
+file.{exc_why}
 
 Classical tier.
 -/
@@ -131,6 +141,16 @@ set_option linter.style.longLine false
     olds = ", ".join(map(str, old))
     exh = "".join(f" → p ≠ {e}" for e in exc)
     exi = "".join(f" he{e}" for e in exc)
+    corollary = ""
+    if exc:
+        e0 = min(exc)
+        corollary = f'''
+/-- **BSD (rank part) for `x³ + y³ = p`** at a minimal model, for every prime `p ≡ 4, 7, 8 (mod 9)` with
+`p < {e0}` (no exception below the first one). -/
+theorem BSD_cube_rank1_below{e0} : ∀ p : ℕ, IsPrime p → (p % 9 = 4 ∨ p % 9 = 7 ∨ p % 9 = 8) → p < {e0} →
+    ∃ W : WeierstrassCurve ℤ, IsMinimalModel W (Ecs p) ∧ BSDAt W (Ecs p) := fun p hp h9 hlt =>
+  BSD_cube_rank1_below p hp h9 (by omega){"".join(" (by omega)" for _ in exc)}
+'''
     out.append(f'''
 /-- `p` has a divisor in `[2, p)`. -/
 def hasDivZ (p : ℕ) : Bool := (List.range p).any fun d => decide (2 ≤ d) && p % d == 0
@@ -194,13 +214,15 @@ theorem BSD_cube_rank1_below : ∀ p : ℕ, IsPrime p → (p % 9 = 4 ∨ p % 9 =
   simp only [newZ, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with {" | ".join("rfl" for _ in ps)}
 {chr(10).join(f"  · exact BSD_E{p}_rank1" for p in ps)}
-
+{corollary}
 end TDLean.Audit.BridgeBSDCubeR1Z
 ''')
     ns = "TDLean.Audit.BridgeBSDCubeR1Z"
     for p in ps:
         out.append(r1x_gen.guard(ns, f"BSD_E{p}_rank1"))
     out.append(r1x_gen.guard(ns, "BSD_cube_rank1_below"))
+    if exc:
+        out.append(r1x_gen.guard(ns, f"BSD_cube_rank1_below{min(exc)}"))
     open(os.path.join(ROOT, "BridgeBSDCubeR1Z.lean"), "w").write("\n".join(out))
 
 

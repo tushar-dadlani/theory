@@ -14,6 +14,9 @@ Run: python3 -I der_genM.py p [outdir] [--frac=F] [--k=K] [--chunk] [--fast]
             overflows the elaborator's stack, BSDCubeDer1021);
   --fast    the table check `TbOKF` of `BSDCubeApFast` (character formula at the primes) and
             `cube_der_apartCF/KF`; declarations `…DF<p>`, module `BSDCubeDerF<p>` (implies --chunk).
+  d["stage"] = S (certF_gen.py --stage=S): the kernel checks that contain `pwQ r n` with n > S (the U/L chunks,
+            `hUe`, the last Cc check) go through `BSDCubeDerStage.stage_ok`, evaluating `pwQ r S, pwQ r 2S, …`
+            first; without it `n ≳ 6500` overflows the kernel's stack (BSDCubeDerF1151, N0 = 6578).
   Without the flags the output is the committed one.
 """
 import os
@@ -102,6 +105,14 @@ def lean_file(d, fast=False, chunk=False):
 def _lean_file(d, fast=False, chunk=False):
     p, N0, M = d["p"], d["N0"], d["M"]
     chunk = chunk or fast
+    S = d.get("stage", 0)
+
+    def dec(n, bases):
+        """`(by decide +kernel)` for a check containing `pwQ b n'` (n' ≤ n), staged at multiples of S."""
+        st = [f"decide (Q.Le 0 (pwQ {b} {j}))" for j in range(S, n, S) for b in bases] if S else []
+        if not st:
+            return "(by decide +kernel)"
+        return f"(stage_ok (a := {' && '.join(st)}) (by decide +kernel))"
     kC = -(27 * p * p + 1) // 4
     isK = p % 9 == 7
     sc = f"scK {p} h5D{p}" if isK else f"scC {p} h5D{p}"
@@ -141,7 +152,7 @@ def _lean_file(d, fast=False, chunk=False):
 
   Nothing here uses `Classical.choice`.
 -/
-import TDLean.Millennium.{"BSDCubeApFast" if fast else "BSDCubeDerM"}
+import TDLean.Millennium.{"BSDCubeApFast" if fast else "BSDCubeDerM"}{chr(10) + "import TDLean.Millennium.BSDCubeDerStage" if S else ""}
 
 namespace TDLean.Millennium.BSD.SX.CS.AD
 
@@ -281,7 +292,7 @@ abbrev AD{p} : List ℤ := trD{p}.toL {N0 + 1}
             A0, Ln = bounds[c], bounds[c + 1] - bounds[c]
             w("set_option maxRecDepth 100000 in")
             w(f"theorem {name}_{c} : ∀ i, i < {Ln} → {pred(f'({A0} + i)')} :=")
-            w(f"  {proof(Ln, A0)} (by decide +kernel)\n")
+            w(f"  {proof(Ln, A0)}\n")
         w("set_option maxHeartbeats 4000000 in")
         w(f"theorem {name} : ∀ m, m < {total} → {pred('m')} := by")
         P = f"(P := fun m => {pred('m')})"
@@ -295,13 +306,15 @@ abbrev AD{p} : List ℤ := trD{p}.toL {N0 + 1}
 
     propU = lambda m: f"PU {g} {rr} {d['k']} UD{p} {m}"  # noqa: E731
     propL = lambda m: f"PL {g} {rr} e0D{p} {d['k']} LD{p} {m}"  # noqa: E731
-    streamed(f"tUD{p}", propU, lambda Ln, A0: f"chkU_ok {g} {rr} {d['k']} UD{p} {Ln} {A0}", even_bounds(M, TBS), M)
-    streamed(f"tLD{p}", propL, lambda Ln, A0: f"chkL_ok {g} {rr} e0D{p} {d['k']} LD{p} {Ln} {A0}",
+    streamed(f"tUD{p}", propU, lambda Ln, A0: f"chkU_ok {g} {rr} {d['k']} UD{p} {Ln} {A0} {dec(A0 + 1, [rr])}",
+             even_bounds(M, TBS), M)
+    streamed(f"tLD{p}", propL,
+             lambda Ln, A0: f"chkL_ok {g} {rr} e0D{p} {d['k']} LD{p} {Ln} {A0} {dec(A0 + 2, [rr, f'e0D{p}'])}",
              even_bounds(M, TBS), M)
     w(f"""set_option maxRecDepth 100000 in
 theorem tabsD{p} : TabsE {g} {rr} e0D{p} {d['k']} UD{p} LD{p} {M} where
   hU := tUD{p}
-  hUe := by decide +kernel
+  hUe := {dec(M + 1, [rr])[1:-1] if S else "by decide +kernel"}
   hL := tLD{p}
   hLe := by decide +kernel
 """)
@@ -327,7 +340,7 @@ theorem tabsD{p} : TabsE {g} {rr} e0D{p} {d['k']} UD{p} LD{p} {M} where
     w(f"""set_option maxRecDepth 100000 in
 /-- **The rational check** `CcE ≥ {T}` (in {len(bnd)} pieces). -/
 theorem CcD{p}_ge : Q.Le {qlit(T)} (CcE {g} {d['a']} {d['b']} 12 UD{p} LD{p} AD{p} {N0}) :=
-  CcE_of_Lw lwD{p}_{last} (by unfold XD{p}_{last}; decide +kernel)
+  CcE_of_Lw lwD{p}_{last} (by unfold XD{p}_{last}; {"exact " + dec(N0 + 2, [rr])[1:-1] if S else "decide +kernel"})
 
 /-- **`Λ_{p}'(1)` is apart from `0`**: `Λ_{p} = LamPE ({sc}) (−1) aₙ`, `aₙ = aₙ(y² + y = x³ − {-kC})`. -/
 def LamD{p}_der_apart : Apart0 (LamPED ({sc}) (-1) (CF.aN (SX.WXc ({kC}))) (a_kX_bd _) oneB) :=

@@ -486,3 +486,93 @@ L(1) ≠ 0 the rank is 0, so the gap is a nontrivial Ш[φ]-part (consistent wit
 §0): no descent through this isogeny can prove rank 0, at any of the 68 such primes below 5000. Rank 0 there
 needs Coates–Wiles-type input (L(1) ≠ 0 ⇒ E(ℚ) finite for CM curves), which is not formalised (`BSDLedger`). The analytic certificate (L(1) ≠ 0) would build with the rank-0 machinery, but it would prove
 nothing about BSD, so it was not generated.
+
+### 9.7 2026-12-12, rank 1 to 1500: Heegner points, staged powers, two exceptions [M]
+
+**Points.** `points_heegner.py` (needs the cypari2 venv, `/var/tmp/pari-venv/bin/python -I`) takes PARI's
+`ellheegner` on `Y² = X³ − 432p²` as an untrusted oracle, picks the sign of `Y` whose class is the `ξ` of
+`points_r1x.run`, computes `γ = (κ/ξ)^{1/3}` exactly and the odd-numerator multiple, and writes the
+`points_r1x.run` record (`points_heegner.jsonl`). Lean re-checks all of it (`rank_ge_one_of`, `ClsX`). About 1 s per
+prime; a point for every one of the 30 rank-1 primes tried (661, 1039, 1061 and every p ≡ 4, 7, 8 in (1100, 1500)),
+heights 2.5–37.2 (661: 23.9, 1039: 30.9, 1061: 33.6, 1327: 37.2). PARI's `ellanalyticrank` gives 1 at all 30.
+So the point search no longer binds (§9.5).
+
+**Stack overflow at N0 ≈ 6500.** `BSDCubeDerF1151` (N0 = 6578) failed in the assembly module with "Stack overflow
+detected. Aborting." (exit 134). Bisected to `tabsDF1151.hUe := by decide +kernel`, which contains `pwQ r 6579`:
+the kernel evaluates `(…(1·r)·r…)·r` by native recursion of depth n. Depth 6271 (1097) and 6401 (the last U/L chunk
+of 1151) are fine, 6579 is not. The same applies to the last Cc check (`pwQ r (N0 + 2)`) and, for N0 ≳ 6500, to
+the U/L chunks (`chkU_ok … (pwQ r (A0 + 1))`). Fix without touching existing Lean: `BSDCubeDerStage.stage_ok`
+(`(a && decide P) = true → P`, axiom-free) and `certF_gen.py r1 --stage=S`: those checks become
+`decide +kernel` on `decide (0 ≤ pwQ r S) && decide (0 ≤ pwQ r 2S) && … && decide P`, so the kernel caches
+the shared subterms `pwQ r (jS)` and never recurses deeper than S. Checked: the unstaged `hUe` of 1151 overflows,
+the staged one (S = 2000) builds. Used for the 14 primes with N0 > 6300; the other 11 use the unchanged generator.
+Without `--stage` the generators reproduce the committed files byte for byte (checked `certF_gen r1 1097`,
+`der_genM 499`).
+
+**Builds** (`certF_gen.py r1`, frac 0.05, k = 10⁶; seconds per module as lake prints them; one prime per capped
+unit, its heavy parts in parallel; peak RSS of the largest process):
+
+| p | N0 | a / heavy parts / final | wall | RSS GB |
+|---|---|---|---|---|
+| 661 | 3091 | 23 / 61 / 16 | 116 | 4.34 |
+| 1039 | 4858 | 12 / 97, 36 / 18 | 141 | 4.53 |
+| 1061 | 4961 | 13 / 97, 34 / 14 | 138 | 4.50 |
+| 1123 | 3032 | 14 / 63 / 16 | 111 | 4.37 |
+| 1151 | 6578 (staged) | 13 / 137, 58 / 14 | 173 | 4.82 |
+| 1187 | 6167 | 14 / 129, 51 / 18 | 176 | 4.65 |
+| 1201 | 6240 | 11 / 125, 54 / 23 | 171 | 4.79 |
+| 1213 | 3638 | 12 / 63, 20 / 15 | 103 | 4.38 |
+| 1223 | 8261 (staged) | 13 / 193, 42, 76 / 26 | 245 | 5.04 |
+| 1231 | 3692 | 13 / 65, 20 / 16 | 107 | 4.35 |
+| 1237 | 7070 (staged) | 13 / 165, 69 / 19 | 210 | 4.69 |
+| 1249 | 3372 | 12 / 71 / 15 | 111 | 4.38 |
+| 1259 | 7196 (staged) | 13 / 163, 68 / 19 | 207 | 4.90 |
+| 1277 | 6635 (staged) | 13 / 145, 63 / 16 | 188 | 4.86 |
+| 1291 | 6708 (staged) | 13 / 145, 60 / 15 | 186 | 4.74 |
+| 1303 | 3908 | 12 / 73, 21 / 16 | 113 | 4.40 |
+| 1321 | 3962 | 13 / 78, 25 / 16 | 119 | 4.43 |
+| 1327 | 6895 (staged) | 13 / 158, 65 / 15 | 199 | 4.99 |
+| 1367 | 9234 (staged) | 15 / 306, 71, 153 / 19 | 353 | 4.89 |
+| 1381 | 9328 (staged) | 19 / 319, 53, 105 / 19 | 376 | 5.03 |
+| 1399 | 7996 (staged) | 18 / 188, 37, 75 / 17 | 236 | 4.76 |
+| 1429 | 4715 | 17 / 86, 29 / 13 | 130 | 4.57 |
+| 1439 | 7477 (staged) | 13 / 164, 29, 58 / 15 | 205 | 4.86 |
+| 1447 | 4775 | 19 / 91, 33 / 18 | 142 | 4.51 |
+| 1453 | 7550 (staged) | 14 / 181, 38, 71 / 16 | 226 | 4.90 |
+| 1471 | 8407 (staged) | 19 / 206, 42, 77 / 17 | 256 | 5.12 |
+| 1483 | 4448 | 18 / 82, 25 / 13 | 127 | 4.49 |
+| 1493 | 9309 (staged) | 14 / 244, 54, 101 / 19 | 290 | 5.22 |
+
+Total 5155 s wall for the 28 certificates. Part `b` always takes 2–3× the other heavy parts (it gets the table
+`htb` and the first U/L chunks; `certF_gen.COST` underestimates them). At 1381 it is 319 s, so below ≈ 1800 the
+10-minute part limit is still safe, but the split should be rebalanced before going much further.
+
+**Exceptions 1129 and 1489: the loss floor is negative.** With the integer design of `certF_gen.design1_int`
+(rate rationals at 10⁸), Cc(N0)/I′(1) at head length f·√N:
+
+| p | k | f = 2 | 3 | 4 | 6 |
+|---|---|---|---|---|---|
+| 1129 (L′ small, I′(1) = 583) | 10⁶ | −0.0188 | −0.0138 | −0.0138 | −0.0138 |
+| 1129 | 10⁸ / 10¹⁰ | | −0.01237 / −0.01236 | | |
+| 1489 (I′(1) = 725) | 10⁶ | | −0.1597 | | −0.1597 |
+| 1489 | 10¹⁰ | | | −0.1576 | |
+
+So no head length and no ε give a certificate at either prime; `certF_gen.py r1 1129` fails at every frac
+(0.05, 0.04, 0.03: the plan runs past its table). The float mirror of `r1floor.py` had 1129 just positive at
+k = 10⁶ (f6 = +0.048); the measured integer design is −0.012 to −0.014, so the doc's §6 hope ("1129 needs
+k = 10⁶") does not hold. Closing these needs recommendation 4 of §6 (a second-order telescoping or a finer grid
+in the first ~X/10 terms), which changes the certificate's Lean side.
+
+**Audit.** `BridgeBSDCubeR1An4` (analytic rank 1, 28 primes) and `BridgeBSDCubeR1Z` (`r1z_gen.py`): per prime
+`rank_one_E<p>_uncond`, `BSD_E<p>_rank1`, and
+- **`BSD_cube_rank1_below`**: `∀ p, IsPrime p → p % 9 = 4 ∨ p % 9 = 7 ∨ p % 9 = 8 → p < 1500 → p ≠ 1129 → p ≠ 1489 →
+  ∃ W, IsMinimalModel W (Ecs p) ∧ BSDAt W (Ecs p)`;
+- **`BSD_cube_rank1_below1129`**: the same for p < 1129 with no exceptions.
+
+The case split is one kernel check `okZ_all : (List.range 1500).all okZ = true` (trial division `hasDivZ`, which
+`IsPrime` refutes, and list membership). `decide` on the ∀-statement itself fails: instance synthesis breaks on
+the 85-element `Finset` literal, and on `Nat.decidableBallLT` at bound 1100 (max recursion).
+
+**Frontier now.** Rank 1 is proved for every p ≡ 4, 7, 8 below 1500 except 1129 and 1489. The analytic side
+binds next: the floor (1129, 1489, then 4153, …) and CPU (§9.4 fit: heavy ≈ 10 s + 0.0055·N0 + 3.5·10⁻⁶·N0²
+per prime, plus ≈ 30 s for the data and final modules). Points do not bind anymore.
