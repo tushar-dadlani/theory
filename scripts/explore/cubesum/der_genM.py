@@ -17,6 +17,7 @@ Run: python3 -I der_genM.py p [outdir] [--frac=F] [--k=K] [--chunk] [--fast]
   d["stage"] = S (certF_gen.py --stage=S): the kernel checks that contain `pwQ r n` with n > S (the U/L chunks,
             `hUe`, the last Cc check) go through `BSDCubeDerStage.stage_ok`, evaluating `pwQ r S, pwQ r 2S, …`
             first; without it `n ≳ 6500` overflows the kernel's stack (BSDCubeDerF1151, N0 = 6578).
+  d["tel3"] = j (certF_gen.py --tel3=j): the tables `TabsE3` of order j of BSDCubeApFast4 (`cube_der_apartCF3/KF3`).
   Without the flags the output is the committed one.
 """
 import os
@@ -134,6 +135,9 @@ def _lean_file(d, fast=False, chunk=False):
         sp, pdF = apfast.fast_data(4 * kC + 1, tbl)
         apart = apart[:-1] + "F"
     T2 = "2" if d.get("tel2") else ""   # second-order tables (BSDCubeApFast3, `--tel2`)
+    if d.get("tel3") is not None:       # dyadic tables of order j (BSDCubeApFast4, `--tel3=j`)
+        T2 = "3"
+    kj = f"{d['k']} {d['tel3']}" if T2 == "3" else f"{d['k']}"
     apart += T2
     out = []
     w = out.append
@@ -154,7 +158,7 @@ def _lean_file(d, fast=False, chunk=False):
 
   Nothing here uses `Classical.choice`.
 -/
-import TDLean.Millennium.{("BSDCubeApFast" + ("3" if T2 else "")) if fast else "BSDCubeDerM"}{chr(10) + "import TDLean.Millennium.BSDCubeDerStage" if S else ""}
+import TDLean.Millennium.{("BSDCubeApFast" + {"": "", "2": "3", "3": "4"}[T2]) if fast else "BSDCubeDerM"}{chr(10) + "import TDLean.Millennium.BSDCubeDerStage" if S else ""}
 
 namespace TDLean.Millennium.BSD.SX.CS.AD
 
@@ -306,15 +310,15 @@ abbrev AD{p} : List ℤ := trD{p}.toL {N0 + 1}
         w(f"  exact H{nch - 1}")
         w("")
 
-    propU = lambda m: f"PU{T2} {g} {rr} {d['k']} UD{p} {m}"  # noqa: E731
-    propL = lambda m: f"PL{T2} {g} {rr} e0D{p} {d['k']} LD{p} {m}"  # noqa: E731
-    streamed(f"tUD{p}", propU, lambda Ln, A0: f"chkU{T2}_ok {g} {rr} {d['k']} UD{p} {Ln} {A0} {dec(A0 + 1, [rr])}",
+    propU = lambda m: f"PU{T2} {g} {rr} {kj} UD{p} {m}"  # noqa: E731
+    propL = lambda m: f"PL{T2} {g} {rr} e0D{p} {kj} LD{p} {m}"  # noqa: E731
+    streamed(f"tUD{p}", propU, lambda Ln, A0: f"chkU{T2}_ok {g} {rr} {kj} UD{p} {Ln} {A0} {dec(A0 + 1, [rr])}",
              even_bounds(M, TBS), M)
     streamed(f"tLD{p}", propL,
-             lambda Ln, A0: f"chkL{T2}_ok {g} {rr} e0D{p} {d['k']} LD{p} {Ln} {A0} {dec(A0 + 2, [rr, f'e0D{p}'])}",
+             lambda Ln, A0: f"chkL{T2}_ok {g} {rr} e0D{p} {kj} LD{p} {Ln} {A0} {dec(A0 + 2, [rr, f'e0D{p}'])}",
              even_bounds(M, TBS), M)
     w(f"""set_option maxRecDepth 100000 in
-theorem tabsD{p} : TabsE{T2} {g} {rr} e0D{p} {d['k']} UD{p} LD{p} {M} where
+theorem tabsD{p} : TabsE{T2} {g} {rr} e0D{p} {kj} UD{p} LD{p} {M} where
   hU := tUD{p}
   hUe := {dec(M + 1, [rr])[1:-1] if S else "by decide +kernel"}
   hL := tLD{p}

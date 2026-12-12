@@ -1,7 +1,11 @@
 """Fast, split certificates for x³ + y³ = p (docs/bsd_cube_frontier_model.md, 2026-12-10 section).
 
     python3 -I certF_gen.py KIND p OUTDIR [--d6=E] [--frac=F] [--k=K] [--budget=S] [--parts=N] [--profile]
-                                          [--naive] [--stage=S] [--tel2] [--cost=fit]
+                                          [--naive] [--stage=S] [--tel2] [--tel3=J] [--sd=S] [--cost=fit]
+      --tel3=J (r1 only): the tables `TabsE3` of order J of BSDCubeApFast4 (`design3_int`, `cube_der_apartCF3/KF3`,
+               steps αⱼ = ½ + 2^{−J−1}, βⱼ = ½ − 2^{−J−1}; J = 1 has the tables of --tel2);
+      --sd=S (r1, with --tel2 or --tel3): scale rationals eL, eH, fL, fH at 10^−S instead of 10^−6 (the 10^−6
+               rounding of fL, fH alone costs e₀^m, r^m a factor (1 ± 10^−6)^m: 0.06·I′(1) at 1129, 0.5·I′(1) at 4153);
       --cost=fit: split by the re-fitted block costs of frontier/cost_fit.py (`block_cost_fit`, §9.9 of the doc:
                U/L entries cost ≈ (m/1000)^1.5, head checkpoints grow with their index) instead of `COST`;
                default off (the committed splits).
@@ -184,6 +188,84 @@ def design2_int(p, N0, k=10000, Dr=10 ** 8, a_all=None):
                 Lw=Lw, Cc=Cc, tel2=True)
 
 
+def design3_int(p, N0, k=10000, Dr=10 ** 8, a_all=None, j=1, D6=10 ** 6):
+    """`design2_int` with the steps of order `j` of BSDCubeApFast4 (`PU3`, `PL3`): αⱼ = (2ʲ + 1)/2ʲ⁺¹,
+    βⱼ = (2ʲ − 1)/2ʲ⁺¹ in place of ¾, ¼ (`j = 1` gives the tables of `design2_int`), scale rationals at 1/D6:
+        U[m] = U[m+1] + αⱼh(r^{m+1} + εc h r^{m+1}) + βⱼh'(r^{m+2} + εc h' r^{m+2})        (rounded up),
+        L[m] = L[m+1] + h'Y + βⱼh'(q0 e0^{m+2} + (1 − ε)h'Y),  Y = e0^{m+2} − εc h' r^{m+2}  (rounded down)."""
+    import der_gen as g
+    from fractions import Fraction as F
+    N, eL, eH, fL, fH, Ki = g.scale(p, D6)
+    q0 = g.BLO * fL
+    assert 2 * g.bound(q0) <= g.K
+    lo = g.tay(q0, g.K) - g.tm(F(g.bound(q0)), g.K)
+    a = math.ceil(Dr / lo) + 1
+    b = Dr - a - 1
+    assert a + b + 1 == Dr and 1 <= F(a, Dr) * lo
+    x = g.QBU * fH
+    assert 2 * g.bound(x) <= g.K
+    hi = g.tay(x, g.K) + g.tm(F(g.bound(x)), g.K)
+    e0 = F(math.floor(Dr / hi) - 1, Dr)
+    assert e0 * hi <= 1 and e0 >= 0
+    e0n = e0.numerator * (Dr // e0.denominator)   # e0 = e0n / Dr
+    c = g.IQ * eH                                 # Um(m) = c / (m + 1)
+    cn, cd = c.numerator, c.denominator
+    qn, qd = q0.numerator, q0.denominator
+    An, Bn, P2 = 2 ** j + 1, 2 ** j - 1, 2 ** (j + 1)
+    D, M, k1 = g.D, N0, k + 1
+    pa, pe, pd = [1], [1], [1]
+    for _ in range(M + 3):
+        pa.append(pa[-1] * a)
+        pe.append(pe[-1] * e0n)
+        pd.append(pd[-1] * Dr)
+    cdiv = lambda n, d: -((-n) // d)  # noqa: E731
+    U = [0] * (M + 1)
+    L = [0] * (M + 1)
+    U[M] = cdiv(cn * pa[M + 1] * D, cd * (M + 1) * pd[M + 1])
+    for m in range(M - 1, -1, -1):
+        m1, m2 = m + 1, m + 2
+        nU = (An * pa[m1] * Dr * (k1 * cd * m1 + cn) * m2 * m2 + Bn * pa[m2] * (k1 * cd * m2 + cn) * m1 * m1)
+        U[m] = U[m + 1] + cdiv(D * nU, P2 * m1 * m1 * m2 * m2 * k1 * cd * pd[m2])
+        Yn = pe[m2] * m2 * k1 * cd - cn * pa[m2]
+        nL = Yn * P2 * m2 * k1 * qd + Bn * (qn * pe[m2] * m2 * m2 * k1 * k1 * cd + (k1 - 1) * Yn * qd)
+        L[m] = L[m + 1] + (D * nL) // (P2 * pd[m2] * m2 ** 3 * k1 * k1 * cd * qd)
+    A = (a_all or g.an_table(p, N0 + 2))[1:N0 + 2]
+    Um = lambda m: c * F(1, m + 1)  # noqa: E731
+    iLo = lambda m: g.ILO * (eL * F(1, m + 1))  # noqa: E731
+
+    def hd(m):
+        t = A[m]
+        return t * (Um(m) * F(U[m], D)) if t < 0 else t * (iLo(m) * F(L[m], D))
+    Lw = hd(0)
+    for m in range(1, N0 + 1):
+        if A[m] != 0:
+            Lw += hd(m)
+    Kt = F(a + b + 1, b + 1)
+    At = g.BT * (g.IQ * eH) * Um(N0 + 1)
+    Cc = Lw - Kt * At * F(pa[N0 + 2], pd[N0 + 2])
+    return dict(p=p, N=N, eL=eL, eH=eH, fL=fL, fH=fH, Ki=Ki, a=a, b=b, e0=e0, k=k, M=M, N0=N0, U=U, L=L, A=A,
+                Lw=Lw, Cc=Cc, tel3=j)
+
+
+def check_tel3(d, upto=40):
+    """Exact `Fraction` check of `PU3`, `PL3` (as the Lean statements) for the first `upto` entries."""
+    import der_gen as g
+    from fractions import Fraction as F
+    D, k1, r, e0, j = g.D, d["k"] + 1, F(d["a"], d["a"] + d["b"] + 1), d["e0"], d["tel3"]
+    al, be = F(2 ** j + 1, 2 ** (j + 1)), F(2 ** j - 1, 2 ** (j + 1))
+    eps, q0 = F(1, k1), g.BLO * d["fL"]
+    Um = lambda m: g.IQ * (d["eH"] * F(1, m + 1))  # noqa: E731
+    U = [F(u, D) for u in d["U"]]
+    L = [F(x, D) for x in d["L"]]
+    for m in list(range(min(upto, d["M"]))) + list(range(max(0, d["M"] - upto), d["M"])):
+        h, h2 = F(1, m + 1), F(1, m + 2)
+        assert U[m + 1] + al * (h * (r ** (m + 1) + eps * (Um(m) * r ** (m + 1)))) + \
+            be * (h2 * (r ** (m + 2) + eps * (Um(m + 1) * r ** (m + 2)))) <= U[m], m
+        Y = e0 ** (m + 2) + -(eps * (Um(m + 1) * r ** (m + 2)))
+        assert L[m] <= L[m + 1] + h2 * Y + be * (h2 * (q0 * e0 ** (m + 2) + (1 - eps) * (h2 * Y))), m
+    return True
+
+
 def check_tel2(d, upto=40):
     """Exact `Fraction` check of `PU2`, `PL2` (as the Lean statements) for the first `upto` entries."""
     import der_gen as g
@@ -232,12 +314,26 @@ def generate(kind, p, flags):
             _, L1, _, _ = fastan.lam_values(p, a)
             der_gen.deriv_values = lambda q: (None, L1 / 2)
         tel2 = "--tel2" in flags
+        tel3 = [int(a.split("=")[1]) for a in flags if a.startswith("--tel3=")]
+        sd = [int(a.split("=")[1]) for a in flags if a.startswith("--sd=")]
         der_gen.design = design2_int if tel2 else design1_int  # design1_int: same output as der_gen (103, 499)
+        if tel3 or sd:
+            import functools
+            der_gen.design = functools.partial(design3_int, j=tel3[0] if tel3 else 1, D6=10 ** (sd[0] if sd else 6))
+            assert tel2 or tel3, "--sd needs --tel2 or --tel3"
         d = der_gen.plan(p, frac=frac, k=kk)
         d["flags"] = f" --fast --frac={frac} --k={kk}"
-        if tel2:
+        if tel3:
+            assert check_tel3(d)
+            d["flags"] += f" --tel3={tel3[0]}"
+        elif tel2:
+            if sd:
+                d["tel2"] = True
+                del d["tel3"]
             assert check_tel2(d)
             d["flags"] += " --tel2"
+        if sd:
+            d["flags"] += f" --sd={sd[0]}"
         st = [int(a.split("=")[1]) for a in flags if a.startswith("--stage=")]
         if st:
             d["stage"] = st[0]
