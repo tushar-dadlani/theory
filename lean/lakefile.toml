@@ -58,5 +58,7 @@ globs = [
   "TDLean.PureReal.+",
   "TDLean.Spectral.+",
   "TDLean.Symbols.+",
+  "TDLean.Packages.+",
+  "TDLean.Category.+",
   "TDLean.Zeta.+",
 ]
