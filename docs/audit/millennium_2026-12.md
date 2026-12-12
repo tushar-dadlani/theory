@@ -871,3 +871,15 @@ No new findings.
 
 BSD status for x³ + y³ = p: rank 0 at every prime p ≡ 2, 5 (mod 9) (p ≠ 2); rank 1 at every prime p ≡ 4, 7, 8 (mod 9)
 below 1100 except 661, 1039, 1061; rank 2 at p = 19, 37, 127, 163, 271, 379, 397, 433. No new findings.
+
+## Update (2026-12-12): rank-part BSD for x³ + y³ = p at every prime p ≡ 4, 7, 8 (mod 9) below 1500, except 1129 and 1489
+
+- **`TDLean.Audit.BridgeBSDCubeR1Z.BSD_cube_rank1_below`**: for all p with `IsPrime p`, `p % 9 ∈ {4, 7, 8}`, `p < 1500`, `p ≠ 1129` and `p ≠ 1489`, there is W with `IsMinimalModel W (Ecs p) ∧ BSDAt W (Ecs p)`.
+  - The axioms are `[propext, Classical.choice, Quot.sound]`.
+  - The case split is a single kernel check, `okZ_all`.
+- **`BSD_cube_rank1_below1129`**: the same statement for p < 1129, with no exceptions. This closes the earlier gaps at 661, 1039 and 1061.
+- **Points:** Heegner points from PARI (`points_heegner.py`, cypari2 in `/var/tmp/pari-venv`) are used only as an **untrusted oracle**. Lean checks each point: it lies on the curve, has infinite order (`R1Low.rank_ge_one_of`) and has class ξ (`ClsX`).
+- **Analytic side:** 28 new choice-free certificates `BSDCubeDerF<p>`, assembled in `Audit/BridgeBSDCubeR1An4`.
+  - A kernel stack overflow at head length N0 ≈ 6500 is avoided by staged evaluation (`BSDCubeDerStage.stage_ok`).
+- **Exceptions:** 1129 and 1489 have small L′(1). The integer certificate's loss floor is negative there (−0.012 and −0.158, even at k = 10¹⁰). Closing them needs a sharper tail (telescoping) bound; see `docs/bsd_cube_frontier_model.md` §9.7.
+- **Verified on main:** the build passes (5236 jobs), `#check` and `#print axioms` confirm the statements above, and `check_sorry.sh` passed on the agent branch (8949 files clean).
