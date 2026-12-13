@@ -6058,3 +6058,35 @@ import TDLean.Audit.SymbolsCover60
 import TDLean.Audit.SymbolsCover61
 import TDLean.Audit.SymbolsCover62
 import TDLean.Audit.SpectralZerosWave1
+
+-- Unnamed Coq results, category-topos/ and packages/ (agCP): restatements + guards
+import TDLean.Category.CoqCover1
+import TDLean.Category.CoqCover2
+import TDLean.Category.CoqCover3
+import TDLean.Category.CoqCover4
+import TDLean.Category.CoqCover20
+import TDLean.Category.CoqCover21
+import TDLean.Category.CoqCover22
+import TDLean.Category.CoqCover23
+import TDLean.Category.CoqCover24
+import TDLean.Category.CoqCover25
+import TDLean.Category.CoqCover26
+import TDLean.Packages.CoqCover1
+import TDLean.Packages.CoqCover2
+import TDLean.Packages.CoqCover3
+import TDLean.Packages.CoqCover4
+import TDLean.Audit.CategoryCover1
+import TDLean.Audit.CategoryCover2
+import TDLean.Audit.CategoryCover3
+import TDLean.Audit.CategoryCover4
+import TDLean.Audit.CategoryCover20
+import TDLean.Audit.CategoryCover21
+import TDLean.Audit.CategoryCover22
+import TDLean.Audit.CategoryCover23
+import TDLean.Audit.CategoryCover24
+import TDLean.Audit.CategoryCover25
+import TDLean.Audit.CategoryCover26
+import TDLean.Audit.PackagesCover1
+import TDLean.Audit.PackagesCover2
+import TDLean.Audit.PackagesCover3
+import TDLean.Audit.PackagesCover4

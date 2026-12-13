@@ -83,6 +83,54 @@ category-topos/FormalCategory.v	289	coq_is_incomplete	PORTED	TDLean.Category.Coq
 category-topos/FormalCategory.v	321	decidability_boundary	COVERED	TDLean.Category.CoqCover20.meta_facts (from FormalTower.tower_step_kernel_empty / EigenSystem.tower_kernel_succ; strengthened: hypotheses unnecessary, every system halts at depth 1)
 category-topos/FormalCategory.v	356	FORMAL_CATEGORY_IS_FORMAL_SYSTEM	FALSE	TDLean.Category.CoqCover20.formal_category_false (conjunct 8, every self-referential system has a nonempty kernel, fails at GodelianOne; true conjuncts in formalCategory_facts/meta_facts)
 category-topos/FormalCategory.v	407	spectral_limit	COVERED	TDLean.Category.CoqCover20.formalCategory_facts (= Spectral.TowerConstruction.limit_is_fixed_point)
+category-topos/Limit.v	78	tower_0	PORTED	TDLean.Category.CoqCover4.L1.tower_facts
+category-topos/Limit.v	79	tower_1	PORTED	TDLean.Category.CoqCover4.L1.tower_facts
+category-topos/Limit.v	80	tower_2	PORTED	TDLean.Category.CoqCover4.L1.tower_facts
+category-topos/Limit.v	81	tower_3	PORTED	TDLean.Category.CoqCover4.L1.tower_facts
+category-topos/Limit.v	84	tower_stabilizes	PORTED	TDLean.Category.CoqCover4.L1.tower_facts
+category-topos/Limit.v	96	dim_decreasing	PORTED	TDLean.Category.CoqCover4.L1.tower_facts
+category-topos/Limit.v	108	tower_reaches_discrete	PORTED	TDLean.Category.CoqCover4.L1.tower_facts
+category-topos/Limit.v	113	dimension_tower_finite	PORTED	TDLean.Category.CoqCover4.L1.tower_facts
+category-topos/Limit.v	150	F_level_in_01	COVERED	TDLean.Category.CoqCover4.L1.flevel_facts (from FormalTower.F_level_facts)
+category-topos/Limit.v	167	F_godel_gap	COVERED	TDLean.Category.CoqCover4.L1.flevel_facts (from FormalTower.F_level_facts)
+category-topos/Limit.v	173	F_level_limit	COVERED	TDLean.Category.CoqCover4.L1.flevel_facts (from FormalTower.F_level_facts)
+category-topos/Limit.v	189	F_level_never_1	COVERED	TDLean.Category.CoqCover4.L1.flevel_facts (from FormalTower.F_level_facts)
+category-topos/Limit.v	195	F_gap_eq	COVERED	TDLean.Category.CoqCover4.L1.flevel_facts (from FormalTower.F_level_facts)
+category-topos/Limit.v	206	F_gap_decreasing	COVERED	TDLean.Category.CoqCover4.L1.flevel_facts (from FormalTower.F_level_facts)
+category-topos/Limit.v	216	F_gap_approaches_0	COVERED	TDLean.Category.CoqCover4.L1.flevel_facts (from FormalTower.F_level_facts)
+category-topos/Limit.v	224	F_gap_never_0	COVERED	TDLean.Category.CoqCover4.L1.flevel_facts (from FormalTower.F_level_facts)
+category-topos/Limit.v	265	tower_gaps_decreasing	PORTED	TDLean.Category.CoqCover4.L1.limit_zone_facts
+category-topos/Limit.v	282	unreachable_has_no_stratum	PORTED	TDLean.Category.CoqCover4.L1.limit_zone_facts
+category-topos/Limit.v	320	G_gap_in_unreachable	NOT-PORTED	rests on the G_const axioms (G_in_01, G_is_limit, G_not_formal, G_unreachable), inconsistent: Category.FormalTower.limit_axioms_inconsistent; G-free parts in CoqCover4.L1.tower_facts/flevel_facts
+category-topos/Limit.v	340	omega_theorem	NOT-PORTED	rests on the G_const axioms (G_in_01, G_is_limit, G_not_formal, G_unreachable), inconsistent: Category.FormalTower.limit_axioms_inconsistent; G-free parts in CoqCover4.L1.tower_facts/flevel_facts
+category-topos/Limit.v	374	geometry_ends_at_1	PORTED	TDLean.Category.CoqCover4.L1.limit_zone_facts
+category-topos/Limit.v	378	all_named_strata_geometric	PORTED	TDLean.Category.CoqCover4.L1.limit_zone_facts
+category-topos/Limit.v	386	formal_tower_geometric	COVERED	TDLean.Category.CoqCover4.L1.flevel_facts (from FormalTower.F_level_facts)
+category-topos/Limit.v	394	G_post_geometric	NOT-PORTED	rests on the G_const axioms (G_in_01, G_is_limit, G_not_formal, G_unreachable), inconsistent: Category.FormalTower.limit_axioms_inconsistent; G-free parts in CoqCover4.L1.tower_facts/flevel_facts
+category-topos/Limit.v	409	recursive_layer_structure	NOT-PORTED	rests on the G_const axioms (G_in_01, G_is_limit, G_not_formal, G_unreachable), inconsistent: Category.FormalTower.limit_axioms_inconsistent; G-free parts in CoqCover4.L1.tower_facts/flevel_facts
+category-topos/Limit2.v	86	tower_0	PORTED	TDLean.Category.CoqCover4.L2.tower_facts
+category-topos/Limit2.v	87	tower_1	PORTED	TDLean.Category.CoqCover4.L2.tower_facts
+category-topos/Limit2.v	88	tower_2	PORTED	TDLean.Category.CoqCover4.L2.tower_facts
+category-topos/Limit2.v	89	tower_3	PORTED	TDLean.Category.CoqCover4.L2.tower_facts
+category-topos/Limit2.v	91	tower_stabilizes	PORTED	TDLean.Category.CoqCover4.L2.tower_facts
+category-topos/Limit2.v	102	tower_reaches_discrete	PORTED	TDLean.Category.CoqCover4.L2.tower_facts
+category-topos/Limit2.v	105	dim_strictly_decreasing	PORTED	TDLean.Category.CoqCover4.L2.tower_facts
+category-topos/Limit2.v	112	dimension_tower	PORTED	TDLean.Category.CoqCover4.L2.tower_facts
+category-topos/Limit2.v	130	div_lt_1_of_ge1	PORTED	TDLean.Category.CoqCover4.L2.div_lt_1_of_ge1
+category-topos/Limit2.v	137	F_gap_pos	PORTED	TDLean.Category.CoqCover4.L2.fgap_facts
+category-topos/Limit2.v	144	F_gap_lt1	PORTED	TDLean.Category.CoqCover4.L2.fgap_facts
+category-topos/Limit2.v	152	F_gap_eq_recip	PORTED	TDLean.Category.CoqCover4.L2.fgap_facts
+category-topos/Limit2.v	169	F_gap_approaches_0	PORTED	TDLean.Category.CoqCover4.L2.fgap_facts
+category-topos/Limit2.v	181	F_gap_never_0	PORTED	TDLean.Category.CoqCover4.L2.fgap_facts
+category-topos/Limit2.v	193	gap1_equals_clifford_depth	PORTED	TDLean.Category.CoqCover4.L2.limit2_facts (the towers touch at 3 points, incl. F_gap 0 = depth DiscPoint: CoqCover4.L2.touch_points)
+category-topos/Limit2.v	199	gap2_equals_gauge_depth	PORTED	TDLean.Category.CoqCover4.L2.limit2_facts (the towers touch at 3 points, incl. F_gap 0 = depth DiscPoint: CoqCover4.L2.touch_points)
+category-topos/Limit2.v	209	gap0_not_S3_depth	PORTED	TDLean.Category.CoqCover4.L2.limit2_facts (the towers touch at 3 points, incl. F_gap 0 = depth DiscPoint: CoqCover4.L2.touch_points)
+category-topos/Limit2.v	212	gap3_matches_no_stratum	PORTED	TDLean.Category.CoqCover4.L2.limit2_facts (the towers touch at 3 points, incl. F_gap 0 = depth DiscPoint: CoqCover4.L2.touch_points)
+category-topos/Limit2.v	239	no_stratum_in_open_zone	PORTED	TDLean.Category.CoqCover4.L2.limit2_facts (the towers touch at 3 points, incl. F_gap 0 = depth DiscPoint: CoqCover4.L2.touch_points)
+category-topos/Limit2.v	246	gap_enters_empty_zone	PORTED	TDLean.Category.CoqCover4.L2.limit2_facts (the towers touch at 3 points, incl. F_gap 0 = depth DiscPoint: CoqCover4.L2.touch_points)
+category-topos/Limit2.v	271	gap_in_empty_zone_is_geometrically_empty	PORTED	TDLean.Category.CoqCover4.L2.limit2_facts (the towers touch at 3 points, incl. F_gap 0 = depth DiscPoint: CoqCover4.L2.touch_points)
+category-topos/Limit2.v	301	two_regimes	PORTED	TDLean.Category.CoqCover4.L2.limit2_facts (the towers touch at 3 points, incl. F_gap 0 = depth DiscPoint: CoqCover4.L2.touch_points)
+category-topos/Limit2.v	340	towers_are_not_equal	PORTED	TDLean.Category.CoqCover4.L2.limit2_facts (the towers touch at 3 points, incl. F_gap 0 = depth DiscPoint: CoqCover4.L2.touch_points)
 category-topos/NIF_UniversalFunctor.v	88	F_absorbs_left	TABLE	TDLean.Category.CoqCover26.nif_table (the table is ({0,-1,1},*): CoqCover26.toInt_mul)
 category-topos/NIF_UniversalFunctor.v	93	F_absorbs_right	TABLE	TDLean.Category.CoqCover26.nif_table (the table is ({0,-1,1},*): CoqCover26.toInt_mul)
 category-topos/NIF_UniversalFunctor.v	98	F_idempotent	TABLE	TDLean.Category.CoqCover26.nif_table (the table is ({0,-1,1},*): CoqCover26.toInt_mul)
@@ -159,6 +207,101 @@ category-topos/SecondOrderExtension.v	283	disjoint_comprehensions_no_early_fire	
 category-topos/SecondOrderExtension.v	344	single_color_solve	COVERED	TDLean.Category.CoqCover23.choice_chain (from Cylindric.bridge_completeness)
 category-topos/SecondOrderExtension.v	358	two_color_solve	PORTED	TDLean.Category.CoqCover23.choice_chain
 category-topos/SecondOrderExtension.v	381	sol_quantifies_over_fol	NOT-PORTED	exists Q, Q ≡ X (or exists Q, phi Q from itself): witnessed by X; vacuous
+category-topos/SelfReferentialTopos.v	83	table_II	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	84	table_IN	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	85	table_IF	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	86	table_NI	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	87	table_NN	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	88	table_NF	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	89	table_FI	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	90	table_FN	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	91	table_FF	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	94	tri_assoc	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	99	tri_identity	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	104	tri_N_involution	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	108	tri_F_absorbs	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	113	energy_9	NOT-PORTED	literal arithmetic 3 * 3 = 9
+category-topos/SelfReferentialTopos.v	116	tri_closed	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	168	map_classifies_I	TABLE	TDLean.Category.CoqCover1.comp7_table (decide on Lawvere.comp7)
+category-topos/SelfReferentialTopos.v	169	map_classifies_N	TABLE	TDLean.Category.CoqCover1.comp7_table (decide on Lawvere.comp7)
+category-topos/SelfReferentialTopos.v	170	map_classifies_F	TABLE	TDLean.Category.CoqCover1.comp7_table (decide on Lawvere.comp7)
+category-topos/SelfReferentialTopos.v	173	map_adjoint_I	TABLE	TDLean.Category.CoqCover1.comp7_table (decide on Lawvere.comp7)
+category-topos/SelfReferentialTopos.v	174	map_adjoint_N	TABLE	TDLean.Category.CoqCover1.comp7_table (decide on Lawvere.comp7)
+category-topos/SelfReferentialTopos.v	175	map_adjoint_F	TABLE	TDLean.Category.CoqCover1.comp7_table (decide on Lawvere.comp7)
+category-topos/SelfReferentialTopos.v	178	domain_I_fixed	TABLE	TDLean.Category.CoqCover1.comp7_table (decide on Lawvere.comp7)
+category-topos/SelfReferentialTopos.v	181	domain_N_resolves	TABLE	TDLean.Category.CoqCover1.comp7_table (decide on Lawvere.comp7)
+category-topos/SelfReferentialTopos.v	184	domain_F_absorbs	TABLE	TDLean.Category.CoqCover1.comp7_table (decide on Lawvere.comp7)
+category-topos/SelfReferentialTopos.v	188	codomain_mirrors_domain	TABLE	TDLean.Category.CoqCover1.comp7_table (decide on Lawvere.comp7)
+category-topos/SelfReferentialTopos.v	195	seven_invariant	NOT-PORTED	literal arithmetic 3 + 1 + 3 = 7
+category-topos/SelfReferentialTopos.v	226	omega_ext	PORTED	TDLean.Category.CoqCover1.omega_ext (funext + propext)
+category-topos/SelfReferentialTopos.v	251	heyting_is_tri	TABLE	TDLean.Category.CoqCover1.heyting_table (also heyting_eq_tri; heyting is no lattice meet/join: heyting_not_lattice_op)
+category-topos/SelfReferentialTopos.v	264	heyting_9_entries	NOT-PORTED	literal arithmetic 3 * 3 = 9
+category-topos/SelfReferentialTopos.v	290	cantor_no_surjection	COVERED	TDLean.Category.CoqCover1.cantor_no_surjection (from Lawvere.cantor)
+category-topos/SelfReferentialTopos.v	303	lawvere	COVERED	TDLean.Category.CoqCover1.lawvere (from Lawvere.lawvere_fixed_point)
+category-topos/SelfReferentialTopos.v	320	negation_no_fixedpoint	COVERED	TDLean.Category.CoqCover1.negation_no_fixedpoint (from Lawvere.not_ne_self)
+category-topos/SelfReferentialTopos.v	334	diagonal_hits_bottom	PORTED	TDLean.Category.CoqCover1.diagonal_hits_bottom
+category-topos/SelfReferentialTopos.v	341	F_is_bottom	TABLE	TDLean.Category.CoqCover1.tri_table (decide; tri is ({1,-1,0},x), CoqCover1.tri_sign)
+category-topos/SelfReferentialTopos.v	397	omega_three_fold	TABLE	TDLean.Category.CoqCover1.heyting_table (also heyting_eq_tri; heyting is no lattice meet/join: heyting_not_lattice_op)
+category-topos/SelfReferentialTopos.v	408	omega_self_hom_top	TABLE	TDLean.Category.CoqCover1.heyting_table (also heyting_eq_tri; heyting is no lattice meet/join: heyting_not_lattice_op)
+category-topos/SelfReferentialTopos.v	413	omega_double_neg	TABLE	TDLean.Category.CoqCover1.heyting_table (also heyting_eq_tri; heyting is no lattice meet/join: heyting_not_lattice_op)
+category-topos/SelfReferentialTopos.v	418	omega_bottom_absorbs	TABLE	TDLean.Category.CoqCover1.heyting_table (also heyting_eq_tri; heyting is no lattice meet/join: heyting_not_lattice_op)
+category-topos/SelfReferentialTopos.v	424	map_is_true_morphism	TABLE	TDLean.Category.CoqCover1.comp7_table (decide on Lawvere.comp7)
+category-topos/SelfReferentialTopos.v	430	internal_language_complete	TABLE	TDLean.Category.CoqCover1.comp7_table (decide on Lawvere.comp7)
+category-topos/SelfReferentialTopos.v	438	topos_consistent	TABLE	TDLean.Category.CoqCover1.heyting_table (also heyting_eq_tri; heyting is no lattice meet/join: heyting_not_lattice_op)
+category-topos/SelfReferentialTopos.v	443	bottom_unique	TABLE	TDLean.Category.CoqCover1.heyting_table (also heyting_eq_tri; heyting is no lattice meet/join: heyting_not_lattice_op)
+category-topos/SelfReferentialTopos.v	477	fold_count	NOT-PORTED	literal arithmetic 7 * 4 = 28
+category-topos/SelfReferentialTopos.v	491	id_mor_fixed	TABLE	TDLean.Category.CoqCover1.mor_facts
+category-topos/SelfReferentialTopos.v	502	diag_self_ref	TABLE	TDLean.Category.CoqCover1.comp7_table (decide on Lawvere.comp7)
+category-topos/SelfReferentialTopos.v	534	unfold_count	NOT-PORTED	literal arithmetic 28 * 3 = 84, 4 * 21 = 84
+category-topos/SelfReferentialTopos.v	535	unfold_alt	NOT-PORTED	literal arithmetic 28 * 3 = 84, 4 * 21 = 84
+category-topos/SelfReferentialTopos.v	546	f_phase_absorbs	TABLE	TDLean.Category.CoqCover1.mor_facts
+category-topos/SelfReferentialTopos.v	550	in_phase_double	TABLE	TDLean.Category.CoqCover1.mor_facts
+category-topos/SelfReferentialTopos.v	555	three_fragments	NOT-PORTED	literal arithmetic 3 = 1 + 1 + 1 and 28 * 3 = 84
+category-topos/SelfReferentialTopos.v	581	SELF_REFERENTIAL_TOPOS_ALGEBRA	FALSE	TDLean.Category.CoqCover1.SELF_REFERENTIAL_TOPOS_ALGEBRA_false (Admitted; conjunct 13 = map_is_endo fails at s = Map; Lawvere.map_is_endo_false)
+category-topos/ToposProver.v	45	sym3_exhaustive	TABLE	TDLean.Category.CoqCover2.sym3_facts
+category-topos/ToposProver.v	52	diagonal_is_midpoint	TABLE	TDLean.Category.CoqCover2.sym3_facts
+category-topos/ToposProver.v	68	omega_values_distinct	PORTED	TDLean.Category.CoqCover2.omega_values_distinct
+category-topos/ToposProver.v	75	subobject_classifier_ext	PORTED	TDLean.Category.CoqCover2.subobject_classifier_ext (funext + propext)
+category-topos/ToposProver.v	114	charmap_ext	PORTED	TDLean.Category.CoqCover2.subobject_classifier_ext (funext + propext)
+category-topos/ToposProver.v	138	gap_is_unique_disagreement	PORTED	TDLean.Category.CoqCover2.tokenGap_facts (record projections)
+category-topos/ToposProver.v	148	non_gap_agree	PORTED	TDLean.Category.CoqCover2.tokenGap_facts (record projections)
+category-topos/ToposProver.v	174	complement_full_is_empty	PORTED	TDLean.Category.CoqCover2.chi_algebra
+category-topos/ToposProver.v	182	complement_empty_is_full	PORTED	TDLean.Category.CoqCover2.chi_algebra
+category-topos/ToposProver.v	190	demorgan_meet	PORTED	TDLean.Category.CoqCover2.chi_algebra
+category-topos/ToposProver.v	197	demorgan_join	PORTED	TDLean.Category.CoqCover2.chi_algebra
+category-topos/ToposProver.v	205	meet_full_r	PORTED	TDLean.Category.CoqCover2.chi_algebra
+category-topos/ToposProver.v	211	meet_empty_r	PORTED	TDLean.Category.CoqCover2.chi_algebra
+category-topos/ToposProver.v	218	join_empty_r	PORTED	TDLean.Category.CoqCover2.chi_algebra
+category-topos/ToposProver.v	224	join_full_r	PORTED	TDLean.Category.CoqCover2.chi_algebra
+category-topos/ToposProver.v	257	proved_iff_no_obstruction	PORTED	TDLean.Category.CoqCover2.lawvere_diag_facts
+category-topos/ToposProver.v	266	full_phi_proved	PORTED	TDLean.Category.CoqCover2.lawvere_diag_facts
+category-topos/ToposProver.v	270	negation_creates_obstruction	PORTED	TDLean.Category.CoqCover2.lawvere_diag_facts
+category-topos/ToposProver.v	278	negation_makes_open	PORTED	TDLean.Category.CoqCover2.lawvere_diag_facts
+category-topos/ToposProver.v	287	zero_loss_iff_proved	PORTED	TDLean.Category.CoqCover2.lawvere_diag_facts
+category-topos/ToposProver.v	305	pullback_idempotent	NOT-PORTED	pullback chi := chi is the identity; the statement is rfl (no pullback is constructed)
+category-topos/ToposProver.v	309	pullback_meet	NOT-PORTED	pullback chi := chi is the identity; the statement is rfl (no pullback is constructed)
+category-topos/ToposProver.v	313	pullback_char_eq	NOT-PORTED	pullback chi := chi is the identity; the statement is rfl (no pullback is constructed)
+category-topos/ToposProver.v	318	full_chi_eq_full_map	PORTED	TDLean.Category.CoqCover2.full_chi_eq_full_map
+category-topos/ToposProver.v	340	curry_uncurry_adj	COVERED	TDLean.Category.CoqCover2.curry_uncurry_adj (mathlib Function.curry_uncurry, uncurry_curry)
+category-topos/ToposProver.v	347	uncurry_curry_adj	COVERED	TDLean.Category.CoqCover2.curry_uncurry_adj (mathlib Function.curry_uncurry, uncurry_curry)
+category-topos/ToposProver.v	361	meet_fold_singleton	PORTED	TDLean.Category.CoqCover2.meet_fold_facts
+category-topos/ToposProver.v	366	in_meet_fold	PORTED	TDLean.Category.CoqCover2.in_meet_fold
+category-topos/ToposProver.v	381	forall_full	PORTED	TDLean.Category.CoqCover2.meet_fold_facts
+category-topos/ToposProver.v	394	meet_fold_all_full	PORTED	TDLean.Category.CoqCover2.meet_fold_facts
+category-topos/ToposProver.v	426	goal_proved_iff_chi_full	PORTED	TDLean.Category.CoqCover2.goal_facts
+category-topos/ToposProver.v	436	not_proved_implies_vanishing	PORTED	TDLean.Category.CoqCover2.goal_facts
+category-topos/ToposProver.v	445	full_chi_always_proved	PORTED	TDLean.Category.CoqCover2.goal_facts
+category-topos/ToposProver.v	481	gap_token_is_obstruction	PORTED	TDLean.Category.CoqCover2.gap_obstruction
+category-topos/ToposProver.v	490	gap_makes_sentence_open	PORTED	TDLean.Category.CoqCover2.gap_obstruction
+category-topos/ToposProver.v	503	non_gap_in_full_space	PORTED	TDLean.Category.CoqCover2.tokenGap_facts (record projections)
+category-topos/ToposProver.v	536	existential_proved	PORTED	TDLean.Category.CoqCover2.existential_proved
+category-topos/ToposProver.v	548	goldbach_chi_consistent	NOT-PORTED	vacuous: conclusion is the hypothesis (is_even, sum_of_primes are uninterpreted section variables); nothing about Goldbach
+category-topos/ToposProver.v	559	negation_has_gap	PORTED	TDLean.Category.CoqCover2.negation_has_gap
+category-topos/ToposProver.v	586	pneqnp_topos	PORTED	TDLean.Category.CoqCover2.preds_ne_of_witness (predicates differing at a point are unequal; nothing about P vs NP)
+category-topos/ToposProver.v	602	hardness_is_classifier_gap	DUPLICATE	of ToposProver.v:586 pneqnp_topos (proof is exact pneqnp_topos); Lean TDLean.Category.CoqCover2.preds_ne_of_witness
+category-topos/ToposProver.v	609	rh_topos_proved	NOT-PORTED	vacuous: conclusion is the hypothesis (zeta_zero, on_critical_line are uninterpreted section variables); nothing about RH
+category-topos/ToposProver.v	616	critical_line_fixed_point	PORTED	TDLean.Category.CoqCover2.complement_involutive (double negation for a decidable predicate; nothing about zeta)
+category-topos/ToposProver.v	634	TOPOS_PROVER_MASTER	PORTED	TDLean.Category.CoqCover2.TOPOS_PROVER_MASTER
 category-topos/TriadicToposArithmetic.v	79	p_diag_prime	TABLE	TDLean.Category.CoqCover24.triadic_table
 category-topos/TriadicToposArithmetic.v	86	p_prim_prime	TABLE	TDLean.Category.CoqCover24.triadic_table
 category-topos/TriadicToposArithmetic.v	93	p_ring_prime	TABLE	TDLean.Category.CoqCover24.triadic_table
@@ -184,3 +327,33 @@ category-topos/UnifiedMonad.v	147	left_unit	PORTED	TDLean.Category.CoqCover21.un
 category-topos/UnifiedMonad.v	156	right_unit	PORTED	TDLean.Category.CoqCover21.unified_monad (reader-monad bind; laws are rfl; the fredholm_bind conjunct of UNIFIED_MONAD is its definition)
 category-topos/UnifiedMonad.v	164	associativity	PORTED	TDLean.Category.CoqCover21.unified_monad (reader-monad bind; laws are rfl; the fredholm_bind conjunct of UNIFIED_MONAD is its definition)
 category-topos/UnifiedMonad.v	215	UNIFIED_MONAD	PORTED	TDLean.Category.CoqCover21.unified_monad (reader-monad bind; laws are rfl; the fredholm_bind conjunct of UNIFIED_MONAD is its definition)
+category-topos/triadic_predicate_algebra.v	29	tval_eq_dec	COVERED	TDLean.Category.CoqCover3.tval_eq_dec (derived DecidableEq instance of Lawvere.TVal)
+category-topos/triadic_predicate_algebra.v	70	join_comm	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	77	join_assoc	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	89	meet_join_absorption	FALSE	TDLean.Category.CoqCover3.meet_join_absorption_false (Admitted; fails at (I, N); from Lawvere.absorption_false)
+category-topos/triadic_predicate_algebra.v	98	F_meet_absorb	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	101	F_join_absorb	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	105	I_meet_unit	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	109	N_join_unit	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	113	F_compl_fixed	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	117	all_compl_fixed	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	131	not_boolean_meet	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	135	not_boolean_join	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	139	no_boolean_bottom	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	148	meet_dist_join	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	153	join_dist_meet	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	197	pred_meet_idem	PORTED	TDLean.Category.CoqCover3.pred_laws (any Domain)
+category-topos/triadic_predicate_algebra.v	202	pred_join_idem	PORTED	TDLean.Category.CoqCover3.pred_laws (any Domain)
+category-topos/triadic_predicate_algebra.v	207	pred_meet_comm	PORTED	TDLean.Category.CoqCover3.pred_laws (any Domain)
+category-topos/triadic_predicate_algebra.v	213	pred_join_comm	PORTED	TDLean.Category.CoqCover3.pred_laws (any Domain)
+category-topos/triadic_predicate_algebra.v	220	pred_compl_self	PORTED	TDLean.Category.CoqCover3.pred_laws (any Domain)
+category-topos/triadic_predicate_algebra.v	226	pred_contradiction_is_self	PORTED	TDLean.Category.CoqCover3.pred_laws (any Domain)
+category-topos/triadic_predicate_algebra.v	234	pred_tautology_is_self	PORTED	TDLean.Category.CoqCover3.pred_laws (any Domain)
+category-topos/triadic_predicate_algebra.v	265	h_id_meet	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	269	h_const_meet	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	274	h_flat_meet	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	279	h_flat_join	TABLE	TDLean.Category.CoqCover3.tva_table (decide on Lawvere.meet/join)
+category-topos/triadic_predicate_algebra.v	304	f_equiv_refl	TABLE	TDLean.Category.CoqCover3.fEquiv_facts (also join respects it)
+category-topos/triadic_predicate_algebra.v	307	f_equiv_sym	TABLE	TDLean.Category.CoqCover3.fEquiv_facts (also join respects it)
+category-topos/triadic_predicate_algebra.v	310	f_equiv_trans	TABLE	TDLean.Category.CoqCover3.fEquiv_facts (also join respects it)
+category-topos/triadic_predicate_algebra.v	315	meet_respects_equiv	TABLE	TDLean.Category.CoqCover3.fEquiv_facts (also join respects it)

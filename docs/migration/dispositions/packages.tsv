@@ -1,47 +1,3 @@
-packages/GHS/InvolutionEquivalence.v	176	native_involution_unique_fixed_point	PORTED	TDLean.Packages.CoqCover1.native_fixed_points
-packages/GHS/InvolutionEquivalence.v	184	lens_intertwines	COVERED	TDLean.Packages.GHS.lens_conj (already ORACLE-named there; Function.Semiconj (lens p) selfDual (nativeInvolution p))
-packages/GHS/InvolutionEquivalence.v	191	lens_maps_fixed_point	PORTED	TDLean.Packages.CoqCover1.native_fixed_points
-packages/GHS/InvolutionEquivalence.v	198	all_problems_equal_involution	NOT-PORTED	problem_involution _ := canonical_inv, so this is reflexivity on a constant function (noted in GHS.lean header)
-packages/GHS/InvolutionEquivalence.v	205	id_morph_commutes	NOT-PORTED	reflexivity: (fun x => x) applied on both sides of the same term
-packages/GHS/InvolutionEquivalence.v	212	id_morph_preserves_01	NOT-PORTED	P -> P (the identity preserves [0,1])
-packages/GHS/InvolutionEquivalence.v	225	all_problems_isomorphic	NOT-PORTED	identity isomorphism of canonical_inv with itself (problem_involution is constant); vacuous, recorded in GHS.lean header
-packages/GHS/InvolutionEquivalence.v	280	affine_lens_intertwines	COVERED	TDLean.Packages.GHS.affine_conj (already ORACLE-named there)
-packages/GHS/InvolutionEquivalence.v	287	affine_lens_maps_fixed_point	COVERED	TDLean.Packages.GHS.affine_conj (already ORACLE-named there)
-packages/GHS/InvolutionEquivalence.v	317	lens_inv_round_trip	COVERED	TDLean.Packages.GHS.lens_conj (already ORACLE-named; lens is a bijection, round trips)
-packages/GHS/InvolutionEquivalence.v	323	lens_round_trip	COVERED	TDLean.Packages.GHS.lens_conj (already ORACLE-named; lens is a bijection, round trips)
-packages/GHS/InvolutionEquivalence.v	339	millennium_problems_are_one_involution	COVERED	TDLean.Packages.GHS.lens_conj + GHS.selfDual_fixed_iff + GHS.affineInv_fixed_iff (already ORACLE-named; item 3 is problem_involution p = canonical_inv by definition)
-packages/GHS/RiemannHypothesis.v	62	forward_diagonal_nonzero	COVERED	TDLean.Packages.GHS.gForward_eq_mul (already ORACLE-named; 1*1=1, (-1)(-1)=1, 0*0=0)
-packages/GHS/RiemannHypothesis.v	98	nontrivial_zero_at_I	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	103	N_is_invertible	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	108	F_is_trivial_zero	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	113	I_has_two_preimages	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	185	zero_pair_domain	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	191	zero_pair_codomain	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	197	zero_pair_map	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	205	F_not_nontrivial_zero	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	255	I_in_collision	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	260	I_out_collision	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	265	F_in_no_collision	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	270	F_out_no_collision	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	278	mult_I_in	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	281	mult_I_out	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	284	mult_F	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	318	nontrivial_zeros_on_diagonal	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	331	zeros_at_identity	TABLE	TDLean.Packages.CoqCover1.rh_tables
-packages/GHS/RiemannHypothesis.v	342	no_off_axis_zeros	FALSE	TDLean.Packages.CoqCover1.no_off_axis_zeros_false (Aborted in Rocq: N_in, N_out, Map have multiplicity 3, 2, 3)
-packages/GHS/RiemannHypothesis.v	378	all_zeros_on_identity_axis	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
-packages/GHS/RiemannHypothesis.v	418	I_in_is_inverse_zero	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
-packages/GHS/RiemannHypothesis.v	426	I_out_is_inverse_zero	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
-packages/GHS/RiemannHypothesis.v	434	F_in_not_inverse_zero	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
-packages/GHS/RiemannHypothesis.v	444	F_out_not_inverse_zero	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
-packages/GHS/Triple.v	36	one_pos	PORTED	TDLean.Packages.CoqCover1.triple_depths
-packages/GHS/Triple.v	37	one_le1	PORTED	TDLean.Packages.CoqCover1.triple_depths
-packages/GHS/Triple.v	44	third_pos	PORTED	TDLean.Packages.CoqCover1.triple_depths
-packages/GHS/Triple.v	45	third_le1	PORTED	TDLean.Packages.CoqCover1.triple_depths
-packages/GHS/Triple.v	50	tower_pos	PORTED	TDLean.Packages.CoqCover1.triple_depths
-packages/GHS/Triple.v	53	tower_le1	PORTED	TDLean.Packages.CoqCover1.triple_depths
-packages/GHS/Triple.v	134	effect_in_effect_zone	PORTED	TDLean.Packages.CoqCover1.triple_depths
-packages/GHS/Triple.v	144	disc_above_tower	PORTED	TDLean.Packages.CoqCover1.triple_depths
 packages/DIM/dim_anon_counter.v	86	counter_op_validb_spec	PORTED	TDLean.Packages.CoqCover2.counter_op_facts
 packages/DIM/dim_anon_counter.v	138	tok_time_enforcement	PORTED	TDLean.Packages.CoqCover2.counter_op_facts
 packages/DIM/dim_anon_counter.v	150	tok_structural_anonymity	NOT-PORTED	exists c, x = c (witness x); vacuous
@@ -143,6 +99,50 @@ packages/DIM/dim_training.v	471	single_gpu_deterministic_reproducible	PORTED	TDL
 packages/DIM/dim_training.v	488	complexity_ladder_subsumption	PORTED	TDLean.Packages.CoqCover3.cpu_training_cross_hardware (cpu_hardware_independent as hypothesis; also shows levels 0 and 1 are the same predicate)
 packages/DIM/dim_training.v	507	training_config_is_function_hash	PORTED	TDLean.Packages.CoqCover3.training_injective
 packages/DIM/dim_training.v	521	training_cross_operator_reproducible	NOT-PORTED	x = x (apply_cas (hash_training_config cfg) h on both sides; proof: reflexivity)
+packages/GHS/InvolutionEquivalence.v	176	native_involution_unique_fixed_point	PORTED	TDLean.Packages.CoqCover1.native_fixed_points
+packages/GHS/InvolutionEquivalence.v	184	lens_intertwines	COVERED	TDLean.Packages.GHS.lens_conj (already ORACLE-named there; Function.Semiconj (lens p) selfDual (nativeInvolution p))
+packages/GHS/InvolutionEquivalence.v	191	lens_maps_fixed_point	PORTED	TDLean.Packages.CoqCover1.native_fixed_points
+packages/GHS/InvolutionEquivalence.v	198	all_problems_equal_involution	NOT-PORTED	problem_involution _ := canonical_inv, so this is reflexivity on a constant function (noted in GHS.lean header)
+packages/GHS/InvolutionEquivalence.v	205	id_morph_commutes	NOT-PORTED	reflexivity: (fun x => x) applied on both sides of the same term
+packages/GHS/InvolutionEquivalence.v	212	id_morph_preserves_01	NOT-PORTED	P -> P (the identity preserves [0,1])
+packages/GHS/InvolutionEquivalence.v	225	all_problems_isomorphic	NOT-PORTED	identity isomorphism of canonical_inv with itself (problem_involution is constant); vacuous, recorded in GHS.lean header
+packages/GHS/InvolutionEquivalence.v	280	affine_lens_intertwines	COVERED	TDLean.Packages.GHS.affine_conj (already ORACLE-named there)
+packages/GHS/InvolutionEquivalence.v	287	affine_lens_maps_fixed_point	COVERED	TDLean.Packages.GHS.affine_conj (already ORACLE-named there)
+packages/GHS/InvolutionEquivalence.v	317	lens_inv_round_trip	COVERED	TDLean.Packages.GHS.lens_conj (already ORACLE-named; lens is a bijection, round trips)
+packages/GHS/InvolutionEquivalence.v	323	lens_round_trip	COVERED	TDLean.Packages.GHS.lens_conj (already ORACLE-named; lens is a bijection, round trips)
+packages/GHS/InvolutionEquivalence.v	339	millennium_problems_are_one_involution	COVERED	TDLean.Packages.GHS.lens_conj + GHS.selfDual_fixed_iff + GHS.affineInv_fixed_iff (already ORACLE-named; item 3 is problem_involution p = canonical_inv by definition)
+packages/GHS/RiemannHypothesis.v	62	forward_diagonal_nonzero	COVERED	TDLean.Packages.GHS.gForward_eq_mul (already ORACLE-named; 1*1=1, (-1)(-1)=1, 0*0=0)
+packages/GHS/RiemannHypothesis.v	98	nontrivial_zero_at_I	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	103	N_is_invertible	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	108	F_is_trivial_zero	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	113	I_has_two_preimages	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	185	zero_pair_domain	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	191	zero_pair_codomain	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	197	zero_pair_map	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	205	F_not_nontrivial_zero	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	255	I_in_collision	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	260	I_out_collision	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	265	F_in_no_collision	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	270	F_out_no_collision	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	278	mult_I_in	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	281	mult_I_out	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	284	mult_F	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	318	nontrivial_zeros_on_diagonal	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	331	zeros_at_identity	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	342	no_off_axis_zeros	FALSE	TDLean.Packages.CoqCover1.no_off_axis_zeros_false (Aborted in Rocq: N_in, N_out, Map have multiplicity 3, 2, 3)
+packages/GHS/RiemannHypothesis.v	378	all_zeros_on_identity_axis	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
+packages/GHS/RiemannHypothesis.v	418	I_in_is_inverse_zero	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
+packages/GHS/RiemannHypothesis.v	426	I_out_is_inverse_zero	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
+packages/GHS/RiemannHypothesis.v	434	F_in_not_inverse_zero	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
+packages/GHS/RiemannHypothesis.v	444	F_out_not_inverse_zero	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
+packages/GHS/Triple.v	36	one_pos	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/GHS/Triple.v	37	one_le1	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/GHS/Triple.v	44	third_pos	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/GHS/Triple.v	45	third_le1	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/GHS/Triple.v	50	tower_pos	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/GHS/Triple.v	53	tower_le1	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/GHS/Triple.v	134	effect_in_effect_zone	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/GHS/Triple.v	144	disc_above_tower	PORTED	TDLean.Packages.CoqCover1.triple_depths
 packages/Stratum/StratumCore.v	177	cause_proof_has_cause_kind	PORTED	TDLean.Packages.CoqCover4.kind_facts
 packages/Stratum/StratumCore.v	181	effect_proof_has_prop_kind	PORTED	TDLean.Packages.CoqCover4.kind_facts
 packages/Stratum/StratumCore.v	185	cause_proof_not_effect_kind	PORTED	TDLean.Packages.CoqCover4.kind_facts
