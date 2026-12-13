@@ -1,0 +1,210 @@
+06-synthesis/CoreTheory.v	78	cause_not_in_effect	NOT-PORTED	in_cause S n is defined as ~ in_effect S n: P -> P / ~(P /\ ~P)
+06-synthesis/CoreTheory.v	86	triple_partition	NOT-PORTED	excluded middle (S n \/ ~S n, via classic)
+06-synthesis/CoreTheory.v	98	observer_factorizes	PORTED	TDLean.Synthesis.CoqCover1.observer_factorizes
+06-synthesis/CoreTheory.v	113	zones_orthogonal	NOT-PORTED	in_cause S n is defined as ~ in_effect S n: P -> P / ~(P /\ ~P)
+06-synthesis/CoreTheory.v	166	geo_tower_values	TABLE	TDLean.Synthesis.CoqCover1.strata_table
+06-synthesis/CoreTheory.v	171	geo_tower_stabilizes	PORTED	TDLean.Synthesis.CoqCover1.geoTower_stabilizes
+06-synthesis/CoreTheory.v	183	dim_strictly_decreasing	TABLE	TDLean.Synthesis.CoqCover1.strata_table
+06-synthesis/CoreTheory.v	190	dimension_tower	TABLE	TDLean.Synthesis.CoqCover1.strata_table
+06-synthesis/CoreTheory.v	210	forward_collapse	PORTED	TDLean.Synthesis.CoqCover1.forward_collapse
+06-synthesis/CoreTheory.v	219	inverse_reconstruction	TABLE	TDLean.Synthesis.CoqCover1.strata_table
+06-synthesis/CoreTheory.v	239	complement_is_involution	TABLE	TDLean.Synthesis.CoqCover1.strata_table
+06-synthesis/CoreTheory.v	244	gaugecirc_complement_gap	PORTED	TDLean.Synthesis.CoqCover1.gaugecirc_complement_gap
+06-synthesis/CoreTheory.v	263	F_gap_always_positive	COVERED	TDLean.Synthesis.CoqCover1.F_gap_always_positive (from Cores.fGap_pos)
+06-synthesis/CoreTheory.v	279	F_gap_matches_strata	PORTED	TDLean.Synthesis.CoqCover1.F_gap_matches_strata
+06-synthesis/CoreTheory.v	289	no_stratum_in_open_zone	PORTED	TDLean.Synthesis.CoqCover1.no_stratum_in_open_zone
+06-synthesis/CoreTheory.v	295	F_gap_enters_empty_zone	COVERED	TDLean.Synthesis.CoqCover1.F_gap_enters_empty_zone (from Cores.fGap_pos, fGap_lt_third_iff)
+06-synthesis/CoreTheory.v	311	F_gap_geometrically_unrealizable	PORTED	TDLean.Synthesis.CoqCover1.F_gap_geometrically_unrealizable
+06-synthesis/CoreTheory.v	346	godel_first	NOT-PORTED	vacuous: the conclusion (exists n / T n, with ~S n) restates the hypothesis; well_located and sound_system are unused. Name overclaims: no Godel content
+06-synthesis/CoreTheory.v	363	cause_equals_incompleteness	NOT-PORTED	vacuous: the conclusion (exists n / T n, with ~S n) restates the hypothesis; well_located and sound_system are unused. Name overclaims: no Godel content
+06-synthesis/CoreTheory.v	386	L_triple_is_well_located	PORTED	TDLean.Synthesis.CoqCover1.L_triple_is_well_located
+06-synthesis/CoreTheory.v	398	L_cause_is_unconstructed	PORTED	TDLean.Synthesis.CoqCover1.L_substrate_facts
+06-synthesis/CoreTheory.v	406	L_effect_is_constructible	NOT-PORTED	definitional: in_effect (L_substrate n) x unfolds to L_level (n+1) x (tauto)
+06-synthesis/CoreTheory.v	413	L_boundary_in_cause	PORTED	TDLean.Synthesis.CoqCover1.L_substrate_facts
+06-synthesis/CoreTheory.v	419	L_completeness	PORTED	TDLean.Synthesis.CoqCover1.L_substrate_facts
+06-synthesis/CoreTheory.v	428	L_loop_closes	NOT-PORTED	definitional: in_effect (L_substrate n) x unfolds to L_level (n+1) x (tauto)
+06-synthesis/CoreTheory.v	444	four_gaps_are_one	PORTED	TDLean.Synthesis.CoqCover1.L_substrate_facts
+06-synthesis/CoreTheory.v	469	no_stratum_in_cause	PORTED	TDLean.Synthesis.CoqCover1.no_stratum_in_open_zone
+06-synthesis/CoreTheory.v	475	observer_is_unique_minimum	PORTED	TDLean.Synthesis.CoqCover1.observer_is_unique_minimum
+06-synthesis/CoreTheory.v	490	triple_completeness	PORTED	TDLean.Synthesis.CoqCover1.triple_completeness
+06-synthesis/SymbolicReasoningTheory.v	45	one_symbol_exists	NOT-PORTED	one-constructor type (Unit): existence, uniqueness and compose1 s s = s are trivial
+06-synthesis/SymbolicReasoningTheory.v	48	one_symbol_unique	NOT-PORTED	one-constructor type (Unit): existence, uniqueness and compose1 s s = s are trivial
+06-synthesis/SymbolicReasoningTheory.v	56	level1_everything_is_fixed	NOT-PORTED	one-constructor type (Unit): existence, uniqueness and compose1 s s = s are trivial
+06-synthesis/SymbolicReasoningTheory.v	81	two_symbols	TABLE	TDLean.Synthesis.CoqCover2.level2_table (Sym2 = Bool)
+06-synthesis/SymbolicReasoningTheory.v	84	two_distinct	TABLE	TDLean.Synthesis.CoqCover2.level2_table (Sym2 = Bool)
+06-synthesis/SymbolicReasoningTheory.v	97	de_morgan_zero	TABLE	TDLean.Synthesis.CoqCover2.level2_table (Sym2 = Bool)
+06-synthesis/SymbolicReasoningTheory.v	104	de_morgan_one	TABLE	TDLean.Synthesis.CoqCover2.level2_table (Sym2 = Bool)
+06-synthesis/SymbolicReasoningTheory.v	115	de_morgan_full	TABLE	TDLean.Synthesis.CoqCover2.level2_table (Sym2 = Bool)
+06-synthesis/SymbolicReasoningTheory.v	129	level2_triadic	NOT-PORTED	literal numeral inequality/sum on constants (2>1, 3>1, 1<3, 3+1+3=7)
+06-synthesis/SymbolicReasoningTheory.v	193	three_symbols	TABLE	TDLean.Synthesis.CoqCover2.level3_table (Cores.fieldOp = triadic_op)
+06-synthesis/SymbolicReasoningTheory.v	196	three_distinct	TABLE	TDLean.Synthesis.CoqCover2.level3_table (Cores.fieldOp = triadic_op)
+06-synthesis/SymbolicReasoningTheory.v	211	A1_identity	TABLE	TDLean.Synthesis.CoqCover2.level3_table (Cores.fieldOp = triadic_op)
+06-synthesis/SymbolicReasoningTheory.v	216	A2_inverse	TABLE	TDLean.Synthesis.CoqCover2.level3_table (Cores.fieldOp = triadic_op)
+06-synthesis/SymbolicReasoningTheory.v	220	A3_infinity	TABLE	TDLean.Synthesis.CoqCover2.level3_table (Cores.fieldOp = triadic_op)
+06-synthesis/SymbolicReasoningTheory.v	225	I_idempotent	TABLE	TDLean.Synthesis.CoqCover2.level3_table (Cores.fieldOp = triadic_op)
+06-synthesis/SymbolicReasoningTheory.v	228	F_idempotent	TABLE	TDLean.Synthesis.CoqCover2.level3_table (Cores.fieldOp = triadic_op)
+06-synthesis/SymbolicReasoningTheory.v	231	N_resolves	TABLE	TDLean.Synthesis.CoqCover2.level3_table (Cores.fieldOp = triadic_op)
+06-synthesis/SymbolicReasoningTheory.v	235	sym3_closed	TABLE	TDLean.Synthesis.CoqCover2.level3_table (Cores.fieldOp = triadic_op)
+06-synthesis/SymbolicReasoningTheory.v	252	sym_op_correspondence	NOT-PORTED	definitional relabelling of axis labels, by reflexivity
+06-synthesis/SymbolicReasoningTheory.v	262	triadic_condition	NOT-PORTED	literal numeral inequality/sum on constants (2>1, 3>1, 1<3, 3+1+3=7)
+06-synthesis/SymbolicReasoningTheory.v	269	step_sub_unit	NOT-PORTED	literal numeral inequality/sum on constants (2>1, 3>1, 1<3, 3+1+3=7)
+06-synthesis/SymbolicReasoningTheory.v	295	four_symbols	NOT-PORTED	constructor exhaustiveness of a 4-constructor enum with no operations
+06-synthesis/SymbolicReasoningTheory.v	309	fixed_iff_diag	PORTED	TDLean.Synthesis.CoqCover2.fixed_iff_diag (= Symbols.Refutations.swap_fixed_iff_diag at nat)
+06-synthesis/SymbolicReasoningTheory.v	321	div_reconstructs	COVERED	TDLean.Synthesis.CoqCover2.division_facts (Nat.div_mul_add_mod, Nat.mod_lt, Nat.dvd_iff_mod_eq_zero)
+06-synthesis/SymbolicReasoningTheory.v	328	remainder_bounded	COVERED	TDLean.Synthesis.CoqCover2.division_facts (Nat.div_mul_add_mod, Nat.mod_lt, Nat.dvd_iff_mod_eq_zero)
+06-synthesis/SymbolicReasoningTheory.v	336	exact_div_on_diagonal	COVERED	TDLean.Synthesis.CoqCover2.division_facts (Nat.div_mul_add_mod, Nat.mod_lt, Nat.dvd_iff_mod_eq_zero)
+06-synthesis/SymbolicReasoningTheory.v	367	five_symbols	TABLE	TDLean.Synthesis.CoqCover2.level5_table
+06-synthesis/SymbolicReasoningTheory.v	390	M_absorbs	TABLE	TDLean.Synthesis.CoqCover2.level5_table
+06-synthesis/SymbolicReasoningTheory.v	394	nonassoc_witness	TABLE	TDLean.Synthesis.CoqCover2.level5_table
+06-synthesis/SymbolicReasoningTheory.v	399	sym5_closed	TABLE	TDLean.Synthesis.CoqCover2.level5_table
+06-synthesis/SymbolicReasoningTheory.v	410	always_31_streams	TABLE	TDLean.Synthesis.CoqCover2.level5_table
+06-synthesis/SymbolicReasoningTheory.v	417	observer_descends	TABLE	TDLean.Synthesis.CoqCover2.level5_table
+06-synthesis/SymbolicReasoningTheory.v	421	observer_never_zero	TABLE	TDLean.Synthesis.CoqCover2.level5_table
+06-synthesis/SymbolicReasoningTheory.v	451	six_symbols	TABLE	TDLean.Synthesis.CoqCover2.level6_table (Sym6 = Bool x Sym3)
+06-synthesis/SymbolicReasoningTheory.v	473	three_per_side	TABLE	TDLean.Synthesis.CoqCover2.level6_table (Sym6 = Bool x Sym3)
+06-synthesis/SymbolicReasoningTheory.v	512	seven_symbols	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	528	seven_distinct	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	544	count_3_1_3	NOT-PORTED	literal numeral inequality/sum on constants (2>1, 3>1, 1<3, 3+1+3=7)
+06-synthesis/SymbolicReasoningTheory.v	577	domain_I_fixed	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	580	domain_F_fixed	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	583	domain_N_resolves	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	587	codomain_I_fixed	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	590	codomain_F_fixed	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	593	codomain_N_resolves	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	601	map_I	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	604	map_N	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	607	map_F	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	611	map_I_inv	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	614	map_N_inv	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	617	map_F_inv	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	621	sym7_closed	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	695	embed3to7_in_injective	TABLE	TDLean.Synthesis.CoqCover2.bridge_table
+06-synthesis/SymbolicReasoningTheory.v	699	embed3to7_out_injective	TABLE	TDLean.Synthesis.CoqCover2.bridge_table
+06-synthesis/SymbolicReasoningTheory.v	703	domain_codomain_disjoint	TABLE	TDLean.Synthesis.CoqCover2.bridge_table
+06-synthesis/SymbolicReasoningTheory.v	707	gap_distinct	TABLE	TDLean.Synthesis.CoqCover2.bridge_table
+06-synthesis/SymbolicReasoningTheory.v	713	topos_covers	TABLE	TDLean.Synthesis.CoqCover2.bridge_table
+06-synthesis/SymbolicReasoningTheory.v	745	round_trip	TABLE	TDLean.Synthesis.CoqCover2.bridge_table
+06-synthesis/SymbolicReasoningTheory.v	758	resolved_fixed	TABLE	TDLean.Synthesis.CoqCover2.bridge_table
+06-synthesis/SymbolicReasoningTheory.v	762	resolve_idempotent	TABLE	TDLean.Synthesis.CoqCover2.bridge_table
+06-synthesis/SymbolicReasoningTheory.v	766	resolve_to_two	TABLE	TDLean.Synthesis.CoqCover2.bridge_table
+06-synthesis/SymbolicReasoningTheory.v	799	gap_in_space_not_sub	NOT-PORTED	literal relabelling: sym7_role S7_Map = R_Gap and R_Gap <> R_Sub (constructor disjointness)
+06-synthesis/SymbolicReasoningTheory.v	803	map_not_fixed	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	806	map_resolves_in_two	TABLE	TDLean.Synthesis.CoqCover2.level7_table (map_not_fixed is a table entry, not a Lawvere obstruction)
+06-synthesis/SymbolicReasoningTheory.v	826	tower_master	TABLE	TDLean.Synthesis.CoqCover2.level5_table
+06-synthesis/SymbolicReasoningTheory.v	858	SYMBOLIC_REASONING_MASTER	PORTED	TDLean.Synthesis.CoqCover2.SYMBOLIC_REASONING_MASTER (non-literal conjuncts)
+06-synthesis/SymbolicUniverse.v	49	exactly_three	TABLE	TDLean.Synthesis.CoqCover1.symbolicUniverse_table (Cores.fieldOp = triadic_op, Cores.sNOT)
+06-synthesis/SymbolicUniverse.v	53	three_distinct	TABLE	TDLean.Synthesis.CoqCover1.symbolicUniverse_table (Cores.fieldOp = triadic_op, Cores.sNOT)
+06-synthesis/SymbolicUniverse.v	57	sym3_eq_dec	COVERED	TDLean.Synthesis.CoqCover1.sym3_eq_dec (derived DecidableEq on Cores.Sym3)
+06-synthesis/SymbolicUniverse.v	87	first_triadic_condition	NOT-PORTED	literal 3 > 1 on two numeric constants
+06-synthesis/SymbolicUniverse.v	131	op_sym_correspondence	NOT-PORTED	definitional relabelling: two constructor-to-constructor maps agree, by reflexivity
+06-synthesis/SymbolicUniverse.v	168	A1_identity	TABLE	TDLean.Synthesis.CoqCover1.symbolicUniverse_table (Cores.fieldOp = triadic_op, Cores.sNOT)
+06-synthesis/SymbolicUniverse.v	172	A2_inverse	TABLE	TDLean.Synthesis.CoqCover1.symbolicUniverse_table (Cores.fieldOp = triadic_op, Cores.sNOT)
+06-synthesis/SymbolicUniverse.v	176	A3_infinity	TABLE	TDLean.Synthesis.CoqCover1.symbolicUniverse_table (Cores.fieldOp = triadic_op, Cores.sNOT)
+06-synthesis/SymbolicUniverse.v	181	I_idempotent	TABLE	TDLean.Synthesis.CoqCover1.symbolicUniverse_table (Cores.fieldOp = triadic_op, Cores.sNOT)
+06-synthesis/SymbolicUniverse.v	184	F_idempotent	TABLE	TDLean.Synthesis.CoqCover1.symbolicUniverse_table (Cores.fieldOp = triadic_op, Cores.sNOT)
+06-synthesis/SymbolicUniverse.v	188	N_self_inverse	TABLE	TDLean.Synthesis.CoqCover1.symbolicUniverse_table (Cores.fieldOp = triadic_op, Cores.sNOT)
+06-synthesis/SymbolicUniverse.v	192	each_sym_satisfies_axiom	TABLE	TDLean.Synthesis.CoqCover1.symbolicUniverse_table (Cores.fieldOp = triadic_op, Cores.sNOT)
+06-synthesis/SymbolicUniverse.v	251	i_n_annihilate	PORTED	TDLean.Synthesis.CoqCover1.tint_rays (over Cores.tintAdd; note Cores.tintAdd_not_assoc)
+06-synthesis/SymbolicUniverse.v	255	i_plus_i	PORTED	TDLean.Synthesis.CoqCover1.tint_rays (over Cores.tintAdd; note Cores.tintAdd_not_assoc)
+06-synthesis/SymbolicUniverse.v	260	n_plus_n	PORTED	TDLean.Synthesis.CoqCover1.tint_rays (over Cores.tintAdd; note Cores.tintAdd_not_assoc)
+06-synthesis/SymbolicUniverse.v	297	first_ratio_not_unit	NOT-PORTED	literals 3 <> 1 and 1 = 1 on record fields
+06-synthesis/SymbolicUniverse.v	301	unit_ratio_on_diagonal	NOT-PORTED	literals 3 <> 1 and 1 = 1 on record fields
+06-synthesis/SymbolicUniverse.v	324	NOT_involution	TABLE	TDLean.Synthesis.CoqCover1.symbolicUniverse_table (Cores.fieldOp = triadic_op, Cores.sNOT)
+06-synthesis/SymbolicUniverse.v	328	NOT_table	TABLE	TDLean.Synthesis.CoqCover1.symbolicUniverse_table (Cores.fieldOp = triadic_op, Cores.sNOT)
+06-synthesis/SymbolicUniverse.v	340	de_morgan	NOT-PORTED	restated definition: sym_OR is defined as NOT(AND(NOT a)(NOT b)); see Cores.sOR_eq_sXOR (this "OR" is XOR)
+06-synthesis/SymbolicUniverse.v	360	AND_identity	TABLE	TDLean.Synthesis.CoqCover1.symbolicUniverse_table (Cores.fieldOp = triadic_op, Cores.sNOT)
+06-synthesis/SymbolicUniverse.v	395	unary_ext	PORTED	TDLean.Synthesis.CoqCover1.unary_ext
+06-synthesis/SymbolicUniverse.v	406	canonical_unary_distinct	NOT-PORTED	evaluates five lambdas at I; name overclaims (distinctness is never stated)
+06-synthesis/SymbolicUniverse.v	418	ops_generated_by_triadic	TABLE	TDLean.Synthesis.CoqCover1.symbolicUniverse_table (Cores.fieldOp = triadic_op, Cores.sNOT)
+06-synthesis/SymbolicUniverse.v	430	op_table_complete	TABLE	TDLean.Synthesis.CoqCover1.symbolicUniverse_table (Cores.fieldOp = triadic_op, Cores.sNOT)
+06-synthesis/SymbolicUniverse.v	440	universe_is_closed	NOT-PORTED	exists c, triadic_op a b = c (witness = the value)
+06-synthesis/Teaching.v	51	triple_cardinality	NOT-PORTED	constructor exhaustiveness of a web-app enum with no operations
+06-synthesis/Teaching.v	63	zones_distinct	NOT-PORTED	constructor disjointness (after rewriting the hypothesis)
+06-synthesis/Teaching.v	115	screen_is_triple	NOT-PORTED	constructor disjointness (after rewriting the hypothesis)
+06-synthesis/Teaching.v	129	no_missing_zone	NOT-PORTED	constructor disjointness (after rewriting the hypothesis)
+06-synthesis/Teaching.v	143	auth_screen_valid	NOT-PORTED	reflexivity on literal UI records (three identical literal screens)
+06-synthesis/Teaching.v	153	main_screen_valid	NOT-PORTED	reflexivity on literal UI records (three identical literal screens)
+06-synthesis/Teaching.v	163	result_screen_valid	NOT-PORTED	reflexivity on literal UI records (three identical literal screens)
+06-synthesis/Teaching.v	190	observer_is_constant	NOT-PORTED	P -> P: the conclusion is the hypothesis ts_invariant S o; name overclaims (no frame/constancy content)
+06-synthesis/Teaching.v	204	observer_frame_independence	NOT-PORTED	P -> P: the conclusion is the hypothesis ts_invariant S o; name overclaims (no frame/constancy content)
+06-synthesis/Teaching.v	266	css_sequence_complete	NOT-PORTED	literal positions in the literal list [Effect; Cause; Observer] plus 2-constructor exhaustiveness
+06-synthesis/Teaching.v	276	css_sequence_length	NOT-PORTED	literal positions in the literal list [Effect; Cause; Observer] plus 2-constructor exhaustiveness
+06-synthesis/Teaching.v	307	css_invariant_exists	NOT-PORTED	definitional evaluation of complete_css on a literal list
+06-synthesis/Teaching.v	322	css_invariant_idempotent	NOT-PORTED	definitional: apply_css_projection inv _ := inv (first projection), so idempotence is reflexivity
+06-synthesis/Teaching.v	330	css_is_fixed_point	NOT-PORTED	definitional: apply_css_projection inv _ := inv (first projection), so idempotence is reflexivity
+06-synthesis/Teaching.v	341	css_invariant_count	NOT-PORTED	2-constructor exhaustiveness of three fields; name overclaims (no count 2^3 = 8 is proved)
+06-synthesis/Teaching.v	371	initial_layout_favors_cause	NOT-PORTED	reflexivity on a literal record; "maximizes" is not stated
+06-synthesis/Teaching.v	381	initial_layout_maximizes_dialogue	NOT-PORTED	reflexivity on a literal record; "maximizes" is not stated
+06-synthesis/Teaching.v	390	initial_layout_is_valid	NOT-PORTED	definitional evaluation of complete_css on a literal list
+06-synthesis/Teaching.v	403	effect_step_valid	NOT-PORTED	literal positions in the literal list [Effect; Cause; Observer] plus 2-constructor exhaustiveness
+06-synthesis/Teaching.v	416	cause_step_valid	NOT-PORTED	literal positions in the literal list [Effect; Cause; Observer] plus 2-constructor exhaustiveness
+06-synthesis/Teaching.v	429	observer_step_valid	NOT-PORTED	literal positions in the literal list [Effect; Cause; Observer] plus 2-constructor exhaustiveness
+06-synthesis/Teaching.v	440	css_sequence_no_extra	NOT-PORTED	literal positions in the literal list [Effect; Cause; Observer] plus 2-constructor exhaustiveness
+06-synthesis/Teaching.v	483	capability_cardinality	NOT-PORTED	constructor exhaustiveness of a web-app enum with no operations
+06-synthesis/Teaching.v	501	response_binary	NOT-PORTED	constructor exhaustiveness of a web-app enum with no operations
+06-synthesis/Teaching.v	558	discovery_monotonic	TABLE	TDLean.Synthesis.CoqCover2.capability_table
+06-synthesis/Teaching.v	569	discovery_idempotent	TABLE	TDLean.Synthesis.CoqCover2.capability_table
+06-synthesis/Teaching.v	586	full_is_invariant	TABLE	TDLean.Synthesis.CoqCover2.capability_table
+06-synthesis/Teaching.v	597	invariant_is_full	TABLE	TDLean.Synthesis.CoqCover2.capability_table
+06-synthesis/Teaching.v	621	empty_is_not_invariant	TABLE	TDLean.Synthesis.CoqCover2.capability_table
+06-synthesis/Teaching.v	633	all_five_yields_invariant	TABLE	TDLean.Synthesis.CoqCover2.capability_table
+06-synthesis/Teaching.v	648	discovery_commutative	TABLE	TDLean.Synthesis.CoqCover2.capability_table
+06-synthesis/Teaching.v	661	source_click_is_effect	NOT-PORTED	literal lookups / filter counts in a 5-entry labelling table
+06-synthesis/Teaching.v	666	source_explore_is_cause	NOT-PORTED	literal lookups / filter counts in a 5-entry labelling table
+06-synthesis/Teaching.v	671	chip_use_is_cause	NOT-PORTED	literal lookups / filter counts in a 5-entry labelling table
+06-synthesis/Teaching.v	676	refinement_is_cause	NOT-PORTED	literal lookups / filter counts in a 5-entry labelling table
+06-synthesis/Teaching.v	681	reading_is_effect	NOT-PORTED	literal lookups / filter counts in a 5-entry labelling table
+06-synthesis/Teaching.v	697	effect_has_two	NOT-PORTED	literal lookups / filter counts in a 5-entry labelling table
+06-synthesis/Teaching.v	701	cause_has_three	NOT-PORTED	literal lookups / filter counts in a 5-entry labelling table
+06-synthesis/Teaching.v	705	observer_has_zero	NOT-PORTED	literal lookups / filter counts in a 5-entry labelling table
+06-synthesis/Teaching.v	746	order_le_refl	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	749	order_le_trans	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	755	order_le_antisym	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	794	order_monotone	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	809	initial_order	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	815	css_advances_to_2	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	821	js_advances_to_3	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	827	server_advances_to_4	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	833	order4_is_terminal	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	849	no_skip_css	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	857	no_skip_js	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	872	revisit_css_safe	NOT-PORTED	same statement as css_invariant_idempotent (definitional)
+06-synthesis/Teaching.v	877	revisit_capability_safe	DUPLICATE	discovery_idempotent (TDLean.Synthesis.CoqCover2.capability_table)
+06-synthesis/Teaching.v	886	revisit_preserves_order	NOT-PORTED	state_monotone s s is three implications A -> A
+06-synthesis/Teaching.v	922	located_implies_full_access	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	935	observer_invariant_determines_state	PORTED	TDLean.Synthesis.CoqCover2.observer_invariant_determines_state
+06-synthesis/Teaching.v	1025	auth_is_triple	NOT-PORTED	reflexivity on literal UI records (three identical literal screens)
+06-synthesis/Teaching.v	1040	auth_precedes_teaching	DUPLICATE	initial_order (TDLean.Synthesis.CoqCover2.order_table) with an unused hypothesis
+06-synthesis/Teaching.v	1051	auth_triple_is_isomorphic	NOT-PORTED	Bool exhaustiveness of three fields; name overclaims (no isomorphism)
+06-synthesis/Teaching.v	1159	bootstrap_is_first	NOT-PORTED	reflexivity on the literal initial dispatch state
+06-synthesis/Teaching.v	1168	bootstrap_message_is_triple_declaration	NOT-PORTED	reflexivity on the literal initial dispatch state
+06-synthesis/Teaching.v	1176	no_message_before_bootstrap	NOT-PORTED	reflexivity on the literal initial dispatch state
+06-synthesis/Teaching.v	1183	no_repeat_at_order1	NOT-PORTED	reflexivity on the literal initial dispatch state
+06-synthesis/Teaching.v	1193	message_unique	NOT-PORTED	restated definition of order_message by cases
+06-synthesis/Teaching.v	1210	message_trace_monotone	DUPLICATE	order_monotone (TDLean.Synthesis.CoqCover2.order_table)
+06-synthesis/Teaching.v	1221	css_gate_message	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	1226	js_gate_message	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	1231	server_gate_message	TABLE	TDLean.Synthesis.CoqCover2.order_table (Order k = k-1 : Fin 4; order_message is a relabelling)
+06-synthesis/Teaching.v	1259	bootstrap_content_verified	NOT-PORTED	conjunction of literal evaluations and definitional facts; its one non-literal conjunct is order4_is_terminal (TDLean.Synthesis.CoqCover2.order_table)
+06-synthesis/Teaching.v	1333	chatbot_mode_is_triple	NOT-PORTED	constructor exhaustiveness of a web-app enum with no operations
+06-synthesis/Teaching.v	1343	chatbot_zone_injective	NOT-PORTED	chatbot_zone is a constructor relabelling ChatbotMode -> Zone
+06-synthesis/Teaching.v	1351	chatbot_zone_surjective	NOT-PORTED	chatbot_zone is a constructor relabelling ChatbotMode -> Zone
+06-synthesis/Teaching.v	1383	balanced_is_mediating	PORTED	TDLean.Synthesis.CoqCover2.chatbot_modes ("stable" only means the mode is Mediating whenever it occurs)
+06-synthesis/Teaching.v	1394	mediating_is_observer	NOT-PORTED	chatbot_zone is a constructor relabelling ChatbotMode -> Zone
+06-synthesis/Teaching.v	1415	chatbot_invariant_is_observer	NOT-PORTED	restates the hypothesis ci_mode inv = Mediating, then constructor disjointness
+06-synthesis/Teaching.v	1427	chatbot_not_philosopher	NOT-PORTED	restates the hypothesis ci_mode inv = Mediating, then constructor disjointness
+06-synthesis/Teaching.v	1435	chatbot_not_mathematician	NOT-PORTED	restates the hypothesis ci_mode inv = Mediating, then constructor disjointness
+06-synthesis/Teaching.v	1456	philosophical_not_stable	PORTED	TDLean.Synthesis.CoqCover2.chatbot_modes ("stable" only means the mode is Mediating whenever it occurs)
+06-synthesis/Teaching.v	1465	mathematical_not_stable	PORTED	TDLean.Synthesis.CoqCover2.chatbot_modes ("stable" only means the mode is Mediating whenever it occurs)
+06-synthesis/Teaching.v	1474	mediating_is_stable	PORTED	TDLean.Synthesis.CoqCover2.chatbot_modes ("stable" only means the mode is Mediating whenever it occurs)
+06-synthesis/Teaching.v	1487	chatbot_frame_independence	NOT-PORTED	restates the hypothesis ci_mode inv = Mediating, then constructor disjointness
+06-synthesis/Teaching.v	1514	chatbot_observer_constant	NOT-PORTED	P -> P: the conclusion is the hypothesis ts_invariant S o; name overclaims (no frame/constancy content)
+06-synthesis/Teaching.v	1543	bridge_zones_partition	NOT-PORTED	constructor exhaustiveness of a web-app enum with no operations
+06-synthesis/Teaching.v	1566	bridge_content_maps_to_zone	NOT-PORTED	literal lookups in constructor relabelling tables (WordZone/QWord -> option Zone)
+06-synthesis/Teaching.v	1599	qword_selectors_distinct	NOT-PORTED	literal lookups in constructor relabelling tables (WordZone/QWord -> option Zone)
+06-synthesis/Teaching.v	1609	qword_selectors_surjective	NOT-PORTED	literal lookups in constructor relabelling tables (WordZone/QWord -> option Zone)
+06-synthesis/Teaching.v	1628	bridge_bootstrap_terminates	NOT-PORTED	literal numerals of a hard-coded vocabulary-size table (8; 0,10,...,118)
+06-synthesis/Teaching.v	1649	bridge_bootstrap_monotone	NOT-PORTED	literal numerals of a hard-coded vocabulary-size table (8; 0,10,...,118)
+06-synthesis/Teaching.v	1659	bridge_bootstrap_complete	NOT-PORTED	literal numerals of a hard-coded vocabulary-size table (8; 0,10,...,118)
+06-synthesis/Teaching.v	1667	bridge_erases_at_order4	NOT-PORTED	conclusion is True
+06-synthesis/Teaching.v	1679	bridge_self_reference	NOT-PORTED	literal lookups in constructor relabelling tables (WordZone/QWord -> option Zone)
