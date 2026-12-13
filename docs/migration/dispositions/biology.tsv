@@ -1,0 +1,84 @@
+biology/DrugDiscovery.v	265	hit_discovery_one_reading	NOT-PORTED	vacuous: exists steps, steps = 1 (protein unused; no step counting)
+biology/DrugDiscovery.v	563	pipeline_one_reading_per_stage	NOT-PORTED	vacuous: exists three naturals each equal to 1 (protein unused)
+biology/DrugDiscovery.v	617	successful_drug_above_threshold	NOT-PORTED	vacuous: conclusion is literally True (the file says the bound "requires kernel integration")
+biology/HelixArithClosed.v	89	helix_nand_self_n_strand	PORTED	TDLean.Biology.CoqCover1.NANDHelix.helix_nand_self_n_strand (on Biology.Helix.makeHelix/helixNand)
+biology/HelixArithClosed.v	311	gap1_closed	PORTED	TDLean.Biology.CoqCover1.NANDHelix.gap1_closed (a - a = 0)
+biology/HelixArithClosed.v	324	bits_xor_self_zero	PORTED	TDLean.Biology.CoqCover1.NANDHelix.bits_xor_self_zero
+biology/HelixArithClosed.v	609	master_nand_construction	COVERED	TDLean.Biology.CoqCover1.NANDHelix.master_nand_construction (from Biology.HelixArith.complement_gates, complement_sum, remLoop_lt)
+biology/HelixHigherOrder.v	94	gcd_case_is_two_strand_reads	NOT-PORTED	vacuous: exists c, c = classify_gcd_step a b (witness is the value itself)
+biology/HelixHigherOrder.v	118	gcd_step_uses_two_reads	NOT-PORTED	restated definition: classify_gcd_step is defined by exactly this match (reflexivity)
+biology/HelixHigherOrder.v	168	fold_left_ext	PORTED	TDLean.Biology.CoqCover1.HelixHigherOrder.fold_left_ext
+biology/HelixHigherOrder.v	178	conv_uses_f_strand_and	NOT-PORTED	definitional unfolding of conv_k with make_th inlined (fold_left_ext + reflexivity); no content beyond the definition
+biology/HelixHigherOrder.v	198	squaring_is_autocorrelation	NOT-PORTED	definitional unfolding of conv_k bits bits k (reflexivity)
+biology/HelixHigherOrder.v	318	k_strands_for_k_moduli	PORTED	TDLean.Biology.CoqCover1.HelixHigherOrder.k_strands_for_k_moduli (List.length_map; the record field is a map over the moduli)
+biology/HelixHigherOrder.v	328	crt_reconstruction_is_strand_read	NOT-PORTED	vacuous: projection of the record field ks_residues of mkKS (reflexivity); no CRT reconstruction is stated
+biology/HelixHigherOrder.v	379	helix_period_matches_dft6	PORTED	TDLean.Biology.CoqCover1.HelixHigherOrder.helix_period_matches_dft6 ((k + 6) mod 6 = k mod 6)
+biology/HelixHigherOrder.v	388	dft6_is_helix_permutation	TABLE	TDLean.Biology.CoqCover1.HelixHigherOrder.dft6_is_helix_permutation (List.range 6 = List.seq 0 6)
+biology/HelixHigherOrder.v	535	level_hierarchy_strict	NOT-PORTED	vacuous: four distinct constructors of HelixOpLevel; the level assignment it is meant to order is a placeholder (constant L0_strand)
+biology/NANDDoubleHelix.v	49	not_involutive	PORTED	TDLean.Biology.CoqCover1.NANDHelix.not_involutive
+biology/NANDDoubleHelix.v	63	helix_f_is_bit	PORTED	TDLean.Biology.CoqCover1.NANDHelix.helix_strands (definitional, Biology.Helix.makeHelix)
+biology/NANDDoubleHelix.v	65	helix_n_is_not	PORTED	TDLean.Biology.CoqCover1.NANDHelix.helix_strands (definitional)
+biology/NANDDoubleHelix.v	70	helix_n_twice_is_f	PORTED	TDLean.Biology.CoqCover1.NANDHelix.helix_strands
+biology/NANDDoubleHelix.v	174	double_helix_master	COVERED	TDLean.Biology.CoqCover1.NANDHelix.double_helix_master (from Biology.Helix.strand_parity, nand_universal; strand_symbol p is "p odd")
+biology/ProteinPrime.v	126	gly_is_F	TABLE	TDLean.Biology.CoqCover1.ProteinPrime.aa_table (aa_classify is an atom-count tag with no biological support, wave_arc_biology.md)
+biology/ProteinPrime.v	127	leu_is_I	TABLE	TDLean.Biology.CoqCover1.ProteinPrime.aa_table
+biology/ProteinPrime.v	128	ala_is_N	TABLE	TDLean.Biology.CoqCover1.ProteinPrime.aa_table
+biology/ProteinPrime.v	319	fold_is_linear	NOT-PORTED	vacuous: exists steps, steps = length seq /\ protein_reduce seq = fold_left ... (both by definition); no running time is stated
+biology/ProteinPrime.v	390	secondary_structure_count	TABLE	TDLean.Biology.CoqCover1.ProteinPrime.numerology (2^5 - 1 = 31)
+biology/ProteinPrime.v	428	fold_is_unique	NOT-PORTED	vacuous: protein_reduce seq = protein_reduce seq (reflexivity)
+biology/ProteinPrime.v	462	level3_prime_count	TABLE	TDLean.Biology.CoqCover1.ProteinPrime.numerology
+biology/ProteinPrime.v	465	level5_prime_count	DUPLICATE	biology/ProteinPrime.v : secondary_structure_count (identical statement 2^5 - 1 = 31); checked by TDLean.Biology.CoqCover1.ProteinPrime.numerology
+biology/ProteinPrime.v	468	level7_prime_count	TABLE	TDLean.Biology.CoqCover1.ProteinPrime.numerology
+biology/ProteinPrime.v	473	genetic_code_size	TABLE	TDLean.Biology.CoqCover1.ProteinPrime.numerology (4^3 = 64)
+biology/ProteinPrime.v	477	amino_acids_in_L5	TABLE	TDLean.Biology.CoqCover1.ProteinPrime.numerology (20 <= 31)
+biology/ProteinPrime.v	484	codon_degeneracy	TABLE	TDLean.Biology.CoqCover1.ProteinPrime.numerology (64 / 20 = 3, integer division)
+biology/ProteinPrime.v	488	PROTEIN_PRIME_THEOREM	COVERED	TDLean.Biology.CoqCover1.ProteinPrime.protein_prime_theorem (from Biology.Protein.left_right_fold, reduce_facts; the rest is numerology)
+biology/bio_bioproto_category.v	63	signclass_eq_dec	COVERED	TDLean.Biology.CoqCover1.DiracTower.signclass_eq_dec (Biology.BioCategory.SignClass derives DecidableEq)
+biology/bio_dirac_proofs.v	200	complement_injective	COVERED	TDLean.Biology.CoqCover1.DiracProofs.complement_inj_ne (from Biology.GeneticCode.complement_facts: involution)
+biology/bio_dirac_proofs.v	208	complement_neq_self	COVERED	TDLean.Biology.CoqCover1.DiracProofs.complement_inj_ne (from Biology.GeneticCode.complement_facts)
+biology/bio_dirac_proofs.v	223	nucleotide_index_injective	PORTED	TDLean.Biology.CoqCover1.DiracProofs.nucleotide_index_injective
+biology/bio_dirac_proofs.v	273	activates_sign_pos	TABLE	TDLean.Biology.CoqCover1.DiracProofs.interaction_signs (Biology.Dirac.interactionSign)
+biology/bio_dirac_proofs.v	277	represses_sign_neg	TABLE	TDLean.Biology.CoqCover1.DiracProofs.interaction_signs
+biology/bio_dirac_proofs.v	537	perturbation_preserves_wf	PORTED	TDLean.Biology.CoqCover1.DiracProofs.perturbation_preserves_wf
+biology/bio_dirac_proofs.v	553	empty_operator_wf	PORTED	TDLean.Biology.CoqCover1.DiracProofs.empty_operator_wf
+biology/bio_dirac_proofs.v	560	wf_monotone_dim	PORTED	TDLean.Biology.CoqCover1.DiracProofs.wf_monotone_dim
+biology/bio_dirac_proofs.v	573	diagonal_entry_wf	PORTED	TDLean.Biology.CoqCover1.DiracProofs.diagonal_entry_wf
+biology/bio_dirac_proofs.v	619	primitive_order_irrefl	PORTED	TDLean.Biology.CoqCover1.DiracProofs.primitive_order_strict
+biology/bio_dirac_proofs.v	626	primitive_order_trans	PORTED	TDLean.Biology.CoqCover1.DiracProofs.primitive_order_strict
+biology/bio_dirac_proofs.v	637	primitive_lt_human	TABLE	TDLean.Biology.CoqCover1.DiracProofs.evolutionary_table (0 < 6; the order is the literal Primitive = 0 ... CancerState = 7)
+biology/bio_dirac_proofs.v	643	human_lt_cancer	TABLE	TDLean.Biology.CoqCover1.DiracProofs.evolutionary_table (6 < 7)
+biology/bio_dirac_proofs.v	648	primitive_order_asymmetric	PORTED	TDLean.Biology.CoqCover1.DiracProofs.primitive_order_strict
+biology/bio_dirac_proofs.v	707	spectral_triple_constructible	PORTED	TDLean.Biology.CoqCover1.DiracProofs.spectral_triple_constructible (from Biology.Dirac.commutator_facts)
+biology/bio_dirac_proofs.v	725	perturbation_preserves_triple_wf	PORTED	TDLean.Biology.CoqCover1.DiracProofs.perturbation_preserves_triple_wf
+biology/bio_dirac_proofs.v	813	amoeba_cause_human_effect	DUPLICATE	biology/bio_dirac_proofs.v : primitive_lt_human (identical statement, proof apply primitive_lt_human)
+biology/bio_dirac_proofs.v	821	canonical_path_ordered	TABLE	TDLean.Biology.CoqCover1.DiracProofs.evolutionary_table
+biology/bio_dirac_proofs.v	833	primitive_transitive_chain	DUPLICATE	biology/bio_dirac_proofs.v : primitive_lt_human (identical statement, proof apply primitive_lt_human)
+biology/bio_dirac_proofs.v	840	human_precedes_cancer	DUPLICATE	biology/bio_dirac_proofs.v : human_lt_cancer (identical statement, proof apply human_lt_cancer)
+biology/bio_dirac_proofs.v	878	canonical_path_is_ordered	TABLE	TDLean.Biology.CoqCover1.DiracProofs.evolutionary_table
+biology/bio_dirac_proofs.v	887	primitive_is_first	TABLE	TDLean.Biology.CoqCover1.DiracProofs.evolutionary_table
+biology/bio_dirac_proofs.v	894	human_is_last	TABLE	TDLean.Biology.CoqCover1.DiracProofs.evolutionary_table
+biology/bio_dirac_proofs.v	904	every_species_on_path	TABLE	TDLean.Biology.CoqCover1.DiracProofs.evolutionary_table
+biology/bio_dirac_proofs.v	972	gershgorin_gap_lower_bound	PORTED	TDLean.Biology.CoqCover1.DiracProofs.gershgorin_gap_lower_bound (on Biology.Dirac.discSep/rowRadius: disjoint discs have separation >= 0)
+biology/bio_dirac_proofs.v	1103	positive_gap_implies_connes_separation	NOT-PORTED	vacuous: the witness "commutator_norm" is the separation itself (r > 0 -> exists c, 0 < c <= r with c := r); no commutator or Connes distance is defined
+biology/bio_dirac_proofs.v	1120	zero_gap_implies_connes_collapse	PORTED	TDLean.Biology.CoqCover1.DiracProofs.zero_gap_implies_connes_collapse (x = 0 -> not 0 < x; nothing about eigenvalues)
+biology/bio_dirac_proofs.v	1136	spectral_gap_is_plddt_lower_bound	NOT-PORTED	vacuous: returns its two hypotheses (the conclusion is the conjunction of ordered_by_gap and ordered_by_plddt unfolded); spectral_gap and plddt are Parameters
+biology/bio_dirac_tower.v	62	signclass_eqb_refl	PORTED	TDLean.Biology.CoqCover1.DiracTower.signclass_eqb_spec
+biology/bio_dirac_tower.v	65	signclass_eqb_true	PORTED	TDLean.Biology.CoqCover1.DiracTower.signclass_eqb_spec
+biology/bio_dirac_tower.v	68	signclass_eqb_false	PORTED	TDLean.Biology.CoqCover1.DiracTower.signclass_eqb_spec
+biology/bio_dirac_tower.v	608	DoubleFlipRestoration	PORTED	TDLean.Biology.CoqCover1.DiracTower.double_flip_restoration (-(-z) = z)
+biology/bio_nucleotide_spectral.v	158	PurineIsOrdered_G	TABLE	TDLean.Biology.CoqCover1.NucleotideSpectral.nucleotide_table (on Biology.GeneticCode spectralWeight, ringClass, cbeEdit, abeEdit)
+biology/bio_nucleotide_spectral.v	161	PurineIsOrdered_A	TABLE	TDLean.Biology.CoqCover1.NucleotideSpectral.nucleotide_table
+biology/bio_nucleotide_spectral.v	165	PyrimidineIsTransition_T	TABLE	TDLean.Biology.CoqCover1.NucleotideSpectral.nucleotide_table
+biology/bio_nucleotide_spectral.v	168	PyrimidineIsTransition_C	TABLE	TDLean.Biology.CoqCover1.NucleotideSpectral.nucleotide_table
+biology/bio_nucleotide_spectral.v	172	SignEqualsRingClass	TABLE	TDLean.Biology.CoqCover1.NucleotideSpectral.nucleotide_table
+biology/bio_nucleotide_spectral.v	252	CBE_flips_bond_on_C	TABLE	TDLean.Biology.CoqCover1.NucleotideSpectral.nucleotide_table
+biology/bio_nucleotide_spectral.v	257	ABE_flips_bond_on_A	TABLE	TDLean.Biology.CoqCover1.NucleotideSpectral.nucleotide_table
+biology/bio_nucleotide_spectral.v	291	CBE_increases_weight	TABLE	TDLean.Biology.CoqCover1.NucleotideSpectral.nucleotide_table
+biology/bio_nucleotide_spectral.v	296	ABE_increases_weight	TABLE	TDLean.Biology.CoqCover1.NucleotideSpectral.nucleotide_table
+biology/bio_nucleotide_spectral.v	322	Editors_same_delta	TABLE	TDLean.Biology.CoqCover1.NucleotideSpectral.nucleotide_table
+biology/double_helix.v	90	swap2_order2	PORTED	TDLean.Biology.CoqCover1.DoubleHelix.swap2_order2
+biology/double_helix.v	241	helix_op_comm	PORTED	TDLean.Biology.CoqCover1.DoubleHelix.helix_op_comm (true: the_law2 and the_law3 are commutative; the Coq proof uses only law2_comm/law3_comm, not the file's false admits)
+biology/double_helix.v	282	operand_strand_period3	TABLE	TDLean.Biology.CoqCover1.DoubleHelix.operand_strand_period3 (on Biology.Helix.law3; 3 z3(od) + z3 A = z3 A in Z/3)
+biology/dsm5.v	335	zone_effect_lpfs01	TABLE	TDLean.Biology.CoqCover1.DSM5.zone_table (rows of the definitional lpfs_to_zone table; no clinical content)
+biology/dsm5.v	339	zone_boundary_lpfs2	TABLE	TDLean.Biology.CoqCover1.DSM5.zone_table
+biology/dsm5.v	343	zone_cause_lpfs34	TABLE	TDLean.Biology.CoqCover1.DSM5.zone_table
