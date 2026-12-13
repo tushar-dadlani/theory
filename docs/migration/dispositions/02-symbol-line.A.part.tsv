@@ -1,0 +1,85 @@
+02-symbol-line/HalfBakedKernel.v	79	witness_is_at_half	PORTED	TDLean.Symbols.CoqCover10.InfoSystem.witness_is_at_half
+02-symbol-line/HalfBakedKernel.v	104	half_step_baked_in	PORTED	TDLean.Symbols.CoqCover10.InfoSystem.half_step_baked_in
+02-symbol-line/HalfBakedKernel.v	149	half_step_until_kernel_empty	PORTED	TDLean.Symbols.CoqCover10.InfoSystem.half_step_until_kernel_empty (disjunction always settled by its right branch; no dichotomy)
+02-symbol-line/HalfBakedKernel.v	165	half_step_dichotomy	PORTED	TDLean.Symbols.CoqCover10.InfoSystem.half_step_dichotomy (holds because tower_limit's kernel is False by definition)
+02-symbol-line/HalfRayCone.v	149	fano_pair_1	TABLE	TDLean.Symbols.CoqCover10.halfRay_xor_table
+02-symbol-line/HalfRayCone.v	152	fano_pair_2	TABLE	TDLean.Symbols.CoqCover10.halfRay_xor_table
+02-symbol-line/HalfRayCone.v	155	fano_pair_3	TABLE	TDLean.Symbols.CoqCover10.halfRay_xor_table
+02-symbol-line/HalfRayCone.v	159	pair_xor_is_map_1	TABLE	TDLean.Symbols.CoqCover10.halfRay_xor_table
+02-symbol-line/HalfRayCone.v	162	pair_xor_is_map_2	TABLE	TDLean.Symbols.CoqCover10.halfRay_xor_table
+02-symbol-line/HalfRayCone.v	165	pair_xor_is_map_3	TABLE	TDLean.Symbols.CoqCover10.halfRay_xor_table
+02-symbol-line/HalfRayCone.v	169	pair_cells_xor_to_diag_1	TABLE	TDLean.Symbols.CoqCover10.halfRay_xor_table
+02-symbol-line/HalfRayCone.v	173	pair_cells_xor_to_diag_2	TABLE	TDLean.Symbols.CoqCover10.halfRay_xor_table
+02-symbol-line/HalfRayCone.v	177	pair_cells_xor_to_diag_3	TABLE	TDLean.Symbols.CoqCover10.halfRay_xor_table
+02-symbol-line/HalfRayCone.v	212	half_ray_diag	PORTED	TDLean.Symbols.CoqCover10.half_ray_counts (count literals derived as fibre sizes, TDLean.Symbols.CoqCover10.fiber_counts)
+02-symbol-line/HalfRayCone.v	218	half_ray_zero	PORTED	TDLean.Symbols.CoqCover10.half_ray_counts (count literals derived as fibre sizes)
+02-symbol-line/HalfRayCone.v	224	dead_zones_equal	PORTED	TDLean.Symbols.CoqCover10.half_ray_counts (count literals derived as fibre sizes)
+02-symbol-line/HalfRayCone.v	234	map_self_contributes_to_diag	TABLE	TDLean.Symbols.CoqCover10.halfRay_xor_table
+02-symbol-line/HalfRayCone.v	242	diag_without_map	TABLE	TDLean.Symbols.CoqCover10.halfRay_xor_table
+02-symbol-line/HalfRayCone.v	300	fano_circle_count	NOT-PORTED	restated literal definitions: circle_total := 6 + 1, fano_total := 7
+02-symbol-line/HalfRayCone.v	304	three_antipodal_pairs	TABLE	TDLean.Symbols.CoqCover10.halfRay_xor_table
+02-symbol-line/HalfRayCone.v	354	cone_plus_apex_is_fano	NOT-PORTED	restated literal definitions: 6 + 1 = 7
+02-symbol-line/HalfRayCone.v	365	pole_equals_curvature	NOT-PORTED	restated literal definitions: curvature_num := 1, curvature_den := 6
+02-symbol-line/HalfRayCone.v	370	radius_times_curvature	NOT-PORTED	restated literal definitions: 6 * 1 = 6 * 1
+02-symbol-line/HalfRayCone.v	411	F_is_degenerate	NOT-PORTED	restated literal definition angle_F := 0
+02-symbol-line/HalfRayCone.v	415	plane_is_degenerate	NOT-PORTED	restated literal definition angle_flat := 180
+02-symbol-line/HalfRayCone.v	419	I_is_non_degenerate	NOT-PORTED	literal arithmetic 0 < 45 < 180 on defined constants
+02-symbol-line/HalfRayCone.v	424	pyramid_apex_is_I	NOT-PORTED	restated literal definition angle_I := 45
+02-symbol-line/HalfRayCone.v	428	I_midpoint_F_N	NOT-PORTED	literal arithmetic 45 = (0 + 90) / 2 on defined constants
+02-symbol-line/HalfRayCone.v	433	I_midpoint_theorem	NOT-PORTED	literal arithmetic 45 * 2 = 0 + 180 / 2 on defined constants
+02-symbol-line/HalfRayCone.v	482	half_ray_preserved_every_level	PORTED	TDLean.Symbols.CoqCover10.half_ray_counts (the level N is quantified but unused)
+02-symbol-line/HalfRayCone.v	492	total_diag_rays	PORTED	TDLean.Symbols.CoqCover10.half_ray_counts
+02-symbol-line/HalfRayCone.v	497	cone_fractions	PORTED	TDLean.Symbols.CoqCover10.half_ray_counts
+02-symbol-line/HalfRayCone.v	505	fano_circle_aperture	NOT-PORTED	restated literal definitions: 6 = 7 - 1, 1 = 1, 7 = 7
+02-symbol-line/HalfRayCone.v	515	half_ray_cone_equation	TABLE	TDLean.Symbols.CoqCover10.half_ray_cone_equation (counts derived; numerology conjuncts are literal arithmetic)
+02-symbol-line/HalfStepImplications.v	40	half_step_law	TABLE	TDLean.Symbols.CoqCover10.halfStep_table
+02-symbol-line/HalfStepImplications.v	44	I_left_id	TABLE	TDLean.Symbols.CoqCover10.halfStep_table
+02-symbol-line/HalfStepImplications.v	47	I_right_id	TABLE	TDLean.Symbols.CoqCover10.halfStep_table
+02-symbol-line/HalfStepImplications.v	51	N_self_inverse	TABLE	TDLean.Symbols.CoqCover10.halfStep_table
+02-symbol-line/HalfStepImplications.v	75	IN_assoc	TABLE	TDLean.Symbols.CoqCover10.halfStep_table
+02-symbol-line/HalfStepImplications.v	78	IN_left_id	TABLE	TDLean.Symbols.CoqCover10.halfStep_table
+02-symbol-line/HalfStepImplications.v	81	IN_right_id	TABLE	TDLean.Symbols.CoqCover10.halfStep_table
+02-symbol-line/HalfStepImplications.v	84	IN_inverses	TABLE	TDLean.Symbols.CoqCover10.halfStep_table
+02-symbol-line/HalfStepImplications.v	152	half_step_involution	PORTED	TDLean.Symbols.CoqCover10.halfStep_tags
+02-symbol-line/HalfStepImplications.v	168	id_I_id_N_same_arrow	PORTED	TDLean.Symbols.CoqCover10.halfStep_tags
+02-symbol-line/HalfStepImplications.v	172	id_I_id_N_distinct_phase	PORTED	TDLean.Symbols.CoqCover10.halfStep_tags
+02-symbol-line/HalfStepImplications.v	177	half_step_swaps_identities	PORTED	TDLean.Symbols.CoqCover10.halfStep_tags
+02-symbol-line/HalfStepImplications.v	203	deck_involution	PORTED	TDLean.Symbols.CoqCover10.halfStep_tags
+02-symbol-line/HalfStepImplications.v	211	deck_free	PORTED	TDLean.Symbols.CoqCover10.halfStep_tags
+02-symbol-line/HalfStepImplications.v	224	fiber_size_two	PORTED	TDLean.Symbols.CoqCover10.halfStep_tags
+02-symbol-line/HalfStepImplications.v	260	mirror_involution	PORTED	TDLean.Symbols.CoqCover10.halfStep_tags
+02-symbol-line/HalfStepImplications.v	267	mirror_same_prop	PORTED	TDLean.Symbols.CoqCover10.halfStep_tags
+02-symbol-line/HalfStepImplications.v	272	mirror_flips_phase	PORTED	TDLean.Symbols.CoqCover10.halfStep_tags
+02-symbol-line/HalfStepImplications.v	287	half_step_unification	PORTED	TDLean.Symbols.CoqCover10.half_step_unification
+02-symbol-line/HalfStepRecovery.v	50	half_is_reflection_fixed	TABLE	TDLean.Symbols.CoqCover10.halfStepRecovery_literals
+02-symbol-line/HalfStepRecovery.v	63	self_inverse_step	COVERED	TDLean.Symbols.CoqCover10.self_inverse_step (from Line.half_step_uniquely_determined)
+02-symbol-line/HalfStepRecovery.v	84	bisector_of_axes	PORTED	TDLean.Symbols.CoqCover10.bisector_of_axes
+02-symbol-line/HalfStepRecovery.v	93	diagonal_normalized	TABLE	TDLean.Symbols.CoqCover10.halfStepRecovery_literals
+02-symbol-line/HalfStepRecovery.v	106	unit_interval_mean	TABLE	TDLean.Symbols.CoqCover10.halfStepRecovery_literals
+02-symbol-line/HalfStepRecovery.v	120	spectral_zero	COVERED	TDLean.Symbols.CoqCover10.spectral_zero (from Line.half_step_uniquely_determined)
+02-symbol-line/HalfStepRecovery.v	187	half_step_unique	COVERED	TDLean.Symbols.CoqCover10.half_step_unique (from Line.half_step_uniquely_determined)
+02-symbol-line/HalfStepRecovery.v	207	reflection_fixed_point_R	COVERED	TDLean.Symbols.CoqCover10.halfStep_R (from Line.half_step_in_R)
+02-symbol-line/HalfStepRecovery.v	213	self_inverse_step_R	COVERED	TDLean.Symbols.CoqCover10.halfStep_R (from Line.half_step_in_R)
+02-symbol-line/HalfStepRecovery.v	219	spectral_zero_R	COVERED	TDLean.Symbols.CoqCover10.halfStep_R (from Line.half_step_in_R)
+02-symbol-line/VariableEncodingPerStep.v	46	single_level_round_trip	COVERED	TDLean.Symbols.CoqCover10.single_level_round_trip (= Line.halfstep_encoding_perfect)
+02-symbol-line/VariableEncodingPerStep.v	106	bit_0	PORTED	TDLean.Symbols.CoqCover10.variable_encoding_per_step
+02-symbol-line/VariableEncodingPerStep.v	110	bit_1	PORTED	TDLean.Symbols.CoqCover10.variable_encoding_per_step
+02-symbol-line/VariableEncodingPerStep.v	114	nth_bit_bounded	PORTED	TDLean.Symbols.CoqCover10.variable_encoding_per_step
+02-symbol-line/VariableEncodingPerStep.v	157	variable_encoding_per_step	COVERED	TDLean.Symbols.CoqCover10.variable_encoding_per_step (round trip = Line.encode_decode_with_fuel)
+02-symbol-line/encoding_any_sym_same_same.v	82	same_symbol_different_positions	TABLE	TDLean.Symbols.CoqCover10.same_same_facts
+02-symbol-line/encoding_any_sym_same_same.v	105	encoding_encodes_relations_not_symbols	PORTED	TDLean.Symbols.CoqCover10.same_same_facts (definitional unfolding)
+02-symbol-line/encoding_any_symbol.v	80	integer_and_halfstep_disjoint	PORTED	TDLean.Symbols.CoqCover10.encoding_any_symbol_facts
+02-symbol-line/encoding_any_symbol.v	177	encoding_no_collision	COVERED	TDLean.Symbols.CoqCover10.encoding_any_symbol_facts (from Line.encode_injective)
+02-symbol-line/encoding_any_symbol.v	216	encoding_covers_2n	PORTED	TDLean.Symbols.CoqCover10.encoding_any_symbol_facts (length of a list; content is Line.encode_surjective)
+02-symbol-line/encoding_any_symbol_variant.v	80	integer_and_halfstep_disjoint	DUPLICATE	02-symbol-line/encoding_any_symbol.v : integer_and_halfstep_disjoint (byte-identical file); also named on the ORACLE line of TDLean.Symbols.CoqCover10.encoding_any_symbol_facts
+02-symbol-line/encoding_any_symbol_variant.v	177	encoding_no_collision	DUPLICATE	02-symbol-line/encoding_any_symbol.v : encoding_no_collision (byte-identical file); also named on the ORACLE line of TDLean.Symbols.CoqCover10.encoding_any_symbol_facts
+02-symbol-line/encoding_any_symbol_variant.v	216	encoding_covers_2n	DUPLICATE	02-symbol-line/encoding_any_symbol.v : encoding_covers_2n (byte-identical file); also named on the ORACLE line of TDLean.Symbols.CoqCover10.encoding_any_symbol_facts
+02-symbol-line/set2sym.v	36	set2_two_symbols	TABLE	TDLean.Symbols.CoqCover10.set2_table
+02-symbol-line/set2sym.v	44	set2_distinct	TABLE	TDLean.Symbols.CoqCover10.set2_table
+02-symbol-line/set2sym.v	49	set2_total	TABLE	TDLean.Symbols.CoqCover10.set2_table
+02-symbol-line/set2sym.v	58	set2_zero_is_OR_identity	TABLE	TDLean.Symbols.CoqCover10.set2_table
+02-symbol-line/set2sym.v	64	set2_one_is_AND_identity	TABLE	TDLean.Symbols.CoqCover10.set2_table
+02-symbol-line/set2sym.v	70	set2_zero_absorbs_AND	TABLE	TDLean.Symbols.CoqCover10.set2_table
+02-symbol-line/set2sym.v	104	set2_halfstep_forced	NOT-PORTED	the statement is the literal 1 + 1 = 2 (reflexivity); the name's "half-step forced" is prose only
+02-symbol-line/set2sym.v	121	set2_closed	TABLE	TDLean.Symbols.CoqCover10.set2_table
+02-symbol-line/set2sym.v	133	set2_master	TABLE	TDLean.Symbols.CoqCover10.set2_master

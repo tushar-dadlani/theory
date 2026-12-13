@@ -1,0 +1,110 @@
+04-symbol-square/CircleToSquare_3to7_Morphism.v	77	phonon_descends	TABLE	TDLean.Symbols.CoqCover11.phonon_facts
+04-symbol-square/CircleToSquare_3to7_Morphism.v	81	phonon_never_zero	TABLE	TDLean.Symbols.CoqCover11.phonon_facts
+04-symbol-square/CircleToSquare_3to7_Morphism.v	121	unfold_domain_injective	TABLE	TDLean.Symbols.CoqCover11.circleToSquare_table
+04-symbol-square/CircleToSquare_3to7_Morphism.v	129	unfold_codomain_injective	TABLE	TDLean.Symbols.CoqCover11.circleToSquare_table
+04-symbol-square/CircleToSquare_3to7_Morphism.v	138	domain_codomain_disjoint	TABLE	TDLean.Symbols.CoqCover11.circleToSquare_table
+04-symbol-square/CircleToSquare_3to7_Morphism.v	145	map_not_domain	TABLE	TDLean.Symbols.CoqCover11.circleToSquare_table
+04-symbol-square/CircleToSquare_3to7_Morphism.v	149	map_not_codomain	TABLE	TDLean.Symbols.CoqCover11.circleToSquare_table
+04-symbol-square/CircleToSquare_3to7_Morphism.v	187	rot3_identity	TABLE	TDLean.Symbols.CoqCover11.circleToSquare_table
+04-symbol-square/CircleToSquare_3to7_Morphism.v	190	rot3_cyclic	TABLE	TDLean.Symbols.CoqCover11.circleToSquare_table
+04-symbol-square/CircleToSquare_3to7_Morphism.v	194	rot3_closed	TABLE	TDLean.Symbols.CoqCover11.circleToSquare_table
+04-symbol-square/CircleToSquare_3to7_Morphism.v	283	unfolding_functor	TABLE	TDLean.Symbols.CoqCover11.circleToSquare_table (no functor is stated: three table facts about the unfolded triple)
+04-symbol-square/CircleToSquare_3to7_Morphism.v	340	one_phonon_is_half	TABLE	TDLean.Symbols.CoqCover11.phonon_facts (phonon_depth 1 = 1 + 1 = 2; nothing is a half)
+04-symbol-square/CircleToSquare_3to7_Morphism.v	344	phonon_tower_coincide	TABLE	TDLean.Symbols.CoqCover11.phonon_facts (restates phonon_depth n := n + 1)
+04-symbol-square/CircleToSquare_3to7_Morphism.v	349	phonons_discrete	TABLE	TDLean.Symbols.CoqCover11.phonon_facts (injectivity of n + 1)
+04-symbol-square/CircleToSquare_3to7_Morphism.v	371	circle_to_square_morphism	TABLE	TDLean.Symbols.CoqCover11.circle_to_square_morphism
+04-symbol-square/DegenerateFace.v	99	one_degenerate_face	TABLE	TDLean.Symbols.CoqCover11.degenerateFace_table
+04-symbol-square/DegenerateFace.v	109	three_visible_faces	TABLE	TDLean.Symbols.CoqCover11.degenerateFace_table
+04-symbol-square/DegenerateFace.v	138	f_absorbs_left	TABLE	TDLean.Symbols.CoqCover11.degenerateFace_table
+04-symbol-square/DegenerateFace.v	142	f_absorbs_right	TABLE	TDLean.Symbols.CoqCover11.degenerateFace_table
+04-symbol-square/DegenerateFace.v	147	base_sees_itself	TABLE	TDLean.Symbols.CoqCover11.degenerateFace_table
+04-symbol-square/DegenerateFace.v	154	f_image_constant	TABLE	TDLean.Symbols.CoqCover11.degenerateFace_table
+04-symbol-square/DegenerateFace.v	160	f_endomorphism_collapses	TABLE	TDLean.Symbols.CoqCover11.degenerateFace_table
+04-symbol-square/DegenerateFace.v	201	base_is_vanishing_face	TABLE	TDLean.Symbols.CoqCover11.degenerateFace_table (the record's four fields)
+04-symbol-square/DegenerateFace.v	251	degenerate_has_no_symbol	TABLE	TDLean.Symbols.CoqCover11.degenerateFace_table
+04-symbol-square/DegenerateFace.v	256	visible_faces_have_symbols	TABLE	TDLean.Symbols.CoqCover11.degenerateFace_table
+04-symbol-square/DegenerateFace.v	284	base_not_fano	PORTED	TDLean.Symbols.CoqCover11.fano_square_counts (7 and 4 derived as point counts of PG(2,2) and the cells)
+04-symbol-square/DegenerateFace.v	288	fano_minus_square_is_faces	PORTED	TDLean.Symbols.CoqCover11.fano_square_counts
+04-symbol-square/DegenerateFace.v	294	four_plus_three_is_seven	PORTED	TDLean.Symbols.CoqCover11.fano_square_counts
+04-symbol-square/DegenerateFace.v	329	observer_absorbs_self	PORTED	TDLean.Symbols.CoqCover11.observer_absorbs_self (the hypothesis on observe is unused)
+04-symbol-square/DegenerateFace.v	342	f_self_observation_consistent	TABLE	TDLean.Symbols.CoqCover11.degenerateFace_table
+04-symbol-square/DegenerateFace.v	347	f_self_observation_trivial	TABLE	TDLean.Symbols.CoqCover11.degenerateFace_table
+04-symbol-square/DegenerateFace.v	408	fourth_face_is_degenerate	PORTED	TDLean.Symbols.CoqCover11.fourth_face_is_degenerate (counts derived)
+04-symbol-square/InfinityThroughApex.v	145	prism_linear_xor	PORTED	TDLean.Symbols.CoqCover11.apex_linear
+04-symbol-square/InfinityThroughApex.v	151	apex_rotates_by_diag	PORTED	TDLean.Symbols.CoqCover11.apex_linear
+04-symbol-square/InfinityThroughApex.v	164	inf_I_in	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	165	inf_N_in	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	166	inf_F_in	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	167	inf_Map	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	168	inf_I_out	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	169	inf_N_out	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	170	inf_F_out	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	197	zero_diag_swap	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	202	diag_zero_swap	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	207	real_imag_swap	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	212	imag_real_swap	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	234	diag_inv_00	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	235	diag_inv_01	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	236	diag_inv_10	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	237	diag_inv_11	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	282	inf_bands_correct	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	291	inf_band_total	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	297	F_in_is_unique_infinity_critical	TABLE	TDLean.Symbols.CoqCover11.apex_table (stated as: the filter of the Fano points landing on DIAG is [F_in])
+04-symbol-square/InfinityThroughApex.v	342	finite_infinity_duality	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	408	no_double_zero	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	416	no_double_diag	TABLE	TDLean.Symbols.CoqCover11.apex_table
+04-symbol-square/InfinityThroughApex.v	459	holographic_invariant	FALSE	TDLean.Symbols.CoqCover11.holographic_invariant_false (proved in Rocq from the Admitted false combined_always_xor_diag; fails at d = (2,0,0); true over F2: Refutations.apex_mod_two)
+04-symbol-square/InfinityThroughApex.v	467	infinity_through_apex	FALSE	TDLean.Symbols.CoqCover11.infinity_through_apex_false (contains the false apex_transform_involution and holographic_invariant)
+04-symbol-square/diagonal_comparator.v	18	fixed_iff_diag	FALSE	TDLean.Symbols.CoqCover11.fixed_iff_diag_false (T is the identity; fails at (0,1); true statement for the real swap: Refutations.swap_fixed_iff_diag)
+04-symbol-square/diagonal_comparator.v	28	swap_involution	PORTED	TDLean.Symbols.CoqCover11.swap_involution (holds because T is the identity, not a swap)
+04-symbol-square/set4sym.v	26	set4_four_symbols	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	32	set4_all_distinct	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	74	set4_four_cells	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	78	set4_square_cardinality	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	92	set4_DIAG_on_diagonal	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	95	set4_only_DIAG_on_diagonal	TABLE	TDLean.Symbols.CoqCover11.set4_table (overclaims: a disjunction proved by its right branch; ZERO is on the diagonal too)
+04-symbol-square/set4sym.v	106	set4_ZERO_also_diagonal	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	110	set4_off_diagonal	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	127	set4_swap_cell_involution	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	131	set4_diagonal_cells_fixed	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	135	set4_offdiag_cells_swap	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	162	set4_i_squared	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	181	set4_metric_REAL_IMAG	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	185	set4_metric_ZERO_DIAG	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	189	set4_metric_ZERO_REAL	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	195	set4_diagonal_equidistant	TABLE	TDLean.Symbols.CoqCover11.set4_table
+04-symbol-square/set4sym.v	229	set4_prism_ZERO	TABLE	TDLean.Symbols.CoqCover11.set4_prism_table
+04-symbol-square/set4sym.v	230	set4_prism_REAL1	TABLE	TDLean.Symbols.CoqCover11.set4_prism_table
+04-symbol-square/set4sym.v	231	set4_prism_REAL2	TABLE	TDLean.Symbols.CoqCover11.set4_prism_table
+04-symbol-square/set4sym.v	232	set4_prism_IMAG1	TABLE	TDLean.Symbols.CoqCover11.set4_prism_table
+04-symbol-square/set4sym.v	233	set4_prism_IMAG2	TABLE	TDLean.Symbols.CoqCover11.set4_prism_table
+04-symbol-square/set4sym.v	234	set4_prism_DIAG1	TABLE	TDLean.Symbols.CoqCover11.set4_prism_table
+04-symbol-square/set4sym.v	235	set4_prism_DIAG2	TABLE	TDLean.Symbols.CoqCover11.set4_prism_table
+04-symbol-square/set4sym.v	301	set4_generating_function	NOT-PORTED	the statement is the literal 1 * 7 = 7 * 1
+04-symbol-square/set4sym.v	308	set4_cone_radius	NOT-PORTED	the statement is the literal 6 * 1 = 6
+04-symbol-square/set4sym.v	314	set4_is_square	PORTED	TDLean.Symbols.CoqCover11.set4_is_square (standing-wave literals derived as fibre counts)
+04-symbol-square/triadic_complex_numbers.v	134	iI_iN_same_square	TABLE	TDLean.Symbols.CoqCover12.tc_tables
+04-symbol-square/triadic_complex_numbers.v	141	iF_square_is_omega	TABLE	TDLean.Symbols.CoqCover12.tc_tables
+04-symbol-square/triadic_complex_numbers.v	150	three_distinct_imaginaries	TABLE	TDLean.Symbols.CoqCover12.tc_tables
+04-symbol-square/triadic_complex_numbers.v	213	tcOne_is_classical	TABLE	TDLean.Symbols.CoqCover12.tc_tables
+04-symbol-square/triadic_complex_numbers.v	216	tcMirI_is_mirror	TABLE	TDLean.Symbols.CoqCover12.tc_tables
+04-symbol-square/triadic_complex_numbers.v	219	tcOmega_is_omega	TABLE	TDLean.Symbols.CoqCover12.tc_tables
+04-symbol-square/triadic_complex_numbers.v	252	tc_add_same_unit	PORTED	TDLean.Symbols.CoqCover12.tc_arith
+04-symbol-square/triadic_complex_numbers.v	264	tc_add_cross_unit_omega	PORTED	TDLean.Symbols.CoqCover12.tc_arith
+04-symbol-square/triadic_complex_numbers.v	322	tc_mul_omega_l	PORTED	TDLean.Symbols.CoqCover12.tc_arith
+04-symbol-square/triadic_complex_numbers.v	329	tc_mul_cross_imaginary	PORTED	TDLean.Symbols.CoqCover12.tc_arith
+04-symbol-square/triadic_complex_numbers.v	374	tc_conj_dual_involutive	FALSE	TDLean.Symbols.CoqCover12.tc_conj_dual_involutive_false (Admitted; independent of the file's axioms: fails in the model Z with Ropp := 0; true version TDLean.Symbols.CoqCover12.tc_conj_dual_involutive_of when Ropp is an involution)
+04-symbol-square/triadic_complex_numbers.v	379	tc_conj_phase_involutive	PORTED	TDLean.Symbols.CoqCover12.tc_conj_phase_involutive
+04-symbol-square/triadic_complex_numbers.v	430	planes_disjoint	PORTED	TDLean.Symbols.CoqCover12.tc_planes
+04-symbol-square/triadic_complex_numbers.v	443	four_planes_meet_at_omega	PORTED	TDLean.Symbols.CoqCover12.tc_planes
+04-symbol-square/triadic_complex_numbers.v	479	classical_plane_imaginary	FALSE	TDLean.Symbols.CoqCover12.classical_plane_imaginary_false (Admitted; independent of the axioms: fails in Z with R0 := 2; holds over R with the intended constants, TDLean.Symbols.CoqCover12.classical_plane_imaginary_real)
+04-symbol-square/triadic_complex_numbers.v	523	omega_euler_fixed	TABLE	TDLean.Symbols.CoqCover12.tc_euler_modulus (restates triadic_euler_F := tcOmega)
+04-symbol-square/triadic_complex_numbers.v	528	euler_planes_distinct	PORTED	TDLean.Symbols.CoqCover12.tc_euler_modulus
+04-symbol-square/triadic_complex_numbers.v	554	classical_modulus_i_phase	PORTED	TDLean.Symbols.CoqCover12.tc_euler_modulus
+04-symbol-square/triadic_complex_numbers.v	563	mirror_modulus_i_phase	PORTED	TDLean.Symbols.CoqCover12.tc_euler_modulus
+04-symbol-square/triadic_complex_numbers.v	573	both_planes_same_modulus_phase	PORTED	TDLean.Symbols.CoqCover12.tc_euler_modulus
+04-symbol-square/zero_degenerate.v	15	zero_not_in_interval	PORTED	TDLean.Symbols.CoqCover11.zero_degenerate_facts
+04-symbol-square/zero_degenerate.v	24	pred_zero_inter_interval_is_empty	PORTED	TDLean.Symbols.CoqCover11.zero_degenerate_facts
+04-symbol-square/zero_degenerate.v	38	zero_is_bottom	FALSE	TDLean.Symbols.CoqCover11.zero_is_bottom_false (Aborted in Rocq; fails at P = True, x = 0)
+04-symbol-square/zero_degenerate.v	54	pred_zero_is_degenerate	PORTED	TDLean.Symbols.CoqCover11.pred_zero_is_degenerate (Admitted in Rocq; true classically)
+04-symbol-square/zero_degenerate.v	72	zero_strictly_below_interval	PORTED	TDLean.Symbols.CoqCover11.zero_degenerate_facts
