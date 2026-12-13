@@ -1,0 +1,126 @@
+arc-agi/ARC2_FunctionDerivation.v	143	I_proj_on_diagonal	PORTED	TDLean.ARC.CoqCover1.FD.seven_projections (definitional: I_proj g := (g, g))
+arc-agi/ARC2_FunctionDerivation.v	244	T_fixed_iff_on_diag	PORTED	TDLean.ARC.CoqCover1.FD.tSwap_fixed_iff
+arc-agi/ARC2_FunctionDerivation.v	256	map_F_involution	PORTED	TDLean.ARC.CoqCover1.FD.mapF_mapF (swap of pair components)
+arc-agi/ARC2_FunctionDerivation.v	271	map_N_involution	PORTED	TDLean.ARC.CoqCover1.FD.mapN_mapN (rfl: swap of two field triples)
+arc-agi/ARC2_FunctionDerivation.v	279	map_I_involution	PORTED	TDLean.ARC.CoqCover1.FD.mapI_mapI
+arc-agi/ARC2_FunctionDerivation.v	337	derive_seven_F_in_correct	PORTED	TDLean.ARC.CoqCover1.FD.seven_projections (record projection, rfl)
+arc-agi/ARC2_FunctionDerivation.v	341	derive_seven_F_out_correct	PORTED	TDLean.ARC.CoqCover1.FD.seven_projections (record projection, rfl)
+arc-agi/ARC2_FunctionDerivation.v	345	derive_seven_N_in_correct	PORTED	TDLean.ARC.CoqCover1.FD.seven_projections (record projection, rfl)
+arc-agi/ARC2_FunctionDerivation.v	349	derive_seven_N_out_correct	PORTED	TDLean.ARC.CoqCover1.FD.seven_projections (record projection, rfl)
+arc-agi/ARC2_FunctionDerivation.v	353	derive_seven_I_in_on_diag	PORTED	TDLean.ARC.CoqCover1.FD.seven_projections (record projection, rfl)
+arc-agi/ARC2_FunctionDerivation.v	359	derive_seven_I_out_on_diag	PORTED	TDLean.ARC.CoqCover1.FD.seven_projections (record projection, rfl)
+arc-agi/ARC2_FunctionDerivation.v	464	seven_F_in_is_concat	PORTED	TDLean.ARC.CoqCover1.FD.seven_projections (F_proj := concat)
+arc-agi/ARC2_FunctionDerivation.v	471	map_components_involution	PORTED	TDLean.ARC.CoqCover1.FD.map_components_involution
+arc-agi/ARC2_FunctionDerivation.v	492	seven_symbol_count	NOT-PORTED	vacuous: each of the nine conjuncts is (exists _ : T, x = x)
+arc-agi/ARC2_FunctionDerivation.v	523	three_one_three	NOT-PORTED	literal arithmetic 3+1+3 = 7 with seven_count := 7 (Definition); kept only as a conjunct of TDLean.ARC.CoqCover1.FD.function_derivation_ok
+arc-agi/ARC2_FunctionDerivation.v	535	euclidean_I_on_diagonal	PORTED	TDLean.ARC.CoqCover1.FD.seven_projections (on_diagonal (mkPt n n), rfl)
+arc-agi/ARC2_FunctionDerivation.v	543	gaussian_F_conjugation	DUPLICATE	map_F_involution (same file, same statement; both named on TDLean.ARC.CoqCover1.FD.mapF_mapF)
+arc-agi/ARC2_FunctionDerivation.v	549	gaussian_N_conjugation	DUPLICATE	map_N_involution (same file, same statement; both named on TDLean.ARC.CoqCover1.FD.mapN_mapN)
+arc-agi/ARC2_FunctionDerivation.v	554	gaussian_I_conjugation	DUPLICATE	map_I_involution (same file, same statement; both named on TDLean.ARC.CoqCover1.FD.mapI_mapI)
+arc-agi/ARC2_FunctionDerivation.v	611	derive_rules_singleton	PORTED	TDLean.ARC.CoqCover1.FD.deriveRules_singleton
+arc-agi/ARC2_FunctionDerivation.v	717	FUNCTION_DERIVATION_OK	PORTED	TDLean.ARC.CoqCover1.FD.function_derivation_ok (record derive_function = Derivation.deriveFunction by rfl)
+arc-agi/ARC2_NAxisFunctionDerivation.v	153	family_phase_total	PORTED	TDLean.ARC.CoqCover1.NA.familyPhase_total
+arc-agi/ARC2_NAxisFunctionDerivation.v	220	detect_family_total	COVERED	TDLean.ARC.CoqCover1.NA.detectFamily_total (on TDLean.ARC.Derivation.detectFamily)
+arc-agi/ARC2_NAxisFunctionDerivation.v	324	derive_N_rule_dims	PORTED	TDLean.ARC.CoqCover1.NA.deriveNRule9_dims (nine-field NRule ported; rfl)
+arc-agi/ARC2_NAxisFunctionDerivation.v	402	apply_N_total	PORTED	TDLean.ARC.CoqCover1.NA.applyN_total (applyN = Derivation.applyNRule by rfl)
+arc-agi/ARC2_NAxisFunctionDerivation.v	608	three_one_three	NOT-PORTED	literal arithmetic 3+1+3 = 7 with seven_count := 7; kept only as a conjunct of TDLean.ARC.CoqCover1.NA.n_axis_function_derivation_ok
+arc-agi/ARC2_NAxisFunctionDerivation.v	612	seven_slots_well_formed	PORTED	TDLean.ARC.CoqCover1.NA.seven_slots (record projections, rfl)
+arc-agi/ARC2_NAxisFunctionDerivation.v	629	map_has_three_components	PORTED	TDLean.ARC.CoqCover1.NA.seven_slots (record projections, rfl)
+arc-agi/ARC2_NAxisFunctionDerivation.v	647	family_classification_deterministic	DUPLICATE	detect_family_total (same file, proof is exact detect_family_total; both named on TDLean.ARC.CoqCover1.NA.detectFamily_total)
+arc-agi/ARC2_NAxisFunctionDerivation.v	659	family_phase_is_triadic	PORTED	TDLean.ARC.CoqCover1.NA.familyPhase_triadic
+arc-agi/ARC2_NAxisFunctionDerivation.v	678	N_AXIS_FUNCTION_DERIVATION_OK	COVERED	TDLean.ARC.CoqCover1.NA.n_axis_function_derivation_ok (from Derivation.detectFamily_self, applyNRule_self, deriveFunctionN_recovers_demo, self_demo_applies)
+arc-agi/ARC2_NAxisComponents.v	65	pos_eqb_refl	PORTED	TDLean.ARC.CoqCover2.NC.posEqb_refl_eq
+arc-agi/ARC2_NAxisComponents.v	70	pos_eqb_eq	PORTED	TDLean.ARC.CoqCover2.NC.posEqb_refl_eq
+arc-agi/ARC2_NAxisComponents.v	152	pos_in_list_app	COVERED	TDLean.ARC.CoqCover2.NC.posInList_app_cons (on Components.posInList)
+arc-agi/ARC2_NAxisComponents.v	160	pos_in_list_cons	COVERED	TDLean.ARC.CoqCover2.NC.posInList_app_cons (on Components.posInList)
+arc-agi/ARC2_NAxisComponents.v	186	new_neighbors_le	COVERED	TDLean.ARC.CoqCover2.NC.newNeighbors_le (Components.newNeighbors, List.length_filter_le)
+arc-agi/ARC2_NAxisComponents.v	321	flat_map_const_length	PORTED	TDLean.ARC.CoqCover2.NC.flatMap_const_length
+arc-agi/ARC2_NAxisComponents.v	436	filter_by_color_total	PORTED	TDLean.ARC.CoqCover2.NC.arrows_total (vacuous totality: the arrow is Some of a total function)
+arc-agi/ARC2_NAxisComponents.v	446	extract_objects_total	PORTED	TDLean.ARC.CoqCover2.NC.arrows_total (vacuous totality: Some of a total function)
+arc-agi/ARC2_NAxisComponents.v	450	extract_objects_count_matches	PORTED	TDLean.ARC.CoqCover2.NC.arrows_total (length of a map)
+arc-agi/ARC2_NAxisComponents.v	489	count_delta_total	PORTED	TDLean.ARC.CoqCover2.NC.arrows_total (vacuous totality: Some of a total function)
+arc-agi/ARC2_NAxisComponents.v	566	n_search_components_total_when_demos	PORTED	TDLean.ARC.CoqCover2.NC.arrows_total
+arc-agi/ARC2_NAxisComponents.v	587	N_AXIS_COMPONENTS_OK	COVERED	TDLean.ARC.CoqCover2.NC.n_axis_components_ok (from Components.cellNeighbors_length, validNeighbors_le_four, seed_in_component, components_count_bounded, nVerdict_self)
+arc-agi/ARC2_ComponentRules.v	56	pos_eqb_refl	DUPLICATE	ARC2_NAxisComponents.v pos_eqb_refl (same definition and statement; also named on TDLean.ARC.CoqCover2.CR.component_facts)
+arc-agi/ARC2_ComponentRules.v	482	family_phase_total	PORTED	TDLean.ARC.CoqCover2.CR.familyPhase_facts
+arc-agi/ARC2_ComponentRules.v	486	component_families_are_N_phase	PORTED	TDLean.ARC.CoqCover2.CR.familyPhase_facts (five rfl facts)
+arc-agi/ARC2_ComponentRules.v	529	detect_component_rule_total	COVERED	TDLean.ARC.CoqCover2.CR.detectComponentRule_total (on ComponentRules.detectComponentRule)
+arc-agi/ARC2_ComponentRules.v	645	components_bounded	COVERED	TDLean.ARC.CoqCover2.CR.component_facts (from Components.extractComponentsAux_length_le)
+arc-agi/ARC2_ComponentRules.v	658	largest_in_components_total	COVERED	TDLean.ARC.CoqCover2.CR.component_facts (from ComponentRules.largest_in_components)
+arc-agi/ARC2_ComponentRules.v	668	COMPONENT_RULES_OK	COVERED	TDLean.ARC.CoqCover2.CR.component_rules_ok (from ComponentRules.countToColor_dims, fillBackground_zero, deriveFunction_recovers_demo, largest_in_components)
+arc-agi/ARC2_ColorGrammar.v	88	color10_eqb_refl	PORTED	TDLean.ARC.CoqCover3.color10Eqb_spec
+arc-agi/ARC2_ColorGrammar.v	91	color10_eqb_true_eq	PORTED	TDLean.ARC.CoqCover3.color10Eqb_spec
+arc-agi/ARC2_ColorGrammar.v	213	terminal_color_inverse	PORTED	TDLean.ARC.CoqCover3.terminal_color_bijection (ColorT is a renamed copy of Color10)
+arc-agi/ARC2_ColorGrammar.v	217	color_terminal_inverse	PORTED	TDLean.ARC.CoqCover3.terminal_color_bijection (ColorT is a renamed copy of Color10)
+arc-agi/ARC2_TaskReader.v	87	color10_eqb_refl	DUPLICATE	ARC2_ColorGrammar.v color10_eqb_refl (same definition and statement; TDLean.ARC.CoqCover3.color10Eqb_spec)
+arc-agi/ARC2_TaskReader.v	508	grid_derives_check_total	NOT-PORTED	vacuous: grid_derives_check := fun _ => true (no grammar consulted; see TDLean.ARC.Reader header); restated as a conjunct of TDLean.ARC.CoqCover3.TR.task_reader_ok
+arc-agi/ARC2_TaskReader.v	516	demo_derives_check_total	NOT-PORTED	vacuous: conjunction of two copies of the constant-true grid_derives_check
+arc-agi/ARC2_TaskReader.v	527	task_derives_check_total	NOT-PORTED	vacuous: forallb of the constant-true check
+arc-agi/ARC2_TaskReader.v	668	TASK_READER_OK	COVERED	TDLean.ARC.CoqCover3.TR.task_reader_ok (from Reader.natToColor_eq_some, natToColor_isSome, parseRow_eq_some_iff, parseGrid_eq_some_iff, parseGrid_isSome_iff, parseTask_isSome_iff, parse_then_run)
+arc-agi/ARC2_TaskRunner.v	217	nat_to_color_total_in_range	PORTED	TDLean.ARC.CoqCover3.RN.serialisation_facts
+arc-agi/ARC2_TaskRunner.v	223	nat_to_color_total_round_trip	COVERED	TDLean.ARC.CoqCover3.RN.serialisation_facts (Grid.natToColorTotal_toNat)
+arc-agi/ARC2_TaskRunner.v	240	deserialize_serialize_row	COVERED	TDLean.ARC.CoqCover3.RN.serialisation_facts (from Grid.deserialize_serialize)
+arc-agi/ARC2_TaskRunner.v	250	deserialize_serialize_grid	COVERED	TDLean.ARC.CoqCover3.RN.serialisation_facts (Grid.deserialize_serialize)
+arc-agi/ARC2_TaskRunner.v	261	serialize_row_length	PORTED	TDLean.ARC.CoqCover3.RN.serialisation_facts (length of a map)
+arc-agi/ARC2_TaskRunner.v	265	serialize_grid_length	PORTED	TDLean.ARC.CoqCover3.RN.serialisation_facts (length of a map)
+arc-agi/ARC2_TaskRunner.v	270	deserialize_row_length	PORTED	TDLean.ARC.CoqCover3.RN.serialisation_facts (length of a map)
+arc-agi/ARC2_TaskRunner.v	274	deserialize_grid_length	PORTED	TDLean.ARC.CoqCover3.RN.serialisation_facts (length of a map)
+arc-agi/ARC2_TaskRunner.v	297	bind_solver_total	NOT-PORTED	vacuous: (exists g, f x = g); kept as a conjunct of TDLean.ARC.CoqCover3.RN.bind_facts
+arc-agi/ARC2_TaskRunner.v	301	kleisli_color_solver_total	NOT-PORTED	vacuous: (exists g, f x = g); kept as a conjunct of TDLean.ARC.CoqCover3.RN.bind_facts
+arc-agi/ARC2_TaskRunner.v	326	serialize_demos_cons	PORTED	TDLean.ARC.CoqCover3.RN.serialisation_facts (rfl)
+arc-agi/ARC2_TaskRunner.v	373	bind_solver_preserves_row_count	PORTED	TDLean.ARC.CoqCover3.RN.bind_facts
+arc-agi/ARC2_TaskRunner.v	383	bind_solver_returns_test	COVERED	TDLean.ARC.CoqCover3.RN.bind_facts (Lifting.soundness_lifts_general)
+arc-agi/ARC2_TaskRunner.v	410	run_task_kleisli_color_total	NOT-PORTED	vacuous: (exists outputs, f t = outputs); kept as a conjunct of TDLean.ARC.CoqCover3.RN.bind_facts
+arc-agi/ARC2_TaskRunner.v	445	bind_solver_commutes_on_color_image	COVERED	TDLean.ARC.CoqCover3.RN.bind_facts (Lifting.soundness_lifts_general)
+arc-agi/ARC2_TaskRunner.v	458	TASK_RUNNER_OK	COVERED	TDLean.ARC.CoqCover3.RN.task_runner_ok (from Grid.deserialize_serialize, Lifting.bind_identity, demo_recovery_soundness, soundness_lifts_general, runTask_length, runTask_recovers_demo_test)
+arc-agi/ARC2_Grammar.v	392	atomic_transform_derives	PORTED	TDLean.ARC.CoqCover3.GR.atomic_transform_marker (the 12-way disjunction stated as: none, or some m with 1 <= m <= 11)
+arc-agi/ARC2_Grammar.v	456	steps_middle_swap	PORTED	TDLean.ARC.CoqCover3.GR.steps_middle_swap (on Grammar.Deriv/Steps)
+arc-agi/ARC2_Grammar.v	590	is_context_free	NOT-PORTED	vacuous: conclusion is (exists nt', nt' = nt)
+arc-agi/ARC2_ComposeGrammar.v	355	ast_to_morphism	NOT-PORTED	vacuous: (exists f, eval t = f)
+arc-agi/ARC2_ComposeGrammar.v	438	rotate_then_recolor_morphism	NOT-PORTED	vacuous: (exists f, eval t = f)
+arc-agi/ARC2_ComposeGrammar.v	442	flip_then_keep_largest_morphism	NOT-PORTED	vacuous: (exists f, eval t = f)
+arc-agi/ARC2_ComposeGrammar.v	534	parser_semantic_correctness	NOT-PORTED	restated definition: apply_to_test := eval, proof is reflexivity
+arc-agi/ARC2_ComposeGrammar.v	539	apply_compose_split	PORTED	TDLean.ARC.CoqCover3.CG.apply_compose_split (rfl)
+arc-agi/ARC2_ComposeGrammar.v	550	COMPOSE_GRAMMAR_OK	COVERED	TDLean.ARC.CoqCover3.CG.compose_grammar_ok (from Grammar.eval_functor, normalize_preserves, all_bracketings_n3; four of the twelve atomic maps are the same placeholder id)
+arc-agi/fredholm_arc.v	154	task_eqb_refl	COVERED	TDLean.ARC.CoqCover4.FR.taskEqb_refl (from Fredholm.taskEqb_iff; task_eqb is an axiom in Rocq, classical decide here)
+arc-agi/fredholm_arc.v	164	filter_length_le	COVERED	TDLean.ARC.CoqCover4.FR.list_facts (List.length_filter_le)
+arc-agi/fredholm_arc.v	295	inv_comm_trivial	COVERED	TDLean.ARC.CoqCover4.FR.invComm_always (from Fredholm.and_commutes)
+arc-agi/fredholm_arc.v	444	process_tasks_remaining_sub	COVERED	TDLean.ARC.CoqCover4.FR.processTasks_sub (from Fredholm.processTasks_remaining)
+arc-agi/fredholm_arc.v	461	process_tasks_terminates	NOT-PORTED	vacuous: (exists S', process_tasks tasks S = S'); the real termination fact is Fredholm.process_terminates
+arc-agi/fredholm_arc.v	481	process_tasks_length_le	COVERED	TDLean.ARC.CoqCover4.FR.processTasks_sub (from Fredholm.processTasks_remaining)
+arc-agi/fredholm_arc.v	502	process_all_terminates	NOT-PORTED	vacuous: (exists S', process_all S = S'); see Fredholm.process_terminates
+arc-agi/fredholm_arc.v	597	inv_comm_preserved	COVERED	TDLean.ARC.CoqCover4.FR.invComm_always (from Fredholm.and_commutes; holds for every state)
+arc-agi/fredholm_arc.v	648	floor_equals_ker	PORTED	TDLean.ARC.CoqCover4.FR.floor_completeness (INV2 unfolded)
+arc-agi/fredholm_arc.v	660	completeness	PORTED	TDLean.ARC.CoqCover4.FR.floor_completeness (restates INV4)
+arc-agi/fredholm_arc.v	700	incl_app_l	COVERED	TDLean.ARC.CoqCover4.FR.list_facts (List.mem_append_left)
+arc-agi/fredholm_arc.v	705	synth_in_map	COVERED	TDLean.ARC.CoqCover4.FR.list_facts (List.mem_map_of_mem)
+arc-agi/fredholm_arc.v	764	covers_iff_expresses	PORTED	TDLean.ARC.CoqCover4.FR.covers_iff_expresses
+arc-agi/fredholm_arc.v	802	simultaneous_discovery	FALSE	TDLean.ARC.CoqCover4.FR.simultaneous_discovery_false (rests on the inconsistent synthesize_sound; fails at a fixed-point state whose open goal is unsolvable; part (1) true: TDLean.ARC.CoqCover4.FR.floor_completeness)
+arc-agi/fredholm_arc.v	862	godel_step_covers_sentences	FALSE	TDLean.ARC.CoqCover4.FR.godel_step_covers_sentences_false (rests on the inconsistent synthesize_sound, Fredholm.synthesize_sound_inconsistent)
+arc-agi/fredholm_arc.v	873	godel_sequence_lossless	FALSE	TDLean.ARC.CoqCover4.FR.godel_sequence_lossless_false (part 2 fails at n = 1; part 1 true: Fredholm.godel_sequence_covers)
+arc-agi/aimo3_symbol_geometry.v	66	or_closed	NOT-PORTED	vacuous: (exists c, sym_or a b = c)
+arc-agi/aimo3_symbol_geometry.v	69	and_closed	NOT-PORTED	vacuous: (exists c, sym_and a b = c)
+arc-agi/aimo3_symbol_geometry.v	73	and_identity	PORTED	TDLean.ARC.CoqCover4.AI.sym_identities
+arc-agi/aimo3_symbol_geometry.v	77	or_identity	PORTED	TDLean.ARC.CoqCover4.AI.sym_identities
+arc-agi/aimo3_symbol_geometry.v	106	halfstep_xor_integer	PORTED	TDLean.ARC.CoqCover4.AI.parity_facts (Rocq recursive even ported as evenb)
+arc-agi/aimo3_symbol_geometry.v	221	even_iff_mod0	PORTED	TDLean.ARC.CoqCover4.AI.parity_facts
+arc-agi/aimo3_symbol_geometry.v	228	odd_bool_mod	PORTED	TDLean.ARC.CoqCover4.AI.parity_facts
+arc-agi/aimo3_symbol_geometry.v	237	same_halfstep_mod	PORTED	TDLean.ARC.CoqCover4.AI.parity_facts
+arc-agi/aimo3_roundtrip.v	325	parity_sub_helper	PORTED	TDLean.ARC.CoqCover4.AI.sub_parity
+arc-agi/aimo3_roundtrip.v	349	even_sub_parity	PORTED	TDLean.ARC.CoqCover4.AI.sub_parity
+arc-agi/ARC_AGI_GHS.v	95	arc_zones_orthogonal	PORTED	TDLean.ARC.CoqCover4.GHS.arc_zones_orthogonal (two distinct constructors)
+arc-agi/ARC_AGI_GHS.v	139	transformer_fails_ARC2	NOT-PORTED	vacuous: the statement is True; the name overclaims (no transformer model exists)
+arc-agi/ARC_AGI_GHS.v	269	ARC2_tests_observer_zone	NOT-PORTED	vacuous: (exists R, True)
+arc-agi/ARC_AGI_GHS.v	303	ARC2_coordinate_gap	NOT-PORTED	literal comparison 38/100 < 1 of two constants; task argument unused; the name overclaims
+arc-agi/ARC_AGI_GHS.v	356	ARC_AGI_GHS_is_well_defined	NOT-PORTED	vacuous: ARC_AGI_GHS_definition is (exists S sol n, n <= 7 /\ True)
+arc-agi/arc_6period.v	181	filter_map_In	COVERED	TDLean.ARC.CoqCover4.P6.entry_facts (filter_map is List.filterMap; List.mem_filterMap)
+arc-agi/arc_6period.v	204	all_entries_spec	COVERED	TDLean.ARC.CoqCover4.P6.entry_facts (on Period6.allEntries)
+arc-agi/arc_6period.v	209	make_entry_color	PORTED	TDLean.ARC.CoqCover4.P6.entry_facts
+arc-agi/arc_6period.v	216	make_entry_role	PORTED	TDLean.ARC.CoqCover4.P6.entry_facts
+arc-agi/ArcSphereProjection.v	60	sphere_or_plane	PORTED	TDLean.ARC.CoqCover4.SP.sphere_or_plane (decidable excluded middle on color = 0)
+arc-agi/ArcSphereProjection.v	236	ARC_IS_SPHERE_PROJECTION	TABLE	TDLean.ARC.CoqCover4.SP.arc_is_sphere_projection (literal count table by decide + sign table of Sphere.phaseOp)
+arc-agi/agi_bench.v	101	generative_self_grounds	NOT-PORTED	vacuous: (exists op, op = w), a projection of a record field
+arc-agi/agi_bench.v	120	internal_benchmark_beats_external	NOT-PORTED	vacuous: (P -> P) /\ (exists op, op = w); the name overclaims
+arc-agi/agi_bench.v	181	discount_rate_has_hidden_witness	NOT-PORTED	vacuous: (exists op, op = ratio_op r); the Rational type needs Axiom int_witness to be inhabited
+arc-agi/OrderTrick.v	72	absorbed_stays_domain	PORTED	TDLean.ARC.CoqCover4.OT.absorbed_stays_domain (definitional, on Landscape.absorb)
+arc-agi/OrderTrick.v	288	depth_nonzero_has_prereq	COVERED	TDLean.ARC.CoqCover4.OT.depth_nonzero_has_prereq (inversion on Landscape.TaskDepth)
