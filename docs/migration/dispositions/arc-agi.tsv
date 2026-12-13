@@ -1,9 +1,9 @@
 arc-agi/ARC2_Benchmark.v	260	task1_parses	TABLE	TDLean.ARC.CoqCover20.benchmark_parses
 arc-agi/ARC2_Benchmark.v	292	task2_parses	TABLE	TDLean.ARC.CoqCover20.benchmark_parses
 arc-agi/ARC2_Benchmark.v	325	task3_parses	TABLE	TDLean.ARC.CoqCover20.benchmark_parses
-arc-agi/ARC2_Benchmark.v	332	task3_solver_correct	COVERED	TDLean.ARC.Bench.lookupThen_bind (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_Benchmark.v	332	task3_solver_correct	COVERED	TDLean.ARC.Bench.benchmark_ok (re-read: re-pointed to the evaluated task; Bench.lookupThen_bind is the general lookup law)
 arc-agi/ARC2_Benchmark.v	359	task4_parses	TABLE	TDLean.ARC.CoqCover20.benchmark_parses
-arc-agi/ARC2_Benchmark.v	366	task4_solver_correct	COVERED	TDLean.ARC.Bench.lookupThen_bind (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_Benchmark.v	366	task4_solver_correct	COVERED	TDLean.ARC.Bench.benchmark_ok (re-read: re-pointed to the evaluated task; Bench.lookupThen_bind is the general lookup law)
 arc-agi/ARC2_Benchmark.v	390	task5_parses	TABLE	TDLean.ARC.CoqCover20.benchmark_parses
 arc-agi/ARC2_Benchmark.v	409	task1_train_count	TABLE	TDLean.ARC.CoqCover20.benchmark_counts
 arc-agi/ARC2_Benchmark.v	416	task1_test_count	TABLE	TDLean.ARC.CoqCover20.benchmark_counts
@@ -11,18 +11,18 @@ arc-agi/ARC2_Benchmark.v	423	task3_train_count	TABLE	TDLean.ARC.CoqCover20.bench
 arc-agi/ARC2_Benchmark.v	430	task4_test_count	TABLE	TDLean.ARC.CoqCover20.benchmark_counts
 arc-agi/ARC2_Benchmark.v	438	task1_output_count	TABLE	TDLean.ARC.CoqCover20.benchmark_counts
 arc-agi/ARC2_Benchmark.v	445	task4_output_count	TABLE	TDLean.ARC.CoqCover20.benchmark_counts
-arc-agi/ARC2_Benchmark.v	471	solve_raw_task3	COVERED	TDLean.ARC.Bench.benchmark_ok (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_Benchmark.v	474	solve_raw_task4	COVERED	TDLean.ARC.Bench.benchmark_ok (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_Benchmark.v	477	solve_raw_task5	COVERED	TDLean.ARC.Bench.benchmark_ok (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_Benchmark.v	492	task_invalid_parse_fails	COVERED	TDLean.ARC.Bench.benchmark_ok (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_Benchmark.v	496	solve_invalid_returns_empty	COVERED	TDLean.ARC.Bench.benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_Benchmark.v	471	solve_raw_task3	COVERED	TDLean.ARC.Bench.benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_Benchmark.v	474	solve_raw_task4	COVERED	TDLean.ARC.Bench.benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_Benchmark.v	477	solve_raw_task5	COVERED	TDLean.ARC.Bench.benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_Benchmark.v	492	task_invalid_parse_fails	COVERED	TDLean.ARC.Bench.benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_Benchmark.v	496	solve_invalid_returns_empty	COVERED	TDLean.ARC.Bench.benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_Benchmark.v	512	task1_stats	TABLE	TDLean.ARC.CoqCover20.benchmark_stats
 arc-agi/ARC2_Benchmark.v	516	task3_stats	TABLE	TDLean.ARC.CoqCover20.benchmark_stats
 arc-agi/ARC2_Benchmark.v	520	task4_stats	TABLE	TDLean.ARC.CoqCover20.benchmark_stats
 arc-agi/ARC2_CategoricalStructure.v	94	nat_to_color_total_round_trip	COVERED	TDLean.ARC.CoqCover30.nat_to_color_total_round_trip
 arc-agi/ARC2_CategoricalStructure.v	117	deserialize_serialize_row	COVERED	TDLean.ARC.CoqCover30.deserialize_serialize_row_grid
 arc-agi/ARC2_CategoricalStructure.v	127	deserialize_serialize_grid	COVERED	TDLean.ARC.CoqCover30.deserialize_serialize_row_grid
-arc-agi/ARC2_CategoricalStructure.v	170	image_of_sigma_closed_under_round_trip	COVERED	TDLean.ARC.Categorical.inImage_iff (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CategoricalStructure.v	170	image_of_sigma_closed_under_round_trip	PORTED	TDLean.ARC.CoqCover40.image_of_sigma_closed_under_round_trip (re-read: the earlier naming on Categorical.inImage_iff characterises the image; the instance is now stated)
 arc-agi/ARC2_CategoricalStructure.v	213	nat_id_left	COVERED	TDLean.ARC.CoqCover30.compose_laws
 arc-agi/ARC2_CategoricalStructure.v	216	nat_id_right	COVERED	TDLean.ARC.CoqCover30.compose_laws
 arc-agi/ARC2_CategoricalStructure.v	219	nat_compose_assoc	COVERED	TDLean.ARC.CoqCover30.compose_laws
@@ -30,7 +30,7 @@ arc-agi/ARC2_CategoricalStructure.v	229	color_id_left	COVERED	TDLean.ARC.CoqCove
 arc-agi/ARC2_CategoricalStructure.v	232	color_id_right	COVERED	TDLean.ARC.CoqCover30.compose_laws
 arc-agi/ARC2_CategoricalStructure.v	235	color_compose_assoc	COVERED	TDLean.ARC.CoqCover30.compose_laws
 arc-agi/ARC2_CategoricalStructure.v	321	identity_preserves_image	COVERED	TDLean.ARC.CoqCover30.identity_preserves_image
-arc-agi/ARC2_CategoricalStructure.v	358	bind_functorial_on_preserving	COVERED	TDLean.ARC.Categorical.bind_comp (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CategoricalStructure.v	358	bind_functorial_on_preserving	COVERED	TDLean.ARC.Categorical.bind_comp (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CategoricalStructure.v	370	flip_h_compose_flip_v_functorial	COVERED	TDLean.ARC.CoqCover30.bind_functorial_on_preserving
 arc-agi/ARC2_CategoricalStructure.v	392	bind_compose_pointwise	COVERED	TDLean.ARC.CoqCover30.bind_compose_pointwise
 arc-agi/ARC2_CategoricalStructure.v	434	bind_solver_empty_demos	COVERED	TDLean.ARC.CoqCover30.bind_solver_empty_demos
@@ -43,27 +43,27 @@ arc-agi/ARC2_CategoricalStructure.v	568	bind_flip_h_compose_flip_v_concrete	COVE
 arc-agi/ARC2_ColorGrammar.v	88	color10_eqb_refl	PORTED	TDLean.ARC.CoqCover3.color10Eqb_spec
 arc-agi/ARC2_ColorGrammar.v	91	color10_eqb_true_eq	PORTED	TDLean.ARC.CoqCover3.color10Eqb_spec
 arc-agi/ARC2_ColorGrammar.v	135	color_phase_total	COVERED	TDLean.ARC.CoqCover3.colorPhase_total (the earlier naming on Grammar.phase_partition counts phases; totality is case analysis)
-arc-agi/ARC2_ColorGrammar.v	169	axes_sum_to_nine	COVERED	TDLean.ARC.Grammar.phase_partition (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_ColorGrammar.v	173	total_colors	COVERED	TDLean.ARC.Grammar.phase_partition (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_ColorGrammar.v	169	axes_sum_to_nine	COVERED	TDLean.ARC.Grammar.phase_partition (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_ColorGrammar.v	173	total_colors	COVERED	TDLean.ARC.Grammar.phase_partition (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_ColorGrammar.v	213	terminal_color_inverse	PORTED	TDLean.ARC.CoqCover3.terminal_color_bijection (ColorT is a renamed copy of Color10)
 arc-agi/ARC2_ColorGrammar.v	217	color_terminal_inverse	PORTED	TDLean.ARC.CoqCover3.terminal_color_bijection (ColorT is a renamed copy of Color10)
-arc-agi/ARC2_ColorGrammar.v	395	empty_row_derives	COVERED	TDLean.ARC.Grammar.crow_derives (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_ComponentBenchmark.v	330	taskCO1_demo_is_count	COVERED	TDLean.ARC.Bench.component_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_ColorGrammar.v	395	empty_row_derives	COVERED	TDLean.ARC.Grammar.crow_derives (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_ComponentBenchmark.v	330	taskCO1_demo_is_count	COVERED	TDLean.ARC.Bench.component_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_ComponentBenchmark.v	334	taskCO1_parses	TABLE	TDLean.ARC.CoqCover20.component_parses
 arc-agi/ARC2_ComponentBenchmark.v	355	taskCO2_demo_is_count	TABLE	TDLean.ARC.CoqCover20.component_table
 arc-agi/ARC2_ComponentBenchmark.v	359	taskCO2_parses	TABLE	TDLean.ARC.CoqCover20.component_parses
-arc-agi/ARC2_ComponentBenchmark.v	362	taskCO2_correct	COVERED	TDLean.ARC.Bench.component_benchmark_ok (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_ComponentBenchmark.v	381	taskCO3_demo_is_fill	COVERED	TDLean.ARC.Bench.component_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_ComponentBenchmark.v	362	taskCO2_correct	COVERED	TDLean.ARC.Bench.component_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_ComponentBenchmark.v	381	taskCO3_demo_is_fill	COVERED	TDLean.ARC.Bench.component_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_ComponentBenchmark.v	385	taskCO3_parses	TABLE	TDLean.ARC.CoqCover20.component_parses
-arc-agi/ARC2_ComponentBenchmark.v	388	taskCO3_correct	COVERED	TDLean.ARC.Bench.component_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_ComponentBenchmark.v	388	taskCO3_correct	COVERED	TDLean.ARC.Bench.component_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_ComponentBenchmark.v	409	taskCO4_demo_is_fill	TABLE	TDLean.ARC.CoqCover20.component_table
 arc-agi/ARC2_ComponentBenchmark.v	413	taskCO4_parses	TABLE	TDLean.ARC.CoqCover20.component_parses
-arc-agi/ARC2_ComponentBenchmark.v	416	taskCO4_correct	COVERED	TDLean.ARC.Bench.component_benchmark_ok (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_ComponentBenchmark.v	437	taskCO5_demo_is_recolor	COVERED	TDLean.ARC.Bench.component_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_ComponentBenchmark.v	416	taskCO4_correct	COVERED	TDLean.ARC.Bench.component_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_ComponentBenchmark.v	437	taskCO5_demo_is_recolor	COVERED	TDLean.ARC.Bench.component_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_ComponentBenchmark.v	441	taskCO5_parses	TABLE	TDLean.ARC.CoqCover20.component_parses
-arc-agi/ARC2_ComponentBenchmark.v	444	taskCO5_correct	COVERED	TDLean.ARC.Bench.component_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_ComponentBenchmark.v	444	taskCO5_correct	COVERED	TDLean.ARC.Bench.component_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_ComponentBenchmark.v	465	taskCO6_parses	TABLE	TDLean.ARC.CoqCover20.component_parses
-arc-agi/ARC2_ComponentBenchmark.v	468	taskCO6_correct	COVERED	TDLean.ARC.Bench.component_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_ComponentBenchmark.v	468	taskCO6_correct	COVERED	TDLean.ARC.Bench.component_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_ComponentBenchmark.v	481	count_to_color_empty	TABLE	TDLean.ARC.CoqCover20.component_table
 arc-agi/ARC2_ComponentBenchmark.v	486	count_to_color_all_zero	TABLE	TDLean.ARC.CoqCover20.component_table
 arc-agi/ARC2_ComponentBenchmark.v	491	count_to_color_full_2x3	TABLE	TDLean.ARC.CoqCover20.component_table
@@ -76,86 +76,86 @@ arc-agi/ARC2_ComponentRules.v	56	pos_eqb_refl	DUPLICATE	ARC2_NAxisComponents.v p
 arc-agi/ARC2_ComponentRules.v	482	family_phase_total	PORTED	TDLean.ARC.CoqCover2.CR.familyPhase_facts
 arc-agi/ARC2_ComponentRules.v	486	component_families_are_N_phase	PORTED	TDLean.ARC.CoqCover2.CR.familyPhase_facts (five rfl facts)
 arc-agi/ARC2_ComponentRules.v	529	detect_component_rule_total	COVERED	TDLean.ARC.CoqCover2.CR.detectComponentRule_total (on ComponentRules.detectComponentRule)
-arc-agi/ARC2_ComponentRules.v	566	apply_count_to_color_dims	COVERED	TDLean.ARC.ComponentRules.countToColor_dims (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_ComponentRules.v	575	apply_fill_background_default_is_id	COVERED	TDLean.ARC.ComponentRules.fillBackground_zero (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_ComponentRules.v	566	apply_count_to_color_dims	PORTED	TDLean.ARC.CoqCover40.apply_count_to_color_dims (re-read: the earlier naming on ComponentRules.countToColor_dims omits apply_component_rule)
+arc-agi/ARC2_ComponentRules.v	575	apply_fill_background_default_is_id	PORTED	TDLean.ARC.CoqCover40.apply_fill_background_default_is_id (re-read: the earlier naming on ComponentRules.fillBackground_zero omits apply_component_rule)
 arc-agi/ARC2_ComponentRules.v	645	components_bounded	COVERED	TDLean.ARC.CoqCover2.CR.component_facts (from Components.extractComponentsAux_length_le)
 arc-agi/ARC2_ComponentRules.v	658	largest_in_components_total	COVERED	TDLean.ARC.CoqCover2.CR.component_facts (from ComponentRules.largest_in_components)
 arc-agi/ARC2_ComponentRules.v	668	COMPONENT_RULES_OK	COVERED	TDLean.ARC.CoqCover2.CR.component_rules_ok (from ComponentRules.countToColor_dims, fillBackground_zero, deriveFunction_recovers_demo, largest_in_components)
-arc-agi/ARC2_ComposeGrammar.v	66	arc_id_left	COVERED	TDLean.ARC.Grammar.eval_functor (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_ComposeGrammar.v	71	arc_id_right	COVERED	TDLean.ARC.Grammar.eval_functor (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_ComposeGrammar.v	76	arc_compose_assoc	COVERED	TDLean.ARC.Grammar.eval_functor (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_ComposeGrammar.v	252	compose_id_right	COVERED	TDLean.ARC.Grammar.eval_functor (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_ComposeGrammar.v	259	compose_assoc_syntactic	COVERED	TDLean.ARC.Grammar.eval_functor (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_ComposeGrammar.v	66	arc_id_left	PORTED	TDLean.ARC.CoqCover40.arc_category_laws (re-read: the earlier naming on Grammar.eval_functor is about eval of transforms, not about every GridMor)
+arc-agi/ARC2_ComposeGrammar.v	71	arc_id_right	PORTED	TDLean.ARC.CoqCover40.arc_category_laws (re-read: the earlier naming on Grammar.eval_functor is about eval of transforms, not about every GridMor)
+arc-agi/ARC2_ComposeGrammar.v	76	arc_compose_assoc	PORTED	TDLean.ARC.CoqCover40.arc_category_laws (re-read: the earlier naming on Grammar.eval_functor is about eval of transforms, not about every GridMor)
+arc-agi/ARC2_ComposeGrammar.v	252	compose_id_right	COVERED	TDLean.ARC.Grammar.eval_functor (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_ComposeGrammar.v	259	compose_assoc_syntactic	COVERED	TDLean.ARC.Grammar.eval_functor (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_ComposeGrammar.v	355	ast_to_morphism	NOT-PORTED	vacuous: (exists f, eval t = f)
 arc-agi/ARC2_ComposeGrammar.v	438	rotate_then_recolor_morphism	NOT-PORTED	vacuous: (exists f, eval t = f)
 arc-agi/ARC2_ComposeGrammar.v	442	flip_then_keep_largest_morphism	NOT-PORTED	vacuous: (exists f, eval t = f)
-arc-agi/ARC2_ComposeGrammar.v	447	three_step_simplifies	COVERED	TDLean.ARC.Grammar.all_bracketings_n3 (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_ComposeGrammar.v	460	three_bracketings_equal	COVERED	TDLean.ARC.Grammar.eval_functor (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_ComposeGrammar.v	447	three_step_simplifies	PORTED	TDLean.ARC.CoqCover40.three_step_simplifies (re-read: the earlier naming on Grammar.all_bracketings_n3 does not mention three_step)
+arc-agi/ARC2_ComposeGrammar.v	460	three_bracketings_equal	COVERED	TDLean.ARC.Grammar.eval_functor (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_ComposeGrammar.v	534	parser_semantic_correctness	NOT-PORTED	restated definition: apply_to_test := eval, proof is reflexivity
 arc-agi/ARC2_ComposeGrammar.v	539	apply_compose_split	PORTED	TDLean.ARC.CoqCover3.CG.apply_compose_split (rfl)
 arc-agi/ARC2_ComposeGrammar.v	550	COMPOSE_GRAMMAR_OK	COVERED	TDLean.ARC.CoqCover3.CG.compose_grammar_ok (from Grammar.eval_functor, normalize_preserves, all_bracketings_n3; four of the twelve atomic maps are the same placeholder id)
-arc-agi/ARC2_CompositionalBenchmark.v	345	compose_list_three	COVERED	TDLean.ARC.BenchCompositional.eval_composeList (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_CompositionalBenchmark.v	350	multi_demo_two_transforms	COVERED	TDLean.ARC.BenchCompositional.eval_composeList (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_CompositionalBenchmark.v	356	eval_compose	COVERED	TDLean.ARC.BenchCompositional.compose_laws (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CompositionalBenchmark.v	345	compose_list_three	PORTED	TDLean.ARC.CoqCover40.compose_list_three (re-read: the earlier naming on BenchCompositional.eval_composeList states only the evaluation, not the syntactic equation)
+arc-agi/ARC2_CompositionalBenchmark.v	350	multi_demo_two_transforms	PORTED	TDLean.ARC.CoqCover40.multi_demo_two_transforms (re-read: the earlier naming on BenchCompositional.eval_composeList states only the evaluation; now for every detector)
+arc-agi/ARC2_CompositionalBenchmark.v	356	eval_compose	COVERED	TDLean.ARC.BenchCompositional.compose_laws (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CompositionalBenchmark.v	388	taskC1_demo1_is_flip_h	TABLE	TDLean.ARC.CoqCover20.compositional_table
 arc-agi/ARC2_CompositionalBenchmark.v	392	taskC1_demo2_is_rotate_180	TABLE	TDLean.ARC.CoqCover20.compositional_table
-arc-agi/ARC2_CompositionalBenchmark.v	396	taskC1_compose_structure	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CompositionalBenchmark.v	396	taskC1_compose_structure	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CompositionalBenchmark.v	401	taskC1_parses	TABLE	TDLean.ARC.CoqCover20.compositional_parses
 arc-agi/ARC2_CompositionalBenchmark.v	426	taskC2_demo1_is_transpose	TABLE	TDLean.ARC.CoqCover20.compositional_table
 arc-agi/ARC2_CompositionalBenchmark.v	430	taskC2_demo2_is_flip_h	TABLE	TDLean.ARC.CoqCover20.compositional_table
-arc-agi/ARC2_CompositionalBenchmark.v	434	taskC2_compose_structure	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CompositionalBenchmark.v	434	taskC2_compose_structure	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CompositionalBenchmark.v	439	taskC2_parses	TABLE	TDLean.ARC.CoqCover20.compositional_parses
-arc-agi/ARC2_CompositionalBenchmark.v	442	taskC2_correct	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_CompositionalBenchmark.v	463	taskC3_compose_structure	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CompositionalBenchmark.v	442	taskC2_correct	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_CompositionalBenchmark.v	463	taskC3_compose_structure	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CompositionalBenchmark.v	468	taskC3_parses	TABLE	TDLean.ARC.CoqCover20.compositional_parses
 arc-agi/ARC2_CompositionalBenchmark.v	503	taskC4_demo1_is_rotate_90	TABLE	TDLean.ARC.CoqCover20.compositional_table
 arc-agi/ARC2_CompositionalBenchmark.v	507	taskC4_demo2_is_rotate_90	TABLE	TDLean.ARC.CoqCover20.compositional_table
-arc-agi/ARC2_CompositionalBenchmark.v	511	taskC4_compose_structure	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CompositionalBenchmark.v	511	taskC4_compose_structure	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CompositionalBenchmark.v	518	taskC4_parses	TABLE	TDLean.ARC.CoqCover20.compositional_parses
-arc-agi/ARC2_CompositionalBenchmark.v	521	taskC4_correct	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CompositionalBenchmark.v	521	taskC4_correct	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CompositionalBenchmark.v	525	taskC4_equals_rotate_180	PORTED	TDLean.ARC.CoqCover20.taskC4_rot90_twice (definitional; plus = rotate_180 on rectangular grids via ARC.rotate90_rotate90)
-arc-agi/ARC2_CompositionalBenchmark.v	557	taskC5_compose_structure	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CompositionalBenchmark.v	557	taskC5_compose_structure	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CompositionalBenchmark.v	564	taskC5_parses	TABLE	TDLean.ARC.CoqCover20.compositional_parses
-arc-agi/ARC2_CompositionalBenchmark.v	567	taskC5_correct	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CompositionalBenchmark.v	567	taskC5_correct	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CompositionalBenchmark.v	587	taskC6_demo1_is_flip_v	TABLE	TDLean.ARC.CoqCover20.compositional_table
 arc-agi/ARC2_CompositionalBenchmark.v	591	taskC6_demo2_is_flip_v	TABLE	TDLean.ARC.CoqCover20.compositional_table
-arc-agi/ARC2_CompositionalBenchmark.v	595	taskC6_compose_structure	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CompositionalBenchmark.v	595	taskC6_compose_structure	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CompositionalBenchmark.v	601	taskC6_parses	TABLE	TDLean.ARC.CoqCover20.compositional_parses
-arc-agi/ARC2_CompositionalBenchmark.v	604	taskC6_correct	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CompositionalBenchmark.v	604	taskC6_correct	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CompositionalBenchmark.v	624	taskC7_demo1_is_identity	TABLE	TDLean.ARC.CoqCover20.compositional_table
 arc-agi/ARC2_CompositionalBenchmark.v	628	taskC7_demo2_is_flip_h	TABLE	TDLean.ARC.CoqCover20.compositional_table
-arc-agi/ARC2_CompositionalBenchmark.v	632	taskC7_compose_structure	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CompositionalBenchmark.v	632	taskC7_compose_structure	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CompositionalBenchmark.v	637	taskC7_parses	TABLE	TDLean.ARC.CoqCover20.compositional_parses
-arc-agi/ARC2_CompositionalBenchmark.v	640	taskC7_correct	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CompositionalBenchmark.v	640	taskC7_correct	COVERED	TDLean.ARC.BenchCompositional.compositional_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CompositionalBenchmark.v	650	taskC5_associativity_concrete	COVERED	TDLean.ARC.CoqCover20.taskC5_assoc (from BenchCompositional.compose_laws)
 arc-agi/ARC2_CompositionalBenchmark.v	666	associativity_specific_grid	TABLE	TDLean.ARC.CoqCover20.compositional_table
-arc-agi/ARC2_CompositionalBenchmark.v	681	compose_id_right	COVERED	TDLean.ARC.BenchCompositional.compose_laws (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CompositionalBenchmark.v	681	compose_id_right	COVERED	TDLean.ARC.BenchCompositional.compose_laws (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CompositionalBenchmark.v	707	flip_h_squared_concrete	TABLE	TDLean.ARC.CoqCover20.compositional_table
 arc-agi/ARC2_CompositionalBenchmark.v	711	rotate_90_quad_id_concrete	TABLE	TDLean.ARC.CoqCover20.compositional_table
 arc-agi/ARC2_CorpusBenchmark.v	342	arc_007bbfb7_input_parses	TABLE	TDLean.ARC.CoqCover20.corpus_parses
-arc-agi/ARC2_CorpusBenchmark.v	346	arc_007bbfb7_input_concrete	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CorpusBenchmark.v	346	arc_007bbfb7_input_concrete	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CorpusBenchmark.v	382	taskA_parses	TABLE	TDLean.ARC.CoqCover20.corpus_parses
-arc-agi/ARC2_CorpusBenchmark.v	385	taskA_train0_detected	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CorpusBenchmark.v	385	taskA_train0_detected	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CorpusBenchmark.v	389	taskA_train1_detected	TABLE	TDLean.ARC.CoqCover20.corpus_table
 arc-agi/ARC2_CorpusBenchmark.v	393	taskA_train2_detected	TABLE	TDLean.ARC.CoqCover20.corpus_table
 arc-agi/ARC2_CorpusBenchmark.v	417	taskB_parses	TABLE	TDLean.ARC.CoqCover20.corpus_parses
-arc-agi/ARC2_CorpusBenchmark.v	420	taskB_train0_detected	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CorpusBenchmark.v	420	taskB_train0_detected	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CorpusBenchmark.v	468	taskC_parses	TABLE	TDLean.ARC.CoqCover20.corpus_parses
-arc-agi/ARC2_CorpusBenchmark.v	471	taskC_train0_detected	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CorpusBenchmark.v	471	taskC_train0_detected	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CorpusBenchmark.v	475	taskC_train1_detected	TABLE	TDLean.ARC.CoqCover20.corpus_table
 arc-agi/ARC2_CorpusBenchmark.v	479	taskC_train2_detected	TABLE	TDLean.ARC.CoqCover20.corpus_table
-arc-agi/ARC2_CorpusBenchmark.v	483	taskC_correct	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CorpusBenchmark.v	483	taskC_correct	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CorpusBenchmark.v	503	taskD_parses	TABLE	TDLean.ARC.CoqCover20.corpus_parses
-arc-agi/ARC2_CorpusBenchmark.v	506	taskD_train0_detected	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_CorpusBenchmark.v	510	taskD_correct	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CorpusBenchmark.v	506	taskD_train0_detected	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_CorpusBenchmark.v	510	taskD_correct	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CorpusBenchmark.v	531	taskE_parses	TABLE	TDLean.ARC.CoqCover20.corpus_parses
 arc-agi/ARC2_CorpusBenchmark.v	534	taskE_real_grid_parses	TABLE	TDLean.ARC.CoqCover20.corpus_table
-arc-agi/ARC2_CorpusBenchmark.v	539	taskE_correct	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CorpusBenchmark.v	539	taskE_correct	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CorpusBenchmark.v	561	taskF_parses	TABLE	TDLean.ARC.CoqCover20.corpus_parses
-arc-agi/ARC2_CorpusBenchmark.v	564	taskF_correct	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CorpusBenchmark.v	564	taskF_correct	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CorpusBenchmark.v	572	arc_007bbfb7_input_rows	TABLE	TDLean.ARC.CoqCover20.corpus_table
-arc-agi/ARC2_CorpusBenchmark.v	577	arc_007bbfb7_values_in_range	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_CorpusBenchmark.v	587	flip_h_arc_007bbfb7	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_CorpusBenchmark.v	577	arc_007bbfb7_values_in_range	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_CorpusBenchmark.v	587	flip_h_arc_007bbfb7	COVERED	TDLean.ARC.BenchCompositional.corpus_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_CorpusBenchmark.v	603	taskA_has_3_train_pairs	TABLE	TDLean.ARC.CoqCover20.corpus_table
 arc-agi/ARC2_CorpusBenchmark.v	607	taskB_has_3_train_pairs	TABLE	TDLean.ARC.CoqCover20.corpus_table
 arc-agi/ARC2_CorpusBenchmark.v	611	taskC_has_3_train_pairs	TABLE	TDLean.ARC.CoqCover20.corpus_table
@@ -166,71 +166,71 @@ arc-agi/ARC2_CorpusBenchmark.v	628	taskC_has_1_test	TABLE	TDLean.ARC.CoqCover20.
 arc-agi/ARC2_CorpusBenchmark.v	632	taskD_has_1_test	TABLE	TDLean.ARC.CoqCover20.corpus_table
 arc-agi/ARC2_FiberMorphisms.v	75	pos_eqb_refl	COVERED	TDLean.ARC.CoqCover10.posEqb_refl_eq (Lean BEq on Fin 3 x Fin 3; beq_iff_eq)
 arc-agi/ARC2_FiberMorphisms.v	78	pos_eqb_eq	COVERED	TDLean.ARC.CoqCover10.posEqb_refl_eq (Lean BEq on Fin 3 x Fin 3; beq_iff_eq)
-arc-agi/ARC2_FiberMorphisms.v	278	flip_h_flip_v_eq_rot_180	COVERED	TDLean.ARC.Fiber.d4_relations (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	283	flip_v_flip_h_eq_rot_180	COVERED	TDLean.ARC.Fiber.d4_relations (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	289	flip_h_flip_v_commute	COVERED	TDLean.ARC.Fiber.d4_relations (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	299	transpose_squared	COVERED	TDLean.ARC.Fiber.d4_relations (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	304	anti_diag_squared	COVERED	TDLean.ARC.Fiber.d4_relations (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	309	rot_90_quadrupled	COVERED	TDLean.ARC.Fiber.d4_relations (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	315	rot_90_squared_eq_rot_180	COVERED	TDLean.ARC.Fiber.d4_relations (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	321	rot_90_cubed_eq_rot_270	COVERED	TDLean.ARC.Fiber.d4_relations (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	327	rot_90_rot_270_eq_id	COVERED	TDLean.ARC.Fiber.d4_relations (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	333	rot_270_rot_90_eq_id	COVERED	TDLean.ARC.Fiber.d4_relations (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	340	transpose_conj_flip_h	COVERED	TDLean.ARC.Fiber.d4_relations (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	346	transpose_conj_flip_v	COVERED	TDLean.ARC.Fiber.d4_relations (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_FiberMorphisms.v	278	flip_h_flip_v_eq_rot_180	COVERED	TDLean.ARC.Fiber.d4_relations (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	283	flip_v_flip_h_eq_rot_180	COVERED	TDLean.ARC.Fiber.d4_relations (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	289	flip_h_flip_v_commute	COVERED	TDLean.ARC.Fiber.d4_relations (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	299	transpose_squared	COVERED	TDLean.ARC.Fiber.d4_relations (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	304	anti_diag_squared	COVERED	TDLean.ARC.Fiber.d4_relations (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	309	rot_90_quadrupled	COVERED	TDLean.ARC.Fiber.d4_relations (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	315	rot_90_squared_eq_rot_180	COVERED	TDLean.ARC.Fiber.d4_relations (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	321	rot_90_cubed_eq_rot_270	COVERED	TDLean.ARC.Fiber.d4_relations (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	327	rot_90_rot_270_eq_id	COVERED	TDLean.ARC.Fiber.d4_relations (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	333	rot_270_rot_90_eq_id	COVERED	TDLean.ARC.Fiber.d4_relations (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	340	transpose_conj_flip_h	COVERED	TDLean.ARC.Fiber.d4_relations (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	346	transpose_conj_flip_v	COVERED	TDLean.ARC.Fiber.d4_relations (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_FiberMorphisms.v	353	transpose_flip_h_non_commute	TABLE	TDLean.ARC.CoqCover10.transpose_flipH_non_commute (decide at (0,0),(0,2))
-arc-agi/ARC2_FiberMorphisms.v	371	flip_h_transpose_eq_rot_270	COVERED	TDLean.ARC.Fiber.d4_relations (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	400	fiber_flip_v_row_count	COVERED	TDLean.ARC.Fiber.rowCount_fiberOfPerm (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	404	fiber_rot_180_row_count	COVERED	TDLean.ARC.Fiber.rowCount_fiberOfPerm (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	408	fiber_transpose_row_count	COVERED	TDLean.ARC.Fiber.rowCount_fiberOfPerm (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	412	fiber_rot_90_row_count	COVERED	TDLean.ARC.Fiber.rowCount_fiberOfPerm (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	416	fiber_rot_270_row_count	COVERED	TDLean.ARC.Fiber.rowCount_fiberOfPerm (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	420	fiber_anti_diag_row_count	COVERED	TDLean.ARC.Fiber.rowCount_fiberOfPerm (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	433	fiber_flip_v_col_count	COVERED	TDLean.ARC.Fiber.d4_colCount (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	437	fiber_rot_180_col_count	COVERED	TDLean.ARC.Fiber.d4_colCount (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	441	fiber_transpose_col_count	COVERED	TDLean.ARC.Fiber.d4_colCount (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	445	fiber_rot_90_col_count	COVERED	TDLean.ARC.Fiber.d4_colCount (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	449	fiber_rot_270_col_count	COVERED	TDLean.ARC.Fiber.d4_colCount (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	453	fiber_anti_diag_col_count	COVERED	TDLean.ARC.Fiber.d4_colCount (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_FiberMorphisms.v	371	flip_h_transpose_eq_rot_270	COVERED	TDLean.ARC.Fiber.d4_relations (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	400	fiber_flip_v_row_count	COVERED	TDLean.ARC.Fiber.rowCount_fiberOfPerm (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	404	fiber_rot_180_row_count	COVERED	TDLean.ARC.Fiber.rowCount_fiberOfPerm (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	408	fiber_transpose_row_count	COVERED	TDLean.ARC.Fiber.rowCount_fiberOfPerm (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	412	fiber_rot_90_row_count	COVERED	TDLean.ARC.Fiber.rowCount_fiberOfPerm (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	416	fiber_rot_270_row_count	COVERED	TDLean.ARC.Fiber.rowCount_fiberOfPerm (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	420	fiber_anti_diag_row_count	COVERED	TDLean.ARC.Fiber.rowCount_fiberOfPerm (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	433	fiber_flip_v_col_count	COVERED	TDLean.ARC.Fiber.d4_colCount (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	437	fiber_rot_180_col_count	COVERED	TDLean.ARC.Fiber.d4_colCount (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	441	fiber_transpose_col_count	COVERED	TDLean.ARC.Fiber.d4_colCount (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	445	fiber_rot_90_col_count	COVERED	TDLean.ARC.Fiber.d4_colCount (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	449	fiber_rot_270_col_count	COVERED	TDLean.ARC.Fiber.d4_colCount (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	453	fiber_anti_diag_col_count	COVERED	TDLean.ARC.Fiber.d4_colCount (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_FiberMorphisms.v	471	fiber_flip_v_total	TABLE	TDLean.ARC.CoqCover10.fiber_totals (all eight in Fiber.d4_total)
 arc-agi/ARC2_FiberMorphisms.v	474	fiber_rot_180_total	TABLE	TDLean.ARC.CoqCover10.fiber_totals (all eight in Fiber.d4_total)
-arc-agi/ARC2_FiberMorphisms.v	477	fiber_transpose_total	COVERED	TDLean.ARC.Fiber.d4_total (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	480	fiber_rot_90_total	COVERED	TDLean.ARC.Fiber.d4_total (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_FiberMorphisms.v	477	fiber_transpose_total	COVERED	TDLean.ARC.Fiber.d4_total (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	480	fiber_rot_90_total	COVERED	TDLean.ARC.Fiber.d4_total (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_FiberMorphisms.v	483	fiber_rot_270_total	TABLE	TDLean.ARC.CoqCover10.fiber_totals (all eight in Fiber.d4_total)
 arc-agi/ARC2_FiberMorphisms.v	486	fiber_anti_diag_total	TABLE	TDLean.ARC.CoqCover10.fiber_totals (all eight in Fiber.d4_total)
 arc-agi/ARC2_FiberMorphisms.v	569	fiber_id_acts_as_identity	TABLE	TDLean.ARC.CoqCover10.fiber_id_acts
-arc-agi/ARC2_FiberMorphisms.v	580	fiber_flip_v_acts	COVERED	TDLean.ARC.Fiber.realizes (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	587	fiber_rot_180_acts	COVERED	TDLean.ARC.Fiber.realizes (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	594	fiber_transpose_acts	COVERED	TDLean.ARC.Fiber.realizes (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	601	fiber_rot_90_acts	COVERED	TDLean.ARC.Fiber.realizes (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	608	fiber_rot_270_acts	COVERED	TDLean.ARC.Fiber.realizes (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_FiberMorphisms.v	580	fiber_flip_v_acts	COVERED	TDLean.ARC.Fiber.realizes (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	587	fiber_rot_180_acts	COVERED	TDLean.ARC.Fiber.realizes (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	594	fiber_transpose_acts	COVERED	TDLean.ARC.Fiber.realizes (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	601	fiber_rot_90_acts	COVERED	TDLean.ARC.Fiber.realizes (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FiberMorphisms.v	608	fiber_rot_270_acts	COVERED	TDLean.ARC.Fiber.realizes (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_FiberMorphisms.v	622	fiber_compose_acts_double_flip	TABLE	TDLean.ARC.CoqCover10.fiber_compose_acts (all 64 pairs: fiber_compose_acts_all)
 arc-agi/ARC2_FiberMorphisms.v	627	fiber_compose_acts_flip_h_flip_v	TABLE	TDLean.ARC.CoqCover10.fiber_compose_acts (all 64 pairs: fiber_compose_acts_all)
 arc-agi/ARC2_FiberMorphisms.v	632	fiber_compose_acts_transpose_flip_h	TABLE	TDLean.ARC.CoqCover10.fiber_compose_acts (all 64 pairs: fiber_compose_acts_all)
 arc-agi/ARC2_FiberMorphisms.v	637	fiber_compose_acts_rot_90_squared	TABLE	TDLean.ARC.CoqCover10.fiber_compose_acts (all 64 pairs: fiber_compose_acts_all)
-arc-agi/ARC2_FiberMorphisms.v	669	id_ne_flip_v_action	COVERED	TDLean.ARC.Fiber.d4_faithful (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	674	id_ne_rot_180_action	COVERED	TDLean.ARC.Fiber.d4_faithful (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	679	id_ne_transpose_action	COVERED	TDLean.ARC.Fiber.d4_faithful (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	684	id_ne_rot_90_action	COVERED	TDLean.ARC.Fiber.d4_faithful (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	689	id_ne_rot_270_action	COVERED	TDLean.ARC.Fiber.d4_faithful (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	694	id_ne_anti_diag_action	COVERED	TDLean.ARC.Fiber.d4_faithful (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	699	flip_h_ne_flip_v_action	COVERED	TDLean.ARC.Fiber.d4_faithful (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	704	flip_h_ne_transpose_action	COVERED	TDLean.ARC.Fiber.d4_faithful (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	709	rot_90_ne_rot_270_action	COVERED	TDLean.ARC.Fiber.d4_faithful (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	745	rot_180_flip_h_in_d4	COVERED	TDLean.ARC.Fiber.d4_closed (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	749	rot_180_transpose_in_d4	COVERED	TDLean.ARC.Fiber.d4_closed (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FiberMorphisms.v	753	rot_90_flip_h_in_d4	COVERED	TDLean.ARC.Fiber.d4_closed (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_FiberMorphisms.v	669	id_ne_flip_v_action	PORTED	TDLean.ARC.CoqCover40.d4_actions_faithful (re-read: the earlier naming on Fiber.d4_faithful distinguishes permutation tables, not actions on test_grid; now for all 28 pairs)
+arc-agi/ARC2_FiberMorphisms.v	674	id_ne_rot_180_action	PORTED	TDLean.ARC.CoqCover40.d4_actions_faithful (re-read: the earlier naming on Fiber.d4_faithful distinguishes permutation tables, not actions on test_grid; now for all 28 pairs)
+arc-agi/ARC2_FiberMorphisms.v	679	id_ne_transpose_action	PORTED	TDLean.ARC.CoqCover40.d4_actions_faithful (re-read: the earlier naming on Fiber.d4_faithful distinguishes permutation tables, not actions on test_grid; now for all 28 pairs)
+arc-agi/ARC2_FiberMorphisms.v	684	id_ne_rot_90_action	PORTED	TDLean.ARC.CoqCover40.d4_actions_faithful (re-read: the earlier naming on Fiber.d4_faithful distinguishes permutation tables, not actions on test_grid; now for all 28 pairs)
+arc-agi/ARC2_FiberMorphisms.v	689	id_ne_rot_270_action	PORTED	TDLean.ARC.CoqCover40.d4_actions_faithful (re-read: the earlier naming on Fiber.d4_faithful distinguishes permutation tables, not actions on test_grid; now for all 28 pairs)
+arc-agi/ARC2_FiberMorphisms.v	694	id_ne_anti_diag_action	PORTED	TDLean.ARC.CoqCover40.d4_actions_faithful (re-read: the earlier naming on Fiber.d4_faithful distinguishes permutation tables, not actions on test_grid; now for all 28 pairs)
+arc-agi/ARC2_FiberMorphisms.v	699	flip_h_ne_flip_v_action	PORTED	TDLean.ARC.CoqCover40.d4_actions_faithful (re-read: the earlier naming on Fiber.d4_faithful distinguishes permutation tables, not actions on test_grid; now for all 28 pairs)
+arc-agi/ARC2_FiberMorphisms.v	704	flip_h_ne_transpose_action	PORTED	TDLean.ARC.CoqCover40.d4_actions_faithful (re-read: the earlier naming on Fiber.d4_faithful distinguishes permutation tables, not actions on test_grid; now for all 28 pairs)
+arc-agi/ARC2_FiberMorphisms.v	709	rot_90_ne_rot_270_action	PORTED	TDLean.ARC.CoqCover40.d4_actions_faithful (re-read: the earlier naming on Fiber.d4_faithful distinguishes permutation tables, not actions on test_grid; now for all 28 pairs)
+arc-agi/ARC2_FiberMorphisms.v	745	rot_180_flip_h_in_d4	PORTED	TDLean.ARC.CoqCover40.d4_products (re-read: the earlier naming on Fiber.d4_closed states only that the product lies in D4, not which element it is)
+arc-agi/ARC2_FiberMorphisms.v	749	rot_180_transpose_in_d4	PORTED	TDLean.ARC.CoqCover40.d4_products (re-read: the earlier naming on Fiber.d4_closed states only that the product lies in D4, not which element it is)
+arc-agi/ARC2_FiberMorphisms.v	753	rot_90_flip_h_in_d4	PORTED	TDLean.ARC.CoqCover40.d4_products (re-read: the earlier naming on Fiber.d4_closed states only that the product lies in D4, not which element it is)
 arc-agi/ARC2_FiberMorphisms.v	761	FIBER_MORPHISMS_OK	COVERED	TDLean.ARC.CoqCover10.fiber_morphisms_ok (faithfulness strengthened to all distinct pairs)
-arc-agi/ARC2_FullHomomorphism.v	220	serialize_demos_app	COVERED	TDLean.ARC.Homomorphism.taskMorphism_id (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_FullHomomorphism.v	220	serialize_demos_app	PORTED	TDLean.ARC.CoqCover40.serialize_demos_app (re-read: the earlier naming on Homomorphism.taskMorphism_id does not state it)
 arc-agi/ARC2_FullHomomorphism.v	224	demos_to_transforms_app	COVERED	TDLean.ARC.CoqCover10.demosToTransforms_append_lookup (List.map_append)
 arc-agi/ARC2_FullHomomorphism.v	233	demo_lookup_app_none_iff	COVERED	TDLean.ARC.CoqCover10.demosToTransforms_append_lookup (from Homomorphism.demoLookup_append_none)
-arc-agi/ARC2_FullHomomorphism.v	286	eval_multi_demo_to_transform_app	COVERED	TDLean.ARC.Homomorphism.nAxis_append (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_FullHomomorphism.v	303	n_axis_solver_strict_homomorphism	COVERED	TDLean.ARC.Homomorphism.nAxis_append (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_FullHomomorphism.v	286	eval_multi_demo_to_transform_app	COVERED	TDLean.ARC.Homomorphism.nAxis_append (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_FullHomomorphism.v	303	n_axis_solver_strict_homomorphism	COVERED	TDLean.ARC.Homomorphism.nAxis_append (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_FullHomomorphism.v	359	serialize_deserialize_row_bounded	COVERED	TDLean.ARC.CoqCover10.serialize_round_trips (from Grid.toNat_natToColorTotal)
 arc-agi/ARC2_FullHomomorphism.v	376	serialize_deserialize_grid_bounded	COVERED	TDLean.ARC.CoqCover10.serialize_round_trips (from Grid.serialize_deserialize_iff)
 arc-agi/ARC2_FullHomomorphism.v	390	deserialize_serialize_row	COVERED	TDLean.ARC.CoqCover10.serialize_round_trips (from Grid.natToColorTotal_toNat)
 arc-agi/ARC2_FullHomomorphism.v	400	deserialize_serialize_grid	COVERED	TDLean.ARC.CoqCover10.serialize_round_trips (from Grid.deserialize_serialize)
-arc-agi/ARC2_FullHomomorphism.v	428	task_morphism_concat_id	COVERED	TDLean.ARC.Homomorphism.taskMorphism_id (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_FullHomomorphism.v	428	task_morphism_concat_id	COVERED	TDLean.ARC.Homomorphism.taskMorphism_id (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_FullHomomorphism.v	475	color_homomorphism_flip_h_flip_v	TABLE	TDLean.ARC.CoqCover10.homomorphism_instances
 arc-agi/ARC2_FullHomomorphism.v	481	color_homomorphism_transpose_flip_h	TABLE	TDLean.ARC.CoqCover10.homomorphism_instances
 arc-agi/ARC2_FullHomomorphism.v	497	nat_homomorphism_flip_h_double	TABLE	TDLean.ARC.CoqCover10.homomorphism_instances (both sides are the UNflipped input: Homomorphism.two_flip_demos_cancel)
@@ -246,7 +246,7 @@ arc-agi/ARC2_FunctionDerivation.v	345	derive_seven_N_in_correct	PORTED	TDLean.AR
 arc-agi/ARC2_FunctionDerivation.v	349	derive_seven_N_out_correct	PORTED	TDLean.ARC.CoqCover1.FD.seven_projections (record projection, rfl)
 arc-agi/ARC2_FunctionDerivation.v	353	derive_seven_I_in_on_diag	PORTED	TDLean.ARC.CoqCover1.FD.seven_projections (record projection, rfl)
 arc-agi/ARC2_FunctionDerivation.v	359	derive_seven_I_out_on_diag	PORTED	TDLean.ARC.CoqCover1.FD.seven_projections (record projection, rfl)
-arc-agi/ARC2_FunctionDerivation.v	456	derive_function_self_pair_id	COVERED	TDLean.ARC.Derivation.deriveFunction_recovers_demo (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_FunctionDerivation.v	456	derive_function_self_pair_id	COVERED	TDLean.ARC.Derivation.deriveFunction_recovers_demo (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_FunctionDerivation.v	464	seven_F_in_is_concat	PORTED	TDLean.ARC.CoqCover1.FD.seven_projections (F_proj := concat)
 arc-agi/ARC2_FunctionDerivation.v	471	map_components_involution	PORTED	TDLean.ARC.CoqCover1.FD.map_components_involution
 arc-agi/ARC2_FunctionDerivation.v	492	seven_symbol_count	NOT-PORTED	vacuous: each of the nine conjuncts is (exists _ : T, x = x)
@@ -256,24 +256,24 @@ arc-agi/ARC2_FunctionDerivation.v	543	gaussian_F_conjugation	DUPLICATE	map_F_inv
 arc-agi/ARC2_FunctionDerivation.v	549	gaussian_N_conjugation	DUPLICATE	map_N_involution (same file, same statement; both named on TDLean.ARC.CoqCover1.FD.mapN_mapN)
 arc-agi/ARC2_FunctionDerivation.v	554	gaussian_I_conjugation	DUPLICATE	map_I_involution (same file, same statement; both named on TDLean.ARC.CoqCover1.FD.mapI_mapI)
 arc-agi/ARC2_FunctionDerivation.v	611	derive_rules_singleton	PORTED	TDLean.ARC.CoqCover1.FD.deriveRules_singleton
-arc-agi/ARC2_FunctionDerivation.v	670	irule_lookup_head	COVERED	TDLean.ARC.Derivation.deriveMulti_recovers_first (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_FunctionDerivation.v	670	irule_lookup_head	PORTED	TDLean.ARC.CoqCover40.demoLookup_head (re-read: irule_lookup is demoLookup; the earlier naming on Derivation.deriveMulti_recovers_first states the derived function, not the lookup)
 arc-agi/ARC2_FunctionDerivation.v	717	FUNCTION_DERIVATION_OK	PORTED	TDLean.ARC.CoqCover1.FD.function_derivation_ok (record derive_function = Derivation.deriveFunction by rfl)
 arc-agi/ARC2_GeometricBenchmark.v	339	taskG1_parses	TABLE	TDLean.ARC.CoqCover11.tasks_parse
 arc-agi/ARC2_GeometricBenchmark.v	360	taskG2_parses	TABLE	TDLean.ARC.CoqCover11.tasks_parse
-arc-agi/ARC2_GeometricBenchmark.v	363	taskG2_correct	COVERED	TDLean.ARC.GeometryBench.tasks_correct (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_GeometricBenchmark.v	363	taskG2_correct	COVERED	TDLean.ARC.GeometryBench.tasks_correct (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_GeometricBenchmark.v	381	taskG3_parses	TABLE	TDLean.ARC.CoqCover11.tasks_parse
-arc-agi/ARC2_GeometricBenchmark.v	384	taskG3_correct	COVERED	TDLean.ARC.GeometryBench.tasks_correct (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_GeometricBenchmark.v	384	taskG3_correct	COVERED	TDLean.ARC.GeometryBench.tasks_correct (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_GeometricBenchmark.v	402	taskG4_parses	TABLE	TDLean.ARC.CoqCover11.tasks_parse
-arc-agi/ARC2_GeometricBenchmark.v	405	taskG4_correct	COVERED	TDLean.ARC.GeometryBench.tasks_correct (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_GeometricBenchmark.v	405	taskG4_correct	COVERED	TDLean.ARC.GeometryBench.tasks_correct (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_GeometricBenchmark.v	428	taskG5_parses	TABLE	TDLean.ARC.CoqCover11.tasks_parse
 arc-agi/ARC2_GeometricBenchmark.v	455	taskG6_parses	TABLE	TDLean.ARC.CoqCover11.tasks_parse
-arc-agi/ARC2_GeometricBenchmark.v	458	taskG6_correct	COVERED	TDLean.ARC.GeometryBench.tasks_correct (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_GeometricBenchmark.v	458	taskG6_correct	COVERED	TDLean.ARC.GeometryBench.tasks_correct (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_GeometricBenchmark.v	481	taskG7_parses	TABLE	TDLean.ARC.CoqCover11.tasks_parse
-arc-agi/ARC2_GeometricBenchmark.v	484	taskG7_correct	COVERED	TDLean.ARC.GeometryBench.tasks_correct (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_GeometricBenchmark.v	484	taskG7_correct	COVERED	TDLean.ARC.GeometryBench.tasks_correct (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_GeometricBenchmark.v	501	taskG8_parses	TABLE	TDLean.ARC.CoqCover11.tasks_parse
-arc-agi/ARC2_GeometricBenchmark.v	520	taskG3_detects_rotate_180	COVERED	TDLean.ARC.GeometryBench.detects (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_GeometricBenchmark.v	528	taskG6_detects_rotate_90	COVERED	TDLean.ARC.GeometryBench.detects (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_GeometricBenchmark.v	532	taskG7_detects_rotate_270	COVERED	TDLean.ARC.GeometryBench.detects (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_GeometricBenchmark.v	520	taskG3_detects_rotate_180	COVERED	TDLean.ARC.GeometryBench.detects (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_GeometricBenchmark.v	528	taskG6_detects_rotate_90	COVERED	TDLean.ARC.GeometryBench.detects (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_GeometricBenchmark.v	532	taskG7_detects_rotate_270	COVERED	TDLean.ARC.GeometryBench.detects (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_GeometricBenchmark.v	556	flip_h_involution_taskG1	TABLE	TDLean.ARC.CoqCover11.bench_involutions
 arc-agi/ARC2_GeometricBenchmark.v	560	flip_v_involution_taskG2	TABLE	TDLean.ARC.CoqCover11.bench_involutions
 arc-agi/ARC2_GeometricBenchmark.v	564	rotate_180_involution_taskG3	TABLE	TDLean.ARC.CoqCover11.bench_involutions
@@ -290,7 +290,7 @@ arc-agi/ARC2_GeometricTransforms.v	266	list_rev_length	PORTED	TDLean.ARC.CoqCove
 arc-agi/ARC2_GeometricTransforms.v	329	family_phase_total	TABLE	TDLean.ARC.CoqCover11.familyPhase_table (a hand-written label table)
 arc-agi/ARC2_GeometricTransforms.v	334	geometric_families_are_N_phase	TABLE	TDLean.ARC.CoqCover11.familyPhase_table (a hand-written label table)
 arc-agi/ARC2_GeometricTransforms.v	368	detect_geometric_flip_h	PORTED	TDLean.ARC.CoqCover11.detectGeometric_flipH
-arc-agi/ARC2_GeometricTransforms.v	380	detect_flip_h_when_not_palindrome	COVERED	TDLean.ARC.Geometry.deriveFunction_flipH (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_GeometricTransforms.v	380	detect_flip_h_when_not_palindrome	PORTED	TDLean.ARC.CoqCover40.detect_flip_h_when_not_palindrome (re-read: the earlier naming on Geometry.deriveFunction_flipH is about the derived function, not the detector)
 arc-agi/ARC2_GeometricTransforms.v	440	apply_preserve_id	PORTED	TDLean.ARC.CoqCover11.applyGeometric_table
 arc-agi/ARC2_GeometricTransforms.v	444	apply_flip_h	PORTED	TDLean.ARC.CoqCover11.applyGeometric_table
 arc-agi/ARC2_GeometricTransforms.v	448	apply_flip_v	PORTED	TDLean.ARC.CoqCover11.applyGeometric_table
@@ -300,119 +300,119 @@ arc-agi/ARC2_GeometricTransforms.v	602	flip_h_is_involution	TABLE	TDLean.ARC.Coq
 arc-agi/ARC2_GeometricTransforms.v	605	flip_v_is_involution	TABLE	TDLean.ARC.CoqCover11.isInvolution_table
 arc-agi/ARC2_GeometricTransforms.v	608	rotate_180_is_involution	TABLE	TDLean.ARC.CoqCover11.isInvolution_table
 arc-agi/ARC2_GeometricTransforms.v	611	rotate_90_is_not_involution	TABLE	TDLean.ARC.CoqCover11.isInvolution_table
-arc-agi/ARC2_GeometricTransforms.v	655	flip_h_preserves_dims	COVERED	TDLean.ARC.rows_preserved (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_GeometricTransforms.v	659	flip_v_preserves_dims	COVERED	TDLean.ARC.rows_preserved (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_GeometricTransforms.v	663	rotate_180_preserves_dims	COVERED	TDLean.ARC.rows_preserved (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_GeometricTransforms.v	655	flip_h_preserves_dims	COVERED	TDLean.ARC.rows_preserved (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_GeometricTransforms.v	659	flip_v_preserves_dims	COVERED	TDLean.ARC.rows_preserved (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_GeometricTransforms.v	663	rotate_180_preserves_dims	COVERED	TDLean.ARC.rows_preserved (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_GeometricTransforms.v	671	GEOMETRIC_TRANSFORMS_OK	COVERED	TDLean.ARC.CoqCover11.geometric_transforms_ok
 arc-agi/ARC2_Grammar.v	392	atomic_transform_derives	PORTED	TDLean.ARC.CoqCover3.GR.atomic_transform_marker (the 12-way disjunction stated as: none, or some m with 1 <= m <= 11)
-arc-agi/ARC2_Grammar.v	430	rotate_90_marker_derives	COVERED	TDLean.ARC.Grammar.marker_derives (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_Grammar.v	439	identity_transform_derives	COVERED	TDLean.ARC.Grammar.marker_derives (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_Grammar.v	430	rotate_90_marker_derives	COVERED	TDLean.ARC.Grammar.marker_derives (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_Grammar.v	439	identity_transform_derives	COVERED	TDLean.ARC.Grammar.identity_transform_derives (re-read: re-pointed; the earlier naming on Grammar.marker_derives needs 1 <= m and derives a marker, not the empty word)
 arc-agi/ARC2_Grammar.v	456	steps_middle_swap	PORTED	TDLean.ARC.CoqCover3.GR.steps_middle_swap (on Grammar.Deriv/Steps)
-arc-agi/ARC2_Grammar.v	537	row_to_sentential_terminals	COVERED	TDLean.ARC.Grammar.encode_task_terminals (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_Grammar.v	537	row_to_sentential_terminals	PORTED	TDLean.ARC.CoqCover40.row_to_sentential_terminals (re-read: the earlier naming on Grammar.encode_task_terminals is about encode_task only)
 arc-agi/ARC2_Grammar.v	590	is_context_free	NOT-PORTED	vacuous: conclusion is (exists nt', nt' = nt)
 arc-agi/ARC2_IntegratedSolver.v	45	arc_id_left	DUPLICATE	arc-agi/ARC2_ComposeGrammar.v : arc_id_left (identical statement and identical arc_id/arc_compose definitions; named in TDLean.ARC.Grammar)
 arc-agi/ARC2_IntegratedSolver.v	48	arc_id_right	DUPLICATE	arc-agi/ARC2_ComposeGrammar.v : arc_id_right (identical statement and identical arc_id/arc_compose definitions; named in TDLean.ARC.Grammar)
 arc-agi/ARC2_IntegratedSolver.v	51	arc_compose_assoc	DUPLICATE	arc-agi/ARC2_ComposeGrammar.v : arc_compose_assoc (identical statement and identical arc_id/arc_compose definitions; named in TDLean.ARC.Grammar)
 arc-agi/ARC2_IntegratedSolver.v	219	demo_to_transform_total	NOT-PORTED	vacuous: "exists t, f x = t" holds for every total function f (witness f x)
 arc-agi/ARC2_IntegratedSolver.v	274	solver_total	NOT-PORTED	vacuous: "exists t, f x = t" holds for every total function f (witness f x)
-arc-agi/ARC2_IntegratedSolver.v	282	demo_lookup_head_match	COVERED	TDLean.ARC.Integrated.solver_first_demo_recovery (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_IntegratedSolver.v	293	solver_recovers_first_demo	COVERED	TDLean.ARC.Integrated.solver_first_demo_recovery (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_IntegratedSolver.v	282	demo_lookup_head_match	PORTED	TDLean.ARC.CoqCover40.demoLookup_head (re-read: the earlier naming on Integrated.solver_first_demo_recovery states the solver, not the lookup)
+arc-agi/ARC2_IntegratedSolver.v	293	solver_recovers_first_demo	COVERED	TDLean.ARC.Integrated.solver_first_demo_recovery (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_IntegratedSolver.v	394	empty_demos_identity	PORTED	TDLean.ARC.CoqCover34.IntegratedSolver.integrated_facts
 arc-agi/ARC2_IntegratedSolver.v	402	two_demo_eval	COVERED	TDLean.ARC.CoqCover34.IntegratedSolver.two_demo_eval
 arc-agi/ARC2_IntegratedSolver.v	435	transform_phase_total	PORTED	TDLean.ARC.CoqCover34.IntegratedSolver.integrated_facts
 arc-agi/ARC2_IntegratedSolver.v	439	self_demo_I_phase	PORTED	TDLean.ARC.CoqCover34.IntegratedSolver.integrated_facts
 arc-agi/ARC2_IntegratedSolver.v	471	state_output_matches_solver	PORTED	TDLean.ARC.CoqCover34.IntegratedSolver.integrated_facts
 arc-agi/ARC2_IntegratedSolver.v	479	INTEGRATED_SOLVER_OK	COVERED	TDLean.ARC.CoqCover34.IntegratedSolver.integrated_solver_ok (true; vacuous clause 1 "exists g, kleisli_solver demos test = g" dropped; the solver composes per-demo transforms, see Integrated.composition_generalization_false)
-arc-agi/ARC2_KleisliSearch.v	200	zip_rows_diag	COVERED	TDLean.ARC.Kleisli.fLaw_cell_local (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_KleisliSearch.v	208	zip_grids_diag	COVERED	TDLean.ARC.Kleisli.fLaw_cell_local (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_KleisliSearch.v	200	zip_rows_diag	PORTED	TDLean.ARC.CoqCover40.zip_rows_diag (re-read: the earlier naming on Kleisli.fLaw_cell_local does not state it; it is zipRows_map at id)
+arc-agi/ARC2_KleisliSearch.v	208	zip_grids_diag	PORTED	TDLean.ARC.CoqCover40.zip_grids_diag (re-read: the earlier naming on Kleisli.fLaw_cell_local does not state it; it is zipGrids_map at id)
 arc-agi/ARC2_KleisliSearch.v	230	F_search_empty_is_nil	COVERED	TDLean.ARC.CoqCover12.search_first_demo
 arc-agi/ARC2_KleisliSearch.v	233	apply_frule_nil_is_id	COVERED	TDLean.ARC.CoqCover12.search_first_demo
 arc-agi/ARC2_KleisliSearch.v	300	N_search_empty	COVERED	TDLean.ARC.CoqCover12.search_first_demo
-arc-agi/ARC2_KleisliSearch.v	350	I_apply_recovers_demo_match	COVERED	TDLean.ARC.Kleisli.kleisliSolver_demos (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_KleisliSearch.v	367	I_search_total_on_demos	COVERED	TDLean.ARC.Kleisli.kleisliSolver_demos (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_KleisliSearch.v	350	I_apply_recovers_demo_match	COVERED	TDLean.ARC.Kleisli.demoLookup_isSome (re-read: re-pointed; I_apply is demo lookup and I_search is the identity; Kleisli.kleisliSolver_demos assumes functional demos)
+arc-agi/ARC2_KleisliSearch.v	367	I_search_total_on_demos	COVERED	TDLean.ARC.Kleisli.demoLookup_isSome (re-read: re-pointed; I_apply is demo lookup and I_search is the identity; Kleisli.kleisliSolver_demos assumes functional demos)
 arc-agi/ARC2_KleisliSearch.v	413	solve_task_total	NOT-PORTED	vacuous: exists g, solve_task t = g holds for every total function (witness solve_task t)
 arc-agi/ARC2_KleisliSearch.v	493	F_search_uses_first_demo_only	COVERED	TDLean.ARC.CoqCover12.search_first_demo
 arc-agi/ARC2_KleisliSearch.v	498	N_search_uses_first_demo_only	COVERED	TDLean.ARC.CoqCover12.search_first_demo
 arc-agi/ARC2_MixedBenchmark.v	423	taskM1_demo1_is_count	TABLE	TDLean.ARC.CoqCover20.mixed_table
 arc-agi/ARC2_MixedBenchmark.v	427	taskM1_demo2_is_flip_h	TABLE	TDLean.ARC.CoqCover20.mixed_table
-arc-agi/ARC2_MixedBenchmark.v	431	taskM1_compose_structure	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_MixedBenchmark.v	431	taskM1_compose_structure	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_MixedBenchmark.v	436	taskM1_parses	TABLE	TDLean.ARC.CoqCover20.mixed_parses
 arc-agi/ARC2_MixedBenchmark.v	462	taskM2_demo1_is_fill	TABLE	TDLean.ARC.CoqCover20.mixed_table
 arc-agi/ARC2_MixedBenchmark.v	466	taskM2_demo2_is_rotate_180	TABLE	TDLean.ARC.CoqCover20.mixed_table
-arc-agi/ARC2_MixedBenchmark.v	470	taskM2_compose_structure	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_MixedBenchmark.v	470	taskM2_compose_structure	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_MixedBenchmark.v	476	taskM2_parses	TABLE	TDLean.ARC.CoqCover20.mixed_parses
 arc-agi/ARC2_MixedBenchmark.v	502	taskM3_demo1_is_flip_v	TABLE	TDLean.ARC.CoqCover20.mixed_table
 arc-agi/ARC2_MixedBenchmark.v	506	taskM3_demo2_is_recolor	TABLE	TDLean.ARC.CoqCover20.mixed_table
-arc-agi/ARC2_MixedBenchmark.v	510	taskM3_compose_structure	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_MixedBenchmark.v	510	taskM3_compose_structure	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_MixedBenchmark.v	516	taskM3_parses	TABLE	TDLean.ARC.CoqCover20.mixed_parses
-arc-agi/ARC2_MixedBenchmark.v	519	taskM3_correct	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_MixedBenchmark.v	519	taskM3_correct	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_MixedBenchmark.v	546	taskM4_demo1_is_transpose	TABLE	TDLean.ARC.CoqCover20.mixed_table
 arc-agi/ARC2_MixedBenchmark.v	550	taskM4_demo2_is_count	TABLE	TDLean.ARC.CoqCover20.mixed_table
-arc-agi/ARC2_MixedBenchmark.v	554	taskM4_compose_structure	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_MixedBenchmark.v	554	taskM4_compose_structure	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_MixedBenchmark.v	560	taskM4_parses	TABLE	TDLean.ARC.CoqCover20.mixed_parses
-arc-agi/ARC2_MixedBenchmark.v	563	taskM4_correct	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_MixedBenchmark.v	590	taskM5_compose_structure	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_MixedBenchmark.v	563	taskM4_correct	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_MixedBenchmark.v	590	taskM5_compose_structure	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_MixedBenchmark.v	597	taskM5_parses	TABLE	TDLean.ARC.CoqCover20.mixed_parses
-arc-agi/ARC2_MixedBenchmark.v	600	taskM5_correct	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_MixedBenchmark.v	600	taskM5_correct	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_MixedBenchmark.v	623	taskM6_demo1_is_rotate_90	TABLE	TDLean.ARC.CoqCover20.mixed_table
 arc-agi/ARC2_MixedBenchmark.v	627	taskM6_demo2_is_fill	TABLE	TDLean.ARC.CoqCover20.mixed_table
-arc-agi/ARC2_MixedBenchmark.v	631	taskM6_compose_structure	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_MixedBenchmark.v	631	taskM6_compose_structure	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_MixedBenchmark.v	637	taskM6_parses	TABLE	TDLean.ARC.CoqCover20.mixed_parses
-arc-agi/ARC2_MixedBenchmark.v	640	taskM6_correct	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_MixedBenchmark.v	640	taskM6_correct	COVERED	TDLean.ARC.BenchCompositional.mixed_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_MixedBenchmark.v	649	mixed_compose_definition	DUPLICATE	same statement as ARC2_CompositionalBenchmark.v:eval_compose (named by TDLean.ARC.BenchCompositional.compose_laws); restated in TDLean.ARC.CoqCover20.mixed_laws
 arc-agi/ARC2_MixedBenchmark.v	654	flip_h_then_count_concrete	TABLE	TDLean.ARC.CoqCover20.mixed_table
-arc-agi/ARC2_MixedBenchmark.v	665	count_invariant_under_flip_v	COVERED	TDLean.ARC.BenchCompositional.count_flip_invariant (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_MixedBenchmark.v	670	count_invariant_under_rotate_180	COVERED	TDLean.ARC.BenchCompositional.count_flip_invariant (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_MixedBenchmark.v	684	flip_v_on_1x1	COVERED	TDLean.ARC.BenchCompositional.geometric_fixes_singleton (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_MixedBenchmark.v	687	transpose_on_1x1	COVERED	TDLean.ARC.BenchCompositional.geometric_fixes_singleton (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_MixedBenchmark.v	690	rotate_180_on_1x1	COVERED	TDLean.ARC.BenchCompositional.geometric_fixes_singleton (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_MixedBenchmark.v	665	count_invariant_under_flip_v	COVERED	TDLean.ARC.BenchCompositional.count_flip_invariant (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_MixedBenchmark.v	670	count_invariant_under_rotate_180	COVERED	TDLean.ARC.BenchCompositional.count_flip_invariant (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_MixedBenchmark.v	684	flip_v_on_1x1	COVERED	TDLean.ARC.BenchCompositional.geometric_fixes_singleton (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_MixedBenchmark.v	687	transpose_on_1x1	COVERED	TDLean.ARC.BenchCompositional.geometric_fixes_singleton (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_MixedBenchmark.v	690	rotate_180_on_1x1	COVERED	TDLean.ARC.BenchCompositional.geometric_fixes_singleton (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_MixedBenchmark.v	705	mixed_id_left	DUPLICATE	same statement as ARC2_CompositionalBenchmark.v:compose_id_left (named by TDLean.ARC.BenchCompositional.compose_laws); restated in TDLean.ARC.CoqCover20.mixed_laws
 arc-agi/ARC2_MixedBenchmark.v	709	mixed_id_right	DUPLICATE	same statement as ARC2_CompositionalBenchmark.v:compose_id_right (named by TDLean.ARC.BenchCompositional.compose_laws); restated in TDLean.ARC.CoqCover20.mixed_laws
 arc-agi/ARC2_MixedBenchmark.v	714	mixed_associativity	DUPLICATE	same statement as ARC2_CompositionalBenchmark.v:compose_associativity (named by TDLean.ARC.BenchCompositional.compose_laws); restated in TDLean.ARC.CoqCover20.mixed_laws
-arc-agi/ARC2_MixedBenchmark.v	729	count_transpose_invariant_demo	COVERED	TDLean.ARC.BenchCompositional.count_transpose_demo (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_MixedBenchmark.v	735	count_flip_h_invariant_demo	COVERED	TDLean.ARC.BenchCompositional.count_flip_invariant (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_MixedBenchmark.v	729	count_transpose_invariant_demo	COVERED	TDLean.ARC.BenchCompositional.count_transpose_demo (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_MixedBenchmark.v	735	count_flip_h_invariant_demo	COVERED	TDLean.ARC.BenchCompositional.count_flip_invariant (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_NAxisComponents.v	65	pos_eqb_refl	PORTED	TDLean.ARC.CoqCover2.NC.posEqb_refl_eq
 arc-agi/ARC2_NAxisComponents.v	70	pos_eqb_eq	PORTED	TDLean.ARC.CoqCover2.NC.posEqb_refl_eq
 arc-agi/ARC2_NAxisComponents.v	152	pos_in_list_app	COVERED	TDLean.ARC.CoqCover2.NC.posInList_app_cons (on Components.posInList)
 arc-agi/ARC2_NAxisComponents.v	160	pos_in_list_cons	COVERED	TDLean.ARC.CoqCover2.NC.posInList_app_cons (on Components.posInList)
 arc-agi/ARC2_NAxisComponents.v	186	new_neighbors_le	COVERED	TDLean.ARC.CoqCover2.NC.newNeighbors_le (Components.newNeighbors, List.length_filter_le)
-arc-agi/ARC2_NAxisComponents.v	245	pos_insert_preserves	COVERED	TDLean.ARC.Components.bfs_preserves (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NAxisComponents.v	245	pos_insert_preserves	PORTED	TDLean.ARC.CoqCover40.pos_insert_preserves (re-read: the earlier naming on Components.bfs_preserves is about bfs)
 arc-agi/ARC2_NAxisComponents.v	321	flat_map_const_length	PORTED	TDLean.ARC.CoqCover2.NC.flatMap_const_length
-arc-agi/ARC2_NAxisComponents.v	330	flat_map_row_length	COVERED	TDLean.ARC.Components.allPositions_length (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_NAxisComponents.v	411	count_components_total	COVERED	TDLean.ARC.Components.components_count_bounded (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_NAxisComponents.v	415	count_components_bounded	COVERED	TDLean.ARC.Components.components_count_bounded (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NAxisComponents.v	330	flat_map_row_length	PORTED	TDLean.ARC.CoqCover40.flat_map_row_length (re-read: the earlier naming on Components.allPositions_length is the instance rs = range rows, cs = range cols; now for all lists)
+arc-agi/ARC2_NAxisComponents.v	411	count_components_total	NOT-PORTED	VACUOUS (re-read: count_components g is defined as Some (length (components g)), so the existence is definitional; the bound is Components.components_count_bounded)
+arc-agi/ARC2_NAxisComponents.v	415	count_components_bounded	COVERED	TDLean.ARC.Components.components_count_bounded (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_NAxisComponents.v	436	filter_by_color_total	PORTED	TDLean.ARC.CoqCover2.NC.arrows_total (vacuous totality: the arrow is Some of a total function)
 arc-agi/ARC2_NAxisComponents.v	446	extract_objects_total	PORTED	TDLean.ARC.CoqCover2.NC.arrows_total (vacuous totality: Some of a total function)
 arc-agi/ARC2_NAxisComponents.v	450	extract_objects_count_matches	PORTED	TDLean.ARC.CoqCover2.NC.arrows_total (length of a map)
 arc-agi/ARC2_NAxisComponents.v	489	count_delta_total	PORTED	TDLean.ARC.CoqCover2.NC.arrows_total (vacuous totality: Some of a total function)
-arc-agi/ARC2_NAxisComponents.v	531	size_invariant_refl	COVERED	TDLean.ARC.Components.nVerdict_self (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NAxisComponents.v	531	size_invariant_refl	PORTED	TDLean.ARC.CoqCover40.size_invariant_refl (re-read: the earlier naming on Components.nVerdict_self is the Boolean verdict, not the option-valued size_invariant)
 arc-agi/ARC2_NAxisComponents.v	566	n_search_components_total_when_demos	PORTED	TDLean.ARC.CoqCover2.NC.arrows_total
 arc-agi/ARC2_NAxisComponents.v	587	N_AXIS_COMPONENTS_OK	COVERED	TDLean.ARC.CoqCover2.NC.n_axis_components_ok (from Components.cellNeighbors_length, validNeighbors_le_four, seed_in_component, components_count_bounded, nVerdict_self)
 arc-agi/ARC2_NAxisFunctionDerivation.v	153	family_phase_total	PORTED	TDLean.ARC.CoqCover1.NA.familyPhase_total
 arc-agi/ARC2_NAxisFunctionDerivation.v	220	detect_family_total	COVERED	TDLean.ARC.CoqCover1.NA.detectFamily_total (on TDLean.ARC.Derivation.detectFamily)
 arc-agi/ARC2_NAxisFunctionDerivation.v	324	derive_N_rule_dims	PORTED	TDLean.ARC.CoqCover1.NA.deriveNRule9_dims (nine-field NRule ported; rfl)
 arc-agi/ARC2_NAxisFunctionDerivation.v	402	apply_N_total	PORTED	TDLean.ARC.CoqCover1.NA.applyN_total (applyN = Derivation.applyNRule by rfl)
-arc-agi/ARC2_NAxisFunctionDerivation.v	557	derive_function_self_id	COVERED	TDLean.ARC.Derivation.deriveFunctionN_recovers_demo (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_NAxisFunctionDerivation.v	564	demo_input_takes_I_path	COVERED	TDLean.ARC.Derivation.deriveFunctionN_recovers_demo (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_NAxisFunctionDerivation.v	594	N_preserve_fires_anywhere	COVERED	TDLean.ARC.Derivation.applyNRule_self (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NAxisFunctionDerivation.v	557	derive_function_self_id	COVERED	TDLean.ARC.Derivation.deriveFunctionN_recovers_demo (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_NAxisFunctionDerivation.v	564	demo_input_takes_I_path	PORTED	TDLean.ARC.CoqCover40.demo_input_takes_I_path (re-read: the earlier naming on Derivation.deriveFunctionN_recovers_demo does not mention derive_seven)
+arc-agi/ARC2_NAxisFunctionDerivation.v	594	N_preserve_fires_anywhere	PORTED	TDLean.ARC.CoqCover40.N_preserve_fires_anywhere (re-read: the earlier naming on Derivation.applyNRule_self covers only derive_N_rule g g; now every rule of the Preserve family)
 arc-agi/ARC2_NAxisFunctionDerivation.v	608	three_one_three	NOT-PORTED	literal arithmetic 3+1+3 = 7 with seven_count := 7; kept only as a conjunct of TDLean.ARC.CoqCover1.NA.n_axis_function_derivation_ok
 arc-agi/ARC2_NAxisFunctionDerivation.v	612	seven_slots_well_formed	PORTED	TDLean.ARC.CoqCover1.NA.seven_slots (record projections, rfl)
 arc-agi/ARC2_NAxisFunctionDerivation.v	629	map_has_three_components	PORTED	TDLean.ARC.CoqCover1.NA.seven_slots (record projections, rfl)
 arc-agi/ARC2_NAxisFunctionDerivation.v	647	family_classification_deterministic	DUPLICATE	detect_family_total (same file, proof is exact detect_family_total; both named on TDLean.ARC.CoqCover1.NA.detectFamily_total)
 arc-agi/ARC2_NAxisFunctionDerivation.v	659	family_phase_is_triadic	PORTED	TDLean.ARC.CoqCover1.NA.familyPhase_triadic
-arc-agi/ARC2_NAxisFunctionDerivation.v	668	self_pair_is_I_phase	COVERED	TDLean.ARC.Derivation.detectFamily_self (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NAxisFunctionDerivation.v	668	self_pair_is_I_phase	COVERED	TDLean.ARC.CoqCover1.NA.n_axis_function_derivation_ok (re-read: re-pointed to its conjunct familyPhase (detectFamily g g) = I; Derivation.detectFamily_self lacks family_phase)
 arc-agi/ARC2_NAxisFunctionDerivation.v	678	N_AXIS_FUNCTION_DERIVATION_OK	COVERED	TDLean.ARC.CoqCover1.NA.n_axis_function_derivation_ok (from Derivation.detectFamily_self, applyNRule_self, deriveFunctionN_recovers_demo, self_demo_applies)
 arc-agi/ARC2_NegativeBenchmark.v	339	taskN1_parse_fails	TABLE	TDLean.ARC.CoqCover20.negative_parse_fails
 arc-agi/ARC2_NegativeBenchmark.v	355	taskN2_parse_fails	TABLE	TDLean.ARC.CoqCover20.negative_parse_fails
-arc-agi/ARC2_NegativeBenchmark.v	358	taskN2_solve_empty	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NegativeBenchmark.v	358	taskN2_solve_empty	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_NegativeBenchmark.v	371	taskN3_parse_fails	TABLE	TDLean.ARC.CoqCover20.negative_parse_fails
-arc-agi/ARC2_NegativeBenchmark.v	374	taskN3_solve_empty	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NegativeBenchmark.v	374	taskN3_solve_empty	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_NegativeBenchmark.v	395	taskN4_no_demos_means_identity	TABLE	TDLean.ARC.CoqCover20.negative_table
 arc-agi/ARC2_NegativeBenchmark.v	399	taskN4_parses	TABLE	TDLean.ARC.CoqCover20.negative_parses
-arc-agi/ARC2_NegativeBenchmark.v	402	taskN4_correct	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_NegativeBenchmark.v	426	taskN5_demo_falls_back_to_identity	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NegativeBenchmark.v	402	taskN4_correct	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_NegativeBenchmark.v	426	taskN5_demo_falls_back_to_identity	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_NegativeBenchmark.v	430	taskN5_parses	TABLE	TDLean.ARC.CoqCover20.negative_parses
-arc-agi/ARC2_NegativeBenchmark.v	433	taskN5_correct	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NegativeBenchmark.v	433	taskN5_correct	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_NegativeBenchmark.v	451	taskN6_parses	TABLE	TDLean.ARC.CoqCover20.negative_parses
 arc-agi/ARC2_NegativeBenchmark.v	489	taskN7_demo1_is_flip_h	TABLE	TDLean.ARC.CoqCover20.negative_table
 arc-agi/ARC2_NegativeBenchmark.v	493	taskN7_demo2_is_rotate_180	TABLE	TDLean.ARC.CoqCover20.negative_table
@@ -420,27 +420,27 @@ arc-agi/ARC2_NegativeBenchmark.v	502	taskN7_parses	TABLE	TDLean.ARC.CoqCover20.n
 arc-agi/ARC2_NegativeBenchmark.v	524	taskN8_compose_structure	TABLE	TDLean.ARC.CoqCover20.negative_table
 arc-agi/ARC2_NegativeBenchmark.v	530	taskN8_compose_evaluates_to_identity	COVERED	TDLean.ARC.CoqCover20.negative_general (definitional; instance of BenchCompositional.compose_laws)
 arc-agi/ARC2_NegativeBenchmark.v	534	taskN8_parses	TABLE	TDLean.ARC.CoqCover20.negative_parses
-arc-agi/ARC2_NegativeBenchmark.v	537	taskN8_correct	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NegativeBenchmark.v	537	taskN8_correct	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_NegativeBenchmark.v	552	taskN9_parses	TABLE	TDLean.ARC.CoqCover20.negative_parses
-arc-agi/ARC2_NegativeBenchmark.v	555	taskN9_correct	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NegativeBenchmark.v	555	taskN9_correct	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_NegativeBenchmark.v	572	taskN10_parses	TABLE	TDLean.ARC.CoqCover20.negative_parses
-arc-agi/ARC2_NegativeBenchmark.v	575	taskN10_correct	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NegativeBenchmark.v	575	taskN10_correct	COVERED	TDLean.ARC.Bench.negative_benchmark_ok (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_NegativeBenchmark.v	583	detector_total	NOT-PORTED	vacuous: states exists y, f x = y, true of every total function (noted in TDLean.ARC.Bench header)
 arc-agi/ARC2_NegativeBenchmark.v	588	detector_unknown_to_identity	TABLE	TDLean.ARC.CoqCover20.negative_table
 arc-agi/ARC2_NegativeBenchmark.v	593	multi_demo_total	NOT-PORTED	vacuous: states exists y, f x = y, true of every total function (noted in TDLean.ARC.Bench header)
-arc-agi/ARC2_NegativeBenchmark.v	598	multi_demo_empty	COVERED	TDLean.ARC.Bench.no_demos (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NegativeBenchmark.v	598	multi_demo_empty	PORTED	TDLean.ARC.CoqCover40.multi_demo_empty (re-read: the earlier naming on Bench.no_demos assumes plan [] = id as a hypothesis)
 arc-agi/ARC2_NegativeBenchmark.v	603	multi_demo_singleton	PORTED	TDLean.ARC.CoqCover20.negative_general
 arc-agi/ARC2_NegativeBenchmark.v	608	eval_identity_is_identity	PORTED	TDLean.ARC.CoqCover20.negative_general
 arc-agi/ARC2_NegativeBenchmark.v	613	eval_total	NOT-PORTED	vacuous: states exists y, f x = y, true of every total function (noted in TDLean.ARC.Bench header)
 arc-agi/ARC2_NegativeBenchmark.v	618	kleisli_full_total	NOT-PORTED	vacuous: states exists y, f x = y, true of every total function (noted in TDLean.ARC.Bench header)
 arc-agi/ARC2_NegativeBenchmark.v	623	solve_raw_task_total	NOT-PORTED	vacuous: states exists y, f x = y, true of every total function (noted in TDLean.ARC.Bench header)
-arc-agi/ARC2_NegativeBenchmark.v	638	parse_grid_empty	COVERED	TDLean.ARC.Bench.parseGrid_eq (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NegativeBenchmark.v	638	parse_grid_empty	COVERED	TDLean.ARC.Bench.parseGrid_eq (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_NegativeBenchmark.v	643	identity_preserves_arbitrary_grid	TABLE	TDLean.ARC.CoqCover20.negative_table
 arc-agi/ARC2_NegativeBenchmark.v	653	kleisli_color_full_total	NOT-PORTED	vacuous: states exists y, f x = y, true of every total function (noted in TDLean.ARC.Bench header)
-arc-agi/ARC2_NegativeBenchmark.v	668	bind_no_demos_concrete	COVERED	TDLean.ARC.Bench.no_demos (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_NegativeBenchmark.v	668	bind_no_demos_concrete	COVERED	TDLean.ARC.Bench.no_demos (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_PerformanceBenchmark.v	278	transpose_squared_cost_5	TABLE	TDLean.ARC.CoqCover20.transpose_cost_bound
 arc-agi/ARC2_PerformanceBenchmark.v	285	transpose_squared_cost_factors	PORTED	TDLean.ARC.CoqCover20.transpose_cost_bound (the "cost bound" is the literal polynomial n*m*n*m; no cost model)
-arc-agi/ARC2_PerformanceBenchmark.v	297	PERFORMANCE_BENCHMARK_OK	COVERED	TDLean.ARC.Bench.shifted_transpose_transpose (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_PerformanceBenchmark.v	297	PERFORMANCE_BENCHMARK_OK	PORTED	TDLean.ARC.CoqCover40.performance_benchmark_ok (re-read: the earlier naming on Bench.shifted_transpose_transpose covers conjuncts 1-4 only; all 13 conjuncts now)
 arc-agi/ARC2_SolverSoundness.v	69	arc_id_left	DUPLICATE	arc-agi/ARC2_ComposeGrammar.v : arc_id_left (identical statement and identical arc_id/arc_compose definitions; named in TDLean.ARC.Grammar)
 arc-agi/ARC2_SolverSoundness.v	72	arc_id_right	DUPLICATE	arc-agi/ARC2_ComposeGrammar.v : arc_id_right (identical statement and identical arc_id/arc_compose definitions; named in TDLean.ARC.Grammar)
 arc-agi/ARC2_SolverSoundness.v	75	arc_compose_assoc	DUPLICATE	arc-agi/ARC2_ComposeGrammar.v : arc_compose_assoc (identical statement and identical arc_id/arc_compose definitions; named in TDLean.ARC.Grammar)
@@ -448,18 +448,18 @@ arc-agi/ARC2_SolverSoundness.v	224	demos_consistent_empty	PORTED	TDLean.ARC.CoqC
 arc-agi/ARC2_SolverSoundness.v	228	demos_consistent_cons	PORTED	TDLean.ARC.CoqCover34.SolverSoundness.demos_consistent_facts
 arc-agi/ARC2_SolverSoundness.v	235	identity_consistent_self	PORTED	TDLean.ARC.CoqCover34.SolverSoundness.demos_consistent_facts
 arc-agi/ARC2_SolverSoundness.v	302	grid_eqb_true_eq	COVERED	TDLean.ARC.CoqCover34.SolverSoundness.eqb_true_eq
-arc-agi/ARC2_SolverSoundness.v	343	detect_correct_flip_h	COVERED	TDLean.ARC.Soundness.detection_is_sound (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SolverSoundness.v	360	detect_correct_flip_v	COVERED	TDLean.ARC.Soundness.detection_is_sound (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SolverSoundness.v	377	detect_correct_rotate_180	COVERED	TDLean.ARC.Soundness.detection_is_sound (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SolverSoundness.v	394	detect_correct_transpose	COVERED	TDLean.ARC.Soundness.detection_is_sound (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SolverSoundness.v	411	detect_correct_rotate_90	COVERED	TDLean.ARC.Soundness.detection_is_sound (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SolverSoundness.v	428	detect_correct_rotate_270	COVERED	TDLean.ARC.Soundness.detection_is_sound (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SolverSoundness.v	445	detect_correct_count_to_color	COVERED	TDLean.ARC.Soundness.detection_is_sound (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SolverSoundness.v	553	demo_to_transform_consistent	COVERED	TDLean.ARC.Soundness.detection_is_sound (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SolverSoundness.v	573	solve_single_recovers_demo	COVERED	TDLean.ARC.Soundness.detection_is_sound (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_SolverSoundness.v	343	detect_correct_flip_h	COVERED	TDLean.ARC.Soundness.detection_is_sound (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SolverSoundness.v	360	detect_correct_flip_v	COVERED	TDLean.ARC.Soundness.detection_is_sound (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SolverSoundness.v	377	detect_correct_rotate_180	COVERED	TDLean.ARC.Soundness.detection_is_sound (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SolverSoundness.v	394	detect_correct_transpose	COVERED	TDLean.ARC.Soundness.detection_is_sound (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SolverSoundness.v	411	detect_correct_rotate_90	COVERED	TDLean.ARC.Soundness.detection_is_sound (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SolverSoundness.v	428	detect_correct_rotate_270	COVERED	TDLean.ARC.Soundness.detection_is_sound (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SolverSoundness.v	445	detect_correct_count_to_color	COVERED	TDLean.ARC.Soundness.detection_is_sound (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SolverSoundness.v	553	demo_to_transform_consistent	COVERED	TDLean.ARC.Soundness.detection_is_sound (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SolverSoundness.v	573	solve_single_recovers_demo	COVERED	TDLean.ARC.Soundness.detection_is_sound (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_SolverSoundness.v	607	family_eqb_true_eq	COVERED	TDLean.ARC.CoqCover34.SolverSoundness.eqb_true_eq
 arc-agi/ARC2_SolverSoundness.v	646	consensus_picks_family	PORTED	TDLean.ARC.CoqCover34.SolverSoundness.consensus_picks_family
-arc-agi/ARC2_SolverSoundness.v	689	detect_left_inverse_preserve	COVERED	TDLean.ARC.Soundness.self_and_flipH (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_SolverSoundness.v	689	detect_left_inverse_preserve	PORTED	TDLean.ARC.CoqCover40.detect_left_inverse_preserve (re-read: the earlier naming on Soundness.self_and_flipH states demoToTransform (g, g) = identity, the image of identity, preserve and unknown alike)
 arc-agi/ARC2_SolverSoundness.v	695	family_to_transform_preserve	PORTED	TDLean.ARC.CoqCover34.SolverSoundness.consensus_picks_family
 arc-agi/ARC2_SolverSoundness.v	742	solver_demo_recovery_implies_consistency	COVERED	TDLean.ARC.CoqCover34.SolverSoundness.solver_demo_recovery_implies_consistency
 arc-agi/ARC2_SoundnessLifting.v	91	nat_to_color_total_round_trip	COVERED	TDLean.ARC.CoqCover33.round_trips
@@ -468,26 +468,26 @@ arc-agi/ARC2_SoundnessLifting.v	137	deserialize_serialize_grid	COVERED	TDLean.AR
 arc-agi/ARC2_SoundnessLifting.v	251	nat_consistent_identity_self	COVERED	TDLean.ARC.CoqCover33.consistency_defs
 arc-agi/ARC2_SoundnessLifting.v	255	nat_consistent_flip_h_self	COVERED	TDLean.ARC.CoqCover33.consistency_defs
 arc-agi/ARC2_SoundnessLifting.v	259	nat_consistent_compose	COVERED	TDLean.ARC.CoqCover33.consistency_defs
-arc-agi/ARC2_SoundnessLifting.v	289	nat_to_color_consistency	COVERED	TDLean.ARC.Lifting.color_consistent_iff_nat_consistent (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SoundnessLifting.v	298	color_to_nat_consistency	COVERED	TDLean.ARC.Lifting.color_consistent_iff_nat_consistent (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SoundnessLifting.v	363	identity_demo_soundness	COVERED	TDLean.ARC.Lifting.kleisliColor_eq (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_SoundnessLifting.v	289	nat_to_color_consistency	COVERED	TDLean.ARC.Lifting.color_consistent_iff_nat_consistent (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SoundnessLifting.v	298	color_to_nat_consistency	COVERED	TDLean.ARC.Lifting.color_consistent_iff_nat_consistent (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SoundnessLifting.v	363	identity_demo_soundness	COVERED	TDLean.ARC.Lifting.kleisliColor_eq (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_SoundnessLifting.v	377	transform_consistent_demo_recovery	COVERED	TDLean.ARC.CoqCover33.transform_consistent_demo_recovery
 arc-agi/ARC2_SoundnessLifting.v	396	transform_solver_sound	COVERED	TDLean.ARC.CoqCover33.consistency_defs
-arc-agi/ARC2_SoundnessLifting.v	412	bind_transform_solver_color_consistent	COVERED	TDLean.ARC.Lifting.bind_transform_exact (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SoundnessLifting.v	427	identity_color_soundness	COVERED	TDLean.ARC.Lifting.bind_transform_exact (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SoundnessLifting.v	435	flip_h_color_soundness	COVERED	TDLean.ARC.Lifting.bind_transform_exact (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SoundnessLifting.v	443	flip_v_color_soundness	COVERED	TDLean.ARC.Lifting.bind_transform_exact (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SoundnessLifting.v	451	rotate_180_color_soundness	COVERED	TDLean.ARC.Lifting.bind_transform_exact (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SoundnessLifting.v	459	transpose_color_soundness	COVERED	TDLean.ARC.Lifting.bind_transform_exact (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_SoundnessLifting.v	412	bind_transform_solver_color_consistent	COVERED	TDLean.ARC.Lifting.bind_transform_exact (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SoundnessLifting.v	427	identity_color_soundness	COVERED	TDLean.ARC.Lifting.bind_transform_exact (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SoundnessLifting.v	435	flip_h_color_soundness	COVERED	TDLean.ARC.Lifting.bind_transform_exact (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SoundnessLifting.v	443	flip_v_color_soundness	COVERED	TDLean.ARC.Lifting.bind_transform_exact (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SoundnessLifting.v	451	rotate_180_color_soundness	COVERED	TDLean.ARC.Lifting.bind_transform_exact (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SoundnessLifting.v	459	transpose_color_soundness	COVERED	TDLean.ARC.Lifting.bind_transform_exact (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_SoundnessLifting.v	475	compose_consistency	COVERED	TDLean.ARC.CoqCover33.consistency_defs
-arc-agi/ARC2_SoundnessLifting.v	484	bind_transform_solver_compose	COVERED	TDLean.ARC.Lifting.bind_transform_exact (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SoundnessLifting.v	580	concrete_flip_h_soundness	COVERED	TDLean.ARC.Lifting.concrete_checks (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SoundnessLifting.v	585	concrete_flip_v_soundness	COVERED	TDLean.ARC.Lifting.concrete_checks (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SoundnessLifting.v	591	concrete_rotate_180_soundness	COVERED	TDLean.ARC.Lifting.concrete_checks (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SoundnessLifting.v	597	concrete_transpose_soundness	COVERED	TDLean.ARC.Lifting.concrete_checks (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SoundnessLifting.v	603	concrete_compose_soundness	COVERED	TDLean.ARC.Lifting.concrete_checks (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SoundnessLifting.v	645	demo_lookup_soundness_recovery	COVERED	TDLean.ARC.Lifting.kleisliColor_eq (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_SoundnessLifting.v	651	bind_demo_lookup_consistent_with_demo	COVERED	TDLean.ARC.Lifting.soundness_lifts_general (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_SoundnessLifting.v	484	bind_transform_solver_compose	COVERED	TDLean.ARC.Lifting.bind_transform_exact (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SoundnessLifting.v	580	concrete_flip_h_soundness	COVERED	TDLean.ARC.Lifting.concrete_checks (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SoundnessLifting.v	585	concrete_flip_v_soundness	COVERED	TDLean.ARC.Lifting.concrete_checks (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SoundnessLifting.v	591	concrete_rotate_180_soundness	COVERED	TDLean.ARC.Lifting.concrete_checks (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SoundnessLifting.v	597	concrete_transpose_soundness	COVERED	TDLean.ARC.Lifting.concrete_checks (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SoundnessLifting.v	603	concrete_compose_soundness	COVERED	TDLean.ARC.Lifting.concrete_checks (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SoundnessLifting.v	645	demo_lookup_soundness_recovery	COVERED	TDLean.ARC.Lifting.kleisliColor_eq (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_SoundnessLifting.v	651	bind_demo_lookup_consistent_with_demo	COVERED	TDLean.ARC.Lifting.soundness_lifts_general (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_SoundnessLifting.v	666	SOUNDNESS_LIFTING_OK	COVERED	TDLean.ARC.CoqCover33.soundness_lifting_ok
 arc-agi/ARC2_TaskCategory.v	137	deserialize_serialize_row	COVERED	TDLean.ARC.CoqCover31.deserialize_serialize_row_grid
 arc-agi/ARC2_TaskCategory.v	147	deserialize_serialize_grid	COVERED	TDLean.ARC.CoqCover31.deserialize_serialize_row_grid
@@ -528,7 +528,7 @@ arc-agi/ARC2_TaskCategory.v	667	d4_orbit_transpose	TABLE	TDLean.ARC.CoqCover31.t
 arc-agi/ARC2_TaskCategory.v	676	d4_orbit_distinctness_flip_h_flip_v	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
 arc-agi/ARC2_TaskConcat.v	130	deserialize_serialize_row	COVERED	TDLean.ARC.CoqCover32.deserialize_serialize_row_grid
 arc-agi/ARC2_TaskConcat.v	140	deserialize_serialize_grid	COVERED	TDLean.ARC.CoqCover32.deserialize_serialize_row_grid
-arc-agi/ARC2_TaskConcat.v	302	task_concat_associativity	COVERED	TDLean.ARC.TaskCategory.concat_monoid (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_TaskConcat.v	302	task_concat_associativity	COVERED	TDLean.ARC.TaskCategory.concat_monoid (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_TaskConcat.v	333	flip_h_double_demo_count	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
 arc-agi/ARC2_TaskConcat.v	341	flip_h_double_acts_as_identity_on_2x2	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
 arc-agi/ARC2_TaskConcat.v	347	id_concat_flip_h	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
@@ -536,48 +536,48 @@ arc-agi/ARC2_TaskConcat.v	352	flip_h_concat_id	PORTED	TDLean.ARC.CoqCover32.conc
 arc-agi/ARC2_TaskConcat.v	358	flip_combo_associativity	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
 arc-agi/ARC2_TaskConcat.v	425	n_axis_flip_h_double_concrete	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
 arc-agi/ARC2_TaskConcat.v	437	n_axis_flip_h_flip_v_concrete	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
-arc-agi/ARC2_TaskConcat.v	442	n_axis_flip_h_flip_v_factors	COVERED	TDLean.ARC.TaskCategory.nAxis_append (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_TaskConcat.v	442	n_axis_flip_h_flip_v_factors	PORTED	TDLean.ARC.CoqCover40.task_concat_instances (re-read: the general law TaskCategory.nAxis_append gives these only after a commutation step; now evaluated as stated)
 arc-agi/ARC2_TaskConcat.v	452	n_axis_transpose_flip_h_concrete	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
-arc-agi/ARC2_TaskConcat.v	457	n_axis_transpose_flip_h_factors	COVERED	TDLean.ARC.TaskCategory.nAxis_append (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_TaskConcat.v	457	n_axis_transpose_flip_h_factors	PORTED	TDLean.ARC.CoqCover40.task_concat_instances (re-read: the general law TaskCategory.nAxis_append gives these only after a commutation step; now evaluated as stated)
 arc-agi/ARC2_TaskConcat.v	465	n_axis_flip_h_transpose_concrete	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
 arc-agi/ARC2_TaskConcat.v	547	full_solver_agrees_n_axis_flip_h_flip_v	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
 arc-agi/ARC2_TaskConcat.v	552	full_solver_agrees_n_axis_transpose_flip_h	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
-arc-agi/ARC2_TaskConcat.v	564	task_morphism_concat_factors_flip_h_double	COVERED	TDLean.ARC.TaskCategory.taskMorphism_append_of_no_lookup (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_TaskConcat.v	564	task_morphism_concat_factors_flip_h_double	PORTED	TDLean.ARC.CoqCover40.task_concat_instances (re-read: the earlier naming on TaskCategory.taskMorphism_append_of_no_lookup needs lookup hypotheses; now evaluated as stated)
 arc-agi/ARC2_TaskConcat.v	570	task_morphism_concat_factors_flip_h_flip_v	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
 arc-agi/ARC2_TaskConcat.v	582	task_morphism_concat_factors_transpose_double	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
 arc-agi/ARC2_TaskConcat.v	595	flip_h_concat_squared_is_id_on_2x2	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
 arc-agi/ARC2_TaskConcat.v	600	flip_v_concat_squared_is_id_on_2x2	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
 arc-agi/ARC2_TaskConcat.v	605	rotate_180_concat_squared_is_id_on_2x2	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
 arc-agi/ARC2_TaskConcat.v	610	transpose_concat_squared_is_id_on_2x2	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
-arc-agi/ARC2_TaskConcat.v	622	flip_h_concat_flip_v_is_rotate_180	COVERED	TDLean.ARC.TaskCategory.taskConcat_concrete (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_TaskConcat.v	622	flip_h_concat_flip_v_is_rotate_180	COVERED	TDLean.ARC.TaskCategory.taskConcat_concrete (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_TaskConcat.v	627	flip_v_concat_flip_h_is_rotate_180	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
 arc-agi/ARC2_TaskConcat.v	634	flip_h_flip_v_commute_under_concat	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
-arc-agi/ARC2_TaskConcat.v	640	flip_h_transpose_dont_commute_under_concat	COVERED	TDLean.ARC.TaskCategory.taskConcat_concrete (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_TaskConcat.v	640	flip_h_transpose_dont_commute_under_concat	PORTED	TDLean.ARC.CoqCover40.task_concat_instances (re-read: the earlier naming on TaskCategory.taskConcat_concrete states it for nAxis, not task_morphism)
 arc-agi/ARC2_TaskConcat.v	654	triple_concat_left	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
 arc-agi/ARC2_TaskConcat.v	673	task_concat_power_zero	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
 arc-agi/ARC2_TaskConcat.v	677	task_concat_power_one	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
 arc-agi/ARC2_TaskConcat.v	682	flip_h_power_two_concat_is_id	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
 arc-agi/ARC2_TaskConcat.v	687	transpose_power_two_concat_is_id	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
-arc-agi/ARC2_TaskConcat.v	696	demo_count_concat	COVERED	TDLean.ARC.TaskCategory.concat_monoid (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_TaskConcat.v	696	demo_count_concat	COVERED	TDLean.ARC.TaskCategory.concat_monoid (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_TaskConcat.v	700	demo_count_concat_id_left	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
 arc-agi/ARC2_TaskConcat.v	706	demo_count_concat_id_right	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
 arc-agi/ARC2_TaskReader.v	87	color10_eqb_refl	DUPLICATE	ARC2_ColorGrammar.v color10_eqb_refl (same definition and statement; TDLean.ARC.CoqCover3.color10Eqb_spec)
-arc-agi/ARC2_TaskReader.v	159	is_color_nat_iff	COVERED	TDLean.ARC.Reader.natToColor_isSome (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TaskReader.v	184	parse_row_empty	COVERED	TDLean.ARC.Reader.parseRow_eq_some_iff (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TaskReader.v	188	parse_row_singleton	COVERED	TDLean.ARC.Reader.parseGrid_isSome_iff (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TaskReader.v	197	parse_row_some	COVERED	TDLean.ARC.Reader.parseGrid_isSome_iff (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TaskReader.v	229	parse_row_none_means_bad	COVERED	TDLean.ARC.Reader.parseGrid_isSome_iff (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TaskReader.v	246	parse_row_length	COVERED	TDLean.ARC.Reader.parseRow_eq_some_iff (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TaskReader.v	273	parse_grid_empty	COVERED	TDLean.ARC.Reader.parseGrid_eq_some_iff (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TaskReader.v	276	parse_grid_length	COVERED	TDLean.ARC.Reader.parseGrid_eq_some_iff (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TaskReader.v	289	parse_grid_row_lengths	COVERED	TDLean.ARC.Reader.parseGrid_eq_some_iff (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TaskReader.v	448	valid_demo_parses	COVERED	TDLean.ARC.Reader.parseTask_isSome_iff (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_TaskReader.v	159	is_color_nat_iff	COVERED	TDLean.ARC.Reader.natToColor_isSome (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TaskReader.v	184	parse_row_empty	COVERED	TDLean.ARC.Reader.parseRow_eq_some_iff (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TaskReader.v	188	parse_row_singleton	PORTED	TDLean.ARC.CoqCover40.parse_row_facts (re-read: the earlier naming on Reader.parseGrid_isSome_iff is about parse_grid; now parse_row isSome iff all entries < 10)
+arc-agi/ARC2_TaskReader.v	197	parse_row_some	PORTED	TDLean.ARC.CoqCover40.parse_row_facts (re-read: the earlier naming on Reader.parseGrid_isSome_iff is about parse_grid; now parse_row isSome iff all entries < 10)
+arc-agi/ARC2_TaskReader.v	229	parse_row_none_means_bad	PORTED	TDLean.ARC.CoqCover40.parse_row_facts (re-read: the earlier naming on Reader.parseGrid_isSome_iff is about parse_grid; now parse_row isSome iff all entries < 10)
+arc-agi/ARC2_TaskReader.v	246	parse_row_length	COVERED	TDLean.ARC.Reader.parseRow_eq_some_iff (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TaskReader.v	273	parse_grid_empty	COVERED	TDLean.ARC.Reader.parseGrid_eq_some_iff (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TaskReader.v	276	parse_grid_length	COVERED	TDLean.ARC.Reader.parseGrid_eq_some_iff (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TaskReader.v	289	parse_grid_row_lengths	COVERED	TDLean.ARC.Reader.parseGrid_eq_some_iff (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TaskReader.v	448	valid_demo_parses	PORTED	TDLean.ARC.CoqCover40.valid_demo_parses (re-read: the earlier naming on Reader.parseTask_isSome_iff is about whole tasks)
 arc-agi/ARC2_TaskReader.v	508	grid_derives_check_total	NOT-PORTED	vacuous: grid_derives_check := fun _ => true (no grammar consulted; see TDLean.ARC.Reader header); restated as a conjunct of TDLean.ARC.CoqCover3.TR.task_reader_ok
 arc-agi/ARC2_TaskReader.v	516	demo_derives_check_total	NOT-PORTED	vacuous: conjunction of two copies of the constant-true grid_derives_check
 arc-agi/ARC2_TaskReader.v	527	task_derives_check_total	NOT-PORTED	vacuous: forallb of the constant-true check
 arc-agi/ARC2_TaskReader.v	572	identity_solver_returns_input	COVERED	TDLean.ARC.CoqCover3.TR.task_reader_ok (general statement; the earlier ORACLE naming on Reader.example_run covered only one concrete task)
 arc-agi/ARC2_TaskReader.v	576	run_task_identity	COVERED	TDLean.ARC.CoqCover3.TR.task_reader_ok (general statement; the earlier ORACLE naming on Reader.example_run covered only one concrete task)
-arc-agi/ARC2_TaskReader.v	649	example_run_identity	COVERED	TDLean.ARC.Reader.example_run (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_TaskReader.v	649	example_run_identity	COVERED	TDLean.ARC.Reader.example_run (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_TaskReader.v	668	TASK_READER_OK	COVERED	TDLean.ARC.CoqCover3.TR.task_reader_ok (from Reader.natToColor_eq_some, natToColor_isSome, parseRow_eq_some_iff, parseGrid_eq_some_iff, parseGrid_isSome_iff, parseTask_isSome_iff, parse_then_run)
 arc-agi/ARC2_TaskRunner.v	217	nat_to_color_total_in_range	PORTED	TDLean.ARC.CoqCover3.RN.serialisation_facts
 arc-agi/ARC2_TaskRunner.v	223	nat_to_color_total_round_trip	COVERED	TDLean.ARC.CoqCover3.RN.serialisation_facts (Grid.natToColorTotal_toNat)
@@ -604,11 +604,11 @@ arc-agi/ARC2_TriadicCategory.v	120	arc_id_left	COVERED	TDLean.ARC.CoqCover12.arc
 arc-agi/ARC2_TriadicCategory.v	126	arc_id_right	COVERED	TDLean.ARC.CoqCover12.arc_category_laws
 arc-agi/ARC2_TriadicCategory.v	132	arc_compose_assoc	COVERED	TDLean.ARC.CoqCover12.arc_category_laws
 arc-agi/ARC2_TriadicCategory.v	190	bind_F_app	PORTED	TDLean.ARC.CoqCover12.bindF_append
-arc-agi/ARC2_TriadicCategory.v	252	bind_N_left_id	COVERED	TDLean.ARC.Kleisli.list_option_laws (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TriadicCategory.v	256	bind_N_right_id	COVERED	TDLean.ARC.Kleisli.list_option_laws (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TriadicCategory.v	260	bind_N_assoc	COVERED	TDLean.ARC.Kleisli.list_option_laws (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TriadicCategory.v	370	TF_unit_unbounded	COVERED	TDLean.ARC.Kleisli.carriers_distinct (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TriadicCategory.v	378	TF_neq_TN_witness	COVERED	TDLean.ARC.Kleisli.carriers_distinct (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_TriadicCategory.v	252	bind_N_left_id	COVERED	TDLean.ARC.Kleisli.list_option_laws (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TriadicCategory.v	256	bind_N_right_id	COVERED	TDLean.ARC.Kleisli.list_option_laws (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TriadicCategory.v	260	bind_N_assoc	COVERED	TDLean.ARC.Kleisli.list_option_laws (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TriadicCategory.v	370	TF_unit_unbounded	PORTED	TDLean.ARC.CoqCover40.TF_unit_unbounded (re-read: the earlier naming on Kleisli.carriers_distinct states injectivity of replicate, not the length witnesses)
+arc-agi/ARC2_TriadicCategory.v	378	TF_neq_TN_witness	PORTED	TDLean.ARC.CoqCover40.TF_unit_unbounded (re-read: the earlier naming on Kleisli.carriers_distinct states injectivity of replicate, not the length witnesses)
 arc-agi/ARC2_TriadicCategory.v	405	id_solves_diagonal	COVERED	TDLean.ARC.CoqCover12.id_solves_diagonal (Kleisli.LawSolves)
 arc-agi/ARC2_TriadicCategory.v	475	pipeline_total	NOT-PORTED	vacuous: exists r, arc_pipeline g = r holds for every total function (arc_master keeps the conjunct, witness arcPipeline g)
 arc-agi/ARC2_TriadicCategory.v	479	pipeline_empty	PORTED	TDLean.ARC.CoqCover12.pipeline_empty
@@ -626,13 +626,13 @@ arc-agi/ARC2_TwoCategory.v	292	eq2_vcomp_assoc	PORTED	TDLean.ARC.CoqCover12.eq2V
 arc-agi/ARC2_TwoCategory.v	323	serialize_demos_app	COVERED	TDLean.ARC.CoqCover12.twoCategory_list_facts (List.map_append)
 arc-agi/ARC2_TwoCategory.v	327	demos_to_transforms_app	COVERED	TDLean.ARC.CoqCover12.twoCategory_list_facts (List.map_append)
 arc-agi/ARC2_TwoCategory.v	334	demo_lookup_serialize_eq	COVERED	TDLean.ARC.CoqCover12.twoCategory_list_facts (congruence)
-arc-agi/ARC2_TwoCategory.v	395	strict_whisker_right	COVERED	TDLean.ARC.TwoCategory.strict_iff_eq (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TwoCategory.v	404	strict_whisker_left	COVERED	TDLean.ARC.TwoCategory.strict_iff_eq (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TwoCategory.v	415	strict_hcomp	COVERED	TDLean.ARC.TwoCategory.strict_iff_eq (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TwoCategory.v	441	strict_interchange	COVERED	TDLean.ARC.TwoCategory.strict_iff_eq (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TwoCategory.v	467	strict_left_unitor	COVERED	TDLean.ARC.TwoCategory.strict_iff_eq (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TwoCategory.v	473	strict_right_unitor	COVERED	TDLean.ARC.TwoCategory.strict_iff_eq (already named by its ORACLE line, continued with ',')
-arc-agi/ARC2_TwoCategory.v	486	strict_associator	COVERED	TDLean.ARC.TwoCategory.strict_iff_eq (already named by its ORACLE line, continued with ',')
+arc-agi/ARC2_TwoCategory.v	395	strict_whisker_right	COVERED	TDLean.ARC.TwoCategory.strict_iff_eq (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TwoCategory.v	404	strict_whisker_left	COVERED	TDLean.ARC.TwoCategory.strict_iff_eq (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TwoCategory.v	415	strict_hcomp	COVERED	TDLean.ARC.TwoCategory.strict_iff_eq (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TwoCategory.v	441	strict_interchange	COVERED	TDLean.ARC.TwoCategory.strict_iff_eq (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TwoCategory.v	467	strict_left_unitor	COVERED	TDLean.ARC.TwoCategory.strict_iff_eq (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TwoCategory.v	473	strict_right_unitor	COVERED	TDLean.ARC.TwoCategory.strict_iff_eq (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ARC2_TwoCategory.v	486	strict_associator	COVERED	TDLean.ARC.TwoCategory.strict_iff_eq (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ARC2_TwoCategory.v	596	flip_h_id_left_2cell	TABLE	TDLean.ARC.CoqCover12.concrete_two_cells
 arc-agi/ARC2_TwoCategory.v	600	flip_h_id_right_2cell	TABLE	TDLean.ARC.CoqCover12.concrete_two_cells
 arc-agi/ARC2_TwoCategory.v	604	flip_h_self_equiv	TABLE	TDLean.ARC.CoqCover12.concrete_two_cells
@@ -645,22 +645,22 @@ arc-agi/ARC_AGI_GHS.v	269	ARC2_tests_observer_zone	NOT-PORTED	vacuous: (exists R
 arc-agi/ARC_AGI_GHS.v	303	ARC2_coordinate_gap	NOT-PORTED	literal comparison 38/100 < 1 of two constants; task argument unused; the name overclaims
 arc-agi/ARC_AGI_GHS.v	356	ARC_AGI_GHS_is_well_defined	NOT-PORTED	vacuous: ARC_AGI_GHS_definition is (exists S sol n, n <= 7 /\ True)
 arc-agi/ArcSphereProjection.v	60	sphere_or_plane	PORTED	TDLean.ARC.CoqCover4.SP.sphere_or_plane (decidable excluded middle on color = 0)
-arc-agi/ArcSphereProjection.v	72	plane_is_F	COVERED	TDLean.ARC.Sphere.self_compose (already named by its ORACLE line, continued with ',')
-arc-agi/ArcSphereProjection.v	166	rule_counts_sum	COVERED	TDLean.ARC.Sphere.counts (already named by its ORACLE line, continued with ',')
+arc-agi/ArcSphereProjection.v	72	plane_is_F	COVERED	TDLean.ARC.Sphere.self_compose (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/ArcSphereProjection.v	166	rule_counts_sum	COVERED	TDLean.ARC.Sphere.counts (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/ArcSphereProjection.v	236	ARC_IS_SPHERE_PROJECTION	TABLE	TDLean.ARC.CoqCover4.SP.arc_is_sphere_projection (literal count table by decide + sign table of Sphere.phaseOp)
 arc-agi/OrderTrick.v	72	absorbed_stays_domain	PORTED	TDLean.ARC.CoqCover4.OT.absorbed_stays_domain (definitional, on Landscape.absorb)
-arc-agi/OrderTrick.v	184	depth_zero_solvable	COVERED	TDLean.ARC.Landscape.absorb_spec (already named by its ORACLE line, continued with ',')
+arc-agi/OrderTrick.v	184	depth_zero_solvable	PORTED	TDLean.ARC.CoqCover40.depth_zero_solvable (re-read: the earlier naming on Landscape.absorb_spec omits that the task is in the kernel)
 arc-agi/OrderTrick.v	288	depth_nonzero_has_prereq	COVERED	TDLean.ARC.CoqCover4.OT.depth_nonzero_has_prereq (inversion on Landscape.TaskDepth)
 arc-agi/agi_bench.v	101	generative_self_grounds	NOT-PORTED	vacuous: (exists op, op = w), a projection of a record field
 arc-agi/agi_bench.v	120	internal_benchmark_beats_external	NOT-PORTED	vacuous: (P -> P) /\ (exists op, op = w); the name overclaims
 arc-agi/agi_bench.v	181	discount_rate_has_hidden_witness	NOT-PORTED	vacuous: (exists op, op = ratio_op r); the Rational type needs Axiom int_witness to be inhabited
-arc-agi/aimo3_roundtrip.v	139	roundtrip_P_to_A_to_P	COVERED	TDLean.ARC.AIMO.roundtrip (already named by its ORACLE line, continued with ',')
-arc-agi/aimo3_roundtrip.v	155	roundtrip_A_to_P_to_A	COVERED	TDLean.ARC.AIMO.roundtrip (already named by its ORACLE line, continued with ',')
+arc-agi/aimo3_roundtrip.v	139	roundtrip_P_to_A_to_P	COVERED	TDLean.ARC.AIMO.roundtrip (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/aimo3_roundtrip.v	155	roundtrip_A_to_P_to_A	COVERED	TDLean.ARC.AIMO.roundtrip (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/aimo3_roundtrip.v	325	parity_sub_helper	PORTED	TDLean.ARC.CoqCover4.AI.sub_parity
 arc-agi/aimo3_roundtrip.v	349	even_sub_parity	PORTED	TDLean.ARC.CoqCover4.AI.sub_parity
-arc-agi/aimo3_roundtrip.v	421	funceq_roundtrip	COVERED	TDLean.ARC.AIMO.reference_certs (already named by its ORACLE line, continued with ',')
-arc-agi/aimo3_roundtrip.v	496	information_preserved	COVERED	TDLean.ARC.AIMO.roundtrip (already named by its ORACLE line, continued with ',')
-arc-agi/aimo3_roundtrip.v	510	information_preserved_reverse	COVERED	TDLean.ARC.AIMO.roundtrip (already named by its ORACLE line, continued with ',')
+arc-agi/aimo3_roundtrip.v	421	funceq_roundtrip	COVERED	TDLean.ARC.AIMO.reference_certs (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/aimo3_roundtrip.v	496	information_preserved	COVERED	TDLean.ARC.AIMO.roundtrip (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
+arc-agi/aimo3_roundtrip.v	510	information_preserved_reverse	COVERED	TDLean.ARC.AIMO.roundtrip (pre-named by its ORACLE line; re-read 2026-12-13: same or stronger)
 arc-agi/aimo3_symbol_geometry.v	66	or_closed	NOT-PORTED	vacuous: (exists c, sym_or a b = c)
 arc-agi/aimo3_symbol_geometry.v	69	and_closed	NOT-PORTED	vacuous: (exists c, sym_and a b = c)
 arc-agi/aimo3_symbol_geometry.v	73	and_identity	PORTED	TDLean.ARC.CoqCover4.AI.sym_identities

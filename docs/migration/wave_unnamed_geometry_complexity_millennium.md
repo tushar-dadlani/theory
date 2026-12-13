@@ -6,8 +6,8 @@ three directories, 679 results (tag `agGM`). Material for one summary section of
 `lean/LEDGER.md`.
 
 * Modules: `lean/TDLean/Millennium/CoqCover{1-3}.lean`, `lean/TDLean/Complexity/CoqCover{1-4}.lean`,
-  `lean/TDLean/Geometry/CoqCover{1-10}.lean` (namespaces `TDLean.<Area>.CoqCover<N>`).
-* Guards: `lean/TDLean/Audit/{MillenniumCover1-3,ComplexityCover1-4,GeometryCover1-10}.lean`,
+  `lean/TDLean/Geometry/CoqCover{1-11}.lean` (namespaces `TDLean.<Area>.CoqCover<N>`).
+* Guards: `lean/TDLean/Audit/{MillenniumCover1-3,ComplexityCover1-4,GeometryCover1-11}.lean`,
   292 `#print axioms` guards (Millennium 32, Complexity 57, Geometry 203). All are at tier L1
   (`propext`, `Classical.choice`, `Quot.sound` or fewer); 91 guards are axiom-free. This
   matches the existing area guards (`Audit/GeometryWave1`, `ComplexityWave1`,
@@ -105,8 +105,14 @@ No result in this directory is about P vs NP:
   because the children may differ (`CoqCover1.different_content_different_hash_independent`).
   It is ported with the missing hypothesis. The file's injectivity axioms
   (`hash_content_sensitive`, `hash_children_sensitive`), which it says "model real SHA-256", are
-  false for a truncated hash. In Lean they are hypotheses, and they have a model (any injective
-  coding).
+  false for every fixed-width hash (`Geometry.CoqCover11`, added 2026-12-13): for any
+  `H : ℕ → List ℕ → List ℕ → Fin (2^w)` (or `BitVec w`), and for `hash_fn` truncated to `w` bits
+  (the file's "SHA-256 truncated to 96 bits"), two different contents (resp. child lists) collide
+  (`hash_content_sensitive_false`, `hash_children_sensitive_false`,
+  `hash_sensitive_bitVec_false`, `truncated_hash_sensitive_false`); for 256-bit values a
+  collision already occurs among 33-byte contents (`content_collision_bytes`). In the `CoqCover1`
+  ports they stay hypotheses on a `nat`-valued `hash_fn`, where they have a model (any injective
+  coding), so the ported theorems are true but do not apply to a real hash.
 * `TowerGrid.v : tower_strictly_ascending` (Admitted in Rocq): the first two conjuncts are
   proved (`CoqCover5.tower_L1_not_L0`, `CoqCover5.tower_L2_not_L1`, the latter with a new
   witness). Rocq's own witness fails when `extract_components = []`. The remaining conjunct

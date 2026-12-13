@@ -5984,6 +5984,7 @@ import TDLean.Foundations.CoqCover4
 import TDLean.Foundations.CoqCover5
 import TDLean.Foundations.CoqCover7
 import TDLean.Foundations.CoqCover8
+import TDLean.Foundations.CoqCover9
 import TDLean.Synthesis.CoqCover1
 import TDLean.Synthesis.CoqCover2
 import TDLean.Synthesis.CoqCover4
@@ -5996,6 +5997,7 @@ import TDLean.Audit.FoundationsCover4
 import TDLean.Audit.FoundationsCover5
 import TDLean.Audit.FoundationsCover7
 import TDLean.Audit.FoundationsCover8
+import TDLean.Audit.FoundationsCover9
 import TDLean.Audit.SynthesisCover1
 import TDLean.Audit.SynthesisCover2
 import TDLean.Audit.SynthesisCover4
@@ -6083,6 +6085,7 @@ import TDLean.ARC.CoqCover31
 import TDLean.ARC.CoqCover32
 import TDLean.ARC.CoqCover33
 import TDLean.ARC.CoqCover34
+import TDLean.ARC.CoqCover40
 import TDLean.Audit.ARCCover1
 import TDLean.Audit.ARCCover2
 import TDLean.Audit.ARCCover3
@@ -6096,6 +6099,7 @@ import TDLean.Audit.ARCCover31
 import TDLean.Audit.ARCCover32
 import TDLean.Audit.ARCCover33
 import TDLean.Audit.ARCCover34
+import TDLean.Audit.ARCCover40
 import TDLean.PNT.NewmanBricks
 import TDLean.Audit.SpectralNewmanWave1
 
@@ -6180,6 +6184,7 @@ import TDLean.Geometry.CoqCover7
 import TDLean.Geometry.CoqCover8
 import TDLean.Geometry.CoqCover9
 import TDLean.Geometry.CoqCover10
+import TDLean.Geometry.CoqCover11
 import TDLean.Audit.MillenniumCover1
 import TDLean.Audit.MillenniumCover2
 import TDLean.Audit.MillenniumCover3
@@ -6198,3 +6203,4 @@ import TDLean.Audit.GeometryCover8
 import TDLean.Audit.GeometryCover9
 import TDLean.Audit.GeometryCover10
 import TDLean.Audit.BSDCubeIndex
+import TDLean.Audit.GeometryCover11
