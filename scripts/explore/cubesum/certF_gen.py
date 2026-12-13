@@ -6,6 +6,8 @@
                steps αⱼ = ½ + 2^{−J−1}, βⱼ = ½ − 2^{−J−1}; J = 1 has the tables of --tel2);
       --sd=S (r1, with --tel2 or --tel3): scale rationals eL, eH, fL, fH at 10^−S instead of 10^−6 (the 10^−6
                rounding of fL, fH alone costs e₀^m, r^m a factor (1 ± 10^−6)^m: 0.06·I′(1) at 1129, 0.5·I′(1) at 4153);
+      --rbump=K (r1, with --tel2 or --tel3): r = (a + K)/10⁸ instead of a/10⁸ (still ≥ e^{−λ₀}); at 1867 the kernel
+               evaluates `pwQ r n` for a = 99935274 about 5× slower than for a ± 1, 2 (§9.9), K = 1 avoids it;
       --cost=fit: split by the re-fitted block costs of frontier/cost_fit.py (`block_cost_fit`, §9.9 of the doc:
                U/L entries cost ≈ (m/1000)^1.5, head checkpoints grow with their index) instead of `COST`;
                default off (the committed splits).
@@ -188,7 +190,7 @@ def design2_int(p, N0, k=10000, Dr=10 ** 8, a_all=None):
                 Lw=Lw, Cc=Cc, tel2=True)
 
 
-def design3_int(p, N0, k=10000, Dr=10 ** 8, a_all=None, j=1, D6=10 ** 6):
+def design3_int(p, N0, k=10000, Dr=10 ** 8, a_all=None, j=1, D6=10 ** 6, abump=0):
     """`design2_int` with the steps of order `j` of BSDCubeApFast4 (`PU3`, `PL3`): αⱼ = (2ʲ + 1)/2ʲ⁺¹,
     βⱼ = (2ʲ − 1)/2ʲ⁺¹ in place of ¾, ¼ (`j = 1` gives the tables of `design2_int`), scale rationals at 1/D6:
         U[m] = U[m+1] + αⱼh(r^{m+1} + εc h r^{m+1}) + βⱼh'(r^{m+2} + εc h' r^{m+2})        (rounded up),
@@ -199,7 +201,7 @@ def design3_int(p, N0, k=10000, Dr=10 ** 8, a_all=None, j=1, D6=10 ** 6):
     q0 = g.BLO * fL
     assert 2 * g.bound(q0) <= g.K
     lo = g.tay(q0, g.K) - g.tm(F(g.bound(q0)), g.K)
-    a = math.ceil(Dr / lo) + 1
+    a = math.ceil(Dr / lo) + 1 + abump   # abump > 0: a larger r, still ≥ e^{−λ₀} (§9.9: the kernel is slow on some a)
     b = Dr - a - 1
     assert a + b + 1 == Dr and 1 <= F(a, Dr) * lo
     x = g.QBU * fH
@@ -317,23 +319,27 @@ def generate(kind, p, flags):
         tel3 = [int(a.split("=")[1]) for a in flags if a.startswith("--tel3=")]
         sd = [int(a.split("=")[1]) for a in flags if a.startswith("--sd=")]
         der_gen.design = design2_int if tel2 else design1_int  # design1_int: same output as der_gen (103, 499)
-        if tel3 or sd:
+        rb = [int(a.split("=")[1]) for a in flags if a.startswith("--rbump=")]
+        if tel3 or sd or rb:
             import functools
-            der_gen.design = functools.partial(design3_int, j=tel3[0] if tel3 else 1, D6=10 ** (sd[0] if sd else 6))
-            assert tel2 or tel3, "--sd needs --tel2 or --tel3"
+            der_gen.design = functools.partial(design3_int, j=tel3[0] if tel3 else 1, D6=10 ** (sd[0] if sd else 6),
+                                               abump=rb[0] if rb else 0)
+            assert tel2 or tel3, "--sd, --rbump need --tel2 or --tel3"
         d = der_gen.plan(p, frac=frac, k=kk)
         d["flags"] = f" --fast --frac={frac} --k={kk}"
         if tel3:
             assert check_tel3(d)
             d["flags"] += f" --tel3={tel3[0]}"
         elif tel2:
-            if sd:
+            if sd or rb:
                 d["tel2"] = True
                 del d["tel3"]
             assert check_tel2(d)
             d["flags"] += " --tel2"
         if sd:
             d["flags"] += f" --sd={sd[0]}"
+        if rb:
+            d["flags"] += f" --rbump={rb[0]}"
         st = [int(a.split("=")[1]) for a in flags if a.startswith("--stage=")]
         if st:
             d["stage"] = st[0]
