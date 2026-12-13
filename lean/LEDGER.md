@@ -842,6 +842,35 @@ All 55 Coq files are covered: 54 ported and 1 duplicate. Full write-up: `docs/mi
 
 After §3.8–§3.12, every `.v` file outside `lean/` has a recorded disposition in Lean. Index: `docs/migration/README.md`. The Coq sources stay in place as the oracle.
 
+### 3.14c — Newman contour bricks E5–E7
+
+Coq: `spectral-theory/Newman{Contour,Cutoff,KernelCut,Deform,ML,E6,E7}.v` (7 files, 2 077 lines, 105 results). Module: `TDLean/PNT/NewmanBricks.lean` (namespace `TDLean.PNT.NewmanBricks`). Guards: `Audit/SpectralNewmanWave1` (33 declarations, all tier L1). Full write-up: `docs/migration/wave_spectral_newman.md`.
+
+**Lean already proves the PNT by this route:**
+- `PNT.tendsto_piCount`;
+- `Newman.newman_contour_identity`, `newman_inequality`, `newman_tauberian`;
+- `PNT.tendsto_integral_fNewman`.
+
+Those Lean files call themselves "OVERTAKE: no Coq counterpart". These seven files are that counterpart, ending in `NewmanE7.PNT`. So most of the wave is **subsumed**. 63 of the 105 results are now cited by an `ORACLE:` line; 42 are not ported, for the reasons given below.
+
+| Lean | Coq oracle | Verdict | Note |
+|---|---|---|---|
+| `newman_bound_explicit` | `NewmanE6.v : newman_bound` (+ 12 piece/bound lemmas) | **strengthened** | `2π‖g(0)−g_T(0)‖ ≤ 4πB/R + 2πMd/R + 2MR(1/d+1/R)e^{−dT}`. Coq: `(24πB+4πMd)/R + 4MR(1/d+1/R)e^{−dT}`. Coq loses a factor 2 to `\|Re\|+\|Im\|`, and it bounds `g_T` over up to `3π` of angle; Lean uses the left semicircle. Lean's `newman_inequality` had left the `g`-part as a limit term. |
+| `chord_eq_farArc` | `NewmanDeform.v : chord_to_arc` | **confirmed** | New route: `leftPart_kernel_deform` plus `2π`-periodicity. No primitive, no `LeftDisk`, no cut kernel. |
+| `newman_contour_gT` | `NewmanContour.v : newman_contour` | **strengthened** | From `newman_contour_identity`. None of the Coq hypotheses `Hagree`/`Hptc`/`Hstrip`/`Hchord`, and no cut-off. |
+| `continuous_mul_cutoff` | `NewmanCutoff.v : cutprod_ptcont` | **strengthened** | The hypothesis `0 ≤ c ≤ 1` is dropped. |
+| `norm_newman_integrand_le`, `…_nearaxis`, `norm_newmanKernel_le` | `NewmanML.v : kern_bound, kern_nearaxis, Cmod_newman_kernel_le` | **confirmed** / strengthened | The kernel bound needs no hypotheses. |
+| `fNewman_integral_cauchy`, `pnt_nat` | `NewmanE7.v : newman_nf_cauchy, PNT` | **confirmed** / **subsumed** | Derived from `tendsto_integral_fNewman'` and `tendsto_piCount`. `pnt_nat` is `π(N)/(N/log N) → 1` along `ℕ`. |
+| `gT_zero_tendsto` | `NewmanE7.v : gext_LTN_cv` | **subsumed** | Lean fixes `R` and uses dominated convergence in `T`, so Coq's need for a strip bound `M` independent of `d` (`CStripBound`) never arises. |
+| bridges: `ptcontC_iff_continuous`, `continuous_sub_mul_add`, `gT_entire`, `norm_gT_left`, `norm_sub_gT_right`, `chord_ML`, `contour_geometry`, `newman_region_params`, … | the remaining E5/ML/E7 lemmas | **subsumed** | Each is a named one-line restatement of a mathlib or existing TDLean lemma. |
+
+**Not ported (42):**
+- **The cut-off layer (20):** `tcut*`, `gtrunc*`, `chir*`, `Kcut*`, `Gdt_*`, `U_agree`, `U_gtrunc_holo`. They exist only because Coq's path integrals demand *global* continuity. This confirms the `Newman.trunc_cauchy` finding above: an artefact of `ComplexField`, not mathematics.
+- **The `LeftDisk` primitive scaffolding of `NewmanDeform.v` (10).**
+- **Positivity, unfolding and continuity-witness plumbing of `NewmanE6.v` (12).**
+
+No Coq hypothesis became a Lean axiom.
+
 ## 4. Complete structure vs curated bundle
 
 Kept from the Coq LEDGER's third axis, in spirit: a theorem of the form
