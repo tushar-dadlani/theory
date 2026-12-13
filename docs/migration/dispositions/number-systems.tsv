@@ -1,0 +1,480 @@
+number-systems/BezoutIdempotents.v	68	N_p_coprime_to_p	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.N_p_coprime_to_p (Nat.Coprime.symm; Rocq's coprimality axiom is a hypothesis)
+number-systems/BezoutIdempotents.v	74	N_p_divisible_by_q	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.N_divisible (Nat.mod_self; N_p := q so this is q mod q = 0)
+number-systems/BezoutIdempotents.v	80	N_q_coprime_to_q	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.N_q_coprime_to_q (the hypothesis itself; N_q := p)
+number-systems/BezoutIdempotents.v	85	N_q_divisible_by_p	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.N_divisible (Nat.mod_self; N_p := q so this is q mod q = 0)
+number-systems/BezoutIdempotents.v	127	mod_mod_divides	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.mod_mod_divides (Nat.mod_mul_right_mod)
+number-systems/BezoutIdempotents.v	144	e_p_mod_p	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.e_p_mod_p (from CRTIdempotents.e_p_mod_p; Rocq's assumed inverses are constructed there)
+number-systems/BezoutIdempotents.v	154	e_p_mod_q	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.e_p_mod_q (from CRTIdempotents.e_p_mod_q; Rocq's assumed inverses are constructed there)
+number-systems/BezoutIdempotents.v	166	e_q_mod_q	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.e_q_mod_q (from CRTIdempotents.e_q_mod_q; Rocq's assumed inverses are constructed there)
+number-systems/BezoutIdempotents.v	177	e_q_mod_p	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.e_q_mod_p (from CRTIdempotents.e_q_mod_p; Rocq's assumed inverses are constructed there)
+number-systems/BezoutIdempotents.v	189	idempotents_sum_to_one_mod_p	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.idempotents_sum_to_one_mod_p (from CRTIdempotents.BEZOUT_IDEMPOTENT_STRUCTURE)
+number-systems/BezoutIdempotents.v	200	idempotents_sum_to_one_mod_q	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.idempotents_sum_to_one_mod_q (from CRTIdempotents.BEZOUT_IDEMPOTENT_STRUCTURE)
+number-systems/BezoutIdempotents.v	214	idempotents_orthogonal_mod_p	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.idempotents_orthogonal_mod_p (from CRTIdempotents.BEZOUT_IDEMPOTENT_STRUCTURE)
+number-systems/BezoutIdempotents.v	223	idempotents_orthogonal_mod_q	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.idempotents_orthogonal_mod_q (from CRTIdempotents.BEZOUT_IDEMPOTENT_STRUCTURE)
+number-systems/BezoutIdempotents.v	248	reconstruct_mod_p	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.reconstruct_mod_p (from CRTIdempotents.BEZOUT_IDEMPOTENT_STRUCTURE)
+number-systems/BezoutIdempotents.v	271	reconstruct_mod_q	COVERED	TDLean.NumberTheory.CoqCover3.Bezout.reconstruct_mod_q (from CRTIdempotents.BEZOUT_IDEMPOTENT_STRUCTURE)
+number-systems/BigIntArith.v	74	trim_value	PORTED	TDLean.NumberTheory.CoqCover1.trim_value
+number-systems/BigIntArith.v	92	full_adder_correct	PORTED	TDLean.NumberTheory.CoqCover1.fullAdder_correct
+number-systems/BigIntArith.v	127	add_bits_correct	PORTED	TDLean.NumberTheory.CoqCover1.addBits_correct
+number-systems/BigIntArith.v	172	bits_not_involutive	PORTED	TDLean.NumberTheory.CoqCover1.bitsNot_involutive
+number-systems/BigIntArith.v	186	twos_complement_value	PORTED	TDLean.NumberTheory.CoqCover1.twos_complement_value
+number-systems/BigIntArith.v	216	sub_bits_via_twos_complement	FALSE	TDLean.NumberTheory.CoqCover1.sub_bits_via_twos_complement_false
+number-systems/BigIntArith.v	254	sub_self_zero	PORTED	TDLean.NumberTheory.CoqCover1.sub_self_zero
+number-systems/BigIntArith.v	260	sub_semantic_self_zero	COVERED	TDLean.NumberTheory.CoqCover1.sub_semantic_self_zero
+number-systems/BigIntArith.v	265	sub_is_add_twos_complement	COVERED	TDLean.NumberTheory.CoqCover1.sub_is_add_twos_complement
+number-systems/BigIntArith.v	278	sub_uses_n_strand	FALSE	TDLean.NumberTheory.CoqCover1.sub_uses_n_strand_false
+number-systems/BigIntArith.v	289	borrow_is_n_strand	COVERED	TDLean.NumberTheory.CoqCover1.borrow_is_n_strand
+number-systems/BigIntArith.v	352	div_step_remainder_bound	FALSE	TDLean.NumberTheory.CoqCover1.div_step_remainder_bound_false
+number-systems/BigIntArith.v	406	euclidean_decomp	COVERED	TDLean.NumberTheory.CoqCover1.euclidean_division
+number-systems/BigIntArith.v	415	remainder_on_90deg	COVERED	TDLean.NumberTheory.CoqCover1.euclidean_division
+number-systems/BigIntArith.v	422	exact_div_on_diagonal	COVERED	TDLean.NumberTheory.CoqCover1.euclidean_division
+number-systems/BigIntArith.v	431	quotient_on_0deg	COVERED	TDLean.NumberTheory.CoqCover1.euclidean_division
+number-systems/BigIntArith.v	441	div_mod_reconstruct	COVERED	TDLean.NumberTheory.CoqCover1.euclidean_division
+number-systems/BigIntArith.v	450	triadic_division_decomp	COVERED	TDLean.NumberTheory.CoqCover1.euclidean_division
+number-systems/BigIntArith.v	492	mod2_is_info_bit	COVERED	TDLean.NumberTheory.CoqCover1.mod_small_cases
+number-systems/BigIntArith.v	507	bits_mod2_is_lsb	PORTED	TDLean.NumberTheory.CoqCover1.bits_mod2_is_lsb
+number-systems/BigIntArith.v	520	mod3_is_field_class	COVERED	TDLean.NumberTheory.CoqCover1.mod_small_cases
+number-systems/BigIntArith.v	533	spectral_crt_injective	TABLE	TDLean.NumberTheory.CoqCover1.spectral_crt
+number-systems/BigIntArith.v	546	spectral_crt_surjective	TABLE	TDLean.NumberTheory.CoqCover1.spectral_crt
+number-systems/BigIntArith.v	584	div2_correct	PORTED	TDLean.NumberTheory.CoqCover1.div2_correct
+number-systems/BigIntArith.v	594	lsb_is_mod2	PORTED	TDLean.NumberTheory.CoqCover1.div2_correct
+number-systems/BigIntArith.v	617	divk2_remainder_is_low_bits	PORTED	TDLean.NumberTheory.CoqCover1.divk2_remainder_is_low_bits
+number-systems/BigIntArith.v	644	spec_sub_self	COVERED	TDLean.NumberTheory.CoqCover1.sub_semantic_self_zero
+number-systems/BigIntArith.v	649	spec_sub_add_inverse	COVERED	TDLean.NumberTheory.CoqCover1.spec_sub_add_inverse
+number-systems/BigIntArith.v	654	spec_sub_twos_complement	COVERED	TDLean.NumberTheory.CoqCover1.spec_sub_twos_complement
+number-systems/BigIntArith.v	666	spec_euclidean	COVERED	TDLean.NumberTheory.CoqCover1.euclidean_division
+number-systems/BigIntArith.v	671	spec_remainder_bounded	COVERED	TDLean.NumberTheory.CoqCover1.euclidean_division
+number-systems/BigIntArith.v	676	spec_div2_is_shr	PORTED	TDLean.NumberTheory.CoqCover1.div2_correct
+number-systems/BigIntArith.v	689	spec_mod2_is_lsb	PORTED	TDLean.NumberTheory.CoqCover1.bits_mod2_is_lsb
+number-systems/BigIntArith.v	694	spec_mod_add	COVERED	TDLean.NumberTheory.CoqCover1.spec_mod_add_mul
+number-systems/BigIntArith.v	699	spec_mod_mul	COVERED	TDLean.NumberTheory.CoqCover1.spec_mod_add_mul
+number-systems/BigIntArith.v	704	spec_mod2_is_field_parity	NOT-PORTED	vacuous: both conjuncts have conclusion True
+number-systems/BigIntArith.v	710	spec_mod3_drives_field	COVERED	TDLean.NumberTheory.CoqCover1.mod_small_cases
+number-systems/BigIntArith.v	715	spec_spectral_crt	TABLE	TDLean.NumberTheory.CoqCover1.spectral_crt
+number-systems/BigIntArith.v	755	encode_is_div_mod	COVERED	TDLean.NumberTheory.CoqCover1.mod_small_cases
+number-systems/BigIntArith.v	762	decode_rank_is_div2	COVERED	TDLean.NumberTheory.CoqCover1.mod_small_cases
+number-systems/BigIntArith.v	771	decode_info_is_mod2	COVERED	TDLean.NumberTheory.CoqCover1.mod_small_cases
+number-systems/BigIntArith.v	779	div_mod_is_encode_decode	COVERED	TDLean.NumberTheory.CoqCover1.mod_small_cases
+number-systems/BinarySearchOfMath.v	52	unit_midpoint_is_half	PORTED	TDLean.NumberTheory.CoqCover3.BinSearch.unit_midpoint_is_half
+number-systems/BinarySearchOfMath.v	56	unit_width	PORTED	TDLean.NumberTheory.CoqCover3.BinSearch.unit_width
+number-systems/BinarySearchOfMath.v	78	bisect_halves_width	PORTED	TDLean.NumberTheory.CoqCover3.BinSearch.bisect_halves_width
+number-systems/BinarySearchOfMath.v	105	pow2_Q_pos	PORTED	TDLean.NumberTheory.CoqCover3.BinSearch.pow2_Q_pos
+number-systems/BinarySearchOfMath.v	114	bisect_n_width	PORTED	TDLean.NumberTheory.CoqCover3.BinSearch.bisect_n_width
+number-systems/BinarySearchOfMath.v	133	unit_bisection_width	PORTED	TDLean.NumberTheory.CoqCover3.BinSearch.unit_bisection_width
+number-systems/BinarySearchOfMath.v	168	midpoint_is_dyadic	PORTED	TDLean.NumberTheory.CoqCover3.BinSearch.midpoint_is_dyadic (Aborted in Rocq; proved via BinSearch.bisectN_dyadic)
+number-systems/BinarySearchOfMath.v	192	binary_search_of_mathematics	PORTED	TDLean.NumberTheory.CoqCover3.BinSearch.binary_search_of_mathematics
+number-systems/BinarySearchOfMath.v	225	absorption_is_bisection	PORTED	TDLean.NumberTheory.CoqCover3.BinSearch.unit_bisection_width (residual_after ignores its nat argument, so this is unit_bisection_width)
+number-systems/BitwiseArbitraryInt.v	77	triadic_I_left	TABLE	TDLean.NumberTheory.CoqCover1.triadicOp_table
+number-systems/BitwiseArbitraryInt.v	80	triadic_I_right	TABLE	TDLean.NumberTheory.CoqCover1.triadicOp_table
+number-systems/BitwiseArbitraryInt.v	84	triadic_N_involutive	TABLE	TDLean.NumberTheory.CoqCover1.triadicOp_table
+number-systems/BitwiseArbitraryInt.v	88	triadic_F_absorbs_left	TABLE	TDLean.NumberTheory.CoqCover1.triadicOp_table
+number-systems/BitwiseArbitraryInt.v	91	triadic_F_absorbs_right	TABLE	TDLean.NumberTheory.CoqCover1.triadicOp_table
+number-systems/BitwiseArbitraryInt.v	122	encode_decode_rank	COVERED	TDLean.NumberTheory.CoqCover1.encode_decode
+number-systems/BitwiseArbitraryInt.v	132	encode_decode_info	COVERED	TDLean.NumberTheory.CoqCover1.encode_decode
+number-systems/BitwiseArbitraryInt.v	214	bit_position_info_is_bit	PORTED	TDLean.NumberTheory.CoqCover1.bitPosition_decode
+number-systems/BitwiseArbitraryInt.v	224	bit_position_rank_is_k	PORTED	TDLean.NumberTheory.CoqCover1.bitPosition_decode
+number-systems/BitwiseArbitraryInt.v	258	beyond_bit_length_is_zero	PORTED	TDLean.NumberTheory.CoqCover1.beyond_bit_length_is_zero
+number-systems/BitwiseArbitraryInt.v	307	bitwise_or_idempotent	PORTED	TDLean.NumberTheory.CoqCover1.orBits_laws
+number-systems/BitwiseArbitraryInt.v	316	bitwise_or_comm	PORTED	TDLean.NumberTheory.CoqCover1.orBits_laws
+number-systems/BitwiseArbitraryInt.v	327	bitwise_or_zero_right	PORTED	TDLean.NumberTheory.CoqCover1.orBits_laws
+number-systems/BitwiseArbitraryInt.v	362	bitwise_and_idempotent	PORTED	TDLean.NumberTheory.CoqCover1.andBits_laws
+number-systems/BitwiseArbitraryInt.v	371	bitwise_and_comm	PORTED	TDLean.NumberTheory.CoqCover1.andBits_laws
+number-systems/BitwiseArbitraryInt.v	411	bitwise_xor_self_zero	PORTED	TDLean.NumberTheory.CoqCover1.xorBits_laws
+number-systems/BitwiseArbitraryInt.v	420	bitwise_xor_comm	PORTED	TDLean.NumberTheory.CoqCover1.xorBits_laws
+number-systems/BitwiseArbitraryInt.v	431	bitwise_xor_assoc	PORTED	TDLean.NumberTheory.CoqCover1.xorBits_laws
+number-systems/BitwiseArbitraryInt.v	480	shl_then_shr	PORTED	TDLean.NumberTheory.CoqCover1.shl_shr
+number-systems/BitwiseArbitraryInt.v	488	big_shl_shr_identity	PORTED	TDLean.NumberTheory.CoqCover1.shl_shr
+number-systems/BitwiseArbitraryInt.v	497	shl_bit_length	PORTED	TDLean.NumberTheory.CoqCover1.shl_shr
+number-systems/BitwiseArbitraryInt.v	537	full_adder_correct	PORTED	TDLean.NumberTheory.CoqCover1.fullAdder_correct
+number-systems/BitwiseArbitraryInt.v	586	add_bits_correct	PORTED	TDLean.NumberTheory.CoqCover1.addBits_correct
+number-systems/BitwiseArbitraryInt.v	609	big_add_pos_correct	PORTED	TDLean.NumberTheory.CoqCover1.bigAddPos_correct
+number-systems/BitwiseArbitraryInt.v	645	bitwise_not_involutive	PORTED	TDLean.NumberTheory.CoqCover1.bitsNot_involutive
+number-systems/BitwiseArbitraryInt.v	655	big_not_involutive	PORTED	TDLean.NumberTheory.CoqCover1.bitsNot_involutive
+number-systems/BitwiseArbitraryInt.v	707	compare_bits_refl	PORTED	TDLean.NumberTheory.CoqCover1.compare_refl
+number-systems/BitwiseArbitraryInt.v	715	big_compare_refl	PORTED	TDLean.NumberTheory.CoqCover1.compare_refl
+number-systems/BitwiseArbitraryInt.v	754	parity_is_info_bit	PORTED	TDLean.NumberTheory.CoqCover1.parity_is_info_bit
+number-systems/BitwiseArbitraryInt.v	802	big_mul_pos_zero_right	PORTED	TDLean.NumberTheory.CoqCover1.mulAux_value
+number-systems/BitwiseArbitraryInt.v	809	mul_shift_add_structure	PORTED	TDLean.NumberTheory.CoqCover1.mulAux_value
+number-systems/BitwiseArbitraryInt.v	846	spec_or_comm	PORTED	TDLean.NumberTheory.CoqCover1.orBits_laws
+number-systems/BitwiseArbitraryInt.v	854	spec_and_comm	PORTED	TDLean.NumberTheory.CoqCover1.andBits_laws
+number-systems/BitwiseArbitraryInt.v	862	spec_xor_self_zero	PORTED	TDLean.NumberTheory.CoqCover1.xorBits_laws
+number-systems/BitwiseArbitraryInt.v	875	spec_not_involutive	PORTED	TDLean.NumberTheory.CoqCover1.bitsNot_involutive
+number-systems/BitwiseArbitraryInt.v	880	spec_shl_shr	PORTED	TDLean.NumberTheory.CoqCover1.shl_shr
+number-systems/BitwiseArbitraryInt.v	885	spec_shl_bit_length	PORTED	TDLean.NumberTheory.CoqCover1.shl_shr
+number-systems/BitwiseArbitraryInt.v	890	spec_add_correct	PORTED	TDLean.NumberTheory.CoqCover1.bigAddPos_correct
+number-systems/BitwiseArbitraryInt.v	896	spec_compare_refl	PORTED	TDLean.NumberTheory.CoqCover1.compare_refl
+number-systems/BitwiseArbitraryInt.v	901	spec_encoding_unique	COVERED	TDLean.NumberTheory.CoqCover1.encode_decode
+number-systems/BitwiseArbitraryInt.v	909	spec_parity_is_field	PORTED	TDLean.NumberTheory.CoqCover1.parity_is_info_bit
+number-systems/BitwiseArbitraryInt.v	934	library_closure_or	NOT-PORTED	vacuous: exists c, c = f a (witnessed by f a); every total function is closed
+number-systems/BitwiseArbitraryInt.v	938	library_closure_and	NOT-PORTED	vacuous: exists c, c = f a (witnessed by f a); every total function is closed
+number-systems/BitwiseArbitraryInt.v	942	library_closure_xor	NOT-PORTED	vacuous: exists c, c = f a (witnessed by f a); every total function is closed
+number-systems/BitwiseArbitraryInt.v	946	library_closure_add	NOT-PORTED	vacuous: exists c, c = f a (witnessed by f a); every total function is closed
+number-systems/BitwiseArbitraryInt.v	950	library_closure_mul	NOT-PORTED	vacuous: exists c, c = f a (witnessed by f a); every total function is closed
+number-systems/BitwiseArbitraryInt.v	954	library_closure_shl	NOT-PORTED	vacuous: exists c, c = f a (witnessed by f a); every total function is closed
+number-systems/BitwiseArbitraryInt.v	958	library_closure_not	NOT-PORTED	vacuous: exists c, c = f a (witnessed by f a); every total function is closed
+number-systems/CyclomaticIdempotents.v	56	F_is_idempotent	TABLE	TDLean.NumberTheory.CoqCover3.Cyclomatic.sym3_idempotent_table (entries of the 3-element monoid ({1,-1,0},x); no cyclotomic or Frobenius content)
+number-systems/CyclomaticIdempotents.v	59	I_is_idempotent	TABLE	TDLean.NumberTheory.CoqCover3.Cyclomatic.sym3_idempotent_table (entries of the 3-element monoid ({1,-1,0},x); no cyclotomic or Frobenius content)
+number-systems/CyclomaticIdempotents.v	62	N_not_idempotent	TABLE	TDLean.NumberTheory.CoqCover3.Cyclomatic.sym3_idempotent_table (entries of the 3-element monoid ({1,-1,0},x); no cyclotomic or Frobenius content)
+number-systems/CyclomaticIdempotents.v	82	F_is_primitive	TABLE	TDLean.NumberTheory.CoqCover3.Cyclomatic.sym3_idempotent_table (entries of the 3-element monoid ({1,-1,0},x); no cyclotomic or Frobenius content)
+number-systems/CyclomaticIdempotents.v	90	I_is_primitive	TABLE	TDLean.NumberTheory.CoqCover3.Cyclomatic.sym3_idempotent_table (entries of the 3-element monoid ({1,-1,0},x); no cyclotomic or Frobenius content)
+number-systems/CyclomaticIdempotents.v	115	frobenius_period_2	TABLE	TDLean.NumberTheory.CoqCover3.Cyclomatic.sym3_idempotent_table (entries of the 3-element monoid ({1,-1,0},x); no cyclotomic or Frobenius content)
+number-systems/CyclomaticIdempotents.v	138	primitive_idempotents_orthogonal	TABLE	TDLean.NumberTheory.CoqCover3.Cyclomatic.sym3_idempotent_table (entries of the 3-element monoid ({1,-1,0},x); no cyclotomic or Frobenius content)
+number-systems/CyclomaticIdempotents.v	145	every_element_has_idempotent_decomp	TABLE	TDLean.NumberTheory.CoqCover3.Cyclomatic.sym3_idempotent_table (entries of the 3-element monoid ({1,-1,0},x); no cyclotomic or Frobenius content)
+number-systems/CyclomaticIdempotents.v	178	projector_is_idempotent	TABLE	TDLean.NumberTheory.CoqCover3.Cyclomatic.sym3_idempotent_table (entries of the 3-element monoid ({1,-1,0},x); no cyclotomic or Frobenius content)
+number-systems/CyclomaticIdempotents.v	187	crt_decomp_period	COVERED	TDLean.NumberTheory.CoqCover3.Cyclomatic.crt_decomp_period (Nat.add_mod)
+number-systems/CyclomaticIdempotents.v	220	diagonal_self_intersection	NOT-PORTED	vacuous: conclusion is `cyclotomic_number_sym s s >= 0` on nat
+number-systems/FieldInverse.v	125	classify_valid	DUPLICATE	ai-ml/FieldDerivedClassifier.v : classify_valid -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	145	multiples_of_6_are_F	DUPLICATE	ai-ml/FieldDerivedClassifier.v : multiples_of_6_are_F -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	212	position_is_chars	DUPLICATE	ai-ml/FieldDerivedClassifier.v : position_is_chars -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	343	verify_is	DUPLICATE	ai-ml/FieldDerivedClassifier.v : verify_is -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	346	verify_not	DUPLICATE	ai-ml/FieldDerivedClassifier.v : verify_not -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	349	verify_true	DUPLICATE	ai-ml/FieldDerivedClassifier.v : verify_true -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	352	verify_false	DUPLICATE	ai-ml/FieldDerivedClassifier.v : verify_false -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	355	verify_exists	DUPLICATE	ai-ml/FieldDerivedClassifier.v : verify_exists -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	358	verify_theorem	DUPLICATE	ai-ml/FieldDerivedClassifier.v : verify_theorem -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	361	verify_identity	DUPLICATE	ai-ml/FieldDerivedClassifier.v : verify_identity -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	364	verify_therefore	DUPLICATE	ai-ml/FieldDerivedClassifier.v : verify_therefore -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	418	field_total	DUPLICATE	ai-ml/FieldDerivedClassifier.v : field_total -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	427	field_partition	DUPLICATE	ai-ml/FieldDerivedClassifier.v : field_partition -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	493	cycle_0	DUPLICATE	ai-ml/FieldDerivedClassifier.v : cycle_0 -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	494	cycle_1	DUPLICATE	ai-ml/FieldDerivedClassifier.v : cycle_1 -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	495	cycle_2	DUPLICATE	ai-ml/FieldDerivedClassifier.v : cycle_2 -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	496	cycle_3	DUPLICATE	ai-ml/FieldDerivedClassifier.v : cycle_3 -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	497	cycle_4	DUPLICATE	ai-ml/FieldDerivedClassifier.v : cycle_4 -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	498	cycle_5	DUPLICATE	ai-ml/FieldDerivedClassifier.v : cycle_5 -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	531	pipeline_nonempty	DUPLICATE	ai-ml/FieldDerivedClassifier.v : pipeline_nonempty -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	539	pipeline_bounded	DUPLICATE	ai-ml/FieldDerivedClassifier.v : pipeline_bounded -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/FieldInverse.v	550	FIELD_DERIVED_CLASSIFIER	DUPLICATE	ai-ml/FieldDerivedClassifier.v : FIELD_DERIVED_CLASSIFIER -- byte-identical file to ai-ml/FieldDerivedClassifier.v (cmp); same result, same name and line there
+number-systems/GeometryInterval.v	35	affine_no_witness	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.affine_no_witness
+number-systems/GeometryInterval.v	44	affine_approach	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.affine_approach
+number-systems/GeometryInterval.v	60	approach_vanishing	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.approach_vanishing
+number-systems/GeometryInterval.v	108	projective_witness_exists	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.projective_witness_exists
+number-systems/GeometryInterval.v	115	affine_subset_projective	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.affine_subset_projective
+number-systems/GeometryInterval.v	122	projective_extension	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.projective_extension
+number-systems/GeometryInterval.v	153	contradiction_both_hold	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.contradiction_both_hold (name overclaims: (0,1] excludes 0, [0,1] contains it; no contradiction)
+number-systems/GeometryInterval.v	167	affine_neq_projective	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.affine_neq_projective
+number-systems/GeometryInterval.v	177	agree_except_vanishing	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.agree_except_vanishing
+number-systems/GeometryInterval.v	203	projective_sup_attained	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.projective_sup_attained
+number-systems/GeometryInterval.v	206	projective_inf_attained	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.projective_witness_exists (same statement: projective_interval 0)
+number-systems/GeometryInterval.v	210	affine_one_witness_missing	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.affine_one_witness_missing
+number-systems/GeometryInterval.v	219	projective_symmetric_witnesses	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.projective_symmetric_witnesses
+number-systems/GeometryInterval.v	232	projective_lub	COVERED	TDLean.NumberTheory.CoqCover3.Geometry.projective_lub (mathlib isLUB_Icc)
+number-systems/GeometryInterval.v	240	projective_glb	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.projective_glb
+number-systems/GeometryInterval.v	263	closure_is_projective	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.closure_is_projective
+number-systems/GeometryInterval.v	273	unique_vanishing_point	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.unique_vanishing_point
+number-systems/GeometryInterval.v	318	inv_nat_parallel	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.inv_nat_parallel
+number-systems/GeometryInterval.v	333	affine_parallels_dont_meet	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.affine_parallels_dont_meet
+number-systems/GeometryInterval.v	357	projective_parallels_meet	PORTED	TDLean.NumberTheory.CoqCover3.Geometry.projective_parallels_meet
+number-systems/IntervalEquiv.v	21	interval_predicates_equiv	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.interval_predicates_equiv
+number-systems/IntervalEquiv.v	31	interval_predicates_eq	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.interval_predicates_eq (Rocq's Axiom predicate_extensionality is funext+propext in Lean)
+number-systems/LinAlgInterval.v	25	vs_add_comm	COVERED	TDLean.NumberTheory.CoqCover2.RInt.vs_axioms (via mathlib add_comm: ring axioms of ℝ)
+number-systems/LinAlgInterval.v	28	vs_add_assoc	COVERED	TDLean.NumberTheory.CoqCover2.RInt.vs_axioms (via mathlib add_assoc: ring axioms of ℝ)
+number-systems/LinAlgInterval.v	31	vs_add_zero	COVERED	TDLean.NumberTheory.CoqCover2.RInt.vs_axioms (via mathlib add_zero: ring axioms of ℝ)
+number-systems/LinAlgInterval.v	34	vs_add_inv	COVERED	TDLean.NumberTheory.CoqCover2.RInt.vs_axioms (via mathlib add_neg_cancel: ring axioms of ℝ)
+number-systems/LinAlgInterval.v	37	vs_scale_assoc	COVERED	TDLean.NumberTheory.CoqCover2.RInt.vs_axioms (via mathlib mul_assoc: ring axioms of ℝ)
+number-systems/LinAlgInterval.v	40	vs_scale_one	COVERED	TDLean.NumberTheory.CoqCover2.RInt.vs_axioms (via mathlib one_mul: ring axioms of ℝ)
+number-systems/LinAlgInterval.v	43	vs_scale_dist_add	COVERED	TDLean.NumberTheory.CoqCover2.RInt.vs_axioms (via mathlib mul_add: ring axioms of ℝ)
+number-systems/LinAlgInterval.v	46	vs_scale_dist_scalar	COVERED	TDLean.NumberTheory.CoqCover2.RInt.vs_axioms (via mathlib add_mul: ring axioms of ℝ)
+number-systems/LinAlgInterval.v	66	interval_bounded_above	PORTED	TDLean.NumberTheory.CoqCover2.RInt.interval_bounded_above
+number-systems/LinAlgInterval.v	72	interval_sup_is_1	PORTED	TDLean.NumberTheory.CoqCover2.RInt.interval_sup_is_1
+number-systems/LinAlgInterval.v	81	interval_bounded_below	PORTED	TDLean.NumberTheory.CoqCover2.RInt.interval_bounded_below
+number-systems/LinAlgInterval.v	87	interval_bounded	PORTED	TDLean.NumberTheory.CoqCover2.RInt.interval_bounded
+number-systems/LinAlgInterval.v	104	witness_above	PORTED	TDLean.NumberTheory.CoqCover2.RInt.witness_above
+number-systems/LinAlgInterval.v	110	witness_below	PORTED	TDLean.NumberTheory.CoqCover2.RInt.witness_below
+number-systems/LinAlgInterval.v	119	inf_witness	PORTED	TDLean.NumberTheory.CoqCover2.RInt.inf_witness
+number-systems/LinAlgInterval.v	140	interval_inf_is_0	PORTED	TDLean.NumberTheory.CoqCover2.RInt.interval_inf_is_0
+number-systems/LinAlgInterval.v	159	sup_attained	DUPLICATE	same statement (`in_interval_conj 1`) as LinAlgInterval.v:witness_above; see CoqCover2.RInt.witness_above
+number-systems/LinAlgInterval.v	163	inf_not_attained	PORTED	TDLean.NumberTheory.CoqCover2.RInt.inf_not_attained
+number-systems/LinAlgInterval.v	181	scaled_bounded_above	PORTED	TDLean.NumberTheory.CoqCover2.RInt.scaled_bounded_above
+number-systems/LinAlgInterval.v	190	scaled_sup	PORTED	TDLean.NumberTheory.CoqCover2.RInt.scaled_sup
+number-systems/LinAlgInterval.v	204	scaled_bounded	PORTED	TDLean.NumberTheory.CoqCover2.RInt.scaled_bounded
+number-systems/LinAlgInterval.v	214	scaled_zero	PORTED	TDLean.NumberTheory.CoqCover2.RInt.scaled_zero
+number-systems/LinAlgInterval.v	221	scaled_neg_bounded_above	PORTED	TDLean.NumberTheory.CoqCover2.RInt.scaled_neg_bounded_above
+number-systems/LinAlgInterval.v	238	translated_bounded_above	PORTED	TDLean.NumberTheory.CoqCover2.RInt.translated_bounded_above
+number-systems/LinAlgInterval.v	246	translated_sup	PORTED	TDLean.NumberTheory.CoqCover2.RInt.translated_sup
+number-systems/LinAlgInterval.v	264	affine_bounded_above	PORTED	TDLean.NumberTheory.CoqCover2.RInt.affine_bounded_above
+number-systems/LinAlgInterval.v	278	affine_sup_positive	PORTED	TDLean.NumberTheory.CoqCover2.RInt.affine_sup_positive
+number-systems/LinAlgInterval.v	298	interval_convex	PORTED	TDLean.NumberTheory.CoqCover2.RInt.interval_convex
+number-systems/LinAlgInterval.v	309	convex_subset_bounded	PORTED	TDLean.NumberTheory.CoqCover2.RInt.convex_subset_bounded
+number-systems/LinAlgInterval.v	325	bounded_above_ext	PORTED	TDLean.NumberTheory.CoqCover2.RInt.bounded_above_ext
+number-systems/LinAlgInterval.v	335	both_intervals_bounded	PORTED	TDLean.NumberTheory.CoqCover2.RInt.both_intervals_bounded
+number-systems/LinAlgInterval.v	347	boundedness_invariant	PORTED	TDLean.NumberTheory.CoqCover2.RInt.boundedness_invariant
+number-systems/LinAlgInterval.v	356	interval_alt_bounded_via_extensionality	PORTED	TDLean.NumberTheory.CoqCover2.RInt.interval_alt_bounded_via_extensionality
+number-systems/MetricInvariantRings.v	80	cyclic_dist_rotation_invariant	FALSE	TDLean.NumberTheory.CoqCover3.Metric.cyclic_dist_rotation_invariant_false (n=2,a=0,b=3; true for reduced inputs: CyclicDistance.cyclic_dist_shift_invariant)
+number-systems/MetricInvariantRings.v	90	cyclic_dist_symmetric	PORTED	TDLean.NumberTheory.CoqCover3.Metric.cyclic_dist_symmetric
+number-systems/MetricInvariantRings.v	102	cyclic_dist_zero_iff_equal	PORTED	TDLean.NumberTheory.CoqCover3.Metric.cyclic_dist_zero_iff_equal
+number-systems/MetricInvariantRings.v	141	torus_dist_rotation_invariant	FALSE	TDLean.NumberTheory.CoqCover3.Metric.torus_dist_rotation_invariant_false (Rocq proof uses the false cyclic lemma); true for reduced coordinates: TDLean.NumberTheory.CoqCover3.Metric.torus_dist_rotation_invariant
+number-systems/MetricInvariantRings.v	158	torus_dist_symmetric	PORTED	TDLean.NumberTheory.CoqCover3.Metric.torus_dist_symmetric
+number-systems/MetricInvariantRings.v	169	torus_dist_zero_iff_equal	PORTED	TDLean.NumberTheory.CoqCover3.Metric.torus_dist_zero_iff_equal
+number-systems/MetricInvariantRings.v	227	discrete_sphere_embeds_isometrically	NOT-PORTED	restated definition: discrete_sphere_point n k1 k2 k3 is defined as (k1 mod n, k2 mod n, k3 mod n); proof is reflexivity
+number-systems/MetricInvariantRings.v	240	METRIC_INVARIANT_THREE_RINGS_MODEL_SPHERE	FALSE	TDLean.NumberTheory.CoqCover3.Metric.METRIC_INVARIANT_THREE_RINGS_MODEL_SPHERE_false (first conjunct is the false rotation invariance)
+number-systems/NatInterval.v	19	INR_lt_1	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.INR_lt_1
+number-systems/NatInterval.v	31	zero_not_in_interval	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.zero_not_in_interval
+number-systems/NatInterval.v	37	one_in_interval	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.one_in_interval
+number-systems/NatInterval.v	43	ge2_not_in_interval	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.ge2_not_in_interval
+number-systems/NatInterval.v	52	nat_in_interval_iff_one	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_in_interval_iff_one
+number-systems/NatInterval.v	78	nat_pred_extensionality	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_pred_extensionality
+number-systems/NatInterval.v	106	nat_inter_idempotent	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_pred_algebra (one conjunction; Rocq's Axiom classic_nat is Classical.em)
+number-systems/NatInterval.v	116	nat_union_idempotent	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_pred_algebra (one conjunction; Rocq's Axiom classic_nat is Classical.em)
+number-systems/NatInterval.v	126	nat_inter_full_r	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_pred_algebra (one conjunction; Rocq's Axiom classic_nat is Classical.em)
+number-systems/NatInterval.v	136	nat_union_empty_r	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_pred_algebra (one conjunction; Rocq's Axiom classic_nat is Classical.em)
+number-systems/NatInterval.v	146	nat_inter_empty_r	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_pred_algebra (one conjunction; Rocq's Axiom classic_nat is Classical.em)
+number-systems/NatInterval.v	156	nat_union_full_r	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_pred_algebra (one conjunction; Rocq's Axiom classic_nat is Classical.em)
+number-systems/NatInterval.v	169	nat_union_complement	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_pred_algebra (one conjunction; Rocq's Axiom classic_nat is Classical.em)
+number-systems/NatInterval.v	178	nat_inter_complement	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_pred_algebra (one conjunction; Rocq's Axiom classic_nat is Classical.em)
+number-systems/NatInterval.v	188	nat_inter_comm	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_pred_algebra (one conjunction; Rocq's Axiom classic_nat is Classical.em)
+number-systems/NatInterval.v	195	nat_union_comm	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_pred_algebra (one conjunction; Rocq's Axiom classic_nat is Classical.em)
+number-systems/NatInterval.v	215	nat_interval_equiv	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_interval_equiv
+number-systems/NatInterval.v	224	nat_interval_eq_pred	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_interval_eq_pred
+number-systems/NatInterval.v	233	nat_real_interval_agree	PORTED	TDLean.NumberTheory.CoqCover3.NatInterval.nat_in_interval_iff_one (nat_interval_eq n := n = 1; same statement)
+number-systems/NaturalField.v	103	conat_bisim_refl	NOT-PORTED	reflexivity/symmetry of bisimulation on the coinductive stream CoNat; Lean has no coinductive Prop, and on the stream model (ℕ → FieldPos) bisimilarity is equality, so these are Eq.refl/Eq.symm (no content)
+number-systems/NaturalField.v	111	conat_bisim_sym	NOT-PORTED	reflexivity/symmetry of bisimulation on the coinductive stream CoNat; Lean has no coinductive Prop, and on the stream model (ℕ → FieldPos) bisimilarity is equality, so these are Eq.refl/Eq.symm (no content)
+number-systems/NaturalField.v	126	mod2_period2	PORTED	TDLean.NumberTheory.CoqCover2.NatField.mod2_period2
+number-systems/NaturalField.v	132	mod3_period3	PORTED	TDLean.NumberTheory.CoqCover2.NatField.mod3_period3
+number-systems/NaturalField.v	138	mod1_fixed	PORTED	TDLean.NumberTheory.CoqCover2.NatField.mod1_fixed
+number-systems/NaturalField.v	146	field_period6_mod2	PORTED	TDLean.NumberTheory.CoqCover2.NatField.field_period6_mod2
+number-systems/NaturalField.v	154	field_period6_mod3	PORTED	TDLean.NumberTheory.CoqCover2.NatField.field_period6_mod3
+number-systems/NaturalField.v	162	period6_full	PORTED	TDLean.NumberTheory.CoqCover2.NatField.period6_full
+number-systems/NaturalField.v	188	origin_not_on_diagonal	PORTED	TDLean.NumberTheory.CoqCover2.NatField.origin_not_on_diagonal
+number-systems/NaturalField.v	195	pos1_on_diagonal_A	PORTED	TDLean.NumberTheory.CoqCover2.NatField.pos1_on_diagonal_A
+number-systems/NaturalField.v	202	pos5_on_diagonal_B	PORTED	TDLean.NumberTheory.CoqCover2.NatField.pos5_on_diagonal_B
+number-systems/NaturalField.v	212	pos2_not_on_diagonal	PORTED	TDLean.NumberTheory.CoqCover2.NatField.pos2_not_on_diagonal
+number-systems/NaturalField.v	220	pos3_not_on_diagonal	PORTED	TDLean.NumberTheory.CoqCover2.NatField.pos3_not_on_diagonal
+number-systems/NaturalField.v	229	pos4_not_on_diagonal	PORTED	TDLean.NumberTheory.CoqCover2.NatField.pos4_not_on_diagonal
+number-systems/NaturalField.v	239	diagonals_exclusive	PORTED	TDLean.NumberTheory.CoqCover2.NatField.diagonals_exclusive
+number-systems/NaturalField.v	282	field_dist_refl_mod2	PORTED	TDLean.NumberTheory.CoqCover2.NatField.field_dist_refl_mod2
+number-systems/NaturalField.v	288	field_dist_refl_mod3	PORTED	TDLean.NumberTheory.CoqCover2.NatField.field_dist_refl_mod3
+number-systems/NaturalField.v	294	field_dist_sym_mod2	PORTED	TDLean.NumberTheory.CoqCover2.NatField.field_dist_sym_mod2
+number-systems/NaturalField.v	304	field_dist_sym_mod3_zero	PORTED	TDLean.NumberTheory.CoqCover2.NatField.field_dist_sym_mod3_zero
+number-systems/NaturalField.v	311	dist_zero_mod2	PORTED	TDLean.NumberTheory.CoqCover2.NatField.dist_zero_mod2
+number-systems/NaturalField.v	318	dist_zero_mod3	PORTED	TDLean.NumberTheory.CoqCover2.NatField.dist_zero_mod3
+number-systems/NaturalField.v	330	field_succ_preserves_mod1	PORTED	TDLean.NumberTheory.CoqCover2.NatField.field_succ_preserves_mod1
+number-systems/NaturalField.v	339	pos1_mod1	TABLE	TDLean.NumberTheory.CoqCover2.NatField.natField_origin_table
+number-systems/NaturalField.v	342	pos2_mod1	TABLE	TDLean.NumberTheory.CoqCover2.NatField.natField_origin_table
+number-systems/NaturalField.v	347	mod1_invariant_step	DUPLICATE	same statement as NaturalField.v:field_succ_preserves_mod1 (proved by applying it); see CoqCover2.NatField.field_succ_preserves_mod1
+number-systems/NaturalField.v	362	field_origin_is_origin	PORTED	TDLean.NumberTheory.CoqCover2.NatField.field_origin_is_origin
+number-systems/NaturalField.v	367	origin_unique	PORTED	TDLean.NumberTheory.CoqCover2.NatField.origin_unique
+number-systems/NaturalField.v	376	origin_returns_mod2	TABLE	TDLean.NumberTheory.CoqCover2.NatField.natField_origin_table
+number-systems/NaturalField.v	381	origin_returns_mod3	TABLE	TDLean.NumberTheory.CoqCover2.NatField.natField_origin_table
+number-systems/NaturalNumbersPyramid.v	97	square_has_four_cells	NOT-PORTED	vacuous: exists c1..c4 equal to four given literals (witnessed by the literals)
+number-systems/NaturalNumbersPyramid.v	161	sym_0	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	162	sym_1	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	163	sym_2	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	164	sym_3	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	165	sym_4	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	166	sym_5	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	167	sym_6	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	168	sym_7	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	169	sym_8	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	170	sym_9	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	173	cell_0	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	174	cell_1	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	175	cell_2	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	176	cell_3	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	177	cell_4	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	178	cell_5	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	179	cell_6	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	180	cell_7	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	181	cell_8	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	182	cell_9	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	197	f_iff_div3	PORTED	TDLean.NumberTheory.CoqCover1.symOf_classes
+number-systems/NaturalNumbersPyramid.v	208	f_numbers_in_row0	PORTED	TDLean.NumberTheory.CoqCover1.symOf_cells
+number-systems/NaturalNumbersPyramid.v	223	first_four_F_numbers	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	241	i_iff_even_not_div3	PORTED	TDLean.NumberTheory.CoqCover1.symOf_classes
+number-systems/NaturalNumbersPyramid.v	259	i_numbers_in_col0	PORTED	TDLean.NumberTheory.CoqCover1.symOf_cells
+number-systems/NaturalNumbersPyramid.v	269	first_I_numbers	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	286	n_iff_odd_not_div3	PORTED	TDLean.NumberTheory.CoqCover1.symOf_classes
+number-systems/NaturalNumbersPyramid.v	307	n_numbers_in_col1	PORTED	TDLean.NumberTheory.CoqCover1.symOf_cells
+number-systems/NaturalNumbersPyramid.v	317	first_N_numbers	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	329	sym_total	PORTED	TDLean.NumberTheory.CoqCover1.symOf_classes
+number-systems/NaturalNumbersPyramid.v	340	sym_exclusive	PORTED	TDLean.NumberTheory.CoqCover1.symOf_classes
+number-systems/NaturalNumbersPyramid.v	360	sym_period_6	PORTED	TDLean.NumberTheory.CoqCover1.sym_period_6
+number-systems/NaturalNumbersPyramid.v	416	sym_list_correct	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	425	counts_0_9	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	454	gauss_dist_0	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	455	gauss_dist_1	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	456	gauss_dist_2	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	457	gauss_dist_3	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	458	gauss_dist_4	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	459	gauss_dist_5	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	460	gauss_dist_6	TABLE	TDLean.NumberTheory.CoqCover1.pyramid_table
+number-systems/NaturalNumbersPyramid.v	471	ten_naturals_pyramid	PORTED	TDLean.NumberTheory.CoqCover1.ten_naturals_pyramid
+number-systems/OneCompositionalRing.v	126	project_p_add	PORTED	TDLean.NumberTheory.CoqCover3.OneRing.project_p_add (holds for all p q r; Rocq's p>=1 and its 'prime'/coprime axioms not needed)
+number-systems/OneCompositionalRing.v	158	project_q_add	PORTED	TDLean.NumberTheory.CoqCover3.OneRing.project_q_add (holds for all p q r; Rocq's p>=1 and its 'prime'/coprime axioms not needed)
+number-systems/OneCompositionalRing.v	182	project_r_add	PORTED	TDLean.NumberTheory.CoqCover3.OneRing.project_r_add (holds for all p q r; Rocq's p>=1 and its 'prime'/coprime axioms not needed)
+number-systems/OneCompositionalRing.v	209	CRT_decomposes_addition	PORTED	TDLean.NumberTheory.CoqCover3.OneRing.CRT_decomposes_addition (holds for all p q r; Rocq's p>=1 and its 'prime'/coprime axioms not needed)
+number-systems/OneCompositionalRing.v	242	prime_dist_translation_invariant	PORTED	TDLean.NumberTheory.CoqCover3.OneRing.prime_dist_translation_invariant (true; Rocq's proof rests on the Admitted false cyclic_dist_shift_invariant, but only at reduced inputs, where CyclicDistance.cyclic_dist_shift_invariant proves it)
+number-systems/OneCompositionalRing.v	258	prime_dist_max_translation_invariant	PORTED	TDLean.NumberTheory.CoqCover3.OneRing.prime_dist_max_translation_invariant (true; Rocq's proof rests on the Admitted false cyclic_dist_shift_invariant, but only at reduced inputs, where CyclicDistance.cyclic_dist_shift_invariant proves it)
+number-systems/OneCompositionalRing.v	277	ONE_RING_PRIME_METRIC	PORTED	TDLean.NumberTheory.CoqCover3.OneRing.ONE_RING_PRIME_METRIC (true; Rocq's proof rests on the Admitted false cyclic_dist_shift_invariant, but only at reduced inputs, where CyclicDistance.cyclic_dist_shift_invariant proves it)
+number-systems/QInterval.v	24	half_in_interval	TABLE	TDLean.NumberTheory.CoqCover2.QInt.q_interval_table
+number-systems/QInterval.v	31	third_in_interval	TABLE	TDLean.NumberTheory.CoqCover2.QInt.q_interval_table
+number-systems/QInterval.v	38	one_q_in_interval	TABLE	TDLean.NumberTheory.CoqCover2.QInt.q_interval_table
+number-systems/QInterval.v	47	zero_q_not_in_interval	TABLE	TDLean.NumberTheory.CoqCover2.QInt.q_interval_table
+number-systems/QInterval.v	53	three_halves_not_in_interval	TABLE	TDLean.NumberTheory.CoqCover2.QInt.q_interval_table
+number-systems/QInterval.v	67	Q_midpoint_between	PORTED	TDLean.NumberTheory.CoqCover2.QInt.Q_midpoint_between
+number-systems/QInterval.v	83	Q_midpoint_pos	PORTED	TDLean.NumberTheory.CoqCover2.QInt.Q_midpoint_pos
+number-systems/QInterval.v	94	Q_midpoint_le_1	PORTED	TDLean.NumberTheory.CoqCover2.QInt.Q_midpoint_le_1
+number-systems/QInterval.v	106	q_density	PORTED	TDLean.NumberTheory.CoqCover2.QInt.q_density
+number-systems/QInterval.v	126	q_pred_extensionality	COVERED	TDLean.NumberTheory.CoqCover2.QInt.q_pred_extensionality (Lean funext + propext)
+number-systems/QInterval.v	154	q_inter_idempotent	COVERED	TDLean.NumberTheory.CoqCover2.QInt.q_inter_idempotent (via Set.inter_self)
+number-systems/QInterval.v	163	q_union_idempotent	COVERED	TDLean.NumberTheory.CoqCover2.QInt.q_union_idempotent (via Set.union_self)
+number-systems/QInterval.v	173	q_inter_full_r	COVERED	TDLean.NumberTheory.CoqCover2.QInt.q_inter_full_r (via Set.inter_univ)
+number-systems/QInterval.v	182	q_union_empty_r	COVERED	TDLean.NumberTheory.CoqCover2.QInt.q_union_empty_r (via Set.union_empty)
+number-systems/QInterval.v	192	q_inter_empty_r	COVERED	TDLean.NumberTheory.CoqCover2.QInt.q_inter_empty_r (via Set.inter_empty)
+number-systems/QInterval.v	201	q_union_full_r	COVERED	TDLean.NumberTheory.CoqCover2.QInt.q_union_full_r (via Set.union_univ)
+number-systems/QInterval.v	213	q_union_complement	COVERED	TDLean.NumberTheory.CoqCover2.QInt.q_union_complement (via Set.union_compl_self) (Rocq uses Axiom classic_q; classical in mathlib too)
+number-systems/QInterval.v	222	q_inter_complement	COVERED	TDLean.NumberTheory.CoqCover2.QInt.q_inter_complement (via Set.inter_compl_self)
+number-systems/QInterval.v	232	q_inter_comm	COVERED	TDLean.NumberTheory.CoqCover2.QInt.q_inter_comm (via Set.inter_comm)
+number-systems/QInterval.v	239	q_union_comm	COVERED	TDLean.NumberTheory.CoqCover2.QInt.q_union_comm (via Set.union_comm)
+number-systems/QInterval.v	259	q_interval_equiv	PORTED	TDLean.NumberTheory.CoqCover2.QInt.q_interval_equiv
+number-systems/QInterval.v	273	q_interval_eq	PORTED	TDLean.NumberTheory.CoqCover2.QInt.q_interval_eq
+number-systems/QInterval.v	287	Q2R_0	COVERED	TDLean.NumberTheory.CoqCover2.QInt.Q2R_01 (via Rat.cast_zero / Rat.cast_one)
+number-systems/QInterval.v	290	Q2R_1	COVERED	TDLean.NumberTheory.CoqCover2.QInt.Q2R_01 (via Rat.cast_zero / Rat.cast_one)
+number-systems/QInterval.v	295	q_real_interval_agree	PORTED	TDLean.NumberTheory.CoqCover2.QInt.q_real_interval_agree
+number-systems/RInterval.v	26	r_pred_extensionality	COVERED	TDLean.NumberTheory.CoqCover2.RInt.r_pred_extensionality (Lean funext + propext; IntervalEquiv.v's Axiom predicate_extensionality is not needed)
+number-systems/RInterval.v	38	predicate_extensionality_derived	DUPLICATE	same statement as RInterval.v:r_pred_extensionality (proved by `exact` it); see CoqCover2.RInt.r_pred_extensionality
+number-systems/RInterval.v	47	interval_predicates_eq_derived	PORTED	TDLean.NumberTheory.CoqCover2.RInt.interval_predicates_eq_derived
+number-systems/RInterval.v	64	interval_bounded_by_1	PORTED	TDLean.NumberTheory.CoqCover2.RInt.interval_bounded_by_1
+number-systems/RInterval.v	73	interval_subset_bound	PORTED	TDLean.NumberTheory.CoqCover2.RInt.interval_subset_bound
+number-systems/RInterval.v	82	interval_completeness	COVERED	TDLean.NumberTheory.CoqCover2.RInt.interval_completeness (via Real.exists_isLUB)
+number-systems/RInterval.v	97	interval_sup_positive	PORTED	TDLean.NumberTheory.CoqCover2.RInt.interval_sup_positive
+number-systems/RInterval.v	111	interval_sup_in_interval	PORTED	TDLean.NumberTheory.CoqCover2.RInt.interval_sup_in_interval
+number-systems/RInterval.v	130	interval_dense_R	PORTED	TDLean.NumberTheory.CoqCover2.RInt.interval_dense_R
+number-systems/RInterval.v	150	Q_dense_in_interval	PORTED	TDLean.NumberTheory.CoqCover2.RInt.Q_dense_in_interval (Rocq rests on Axiom Q_dense_in_R; it is true, proved here from exists_rat_btwn)
+number-systems/RInterval.v	196	r_inter_idempotent	COVERED	TDLean.NumberTheory.CoqCover2.RInt.r_inter_idempotent (via Set.inter_self)
+number-systems/RInterval.v	205	r_union_idempotent	COVERED	TDLean.NumberTheory.CoqCover2.RInt.r_union_idempotent (via Set.union_self)
+number-systems/RInterval.v	214	r_inter_full	COVERED	TDLean.NumberTheory.CoqCover2.RInt.r_inter_full (via Set.inter_univ)
+number-systems/RInterval.v	223	r_union_empty	COVERED	TDLean.NumberTheory.CoqCover2.RInt.r_union_empty (via Set.union_empty)
+number-systems/RInterval.v	232	r_inter_empty	COVERED	TDLean.NumberTheory.CoqCover2.RInt.r_inter_empty (via Set.inter_empty)
+number-systems/RInterval.v	241	r_union_full	COVERED	TDLean.NumberTheory.CoqCover2.RInt.r_union_full (via Set.union_univ)
+number-systems/RInterval.v	250	r_union_complement	COVERED	TDLean.NumberTheory.CoqCover2.RInt.r_union_complement (via Set.union_compl_self) (Rocq uses Axiom classic_r; classical in mathlib too)
+number-systems/RInterval.v	259	r_inter_complement	COVERED	TDLean.NumberTheory.CoqCover2.RInt.r_inter_complement (via Set.inter_compl_self)
+number-systems/RInterval.v	268	r_inter_comm	COVERED	TDLean.NumberTheory.CoqCover2.RInt.r_inter_comm (via Set.inter_comm)
+number-systems/RInterval.v	275	r_union_comm	COVERED	TDLean.NumberTheory.CoqCover2.RInt.r_union_comm (via Set.union_comm)
+number-systems/RInterval.v	299	nat_R_interval	PORTED	TDLean.NumberTheory.CoqCover2.RInt.nat_R_interval
+number-systems/RInterval.v	332	inv_nat_in_interval	PORTED	TDLean.NumberTheory.CoqCover2.RInt.inv_nat_in_interval
+number-systems/RInterval.v	348	inv_naturals_upper_bound	PORTED	TDLean.NumberTheory.CoqCover2.RInt.inv_naturals_upper_bound
+number-systems/RInterval.v	355	inv_naturals_lub	PORTED	TDLean.NumberTheory.CoqCover2.RInt.inv_naturals_lub
+number-systems/RInterval.v	368	inv_naturals_sup_in_interval	DUPLICATE	statement is `in_interval_conj 1`, same as LinAlgInterval.v:witness_above (name overclaims: no sup involved); see CoqCover2.RInt.witness_above
+number-systems/RInterval.v	400	axiom_is_theorem	PORTED	TDLean.NumberTheory.CoqCover2.RInt.axiom_is_theorem
+number-systems/RInterval.v	408	axiom_justified	DUPLICATE	same statement as RInterval.v:interval_predicates_eq_derived; see CoqCover2.RInt.interval_predicates_eq_derived
+number-systems/UnitInvariantBound.v	57	linf_sq_le_l2_sq	PORTED	TDLean.NumberTheory.CoqCover3.UnitBound.linf_sq_le_l2_sq
+number-systems/UnitInvariantBound.v	84	l2_sq_le_3_linf_sq	PORTED	TDLean.NumberTheory.CoqCover3.UnitBound.l2_sq_le_3_linf_sq
+number-systems/UnitInvariantBound.v	108	lower_bound_tight	TABLE	TDLean.NumberTheory.CoqCover3.UnitBound.bounds_tight
+number-systems/UnitInvariantBound.v	115	upper_bound_tight	TABLE	TDLean.NumberTheory.CoqCover3.UnitBound.bounds_tight
+number-systems/UnitInvariantBound.v	130	linf_sq_scales	PORTED	TDLean.NumberTheory.CoqCover3.UnitBound.linf_sq_scales
+number-systems/UnitInvariantBound.v	142	l2_sq_scales	PORTED	TDLean.NumberTheory.CoqCover3.UnitBound.l2_sq_scales
+number-systems/UnitInvariantBound.v	151	bound_is_scale_invariant	PORTED	TDLean.NumberTheory.CoqCover3.UnitBound.bound_is_scale_invariant (both sides of each iff hold unconditionally)
+number-systems/UnitInvariantBound.v	168	UNIT_INVARIANT_BOUND	PORTED	TDLean.NumberTheory.CoqCover3.UnitBound.UNIT_INVARIANT_BOUND
+number-systems/arithmetic_field_conjecture.v	39	mod_multiple	COVERED	TDLean.NumberTheory.CoqCover2.AFC.mod_multiple (via Nat.mul_mod_left)
+number-systems/arithmetic_field_conjecture.v	51	vacuum_total	PORTED	TDLean.NumberTheory.CoqCover2.AFC.vacuum_total
+number-systems/arithmetic_field_conjecture.v	58	vacuum_exclusive	PORTED	TDLean.NumberTheory.CoqCover2.AFC.vacuum_exclusive
+number-systems/arithmetic_field_conjecture.v	70	square_mod4	PORTED	TDLean.NumberTheory.CoqCover2.AFC.square_mod4
+number-systems/arithmetic_field_conjecture.v	97	squares_in_vacuum	PORTED	TDLean.NumberTheory.CoqCover2.AFC.squares_in_vacuum
+number-systems/arithmetic_field_conjecture.v	101	two_self_annihilates	PORTED	TDLean.NumberTheory.CoqCover2.AFC.two_self_annihilates
+number-systems/arithmetic_field_conjecture.v	112	attractor_total	PORTED	TDLean.NumberTheory.CoqCover2.AFC.attractor_total
+number-systems/arithmetic_field_conjecture.v	120	attractor_no_inverse	PORTED	TDLean.NumberTheory.CoqCover2.AFC.attractor_no_inverse (name overclaims: only says 1 has no additive inverse in ℕ)
+number-systems/arithmetic_field_conjecture.v	124	attractor_has_inv	PORTED	TDLean.NumberTheory.CoqCover2.AFC.attractor_has_inv
+number-systems/arithmetic_field_conjecture.v	142	stable_bool_spec	PORTED	TDLean.NumberTheory.CoqCover2.AFC.stable_bool_spec
+number-systems/arithmetic_field_conjecture.v	154	mod12_mod3	COVERED	TDLean.NumberTheory.CoqCover2.AFC.mod12_mod3 (via Nat.mod_mod_of_dvd)
+number-systems/arithmetic_field_conjecture.v	164	mod12_mod4	COVERED	TDLean.NumberTheory.CoqCover2.AFC.mod12_mod4 (via Nat.mod_mod_of_dvd)
+number-systems/arithmetic_field_conjecture.v	174	field_factorizes	PORTED	TDLean.NumberTheory.CoqCover2.AFC.field_factorizes
+number-systems/arithmetic_field_conjecture.v	178	stable_small_fwd	PORTED	TDLean.NumberTheory.CoqCover2.AFC.stable_small_fwd
+number-systems/arithmetic_field_conjecture.v	197	stable_small_bwd	PORTED	TDLean.NumberTheory.CoqCover2.AFC.stable_small_bwd
+number-systems/arithmetic_field_conjecture.v	205	stable_iff_mod12	PORTED	TDLean.NumberTheory.CoqCover2.AFC.stable_iff_mod12
+number-systems/arithmetic_field_conjecture.v	230	V1_mul_V1	PORTED	TDLean.NumberTheory.CoqCover2.AFC.V1_mul_V1
+number-systems/arithmetic_field_conjecture.v	242	V3_mul_V3	PORTED	TDLean.NumberTheory.CoqCover2.AFC.V3_mul_V3
+number-systems/arithmetic_field_conjecture.v	254	V1_mul_V3	PORTED	TDLean.NumberTheory.CoqCover2.AFC.V1_mul_V3
+number-systems/arithmetic_field_conjecture.v	270	mod3_integral_domain	PORTED	TDLean.NumberTheory.CoqCover2.AFC.mod3_integral_domain
+number-systems/arithmetic_field_conjecture.v	283	stable_mul_closed	PORTED	TDLean.NumberTheory.CoqCover2.AFC.stable_mul_closed
+number-systems/arithmetic_field_conjecture.v	305	prime_gt3_not_even	PORTED	TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_not_even
+number-systems/arithmetic_field_conjecture.v	312	prime_gt3_not_div3	PORTED	TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_not_div3
+number-systems/arithmetic_field_conjecture.v	319	prime_gt3_odd	PORTED	TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_odd
+number-systems/arithmetic_field_conjecture.v	336	prime_gt3_not_A0	PORTED	TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_not_A0
+number-systems/arithmetic_field_conjecture.v	352	AFC_I	PORTED	TDLean.NumberTheory.CoqCover2.AFC.AFC_I (the 'conjecture' is a theorem: primes > 3 are ≡ 1, 5, 7, 11 mod 12)
+number-systems/arithmetic_field_conjecture.v	365	product_of_primes	PORTED	TDLean.NumberTheory.CoqCover2.AFC.product_of_primes
+number-systems/arithmetic_field_conjecture.v	376	two_not_stable	PORTED	TDLean.NumberTheory.CoqCover2.AFC.two_not_stable
+number-systems/arithmetic_field_conjecture.v	382	three_not_stable	PORTED	TDLean.NumberTheory.CoqCover2.AFC.three_not_stable
+number-systems/arithmetic_field_conjecture.v	387	stable_no_even_factor	PORTED	TDLean.NumberTheory.CoqCover2.AFC.stable_no_even_factor
+number-systems/arithmetic_field_conjecture.v	411	stable_no_3_factor	PORTED	TDLean.NumberTheory.CoqCover2.AFC.stable_no_3_factor
+number-systems/arithmetic_field_conjecture.v	418	stable_pow	PORTED	TDLean.NumberTheory.CoqCover2.AFC.stable_pow
+number-systems/arithmetic_field_conjecture.v	432	stable_prime_factor_gt3	PORTED	TDLean.NumberTheory.CoqCover2.AFC.stable_prime_factor_gt3
+number-systems/div_mod_field.v	65	check_mod_0	TABLE	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_checks
+number-systems/div_mod_field.v	66	check_mod_1	TABLE	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_checks
+number-systems/div_mod_field.v	67	check_mod_6	TABLE	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_checks
+number-systems/div_mod_field.v	68	check_mod_7	TABLE	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_checks
+number-systems/div_mod_field.v	69	check_mod_13	TABLE	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_checks
+number-systems/div_mod_field.v	72	check_div_0	TABLE	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_checks
+number-systems/div_mod_field.v	73	check_div_1	TABLE	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_checks
+number-systems/div_mod_field.v	74	check_div_6	TABLE	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_checks
+number-systems/div_mod_field.v	75	check_div_7	TABLE	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_checks
+number-systems/div_mod_field.v	76	check_div_13	TABLE	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_checks
+number-systems/div_mod_field.v	79	check_diag_0	TABLE	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_checks
+number-systems/div_mod_field.v	80	check_diag_1	TABLE	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_checks
+number-systems/div_mod_field.v	81	check_diag_7	TABLE	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_checks
+number-systems/div_mod_field.v	82	check_diag_13	TABLE	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_checks
+number-systems/div_mod_field.v	86	period_check	PORTED	TDLean.NumberTheory.CoqCover2.DivMod.period_check
+number-systems/div_mod_field.v	103	mod_lives_on_mod3	COVERED	TDLean.NumberTheory.CoqCover2.DivMod.mod_lives_on_mod3 (via TDLean.NumberTheory.DiagonalPrimalityConjecture.crt3)
+number-systems/div_mod_field.v	115	att_stable	COVERED	TDLean.NumberTheory.CoqCover2.DivMod.att_stable (via DiagonalPrimalityConjecture.crt3)
+number-systems/div_mod_field.v	135	div_gen_finite	PORTED	TDLean.NumberTheory.CoqCover2.DivMod.div_gen_finite
+number-systems/div_mod_field.v	143	div_lives_on_mod2	PORTED	TDLean.NumberTheory.CoqCover2.DivMod.div_lives_on_mod2
+number-systems/div_mod_field.v	168	gen_maps_to_div	PORTED	TDLean.NumberTheory.CoqCover2.DivMod.gen_maps_to_div
+number-systems/div_mod_field.v	187	diagonal_encodes_div_mod	PORTED	TDLean.NumberTheory.CoqCover2.DivMod.diagonal_encodes_div_mod
+number-systems/div_mod_field.v	222	mod3_period6	PORTED	TDLean.NumberTheory.CoqCover2.DivMod.mod3_period6
+number-systems/div_mod_field.v	234	mod_lives_on_mod3_ind	DUPLICATE	same statement as div_mod_field.v:mod_lives_on_mod3 (proved by `exact` it; no induction despite the name); see CoqCover2.DivMod.mod_lives_on_mod3
+number-systems/div_mod_field.v	242	div_lives_on_mod2_ind	DUPLICATE	same statement as div_mod_field.v:div_lives_on_mod2 (proved by `exact` it); see CoqCover2.DivMod.div_lives_on_mod2
+number-systems/div_mod_field.v	258	mod_lives_on_mod9	COVERED	TDLean.NumberTheory.CoqCover2.DivMod.mod_lives_on_mod9 (via Nat.mod_mod_of_dvd)
+number-systems/div_mod_field.v	269	div_lives_on_mod8	PORTED	TDLean.NumberTheory.CoqCover2.DivMod.div_lives_on_mod8
+number-systems/div_mod_field.v	290	diagonal72_encodes_div_mod	PORTED	TDLean.NumberTheory.CoqCover2.DivMod.diagonal72_encodes_div_mod
+number-systems/div_mod_field.v	336	div_mod_field_theorem	PORTED	TDLean.NumberTheory.CoqCover2.DivMod.div_mod_field_theorem
+number-systems/nat_as_gen_obj.v	82	zero_is_additive_identity	NOT-PORTED	uses zero := Zero zero_witness, from Axiom zero_witness : MapOperator Nat (that type is empty in the set model; untrusted); content is the defining equation of add
+number-systems/nat_as_gen_obj.v	92	succ_carries_witness	NOT-PORTED	restated definition: succ n := Succ n (generative_witness Nat n), proof is reflexivity; the custom Nat is empty without Axiom zero_witness
+number-systems/nat_as_gen_obj.v	105	naturals_are_generative	NOT-PORTED	uses Axiom zero_witness (untrusted, inhabits a type empty in the set model); content is the definitions of succ and one
+number-systems/octonion_kernel_octree.v	63	fano_has_7_lines	NOT-PORTED	vacuous: length of a 7-element literal list; the Fano plane is proved in Symbols.Fano
+number-systems/octonion_kernel_octree.v	68	seven_symbols_match_fano	NOT-PORTED	vacuous: statement is 7 = 7
+number-systems/octonion_kernel_octree.v	79	oct_norm_multiplicative	NOT-PORTED	restated definition: oct_norm_sq is the constant 1; no octonion multiplication in the file
+number-systems/octonion_kernel_octree.v	101	critical_node_is_operator	NOT-PORTED	reflexivity on a literal: oct_address [4] = e4 by the definition's match
+number-systems/octree_canonical_encoding.v	32	encode1D_injective	COVERED	TDLean.NumberTheory.CoqCover3.DotEnc.encode1D_injective (Symbols.Line.encode_injective; encode1D = encode_symbol verbatim)
+number-systems/octree_canonical_encoding.v	42	halving_is_info_bit	COVERED	TDLean.NumberTheory.CoqCover3.DotEnc.halving_is_info_bit (Symbols.Line.halfstep_encoding_perfect)
+number-systems/octree_canonical_encoding.v	54	rank_is_tree_depth	COVERED	TDLean.NumberTheory.CoqCover3.DotEnc.rank_is_tree_depth (Symbols.Line.halfstep_encoding_perfect)
+number-systems/octree_canonical_encoding.v	68	octree_arises_from_3_axes	NOT-PORTED	vacuous: 2^3 = 8 with octree_children defined as 8
+number-systems/octree_canonical_encoding.v	84	octree_reaches_critical_line	NOT-PORTED	vacuous: statement is True (under two unused lets)
+number-systems/set_field_closure.v	65	nat_is_unit_iff	PORTED	TDLean.NumberTheory.CoqCover3.SetField.nat_is_unit_iff
+number-systems/set_field_closure.v	88	pos1_on_diagonal	TABLE	TDLean.NumberTheory.CoqCover3.SetField.diagonal_points
+number-systems/set_field_closure.v	94	pos5_on_diagonal	TABLE	TDLean.NumberTheory.CoqCover3.SetField.diagonal_points
+number-systems/set_field_closure.v	100	only_two_units	PORTED	TDLean.NumberTheory.CoqCover3.SetField.only_two_units
+number-systems/set_field_closure.v	110	units_are_positions	COVERED	TDLean.NumberTheory.CoqCover3.SetField.units_are_positions (Symbols.Primes.resonant_iff_position)
+number-systems/set_field_closure.v	155	unit_of_mod6	COVERED	TDLean.NumberTheory.CoqCover3.SetField.unit_of_mod6 (Symbols.Primes.resonant_iff_position)
+number-systems/set_field_closure.v	179	diagonal_generates_incomparability	PORTED	TDLean.NumberTheory.CoqCover3.SetField.diagonal_generates_incomparability
+number-systems/set_field_closure.v	206	exp2_pos	PORTED	TDLean.NumberTheory.CoqCover3.SetField.exp2_pos
+number-systems/set_field_closure.v	209	pow2_mod2	PORTED	TDLean.NumberTheory.CoqCover3.SetField.pow2_mod2
+number-systems/set_field_closure.v	231	fermat_maps_to_diagonal	FALSE	TDLean.NumberTheory.CoqCover3.SetField.fermat_maps_to_diagonal_false (F_0 = 3); true for n>=1: TDLean.NumberTheory.CoqCover3.SetField.fermat_maps_to_diagonal_of_pos
+number-systems/set_field_closure.v	239	fermat_is_unit	FALSE	TDLean.NumberTheory.CoqCover3.SetField.fermat_is_unit_false (F_0 = 3); true for n>=1: TDLean.NumberTheory.CoqCover3.SetField.fermat_is_unit_of_pos
+number-systems/set_field_closure.v	249	fermat_permanently_diagonal	FALSE	TDLean.NumberTheory.CoqCover3.SetField.fermat_permanently_diagonal_false (F_0 = 3); true for n>=1: TDLean.NumberTheory.CoqCover3.SetField.fermat_is_unit_of_pos
+number-systems/set_field_closure.v	310	diagonal_closed_under_mul	PORTED	TDLean.NumberTheory.CoqCover3.SetField.diagonal_closed_under_mul
+number-systems/set_field_closure.v	332	zero_not_on_diagonal	TABLE	TDLean.NumberTheory.CoqCover3.SetField.diagonal_points
+number-systems/set_field_closure.v	338	diagonal_identity	PORTED	TDLean.NumberTheory.CoqCover3.SetField.diagonal_identity
+number-systems/tdfloat_dot_encoding.v	68	kind_info_bit_bounded	PORTED	TDLean.NumberTheory.CoqCover3.DotEnc.kind_info_bit_bounded
+number-systems/tdfloat_dot_encoding.v	82	integer_fractional_perpendicular	PORTED	TDLean.NumberTheory.CoqCover3.DotEnc.integer_fractional_perpendicular
+number-systems/tdfloat_dot_encoding.v	94	integer_fractional_never_collide	PORTED	TDLean.NumberTheory.CoqCover3.DotEnc.integer_fractional_never_collide
+number-systems/tdfloat_dot_encoding.v	124	dot_is_info_bit	TABLE	TDLean.NumberTheory.CoqCover3.DotEnc.dot_table
+number-systems/tdfloat_dot_encoding.v	136	no_dot_is_integer_axis	TABLE	TDLean.NumberTheory.CoqCover3.DotEnc.dot_table
+number-systems/tdfloat_dot_encoding.v	147	dot_uniquely_determines_axis	TABLE	TDLean.NumberTheory.CoqCover3.DotEnc.dot_table
+number-systems/tdfloat_dot_encoding.v	162	tdfloat_integer_decode_perfect	COVERED	TDLean.NumberTheory.CoqCover3.DotEnc.tdfloat_decode_perfect (Symbols.Line.halfstep_encoding_perfect)
+number-systems/tdfloat_dot_encoding.v	174	tdfloat_fractional_decode_perfect	COVERED	TDLean.NumberTheory.CoqCover3.DotEnc.tdfloat_decode_perfect (Symbols.Line.halfstep_encoding_perfect)
+number-systems/tdfloat_dot_encoding.v	186	tdfloat_encoding_injective	COVERED	TDLean.NumberTheory.CoqCover3.DotEnc.tdfloat_encoding_injective (Symbols.Line.encode_injective)
+number-systems/tdfloat_ieee_resolution.v	47	Q_addition_associative	COVERED	TDLean.NumberTheory.CoqCover3.IEEE.Q_addition_associative (add_assoc on Q; tdfloat_add := Qplus)
+number-systems/tdfloat_ieee_resolution.v	55	Q_multiplication_associative	COVERED	TDLean.NumberTheory.CoqCover3.IEEE.Q_multiplication_associative (mul_assoc)
+number-systems/tdfloat_ieee_resolution.v	64	Q_addition_commutative	COVERED	TDLean.NumberTheory.CoqCover3.IEEE.Q_addition_commutative (add_comm)
+number-systems/tdfloat_ieee_resolution.v	85	one_tenth_plus_two_tenths_exact	TABLE	TDLean.NumberTheory.CoqCover3.IEEE.decimal_sums
+number-systems/tdfloat_ieee_resolution.v	92	decimal_sum_left_assoc	TABLE	TDLean.NumberTheory.CoqCover3.IEEE.decimal_sums
+number-systems/tdfloat_ieee_resolution.v	98	decimal_sum_right_assoc	TABLE	TDLean.NumberTheory.CoqCover3.IEEE.decimal_sums
+number-systems/tdfloat_ieee_resolution.v	106	decimal_associativity_exact	TABLE	TDLean.NumberTheory.CoqCover3.IEEE.decimal_sums
+number-systems/tdfloat_ieee_resolution.v	153	ieee_add_not_associative	PORTED	TDLean.NumberTheory.CoqCover3.IEEE.ieee_add_not_associative (Admitted in Rocq; follows from its two fl axioms, taken as hypotheses)
+number-systems/tdfloat_ieee_resolution.v	209	tdfloat_add_is_exact	NOT-PORTED	restated definition: tdfloat_add a b := a + b; proof is reflexivity
+number-systems/tdfloat_ieee_resolution.v	217	tdfloat_addition_associative	COVERED	TDLean.NumberTheory.CoqCover3.IEEE.Q_addition_associative (add_assoc on Q; tdfloat_add := Qplus)
+number-systems/tdfloat_ieee_resolution.v	228	tdfloat_zero_point_one_plus_zero_point_two	TABLE	TDLean.NumberTheory.CoqCover3.IEEE.decimal_sums
+number-systems/tdfloat_ieee_resolution.v	236	tdfloat_multiplication_associative	COVERED	TDLean.NumberTheory.CoqCover3.IEEE.Q_multiplication_associative (mul_assoc)
+number-systems/tdfloat_ieee_resolution.v	247	tdfloat_distributive	COVERED	TDLean.NumberTheory.CoqCover3.IEEE.tdfloat_distributive (mul_add)
+number-systems/tdfloat_ieee_resolution.v	258	tdfloat_all_groupings_equal	COVERED	TDLean.NumberTheory.CoqCover3.IEEE.tdfloat_all_groupings_equal (add_assoc, add_right_comm)
+number-systems/tdfloat_ieee_resolution.v	292	ieee_vs_tdfloat_structural_difference	COVERED	TDLean.NumberTheory.CoqCover3.IEEE.ieee_vs_tdfloat_structural_difference (first conjunct is the unfolding of ieee_add, second is add_assoc)

@@ -1,0 +1,76 @@
+crypto/EigenMerkle.v	139	valid_chain_solves	NOT-PORTED	vacuous: conclusion is (exists _, True), witnessed by 0; name claims a solve it does not prove
+crypto/EigenMerkle.v	162	verification_is_linear	NOT-PORTED	true but trivial combinatorial bound (list length <= a decreasing nat counter) over the bespoke SolverRun record; spectral/Fredholm/eigenvalue vocabulary is decorative (all plain nats)
+crypto/EigenMerkle.v	225	ARC2_SOLVER_ENCODING	NOT-PORTED	conjunction; part 1 is vacuous (exists _, True); the rest are trivial record/finite-map facts in spectral vocabulary; no ARC-AGI solving content (counts live only in comments)
+crypto/PrimeFactorizationTriadic.v	76	prime_3_is_F_class	TABLE	TDLean.NumberTheory.CoqCover4.fieldClass_3
+crypto/PrimeFactorizationTriadic.v	80	prime_2_is_I_class	TABLE	TDLean.NumberTheory.CoqCover4.fieldClass_2
+crypto/PrimeFactorizationTriadic.v	84	prime_gt3_is_N_class	COVERED	TDLean.NumberTheory.CoqCover4.fieldClass_coprime6
+crypto/PrimeFactorizationTriadic.v	110	zero_degenerate	NOT-PORTED	trivial a*0=0 (Nat.mul_zero); name overclaims (degenerate fixed point)
+crypto/PrimeFactorizationTriadic.v	131	prime_2_factors_gaussian	TABLE	TDLean.NumberTheory.CoqCover4.gaussian_11
+crypto/PrimeFactorizationTriadic.v	143	prime_7_factors_eisenstein	NOT-PORTED	statement reduces to 3=3 (2*2-2*1+1*1=3 and RHS 7-4=3); proves nothing about 7, as the file's own comment admits (4-2+1=3... hmm)
+crypto/PrimeFactorizationTriadic.v	149	prime_7_eisenstein_norm	TABLE	TDLean.NumberTheory.CoqCover4.eisenstein_7
+crypto/PrimeFactorizationTriadic.v	181	F_prime_absorption	COVERED	TDLean.NumberTheory.CoqCover4.f_absorption
+crypto/PrimeFactorizationTriadic.v	191	I_prime_self_stable	TABLE	TDLean.NumberTheory.CoqCover4.gcd_22
+crypto/PrimeFactorizationTriadic.v	227	prime_structure_master	COVERED	TDLean.NumberTheory.CoqCover4.fieldClass_total (with fieldClass_3/fieldClass_2/fieldClass_coprime6/gaussian_11/eisenstein_7/f_absorption)
+crypto/RSA.v	65	FACTORING_WITNESS_EXISTS	NOT-PORTED	vacuous: = vanishing_unit, which restates tower_step's definition (kernel->domain by or_intror); TowerConstruction's tower is trivial (LEDGER 3.5)
+crypto/RSA.v	76	ALL_FACTORS_RESOLVED	NOT-PORTED	vacuous: limit_subsumes o vanishing_unit; tower_limit.domain is the union of trivial steps
+crypto/RSA.v	87	NO_HIDDEN_FACTORS	NOT-PORTED	vacuous: tower_limit.kernel is defined as (fun _ => False), so ~kernel p restates a definition
+crypto/RSA.v	132	RSA_THEORETICAL	NOT-PORTED	vacuous: conjunction of FACTORING_WITNESS_EXISTS/ALL_FACTORS_RESOLVED/NO_HIDDEN_FACTORS; no factoring content
+crypto/RSA.v	179	composite_has_factor	NOT-PORTED	tautological bounded excluded middle (proved by classic): the forall-branch is the negation of the exists-branch; relies on Classical_Prop; no factoring content
+crypto/RSA.v	194	RSA_DECIDABLE	DUPLICATE	identical statement and proof to composite_has_factor (crypto/RSA.v:179)
+crypto/triadic_factorizer_classical.v	86	prime_lpd	COVERED	TDLean.NumberTheory.CoqCover4.prime_minFac_eq
+crypto/triadic_factorizer_classical.v	121	f_projection	COVERED	TDLean.NumberTheory.CoqCover4.minFac_mul_div
+crypto/triadic_factorizer_classical.v	187	f_right_inverse_mult	DUPLICATE	= f_projection (Coq proof is `exact f_projection`), crypto/triadic_factorizer_classical.v:121
+crypto/triadic_factorizer_classical.v	247	commutative_diagram	DUPLICATE	= f_right_inverse_mult (Coq proof is `exact f_right_inverse_mult`), crypto/triadic_factorizer_classical.v:187
+crypto/triadic_factorizer_classical.v	434	triadic_factorizer_classical_form	NOT-PORTED	vacuous: conclusion is literally True (proved by trivial); the claim lives only in comments
+crypto/triadic_semiprime_factorizer.v	65	divides_correct	COVERED	TDLean.NumberTheory.CoqCover4.divides_iff
+crypto/triadic_semiprime_factorizer.v	98	sdf_divides	COVERED	TDLean.NumberTheory.CoqCover4.minFac_mul_div
+crypto/triadic_semiprime_factorizer.v	119	smallest_divisor_pos	COVERED	TDLean.NumberTheory.CoqCover4.minFac_pos
+crypto/triadic_semiprime_factorizer.v	128	smallest_divisor_divides	COVERED	TDLean.NumberTheory.CoqCover4.minFac_mul_div
+crypto/triadic_semiprime_factorizer.v	138	sdf_ge2	COVERED	TDLean.NumberTheory.CoqCover4.minFac_ge_two
+crypto/triadic_semiprime_factorizer.v	152	smallest_divisor_ge2	COVERED	TDLean.NumberTheory.CoqCover4.minFac_ge_two
+crypto/triadic_semiprime_factorizer.v	161	sdf_le_n	COVERED	TDLean.NumberTheory.CoqCover4.minFac_le
+crypto/triadic_semiprime_factorizer.v	202	factor_p_divides	COVERED	TDLean.NumberTheory.CoqCover4.minFac_mod
+crypto/triadic_semiprime_factorizer.v	214	factor_p_ge2	COVERED	TDLean.NumberTheory.CoqCover4.minFac_ge_two
+crypto/triadic_semiprime_factorizer.v	223	factor_q_ge1	COVERED	TDLean.NumberTheory.CoqCover4.factor_exists
+crypto/triadic_semiprime_factorizer.v	308	gen_triadic_correct	COVERED	TDLean.NumberTheory.CoqCover4.triadic_four
+crypto/triadic_semiprime_factorizer.v	330	triadic_factor_correct	COVERED	TDLean.NumberTheory.CoqCover4.triadic_factor_master
+crypto/triadic_semiprime_factorizer.v	357	gen_triadic_phase_correct	COVERED	TDLean.NumberTheory.CoqCover4.triadic_four
+crypto/triadic_semiprime_factorizer.v	386	phase_parity_general	COVERED	TDLean.NumberTheory.CoqCover4.phase_parity
+crypto/triadic_semiprime_factorizer.v	397	all_species_phase_parity	COVERED	TDLean.NumberTheory.CoqCover4.triadic_four
+crypto/triadic_semiprime_factorizer.v	422	triadic_15_correct	TABLE	TDLean.NumberTheory.CoqCover4.factor_examples
+crypto/triadic_semiprime_factorizer.v	430	triadic_21_correct	TABLE	TDLean.NumberTheory.CoqCover4.factor_examples
+crypto/triadic_semiprime_factorizer.v	438	triadic_35_correct	TABLE	TDLean.NumberTheory.CoqCover4.factor_examples
+crypto/triadic_semiprime_factorizer.v	446	triadic_77_correct	TABLE	TDLean.NumberTheory.CoqCover4.factor_examples
+crypto/triadic_semiprime_factorizer.v	463	triadic_factor_produces_four	NOT-PORTED	structural: gen_triadic_factors always returns a fixed 4-element list; no mathematical content
+crypto/triadic_semiprime_factorizer.v	489	factorizer_terminates	COVERED	TDLean.NumberTheory.CoqCover4.factor_exists
+crypto/triadic_semiprime_factorizer.v	506	triadic_factor_master	COVERED	TDLean.NumberTheory.CoqCover4.triadic_factor_master
+crypto/triadic_semiprime_factorizer.v	550	phantom_factorization	COVERED	TDLean.NumberTheory.CoqCover4.triadic_four
+crypto/triadic_semiprime_factorizer.v	560	phantom_same_magnitude	COVERED	TDLean.NumberTheory.CoqCover4.triadic_four
+crypto/triadic_semiprime_factorizer.v	570	phantom_different_primes	NOT-PORTED	trivial: distinct phase tags mkTNum p PhI <> mkTNum p PhN (constructor discrimination); no different primes (same value p)
+crypto/triadic_semiprime_factorizer.v	577	phantom_always_exists	COVERED	TDLean.NumberTheory.CoqCover4.triadic_factor_master (name overclaims: the phantom is just N*N=I)
+crypto/triadic_sha256_analysis.v	270	phantom_requires_mult_structure	NOT-PORTED	Admitted in Coq; an unproven negative claim that in fact contradicts the triadic_sha256_break results
+crypto/triadic_sha256_analysis.v	290	phantom_integer_always_exists	NOT-PORTED	trivial: hash_phantom h = (h, PhN), so the claim is fst=h and snd=PhN by reflexivity; mere re-tag
+crypto/triadic_sha256_analysis.v	298	phantom_not_preimage	NOT-PORTED	trivial reflexivity; honest admission that the phantom is NOT a SHA preimage (SHA(SHA m)=SHA(SHA m))
+crypto/triadic_sha256_break.v	121	phase_flip_involutive	NOT-PORTED	trivial involution of a 2-valued phase tag; part of the vacuous SHA-256 break machinery
+crypto/triadic_sha256_break.v	134	phantom_root_exists	NOT-PORTED	trivial: re-tag an I-value as N via phase_flip; no root or collision produced
+crypto/triadic_sha256_break.v	147	fta_algebra_doubled	NOT-PORTED	trivial list relabeling (map phase_flip over the roots); name claims an FTA doubling with no algebraic content
+crypto/triadic_sha256_break.v	227	encode_phase_neutral	NOT-PORTED	trivial: tencode differs only in the phase tag, so the values are equal by definition
+crypto/triadic_sha256_break.v	234	n_encoding_is_phantom	NOT-PORTED	trivial: phase_flip (I-encoding) = N-encoding by definition
+crypto/triadic_sha256_break.v	285	h_triadic_phase_coherent	NOT-PORTED	trivial: H_triadic preserves the phase tag by definition
+crypto/triadic_sha256_break.v	293	i_n_hash_same_value	NOT-PORTED	vacuous: SHA256_val is an uninterpreted Parameter; the collision is only in the phase tag
+crypto/triadic_sha256_break.v	302	phantom_input_phantom_hash	NOT-PORTED	trivial def-unfold; SHA256_val is opaque
+crypto/triadic_sha256_break.v	309	phantom_hash_is_flip	NOT-PORTED	trivial def-unfold; a phase-tag identity
+crypto/triadic_sha256_break.v	348	simultaneous_fta_break	NOT-PORTED	trivial existence of N-tagged copies; name grossly overclaims (no FTA/SHA break, only re-tagging)
+crypto/triadic_sha256_break.v	426	preimage_space_doubled	NOT-PORTED	vacuous SHA collision: the I- and N-encodings share value and hash-value and differ only in the phase tag; SHA256_val opaque
+crypto/triadic_sha256_break.v	488	checksum_certifies_both_phases	NOT-PORTED	same: phase-tag-only certification; no cryptographic content
+crypto/triadic_sqrt_factor.v	65	two_n_steps_return_to_I	COVERED	TDLean.NumberTheory.CoqCover4.phase_NN
+crypto/triadic_sqrt_factor.v	74	semiprime_square_factors	COVERED	TDLean.NumberTheory.CoqCover4.sq_mul
+crypto/triadic_sqrt_factor.v	81	factor_divides_square	COVERED	TDLean.NumberTheory.CoqCover4.dvd_sq
+crypto/triadic_sqrt_factor.v	96	prime_sq_divides_sq	COVERED	TDLean.NumberTheory.CoqCover4.sq_dvd_sq
+crypto/triadic_sqrt_factor.v	160	perfect_square_correct	COVERED	TDLean.NumberTheory.CoqCover4.sqrt_sq
+crypto/triadic_sqrt_factor.v	171	sqrt_perfect_square	COVERED	TDLean.NumberTheory.CoqCover4.sqrt_sq
+crypto/triadic_sqrt_factor.v	195	square_factor_identity	COVERED	TDLean.NumberTheory.CoqCover4.square_factor_identity
+crypto/triadic_sqrt_factor.v	218	other_factor_correct	COVERED	TDLean.NumberTheory.CoqCover4.other_factor
+crypto/triadic_sqrt_factor.v	314	sqrt_3step_correct	FALSE	TDLean.NumberTheory.CoqCover4.sqrt_3step_correct_false
+crypto/triadic_sqrt_factor.v	330	three_step_bound	NOT-PORTED	vacuously true: steps=0 leaves (p*q)^2, already a perfect square; the Coq Admitted proof claims a stronger 2-steps bound the statement never requires
+crypto/triadic_sqrt_factor.v	442	phase_flip_at_sqrt	COVERED	TDLean.NumberTheory.CoqCover4.phase_II_NN

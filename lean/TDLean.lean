@@ -3676,6 +3676,14 @@ import TDLean.Audit.SymbolsWave1
 import TDLean.Audit.SpectralWave48
 import TDLean.Audit.SpectralXiWave1
 import TDLean.Audit.NumberTheoryWave2
+import TDLean.NumberTheory.CoqCover1
+import TDLean.NumberTheory.CoqCover2
+import TDLean.NumberTheory.CoqCover3
+import TDLean.NumberTheory.CoqCover4
+import TDLean.Audit.NumberTheoryCover1
+import TDLean.Audit.NumberTheoryCover2
+import TDLean.Audit.NumberTheoryCover3
+import TDLean.Audit.NumberTheoryCover4
 import TDLean.Audit.PackagesWave1
 import TDLean.Audit.CategoryWave1
 import TDLean.Audit.SymbolsWave3
