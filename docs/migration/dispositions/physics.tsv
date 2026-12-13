@@ -1,0 +1,1 @@
+physics/TriadicThreeBody.v	438	gauge_invariant_table	NOT-PORTED	vacuous: make_TTB builds the table field from the three positions only and never reads g, so the projection is equal by reflexivity; no gauge action is defined (cf. Physics.ThreeBody header)

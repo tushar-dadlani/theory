@@ -1,0 +1,8 @@
+cascade/Cascade.v	53	chk_aux_true	COVERED	TDLean.Cascade.chkAux_true (same statement, already in Cascade/Tower.lean without an ORACLE tag)
+cascade/Cascade.v	64	chk_aux_false	COVERED	TDLean.Cascade.chkAux_false (same statement, already in Cascade/Tower.lean)
+cascade/Cascade.v	86	wf_supp_lt	COVERED	TDLean.Cascade.wf_supp_lt (same statement, already in Cascade/Tower.lean)
+cascade/Example.v	95	wf_healthy	COVERED	TDLean.Cascade.Example.wf_healthy (already in Cascade/Observable.lean)
+cascade/Example.v	106	wf_cancer	COVERED	TDLean.Cascade.Example.wf_cancer (already in Cascade/Observable.lean)
+cascade/Tower.v	95	delta_self	PORTED	TDLean.Cascade.CoqCover1.delta_self
+cascade/Tower.v	98	delta_other	PORTED	TDLean.Cascade.CoqCover1.delta_other
+cascade/Tower.v	142	cohb_S	PORTED	TDLean.Cascade.CoqCover1.cohb_S (unfolding equation of cohb at a successor level, rfl)
