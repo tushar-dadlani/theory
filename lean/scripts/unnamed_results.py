@@ -21,9 +21,11 @@ named = set()
 for dp, _, fs in os.walk(os.path.join(ROOT, 'lean', 'TDLean')):
     for f in fs:
         if f.endswith('.lean'):
+            cont = False  # an ORACLE name list ending in ',' continues on the next line
             for line in open(os.path.join(dp, f), errors='ignore'):
-                if 'ORACLE' in line and 'NO COQ ORACLE' not in line:
+                if cont or ('ORACLE' in line and 'NO COQ ORACLE' not in line):
                     named.update(re.findall(r"[A-Za-z_][\w']*", line))
+                    cont = line.rstrip().endswith(',')
 
 out = sys.argv[1] if len(sys.argv) > 1 else None
 tot, cov, rows = collections.Counter(), collections.Counter(), collections.defaultdict(list)
