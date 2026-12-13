@@ -1,0 +1,116 @@
+arc-agi/ARC2_CategoricalStructure.v	94	nat_to_color_total_round_trip	COVERED	TDLean.ARC.CoqCover30.nat_to_color_total_round_trip
+arc-agi/ARC2_CategoricalStructure.v	117	deserialize_serialize_row	COVERED	TDLean.ARC.CoqCover30.deserialize_serialize_row_grid
+arc-agi/ARC2_CategoricalStructure.v	127	deserialize_serialize_grid	COVERED	TDLean.ARC.CoqCover30.deserialize_serialize_row_grid
+arc-agi/ARC2_CategoricalStructure.v	213	nat_id_left	COVERED	TDLean.ARC.CoqCover30.compose_laws
+arc-agi/ARC2_CategoricalStructure.v	216	nat_id_right	COVERED	TDLean.ARC.CoqCover30.compose_laws
+arc-agi/ARC2_CategoricalStructure.v	219	nat_compose_assoc	COVERED	TDLean.ARC.CoqCover30.compose_laws
+arc-agi/ARC2_CategoricalStructure.v	229	color_id_left	COVERED	TDLean.ARC.CoqCover30.compose_laws
+arc-agi/ARC2_CategoricalStructure.v	232	color_id_right	COVERED	TDLean.ARC.CoqCover30.compose_laws
+arc-agi/ARC2_CategoricalStructure.v	235	color_compose_assoc	COVERED	TDLean.ARC.CoqCover30.compose_laws
+arc-agi/ARC2_CategoricalStructure.v	370	flip_h_compose_flip_v_functorial	COVERED	TDLean.ARC.CoqCover30.bind_functorial_on_preserving
+arc-agi/ARC2_CategoricalStructure.v	392	bind_compose_pointwise	COVERED	TDLean.ARC.CoqCover30.bind_compose_pointwise
+arc-agi/ARC2_CategoricalStructure.v	434	bind_solver_empty_demos	COVERED	TDLean.ARC.CoqCover30.bind_solver_empty_demos
+arc-agi/ARC2_CategoricalStructure.v	479	seven_symbol_arity_concrete	TABLE	TDLean.ARC.CoqCover30.seven_symbol_arity_concrete
+arc-agi/ARC2_CategoricalStructure.v	492	bind_round_trip_is_identity	COVERED	TDLean.ARC.CoqCover30.bind_round_trip_is_identity
+arc-agi/ARC2_CategoricalStructure.v	517	bind_demos_independent	COVERED	TDLean.ARC.CoqCover30.bind_demos_independent
+arc-agi/ARC2_CategoricalStructure.v	544	flip_h_twice_is_identity	COVERED	TDLean.ARC.CoqCover30.flip_h_twice
+arc-agi/ARC2_CategoricalStructure.v	555	bind_flip_h_twice_is_identity	COVERED	TDLean.ARC.CoqCover30.flip_h_twice
+arc-agi/ARC2_CategoricalStructure.v	568	bind_flip_h_compose_flip_v_concrete	COVERED	TDLean.ARC.CoqCover30.bind_flip_h_compose_flip_v_concrete
+arc-agi/ARC2_IntegratedSolver.v	219	demo_to_transform_total	NOT-PORTED	vacuous: "exists t, f x = t" holds for every total function f (witness f x)
+arc-agi/ARC2_IntegratedSolver.v	274	solver_total	NOT-PORTED	vacuous: "exists t, f x = t" holds for every total function f (witness f x)
+arc-agi/ARC2_IntegratedSolver.v	394	empty_demos_identity	PORTED	TDLean.ARC.CoqCover34.IntegratedSolver.integrated_facts
+arc-agi/ARC2_IntegratedSolver.v	435	transform_phase_total	PORTED	TDLean.ARC.CoqCover34.IntegratedSolver.integrated_facts
+arc-agi/ARC2_IntegratedSolver.v	439	self_demo_I_phase	PORTED	TDLean.ARC.CoqCover34.IntegratedSolver.integrated_facts
+arc-agi/ARC2_IntegratedSolver.v	471	state_output_matches_solver	PORTED	TDLean.ARC.CoqCover34.IntegratedSolver.integrated_facts
+arc-agi/ARC2_SolverSoundness.v	224	demos_consistent_empty	PORTED	TDLean.ARC.CoqCover34.SolverSoundness.demos_consistent_facts
+arc-agi/ARC2_SolverSoundness.v	228	demos_consistent_cons	PORTED	TDLean.ARC.CoqCover34.SolverSoundness.demos_consistent_facts
+arc-agi/ARC2_SolverSoundness.v	235	identity_consistent_self	PORTED	TDLean.ARC.CoqCover34.SolverSoundness.demos_consistent_facts
+arc-agi/ARC2_SolverSoundness.v	302	grid_eqb_true_eq	COVERED	TDLean.ARC.CoqCover34.SolverSoundness.eqb_true_eq
+arc-agi/ARC2_SolverSoundness.v	607	family_eqb_true_eq	COVERED	TDLean.ARC.CoqCover34.SolverSoundness.eqb_true_eq
+arc-agi/ARC2_SolverSoundness.v	646	consensus_picks_family	PORTED	TDLean.ARC.CoqCover34.SolverSoundness.consensus_picks_family
+arc-agi/ARC2_SolverSoundness.v	695	family_to_transform_preserve	PORTED	TDLean.ARC.CoqCover34.SolverSoundness.consensus_picks_family
+arc-agi/ARC2_SolverSoundness.v	742	solver_demo_recovery_implies_consistency	COVERED	TDLean.ARC.CoqCover34.SolverSoundness.solver_demo_recovery_implies_consistency
+arc-agi/ARC2_SoundnessLifting.v	91	nat_to_color_total_round_trip	COVERED	TDLean.ARC.CoqCover33.round_trips
+arc-agi/ARC2_SoundnessLifting.v	127	deserialize_serialize_row	COVERED	TDLean.ARC.CoqCover33.round_trips
+arc-agi/ARC2_SoundnessLifting.v	137	deserialize_serialize_grid	COVERED	TDLean.ARC.CoqCover33.round_trips
+arc-agi/ARC2_SoundnessLifting.v	251	nat_consistent_identity_self	COVERED	TDLean.ARC.CoqCover33.consistency_defs
+arc-agi/ARC2_SoundnessLifting.v	255	nat_consistent_flip_h_self	COVERED	TDLean.ARC.CoqCover33.consistency_defs
+arc-agi/ARC2_SoundnessLifting.v	259	nat_consistent_compose	COVERED	TDLean.ARC.CoqCover33.consistency_defs
+arc-agi/ARC2_SoundnessLifting.v	377	transform_consistent_demo_recovery	COVERED	TDLean.ARC.CoqCover33.transform_consistent_demo_recovery
+arc-agi/ARC2_SoundnessLifting.v	396	transform_solver_sound	COVERED	TDLean.ARC.CoqCover33.consistency_defs
+arc-agi/ARC2_SoundnessLifting.v	475	compose_consistency	COVERED	TDLean.ARC.CoqCover33.consistency_defs
+arc-agi/ARC2_SoundnessLifting.v	666	SOUNDNESS_LIFTING_OK	COVERED	TDLean.ARC.CoqCover33.soundness_lifting_ok
+arc-agi/ARC2_TaskCategory.v	137	deserialize_serialize_row	COVERED	TDLean.ARC.CoqCover31.deserialize_serialize_row_grid
+arc-agi/ARC2_TaskCategory.v	147	deserialize_serialize_grid	COVERED	TDLean.ARC.CoqCover31.deserialize_serialize_row_grid
+arc-agi/ARC2_TaskCategory.v	353	task_left_identity	COVERED	TDLean.ARC.CoqCover31.task_identity_laws
+arc-agi/ARC2_TaskCategory.v	366	task_right_identity	COVERED	TDLean.ARC.CoqCover31.task_identity_laws
+arc-agi/ARC2_TaskCategory.v	383	task_associativity_pointwise	NOT-PORTED	vacuous: the statement is X = X (X := task_morphism C (task_morphism B (task_morphism A test))), closed by reflexivity; associativity proper is function composition, TDLean.ARC.CoqCover31.compose_laws
+arc-agi/ARC2_TaskCategory.v	396	mor_compose_assoc	COVERED	TDLean.ARC.CoqCover31.compose_laws
+arc-agi/ARC2_TaskCategory.v	403	mor_compose_id_left	COVERED	TDLean.ARC.CoqCover31.compose_laws
+arc-agi/ARC2_TaskCategory.v	410	mor_compose_id_right	COVERED	TDLean.ARC.CoqCover31.compose_laws
+arc-agi/ARC2_TaskCategory.v	419	task_compose_via_mor_compose	COVERED	TDLean.ARC.CoqCover31.compose_laws
+arc-agi/ARC2_TaskCategory.v	428	task_assoc_via_mor	COVERED	TDLean.ARC.CoqCover31.compose_laws
+arc-agi/ARC2_TaskCategory.v	443	task_compose_pointwise	COVERED	TDLean.ARC.CoqCover31.compose_laws
+arc-agi/ARC2_TaskCategory.v	447	task_id_left_pointwise	COVERED	TDLean.ARC.CoqCover31.task_identity_laws
+arc-agi/ARC2_TaskCategory.v	454	task_id_right_pointwise	COVERED	TDLean.ARC.CoqCover31.task_identity_laws
+arc-agi/ARC2_TaskCategory.v	460	task_assoc_via_morphism	COVERED	TDLean.ARC.CoqCover31.compose_laws
+arc-agi/ARC2_TaskCategory.v	495	flip_v_task_concrete	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	499	rotate_180_task_concrete	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	516	flip_h_twice_is_identity_concrete	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	527	transpose_twice_is_identity_concrete	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	532	id_then_flip_h	COVERED	TDLean.ARC.CoqCover31.task_identity_laws
+arc-agi/ARC2_TaskCategory.v	538	flip_h_then_id	COVERED	TDLean.ARC.CoqCover31.task_identity_laws
+arc-agi/ARC2_TaskCategory.v	562	task_compose_unfolds	COVERED	TDLean.ARC.CoqCover31.compose_laws
+arc-agi/ARC2_TaskCategory.v	615	task_power_zero	PORTED	TDLean.ARC.CoqCover31.task_power_zero_one
+arc-agi/ARC2_TaskCategory.v	620	task_power_one	PORTED	TDLean.ARC.CoqCover31.task_power_zero_one
+arc-agi/ARC2_TaskCategory.v	625	flip_h_power_two	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	629	transpose_power_two	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	633	rotate_180_power_two	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	638	flip_v_power_two	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	651	d4_orbit_identity	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	655	d4_orbit_flip_h	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	659	d4_orbit_flip_v	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	663	d4_orbit_rotate_180	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	667	d4_orbit_transpose	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskConcat.v	130	deserialize_serialize_row	COVERED	TDLean.ARC.CoqCover32.deserialize_serialize_row_grid
+arc-agi/ARC2_TaskConcat.v	140	deserialize_serialize_grid	COVERED	TDLean.ARC.CoqCover32.deserialize_serialize_row_grid
+arc-agi/ARC2_TaskConcat.v	333	flip_h_double_demo_count	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
+arc-agi/ARC2_TaskConcat.v	341	flip_h_double_acts_as_identity_on_2x2	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	347	id_concat_flip_h	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
+arc-agi/ARC2_TaskConcat.v	352	flip_h_concat_id	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
+arc-agi/ARC2_TaskConcat.v	358	flip_combo_associativity	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
+arc-agi/ARC2_TaskConcat.v	425	n_axis_flip_h_double_concrete	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	437	n_axis_flip_h_flip_v_concrete	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	452	n_axis_transpose_flip_h_concrete	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	465	n_axis_flip_h_transpose_concrete	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	547	full_solver_agrees_n_axis_flip_h_flip_v	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	552	full_solver_agrees_n_axis_transpose_flip_h	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	570	task_morphism_concat_factors_flip_h_flip_v	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	582	task_morphism_concat_factors_transpose_double	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	595	flip_h_concat_squared_is_id_on_2x2	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	600	flip_v_concat_squared_is_id_on_2x2	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	605	rotate_180_concat_squared_is_id_on_2x2	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	610	transpose_concat_squared_is_id_on_2x2	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	627	flip_v_concat_flip_h_is_rotate_180	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	634	flip_h_flip_v_commute_under_concat	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	654	triple_concat_left	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	673	task_concat_power_zero	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
+arc-agi/ARC2_TaskConcat.v	677	task_concat_power_one	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
+arc-agi/ARC2_TaskConcat.v	682	flip_h_power_two_concat_is_id	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	687	transpose_power_two_concat_is_id	TABLE	TDLean.ARC.CoqCover32.taskConcat_table
+arc-agi/ARC2_TaskConcat.v	700	demo_count_concat_id_left	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
+arc-agi/ARC2_TaskConcat.v	706	demo_count_concat_id_right	PORTED	TDLean.ARC.CoqCover32.concat_list_facts
+arc-agi/ARC2_IntegratedSolver.v	45	arc_id_left	DUPLICATE	arc-agi/ARC2_ComposeGrammar.v : arc_id_left (identical statement and identical arc_id/arc_compose definitions; named in TDLean.ARC.Grammar)
+arc-agi/ARC2_IntegratedSolver.v	48	arc_id_right	DUPLICATE	arc-agi/ARC2_ComposeGrammar.v : arc_id_right (identical statement and identical arc_id/arc_compose definitions; named in TDLean.ARC.Grammar)
+arc-agi/ARC2_IntegratedSolver.v	51	arc_compose_assoc	DUPLICATE	arc-agi/ARC2_ComposeGrammar.v : arc_compose_assoc (identical statement and identical arc_id/arc_compose definitions; named in TDLean.ARC.Grammar)
+arc-agi/ARC2_SolverSoundness.v	69	arc_id_left	DUPLICATE	arc-agi/ARC2_ComposeGrammar.v : arc_id_left (identical statement and identical arc_id/arc_compose definitions; named in TDLean.ARC.Grammar)
+arc-agi/ARC2_SolverSoundness.v	72	arc_id_right	DUPLICATE	arc-agi/ARC2_ComposeGrammar.v : arc_id_right (identical statement and identical arc_id/arc_compose definitions; named in TDLean.ARC.Grammar)
+arc-agi/ARC2_SolverSoundness.v	75	arc_compose_assoc	DUPLICATE	arc-agi/ARC2_ComposeGrammar.v : arc_compose_assoc (identical statement and identical arc_id/arc_compose definitions; named in TDLean.ARC.Grammar)
+arc-agi/ARC2_CategoricalStructure.v	321	identity_preserves_image	COVERED	TDLean.ARC.CoqCover30.identity_preserves_image
+arc-agi/ARC2_TaskCategory.v	503	transpose_task_concrete	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	521	flip_h_then_rotate_180_is_flip_v	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	580	flip_h_flip_v_commute	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	591	flip_h_transpose_dont_commute	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_TaskCategory.v	676	d4_orbit_distinctness_flip_h_flip_v	TABLE	TDLean.ARC.CoqCover31.taskCategory_table
+arc-agi/ARC2_IntegratedSolver.v	402	two_demo_eval	COVERED	TDLean.ARC.CoqCover34.IntegratedSolver.two_demo_eval
+arc-agi/ARC2_IntegratedSolver.v	479	INTEGRATED_SOLVER_OK	COVERED	TDLean.ARC.CoqCover34.IntegratedSolver.integrated_solver_ok (true; vacuous clause 1 "exists g, kleisli_solver demos test = g" dropped; the solver composes per-demo transforms, see Integrated.composition_generalization_false)
