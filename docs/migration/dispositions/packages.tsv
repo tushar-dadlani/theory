@@ -1,0 +1,163 @@
+packages/DIM/dim_anon_counter.v	86	counter_op_validb_spec	PORTED	TDLean.Packages.CoqCover2.counter_op_facts
+packages/DIM/dim_anon_counter.v	138	tok_time_enforcement	PORTED	TDLean.Packages.CoqCover2.counter_op_facts
+packages/DIM/dim_anon_counter.v	150	tok_structural_anonymity	NOT-PORTED	exists c, x = c (witness x); vacuous
+packages/DIM/dim_anon_counter.v	160	tok_commitment_unique	PORTED	TDLean.Packages.CoqCover2.tok_commitment_unique (record extensionality)
+packages/DIM/dim_anon_counter.v	175	tok_expired_invalid	PORTED	TDLean.Packages.CoqCover2.counter_op_facts
+packages/DIM/dim_anon_counter.v	184	anon_chain_time_monotone	PORTED	TDLean.Packages.CoqCover2.anon_chain
+packages/DIM/dim_anon_counter.v	194	tally_sound	PORTED	TDLean.Packages.CoqCover2.counter_op_facts
+packages/DIM/dim_anon_counter.v	205	anon_chain_bound	PORTED	TDLean.Packages.CoqCover2.anon_chain
+packages/DIM/dim_arith.v	37	arith_mode_eq_dec	PORTED	TDLean.Packages.CoqCover3.arithModeEqDec
+packages/DIM/dim_arith.v	50	hash_arith_mode_injective	PORTED	TDLean.Packages.CoqCover3.arith_injective
+packages/DIM/dim_arith.v	98	hash_arith_prob_receipt_injective	PORTED	TDLean.Packages.CoqCover3.arith_injective
+packages/DIM/dim_arith.v	142	arith_determinism	PORTED	TDLean.Packages.CoqCover3.arith_injective
+packages/DIM/dim_arith.v	155	arith_mode_divergence	NOT-PORTED	restates Axiom arith_impl_may_diverge verbatim (proof: exact)
+packages/DIM/dim_arith.v	168	arith_mode_binding	NOT-PORTED	UNDERIVABLE (Admitted): signature-binding shape, counter-model TDLean.Packages.DIM.binding_not_derivable; cf. CoqCover2.sig_lemmas_underivable
+packages/DIM/dim_arith.v	201	arith_chain_replay_determinism	PORTED	TDLean.Packages.CoqCover3.arith_chain_replay
+packages/DIM/dim_arith.v	228	replay_is_arith_replay	PORTED	TDLean.Packages.CoqCover3.layer1_is_fixed_mode (compute_is_default_mode as hypothesis)
+packages/DIM/dim_arith.v	239	layer1_is_fixed_mode	PORTED	TDLean.Packages.CoqCover3.layer1_is_fixed_mode (compute_is_default_mode as hypothesis)
+packages/DIM/dim_capability.v	25	cap_subset_refl	PORTED	TDLean.Packages.CoqCover2.capSubset_refl_trans
+packages/DIM/dim_capability.v	28	cap_subset_trans	PORTED	TDLean.Packages.CoqCover2.capSubset_refl_trans
+packages/DIM/dim_cas_abstract.v	56	addr_injective	NOT-PORTED	HashCA.addr_injective restates Axiom collision_resistant verbatim
+packages/DIM/dim_cas_abstract.v	76	addr_injective	PORTED	TDLean.Packages.CoqCover2.cas_abstract (first conjunct: IdentityCA.addr = id is injective)
+packages/DIM/dim_cas_abstract.v	118	addr_contrapositive	PORTED	TDLean.Packages.CoqCover2.cas_abstract
+packages/DIM/dim_cas_abstract.v	126	addr_birthday_bound	PORTED	TDLean.Packages.CoqCover2.cas_abstract
+packages/DIM/dim_cas_abstract.v	143	addr_uniqueness	PORTED	TDLean.Packages.CoqCover2.cas_abstract
+packages/DIM/dim_cas_abstract.v	181	identity_ca_not_preimage_hard	PORTED	TDLean.Packages.CoqCover2.cas_abstract
+packages/DIM/dim_cas_compute.v	94	function_cas_deterministic	PORTED	TDLean.Packages.CoqCover3.cas_determinism
+packages/DIM/dim_cas_compute.v	150	operation_sign_valid	NOT-PORTED	UNDERIVABLE (first two Admitted, the third proved from operation_sign_valid): fail in a model of all crypto axioms: TDLean.Packages.CoqCover3.cas_sig_underivable
+packages/DIM/dim_cas_compute.v	179	attest_produces_valid_receipt	PORTED	TDLean.Packages.CoqCover3.attest_produces_valid_receipt (sign_correct as hypothesis)
+packages/DIM/dim_cas_compute.v	212	function_identity_binding	PORTED	TDLean.Packages.CoqCover3.function_identity_binding (no axiom needed)
+packages/DIM/dim_cas_compute.v	231	cas_receipt_completeness	PORTED	TDLean.Packages.CoqCover3.cas_receipt_completeness (cas_has_preimage, function_cas_faithful as hypotheses)
+packages/DIM/dim_cas_compute.v	256	op_log_authenticity	NOT-PORTED	UNDERIVABLE (first two Admitted, the third proved from operation_sign_valid): fail in a model of all crypto axioms: TDLean.Packages.CoqCover3.cas_sig_underivable
+packages/DIM/dim_cas_compute.v	282	function_composition_closure	NOT-PORTED	restates Axiom function_cas_compose verbatim
+packages/DIM/dim_cas_compute.v	302	minimal_binding_sufficiency	NOT-PORTED	UNDERIVABLE (first two Admitted, the third proved from operation_sign_valid): fail in a model of all crypto axioms: TDLean.Packages.CoqCover3.cas_sig_underivable
+packages/DIM/dim_cas_compute.v	338	cas_access_correct	NOT-PORTED	restates Axiom cas_retrieve_correct verbatim
+packages/DIM/dim_cas_compute.v	361	cross_operator_reproducibility	PORTED	TDLean.Packages.CoqCover3.cas_determinism
+packages/DIM/dim_cas_compute.v	418	memo_sound	PORTED	TDLean.Packages.CoqCover3.cas_determinism
+packages/DIM/dim_cas_compute.v	436	memo_cost_const	NOT-PORTED	memo_verify_cost := cost_verify := 1; literal 1 = 1
+packages/DIM/dim_cas_compute.v	445	memo_cheaper_than_reexec	PORTED	TDLean.Packages.CoqCover3.memo_costs (exec_cost_positive as hypothesis)
+packages/DIM/dim_cas_compute.v	463	memo_batch_linear	PORTED	TDLean.Packages.CoqCover3.memo_costs (exec_cost_positive as hypothesis)
+packages/DIM/dim_cas_compute.v	483	memo_no_quadratic_blowup	PORTED	TDLean.Packages.CoqCover3.memo_costs (exec_cost_positive as hypothesis)
+packages/DIM/dim_complexity.v	74	verify_cost_linear	PORTED	TDLean.Packages.CoqCover2.cost_linear
+packages/DIM/dim_complexity.v	94	provenance_walk_linear	PORTED	TDLean.Packages.CoqCover2.cost_linear
+packages/DIM/dim_complexity.v	112	transition_cost_const	NOT-PORTED	cost_hash + cost_sign = 2 with both defined as the literal 1: literal arithmetic on constants
+packages/DIM/dim_complexity.v	125	depth_decrease_head	PORTED	TDLean.Packages.CoqCover2.chain_heads
+packages/DIM/dim_complexity.v	173	chain_caps_shrink_tail	PORTED	TDLean.Packages.CoqCover2.chain_heads
+packages/DIM/dim_complexity.v	225	chain_valid_implies_cap_containment	PORTED	TDLean.Packages.CoqCover2.chainValid_cap_containment
+packages/DIM/dim_consensus.v	112	disjoint_sublists_length	PORTED	TDLean.Packages.CoqCover2.disjoint_sublists_length
+packages/DIM/dim_consensus.v	139	find_common	PORTED	TDLean.Packages.CoqCover2.find_common (Rocq uses Axiom pubkey_eq_dec; here classical)
+packages/DIM/dim_consensus.v	208	equivocation_detectable	NOT-PORTED	UNDERIVABLE: proved in Rocq only from the Admitted receipt_data_binding; fails in a model of all the axioms: TDLean.Packages.CoqCover2.sig_lemmas_underivable
+packages/DIM/dim_consensus.v	245	honest_no_equivocation	PORTED	TDLean.Packages.CoqCover2.honest_voter
+packages/DIM/dim_consensus.v	261	voter_has_vote	PORTED	TDLean.Packages.CoqCover2.honest_voter
+packages/DIM/dim_consensus.v	275	qc_conflict_implies_equivocation	PORTED	TDLean.Packages.CoqCover2.qc_conflict_implies_equivocation (also cited by DIM.quorum_honest_overlap; now in the Rocq form)
+packages/DIM/dim_consensus.v	378	quorum_threshold_bound	PORTED	TDLean.Packages.CoqCover2.quorum_threshold_bound
+packages/DIM/dim_consensus.v	405	quorum_cert_is_threshold	NOT-PORTED	UNDERIVABLE (Admitted; VerifyThreshold is an uninterpreted Parameter): fails for VerifyThreshold = false: TDLean.Packages.CoqCover2.sig_lemmas_underivable
+packages/DIM/dim_crypto.v	17	H_injective	PORTED	TDLean.Packages.CoqCover2.H_injective (collision_resistant as hypothesis)
+packages/DIM/dim_hash_safety.v	71	birthday_bound_list	PORTED	TDLean.Packages.CoqCover2.birthday_bound_list (holds for every function; no axiom)
+packages/DIM/dim_hash_safety.v	138	length_ext_structurally_safe	PORTED	TDLean.Packages.CoqCover2.hash_safety
+packages/DIM/dim_hash_safety.v	163	sign_covers_hash	PORTED	TDLean.Packages.CoqCover2.hash_safety
+packages/DIM/dim_hash_safety.v	205	impl_divergence_eliminated	PORTED	TDLean.Packages.CoqCover2.hash_safety
+packages/DIM/dim_hash_safety.v	229	revocation_preserves_old_receipts	NOT-PORTED	P -> Q -> P (receipt_valid r -> _ -> receipt_valid r)
+packages/DIM/dim_reproducibility.v	38	hash_rng_log_injective	PORTED	TDLean.Packages.CoqCover3.repro_injective
+packages/DIM/dim_reproducibility.v	61	hash_prob_receipt_injective	PORTED	TDLean.Packages.CoqCover3.repro_injective
+packages/DIM/dim_reproducibility.v	110	rng_log_integrity	PORTED	TDLean.Packages.CoqCover3.repro_injective
+packages/DIM/dim_reproducibility.v	125	prob_receipt_determinism	PORTED	TDLean.Packages.CoqCover3.prob_receipt_determinism
+packages/DIM/dim_reproducibility.v	152	prob_receipt_binding	NOT-PORTED	UNDERIVABLE (Admitted): signature-binding shape refuted from the axioms by the counter-model TDLean.Packages.DIM.binding_not_derivable (Verify = true, one key); cf. CoqCover2.sig_lemmas_underivable
+packages/DIM/dim_reproducibility.v	182	prob_chain_matches_replay	PORTED	TDLean.Packages.CoqCover3.prob_chain_matches_replay
+packages/DIM/dim_reproducibility.v	213	prob_receipt_as_cas_application	NOT-PORTED	P -> P (the conclusion is the last hypothesis)
+packages/DIM/dim_snark_threshold.v	193	snark_threshold_sound	PORTED	TDLean.Packages.CoqCover2.snark_threshold_sound (snark_soundness as hypothesis)
+packages/DIM/dim_snark_threshold.v	209	snark_multisig_reveals_signers	NOT-PORTED	exists f, forall ms, f ms = map fst ms (witness map fst); vacuous
+packages/DIM/dim_snark_threshold.v	220	snark_hides_signers	FALSE	TDLean.Packages.CoqCover2.snark_hides_signers_false (restates the inconsistent Axiom snark_signer_anonymity; fails at policy (0, []); from DIM.snark_signer_anonymity_false)
+packages/DIM/dim_snark_threshold.v	235	snark_verification_constant_cost	NOT-PORTED	verify_snark_cost := cost_verify, so the statement is a definitional identity (Rocq proves it from Axiom snark_succinctness, itself a definitional identity)
+packages/DIM/dim_snark_threshold.v	245	snark_tdel_implies_threshold_sat	DUPLICATE	same statement as snark_threshold_sound (proof is `apply snark_threshold_sound`); listed in the ORACLE of TDLean.Packages.CoqCover2.snark_threshold_sound
+packages/DIM/dim_snark_threshold.v	260	snark_depth_decrease_head	PORTED	TDLean.Packages.CoqCover2.snark_depth
+packages/DIM/dim_snark_threshold.v	274	snark_tchain_depth_monotone	PORTED	TDLean.Packages.CoqCover2.snark_depth
+packages/DIM/dim_snark_threshold.v	294	snark_stronger_anonymity	FALSE	TDLean.Packages.CoqCover2.snark_hides_signers_false (restates the inconsistent Axiom snark_signer_anonymity; fails at policy (0, []); from DIM.snark_signer_anonymity_false)
+packages/DIM/dim_theorems.v	28	cas_integrity	NOT-PORTED	restates Axiom collision_resistant verbatim (dim_crypto.v); see CoqCover2.H_injective
+packages/DIM/dim_theorems.v	40	receipt_unforgeable	PORTED	TDLean.Packages.CoqCover2.receipt_unforgeable (sign_unforgeable at the receipt hash; receipt_valid hypothesis unused)
+packages/DIM/dim_theorems.v	58	delegation_safety	PORTED	TDLean.Packages.CoqCover2.delegation_safety
+packages/DIM/dim_theorems.v	105	chain_compose	PORTED	TDLean.Packages.CoqCover2.chain_compose
+packages/DIM/dim_theorems.v	131	core_invariant	PORTED	TDLean.Packages.CoqCover2.core_invariant (Axiom cas_soundness as hypothesis)
+packages/DIM/dim_theorems.v	160	verification_terminates	PORTED	TDLean.Packages.CoqCover2.verification_terminates
+packages/DIM/dim_theorems.v	181	verification_cost_linear	PORTED	TDLean.Packages.CoqCover2.verification_terminates
+packages/DIM/dim_theorems.v	201	full_delegation_safety	PORTED	TDLean.Packages.CoqCover2.delegation_safety
+packages/DIM/dim_theorems.v	220	no_privilege_escalation	PORTED	TDLean.Packages.CoqCover2.delegation_safety
+packages/DIM/dim_training.v	52	gpu_precision_eq_dec	PORTED	TDLean.Packages.CoqCover3.gpuPrecisionEqDec
+packages/DIM/dim_training.v	62	hash_gpu_precision_injective	PORTED	TDLean.Packages.CoqCover3.training_injective
+packages/DIM/dim_training.v	105	hash_training_config_injective	PORTED	TDLean.Packages.CoqCover3.training_injective
+packages/DIM/dim_training.v	185	hash_training_receipt_injective	PORTED	TDLean.Packages.CoqCover3.training_injective
+packages/DIM/dim_training.v	231	training_determinism	PORTED	TDLean.Packages.CoqCover3.training_injective
+packages/DIM/dim_training.v	245	training_config_divergence	NOT-PORTED	restates an Axiom verbatim (training_config_may_diverge / cross_hardware_may_diverge; proof: exact)
+packages/DIM/dim_training.v	259	training_receipt_binding	NOT-PORTED	UNDERIVABLE (Admitted): signature-binding shape, counter-model TDLean.Packages.DIM.binding_not_derivable; cf. CoqCover2.sig_lemmas_underivable
+packages/DIM/dim_training.v	292	training_chain_replay	PORTED	TDLean.Packages.CoqCover3.training_chain_replay
+packages/DIM/dim_training.v	319	arith_replay_is_training_replay	PORTED	TDLean.Packages.CoqCover3.layer2_is_fixed_training_config (compute_arith_is_training as hypothesis)
+packages/DIM/dim_training.v	330	layer2_is_fixed_training_config	PORTED	TDLean.Packages.CoqCover3.layer2_is_fixed_training_config (compute_arith_is_training as hypothesis)
+packages/DIM/dim_training.v	346	hardware_divergence_warning	NOT-PORTED	restates an Axiom verbatim (training_config_may_diverge / cross_hardware_may_diverge; proof: exact)
+packages/DIM/dim_training.v	364	llm_training_reproducible	DUPLICATE	same statement as training_chain_replay (proof: exact training_chain_replay); listed in the ORACLE of TDLean.Packages.CoqCover3.training_chain_replay
+packages/DIM/dim_training.v	433	cpu_training_cross_hardware	PORTED	TDLean.Packages.CoqCover3.cpu_training_cross_hardware (cpu_hardware_independent as hypothesis; also shows levels 0 and 1 are the same predicate)
+packages/DIM/dim_training.v	471	single_gpu_deterministic_reproducible	PORTED	TDLean.Packages.CoqCover3.training_chain_replay
+packages/DIM/dim_training.v	488	complexity_ladder_subsumption	PORTED	TDLean.Packages.CoqCover3.cpu_training_cross_hardware (cpu_hardware_independent as hypothesis; also shows levels 0 and 1 are the same predicate)
+packages/DIM/dim_training.v	507	training_config_is_function_hash	PORTED	TDLean.Packages.CoqCover3.training_injective
+packages/DIM/dim_training.v	521	training_cross_operator_reproducible	NOT-PORTED	x = x (apply_cas (hash_training_config cfg) h on both sides; proof: reflexivity)
+packages/GHS/InvolutionEquivalence.v	176	native_involution_unique_fixed_point	PORTED	TDLean.Packages.CoqCover1.native_fixed_points
+packages/GHS/InvolutionEquivalence.v	184	lens_intertwines	COVERED	TDLean.Packages.GHS.lens_conj (already ORACLE-named there; Function.Semiconj (lens p) selfDual (nativeInvolution p))
+packages/GHS/InvolutionEquivalence.v	191	lens_maps_fixed_point	PORTED	TDLean.Packages.CoqCover1.native_fixed_points
+packages/GHS/InvolutionEquivalence.v	198	all_problems_equal_involution	NOT-PORTED	problem_involution _ := canonical_inv, so this is reflexivity on a constant function (noted in GHS.lean header)
+packages/GHS/InvolutionEquivalence.v	205	id_morph_commutes	NOT-PORTED	reflexivity: (fun x => x) applied on both sides of the same term
+packages/GHS/InvolutionEquivalence.v	212	id_morph_preserves_01	NOT-PORTED	P -> P (the identity preserves [0,1])
+packages/GHS/InvolutionEquivalence.v	225	all_problems_isomorphic	NOT-PORTED	identity isomorphism of canonical_inv with itself (problem_involution is constant); vacuous, recorded in GHS.lean header
+packages/GHS/InvolutionEquivalence.v	280	affine_lens_intertwines	COVERED	TDLean.Packages.GHS.affine_conj (already ORACLE-named there)
+packages/GHS/InvolutionEquivalence.v	287	affine_lens_maps_fixed_point	COVERED	TDLean.Packages.GHS.affine_conj (already ORACLE-named there)
+packages/GHS/InvolutionEquivalence.v	317	lens_inv_round_trip	COVERED	TDLean.Packages.GHS.lens_conj (already ORACLE-named; lens is a bijection, round trips)
+packages/GHS/InvolutionEquivalence.v	323	lens_round_trip	COVERED	TDLean.Packages.GHS.lens_conj (already ORACLE-named; lens is a bijection, round trips)
+packages/GHS/InvolutionEquivalence.v	339	millennium_problems_are_one_involution	COVERED	TDLean.Packages.GHS.lens_conj + GHS.selfDual_fixed_iff + GHS.affineInv_fixed_iff (already ORACLE-named; item 3 is problem_involution p = canonical_inv by definition)
+packages/GHS/RiemannHypothesis.v	62	forward_diagonal_nonzero	COVERED	TDLean.Packages.GHS.gForward_eq_mul (already ORACLE-named; 1*1=1, (-1)(-1)=1, 0*0=0)
+packages/GHS/RiemannHypothesis.v	98	nontrivial_zero_at_I	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	103	N_is_invertible	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	108	F_is_trivial_zero	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	113	I_has_two_preimages	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	185	zero_pair_domain	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	191	zero_pair_codomain	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	197	zero_pair_map	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	205	F_not_nontrivial_zero	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	255	I_in_collision	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	260	I_out_collision	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	265	F_in_no_collision	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	270	F_out_no_collision	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	278	mult_I_in	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	281	mult_I_out	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	284	mult_F	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	318	nontrivial_zeros_on_diagonal	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	331	zeros_at_identity	TABLE	TDLean.Packages.CoqCover1.rh_tables
+packages/GHS/RiemannHypothesis.v	342	no_off_axis_zeros	FALSE	TDLean.Packages.CoqCover1.no_off_axis_zeros_false (Aborted in Rocq: N_in, N_out, Map have multiplicity 3, 2, 3)
+packages/GHS/RiemannHypothesis.v	378	all_zeros_on_identity_axis	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
+packages/GHS/RiemannHypothesis.v	418	I_in_is_inverse_zero	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
+packages/GHS/RiemannHypothesis.v	426	I_out_is_inverse_zero	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
+packages/GHS/RiemannHypothesis.v	434	F_in_not_inverse_zero	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
+packages/GHS/RiemannHypothesis.v	444	F_out_not_inverse_zero	COVERED	TDLean.Packages.GHS.inverseZero_iff (already ORACLE-named)
+packages/GHS/Triple.v	36	one_pos	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/GHS/Triple.v	37	one_le1	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/GHS/Triple.v	44	third_pos	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/GHS/Triple.v	45	third_le1	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/GHS/Triple.v	50	tower_pos	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/GHS/Triple.v	53	tower_le1	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/GHS/Triple.v	134	effect_in_effect_zone	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/GHS/Triple.v	144	disc_above_tower	PORTED	TDLean.Packages.CoqCover1.triple_depths
+packages/Stratum/StratumCore.v	177	cause_proof_has_cause_kind	PORTED	TDLean.Packages.CoqCover4.kind_facts
+packages/Stratum/StratumCore.v	181	effect_proof_has_prop_kind	PORTED	TDLean.Packages.CoqCover4.kind_facts
+packages/Stratum/StratumCore.v	185	cause_proof_not_effect_kind	PORTED	TDLean.Packages.CoqCover4.kind_facts
+packages/Stratum/StratumCore.v	350	cause_proof_not_typeable_as_effect	PORTED	TDLean.Packages.CoqCover4.typing_facts (lift_is_unique_bridge is just the rule TyLift; the true uniqueness is CoqCover4.lift_inversion)
+packages/Stratum/StratumCore.v	359	reflect_not_typeable_as_cause	PORTED	TDLean.Packages.CoqCover4.typing_facts (lift_is_unique_bridge is just the rule TyLift; the true uniqueness is CoqCover4.lift_inversion)
+packages/Stratum/StratumCore.v	369	reflect_has_prop_kind	PORTED	TDLean.Packages.CoqCover4.kind_facts
+packages/Stratum/StratumCore.v	378	axiom_has_cause_kind	PORTED	TDLean.Packages.CoqCover4.kind_facts
+packages/Stratum/StratumCore.v	388	lift_is_unique_bridge	PORTED	TDLean.Packages.CoqCover4.typing_facts (lift_is_unique_bridge is just the rule TyLift; the true uniqueness is CoqCover4.lift_inversion)
+packages/Stratum/StratumTypes.v	120	cause_proof_is_true	COVERED	TDLean.Packages.Stratum.stratum_basics (already ORACLE-named; unprovable_true_is_godel is CauseProof by definition)
+packages/Stratum/StratumTypes.v	127	cause_proof_is_unprovable	COVERED	TDLean.Packages.Stratum.stratum_basics (already ORACLE-named; unprovable_true_is_godel is CauseProof by definition)
+packages/Stratum/StratumTypes.v	141	effect_and_intro	NOT-PORTED	A -> B -> A /\ B (And.intro)
+packages/Stratum/StratumTypes.v	149	effect_implication	NOT-PORTED	(A -> B) -> A -> B (modus ponens)
+packages/Stratum/StratumTypes.v	161	cause_proof_not_in_effect	COVERED	TDLean.Packages.Stratum.stratum_basics (already ORACLE-named; unprovable_true_is_godel is CauseProof by definition)
+packages/Stratum/StratumTypes.v	172	cause_proof_true_part_lifts	COVERED	TDLean.Packages.Stratum.stratum_basics (already ORACLE-named; unprovable_true_is_godel is CauseProof by definition)
+packages/Stratum/StratumTypes.v	207	unprovable_true_is_godel	COVERED	TDLean.Packages.Stratum.stratum_basics (already ORACLE-named; unprovable_true_is_godel is CauseProof by definition)
+packages/Stratum/StratumTypes.v	232	stratum_proof_trichotomy	COVERED	TDLean.Packages.Stratum.stratum_basics (already ORACLE-named; unprovable_true_is_godel is CauseProof by definition)
+packages/Stratum/StratumTypes.v	248	false_has_no_proof	COVERED	TDLean.Packages.Stratum.stratum_basics (already ORACLE-named; unprovable_true_is_godel is CauseProof by definition)
+packages/Stratum/StratumTypes.v	284	stratum_type_system_properties	COVERED	TDLean.Packages.Stratum.stratum_basics (already ORACLE-named; unprovable_true_is_godel is CauseProof by definition)
