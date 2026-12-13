@@ -1,0 +1,156 @@
+ai-ml/BalancedComputer.v	75	three_problems_same_map	NOT-PORTED	vacuous: RH_map, PNP_map, Poincare_map are all defined as self_dual (= 1 - t); the statement is rfl between three names for one function (TDLean.AIML.ComputerBalanced header)
+ai-ml/BalancedComputer.v	102	half_in_01	TABLE	TDLean.AIML.CoqCover1.Balanced.unit_interval_literals
+ai-ml/BalancedComputer.v	143	zero_in_01	TABLE	TDLean.AIML.CoqCover1.Balanced.unit_interval_literals
+ai-ml/BalancedComputer.v	146	one_in_01	TABLE	TDLean.AIML.CoqCover1.Balanced.unit_interval_literals
+ai-ml/BalancedComputer.v	201	balanced_at_PNP	COVERED	TDLean.AIML.CoqCover1.Balanced.balanced_fixed (from ComputerBalanced.self_dual_unique_fixed_point; PNP_map is defined as self_dual)
+ai-ml/BalancedComputer.v	233	balanced_at_RH	COVERED	TDLean.AIML.CoqCover1.Balanced.balanced_fixed (from ComputerBalanced.self_dual_unique_fixed_point; RH_map is defined as self_dual)
+ai-ml/BalancedComputer.v	240	balanced_on_clifford_torus	COVERED	TDLean.AIML.CoqCover1.Balanced.balanced_fixed (from ComputerBalanced.self_dual_unique_fixed_point; Poincare_map is defined as self_dual)
+ai-ml/BalancedComputer.v	247	RH_PNP_same_condition	NOT-PORTED	vacuous: both conditions unfold to self_dual t = t, so the statement is P <-> P
+ai-ml/BalancedComputer.v	254	all_three_coincide	NOT-PORTED	vacuous: all three conditions unfold to self_dual t = t, so the statement is P <-> P /\ P
+ai-ml/BalancedComputer.v	323	balanced_finds_RH_linearly	COVERED	TDLean.AIML.CoqCover1.Balanced.balanced_master (from ComputerBalanced.self_dual_unique_fixed_point, total_cost_is_linear; says nothing about RH)
+ai-ml/BalancedComputer.v	354	master_theorem	COVERED	TDLean.AIML.CoqCover1.Balanced.balanced_master (from ComputerBalanced.self_dual_involution, self_dual_unique_fixed_point, total_cost_is_linear)
+ai-ml/CodeGen.v	110	codegen_total	NOT-PORTED	vacuous: exists c, c = CodeGen L f (witness is the value itself); holds for any function (AIML.ComputerCodeGen header)
+ai-ml/CodeGen.v	149	universal_realization	NOT-PORTED	vacuous: same_realization unfolds to two copies of (denotes -> exists c, c = CodeGen L f)
+ai-ml/CodeGen.v	174	every_target_language_is_universal	NOT-PORTED	vacuous: universal_language L unfolds to forall f, exists c, c = CodeGen L f
+ai-ml/CodeGen.v	254	codegen_soundness	NOT-PORTED	vacuous: well_typed hypothesis unused; conclusion exists c, c = CodeGen L f
+ai-ml/CodeGen.v	265	codegen_deterministic	NOT-PORTED	vacuous: f1 = f2 -> CodeGen L f1 = CodeGen L f2 is congrArg
+ai-ml/CodeGen.v	306	codegen_natural	NOT-PORTED	vacuous: naturality_holds unfolds to denotes -> exists c, c = CodeGen L f; no evaluation semantics is stated
+ai-ml/DiamondLearning.v	167	four_vertices	PORTED	TDLean.AIML.CoqCover1.Diamond.four_vertices (exhaustiveness of a 4-constructor type)
+ai-ml/DiamondLearning.v	242	tensor_from_diamond_total	PORTED	TDLean.AIML.CoqCover1.Diamond.tensor_from_diamond_total (holds for every Sym3 value; nothing specific to the diamond)
+ai-ml/DiamondLearning.v	358	explanation_total	PORTED	TDLean.AIML.CoqCover1.Diamond.explanation_total (exhaustiveness of CellReason)
+ai-ml/DiamondLearning.v	369	explanation_matches_F_absorb	PORTED	TDLean.AIML.CoqCover1.Diamond.explanation_matches_F_absorb (T_compose M diamond = LearningDiamond.learnStep M; F absorbs)
+ai-ml/DiamondLearning.v	391	axis_count	TABLE	TDLean.AIML.CoqCover1.Diamond.counts
+ai-ml/DiamondLearning.v	392	op_count	TABLE	TDLean.AIML.CoqCover1.Diamond.counts
+ai-ml/DiamondLearning.v	393	inv_count	TABLE	TDLean.AIML.CoqCover1.Diamond.counts
+ai-ml/DiamondLearning.v	394	cell_count	TABLE	TDLean.AIML.CoqCover1.Diamond.counts (3*4*7 = 84)
+ai-ml/FieldDerivedClassifier.v	212	position_is_chars	PORTED	TDLean.AIML.CoqCover1.FieldDerived.position_is_chars (2*(n/2) + n mod 2 = n)
+ai-ml/FieldDerivedClassifier.v	343	verify_is	TABLE	TDLean.AIML.CoqCover1.FieldDerived.verify_table (LearningDiamond.fieldFull = field_full)
+ai-ml/FieldDerivedClassifier.v	346	verify_not	TABLE	TDLean.AIML.CoqCover1.FieldDerived.verify_table
+ai-ml/FieldDerivedClassifier.v	349	verify_true	TABLE	TDLean.AIML.CoqCover1.FieldDerived.verify_table (field_full 4 = I; the file's comment table says N)
+ai-ml/FieldDerivedClassifier.v	352	verify_false	TABLE	TDLean.AIML.CoqCover1.FieldDerived.verify_table (field_full 5 = N; the file's comment table says I)
+ai-ml/FieldDerivedClassifier.v	355	verify_exists	TABLE	TDLean.AIML.CoqCover1.FieldDerived.verify_table
+ai-ml/FieldDerivedClassifier.v	358	verify_theorem	TABLE	TDLean.AIML.CoqCover1.FieldDerived.verify_table
+ai-ml/FieldDerivedClassifier.v	361	verify_identity	TABLE	TDLean.AIML.CoqCover1.FieldDerived.verify_table
+ai-ml/FieldDerivedClassifier.v	364	verify_therefore	TABLE	TDLean.AIML.CoqCover1.FieldDerived.verify_table
+ai-ml/FieldDerivedClassifier.v	531	pipeline_nonempty	PORTED	TDLean.AIML.CoqCover1.FieldDerived.pipeline_facts
+ai-ml/FieldDerivedClassifier.v	539	pipeline_bounded	PORTED	TDLean.AIML.CoqCover1.FieldDerived.pipeline_facts
+ai-ml/Language.v	567	shape_requires_unique_observer	PORTED	TDLean.AIML.CoqCover1.LanguageV.shape_requires_unique_observer (inversion of T_Shape on the T_Var/T_Shape/T_Descend fragment of has_type)
+ai-ml/Language.v	582	descent_reaches_fixed_point	PORTED	TDLean.AIML.CoqCover1.LanguageV.descent_reaches_fixed_point (inversion of T_Descend)
+ai-ml/Language.v	594	descent_output_depth	PORTED	TDLean.AIML.CoqCover1.LanguageV.descent_output_depth (inversion of T_Descend)
+ai-ml/Language.v	638	io_inward_is_unlocated	NOT-PORTED	vacuous: conclusion is literally True (proof auto)
+ai-ml/Language.v	704	descent_is_tower_limit	COVERED	TDLean.AIML.CoqCover1.LanguageV.descent_is_tower_limit (from Spectral.TowerConstruction.limit_is_fixed_point; the limit kernel is empty by definition)
+ai-ml/Language.v	713	descent_idempotent	COVERED	TDLean.AIML.CoqCover1.LanguageV.descent_idempotent (from Spectral.EigenSystem.tower_kernel_succ; strengthened: the fixed-point hypothesis is unnecessary)
+ai-ml/Language.v	751	mapping_injective	NOT-PORTED	vacuous: conclusion is literally True; the 16-row mapping table is a comment
+ai-ml/LanguageFunctor.v	54	all_constructs_distinct	TABLE	TDLean.AIML.CoqCover1.LanguageFunctorV.all_constructs_distinct
+ai-ml/LanguageFunctor.v	193	kernel_Stratum_empty	PORTED	TDLean.AIML.CoqCover1.LanguageFunctorV.stratum_kernel
+ai-ml/LanguageFunctor.v	211	rust_one_exception	COVERED	TDLean.AIML.CoqCover1.LanguageFunctorV.rust_one_exception (from AIML.Language.kernels)
+ai-ml/LanguageFunctor.v	239	python_strictly_weaker_than_rust	COVERED	TDLean.AIML.CoqCover1.LanguageFunctorV.python_strictly_weaker_than_rust (from AIML.Language.kernels)
+ai-ml/LanguageFunctor.v	279	coq_lift_exists_but_unsound	TABLE	TDLean.AIML.CoqCover1.LanguageFunctorV.coq_lift_admit (second conjunct Coq_Admit = Coq_Admit is reflexivity; no unsoundness is stated)
+ai-ml/LanguageFunctor.v	363	python_plus_empty_kernel	PORTED	TDLean.AIML.CoqCover1.LanguageFunctorV.python_plus
+ai-ml/LanguageFunctor.v	391	every_functor_factorizes	PORTED	TDLean.AIML.CoqCover1.LanguageFunctorV.every_functor_factorizes (definitional: Collapse_Stratum is Some)
+ai-ml/LanguageFunctor.v	421	stratum_kernel_size	PORTED	TDLean.AIML.CoqCover1.LanguageFunctorV.stratum_kernel
+ai-ml/LanguageFunctor.v	456	python_plus_reduces_kernel	PORTED	TDLean.AIML.CoqCover1.LanguageFunctorV.python_plus (0 < 3)
+ai-ml/MachineLearning.v	227	fill_all_gaps_cons2	PORTED	TDLean.AIML.CoqCover2.ML.fill_all_gaps_cons2 (equation of Learning.fillAllGaps, rfl)
+ai-ml/MachineLearning.v	318	epoch_advances	PORTED	TDLean.AIML.CoqCover2.ML.epoch_advances
+ai-ml/MachineLearning.v	357	convergence_is_identity	NOT-PORTED	vacuous: at_diagonal_fixed_point d is defined as cosine_sim d = 1 /\ eucl_dist d = 0, the conclusion (P -> P)
+ai-ml/MachineLearning.v	369	fixed_point_collapse	PORTED	TDLean.AIML.CoqCover2.ML.fixed_point_collapse
+ai-ml/MachineLearning.v	405	observer_positive	PORTED	TDLean.AIML.CoqCover2.ML.observer_denoms (n + 1 >= 1)
+ai-ml/MachineLearning.v	413	critical_below_observer	PORTED	TDLean.AIML.CoqCover2.ML.observer_denoms (n + 1 < 2(n + 1))
+ai-ml/MachineLearning.v	430	tower_never_reaches_zero	DUPLICATE	ai-ml/MachineLearning.v : observer_positive (identical statement, proof exact observer_positive); also checked by TDLean.AIML.CoqCover2.ML.observer_denoms
+ai-ml/MachineLearning.v	450	extend_increases_length	PORTED	TDLean.AIML.CoqCover2.ML.extend_increases_length
+ai-ml/MachineLearning.v	517	training_is_deterministic	NOT-PORTED	vacuous: length (train line E) = length (train line E) (reflexivity)
+ai-ml/MachineLearning.v	540	MACHINE_LEARNING_IS_GAP_FILLING	PORTED	TDLean.AIML.CoqCover2.ML.machine_learning_is_gap_filling (conjunction; monotonicity from Learning.train_monotone)
+ai-ml/MemoryTriple.v	309	memory_lefschetz_nonzero	NOT-PORTED	vacuous: memory_lefschetz_number is the literal 1 (Definition), so this is 1 <> 0; no Lefschetz theory in the file
+ai-ml/MemoryTriple.v	344	mem_limit_is_fixed_point	COVERED	TDLean.AIML.CoqCover1.MemoryV.mem_limit_is_fixed_point (from Spectral.TowerConstruction.limit_is_fixed_point; MemFormalSystem/mem_tower_limit are verbatim copies)
+ai-ml/MemoryTriple.v	353	memory_fixed_point_exists	COVERED	TDLean.AIML.CoqCover1.MemoryV.mem_limit_is_fixed_point (the Lefschetz hypothesis is unused)
+ai-ml/MemoryTriple.v	467	override_label_in_algebra	NOT-PORTED	Admitted claim about the uninterpreted Parameter mem_label_override; independent of the file's axioms (true in the AIML.Memory model with override := mem_label; false in a model whose override carries a tag outside the generators, wave_aiml_physics_cascade.md)
+ai-ml/MemoryTriple.v	502	override_then_converge	COVERED	TDLean.AIML.CoqCover1.MemoryV.mem_limit_is_fixed_point (same statement as mem_limit_is_fixed_point)
+ai-ml/MemoryTriple.v	541	memory_kernel_in_domain	NOT-PORTED	vacuous: memory_kernel is defined as memory_domain /\ True; projection
+ai-ml/MemoryTriple.v	554	memory_is_formal_system	NOT-PORTED	vacuous: exists F with kernel <= domain, which is a field of the MemFormalSystem record
+ai-ml/MemoryTriple.v	647	MEMORY_SPECTRAL_TRIPLE	NOT-PORTED	conjunction of Axioms (memory_algebra_closed, cosine axioms for dirac_nonneg, label_is_stable_section) with the vacuous rows above; the axiom content is analysed in AIML.Memory (cosine_sim_well_defined_false, dirac_nonneg, label_stable_forces_constant: conjunct 4 forces a constant label)
+ai-ml/SAT3Computer.v	61	canonical_is_valid	NOT-PORTED	vacuous: valid_computation c is defined as c = canonical_computation; reflexivity
+ai-ml/SAT3Computer.v	224	memory_equals_compute	NOT-PORTED	vacuous: exists I, I = unified C
+ai-ml/SAT3Computer.v	236	no_von_neumann_bottleneck	NOT-PORTED	vacuous: memory C = memory C /\ unified C = unified C
+ai-ml/SAT3Computer.v	341	sat3_computer_is_d_zero	NOT-PORTED	vacuous: exists steps, steps = 1 (from Axiom locate_one_step, itself trivially true: AIML.SAT3.trivial_axioms_hold)
+ai-ml/SAT3Computer.v	352	von_neumann_contained	NOT-PORTED	vacuous: exists C, True (C built on the empty clause list)
+ai-ml/SAT3Computer.v	396	sat3_computes_same_functions	NOT-PORTED	vacuous: exists C, True; f unused
+ai-ml/SAT3Computer.v	409	different_primitive	NOT-PORTED	vacuous: STORE <> LOCATE (two distinct constructors)
+ai-ml/SAT3Computer.v	423	sat3_not_turing	NOT-PORTED	vacuous: exists 2 and 1 with 2 > 1; TM and C unused, no step counting
+ai-ml/SAT3Computer.v	471	sat3_not_quantum	NOT-PORTED	vacuous: exists 1 and 2 with 2 > 1
+ai-ml/SAT3Computer.v	586	SAT3Computer_satisfies_properties	NOT-PORTED	vacuous: each field of SAT3Computer_Properties is exists x, x = ... or x = x
+ai-ml/SAT3Computer.v	603	SAT3Computer_unique	NOT-PORTED	vacuous: exists f, True
+ai-ml/SAT3Computer.v	644	SAT3_contains_all	NOT-PORTED	restated definition: contains is a match returning True on these pairs
+ai-ml/SAT3Computer.v	659	SAT3_not_search	NOT-PORTED	restated definition: search_paradigm is defined by this table
+ai-ml/SAT3Computer.v	672	SAT3_implicit_in_Cook	NOT-PORTED	vacuous: exists C, True; nothing about Cook's theorem (the honest statement is AIML.SAT3.SAT3PolyTimeConjecture, never asserted)
+ai-ml/SAT3English.v	1103	english_3sat_master	COVERED	TDLean.AIML.CoqCover1.SAT3EnglishV.english_3sat_master (from AIML.SAT3English.atomic_satisfiable, dimensions, add_sentence_satisfies, passive_role_swap, quantifier_consistency)
+ai-ml/SAT3Operations.v	114	read_coordinate_in_range	NOT-PORTED	vacuous: read_coordinate is the constant 1 (placeholder), so this is 0 <= 1 <= 1
+ai-ml/SAT3Operations.v	670	locate_english_one_reading	NOT-PORTED	vacuous: exists steps, steps = 1
+ai-ml/Transformer.v	86	T1_discrete_observer_stable	NOT-PORTED	vacuous: has_unique_observer is defined as the conclusion (proof exact H)
+ai-ml/Transformer.v	140	T3_no_observer_no_upward_chain	NOT-PORTED	vacuous: ~P -> ~P for P = has_unique_observer unfolded
+ai-ml/Transformer.v	153	T2_T3_uniform_breaks_chain	COVERED	TDLean.AIML.CoqCover1.TransformerV.uniform_breaks_chain (from AIML.Transformer.uniform_no_unique_min; weights over Fin n instead of nat indices below n)
+ai-ml/VoiceStabilization.v	154	own_voice_stabilizes	NOT-PORTED	no mathematical content: stabilized S unfolds to the record field source_holds, set to True by hand (file banner: axioms encode the conclusions)
+ai-ml/VoiceStabilization.v	171	own_voice_confirms_position	NOT-PORTED	vacuous: projections of two record fields of LocatedObserver (has_position, specific_kernel)
+ai-ml/VoiceStabilization.v	193	real_voice_stabilizes_clean	NOT-PORTED	vacuous: source field set to True by hand; conclusion is True
+ai-ml/VoiceStabilization.v	215	ai_voice_destabilizes	NOT-PORTED	vacuous: source field of ai_voice is False by definition; conclusion is ~False
+ai-ml/VoiceStabilization.v	239	destabilization_is_apparatus_mismatch	NOT-PORTED	vacuous: True /\ ~False
+ai-ml/VoiceStabilization.v	274	text_does_not_trigger_apparatus	NOT-PORTED	vacuous: text_apparatus_trigger is defined as False
+ai-ml/VoiceStabilization.v	282	text_never_triggers_apparatus	DUPLICATE	ai-ml/VoiceStabilization.v : text_does_not_trigger_apparatus (identical statement); that row is NOT-PORTED (vacuous, trigger defined as False)
+ai-ml/VoiceStabilization.v	290	text_is_neutral	NOT-PORTED	vacuous: False <-> False after unfolding the definition
+ai-ml/VoiceStabilization.v	308	voice_gap	NOT-PORTED	vacuous: True /\ ~False /\ (... -> True /\ ~False) with the source fields set by hand
+ai-ml/VoiceStabilization.v	347	preserve_voice_preserves_source	NOT-PORTED	vacuous: record-field projection with source set by hand (definitional True/False, no mathematics)
+ai-ml/VoiceStabilization.v	364	VOICE_PRESERVATION_JUSTIFIED	NOT-PORTED	conjunction of the vacuous rows above
+ai-ml/agent_pipeline.v	34	obs_high_unique	TABLE	TDLean.AIML.CoqCover2.AgentPipeline.agent_pipeline_literals (9/10 >= 1/128)
+ai-ml/agent_pipeline.v	44	eff_input_in_effect_zone	TABLE	TDLean.AIML.CoqCover2.AgentPipeline.agent_pipeline_literals (1 >= 1/3)
+ai-ml/agent_pipeline.v	57	input_valid	DUPLICATE	ai-ml/agent_pipeline.v : eff_input_in_effect_zone (identical statement); also checked by TDLean.AIML.CoqCover2.AgentPipeline.agent_pipeline_literals
+ai-ml/agent_pipeline.v	71	obs_low_unique	TABLE	TDLean.AIML.CoqCover2.AgentPipeline.agent_pipeline_literals (4/10 >= 1/128)
+ai-ml/agent_pipeline.v	81	eff_fallback_in_effect_zone	TABLE	TDLean.AIML.CoqCover2.AgentPipeline.agent_pipeline_literals (1 >= 1/3)
+ai-ml/agent_pipeline.v	94	fallback_valid	DUPLICATE	ai-ml/agent_pipeline.v : eff_fallback_in_effect_zone (identical statement); also checked by TDLean.AIML.CoqCover2.AgentPipeline.agent_pipeline_literals
+ai-ml/agent_pipeline.v	107	authorized_observer_in_range	TABLE	TDLean.AIML.CoqCover2.AgentPipeline.agent_pipeline_literals (1/3 <= 1)
+ai-ml/agent_pipeline.v	129	pipeline_split_preserves_trust	NOT-PORTED	vacuous: branch_a and branch_b are defined as pipeline; reflexivity
+ai-ml/agent_pipeline.v	142	output_trust_sufficient	TABLE	TDLean.AIML.CoqCover2.AgentPipeline.agent_pipeline_literals (7/10 >= 0)
+ai-ml/decoder.v	90	traversal1_disc_exact	PORTED	TDLean.AIML.CoqCover2.CodecV.traversal1_disc_exact (AIML.Codec.disc is the halfstep_to_gaussian discriminant)
+ai-ml/encoder.v	149	encode_n_preserved	NOT-PORTED	vacuous: projection of the constructor mkHSE n _ (reflexivity)
+ai-ml/encoder.v	154	encode_h_exact	NOT-PORTED	vacuous: projection of the constructor mkHSE _ (halfstep_pos n) (reflexivity)
+ai-ml/encoding_decoding_learning.v	44	encode_mod2	COVERED	TDLean.AIML.CoqCover2.CodecV.encode_mod2_div2 (from AIML.Codec.encode_mod2)
+ai-ml/encoding_decoding_learning.v	53	encode_div2	COVERED	TDLean.AIML.CoqCover2.CodecV.encode_mod2_div2 (from AIML.Codec.encode_div2)
+ai-ml/encoding_decoding_learning.v	106	I_in_is_I_phase	TABLE	TDLean.AIML.CoqCover2.CodecV.codec_table
+ai-ml/encoding_decoding_learning.v	110	N_in_is_N_phase	TABLE	TDLean.AIML.CoqCover2.CodecV.codec_table
+ai-ml/encoding_decoding_learning.v	114	F_in_at_rank1	TABLE	TDLean.AIML.CoqCover2.CodecV.codec_table
+ai-ml/encoding_decoding_learning.v	123	input_spectral_complete	TABLE	TDLean.AIML.CoqCover2.CodecV.codec_table
+ai-ml/encoding_decoding_learning.v	183	output_spectral_complete	TABLE	TDLean.AIML.CoqCover2.CodecV.codec_table
+ai-ml/encoding_decoding_learning.v	253	T_encodes	TABLE	TDLean.AIML.CoqCover2.CodecV.codec_table
+ai-ml/encoding_decoding_learning.v	262	T_decodes	TABLE	TDLean.AIML.CoqCover2.CodecV.codec_table
+ai-ml/encoding_decoding_learning.v	309	T_flips_side	TABLE	TDLean.AIML.CoqCover2.CodecV.codec_table
+ai-ml/encoding_decoding_learning.v	317	T_flips_side_out	TABLE	TDLean.AIML.CoqCover2.CodecV.codec_table
+ai-ml/encoding_decoding_learning.v	376	pipeline_encode_via_T	TABLE	TDLean.AIML.CoqCover2.CodecV.codec_table
+ai-ml/encoding_decoding_learning.v	384	pipeline_decode_via_T	TABLE	TDLean.AIML.CoqCover2.CodecV.codec_table
+ai-ml/encoding_decoding_learning.v	410	pipeline_preserves_rank	TABLE	TDLean.AIML.CoqCover2.CodecV.codec_table
+ai-ml/encoding_decoding_learning.v	419	pipeline_preserves_phase	TABLE	TDLean.AIML.CoqCover2.CodecV.codec_table
+ai-ml/encoding_decoding_learning.v	495	spectral_pairs_distinct	TABLE	TDLean.AIML.CoqCover2.CodecV.codec_table
+ai-ml/explorer.v	546	l1_only_at_extremes	NOT-PORTED	case analysis of a chatbot lookup table (check_L1 is a match on two enums); no mathematical content
+ai-ml/explorer.v	563	retirement_sound	NOT-PORTED	vacuous: should_retire r is defined as retirement_age <=? res_age r; Nat.leb_le unfolding
+ai-ml/explorer.v	581	build_turn_zone_discipline	NOT-PORTED	case analysis of a chatbot lookup table (build_turn never yields an Effect response from a Cause moment, by construction)
+ai-ml/explorer.v	600	l5_always_dominates	NOT-PORTED	restates the Definition l5_dominance (check_threshold returns L5 when the crisis flag is set; one match arm)
+ai-ml/explorer.v	608	kernel_retirement_sound	NOT-PORTED	vacuous: kernel_residues_sound unfolds to the same Forall (Forall_impl with the identity)
+ai-ml/gen_lang_model.v	147	meaning_is_witness	NOT-PORTED	no mathematical content: projection of the record field self_ground of GenerativeLM over a coinductive witness stream
+ai-ml/gen_lang_model.v	180	standard_lm_cannot_close_gap	NOT-PORTED	Admitted; inequality of two coinductive streams over abstract record fields, independent of the fields (neither provable nor refutable without fixing them)
+ai-ml/gen_lang_model.v	196	generative_lm_closes_gap	NOT-PORTED	no mathematical content: self_ground field projection plus op' = op -> op' = w
+ai-ml/gen_lang_model.v	276	generative_exceeds_standard	NOT-PORTED	no mathematical content: projection of the record field exceeds_std
+ai-ml/iso_computer.v	521	tower_terminates	NOT-PORTED	vacuous: exists k <= K with (... or k = K), proved with k = K and the right disjunct
+ai-ml/iso_computer.v	716	recursive_solver_terminates	NOT-PORTED	vacuous: exists r, recursive_solve max_depth rc = r (totality of a Coq function)
+ai-ml/learning_symbol_mapping.v	68	same_in_U_refl	PORTED	TDLean.AIML.CoqCover2.LearningSymbol.same_in_U
+ai-ml/learning_symbol_mapping.v	75	same_in_U_diff	PORTED	TDLean.AIML.CoqCover2.LearningSymbol.same_in_U
+ai-ml/learning_symbol_mapping.v	249	sequence_same_pair_halfstep	PORTED	TDLean.AIML.CoqCover2.LearningSymbol.sequence_same_pair_halfstep (with AIML.Codec.encodeLearned)
+ai-ml/llm_temporal_inversion.v	147	transformer_composition_preservation_fails	NOT-PORTED	Admitted statement over the abstract Parameters phi/token_compose/embedding_compose; independent of them (either polarity needs an axiom); see the AIML.TransformerTemporal header
+ai-ml/llm_temporal_inversion.v	166	transformer_type_coherence_fails	NOT-PORTED	Admitted statement over the abstract Parameters (Token, EmbeddingSpace, phi, compositions); independent of them (F := id is a witness iff phi preserves composition)
+ai-ml/llm_temporal_inversion.v	505	transformer_does_not_learn	NOT-PORTED	rests on the independent Admitted transformer_type_coherence_fails plus an inner admit; not a theorem of the file's axioms
+ai-ml/ml_gap_filling.v	95	fill_all_gaps_cons2	PORTED	TDLean.AIML.CoqCover2.ML.fill_all_gaps_cons2' (same definitions as MachineLearning.v; equation of Learning.fillAllGaps)
+ai-ml/ml_gap_filling.v	122	convergence_is_identity	NOT-PORTED	vacuous: at_fixed_point w_cos w_dist is defined as w_cos = 1 /\ w_dist = 0, the conclusion
+ai-ml/topos_learn.v	100	observer_always_positive	PORTED	TDLean.AIML.CoqCover2.ToposLearn.observer_depth
+ai-ml/topos_learn.v	109	observer_strictly_decreasing	PORTED	TDLean.AIML.CoqCover2.ToposLearn.observer_depth (the denominator increases; the depth 1/(n+1) decreases)
+ai-ml/topos_learn.v	148	zero_is_always_vanishing	PORTED	TDLean.AIML.CoqCover2.ToposLearn.zero_is_always_vanishing
+ai-ml/topos_learn.v	158	classifier_agrees_on_interior	PORTED	TDLean.AIML.CoqCover2.ToposLearn.classifier_agrees_on_interior
+ai-ml/topos_learn.v	203	NQ_LEARNING_MODEL_IS_COMPLETE	PORTED	TDLean.AIML.CoqCover2.ToposLearn.nq_learning_model (gap count <= N only by truncated subtraction)
+ai-ml/transformer_attention_hidden_witness.v	119	attention_has_four_witnesses	NOT-PORTED	vacuous: four (exists x, x = e) witnesses (reflexivity); narrative coinductive MapOperator
+ai-ml/transformer_attention_hidden_witness.v	167	generative_attention_self_grounds	NOT-PORTED	vacuous: exists op, op = generative_witness Nat n
+ai-ml/transformer_attention_hidden_witness.v	201	residual_preserves_witness	NOT-PORTED	no mathematical content: exists op, op = stream_op rs plus the record field residue_absorb

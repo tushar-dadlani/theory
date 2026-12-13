@@ -1,0 +1,9 @@
+experiments/plddt_spectral/coq/Gershgorin.v	61	rsum_ext	PORTED	TDLean.Experiments.CoqCover1.rsum_ext (rsum as a Finset.range sum)
+experiments/plddt_spectral/coq/Gershgorin.v	69	rsum_le	PORTED	TDLean.Experiments.CoqCover1.rsum_le
+experiments/plddt_spectral/coq/Gershgorin.v	81	rsum_scal_r	PORTED	TDLean.Experiments.CoqCover1.rsum_scal_r
+experiments/plddt_spectral/coq/Spectral.v	56	gsum_ext	PORTED	TDLean.Experiments.CoqCover1.gsum_ext
+experiments/plddt_spectral/coq/Spectral.v	64	gsum_zero	PORTED	TDLean.Experiments.CoqCover1.gsum_zero
+experiments/plddt_spectral/coq/Spectral.v	72	gsum_le	PORTED	TDLean.Experiments.CoqCover1.gsum_le
+experiments/plddt_spectral/coq/Spectral.v	81	gsum_nonneg	PORTED	TDLean.Experiments.CoqCover1.gsum_nonneg
+experiments/plddt_spectral/coq/Spectral.v	90	gsum_split	PORTED	TDLean.Experiments.CoqCover1.gsum_split
+experiments/plddt_spectral/coq/Spectral.v	103	gsum_two_points	PORTED	TDLean.Experiments.CoqCover1.gsum_two_points

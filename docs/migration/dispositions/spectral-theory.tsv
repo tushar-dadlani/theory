@@ -1,0 +1,42 @@
+spectral-theory/NewmanContour.v	146	Gdt_eq	NOT-PORTED	cut-off artefact (wave_spectral_newman.md finding 3): rewriting gtrunc = gext inside Gdt; Lean's newman_contour_gT works with g directly, no cut-off
+spectral-theory/NewmanContour.v	150	Gdt_ptcont	NOT-PORTED	cut-off artefact (finding 3): global continuity of the cut-off integrand, needed only by Coq's CcontC path integrals
+spectral-theory/NewmanContour.v	183	U_agree	NOT-PORTED	cut-off artefact (finding 3): restates the Section hypothesis Hagree on TruncDisk
+spectral-theory/NewmanContour.v	198	U_gtrunc_holo	NOT-PORTED	cut-off artefact (finding 3): holomorphy of gtrunc via agreement with gext; Lean content is PNT.differentiableOn_gNewman / PNT.NewmanBricks.newman_region_params
+spectral-theory/NewmanContour.v	276	Gdt_arc	NOT-PORTED	cut-off artefact (finding 3): Gdt = Gd on the arc (U_agree + U_arc)
+spectral-theory/NewmanContour.v	280	Gdt_chord	NOT-PORTED	cut-off artefact (finding 3): Gdt = Gd on the chord (U_agree + U_chord)
+spectral-theory/NewmanCutoff.v	116	tcut_bounds	PORTED	TDLean.Spectral.CoqCover1.tcut_bounds (on Spectral.CCutoff.psi)
+spectral-theory/NewmanCutoff.v	125	tcut_lip	PORTED	TDLean.Spectral.CoqCover1.tcut_lip (Lipschitz constant 1 + 2/del)
+spectral-theory/NewmanCutoff.v	164	tcut_ptcont	PORTED	TDLean.Spectral.CoqCover1.tcut_continuous (PtcontR is metric continuity; cf. PNT.NewmanBricks.ptcontC_iff_continuous)
+spectral-theory/NewmanCutoff.v	178	tcut_one	PORTED	TDLean.Spectral.CoqCover1.tcut_one
+spectral-theory/NewmanCutoff.v	195	gtrunc_ptcont	NOT-PORTED	cut-off artefact (finding 3): a globally continuous truncation of gext exists; mathlib's Cauchy theory needs only DifferentiableOn on an open region (PNT.differentiableOn_gNewman). gext/PhiMinusT not restated here
+spectral-theory/NewmanCutoff.v	255	gtrunc_CcontC	NOT-PORTED	cut-off artefact (finding 3): gtrunc_ptcont composed with ptcont_CcontC
+spectral-theory/NewmanDeform.v	35	LeftDisk_convex	PORTED	TDLean.Spectral.CoqCover1.LeftDisk_convex
+spectral-theory/NewmanDeform.v	49	LeftDisk_open	PORTED	TDLean.Spectral.CoqCover1.LeftDisk_open
+spectral-theory/NewmanDeform.v	113	d_le_Rr	PORTED	TDLean.Spectral.CoqCover1.d_le_Rr (R cos a = -d, R > 0 -> d <= R)
+spectral-theory/NewmanDeform.v	122	G_CcontC	NOT-PORTED	scaffolding of the primitive-based deformation (finding 2): global continuity of W*Kcut for Coq's PrimC; Lean's chord_eq_farArc needs no primitive
+spectral-theory/NewmanDeform.v	125	G_holo	NOT-PORTED	scaffolding (finding 2): holomorphy of W*Kcut on LeftDisk; the kernel part is TDLean.Spectral.CoqCover1.Kcut_holo
+spectral-theory/NewmanDeform.v	136	V_base	NOT-PORTED	scaffolding (finding 2): the point -R lies in Coq's LeftDisk V (base point of the primitive)
+spectral-theory/NewmanDeform.v	147	V_arc	NOT-PORTED	scaffolding (finding 2): the far arc lies in LeftDisk, about Coq's arc parametrisation
+spectral-theory/NewmanDeform.v	158	V_chord	NOT-PORTED	scaffolding (finding 2): the chord lies in LeftDisk, about Coq's seg parametrisation
+spectral-theory/NewmanDeform.v	191	Kcut_on_arc	NOT-PORTED	scaffolding (finding 2): instance of TDLean.Spectral.CoqCover1.Kcut_eq on Coq's arc parametrisation (|arc| = R >= d/2)
+spectral-theory/NewmanDeform.v	198	Kcut_on_chord	NOT-PORTED	scaffolding (finding 2): instance of TDLean.Spectral.CoqCover1.Kcut_eq on Coq's seg parametrisation
+spectral-theory/NewmanE6.v	57	HPI	NOT-PORTED	proof plumbing: 0 < PI is mathlib Real.pi_pos
+spectral-theory/NewmanE6.v	58	HB	NOT-PORTED	proof plumbing: 0 <= Kup + 1 for Coq's Kup constant (Lean's bound takes B as a hypothesis)
+spectral-theory/NewmanE6.v	59	HRR	NOT-PORTED	proof plumbing: 0 < Rc * Rc from 0 < Rc (mul_pos)
+spectral-theory/NewmanE6.v	61	dl_le_Rc	DUPLICATE	spectral-theory/NewmanDeform.v : d_le_Rr (same statement under the E6 Section names); ported as TDLean.Spectral.CoqCover1.d_le_Rr
+spectral-theory/NewmanE6.v	78	Gdt_split	NOT-PORTED	proof plumbing: definitional unfolding of Gdt, Etf, gTr (reflexivity)
+spectral-theory/NewmanE6.v	165	Wg_CcontC	NOT-PORTED	proof plumbing: CcontC witness for Coq's proof-carrying pathint (about the cut-off gtrunc)
+spectral-theory/NewmanE6.v	172	Wt_holo	NOT-PORTED	proof plumbing: g_T * e^{zT} is entire; the Lean facts are PNT.NewmanBricks.gT_entire and expT_entire_at0 (no product lemma stated)
+spectral-theory/NewmanE6.v	179	Wt_CcontC	NOT-PORTED	proof plumbing: CcontC witness for Coq's pathint (mathlib's interval integral takes none)
+spectral-theory/NewmanE6.v	290	Hcg_wit	NOT-PORTED	proof plumbing: continuity witness for Coq's pathint on the chord
+spectral-theory/NewmanE6.v	301	Hct_wit	NOT-PORTED	proof plumbing: continuity witness for Coq's pathint on the chord
+spectral-theory/NewmanE6.v	312	Hfa_wit	NOT-PORTED	proof plumbing: continuity witness for Coq's pathint on the far arc
+spectral-theory/NewmanKernelCut.v	49	chir_bounds	PORTED	TDLean.Spectral.CoqCover1.chir_bounds
+spectral-theory/NewmanKernelCut.v	55	chir_one	PORTED	TDLean.Spectral.CoqCover1.chir_one
+spectral-theory/NewmanKernelCut.v	61	chir_zero	PORTED	TDLean.Spectral.CoqCover1.chir_zero
+spectral-theory/NewmanKernelCut.v	67	chir_ptcont	PORTED	TDLean.Spectral.CoqCover1.chir_continuous
+spectral-theory/NewmanKernelCut.v	111	Kcut_ptcont	NOT-PORTED	cut-off artefact (finding 3): global continuity of Kcut, needed only for Coq's CcontC; the reusable step is PNT.NewmanBricks.continuous_mul_cutoff
+spectral-theory/NewmanKernelCut.v	126	Kcut_CcontC	NOT-PORTED	cut-off artefact (finding 3): Kcut_ptcont composed with ptcont_CcontC
+spectral-theory/NewmanKernelCut.v	129	Kcut_eq	PORTED	TDLean.Spectral.CoqCover1.Kcut_eq (Kcut = Newman.newmanKernel for |z| >= d/2)
+spectral-theory/NewmanKernelCut.v	146	Kcut_holo	PORTED	TDLean.Spectral.CoqCover1.Kcut_holo (DifferentiableAt for |z| > d/2)
+spectral-theory/XiCountData.v	242	Ncount_50_ge_9	NOT-PORTED	rests on Rocq's ZeroCountSandwich/NineZeros certificate (nine zeros of modulus < 50), not ported; Lean has Spectral.XiCountData.Ncount_27_ge_6 (from XiZeroCount.xi_six_zeros), see that module's header
