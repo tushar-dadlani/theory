@@ -6057,6 +6057,33 @@ import TDLean.ARC.Period6
 import TDLean.ARC.Fredholm
 import TDLean.Audit.ARCWave1
 import TDLean.Audit.ARCWave2
+-- arc-agi unnamed Coq results (phase 2)
+import TDLean.ARC.CoqCover1
+import TDLean.ARC.CoqCover2
+import TDLean.ARC.CoqCover3
+import TDLean.ARC.CoqCover4
+import TDLean.ARC.CoqCover10
+import TDLean.ARC.CoqCover11
+import TDLean.ARC.CoqCover12
+import TDLean.ARC.CoqCover20
+import TDLean.ARC.CoqCover30
+import TDLean.ARC.CoqCover31
+import TDLean.ARC.CoqCover32
+import TDLean.ARC.CoqCover33
+import TDLean.ARC.CoqCover34
+import TDLean.Audit.ARCCover1
+import TDLean.Audit.ARCCover2
+import TDLean.Audit.ARCCover3
+import TDLean.Audit.ARCCover4
+import TDLean.Audit.ARCCover10
+import TDLean.Audit.ARCCover11
+import TDLean.Audit.ARCCover12
+import TDLean.Audit.ARCCover20
+import TDLean.Audit.ARCCover30
+import TDLean.Audit.ARCCover31
+import TDLean.Audit.ARCCover32
+import TDLean.Audit.ARCCover33
+import TDLean.Audit.ARCCover34
 import TDLean.PNT.NewmanBricks
 import TDLean.Audit.SpectralNewmanWave1
 
