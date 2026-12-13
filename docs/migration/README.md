@@ -54,3 +54,9 @@ These are the rules of `lean/LEDGER.md` §1–§2:
 - no `sorry`, `axiom`, `opaque`, `unsafe` or `native_decide`;
 - in-file or wave-file `#guard_msgs in #print axioms` guards;
 - tier L1 (`[propext, Classical.choice, Quot.sound]`) or better.
+
+## Result-level closure
+
+Every individual Coq result now has an outcome, not only every file. 16,125 of 16,833 results are named by a Lean `ORACLE:` line. The other 708 each have a row in `dispositions/<dir>.tsv`: file, line, Coq name, verdict, and the Lean declaration or the reason. The verdicts are PORTED, TABLE, COVERED, FALSE, DUPLICATE and NOT-PORTED.
+
+To re-check the whole repo, run `python3 lean/scripts/check_dispositions.py`. Ledger sections §3.14a–c cover the last 33 spectral-theory files, and §3.15–§3.21 cover the result-level waves. Each wave has a write-up named `wave_unnamed_*.md`.

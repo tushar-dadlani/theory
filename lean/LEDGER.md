@@ -1009,6 +1009,23 @@ The 679 unnamed results of these three directories (method §3.15), one row each
 
 No result in these directories is about a Millennium problem or about P vs NP: "BSD" in `BirchSD.v` is `A ↔ A`, `HODGE_CONJECTURE`/`POINCARE_CONJECTURE` are definitional, `RIEMANN_HYPOTHESIS_EULER` contains no ζ, "P≠NP" in `PvsNP_BothAxes.v` is `False = False`, "P=NP" in `PaperProof_PNP.v` is `n = n`, `PNPBoundary.v`'s own `P_equals_NP` is provable, `INVERSE_DISTANCE_CLOSES_PVSNP` is `(2i+1) − 2i = 1`. False and refuted: `NS_no_blowup_from_sobolev` (Admitted), `ThreeSAT_InverseConstruction`'s `construct_satisfies_clause`, `kernel_in_domain` and master `PvsNP_3SAT_construct_closed` (via `x₀ ∧ ¬x₀`), `triadic_geometry.all_axioms`, and `metricpole`'s `tensor_determines_attractor`, `complete_sphere_structure`, `MetricPoleAttractorTheorem`. `tdist_sym` is independent of its six axioms (ℤ with `Ropp := 0`) and true over every commutative ring; `RH_in_framework` and `YangMills_MassGap` restate axioms whose independence is proved. Not formalised: that `SDF.v`'s "SHA-256" injectivity axioms fail for truncated hashes (stated in prose; Lean takes them as hypotheses, which have a model).
 
+### 3.21 Unnamed Coq results, wave 7: ai-ml, biology, spectral-theory leftovers, experiments, cascade, physics — and closure
+
+The last 300 unnamed results (lists regenerated after the scanner learned ORACLE continuation lines), one row each in `docs/migration/dispositions/<dir>.tsv`; write-up `docs/migration/wave_unnamed_aiml_bio_rest.md`. Lean: `{AIML/CoqCover1-2, Biology, Spectral, Experiments, Cascade}/CoqCover1`, 106 guards (L1; 41 axiom-free).
+
+| directory | PORTED | TABLE | COVERED | DUPLICATE | FALSE | NOT-PORTED | total |
+|---|---|---|---|---|---|---|---|
+| ai-ml | 32 | 37 | 16 | 4 | 0 | 67 | 156 |
+| biology | 28 | 33 | 6 | 4 | 0 | 13 | 84 |
+| spectral-theory | 13 | 0 | 0 | 1 | 0 | 28 | 42 |
+| experiments | 9 | 0 | 0 | 0 | 0 | 0 | 9 |
+| cascade | 3 | 0 | 5 | 0 | 0 | 0 | 8 |
+| physics | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+
+Findings: `FieldDerivedClassifier.v`'s comment table contradicts its own theorems (`field_full 4 = I`, `field_full 5 = N`); six ai-ml Admitted statements over uninterpreted `Parameter`s are independent of their axioms; `gershgorin_gap_lower_bound` ported; the elementary facts of the Coq Newman cut-off layer are ported on `Spectral.CCutoff.psi` (the Lean PNT does not need them); `Ncount_50_ge_9` stays unported (needs the nine-zero certificate; Lean has `Ncount_27_ge_6`); `physics` `gauge_invariant_table` is vacuous.
+
+**Closure (2026-12-13).** Of the 16,833 Coq results (Theorem/Lemma/Corollary/Proposition/Fact/Remark), 16,125 are named by a Lean `ORACLE:` line and the remaining 708 each have a recorded verdict; `lean/scripts/check_dispositions.py` checks this and exits non-zero on any gap. Across §3.15–§3.21 the disposition files hold 5,102 rows: PORTED 1,805, TABLE 1,671, COVERED 746, NOT-PORTED 710, DUPLICATE 114, FALSE 56. "Named" means a Lean declaration cites the result; read the Lean statement and its guard for what is actually proved. Known soft spots: the 242 arc-agi rows pre-named by the §3.12 wave were spot-checked, not re-read; NOT-PORTED rows marked UNDERIVABLE or independent rest on explicit Lean models, but a few false claims are recorded in prose only (`base_factor_at_log_n`, the SDF truncated-hash remark).
+
 ## 4. Complete structure vs curated bundle
 
 Kept from the Coq LEDGER's third axis, in spirit: a theorem of the form
