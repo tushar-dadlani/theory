@@ -976,6 +976,16 @@ The 556 unnamed results of `number-systems` and `crypto` (method §3.15), one ro
 
 Main findings: `crypto/` contains no cryptography (the RSA "tower" theorems restate definitions, `RSA_DECIDABLE` is excluded middle, the 12 `triadic_sha256_break` results relabel an uninterpreted `SHA256_val`). False and refuted: `sqrt_3step_correct` (n = 27 gives (5,5)), `div_step_remainder_bound`, `sub_bits_via_twos_complement`, `sub_uses_n_strand`, the `MetricInvariantRings` rotation-invariance results and capstone (true for reduced coordinates), the `set_field_closure` Fermat claims at n = 0 (true for n ≥ 1). Admitted/Aborted in Coq and now proved: `sub_self_zero`, `midpoint_is_dyadic`, `ieee_add_not_associative` (from the file's own `fl` axioms), `OneCompositionalRing` translation invariance without the false lemma. `arithmetic_field_conjecture.AFC_I` is a theorem; `Q_dense_in_R` is true (from `exists_rat_btwn`), so `QInterval.v`/`RInterval.v` are entirely true and ported. `FieldInverse.v` is byte-identical to `ai-ml/FieldDerivedClassifier.v`.
 
+### 3.18 Unnamed Coq results, wave 4: arc-agi
+
+The 691 unnamed results of `arc-agi` (method §3.15), one row each in `docs/migration/dispositions/arc-agi.tsv`; write-up `docs/migration/wave_unnamed_arc.md`. Lean: `ARC/CoqCover{1-4,10-12,20,30-34}`, guards `Audit/ARCCover*` (159 guards, L1; 21 use choice through existing ARC lemmas).
+
+| COVERED | TABLE | PORTED | NOT-PORTED | DUPLICATE | FALSE | total |
+|---|---|---|---|---|---|---|
+| 345 | 190 | 101 | 36 | 16 | 3 | 691 |
+
+242 of the COVERED rows were already named by ORACLE continuation lines of the §3.12 wave (the scanner read only the first line until commit 500f6015). A spot-check found five of those named only on a concrete `decide` instance of a general Coq statement; six theorems were re-proved in general (`identity_solver_returns_input`, `run_task_identity`, `color_phase_total`, `taskC4_equals_rotate_180`, `two_demo_eval`, `INTEGRATED_SOLVER_OK`). The other pre-named rows were taken on trust. Findings: `fredholm_arc.v`'s `godel_step_covers_sentences`, `godel_sequence_lossless` and `simultaneous_discovery` are false for every engine (Rocq derives them from the inconsistent `synthesize_sound`); `ARC_AGI_GHS` and `agi_bench.v` are vacuous (`True`, `∃ R, True`, `∃ op, op = w`); D₄ fibre composition proved for all 64 pairs (Rocq checks 4); four of the twelve "atomic GridMors" are the same placeholder `id`.
+
 ## 4. Complete structure vs curated bundle
 
 Kept from the Coq LEDGER's third axis, in spirit: a theorem of the form
