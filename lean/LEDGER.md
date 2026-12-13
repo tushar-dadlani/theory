@@ -307,7 +307,7 @@ have).
 | **`FE.xi_im_eq_zero`, `xi_half_re_pos`** | — | **absent-in-Coq** | `ξ` is real on the critical line (the prefactor is real there too: `conj(s(s−1)) = (1−s)(−s) = s(s−1)`), and `ξ(1/2) = −Λ(1/2)/8 > 0`. Note the **sign flip** against `completedZeta_half_re_lt_zero`: the prefactor `s(s−1)/2 = −1/8` is negative at the centre, so `Λ(1/2) < 0` while `ξ(1/2) > 0`. Both are recorded because the two objects genuinely disagree in sign and it would be easy to misquote one for the other. |
 | **Existence is still open — restated after A19** | — | — | `ξ` entire is what *both* remaining routes to existence require (Hadamard factorisation directly; contour/zero-counting via entirety). Neither is built. `xi_half_re_pos` plus `xi_im_eq_zero` give a real positive value at the centre of the line, which is one endpoint of an IVT — the other endpoint still needs rigorous numerics near `t ≈ 14.13`. **No nontrivial zero is exhibited anywhere in this development.** |
 
-| **mathlib gap: Hadamard *factorisation* is absent** | — | **blocking finding, not a td-theory defect** | `Mathlib/Analysis/Complex/Hadamard.lean` is the **three-lines** theorem, not the factorisation theorem. A repo-wide search of `Mathlib/Analysis/` finds **no** Weierstrass products, **no** genus, **no** order-of-growth theory for entire functions. mathlib *does* have `JensenFormula.lean`, `BorelCaratheodory.lean` and Nevanlinna `ValueDistribution/LogCounting`, which are the raw materials — but the factorisation theorem itself would have to be built. **Consequence: the Hadamard route to existence of nontrivial zeros is a large independent project, not a brick.** Recorded here so the estimate is not re-derived later. |
+| **mathlib gap: Hadamard *factorisation* is absent** | — | **blocking finding, not a td-theory defect** | `Mathlib/Analysis/Complex/Hadamard.lean` is the **three-lines** theorem, not the factorisation theorem. A repo-wide search of `Mathlib/Analysis/` finds **no** Weierstrass products, **no** genus, **no** order-of-growth theory for entire functions. mathlib *does* have `JensenFormula.lean`, `BorelCaratheodory.lean` and Nevanlinna `ValueDistribution/LogCounting`, which are the raw materials — but the factorisation theorem itself would have to be built. **Consequence: the Hadamard route to existence of nontrivial zeros is a large independent project, not a brick.** Recorded here so the estimate is not re-derived later. **Superseded (see §3.14b).** The factorisation has since been built in this repository; mathlib still lacks it. **Which ξ:** `Spectral.RiemannXiEntire.XiC`, which is definitionally the FE ξ (`XiC_eq_xi : XiC = TDLean.FE.xi`, with `ξ = s(s−1)/2 · completedZeta`). Off `{0,1}` its zeros are exactly those of `FE.completedZeta`, hence of the genuine ζ (`FE.zetaFE_eq_zetaCont`, `Audit.BridgeMathlibRH.zetaCont_eq_riemannZeta`). **Where proved:** first `XiProdFactor.xi_hadamard` / `xi_hadamard_exists` (`ξ = e^{A+Bz} · ∏ (1 − z/ρ) e^{z/ρ}` for every `ZeroEnum ρ`); then along the Rocq chain, `XiHadamardUncond.xi_hadamard_unconditional` and `xi_hadamard_unconditional_FE`. All are at `[propext, Classical.choice, Quot.sound]`. The factorisation exhibits no zero and says nothing about where zeros lie. |
 | **`FE.norm_mellinTail_le_gamma`** | — | **absent-in-Coq (overtake)** | **The Γ-form growth bound:** `‖M(w)‖ ≤ psiBound·π^{−(σ+1)}·Γ(σ+1)` for `σ = Re w ≥ 0`, since `∫₁^∞ u^σe^{−πu}du ≤ ∫₀^∞ u^σe^{−πu}du = Γ(σ+1)/π^{σ+1}`. This is the analytic input any finite-order argument consumes. |
 | `FE.norm_mellinTail_le_of_nonpos`, `integral_rpow_mul_exp_neg_pi` | — | **absent-in-Coq** | For `Re w ≤ 0` the tail is merely bounded (`u^σ ≤ 1` on `[1,∞)`), and the Γ integral is evaluated by reusing `Mellin/Term.lean`'s `integral_norm_term` at a real parameter. |
 | **`FE.norm_xi_le`** | — | **absent-in-Coq (overtake)** | A growth bound for `ξ` on `Re s ≥ 2`: the `M(s/2−1)` term carries the Γ-factor, the reflected term is merely bounded. **Scope, explicit:** converting `Γ(Re s/2)` into the literal order-1 statement `‖ξ(s)‖ ≤ exp(C‖s‖log‖s‖)` requires Stirling and is **not** proved. The bound itself is what is delivered, and it is the reusable object. |
@@ -841,6 +841,38 @@ All 55 Coq files are covered: 54 ported and 1 duplicate. Full write-up: `docs/mi
 ### 3.13 Status: every Coq directory has a Lean home
 
 After §3.8–§3.12, every `.v` file outside `lean/` has a recorded disposition in Lean. Index: `docs/migration/README.md`. The Coq sources stay in place as the oracle.
+
+### 3.14b — Ξ Hadamard factorisation and zero counting
+
+This section covers 16 files of `spectral-theory/` that previously had no `ORACLE:` citation: `XiCountData`, `XiMultiplicity`, `XiPeelBuild`, `XiMultTransfer`, `XiPeelExtend`, `XiLexCount`, `XiJumpRadius`, `XiGreedyEnum`, `XiEnumOnto`, `XiHadamardGlue`, `XiHDiskBound`, `XiHadamardOrderOne`, `XiSubQuadLog`, `XiHadamardUncond`, `XiLogDerivZeros` and `XiLogDerivUncond`. Each becomes the Lean module of the same name in `TDLean/Spectral/`. Full write-up: `docs/migration/wave_spectral_xi.md`.
+
+**Guards:** `Audit/SpectralXiWave1`, with 59 headlines. All are at `[propext, Classical.choice, Quot.sound]` (L1), the tier of the neighbouring `Spectral/Xi*` modules.
+
+**Verdicts**
+
+| Verdict | Files / results |
+|---|---|
+| confirmed | All 16 files: every Rocq result except one is ported under its own name, and none is false or vacuous. |
+| strengthened | `Mult_eq_order`: `Mult` is the order of vanishing. `Hglob_eq_exp`: Rocq's `Hglob = e^{A+Bz}`. `xi_hadamard_unconditional_strong` / `_FE`. `xi_logderiv_const`: the cofactor term in ξ′/ξ is a constant. `grho_lists_a_certified_zero`: window `14 < t < 15`, against Rocq's `10 < t < 16`. |
+| duplicate | `XiHadamardUncond.enum_Hlow` (= `XiZeroModulus.enum_Hlow`) and `XiPeelBuild.prodfac_perm` (= `XiZeroEnum.prodfac_perm`). Both are ported as thin wrappers so the ORACLE lines resolve. |
+| not ported | `XiCountData.Ncount_50_ge_9` needs Rocq's `NineZeros` certificate, which has no Lean port. It is replaced by `Ncount_27_ge_6` and `Ncount_50_ge_6`, from `XiZeroCount.xi_six_zeros`. |
+
+**Headline.** `XiHadamardUncond.xi_hadamard_unconditional` is the Hadamard factorisation of `XiC = FE.xi` with no hypotheses:
+- `∃ ρ Gseq (HZ : ZeroEnumG ρ Gseq) (Hl : ∀ n, 1 ≤ ‖ρₙ‖) A b, A ≠ 0 ∧ ∀ z, XiC z = A · e^{bz} · Pinf ρ Gseq HZ Hl z`;
+- the enumeration is the greedy `XiGreedyEnum.grho`: lex-sorted in `(‖z‖, Im z)`, onto the zero set (`XiEnumOnto.grho_onto`), and listing each zero exactly `Mult` times in every disc (`cond_iv`).
+
+This is the Rocq route: one global cofactor (`XiHadamardGlue`), a bound on a zero-avoiding circle carried inward (`XiHDiskBound`), then `SubQuadLog` (`XiSubQuadLog`) and Borel–Carathéodory (`XiHadamardOrderOne`). It is the second Lean proof of the factorisation. The first is `XiProdFactor.xi_hadamard`, which splits the zeros at `2R` and needs no minimum-modulus estimate. See the corrected row "mathlib gap: Hadamard *factorisation* is absent" in §3.1d.
+
+**Zero counting, as data.**
+- `Ncount R` counts the zeros in `‖z‖ < R` with multiplicity. It is monotone, unbounded, and every jump pins a zero in the annulus.
+- `Mult w` is the multiplicity of a zero.
+- `Nlex` is the lexicographic count.
+- `rjump n` is the n-th jump radius, and `rjump_attained` shows it is the modulus of an actual zero.
+- The peel lists of ξ are exactly the multisets of zeros bounded by `Mult` (`peel_iff_sub_mult`).
+
+**Explicit-formula input.** `XiLogDerivZeros.xi_logderiv_zeros` and `XiLogDerivUncond.xi_logderiv_uncond` express ξ′/ξ − Hglob′/Hglob as `Σₙ (1/(z − ρₙ) + 1/ρₙ)` off the zeros.
+
+**Scope.** Nothing in this section concerns where the zeros lie. The two `XiEnumOnto` Weil statements are routing theorems: their hypotheses on `Wform` together are the conclusion.
 
 ## 4. Complete structure vs curated bundle
 
