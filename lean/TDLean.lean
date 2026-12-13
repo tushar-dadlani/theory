@@ -5926,6 +5926,32 @@ import TDLean.Audit.FoundationsWave1
 import TDLean.Audit.SynthesisWave1
 import TDLean.Audit.SymbolsWave2
 
+-- Unnamed-results wave (00-foundations/, 06-synthesis/): restatements of every unnamed Coq result
+import TDLean.Foundations.CoqCover1
+import TDLean.Foundations.CoqCover2
+import TDLean.Foundations.CoqCover3
+import TDLean.Foundations.CoqCover4
+import TDLean.Foundations.CoqCover5
+import TDLean.Foundations.CoqCover7
+import TDLean.Foundations.CoqCover8
+import TDLean.Synthesis.CoqCover1
+import TDLean.Synthesis.CoqCover2
+import TDLean.Synthesis.CoqCover4
+import TDLean.Synthesis.CoqCover5
+import TDLean.Synthesis.CoqCover6
+import TDLean.Audit.FoundationsCover1
+import TDLean.Audit.FoundationsCover2
+import TDLean.Audit.FoundationsCover3
+import TDLean.Audit.FoundationsCover4
+import TDLean.Audit.FoundationsCover5
+import TDLean.Audit.FoundationsCover7
+import TDLean.Audit.FoundationsCover8
+import TDLean.Audit.SynthesisCover1
+import TDLean.Audit.SynthesisCover2
+import TDLean.Audit.SynthesisCover4
+import TDLean.Audit.SynthesisCover5
+import TDLean.Audit.SynthesisCover6
+
 -- AI/ML, physics, cascade, experiments -- one wave (ai-ml/, physics/, cascade/, experiments/plddt_spectral/coq/)
 import TDLean.AIML.Agents
 import TDLean.AIML.AgentsProofLimits
