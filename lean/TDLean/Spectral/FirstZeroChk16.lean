@@ -9,11 +9,11 @@
   says `msum (gint 16) 0 (13/6144) 768 ≥ 0.00195375`. A boolean fact, not a sign of `Ξ`: the
   Rocq file proves no sign (that is `FirstZeroT16.v`).
 
-  PENDING. `chk16` is stated (`chk16_statement`) but not proved here: it needs 768 kernel
-  evaluations of `Igint` at the midpoints `(k + ½)·13/6144` (about 1.5 s each, roughly 20 min;
-  Lean's kernel runs the accumulated fold `Imsum` itself at quadratic cost). The compiled
-  evaluator returns `true`, which is not a proof. What `chk16` is for is proved below by a
-  cheaper certificate.
+  STATEMENT HERE, PROOF IN `FirstZeroChk16Full`. `chk16` is stated here (`chk16_statement`)
+  and proved in `FirstZeroChk16Full` (`chk16 : chk16_statement`): 768 kernel evaluations of
+  `Igint` at the midpoints `(k + ½)·13/6144`, one `decide +kernel` declaration per step of a
+  checked partial-sum table (`FirstZeroChk16Tbl`, `FirstZeroChk16S0` … `S23`), since Lean's
+  kernel runs the accumulated fold `Imsum` itself at quadratic cost. No `native_decide`.
 
   BEYOND ROCQ. `xir_16_neg : xir 16 < 0`, kernel-checked by the method of
   `XirSignChange.xir_15_neg`: `gint 16` is enclosed at the 129 nodes `j · 13/1024`,
@@ -24,7 +24,7 @@
   exceeds `1/(2(¼ + 16²)) = 1/512.5` by about `2·10⁻⁶` beyond the error. Hence
   `ξ(½ + 16i) ≠ 0`. Nothing else about zeros (no count in `(14, 16)`, nothing about RH).
 
-  FINDINGS. True as stated (Rocq statement pending in Lean for cost only). Axioms of the
+  FINDINGS. True as stated (`chk16` kernel-checked in `FirstZeroChk16Full`). Axioms of the
   proved results: `[propext, Classical.choice, Quot.sound]`.
 -/
 import TDLean.Spectral.XirSignChange
@@ -38,10 +38,9 @@ open TDLean.Spectral.CoherenceSingularity (xir)
 open TDLean.Spectral.IntegrandLip (gint)
 open TDLean.Spectral.IntegrandLip4 (M4fin)
 
-/-- ORACLE (pending): spectral-theory/FirstZeroChk16.v : chk16.
+/-- The statement of spectral-theory/FirstZeroChk16.v : chk16.
 The interval midpoint sum of `gint 16` (768 panels, `h = 13/6144`) has lower end
-`≥ 0.00195375`. Pending for cost: 768 kernel `Igint` evaluations (about 20 min); the sign it
-serves, `Ξ(16) < 0`, is proved by `xir_16_neg`. -/
+`≥ 0.00195375`. Proved as `chk16` in `FirstZeroChk16Full` (768 kernel step checks). -/
 def chk16_statement : Prop :=
   (match Imsum 46 25 32 14 32 12 30 5 4 46 16 (13 / 6144) 768 with
     | some i => decide (195375 / 100000000 ≤ i.ilo)

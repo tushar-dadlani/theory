@@ -39,4 +39,4 @@ spectral-theory/NewmanKernelCut.v	111	Kcut_ptcont	NOT-PORTED	cut-off artefact (f
 spectral-theory/NewmanKernelCut.v	126	Kcut_CcontC	NOT-PORTED	cut-off artefact (finding 3): Kcut_ptcont composed with ptcont_CcontC
 spectral-theory/NewmanKernelCut.v	129	Kcut_eq	PORTED	TDLean.Spectral.CoqCover1.Kcut_eq (Kcut = Newman.newmanKernel for |z| >= d/2)
 spectral-theory/NewmanKernelCut.v	146	Kcut_holo	PORTED	TDLean.Spectral.CoqCover1.Kcut_holo (DifferentiableAt for |z| > d/2)
-spectral-theory/XiCountData.v	242	Ncount_50_ge_9	NOT-PORTED	rests on Rocq's ZeroCountSandwich/NineZeros certificate (nine zeros of modulus < 50), not ported; Lean has Spectral.XiCountData.Ncount_27_ge_6 (from XiZeroCount.xi_six_zeros), see that module's header
+spectral-theory/XiCountData.v	242	Ncount_50_ge_9	PORTED	TDLean.Spectral.XiCountData.Ncount_50_ge_9 (module Spectral/XiCountData50, ORACLE line; from ZeroCountSandwich.zero_count_sandwich, i.e. the Lean NineZeros certificate); beyond Rocq Ncount_50_ge_18

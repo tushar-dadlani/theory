@@ -565,10 +565,12 @@ or RH. Signs now kernel-checked: Ξ(10) > 0, Ξ(14) > 0, Ξ(15) < 0, Ξ(16) < 0,
 At t = 22, 26 the per-node `Igint` route is too slow (1025/2049 Simpson nodes forced by the crude
 `M4fin` bounds; margin ≈ 9.5·10⁻¹⁰ at t = 26), so `SecondZeroChk22` adds an exact-integer Taylor
 evaluator for exp/cos with outward rounding (`g_sound`, ≈ 40 ms/node) and a 16-node block
-certificate against exact tables. **Three Rocq results are pending** (`chk16`, `chk22`, `chk26`):
+certificate against exact tables. **Two Rocq results are pending** (`chk22`, `chk26`):
 each is a `vm_compute` boolean over Rocq's interval fold that would take 20+ minutes in Lean's
 kernel; what each implies (the Simpson-sum bound) is proved unconditionally, and the signs they
-serve are proved by the faster certificates. The Rocq `Chk` files themselves state no sign or
+serve are proved by the faster certificates. (`chk16` was pending too; it is now kernel-checked
+in `FirstZeroChk16Full`, 768 step declarations over a checked partial-sum table, LEDGER §3.14a
+wave 2.) The Rocq `Chk` files themselves state no sign or
 zero. Also: `ζ(10) = π¹⁰/93555`; `Γ(½) = √π` by substitution; the identity theorem on a domain and
 on a half-plane (Rocq: small discs); `WeylWinding` has no winding number (the phase stays in
 (−2π, 0)); `RatioLimit` ("sharp PNT upper bound") uses no primes.

@@ -111,8 +111,10 @@ None of the six modules uses `sorry`, `axiom`, `opaque`, `unsafe` or `native_dec
     - `pathint` continuity witnesses and positivity one-liners in E6.
 
     `dl_le_Rc` (E6) is the same statement as `d_le_Rr` (Deform): DUPLICATE.
-11. **`XiCountData.Ncount_50_ge_9` stays unported.** It needs the Rocq nine-zero certificate.
-    Lean has `Ncount_27_ge_6`.
+11. **`XiCountData.Ncount_50_ge_9`** was left unported by this wave (it needed the nine-zero
+    certificate). It has since been ported (`Spectral/XiCountData50.lean`, from
+    `ZeroCountSandwich.zero_count_sandwich`; guard in `Audit/SpectralZerosWave2`), and its row
+    in `spectral-theory.tsv` is now PORTED. The table above records this wave's verdicts.
 
 ### experiments, cascade, physics
 
