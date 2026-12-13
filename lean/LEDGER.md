@@ -954,6 +954,17 @@ After §3.13 every `.v` file had a disposition, but 5,559 individual Coq results
 
 Main findings: `DualPrism.other_side_of_prism` (capstone) and two lemmas are false, the true relation is a cyclic rotation (`pDual_eq_pFwd_rot`); `GF_coeffs` is wrong at W4 = 4676, W5 = 29008; `InfinityThroughApex.infinity_through_apex` and `holographic_invariant` are false; `HumanTriple.v`'s four theorems and six axioms are refuted; `at_fixed_point` can never hold; `triadic_univalence` is inconsistent; two `triadic_complex_numbers` Admitted results are independent of their axioms. Admitted in Coq and now proved: heptagon non-constructibility, 17-gon constructibility, monotonicity and limit 2π of the inscribed-polygon perimeters, `well_formed_decidable`. Not ported for want of field-degree theory or Lindemann: `cos_2pi_17_in_tower`, `cos_2pi_7_not_in_tower`, `no_finite_tower_for_pi`.
 
+### 3.16 Unnamed Coq results, wave 2: foundations and synthesis (00, 06)
+
+The 1,055 unnamed results of `00-foundations` and `06-synthesis` (see §3.15 for the method), one row each in `docs/migration/dispositions/{00-foundations,06-synthesis}.tsv`; write-up `docs/migration/wave_unnamed_foundations.md`. Lean: `Foundations/CoqCover{1-5,7,8}`, `Synthesis/CoqCover{1,2,4-6}`, guards `Audit/FoundationsCover*`, `Audit/SynthesisCover*` (273 guards, all L1 or better).
+
+| directory | PORTED | TABLE | COVERED | FALSE | DUPLICATE | NOT-PORTED | total |
+|---|---|---|---|---|---|---|---|
+| 00-foundations | 202 | 202 | 33 | 11 | 7 | 176 | 631 |
+| 06-synthesis | 79 | 140 | 41 | 3 | 18 | 143 | 424 |
+
+Main findings: all seven Admitted theorems of `foldcollapse.v` are false; `fermat_is_resonant` is false at F₀ = 3 (true for n ≥ 1); three `ObserverInstability.v` theorems are refuted while four of its axioms are provable; `Unified.v`'s Admitted `Millennium_Problems_Unified` and `Millennium_Self_Proves` are false (`gap_entropy` is a free `Parameter`); `GeneratorAttractor.master_convergence` is false; `mul_as_wit_comp.v`'s `Nat` is empty. Admitted in Coq and now proved: `pi_as_limit`, `pi_is_unique_closure`, `sin_taylor_lower` (x − x³/6 < sin x < x for all x > 0, sharper than mathlib's). `SpaceAsHom.shared_kernel_no_unification` (an Axiom) is provable. False but not refuted in Lean (needs certified exp/log): `active_region_polynomial.base_factor_at_log_n`, counterexample n = 7, α = 4.5. `godelian_space.v` is vacuous in all 18 rows.
+
 ## 4. Complete structure vs curated bundle
 
 Kept from the Coq LEDGER's third axis, in spirit: a theorem of the form
