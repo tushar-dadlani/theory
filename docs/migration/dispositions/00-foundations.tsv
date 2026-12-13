@@ -398,3 +398,234 @@
 00-foundations/witness_transp_eval.v	203	three_evaluation_types	NOT-PORTED	re-project record fields (wg_coherent, agi_complete) / exists op, op = x
 00-foundations/witness_transp_eval.v	259	agi_complete_is_own_benchmark	NOT-PORTED	re-project record fields (wg_coherent, agi_complete) / exists op, op = x
 00-foundations/witness_transp_eval.v	283	evaluation_dissolves	NOT-PORTED	re-project record fields (wg_coherent, agi_complete) / exists op, op = x
+00-foundations/GodelianSpace.v	38	gdist_nonneg	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.gdist_metric
+00-foundations/GodelianSpace.v	41	gdist_sym	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.gdist_metric
+00-foundations/GodelianSpace.v	47	gdist_zero_clean	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.gdist_metric
+00-foundations/GodelianSpace.v	62	gdist_triangle	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.gdist_metric
+00-foundations/GodelianSpace.v	121	delta_nonneg	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.delta_facts (file axioms coord_in_01, godel_bound as hypotheses)
+00-foundations/GodelianSpace.v	127	delta_positive_for_consistent	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.delta_facts (file axioms coord_in_01, godel_bound as hypotheses)
+00-foundations/GodelianSpace.v	159	sqrt5_gt_2	PORTED	TDLean.Foundations.CoqCover2.sqrt5_bounds
+00-foundations/GodelianSpace.v	168	sqrt5_lt_3	PORTED	TDLean.Foundations.CoqCover2.sqrt5_bounds
+00-foundations/GodelianSpace.v	177	sqrt5_sq	PORTED	TDLean.Foundations.CoqCover2.sqrt5_bounds
+00-foundations/GodelianSpace.v	192	millennium_coord_in_01	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	202	RH_BSD_same_coord	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	206	PvsNP_at_boundary	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	210	Poincare_at_origin	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	214	YangMills_is_1_over_3	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	218	Hodge_coord_in_range	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	247	phi_conj_recip	PORTED	TDLean.Foundations.CoqCover2.phiConj_facts
+00-foundations/GodelianSpace.v	252	phi_conj_plus_1_eq_phi	PORTED	TDLean.Foundations.CoqCover2.phiConj_facts
+00-foundations/GodelianSpace.v	273	regimes_partition	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.regimes
+00-foundations/GodelianSpace.v	279	regimes_cover_all	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.regimes
+00-foundations/GodelianSpace.v	283	regimes_disjoint	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.regimes
+00-foundations/GodelianSpace.v	287	symmetry_forces_half	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	309	kolmogorov_exponent_from_d3	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.crossing_table
+00-foundations/GodelianSpace.v	313	YangMills_crossing	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.crossing_table
+00-foundations/GodelianSpace.v	317	RH_crossing	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.crossing_table
+00-foundations/GodelianSpace.v	321	BSD_crossing	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.crossing_table
+00-foundations/GodelianSpace.v	325	Hodge_crossing	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.crossing_table
+00-foundations/GodelianSpace.v	330	BSD_is_double_RH	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.crossing_table
+00-foundations/GodelianSpace.v	338	coordinate_strict_order	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	368	ksat_ratio_in_01	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.ksat_facts (file axioms on alpha_freeze/alpha_sat/G as hypotheses)
+00-foundations/GodelianSpace.v	388	hard_core_in_01	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.ksat_facts (file axioms on alpha_freeze/alpha_sat/G as hypotheses)
+00-foundations/GodelianSpace.v	402	PvsNP_structure	NOT-PORTED	literal coord PvsNP = 1 conjoined with Axiom permanent_wall restated; the axiom says no surjection NPClass->PClass on opaque types (TDLean.Foundations.Diagonal.retraction_iff_surjective), refutable once P is nonempty and P <= NP
+00-foundations/GodelianSpace.v	431	NS_reduces_to_1D_system	NOT-PORTED	is Axiom NS_implies_K41 verbatim (proof: exact NS_implies_K41); NS_regular, spectral_slope are uninterpreted Parameters
+00-foundations/GodelianSpace.v	441	godelian_space_structure	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.godelian_space_structure (k-SAT/G axioms as hypotheses)
+00-foundations/GodelianSpace2.v	89	equator_iff_half	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.involution_facts
+00-foundations/GodelianSpace2.v	112	involution_in_01	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.involution_facts
+00-foundations/GodelianSpace2.v	117	involution_involution	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.involution_facts
+00-foundations/GodelianSpace2.v	122	involution_fixed_point_unique	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.involution_facts
+00-foundations/GodelianSpace2.v	129	clifford_torus_is_fixed_set	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.involution_facts
+00-foundations/GodelianSpace2.v	141	s3_partitioned_by_clifford	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.involution_facts
+00-foundations/GodelianSpace2.v	154	solid_tori_symmetric	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.involution_facts
+00-foundations/GodelianSpace2.v	195	sqrt5_gt_2	PORTED	TDLean.Foundations.CoqCover2.sqrt5_bounds'
+00-foundations/GodelianSpace2.v	202	sqrt5_lt_3	PORTED	TDLean.Foundations.CoqCover2.sqrt5_bounds'
+00-foundations/GodelianSpace2.v	209	sqrt5_sq	PORTED	TDLean.Foundations.CoqCover2.sqrt5_bounds'
+00-foundations/GodelianSpace2.v	212	stratum_depth_in_01	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.stratum_depth_in_01
+00-foundations/GodelianSpace2.v	238	nesting_dist_nonneg	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.ndist_pseudometric (pseudometric only: gen(1/2) and CliffordTorus are at distance 0)
+00-foundations/GodelianSpace2.v	241	nesting_dist_sym	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.ndist_pseudometric (pseudometric only: gen(1/2) and CliffordTorus are at distance 0)
+00-foundations/GodelianSpace2.v	248	nesting_dist_triangle	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.ndist_pseudometric (pseudometric only: gen(1/2) and CliffordTorus are at distance 0)
+00-foundations/GodelianSpace2.v	275	nesting_chain	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	313	poincare_at_origin	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	317	yangmills_at_third	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	321	RH_at_half	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	325	BSD_at_half	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	329	RH_BSD_same_stratum	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	333	RH_BSD_same_coord	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	337	hodge_coord	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	341	PvsNP_at_boundary	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	346	millennium_coord_in_01	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	362	RH_wall_is_clifford_torus	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	371	RH_wall_is_involution_fixed_set	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	380	RH_is_unique_fixed_point	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.coord_half_iff
+00-foundations/GodelianSpace2.v	390	only_RH_BSD_on_clifford	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.coord_half_iff
+00-foundations/GodelianSpace2.v	415	all_problems_nest_inside_poincare	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.coord_half_iff
+00-foundations/GodelianSpace2.v	433	PvsNP_deepest	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.coord_half_iff
+00-foundations/GodelianSpace2.v	451	millennium_nesting_order	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	494	dimension_vs_difficulty	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	533	RH_coefficient_is_circle_period	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	538	BSD_coefficient_is_full_period	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	543	elliptic_is_double_half	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	576	delta_positive_for_consistent	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.axiom_consequences (file axioms as hypotheses; same statements as in GodelianSpace.v)
+00-foundations/GodelianSpace2.v	614	ksat_ratio_in_01	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.axiom_consequences (file axioms as hypotheses; same statements as in GodelianSpace.v)
+00-foundations/GodelianSpace2.v	626	hard_core_in_01	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.axiom_consequences (file axioms as hypotheses; same statements as in GodelianSpace.v)
+00-foundations/GodelianSpace2.v	638	PvsNP_structure	NOT-PORTED	two literals (coord 1, dim 0) conjoined with Axiom permanent_wall restated; see GodelianSpace.v PvsNP_structure and TDLean.Foundations.Diagonal.retraction_iff_surjective
+00-foundations/GodelianSpace2.v	651	godelian_space_is_S3_nesting	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.godelian_space_is_S3_nesting
+00-foundations/SpaceAsHom.v	23	zones_disjoint	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	36	fixed_point_empty_kernel	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	39	all_others_nonempty	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	66	light_occupies_observer	NOT-PORTED	conjunction of Axioms light_invariance and light_zero_proper_time about uninterpreted Parameters
+00-foundations/SpaceAsHom.v	86	spacetime_4d	NOT-PORTED	3 + 1 = 4 after rewriting with Axioms space_3d, time_1d (spatial_dims, temporal_dims are Parameters)
+00-foundations/SpaceAsHom.v	90	time_fills_spatial_kernel	NOT-PORTED	Axiom time_1d (temporal_dims = 1) restated as = kernel_size D_half (a literal 1)
+00-foundations/SpaceAsHom.v	94	spacetime_is_godel_extension	NOT-PORTED	unfolds spacetime_dims and rewrites Axiom time_1d; no content beyond the axiom
+00-foundations/SpaceAsHom.v	112	time_is_observer_zone	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	115	space_is_effect_zone	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	120	minus_sign_is_zone_boundary	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	141	c_is_crossing_rate	NOT-PORTED	conjunction of Axioms massless_at_c, massive_below_c, nothing_over_c verbatim
+00-foundations/SpaceAsHom.v	161	GR_QM_same_depth	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	164	GR_kernel_one	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	167	unified_kernel_zero	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	171	one_step_to_unification	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	184	GR_QM_cannot_unify_at_D_third	PORTED	TDLean.Foundations.CoqCover3.SpaceAsHom.GR_QM_cannot_unify_at_D_third (strengthened: no axiom needed; the axiom shared_kernel_no_unification is itself provable, TDLean.Foundations.CoqCover3.SpaceAsHom.shared_kernel_no_unification)
+00-foundations/SpaceAsHom.v	210	horizon_is_observer	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	213	interior_is_cause	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	217	singularity_is_vanishing_point	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	221	bh_zones_distinct	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	230	hawking_is_kernel_leaking	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	247	space_dim_derived_from_hom	NOT-PORTED	is Axiom light_fp_forces_3d verbatim
+00-foundations/SpaceAsHom.v	252	sig_forced_by_light	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	265	unified_at_vanishing_point	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	268	others_below_vanishing	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	275	kernels_collapse_at_unified	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	284	physics_as_triple	NOT-PORTED	conjunction of table facts (space_tables) with Axioms light_invariance, light_zero_proper_time, time_1d, space_is_hom_light restated
+00-foundations/StreamReduction.v	36	sym3_exhaustive	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	40	fixed_point_is_diagonal	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	59	project_F	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.project_F
+00-foundations/StreamReduction.v	83	div_mod_reconstruction	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.div_mod_reconstruction
+00-foundations/StreamReduction.v	90	stream_reconstruction	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.stream_reconstruction
+00-foundations/StreamReduction.v	99	answer_in_range	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.answer_in_range
+00-foundations/StreamReduction.v	121	encode_mod_2	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.halfstep_roundtrip
+00-foundations/StreamReduction.v	129	encode_div_2	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.halfstep_roundtrip
+00-foundations/StreamReduction.v	138	encode_decode_rank	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.halfstep_roundtrip
+00-foundations/StreamReduction.v	145	encode_decode_info	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.halfstep_roundtrip
+00-foundations/StreamReduction.v	167	halfstep_extracts_info	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.halfstep_roundtrip
+00-foundations/StreamReduction.v	175	halfstep_extracts_rank	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.halfstep_roundtrip
+00-foundations/StreamReduction.v	183	halfstep_roundtrip	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.halfstep_roundtrip
+00-foundations/StreamReduction.v	213	idempotents	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	218	M_absorbs	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	221	M_absorbs_right	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	224	compose5_closed	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	229	nonassoc_witness	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	233	nonassoc_lhs	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	236	nonassoc_rhs	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	239	solving_path	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	245	stream_count	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	258	reduce_answer	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.reduce_answer
+00-foundations/StreamReduction.v	266	reduce_mod_1	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.reduce_answer
+00-foundations/StreamReduction.v	272	reduce_small	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.reduce_answer
+00-foundations/StreamReduction.v	289	observer_descends	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.observer_descends
+00-foundations/StreamReduction.v	293	observer_never_vanishes	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.observer_descends
+00-foundations/StreamReduction.v	297	reduction_level_invariant	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.reduce_answer
+00-foundations/StreamReduction.v	332	close_makes_closed	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.close_makes_closed
+00-foundations/StreamReduction.v	339	closed_is_even	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.parity_separates_phases
+00-foundations/StreamReduction.v	348	gap_is_odd	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.parity_separates_phases
+00-foundations/StreamReduction.v	357	parity_separates_phases	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.parity_separates_phases
+00-foundations/StreamReduction.v	391	STREAM_REDUCTION_MASTER	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.STREAM_REDUCTION_MASTER
+00-foundations/WitnessLemma.v	44	cube_period_correct	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	48	coprime_2_3	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	49	coprime_2_5	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	50	coprime_2_7	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	51	coprime_3_5	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	52	coprime_3_7	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	53	coprime_5_7	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	56	cube_axes_orthonormal	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	93	balance_valid	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	105	field_eq_bound	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.fieldEq_lt
+00-foundations/WitnessLemma.v	114	robinson_in_bridge	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.robinson_in_bridge
+00-foundations/WitnessLemma.v	145	euclid_betweenness	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	151	critical_equidistant	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	179	color_is_witness	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.color_is_witness
+00-foundations/WitnessLemma.v	211	absorb_valid	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.fieldEq_lt
+00-foundations/WitnessLemma.v	220	tower_valid	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.tower_valid
+00-foundations/WitnessLemma.v	228	absorb_fixed	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.absorb_fixed
+00-foundations/WitnessLemma.v	249	curv_valid	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.cube_self_witnesses
+00-foundations/WitnessLemma.v	257	cell_cube_valid	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.cube_self_witnesses
+00-foundations/WitnessLemma.v	268	cube_self_witnesses	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.cube_self_witnesses
+00-foundations/WitnessLemma.v	303	critical_line_nonempty	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	309	balance_flattens	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	314	equator_equidistant	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	336	bridge_scale	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.bridge_scale
+00-foundations/WitnessLemma.v	347	field_period	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.field_period
+00-foundations/WitnessLemma.v	365	spectral_partition	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.color_is_witness
+00-foundations/WitnessLemma.v	370	spectral_sets_nonempty	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.spectral_sets_nonempty
+00-foundations/WitnessLemma.v	380	critical_spectral_set_is_equator	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.critical_spectral_set_is_equator
+00-foundations/WitnessLemma.v	406	canonical_valid	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.canonical_valid
+00-foundations/WitnessLemma.v	417	T_diag_gives_canonical	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.T_diag_gives_canonical
+00-foundations/WitnessLemma.v	420	T_id_identity	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.T_diag_gives_canonical
+00-foundations/WitnessLemma.v	424	T_absorb_canonical	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.T_absorb_canonical
+00-foundations/WitnessLemma.v	433	T_shift_valid	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.T_shift_valid
+00-foundations/WitnessLemma.v	444	add_mod5	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.add_mod5
+00-foundations/WitnessLemma.v	503	solver_valid	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.solver_valid
+00-foundations/WitnessLemma.v	519	diagonal_solver_correct	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.T_diag_gives_canonical
+00-foundations/WitnessLemma.v	538	WITNESS_LEMMA_MASTER	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.WITNESS_LEMMA_MASTER
+00-foundations/projective_genesis.v	27	genesis_dec	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	44	fixed_and_witness_distinct	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	52	null_is_unique_generator	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	63	generation_is_total	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	74	simultaneous_generation	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	87	metric_is_nontrivial	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	93	distinction_is_self_sealing	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	125	observer_observed_distinct	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	129	null_self_reflects	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	133	reflection_is_directed	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	140	witness_does_not_reflect	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	147	reflection_is_total	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	159	fixed_is_image	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	166	witness_is_image	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	179	metric_is_nontrivial	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	184	reflection_is_self_sealing	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	220	source_shadow_distinct	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	224	null_is_unique_projector	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	232	fixed_is_unique_source	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	240	witness_is_unique_shadow	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	248	projection_is_deterministic	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	264	metric_is_nontrivial	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	271	projection_is_self_sealing	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	307	metrics_are_identical	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	356	unit_positive	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	360	unit_nonzero	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	385	side_P1_P2	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	390	side_P1_P3	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	397	side_P2_P3	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	405	equilateral_triangle	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	427	midpoint_is_half	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	435	height_is_sqrt3_over2	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	443	diagonal_squared	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	452	sum_of_angles	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	471	R_circum_positive	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	479	r_in_positive	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	488	circumradius_twice_inradius	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	497	first_witness_returns	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	537	pi_as_limit	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.pi_as_limit (Admitted in Coq; true, from Symbols.Polygon.ngon_limit)
+00-foundations/projective_genesis.v	545	pi_is_unique_closure	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.pi_is_unique_closure (Admitted in Coq; true, uniqueness of limits)
+00-foundations/projective_genesis.v	560	system_closure	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.system_closure
+00-foundations/projective_genesis.v	638	first_mediant_is_3_2	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	645	mediant_between_seeds	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	655	log_unit_positive	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	661	diagonal_metric_additive	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	675	sb_doubling	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	683	sb_order_unbounded	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	697	sin_upper	COVERED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.sin_upper (= mathlib Real.sin_lt)
+00-foundations/projective_genesis.v	701	ngon_upper_bound	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.ngon_bounds
+00-foundations/projective_genesis.v	713	sin_taylor_lower	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.sin_taylor_lower (Admitted in Coq; true for all x > 0)
+00-foundations/projective_genesis.v	717	ngon_lower_bound	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.ngon_bounds
+00-foundations/projective_genesis.v	749	farey_diagonal_indexes_pi	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_diagonal_indexes_pi
+00-foundations/projective_genesis.v	776	projective_genesis_complete	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.projective_genesis_complete
+00-foundations/projective_genesis.v	856	exp_log_unit_is_mediant	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	864	taylor_coefficients_at_diagonal	DUPLICATE	exp_log_unit_is_mediant (identical up to an unused binder n; name overclaims, no Taylor coefficient appears); Lean TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	883	odd_factorial_step_positive	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	901	odd_steps_increasing	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	929	alternating_remainder_sin	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.alternating_remainder_sin (Admitted in Coq; true)
+00-foundations/projective_genesis.v	935	sin_taylor_lower_closed	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.sin_taylor_lower (Coq proof went through the Admitted alternating_remainder_sin)
+00-foundations/projective_genesis.v	953	taylor_farey_correspondence	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.taylor_farey_correspondence
+00-foundations/projective_genesis.v	979	projective_genesis_final	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.projective_genesis_final
