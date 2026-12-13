@@ -49,7 +49,7 @@ The `lean/LEDGER.md` row "mathlib gap: Hadamard *factorisation* is absent" (§3.
 
 | Coq file | Lean module | Verdict | Notes |
 |---|---|---|---|
-| `XiCountData.v` | `XiCountData` | confirmed (17 of 18); `Ncount_50_ge_9` not ported | `Ncount` is defined with `Nat.find`. `Ncount_50_ge_9` rests on Rocq's `NineZeros` certificate, which has no Lean port; it is replaced by `Ncount_27_ge_6` and `Ncount_50_ge_6`, which use the six kernel-checked zeros of `XiZeroCount.xi_six_zeros`. |
+| `XiCountData.v` | `XiCountData`, `XiCountData50` | confirmed (all 18) | `Ncount` is defined with `Nat.find`. `Ncount_50_ge_9` (module `XiCountData50`, added in wave 2 of §3.14a) is the Rocq proof on the Lean nine-zero certificate `ZeroCountSandwich.zero_count_sandwich`; beyond Rocq, `Ncount_50_ge_18` (the mirrored zeros). The earlier stand-ins `Ncount_27_ge_6` and `Ncount_50_ge_6` stay. |
 | `XiMultiplicity.v` | `XiMultiplicity` | confirmed, plus strengthened | Beyond Rocq: `Mult_eq_order` shows `Mult w` is the order of vanishing: `ξ = (z−w)^{Mult w} H` with `H` entire and `H w ≠ 0`. |
 | `XiPeelBuild.v` | `XiPeelBuild` | confirmed | `prodfac_perm` duplicates `XiZeroEnum.prodfac_perm` and is ported as a thin wrapper. The `MultTransfers` definition is proved in the next file. |
 | `XiMultTransfer.v` | `XiMultTransfer` | confirmed | `ptcont_eq_off_finite` becomes `Continuous.ext_on` on the dense set `{w}ᶜ`. `DivBy_distinct` becomes `dslope`. |
@@ -70,7 +70,7 @@ No Rocq statement in this group was found false. None is vacuous: each is instan
 
 ## Not ported
 
-**`XiCountData.Ncount_50_ge_9`.** It needs the nine-zero certificate (`ZeroCountSandwich` / `NineZeros`). The Lean replacement is `Ncount_27_ge_6`.
+**`XiCountData.Ncount_50_ge_9`** was listed here until the Lean nine-zero certificate existed (`NineZeros`, `ZeroCountSandwich`). It is now ported (`Spectral/XiCountData50.lean`, guard in `Audit/SpectralZerosWave2`), with `Ncount_50_ge_18` beyond Rocq. Nothing else of this group is unported.
 
 **Decidability shims.** `Qpred_dec`, `Mpred_dec` and `Lpred_dec` are ported as `Classical.dec` definitions. Their Rocq role, deciding a `Prop` into `Type` inside a four-axiom budget, has no Lean counterpart at tier L1.
 

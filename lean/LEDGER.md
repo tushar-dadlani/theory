@@ -852,8 +852,7 @@ There are 10 Coq files: `FirstZero`, `FirstZeroT16`, `SecondZero`, `SecondZeroT2
 
 | Verdict | Results |
 |---|---|
-| confirmed | `first_zero_exists`; `second_zero_exists`, `two_distinct_zeros_exist`; `third_zero_exists`, `three_distinct_zeros_exist`; `chk315` (kernel-checked, verbatim), `xir_315_pos`, `fourth_zero_exists`, `four_distinct_zeros_exist`; `sq`, `sq_mono`, `sq_alt`, `eight_zeros_in_gaps`, `ninth_zero_in_10_16`, `nine_zeros`; `pos768`, `h16`, `xir_16_neg`; `pos512`, `h22`, `ssum22_b`, `xir_22_pos`; `pos1024`, `h26`, `ssum26_b`, `xir_26_neg`; `spec_to_zero`, `crit_inj`, `Re_crit`, `Cmod_crit_lt50`, `zero_count_sandwich` |
-| confirmed, conditional | `msum16_b`. Its only input is Coq's `chk16`, which is still pending in Lean for cost (`FirstZeroChk16.chk16_statement`); it is taken as an explicit hypothesis. The sign it serves, `xir_16_neg`, is unconditional by an independent certificate. |
+| confirmed | `first_zero_exists`; `second_zero_exists`, `two_distinct_zeros_exist`; `third_zero_exists`, `three_distinct_zeros_exist`; `chk315` (kernel-checked, verbatim), `xir_315_pos`, `fourth_zero_exists`, `four_distinct_zeros_exist`; `sq`, `sq_mono`, `sq_alt`, `eight_zeros_in_gaps`, `ninth_zero_in_10_16`, `nine_zeros`; `pos768`, `h16`, `msum16_b`, `xir_16_neg` (wave 2: unconditional, by the Coq route, see below); `pos512`, `h22`, `ssum22_b`, `xir_22_pos`; `pos1024`, `h26`, `ssum26_b`, `xir_26_neg`; `spec_to_zero`, `crit_inj`, `Re_crit`, `Cmod_crit_lt50`, `zero_count_sandwich` |
 | duplicate (re-derived, named) | `Zfun_10_neg`, `Zfun_16_pos`, `Zfun_22_neg`, `Zfun_26_pos`, `Zfun_alternates`. These were already in `XirSignZ` without an oracle line. |
 | strengthened (beyond Coq) | `FirstZero.crit_zero_payload`; `{First,Second,Third,Fourth}Zero.*_exists_zeta` (each zero also gives `FE.xi (½+it) = 0` and `zetaCont (½+it) = 0`); `NineZeros.nine_le_encard_zeros_10_49` (`9 ≤ #{t ∈ (10,49) : ζ(½+it) = 0}`); `ZeroCountSandwich.zero_count_sandwich_18` (the 9 zeros and their mirrors `½ − it`: 18 distinct zeros in `|z| < 50`, so `18 ≤ Bxi 50`); `ZeroCountSandwich.Bxi_50_le` (`Bxi 50 ≤ 11482`); `ZfunSigns.Zfun_zero_10_16` |
 | refuted | none. These files contain no `Axiom`, `Admitted` or `Hypothesis`. |
@@ -876,6 +875,11 @@ So the zeros are genuine nontrivial zeros of ζ, stated for mathlib's ζ in `Aud
 - `ZeroCountSandwich.v` gives "Bxi 50 ~ 731". This is unproved; Lean proves `≤ 11482`.
 - `ZeroCountSandwich.v` puts the "true count" in `|z| < 50` at 18. It is 20, because the ordinate 49.77 also lies in the disc. This is numerical and not formalised.
 
+**Wave 2 (`Audit/SpectralZerosWave2`, 11 guards, all L1).** Two items that were left conditional or unported are now closed.
+- **`chk16` is kernel-checked**, as `FirstZeroChk16.chk16 : chk16_statement`, which is the Coq statement verbatim. It is proved by `decide +kernel` through a checked table of the 769 partial sums: `FirstZeroChk16Tbl`, then 768 step declarations in `FirstZeroChk16S0` … `S23` (32 per module), assembled in `FirstZeroChk16Full`. There is no `native_decide`. Cost: 24 modules of 32 steps. Each module takes 62–181 s of wall time, of which about 30 s is loading imports. That is about 33 min of module time in all, or 20 min of wall time at two modules at a time. Peak resident memory per Lean process is 5.7–6.4 GB, sampled with `ps`; the import baseline is about 3.7 GB and the cap is 8 GB. Resident memory grows by roughly 70 MB per step within one module. A first try with 96 steps per module passed 7 GB after about 60 steps, and four such modules in parallel hit the 20 GB service cap. Hence the small blocks.
+- So `FirstZeroT16.msum16_b` and `FirstZeroT16.xir_16_neg` are now unconditional and follow the Coq proof. The hypothesis forms remain as `msum16_b_of_chk16` and `xir_16_neg_of_chk16`.
+- **`XiCountData.Ncount_50_ge_9`** (§3.14b) is ported in `Spectral/XiCountData50` from `zero_count_sandwich`. Beyond Coq, `Ncount_50_ge_18`.
+
 **Not in scope.** The sandwich is not "RH up to height 50": that would need equality, which needs the argument principle. Nothing here is about RH.
 
 ### 3.14b — Ξ Hadamard factorisation and zero counting
@@ -888,10 +892,10 @@ This section covers 16 files of `spectral-theory/` that previously had no `ORACL
 
 | Verdict | Files / results |
 |---|---|
-| confirmed | All 16 files: every Rocq result except one is ported under its own name, and none is false or vacuous. |
+| confirmed | All 16 files: every Rocq result is ported under its own name (`Ncount_50_ge_9` since §3.14a wave 2), and none is false or vacuous. |
 | strengthened | `Mult_eq_order`: `Mult` is the order of vanishing. `Hglob_eq_exp`: Rocq's `Hglob = e^{A+Bz}`. `xi_hadamard_unconditional_strong` / `_FE`. `xi_logderiv_const`: the cofactor term in ξ′/ξ is a constant. `grho_lists_a_certified_zero`: window `14 < t < 15`, against Rocq's `10 < t < 16`. |
 | duplicate | `XiHadamardUncond.enum_Hlow` (= `XiZeroModulus.enum_Hlow`) and `XiPeelBuild.prodfac_perm` (= `XiZeroEnum.prodfac_perm`). Both are ported as thin wrappers so the ORACLE lines resolve. |
-| not ported | `XiCountData.Ncount_50_ge_9` needs Rocq's `NineZeros` certificate, which has no Lean port. It is replaced by `Ncount_27_ge_6` and `Ncount_50_ge_6`, from `XiZeroCount.xi_six_zeros`. |
+| not ported | none since §3.14a wave 2. `XiCountData.Ncount_50_ge_9` was listed here because it needed the nine-zero certificate. It is now ported in `Spectral/XiCountData50`, from `ZeroCountSandwich.zero_count_sandwich`, and `Ncount_50_ge_18` goes beyond Rocq. The earlier stand-ins `Ncount_27_ge_6` and `Ncount_50_ge_6` stay. |
 
 **Headline.** `XiHadamardUncond.xi_hadamard_unconditional` is the Hadamard factorisation of `XiC = FE.xi` with no hypotheses:
 - `∃ ρ Gseq (HZ : ZeroEnumG ρ Gseq) (Hl : ∀ n, 1 ≤ ‖ρₙ‖) A b, A ≠ 0 ∧ ∀ z, XiC z = A · e^{bz} · Pinf ρ Gseq HZ Hl z`;
@@ -1017,14 +1021,14 @@ The last 300 unnamed results (lists regenerated after the scanner learned ORACLE
 |---|---|---|---|---|---|---|---|
 | ai-ml | 32 | 37 | 16 | 4 | 0 | 67 | 156 |
 | biology | 28 | 33 | 6 | 4 | 0 | 13 | 84 |
-| spectral-theory | 13 | 0 | 0 | 1 | 0 | 28 | 42 |
+| spectral-theory | 13 (+1) | 0 | 0 | 1 | 0 | 28 (−1) | 42 |
 | experiments | 9 | 0 | 0 | 0 | 0 | 0 | 9 |
 | cascade | 3 | 0 | 5 | 0 | 0 | 0 | 8 |
 | physics | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 
-Findings: `FieldDerivedClassifier.v`'s comment table contradicts its own theorems (`field_full 4 = I`, `field_full 5 = N`); six ai-ml Admitted statements over uninterpreted `Parameter`s are independent of their axioms; `gershgorin_gap_lower_bound` ported; the elementary facts of the Coq Newman cut-off layer are ported on `Spectral.CCutoff.psi` (the Lean PNT does not need them); `Ncount_50_ge_9` stays unported (needs the nine-zero certificate; Lean has `Ncount_27_ge_6`); `physics` `gauge_invariant_table` is vacuous.
+Findings: `FieldDerivedClassifier.v`'s comment table contradicts its own theorems (`field_full 4 = I`, `field_full 5 = N`); six ai-ml Admitted statements over uninterpreted `Parameter`s are independent of their axioms; `gershgorin_gap_lower_bound` ported; the elementary facts of the Coq Newman cut-off layer are ported on `Spectral.CCutoff.psi` (the Lean PNT does not need them); `Ncount_50_ge_9` was left unported (it needed the nine-zero certificate). It has since been ported (§3.14a wave 2), so its row is now PORTED: that is the (+1)/(−1) in the table; `physics` `gauge_invariant_table` is vacuous.
 
-**Closure (2026-12-13).** Of the 16,833 Coq results (Theorem/Lemma/Corollary/Proposition/Fact/Remark), 16,126 are named by a Lean `ORACLE:` line and the remaining 707 each have a recorded verdict; `lean/scripts/check_dispositions.py` checks this and exits non-zero on any gap. Across §3.15–§3.21 the disposition files hold 5,102 rows: PORTED 1,852, TABLE 1,671, COVERED 698, NOT-PORTED 710, DUPLICATE 114, FALSE 57 (after the 2026-12-13 follow-up below). "Named" means a Lean declaration cites the result; read the Lean statement and its guard for what is actually proved. Known soft spots, and their follow-up (2026-12-13): the arc-agi rows pre-named by the §3.12 wave have been re-read row by row (§3.18: 182 confirmed, 47 strengthened in `ARC/CoqCover40`, 1 reclassified vacuous); `base_factor_at_log_n` is refuted in Lean (`Foundations/CoqCover9`, row now FALSE); the SDF truncated-hash remark is formalised (`Geometry/CoqCover11`). What remains: NOT-PORTED rows marked UNDERIVABLE or independent rest on explicit Lean models, and COVERED rows outside arc-agi were checked when written, not re-audited.
+**Closure (2026-12-13).** Of the 16,833 Coq results (Theorem/Lemma/Corollary/Proposition/Fact/Remark), 16,127 are named by a Lean `ORACLE:` line and the remaining 706 each have a recorded verdict; `lean/scripts/check_dispositions.py` checks this and exits non-zero on any gap. Across §3.15–§3.21 the disposition files hold 5,102 rows: PORTED 1,853, TABLE 1,671, COVERED 698, NOT-PORTED 709, DUPLICATE 114, FALSE 57 (after the 2026-12-13 follow-up below). "Named" means a Lean declaration cites the result; read the Lean statement and its guard for what is actually proved. Known soft spots, and their follow-up (2026-12-13): the arc-agi rows pre-named by the §3.12 wave have been re-read row by row (§3.18: 182 confirmed, 47 strengthened in `ARC/CoqCover40`, 1 reclassified vacuous); `base_factor_at_log_n` is refuted in Lean (`Foundations/CoqCover9`, row now FALSE); the SDF truncated-hash remark is formalised (`Geometry/CoqCover11`). What remains: NOT-PORTED rows marked UNDERIVABLE or independent rest on explicit Lean models, and COVERED rows outside arc-agi were checked when written, not re-audited.
 
 ## 4. Complete structure vs curated bundle
 

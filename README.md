@@ -78,8 +78,8 @@ python3 lean/scripts/check_dispositions.py # every Coq result is named by a Lean
 ```
 
 `check_dispositions.py` exits non-zero on any gap. As of the closure recorded in
-`lean/LEDGER.md` §3.21, 16,125 of the 16,833 Coq results are named by a Lean `ORACLE:` line
-and the other 708 have a recorded verdict in `docs/migration/dispositions/`. "Named" means a
+`lean/LEDGER.md` §3.21, 16,127 of the 16,833 Coq results are named by a Lean `ORACLE:` line
+and the other 706 have a recorded verdict in `docs/migration/dispositions/`. "Named" means a
 Lean declaration cites the result; read the Lean statement and its guard for what is
 actually proved.
 
