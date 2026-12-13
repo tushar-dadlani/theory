@@ -208,3 +208,217 @@
 06-synthesis/Teaching.v	1659	bridge_bootstrap_complete	NOT-PORTED	literal numerals of a hard-coded vocabulary-size table (8; 0,10,...,118)
 06-synthesis/Teaching.v	1667	bridge_erases_at_order4	NOT-PORTED	conclusion is True
 06-synthesis/Teaching.v	1679	bridge_self_reference	NOT-PORTED	literal lookups in constructor relabelling tables (WordZone/QWord -> option Zone)
+06-synthesis/Bridge.v	82	obj_rule_sound	NOT-PORTED	unfolds obj_evolve_step: hypothesis = conclusion
+06-synthesis/Bridge.v	95	bridge_preserves_partition	NOT-PORTED	re-projects field br_invertible (name overclaims); ARCBridge r c is empty for r, c >= 1 and the file imports inconsistent Evolution.v (Cores.correction_decreases_error_false)
+06-synthesis/Capstone.v	74	every_fs_simply_connected	NOT-PORTED	re-projects the record field fs_kernel_in_domain
+06-synthesis/Capstone.v	98	cat_fixed	NOT-PORTED	the limit kernel is defined as False: `~ False`
+06-synthesis/Capstone.v	170	categories_are_complete	NOT-PORTED	the limit kernel is defined as False: `~ False`
+06-synthesis/Capstone.v	174	manifold_holds_contradictions	PORTED	TDLean.Synthesis.CoqCover6.Capstone.manifold_holds_contradictions
+06-synthesis/Capstone.v	182	tower_structurally_sound	COVERED	TDLean.Synthesis.CoqCover6.Capstone.tower_structurally_sound (Tower.KSystem.perelman_iff; definitional clause partial_to_real Undefined = 0 dropped)
+06-synthesis/Complete.v	50	tower_pos	COVERED	TDLean.Synthesis.CoqCover5.Complete.complete_basic (from Cores.fGap_pos and CoqCover4.MathAsEffect: same strata and depths)
+06-synthesis/Complete.v	57	tower_bound	COVERED	TDLean.Synthesis.CoqCover5.Complete.complete_basic (from Cores.fGap_pos and CoqCover4.MathAsEffect: same strata and depths)
+06-synthesis/Complete.v	67	min_positive_depth	COVERED	TDLean.Synthesis.CoqCover5.Complete.complete_basic (from Cores.fGap_pos and CoqCover4.MathAsEffect: same strata and depths)
+06-synthesis/Complete.v	70	observer_unique_minimum	COVERED	TDLean.Synthesis.CoqCover5.Complete.complete_observer (CoqCover4.MathAsEffect.observer_unique_by_cause, observer_generates_effect)
+06-synthesis/Complete.v	84	no_strata_in_cause	COVERED	TDLean.Synthesis.CoqCover5.Complete.complete_basic (from Cores.fGap_pos and CoqCover4.MathAsEffect: same strata and depths)
+06-synthesis/Complete.v	91	C_to_O	COVERED	TDLean.Synthesis.CoqCover5.Complete.complete_basic (from Cores.fGap_pos and CoqCover4.MathAsEffect: same strata and depths)
+06-synthesis/Complete.v	95	O_to_E	COVERED	TDLean.Synthesis.CoqCover5.Complete.complete_observer (CoqCover4.MathAsEffect.observer_unique_by_cause, observer_generates_effect)
+06-synthesis/Complete.v	105	O_to_Godel	COVERED	TDLean.Synthesis.CoqCover5.Complete.complete_basic (from Cores.fGap_pos and CoqCover4.MathAsEffect: same strata and depths)
+06-synthesis/Complete.v	118	E_to_O	COVERED	TDLean.Synthesis.CoqCover5.Complete.complete_observer (CoqCover4.MathAsEffect.observer_unique_by_cause, observer_generates_effect)
+06-synthesis/Complete.v	122	O_to_C	COVERED	TDLean.Synthesis.CoqCover5.Complete.complete_observer (CoqCover4.MathAsEffect.observer_unique_by_cause, observer_generates_effect)
+06-synthesis/Complete.v	130	triple_completeness	COVERED	TDLean.Synthesis.CoqCover5.Complete.triple_completeness
+06-synthesis/CompleteMathProof.v	41	tower_pos	DUPLICATE	06-synthesis/Complete.v (same name; code identical up to whitespace); restated in TDLean.Synthesis.CoqCover5.Complete
+06-synthesis/CompleteMathProof.v	48	tower_bound	DUPLICATE	06-synthesis/Complete.v (same name; code identical up to whitespace); restated in TDLean.Synthesis.CoqCover5.Complete
+06-synthesis/CompleteMathProof.v	58	min_positive_depth	DUPLICATE	06-synthesis/Complete.v (same name; code identical up to whitespace); restated in TDLean.Synthesis.CoqCover5.Complete
+06-synthesis/CompleteMathProof.v	61	observer_unique_minimum	DUPLICATE	06-synthesis/Complete.v (same name; code identical up to whitespace); restated in TDLean.Synthesis.CoqCover5.Complete
+06-synthesis/CompleteMathProof.v	75	no_strata_in_cause	DUPLICATE	06-synthesis/Complete.v (same name; code identical up to whitespace); restated in TDLean.Synthesis.CoqCover5.Complete
+06-synthesis/CompleteMathProof.v	82	C_to_O	DUPLICATE	06-synthesis/Complete.v (same name; code identical up to whitespace); restated in TDLean.Synthesis.CoqCover5.Complete
+06-synthesis/CompleteMathProof.v	86	O_to_E	DUPLICATE	06-synthesis/Complete.v (same name; code identical up to whitespace); restated in TDLean.Synthesis.CoqCover5.Complete
+06-synthesis/CompleteMathProof.v	96	O_to_Godel	DUPLICATE	06-synthesis/Complete.v (same name; code identical up to whitespace); restated in TDLean.Synthesis.CoqCover5.Complete
+06-synthesis/CompleteMathProof.v	109	E_to_O	DUPLICATE	06-synthesis/Complete.v (same name; code identical up to whitespace); restated in TDLean.Synthesis.CoqCover5.Complete
+06-synthesis/CompleteMathProof.v	113	O_to_C	DUPLICATE	06-synthesis/Complete.v (same name; code identical up to whitespace); restated in TDLean.Synthesis.CoqCover5.Complete
+06-synthesis/CompleteMathProof.v	121	triple_completeness	DUPLICATE	06-synthesis/Complete.v (same name; code identical up to whitespace); restated in TDLean.Synthesis.CoqCover5.Complete
+06-synthesis/CrossVerify.v	50	yang_mills_gap_positive	NOT-PORTED	qft_to_cs sends every QFT to TerminalCS: re-export of spectral-theory/KappaInvariant.v:cs_Delta_pos at one constant; no Yang-Mills content
+06-synthesis/CrossVerify.v	116	cv_yang_mills_gap	NOT-PORTED	qft_to_cs sends every QFT to TerminalCS: re-export of spectral-theory/KappaInvariant.v:cs_Delta_pos at one constant; no Yang-Mills content
+06-synthesis/CrossVerify.v	128	cv_riemann	NOT-PORTED	re-exports millennium-problems/Riemann.v RH_in_framework (Millennium problem asserted, not proved; LEDGER 3.8)
+06-synthesis/CrossVerify.v	140	cv_poincare	NOT-PORTED	opaque `Axiom X : Prop` with `Axiom x : X` in this file; the theorem returns the axiom (LEDGER 3.8)
+06-synthesis/CrossVerify.v	151	cv_bsd	NOT-PORTED	returns file-local Axiom bsd_in_framework / hodge_in_framework (Millennium problem asserted as an axiom; LEDGER 3.8)
+06-synthesis/CrossVerify.v	163	cv_navier_stokes	NOT-PORTED	opaque `Axiom X : Prop` with `Axiom x : X` in this file; the theorem returns the axiom (LEDGER 3.8)
+06-synthesis/CrossVerify.v	175	cv_p_ne_np	NOT-PORTED	opaque `Axiom X : Prop` with `Axiom x : X` in this file; the theorem returns the axiom (LEDGER 3.8)
+06-synthesis/CrossVerify.v	187	cv_hodge	NOT-PORTED	returns file-local Axiom bsd_in_framework / hodge_in_framework (Millennium problem asserted as an axiom; LEDGER 3.8)
+06-synthesis/CrossVerify.v	199	cv_kappa_pos	DUPLICATE	spectral-theory/KappaInvariant.v:kappa_pos (verbatim re-export)
+06-synthesis/CrossVerify.v	202	cv_delta_pos	DUPLICATE	spectral-theory/KappaInvariant.v:cs_Delta_pos (verbatim re-export)
+06-synthesis/CrossVerify.v	205	cv_kappa_omega_pos	DUPLICATE	spectral-theory/KappaOmega.v:kappa_omega_pos (verbatim re-export)
+06-synthesis/CrossVerify.v	208	cv_boundary	NOT-PORTED	statement is `x = x` (d(dx) = d(dx)); re-export of 00-foundations/BoundaryAxiom.v:boundary_of_boundary_zero
+06-synthesis/CrossVerify.v	214	cv_sha_terminal	DUPLICATE	millennium-problems/ObstructionGroup.v:sha_terminal_trivial (verbatim re-export)
+06-synthesis/CrossVerify.v	238	cv_ym_bt	NOT-PORTED	bt_diag P has boundary = problem = P, so each is `P -> P` (four with P = True)
+06-synthesis/CrossVerify.v	241	cv_riemann_bt	NOT-PORTED	bt_diag P has boundary = problem = P, so each is `P -> P` (four with P = True)
+06-synthesis/CrossVerify.v	244	cv_poincare_bt	NOT-PORTED	bt_diag P has boundary = problem = P, so each is `P -> P` (four with P = True)
+06-synthesis/CrossVerify.v	247	cv_bsd_bt	NOT-PORTED	bt_diag P has boundary = problem = P, so each is `P -> P` (four with P = True)
+06-synthesis/CrossVerify.v	250	cv_ns_bt	NOT-PORTED	bt_diag P has boundary = problem = P, so each is `P -> P` (four with P = True)
+06-synthesis/CrossVerify.v	253	cv_pvsnp_bt	NOT-PORTED	bt_diag P has boundary = problem = P, so each is `P -> P` (four with P = True)
+06-synthesis/CrossVerify.v	256	cv_hodge_bt	NOT-PORTED	bt_diag P has boundary = problem = P, so each is `P -> P` (four with P = True)
+06-synthesis/Evolution.v	151	double_dilate_expansive	PORTED	TDLean.Synthesis.CoqCover6.Evolution.double_dilate_expansive (from the consistent axiom dilate_expansive as a hypothesis; does not use the false correction_decreases_error)
+06-synthesis/Final.v	81	IS_limit_closed	NOT-PORTED	the limit's kernel is defined as False: `~ False`
+06-synthesis/Final.v	86	three_things_suffice	COVERED	TDLean.Synthesis.CoqCover5.Final.three_things_suffice (Tower.KSystem.tower_domain; hypothesis unused)
+06-synthesis/Final.v	113	five_prime_symbols	TABLE	TDLean.Synthesis.CoqCover5.Final.aimo3_facts
+06-synthesis/Final.v	140	types_are_compositions	TABLE	TDLean.Synthesis.CoqCover5.Final.aimo3_facts
+06-synthesis/Final.v	167	aimo3_kern_in	PORTED	TDLean.Synthesis.CoqCover5.Final.aimo3 (field kernel_in_domain, by decide)
+06-synthesis/Final.v	184	aimo3_gap_is_reachable	TABLE	TDLean.Synthesis.CoqCover5.Final.aimo3_facts
+06-synthesis/Final.v	193	atom_gamma_is_type_g	TABLE	TDLean.Synthesis.CoqCover5.Final.aimo3_facts
+06-synthesis/Final.v	196	type_g_in_domain	TABLE	TDLean.Synthesis.CoqCover5.Final.aimo3_facts
+06-synthesis/Final.v	200	one_step_closes_aimo3	TABLE	TDLean.Synthesis.CoqCover5.Final.aimo3_facts
+06-synthesis/Final.v	218	type_ge_enters_domain	TABLE	TDLean.Synthesis.CoqCover5.Final.aimo3_facts
+06-synthesis/Final.v	226	aimo3_limit_is_closed	TABLE	TDLean.Synthesis.CoqCover5.Final.aimo3_facts
+06-synthesis/Final.v	247	AIMO3_CLOSED_INFORMATION_SYSTEM	TABLE	TDLean.Synthesis.CoqCover5.Final.aimo3_facts
+06-synthesis/GHS.v	50	tower_substrate_well_located	PORTED	TDLean.Synthesis.CoqCover5.GHS.substrate_facts
+06-synthesis/GHS.v	59	boundary_in_cause	PORTED	TDLean.Synthesis.CoqCover5.GHS.substrate_facts
+06-synthesis/GHS.v	64	boundary_promoted	PORTED	TDLean.Synthesis.CoqCover5.GHS.substrate_facts
+06-synthesis/GHS.v	69	effect_monotone	PORTED	TDLean.Synthesis.CoqCover5.GHS.substrate_facts
+06-synthesis/GHS.v	74	all_effect_no_triple	PORTED	TDLean.Synthesis.CoqCover5.GHS.substrate_facts
+06-synthesis/GHS.v	79	all_cause_no_triple	PORTED	TDLean.Synthesis.CoqCover5.GHS.substrate_facts
+06-synthesis/GapSynthesis.v	70	aliases_sym	PORTED	TDLean.Synthesis.CoqCover6.GapSynthesis.aliases_equiv
+06-synthesis/GapSynthesis.v	76	aliases_trans	PORTED	TDLean.Synthesis.CoqCover6.GapSynthesis.aliases_equiv
+06-synthesis/GapSynthesis.v	245	composition_preserves_M	NOT-PORTED	`fst (x, y) = x` by definition of composed_predicts
+06-synthesis/GapSynthesis.v	255	composition_separates_gap_truths	PORTED	TDLean.Synthesis.CoqCover6.GapSynthesis.composition_separates_gap_truths (q > 1, T a <> T b not needed)
+06-synthesis/GapsClosing.v	37	cause_not_in_effect	NOT-PORTED	`~ S n -> ~ S n` (P -> P)
+06-synthesis/GapsClosing.v	70	observer_factorizes_effect	PORTED	TDLean.Synthesis.CoqCover4.GapsClosing.observer_factorizes_effect
+06-synthesis/GapsClosing.v	82	ofs_orthogonality	NOT-PORTED	`~ (S n /\ ~ S n)`: non-contradiction, no content
+06-synthesis/GapsClosing.v	101	cause_zone_is_incompleteness_zone	NOT-PORTED	`~S n -> T n -> T n /\ ~S n`: re-pairs its hypotheses
+06-synthesis/GapsClosing.v	108	godel_first	NOT-PORTED	conclusion is the third hypothesis verbatim (well_located, sound unused); name overclaims
+06-synthesis/GapsClosing.v	135	tower_is_strict_order	PORTED	TDLean.Synthesis.CoqCover4.GapsClosing.tower_order
+06-synthesis/GapsClosing.v	142	tower_limit_unreachable	PORTED	TDLean.Synthesis.CoqCover4.GapsClosing.tower_order
+06-synthesis/GapsClosing.v	155	tower_substrate_well_located	PORTED	TDLean.Synthesis.CoqCover4.GapsClosing.lt_succ_wellLocated
+06-synthesis/GapsClosing.v	167	cause_zone_specifies_next_level	NOT-PORTED	`x < n+2 \/ ~ x < n+2` with an unused hypothesis: excluded middle
+06-synthesis/GapsClosing.v	195	L_effect_is_constructible	NOT-PORTED	definitional unfolding (`in_effect_zone (L_sub k) x <-> in_L k x` is `A <-> A`)
+06-synthesis/GapsClosing.v	201	L_cause_is_unconstructed	PORTED	TDLean.Synthesis.CoqCover4.GapsClosing.L_cause
+06-synthesis/GapsClosing.v	208	L_level_in_own_cause	PORTED	TDLean.Synthesis.CoqCover4.GapsClosing.L_cause
+06-synthesis/GapsClosing.v	214	L_triple_completeness	NOT-PORTED	`x < n \/ ~ x < n`: excluded middle (decidable)
+06-synthesis/GapsClosing.v	224	triple_is_L_from_inside	PORTED	TDLean.Synthesis.CoqCover4.GapsClosing.lt_succ_wellLocated
+06-synthesis/GapsClosing.v	236	math_as_effect_is_L	NOT-PORTED	definitional unfolding (`in_effect_zone (L_sub k) x <-> in_L k x` is `A <-> A`)
+06-synthesis/GapsClosing.v	247	all_four_gaps_close_coherently	PORTED	TDLean.Synthesis.CoqCover4.GapsClosing.four_gaps
+06-synthesis/GapsClosing.v	285	the_loop_closes	NOT-PORTED	definitional unfolding (`in_effect_zone (L_sub k) x <-> in_L k x` is `A <-> A`)
+06-synthesis/GapsClosing.v	292	four_gaps_are_one	PORTED	TDLean.Synthesis.CoqCover4.GapsClosing.four_gaps
+06-synthesis/GeneratorAttractor.v	33	generator_resolves	COVERED	TDLean.Synthesis.CoqCover6.GeneratorAttractor.field_table (field_op = Cores.fieldOp)
+06-synthesis/GeneratorAttractor.v	37	attractor_absorbs	COVERED	TDLean.Synthesis.CoqCover6.GeneratorAttractor.field_table (field_op = Cores.fieldOp)
+06-synthesis/GeneratorAttractor.v	54	fixed_point_is_diagonal	COVERED	TDLean.Synthesis.CoqCover6.GeneratorAttractor.fixed_point_is_diagonal (Symbols.Refutations.swap_fixed_iff_diag, whose multi-line ORACLE names it on a continuation line)
+06-synthesis/GeneratorAttractor.v	73	generator_fp_on_diagonal	NOT-PORTED	`k = k`
+06-synthesis/GeneratorAttractor.v	103	attractor_walk_F_absorbs	PORTED	TDLean.Synthesis.CoqCover6.GeneratorAttractor.attractor_walk_F_absorbs
+06-synthesis/GeneratorAttractor.v	125	two_field_generator_intersection	COVERED	TDLean.Synthesis.CoqCover6.GeneratorAttractor.field_table (field_op = Cores.fieldOp)
+06-synthesis/GeneratorAttractor.v	132	master_convergence	FALSE	TDLean.Synthesis.CoqCover6.GeneratorAttractor.master_convergence_false (Admitted; conjunct walk N 2 = I fails, Cores.attractor_walk_N_resolves_false; true walk: Cores.walk_eq)
+06-synthesis/HardProblems.v	62	hp_observer_unique	COVERED	TDLean.Synthesis.CoqCover5.HardProblems.hp_observer_unique (from Tower.observer_exists_unique)
+06-synthesis/HardProblems.v	70	hp_cause_nonempty	PORTED	TDLean.Synthesis.CoqCover5.HardProblems.hp_facts (a HardProblem is a level n; facts about x < n+1)
+06-synthesis/HardProblems.v	78	hp_boundary	PORTED	TDLean.Synthesis.CoqCover5.HardProblems.hp_facts (a HardProblem is a level n; facts about x < n+1)
+06-synthesis/HardProblems.v	86	hp_tower_climbs	PORTED	TDLean.Synthesis.CoqCover5.HardProblems.hp_facts (a HardProblem is a level n; facts about x < n+1)
+06-synthesis/HardProblems.v	94	hp_never_complete	PORTED	TDLean.Synthesis.CoqCover5.HardProblems.hp_facts (a HardProblem is a level n; facts about x < n+1)
+06-synthesis/HardProblems.v	111	dual_involution	COVERED	TDLean.Synthesis.CoqCover5.HardProblems.dual_facts (Cores.affine_involutive, affine_fixed_iff at c = 1)
+06-synthesis/HardProblems.v	114	dual_unique_fixed_point	COVERED	TDLean.Synthesis.CoqCover5.HardProblems.dual_facts (Cores.affine_involutive, affine_fixed_iff at c = 1)
+06-synthesis/HardProblems.v	118	dual_swaps	COVERED	TDLean.Synthesis.CoqCover5.HardProblems.dual_facts (Cores.affine_involutive, affine_fixed_iff at c = 1)
+06-synthesis/HardProblems.v	133	F_gap_decreasing	COVERED	TDLean.Synthesis.CoqCover5.HardProblems.fGap_decreasing (Cores.fGap_strictAnti)
+06-synthesis/HardProblems.v	209	all_problems_well_located	PORTED	TDLean.Synthesis.CoqCover5.HardProblems.hp_facts (a HardProblem is a level n; facts about x < n+1)
+06-synthesis/HardProblems.v	230	problems_nest	PORTED	TDLean.Synthesis.CoqCover5.HardProblems.hp_facts (a HardProblem is a level n; facts about x < n+1)
+06-synthesis/HardProblems.v	238	coordinates_decrease	COVERED	TDLean.Synthesis.CoqCover5.HardProblems.fGap_decreasing (Cores.fGap_strictAnti)
+06-synthesis/HardProblems.v	251	hard_problems_are_one_theory	PORTED	TDLean.Synthesis.CoqCover5.HardProblems.hard_problems_are_one_theory
+06-synthesis/HardScienceProblems.v	142	hsp_lens_maps_fixed_point	COVERED	TDLean.Synthesis.CoqCover6.HardScienceProblems.one_involution (Cores.affine_involutive, affine_semiconj, affine_fixed_iff for every c; the constant-family clause dropped)
+06-synthesis/HardScienceProblems.v	149	hsp_all_equal	NOT-PORTED	hsp_involution is the constant function canonical_inv: reflexivity
+06-synthesis/HardScienceProblems.v	156	hsp_all_isomorphic	NOT-PORTED	identity isomorphism of canonical_inv with itself (both sides are the same constant)
+06-synthesis/HardScienceProblems.v	177	hsp_total_cost_linear	PORTED	TDLean.Synthesis.CoqCover6.HardScienceProblems.hsp_total_cost_linear (n + 1 <= 1*n + 1)
+06-synthesis/HardScienceProblems.v	192	all_domains_one_involution	NOT-PORTED	hsp_involution is the constant function canonical_inv: reflexivity
+06-synthesis/HardScienceProblems.v	204	hard_science_problems_are_one_involution	COVERED	TDLean.Synthesis.CoqCover6.HardScienceProblems.one_involution (Cores.affine_involutive, affine_semiconj, affine_fixed_iff for every c; the constant-family clause dropped)
+06-synthesis/InterpretationTheorem.v	62	abs_identity	COVERED	TDLean.Synthesis.CoqCover4.Interpretation.abs_table (op = Cores.fieldOp)
+06-synthesis/InterpretationTheorem.v	65	abs_inverse	COVERED	TDLean.Synthesis.CoqCover4.Interpretation.abs_table (op = Cores.fieldOp)
+06-synthesis/InterpretationTheorem.v	68	abs_absorb	COVERED	TDLean.Synthesis.CoqCover4.Interpretation.abs_table (op = Cores.fieldOp)
+06-synthesis/InterpretationTheorem.v	71	abs_idempotent_I	COVERED	TDLean.Synthesis.CoqCover4.Interpretation.abs_table (op = Cores.fieldOp)
+06-synthesis/InterpretationTheorem.v	72	abs_idempotent_F	COVERED	TDLean.Synthesis.CoqCover4.Interpretation.abs_table (op = Cores.fieldOp)
+06-synthesis/InterpretationTheorem.v	140	bool_interp_correct	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.boolOp_table (bool_op is XNOR)
+06-synthesis/InterpretationTheorem.v	148	bool_double_neg	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.boolOp_table (bool_op is XNOR)
+06-synthesis/InterpretationTheorem.v	170	int_interp_correct	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.int_table
+06-synthesis/InterpretationTheorem.v	180	pythagorean_in_int_interp	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.int_table
+06-synthesis/InterpretationTheorem.v	224	set_double_complement	PORTED	TDLean.Synthesis.CoqCover4.Interpretation.bool_set_laws
+06-synthesis/InterpretationTheorem.v	231	empty_union_identity	PORTED	TDLean.Synthesis.CoqCover4.Interpretation.bool_set_laws
+06-synthesis/InterpretationTheorem.v	236	full_inter_identity	PORTED	TDLean.Synthesis.CoqCover4.Interpretation.bool_set_laws
+06-synthesis/InterpretationTheorem.v	280	geo_two_lines_meet	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.geo_table (no geometry: "Desargues" is three table entries)
+06-synthesis/InterpretationTheorem.v	283	geo_infinity_absorbs	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.geo_table (no geometry: "Desargues" is three table entries)
+06-synthesis/InterpretationTheorem.v	288	desargues_in_geo_interp	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.geo_table (no geometry: "Desargues" is three table entries)
+06-synthesis/InterpretationTheorem.v	338	double_negation	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.prop_table (table entries; no logic or Goedel)
+06-synthesis/InterpretationTheorem.v	342	goedel_absorbs	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.prop_table (table entries; no logic or Goedel)
+06-synthesis/InterpretationTheorem.v	362	abstract_self_inverse	COVERED	TDLean.Synthesis.CoqCover4.Interpretation.abs_table (op = Cores.fieldOp)
+06-synthesis/InterpretationTheorem.v	366	boolean_self_inverse	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.boolOp_table (bool_op is XNOR)
+06-synthesis/InterpretationTheorem.v	370	integer_self_inverse	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.int_table
+06-synthesis/InterpretationTheorem.v	374	geometric_self_inverse	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.geo_table (no geometry: "Desargues" is three table entries)
+06-synthesis/InterpretationTheorem.v	378	classical_double_neg	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.prop_table (table entries; no logic or Goedel)
+06-synthesis/InterpretationTheorem.v	382	set_self_inverse	PORTED	TDLean.Synthesis.CoqCover4.Interpretation.bool_set_laws
+06-synthesis/InterpretationTheorem.v	389	one_theorem_all_interpretations	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.one_theorem_all
+06-synthesis/InterpretationTheorem.v	417	pythagorean_is_structural	TABLE	TDLean.Synthesis.CoqCover4.Interpretation.one_theorem_all
+06-synthesis/LotusEquivalence.v	80	observer_is_middle	TABLE	TDLean.Synthesis.CoqCover5.Lotus.lotus_table (finite tables; no functor, no CIC)
+06-synthesis/LotusEquivalence.v	112	sort_covers_cause_effect	TABLE	TDLean.Synthesis.CoqCover5.Lotus.lotus_table (finite tables; no functor, no CIC)
+06-synthesis/LotusEquivalence.v	138	zones_cover_all_truths	NOT-PORTED	excluded middle on `provable (encode P)` (GodelSystem fields unused); kept as a clause of Lotus.lotus_CIC_structural_equivalence
+06-synthesis/LotusEquivalence.v	169	large_elim_matches_cause_prohibition	TABLE	TDLean.Synthesis.CoqCover5.Lotus.lotus_table (finite tables; no functor, no CIC)
+06-synthesis/LotusEquivalence.v	192	classical_axiom_is_lift	NOT-PORTED	`P \/ ~P` (Coq `classic`)
+06-synthesis/LotusEquivalence.v	218	universe_hierarchy_infinite	PORTED	TDLean.Synthesis.CoqCover5.Lotus.universe_lt (n < n+1, irreflexivity)
+06-synthesis/LotusEquivalence.v	225	no_universe_contains_itself	PORTED	TDLean.Synthesis.CoqCover5.Lotus.universe_lt (n < n+1, irreflexivity)
+06-synthesis/LotusEquivalence.v	257	G_F_identity_on_zones	TABLE	TDLean.Synthesis.CoqCover5.Lotus.lotus_table (finite tables; no functor, no CIC)
+06-synthesis/LotusEquivalence.v	263	F_G_identity_on_sorts	TABLE	TDLean.Synthesis.CoqCover5.Lotus.lotus_table (finite tables; no functor, no CIC)
+06-synthesis/LotusEquivalence.v	272	observer_has_no_sort	TABLE	TDLean.Synthesis.CoqCover5.Lotus.lotus_table (finite tables; no functor, no CIC)
+06-synthesis/LotusEquivalence.v	288	lotus_CIC_structural_equivalence	PORTED	TDLean.Synthesis.CoqCover5.Lotus.lotus_CIC_structural_equivalence
+06-synthesis/LotusEquivalence.v	346	what_coq_cannot_express	TABLE	TDLean.Synthesis.CoqCover5.Lotus.lotus_table (finite tables; no functor, no CIC)
+06-synthesis/MathAsEffect.v	102	frac_bound	PORTED	TDLean.Synthesis.CoqCover4.MathAsEffect.frac_bound
+06-synthesis/MathAsEffect.v	122	cause_has_no_strata	TABLE	TDLean.Synthesis.CoqCover4.MathAsEffect.strata_table (depths 0, 1/2, 1/3, 1)
+06-synthesis/MathAsEffect.v	130	cause_zone_nonempty	TABLE	TDLean.Synthesis.CoqCover4.MathAsEffect.strata_table (depths 0, 1/2, 1/3, 1)
+06-synthesis/MathAsEffect.v	137	cause_upper_boundary	TABLE	TDLean.Synthesis.CoqCover4.MathAsEffect.strata_table (depths 0, 1/2, 1/3, 1)
+06-synthesis/MathAsEffect.v	141	cause_unreachable_from_strata	TABLE	TDLean.Synthesis.CoqCover4.MathAsEffect.strata_table (depths 0, 1/2, 1/3, 1)
+06-synthesis/MathAsEffect.v	160	cause_generates_observer	TABLE	TDLean.Synthesis.CoqCover4.MathAsEffect.strata_table (depths 0, 1/2, 1/3, 1)
+06-synthesis/MathAsEffect.v	174	observer_unique_by_cause	PORTED	TDLean.Synthesis.CoqCover4.MathAsEffect.observer_unique_by_cause
+06-synthesis/MathAsEffect.v	195	observer_sees_both_sides	TABLE	TDLean.Synthesis.CoqCover4.MathAsEffect.strata_table (depths 0, 1/2, 1/3, 1)
+06-synthesis/MathAsEffect.v	221	observer_generates_effect	PORTED	TDLean.Synthesis.CoqCover4.MathAsEffect.observer_generates_effect
+06-synthesis/MathAsEffect.v	250	effect_cannot_see_cause	COVERED	TDLean.Synthesis.CoqCover4.MathAsEffect.math_as_effect (Cores.fGap_tendsto, whose ORACLE line names it on a continuation line the scanner misses)
+06-synthesis/MathAsEffect.v	275	cause_not_in_effect	PORTED	TDLean.Synthesis.CoqCover4.MathAsEffect.cause_not_in_effect
+06-synthesis/MathAsEffect.v	320	math_as_effect	COVERED	TDLean.Synthesis.CoqCover4.MathAsEffect.math_as_effect (from Cores.fGap_pos, fGap_tendsto)
+06-synthesis/MathAsEffect.v	374	incompleteness_is_signature_of_triple	PORTED	TDLean.Synthesis.CoqCover4.MathAsEffect.incompleteness_is_signature_of_triple
+06-synthesis/MutualStabilization.v	62	sound_advances_receiver	PORTED	TDLean.Synthesis.CoqCover6.MutualStabilization.sound_advances_receiver
+06-synthesis/MutualStabilization.v	93	mutual_stabilization	PORTED	TDLean.Synthesis.CoqCover6.MutualStabilization.mutual_stabilization
+06-synthesis/MutualStabilization.v	119	kernel_invisible_from_inside	NOT-PORTED	`K p -> ~ (K p /\ ~ K p)`: non-contradiction
+06-synthesis/MutualStabilization.v	178	philosopher_stabilized_clean	PORTED	TDLean.Synthesis.CoqCover6.MutualStabilization.sound_stabilizes_both (independent of the false Admitted cannot_self_observe_kernel)
+06-synthesis/MutualStabilization.v	207	joint_convergence	PORTED	TDLean.Synthesis.CoqCover6.MutualStabilization.joint_convergence (hypotheses unused; refutes the file's Admitted, Tower.cannot_self_observe_kernel_false)
+06-synthesis/MutualStabilization.v	242	SOUND_STABILIZES_BOTH	PORTED	TDLean.Synthesis.CoqCover6.MutualStabilization.sound_stabilizes_both (independent of the false Admitted cannot_self_observe_kernel)
+06-synthesis/SearchVerify.v	70	triple_is_coe	NOT-PORTED	excluded middle on `kernel p` and `p = obs` (classic); kept as a clause of CoqCover6.SearchVerify.search_narrows
+06-synthesis/SearchVerify.v	84	cause_effect_disjoint	NOT-PORTED	`~ (K p /\ (D p /\ ~ K p))`: non-contradiction
+06-synthesis/SearchVerify.v	117	ai_searches_effect	NOT-PORTED	witness `fun pred p => pred p /\ domain p` is sound and complete by definition; kept as a clause of search_narrows
+06-synthesis/SearchVerify.v	157	human_locates_observer	NOT-PORTED	`exists loc, loc = obs_line` (hypothesis unused)
+06-synthesis/SearchVerify.v	185	ai_cannot_locate_observer	NOT-PORTED	`K obs -> ~ K p -> p <> obs`: substitution, no content
+06-synthesis/SearchVerify.v	223	search_alone_insufficient	NOT-PORTED	`K obs -> p = obs -> K p`: substitution; search hypotheses unused
+06-synthesis/SearchVerify.v	265	search_narrows_candidates	PORTED	TDLean.Synthesis.CoqCover6.SearchVerify.search_narrows
+06-synthesis/SearchVerify.v	324	DIVISION_OPTIMAL	PORTED	TDLean.Synthesis.CoqCover6.SearchVerify.search_narrows
+06-synthesis/SharingGHS.v	85	text_is_neutral	NOT-PORTED	medium_neutral/stabilizes/destabilizes are defined as True at exactly that constructor: `True`
+06-synthesis/SharingGHS.v	88	real_voice_stabilizes	NOT-PORTED	medium_neutral/stabilizes/destabilizes are defined as True at exactly that constructor: `True`
+06-synthesis/SharingGHS.v	91	ai_voice_destabilizes	NOT-PORTED	medium_neutral/stabilizes/destabilizes are defined as True at exactly that constructor: `True`
+06-synthesis/SharingGHS.v	114	proofs_are_foundation	TABLE	TDLean.Synthesis.CoqCover5.SharingGHS.sharing_table (the True-by-definition clauses of SHARING_GHS dropped)
+06-synthesis/SharingGHS.v	124	order_is_strict	TABLE	TDLean.Synthesis.CoqCover5.SharingGHS.sharing_table (the True-by-definition clauses of SHARING_GHS dropped)
+06-synthesis/SharingGHS.v	149	proofs_use_text	TABLE	TDLean.Synthesis.CoqCover5.SharingGHS.sharing_table (the True-by-definition clauses of SHARING_GHS dropped)
+06-synthesis/SharingGHS.v	152	meaning_uses_dialogue	TABLE	TDLean.Synthesis.CoqCover5.SharingGHS.sharing_table (the True-by-definition clauses of SHARING_GHS dropped)
+06-synthesis/SharingGHS.v	177	sharing_effect_bounded	TABLE	TDLean.Synthesis.CoqCover5.SharingGHS.sharing_table (the True-by-definition clauses of SHARING_GHS dropped)
+06-synthesis/SharingGHS.v	183	sharing_cause_unbounded	TABLE	TDLean.Synthesis.CoqCover5.SharingGHS.sharing_table (the True-by-definition clauses of SHARING_GHS dropped)
+06-synthesis/SharingGHS.v	190	sharing_is_well_located	NOT-PORTED	`a < b -> a < b` (P -> P)
+06-synthesis/SharingGHS.v	225	SHARING_GHS	TABLE	TDLean.Synthesis.CoqCover5.SharingGHS.sharing_table (the True-by-definition clauses of SHARING_GHS dropped)
+06-synthesis/Unified.v	137	gap_continuous	PORTED	TDLean.Synthesis.CoqCover6.Unified.gap_continuous (vacuous: delta = 0 witnesses the misplaced `delta > 0 ->`)
+06-synthesis/Unified.v	230	Poincare_is_solved	NOT-PORTED	entropy of Poincare_morphism is defined as 0: `0 = 0`
+06-synthesis/Unified.v	259	Millennium_Problems_Unified	FALSE	TDLean.Synthesis.CoqCover6.Unified.millennium_problems_unified_false (Admitted; gap_entropy is a free parameter)
+06-synthesis/Unified.v	377	Millennium_Self_Proves	FALSE	TDLean.Synthesis.CoqCover6.Unified.millennium_self_proves_false (Admitted; hypotheses about k_X unrelated to gap_entropy)
+06-synthesis/UniversalTheorem.v	83	universal_millennium	NOT-PORTED	conjunction of CrossVerify.v axioms (Millennium problems asserted as axioms; LEDGER 3.8)
+06-synthesis/UniversalTheorem.v	134	millennium_bundle_bt_gap	NOT-PORTED	product of bt_diag boundary theorems: boundary = problem, so `P -> P`
+06-synthesis/millennium_status.v	53	BSD_shares_RH_position	TABLE	TDLean.Synthesis.CoqCover6.MillenniumStatus.centers_table (decimal literals 0.178 < 1/3 < 1/2 = 0.500 < 0.618)
+06-synthesis/millennium_status.v	210	barriers_confirm_boundary	NOT-PORTED	restates Axiom relativization_barrier (an uninterpreted predicate; LEDGER 3.8)
+06-synthesis/millennium_status.v	377	solution_order	TABLE	TDLean.Synthesis.CoqCover6.MillenniumStatus.centers_table (decimal literals 0.178 < 1/3 < 1/2 = 0.500 < 0.618)
+06-synthesis/samesamebutdifferent.v	22	zero_zero	COVERED	TDLean.Synthesis.CoqCover6.SameSame.law_diag (Cores.theLaw; file inconsistent via Admitted swap_preserves_law, Cores.swap_preserves_law_false, but these two do not use it)
+06-synthesis/samesamebutdifferent.v	25	one_one	COVERED	TDLean.Synthesis.CoqCover6.SameSame.law_diag (Cores.theLaw; file inconsistent via Admitted swap_preserves_law, Cores.swap_preserves_law_false, but these two do not use it)
+06-synthesis/tautology.v	17	L1_identity	NOT-PORTED	`s = s`
+06-synthesis/tautology.v	23	L1_uniqueness	NOT-PORTED	Symbol has one constructor (it is Unit); subsingleton by definition
+06-synthesis/tautology.v	36	L2_is_trivial	NOT-PORTED	L2_shadow is defined as True
+06-synthesis/tautology.v	76	L3_existence	PORTED	TDLean.Synthesis.CoqCover5.Tautology.size_pos
+06-synthesis/tautology.v	168	L7_id_preserves	PORTED	TDLean.Synthesis.CoqCover5.Tautology.preserves_id_comp
+06-synthesis/tautology.v	178	L7_composition_preserves	PORTED	TDLean.Synthesis.CoqCover5.Tautology.preserves_id_comp
+06-synthesis/tautology.v	190	L7_metric_invariant	NOT-PORTED	id_morphism unfolds: `metric a b = metric a b`
+06-synthesis/tautology.v	232	L9_self_shadow	NOT-PORTED	`4 = 4` (two literals defined equal)
+06-synthesis/tautology.v	246	L9_closure	NOT-PORTED	codomain Symbol has one element; holds for any function
+06-synthesis/tautology.v	276	bijection_odd_even	TABLE	TDLean.Synthesis.CoqCover5.Tautology.symbols_table
+06-synthesis/tautology.v	283	total_symbols	TABLE	TDLean.Synthesis.CoqCover5.Tautology.symbols_table
+06-synthesis/tautology.v	289	center_is_bridge	TABLE	TDLean.Synthesis.CoqCover5.Tautology.symbols_table
