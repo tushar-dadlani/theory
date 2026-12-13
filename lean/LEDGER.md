@@ -965,6 +965,17 @@ The 1,055 unnamed results of `00-foundations` and `06-synthesis` (see §3.15 for
 
 Main findings: all seven Admitted theorems of `foldcollapse.v` are false; `fermat_is_resonant` is false at F₀ = 3 (true for n ≥ 1); three `ObserverInstability.v` theorems are refuted while four of its axioms are provable; `Unified.v`'s Admitted `Millennium_Problems_Unified` and `Millennium_Self_Proves` are false (`gap_entropy` is a free `Parameter`); `GeneratorAttractor.master_convergence` is false; `mul_as_wit_comp.v`'s `Nat` is empty. Admitted in Coq and now proved: `pi_as_limit`, `pi_is_unique_closure`, `sin_taylor_lower` (x − x³/6 < sin x < x for all x > 0, sharper than mathlib's). `SpaceAsHom.shared_kernel_no_unification` (an Axiom) is provable. False but not refuted in Lean (needs certified exp/log): `active_region_polynomial.base_factor_at_log_n`, counterexample n = 7, α = 4.5. `godelian_space.v` is vacuous in all 18 rows.
 
+### 3.17 Unnamed Coq results, wave 3: number-systems and crypto
+
+The 556 unnamed results of `number-systems` and `crypto` (method §3.15), one row each in `docs/migration/dispositions/{number-systems,crypto}.tsv`; write-up `docs/migration/wave_unnamed_numbersystems.md`. Lean: `NumberTheory/CoqCover1-4`, guards `Audit/NumberTheoryCover1-4` (L1 or better; CoqCover1 choice-free).
+
+| directory | COVERED | TABLE | PORTED | FALSE | DUPLICATE | NOT-PORTED | total |
+|---|---|---|---|---|---|---|---|
+| number-systems | 98 | 85 | 236 | 9 | 29 | 23 | 480 |
+| crypto | 34 | 9 | 0 | 1 | 3 | 29 | 76 |
+
+Main findings: `crypto/` contains no cryptography (the RSA "tower" theorems restate definitions, `RSA_DECIDABLE` is excluded middle, the 12 `triadic_sha256_break` results relabel an uninterpreted `SHA256_val`). False and refuted: `sqrt_3step_correct` (n = 27 gives (5,5)), `div_step_remainder_bound`, `sub_bits_via_twos_complement`, `sub_uses_n_strand`, the `MetricInvariantRings` rotation-invariance results and capstone (true for reduced coordinates), the `set_field_closure` Fermat claims at n = 0 (true for n ≥ 1). Admitted/Aborted in Coq and now proved: `sub_self_zero`, `midpoint_is_dyadic`, `ieee_add_not_associative` (from the file's own `fl` axioms), `OneCompositionalRing` translation invariance without the false lemma. `arithmetic_field_conjecture.AFC_I` is a theorem; `Q_dense_in_R` is true (from `exists_rat_btwn`), so `QInterval.v`/`RInterval.v` are entirely true and ported. `FieldInverse.v` is byte-identical to `ai-ml/FieldDerivedClassifier.v`.
+
 ## 4. Complete structure vs curated bundle
 
 Kept from the Coq LEDGER's third axis, in spirit: a theorem of the form
