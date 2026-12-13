@@ -1,0 +1,217 @@
+05-higher-symbols/ExtraTurnLevel.v	71	classical_turn_not_enough	PORTED	TDLean.Symbols.CoqCover60.half_step_facts
+05-higher-symbols/ExtraTurnLevel.v	80	two_half_steps_return	PORTED	TDLean.Symbols.CoqCover60.half_step_facts
+05-higher-symbols/ExtraTurnLevel.v	88	level_is_independent_of_angle	PORTED	TDLean.Symbols.CoqCover60.half_step_facts
+05-higher-symbols/ExtraTurnLevel.v	99	identity_needs_both	PORTED	TDLean.Symbols.CoqCover60.half_step_facts
+05-higher-symbols/ExtraTurnLevel.v	121	every_rotation_has_partner	PORTED	TDLean.Symbols.CoqCover60.half_step_facts
+05-higher-symbols/ExtraTurnLevel.v	132	half_step_order_two	PORTED	TDLean.Symbols.CoqCover60.half_step_facts
+05-higher-symbols/L6_InitVerification.v	127	reference_consistency_decidable	PORTED	TDLean.Symbols.CoqCover60.init_decidable
+05-higher-symbols/L6_InitVerification.v	172	kernel_honesty_decidable	PORTED	TDLean.Symbols.CoqCover60.init_decidable
+05-higher-symbols/L6_InitVerification.v	204	well_formed_decidable	PORTED	TDLean.Symbols.CoqCover60.well_formed_decidable
+05-higher-symbols/L6_InitVerification.v	236	axiom_inheritance_sound	NOT-PORTED	vacuous: conclusion is product_axiom_count p >= product_axiom_count p (inherits_count is product_axiom_count); hypotheses unused
+05-higher-symbols/L6_InitVerification.v	289	init_idempotent	NOT-PORTED	vacuous: all_objects_created := True, statement is True <-> True; file context inconsistent anyway (HigherCounts.founding_axioms_inconsistent)
+05-higher-symbols/Layers.v	57	unit_via_mod2	PORTED	TDLean.Symbols.CoqCover61.hopf_layers
+05-higher-symbols/Layers.v	65	mod2_z1_in_01	PORTED	TDLean.Symbols.CoqCover61.hopf_layers
+05-higher-symbols/Layers.v	93	ambient_space_is_S3	NOT-PORTED	restates Axiom poincare_perelman about undefined Parameters Manifold3/is_closed/is_simply_connected/homeomorphic_to_S3 (no content)
+05-higher-symbols/Layers.v	128	swap_complement	PORTED	TDLean.Symbols.CoqCover61.hopf_layers
+05-higher-symbols/Layers.v	137	swap_fixed_point_unique	PORTED	TDLean.Symbols.CoqCover61.hopf_layers
+05-higher-symbols/Layers.v	151	mod2_z2_from_z1	PORTED	TDLean.Symbols.CoqCover61.hopf_layers
+05-higher-symbols/Layers.v	182	layer1_hopf_is_canonical	PORTED	TDLean.Symbols.CoqCover61.hopf_layers
+05-higher-symbols/Layers.v	253	diagonal_in_clifford	PORTED	TDLean.Symbols.CoqCover61.hopf_layers
+05-higher-symbols/Layers.v	266	swap_preserves_clifford	PORTED	TDLean.Symbols.CoqCover61.hopf_layers
+05-higher-symbols/Layers.v	277	S3_trichotomy	PORTED	TDLean.Symbols.CoqCover61.hopf_layers
+05-higher-symbols/Layers.v	289	swap_exchanges_tori	PORTED	TDLean.Symbols.CoqCover61.hopf_layers
+05-higher-symbols/Layers.v	299	clifford_is_swap_invariant	PORTED	TDLean.Symbols.CoqCover61.hopf_layers
+05-higher-symbols/Layers.v	306	layer2_clifford_canonical	PORTED	TDLean.Symbols.CoqCover61.hopf_layers
+05-higher-symbols/Layers.v	341	RH_symmetry_is_hopf_involution	NOT-PORTED	vacuous: RH_symmetry and hopf_involution are both defined as fun s => 1 - s
+05-higher-symbols/Layers.v	349	RH_fixed_point	PORTED	TDLean.Symbols.CoqCover61.layer34
+05-higher-symbols/Layers.v	360	RH_coord_is_fixed_point	PORTED	TDLean.Symbols.CoqCover61.layer34
+05-higher-symbols/Layers.v	364	RH_coord_is_unique_fixed_point	PORTED	TDLean.Symbols.CoqCover61.layer34
+05-higher-symbols/Layers.v	371	clifford_at_RH_coord	PORTED	TDLean.Symbols.CoqCover61.layer34
+05-higher-symbols/Layers.v	381	layer3_RH_forces_clifford	PORTED	TDLean.Symbols.CoqCover61.layer34
+05-higher-symbols/Layers.v	422	involution_period_is_pi	PORTED	TDLean.Symbols.CoqCover61.layer34
+05-higher-symbols/Layers.v	432	RH_crossing_is_pi	PORTED	TDLean.Symbols.CoqCover61.layer34
+05-higher-symbols/Layers.v	440	BSD_crossing_is_2pi	PORTED	TDLean.Symbols.CoqCover61.layer34
+05-higher-symbols/Layers.v	445	BSD_double_RH_derived	PORTED	TDLean.Symbols.CoqCover61.layer34
+05-higher-symbols/Layers.v	456	layer4_crossings_derived	PORTED	TDLean.Symbols.CoqCover61.layer34
+05-higher-symbols/Layers.v	481	godelian_space_derived	PORTED	TDLean.Symbols.CoqCover61.godelian_space_derived
+05-higher-symbols/PredicateExtractTower.v	67	gap_point_eq	NOT-PORTED	vacuous: unfolds the definition the_gap (reflexivity)
+05-higher-symbols/PredicateExtractTower.v	71	gap_is_contradiction	PORTED	TDLean.Symbols.CoqCover61.gap_facts
+05-higher-symbols/PredicateExtractTower.v	78	gap_unique	PORTED	TDLean.Symbols.CoqCover61.gap_facts
+05-higher-symbols/PredicateExtractTower.v	101	level0_has_contradiction	PORTED	TDLean.Symbols.CoqCover61.gap_facts
+05-higher-symbols/PredicateExtractTower.v	107	level0_step_resolves	PORTED	TDLean.Symbols.CoqCover61.gap_facts
+05-higher-symbols/PredicateExtractTower.v	114	level0_mirrors_geometry	PORTED	TDLean.Symbols.CoqCover61.gap_facts
+05-higher-symbols/PredicateExtractTower.v	147	real_dist_pos	COVERED	TDLean.Symbols.CoqCover61.real_dist_facts
+05-higher-symbols/PredicateExtractTower.v	152	real_dist_zero	COVERED	TDLean.Symbols.CoqCover61.real_dist_facts
+05-higher-symbols/PredicateExtractTower.v	162	real_dist_sym	COVERED	TDLean.Symbols.CoqCover61.real_dist_facts
+05-higher-symbols/PredicateExtractTower.v	167	real_dist_triangle	COVERED	TDLean.Symbols.CoqCover61.real_dist_facts
+05-higher-symbols/PredicateExtractTower.v	184	approach_witnesses_metric	PORTED	TDLean.Symbols.CoqCover61.gap_facts
+05-higher-symbols/PredicateExtractTower.v	200	approach_stays_in_subspace	PORTED	TDLean.Symbols.CoqCover61.gap_facts
+05-higher-symbols/PredicateExtractTower.v	221	gap_is_limit_point	PORTED	TDLean.Symbols.CoqCover61.gap_facts
+05-higher-symbols/PredicateExtractTower.v	238	projective_closes_limit	PORTED	TDLean.Symbols.CoqCover61.gap_facts
+05-higher-symbols/PredicateExtractTower.v	248	level2_resolved	PORTED	TDLean.Symbols.CoqCover61.gap_facts
+05-higher-symbols/PredicateExtractTower.v	278	tangent_negative	PORTED	TDLean.Symbols.CoqCover61.differences
+05-higher-symbols/PredicateExtractTower.v	293	tangent_converges	PORTED	TDLean.Symbols.CoqCover61.differences
+05-higher-symbols/PredicateExtractTower.v	341	pos_product_3	PORTED	TDLean.Symbols.CoqCover61.differences
+05-higher-symbols/PredicateExtractTower.v	383	curvature_vanishes	PORTED	TDLean.Symbols.CoqCover61.differences
+05-higher-symbols/PredicateExtractTower.v	482	PREDICATE_EXTRACT_TOWER	PORTED	TDLean.Symbols.CoqCover61.tower_soundness
+05-higher-symbols/PredicateExtractTower.v	501	tower_soundness	PORTED	TDLean.Symbols.CoqCover61.tower_soundness
+05-higher-symbols/PyramidFanoFixed.v	82	fano_seven_points	TABLE	TDLean.Symbols.CoqCover62.pyramid_tables
+05-higher-symbols/PyramidFanoFixed.v	125	apex_is_unique_fixed_point	TABLE	TDLean.Symbols.CoqCover62.pyramid_tables
+05-higher-symbols/PyramidFanoFixed.v	193	pyramid_map_involution	TABLE	TDLean.Symbols.CoqCover62.pyramid_tables
+05-higher-symbols/PyramidFanoFixed.v	212	pyramid_fixed_iff_apex	TABLE	TDLean.Symbols.CoqCover62.pyramid_tables
+05-higher-symbols/PyramidFanoFixed.v	243	apex_exists_on_every_face	TABLE	TDLean.Symbols.CoqCover62.pyramid_tables
+05-higher-symbols/PyramidFanoFixed.v	252	base_is_absorbing	TABLE	TDLean.Symbols.CoqCover62.pyramid_tables
+05-higher-symbols/PyramidFanoFixed.v	259	pyramid_is_fixed_solid	TABLE	TDLean.Symbols.CoqCover62.pyramid_tables
+05-higher-symbols/PyramidFanoFixed.v	286	seven_fano_points	TABLE	TDLean.Symbols.CoqCover62.pyramid_tables
+05-higher-symbols/PyramidFanoFixed.v	316	seven_fano_lines	TABLE	TDLean.Symbols.CoqCover62.pyramid_tables
+05-higher-symbols/PyramidFanoFixed.v	346	apex_on_three_lines	TABLE	TDLean.Symbols.CoqCover62.pyramid_tables
+05-higher-symbols/PyramidFanoFixed.v	378	apex_on_diagonal	TABLE	TDLean.Symbols.CoqCover62.pyramid_tables
+05-higher-symbols/PyramidFanoFixed.v	382	diagonal_is_fixed	TABLE	TDLean.Symbols.CoqCover62.pyramid_tables
+05-higher-symbols/RecursiveResolutionTower.v	86	step_none_iff_exact	PORTED	TDLean.Symbols.CoqCover62.resolveStep_facts
+05-higher-symbols/RecursiveResolutionTower.v	97	step_decreases	PORTED	TDLean.Symbols.CoqCover62.resolveStep_facts
+05-higher-symbols/RecursiveResolutionTower.v	134	observer_descends	NOT-PORTED	vacuous: n + 1 < n + 2
+05-higher-symbols/RecursiveResolutionTower.v	139	tower_never_reaches_zero	NOT-PORTED	vacuous: n + 1 >= 1
+05-higher-symbols/RecursiveResolutionTower.v	193	gcd_is_tower_limit	COVERED	TDLean.Symbols.CoqCover62.recursive_cover
+05-higher-symbols/RecursiveResolutionTower.v	252	sqrt2_convergent_2	COVERED	TDLean.Symbols.CoqCover62.recursive_cover
+05-higher-symbols/RecursiveResolutionTower.v	259	approx_sqrt2_level2	COVERED	TDLean.Symbols.CoqCover62.recursive_cover
+05-higher-symbols/RecursiveResolutionTower.v	322	precision_improves	NOT-PORTED	vacuous: n + 1 < n + 2
+05-higher-symbols/RecursiveResolutionTower.v	388	observer_approaches_zero	NOT-PORTED	vacuous: exists n, n + 1 > D (witness D)
+05-higher-symbols/RecursiveResolutionTower.v	425	euclidean_terminates	COVERED	TDLean.Symbols.CoqCover62.recursive_cover
+05-higher-symbols/RecursiveResolutionTower.v	437	tower_epsilon_approximation	NOT-PORTED	vacuous: same statement as observer_approaches_zero, exists n, n + 1 > D
+05-higher-symbols/RecursiveResolutionTower.v	470	master_recursive_resolution	PORTED	TDLean.Symbols.CoqCover62.recursive_cover
+05-higher-symbols/SelfSimilarTower.v	105	sym5_closed_under_compose	NOT-PORTED	vacuous: exists c, compose5 a b = c
+05-higher-symbols/SelfSimilarTower.v	112	compose5_in_sym5	NOT-PORTED	vacuous: the disjunction lists all five constructors
+05-higher-symbols/SelfSimilarTower.v	141	observer_descends	NOT-PORTED	vacuous: n + 2 > n + 1 (observer_denom n := n + 1)
+05-higher-symbols/SelfSimilarTower.v	148	tower_never_reaches_vanishing	NOT-PORTED	vacuous: n + 1 >= 1
+05-higher-symbols/SelfSimilarTower.v	181	compose_invariant_across_levels	NOT-PORTED	vacuous: compose_L1 := compose5, statement is compose5 a b = compose5 a b
+05-higher-symbols/SelfSimilarTower.v	190	idempotents_at_every_level	COVERED	TDLean.Symbols.CoqCover62.self_similar_cover
+05-higher-symbols/SelfSimilarTower.v	208	nonassoc_invariant	COVERED	TDLean.Symbols.CoqCover62.self_similar_cover
+05-higher-symbols/SelfSimilarTower.v	229	streams_invariant_across_levels	NOT-PORTED	literal arithmetic 2^5 - 1 = 31 (n unused)
+05-higher-symbols/SelfSimilarTower.v	263	content_grows	NOT-PORTED	vacuous: n + 2 > n + 1
+05-higher-symbols/SelfSimilarTower.v	302	tower_is_self_similar	NOT-PORTED	vacuous: compose5 a b = compose5 a b
+05-higher-symbols/SelfSimilarTower.v	316	tower_step_preserves_idempotence	COVERED	TDLean.Symbols.CoqCover62.self_similar_cover
+05-higher-symbols/SelfSimilarTower.v	323	tower_step_preserves_absorption	COVERED	TDLean.Symbols.CoqCover62.self_similar_cover
+05-higher-symbols/SelfSimilarTower.v	330	tower_step_preserves_nonassoc	COVERED	TDLean.Symbols.CoqCover62.self_similar_cover
+05-higher-symbols/SelfSimilarTower.v	368	master_self_similarity	COVERED	TDLean.Symbols.CoqCover62.master_self_similarity
+05-higher-symbols/SevenSymbolBridge.v	147	embed5to7_range	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	159	F_out_is_M_image	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	164	F_absorbs_in	NOT-PORTED	vacuous and misnamed: the disjunction lists all seven constructors for s, so it holds whatever sym7_compose F_in s is (absorption is F_in_absorbs_domain)
+05-higher-symbols/SevenSymbolBridge.v	181	Y_idempotent_5	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	185	I_in_idempotent_7	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	189	M_absorbs_5	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	193	F_in_absorbs_domain	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	200	X_resolves_5	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	204	N_resolves_7	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	238	topos_count	NOT-PORTED	literal arithmetic 3 * 2 + 1 = 7
+05-higher-symbols/SevenSymbolBridge.v	242	embed3to7_in_injective	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	249	embed3to7_out_injective	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	256	domain_codomain_disjoint	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	263	gap_distinct_from_dims	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	271	topos_covers_sym7	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	328	gap_in_space_not_sub	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	338	non_gap_in_space_or_sub	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	347	map_not_fixed	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	354	map_resolves	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	397	resolved_are_fixed	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	404	resolution_idempotent	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	411	limit_has_two_values	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	430	every_sym7_has_dim	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	483	sym5_dimensions	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/SevenSymbolBridge.v	494	round_trip_5_7_3	TABLE	TDLean.Symbols.CoqCover60.bridge_tables
+05-higher-symbols/Sym9_derived_invariant.v	25	L1_unique	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	28	L1_idempotent	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	37	L1_forces_question	NOT-PORTED	vacuous: conclusion exists_sym = exists_sym
+05-higher-symbols/Sym9_derived_invariant.v	73	L3_law_I	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	74	L3_law_N	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	75	L3_law_F	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	83	L3_exhaustive	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	93	L3_cannot_measure_distance	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	135	L5_curved	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	142	L5_streams	NOT-PORTED	literal arithmetic 2^5 - 1 = 31
+05-higher-symbols/Sym9_derived_invariant.v	145	L5_singularity	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	154	L5_domain_codomain_collapse	NOT-PORTED	vacuous: exists t, metric s s = t
+05-higher-symbols/Sym9_derived_invariant.v	202	L7_structure	NOT-PORTED	literal arithmetic 3 + 1 + 3 = 7
+05-higher-symbols/Sym9_derived_invariant.v	205	L7_map_involution	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	209	L7_map_nontrivial	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	213	L7_bijection	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	223	six_is_incomplete	NOT-PORTED	literal arithmetic 6 < 7
+05-higher-symbols/Sym9_derived_invariant.v	226	L7_closed	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	269	L9_closure	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	272	L9_is_three_squared	NOT-PORTED	literal arithmetic 9 = 3 * 3
+05-higher-symbols/Sym9_derived_invariant.v	276	L9_conservation	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	282	L9_cosmological	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_derived_invariant.v	286	L9_decomposition	NOT-PORTED	literal arithmetic (0+1+3) + 1 + (0+1+3) = 9
+05-higher-symbols/Sym9_derived_invariant.v	290	L9_table	NOT-PORTED	literal arithmetic 3 * 3 = 9
+05-higher-symbols/Sym9_derived_invariant.v	294	L9_terminal	NOT-PORTED	vacuous: n > 9 -> n >= 10 (definition of > on nat)
+05-higher-symbols/Sym9_global_invariant.v	25	L1_unique	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	28	L1_idempotent	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	37	L1_forces_question	NOT-PORTED	vacuous: conclusion exists_sym = exists_sym
+05-higher-symbols/Sym9_global_invariant.v	73	L3_law_I	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	74	L3_law_N	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	75	L3_law_F	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	83	L3_exhaustive	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	93	L3_cannot_measure_distance	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	135	L5_curved	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	142	L5_streams	NOT-PORTED	literal arithmetic 2^5 - 1 = 31
+05-higher-symbols/Sym9_global_invariant.v	145	L5_singularity	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	154	L5_domain_codomain_collapse	NOT-PORTED	vacuous: exists t, metric s s = t
+05-higher-symbols/Sym9_global_invariant.v	202	L7_structure	NOT-PORTED	literal arithmetic 3 + 1 + 3 = 7
+05-higher-symbols/Sym9_global_invariant.v	205	L7_map_involution	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	209	L7_map_nontrivial	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	213	L7_bijection	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	223	six_is_incomplete	NOT-PORTED	literal arithmetic 6 < 7
+05-higher-symbols/Sym9_global_invariant.v	226	L7_closed	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	269	L9_closure	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	272	L9_is_three_squared	NOT-PORTED	literal arithmetic 9 = 3 * 3
+05-higher-symbols/Sym9_global_invariant.v	276	L9_conservation	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	282	L9_cosmological	TABLE	TDLean.Symbols.CoqCover60.sym9_tables
+05-higher-symbols/Sym9_global_invariant.v	286	L9_decomposition	NOT-PORTED	literal arithmetic (0+1+3) + 1 + (0+1+3) = 9
+05-higher-symbols/Sym9_global_invariant.v	290	L9_table	NOT-PORTED	literal arithmetic 3 * 3 = 9
+05-higher-symbols/Sym9_global_invariant.v	294	L9_terminal	NOT-PORTED	vacuous: n > 9 -> n >= 10 (definition of > on nat)
+05-higher-symbols/TheoryTower.v	135	embedding_refl	PORTED	TDLean.Symbols.CoqCover60.embedding_facts
+05-higher-symbols/TheoryTower.v	139	embedding_trans	PORTED	TDLean.Symbols.CoqCover60.embedding_facts
+05-higher-symbols/TheoryTower.v	193	tower_compose_embedding	PORTED	TDLean.Symbols.CoqCover60.embedding_facts
+05-higher-symbols/TheoryTower.v	267	theory_depth_unique	PORTED	TDLean.Symbols.CoqCover60.embedding_facts
+05-higher-symbols/TheoryTower.v	285	all_theories_in_tower	PORTED	TDLean.Symbols.CoqCover60.embedding_facts
+05-higher-symbols/TheoryTower.v	301	depth_total_order	COVERED	TDLean.Symbols.CoqCover60.tower_cover
+05-higher-symbols/TheoryTower.v	320	functor_essentially_surjective	NOT-PORTED	vacuous: exists d, T.depth = d (witness T.depth)
+05-higher-symbols/TheoryTower.v	398	godel_extension_strictly_stronger	COVERED	TDLean.Symbols.CoqCover60.tower_cover
+05-higher-symbols/TheoryTower.v	447	recursive_derivation	COVERED	TDLean.Symbols.CoqCover60.tower_cover
+05-higher-symbols/full_9sym_invariant.v	98	L5F_seven	TABLE	TDLean.Symbols.CoqCover62.l5f_tables
+05-higher-symbols/full_9sym_invariant.v	103	L5F_count	NOT-PORTED	literal 7 = 7
+05-higher-symbols/full_9sym_invariant.v	141	L5F_field_equations	TABLE	TDLean.Symbols.CoqCover62.l5f_tables
+05-higher-symbols/full_9sym_invariant.v	152	F_in_not_F_out	TABLE	TDLean.Symbols.CoqCover62.l5f_tables
+05-higher-symbols/full_9sym_invariant.v	156	Map_is_symbol	NOT-PORTED	vacuous: fSl = fSl
+05-higher-symbols/full_9sym_invariant.v	159	Map_involution	TABLE	TDLean.Symbols.CoqCover62.l5f_tables
+05-higher-symbols/full_9sym_invariant.v	162	Map_not_fixed	TABLE	TDLean.Symbols.CoqCover62.l5f_tables
+05-higher-symbols/full_9sym_invariant.v	166	Map_splits_infinity	TABLE	TDLean.Symbols.CoqCover62.l5f_tables
+05-higher-symbols/full_9sym_invariant.v	172	L5F_closed	TABLE	TDLean.Symbols.CoqCover62.l5f_tables
+05-higher-symbols/full_9sym_invariant.v	219	L8_bijection	TABLE	TDLean.Symbols.CoqCover62.l5f_tables
+05-higher-symbols/full_9sym_invariant.v	255	L8_phi_is_Map_involution	TABLE	TDLean.Symbols.CoqCover62.l5f_tables
+05-higher-symbols/full_9sym_invariant.v	263	L8_one_proof_two_invariants	TABLE	TDLean.Symbols.CoqCover62.l5f_tables
+05-higher-symbols/full_9sym_invariant.v	280	L5_TO_L7_HOMOMORPHIC_INVARIANT	TABLE	TDLean.Symbols.CoqCover62.l5f_tables
+05-higher-symbols/n_to_m_symbols.v	41	residue_in_range	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	61	residue_exhaustive	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	102	triadic_res_lt3	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	126	r0_no_correction	NOT-PORTED	vacuous: N mod 3 = 0 -> N mod 3 = 0 (triadic_res := mod 3)
+05-higher-symbols/n_to_m_symbols.v	131	r1_one_I_symbol	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	140	r2_pair_straddling	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	179	exact_triadic_zero_residue	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	208	base1_correct	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	213	base2_correct	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	218	base3_correct	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	251	residue_bounded_by_2	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	258	triadic_quotient_smaller	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	296	core_divisible_by_3	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	313	residue_at_most_2	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	322	core_residue_reconstruct	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	330	core_residue_sum	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	340	core_residue_prod	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	368	triadic_minimum_is_3	NOT-PORTED	vacuous: unfolds Definition triadic_min := 3
+05-higher-symbols/n_to_m_symbols.v	372	extend_to_triadic_min	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	387	residue_universally_bounded	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	400	correction_cost_O1	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/n_to_m_symbols.v	405	solver_terminates_at_3	PORTED	TDLean.Symbols.CoqCover62.triadic_split
+05-higher-symbols/top_down_tower.v	102	L8_constrains_L7	TABLE	TDLean.Symbols.CoqCover60.top_down_tables
+05-higher-symbols/top_down_tower.v	114	L8_paired_resolution	TABLE	TDLean.Symbols.CoqCover60.top_down_tables
+05-higher-symbols/top_down_tower.v	144	L5_constrains_L3	TABLE	TDLean.Symbols.CoqCover60.top_down_tables
