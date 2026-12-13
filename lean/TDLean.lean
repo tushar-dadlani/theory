@@ -3628,6 +3628,19 @@ import TDLean.TypeSys.NatEmb
 -- TypeSys W11: certified primes
 import TDLean.TypeSys.PrimeCert
 
+-- Spectral wave 3.14a: critical-line zeros (FirstZero ... ZeroCountSandwich)
+import TDLean.Audit.SpectralZerosMathlib
+import TDLean.Spectral.FirstZero
+import TDLean.Spectral.FirstZeroT16
+import TDLean.Spectral.FourthZero
+import TDLean.Spectral.NineZeros
+import TDLean.Spectral.SecondZero
+import TDLean.Spectral.SecondZeroT22
+import TDLean.Spectral.ThirdZero
+import TDLean.Spectral.ThirdZeroT26
+import TDLean.Spectral.ZeroCountSandwich
+import TDLean.Spectral.ZfunSigns
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -6044,3 +6057,4 @@ import TDLean.Audit.SymbolsCover52
 import TDLean.Audit.SymbolsCover60
 import TDLean.Audit.SymbolsCover61
 import TDLean.Audit.SymbolsCover62
+import TDLean.Audit.SpectralZerosWave1
