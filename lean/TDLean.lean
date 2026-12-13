@@ -5993,3 +5993,35 @@ import TDLean.ARC.Period6
 import TDLean.ARC.Fredholm
 import TDLean.Audit.ARCWave1
 import TDLean.Audit.ARCWave2
+
+-- Unnamed Coq results, symbol ladder (01-05 symbol dirs): restatement guards (TDLean.Symbols.CoqCover*)
+import TDLean.Audit.SymbolsCover1
+import TDLean.Audit.SymbolsCover2
+import TDLean.Audit.SymbolsCover10
+import TDLean.Audit.SymbolsCover11
+import TDLean.Audit.SymbolsCover12
+import TDLean.Audit.SymbolsCover20
+import TDLean.Audit.SymbolsCover21
+import TDLean.Audit.SymbolsCover22
+import TDLean.Audit.SymbolsCover23
+import TDLean.Audit.SymbolsCover24
+import TDLean.Audit.SymbolsCover30
+import TDLean.Audit.SymbolsCover31
+import TDLean.Audit.SymbolsCover32
+import TDLean.Audit.SymbolsCover33
+import TDLean.Audit.SymbolsCover34
+import TDLean.Audit.SymbolsCover35
+import TDLean.Audit.SymbolsCover36
+import TDLean.Audit.SymbolsCover37
+import TDLean.Audit.SymbolsCover40
+import TDLean.Audit.SymbolsCover41
+import TDLean.Audit.SymbolsCover42
+import TDLean.Audit.SymbolsCover43
+import TDLean.Audit.SymbolsCover44
+import TDLean.Audit.SymbolsCover45
+import TDLean.Audit.SymbolsCover50
+import TDLean.Audit.SymbolsCover51
+import TDLean.Audit.SymbolsCover52
+import TDLean.Audit.SymbolsCover60
+import TDLean.Audit.SymbolsCover61
+import TDLean.Audit.SymbolsCover62

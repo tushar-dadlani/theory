@@ -1,0 +1,588 @@
+03-symbol-triangle/CompositionIsCRT.v	113	composition_projects_to_A	COVERED	TDLean.Symbols.CoqCover40.composition_conjuncts (from Symbols.Triangle.Composition.COMPOSITION_IS_CRT)
+03-symbol-triangle/CompositionIsCRT.v	126	composition_projects_to_B	COVERED	TDLean.Symbols.CoqCover40.composition_conjuncts (from Symbols.Triangle.Composition.COMPOSITION_IS_CRT)
+03-symbol-triangle/CompositionIsCRT.v	148	composition_bounded	COVERED	TDLean.Symbols.CoqCover40.composition_conjuncts (from Symbols.Triangle.Composition.COMPOSITION_IS_CRT)
+03-symbol-triangle/CompositionIsCRT.v	163	composition_lossless	COVERED	TDLean.Symbols.CoqCover40.composition_conjuncts (from Symbols.Triangle.Composition.COMPOSITION_IS_CRT)
+03-symbol-triangle/CompositionIsCRT.v	209	n_fold_composition_exists	PORTED	TDLean.Symbols.CoqCover40.n_fold_composition_exists (vacuous: witness fun _ => 0)
+03-symbol-triangle/CompositionIsCRT.v	248	axis_projection_invertible	COVERED	TDLean.Symbols.CoqCover40.axis_projection_invertible (= Symbols.Triangle.Composition.crt_correctness)
+03-symbol-triangle/CompositionIsCRT.v	260	composition_closes_diagram	COVERED	TDLean.Symbols.CoqCover40.composition_conjuncts (from Symbols.Triangle.Composition.COMPOSITION_IS_CRT)
+03-symbol-triangle/DualPrism.v	129	fwd_I_in	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	130	fwd_N_in	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	131	fwd_F_in	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	132	fwd_Map	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	133	fwd_I_out	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	134	fwd_N_out	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	135	fwd_F_out	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	141	dual_I_in	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	142	dual_N_in	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	143	dual_F_in	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	144	dual_Map	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	145	dual_I_out	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	146	dual_N_out	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	147	dual_F_out	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	182	map_I_in	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	183	map_N_in	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	184	map_F_in	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	185	map_Map	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	186	map_I_out	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	187	map_N_out	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	188	map_F_out	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	198	map_fixed_only_Map	FALSE	TDLean.Symbols.CoqCover20.DualPrism.map_fixed_only_Map_false -- Admitted; fails at F_out=(1,0,1)
+03-symbol-triangle/DualPrism.v	207	dual_reads_codomain	FALSE	TDLean.Symbols.CoqCover20.DualPrism.dual_reads_codomain_false -- Admitted; fails at N_in
+03-symbol-triangle/DualPrism.v	250	map_agrees_with_itself	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	253	no_other_agrees	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	303	dual_bands_correct	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	312	dual_band_total	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	373	five_doubly_live	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	377	doubly_live_are	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	382	F_in_not_doubly_live	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	386	I_in_not_doubly_live	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	402	one_doubly_diag	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	405	doubly_diag_is_Map	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	445	mid_I_in	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	446	mid_N_in	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	447	mid_F_in	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	448	mid_Map	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	449	mid_I_out	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	450	mid_N_out	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	451	mid_F_out	TABLE	TDLean.Symbols.CoqCover20.DualPrism.projection_table
+03-symbol-triangle/DualPrism.v	454	three_absorptions	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	461	domain_triangle_absorbed	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	476	map_is_triply_diag	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	479	triply_diag_is_Map_only	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	510	triply_live_base_is_4	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	514	three_prism_equations	TABLE	TDLean.Symbols.CoqCover20.DualPrism.bands_table
+03-symbol-triangle/DualPrism.v	540	other_side_of_prism	FALSE	TDLean.Symbols.CoqCover20.DualPrism.other_side_of_prism_false -- Admitted capstone; first conjunct fails at I_in, third at (0,0,0)
+03-symbol-triangle/FanoGeneratingFunction.v	123	sum_1_to_7	TABLE	TDLean.Symbols.CoqCover23.power_sum_table
+03-symbol-triangle/FanoGeneratingFunction.v	127	sum_factored	TABLE	TDLean.Symbols.CoqCover23.power_sum_table
+03-symbol-triangle/FanoGeneratingFunction.v	131	sum_squares_1_to_7	TABLE	TDLean.Symbols.CoqCover23.power_sum_table
+03-symbol-triangle/FanoGeneratingFunction.v	135	sum_squares_factored	TABLE	TDLean.Symbols.CoqCover23.power_sum_table
+03-symbol-triangle/FanoGeneratingFunction.v	139	sum_cubes_1_to_7	TABLE	TDLean.Symbols.CoqCover23.power_sum_table
+03-symbol-triangle/FanoGeneratingFunction.v	143	sum_cubes_factored	TABLE	TDLean.Symbols.CoqCover23.power_sum_table
+03-symbol-triangle/FanoGeneratingFunction.v	147	sum_cubes_is_square	TABLE	TDLean.Symbols.CoqCover23.power_sum_table
+03-symbol-triangle/FanoGeneratingFunction.v	151	power_sums_div_7	TABLE	TDLean.Symbols.CoqCover23.power_sum_table
+03-symbol-triangle/FanoGeneratingFunction.v	174	staircase_sum_is_28	TABLE	TDLean.Symbols.CoqCover23.literal_table
+03-symbol-triangle/FanoGeneratingFunction.v	181	diag_fraction	TABLE	TDLean.Symbols.CoqCover23.literal_table
+03-symbol-triangle/FanoGeneratingFunction.v	187	non_map_is_21	TABLE	TDLean.Symbols.CoqCover23.literal_table
+03-symbol-triangle/FanoGeneratingFunction.v	191	non_map_factored	TABLE	TDLean.Symbols.CoqCover23.literal_table
+03-symbol-triangle/FanoGeneratingFunction.v	198	spectral_balance_N1	TABLE	TDLean.Symbols.CoqCover23.literal_table
+03-symbol-triangle/FanoGeneratingFunction.v	233	W_1	TABLE	TDLean.Symbols.CoqCover23.power_sum_table
+03-symbol-triangle/FanoGeneratingFunction.v	234	W_2	TABLE	TDLean.Symbols.CoqCover23.power_sum_table
+03-symbol-triangle/FanoGeneratingFunction.v	235	W_3	TABLE	TDLean.Symbols.CoqCover23.power_sum_table
+03-symbol-triangle/FanoGeneratingFunction.v	238	W_div_7_small	TABLE	TDLean.Symbols.CoqCover23.power_sum_table
+03-symbol-triangle/FanoGeneratingFunction.v	281	quarter_law	TABLE	TDLean.Symbols.CoqCover23.literal_table
+03-symbol-triangle/FanoGeneratingFunction.v	288	map_provides_diag	TABLE	TDLean.Symbols.CoqCover23.literal_table
+03-symbol-triangle/FanoGeneratingFunction.v	354	GF_all_mult_7	TABLE	TDLean.Symbols.CoqCover23.power_sum_table
+03-symbol-triangle/FanoGeneratingFunction.v	362	map_contributes_7	PORTED	TDLean.Symbols.CoqCover23.map_contributes_7 -- 7*1^n = 7
+03-symbol-triangle/FanoGeneratingFunction.v	372	map_to_total_ratio_N1	TABLE	TDLean.Symbols.CoqCover23.literal_table
+03-symbol-triangle/FanoGeneratingFunction.v	416	flat_spectrum	TABLE	TDLean.Symbols.CoqCover23.literal_table
+03-symbol-triangle/FanoGeneratingFunction.v	424	fano_tiles_square	TABLE	TDLean.Symbols.CoqCover23.literal_table
+03-symbol-triangle/FanoGeneratingFunction.v	471	bezout_sum_is_fano	TABLE	TDLean.Symbols.CoqCover23.literal_table
+03-symbol-triangle/FanoGeneratingFunction.v	475	square_cells_is_bezout_3	TABLE	TDLean.Symbols.CoqCover23.literal_table
+03-symbol-triangle/FanoGeneratingFunction.v	479	fano_bezout_split	TABLE	TDLean.Symbols.CoqCover23.literal_table
+03-symbol-triangle/FanoGeneratingFunction.v	492	crt_correct_0	TABLE	TDLean.Symbols.CoqCover23.crt_table
+03-symbol-triangle/FanoGeneratingFunction.v	493	crt_correct_1	TABLE	TDLean.Symbols.CoqCover23.crt_table
+03-symbol-triangle/FanoGeneratingFunction.v	494	crt_correct_2	TABLE	TDLean.Symbols.CoqCover23.crt_table
+03-symbol-triangle/FanoGeneratingFunction.v	495	crt_correct_3	TABLE	TDLean.Symbols.CoqCover23.crt_table
+03-symbol-triangle/FanoGeneratingFunction.v	496	crt_correct_4	TABLE	TDLean.Symbols.CoqCover23.crt_table
+03-symbol-triangle/FanoGeneratingFunction.v	497	crt_correct_5	TABLE	TDLean.Symbols.CoqCover23.crt_table
+03-symbol-triangle/FanoGeneratingFunction.v	503	spectral_generating_function	TABLE	TDLean.Symbols.CoqCover23.crt_table
+03-symbol-triangle/FanoRayBundle.v	171	proj_I_in_is_IF	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.projections_table
+03-symbol-triangle/FanoRayBundle.v	175	proj_N_in_is_FN	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.projections_table
+03-symbol-triangle/FanoRayBundle.v	179	proj_F_in_is_FF	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.projections_table
+03-symbol-triangle/FanoRayBundle.v	183	proj_Map_is_IN	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.projections_table
+03-symbol-triangle/FanoRayBundle.v	187	proj_I_out_is_IN	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.projections_table
+03-symbol-triangle/FanoRayBundle.v	191	proj_N_out_is_FN	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.projections_table
+03-symbol-triangle/FanoRayBundle.v	195	proj_F_out_is_IF	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.projections_table
+03-symbol-triangle/FanoRayBundle.v	234	collision_I_in_F_out	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.projections_table
+03-symbol-triangle/FanoRayBundle.v	238	collision_N_in_N_out	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.projections_table
+03-symbol-triangle/FanoRayBundle.v	242	collision_Map_I_out	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.projections_table
+03-symbol-triangle/FanoRayBundle.v	247	F_in_has_no_collision	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.projections_table
+03-symbol-triangle/FanoRayBundle.v	329	map_line3_projects_to_IF_FN_IN	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	334	map_line5_projects_to_FN_IF_IN	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	339	map_line6_projects_to_FF_IN_IN	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	346	map_lines_3_5_merge	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	355	map_line6_collapses	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	383	I_in_line1_projects	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	388	I_in_line2_projects	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	394	I_in_line2_collapses	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	433	fano_line_4_check	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.projections_table
+03-symbol-triangle/FanoRayBundle.v	439	line4_collapses	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	444	line4_projects	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	450	fano_line_7_check	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.projections_table
+03-symbol-triangle/FanoRayBundle.v	456	line7_no_collapse	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	508	line1_avoids_FF	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	511	line7_avoids_FF	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	515	line2_hits_FF	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	518	line4_hits_FF	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	521	line6_hits_FF	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	546	map_bundle_covers_square	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	558	map_bundle_hits_FF	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	559	map_bundle_hits_IF	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	560	map_bundle_hits_FN	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	561	map_bundle_hits_IN	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.rays_table
+03-symbol-triangle/FanoRayBundle.v	567	fano_ray_bundle_projection	TABLE	TDLean.Symbols.CoqCover20.FanoRayBundle.fano_ray_bundle_projection
+03-symbol-triangle/GHS_self_triple.v	91	GHS_effect_well_located	PORTED	TDLean.Symbols.CoqCover40.ghs_self_triple
+03-symbol-triangle/GHS_self_triple.v	95	GHS_observer	PORTED	TDLean.Symbols.CoqCover40.ghs_self_triple
+03-symbol-triangle/GHS_self_triple.v	98	GHS_observer_minimum	PORTED	TDLean.Symbols.CoqCover40.ghs_self_triple
+03-symbol-triangle/GHS_self_triple.v	102	GHS_boundary_outside	PORTED	TDLean.Symbols.CoqCover40.ghs_self_triple
+03-symbol-triangle/GHS_self_triple.v	110	GHS_effect_bounded	PORTED	TDLean.Symbols.CoqCover40.ghs_self_triple
+03-symbol-triangle/GHS_self_triple.v	114	GHS_cause_unbounded	PORTED	TDLean.Symbols.CoqCover40.ghs_self_triple
+03-symbol-triangle/GHS_self_triple.v	123	GHS_irreducible	PORTED	TDLean.Symbols.CoqCover40.ghs_self_triple
+03-symbol-triangle/HumanTriple.v	74	zones_distinct	PORTED	TDLean.Symbols.CoqCover44.human_fields
+03-symbol-triangle/HumanTriple.v	201	BODY_IS_CAUSE	PORTED	TDLean.Symbols.CoqCover44.human_fields
+03-symbol-triangle/HumanTriple.v	208	MIND_IS_EFFECT	PORTED	TDLean.Symbols.CoqCover44.human_fields
+03-symbol-triangle/HumanTriple.v	215	HUMAN_IS_OBSERVER	PORTED	TDLean.Symbols.CoqCover44.human_fields
+03-symbol-triangle/HumanTriple.v	223	HUMAN_BETWEEN_BODY_AND_MIND	PORTED	TDLean.Symbols.CoqCover44.human_fields
+03-symbol-triangle/HumanTriple.v	239	BIOLOGY_EXPLAINS_BODY	FALSE	TDLean.Symbols.CoqCover44.BIOLOGY_EXPLAINS_BODY_false
+03-symbol-triangle/HumanTriple.v	250	BIOLOGY_CANNOT_EXPLAIN_MIND	FALSE	TDLean.Symbols.CoqCover44.BIOLOGY_CANNOT_EXPLAIN_MIND_false
+03-symbol-triangle/HumanTriple.v	263	HARD_PROBLEM_IS_STRUCTURAL	FALSE	TDLean.Symbols.CoqCover44.HARD_PROBLEM_IS_STRUCTURAL_false
+03-symbol-triangle/HumanTriple.v	287	HUMAN_IS_COMPLETE_TRIPLE	PORTED	TDLean.Symbols.CoqCover44.human_fields
+03-symbol-triangle/HumanTriple.v	309	HUMAN_TRIPLE	FALSE	TDLean.Symbols.CoqCover44.HUMAN_TRIPLE_false
+03-symbol-triangle/PrismFocus.v	149	P12_absorbs_Fin	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	150	P23_absorbs_Iin	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	151	P13_absorbs_Nin	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	152	P12x_absorbs_Iout	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	153	P23x_absorbs_Nout	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	154	P13x_absorbs_Fout	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	157	Map_survives_P12	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	158	Map_survives_P23	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	159	Map_survives_P13	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	160	Map_survives_P12x	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	161	Map_survives_P23x	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	162	Map_survives_P13x	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	186	map_is_focal	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	189	only_map_is_focal	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	192	focal_count_is_one	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	196	I_in_absorbed	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	197	N_in_absorbed	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	198	F_in_absorbed	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	199	I_out_absorbed	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	200	N_out_absorbed	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	201	F_out_absorbed	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	214	map_always_diag	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	232	only_map_always_diag	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	264	live_at_0	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	265	live_at_1	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	266	live_at_2	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	267	live_at_3	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	268	live_at_4	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	269	live_at_5	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	270	live_at_6	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	273	staircase	TABLE	TDLean.Symbols.CoqCover21.projection_table
+03-symbol-triangle/PrismFocus.v	325	focal_is_always_1	PORTED	TDLean.Symbols.CoqCover21.pow_facts -- circular: live_kN k n is defined as (7-k)^n
+03-symbol-triangle/PrismFocus.v	333	live_k0_N1	TABLE	TDLean.Symbols.CoqCover21.prisms_table
+03-symbol-triangle/PrismFocus.v	334	live_k1_N1	TABLE	TDLean.Symbols.CoqCover21.prisms_table
+03-symbol-triangle/PrismFocus.v	335	live_k6_N1	TABLE	TDLean.Symbols.CoqCover21.prisms_table
+03-symbol-triangle/PrismFocus.v	336	live_k1_N2	TABLE	TDLean.Symbols.CoqCover21.prisms_table
+03-symbol-triangle/PrismFocus.v	337	live_k6_N2	TABLE	TDLean.Symbols.CoqCover21.prisms_table
+03-symbol-triangle/PrismFocus.v	338	live_k6_N3	TABLE	TDLean.Symbols.CoqCover21.prisms_table
+03-symbol-triangle/PrismFocus.v	339	live_k6_N10	TABLE	TDLean.Symbols.CoqCover21.prisms_table
+03-symbol-triangle/PrismFocus.v	342	map_signal_constant	PORTED	TDLean.Symbols.CoqCover21.pow_facts -- circular: live_kN k n is defined as (7-k)^n
+03-symbol-triangle/PrismFocus.v	351	live_decays	PORTED	TDLean.Symbols.CoqCover21.pow_facts -- circular: live_kN k n is defined as (7-k)^n
+03-symbol-triangle/PrismFocus.v	402	domain_prisms_absorb_domain	TABLE	TDLean.Symbols.CoqCover21.prisms_table
+03-symbol-triangle/PrismFocus.v	409	codomain_prisms_absorb_codomain	TABLE	TDLean.Symbols.CoqCover21.prisms_table
+03-symbol-triangle/PrismFocus.v	421	after_domain_prisms_correct	TABLE	TDLean.Symbols.CoqCover21.prisms_table
+03-symbol-triangle/PrismFocus.v	431	after_codomain_prisms_correct	TABLE	TDLean.Symbols.CoqCover21.prisms_table
+03-symbol-triangle/PrismFocus.v	436	map_in_both_survival_sets	TABLE	TDLean.Symbols.CoqCover21.prisms_table
+03-symbol-triangle/PrismFocus.v	447	domain_codomain_disjoint	TABLE	TDLean.Symbols.CoqCover21.prisms_table
+03-symbol-triangle/PrismFocus.v	500	spectral_collapse	PORTED	TDLean.Symbols.CoqCover21.spectral_collapse_and_focal_convergence -- capstone re-assembled from tables + pow_facts
+03-symbol-triangle/PrismFocus.v	532	focal_convergence	PORTED	TDLean.Symbols.CoqCover21.spectral_collapse_and_focal_convergence -- capstone re-assembled from tables + pow_facts
+03-symbol-triangle/ThreeSymbolAlgebra.v	46	exactly_three_symbols	TABLE	TDLean.Symbols.CoqCover32.algebra_table
+03-symbol-triangle/ThreeSymbolAlgebra.v	51	symbols_distinct	TABLE	TDLean.Symbols.CoqCover32.algebra_table
+03-symbol-triangle/ThreeSymbolAlgebra.v	69	two_operators_distinct	TABLE	TDLean.Symbols.CoqCover32.algebra_table
+03-symbol-triangle/ThreeSymbolAlgebra.v	92	sym_op_axis_correspondence	TABLE	TDLean.Symbols.CoqCover32.algebra_table
+03-symbol-triangle/ThreeSymbolAlgebra.v	98	F_is_diagonal	TABLE	TDLean.Symbols.CoqCover32.algebra_table
+03-symbol-triangle/ThreeSymbolAlgebra.v	158	add_sub_on_0deg	TABLE	TDLean.Symbols.CoqCover32.algebra_table
+03-symbol-triangle/ThreeSymbolAlgebra.v	163	mul_mod_on_90deg	TABLE	TDLean.Symbols.CoqCover32.algebra_table
+03-symbol-triangle/ThreeSymbolAlgebra.v	168	div_on_diagonal	TABLE	TDLean.Symbols.CoqCover32.algebra_table
+03-symbol-triangle/ThreeSymbolAlgebra.v	178	five_ops_distinct	TABLE	TDLean.Symbols.CoqCover32.algebra_table
+03-symbol-triangle/ThreeSymbolAlgebra.v	225	add_comm	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	230	add_assoc	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	235	add_identity	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	240	sub_reverses_add	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	245	add_sub_self	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	254	mul_comm	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	259	mul_assoc	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	264	mul_identity	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	269	mul_dist_add	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	274	mul_absorb	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	285	euclidean_identity	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	298	mod_bounded	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	308	div_exact_iff_mod_zero	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	322	div_mul_mod_roundtrip	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	331	mod_idempotent	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	345	algebra_closure	COVERED	TDLean.Symbols.CoqCover32.nat_laws (core Nat lemmas; sym_div/sym_mod = / and %)
+03-symbol-triangle/ThreeSymbolAlgebra.v	395	ops_count_by_axis	TABLE	TDLean.Symbols.CoqCover32.algebra_table
+03-symbol-triangle/ThreeSymbolAlgebra.v	400	ops_axis_assignment	TABLE	TDLean.Symbols.CoqCover32.algebra_table
+03-symbol-triangle/ThreeSymbolAlgebra.v	409	three_symbols_two_ops_five_arith	COVERED	TDLean.Symbols.CoqCover32.algebra_table + TDLean.Symbols.CoqCover32.nat_laws
+03-symbol-triangle/TriadicInteraction.v	92	phi_is_multiplicative_identity	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	101	gaussian_rotation	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	108	double_rotation_returns	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	114	phase_mul_comm	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	121	phn_phf_absorbs	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	126	phase_angle_addition_complete	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	171	axis0_closed_under_mul	PORTED	TDLean.Symbols.CoqCover22.tnum_phases -- phase of a TNum product read off the table
+03-symbol-triangle/TriadicInteraction.v	180	axis1_mul_lands_on_axis2	PORTED	TDLean.Symbols.CoqCover22.tnum_phases -- phase of a TNum product read off the table
+03-symbol-triangle/TriadicInteraction.v	189	axis2_mul_returns_to_axis0	PORTED	TDLean.Symbols.CoqCover22.tnum_phases -- phase of a TNum product read off the table
+03-symbol-triangle/TriadicInteraction.v	198	axis0_times_axis1_stays_axis1	PORTED	TDLean.Symbols.CoqCover22.tnum_phases -- phase of a TNum product read off the table
+03-symbol-triangle/TriadicInteraction.v	207	axis1_times_axis2_omega	PORTED	TDLean.Symbols.CoqCover22.tnum_phases -- phase of a TNum product read off the table
+03-symbol-triangle/TriadicInteraction.v	234	rotation_chain	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	241	phn_generates_phf	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	247	phn_order_four	TABLE	TDLean.Symbols.CoqCover22.phase_table -- table value ((N.N).(N.N)).I = I; phase_mul is not associative, so no group order
+03-symbol-triangle/TriadicInteraction.v	254	phn_squared_squared	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	298	phase_or_phi_identity	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	305	phase_and_phi_identity	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	312	axis1_and_is_hard	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	317	axis2_and_grounds	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	322	axis1_or_is_safe	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	356	axis1_product_imaginary_is_even	PORTED	TDLean.Symbols.CoqCover22.two_ab_facts -- parity of 2ab
+03-symbol-triangle/TriadicInteraction.v	364	axis1_products_are_even_steps	PORTED	TDLean.Symbols.CoqCover22.two_ab_facts -- parity of 2ab
+03-symbol-triangle/TriadicInteraction.v	371	half_step_not_axis1_product	PORTED	TDLean.Symbols.CoqCover22.two_ab_facts -- parity of 2ab
+03-symbol-triangle/TriadicInteraction.v	384	min_step_is_half	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	406	omega_absorbs_mul	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	416	omega_absorbs_non_omega	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	426	omega_self_product_resurrects	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	431	cross_phase_add_omega	PORTED	TDLean.Symbols.CoqCover22.tnum_phases -- phase of a TNum product read off the table
+03-symbol-triangle/TriadicInteraction.v	456	axis0_mul_stays	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	461	axis1_mul_exits	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	465	axis0_axis1_different_mul_behavior	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	479	axis1_cannot_halfstep	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	486	axis0_axis2_different_phases	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	511	euclidean_angle_addition_complete	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicInteraction.v	529	quadrant_is_closed_under_mul	TABLE	TDLean.Symbols.CoqCover22.phase_table -- vacuous: totality of a function
+03-symbol-triangle/TriadicInteraction.v	565	gaussian_factors_cross_axis	PORTED	TDLean.Symbols.CoqCover22.tnum_phases -- phase of a TNum product read off the table
+03-symbol-triangle/TriadicInteraction.v	575	no_axis1_factorization_of_axis0	PORTED	TDLean.Symbols.CoqCover22.tnum_phases -- phase of a TNum product read off the table
+03-symbol-triangle/TriadicInteraction.v	597	master_three_line_interaction	TABLE	TDLean.Symbols.CoqCover22.phase_table
+03-symbol-triangle/TriadicMeasure.v	43	three_phases	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	76	sigma_compl_total	PORTED	TDLean.Symbols.CoqCover31.event_laws
+03-symbol-triangle/TriadicMeasure.v	79	sigma_compl_involutive	PORTED	TDLean.Symbols.CoqCover31.event_laws
+03-symbol-triangle/TriadicMeasure.v	83	sigma_inter_compl_self	PORTED	TDLean.Symbols.CoqCover31.event_laws
+03-symbol-triangle/TriadicMeasure.v	90	sigma_union_compl_self	PORTED	TDLean.Symbols.CoqCover31.event_laws
+03-symbol-triangle/TriadicMeasure.v	98	de_morgan_union	PORTED	TDLean.Symbols.CoqCover31.event_laws
+03-symbol-triangle/TriadicMeasure.v	106	de_morgan_inter	PORTED	TDLean.Symbols.CoqCover31.event_laws
+03-symbol-triangle/TriadicMeasure.v	149	mu_empty_is_F	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	153	mu_full_is_I	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	158	mu_union_empty_full	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	166	F_phase_under_union	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	172	I_phase_under_union	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	195	phase_complement_involutive	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	199	mu_compl_empty	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	206	mu_compl_full	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	241	seven_measure_objects	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	259	integrate_certain	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	262	integrate_partial	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	265	integrate_null	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	291	four_measure_components	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	311	measure_metric_is_84	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	314	measure_metric_complete	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	353	K1_three_phases	PORTED	TDLean.Symbols.CoqCover31.event_laws
+03-symbol-triangle/TriadicMeasure.v	360	K2_total_measure	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	364	K3_phase_F_identity	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	369	K3_phase_I_absorbs	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	374	K3_phase_NN	TABLE	TDLean.Symbols.CoqCover31.measure_table
+03-symbol-triangle/TriadicMeasure.v	381	MEASURE_THROUGH_TRIADIC_LENS	TABLE	TDLean.Symbols.CoqCover31.measure_table + TDLean.Symbols.CoqCover31.event_laws
+03-symbol-triangle/TriadicThreeNumberLines.v	61	sym_distinct	TABLE	TDLean.Symbols.CoqCover24.finite_table
+03-symbol-triangle/TriadicThreeNumberLines.v	65	s0_or_identity	TABLE	TDLean.Symbols.CoqCover24.finite_table -- name overclaims: S0 is absorbing for sym_or (sym_or = sym_and = AND)
+03-symbol-triangle/TriadicThreeNumberLines.v	71	s1_and_identity	TABLE	TDLean.Symbols.CoqCover24.finite_table
+03-symbol-triangle/TriadicThreeNumberLines.v	107	axes_have_distinct_angles	TABLE	TDLean.Symbols.CoqCover24.finite_table
+03-symbol-triangle/TriadicThreeNumberLines.v	116	axes_span_quadrant	TABLE	TDLean.Symbols.CoqCover24.finite_table
+03-symbol-triangle/TriadicThreeNumberLines.v	154	axis0_angle	PORTED	TDLean.Symbols.CoqCover24.number_lines -- one-liner on the phase-tagged records
+03-symbol-triangle/TriadicThreeNumberLines.v	164	a0_succ_injective	PORTED	TDLean.Symbols.CoqCover24.number_lines -- one-liner on the phase-tagged records
+03-symbol-triangle/TriadicThreeNumberLines.v	212	a1_is_diagonal	PORTED	TDLean.Symbols.CoqCover24.number_lines -- vacuous: both coordinates are defined as the same number
+03-symbol-triangle/TriadicThreeNumberLines.v	219	axis1_angle	PORTED	TDLean.Symbols.CoqCover24.number_lines -- one-liner on the phase-tagged records
+03-symbol-triangle/TriadicThreeNumberLines.v	239	a1_norm_sq_nonneg	PORTED	TDLean.Symbols.CoqCover24.number_lines -- one-liner on the phase-tagged records
+03-symbol-triangle/TriadicThreeNumberLines.v	258	gaussian_product_crosses_axis	PORTED	TDLean.Symbols.CoqCover24.number_lines -- vacuous: ab - ab = 0
+03-symbol-triangle/TriadicThreeNumberLines.v	303	axis2_angle	PORTED	TDLean.Symbols.CoqCover24.number_lines -- one-liner on the phase-tagged records
+03-symbol-triangle/TriadicThreeNumberLines.v	311	axis2_double_resolution	TABLE	TDLean.Symbols.CoqCover24.number_lines -- closed literal facts
+03-symbol-triangle/TriadicThreeNumberLines.v	325	axis2_half_step_exists	TABLE	TDLean.Symbols.CoqCover24.number_lines -- closed literal facts
+03-symbol-triangle/TriadicThreeNumberLines.v	332	axis0_no_half_step	PORTED	TDLean.Symbols.CoqCover24.number_lines -- one-liner on the phase-tagged records
+03-symbol-triangle/TriadicThreeNumberLines.v	347	axis0_not_axis1	TABLE	TDLean.Symbols.CoqCover24.finite_table
+03-symbol-triangle/TriadicThreeNumberLines.v	350	axis1_not_axis2	TABLE	TDLean.Symbols.CoqCover24.finite_table
+03-symbol-triangle/TriadicThreeNumberLines.v	353	axis0_not_axis2	TABLE	TDLean.Symbols.CoqCover24.finite_table
+03-symbol-triangle/TriadicThreeNumberLines.v	357	three_axes_distinct	TABLE	TDLean.Symbols.CoqCover24.finite_table
+03-symbol-triangle/TriadicThreeNumberLines.v	373	axis0_zero_mag	TABLE	TDLean.Symbols.CoqCover24.number_lines -- closed literal facts
+03-symbol-triangle/TriadicThreeNumberLines.v	376	axis1_zero_mag	TABLE	TDLean.Symbols.CoqCover24.number_lines -- closed literal facts
+03-symbol-triangle/TriadicThreeNumberLines.v	379	axis2_zero_steps	TABLE	TDLean.Symbols.CoqCover24.number_lines -- closed literal facts
+03-symbol-triangle/TriadicThreeNumberLines.v	383	all_zeros_at_origin	TABLE	TDLean.Symbols.CoqCover24.number_lines -- closed literal facts
+03-symbol-triangle/TriadicThreeNumberLines.v	408	axes_are_angularly_independent	TABLE	TDLean.Symbols.CoqCover24.finite_table
+03-symbol-triangle/TriadicThreeNumberLines.v	417	axis2_finer_than_axis0	PORTED	TDLean.Symbols.CoqCover24.number_lines -- one-liner on the phase-tagged records
+03-symbol-triangle/TriadicThreeNumberLines.v	426	gaussian_multiplication_exits_axis1	PORTED	TDLean.Symbols.CoqCover24.number_lines -- vacuous: ab - ab = 0
+03-symbol-triangle/TriadicThreeNumberLines.v	461	embed_axis0_phase	PORTED	TDLean.Symbols.CoqCover24.number_lines -- one-liner on the phase-tagged records
+03-symbol-triangle/TriadicThreeNumberLines.v	464	embed_axis1_phase	PORTED	TDLean.Symbols.CoqCover24.number_lines -- one-liner on the phase-tagged records
+03-symbol-triangle/TriadicThreeNumberLines.v	467	embed_axis2_phase	PORTED	TDLean.Symbols.CoqCover24.number_lines -- one-liner on the phase-tagged records
+03-symbol-triangle/TriadicThreeNumberLines.v	471	three_embeddings_distinct	PORTED	TDLean.Symbols.CoqCover24.number_lines -- one-liner on the phase-tagged records
+03-symbol-triangle/TriadicThreeNumberLines.v	488	three_number_systems_exist_and_are_independent	PORTED	TDLean.Symbols.CoqCover24.number_lines -- one-liner on the phase-tagged records
+03-symbol-triangle/TripleConnection.v	35	depth_satisfies_q_in_interval	PORTED	TDLean.Symbols.CoqCover45.depth_facts
+03-symbol-triangle/TripleConnection.v	44	disc_point_in_interval	PORTED	TDLean.Symbols.CoqCover45.depth_facts
+03-symbol-triangle/TripleConnection.v	47	clifford_in_interval	PORTED	TDLean.Symbols.CoqCover45.depth_facts
+03-symbol-triangle/TripleConnection.v	50	gauge_in_interval	PORTED	TDLean.Symbols.CoqCover45.depth_facts
+03-symbol-triangle/TripleConnection.v	61	depth_embeds_in_affine	PORTED	TDLean.Symbols.CoqCover45.depth_facts
+03-symbol-triangle/TripleConnection.v	71	depth_is_never_vanishing	PORTED	TDLean.Symbols.CoqCover45.depth_facts
+03-symbol-triangle/TripleConnection.v	90	Q2R_tower_pos	PORTED	TDLean.Symbols.CoqCover45.depth_facts
+03-symbol-triangle/TripleConnection.v	98	tower_approaches_vanishing	PORTED	TDLean.Symbols.CoqCover45.tower_approaches_vanishing
+03-symbol-triangle/TripleConnection.v	140	tower_never_reaches_vanishing	PORTED	TDLean.Symbols.CoqCover45.depth_facts
+03-symbol-triangle/TripleConnection.v	155	effect_zone_is_affine	PORTED	TDLean.Symbols.CoqCover45.depth_facts
+03-symbol-triangle/TripleConnection.v	166	cause_zone_is_affine	PORTED	TDLean.Symbols.CoqCover45.depth_facts
+03-symbol-triangle/TripleConnection.v	178	all_depths_are_affine_not_projective_boundary	PORTED	TDLean.Symbols.CoqCover45.vanishing_facts
+03-symbol-triangle/TripleConnection.v	205	ground_is_vanishing	PORTED	TDLean.Symbols.CoqCover45.vanishing_facts
+03-symbol-triangle/TripleConnection.v	224	observer_limit_is_vanishing	PORTED	TDLean.Symbols.CoqCover45.vanishing_facts
+03-symbol-triangle/TripleInvariant.v	88	frac_bound	PORTED	TDLean.Symbols.CoqCover43.frac_bound
+03-symbol-triangle/TripleInvariant.v	113	cause_was_matched	PORTED	TDLean.Symbols.CoqCover43.cause_facts
+03-symbol-triangle/TripleInvariant.v	120	cause_is_last_match	PORTED	TDLean.Symbols.CoqCover43.cause_is_last_match
+03-symbol-triangle/TripleInvariant.v	130	cause_depth	PORTED	TDLean.Symbols.CoqCover43.cause_facts
+03-symbol-triangle/TripleInvariant.v	144	observer_at_boundary	PORTED	TDLean.Symbols.CoqCover43.cause_facts
+03-symbol-triangle/TripleInvariant.v	148	observer_unique	PORTED	TDLean.Symbols.CoqCover43.observer_unique
+03-symbol-triangle/TripleInvariant.v	157	observer_seals_zone	PORTED	TDLean.Symbols.CoqCover43.observer_seals_zone
+03-symbol-triangle/TripleInvariant.v	165	observer_is_infimum_of_positive_strata	PORTED	TDLean.Symbols.CoqCover43.observer_is_infimum
+03-symbol-triangle/TripleInvariant.v	185	effect_zone_empty	PORTED	TDLean.Symbols.CoqCover43.effect_zone_empty
+03-symbol-triangle/TripleInvariant.v	192	effect_tower_in_zone	PORTED	TDLean.Symbols.CoqCover43.effect_tower_in_zone
+03-symbol-triangle/TripleInvariant.v	203	effect_zone_bounds	PORTED	TDLean.Symbols.CoqCover43.effect_zone_bounds
+03-symbol-triangle/TripleInvariant.v	234	cause_equals_observer	PORTED	TDLean.Symbols.CoqCover43.cause_facts
+03-symbol-triangle/TripleInvariant.v	241	cause_observes_its_own_effect	PORTED	TDLean.Symbols.CoqCover43.triple_conjunctions
+03-symbol-triangle/TripleInvariant.v	283	triple_independence	PORTED	TDLean.Symbols.CoqCover43.triple_conjunctions
+03-symbol-triangle/TripleInvariant.v	320	godel_triple_master	PORTED	TDLean.Symbols.CoqCover43.triple_conjunctions
+03-symbol-triangle/TripleInvariant.v	383	triple_has_three_distinct_kinds_of_information	PORTED	TDLean.Symbols.CoqCover43.triple_conjunctions
+03-symbol-triangle/TwoThreeBundle_CRT.v	51	hex_has_six	TABLE	TDLean.Symbols.CoqCover40.two_three_table
+03-symbol-triangle/TwoThreeBundle_CRT.v	54	six_is_product	TABLE	TDLean.Symbols.CoqCover40.two_three_table
+03-symbol-triangle/TwoThreeBundle_CRT.v	64	only_zero_on_diagonal	TABLE	TDLean.Symbols.CoqCover40.two_three_table
+03-symbol-triangle/TwoThreeBundle_CRT.v	74	diagonal_is_identity	TABLE	TDLean.Symbols.CoqCover40.two_three_table
+03-symbol-triangle/TwoThreeBundle_CRT.v	77	bezout_seven	TABLE	TDLean.Symbols.CoqCover40.two_three_table
+03-symbol-triangle/TwoThreeBundle_CRT.v	80	inverted_triadic	TABLE	TDLean.Symbols.CoqCover40.two_three_table
+03-symbol-triangle/TwoThreeBundle_CRT.v	83	step_compressed	TABLE	TDLean.Symbols.CoqCover40.two_three_table
+03-symbol-triangle/TwoThreeBundle_CRT.v	86	TWO_THREE_BUNDLE_IS_CRT	TABLE	TDLean.Symbols.CoqCover40.two_three_table
+03-symbol-triangle/fanoplanetriadic.v	70	fano_line_I_N_Map	TABLE	TDLean.Symbols.CoqCover40.fano_triadic_table
+03-symbol-triangle/fanoplanetriadic.v	75	fano_line_N_F_N_out	TABLE	TDLean.Symbols.CoqCover40.fano_triadic_table
+03-symbol-triangle/fanoplanetriadic.v	80	fano_line_I_F_F_out	TABLE	TDLean.Symbols.CoqCover40.fano_triadic_table
+03-symbol-triangle/fanoplanetriadic.v	91	fano_from_triadic	TABLE	TDLean.Symbols.CoqCover40.fano_triadic_table
+03-symbol-triangle/set3sym.v	33	set3_three_symbols	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	39	set3_total	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	52	set3_three_axes	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	57	set3_axes_separated	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	77	set3_three_steps	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	81	set3_steps_decreasing	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	108	set3_classification_0	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	109	set3_classification_1	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	110	set3_classification_2	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	111	set3_classification_3	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	112	set3_classification_4	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	113	set3_classification_5	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	123	set3_triangle_vertices	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	127	set3_equilateral	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	152	set3_fano_seven	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	157	set3_triangle_three	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	162	set3_midpoints_three	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	167	set3_center_one	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	171	set3_fano_decomposition	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	182	set3_infinity_point_is_map	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	192	set3_bezout_fano	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/set3sym.v	200	set3_is_triangle	TABLE	TDLean.Symbols.CoqCover30.set3_table
+03-symbol-triangle/three_proofs.v	76	sc_empties_kernel	PORTED	TDLean.Symbols.CoqCover34.tower_block
+03-symbol-triangle/three_proofs.v	102	every_fs_simply_connected	PORTED	TDLean.Symbols.CoqCover34.tower_block
+03-symbol-triangle/three_proofs.v	117	step_absorbs_kernel	PORTED	TDLean.Symbols.CoqCover34.tower_block
+03-symbol-triangle/three_proofs.v	125	TOWER_VALIDATED_BY_PERELMAN	PORTED	TDLean.Symbols.CoqCover34.tower_block
+03-symbol-triangle/three_proofs.v	168	two_r_comm	PORTED	TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs.v	172	encode_decode_rank	PORTED	TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs.v	183	encode_decode_info	PORTED	TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs.v	211	plane_infinite	PORTED	TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs.v	218	ranks_unbounded	PORTED	TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs.v	227	plane_assoc	PORTED	TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs.v	234	plane_partition	PORTED	TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs.v	246	plane_disjoint	PORTED	TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs.v	253	integer_axis_infinite	PORTED	TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs.v	265	halfstep_axis_infinite	PORTED	TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs.v	282	INFINITE_PLANE	PORTED	TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs.v	353	diagonal_eq_fixed_set	PORTED	TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs.v	369	off_diagonal_not_fixed	PORTED	TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs.v	379	origin_on_diagonal	PORTED	TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs.v	389	rational_eq_geometric	PORTED	TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs.v	404	centre_on_rational_diagonal	PORTED	TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs.v	423	UNIQUE_FIXED_POINT	PORTED	TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs.v	435	half_is_fixed	PORTED	TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs.v	451	non_half_moves	PORTED	TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs.v	467	info1_on_halfstep	PORTED	TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs.v	480	info0_not_halfstep	PORTED	TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs.v	492	FIXED_POINT_MASTER	PORTED	TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs_1.v	76	sc_empties_kernel	DUPLICATE	of 03-symbol-triangle/three_proofs.v:sc_empties_kernel (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.tower_block
+03-symbol-triangle/three_proofs_1.v	102	every_fs_simply_connected	DUPLICATE	of 03-symbol-triangle/three_proofs.v:every_fs_simply_connected (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.tower_block
+03-symbol-triangle/three_proofs_1.v	117	step_absorbs_kernel	DUPLICATE	of 03-symbol-triangle/three_proofs.v:step_absorbs_kernel (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.tower_block
+03-symbol-triangle/three_proofs_1.v	125	TOWER_VALIDATED_BY_PERELMAN	DUPLICATE	of 03-symbol-triangle/three_proofs.v:TOWER_VALIDATED_BY_PERELMAN (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.tower_block
+03-symbol-triangle/three_proofs_1.v	168	two_r_comm	DUPLICATE	of 03-symbol-triangle/three_proofs.v:two_r_comm (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs_1.v	172	encode_decode_rank	DUPLICATE	of 03-symbol-triangle/three_proofs.v:encode_decode_rank (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs_1.v	183	encode_decode_info	DUPLICATE	of 03-symbol-triangle/three_proofs.v:encode_decode_info (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs_1.v	211	plane_infinite	DUPLICATE	of 03-symbol-triangle/three_proofs.v:plane_infinite (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs_1.v	218	ranks_unbounded	DUPLICATE	of 03-symbol-triangle/three_proofs.v:ranks_unbounded (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs_1.v	227	plane_assoc	DUPLICATE	of 03-symbol-triangle/three_proofs.v:plane_assoc (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs_1.v	234	plane_partition	DUPLICATE	of 03-symbol-triangle/three_proofs.v:plane_partition (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs_1.v	246	plane_disjoint	DUPLICATE	of 03-symbol-triangle/three_proofs.v:plane_disjoint (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs_1.v	253	integer_axis_infinite	DUPLICATE	of 03-symbol-triangle/three_proofs.v:integer_axis_infinite (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs_1.v	265	halfstep_axis_infinite	DUPLICATE	of 03-symbol-triangle/three_proofs.v:halfstep_axis_infinite (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs_1.v	282	INFINITE_PLANE	DUPLICATE	of 03-symbol-triangle/three_proofs.v:INFINITE_PLANE (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.plane_block
+03-symbol-triangle/three_proofs_1.v	353	diagonal_eq_fixed_set	DUPLICATE	of 03-symbol-triangle/three_proofs.v:diagonal_eq_fixed_set (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs_1.v	369	off_diagonal_not_fixed	DUPLICATE	of 03-symbol-triangle/three_proofs.v:off_diagonal_not_fixed (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs_1.v	379	origin_on_diagonal	DUPLICATE	of 03-symbol-triangle/three_proofs.v:origin_on_diagonal (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs_1.v	389	rational_eq_geometric	DUPLICATE	of 03-symbol-triangle/three_proofs.v:rational_eq_geometric (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs_1.v	404	centre_on_rational_diagonal	DUPLICATE	of 03-symbol-triangle/three_proofs.v:centre_on_rational_diagonal (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs_1.v	423	UNIQUE_FIXED_POINT	DUPLICATE	of 03-symbol-triangle/three_proofs.v:UNIQUE_FIXED_POINT (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs_1.v	435	half_is_fixed	DUPLICATE	of 03-symbol-triangle/three_proofs.v:half_is_fixed (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs_1.v	451	non_half_moves	DUPLICATE	of 03-symbol-triangle/three_proofs.v:non_half_moves (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs_1.v	467	info1_on_halfstep	DUPLICATE	of 03-symbol-triangle/three_proofs.v:info1_on_halfstep (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs_1.v	480	info0_not_halfstep	DUPLICATE	of 03-symbol-triangle/three_proofs.v:info0_not_halfstep (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/three_proofs_1.v	492	FIXED_POINT_MASTER	DUPLICATE	of 03-symbol-triangle/three_proofs.v:FIXED_POINT_MASTER (file is byte-identical); also named on the ORACLE line of TDLean.Symbols.CoqCover34.fixed_block
+03-symbol-triangle/triadic_natural_numbers.v	73	omega_succ_fixed	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts
+03-symbol-triangle/triadic_natural_numbers.v	79	identity_succ_increases	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts
+03-symbol-triangle/triadic_natural_numbers.v	86	succ_not_always_distinct	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts
+03-symbol-triangle/triadic_natural_numbers.v	115	omega_add_absorb_l	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts
+03-symbol-triangle/triadic_natural_numbers.v	120	omega_add_absorb_r	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts
+03-symbol-triangle/triadic_natural_numbers.v	126	identity_plus_inverse	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts
+03-symbol-triangle/triadic_natural_numbers.v	133	identity_add_classical	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts
+03-symbol-triangle/triadic_natural_numbers.v	140	tzero_add_unit	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts
+03-symbol-triangle/triadic_natural_numbers.v	175	double_inverse_is_identity	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts
+03-symbol-triangle/triadic_natural_numbers.v	182	omega_mul_absorb	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts
+03-symbol-triangle/triadic_natural_numbers.v	189	tone_mul_unit	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts
+03-symbol-triangle/triadic_natural_numbers.v	237	tLe_refl	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts
+03-symbol-triangle/triadic_natural_numbers.v	263	triadic_phase_induction	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_phase_induction
+03-symbol-triangle/triadic_natural_numbers.v	279	triadic_num_induction	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_num_induction
+03-symbol-triangle/triadic_natural_numbers.v	316	rays_annihilate	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts
+03-symbol-triangle/triadic_natural_numbers.v	322	rays_meet_at_omega	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts
+03-symbol-triangle/triadic_natural_numbers.v	333	successor_not_injective_globally	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts (name overclaims; see tSucc_injective, tAdd_not_cancellative)
+03-symbol-triangle/triadic_natural_numbers.v	340	addition_not_cancellative	PORTED	TDLean.Symbols.CoqCover41.Nat3.triadic_nat_facts (name overclaims; see tSucc_injective, tAdd_not_cancellative)
+03-symbol-triangle/triadic_predicate_logic.v	30	tval_eq_dec	PORTED	TDLean.Symbols.CoqCover42.tval_eq_dec
+03-symbol-triangle/triadic_predicate_logic.v	47	t_not_involutive	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_predicate_logic.v	51	t_not_is_identity	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_predicate_logic.v	115	all_preds_satisfy_axioms	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_predicate_logic.v	149	inverse_pred_is_self_coincident	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_predicate_logic.v	155	inverse_pred_is_self_orthogonal	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_predicate_logic.v	164	inverse_pred_dual_angle	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_predicate_logic.v	191	t_and_idempotent	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_predicate_logic.v	197	t_or_idempotent	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_predicate_logic.v	203	t_and_comm	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_predicate_logic.v	209	t_or_comm	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_predicate_logic.v	215	t_and_infinity_dom	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_predicate_logic.v	222	t_or_infinity_dom	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_predicate_logic.v	237	triadic_middle	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_predicate_logic.v	245	triadic_non_contradiction	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_predicate_logic.v	252	no_classical_lem	TABLE	TDLean.Symbols.CoqCover42.predicate_logic_table
+03-symbol-triangle/triadic_rational_numbers.v	36	tval_eq_dec	PORTED	TDLean.Symbols.CoqCover41.Rat3.tval_eq_dec
+03-symbol-triangle/triadic_rational_numbers.v	116	ii_phase	PORTED	TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts
+03-symbol-triangle/triadic_rational_numbers.v	123	nn_phase_is_I	PORTED	TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts
+03-symbol-triangle/triadic_rational_numbers.v	130	in_phase_is_N	PORTED	TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts
+03-symbol-triangle/triadic_rational_numbers.v	158	rat_equiv_refl	PORTED	TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts
+03-symbol-triangle/triadic_rational_numbers.v	164	rat_equiv_sym	PORTED	TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts
+03-symbol-triangle/triadic_rational_numbers.v	204	rat_add_denom_I_nonzero	PORTED	TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts
+03-symbol-triangle/triadic_rational_numbers.v	235	ni_times_ni_is_I	PORTED	TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts
+03-symbol-triangle/triadic_rational_numbers.v	265	omega_has_no_inverse	PORTED	TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts
+03-symbol-triangle/triadic_rational_numbers.v	277	i_phase_has_inverse	PORTED	TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts
+03-symbol-triangle/triadic_rational_numbers.v	301	i_phase_dense	PORTED	TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts
+03-symbol-triangle/triadic_rational_numbers.v	329	triadic_has_omega_divisors	FALSE	TDLean.Symbols.CoqCover41.Rat3.triadic_has_omega_divisors_false
+03-symbol-triangle/triadic_rational_numbers.v	339	additive_annihilation	PORTED	TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts
+03-symbol-triangle/triadic_rational_numbers.v	389	classical_species_mul_closed	PORTED	TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts (conclusion = hypothesis; vacuous)
+03-symbol-triangle/triadic_rational_numbers.v	399	mirror_times_mirror_is_classical	PORTED	TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts (states only that both factors are mirrors; true content mirror_mul_phase)
+03-symbol-triangle/triadic_real_numbers.v	37	tval_eq_dec	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	140	omega_add_l	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	144	omega_add_r	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	149	cross_phase_annihilates	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	154	nn_mul_i_phase	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	182	treal_le_refl	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	191	treal_le_trans	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	201	treal_order_not_total	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	210	omega_is_top	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	263	i_cauchy_limit_in_i_phase	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	323	omega_cut_is_dual	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	360	i_n_disjoint_except_omega	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	372	omega_not_in_i	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	375	omega_not_in_n	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	380	i_to_n_through_omega	FALSE	TDLean.Symbols.CoqCover37.i_to_n_through_omega_false (restates the inconsistent Axiom phase_mixing_limit)
+03-symbol-triangle/triadic_real_numbers.v	422	cross_phase_no_i_limit	PORTED	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	449	omega_add_self	TABLE	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	452	omega_mul_self	TABLE	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	455	omega_opp_self	TABLE	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_real_numbers.v	459	omega_satisfies_all_axioms	TABLE	TDLean.Symbols.CoqCover37.treal_facts
+03-symbol-triangle/triadic_set_theory.v	98	omega_universal_membership	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	105	omega_self_membership	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	112	no_empty_set	NOT-PORTED	Admitted in Rocq; about the inconsistent TSet interface (TDLean.Foundations.Diagonal.tset_interface_false)
+03-symbol-triangle/triadic_set_theory.v	142	text_eq_refl	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	149	text_eq_sym	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	157	text_eq_trans	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	168	classical_extensionality_fails	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	202	foundation_fails	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	217	omega_is_anti_founded	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	256	cross_phase_pair_omega	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	265	same_phase_pair	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	280	tunion_membership	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	315	powerset_omega_phase	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	323	omega_in_every_powerset	NOT-PORTED	Admitted in Rocq; about the inconsistent TSet interface (TDLean.Foundations.Diagonal.tset_interface_false)
+03-symbol-triangle/triadic_set_theory.v	336	phase_flip_same_members	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	373	tsep_phase	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	393	i_n_parts_phase_disjoint	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	400	triadic_decomposition	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	447	i_n_annihilation	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	456	same_phase_intersect	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	524	omega_sets_annihilate	NOT-PORTED	about the axiomatised TSet interface (mkTSet, smembers_mkTSet), which is naive comprehension and inconsistent: refuted by TDLean.Foundations.Diagonal.tset_interface_false
+03-symbol-triangle/triadic_set_theory.v	578	global_ac_fails	NOT-PORTED	Admitted in Rocq; about the inconsistent TSet interface (TDLean.Foundations.Diagonal.tset_interface_false)
+03-symbol-triangle/triadic_set_theory.v	643	ordinal_stream_annihilation	PORTED	TDLean.Symbols.CoqCover35.ordinal_facts
+03-symbol-triangle/triadic_set_theory.v	648	omega_ordinal_max	PORTED	TDLean.Symbols.CoqCover35.ordinal_facts
+03-symbol-triangle/triadic_set_theory.v	658	ordinal_streams_incomparable	PORTED	TDLean.Symbols.CoqCover35.ordinal_facts
+03-symbol-triangle/triadic_third_certificate.v	90	i_n_compose_gives_omega	TABLE	TDLean.Symbols.CoqCover42.certificate_table
+03-symbol-triangle/triadic_third_certificate.v	104	i_n_limit_is_omega	TABLE	TDLean.Symbols.CoqCover42.certificate_table
+03-symbol-triangle/triadic_third_certificate.v	138	omega_cert_satisfies_A1	TABLE	TDLean.Symbols.CoqCover42.certificate_table
+03-symbol-triangle/triadic_third_certificate.v	144	omega_cert_satisfies_A2	TABLE	TDLean.Symbols.CoqCover42.certificate_table
+03-symbol-triangle/triadic_third_certificate.v	150	omega_cert_satisfies_A3	TABLE	TDLean.Symbols.CoqCover42.certificate_table
+03-symbol-triangle/triadic_third_certificate.v	157	i_cert_fails_A3_with_N	TABLE	TDLean.Symbols.CoqCover42.certificate_table
+03-symbol-triangle/triadic_third_certificate.v	165	n_cert_fails_A3_with_I	TABLE	TDLean.Symbols.CoqCover42.certificate_table
+03-symbol-triangle/triadic_third_certificate.v	175	omega_cert_uniquely_determined	TABLE	TDLean.Symbols.CoqCover42.certificate_table (uniqueness not stated and false: omega_cert_not_unique)
+03-symbol-triangle/triadic_third_certificate.v	213	recovery_is_limit	TABLE	TDLean.Symbols.CoqCover42.certificate_table
+03-symbol-triangle/triadic_third_certificate.v	222	recovered_omega_satisfies_axioms	TABLE	TDLean.Symbols.CoqCover42.certificate_table
+03-symbol-triangle/triadic_third_certificate.v	295	i_n_dual_angle	TABLE	TDLean.Symbols.CoqCover42.dual_angle_table
+03-symbol-triangle/triadic_third_certificate.v	300	omega_dual_to_both	TABLE	TDLean.Symbols.CoqCover42.dual_angle_table
+03-symbol-triangle/triadic_third_certificate.v	306	dual_angle_forces_third	TABLE	TDLean.Symbols.CoqCover42.dual_angle_table
+03-symbol-triangle/triadic_third_certificate.v	361	system_is_complete	TABLE	TDLean.Symbols.CoqCover42.certificate_table
+03-symbol-triangle/triadic_third_certificate.v	375	omega_is_universal_witness	TABLE	TDLean.Symbols.CoqCover42.certificate_table
+03-symbol-triangle/triadic_type_theory.v	83	uf_is_max	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	92	ui_un_incomparable	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	121	no_void_type	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	125	omega_type_phase	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	167	three_canonical_ids	PORTED	TDLean.Symbols.CoqCover33.tid_facts
+03-symbol-triangle/triadic_type_theory.v	178	refl_i_ne_refl_n	PORTED	TDLean.Symbols.CoqCover33.tid_facts
+03-symbol-triangle/triadic_type_theory.v	185	identity_type_non_trivial	PORTED	TDLean.Symbols.CoqCover33.tid_facts
+03-symbol-triangle/triadic_type_theory.v	195	every_point_has_loop	PORTED	TDLean.Symbols.CoqCover33.tid_facts
+03-symbol-triangle/triadic_type_theory.v	241	cross_phase_fun_omega	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	254	cross_phase_factors_omega	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	305	dual_pair_phase	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	320	dual_pair_both_witnesses	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	355	phase_ind	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	367	ttype_ind	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	396	tid_elim_complete	PORTED	TDLean.Symbols.CoqCover33.tid_facts
+03-symbol-triangle/triadic_type_theory.v	435	J_I	PORTED	TDLean.Symbols.CoqCover33.tid_facts
+03-symbol-triangle/triadic_type_theory.v	448	J_N	PORTED	TDLean.Symbols.CoqCover33.tid_facts
+03-symbol-triangle/triadic_type_theory.v	461	J_F	PORTED	TDLean.Symbols.CoqCover33.tid_facts
+03-symbol-triangle/triadic_type_theory.v	474	J_I_not_derivable_from_J_N	PORTED	TDLean.Symbols.CoqCover33.tid_facts
+03-symbol-triangle/triadic_type_theory.v	547	phi_equiv_phase	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	562	cross_phase_identity_omega_phase	NOT-PORTED	rests on Axiom triadic_univalence, which is inconsistent (TId x y forces x = y, so PhI = PhN): refuted by TDLean.Symbols.CoqCover33.triadic_univalence_false; the Rocq proof is dependent destruction on an impossible identity
+03-symbol-triangle/triadic_type_theory.v	611	f_phase_reduces_to_omega	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	618	cross_phase_app_omega	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	664	false_is_provable	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	668	false_proof_phase	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	672	cross_phase_impl_omega	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/triadic_type_theory.v	686	triadic_ex_falso_omega	PORTED	TDLean.Symbols.CoqCover33.type_theory_tables
+03-symbol-triangle/unit_triangle.v	84	fermat_number_0	TABLE	TDLean.Symbols.CoqCover36.fermat_number_table
+03-symbol-triangle/unit_triangle.v	87	fermat_number_1	TABLE	TDLean.Symbols.CoqCover36.fermat_number_table
+03-symbol-triangle/unit_triangle.v	90	fermat_number_2	TABLE	TDLean.Symbols.CoqCover36.fermat_number_table
+03-symbol-triangle/unit_triangle.v	93	fermat_number_3	TABLE	TDLean.Symbols.CoqCover36.fermat_number_table
+03-symbol-triangle/unit_triangle.v	96	fermat_number_4	TABLE	TDLean.Symbols.CoqCover36.fermat_number_table
+03-symbol-triangle/unit_triangle.v	135	triangle_constructible	PORTED	TDLean.Symbols.CoqCover36.constructible_facts (heptadecagon, heptagon Admitted in Rocq)
+03-symbol-triangle/unit_triangle.v	145	pentagon_constructible	PORTED	TDLean.Symbols.CoqCover36.constructible_facts (heptadecagon, heptagon Admitted in Rocq)
+03-symbol-triangle/unit_triangle.v	155	heptadecagon_constructible	PORTED	TDLean.Symbols.CoqCover36.constructible_facts (heptadecagon, heptagon Admitted in Rocq)
+03-symbol-triangle/unit_triangle.v	170	heptagon_not_constructible	PORTED	TDLean.Symbols.CoqCover36.constructible_facts (heptadecagon, heptagon Admitted in Rocq)
+03-symbol-triangle/unit_triangle.v	201	sqrt2_in_tower	PORTED	TDLean.Symbols.CoqCover36.tower_depth_one
+03-symbol-triangle/unit_triangle.v	210	sqrt3_in_tower	PORTED	TDLean.Symbols.CoqCover36.tower_depth_one
+03-symbol-triangle/unit_triangle.v	221	phi_in_tower	PORTED	TDLean.Symbols.CoqCover36.tower_depth_one
+03-symbol-triangle/unit_triangle.v	241	cos_2pi_17_in_tower	NOT-PORTED	Admitted; true (Gauss 1796) but needs the nested-radical identity for cos(2pi/17); not attempted
+03-symbol-triangle/unit_triangle.v	257	fermat_polygon_cos_in_tower	NOT-PORTED	Admitted; no primality hypothesis, so false at k = 5 (F5 = 641*6700417, TDLean.Symbols.Polygon.fermat_five_not_prime) by Gauss-Wantzel; non-constructibility not formalised
+03-symbol-triangle/unit_triangle.v	264	cos_2pi_7_not_in_tower	NOT-PORTED	Admitted; true but needs field-degree theory for the tower (degree 2^k vs minimal polynomial of degree 3); not in Lean
+03-symbol-triangle/unit_triangle.v	298	fermat_perimeter_in_tower	NOT-PORTED	Admitted; same defect as fermat_polygon_cos_in_tower (false at k = 5 by Gauss-Wantzel, TDLean.Symbols.Polygon.fermat_five_not_prime); not formalised
+03-symbol-triangle/unit_triangle.v	303	fermat_perimeter_increasing	PORTED	TDLean.Symbols.CoqCover36.fermat_monotone (from new TDLean.Symbols.CoqCover36.perimeter_lt_perimeter; Admitted / Admitted-dependent in Rocq)
+03-symbol-triangle/unit_triangle.v	337	fermat_gap_pos	COVERED	TDLean.Symbols.CoqCover36.fermat_monotone (from TDLean.Symbols.Polygon.perimeter_lt_two_pi)
+03-symbol-triangle/unit_triangle.v	344	fermat_gap_decreasing	PORTED	TDLean.Symbols.CoqCover36.fermat_monotone (from new TDLean.Symbols.CoqCover36.perimeter_lt_perimeter; Admitted / Admitted-dependent in Rocq)
+03-symbol-triangle/unit_triangle.v	382	fermat_perimeter_cauchy	PORTED	TDLean.Symbols.CoqCover36.fermat_cauchy (Admitted in Rocq)
+03-symbol-triangle/unit_triangle.v	421	fermat_sequence_limit_is_2pi	COVERED	TDLean.Symbols.CoqCover36.fermat_limit (from TDLean.Symbols.Polygon.ngon_limit; Admitted in Rocq)
+03-symbol-triangle/unit_triangle.v	463	no_finite_tower_for_pi	NOT-PORTED	Admitted; true but needs transcendence of pi (Lindemann), not in mathlib
