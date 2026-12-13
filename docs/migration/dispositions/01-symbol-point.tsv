@@ -1,0 +1,108 @@
+01-symbol-point/FixedPoint.v	46	godelian_one_is_fixed_point	COVERED	TDLean.Symbols.CoqCover1.fixedPoint_facts (from Spectral.TowerConstruction.limit_is_fixed_point; hypothesis 1≠0 unused)
+01-symbol-point/FixedPoint.v	68	limit_is_fixed_point'	COVERED	TDLean.Symbols.CoqCover1.fixedPoint_facts (from Spectral.TowerConstruction.limit_is_fixed_point; hypothesis 1≠0 unused)
+01-symbol-point/FixedPoint.v	90	fixed_point_step_domain_subset	COVERED	TDLean.Symbols.CoqCover1.fixedPoint_facts (from EigenSystem.tower_domain; strengthened: no fixed-point hypothesis needed)
+01-symbol-point/FixedPoint.v	104	fixed_point_domain_stable	COVERED	TDLean.Symbols.CoqCover1.fixedPoint_facts (from EigenSystem.tower_domain; strengthened: no fixed-point hypothesis needed)
+01-symbol-point/FixedPoint.v	136	lefschetz_nonzero	NOT-PORTED	lefschetz_number is the literal 1 (Definition), so this is 1 <> 0; no Lefschetz theory exists in the file
+01-symbol-point/FixedPoint.v	153	lefschetz_guarantees_fixed_point	COVERED	TDLean.Symbols.CoqCover1.fixedPoint_facts (from Spectral.TowerConstruction.limit_is_fixed_point; hypothesis 1≠0 unused)
+01-symbol-point/FixedPoint.v	198	computation_converges	COVERED	TDLean.Symbols.CoqCover1.fixedPoint_facts (from Spectral.TowerConstruction.limit_is_fixed_point; hypothesis 1≠0 unused)
+01-symbol-point/FixedPoint.v	255	halting_is_topology	COVERED	TDLean.Symbols.CoqCover1.fixedPoint_facts (from Spectral.TowerConstruction.limit_is_fixed_point; hypothesis 1≠0 unused)
+01-symbol-point/OriginPassage.v	59	endpoints_are_dual	PORTED	TDLean.Symbols.CoqCover2.originPassage (for any realisation of the 4 tower_coord axioms; realisable by TowerCoord.trivial)
+01-symbol-point/OriginPassage.v	68	involution_is_involutive	PORTED	TDLean.Symbols.CoqCover2.originPassage (for any realisation of the 4 tower_coord axioms; realisable by TowerCoord.trivial)
+01-symbol-point/OriginPassage.v	87	every_system_in_01	PORTED	TDLean.Symbols.CoqCover2.originPassage (for any realisation of the 4 tower_coord axioms; realisable by TowerCoord.trivial)
+01-symbol-point/OriginPassage.v	135	tower_starts_at_system_coord	PORTED	TDLean.Symbols.CoqCover2.originPassage (for any realisation of the 4 tower_coord axioms; realisable by TowerCoord.trivial)
+01-symbol-point/OriginPassage.v	143	tower_converges_to_origin	PORTED	TDLean.Symbols.CoqCover2.originPassage (for any realisation of the 4 tower_coord axioms; realisable by TowerCoord.trivial)
+01-symbol-point/OriginPassage.v	169	origin_is_universal_attractor	PORTED	TDLean.Symbols.CoqCover2.originPassage (for any realisation of the 4 tower_coord axioms; realisable by TowerCoord.trivial)
+01-symbol-point/OriginPassage.v	187	all_paths_share_origin	PORTED	TDLean.Symbols.CoqCover2.originPassage (for any realisation of the 4 tower_coord axioms; realisable by TowerCoord.trivial)
+01-symbol-point/OriginPassage.v	219	wall_never_reached	PORTED	TDLean.Symbols.CoqCover2.originPassage (for any realisation of the 4 tower_coord axioms; realisable by TowerCoord.trivial)
+01-symbol-point/OriginPassage.v	233	wall_distance_from_origin	PORTED	TDLean.Symbols.CoqCover2.originPassage (for any realisation of the 4 tower_coord axioms; realisable by TowerCoord.trivial)
+01-symbol-point/OriginPassage.v	268	every_path_through_origin	PORTED	TDLean.Symbols.CoqCover2.originPassage (for any realisation of the 4 tower_coord axioms; realisable by TowerCoord.trivial)
+01-symbol-point/OriginPassage.v	283	no_finite_path_reaches_wall	PORTED	TDLean.Symbols.CoqCover2.originPassage (for any realisation of the 4 tower_coord axioms; realisable by TowerCoord.trivial)
+01-symbol-point/OriginPassage.v	317	dual_converges_to_wall	PORTED	TDLean.Symbols.CoqCover2.originPassage (for any realisation of the 4 tower_coord axioms; realisable by TowerCoord.trivial)
+01-symbol-point/OriginPassage.v	339	half_is_self_dual	PORTED	TDLean.Symbols.CoqCover2.originPassage (for any realisation of the 4 tower_coord axioms; realisable by TowerCoord.trivial)
+01-symbol-point/OriginPassage.v	349	ORIGIN_PASSAGE	PORTED	TDLean.Symbols.CoqCover2.originPassage (for any realisation of the 4 tower_coord axioms; realisable by TowerCoord.trivial)
+01-symbol-point/UnitProperties.v	151	all_on_geodesic	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	191	poincare_is_unit_property	PORTED	TDLean.Symbols.CoqCover2.unitA_every_system (holds for every system: unit property A is excluded middle)
+01-symbol-point/UnitProperties.v	201	poincare_at_unit	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	212	ym_is_unit_property_B	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	225	ym_on_geodesic	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	231	ym_is_unit_property_A	PORTED	TDLean.Symbols.CoqCover2.unitA_every_system (holds for every system: unit property A is excluded middle)
+01-symbol-point/UnitProperties.v	253	rh_coord_is_self_dual	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	265	rh_on_geodesic	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	271	rh_is_unit_property_A	PORTED	TDLean.Symbols.CoqCover2.unitA_every_system (holds for every system: unit property A is excluded middle)
+01-symbol-point/UnitProperties.v	288	bsd_shares_rh_coord	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	297	bsd_on_geodesic	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	303	bsd_is_unit_property_A	PORTED	TDLean.Symbols.CoqCover2.unitA_every_system (holds for every system: unit property A is excluded middle)
+01-symbol-point/UnitProperties.v	336	hodge_on_geodesic	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	347	hodge_is_unit_property_A	PORTED	TDLean.Symbols.CoqCover2.unitA_every_system (holds for every system: unit property A is excluded middle)
+01-symbol-point/UnitProperties.v	365	pvsnp_on_geodesic	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	378	pvsnp_is_unit_property_A	PORTED	TDLean.Symbols.CoqCover2.unitA_every_system (holds for every system: unit property A is excluded middle)
+01-symbol-point/UnitProperties.v	394	pvsnp_at_wall	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	416	ns_on_geodesic	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	423	ns_coord_not_self_dual	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	430	ns_not_at_unit	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	434	ns_not_at_wall	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	444	ym_not_just_regularity	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	464	solution_order_is_unit_order	TABLE	TDLean.Symbols.CoqCover2.unit_coords (literal arithmetic on the coordinates)
+01-symbol-point/UnitProperties.v	487	MILLENNIUM_UNIT_PROPERTIES	PORTED	TDLean.Symbols.CoqCover2.millennium_unit_properties (Axiom hodge_coord_is_fixed proved; parameter kernels arbitrary)
+01-symbol-point/VanishingFixedIso.v	39	three_faces_equal	PORTED	TDLean.Symbols.CoqCover2.vanishingFixedIso
+01-symbol-point/VanishingFixedIso.v	59	geometric_absorption	PORTED	TDLean.Symbols.CoqCover2.vanishingFixedIso
+01-symbol-point/VanishingFixedIso.v	74	domain_absorption	PORTED	TDLean.Symbols.CoqCover2.vanishingFixedIso
+01-symbol-point/VanishingFixedIso.v	85	fixedpoint_absorption	PORTED	TDLean.Symbols.CoqCover2.vanishingFixedIso
+01-symbol-point/VanishingFixedIso.v	112	both_are_limits_of_inv_n	PORTED	TDLean.Symbols.CoqCover2.vanishingFixedIso
+01-symbol-point/VanishingFixedIso.v	174	both_absorb_paradox	PORTED	TDLean.Symbols.CoqCover2.vanishingFixedIso
+01-symbol-point/VanishingFixedIso.v	219	pointed_iso_basepoint	PORTED	TDLean.Symbols.CoqCover2.vanishingFixedIso
+01-symbol-point/VanishingFixedIso.v	227	pointed_iso_absorption	PORTED	TDLean.Symbols.CoqCover2.vanishingFixedIso
+01-symbol-point/VanishingFixedIso.v	247	unique_absorbing_real	PORTED	TDLean.Symbols.CoqCover2.vanishingFixedIso
+01-symbol-point/VanishingFixedIso.v	262	unique_absorbing_partial	PORTED	TDLean.Symbols.CoqCover2.vanishingFixedIso
+01-symbol-point/VanishingFixedIso.v	276	canonical_isomorphism	PORTED	TDLean.Symbols.CoqCover2.vanishingFixedIso
+01-symbol-point/VanishingPoint.v	94	obstruction_at_vanishing_point	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_separation
+01-symbol-point/VanishingPoint.v	103	obstruction_is_complement_at_zero	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_separation
+01-symbol-point/VanishingPoint.v	129	bottom_is_vanishing_point	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_defs (definitional)
+01-symbol-point/VanishingPoint.v	136	defined_is_affine	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_defs (definitional)
+01-symbol-point/VanishingPoint.v	146	partial_maps_to_projective	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_defs (definitional)
+01-symbol-point/VanishingPoint.v	174	self_apply_bottom	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_defs (definitional)
+01-symbol-point/VanishingPoint.v	187	omega_diverges	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_defs (definitional)
+01-symbol-point/VanishingPoint.v	193	omega_is_vanishing	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_defs (definitional)
+01-symbol-point/VanishingPoint.v	215	bottom_fixed_point	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_defs (definitional)
+01-symbol-point/VanishingPoint.v	226	vanishing_point_is_fixed	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_defs (definitional)
+01-symbol-point/VanishingPoint.v	253	domain_bottom_eq_geometric_vanishing	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_defs (definitional)
+01-symbol-point/VanishingPoint.v	264	vanishing_point_separates_affine_projective	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_separation
+01-symbol-point/VanishingPoint.v	274	propositional_neq	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_separation
+01-symbol-point/VanishingPoint.v	280	vanishing_separates	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_separation
+01-symbol-point/VanishingPoint.v	289	extensionality_detects_vanishing	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_separation
+01-symbol-point/VanishingPoint.v	300	vanishing_point_witnesses_nonequality	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_separation
+01-symbol-point/VanishingPoint.v	308	constructive_witness	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_separation
+01-symbol-point/VanishingPoint.v	343	full_circle	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_separation
+01-symbol-point/VanishingPoint.v	375	circle_closes	PORTED	TDLean.Symbols.CoqCover2.vanishingPoint_separation
+01-symbol-point/VanishingUnit.v	56	tower_domain_grows	COVERED	TDLean.Symbols.CoqCover1.vanishingUnit_tower (from EigenSystem.tower_domain / tower_kernel_succ)
+01-symbol-point/VanishingUnit.v	64	tower_domain_monotone	COVERED	TDLean.Symbols.CoqCover1.vanishingUnit_tower (from EigenSystem.tower_domain / tower_kernel_succ)
+01-symbol-point/VanishingUnit.v	96	limit_is_complete	COVERED	TDLean.Symbols.CoqCover1.vanishingUnit_tower (from EigenSystem.tower_domain / tower_kernel_succ)
+01-symbol-point/VanishingUnit.v	112	kernel_absorbed	COVERED	TDLean.Symbols.CoqCover1.vanishingUnit_tower (from EigenSystem.tower_domain / tower_kernel_succ)
+01-symbol-point/VanishingUnit.v	137	kernel_reaches_limit	COVERED	TDLean.Symbols.CoqCover1.vanishingUnit_tower (from EigenSystem.tower_domain / tower_kernel_succ)
+01-symbol-point/VanishingUnit.v	165	godelian_one_fixed	PORTED	TDLean.Symbols.CoqCover1.vanishingUnit_one
+01-symbol-point/VanishingUnit.v	168	godelian_one_total	PORTED	TDLean.Symbols.CoqCover1.vanishingUnit_one
+01-symbol-point/VanishingUnit.v	171	godelian_one_no_kernel	PORTED	TDLean.Symbols.CoqCover1.vanishingUnit_one
+01-symbol-point/VanishingUnit.v	176	fixed_total_is_godelian_one	PORTED	TDLean.Symbols.CoqCover1.vanishingUnit_one
+01-symbol-point/VanishingUnit.v	202	godelian_one_observer_stable	PORTED	TDLean.Symbols.CoqCover1.vanishingUnit_one
+01-symbol-point/VanishingUnit.v	212	observer_unstable_iff_kernel_nonempty	PORTED	TDLean.Symbols.CoqCover1.vanishingUnit_one
+01-symbol-point/VanishingUnit.v	245	observer_decides_halting	PORTED	TDLean.Symbols.CoqCover1.vanishingUnit_one (it is excluded middle on `halts C`; decides nothing)
+01-symbol-point/VanishingUnit.v	253	tower_converges_to_one	COVERED	TDLean.Symbols.CoqCover1.vanishingUnit_tower (from EigenSystem.tower_domain / tower_kernel_succ)
+01-symbol-point/VanishingUnit.v	284	ONENESS	PORTED	TDLean.Symbols.CoqCover1.vanishingUnit_one
+01-symbol-point/set1sym.v	23	set1_symbol_exists	COVERED	TDLean.Symbols.CoqCover1.set1_parts (from Point.Sym1.set1_master)
+01-symbol-point/set1sym.v	28	set1_symbol_unique	COVERED	TDLean.Symbols.CoqCover1.set1_parts (from Point.Sym1.set1_master)
+01-symbol-point/set1sym.v	33	set1_idempotent	COVERED	TDLean.Symbols.CoqCover1.set1_parts (from Point.Sym1.set1_master)
+01-symbol-point/set1sym.v	38	set1_everything_fixed	COVERED	TDLean.Symbols.CoqCover1.set1_parts (from Point.Sym1.set1_master)
+01-symbol-point/set1sym.v	56	set1_is_point	COVERED	TDLean.Symbols.CoqCover1.set1_parts (from Point.Sym1.set1_master)
+01-symbol-point/set1sym.v	66	set1_cardinality	COVERED	TDLean.Symbols.CoqCover1.set1_parts (from Point.Sym1.set1_master)
+01-symbol-point/vanishing_point.v	42	kernel_nonempty	PORTED	TDLean.Symbols.CoqCover1.GSystem.vanishing_point_facts
+01-symbol-point/vanishing_point.v	59	observer_exists	PORTED	TDLean.Symbols.CoqCover1.GSystem.vanishing_point_facts
+01-symbol-point/vanishing_point.v	74	system_cannot_self_certify	PORTED	TDLean.Symbols.CoqCover1.GSystem.vanishing_point_facts
+01-symbol-point/vanishing_point.v	88	observer_is_halting_criterion	PORTED	TDLean.Symbols.CoqCover1.GSystem.vanishing_point_facts (vacuous: at_fixed_point unsatisfiable, GSystem.at_fixed_point_false)
+01-symbol-point/vanishing_point.v	110	fixed_point_empty_kernel	PORTED	TDLean.Symbols.CoqCover1.GSystem.vanishing_point_facts (vacuous: at_fixed_point unsatisfiable, GSystem.at_fixed_point_false)
+01-symbol-point/vanishing_point.v	119	fixed_point_proves_godel	PORTED	TDLean.Symbols.CoqCover1.GSystem.vanishing_point_facts (vacuous: at_fixed_point unsatisfiable, GSystem.at_fixed_point_false)
+01-symbol-point/vanishing_point.v	141	observer_uniqueness	PORTED	TDLean.Symbols.CoqCover1.GSystem.vanishing_point_facts
+01-symbol-point/vanishing_point.v	151	observer_sees_all	PORTED	TDLean.Symbols.CoqCover1.GSystem.vanishing_point_facts
+01-symbol-point/vanishing_point.v	163	unity_of_one_infinity_zero	PORTED	TDLean.Symbols.CoqCover1.GSystem.vanishing_point_facts (vacuous: at_fixed_point unsatisfiable, GSystem.at_fixed_point_false)
+01-symbol-point/vanishing_point.v	199	trinity	PORTED	TDLean.Symbols.CoqCover1.GSystem.vanishing_point_facts
+01-symbol-point/vanishing_point.v	236	vanishing_point_characterization	PORTED	TDLean.Symbols.CoqCover1.GSystem.vanishing_point_facts (vacuous: at_fixed_point unsatisfiable, GSystem.at_fixed_point_false)
+01-symbol-point/vanishing_point.v	275	master_vanishing	PORTED	TDLean.Symbols.CoqCover1.GSystem.vanishing_point_facts

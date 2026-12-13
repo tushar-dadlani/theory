@@ -903,6 +903,21 @@ Those Lean files call themselves "OVERTAKE: no Coq counterpart". These seven fil
 
 No Coq hypothesis became a Lean axiom.
 
+### 3.15 Unnamed Coq results, wave 1: the symbol ladder (01–05)
+
+After §3.13 every `.v` file had a disposition, but 5,559 individual Coq results were not named by any Lean `ORACLE:` line (`lean/scripts/unnamed_results.py`). This wave gives each of the 1,299 such results in `01-symbol-point` … `05-higher-symbols` one verdict, recorded row by row in `docs/migration/dispositions/<dir>.tsv`; full write-up `docs/migration/wave_unnamed_symbols.md`. Lean: `Symbols/CoqCover*` (30 modules), guards `Audit/SymbolsCover*` (all L1 or better).
+
+| directory | COVERED | TABLE | PORTED | FALSE | DUPLICATE | NOT-PORTED | total |
+|---|---|---|---|---|---|---|---|
+| 01-symbol-point | 19 | 17 | 71 | 0 | 0 | 1 | 108 |
+| 02-symbol-line | 9 | 33 | 28 | 0 | 3 | 12 | 85 |
+| 03-symbol-triangle | 25 | 304 | 196 | 9 | 26 | 28 | 588 |
+| 04-symbol-square | 0 | 78 | 24 | 6 | 0 | 2 | 110 |
+| 05-higher-symbols | 24 | 213 | 127 | 0 | 0 | 44 | 408 |
+| **total** | 77 | 645 | 446 | 15 | 29 | 87 | 1,299 |
+
+Main findings: `DualPrism.other_side_of_prism` (capstone) and two lemmas are false, the true relation is a cyclic rotation (`pDual_eq_pFwd_rot`); `GF_coeffs` is wrong at W4 = 4676, W5 = 29008; `InfinityThroughApex.infinity_through_apex` and `holographic_invariant` are false; `HumanTriple.v`'s four theorems and six axioms are refuted; `at_fixed_point` can never hold; `triadic_univalence` is inconsistent; two `triadic_complex_numbers` Admitted results are independent of their axioms. Admitted in Coq and now proved: heptagon non-constructibility, 17-gon constructibility, monotonicity and limit 2π of the inscribed-polygon perimeters, `well_formed_decidable`. Not ported for want of field-degree theory or Lindemann: `cos_2pi_17_in_tower`, `cos_2pi_7_not_in_tower`, `no_finite_tower_for_pi`.
+
 ## 4. Complete structure vs curated bundle
 
 Kept from the Coq LEDGER's third axis, in spirit: a theorem of the form
