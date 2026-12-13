@@ -6197,3 +6197,4 @@ import TDLean.Audit.GeometryCover7
 import TDLean.Audit.GeometryCover8
 import TDLean.Audit.GeometryCover9
 import TDLean.Audit.GeometryCover10
+import TDLean.Audit.BSDCubeIndex
