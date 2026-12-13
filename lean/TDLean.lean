@@ -5993,3 +5993,5 @@ import TDLean.ARC.Period6
 import TDLean.ARC.Fredholm
 import TDLean.Audit.ARCWave1
 import TDLean.Audit.ARCWave2
+import TDLean.PNT.NewmanBricks
+import TDLean.Audit.SpectralNewmanWave1
