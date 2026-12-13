@@ -624,3 +624,140 @@ checked 1097, 1151 staged, `der_genM 499`, `r1z_gen` B):
 **`BSD_cube_rank1_below1500`**: `∀ p, IsPrime p → p % 9 = 4 ∨ p % 9 = 7 ∨ p % 9 = 8 → p < 1500 →
 ∃ W, IsMinimalModel W (Ecs p) ∧ BSDAt W (Ecs p)`, no exceptions.
 Build: R1An5 72 s, R1Z2 56 s, peak 5.11 GB. **Rank 1 is now proved for every prime p ≡ 4, 7, 8 (mod 9) below 1500.**
+
+
+### 9.9 2026-12-12, cost re-fit, dyadic telescoping (`BSDCubeApFast4`), scale rounding, rank 1 to 2000 [M]
+
+**1. Cost model re-fit** (`frontier/cost_fit.py`, `certF_gen.py --cost=fit`). Fitted on the 66 heavy parts of
+§9.7/§9.8 (per-part seconds as lake printed them), with the blocks read back from the committed part files:
+
+    part ≈ 10.9 s + Σ_U/L entries m  c·(m/1000)^1.5   (c = 0.00089 first order, 0.00128 tel2/tel3)
+                  + 0.0077 s per table entry + 0.182·i s for head checkpoint i (250 terms each)
+
+rms 13.6 s, worst relative residual 0.48 (1367 under load). γ = 1.5 fits a little better than 1 or 2
+(rms 15.3 / 13.7 s): the U/L check multiplies the running power `r^m` (≈ 27m bits, not normalised) by small and by
+big rationals. The old `COST` charged a constant 0.006 s per U/L entry and 12 s per checkpoint; that is why part `b`
+(all U/L chunks and the table) ran 3× over and the checkpoint parts ran under. With `--cost=fit` the parts come out
+balanced; check on new primes: 1699 `b` 201 s predicted / 211 s measured, and the table below. Default (no flag)
+outputs are byte-identical: regenerated 1489 (`--tel2 --stage=2000 --budget=150`), 1129 (`--tel2 --stage=2000`),
+1223 (`--stage=2000`), 1097, 661, all 25 files `cmp`-equal.
+
+**2. Where the loss really was: the 10⁻⁶ scale rationals.** A float mirror that rebuilds the integer design's own
+constants (`frontier/r1floor3.py`, `consts`) reproduces every number of §9.8's floor table to 10⁻³. It shows that a
+large part of the loss is not the telescoping: `scale(p)` rounds `fL`, `fH ≈ 1/E ≈ 10⁻³` to 10⁻⁶, i.e. 10⁻³ relative.
+So `e₀ = e^{−QBU·fH}` and `r = e^{−BLO·fL}` are off by about 10⁻⁶ each, and `e₀^m`, `r^m` lose a factor
+`(1 ± 10⁻⁶)^m`, which is 1 % to 10 % over the head. At 1129 that costs 0.06·I′(1); at 4153 (N0 ≈ 86 000) it costs 0.5·I′(1). `certF_gen.py --sd=9` puts the scale rationals at
+10⁻⁹. Nothing changes on the Lean side (`GQ` takes any rationals). Exact integer design at 1129, N0 = 8213:
+CcE = 38.36 (committed), 74.66 with `--sd=9`, 300.2 with `--tel3=8 --sd=9`.
+
+**3. `BSDCubeApFast4`** (choice-free; new, the old wrappers untouched). It formalises the whole dyadic family of
+steps instead of the trapezoid rule itself: `αⱼ = ½ + 2^{−j−1}`, `βⱼ = ½ − 2^{−j−1}` (`alF4`, `beF4`).
+- `upOK4_all j`: `e^{−a} − e^{−b} ≤ (b − a)(αⱼe^{−a} + βⱼe^{−b})`, by induction on j (`upOK4_step`: halve
+  `[a, b]`, apply the step on both halves, use AM-GM at the midpoint).
+- `loOK4_all j`: `eᵈ ≥ 1 + d + βⱼd²` (`loOK4_step`: `eᵈ = (e^{d/2})²`).
+- On top of these, the same chain as ApFast3: `TabsE3 g r e0 k j U L M`, `chkU3_ok`/`chkL3_ok`, `LamPED_one_geE3`,
+  `cube_der_apartCF3`/`KF3`.
+
+`j = 1` is exactly `TabsE2`. As j → ∞ the steps tend to the trapezoid rule together with
+`eᵈ ≥ 1 + d + d²/2`; at j = 8 the floor is within 0.004 of that limit. No series bounds of `exp` are needed, only
+`1 + x ≤ eˣ`, `exp_add` and AM-GM. Proof size: about 160 new lines. The rest is copied from ApFast3 with `(αⱼ, βⱼ)` in
+place of `(¾, ¼)`. Generator: `certF_gen.py r1 p --tel3=J [--sd=S]` (`design3_int`, `check_tel3`;
+`design3_int(j = 1)` reproduces `design2_int` exactly).
+
+**Loss floor Cc/I′(1)** (head 4√N, k = 10⁶, `r1floor3.py`; "before" = §9.8's built bound):
+
+| p | first order, sd 6 | **before**: tel2, sd 6 | tel2, sd 9 | tel3 j = 8, sd 6 | **after**: tel3 j = 8, sd 9 | j → ∞, sd 9 |
+|---|---|---|---|---|---|---|
+| 607 | +0.120 | +0.473 | +0.496 | +0.823 | +0.846 | +0.849 |
+| 1129 | −0.014 | +0.376 | +0.437 | +0.762 | +0.824 | +0.827 |
+| 1489 | −0.160 | +0.270 | +0.384 | +0.696 | +0.811 | +0.814 |
+| **4153** | −0.802 | **−0.300** | +0.267 | +0.199 | **+0.768** | +0.772 |
+| **4219** | +0.016 | **+0.363** | +0.502 | +0.707 | **+0.847** | +0.849 |
+| **4751** | −0.101 | **+0.180** | +0.590 | +0.458 | **+0.870** | +0.872 |
+
+(j = 2, the four-point AM-GM "U4 + L⅜", gives −0.048 at 4153 with sd 6; §9.8 had +0.002.) So the floor no longer
+binds anywhere below 5000. 4153 already passes with the existing tel2 bound once `--sd=9` is set; it was not built,
+because at N0 ≈ 32 000–37 000 (j = 8 resp. tel2, sd 9) the certificate costs ≈ 2.2 h of kernel time by the fit. Rank 2, Λ″ (not formalised), mirror of
+`der2_gen` at head 3√N with the base tables `U1, L1, U2, L2` telescoped by `(αⱼ, βⱼ)` and the D-chain left at first
+order ("base only"):
+
+| p | first order, sd 6 | j = 1, sd 6 | j = 1, sd 9 | j = 8, sd 6 | j = 8, sd 9 |
+|---|---|---|---|---|---|
+| 1657 | −0.461 | −0.287 | −0.222 | −0.115 | −0.049 |
+| 1801 | −0.492 | −0.318 | −0.252 | −0.145 | −0.078 |
+| 163 | +0.197 | +0.338 | +0.339 | +0.478 | +0.479 |
+
+§9.8's "base + D" at j = 1, sd 6 was +0.039 / +0.014. The D-chain at higher order was not mirrored here, because its
+second-order term needs the `T(x+2)` bookkeeping of `der2_gen`. Since the base alone gains +0.24 from j = 1 to j = 8
+and sd 9, rank 2 at 1657 and 1801 should no longer be thin. This is not measured.
+
+**4. Rank 1 on [1500, 2000).** The 33 primes p ≡ 4, 7, 8 (mod 9) in [1500, 2000) all have analytic rank 1. A scan
+with `r1floor3.py` gives floors ≥ +0.64 for tel2 at sd 6 on all of them, so the head N0 (4490 to 12 760) is set by
+the tail, not by the floor, and tel2 suffices. 32 primes were built with `certF_gen.py r1 p --tel2 --stage=2000
+--cost=fit`. 1699 was built with `--tel3=8 --sd=9` as the end-to-end test of `TabsE3`/`cube_der_apartCF3`.
+Points come from `points_heegner` (PARI, untrusted oracle; Lean re-checks): 33 records were appended to
+`points_heegner.jsonl` in ≈ 12.7 min. The largest canonical height is 54.6 (1669).
+
+Builds ran under the shared lock, one prime per lock hold, in a capped unit (MemoryMax 20G). Parts were built in
+groups of 3 (N0 < 9000) or 2. "wall" is the time spent holding the lock:
+
+| p | N0 | a / heavy parts / final (s) | wall s | RSS GB |
+|---|---|---|---|---|
+| 1511 | 9421 | 13 / 158, 161, 181 / 20 | 416 | 6.00 |
+| 1543 | 8017 | 12 / 210, 216 / 19 | 277 | 5.22 |
+| 1579 | 8204 | 12 / 174, 198 / 20 | 257 | 5.62 |
+| 1583 | 9048 | 13 / 266, 271 / 22 | 335 | 5.72 |
+| 1597 | 9957 | 13 / 162, 168, 207 / 22 | 451 | 5.52 |
+| 1601 | 8319 | 14 / 231, 244 / 22 | 314 | 5.78 |
+| 1609 | 5309 | 13 / 162 / 17 | 221 | 4.86 |
+| 1619 | 10095 | 13 / 171, 179, 209 / 22 | 463 | 6.04 |
+| 1627 | 4880 | 12 / 136 / 16 | 191 | 4.49 |
+| 1637 | 10207 | 13 / 200, 210, 211 / 22 | 499 | 5.93 |
+| 1663 | 4490 | 13 / 121 / 16 | 180 | 4.77 |
+| 1669 | 7805 | 13 / 168, 181 / 19 | 242 | 5.31 |
+| 1699 (tel3 j=8, sd 9) | 6116 | 28 / 211 / 19 | 258 | 4.81 |
+| 1709 | 10656 | 14 / 187, 204, 254 / 23 | 535 | 6.13 |
+| 1723 | 10743 | 14 / 186, 202, 251 / 24 | 532 | 6.07 |
+| 1741 | 9951 | 13 / 169, 175, 216 / 22 | 469 | 5.85 |
+| 1753 | 4733 | 12 / 129 / 16 | 186 | 4.76 |
+| 1759 | 11882 | 14 / 152, 215, 220, 294 / 37 | 607 | 6.63 |
+| 1777 | 10156 | 13 / 178, 182, 211 / 22 | 471 | 5.98 |
+| 1789 | 4830 | 12 / 137 / 17 | 194 | 4.47 |
+| 1831 | 10465 | 14 / 219, 242, 218 / 24 | 545 | 6.14 |
+| 1861 | 6141 | 12 / 204 / 18 | 260 | 4.73 |
+| 1867 (rbump 1) | 10671 | 14 / 193, 215, 273 / 25 | 569 | 6.18 |
+| 1871 | 11666 | 16 / 159, 218, 187, 325 / 29 | 644 | 6.36 |
+| 1879 | 5636 | 24 / 245 / 34 | 350 | 4.71 |
+| 1889 | 12760 | 29 / 200, 263, 329, 472 / 40 | 860 | 6.80 |
+| 1907 | 10899 | 16 / 202, 239, 289 / 28 | 624 | 6.33 |
+| 1933 | 6378 | 15 / 239 / 22 | 314 | 4.79 |
+| 1951 | 6438 | 15 / 257 / 22 | 326 | 5.15 |
+| 1979 | 11311 | 16 / 194, 243, 168, 264 / 28 | 602 | 6.46 |
+| 1987 | 7749 | 14 / 225, 233 / 21 | 305 | 4.95 |
+| 1993 | 12427 | 15 / 245, 311, 223, 390 / 55 | 826 | 6.78 |
+| 1997 | 11414 | 19 / 148, 210, 186, 271 / 26 | 576 | 6.44 |
+
+33 primes, 13 899 s wall in total (3.86 h), max RSS 6.80 GB (1889).
+
+Wall time is roughly linear in N0: wall ≈ −161 + 0.0665·N0 s. The `--cost=fit` parts are balanced (spread ≤ 1.6×
+within a prime, against 3× before).
+
+**Surprise: a 5× kernel slowdown at one r.** At 1867 the first build ran for more than 3.5 h in the final heavy
+part. Bisection: `hLe` checks in 19 s and `hUe` hangs. `pwQ (rr 99935274 64725)` up to power 6000 alone takes 88 s
+in the kernel, against 17 s for 1831's r and 16–18 s for the numerators a + 1 or a + 2. The cause is not known (a
+GCD-free `Nat` product path in the kernel is a guess). The workaround is `certF_gen.py --rbump=K`, which uses r + K/10⁸.
+A larger r is still a valid upper bound for `e^{−λ₀}`, so the bound stays sound. 1867 with `--rbump=1` built in
+569 s. Defaults are unchanged (regenerated 1489, 1097, 1699, 1511 `cmp`-equal).
+
+**Audit.** `r1z_gen.py points_heegner.jsonl 2000 --range=1500 <33 primes>` produces `BridgeBSDCubeR1An6` (analytic
+rank 1 for the 33 primes) and `BridgeBSDCubeR1Z3`. The latter contains **`BSD_cube_rank1_below2000`**:
+`∀ p, IsPrime p → p % 9 = 4 ∨ p % 9 = 7 ∨ p % 9 = 8 → p < 2000 → ∃ W, IsMinimalModel W (Ecs p) ∧ BSDAt W (Ecs p)`.
+Below 1500 it reuses `BSD_cube_rank1_below1500`; on [1500, 2000) coverage is checked by `decide +kernel` over
+`List.range 2000`. Build (one locked unit): R1An6 276 s, R1Z3 287 s, 584 s wall, peak RSS 6.89 GB. `#print axioms` gives `[propext, Classical.choice, Quot.sound]`, as for `below1500`: choice enters only through the Audit bridge. **Rank 1 is now proved for every prime p ≡ 4, 7, 8 (mod 9) below 2000, with no
+exceptions.**
+
+**Extrapolation.** N0 grows with p roughly like the tail allows, and the largest N0 per 500-block grows ≈ 1.35× per
+block: 12 760 on [1500, 2000) and an estimated ~17 000 near p ≈ 2500. With the fit, U/L cost scales as
+(N0)^2.5 ⇒ ×2.05. That gives ≈ 1800 s for the largest prime and ≈ 6–7 h of locked build time for the ~35 primes of
+[2000, 2500), with peak RSS ≈ 8–9 GB (RSS grows ≈ 0.25 GB per 1000 of N0). Set `--sd=9` above ≈ 2500: it is free,
+and at 4153 it decides whether the floor is positive at all.
