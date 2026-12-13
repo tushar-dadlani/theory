@@ -16,7 +16,7 @@ Each disposition below is a ledger section in `lean/LEDGER.md`. Guard files are 
 | `category-topos/` | `Category/` | §3.9 | `CategoryWave1` |
 | `number-systems/`, `crypto/` | `NumberTheory/` | §3.5 | `NumberTheoryWave2` |
 | `number-theory/` | `NumberTheory/` (retired earlier; see `number-theory/RETIRED.md`) | §3.4–§3.5 | — |
-| `spectral-theory/` | `Spectral/`, `Constructive/`, `PureReal/`, `Zeta/`, `PNT/`, … | §3.1–§3.3, over many waves | `SpectralWave*`, `ConstructiveWave*`, `PureRealWave*` |
+| `spectral-theory/` | `Spectral/`, `Constructive/`, `PureReal/`, `Zeta/`, `PNT/`, … | §3.1–§3.3, over many waves; §3.14b (Ξ Hadamard factorisation and zero counting), `wave_spectral_xi.md` | `SpectralWave*`, `SpectralXiWave1`, `ConstructiveWave*`, `PureRealWave*` |
 | `geometry-metric/` | `Geometry/` | §3.10, `wave_geometry_sat_millennium.md` | `GeometryWave1` |
 | `complexity-sat/` | `Complexity/` | §3.10 | `ComplexityWave1` |
 | `millennium-problems/` | `Millennium/` (`OctonionTable`, `TowerCollapse`, `CoqHyps`, …) | §3.10 | `MillenniumWave11` |

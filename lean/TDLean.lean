@@ -1191,6 +1191,22 @@ import TDLean.Spectral.CDirichletAP
 import TDLean.Spectral.MoreZeros
 import TDLean.Spectral.NewmanGN
 import TDLean.Spectral.XiHadamardLocal
+import TDLean.Spectral.XiCountData
+import TDLean.Spectral.XiMultiplicity
+import TDLean.Spectral.XiPeelBuild
+import TDLean.Spectral.XiMultTransfer
+import TDLean.Spectral.XiPeelExtend
+import TDLean.Spectral.XiLexCount
+import TDLean.Spectral.XiJumpRadius
+import TDLean.Spectral.XiGreedyEnum
+import TDLean.Spectral.XiEnumOnto
+import TDLean.Spectral.XiHadamardGlue
+import TDLean.Spectral.XiHDiskBound
+import TDLean.Spectral.XiHadamardOrderOne
+import TDLean.Spectral.XiSubQuadLog
+import TDLean.Spectral.XiHadamardUncond
+import TDLean.Spectral.XiLogDerivZeros
+import TDLean.Spectral.XiLogDerivUncond
 import TDLean.Spectral.ZetaZeroFree
 
 -- Number theory -- wave 2 (crypto/ and number-systems/)
@@ -3645,6 +3661,7 @@ import TDLean.Audit.SpectralWave46
 import TDLean.Audit.SpectralWave47
 import TDLean.Audit.SymbolsWave1
 import TDLean.Audit.SpectralWave48
+import TDLean.Audit.SpectralXiWave1
 import TDLean.Audit.NumberTheoryWave2
 import TDLean.Audit.PackagesWave1
 import TDLean.Audit.CategoryWave1
