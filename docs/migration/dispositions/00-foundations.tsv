@@ -222,7 +222,7 @@
 00-foundations/active_region_polynomial.v	53	log_phi_pos	COVERED	TDLean.Foundations.CoqCover8.phi_r_gt_1 (one_lt_goldenRatio, Real.log_pos)
 00-foundations/active_region_polynomial.v	70	phi_exponent_pos	PORTED	TDLean.Foundations.CoqCover8.phi_exponent_pos
 00-foundations/active_region_polynomial.v	192	phi_k_equals_n	PORTED	TDLean.Foundations.CoqCover8.phi_k_equals_n
-00-foundations/active_region_polynomial.v	207	base_factor_at_log_n	NOT-PORTED	FALSE (Admitted) but not refuted in Lean: n = 7, alpha = 4.5 gives k = 5, bf0 ~ 0.8937, |bf0^(phi^5) - bf0^7| ~ 0.168 > 1/7 (hand/python check, wave_synthesis_ladder.md); a Lean refutation needs certified bounds on exp/log/rpow. Also lives in a module whose global Hypothesis kappa_k_spec is inconsistent (sup bf0 ~ 0.916 < 2^(-1/phi^5))
+00-foundations/active_region_polynomial.v	207	base_factor_at_log_n	FALSE	TDLean.Foundations.CoqCover9.base_factor_at_log_n_false (Admitted in Rocq; refuted at alpha = 4, n = 12: phi^5 <= 12 < phi^6 gives k = 6, b = base_factor_0 4 in [0.905, 0.918] from certified e-bounds, and b^12 - b^(phi^6) >= b^12 - b^17 > 1/12; also lives in a module whose global Hypothesis kappa_k_spec is inconsistent (sup bf0 ~ 0.916 < 2^(-1/phi^5)))
 00-foundations/active_region_polynomial.v	217	half_to_one_over_n	PORTED	TDLean.Foundations.CoqCover8.half_to_one_over_n (Admitted in Coq; true)
 00-foundations/active_region_polynomial.v	233	active_region_grows	NOT-PORTED	statement is True (the claimed content is only in comments)
 00-foundations/active_region_polynomial.v	373	algorithm_depth	NOT-PORTED	statement is True (the claimed content is only in comments)

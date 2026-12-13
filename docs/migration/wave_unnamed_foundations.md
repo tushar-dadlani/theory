@@ -25,9 +25,9 @@ theorem, all at tier **L1 or below** (`[propext, Classical.choice, Quot.sound]` 
 
 | Directory | rows | PORTED | TABLE | COVERED | FALSE | DUPLICATE | NOT-PORTED |
 |---|---|---|---|---|---|---|---|
-| `00-foundations/` | 631 | 202 | 202 | 33 | 11 | 7 | 176 |
+| `00-foundations/` | 631 | 202 | 202 | 33 | 12 | 7 | 175 |
 | `06-synthesis/` | 424 | 79 | 140 | 41 | 3 | 18 | 143 |
-| **total** | **1055** | **281** | **342** | **74** | **14** | **25** | **319** |
+| **total** | **1055** | **281** | **342** | **74** | **15** | **25** | **318** |
 
 By part:
 
@@ -35,7 +35,7 @@ By part:
 |---|---|---|---|---|---|---|---|---|
 | F1 | `00-foundations/` 6 large files | 231 | 113 | 106 | 1 | 0 | 1 | 10 |
 | F2 | `00-foundations/` 12 files | 207 | 51 | 74 | 14 | 8 | 2 | 58 |
-| F3 | `00-foundations/` 29 files | 193 | 38 | 22 | 18 | 3 | 4 | 108 |
+| F3 | `00-foundations/` 29 files | 193 | 38 | 22 | 18 | 4 | 4 | 107 |
 | F4 | `06-synthesis/` 4 files | 210 | 26 | 91 | 6 | 0 | 3 | 84 |
 | F5 | `06-synthesis/` 24 files | 214 | 53 | 49 | 35 | 3 | 15 | 59 |
 
@@ -62,9 +62,11 @@ By part:
   `solved_iff_identity`.
 - **`GeneratorAttractor.v master_convergence`** (Admitted) contains `walk N 2 = I`, false:
   `master_convergence_false`.
-- `active_region_polynomial.v base_factor_at_log_n` (Admitted) is false numerically
-  (`n = 7, α = 4.5`: `|bf₀^{φ⁵} − bf₀^7| ≈ 0.168 > 1/7`); recorded NOT-PORTED with the
-  counterexample (a Lean refutation would need certified `exp`/`log`/`rpow` bounds).
+- `active_region_polynomial.v base_factor_at_log_n` (Admitted) is false, refuted in Lean
+  (`Foundations.CoqCover9.base_factor_at_log_n_false`, FALSE) at `α = 4, n = 12`: `φ⁵ ≤ 12 < φ⁶`
+  gives `k = 6`, `b = bf₀(4) ∈ [0.905, 0.918]` from mathlib's certified bounds on `e`, and
+  `|bf₀^{φ⁶} − bf₀^12| ≥ b^12 − b^17 > 1/12` (true value ≈ 0.122). The hand counterexample
+  `n = 7, α = 4.5` (≈ 0.168 > 1/7) is also valid but has a smaller margin.
 
 ### Admitted results that are true, now proved
 
