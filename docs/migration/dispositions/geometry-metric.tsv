@@ -1,0 +1,316 @@
+geometry-metric/AffineTransformBetweenSpaces.v	92	id_affine_acts_id	PORTED	TDLean.Geometry.CoqCover8.id_affine_acts_id (on TDLean.Geometry.SymbolTables.Affine / applyAffine / composeAffine)
+geometry-metric/AffineTransformBetweenSpaces.v	101	half_step_flips_axis	PORTED	TDLean.Geometry.CoqCover8.half_step_flips_axis (on TDLean.Geometry.SymbolTables.Affine / applyAffine / composeAffine)
+geometry-metric/AffineTransformBetweenSpaces.v	108	half_step_self_inverse	PORTED	TDLean.Geometry.CoqCover8.half_step_self_inverse (on TDLean.Geometry.SymbolTables.Affine / applyAffine / composeAffine)
+geometry-metric/AffineTransformBetweenSpaces.v	139	compose_phase_N_N	TABLE	TDLean.Geometry.CoqCover8.compose_phase_N_N (table entry, rfl)
+geometry-metric/AffineTransformBetweenSpaces.v	150	compose_id_right	PORTED	TDLean.Geometry.CoqCover8.compose_id_right (on TDLean.Geometry.SymbolTables.Affine / applyAffine / composeAffine)
+geometry-metric/AffineTransformBetweenSpaces.v	158	rank_composition	PORTED	TDLean.Geometry.CoqCover8.rank_composition (on TDLean.Geometry.SymbolTables.Affine / applyAffine / composeAffine)
+geometry-metric/AffineTransformBetweenSpaces.v	180	affine_phase_trichotomy	PORTED	TDLean.Geometry.CoqCover8.affine_phase_trichotomy (on TDLean.Geometry.SymbolTables.Affine / applyAffine / composeAffine)
+geometry-metric/AffineTransformBetweenSpaces.v	190	two_flips_make_a_keep	PORTED	TDLean.Geometry.CoqCover8.two_flips_make_a_keep (on TDLean.Geometry.SymbolTables.Affine / applyAffine / composeAffine)
+geometry-metric/AffineTransformBetweenSpaces.v	198	drop_absorbs_left	PORTED	TDLean.Geometry.CoqCover8.drop_absorbs_left (on TDLean.Geometry.SymbolTables.Affine / applyAffine / composeAffine)
+geometry-metric/AffineTransformBetweenSpaces.v	206	drop_absorbs_right	PORTED	TDLean.Geometry.CoqCover8.drop_absorbs_right (on TDLean.Geometry.SymbolTables.Affine / applyAffine / composeAffine)
+geometry-metric/AffineTransformBetweenSpaces.v	235	triadic_affine_transform	PORTED	TDLean.Geometry.CoqCover8.triadic_affine_transform (on TDLean.Geometry.SymbolTables.Affine / applyAffine / composeAffine)
+geometry-metric/DiamondMetric.v	63	diamond_four_vertices	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	87	diamond_E_W_opposite	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	91	diamond_N_S_opposite	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	95	sgn_neg_involutive	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	99	coord_neg_involutive	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	128	each_diagonal_two_vertices	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	133	diagonals_cover_all	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	149	center_is_origin	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	152	center_is_self_inverse	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	160	reflection_involutive	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	170	reflection_swaps_E_W	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	174	reflection_swaps_N_S	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	199	unit_reflection_involutive	PORTED	TDLean.Geometry.CoqCover2.Diamond.unit_reflection_involutive (over Q)
+geometry-metric/DiamondMetric.v	206	reflection_fixed_point_lemma	PORTED	TDLean.Geometry.CoqCover2.Diamond.reflection_fixed_point_lemma (s = 1 - s -> s = 1/2 over Q)
+geometry-metric/DiamondMetric.v	221	half_step_is_fixed	PORTED	TDLean.Geometry.CoqCover2.Diamond.half_step_is_fixed
+geometry-metric/DiamondMetric.v	234	unit_recovered_from_half_step	PORTED	TDLean.Geometry.CoqCover2.Diamond.unit_recovered_from_half_step (1/2 + 1/2 = 1)
+geometry-metric/DiamondMetric.v	241	unit_is_full_diagonal	COVERED	duplicate of unit_recovered_from_half_step (1/2 + 1/2 = 1); TDLean.Geometry.CoqCover2.Diamond.unit_recovered_from_half_step
+geometry-metric/DiamondMetric.v	271	three_axes_after_recovery	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	283	pre_recovery_two_axes	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	291	post_recovery_three_axes	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	313	seven_invariant	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	319	three_one_three_is_seven	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	342	four_diamond_components	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	346	seven_times_four_is_28	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	368	diamond_metric_is_84	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	371	diamond_metric_complete	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	397	build_chain	PORTED	TDLean.Geometry.CoqCover2.Diamond.build_chain
+geometry-metric/DiamondMetric.v	412	build_chain_combinatorial	TABLE	TDLean.Geometry.CoqCover2.Diamond.diamond_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/DiamondMetric.v	435	DIAMOND_METRIC_RECOVERED	PORTED	TDLean.Geometry.CoqCover2.Diamond.DIAMOND_METRIC_RECOVERED (conjunction of the table facts and 1/2 + 1/2 = 1; no metric involved)
+geometry-metric/EightyFourMetric.v	53	three_symbols	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	68	stage1_three_one_three	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	71	seven_symbols	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	99	four_components	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	103	stage2_three_four_seven	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	117	local_block_is_28	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	131	local_block_length	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	135	local_block_complete	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	166	global_size_is_84	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	169	global_metric_length	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	172	global_metric_complete	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	200	expansion_chain	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	208	composition_law	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	211	composition_law_alt	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	214	composition_law_axes	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	232	metric_determined_by_84	NOT-PORTED	tautology (P -> P): the hypothesis is the conclusion
+geometry-metric/EightyFourMetric.v	239	eighty_four_is_complete	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	244	eighty_four_is_minimal	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	267	three_axes	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EightyFourMetric.v	298	gauss_decomposition_total	NOT-PORTED	tautology: exists n, x = n
+geometry-metric/EightyFourMetric.v	308	MASTER_84	TABLE	TDLean.Geometry.CoqCover2.EightyFour.eighty_four_table (finite enumeration / literal arithmetic, decide)
+geometry-metric/EquatorGeometry.v	60	diagonals_orthogonal	PORTED	TDLean.Geometry.CoqCover7.EQ.diagonals_orthogonal (over R)
+geometry-metric/EquatorGeometry.v	74	diagonals_meet_at_origin	PORTED	TDLean.Geometry.CoqCover7.EQ.diagonals_meet_at_origin (over R)
+geometry-metric/EquatorGeometry.v	114	identity_diagonal_has_two_preimages	TABLE	TDLean.Geometry.CoqCover7.EQ.phase_table
+geometry-metric/EquatorGeometry.v	125	inverse_diagonal_has_two_preimages	TABLE	TDLean.Geometry.CoqCover7.EQ.phase_table
+geometry-metric/EquatorGeometry.v	141	I_is_inverse_zero	TABLE	TDLean.Geometry.CoqCover7.EQ.phase_table
+geometry-metric/EquatorGeometry.v	150	N_is_inverse_zero	TABLE	TDLean.Geometry.CoqCover7.EQ.phase_table
+geometry-metric/EquatorGeometry.v	159	zeros_on_two_diagonals	TABLE	TDLean.Geometry.CoqCover7.EQ.phase_table (Phase has only the two constructors)
+geometry-metric/EquatorGeometry.v	191	FS_on_equator_is_one_quarter	PORTED	TDLean.Geometry.CoqCover7.EQ.FS_on_equator_is_one_quarter (over R)
+geometry-metric/EquatorGeometry.v	243	square_semiprime_coord	PORTED	TDLean.Geometry.CoqCover7.EQ.square_semiprime_coord ("Semiprime" is any pair p, q >= 2; no primality)
+geometry-metric/EquatorGeometry.v	258	square_semiprimes_on_equator	PORTED	TDLean.Geometry.CoqCover7.EQ.square_semiprimes_on_equator (over R)
+geometry-metric/EquatorGeometry.v	270	FS_at_square_semiprime	PORTED	TDLean.Geometry.CoqCover7.EQ.FS_at_square_semiprime (over R)
+geometry-metric/EquatorGeometry.v	311	square_semiprime_height_zero	PORTED	TDLean.Geometry.CoqCover7.EQ.square_semiprime_height_zero (over R)
+geometry-metric/EquatorGeometry.v	327	general_semiprime_between_poles	PORTED	TDLean.Geometry.CoqCover7.EQ.general_semiprime_between_poles (over R)
+geometry-metric/EquatorGeometry.v	365	EQUATOR_GEOMETRY	PORTED	TDLean.Geometry.CoqCover7.EQ.EQUATOR_GEOMETRY (conjunction; nothing about semiprimes beyond p, q >= 2)
+geometry-metric/Flow.v	86	tower_depth_increasing	PORTED	TDLean.Geometry.CoqCover10.FL.tower_depth_increasing (over Q; tower n = 1/(n+1))
+geometry-metric/Flow.v	98	tower_below_disc	PORTED	TDLean.Geometry.CoqCover10.FL.tower_below_disc (over Q; tower n = 1/(n+1))
+geometry-metric/Flow.v	140	hopf_vf_vanishes_at_fixed_point	PORTED	TDLean.Geometry.CoqCover10.FL.hopf_vf_vanishes_at_fixed_point (over Q; tower n = 1/(n+1))
+geometry-metric/Flow.v	149	hopf_vf_positive_below	PORTED	TDLean.Geometry.CoqCover10.FL.hopf_vf_positive_below (over Q; tower n = 1/(n+1))
+geometry-metric/ForcedGeometryAtEachLevel.v	92	x_step_sub_unit_at_every_level	PORTED	TDLean.Geometry.CoqCover9.FG.x_step_sub_unit_at_every_level
+geometry-metric/ForcedGeometryAtEachLevel.v	99	y_step_is_unit	PORTED	TDLean.Geometry.CoqCover9.FG.y_step_is_unit
+geometry-metric/ForcedGeometryAtEachLevel.v	106	x_less_than_y_at_every_level	PORTED	TDLean.Geometry.CoqCover9.FG.x_less_than_y_at_every_level
+geometry-metric/ForcedGeometryAtEachLevel.v	130	bisector_of_0_90	TABLE	TDLean.Geometry.CoqCover9.FG.bisector_of_0_90 ((0 + 90) / 2 = 45 in N)
+geometry-metric/ForcedGeometryAtEachLevel.v	156	tower_geometry_forced	PORTED	TDLean.Geometry.CoqCover9.FG.tower_geometry_forced
+geometry-metric/ForcedGeometryAtEachLevel.v	182	same_shape_different_scale	PORTED	TDLean.Geometry.CoqCover9.FG.same_shape_different_scale
+geometry-metric/ForcedGeometryAtEachLevel.v	212	geometry_forced_at_every_level	PORTED	TDLean.Geometry.CoqCover9.FG.geometry_forced_at_every_level
+geometry-metric/Grid.v	28	color_eqb_refl	PORTED	TDLean.Geometry.CoqCover10.GR.color_eqb_refl
+geometry-metric/Grid.v	36	color_eqb_eq	PORTED	TDLean.Geometry.CoqCover10.GR.color_eqb_eq
+geometry-metric/InverseDistance.v	82	phase_gap_is_one	PORTED	TDLean.Geometry.CoqCover3.ID.phase_gap_is_one
+geometry-metric/InverseDistance.v	91	phase_gap_sq_is_one	PORTED	TDLean.Geometry.CoqCover3.ID.phase_gap_sq_is_one
+geometry-metric/InverseDistance.v	102	gap_sq_symmetric	PORTED	TDLean.Geometry.CoqCover3.ID.gap_sq_symmetric
+geometry-metric/InverseDistance.v	113	gap_sq_zero_iff_equal	PORTED	TDLean.Geometry.CoqCover3.ID.gap_sq_zero_iff_equal
+geometry-metric/InverseDistance.v	186	diff_sq_base	PORTED	TDLean.Geometry.CoqCover3.ID.diff_sq_base
+geometry-metric/InverseDistance.v	190	diff_sq_odd	PORTED	TDLean.Geometry.CoqCover3.ID.diff_sq_odd
+geometry-metric/InverseDistance.v	203	diff_sq_perfect_iff	PORTED	TDLean.Geometry.CoqCover3.ID.diff_sq_perfect_iff
+geometry-metric/InverseDistance.v	212	diff_sq_0_perfect	PORTED	TDLean.Geometry.CoqCover3.ID.diff_sq_0_perfect
+geometry-metric/InverseDistance.v	215	diff_sq_2_perfect	PORTED	TDLean.Geometry.CoqCover3.ID.diff_sq_2_perfect
+geometry-metric/InverseDistance.v	260	full_recovery	PORTED	TDLean.Geometry.CoqCover3.ID.full_recovery
+geometry-metric/InverseDistance.v	271	gap_sq_lossless	PORTED	TDLean.Geometry.CoqCover3.ID.gap_sq_lossless
+geometry-metric/InverseDistance.v	326	pythag_sum_formula	PORTED	TDLean.Geometry.CoqCover3.ID.pythag_sum_formula
+geometry-metric/InverseDistance.v	338	inv_pythag_eq_diff_sq	PORTED	TDLean.Geometry.CoqCover3.ID.inv_pythag_eq_diff_sq
+geometry-metric/InverseDistance.v	346	inverse_pythag_recovers_i	PORTED	TDLean.Geometry.CoqCover3.ID.inverse_pythag_recovers_i
+geometry-metric/InverseDistance.v	410	inverse_distance_closes_tower	PORTED	TDLean.Geometry.CoqCover3.ID.inverse_distance_closes_tower
+geometry-metric/InverseDistance.v	502	perp_distance_is_unit	PORTED	TDLean.Geometry.CoqCover3.ID.phase_gap_is_one (definitionally the same statement)
+geometry-metric/InverseDistance.v	509	equidistant_from_diagonal	PORTED	TDLean.Geometry.CoqCover3.ID.equidistant_from_diagonal
+geometry-metric/InverseDistance.v	518	gap_is_gaussian_unit	PORTED	TDLean.Geometry.CoqCover3.ID.phase_gap_sq_is_one (definitionally the same; "gaussian unit" is 1*1 = 1)
+geometry-metric/InverseDistance.v	525	INVERSE_DISTANCE_CLOSES_PVSNP	PORTED	TDLean.Geometry.CoqCover3.ID.INVERSE_DISTANCE_CLOSES_PVSNP (overclaim: (2i+1) - 2i = 1 and (g-1)/4 inverts 4i+1; no connection to P vs NP)
+geometry-metric/Manifold.v	84	transition_trivial	NOT-PORTED	vacuous: transition_is_identity is defined as depth_val d = depth_val d
+geometry-metric/Manifold.v	92	cocycle_condition	NOT-PORTED	vacuous: conclusion is depth_val d = depth_val d
+geometry-metric/Manifold.v	108	zero_le_zero	TABLE	TDLean.Geometry.CoqCover6.manifold_chart_bounds (rational literal comparisons, norm_num)
+geometry-metric/Manifold.v	109	quarter_pos	TABLE	TDLean.Geometry.CoqCover6.manifold_chart_bounds (rational literal comparisons, norm_num)
+geometry-metric/Manifold.v	110	zero_lt_quarter	TABLE	TDLean.Geometry.CoqCover6.manifold_chart_bounds (rational literal comparisons, norm_num)
+geometry-metric/Manifold.v	112	quarter_le	TABLE	TDLean.Geometry.CoqCover6.manifold_chart_bounds (rational literal comparisons, norm_num)
+geometry-metric/Manifold.v	113	third_pos'	TABLE	TDLean.Geometry.CoqCover6.manifold_chart_bounds (rational literal comparisons, norm_num)
+geometry-metric/Manifold.v	114	quarter_lt_third	TABLE	TDLean.Geometry.CoqCover6.manifold_chart_bounds (rational literal comparisons, norm_num)
+geometry-metric/Manifold.v	116	third_le	TABLE	TDLean.Geometry.CoqCover6.manifold_chart_bounds (rational literal comparisons, norm_num)
+geometry-metric/Manifold.v	117	half_pos'	TABLE	TDLean.Geometry.CoqCover6.manifold_chart_bounds (rational literal comparisons, norm_num)
+geometry-metric/Manifold.v	118	third_lt_half	TABLE	TDLean.Geometry.CoqCover6.manifold_chart_bounds (rational literal comparisons, norm_num)
+geometry-metric/Manifold.v	120	half_le	TABLE	TDLean.Geometry.CoqCover6.manifold_chart_bounds (rational literal comparisons, norm_num)
+geometry-metric/Manifold.v	121	one_pos'	TABLE	TDLean.Geometry.CoqCover6.manifold_chart_bounds (rational literal comparisons, norm_num)
+geometry-metric/Manifold.v	122	half_lt_one	TABLE	TDLean.Geometry.CoqCover6.manifold_chart_bounds (rational literal comparisons, norm_num)
+geometry-metric/Manifold.v	157	effect_zone_is_chart_membership	NOT-PORTED	restates the definition in_effect_zone d obs := depth_val obs <= depth_val d (packages/GHS/Triple.v)
+geometry-metric/Manifold.v	167	cause_zone_excludes_chart	NOT-PORTED	restates the definition in_cause_zone d obs := depth_val d < depth_val obs (packages/GHS/Triple.v)
+geometry-metric/Manifold.v	209	observer_is_coordinate	NOT-PORTED	reflexivity on the literal dimension field of tower_manifold (ms_dim = 1; the Triple argument is unused); the record's one real content, Axiom tower_covers, is proved in TDLean.Geometry.SymbolTables.tower_covers
+geometry-metric/ManifoldCompleteness.v	113	CLASSIFY_TOTAL	NOT-PORTED	tautology: exists t, classify d obs = t
+geometry-metric/ManifoldCompleteness.v	132	classify_cause_zone	PORTED	TDLean.Geometry.CoqCover9.MC.classify_cause_zone
+geometry-metric/ManifoldCompleteness.v	145	classify_effect_zone_not_cause	PORTED	TDLean.Geometry.CoqCover9.MC.classify_effect_zone_not_cause
+geometry-metric/ManifoldCompleteness.v	163	CLASSIFY_EXHAUSTIVE	PORTED	TDLean.Geometry.CoqCover9.MC.CLASSIFY_EXHAUSTIVE (enumeration of TrustLevel; stated for every observer depth instead of a Triple's)
+geometry-metric/ManifoldCompleteness.v	200	CAUZE_ZONE_IS_INFORMATIVE	COVERED	TDLean.Geometry.CoqCover9.MC.CAUZE_ZONE_IS_INFORMATIVE (from Spectral.EigenSystem.tower_step; vacuous beyond level 0, the kernel is empty from level 1: Millennium.TowerCollapse.tower_kernel_empty)
+geometry-metric/ManifoldCompleteness.v	221	TOWER_ASCENSION	COVERED	TDLean.Geometry.CoqCover9.MC.TOWER_ASCENSION (from Spectral.EigenSystem.tower_kernel_succ)
+geometry-metric/ManifoldCompleteness.v	252	LIMIT_EMPTY_KERNEL	COVERED	TDLean.Geometry.CoqCover9.MC.LIMIT_EMPTY_KERNEL (definitional: tower_limit has kernel _ := False; cf. Spectral.TowerConstruction.limit_is_fixed_point)
+geometry-metric/ManifoldCompleteness.v	261	LIMIT_SUBSUMES_ALL_LEVELS	COVERED	TDLean.Geometry.CoqCover9.MC.LIMIT_SUBSUMES_ALL_LEVELS (definition of tower_limit.domain)
+geometry-metric/PythagorasOnSymbolLengths.v	99	step_sub_unit	PORTED	TDLean.Geometry.CoqCover7.PS.step_sub_unit (N > M -> M < N)
+geometry-metric/PythagorasOnSymbolLengths.v	107	norm_symmetric	PORTED	TDLean.Geometry.CoqCover7.PS.norm_symmetric
+geometry-metric/PythagorasOnSymbolLengths.v	151	diag_self_comp_is_4	TABLE	TDLean.Geometry.CoqCover7.PS.symbol_lengths_table (literal arithmetic on 1..5, 13, 25; rfl)
+geometry-metric/PythagorasOnSymbolLengths.v	155	pythagoras_forces_ring_count	TABLE	TDLean.Geometry.CoqCover7.PS.symbol_lengths_table (literal arithmetic on 1..5, 13, 25; rfl)
+geometry-metric/PythagorasOnSymbolLengths.v	161	hypotenuse_uniquely_determined	PORTED	TDLean.Geometry.CoqCover7.PS.hypotenuse_uniquely_determined
+geometry-metric/PythagorasOnSymbolLengths.v	172	infer_all_from_two_counts	PORTED	TDLean.Geometry.CoqCover7.PS.infer_all_from_two_counts (literals plus irreducibility of 13)
+geometry-metric/PythagorasOnSymbolLengths.v	232	norm_1_1	TABLE	TDLean.Geometry.CoqCover7.PS.symbol_lengths_table (literal arithmetic on 1..5, 13, 25; rfl)
+geometry-metric/PythagorasOnSymbolLengths.v	236	norm_2_1	TABLE	TDLean.Geometry.CoqCover7.PS.symbol_lengths_table (literal arithmetic on 1..5, 13, 25; rfl)
+geometry-metric/PythagorasOnSymbolLengths.v	240	norm_3_2	TABLE	TDLean.Geometry.CoqCover7.PS.symbol_lengths_table (literal arithmetic on 1..5, 13, 25; rfl)
+geometry-metric/PythagorasOnSymbolLengths.v	244	norm_4_3	TABLE	TDLean.Geometry.CoqCover7.PS.symbol_lengths_table (literal arithmetic on 1..5, 13, 25; rfl)
+geometry-metric/PythagorasOnSymbolLengths.v	247	norm_4_3_perfect_sq	TABLE	TDLean.Geometry.CoqCover7.PS.symbol_lengths_table (literal arithmetic on 1..5, 13, 25; rfl)
+geometry-metric/PythagorasOnSymbolLengths.v	251	three_four_five_from_counts	TABLE	TDLean.Geometry.CoqCover7.PS.symbol_lengths_table (literal arithmetic on 1..5, 13, 25; rfl)
+geometry-metric/PythagorasOnSymbolLengths.v	286	pyth_c_is_gauss_norm	PORTED	TDLean.Geometry.CoqCover7.PS.pyth_c_is_gauss_norm (definitional)
+geometry-metric/PythagorasOnSymbolLengths.v	302	triple_345_from_m2_n1	TABLE	TDLean.Geometry.CoqCover7.PS.symbol_lengths_table (literal arithmetic on 1..5, 13, 25; rfl)
+geometry-metric/PythagorasOnSymbolLengths.v	310	triple_345_is_symbol_inference	TABLE	TDLean.Geometry.CoqCover7.PS.symbol_lengths_table (literal arithmetic on 1..5, 13, 25; rfl)
+geometry-metric/PythagoreanTriangle.v	82	sum_relation	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	115	diag_ops_is_four	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	121	double_diag_is_four	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	127	succ_prim_is_four	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	131	fourth_number_unique	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	154	pythagorean_3_4_5	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	158	pythagorean_axis_counts	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	165	pythagorean_from_diagonal	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	172	pythagorean_from_double_diag	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	190	gcd_3_4	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	191	gcd_4_5	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	192	gcd_3_5	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	194	triple_345_primitive	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	248	area_is_c45_times_c90	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	252	area_doubled_is_12	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	255	area_is_6	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	258	area_equals_primorial	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	263	area_is_factorial_of_primitives	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/PythagoreanTriangle.v	268	six_is_perfect	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (overclaim: states 1+2+3 = 6 and 6 = 1*2*3, nothing about divisors)
+geometry-metric/PythagoreanTriangle.v	294	first_natural_pythagorean_triangle	TABLE	TDLean.Geometry.CoqCover3.PT.pythagorean_triangle_table (literal arithmetic on 2,3,4,5,6, decide)
+geometry-metric/QuotientRemainderGeometry.v	71	reconstruct_dividend	PORTED	TDLean.Geometry.CoqCover9.QR.reconstruct_dividend
+geometry-metric/QuotientRemainderGeometry.v	80	remainder_bounded	PORTED	TDLean.Geometry.CoqCover9.QR.remainder_bounded
+geometry-metric/QuotientRemainderGeometry.v	105	perpendicular_decomposition	PORTED	TDLean.Geometry.CoqCover9.QR.reconstruct_dividend (same statement: (a/b)*b + a mod b = a)
+geometry-metric/QuotientRemainderGeometry.v	114	horizontal_is_multiple	PORTED	TDLean.Geometry.CoqCover9.QR.horizontal_is_multiple
+geometry-metric/QuotientRemainderGeometry.v	121	vertical_below_b	PORTED	TDLean.Geometry.CoqCover9.QR.remainder_bounded (same statement: a mod b < b)
+geometry-metric/QuotientRemainderGeometry.v	138	exact_iff_zero_remainder	PORTED	TDLean.Geometry.CoqCover9.QR.exact_iff_zero_remainder
+geometry-metric/QuotientRemainderGeometry.v	221	gaussian_division_complete	PORTED	TDLean.Geometry.CoqCover9.QR.gaussian_division_complete
+geometry-metric/SDF.v	98	block_inline_partition	PORTED	TDLean.Geometry.CoqCover1.block_inline_partition (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	105	document_is_block	PORTED	TDLean.Geometry.CoqCover1.document_is_block (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	109	unknown_not_block	PORTED	TDLean.Geometry.CoqCover1.unknown_not_block (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	133	fallback_nonempty	PORTED	TDLean.Geometry.CoqCover1.fallback_nonempty (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	182	identical_nodes_same_hash	PORTED	TDLean.Geometry.CoqCover1.identical_nodes_same_hash (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	204	different_content_different_hash	PORTED	TDLean.Geometry.CoqCover1.different_content_different_hash (Admitted in Rocq; as stated, children may differ, it is independent of the file's hash axioms: counter-model TDLean.Geometry.CoqCover1.different_content_different_hash_independent; ported with the missing hypothesis node_children n1 = node_children n2)
+geometry-metric/SDF.v	219	child_change_changes_parent	PORTED	TDLean.Geometry.CoqCover1.child_change_changes_parent (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	234	doc_hash_is_root_hash	PORTED	TDLean.Geometry.CoqCover1.doc_hash_is_root_hash (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	270	chain_extends_refl	PORTED	TDLean.Geometry.CoqCover1.chain_extends_refl (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	277	chain_extends_trans	PORTED	TDLean.Geometry.CoqCover1.chain_extends_trans (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	289	step_persists	PORTED	TDLean.Geometry.CoqCover1.step_persists (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	304	append_step_longer	PORTED	TDLean.Geometry.CoqCover1.append_step_longer (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	328	empty_chain_nonincreasing	PORTED	TDLean.Geometry.CoqCover1.empty_chain_nonincreasing (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	333	singleton_nonincreasing	PORTED	TDLean.Geometry.CoqCover1.singleton_nonincreasing (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	343	append_nonincreases_fidelity	PORTED	TDLean.Geometry.CoqCover1.append_nonincreases_fidelity (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	380	empty_diff_clean	PORTED	TDLean.Geometry.CoqCover1.empty_diff_clean (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	392	clean_no_nodes	PORTED	TDLean.Geometry.CoqCover1.clean_no_nodes (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	422	union_merge_complete	PORTED	TDLean.Geometry.CoqCover1.union_merge_complete (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	432	merge_idempotent	PORTED	TDLean.Geometry.CoqCover1.merge_idempotent (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	444	ancestor_preserved	PORTED	TDLean.Geometry.CoqCover1.ancestor_preserved (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	459	modified_records_prev	PORTED	TDLean.Geometry.CoqCover1.modified_records_prev (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	477	fallback_total	PORTED	TDLean.Geometry.CoqCover1.fallback_total (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	484	unknown_fallback_span	PORTED	TDLean.Geometry.CoqCover1.unknown_fallback_span (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	489	document_fallback_main	PORTED	TDLean.Geometry.CoqCover1.document_fallback_main (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	502	all_nodes_html_compatible	PORTED	TDLean.Geometry.CoqCover1.all_nodes_html_compatible (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	521	known_sublist	PORTED	TDLean.Geometry.CoqCover1.known_sublist (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	530	no_unknown_after_filter	PORTED	TDLean.Geometry.CoqCover1.no_unknown_after_filter (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	566	min_wire_length	PORTED	TDLean.Geometry.CoqCover1.min_wire_length (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	583	roundtrip_is_identity	PORTED	TDLean.Geometry.CoqCover1.roundtrip_is_identity (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	604	encode_min_length	PORTED	TDLean.Geometry.CoqCover1.encode_min_length (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	618	fidelity_upper_bound	PORTED	TDLean.Geometry.CoqCover1.fidelity_upper_bound (restates its hypothesis)
+geometry-metric/SDF.v	624	fidelity_lower_bound	PORTED	TDLean.Geometry.CoqCover1.fidelity_lower_bound (0 <= f, trivial)
+geometry-metric/SDF.v	631	min_fidelity_bounded	PORTED	TDLean.Geometry.CoqCover1.min_fidelity_bounded (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	651	ownership_bounded	PORTED	TDLean.Geometry.CoqCover1.ownership_bounded (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	669	signed_higher_ownership	PORTED	TDLean.Geometry.CoqCover1.signed_higher_ownership (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	685	no_trackers_unchanged	PORTED	TDLean.Geometry.CoqCover1.no_trackers_unchanged (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	692	more_trackers_lower_ownership	PORTED	TDLean.Geometry.CoqCover1.more_trackers_lower_ownership (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	705	conversion_monotone_fidelity	PORTED	TDLean.Geometry.CoqCover1.conversion_monotone_fidelity (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	736	SDF_INVARIANTS	PORTED	TDLean.Geometry.CoqCover1.SDF_INVARIANTS (master conjunction; item 2 "hash determinism" is x = x)
+geometry-metric/SDF.v	803	doc_root_block	COVERED	duplicate of SDF.v:document_is_block; TDLean.Geometry.CoqCover1.document_is_block (ORACLE lists both)
+geometry-metric/SDF.v	808	signing_improves_score	PORTED	TDLean.Geometry.CoqCover1.signing_improves_score (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	815	chain_nonneg_length	PORTED	TDLean.Geometry.CoqCover1.chain_nonneg_length (length >= 0, trivial)
+geometry-metric/SDF.v	822	append_strict_grow	PORTED	TDLean.Geometry.CoqCover1.append_strict_grow (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	829	step_permanent	PORTED	TDLean.Geometry.CoqCover1.step_permanent (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	836	unknown_always_renderable	PORTED	TDLean.Geometry.CoqCover1.unknown_always_renderable (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	841	zero_fidelity_score	PORTED	TDLean.Geometry.CoqCover1.zero_fidelity_score (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/SDF.v	848	max_fidelity_contribution	PORTED	TDLean.Geometry.CoqCover1.max_fidelity_contribution (verbatim port; Parameters/Axioms as arguments/hypotheses)
+geometry-metric/Section.v	115	located_well_defined	NOT-PORTED	tautology: conclusion is sv_fiber x = sv_fiber x (hypotheses unused)
+geometry-metric/Section.v	210	one_dim_no_holonomy	NOT-PORTED	vacuous: conclusion is True
+geometry-metric/TowerGrid.v	66	compose_assoc	PORTED	TDLean.Geometry.CoqCover5.compose_assoc (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	75	compose_id_right	PORTED	TDLean.Geometry.CoqCover5.compose_id_right (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	110	level0_separation	PORTED	TDLean.Geometry.CoqCover5.level0_separation (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	379	level0_in_level1	PORTED	TDLean.Geometry.CoqCover5.level0_in_level1 (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	386	level1_in_level2	PORTED	TDLean.Geometry.CoqCover5.level1_in_level2 (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	392	level2_in_level3	PORTED	TDLean.Geometry.CoqCover5.level2_in_level3 (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	399	domain_monotone_chain	PORTED	TDLean.Geometry.CoqCover5.domain_monotone_chain (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	422	vanishing_unit_0_1	PORTED	TDLean.Geometry.CoqCover5.vanishing_unit_0_1 (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	444	vanishing_unit_1_2	PORTED	TDLean.Geometry.CoqCover5.vanishing_unit_1_2 (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	453	vanishing_unit_1_2_cond	PORTED	TDLean.Geometry.CoqCover5.vanishing_unit_1_2_cond (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	463	vanishing_unit_2_3	PORTED	TDLean.Geometry.CoqCover5.vanishing_unit_2_3 (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	592	level3_in_level4	PORTED	TDLean.Geometry.CoqCover5.level3_in_level4 (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	599	domain_monotone_chain_4	PORTED	TDLean.Geometry.CoqCover5.domain_monotone_chain_4 (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	611	vanishing_unit_3_4	PORTED	TDLean.Geometry.CoqCover5.vanishing_unit_3_4 (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	636	godelian_one_unreachable_at_4	NOT-PORTED	Admitted; "exists t, True /\ ~ level4 t" (GodelianOne_transforms is fun _ => True); its truth depends on the uninterpreted Parameters/Axioms (extract_components, place_component, spread_color, ...): not decided
+geometry-metric/TowerGrid.v	651	tower_strictly_ascending	NOT-PORTED	Admitted; first two conjuncts proved (TDLean.Geometry.CoqCover5.tower_L1_not_L0, TDLean.Geometry.CoqCover5.tower_L2_not_L1, the latter with a new witness: Rocq's for_each_object id 1 1 is the identity when extract_components = []); the last two depend on the uninterpreted Parameters: not decided
+geometry-metric/TowerGrid.v	750	tower_step_gap_monotone	PORTED	TDLean.Geometry.CoqCover5.tower_step_gap_monotone (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	759	tower_step_gap_empty	PORTED	TDLean.Geometry.CoqCover5.tower_step_gap_empty (Parameters/Axioms as fields of Params)
+geometry-metric/TowerGrid.v	782	ghs_loop_terminates	PORTED	TDLean.Geometry.CoqCover5.ghs_loop_terminates (Parameters/Axioms as fields of Params)
+geometry-metric/Zone.v	73	observer_disjoint_cause	PORTED	TDLean.Geometry.CoqCover10.ZN.observer_disjoint_cause (projection of the record axiom ax2_boundary)
+geometry-metric/Zone.v	80	observer_disjoint_effect	PORTED	TDLean.Geometry.CoqCover10.ZN.observer_disjoint_effect (projection of the record axiom ax2_boundary)
+geometry-metric/hilbert_space_filling.v	26	tower_limit_is_hilbert_complete	COVERED	TDLean.Geometry.CoqCover10.HS.tower_limit_is_hilbert_complete (definitional: tower_limit has kernel _ := False; overclaim, no Hilbert space)
+geometry-metric/hilbert_space_filling.v	37	dirac_step_absorbs_null_space	PORTED	TDLean.Geometry.CoqCover10.HS.dirac_step_absorbs_null_space ("Hilbert complete" is defined as "empty kernel"; no Hilbert space occurs)
+geometry-metric/hilbert_space_filling.v	60	spectral_gap_is_one	PORTED	TDLean.Geometry.CoqCover10.HS.spectral_gap_is_one ("Hilbert complete" is defined as "empty kernel"; no Hilbert space occurs)
+geometry-metric/hilbert_space_filling.v	80	domain_minus_kernel_is_basis	PORTED	TDLean.Geometry.CoqCover10.HS.domain_minus_kernel_is_basis ("Hilbert complete" is defined as "empty kernel"; no Hilbert space occurs)
+geometry-metric/hilbert_space_filling.v	98	ML_IS_HILBERT_COMPLETION	PORTED	TDLean.Geometry.CoqCover10.HS.ML_IS_HILBERT_COMPLETION (overclaim: conjunction of definitional facts about the FormalSystem tower; no Hilbert space or completion)
+geometry-metric/metricpole.v	64	metric_determines_pole	TABLE	TDLean.Geometry.CoqCover8.metricpole_table (3x3 table entries, decide)
+geometry-metric/metricpole.v	71	pole_is_self_confirming	TABLE	TDLean.Geometry.CoqCover8.metricpole_table (3x3 table entries, decide)
+geometry-metric/metricpole.v	76	same_phase_metric_is_equator	TABLE	TDLean.Geometry.CoqCover8.metricpole_table (3x3 table entries, decide)
+geometry-metric/metricpole.v	115	pole_absorbs_not_attracts	TABLE	TDLean.Geometry.CoqCover8.metricpole_table (3x3 table entries, decide)
+geometry-metric/metricpole.v	120	surface_not_yet_attractor	TABLE	TDLean.Geometry.CoqCover8.metricpole_table (3x3 table entries, decide)
+geometry-metric/metricpole.v	127	tensor_determines_attractor	FALSE	TDLean.Geometry.CoqCover8.tensor_determines_attractor_false (Admitted; tensor_step I_s = N_s, not I_s; true version TDLean.Geometry.CoqCover8.tensor_step_true)
+geometry-metric/metricpole.v	173	no_interior	TABLE	TDLean.Geometry.CoqCover8.metricpole_table (3x3 table entries, decide)
+geometry-metric/metricpole.v	182	pole_on_sphere_not_interior	TABLE	TDLean.Geometry.CoqCover8.metricpole_table (3x3 table entries, decide)
+geometry-metric/metricpole.v	188	pole_metric_characterization	TABLE	TDLean.Geometry.CoqCover8.metricpole_table (3x3 table entries, decide)
+geometry-metric/metricpole.v	213	complete_sphere_structure	FALSE	TDLean.Geometry.CoqCover8.complete_sphere_structure_false (Admitted; same false conjunct tensor_step I_s = I_s)
+geometry-metric/metricpole.v	226	MetricPoleAttractorTheorem	FALSE	TDLean.Geometry.CoqCover8.MetricPoleAttractorTheorem_false (Admitted; same false conjunct; is_attractor I_s is false)
+geometry-metric/metricwalk.v	47	two_fields_distinct	TABLE	TDLean.Geometry.CoqCover10.metricwalk_table (entries of the SymbolTables.fieldOp table)
+geometry-metric/metricwalk.v	59	witness1_is_mobile	TABLE	TDLean.Geometry.CoqCover10.metricwalk_table (entries of the SymbolTables.fieldOp table)
+geometry-metric/metricwalk.v	63	witness2_is_stable	TABLE	TDLean.Geometry.CoqCover10.metricwalk_table (entries of the SymbolTables.fieldOp table)
+geometry-metric/metricwalk.v	73	walk_lands_on_witness2	TABLE	TDLean.Geometry.CoqCover10.metricwalk_table (entries of the SymbolTables.fieldOp table)
+geometry-metric/metricwalk.v	112	METRIC_WALK	TABLE	TDLean.Geometry.CoqCover10.metricwalk_table (entries of the SymbolTables.fieldOp table)
+geometry-metric/set_metric.v	36	metric_base_gt_1	PORTED	TDLean.Geometry.CoqCover6.metric_base_gt_1
+geometry-metric/set_metric.v	40	metric_unit_positive	COVERED	TDLean.Geometry.CoqCover6.metric_unit_positive (from TDLean.Geometry.SetMetric.metricUnit_pos)
+geometry-metric/set_metric.v	48	metric_unit_is_information_distance	PORTED	TDLean.Geometry.CoqCover6.metric_unit_is_information_distance
+geometry-metric/set_metric.v	107	log32_pos1	PORTED	TDLean.Geometry.CoqCover6.log32_pos1
+geometry-metric/set_metric.v	114	log32_pos5_positive	PORTED	TDLean.Geometry.CoqCover6.log32_pos5_positive
+geometry-metric/set_metric.v	123	diagonal_distance_eq	PORTED	TDLean.Geometry.CoqCover6.diagonal_distance_eq
+geometry-metric/set_metric.v	135	diagonal_positive_diameter	PORTED	TDLean.Geometry.CoqCover6.diagonal_positive_diameter
+geometry-metric/set_metric.v	150	exp2_pos	PORTED	TDLean.Geometry.CoqCover6.exp2_pos
+geometry-metric/set_metric.v	156	exp2_pos_nat	COVERED	duplicate of set_metric.v:exp2_pos; TDLean.Geometry.CoqCover6.exp2_pos
+geometry-metric/set_metric.v	166	pow2_exp2_pos	PORTED	TDLean.Geometry.CoqCover6.pow2_exp2_pos
+geometry-metric/set_metric.v	179	fermat_gt_1	PORTED	TDLean.Geometry.CoqCover6.fermat_gt_1
+geometry-metric/set_metric.v	188	fermat_pos	PORTED	TDLean.Geometry.CoqCover6.fermat_pos
+geometry-metric/set_metric.v	192	fermat_log32_pos	PORTED	TDLean.Geometry.CoqCover6.fermat_log32_pos
+geometry-metric/set_metric.v	201	fermat_real_increasing	PORTED	TDLean.Geometry.CoqCover6.fermat_real_increasing
+geometry-metric/set_metric.v	215	fermat_distance_increasing	PORTED	TDLean.Geometry.CoqCover6.fermat_distance_increasing
+geometry-metric/set_metric.v	252	metric_is_perfect_fifth	PORTED	TDLean.Geometry.CoqCover6.metric_base_gt_1 (second conjunct; reflexivity on metric_base := 3/2)
+geometry-metric/three_rays_unit_metric.v	51	rays_distinct	TABLE	TDLean.Geometry.CoqCover10.TR.three_rays_table (3x3 table entries; not the Gram matrix of the rays, see TDLean.Geometry.Euclid.three_rays_gram)
+geometry-metric/three_rays_unit_metric.v	56	unit_is_invariant	TABLE	TDLean.Geometry.CoqCover10.TR.three_rays_table (3x3 table entries; not the Gram matrix of the rays, see TDLean.Geometry.Euclid.three_rays_gram)
+geometry-metric/three_rays_unit_metric.v	90	g_sym	TABLE	TDLean.Geometry.CoqCover10.TR.three_rays_table (3x3 table entries; not the Gram matrix of the rays, see TDLean.Geometry.Euclid.three_rays_gram)
+geometry-metric/three_rays_unit_metric.v	95	g_diagonal	TABLE	TDLean.Geometry.CoqCover10.TR.three_rays_table (3x3 table entries; not the Gram matrix of the rays, see TDLean.Geometry.Euclid.three_rays_gram)
+geometry-metric/three_rays_unit_metric.v	116	gaussian_mediates	TABLE	TDLean.Geometry.CoqCover10.TR.three_rays_table (3x3 table entries; not the Gram matrix of the rays, see TDLean.Geometry.Euclid.three_rays_gram)
+geometry-metric/triadic_euclidean_geometry.v	149	classical_dist_i_phase	PORTED	TDLean.Geometry.CoqCover4.classical_dist_i_phase (arbitrary carrier and operations; no axioms needed)
+geometry-metric/triadic_euclidean_geometry.v	162	mirror_dist_i_phase	PORTED	TDLean.Geometry.CoqCover4.mirror_dist_i_phase (arbitrary carrier and operations; no axioms needed)
+geometry-metric/triadic_euclidean_geometry.v	175	cross_phase_dist_omega	PORTED	TDLean.Geometry.CoqCover4.cross_phase_dist_omega (arbitrary carrier and operations; no axioms needed)
+geometry-metric/triadic_euclidean_geometry.v	186	tdist_sym	PORTED	TDLean.Geometry.CoqCover4.tdist_sym (Admitted in Rocq; proved for every commutative ring; independent of the file's axioms: TDLean.Geometry.CoqCover4.tdist_sym_independent)
+geometry-metric/triadic_euclidean_geometry.v	191	dist_to_omega	PORTED	TDLean.Geometry.CoqCover4.dist_to_omega (arbitrary carrier and operations; no axioms needed)
+geometry-metric/triadic_euclidean_geometry.v	243	omega_on_every_omega_line	PORTED	TDLean.Geometry.CoqCover4.omega_on_every_omega_line (arbitrary carrier and operations; no axioms needed)
+geometry-metric/triadic_euclidean_geometry.v	304	cross_plane_angle_dual	PORTED	TDLean.Geometry.CoqCover4.cross_plane_angle_dual (arbitrary carrier and operations; no axioms needed)
+geometry-metric/triadic_euclidean_geometry.v	314	dual_angle_flat	TABLE	TDLean.Geometry.CoqCover4.dual_angle_both (literal pair (0, 90))
+geometry-metric/triadic_euclidean_geometry.v	318	dual_angle_ortho	TABLE	TDLean.Geometry.CoqCover4.dual_angle_both (literal pair (0, 90))
+geometry-metric/triadic_euclidean_geometry.v	322	dual_angle_both	TABLE	TDLean.Geometry.CoqCover4.dual_angle_both (literal pair (0, 90))
+geometry-metric/triadic_euclidean_geometry.v	364	cross_plane_never_parallel	PORTED	TDLean.Geometry.CoqCover4.cross_plane_never_parallel (arbitrary carrier and operations; no axioms needed)
+geometry-metric/triadic_euclidean_geometry.v	445	fundamental_tri_is_dual	PORTED	TDLean.Geometry.CoqCover4.fundamental_tri_is_dual (name says "dual", the statement says OmegaTriangle)
+geometry-metric/triadic_euclidean_geometry.v	453	fundamental_tri_omega_sides	PORTED	TDLean.Geometry.CoqCover4.fundamental_tri_omega_sides (arbitrary carrier and operations; no axioms needed)
+geometry-metric/triadic_euclidean_geometry.v	497	E4_all_interplane_angles_equal	PORTED	TDLean.Geometry.CoqCover4.E4_all_interplane_angles_equal (arbitrary carrier and operations; no axioms needed)
+geometry-metric/triadic_euclidean_geometry.v	545	omega_circle_universal	PORTED	TDLean.Geometry.CoqCover4.omega_circle_universal (arbitrary carrier and operations; no axioms needed)
+geometry-metric/triadic_euclidean_geometry.v	555	all_points_on_omega_circle	PORTED	TDLean.Geometry.CoqCover4.all_points_on_omega_circle (arbitrary carrier and operations; no axioms needed)
+geometry-metric/triadic_euclidean_geometry.v	591	phase_flip_involutive	PORTED	TDLean.Geometry.CoqCover4.phase_flip_involutive (arbitrary carrier and operations; no axioms needed)
+geometry-metric/triadic_euclidean_geometry.v	603	phase_flip_preserves_dist	PORTED	TDLean.Geometry.CoqCover4.phase_flip_preserves_dist (arbitrary carrier and operations; no axioms needed)
+geometry-metric/triadic_euclidean_geometry.v	622	origins_phi_congruent	PORTED	TDLean.Geometry.CoqCover4.origins_phi_congruent (arbitrary carrier and operations; no axioms needed)
+geometry-metric/triadic_geometry.v	25	symbol_eq_dec	PORTED	TDLean.Geometry.CoqCover8.symbolEqDec (decidable equality of Sym3)
+geometry-metric/triadic_geometry.v	60	A2_self_inverse	NOT-PORTED	restated definition: inv is defined as the identity (inv s := s), so this is s = s
+geometry-metric/triadic_geometry.v	66	A3_self_infinity	NOT-PORTED	restated definition: lim is defined as the identity (lim s := s), so this is s = s
+geometry-metric/triadic_geometry.v	93	angle_is_zero	TABLE	TDLean.Geometry.CoqCover8.angle_table (angle is the constant pair (0, 90))
+geometry-metric/triadic_geometry.v	100	angle_is_ninety	TABLE	TDLean.Geometry.CoqCover8.angle_table (angle is the constant pair (0, 90))
+geometry-metric/triadic_geometry.v	107	angle_is_dual	TABLE	TDLean.Geometry.CoqCover8.angle_table (angle is the constant pair (0, 90))
+geometry-metric/triadic_geometry.v	116	angle_self_dual	TABLE	TDLean.Geometry.CoqCover8.angle_table (angle is the constant pair (0, 90))
+geometry-metric/triadic_geometry.v	126	angle_symmetric	TABLE	TDLean.Geometry.CoqCover8.angle_table (angle is the constant pair (0, 90))
+geometry-metric/triadic_geometry.v	139	triadic_triangle	TABLE	TDLean.Geometry.CoqCover8.angle_table (angle is the constant pair (0, 90))
+geometry-metric/triadic_geometry.v	152	op_closed	NOT-PORTED	tautology: exists c, op a b = c
+geometry-metric/triadic_geometry.v	158	all_axioms	FALSE	TDLean.Geometry.CoqCover8.all_axioms_false (contains the false A1: op Inverse Inverse = Identity; true version TDLean.Geometry.SymbolTables.A1_self_identity_iff)

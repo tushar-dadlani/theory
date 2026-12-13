@@ -997,6 +997,18 @@ The 522 unnamed results of `category-topos` and `packages` (method §3.15), one 
 
 False and refuted: `SELF_REFERENTIAL_TOPOS_ALGEBRA`, `meet_join_absorption`, `FORMAL_CATEGORY_IS_FORMAL_SYSTEM`, `no_off_axis_zeros` (Aborted in Coq), `snark_hides_signers`, `snark_stronger_anonymity`. An explicit model satisfying all four crypto axioms shows eight Admitted binding/signature lemmas in `packages/DIM` are underivable (recorded NOT-PORTED). `Limit2.v`'s towers meet at three points, not two; `SelfReferentialTopos`'s `heyting` is no lattice operation (it is ({1,−1,0},×)); the NIF "universal functor" table is commutative despite `table_not_commutative`; `sol_check_total` (Admitted) is proved and `Axiom kernel_monotone` is provable; the DIM bridge axiom forces Float32 = Float64.
 
+### 3.20 Unnamed Coq results, wave 6: geometry-metric, complexity-sat, millennium-problems
+
+The 679 unnamed results of these three directories (method §3.15), one row each in `docs/migration/dispositions/<dir>.tsv`; write-up `docs/migration/wave_unnamed_geometry_complexity_millennium.md`. Lean: `{Millennium/CoqCover1-3, Complexity/CoqCover1-4, Geometry/CoqCover1-10}`, 292 guards in `Audit/{Millennium,Complexity,Geometry}Cover*` (L1; 91 axiom-free).
+
+| directory | COVERED | TABLE | PORTED | FALSE | NOT-PORTED | total |
+|---|---|---|---|---|---|---|
+| millennium-problems | 4 | 51 | 100 | 1 | 23 | 179 |
+| complexity-sat | 19 | 41 | 119 | 3 | 2 | 184 |
+| geometry-metric | 9 | 117 | 171 | 4 | 15 | 316 |
+
+No result in these directories is about a Millennium problem or about P vs NP: "BSD" in `BirchSD.v` is `A ↔ A`, `HODGE_CONJECTURE`/`POINCARE_CONJECTURE` are definitional, `RIEMANN_HYPOTHESIS_EULER` contains no ζ, "P≠NP" in `PvsNP_BothAxes.v` is `False = False`, "P=NP" in `PaperProof_PNP.v` is `n = n`, `PNPBoundary.v`'s own `P_equals_NP` is provable, `INVERSE_DISTANCE_CLOSES_PVSNP` is `(2i+1) − 2i = 1`. False and refuted: `NS_no_blowup_from_sobolev` (Admitted), `ThreeSAT_InverseConstruction`'s `construct_satisfies_clause`, `kernel_in_domain` and master `PvsNP_3SAT_construct_closed` (via `x₀ ∧ ¬x₀`), `triadic_geometry.all_axioms`, and `metricpole`'s `tensor_determines_attractor`, `complete_sphere_structure`, `MetricPoleAttractorTheorem`. `tdist_sym` is independent of its six axioms (ℤ with `Ropp := 0`) and true over every commutative ring; `RH_in_framework` and `YangMills_MassGap` restate axioms whose independence is proved. Not formalised: that `SDF.v`'s "SHA-256" injectivity axioms fail for truncated hashes (stated in prose; Lean takes them as hypotheses, which have a model).
+
 ## 4. Complete structure vs curated bundle
 
 Kept from the Coq LEDGER's third axis, in spirit: a theorem of the form
