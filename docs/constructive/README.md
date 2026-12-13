@@ -1,0 +1,364 @@
+# Where `Classical.choice` is in TDLean, and what removing it would cost
+
+Triage made 2026-12-13 from the axiom guards in `lean/TDLean/Audit/**`. Read-only: no Lean source
+was changed. Files:
+
+| File | What it is |
+|---|---|
+| `docs/constructive/classical_triage.tsv` | one row per guarded declaration whose recorded axioms include `Classical.choice` (3,923 rows) |
+| `lean/scripts/ClassicalTriage.lean` | Lean meta program: dependency closure, classical entry points (compiled, not part of the build) |
+| `lean/scripts/classical_triage.py` | `collect` (guards → inputs) and `classify` (tool output → TSV + tables) |
+
+TSV columns: `decl`, `source_file` (with line), `guard_file`, `group` (A/B/C), `subgroup`, `area`,
+`entry_points` (the first 8 of the decl's entry points, statement-level ones first, then `… (+n)`),
+`note`.
+
+## Method
+
+1. **Headlines.** `collect` reads every `/-- info: '<decl>' depends on axioms: [...] -/` +
+   `#print axioms` guard and keeps those listing `Classical.choice`. The qualified name comes from
+   the info text, because 11 guards print a name relative to the namespace. Result: 3,926 guards,
+   **3,923 distinct declarations, 284 guard files**. That is more than the ~1,100 expected; the
+   area table below shows where they are.
+2. **Entry points.** `ClassicalTriage.lean` walks each headline's dependency closure the way
+   `#print axioms` (`Lean.CollectAxioms`) does. That means type and value; for an inductive, also
+   its constructors' types; a constructor or recursor depends on its inductive. It reports:
+   - **gateways**: non-TDLean constants that use choice and that some TDLean constant in the
+     closure references directly (the same definition as `scripts/ChoiceGateways.lean`);
+   - **T**: the subset reached from the statement (type) alone;
+   - **direct `Classical.*` references** inside TDLean constants.
+
+   A `SCAN` pass lists every TDLean definition that refers directly to an undecidable test or
+   choice operator (`Real.decidableLT`, `limUnder`, `Classical.choose`, ...).
+
+   *Caveat on the older tool:* `ChoiceGateways.lean` follows only type and value. An inductive's
+   type is just a sort, so it sees mathlib's `Real` as choice-free (choice enters through
+   `Real.ofCauchy`). It therefore under-reports statement-level choice.
+3. **Groups.** Mechanical rules in `classical_triage.py` (first match wins), plus 14 manual
+   overrides:
+   - **C, inherently classical statement.** The statement itself reaches a choice operator or an
+     undecidable test.
+     - **C-piecewise:** an `if` on a real or complex comparison inside a definition the statement
+       uses.
+     - **C-choiceop:** `Classical.choose`, `Exists.choose`, `limUnder`.
+     - **C-card:** `Set.ncard`.
+     - **C-logical:** found by reading; the logical form needs LEM, DNE or LPO.
+   - **B, analysis.** The statement or the proof reaches mathlib's ℝ/ℂ/analysis.
+     - **B-stmt:** the statement uses ℝ/ℂ beyond basic arithmetic.
+     - **B-arith:** the statement uses ℝ/ℂ only through their basic instances (no exp, log, norm,
+       limit or integral).
+     - **B-proof:** only the proof is analytic.
+     - **B-bridge:** the declaration lives in a `TDLean/Audit` bridge module.
+
+     The `Int.instNormedCommRing` instance path does not count as analysis.
+   - **A, incidental.** Choice enters through library lemmas, instances or tactics.
+     - **A-proof:** only the proof brings it in.
+     - **A-stmt:** the statement mentions a choice-dependent discrete library definition: core
+       `ℚ`, derived `Fintype`, `ZMod p` as a field, `Nat.minFac`, elliptic-curve points over ℚ.
+4. **Runs.** All runs used the capped `systemd-run` wrapper (command under *Reproduce*).
+   - The closures of the BSD/RVZ audit headlines are large: 20–300 s each. The 876 Audit/RVZ
+     headlines took two parallel runs of about 25 min each, at a peak of 6.6 GB each.
+   - The rest took about 30 min.
+   - The SCAN took 9 min.
+
+## Counts
+
+**By group (3,923):**
+
+| Group | Count | Subgroups |
+|---|---|---|
+| A, incidental | 746 | A-proof 471, A-stmt 275 |
+| B, analysis | 2,248 | B-stmt 1,151, B-bridge 868, B-arith 219, B-proof 10 |
+| C, classical statement | 929 | C-piecewise 649, C-piecewise+choiceop 246, C-logical 14, C-card 12, C-choiceop 4, C-piecewise+card 4 |
+
+**By area:**
+
+| Area | Total | A | B | C |
+|---|---|---|---|---|
+| Spectral | 1,862 | 112 | 831 | 919 |
+| Millennium (Audit: BSD/RVZ/YM/Millennium bridges) | 839 | 18 | 821 | 0 |
+| Millennium | 185 | 86 | 99 | 0 |
+| Symbols | 148 | 83 | 65 | 0 |
+| NumberTheory | 139 | 60 | 78 | 1 |
+| Foundations | 117 | 27 | 89 | 1 |
+| ARC | 106 | 103 | 3 | 0 |
+| Geometry | 86 | 36 | 50 | 0 |
+| AIML | 85 | 45 | 40 | 0 |
+| Biology | 56 | 55 | 1 | 0 |
+| Synthesis | 55 | 13 | 41 | 1 |
+| Spectral (Audit: Cx/Zeta/RH/Xi/DH bridges) | 47 | 0 | 46 | 1 |
+| Category | 38 | 24 | 12 | 2 |
+| Complexity | 38 | 17 | 20 | 1 |
+| PNT | 33 | 0 | 32 | 1 |
+| Experiments | 25 | 18 | 7 | 0 |
+| Packages | 24 | 13 | 9 | 2 |
+| Core | 18 | 18 | 0 | 0 |
+| Physics | 11 | 8 | 3 | 0 |
+| Cascade | 10 | 10 | 0 | 0 |
+| Audit (other) | 1 | 0 | 1 | 0 |
+
+**Where Spectral's 1,862 headlines sit, by topic** (module-name heuristic):
+
+| Topic | Headlines |
+|---|---|
+| ζ/ξ/θ/Γ, functional equation, continuation | 536 |
+| PNT/Chebyshev/Mertens/Selberg/explicit formula | 367 |
+| Hadamard products and zero enumeration | 277 |
+| Dirichlet L-functions and characters | 235 |
+| zero location and counting | 198 |
+| complex-analysis toolkit | 157 |
+| Fourier | 29 |
+| operator/Hilbert–Pólya | 38 |
+| other | 25 |
+
+Together they span about 300 source files.
+
+**Group A by what it needs** (entry-point families):
+
+| Tier | Count | What it needs |
+|---|---|---|
+| A1 | 321 | tooling only: orders, tactics, core List/Nat/Int, explicit `classical`, the normed-ℤ path |
+| A2 | 125 | A1 plus Fintype/Finset/ZMod |
+| A3 | 93 | A2 plus ℚ or fields |
+| A4 | 207 | other: mathlib algebra 146, primes/factorisation 106, polynomials 88, matrices 46, elliptic curves 40 (overlapping) |
+
+A1 by area: ARC 84, Symbols 47, Biology 39, AIML 35, Category 22, NumberTheory 16, Spectral 15,
+Complexity 12, others below 10. The median A headline has 2 entry points.
+
+## Entry points
+
+**Families** (headlines that reach at least one member; per group):
+
+| Family | All | A | B | C |
+|---|---|---|---|---|
+| mathlib ℝ (`Real`, `Real.instZero`, ...) | 3,086 | 0 | 2,168 | 918 |
+| order/lattice/ordered-ring instances | 3,018 | 282 | 1,873 | 863 |
+| tactics (linarith/norm_num/simp lemmas) | 2,965 | 185 | 1,906 | 874 |
+| normed-instance path (`Int.instNormedCommRing` → `NormedCommRing.toNonUnitalNormedCommRing`) | 2,896 | 135 | 1,846 | 915 |
+| fields/division | 2,803 | 145 | 1,804 | 854 |
+| mathlib ℂ | 2,590 | 0 | 1,681 | 909 |
+| core List/Nat/Int lemmas (`List.nodup_range`, ...) | 2,567 | 327 | 1,465 | 775 |
+| special functions | 2,472 | 0 | 1,574 | 898 |
+| topology/filters/limits | 2,453 | 0 | 1,579 | 874 |
+| Fintype/Finset/Multiset | 2,330 | 234 | 1,387 | 709 |
+| calculus/integration/measure | 2,152 | 0 | 1,345 | 807 |
+| ℚ (core `Rat.instAdd/Mul/Div/Sub`, mathlib `Rat.*`) | 1,675 | 125 | 1,090 | 460 |
+| number theory (primes, `Nat.minFac`, factorisation) | 1,420 | 106 | 1,056 | 258 |
+| explicit `Classical.*` | 1,102 | 145 | 490 | 467 |
+| ZMod/CharP/CRT | 1,073 | 140 | 885 | 48 |
+| polynomials | 928 | 88 | 731 | 109 |
+| elliptic curves | 788 | 40 | 748 | 0 |
+
+**Top single entry points in group A:**
+
+| Entry point | Headlines |
+|---|---|
+| `IsStrictOrderedRing.toIsOrderedRing` | 148 |
+| `instDistribLatticeOfLinearOrder` | 127 |
+| `List.nodup_range` (core) | 118 |
+| `Classical.propDecidable` | 117 |
+| `NormedCommRing.toNonUnitalNormedCommRing` / `NonUnitalNormedCommRing.toNonUnitalCommRing` (through `Int.instNormedCommRing`, 92) | 110 |
+| `NormNum.isNat_lt_true` | 107 |
+| `Rat.instDiv` (core) | 100 |
+| `Rat.instCharZero` | 87 |
+| `Int.instIsStrictOrderedRing` | 86 |
+| `ZMod.fintype` | 83 |
+| `Rat.instField` | 83 |
+| `Linarith.add_lt_of_neg_of_le` | 83 |
+| `Rat.instAdd` / `Rat.instSub` | 82 / 80 |
+
+Overall, the top entries are all mathlib ℝ: `Real` reaches 3,086 headlines and `Real.instZero`
+2,916. The next is the normed-ℤ path at 2,770.
+
+**Direct `Classical.*` uses in TDLean code** (headlines whose closure reaches them):
+
+| Constant | Headlines |
+|---|---|
+| `propDecidable` | 705 |
+| `choose` / `choose_spec` | 578 / 575 |
+| `byContradiction` | 240 |
+| `strongIndefiniteDescription` | 100 |
+| `not_not` (and simp forms) | about 140 |
+| `or_iff_not_imp_left` | 21 |
+| `decEq` | 17 |
+| `em` | 3 |
+
+**TDLean definitions that put choice into statements** (SCAN; definitions only, excluding
+lemmas):
+
+| Count | What | Definitions |
+|---|---|---|
+| 23 | `if` on `x < y` over ℝ (`Real.decidableLT`) | `CoqReals.ln` (`ln x := if 0 < x then Real.log x else 0`), `RiemannPsi.Psi`, `XiProdFactor.sig`, `ZetaFn.zF`, `ZetaDeriv.zDF`, `CLHolo1.LFun`, `ImproperCv0.rint01`, `SelbergSignedConc.ilo/ihi`, ... |
+| 22 | `if` on `x ≤ y` over ℝ | `RiemannInt.RiemannInt_SF`, `CCauchyAnalytic.clampw`, `CGoursat.nextT`, `ScaleMeasure.ind_ge`, `XiZeroEnum.modLe`, `FourierLocalizeGauss.q`, ... |
+| 19 | `if` on `z = w` over ℂ | `PeriodPair.uniformization` and 6 more, `RVZGal.QA/QC/castHom`, `XiMultiplicity.beqC`, `XiGreedyEnum.unsat`, `CRemovableExt.rphi`, ... |
+| 17 | `Classical.choose` | `CZeta.zetaC`, `ZetaEM.Hsum`, `XiZeroEnum.Stage.next/block`, `XiGreedyEnum.nextz`, `GaussDerivValue.Lg`, `BridgeBSDp5.tr`, ... |
+| 8 | `Classical.dec` | `Ceq_dec`-style deciders in `CRemovableExt`, `CZetaRegular`, `XiCountData`, `XiLexCount`, ... |
+| 5 | `limUnder` | `RiemannInt.RiemannInt`, `BridgeCx.toReal`, `CLContinue.LCont`, `CharTailBound.Lc`, `NewmanTail.gN` |
+| 5 | `Exists.choose` | `XiHadamardLocal.Pinf`, `XiTMHolo.TM`, `SAT3.locate`, ... |
+
+The C rows come from a small set of definitions. `CoqReals.ln` matters most: `CexpFull.Cpw c w :=
+Cexpf (w * ln c)`, i.e. `c^w`, is used in every Dirichlet-series term, so `ln` makes most ζ/L
+statements C-piecewise. Of the 296 source files with C rows, 316 matches of a grep for
+`ln`/`Cpw`/`CoqReals` fall in them. That grep is coarse; it is an indication, not a count.
+
+## Spot checks and confidence
+
+I checked the statements of 4–6 random rows per subgroup by reading the source, plus all rows that
+looked borderline.
+
+- **A-proof, high.** Examples: ARC grid facts, `Core` counting, `Biology` tables; choice comes from
+  `decide` over a derived `Fintype`, `norm_num`, `linarith`, `omega`-free order lemmas.
+  - Reading the A rows whose proofs use LEM/DNE turned up 6 headlines that are really C-logical.
+    They are now overrides, e.g. `Complexity.CoqCover1.verified_iff_no_obstruction` (`Verified φ ↔
+    ∀ i, ¬¬φ i i`) and `Synthesis.Tower.observer_exists_unique` (least element of an arbitrary
+    ℕ-predicate).
+  - The other LEM uses read take the needed decidability as a hypothesis (`complement_involutive`
+    has `hem`) or are constructively fine.
+- **A-stmt, medium-high.** Statements over `ℚ` (core `Rat` arithmetic uses choice), `ZMod p` as a
+  field, derived `Fintype`, elliptic-curve points over ℚ (`Millennium.BSD.Q17`). These are discrete
+  but need a restatement or a choice-free replacement library, so the cost is higher than A-proof.
+- **B-proof (10), medium.** Discrete statements, e.g. `Q17.P12_indep`, `setOf_prime_and_eq_mod_infinite`
+  (Dirichlet), whose proofs go through analysis. Dirichlet's theorem really needs analysis; the
+  Q17 ones probably do not (height bounds over ℚ).
+- **B-arith, medium.** Basic inequalities stated over ℝ (`RInt.interval_bounded_by_1`,
+  `GodelianSpace.delta_facts`). Restating them over `Constructive.R` or ℚ is mechanical.
+  - Probable misclassification: `Spectral.ClosedSystems.terminalCS_isTerminal` is a category-theory
+    statement; its ℝ comes in through the definitions it uses (not traced further).
+- **B-stmt, high** that ℝ/ℂ is needed in the statement; no claim on how hard each port is.
+- **B-bridge, high.** The Audit bridges state constructive or certificate results in mathlib
+  terms (`WeierstrassCurve ℤ`, `riemannZeta`, `analyticOrderAt`, `toReal`). They cannot be
+  choice-free while mathlib's ℝ is classical; that is their purpose. The 64 Audit rows whose only
+  choice operator is the `limUnder` inside `toReal`/`toC` are counted here, not in C.
+- **C-piecewise, medium-high** that the cause is a totalised Coq-style definition rather than the
+  mathematics. Adding a domain hypothesis (`0 < c`, `x ≠ 0`) or splitting the definition removes
+  the `if`, but the row stays B (still mathlib ℝ).
+- **C-choiceop, high.** `RiemannInt`, `limUnder`, `Classical.choose`-defined ζ variants and zero
+  enumerations.
+  - The Hadamard and zero-enumeration ones (`XiZeroEnum`, `XiGreedyEnum`, `grho`) need an
+    effective zero enumeration to restate. That is research, not translation.
+- **C-logical (14), high.** Examples:
+  - `bh_zones`: real trichotomy, i.e. LPO.
+  - `U_empty_or_univ`: an LEM dichotomy.
+  - `alpha_eq_max_filter`: limsup.
+  - `rmin_eq_sInf`.
+  - the unconditional Hadamard existence statements.
+  - the 6 Prop-logic rows above.
+
+  Each has a rewording note in the TSV.
+- **Not C:** `Classical.propDecidable` and `byContradiction` in statements (they come from `if`s
+  with a decidable test or proofs inside definitions), `Nat.card` of a finite type, `¬ ∀`, and
+  `Set.Infinite`.
+
+The area/group split is mechanical; expect a few percent misclassified at the A/B border. The C
+subgroups follow the SCAN list and are reliable as to cause.
+
+The October LEDGER measurement (§ "Where `Classical.choice` enters") counted 4,350 choice users
+out of 4,528 headlines, 3,807 analytic and 543 discrete. That figure is not directly comparable
+to this one:
+- this triage starts from the guards' recorded axiom lists, not from re-running every headline;
+- it counts the normed-ℤ instance path as non-analytic, which moves some rows from analytic to A
+  (not measured separately).
+
+## How far `Constructive/` and `PureReal/` reach
+
+Both towers are choice-free by audit policy.
+- **Constructive** (~3,120 files) guards allow at most `propext` and `Quot.sound`. 4 of its files
+  import Mathlib, for the `ring` tactic and two elliptic-curve helpers.
+- **PureReal** (~1,330 files) imports no Mathlib and its guards allow no axiom at all.
+
+About 1,640 Constructive files and about 580 PureReal files are generated certificates; the rest
+is theory. PureReal is an axiom-free port of the part of Constructive that the height-308 chain
+needs (`PureReal/C*` files are ports of `Constructive/Cx*`); `PureReal/Bridge` connects the two.
+Sources: `TDLean/Constructive/README.md`, `TDLean/PureReal/README.md`, `lean/LEDGER.md` §3.7,
+`docs/rh_status.md` §4 and §8. Theorem names below were checked to exist.
+
+| Need | Status | Where (examples) |
+|---|---|---|
+| ℚ with decidable `=`/`≤`/`<` | yes (not normalised) | `Constructive/Rat` (`Q`), `PureReal/Rat` |
+| reals: `+ − ×`, `1/x` from a positivity witness, `\|x\|`, `≤`, `<` and apartness as data, cotransitivity | yes | `Constructive/Real`, `Order`, `Deriv` (`R`, `R.inv`, `R.Lt.cotrans`) |
+| real `max`/`min`, `sup`/`inf` of a totally bounded set, max of a continuous function on `[a,b]` | **absent** (only rational clamps) | `CxClamp`, `PureReal/Clamp` |
+| `√x` and `x^y` for `x ≥ 0` | **absent** (only `sqrt2`, `R.sqrtP` with a positive lower bound, `rpowNeg`) | `ArcSin`, `DirichletTerm` |
+| limits and series with a modulus, uniform continuity with a modulus | yes | `Complete` (`CauchySeq.lim`), `Series`, `Continuous` (`UCFun`) |
+| exp, log (positive argument), sin, cos, π, arctan, arcsin | yes | `Exp`, `Log`, `Trig`, `Pi`, `Arctan*`, `ArcSin` |
+| ℂ: arithmetic, ℓ¹ norm, exp, log on a half-plane, `n^{-s}` | yes | `Complex` (`Cx`), `ComplexLog`, `npow` |
+| Γ, Stirling | yes | `CxGamma*`, `CxStirling` |
+| ζ: Dirichlet series, continuation to `Re s > 0`, Euler–Maclaurin, Riemann–Siegel, functional equation, ξ, Hardy Z | yes | `CxZeta`, `CxZetaCont`, `CxEM*`, `CxRS*`, `CxFE1–4`, `CxXi`, `CxHardyZ` |
+| zero location (sign changes, exact IVT), zero counting (argument principle, Rouché, Turing, Backlund), RH to height 308 with exact count 286 | yes | `CxXiIVT`, `CxExactIVT`, `CxWind*`, `CxRouche`, `Cx.rh_upto_308T` (also in `PureReal/CRH308308`) |
+| zero-free region c/log t, PNT with error, Mertens, π − Li | yes (Constructive; not ported to PureReal) | `CxZFUnc`, `CxPNT`, `CxPNTPi`, `psi_sqrt`, `CxPiLi`, `CxMertens*` |
+| Hardy (infinitely many zeros on the line), Selberg (positive proportion) | yes | `hardy_inf`, `selberg_positive` |
+| Riemann integral with modulus, FTC, Fubini on rectangles, contour integrals | yes | `FTC`, `Integral`, `CxFubini`, `CxCircle`, `CxRectInt` |
+| Goursat, Cauchy formula, Taylor, identity theorem on a disc, max modulus, Phragmén–Lindelöf, Jensen, Borel–Carathéodory, Hurwitz, FTA | yes | `CxRectCauchy`, `CxCauchy*`, `CxIdentThm`, `max_mod_rect`, `CxJensen*`, `CxBorel*`, `CxHurwitz`, `CxFTA` |
+| holomorphy on general domains, analytic continuation as a framework | **absent** (discs and rectangles only) | — |
+| Hadamard/Weierstrass products, an enumeration of all zeros of ξ | **absent** (classical only: `Spectral/XiHadamard*`, `XiProdFactor`) | — |
+| measure theory, Lᵖ, probability | **absent** | — |
+| linear algebra over `R`/`Cx` (determinants, spectral theorem, inner-product spaces) | **absent** beyond certified finite instances | `CxZDet`, `CxGramCert` |
+| metric/normed/compactness abstractions | **absent** (moduli threaded by hand) | — |
+| transfer to mathlib (`toReal`, `toC`) | yes, by hand, for exp, Γ, integrals, holomorphy, RH; uses choice by design | `Audit/BridgeCx*` |
+
+**Assessment.**
+- The constructive towers already cover most of the *analytic number theory* that Spectral and
+  PNT state classically: ζ and its continuation, zero counting, zero-free region, PNT, Hardy,
+  Selberg.
+- They do not cover four things the classical Spectral files use:
+  - Hadamard products and the enumeration of zeros;
+  - general-domain holomorphy;
+  - measure and Lᵖ theory;
+  - real sup/max and `√`/`x^y`.
+- There is no generic transfer: each correspondence with mathlib is proved by hand.
+
+## Plan (ordered, costed)
+
+Estimates in agent-hours (AH, one agent working) and build-hours (BH, capped builds of the
+touched files and their dependents). They are based on the October tier A run: 42 tooling-only
+headlines in about 4 AH. **Translation** means the mathematics is known and constructive.
+**Research** means it is not yet clear how to state or prove it constructively.
+
+| # | Step | Headlines | Kind | AH | BH |
+|---|---|---|---|---|---|
+| 1 | **A1 tooling.** Replace `decide`-over-derived-`Fintype` with `Core/ListDecide`, `norm_num`/`linarith` on ℕ/ℤ with `omega`/`decide`, drop `classical`, avoid the normed-ℤ path (`Int.instNormedCommRing` comes in through `abs`/`‖·‖` lemmas; use `Int.natAbs` lemmas). Start with ARC 84, Symbols 47, Biology 39, AIML 35, Category 22. Re-record guards with `scripts/refresh_guards.py`. | 321 | translation | 30–45 | 10–20 |
+| 2 | **C-logical rewordings.** One statement each: decidability hypothesis, `¬¬`, approximate splitting. The analytic ones among them (bh_zones, limsup, `sInf`, Hadamard existence) also need B work. | 14 | translation (6) / research (8) | 4–8 | 1–2 |
+| 3 | **A2: Fintype/ZMod.** Extend `NumberTheory/ZModChoiceFree` (Fermat in `ZMod p`, CRT); explicit enumerations instead of derived `Fintype`. | 125 | translation | 20–35 | 6–12 |
+| 4 | **A3 and A-stmt over ℚ.** Core `Rat` arithmetic uses choice, so every statement over `ℚ` keeps it. Either restate over `Constructive.Q` with a transfer lemma, or build a choice-free normalised ℚ (one-off, then reuse). Choose first: a restatement changes the published statements. | 93 (+ part of A-stmt) | translation, with a design decision | 25–50 | 8–15 |
+| 5 | **A4.** Primes/`minFac` (about 20 lemmas), polynomials, matrices, number fields, elliptic curves over ℚ (`BSD.Q17`). Case by case; some (EC group law over ℚ, `Polynomial`) need a choice-free replacement library. | 207 | translation; library-sized for polynomials/EC | 60–120 | 20–40 |
+| 6 | **Remove the `if`s from the C-piecewise definitions** (`CoqReals.ln` → `log` with a positivity domain, `Cpw` for `0 < c`, `sinc`, indicators, `RiemannInt_SF`). About 70 definitions. This turns most C-piecewise rows into B. It does **not** remove choice by itself, since the rows are still over mathlib ℝ. Do it only together with step 8. | ~650 (C→B) | translation | 15–30 | 10–20 |
+| 7 | **B-arith outside Spectral.** Restate over `Constructive.R`/`Cx` or ℚ: NumberTheory 74, Symbols 27, AIML 22, Millennium 20, Foundations 18. | 219 | translation | 25–45 | 8–15 |
+| 8 | **Spectral and PNT B/C: supersede, do not port.** For each of the ~300 source files, map the headline to its existing constructive counterpart (`Cx*`, `PureReal/C*`) and mark the classical file as superseded. Port only the gaps. Expect a large share of ζ, zero counting, PNT and Selberg to be covered; this needs to be measured file by file first (about 10–20 AH for the mapping alone). | ~1,750 | mostly translation and mapping | 150–400 | 60–150 |
+| 9 | **Audit bridges: keep, by policy.** They are mathlib-facing by design. Mark them as a quarantined classical interface (an allow-list in the guard checker) instead of porting them. | 868 B-bridge (+ 18 A) | policy | 2–4 | 0 |
+| 10 | **Research items:** an effective enumeration of ξ's zeros and Hadamard products (277 Hadamard/enumeration headlines depend on it); holomorphy on general domains; measure/Lᵖ (Fourier, Perron integrals); real sup/max, `√`, `x^y`; limsup/liminf (`Selberg*Extremes`); constructive linear algebra. | blocks part of step 8 | research | weeks each; not estimated | — |
+
+**First steps.**
+1. Step 1 on ARC and Symbols (131 A1 headlines, about 12–18 AH).
+2. The 6 translation-only C-logical rewordings.
+3. In parallel, the step 8 mapping pass. Spectral is 1,862 of the 3,923 rows, and the mapping
+   decides how much of it is already done in Constructive.
+
+**What "all of TDLean constructive" means.**
+- Steps 1–5, 7 and 9 make every non-Spectral, non-bridge row choice-free or quarantined: about
+  1,000 headlines for roughly 160–300 AH.
+- Spectral and PNT (steps 6, 8, 10) are the bulk and contain the research items.
+- As long as Spectral states its results over mathlib ℝ/ℂ, choice there cannot be removed; it can
+  only be superseded by constructive statements.
+
+## Reproduce
+
+From `lean/`. Inputs go to a scratch directory `D`.
+
+```sh
+python3 -I scripts/classical_triage.py collect D          # D/h.txt, D/m.txt, D/guards.json
+# compile the meta program (interpreted it is far too slow); always through the memory cap:
+flock /var/tmp/td-build.lock systemd-run --user --unit=td-triage --collect --wait \
+  -p MemoryMax=20G -p MemorySwapMax=0 --working-directory=$PWD bash -c '
+  export PATH=/var/lib/devbox/home/.elan/bin:$PATH
+  lake env lean -c D/triage.c scripts/ClassicalTriage.lean &&
+  leanc -O3 -rdynamic D/triage.c -o D/triage &&           # -rdynamic: imported [init] decls
+  HEADLINES=D/h.txt MODULES=D/m.txt OUT=D/out.txt lake env D/triage'
+python3 -I scripts/classical_triage.py classify D         # -> ../docs/constructive/classical_triage.tsv
+```
+
+Optional environment variables:
+- `OPAQUE=TDLean.Constructive,TDLean.PureReal` skips the choice-free towers. Output is unchanged,
+  and the run is about 20% faster.
+- `SCAN=1` adds the `S` records (definitions using undecidable tests or choice operators).
+
+Split `h.txt` (Audit/RVZ headlines apart from the rest) into several `out*.txt` runs: the BSD/RVZ
+closures need about 6.6 GB and 25 min per half.
