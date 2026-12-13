@@ -986,6 +986,17 @@ The 691 unnamed results of `arc-agi` (method §3.15), one row each in `docs/migr
 
 242 of the COVERED rows were already named by ORACLE continuation lines of the §3.12 wave (the scanner read only the first line until commit 500f6015). A spot-check found five of those named only on a concrete `decide` instance of a general Coq statement; six theorems were re-proved in general (`identity_solver_returns_input`, `run_task_identity`, `color_phase_total`, `taskC4_equals_rotate_180`, `two_demo_eval`, `INTEGRATED_SOLVER_OK`). The other pre-named rows were taken on trust. Findings: `fredholm_arc.v`'s `godel_step_covers_sentences`, `godel_sequence_lossless` and `simultaneous_discovery` are false for every engine (Rocq derives them from the inconsistent `synthesize_sound`); `ARC_AGI_GHS` and `agi_bench.v` are vacuous (`True`, `∃ R, True`, `∃ op, op = w`); D₄ fibre composition proved for all 64 pairs (Rocq checks 4); four of the twelve "atomic GridMors" are the same placeholder `id`.
 
+### 3.19 Unnamed Coq results, wave 5: category-topos and packages
+
+The 522 unnamed results of `category-topos` and `packages` (method §3.15), one row each in `docs/migration/dispositions/{category-topos,packages}.tsv`; write-up `docs/migration/wave_unnamed_category_packages.md`. Lean: `Category/CoqCover{1-4,20-26}`, `Packages/CoqCover1-4`, guards `Audit/CategoryCover*`, `Audit/PackagesCover*` (L1).
+
+| directory | COVERED | TABLE | PORTED | FALSE | DUPLICATE | NOT-PORTED | total |
+|---|---|---|---|---|---|---|---|
+| category-topos | 39 | 104 | 174 | 3 | 1 | 38 | 359 |
+| packages | 20 | 17 | 92 | 3 | 2 | 29 | 163 |
+
+False and refuted: `SELF_REFERENTIAL_TOPOS_ALGEBRA`, `meet_join_absorption`, `FORMAL_CATEGORY_IS_FORMAL_SYSTEM`, `no_off_axis_zeros` (Aborted in Coq), `snark_hides_signers`, `snark_stronger_anonymity`. An explicit model satisfying all four crypto axioms shows eight Admitted binding/signature lemmas in `packages/DIM` are underivable (recorded NOT-PORTED). `Limit2.v`'s towers meet at three points, not two; `SelfReferentialTopos`'s `heyting` is no lattice operation (it is ({1,−1,0},×)); the NIF "universal functor" table is commutative despite `table_not_commutative`; `sol_check_total` (Admitted) is proved and `Axiom kernel_monotone` is provable; the DIM bridge axiom forces Float32 = Float64.
+
 ## 4. Complete structure vs curated bundle
 
 Kept from the Coq LEDGER's third axis, in spirit: a theorem of the form
