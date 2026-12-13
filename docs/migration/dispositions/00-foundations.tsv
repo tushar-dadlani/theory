@@ -1,0 +1,631 @@
+00-foundations/AxiomToProof.v	98	step_tactic_consistent	NOT-PORTED	vacuous: `exists t, step_tactic a b r = t` (witness is the value itself)
+00-foundations/AxiomToProof.v	132	trace_length	PORTED	TDLean.Foundations.CoqCover4.AxiomToProof.trace_length
+00-foundations/AxiomToProof.v	142	tactics_length	PORTED	TDLean.Foundations.CoqCover4.AxiomToProof.tactics_length
+00-foundations/AxiomToProof.v	195	shape_valid	TABLE	TDLean.Foundations.CoqCover4.AxiomToProof.axiom_to_proof (+ TDLean.Foundations.CoqCover4.AxiomToProof.tables for the concrete folds)
+00-foundations/AxiomToProof.v	245	derive_nonempty	PORTED	TDLean.Foundations.CoqCover4.AxiomToProof.derive_nonempty
+00-foundations/AxiomToProof.v	257	derive_length	PORTED	TDLean.Foundations.CoqCover4.AxiomToProof.derive_length
+00-foundations/AxiomToProof.v	286	closing_determined	TABLE	TDLean.Foundations.CoqCover4.AxiomToProof.tables
+00-foundations/AxiomToProof.v	302	full_proof_nonempty	PORTED	TDLean.Foundations.CoqCover4.AxiomToProof.full_proof_nonempty
+00-foundations/AxiomToProof.v	334	constructive_is_even	TABLE	TDLean.Foundations.CoqCover4.AxiomToProof.tables
+00-foundations/AxiomToProof.v	342	destructive_is_odd	TABLE	TDLean.Foundations.CoqCover4.AxiomToProof.tables
+00-foundations/AxiomToProof.v	368	example_diag_is_F	TABLE	TDLean.Foundations.CoqCover4.AxiomToProof.tables
+00-foundations/AxiomToProof.v	372	example_shape	TABLE	TDLean.Foundations.CoqCover4.AxiomToProof.tables
+00-foundations/AxiomToProof.v	376	example_tactic_count	TABLE	TDLean.Foundations.CoqCover4.AxiomToProof.tables
+00-foundations/AxiomToProof.v	381	derived_forall_eq	NOT-PORTED	vacuous: `forall x : nat, x = x`
+00-foundations/AxiomToProof.v	395	example2_diag	TABLE	TDLean.Foundations.CoqCover4.AxiomToProof.tables
+00-foundations/AxiomToProof.v	399	derived_not_false	NOT-PORTED	vacuous: `~ False`
+00-foundations/AxiomToProof.v	413	example3_diag	TABLE	TDLean.Foundations.CoqCover4.AxiomToProof.tables
+00-foundations/AxiomToProof.v	417	derived_true	NOT-PORTED	vacuous: `True`
+00-foundations/AxiomToProof.v	431	example4_diag	TABLE	TDLean.Foundations.CoqCover4.AxiomToProof.tables
+00-foundations/AxiomToProof.v	435	derived_exists	NOT-PORTED	vacuous: `exists x : nat, x = 0`
+00-foundations/AxiomToProof.v	442	AXIOM_TO_PROOF	TABLE	TDLean.Foundations.CoqCover4.AxiomToProof.axiom_to_proof (+ TDLean.Foundations.CoqCover4.AxiomToProof.tables for the concrete folds)
+00-foundations/BoundaryAudit.v	90	width_table_correct	NOT-PORTED	reflexivity on hand-assigned literal width fields of CrossVerify boundary-theorem records (no computation; the widths are written in, not derived)
+00-foundations/BoundaryAudit.v	117	bundle_well_typed	NOT-PORTED	re-projects the bt_gap / bt_gap_dual fields of MillenniumBundleBT (record field)
+00-foundations/BoundaryAudit.v	124	bundle_dual	NOT-PORTED	re-projects the bt_gap / bt_gap_dual fields of MillenniumBundleBT (record field)
+00-foundations/BoundaryAudit.v	209	proj_ym_correct	NOT-PORTED	equality of two proofs of a Prop (proof irrelevance); morphism commutativity is vacuous in Prop (cf. CoqCover7 BTMorphism Subsingleton instance)
+00-foundations/BoundaryAudit.v	223	id_proj_hodge	COVERED	TDLean.Foundations.CoqCover7.bt_left_id (instance)
+00-foundations/BoundaryAudit.v	231	proj_hodge_id	COVERED	TDLean.Foundations.CoqCover7.bt_right_id (instance)
+00-foundations/BoundaryAudit.v	248	four_width_zero	NOT-PORTED	reflexivity on hand-assigned literal width fields of CrossVerify boundary-theorem records (no computation; the widths are written in, not derived)
+00-foundations/BoundaryAudit.v	251	two_width_one	NOT-PORTED	reflexivity on hand-assigned literal width fields of CrossVerify boundary-theorem records (no computation; the widths are written in, not derived)
+00-foundations/BoundaryAudit.v	254	one_width_three	NOT-PORTED	reflexivity on hand-assigned literal width fields of CrossVerify boundary-theorem records (no computation; the widths are written in, not derived)
+00-foundations/BoundaryAudit.v	265	width_level_correspondence	NOT-PORTED	reflexivity on hand-assigned literal width fields of CrossVerify boundary-theorem records (no computation; the widths are written in, not derived)
+00-foundations/BoundaryAudit.v	287	width_summary_correct	NOT-PORTED	reflexivity on hand-assigned literal width fields of CrossVerify boundary-theorem records (no computation; the widths are written in, not derived)
+00-foundations/BoundaryAxiom.v	58	boundary_of_boundary_zero	NOT-PORTED	statement is x = x (the "d^2 = 0" is d(dx) = d(dx))
+00-foundations/BoundaryTheorem.v	92	btmorph_eq	PORTED	TDLean.Foundations.CoqCover7.btmorph_eq
+00-foundations/BoundaryTheorem.v	101	bt_left_id	PORTED	TDLean.Foundations.CoqCover7.bt_left_id
+00-foundations/BoundaryTheorem.v	107	bt_right_id	PORTED	TDLean.Foundations.CoqCover7.bt_right_id
+00-foundations/BoundaryTheorem.v	113	bt_assoc	PORTED	TDLean.Foundations.CoqCover7.bt_assoc
+00-foundations/BoundaryTheorem.v	205	bt_product_universal_1	PORTED	TDLean.Foundations.CoqCover7.bt_product_universal
+00-foundations/BoundaryTheorem.v	215	bt_product_universal_2	PORTED	TDLean.Foundations.CoqCover7.bt_product_universal
+00-foundations/BoundaryTheorem.v	225	bt_product_unique	PORTED	TDLean.Foundations.CoqCover7.bt_product_unique (strengthened: no hypotheses; BTMorphism is a subsingleton)
+00-foundations/ClosedNQ01.v	56	pos0_always_vanishing	NOT-PORTED	evaluation of the hand-written pos_classifier at literals (definitional unfolding)
+00-foundations/ClosedNQ01.v	61	pos1_can_be_filled	NOT-PORTED	evaluation of the hand-written pos_classifier at literals (definitional unfolding)
+00-foundations/ClosedNQ01.v	88	tower_closes_positions	NOT-PORTED	pos_classifier_tower is defined as "if p <= n then OTrue": these restate its first branch (definitional)
+00-foundations/ClosedNQ01.v	101	pos0_closed_at_depth0	NOT-PORTED	pos_classifier_tower is defined as "if p <= n then OTrue": these restate its first branch (definitional)
+00-foundations/ClosedNQ01.v	108	pos1_closed_at_depth1	NOT-PORTED	pos_classifier_tower is defined as "if p <= n then OTrue": these restate its first branch (definitional)
+00-foundations/ClosedNQ01.v	126	close_01_at_depth1	NOT-PORTED	pos_classifier_tower is defined as "if p <= n then OTrue": these restate its first branch (definitional)
+00-foundations/ClosedNQ01.v	145	arc_01_closure	NOT-PORTED	pos_classifier_tower is defined as "if p <= n then OTrue": these restate its first branch (definitional)
+00-foundations/ClosedNQ01.v	170	symbols_are_operators	NOT-PORTED	statement is True
+00-foundations/ClosedNQ01.v	192	nq_is_limit_complete	NOT-PORTED	pos_classifier_tower is defined as "if p <= n then OTrue": these restate its first branch (definitional)
+00-foundations/CollapseStability.v	157	perturbation_1_stable	NOT-PORTED	premise consistent F_C is refuted: TDLean.Foundations.AxiomSets.CollapseStabilityAxioms.not_consistent_F_C (vacuous; F_C_at_fixed_point and stability_implies_millennium are Admitted)
+00-foundations/CollapseStability.v	234	perturbation_2_stable	NOT-PORTED	premise consistent F_C is refuted: TDLean.Foundations.AxiomSets.CollapseStabilityAxioms.not_consistent_F_C (vacuous; F_C_at_fixed_point and stability_implies_millennium are Admitted)
+00-foundations/CollapseStability.v	319	perturbation_3_stable	NOT-PORTED	P -> P (consistent F_C -> consistent F_C); also vacuous by AxiomSets.CollapseStabilityAxioms.not_consistent_F_C
+00-foundations/CollapseStability.v	353	collapse_fixed_point_is_stable	NOT-PORTED	premise consistent F_C is refuted: TDLean.Foundations.AxiomSets.CollapseStabilityAxioms.not_consistent_F_C (vacuous; F_C_at_fixed_point and stability_implies_millennium are Admitted)
+00-foundations/CollapseStability.v	426	F_C_at_fixed_point	NOT-PORTED	premise consistent F_C is refuted: TDLean.Foundations.AxiomSets.CollapseStabilityAxioms.not_consistent_F_C (vacuous; F_C_at_fixed_point and stability_implies_millennium are Admitted)
+00-foundations/CollapseStability.v	494	stability_implies_millennium	NOT-PORTED	premise consistent F_C is refuted: TDLean.Foundations.AxiomSets.CollapseStabilityAxioms.not_consistent_F_C (vacuous; F_C_at_fixed_point and stability_implies_millennium are Admitted)
+00-foundations/InvariantHierarchy.v	83	trust_max_ge_left	NOT-PORTED	software specification of a memory server (trust lattice, derivation rules); depth_is_two is a constant field; monotonicity is weakening of an inductive predicate by List.mem_cons_of_mem
+00-foundations/InvariantHierarchy.v	86	trust_max_ge_right	NOT-PORTED	software specification of a memory server (trust lattice, derivation rules); depth_is_two is a constant field; monotonicity is weakening of an inductive predicate by List.mem_cons_of_mem
+00-foundations/InvariantHierarchy.v	177	depth_is_two	NOT-PORTED	software specification of a memory server (trust lattice, derivation rules); depth_is_two is a constant field; monotonicity is weakening of an inductive predicate by List.mem_cons_of_mem
+00-foundations/InvariantHierarchy.v	288	in_cons_preserved	COVERED	TDLean.Foundations.CoqCover7.in_cons_preserved (List.mem_cons_of_mem)
+00-foundations/InvariantHierarchy.v	294	evidence_monotonicity	NOT-PORTED	software specification of a memory server (trust lattice, derivation rules); depth_is_two is a constant field; monotonicity is weakening of an inductive predicate by List.mem_cons_of_mem
+00-foundations/InvariantHierarchy.v	342	edge_monotonicity	NOT-PORTED	software specification of a memory server (trust lattice, derivation rules); depth_is_two is a constant field; monotonicity is weakening of an inductive predicate by List.mem_cons_of_mem
+00-foundations/InvariantHierarchy.v	359	language_monotonicity	NOT-PORTED	software specification of a memory server (trust lattice, derivation rules); depth_is_two is a constant field; monotonicity is weakening of an inductive predicate by List.mem_cons_of_mem
+00-foundations/InvariantHierarchy.v	388	human_source_reachable	NOT-PORTED	software specification of a memory server (trust lattice, derivation rules); depth_is_two is a constant field; monotonicity is weakening of an inductive predicate by List.mem_cons_of_mem
+00-foundations/InvariantHierarchy.v	407	agent_source_reachable	NOT-PORTED	software specification of a memory server (trust lattice, derivation rules); depth_is_two is a constant field; monotonicity is weakening of an inductive predicate by List.mem_cons_of_mem
+00-foundations/InvariantHierarchy.v	426	language_source_reachable	NOT-PORTED	software specification of a memory server (trust lattice, derivation rules); depth_is_two is a constant field; monotonicity is weakening of an inductive predicate by List.mem_cons_of_mem
+00-foundations/InvariantHierarchy.v	441	derived_source_reachable	NOT-PORTED	software specification of a memory server (trust lattice, derivation rules); depth_is_two is a constant field; monotonicity is weakening of an inductive predicate by List.mem_cons_of_mem
+00-foundations/InvariantHierarchy.v	465	INVARIANT_HIERARCHY	NOT-PORTED	software specification of a memory server (trust lattice, derivation rules); depth_is_two is a constant field; monotonicity is weakening of an inductive predicate by List.mem_cons_of_mem
+00-foundations/ObserverInstability.v	205	OBSERVER_REVEALS_ALL	PORTED	TDLean.Foundations.CoqCover7.OBSERVER_REVEALS_ALL (its axiom observer_reveals_kernel is provable)
+00-foundations/ObserverInstability.v	212	OBSERVER_IS_UNSTABLE_EQUILIBRIUM	FALSE	TDLean.Foundations.CoqCover7.OBSERVER_IS_UNSTABLE_EQUILIBRIUM_false (via AxiomSets.cause_perturbation_false)
+00-foundations/ObserverInstability.v	228	OBSERVER_CANNOT_HOLD_ITSELF	FALSE	TDLean.Foundations.CoqCover7.OBSERVER_CANNOT_HOLD_ITSELF_false (= AxiomSets.self_observation_false)
+00-foundations/ObserverInstability.v	239	THREE_POINT_STABILITY	NOT-PORTED	P -> P: restates the definition of at_observer_boundary
+00-foundations/ObserverInstability.v	255	INSTABILITY_IS_UNAVOIDABLE	PORTED	TDLean.Foundations.CoqCover7.INSTABILITY_IS_UNAVOIDABLE (axiom stability_requires_vanishing is provable)
+00-foundations/ObserverInstability.v	268	PRACTICE_IS_THE_PATH	PORTED	TDLean.Foundations.CoqCover7.PRACTICE_IS_THE_PATH (strengthened: drops the never-satisfiable premise has_kernel (tower_step F))
+00-foundations/ObserverInstability.v	282	EVERYONE_TOUCHES_NONE_HOLDS	PORTED	TDLean.Foundations.CoqCover7.EVERYONE_TOUCHES_NONE_HOLDS
+00-foundations/ObserverInstability.v	307	OBSERVER_INSTABILITY_MASTER	FALSE	TDLean.Foundations.CoqCover7.OBSERVER_INSTABILITY_MASTER_false (clause 2 is false)
+00-foundations/ObserverPosition.v	74	triple_domain_restricted	TABLE	TDLean.Foundations.CoqCover7.observer_position_table
+00-foundations/ObserverPosition.v	90	triple_never_N	TABLE	TDLean.Foundations.CoqCover7.observer_position_table
+00-foundations/ObserverPosition.v	101	F_body_absorbs_triple_R	TABLE	TDLean.Foundations.CoqCover7.observer_position_table
+00-foundations/ObserverPosition.v	107	F_body_absorbs_triple_C	TABLE	TDLean.Foundations.CoqCover7.observer_position_table
+00-foundations/ObserverPosition.v	114	F_body_absorbs_triple_K	TABLE	TDLean.Foundations.CoqCover7.observer_position_table
+00-foundations/ObserverPosition.v	124	BC_resonance	TABLE	TDLean.Foundations.CoqCover7.observer_position_table
+00-foundations/ObserverPosition.v	132	triple_after_BC_resonance	TABLE	TDLean.Foundations.CoqCover7.observer_position_table
+00-foundations/ObserverPosition.v	141	triple_I_observer	TABLE	TDLean.Foundations.CoqCover7.observer_position_table
+00-foundations/ObserverPosition.v	151	triple_N_row_resonance	TABLE	TDLean.Foundations.CoqCover7.observer_position_table
+00-foundations/ObserverPosition.v	176	gauge_binary	TABLE	TDLean.Foundations.CoqCover7.observer_position_table
+00-foundations/ObserverPosition.v	189	MNY_cell_2_2_5	TABLE	TDLean.Foundations.CoqCover7.observer_position_table
+00-foundations/ObserverPosition.v	195	MZY_cell_2_2_0	TABLE	TDLean.Foundations.CoqCover7.observer_position_table
+00-foundations/ObserverPosition.v	201	OBSERVER_POSITION	TABLE	TDLean.Foundations.CoqCover7.observer_position_table
+00-foundations/PairInvariant.v	80	frac_bound	PORTED	TDLean.Foundations.CoqCover5.PairInvariant.frac_bound
+00-foundations/PairInvariant.v	91	gap1_val	TABLE	TDLean.Foundations.CoqCover5.PairInvariant.gap_vals
+00-foundations/PairInvariant.v	94	gap2_val	TABLE	TDLean.Foundations.CoqCover5.PairInvariant.gap_vals
+00-foundations/PairInvariant.v	97	gap3_val	TABLE	TDLean.Foundations.CoqCover5.PairInvariant.gap_vals
+00-foundations/PairInvariant.v	104	gap1_matches_clifford	TABLE	TDLean.Foundations.CoqCover5.PairInvariant.gap_vals
+00-foundations/PairInvariant.v	107	gap2_matches_gauge	TABLE	TDLean.Foundations.CoqCover5.PairInvariant.gap_vals
+00-foundations/PairInvariant.v	112	gap_ge3_matches_nothing	PORTED	TDLean.Foundations.CoqCover5.PairInvariant.ge3_empty_zone
+00-foundations/PairInvariant.v	126	no_stratum_in_empty_zone	TABLE	TDLean.Foundations.CoqCover5.PairInvariant.depth_table
+00-foundations/PairInvariant.v	133	gaugecirc_is_lower_boundary	TABLE	TDLean.Foundations.CoqCover5.PairInvariant.depth_table
+00-foundations/PairInvariant.v	156	simultaneity	PORTED	TDLean.Foundations.CoqCover5.PairInvariant.ge3_empty_zone
+00-foundations/PairInvariant.v	218	events_frozen	PORTED	TDLean.Foundations.CoqCover5.PairInvariant.ge3_empty_zone
+00-foundations/PairInvariant.v	227	boundary_stratum_unique	TABLE	TDLean.Foundations.CoqCover5.PairInvariant.depth_table
+00-foundations/PairInvariant.v	236	limit_not_stratum	COVERED	TDLean.Foundations.CoqCover5.PairInvariant.discrete_godel_invariant (from TDLean.Synthesis.Cores.fGap_tendsto, fGap_pos, fGap_lt_third_iff)
+00-foundations/PairInvariant.v	275	discrete_godel_invariant	COVERED	TDLean.Foundations.CoqCover5.PairInvariant.discrete_godel_invariant (from TDLean.Synthesis.Cores.fGap_tendsto, fGap_pos, fGap_lt_third_iff)
+00-foundations/PairInvariant.v	318	empty_zone_is_a_pair	TABLE	TDLean.Foundations.CoqCover5.PairInvariant.depth_table
+00-foundations/PairInvariant.v	328	pair_bounds_independent	TABLE	TDLean.Foundations.CoqCover5.PairInvariant.depth_table
+00-foundations/ParadoxResolver.v	38	domain_eq_dec	NOT-PORTED	instance of excluded middle / decidable equality (x = y \/ x <> y)
+00-foundations/ParadoxResolver.v	43	three_domains_distinct	NOT-PORTED	distinctness of three constructors
+00-foundations/ParadoxResolver.v	77	y_coexistence_holds	NOT-PORTED	the predicates are defined to be True on in_y and the maps are the identity on in_y (definitional unfolding); the file's content is Foundations.Diagonal.range_eq_fixedPoints_of_idempotent
+00-foundations/ParadoxResolver.v	111	m_and_o_exclusive	NOT-PORTED	instance of excluded middle / decidable equality (x = y \/ x <> y)
+00-foundations/ParadoxResolver.v	119	y_bridges_exclusive_domains	NOT-PORTED	instance of excluded middle / decidable equality (x = y \/ x <> y)
+00-foundations/ParadoxResolver.v	149	m_is_hom_m_m	NOT-PORTED	instance of excluded middle / decidable equality (x = y \/ x <> y)
+00-foundations/ParadoxResolver.v	161	o_is_hom_o_o	NOT-PORTED	instance of excluded middle / decidable equality (x = y \/ x <> y)
+00-foundations/ParadoxResolver.v	173	y_preserves_identity	NOT-PORTED	the predicates are defined to be True on in_y and the maps are the identity on in_y (definitional unfolding); the file's content is Foundations.Diagonal.range_eq_fixedPoints_of_idempotent
+00-foundations/ParadoxResolver.v	204	paradox_resolves_to_itself	NOT-PORTED	the predicates are defined to be True on in_y and the maps are the identity on in_y (definitional unfolding); the file's content is Foundations.Diagonal.range_eq_fixedPoints_of_idempotent
+00-foundations/ParadoxResolver.v	214	resolution_respects_both_domains	NOT-PORTED	the predicates are defined to be True on in_y and the maps are the identity on in_y (definitional unfolding); the file's content is Foundations.Diagonal.range_eq_fixedPoints_of_idempotent
+00-foundations/ParadoxResolver.v	331	all_y_elements_resolve	NOT-PORTED	the predicates are defined to be True on in_y and the maps are the identity on in_y (definitional unfolding); the file's content is Foundations.Diagonal.range_eq_fixedPoints_of_idempotent
+00-foundations/PhilosopherGap.v	65	F_gap_always_positive	COVERED	TDLean.Foundations.CoqCover8.F_gap_always_positive (Cores.fGap_pos)
+00-foundations/PhilosopherGap.v	80	gap_never_zero	COVERED	TDLean.Foundations.CoqCover8.F_gap_always_positive (Cores.fGap_pos)
+00-foundations/PhilosopherGap.v	96	F_gap_enters_cause_zone	COVERED	TDLean.Foundations.CoqCover8.F_gap_enters_cause_zone (Cores.fGap_lt_third_iff)
+00-foundations/PhilosopherGap.v	114	philosopher_in_cause_zone	DUPLICATE	PhilosopherGap.v F_gap_enters_cause_zone (philosopher_position := F_gap); named on TDLean.Foundations.CoqCover8.F_gap_enters_cause_zone
+00-foundations/PhilosopherGap.v	137	math_above_cause_zone	PORTED	TDLean.Foundations.CoqCover8.math_above_cause_zone
+00-foundations/PhilosopherGap.v	165	gap_unreachable_from_math	COVERED	TDLean.Foundations.CoqCover8.scaling_cannot_cross_gap (applied to a record coordinate whose field puts it in effect_zone)
+00-foundations/PhilosopherGap.v	175	philosopher_unreachable_from_stratum	PORTED	TDLean.Foundations.CoqCover8.philosopher_unreachable_from_stratum
+00-foundations/PhilosopherGap.v	215	philosopher_sees_kernel	PORTED	TDLean.Foundations.CoqCover8.philosopher_sees_kernel
+00-foundations/PhilosopherGap.v	229	math_cannot_see_own_kernel	COVERED	TDLean.Foundations.CoqCover8.scaling_cannot_cross_gap (applied to a record coordinate whose field puts it in effect_zone)
+00-foundations/PhilosopherGap.v	256	ai_cannot_reach_gap	COVERED	TDLean.Foundations.CoqCover8.scaling_cannot_cross_gap (applied to a record coordinate whose field puts it in effect_zone)
+00-foundations/PhilosopherGap.v	266	scaling_cannot_cross_gap	PORTED	TDLean.Foundations.CoqCover8.scaling_cannot_cross_gap
+00-foundations/PhilosopherGap.v	309	philosopher_is_godel_gap	NOT-PORTED	repackages a record: exists G with gap_value G = phil_coord P, built from P's own fields
+00-foundations/PhilosopherGap.v	332	PHILOSOPHER_GAP	PORTED	TDLean.Foundations.CoqCover8.PHILOSOPHER_GAP (clause 6, a record repackaging, dropped)
+00-foundations/PoleCollapse.v	82	loss_nonneg	PORTED	TDLean.Foundations.CoqCover5.PoleCollapse.loss_facts
+00-foundations/PoleCollapse.v	88	loss_zero_iff	PORTED	TDLean.Foundations.CoqCover5.PoleCollapse.loss_facts
+00-foundations/PoleCollapse.v	96	pole_is_global_min	PORTED	TDLean.Foundations.CoqCover5.PoleCollapse.loss_facts
+00-foundations/PoleCollapse.v	107	gd_strictly_decreases_r	PORTED	TDLean.Foundations.CoqCover5.PoleCollapse.gd_step_facts
+00-foundations/PoleCollapse.v	132	gd_step_nonneg	PORTED	TDLean.Foundations.CoqCover5.PoleCollapse.gd_step_facts
+00-foundations/PoleCollapse.v	144	gd_iterate_nonneg	PORTED	TDLean.Foundations.CoqCover5.PoleCollapse.gd_iterate_nonneg
+00-foundations/PoleCollapse.v	209	at_pole_FS	TABLE	TDLean.Foundations.CoqCover5.PoleCollapse.factors
+00-foundations/PoleCollapse.v	217	at_pole_PD	TABLE	TDLean.Foundations.CoqCover5.PoleCollapse.factors
+00-foundations/PoleCollapse.v	226	ratio_at_pole	TABLE	TDLean.Foundations.CoqCover5.PoleCollapse.factors
+00-foundations/PoleCollapse.v	234	PD_denominator_zero_at_equator	TABLE	TDLean.Foundations.CoqCover5.PoleCollapse.factors
+00-foundations/PoleCollapse.v	241	FS_at_equator	TABLE	TDLean.Foundations.CoqCover5.PoleCollapse.factors
+00-foundations/PoleCollapse.v	274	hyp_line_element_positive	PORTED	TDLean.Foundations.CoqCover5.PoleCollapse.hypLine_pos
+00-foundations/PoleCollapse.v	287	hyperbolic_blowup	PORTED	TDLean.Foundations.CoqCover5.PoleCollapse.hyperbolic_blowup
+00-foundations/PoleCollapse.v	333	LEARNING_CANNOT_RECOVER_POINCARE_DISK	PORTED	TDLean.Foundations.CoqCover5.PoleCollapse.learning_cannot_recover (+ factors, hyperbolic_blowup)
+00-foundations/ProofOrder.v	59	hardness_separated	NOT-PORTED	true <> false: gaussian_hard/linear_hard are the Bool literals true/false; the name P_neq_NP overclaims (no complexity class is defined)
+00-foundations/ProofOrder.v	66	P_neq_NP	NOT-PORTED	true <> false: gaussian_hard/linear_hard are the Bool literals true/false; the name P_neq_NP overclaims (no complexity class is defined)
+00-foundations/ProofOrder.v	116	half_is_fixed	NOT-PORTED	rational literal arithmetic 1/2 = 1 - 1/2
+00-foundations/ProofOrder.v	132	RH_equals_half	DUPLICATE	ProofOrder.v reflection_fixed_point (identical statement; named, Synthesis.Cores.affine_fixed_iff)
+00-foundations/ProofOrder.v	165	P_neq_NP_enables_RH	NOT-PORTED	both hypotheses unused; conclusion is the literal 1/2 = 1 - 1/2
+00-foundations/ProofOrder.v	223	BSD_reduces_to_half	NOT-PORTED	each constant is defined as 1#2; reflexivity on the definition (no BSD/Hodge/NS/YM content)
+00-foundations/ProofOrder.v	230	hodge_reduces_to_half	NOT-PORTED	each constant is defined as 1#2; reflexivity on the definition (no BSD/Hodge/NS/YM content)
+00-foundations/ProofOrder.v	237	navier_stokes_reduces_to_half	NOT-PORTED	each constant is defined as 1#2; reflexivity on the definition (no BSD/Hodge/NS/YM content)
+00-foundations/ProofOrder.v	244	yang_mills_reduces_to_half	NOT-PORTED	each constant is defined as 1#2; reflexivity on the definition (no BSD/Hodge/NS/YM content)
+00-foundations/ProofOrder.v	249	all_millennium_at_half	NOT-PORTED	each constant is defined as 1#2; reflexivity on the definition (no BSD/Hodge/NS/YM content)
+00-foundations/ProofOrder.v	286	proof_order_necessary_and_complete	NOT-PORTED	conjunction of true <> false, literal 1/2 = 1/2 equalities and reflection_fixed_point (named, Cores.affine_fixed_iff)
+00-foundations/SelfCollapse.v	75	discpoint_is_fixed	TABLE	TDLean.Foundations.CoqCover4.SelfCollapse.descent_table
+00-foundations/SelfCollapse.v	78	no_other_fixed_point	TABLE	TDLean.Foundations.CoqCover4.SelfCollapse.descent_table
+00-foundations/SelfCollapse.v	93	forward_collapse	TABLE	TDLean.Foundations.CoqCover4.SelfCollapse.descent_table
+00-foundations/SelfCollapse.v	104	attractor_theorem	TABLE	TDLean.Foundations.CoqCover4.SelfCollapse.descent_table
+00-foundations/SelfCollapse.v	130	every_stratum_reaches_discpoint	DUPLICATE	forward_collapse (proof is `exact forward_collapse`); TDLean.Foundations.CoqCover4.SelfCollapse.descent_table
+00-foundations/SelfCollapse.v	135	preimage_of_discpoint	TABLE	TDLean.Foundations.CoqCover4.SelfCollapse.descent_table
+00-foundations/SelfCollapse.v	139	preimage_of_gaugecirc	TABLE	TDLean.Foundations.CoqCover4.SelfCollapse.descent_table
+00-foundations/SelfCollapse.v	142	preimage_of_cliffordt	TABLE	TDLean.Foundations.CoqCover4.SelfCollapse.descent_table
+00-foundations/SelfCollapse.v	145	wholes3_has_no_preimage	TABLE	TDLean.Foundations.CoqCover4.SelfCollapse.descent_table
+00-foundations/SelfCollapse.v	152	inverse_reconstruction	TABLE	TDLean.Foundations.CoqCover4.SelfCollapse.descent_table
+00-foundations/SelfCollapse.v	170	attractor_generates_tower	TABLE	TDLean.Foundations.CoqCover4.SelfCollapse.descent_table
+00-foundations/SelfCollapse.v	195	self_collapse	DUPLICATE	forward_collapse (both conjuncts are forward_collapse); TDLean.Foundations.CoqCover4.SelfCollapse.descent_table
+00-foundations/SelfCollapse.v	247	depth_complement_involution	TABLE	TDLean.Foundations.CoqCover4.SelfCollapse.complement_table
+00-foundations/SelfCollapse.v	254	cliffordt_self_dual	TABLE	TDLean.Foundations.CoqCover4.SelfCollapse.complement_table
+00-foundations/SelfCollapse.v	266	involution_structure	TABLE	TDLean.Foundations.CoqCover4.SelfCollapse.complement_table
+00-foundations/SelfCollapse.v	282	formal_anti_collapse	COVERED	TDLean.Foundations.CoqCover4.SelfCollapse.formal_anti_collapse (from TDLean.Synthesis.Cores.fGap_tendsto, fGap_pos, fGap_strictAnti)
+00-foundations/SpaceFromLight.v	45	c2_pos	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.c2_pos
+00-foundations/SpaceFromLight.v	52	div_pos_lemma	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.div_pos_lemma
+00-foundations/SpaceFromLight.v	75	light_rate_equals_c	NOT-PORTED	re-projects the definition `valid_light l := rate l = c /\ rate l > 0`
+00-foundations/SpaceFromLight.v	94	spatial_metric_symmetric	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.dist_symm
+00-foundations/SpaceFromLight.v	100	spatial_metric_self_zero	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.dist_self
+00-foundations/SpaceFromLight.v	110	spatial_distance_nonneg	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.dist_nonneg
+00-foundations/SpaceFromLight.v	119	light_travel_time_nonneg	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.travelTime_nonneg
+00-foundations/SpaceFromLight.v	148	time_represents_change	NOT-PORTED	re-projects the first conjunct of the definition `spatial_change`
+00-foundations/SpaceFromLight.v	155	time_orthogonal_to_space	NOT-PORTED	record projections of a constructor (`rfl`); the event argument is unused
+00-foundations/SpaceFromLight.v	190	c_is_crossing_rate	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.lightlike_iff
+00-foundations/SpaceFromLight.v	201	lightlike_implies_c_propagation	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.lightlike_iff
+00-foundations/SpaceFromLight.v	212	c_rate_iff_lightlike	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.lightlike_iff
+00-foundations/SpaceFromLight.v	245	time_signature_negative	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.signature_opposition
+00-foundations/SpaceFromLight.v	251	space_signatures_positive	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.signature_opposition
+00-foundations/SpaceFromLight.v	256	signature_opposition	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.signature_opposition
+00-foundations/SpaceFromLight.v	267	minkowski_is_signature_weighted	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.mink_weighted
+00-foundations/SpaceFromLight.v	281	zone_boundary_zero_signature	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.mink_weighted
+00-foundations/SpaceFromLight.v	296	causal_trichotomy	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.causal_trichotomy
+00-foundations/SpaceFromLight.v	335	tower_progresses	NOT-PORTED	restates the defining match of `physical_tower` at 0..3
+00-foundations/SpaceFromLight.v	348	GR_kernel_nonempty	NOT-PORTED	vacuous: `exists k : GR_kernel_element, True` (an inductive with constructors)
+00-foundations/SpaceFromLight.v	352	GR_not_fixed_point	NOT-PORTED	vacuous: two distinct constructors of `PhysicalDepth` are distinct
+00-foundations/SpaceFromLight.v	356	GodelExtension_required	NOT-PORTED	vacuous: conjunction of GR_not_fixed_point and GR_kernel_nonempty
+00-foundations/SpaceFromLight.v	371	r_s_positive	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.rS_pos
+00-foundations/SpaceFromLight.v	384	BH_zone_trichotomy	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.bh_zones
+00-foundations/SpaceFromLight.v	398	horizon_is_observer_position	PORTED	TDLean.Foundations.CoqCover4.SpaceFromLight.bh_zones
+00-foundations/SpaceFromLight.v	413	space_from_light	COVERED	TDLean.Foundations.CoqCover4.SpaceFromLight.bh_zones (+ lightlike_iff, dist_symm/self/nonneg, signature_opposition, mink_weighted, causal_trichotomy, rS_pos): conjunction of the ported parts
+00-foundations/StructuralAssumption.v	54	reflection_fixes_half	DUPLICATE	ProofOrder.v reflection_fixed_point (identical statement; named, Synthesis.Cores.affine_fixed_iff)
+00-foundations/StructuralAssumption.v	86	half_reveals_assumption	PORTED	TDLean.Foundations.CoqCover7.half_reveals_assumption
+00-foundations/StructuralAssumption.v	114	absorb_removes_assumption	PORTED	TDLean.Foundations.CoqCover7.absorb_removes_assumption
+00-foundations/StructuralAssumption.v	121	absorb_adds_to_domain	PORTED	TDLean.Foundations.CoqCover7.absorb_adds_to_domain
+00-foundations/StructuralAssumption.v	128	absorb_clears_half_step	PORTED	TDLean.Foundations.CoqCover7.absorb_clears_half_step
+00-foundations/StructuralAssumption.v	151	fully_absorbed_no_reveal	PORTED	TDLean.Foundations.CoqCover7.fully_absorbed_no_reveal
+00-foundations/StructuralAssumption.v	167	half_step_is_assumption_diagnostic	PORTED	TDLean.Foundations.CoqCover7.half_step_is_assumption_diagnostic
+00-foundations/SyntaxEmergence.v	115	effect_expr_necessary	NOT-PORTED	vacuous: `exists f, denotes G f = X` with f the constructor whose denotation is defined as X (or `exists f, f = ObserverExpr d`)
+00-foundations/SyntaxEmergence.v	127	cause_expr_necessary	NOT-PORTED	vacuous: `exists f, denotes G f = X` with f the constructor whose denotation is defined as X (or `exists f, f = ObserverExpr d`)
+00-foundations/SyntaxEmergence.v	155	cause_not_constructible	NOT-PORTED	restated definition: `constructible_in_effect` is a True/False table on constructors; these read it back (plus constructor distinctness)
+00-foundations/SyntaxEmergence.v	159	axiom_not_constructible	NOT-PORTED	restated definition: `constructible_in_effect` is a True/False table on constructors; these read it back (plus constructor distinctness)
+00-foundations/SyntaxEmergence.v	164	reflect_is_constructible	NOT-PORTED	restated definition: `constructible_in_effect` is a True/False table on constructors; these read it back (plus constructor distinctness)
+00-foundations/SyntaxEmergence.v	170	reflect_and_axiom_must_be_distinct	NOT-PORTED	restated definition: `constructible_in_effect` is a True/False table on constructors; these read it back (plus constructor distinctness)
+00-foundations/SyntaxEmergence.v	187	lift_expr_necessary	NOT-PORTED	vacuous: `exists f, denotes G f = X` with f the constructor whose denotation is defined as X (or `exists f, f = ObserverExpr d`)
+00-foundations/SyntaxEmergence.v	201	observer_expr_necessary	NOT-PORTED	vacuous: `exists f, denotes G f = X` with f the constructor whose denotation is defined as X (or `exists f, f = ObserverExpr d`)
+00-foundations/SyntaxEmergence.v	212	unlocated_constructible	NOT-PORTED	restated definition: `constructible_in_effect` is a True/False table on constructors; these read it back (plus constructor distinctness)
+00-foundations/SyntaxEmergence.v	229	syntax_two_constructibility_classes	NOT-PORTED	restated definition: `constructible_in_effect` is a True/False table on constructors; these read it back (plus constructor distinctness)
+00-foundations/SyntaxEmergence.v	268	perturb_observer_removes_observer_expr	PORTED	TDLean.Foundations.CoqCover4.SyntaxEmergence.perturbations_vacuous (conclusion `~ exists! d : nat, True`; the hypothesis is unused)
+00-foundations/SyntaxEmergence.v	293	perturb_overlap_collapses_axiom_reflect	NOT-PORTED	vacuous: the hypothesis is refutable for every GodelSystem (TDLean.Foundations.CoqCover4.SyntaxEmergence.perturbations_vacuous); the conclusion re-projects it
+00-foundations/SyntaxEmergence.v	319	perturb_no_bridge_removes_lift	NOT-PORTED	vacuous: the hypothesis is refutable for every GodelSystem (TDLean.Foundations.CoqCover4.SyntaxEmergence.perturbations_vacuous); the conclusion re-projects it
+00-foundations/SyntaxEmergence.v	337	perturb_complete_system_removes_cause	NOT-PORTED	vacuous: the hypothesis is refutable for every GodelSystem (TDLean.Foundations.CoqCover4.SyntaxEmergence.perturbations_vacuous); the conclusion re-projects it
+00-foundations/SyntaxEmergence.v	384	syntax_emerges_from_substrate	NOT-PORTED	restated definition: `constructible_in_effect` is a True/False table on constructors; these read it back (plus constructor distinctness)
+00-foundations/SyntaxEmergence.v	430	perturbed_forms_are_distinct	NOT-PORTED	vacuous: distinct constructors of SyntaxForm are distinct (`discriminate`)
+00-foundations/SyntaxEmergence.v	443	perturbation_map_injective	NOT-PORTED	vacuous: distinct constructors of SyntaxForm are distinct (`discriminate`)
+00-foundations/SyntaxEmergence.v	463	stratum_syntax_is_emergent	NOT-PORTED	restated definition: `constructible_in_effect` is a True/False table on constructors; these read it back (plus constructor distinctness)
+00-foundations/active_region_polynomial.v	43	phi_r_gt_1	COVERED	TDLean.Foundations.CoqCover8.phi_r_gt_1 (one_lt_goldenRatio, Real.log_pos)
+00-foundations/active_region_polynomial.v	53	log_phi_pos	COVERED	TDLean.Foundations.CoqCover8.phi_r_gt_1 (one_lt_goldenRatio, Real.log_pos)
+00-foundations/active_region_polynomial.v	70	phi_exponent_pos	PORTED	TDLean.Foundations.CoqCover8.phi_exponent_pos
+00-foundations/active_region_polynomial.v	192	phi_k_equals_n	PORTED	TDLean.Foundations.CoqCover8.phi_k_equals_n
+00-foundations/active_region_polynomial.v	207	base_factor_at_log_n	NOT-PORTED	FALSE (Admitted) but not refuted in Lean: n = 7, alpha = 4.5 gives k = 5, bf0 ~ 0.8937, |bf0^(phi^5) - bf0^7| ~ 0.168 > 1/7 (hand/python check, wave_synthesis_ladder.md); a Lean refutation needs certified bounds on exp/log/rpow. Also lives in a module whose global Hypothesis kappa_k_spec is inconsistent (sup bf0 ~ 0.916 < 2^(-1/phi^5))
+00-foundations/active_region_polynomial.v	217	half_to_one_over_n	PORTED	TDLean.Foundations.CoqCover8.half_to_one_over_n (Admitted in Coq; true)
+00-foundations/active_region_polynomial.v	233	active_region_grows	NOT-PORTED	statement is True (the claimed content is only in comments)
+00-foundations/active_region_polynomial.v	373	algorithm_depth	NOT-PORTED	statement is True (the claimed content is only in comments)
+00-foundations/active_region_polynomial.v	400	the_circularity	NOT-PORTED	statement is True (the claimed content is only in comments)
+00-foundations/active_region_polynomial.v	479	T3_may_not_exist	NOT-PORTED	statement is True (the claimed content is only in comments)
+00-foundations/active_region_polynomial.v	564	T3_finding_NP_complete	NOT-PORTED	statement is True (the claimed content is only in comments)
+00-foundations/active_region_polynomial.v	668	geometric_PNP_characterization	NOT-PORTED	statement is True (the claimed content is only in comments)
+00-foundations/cas_core.v	152	non_repudiation	PORTED	TDLean.Foundations.CoqCover7.CAS.non_repudiation (axiom sign_unforgeable as a structure field)
+00-foundations/cas_core.v	172	cross_party_reproducibility	PORTED	TDLean.Foundations.CoqCover7.CAS.cross_party_reproducibility (no axiom needed)
+00-foundations/cas_core.v	215	seeded_is_deterministic	PORTED	TDLean.Foundations.CoqCover7.CAS.seeded_is_deterministic
+00-foundations/cas_core.v	235	seeded_cross_party_reproducibility	PORTED	TDLean.Foundations.CoqCover7.CAS.seeded_cross_party_reproducibility (needs an injective hash, refuted for finite digests by Tables.not_injective_of_finite_hash)
+00-foundations/cascade_conservation.v	86	cascade_conservation_full	NOT-PORTED	P -> P (hypothesis morphism_of_g f is the conclusion); file inconsistent by AxiomSets.cascade_A1_false
+00-foundations/cascade_conservation.v	129	P_NP_same_morphism	NOT-PORTED	P_morphism and NP_morphism are the same definition: A <-> A; the name overclaims
+00-foundations/cascade_conservation.v	147	GF_identity	NOT-PORTED	id (id h) = h: both "functors" are the identity on proofs
+00-foundations/cascade_conservation.v	155	FG_identity	NOT-PORTED	id (id h) = h: both "functors" are the identity on proofs
+00-foundations/closed_info_system.v	95	IS_limit_closed	COVERED	TDLean.Foundations.CoqCover7.IS_limit_closed (kernel of IS_limit is False by definition; Synthesis.Tower.KSystem.limit)
+00-foundations/closed_info_system.v	112	three_things_suffice	COVERED	TDLean.Foundations.CoqCover7.three_things_suffice (Synthesis.Tower.KSystem.tower_domain; reachability hypothesis unused)
+00-foundations/coinductive_hidden_witness.v	37	unfold_op_eq	COVERED	TDLean.Foundations.CoqCover7.unfold_op_eq (Stream'.eta)
+00-foundations/coinductive_hidden_witness.v	43	map_absorbs_witness	COVERED	TDLean.Foundations.CoqCover7.map_absorbs_witness (Stream'.const_eq)
+00-foundations/collapse.v	125	collapse_advances_rank	PORTED	TDLean.Foundations.CoqCover7.collapse_advances_rank
+00-foundations/collapse.v	147	multi_collapse_advances	PORTED	TDLean.Foundations.CoqCover7.multi_collapse_advances (with closed form multiCollapse_eq)
+00-foundations/collapse.v	162	collapse_swap_symmetric	PORTED	TDLean.Foundations.CoqCover7.collapse_swap_symmetric
+00-foundations/collapse.v	212	learning_with_collapse_is_complete	PORTED	TDLean.Foundations.CoqCover7.learning_with_collapse_is_complete
+00-foundations/collapse_axiom.v	426	collapse_self_consistency	NOT-PORTED	Admitted; premise contains_collapse_axiom F is unsatisfiable: AxiomSets.CollapseAxioms.not_contains (with :347) and AxiomSets.CollapseAxioms.proves_nothing (one_collapse_propagates also assumes F proves something)
+00-foundations/collapse_axiom.v	524	one_collapse_propagates	NOT-PORTED	Admitted; premise contains_collapse_axiom F is unsatisfiable: AxiomSets.CollapseAxioms.not_contains (with :347) and AxiomSets.CollapseAxioms.proves_nothing (one_collapse_propagates also assumes F proves something)
+00-foundations/collapse_axiom.v	631	F_C_is_godel_origin	NOT-PORTED	Admitted; premise contains_collapse_axiom F is unsatisfiable: AxiomSets.CollapseAxioms.not_contains (with :347) and AxiomSets.CollapseAxioms.proves_nothing (one_collapse_propagates also assumes F proves something)
+00-foundations/consistency_check.v	138	perturbation_1_has_model	NOT-PORTED	exists x, True / f = f / a field of type True equals I: no model of anything is built (the file never imports collapse_axiom.v)
+00-foundations/consistency_check.v	192	perturbation_2_has_model	NOT-PORTED	exists x, True / f = f / a field of type True equals I: no model of anything is built (the file never imports collapse_axiom.v)
+00-foundations/consistency_check.v	256	perturbation_3_has_model	NOT-PORTED	exists x, True / f = f / a field of type True equals I: no model of anything is built (the file never imports collapse_axiom.v)
+00-foundations/consistency_check.v	308	collapse_axiom_has_model	NOT-PORTED	exists x, True / f = f / a field of type True equals I: no model of anything is built (the file never imports collapse_axiom.v)
+00-foundations/consistency_check.v	415	all_millennium_collapses_consistent	NOT-PORTED	exists x, True / f = f / a field of type True equals I: no model of anything is built (the file never imports collapse_axiom.v)
+00-foundations/consistency_check.v	518	spectra_model_satisfies_collapse	NOT-PORTED	exists x, True / f = f / a field of type True equals I: no model of anything is built (the file never imports collapse_axiom.v)
+00-foundations/core_axiom.v	17	op_sym_correspondence	NOT-PORTED	reflexivity on three hand-assigned literal axis values
+00-foundations/declared_contradiction.v	49	the_contradiction	PORTED	TDLean.Foundations.CoqCover7.the_contradiction (classical; only F_C_proves_godel and godel_second used)
+00-foundations/declared_contradiction.v	76	F_C_consistent	COVERED	TDLean.Foundations.CoqCover7.F_C_consistent (with the_contradiction: AxiomSets.DeclaredContradiction.false)
+00-foundations/first_observation.v	21	first_observation_is_fixed	NOT-PORTED	observe is the identity on a one-constructor type: S = S
+00-foundations/first_observation.v	37	obs_creates_distinction	NOT-PORTED	two distinct constructors are distinct
+00-foundations/first_observation.v	60	axis_fixed_I	TABLE	TDLean.Foundations.CoqCover7.axis_table (field3 = Symbols.Triangle.Sym3.compose3)
+00-foundations/first_observation.v	61	axis_inv_N	TABLE	TDLean.Foundations.CoqCover7.axis_table (field3 = Symbols.Triangle.Sym3.compose3)
+00-foundations/first_observation.v	62	axis_abs_F	TABLE	TDLean.Foundations.CoqCover7.axis_table (field3 = Symbols.Triangle.Sym3.compose3)
+00-foundations/first_observation.v	93	F_is_bisector	NOT-PORTED	literal arithmetic 0 + 90 = 2 * 45 on hand-assigned angle fields
+00-foundations/first_observation.v	108	exactly_six_directions	NOT-PORTED	exhaustiveness of a six-constructor inductive (destruct)
+00-foundations/first_observation.v	129	opposite_involutive	PORTED	TDLean.Foundations.CoqCover7.opposite_involutive
+00-foundations/first_observation.v	155	three_metrics_three_algebras	NOT-PORTED	evaluation of a three-case match (definitional)
+00-foundations/first_observation.v	164	first_observation_generates_all	NOT-PORTED	conjunction of the literal facts above (S = S, constructor distinctness, 0+90 = 90, ...)
+00-foundations/foldcollapse.v	103	gap_one_is_unique	TABLE	TDLean.Foundations.CoqCover5.FoldCollapse.table
+00-foundations/foldcollapse.v	139	gap_one_closes_to_terminal	FALSE	TDLean.Foundations.CoqCover5.FoldCollapse.gap_one_closes_to_terminal_false (Admitted; (One,B)*(Zero,C) = (Zero,B))
+00-foundations/foldcollapse.v	170	terminal_folds_to_identity	TABLE	TDLean.Foundations.CoqCover5.FoldCollapse.table
+00-foundations/foldcollapse.v	186	helix_op_terminal_wraps	FALSE	TDLean.Foundations.CoqCover5.FoldCollapse.helix_op_terminal_wraps_false (Admitted; terminal*generator = (Zero,B), not (Zero,A))
+00-foundations/foldcollapse.v	201	generator_is_terminal_inverse	FALSE	TDLean.Foundations.CoqCover5.FoldCollapse.helix_op_terminal_wraps_false (Admitted; first conjunct false)
+00-foundations/foldcollapse.v	231	generator_visits_all_positions	FALSE	TDLean.Foundations.CoqCover5.FoldCollapse.generator_visits_all_positions_false (Admitted; generator^1 = (Zero,C), position 2 not 4)
+00-foundations/foldcollapse.v	257	all_positions_covered	TABLE	TDLean.Foundations.CoqCover5.FoldCollapse.table
+00-foundations/foldcollapse.v	261	all_helix6_has_six_elements	TABLE	TDLean.Foundations.CoqCover5.FoldCollapse.table
+00-foundations/foldcollapse.v	274	closed_ring_has_no_boundary	NOT-PORTED	vacuous: `exists h', helix_op h g = h'`
+00-foundations/foldcollapse.v	292	fold_isomorphism	FALSE	TDLean.Foundations.CoqCover5.FoldCollapse.fold_isomorphism_false (Admitted; (Zero,A)*(Zero,A) = (One,B))
+00-foundations/foldcollapse.v	306	helix_op_closed	TABLE	TDLean.Foundations.CoqCover5.FoldCollapse.table
+00-foundations/foldcollapse.v	337	helix_inv_correct	FALSE	TDLean.Foundations.CoqCover5.FoldCollapse.helix_inv_correct_false (Admitted; identity*inv identity = (One,B))
+00-foundations/foldcollapse.v	351	helix_inv_symmetric	TABLE	TDLean.Foundations.CoqCover5.FoldCollapse.table
+00-foundations/foldcollapse.v	391	master_fold_theorem	FALSE	TDLean.Foundations.CoqCover5.FoldCollapse.helix_op_terminal_wraps_false (Admitted; first conjunct false; also helix_inv_correct_false, fold_isomorphism_false)
+00-foundations/generative_law.v	28	prod_length_eq	PORTED	TDLean.Foundations.CoqCover7.prod_length_eq
+00-foundations/generative_law.v	69	dec_eq_prod	NOT-PORTED	decidability data (Defined); in Lean the built-in instances instDecidableEqProd / List.decidableBEx
+00-foundations/generative_law.v	81	in_kron_image_dec	NOT-PORTED	decidability data (Defined); in Lean the built-in instances instDecidableEqProd / List.decidableBEx
+00-foundations/generative_law.v	113	closure_unique	NOT-PORTED	re-projects the record field cl_unique
+00-foundations/generative_law.v	125	sq_gt_self	PORTED	TDLean.Foundations.CoqCover7.sq_gt_self
+00-foundations/generative_law.v	218	Fin9_complete	TABLE	TDLean.Foundations.CoqCover7.triadic_table
+00-foundations/generative_law.v	231	Fin9_nodup	TABLE	TDLean.Foundations.CoqCover7.triadic_table
+00-foundations/generative_law.v	288	triadic_unique	TABLE	TDLean.Foundations.CoqCover7.triadic_table
+00-foundations/generative_law.v	311	triadic_gap	TABLE	TDLean.Foundations.CoqCover7.triadic_table
+00-foundations/generative_law.v	319	triadic_card	TABLE	TDLean.Foundations.CoqCover7.triadic_table
+00-foundations/generative_law.v	332	triadic_generative_law	TABLE	TDLean.Foundations.CoqCover7.triadic_table
+00-foundations/godelian_space.v	219	iterate_increases_position	NOT-PORTED	vacuous: assumes `consistent F`, and the file's axioms make every system inconsistent (TDLean.Foundations.AxiomSets.GodelianSpaceAxioms.not_consistent)
+00-foundations/godelian_space.v	242	iterate_bounded	NOT-PORTED	restates Axiom position_bounds
+00-foundations/godelian_space.v	269	native_cannot_solve	NOT-PORTED	vacuous: assumes `consistent F`, and the file's axioms make every system inconsistent (TDLean.Foundations.AxiomSets.GodelianSpaceAxioms.not_consistent)
+00-foundations/godelian_space.v	283	millennium_requires_external_system	NOT-PORTED	vacuous: assumes `consistent F`, and the file's axioms make every system inconsistent (TDLean.Foundations.AxiomSets.GodelianSpaceAxioms.not_consistent)
+00-foundations/godelian_space.v	307	coordinate_system	NOT-PORTED	vacuous: `exists c, c = godel_coordinates F`
+00-foundations/godelian_space.v	332	PNP_is_boundary	NOT-PORTED	restates Axiom PNP_position (`1 - 1 = 0`)
+00-foundations/godelian_space.v	350	PNP_maximally_unprovable	NOT-PORTED	vacuous: assumes `consistent F`, and the file's axioms make every system inconsistent (TDLean.Foundations.AxiomSets.GodelianSpaceAxioms.not_consistent); Admitted
+00-foundations/godelian_space.v	381	RH_BSD_same_position	NOT-PORTED	restates Axioms RH_position, BSD_position (both postulated `1 - 0.5`); no RH/BSD content
+00-foundations/godelian_space.v	390	RH_BSD_same_godel_coordinate	NOT-PORTED	restates Axioms RH_position, BSD_position (both postulated `1 - 0.5`); no RH/BSD content
+00-foundations/godelian_space.v	403	solving_RH_equivalent_BSD	NOT-PORTED	vacuous: conclusion is `True` (name overclaims an RH/BSD equivalence)
+00-foundations/godelian_space.v	424	millennium_problems_are_coordinate_axes	NOT-PORTED	vacuous: unique existence of a given function (`exists! c, forall d, c d = godel_coordinates F d`, by funext)
+00-foundations/godelian_space.v	448	solution_is_zero_distance	NOT-PORTED	identity: `solves F d` is defined as `proves F (dimension_fixed_point d)`
+00-foundations/godelian_space.v	501	millennium_is_godel_fixed_point	NOT-PORTED	restates Axiom fixed_point_is_godel
+00-foundations/godelian_space.v	509	self_unsolvability	NOT-PORTED	vacuous: assumes `consistent F`, and the file's axioms make every system inconsistent (TDLean.Foundations.AxiomSets.GodelianSpaceAxioms.not_consistent)
+00-foundations/godelian_space.v	518	RH_BSD_coordinate	NOT-PORTED	restates Axioms RH_position, BSD_position (both postulated `1 - 0.5`); no RH/BSD content
+00-foundations/godelian_space.v	525	PNP_at_boundary	NOT-PORTED	restates Axiom PNP_position (`1 - 1 = 0`)
+00-foundations/godelian_space.v	532	six_coordinates_complete	NOT-PORTED	vacuous: unique existence of a given function (`exists! c, forall d, c d = godel_coordinates F d`, by funext)
+00-foundations/godelian_space.v	549	proof_requires_new_system	NOT-PORTED	vacuous: assumes `consistent F`, and the file's axioms make every system inconsistent (TDLean.Foundations.AxiomSets.GodelianSpaceAxioms.not_consistent)
+00-foundations/hidden_witness_type.v	20	witness_absorbs	NOT-PORTED	A -> A (map_operator A is defined as A -> A)
+00-foundations/hidden_witness_type.v	29	tautology_has_hidden_witness	NOT-PORTED	A -> A (map_operator A is defined as A -> A)
+00-foundations/holonomy_axiom_reduction.v	83	empty_ortho_anything	COVERED	TDLean.Foundations.CoqCover5.Holonomy.empty_ortho (from TDLean.Foundations.Diagonal.unique_fun_iff)
+00-foundations/holonomy_axiom_reduction.v	95	empty_ortho_prop	COVERED	TDLean.Foundations.CoqCover5.Holonomy.empty_ortho (from TDLean.Foundations.Diagonal.unique_fun_iff)
+00-foundations/holonomy_axiom_reduction.v	108	unit_unit_contr	COVERED	TDLean.Foundations.CoqCover5.Holonomy.unit_ortho (from TDLean.Foundations.Diagonal.unique_fun_iff)
+00-foundations/holonomy_axiom_reduction.v	115	empty_Contr	COVERED	TDLean.Foundations.CoqCover5.Holonomy.empty_ortho (from TDLean.Foundations.Diagonal.unique_fun_iff)
+00-foundations/holonomy_axiom_reduction.v	132	empty_ortho_full	COVERED	TDLean.Foundations.CoqCover5.Holonomy.empty_ortho (from TDLean.Foundations.Diagonal.unique_fun_iff)
+00-foundations/holonomy_axiom_reduction.v	187	witness_minimal_unique	COVERED	TDLean.Foundations.CoqCover5.Holonomy.unit_ortho (from TDLean.Foundations.Diagonal.unique_fun_iff)
+00-foundations/holonomy_axiom_reduction.v	195	transp_unique	COVERED	TDLean.Foundations.CoqCover5.Holonomy.empty_ortho (from TDLean.Foundations.Diagonal.unique_fun_iff)
+00-foundations/holonomy_axiom_reduction.v	210	pythagorean_invariance_min	NOT-PORTED	restated definition: upper_triangle_min and lower_triangle_min f are both defined as witness_minimal (`reflexivity`)
+00-foundations/holonomy_axiom_reduction.v	215	witness_invariant_min	COVERED	TDLean.Foundations.CoqCover5.Holonomy.unit_ortho (from TDLean.Foundations.Diagonal.unique_fun_iff)
+00-foundations/holonomy_axiom_reduction.v	225	infgpd_self_similar_min	COVERED	TDLean.Foundations.CoqCover5.Holonomy.main_conjecture_min (Axiom ReflexiveType realised by Unit: TDLean.Foundations.Diagonal.reflexiveType_unit)
+00-foundations/holonomy_axiom_reduction.v	243	flat_unique	PORTED	TDLean.Foundations.CoqCover5.Holonomy.contr_all_eq
+00-foundations/holonomy_axiom_reduction.v	258	unit_winding	TABLE	TDLean.Foundations.CoqCover5.Holonomy.winding
+00-foundations/holonomy_axiom_reduction.v	261	unit_fixed_point	TABLE	TDLean.Foundations.CoqCover5.Holonomy.winding
+00-foundations/holonomy_axiom_reduction.v	265	zero_not_unit	TABLE	TDLean.Foundations.CoqCover5.Holonomy.winding
+00-foundations/holonomy_axiom_reduction.v	275	main_conjecture_min	COVERED	TDLean.Foundations.CoqCover5.Holonomy.main_conjecture_min (Axiom ReflexiveType realised by Unit: TDLean.Foundations.Diagonal.reflexiveType_unit)
+00-foundations/holonomy_conjecture.v	80	transp_infgpd_unique	PORTED	TDLean.Foundations.CoqCover5.Holonomy.contr_all_eq' (each: a Contr hypothesis makes any two points equal)
+00-foundations/holonomy_conjecture.v	102	infgpd_self_similar	NOT-PORTED	re-projects the section Variable infgpd_diagonal (a DiagonalCondition, which forces a subsingleton: TDLean.Foundations.Diagonal.subsingleton_of_diagonal)
+00-foundations/holonomy_conjecture.v	122	pythagorean_invariance	NOT-PORTED	restated definition: both triangles are defined as `witness` (`reflexivity`)
+00-foundations/holonomy_conjecture.v	129	witness_is_invariant	PORTED	TDLean.Foundations.CoqCover5.Holonomy.contr_all_eq' (each: a Contr hypothesis makes any two points equal)
+00-foundations/holonomy_conjecture.v	152	flat_maps_agree	PORTED	TDLean.Foundations.CoqCover5.Holonomy.contr_all_eq' (each: a Contr hypothesis makes any two points equal)
+00-foundations/holonomy_conjecture.v	180	winding_complete_invariant	NOT-PORTED	restated definition: HolonomyEquiv n m := n = m
+00-foundations/holonomy_conjecture.v	188	unit_winding_exists	TABLE	TDLean.Foundations.CoqCover5.Holonomy.winding'
+00-foundations/holonomy_conjecture.v	193	unit_winding_fixed_point	TABLE	TDLean.Foundations.CoqCover5.Holonomy.winding'
+00-foundations/holonomy_conjecture.v	199	unit_winding_nonzero	TABLE	TDLean.Foundations.CoqCover5.Holonomy.winding'
+00-foundations/holonomy_conjecture.v	205	zero_not_normalized	TABLE	TDLean.Foundations.CoqCover5.Holonomy.winding'
+00-foundations/holonomy_conjecture.v	236	main_conjecture	NOT-PORTED	tuple of the section Variable infgpd_diagonal (forces a subsingleton: TDLean.Foundations.Diagonal.subsingleton_of_diagonal) with the trivial facts above; content covered by TDLean.Foundations.CoqCover5.Holonomy.main_conjecture_min
+00-foundations/holonomy_conjecture.v	246	self_witnessing_holonomy	NOT-PORTED	tuple of the section Variable infgpd_diagonal (forces a subsingleton: TDLean.Foundations.Diagonal.subsingleton_of_diagonal) with the trivial facts above; content covered by TDLean.Foundations.CoqCover5.Holonomy.main_conjecture_min
+00-foundations/holonomy_conjecture.v	253	witness_is_corner	PORTED	TDLean.Foundations.CoqCover5.Holonomy.contr_all_eq' (each: a Contr hypothesis makes any two points equal)
+00-foundations/mul_as_wit_comp.v	83	one_is_multiplicative_identity_left	NOT-PORTED	Admitted; the file's Nat is an empty type and Axiom zero_witness posits an element of it (TDLean.Foundations.CoqCover7.wnat_empty); file inconsistent (wave_synthesis_ladder.md)
+00-foundations/mul_as_wit_comp.v	90	zero_annihilates	NOT-PORTED	about the empty type Nat (TDLean.Foundations.CoqCover7.wnat_empty) and the axiom zero_witness; mul_preserves_witness is a constructor case split
+00-foundations/mul_as_wit_comp.v	100	mul_preserves_witness	NOT-PORTED	about the empty type Nat (TDLean.Foundations.CoqCover7.wnat_empty) and the axiom zero_witness; mul_preserves_witness is a constructor case split
+00-foundations/mul_as_wit_comp.v	115	loop_closure	NOT-PORTED	exists f, f = id and f y = y (restated definition of construct_identity)
+00-foundations/mul_id_absorb_witness.v	32	equal_sign_is_derived	NOT-PORTED	the identity function satisfies id x = x
+00-foundations/mul_id_absorb_witness.v	42	equality_has_map_operator	NOT-PORTED	constructs data (a constant stream), not a proposition
+00-foundations/mul_id_absorb_witness.v	52	one_is_absorbed_witness	NOT-PORTED	the identity function satisfies id x = x
+00-foundations/rays_make_measurement.v	60	IN_unmeasurable_without_G	NOT-PORTED	lookups in a hand-written table (MV_omega is written in for I-N), or exists n, f r = n
+00-foundations/rays_make_measurement.v	75	all_rays_project_onto_G	NOT-PORTED	lookups in a hand-written table (MV_omega is written in for I-N), or exists n, f r = n
+00-foundations/rays_make_measurement.v	103	I_measures_N_through_G	NOT-PORTED	lookups in a hand-written table (MV_omega is written in for I-N), or exists n, f r = n
+00-foundations/rays_make_measurement.v	113	rayG_necessary_for_measurement	NOT-PORTED	lookups in a hand-written table (MV_omega is written in for I-N), or exists n, f r = n
+00-foundations/rays_make_measurement.v	158	map_fixed_iff_on_G	COVERED	TDLean.Foundations.CoqCover7.map_fixed_iff_on_G (Symbols.Refutations.swap_fixed_iff_diag)
+00-foundations/rays_make_measurement.v	170	measurement_lives_on_Ray_G	COVERED	TDLean.Foundations.CoqCover7.measurement_lives_on_Ray_G (Prod.swap_swap)
+00-foundations/rays_make_measurement.v	203	norm_symmetric	PORTED	TDLean.Foundations.CoqCover7.norm_symmetric
+00-foundations/rays_make_measurement.v	212	norm_map_invariant	DUPLICATE	rays_make_measurement.v norm_symmetric (identical statement); named on TDLean.Foundations.CoqCover7.norm_symmetric
+00-foundations/rays_make_measurement.v	232	rayG_is_measurement	NOT-PORTED	lookups in a hand-written table (MV_omega is written in for I-N), or exists n, f r = n
+00-foundations/set_witnessing.v	33	null_neq_empty	TABLE	TDLean.Foundations.CoqCover4.SetWitnessing.nothing_table
+00-foundations/set_witnessing.v	52	empty_at_level_zero	TABLE	TDLean.Foundations.CoqCover4.SetWitnessing.nothing_table
+00-foundations/set_witnessing.v	56	null_has_no_level	TABLE	TDLean.Foundations.CoqCover4.SetWitnessing.nothing_table
+00-foundations/set_witnessing.v	59	witnessed_has_level	NOT-PORTED	vacuous: `exists n, Some (depth s) = Some n`
+00-foundations/set_witnessing.v	65	extend_strictly_deeper	PORTED	TDLean.Foundations.CoqCover4.SetWitnessing.extend_strictly_deeper
+00-foundations/set_witnessing.v	84	W0_produces_null	NOT-PORTED	restated definition: `fst`/`snd` of the literal pair `W0 := (Null, Empty)`
+00-foundations/set_witnessing.v	85	W0_produces_empty	NOT-PORTED	restated definition: `fst`/`snd` of the literal pair `W0 := (Null, Empty)`
+00-foundations/set_witnessing.v	88	W0_products_distinct	TABLE	TDLean.Foundations.CoqCover4.SetWitnessing.nothing_table
+00-foundations/set_witnessing.v	104	mul6_mod2	TABLE	TDLean.Foundations.CoqCover4.SetWitnessing.mod6_facts
+00-foundations/set_witnessing.v	113	mul6_mod3	TABLE	TDLean.Foundations.CoqCover4.SetWitnessing.mod6_facts
+00-foundations/set_witnessing.v	122	mod6_mod2	TABLE	TDLean.Foundations.CoqCover4.SetWitnessing.mod6_facts
+00-foundations/set_witnessing.v	133	mod6_mod3	TABLE	TDLean.Foundations.CoqCover4.SetWitnessing.mod6_facts
+00-foundations/set_witnessing.v	175	exp2_pos	PORTED	TDLean.Foundations.CoqCover4.SetWitnessing.fermat_odd
+00-foundations/set_witnessing.v	178	pow2_mod2	PORTED	TDLean.Foundations.CoqCover4.SetWitnessing.fermat_odd
+00-foundations/set_witnessing.v	185	fermat_mod2	PORTED	TDLean.Foundations.CoqCover4.SetWitnessing.fermat_odd
+00-foundations/set_witnessing.v	225	fermat_is_resonant	FALSE	TDLean.Foundations.CoqCover4.SetWitnessing.fermat_is_resonant_false (F_0 = 3); true for n >= 1: TDLean.Foundations.CoqCover4.SetWitnessing.fermat_is_resonant_of_pos
+00-foundations/set_witnessing.v	256	implicit_order_refl	PORTED	TDLean.Foundations.CoqCover4.SetWitnessing.orders
+00-foundations/set_witnessing.v	259	implicit_order_trans	PORTED	TDLean.Foundations.CoqCover4.SetWitnessing.orders
+00-foundations/set_witnessing.v	264	orders_irreducible	PORTED	TDLean.Foundations.CoqCover4.SetWitnessing.orders
+00-foundations/set_witnessing.v	293	all_sets_reachable	PORTED	TDLean.Foundations.CoqCover4.SetWitnessing.all_reachable (vacuous: `reachable` is `True` built structurally)
+00-foundations/twodiagonalwitnesses.v	66	F_is_fixed_point	TABLE	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.table (field_op = TDLean.Symbols.Triangle.Sym3.compose3)
+00-foundations/twodiagonalwitnesses.v	69	I_is_fixed_point	TABLE	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.table (field_op = TDLean.Symbols.Triangle.Sym3.compose3)
+00-foundations/twodiagonalwitnesses.v	73	N_not_fixed_point	TABLE	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.table (field_op = TDLean.Symbols.Triangle.Sym3.compose3)
+00-foundations/twodiagonalwitnesses.v	79	two_poles_distinct	TABLE	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.table (field_op = TDLean.Symbols.Triangle.Sym3.compose3)
+00-foundations/twodiagonalwitnesses.v	83	exactly_two_poles	TABLE	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.table (field_op = TDLean.Symbols.Triangle.Sym3.compose3)
+00-foundations/twodiagonalwitnesses.v	109	witness1_observes_equator	TABLE	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.table (field_op = TDLean.Symbols.Triangle.Sym3.compose3)
+00-foundations/twodiagonalwitnesses.v	114	witness2_observes_everything	TABLE	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.table (field_op = TDLean.Symbols.Triangle.Sym3.compose3)
+00-foundations/twodiagonalwitnesses.v	119	witnesses_agree_on_equator	TABLE	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.table (field_op = TDLean.Symbols.Triangle.Sym3.compose3)
+00-foundations/twodiagonalwitnesses.v	141	equator_is_field_identity	TABLE	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.table (field_op = TDLean.Symbols.Triangle.Sym3.compose3)
+00-foundations/twodiagonalwitnesses.v	150	equator_is_known	NOT-PORTED	restated definition: `equator_known := I_s`
+00-foundations/twodiagonalwitnesses.v	175	N_and_I_are_diagonal_witnesses	TABLE	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.table (field_op = TDLean.Symbols.Triangle.Sym3.compose3)
+00-foundations/twodiagonalwitnesses.v	207	witness1_touches_north_pole	TABLE	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.table (field_op = TDLean.Symbols.Triangle.Sym3.compose3)
+00-foundations/twodiagonalwitnesses.v	212	witness2_is_south_pole	TABLE	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.table (field_op = TDLean.Symbols.Triangle.Sym3.compose3)
+00-foundations/twodiagonalwitnesses.v	217	simultaneous_pole_observation	TABLE	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.table (field_op = TDLean.Symbols.Triangle.Sym3.compose3)
+00-foundations/twodiagonalwitnesses.v	264	canonical_witnesses_unique	PORTED	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.attractor_unique
+00-foundations/twodiagonalwitnesses.v	279	TwoDiagonalWitnessesResolveTheField	TABLE	TDLean.Foundations.CoqCover4.TwoDiagonalWitnesses.table (field_op = TDLean.Symbols.Triangle.Sym3.compose3)
+00-foundations/witness_transp_eval.v	90	goodharts_law	NOT-PORTED	re-projects the record field gap
+00-foundations/witness_transp_eval.v	140	witness_transparent_ungameable	NOT-PORTED	Admitted and not derivable: nothing relates question_curator (self_witness wtb) to gamed_behavior sat (they may be equal); the record types have no closed inhabitants
+00-foundations/witness_transp_eval.v	203	three_evaluation_types	NOT-PORTED	re-project record fields (wg_coherent, agi_complete) / exists op, op = x
+00-foundations/witness_transp_eval.v	259	agi_complete_is_own_benchmark	NOT-PORTED	re-project record fields (wg_coherent, agi_complete) / exists op, op = x
+00-foundations/witness_transp_eval.v	283	evaluation_dissolves	NOT-PORTED	re-project record fields (wg_coherent, agi_complete) / exists op, op = x
+00-foundations/GodelianSpace.v	38	gdist_nonneg	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.gdist_metric
+00-foundations/GodelianSpace.v	41	gdist_sym	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.gdist_metric
+00-foundations/GodelianSpace.v	47	gdist_zero_clean	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.gdist_metric
+00-foundations/GodelianSpace.v	62	gdist_triangle	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.gdist_metric
+00-foundations/GodelianSpace.v	121	delta_nonneg	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.delta_facts (file axioms coord_in_01, godel_bound as hypotheses)
+00-foundations/GodelianSpace.v	127	delta_positive_for_consistent	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.delta_facts (file axioms coord_in_01, godel_bound as hypotheses)
+00-foundations/GodelianSpace.v	159	sqrt5_gt_2	PORTED	TDLean.Foundations.CoqCover2.sqrt5_bounds
+00-foundations/GodelianSpace.v	168	sqrt5_lt_3	PORTED	TDLean.Foundations.CoqCover2.sqrt5_bounds
+00-foundations/GodelianSpace.v	177	sqrt5_sq	PORTED	TDLean.Foundations.CoqCover2.sqrt5_bounds
+00-foundations/GodelianSpace.v	192	millennium_coord_in_01	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	202	RH_BSD_same_coord	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	206	PvsNP_at_boundary	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	210	Poincare_at_origin	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	214	YangMills_is_1_over_3	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	218	Hodge_coord_in_range	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	247	phi_conj_recip	PORTED	TDLean.Foundations.CoqCover2.phiConj_facts
+00-foundations/GodelianSpace.v	252	phi_conj_plus_1_eq_phi	PORTED	TDLean.Foundations.CoqCover2.phiConj_facts
+00-foundations/GodelianSpace.v	273	regimes_partition	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.regimes
+00-foundations/GodelianSpace.v	279	regimes_cover_all	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.regimes
+00-foundations/GodelianSpace.v	283	regimes_disjoint	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.regimes
+00-foundations/GodelianSpace.v	287	symmetry_forces_half	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	309	kolmogorov_exponent_from_d3	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.crossing_table
+00-foundations/GodelianSpace.v	313	YangMills_crossing	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.crossing_table
+00-foundations/GodelianSpace.v	317	RH_crossing	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.crossing_table
+00-foundations/GodelianSpace.v	321	BSD_crossing	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.crossing_table
+00-foundations/GodelianSpace.v	325	Hodge_crossing	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.crossing_table
+00-foundations/GodelianSpace.v	330	BSD_is_double_RH	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.crossing_table
+00-foundations/GodelianSpace.v	338	coordinate_strict_order	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace.coord_table
+00-foundations/GodelianSpace.v	368	ksat_ratio_in_01	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.ksat_facts (file axioms on alpha_freeze/alpha_sat/G as hypotheses)
+00-foundations/GodelianSpace.v	388	hard_core_in_01	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.ksat_facts (file axioms on alpha_freeze/alpha_sat/G as hypotheses)
+00-foundations/GodelianSpace.v	402	PvsNP_structure	NOT-PORTED	literal coord PvsNP = 1 conjoined with Axiom permanent_wall restated; the axiom says no surjection NPClass->PClass on opaque types (TDLean.Foundations.Diagonal.retraction_iff_surjective), refutable once P is nonempty and P <= NP
+00-foundations/GodelianSpace.v	431	NS_reduces_to_1D_system	NOT-PORTED	is Axiom NS_implies_K41 verbatim (proof: exact NS_implies_K41); NS_regular, spectral_slope are uninterpreted Parameters
+00-foundations/GodelianSpace.v	441	godelian_space_structure	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace.godelian_space_structure (k-SAT/G axioms as hypotheses)
+00-foundations/GodelianSpace2.v	89	equator_iff_half	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.involution_facts
+00-foundations/GodelianSpace2.v	112	involution_in_01	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.involution_facts
+00-foundations/GodelianSpace2.v	117	involution_involution	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.involution_facts
+00-foundations/GodelianSpace2.v	122	involution_fixed_point_unique	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.involution_facts
+00-foundations/GodelianSpace2.v	129	clifford_torus_is_fixed_set	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.involution_facts
+00-foundations/GodelianSpace2.v	141	s3_partitioned_by_clifford	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.involution_facts
+00-foundations/GodelianSpace2.v	154	solid_tori_symmetric	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.involution_facts
+00-foundations/GodelianSpace2.v	195	sqrt5_gt_2	PORTED	TDLean.Foundations.CoqCover2.sqrt5_bounds'
+00-foundations/GodelianSpace2.v	202	sqrt5_lt_3	PORTED	TDLean.Foundations.CoqCover2.sqrt5_bounds'
+00-foundations/GodelianSpace2.v	209	sqrt5_sq	PORTED	TDLean.Foundations.CoqCover2.sqrt5_bounds'
+00-foundations/GodelianSpace2.v	212	stratum_depth_in_01	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.stratum_depth_in_01
+00-foundations/GodelianSpace2.v	238	nesting_dist_nonneg	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.ndist_pseudometric (pseudometric only: gen(1/2) and CliffordTorus are at distance 0)
+00-foundations/GodelianSpace2.v	241	nesting_dist_sym	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.ndist_pseudometric (pseudometric only: gen(1/2) and CliffordTorus are at distance 0)
+00-foundations/GodelianSpace2.v	248	nesting_dist_triangle	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.ndist_pseudometric (pseudometric only: gen(1/2) and CliffordTorus are at distance 0)
+00-foundations/GodelianSpace2.v	275	nesting_chain	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	313	poincare_at_origin	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	317	yangmills_at_third	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	321	RH_at_half	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	325	BSD_at_half	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	329	RH_BSD_same_stratum	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	333	RH_BSD_same_coord	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	337	hodge_coord	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	341	PvsNP_at_boundary	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	346	millennium_coord_in_01	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	362	RH_wall_is_clifford_torus	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	371	RH_wall_is_involution_fixed_set	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	380	RH_is_unique_fixed_point	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.coord_half_iff
+00-foundations/GodelianSpace2.v	390	only_RH_BSD_on_clifford	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.coord_half_iff
+00-foundations/GodelianSpace2.v	415	all_problems_nest_inside_poincare	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.coord_half_iff
+00-foundations/GodelianSpace2.v	433	PvsNP_deepest	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.coord_half_iff
+00-foundations/GodelianSpace2.v	451	millennium_nesting_order	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	494	dimension_vs_difficulty	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	533	RH_coefficient_is_circle_period	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	538	BSD_coefficient_is_full_period	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	543	elliptic_is_double_half	TABLE	TDLean.Foundations.CoqCover2.GodelianSpace2.nesting_tables
+00-foundations/GodelianSpace2.v	576	delta_positive_for_consistent	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.axiom_consequences (file axioms as hypotheses; same statements as in GodelianSpace.v)
+00-foundations/GodelianSpace2.v	614	ksat_ratio_in_01	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.axiom_consequences (file axioms as hypotheses; same statements as in GodelianSpace.v)
+00-foundations/GodelianSpace2.v	626	hard_core_in_01	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.axiom_consequences (file axioms as hypotheses; same statements as in GodelianSpace.v)
+00-foundations/GodelianSpace2.v	638	PvsNP_structure	NOT-PORTED	two literals (coord 1, dim 0) conjoined with Axiom permanent_wall restated; see GodelianSpace.v PvsNP_structure and TDLean.Foundations.Diagonal.retraction_iff_surjective
+00-foundations/GodelianSpace2.v	651	godelian_space_is_S3_nesting	PORTED	TDLean.Foundations.CoqCover2.GodelianSpace2.godelian_space_is_S3_nesting
+00-foundations/SpaceAsHom.v	23	zones_disjoint	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	36	fixed_point_empty_kernel	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	39	all_others_nonempty	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	66	light_occupies_observer	NOT-PORTED	conjunction of Axioms light_invariance and light_zero_proper_time about uninterpreted Parameters
+00-foundations/SpaceAsHom.v	86	spacetime_4d	NOT-PORTED	3 + 1 = 4 after rewriting with Axioms space_3d, time_1d (spatial_dims, temporal_dims are Parameters)
+00-foundations/SpaceAsHom.v	90	time_fills_spatial_kernel	NOT-PORTED	Axiom time_1d (temporal_dims = 1) restated as = kernel_size D_half (a literal 1)
+00-foundations/SpaceAsHom.v	94	spacetime_is_godel_extension	NOT-PORTED	unfolds spacetime_dims and rewrites Axiom time_1d; no content beyond the axiom
+00-foundations/SpaceAsHom.v	112	time_is_observer_zone	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	115	space_is_effect_zone	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	120	minus_sign_is_zone_boundary	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	141	c_is_crossing_rate	NOT-PORTED	conjunction of Axioms massless_at_c, massive_below_c, nothing_over_c verbatim
+00-foundations/SpaceAsHom.v	161	GR_QM_same_depth	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	164	GR_kernel_one	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	167	unified_kernel_zero	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	171	one_step_to_unification	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	184	GR_QM_cannot_unify_at_D_third	PORTED	TDLean.Foundations.CoqCover3.SpaceAsHom.GR_QM_cannot_unify_at_D_third (strengthened: no axiom needed; the axiom shared_kernel_no_unification is itself provable, TDLean.Foundations.CoqCover3.SpaceAsHom.shared_kernel_no_unification)
+00-foundations/SpaceAsHom.v	210	horizon_is_observer	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	213	interior_is_cause	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	217	singularity_is_vanishing_point	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	221	bh_zones_distinct	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	230	hawking_is_kernel_leaking	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	247	space_dim_derived_from_hom	NOT-PORTED	is Axiom light_fp_forces_3d verbatim
+00-foundations/SpaceAsHom.v	252	sig_forced_by_light	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	265	unified_at_vanishing_point	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	268	others_below_vanishing	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	275	kernels_collapse_at_unified	TABLE	TDLean.Foundations.CoqCover3.SpaceAsHom.space_tables
+00-foundations/SpaceAsHom.v	284	physics_as_triple	NOT-PORTED	conjunction of table facts (space_tables) with Axioms light_invariance, light_zero_proper_time, time_1d, space_is_hom_light restated
+00-foundations/StreamReduction.v	36	sym3_exhaustive	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	40	fixed_point_is_diagonal	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	59	project_F	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.project_F
+00-foundations/StreamReduction.v	83	div_mod_reconstruction	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.div_mod_reconstruction
+00-foundations/StreamReduction.v	90	stream_reconstruction	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.stream_reconstruction
+00-foundations/StreamReduction.v	99	answer_in_range	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.answer_in_range
+00-foundations/StreamReduction.v	121	encode_mod_2	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.halfstep_roundtrip
+00-foundations/StreamReduction.v	129	encode_div_2	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.halfstep_roundtrip
+00-foundations/StreamReduction.v	138	encode_decode_rank	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.halfstep_roundtrip
+00-foundations/StreamReduction.v	145	encode_decode_info	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.halfstep_roundtrip
+00-foundations/StreamReduction.v	167	halfstep_extracts_info	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.halfstep_roundtrip
+00-foundations/StreamReduction.v	175	halfstep_extracts_rank	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.halfstep_roundtrip
+00-foundations/StreamReduction.v	183	halfstep_roundtrip	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.halfstep_roundtrip
+00-foundations/StreamReduction.v	213	idempotents	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	218	M_absorbs	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	221	M_absorbs_right	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	224	compose5_closed	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	229	nonassoc_witness	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	233	nonassoc_lhs	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	236	nonassoc_rhs	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	239	solving_path	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	245	stream_count	TABLE	TDLean.Foundations.CoqCover1.StreamReduction.stream_tables
+00-foundations/StreamReduction.v	258	reduce_answer	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.reduce_answer
+00-foundations/StreamReduction.v	266	reduce_mod_1	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.reduce_answer
+00-foundations/StreamReduction.v	272	reduce_small	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.reduce_answer
+00-foundations/StreamReduction.v	289	observer_descends	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.observer_descends
+00-foundations/StreamReduction.v	293	observer_never_vanishes	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.observer_descends
+00-foundations/StreamReduction.v	297	reduction_level_invariant	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.reduce_answer
+00-foundations/StreamReduction.v	332	close_makes_closed	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.close_makes_closed
+00-foundations/StreamReduction.v	339	closed_is_even	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.parity_separates_phases
+00-foundations/StreamReduction.v	348	gap_is_odd	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.parity_separates_phases
+00-foundations/StreamReduction.v	357	parity_separates_phases	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.parity_separates_phases
+00-foundations/StreamReduction.v	391	STREAM_REDUCTION_MASTER	PORTED	TDLean.Foundations.CoqCover1.StreamReduction.STREAM_REDUCTION_MASTER
+00-foundations/WitnessLemma.v	44	cube_period_correct	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	48	coprime_2_3	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	49	coprime_2_5	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	50	coprime_2_7	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	51	coprime_3_5	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	52	coprime_3_7	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	53	coprime_5_7	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	56	cube_axes_orthonormal	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	93	balance_valid	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	105	field_eq_bound	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.fieldEq_lt
+00-foundations/WitnessLemma.v	114	robinson_in_bridge	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.robinson_in_bridge
+00-foundations/WitnessLemma.v	145	euclid_betweenness	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	151	critical_equidistant	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	179	color_is_witness	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.color_is_witness
+00-foundations/WitnessLemma.v	211	absorb_valid	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.fieldEq_lt
+00-foundations/WitnessLemma.v	220	tower_valid	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.tower_valid
+00-foundations/WitnessLemma.v	228	absorb_fixed	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.absorb_fixed
+00-foundations/WitnessLemma.v	249	curv_valid	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.cube_self_witnesses
+00-foundations/WitnessLemma.v	257	cell_cube_valid	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.cube_self_witnesses
+00-foundations/WitnessLemma.v	268	cube_self_witnesses	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.cube_self_witnesses
+00-foundations/WitnessLemma.v	303	critical_line_nonempty	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	309	balance_flattens	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	314	equator_equidistant	TABLE	TDLean.Foundations.CoqCover1.WitnessLemma.witness_tables
+00-foundations/WitnessLemma.v	336	bridge_scale	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.bridge_scale
+00-foundations/WitnessLemma.v	347	field_period	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.field_period
+00-foundations/WitnessLemma.v	365	spectral_partition	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.color_is_witness
+00-foundations/WitnessLemma.v	370	spectral_sets_nonempty	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.spectral_sets_nonempty
+00-foundations/WitnessLemma.v	380	critical_spectral_set_is_equator	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.critical_spectral_set_is_equator
+00-foundations/WitnessLemma.v	406	canonical_valid	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.canonical_valid
+00-foundations/WitnessLemma.v	417	T_diag_gives_canonical	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.T_diag_gives_canonical
+00-foundations/WitnessLemma.v	420	T_id_identity	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.T_diag_gives_canonical
+00-foundations/WitnessLemma.v	424	T_absorb_canonical	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.T_absorb_canonical
+00-foundations/WitnessLemma.v	433	T_shift_valid	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.T_shift_valid
+00-foundations/WitnessLemma.v	444	add_mod5	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.add_mod5
+00-foundations/WitnessLemma.v	503	solver_valid	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.solver_valid
+00-foundations/WitnessLemma.v	519	diagonal_solver_correct	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.T_diag_gives_canonical
+00-foundations/WitnessLemma.v	538	WITNESS_LEMMA_MASTER	PORTED	TDLean.Foundations.CoqCover1.WitnessLemma.WITNESS_LEMMA_MASTER
+00-foundations/projective_genesis.v	27	genesis_dec	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	44	fixed_and_witness_distinct	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	52	null_is_unique_generator	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	63	generation_is_total	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	74	simultaneous_generation	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	87	metric_is_nontrivial	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	93	distinction_is_self_sealing	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	125	observer_observed_distinct	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	129	null_self_reflects	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	133	reflection_is_directed	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	140	witness_does_not_reflect	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	147	reflection_is_total	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	159	fixed_is_image	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	166	witness_is_image	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	179	metric_is_nontrivial	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	184	reflection_is_self_sealing	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	220	source_shadow_distinct	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	224	null_is_unique_projector	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	232	fixed_is_unique_source	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	240	witness_is_unique_shadow	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	248	projection_is_deterministic	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	264	metric_is_nontrivial	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	271	projection_is_self_sealing	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	307	metrics_are_identical	TABLE	TDLean.Foundations.CoqCover3.ProjectiveGenesis.genesis_tables
+00-foundations/projective_genesis.v	356	unit_positive	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	360	unit_nonzero	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	385	side_P1_P2	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	390	side_P1_P3	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	397	side_P2_P3	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	405	equilateral_triangle	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	427	midpoint_is_half	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	435	height_is_sqrt3_over2	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	443	diagonal_squared	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	452	sum_of_angles	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	471	R_circum_positive	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	479	r_in_positive	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	488	circumradius_twice_inradius	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	497	first_witness_returns	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.triangle_facts
+00-foundations/projective_genesis.v	537	pi_as_limit	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.pi_as_limit (Admitted in Coq; true, from Symbols.Polygon.ngon_limit)
+00-foundations/projective_genesis.v	545	pi_is_unique_closure	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.pi_is_unique_closure (Admitted in Coq; true, uniqueness of limits)
+00-foundations/projective_genesis.v	560	system_closure	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.system_closure
+00-foundations/projective_genesis.v	638	first_mediant_is_3_2	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	645	mediant_between_seeds	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	655	log_unit_positive	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	661	diagonal_metric_additive	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	675	sb_doubling	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	683	sb_order_unbounded	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	697	sin_upper	COVERED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.sin_upper (= mathlib Real.sin_lt)
+00-foundations/projective_genesis.v	701	ngon_upper_bound	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.ngon_bounds
+00-foundations/projective_genesis.v	713	sin_taylor_lower	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.sin_taylor_lower (Admitted in Coq; true for all x > 0)
+00-foundations/projective_genesis.v	717	ngon_lower_bound	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.ngon_bounds
+00-foundations/projective_genesis.v	749	farey_diagonal_indexes_pi	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_diagonal_indexes_pi
+00-foundations/projective_genesis.v	776	projective_genesis_complete	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.projective_genesis_complete
+00-foundations/projective_genesis.v	856	exp_log_unit_is_mediant	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	864	taylor_coefficients_at_diagonal	DUPLICATE	exp_log_unit_is_mediant (identical up to an unused binder n; name overclaims, no Taylor coefficient appears); Lean TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	883	odd_factorial_step_positive	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	901	odd_steps_increasing	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.farey_facts
+00-foundations/projective_genesis.v	929	alternating_remainder_sin	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.alternating_remainder_sin (Admitted in Coq; true)
+00-foundations/projective_genesis.v	935	sin_taylor_lower_closed	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.sin_taylor_lower (Coq proof went through the Admitted alternating_remainder_sin)
+00-foundations/projective_genesis.v	953	taylor_farey_correspondence	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.taylor_farey_correspondence
+00-foundations/projective_genesis.v	979	projective_genesis_final	PORTED	TDLean.Foundations.CoqCover3.ProjectiveGeometry.projective_genesis_final
