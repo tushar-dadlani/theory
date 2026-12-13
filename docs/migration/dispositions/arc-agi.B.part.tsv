@@ -1,0 +1,121 @@
+arc-agi/ARC2_Benchmark.v	260	task1_parses	TABLE	TDLean.ARC.CoqCover20.benchmark_parses
+arc-agi/ARC2_Benchmark.v	292	task2_parses	TABLE	TDLean.ARC.CoqCover20.benchmark_parses
+arc-agi/ARC2_Benchmark.v	325	task3_parses	TABLE	TDLean.ARC.CoqCover20.benchmark_parses
+arc-agi/ARC2_Benchmark.v	359	task4_parses	TABLE	TDLean.ARC.CoqCover20.benchmark_parses
+arc-agi/ARC2_Benchmark.v	390	task5_parses	TABLE	TDLean.ARC.CoqCover20.benchmark_parses
+arc-agi/ARC2_Benchmark.v	409	task1_train_count	TABLE	TDLean.ARC.CoqCover20.benchmark_counts
+arc-agi/ARC2_Benchmark.v	416	task1_test_count	TABLE	TDLean.ARC.CoqCover20.benchmark_counts
+arc-agi/ARC2_Benchmark.v	423	task3_train_count	TABLE	TDLean.ARC.CoqCover20.benchmark_counts
+arc-agi/ARC2_Benchmark.v	430	task4_test_count	TABLE	TDLean.ARC.CoqCover20.benchmark_counts
+arc-agi/ARC2_Benchmark.v	438	task1_output_count	TABLE	TDLean.ARC.CoqCover20.benchmark_counts
+arc-agi/ARC2_Benchmark.v	445	task4_output_count	TABLE	TDLean.ARC.CoqCover20.benchmark_counts
+arc-agi/ARC2_Benchmark.v	512	task1_stats	TABLE	TDLean.ARC.CoqCover20.benchmark_stats
+arc-agi/ARC2_Benchmark.v	516	task3_stats	TABLE	TDLean.ARC.CoqCover20.benchmark_stats
+arc-agi/ARC2_Benchmark.v	520	task4_stats	TABLE	TDLean.ARC.CoqCover20.benchmark_stats
+arc-agi/ARC2_ComponentBenchmark.v	334	taskCO1_parses	TABLE	TDLean.ARC.CoqCover20.component_parses
+arc-agi/ARC2_ComponentBenchmark.v	355	taskCO2_demo_is_count	TABLE	TDLean.ARC.CoqCover20.component_table
+arc-agi/ARC2_ComponentBenchmark.v	359	taskCO2_parses	TABLE	TDLean.ARC.CoqCover20.component_parses
+arc-agi/ARC2_ComponentBenchmark.v	385	taskCO3_parses	TABLE	TDLean.ARC.CoqCover20.component_parses
+arc-agi/ARC2_ComponentBenchmark.v	409	taskCO4_demo_is_fill	TABLE	TDLean.ARC.CoqCover20.component_table
+arc-agi/ARC2_ComponentBenchmark.v	413	taskCO4_parses	TABLE	TDLean.ARC.CoqCover20.component_parses
+arc-agi/ARC2_ComponentBenchmark.v	441	taskCO5_parses	TABLE	TDLean.ARC.CoqCover20.component_parses
+arc-agi/ARC2_ComponentBenchmark.v	465	taskCO6_parses	TABLE	TDLean.ARC.CoqCover20.component_parses
+arc-agi/ARC2_ComponentBenchmark.v	481	count_to_color_empty	TABLE	TDLean.ARC.CoqCover20.component_table
+arc-agi/ARC2_ComponentBenchmark.v	486	count_to_color_all_zero	TABLE	TDLean.ARC.CoqCover20.component_table
+arc-agi/ARC2_ComponentBenchmark.v	491	count_to_color_full_2x3	TABLE	TDLean.ARC.CoqCover20.component_table
+arc-agi/ARC2_ComponentBenchmark.v	521	first_nonzero_row_all_zero	TABLE	TDLean.ARC.CoqCover20.component_table
+arc-agi/ARC2_ComponentBenchmark.v	526	first_nonzero_row_finds_first	TABLE	TDLean.ARC.CoqCover20.component_table
+arc-agi/ARC2_ComponentBenchmark.v	531	recolor_uniform_zero_zeros	TABLE	TDLean.ARC.CoqCover20.component_table
+arc-agi/ARC2_ComponentBenchmark.v	542	fill_with_first_all_zero	TABLE	TDLean.ARC.CoqCover20.component_table
+arc-agi/ARC2_ComponentBenchmark.v	547	recolor_to_first_all_zero	TABLE	TDLean.ARC.CoqCover20.component_table
+arc-agi/ARC2_CompositionalBenchmark.v	388	taskC1_demo1_is_flip_h	TABLE	TDLean.ARC.CoqCover20.compositional_table
+arc-agi/ARC2_CompositionalBenchmark.v	392	taskC1_demo2_is_rotate_180	TABLE	TDLean.ARC.CoqCover20.compositional_table
+arc-agi/ARC2_CompositionalBenchmark.v	401	taskC1_parses	TABLE	TDLean.ARC.CoqCover20.compositional_parses
+arc-agi/ARC2_CompositionalBenchmark.v	426	taskC2_demo1_is_transpose	TABLE	TDLean.ARC.CoqCover20.compositional_table
+arc-agi/ARC2_CompositionalBenchmark.v	430	taskC2_demo2_is_flip_h	TABLE	TDLean.ARC.CoqCover20.compositional_table
+arc-agi/ARC2_CompositionalBenchmark.v	439	taskC2_parses	TABLE	TDLean.ARC.CoqCover20.compositional_parses
+arc-agi/ARC2_CompositionalBenchmark.v	468	taskC3_parses	TABLE	TDLean.ARC.CoqCover20.compositional_parses
+arc-agi/ARC2_CompositionalBenchmark.v	503	taskC4_demo1_is_rotate_90	TABLE	TDLean.ARC.CoqCover20.compositional_table
+arc-agi/ARC2_CompositionalBenchmark.v	507	taskC4_demo2_is_rotate_90	TABLE	TDLean.ARC.CoqCover20.compositional_table
+arc-agi/ARC2_CompositionalBenchmark.v	518	taskC4_parses	TABLE	TDLean.ARC.CoqCover20.compositional_parses
+arc-agi/ARC2_CompositionalBenchmark.v	564	taskC5_parses	TABLE	TDLean.ARC.CoqCover20.compositional_parses
+arc-agi/ARC2_CompositionalBenchmark.v	587	taskC6_demo1_is_flip_v	TABLE	TDLean.ARC.CoqCover20.compositional_table
+arc-agi/ARC2_CompositionalBenchmark.v	591	taskC6_demo2_is_flip_v	TABLE	TDLean.ARC.CoqCover20.compositional_table
+arc-agi/ARC2_CompositionalBenchmark.v	601	taskC6_parses	TABLE	TDLean.ARC.CoqCover20.compositional_parses
+arc-agi/ARC2_CompositionalBenchmark.v	624	taskC7_demo1_is_identity	TABLE	TDLean.ARC.CoqCover20.compositional_table
+arc-agi/ARC2_CompositionalBenchmark.v	628	taskC7_demo2_is_flip_h	TABLE	TDLean.ARC.CoqCover20.compositional_table
+arc-agi/ARC2_CompositionalBenchmark.v	637	taskC7_parses	TABLE	TDLean.ARC.CoqCover20.compositional_parses
+arc-agi/ARC2_CompositionalBenchmark.v	650	taskC5_associativity_concrete	COVERED	TDLean.ARC.CoqCover20.taskC5_assoc (from BenchCompositional.compose_laws)
+arc-agi/ARC2_CompositionalBenchmark.v	666	associativity_specific_grid	TABLE	TDLean.ARC.CoqCover20.compositional_table
+arc-agi/ARC2_CompositionalBenchmark.v	707	flip_h_squared_concrete	TABLE	TDLean.ARC.CoqCover20.compositional_table
+arc-agi/ARC2_CompositionalBenchmark.v	711	rotate_90_quad_id_concrete	TABLE	TDLean.ARC.CoqCover20.compositional_table
+arc-agi/ARC2_CorpusBenchmark.v	342	arc_007bbfb7_input_parses	TABLE	TDLean.ARC.CoqCover20.corpus_parses
+arc-agi/ARC2_CorpusBenchmark.v	382	taskA_parses	TABLE	TDLean.ARC.CoqCover20.corpus_parses
+arc-agi/ARC2_CorpusBenchmark.v	389	taskA_train1_detected	TABLE	TDLean.ARC.CoqCover20.corpus_table
+arc-agi/ARC2_CorpusBenchmark.v	393	taskA_train2_detected	TABLE	TDLean.ARC.CoqCover20.corpus_table
+arc-agi/ARC2_CorpusBenchmark.v	417	taskB_parses	TABLE	TDLean.ARC.CoqCover20.corpus_parses
+arc-agi/ARC2_CorpusBenchmark.v	468	taskC_parses	TABLE	TDLean.ARC.CoqCover20.corpus_parses
+arc-agi/ARC2_CorpusBenchmark.v	475	taskC_train1_detected	TABLE	TDLean.ARC.CoqCover20.corpus_table
+arc-agi/ARC2_CorpusBenchmark.v	479	taskC_train2_detected	TABLE	TDLean.ARC.CoqCover20.corpus_table
+arc-agi/ARC2_CorpusBenchmark.v	503	taskD_parses	TABLE	TDLean.ARC.CoqCover20.corpus_parses
+arc-agi/ARC2_CorpusBenchmark.v	531	taskE_parses	TABLE	TDLean.ARC.CoqCover20.corpus_parses
+arc-agi/ARC2_CorpusBenchmark.v	534	taskE_real_grid_parses	TABLE	TDLean.ARC.CoqCover20.corpus_table
+arc-agi/ARC2_CorpusBenchmark.v	561	taskF_parses	TABLE	TDLean.ARC.CoqCover20.corpus_parses
+arc-agi/ARC2_CorpusBenchmark.v	572	arc_007bbfb7_input_rows	TABLE	TDLean.ARC.CoqCover20.corpus_table
+arc-agi/ARC2_CorpusBenchmark.v	603	taskA_has_3_train_pairs	TABLE	TDLean.ARC.CoqCover20.corpus_table
+arc-agi/ARC2_CorpusBenchmark.v	607	taskB_has_3_train_pairs	TABLE	TDLean.ARC.CoqCover20.corpus_table
+arc-agi/ARC2_CorpusBenchmark.v	611	taskC_has_3_train_pairs	TABLE	TDLean.ARC.CoqCover20.corpus_table
+arc-agi/ARC2_CorpusBenchmark.v	615	taskD_has_3_train_pairs	TABLE	TDLean.ARC.CoqCover20.corpus_table
+arc-agi/ARC2_CorpusBenchmark.v	620	taskA_has_1_test	TABLE	TDLean.ARC.CoqCover20.corpus_table
+arc-agi/ARC2_CorpusBenchmark.v	624	taskB_has_1_test	TABLE	TDLean.ARC.CoqCover20.corpus_table
+arc-agi/ARC2_CorpusBenchmark.v	628	taskC_has_1_test	TABLE	TDLean.ARC.CoqCover20.corpus_table
+arc-agi/ARC2_CorpusBenchmark.v	632	taskD_has_1_test	TABLE	TDLean.ARC.CoqCover20.corpus_table
+arc-agi/ARC2_MixedBenchmark.v	423	taskM1_demo1_is_count	TABLE	TDLean.ARC.CoqCover20.mixed_table
+arc-agi/ARC2_MixedBenchmark.v	427	taskM1_demo2_is_flip_h	TABLE	TDLean.ARC.CoqCover20.mixed_table
+arc-agi/ARC2_MixedBenchmark.v	436	taskM1_parses	TABLE	TDLean.ARC.CoqCover20.mixed_parses
+arc-agi/ARC2_MixedBenchmark.v	462	taskM2_demo1_is_fill	TABLE	TDLean.ARC.CoqCover20.mixed_table
+arc-agi/ARC2_MixedBenchmark.v	466	taskM2_demo2_is_rotate_180	TABLE	TDLean.ARC.CoqCover20.mixed_table
+arc-agi/ARC2_MixedBenchmark.v	476	taskM2_parses	TABLE	TDLean.ARC.CoqCover20.mixed_parses
+arc-agi/ARC2_MixedBenchmark.v	502	taskM3_demo1_is_flip_v	TABLE	TDLean.ARC.CoqCover20.mixed_table
+arc-agi/ARC2_MixedBenchmark.v	506	taskM3_demo2_is_recolor	TABLE	TDLean.ARC.CoqCover20.mixed_table
+arc-agi/ARC2_MixedBenchmark.v	516	taskM3_parses	TABLE	TDLean.ARC.CoqCover20.mixed_parses
+arc-agi/ARC2_MixedBenchmark.v	546	taskM4_demo1_is_transpose	TABLE	TDLean.ARC.CoqCover20.mixed_table
+arc-agi/ARC2_MixedBenchmark.v	550	taskM4_demo2_is_count	TABLE	TDLean.ARC.CoqCover20.mixed_table
+arc-agi/ARC2_MixedBenchmark.v	560	taskM4_parses	TABLE	TDLean.ARC.CoqCover20.mixed_parses
+arc-agi/ARC2_MixedBenchmark.v	597	taskM5_parses	TABLE	TDLean.ARC.CoqCover20.mixed_parses
+arc-agi/ARC2_MixedBenchmark.v	623	taskM6_demo1_is_rotate_90	TABLE	TDLean.ARC.CoqCover20.mixed_table
+arc-agi/ARC2_MixedBenchmark.v	627	taskM6_demo2_is_fill	TABLE	TDLean.ARC.CoqCover20.mixed_table
+arc-agi/ARC2_MixedBenchmark.v	637	taskM6_parses	TABLE	TDLean.ARC.CoqCover20.mixed_parses
+arc-agi/ARC2_MixedBenchmark.v	649	mixed_compose_definition	DUPLICATE	same statement as ARC2_CompositionalBenchmark.v:eval_compose (named by TDLean.ARC.BenchCompositional.compose_laws); restated in TDLean.ARC.CoqCover20.mixed_laws
+arc-agi/ARC2_MixedBenchmark.v	654	flip_h_then_count_concrete	TABLE	TDLean.ARC.CoqCover20.mixed_table
+arc-agi/ARC2_NegativeBenchmark.v	339	taskN1_parse_fails	TABLE	TDLean.ARC.CoqCover20.negative_parse_fails
+arc-agi/ARC2_NegativeBenchmark.v	355	taskN2_parse_fails	TABLE	TDLean.ARC.CoqCover20.negative_parse_fails
+arc-agi/ARC2_NegativeBenchmark.v	371	taskN3_parse_fails	TABLE	TDLean.ARC.CoqCover20.negative_parse_fails
+arc-agi/ARC2_NegativeBenchmark.v	395	taskN4_no_demos_means_identity	TABLE	TDLean.ARC.CoqCover20.negative_table
+arc-agi/ARC2_NegativeBenchmark.v	399	taskN4_parses	TABLE	TDLean.ARC.CoqCover20.negative_parses
+arc-agi/ARC2_NegativeBenchmark.v	430	taskN5_parses	TABLE	TDLean.ARC.CoqCover20.negative_parses
+arc-agi/ARC2_NegativeBenchmark.v	451	taskN6_parses	TABLE	TDLean.ARC.CoqCover20.negative_parses
+arc-agi/ARC2_NegativeBenchmark.v	489	taskN7_demo1_is_flip_h	TABLE	TDLean.ARC.CoqCover20.negative_table
+arc-agi/ARC2_NegativeBenchmark.v	493	taskN7_demo2_is_rotate_180	TABLE	TDLean.ARC.CoqCover20.negative_table
+arc-agi/ARC2_NegativeBenchmark.v	502	taskN7_parses	TABLE	TDLean.ARC.CoqCover20.negative_parses
+arc-agi/ARC2_NegativeBenchmark.v	524	taskN8_compose_structure	TABLE	TDLean.ARC.CoqCover20.negative_table
+arc-agi/ARC2_NegativeBenchmark.v	530	taskN8_compose_evaluates_to_identity	COVERED	TDLean.ARC.CoqCover20.negative_general (definitional; instance of BenchCompositional.compose_laws)
+arc-agi/ARC2_NegativeBenchmark.v	534	taskN8_parses	TABLE	TDLean.ARC.CoqCover20.negative_parses
+arc-agi/ARC2_NegativeBenchmark.v	552	taskN9_parses	TABLE	TDLean.ARC.CoqCover20.negative_parses
+arc-agi/ARC2_NegativeBenchmark.v	572	taskN10_parses	TABLE	TDLean.ARC.CoqCover20.negative_parses
+arc-agi/ARC2_NegativeBenchmark.v	583	detector_total	NOT-PORTED	vacuous: states exists y, f x = y, true of every total function (noted in TDLean.ARC.Bench header)
+arc-agi/ARC2_NegativeBenchmark.v	588	detector_unknown_to_identity	TABLE	TDLean.ARC.CoqCover20.negative_table
+arc-agi/ARC2_NegativeBenchmark.v	593	multi_demo_total	NOT-PORTED	vacuous: states exists y, f x = y, true of every total function (noted in TDLean.ARC.Bench header)
+arc-agi/ARC2_NegativeBenchmark.v	603	multi_demo_singleton	PORTED	TDLean.ARC.CoqCover20.negative_general
+arc-agi/ARC2_NegativeBenchmark.v	608	eval_identity_is_identity	PORTED	TDLean.ARC.CoqCover20.negative_general
+arc-agi/ARC2_NegativeBenchmark.v	613	eval_total	NOT-PORTED	vacuous: states exists y, f x = y, true of every total function (noted in TDLean.ARC.Bench header)
+arc-agi/ARC2_NegativeBenchmark.v	618	kleisli_full_total	NOT-PORTED	vacuous: states exists y, f x = y, true of every total function (noted in TDLean.ARC.Bench header)
+arc-agi/ARC2_NegativeBenchmark.v	623	solve_raw_task_total	NOT-PORTED	vacuous: states exists y, f x = y, true of every total function (noted in TDLean.ARC.Bench header)
+arc-agi/ARC2_NegativeBenchmark.v	643	identity_preserves_arbitrary_grid	TABLE	TDLean.ARC.CoqCover20.negative_table
+arc-agi/ARC2_NegativeBenchmark.v	653	kleisli_color_full_total	NOT-PORTED	vacuous: states exists y, f x = y, true of every total function (noted in TDLean.ARC.Bench header)
+arc-agi/ARC2_PerformanceBenchmark.v	278	transpose_squared_cost_5	TABLE	TDLean.ARC.CoqCover20.transpose_cost_bound
+arc-agi/ARC2_PerformanceBenchmark.v	285	transpose_squared_cost_factors	PORTED	TDLean.ARC.CoqCover20.transpose_cost_bound (the "cost bound" is the literal polynomial n*m*n*m; no cost model)
+arc-agi/ARC2_MixedBenchmark.v	705	mixed_id_left	DUPLICATE	same statement as ARC2_CompositionalBenchmark.v:compose_id_left (named by TDLean.ARC.BenchCompositional.compose_laws); restated in TDLean.ARC.CoqCover20.mixed_laws
+arc-agi/ARC2_MixedBenchmark.v	709	mixed_id_right	DUPLICATE	same statement as ARC2_CompositionalBenchmark.v:compose_id_right (named by TDLean.ARC.BenchCompositional.compose_laws); restated in TDLean.ARC.CoqCover20.mixed_laws
+arc-agi/ARC2_MixedBenchmark.v	714	mixed_associativity	DUPLICATE	same statement as ARC2_CompositionalBenchmark.v:compose_associativity (named by TDLean.ARC.BenchCompositional.compose_laws); restated in TDLean.ARC.CoqCover20.mixed_laws
+arc-agi/ARC2_CompositionalBenchmark.v	525	taskC4_equals_rotate_180	PORTED	TDLean.ARC.CoqCover20.taskC4_rot90_twice (definitional; plus = rotate_180 on rectangular grids via ARC.rotate90_rotate90)
