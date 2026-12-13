@@ -7,7 +7,9 @@
   mathematics behind them is a handful of short, classical facts, proved here:
 
   * **Lawvere's fixed-point theorem** (`lawvere`): if `e : A → (A → B)` is surjective, every
-    `f : B → B` has a fixed point. It is not in mathlib. Consequences:
+    `f : B → B` has a fixed point. It is not in mathlib. This is the repo's one proof of it:
+    `TDLean.Category.Lawvere.lawvere_fixed_point` (the `category-topos/` oracle name) is a
+    restatement of `lawvere` with the map explicit. Consequences:
     - `cascade_conservation.v:28-32` (`Hom_iso`, `Hom_iso_inv`, `A3_apply`) and
       `holonomy_conjecture.v:93 DiagonalCondition` are Lawvere's hypothesis, so they force the
       type to have at most one point (`subsingleton_of_reflexive`, `unique_of_diagonal`).

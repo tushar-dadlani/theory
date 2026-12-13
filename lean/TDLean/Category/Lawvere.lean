@@ -23,7 +23,12 @@
   `SelfReferentialTopos.v`'s `map_is_endo`, `fwd_bwd_cancel` (Admitted) and its capstone are
   false (`map_is_endo_false`, `fwd_bwd_cancel_false`), and its `comp7` is not associative,
   so there is no category, let alone a topos; its banner says "ZERO Admitted".
+
+  LAWVERE IS PROVED ONCE. `lawvere_fixed_point` below is a restatement of
+  `TDLean.Foundations.Diagonal.lawvere` (same hypotheses and conclusion; only the
+  map `φ` is explicit here), which is the choice-free primary proof.
 -/
+import TDLean.Foundations.Diagonal
 import Mathlib.Order.Heyting.Basic
 import Mathlib.Order.Nat
 import Mathlib.Data.Fintype.Basic
@@ -40,12 +45,16 @@ namespace TDLean.Category.Lawvere
 
 /-- **Lawvere's fixed-point theorem**: if `φ : A → (A → B)` is surjective, every
   `g : B → B` has a fixed point.
+
+  This is the same statement as `TDLean.Foundations.Diagonal.lawvere` (there the map is an
+  implicit argument), and it is now proved as that theorem's restatement, so the repo has
+  one proof of Lawvere. The statement and the explicit-`φ` argument order are kept for the
+  existing callers (`Category.CoqCover1`). Axiom tier unchanged: no axioms (`CategoryWave1`).
   ORACLE: category-topos/CategoryInterval.v : lawvere_fixed_point;
   category-topos/SelfReferentialTopos.v : lawvere -/
 theorem lawvere_fixed_point {A B : Type*} (φ : A → A → B) (hφ : Function.Surjective φ)
-    (g : B → B) : ∃ b, g b = b := by
-  obtain ⟨a, ha⟩ := hφ fun x => g (φ x x)
-  exact ⟨φ a a, (congrFun ha a).symm⟩
+    (g : B → B) : ∃ b, g b = b :=
+  TDLean.Foundations.Diagonal.lawvere hφ g
 
 /-- ORACLE: category-topos/CategoryInterval.v : lawvere_no_surjection -/
 theorem lawvere_no_surjection {A B : Type*} (g : B → B) (hg : ∀ b, g b ≠ b) (φ : A → A → B) :
