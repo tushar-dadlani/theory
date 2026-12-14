@@ -160,7 +160,7 @@ def col (g : Grid) (j : Nat) : List Nat := g.map (fun r => r.getD j 0)
 /-- ORACLE: arc-agi/ARC2_GeometricTransforms.v -- auxiliary to this port -/
 theorem heads_of_rect {w : Nat} : ∀ {g : Grid}, IsRect (w + 1) g → heads g = col g 0
   | [], _ => rfl
-  | [] :: _, h => by simp [IsRect] at h
+  | [] :: _, h => absurd (h [] (.head _)).symm (Nat.succ_ne_zero w)
   | (c :: r) :: rs, h => by
       have h' : IsRect (w + 1) rs := fun s hs => h s (List.mem_cons_of_mem _ hs)
       simp [heads, col, heads_of_rect h', List.getD]
@@ -168,7 +168,7 @@ theorem heads_of_rect {w : Nat} : ∀ {g : Grid}, IsRect (w + 1) g → heads g =
 /-- ORACLE: arc-agi/ARC2_GeometricTransforms.v -- auxiliary to this port -/
 theorem tails_of_rect {w : Nat} : ∀ {g : Grid}, IsRect (w + 1) g → tails g = g.map List.tail
   | [], _ => rfl
-  | [] :: _, h => by simp [IsRect] at h
+  | [] :: _, h => absurd (h [] (.head _)).symm (Nat.succ_ne_zero w)
   | (c :: r) :: rs, h => by
       have h' : IsRect (w + 1) rs := fun s hs => h s (List.mem_cons_of_mem _ hs)
       simp [tails, tails_of_rect h']
@@ -283,6 +283,11 @@ theorem transpose_flipV {w : Nat} {g : Grid} (hne : g ≠ []) (hr : IsRect w g) 
   rw [transpose_eq_cols hne' hr', transpose_eq_cols hne hr]
   simp [flipH, flipV, col_reverse, Function.comp_def]
 
+/-- `List.getD_eq_getElem` through core lemmas only (the mathlib proof uses `Classical.choice`). -/
+private theorem getD_eq_getElem' (l : List Nat) (d : Nat) {n : Nat} (h : n < l.length) :
+    l.getD n d = l[n] := by
+  rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h]; rfl
+
 /-- ORACLE: arc-agi/ARC2_GeometricTransforms.v -- auxiliary to this port -/
 theorem col_flipH {w : Nat} {g : Grid} (hr : IsRect w g) {j : Nat} (hj : j < w) :
     col (flipH g) j = col g (w - 1 - j) := by
@@ -291,8 +296,8 @@ theorem col_flipH {w : Nat} {g : Grid} (hr : IsRect w g) {j : Nat} (hj : j < w) 
   intro r hrg
   have hl : r.length = w := hr r hrg
   simp only [Function.comp_apply]
-  rw [List.getD_eq_getElem _ _ (by simpa [hl] using hj),
-    List.getD_eq_getElem _ _ (by rw [hl]; omega), List.getElem_reverse]
+  rw [getD_eq_getElem' _ _ (by simpa [hl] using hj),
+    getD_eq_getElem' _ _ (by rw [hl]; omega), List.getElem_reverse]
   congr 1; omega
 
 /-- `transpose ∘ flip_h = flip_v ∘ transpose` on nonempty rectangular grids.
@@ -453,7 +458,9 @@ theorem demoLookup_eq (ds : List NatDemo) (g : Grid) :
   | cons d ds ih =>
       obtain ⟨gi, go⟩ := d
       by_cases h : g = gi
-      · subst h; simp [demoLookup, gridEqb_refl]
+      · subst h
+        rw [List.find?_cons_of_pos (p := fun d : NatDemo => d.1 == g) (beq_iff_eq.2 rfl)]
+        simp only [demoLookup, gridEqb_refl, ↓reduceIte, Option.map]
       · have hb : gridEqb g gi = false := by
           cases hb : gridEqb g gi
           · rfl

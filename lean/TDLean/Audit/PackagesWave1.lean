@@ -60,8 +60,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Packages.GHS.gForward_eq_mul
 
-/-- info: 'TDLean.Packages.GHS.inverseZero_iff' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Packages.GHS.inverseZero_iff' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Packages.GHS.inverseZero_iff
 

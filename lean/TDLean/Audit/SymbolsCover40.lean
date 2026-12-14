@@ -24,7 +24,7 @@ import TDLean.Symbols.CoqCover40
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover40.fano_triadic_table
 
-/-- info: 'TDLean.Symbols.CoqCover40.ghs_self_triple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover40.ghs_self_triple' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover40.ghs_self_triple
 

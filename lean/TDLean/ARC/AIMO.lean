@@ -39,12 +39,12 @@ def encodeSym (rank info : ℕ) : ℕ := 2 * rank + info % 2
 /-- ORACLE: arc-agi/aimo3_roundtrip.v : encode_injective -/
 theorem encode_injective {r₁ r₂ i₁ i₂ : ℕ} (h₁ : i₁ ≤ 1) (h₂ : i₂ ≤ 1)
     (h : encodeSym r₁ i₁ = encodeSym r₂ i₂) : r₁ = r₂ ∧ i₁ = i₂ := by
-  unfold encodeSym at h; omega
+  unfold encodeSym at h; constructor <;> omega
 
 /-- ORACLE: arc-agi/aimo3_roundtrip.v : decode_encode_rank, decode_encode_info, perfect_roundtrip -/
 theorem decode_encode (r i : ℕ) (h : i ≤ 1) :
     encodeSym r i / 2 = r ∧ encodeSym r i % 2 = i := by
-  unfold encodeSym; omega
+  unfold encodeSym; constructor <;> omega
 
 /-- ORACLE: arc-agi/aimo3_roundtrip.v : encode_decode -/
 theorem encode_decode (h : ℕ) : encodeSym (h / 2) (h % 2) = h := by
@@ -61,7 +61,8 @@ theorem gap_eq_dist (p a : ℕ) : gap p a = Nat.dist p a := by
   unfold gap Nat.dist; split <;> omega
 
 /-- ORACLE: arc-agi/aimo3_symbol_geometry.v : gap_zero_iff_equal -/
-theorem gap_zero_iff (p a : ℕ) : gap p a = 0 ↔ p = a := by unfold gap; split <;> omega
+theorem gap_zero_iff (p a : ℕ) : gap p a = 0 ↔ p = a := by
+  unfold gap; split <;> (constructor <;> intro <;> omega)
 
 /-- ORACLE: arc-agi/aimo3_symbol_geometry.v : gap_symmetric, gap_axis_well_defined -/
 theorem gap_comm (p a : ℕ) : gap p a = gap a p := by unfold gap; split <;> split <;> omega
@@ -78,7 +79,9 @@ def transitAP (a g : ℕ) (s : Bool) : ℕ := if s then a - g else a + g
 theorem roundtrip (p a : ℕ) :
     transitPA p (gap p a) (decide (p ≤ a)) = a ∧ transitAP a (gap p a) (decide (p ≤ a)) = p := by
   unfold transitPA transitAP gap
-  by_cases h : p ≤ a <;> simp [h] <;> omega
+  by_cases h : p ≤ a <;>
+    simp only [h, decide_true, decide_false, Bool.false_eq_true, ↓reduceIte] <;>
+    constructor <;> omega
 
 /-- ORACLE: arc-agi/aimo3_roundtrip.v : cert_captures_parity, parity_diff -/
 theorem gap_parity (p a : ℕ) : (p % 2 + a % 2) % 2 = gap p a % 2 := by
@@ -87,7 +90,7 @@ theorem gap_parity (p a : ℕ) : (p % 2 + a % 2) % 2 = gap p a % 2 := by
 /-- ORACLE: arc-agi/aimo3_roundtrip.v : even_gap_same_parity
   ORACLE: arc-agi/aimo3_symbol_geometry.v : halfstep_match_iff_even_gap, even_gap_mod -/
 theorem even_gap_iff (p a : ℕ) : gap p a % 2 = 0 ↔ p % 2 = a % 2 := by
-  unfold gap; split <;> omega
+  unfold gap; split <;> (constructor <;> intro <;> omega)
 
 /-- ORACLE: arc-agi/aimo3_roundtrip.v : Axis
   ORACLE: arc-agi/aimo3_symbol_geometry.v : Axis -/

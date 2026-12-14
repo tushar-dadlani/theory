@@ -22,6 +22,11 @@
 -/
 import TDLean.Symbols.HigherTables
 import TDLean.Symbols.HigherCounts
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Symbols.CoqCover62
 
@@ -60,6 +65,9 @@ theorem master_self_similarity (n : ℕ) :
 /-- ORACLE: 05-higher-symbols/full_9sym_invariant.v : L5F -/
 inductive L5F | fY | fM | fO | fH | fX | fMf | fSl
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum L5F :=
+  ⟨L5F.enumList, fun x => List.mem_of_getElem? (L5F.enumList_getElem?_ctorIdx_eq x)⟩
 
 open L5F in
 /-- ORACLE: 05-higher-symbols/full_9sym_invariant.v : compose7, verbatim (first match wins) -/
@@ -77,9 +85,15 @@ def compose7F : L5F → L5F → L5F
 /-- ORACLE: 05-higher-symbols/full_9sym_invariant.v : Domain -/
 inductive Dom9 | dI | dN | dF
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Dom9 :=
+  ⟨Dom9.enumList, fun x => List.mem_of_getElem? (Dom9.enumList_getElem?_ctorIdx_eq x)⟩
 /-- ORACLE: 05-higher-symbols/full_9sym_invariant.v : Codomain -/
 inductive Cod9 | cI | cN | cF
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Cod9 :=
+  ⟨Cod9.enumList, fun x => List.mem_of_getElem? (Cod9.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: 05-higher-symbols/full_9sym_invariant.v : phi -/
 def phi9 : Dom9 → Cod9 | .dI => .cI | .dN => .cN | .dF => .cF

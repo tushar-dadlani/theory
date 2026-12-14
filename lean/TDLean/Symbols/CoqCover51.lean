@@ -19,6 +19,11 @@
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import TDLean.Symbols.HigherCounts
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Symbols.CoqCover51
 
@@ -79,7 +84,7 @@ theorem rays_identities :
     (∀ n, totalN (n + 1) = 7 * totalN n) ∧ (∀ n, liveN (n + 1) = 6 * liveN n) ∧
     (∀ n, n ≥ 1 → zeroN n + liveN n = totalN n) := by
   have lt : ∀ n, n ≥ 1 → 6 ^ n < 7 ^ n := fun n hn =>
-    Nat.pow_lt_pow_left (by norm_num) (by omega)
+    Nat.pow_lt_pow_left (by decide) (by omega)
   have bal : ∀ n, n ≥ 1 → 3 * realCount n = liveN n := by
     intro n hn
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
@@ -94,7 +99,7 @@ theorem rays_identities :
     fun n hn => by rw [bal n hn]; exact zl n hn, fun n => ?_, fun n => ?_, zl⟩
   · simp only [liveFormula, powV_eq, Nat.pow_succ]; ring
   · simp only [totalFormula, powV_eq, Nat.pow_succ]; ring
-  · rw [powV_eq]; exact Nat.one_le_pow _ _ (by norm_num)
+  · rw [powV_eq]; exact Nat.one_le_pow _ _ (by decide)
   · intro n hn; simp only [liveN, totalN, powV_eq]; exact lt n hn
   · simp only [prismDimAfter]; split <;> omega
   · simp only [totalN, powV_eq, Nat.pow_succ]; ring
@@ -104,6 +109,9 @@ theorem rays_identities :
 
 inductive Sym3 | I | N | F
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym3 :=
+  ⟨Sym3.enumList, fun x => List.mem_of_getElem? (Sym3.enumList_getElem?_ctorIdx_eq x)⟩
 
 def fieldOp : Sym3 → Sym3 → Sym3
   | .I, x => x
@@ -119,6 +127,9 @@ def fieldSearch : Sym3 → ℕ | .I => 2 | .N => 1 | .F => 0
 
 inductive L10Pos | II | IN | IF | NI | NN | NF | FI | FN | FF | Obs
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum L10Pos :=
+  ⟨L10Pos.enumList, fun x => List.mem_of_getElem? (L10Pos.enumList_getElem?_ctorIdx_eq x)⟩
 
 def l10Value : L10Pos → Sym3
   | .II => fieldOp .I .I | .IN => fieldOp .I .N | .IF => fieldOp .I .F

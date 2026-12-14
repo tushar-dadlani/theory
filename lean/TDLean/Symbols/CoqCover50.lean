@@ -22,6 +22,11 @@
 -/
 import Mathlib.Tactic.DeriveFintype
 import TDLean.Symbols.HigherCounts
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Symbols.CoqCover50
 
@@ -92,6 +97,9 @@ theorem axis_counts_prime : IsPrimeV count0 ∧ IsPrimeV count45 ∧ IsPrimeV co
 
 inductive SymDim | I | N | F
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum SymDim :=
+  ⟨SymDim.enumList, fun x => List.mem_of_getElem? (SymDim.enumList_getElem?_ctorIdx_eq x)⟩
 
 def dimCompose : SymDim → SymDim → SymDim
   | .I, x => x
@@ -106,12 +114,21 @@ def resolve (d : SymDim) : SymDim := dimCompose d d
 def mapDim (d : SymDim) : SymDim := d
 
 inductive InSym | I | N | F deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum InSym :=
+  ⟨InSym.enumList, fun x => List.mem_of_getElem? (InSym.enumList_getElem?_ctorIdx_eq x)⟩
 inductive OutSym | I | N | F deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum OutSym :=
+  ⟨OutSym.enumList, fun x => List.mem_of_getElem? (OutSym.enumList_getElem?_ctorIdx_eq x)⟩
 
 def mapInToOut : InSym → OutSym | .I => .I | .N => .N | .F => .F
 
 inductive Sym7 | Iin | Nin | Fn | Map | Iout | Nout | Fout
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym7 :=
+  ⟨Sym7.enumList, fun x => List.mem_of_getElem? (Sym7.enumList_getElem?_ctorIdx_eq x)⟩
 
 inductive Role | domain | operator | codomain deriving DecidableEq
 

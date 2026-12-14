@@ -4,7 +4,7 @@
 -/
 import TDLean.ARC.CoqCover2
 
-/-- info: 'TDLean.ARC.CoqCover2.NC.posEqb_refl_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover2.NC.posEqb_refl_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover2.NC.posEqb_refl_eq
 
@@ -24,7 +24,7 @@ import TDLean.ARC.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover2.NC.arrows_total
 
-/-- info: 'TDLean.ARC.CoqCover2.NC.n_axis_components_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover2.NC.n_axis_components_ok' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover2.NC.n_axis_components_ok
 
@@ -36,10 +36,10 @@ import TDLean.ARC.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover2.CR.detectComponentRule_total
 
-/-- info: 'TDLean.ARC.CoqCover2.CR.component_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover2.CR.component_facts' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover2.CR.component_facts
 
-/-- info: 'TDLean.ARC.CoqCover2.CR.component_rules_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover2.CR.component_rules_ok' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover2.CR.component_rules_ok

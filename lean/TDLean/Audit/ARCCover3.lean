@@ -20,15 +20,15 @@ import TDLean.ARC.CoqCover3
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover3.TR.serialize_forall2
 
-/-- info: 'TDLean.ARC.CoqCover3.TR.natToColor_out' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover3.TR.natToColor_out' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover3.TR.natToColor_out
 
-/-- info: 'TDLean.ARC.CoqCover3.TR.parseRow_of_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover3.TR.parseRow_of_valid' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover3.TR.parseRow_of_valid
 
-/-- info: 'TDLean.ARC.CoqCover3.TR.task_reader_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover3.TR.task_reader_ok' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover3.TR.task_reader_ok
 

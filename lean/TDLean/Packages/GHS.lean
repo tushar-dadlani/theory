@@ -40,6 +40,11 @@ import Mathlib.Tactic.Ring
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.DeriveFintype
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Packages.GHS
 
@@ -222,6 +227,9 @@ theorem ghs_metaTheorem (P : MathProblem) :
 /-- ORACLE: packages/GHS/RiemannHypothesis.v : Sym3 -/
 inductive Sym3 | I | N | F
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym3 :=
+  ⟨Sym3.enumList, fun x => List.mem_of_getElem? (Sym3.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: packages/GHS/RiemannHypothesis.v : g_forward -/
 def gForward : Sym3 → Sym3 → Sym3
@@ -245,6 +253,9 @@ theorem gForward_eq_mul (a b : Sym3) : (gForward a b).toInt = a.toInt * b.toInt 
 /-- ORACLE: packages/GHS/RiemannHypothesis.v : Sym7 -/
 inductive Sym7 | Iin | Nin | Fin | Map | Iout | Nout | Fout
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym7 :=
+  ⟨Sym7.enumList, fun x => List.mem_of_getElem? (Sym7.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: packages/GHS/RiemannHypothesis.v : sym7_compose, verbatim (first match wins) -/
 def compose7 : Sym7 → Sym7 → Sym7

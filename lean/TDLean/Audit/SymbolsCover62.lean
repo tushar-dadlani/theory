@@ -4,15 +4,15 @@
 -/
 import TDLean.Symbols.CoqCover62
 
-/-- info: 'TDLean.Symbols.CoqCover62.self_similar_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover62.self_similar_cover' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover62.self_similar_cover
 
-/-- info: 'TDLean.Symbols.CoqCover62.master_self_similarity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover62.master_self_similarity' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover62.master_self_similarity
 
-/-- info: 'TDLean.Symbols.CoqCover62.l5f_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover62.l5f_tables' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover62.l5f_tables
 

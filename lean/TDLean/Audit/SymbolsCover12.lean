@@ -22,7 +22,7 @@ import TDLean.Symbols.CoqCover12
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover12.tc_conj_dual_involutive_of
 
-/-- info: 'TDLean.Symbols.CoqCover12.tc_conj_dual_involutive_false' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover12.tc_conj_dual_involutive_false' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover12.tc_conj_dual_involutive_false
 
@@ -30,7 +30,8 @@ import TDLean.Symbols.CoqCover12
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover12.tc_planes
 
-/-- info: 'TDLean.Symbols.CoqCover12.classical_plane_imaginary_false' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover12.classical_plane_imaginary_false' depends on axioms: [propext]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover12.classical_plane_imaginary_false
 

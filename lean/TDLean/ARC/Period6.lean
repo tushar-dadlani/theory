@@ -112,24 +112,31 @@ theorem order_separates_phases_by_f2 (cc : Color → ℕ) :
     | exact (assignRole_even this).1
     | exact (assignRole_odd this).1
 
+/-- The three role filters of `orderStep` together permute any list (core lemmas only). -/
+private theorem filter3_perm : ∀ l : List ColorEntry,
+    (l.filter (·.role = .evenMulti) ++ l.filter (·.role = .oddMulti) ++
+      l.filter (·.role = .singleSeed)).Perm l
+  | [] => .nil
+  | a :: l => by
+    have ih := filter3_perm l
+    have hf : ¬ (false = true) := Bool.false_ne_true
+    rcases a with ⟨c, k, r⟩
+    cases r
+    · rw [List.filter_cons_of_pos (by rfl), List.filter_cons_of_neg (by exact hf),
+        List.filter_cons_of_neg (by exact hf), List.cons_append, List.cons_append]
+      exact ih.cons _
+    · rw [List.filter_cons_of_neg (by exact hf), List.filter_cons_of_pos (by rfl),
+        List.filter_cons_of_neg (by exact hf), List.append_assoc, List.cons_append]
+      exact List.perm_middle.trans (List.Perm.cons _ (by rw [← List.append_assoc]; exact ih))
+    · rw [List.filter_cons_of_neg (by exact hf), List.filter_cons_of_neg (by exact hf),
+        List.filter_cons_of_pos (by rfl)]
+      exact List.perm_middle.trans (ih.cons _)
+
 /-- The ordering step is a permutation of the entries. Absent in Rocq.
   ORACLE: arc-agi/arc_6period.v : order_step -/
 theorem order_step_perm (cc : Color → ℕ) : (orderStep cc).Perm (allEntries cc) := by
   unfold orderStep
-  generalize allEntries cc = l
-  rw [List.perm_iff_count]
-  intro a
-  simp only [List.count_append]
-  have h0 : ∀ (q : ColorEntry → Bool), q a = false → (l.filter q).count a = 0 := fun q hq =>
-    List.count_eq_zero.2 (fun h => by simp [hq] at h)
-  rcases a with ⟨c, k, r⟩
-  cases r
-  · rw [h0 (fun e => decide (e.role = .oddMulti)) (by simp),
-      h0 (fun e => decide (e.role = .singleSeed)) (by simp), List.count_filter (by simp)]; omega
-  · rw [h0 (fun e => decide (e.role = .evenMulti)) (by simp),
-      h0 (fun e => decide (e.role = .singleSeed)) (by simp), List.count_filter (by simp)]; omega
-  · rw [h0 (fun e => decide (e.role = .evenMulti)) (by simp),
-      h0 (fun e => decide (e.role = .oddMulti)) (by simp), List.count_filter (by simp)]; omega
+  exact filter3_perm _
 
 /-- The two `Parameter`s of the Rocq file, as an explicit, unasserted interface.
   ORACLE: arc-agi/arc_6period.v : hull_positions, shadow_positions -/

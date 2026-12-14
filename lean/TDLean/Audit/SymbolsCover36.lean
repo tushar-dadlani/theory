@@ -12,15 +12,16 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover36.fermat_number_table
 
-/-- info: 'TDLean.Symbols.CoqCover36.three_le_fermat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover36.three_le_fermat' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover36.three_le_fermat
 
-/-- info: 'TDLean.Symbols.CoqCover36.fermat_ne_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover36.fermat_ne_seven' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover36.fermat_ne_seven
 
-/-- info: 'TDLean.Symbols.CoqCover36.constructible_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover36.constructible_facts' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover36.constructible_facts
 
@@ -36,7 +37,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover36.perimeter_lt_perimeter
 
-/-- info: 'TDLean.Symbols.CoqCover36.fermat_lt_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover36.fermat_lt_succ' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover36.fermat_lt_succ
 

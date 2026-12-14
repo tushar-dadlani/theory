@@ -98,11 +98,14 @@ theorem zipGrids_map (σ : Nat → Nat) (g : Grid) :
   | nil => rfl
   | cons r rs ih => simp [zipGrids, zipRows_map, ih]
 
+/-- `(n == n) = true` on `Nat` without `BEq.rfl` (whose instance path uses `Classical.choice`). -/
+private theorem nat_beq_self (n : Nat) : (n == n) = true := beq_iff_eq.2 rfl
+
 /-- ORACLE: arc-agi/ARC2_FunctionDerivation.v -- auxiliary to this port -/
 theorem lookup_dedup (σ : Nat → Nat) :
     ∀ xs : List (Nat × Nat), (∀ p ∈ xs, p.2 = σ p.1) → ∀ c,
       fruleLookup (dedupAssoc xs) c = if c ∈ xs.map Prod.fst then some (σ c) else none
-  | [], _, c => by simp [dedupAssoc, fruleLookup]
+  | [], _, c => by simp only [dedupAssoc, fruleLookup, List.map_nil, List.not_mem_nil, ↓reduceIte]
   | (k, v) :: rest, h, c => by
       have hv : v = σ k := h (k, v) (by simp)
       have ih := lookup_dedup σ rest (fun p hp => h p (List.mem_cons_of_mem _ hp))
@@ -110,11 +113,13 @@ theorem lookup_dedup (σ : Nat → Nat) :
       by_cases hk : k ∈ rest.map Prod.fst
       · simp only [hk, if_true, ih c, List.map_cons, List.mem_cons]
         by_cases hc : c = k
-        · subst hc; simp [hk]
+        · subst hc; simp only [hk, ↓reduceIte, or_self]
         · simp only [hc, false_or]
       · simp only [hk, if_false, fruleLookup, ih c, List.map_cons, List.mem_cons]
         by_cases hc : k = c
-        · subst hc; simp [hv]
+        · subst hc
+          simp only [nat_beq_self, ↓reduceIte, hv, List.mem_map, Prod.exists, exists_and_right,
+            exists_eq_right, true_or]
         · have : c ≠ k := fun e => hc e.symm
           simp only [beq_iff_eq, hc, if_false, this, false_or]
 
@@ -230,7 +235,9 @@ theorem recolorGrid_self (a : Nat) (g : Grid) : recolorGrid a a g = g := by
   refine List.map_congr_left (fun r _ => ?_)
   conv_rhs => rw [← List.map_id r]
   refine List.map_congr_left (fun c _ => ?_)
-  by_cases h : c = a <;> simp [h]
+  by_cases h : c = a
+  · rw [if_pos (beq_iff_eq.2 h), h]; rfl
+  · rw [if_neg (fun e => h (beq_iff_eq.1 e))]; rfl
 
 /-- ORACLE: arc-agi/ARC2_NAxisFunctionDerivation.v : NRuleFamily -/
 inductive NRuleFamily
@@ -342,10 +349,12 @@ theorem self_demo_applies (gDemo g : Grid) : deriveFunctionN gDemo gDemo g = g :
   ORACLE: arc-agi/ARC2_NAxisFunctionDerivation.v : test_recolor_only, derived_f -/
 theorem nrule_fires_same_shape (gIn gOut g : Grid) (hr : gridRows gIn = gridRows gOut)
     (hc : gridCols gIn = gridCols gOut) : (applyNRule (deriveNRule gIn gOut) g).isSome := by
-  have hs : testSizeFilter gIn gOut = false := by simp [testSizeFilter, hr, hc]
-  have ht : testRecolorOnly gIn gOut = true := by simp [testRecolorOnly, hr, hc]
+  have hs : testSizeFilter gIn gOut = false := by
+    simp only [testSizeFilter, hr, Nat.lt_irrefl, decide_false, hc, Bool.or_self]
+  have ht : testRecolorOnly gIn gOut = true := by
+    simp only [testRecolorOnly, hr, nat_beq_self, hc, Bool.and_self]
   simp only [applyNRule, deriveNRule, detectFamily, hs, ht]
-  split_ifs <;> simp
+  split_ifs <;> rfl
 
 /-- The upgrade loses what the F-rule got right: on the two-colour recolouring demo
   `[[1,2]] ↦ [[3,4]]`, the F-rule sends `[[2,1]]` to `[[4,3]]`; the N-axis derivation

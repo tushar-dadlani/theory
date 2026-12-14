@@ -4,7 +4,7 @@
 -/
 import TDLean.Symbols.CoqCover60
 
-/-- info: 'TDLean.Symbols.CoqCover60.top_down_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover60.top_down_tables' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover60.top_down_tables
 
@@ -36,6 +36,6 @@ import TDLean.Symbols.CoqCover60
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover60.sym9_tables
 
-/-- info: 'TDLean.Symbols.CoqCover60.bridge_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover60.bridge_tables' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover60.bridge_tables

@@ -23,6 +23,11 @@ import TDLean.ARC.Fredholm
 import TDLean.ARC.Period6
 import TDLean.ARC.Sphere
 import TDLean.ARC.Landscape
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.ARC.CoqCover4
 
@@ -148,12 +153,12 @@ theorem parity_facts (n p a : ℕ) :
     oddb n = !evenb n ∧ (evenb n = true ↔ n % 2 = 0) ∧
     (if oddb n then n % 2 = 1 else n % 2 = 0) ∧
     ((oddb p == oddb a) = true ↔ p % 2 = a % 2) := by
-  refine ⟨rfl, by rw [evenb_eq]; simp, ?_, ?_⟩
+  refine ⟨rfl, by rw [evenb_eq]; exact beq_iff_eq, ?_, ?_⟩
   · unfold oddb; rw [evenb_eq]
-    rcases Nat.mod_two_eq_zero_or_one n with h | h <;> simp [h]
+    rcases Nat.mod_two_eq_zero_or_one n with h | h <;> rw [h] <;> decide
   · unfold oddb; rw [evenb_eq, evenb_eq]
     rcases Nat.mod_two_eq_zero_or_one p with h | h <;>
-      rcases Nat.mod_two_eq_zero_or_one a with h' | h' <;> simp [h, h']
+      rcases Nat.mod_two_eq_zero_or_one a with h' | h' <;> rw [h, h'] <;> decide
 
 /-- ORACLE: arc-agi/aimo3_roundtrip.v : parity_sub_helper even_sub_parity -/
 theorem sub_parity (x y : ℕ) (h : y ≤ x) :

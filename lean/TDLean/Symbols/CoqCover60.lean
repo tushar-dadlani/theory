@@ -23,6 +23,11 @@
 import TDLean.Symbols.HigherTables
 import TDLean.Symbols.HigherCounts
 import TDLean.Symbols.TheoryTower
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Symbols.CoqCover60
 
@@ -149,6 +154,9 @@ theorem tower_cover :
 /-- ORACLE: 05-higher-symbols/Sym9_global_invariant.v : L1 -/
 inductive L1 | existsSym
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum L1 :=
+  ⟨L1.enumList, fun x => List.mem_of_getElem? (L1.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: 05-higher-symbols/Sym9_global_invariant.v : compose_L1 -/
 def composeL1 (_ _ : L1) : L1 := .existsSym
@@ -156,6 +164,9 @@ def composeL1 (_ _ : L1) : L1 := .existsSym
 /-- ORACLE: 05-higher-symbols/Sym9_global_invariant.v : metric -/
 inductive L5 | Y | M | O | H | X
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum L5 :=
+  ⟨L5.enumList, fun x => List.mem_of_getElem? (L5.enumList_getElem?_ctorIdx_eq x)⟩
 
 open L5 in
 /-- ORACLE: 05-higher-symbols/Sym9_global_invariant.v : metric, verbatim (first match wins) -/

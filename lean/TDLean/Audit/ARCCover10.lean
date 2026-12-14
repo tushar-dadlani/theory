@@ -40,7 +40,8 @@ import TDLean.ARC.CoqCover10
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover10.fiber_morphisms_ok
 
-/-- info: 'TDLean.ARC.CoqCover10.demosToTransforms_append_lookup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover10.demosToTransforms_append_lookup' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover10.demosToTransforms_append_lookup
 

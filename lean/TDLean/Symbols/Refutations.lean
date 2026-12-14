@@ -39,7 +39,9 @@ theorem encodeRel_same (r : ℕ) (s : Sym2) :
   version: swapping both symbols preserves the encoding iff they differ (false at `Zero, Zero`). -/
 theorem swap_preserves_encoding_iff (r : ℕ) (a b : Sym2) :
     encodeRel r (swap a) (swap b) = encodeRel r a b ↔ a ≠ b := by
-  cases a <;> cases b <;> simp [encodeRel, infoBit, law2, swap]
+  cases a <;> cases b <;>
+    simp only [encodeRel, infoBit, law2, swap, ne_eq, not_true_eq_false, not_false_eq_true,
+      iff_true, iff_false, reduceCtorEq] <;> omega
 
 /-- ORACLE: 02-symbol-line/encoding_any_sym_same_same.v : different_encodes_to_integer -/
 theorem different_encodes_to_integer (r : ℕ) (a b : Sym2) (h : a ≠ b) :

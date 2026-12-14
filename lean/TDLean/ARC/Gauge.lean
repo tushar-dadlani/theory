@@ -57,12 +57,22 @@ instance (σ : ColorMap) : Decidable (IsPermutation σ) := by
   ORACLE: arc-agi/ColorGauge.v : id_map_length -/
 theorem idMap_isPerm : IsPermutation idMap := by decide
 
+/-- `List.getD_eq_getElem` through core lemmas only (the mathlib proof uses `Classical.choice`). -/
+private theorem getD_eq_getElem' {α : Type} (l : List α) (d : α) {n : Nat} (h : n < l.length) :
+    l.getD n d = l[n] := by
+  rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h]; rfl
+
+/-- `getD_eq_default'` through core lemmas only. -/
+private theorem getD_eq_default' {α : Type} (l : List α) (d : α) {n : Nat} (h : l.length ≤ n) :
+    l.getD n d = d := by
+  rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none h]; rfl
+
 /-- ORACLE: arc-agi/ColorGauge.v : gauge_id_cell -/
 theorem applyColor_idMap (c : Nat) : applyColor idMap c = c := by
   unfold applyColor idMap
   by_cases h : c < nColors
-  · rw [List.getD_eq_getElem _ _ (by simpa using h)]; simp
-  · rw [List.getD_eq_default _ _ (by simp; omega)]
+  · rw [getD_eq_getElem' _ _ (by simpa using h)]; simp
+  · rw [getD_eq_default' _ _ (by simp; omega)]
 
 /-- ORACLE: arc-agi/ColorGauge.v : gauge_action -/
 def gaugeAction (σ : ColorMap) (g : Grid) : Grid := g.map (List.map (applyColor σ))
@@ -73,9 +83,9 @@ theorem applyColor_composeMap {σ₁ σ₂ : ColorMap} (h₁ : σ₁.length ≤ 
     applyColor (composeMap σ₁ σ₂) c = applyColor σ₁ (applyColor σ₂ c) := by
   unfold applyColor composeMap
   by_cases h : c < nColors
-  · rw [List.getD_eq_getElem _ _ (by simpa using h)]; simp [applyColor]
-  · rw [List.getD_eq_default _ _ (by simp; omega), List.getD_eq_default σ₂ _ (by omega),
-      List.getD_eq_default σ₁ _ (by omega)]
+  · rw [getD_eq_getElem' _ _ (by simpa using h)]; simp [applyColor]
+  · rw [getD_eq_default' _ _ (by simp; omega), getD_eq_default' σ₂ _ (by omega),
+      getD_eq_default' σ₁ _ (by omega)]
 
 /-- Functoriality, for colour maps of length `≤ 10` (permutations included).
   ORACLE: arc-agi/ColorGauge.v : gauge_action_compose -/

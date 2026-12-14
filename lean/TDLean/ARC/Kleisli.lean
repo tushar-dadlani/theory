@@ -280,14 +280,15 @@ theorem fruleLookup_dedup_mem : ∀ {xs : List (Nat × Nat)} {c v : Nat},
 /-- ORACLE: arc-agi/ARC2_KleisliSearch.v -- auxiliary to this port -/
 theorem fruleLookup_dedup_isSome : ∀ {xs : List (Nat × Nat)} {c v : Nat},
     (c, v) ∈ xs → (fruleLookup (dedupAssoc xs) c).isSome
-  | [], _, _, h => by simp at h
+  | [], _, _, h => absurd h List.not_mem_nil
   | (k, w) :: rest, c, v, h => by
       unfold dedupAssoc
       rcases List.mem_cons.1 h with e | e
       · cases e
         split
         · next _ hs => rw [hs]; rfl
-        · simp [fruleLookup]
+        · simp only [fruleLookup, (beq_iff_eq.2 rfl : (k == k) = true), ↓reduceIte,
+            Option.isSome_some]
       · have ih := fruleLookup_dedup_isSome e
         split
         · exact ih

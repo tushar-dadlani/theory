@@ -6,11 +6,11 @@ import TDLean.Symbols.CoqCover10
 
 /-! Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Symbols.CoqCover10.set2_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover10.set2_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover10.set2_table
 
-/-- info: 'TDLean.Symbols.CoqCover10.set2_master' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover10.set2_master' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover10.set2_master
 
@@ -46,7 +46,7 @@ import TDLean.Symbols.CoqCover10
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover10.half_ray_cone_equation
 
-/-- info: 'TDLean.Symbols.CoqCover10.halfStep_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover10.halfStep_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover10.halfStep_table
 
@@ -94,10 +94,11 @@ import TDLean.Symbols.CoqCover10
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover10.variable_encoding_per_step
 
-/-- info: 'TDLean.Symbols.CoqCover10.encoding_any_symbol_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover10.encoding_any_symbol_facts' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover10.encoding_any_symbol_facts
 
-/-- info: 'TDLean.Symbols.CoqCover10.same_same_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover10.same_same_facts' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover10.same_same_facts

@@ -22,6 +22,11 @@
 -/
 import Mathlib.Data.Int.Basic
 import Mathlib.Tactic.DeriveFintype
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.ARC.Sphere
 
@@ -29,6 +34,9 @@ namespace TDLean.ARC.Sphere
 inductive Phase
   | N | I | F
   deriving DecidableEq, Repr, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Phase :=
+  ⟨Phase.enumList, fun x => List.mem_of_getElem? (Phase.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: arc-agi/ArcSphereProjection.v : phase_op -/
 def phaseOp : Phase → Phase → Phase

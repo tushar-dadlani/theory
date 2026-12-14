@@ -4,7 +4,7 @@
 -/
 import TDLean.Symbols.CoqCover22
 
-/-- info: 'TDLean.Symbols.CoqCover22.phase_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover22.phase_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover22.phase_table
 

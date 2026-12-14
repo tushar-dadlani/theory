@@ -51,7 +51,8 @@ theorem IsSemiprime.length {N : ℕ} (h : IsSemiprime N) : N.primeFactorsList.le
   rfl
 
 /-- ORACLE: arc-agi/ARC_SemiprimeFactorization.v : task_11e1fe23_N -/
-theorem semiprime_21 : IsSemiprime 21 := ⟨3, 7, by norm_num, by norm_num, rfl⟩
+theorem semiprime_21 : IsSemiprime 21 :=
+  ⟨3, 7, Nat.prime_def_lt.2 ⟨by decide, by decide⟩, Nat.prime_def_lt.2 ⟨by decide, by decide⟩, rfl⟩
 
 /-- **Correction.** Three of the four banner tasks are not semiprimes.
   ORACLE: arc-agi/ARC_SemiprimeFactorization.v : is_semiprime -/

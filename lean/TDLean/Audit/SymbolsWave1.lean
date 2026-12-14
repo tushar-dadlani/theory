@@ -22,8 +22,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Point.Sym1.set1_master
 
-/-- info: 'TDLean.Symbols.Line.Sym2.compose2_eq_and' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Line.Sym2.compose2_eq_and' depends on axioms: [Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Line.Sym2.compose2_eq_and
 

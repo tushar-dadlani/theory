@@ -45,7 +45,7 @@ def constructible_polygon (n : ℕ) : Prop :=
 
 theorem three_le_fermat (i : ℕ) : 3 ≤ fermatNumber i := by
   unfold fermatNumber
-  have : 2 ^ 1 ≤ 2 ^ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (Nat.one_le_two_pow)
+  have : 2 ^ 1 ≤ 2 ^ 2 ^ i := Nat.pow_le_pow_right (by decide) (Nat.one_le_two_pow)
   omega
 
 theorem fermat_ne_seven (i : ℕ) : fermatNumber i ≠ 7 := by
@@ -54,34 +54,44 @@ theorem fermat_ne_seven (i : ℕ) : fermatNumber i ≠ 7 := by
   | 0 => decide
   | 1 => decide
   | j + 2 =>
-    have h1 : 2 ^ 2 ≤ 2 ^ (j + 2) := Nat.pow_le_pow_right (by norm_num) (by omega)
-    have h2 : 2 ^ 4 ≤ 2 ^ 2 ^ (j + 2) := Nat.pow_le_pow_right (by norm_num) (by simpa using h1)
+    have h1 : 2 ^ 2 ≤ 2 ^ (j + 2) := Nat.pow_le_pow_right (by decide) (by omega)
+    have h2 : 2 ^ 4 ≤ 2 ^ 2 ^ (j + 2) := Nat.pow_le_pow_right (by decide) (by exact h1)
     omega
+
+private theorem one_le_prod_fermat : ∀ t : List ℕ, 1 ≤ (t.map fermatNumber).prod
+  | [] => Nat.le_refl 1
+  | x :: t => by
+    rw [List.map_cons, List.prod_cons]
+    exact Nat.mul_le_mul (Nat.le_trans (by decide : 1 ≤ 3) (three_le_fermat x))
+      (one_le_prod_fermat t)
 
 /-- ORACLE: 03-symbol-triangle/unit_triangle.v : triangle_constructible pentagon_constructible heptadecagon_constructible heptagon_not_constructible -/
 theorem constructible_facts :
     constructible_polygon 3 ∧ constructible_polygon 5 ∧ constructible_polygon 17 ∧
       ¬ constructible_polygon 7 := by
-  refine ⟨⟨0, [0], by simp, by simp [fermat_prime_of_le_four.1], by decide⟩,
-    ⟨0, [1], by simp, by simp [fermat_prime_of_le_four.2.1], by decide⟩,
-    ⟨0, [2], by simp, by simp [fermat_prime_of_le_four.2.2.1], by decide⟩, ?_⟩
+  refine ⟨⟨0, [0], by decide,
+      fun i hi => by rw [List.mem_singleton.1 hi]; exact fermat_prime_of_le_four.1, by decide⟩,
+    ⟨0, [1], by decide,
+      fun i hi => by rw [List.mem_singleton.1 hi]; exact fermat_prime_of_le_four.2.1, by decide⟩,
+    ⟨0, [2], by decide,
+      fun i hi => by rw [List.mem_singleton.1 hi]; exact fermat_prime_of_le_four.2.2.1,
+      by decide⟩, ?_⟩
   rintro ⟨k, l, -, -, h⟩
   have hp : (l.map fermatNumber).prod = 7 := by
     cases k with
-    | zero => simpa using h.symm
+    | zero => rw [Nat.pow_zero, Nat.one_mul] at h; exact h.symm
     | succ k =>
       exfalso
       have : (2 : ℕ) ∣ 7 := ⟨2 ^ k * (l.map fermatNumber).prod, by rw [h]; ring⟩
-      omega
+      exact absurd this (by decide)
   match l, hp with
-  | [], hp => simp at hp
-  | [a], hp => exact fermat_ne_seven a (by simpa using hp)
+  | [], hp => exact absurd hp (by decide)
+  | [a], hp =>
+    rw [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, Nat.mul_one] at hp
+    exact fermat_ne_seven a hp
   | a :: b :: t, hp =>
     simp only [List.map_cons, List.prod_cons] at hp
-    have ht : 1 ≤ (t.map fermatNumber).prod :=
-      List.prod_pos fun x hx => by
-        obtain ⟨i, -, rfl⟩ := List.mem_map.1 hx
-        exact lt_of_lt_of_le (by norm_num) (three_le_fermat i)
+    have ht : 1 ≤ (t.map fermatNumber).prod := one_le_prod_fermat t
     have h1 : 3 * 1 ≤ fermatNumber b * (t.map fermatNumber).prod :=
       Nat.mul_le_mul (three_le_fermat b) ht
     have h2 : 3 * (3 * 1) ≤ fermatNumber a * (fermatNumber b * (t.map fermatNumber).prod) :=
@@ -137,8 +147,8 @@ theorem perimeter_lt_perimeter {m n : ℕ} (hm : 1 ≤ m) (hmn : m < n) :
 
 theorem fermat_lt_succ (k : ℕ) : fermatNumber k < fermatNumber (k + 1) := by
   unfold fermatNumber
-  have : 2 ^ k < 2 ^ (k + 1) := Nat.pow_lt_pow_right (by norm_num) (Nat.lt_succ_self k)
-  have : 2 ^ 2 ^ k < 2 ^ 2 ^ (k + 1) := Nat.pow_lt_pow_right (by norm_num) this
+  have : 2 ^ k < 2 ^ (k + 1) := Nat.pow_lt_pow_of_lt (by decide) (Nat.lt_succ_self k)
+  have : 2 ^ 2 ^ k < 2 ^ 2 ^ (k + 1) := Nat.pow_lt_pow_of_lt (by decide) this
   omega
 
 theorem le_fermat (k : ℕ) : k ≤ fermatNumber k := by

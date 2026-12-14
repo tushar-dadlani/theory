@@ -23,7 +23,9 @@ def posEqb (p q : Pos) : Bool := (p.1 == q.1) && (p.2 == q.2)
 
 /-- ORACLE: arc-agi/ARC2_NAxisComponents.v : pos_eqb_refl pos_eqb_eq -/
 theorem posEqb_refl_eq : (∀ p, posEqb p p = true) ∧ (∀ p q, posEqb p q = true → p = q) := by
-  refine ⟨fun p => by simp [posEqb], fun p q h => ?_⟩
+  refine ⟨fun p => by
+    unfold posEqb; rw [beq_iff_eq.2 (rfl : p.1 = p.1), beq_iff_eq.2 (rfl : p.2 = p.2)]; rfl,
+    fun p q h => ?_⟩
   obtain ⟨a, b⟩ := p; obtain ⟨c, d⟩ := q
   simp only [posEqb, Bool.and_eq_true, beq_iff_eq] at h
   rw [h.1, h.2]
@@ -94,8 +96,10 @@ theorem n_axis_components_ok :
     (∀ g, (nVerdictFor g g).1 = true ∧ (nVerdictFor g g).2 = true) := by
   refine ⟨cellNeighbors_length, validNeighbors_le_four,
     fun g p => (posInList_iff _ _).2 (seed_in_component g p), components_count_bounded,
-    fun _ => ⟨_, rfl⟩, arrows_total.1, arrows_total.2.1, fun g => by simp [countInvariant],
-    fun g => by simp [sizeInvariant], arrows_total.2.2.2.2, fun g => by simp [nVerdict_self]⟩
+    fun _ => ⟨_, rfl⟩, arrows_total.1, arrows_total.2.1,
+    fun g => by rw [countInvariant, if_pos (beq_iff_eq.2 rfl)],
+    fun g => by rw [sizeInvariant, if_pos (beq_iff_eq.2 rfl)], arrows_total.2.2.2.2,
+    fun g => by rw [nVerdict_self]; exact ⟨rfl, rfl⟩⟩
 
 end NC
 

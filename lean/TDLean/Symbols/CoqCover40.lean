@@ -135,11 +135,12 @@ theorem ghs_self_triple :
     WellLocated ghsEffect ∧ ghsEffect 0 ∧ (∀ m, ghsEffect m → 0 ≤ m) ∧ ¬ ghsEffect 12 ∧
     (∀ x, ghsEffect x → x < 12) ∧ (∀ n, ∃ m, m > n ∧ ¬ ghsEffect m) ∧
     (¬ (∀ n, ghsEffect n) ∧ ¬ (∀ n, ¬ ghsEffect n)) := by
-  refine ⟨⟨⟨12, by simp [ghsEffect, towerSubstrate]⟩, 0, by simp [ghsEffect, towerSubstrate],
-      fun m _ => Nat.zero_le m⟩, by simp [ghsEffect, towerSubstrate], fun m _ => Nat.zero_le m,
-    by simp [ghsEffect, towerSubstrate], fun x h => h, fun n => ⟨n + 12, by
-      simp only [ghsEffect, towerSubstrate]; omega⟩, fun h => ?_, fun h => h 0 ?_⟩
-  · exact absurd (h 12) (by simp [ghsEffect, towerSubstrate])
-  · simp [ghsEffect, towerSubstrate]
+  have h12 : ¬ ghsEffect 12 := (by decide : ¬ (12 < 11 + 1))
+  have h0 : ghsEffect 0 := (by decide : 0 < 11 + 1)
+  refine ⟨⟨⟨12, h12⟩, 0, h0, fun m _ => Nat.zero_le m⟩, h0, fun m _ => Nat.zero_le m,
+    h12, fun x h => h, fun n => ⟨n + 12, by
+      simp only [ghsEffect, towerSubstrate]; constructor <;> omega⟩, fun h => ?_, fun h => h 0 ?_⟩
+  · exact absurd (h 12) h12
+  · exact h0
 
 end TDLean.Symbols.CoqCover40

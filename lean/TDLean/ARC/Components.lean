@@ -110,7 +110,11 @@ theorem mem_foldl_posInsert (nf : List Pos) :
   | cons x xs ih =>
       intro v q
       simp only [List.foldl_cons, ih, mem_posInsert, List.mem_cons]
-      tauto
+      constructor
+      · rintro ((h | h) | h)
+        exacts [.inr (.inl h), .inl h, .inr (.inr h)]
+      · rintro (h | h | h)
+        exacts [.inl (.inr h), .inl (.inl h), .inr h]
 
 /-- Everything BFS adds has the target colour and lies in the grid.
   ORACLE: arc-agi/ARC2_NAxisComponents.v -- auxiliary to this port -/
@@ -232,7 +236,8 @@ def nVerdictFor (gIn gOut : Grid) : Bool × Bool :=
 
 /-- ORACLE: arc-agi/ARC2_NAxisComponents.v : n_verdict_self_holds, count_invariant_refl,
   size_invariant_refl -/
-theorem nVerdict_self (g : Grid) : nVerdictFor g g = (true, true) := by simp [nVerdictFor]
+theorem nVerdict_self (g : Grid) : nVerdictFor g g = (true, true) :=
+  Prod.ext (beq_iff_eq.2 rfl) (beq_iff_eq.2 rfl)
 
 /-- Evaluated examples (absent in Rocq, which never runs the extractor):
   three components with sizes `2, 2, 1`; diagonal neighbours are separate (`4`-connectivity),

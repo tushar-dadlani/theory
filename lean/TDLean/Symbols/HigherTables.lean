@@ -41,6 +41,11 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import TDLean.Packages.GHS
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Symbols.HigherTables
 
@@ -49,6 +54,9 @@ namespace TDLean.Symbols.HigherTables
 /-- ORACLE: 05-higher-symbols/SelfSimilarTower.v : Sym5 -/
 inductive Sym5 | Y | O | M | H | X
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym5 :=
+  ⟨Sym5.enumList, fun x => List.mem_of_getElem? (Sym5.enumList_getElem?_ctorIdx_eq x)⟩
 
 open Sym5 in
 /-- ORACLE: 05-higher-symbols/SelfSimilarTower.v : compose5, verbatim (identical in
@@ -163,6 +171,9 @@ theorem sum_image_involution {α M : Type*} [DecidableEq α] [AddCommMonoid M] {
 /-- ORACLE: 05-higher-symbols/top_down_tower.v : Sym7 -/
 inductive TSym7 | Yi | Mi | Oi | Hi | Xi | Mf | Sl
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum TSym7 :=
+  ⟨TSym7.enumList, fun x => List.mem_of_getElem? (TSym7.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: 05-higher-symbols/top_down_tower.v : energy -/
 def energy : TSym7 → ℕ
@@ -197,6 +208,9 @@ theorem diag7_not_equivariant : diag7 (phi .Sl) ≠ phi (diag7 .Sl) := by decide
 /-- ORACLE: 05-higher-symbols/PyramidFanoFixed.v : FanoPoint -/
 inductive FanoPoint | Iin | Nin | Fin | Map | Iout | Nout | Fout
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum FanoPoint :=
+  ⟨FanoPoint.enumList, fun x => List.mem_of_getElem? (FanoPoint.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: 05-higher-symbols/PyramidFanoFixed.v : fano_lines, verbatim -/
 def fanoLines : List (List FanoPoint) :=

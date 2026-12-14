@@ -388,7 +388,8 @@ theorem lift_preserves_coverage (E : Engine) (synth : OpenGoal → Predicate) (S
   apply covers_mono E _ h
   intro P hP
   simp only [SystemState.A, liftSystem, List.mem_append] at hP ⊢
-  tauto
+  rcases hP with hP | hP
+  exacts [.inl (.inl hP), .inr hP]
 
 /-- ORACLE: arc-agi/fredholm_arc.v : iterate_lift -/
 def iterateLift (synth : OpenGoal → Predicate) : SystemState → ℕ → SystemState

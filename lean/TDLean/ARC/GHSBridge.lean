@@ -83,7 +83,8 @@ theorem not_unique_rule (T : ARCTask) : ¬ ∃! R : Grid → Grid, Fits T R := b
   have h := congrFun (huniq R' hfit) g
   simp only [R', if_pos rfl] at h
   have := congrArg List.length h
-  simp at this
+  rw [List.length_append] at this
+  exact Nat.succ_ne_self _ this
 
 /-- The axiom `arc_has_unique_rule` is inconsistent.
   ORACLE: arc-agi/ARC_AGI_GHS.v : arc_has_unique_rule -/

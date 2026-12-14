@@ -40,7 +40,7 @@ import TDLean.ARC.CoqCover20
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover20.taskC5_assoc
 
-/-- info: 'TDLean.ARC.CoqCover20.taskC4_rot90_twice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover20.taskC4_rot90_twice' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover20.taskC4_rot90_twice
 

@@ -18,12 +18,20 @@
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.DeriveFintype
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Symbols.CoqCover24
 
 /-- ORACLE (definition): 03-symbol-triangle/TriadicThreeNumberLines.v : Sym -/
 inductive Sym | S0 | S1
   deriving DecidableEq, Fintype, Repr
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym :=
+  ⟨Sym.enumList, fun x => List.mem_of_getElem? (Sym.enumList_getElem?_ctorIdx_eq x)⟩
 
 open Sym
 
@@ -36,6 +44,9 @@ def symAnd : Sym → Sym → Sym
 /-- ORACLE (definition): 03-symbol-triangle/TriadicThreeNumberLines.v : TPhase -/
 inductive TPhase | PhI | PhN | PhF
   deriving DecidableEq, Fintype, Repr
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum TPhase :=
+  ⟨TPhase.enumList, fun x => List.mem_of_getElem? (TPhase.enumList_getElem?_ctorIdx_eq x)⟩
 
 open TPhase
 
@@ -97,6 +108,8 @@ def embedAxis0 (n : Axis0Num) : TNum := ⟨PhI, n.a0_mag⟩
 def embedAxis1 (n : Axis1Num) : TNum := ⟨PhN, (n.a1_mag.natAbs)⟩
 def embedAxis2 (n : Axis2Num) : TNum := ⟨PhF, (n.a2_steps.natAbs)⟩
 
+private theorem two_mul_ne_one' (k : ℕ) (hk : 2 * k = 1) : False := by omega
+
 /-- The three number lines: angles read from the records' proof fields, zeros, half-steps,
   the vacuous `ab − ab = 0`, and the embeddings' phases.
   ORACLE: 03-symbol-triangle/TriadicThreeNumberLines.v : axis0_angle a0_succ_injective a1_is_diagonal axis1_angle a1_norm_sq_nonneg gaussian_product_crosses_axis axis2_angle axis2_double_resolution axis2_half_step_exists axis0_no_half_step axis0_zero_mag axis1_zero_mag axis2_zero_steps all_zeros_at_origin axis2_finer_than_axis0 gaussian_multiplication_exits_axis1 embed_axis0_phase embed_axis1_phase embed_axis2_phase three_embeddings_distinct three_number_systems_exist_and_are_independent -/
@@ -129,7 +142,7 @@ theorem number_lines :
   refine ⟨fun n => by rw [n.a0_axis_ok]; rfl, fun m n h => ?_, fun _ => rfl,
     fun n => by rw [n.a1_axis_ok]; rfl, fun n => ?_, fun a b => Int.sub_self _,
     fun n => by rw [n.a2_axis_ok]; rfl, rfl, ⟨a2Half, Or.inr rfl⟩,
-    fun _ _ ⟨k, hk⟩ => by omega, rfl, rfl, rfl, ⟨rfl, ⟨rfl, rfl⟩, rfl⟩,
+    fun _ _ ⟨k, hk⟩ => two_mul_ne_one' k hk, rfl, rfl, rfl, ⟨rfl, ⟨rfl, rfl⟩, rfl⟩,
     fun n => ⟨n, rfl, rfl⟩, fun a b _ _ => Int.sub_self _, fun _ => rfl, fun _ => rfl,
     fun _ => rfl, fun _ _ _ => (by decide : PhI ≠ PhN ∧ PhN ≠ PhF ∧ PhI ≠ PhF),
     ⟨⟨a0Zero, rfl⟩, ⟨a1Zero, rfl⟩, ⟨a2Zero, rfl⟩, by decide, by decide, by decide, rfl, rfl,
@@ -138,6 +151,8 @@ theorem number_lines :
     simpa [a0Succ] using this
   · unfold a1NormSq
     rw [Int.mul_assoc]
-    exact Int.mul_nonneg (by decide) (mul_self_nonneg _)
+    exact Int.mul_nonneg (by decide) (by
+      rcases Int.le_total 0 n.a1_mag with h | h
+      exacts [Int.mul_nonneg h h, Int.mul_nonneg_of_nonpos_of_nonpos h h])
 
 end TDLean.Symbols.CoqCover24

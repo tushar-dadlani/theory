@@ -26,6 +26,11 @@
 -/
 import TDLean.ARC.Grid
 import TDLean.ARC.Geometry
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.ARC.GeometryBench
 
@@ -99,6 +104,9 @@ def parseTask (rt : RawTask) : Option Task :=
 inductive Transform
   | identity | flipH | flipV | rotate90 | rotate180 | rotate270 | transpose
   deriving DecidableEq, Repr, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Transform :=
+  ⟨Transform.enumList, fun x => List.mem_of_getElem? (Transform.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: arc-agi/ARC2_GeometricBenchmark.v : eval -/
 def eval : Transform → Grid → Grid

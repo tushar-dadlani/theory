@@ -207,7 +207,8 @@ theorem triadic_rat_facts :
   refine ⟨fun _ _ _ => rfl, fun _ _ _ => rfl, fun _ _ _ => rfl, fun _ => Or.inr (Or.inr rfl),
     fun r s h => ?_, fun m n hm hn h => ?_, fun _ _ _ _ _ _ => rfl,
     fun r hr s => ?_, fun m n _ _ => by simp [tMul, Nat.mul_comm],
-    fun m1 n1 m2 n2 h1 h2 => ⟨m1 * n2 + m2 * n1, 2 * n1 * n2, by positivity, rfl, rfl⟩,
+    fun m1 n1 m2 n2 h1 h2 => ⟨m1 * n2 + m2 * n1, 2 * n1 * n2,
+      Nat.mul_ne_zero (Nat.mul_ne_zero (by decide) h1) h2, rfl, rfl⟩,
     fun _ _ => rfl, fun _ _ h _ => h, fun _ _ _ _ _ _ => ⟨rfl, rfl⟩⟩
   · rcases h with h | h | h
     · exact Or.inl ⟨h.2, h.1⟩

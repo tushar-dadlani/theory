@@ -17,12 +17,20 @@
 -/
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.DeriveFintype
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Symbols.CoqCover31
 
 /-- `TriadicMeasure.v : Sym3`, verbatim. -/
 inductive Sym3 | I | N | F
   deriving DecidableEq, Fintype, Repr
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym3 :=
+  ⟨Sym3.enumList, fun x => List.mem_of_getElem? (Sym3.enumList_getElem?_ctorIdx_eq x)⟩
 
 open Sym3
 
@@ -45,6 +53,9 @@ inductive MeasObj
   | M_event_certain | M_event_partial | M_event_null | M_integral
   | M_value_one | M_value_partial | M_value_zero
   deriving DecidableEq, Fintype, Repr
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum MeasObj :=
+  ⟨MeasObj.enumList, fun x => List.mem_of_getElem? (MeasObj.enumList_getElem?_ctorIdx_eq x)⟩
 
 open MeasObj
 
@@ -57,6 +68,9 @@ def integrate : MeasObj → MeasObj
 
 inductive Component4 | Pos | Dir | Mag | Phase
   deriving DecidableEq, Fintype, Repr
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Component4 :=
+  ⟨Component4.enumList, fun x => List.mem_of_getElem? (Component4.enumList_getElem?_ctorIdx_eq x)⟩
 
 open Component4
 

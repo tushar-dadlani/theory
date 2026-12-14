@@ -27,6 +27,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.DeriveFintype
 import TDLean.NumberTheory.ZModChoiceFree
+import TDLean.Core.ListDecide
 
 namespace TDLean.Symbols.Line
 
@@ -35,6 +36,9 @@ namespace TDLean.Symbols.Line
 /-- ORACLE: 02-symbol-line/set2sym.v : Sym2, verbatim. -/
 inductive Sym2 | S_zero | S_one
   deriving DecidableEq, Fintype, Repr
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym2 :=
+  ⟨Sym2.enumList, fun x => List.mem_of_getElem? (Sym2.enumList_getElem?_ctorIdx_eq x)⟩
 
 namespace Sym2
 
@@ -48,13 +52,13 @@ def compose2 : Sym2 → Sym2 → Sym2
 def toBool : Sym2 ≃ Bool where
   toFun | S_zero => false | S_one => true
   invFun | false => S_zero | true => S_one
-  left_inv := by decide
-  right_inv := by decide
+  left_inv x := by cases x <;> rfl
+  right_inv x := by cases x <;> rfl
 
 /-- `compose2` is Boolean AND. (The `Sym2` of `number-theory/` composes by NOR instead --
   `TDLean.NumberTheory.Sym2.law`; the two files share a name, not a structure.) -/
 theorem compose2_eq_and (a b : Sym2) : toBool (compose2 a b) = (toBool a && toBool b) := by
-  revert a b; decide
+  cases a <;> cases b <;> rfl
 
 /-- ORACLE: set2sym.v : set2_duality, verbatim (De Morgan). -/
 theorem set2_duality (a b : Bool) :

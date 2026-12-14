@@ -48,13 +48,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.rows_preserved
 
-/-- info: 'TDLean.ARC.transpose_eq_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
+/-- info: 'TDLean.ARC.transpose_eq_cols' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.transpose_eq_cols
 
-/-- info: 'TDLean.ARC.transpose_transpose' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.transpose_transpose' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.transpose_transpose
 
@@ -62,24 +60,23 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.transpose_transpose_false
 
-/-- info: 'TDLean.ARC.transpose_flipV' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.transpose_flipV' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.transpose_flipV
 
-/-- info: 'TDLean.ARC.transpose_flipH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.transpose_flipH' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.transpose_flipH
 
-/-- info: 'TDLean.ARC.rotate90_rotate90' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
+/-- info: 'TDLean.ARC.rotate90_rotate90' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.rotate90_rotate90
 
-/-- info: 'TDLean.ARC.rotate90_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.rotate90_four' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.rotate90_four
 
-/-- info: 'TDLean.ARC.rotate270_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.rotate270_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.rotate270_eq
 
@@ -95,7 +92,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.serialize_deserialize_iff
 
-/-- info: 'TDLean.ARC.demoLookup_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.demoLookup_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.demoLookup_eq
 
@@ -136,8 +133,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Geometry.deriveFunction_rotate180
 
-/-- info: 'TDLean.ARC.Geometry.antiTranspose_involutive' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.Geometry.antiTranspose_involutive' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Geometry.antiTranspose_involutive
 
@@ -193,8 +189,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.GeometryBench.kleisliFull_demo
 
-/-- info: 'TDLean.ARC.GeometryBench.seven_not_closed' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.GeometryBench.seven_not_closed' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.GeometryBench.seven_not_closed
 
@@ -296,8 +291,8 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Homomorphism.taskMorphism_id
 
-/-- info: 'TDLean.ARC.Homomorphism.demoLookup_append_none' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.Homomorphism.demoLookup_append_none' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Homomorphism.demoLookup_append_none
 
@@ -337,13 +332,11 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Gauge.d4_colorBlind
 
-/-- info: 'TDLean.ARC.Gauge.applyColor_idMap' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Gauge.applyColor_idMap' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Gauge.applyColor_idMap
 
-/-- info: 'TDLean.ARC.Gauge.gauge_action_compose' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Gauge.gauge_action_compose' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Gauge.gauge_action_compose
 
@@ -371,23 +364,19 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Sphere.antipodal_not_hom
 
-/-- info: 'TDLean.ARC.Sphere.phaseOp_eq_mul' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Sphere.phaseOp_eq_mul' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Sphere.phaseOp_eq_mul
 
-/-- info: 'TDLean.ARC.Sphere.phaseOp_comm' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Sphere.phaseOp_comm' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Sphere.phaseOp_comm
 
-/-- info: 'TDLean.ARC.Sphere.phaseOp_assoc' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Sphere.phaseOp_assoc' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Sphere.phaseOp_assoc
 
-/-- info: 'TDLean.ARC.Sphere.antipodal_facts' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Sphere.antipodal_facts' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Sphere.antipodal_facts
 
@@ -495,8 +484,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Derivation.deriveFunction_recovers_demo
 
-/-- info: 'TDLean.ARC.Derivation.deriveFunction_recolor' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.Derivation.deriveFunction_recolor' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Derivation.deriveFunction_recolor
 
@@ -513,8 +501,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Derivation.deriveMulti_recovers
 
-/-- info: 'TDLean.ARC.Derivation.recolorGrid_self' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Derivation.recolorGrid_self' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Derivation.recolorGrid_self
 
@@ -526,8 +513,8 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Derivation.applyNRule_self
 
-/-- info: 'TDLean.ARC.Derivation.apply_recolor_only_self' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.Derivation.apply_recolor_only_self' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Derivation.apply_recolor_only_self
 
@@ -540,8 +527,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Derivation.self_demo_applies
 
-/-- info: 'TDLean.ARC.Derivation.nrule_fires_same_shape' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.Derivation.nrule_fires_same_shape' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Derivation.nrule_fires_same_shape
 
@@ -561,23 +547,19 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Components.validNeighbors_le_four
 
-/-- info: 'TDLean.ARC.Components.bfs_preserves' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Components.bfs_preserves' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Components.bfs_preserves
 
-/-- info: 'TDLean.ARC.Components.seed_in_component' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Components.seed_in_component' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Components.seed_in_component
 
-/-- info: 'TDLean.ARC.Components.componentAt_sound' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Components.componentAt_sound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Components.componentAt_sound
 
-/-- info: 'TDLean.ARC.Components.componentAt_inBounds' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.Components.componentAt_inBounds' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Components.componentAt_inBounds
 
@@ -589,8 +571,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Components.components_count_bounded
 
-/-- info: 'TDLean.ARC.Components.nVerdict_self' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Components.nVerdict_self' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Components.nVerdict_self
 
@@ -602,18 +583,18 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Components.ragged_cell_missed
 
-/-- info: 'TDLean.ARC.ComponentRules.largest_in_components' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.ComponentRules.largest_in_components' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.ComponentRules.largest_in_components
 
-/-- info: 'TDLean.ARC.ComponentRules.largestComponent_max' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.ComponentRules.largestComponent_max' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.ComponentRules.largestComponent_max
 
-/-- info: 'TDLean.ARC.ComponentRules.smallestComponent_min' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.ComponentRules.smallestComponent_min' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.ComponentRules.smallestComponent_min
 
@@ -634,8 +615,8 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.ComponentRules.countToColor_dims
 
-/-- info: 'TDLean.ARC.ComponentRules.fillBackground_zero' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.ComponentRules.fillBackground_zero' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.ComponentRules.fillBackground_zero
 
@@ -834,7 +815,6 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Kleisli.carriers_distinct
 
-/-- info: 'TDLean.ARC.Kleisli.fLaw_cell_local' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Kleisli.fLaw_cell_local' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Kleisli.fLaw_cell_local

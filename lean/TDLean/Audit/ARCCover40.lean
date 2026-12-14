@@ -56,7 +56,8 @@ import TDLean.ARC.CoqCover40
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover40.empiricalSpeedup300
 
-/-- info: 'TDLean.ARC.CoqCover40.performance_benchmark_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover40.performance_benchmark_ok' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover40.performance_benchmark_ok
 
@@ -112,7 +113,8 @@ import TDLean.ARC.CoqCover40
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover40.apply_count_to_color_dims
 
-/-- info: 'TDLean.ARC.CoqCover40.apply_fill_background_default_is_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover40.apply_fill_background_default_is_id' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover40.apply_fill_background_default_is_id
 
@@ -120,11 +122,11 @@ import TDLean.ARC.CoqCover40
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover40.detect_left_inverse_preserve
 
-/-- info: 'TDLean.ARC.CoqCover40.parse_row_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover40.parse_row_facts' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover40.parse_row_facts
 
-/-- info: 'TDLean.ARC.CoqCover40.valid_demo_parses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover40.valid_demo_parses' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover40.valid_demo_parses
 

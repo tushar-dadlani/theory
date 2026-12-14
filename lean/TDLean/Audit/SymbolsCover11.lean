@@ -6,7 +6,7 @@ import TDLean.Symbols.CoqCover11
 
 /-! Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Symbols.CoqCover11.set4_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover11.set4_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover11.set4_table
 
@@ -18,7 +18,7 @@ import TDLean.Symbols.CoqCover11
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover11.set4_is_square
 
-/-- info: 'TDLean.Symbols.CoqCover11.degenerateFace_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover11.degenerateFace_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover11.degenerateFace_table
 
@@ -50,7 +50,7 @@ import TDLean.Symbols.CoqCover11
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover11.infinity_through_apex_false
 
-/-- info: 'TDLean.Symbols.CoqCover11.circleToSquare_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover11.circleToSquare_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover11.circleToSquare_table
 
@@ -58,7 +58,7 @@ import TDLean.Symbols.CoqCover11
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover11.phonon_facts
 
-/-- info: 'TDLean.Symbols.CoqCover11.circle_to_square_morphism' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover11.circle_to_square_morphism' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover11.circle_to_square_morphism
 

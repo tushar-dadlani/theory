@@ -42,8 +42,8 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Polygon.fermat_five_not_prime
 
-/-- info: 'TDLean.Symbols.Polygon.fermat_prime_of_le_four' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.Polygon.fermat_prime_of_le_four' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Polygon.fermat_prime_of_le_four
 
@@ -52,7 +52,7 @@ Classical.choice, Quot.sound] -/
 #print axioms TDLean.Symbols.Refutations.encodeRel_same
 
 /-- info: 'TDLean.Symbols.Refutations.swap_preserves_encoding_iff' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Refutations.swap_preserves_encoding_iff
 

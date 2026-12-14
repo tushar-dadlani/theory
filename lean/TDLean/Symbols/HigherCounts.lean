@@ -49,6 +49,11 @@ import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Fintype.Card
 import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Algebra.Order.Ring.Abs
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Symbols.HigherCounts
 
@@ -247,10 +252,19 @@ theorem founding_axioms_inconsistent :
 
 /-- ORACLE: 05-higher-symbols/AxisSymbolCounts.v : Sym90 -/
 inductive Sym90 | I | N | F deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym90 :=
+  ⟨Sym90.enumList, fun x => List.mem_of_getElem? (Sym90.enumList_getElem?_ctorIdx_eq x)⟩
 /-- ORACLE: 05-higher-symbols/AxisSymbolCounts.v : Sym45 -/
 inductive Sym45 | fwd | inv deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym45 :=
+  ⟨Sym45.enumList, fun x => List.mem_of_getElem? (Sym45.enumList_getElem?_ctorIdx_eq x)⟩
 /-- ORACLE: 05-higher-symbols/AxisSymbolCounts.v : Sym0 -/
 inductive Sym0 | zero | one | plus | minus | times deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym0 :=
+  ⟨Sym0.enumList, fun x => List.mem_of_getElem? (Sym0.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: 05-higher-symbols/AxisSymbolCounts.v : proj_90_to_0, proj_45_to_0 -/
 def proj : Sym90 ⊕ Sym45 → Sym0

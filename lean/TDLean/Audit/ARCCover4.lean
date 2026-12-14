@@ -52,7 +52,7 @@ import TDLean.ARC.CoqCover4
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover4.AI.evenb_eq
 
-/-- info: 'TDLean.ARC.CoqCover4.AI.parity_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover4.AI.parity_facts' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover4.AI.parity_facts
 
@@ -72,7 +72,7 @@ import TDLean.ARC.CoqCover4
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover4.SP.sphere_or_plane
 
-/-- info: 'TDLean.ARC.CoqCover4.SP.arc_is_sphere_projection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover4.SP.arc_is_sphere_projection' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover4.SP.arc_is_sphere_projection
 

@@ -31,6 +31,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import TDLean.Symbols.CoqCover10
+import TDLean.Core.ListDecide
 
 namespace TDLean.Symbols.CoqCover11
 
@@ -41,10 +42,16 @@ open TDLean.Symbols.Refutations (xb pFwd v2xor throughApex)
 /-- `Sym4`, verbatim. -/
 inductive Sym4 | S_F | S_I | S_N | S_Div
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym4 :=
+  ⟨Sym4.enumList, fun x => List.mem_of_getElem? (Sym4.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- `Cell`, verbatim. -/
 inductive Cell | ZERO | REAL | IMAG | DIAG
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Cell :=
+  ⟨Cell.enumList, fun x => List.mem_of_getElem? (Cell.enumList_getElem?_ctorIdx_eq x)⟩
 
 namespace Cell
 
@@ -93,6 +100,12 @@ def xor : Cell → Cell → Cell
 def pInf (d : ℕ × ℕ × ℕ) : Cell := prism (CoqCover10.v3xor d (1, 1, 1))
 
 end Cell
+
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2); not
+-- around `apex_table`, whose `Fin 2` quantifier is decided axiom-free by the core instance
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 /-- The finite tables of `set4sym.v` (`on_diagonal p := p.1 = p.2`).
   ORACLE: 04-symbol-square/set4sym.v : set4_four_symbols set4_all_distinct set4_four_cells set4_square_cardinality set4_DIAG_on_diagonal set4_only_DIAG_on_diagonal set4_ZERO_also_diagonal set4_off_diagonal set4_swap_cell_involution set4_diagonal_cells_fixed set4_offdiag_cells_swap set4_i_squared set4_metric_REAL_IMAG set4_metric_ZERO_DIAG set4_metric_ZERO_REAL set4_diagonal_equidistant -/
@@ -156,6 +169,9 @@ theorem set4_is_square :
 /-- `PyramidFace`, verbatim. -/
 inductive Face | FI | FN | IN | Base
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Face :=
+  ⟨Face.enumList, fun x => List.mem_of_getElem? (Face.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- `face_symbol`, verbatim (`Sym3` of `DegenerateFace.v` is `CoqCover10.Sym`). -/
 def faceSymbol : Face → Option CoqCover10.Sym
@@ -222,6 +238,8 @@ theorem apex_linear (u v d : ℕ × ℕ × ℕ) :
     pFwd (CoqCover10.v3xor u v) = v2xor (pFwd u) (pFwd v) ∧
       apexLanding d = v2xor (pFwd d) (1, 1) := ⟨rfl, rfl⟩
 
+end
+
 /-- The landing table, bands and swaps (`ZERO, REAL, IMAG, DIAG = (0,0), (1,0), (0,1), (1,1)`).
   ORACLE: 04-symbol-square/InfinityThroughApex.v : inf_I_in inf_N_in inf_F_in inf_Map inf_I_out inf_N_out inf_F_out zero_diag_swap diag_zero_swap real_imag_swap imag_real_swap diag_inv_00 diag_inv_01 diag_inv_10 diag_inv_11 inf_bands_correct inf_band_total F_in_is_unique_infinity_critical finite_infinity_duality no_double_zero no_double_diag -/
 theorem apex_table :
@@ -248,6 +266,12 @@ theorem apex_table :
     (allFano.filter fun d => pFwd d = (1, 1) ∧ apexLanding d = (1, 1)) = [] := by
   decide
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2); not
+-- around `apex_table`, whose `Fin 2` quantifier is decided axiom-free by the core instance
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- `holographic_invariant` (proved in Rocq from the Admitted `combined_always_xor_diag`) is
   false at `d = (2, 0, 0)`.
   ORACLE: 04-symbol-square/InfinityThroughApex.v : holographic_invariant -/
@@ -269,12 +293,21 @@ theorem infinity_through_apex_false :
 /-- `Sym3` (`I_sym, N_sym, F_sym`), `Sym7`, `Rot3`, verbatim. -/
 inductive S3 | I | N | F
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum S3 :=
+  ⟨S3.enumList, fun x => List.mem_of_getElem? (S3.enumList_getElem?_ctorIdx_eq x)⟩
 
 inductive S7 | I_in | N_in | F_in | Map | I_out | N_out | F_out
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum S7 :=
+  ⟨S7.enumList, fun x => List.mem_of_getElem? (S7.enumList_getElem?_ctorIdx_eq x)⟩
 
 inductive Rot3 | R0 | R1 | R2
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Rot3 :=
+  ⟨Rot3.enumList, fun x => List.mem_of_getElem? (Rot3.enumList_getElem?_ctorIdx_eq x)⟩
 
 def unfoldDomain : S3 → S7 | .I => .I_in | .N => .N_in | .F => .F_in
 def unfoldCodomain : S3 → S7 | .I => .I_out | .N => .N_out | .F => .F_out
@@ -383,5 +416,7 @@ theorem pred_zero_is_degenerate (P : ℝ → Prop) :
   by_cases h : P 0
   · exact .inr (funext fun x => propext ⟨And.left, fun hx => ⟨hx, hx ▸ h⟩⟩)
   · exact .inl (funext fun x => propext ⟨fun ⟨hx, hp⟩ => ⟨hx, h (hx ▸ hp)⟩, fun ⟨_, f⟩ => f.elim⟩)
+
+end
 
 end TDLean.Symbols.CoqCover11

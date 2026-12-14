@@ -21,6 +21,11 @@
 import TDLean.NumberTheory.Symbols
 import Mathlib.Data.Nat.ModEq
 import Mathlib.Data.ZMod.Defs
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Symbols.Triangle
 
@@ -29,6 +34,9 @@ namespace TDLean.Symbols.Triangle
 /-- ORACLE: 03-symbol-triangle/set3sym.v : Sym3, verbatim (constructor order F, I, N). -/
 inductive Sym3 | F | I | N
   deriving DecidableEq, Fintype, Repr
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym3 :=
+  ⟨Sym3.enumList, fun x => List.mem_of_getElem? (Sym3.enumList_getElem?_ctorIdx_eq x)⟩
 
 namespace Sym3
 

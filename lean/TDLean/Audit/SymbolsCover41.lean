@@ -24,7 +24,7 @@ import TDLean.Symbols.CoqCover41
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover41.Nat3.tAdd_not_cancellative
 
-/-- info: 'TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover41.Rat3.triadic_rat_facts
 

@@ -73,7 +73,7 @@ theorem largestAux_spec :
           rcases List.mem_cons.1 hd with rfl | hd
           · exact h2 _ (by simp)
           · rcases List.mem_cons.1 hd with rfl | hd
-            · exact (le_of_not_gt hlt).trans (h2 best (by simp))
+            · exact (Nat.not_lt.1 hlt).trans (h2 best (by simp))
             · exact h2 d (List.mem_cons_of_mem _ hd)
 
 /-- ORACLE: arc-agi/ARC2_ComponentRules.v : largest_in_components, largest_aux_in -/
@@ -119,7 +119,7 @@ theorem smallestAux_spec :
           rcases List.mem_cons.1 hd with rfl | hd
           · exact h2 _ (by simp)
           · rcases List.mem_cons.1 hd with rfl | hd
-            · exact (h2 best (by simp)).trans (le_of_not_gt hlt)
+            · exact (h2 best (by simp)).trans (Nat.not_lt.1 hlt)
             · exact h2 d (List.mem_cons_of_mem _ hd)
 
 /-- The smallest component is minimal and is a component. Absent in Rocq.
@@ -268,7 +268,9 @@ theorem fillBackground_zero (g : Grid) : fillBackground 0 g = g := by
   refine List.map_congr_left (fun r _ => ?_)
   conv_rhs => rw [← List.map_id r]
   refine List.map_congr_left (fun c _ => ?_)
-  by_cases h : c = 0 <;> simp [h]
+  by_cases h : c = 0
+  · rw [if_pos (beq_iff_eq.2 h), h]; rfl
+  · rw [if_neg (fun e => h (beq_iff_eq.1 e))]; rfl
 
 /-- ORACLE: arc-agi/ARC2_ComponentRules.v : NRuleFamily -/
 inductive NRuleFamily

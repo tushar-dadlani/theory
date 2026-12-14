@@ -30,12 +30,20 @@ open TDLean.ARC
 
 /-- ORACLE: arc-agi/ARC2_TaskReader.v : nat_to_color_sound, color_nat_round_trip -/
 theorem natToColor_eq_some (n : Nat) (c : Color10) : natToColor n = some c ↔ c.toNat = n := by
-  rcases n with _|_|_|_|_|_|_|_|_|_|n <;> cases c <;> simp [natToColor, Color10.toNat]
+  rcases n with _|_|_|_|_|_|_|_|_|_|n
+  all_goals first | (cases c <;> decide) | skip
+  have hn : natToColor (n + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1) = none := rfl
+  rw [hn]
+  exact ⟨fun h => (nomatch h), fun h => False.elim (by have := toNat_lt c; omega)⟩
 
 /-- ORACLE: arc-agi/ARC2_TaskReader.v : nat_to_color_in_range, nat_to_color_out_of_range,
   is_color_nat_iff -/
 theorem natToColor_isSome (n : Nat) : (natToColor n).isSome ↔ n < 10 := by
-  rcases n with _|_|_|_|_|_|_|_|_|_|n <;> simp [natToColor]
+  rcases n with _|_|_|_|_|_|_|_|_|_|n
+  all_goals first | decide | skip
+  have hn : natToColor (n + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1) = none := rfl
+  rw [hn]
+  exact ⟨fun h => Bool.noConfusion h, fun h => absurd h (by omega)⟩
 
 /-- ORACLE: arc-agi/ARC2_TaskReader.v : parse_row -/
 def parseRow : List Nat → Option (List Color10)

@@ -22,6 +22,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum.Prime
+import TDLean.Factor.Primes
 
 namespace TDLean.Symbols.Polygon
 
@@ -127,6 +128,8 @@ theorem fermat_five_not_prime : ¬ (fermatNumber 5).Prime := by
 theorem fermat_prime_of_le_four :
     (fermatNumber 0).Prime ∧ (fermatNumber 1).Prime ∧ (fermatNumber 2).Prime ∧
       (fermatNumber 3).Prime ∧ (fermatNumber 4).Prime := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [fermatNumber]
+  -- trial division through the choice-free `TDLean.Factor.primeB` (`norm_num`'s primality
+  -- extension uses `Classical.choice`)
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> exact (TDLean.Factor.primeB_iff _).1 (by decide +kernel)
 
 end TDLean.Symbols.Polygon

@@ -12,8 +12,7 @@ import TDLean.Symbols.TheoryTower
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Symbols.HigherTables.compose5_facts' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.HigherTables.compose5_facts' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.HigherTables.compose5_facts
 
@@ -60,8 +59,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.HigherTables.pyramid_lines_not_fano
 
-/-- info: 'TDLean.Symbols.HigherTables.faceMap_involution' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.HigherTables.faceMap_involution' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.HigherTables.faceMap_involution
 
@@ -114,8 +112,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.HigherCounts.axis_equiv
 
-/-- info: 'TDLean.Symbols.HigherCounts.div45_identity' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.HigherCounts.div45_identity' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.HigherCounts.div45_identity
 

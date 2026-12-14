@@ -17,17 +17,31 @@
 -/
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.DeriveFintype
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Symbols.CoqCover32
 
 inductive Sym3 | I | N | F
   deriving DecidableEq, Fintype, Repr
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym3 :=
+  ⟨Sym3.enumList, fun x => List.mem_of_getElem? (Sym3.enumList_getElem?_ctorIdx_eq x)⟩
 inductive Op2 | OR | AND
   deriving DecidableEq, Fintype, Repr
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Op2 :=
+  ⟨Op2.enumList, fun x => List.mem_of_getElem? (Op2.enumList_getElem?_ctorIdx_eq x)⟩
 inductive Angle | Ang0 | Ang90 | Ang45
   deriving DecidableEq, Fintype, Repr
 inductive Op5 | ADD | SUB | MUL | DIV | MOD
   deriving DecidableEq, Fintype, Repr
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Op5 :=
+  ⟨Op5.enumList, fun x => List.mem_of_getElem? (Op5.enumList_getElem?_ctorIdx_eq x)⟩
 
 open Sym3 Op2 Angle Op5
 

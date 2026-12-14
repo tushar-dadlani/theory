@@ -138,12 +138,12 @@ theorem performance_benchmark_ok :
     transposeSquaredCostBound 5 5 = 625 ∧
     (∀ n, transposeSquaredCostBound n n = n * n * n * n) ∧
     empiricalSpeedup300 = 20 :=
-  ⟨Bench.shifted_transpose_transpose 5 5 (by norm_num),
-    Bench.shifted_transpose_transpose 10 10 (by norm_num),
-    Bench.shifted_transpose_transpose 30 30 (by norm_num),
-    Bench.shifted_transpose_transpose 50 50 (by norm_num),
+  ⟨Bench.shifted_transpose_transpose 5 5 (by decide),
+    Bench.shifted_transpose_transpose 10 10 (by decide),
+    Bench.shifted_transpose_transpose 30 30 (by decide),
+    Bench.shifted_transpose_transpose 50 50 (by decide),
     flipH_flipH _, flipV_flipV _, Bench.cascade_out_eq.2, Bench.cascade_flipH,
-    fun g => by simp [ARC.flipH], fun g => by simp [ARC.flipV], rfl, fun _ => rfl, rfl⟩
+    fun g => List.length_map _, fun g => List.length_reverse, rfl, fun _ => rfl, rfl⟩
 
 /-! ## `ARC2_FullHomomorphism.v` -/
 

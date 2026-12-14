@@ -4,7 +4,7 @@
 -/
 import TDLean.Symbols.CoqCover50
 
-/-- info: 'TDLean.Symbols.CoqCover50.axis_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover50.axis_tables' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover50.axis_tables
 
@@ -12,7 +12,7 @@ import TDLean.Symbols.CoqCover50
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover50.axis_counts_prime
 
-/-- info: 'TDLean.Symbols.CoqCover50.seven_dim_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover50.seven_dim_tables' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover50.seven_dim_tables
 
@@ -20,7 +20,7 @@ import TDLean.Symbols.CoqCover50
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover50.seven_all_distinct'
 
-/-- info: 'TDLean.Symbols.CoqCover50.seven_compose_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.CoqCover50.seven_compose_tables' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.CoqCover50.seven_compose_tables
 

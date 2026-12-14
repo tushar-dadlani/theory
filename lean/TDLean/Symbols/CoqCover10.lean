@@ -31,6 +31,11 @@ import Mathlib.Tactic.NormNum
 import TDLean.Symbols.Line
 import TDLean.Symbols.Square
 import TDLean.Symbols.Refutations
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Symbols.CoqCover10
 
@@ -206,6 +211,9 @@ end HalfRay
 /-- `HalfStepImplications.v : Sym`, verbatim. -/
 inductive Sym | I_s | N_s | F_s
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym :=
+  ⟨Sym.enumList, fun x => List.mem_of_getElem? (Sym.enumList_getElem?_ctorIdx_eq x)⟩
 
 namespace Sym
 
@@ -365,10 +373,11 @@ theorem encoding_any_symbol_facts :
     (∀ h : ℕ, (h % 2 == 0) = true ↔ (h % 2 == 1) = false) ∧
     (∀ s₁ s₂ r₁ r₂ : ℕ, r₁ ≠ r₂ → Line.encode r₁ (s₁ % 2) ≠ Line.encode r₂ (s₂ % 2)) ∧
     (∀ n : ℕ, ((List.range (2 * n)).map fun k => k).length = 2 * n) := by
-  refine ⟨fun h => ?_, fun s₁ s₂ r₁ r₂ hr he => hr ?_, fun n => by simp⟩
-  · rcases Nat.mod_two_eq_zero_or_one h with h0 | h0 <;> simp [h0]
-  · exact (Line.encode_injective r₁ r₂ _ _ (Nat.le_of_lt_succ (Nat.mod_lt _ two_pos))
-      (Nat.le_of_lt_succ (Nat.mod_lt _ two_pos)) he).1
+  refine ⟨fun h => ?_, fun s₁ s₂ r₁ r₂ hr he => hr ?_,
+    fun n => by rw [List.length_map, List.length_range]⟩
+  · rcases Nat.mod_two_eq_zero_or_one h with h0 | h0 <;> rw [h0] <;> decide
+  · exact (Line.encode_injective r₁ r₂ _ _ (Nat.le_of_lt_succ (Nat.mod_lt _ (by decide)))
+      (Nat.le_of_lt_succ (Nat.mod_lt _ (by decide))) he).1
 
 /-! ## `encoding_any_sym_same_same.v` -/
 
@@ -381,7 +390,8 @@ theorem same_same_facts :
     (∀ r : ℕ, encodeRel r .Zero .Zero ≠ encodeRel r .One .Zero) ∧
     (∀ (r : ℕ) (a b : Sym2), encodeRel r a b =
       2 * r + (match law2 a b with | .One => 1 | .Zero => 0)) :=
-  ⟨fun r h => by simp [encodeRel, TDLean.Foundations.Tables.infoBit, law2] at h,
+  ⟨fun r h => by
+    simp only [encodeRel, TDLean.Foundations.Tables.infoBit, law2] at h; omega,
    fun _ _ _ => rfl⟩
 
 end SameSame

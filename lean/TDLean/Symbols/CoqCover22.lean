@@ -17,12 +17,20 @@
 -/
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.DeriveFintype
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Symbols.CoqCover22
 
 /-- ORACLE (definition): 03-symbol-triangle/TriadicInteraction.v : TPhase -/
 inductive TPhase | PhI | PhN | PhF
   deriving DecidableEq, Fintype, Repr
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum TPhase :=
+  ⟨TPhase.enumList, fun x => List.mem_of_getElem? (TPhase.enumList_getElem?_ctorIdx_eq x)⟩
 
 open TPhase
 

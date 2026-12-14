@@ -78,7 +78,8 @@ theorem absorb_two (F : FormalSystem) (a b : ℕ) :
 theorem absorb_comm (F : FormalSystem) (a b : ℕ) :
     (absorb (absorb F a) b).domain = (absorb (absorb F b) a).domain ∧
       (absorb (absorb F a) b).kernel = (absorb (absorb F b) a).kernel := by
-  constructor <;> funext q <;> simp only [absorb] <;> apply propext <;> tauto
+  constructor <;> funext q <;> simp only [absorb] <;> apply propext <;>
+    first | exact or_right_comm | exact and_right_comm
 
 /-! ## Depth -/
 

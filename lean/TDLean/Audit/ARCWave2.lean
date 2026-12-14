@@ -25,13 +25,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Bench.parseGrid_eq
 
-/-- info: 'TDLean.ARC.Bench.lookupThen_bind' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Bench.lookupThen_bind' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Bench.lookupThen_bind
 
-/-- info: 'TDLean.ARC.Bench.lookupThen_demo_input' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Bench.lookupThen_demo_input' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Bench.lookupThen_demo_input
 
@@ -39,8 +37,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Bench.benchmark_ok
 
-/-- info: 'TDLean.ARC.Bench.demoLookupSolver_miss' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Bench.demoLookupSolver_miss' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Bench.demoLookupSolver_miss
 
@@ -76,8 +73,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Bench.taskN7_demos_consistent
 
-/-- info: 'TDLean.ARC.Bench.shifted_transpose_transpose' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.Bench.shifted_transpose_transpose' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Bench.shifted_transpose_transpose
 
@@ -310,28 +306,23 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Integrated.example_task_solved
 
-/-- info: 'TDLean.ARC.Reader.natToColor_eq_some' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Reader.natToColor_eq_some' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Reader.natToColor_eq_some
 
-/-- info: 'TDLean.ARC.Reader.natToColor_isSome' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Reader.natToColor_isSome' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Reader.natToColor_isSome
 
-/-- info: 'TDLean.ARC.Reader.parseRow_eq_some_iff' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Reader.parseRow_eq_some_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Reader.parseRow_eq_some_iff
 
-/-- info: 'TDLean.ARC.Reader.parseGrid_eq_some_iff' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Reader.parseGrid_eq_some_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Reader.parseGrid_eq_some_iff
 
-/-- info: 'TDLean.ARC.Reader.parseGrid_isSome_iff' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Reader.parseGrid_isSome_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Reader.parseGrid_isSome_iff
 
@@ -339,13 +330,11 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Reader.parse_accepts_ragged
 
-/-- info: 'TDLean.ARC.Reader.parseTask_isSome_iff' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Reader.parseTask_isSome_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Reader.parseTask_isSome_iff
 
-/-- info: 'TDLean.ARC.Reader.parse_then_run' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Reader.parse_then_run' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Reader.parse_then_run
 
@@ -385,8 +374,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Landscape.task_depth_not_unique
 
-/-- info: 'TDLean.ARC.Landscape.absorb_comm' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Landscape.absorb_comm' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Landscape.absorb_comm
 
@@ -420,13 +408,12 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.GHSBridge.exists_fit_iff
 
-/-- info: 'TDLean.ARC.GHSBridge.not_unique_rule' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.GHSBridge.not_unique_rule' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.GHSBridge.not_unique_rule
 
-/-- info: 'TDLean.ARC.GHSBridge.arc_has_unique_rule_false' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.GHSBridge.arc_has_unique_rule_false' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.GHSBridge.arc_has_unique_rule_false
 
@@ -447,8 +434,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Semiprime.IsSemiprime.length
 
-/-- info: 'TDLean.ARC.Semiprime.semiprime_21' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Semiprime.semiprime_21' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Semiprime.semiprime_21
 
@@ -493,27 +479,23 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.AIMO.bitLength_comment_wrong
 
-/-- info: 'TDLean.ARC.AIMO.encode_injective' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.AIMO.encode_injective' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.AIMO.encode_injective
 
-/-- info: 'TDLean.ARC.AIMO.decode_encode' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.AIMO.decode_encode' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.AIMO.decode_encode
 
-/-- info: 'TDLean.ARC.AIMO.gap_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
+/-- info: 'TDLean.ARC.AIMO.gap_zero_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.AIMO.gap_zero_iff
 
-/-- info: 'TDLean.ARC.AIMO.roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.AIMO.roundtrip' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.AIMO.roundtrip
 
-/-- info: 'TDLean.ARC.AIMO.even_gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
+/-- info: 'TDLean.ARC.AIMO.even_gap_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.AIMO.even_gap_iff
 
@@ -543,8 +525,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Period6.phi_one_cell
 
-/-- info: 'TDLean.ARC.Period6.order_step_perm' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Period6.order_step_perm' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Period6.order_step_perm
 
@@ -617,12 +598,10 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Fredholm.classifier_exists
 
-/-- info: 'TDLean.ARC.Fredholm.lift_preserves_coverage' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.Fredholm.lift_preserves_coverage' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Fredholm.lift_preserves_coverage
 
-/-- info: 'TDLean.ARC.Fredholm.godel_sequence_covers' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.Fredholm.godel_sequence_covers' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Fredholm.godel_sequence_covers

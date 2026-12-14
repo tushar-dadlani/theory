@@ -135,7 +135,8 @@ theorem tc_conj_dual_involutive_false :
     ¬ ∀ z : TComplex ℤ, conjDual (fun _ => 0) (conjDual (fun _ => 0) z) = z := by
   refine ⟨⟨rfl, Int.add_comm, Int.mul_comm, Int.one_mul⟩, fun h => ?_⟩
   have := congrArg TComplex.im (h ⟨.I 1, .I 1, .iI⟩)
-  simp [conjDual, opp] at this
+  simp only [conjDual, opp, TReal.I.injEq] at this
+  exact absurd this (by decide)
 
 /-- The planes.
   ORACLE: 04-symbol-square/triadic_complex_numbers.v : planes_disjoint four_planes_meet_at_omega -/
@@ -156,7 +157,8 @@ theorem classical_plane_imaginary_false :
         trealAdd (· + ·) (.I 2) (.I 2), .iI⟩ := by
   intro h
   have := congrArg TComplex.re h
-  simp [tcMul, trealAdd, trealMul] at this
+  simp only [tcMul, trealAdd, trealMul, TReal.I.injEq] at this
+  exact absurd this (by decide)
 
 /-- The intended reading of `classical_plane_imaginary` holds over `ℝ`: `i · i = -1`.
   ORACLE: 04-symbol-square/triadic_complex_numbers.v : classical_plane_imaginary -/
