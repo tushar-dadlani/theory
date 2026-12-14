@@ -72,7 +72,7 @@ theorem toInt_field3 (a b : Sym3) : toInt (field3 a b) = toInt a * toInt b := by
   cases a <;> cases b <;> rfl
 
 theorem toInt_injective : Function.Injective toInt := by
-  intro a b h; cases a <;> cases b <;> first | rfl | (simp [toInt] at h)
+  intro a b h; cases a <;> cases b <;> first | rfl | exact absurd h (by decide)
 
 /-- `field3` is commutative (absent in both files).
   ORACLE: ai-ml/DiamondLearning.v : field3, ai-ml/FieldDerivedClassifier.v : triadic_op -/
@@ -158,7 +158,7 @@ theorem learnIter_periodic (M : Tensor) (n : ℕ) : learnIter M (n + 3) = learnI
   funext a o i
   apply toInt_injective
   rw [toInt_learnIter, toInt_learnIter]
-  rcases h : diamond a o i <;> simp [toInt, pow_succ]
+  rcases diamond a o i <;> simp only [toInt] <;> ring
 
 /-- **Training from the identity prior never reaches a fixed point** (the file's
   "TRAINING = iterating until M_out is a fixed point"): the cell `(I, Pos, In_N)` of
@@ -173,8 +173,10 @@ theorem training_never_converges (n : ℕ) : learnStep (learnIter tId n) ≠ lea
   rw [h2, toInt_learnIter, toInt_learnIter] at h1
   have hd : diamond .I .pos .inN = N := rfl
   simp only [hd, tId, toInt, one_mul, pow_succ] at h1
-  have : ((-1 : ℤ) ^ n) ≠ 0 := pow_ne_zero _ (by norm_num)
-  apply this; linarith
+  have hsq : (-1 : ℤ) ^ n * (-1) ^ n = 1 := by
+    rw [← mul_pow, show (-1 : ℤ) * -1 = 1 from rfl, one_pow]
+  have h0 : (-1 : ℤ) ^ n = 0 := by omega
+  rw [h0] at hsq; exact absurd hsq (by decide)
 
 /-- The table facts of `DIAMOND_LEARNING` (confirmed, trivial): `T_id` is neutral, the
   `F` tensor absorbs, the vertex reflection is a fixed-point-free involution, the Phase slot
@@ -223,6 +225,29 @@ theorem toInt_foldl (l : List Sym3) (x : Sym3) :
   | nil => simp
   | cons y l ih => simp [List.foldl, ih, toInt_field3, mul_assoc]
 
+/-- The product of the token values vanishes iff some token length is divisible by `3`
+  (by induction, avoiding `List.prod_eq_zero_iff`, whose `ℤ` instance uses `Classical.choice`). -/
+private theorem prod_toInt_fieldFull_eq_zero_iff :
+    ∀ l : List ℕ, (l.map (toInt ∘ fieldFull)).prod = 0 ↔ ∃ n ∈ l, n % 3 = 0
+  | [] => ⟨fun h => absurd h (by decide), fun ⟨_, h, _⟩ => absurd h List.not_mem_nil⟩
+  | m :: t => by
+      rw [List.map_cons, List.prod_cons]
+      by_cases hm : m % 3 = 0
+      · have hF : (toInt ∘ fieldFull) m = 0 := by
+          show toInt (fieldFull m) = 0; unfold fieldFull; rw [if_pos hm]; rfl
+        rw [hF, Int.zero_mul]
+        exact iff_of_true rfl ⟨m, List.mem_cons_self .., hm⟩
+      · have hu : (toInt ∘ fieldFull) m = 1 ∨ (toInt ∘ fieldFull) m = -1 := by
+          show toInt (fieldFull m) = 1 ∨ toInt (fieldFull m) = -1
+          unfold fieldFull; rw [if_neg hm]; split
+          · exact Or.inl rfl
+          · exact Or.inr rfl
+        have ht : (∃ n ∈ t, n % 3 = 0) ↔ ∃ n ∈ m :: t, n % 3 = 0 :=
+          ⟨fun ⟨n, hn, h⟩ => ⟨n, List.mem_cons_of_mem _ hn, h⟩, fun ⟨n, hn, h⟩ =>
+            (List.mem_cons.1 hn).elim (fun e => absurd (e ▸ h) hm) (fun hn => ⟨n, hn, h⟩)⟩
+        rw [← ht, ← prod_toInt_fieldFull_eq_zero_iff t]
+        rcases hu with hu | hu <;> rw [hu] <;> constructor <;> intro h <;> omega
+
 /-- **The sentence fold is `F` iff some token length is divisible by `3`**
   (`any_F_absorbs` and its converse).
   ORACLE: ai-ml/FieldDerivedClassifier.v : any_F_absorbs, fold_from_F, fold_field_tokens,
@@ -231,10 +256,7 @@ theorem fieldFold_eq_F_iff (l : List ℕ) : fieldFold l = F ↔ ∃ n ∈ l, n %
   have key : fieldFold l = F ↔ toInt (fieldFold l) = 0 :=
     ⟨fun h => by rw [h]; rfl, fun h => toInt_injective (by rw [h]; rfl)⟩
   rw [key, fieldFold, toInt_foldl, List.map_map, show toInt I = 1 from rfl, one_mul,
-    List.prod_eq_zero_iff, List.mem_map]
-  refine exists_congr fun n => and_congr_right fun _ => ?_
-  simp only [Function.comp, fieldFull]
-  split_ifs <;> simp_all [toInt]
+    prod_toInt_fieldFull_eq_zero_iff]
 
 /-- `field_classify` (two-coordinate version). -/
 def fieldClassify (n v : ℕ) : Sym3 :=

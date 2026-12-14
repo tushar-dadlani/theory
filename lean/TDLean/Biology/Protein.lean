@@ -31,12 +31,20 @@ import Mathlib.Data.List.Count
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Data.Int.Basic
 import Mathlib.Tactic.Ring
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Biology.Protein
 
 /-- ORACLE: biology/ProteinPrime.v : Sym3 -/
 inductive Sym3 | I | N | F
   deriving DecidableEq, Repr, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym3 :=
+  ⟨Sym3.enumList, fun x => List.mem_of_getElem? (Sym3.enumList_getElem?_ctorIdx_eq x)⟩
 
 open Sym3
 
@@ -59,7 +67,9 @@ theorem toInt_op (a b : Sym3) : toInt (op a b) = toInt a * toInt b := by
   cases a <;> cases b <;> decide
 
 /-- ORACLE: biology/ProteinPrime.v -- auxiliary to this port -/
-theorem toInt_injective : Function.Injective toInt := by decide
+theorem toInt_injective : Function.Injective toInt := by
+  intro a b h
+  cases a <;> cases b <;> first | rfl | exact absurd h (by decide)
 
 /-- ORACLE: biology/ProteinPrime.v : level3_flat -/
 theorem op_assoc (a b c : Sym3) : op (op a b) c = op a (op b c) := by
@@ -122,9 +132,11 @@ theorem prod_spec (s : List Sym3) :
 theorem stable_iff (s : List Sym3) : Stable s ↔ F ∉ s ∧ s.count N % 2 = 0 := by
   rw [stable_iff_prod]
   rcases prod_spec s with ⟨h1, h2⟩ | ⟨h1, h2⟩
-  · simp [h1, h2]
-  · rw [h2]; simp only [h1, not_false_eq_true, true_and]
-    split <;> simp_all
+  · rw [h2]; exact ⟨fun h => absurd h (by decide), fun h => absurd h1 h.1⟩
+  · rw [h2]
+    by_cases hc : s.count N % 2 = 0
+    · rw [if_pos hc]; exact ⟨fun _ => ⟨h1, hc⟩, fun _ => rfl⟩
+    · rw [if_neg hc]; exact ⟨fun h => absurd h (by decide), fun h => absurd h.2 hc⟩
 
 /-- ORACLE: biology/ProteinPrime.v : count_sym, crt_fold_condition -/
 def CrtFoldCondition (s : List Sym3) : Prop := s.count F % 3 = 0 ∧ s.count N % 2 = 0
@@ -140,7 +152,8 @@ theorem crt_condition_implies_stable (seq : List Sym3) (_ : CrtFoldCondition seq
     (_ : n % 3 = 0) (h2 : n % 2 = 0) : reduce (List.replicate n N) = I := by
   show Stable _
   rw [stable_iff]
-  simp [h2]
+  exact ⟨fun h => absurd (List.eq_of_mem_replicate h) (by decide),
+    by rw [List.count_replicate_self]; exact h2⟩
 
 /-- ORACLE: biology/ProteinPrime.v : extend_with_prime_preserves_fold, level3_always_flat -/
 theorem reduce_facts (s : List Sym3) (a : Sym3) :
@@ -186,9 +199,9 @@ theorem protein_prime_iff (s : List Sym3) :
     have hF : F ∉ s := ((stable_iff s).1 hst).1
     obtain ⟨a, t, rfl⟩ : ∃ a t, s = a :: t := by
       cases s with
-      | nil => simp at hlen
+      | nil => exact absurd hlen (by decide)
       | cons a t => exact ⟨a, t, rfl⟩
-    have htne : t ≠ [] := by rintro rfl; simp at hlen
+    have htne : t ≠ [] := by rintro rfl; exact absurd hlen (by decide : ¬ 2 ≤ 1)
     -- the first letter is `N`
     have ha : a = N := by
       cases a with
@@ -196,10 +209,10 @@ theorem protein_prime_iff (s : List Sym3) :
       | F => simp at hF
       | I =>
           exfalso
-          apply hsplit [I] t rfl (by simp) (by
+          apply hsplit [I] t rfl (Nat.le_refl 1) (by
             cases t with
             | nil => exact absurd rfl htne
-            | cons _ _ => simp)
+            | cons _ _ => exact Nat.succ_le_succ (Nat.zero_le _))
           refine ⟨rfl, (stable_iff_prod t).2 ?_⟩
           simpa [toInt] using hP
     subst ha
@@ -212,7 +225,8 @@ theorem protein_prime_iff (s : List Sym3) :
       | F => simp at hF
       | I =>
           exfalso
-          apply hsplit (N :: u) [I] (by simp) (by simp) (by simp)
+          apply hsplit (N :: u) [I] (by simp only [List.cons_append])
+            (Nat.succ_le_succ (Nat.zero_le _)) (Nat.le_refl 1)
           refine ⟨(stable_iff_prod _).2 ?_, rfl⟩
           simpa [toInt] using hP
     subst hc
@@ -227,7 +241,10 @@ theorem protein_prime_iff (s : List Sym3) :
         | I => rfl
         | N => exact absurd hy hp
         | F => exact absurd (by simp [hy]) hFu
-      apply hsplit (N :: p ++ [N]) (q ++ [N]) (by simp) (by simp) (by simp)
+      apply hsplit (N :: p ++ [N]) (q ++ [N]) (by simp only [List.append_assoc, List.cons_append,
+          List.nil_append])
+        (by rw [List.cons_append, List.length_cons]; exact Nat.succ_le_succ (Nat.zero_le _))
+        (by rw [List.length_append, List.length_singleton]; exact Nat.succ_le_succ (Nat.zero_le _))
       have h1 : ((N :: p ++ [N]).map toInt).prod = 1 := by
         simp [prod_all_I hpI, toInt]
       refine ⟨(stable_iff_prod _).2 h1, (stable_iff_prod _).2 ?_⟩
@@ -248,13 +265,14 @@ theorem protein_prime_iff (s : List Sym3) :
       | F => exact absurd hy hFu
     rw [← this]; rfl
   · rintro ⟨k, rfl⟩
-    refine ⟨by simp, (stable_iff_prod _).2 ?_, ?_⟩
+    refine ⟨by simp only [List.cons_append, List.length_cons, List.length_append,
+      List.length_replicate, List.length_nil]; omega, (stable_iff_prod _).2 ?_, ?_⟩
     · simp [toInt]
     · intro s₁ s₂ hs h1 h2 ⟨hs1, _⟩
-      have hs2ne : s₂ ≠ [] := by rintro rfl; simp at h2
+      have hs2ne : s₂ ≠ [] := by rintro rfl; exact absurd h2 (by decide)
       obtain ⟨x, xs, rfl⟩ : ∃ x xs, s₁ = x :: xs := by
         cases s₁ with
-        | nil => simp at h1
+        | nil => exact absurd h1 (by decide)
         | cons x xs => exact ⟨x, xs, rfl⟩
       rw [← List.dropLast_append_getLast hs2ne] at hs
       have hs' : (N :: List.replicate k I) ++ [N] =

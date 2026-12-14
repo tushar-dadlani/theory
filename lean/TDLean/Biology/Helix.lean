@@ -37,6 +37,11 @@ import Mathlib.Data.Fintype.Prod
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Data.Nat.Basic
 import Mathlib.Tactic.Ring
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Biology.Helix
 
@@ -106,10 +111,16 @@ theorem strand_parity (k : Nat) : (2 * k) % 2 = 0 ∧ (2 * k + 1) % 2 = 1 := by
 /-- ORACLE: biology/double_helix.v : Sym2 -/
 inductive Sym2 | zero | one
   deriving DecidableEq, Repr, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym2 :=
+  ⟨Sym2.enumList, fun x => List.mem_of_getElem? (Sym2.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: biology/double_helix.v : Sym3 -/
 inductive Sym3 | A | B | C
   deriving DecidableEq, Repr, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym3 :=
+  ⟨Sym3.enumList, fun x => List.mem_of_getElem? (Sym3.enumList_getElem?_ctorIdx_eq x)⟩
 
 open Sym2 Sym3
 

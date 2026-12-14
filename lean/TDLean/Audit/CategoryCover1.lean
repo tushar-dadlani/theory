@@ -4,7 +4,7 @@
 -/
 import TDLean.Category.CoqCover1
 
-/-- info: 'TDLean.Category.CoqCover1.tri_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover1.tri_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover1.tri_table
 
@@ -12,11 +12,11 @@ import TDLean.Category.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover1.diagonal_hits_bottom
 
-/-- info: 'TDLean.Category.CoqCover1.tri_sign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover1.tri_sign' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover1.tri_sign
 
-/-- info: 'TDLean.Category.CoqCover1.comp7_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover1.comp7_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover1.comp7_table
 
@@ -32,11 +32,11 @@ import TDLean.Category.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover1.omega_ext
 
-/-- info: 'TDLean.Category.CoqCover1.heyting_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover1.heyting_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover1.heyting_table
 
-/-- info: 'TDLean.Category.CoqCover1.heyting_eq_tri' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover1.heyting_eq_tri' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover1.heyting_eq_tri
 

@@ -8,7 +8,8 @@ import TDLean.Biology.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.CoqCover1.DiracProofs.complement_inj_ne
 
-/-- info: 'TDLean.Biology.CoqCover1.DiracProofs.nucleotide_index_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.CoqCover1.DiracProofs.nucleotide_index_injective' depends on axioms:
+[propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.CoqCover1.DiracProofs.nucleotide_index_injective
 
@@ -32,7 +33,8 @@ import TDLean.Biology.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.CoqCover1.DiracProofs.diagonal_entry_wf
 
-/-- info: 'TDLean.Biology.CoqCover1.DiracProofs.spectral_triple_constructible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.CoqCover1.DiracProofs.spectral_triple_constructible' depends on axioms:
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.CoqCover1.DiracProofs.spectral_triple_constructible
 
@@ -48,19 +50,23 @@ import TDLean.Biology.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.CoqCover1.DiracProofs.evolutionary_table
 
-/-- info: 'TDLean.Biology.CoqCover1.DiracProofs.ratLe_zero_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.CoqCover1.DiracProofs.ratLe_zero_sub' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.CoqCover1.DiracProofs.ratLe_zero_sub
 
-/-- info: 'TDLean.Biology.CoqCover1.DiracProofs.gershgorin_gap_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.CoqCover1.DiracProofs.gershgorin_gap_lower_bound' depends on axioms:
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.CoqCover1.DiracProofs.gershgorin_gap_lower_bound
 
-/-- info: 'TDLean.Biology.CoqCover1.DiracProofs.zero_gap_implies_connes_collapse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.CoqCover1.DiracProofs.zero_gap_implies_connes_collapse' depends on axioms:
+[propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.CoqCover1.DiracProofs.zero_gap_implies_connes_collapse
 
-/-- info: 'TDLean.Biology.CoqCover1.NucleotideSpectral.nucleotide_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.CoqCover1.NucleotideSpectral.nucleotide_table' depends on axioms:
+[propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.CoqCover1.NucleotideSpectral.nucleotide_table
 
@@ -84,7 +90,8 @@ import TDLean.Biology.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.CoqCover1.ProteinPrime.numerology
 
-/-- info: 'TDLean.Biology.CoqCover1.ProteinPrime.protein_prime_theorem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.CoqCover1.ProteinPrime.protein_prime_theorem' depends on axioms: [propext]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.CoqCover1.ProteinPrime.protein_prime_theorem
 
@@ -128,7 +135,8 @@ import TDLean.Biology.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.CoqCover1.NANDHelix.bits_xor_self_zero
 
-/-- info: 'TDLean.Biology.CoqCover1.NANDHelix.master_nand_construction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.CoqCover1.NANDHelix.master_nand_construction' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.CoqCover1.NANDHelix.master_nand_construction
 

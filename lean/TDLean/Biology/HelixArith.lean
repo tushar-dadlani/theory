@@ -174,7 +174,7 @@ theorem helix_geq_carry_correct_false :
 /-- The carry-out of `a + (2ⁿ − b)` decides `b ≤ a` (no `b > 0` or `a < 2ⁿ` needed).
   ORACLE: biology/HelixArithClosed.v : helix_nand_drives_comparison -/
 theorem carry_decides_ge (a b n : Nat) (hb : b ≤ 2 ^ n) : b ≤ a ↔ 2 ^ n ≤ a + (2 ^ n - b) := by
-  omega
+  constructor <;> intro h <;> omega
 
 /-- ORACLE: biology/HelixArithClosed.v : helix_full_subtractor -/
 def helixFullSubtractor (ha hb : HelixBit) (bin : Bool) : Bool × Bool :=
@@ -222,7 +222,8 @@ theorem remLoop_lt (b : Nat) : ∀ (bits : List Bool) (p : Nat), p < b → remLo
   | [], _, hp => hp
   | d :: rest, p, hp => by
       apply remLoop_lt b rest
-      have : shiftedVal p d < 2 * b := by unfold shiftedVal; cases d <;> simp <;> omega
+      have : shiftedVal p d < 2 * b := by
+        unfold shiftedVal; cases d <;> simp only [Bool.toNat_false, Bool.toNat_true] <;> omega
       split <;> omega
 
 /-- The value of an MSB-first bit list read after `p`.
@@ -262,9 +263,10 @@ def divLoop (b : Nat) : List Bool → Nat → Nat → Nat × Nat
 theorem divLoop_correct (b : Nat) : ∀ (bits : List Bool) (p q : Nat), p < b →
     (divLoop b bits p q).1 * b + (divLoop b bits p q).2 = valBits bits (q * b + p) ∧
       (divLoop b bits p q).2 < b
-  | [], p, q, hp => by simp [divLoop, valBits, hp]
+  | [], p, q, hp => ⟨rfl, hp⟩
   | d :: rest, p, q, hp => by
-      have hsv : shiftedVal p d < 2 * b := by unfold shiftedVal; cases d <;> simp <;> omega
+      have hsv : shiftedVal p d < 2 * b := by
+        unfold shiftedVal; cases d <;> simp only [Bool.toNat_false, Bool.toNat_true] <;> omega
       simp only [divLoop, valBits]
       split
       · rename_i h
@@ -282,7 +284,7 @@ theorem divLoop_correct (b : Nat) : ∀ (bits : List Bool) (p q : Nat), p < b �
 theorem divLoop_div_mod (b : Nat) (hb : 0 < b) (bits : List Bool) :
     divLoop b bits 0 0 = (valBits bits 0 / b, valBits bits 0 % b) := by
   obtain ⟨h1, h2⟩ := divLoop_correct b bits 0 0 hb
-  simp only [zero_mul, add_zero] at h1
+  simp only [Nat.zero_mul, Nat.add_zero] at h1
   have hq : valBits bits 0 / b = (divLoop b bits 0 0).1 := by
     rw [← h1, Nat.add_comm, Nat.add_mul_div_right _ _ hb, Nat.div_eq_of_lt h2, zero_add]
   have hr : valBits bits 0 % b = (divLoop b bits 0 0).2 := by

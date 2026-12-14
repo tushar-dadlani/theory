@@ -45,15 +45,15 @@ theorem physicochemicalObservable (aa : ℕ) (_ : aa < 20) : ∃ h : ℤ, -4500 
 theorem diracOperator (N : ℕ) (h : ℕ → ℤ) (_ : 0 < N)
     (_ : ∀ i < N, -4500 ≤ h i ∧ h i ≤ 4500) :
     ∃ R : ℕ → ℤ, ∀ i < N, 100 ≤ R i ∧ R i ≤ 280 :=
-  ⟨fun _ => 100, fun _ _ => ⟨le_rfl, by norm_num⟩⟩
+  ⟨fun _ => 100, fun _ _ => ⟨Int.le_refl _, (by decide : (100 : ℤ) ≤ 280)⟩⟩
 
 /-- ORACLE: biology/bio_spectral_axioms.v:84 SpectralTripleWellFormed -/
-theorem spectralTripleWellFormed (N : ℕ) (_ : 0 < N) : ∃ c : ℤ, c > 0 := ⟨1, one_pos⟩
+theorem spectralTripleWellFormed (N : ℕ) (_ : 0 < N) : ∃ c : ℤ, c > 0 := ⟨1, by decide⟩
 
 /-- ORACLE: biology/bio_spectral_axioms.v -- auxiliary to this port -/
 theorem le_sum_of_mem : ∀ {l : List ℕ} {x : ℕ}, x ∈ l → x ≤ l.sum
-  | _ :: _, _, List.Mem.head _ => by simp
-  | y :: _, _, List.Mem.tail _ h => by have := le_sum_of_mem h; simp; omega
+  | _ :: _, _, List.Mem.head _ => by rw [List.sum_cons]; exact Nat.le_add_right _ _
+  | y :: _, _, List.Mem.tail _ h => by have := le_sum_of_mem h; rw [List.sum_cons]; omega
 
 /-- `SelfReferentiality` is false: for `stability = 0` the "binding interface" would be a
   finite list of all naturals. The five axioms are therefore inconsistent.
@@ -62,7 +62,7 @@ theorem selfReferentiality_false :
     ¬ ∀ stability : ℕ → ℤ, ∃ l : List ℕ, ∀ i, i ∈ l ↔ stability i ≤ 0 := by
   intro h
   obtain ⟨l, hl⟩ := h (fun _ => 0)
-  have := le_sum_of_mem ((hl (l.sum + 1)).2 le_rfl)
+  have := le_sum_of_mem ((hl (l.sum + 1)).2 (Int.le_refl _))
   omega
 
 /-- The honest version, over the residues `[0, N)` of a protein.
@@ -95,7 +95,8 @@ theorem stability_calculus (h h' R R' δ : ℤ) :
     (stability h R = 0 → 0 < δ → stability h (R + δ) < 0) ∧
     (δ < stability h R → 0 ≤ δ → 0 < stability h (R + δ)) := by
   unfold stability kindex
-  refine ⟨by omega, fun h1 h2 => ?_, fun h1 h2 => ?_, by ring, by omega, by ring, by omega,
+  refine ⟨⟨fun _ => by omega, fun _ => by omega⟩, fun h1 h2 => ?_, fun h1 h2 => ?_, by ring,
+    by omega, by ring, by omega,
     by omega⟩
   · rw [if_pos h2, if_neg (by omega)]; rfl
   · rw [if_neg (by omega), if_pos h1]; rfl

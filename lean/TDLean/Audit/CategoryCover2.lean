@@ -4,7 +4,7 @@
 -/
 import TDLean.Category.CoqCover2
 
-/-- info: 'TDLean.Category.CoqCover2.sym3_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover2.sym3_facts' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover2.sym3_facts
 
@@ -24,7 +24,8 @@ import TDLean.Category.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover2.chi_algebra
 
-/-- info: 'TDLean.Category.CoqCover2.complement_involutive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover2.complement_involutive' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover2.complement_involutive
 

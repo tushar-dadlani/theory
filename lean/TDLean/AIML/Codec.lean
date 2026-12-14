@@ -28,6 +28,11 @@ import Mathlib.Data.Nat.Sqrt
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Tactic.Ring
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.AIML.Codec
 
@@ -118,6 +123,9 @@ theorem encode_div2 (rank ib : ℕ) (h : ib ≤ 1) : (2 * rank + ib) / 2 = rank 
 inductive FanoPoint where
   | I_in | N_in | F_in | Map | I_out | N_out | F_out
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum FanoPoint :=
+  ⟨FanoPoint.enumList, fun x => List.mem_of_getElem? (FanoPoint.enumList_getElem?_ctorIdx_eq x)⟩
 
 open FanoPoint
 
@@ -139,7 +147,13 @@ theorem T_surjective (q : FanoPoint) : ∃ p, T p = q :=
 /-! ### The encode/decode pipeline over 3-symbol sets -/
 
 inductive InSym where | I_in | N_in | F_in deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum InSym :=
+  ⟨InSym.enumList, fun x => List.mem_of_getElem? (InSym.enumList_getElem?_ctorIdx_eq x)⟩
 inductive OutSym where | I_out | N_out | F_out deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum OutSym :=
+  ⟨OutSym.enumList, fun x => List.mem_of_getElem? (OutSym.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- Coq `encode_input`: positions 0,1,2. -/
 def encodeInput : InSym → ℕ

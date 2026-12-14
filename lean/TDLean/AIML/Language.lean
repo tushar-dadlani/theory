@@ -29,6 +29,11 @@
 -/
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.DeriveFintype
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.AIML.Language
 
@@ -40,6 +45,9 @@ set_option linter.unusedVariables false
 inductive Sub where
   | Effect | Cause | Reflect | Axiom | Lift | Observer | Unlocated
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sub :=
+  ⟨Sub.enumList, fun x => List.mem_of_getElem? (Sub.enumList_getElem?_ctorIdx_eq x)⟩
 
 open Sub
 
@@ -107,6 +115,9 @@ theorem rust_plus_empty_kernel : ∀ c, ¬ inKernel collapseRustPlus c := by dec
 
 /-- Coq `TrustLevel`. -/
 inductive Trust where | High | Medium | Low | CauseZone deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Trust :=
+  ⟨Trust.enumList, fun x => List.mem_of_getElem? (Trust.enumList_getElem?_ctorIdx_eq x)⟩
 
 open Trust
 

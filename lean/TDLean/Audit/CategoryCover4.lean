@@ -16,7 +16,7 @@ import TDLean.Category.CoqCover4
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover4.L1.limit_zone_facts
 
-/-- info: 'TDLean.Category.CoqCover4.L2.tower_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover4.L2.tower_facts' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover4.L2.tower_facts
 

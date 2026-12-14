@@ -49,8 +49,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.Lawvere.wheel_thirty
 
-/-- info: 'TDLean.Category.Lawvere.meet_join_are_max' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Category.Lawvere.meet_join_are_max' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.Lawvere.meet_join_are_max
 

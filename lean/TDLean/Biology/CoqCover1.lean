@@ -16,6 +16,11 @@ import TDLean.Biology.GeneticCode
 import TDLean.Biology.BioCategory
 import TDLean.Biology.Protein
 import TDLean.Biology.HelixArith
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Biology.CoqCover1
 
@@ -158,8 +163,9 @@ def DiscsDisjointPair (D : ℕ → ℕ → Dirac.QRat) (n i j : ℕ) : Prop :=
 theorem ratLe_zero_sub {x y : Dirac.QRat} (h : Dirac.ratLt x y) :
     Dirac.ratLe Dirac.zero (Dirac.sub y x) := by
   simp only [Dirac.ratLt, Dirac.ratLe, Dirac.zero, Dirac.sub, Dirac.add, Dirac.neg, Dirac.QRat.d,
-    PNat.mul_coe, Nat.cast_mul, PNat.one_coe, Nat.cast_one] at h ⊢
-  linarith
+    PNat.mul_coe, Nat.cast_mul, PNat.one_coe, Nat.cast_one, Int.neg_mul, Int.zero_mul,
+    Int.mul_one] at h ⊢
+  omega
 
 /-- Disjoint Gershgorin discs have non-negative separation (`Dirac.discSep`).
   ORACLE: biology/bio_dirac_proofs.v : gershgorin_gap_lower_bound -/
@@ -170,7 +176,7 @@ theorem gershgorin_gap_lower_bound (D : ℕ → ℕ → Dirac.QRat) {n i j : ℕ
 /-- ORACLE: biology/bio_dirac_proofs.v : zero_gap_implies_connes_collapse -/
 theorem zero_gap_implies_connes_collapse (D : ℕ → ℕ → Dirac.QRat) (n i j : ℕ)
     (h : Dirac.discSep D n i j = Dirac.zero) : ¬ Dirac.ratLt Dirac.zero (Dirac.discSep D n i j) := by
-  rw [h]; simp [Dirac.ratLt, Dirac.zero]
+  rw [h]; exact Int.lt_irrefl _
 
 end DiracProofs
 
@@ -343,7 +349,8 @@ theorem master_nand_construction :
       (if b ≤ shiftedVal p d then shiftedVal p d - b else shiftedVal p d) < b) ∧
     (∀ (bits : List Bool) (b : ℕ), 0 < b → remLoop b bits 0 < b) ∧
     (∀ a k, (makeHelix a k).n = !a) :=
-  ⟨fun a k => (complement_gates a k).1, fun bits => by rw [(complement_sum bits).1]; simp,
+  ⟨fun a k => (complement_gates a k).1,
+    fun bits => by rw [(complement_sum bits).1]; exact Nat.mod_self _,
     fun _ h => h, fun p b d _ hp => remLoop_lt b [d] p hp, fun bits b hb => remLoop_lt b bits 0 hb,
     fun _ _ => rfl⟩
 

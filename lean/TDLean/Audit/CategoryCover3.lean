@@ -8,7 +8,7 @@ import TDLean.Category.CoqCover3
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover3.tval_eq_dec
 
-/-- info: 'TDLean.Category.CoqCover3.tva_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover3.tva_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover3.tva_table
 
@@ -16,11 +16,11 @@ import TDLean.Category.CoqCover3
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover3.meet_join_absorption_false
 
-/-- info: 'TDLean.Category.CoqCover3.pred_laws' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover3.pred_laws' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover3.pred_laws
 
-/-- info: 'TDLean.Category.CoqCover3.fEquiv_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover3.fEquiv_facts' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover3.fEquiv_facts
 

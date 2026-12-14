@@ -136,7 +136,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.Codec.encode_div2
 
-/-- info: 'TDLean.AIML.Codec.T_involution_and_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.Codec.T_involution_and_fixed' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.Codec.T_involution_and_fixed
 
@@ -144,7 +144,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.Codec.T_surjective
 
-/-- info: 'TDLean.AIML.Codec.master_encoding_pipeline' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.Codec.master_encoding_pipeline' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.Codec.master_encoding_pipeline
 
@@ -168,7 +168,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.Codec.coq_learned_consistent_false
 
-/-- info: 'TDLean.AIML.Language.kernels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.Language.kernels' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.Language.kernels
 
@@ -176,11 +176,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.Language.kernel_size_order
 
-/-- info: 'TDLean.AIML.Language.rust_plus_empty_kernel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.Language.rust_plus_empty_kernel' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.Language.rust_plus_empty_kernel
 
-/-- info: 'TDLean.AIML.Language.trust_min_meet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.Language.trust_min_meet' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.Language.trust_min_meet
 
@@ -204,7 +204,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.Language.type_zone_partition_false
 
-/-- info: 'TDLean.AIML.SAT3.satisfiable_iff_fin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.SAT3.satisfiable_iff_fin' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3.satisfiable_iff_fin
 
@@ -224,11 +224,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3.locate_deterministic_false
 
-/-- info: 'TDLean.AIML.SAT3.trivial_axioms_hold' depends on axioms: [Classical.choice] -/
+/-- info: 'TDLean.AIML.SAT3.trivial_axioms_hold' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3.trivial_axioms_hold
 
-/-- info: 'TDLean.AIML.SAT3.feedback_monotone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.SAT3.feedback_monotone' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3.feedback_monotone
 
@@ -236,7 +236,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3.feedback_converges_false
 
-/-- info: 'TDLean.AIML.SAT3.feedback_converges_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.SAT3.feedback_converges_succ' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3.feedback_converges_succ
 
@@ -248,7 +248,8 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3.d_zero_permanent_step
 
-/-- info: 'TDLean.AIML.SAT3Operations.locate_is_minimum_inconsistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.SAT3Operations.locate_is_minimum_inconsistent' depends on axioms: [propext]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3Operations.locate_is_minimum_inconsistent
 
@@ -324,7 +325,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3Operations.intersect_comm_assoc
 
-/-- info: 'TDLean.AIML.SAT3Operations.union_satisfiable_false' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.SAT3Operations.union_satisfiable_false' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3Operations.union_satisfiable_false
 
@@ -412,7 +413,8 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3English.correction_well_formed
 
-/-- info: 'TDLean.AIML.SAT3English.extract_triples_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.SAT3English.extract_triples_nonempty' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3English.extract_triples_nonempty
 
@@ -540,7 +542,8 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.AgentsProofLimits.self_reference_collapse_iff
 
-/-- info: 'TDLean.AIML.AgentsProofLimits.rice_theorem_for_trust_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.AgentsProofLimits.rice_theorem_for_trust_iff' does not depend on any axioms
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.AgentsProofLimits.rice_theorem_for_trust_iff
 
@@ -548,7 +551,8 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.AgentsProofLimits.lemma2_trust_wall_false
 
-/-- info: 'TDLean.AIML.AgentsProofLimits.lemma2_trust_wall_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.AgentsProofLimits.lemma2_trust_wall_counterexample' does not depend on any
+axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.AgentsProofLimits.lemma2_trust_wall_counterexample
 
@@ -692,11 +696,13 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.LearningDiamond.isFixedPoint_iff
 
-/-- info: 'TDLean.AIML.LearningDiamond.learnIter_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.LearningDiamond.learnIter_periodic' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.LearningDiamond.learnIter_periodic
 
-/-- info: 'TDLean.AIML.LearningDiamond.training_never_converges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.LearningDiamond.training_never_converges' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.LearningDiamond.training_never_converges
 
@@ -716,7 +722,8 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.LearningDiamond.crt_six
 
-/-- info: 'TDLean.AIML.LearningDiamond.fieldFold_eq_F_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.LearningDiamond.fieldFold_eq_F_iff' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.LearningDiamond.fieldFold_eq_F_iff
 

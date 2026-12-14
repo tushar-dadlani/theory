@@ -80,11 +80,13 @@ import TDLean.AIML.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.CoqCover1.LanguageFunctorV.stratum_kernel
 
-/-- info: 'TDLean.AIML.CoqCover1.LanguageFunctorV.rust_one_exception' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.CoqCover1.LanguageFunctorV.rust_one_exception' depends on axioms: [propext]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.CoqCover1.LanguageFunctorV.rust_one_exception
 
-/-- info: 'TDLean.AIML.CoqCover1.LanguageFunctorV.python_strictly_weaker_than_rust' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.CoqCover1.LanguageFunctorV.python_strictly_weaker_than_rust' depends on
+axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.CoqCover1.LanguageFunctorV.python_strictly_weaker_than_rust
 

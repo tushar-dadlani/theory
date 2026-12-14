@@ -114,7 +114,8 @@ theorem unified_monad :
     (∀ (E : ℕ → Value) c Ed cell, E cell = .vColor c →
       ifElse (extractEquals E c) E Ed cell = E cell) := by
   refine ⟨fun _ _ _ => rfl, fun _ _ => rfl, fun _ _ _ _ => rfl, fun E c Ed cell h => ?_⟩
-  simp only [ifElse, extractEquals, h, beq_self_eq_true]
+  have hc : (c == c) = true := beq_iff_eq.2 rfl
+  simp only [ifElse, extractEquals, h, hc]
 
 /-! ### `SOL.v` -/
 

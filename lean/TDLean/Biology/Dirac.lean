@@ -35,6 +35,7 @@ import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 
 namespace TDLean.Biology.Dirac
 
@@ -52,7 +53,7 @@ def QRat.d (r : QRat) : ℤ := ((r.den : ℕ) : ℤ)
 
 /-- ORACLE: biology/bio_dirac_proofs.v -- auxiliary to this port -/
 theorem QRat.d_pos (r : QRat) : 0 < r.d := by
-  unfold QRat.d; exact_mod_cast r.den.pos
+  unfold QRat.d; exact Int.natCast_pos.2 r.den.pos
 
 /-- ORACLE: biology/bio_dirac_proofs.v : rat_eq -/
 def ratEq (r s : QRat) : Prop := r.num * s.d = s.num * r.d
@@ -111,7 +112,7 @@ theorem rat_laws (r s t : QRat) :
   simp only [ratEq, ratLt, ratLe, add, neg, mul, zero, QRat.d, PNat.mul_coe, Nat.cast_mul,
     PNat.one_coe, Nat.cast_one]
   refine ⟨by ring, by ring, by ring, by ring, by ring, by ring, by ring, by ring,
-    by exact_mod_cast r.den.pos, lt_irrefl _, le_rfl⟩
+    Int.natCast_pos.2 r.den.pos, Int.lt_irrefl _, Int.le_refl _⟩
 
 /-! ## The interaction "commutator" -/
 
@@ -151,7 +152,7 @@ theorem commutator_facts (is : List GeneInteraction) (a b : ℕ) :
   simp only [commutator, ratEq, sub, add, neg, zero, QRat.d, PNat.mul_coe, Nat.cast_mul,
     PNat.one_coe, Nat.cast_one]
   refine ⟨by ring, by ring, ?_⟩
-  constructor <;> intro h <;> linarith
+  constructor <;> intro h <;> linear_combination h
 
 /-- The Rocq "Jacobi identity" is false: one interaction `0 → 1` of weight 1 gives `2`.
   ORACLE: biology/bio_dirac_proofs.v:358 commutator_jacobi -/
@@ -180,10 +181,18 @@ theorem spectral_gap_nonneg_false :
 /-- ORACLE: biology/bio_dirac_proofs.v : larger_gap_harder_to_perturb -/
 theorem larger_gap_harder_to_perturb (g1 g2 d : QRat) (h : ratLe g2 g1) :
     ratLe (add g2 d) (add g1 d) := by
-  simp only [ratLe, add, QRat.d, PNat.mul_coe, Nat.cast_mul] at h ⊢
+  have e1 : (add g2 d).d = g2.d * d.d := by simp only [add, QRat.d, PNat.mul_coe, Nat.cast_mul]
+  have e2 : (add g1 d).d = g1.d * d.d := by simp only [add, QRat.d, PNat.mul_coe, Nat.cast_mul]
+  show (g2.num * d.d + d.num * g2.d) * (add g1 d).d ≤ (g1.num * d.d + d.num * g1.d) * (add g2 d).d
+  rw [e1, e2]
   have hd := d.d_pos
-  simp only [QRat.d] at *
-  nlinarith [mul_le_mul_of_nonneg_right h (mul_nonneg hd.le hd.le)]
+  have key : (g1.num * d.d + d.num * g1.d) * (g2.d * d.d) -
+      (g2.num * d.d + d.num * g2.d) * (g1.d * d.d) =
+      (d.d * d.d) * (g1.num * g2.d - g2.num * g1.d) := by ring
+  have hk : 0 ≤ (d.d * d.d) * (g1.num * g2.d - g2.num * g1.d) :=
+    Int.mul_nonneg (Int.mul_nonneg (Int.le_of_lt hd) (Int.le_of_lt hd)) (Int.sub_nonneg.2 h)
+  rw [← key] at hk
+  exact Int.sub_nonneg.1 hk
 
 /-- ORACLE: biology/bio_dirac_proofs.v : risk_rational -/
 def risk (gap norm : QRat) : QRat :=
@@ -259,32 +268,34 @@ theorem discSep_symm (D : ℕ → ℕ → QRat) (n i j : ℕ) : discSep D n i j 
 
 /-- ORACLE: biology/bio_dirac_proofs.v -- auxiliary to this port -/
 theorem rowRadiusAux_nonneg (D : ℕ → ℕ → QRat) (i : ℕ) : ∀ j, 0 ≤ (rowRadiusAux D i j).num
-  | 0 => le_rfl
+  | 0 => Int.le_refl 0
   | j + 1 => by
       have ih := rowRadiusAux_nonneg D i j
       unfold rowRadiusAux
       split_ifs
       · exact ih
-      · simp only [add, qabs]
-        have := (rowRadiusAux D i j).d_pos
-        have := (D i j).d_pos
-        split_ifs with h
-        · positivity
-        · have h1 := mul_nonneg ih (D i j).d_pos.le
-          have h2 := mul_pos (neg_pos.2 (lt_of_not_ge h)) (rowRadiusAux D i j).d_pos
-          simp only [QRat.d] at *
-          linarith
+      · have hR := (rowRadiusAux D i j).d_pos
+        show 0 ≤ (rowRadiusAux D i j).num * (qabs (D i j)).d +
+          (qabs (D i j)).num * (rowRadiusAux D i j).d
+        have hq : 0 ≤ (qabs (D i j)).num := by
+          unfold qabs; split_ifs with h
+          · exact h
+          · show 0 ≤ -(D i j).num; omega
+        exact Int.add_nonneg (Int.mul_nonneg ih (Int.le_of_lt (qabs (D i j)).d_pos))
+          (Int.mul_nonneg hq (Int.le_of_lt hR))
 
 /-- Proved; `Admitted` in Rocq.
   ORACLE: biology/bio_dirac_proofs.v:996 dominant_row_positive_center -/
 theorem dominant_row_positive_center (D : ℕ → ℕ → QRat) (n i : ℕ)
     (h : ratLt (rowRadius D n i) (qabs (D i i))) : ratLt zero (qabs (D i i)) := by
-  have h0 := rowRadiusAux_nonneg D i n
-  have := (rowRadius D n i).d_pos
-  have := (qabs (D i i)).d_pos
-  simp only [ratLt, rowRadius, zero] at h h0 ⊢
-  simp only [zero_mul, QRat.d, PNat.one_coe, Nat.cast_one, mul_one] at *
-  nlinarith [mul_nonneg h0 this.le]
+  have h0 : 0 ≤ (rowRadius D n i).num := rowRadiusAux_nonneg D i n
+  have hR := (rowRadius D n i).d_pos
+  have hQ := (qabs (D i i)).d_pos
+  have h1 : 0 ≤ (rowRadius D n i).num * (qabs (D i i)).d := Int.mul_nonneg h0 (Int.le_of_lt hQ)
+  have h2 : 0 < (qabs (D i i)).num * (rowRadius D n i).d := Int.lt_of_le_of_lt h1 h
+  have h3 : 0 < (qabs (D i i)).num := Int.pos_of_mul_pos_left h2 hR
+  show 0 * (qabs (D i i)).d < (qabs (D i i)).num * 1
+  rw [Int.zero_mul, Int.mul_one]; exact h3
 
 /-- The tridiagonal "protein Dirac matrix".
   ORACLE: biology/bio_dirac_proofs.v : protein_D -/

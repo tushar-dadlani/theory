@@ -38,6 +38,11 @@ import Mathlib.Tactic.DeriveFintype
 import Mathlib.Data.Nat.Totient
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum.Prime
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Category.Lawvere
 
@@ -149,6 +154,9 @@ theorem wheel_thirty :
 /-- ORACLE: category-topos/triadic_predicate_algebra.v : TVal -/
 inductive TVal | I | N | F
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum TVal :=
+  ⟨TVal.enumList, fun x => List.mem_of_getElem? (TVal.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: category-topos/triadic_predicate_algebra.v : meet -/
 def meet : TVal → TVal → TVal
@@ -194,6 +202,9 @@ theorem bihom_count :
 /-- ORACLE: category-topos/SelfReferentialTopos.v : Sym7 -/
 inductive Sym7 | DI | DN | DF | Map | CI | CN | CF
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym7 :=
+  ⟨Sym7.enumList, fun x => List.mem_of_getElem? (Sym7.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: category-topos/SelfReferentialTopos.v : comp7, verbatim (first match wins) -/
 def comp7 : Sym7 → Sym7 → Sym7

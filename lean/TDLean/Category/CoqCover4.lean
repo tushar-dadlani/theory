@@ -67,7 +67,7 @@ theorem tower_facts :
       stratumDim (tower 3) = 0 ∧ ∀ n, 3 ≤ n → stratumDim (tower n) = 0) := by
   refine ⟨rfl, rfl, rfl, rfl, tower_ge_three, fun n hn => ?_, ⟨3, rfl⟩,
     rfl, rfl, rfl, rfl, fun n hn => by rw [tower_ge_three n hn]; rfl⟩
-  interval_cases n <;> decide
+  rcases n with _ | _ | _ | n <;> first | decide | exact absurd hn (by omega)
 
 /-- `F_gap n = 1 − F_level n`. -/
 noncomputable def Fgap (n : ℕ) : ℝ := 1 - Flevel n
@@ -169,7 +169,7 @@ theorem tower_facts :
       ∀ n, 3 ≤ n → stratumDim (tower n) = 0) := by
   refine ⟨rfl, rfl, rfl, rfl, tower_ge_three, ⟨3, rfl⟩, fun n hn => ?_,
     rfl, rfl, rfl, fun n hn => by rw [tower_ge_three n hn]; rfl⟩
-  interval_cases n <;> decide
+  rcases n with _ | _ | _ | n <;> first | decide | exact absurd hn (by omega)
 
 /-- ORACLE: category-topos/Limit2.v : F_gap -/
 noncomputable def Fgap (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)

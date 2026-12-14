@@ -15,12 +15,20 @@
   Tier L1 (`propext`, `Classical.choice`, `Quot.sound` or fewer), as `CategoryWave1`.
 -/
 import Mathlib.Tactic.DeriveFintype
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Category.CoqCover26
 
 /-- `NIF_UniversalFunctor.v : Sym3`. -/
 inductive Sym3 | F | N | I
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym3 :=
+  ⟨Sym3.enumList, fun x => List.mem_of_getElem? (Sym3.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- `NIF_UniversalFunctor.v : field_op` (first match wins). -/
 def fieldOp : Sym3 → Sym3 → Sym3
@@ -37,7 +45,7 @@ def toInt : Sym3 → ℤ
 /-- **`({F, N, I}, field_op)` is the monoid `({0, -1, 1}, ·)`** (absent in Rocq). -/
 theorem toInt_mul : (∀ a b, toInt (fieldOp a b) = toInt a * toInt b) ∧ Function.Injective toInt := by
   refine ⟨by decide, fun a b h => ?_⟩
-  cases a <;> cases b <;> first | rfl | (simp [toInt] at h)
+  cases a <;> cases b <;> first | rfl | exact absurd h (by decide)
 
 /-- The table is commutative and associative.
   ORACLE: category-topos/NIF_UniversalFunctor.v : table_not_commutative -/
@@ -58,6 +66,10 @@ theorem nif_table :
 /-- `NIF_UniversalFunctor.v : MillenniumProblem`. -/
 inductive MillenniumProblem | yangMills | riemann | navierStokes | poincare | pvsNP | hodge | bsd
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum MillenniumProblem :=
+  ⟨MillenniumProblem.enumList,
+    fun x => List.mem_of_getElem? (MillenniumProblem.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- `NIF_UniversalFunctor.v : problem_role` (roles as `Sym3`). -/
 def problemRole : MillenniumProblem → Sym3

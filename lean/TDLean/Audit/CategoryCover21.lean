@@ -12,7 +12,7 @@ import TDLean.Category.CoqCover21
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover21.capsule_correspondence
 
-/-- info: 'TDLean.Category.CoqCover21.unified_monad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover21.unified_monad' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover21.unified_monad
 

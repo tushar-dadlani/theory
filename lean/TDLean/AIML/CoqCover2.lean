@@ -8,6 +8,11 @@
 -/
 import TDLean.AIML.Learning
 import TDLean.AIML.Codec
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.AIML.CoqCover2
 
@@ -84,7 +89,7 @@ def extendLine (l : List LinearPoint) (p : LinearPoint) : List LinearPoint := l 
 /-- ORACLE: ai-ml/MachineLearning.v : extend_increases_length -/
 theorem extend_increases_length (l : List LinearPoint) (p : LinearPoint) :
     l.length < (extendLine l p).length := by
-  simp [extendLine]
+  simp only [extendLine, List.length_append, List.length_cons, List.length_nil]; omega
 
 /-- The master theorem, conjunct by conjunct (monotone training via `Learning.train_monotone`).
   ORACLE: ai-ml/MachineLearning.v : MACHINE_LEARNING_IS_GAP_FILLING -/
@@ -99,7 +104,7 @@ theorem machine_learning_is_gap_filling :
   refine ⟨fun m E => ?_, fun N r₁ r₂ h₁ h₂ => by omega, fun n => by
     unfold observerDenom; omega, extend_increases_length, fun l p E => ?_, fun _ h => h⟩
   · rw [runTraining_line]; exact train_monotone _ _
-  · exact lt_of_lt_of_le (extend_increases_length l p) (train_monotone _ _)
+  · exact Nat.lt_of_lt_of_le (extend_increases_length l p) (train_monotone _ _)
 
 end ML
 
@@ -113,7 +118,7 @@ def obsDepth (n : ℕ) : ℕ × ℕ := (1, n + 1)
 /-- ORACLE: ai-ml/topos_learn.v : observer_always_positive observer_strictly_decreasing -/
 theorem observer_depth (n : ℕ) :
     (1 ≤ (obsDepth n).1 ∧ 1 ≤ (obsDepth n).2) ∧ (obsDepth n).2 < (obsDepth (n + 1)).2 := by
-  simp only [obsDepth]; omega
+  simp only [obsDepth]; exact ⟨⟨by omega, by omega⟩, by omega⟩
 
 /-- Coq `Omega`. -/
 inductive Omega | true_ | false_ | vanishing

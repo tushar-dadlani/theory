@@ -16,6 +16,11 @@ import TDLean.AIML.Language
 import TDLean.AIML.Transformer
 import TDLean.AIML.SAT3English
 import TDLean.Spectral.TowerConstruction
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.AIML.CoqCover1
 

@@ -225,12 +225,12 @@ theorem signFlip_not_iso {v : SignVec} {p : ℕ} (hp : p < v.length) : ¬ Iso v 
 theorem iso_swap : Iso [ordered, transition] [transition, ordered] := by
   let f : BioMorphism := fun i => if i = 0 then some 1 else if i = 1 then some 0 else some i
   have hff : compose f f = idBio := by
-    funext i; simp only [compose, idBio, f]
-    rcases i with _ | _ | i <;> simp
+    funext i
+    rcases i with _ | _ | i <;> rfl
   have hp : ∀ a b : SignVec, a = [ordered, transition] ∧ b = [transition, ordered] ∨
       a = [transition, ordered] ∧ b = [ordered, transition] → SignPreserving a b f := by
     rintro a b (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) i j h <;>
-      rcases i with _ | _ | i <;> simp [f] at h <;> subst h <;> simp [signAt]
+      rcases i with _ | _ | i <;> obtain rfl := Option.some.inj h <;> rfl
   exact ⟨f, f, hp _ _ (Or.inl ⟨rfl, rfl⟩), hp _ _ (Or.inr ⟨rfl, rfl⟩), hff, hff⟩
 
 /-! ## "Limits" (`bio_category_limits.v`) -/
@@ -284,12 +284,22 @@ theorem vec_ops (a b : SignVec) :
     conv_rhs => rw [← List.map_id a]
     congr; funext x; cases x <;> rfl
 
+/-- `List.getD_eq_getElem` through core lemmas only (the mathlib proof uses `Classical.choice`). -/
+private theorem getD_eq_getElem' {α : Type} (l : List α) (d : α) {n : ℕ} (h : n < l.length) :
+    l.getD n d = l[n] := by
+  rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h]; rfl
+
+/-- `List.getD_eq_default` through core lemmas only. -/
+private theorem getD_eq_default' {α : Type} (l : List α) (d : α) {n : ℕ} (h : l.length ≤ n) :
+    l.getD n d = d := by
+  rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none h]; rfl
+
 /-- ORACLE: biology/bio_category_limits.v -- auxiliary to this port -/
 theorem signAt_zipWith (op : SignClass → SignClass → SignClass) :
     ∀ (a b : SignVec) (i : ℕ), i < min a.length b.length →
       signAt (List.zipWith op a b) i = op (signAt a i) (signAt b i)
-  | [], _, _, h => by simp at h
-  | _ :: _, [], _, h => by simp at h
+  | [], _, _, h => absurd h (by rw [List.length_nil, Nat.zero_min]; exact Nat.not_lt_zero _)
+  | _ :: _, [], _, h => absurd h (by rw [List.length_nil, Nat.min_zero]; exact Nat.not_lt_zero _)
   | x :: xs, y :: ys, 0, _ => rfl
   | x :: xs, y :: ys, i + 1, h => by
       simp only [List.length_cons] at h
@@ -311,7 +321,7 @@ theorem morphism_into_meet {x a b : SignVec} {f : BioMorphism}
   · rw [vecMeet, signAt_zipWith _ _ _ _ hj] at h
     revert h; cases signAt a j <;> cases signAt b j <;> decide
   · simp only [vecMeet, signAt] at h
-    rw [List.getD_eq_default _ _ (by simp; omega)] at h
+    rw [getD_eq_default' _ _ (by rw [List.length_zipWith]; omega)] at h
     cases h
 
 /-- The summary's "neg(core) = interface" (with core = meet, interface = join) is false.
@@ -355,11 +365,11 @@ theorem double_mutation_involution (σ : SignVec) (p : ℕ) :
   simp only [mutateSign, if_true, applySignAt_eq_set]
   by_cases hp : p < σ.length
   · rw [List.set_set, signAt_set _ _ _ hp, if_pos rfl]
-    apply List.ext_getElem (by simp)
+    apply List.ext_getElem (List.length_set ..)
     intro n h1 _
     simp only [List.getElem_set]
     split_ifs with h
-    · subst h; simp only [signAt, List.getD_eq_getElem _ _ hp]; cases σ[p] <;> rfl
+    · subst h; simp only [signAt, getD_eq_getElem' _ _ hp]; cases σ[p] <;> rfl
     · rfl
   · simp only [List.set_eq_of_length_le (show σ.length ≤ p by omega)]
 
@@ -377,16 +387,16 @@ theorem agreement_self : ∀ a : SignVec, agreement a a = a.length
 theorem agreement_facts : ∀ a b : SignVec,
     agreement a b = agreement b a ∧ agreement a a = a.length ∧
       agreement a b ≤ min a.length b.length
-  | [], [] => by simp [agreement]
-  | [], _ :: _ => by simp [agreement]
-  | x :: xs, [] => ⟨by simp [agreement], agreement_self _, by simp [agreement]⟩
+  | [], [] => ⟨rfl, rfl, Nat.le_refl _⟩
+  | [], _ :: _ => ⟨rfl, rfl, Nat.zero_le _⟩
+  | x :: xs, [] => ⟨rfl, agreement_self _, Nat.zero_le _⟩
   | x :: xs, y :: ys => by
       obtain ⟨h1, -, h3⟩ := agreement_facts xs ys
       refine ⟨?_, agreement_self _, ?_⟩
       · simp only [agreement, h1]
         by_cases h : x = y
-        · simp [h]
-        · simp [h, Ne.symm h]
+        · rw [if_pos h, if_pos h.symm]
+        · rw [if_neg h, if_neg (Ne.symm h)]
       · simp only [agreement, List.length_cons]
         split_ifs <;> omega
 

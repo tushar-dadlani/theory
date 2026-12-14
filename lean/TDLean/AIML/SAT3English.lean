@@ -495,7 +495,8 @@ def extractTriples : Sentence → List (ℕ × ℕ × ℕ)
 
 /-- ORACLE: ai-ml/SAT3English.v : extract_triples_nonempty -/
 theorem extract_triples_nonempty : (s : Sentence) → 1 ≤ (extractTriples s).length
-  | .decl .. | .yesNo .. | .wh .. | .whObj .. | .embed .. => by simp [extractTriples]
+  | .decl .. | .yesNo .. | .wh .. | .whObj .. | .embed .. => by
+    simp only [extractTriples, List.length_cons]; omega
   | .conj s₁ s₂ | .disj s₁ s₂ | .if_ s₁ s₂ => by
     have := extract_triples_nonempty s₁; simp only [extractTriples, List.length_append]; omega
   | .neg s => extract_triples_nonempty s

@@ -119,8 +119,8 @@ theorem rice_theorem_for_trust_iff (G : AIProofSystem Statement Proof isTrue →
         (D.dec (G A) = true ∧ ¬ Trusted A) ∨ (D.dec (G A) = false ∧ Trusted A)) ↔
       ∀ D : AIProofSystem Statement Proof isTrue, ∃ A, D.dec (G A) = false := by
   refine forall_congr' fun D => exists_congr fun A => ?_
-  have := trusted_always A
-  tauto
+  have hT := trusted_always A
+  exact ⟨fun h => h.elim (fun h => absurd hT h.2) (fun h => h.1), fun h => Or.inr ⟨h, hT⟩⟩
 
 /-- **`lemma2_trust_wall` (Admitted) is false** for every system whose decision takes both
   values: for any property `prop`, some statement's decision matches `prop A`.
@@ -143,7 +143,9 @@ theorem lemma2_trust_wall_counterexample :
   let A : AIProofSystem Bool Unit (fun b => b = true) :=
     ⟨id, fun _ => none, fun _ _ => false, fun _ => 0, fun _ h => h⟩
   obtain ⟨prop, hp⟩ := h A (trusted_always A)
-  exact hp (lemma2_trust_wall_false A (s₁ := true) (s₂ := false) rfl rfl prop)
+  -- no case split on `prop A`: refute it with `s := true`, then use `s := false`
+  have hn : ¬ prop A := fun hpA => hp ⟨true, iff_of_true rfl hpA⟩
+  exact hp ⟨false, iff_of_false (fun e => Bool.noConfusion e) hn⟩
 
 section Complexity
 

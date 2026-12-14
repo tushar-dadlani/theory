@@ -4,18 +4,18 @@
 -/
 import TDLean.Category.CoqCover26
 
-/-- info: 'TDLean.Category.CoqCover26.toInt_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover26.toInt_mul' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover26.toInt_mul
 
-/-- info: 'TDLean.Category.CoqCover26.fieldOp_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover26.fieldOp_comm' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover26.fieldOp_comm
 
-/-- info: 'TDLean.Category.CoqCover26.nif_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover26.nif_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover26.nif_table
 
-/-- info: 'TDLean.Category.CoqCover26.nif_roles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Category.CoqCover26.nif_roles' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.CoqCover26.nif_roles

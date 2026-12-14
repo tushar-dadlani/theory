@@ -11,7 +11,10 @@ was changed. Files:
 
 TSV columns: `decl`, `source_file` (with line), `guard_file`, `group` (A/B/C), `subgroup`, `area`,
 `entry_points` (the first 8 of the decl's entry points, statement-level ones first, then `… (+n)`),
-`note`.
+`note`, `step1` (added by the step 1 work, see "Step 1 progress": `fixed` when the guard no longer
+records `Classical.choice`, `reclassified: <class>: <reason>` for an A1 row that cannot lose choice
+without changing its statement, empty otherwise). The `group`/`subgroup` columns keep the original
+triage, so the TSV still matches `classical_triage.py classify`, apart from the extra column.
 
 ## Method
 
@@ -338,6 +341,69 @@ headlines in about 4 AH. **Translation** means the mathematics is known and cons
 - Spectral and PNT (steps 6, 8, 10) are the bulk and contain the research items.
 - As long as Spectral states its results over mathlib ℝ/ℂ, choice there cannot be removed; it can
   only be superseded by constructive statements.
+
+## Step 1 progress
+
+Step 1 (A1 tooling) for ARC, Symbols, Biology, AIML and Category, 2026-12-14. Proof-only
+changes: statements are the same. Guards were re-recorded with `scripts/refresh_guards.py`, and no
+guard gained an axiom. Every fixed headline now records one of `[]`, `[propext]`, `[Quot.sound]` or
+`[propext, Quot.sound]`.
+
+| Area | A1 | fixed | reclassified | remaining |
+|---|---|---|---|---|
+| ARC | 84 | 69 | 15 | 0 |
+| Symbols | 47 | 41 | 6 | 0 |
+| Biology | 39 | 39 | 0 | 0 |
+| AIML | 35 | 24 | 11 | 0 |
+| Category | 20 | 17 | 3 | 0 |
+| **these five** | **225** | **190** | **35** | **0** |
+| other areas | 96 | 0 | 0 | 96 |
+
+Eight more guarded results dropped choice as a side effect: 7 in `Biology.Helix` and
+`Packages.GHS.inverseZero_iff`. They are marked `fixed` in the TSV, which therefore has 198
+`fixed` rows. Category has 20 A1 rows when recomputed, not 22.
+
+**Reclassified** (the reason is in the TSV's `step1` column):
+- **B-stmt (15).** The choice is in the statement:
+  - `Fintype.card`, `Finset.univ` or `∑` over a derived `Fintype`: `ARC.Grammar` ×2,
+    `HigherCounts.axis_equiv`, `CoqCover60.sym9_tables`.
+  - The `open Classical` `taskEqb := decide (t₁ = t₂)` on tasks that contain functions:
+    `ARC.Fredholm` ×8 and `ARC.CoqCover4.FR` ×3.
+- **C (18).** Genuinely classical:
+  - The statement asks for an informative truth oracle or LEM: `AgentsProofLimits` ×9,
+    `Fredholm.classifier_exists`, and `godelSystem_nonempty` together with the three
+    `TheoryTower` results that need a `GodelSystem`.
+  - `vanishingUnit_one` has LEM in its statement.
+  - Classical De Morgan or `¬∀ → ∃¬`: `Category.CoqCover2.chi_algebra`, `goal_facts`.
+  - `negation_has_gap` needs stable equality on an arbitrary type.
+- **A-lib (2).** Every mathlib lemma about `Nat.log` (`AIMO.bitLength_eq_log`) and about
+  `Nat.sqrt` (`Codec.decode_roundtrip`) uses choice. These two need a small choice-free
+  `Nat.log`/`Nat.sqrt` library, after which they are tooling.
+
+**What worked** (for the remaining 96 A1 rows and for A2):
+- `decide` over derived `Fintype`. Add `attribute [local instance high]
+  TDLean.Core.ListDecide.decForall TDLean.Core.ListDecide.decExists` and a private
+  `Enum T := ⟨T.enumList, fun x => List.mem_of_getElem? (T.enumList_getElem?_ctorIdx_eq x)⟩`. This
+  costs `propext`.
+  - Caveat: the attribute also catches `∀ i : Fin n` goals, which were axiom-free before, so
+    scope it with `section`. See `Symbols/CoqCover11.lean`.
+  - `Function.Injective f` by `decide` goes through `Fintype` regardless. Use
+    `intro a b h; cases a <;> cases b <;> first | rfl | exact absurd h (by decide)`.
+- `simp` and `omega` leaks.
+  - `omega` on `↔`, `∧` or `∃` goals leaks. Split first: `constructor <;> intro <;> omega`.
+  - `simp` lemmas that leak: `Nat.right_eq_add`, `not_lt`, `BEq.rfl`/`beq_self_eq_true` via
+    `instLawfulBCmpCompare_mathlib`, `le_add_iff_nonneg_left`, `nonpos_iff_eq_zero`,
+    `zero_ne_one` on ℤ, and `min`/`max` lattice lemmas.
+  - Replace with `simp only` plus core lemmas: `Nat.not_lt`, `beq_iff_eq.2 rfl`,
+    `Nat.le_max_left`, `Nat.zero_min`, `List.getD_eq_getElem?_getD`.
+- Mathlib lemmas that leak: `List.getD_eq_getElem`/`getD_eq_default`, `List.prod_eq_zero_iff`
+  on ℤ, `pow_ne_zero`, `le_of_not_gt`, `Nat.pow_lt_pow_right`, `Nat.prime_three`.
+  - For small primes use `(TDLean.Factor.primeB_iff _).1 (by decide +kernel)`.
+- `linarith`, `nlinarith` and `positivity` on ℤ leak. `ring` and `linear_combination` are clean.
+  Write the inequality as `Int.mul_nonneg`/`Int.add_nonneg` of a `ring` identity.
+- `interval_cases` leaks. Use `rcases n with _ | _ | _ | n`.
+- `tauto` and `by_contra` leak. Write the intuitionistic proof out. Two such cases turned out
+  to be constructive: `rice_theorem_for_trust_iff` and `lemma2_trust_wall_counterexample`.
 
 ## Reproduce
 

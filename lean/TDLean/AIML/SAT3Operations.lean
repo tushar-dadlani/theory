@@ -55,14 +55,14 @@ theorem locate_is_minimum_inconsistent (loc : Locator) :
         ∀ n, (loc ns H).1 n = true → a n = true := by
   intro h
   let ns : NodeSet := [⟨.pos 0, .pos 1, .pos 1⟩]
-  have H : Satisfiable ns := ⟨fun _ => true, by simp [ns, Satisfies, evalClause, evalLit]⟩
+  have H : Satisfiable ns := ⟨fun _ => true, fun c hc => by rw [List.mem_singleton.1 hc]; rfl⟩
   have hI := (loc ns H).2 _ (List.mem_singleton_self _)
   simp only [evalClause, evalLit, Bool.or_self, Bool.or_eq_true] at hI
   rcases hI with h0 | h1
-  · have := h ns H (fun n => n == 1) (by simp [ns, Satisfies, evalClause, evalLit]) 0 h0
-    simp at this
-  · have := h ns H (fun n => n == 0) (by simp [ns, Satisfies, evalClause, evalLit]) 1 h1
-    simp at this
+  · have := h ns H (fun n => n == 1) (fun c hc => by rw [List.mem_singleton.1 hc]; rfl) 0 h0
+    exact absurd this (by decide)
+  · have := h ns H (fun n => n == 0) (fun c hc => by rw [List.mem_singleton.1 hc]; rfl) 1 h1
+    exact absurd this (by decide)
 
 /-- A clause false under every assignment (`SAT3Operations.v:149`). -/
 def HasEmptyClause (ns : NodeSet) : Prop := ∃ c ∈ ns, ∀ a : Assignment, evalClause a c = false
@@ -306,8 +306,8 @@ theorem union_satisfiable_false :
     ¬ ∀ ns₁ ns₂ : NodeSet, Satisfiable ns₁ ∨ Satisfiable ns₂ → Satisfiable (unionNs ns₁ ns₂) := by
   intro h
   have := h [unit (.pos 0), unit (.neg 0)] [unit (.pos 0)]
-    (.inr ⟨fun _ => true, by simp [Satisfies, unit, evalClause, evalLit]⟩)
-  exact unsat_pos_neg (by simpa [unionNs, clauseEqb, unit, Literal.var] using this)
+    (.inr ⟨fun _ => true, fun c hc => by rw [List.mem_singleton.1 hc]; rfl⟩)
+  exact unsat_pos_neg this
 
 /-- **True version**: `union_ns ns₁ ns₂ ⊆ ns₁`, so it is satisfiable when `ns₁` is.
   ORACLE: ai-ml/SAT3Operations.v : union_satisfiable -/

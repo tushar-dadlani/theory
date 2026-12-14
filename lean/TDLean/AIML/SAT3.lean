@@ -126,11 +126,11 @@ theorem evalClause_congr {a b : Assignment} (c : Clause3)
 
 theorem maxVar_lt_bound {c : Clause3} {ns : NodeSet} (hc : c ∈ ns) : c.maxVar + 1 ≤ bound ns := by
   induction ns with
-  | nil => simp at hc
+  | nil => exact absurd hc List.not_mem_nil
   | cons d ds ih =>
     simp only [List.mem_cons] at hc
     rcases hc with rfl | hc
-    · simp [bound]
+    · exact Nat.le_max_left _ _
     · have := ih hc; simp only [bound]; omega
 
 /-- Extend an assignment of the first `N` variables by `false`. -/
@@ -144,7 +144,8 @@ theorem satisfiable_iff_fin (ns : NodeSet) :
     refine ⟨fun i => a i, (satisfies_iff_evalCNF _ _).1 fun c hc => ?_⟩
     rw [evalClause_congr (b := a) c fun n hn => by
       have := maxVar_lt_bound hc
-      simp [extend, show n < bound ns by omega]]
+      show extend (fun i : Fin (bound ns) => a i) n = a n
+      unfold extend; rw [dif_pos (show n < bound ns by omega)]]
     exact ha c hc
   · rintro ⟨v, hv⟩
     exact ⟨extend v, (satisfies_iff_evalCNF _ _).2 hv⟩
@@ -229,7 +230,7 @@ theorem trivial_axioms_hold :
     (∀ ns : NodeSet, Satisfiable ns → ∃ _ : Invariant ns, True) ∧
     (∃ steps : ℕ, steps = 1) ∧ (∃ s : ℕ, s > 1) ∧
     (∀ {D N : Type} (f : D → N) (d₁ d₂ : D), d₁ = d₂ → f d₁ = f d₂) :=
-  ⟨fun ns H => ⟨locate ns H, trivial⟩, ⟨1, rfl⟩, ⟨2, by decide⟩, fun f _ _ h => congrArg f h⟩
+  ⟨fun _ ⟨a, ha⟩ => ⟨⟨a, ha⟩, trivial⟩, ⟨1, rfl⟩, ⟨2, by decide⟩, fun f _ _ h => congrArg f h⟩
 
 /-! ## The feedback loop (`SAT3Computer.v`, Section 9) -/
 
@@ -246,11 +247,13 @@ def feedbackStep (s : FeedbackState) : FeedbackState :=
 /-- ORACLE: ai-ml/SAT3Computer.v : feedback_monotone -/
 theorem feedback_monotone (s : FeedbackState) :
     (feedbackStep s).currentDist ≤ s.currentDist := by
-  unfold feedbackStep; split <;> simp_all
+  show (if s.currentDist = 0 then 0 else s.currentDist - 1) ≤ s.currentDist
+  split <;> omega
 
 theorem feedbackStep_dist (s : FeedbackState) :
     (feedbackStep s).currentDist = s.currentDist - 1 := by
-  unfold feedbackStep; split <;> simp_all
+  show (if s.currentDist = 0 then 0 else s.currentDist - 1) = s.currentDist - 1
+  split <;> omega
 
 theorem feedbackStep_iter_dist (n : ℕ) (s : FeedbackState) :
     (feedbackStep^[n] s).currentDist = s.currentDist - n := by
@@ -272,9 +275,10 @@ theorem feedback_converges_false :
   ORACLE: ai-ml/SAT3Computer.v : feedback_converges -/
 theorem feedback_converges_succ (s : FeedbackState) :
     ∃ n, n ≤ s.currentDist + 1 ∧ (feedbackStep^[n] s).isConverged = true := by
-  refine ⟨s.currentDist + 1, le_rfl, ?_⟩
+  refine ⟨s.currentDist + 1, Nat.le_refl _, ?_⟩
   rw [Function.iterate_succ_apply']
-  simp [feedbackStep, feedbackStep_iter_dist]
+  show ((feedbackStep^[s.currentDist] s).currentDist == 0) = true
+  rw [feedbackStep_iter_dist, Nat.sub_self]; rfl
 
 /-- **`d_zero_permanent` (Admitted) is false**: the flag is a free field, so
   `⟨ns, 5, true⟩` is "converged" but its successor is not.

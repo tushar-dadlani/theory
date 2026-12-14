@@ -37,6 +37,11 @@ import Mathlib.Data.Rat.Defs
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Data.List.Basic
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Biology.Drug
 
@@ -370,6 +375,9 @@ theorem pipeline_honest_routing (C : Chem) (ph : DiseasePhenotype) (cns : Bool)
 /-- ORACLE: biology/dsm5.v : FunctioningLevel -/
 inductive Level | L0 | L1 | L2 | L3 | L4
   deriving DecidableEq, Repr, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Level :=
+  ⟨Level.enumList, fun x => List.mem_of_getElem? (Level.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: biology/dsm5.v : TraitIntensity -/
 inductive TraitIntensity | absent | mild | moderate | severe
@@ -378,6 +386,9 @@ inductive TraitIntensity | absent | mild | moderate | severe
 /-- ORACLE: biology/dsm5.v : Severity -/
 inductive Severity | none | mild | moderate | severe
   deriving DecidableEq, Repr, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Severity :=
+  ⟨Severity.enumList, fun x => List.mem_of_getElem? (Severity.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: biology/dsm5.v : DsmProfile -/
 structure DsmProfile where

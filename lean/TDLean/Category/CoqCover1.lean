@@ -17,6 +17,11 @@
   Tier L1 (`propext`, `Classical.choice`, `Quot.sound` or fewer), as `CategoryWave1`.
 -/
 import TDLean.Category.Lawvere
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Category.CoqCover1
 
@@ -27,6 +32,9 @@ open TDLean.Category.Lawvere (Sym7 comp7 MorType applyMor)
 /-- ORACLE: category-topos/SelfReferentialTopos.v : Sym3 -/
 inductive Sym3 | I | N | F
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym3 :=
+  ⟨Sym3.enumList, fun x => List.mem_of_getElem? (Sym3.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: category-topos/SelfReferentialTopos.v : tri (verbatim; first match wins) -/
 def tri : Sym3 → Sym3 → Sym3
@@ -113,6 +121,9 @@ theorem omega_ext (X : Type*) (P Q : X → Prop) (H : ∀ x, P x ↔ Q x) : P = 
 /-- ORACLE: category-topos/SelfReferentialTopos.v : ToposVal -/
 inductive ToposVal | top | not | bottom
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum ToposVal :=
+  ⟨ToposVal.enumList, fun x => List.mem_of_getElem? (ToposVal.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: category-topos/SelfReferentialTopos.v : heyting (verbatim) -/
 def heyting : ToposVal → ToposVal → ToposVal

@@ -24,15 +24,18 @@ import TDLean.AIML.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.CoqCover2.ML.observer_denoms
 
-/-- info: 'TDLean.AIML.CoqCover2.ML.extend_increases_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.CoqCover2.ML.extend_increases_length' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.CoqCover2.ML.extend_increases_length
 
-/-- info: 'TDLean.AIML.CoqCover2.ML.machine_learning_is_gap_filling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.CoqCover2.ML.machine_learning_is_gap_filling' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.CoqCover2.ML.machine_learning_is_gap_filling
 
-/-- info: 'TDLean.AIML.CoqCover2.ToposLearn.observer_depth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.CoqCover2.ToposLearn.observer_depth' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.CoqCover2.ToposLearn.observer_depth
 
@@ -44,7 +47,8 @@ import TDLean.AIML.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.CoqCover2.ToposLearn.classifier_agrees_on_interior
 
-/-- info: 'TDLean.AIML.CoqCover2.ToposLearn.nq_learning_model' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.CoqCover2.ToposLearn.nq_learning_model' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.CoqCover2.ToposLearn.nq_learning_model
 
@@ -52,7 +56,7 @@ import TDLean.AIML.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.CoqCover2.CodecV.encode_mod2_div2
 
-/-- info: 'TDLean.AIML.CoqCover2.CodecV.codec_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.CoqCover2.CodecV.codec_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.CoqCover2.CodecV.codec_table
 

@@ -20,6 +20,11 @@ import Mathlib.Logic.Basic
 import Mathlib.Logic.Function.Basic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.DeriveFintype
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Category.CoqCover2
 
@@ -28,6 +33,9 @@ namespace TDLean.Category.CoqCover2
 /-- ORACLE: category-topos/ToposProver.v : Sym3 -/
 inductive Sym3 | I | N | F
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym3 :=
+  ⟨Sym3.enumList, fun x => List.mem_of_getElem? (Sym3.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- ORACLE: category-topos/ToposProver.v : axis -/
 def axis : Sym3 → ℕ | .I => 0 | .F => 1 | .N => 2
@@ -93,8 +101,10 @@ theorem chi_algebra :
 /-- ORACLE: category-topos/ToposProver.v : complement_involutive critical_line_fixed_point -/
 theorem complement_involutive (P : Token → Prop) (hem : ∀ t, P t ∨ ¬ P t) :
     chiCompl (chiCompl P) = P := by
-  funext t; apply propext; simp only [chiCompl]
-  rcases hem t with h | h <;> tauto
+  funext t; apply propext
+  rcases hem t with h | h
+  · exact iff_of_true (fun hn => hn h) h
+  · exact ⟨fun hnn => absurd h hnn, fun hp => absurd hp h⟩
 
 /-! ### Part 4: the Lawvere diagonal -/
 

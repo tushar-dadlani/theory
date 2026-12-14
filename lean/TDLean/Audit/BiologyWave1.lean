@@ -57,68 +57,57 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Helix.strand_parity
 
-/-- info: 'TDLean.Biology.Helix.law2_assoc_false' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Helix.law2_assoc_false' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Helix.law2_assoc_false
 
-/-- info: 'TDLean.Biology.Helix.law2_identity_false' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Helix.law2_identity_false' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Helix.law2_identity_false
 
-/-- info: 'TDLean.Biology.Helix.law2_self_inverse_false' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.Helix.law2_self_inverse_false' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Helix.law2_self_inverse_false
 
-/-- info: 'TDLean.Biology.Helix.operator_strand_period2_false' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.Helix.operator_strand_period2_false' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Helix.operator_strand_period2_false
 
-/-- info: 'TDLean.Biology.Helix.law3_identity_false' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Helix.law3_identity_false' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Helix.law3_identity_false
 
-/-- info: 'TDLean.Biology.Helix.double_helix_inconsistent' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.Helix.double_helix_inconsistent' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Helix.double_helix_inconsistent
 
-/-- info: 'TDLean.Biology.Helix.helixPos_bij' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Helix.helixPos_bij' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Helix.helixPos_bij
 
-/-- info: 'TDLean.Biology.Helix.helix_op_assoc_false' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.Helix.helix_op_assoc_false' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Helix.helix_op_assoc_false
 
-/-- info: 'TDLean.Biology.Helix.helix_identity_left_false' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.Helix.helix_identity_left_false' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Helix.helix_identity_left_false
 
-/-- info: 'TDLean.Biology.Helix.helix_pos_mod6_false' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.Helix.helix_pos_mod6_false' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Helix.helix_pos_mod6_false
 
 /-- info: 'TDLean.Biology.Helix.crt_operator_recovery_false' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Helix.crt_operator_recovery_false
 
-/-- info: 'TDLean.Biology.Helix.crtPos_hom' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Helix.crtPos_hom' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Helix.crtPos_hom
 
-/-- info: 'TDLean.Biology.Helix.crtPos_bij' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Helix.crtPos_bij' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Helix.crtPos_bij
 
@@ -193,23 +182,19 @@ axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.HelixArith.mod4_two_reads
 
-/-- info: 'TDLean.Biology.HelixArith.carry_decides_ge' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.HelixArith.carry_decides_ge' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.HelixArith.carry_decides_ge
 
-/-- info: 'TDLean.Biology.HelixArith.remLoop_lt' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.HelixArith.remLoop_lt' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.HelixArith.remLoop_lt
 
-/-- info: 'TDLean.Biology.HelixArith.divLoop_correct' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.HelixArith.divLoop_correct' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.HelixArith.divLoop_correct
 
-/-- info: 'TDLean.Biology.HelixArith.divLoop_div_mod' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.HelixArith.divLoop_div_mod' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.HelixArith.divLoop_div_mod
 
@@ -221,33 +206,28 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Protein.crt_fold_condition_not_stable
 
-/-- info: 'TDLean.Biology.Protein.op_assoc' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Protein.op_assoc' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Protein.op_assoc
 
-/-- info: 'TDLean.Biology.Protein.left_right_fold' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Protein.left_right_fold' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Protein.left_right_fold
 
-/-- info: 'TDLean.Biology.Protein.stable_iff' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Protein.stable_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Protein.stable_iff
 
 /-- info: 'TDLean.Biology.Protein.crt_condition_implies_stable' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Protein.crt_condition_implies_stable
 
-/-- info: 'TDLean.Biology.Protein.reduce_facts' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Protein.reduce_facts' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Protein.reduce_facts
 
-/-- info: 'TDLean.Biology.Protein.protein_prime_iff' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Protein.protein_prime_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Protein.protein_prime_iff
 
@@ -294,13 +274,11 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Drug.pipeline_honest_routing
 
-/-- info: 'TDLean.Biology.Drug.severity_monotone' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Drug.severity_monotone' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Drug.severity_monotone
 
-/-- info: 'TDLean.Biology.Drug.contraindication_facts' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.Drug.contraindication_facts' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Drug.contraindication_facts
 
@@ -416,8 +394,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.BioCategory.signFlip_not_iso
 
-/-- info: 'TDLean.Biology.BioCategory.iso_swap' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.BioCategory.iso_swap' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.BioCategory.iso_swap
 
@@ -430,12 +407,12 @@ Quot.sound] -/
 #print axioms TDLean.Biology.BioCategory.vec_ops
 
 /-- info: 'TDLean.Biology.BioCategory.shared_interface_correct' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.BioCategory.shared_interface_correct
 
-/-- info: 'TDLean.Biology.BioCategory.morphism_into_meet' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.BioCategory.morphism_into_meet' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.BioCategory.morphism_into_meet
 
@@ -448,12 +425,11 @@ Classical.choice, Quot.sound] -/
 #print axioms TDLean.Biology.BioCategory.mutate_facts
 
 /-- info: 'TDLean.Biology.BioCategory.double_mutation_involution' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.BioCategory.double_mutation_involution
 
-/-- info: 'TDLean.Biology.BioCategory.agreement_facts' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.BioCategory.agreement_facts' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.BioCategory.agreement_facts
 
@@ -477,18 +453,16 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Spectral.physicochemicalObservable
 
-/-- info: 'TDLean.Biology.Spectral.diracOperator' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Spectral.diracOperator' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Spectral.diracOperator
 
-/-- info: 'TDLean.Biology.Spectral.spectralTripleWellFormed' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.Spectral.spectralTripleWellFormed' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Spectral.spectralTripleWellFormed
 
 /-- info: 'TDLean.Biology.Spectral.selfReferentiality_false' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Spectral.selfReferentiality_false
 
@@ -497,8 +471,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Spectral.selfReferentiality_bounded
 
-/-- info: 'TDLean.Biology.Spectral.stability_calculus' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Biology.Spectral.stability_calculus' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Spectral.stability_calculus
 
@@ -507,13 +480,11 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Spectral.gershgorin_certificate
 
-/-- info: 'TDLean.Biology.Dirac.rat_laws' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Dirac.rat_laws' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Dirac.rat_laws
 
-/-- info: 'TDLean.Biology.Dirac.commutator_facts' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Biology.Dirac.commutator_facts' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Dirac.commutator_facts
 
@@ -526,7 +497,7 @@ Quot.sound] -/
 #print axioms TDLean.Biology.Dirac.spectral_gap_nonneg_false
 
 /-- info: 'TDLean.Biology.Dirac.larger_gap_harder_to_perturb' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Dirac.larger_gap_harder_to_perturb
 
@@ -553,7 +524,7 @@ Quot.sound] -/
 #print axioms TDLean.Biology.Dirac.discSep_symm
 
 /-- info: 'TDLean.Biology.Dirac.dominant_row_positive_center' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Biology.Dirac.dominant_row_positive_center
 
