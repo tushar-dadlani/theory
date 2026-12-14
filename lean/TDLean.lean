@@ -6238,3 +6238,17 @@ import TDLean.Audit.GeometryCover10
 import TDLean.Audit.BSDCubeIndex
 import TDLean.Audit.GeometryCover11
 import TDLean.Audit.ConstructiveNatLogSqrt
+import TDLean.Core.ConstructiveRewordEnum
+import TDLean.AIML.ConstructiveReword
+import TDLean.ARC.ConstructiveReword
+import TDLean.Category.ConstructiveReword
+import TDLean.Complexity.ConstructiveReword
+import TDLean.Experiments.ConstructiveReword
+import TDLean.Foundations.ConstructiveReword
+import TDLean.Millennium.ConstructiveReword
+import TDLean.NumberTheory.ConstructiveReword
+import TDLean.Packages.ConstructiveReword
+import TDLean.Spectral.ConstructiveReword
+import TDLean.Symbols.ConstructiveReword
+import TDLean.Synthesis.ConstructiveReword
+import TDLean.Audit.ConstructiveReword

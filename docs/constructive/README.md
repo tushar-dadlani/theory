@@ -504,3 +504,98 @@ Optional environment variables:
 
 Split `h.txt` (Audit/RVZ headlines apart from the rest) into several `out*.txt` runs: the BSD/RVZ
 closures need about 6.6 GB and 25 min per half.
+
+## Step 2 (C rewordings) progress
+
+Step 2, 2026-12-14. For each result whose *statement* is classical, a constructive counterpart
+was added **next to** the original. No original was edited, renamed or removed. Per-row outcomes
+are in `docs/constructive/step2_C.tsv`, with columns `original`, `counterpart`, `method`,
+`implies_principle` and `notes`.
+
+**Rows.** The list has 63 rows, not the 65 expected:
+- the 14 C-logical rows;
+- the 49 rows whose `step1` column starts with `reclassified:` (30 C and 19 B-stmt).
+
+The two A-lib rows of the first batch (`bitLength_eq_log`, `decode_roundtrip`) were later
+fixed by the `Nat.log`/`Nat.sqrt` library, so they are now `fixed`.
+
+**New modules.** Each area has a module `TDLean/<Area>/ConstructiveReword.lean`:
+AIML, ARC, Category, Complexity, Experiments, Foundations, Millennium, NumberTheory, Packages,
+Spectral, Symbols and Synthesis. Two more modules support them:
+- `TDLean/Core/ConstructiveRewordEnum.lean`: bridges from an explicit list back to
+  `Fintype.card`, `Finset.univ.filter` and `∑`;
+- `TDLean/Audit/ConstructiveReword.lean`: 136 guards.
+
+Every counterpart, and every lemma showing that a principle is necessary, is within
+`[propext, Quot.sound]`. The 20 bridge lemmas back to the original statements use
+`Classical.choice`, as the originals do. Their names are `…_of_…`, `…_eq_…` and
+`ConstructiveRewordEnum.*`.
+
+**Methods.** The method names are those of the task, plus one more:
+- `dec-hyp`: a decidability hypothesis.
+- `double-neg`: a `¬¬` or `¬ ∀` form.
+- `principle-hyp`: the principle (LEM, LPO, `¬¬ Nonempty GodelSystem`, a decision procedure)
+  is a hypothesis.
+- `explicit-data`: an explicit duplicate-free list replaces a derived `Fintype`.
+- `same-stmt` (new): the original statement itself has a choice-free proof.
+
+| Area | rows | dec-hyp | double-neg | principle-hyp | explicit-data | same-stmt | skipped (B) |
+|---|---|---|---|---|---|---|---|
+| AIML | 10 | 8 | 1 | 1 | 0 | 0 | 0 |
+| ARC | 14 | 11 | 0 | 1 | 2 | 0 | 0 |
+| Category | 5 | 4 | 0 | 0 | 0 | 1 | 0 |
+| Complexity | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| Experiments | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| Foundations | 2 | 0 | 1 | 0 | 0 | 0 | 1 |
+| Millennium | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| NumberTheory | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| Packages | 6 | 3 | 0 | 1 | 1 | 1 | 0 |
+| Spectral | 10 | 1 | 0 | 1 | 1 | 0 | 7 |
+| Symbols | 6 | 0 | 1 | 3 | 2 | 0 | 0 |
+| Synthesis | 4 | 2 | 1 | 0 | 1 | 0 | 0 |
+| **total** | **63** | **33** | **5** | **7** | **8** | **2** | **8** |
+
+**The principle is necessary in 26 rows.** In each of these the original statement, taken for
+all instances, is shown to imply the principle (lemmas `…_implies_…`):
+- **LEM (excluded middle):** `lemma2_trust_wall_false`, `in_P_all`, `P_equals_NP_holds`,
+  `p_eq_np_is_collapse`, `godelSystem_nonempty`, `q_union_complement`, `nat_pred_algebra`,
+  `find_common`, `bounded_has_max`, `search_narrows`, `observer_exists_unique`,
+  `lotus_CIC_structural_equivalence`, `complete_system`. For `complete_system` the reason is
+  that a `GodelSystem` decides every proposition.
+- **DNE (double-negation elimination):** `lawvere_diag_facts`, `verified_iff_no_obstruction`,
+  `the_contradiction`, `signature_axioms_degenerate`.
+- **Weak LEM (`¬R ∨ ¬¬R`):** `chi_algebra`, `goal_facts`, `TOPOS_PROVER_MASTER`.
+- **LPO:**
+  - `has_mass_gap_min` is *equivalent* to LPO.
+  - `vanishingUnit_one` implies LPO, and also DNE.
+- **WLPO:** `taskEqb_iff`. A Boolean equality test on tasks implies WLPO, so the
+  `[DecidableEq Task]` hypothesis of the 11 ARC queue rows is not free.
+- **`¬¬ Nonempty GodelSystem`:** the three `TheoryTower` refutations are each equivalent to
+  it, and so imply `¬¬ LEM`.
+
+**Findings.**
+- `negation_has_gap` and `stratum_basics` are constructive as stated. The step 1
+  reclassification of these two rows was too pessimistic.
+  - `negation_has_gap`: use a different gap space.
+  - `stratum_basics`: the `GodelSystem` record itself decides every `Prop`, since
+    `P ↔ encode P = encode True`; this costs only `propext`.
+- In `Fredholm.index_changes_by_one`, mathlib's `|·|` on `ℤ` also puts choice into the
+  statement, so the counterpart writes it as `-1 ≤ x ∧ x ≤ 1`.
+- Three counterparts are only weak forms:
+  - `goal_facts` and `TOPOS_PROVER_MASTER` without a hypothesis: even `¬¬ ∃ ¬` would need a
+    double-negation shift, so only `¬ goalProved ↔ ¬ ∀` remains (`goal_facts_weak`). The
+    `dec-hyp` versions need a decidable `chi` and an explicit list of the tokens.
+  - `P_ne_NP_iff`: `¬¬ P_ne_NP ↔ ¬ P_eq_NP` needs `InP` to be stable under `¬¬`.
+- `classifier_exists` takes a rule finder as its hypothesis. That hypothesis is not shown to be
+  necessary.
+
+**Skipped: analytic, needs B work first (8 rows).** These are not attempted here. They are
+listed in the TSV with method `none`.
+- `Foundations.CoqCover4.SpaceFromLight.bh_zones`: trichotomy on ℝ.
+- `Spectral.SelbergSignedExtremes.alpha_eq_max_filter`: limsup/liminf.
+- `Spectral.CIdentityPropDom.U_empty_or_univ`: clopen subsets of ℂ.
+- `Spectral.XiProdFactor.xi_hadamard_exists`: Hadamard product.
+- `Spectral.XiRmin.rmin_eq_sInf`: `sInf`.
+- `Spectral.XiHadamardUncond.xi_hadamard_unconditional_strong`: Hadamard product.
+- `Spectral.XiHadamardUncond.xi_hadamard_unconditional_FE`: Hadamard product.
+- `Spectral.XiLogDerivUncond.xi_logderiv_const`: limits over ℂ.
