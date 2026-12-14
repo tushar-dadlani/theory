@@ -4,7 +4,7 @@
 -/
 import TDLean.ARC.CoqCover40
 
-/-- info: 'TDLean.ARC.CoqCover40.d4_products' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover40.d4_products' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover40.d4_products
 

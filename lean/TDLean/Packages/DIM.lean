@@ -140,14 +140,48 @@ theorem binding_not_derivable :
 
 /-! ## BFT quorum intersection -/
 
+/-- `|l| = |l.filter p| + |l.filter ¬p|` (auxiliary; mathlib's `Multiset.filter_add_not` uses
+  choice). -/
+private theorem length_filter_add_not {α : Type} (p : α → Prop) [DecidablePred p] :
+    ∀ l : List α, l.length =
+      (l.filter fun x => decide (p x)).length + (l.filter fun x => decide ¬ p x).length
+  | [] => rfl
+  | a :: l => by
+    have ih := length_filter_add_not p l
+    rcases (inferInstance : Decidable (p a)) with h | h
+    · rw [List.filter_cons_of_neg (p := fun x => decide (p x))
+          (fun e => h (of_decide_eq_true e)),
+        List.filter_cons_of_pos (p := fun x => decide ¬ p x) (decide_eq_true h), List.length_cons,
+        List.length_cons]
+      omega
+    · rw [List.filter_cons_of_pos (p := fun x => decide (p x)) (decide_eq_true h),
+        List.filter_cons_of_neg (p := fun x => decide ¬ p x) (fun e => (of_decide_eq_true e) h),
+        List.length_cons, List.length_cons]
+      omega
+
 /-- **Quorum intersection, strengthened**: two quorums of more than two thirds of `V`
   share more than a third of `V` (Rocq's T15 gets only "nonempty").
   ORACLE: packages/DIM/dim_consensus.v : quorum_overlap, quorum_threshold, is_quorum -/
 theorem quorum_intersection {K : Type} [DecidableEq K] {V s t : Finset K} (hs : s ⊆ V)
     (ht : t ⊆ V) (hs3 : 2 * V.card < 3 * s.card) (ht3 : 2 * V.card < 3 * t.card) :
     V.card < 3 * (s ∩ t).card := by
-  have h1 := Finset.card_union_add_card_inter s t
-  have h2 := Finset.card_le_card (Finset.union_subset hs ht)
+  -- by filters (`Finset.card_union_add_card_inter` and `∪` itself use choice):
+  -- `|s| = |s ∩ t| + |s ∖ t|`, `|V| = |V ∩ t| + |V ∖ t|`, `t ⊆ V ∩ t`, `s ∖ t ⊆ V ∖ t`
+  have split : ∀ u : Finset K,
+      u.card = (u.filter (· ∈ t)).card + (u.filter (fun x => ¬ x ∈ t)).card := by
+    rintro ⟨⟨l⟩, _⟩
+    exact length_filter_add_not (· ∈ t) l
+  have hst : s ∩ t = s.filter (· ∈ t) := Finset.ext fun x => by
+    rw [Finset.mem_inter, Finset.mem_filter]
+  have h1 := split s
+  have h2 := split V
+  have h3 : t.card ≤ (V.filter (· ∈ t)).card := Finset.card_le_card fun x hx =>
+    Finset.mem_filter.2 ⟨ht hx, hx⟩
+  have h4 : (s.filter (fun x => ¬ x ∈ t)).card ≤ (V.filter (fun x => ¬ x ∈ t)).card :=
+    Finset.card_le_card fun x hx =>
+      Finset.mem_filter.2 ⟨hs (Finset.mem_filter.1 hx).1, (Finset.mem_filter.1 hx).2⟩
+  rw [hst]
+  clear split hst
   omega
 
 /-- Hence, if at most a third of `V` is faulty, two quorums share an honest validator.

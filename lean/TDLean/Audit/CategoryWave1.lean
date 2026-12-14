@@ -95,7 +95,7 @@ Quot.sound] -/
 #print axioms TDLean.Category.Cylindric.rot90_moves_diagonal
 
 /-- info: 'TDLean.Category.Cylindric.pullback_c1_naturality' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Category.Cylindric.pullback_c1_naturality
 

@@ -33,23 +33,28 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.OctonionTable.octMulRocq_e1e4
 
-/-- info: 'TDLean.Millennium.OctonionTable.octMul_basis_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Millennium.OctonionTable.octMul_basis_sq' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.OctonionTable.octMul_basis_sq
 
-/-- info: 'TDLean.Millennium.OctonionTable.octMul_anticomm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Millennium.OctonionTable.octMul_anticomm' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.OctonionTable.octMul_anticomm
 
-/-- info: 'TDLean.Millennium.OctonionTable.octMul_nonassoc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Millennium.OctonionTable.octMul_nonassoc' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.OctonionTable.octMul_nonassoc
 
-/-- info: 'TDLean.Millennium.OctonionTable.rocq_orientation_zero_divisor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Millennium.OctonionTable.rocq_orientation_zero_divisor' depends on axioms:
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.OctonionTable.rocq_orientation_zero_divisor
 
-/-- info: 'TDLean.Millennium.OctonionTable.octMul_no_zero_divisor_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Millennium.OctonionTable.octMul_no_zero_divisor_witness' depends on axioms:
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.OctonionTable.octMul_no_zero_divisor_witness
 

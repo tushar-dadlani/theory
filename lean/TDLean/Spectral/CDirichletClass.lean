@@ -39,6 +39,7 @@ import TDLean.Spectral.CPhiZetaLower
 import TDLean.Spectral.CLPhi0Lower
 import TDLean.Spectral.CZetaTerm2
 import TDLean.Spectral.CLWeightAnti
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.Spectral.CDirichletClass
 
@@ -68,12 +69,13 @@ def inclass (p m n : ℕ) : Bool := (n * m) % p == 1
 theorem inclass_iff {p : ℕ} (hp : p ≠ 1) (m n : ℕ) :
     inclass p m n = true ↔ (n : ZMod p) * m = 1 := by
   have h1 : 1 % p = 1 := by
-    rcases Nat.lt_or_ge p 2 with h | h
-    · interval_cases p <;> simp_all
-    · exact Nat.mod_eq_of_lt h
+    rcases p with _ | _ | p
+    · rfl
+    · exact absurd rfl hp
+    · exact Nat.mod_eq_of_lt (by omega)
   rw [inclass, beq_iff_eq, ← Nat.cast_mul,
     show (1 : ZMod p) = ((1 : ℕ) : ZMod p) from Nat.cast_one.symm,
-    ZMod.natCast_eq_natCast_iff', h1]
+    TDLean.NumberTheory.ZModChoiceFree.natCast_eq_natCast_iff', h1]
 
 variable (p m : ℕ)
 

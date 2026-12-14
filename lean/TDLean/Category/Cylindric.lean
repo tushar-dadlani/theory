@@ -29,6 +29,7 @@ import Mathlib.Data.Set.Prod
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.List.Basic
 import Mathlib.Tactic.DeriveFintype
+import TDLean.Core.PigeonholeChoiceFree
 
 namespace TDLean.Category.Cylindric
 
@@ -131,6 +132,7 @@ def rot90 (N : ℕ) (p : ℕ × ℕ) : ℕ × ℕ := (N - 1 - p.2, p.1)
 theorem rot90_moves_diagonal :
     (rot90 2 (0, 0)).1 ≠ (rot90 2 (0, 0)).2 ∧ (0, 0).1 = (0, 0).2 := by decide
 
+set_option linter.unusedVariables false in
 /-- **`pullback_c1_naturality` (Admitted in Rocq) holds**: if `σ` maps `[0, C)` injectively
   and onto `[0, C)`, then `∃ k < C, P (σ k) ↔ ∃ k < C, P k`.
   ORACLE: category-topos/CategoryExtension.v : pullback_c1_naturality -/
@@ -138,20 +140,13 @@ theorem pullback_c1_naturality (C : ℕ) (σ : ℕ → ℕ) (P : ℕ → Bool)
     (hsurj : ∀ k < C, ∃ c < C, σ c = k)
     (hinj : ∀ c₁ c₂, c₁ < C → c₂ < C → c₁ ≠ c₂ → σ c₁ ≠ σ c₂) :
     bexists C (fun k => P (σ k)) = bexists C P := by
-  have himg : (Finset.range C).image σ = Finset.range C := by
-    refine (Finset.eq_of_subset_of_card_le (fun k hk => ?_) ?_).symm
-    · obtain ⟨c, hc, rfl⟩ := hsurj k (Finset.mem_range.1 hk)
-      exact Finset.mem_image_of_mem _ (Finset.mem_range.2 hc)
-    · rw [Finset.card_image_of_injOn]
-      intro a ha b hb hab
-      by_contra hne
-      exact hinj a b (Finset.mem_range.1 ha) (Finset.mem_range.1 hb) hne hab
+  -- `σ` maps `[0, C)` into `[0, C)` by the choice-free pigeonhole principle (`hinj` is not
+  -- needed; the `Finset.range`/`card` argument uses choice)
   apply Bool.eq_iff_iff.2
   rw [bexists_iff, bexists_iff]
   constructor
   · rintro ⟨k, hk, h⟩
-    have : σ k ∈ Finset.range C := himg ▸ Finset.mem_image_of_mem _ (Finset.mem_range.2 hk)
-    exact ⟨σ k, Finset.mem_range.1 this, h⟩
+    exact ⟨σ k, TDLean.Core.PigeonholeChoiceFree.lt_of_forall_exists_lt hsurj hk, h⟩
   · rintro ⟨k, hk, h⟩
     obtain ⟨c, hc, rfl⟩ := hsurj k hk
     exact ⟨c, hc, h⟩

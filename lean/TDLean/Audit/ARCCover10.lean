@@ -4,15 +4,15 @@
 -/
 import TDLean.ARC.CoqCover10
 
-/-- info: 'TDLean.ARC.CoqCover10.mem_allPositions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover10.mem_allPositions' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover10.mem_allPositions
 
-/-- info: 'TDLean.ARC.CoqCover10.forall_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover10.forall_pos' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover10.forall_pos
 
-/-- info: 'TDLean.ARC.CoqCover10.posEqb_refl_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover10.posEqb_refl_eq' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover10.posEqb_refl_eq
 
@@ -24,19 +24,19 @@ import TDLean.ARC.CoqCover10
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover10.fiber_totals
 
-/-- info: 'TDLean.ARC.CoqCover10.fiber_id_acts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover10.fiber_id_acts' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover10.fiber_id_acts
 
-/-- info: 'TDLean.ARC.CoqCover10.fiber_compose_acts_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover10.fiber_compose_acts_all' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover10.fiber_compose_acts_all
 
-/-- info: 'TDLean.ARC.CoqCover10.fiber_compose_acts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover10.fiber_compose_acts' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover10.fiber_compose_acts
 
-/-- info: 'TDLean.ARC.CoqCover10.fiber_morphisms_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.CoqCover10.fiber_morphisms_ok' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.CoqCover10.fiber_morphisms_ok
 

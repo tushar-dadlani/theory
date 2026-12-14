@@ -31,6 +31,7 @@ import Mathlib.Data.Nat.ChineseRemainder
 import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import TDLean.NumberTheory.CRTChoiceFree
 
 namespace TDLean.Physics.Resonance
 
@@ -116,9 +117,10 @@ theorem jointPhase_surjective_iff {T₁ T₂ : ℕ} (h₁ : 0 < T₁) (h₂ : 0 
     · have : T₂ = 1 := by omega
       subst this; exact Nat.coprime_one_right T₁
   · intro hco a ha b hb
-    refine ⟨Nat.chineseRemainder hco a b, ?_⟩
-    have h1 : (Nat.chineseRemainder hco a b : ℕ) % T₁ = a % T₁ := (Nat.chineseRemainder hco a b).2.1
-    have h2 : (Nat.chineseRemainder hco a b : ℕ) % T₂ = b % T₂ := (Nat.chineseRemainder hco a b).2.2
+    -- CRT from `TDLean.NumberTheory.CRTChoiceFree` (`Nat.chineseRemainder` uses choice)
+    obtain ⟨t, -, h1, h2⟩ :=
+      TDLean.NumberTheory.CRTChoiceFree.exists_crt hco (by omega) (by omega) a b
+    refine ⟨t, ?_⟩
     simp only [jointPhase, Prod.mk.injEq]
     rw [h1, h2, Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb]
     exact ⟨rfl, rfl⟩
@@ -153,17 +155,13 @@ theorem separatrix_times {p q : ℕ} (hp : 2 ≤ p) (hq : 2 ≤ q) (hco : Nat.Co
       tp % p = 0 ∧ tp % q = 1 ∧ tq % p = 1 ∧ tq % q = 0 := by
   have hp0 : p ≠ 0 := by omega
   have hq0 : q ≠ 0 := by omega
-  refine ⟨Nat.chineseRemainder hco 0 1, Nat.chineseRemainder hco 1 0,
-    Nat.chineseRemainder_lt_mul hco 0 1 hp0 hq0, Nat.chineseRemainder_lt_mul hco 1 0 hp0 hq0,
-    ?_, ?_, ?_, ?_⟩
-  · have := (Nat.chineseRemainder hco 0 1).2.1
-    rw [Nat.ModEq] at this; simpa using this
-  · have := (Nat.chineseRemainder hco 0 1).2.2
-    rw [Nat.ModEq, Nat.mod_eq_of_lt (by omega : 1 < q)] at this; exact this
-  · have := (Nat.chineseRemainder hco 1 0).2.1
-    rw [Nat.ModEq, Nat.mod_eq_of_lt (by omega : 1 < p)] at this; exact this
-  · have := (Nat.chineseRemainder hco 1 0).2.2
-    rw [Nat.ModEq] at this; simpa using this
+  have hp1 : 1 % p = 1 := Nat.mod_eq_of_lt (by omega)
+  have hq1 : 1 % q = 1 := Nat.mod_eq_of_lt (by omega)
+  -- CRT from `TDLean.NumberTheory.CRTChoiceFree` (`Nat.chineseRemainder` uses choice)
+  obtain ⟨tp, htp, h1, h2⟩ := TDLean.NumberTheory.CRTChoiceFree.exists_crt hco hp0 hq0 0 1
+  obtain ⟨tq, htq, h3, h4⟩ := TDLean.NumberTheory.CRTChoiceFree.exists_crt hco hp0 hq0 1 0
+  exact ⟨tp, tq, htp, htq, h1.trans (Nat.zero_mod p), h2.trans hq1, h3.trans hp1,
+    h4.trans (Nat.zero_mod q)⟩
 
 /-- **The "Gödel point" is the literal `1`**: it is `1 mod p` and `1 mod q`, and `< pq` --
   facts about the number `1` (confirmed-but-trivial). Nothing connects it to a dynamical

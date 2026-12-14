@@ -19,6 +19,7 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Tactic.Ring
 import TDLean.Foundations.Tables
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.Symbols.Refutations
 
@@ -93,6 +94,11 @@ theorem combined_always_xor_diag_false :
     ¬ ∀ d, v2xor (pFwd d) (pFwd (throughApex d)) = (1, 1) := fun h => by
   have := h (2, 0, 0); revert this; decide
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- The true version over `𝔽₂³`: translating by the apex `(1,1,1)` is an involution and shifts
   the projection by `(1,1)`.
   ORACLE: 04-symbol-square/set4sym.v : set4_holographic_all -/
@@ -100,6 +106,8 @@ theorem apex_mod_two (d : ZMod 2 × ZMod 2 × ZMod 2) :
     (d + (1, 1, 1)) + (1, 1, 1) = d ∧
       ((d + (1, 1, 1)).1, (d + (1, 1, 1)).2.1) = (d.1, d.2.1) + (1, 1) := by
   revert d; decide
+
+end
 
 /-! ## `triadic_complex_numbers.v` -/
 
@@ -188,9 +196,16 @@ theorem map_unique_agreement_false :
     ¬ ∀ v, agrees v = true → v.1 = 1 ∧ v.2.1 = 1 ∧ v.2.2 = 1 := fun h => by
   have := h (0, 0, 0) rfl; revert this; decide
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 theorem map_unique_agreement_bits (v : Fin 2 × Fin 2 × Fin 2) (h0 : v ≠ (0, 0, 0)) :
     agrees ((v.1 : ℕ), (v.2.1 : ℕ), (v.2.2 : ℕ)) = true ↔ v = (1, 1, 1) := by
   revert v; decide
+
+end
 
 /-! ## `TriadicInteraction.v`, `triadic_third_certificate.v` -/
 

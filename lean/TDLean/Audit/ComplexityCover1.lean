@@ -4,7 +4,7 @@
 -/
 import TDLean.Complexity.CoqCover1
 
-/-- info: 'TDLean.Complexity.CoqCover1.fano_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Complexity.CoqCover1.fano_table' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.CoqCover1.fano_table
 

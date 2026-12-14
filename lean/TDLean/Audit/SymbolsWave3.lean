@@ -25,7 +25,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #print axioms TDLean.Symbols.HigherTables.two_sided_zero_unique
 
 /-- info: 'TDLean.Symbols.HigherTables.three_element_monoids' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.HigherTables.three_element_monoids
 

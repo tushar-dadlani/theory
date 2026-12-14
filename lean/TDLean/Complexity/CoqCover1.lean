@@ -51,6 +51,9 @@ def satPosClause : BVec3 → Bool
 /-- `FanoBinary3SAT.v : FanoPoint3`. -/
 inductive FanoPoint3 | FP1 | FP2 | FP3 | FP4 | FP5 | FP6 | FP7
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum FanoPoint3 :=
+  ⟨FanoPoint3.enumList, fun x => List.mem_of_getElem? (FanoPoint3.enumList_getElem?_ctorIdx_eq x)⟩
 
 open FanoPoint3
 

@@ -599,3 +599,105 @@ listed in the TSV with method `none`.
 - `Spectral.XiHadamardUncond.xi_hadamard_unconditional_strong`: Hadamard product.
 - `Spectral.XiHadamardUncond.xi_hadamard_unconditional_FE`: Hadamard product.
 - `Spectral.XiLogDerivUncond.xi_logderiv_const`: limits over ℂ.
+
+## Step 3 (A2) progress
+
+Step 3 (A2: tooling plus Fintype/Finset/ZMod) for all areas, 2026-12-14. Proof-only changes:
+statements are the same. Per-row outcomes are in `docs/constructive/step3_A2.tsv` (`decl`,
+`outcome`: `fixed`, `reclassified: <class>: <reason>` or `remaining: <reason>`); the triage TSV
+is unchanged. Guards were re-recorded with `scripts/refresh_guards.py` over the 50 Audit files
+in the reverse import closure of the changed modules; no guard gained an axiom, and every fixed
+headline now records `[propext]`, `[Quot.sound]` or `[propext, Quot.sound]`.
+
+**The A2 list.** Recomputed by running `ClassicalTriage` on the 418 group-A rows with an empty
+`step1` column and applying the tier rule of `classical_triage.py` (entry-point families within
+A1 ∪ {Fintype/Finset/Multiset, ZMod/CharP/CRT}): **118 rows** (the 125 of the original count
+minus rows that step 1 fixed as side effects). 56 are A-proof, 62 A-stmt.
+
+| Area | A2 | fixed | reclassified | remaining |
+|---|---|---|---|---|
+| AIML | 4 | 2 | 2 | 0 |
+| ARC | 16 | 15 | 1 | 0 |
+| Biology | 5 | 0 | 4 | 1 |
+| Category | 2 | 1 | 1 | 0 |
+| Complexity | 3 | 2 | 1 | 0 |
+| Core | 2 | 1 | 1 | 0 |
+| Experiments | 15 | 0 | 15 | 0 |
+| Foundations | 2 | 0 | 0 | 2 |
+| Geometry | 9 | 8 | 0 | 1 |
+| Millennium | 26 | 5 | 20 | 1 |
+| Packages | 2 | 1 | 1 | 0 |
+| Physics | 2 | 2 | 0 | 0 |
+| Spectral | 4 | 2 | 1 | 1 |
+| Symbols | 22 | 7 | 15 | 0 |
+| Synthesis | 4 | 4 | 0 | 0 |
+| **total** | **118** | **50** | **62** | **6** |
+
+**Reclassified (62, all B-stmt in the sense of step 1: the choice is in the statement).** Every
+A-stmt row of the A2 list reaches choice from its statement, through a library definition that
+cannot change without changing the statement:
+- `Finset.range` (its `Nodup` proof is `List.nodup_range`): the `gsum` lemmas and `PLDDT`
+  (Experiments 15), `LearningDiamond` ×2, `BioCategory.isoInvariant` (`ordPos`), `BSDHasse`
+  `countY_eq`/`countXY_eq`.
+- `Finset.univ`/`Fintype.card` over a derived `Fintype` (`ZMod.fintype`, `Fin.fintype`,
+  `instFintypeProd`, `Pi.instFintype`, `instFintypeOption`, a TDLean `deriving Fintype`):
+  `BSD.ap`/`pointCount` and everything stated with them (`ap11_*`, `ptN_eq`, `cntW_eq`,
+  `apZ_eq`, ...), `Symbols.CoqCover10` fibre counts, `Square.prism_fiber_card`,
+  `GeneticCode` counts, `Lawvere.bihom_count`, `ThreeSAT.clause_card_seven`,
+  `Core.Bridge.card_point`, `Kleisli.carriers_distinct`, `CoqCover62.pyramid_tables`, ...
+- `Nat.chineseRemainder` (a subtype whose proof uses choice): `Symbols.Triangle.Composition`
+  ×2, `Symbols.CoqCover40` ×2. These would become choice-free if restated with
+  `CRTChoiceFree.exists_crt`.
+- `Finset.image`, `\` (`Finset.instSDiff`), `×ˢ`, `Finset.Icc` (`LocallyFiniteOrder` on ℕ/ℤ):
+  `HigherTables` ×2, `DIM.quorum_honest_overlap`, `BSD.thetaCoeff_eq_finset`,
+  `SelfPowerFixedCount.nfix_eq_card_zmod`.
+
+**Remaining (6).**
+- `Millennium.BSD.onCurve_iff`: a one-line fix (`ZModChoiceFree.natCast_eq_natCast_iff'`), not
+  applied because `Millennium/BSDHasse` has 128 downstream modules (BSD/RVZ bridges) to rebuild.
+- `Spectral.CEisensteinInertFermat.freshman_eis`: needs a choice-free binomial theorem in a
+  commutative ring (mathlib's `add_pow`, `add_pow_prime_eq'` sum over `Finset.range`).
+- `Biology.BioCategory.signFlip_not_iso`: its proof counts `ordPos`, a `Finset.range` filter; a
+  `List.countP` count and its invariance under isomorphisms would be needed.
+- `Foundations.Tables.not_injective_of_finite_hash`, `Geometry.CoqCover11.not_injective_of_infinite`
+  (generic `[Infinite α] [Finite β]`) and `Foundations.Diagonal.not_surjective_to_prod_self`
+  (generic `[Fintype X]` without `DecidableEq`): constructively true (the conclusion is a
+  negation), but they need a `¬¬` argument that a type injecting into `Fin n` is finite.
+
+**New modules.**
+- `Core/ListDecideFun`: `Enum` instances for `Bool`, `Option α` and `Fin n → α` (built with
+  `Fin.cons`), for `decide` over colourings and assignments (`ThreeSAT.fano_not_two_colourable`,
+  `SAT3.instDecidableSatisfiable`).
+- `Core/PigeonholeChoiceFree`: pigeonhole on `ℕ` by induction with core bounded search
+  (`exists_lt_eq_of_lt`, the surjective form `not_forall_exists_lt`,
+  `lt_of_forall_exists_lt`, and `exists_lt_eq_of_finite` for maps `ℕ → β` with `[Finite β]`).
+- `NumberTheory/CRTChoiceFree`: `exists_crt`, a CRT solution `t < m n` from the Bézout
+  coefficients (`Nat.gcd_eq_gcd_ab`) and core `Int` lemmas.
+- Guards for the three: `Audit/ConstructiveA2.lean` (6 results, `[propext, Quot.sound]`).
+
+**New patterns** (in addition to step 1's):
+- `LawfulBEq (Fin n)` found by instance search is `Std.LawfulBEqOrd.lawfulBEq` (through mathlib's
+  `Fin.instLinearOrder`) and uses choice. It is behind `beq_iff_eq` on `Fin`/products and
+  `List` membership in `decide`. `attribute [local instance high] instLawfulBEq` (core's
+  instance for `instBEqOfDecidableEq`) fixes it, file-wide.
+- `decide` on `∀ s ∈ l, P s` with `s` of a finite type is decided through `Fintype` (the
+  bounded quantifier is a `∀` over the type). Use the `ListDecide` section there too.
+- `DecidableEq (Fin n → ℤ)` defaults to the `Fintype` one; a private high-priority instance via
+  `decidable_of_iff` and `ListDecide.decForall` (coordinatewise) removes it (`OctonionTable`).
+- `Function.Bijective` by `decide`, `fin_cases`, `revert x; decide` over `ZMod n` with mathlib's
+  `ZMod.fintype`: write the cases out (`rcases n with _ | _ | ...`, `| some ⟨0, _⟩ => rfl`) or use
+  `ZModChoiceFree`'s `Enum (ZMod (n + 1))`.
+- `Finite (Fin n)` resolves to `Finite.of_fintype` (choice); `Finite.intro (Equiv.refl _)` as a
+  local instance is clean, and so is `Finite.intro BitVec.equivFin.toEquiv`.
+- Leaking library lemmas: `Nat.modEq_iff_dvd'` (use `ZModChoiceFree.modEq_iff_dvd_sub`),
+  `Nat.chineseRemainder`, `Nat.div_lt_of_lt_mul`, `Multiset.filter_add_not`,
+  `Finset.card_union_add_card_inter`, `Finset.union_subset`, `∪` on `Finset` itself
+  (`Finset.instUnion`), `Finset.erase`, `Finset.image`, `Finset.card_image_of_injOn`,
+  `Finset.card_le_card_of_injOn`. Clean: `Finset.filter`, `∩`, `Finset.card_le_card`,
+  `Finset.mem_filter`, `Finset.ext`, `Nat.gcd_eq_gcd_ab`, the `Int.emod` lemmas,
+  `List.filter_cons_of_pos/neg`, `List.cons.inj`.
+- Counting with `Finset`: split by `filter` instead of `∪`/`\`, and prove the length identity
+  on the underlying list (`rintro ⟨⟨l⟩, _⟩`) (`DIM.quorum_intersection`).
+- A `Decidable` instance proved by `decidable_of_iff _ h` over a `Fintype`-decided `∃` can be
+  rebuilt with `@decidable_of_iff _ _ h (ListDecide.decExists _)` (`SAT3`); the instance's type
+  is unchanged.

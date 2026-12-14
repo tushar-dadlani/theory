@@ -217,37 +217,31 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Fiber.realizes_cells
 
-/-- info: 'TDLean.ARC.Fiber.allPositions_complete' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Fiber.allPositions_complete' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Fiber.allPositions_complete
 
-/-- info: 'TDLean.ARC.Fiber.d4_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.ARC.Fiber.d4_closed' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Fiber.d4_closed
 
-/-- info: 'TDLean.ARC.Fiber.d4_relations' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Fiber.d4_relations' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Fiber.d4_relations
 
-/-- info: 'TDLean.ARC.Fiber.fiberOfPerm_compose' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Fiber.fiberOfPerm_compose' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Fiber.fiberOfPerm_compose
 
-/-- info: 'TDLean.ARC.Fiber.fiberId_laws' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Fiber.fiberId_laws' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Fiber.fiberId_laws
 
-/-- info: 'TDLean.ARC.Fiber.rowCount_fiberOfPerm' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.Fiber.rowCount_fiberOfPerm' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Fiber.rowCount_fiberOfPerm
 
-/-- info: 'TDLean.ARC.Fiber.d4_colCount' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
+/-- info: 'TDLean.ARC.Fiber.d4_colCount' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.Fiber.d4_colCount
 

@@ -38,8 +38,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.CDirichletClass.Ares_bounded
 
-/-- info: 'TDLean.Spectral.CDirichletClass.inclass_iff' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Spectral.CDirichletClass.inclass_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.CDirichletClass.inclass_iff
 

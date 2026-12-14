@@ -45,7 +45,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.CoqCover2.SYMBOLIC_REASONING_MASTER
 
-/-- info: 'TDLean.Synthesis.CoqCover2.capability_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Synthesis.CoqCover2.capability_table' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.CoqCover2.capability_table
 
@@ -53,7 +53,8 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.CoqCover2.order_table
 
-/-- info: 'TDLean.Synthesis.CoqCover2.observer_invariant_determines_state' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Synthesis.CoqCover2.observer_invariant_determines_state' depends on axioms:
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.CoqCover2.observer_invariant_determines_state
 

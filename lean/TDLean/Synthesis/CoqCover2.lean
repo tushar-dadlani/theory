@@ -237,6 +237,24 @@ def empty : CapSet := ⟨false, false, false, false, false⟩
 def allFive : CapSet := discover (discover (discover (discover (discover empty .sourceClick)
   .sourceExplore) .chipUse) .refinement) .reading
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Capability :=
+  ⟨Capability.enumList, fun x => List.mem_of_getElem? (Capability.enumList_getElem?_ctorIdx_eq x)⟩
+
+private instance : TDLean.Core.ListDecide.Enum Bool :=
+  ⟨[false, true], fun b => by cases b <;> decide⟩
+
+private instance : TDLean.Core.ListDecide.Enum CapSet where
+  elems := (TDLean.Core.ListDecide.Enum.elems (α := Bool × Bool × Bool × Bool × Bool)).map
+    fun ⟨a, b, c, d, e⟩ => ⟨a, b, c, d, e⟩
+  complete := fun ⟨a, b, c, d, e⟩ =>
+    List.mem_map.2 ⟨(a, b, c, d, e), TDLean.Core.ListDecide.Enum.complete _, rfl⟩
+
 /-- ORACLE: 06-synthesis/Teaching.v : discovery_monotonic discovery_idempotent full_is_invariant invariant_is_full empty_is_not_invariant all_five_yields_invariant discovery_commutative -/
 theorem capability_table :
     (∀ s c, capSubset s (discover s c)) ∧ (∀ s c, discover (discover s c) c = discover s c) ∧
@@ -245,6 +263,8 @@ theorem capability_table :
     (∀ c, discover allFive c = allFive) ∧
     (∀ s c₁ c₂, discover (discover s c₁) c₂ = discover (discover s c₂) c₁) := by
   decide
+
+end
 
 /-! ## `Teaching.v`: the four orders -/
 

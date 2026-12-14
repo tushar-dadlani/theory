@@ -41,6 +41,7 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Nat.Prime.Basic
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.Core.Bridge
 
@@ -256,10 +257,18 @@ def fanoRemoval : Removal (Collection.grid two (Collection.grid two two)) (Colle
 /-- `7 = 2³ − 1` as a certificate: the remainder has seven points. -/
 theorem fano_remainder_count : fanoRemoval.remainder.count = 7 := rfl
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2); `ZMod 2` is
+-- enumerated in `TDLean.NumberTheory.ZModChoiceFree`
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- The cube's points are `Fano.V = (ZMod 2)³` on the nose, and the removed point is the zero
   vector: what remains are exactly the nonzero vectors, the points of PG(2, 2). -/
 theorem fanoRemoval_removes_zero (v : Symbols.Fano.V) :
     (fanoRemoval.split.forward v).isLeft = true ↔ v = 0 := by
   revert v; decide
+
+end
 
 end TDLean.Core.Bridge

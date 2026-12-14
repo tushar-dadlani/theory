@@ -101,8 +101,8 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Triangle.CRT6.crtClass_mod
 
-/-- info: 'TDLean.Symbols.Triangle.CRT6.crtClass_bijective' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Symbols.Triangle.CRT6.crtClass_bijective' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Triangle.CRT6.crtClass_bijective
 

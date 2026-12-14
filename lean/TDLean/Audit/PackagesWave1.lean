@@ -110,8 +110,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Packages.DIM.binding_not_derivable
 
-/-- info: 'TDLean.Packages.DIM.quorum_intersection' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Packages.DIM.quorum_intersection' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Packages.DIM.quorum_intersection
 
