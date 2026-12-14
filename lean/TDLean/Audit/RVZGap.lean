@@ -39,7 +39,7 @@ theorem qX_zero_of {E : ℤ} (hE : 2 ≤ E.natAbs) : SX.qX E 0 = 0 := by
   unfold SX.qX
   obtain ⟨f, hf⟩ : ∃ f, E.natAbs = f + 1 := ⟨E.natAbs - 1, by omega⟩
   rw [hf, SX.pf, if_pos (by omega),
-    CF.leg_dvd (TDLean.Factor.EuclidLoop.lf_prime (by omega)) (dvd_zero _), zero_mul]
+    CF.leg_dvd (TDLean.Factor.EuclidLoop.lf_prime (by omega)) (Int.dvd_zero _), Int.zero_mul]
 
 theorem lamX_zero_of {E : ℤ} (hE : 2 ≤ E.natAbs) : AD.lamX E 0 = 0 := by
   unfold AD.lamX SX.chiX
@@ -296,7 +296,7 @@ theorem cube1_dichotomy : ∀ p : ℕ, IsPrime p → ∀ h5 : 5 ≤ p, p % 9 = 1
 
 end RVZGap
 
-/-- info: 'RVZGap.lamX_zero_cube' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'RVZGap.lamX_zero_cube' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms RVZGap.lamX_zero_cube
 

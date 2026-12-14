@@ -29,6 +29,7 @@ import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Tactic.Ring
 import TDLean.Core.ListDecide
+import TDLean.Core.NatLogSqrt
 
 -- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
 attribute [local instance high] TDLean.Core.ListDecide.decForall
@@ -105,7 +106,7 @@ theorem decode_roundtrip {p q : ℕ} (hp : 0 < p) (hle : p ≤ q) :
   have hdisc : disc (p + (p + d)) (p * (p + d)) = d * d := by
     unfold disc; rw [if_pos (by omega)]; omega
   have hx : gaussX ⟨p * (p + d), p + (p + d)⟩ = d := by
-    unfold gaussX; simp only [hdisc]; exact Nat.sqrt_eq d
+    unfold gaussX; simp only [hdisc]; exact TDLean.Core.NatLogSqrt.sqrt_eq d
   have hpp : decodeP ⟨p * (p + d), p + (p + d)⟩ = p := by
     dsimp [decodeP]; rw [hx]; omega
   have hqq : decodeQ ⟨p * (p + d), p + (p + d)⟩ p = p + d := by

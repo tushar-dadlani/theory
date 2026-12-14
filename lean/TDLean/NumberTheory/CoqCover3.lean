@@ -373,12 +373,16 @@ theorem torus_dist_symmetric (n a1 b1 c1 a2 b2 c2 : ℕ) :
   unfold torusDist
   rw [cyclic_dist_symmetric n a1 a2, cyclic_dist_symmetric n b1 b2, cyclic_dist_symmetric n c1 c2]
 
+private theorem max_eq_zero_iff' {a b : ℕ} : max a b = 0 ↔ a = 0 ∧ b = 0 :=
+  ⟨fun h => ⟨Nat.eq_zero_of_le_zero (h ▸ Nat.le_max_left a b),
+    Nat.eq_zero_of_le_zero (h ▸ Nat.le_max_right a b)⟩, fun ⟨ha, hb⟩ => by rw [ha, hb]; rfl⟩
+
 /-- ORACLE: number-systems/MetricInvariantRings.v : torus_dist_zero_iff_equal -/
 theorem torus_dist_zero_iff_equal (n a1 b1 c1 a2 b2 c2 : ℕ) (ha1 : a1 < n) (hb1 : b1 < n)
     (hc1 : c1 < n) (ha2 : a2 < n) (hb2 : b2 < n) (hc2 : c2 < n) :
     torusDist n a1 b1 c1 a2 b2 c2 = 0 ↔ (a1 = a2 ∧ b1 = b2 ∧ c1 = c2) := by
   unfold torusDist
-  rw [Nat.max_eq_zero_iff, Nat.max_eq_zero_iff, cyclic_dist_zero_iff_equal n a1 a2 ha1 ha2,
+  rw [max_eq_zero_iff', max_eq_zero_iff', cyclic_dist_zero_iff_equal n a1 a2 ha1 ha2,
     cyclic_dist_zero_iff_equal n b1 b2 hb1 hb2, cyclic_dist_zero_iff_equal n c1 c2 hc1 hc2]
 
 /-- ORACLE: number-systems/MetricInvariantRings.v : METRIC_INVARIANT_THREE_RINGS_MODEL_SPHERE --

@@ -357,7 +357,7 @@ guard gained an axiom. Every fixed headline now records one of `[]`, `[propext]`
 | AIML | 35 | 24 | 11 | 0 |
 | Category | 20 | 17 | 3 | 0 |
 | **these five** | **225** | **190** | **35** | **0** |
-| other areas | 96 | 0 | 0 | 96 |
+| other areas | 96 | see Part 2 below | | |
 
 Eight more guarded results dropped choice as a side effect: 7 in `Biology.Helix` and
 `Packages.GHS.inverseZero_iff`. They are marked `fixed` in the TSV, which therefore has 198
@@ -404,6 +404,82 @@ Eight more guarded results dropped choice as a side effect: 7 in `Biology.Helix`
 - `interval_cases` leaks. Use `rcases n with _ | _ | _ | n`.
 - `tauto` and `by_contra` leak. Write the intuitionistic proof out. Two such cases turned out
   to be constructive: `rice_theorem_for_trust_iff` and `lemma2_trust_wall_counterexample`.
+
+### Part 1: choice-free `Nat.log` / `Nat.sqrt`
+
+`TDLean/Core/NatLogSqrt.lean` (guards in `Audit/ConstructiveNatLogSqrt.lean`, 47 results, none
+uses choice) reproves the needed facts about core `Nat.sqrt` (via `Nat.sqrt.iter`) and mathlib
+`Nat.log` (via its `Nat.log.go` loop): `sqrt_le`, `lt_succ_sqrt`, `sqrt_eq_iff`, `sqrt_eq`,
+`log_eq_iff`, `pow_log_le_self`, `lt_pow_succ_log_self`, `pow_le_iff_le_log`, `log_pow`,
+monotonicity, and small values. Five headlines then lost choice:
+
+| Area | fixed | reclassified | remaining |
+|---|---|---|---|
+| ARC | 1 (`AIMO.bitLength_eq_log`) | 0 | 0 |
+| AIML | 1 (`Codec.decode_roundtrip`) | 0 | 0 |
+| Complexity | 1 (`CoqCover3.triadicComplexity_all`) | 0 | 0 |
+| NumberTheory | 2 (`CoqCover4.sqrt_sq`, `sqrt_3step_correct_false`) | 0 | 0 |
+
+The two A-lib rows above are now `fixed` in the TSV. The Complexity and NumberTheory rows are
+also among the 96 rows of Part 2 and are counted in its table too.
+
+### Part 2: the other 96 A1 rows
+
+| Area | A1 | fixed | reclassified | remaining |
+|---|---|---|---|---|
+| Cascade | 4 | 4 | 0 | 0 |
+| Complexity | 11 | 10 | 1 | 0 |
+| Core | 6 | 6 | 0 | 0 |
+| Experiments | 3 | 2 | 1 | 0 |
+| Foundations | 9 | 8 | 1 | 0 |
+| Geometry | 7 | 7 | 0 | 0 |
+| Millennium | 6 | 5 | 1 | 0 |
+| NumberTheory | 15 | 14 | 1 | 0 |
+| Packages | 8 | 2 | 6 | 0 |
+| Physics | 5 | 5 | 0 | 0 |
+| Spectral | 14 | 12 | 2 | 0 |
+| Synthesis | 8 | 5 | 3 | 0 |
+| **total** | **96** | **80** | **16** | **0** |
+
+Millennium includes the two `Audit/` rows (`RVZGap.lamX_zero_cube`,
+`BridgeBSDCubeR1Split.beta_split`). Packages' 2 fixed include `GHS.inverseZero_iff`, which had
+already dropped choice in the first batch.
+
+**Reclassified** (reason in the TSV):
+- **C (12).** `Complexity.CoqCover4.stratification`, `Foundations.CoqCover7.the_contradiction`
+  (DNE), `Millennium.PvsNP.P_ne_NP_iff` (`¬∀ → ∃¬`), `NumberTheory.CoqCover2.QInt.q_union_complement`
+  (LEM on sets), `Packages.CoqCover2.find_common`, `qc_conflict_implies_equivocation`,
+  `Packages.DIM.signature_axioms_degenerate`, `Packages.Stratum.complete_system`,
+  `stratum_basics`, `Synthesis.CoqCover5.Lotus.lotus_CIC_structural_equivalence`,
+  `Synthesis.CoqCover6.SearchVerify.search_narrows`, and
+  `Spectral.four_fundamental_forces.has_mass_gap_min` (implies LPO).
+- **B-stmt (4).** `Fintype.card`/`Finset.univ` over a derived `Fintype`:
+  `Experiments.PLDDT.kd_facts`, `Packages.GHS.fibre_cards`, `Synthesis.CoqCover2.level7_table`.
+  And `Spectral.CEisensteinSupp2.toQA_ompow`: `QuadraticAlgebra.omega` and `^` on
+  `QuadraticAlgebra ℤ (-1) (-1)` take their ring structure from `Int.instNormedCommRing`, so the
+  statement type itself contains choice. (`toQA_eone`, `toQA_eom` and `toQA_ezero` have the
+  same problem. `qceq_cemb_iff` avoided it by doing the arithmetic in `Eis` and never passing
+  through `toQA`.)
+
+**New patterns** (in addition to the list above):
+- Core `List.decidablePerm` / `List.isPerm_iff` use choice. Build the `Perm` by hand from
+  `List.Perm.cons` and `List.Perm.swap`, which are axiom-free.
+- `Nat.Prime.dvd_mul` and `Nat.Prime.dvd_choose_self` leak. Go through
+  `TDLean.Factor.EuclidLoop.IsPrime` and `TDLean.Factor.Pure.euclid_lemma`.
+  `Nat.succ_mul_choose_eq`, `Nat.Prime.two_le` and `Nat.Prime.eq_one_or_self_of_dvd` cost only
+  `propext`.
+- `omega` leaks whenever an `∃` hypothesis is in the local context, even when the goal is
+  plain arithmetic. Move the arithmetic into a private helper lemma with a clean context, or
+  `clear` the hypothesis.
+- Table lookups (`f 3 = 7`) by `simp [f]` leak. Use `show`/`rfl`, `rw [Nat.compare_eq_eq.2 rfl]`
+  or `decide`.
+- For the `Enum`/`ListDecide` trick on a type from another namespace, declare the private
+  `Enum` instance in the using file with the type's full name.
+- `mul_zero`, `dvd_sub`, `simp` on `ZW`-style structures go through mathlib ring classes that
+  are instantiated via the normed ring on ℤ. Use `Int.mul_zero`, `Int.dvd_sub` and
+  `ext <;> simp only [re_mul, …]` instead. `linarith` → `linear_combination`.
+- `Nat.max_eq_zero_iff`, `Nat.lt_of_mul_lt_mul_left`, `Nat.lt_mul_div_succ` and
+  `mul_self_eq_zero` leak. Short private replacements are enough.
 
 ## Reproduce
 

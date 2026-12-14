@@ -260,12 +260,18 @@ theorem toQA_cemb (a : Eis) (u : ℕ) : toQA (cemb p a u) = toQA a * toQA (cdelt
 /-- ORACLE: spectral-theory/CEisensteinQuotCong.v : qceq_cemb. -/
 theorem qceq_cemb (hp2 : 2 ≤ p) (d a b : Eis) (h : qceq p d (cemb p a) (cemb p b)) :
     edvd d (esub a b) := by
-  rw [qceq_pt] at h
   have h01 := h 0 1 (by omega) (by omega)
-  rw [toQA_cemb, toQA_cemb, toQA_cemb, toQA_cemb, cdelta_hit,
-    cdelta_miss 0 1 (by omega) (by omega) (by omega), toQA_eone, toQA_ezero] at h01
-  rw [edvd_iff_dvd, toQA_esub]
-  convert h01 using 1; ring
+  have e0 : cemb p a 0 = emul a eone := by rw [cemb, cscale, cone, cdelta_hit]
+  have e0' : cemb p b 0 = emul b eone := by rw [cemb, cscale, cone, cdelta_hit]
+  have e1 : cemb p a 1 = emul a ezero := by
+    rw [cemb, cscale, cone, cdelta_miss 0 1 (by omega) (by omega) (by omega)]
+  have e1' : cemb p b 1 = emul b ezero := by
+    rw [cemb, cscale, cone, cdelta_miss 0 1 (by omega) (by omega) (by omega)]
+  rw [e0, e0', e1, e1'] at h01
+  have key : esub (esub (emul a eone) (emul b eone)) (esub (emul a ezero) (emul b ezero)) =
+      esub a b := by
+    ext <;> simp only [esub, eadd, eopp, emul, eone, ezero] <;> ring
+  rwa [key] at h01
 
 /-- **Scalars are congruent mod `(N, d)` iff `d ∣ a − b`** (`2 ≤ p`; `⇐` holds for every `p`). -/
 theorem qceq_cemb_iff (hp2 : 2 ≤ p) (d a b : Eis) :

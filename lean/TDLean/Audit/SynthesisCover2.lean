@@ -20,7 +20,7 @@ import TDLean.Synthesis.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.CoqCover2.division_facts
 
-/-- info: 'TDLean.Synthesis.CoqCover2.level5_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Synthesis.CoqCover2.level5_table' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.CoqCover2.level5_table
 
@@ -32,7 +32,7 @@ import TDLean.Synthesis.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.CoqCover2.level7_table
 
-/-- info: 'TDLean.Synthesis.CoqCover2.bridge_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Synthesis.CoqCover2.bridge_table' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.CoqCover2.bridge_table
 
@@ -40,7 +40,8 @@ import TDLean.Synthesis.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.CoqCover2.embed5to7_injective
 
-/-- info: 'TDLean.Synthesis.CoqCover2.SYMBOLIC_REASONING_MASTER' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Synthesis.CoqCover2.SYMBOLIC_REASONING_MASTER' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.CoqCover2.SYMBOLIC_REASONING_MASTER
 
@@ -56,6 +57,6 @@ import TDLean.Synthesis.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.CoqCover2.observer_invariant_determines_state
 
-/-- info: 'TDLean.Synthesis.CoqCover2.chatbot_modes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Synthesis.CoqCover2.chatbot_modes' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.CoqCover2.chatbot_modes

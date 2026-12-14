@@ -119,11 +119,16 @@ theorem right_angle_345 {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace 
   triple with positive legs has hypotenuse at least `5`. -/
 theorem no_smaller_pythagorean_triple (a b c : ℕ) (ha : 0 < a) (hb : 0 < b)
     (h : a ^ 2 + b ^ 2 = c ^ 2) : 5 ≤ c := by
-  by_contra hc
-  push_neg at hc
-  have hac : a < c := by nlinarith
-  have hbc : b < c := by nlinarith
-  interval_cases c <;> interval_cases a <;> interval_cases b <;> omega
+  rw [Nat.pow_two, Nat.pow_two, Nat.pow_two] at h
+  have key : ∀ c, c < 5 → ∀ a, a < c → ∀ b, b < c → 0 < a → 0 < b → a * a + b * b ≠ c * c := by
+    decide
+  rcases Nat.lt_or_ge c 5 with hc | hc
+  · have hac : a < c := Nat.lt_of_not_le fun hca => by
+      have := Nat.mul_le_mul hca hca; have := Nat.mul_pos hb hb; omega
+    have hbc : b < c := Nat.lt_of_not_le fun hcb => by
+      have := Nat.mul_le_mul hcb hcb; have := Nat.mul_pos ha ha; omega
+    exact absurd h (key c hc a hac b hbc ha hb)
+  · exact hc
 
 /-- ORACLE: PythagorasOnSymbolLengths.v : euclidean_triple -- **strengthened**: Rocq proves the
   identity over ℕ for `m > n`; it holds over ℤ for all `m, n`. -/
@@ -144,7 +149,7 @@ theorem pythagorean_classification {x y z : ℤ} (h : PythagoreanTriple x y z) :
 /-- ORACLE: InverseDistance.v : gap_sq -- **corrected**: the squared gap `(a − b)²` is not a metric,
   as the file's comment (`:71`) claims: `d(0, 2) = 4 > 2 = d(0, 1) + d(1, 2)`. -/
 theorem gap_sq_not_metric : ¬ ∀ a b c : ℤ, (a - c) ^ 2 ≤ (a - b) ^ 2 + (b - c) ^ 2 :=
-  fun h => absurd (h 0 1 2) (by norm_num)
+  fun h => absurd (h 0 1 2) (by decide)
 
 /-- ORACLE: InverseDistance.v : diff_sq_formula, gap_sq_recovery -- `(2i+1)² − (2i)² = 4i + 1`
   recovers `i`; and `4i + 1` is a perfect square exactly when `i = m(m+1)` (the file's comment at

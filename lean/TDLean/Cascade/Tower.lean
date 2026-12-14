@@ -96,7 +96,7 @@ theorem chkAux_true {f : ℕ → Bool} {v : Vec} {n k : ℕ} (h : chkAux f v n =
   | zero => omega
   | succ m ih =>
     simp only [chkAux, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true',
-      decide_eq_false_iff_not, not_lt] at h
+      decide_eq_false_iff_not, Nat.not_lt] at h
     rcases Nat.lt_succ_iff_lt_or_eq.mp hk with hk | rfl
     · exact ih h.2 hk
     · rcases h.1 with h1 | h1

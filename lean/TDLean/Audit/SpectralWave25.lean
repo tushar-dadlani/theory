@@ -57,12 +57,11 @@ Classical.choice, Quot.sound] -/
 #print axioms TDLean.Spectral.CEisensteinQuotCong.qceq_cmul
 
 /-- info: 'TDLean.Spectral.CEisensteinQuotCong.qceq_cemb_iff' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.CEisensteinQuotCong.qceq_cemb_iff
 
-/-- info: 'TDLean.Spectral.CEisensteinQuotCong.qceq_iff' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Spectral.CEisensteinQuotCong.qceq_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.CEisensteinQuotCong.qceq_iff
 

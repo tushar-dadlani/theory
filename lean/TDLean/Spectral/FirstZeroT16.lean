@@ -34,7 +34,7 @@ open TDLean.Spectral.IntervalArith
 open TDLean.Spectral.CoherenceSingularity (xir)
 
 /-- ORACLE: spectral-theory/FirstZeroT16.v : pos768. `0 < 768` in `ℕ`. -/
-theorem pos768 : (0 : ℕ) < 768 := by norm_num
+theorem pos768 : (0 : ℕ) < 768 := by decide
 
 /-- ORACLE: spectral-theory/FirstZeroT16.v : h16. `13/6144 = 13/8/768` as reals. -/
 theorem h16 : (((13 / 6144 : ℚ)) : ℝ) = 13 / 8 / ((768 : ℕ) : ℝ) := by

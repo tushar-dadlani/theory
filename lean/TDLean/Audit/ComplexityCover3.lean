@@ -16,7 +16,7 @@ import TDLean.Complexity.CoqCover3
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.CoqCover3.pnpBoundary_all
 
-/-- info: 'TDLean.Complexity.CoqCover3.paperProof_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Complexity.CoqCover3.paperProof_all' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.CoqCover3.paperProof_all
 
@@ -28,6 +28,7 @@ import TDLean.Complexity.CoqCover3
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.CoqCover3.bothAxes_all
 
-/-- info: 'TDLean.Complexity.CoqCover3.triadicComplexity_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Complexity.CoqCover3.triadicComplexity_all' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.CoqCover3.triadicComplexity_all

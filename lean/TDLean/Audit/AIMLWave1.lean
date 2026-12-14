@@ -124,7 +124,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.Codec.coq_h_encodes_sum_false
 
-/-- info: 'TDLean.AIML.Codec.decode_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.Codec.decode_roundtrip' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.Codec.decode_roundtrip
 

@@ -24,11 +24,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Physics.Tables.field3_eq_mul
 
-/-- info: 'TDLean.Physics.Tables.level3_assoc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Physics.Tables.level3_assoc' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Physics.Tables.level3_assoc
 
-/-- info: 'TDLean.Physics.Tables.metric5_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Physics.Tables.metric5_facts' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Physics.Tables.metric5_facts
 
@@ -79,8 +79,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Physics.Resonance.separatrix_times
 
-/-- info: 'TDLean.Physics.Resonance.godel_point_facts' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Physics.Resonance.godel_point_facts' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Physics.Resonance.godel_point_facts
 
@@ -96,8 +95,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Physics.ThreeBody.compose_ne_compose7
 
-/-- info: 'TDLean.Physics.ThreeBody.compose_eq_compose7_off' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Physics.ThreeBody.compose_eq_compose7_off' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Physics.ThreeBody.compose_eq_compose7_off
 
@@ -105,8 +103,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Physics.ThreeBody.compose_not_assoc
 
-/-- info: 'TDLean.Physics.ThreeBody.system_stability_ne_resonant' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Physics.ThreeBody.system_stability_ne_resonant' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Physics.ThreeBody.system_stability_ne_resonant
 

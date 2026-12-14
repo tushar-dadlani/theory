@@ -270,7 +270,10 @@ theorem nothing_table :
 /-- ORACLE: 00-foundations/set_witnessing.v : extend_strictly_deeper -/
 theorem extend_strictly_deeper (a b : WSet) :
     depth a < depth (.extend a b) ∧ depth b < depth (.extend a b) := by
-  simp only [depth]; omega
+  simp only [depth]
+  have h1 := Nat.le_max_left (depth a) (depth b)
+  have h2 := Nat.le_max_right (depth a) (depth b)
+  exact ⟨by omega, by omega⟩
 
 /-- ORACLE: 00-foundations/set_witnessing.v : mul6_mod2 mul6_mod3 mod6_mod2 mod6_mod3 -/
 theorem mod6_facts (k r n : ℕ) :
@@ -281,10 +284,10 @@ open TDLean.Symbols.Primes in
 /-- ORACLE: 00-foundations/set_witnessing.v : exp2_pos pow2_mod2 fermat_mod2 -/
 theorem fermat_odd (n k : ℕ) (hk : 0 < k) :
     0 < exp2 n ∧ 2 ^ k % 2 = 0 ∧ fermatNumber n % 2 = 1 := by
-  have h1 : 0 < exp2 n := by rw [exp2_eq]; positivity
+  have h1 : 0 < exp2 n := by rw [exp2_eq]; exact Nat.two_pow_pos n
   have h2 : ∀ k, 0 < k → 2 ^ k % 2 = 0 := fun k hk => by
-    obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk.ne'
-    rw [pow_succ]; simp
+    obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hk)
+    rw [Nat.pow_succ, Nat.mul_mod_left]
   refine ⟨h1, h2 k hk, ?_⟩
   unfold fermatNumber; rw [Nat.add_mod, h2 _ h1]
 
@@ -310,8 +313,8 @@ def partialOrder (x y : WSet) : Prop :=
 theorem orders :
     (∀ x, implicitOrder x x) ∧ (∀ x y z, implicitOrder x y → implicitOrder y z → implicitOrder x z) ∧
     ∃ x y, implicitOrder x y ∧ ¬ partialOrder x y :=
-  ⟨fun _ => le_refl _, fun _ _ _ h1 h2 => le_trans h1 h2, .empty, .extend .empty .empty,
-    by simp [implicitOrder, depth], fun h => by have := h.1; simp [depth] at this⟩
+  ⟨fun _ => Nat.le_refl _, fun _ _ _ h1 h2 => Nat.le_trans h1 h2, .empty, .extend .empty .empty,
+    Nat.zero_le _, fun h => absurd h.1 (by decide)⟩
 
 def reachable : WSet → Prop
   | .empty => True

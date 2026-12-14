@@ -84,7 +84,12 @@ theorem fieldEq_lt (r c : ℕ) : fieldEq r c < M5 := Nat.mod_lt _ (by decide)
 ORACLE: 00-foundations/WitnessLemma.v : robinson_in_bridge -/
 theorem robinson_in_bridge (n : ℕ) (hn : n < M2 * M3 * M5 - 1) :
     (n + 1) % M2 ≠ 0 ∨ (n + 1) % M3 ≠ 0 ∨ (n + 1) % M5 ≠ 0 := by
-  unfold M2 M3 M5 at *; omega
+  unfold M2 M3 M5 at *
+  rcases Nat.decEq ((n + 1) % 2) 0 with h2 | h2
+  · exact Or.inl h2
+  rcases Nat.decEq ((n + 1) % 3) 0 with h3 | h3
+  · exact Or.inr (Or.inl h3)
+  exact Or.inr (Or.inr fun h5 => (show False by omega).elim)
 
 /-- ORACLE: 00-foundations/WitnessLemma.v : color_is_witness spectral_partition -/
 theorem color_is_witness (r c : ℕ) : ∃! k, k < M5 ∧ colorWitness r c k :=
@@ -105,7 +110,7 @@ theorem cube_self_witnesses (r c : ℕ) :
     (cellCube r c).c5 = fieldEq r c ∧ (cellCube r c).c7 = curvEq r c ∧ cubeValid (cellCube r c) := by
   refine ⟨rfl, rfl, ?_⟩
   simp only [cubeValid, cellCube, fieldEq, curvEq, M2, M3, M5, M7]
-  omega
+  exact ⟨by omega, by omega, by omega, by omega⟩
 
 /-- ORACLE: 00-foundations/WitnessLemma.v : bridge_scale -/
 theorem bridge_scale (n r c : ℕ) : fieldEq (n * r) (n * c) = n * fieldEq r c % M5 := by
@@ -271,7 +276,7 @@ theorem reduce_answer (v m : ℕ) :
 
 /-- ORACLE: 00-foundations/StreamReduction.v : observer_descends observer_never_vanishes -/
 theorem observer_descends (n : ℕ) : observerDenom (n + 1) > observerDenom n ∧ observerDenom n ≥ 1 := by
-  simp only [observerDenom]; omega
+  simp only [observerDenom]; exact ⟨by omega, by omega⟩
 
 /-- ORACLE: 00-foundations/StreamReduction.v : close_makes_closed -/
 theorem close_makes_closed (a : InfoAtom) : atomClosed (closeAtom a) = true := rfl

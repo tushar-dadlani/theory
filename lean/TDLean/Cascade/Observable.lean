@@ -88,7 +88,8 @@ theorem scaling_preserves (c : ℕ) (x : Profile) (i j : ℕ) (hc : 0 < c) :
     · intro h; simp [h]
     · intro h; rcases Nat.mul_eq_zero.mp h with h | h <;> omega
   · exact ⟨fun h => Nat.mul_pos hc h, fun h => Nat.pos_of_mul_pos_left h⟩
-  · exact ⟨fun h => Nat.mul_lt_mul_of_pos_left h hc, fun h => Nat.lt_of_mul_lt_mul_left h⟩
+  · exact ⟨fun h => Nat.mul_lt_mul_of_pos_left h hc,
+      fun h => Nat.lt_of_not_le fun h' => Nat.not_le_of_lt h (Nat.mul_le_mul_left c h')⟩
 
 /-- Positive scaling of a finitely supported vector. -/
 noncomputable def scaledF (c : ℕ) (x : ℕ →₀ ℕ) : ℕ →₀ ℕ :=

@@ -279,13 +279,11 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.OddTower.formal7_map_not_involutive
 
-/-- info: 'TDLean.Spectral.OddTower.formal7_not_assoc' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Spectral.OddTower.formal7_not_assoc' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.OddTower.formal7_not_assoc
 
-/-- info: 'TDLean.Spectral.OddTower.halfstepEquiv' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Spectral.OddTower.halfstepEquiv' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.OddTower.halfstepEquiv
 

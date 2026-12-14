@@ -81,8 +81,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.CEisensteinNormJ.cg_psi
 
-/-- info: 'TDLean.Spectral.CEisensteinNormJ.Esum_swap' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Spectral.CEisensteinNormJ.Esum_swap' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.CEisensteinNormJ.Esum_swap
 

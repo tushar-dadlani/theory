@@ -24,6 +24,11 @@
 import TDLean.Complexity.ThreeSAT
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Data.Fintype.Prod
+import TDLean.Core.ListDecide
+
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 namespace TDLean.Complexity.CoqCover1
 
@@ -237,8 +242,8 @@ theorem encode_positions_distinct (i j : ℕ) (b₁ b₂ : Bool) (h : i ≠ j) :
   ORACLE: complexity-sat/ThreeSAT_Polynomial.v : distinct_vars_clause_satisfiable -/
 theorem distinct_vars_clause_satisfiable (c : Clause) (a : Assignment)
     (h : a[c.l1.var]? = some c.l1.pol) : satClause a c = true := by
-  have : evalLit a c.l1 = true := by rw [evalLit, h]; exact beq_self_eq_true _
-  simp [satClause, this]
+  have : evalLit a c.l1 = true := by rw [evalLit, h]; exact beq_iff_eq.2 rfl
+  rw [satClause, this]; rfl
 
 /-- ORACLE: complexity-sat/ThreeSAT_Polynomial.v : score_lives_on_0deg -/
 theorem score_lives_on_0deg (f : List Clause) (a : Assignment) : formulaScore a f ≤ f.length :=
@@ -260,6 +265,9 @@ theorem sat_3SAT_polynomial_on_0deg :
 /-- `ThreeSAT_ClauseResolution.v : Sym3`. -/
 inductive RSym | I | N | F
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum RSym :=
+  ⟨RSym.enumList, fun x => List.mem_of_getElem? (RSym.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- `ThreeSAT_ClauseResolution.v : sym_OR`, verbatim. -/
 def symOR : RSym → RSym → RSym
@@ -303,7 +311,7 @@ theorem clauseResolution :
     · exact key _ _ _ (Or.inr (Or.inr h.symm))
   · intro v1 v2 v3 p1 p2 p3 _ _
     have e : assignToSym (if v1 = v1 then p1 else false) p1 = .I := by
-      rw [if_pos rfl]; simp [assignToSym]
+      rw [if_pos rfl]; unfold assignToSym; rw [if_pos (beq_iff_eq.2 rfl)]
     show clauseResolves (assignToSym (if v1 = v1 then p1 else false) p1) _ _ = _
     rw [e]; exact clauseResolves_I_left _ _
   · intro s rest h
@@ -315,6 +323,9 @@ theorem clauseResolution :
 /-- `PvsNP_3SAT.v : Literal` (a polarity, or don't-care). -/
 inductive PLit | Pos | Neg | DC
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum PLit :=
+  ⟨PLit.enumList, fun x => List.mem_of_getElem? (PLit.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- `PvsNP_3SAT.v : Clause`. -/
 structure PClause where
@@ -390,6 +401,9 @@ def satCompose : SATOp → SATOp → SATOp
 /-- `PvsNP_3SAT.v : PNP_Sym7`, `pnp_compose`, verbatim (first match wins). -/
 inductive PNP7 | Iin | Nin | Fi | Map | Iout | Nout | Fout
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum PNP7 :=
+  ⟨PNP7.enumList, fun x => List.mem_of_getElem? (PNP7.enumList_getElem?_ctorIdx_eq x)⟩
 
 def pnpCompose : PNP7 → PNP7 → PNP7
   | .Iin, .Iin => .Iin

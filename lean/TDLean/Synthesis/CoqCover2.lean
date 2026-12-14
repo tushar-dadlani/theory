@@ -10,6 +10,7 @@
 import TDLean.Synthesis.Cores
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Tactic.DeriveFintype
+import TDLean.Core.ListDecide
 
 namespace TDLean.Synthesis.CoqCover2
 
@@ -53,6 +54,9 @@ theorem division_facts (a b : ℕ) (hb : 0 < b) :
 /-- ORACLE: 06-synthesis/SymbolicReasoningTheory.v : Sym5 -/
 inductive Sym5 | Y | O | M | H | X
   deriving DecidableEq, Repr, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym5 :=
+  ⟨Sym5.enumList, fun x => List.mem_of_getElem? (Sym5.enumList_getElem?_ctorIdx_eq x)⟩
 
 open Sym5 in
 /-- ORACLE: 06-synthesis/SymbolicReasoningTheory.v : compose5, verbatim. -/
@@ -66,6 +70,11 @@ def compose5 : Sym5 → Sym5 → Sym5
   | X, H => O | H, X => M
   | X, O => H | O, X => M
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- ORACLE: 06-synthesis/SymbolicReasoningTheory.v : five_symbols M_absorbs nonassoc_witness sym5_closed always_31_streams observer_descends observer_never_zero tower_master -/
 theorem level5_table :
     (∀ s : Sym5, s = .Y ∨ s = .O ∨ s = .M ∨ s = .H ∨ s = .X) ∧ (∀ s, compose5 .M s = .M) ∧
@@ -77,11 +86,16 @@ theorem level5_table :
   refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, fun n => ⟨?_, ?_⟩⟩ <;>
     omega
 
+end
+
 /-! ## levels 6 and 7: domain, map, codomain -/
 
 /-- ORACLE: 06-synthesis/SymbolicReasoningTheory.v : Sym7 -/
 inductive Sym7 | Iin | Nin | Fi | Map | Iout | Nout | Fout
   deriving DecidableEq, Repr, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym7 :=
+  ⟨Sym7.enumList, fun x => List.mem_of_getElem? (Sym7.enumList_getElem?_ctorIdx_eq x)⟩
 
 open Sym7 in
 /-- ORACLE: 06-synthesis/SymbolicReasoningTheory.v : sym7_compose, verbatim (first match wins). -/
@@ -133,6 +147,11 @@ theorem level7_table :
     sym7Compose (sym7Compose .Map .Map) (sym7Compose .Map .Map) = sym7Compose .Map .Map := by
   decide
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- ORACLE: 06-synthesis/SymbolicReasoningTheory.v : embed3to7_in_injective embed3to7_out_injective domain_codomain_disjoint gap_distinct topos_covers round_trip resolved_fixed resolve_idempotent resolve_to_two -/
 theorem bridge_table :
     Function.Injective embedIn ∧ Function.Injective embedOut ∧
@@ -149,9 +168,16 @@ theorem bridge_table :
     exacts [.inl ⟨.I, rfl⟩, .inl ⟨.N, rfl⟩, .inl ⟨.F, rfl⟩, .inr (.inl rfl), .inr (.inr ⟨.I, rfl⟩),
       .inr (.inr ⟨.N, rfl⟩), .inr (.inr ⟨.F, rfl⟩)]
 
+end
+
 /-- `Sym5` embeds into `Sym7`. -/
 theorem embed5to7_injective : Function.Injective embed5to7 := by
   intro a b h; cases a <;> cases b <;> first | rfl | exact absurd h (by decide)
+
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 /-- ORACLE: 06-synthesis/SymbolicReasoningTheory.v : SYMBOLIC_REASONING_MASTER -- the
   non-literal conjuncts (`3 + 3 = 6`, `3 + 1 + 3 = 7` and the one-point level are omitted). -/
@@ -167,6 +193,8 @@ theorem SYMBOLIC_REASONING_MASTER :
   ⟨level2_table.2.2.2.2, ⟨rfl, rfl, rfl⟩, Prod.swap_swap, ⟨rfl, rfl, rfl⟩, embed5to7_injective,
     bridge_table.2.2.2.2.2.1, bridge_table.2.2.2.2.2.2.1, bridge_table.2.2.2.2.2.2.2.2.2,
     by decide⟩
+
+end
 
 /-! ## `Teaching.v`: capability sets (`Bool⁵`) and `discover` -/
 
@@ -262,7 +290,8 @@ def ModeStable (md : ChatbotMode) : Prop := ∀ p m, responseMode p m = md → m
 theorem chatbot_modes :
     (∀ n, responseMode n n = .mediating) ∧ ¬ ModeStable .philosophical ∧
     ¬ ModeStable .mathematical ∧ ModeStable .mediating := by
-  refine ⟨fun n => by simp [responseMode], fun h => ?_, fun h => ?_, fun _ _ _ => rfl⟩
+  refine ⟨fun n => by unfold responseMode; rw [Nat.compare_eq_eq.2 rfl], fun h => ?_, fun h => ?_,
+    fun _ _ _ => rfl⟩
   · exact absurd (h 2 1 rfl) (by decide)
   · exact absurd (h 1 2 rfl) (by decide)
 

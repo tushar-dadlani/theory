@@ -199,13 +199,13 @@ theorem construct_pure {n : ℕ} {f : List Clause} (hp : Pure f) (hn : ∀ c ∈
     satFormula (constructAsgn n f) f = true := by
   rw [satFormula, List.all_eq_true]
   intro c hc
-  have hl1 : c.l1 ∈ lits c := by simp [lits]
+  have hl1 : c.l1 ∈ lits c := List.mem_cons_self
   have hx : extractPolarity c.l1.var f = c.l1.pol :=
     extractPolarity_eq _ _ f (fun c' hc' l hl hv => hp c' hc' c hc l hl c.l1 hl1 hv)
       ⟨c, hc, c.l1, hl1, rfl⟩
   have he : evalLit (constructAsgn n f) c.l1 = true := by
-    rw [evalLit, constructAsgn_getElem? f (hn c hc), hx]; exact beq_self_eq_true _
-  simp [satClause, he]
+    rw [evalLit, constructAsgn_getElem? f (hn c hc), hx]; exact beq_iff_eq.2 rfl
+  rw [satClause, he]; rfl
 
 /-! ## `score_permutation_same` -/
 
@@ -269,8 +269,8 @@ theorem clauseSatisfiable_wrong :
 theorem clause_sat (c : Clause) : ∃ a : Assignment, satClause a c = true := by
   refine ⟨List.replicate (c.l1.var + 1) c.l1.pol, ?_⟩
   have : evalLit (List.replicate (c.l1.var + 1) c.l1.pol) c.l1 = true := by
-    simp [evalLit]
-  simp [satClause, this]
+    rw [evalLit, List.getElem?_replicate, if_pos (Nat.lt_succ_self _)]; exact beq_iff_eq.2 rfl
+  rw [satClause, this]; rfl
 
 /-! ## `ThreeSAT_complete.v` / `PvsNP_Sieve.v`: the XOR residual -/
 

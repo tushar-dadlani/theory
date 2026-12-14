@@ -142,7 +142,8 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Geometry.Euclid.right_angle_345
 
-/-- info: 'TDLean.Geometry.Euclid.no_smaller_pythagorean_triple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Geometry.Euclid.no_smaller_pythagorean_triple' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Geometry.Euclid.no_smaller_pythagorean_triple
 
@@ -154,7 +155,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Geometry.Euclid.pythagorean_classification
 
-/-- info: 'TDLean.Geometry.Euclid.gap_sq_not_metric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Geometry.Euclid.gap_sq_not_metric' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Geometry.Euclid.gap_sq_not_metric
 

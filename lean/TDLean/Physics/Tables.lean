@@ -30,6 +30,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Algebra.Field.ZMod
 import TDLean.Packages.GHS
+import TDLean.Core.ListDecide
 
 namespace TDLean.Physics.Tables
 
@@ -79,17 +80,20 @@ theorem field3_eq_mul (a b : Sym3) : toInt (field3 a b) = toInt a * toInt b := b
   cases a <;> cases b <;> rfl
 
 theorem toInt_injective : Function.Injective toInt := by
-  intro a b h; cases a <;> cases b <;> first | rfl | (simp [toInt] at h)
+  intro a b h; cases a <;> cases b <;> first | rfl | exact absurd h (by decide)
 
 /-- **Associativity of `field3`** ("level 3 = flat = no force"), confirmed; it follows from
   `field3_eq_mul`.
   ORACLE: physics/four_fundamental_forces.v : level3_no_force -/
 theorem level3_assoc (a b c : Sym3) : field3 (field3 a b) c = field3 a (field3 b c) :=
-  toInt_injective (by simp only [field3_eq_mul, mul_assoc])
+  toInt_injective (by simp only [field3_eq_mul, Int.mul_assoc])
 
 /-- `OddTower.v:124 Sym5`. -/
 inductive Sym5 | Y | O | M | H | X
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym5 :=
+  ⟨Sym5.enumList, fun x => List.mem_of_getElem? (Sym5.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- `OddTower.v:126 metric5`, verbatim (first match wins). -/
 def metric5 : Sym5 → Sym5 → Sym5
@@ -99,6 +103,11 @@ def metric5 : Sym5 → Sym5 → Sym5
   | .O, .Y => .O | .Y, .O => .O
   | .X, .Y => .X | .Y, .X => .X | .X, .H => .O | .H, .X => .M | .X, .O => .H | .O, .X => .M
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- **`metric5` is not associative at `(X, H, O)`, and `M` is absorbing** (confirmed; both are
   table lookups).
   ORACLE: physics/four_fundamental_forces.v : force_is_curvature, gravity_absorbs -/
@@ -106,6 +115,8 @@ theorem metric5_facts :
     metric5 (metric5 .X .H) .O ≠ metric5 .X (metric5 .H .O) ∧
     ∀ s, metric5 .M s = .M ∧ metric5 s .M = .M := by
   decide
+
+end
 
 /-! ## `su3_gauge_field.v` -/
 

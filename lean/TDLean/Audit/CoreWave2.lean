@@ -43,23 +43,19 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.DivisionCore.ten_div_five
 
-/-- info: 'TDLean.Core.DivisionCore.Division.count_eq' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Core.DivisionCore.Division.count_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.DivisionCore.Division.count_eq
 
-/-- info: 'TDLean.Core.DivisionCore.Division.spec' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Core.DivisionCore.Division.spec' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.DivisionCore.Division.spec
 
-/-- info: 'TDLean.Core.DivisionCore.Division.unique' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Core.DivisionCore.Division.unique' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.DivisionCore.Division.unique
 
-/-- info: 'TDLean.Core.DivisionCore.Division.shape_eq' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Core.DivisionCore.Division.shape_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.DivisionCore.Division.shape_eq
 
@@ -80,8 +76,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Division.divide
 
-/-- info: 'TDLean.Core.Division.divide_spec' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Core.Division.divide_spec' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Division.divide_spec
 
@@ -89,8 +84,8 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Division.divide_thirteen_five
 
-/-- info: 'TDLean.Core.Division.thirteen_div_five_agrees' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Core.Division.thirteen_div_five_agrees' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Division.thirteen_div_five_agrees
 

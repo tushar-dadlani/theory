@@ -69,11 +69,11 @@ import TDLean.Geometry.CoqCover5
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Geometry.CoqCover5.tower_L1_not_L0
 
-/-- info: 'TDLean.Geometry.CoqCover5.condWitness_not_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Geometry.CoqCover5.condWitness_not_local' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Geometry.CoqCover5.condWitness_not_local
 
-/-- info: 'TDLean.Geometry.CoqCover5.tower_L2_not_L1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Geometry.CoqCover5.tower_L2_not_L1' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Geometry.CoqCover5.tower_L2_not_L1
 

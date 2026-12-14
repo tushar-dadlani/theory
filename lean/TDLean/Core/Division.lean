@@ -49,7 +49,7 @@ theorem _root_.TDLean.Core.DivisionCore.Division.count_eq {A D : Collection} :
     (c : Division A D) → A.count = c.quotCount * D.count + c.remCount ∧ c.remCount < D.count
   | .under lt => by
     have := removal_count_eq lt; have := count_pos lt.remainder
-    simp only [Division.quotCount, Division.remCount]; omega
+    simp only [Division.quotCount, Division.remCount]; exact ⟨by omega, by omega⟩
   | .exact Q m => by
     have h := count_eq_of_matching m
     simp only [Collection.count] at h
@@ -59,7 +59,7 @@ theorem _root_.TDLean.Core.DivisionCore.Division.count_eq {A D : Collection} :
     have h := count_eq_of_matching m
     have := removal_count_eq lt; have := count_pos lt.remainder
     simp only [Collection.count] at h
-    simp only [Division.quotCount, Division.remCount]; omega
+    simp only [Division.quotCount, Division.remCount]; exact ⟨by omega, by omega⟩
 
 /-- **Every division certificate computes `Nat`'s quotient and remainder.** -/
 theorem _root_.TDLean.Core.DivisionCore.Division.spec {A D : Collection} (c : Division A D) :

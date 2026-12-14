@@ -78,7 +78,11 @@ theorem length_del (a : ℕ) (l : List ℕ) (Hnd : l.Nodup) (Hin : a ∈ l) :
 theorem Esum_zero_ext (f : ℕ → Eis) (l : List ℕ) (H : ∀ x ∈ l, f x = ezero) :
     Esum f l = ezero := by
   rw [Esum_ext f (fun _ => ezero) l H]
-  apply toQA_injective; simp [toQA_Esum, toQA_ezero]
+  induction l with
+  | nil => rfl
+  | cons x l ih =>
+    rw [Esum_cons, ih fun y hy => H y (List.mem_cons_of_mem x hy)]
+    rfl
 
 /-- ORACLE: spectral-theory/CEisensteinNormJ.v : Esum_scale_r. -/
 theorem Esum_scale_r (c : Eis) (f : ℕ → Eis) (l : List ℕ) :
@@ -89,8 +93,11 @@ theorem Esum_scale_r (c : Eis) (f : ℕ → Eis) (l : List ℕ) :
 /-- ORACLE: spectral-theory/CEisensteinNormJ.v : Esum_add. -/
 theorem Esum_add (f g : ℕ → Eis) (l : List ℕ) :
     Esum (fun x => eadd (f x) (g x)) l = eadd (Esum f l) (Esum g l) := by
-  apply toQA_injective
-  simp only [toQA_Esum, toQA_eadd, List.sum_map_add]
+  induction l with
+  | nil => rfl
+  | cons x l ih =>
+    rw [Esum_cons, Esum_cons, Esum_cons, ih]
+    ext <;> simp only [eadd] <;> omega
 
 /-- ORACLE: spectral-theory/CEisensteinNormJ.v : Esum_prod. -/
 theorem Esum_prod (f g : ℕ → Eis) (l1 l2 : List ℕ) :

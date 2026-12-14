@@ -12,7 +12,8 @@ import TDLean.Foundations.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover1.WitnessLemma.fieldEq_lt
 
-/-- info: 'TDLean.Foundations.CoqCover1.WitnessLemma.robinson_in_bridge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Foundations.CoqCover1.WitnessLemma.robinson_in_bridge' depends on axioms:
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover1.WitnessLemma.robinson_in_bridge
 
@@ -28,7 +29,8 @@ import TDLean.Foundations.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover1.WitnessLemma.absorb_fixed
 
-/-- info: 'TDLean.Foundations.CoqCover1.WitnessLemma.cube_self_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Foundations.CoqCover1.WitnessLemma.cube_self_witnesses' depends on axioms:
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover1.WitnessLemma.cube_self_witnesses
 
@@ -72,7 +74,8 @@ import TDLean.Foundations.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover1.WitnessLemma.solver_valid
 
-/-- info: 'TDLean.Foundations.CoqCover1.WitnessLemma.WITNESS_LEMMA_MASTER' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Foundations.CoqCover1.WitnessLemma.WITNESS_LEMMA_MASTER' depends on axioms:
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover1.WitnessLemma.WITNESS_LEMMA_MASTER
 
@@ -104,7 +107,8 @@ import TDLean.Foundations.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover1.StreamReduction.reduce_answer
 
-/-- info: 'TDLean.Foundations.CoqCover1.StreamReduction.observer_descends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Foundations.CoqCover1.StreamReduction.observer_descends' depends on axioms:
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover1.StreamReduction.observer_descends
 

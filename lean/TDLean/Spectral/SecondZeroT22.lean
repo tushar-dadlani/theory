@@ -34,7 +34,7 @@ open TDLean.Spectral.CoherenceSingularity (xir)
 open TDLean.Spectral.IntegrandLip (gint)
 
 /-- ORACLE: spectral-theory/SecondZeroT22.v : pos512. `0 < 512` in `ℕ`. -/
-theorem pos512 : (0 : ℕ) < 512 := by norm_num
+theorem pos512 : (0 : ℕ) < 512 := by decide
 
 /-- ORACLE: spectral-theory/SecondZeroT22.v : h22. `1/256 = 2/512` as reals. -/
 theorem h22 : (((1 / 256 : ℚ)) : ℝ) = 2 / ((512 : ℕ) : ℝ) := by

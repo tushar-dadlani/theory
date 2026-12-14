@@ -176,7 +176,7 @@ on any axioms -/
 #print axioms TDLean.NumberTheory.CoqCover3.Metric.torus_dist_symmetric
 
 /-- info: 'TDLean.NumberTheory.CoqCover3.Metric.torus_dist_zero_iff_equal' depends on axioms:
-[propext, Classical.choice, Quot.sound] -/
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover3.Metric.torus_dist_zero_iff_equal
 

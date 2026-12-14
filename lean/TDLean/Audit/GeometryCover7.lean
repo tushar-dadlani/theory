@@ -21,11 +21,13 @@ import TDLean.Geometry.CoqCover7
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Geometry.CoqCover7.PS.pyth_c_is_gauss_norm
 
-/-- info: 'TDLean.Geometry.CoqCover7.PS.thirteen_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Geometry.CoqCover7.PS.thirteen_irreducible' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Geometry.CoqCover7.PS.thirteen_irreducible
 
-/-- info: 'TDLean.Geometry.CoqCover7.PS.infer_all_from_two_counts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Geometry.CoqCover7.PS.infer_all_from_two_counts' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Geometry.CoqCover7.PS.infer_all_from_two_counts
 

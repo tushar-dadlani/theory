@@ -16,7 +16,7 @@ import TDLean.Millennium.CoqCover3
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.CoqCover3.kappa_facts
 
-/-- info: 'TDLean.Millennium.CoqCover3.level_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Millennium.CoqCover3.level_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.CoqCover3.level_table
 
@@ -28,7 +28,7 @@ import TDLean.Millennium.CoqCover3
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.CoqCover3.ns_collapse_inevitable
 
-/-- info: 'TDLean.Millennium.CoqCover3.seven_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Millennium.CoqCover3.seven_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.CoqCover3.seven_table
 

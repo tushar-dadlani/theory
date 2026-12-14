@@ -32,7 +32,7 @@ import TDLean.Millennium.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.CoqCover2.ym_massgap_independent
 
-/-- info: 'TDLean.Millennium.CoqCover2.spectralRegion_facts' depends on axioms: [Classical.choice] -/
+/-- info: 'TDLean.Millennium.CoqCover2.spectralRegion_facts' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.CoqCover2.spectralRegion_facts
 

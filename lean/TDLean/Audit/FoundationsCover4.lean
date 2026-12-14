@@ -84,7 +84,8 @@ import TDLean.Foundations.CoqCover4
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover4.SetWitnessing.nothing_table
 
-/-- info: 'TDLean.Foundations.CoqCover4.SetWitnessing.extend_strictly_deeper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Foundations.CoqCover4.SetWitnessing.extend_strictly_deeper' depends on axioms:
+[propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover4.SetWitnessing.extend_strictly_deeper
 
@@ -92,7 +93,7 @@ import TDLean.Foundations.CoqCover4
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover4.SetWitnessing.mod6_facts
 
-/-- info: 'TDLean.Foundations.CoqCover4.SetWitnessing.fermat_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Foundations.CoqCover4.SetWitnessing.fermat_odd' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover4.SetWitnessing.fermat_odd
 
@@ -104,7 +105,7 @@ import TDLean.Foundations.CoqCover4
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover4.SetWitnessing.fermat_is_resonant_of_pos
 
-/-- info: 'TDLean.Foundations.CoqCover4.SetWitnessing.orders' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Foundations.CoqCover4.SetWitnessing.orders' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover4.SetWitnessing.orders
 

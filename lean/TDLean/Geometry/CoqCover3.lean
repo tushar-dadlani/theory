@@ -87,7 +87,15 @@ theorem gap_sq_symmetric (a b : ℕ) : posGapSq a b = posGapSq b a := by
 /-- ORACLE: geometry-metric/InverseDistance.v : gap_sq_zero_iff_equal -/
 theorem gap_sq_zero_iff_equal (a b : ℕ) : posGapSq a b = 0 ↔ a = b := by
   unfold posGapSq
-  split <;> rw [mul_self_eq_zero] <;> omega
+  by_cases hab : a ≤ b
+  · rw [if_pos hab]
+    constructor
+    · intro h; rcases Nat.mul_eq_zero.1 h with h | h <;> omega
+    · intro h; rw [h, Nat.sub_self, Nat.mul_zero]
+  · rw [if_neg hab]
+    constructor
+    · intro h; rcases Nat.mul_eq_zero.1 h with h | h <;> omega
+    · intro h; rw [h, Nat.sub_self, Nat.mul_zero]
 
 theorem diffSq_eq (i : ℕ) : diffSq i = 4 * i + 1 := by
   unfold diffSq encodeN encodeI

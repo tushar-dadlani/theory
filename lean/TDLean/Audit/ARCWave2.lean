@@ -499,8 +499,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.AIMO.even_gap_iff
 
-/-- info: 'TDLean.ARC.AIMO.bitLength_eq_log' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.ARC.AIMO.bitLength_eq_log' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.ARC.AIMO.bitLength_eq_log
 

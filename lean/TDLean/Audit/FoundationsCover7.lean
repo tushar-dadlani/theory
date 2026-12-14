@@ -124,7 +124,8 @@ import TDLean.Foundations.CoqCover7
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover7.PRACTICE_IS_THE_PATH
 
-/-- info: 'TDLean.Foundations.CoqCover7.EVERYONE_TOUCHES_NONE_HOLDS' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Foundations.CoqCover7.EVERYONE_TOUCHES_NONE_HOLDS' does not depend on any axioms
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Foundations.CoqCover7.EVERYONE_TOUCHES_NONE_HOLDS
 

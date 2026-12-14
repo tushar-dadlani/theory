@@ -33,7 +33,7 @@ import TDLean.NumberTheory.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.AFC.attractor_total
 
-/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.attractor_no_inverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.attractor_no_inverse' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.AFC.attractor_no_inverse
 
@@ -89,27 +89,30 @@ import TDLean.NumberTheory.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.AFC.stable_mul_closed
 
-/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_not_even' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_not_even' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_not_even
 
-/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_not_div3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_not_div3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_not_div3
 
-/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_odd' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_odd
 
-/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_not_A0' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_not_A0' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.AFC.prime_gt3_not_A0
 
-/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.AFC_I' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.AFC_I' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.AFC.AFC_I
 
-/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.product_of_primes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.product_of_primes' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.AFC.product_of_primes
 
@@ -121,11 +124,12 @@ import TDLean.NumberTheory.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.AFC.three_not_stable
 
-/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.stable_no_even_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.stable_no_even_factor' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.AFC.stable_no_even_factor
 
-/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.stable_no_3_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.stable_no_3_factor' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.AFC.stable_no_3_factor
 
@@ -133,7 +137,8 @@ import TDLean.NumberTheory.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.AFC.stable_pow
 
-/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.stable_prime_factor_gt3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.CoqCover2.AFC.stable_prime_factor_gt3' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.AFC.stable_prime_factor_gt3
 
@@ -333,7 +338,8 @@ import TDLean.NumberTheory.CoqCover2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.QInt.q_union_complement
 
-/-- info: 'TDLean.NumberTheory.CoqCover2.QInt.q_inter_complement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.CoqCover2.QInt.q_inter_complement' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover2.QInt.q_inter_complement
 

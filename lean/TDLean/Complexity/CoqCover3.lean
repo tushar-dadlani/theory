@@ -24,6 +24,7 @@ import Mathlib.Data.Rat.Defs
 import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
+import TDLean.Core.NatLogSqrt
 
 namespace TDLean.Complexity.CoqCover3
 
@@ -126,9 +127,9 @@ theorem paperProof_all :
     (∀ a b, verifyFactoring (a * b) a b = true) ∧
     (∃ n a1 b1 a2 b2 : ℕ, a1 * b1 = n ∧ a2 * b2 = n ∧ a1 ≠ a2 ∧
       verifyFactoring n a1 b1 = true ∧ verifyFactoring n a2 b2 = true) := by
-  refine ⟨fun n => beq_self_eq_true n, fun _ => rfl,
-    fun n => ⟨rfl, beq_self_eq_true n, rfl, rfl⟩, fun _ _ => one_dvd _, fun n _ => Nat.div_one n,
-    fun _ => rfl, ⟨rfl, rfl, by decide, rfl⟩, fun _ _ => beq_self_eq_true _,
+  refine ⟨fun n => beq_iff_eq.2 rfl, fun _ => rfl,
+    fun n => ⟨rfl, beq_iff_eq.2 rfl, rfl, rfl⟩, fun _ _ => one_dvd _, fun n _ => Nat.div_one n,
+    fun _ => rfl, ⟨rfl, rfl, by decide, rfl⟩, fun _ _ => beq_iff_eq.2 rfl,
     ⟨12, 3, 4, 2, 6, rfl, rfl, by decide, rfl, rfl⟩⟩
 
 /-! ### `PvsNP.v` -/
@@ -224,7 +225,7 @@ theorem triadicComplexity_all :
     ⟨2, by decide⟩, ⟨2, by decide⟩, fun n => show n * n + 1 * 1 = 1 * 1 + n * n from Nat.add_comm _ _,
     fun _ => rfl, ⟨1, 4, by decide, by
       show Nat.sqrt (1 * 1) < Nat.sqrt (2 * 2)
-      rw [Nat.sqrt_eq, Nat.sqrt_eq]; decide⟩,
+      rw [TDLean.Core.NatLogSqrt.sqrt_eq, TDLean.Core.NatLogSqrt.sqrt_eq]; decide⟩,
     ⟨fun h => absurd (h 2).1 (by decide), fun h => absurd (h 2).2.1 (by decide)⟩, hu, hb,
     ⟨⟨algoA, algoB, hc, 2, by decide⟩, hu, hb⟩⟩
 

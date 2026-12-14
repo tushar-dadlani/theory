@@ -52,7 +52,8 @@ theorem hp_facts (n : ℕ) :
 /-- ORACLE: 06-synthesis/HardProblems.v : hp_observer_unique -/
 theorem hp_observer_unique (n : ℕ) :
     ∃! obs, obs < n + 1 ∧ ∀ m, m < n + 1 → obs ≤ m :=
-  Tower.observer_exists_unique (· < n + 1) ⟨0, by omega⟩
+  ⟨0, ⟨Nat.succ_pos n, fun m _ => Nat.zero_le m⟩,
+    fun _ hy => Nat.eq_zero_of_le_zero (hy.2 0 (Nat.succ_pos n))⟩
 
 /-- `dual s = 1 - s`: an involution with unique fixed point `1/2` that swaps the halves
   (`Cores.affine_involutive`, `affine_fixed_iff` at `c = 1`).

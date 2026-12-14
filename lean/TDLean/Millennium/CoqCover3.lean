@@ -32,6 +32,7 @@ import TDLean.Millennium.OctonionTable
 import TDLean.Millennium.TriadicMetric
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import TDLean.Core.ListDecide
 
 namespace TDLean.Millennium.CoqCover3
 
@@ -107,6 +108,9 @@ theorem kappa_facts :
 /-- `ObstructionClassification.v : ObstructionLevel`. -/
 inductive ObstructionLevel | posLevel | exactValue | knownTheorem | infiniteDiscrete
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum ObstructionLevel :=
+  ⟨ObstructionLevel.enumList, fun x => List.mem_of_getElem? (ObstructionLevel.enumList_getElem?_ctorIdx_eq x)⟩
 
 open ObstructionLevel
 
@@ -128,6 +132,11 @@ def expectedAxiomCount : ObstructionLevel → ℕ
   | knownTheorem => 1
   | infiniteDiscrete => 3
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- The order of the four hand-named levels, and monotonicity of the hand-assigned "axiom
   counts" along it: a finite table.
   ORACLE: millennium-problems/ObstructionClassification.v : positivity_lt_exact exact_lt_infinite positivity_lt_infinite axiom_count_monotone -/
@@ -137,6 +146,8 @@ theorem level_table :
     (levelLeq posLevel infiniteDiscrete ∧ posLevel ≠ infiniteDiscrete) ∧
     (∀ l₁ l₂, levelLeq l₁ l₂ = true → l₁ ≠ l₂ → expectedAxiomCount l₁ ≤ expectedAxiomCount l₂) := by
   decide
+
+end
 
 /-! ### `ObstructionAudit.v` -/
 
@@ -175,6 +186,9 @@ theorem ns_collapse_inevitable : ∀ t : ℝ, 0 ≤ t → t < t + 1 := fun t _ =
 /-- `SevenMillennium.v : MillenniumProblem` (seven labels). -/
 inductive MP | yangMills | riemann | navierStokes | poincare | pvsNP | hodge | bsd
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum MP :=
+  ⟨MP.enumList, fun x => List.mem_of_getElem? (MP.enumList_getElem?_ctorIdx_eq x)⟩
 
 open MP
 
@@ -227,6 +241,11 @@ def compose : MP → MP → MP
 /-- `SevenMillennium.v : in_role` over the literal list of the seven labels. -/
 def allMP : List MP := [yangMills, riemann, navierStokes, poincare, pvsNP, hodge, bsd]
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- **A table of labels.** Every result of `SevenMillennium.v` is a lookup in hand-written
   functions on a seven-constructor type: "Poincaré resolves to Yang–Mills", "Riemann ∘ Riemann =
   Yang–Mills", "solving a domain problem gives a codomain one" etc. are entries of
@@ -253,6 +272,8 @@ theorem seven_table :
     (∀ d, role d = .domain → ∃ c, role c = .codomain ∧ compose poincare d = c) ∧
     (∀ c, role c = .codomain → ∃ d, role d = .domain ∧ compose poincare c = d) := by
   decide
+
+end
 
 /-! ### `OctonionMillennium.v` (on `OctonionTable.octMulRocq`, `eᵢ ↦ i`) -/
 

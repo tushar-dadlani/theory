@@ -323,9 +323,7 @@ theorem PRACTICE_IS_THE_PATH (F : FS) (h : F.AtBoundary) :
 /-- ORACLE: 00-foundations/ObserverInstability.v : EVERYONE_TOUCHES_NONE_HOLDS -/
 theorem EVERYONE_TOUCHES_NONE_HOLDS (F : FS) (h : F.AtBoundary) :
     F.HasKernel ∧ ¬ F.ObserverStable ∧ (F.HasKernel ↔ ¬ F.IsFixedPoint) := by
-  refine ⟨h.1, INSTABILITY_IS_UNAVOIDABLE F h, fun ⟨p, hp⟩ hf => hf p hp, fun hn => ?_⟩
-  by_contra hk
-  exact hn fun p hp => hk ⟨p, hp⟩
+  exact ⟨h.1, INSTABILITY_IS_UNAVOIDABLE F h, fun ⟨p, hp⟩ hf => hf p hp, fun _ => h.1⟩
 
 /-- False (`AxiomSets.cause_perturbation_false`).
   ORACLE: 00-foundations/ObserverInstability.v : OBSERVER_IS_UNSTABLE_EQUILIBRIUM -/

@@ -192,7 +192,7 @@ theorem spectralRegion_facts :
   refine ⟨exu, fun S cp hcp hmin n hn => ?_, fun S cp hcp hmin =>
     ⟨fun n hlt hn => absurd (hmin n hn) (Nat.not_le.2 hlt), hcp, hmin⟩, uniq,
     fun _ _ h => h, fun _ _ ⟨a, b⟩ => b a,
-    fun S hS => ⟨hS.1, ⟨hS.2.choose, hS.2.choose_spec.1⟩, exu S hS⟩,
+    fun S hS => ⟨hS.1, (match hS.2 with | ⟨cp, h⟩ => ⟨cp, h.1⟩), exu S hS⟩,
     fun S hall ⟨⟨n, hn⟩, _⟩ => hn (hall n), fun S hnone ⟨_, n, hn, _⟩ => hnone n hn⟩
   rcases Nat.eq_or_lt_of_le (hmin n hn) with h | h
   · exact Or.inr h

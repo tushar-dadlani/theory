@@ -35,11 +35,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Cascade.Descends.trans
 
-/-- info: 'TDLean.Cascade.coherent_descends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Cascade.coherent_descends' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Cascade.coherent_descends
 
-/-- info: 'TDLean.Cascade.cascade_upward' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Cascade.cascade_upward' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Cascade.cascade_upward
 
@@ -47,7 +47,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Cascade.cascade_root
 
-/-- info: 'TDLean.Cascade.broken_iff_orphan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Cascade.broken_iff_orphan' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Cascade.broken_iff_orphan
 
@@ -75,7 +75,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Cascade.depletion_not_obs_invariant
 
-/-- info: 'TDLean.Cascade.scaling_preserves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Cascade.scaling_preserves' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Cascade.scaling_preserves
 

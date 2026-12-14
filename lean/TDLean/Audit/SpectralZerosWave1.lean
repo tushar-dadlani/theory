@@ -20,8 +20,7 @@ import TDLean.Spectral.ZfunSigns
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Spectral.FirstZeroT16.pos768' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Spectral.FirstZeroT16.pos768' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.FirstZeroT16.pos768
 
@@ -45,8 +44,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.FirstZeroT16.xir_16_neg
 
-/-- info: 'TDLean.Spectral.SecondZeroT22.pos512' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Spectral.SecondZeroT22.pos512' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.SecondZeroT22.pos512
 
@@ -65,8 +63,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.SecondZeroT22.xir_22_pos
 
-/-- info: 'TDLean.Spectral.ThirdZeroT26.pos1024' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Spectral.ThirdZeroT26.pos1024' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.ThirdZeroT26.pos1024
 

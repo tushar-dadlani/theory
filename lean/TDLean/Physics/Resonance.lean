@@ -172,6 +172,7 @@ theorem separatrix_times {p q : ℕ} (hp : 2 ≤ p) (hq : 2 ≤ q) (hco : Nat.Co
   ORBITAL_RESONANCE_STRUCTURE -/
 theorem godel_point_facts {p q : ℕ} (hp : 2 ≤ p) (hq : 2 ≤ q) :
     1 % p = 1 ∧ 1 % q = 1 ∧ 1 < p * q :=
-  ⟨Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega), by nlinarith⟩
+  ⟨Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega),
+    Nat.lt_of_lt_of_le (by decide : 1 < 2 * 2) (Nat.mul_le_mul hp hq)⟩
 
 end TDLean.Physics.Resonance

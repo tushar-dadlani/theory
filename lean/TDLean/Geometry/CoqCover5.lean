@@ -208,16 +208,14 @@ theorem condWitness_not_local : ¬ Local condWitness := by
   rintro ⟨f, σ, h⟩
   let A : Grid := fun r c => if r = 0 ∧ c = 0 then 1 else 0
   have hA : ∀ r c, A r c = 0 ∨ A r c = 1 := by
-    intro r c; simp only [A]; split <;> simp
-  have hz : f 0 = 5 := by
-    have := h (fun _ _ => 0) 0 0
-    simpa [condWitness, conditional, pointwise] using this.symm
-  have h00 : f (A (σ 0 0).1 (σ 0 0).2) = 1 := by
-    have := h A 0 0
-    simpa [condWitness, conditional, identityTransform, A] using this.symm
-  have h10 : f (A (σ 1 0).1 (σ 1 0).2) = 0 := by
-    have := h A 1 0
-    simpa [condWitness, conditional, identityTransform, A] using this.symm
+    intro r c
+    show (if r = 0 ∧ c = 0 then 1 else 0) = 0 ∨ (if r = 0 ∧ c = 0 then 1 else 0) = 1
+    split
+    · exact Or.inr rfl
+    · exact Or.inl rfl
+  have hz : f 0 = 5 := (h (fun _ _ => 0) 0 0).symm
+  have h00 : f (A (σ 0 0).1 (σ 0 0).2) = 1 := (h A 0 0).symm
+  have h10 : f (A (σ 1 0).1 (σ 1 0).2) = 0 := (h A 1 0).symm
   have h1 : f 1 = 1 := by
     rcases hA (σ 0 0).1 (σ 0 0).2 with e | e <;> rw [e] at h00
     · rw [hz] at h00; exact absurd h00 (by decide)

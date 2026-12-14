@@ -28,6 +28,7 @@ import Mathlib.Data.Int.Order.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.DeriveFintype
+import TDLean.Core.ListDecide
 
 namespace TDLean.Experiments.PLDDT
 
@@ -38,6 +39,9 @@ inductive AminoAcid
   | Ala | Arg | Asn | Asp | Cys | Gln | Glu | Gly | His | Ile
   | Leu | Lys | Met | Phe | Pro | Ser | Thr | Trp | Tyr | Val
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum AminoAcid :=
+  ⟨AminoAcid.enumList, fun x => List.mem_of_getElem? (AminoAcid.enumList_getElem?_ctorIdx_eq x)⟩
 
 open AminoAcid
 
@@ -58,11 +62,21 @@ theorem kd_facts :
     kd Ile = 4500 ∧ kd Arg = -4500 ∧ (∀ a, kd a ≤ kd Ile) ∧ (∀ a, kd Arg ≤ kd a) := by
   decide
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- **Ile is the unique maximum and Arg the unique minimum** (strengthened: Rocq's comment
   says "unique", its theorems say only "maximum"/"minimum").
   ORACLE: experiments/plddt_spectral/coq/AminoAcid.v : kd_max_is_Ile, kd_min_is_Arg -/
 theorem kd_extremes_unique : (∀ a, kd a = 4500 → a = Ile) ∧ (∀ a, kd a = -4500 → a = Arg) := by
   decide
+
+private theorem kd_bound : ∀ a, -4500 ≤ kd a ∧ kd a ≤ 4500 := by
+  decide
+
+end
 
 /-- `AminoAcid.v:94 hydro_at`. -/
 def hydroAt (s : List AminoAcid) (i : ℕ) : ℤ := (s.map kd).getD i 0
@@ -76,8 +90,8 @@ theorem hydroAt_bounded (s : List AminoAcid) (i : ℕ) :
   unfold hydroAt
   rw [List.getD_eq_getElem?_getD, List.getElem?_map]
   cases s[i]? with
-  | none => simp
-  | some a => simpa using kd_facts.2.1 a
+  | none => exact ⟨by decide, by decide⟩
+  | some a => exact kd_bound a
 
 /-! ## `Spectral.v` -/
 

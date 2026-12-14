@@ -55,8 +55,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover4.sq_dvd_sq
 
-/-- info: 'TDLean.NumberTheory.CoqCover4.sqrt_sq' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.NumberTheory.CoqCover4.sqrt_sq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover4.sqrt_sq
 
@@ -69,7 +68,7 @@ Quot.sound] -/
 #print axioms TDLean.NumberTheory.CoqCover4.other_factor
 
 /-- info: 'TDLean.NumberTheory.CoqCover4.sqrt_3step_correct_false' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.NumberTheory.CoqCover4.sqrt_3step_correct_false
 

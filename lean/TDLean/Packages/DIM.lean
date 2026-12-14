@@ -193,16 +193,16 @@ theorem cas_has_preimage {Data Hash : Type} (H : Data → Hash) (InCAS : Hash �
 theorem caps_never_grow {α : Type} (caps : List (Set α)) (h : caps.IsChain (fun a b => b ⊆ a)) :
     ∀ x ∈ caps, x ⊆ caps.headD ∅ := by
   induction caps with
-  | nil => simp
+  | nil => intro x hx; cases hx
   | cons a l ih =>
     intro x hx
     rcases List.mem_cons.1 hx with rfl | hx
-    · exact le_rfl
+    · exact fun _ hy => hy
     · cases l with
-      | nil => simp at hx
+      | nil => cases hx
       | cons b l =>
         rw [List.isChain_cons_cons] at h
-        exact (ih h.2 x hx).trans h.1
+        exact fun _ hy => h.1 (ih h.2 x hx hy)
 
 /-- A chain of strictly decreasing depths has length at most `head + 1`.
   ORACLE: packages/DIM/dim_complexity.v : chain_length_bounded;

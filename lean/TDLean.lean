@@ -3670,6 +3670,9 @@ import TDLean.Spectral.FirstZeroChk16S23
 import TDLean.Spectral.FirstZeroChk16Full
 import TDLean.Spectral.XiCountData50
 
+-- Choice-free Nat.log / Nat.sqrt (Core.NatLogSqrt)
+import TDLean.Core.NatLogSqrt
+
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
 import TDLean.Audit.SpectralWave19
@@ -6234,3 +6237,4 @@ import TDLean.Audit.GeometryCover9
 import TDLean.Audit.GeometryCover10
 import TDLean.Audit.BSDCubeIndex
 import TDLean.Audit.GeometryCover11
+import TDLean.Audit.ConstructiveNatLogSqrt

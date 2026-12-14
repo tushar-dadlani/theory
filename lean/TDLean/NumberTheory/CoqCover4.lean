@@ -13,6 +13,7 @@
   are phase-tag manipulations with no cryptographic content (see the write-up).
 -/
 import TDLean.NumberTheory.TrialDivision
+import TDLean.Core.NatLogSqrt
 
 namespace TDLean.NumberTheory.CoqCover4
 
@@ -80,7 +81,7 @@ theorem sq_dvd_sq (p n : ℕ) (h : p ∣ n) : (p * p) ∣ (n * n) := mul_dvd_mul
 /-- `√(p²) = p` (perfect-square detection / integer square root).
     ORACLE: crypto/triadic_sqrt_factor.v : perfect_square_correct sqrt_perfect_square -/
 theorem sqrt_sq (p : ℕ) : Nat.sqrt (p * p) = p := by
-  rw [← Nat.pow_two]; exact Nat.sqrt_eq' p
+  exact TDLean.Core.NatLogSqrt.sqrt_eq p
 
 /-- `(p q)² / q² = p²` for `q > 0`.
     ORACLE: crypto/triadic_sqrt_factor.v : square_factor_identity -/
@@ -115,10 +116,11 @@ theorem sqrt_3step_correct_false :
     ¬ (∀ n p q : ℕ, n = p * q → 1 < p → 1 < q → p ≤ q →
         (sqrtFactor3 n).1 * (sqrtFactor3 n).2 = n) := by
   intro h
-  have hs : Nat.sqrt 27 = 5 := (Nat.eq_sqrt.2 ⟨by norm_num, by norm_num⟩).symm
-  have := h 27 3 9 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  simp only [sqrtFactor3] at this
-  norm_num [hs] at this
+  have hs : Nat.sqrt 27 = 5 := TDLean.Core.NatLogSqrt.eq_sqrt_of (by decide) (by decide)
+  have := h 27 3 9 rfl (by decide) (by decide) (by decide)
+  have e : sqrtFactor3 27 = (Nat.sqrt 27, 27 / Nat.sqrt 27) := rfl
+  rw [e, hs] at this
+  exact absurd this (by decide)
 
 /-! ### The triadic phase monoid {F, I, N} (N·N = I) -/
 

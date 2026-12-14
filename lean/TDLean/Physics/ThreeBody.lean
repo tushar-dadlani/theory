@@ -32,10 +32,16 @@
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import TDLean.Packages.GHS
+import TDLean.Core.ListDecide
 
 namespace TDLean.Physics.ThreeBody
 
 open TDLean.Packages.GHS (Sym7 compose7)
+
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym7 :=
+  ⟨TDLean.Packages.GHS.Sym7.enumList, fun x =>
+    List.mem_of_getElem? (TDLean.Packages.GHS.Sym7.enumList_getElem?_ctorIdx_eq x)⟩
 
 /-- `TriadicThreeBody.v:67 compose`, verbatim (first match wins; F absorbs first). -/
 def compose : Sym7 → Sym7 → Sym7
@@ -76,11 +82,18 @@ theorem compose_ne_compose7 :
     compose .Map .Fin = .Fin ∧ compose7 .Map .Fin = .Fout ∧
     compose .Map .Fout = .Fout ∧ compose7 .Map .Fout = .Fin := by decide
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- ... and those are the only two differences.
   ORACLE: physics/TriadicThreeBody.v : compose -/
 theorem compose_eq_compose7_off :
     ∀ a b : Sym7, (a, b) ≠ (.Map, .Fin) → (a, b) ≠ (.Map, .Fout) → compose a b = compose7 a b := by
   decide
+
+end
 
 /-- **`compose` is not associative**: `(Map ∘ I_in) ∘ I_in = I_in` but
   `Map ∘ (I_in ∘ I_in) = I_out`.
@@ -111,12 +124,19 @@ def systemStability (a b c : Sym7) : Stability :=
   | _, _, .Resonant => .Resonant
   | _, _, _ => .Transient
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- **No system is ever classified `Resonant`**: `stabilityOf` never returns it, so the
   resonance branches of `system_stability` are dead. "Resonance" lives only in the separate
   predicate `is_resonance`.
   ORACLE: physics/TriadicThreeBody.v : gauge_invariant_stability, two_N_bodies_resonate -/
 theorem system_stability_ne_resonant (a b c : Sym7) : systemStability a b c ≠ .Resonant := by
   revert a b c; decide
+
+end
 
 /-- `TriadicThreeBody.v:201 field_classify_body`. -/
 def classify (n : ℕ) : Sym7 :=

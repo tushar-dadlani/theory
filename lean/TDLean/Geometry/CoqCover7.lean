@@ -52,8 +52,9 @@ theorem hypotenuse_uniquely_determined (h : ℕ) (hh : 3 * 3 + 4 * 4 = h * h) : 
 theorem pyth_c_is_gauss_norm (m n : ℕ) : pythC m n = gaussNormSq m n := rfl
 
 theorem thirteen_irreducible (a b : ℕ) (h : 13 = a * b) : a = 1 ∨ b = 1 := by
-  have hp : Nat.Prime 13 := by norm_num
-  rcases (Nat.dvd_prime hp).1 ⟨b, h⟩ with ha | ha
+  have hd : a ∣ 13 := ⟨b, h⟩
+  have key : ∀ a, a < 14 → a ∣ 13 → a = 1 ∨ a = 13 := by decide
+  rcases key a (Nat.lt_succ_of_le (Nat.le_of_dvd (by decide) hd)) hd with ha | ha
   · exact Or.inl ha
   · subst ha; right; omega
 

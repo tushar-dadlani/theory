@@ -109,13 +109,12 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.MassGap.mu_energy
 
-/-- info: 'TDLean.Spectral.MassGap.excite_perm_weights' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Spectral.MassGap.excite_perm_weights' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.MassGap.excite_perm_weights
 
-/-- info: 'TDLean.Spectral.MassGap.has_mass_gap_excite_iff' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Spectral.MassGap.has_mass_gap_excite_iff' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.MassGap.has_mass_gap_excite_iff
 

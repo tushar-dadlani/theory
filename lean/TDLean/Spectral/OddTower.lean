@@ -48,6 +48,7 @@ import Mathlib.Data.ZMod.Defs
 import Mathlib.Data.Nat.Init
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import TDLean.Core.ListDecide
 
 namespace TDLean.Spectral.OddTower
 
@@ -200,6 +201,9 @@ theorem level5_streams : pow2 5 - 1 = 31 := rfl
 inductive Sym7 : Type
   | S7_I_in | S7_N_in | S7_F_in | S7_Map | S7_I_out | S7_N_out | S7_F_out
   deriving DecidableEq, Fintype
+-- choice-free enumeration for `decide` (TDLean.Core.ListDecide)
+private instance : TDLean.Core.ListDecide.Enum Sym7 :=
+  ⟨Sym7.enumList, fun x => List.mem_of_getElem? (Sym7.enumList_getElem?_ctorIdx_eq x)⟩
 
 open Sym7
 
@@ -259,9 +263,16 @@ theorem formal7_map_not_involutive :
 /-- **Finding.** `I_in` is not an identity of `formal7`: `I_in·N_in = I_in`. -/
 theorem formal7_I_in_not_identity : formal7 S7_I_in S7_N_in = S7_I_in := rfl
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- **Finding.** `formal7` is not associative. -/
 theorem formal7_not_assoc :
     ¬ ∀ a b c : Sym7, formal7 (formal7 a b) c = formal7 a (formal7 b c) := by decide
+
+end
 
 /-- **Finding.** `formal7` is not commutative. -/
 theorem formal7_not_comm : ¬ ∀ a b : Sym7, formal7 a b = formal7 b a := by decide
@@ -325,7 +336,7 @@ theorem gap2_roundtrip (r : ℕ) : halfstep_rank (halfstep_encode r 0) = r := by
 /-- The full round trip: for `i < 2`, rank and info recover `(r, i)`. -/
 theorem halfstep_roundtrip (r i : ℕ) (hi : i < 2) :
     halfstep_rank (halfstep_encode r i) = r ∧ halfstep_info (halfstep_encode r i) = i := by
-  unfold halfstep_rank halfstep_info halfstep_encode; omega
+  unfold halfstep_rank halfstep_info halfstep_encode; exact ⟨by omega, by omega⟩
 
 /-- `halfstep_encode` is the bijection `ℕ × Fin 2 ≃ ℕ`, inverse `(n / 2, n % 2)`. -/
 def halfstepEquiv : ℕ × Fin 2 ≃ ℕ where

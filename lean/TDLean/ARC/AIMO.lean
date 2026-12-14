@@ -27,6 +27,7 @@ import Mathlib.Data.Nat.Dist
 import Mathlib.Data.Nat.Size
 import Mathlib.Data.Nat.Log
 import Mathlib.Tactic.Ring
+import TDLean.Core.NatLogSqrt
 
 namespace TDLean.ARC.AIMO
 
@@ -125,12 +126,12 @@ def bitLength (n : ℕ) : ℕ := bitLengthF n n
 
 /-- ORACLE: arc-agi/aimo3_roundtrip.v -- auxiliary to this port -/
 theorem bitLengthF_eq : ∀ f n : ℕ, n ≤ f → bitLengthF f n = Nat.log 2 (n + 1)
-  | 0, 0, _ => by simp [bitLengthF]
+  | 0, 0, _ => by rw [bitLengthF, TDLean.Core.NatLogSqrt.log_one_right]
   | 0, _ + 1, h => absurd h (by omega)
-  | _ + 1, 0, _ => by simp [bitLengthF]
+  | _ + 1, 0, _ => by rw [bitLengthF, TDLean.Core.NatLogSqrt.log_one_right]
   | f + 1, n + 1, h => by
       rw [bitLengthF, bitLengthF_eq f (n / 2) (by omega),
-        Nat.log_of_one_lt_of_le (by decide : 1 < 2) (by omega : 2 ≤ n + 1 + 1)]
+        TDLean.Core.NatLogSqrt.log_of_one_lt_of_le (by decide : 1 < 2) (by omega : 2 ≤ n + 1 + 1)]
       have : (n + 1 + 1) / 2 = n / 2 + 1 := by omega
       rw [this]; ring
 

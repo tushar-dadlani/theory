@@ -28,8 +28,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.CEisensteinBinomial.binom_thm
 
-/-- info: 'TDLean.Spectral.CEisensteinBinomial.prime_dvd_binom' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Spectral.CEisensteinBinomial.prime_dvd_binom' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.CEisensteinBinomial.prime_dvd_binom
 

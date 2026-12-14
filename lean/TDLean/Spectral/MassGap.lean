@@ -130,15 +130,14 @@ theorem excite_ge_seven (n : ℕ) (h : 7 ≤ n) : excite n = 1 := by
 modes of `𝔽₂³`. -/
 theorem excite_perm_weights :
     ((List.range 7).map excite).Perm ((allP.filter (· ≠ zero3)).map weight) := by
-  decide
+  show [1, 1, 1, 2, 2, 2, 3].Perm [1, 1, 2, 1, 2, 2, 3]
+  exact List.Perm.cons 1 (List.Perm.cons 1 (List.Perm.swap 2 1 [2, 2, 3]))
 
 /-- The exact content of `cube_mass_gap`: `1` is the only `κ` with `has_mass_gap excite κ`. -/
 theorem has_mass_gap_excite_iff (κ : ℕ) : has_mass_gap excite κ ↔ κ = 1 := by
   constructor
   · rintro ⟨h0, h⟩
-    have := h 0
-    simp [excite] at this
-    omega
+    exact Nat.le_antisymm (h 0) h0
   · rintro rfl; exact cube_mass_gap
 
 /-- The honest "mass gap" of the cube: every non-zero mode has weight `≥ 1`, attained. -/

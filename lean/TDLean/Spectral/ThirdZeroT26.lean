@@ -32,7 +32,7 @@ open TDLean.Spectral.CoherenceSingularity (xir)
 open TDLean.Spectral.IntegrandLip (gint)
 
 /-- ORACLE: spectral-theory/ThirdZeroT26.v : pos1024. `0 < 1024` in `ℕ`. -/
-theorem pos1024 : (0 : ℕ) < 1024 := by norm_num
+theorem pos1024 : (0 : ℕ) < 1024 := by decide
 
 /-- ORACLE: spectral-theory/ThirdZeroT26.v : h26. `1/512 = 2/1024` as reals. -/
 theorem h26 : (((1 / 512 : ℚ)) : ℝ) = 2 / ((1024 : ℕ) : ℝ) := by

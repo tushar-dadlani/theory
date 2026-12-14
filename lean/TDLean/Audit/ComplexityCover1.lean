@@ -68,7 +68,8 @@ import TDLean.Complexity.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.CoqCover1.encode_positions_distinct
 
-/-- info: 'TDLean.Complexity.CoqCover1.distinct_vars_clause_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Complexity.CoqCover1.distinct_vars_clause_satisfiable' depends on axioms:
+[propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.CoqCover1.distinct_vars_clause_satisfiable
 
@@ -76,19 +77,20 @@ import TDLean.Complexity.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.CoqCover1.score_lives_on_0deg
 
-/-- info: 'TDLean.Complexity.CoqCover1.sat_3SAT_polynomial_on_0deg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Complexity.CoqCover1.sat_3SAT_polynomial_on_0deg' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.CoqCover1.sat_3SAT_polynomial_on_0deg
 
-/-- info: 'TDLean.Complexity.CoqCover1.clauseResolves_I_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Complexity.CoqCover1.clauseResolves_I_left' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.CoqCover1.clauseResolves_I_left
 
-/-- info: 'TDLean.Complexity.CoqCover1.clauseResolution' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Complexity.CoqCover1.clauseResolution' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.CoqCover1.clauseResolution
 
-/-- info: 'TDLean.Complexity.CoqCover1.pvsnp3sat_table' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Complexity.CoqCover1.pvsnp3sat_table' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.CoqCover1.pvsnp3sat_table
 
@@ -120,6 +122,7 @@ import TDLean.Complexity.CoqCover1
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.CoqCover1.obstruction_prevents_completeness
 
-/-- info: 'TDLean.Complexity.CoqCover1.PvsNP_3SAT_MASTER' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Complexity.CoqCover1.PvsNP_3SAT_MASTER' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.CoqCover1.PvsNP_3SAT_MASTER

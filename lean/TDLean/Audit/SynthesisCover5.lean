@@ -12,7 +12,8 @@ import TDLean.Synthesis.CoqCover5
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.CoqCover5.HardProblems.hp_facts
 
-/-- info: 'TDLean.Synthesis.CoqCover5.HardProblems.hp_observer_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Synthesis.CoqCover5.HardProblems.hp_observer_unique' does not depend on any axioms
+-/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.CoqCover5.HardProblems.hp_observer_unique
 

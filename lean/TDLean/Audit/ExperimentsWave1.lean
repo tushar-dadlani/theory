@@ -15,13 +15,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Experiments.PLDDT.kd_facts
 
-/-- info: 'TDLean.Experiments.PLDDT.kd_extremes_unique' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Experiments.PLDDT.kd_extremes_unique' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Experiments.PLDDT.kd_extremes_unique
 
-/-- info: 'TDLean.Experiments.PLDDT.hydroAt_bounded' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Experiments.PLDDT.hydroAt_bounded' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Experiments.PLDDT.hydroAt_bounded
 

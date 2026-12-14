@@ -196,7 +196,11 @@ def toQA : Eis ≃+* EisQA where
   right_inv _ := rfl
   map_mul' z w := by
     change (⟨(emul z w).ea, (emul z w).eb⟩ : EisQA) = _
-    ext <;> simp [emul] <;> ring
+    ext
+    · show z.ea * w.ea - z.eb * w.eb = z.ea * w.ea + -1 * z.eb * w.eb
+      ring
+    · show z.ea * w.eb + z.eb * w.ea - z.eb * w.eb = z.ea * w.eb + z.eb * w.ea + -1 * z.eb * w.eb
+      ring
   map_add' z w := by
     change (⟨(eadd z w).ea, (eadd z w).eb⟩ : EisQA) = _
     ext <;> simp [eadd]

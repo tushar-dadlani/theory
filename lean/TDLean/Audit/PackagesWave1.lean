@@ -128,8 +128,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Packages.DIM.cas_has_preimage
 
-/-- info: 'TDLean.Packages.DIM.caps_never_grow' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Packages.DIM.caps_never_grow' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Packages.DIM.caps_never_grow
 

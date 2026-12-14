@@ -23,7 +23,7 @@ import TDLean.Spectral.SelbergDynamics
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
 /-- info: 'TDLean.Spectral.CEisensteinCycQuot.ceq_iff_ideal' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.CEisensteinCycQuot.ceq_iff_ideal
 

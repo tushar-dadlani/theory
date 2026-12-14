@@ -78,7 +78,8 @@ theorem attractor_total (n : ℕ) : in_A0 n ∨ in_A1 n ∨ in_A2 n := by
 
 /-- `1` has no additive inverse in ℕ (the Rocq name "attractor_no_inverse" says no more).
 ORACLE: number-systems/arithmetic_field_conjecture.v : attractor_no_inverse -/
-theorem attractor_no_inverse : ¬ ∃ n : ℕ, 1 + n = 0 := fun ⟨n, h⟩ => by omega
+theorem attractor_no_inverse : ¬ ∃ n : ℕ, 1 + n = 0 :=
+  fun ⟨n, h⟩ => Nat.succ_ne_zero n ((Nat.add_comm n 1).trans h)
 
 /-- ORACLE: number-systems/arithmetic_field_conjecture.v : attractor_has_inv -/
 theorem attractor_has_inv : (1 * 1) % 3 = 1 ∧ (2 * 2) % 3 = 1 := ⟨rfl, rfl⟩
@@ -163,13 +164,18 @@ abbrev divides (d n : ℕ) : Prop := ∃ k, n = d * k
 
 abbrev is_prime (p : ℕ) : Prop := p ≥ 2 ∧ ∀ d, divides d p → d = 1 ∨ d = p
 
+private theorem small_div_aux {d p : ℕ} (hd : 1 < d) (hdp : d ≤ 3) (h : p > 3) :
+    d = 1 ∨ d = p → False
+  | .inl h' => absurd h' (Nat.ne_of_gt hd)
+  | .inr h' => absurd (h' ▸ hdp : p ≤ 3) (Nat.not_le_of_lt h)
+
 /-- ORACLE: number-systems/arithmetic_field_conjecture.v : prime_gt3_not_even -/
 theorem prime_gt3_not_even (p : ℕ) (hp : is_prime p) (h : p > 3) : ¬ divides 2 p :=
-  fun ⟨k, hk⟩ => by rcases hp.2 2 ⟨k, hk⟩ with h' | h' <;> omega
+  fun hd => small_div_aux (by decide) (by decide) h (hp.2 2 hd)
 
 /-- ORACLE: number-systems/arithmetic_field_conjecture.v : prime_gt3_not_div3 -/
 theorem prime_gt3_not_div3 (p : ℕ) (hp : is_prime p) (h : p > 3) : ¬ divides 3 p :=
-  fun ⟨k, hk⟩ => by rcases hp.2 3 ⟨k, hk⟩ with h' | h' <;> omega
+  fun hd => small_div_aux (by decide) (by decide) h (hp.2 3 hd)
 
 /-- ORACLE: number-systems/arithmetic_field_conjecture.v : prime_gt3_odd -/
 theorem prime_gt3_odd (p : ℕ) (hp : is_prime p) (h : p > 3) : p % 4 = 1 ∨ p % 4 = 3 := by
@@ -200,13 +206,17 @@ theorem two_not_stable : ¬ is_stable 2 := by decide
 /-- ORACLE: number-systems/arithmetic_field_conjecture.v : three_not_stable -/
 theorem three_not_stable : ¬ is_stable 3 := by decide
 
+private theorem not_even_aux (k : ℕ) : (2 * k) % 4 = 1 ∨ (2 * k) % 4 = 3 → False
+  | .inl h => by omega
+  | .inr h => by omega
+
 /-- ORACLE: number-systems/arithmetic_field_conjecture.v : stable_no_even_factor -/
 theorem stable_no_even_factor (n : ℕ) (hn : is_stable n) : ¬ divides 2 n :=
-  fun ⟨k, hk⟩ => by obtain ⟨_, h4⟩ := hn; subst hk; omega
+  fun ⟨k, hk⟩ => not_even_aux k (hk ▸ hn.2)
 
 /-- ORACLE: number-systems/arithmetic_field_conjecture.v : stable_no_3_factor -/
 theorem stable_no_3_factor (n : ℕ) (hn : is_stable n) : ¬ divides 3 n :=
-  fun ⟨k, hk⟩ => hn.1 (by subst hk; omega)
+  fun ⟨k, hk⟩ => hn.1 (hk ▸ Nat.mul_mod_right 3 k)
 
 /-- ORACLE: number-systems/arithmetic_field_conjecture.v : stable_pow -/
 theorem stable_pow (n k : ℕ) (hn : is_stable n) (hk : k ≥ 1) : is_stable (n ^ k) := by
@@ -217,11 +227,19 @@ theorem stable_pow (n k : ℕ) (hn : is_stable n) (hk : k ≥ 1) : is_stable (n 
     · subst h0; rw [Nat.pow_succ, Nat.pow_zero, Nat.one_mul]; exact hn
     · rw [Nat.pow_succ]; exact stable_mul_closed _ _ (ih hpos) hn
 
+private theorem two_three_or_gt (p : ℕ) (h : p ≥ 2) : p = 2 ∨ p = 3 ∨ p > 3 := by
+  rcases p with _ | _ | _ | _ | p
+  · exact absurd h (by decide)
+  · exact absurd h (by decide)
+  · exact Or.inl rfl
+  · exact Or.inr (Or.inl rfl)
+  · exact Or.inr (Or.inr (by omega))
+
 /-- ORACLE: number-systems/arithmetic_field_conjecture.v : stable_prime_factor_gt3 -/
 theorem stable_prime_factor_gt3 (n p : ℕ) (hs : is_stable n) (hp : is_prime p)
     (hd : divides p n) : p > 3 := by
   obtain ⟨hge, _⟩ := hp
-  rcases (by omega : p = 2 ∨ p = 3 ∨ p > 3) with h | h | h
+  rcases two_three_or_gt p hge with h | h | h
   · subst h; exact absurd hd (stable_no_even_factor n hs)
   · subst h; exact absurd hd (stable_no_3_factor n hs)
   · exact h
@@ -526,7 +544,8 @@ theorem q_union_full_r (P : Set ℚ) : P ∪ Set.univ = Set.univ := Set.union_un
 ORACLE: number-systems/QInterval.v : q_union_complement -/
 theorem q_union_complement (P : Set ℚ) : P ∪ Pᶜ = Set.univ := Set.union_compl_self P
 /-- ORACLE: number-systems/QInterval.v : q_inter_complement -/
-theorem q_inter_complement (P : Set ℚ) : P ∩ Pᶜ = ∅ := Set.inter_compl_self P
+theorem q_inter_complement (P : Set ℚ) : P ∩ Pᶜ = ∅ :=
+  Set.ext fun _ => ⟨fun h => h.2 h.1, False.elim⟩
 /-- ORACLE: number-systems/QInterval.v : q_inter_comm -/
 theorem q_inter_comm (P R : Set ℚ) : P ∩ R = R ∩ P := Set.inter_comm P R
 /-- ORACLE: number-systems/QInterval.v : q_union_comm -/

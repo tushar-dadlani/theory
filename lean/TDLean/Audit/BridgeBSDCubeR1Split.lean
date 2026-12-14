@@ -98,7 +98,8 @@ theorem beta_core {p : ℕ} {x y z m : ℤ} (hc : Cop x y) (hm : x + y = (p : �
     have hx : x = 0 := congrArg ZW.re e
     have hy : y = 0 := congrArg ZW.im e
     obtain ⟨s, t, e'⟩ := hc
-    rw [hx, hy] at e'; simp at e'
+    rw [hx, hy, Int.mul_zero, Int.mul_zero, Int.add_zero] at e'
+    exact absurd e' (by decide)
   by_cases h3 : (x + y) % 3 = 0
   · obtain ⟨S1, hS1⟩ : ∃ S1, x + y = 3 * S1 := ⟨(x + y) / 3, by omega⟩
     have hx3 : x % 3 ≠ 0 := by
@@ -135,7 +136,9 @@ theorem beta_core {p : ℕ} {x y z m : ℤ} (hc : Cop x y) (hm : x + y = (p : �
       · simp only [re_mul, re_sub, im_sub, omW, re_one, im_one]; ring
       · simp only [im_mul, re_sub, im_sub, omW, re_one, im_one]; linear_combination hS1
     have hβ0 : (⟨x - S1, S1⟩ : ZW) ≠ 0 := by
-      intro e; apply hne; rw [hfac, e, mul_zero]
+      intro e; apply hne; rw [hfac, e]
+      ext <;> simp only [ZW.re_mul, ZW.im_mul, ZW.re_zero, ZW.im_zero, Int.mul_zero,
+        Int.sub_zero, Int.add_zero]
     obtain ⟨k, hk, d, hd⟩ := zw_cube hβ cβ hβ0
     obtain ⟨j, hj, δ, hδ⟩ := unit_cube_red k hk d
     exact ⟨j, hj, δ, Or.inr (by rw [hfac, hd, hδ])⟩
@@ -180,7 +183,8 @@ theorem case_rho {p : ℕ} (hp : IsPrime p) (hp7 : 7 ≤ p) {a b r x y z : ℤ}
     have hx : x = 0 := congrArg ZW.re e
     have hy : y = 0 := congrArg ZW.im e
     obtain ⟨s, t, e'⟩ := hc
-    rw [hx, hy] at e'; simp at e'
+    rw [hx, hy, Int.mul_zero, Int.mul_zero, Int.add_zero] at e'
+    exact absurd e' (by decide)
   have hSX : (x + y) * (x ^ 2 - x * y + y ^ 2) = (p : ℤ) * z ^ 3 := by rw [← h]; ring
   have hpN : (p : ℤ) ∣ x ^ 2 - x * y + y ^ 2 := by
     have : x ^ 2 - x * y + y ^ 2 = (x + r * y) * (x + (-1 - r) * y) + (r ^ 2 + r + 1) * y ^ 2 := by
@@ -229,17 +233,19 @@ theorem case_rho {p : ℕ} (hp : IsPrime p) (hp7 : 7 ≤ p) {a b r x y z : ℤ}
       exact cop_congr (h1.add_mul (-1)).symm (by ring) rfl
     have hβr : (p : ℤ) ∣ (x - S1) + r * S1 := by
       have e : (1 - r) * ((x - S1) + r * S1) = (x + r * y) - (r ^ 2 + r + 1) * S1 := by
-        have hy : y = 3 * S1 - x := by linarith
+        have hy : y = 3 * S1 - x := by linear_combination hS1
         rw [hy]; ring
       have hd : (p : ℤ) ∣ (1 - r) * ((x - S1) + r * S1) := by
-        rw [e]; exact dvd_sub hxy (dvd_mul_of_dvd_left hr _)
+        rw [e]; exact Int.dvd_sub hxy (dvd_mul_of_dvd_left hr _)
       exact (zdvd_mul hp _ _ hd).resolve_left (not_dvd_one_sub hp7 hr)
     have hfac : (⟨x, y⟩ : ZW) = (1 - omW) * ⟨x - S1, S1⟩ := by
       apply ZW.ext
       · simp only [re_mul, re_sub, im_sub, omW, re_one, im_one]; ring
       · simp only [im_mul, re_sub, im_sub, omW, re_one, im_one]; linear_combination hS1
     have hβ0 : (⟨x - S1, S1⟩ : ZW) ≠ 0 := by
-      intro e; apply hne; rw [hfac, e, mul_zero]
+      intro e; apply hne; rw [hfac, e]
+      ext <;> simp only [ZW.re_mul, ZW.im_mul, ZW.re_zero, ZW.im_zero, Int.mul_zero,
+        Int.sub_zero, Int.add_zero]
     obtain ⟨j, hj, δ, hδ⟩ := split_core hp0 hN hr hab hβr cβc (cop_congr cX13 hnβ.symm rfl)
       (by rw [hnβ, hW, hc3]) hβ0
     exact ⟨1, j, by decide, hj, δ, by rw [hfac, hδ]; ring, c', by rw [← hc3', hS1]; ring⟩
@@ -287,7 +293,7 @@ theorem beta_split {p : ℕ} (hp : IsPrime p) (hp7 : 7 ≤ p) {a b r x y z : ℤ
     have hprod : (p : ℤ) ∣ (x + r * y) * (x + (-1 - r) * y) := by
       have : (x + r * y) * (x + (-1 - r) * y) =
           (x ^ 2 - x * y + y ^ 2) - (r ^ 2 + r + 1) * y ^ 2 := by ring
-      rw [this]; exact dvd_sub hpN (dvd_mul_of_dvd_left hr _)
+      rw [this]; exact Int.dvd_sub hpN (dvd_mul_of_dvd_left hr _)
     rcases zdvd_mul hp _ _ hprod with h1 | h2
     · obtain ⟨g, j, hg, hj, δ, hδ, c, hc3⟩ := case_rho hp hp7 hN hr hab hc h h1 hpd
       exact ⟨g, j, hg, hj, _, δ, hδ, Or.inr (Or.inl ⟨rfl, h1, hpd, c, hc3⟩)⟩
@@ -304,6 +310,6 @@ theorem beta_split {p : ℕ} (hp : IsPrime p) (hp7 : 7 ≤ p) {a b r x y z : ℤ
 end TDLean.Audit.BridgeBSDCubeR1Split
 
 /-- info: 'TDLean.Audit.BridgeBSDCubeR1Split.beta_split' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Audit.BridgeBSDCubeR1Split.beta_split

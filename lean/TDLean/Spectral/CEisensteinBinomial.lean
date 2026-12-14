@@ -35,6 +35,7 @@
 import TDLean.Spectral.CEisensteinGaussSum
 import TDLean.Spectral.BitDensity
 import Mathlib.Data.Nat.Choose.Dvd
+import TDLean.Factor.PureUnique
 
 namespace TDLean.Spectral.CEisensteinBinomial
 
@@ -62,7 +63,15 @@ theorem binom_absorb (n k : ℕ) :
 `q ∣ C(q,k)` for `q` prime and `0 < k < q` (mathlib `Nat.Prime.dvd_choose_self`). -/
 theorem prime_dvd_binom (q : ℕ) (hq : q.Prime) (k : ℕ) (hk : 0 < k ∧ k < q) :
     q ∣ binomial q k := by
-  rw [binomial_eq_choose]; exact Nat.Prime.dvd_choose_self hq hk.1.ne' hk.2
+  rw [binomial_eq_choose]
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hk.1)
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt (Nat.lt_trans hk.1 hk.2))
+  have hp : TDLean.Factor.EuclidLoop.IsPrime (m + 1) :=
+    ⟨hq.two_le, fun d hd => hq.eq_one_or_self_of_dvd d hd⟩
+  rcases TDLean.Factor.Pure.euclid_lemma hp _ _ ⟨Nat.choose m j, (Nat.succ_mul_choose_eq m j).symm⟩
+    with h | h
+  · exact h
+  · exact absurd (Nat.le_of_dvd (Nat.succ_pos j) h) (Nat.not_le_of_lt hk.2)
 
 /-- ORACLE: spectral-theory/CEisensteinBinomial.v : Esum_app. -/
 theorem Esum_app (f : ℕ → Eis) (l1 l2 : List ℕ) :

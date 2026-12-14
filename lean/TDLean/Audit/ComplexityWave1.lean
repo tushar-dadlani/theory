@@ -46,7 +46,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.ThreeSAT.constructAsgn_getElem?
 
-/-- info: 'TDLean.Complexity.ThreeSAT.construct_pure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Complexity.ThreeSAT.construct_pure' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.ThreeSAT.construct_pure
 
@@ -70,7 +70,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.ThreeSAT.clauseSatisfiable_wrong
 
-/-- info: 'TDLean.Complexity.ThreeSAT.clause_sat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Complexity.ThreeSAT.clause_sat' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.ThreeSAT.clause_sat
 

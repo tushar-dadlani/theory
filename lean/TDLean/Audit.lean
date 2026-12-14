@@ -6400,8 +6400,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.CEisenstein.enorm_eq_Cnorm2
 
-/-- info: 'TDLean.Spectral.CEisenstein.toQA' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Spectral.CEisenstein.toQA' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.CEisenstein.toQA
 

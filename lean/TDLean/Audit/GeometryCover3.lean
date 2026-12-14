@@ -21,7 +21,8 @@ import TDLean.Geometry.CoqCover3
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Geometry.CoqCover3.ID.gap_sq_symmetric
 
-/-- info: 'TDLean.Geometry.CoqCover3.ID.gap_sq_zero_iff_equal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Geometry.CoqCover3.ID.gap_sq_zero_iff_equal' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Geometry.CoqCover3.ID.gap_sq_zero_iff_equal
 
