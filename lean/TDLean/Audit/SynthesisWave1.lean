@@ -70,12 +70,11 @@ Classical.choice, Quot.sound] -/
 #print axioms TDLean.Synthesis.Tower.solved_iff_identity_false
 
 /-- info: 'TDLean.Synthesis.Cores.separates_iff_not_divides' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.Cores.separates_iff_not_divides
 
-/-- info: 'TDLean.Synthesis.Cores.separates_of_lt' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Synthesis.Cores.separates_of_lt' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Synthesis.Cores.separates_of_lt
 

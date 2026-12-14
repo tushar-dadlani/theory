@@ -117,7 +117,12 @@ theorem three_element_monoids :
     (∀ s x y, tbl s x y = tbl s y x) := by
   refine ⟨fun op h0l h0r h1l h1r => ?_, by decide, by decide⟩
   funext x y
-  fin_cases x <;> fin_cases y <;> simp [tbl, h0l, h0r, h1l, h1r]
+  -- explicit cases (`fin_cases` goes through `Fin.fintype`, which uses choice)
+  obtain ⟨_ | _ | _ | x, hx⟩ := x <;> obtain ⟨_ | _ | _ | y, hy⟩ := y <;>
+    first
+    | exact absurd hx (by omega) | exact absurd hy (by omega)
+    | exact (h0l _).trans rfl | exact (h0r _).trans rfl
+    | exact (h1l _).trans rfl | exact (h1r _).trans rfl | rfl
 
 /-- `F ↦ 0, I ↦ 1, N ↦ 2`. -/
 def sym3ToFin : TDLean.Packages.GHS.Sym3 → Fin 3

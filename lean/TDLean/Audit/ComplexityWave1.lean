@@ -90,7 +90,8 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.ThreeSAT.clause_card_seven
 
-/-- info: 'TDLean.Complexity.ThreeSAT.fano_not_two_colourable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Complexity.ThreeSAT.fano_not_two_colourable' depends on axioms: [propext,
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Complexity.ThreeSAT.fano_not_two_colourable
 

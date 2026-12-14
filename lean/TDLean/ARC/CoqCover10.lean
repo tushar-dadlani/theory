@@ -16,10 +16,15 @@
 -/
 import TDLean.ARC.Fiber
 import TDLean.ARC.Homomorphism
+import TDLean.Core.ListDecide
 
 namespace TDLean.ARC.CoqCover10
 
 open TDLean.ARC TDLean.ARC.Fiber
+
+-- `LawfulBEq (Fin n)` from core's `DecidableEq` instance: the default one found by instance
+-- search (`Std.LawfulBEqOrd.lawfulBEq`, through mathlib's `Fin.instLinearOrder`) uses choice.
+attribute [local instance high] instLawfulBEq
 
 /-! ## `ARC2_FiberMorphisms.v` -/
 
@@ -71,6 +76,11 @@ def applyFiber (M : FiberMatrix) (g : Grid3) : Grid3 := fun d =>
 /-- Entries `1 … 9` in row-major order.
   ORACLE: arc-agi/ARC2_FiberMorphisms.v : test_grid -/
 def testGrid : Grid3 := fun p => 3 * p.1.val + p.2.val + 1
+
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
 
 /-- ORACLE: arc-agi/ARC2_FiberMorphisms.v : fiber_id_acts_as_identity -/
 theorem fiber_id_acts : applyFiber fiberId testGrid = testGrid :=
@@ -142,6 +152,8 @@ theorem fiber_morphisms_ok :
   refine ⟨rfl, mem_allPositions, posEqb_refl_eq.1, posEqb_refl_eq.2, fiberId_laws,
     by decide, transpose_flipH_non_commute, by decide, by decide, fiber_id_acts,
     fiber_compose_acts_all, rfl, by decide⟩
+
+end
 
 /-! ## `ARC2_FullHomomorphism.v` -/
 

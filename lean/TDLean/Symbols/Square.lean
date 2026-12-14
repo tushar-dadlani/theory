@@ -21,11 +21,18 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Fintype.Prod
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import Mathlib.Algebra.Group.Equiv.Defs
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.Symbols.Square
 
 /-- ORACLE: 04-symbol-square/set4sym.v : Cell -- the four cells, as `(ℤ/2)²`. -/
 abbrev Cell := ZMod 2 × ZMod 2
+
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 
 /-- ORACLE: 04-symbol-square/set4sym.v : cell_xor -- every cell is its own inverse (exponent 2). -/
 theorem cell_add_self (x : Cell) : x + x = 0 := by revert x; decide
@@ -41,6 +48,8 @@ theorem cells_not_zmod4 : IsEmpty (ZMod 4 ≃+ Cell) := ⟨fun e => by
   multiplication by `i`" (`set4sym.v:141, :368`) holds in `ℤ[i]/(2)` only.
   ORACLE: 04-symbol-square/set4sym.v : set4_swap_involution -/
 theorem rot_eq_swap_mod_two (p : Cell) : (-p.2, p.1) = p.swap := by revert p; decide
+
+end
 
 /-- `2 = -i (1 + i)²` in `ℤ[i]`: `2` ramifies, which is why `ℤ[i]/(2)` has the nilpotent
   `1 + i` (the cell `DIAG`). ORACLE: 04-symbol-square/set4sym.v : set4_rotation_period_2 -/

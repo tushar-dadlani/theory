@@ -28,6 +28,7 @@
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.List.FinRange
 import Mathlib.Algebra.Order.Ring.Int
+import TDLean.Core.ListDecide
 
 namespace TDLean.Millennium.OctonionTable
 
@@ -98,6 +99,17 @@ def rocqLines : List (Fin 8 × Fin 8 × Fin 8) :=
 /-- The octonion product. -/
 def octMul : (Fin 8 → ℤ) → (Fin 8 → ℤ) → Fin 8 → ℤ := vmul (basisMul octLines)
 
+section
+-- choice-free `decide` (TDLean.Core.ListDecide, LEDGER §2): `∀ i : Fin 8` through
+-- `List.finRange`, and equality of vectors `Fin 8 → ℤ` coordinatewise (the default
+-- `DecidableEq` on functions goes through `Fintype`, which uses choice)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
+private instance (priority := high) decEqVec : DecidableEq (Fin 8 → ℤ) := fun f g =>
+  @decidable_of_iff _ _ ⟨funext, fun h _ => h ▸ rfl⟩
+    (TDLean.Core.ListDecide.decForall (fun k => f k = g k))
+
 /-- Every imaginary unit squares to `−1`. -/
 theorem octMul_basis_sq : ∀ i : Fin 8, i ≠ 0 → octMul (e i) (e i) = -e 0 := by decide +kernel
 
@@ -119,5 +131,7 @@ theorem rocq_orientation_zero_divisor :
 
 /-- With the octonion orientation the same pair does not vanish. -/
 theorem octMul_no_zero_divisor_witness : octMul (e 1 + e 2) (e 3 + e 7) ≠ 0 := by decide +kernel
+
+end
 
 end TDLean.Millennium.OctonionTable

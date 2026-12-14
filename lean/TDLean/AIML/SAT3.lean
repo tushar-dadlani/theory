@@ -35,6 +35,7 @@
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Nat.Bits
 import Mathlib.Computability.TuringMachine.Computable
+import TDLean.Core.ListDecideFun
 
 namespace TDLean.AIML.SAT3
 
@@ -152,7 +153,9 @@ theorem satisfiable_iff_fin (ns : NodeSet) :
 
 /-- **3-SAT is decidable** (by search over `2 ^ bound ns` assignments). -/
 instance instDecidableSatisfiable : DecidablePred Satisfiable := fun ns =>
-  decidable_of_iff _ (satisfiable_iff_fin ns).symm
+  -- the assignments `Fin (bound ns) → Bool` are enumerated by `TDLean.Core.ListDecideFun`
+  -- (mathlib's `Pi.instFintype` uses choice)
+  @decidable_of_iff _ _ (satisfiable_iff_fin ns).symm (TDLean.Core.ListDecide.decExists _)
 
 /-- **No bounded prefix decides satisfiability**: for every `k` there is a formula whose
   first `k` clauses are satisfiable while the formula is not. So a procedure that inspects

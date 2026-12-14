@@ -3672,6 +3672,10 @@ import TDLean.Spectral.XiCountData50
 
 -- Choice-free Nat.log / Nat.sqrt (Core.NatLogSqrt)
 import TDLean.Core.NatLogSqrt
+-- Choice-free enumerations, pigeonhole and CRT (step 3, A2)
+import TDLean.Core.ListDecideFun
+import TDLean.Core.PigeonholeChoiceFree
+import TDLean.NumberTheory.CRTChoiceFree
 
 import TDLean.Audit
 import TDLean.Audit.SpectralWave18
@@ -6238,3 +6242,4 @@ import TDLean.Audit.GeometryCover10
 import TDLean.Audit.BSDCubeIndex
 import TDLean.Audit.GeometryCover11
 import TDLean.Audit.ConstructiveNatLogSqrt
+import TDLean.Audit.ConstructiveA2

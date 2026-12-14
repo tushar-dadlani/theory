@@ -33,6 +33,7 @@
 import Mathlib.Data.List.Perm.Basic
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Card
+import TDLean.Core.ListDecideFun
 
 namespace TDLean.Complexity.ThreeSAT
 
@@ -307,6 +308,12 @@ theorem clause_card_seven (p : Fin 3 → Bool) :
       (R 0 == p 0 || R 1 == p 1 || R 2 == p 2) = true).card = 7 := by
   revert p; decide
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2); the
+-- colourings `Fin 8 → Bool` are enumerated by `ListDecideFun` instead of `Pi.instFintype`
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 set_option maxRecDepth 100000 in
 /-- **Absent in Rocq**: the Fano plane as NAE-3SAT. Points are the nonzero vectors of `GF(2)³`
   (`1, …, 7`), lines the triples `{a, b, a xor b}` (as in `FanoBinary3SAT.v : is_fano_line`).
@@ -314,6 +321,8 @@ set_option maxRecDepth 100000 in
 theorem fano_not_two_colourable (R : Fin 8 → Bool) :
     ∃ a b : Fin 8, a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧ R a = R b ∧ R b = R (a ^^^ b) := by
   revert R; decide +kernel
+
+end
 
 /-! ## `ThreeSAT_complete.v`: the composition axiom is inconsistent -/
 

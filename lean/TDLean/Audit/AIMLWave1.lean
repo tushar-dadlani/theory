@@ -208,7 +208,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3.satisfiable_iff_fin
 
-/-- info: 'TDLean.AIML.SAT3.instDecidableSatisfiable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.SAT3.instDecidableSatisfiable' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3.instDecidableSatisfiable
 
@@ -490,7 +490,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.ComputerCodeGen.reduction_not_injective
 
-/-- info: 'TDLean.AIML.SAT3.SAT3PolyTimeConjecture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.AIML.SAT3.SAT3PolyTimeConjecture' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.AIML.SAT3.SAT3PolyTimeConjecture
 

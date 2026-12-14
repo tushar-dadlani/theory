@@ -135,7 +135,11 @@ def sym3MulEquiv : Sym3 ≃* WithZero (Multiplicative (ZMod 2)) where
     | F_s => 0
   invFun x := if x = 0 then F_s else if x = 1 then I_s else N_s
   left_inv a := by cases a <;> decide
-  right_inv := by decide
+  -- the three values, by hand (`decide` here goes through `ZMod.fintype`, which uses choice)
+  right_inv
+    | none => rfl
+    | some ⟨0, _⟩ => rfl
+    | some ⟨1, _⟩ => rfl
   map_mul' a b := by cases a <;> cases b <;> decide
 
 /-! ### Level 5 -/

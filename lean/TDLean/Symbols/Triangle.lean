@@ -138,7 +138,15 @@ theorem crtClass_mod (g : Bit × Tri) :
 /-- So `crt_class` is a bijection `Bit × Sym3 → {0, …, 5}`: ℤ/2 × ℤ/3 ≅ ℤ/6. -/
 theorem crtClass_bijective :
     Function.Bijective (fun g : Bit × Tri => (⟨crtClass g, (crtClass_mod g).2.2⟩ : Fin 6)) := by
-  decide
+  -- by hand: `decide` on `Function.Bijective` goes through `Fintype` (choice)
+  constructor
+  · rintro ⟨b, t⟩ ⟨b', t'⟩ h
+    have h' := congrArg Fin.val h
+    cases b <;> cases t <;> cases b' <;> cases t' <;> first | rfl | exact absurd h' (by decide)
+  · rintro ⟨n, hn⟩
+    rcases n with _ | _ | _ | _ | _ | _ | n
+    exacts [⟨(.B0, .I_s), rfl⟩, ⟨(.B1, .N_s), rfl⟩, ⟨(.B0, .F_s), rfl⟩, ⟨(.B1, .I_s), rfl⟩,
+      ⟨(.B0, .N_s), rfl⟩, ⟨(.B1, .F_s), rfl⟩, absurd hn (by omega)]
 
 end CRT6
 

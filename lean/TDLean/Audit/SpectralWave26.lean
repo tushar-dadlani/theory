@@ -270,8 +270,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.OddTower.ODD_TOWER
 
-/-- info: 'TDLean.Spectral.OddTower.sym3MulEquiv' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Spectral.OddTower.sym3MulEquiv' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Spectral.OddTower.sym3MulEquiv
 

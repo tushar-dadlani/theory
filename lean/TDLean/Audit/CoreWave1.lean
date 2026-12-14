@@ -139,8 +139,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Bridge.fano_remainder_count
 
-/-- info: 'TDLean.Core.Bridge.fanoRemoval_removes_zero' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+/-- info: 'TDLean.Core.Bridge.fanoRemoval_removes_zero' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Core.Bridge.fanoRemoval_removes_zero
 

@@ -32,6 +32,7 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Data.Fin.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
+import TDLean.NumberTheory.ZModChoiceFree
 
 namespace TDLean.Synthesis.Cores
 
@@ -41,7 +42,8 @@ namespace TDLean.Synthesis.Cores
   `q > 1` is not needed). -/
 theorem separates_iff_not_divides (q a b : ℕ) (hab : b ≤ a) :
     a % q ≠ b % q ↔ (a - b) % q ≠ 0 := by
-  rw [Ne, Ne, ← Nat.dvd_iff_mod_eq_zero, ← Nat.modEq_iff_dvd' hab]
+  rw [Ne, Ne, ← Nat.dvd_iff_mod_eq_zero,
+    ← TDLean.NumberTheory.ZModChoiceFree.modEq_iff_dvd_sub hab]
   exact ⟨fun h h' => h h'.symm, fun h h' => h h'.symm⟩
 
 /-- ORACLE: 06-synthesis/GapSynthesis.v : useful_prime_separates -- a modulus larger than the
@@ -50,10 +52,10 @@ theorem separates_of_lt {q a b : ℕ} (hne : a ≠ b) (ha : a < b + q) (hb : b <
     a % q ≠ b % q := by
   intro h
   rcases le_total b a with hab | hab
-  · have hd : q ∣ a - b := (Nat.modEq_iff_dvd' hab).1 h.symm
+  · have hd : q ∣ a - b := (TDLean.NumberTheory.ZModChoiceFree.modEq_iff_dvd_sub hab).1 h.symm
     have := Nat.le_of_dvd (by omega) hd
     omega
-  · have hd : q ∣ b - a := (Nat.modEq_iff_dvd' hab).1 h
+  · have hd : q ∣ b - a := (TDLean.NumberTheory.ZModChoiceFree.modEq_iff_dvd_sub hab).1 h
     have := Nat.le_of_dvd (by omega) hd
     omega
 

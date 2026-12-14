@@ -78,8 +78,7 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Refutations.combined_always_xor_diag_false
 
-/-- info: 'TDLean.Symbols.Refutations.apex_mod_two' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Refutations.apex_mod_two' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Refutations.apex_mod_two
 
@@ -96,7 +95,7 @@ Quot.sound] -/
 #print axioms TDLean.Symbols.Refutations.map_unique_agreement_false
 
 /-- info: 'TDLean.Symbols.Refutations.map_unique_agreement_bits' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Refutations.map_unique_agreement_bits
 
@@ -128,18 +127,15 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Refutations.tLe_total
 
-/-- info: 'TDLean.Symbols.Square.cell_add_self' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Square.cell_add_self' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Square.cell_add_self
 
-/-- info: 'TDLean.Symbols.Square.cells_not_zmod4' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Square.cells_not_zmod4' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Square.cells_not_zmod4
 
-/-- info: 'TDLean.Symbols.Square.rot_eq_swap_mod_two' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Symbols.Square.rot_eq_swap_mod_two' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Symbols.Square.rot_eq_swap_mod_two
 

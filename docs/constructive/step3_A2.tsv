@@ -1,0 +1,119 @@
+decl	outcome
+TDLean.AIML.LearningDiamond.crt_six	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.AIML.LearningDiamond.field_balanced	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.AIML.SAT3.SAT3PolyTimeConjecture	fixed
+TDLean.AIML.SAT3.instDecidableSatisfiable	fixed
+TDLean.ARC.CoqCover10.fiber_compose_acts	fixed
+TDLean.ARC.CoqCover10.fiber_compose_acts_all	fixed
+TDLean.ARC.CoqCover10.fiber_id_acts	fixed
+TDLean.ARC.CoqCover10.fiber_morphisms_ok	fixed
+TDLean.ARC.CoqCover10.forall_pos	fixed
+TDLean.ARC.CoqCover10.mem_allPositions	fixed
+TDLean.ARC.CoqCover10.posEqb_refl_eq	fixed
+TDLean.ARC.CoqCover40.d4_products	fixed
+TDLean.ARC.Fiber.allPositions_complete	fixed
+TDLean.ARC.Fiber.d4_closed	fixed
+TDLean.ARC.Fiber.d4_colCount	fixed
+TDLean.ARC.Fiber.d4_relations	fixed
+TDLean.ARC.Fiber.fiberId_laws	fixed
+TDLean.ARC.Fiber.fiberOfPerm_compose	fixed
+TDLean.ARC.Fiber.rowCount_fiberOfPerm	fixed
+TDLean.ARC.Kleisli.carriers_distinct	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (instFintypeOption, instFintypeProd) in the statement or in a definition it uses
+TDLean.Biology.BioCategory.isoInvariant	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Biology.BioCategory.signFlip_not_iso	remaining: the proof counts ordPos, a Finset.range filter (choice in its definition); needs a List.countP-based count and its invariance under isomorphisms
+TDLean.Biology.GeneticCode.middle_rule_count	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (List.nodup_range, instFintypeProd) in the statement or in a definition it uses
+TDLean.Biology.GeneticCode.stop_codons	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (List.nodup_range, instFintypeProd) in the statement or in a definition it uses
+TDLean.Biology.GeneticCode.wobble_safe_count	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (List.nodup_range, instFintypeProd) in the statement or in a definition it uses
+TDLean.Category.Cylindric.pullback_c1_naturality	fixed
+TDLean.Category.Lawvere.bihom_count	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (List.nodup_range, Pi.instFintype) in the statement or in a definition it uses
+TDLean.Complexity.CoqCover1.fano_table	fixed
+TDLean.Complexity.ThreeSAT.clause_card_seven	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (Fin.fintype, Pi.instFintype) in the statement or in a definition it uses
+TDLean.Complexity.ThreeSAT.fano_not_two_colourable	fixed
+TDLean.Core.Bridge.card_point	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (Fin.fintype, instFintypeProd, instFintypeSum) in the statement or in a definition it uses
+TDLean.Core.Bridge.fanoRemoval_removes_zero	fixed
+TDLean.Experiments.CoqCover1.gsum_ext	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Experiments.CoqCover1.gsum_le	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Experiments.CoqCover1.gsum_nonneg	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Experiments.CoqCover1.gsum_split	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Experiments.CoqCover1.gsum_two_points	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Experiments.CoqCover1.gsum_zero	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Experiments.PLDDT.demo	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Experiments.PLDDT.more_contacts_lowers_stability	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Experiments.PLDDT.predictsOrder_not_vacuous	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Experiments.PLDDT.rank_invariance	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Experiments.PLDDT.spec_length_radius_nonneg	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Experiments.PLDDT.stability_antitone	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Experiments.PLDDT.threshold_shift	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Experiments.PLDDT.tridiag_radius_interior	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Experiments.PLDDT.tridiag_stability_interior	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Foundations.Diagonal.not_surjective_to_prod_self	remaining: generic [Fintype X] without DecidableEq; needs a ¬¬ counting argument
+TDLean.Foundations.Tables.not_injective_of_finite_hash	remaining: generic [Infinite α] [Finite β]; constructively needs a ¬¬ argument that a type injecting into Fin n is finite (no decidable equality available)
+TDLean.Geometry.CoqCover11.bitVec_finite	fixed
+TDLean.Geometry.CoqCover11.children_collision	fixed
+TDLean.Geometry.CoqCover11.content_collision	fixed
+TDLean.Geometry.CoqCover11.content_collision_bytes	fixed
+TDLean.Geometry.CoqCover11.hash_children_sensitive_false	fixed
+TDLean.Geometry.CoqCover11.hash_content_sensitive_false	fixed
+TDLean.Geometry.CoqCover11.hash_sensitive_bitVec_false	fixed
+TDLean.Geometry.CoqCover11.not_injective_of_infinite	remaining: same as Foundations.Tables.not_injective_of_finite_hash
+TDLean.Geometry.CoqCover11.truncated_hash_sensitive_false	fixed
+TDLean.Millennium.BSD.ap11_11	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.ap11_2	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.ap11_3	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.ap11_5	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.ap11_7	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.apZ_eq	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.ap_W17'	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.ap_W41'	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.ap_W800'	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.ap_sq_le_cf	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.apkZ_eq	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.apk_inv	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.cntW_eq	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.countXY_eq	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Millennium.BSD.countY_eq	reclassified: B-stmt: statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Millennium.BSD.onCurve_iff	remaining: one-line fix (ZModChoiceFree.natCast_eq_natCast_iff') not applied: BSDHasse has 128 downstream modules (BSD/RVZ bridges) to rebuild
+TDLean.Millennium.BSD.ptN_eq	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.small_three	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.small_two	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Millennium.BSD.sum_zmod_eq_range	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype) in the statement or in a definition it uses; statement (or a definition it uses) is a Finset.range sum/filter; Finset.range uses choice (List.nodup_range)
+TDLean.Millennium.BSD.thetaCoeff_eq_finset	reclassified: B-stmt: statement uses Finset.instSProd, Int.instLocallyFiniteOrder, instConditionallyCompleteLinearOrder, whose definitions use choice
+TDLean.Millennium.OctonionTable.octMul_anticomm	fixed
+TDLean.Millennium.OctonionTable.octMul_basis_sq	fixed
+TDLean.Millennium.OctonionTable.octMul_no_zero_divisor_witness	fixed
+TDLean.Millennium.OctonionTable.octMul_nonassoc	fixed
+TDLean.Millennium.OctonionTable.rocq_orientation_zero_divisor	fixed
+TDLean.Packages.DIM.quorum_honest_overlap	reclassified: B-stmt: statement uses Finset.instSDiff, whose definitions use choice
+TDLean.Packages.DIM.quorum_intersection	fixed
+TDLean.Physics.Resonance.jointPhase_surjective_iff	fixed
+TDLean.Physics.Resonance.separatrix_times	fixed
+TDLean.Spectral.CDirichletClass.inclass_iff	fixed
+TDLean.Spectral.CEisensteinInertFermat.freshman_eis	remaining: needs a choice-free binomial theorem in a CommRing (mathlib add_pow/add_pow_prime_eq' go through Finset.range)
+TDLean.Spectral.OddTower.sym3MulEquiv	fixed
+TDLean.Spectral.SelfPowerFixedCount.nfix_eq_card_zmod	reclassified: B-stmt: statement uses Nat.instLocallyFiniteOrder, whose definitions use choice
+TDLean.Symbols.CoqCover10.fiber_counts	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Symbols.CoqCover10.half_ray_cone_equation	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Symbols.CoqCover10.half_ray_counts	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Symbols.CoqCover11.fano_square_counts	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (List.nodup_range, ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Symbols.CoqCover11.fourth_face_is_degenerate	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (List.nodup_range, ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Symbols.CoqCover11.set4_is_square	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Symbols.CoqCover40.axis_projection_invertible	reclassified: B-stmt: statement uses Nat.chineseRemainder (its subtype proof uses choice); a restatement with CRTChoiceFree.exists_crt would be choice-free
+TDLean.Symbols.CoqCover40.composition_conjuncts	reclassified: B-stmt: statement uses Nat.chineseRemainder (its subtype proof uses choice); a restatement with CRTChoiceFree.exists_crt would be choice-free
+TDLean.Symbols.CoqCover62.pyramid_tables	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (List.nodup_range) in the statement or in a definition it uses
+TDLean.Symbols.HigherCounts.base_dist_fibres	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (Fin.fintype, Pi.instFintype) in the statement or in a definition it uses
+TDLean.Symbols.HigherTables.energy_balanced	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (List.nodup_range) in the statement or in a definition it uses; statement uses Finset.image, whose definitions use choice
+TDLean.Symbols.HigherTables.sum_image_involution	reclassified: B-stmt: statement uses Finset.image, whose definitions use choice
+TDLean.Symbols.HigherTables.three_element_monoids	fixed
+TDLean.Symbols.Refutations.apex_mod_two	fixed
+TDLean.Symbols.Refutations.map_unique_agreement_bits	fixed
+TDLean.Symbols.Square.cell_add_self	fixed
+TDLean.Symbols.Square.cells_not_zmod4	fixed
+TDLean.Symbols.Square.prism_fiber_card	reclassified: B-stmt: Finset.univ/Fintype.card over a derived Fintype (ZMod.fintype, instFintypeProd) in the statement or in a definition it uses
+TDLean.Symbols.Square.rot_eq_swap_mod_two	fixed
+TDLean.Symbols.Triangle.CRT6.crtClass_bijective	fixed
+TDLean.Symbols.Triangle.Composition.COMPOSITION_IS_CRT	reclassified: B-stmt: statement uses Nat.chineseRemainder (its subtype proof uses choice); a restatement with CRTChoiceFree.exists_crt would be choice-free
+TDLean.Symbols.Triangle.Composition.crt_correctness	reclassified: B-stmt: statement uses Nat.chineseRemainder (its subtype proof uses choice); a restatement with CRTChoiceFree.exists_crt would be choice-free
+TDLean.Synthesis.CoqCover2.capability_table	fixed
+TDLean.Synthesis.CoqCover2.observer_invariant_determines_state	fixed
+TDLean.Synthesis.Cores.separates_iff_not_divides	fixed
+TDLean.Synthesis.Cores.separates_of_lt	fixed

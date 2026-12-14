@@ -22,10 +22,15 @@
 -/
 import TDLean.ARC.Grid
 import Mathlib.Data.Fintype.Prod
+import TDLean.Core.ListDecide
 
 namespace TDLean.ARC.Fiber
 
 open TDLean.ARC
+
+-- `LawfulBEq (Fin n)` from core's `DecidableEq` instance: the default one found by instance
+-- search (`Std.LawfulBEqOrd.lawfulBEq`, through mathlib's `Fin.instLinearOrder`) uses choice.
+attribute [local instance high] instLawfulBEq
 
 /-- ORACLE: arc-agi/ARC2_FiberMorphisms.v : Pos -/
 abbrev Pos := Fin 3 × Fin 3
@@ -34,9 +39,16 @@ abbrev Pos := Fin 3 × Fin 3
 def allPositions : List Pos :=
   [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2)]
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- ORACLE: arc-agi/ARC2_FiberMorphisms.v : all_positions_complete, all_positions_length -/
 theorem allPositions_complete : (∀ p : Pos, p ∈ allPositions) ∧ allPositions.length = 9 ∧
     allPositions.Nodup := by decide
+
+end
 
 /-! ## The eight position maps -/
 
@@ -152,6 +164,11 @@ def rowCount (M : FiberMatrix) (s : Pos) : Nat := allPositions.countP (M s)
 /-- ORACLE: arc-agi/ARC2_FiberMorphisms.v : count_true_col -/
 def colCount (M : FiberMatrix) (d : Pos) : Nat := allPositions.countP (fun s => M s d)
 
+section
+-- choice-free `decide` over enumerated types (TDLean.Core.ListDecide, LEDGER §2)
+attribute [local instance high] TDLean.Core.ListDecide.decForall
+  TDLean.Core.ListDecide.decExists
+
 /-- Every row of the matrix of ANY map has exactly one `true`.
   ORACLE: arc-agi/ARC2_FiberMorphisms.v : fiber_id_row_count, fiber_flip_h_row_count,
   fiber_flip_v_row_count, fiber_rot_180_row_count, fiber_transpose_row_count,
@@ -169,6 +186,8 @@ theorem rowCount_fiberOfPerm (f : Pos → Pos) (s : Pos) : rowCount (fiberOfPerm
   fiber_flip_v_col_count, fiber_rot_180_col_count, fiber_transpose_col_count,
   fiber_rot_90_col_count, fiber_rot_270_col_count, fiber_anti_diag_col_count -/
 theorem d4_colCount : ∀ f ∈ d4, ∀ d : Pos, colCount (fiberOfPerm f) d = 1 := by decide
+
+end
 
 /-- A map that is not a bijection has a column with no `true`: the column condition is
   what separates S₉ from all maps.

@@ -62,7 +62,7 @@ Quot.sound] -/
 #print axioms TDLean.Physics.Resonance.joint_period_exact
 
 /-- info: 'TDLean.Physics.Resonance.jointPhase_surjective_iff' depends on axioms: [propext,
-Classical.choice, Quot.sound] -/
+Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Physics.Resonance.jointPhase_surjective_iff
 
@@ -74,8 +74,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Physics.Resonance.separatrix_times_exist_false
 
-/-- info: 'TDLean.Physics.Resonance.separatrix_times' depends on axioms: [propext, Classical.choice,
-Quot.sound] -/
+/-- info: 'TDLean.Physics.Resonance.separatrix_times' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Physics.Resonance.separatrix_times
 
