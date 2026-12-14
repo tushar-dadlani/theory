@@ -701,3 +701,103 @@ cannot change without changing the statement:
 - A `Decidable` instance proved by `decidable_of_iff _ h` over a `Fintype`-decided `∃` can be
   rebuilt with `@decidable_of_iff _ _ h (ListDecide.decExists _)` (`SAT3`); the instance's type
   is unchanged.
+
+## Step 4 (finite counting)
+
+Step 4, 2026-12-14. The 62 rows that step 3 reclassified `B-stmt` (their *statements* reach
+`Classical.choice` through `Finset.range`, `Finset.univ`/`Fintype.card` over derived instances,
+`Finset.image`, `\`, `×ˢ`, `Finset.Icc` or `Nat.chineseRemainder`) now each have a constructive
+counterpart, stated with a new Mathlib-free counting library. As in step 2, no original was
+edited, renamed or removed; per-row records are in `docs/constructive/step4_count.tsv`
+(`original`, `counterpart`, `bridge`, `notes`).
+
+**The core library** (L0; `scripts/check_core.py` lists all four modules as clean, no Mathlib in
+their import closure; every declaration within `[propext, Quot.sound]`):
+- `Core/FiniteList`: list-level facts re-proved by induction, because several core `List` lemmas
+  use choice (`List.nodup_range`, `List.pairwise_lt_range`, `List.length_erase_of_mem`,
+  `List.mem_erase_of_ne`): duplicate-freeness of `range`, `range'`, `finRange`, `map`,
+  `append`, `flatMap`; injective counting `length_le_length_of_injOn`; filter counts
+  (complement, inclusion–exclusion, monotonicity, positivity); list sums over a `SumLaws` type
+  (`Nat`, `Int`, or any type given the three laws), with `eq_single`/`eq_add_of_two` and the
+  `ℤ` order lemmas.
+- `Core/FiniteEnum`: `Enumeration α` (a duplicate-free complete list, as data) with instances
+  for `Fin n`, `Unit`, `Bool`, `×`, `⊕`, `Option`, subtypes by a decidable predicate, and
+  `α → β` for `[DecidableEq α]` (maps built by updating partial maps over `elems α`);
+  `card`, `count`, `sum`; `card_prod/sum/option/pi/subtype`, `count_add_count_not`,
+  `count_or_add_count_and`, `count_le_count_of_injOn`, `card_le_card_of_injective`,
+  `count_eq_count_of_bijection`, `count_eq_length`, `count_prod`, `sum_prod`, `sum_ite_one`;
+  `decForall`/`decExists`/`decEqPi` (opt-in instances) and `toEnum` for `ListDecide`.
+- `Core/FiniteRange`: `sumRange`, `countRange`, `Ico`/`Icc`/`sumIco`/`sumIcc`/`countIcc` on
+  `ℕ`, `IccInt`/`sumIccInt` on `ℤ`; `sumRange_succ`, `sumRange_add`, `sumIco_split`,
+  `sumRange_split`, `sumRange_eq_single`, `sumRange_eq_add_of_two`, `sum_fin_eq_sumRange`;
+  `findBelow` (bounded search) with its specification.
+- `Core/CountingFinite`: the points of a `Collection` are enumerated and `card = count`
+  (counterpart of `Core.Bridge.card_point`, itself Mathlib-free).
+
+Not done: a binomial theorem over `ℤ` (it would need a core `choose` and Pascal's rule on
+`sumRange`; left for later).
+
+**The bridge** (L4, `Core/FiniteBridge`, imports Mathlib, guarded with `Classical.choice`):
+`card_eq_fintype_card`, `count_eq_card_filter`, `sum_eq_finset_sum` (for any `Fintype`
+instance), `sumRange_eq_sum_range`, `countRange_eq_card_filter_range`,
+`countIcc_eq_card_filter_Icc`, `sumIcc_eq_sum_Icc`, `sumIccInt_eq_sum_Icc`, and
+`finset_card_eq_length`/`finset_sum_eq_list_sum` for a `Finset` with the members of a
+duplicate-free list. `NumberTheory/ZModEnumeration` gives `Enumeration (ZMod p)` for
+`[NeZero p]` (choice-free, through `ZModChoiceFree`) with `sum_zmod_eq_sumRange`.
+
+**Counterparts.** One module per area, `TDLean/<Area>/ConstructiveCount.lean` (AIML, ARC,
+Biology, Category, Complexity, Core, Experiments, Millennium, Packages, Spectral, Symbols).
+Each row has a `…_constructive` counterpart within `[propext, Quot.sound]` and an
+`…_of_constructive` lemma that recovers the original statement through the bridge (these use
+choice, as the originals do).
+
+| Area | rows | how |
+|---|---|---|
+| AIML | 2 | `countRange` over `List.range 6` |
+| ARC | 1 | core `card` of `Unit × Unit`, `Option Unit` |
+| Biology | 4 | codon counts over the `Nucleotide³` enumeration; `isoInvariant` by injective counting on `ordCount` |
+| Category | 1 | enumeration of `TVal → TVal` |
+| Complexity | 1 | enumeration of `Fin 3 → Bool` |
+| Core | 1 | `card_point_constructive` (Mathlib-free module) |
+| Experiments | 15 | `gsum` = `sumRange`; `radiusC`, `stabilityC`, `IsOrderedC`, `specC` with `Int.natAbs` for `\|·\|` |
+| Millennium | 20 | `pointCountC`/`apC`/`apkC`/`shortCountC`/`cntZC` with the core count over `ZMod p`; `CF.cntW`/`CF.apZ`/`CF.apkZ` equal them choice-free; theta coefficients as an iterated `sumIccInt` |
+| Packages | 1 | quorums as duplicate-free lists, explicit honest witness |
+| Spectral | 1 | `countIcc` |
+| Symbols | 15 | fibre counts over the `ZMod 2` enumeration; symbol-type enumerations; list image sums; CRT by `reconstructC` (`findBelow` + `CRTChoiceFree.exists_crt`) |
+| **total** | **62** | |
+
+The four `Nat.chineseRemainder` rows (`Triangle.Composition.crt_correctness`,
+`COMPOSITION_IS_CRT`, `CoqCover40.composition_conjuncts`, `axis_projection_invertible`) are
+stated for `reconstructC`/`composeLearnersC`; `reconstruct_eq_reconstructC` shows that the two
+agree on coprime moduli and reduced residues.
+
+**Statement changes in counterparts.** Primality hypotheses in the BSD counterparts
+(`ap_sq_le_cf`, `ap_W17'`, `ap_W41'`, `ap_W800'`) are `EuclidLoop.IsPrime p`, as in the `CF`
+theorems they come from (`Nat.Prime` is linked by the classical `EuclidBridge.isPrime_iff`).
+`PLDDT` uses `Int.natAbs` for `|·|`. `quorum_honest_overlap` and `sum_image_involution` are
+over duplicate-free lists instead of `Finset`. `thetaCoeff_eq_finset` is an iterated interval sum
+instead of a sum over `Icc ×ˢ Icc`. Everything else is the original statement with the core
+`count`/`card`/`sum` in place of mathlib's.
+
+**Guards.** `Audit/CoreFinite.lean` (core library), `Audit/CoreFiniteBridge.lean` (bridge,
+`ZModEnumeration`), `Audit/ConstructiveCount.lean` (counterparts and bridges).
+
+**New patterns.**
+- To count over a finite inductive type, give `Enumeration.ofList [..] (by decide)
+  (fun x => by cases x <;> decide)` and use `attribute [local instance high]
+  TDLean.Core.Finite.decForall` for `∀` inside the counted predicate.
+- Equality of maps out of an enumerated type: `TDLean.Core.Finite.decEqPi` as a local instance
+  (mathlib's `DecidableEq (Fin n → β)` goes through `Fintype`).
+- A bridge whose `Finset.filter` carries a different `Decidable` instance than the core count:
+  `(count_congr fun _ => Iff.rfl).trans h`.
+- `(u : ZMod p) = 0 ↔ (p : ℤ) ∣ u` without choice: `Millennium.ConstructiveCount.intCast_eq_zero_iff`.
+- With the analysis imports, `Zero ℤ` is found through `Int.instNormedCommRing` (choice), so
+  a statement with `sumRange`/`sumIccInt` over `ℤ` leaks it; a section-local
+  `instance (priority := high) : Zero ℤ := ⟨(0 : ℤ)⟩` fixes it (bridge with `exact`, not `rw`).
+- `rw` that closes an `≤` goal by `rfl` uses mathlib's `le_refl` through `instLatticeInt`
+  (choice); finish with `Int.le_of_eq`/`Nat.le_of_eq` instead.
+- A two-step recursion (`| k + 2 => … f 1 … f (k + 1) … f k`) compiles to well-founded
+  recursion whose decreasing proofs use choice, and so does a theorem proved by the same
+  pattern; recurse on pairs (`apkPairC`) and induct on a conjunction.
+- Several core `List` lemmas use choice (`List.nodup_range` and friends; see `Core/FiniteList`),
+  and `omega` closing an `↔` does too: split the `↔` and call `omega` on each side.
