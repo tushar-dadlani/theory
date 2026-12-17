@@ -48,6 +48,19 @@ distributions, expectation, Markov chains, on the finite counting library) → d
 (iterated maps, orbits, invariants) → a first verified simulation → Geometry and continuous
 dynamics.
 
+### First Dynamics, Algorithms and Simulations content (2026-12-17)
+
+`lean/TDLean/Dynamics/Iterate.lean` is a small discrete-dynamics kit: iterates and orbits,
+invariants preserved along runs, and termination of run-until-stop by a decreasing `Nat` measure,
+with the fuel bound proved sufficient. On it, `lean/TDLean/Algorithms/Matching/` builds Gale–Shapley
+deferred acceptance as a step function on states, proved for every input to stop within `n²`
+proposals and to return a perfect, stable, proposer-optimal matching, and to be strategy-proof
+for proposers (Dubins–Freedman); a decidable checker `isStable` with a soundness and completeness
+proof lets anyone check a matching produced elsewhere. `lean/TDLean/Simulations/Matching.lean` runs it
+on hand-written and 100 pseudo-random markets (`docs/simulations/matching.md`). Everything is
+Mathlib-free, and every headline theorem is within `[propext]` (guards in
+`TDLean/Audit/DynamicsMatching.lean`).
+
 ## Layers (build and trust rules)
 
 The stack above says *what* the mathematics is about; these layers say *how* each module may
