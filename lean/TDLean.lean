@@ -6296,3 +6296,10 @@ import TDLean.Biology.ConstructiveQ
 import TDLean.Audit.CoreQRat
 import TDLean.Audit.CoreQRatBridge
 import TDLean.Audit.ConstructiveQ
+import TDLean.Dynamics.Iterate
+import TDLean.Algorithms.Matching.Basic
+import TDLean.Algorithms.Matching.GaleShapley
+import TDLean.Algorithms.Matching.Input
+import TDLean.Algorithms.Matching.StrategyProof
+import TDLean.Simulations.Matching
+import TDLean.Audit.DynamicsMatching
