@@ -67,7 +67,7 @@ theorem tzL_swap (F : Nat → Nat → Int) (l : List Nat) : ∀ n,
     clear tzL_swap
     induction l with
     | nil => rfl
-    | cons x l ih => show _ + _ = (_ + _) + (_ + _); rw [ih]; ring
+    | cons x l ih => show _ + _ = (_ + _) + (_ + _); rw [ih]; iring
 
 theorem tzS_swap (F : Nat → Nat → Int) (m : Nat) : ∀ n,
     tzS (fun x => tzS (fun k => F x k) n) m = tzS (fun k => tzS (fun x => F x k) m) n
@@ -78,7 +78,7 @@ theorem tzS_swap (F : Nat → Nat → Int) (m : Nat) : ∀ n,
     clear tzS_swap
     induction m with
     | zero => rfl
-    | succ m ih => show (_ + _) = (_ + _) + (_ + _); rw [ih]; ring
+    | succ m ih => show (_ + _) = (_ + _) + (_ + _); rw [ih]; iring
 
 theorem tzL_mul (c : Int) (f : Nat → Int) : ∀ l, tzL (fun x => c * f x) l = c * tzL f l
   | [] => by show (0 : Int) = c * 0; rw [Int.mul_zero]
@@ -86,7 +86,7 @@ theorem tzL_mul (c : Int) (f : Nat → Int) : ∀ l, tzL (fun x => c * f x) l = 
 
 theorem tzS_mul (c : Int) (f : Nat → Int) : ∀ n, tzS (fun x => c * f x) n = tzS f n * c
   | 0 => by show (0 : Int) = 0 * c; rw [Int.zero_mul]
-  | n + 1 => by show tzS (fun x => c * f x) n + c * f n = (tzS f n + f n) * c; rw [tzS_mul c f n]; ring
+  | n + 1 => by show tzS (fun x => c * f x) n + c * f n = (tzS f n + f n) * c; rw [tzS_mul c f n]; iring
 
 /-! ## Vectors and matrices -/
 
@@ -331,7 +331,7 @@ theorem tz_newton_of {S : List (List Nat)} {c : List Int} (hlen : c.length ≤ S
     rw [htr, hsplit, Int.ofNat_sub hD] at hc
     have e : tzS (fun k => tzGet 0 c k * tzN S (m - k)) m + (m : Int) * tzGet 0 c m =
         (tzS (fun k => tzGet 0 c k * tzN S (m - k)) m + tzGet 0 c m * S.length) -
-          ((S.length : Int) - m) * tzGet 0 c m := by ring
+          ((S.length : Int) - m) * tzGet 0 c m := by iring
     rw [e, hc, Int.sub_self]
   · have hz : ∀ n, tzAllZero (tzH S c (S.length + n)) = true ∨ True := fun _ => Or.inr trivial
     clear hz

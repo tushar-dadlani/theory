@@ -28,7 +28,6 @@ namespace TDLean.Constructive
 open Q
 
 set_option linter.unusedSimpArgs false
-set_option linter.style.longLine false
 
 namespace Cx
 
@@ -150,10 +149,23 @@ theorem euC_zero : Eqv (euC E 0) (ofR (R.ofQ 0)) := by
   refine eqv_trans (int01_congr (el_hpU (euH E 0) 0) (el_hpU E 0) fun u => ?_) h0
   exact eqv_trans (mul_respects (eqv_refl _) (eqv_trans (exp_respects (eu_K0 _)) exp_zero)) (mul_one_eqv _)
 
+/-- Integer induction up and down from `0` (Mathlib's `Int.induction_on`). -/
+private theorem int_induction_on {p : Int → Prop} (i : Int) (zero : p 0)
+    (succ : ∀ i : Nat, p i → p (i + 1)) (pred : ∀ i : Nat, p (-i) → p (-i - 1)) : p i := by
+  cases i with
+  | ofNat n =>
+    induction n with
+    | zero => exact zero
+    | succ n ih => exact succ n ih
+  | negSucc n =>
+    induction n with
+    | zero => exact pred 0 zero
+    | succ n ih => exact pred (n + 1) ih
+
 include hww h1 hi h0 in
 /-- **All coefficients vanish.** -/
 theorem euC_all (k : Int) : Eqv (euC E k) (ofR (R.ofQ 0)) := by
-  induction k using Int.induction_on with
+  induction k using int_induction_on with
   | zero => exact euC_zero E h0
   | succ i ih =>
     refine eqv_trans (euC_rec E h1 hi _) ?_
@@ -334,17 +346,17 @@ theorem eu_floor (a : Q) : ∃ r : Q, Q.Le 0 r ∧ Q.Lt r 1 ∧ Q.Eqv a (r + ofI
   have hd : (0 : Int) < (a.den : Int) := Int.ofNat_lt.2 a.den_pos
   refine ⟨⟨a.num % (a.den : Int), a.den, a.den_pos⟩, ?_, ?_, ?_⟩
   · unfold Q.Le
-    simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.zero_mul, Nat.cast_one, Int.mul_one]
+    simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.zero_mul, Int.natCast_one, Int.mul_one]
     exact Int.emod_nonneg _ (Int.ne_of_gt hd)
   · unfold Q.Lt
-    simp only [show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Nat.cast_one, Int.mul_one, Int.one_mul]
+    simp only [show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_one, Int.mul_one, Int.one_mul]
     exact Int.emod_lt_of_pos _ hd
   · unfold Q.Eqv ofInt
-    simp only [add_num, add_den, Nat.cast_mul, Nat.cast_one, Int.mul_one]
+    simp only [add_num, add_den, Int.natCast_mul, Int.natCast_one, Int.mul_one]
     have h := Int.mul_ediv_add_emod a.num (a.den : Int)
     generalize a.num / (a.den : Int) = n at h ⊢
     generalize a.num % (a.den : Int) = m at h ⊢
-    rw [← h]; ring
+    rw [← h]; iring
 
 include hww h1 hi h0 in
 /-- **`G(a + ib) = 0`** for all rationals `a, b`. -/
@@ -354,11 +366,11 @@ theorem eu_rat (a b : Q) : Eqv (G ⟨R.ofQ a, R.ofQ b⟩) (ofR (R.ofQ 0)) := by
     rcases Int.lt_or_le 0 r.num with h | h
     · refine eu_rat01 E hww h1 hi h0 ?_ hr1 b
       unfold Q.Lt
-      simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.zero_mul, Nat.cast_one, Int.mul_one]
+      simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.zero_mul, Int.natCast_one, Int.mul_one]
       exact h
     · have h0' : r.num = 0 := by
         unfold Q.Le at hr0
-        simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.zero_mul, Nat.cast_one,
+        simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.zero_mul, Int.natCast_one,
           Int.mul_one] at hr0
         omega
       have hq : Q.Eqv r 0 := by unfold Q.Eqv; simp only [h0', show (0 : Q).num = 0 from rfl, Int.zero_mul]
@@ -378,7 +390,7 @@ theorem eu_rat (a b : Q) : Eqv (G ⟨R.ofQ a, R.ofQ b⟩) (ofR (R.ofQ 0)) := by
       refine RE.eqv [] (e1 := .add (.const (r + ofInt (Int.negSucc m))) (.const (mq (m + 1)))) (e2 := .const r)
         fun v => ?_
       simp only [RE.ev]; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, Int.negSucc_eq]; push_cast; ring
+      simp only [add_num, add_den, Int.negSucc_eq]; push_cast; iring
     exact eqv_trans (eqv_symm (eu_shiftN E h1 _ (m + 1))) (eqv_trans (E.eF e) hrz)
 
 include hww h1 hi h0 in
@@ -412,7 +424,7 @@ theorem eu_zero (z : Cx) : Eqv (G z) (ofR (R.ofQ 0)) := by
     (e2 := .add (.const 0) (.const (ofInt ((1 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring)
+        show (0 : Q).den = 1 from rfl]; push_cast; iring)
 
 end
 

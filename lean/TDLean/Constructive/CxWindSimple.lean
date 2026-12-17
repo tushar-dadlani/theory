@@ -26,7 +26,6 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
-set_option linter.style.longLine false
 
 theorem subc_der_alg (A B C h c : Cx) :
     Eqv (((A + -c) + -(B + -c)) + -(C * h)) ((A + -B) + -(C * h)) :=

@@ -23,9 +23,7 @@ namespace TDLean.Millennium.BSD.RVZ
 
 open TDLean.Constructive TDLean.Constructive.Cx Q
 
-set_option linter.style.longLine false
 set_option linter.unusedSimpArgs false
-set_option linter.style.show false
 
 /-! ## 1. Decay of `f(t, x)` uniformly for `|t| ≤ M` -/
 

@@ -35,7 +35,6 @@ namespace TDLean.Millennium.BSD.RVZ
 
 open TDLean.Constructive TDLean.Constructive.Cx Q
 
-set_option linter.style.longLine false
 set_option linter.unusedSimpArgs false
 
 /-! ## 1. The functions -/

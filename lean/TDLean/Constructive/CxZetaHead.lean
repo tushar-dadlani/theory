@@ -12,6 +12,7 @@
 import TDLean.Constructive.CxEMSharp
 import TDLean.Constructive.CxHardyZ
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -58,7 +59,7 @@ theorem zhead_err (t : R) {Tl Tu N0 M : Nat} (hl : R.Le (R.ofQ (mq (Tl + 1))) (R
       (R.ofQ (mq 2 * mq (M + 1) * (mq 2 * invSucc Tl)) + R.ofQ (mq 2 * invSucc M) + R.ofQ (mq (Tu + 1) * (mq 2 * invSucc (N0 + 1))) +
         R.ofQ (mq 2 * invSucc Tl) * (R.ofQ (mq (2 * emC (Tu + 1))) * (R.ofQ (invSucc M) *
           R.ofQ (invSucc (N0 + 1) * invSucc (N0 + 1) * invSucc N0)))) := by
-  set s := wLine t + wLine t with hsdef
+  iset s := wLine t + wLine t with hsdef
   have es : Eqv s ⟨R.ofQ (invSucc 1), t⟩ := wLine_two t
   have hre : R.Eqv s.re (R.ofQ (invSucc 1)) := es.1
   have hS : R.Le (norm s) (R.ofQ (mq (Tu + 1))) := by

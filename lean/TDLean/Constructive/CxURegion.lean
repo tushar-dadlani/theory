@@ -59,7 +59,7 @@ theorem zone_hi {T1 : Nat} (hT : 6 ≤ T1) {s : Cx} (hre : R.Le (R.abs (s.re + -
   have hi := hi_of_absQ him
   have r1 : Q.Le (mq T1 + -qZ65) (s.im.seq 999) := by
     refine R.ofQ_le_reflect (R.le_trans (R.ofQ_le (show Q.Le (mq T1 + -qZ65) ((mq T1 + -qH) + -invSucc 999) by
-      unfold Q.Le mq ofInt qZ65 qH invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; omega))
+      unfold Q.Le mq ofInt qZ65 qH invSucc; simp only [add_num, add_den, neg_num, neg_den]; omega))
       (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const ((mq T1 + -qH) + -invSucc 999))
         (e2 := .add (.const (mq T1 + -qH)) (.neg (.const (invSucc 999)))) fun _ => Q.eqv_refl _))
         (R.le_trans (R.add_le_add lo (R.neg_le_neg (R.le_trans (R.le_abs_self' _) hy'))) (R.le_of_eqv (RE.eqv [s.im]
@@ -71,7 +71,7 @@ theorem zone_hi {T1 : Nat} (hT : 6 ≤ T1) {s : Cx} (hre : R.Le (R.abs (s.re + -
       fun v => by qr2)) (R.add_le_add hi (R.le_trans (R.neg_le_neg (R.neg_abs_le_self' _)) (R.le_of_eqv (RE.eqv [R.abs (s.im + -R.ofQ (s.im.seq 999))]
         (e1 := .neg (.neg (.var 0))) (e2 := .var 0) fun v => by qr2))))) (R.le_trans (R.add_le_add (R.le_refl _) hy')
       (R.le_trans (R.le_of_eqv R.ofQ_add) (R.ofQ_le (by
-        unfold Q.Le mq ofInt qZ65 qH invSucc; simp only [add_num, add_den]; push_cast; omega)))))
+        unfold Q.Le mq ofInt qZ65 qH invSucc; simp only [add_num, add_den]; omega)))))
   refine zone_of_w hT (σ0 := 1) (y0 := s.im.seq 999) (Q.le_refl 1) (by decide) r1 r2 ?_
   change R.Le (R.abs (s.re + -R.ofQ 1) + R.abs (s.im + -R.ofQ (s.im.seq 999))) _
   exact R.le_trans (R.add_le_add hre hy') (R.le_trans (R.le_of_eqv R.ofQ_add) (R.ofQ_le (by unfold q18 invSucc Q.Le; decide)))
@@ -241,7 +241,6 @@ theorem q_read_hi {x : Q} {T0 : Nat} (h : ¬ Q.Le x (mq (T0 + 1))) : Q.Le (mq T0
   have := Q.lt_of_not_le h
   unfold Q.Lt Q.Le mq ofInt invSucc at *
   simp only [add_num, add_den, neg_num, neg_den] at *
-  push_cast at *
   have hd := x.den_pos
   iring_nf at *; omega
 
@@ -249,12 +248,11 @@ theorem q_read_lo {x : Q} {T0 : Nat} (h : ¬ Q.Le (-mq (T0 + 1)) x) : Q.Le (x + 
   have := Q.lt_of_not_le h
   unfold Q.Lt Q.Le mq ofInt invSucc at *
   simp only [add_num, add_den, neg_num, neg_den] at *
-  push_cast at *
   have hd := x.den_pos
   iring_nf at *; omega
 
 theorem q_read_mid {T0 : Nat} : Q.Le (mq (T0 + 1) + invSucc 999) (mq (T0 + 2)) := by
-  unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den]; push_cast; omega
+  unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den]; omega
 
 theorem zrK_le_KU (a b T0 T : Nat) : zrK (T0 + 2) ≤ KU a b T0 T :=
   Nat.le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _)
@@ -293,7 +291,7 @@ theorem urg_apart (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 2) 
         have e := eta_eqv (zrg_edom (T0 + 2) hZ).1 (zrg_edom (T0 + 2) hZ).2 (urg_edom h).1 (urg_edom h).2 (eqv_refl s)
         exact R.le_trans (R.ofQ_le (invSucc_anti (zrK_le_KU a b T0 T)))
           (R.le_of_le_of_eqv w (norm_respects (add_respects (eqv_refl _) (mul_respects (eqv_refl _) e))))
-      · unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
+      · unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; iring
 
 /-- **The region `σ ≥ 1 − c/log T` as a Newman region.** -/
 def uReg (a b T0 T : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 2) + b) (hT0 : 6 ≤ T0)

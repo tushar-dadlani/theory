@@ -62,11 +62,11 @@ theorem diag_nat {A B : Nat} (hA : 1 ≤ A) (hB : 1 ≤ B) {n n' : Nat} :
     have hB' : 0 < B' := Nat.pos_of_ne_zero (by rintro rfl; simp at hB)
     have hk1 : 1 ≤ k := Nat.pos_of_ne_zero (by rintro rfl; simp at hk)
     refine ⟨k - 1, by rw [hk, show k - 1 + 1 = k by omega, Nat.mul_comm], ?_⟩
-    have : (n' + 1) * B' = k * A' * B' := by rw [← h1, hk]; ring
+    have : (n' + 1) * B' = k * A' * B' := by rw [← h1, hk]; iring
     have h2 : n' + 1 = k * A' := Nat.eq_of_mul_eq_mul_right hB' this
     rw [h2, show k - 1 + 1 = k by omega]
   · rintro ⟨r, h1, h2⟩
-    rw [h1, h2]; ring
+    rw [h1, h2]; iring
 
 theorem le_mul_pos {r B : Nat} (hB : 1 ≤ B) : r + 1 ≤ (r + 1) * B := Nat.le_mul_of_pos_right _ hB
 

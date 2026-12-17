@@ -21,6 +21,7 @@
 import TDLean.Constructive.CxLamEval1
 import TDLean.Constructive.CxThetaModel
 import TDLean.Core.Ring
+import TDLean.Core.CompileRec
 
 namespace TDLean.Constructive
 

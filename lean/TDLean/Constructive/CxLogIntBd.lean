@@ -230,7 +230,7 @@ theorem q1n : (1 : Q).num = 1 := rfl
 theorem q1d : (1 : Q).den = 1 := rfl
 
 macro "lqs" : tactic => `(tactic| first | qringc | (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den,
-  neg_num, neg_den, mul_num, mul_den, Int.natCast_mul] <;> (try push_cast) <;> first | done | ring | decide))
+  neg_num, neg_den, mul_num, mul_den, Int.natCast_mul] <;> (try push_cast) <;> first | done | iring | decide))
 
 theorem qlt_congr {a b a' b' : Q} (h : Q.Lt a b) (ea : Q.Eqv a a') (eb : Q.Eqv b b') : Q.Lt a' b' :=
   Q.lt_of_le_of_lt (Q.le_of_eqv (Q.eqv_symm ea)) (Q.lt_of_lt_of_le h (Q.le_of_eqv eb))

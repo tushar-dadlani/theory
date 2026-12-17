@@ -16,6 +16,7 @@
 import TDLean.Constructive.CxLamEval
 import TDLean.Constructive.CxLamTrunc1
 import TDLean.Core.Ring
+import TDLean.Core.CompileRec
 
 namespace TDLean.Constructive
 

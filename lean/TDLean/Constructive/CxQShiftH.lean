@@ -64,7 +64,7 @@ theorem qk_s1 {x y : Q} (hp : QkP x y) : R.Le (qks x y).re (R.ofQ (mq 3 * invSuc
 macro "qk_ring" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
   mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
   show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl,
-  show (3 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_add]; push_cast; ring))
+  show (3 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_add]; push_cast; iring))
 
 theorem qk_absq {q a b c : Q} (h1 : Q.Le a q) (h2 : Q.Le q b) (hb : Q.Le b c) (ha : Q.Le (-c) a) :
     R.Le (R.abs (R.ofQ q)) (R.ofQ c) :=

@@ -166,7 +166,7 @@ theorem exp_neg_quarter_i (i : Nat) : R.Le (R.exp (-(R.ofQ (invSucc 3) * R.ofQ (
   refine R.eqv_trans ?_ (R.mul_respects (R.eqv_refl _) (R.eqv_symm (rpow2 i)))
   exact RE.eqv [R.ofQ (invSucc i) * R.ofQ (invSucc i)] (e1 := .mul (.const (mq E1)) (.mul (.const (mq 256)) (.var 0)))
     (e2 := .mul (.const (mq (256 * E1))) (.var 0)) fun v => by
-      simp only [RE.ev]; generalize E1 = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
+      simp only [RE.ev]; generalize E1 = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; iring
 
 /-- The tail constant `9·256E₁·e^{−(U+1)/4}`. -/
 abbrev cH (U : Nat) : R := R.ofQ (mq (9 * (256 * E1))) * R.exp (-(R.ofQ (invSucc 3) * R.ofQ (mq (U + 1))))
@@ -189,7 +189,7 @@ theorem HlF_tail (t : R) (U : Nat) {ω : Nat → Nat → Nat} {K : Nat} (hU : Lo
   · exact RE.eqv [R.exp (-(R.ofQ (invSucc 3) * R.ofQ (mq (U + 1)))), r2 i]
       (e1 := .mul (.const (mq 9)) (.mul (.var 0) (.mul (.const (mq (256 * E1))) (.var 1))))
       (e2 := .mul (.mul (.const (mq (9 * (256 * E1)))) (.var 0)) (.var 1)) fun v => by
-        simp only [RE.ev]; generalize E1 = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
+        simp only [RE.ev]; generalize E1 = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; iring
 
 /-! ### `Re Bot(t) = 2 Re ∫_0^{U+1} H(x)e^{itx/2} dx` -/
 

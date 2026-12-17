@@ -17,6 +17,7 @@ import TDLean.Constructive.CxRSRotate
 import TDLean.Constructive.CxThetaCx
 import TDLean.Constructive.CxHardyNum
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -248,7 +249,7 @@ theorem Hth_decay {w : Cx} {S : Nat} (hS : R.Le (norm w) (R.ofQ (mq S))) {φ : Q
     ∀ n (z : Cx), R.Le (R.ofQ (mq n)) z.re → R.Le (R.ofQ 0) z.im → R.Le z.im (R.ofQ φ) →
       R.Le (norm (Hth w φ hc hφ z)) (R.ofQ (mq (KsTh S Kk Bb)) * R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc 0)) n) := by
   intro n z hn _ _
-  set u := clS φ z with hu
+  iset u := clS φ z with hu
   have hu0 : R.Le (R.ofQ 0) u.re := R.rpos_nonneg _
   have hu1 : R.Le (R.ofQ 0) u.im := R.clampQ_lo _ _ _
   have hu2 : R.Le u.im (R.ofQ φ) := R.clampQ_hi hφ _

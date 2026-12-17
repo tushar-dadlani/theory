@@ -8,6 +8,7 @@
 -/
 import TDLean.Constructive.CxKern
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -144,8 +145,8 @@ theorem pair_id (θ : R) {Rb : Nat} (hθ : R.Le (R.abs θ) (R.ofQ (mq Rb))) (t :
       -intI (Fpair A hy0 hcos yq θ t) (Fpair_uci A hy0 hcos hy hH hm hA hy1 yq hyq θ hθ (show U + 1 + D + Rb ≤ A' by omega) t hT)
         (negmq_abs_le (U + 1 + D)) (mq_abs_le (U + 1 + D))))
       (epsPair A C0 U D Rb) := by
-  set S := U + 1 + D
-  set M := S + Rb + 1
+  iset S := U + 1 + D
+  iset M := S + Rb + 1
   have hfM := Fpair_uci A hy0 hcos hy hH hm hA hy1 yq hyq θ hθ (show M + Rb ≤ A' by omega) t hT
   have hfe : ∀ x x', R.Eqv x x' → Eqv (Fpair A hy0 hcos yq θ t x) (Fpair A hy0 hcos yq θ t x') := fun x x' e =>
     mul_respects (HT_resp A hy0 hcos ⟨R.add_respects e (R.eqv_refl _), R.eqv_refl _⟩)
@@ -200,9 +201,9 @@ theorem pair_id (θ : R) {Rb : Nat} (hθ : R.Le (R.abs θ) (R.ofQ (mq Rb))) (t :
   have econg : Eqv (intI (Fpair A hy0 hcos yq θ t) hfM (negmq_abs_le' (show S ≤ M by omega)) (mq_abs_le' (show S ≤ M by omega)))
       (intI (Fpair A hy0 hcos yq θ t) (Fpair_uci A hy0 hcos hy hH hm hA hy1 yq hyq θ hθ (show U + 1 + D + Rb ≤ A' by omega) t hT)
         (negmq_abs_le (U + 1 + D)) (mq_abs_le (U + 1 + D))) := intI_congr _ _ _ _ _ _ fun _ => eqv_refl _
-  set X1 := intI (fun x => Fpair A hy0 hcos yq θ t (x + θ)) hsh (negmq_abs_le' hU1S) (mq_abs_le' hU1S)
-  set X2 := intI (fun x => Fpair A hy0 hcos yq θ t (x + θ)) hsh (negmq_abs_le S) (mq_abs_le S)
-  set X3 := intI (Fpair A hy0 hcos yq θ t) hfM (negmq_abs_le' (show S ≤ M by omega)) (mq_abs_le' (show S ≤ M by omega))
+  iset X1 := intI (fun x => Fpair A hy0 hcos yq θ t (x + θ)) hsh (negmq_abs_le' hU1S) (mq_abs_le' hU1S)
+  iset X2 := intI (fun x => Fpair A hy0 hcos yq θ t (x + θ)) hsh (negmq_abs_le S) (mq_abs_le S)
+  iset X3 := intI (Fpair A hy0 hcos yq θ t) hfM (negmq_abs_le' (show S ≤ M by omega)) (mq_abs_le' (show S ≤ M by omega))
   have tri : R.Le (norm (X1 + -X3)) (norm (X2 + -X1) + norm (X2 + -X3)) := by
     refine R.le_of_eqv_of_le (norm_respects (show Eqv (X1 + -X3) (-(X2 + -X1) + (X2 + -X3)) from
       ⟨RE.eqv [X1.re, X2.re, X3.re] (e1 := .add (.var 0) (.neg (.var 2))) (e2 := .add (.neg (.add (.var 1) (.neg (.var 0))))

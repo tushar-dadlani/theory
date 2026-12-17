@@ -32,7 +32,7 @@ namespace TDLean.Constructive
 
 open Q
 
-macro "glq" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, mq, ofInt, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+macro "glq" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, mq, ofInt, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))
 
 /-- `c ≤ X` from `c − 1/(i+1) ≤ X` for every `i`. -/
 theorem R.ge_of_all_sub {X : R} {c : Q} (h : ∀ i, R.Le (R.ofQ (c + -invSucc i)) X) : R.Le (R.ofQ c) X :=

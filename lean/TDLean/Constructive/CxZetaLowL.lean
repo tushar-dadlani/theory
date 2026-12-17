@@ -31,7 +31,7 @@ theorem hdom_okF (F z : Nat) {Kη B Ee L0 : Nat}
     RE.eqv [] (e1 := .mul (.mul (.const (mq 4)) (.add (.const (mq L0)) (.const 2))) (.const (mq (9 + 1))))
       (e2 := .const (mq (40 * (L0 + 2)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
   have hexp := R.le_of_le_of_eqv (exp_neg_ge (40 * (L0 + 2))) (R.exp_respects (R.neg_respects (R.eqv_symm hx)))
   have i3 := R.ofQ_le (invSucc_nonneg 3)
   have hA := R.mul_le_mul_left' i3 hexp
@@ -68,8 +68,8 @@ theorem hdom_okF (F z : Nat) {Kη B Ee L0 : Nat}
   generalize ((F + 1)) ^ B = P at hp1 h2 ⊢
   generalize E1 ^ (40 * (L0 + 2)) = W at hp2 h2 ⊢
   unfold Q.Le; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast at h2 ⊢
-  rw [Nat.cast_sub hp1, Nat.cast_sub hp2, Nat.cast_sub hG]; push_cast
-  exact Eq.trans_le (by ring) (LE.le.trans_eq h2 (by ring))
+  rw [Int.natCast_sub hp1, Int.natCast_sub hp2, Int.natCast_sub hG]; push_cast
+  exact Int.le_trans (Int.le_of_eq (by iring)) (Int.le_trans h2 (Int.le_of_eq (by iring)))
 
 
 /-- The pigeonhole spacing. -/
@@ -86,7 +86,7 @@ theorem dgap (Sh : Nat) :
 theorem hmwc_ok (F : Nat) : Q.Le (invSucc 0) (mq ((2 * F + 9) * (2 * F + 9)) * (cfc * (invSucc 9 * invSucc 9))) := by
   have h : 81 ≤ (2 * F + 9) * (2 * F + 9) := Nat.mul_le_mul (show 9 ≤ 2 * F + 9 by omega) (show 9 ≤ 2 * F + 9 by omega)
   have h' : ((81 : Nat) : Int) ≤ (((2 * F + 9) * (2 * F + 9) : Nat) : Int) := Int.ofNat_le.2 h
-  unfold cfc; simp only [Q.Le, mq, ofInt, invSucc, mul_num, mul_den]; push_cast at h' ⊢; omega
+  unfold cfc; simp only [Q.Le, mq, ofInt, invSucc, mul_num, mul_den]; omega
 
 theorem dgapL (T : Nat) :
     R.Eqv (R.ofQ (invSucc 1 * invSucc (ShL T)) + -R.ofQ (invSucc (FL T))) (R.ofQ (invSucc (FL T))) := by

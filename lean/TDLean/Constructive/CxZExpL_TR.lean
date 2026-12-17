@@ -16,7 +16,6 @@ namespace Cx
 
 -- One kernel call per term; synchronous elaboration.
 set_option Elab.async false
-set_option linter.style.longLine false
 set_option maxRecDepth 20000
 
 theorem tcTR_0 : tchk3 ztTR 0 = true := by decide +kernel

@@ -39,6 +39,23 @@ def bqK (F z S : Nat) : Nat := 7 * bqw F z S - 1
 def bqKη (F z S : Nat) : Nat := 4 ^ (bqD F z S + 3) * (4 * bqA F z S) - 1
 def bqk (F z S : Nat) : Nat := 2 * (S + 1) * (4 * bqA F z S) - 1
 
+/-! ### Algebra with every quantity abstract (keeps the kernel off the large constants) -/
+
+private theorem pow_split (X E m L : Nat) :
+    X * (E ^ (40 * (m + L + 2)) * E ^ (40 * (m + L + 2))) = X * E ^ (80 * (L + 2)) * E ^ (80 * m) := by
+  rw [Nat.mul_assoc, ← Nat.pow_add, ← Nat.pow_add]; congr 2; omega
+
+private theorem bqA_shuffle (a G b d : Nat) : 4 * a * G * b * 32 * d = G * (4 * a * b * 32 * d) := by iring
+
+private theorem bqr1_alg (a b c : Nat) : a + b * (80 * c) = a + 80 * b * c := by iring
+
+private theorem bqC_alg (u a p S : Nat) : u * a * p + 4 * a * p + S + 2 = u * (a * p) + 4 * (a * p) + S + 2 := by
+  iring
+
+private theorem hD_alg1 (E r : Nat) : (8 * E + 7) * r = 8 * (E * r) + 7 * r := by iring
+
+private theorem hD_alg2 (E r : Nat) : 2 * E * (4 * r) = 8 * (E * r) := by iring
+
 /-! ### The Nat hypotheses -/
 
 theorem bqA0_pos (F z S : Nat) : 0 < bqA0 F z S := by
@@ -51,7 +68,7 @@ theorem bqA0_pos (F z S : Nat) : 0 < bqA0 F z S := by
 theorem bqA_eq (F z S : Nat) : bqA F z S = bqA0 F z S * E1 ^ (80 * (bpL1 z S + 2)) * E1 ^ (80 * bqm F z S) := by
   unfold bqA bqA0 bqL0
   generalize bqm F z S = m; generalize bpL1 z S = L; generalize bpB z S = B
-  ring
+  exact pow_split _ E1 m L
 
 theorem bqA_pos (F z S : Nat) : 1 ≤ bqA F z S := by
   rw [bqA_eq]; exact Nat.mul_pos (Nat.mul_pos (bqA0_pos F z S) (Nat.pow_pos E1_pos)) (Nat.pow_pos E1_pos)
@@ -68,7 +85,7 @@ theorem bq_hlam (F z S : Nat) : 16 * ((2 * z + 2) * (2 * z + 2)) * (bpX S * bpX 
   have h4 : 2 ^ L ≤ 4 ^ L := Nat.pow_le_pow_left (by decide) _
   have h49 : 1 ≤ 49 ^ bpB z S := Nat.one_le_pow _ _ (by decide)
   calc Y * 4 ^ bqm F z S ≤ 4 ^ L * 4 ^ bqm F z S := Nat.mul_le_mul_right _ (Nat.le_trans (Nat.le_of_lt hY) h4)
-    _ = 1 * 4 ^ (bqm F z S + L) := by rw [Nat.pow_add]; ring
+    _ = 1 * 4 ^ (bqm F z S + L) := by rw [Nat.pow_add, Nat.one_mul, Nat.mul_comm]
     _ ≤ _ := Nat.mul_le_mul_right _ h49
 
 theorem bq_hdom (F z S : Nat) : bqA F z S ≤ (bqA F z S - 1 + 1) * (bqA F z S - 1 + 1) := by
@@ -78,7 +95,7 @@ theorem bq_hge (F z S : Nat) : 2 * (2 * z + 2) ≤ bqA F z S - 1 + 1 := by
   rw [bqA_succ]
   have e : bqA F z S = (8 * (2 * z + 2) * (2 * z + 2)) * (4 * 3 ^ bpB z S * ((F + 1) ^ bpB z S * (F + 1) ^ bpB z S) * 32 *
       (E1 ^ (40 * (bqL0 F z S + 2)) * E1 ^ (40 * (bqL0 F z S + 2)))) := by
-    unfold bqA; generalize E1 = E; generalize bqL0 F z S = L; generalize bpB z S = B; ring
+    unfold bqA; exact bqA_shuffle _ _ _ _
   have h32 : 0 < F + 1 := Nat.succ_pos F
   have hR : 1 ≤ 4 * 3 ^ bpB z S * ((F + 1) ^ bpB z S * (F + 1) ^ bpB z S) * 32 *
       (E1 ^ (40 * (bqL0 F z S + 2)) * E1 ^ (40 * (bqL0 F z S + 2))) :=
@@ -93,9 +110,9 @@ theorem bq_hge (F z S : Nat) : 2 * (2 * z + 2) ≤ bqA F z S - 1 + 1 := by
 theorem bq_key (F z S : Nat) : (S + 1) * emK S 0 * 17 * (4 * bqA F z S) ≤ 2 ^ bqr1 F z S ∧ 4 * bqA F z S ≤ 2 ^ bqr1 F z S ∧
     S + 2 ≤ 2 ^ bqr1 F z S := by
   have hCQ := mul_pow_le (bqC F z S) E1 bE (80 * bqm F z S) bE_spec
-  rw [show blen (bqC F z S) + bE * (80 * bqm F z S) = bqr1 F z S by unfold bqr1; ring] at hCQ
+  rw [show blen (bqC F z S) + bE * (80 * bqm F z S) = bqr1 F z S by unfold bqr1; exact bqr1_alg _ _ _] at hCQ
   have e : bqC F z S = (S + 1) * emK S 0 * 17 * 4 * (bqA0 F z S * E1 ^ (80 * (bpL1 z S + 2))) +
-      4 * (bqA0 F z S * E1 ^ (80 * (bpL1 z S + 2))) + S + 2 := by unfold bqC; ring
+      4 * (bqA0 F z S * E1 ^ (80 * (bpL1 z S + 2))) + S + 2 := by unfold bqC; exact bqC_alg _ _ _ _
   rw [e] at hCQ; rw [bqA_eq]
   exact key_gen (Nat.pow_pos E1_pos) hCQ
 
@@ -105,15 +122,15 @@ theorem bq_hr (F z S : Nat) : bqN0 F z S + 2 = 2 ^ bqr F z S := by
   have := Nat.le_trans (bq_key F z S).2.2 (bq_r F z S); unfold bqN0; omega
 
 theorem bq_hr1 (F z S : Nat) : (2 ^ bqr1 F z S) ^ 16 ≤ bqN0 F z S + 1 + 1 := by
-  rw [← Nat.pow_mul, show bqr1 F z S * 16 = bqr F z S by unfold bqr; ring]; have := bq_hr F z S; omega
+  rw [← Nat.pow_mul, show bqr1 F z S * 16 = bqr F z S by unfold bqr; exact Nat.mul_comm _ _]; have := bq_hr F z S; omega
 
 theorem bq_hN0 (F z S : Nat) : S ≤ bqN0 F z S := by
   have := Nat.le_trans (bq_key F z S).2.2 (bq_r F z S); have := bq_hr F z S; omega
 
 theorem bq_hD (F z S : Nat) : 2 * E1 * (4 * bqr F z S) ≤ bqD F z S + 1 := by
   unfold bqD; generalize E1 = E; generalize bqr F z S = r
-  have e1 : (8 * E + 7) * r = 8 * (E * r) + 7 * r := by ring
-  have e2 : 2 * E * (4 * r) = 8 * (E * r) := by ring
+  have e1 : (8 * E + 7) * r = 8 * (E * r) + 7 * r := hD_alg1 E r
+  have e2 : 2 * E * (4 * r) = 8 * (E * r) := hD_alg2 E r
   omega
 
 theorem bq_hD2 (F z S : Nat) : ((S + 1) * (bqN0 F z S + 1) + 1 + (S + 1) + (S + 1) * S) * (2 * 2 ^ (4 * bqr F z S)) *
@@ -121,7 +138,7 @@ theorem bq_hD2 (F z S : Nat) : ((S + 1) * (bqN0 F z S + 1) + 1 + (S + 1) + (S + 
   rw [bqA_succ]
   refine hD2_gen (bq_hr F z S) (bq_hN0 F z S) (Nat.le_trans (bq_key F z S).2.1 (bq_r F z S)) ?_
   unfold bqD; generalize E1 = E; generalize bqr F z S = r
-  have : (8 * E + 7) * r = 8 * (E * r) + 7 * r := by ring
+  have : (8 * E + 7) * r = 8 * (E * r) + 7 * r := hD_alg1 E r
   omega
 
 theorem bq_hT5 (F z S : Nat) : (S + 1) * emK S 0 * 17 * (4 * (bqA F z S - 1 + 1)) ≤ 2 ^ bqr1 F z S := by
@@ -140,7 +157,7 @@ theorem bq_hKη (F z S : Nat) : 4 ^ (bqD F z S + 3) * (4 * (bqA F z S - 1 + 1)) 
 /-! ### The master parameter -/
 
 theorem bq_len (F z S : Nat) : bqD F z S + 3 = bpα * bqm F z S + bqβ F z S := by
-  unfold bqD bqr bqr1 bpα bqβ; ring
+  unfold bqD bqr bqr1 bpα bqβ; iring
 
 theorem bq_lin (F z S : Nat) : 14 * bqw F z S ≤ 2 ^ bqm F z S ∧ bqD F z S + 3 + 1 ≤ 2 ^ bqm F z S := by
   have hp := lin_pow bpa (bqb' F z S)
@@ -153,9 +170,9 @@ theorem bq_lin (F z S : Nat) : 14 * bqw F z S ≤ 2 ^ bqm F z S ∧ bqD F z S + 
   generalize eB (9 + 1) = c at hw hp ⊢
   generalize bqm F z S = m at hl hp ⊢
   rw [hl] at hw ⊢
-  have e1 : (168 * c + 1) * bpα * m + ((168 * c + 1) * bqβ F z S + 14) = 168 * c * (bpα * m + bqβ F z S) + (bpα * m + bqβ F z S) + 14 := by ring
-  have e2 : 3 * ((bpα * m + bqβ F z S) * (4 * c)) = 12 * (c * (bpα * m + bqβ F z S)) := by ring
-  have e3 : 168 * c * (bpα * m + bqβ F z S) = 14 * (12 * (c * (bpα * m + bqβ F z S))) := by ring
+  have e1 : (168 * c + 1) * bpα * m + ((168 * c + 1) * bqβ F z S + 14) = 168 * c * (bpα * m + bqβ F z S) + (bpα * m + bqβ F z S) + 14 := by iring
+  have e2 : 3 * ((bpα * m + bqβ F z S) * (4 * c)) = 12 * (c * (bpα * m + bqβ F z S)) := by iring
+  have e3 : 168 * c * (bpα * m + bqβ F z S) = 14 * (12 * (c * (bpα * m + bqβ F z S))) := by iring
   exact ⟨by omega, by omega⟩
 
 theorem bq_hM (F z S : Nat) : bqD F z S + 3 + 1 ≤ 2 ^ bqm F z S := (bq_lin F z S).2

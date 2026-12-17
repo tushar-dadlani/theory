@@ -12,7 +12,6 @@ open Q
 
 namespace Cx
 
-set_option linter.style.longLine false
 set_option maxRecDepth 100000
 
 abbrev thx100 : Q × Q := (⟨1001, 20, by decide⟩, ⟨8015, 1024, by decide⟩)

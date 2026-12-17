@@ -15,6 +15,7 @@ import TDLean.Constructive.CxSubst
 import TDLean.Constructive.CxExpLog
 import TDLean.Constructive.CxHardyFin
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -58,7 +59,7 @@ theorem wsign_pos {g : R → Cx} {M : Nat} {ω : Nat → Nat} (hg : UCI g M ω) 
         (R.le_trans (R.add_le_add (lo_of_abs (R.abs_sub_seq (g (R.ofQ (R.pt u v N i))).re k)) (R.le_refl _)) ?_)
       exact R.le_trans (R.add_le_add (R.ofQ_le hlt) (R.le_refl _)) (R.le_of_eqv (RE.eqv []
         (e1 := .add (.const (θ + invSucc k)) (.const (invSucc k))) (e2 := .const (θ + invSucc k + invSucc k)) fun _ => by qfm))
-    set θ' : Q := θ + invSucc k + invSucc k with hθ'
+    iset θ' : Q := θ + invSucc k + invSucc k with hθ'
     have hθ'0 : Q.Le 0 θ' := Q.add_nonneg (Q.add_nonneg hθ (invSucc_nonneg k)) (invSucc_nonneg k)
     have hst := step_nonneg huv N
     -- Riemann sums

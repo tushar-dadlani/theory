@@ -34,7 +34,6 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
-set_option linter.style.longLine false
 
 /-- **RH ⇒ monotonicity** (a consequence of RH): under the Riemann hypothesis, `|ξ(w − γ)|² ≤ |ξ(w)|²` for every
 rational `γ > 0` and every `w` with `Re w ≥ 1/4 + γ/2`. -/

@@ -121,7 +121,7 @@ theorem zeta_int_loPJ
     have k := zXk_le hT
     have hq : Q.Le (mq (T - 1)) (mq T + -invSucc 3) := by
       unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast
-      rw [Nat.cast_sub (by omega : 1 ≤ T)]; push_cast; omega
+      rw [Int.natCast_sub (by omega : 1 ≤ T)]; push_cast; omega
     have hT1 : Q.Le (mq (T - 1)) (zHt T iy) := Q.le_trans hq zHt_lo
     have e : Q.Eqv (mq (T - 1) * mq (2 ^ zkX T)) (mq ((T - 1) * 2 ^ zkX T)) := by
       unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring

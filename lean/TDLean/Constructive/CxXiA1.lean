@@ -85,7 +85,7 @@ theorem xa1_cancel_add_alg (a b : Cx) : Eqv ((a + b) + -a) b :=
 macro "qr2a" : tactic =>
   `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
     show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl]; push_cast; ring))
+    show (0 : Q).den = 1 from rfl]; push_cast; iring))
 
 theorem two_mul_alg (x : Cx) : Eqv (ofR (R.ofQ 2) * x) (x + x) :=
   ⟨RE.eqv [x.re, x.im] (e1 := .add (.mul (.const 2) (.var 0)) (.neg (.mul (.const 0) (.var 1))))

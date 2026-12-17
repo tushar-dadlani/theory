@@ -44,13 +44,14 @@ theorem qpw_pMid (j : Nat) : ∀ k, Q.Eqv (qpw (pMid j) k) (mpw j k)
     simp only [mul_num, mul_den, Nat.pow_succ, Int.natCast_mul] at ih ⊢
     unfold pMid
     simp only []
-    push_cast at ih ⊢
+    simp only [Int.natCast_pow, Int.natCast_mul, Int.natCast_add, Nat.ToInt.natCast_ofNat] at ih ⊢
     have e : (qpw (pMid j) k).num * ((4000 ^ k : Nat) : Int) =
         (((6 * j + 3) ^ k : Nat) : Int) * ((qpw (pMid j) k).den : Int) := ih
-    push_cast at e
+    simp only [Int.natCast_pow, Int.natCast_mul, Int.natCast_add, Nat.ToInt.natCast_ofNat] at e
     calc (qpw (pMid j) k).num * (6 * (j : Int) + 3) * ((4000 : Int) ^ k * 4000)
         = ((qpw (pMid j) k).num * (4000 : Int) ^ k) * ((6 * (j : Int) + 3) * 4000) := by iring
-      _ = ((6 * (j : Int) + 3) ^ k * ((qpw (pMid j) k).den : Int)) * ((6 * (j : Int) + 3) * 4000) := by rw [e]
+      _ = ((6 * (j : Int) + 3) ^ k * ((qpw (pMid j) k).den : Int)) * ((6 * (j : Int) + 3) * 4000) := by
+        rw [show (qpw (pMid j) k).num * (4000 : Int) ^ k = (6 * (j : Int) + 3) ^ k * ((qpw (pMid j) k).den : Int) from e]
       _ = (6 * (j : Int) + 3) ^ k * (6 * (j : Int) + 3) * (((qpw (pMid j) k).den : Int) * 4000) := by iring
 
 theorem qpw_nonneg {q : Q} (h : Q.Le 0 q) : ∀ k, Q.Le 0 (qpw q k)
@@ -95,7 +96,7 @@ theorem qK_term (j k : Nat) (n s : Int) :
   unfold Q.Eqv mpw at e
   unfold Q.Eqv momQ qS
   simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul] at e ⊢
-  push_cast at e ⊢
+  simp only [Int.natCast_pow, Int.natCast_mul, Int.natCast_add, Nat.ToInt.natCast_ofNat] at e ⊢
   generalize (qpw (pMid j) k).num = A at e ⊢
   generalize ((qpw (pMid j) k).den : Int) = B at e ⊢
   generalize ((6 * (j : Int) + 3) ^ k) = P at e ⊢

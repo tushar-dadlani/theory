@@ -25,6 +25,13 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qmqN" : tactic =>
+  `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
+    Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; iring))
+
+
 theorem wdiff_alg (z c0 A B k1 k2 : Cx) :
     Eqv ((z + -c0) * (A * k1) + -((z + -c0) * (B * k2))) ((z + -c0) * ((A + -B) * k1 + B * (k1 + -k2))) :=
   CE.eqv [z, c0, A, B, k1, k2]
@@ -72,10 +79,10 @@ theorem q_sand (M C j E : Nat) : Q.Le (mq 4 * (mq C * invSucc (16 * M * C * (j +
   rw [h]; omega
 
 theorem q_geo1 (L' : Nat) : Q.Le (mq 4 * rho 24 + mq (L' + 1) * invSucc 7) (mq (4 * (L' + 1))) := by
-  unfold Q.Le rho; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; omega
+  unfold Q.Le rho; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc]; omega
 
 theorem q_geo2 (L' : Nat) : Q.Le (mq 3 * rho 24 + mq (L' + 1) * invSucc 7) (mq (L' + 1) * invSucc 3) := by
-  unfold Q.Le rho; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; omega
+  unfold Q.Le rho; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc]; omega
 
 theorem q_geo3 (L' : Nat) : Q.Le (mq (L' + 1) * invSucc 7) (mq (L' + 1) * invSucc 3) :=
   Q.mul_le_mul_left' (ofInt_nonneg _) (invSucc_anti (by omega))
@@ -181,7 +188,7 @@ theorem mom_sand {r : Rct} {MB : Nat} (hMB : rB.Bd MB) (hF : HoloR r F F')
         (R.ofQ_le (show Q.Le (mq (dCst 24) * invSucc e) (mq (dCst 24)) from Q.le_trans (Q.mul_le_mul_left' (ofInt_nonneg _)
           (show Q.Le (invSucc e) 1 from Q.le_trans (invSucc_anti (Nat.zero_le _)) (by unfold Q.Le invSucc; decide)))
           (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.mul_one, Nat.mul_one]))))))
-        (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by qmq)))))
+        (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by qmqN)))))
     have hk := R.le_trans (kern_lip 0 0 (E2 + 1) (pbox_of_norm hFb) (pbox_of_norm hPb))
       (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (herrR z hz)) (R.le_of_eqv (R.eqv_symm (ofQ_mul2 _ _))))
     have hb := wdiff_bd (invSucc_nonneg e) (lin0_bd hM hc hz) hD (kern_bd_box (pbox_of_norm hFb)) hP'b hk

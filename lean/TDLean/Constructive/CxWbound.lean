@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxYbound
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -205,8 +206,8 @@ theorem div2_eq (ρ M : Nat) (hρ : 0 < ρ) (hM : 0 < M) (hsupp : ∀ i, 0 < Fac
   have hwz := subs_vanish _ M w hw
   have hvle := subs_le _ M v hv
   have hwle := subs_le _ M w hw
-  set D := eval (gOf M v)
-  set D' := eval (gOf M w)
+  iset D := eval (gOf M v)
+  iset D' := eval (gOf M w)
   have hD : 0 < D := eval_pos _
   have hD' : 0 < D' := eval_pos _
   have exD : ∀ i, FactorGraph.exp (ofNat D) i = if i < M then v i else 0 := fun i => by
@@ -240,14 +241,14 @@ theorem div2_eq (ρ M : Nat) (hρ : 0 < ρ) (hM : 0 < M) (hsupp : ∀ i, 0 < Fac
   have hq' : Mq (FactorGraph.exp (ofNat M)) M D' = zprod (fun i => (4 * (nthPrime i : Int)) ^ (FactorGraph.exp (ofNat M) i - w i)) M :=
     zprod_congr M fun i hi => by rw [exD', if_pos hi]
   have e1 : (if ρ ∣ D * D' then gI M D * gI M D' else 0) = (if ρ ∣ D * D' then (1 : Int) else 0) * (gI M D * gI M D') := by
-    split <;> ring
+    split <;> iring
   rw [e1, hdiv]
   show _ = mulV2 (cW ρ M) M v w
   unfold mulV2 gI
   rw [hb, hb', hq, hq']
   unfold mulV
   rw [← zprod_mul, ← zprod_mul, ← zprod_mul, ← zprod_mul]
-  exact zprod_congr M fun i _ => by ring
+  exact zprod_congr M fun i _ => (Int.mul_assoc _ _ _).symm
 
 /-! ## The bound on `W_ρ` -/
 
@@ -278,7 +279,7 @@ theorem term_gI {M n : Nat} (hM : 0 < M) (hn : 0 < n) (hdv : n ∣ M) :
   have hc : ((n - 1 : Nat) : Int) + 1 = (n : Int) := by omega
   rw [hc]
   show bB n * 1 * 1 * Zsc (FactorGraph.exp (ofNat M)) M = bB n * Mq (FactorGraph.exp (ofNat M)) M n * (1 * F4 n * (n : Int))
-  rw [← hid]; ring
+  rw [← hid]; iring
 
 /-- The stage `M = ∏_{p∣ρ} p^{N+1}`. -/
 abbrev Mρ (ρ N : Nat) : Nat := Mof (Sρ ρ) ρ N
@@ -308,13 +309,13 @@ theorem int2_le (ρ N : Nat) (hρ : 0 < ρ) :
     isumZ (fun d => isumZ (fun c => if smB (Sρ ρ) (d + 1) ∧ smB (Sρ ρ) (c + 1) ∧ ρ ∣ (d + 1) * (c + 1)
       then gI (Mρ ρ N) (d + 1) * gI (Mρ ρ N) (c + 1) else 0) N) N ≤
       zprod (fun i => loc2 (cW ρ (Mρ ρ N)) i (FactorGraph.exp (ofNat (Mρ ρ N)) i)) (Mρ ρ N) := by
-  set M := Mρ ρ N
-  set S := Sρ ρ
+  iset M := Mρ ρ N
+  iset S := Sρ ρ
   have hL := Sρ_bound hρ
   rw [← div2_eq ρ M hρ (Mρ_pos ρ N) (supp_lt_Mρ hρ)]
   rw [isumZ_zsum (fun n => isumZ (fun c => if smB S n ∧ smB S (c + 1) ∧ ρ ∣ n * (c + 1) then gI M n * gI M (c + 1) else 0) N) N]
   -- inner sums
-  set G : Nat → Int := fun n => lsum (fun D' => if ρ ∣ n * D' then gI M n * gI M D' else 0) (divList M)
+  iset G : Nat → Int := fun n => lsum (fun D' => if ρ ∣ n * D' then gI M n * gI M D' else 0) (divList M)
   have hG0 : ∀ n, 0 ≤ G n := fun n => lsum_nonneg' _ (fun D' => by
     show 0 ≤ (if ρ ∣ n * D' then gI M n * gI M D' else 0)
     split
@@ -366,14 +367,14 @@ theorem W_le (ρ : Nat) (hρ : 0 < ρ) {ε : Q} (hε0 : Q.Le 0 ε) (N : Nat) :
     R.Le (Wρ ρ (w0e ε) N) (R.exp (R.ofQ ε * R.lnat N) *
       R.ofQ ⟨zprod (fun i => loc2 (cW ρ (Mρ ρ N)) i (FactorGraph.exp (ofNat (Mρ ρ N)) i)) (Mρ ρ N),
         (ZM (Mρ ρ N) * ZM (Mρ ρ N)).toNat, by have := ZM_pos (Mρ ρ N); have := Int.mul_pos this this; omega⟩) := by
-  set M := Mρ ρ N
-  set S := Sρ ρ
-  set Z := ZM M
+  iset M := Mρ ρ N
+  iset S := Sρ ρ
+  iset Z := ZM M
   have hZ : 0 < Z := ZM_pos M
   have hZ2 : 0 < (Z * Z).toNat := by have := Int.mul_pos hZ hZ; omega
-  set Eε := R.exp (R.ofQ ε * R.lnat N)
+  iset Eε := R.exp (R.ofQ ε * R.lnat N)
   have hE0 : R.Le (R.ofQ 0) Eε := R.exp_nonneg _
-  set qn : Nat → Nat → Int := fun d c => if smB S (d + 1) ∧ smB S (c + 1) ∧ ρ ∣ (d + 1) * (c + 1)
+  iset qn : Nat → Nat → Int := fun d c => if smB S (d + 1) ∧ smB S (c + 1) ∧ ρ ∣ (d + 1) * (c + 1)
     then gI M (d + 1) * gI M (c + 1) else 0
   have hterm : ∀ d c, d ≤ N → c ≤ N → R.Le (if smB S (d + 1) ∧ smB S (c + 1) ∧ ρ ∣ (d + 1) * (c + 1)
       then (R.abs (alR (d + 1)) * R.rpowNeg (R.ofQ (w0e ε)) d) * (R.abs (alR (c + 1)) * R.rpowNeg (R.ofQ 1) c) else R.ofQ 0)
@@ -402,12 +403,12 @@ theorem W_le (ρ : Nat) (hρ : 0 < ρ) {ε : Q} (hε0 : Q.Le 0 ε) (N : Nat) :
         (R.mul_nonneg (R.abs_nonneg _) (rpow_nonneg' _ _))) (R.le_of_eqv ?_)
       refine R.eqv_trans (R.mul_assoc _ _ _) (R.mul_respects (R.eqv_refl _) (R.eqv_trans (R.eqv_symm (ofQ_mulA _ _)) (R.ofQ_eqv ?_)))
       unfold Q.Eqv; simp only [mul_num, mul_den]
-      rw [Int.toNat_of_nonneg (by omega)]; push_cast; (try rw [Int.toNat_of_nonneg (by omega)]); try ring
+      rw [Int.toNat_of_nonneg (by omega)]; push_cast; (try rw [Int.toNat_of_nonneg (by omega)]); try iring
     · rw [if_neg hC]
       have hqn : qn d c = 0 := by show (if _ then _ else _) = _; rw [if_neg hC]
       rw [hqn]
       exact R.le_of_eqv (RE.eqv [Eε] (e1 := .const 0) (e2 := .mul (.var 0) (.const ⟨0, (Z * Z).toNat, hZ2⟩)) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
   refine R.le_trans (R.sumR_le fun d hd => R.sumR_le fun c hc => hterm d c hd hc) ?_
   refine R.le_trans (R.le_of_eqv (R.eqv_trans (R.sumR_congr fun d _ => R.sumR_smul Eε _ N) (R.sumR_smul Eε _ N))) ?_
   refine R.mul_le_mul_left' hE0 ?_

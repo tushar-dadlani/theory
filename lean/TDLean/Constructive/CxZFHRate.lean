@@ -63,7 +63,7 @@ theorem expσ_le (N : Nat) {σ : Q} (h0 : Q.Le 0 σ) (h1 : Q.Le σ 1) :
 
 theorem log2_le_of {x k : Nat} (hx : x < 2 ^ (k + 1)) : Nat.log2 x ≤ k := by
   rcases Nat.eq_zero_or_pos x with h | h
-  · subst h; simp [Nat.log2]
+  · subst h; rw [Nat.log2_zero]; exact Nat.zero_le _
   · have := (Nat.log2_lt (Nat.ne_of_gt h)).mpr hx; omega
 
 /-- `(N+1)³ + c < 2^{3b+2}` for `c ≤ 8`, so its bit length is at most `3b+1`. -/
@@ -143,7 +143,7 @@ theorem rP_width_le (P : ZFC) : Q.Le (Q.abs (P.rP.x2 - P.rP.x1)) 2 := by
 /-- `16(W+6)/(T+1) · (N+2)² ≤ 256(t+3)` at `T = (N+1)³`, `W = t(2N+4)`. -/
 theorem q_perr (N t : Nat) :
     Q.Le (mq (16 * (t * (2 * N + 4) + 6)) * invSucc ((N + 1) ^ 3) * mq ((N + 2) * (N + 2))) (mq (256 * (t + 3))) := by
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_pow, Int.natCast_one, Int.cast_ofNat_Int, Int.one_mul, Int.mul_one]
   have hN : (0 : Int) ≤ (N : Int) := Int.natCast_nonneg N
   have ht : (0 : Int) ≤ (t : Int) := Int.natCast_nonneg t
   have a1 := Int.mul_nonneg hN hN
@@ -173,7 +173,7 @@ theorem perr_le (P : ZFC) (N t : Nat) (hT : P.T = (N + 1) ^ 3) :
   rw [hT]
   refine Q.le_trans (Q.le_of_le_of_eqv (Q.le_refl _) (Q.mul_respects (Q.eqv_refl _) (SB_eqv _)))
     (Q.le_trans (q_mul_le_r (ofInt_nonneg _) (q_perr N t)) (Q.le_of_eqv ?_))
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; iring
 
 /-! ### `4|ψ(N+1) − x| ≤ M(b)·x^{σ₁}` -/
 

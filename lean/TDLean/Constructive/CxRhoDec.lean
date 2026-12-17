@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLem13D
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -183,8 +184,8 @@ theorem zprod_disj (c : Nat → Nat → Int) (hc : ∀ i, c i 0 = 1) (v w : Nat 
     show zprod _ n * c n (v n + w n) = zprod _ n * c n (v n) * (zprod _ n * c n (w n))
     rw [zprod_disj c hc v w hd n]
     rcases hd n with h | h
-    · rw [h, Nat.zero_add, hc n]; ring
-    · rw [h, Nat.add_zero, hc n]; ring
+    · rw [h, Nat.zero_add, hc n]; iring
+    · rw [h, Nat.add_zero, hc n]; iring
 
 /-- **`f(de) = f(d)f(e)`** for `d` `S`-smooth and `e` coprime to `S`. -/
 theorem mulN_split (c : Nat → Nat → Int) (hc : ∀ i, c i 0 = 1) (S : Nat → Bool) {d e : Nat} (hd : 0 < d) (he : 0 < e)
@@ -243,7 +244,9 @@ theorem rpow_splitde (σ : R) {d e : Nat} (hd : 0 < d) (he : 0 < e) :
   have : d - 1 + (e - 1) + (d - 1) * (e - 1) = d * e - 1 := by
     obtain ⟨a, rfl⟩ : ∃ a, d = a + 1 := ⟨d - 1, by omega⟩
     obtain ⟨b, rfl⟩ : ∃ b, e = b + 1 := ⟨e - 1, by omega⟩
-    simp only [Nat.add_sub_cancel]; ring_nf; omega
+    simp only [Nat.add_sub_cancel]
+    have e : (a + 1) * (b + 1) = a + b + a * b + 1 := by iring
+    rw [e]; generalize a * b = c; omega
   rw [this]; exact R.eqv_refl _
 
 /-! ## The mollifier and `Y_ρ` -/
@@ -324,7 +327,7 @@ theorem inner_eq (S : Nat → Bool) (w0 η : Q) (N a : Nat) :
     exact R.eqv_symm (RE.eqv [R.exp (-(R.ofQ w0 * R.lnat b)), mtA η N a b]
       (e1 := .mul (.mul (.const (ofInt 0 * invF4 (b + 1))) (.var 0)) (.var 1)) (e2 := .const 0) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv ofInt invF4; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring)
+          show (0 : Q).den = 1 from rfl]; iring)
 
 /-! ## The decomposition of `Y_ρ` -/
 
@@ -364,13 +367,13 @@ theorem alR_split (S : Nat → Bool) {d e : Nat} (hd : 0 < d) (he : 0 < e) (hs :
   have h1 := mulN_split aLoc (fun _ => rfl) S hd he hs hc
   obtain ⟨a, rfl⟩ : ∃ a, d = a + 1 := ⟨d - 1, by omega⟩
   obtain ⟨b, rfl⟩ : ∃ b, e = b + 1 := ⟨e - 1, by omega⟩
-  have hprod : (a + 1) * (b + 1) = (a + b + a * b) + 1 := by ring
+  have hprod : (a + 1) * (b + 1) = (a + b + a * b) + 1 := by iring
   have h2 := invF4_mul (d := a) (e := b) (n := a + b + a * b) hprod
   show R.Eqv (R.ofQ (ofInt (mulN aLoc ((a + 1) * (b + 1))) * invF4 ((a + 1) * (b + 1)))) (R.ofQ (ofInt (mulN aLoc (a + 1)) * invF4 (a + 1)) *
     R.ofQ (ofInt (mulN aLoc (b + 1)) * invF4 (b + 1)))
   rw [h1, hprod, ← h2]
   refine R.eqv_trans (R.ofQ_eqv ?_) (ofQ_mulA _ _)
-  unfold Q.Eqv ofInt; simp only [mul_num, mul_den]; ring
+  unfold Q.Eqv ofInt; simp only [mul_num, mul_den]; iring
 
 theorem Anu_split (ρ : Nat) (w η : Q) (N : Nat) {d e : Nat} (hd : 0 < d) (he : 0 < e) (hs : Smooth (Sρ ρ) d) (hc : Cop (Sρ ρ) e) :
     R.Eqv (Aν w η N (d * e)) ((alR d * R.rpowNeg (R.ofQ w) (d - 1)) * (alR e * R.rpowNeg (R.ofQ w) (e - 1) * Pmol η N (d * e))) := by
@@ -447,7 +450,7 @@ theorem Yhat_dec (ρ : Nat) (hρ : 0 < ρ) (w0 η : Q) (N : Nat) :
       (R.sumR (fun d => R.sumR (fun c => if smB (Sρ ρ) (d + 1) ∧ smB (Sρ ρ) (c + 1) ∧ ρ ∣ (d + 1) * (c + 1)
         then (alR (d + 1) * R.rpowNeg (R.ofQ w0) d) * (alR (c + 1) * R.rpowNeg (R.ofQ 1) c) *
           alTarget (Sρ ρ) w0 η N d * alTarget (Sρ ρ) 1 η N c else R.ofQ 0) N) N) := by
-  set S := Sρ ρ
+  iset S := Sρ ρ
   let F : Nat → Nat → R := fun ν κ => if ρ ∣ ν * κ then Aν w0 η N ν * Aν 1 η N κ else R.ofQ 0
   -- inner split
   have h1 : R.Eqv (Yhat ρ w0 η N) (R.sumR (fun a => R.sumR (fun c => R.sumR (fun e =>

@@ -11,11 +11,11 @@ import TDLean.Constructive.CxASize
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.PolyB.pow_mono_e
 
-/-- info: 'TDLean.Constructive.Cx.PolyB.mono' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.PolyB.mono' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.PolyB.mono
 
-/-- info: 'TDLean.Constructive.Cx.PolyB.const' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.PolyB.const' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.PolyB.const
 

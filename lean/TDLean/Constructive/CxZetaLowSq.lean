@@ -164,7 +164,7 @@ theorem zeta_lower_sq : R.Le (R.ofQ (invSucc ((j + 2) * (j + 2) - 1))) (normSq (
   refine RE.eqv [Z] (e1 := .mul (.const (invSucc ((j + 2) * (j + 2) - 1)))
     (.mul (.var 0) (.const (mq (j + 2) * mq (j + 2))))) (e2 := .var 0) fun v => ?_
   simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast
-  rw [Nat.cast_sub (Nat.mul_pos (by omega : 0 < j + 2) (by omega : 0 < j + 2))]; push_cast; iring
+  rw [Int.natCast_sub (Nat.mul_pos (by omega : 0 < j + 2) (by omega : 0 < j + 2))]; push_cast; iring
 
 end Ser
 

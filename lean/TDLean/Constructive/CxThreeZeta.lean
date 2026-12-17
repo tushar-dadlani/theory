@@ -43,7 +43,7 @@ theorem εC_nonneg : Q.Le 0 C.εC :=
 
 theorem q_R3 (mT : Nat) : Q.Le (mq 2 * (32 * invSucc (256 * mT + 255))) (invSucc (4 * mT + 3)) := by
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den, show (32 : Q).num = 32 from rfl,
-    show (32 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
+    show (32 : Q).den = 1 from rfl]; iring_nf; omega
 
 /-- The centre `x_i = x_s − 2iR₁`, frozen after `J`. -/
 abbrev xT (xs : Q) (J i : Nat) : Q := xs + -(mq (min i J) * (mq 2 * C.R1C))
@@ -61,10 +61,10 @@ include hrange in
 theorem xT_hi (i : Nat) : Q.Le (C.xT xs J i + mq 4 * rho C.m) 3 := (hrange (min i J) (Nat.min_le_right i J)).2
 
 theorem q_R1_DB (m : Nat) : Q.Le (mq 4 * invSucc (256 * (2 * m + 1) + 255)) (mq 4 * rho m) := by
-  unfold Q.Le mq ofInt rho invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
+  unfold Q.Le mq ofInt rho invSucc; simp only [mul_num, mul_den]; iring_nf; omega
 
 theorem q_R1_aS (m : Nat) : Q.Le (mq 4 * invSucc (256 * (2 * m + 1) + 255)) (mq 2 * rho m) := by
-  unfold Q.Le mq ofInt rho invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
+  unfold Q.Le mq ofInt rho invSucc; simp only [mul_num, mul_den]; iring_nf; omega
 
 include hrange hk in
 theorem hexp_mk (i : Nat) (z : Cx) (hz : R.Le (norm (z + -ctr (C.xT xs J i) C.y0)) (R.ofQ (mq 4 * C.R1C))) :

@@ -24,11 +24,11 @@ theorem sq_dist_q (d P : Nat) (hP : 1 ≤ P) :
   have h1 : ((2 * P - 1 : Nat) : Int) + 1 = 2 * (P : Int) := by omega
   have h2 : ((4 * P * P - 1 : Nat) : Int) + 1 = 4 * (P : Int) * P := by
     have : 1 ≤ 4 * P * P := by have := Nat.mul_le_mul (show 1 ≤ 4 * P by omega) hP; omega
-    push_cast [Nat.cast_sub this]; ring
+    push_cast [Int.natCast_sub this]; iring
   rw [h1, h2]
   have hk : 0 ≤ ((d : Int) - P) * ((d : Int) - P) := isq_nonneg _
   have e : (d : Int) * d * 1 * (1 * (2 * P) * 4) - ((d : Int) * 1 * 4 + -1 * (1 * (2 * P))) * (1 * (4 * P * P)) =
-      (8 * (P : Int)) * (((d : Int) - P) * ((d : Int) - P)) := by ring
+      (8 * (P : Int)) * (((d : Int) - P) * ((d : Int) - P)) := by iring
   have hP0 : (0 : Int) ≤ 8 * (P : Int) := by omega
   have := Int.mul_nonneg hP0 hk
   omega
@@ -41,7 +41,7 @@ theorem exp_sq_le (d P : Nat) (hP : 1 ≤ P) :
   refine R.le_trans (R.neg_le_neg (R.ofQ_le (sq_dist_q d P hP))) (R.le_of_eqv ?_)
   exact RE.eqv [] (e1 := .neg (.const (mq d * invSucc (2 * P - 1) + -(invSucc 3))))
     (e2 := .add (.const (invSucc 3)) (.neg (.mul (.const (mq d)) (.const (invSucc (2 * P - 1)))))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 /-- The `j`-th Riemann node of `[−S, S]` with `Nn + 1` steps. -/
 abbrev xnode (S Nn j : Nat) : R := R.ofQ (R.pt (-mq S) (mq S) Nn j)
@@ -49,8 +49,8 @@ abbrev xnode (S Nn j : Nat) : R := R.ofQ (R.pt (-mq S) (mq S) Nn j)
 theorem ndist_sq (j l : Nat) : ((ndist j l : Nat) : Int) * (ndist j l : Nat) = ((j : Int) - l) * ((j : Int) - l) := by
   show (((if l ≤ j then j - l else l - j : Nat)) : Int) * ((if l ≤ j then j - l else l - j : Nat) : Int) = _
   by_cases h : l ≤ j
-  · rw [if_pos h]; push_cast [Nat.cast_sub h]; ring
-  · rw [if_neg h]; push_cast [Nat.cast_sub (show j ≤ l by omega)]; ring
+  · rw [if_pos h]; push_cast [Int.natCast_sub h]; iring
+  · rw [if_neg h]; push_cast [Int.natCast_sub (show j ≤ l by omega)]; iring
 
 /-- **The exponent at the nodes**: `aY² = |j − l|²/(4P²)` when `E + 1 = W²` and the spacing is `2/(WP)`. -/
 theorem aY_spaced {E W S P Nn : Nat} (hE : E + 1 = W * W) (hN : Nn + 1 = S * W * P) (hS : 1 ≤ S) (hW : 1 ≤ W) (hP : 1 ≤ P)
@@ -61,7 +61,7 @@ theorem aY_spaced {E W S P Nn : Nat} (hE : E + 1 = W * W) (hN : Nn + 1 = S * W *
   have hN' : (Nn : Int) + 1 = (S : Int) * W * P := by have := congrArg (fun n : Nat => (n : Int)) hN; push_cast at this; exact this
   have h4 : ((4 * P * P - 1 : Nat) : Int) + 1 = 4 * (P : Int) * P := by
     have : 1 ≤ 4 * P * P := by have := Nat.mul_le_mul (show 1 ≤ 4 * P by omega) hP; omega
-    push_cast [Nat.cast_sub this]; ring
+    push_cast [Int.natCast_sub this]; iring
   have hd := ndist_sq j l
   generalize ndist j l = d at hd ⊢
   refine RE.eqv [] (e1 := .mul (.const (invSucc E)) (.mul
@@ -75,7 +75,7 @@ theorem aY_spaced {E W S P Nn : Nat} (hE : E + 1 = W * W) (hN : Nn + 1 = S * W *
   rw [h4]
   have hNn : ((Nn : Int) + 1) = (S : Int) * W * P := hN'
   rw [hd, hNn, hE']
-  ring
+  iring
 
 theorem ndist_comm (j l : Nat) : ndist j l = ndist l j := by
   show (if l ≤ j then j - l else l - j) = (if j ≤ l then l - j else j - l)
@@ -94,8 +94,8 @@ theorem pt_le_S (S Nn i : Nat) (hi : i ≤ Nn + 1) : Q.Le (R.pt (-mq S) (mq S) N
   push_cast
   have h := Int.mul_le_mul_of_nonneg_right (show (i : Int) ≤ (Nn : Int) + 1 by omega) (Int.natCast_nonneg S)
   have e1 : (-(S : Int) * (1 * (1 * ((Nn : Int) + 1))) + (i : Int) * (((S : Int) * 1 + - -(S : Int) * 1) * 1) * 1) * 1 =
-      2 * ((i : Int) * S) - ((Nn : Int) + 1) * S := by ring
-  have e2 : (S : Int) * (1 * (1 * (1 * ((Nn : Int) + 1)))) = ((Nn : Int) + 1) * S := by ring
+      2 * ((i : Int) * S) - ((Nn : Int) + 1) * S := by iring
+  have e2 : (S : Int) * (1 * (1 * (1 * ((Nn : Int) + 1)))) = ((Nn : Int) + 1) * S := by iring
   rw [e1, e2]; omega
 
 theorem S_le_pt (S Nn i : Nat) : Q.Le (-mq S) (R.pt (-mq S) (mq S) Nn i) := by
@@ -104,14 +104,14 @@ theorem S_le_pt (S Nn i : Nat) : Q.Le (-mq S) (R.pt (-mq S) (mq S) Nn i) := by
   push_cast
   have h := Int.mul_nonneg (Int.natCast_nonneg i) (Int.natCast_nonneg S)
   have e1 : (-(S : Int) * (1 * (1 * ((Nn : Int) + 1))) + (i : Int) * (((S : Int) * 1 + - -(S : Int) * 1) * 1) * 1) * 1 =
-      2 * ((i : Int) * S) - ((Nn : Int) + 1) * S := by ring
-  have e2 : -(S : Int) * (1 * (1 * (1 * ((Nn : Int) + 1)))) = -(((Nn : Int) + 1) * S) := by ring
+      2 * ((i : Int) * S) - ((Nn : Int) + 1) * S := by iring
+  have e2 : -(S : Int) * (1 * (1 * (1 * ((Nn : Int) + 1)))) = -(((Nn : Int) + 1) * S) := by iring
   rw [e1, e2]; omega
 
 theorem xnode_abs (S Nn i : Nat) (hi : i ≤ Nn + 1) : R.Le (R.abs (xnode S Nn i)) (R.ofQ (mq S)) :=
   R.abs_le_of_both (R.ofQ_le (pt_le_S S Nn i hi)) (R.le_trans (R.neg_le_neg (R.ofQ_le (S_le_pt S Nn i)))
     (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (-mq S))) (e2 := .const (mq S)) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)))
+      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))
 
 /-- `|x_j − x_l| ≤ 2S`. -/
 theorem xn_diff (S Nn j l : Nat) : R.Le (R.abs (xn S Nn j + -xn S Nn l)) (R.ofQ (mq (2 * S))) := by
@@ -119,7 +119,7 @@ theorem xn_diff (S Nn j l : Nat) : R.Le (R.abs (xn S Nn j + -xn S Nn l)) (R.ofQ 
   have h2 := xnode_abs S Nn (min l Nn) (by have := Nat.min_le_right l Nn; omega)
   refine R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add h1 (R.le_of_eqv_of_le (R.abs_neg_eqv _) h2)) (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .add (.const (mq S)) (.const (mq S))) (e2 := .const (mq (2 * S))) fun _ => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
 
 section Spaced
 variable {E W q N S P Nn : Nat} (hE : E + 1 = W * W) (hW : 1 ≤ W) (hN : N + 1 = q * W + W) (hEN : E ≤ N)

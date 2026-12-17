@@ -28,7 +28,7 @@ set_option linter.unusedSimpArgs false
 macro "jxce" : tactic =>
   `(tactic| (simp only [CE.ri, RE.ev]; all_goals (try unfold Q.Eqv); all_goals (try simp only [add_num, add_den,
     neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]); all_goals (try push_cast); all_goals ring))
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]); all_goals (try push_cast); all_goals iring))
 
 namespace Cx
 

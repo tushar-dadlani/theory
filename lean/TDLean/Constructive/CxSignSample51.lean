@@ -37,7 +37,6 @@ open Q
 
 open TDLean.PureReal (Sg SV.V)
 
-set_option linter.style.longLine false
 
 -- one kernel check at a time: the memory of the checks is then the memory of the largest one
 set_option Elab.async false

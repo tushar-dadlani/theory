@@ -7,11 +7,11 @@
 -/
 import TDLean.Constructive.CxExpFix
 
-/-- info: 'TDLean.Constructive.Cx.rdn' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.rdn' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.rdn
 
-/-- info: 'TDLean.Constructive.Cx.rup' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.rup' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.rup
 
@@ -27,19 +27,19 @@ import TDLean.Constructive.CxExpFix
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.rdn_nonneg
 
-/-- info: 'TDLean.Constructive.Cx.tmLo' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.tmLo' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tmLo
 
-/-- info: 'TDLean.Constructive.Cx.tmHi' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.tmHi' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tmHi
 
-/-- info: 'TDLean.Constructive.Cx.tayLo' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.tayLo' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tayLo
 
-/-- info: 'TDLean.Constructive.Cx.tayHi' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.tayHi' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tayHi
 

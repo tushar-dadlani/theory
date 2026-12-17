@@ -42,11 +42,12 @@ theorem small3_eqv (σ0 : Q) (M : Nat) :
     Q.Eqv (σ1 (sLo (sLo3 σ0 M M) M M) M + (invSucc M + invSucc M)) (σ0 + q4505 * invSucc M) := by
   unfold σ1 sLo3 sLo thS mq ofInt rho invSucc
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, show q4505.num = 4505 from rfl,
-    show q4505.den = 256 from rfl]; push_cast; iring
+    show q4505.den = 256 from rfl]; iring
 
 theorem q_d18 (d : Q) (h : 0 < d.num) : Q.Le (q4505 * invSucc (18 * d.den)) d := by
   unfold Q.Le invSucc; simp only [mul_num, mul_den, show q4505.num = 4505 from rfl,
-    show q4505.den = 256 from rfl]; push_cast
+    show q4505.den = 256 from rfl]
+  simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one, Int.cast_ofNat_Int, Int.one_mul, Int.mul_one]
   have hd := d.den_pos
   have h1 := Int.mul_le_mul_of_nonneg_right (show (1 : Int) ≤ d.num by omega)
     (show (0 : Int) ≤ 256 * (18 * (d.den : Int) + 1) by omega)

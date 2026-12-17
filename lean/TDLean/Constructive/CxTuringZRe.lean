@@ -23,7 +23,6 @@ open Q
 
 namespace Cx
 
-set_option linter.style.longLine false
 
 /-- `Re ζ(x + iT) ≥ ½` for every real `x ∈ [½, 33/16]`, any strip data. -/
 abbrev ZSegHalf (t : Q) : Prop :=

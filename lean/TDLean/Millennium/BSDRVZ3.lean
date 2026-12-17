@@ -40,9 +40,7 @@ namespace TDLean.Millennium.BSD.RVZ
 
 open TDLean.Constructive TDLean.Constructive.Cx Q
 
-set_option linter.style.longLine false
 set_option linter.unusedSimpArgs false
-set_option linter.style.show false
 
 /-! ## 1. The rows `[j + b, j + 1 − b]`, `b = a/(d+1)` -/
 

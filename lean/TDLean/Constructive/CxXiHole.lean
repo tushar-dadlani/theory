@@ -587,7 +587,7 @@ theorem inj_simple {c : Cx} {r : Q} {K : Nat} (hI : XiInj c r K) {ρ : Cx} {r1 :
       (R.ofQ_le htj))) (R.ofQ_le hj))
   have hb : R.Le (norm (ρ + -c)) (R.ofQ r) :=
     R.le_trans hρ (R.ofQ_le (Q.le_trans (Q.le_trans (Q.le_of_eqv (show Q.Eqv r1 (r1 + 0) by
-      unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+      unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring))
       (Q.add_le_add (Q.le_refl _) (invSucc_nonneg j))) hj))
   have hd := hd_of_im0 (d := (ρ + ofR (R.ofQ (invSucc n))) + -ρ) (RE.eqv [ρ.im]
     (e1 := .add (.add (.var 0) (.const 0)) (.neg (.var 0))) (e2 := .const 0) fun v => by qrc; try simp)

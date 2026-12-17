@@ -23,6 +23,7 @@
 import TDLean.Constructive.CxThetaPiece
 import TDLean.Constructive.CxLamTrunc
 import TDLean.Core.Ring
+import TDLean.Core.CompileRec
 
 namespace TDLean.Constructive
 

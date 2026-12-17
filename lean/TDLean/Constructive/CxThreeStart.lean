@@ -24,6 +24,15 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrpN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
+    show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; try iring))
+
+
 namespace TChain
 
 variable (T : TChain)
@@ -174,7 +183,7 @@ theorem start_ratio {σL y0 : Q} {j Sy : Nat} (hj : Q.Le (invSucc j) σL) (h0 : 
       (R.ofQ_le (ofInt_nonneg _)) (R.mul_le_mul_left' hP0 hZc)) (R.le_of_eqv (R.mul_respects (R.eqv_refl _) (R.eqv_symm nC))))))
   exact RE.eqv [P] (e1 := .mul (.mul (.const 2) (.add (.var 0) (.var 0))) (.mul (.const (mq 7)) (.const (mq 7))))
     (e2 := .mul (.const (mq 14112)) (.mul (.var 0) (.mul (.const (invSucc 1)) (.mul (.const (invSucc 5)) (.const (invSucc 5))))))
-    fun v => by qrp
+    fun v => by qrpN
 
 end Cx
 

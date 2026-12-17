@@ -13,7 +13,6 @@
 -/
 import TDLean.Constructive.CxMulFun
 import TDLean.Core.Ring
-import Mathlib.Tactic.Ring
 
 namespace TDLean.Constructive
 

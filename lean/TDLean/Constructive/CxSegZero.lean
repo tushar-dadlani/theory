@@ -96,7 +96,7 @@ theorem q_right {P C Mk M i : Nat} (hP : 1 ≤ P) (h : 2 * C * Mk * (i + 1) ≤ 
     Q.Le (mq P * (mq C * ((invSucc (P * (M + 1) - 1) + invSucc (P * (M + 1) - 1)) * mq Mk))) (invSucc i) := by
   have hPM : 1 ≤ P * (M + 1) := Nat.mul_pos hP (Nat.succ_pos _)
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast
-  rw [Nat.cast_sub hPM]; push_cast
+  rw [Int.natCast_sub hPM]; push_cast
   have h' := Int.ofNat_le.mpr h
   push_cast at h'
   have hp : (0 : Int) ≤ (P : Int) * ((M : Int) + 1) := Int.mul_nonneg (by omega) (by omega)

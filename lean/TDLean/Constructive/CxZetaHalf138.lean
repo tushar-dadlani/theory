@@ -16,7 +16,6 @@ namespace Cx
 -- Synchronous elaboration: with `Elab.async` each `decide +kernel` theorem is slower by ~0.3 s per
 -- preceding theorem in the file (quadratic); see W575.
 set_option Elab.async false
-set_option linter.style.longLine false
 set_option maxRecDepth 20000
 
 abbrev t138 : Q := ⟨138, 1, by decide⟩

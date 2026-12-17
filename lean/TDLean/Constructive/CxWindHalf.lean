@@ -115,18 +115,26 @@ theorem junction {e S e' S' : Nat} {q q' : Nat} {z : Cx} {d : Int} (hd : qstep q
     (h : LD e S (uDir q * z)) (h' : LD e' S' (uDir q' * z)) :
     Eqv (lgD e' S' _ h' + -lgD e S _ h) (Yq d) := by
   unfold qstep at hd
-  split_ifs at hd with h1 h2 h3
-  · cases hd
+  -- `split_ifs` (Mathlib), by hand
+  by_cases h1 : q' % 4 = q % 4
+  · rw [if_pos h1] at hd
+    cases hd
     have eu : uDir q' = uDir q := by show cqc (dirR (q' % 4)) = cqc (dirR (q % 4)); rw [h1]
     have e := lgD_same h' h (by rw [eu]; exact eqv_refl _)
     refine eqv_trans (add_respects e (eqv_refl _)) (eqv_trans (sub_self_zero _) ?_)
     exact ⟨R.eqv_refl _, RE.eqv [R.piHalf] (e1 := .const 0) (e2 := .mul (.const (ofInt 0)) (.var 0)) fun v => by qrc⟩
-  · cases hd
+  rw [if_neg h1] at hd
+  by_cases h2 : q' % 4 = (q + 1) % 4
+  · rw [if_pos h2] at hd
+    cases hd
     have eu : uDir q' = uDir (q + 1) := by show cqc (dirR (q' % 4)) = cqc (dirR ((q + 1) % 4)); rw [h2]
     have hr : Eqv (uDir q' * z) ⟨-(uDir q * z).im, (uDir q * z).re⟩ := by rw [eu]; exact rot_succ q z
     refine eqv_trans (junction_up h h' hr) ⟨R.eqv_refl _, ?_⟩
     exact RE.eqv [R.piHalf] (e1 := .var 0) (e2 := .mul (.const (ofInt 1)) (.var 0)) fun v => by qrc
-  · cases hd
+  rw [if_neg h2] at hd
+  by_cases h3 : q % 4 = (q' + 1) % 4
+  · rw [if_pos h3] at hd
+    cases hd
     have eu : uDir q = uDir (q' + 1) := by show cqc (dirR (q % 4)) = cqc (dirR ((q' + 1) % 4)); rw [h3]
     have hr : Eqv (uDir q * z) ⟨-(uDir q' * z).im, (uDir q' * z).re⟩ := by rw [eu]; exact rot_succ q' z
     have j := junction_up h' h hr
@@ -134,6 +142,8 @@ theorem junction {e S e' S' : Nat} {q q' : Nat} {z : Cx} {d : Int} (hd : qstep q
       (e2 := .neg (.add (.var 1) (.neg (.var 0)))) (fun v => by cering) (fun v => by cering)) (neg_respects j)) ?_
     exact ⟨RE.eqv [] (e1 := .neg (.const 0)) (e2 := .const 0) fun v => by simp only [RE.ev]; decide,
       RE.eqv [R.piHalf] (e1 := .neg (.var 0)) (e2 := .mul (.const (ofInt (-1))) (.var 0)) fun v => by qrc⟩
+  rw [if_neg h3] at hd
+  cases hd
 
 theorem Yq_add (d D : Int) : Eqv (Yq (d + D)) (Yq d + Yq D) :=
   ⟨RE.eqv [] (e1 := .const 0) (e2 := .add (.const 0) (.const 0)) fun v => by simp only [RE.ev]; decide,

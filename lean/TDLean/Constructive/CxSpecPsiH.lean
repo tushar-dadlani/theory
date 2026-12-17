@@ -28,7 +28,7 @@ local macro "qkh" : tactic =>
     mul_num, mul_den, qr, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
     show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (-1 : Q).num = -1 from rfl,
-    show (-1 : Q).den = 1 from rfl]; (try push_cast); (try ring)))
+    show (-1 : Q).den = 1 from rfl]; (try push_cast); (try iring)))
 
 /-! ## The weight `S_H` -/
 

@@ -19,7 +19,6 @@ open Q
 
 namespace Cx
 
-set_option linter.style.longLine false
 
 theorem R.sq_le_of_between {v m : R} (h1 : R.Le (-m) v) (h2 : R.Le v m) : R.Le (v * v) (m * m) := by
   have a := R.sub_nonneg h2

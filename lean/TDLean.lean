@@ -6281,3 +6281,12 @@ import TDLean.Symbols.ConstructiveCount
 import TDLean.Audit.CoreFinite
 import TDLean.Audit.CoreFiniteBridge
 import TDLean.Audit.ConstructiveCount
+import TDLean.Core.SetTac
+import TDLean.NumberTheory.Sym3Core
+import TDLean.Factor.PrimesCore
+import TDLean.Factor.GraphCore
+import TDLean.Factor.EvaluationCore
+import TDLean.Factor.MobiusCore
+import TDLean.Factor.PureBridgeCore
+import TDLean.Core.CompileRec
+import TDLean.Constructive.CxQPoly

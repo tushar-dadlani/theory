@@ -73,7 +73,7 @@ theorem mod_dist {r : Rct} {D : Nat} (hW : Q.Le ((r.x2 + -r.x1) + (r.y2 + -r.y1)
   exact R.le_trans (R.add_le_add hx hy) (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le hW))
 
 theorem mod_mq_pow (D n : Nat) : Q.Eqv (mq D * mq (D ^ n)) (mq (D ^ (n + 1))) := by
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- `|Π(z − w)| ≤ D^|l|` for `z` and all `w ∈ l` in `r`. -/
 theorem mod_prod_le {r : Rct} {D : Nat} (hW : Q.Le ((r.x2 + -r.x1) + (r.y2 + -r.y1)) (mq D)) :
@@ -116,11 +116,11 @@ theorem mod_lowH {r : Rct} {D : Nat} (hD1 : 1 ≤ D) (hW : Q.Le ((r.x2 + -r.x1) 
 abbrev moda (A : Nat) : Q := invSucc 1 * invSucc (2 * (2 * A + 1) + 1)
 
 theorem mod_qAA (A : Nat) (y : Q) : Q.Eqv (y * moda A) (invSucc 1 * (invSucc (2 * (2 * A + 1) + 1) * y)) := by
-  unfold moda Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold moda Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem mod_qBB (A : Nat) (δ y : Q) :
     Q.Eqv (δ * (y * moda A)) (invSucc 1 * (invSucc (2 * (2 * A + 1) + 1) * (δ * y))) := by
-  unfold moda Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold moda Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem mod_qa_le (A : Nat) : Q.Le (moda A) (invSucc 1) :=
   Q.le_trans (Q.mul_le_mul_left' (invSucc_nonneg 1) (invSucc_le_one _)) (Q.le_of_eqv (Q.mul_one_eqv _))
@@ -128,7 +128,7 @@ theorem mod_qa_le (A : Nat) : Q.Le (moda A) (invSucc 1) :=
 theorem mod_qAB (A : Nat) {δ y : Q} (hδ : Q.Le 0 δ) (hy : Q.Le 0 y) :
     Q.Le (δ * (y * moda A)) (invSucc 1 * (δ * y)) := by
   have e1 : Q.Eqv (δ * (y * moda A)) ((δ * y) * moda A) := by
-    unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; iring
   have h : Q.Le ((δ * y) * moda A) ((δ * y) * invSucc 1) := Q.mul_le_mul_left' (Q.mul_nonneg hδ hy) (mod_qa_le A)
   exact Q.le_trans (Q.le_of_eqv e1) (Q.le_trans h (Q.le_of_eqv (a2f_qcomm _ _)))
 

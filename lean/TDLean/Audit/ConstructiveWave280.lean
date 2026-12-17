@@ -16,11 +16,11 @@ import TDLean.Constructive.CxThetaEval
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.sin_ofQ_leM
 
-/-- info: 'TDLean.Constructive.Cx.spStepF' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.spStepF' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.spStepF
 
-/-- info: 'TDLean.Constructive.Cx.spStep' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.spStep' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.spStep
 
@@ -72,19 +72,19 @@ import TDLean.Constructive.CxThetaEval
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.zbA
 
-/-- info: 'TDLean.Constructive.Cx.zbcL' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.zbcL' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.zbcL
 
-/-- info: 'TDLean.Constructive.Cx.zbcH' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.zbcH' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.zbcH
 
-/-- info: 'TDLean.Constructive.Cx.zbsL' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.zbsL' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.zbsL
 
-/-- info: 'TDLean.Constructive.Cx.zbsH' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.zbsH' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.zbsH
 

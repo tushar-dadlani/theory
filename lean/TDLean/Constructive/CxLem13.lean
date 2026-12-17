@@ -12,6 +12,7 @@ import TDLean.Constructive.CxQSer
 import TDLean.Constructive.CxZetaLine
 import TDLean.Constructive.CxFTA
 import TDLean.Constructive.CxPolyLow
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -43,8 +44,8 @@ theorem U_near {j S k : Nat} {w : Cx} (hw : ZHalf j w) (hS : R.Le (norm w) (R.of
     R.Le (normSq (muSer j w hw)) (R.ofQ (mq 4) * normSq (w + -ofR (R.ofQ 1))) := by
   have hst : ZStrip 0 w := R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc 0)) (e2 := .add (.const 1) (.const 0))
     fun _ => by simp only [RE.ev]; decide)) (R.add_le_add (R.le_refl _) (R.ofQ_le (invSucc_nonneg j)))) hw
-  set u := w + -ofR (R.ofQ 1)
-  set η := eta 0 S w hst hS
+  iset u := w + -ofR (R.ofQ 1)
+  iset η := eta 0 S w hst hS
   have hZ : Eqv (zeta j w hw) (inv u ⟨k, hPD⟩ + η) := zeta_eqv_zetaC hw hst hS ⟨k, hPD⟩
   have hG : Eqv (u * zeta j w hw) (ofR (R.ofQ 1) + u * η) :=
     eqv_trans (mul_respects (eqv_refl _) hZ) (uz_alg u η _ (mul_inv u ⟨k, hPD⟩))

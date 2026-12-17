@@ -188,7 +188,7 @@ theorem lam_abs {h : Q} {t : R} (hx : R.Le (R.abs (R.ofQ h * t)) (R.ofQ (mq 1)))
     R.abs_respects (RE.eqv [R.ofQ h * t] (e1 := .mul (.neg (.var 0)) (.neg (.var 0))) (e2 := .mul (.var 0) (.var 0))
       fun v => by qring)
   have r2' := R.le_of_le_of_eqv r2 (R.mul_respects (R.eqv_refl _) sq)
-  have cq := R.cos_ge_quad (le_refl 1) hy
+  have cq := R.cos_ge_quad (Nat.le_refl 1) hy
   have cl := cos_le1 (R.ofQ (invSucc 1) * R.ofQ h)
   -- `λ = ½A + ½B + D`
   have alg : R.Eqv (lamHR h t) (R.ofQ (invSucc 1) * (R.exp (R.ofQ h * t) + -(R.ofQ 1 * (R.ofQ h * t) + R.ofQ 1)) +

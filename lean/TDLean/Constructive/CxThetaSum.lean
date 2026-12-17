@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPPmain
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -124,7 +125,7 @@ theorem theta_bd (e : Nat) (he : 1 ≤ e) (yq : Q) {ℓc : R} (hℓc : R.Eqv (R.
     (mq_abs_le' (Nat.le_of_lt hS0S)) hK
   generalize hCR : intI (Rpl A hy0 hcos e) hR (negmq_abs_le' (show S ≤ M by omega)) (mq_abs_le' (show S ≤ M by omega)) = CR
   -- the main terms
-  set Mn : Nat → Nat → Nat → Nat → Cx := fun a b a' b' => ofR (wQ η N a b a' b') *
+  iset Mn : Nat → Nat → Nat → Nat → Cx := fun a b a' b' => ofR (wQ η N a b a' b') *
     (ofR (R.ofQ (mq (e + 1)) * (R.exp (-(R.ofQ (invSucc 1) * ellPP ℓc a b a' b')) * tauE (ellPP ℓc a b a' b'))) +
       ofR (cl e (ellPP ℓc a b a' b')) * CR) with hMn
   have hsplit := dsum4_split (fun a b a' b' => intI _ (pp_uci e (cMol (betaM η N) a b) (cMol (betaM η N) a' b') (θab a b)

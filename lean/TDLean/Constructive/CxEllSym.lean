@@ -80,7 +80,7 @@ theorem ellTm_add (w j : Int) (x y : Cx) : Eqv (ellTm w j (x + y)) (ellTm w j x 
 
 /-- **Parity of a term**: `e^{−πwj²/4}e^{ij(−x)} = e^{−πw(−j)²/4}e^{i(−j)x}`. -/
 theorem ellTm_neg (w j : Int) (x : Cx) : Eqv (ellTm w j (-x)) (ellTm w (-j) x) := by
-  refine mul_respects (gq_congr _ (by ring)) (exp_respects ?_)
+  refine mul_respects (gq_congr _ (by iring)) (exp_respects ?_)
   refine eqv_trans ?_ (mul_respects (eqv_symm (ofZ_negE j)) (eqv_refl _))
   exact CE.eqv [ofZ j, x] (e1 := .mul (.var 0) (.mul .ci (.neg (.var 1))))
     (e2 := .mul (.neg (.var 0)) (.mul .ci (.var 1))) (fun v => by cering) (fun v => by cering)
@@ -102,18 +102,18 @@ theorem ell_assoc3 (a b c : Cx) : Eqv (a * (b * c)) ((a * b) * c) :=
     (fun v => by cering) (fun v => by cering)
 
 theorem ell3t_neg (w : Int) (x : Cx) (n : Int) : Eqv (ell3t w (-x) n) (ofR (R.ofQ 1) * ell3t w x (-n)) :=
-  eqv_trans (ellTm_neg w _ x) (eqv_trans (ellTm_idx w x (by ring)) (ell_one_mulE _))
+  eqv_trans (ellTm_neg w _ x) (eqv_trans (ellTm_idx w x (by iring)) (ell_one_mulE _))
 
 theorem ell2t_neg (w : Int) (x : Cx) (n : Int) : Eqv (ell2t w (-x) n) (ofR (R.ofQ 1) * ell2t w x (-n - 1)) :=
-  eqv_trans (ellTm_neg w _ x) (eqv_trans (ellTm_idx w x (by ring)) (ell_one_mulE _))
+  eqv_trans (ellTm_neg w _ x) (eqv_trans (ellTm_idx w x (by iring)) (ell_one_mulE _))
 
 theorem ell4t_neg (x : Cx) (n : Int) : Eqv (ell4t (-x) n) (ofR (R.ofQ 1) * ell4t x (-n)) :=
   eqv_trans (mul_respects (by rw [ell_sgn_r0 n]; exact eqv_refl _)
-    (eqv_trans (ellTm_neg 1 _ x) (ellTm_idx 1 x (by ring)))) (ell_one_mulE _)
+    (eqv_trans (ellTm_neg 1 _ x) (ellTm_idx 1 x (by iring)))) (ell_one_mulE _)
 
 theorem ell1t_neg (x : Cx) (n : Int) : Eqv (ell1t (-x) n) (ofZ (-1) * ell1t x (-n - 1)) :=
   eqv_trans (mul_respects (ell_ofZ_mulE (ell_sgn_r1 n))
-    (eqv_trans (ellTm_neg 1 _ x) (ellTm_idx 1 x (show -(2 * n + 1) = 2 * (-n - 1) + 1 by ring))))
+    (eqv_trans (ellTm_neg 1 _ x) (ellTm_idx 1 x (show -(2 * n + 1) = 2 * (-n - 1) + 1 by iring))))
     (eqv_symm (ell_assoc3 _ _ _))
 
 /-- **`θ₃` is even.** -/
@@ -192,18 +192,31 @@ theorem ell_cancel_m1 {X Y : Cx} (h : Eqv (X * ofZ (-1)) Y) : Eqv X (ofZ (-1) * 
   exact CE.eqv [X] (e1 := .var 0) (e2 := .mul (.neg (.const 1)) (.mul (.var 0) (.neg (.const 1))))
     (fun v => by cering) (fun v => by cering)
 
+/-- Integer induction up and down from `0` (Mathlib's `Int.induction_on`). -/
+private theorem int_induction_on {p : Int → Prop} (i : Int) (zero : p 0)
+    (succ : ∀ i : Nat, p i → p (i + 1)) (pred : ∀ i : Nat, p (-i) → p (-i - 1)) : p i := by
+  cases i with
+  | ofNat n =>
+    induction n with
+    | zero => exact zero
+    | succ n ih => exact succ n ih
+  | negSucc n =>
+    induction n with
+    | zero => exact pred 0 zero
+    | succ n ih => exact pred (n + 1) ih
+
 /-- **`e^{i(2n)π/2} = (−1)ⁿ`.** -/
 theorem ellPh_hR_even (n : Int) : Eqv (ellPh (2 * n) ellHR) (ofZ (bsgn n)) := by
-  induction n using Int.induction_on with
+  induction n using int_induction_on with
   | zero => exact ellPh0 _
   | succ i ih =>
-    refine eqv_trans (eqv_trans (geqP (show 2 * ((i : Int) + 1) = 2 * i + 2 by ring)) (ellPh_addI _ _ _))
+    refine eqv_trans (eqv_trans (geqP (show 2 * ((i : Int) + 1) = 2 * i + 2 by iring)) (ellPh_addI _ _ _))
       (eqv_trans (mul_respects ih ellPh2_hR) (eqv_trans (ell_ofZm1_mul _) ?_))
     rw [show -1 * bsgn (i : Int) = bsgn ((i : Int) + 1) by simp only [bsgn]; omega]; exact eqv_refl _
   | pred i ih =>
     have e : Eqv (ellPh (2 * (-(i : Int) - 1)) ellHR * ofZ (-1)) (ofZ (bsgn (-(i : Int)))) :=
       eqv_trans (mul_respects (eqv_refl _) (eqv_symm ellPh2_hR)) (eqv_trans (eqv_symm (ellPh_addI _ _ _))
-        (eqv_trans (geqP (show 2 * (-(i : Int) - 1) + 2 = 2 * -(i : Int) by ring)) ih))
+        (eqv_trans (geqP (show 2 * (-(i : Int) - 1) + 2 = 2 * -(i : Int) by iring)) ih))
     refine eqv_trans (ell_cancel_m1 e) (eqv_trans (eqv_symm (ofZ_mul _ _)) ?_)
     rw [show -1 * bsgn (-(i : Int)) = bsgn (-(i : Int) - 1) by simp only [bsgn]; omega]; exact eqv_refl _
 where
@@ -343,9 +356,9 @@ theorem ellPh_idx {a b : Int} (x : Cx) (h : a = b) : Eqv (ellPh a x) (ellPh b x)
 theorem ellTm_hI (j : Int) (x : Cx) : Eqv (ellTm 1 j (x + ellHI)) (ellE x * ellTm 1 (j + 1) x) := by
   have hg : Eqv (gq (R.ofQ (invSucc 3)) (1 * (j * j)) * gq (R.ofQ (invSucc 3)) (2 * j))
       (gq (R.ofQ (invSucc 3)) (1 * ((j + 1) * (j + 1))) * gq (R.ofQ (invSucc 3)) (-1)) :=
-    eqv_trans (gq_mul _ _ _) (eqv_trans (gq_congr _ (by ring)) (eqv_symm (gq_mul _ _ _)))
+    eqv_trans (gq_mul _ _ _) (eqv_trans (gq_congr _ (by iring)) (eqv_symm (gq_mul _ _ _)))
   have hp : Eqv (ellPh j x) (ellPh (-1) x * ellPh (j + 1) x) :=
-    eqv_trans (ellPh_idx x (show j = -1 + (j + 1) by ring)) (ellPh_addI (-1) (j + 1) x)
+    eqv_trans (ellPh_idx x (show j = -1 + (j + 1) by iring)) (ellPh_addI (-1) (j + 1) x)
   have h1 : Eqv (ellTm 1 j (x + ellHI))
       ((gq (R.ofQ (invSucc 3)) (1 * (j * j)) * ellPh j x) * gq (R.ofQ (invSucc 3)) (2 * j)) :=
     eqv_trans (ellTm_add 1 j x ellHI) (mul_respects (eqv_refl _) (ellPh_hI j))
@@ -368,7 +381,7 @@ theorem ellTh3_hI (x : Cx) : Eqv (ellTh3 (x + ellHI)) (ellE x * ellTh2 x) :=
 
 /-- **`θ₂(x + πτ/2) = q^{−1/4}e^{−ix}θ₃(x)`.** -/
 theorem ellTh2_hI (x : Cx) : Eqv (ellTh2 (x + ellHI)) (ellE x * ellTh3 x) :=
-  ell_map_sh _ _ _ 1 fun n => eqv_trans (ellTm_hI _ x) (mul_respects (eqv_refl _) (ellTm_idx 1 x (by ring)))
+  ell_map_sh _ _ _ 1 fun n => eqv_trans (ellTm_hI _ x) (mul_respects (eqv_refl _) (ellTm_idx 1 x (by iring)))
 
 /-- **`θ₄(x + πτ/2) = i q^{−1/4}e^{−ix}θ₁(x)`.** -/
 theorem ellTh4_hI (x : Cx) : Eqv (ellTh4 (x + ellHI)) (cI * (ellE x * ellTh1 x)) := by
@@ -382,7 +395,7 @@ theorem ellTh4_hI (x : Cx) : Eqv (ellTh4 (x + ellHI)) (cI * (ellE x * ellTh1 x))
 theorem ellTh1_hI (x : Cx) : Eqv (ellTh1 (x + ellHI)) (cI * (ellE x * ellTh4 x)) := by
   have e := ell_map_sh (zd_ell1 (norm_le_cxM (x + ellHI))) (zd_ell4 (norm_le_cxM x)) (ofZ (-1) * ellE x) 1
     fun n => eqv_trans (mul_respects (ell_ofZ_mulE (ell_sgn_s1 n)) (eqv_trans (ellTm_hI _ x)
-      (mul_respects (eqv_refl _) (ellTm_idx 1 x (by ring))))) (ell_hI_alg4 _ _ _ _)
+      (mul_respects (eqv_refl _) (ellTm_idx 1 x (by iring))))) (ell_hI_alg4 _ _ _ _)
   refine eqv_trans (neg_respects (mul_respects (eqv_refl _) (eqv_trans e (mul_respects (mul_respects
     (eqv_trans (ofZ_negE 1) (neg_respects ofZ_one)) (eqv_refl _)) (eqv_refl _))))) ?_
   exact CE.eqv [ellE x, ellTh4 x] (e1 := .neg (.mul .ci (.mul (.mul (.neg (.const 1)) (.var 0)) (.var 1))))
@@ -412,7 +425,7 @@ theorem ellE_two (x : Cx) : Eqv (ellE (x + ellHI) * ellE x) (gq (R.ofQ (invSucc 
   have h3 : Eqv (ellPh (-1) x * ellPh (-1) x) (ellPh (-2) x) :=
     eqv_trans (eqv_symm (ellPh_addI _ _ _)) (eqv_refl _)
   have h4 : Eqv (ellQ * ellQ * gq (R.ofQ (invSucc 3)) (2 * -1)) (gq (R.ofQ (invSucc 3)) (-4)) :=
-    eqv_trans (mul_respects (gq_mul _ _ _) (eqv_refl _)) (eqv_trans (gq_mul _ _ _) (gq_congr _ (by ring)))
+    eqv_trans (mul_respects (gq_mul _ _ _) (eqv_refl _)) (eqv_trans (gq_mul _ _ _) (gq_congr _ (by iring)))
   refine eqv_trans (mul_respects (mul_respects (eqv_refl _) (eqv_trans h1 (mul_respects (eqv_refl _) h2)))
     (eqv_refl _)) ?_
   refine eqv_trans (CE.eqv [ellQ, ellPh (-1) x, gq (R.ofQ (invSucc 3)) (2 * -1)]

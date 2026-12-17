@@ -86,7 +86,7 @@ theorem norm_tri3 (z w c : Cx) : R.Le (norm (z + -c)) (norm (z + -w) + norm (w +
 /-- `4ρ(m′) + R₀/2 = (3/4)R₀`. -/
 theorem q_dD (m : Nat) : Q.Le (mq 4 * rho (mD m) + invSucc 1 * invSucc (8 * (2 * m + 1) + 7))
     (q34 * invSucc (8 * (2 * m + 1) + 7)) := by
-  unfold Q.Le mq ofInt rho invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring_nf; omega
+  unfold Q.Le mq ofInt rho invSucc; simp only [add_num, add_den, mul_num, mul_den]; iring_nf; omega
 
 theorem q_34R (m : Nat) : Q.Le (q34 * invSucc (8 * (2 * m + 1) + 7)) (mq 4 * rho (2 * m + 1)) := by
   unfold Q.Le mq ofInt rho invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega

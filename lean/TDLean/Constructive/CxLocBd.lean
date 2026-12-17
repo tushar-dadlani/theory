@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxWbound
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -134,7 +135,7 @@ theorem Stl_nonneg (p E k : Nat) : 0 ≤ Stl p E k :=
 /-- **`Λ_e pᵉ ≤ (2e+4)(4p)^{2E}`** for `e ≥ 2` (in fact any `e`). -/
 theorem loc_ge2 {p : Nat} (hp : 2 ≤ p) (E e : Nat) :
     Lam2 p E e * (p : Int) ^ e ≤ (2 * e + 4) * ((4 * (p : Int)) ^ E * (4 * (p : Int)) ^ E) := by
-  set P := (4 * (p : Int)) ^ E
+  iset P := (4 * (p : Int)) ^ E
   have hP : 0 ≤ P := Int.pow_nonneg (by omega)
   have hpp : (0 : Int) ≤ (p : Int) := Int.natCast_nonneg _
   unfold Lam2
@@ -200,7 +201,7 @@ theorem Lam1_eq (p E : Nat) : Lam2 p E 1 = Stl p E 1 * (Tt p E 0 + Stl p E 0) :=
 /-- **`Λ₁ p² ≤ (4p)^{2E}(p + 7)`** for `E ≥ 1`. -/
 theorem loc_one {p : Nat} (hp : 2 ≤ p) (E : Nat) (hE : 1 ≤ E) :
     Lam2 p E 1 * (p : Int) ^ 2 ≤ ((4 * (p : Int)) ^ E * (4 * (p : Int)) ^ E) * ((p : Int) + 7) := by
-  set P := (4 * (p : Int)) ^ E
+  iset P := (4 * (p : Int)) ^ E
   have hP : 0 ≤ P := Int.pow_nonneg (by omega)
   have hp' : (2 : Int) ≤ (p : Int) := Int.ofNat_le.mpr hp
   have hT0 : Tt p E 0 = P := by
@@ -214,9 +215,9 @@ theorem loc_one {p : Nat} (hp : 2 ≤ p) (E : Nat) (hE : 1 ≤ E) :
   have hS0 : Stl p E 0 = Tt p E 0 + Stl p E 1 := by rw [Stl_succ, if_pos (Nat.zero_le _)]
   have hS1 : Stl p E 1 = Tt p E 1 + Stl p E 2 := by rw [Stl_succ, if_pos hE]
   have h2 := tail_le hp E (E + 1 - 2) 2 rfl
-  set s2 := Stl p E 2
+  iset s2 := Stl p E 2
   have hs2 : 0 ≤ s2 := Stl_nonneg _ _ _
-  set t1 := Tt p E 1
+  iset t1 := Tt p E 1
   rw [Lam1_eq, hS0, hS1, hT0]
   -- `A = 2p·s·p`, `B = 2(2P + s)p`
   have hA : 2 * (p : Int) * (t1 + s2) * (p : Int) = P * (p : Int) + 2 * (s2 * (p : Int) ^ 2) := by
@@ -301,7 +302,7 @@ theorem loc_prod {ρ : Nat} (hρ : 0 < ρ) (N : Nat) :
     zprod (fun i => loc2 (cW ρ (Mρ ρ N)) i (FactorGraph.exp (ofNat (Mρ ρ N)) i)) (Mρ ρ N) *
       ((ρ : Int) * zprod (fun i => hDl (nthPrime i) (FactorGraph.exp (ofNat ρ) i)) (Mρ ρ N)) ≤
     (ZM (Mρ ρ N) * ZM (Mρ ρ N)) * zprod (fun i => hNl (nthPrime i) (FactorGraph.exp (ofNat ρ) i)) (Mρ ρ N) := by
-  set M := Mρ ρ N
+  iset M := Mρ ρ N
   have hst : ∀ i, M ≤ i → FactorGraph.exp (ofNat ρ) i = 0 := fun i hi => by
     have := supp_lt_Mρ (N := N) hρ i
     by_cases h : 0 < FactorGraph.exp (ofNat ρ) i

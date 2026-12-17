@@ -36,7 +36,7 @@ macro "qrq" : tactic =>
   `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
     mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; (try push_cast); (try ring)))
+    show (1 : Q).den = 1 from rfl]; (try push_cast); (try iring)))
 
 /-- `x^{n+1} + (n+1)x^n ≤ (x+1)^{n+1}`. -/
 theorem binom2 (x : Nat) : ∀ n, x ^ (n + 1) + (n + 1) * x ^ n ≤ (x + 1) ^ (n + 1)
@@ -174,7 +174,7 @@ theorem rad_in_q (s M : Nat) (hM : 1 ≤ M) :
       ((mq (2 * s + 3) * invSucc (2 * s + 3)) * (mq (2 * s + 3) * invSucc (2 * s + 3))) := by
   have h1 : 1 ≤ (s + 2) * (s + 2) := Nat.mul_pos (by omega) (by omega)
   unfold Q.Le; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast
-  rw [Nat.cast_sub hM, Nat.cast_sub h1]; push_cast
+  rw [Int.natCast_sub hM, Int.natCast_sub h1]; push_cast
   obtain ⟨m, rfl⟩ : ∃ m, M = m + 1 := ⟨M - 1, by omega⟩
   push_cast
   have key : ((2 * (s : Int) + 3) * 1 * ((2 * s + 3) * 1) * (1 * ((s + 2) * (s + 2) - 1 + 1) * (1 * ((m + 1) - 1 + 1) *
@@ -190,7 +190,7 @@ theorem rad_out_q (s M : Nat) (hM : 1 ≤ M) :
         (mq ((s + 3) * (s + 3)) * invSucc (M - 1) + -invSucc (4 * M))) := by
   unfold Q.Le; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, mq, ofInt, invSucc,
     show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast
-  rw [Nat.cast_sub hM]; push_cast
+  rw [Int.natCast_sub hM]; push_cast
   obtain ⟨m, rfl⟩ : ∃ m, M = m + 1 := ⟨M - 1, by omega⟩
   push_cast
   have key : ((2 * (s : Int) + 3) * 1 * ((2 * s + 3) * 1) * ((s + 3) * (s + 3) * 1 * (4 * (m + 1) + 1) +
@@ -210,20 +210,20 @@ theorem rR1_iR (s K : Nat) (hK : 1 ≤ K) : Q.Eqv (rR1 s K * rR1 s K * riR s K) 
   have h1 : 1 ≤ (s + 2) * (s + 2) := Nat.mul_pos (by omega) (by omega)
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl]; push_cast
-  rw [Nat.cast_sub hK, Nat.cast_sub h1]; push_cast; iring
+  rw [Int.natCast_sub hK, Int.natCast_sub h1]; push_cast; iring
 
 theorem rR1_sq (s K : Nat) (hK : 1 ≤ K) :
     Q.Eqv (rR1 s K * rR1 s K) ((mq (s + 2) * invSucc (K * K - 1)) * (mq (s + 2)) * 1) := by
   have hKK : 1 ≤ K * K := Nat.mul_pos hK hK
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl]; push_cast
-  rw [Nat.cast_sub hK, Nat.cast_sub hKK]; push_cast; iring
+  rw [Int.natCast_sub hK, Int.natCast_sub hKK]; push_cast; iring
 
 theorem riR_nonneg (s K : Nat) : Q.Le 0 (riR s K) := Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)
 
 theorem rad_out_pos (s M : Nat) (hM : 1 ≤ M) : 0 < (mq ((s + 3) * (s + 3)) * invSucc (M - 1) + -invSucc (4 * M)).num := by
   unfold mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast
-  rw [Nat.cast_sub hM]; push_cast
+  rw [Int.natCast_sub hM]; push_cast
   have h9 : (9 : Int) ≤ ((s : Int) + 3) * (s + 3) := by
     have : (0 : Int) ≤ (s : Int) * s + 6 * s := Int.add_nonneg (Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _))
       (Int.mul_nonneg (by decide) (Int.natCast_nonneg _))

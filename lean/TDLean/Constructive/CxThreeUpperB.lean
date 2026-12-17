@@ -18,6 +18,15 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrpN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
+    show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; try iring))
+
+
 theorem nsq_sub1_ge {s : Cx} (h : R.Le (R.ofQ 3) s.im) : R.Le (R.ofQ 1) (normSq (s + -ofR (R.ofQ 1))) := by
   have h3 : R.Le (R.ofQ 3) (s.im + -R.ofQ 0) := R.le_trans h (R.le_of_eqv (RE.eqv [s.im] (e1 := .var 0)
     (e2 := .add (.var 0) (.neg (.const 0))) fun v => by qr2))
@@ -96,7 +105,7 @@ theorem upper_end {σL y0 : Q} {j Sy : Nat} (hj : Q.Le (invSucc j) σL) (h0 : Q.
   refine R.le_trans (R.le_of_eqv nC) (R.le_trans (rmul_le2 hC1 hZc (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) hP0)
     (nsq_nonneg _)) (R.le_of_eqv ?_))
   exact RE.eqv [P] (e1 := .mul (.mul (.const (mq 20)) (.var 0)) (.mul (.const (mq 5)) (.const (mq 5))))
-    (e2 := .mul (.const (mq 500)) (.var 0)) fun v => by qrp
+    (e2 := .mul (.const (mq 500)) (.var 0)) fun v => by qrpN
 
 theorem zeta_three_upperB {σ0 : Q} (hz : ZeroFreeHalfPlaneU (R.ofQ σ0)) {m0 j m : Nat}
     (hj : Q.Le (invSucc j) (σ0 + invSucc m0)) (h0 : Q.Le 0 (σ0 + invSucc m0)) (h1 : Q.Le (σ0 + invSucc m0) 1)
@@ -223,7 +232,7 @@ theorem zeta_eps_upperB {σ0 : Q} (hz : ZeroFreeHalfPlaneU (R.ofQ σ0)) {m0 j m 
   rw [Nat.pow_add]
   exact RE.eqv [normSq (s + -ofR (R.ofQ 1))]
     (e1 := .mul (.const (mq 500)) (.mul (.var 0) (.const (mq (2 ^ (Nat.log2 (T + 7) / (n + 1)) * 2 ^ Z)))))
-    (e2 := .mul (.const (mq (500 * 2 ^ Z * 2 ^ (Nat.log2 (T + 7) / (n + 1))))) (.var 0)) fun v => by qrp
+    (e2 := .mul (.const (mq (500 * 2 ^ Z * 2 ^ (Nat.log2 (T + 7) / (n + 1))))) (.var 0)) fun v => by qrpN
 
 end Cx
 

@@ -12,6 +12,7 @@
 -/
 import TDLean.Constructive.CxSelQ2
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -38,7 +39,7 @@ theorem EBP_le {Rb N N1 a b a' b' Lm : Nat} {p0 r0 : Q} {E : R} (ha : a ≤ N) (
     (hW : R.Le (R.exp (R.ofQ (mq (2 * Rb))) * R.ofQ (mq Lm)) (R.ofQ (mq ((N1 + 1) / ((N + 1) * (N + 1))))))
     (hlen : Q.Le (Q.abs (r0 - p0)) (mq Lm)) (hE : R.Le (R.exp (R.ofQ (invSucc 1) * R.ofQ r0)) E) :
     R.Le (EBP Rb N1 a b a' b' p0 r0) (ebpB N N1 (R.ofQ (Q.abs (r0 - p0))) E) := by
-  set W := (N1 + 1) / ((N + 1) * (N + 1)) with hWd
+  iset W := (N1 + 1) / ((N + 1) * (N + 1)) with hWd
   have hR := RpP_ge (N1 := N1) ha hb ha' hb'
   have hinv : Q.Le (invSucc (RpP a b a' b' N1 - 1)) (invSucc (W - 1)) := invSucc_anti (by omega)
   have hX0 : R.Le (R.ofQ 0) (R.exp (R.ofQ (mq (2 * Rb)))) := R.exp_nonneg _
@@ -201,7 +202,7 @@ theorem innE_le {Bk Bb ℓc Sb : R} {η : Q} (hη : Q.Le 0 η) {hq : Q} {N N1 Rb
           blkV N N1) +
         R.ofQ (mq 64) * (R.ofQ (mq 2) * R.ofQ (invSucc (Pmd n1 0))) *
           (blkU Bb Sb (R.exp (R.ofQ (invSucc 1) * R.ofQ (mq (N0 + 1)))) C0 N N1 + blkV N N1)) := by
-  set E := R.exp (R.ofQ (invSucc 1) * R.ofQ (mq (N0 + 1))) with hEd
+  iset E := R.exp (R.ofQ (invSucc 1) * R.ofQ (mq (N0 + 1))) with hEd
   have hE0 : R.Le (R.ofQ 0) E := R.exp_nonneg _
   have hPI : Pmd n1 (I + 1) = N0 := by unfold Pmd; omega
   have hEr : ∀ k, k ≤ I + 1 → R.Le (R.exp (R.ofQ (invSucc 1) * R.ofQ (mq (Pmd n1 k + 1)))) E := fun k hk =>

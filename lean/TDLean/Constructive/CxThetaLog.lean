@@ -26,7 +26,6 @@ namespace TDLean.Constructive
 
 open Q
 
-set_option linter.style.longLine false
 
 namespace Cx
 

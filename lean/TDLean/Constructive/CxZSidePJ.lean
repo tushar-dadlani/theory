@@ -42,13 +42,13 @@ variable {s K : Nat} (hK10 : 10 ≤ K) (hKs1 : 49 * K ≤ 20 * (s + 2)) (hKs2 : 
 include hK10 hKs1 in
 theorem rR1_ge : Q.Le (mq 49 * invSucc 19) (rR1 s K) := by
   unfold rR1 Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-  rw [Nat.cast_sub (by omega : 1 ≤ K)]; push_cast
+  rw [Int.natCast_sub (by omega : 1 ≤ K)]; push_cast
   have := Int.ofNat_le.mpr hKs1; push_cast at this; omega
 
 include hK10 hKs2 in
 theorem rR1_le : Q.Le (rR1 s K) qL52 := by
   unfold rR1 qL52 Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-  rw [Nat.cast_sub (by omega : 1 ≤ K)]; push_cast
+  rw [Int.natCast_sub (by omega : 1 ≤ K)]; push_cast
   have := Int.ofNat_le.mpr hKs2; push_cast at this; omega
 
 theorem rR1_nonneg : Q.Le 0 (rR1 s K) := Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)
@@ -60,7 +60,7 @@ include hK10 in
 theorem rR1_qi : Q.Eqv (rR1 s K * rqi s K) 1 := by
   unfold rR1 rqi Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl]; push_cast
-  rw [Nat.cast_sub (by omega : 1 ≤ K)]; push_cast; iring
+  rw [Int.natCast_sub (by omega : 1 ≤ K)]; push_cast; iring
 
 include hKs1 in
 theorem rqi_beta : Q.Le (rqi s K * βq) (invSucc 3) := by
@@ -311,7 +311,7 @@ theorem pj_core {p roots : List Cx} (hp : ∀ x, Eqv (peval p x) (prodLin roots 
   have hl : Q.Le (invSucc (32 * (Ms + 1) - 1) + invSucc (32 * (Ms + 1) - 1)) (invSucc 15 * invSucc Ms) := by
     refine Q.le_of_eqv ?_
     unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
-    rw [Nat.cast_sub (by omega : 1 ≤ 32 * (Ms + 1))]; push_cast; iring
+    rw [Int.natCast_sub (by omega : 1 ≤ 32 * (Ms + 1))]; push_cast; iring
   have hsep' : ∀ t : Q, Q.Le (-βq) t → Q.Le t βq → ∀ a, a ∈ rLi (K * K) (4 * (K * K)) (s + 2) τq roots →
       R.Le (R.ofQ (invSucc Ms) * R.ofQ (invSucc Ms)) (normSq (ofR (R.ofQ t) + -a)) :=
     fun t h1 h2 a ha => hsep a (mem_rLi ha).1 t h1 h2

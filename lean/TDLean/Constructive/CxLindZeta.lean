@@ -31,17 +31,17 @@ abbrev δM (M : Nat) : Q := q1673 * invSucc M
 theorem sLo3_half (M : Nat) : Q.Eqv (sLo3 (invSucc 1) M M) (invSucc 1 + δM M) := by
   unfold δM sLo3 sLo thS mq ofInt rho invSucc
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, show q1673.num = 1673 from rfl,
-    show q1673.den = 256 from rfl]; push_cast; iring
+    show q1673.den = 256 from rfl]; iring
 
 theorem δM_nonneg (M : Nat) : Q.Le 0 (δM M) := Q.mul_nonneg (by decide) (invSucc_nonneg _)
 
 theorem δM_le (M : Nat) (hM : 27 ≤ M) : Q.Le (δM M) (invSucc 3) := by
   unfold δM Q.Le invSucc; simp only [mul_num, mul_den, show q1673.num = 1673 from rfl, show q1673.den = 256 from rfl]
-  push_cast; omega
+  omega
 
 theorem δM_gt (M : Nat) : Q.Lt (invSucc 1 + invSucc M) (invSucc 1 + δM M) := by
   unfold δM Q.Lt invSucc; simp only [add_num, add_den, mul_num, mul_den, show q1673.num = 1673 from rfl,
-    show q1673.den = 256 from rfl]; push_cast; iring_nf; omega
+    show q1673.den = 256 from rfl]; iring_nf; omega
 
 /-- `H = G · 1/(s−1)`, with `G` on the strip piece `Re s ≥ 1/4` at height `y₀`. -/
 abbrev Hz {y0 : Q} {Sy : Nat} (hy : Q.Le (Q.abs y0) (mq Sy)) (z : Cx) : Cx :=

@@ -150,7 +150,6 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
-set_option linter.style.longLine false
 set_option maxRecDepth 20000
 
 /-- **A zero of `ζ(½ + iγ)` with `γ ∈ [945/4, 947/4]`.** -/

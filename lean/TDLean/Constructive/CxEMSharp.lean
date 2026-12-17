@@ -15,6 +15,7 @@ import TDLean.Constructive.CxStirR
 import TDLean.Constructive.CxLine
 import TDLean.Constructive.CxGammaHolo
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -24,7 +25,7 @@ set_option linter.unusedSimpArgs false
 
 macro "qemS" : tactic => `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
   mul_num, mul_den, invSucc, mq, ofInt, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-  show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]) <;> push_cast <;> ring)
+  show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]) <;> push_cast <;> iring)
 
 namespace Cx
 
@@ -120,7 +121,7 @@ theorem emtail_sharp {S T N0 K j : Nat} {s : Cx} (hS : R.Le (norm s) (R.ofQ (mq 
     R.Le (norm (dLim _ hD))
       (R.ofQ (mq 2 * invSucc T) * (R.ofQ (mq (2 * emC S)) * (R.rpowNeg s.re (N0 + 1) *
         R.ofQ (invSucc (N0 + 1) * invSucc (N0 + 1) * invSucc N0)))) := by
-  set A := R.ofQ (mq 2 * invSucc T) * (R.ofQ (mq (2 * emC S)) * R.rpowNeg s.re (N0 + 1)) with hA
+  iset A := R.ofQ (mq 2 * invSucc T) * (R.ofQ (mq (2 * emC S)) * R.rpowNeg s.re (N0 + 1)) with hA
   have hA0 : R.Le (R.ofQ 0) A := R.mul_nonneg (R.ofQ_le (Q.mul_nonneg (ofInt_nonneg 2) (invSucc_nonneg T)))
     (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.exp_nonneg _))
   -- termwise

@@ -108,7 +108,7 @@ theorem read_y0 {T : Nat} {γ : R} (hγ : R.Le (R.abs (γ + -R.ofQ (mq T))) (R.o
       (R.le_trans (R.add_le_add lo (R.le_refl _)) (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg ?_))
         (R.le_of_eqv (RE.eqv [γ, R.ofQ (γ.seq 999)] (e1 := .add (.var 0) (.neg (.add (.var 0) (.neg (.var 1)))))
           (e2 := .var 1) fun v => by qrc)))))
-    · unfold Q.Le mq ofInt invSucc; simp only [qZ35, qH, add_num, add_den, neg_num, neg_den]; push_cast; omega
+    · unfold Q.Le mq ofInt invSucc; simp only [qZ35, qH, add_num, add_den, neg_num, neg_den]; omega
     · exact R.le_trans (R.le_abs_self' _) (R.le_of_eqv_of_le (R.abs_respects (RE.eqv [γ, R.ofQ (γ.seq 999)]
         (e1 := .add (.var 0) (.neg (.var 1))) (e2 := .add (.var 0) (.neg (.var 1))) fun v => by qrc)) a')
   · refine R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv [γ, R.ofQ (γ.seq 999)] (e1 := .var 1)
@@ -116,7 +116,7 @@ theorem read_y0 {T : Nat} {γ : R} (hγ : R.Le (R.abs (γ + -R.ofQ (mq T))) (R.o
         (R.le_trans (R.le_abs_self' _) (R.le_trans (R.le_of_eqv (R.abs_neg_eqv _)) a')))) (R.le_trans (R.le_of_eqv (RE.eqv []
           (e1 := .add (.const (mq T + qH)) (.const (invSucc 999))) (e2 := .const ((mq T + qH) + invSucc 999))
           fun _ => Q.eqv_refl _)) (R.ofQ_le ?_))
-    unfold Q.Le mq ofInt invSucc; simp only [qZ35, qH, add_num, add_den]; push_cast; omega
+    unfold Q.Le mq ofInt invSucc; simp only [qZ35, qH, add_num, add_den]; omega
 
 /-- The last step, for variables (so that the kernel never unfolds the root sum). -/
 theorem fin_lemma {L i I W : Cx} {cq : Q} (hcmp : R.Le (L + -i + (I + W)).re (R.ofQ 1)) (hi : R.Le i.re (R.ofQ 2))

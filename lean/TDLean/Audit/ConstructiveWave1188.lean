@@ -10,7 +10,7 @@ import TDLean.Constructive.CxDHConst
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.Cx.dhT3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.dhT3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dhT3
 

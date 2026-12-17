@@ -20,7 +20,6 @@ open Q
 
 namespace Cx
 
-set_option linter.style.longLine false
 
 section
 variable {j S : Nat} {rC : Rct} (hC : ∀ w, rC.In w → GD j S w)

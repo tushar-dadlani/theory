@@ -22,6 +22,7 @@ import TDLean.Constructive.CxLambdaSeries
 import TDLean.Constructive.CxLipQ
 import TDLean.Constructive.CxHardyGap
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -260,7 +261,7 @@ theorem rs_coef_small {d : Cx} (hd : ∀ (a : Cx) (n : Nat), R.Eqv (norm (pow d 
   have hz4 : R.Le (norm (segPt z0 d j + -z0)) (R.ofQ (invSucc (4 * m + 3))) :=
     R.le_trans (segPt_norm hd1 z0 j) (R.ofQ_le (invSucc_anti hj))
   have hj2 : 2 * m + 1 ≤ j := by omega
-  set f : Nat → Cx := fun i => pow (segPt z0 d j + -z0) i * tcoef hFuc hFB i with hf
+  iset f : Nat → Cx := fun i => pow (segPt z0 d j + -z0) i * tcoef hFuc hFB i with hf
   -- `esum f (n+1+M) = f n + tail`
   have hsplit : ∀ M, Eqv (f n) (esum f (n + 1 + M) + -esum (fun t => f (n + 1 + t)) M) := fun M => by
     have e1 := esum_add f (n + 1) M

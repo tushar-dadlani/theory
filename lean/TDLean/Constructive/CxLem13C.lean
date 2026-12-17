@@ -62,12 +62,12 @@ theorem sym_step {f : R → Cx} {M : Nat} {ω : Nat → Nat} (hf : UCI f M ω) (
     (R.le_trans (R.add_le_add bL (R.le_trans (norm_add_le _ _) (R.add_le_add (R.le_refl _) bR))) (R.le_of_eqv ?_)))
   have q1 : Q.Eqv (Q.abs (-mq a - -mq b)) (mq (b - a)) := by
     show ((-(a : Int) * 1 + -(-(b : Int)) * 1).natAbs : Int) * 1 = ((b - a : Nat) : Int) * (1 * 1)
-    rw [show -(a : Int) * 1 + -(-(b : Int)) * 1 = ((b - a : Nat) : Int) by push_cast [Nat.cast_sub (Nat.le_of_lt hab)]; ring,
-      Int.natAbs_natCast]; ring
+    rw [show -(a : Int) * 1 + -(-(b : Int)) * 1 = ((b - a : Nat) : Int) by push_cast [Int.natCast_sub (Nat.le_of_lt hab)]; iring,
+      Int.natAbs_natCast]; iring
   have q2 : Q.Eqv (Q.abs (mq b - mq a)) (mq (b - a)) := by
     show (((b : Int) * 1 + -(a : Int) * 1).natAbs : Int) * 1 = ((b - a : Nat) : Int) * (1 * 1)
-    rw [show (b : Int) * 1 + -(a : Int) * 1 = ((b - a : Nat) : Int) by push_cast [Nat.cast_sub (Nat.le_of_lt hab)]; ring,
-      Int.natAbs_natCast]; ring
+    rw [show (b : Int) * 1 + -(a : Int) * 1 = ((b - a : Nat) : Int) by push_cast [Int.natCast_sub (Nat.le_of_lt hab)]; iring,
+      Int.natAbs_natCast]; iring
   refine R.eqv_trans (R.add_respects (R.add_respects (R.mul_respects (R.eqv_refl _) (R.ofQ_eqv q1)) (R.mul_respects (R.eqv_refl _) (R.ofQ_eqv q1)))
     (R.add_respects (R.eqv_refl _) (R.add_respects (R.mul_respects (R.eqv_refl _) (R.ofQ_eqv q2)) (R.mul_respects (R.eqv_refl _) (R.ofQ_eqv q2))))) ?_
   exact RE.eqv [C, norm (intI f hf (absQ_negmq a M haM) (absQ_mq a M haM))]

@@ -18,7 +18,6 @@ open Q
 
 namespace Cx
 
-set_option linter.style.longLine false
 set_option maxRecDepth 20000
 
 /-- **Turing's rectangle** `[−95/2, 48] × [100, 235/2]` in `w = s/2` (`s`-heights `200`, `235`). -/

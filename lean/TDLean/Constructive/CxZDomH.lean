@@ -33,11 +33,11 @@ theorem err17_q (c : Nat) :
       (mq 17 * invSucc ((24 * (c + 1) + 1 + 1) * (24 * (c + 1) + 1 + 1) - 1)) := by
     have h1 : 1 ≤ (24 * (c + 1) + 1 + 1) * (24 * (c + 1) + 1 + 1) := Nat.mul_pos (by omega) (by omega)
     unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-    rw [Nat.cast_sub h1]; push_cast; iring
+    rw [Int.natCast_sub h1]; push_cast; iring
   have e2 : Q.Eqv (invSucc 15 * invSucc (c2i c)) (mq 1 * invSucc (16 * (c2i c + 1) - 1)) := by
     have h1 : 1 ≤ 16 * (c2i c + 1) := by omega
     unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-    rw [Nat.cast_sub h1]; push_cast; iring
+    rw [Int.natCast_sub h1]; push_cast; iring
   have hD : 1 ≤ (24 * (c + 1) + 1 + 1) * (24 * (c + 1) + 1 + 1) := Nat.mul_pos (by omega) (by omega)
   have hM : 1 ≤ 16 * (c2i c + 1) := by omega
   have k : (24 * (c + 1) + 1 + 1) * (24 * (c + 1) + 1 + 1) = 16 * (c2i c + 1) * 17 + (32 * c * c + 160 * c + 132) := by

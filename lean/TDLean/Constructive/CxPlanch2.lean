@@ -9,6 +9,7 @@
 -/
 import TDLean.Constructive.CxPlanch1
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -39,9 +40,9 @@ theorem geo_tel (ρ : R) : ∀ n, R.Eqv (R.sumR (fun m => R.pw ρ m) n * (R.ofQ 
 /-- **`Σ_{m ≤ n} e^{−m/(K+1)} ≤ K + 2`.** -/
 theorem geo_bound (K : Nat) (n : Nat) :
     R.Le (R.sumR (fun m => R.pw (R.exp (-(R.ofQ (invSucc K)))) m) n) (R.ofQ (mq (K + 2))) := by
-  set x := R.ofQ (invSucc K)
-  set ρ := R.exp (-x)
-  set S := R.sumR (fun m => R.pw ρ m) n
+  iset x := R.ofQ (invSucc K)
+  iset ρ := R.exp (-x)
+  iset S := R.sumR (fun m => R.pw ρ m) n
   have hx0 : R.Le (R.ofQ 0) x := R.ofQ_le (invSucc_nonneg K)
   have hρ0 : R.Le (R.ofQ 0) ρ := R.exp_nonneg _
   have hS0 : R.Le (R.ofQ 0) S := sumR_nonneg' (fun m => pw_nonneg' hρ0 m) n

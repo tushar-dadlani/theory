@@ -120,7 +120,7 @@ theorem lg_zUB (T : Nat) : lg2N (zUB T * zUB T) ≤ 56 * lg2N (T + 8) + 2 * lg2N
 /-- **`lg (c₂(zLB T) + 1) ≤ 2 e lg(T+8) + 2 lg(T+8) + 2 lg c + 6`**, `c, e` the constants of `zC_line`. -/
 theorem lg_zLB (T : Nat) : lg2N (c2i (zLB T) + 1) ≤
     2 * ((bpA_polyB (zK 7)).e * lg2N (T + 8)) + 2 * lg2N (T + 8) + 2 * lg2N (bpA_polyB (zK 7)).c + 6 := by
-  have hc : c2i (zLB T) + 1 = 2 * (zLB T + 1) * (zLB T + 1) := by unfold c2i; ring
+  have hc : c2i (zLB T) + 1 = 2 * (zLB T + 1) * (zLB T + 1) := by unfold c2i; iring
   rw [hc]
   have hLB : zLB T + 1 ≤ (T + 6 + 1) * ((bpA_polyB (zK 7)).c * (T + 8) ^ (bpA_polyB (zK 7)).e) + 1 := by
     show (T + 6 + 1) * ((bpA_polyB (zK 7)).c * (T + 8) ^ (bpA_polyB (zK 7)).e) - 1 + 1 ≤ _
@@ -170,7 +170,7 @@ theorem zeta_logint_log : ∃ K : Nat, ∀ (T : Nat) (hT : 5 ≤ T), ∃ iy, ∃
     have k3 : 58 ≤ 58 * L := Nat.le_mul_of_pos_right 58 hL
     have k4 : 6 ≤ 6 * L := Nat.le_mul_of_pos_right 6 hL
     have e1 : (56 + 2 * E + 58 + 2 * e + 2 + 2 * c + 6) * L = 56 * L + 2 * (E * L) + 58 * L + 2 * (e * L) + 2 * L +
-      2 * (c * L) + 6 * L := by ring
+      2 * (c * L) + 6 * L := by iring
     omega
   exact Q.mul_le_mul (ofInt_nonneg _) (ofInt_le (Int.ofNat_le.2 hle)) (Q.abs_nonneg _) (Q.le_refl _)
 

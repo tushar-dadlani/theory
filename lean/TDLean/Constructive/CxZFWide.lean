@@ -91,7 +91,7 @@ theorem read_y0_w {T : Nat} {γ : R} (hγ : R.Le (R.abs (γ + -R.ofQ (mq T))) (R
       (R.le_trans (R.add_le_add lo (R.le_refl _)) (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg ?_))
         (R.le_of_eqv (RE.eqv [γ, R.ofQ (γ.seq 999)] (e1 := .add (.var 0) (.neg (.add (.var 0) (.neg (.var 1)))))
           (e2 := .var 1) fun v => by qrc)))))
-    · unfold Q.Le mq ofInt invSucc; simp only [qZ65, qW, add_num, add_den, neg_num, neg_den]; push_cast; omega
+    · unfold Q.Le mq ofInt invSucc; simp only [qZ65, qW, add_num, add_den, neg_num, neg_den]; omega
     · exact R.le_trans (R.le_abs_self' _) (R.le_of_eqv_of_le (R.abs_respects (RE.eqv [γ, R.ofQ (γ.seq 999)]
         (e1 := .add (.var 0) (.neg (.var 1))) (e2 := .add (.var 0) (.neg (.var 1))) fun v => by qrc)) a')
   · refine R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv [γ, R.ofQ (γ.seq 999)] (e1 := .var 1)
@@ -99,7 +99,7 @@ theorem read_y0_w {T : Nat} {γ : R} (hγ : R.Le (R.abs (γ + -R.ofQ (mq T))) (R
         (R.le_trans (R.le_abs_self' _) (R.le_trans (R.le_of_eqv (R.abs_neg_eqv _)) a')))) (R.le_trans (R.le_of_eqv (RE.eqv []
           (e1 := .add (.const (mq T + qW)) (.const (invSucc 999))) (e2 := .const ((mq T + qW) + invSucc 999))
           fun _ => Q.eqv_refl _)) (R.ofQ_le ?_))
-    unfold Q.Le mq ofInt invSucc; simp only [qZ65, qW, add_num, add_den]; push_cast; omega
+    unfold Q.Le mq ofInt invSucc; simp only [qZ65, qW, add_num, add_den]; omega
 
 theorem zoneM_w {T Mm : Nat} (hT : 6 ≤ T) (hMm : 1 ≤ Mm) {y0 : Q} (hy1 : Q.Le (mq T + -qZ65) y0)
     (hy2 : Q.Le y0 (mq T + qZ65)) {w : Cx} (hw : R.Le (norm (w + -ctr (σQ Mm) y0)) (R.ofQ (invSucc 1))) : Zone T w :=

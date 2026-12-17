@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEulerF
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -34,18 +35,18 @@ theorem T_inv3 (i : Nat) (hp3 : 3 ≤ (nthPrime i : Int)) : ∀ j, Tf i (j + 1) 
     have h1 : Tf i 1 = (nthPrime i : Int) ^ 2 + 241 := by
       rw [show (1 : Nat) = 0 + 1 from rfl, Tf_succ]
       show (nthPrime i : Int) ^ 2 * (fNc i 0 * cid2 i 0 + 0) + 241 = _
-      rw [show fNc i 0 = 1 from rfl, show cid2 i 0 = 1 from rfl]; ring
-    rw [h1]; exact Int.le_of_eq (by push_cast; ring)
+      rw [show fNc i 0 = 1 from rfl, show cid2 i 0 = 1 from rfl]; iring
+    rw [h1]; exact Int.le_of_eq (by push_cast; iring)
   | j + 1 => by
     have ih := T_inv3 i hp3 j
-    set p : Int := (nthPrime i : Int)
+    iset p : Int := (nthPrime i : Int)
     have hfe : fNc i (j + 2) = 6 * (2 * ((j + 2 : Nat) : Int) + 4) ^ 2 * p ^ (j + 2) := by
       show (if j + 2 = 0 then (1 : Int) else if j + 2 = 1 then 241 else _) = _; rw [if_neg (by omega), if_neg (by omega)]
     rw [Tf_succ, hfe]
     -- `p^{j+2}3^{j+2} ≤ 9p^{2j+2}`
     have hk : p ^ (j + 2) * 3 ^ (j + 2) ≤ 9 * p ^ (2 * (j + 1)) := by
       have h2 := three_pow_le hp3 j
-      have e1 : p ^ (j + 2) * 3 ^ (j + 2) = 9 * (p ^ (j + 2) * 3 ^ j) := by rw [Int.pow_succ, Int.pow_succ (3 : Int) (j + 1), Int.pow_succ (3 : Int) j]; ring
+      have e1 : p ^ (j + 2) * 3 ^ (j + 2) = 9 * (p ^ (j + 2) * 3 ^ j) := by rw [Int.pow_succ, Int.pow_succ (3 : Int) (j + 1), Int.pow_succ (3 : Int) j]; iring
       have e2 : 9 * p ^ (2 * (j + 1)) = 9 * (p ^ (j + 2) * p ^ j) := by rw [← Int.pow_add]; congr 2; omega
       rw [e1, e2]
       exact Int.mul_le_mul_of_nonneg_left (Int.mul_le_mul_of_nonneg_left h2 (Int.pow_nonneg (by omega))) (by decide)
@@ -54,14 +55,14 @@ theorem T_inv3 (i : Nat) (hp3 : 3 ≤ (nthPrime i : Int)) : ∀ j, Tf i (j + 1) 
     have hB := Int.mul_le_mul_of_nonneg_left hk (show (0 : Int) ≤ 6 * (2 * ((j + 2 : Nat) : Int) + 4) ^ 2 by omega)
     have eL : (p ^ 2 * Tf i (j + 1) + 6 * (2 * ((j + 2 : Nat) : Int) + 4) ^ 2 * p ^ (j + 2)) * 3 ^ (j + 1 + 1) =
         3 * p ^ 2 * (Tf i (j + 1) * 3 ^ (j + 1)) + 6 * (2 * ((j + 2 : Nat) : Int) + 4) ^ 2 * (p ^ (j + 2) * 3 ^ (j + 2)) := by
-      rw [Int.pow_succ (3 : Int) (j + 1)]; ring
+      rw [Int.pow_succ (3 : Int) (j + 1)]; iring
     have eR : p ^ (2 * (j + 1)) * ((p ^ 2 + 241) * 3 ^ (j + 1 + 1) + 54 * (14 * 3 ^ (j + 1 + 1) -
         (2 * ((j + 1 + 1 : Nat) : Int) ^ 2 + 14 * ((j + 1 + 1 : Nat) : Int) + 26))) =
         3 * p ^ 2 * (p ^ (2 * j) * ((p ^ 2 + 241) * 3 ^ (j + 1) + 54 * (14 * 3 ^ (j + 1) -
           (2 * ((j + 1 : Nat) : Int) ^ 2 + 14 * ((j + 1 : Nat) : Int) + 26)))) +
         6 * (2 * ((j + 2 : Nat) : Int) + 4) ^ 2 * (9 * p ^ (2 * (j + 1))) := by
       have : p ^ (2 * (j + 1)) = p ^ 2 * p ^ (2 * j) := by rw [← Int.pow_add]; congr 1; omega
-      rw [this, Int.pow_succ (3 : Int) (j + 1)]; push_cast; ring
+      rw [this, Int.pow_succ (3 : Int) (j + 1)]; push_cast; iring
     rw [eL, eR]
     exact Int.add_le_add hA hB
 
@@ -77,7 +78,7 @@ theorem Tf_le3 (i j : Nat) (hp3 : 3 ≤ (nthPrime i : Int)) :
     omega
   refine Int.le_of_mul_le_mul_right (Int.le_trans h ?_) h2
   have e : (nthPrime i : Int) ^ (2 * j) * ((nthPrime i : Int) ^ 2 + 997) * 3 ^ (j + 1) =
-      (nthPrime i : Int) ^ (2 * j) * (((nthPrime i : Int) ^ 2 + 241) * 3 ^ (j + 1) + 54 * (14 * 3 ^ (j + 1))) := by ring
+      (nthPrime i : Int) ^ (2 * j) * (((nthPrime i : Int) ^ 2 + 241) * 3 ^ (j + 1) + 54 * (14 * 3 ^ (j + 1))) := by iring
   rw [e]
   exact Int.mul_le_mul_of_nonneg_left (by omega) hq
 
@@ -113,14 +114,14 @@ theorem zprodKv_eq : ∀ L, R.Eqv (R.ofQ ⟨zprod (fun i => (nthPrime i : Int) ^
     rw [Int.toNat_of_nonneg (Int.le_of_lt (Int.mul_pos h0 h1))]
     push_cast
     rw [Int.toNat_of_nonneg (Int.le_of_lt h0)]
-    ring
+    iring
 
 
 /-- **`Σ_{a ≤ n+1} f_N(a)/a² ≤ ∏_{i ≤ n}(1 + K_i/pᵢ²)`**, `K₀ = 1537`, `K_i = 997` (`i ≥ 1`). -/
 theorem sumF_leV (n : Nat) : R.Le (R.sumR Fa n) (PrKv (n + 1)) := by
-  set S : Nat → Bool := fun i => decide (i < n + 1)
+  iset S : Nat → Bool := fun i => decide (i < n + 1)
   have hL : ∀ i, n + 1 ≤ i → S i = false := fun i hi => decide_eq_false (by omega)
-  set M := Mof S (n + 1) n
+  iset M := Mof S (n + 1) n
   have hM : 0 < M := eval_pos _
   have hexpM : ∀ i, FactorGraph.exp (ofNat M) i = if i < n + 1 then n + 1 else 0 := fun i => by
     show FactorGraph.exp (ofNat (eval (gOf (n + 1) (expM S n)))) i = _
@@ -132,7 +133,7 @@ theorem sumF_leV (n : Nat) : R.Le (R.sumR Fa n) (PrKv (n + 1)) := by
     have : S i = true := decide_eq_true (by omega)
     rw [this] at hS; exact absurd hS (by decide)
   have hdvd : ∀ d, d ≤ n → (d + 1) ∣ M := fun d hd => smooth_dvd S hL (Nat.succ_pos d) (by omega) (smB_cSm S (hsm d hd))
-  set g : Nat → Int := fun a => mulN fNc a * mulN cid2 (M / a)
+  iset g : Nat → Int := fun a => mulN fNc a * mulN cid2 (M / a)
   have hMM : 0 < M * M := Nat.mul_pos hM hM
   have hterm : ∀ d, d ≤ n → R.Eqv (Fa d) (R.ofQ ⟨g (d + 1), M * M, hMM⟩) := fun d hd => by
     refine R.ofQ_eqv ?_
@@ -145,7 +146,7 @@ theorem sumF_leV (n : Nat) : R.Le (R.sumR Fa n) (PrKv (n + 1)) := by
     unfold Q.Eqv
     show mulN fNc (d + 1) * ((M * M : Nat) : Int) = mulN fNc (d + 1) * mulN cid2 (M / (d + 1)) * (((d + 1) * (d + 1) : Nat) : Int)
     rw [hdiv, mulN_cid2 hb0, hb]
-    push_cast; ring
+    push_cast; iring
   refine R.le_trans (R.le_of_eqv (R.eqv_trans (R.sumR_congr hterm) (sumR_den (fun d => g (d + 1)) (M * M) hMM n))) ?_
   have hg0 : ∀ a, 0 ≤ g a := fun a => Int.mul_nonneg (zprod_nonneg' (fun i => fNc_nonneg i _) _)
     (zprod_nonneg' (fun i => Int.mul_nonneg (cid_nonneg i _) (cid_nonneg i _)) _)
@@ -194,7 +195,8 @@ theorem sumF_leV (n : Nat) : R.Le (R.sumR Fa n) (PrKv (n + 1)) := by
   unfold Q.Eqv
   show _ * (((zprod (fun i => (nthPrime i : Int) ^ 2) (n + 1)).toNat : Nat) : Int) = _ * ((M * M : Nat) : Int)
   rw [Int.toNat_of_nonneg (Int.le_of_lt h0), hM2, zprod_mul]
-  ring
+  show (zprod (fun i => (nthPrime i : Int) ^ (2 * n)) (n + 1) * zprod (fun i => (nthPrime i : Int) ^ 2 + (Kv i : Int)) (n + 1)) * zprod (fun i => (nthPrime i : Int) ^ 2) (n + 1) = zprod (fun i => (nthPrime i : Int) ^ 2 + (Kv i : Int)) (n + 1) * (zprod (fun i => (nthPrime i : Int) ^ (2 * n)) (n + 1) * zprod (fun i => (nthPrime i : Int) ^ 2) (n + 1))
+  iring
 
 
 /-! ## The product of the local factors -/
@@ -224,7 +226,7 @@ theorem PrKv_tail : ∀ k, R.Le (PrKv (40 + k))
       (R.ofQ_eqv (by unfold Q.Eqv; rfl))) R.exp_zero)) ?_))
     exact RE.eqv [PrKv 40] (e1 := .mul (.var 0) (.const 1)) (e2 := .var 0) fun _ => by qringc
   | k + 1 => by
-    set x : Q := ⟨(Kv (40 + k) : Int), nthPrime (40 + k) ^ 2, psq_pos (40 + k)⟩
+    iset x : Q := ⟨(Kv (40 + k) : Int), nthPrime (40 + k) ^ 2, psq_pos (40 + k)⟩
     have hx0 : Q.Le 0 x := by
       unfold Q.Le; show 0 * _ ≤ (Kv (40 + k) : Int) * 1; have : (0 : Int) ≤ Kv (40 + k) := Int.natCast_nonneg _; omega
     have h1 : R.Le (R.ofQ (1 + x)) (R.exp (R.ofQ x)) :=
@@ -244,16 +246,16 @@ theorem PrKv_tail : ∀ k, R.Le (PrKv (40 + k))
     have hpp' : ((k : Int) + 41) * ((k : Int) + 42) ≤ (nthPrime (40 + k) : Int) ^ 2 := by
       have h := Int.ofNat_le.mpr hpp
       push_cast at h
-      exact Int.le_trans (Int.le_of_eq (by ring)) h
+      exact Int.le_trans (Int.le_of_eq (by iring)) h
     unfold Q.Le
     simp only [add_num, add_den]
     show (((997 * k : Nat) : Int) * ((nthPrime (40 + k) ^ 2 : Nat) : Int) + (Kv (40 + k) : Int) * ((41 * (41 + k) : Nat) : Int)) *
       ((41 * (41 + (k + 1)) : Nat) : Int) ≤ ((997 * (k + 1) : Nat) : Int) * (((41 * (41 + k)) * nthPrime (40 + k) ^ 2 : Nat) : Int)
     rw [hK]
-    push_cast
+    simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_pow, Int.natCast_one, Int.cast_ofNat_Int]
     have e : (997 : Int) * ((k : Int) + 1) * (41 * (41 + (k : Int)) * (nthPrime (40 + k) : Int) ^ 2) -
         ((997 : Int) * k * (nthPrime (40 + k) : Int) ^ 2 + 997 * (41 * (41 + (k : Int)))) * (41 * (41 + ((k : Int) + 1))) =
-        41 * 997 * ((nthPrime (40 + k) : Int) ^ 2 - ((k : Int) + 41) * ((k : Int) + 42)) * 41 := by ring
+        41 * 997 * ((nthPrime (40 + k) : Int) ^ 2 - ((k : Int) + 41) * ((k : Int) + 42)) * 41 := by iring
     have := Int.mul_nonneg (Int.mul_nonneg (show (0 : Int) ≤ 41 * 997 by decide)
       (show (0 : Int) ≤ (nthPrime (40 + k) : Int) ^ 2 - ((k : Int) + 41) * ((k : Int) + 42) by omega)) (show (0 : Int) ≤ 41 by decide)
     omega
@@ -264,7 +266,7 @@ theorem PrKv_40 : R.Le (PrKv 40) (R.ofQ (mq (2 ^ 46))) := by
   decide +kernel
 
 theorem mq_pow_succ2 (n : Nat) : Q.Eqv (mq (2 ^ (n + 1))) (mq (2 ^ n) * mq 2) := by
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- `2ⁿ ≤ eⁿ`. -/
 theorem two_pow_le_exp : ∀ n : Nat, R.Le (R.ofQ (mq (2 ^ n))) (R.exp (R.ofQ (mq n)))
@@ -294,7 +296,7 @@ theorem sumF_le71 (n : Nat) : R.Le (R.sumR Fa n) (R.exp (R.ofQ (mq 71))) := by
     rw [hk]
     refine R.le_trans (PrKv_tail k) (R.le_trans (rmul_le2 h46 (R.exp_mono (R.ofQ_le (q := mq 25) ?_)) (R.exp_nonneg _)
       (R.exp_nonneg _)) (R.le_of_eqv ?_))
-    · unfold Q.Le mq ofInt; show ((997 * k : Nat) : Int) * 1 ≤ 25 * ((41 * (41 + k) : Nat) : Int); push_cast; omega
+    · unfold Q.Le mq ofInt; show ((997 * k : Nat) : Int) * 1 ≤ 25 * ((41 * (41 + k) : Nat) : Int); omega
     · refine R.eqv_trans (R.eqv_symm (R.exp_add _ _)) (R.exp_respects (R.eqv_trans R.ofQ_add (R.ofQ_eqv ?_)))
       unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast
 

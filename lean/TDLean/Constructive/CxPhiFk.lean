@@ -51,7 +51,7 @@ theorem fk_sqpos {py : Q} {m : Nat} (hm : Q.Le (invSucc 0) (mq (m * m) * (py * p
   have h := ps_py2 hm
   unfold Q.Lt at h
   simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.zero_mul, Int.natCast_mul,
-    Nat.cast_one, Int.mul_one] at h
+    Int.natCast_one, Int.mul_one] at h
   exact h
 
 /-! ## The kernel factors of the weight in the form of `Cx.fk_w` -/
@@ -87,13 +87,13 @@ theorem fk_psy2 {P : Nat} (hP : 1 ≤ P) (k : Nat) :
   have h4 := fk_h4 hP
   unfold Q.Eqv psy mq ofInt invSucc
   simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, fkq, Int.natCast_mul]
-  rw [← h4]; push_cast; ring
+  rw [← h4]; push_cast; iring
 
 theorem fk_half2 {P : Nat} (hP : 1 ≤ P) : Q.Eqv (invSucc 1 * invSucc 1) (fkq (P + P) (fkH P)) := by
   have h4 := fk_h4 hP
   unfold Q.Eqv invSucc
   simp only [mul_num, mul_den, fkq, Int.natCast_mul]
-  rw [← h4]; push_cast; ring
+  rw [← h4]; push_cast; iring
 
 /-! ## The exponential atoms -/
 
@@ -163,7 +163,7 @@ theorem fk_ys (P : Nat) {x0 x1 : Int} {u : R} (hu0 : R.Le (R.ofQ (fkq P x0)) u) 
       RE.eqv [] (e1 := .const (fkq (P + P) (4 * (e.om.num * e.om.num)))) (e2 := .const (mq 4 * (e.om * e.om))) fun v => by
         show Q.Eqv (fkq (P + P) (4 * (e.om.num * e.om.num))) (mq 4 * (e.om * e.om))
         refine Q.eqv_trans ?_ (Q.eqv_symm (Q.mul_respects (Q.eqv_refl _) (Q.mul_respects (fk_den hom) (fk_den hom))))
-        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, fkq, Int.natCast_mul]; push_cast; ring
+        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, fkq, Int.natCast_mul]; push_cast; iring
     have eC : R.Eqv (R.ofQ (fkq P e.c.num)) (R.ofQ e.c) := R.eqv_symm (fk_denR hc)
     have B1 := fk_cg (R.mul_respects e4 (R.eqv_refl _)) (R.mul_respects e4 (R.eqv_refl _)) (fk_cm (k := P + P) (4 * (e.om.num * e.om.num)) ht Pm)
     have B2 := fk_cm (k := P) e.c.num ht (fk_add ht B1 (fk_neg S))
@@ -211,7 +211,7 @@ theorem fk_wt {P : Nat} (hP : 1 ≤ P) {x0 x1 : Int} {u : R} (hu0 : R.Le (R.ofQ 
   have ec : R.Eqv (R.ofQ (fkq 0 (-(4 * (k : Int) + 1)))) (R.ofQ (-(mq (4 * k) + 1))) :=
     RE.eqv [] (e1 := .const (fkq 0 (-(4 * (k : Int) + 1)))) (e2 := .const (-(mq (4 * k) + 1))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [neg_num, neg_den, add_num, add_den, fkq, Int.natCast_mul,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   exact fk_add ht (fk_is P k ht) (fk_cg (R.mul_respects ec (R.eqv_refl _)) (R.mul_respects ec (R.eqv_refl _)) (fk_cm _ ht w))
 
 theorem fk_ws {P : Nat} (hP : 1 ≤ P) {x0 x1 : Int} {u : R} (hu0 : R.Le (R.ofQ (fkq P x0)) u) (hu1 : R.Le u (R.ofQ (fkq P x1))) :
@@ -721,7 +721,7 @@ theorem fk_chkL {D : PxPar} {G : PyPar} {F : FkPar} {κ ℓ : R} {Y : List WbY} 
     rcases shDich u (fkq D.P y) k with h1 | h1
     · have h1' : R.Le u (R.ofQ (fkq D.P (y + dk))) := R.le_trans h1 (R.ofQ_le (Q.le_trans
         (Q.le_of_eqv (show Q.Eqv (fkq D.P y + invSucc k + invSucc k) (fkq D.P y + (invSucc k + invSucc k)) by
-          unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring))
+          unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring))
         (Q.le_trans (Q.add_le_add (Q.le_refl _) hdk) (Q.le_of_eqv (Q.eqv_symm (fkq_add _ _ _))))))
       exact fk_int H.hG H.hP H.hF H.hk1 H.hk2 H.hl1 H.hl2 Y H.hY H.hX hB hB2 hm hFar h.1 hx h1'
     · exact fk_chkL H hdk hB hB2 hm hFar r y h.2 u h1 ht

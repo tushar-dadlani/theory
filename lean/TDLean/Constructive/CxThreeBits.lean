@@ -31,7 +31,7 @@ theorem gap_step (d : Nat) : 3 * d ≤ 5 * gapN d + 44 := by unfold gapN; omega
 
 /-- **`5^i d_i + 115·5^i ≥ 3^i d₀`.** -/
 theorem gap_rec (D : Nat) : ∀ i, 3 ^ i * D ≤ 5 ^ i * gaps D i + 115 * 5 ^ i
-  | 0 => by show 3 ^ 0 * D ≤ 5 ^ 0 * D + 115 * 5 ^ 0; rw [Nat.pow_zero, Nat.pow_zero]; omega
+  | 0 => by show 3 ^ 0 * D ≤ 5 ^ 0 * D + 115 * 5 ^ 0; (try simp only [Nat.pow_zero]); omega
   | i + 1 => by
     have ih := gap_rec D i
     have hs := gap_step (gaps D i)

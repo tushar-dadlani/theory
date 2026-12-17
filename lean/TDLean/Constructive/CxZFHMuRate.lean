@@ -107,7 +107,7 @@ theorem perr_leM (P : ZFC) (N t : Nat) (hT : P.T = (N + 1) ^ 3) :
   rw [hT]
   refine Q.le_trans (Q.le_of_le_of_eqv (Q.le_refl _) (Q.mul_respects (Q.eqv_refl _) (SBM_eqv _)))
     (Q.le_trans (q_mul_le_r (ofInt_nonneg _) (q_perr N t)) (Q.le_of_eqv ?_))
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; iring
 
 /-- The polynomial `M_μ(U, b)`. -/
 abbrev Mμ (U j b : Nat) : Nat := 128 * U + 256 * (2 * (3 * b + 2) + 3) * (j + 2) + (16 * (3 * b + 2) + 24) * (2 * U)

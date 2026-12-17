@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxSelLow
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -83,7 +84,7 @@ theorem BkE_le {A C0 : Nat} {η : Q} (hη : Q.Le 0 η) {N N1 S0 Rb : Nat}
   have s1 := R.le_trans (sum2_le_const h1c) (R.le_of_eqv (R.eqv_trans (R.mul_respects (R.eqv_refl _) (mq_mulR _ _))
     (mq_mulR _ _)))
   -- the second term
-  set K' := R.ofQ (mq 2) * R.exp (R.ofQ (invSucc 3) * R.ofQ (mq (S0 + Rb))) with hK'
+  iset K' := R.ofQ (mq 2) * R.exp (R.ofQ (invSucc 3) * R.ofQ (mq (S0 + Rb))) with hK'
   have hK0 : R.Le (R.ofQ 0) K' := R.mul_nonneg (R.ofQ_le (ofInt_nonneg 2)) (R.exp_nonneg _)
   have h2c : ∀ a b, a ≤ N → b ≤ N → R.Le (R.abs (cMol (betaM η N) a b) * K') (R.ofQ (mq 1) * K') := fun a b _ _ =>
     R.mul_le_mul_nonneg (cMol_betaM_bd hη N a b) hK0
@@ -131,7 +132,7 @@ theorem EPP_le {e S0 S Rb N N1 a b a' b' : Nat} (ha : a ≤ N) (hb : b ≤ N) (h
       ((R.ofQ 1 + R.ofQ 1) + R.ofQ (mq ((N + 1) * (N + 1) * ((N + 1) * (N + 1)))) * (R.ofQ (mq 8) + R.ofQ (mq 8) *
         R.ofQ (Q.abs (mq S0 - mq 0))) * (R.ofQ (mq 12) * ((R.ofQ 1 + R.lnat N1) * (R.ofQ 1 + R.lnat N1))) +
         R.ofQ (mq ((4 * S + 8) * Kpf e))) := by
-  set W := (N1 + 1) / ((N + 1) * (N + 1)) with hWd
+  iset W := (N1 + 1) / ((N + 1) * (N + 1)) with hWd
   have hR := RpP_ge (N1 := N1) ha hb ha' hb'
   have hinv : Q.Le (invSucc (RpP a b a' b' N1 - 1)) (invSucc (W - 1)) := invSucc_anti (by omega)
   have hX0 : R.Le (R.ofQ 0) (R.exp (R.ofQ (mq (2 * Rb)))) := R.exp_nonneg _

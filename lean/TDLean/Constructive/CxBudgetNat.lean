@@ -87,10 +87,22 @@ theorem bpA0_pos (z S : Nat) : 0 < bpA0 z S := by
   exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (by decide) (Nat.pow_pos (by decide))) hG)
     (Nat.mul_pos (Nat.pow_pos h32) (Nat.pow_pos h32))) (by decide)
 
+private theorem bpA_eq_aux (z X Y P T : Nat) : 4 * T * (8 * (2 * z + 2) * (2 * z + 2)) * (P * P) * 32 * (X * Y) =
+    4 * T * (8 * (2 * z + 2) * (2 * z + 2)) * (P * P) * 32 * X * Y := by iring
+
+private theorem bp_hge_aux (z X P T : Nat) : 4 * T * (8 * (2 * z + 2) * (2 * z + 2)) * (P * P) * 32 * (X * X) =
+    (8 * (2 * z + 2) * (2 * z + 2)) * (4 * T * (P * P) * 32 * (X * X)) := by iring
+
 theorem bpA_eq (z S : Nat) : bpA z S = bpA0 z S * E1 ^ (80 * (bpL1 z S + 2)) * E1 ^ (80 * bpm z S) := by
   unfold bpA bpA0 bpL0
   generalize bpm z S = m; generalize bpL1 z S = L; generalize bpB z S = B
-  ring
+  generalize eN1 = e
+  have hx : E1 ^ (40 * (m + L + 2)) * E1 ^ (40 * (m + L + 2)) = E1 ^ (80 * (L + 2)) * E1 ^ (80 * m) := by
+    rw [← Nat.pow_add, ← Nat.pow_add]; congr 1; omega
+  rw [hx]
+  generalize E1 ^ (80 * (L + 2)) = X; generalize E1 ^ (80 * m) = Y; generalize (32 * (e + 1)) ^ B = P
+  generalize 3 ^ B = T
+  exact bpA_eq_aux z X Y P T
 
 theorem bpA_pos (z S : Nat) : 1 ≤ bpA z S := by
   rw [bpA_eq]; exact Nat.mul_pos (Nat.mul_pos (bpA0_pos z S) (Nat.pow_pos E1_pos)) (Nat.pow_pos E1_pos)
@@ -111,7 +123,7 @@ theorem bp_hB (z S : Nat) : 8 * (2 * z + 2) * (2 * z + 2) * (bpX S * bpX S) * 3 
   have h2 : (Z + 1) * (3 ^ 5) ^ b ≤ 2 ^ b * (3 ^ 5) ^ b := Nat.mul_le_mul_right _ hZ
   have h3 : 2 ^ b * (3 ^ 5) ^ b ≤ (4 ^ 5) ^ b := by
     rw [← Nat.mul_pow]; exact Nat.pow_le_pow_left (by decide) _
-  have e : (Z + 1) * (3 ^ 5) ^ b = Z * (3 ^ 5) ^ b + (3 ^ 5) ^ b := by ring
+  have e : (Z + 1) * (3 ^ 5) ^ b = Z * (3 ^ 5) ^ b + (3 ^ 5) ^ b := by iring
   omega
 
 /-- The `λ` inequality: `16G²X²·1200^B·4^m ≤ 49^B·4^{L₀}`. -/
@@ -124,7 +136,7 @@ theorem bp_hlam (z S : Nat) : 16 * ((2 * z + 2) * (2 * z + 2)) * (bpX S * bpX S)
   have h4 : 2 ^ L ≤ 4 ^ L := Nat.pow_le_pow_left (by decide) _
   have h49 : 1 ≤ 49 ^ bpB z S := Nat.one_le_pow _ _ (by decide)
   calc Y * 4 ^ bpm z S ≤ 4 ^ L * 4 ^ bpm z S := Nat.mul_le_mul_right _ (Nat.le_trans (Nat.le_of_lt hY) h4)
-    _ = 1 * 4 ^ (bpm z S + L) := by rw [Nat.pow_add]; ring
+    _ = 1 * 4 ^ (bpm z S + L) := by rw [Nat.pow_add, Nat.one_mul, Nat.mul_comm]
     _ ≤ _ := Nat.mul_le_mul_right _ h49
 
 theorem bp_hdom (z S : Nat) : bpA z S ≤ (bpA z S - 1 + 1) * (bpA z S - 1 + 1) := by
@@ -133,7 +145,9 @@ theorem bp_hdom (z S : Nat) : bpA z S ≤ (bpA z S - 1 + 1) * (bpA z S - 1 + 1) 
 theorem bp_hge (z S : Nat) : 2 * (2 * z + 2) ≤ bpA z S - 1 + 1 := by
   rw [bpA_succ]
   have e : bpA z S = (8 * (2 * z + 2) * (2 * z + 2)) * (4 * 3 ^ bpB z S * ((32 * (eN1 + 1)) ^ bpB z S * (32 * (eN1 + 1)) ^ bpB z S) * 32 *
-      (E1 ^ (40 * (bpL0 z S + 2)) * E1 ^ (40 * (bpL0 z S + 2)))) := by unfold bpA; ring
+      (E1 ^ (40 * (bpL0 z S + 2)) * E1 ^ (40 * (bpL0 z S + 2)))) := by
+    unfold bpA; generalize E1 ^ (40 * (bpL0 z S + 2)) = X; generalize (32 * (eN1 + 1)) ^ bpB z S = P
+    generalize 3 ^ bpB z S = T; exact bp_hge_aux z X P T
   have h32 : 0 < 32 * (eN1 + 1) := by omega
   have hR : 1 ≤ 4 * 3 ^ bpB z S * ((32 * (eN1 + 1)) ^ bpB z S * (32 * (eN1 + 1)) ^ bpB z S) * 32 *
       (E1 ^ (40 * (bpL0 z S + 2)) * E1 ^ (40 * (bpL0 z S + 2))) :=
@@ -152,10 +166,10 @@ theorem mul_pow_le (C E b k : Nat) (hE : E < 2 ^ b) : C * E ^ k ≤ 2 ^ (blen C 
 
 theorem key_gen {S K P Q R : Nat} (hQ1 : 1 ≤ Q) (h : ((S + 1) * K * 17 * 4 * P + 4 * P + S + 2) * Q ≤ R) :
     (S + 1) * K * 17 * (4 * (P * Q)) ≤ R ∧ 4 * (P * Q) ≤ R ∧ S + 2 ≤ R := by
-  have e1 : (S + 1) * K * 17 * (4 * (P * Q)) = ((S + 1) * K * 17 * 4 * P) * Q := by ring
-  have e2 : 4 * (P * Q) = (4 * P) * Q := by ring
+  have e1 : (S + 1) * K * 17 * (4 * (P * Q)) = ((S + 1) * K * 17 * 4 * P) * Q := by iring
+  have e2 : 4 * (P * Q) = (4 * P) * Q := by iring
   have hc : ((S + 1) * K * 17 * 4 * P + 4 * P + S + 2) * Q =
-      ((S + 1) * K * 17 * 4 * P) * Q + (4 * P) * Q + (S + 2) * Q := by ring
+      ((S + 1) * K * 17 * 4 * P) * Q + (4 * P) * Q + (S + 2) * Q := by iring
   have h3 : S + 2 ≤ (S + 2) * Q := Nat.le_mul_of_pos_right _ hQ1
   rw [e1, e2]; exact ⟨by omega, by omega, by omega⟩
 
@@ -163,9 +177,9 @@ theorem key_gen {S K P Q R : Nat} (hQ1 : 1 ≤ Q) (h : ((S + 1) * K * 17 * 4 * P
 theorem bp_key (z S : Nat) : (S + 1) * emK S 0 * 17 * (4 * bpA z S) ≤ 2 ^ bpr1 z S ∧ 4 * bpA z S ≤ 2 ^ bpr1 z S ∧
     S + 2 ≤ 2 ^ bpr1 z S := by
   have hCQ := mul_pow_le (bpC z S) E1 bE (80 * bpm z S) bE_spec
-  rw [show blen (bpC z S) + bE * (80 * bpm z S) = bpr1 z S by unfold bpr1; ring] at hCQ
+  rw [show blen (bpC z S) + bE * (80 * bpm z S) = bpr1 z S by unfold bpr1; iring] at hCQ
   have e : bpC z S = (S + 1) * emK S 0 * 17 * 4 * (bpA0 z S * E1 ^ (80 * (bpL1 z S + 2))) +
-      4 * (bpA0 z S * E1 ^ (80 * (bpL1 z S + 2))) + S + 2 := by unfold bpC; ring
+      4 * (bpA0 z S * E1 ^ (80 * (bpL1 z S + 2))) + S + 2 := by unfold bpC; iring
   rw [e] at hCQ; rw [bpA_eq]
   exact key_gen (Nat.pow_pos E1_pos) hCQ
 
@@ -175,41 +189,43 @@ theorem bp_hr (z S : Nat) : bpN0 z S + 2 = 2 ^ bpr z S := by
   have := Nat.le_trans (bp_key z S).2.2 (bp_r z S); unfold bpN0; omega
 
 theorem bp_hr1 (z S : Nat) : (2 ^ bpr1 z S) ^ 16 ≤ bpN0 z S + 1 + 1 := by
-  rw [← Nat.pow_mul, show bpr1 z S * 16 = bpr z S by unfold bpr; ring]; have := bp_hr z S; omega
+  rw [← Nat.pow_mul, show bpr1 z S * 16 = bpr z S by unfold bpr; exact Nat.mul_comm _ _]; have := bp_hr z S; omega
 
 theorem bp_hN0 (z S : Nat) : S ≤ bpN0 z S := by
   have := Nat.le_trans (bp_key z S).2.2 (bp_r z S); have := bp_hr z S; omega
 
 theorem bp_hD (z S : Nat) : 2 * E1 * (4 * bpr z S) ≤ bpD z S + 1 := by
   unfold bpD; generalize E1 = E; generalize bpr z S = r
-  have e1 : (8 * E + 7) * r = 8 * (E * r) + 7 * r := by ring
-  have e2 : 2 * E * (4 * r) = 8 * (E * r) := by ring
+  have e1 : (8 * E + 7) * r = 8 * (E * r) + 7 * r := by rw [Nat.add_mul, Nat.mul_assoc]
+  have e2 : 2 * E * (4 * r) = 8 * (E * r) := by rw [Nat.mul_mul_mul_comm]
   omega
 
 theorem hD2_gen {S N0 r A D : Nat} (hP : N0 + 2 = 2 ^ r) (hSN : S ≤ N0) (hAP : 4 * A ≤ 2 ^ r) (hD : 7 * r + 2 ≤ D + 1) :
     ((S + 1) * (N0 + 1) + 1 + (S + 1) + (S + 1) * S) * (2 * 2 ^ (4 * r)) * (4 * A) ≤ 2 ^ (D + 1) := by
   generalize hP' : 2 ^ r = P at hP hAP
   have hf : (S + 1) * (N0 + 1) + 1 + (S + 1) + (S + 1) * S ≤ 2 * (P * P) := by
-    have e : (S + 1) * (N0 + 1) + 1 + (S + 1) + (S + 1) * S = (S + 1) * (N0 + 1) + (S + 1) * (S + 1) + 1 := by ring
+    have e : (S + 1) * (N0 + 1) + 1 + (S + 1) + (S + 1) * S = (S + 1) * (N0 + 1) + (S + 1) * (S + 1) + 1 := by iring
     have h1 : (S + 1) * (N0 + 1) ≤ (N0 + 1) * (N0 + 1) := Nat.mul_le_mul_right _ (by omega)
     have h2 : (S + 1) * (S + 1) ≤ (N0 + 1) * (N0 + 1) := Nat.mul_le_mul (by omega) (by omega)
     have h3 : (N0 + 1) * (N0 + 1) + 1 ≤ P * P := by
-      rw [← hP]; have : (N0 + 2) * (N0 + 2) = (N0 + 1) * (N0 + 1) + 2 * N0 + 3 := by ring
+      rw [← hP]; have : (N0 + 2) * (N0 + 2) = (N0 + 1) * (N0 + 1) + 2 * N0 + 3 := by iring
       omega
     omega
   have h4 : 2 ^ (4 * r) = P * P * P * P := by
-    rw [← hP', show 4 * r = r + r + r + r by ring, Nat.pow_add, Nat.pow_add, Nat.pow_add]
+    rw [← hP', show 4 * r = r + r + r + r by iring, Nat.pow_add, Nat.pow_add, Nat.pow_add]
   refine Nat.le_trans (Nat.mul_le_mul (Nat.mul_le_mul_right _ hf) hAP) ?_
   rw [h4]
   refine Nat.le_trans (Nat.le_of_eq ?_) (Nat.pow_le_pow_right (by decide) hD)
-  rw [← hP']; ring
+  rw [show 7 * r + 2 = r + r + r + r + r + r + r + 2 by omega, Nat.pow_add, Nat.pow_add, Nat.pow_add,
+    Nat.pow_add, Nat.pow_add, Nat.pow_add, Nat.pow_add, hP']
+  iring
 
 theorem bp_hD2 (z S : Nat) : ((S + 1) * (bpN0 z S + 1) + 1 + (S + 1) + (S + 1) * S) * (2 * 2 ^ (4 * bpr z S)) *
     (4 * (bpA z S - 1 + 1)) ≤ 2 ^ (bpD z S + 1) := by
   rw [bpA_succ]
   refine hD2_gen (bp_hr z S) (bp_hN0 z S) (Nat.le_trans (bp_key z S).2.1 (bp_r z S)) ?_
   unfold bpD; generalize E1 = E; generalize bpr z S = r
-  have : (8 * E + 7) * r = 8 * (E * r) + 7 * r := by ring
+  have : (8 * E + 7) * r = 8 * (E * r) + 7 * r := by rw [Nat.add_mul, Nat.mul_assoc]
   omega
 
 theorem bp_hT5 (z S : Nat) : (S + 1) * emK S 0 * 17 * (4 * (bpA z S - 1 + 1)) ≤ 2 ^ bpr1 z S := by
@@ -233,7 +249,7 @@ theorem lin_pow (a b : Nat) : a * (a + b + 10) + b ≤ 2 ^ (a + b + 10) := by
   have h1 : a * m + b ≤ m * m := by
     have : b ≤ b * m := Nat.le_mul_of_pos_right _ (by omega)
     have : (a + b) * m ≤ m * m := Nat.mul_le_mul_right _ (by omega)
-    have e : (a + b) * m = a * m + b * m := by ring
+    have e : (a + b) * m = a * m + b * m := by iring
     omega
   have h2 : m * m ≤ 4 * ((m + 1) * (m + 1)) := by
     have : m * m ≤ (m + 1) * (m + 1) := Nat.mul_le_mul (by omega) (by omega)
@@ -251,7 +267,7 @@ theorem log_pow (a b : Nat) : a * (2 * blen (a + b) + 10) + b ≤ 2 ^ (2 * blen 
   generalize 2 ^ k = P at hn hk ⊢
   have h1 : a * (2 * k + 10) + b ≤ (a + b) * (2 * k + 11) := by
     have hb : b ≤ b * (2 * k + 11) := Nat.le_mul_of_pos_right b (by omega)
-    have e : (a + b) * (2 * k + 11) = a * (2 * k + 10) + a + b * (2 * k + 11) := by ring
+    have e : (a + b) * (2 * k + 11) = a * (2 * k + 10) + a + b * (2 * k + 11) := by iring
     omega
   exact Nat.le_trans h1 (Nat.mul_le_mul (show a + b ≤ P by omega) (show 2 * k + 11 ≤ P * 1024 by omega))
 
@@ -274,7 +290,7 @@ theorem bpm_le (z S : Nat) : bpm z S ≤ bpa + bpb' z S + 10 := by
   have := two_blen_le this; unfold bpm; omega
 
 theorem bp_len (z S : Nat) : bpD z S + 3 = bpα * bpm z S + bpβ z S := by
-  unfold bpD bpr bpr1 bpα bpβ; ring
+  unfold bpD bpr bpr1 bpα bpβ; iring
 
 theorem bp_lin (z S : Nat) : 14 * bpw z S ≤ 2 ^ bpm z S ∧ bpD z S + 3 + 1 ≤ 2 ^ bpm z S := by
   have hp := log_pow bpa (bpb' z S)
@@ -287,9 +303,9 @@ theorem bp_lin (z S : Nat) : 14 * bpw z S ≤ 2 ^ bpm z S ∧ bpD z S + 3 + 1 �
   generalize eB (9 + 1) = c at hw hp ⊢
   generalize bpm z S = m at hl hp ⊢
   rw [hl] at hw ⊢
-  have e1 : (168 * c + 1) * bpα * m + ((168 * c + 1) * bpβ z S + 14) = 168 * c * (bpα * m + bpβ z S) + (bpα * m + bpβ z S) + 14 := by ring
-  have e2 : 3 * ((bpα * m + bpβ z S) * (4 * c)) = 12 * (c * (bpα * m + bpβ z S)) := by ring
-  have e3 : 168 * c * (bpα * m + bpβ z S) = 14 * (12 * (c * (bpα * m + bpβ z S))) := by ring
+  have e1 : (168 * c + 1) * bpα * m + ((168 * c + 1) * bpβ z S + 14) = 168 * c * (bpα * m + bpβ z S) + (bpα * m + bpβ z S) + 14 := by iring
+  have e2 : 3 * ((bpα * m + bpβ z S) * (4 * c)) = 12 * (c * (bpα * m + bpβ z S)) := by iring
+  have e3 : 168 * c * (bpα * m + bpβ z S) = 14 * (12 * (c * (bpα * m + bpβ z S))) := by iring
   exact ⟨by omega, by omega⟩
 
 theorem bp_hM (z S : Nat) : bpD z S + 3 + 1 ≤ 2 ^ bpm z S := (bp_lin z S).2

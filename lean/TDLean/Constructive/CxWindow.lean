@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXiBox
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -97,7 +98,7 @@ theorem chkW_cover {d : WinData} (hk : chkW d = true) {w : Cx} (hw : InWin d.y w
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hk
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hr, hl⟩, ht⟩, heR⟩, hEb⟩, hc⟩, hT⟩, hRa⟩, hcI⟩, hg1⟩, hg2⟩, hg3⟩, hg4⟩ := hk
   have hl' : d.ps.length = 2000 := Nat.eq_of_beq_eq_true hl
-  set u : Cx := w + -vB d.b with hu
+  iset u : Cx := w + -vB d.b with hu
   -- the real part
   have hre : R.Le (R.abs u.re) (R.ofQ (invSucc 3)) := re_shiftB d.b hw.1 hw.2.1
   -- the imaginary part, `u.im = w.im − b`
@@ -115,7 +116,7 @@ theorem chkW_cover {d : WinData} (hk : chkW d = true) {w : Cx} (hw : InWin d.y w
   have hδ : Q.Le 0 dSh := by decide
   have hE : Q.Le 0 (invSucc rdN) := by decide
   have ha0 : Q.Le 0 d.a := Q.le_trans (by decide) hRa
-  set l : Q := clampL d.a (u.im.seq rdN + -d.c2) with hlq
+  iset l : Q := clampL d.a (u.im.seq rdN + -d.c2) with hlq
   have h1 := clampL_real (L := reL) (δ := dSh) (x := u.re.seq rdN)
     (R.le_trans hre (R.ofQ_le (Q.le_of_eqv (by decide)))) (reading_abs _) hδ hE
   have hyx : R.Le (R.abs ((u.im + -R.ofQ d.c2) + -R.ofQ (u.im.seq rdN + -d.c2))) (R.ofQ (invSucc rdN)) :=

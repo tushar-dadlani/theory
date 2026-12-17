@@ -186,10 +186,10 @@ theorem zEB_dom (S j : Nat) : zEB S 0 j S ≤ (12 + 300 * (j + 2)) * (S + 2) ^ 7
   have a1 : (S + 1) * (2 * (S + 1) ^ 4) ≤ 2 * (S + 2) ^ 5 := by
     calc (S + 1) * (2 * (S + 1) ^ 4) ≤ (S + 2) * (2 * (S + 2) ^ 4) :=
           Nat.mul_le_mul (by omega) (Nat.mul_le_mul_left 2 q14)
-      _ = 2 * (S + 2) ^ 5 := by ring
+      _ = 2 * (S + 2) ^ 5 := by iring
   have a4 : S * (2 * (S + 2) ^ 4) ≤ 2 * (S + 2) ^ 5 := by
     calc S * (2 * (S + 2) ^ 4) ≤ (S + 2) * (2 * (S + 2) ^ 4) := Nat.mul_le_mul_right _ (by omega)
-      _ = 2 * (S + 2) ^ 5 := by ring
+      _ = 2 * (S + 2) ^ 5 := by iring
   have hC : (S + 1) + (S * (S + 1) + S * (S + 1)) + 1 ≤ 3 * (S + 2) ^ 2 := by
     have m1 : S * (S + 1) ≤ (S + 2) * (S + 2) := Nat.mul_le_mul (by omega) (by omega)
     have m2 : 2 * (S + 2) ≤ (S + 2) * (S + 2) := Nat.mul_le_mul_right _ (by omega)
@@ -199,9 +199,9 @@ theorem zEB_dom (S j : Nat) : zEB S 0 j S ≤ (12 + 300 * (j + 2)) * (S + 2) ^ 7
     calc 2 * (0 + 1) * 2 * (5 * (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * 5)) * (S + 2) ^ 5
         ≤ 2 * (0 + 1) * 2 * (5 * ((3 * (S + 2) ^ 2) * 5)) * (S + 2) ^ 5 :=
           Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hC)))
-      _ = 300 * (S + 2) ^ 7 := by ring
+      _ = 300 * (S + 2) ^ 7 := by iring
   have hKj : emK S 0 * (j + 2) ≤ 300 * (S + 2) ^ 7 * (j + 2) := Nat.mul_le_mul_right _ hK
-  have e : (12 + 300 * (j + 2)) * (S + 2) ^ 7 = 12 * (S + 2) ^ 7 + 300 * (S + 2) ^ 7 * (j + 2) := by ring
+  have e : (12 + 300 * (j + 2)) * (S + 2) ^ 7 = 12 * (S + 2) ^ 7 + 300 * (S + 2) ^ 7 * (j + 2) := by iring
   rw [e]
   show (S + 1) * (2 * (S + 1) ^ 4) + 2 * (S + 2) ^ 4 * (2 * (0 + 1)) + 2 * (S + 2) ^ 4 + S * (2 * (S + 2) ^ 4) +
     (emK S 0 * (j + 2) + 2) ≤ _
@@ -323,7 +323,7 @@ theorem bpm_F2_core {C c q L l : Nat} (h2 : C ≤ 100000000000 * L + 1000000 * c
   have hX : 1 ≤ 2 ^ l := Nat.one_le_two_pow
   have hY : 1 ≤ 2 ^ q := Nat.one_le_two_pow
   have hP : 2 ^ (37 + l + q + 1) = 2 ^ 38 * (2 ^ l * 2 ^ q) := by
-    rw [Nat.pow_succ, Nat.pow_add, Nat.pow_add]; ring
+    rw [Nat.pow_succ, Nat.pow_add, Nat.pow_add]; iring
   have hXP : 2 ^ l ≤ 2 ^ l * 2 ^ q := Nat.le_mul_of_pos_right _ hY
   have hYP : 2 ^ q ≤ 2 ^ l * 2 ^ q := Nat.le_mul_of_pos_left _ hX
   rw [hP]
@@ -352,7 +352,7 @@ theorem emK_dom (S : Nat) : emK S 0 ≤ 300 * (S + 2) ^ 7 := by
   calc 2 * (0 + 1) * 2 * (5 * (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * 5)) * (S + 2) ^ 5
       ≤ 2 * (0 + 1) * 2 * (5 * ((3 * (S + 2) ^ 2) * 5)) * (S + 2) ^ 5 :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hC)))
-    _ = 300 * (S + 2) ^ 7 := by ring
+    _ = 300 * (S + 2) ^ 7 := by iring
 
 /-- `lg emK(T + 6) ≤ 7L + 10`. -/
 theorem zEm_le (T : Nat) : zEm T ≤ 7 * lg2N (T + 8) + 10 := by
@@ -371,13 +371,13 @@ theorem zXs_core {S P H Y K C1 C2 C3 : Nat} (hP : S + 1 ≤ P) (hY : P * H = Y) 
   have hPY : P ≤ Y := by rw [← hY]; exact Nat.le_mul_of_pos_right _ hH
   have hP1 : 1 ≤ P := by omega
   have hHY : H ≤ Y := by rw [← hY]; exact Nat.le_mul_of_pos_left _ hP1
-  have e1 : P * (2 * H) = 2 * Y := by rw [← hY]; ring
+  have e1 : P * (2 * H) = 2 * Y := by rw [← hY]; iring
   have hSC : S * C3 ≤ Y := by rw [← hY]; exact Nat.mul_le_mul (by omega) hC3
-  have e3 : S * (2 * C3) = 2 * (S * C3) := by ring
+  have e3 : S * (2 * C3) = 2 * (S * C3) := by iring
   have hW : P * (2 * H) + 1 * (2 * C2) + S * (2 * C3) + (K * (2 + 2) + 2) ≤ 18 * Y := by rw [e1, e3]; omega
   have h1 := Nat.mul_le_mul_left (S + 1) hW
-  have e2 : (S + 1) * (18 * Y) = 18 * ((S + 1) * Y) := by ring
-  have e4 : (S + 2) * (Y * 32) = 32 * ((S + 1) * Y) + 32 * Y := by ring
+  have e2 : (S + 1) * (18 * Y) = 18 * ((S + 1) * Y) := by iring
+  have e4 : (S + 2) * (Y * 32) = 32 * ((S + 1) * Y) + 32 * Y := by iring
   have hZ : Y ≤ (S + 1) * Y := Nat.le_mul_of_pos_left _ (Nat.succ_pos _)
   rw [e4]; rw [e2] at h1
   generalize (S + 1) * Y = Z at h1 hZ ⊢
@@ -409,11 +409,11 @@ theorem zXs0_le (T : Nat) : zXs0 T ≤ (T + 8) * 2 ^ (za T + zch T + 5) := by
     show emK (T + 6) 0 / 2 ^ za T + 1 ≤ _
     omega
   have hC2 : 2 ^ zc2 T ≤ 4 * 2 ^ zch T := by
-    rw [show 4 * 2 ^ zch T = 2 ^ (zch T + 2) by rw [Nat.pow_add 2 _ 2]; ring]
+    rw [show 4 * 2 ^ zch T = 2 ^ (zch T + 2) by rw [Nat.pow_add 2 _ 2]; iring]
     exact Nat.pow_le_pow_right (by decide) hc2
   have hC3 : 2 ^ zc3 T ≤ 2 ^ zch T := Nat.pow_le_pow_right (by decide) hc3
   have hC1 : 2 ^ zc1 T ≤ 16 * 2 ^ (za T + zch T) := by
-    rw [show 16 * 2 ^ (za T + zch T) = 2 ^ (za T + zch T + 4) by rw [Nat.pow_add 2 _ 4]; ring]
+    rw [show 16 * 2 ^ (za T + zch T) = 2 ^ (za T + zch T + 4) by rw [Nat.pow_add 2 _ 4]; iring]
     exact Nat.pow_le_pow_right (by decide) hc1
   have hP : T + 6 + 1 ≤ 2 ^ za T := by omega
   have h := zXs_core (S := T + 6) hP hY Nat.one_le_two_pow hK hC2 hC3 hC1
@@ -438,11 +438,11 @@ theorem eB5_eq : eB 5 = 151 := by decide
 theorem XL_le (T : Nat) : XL T ≤ 2511440 * (T + 8) ^ 4 := by
   have hX : 4 * (2 * HhT T) ≤ 5 * (T + 8) := by show 4 * (2 * (T / 2 + 5)) ≤ _; omega
   have h4 := Nat.pow_le_pow_left hX 4
-  rw [show (4 * (2 * HhT T)) ^ 4 = 256 * (2 * HhT T) ^ 4 by ring, show (5 * (T + 8)) ^ 4 = 625 * (T + 8) ^ 4 by ring] at h4
+  rw [show (4 * (2 * HhT T)) ^ 4 = 256 * (2 * HhT T) ^ 4 by iring, show (5 * (T + 8)) ^ 4 = 625 * (T + 8) ^ 4 by iring] at h4
   have g : GamB 1 2 = 388 := by decide
   have e : XL T = 1028685 * (2 * HhT T) ^ 4 := by
     show 2 * (HhT T * HhT T) * (2 * (HhT T * HhT T)) * 35 * GamB 1 2 * (2 * eB (eB 1) + 1) = _
-    rw [g, eB1_eq, eB5_eq]; ring
+    rw [g, eB1_eq, eB5_eq]; iring
   rw [e]
   generalize (2 * HhT T) ^ 4 = Y at h4 ⊢
   generalize (T + 8) ^ 4 = Z at h4 ⊢
@@ -455,11 +455,11 @@ theorem zXm_core {S P H Y K C1 C2 : Nat} (hP : S + 1 ≤ P) (hY : P * H = Y) (hH
   have hPY : P ≤ Y := by rw [← hY]; exact Nat.le_mul_of_pos_right _ hH
   have hP1 : 1 ≤ P := by omega
   have hHY : H ≤ Y := by rw [← hY]; exact Nat.le_mul_of_pos_left _ hP1
-  have e1 : P * (2 * H) = 2 * Y := by rw [← hY]; ring
+  have e1 : P * (2 * H) = 2 * Y := by rw [← hY]; iring
   have hW : P * (2 * H) + 1 * (2 * C2) + S * (2 * 2 ^ 0) + (K * (15 + 2) + 2) ≤ 31 * Y := by rw [e1]; omega
   have h1 := Nat.mul_le_mul_left (S + 1) hW
-  have e2 : (S + 1) * (31 * Y) = 31 * ((S + 1) * Y) := by ring
-  have e4 : (S + 2) * (Y * 32) = 32 * ((S + 1) * Y) + 32 * Y := by ring
+  have e2 : (S + 1) * (31 * Y) = 31 * ((S + 1) * Y) := by iring
+  have e4 : (S + 2) * (Y * 32) = 32 * ((S + 1) * Y) + 32 * Y := by iring
   have hZ : Y ≤ (S + 1) * Y := Nat.le_mul_of_pos_left _ (Nat.succ_pos _)
   rw [e4]; rw [e2] at h1
   generalize (S + 1) * Y = Z at h1 hZ ⊢
@@ -487,10 +487,10 @@ theorem zXm_le (T : Nat) : zXm T + 1 ≤ (T + 8) * 2 ^ (zma T + zmch T + 5) := b
     show emK (T + 6) 0 / 2 ^ zmd T + 1 ≤ _
     omega
   have hC2 : 2 ^ zmc2 T ≤ 4 * 2 ^ zmch T := by
-    rw [show 4 * 2 ^ zmch T = 2 ^ (zmch T + 2) by rw [Nat.pow_add 2 _ 2]; ring]
+    rw [show 4 * 2 ^ zmch T = 2 ^ (zmch T + 2) by rw [Nat.pow_add 2 _ 2]; iring]
     exact Nat.pow_le_pow_right (by decide) hc2
   have hC1 : 2 ^ zmc1 T ≤ 16 * 2 ^ (zma T + zmch T) := by
-    rw [show 16 * 2 ^ (zma T + zmch T) = 2 ^ (zma T + zmch T + 4) by rw [Nat.pow_add 2 _ 4]; ring]
+    rw [show 16 * 2 ^ (zma T + zmch T) = 2 ^ (zma T + zmch T + 4) by rw [Nat.pow_add 2 _ 4]; iring]
     exact Nat.pow_le_pow_right (by decide) hc1
   have hP : T + 6 + 1 ≤ 2 ^ zma T := by omega
   have h := zXm_core (S := T + 6) hP hY Nat.one_le_two_pow hK hC2 hC1
@@ -554,7 +554,7 @@ theorem lg_zXs (T : Nat) : lg2N (zXs T) ≤ 25 * lg2N (T + 8) / 8 + 27 := by
     have h3 : (T + 8) ^ 3 ≤ (2 ^ lg2N (T + 8)) ^ 3 := Nat.pow_le_pow_left (Nat.le_of_lt hL) 3
     have hXa : XL2 T < 2 ^ (25 * lg2N (T + 8) / 8 + 26) := by
       have e1 : (2 ^ lg2N (T + 8)) ^ 3 * 2 ^ kT8 T * 2 ^ 9 = 2 ^ (3 * lg2N (T + 8) + kT8 T + 9) := by
-        rw [← Nat.pow_mul, ← Nat.pow_add, ← Nat.pow_add]; ring_nf
+        rw [← Nat.pow_mul, ← Nat.pow_add, ← Nat.pow_add]; iring_nf
       have p : 2 ^ (3 * lg2N (T + 8) + kT8 T + 9) ≤ 2 ^ (25 * lg2N (T + 8) / 8 + 26) :=
         Nat.pow_le_pow_right (by decide) (by unfold kT8; omega)
       have q : XL2 T ≤ 330 * ((2 ^ lg2N (T + 8)) ^ 3 * 2 ^ kT8 T) := by
@@ -596,7 +596,7 @@ theorem lg_zXs24 {T : Nat} (h24 : 24 ≤ T) : lg2N (zXs T) ≤ 25 * lg2N (T + 8)
   have h3 : (T + 8) ^ 3 ≤ (2 ^ lg2N (T + 8)) ^ 3 := Nat.pow_le_pow_left (Nat.le_of_lt hL) 3
   have hXa : XL2 T < 2 ^ (25 * lg2N (T + 8) / 8 + 10) := by
     have e1 : (2 ^ lg2N (T + 8)) ^ 3 * 2 ^ kT8 T * 2 ^ 9 = 2 ^ (3 * lg2N (T + 8) + kT8 T + 9) := by
-      rw [← Nat.pow_mul, ← Nat.pow_add, ← Nat.pow_add]; ring_nf
+      rw [← Nat.pow_mul, ← Nat.pow_add, ← Nat.pow_add]; iring_nf
     have p : 2 ^ (3 * lg2N (T + 8) + kT8 T + 9) ≤ 2 ^ (25 * lg2N (T + 8) / 8 + 10) :=
       Nat.pow_le_pow_right (by decide) (by unfold kT8; omega)
     have q : XL2 T ≤ 330 * ((2 ^ lg2N (T + 8)) ^ 3 * 2 ^ kT8 T) := by
@@ -964,7 +964,7 @@ theorem logint_fin {I : R} {u B Klo W : Nat}
     refine R.le_trans h2 (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .neg (.add (.neg (.const (mq (2 * B))))
       (.neg (.mul (.const (mq Klo)) (.const (s17 + -invSucc 1))))))
       (e2 := .const (mq (2 * B) + mq Klo * (s17 + -invSucc 1))) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; ring))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; iring))
       (R.ofQ_le ?_))
     refine Q.le_of_le_of_eqv ?_ (Q.mul_respects (Q.eqv_refl _) (Q.eqv_symm ed))
     unfold Q.Le s17 invSucc mq ofInt; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; omega

@@ -31,7 +31,6 @@ open Q
 namespace Cx
 
 set_option Elab.async false
-set_option linter.style.longLine false
 set_option maxRecDepth 20000
 
 abbrev qS29_0 : Q := dy 642241841670271749062656

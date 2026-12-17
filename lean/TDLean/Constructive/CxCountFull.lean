@@ -36,7 +36,6 @@ open Q
 
 open TDLean.PureReal (Sg SV.V SV.cnt)
 
-set_option linter.style.longLine false
 set_option linter.unusedSimpArgs false
 set_option linter.unusedVariables false
 

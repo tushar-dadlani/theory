@@ -22,7 +22,6 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
-set_option linter.style.longLine false
 
 /-! ## Located zeros as `ZPt` data on `r₁₀₀` -/
 

@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRhoDec
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -54,15 +55,15 @@ theorem Yhat_le (ρ : Nat) (hρ : 0 < ρ) {m : Nat} {ε : Q} (hε0 : Q.Le 0 ε) 
     R.Le (R.abs (Yhat ρ (w0e ε) (invSucc m) N))
       ((R.ofQ (mq 64 * BS (Sρ ρ) ρ * invSucc m) * ((R.exp (R.ofQ 2 * (R.ofQ (invSucc m) * R.lnat N)) * R.ofQ C13q) *
         (R.exp (R.ofQ 2 * (R.ofQ (invSucc m) * R.lnat N)) * R.ofQ C13q))) * Wρ ρ (w0e ε) N) := by
-  set E := R.exp (R.ofQ 2 * (R.ofQ (invSucc m) * R.lnat N)) * R.ofQ C13q
-  set lamv := lam (Sρ ρ) ρ m
+  iset E := R.exp (R.ofQ 2 * (R.ofQ (invSucc m) * R.lnat N)) * R.ofQ C13q
+  iset lamv := lam (Sρ ρ) ρ m
   have hE0 : R.Le (R.ofQ 0) E := R.mul_nonneg (R.exp_nonneg _) (R.ofQ_le (ofInt_nonneg _))
   have hT := T_le ρ hρ hε0 hε N
   have hT1 : ∀ c, c ≤ N → R.Le (R.abs (alTarget (Sρ ρ) 1 (invSucc m) N c)) (lamv * R.exp (R.ofQ 2 * (R.ofQ (invSucc m) * R.lnat N)) * R.ofQ C13q) :=
     fun c hc => R.le_of_eqv_of_le (R.abs_respects (alTarget_congr _ (show Q.Eqv 1 (w0e 0) by decide) _ _ _))
       (T_le ρ hρ (Q.le_refl 0) (by unfold Q.Le invSucc; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
         show (0 : Q).den = 1 from rfl]; push_cast; omega) N c hc)
-  set K := (lamv * E) * (lamv * E)
+  iset K := (lamv * E) * (lamv * E)
   refine R.le_of_eqv_of_le (R.abs_respects (Yhat_dec ρ hρ (w0e ε) (invSucc m) N)) (R.le_trans (abs_sumR_le _ N) ?_)
   have hK : R.Eqv K (R.ofQ (mq 64 * BS (Sρ ρ) ρ * invSucc m) * (E * E)) := by
     refine R.eqv_trans (RE.eqv [lamv, E] (e1 := .mul (.mul (.var 0) (.var 1)) (.mul (.var 0) (.var 1)))

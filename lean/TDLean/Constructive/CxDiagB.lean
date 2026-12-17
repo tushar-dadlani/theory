@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEEmod
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -44,7 +45,7 @@ theorem exp_neg_lnat (M : Nat) : R.Eqv (R.exp (-R.lnat M)) (R.ofQ (invSucc M)) :
   have e2 := R.exp_mul_exp_neg (R.lnat M)
   have e3 : R.Eqv (R.ofQ (mq (M + 1)) * R.ofQ (invSucc M)) (R.ofQ 1) := R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv (by
     unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-    push_cast; ring))
+    push_cast; iring))
   generalize R.exp (-R.lnat M) = X at e2 ⊢
   generalize R.exp (R.lnat M) = E at e1 e2
   refine R.eqv_trans (RE.eqv [X] (e1 := .var 0) (e2 := .mul (.var 0) (.const 1)) fun _ => by simp only [RE.ev]; qeqA)
@@ -75,7 +76,7 @@ theorem qt_tail (u : R) {K : Nat} (h : DBound (qt u) K 0) (M : Nat) :
       fun _ => by simp only [RE.ev]; qeqA
   refine R.le_trans (dLim_tail_real h hc hf M) (R.le_of_eqv (R.mul_respects (R.eqv_refl _) ?_))
   refine R.eqv_trans (RE.eqv [R.rpowNeg (R.ofQ (invSucc 0)) M] (e1 := .mul (.const (mq (0 + 1))) (.var 0)) (e2 := .var 0)
-    fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring) ?_
+    fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring) ?_
   exact R.eqv_trans (R.exp_respects (RE.eqv [R.lnat M] (e1 := .neg (.mul (.const (invSucc 0)) (.var 0))) (e2 := .neg (.var 0))
     fun _ => by simp only [RE.ev]; qeqA)) (exp_neg_lnat M)
 
@@ -127,7 +128,7 @@ theorem gcd_facts (a b a' b' : Nat) : 1 ≤ A1P a b a' b' ∧ 1 ≤ B1P a b a' b
   generalize ApP a b' = A at hA eA ⊢
   generalize BpP a' b = B at hB eB ⊢
   subst eA eB
-  refine ⟨Nat.pos_of_ne_zero (fun h => by subst h; omega), Nat.pos_of_ne_zero (fun h => by subst h; omega), by ring⟩
+  refine ⟨Nat.pos_of_ne_zero (fun h => by subst h; omega), Nat.pos_of_ne_zero (fun h => by subst h; omega), by iring⟩
 
 section Block
 variable (A : Nat) {C0 : Nat} {y0 : Q} (hy0 : Q.Le 0 y0)
@@ -202,12 +203,12 @@ theorem GrP_pt (e : Nat) {y ℓc : R} (hℓc : R.Eqv (R.exp ℓc) (R.ofQ (mq 2) 
   have hB1r : 1 ≤ (r + 1) * B1P a b a' b' := Nat.mul_pos (Nat.succ_pos _) hB1
   have hA1r : 1 ≤ (r + 1) * A1P a b a' b' := Nat.mul_pos (Nat.succ_pos _) hA1
   have hU : Uf ((r + 1) * B1P a b a' b' - 1) a b' = (r + 1) * LPP a b a' b' := by
-    rw [Uf_eq, Nat.sub_add_cancel hB1r]; unfold LPP; ring
+    rw [Uf_eq, Nat.sub_add_cancel hB1r]; unfold LPP; iring
   have hUV : Uf ((r + 1) * B1P a b a' b' - 1) a b' = Uf ((r + 1) * A1P a b a' b' - 1) a' b := by
     rw [Uf_eq, Uf_eq, Nat.sub_add_cancel hB1r, Nat.sub_add_cancel hA1r]
-    calc (r + 1) * B1P a b a' b' * ((a + 1) * (b' + 1)) = (r + 1) * (B1P a b a' b' * ApP a b') := by unfold ApP; ring
+    calc (r + 1) * B1P a b a' b' * ((a + 1) * (b' + 1)) = (r + 1) * (B1P a b a' b' * ApP a b') := by unfold ApP; iring
       _ = (r + 1) * (A1P a b a' b' * BpP a' b) := by rw [hAB]
-      _ = (r + 1) * A1P a b a' b' * ((a' + 1) * (b + 1)) := by unfold BpP; ring
+      _ = (r + 1) * A1P a b a' b' * ((a' + 1) * (b + 1)) := by unfold BpP; iring
   exact diag_term (qe e) hℓc hUV hU x
 
 theorem qe_le (e : Nat) : Q.Le (qe e) 2 := by
@@ -233,7 +234,7 @@ theorem diag_block (e : Nat) {y ℓc : R} (hℓc : R.Eqv (R.exp ℓc) (R.ofQ (mq
   have hx0 : R.Le (R.ofQ 0) x := R.le_trans (R.le_of_eqv (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; decide))) h1
   have hx : R.Le (R.abs x) (R.ofQ (mq S)) := R.le_trans (R.le_of_eqv (R.abs_of_nonneg hx0)) (R.le_trans h2 (mqle hS0S))
   have hz := abs_shift_le hx hℓb hbox
-  set u := x + ellPP ℓc a b a' b'
+  iset u := x + ellPP ℓc a b a' b'
   have hDg : Eqv (Dg A hy0 hcos e (ellPP ℓc a b a' b') x) (ofR (R.exp (R.ofQ (qe e) * x)) * dLim (qt u) (qt_dbound hz)) := by
     refine eqv_trans (ofR_mul_assoc _ _ _) (mul_respects (ofR_respects' ?_) (eqv_trans (psL_eq A hy0 hcos hz) (psR_eq hz _)))
     exact R.eqv_trans (R.eqv_symm (R.exp_add _ _)) (R.exp_respects (RE.eqv [x] (e1 := .add (.mul (.const (-(hqe e))) (.var 0))
@@ -255,8 +256,8 @@ theorem diag_block (e : Nat) {y ℓc : R} (hℓc : R.Eqv (R.exp ℓc) (R.ofQ (mq
       (e2 := .add (.neg (.var 1)) (.neg (.var 1))) fun v => by
         simp only [RE.ev]; generalize v 0 = p; generalize v 1 = q; unfold Q.Eqv
         simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-        push_cast; ring)) (R.le_trans (R.add_le_add hl hl) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq Rb)) (.const (mq Rb)))
-          (e2 := .const (mq (2 * Rb))) fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))))
+        push_cast; iring)) (R.le_trans (R.add_le_add hl hl) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq Rb)) (.const (mq Rb)))
+          (e2 := .const (mq (2 * Rb))) fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))))
   refine R.le_trans (R.le_of_eqv (RE.eqv [R.exp (R.ofQ (qe e) * x), R.exp (-(u + u)), R.ofQ (invSucc (RpP a b a' b' N1 - 1))]
     (e1 := .mul (.var 0) (.mul (.var 1) (.var 2))) (e2 := .mul (.mul (.var 0) (.var 1)) (.var 2)) fun _ => by simp only [RE.ev]; qeqA))
     (R.mul_le_mul_nonneg hexp (R.ofQ_le (invSucc_nonneg _)))

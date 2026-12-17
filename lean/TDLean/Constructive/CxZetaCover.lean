@@ -114,7 +114,7 @@ theorem round_hi (x : Q) (m J : Nat) (h : Q.Le (uS x m) (mq J + 1)) :
 macro "qcv" : tactic =>
   `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, invSucc, mq, ofInt,
     Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl,
-    show (2 : Q).den = 1 from rfl]; push_cast; ring))
+    show (2 : Q).den = 1 from rfl]; push_cast; iring))
 
 /-- The reading precision: `ε = θ/4`. -/
 abbrev eS (m : Nat) : Q := invSucc (64 * (2 * m + 1) + 63)

@@ -61,9 +61,9 @@ theorem dbm_jbA_le (p : Nat) : jbA p ≤ 433 * fact (p + (cxM jq + 7)) := by
   have h1 := Nat.mul_le_mul hX (Nat.le_refl F)
   have h2 := Nat.mul_le_mul hX1 (Nat.le_refl F)
   have e1 : 17 * ((p + 1) * (p + 1) * (2 * (6 * F) * (0 + 2))) + 2 * (6 * F) * (0 + 2) + 1 =
-      408 * ((p + 1) * (p + 1) * F) + 24 * F + 1 := by ring
+      408 * ((p + 1) * (p + 1) * F) + 24 * F + 1 := by iring
   have e2 : 433 * ((S + (p + 1) + 4 + 1 + 1) * ((S + (p + 1) + 4 + 1) * F)) =
-      433 * ((S + (p + 1) + 4 + 1 + 1) * (S + (p + 1) + 4 + 1) * F) := by ring
+      433 * ((S + (p + 1) + 4 + 1 + 1) * (S + (p + 1) + 4 + 1) * F) := by iring
   rw [e1, e2]
   generalize (p + 1) * (p + 1) * F = Z at h1 ⊢
   generalize (S + (p + 1) + 4 + 1 + 1) * (S + (p + 1) + 4 + 1) * F = Y at h1 h2 ⊢
@@ -84,7 +84,7 @@ theorem dbm_main (B c k e : Nat) (he : e ≤ 1)
   have s1 := Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left 433 h1) h2) h3
   have s2 : 433 * (2 * q) ^ (c + k + c) * B' ^ (2 * (c + k) + e) * (2 * q) ^ (2 * (c + k) + e) =
       (433 * 2 ^ (4 * c) * B' ^ (2 * c)) * (2 ^ k * 2 ^ k * 2 ^ k * B' ^ k * B' ^ k) * (2 * B') ^ e *
-        q ^ (4 * c + 3 * k + e) := by ring
+        q ^ (4 * c + 3 * k + e) := by iring
   have s3 : (433 * 2 ^ (4 * c) * B' ^ (2 * c)) * (2 ^ k * 2 ^ k * 2 ^ k * B' ^ k * B' ^ k) ≤ q ^ k := by
     refine Nat.le_trans (Nat.mul_le_mul_right _ hA) ?_
     have : 2 ^ k * (2 ^ k * 2 ^ k * 2 ^ k * B' ^ k * B' ^ k) = (2 * 2 * 2 * 2 * B' * B') ^ k := by
@@ -95,7 +95,7 @@ theorem dbm_main (B c k e : Nat) (he : e ≤ 1)
     refine Nat.pow_le_pow_left (Nat.le_trans ?_ hq) e
     exact Nat.mul_le_mul (show 2 ≤ 2 * 2 * 2 * 2 * B' by omega) (Nat.le_refl B')
   have s5 := Nat.mul_le_mul (Nat.mul_le_mul s3 s4) (Nat.le_refl (q ^ (4 * c + 3 * k + e)))
-  have s6 : q ^ k * q ^ e * q ^ (4 * c + 3 * k + e) = q ^ (2 * (2 * (c + k) + e)) := by ring
+  have s6 : q ^ k * q ^ e * q ^ (4 * c + 3 * k + e) = q ^ (2 * (2 * (c + k) + e)) := by iring
   rw [s2] at s1; rw [s6] at s5
   exact Nat.le_trans s1 s5
 
@@ -150,11 +150,11 @@ theorem dbm_qle {a C p k : Nat} (h : a ≤ C * (p + 1) ^ k) :
   have a1 : Q.Eqv (mq (C * (p + 1) ^ k) * liPq (invSucc p) k)
       (mq C * (liPq (invSucc p) k * mq ((p + 1) ^ k))) := by
     generalize liPq (invSucc p) k = l
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   refine Q.eqv_trans a1 (Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) (Q.mul_respects (Q.eqv_refl _)
     (Q.eqv_symm e1))) (Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) e2) ?_))
   unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **Super-geometric decay of the Taylor coefficients of `ξ` at `1/2`**: for every `B`,
 `(B(n+1))ⁿ·|b_n| ≤ C_B` for all `n`, with the explicit constant `C_B = dbmC B (cxM jq + 7)`. -/
@@ -167,11 +167,11 @@ theorem dbm_sg (B : Nat) (n : Nat) :
     (R.eqv_symm (ofQ_mul2 _ _)) (R.ofQ_eqv (?_ : Q.Eqv _ (mq ((B * (n + 1)) ^ n * jbA (n / 2)) *
       liPq (invSucc (n / 2)) (2 * n)))))) (dbm_qle ?_))
   · generalize liPq (invSucc (n / 2)) (2 * n) = l
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   · have h1 := Nat.mul_le_mul_left ((B * (n + 1)) ^ n) (dbm_jbA_le (n / 2))
     have h2 := hC n
     have e : (B * (n + 1)) ^ n * (433 * fact (n / 2 + (cxM jq + 7))) =
-        433 * fact (n / 2 + (cxM jq + 7)) * B ^ n * (n + 1) ^ n := by rw [Nat.mul_pow]; ring
+        433 * fact (n / 2 + (cxM jq + 7)) * B ^ n * (n + 1) ^ n := by rw [Nat.mul_pow]; iring
     rw [e] at h1
     exact Nat.le_trans h1 h2
 
@@ -184,7 +184,7 @@ theorem dbm_inv_q (n : Nat) : Q.Eqv ((tm (mq 1) n * invSucc 7 * liPq (mq 4) n) *
   have a : Q.Eqv ((tm (mq 1) n * invSucc 7 * liPq (mq 4) n) * (mq (8 * fact n) * liPq (invSucc 3) n))
       ((mq (fact n) * tm (mq 1) n) * (liPq (invSucc 3) n * liPq (mq 4) n)) := by
     generalize tm (mq 1) n = a; generalize liPq (mq 4) n = c; generalize liPq (invSucc 3) n = b
-    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   refine Q.eqv_trans a (Q.eqv_trans (Q.mul_respects e1 e2) (by decide))
 
 /-- **`b_n ≥ 0`**. -/
@@ -200,7 +200,7 @@ theorem dbm_b_nonneg (n : Nat) : R.Le (R.ofQ 0) (jb n) := by
       (.var 0)) fun v => by
         simp only [RE.ev]; generalize tm (mq 1) n * invSucc 7 * liPq (mq 4) n = a
         generalize mq (8 * fact n) * liPq (invSucc 3) n = b; generalize v 0 = x
-        unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring)
+        unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring)
     (R.eqv_trans (R.mul_respects (R.ofQ_eqv (dbm_inv_q n)) (R.eqv_refl _))
       (RE.eqv [jb n] (e1 := .mul (.const 1) (.var 0)) (e2 := .var 0) fun v => by qrc))
 

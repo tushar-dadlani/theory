@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWire3
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -28,8 +29,8 @@ theorem low_pt' (β : Nat → R) (N0 N : Nat) (t : R) {FK : Cx} {Hre e1 e2 e3 κ
     (he2 : R.Le (R.ofQ 0) (e2 + e3)) (hEz : R.Le (R.ofQ 0) Ez) :
     R.Le (R.ofQ (invSucc 3) * κ0 * norm (G3 xH (yH β) N0 N t) + -(e1 + Bφ * Em * (e2 + e3) + R.ofQ (invSucc 1) * κ0 * (Bφ * Ez)))
       (R.abs FK.re) := by
-  set P := normSq (molL β N t) with hPdef
-  set E := R.exp (R.ofQ (invSucc 1) * t * yr) with hEdef
+  iset P := normSq (molL β N t) with hPdef
+  iset E := R.exp (R.ofQ (invSucc 1) * t * yr) with hEdef
   have hP : R.Le (R.ofQ 0) P := normSq_nonneg _
   have hE : R.Le (R.ofQ 0) E := R.exp_nonneg _
   have hB := abs_lb hA

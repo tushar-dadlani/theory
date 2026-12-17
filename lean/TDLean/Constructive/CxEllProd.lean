@@ -89,7 +89,7 @@ theorem ell_sh0 (b d : Int) :
   have f4 := bsq_nn b
   generalize (((zi b : Nat) : Int) + 1) * (((zi b : Nat) : Int) + 1) = X at *
   generalize (((zi d : Nat) : Int) + 1) * (((zi d : Nat) : Int) + 1) = Y at *
-  ring_nf at g1 g2 f1 f2 f3 f4 ⊢
+  iring_nf at g1 g2 f1 f2 f3 f4 ⊢
   omega
 
 /-- **The sheared product domination** from termwise Gaussian bounds and a shear inequality. -/
@@ -116,7 +116,7 @@ theorem ell_ht {f g : Int → Cx} {φ ψ : Int → Int} {C1 C2 : Nat}
     (e1 := .mul (.mul (.const (mq C1)) (.var 0)) (.mul (.const (mq C2)) (.var 1)))
     (e2 := .mul (.const (mq (C1 * C2))) (.mul (.var 0) (.var 1))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring))
     (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.le_trans hG hP)) (R.le_of_eqv ?_)))
   exact RE.eqv [bRp 0 (zi b), bRp 0 (zi d)]
     (e1 := .mul (.const (mq (C1 * C2))) (.mul (.mul (.const (mq (latKP 7))) (.var 0))
@@ -124,7 +124,7 @@ theorem ell_ht {f g : Int → Cx} {φ ψ : Int → Int} {C1 C2 : Nat}
     (e2 := .mul (.mul (.const (mq (C1 * C2 * latKP 7))) (.var 0)) (.mul (.const (mq (latKP 7))) (.var 1)))
     fun v => by
       simp only [RE.ev]; generalize latKP 7 = K; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-! ## Products of terms -/
 
@@ -182,8 +182,8 @@ theorem ell_P3 (x y : Cx) :
     (zd_ell2 ell_w2 (norm_le_cxM (x + y))) (zd_ell2 ell_w2 (norm_le_cxM (x + -y)))
     (ell_ht (φ := fun n => 2 * n) (ψ := fun n => 2 * n) (ell3t_bd ell_w1 (norm_le_cxM x))
       (ell3t_bd ell_w1 (norm_le_cxM y)) ell_sh0) (fun n => -n)
-    (fun n c => ellTm_mul (wu := 2) (wv := 2) (u := 2 * c) (v := 2 * n) x y (by ring) (by ring) (by ring))
-    (fun n c => ellTm_mul (wu := 2) (wv := 2) (u := 2 * c + 1) (v := 2 * n + 1) x y (by ring) (by ring) (by ring))
+    (fun n c => ellTm_mul (wu := 2) (wv := 2) (u := 2 * c) (v := 2 * n) x y (by iring) (by iring) (by iring))
+    (fun n c => ellTm_mul (wu := 2) (wv := 2) (u := 2 * c + 1) (v := 2 * n + 1) x y (by iring) (by iring) (by iring))
 
 theorem ell_sgnE (n c : Int) : bsgn (2 * n + (c + -n)) * bsgn (c + -n) = 1 := by
   rw [← bsg_add]; simp only [bsgn]; omega
@@ -209,9 +209,9 @@ theorem ell_P1 (x y : Cx) :
     (ell_ht (φ := fun n => 2 * n + 1) (ψ := fun n => 2 * n + 1) (ell1t_bd (norm_le_cxM x))
       (ell1t_bd (norm_le_cxM y)) ell_sh1) (fun n => -(n + 1))
     (fun n c => eqv_trans (ellTm_mulS (wu := 2) (wv := 2) (u := 2 * c + 1) (v := 2 * n) x y (ell_sgnE n c)
-      (by ring) (by ring) (by ring)) (ell_one_mul _))
+      (by iring) (by iring) (by iring)) (ell_one_mul _))
     (fun n c => eqv_trans (ellTm_mulS (wu := 2) (wv := 2) (u := 2 * c) (v := 2 * n + 1) x y (ell_sgnO n c)
-      (by ring) (by ring) (by ring)) (ell_m1_alg _ _ _))
+      (by iring) (by iring) (by iring)) (ell_m1_alg _ _ _))
   have c1 := bzs_cmul (ofZ (-1)) (zd_ell2 ell_w2 (norm_le_cxM (x + -y))) hG1
   unfold ellTh1 ellTq3 ellTq2
   refine eqv_trans (ell_P1_alg _ _) (eqv_trans (neg_respects P) ?_)

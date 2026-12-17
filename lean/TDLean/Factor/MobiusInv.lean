@@ -12,7 +12,7 @@
 
   Nothing here uses `Classical.choice`.
 -/
-import TDLean.Factor.Mobius
+import TDLean.Factor.MobiusCore
 
 namespace TDLean.Factor
 
@@ -171,27 +171,38 @@ theorem mem_subs (e : Nat → Nat) : ∀ n (v : Nat → Nat), (∀ i, v i ≤ e 
     · rw [if_pos h, h]
     · rw [if_neg h, if_neg h]
 
+/-- `[a]` has no repetition (Lean core; Mathlib's `List.nodup_singleton`). -/
+private theorem nodup_singleton' {α : Type} (a : α) : [a].Nodup :=
+  List.nodup_cons.mpr ⟨List.not_mem_nil, List.nodup_nil⟩
+
+/-- An injective-on-`l` map keeps `l` without repetition (Mathlib's `List.Nodup.map_on`). -/
+private theorem nodup_map_on' {α β : Type} {f : α → β} {l : List α}
+    (H : ∀ x ∈ l, ∀ y ∈ l, f x = f y → x = y) (h : l.Nodup) : (l.map f).Nodup :=
+  List.pairwise_map.mpr (h.imp_of_mem fun ha hb hne heq => hne (H _ ha _ hb heq))
+
 /-- `List.range n` has no repetition (mathlib's `List.nodup_range` uses choice). -/
 theorem range_nodup : ∀ n, (List.range n).Nodup
   | 0 => List.nodup_nil
   | n + 1 => by
     rw [List.range_succ]
-    refine List.nodup_append.mpr ⟨range_nodup n, List.nodup_singleton n, fun x hx y hy hxy => ?_⟩
+    refine List.nodup_append.mpr ⟨range_nodup n, nodup_singleton' n, fun x hx y hy hxy => ?_⟩
     have h1 := List.mem_range.mp hx
     have h2 := List.mem_singleton.mp hy
     omega
 
 theorem subs_nodup (e : Nat → Nat) : ∀ n, (subs e n).Nodup
-  | 0 => List.nodup_singleton _
+  | 0 => nodup_singleton' _
   | n + 1 => by
-    refine List.nodup_flatMap.mpr ⟨fun v _ => ?_, ?_⟩
-    · refine List.Nodup.map_on (fun k _ k' _ h => ?_) (range_nodup _)
+    refine List.pairwise_flatMap.mpr ⟨fun v _ => ?_, ?_⟩
+    · refine nodup_map_on' (fun k _ k' _ h => ?_) (range_nodup _)
       have := congrFun h n
       simp only [setAt] at this
       exact this
     · refine List.Pairwise.imp_of_mem ?_ (subs_nodup e n)
       intro v w hv hw hne
-      refine List.disjoint_left.mpr fun {x} hx hx' => hne ?_
+      intro x hx y hx' hxy
+      subst hxy
+      refine hne ?_
       obtain ⟨k, _, rfl⟩ := List.mem_map.mp hx
       obtain ⟨k', _, hk⟩ := List.mem_map.mp hx'
       funext i
@@ -245,7 +256,7 @@ theorem mem_divList {N : Nat} (hN : 0 < N) (d : Nat) : d ∈ divList N ↔ d ∣
 open FactorGraph in
 /-- The divisors are listed **without repetition**. -/
 theorem divList_nodup (N : Nat) : (divList N).Nodup := by
-  refine List.Nodup.map_on (fun v hv w hw h => ?_) (subs_nodup _ N)
+  refine nodup_map_on' (fun v hv w hw h => ?_) (subs_nodup _ N)
   have hg := eval_injective h
   funext i
   by_cases hi : i < N

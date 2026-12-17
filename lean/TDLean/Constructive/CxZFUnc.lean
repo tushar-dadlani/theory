@@ -152,13 +152,13 @@ theorem zf_unc_gen (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 2)
   | isTrue h =>
     refine hhi hs hS hre2 (R.le_trans (R.ofQ_le ?_) hlo) (R.le_trans (R.le_abs_self' _) hT) hzero
     refine Q.le_trans ?_ (Q.add_le_add h (Q.le_refl _))
-    unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; omega
+    unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den]; omega
   | isFalse h =>
     cases (inferInstance : Decidable (Q.Le (ρ.im.seq 999) (-mq (T0 + 1)))) with
     | isTrue h' =>
       have hneg : R.Le ρ.im (R.ofQ (-mq T0)) := by
         refine R.le_trans hup (R.ofQ_le (Q.le_trans (Q.add_le_add h' (Q.le_refl _)) ?_))
-        unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; omega
+        unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den]; omega
       have hγ0 : R.Le (R.ofQ (mq T0)) (conj ρ).im := neg_lo hneg
       have a : Apart ρ (ofR (R.ofQ 1)) :=
         apart1 (R.le_trans (R.ofQ_le (by unfold Q.Le mq ofInt; simp only [show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; omega : Q.Le 1 (mq T0)))
@@ -171,8 +171,8 @@ theorem zf_unc_gen (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 2)
       have him : R.Le (R.abs ρ.im) (R.ofQ (mq (T0 + 2))) := by
         refine R.abs_le_of_both (R.le_trans hup (R.ofQ_le (Q.le_trans (Q.add_le_add (Q.le_of_lt l1) (Q.le_refl _)) ?_)))
           (neg_hi (R.le_trans (R.ofQ_le (Q.le_trans ?_ (Q.add_le_add (Q.le_of_lt l2) (Q.le_refl (-invSucc 999))))) hlo))
-        · unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den]; push_cast; omega
-        · unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; omega
+        · unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den]; omega
+        · unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den]; omega
       exact le_sub_mono (zf_low hs hS hre2 him hzero) (nδ_ge (T0 + 2) (7 * MmL a b C0n (blen (2 * T + 10)) + 6))
 
 /-- **The zero-free region `σ ≥ 1 − c/log t`, unconditionally**: every zero `ρ = β + iγ` of `ζ` (`G(ρ) = 0`) with

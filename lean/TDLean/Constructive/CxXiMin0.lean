@@ -45,7 +45,7 @@ theorem qt_min {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.length 
       simpa only [decide_eq_true_eq] using hk'
     have hu : R.Le (norm (u + -cqc c)) (R.ofQ (a + a + etaL)) :=
       R.le_of_eqv_of_le (norm_respects (tri3c_alg u (cqc q) (cqc c))) (R.le_trans (normAddB hq (cell_norm hcell))
-        (R.ofQ_le (Q.le_of_eqv (by qrq))))
+        (R.ofQ_le (Q.le_of_eqv (by qrqN))))
     exact R.le_trans (R.ofQ_le hm) (tile_nz hr hl ht heR hEb hc hu hρ1 hre4)
   | hole =>
     intro c a hk _

@@ -52,10 +52,10 @@ theorem UK_gen (a b c A L m z : Nat) (hL : L ≤ m + 2) (hz : z ≤ A * (m + 1))
     28 * (8 * (a * L + b) + 6 * c + 47) + 27 + z + 1 ≤ gUKF a b c A * (m + 1) := by
   have e : gUKF a b c A * (m + 1) =
       448 * (a * (m + 1)) + 224 * (b * (m + 1)) + 168 * (c * (m + 1)) + 1344 * (m + 1) + A * (m + 1) := by
-    unfold gUKF; ring
+    unfold gUKF; iring
   have h1 : a * L ≤ a * (m + 2) := Nat.mul_le_mul_left a hL
   have h2 : a * (m + 2) ≤ 2 * (a * (m + 1)) := by
-    have e2 : a * (m + 2) = a * (m + 1) + a := by ring
+    have e2 : a * (m + 2) = a * (m + 1) + a := by iring
     have : a ≤ a * (m + 1) := Nat.le_mul_of_pos_right a (Nat.succ_pos m)
     omega
   have h3 : b ≤ b * (m + 1) := Nat.le_mul_of_pos_right b (Nat.succ_pos m)
@@ -64,10 +64,10 @@ theorem UK_gen (a b c A L m z : Nat) (hL : L ≤ m + 2) (hz : z ≤ A * (m + 1))
 
 theorem KU_gen (Z C U Mx m : Nat) (hM : Mx ≤ U * (m + 1)) :
     Z + (2 * (Mx + 2) + 2) * 2 * 2 * C * 2 + (2 * (4 * Mx + 3 + 2) + 2) * 2 + 1 ≤ gKUF Z C U * (m + 1) := by
-  have eL : (2 * (Mx + 2) + 2) * 2 * 2 * C * 2 = 16 * (C * Mx) + 48 * C := by ring
+  have eL : (2 * (Mx + 2) + 2) * 2 * 2 * C * 2 = 16 * (C * Mx) + 48 * C := by iring
   have eR : gKUF Z C U * (m + 1) =
       Z * (m + 1) + 48 * (C * (m + 1)) + 25 * (m + 1) + 16 * (C * (U * (m + 1))) + 16 * (U * (m + 1)) := by
-    unfold gKUF; ring
+    unfold gKUF; iring
   have h1 := Nat.mul_le_mul_left C hM
   have h2 : Z ≤ Z * (m + 1) := Nat.le_mul_of_pos_right Z (Nat.succ_pos m)
   have h3 : C ≤ C * (m + 1) := Nat.le_mul_of_pos_right C (Nat.succ_pos m)
@@ -80,24 +80,24 @@ theorem QBU_gen (T M a dz dm c3 e A Kd ku K : Nat) (hM : 1 ≤ M) (hdz : dz ≤ 
   have hdz' : dz ≤ 9 * e * A * M := by
     have := Nat.mul_le_mul_left (9 * e) ha; rw [← Nat.mul_assoc] at this; omega
   have hdm' : dm + 1 ≤ (10 * Kd + 1) * M := by
-    have e : (10 * Kd + 1) * M = 10 * (Kd * M) + M := by ring
+    have e : (10 * Kd + 1) * M = 10 * (Kd * M) + M := by iring
     omega
   have hG : (T + 5) * dz * (12 * (dm + 1)) ≤ (T + 5) * (9 * e * A * M) * (12 * ((10 * Kd + 1) * M)) :=
     Nat.mul_le_mul (Nat.mul_le_mul_left _ hdz') (Nat.mul_le_mul_left 12 hdm')
   have eG : (T + 5) * (9 * e * A * M) * (12 * ((10 * Kd + 1) * M)) =
-      (T + 5) * (108 * e * A * (10 * Kd + 1)) * (M * M) := by ring
+      (T + 5) * (108 * e * A * (10 * Kd + 1)) * (M * M) := by iring
   have h2 : 1 ≤ (T + 5) * (M * M) := Nat.mul_pos (by omega) (Nat.mul_pos hM hM)
   have hc : c3 ≤ c3 * ((T + 5) * (M * M)) := Nat.le_mul_of_pos_right c3 h2
   have hF : (T + 5) * dz * (12 * (dm + 1)) + c3 ≤ (T + 5) * (108 * e * A * (10 * Kd + 1) + c3) * (M * M) := by
     have e2 : (T + 5) * (108 * e * A * (10 * Kd + 1) + c3) * (M * M) =
-        (T + 5) * (108 * e * A * (10 * Kd + 1)) * (M * M) + c3 * ((T + 5) * (M * M)) := by ring
+        (T + 5) * (108 * e * A * (10 * Kd + 1)) * (M * M) + c3 * ((T + 5) * (M * M)) := by iring
     omega
   have hW : 2 * (ku + 1) ≤ 2 * K * M := by
-    have e3 : 2 * K * M = 2 * (K * M) := by ring
+    have e3 : 2 * K * M = 2 * (K * M) := by iring
     omega
   refine Nat.le_trans (Nat.mul_le_mul hF hW) (Nat.le_of_eq ?_)
   generalize 108 * e * A * (10 * Kd + 1) + c3 = K1
-  ring
+  iring
 
 /-! ### The growth bounds -/
 
@@ -134,8 +134,8 @@ theorem hL_of_mU (P : UPar) {N T m : Nat} (hT : T + 8 ≤ 2 ^ m)
   have hn : 6 * d * m ≤ 6 * gKdU P * (m + 1) ^ 2 := by
     generalize gKdU P = K at hd ⊢
     have h1 : d * m ≤ K * (m + 1) * (m + 1) := Nat.mul_le_mul hd (Nat.le_succ m)
-    have e : 6 * K * (m + 1) ^ 2 = 6 * (K * (m + 1) * (m + 1)) := by ring
-    have e2 : 6 * d * m = 6 * (d * m) := by ring
+    have e : 6 * K * (m + 1) ^ 2 = 6 * (K * (m + 1) * (m + 1)) := by as_aux_lemma => iring
+    have e2 : 6 * d * m = 6 * (d * m) := by as_aux_lemma => iring
     omega
   refine R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) hl) (R.le_trans (R.le_of_eqv ?_) (R.le_trans (mq_cast_le hn) hL))
   exact RE.eqv [] (e1 := .mul (.const (mq (6 * d))) (.const (mq m))) (e2 := .const (mq (6 * d * m))) fun v => by qrpr
@@ -201,14 +201,14 @@ theorem psi_XU (P : UPar) {B h m r : Nat} (hm : 4 ≤ m) (hr : 2 * r ≤ m) (hHX
   have hm1 : 1 ≤ m + 1 := Nat.succ_pos m
   have hnum := num_gen eN1 (gKqU P) (gKdU P) (Nat.log2 (B + (h + 1) + (h + 1))) (2 ^ m - 8) ((m + 1) ^ 3) (m + 1)
     ((Nat.log2 (B + (h + 1) + (h + 1)) + 1) ^ 2) (SBn (Nat.log2 (B + (h + 1) + (h + 1))))
-    (by have : (m + 1) ^ 3 = (m + 1) * ((m + 1) * (m + 1)) := by ring
+    (by have : (m + 1) ^ 3 = (m + 1) * ((m + 1) * (m + 1)) := by iring
         have : 1 ≤ (m + 1) * (m + 1) := Nat.mul_pos hm1 hm1
         have : m + 1 ≤ (m + 1) * ((m + 1) * (m + 1)) := Nat.le_mul_of_pos_right _ this
         omega) (Nat.pow_pos hm1)
-    (by generalize Nat.log2 (B + (h + 1) + (h + 1)) = j; unfold SBn; have : 2 * (8 * j + 8) * (2 * j + 3) + 16 * ((j + 1) * j) = 48 * (j + 1) ^ 2 := by ring
+    (by generalize Nat.log2 (B + (h + 1) + (h + 1)) = j; unfold SBn; have : 2 * (8 * j + 8) * (2 * j + 3) + 16 * ((j + 1) * j) = 48 * (j + 1) ^ 2 := by iring
         omega)
     (by generalize Nat.log2 (B + (h + 1) + (h + 1)) = j
-        have : (j + 1) ^ 2 = (j + 1) * (j + 1) := by ring
+        have : (j + 1) ^ 2 = (j + 1) * (j + 1) := by iring
         have : j + 1 ≤ (j + 1) * (j + 1) := Nat.le_mul_of_pos_left _ (Nat.succ_pos j)
         omega)
   have fq := fin_q h (B + h + 2) (B + (h + 1) + (h + 1) + 1) (2 ^ m - 8 + 2) (2 ^ r) (gKEU P)

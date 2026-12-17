@@ -17,7 +17,6 @@ namespace Cx
 -- One kernel call per term; synchronous elaboration (asynchronous theorem elaboration makes each
 -- `decide +kernel` slower by ~0.3 s per preceding theorem in the file: 45 min instead of 90 s here).
 set_option Elab.async false
-set_option linter.style.longLine false
 
 abbrev t515_18 : Q := ⟨103, 2, by decide⟩
 abbrev sa515_18 : Q := ⟨879, 1024, by decide⟩

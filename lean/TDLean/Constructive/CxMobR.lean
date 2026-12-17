@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLocBd
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -170,7 +171,7 @@ def Jf (f : Nat → R) (ρ : Nat) : R :=
 /-- **Möbius inversion**: `Σ_{ρ ∣ q} J_f(ρ) = f(q)` for `q ≥ 1`. -/
 theorem Jf_sum (f : Nat → R) {q : Nat} (hq : 0 < q) :
     R.Eqv (R.sumR (fun r => if (r + 1) ∣ q then Jf f (r + 1) else R.ofQ 0) (q - 1)) (f q) := by
-  set G : Nat → Nat → R := fun r d => R.ofQ (ofInt (if (r + 1) ∣ q ∧ (d + 1) ∣ (r + 1) then muNat (d + 1) else 0))
+  iset G : Nat → Nat → R := fun r d => R.ofQ (ofInt (if (r + 1) ∣ q ∧ (d + 1) ∣ (r + 1) then muNat (d + 1) else 0))
   -- 1: extend each `J_f(r+1)` to the range `d ≤ q − 1`
   have h1 : ∀ r, r ≤ q - 1 → R.Eqv (if (r + 1) ∣ q then Jf f (r + 1) else R.ofQ 0)
       (R.sumR (fun d => G r d * f ((r + 1) / (d + 1))) (q - 1)) := by

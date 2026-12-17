@@ -19,7 +19,6 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
-set_option linter.style.longLine false
 set_option maxRecDepth 20000
 
 /-- `rT344` lies in the disc `‖z − (¼ + 163i)‖ ≤ 454/8`. -/

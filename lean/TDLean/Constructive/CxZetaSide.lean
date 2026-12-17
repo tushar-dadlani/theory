@@ -36,10 +36,10 @@ theorem inv_div {M P : Nat} (hM : 1 ≤ M) (hP : 1 ≤ P) {x : R} (h : R.Le (R.o
   refine R.le_trans (R.le_of_eqv ?_) (R.le_trans h1 (R.le_of_eqv ?_))
   · refine RE.eqv [] (e1 := .const (invSucc (M * P - 1))) (e2 := .mul (.const (invSucc (M - 1))) (.const (invSucc (P - 1)))) fun v => ?_
     simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc]; push_cast
-    rw [Nat.cast_sub hMP, Nat.cast_sub hM, Nat.cast_sub hP]; push_cast; ring
+    rw [Int.natCast_sub hMP, Int.natCast_sub hM, Int.natCast_sub hP]; push_cast; iring
   · refine RE.eqv [x] (e1 := .mul (.const (invSucc (M - 1))) (.mul (.const (mq M)) (.var 0))) (e2 := .var 0) fun v => ?_
     simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt]; push_cast
-    rw [Nat.cast_sub hM]; push_cast; ring
+    rw [Int.natCast_sub hM]; push_cast; iring
 
 theorem qneg_flip {a c : Q} (h : Q.Le (-c) a) : Q.Le (-a) c := by
   unfold Q.Le at *; simp only [neg_num, neg_den] at *; rw [Int.neg_mul] at h ⊢; omega
@@ -59,7 +59,7 @@ theorem yC_ge {K iy : Nat} : Q.Le (-invSucc 3) (yC y0c (2 * K - 1) iy) := by
 
 theorem yC_le {K iy : Nat} (hK : 1 ≤ K) (h : iy ≤ K) : Q.Le (yC y0c (2 * K - 1) iy) (invSucc 3) := by
   unfold yC y0c Q.Le; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, mq, ofInt, invSucc]; push_cast
-  rw [Nat.cast_sub (by omega : 1 ≤ 2 * K)]; push_cast; omega
+  rw [Int.natCast_sub (by omega : 1 ≤ 2 * K)]; push_cast; omega
 
 def s17 : Q := ⟨17, 10, by decide⟩
 
@@ -93,7 +93,7 @@ theorem zC_line {T : Nat} (hT : 5 ≤ T) : ∃ iy, iy ≤ zKc T ∧ ∀ s : Cx,
     rw [hxim']
     refine R.eqv_trans (R.add_respects him (R.eqv_refl _)) (RE.eqv [] (e1 := .add (.const (mq T + yC y0c (2 * zKc T - 1) iy))
       (.neg (.const (mq T)))) (e2 := .const (yC y0c (2 * zKc T - 1) iy)) fun v => ?_)
-    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   have habsi : R.Le (R.abs x.im) (R.ofQ (invSucc 3)) :=
     abs_btw (R.le_of_eqv (R.eqv_symm hxim)) (R.le_of_eqv hxim) yC_ge (yC_le hK1 hiy)
   have hn : R.Le (norm x) (R.ofQ (⟨5, 8, by decide⟩ + invSucc 3)) :=
@@ -111,7 +111,7 @@ theorem zC_line {T : Nat} (hT : 5 ≤ T) : ∃ iy, iy ≤ zKc T ∧ ∀ s : Cx,
     refine R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (R.add_le_add (R.abs_ofQ_le (c := σc)
       (by unfold σc Q.abs Q.Le; decide)) (abs_ofQ_mq T)) hn) ?_)
     refine cle (a := σc + mq T + (⟨5, 8, by decide⟩ + invSucc 3)) (b := mq (T + 6)) (fun _ => rfl) (fun _ => rfl) ?_
-    unfold σc Q.Le; simp only [add_num, add_den, mq, ofInt, invSucc]; push_cast; omega
+    unfold σc Q.Le; simp only [add_num, add_den, mq, ofInt, invSucc]; omega
   have him_lo : R.Le (-R.ofQ (invSucc 3)) x.im := R.le_trans (R.neg_le_neg habsi) (R.neg_abs_le_self' _)
   have hk' : R.Le (R.ofQ (invSucc 0)) (norm (ctr σc (mq T) + x + -ofR (R.ofQ 1))) := by
     refine R.le_trans ?_ (R.le_trans (R.le_abs_self' _) (abs_im_le _))
@@ -149,7 +149,7 @@ theorem zC_line_conj {T : Nat} (hT : 5 ≤ T) : ∃ iy, iy ≤ zKc T ∧ ∀ s :
       (by unfold Q.Le invSucc mq ofInt; decide)) (R.add_le_add hre1 (R.le_refl _))
   have hc := h (conj s) (R.eqv_trans (R.neg_respects him) (RE.eqv [] (e1 := .neg (.neg (.const (mq T + yC y0c (2 * zKc T - 1) iy))))
     (e2 := .const (mq T + yC y0c (2 * zKc T - 1) iy)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; push_cast; ring)) hre1 hre2 (j := j) (S := S) hs hS' a'
+      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; rw [Int.neg_neg])) hre1 hre2 (j := j) (S := S) hs hS' a'
   exact R.le_of_le_of_eqv hc (zetaC_norm_conj hs hS a hs hS' a' hσ)
 
 /-- **`|ζ| ≥ 1/(z_K + 1)` on `Re s ≥ 9/8`**, any height. -/

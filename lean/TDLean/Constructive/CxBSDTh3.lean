@@ -95,7 +95,7 @@ theorem shear_le (b d : Int) :
 abbrev bsgn (n : Int) : Int := 1 - 2 * (n % 2)
 
 theorem bsg_cases (n : Int) : (n % 2 = 0 ∧ bsgn n = 1) ∨ (n % 2 = 1 ∧ bsgn n = -1) := by
-  rcases Int.emod_two_eq_zero_or_one n with h | h
+  rcases Int.emod_two_eq n with h | h
   · exact Or.inl ⟨h, by simp only [bsgn, h]; decide⟩
   · exact Or.inr ⟨h, by simp only [bsgn, h]; decide⟩
 

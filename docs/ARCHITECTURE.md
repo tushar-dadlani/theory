@@ -123,6 +123,26 @@ gateways). Without Mathlib, `x ^ n` on `Nat` elaborates to core's
 type. Everything downstream (9,866 build jobs) was rebuilt against them; 108 further guards were
 rewritten, each losing an axiom (94 `Quot.sound`, 14 `propext`), none gaining one.
 
+Phase 1, third step (2026-12-17): the `Factor` gateways are split into a Mathlib-free core and a
+bridge. `Factor/PrimesCore`, `GraphCore`, `EvaluationCore`, `MobiusCore`, `PureBridgeCore` and
+`NumberTheory/Sym3Core` hold the declarations under their old names, proved over
+`EuclidLoop.IsPrime`. `Primes`, `Graph`, `Evaluation`, `Mobius`, `Symbols` and `PureBridge` keep
+only the Mathlib-typed lemmas (`Nat.Prime`, `CommMonoid`, `Equiv`, `Fintype`), reproved from the
+core twins. `nextPrime` now searches up to core's factorial instead of `Nat.factorial`; its type
+is unchanged. Everything that only needed the core moved to it. `Factor.Flow` and the remaining
+`Constructive` modules use `iring`, a new `iset` (`Core/SetTac.lean`) replaces Mathlib's `set`,
+and about 40 hidden uses of Mathlib lemmas (`Nat.cast_*`, `Nat.le_induction`, `Int.induction_on`,
+`List.Nodup.*`, `split_ifs`, …) became core equivalents or small private lemmas. Mathlib-only
+`set_option linter.*` lines are dropped from the Mathlib-free modules. `check_core.py`: 4,443 of
+4,527 core modules are Mathlib-free (`PureReal` and `TypeSys` all, `Constructive` 3,054 of 3,119,
+`Factor` 18 of 26, `Core` 12 of 23). What remains: the eight `Factor` bridges; `EllGoodModel` and
+`EllMulAlg` (statements over `CommRing`); `CxBSDpFour1`, `CxKg`, `CxBSDkFour`, `CxQ` and `CxC1b`,
+which import `Millennium` modules (62 modules sit under `CxBSDpFour1`); and the `Core` modules
+`Bridge`, `Division`, `Factorisation`, `FiniteBridge` and `PigeonholeChoiceFree`, which state
+results with Mathlib types. Status: work in progress on its own branch. The full verification
+build is not green yet, so this step is not merged into `main`; the counts above are from the import
+graph and will be re-measured once the build passes.
+
 ## Phases
 
 | Phase | What | Moves files? |

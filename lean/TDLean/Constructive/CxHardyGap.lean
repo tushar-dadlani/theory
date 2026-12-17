@@ -44,7 +44,7 @@ theorem small_of {X P : R} {Q0 : Nat} (hQ : 1 ≤ Q0) (hP : R.Le (R.ofQ 1) (R.of
   have k : R.Le (R.ofQ (mq Q0) * (R.ofQ (mq 16) * X)) (R.ofQ (mq Q0) * P) :=
     R.le_trans (R.le_of_eqv (R.eqv_trans (RE.eqv [X] (e1 := .mul (.const (mq Q0)) (.mul (.const (mq 16)) (.var 0)))
       (e2 := .mul (.const (mq Q0 * mq 16)) (.var 0)) fun v => by simp only [RE.ev]; qeq) (R.mul_respects (R.ofQ_eqv (by
-        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)) (R.eqv_refl _)))) (R.le_trans h hP)
+        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)) (R.eqv_refl _)))) (R.le_trans h hP)
   have c := R.le_cancel h1 k
   refine R.le_trans (R.le_of_eqv (RE.eqv [X] (e1 := .var 0) (e2 := .mul (.const (invSucc 15)) (.mul (.const (mq 16)) (.var 0)))
     fun v => by simp only [RE.ev]; qeq)) (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg _)) c)
@@ -62,7 +62,7 @@ theorem X1a_le (A n K : Nat) :
     R.le_trans (R.le_of_eqv (R.exp_respects (R.neg_respects (R.ofQ_eqv (cXi_par K))))) (expK_le K)
   have c1 := cE_K K
   have b1 : R.Le (R.ofQ (mq (bHD A (8 * K + 7)))) (R.ofQ (mq (353 * (K + 1) ^ 2))) :=
-    R.ofQ_le (by unfold Q.Le mq ofInt; simp only []; have := Int.ofNat_le.mpr (bHD_le A K); push_cast at this ⊢; omega)
+    R.ofQ_le (by unfold Q.Le mq ofInt; simp only []; exact Int.mul_le_mul_of_nonneg_right (Int.ofNat_le.mpr (bHD_le A K)) (by decide))
   have m1 := rmul_le2 e1 c1 (eK80_nonneg K) (cE_nonneg _)
   have m2 : R.Le (R.ofQ (mq (2 ^ (n + 1))) * R.ofQ (mq (bHD A (8 * K + 7))))
       (R.ofQ (mq (2 ^ (n + 1))) * R.ofQ (mq (353 * (K + 1) ^ 2))) := R.mul_le_mul_left' (mq_nn _) b1
@@ -79,7 +79,7 @@ theorem X1b_le (A n K E J N : Nat) (hN : N + 1 = (E + 1) * J) :
         R.ofQ (invSucc J)) := by
   have g1 := gw8_le E J N hN
   have b1 : R.Le (R.ofQ (mq (bHD A (8 * K + 7)))) (R.ofQ (mq (353 * (K + 1) ^ 2))) :=
-    R.ofQ_le (by unfold Q.Le mq ofInt; simp only []; have := Int.ofNat_le.mpr (bHD_le A K); push_cast at this ⊢; omega)
+    R.ofQ_le (by unfold Q.Le mq ofInt; simp only []; exact Int.mul_le_mul_of_nonneg_right (Int.ofNat_le.mpr (bHD_le A K)) (by decide))
   have m2 : R.Le (R.ofQ (mq (2 ^ (n + 1))) * R.ofQ (mq (bHD A (8 * K + 7))))
       (R.ofQ (mq (2 ^ (n + 1))) * R.ofQ (mq (353 * (K + 1) ^ 2))) := R.mul_le_mul_left' (mq_nn _) b1
   have m := rmul_le2 g1 m2 (R.mul_nonneg (mq_nn _) (R.ofQ_le (invSucc_nonneg _))) (R.mul_nonneg (mq_nn _) (mq_nn _))
@@ -151,7 +151,7 @@ theorem P_low (n K Lw lw qX : Nat) {a1 : Q} (ha1 : Q.Le 1 a1) :
   have c3 := qpw_cancel3 (8 * (n + 1) * (K + 1)) n
   have cz : Q.Eqv (mq (hZw Lw lw qX) * (invSucc (2 * Lw + 1) * (invSucc lw * invSucc qX))) 1 := by
     unfold hZw Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-    push_cast; ring
+    push_cast; iring
   let X := 8 ^ (n + 1) * (8 * (n + 1) * (K + 1) + 1) ^ (n + 1) * (8 * (n + 1) * (K + 1) + 1) ^ (n + 1)
   have split : R.Eqv (R.ofQ (mq (hQP n K Lw lw qX))) (R.ofQ (mq X) * R.ofQ (mq (hZw Lw lw qX))) := R.eqv_symm (mqmul _ _)
   have lo : R.Le (R.ofQ (mq X * Constructive.qpw (invSucc 7 * (invSucc (8 * (n + 1) * (K + 1)) * invSucc (8 * (n + 1) * (K + 1)))) (n + 1)))
@@ -196,7 +196,7 @@ theorem A4_ge (n K Lw lw qX E U : Nat) {α t0 : Q} (hβ : Q.Le 0 (bJ α (hH n K)
   have len : R.Eqv (R.ofQ (Q.abs ((t0 + invSucc lw) - (t0 + -invSucc lw)))) (R.ofQ (invSucc lw + invSucc lw)) := by
     have e : Q.Eqv ((t0 + invSucc lw) - (t0 + -invSucc lw)) (invSucc lw + invSucc lw) := by
       unfold Q.Eqv invSucc; show (_ + -_ : Q).num * _ = _ * ((_ + -_ : Q).den : Int)
-      simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+      simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
     exact R.ofQ_eqv (Q.eqv_trans (Q.abs_respects e) (Q.abs_of_nonneg (two_inv_nonneg lw)))
   have m := rmul_le2 (rmul_le2 w1 l1 (R.mul_nonneg (R.mul_nonneg (R.exp_nonneg _) B0) (R.exp_nonneg _)) C0)
     (R.le_of_eqv (R.eqv_symm len)) (R.mul_nonneg (R.mul_nonneg (R.mul_nonneg (R.exp_nonneg _) B0) (R.exp_nonneg _))
@@ -221,7 +221,7 @@ theorem bHI_le : R.Le bHI (R.ofQ (mq bH0)) := by
   exact RE.eqv [] (e1 := .add (.const (mq 18)) (.mul (.mul (.const (mq 2)) (.const (mq (9 * (256 * E1))))) (.const (mq (0 + 2)))))
     (e2 := .const (mq bH0)) fun v => by
       simp only [RE.ev]; unfold bH0; generalize E1 = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]
-      push_cast; ring
+      iring
 
 theorem qpw_half (m : Nat) : Q.Eqv (Constructive.qpw (invSucc 1) m) (invSucc (2 ^ m - 1)) := by
   have c := qpw_inv_cancel 1 m
@@ -231,9 +231,9 @@ theorem qpw_half (m : Nat) : Q.Eqv (Constructive.qpw (invSucc 1) m) (invSucc (2 
   -- `x ≈ (mq(m'+1)·x)·invSucc m'`
   have e : Q.Eqv (Constructive.qpw (invSucc 1) m) ((mq (2 ^ m - 1 + 1) * Constructive.qpw (invSucc 1) m) * invSucc (2 ^ m - 1)) := by
     generalize Constructive.qpw (invSucc 1) m = x; generalize 2 ^ m - 1 = y
-    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
   refine Q.eqv_trans e (Q.eqv_trans (Q.mul_respects k (Q.eqv_refl _)) ?_)
-  unfold Q.Eqv invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem qXT_le (n Lw lw qX XT : Nat) (hn : 8 * hZw Lw lw qX * XT ≤ 2 ^ (n + 1)) :
     Q.Le (Constructive.qpw (invSucc 1) (n + 1) * mq XT) (invSucc 7 * (invSucc (2 * Lw + 1) * (invSucc lw * invSucc qX))) := by
@@ -244,8 +244,8 @@ theorem qXT_le (n Lw lw qX XT : Nat) (hn : 8 * hZw Lw lw qX * XT ≤ 2 ^ (n + 1)
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; rw [hm]; push_cast
   have k := Int.ofNat_le.mpr hn; push_cast at k
   have e1 : (1 : Int) * (XT : Int) * (8 * ((2 * (Lw : Int) + 1 + 1) * (((lw : Int) + 1) * ((qX : Int) + 1)))) =
-      8 * ((2 * (Lw : Int) + 2) * ((lw : Int) + 1) * ((qX : Int) + 1)) * (XT : Int) := by ring
-  have e2 : (1 : Int) * ((2 : Int) ^ (n + 1) * 1) = (2 : Int) ^ (n + 1) := by ring
+      8 * ((2 * (Lw : Int) + 2) * ((lw : Int) + 1) * ((qX : Int) + 1)) * (XT : Int) := by iring
+  have e2 : (1 : Int) * ((2 : Int) ^ (n + 1) * 1) = (2 : Int) ^ (n + 1) := by iring
   rw [e1, e2]; exact k
 
 /-- **The small weight on `[−T, T]`**: the second term is `≥ −P/8`. -/
@@ -267,11 +267,11 @@ theorem A2_ge (n K Lw lw qX U T : Nat) {α a1 : Q} (ha : Q.Le (mq (4 * (Cbd 3 + 
     R.le_trans (R.add_le_add (R.add_le_add bHI_le bHI_le) he81) (R.le_of_eqv (RE.eqv []
       (e1 := .add (.add (.const (mq bH0)) (.const (mq bH0))) (.const 1)) (e2 := .const (mq (2 * bH0 + 1))) fun v => by
         simp only [RE.ev]; unfold bH0; generalize E1 = e; unfold Q.Eqv mq ofInt; simp only [add_num, add_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring))
   have bab0 : R.Le (R.ofQ 0) ((bHI + bHI) + e8 U) := R.add_nonneg' (R.add_nonneg' bHI_nonneg bHI_nonneg) (e8_nonneg U)
   have eT : Q.Eqv (mq T - -(mq T)) (mq (2 * T)) := by
     unfold Q.Eqv mq ofInt; show (_ + -_ : Q).num * _ = _ * ((_ + -_ : Q).den : Int)
-    simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+    simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   have len : R.Eqv (R.ofQ (Q.abs (mq T - -(mq T)))) (R.ofQ (mq (2 * T))) :=
     R.ofQ_eqv (Q.eqv_trans (Q.abs_respects eT) (Q.abs_of_nonneg (ofInt_nonneg _)))
   have m := rmul_le2 (rmul_le2 w bab (R.mul_nonneg (R.mul_nonneg (R.ofQ_le (qpw_nonnegR (invSucc_nonneg 1) _)) B0) (mq_nn _))
@@ -348,7 +348,7 @@ theorem mq_le_mq {a b : Nat} (h : a ≤ b) : R.Le (R.ofQ (mq a)) (R.ofQ (mq b)) 
   R.ofQ_le (by unfold Q.Le mq ofInt; simp only []; have := Int.ofNat_le.mpr h; push_cast at this ⊢; omega)
 
 theorem mqadd (a b : Nat) : R.Eqv (R.ofQ (mq a) + R.ofQ (mq b)) (R.ofQ (mq (a + b))) :=
-  R.eqv_trans (R.eqv_symm (qofQ_add _ _)) (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))
+  R.eqv_trans (R.eqv_symm (qofQ_add _ _)) (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))
 
 /-- **Choosing `K`**: `C(K+1)^D e^{−(K+1)/80} ≤ 1` for `K+1 = 81(j+1)(D+1)`, `j+1 ≥ C(81(D+1))^D`. -/
 theorem kblock_small (C D j K : Nat) (hK : K + 1 = 81 * (j + 1) * (D + 1)) (hj : C * (81 * (D + 1)) ^ D ≤ j + 1) :
@@ -360,20 +360,20 @@ theorem kblock_small (C D j K : Nat) (hK : K + 1 = 81 * (j + 1) * (D + 1)) (hj :
       (R.le_trans (R.le_of_eqv (ofQ_mulE _ _)) (R.ofQ_le ?_)))
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
   have k := Int.ofNat_le.mpr hj; push_cast at k ⊢
-  have e : (C : Int) * (((81 : Int) * ((D : Int) + 1)) ^ D * 1) * 1 = (C : Int) * ((81 : Int) * ((D : Int) + 1)) ^ D := by ring
+  have e : (C : Int) * (((81 : Int) * ((D : Int) + 1)) ^ D * 1) * 1 = (C : Int) * ((81 : Int) * ((D : Int) + 1)) ^ D := by iring
   rw [e, Int.one_mul, Int.one_mul, Int.one_mul]; exact k
 
 theorem hQP_le (n K Lw lw qX : Nat) :
     hQP n K Lw lw qX ≤ 8 ^ (n + 1) * (9 * (n + 1)) ^ (n + 1) * (9 * (n + 1)) ^ (n + 1) * hZw Lw lw qX * (K + 1) ^ (2 * (n + 1)) := by
   have h1 : 8 * (n + 1) * (K + 1) + 1 ≤ 9 * (n + 1) * (K + 1) := by
     have : 1 ≤ (n + 1) * (K + 1) := Nat.mul_pos (Nat.succ_pos n) (Nat.succ_pos K)
-    rw [show 9 * (n + 1) * (K + 1) = 8 * (n + 1) * (K + 1) + (n + 1) * (K + 1) by ring]; omega
+    rw [show 9 * (n + 1) * (K + 1) = 8 * (n + 1) * (K + 1) + (n + 1) * (K + 1) by iring]; omega
   have p := Nat.pow_le_pow_left h1 (n + 1)
   unfold hQP
   calc 8 ^ (n + 1) * (8 * (n + 1) * (K + 1) + 1) ^ (n + 1) * (8 * (n + 1) * (K + 1) + 1) ^ (n + 1) * hZw Lw lw qX
       ≤ 8 ^ (n + 1) * (9 * (n + 1) * (K + 1)) ^ (n + 1) * (9 * (n + 1) * (K + 1)) ^ (n + 1) * hZw Lw lw qX :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul (Nat.mul_le_mul_left _ p) p)
-    _ = _ := by rw [Nat.mul_pow, show 2 * (n + 1) = (n + 1) + (n + 1) by ring, Nat.pow_add]; ring
+    _ = _ := by rw [Nat.mul_pow, show 2 * (n + 1) = (n + 1) + (n + 1) by iring, Nat.pow_add (K + 1) (n + 1) (n + 1)]; iring
 
 /-- The block constant. -/
 abbrev hCq (n Lw lw qX : Nat) : Nat := 16 * (8 ^ (n + 1) * (9 * (n + 1)) ^ (n + 1) * (9 * (n + 1)) ^ (n + 1) * hZw Lw lw qX)
@@ -390,12 +390,16 @@ theorem K_small (n K Lw lw qX j : Nat) (hK : K + 1 = 81 * (j + 1) * (2 * (n + 1)
     calc 16 * hQP n K Lw lw qX * (Cx * (K + 1) ^ 12)
         ≤ 16 * (8 ^ (n + 1) * (9 * (n + 1)) ^ (n + 1) * (9 * (n + 1)) ^ (n + 1) * hZw Lw lw qX * (K + 1) ^ (2 * (n + 1))) *
             (hCx n * (K + 1) ^ 12) := Nat.mul_le_mul (Nat.mul_le_mul_left _ q) (Nat.mul_le_mul_right _ hCx')
-      _ = _ := by unfold hCq; generalize hCx n = X; generalize hZw Lw lw qX = Z; rw [Nat.pow_add]; ring
+      _ = _ := by unfold hCq; generalize hCx n = X; generalize hZw Lw lw qX = Z; rw [Nat.pow_add]; iring
   refine R.le_trans (R.mul_le_mul_left' (mq_nn _) hX) (R.le_trans (R.le_of_eqv ?_) (R.le_trans (R.mul_le_mul_nonneg (mq_le_mq nat)
     (eK80_nonneg K)) (kblock_small _ _ j K hK hj)))
   exact R.eqv_trans (RE.eqv [R.ofQ (mq (16 * hQP n K Lw lw qX)), R.ofQ (mq (Cx * (K + 1) ^ 12)), eK80 K]
     (e1 := .mul (.var 0) (.mul (.var 1) (.var 2))) (e2 := .mul (.mul (.var 0) (.var 1)) (.var 2)) fun v => by qring)
     (R.mul_respects (mqmul _ _) (R.eqv_refl _))
+
+private theorem X1a_alg (c K n : Nat) :
+    36 * (c * (K + 1) ^ 10) * (2 ^ (n + 1) * (353 * (K + 1) ^ 2)) = (36 * c * (2 ^ (n + 1) * 353)) * (K + 1) ^ 12 := by
+  iring
 
 theorem X1a_form (n K : Nat) :
     R.Le (((R.ofQ (mq 36) * R.ofQ (mq (cEc * (K + 1) ^ 10))) * (R.ofQ (mq (2 ^ (n + 1))) * R.ofQ (mq (353 * (K + 1) ^ 2)))) *
@@ -403,7 +407,7 @@ theorem X1a_form (n K : Nat) :
   refine R.le_of_eqv (R.mul_respects (R.eqv_trans (R.mul_respects (mqmul _ _) (mqmul _ _)) (R.eqv_trans (mqmul _ _)
     (R.ofQ_eqv ?_))) (R.eqv_refl _))
   have e : 36 * (cEc * (K + 1) ^ 10) * (2 ^ (n + 1) * (353 * (K + 1) ^ 2)) = (36 * cEc * (2 ^ (n + 1) * 353)) * (K + 1) ^ 12 := by
-    generalize cEc = c; ring
+    exact X1a_alg cEc K n
   rw [e]; exact Q.eqv_refl _
 
 theorem X2_form (n K : Nat) :
@@ -419,7 +423,7 @@ theorem X2_form (n K : Nat) :
   calc 4 * (c * (K + 1) ^ 10 + 128 * e) * (2 ^ (n + 1) * (1024 * e * (K + 1) ^ 2))
       ≤ 4 * ((c + 128 * e) * (K + 1) ^ 10) * (2 ^ (n + 1) * (1024 * e * (K + 1) ^ 2)) :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ a)
-    _ = (4 * (c + 128 * e) * (2 ^ (n + 1) * (1024 * e))) * (K + 1) ^ 12 := by ring
+    _ = (4 * (c + 128 * e) * (2 ^ (n + 1) * (1024 * e))) * (K + 1) ^ 12 := by as_aux_lemma => iring
 
 theorem inv_le_one {a m : Nat} (h : a ≤ m + 1) : R.Le (R.ofQ (mq a) * R.ofQ (invSucc m)) (R.ofQ 1) :=
   R.le_trans (R.le_of_eqv (ofQ_mulE _ _)) (R.ofQ_le (by
@@ -455,7 +459,7 @@ theorem half_nn {q : Q} (h : Q.Lt 0 (q + q)) : Q.Le 0 q := by
   unfold Q.Lt at h; unfold Q.Le; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl] at h ⊢
   have hd := q.den_pos_int
-  have e : q.num * (q.den : Int) + q.num * q.den = 2 * (q.num * q.den) := by ring
+  have e : q.num * (q.den : Int) + q.num * q.den = 2 * (q.num * q.den) := by iring
   push_cast at h; rw [e] at h
   have : 0 < q.num * (q.den : Int) := by omega
   rcases Int.lt_trichotomy q.num 0 with h1 | h1 | h1
@@ -504,10 +508,9 @@ theorem hardy_gap (A : Nat) {T Lw lw qX n K j J N U L kη kg : Nat} {t0 p : Q}
     refine R.le_trans e8b (R.le_trans (R.le_of_eqv (ofQ_mulE _ _)) (R.le_trans (R.ofQ_le ?_) (R.le_of_eqv (R.eqv_symm (ofQ_mulE _ _)))))
     unfold hE8 at hLe8; generalize E1 = e at hLe8 ⊢
     unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]
-    have k := Int.ofNat_le.mpr hLe8; push_cast at k ⊢
-    have e1 : (8 * (9 * (256 * (e : Int)))) * 1 * ((2 * (Lw : Int) + 1 + 1) * ((qX : Int) + 1)) =
-        8 * (9 * (256 * (e : Int))) * ((2 * (Lw : Int) + 2) * ((qX : Int) + 1)) := by ring
-    rw [e1, Int.one_mul, Int.one_mul]; exact k
+    simp only [Int.mul_one, Int.one_mul]
+    rw [← Int.natCast_mul]
+    exact Int.ofNat_le.mpr (by rw [Nat.one_mul]; exact hLe8)
   have he81 : R.Le (e8 U) (R.ofQ 1) := R.le_trans he8c (R.le_trans (rmul_le2 (R.ofQ_le (invSucc_le_one _))
     (R.ofQ_le (invSucc_le_one _)) (R.ofQ_le (by decide)) (R.ofQ_le (invSucc_nonneg _))) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const 1) (.const 1)) (e2 := .const 1) fun v => by simp only [RE.ev]; decide)))
@@ -523,7 +526,7 @@ theorem hardy_gap (A : Nat) {T Lw lw qX n K j J N U L kη kg : Nat} {t0 p : Q}
   have aN : Q.Le (t0 + -invSucc lw) (mq (N + 1)) := Q.le_trans (Q.le_trans (q_sub_le (invSucc_nonneg lw))
     (Q.le_add_of_nonneg_right (invSucc_nonneg lw))) hbN
   have l1e : Q.Eqv (-(mq T) - -(mq (N + 1))) (mq (N + 1) - mq T) := by
-    unfold Q.Eqv mq ofInt; simp only [sub_def, add_num, add_den, neg_num, neg_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [sub_def, add_num, add_den, neg_num, neg_den]; push_cast; iring
   have l1 : R.Le (R.ofQ (Q.abs (-(mq T) - -(mq (N + 1))))) (R.ofQ (mq (N + 1))) :=
     R.le_trans (R.le_of_eqv (R.ofQ_eqv (Q.abs_respects l1e))) (qlen_le qN0 qT0 (Q.le_refl _) qTN)
   have l3 : R.Le (R.ofQ (Q.abs ((t0 + -invSucc lw) - mq T))) (R.ofQ (mq (N + 1))) := qlen_le a0 qT0 aN qTN

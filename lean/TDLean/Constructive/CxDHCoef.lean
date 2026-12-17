@@ -107,7 +107,7 @@ local macro "dq" : tactic =>
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
     show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (5 : Q).num = 5 from rfl,
     show (5 : Q).den = 1 from rfl, show (-1 : Q).num = -1 from rfl, show (-1 : Q).den = 1 from rfl,
-    show (-2 : Q).num = -2 from rfl, show (-2 : Q).den = 1 from rfl]; (try push_cast); (try ring)))
+    show (-2 : Q).num = -2 from rfl, show (-2 : Q).den = 1 from rfl]; (try push_cast); (try iring)))
 
 /-- **`κ(√5 − 1) = √(10 − 2√5) − 2`** (so `dhK` is the classical `(√(10−2√5) − 2)/(√5 − 1)`). -/
 theorem dhK_alg : R.Eqv (dhK * (dhS5 + R.ofQ (-1))) (dhW5 + R.ofQ (-2)) := by

@@ -8,6 +8,7 @@
 -/
 import TDLean.Constructive.CxXi15Piece
 import TDLean.Core.Ring
+import TDLean.Core.CompileRec
 
 namespace TDLean.Constructive
 
@@ -49,13 +50,11 @@ theorem qEnd_abs {j : Nat} (hj : j ≤ 2000) : Q.Le (Q.abs (qEnd j)) (mq 3) := b
 theorem qMid_lo (j : Nat) : Q.Eqv (qMid j + -pW) (qEnd j) := by
   unfold Q.Eqv qMid qEnd
   simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]
-  push_cast
   iring
 
 theorem qMid_hi (j : Nat) : Q.Eqv (qMid j + pW) (qEnd (j + 1)) := by
   unfold Q.Eqv qMid qEnd
   simp only [add_num, add_den, Int.natCast_mul]
-  push_cast
   iring
 
 theorem qEnd_lt {i j : Nat} (h : i < j) : Q.Lt (qEnd i) (qEnd j) := by
@@ -76,7 +75,7 @@ theorem zero_add_le (X : R) : R.Le (R.ofQ 0 + X) X :=
   R.le_of_eqv (RE.eqv [X] (e1 := .add (.const 0) (.var 0)) (e2 := .var 0) fun v => by qr2)
 
 theorem qD_add (n s : Int) : R.Eqv (R.ofQ (qD (n + s))) (R.ofQ (qD n + qD s)) :=
-  R.ofQ_eqv (by unfold Q.Eqv qD; simp only [add_num, add_den]; push_cast; iring)
+  R.ofQ_eqv (by unfold Q.Eqv qD; simp only [add_num, add_den]; iring)
 
 theorem intI_qEnd {i j i' j' : Nat} (hi : i = i') (hj : j = j') (ha : Q.Le (Q.abs (qEnd i)) (mq 3))
     (hb : Q.Le (Q.abs (qEnd j)) (mq 3)) (ha' : Q.Le (Q.abs (qEnd i')) (mq 3)) (hb' : Q.Le (Q.abs (qEnd j')) (mq 3)) :
@@ -117,7 +116,7 @@ theorem run_lo (ps : List (Nat × Int)) : ∀ (a : Nat), ps ≠ [] → (h : a + 
     cases ps with
     | nil =>
       have e0 : R.Eqv (R.ofQ (qD p.2 + qD 0)) (R.ofQ (qD p.2)) :=
-        R.ofQ_eqv (by unfold Q.Eqv qD; simp only [add_num, add_den]; push_cast; iring)
+        R.ofQ_eqv (by unfold Q.Eqv qD; simp only [add_num, add_den]; iring)
       exact R.le_trans (R.le_of_eqv e0) (R.le_of_le_of_eqv pg (intI_qEnd rfl rfl _ _ _ _).1)
     | cons p' ps' =>
       have h2 : a + 1 + (p' :: ps').length ≤ 2000 := by simp only [List.length_cons] at h ⊢; omega

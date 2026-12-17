@@ -261,9 +261,9 @@ theorem bin_absorb : ∀ n m, (m + 1) * bin (n + 1) (m + 1) = (n + 1) * bin n m
     generalize bin n m = C' at h2 hA
     generalize bin n (m + 1) = D at h1 hA
     subst hA
-    calc (m + 1 + 1) * (C' + D + B) = ((m + 1) * (C' + D) + (C' + D)) + (m + 1 + 1) * B := by ring
+    calc (m + 1 + 1) * (C' + D + B) = ((m + 1) * (C' + D) + (C' + D)) + (m + 1 + 1) * B := by iring
       _ = ((n + 1) * C' + (C' + D)) + (n + 1) * D := by rw [h2, h1]
-      _ = (n + 1 + 1) * (C' + D) := by ring
+      _ = (n + 1 + 1) * (C' + D) := by iring
 
 theorem mq_absorb (n m : Nat) : Q.Eqv (mq (bin (n + 1) (m + 1)) * mq (m + 1)) (mq (n + 1) * mq (bin n m)) := by
   unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]

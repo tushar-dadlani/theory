@@ -85,17 +85,17 @@ theorem hsym17 (a b : Int) : sym17 hq17 a b = Ah17 (md68 a) (md68 b) * a + Bh17 
   unfold sym17 hq17 Ah17 Bh17
   rw [md17_1, md17_2, md17_3, md17_4, md17_5, md17_6, md17_7, md17_8, md17_9, md17_10, md17_11, md17_12,
     md17_13, md17_14, md17_15, md17_16]
-  ring
+  iring
 
 theorem fsym17 (a b : Int) : sym17 fq17 a b = Af17 (md68 a) (md68 b) * a + Bf17 (md68 a) (md68 b) * b := by
   unfold sym17 fq17 Af17 Bf17
   rw [md17_17, md17_17]
-  ring
+  iring
 
 theorem sym17_rot (a b : Int) : sym17 hq17 a b = 4 * sym17 fq17 a b := by
   rw [hsym17, fsym17]
   obtain ⟨h1, h2⟩ := rot17_tab _ (md68_lt a) _ (md68_lt b)
-  rw [h1, h2]; ring
+  rw [h1, h2]; iring
 
 /-! ## Sums over the circle `a² + b² = k` -/
 
@@ -131,20 +131,20 @@ theorem S17_negA (k : Nat) (f : Int → Int → Int) : S17 k f = S17 k (fun a b 
   unfold S17
   rw [zb17_neg]
   refine zb17_congr fun a _ _ => zb17_congr fun b _ _ => ?_
-  rw [show -a * -a = a * a by ring]
+  rw [show -a * -a = a * a by iring]
 
 theorem S17_negB (k : Nat) (f : Int → Int → Int) : S17 k f = S17 k (fun a b => f a (-b)) := by
   unfold S17
   refine zb17_congr fun a _ _ => ?_
   rw [zb17_neg]
   refine zb17_congr fun b _ _ => ?_
-  rw [show -b * -b = b * b by ring]
+  rw [show -b * -b = b * b by iring]
 
 theorem S17_swap (k : Nat) (f : Int → Int → Int) : S17 k f = S17 k (fun a b => f b a) := by
   unfold S17
   rw [zb17_comm]
   refine zb17_congr fun a _ _ => zb17_congr fun b _ _ => ?_
-  rw [show b * b + a * a = a * a + b * b by ring]
+  rw [show b * b + a * a = a * a + b * b by iring]
 
 theorem S17_sym (k : Nat) (f : Int → Int → Int) : S17 k (sym17 f) = 8 * S17 k f := by
   unfold sym17
@@ -157,20 +157,20 @@ theorem S17_sym (k : Nat) (f : Int → Int → Int) : S17 k (sym17 f) = 8 * S17 
   have e7 := S17_negB k (fun a b => f b (-a))
   rw [S17_add, S17_add, S17_add, S17_add, S17_add, S17_add, S17_add]
   rw [← e1, ← e2, ← e3, ← e1, ← e4, ← e5, ← e4, ← e6, ← e4, ← e7, ← e5, ← e4]
-  ring
+  iring
 
 /-! ## Parity -/
 
 theorem sqpar17 (m : Int) : (m * m) % 2 = m % 2 := by
   obtain ⟨q, hq⟩ : ∃ q, q = m / 2 := ⟨_, rfl⟩
-  rcases Int.emod_two_eq_zero_or_one m with h | h
+  rcases Int.emod_two_eq m with h | h
   · have e : m = 2 * q := by omega
     subst e
-    have e2 : 2 * q * (2 * q) = 2 * (2 * (q * q)) := by ring
+    have e2 : 2 * q * (2 * q) = 2 * (2 * (q * q)) := by iring
     rw [e2]; omega
   · have e : m = 2 * q + 1 := by omega
     subst e
-    have e2 : (2 * q + 1) * (2 * q + 1) = 2 * (2 * (q * q) + 2 * q) + 1 := by ring
+    have e2 : (2 * q + 1) * (2 * q + 1) = 2 * (2 * (q * q) + 2 * q) + 1 := by iring
     rw [e2]; omega
 
 theorem md68_par (a : Int) : md68 a % 2 = (a % 2).toNat := by unfold md68; omega
@@ -303,7 +303,7 @@ theorem rot17_box (k : Nat) : cU17 Tq17 (2 * k) = S17 k hq17 := by
     fun a _ _ => zb17_congr fun b _ _ => by
       rw [rotC17]
       unfold Xq17
-      have e : (a - b) * (a - b) + (a + b) * (a + b) = 2 * (a * a + b * b) := by ring
+      have e : (a - b) * (a - b) + (a + b) * (a + b) = 2 * (a * a + b * b) := by iring
       rw [e]
       by_cases h : a * a + b * b = (k : Int)
       · rw [if_pos (by push_cast; omega), if_pos h]

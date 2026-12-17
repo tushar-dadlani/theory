@@ -33,15 +33,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.PureBridge.zInt_le
 
-/-- info: 'TDLean.Constructive.PureBridge.zInt_add' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.PureBridge.zInt_add' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.PureBridge.zInt_add
 
-/-- info: 'TDLean.Constructive.PureBridge.zInt_neg' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.PureBridge.zInt_neg' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.PureBridge.zInt_neg
 
-/-- info: 'TDLean.Constructive.PureBridge.zInt_mul' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.PureBridge.zInt_mul' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.PureBridge.zInt_mul
 

@@ -20,6 +20,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- `qrh2` without `push_cast` (core `push_cast` loops here). -/
+local macro "qrh2N" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; (try unfold invSucc); simp only [add_num, add_den, neg_num,
+    neg_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; try iring))
+
+
 abbrev rZw : Q := ⟨109, 100, by decide⟩
 abbrev q710 : Q := ⟨7, 10, by decide⟩
 
@@ -221,7 +229,7 @@ theorem zeta_region_gen_w (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen 
   have hhδ : R.Le (σM (MmR16 a b T1) + -s.re) (R.ofQ (mq 2 * invSucc (MmR16 a b T1))) := by
     refine R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg hre1)) (R.le_of_eqv ?_)
     exact RE.eqv [] (e1 := .add (.add (.const 1) (.const (invSucc (MmR16 a b T1)))) (.neg (.const (1 + -invSucc (MmR16 a b T1)))))
-      (e2 := .const (mq 2 * invSucc (MmR16 a b T1))) fun v => by qrh2
+      (e2 := .const (mq 2 * invSucc (MmR16 a b T1))) fun v => by qrh2N
   have hx : Eqv (((⟨σM (MmR16 a b T1), s.im⟩ : Cx) + -zcT T1) + -(s + -zcT T1)) (ofR (σM (MmR16 a b T1) + -s.re)) := by
     constructor
     · change R.Eqv ((σM (MmR16 a b T1) + -R.ofQ σc) + -(s.re + -R.ofQ σc)) (σM (MmR16 a b T1) + -s.re)

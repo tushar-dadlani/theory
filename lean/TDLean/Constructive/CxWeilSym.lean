@@ -35,7 +35,7 @@ theorem tfa_odd : ∀ k, Q.Eqv (tfa (2 * k + 1)) 0
     generalize invSucc (2 * k + 1 + 2) * invSucc (2 * k + 1 + 3) = b
     unfold Q.Eqv at ih ⊢
     simp only [neg_num, mul_num, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl] at ih ⊢
-    simp only [Int.zero_mul, Nat.cast_one, Int.mul_one, Int.cast_ofNat_Int] at ih ⊢
+    simp only [Int.zero_mul, Int.natCast_one, Int.mul_one, Int.cast_ofNat_Int] at ih ⊢
     rw [ih]; simp only [Int.zero_mul, Int.neg_zero]
 
 theorem pow_m1 : ∀ k, Eqv (pow (ofR (R.ofQ (-1))) (2 * k)) (ofR (R.ofQ 1)) ∧
