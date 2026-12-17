@@ -801,3 +801,85 @@ instead of a sum over `Icc ×ˢ Icc`. Everything else is the original statement 
   pattern; recurse on pairs (`apkPairC`) and induct on a conjunction.
 - Several core `List` lemmas use choice (`List.nodup_range` and friends; see `Core/FiniteList`),
   and `omega` closing an `↔` does too: split the `↔` and call `omega` on each side.
+
+## Step 5 (A3 rationals)
+
+Step 5, 2026-12-17. Core `Rat` arithmetic uses choice (`Rat.normalize`, hence `Rat.add`, `mul`,
+`sub`, `div`, and the order lemmas `Rat.le_refl`, `le_trans`, `le_total`, …), so every A3 row
+whose statement mentions a rational literal or a sum/product of rationals keeps
+`Classical.choice` whatever its proof. The design decision of plan item 4 went to a new
+choice-free normalised rational type rather than a restatement over `Constructive.Q`: the
+new type has the same fields as core `Rat`, so `toRat`/`ofRat` are field copies and the
+bridges are cheap. As in steps 2 and 4, no original was edited, renamed or removed; per-row
+records are in `docs/constructive/step5_A3.tsv` (`decl`, `outcome`, `new_decl`, `note`).
+
+**The type** (L0, `Core/QRat`, imports only `Core/Ring`; `scripts/check_core.py` lists it as
+clean; all 259 declarations within `[propext, Quot.sound]` — 31 use no axiom, about 40 only
+`propext`). `QRat` is `num : ℤ`, `den : ℕ`, `den_nz`, `reduced : num.natAbs.Coprime den`,
+with derived `DecidableEq`. Every operation goes through an unreduced fraction layer
+(`QRat.Frac`, cross-multiplication relation `Frac.R`) and a choice-free `normalize`
+(`Nat.gcd` lemmas from core; `Int.natAbs_ediv`, which uses choice, is re-proved as
+`natAbs_ediv_of_dvd`). `norm` respects `R`, so each law reduces to an integer identity closed
+by `iring`. Contents: field operations (`+ − * ⁻¹ /`, `^ ℕ`, `abs`, `max`, `min`, `floor`,
+`ceil`), the commutative-ring and field laws, decidable `≤`/`<` (cross-multiplication) with the
+linear-order and ordered-field lemmas, `abs` (triangle inequality, `abs_mul`), casts from `ℕ`
+and `ℤ` (additive, multiplicative, order-reflecting), Archimedean lemmas (`exists_nat_gt`,
+`exists_nat_one_div_lt`), and the tactic `qring` (unfold to fractions, cross-multiply, `iring`)
+for rational identities with variables. Closed facts are decided by the kernel (`decide`);
+`#eval` prints `5/6`.
+
+**The bridge** (L4, `NumberTheory/QRatBridge`, imports Mathlib; guarded with
+`Classical.choice`): `toRat`, `ofRat` (mutually inverse by `rfl`), `toRat_injective`,
+`ringEquiv : QRat ≃+* ℚ`, `orderIso : QRat ≃o ℚ`, `simp` lemmas `toRat_add/mul/neg/sub/inv/div/pow/
+abs/max/min/le/lt/intCast/natCast/ofNat`, `toRat_floor` and the `ofRat_*` counterparts, and the
+tactic `qrat_transfer h` (moves a `QRat` hypothesis to `ℚ` and closes the goal).
+
+**Counterparts.** One module per area, `TDLean/<Area>/ConstructiveQ.lean` (AIML, ARC,
+Biology, Complexity, Foundations, Geometry, Millennium, NumberTheory, Packages, Symbols). Each
+row has a `…_constructive` counterpart within `[propext, Quot.sound]` and an
+`…_of_constructive` lemma that recovers the original statement through the bridge (these use
+choice, as the originals do). The definitions the statements use (`Depth`, `tower`,
+`Q_midpoint`, `bisect`, `OnGrid`, `IsDyadic`, `identifyTarget`, …) are restated over `QRat`
+with `…Q` names, and an `…_ofQ`/`…_ofRat` lemma shows that the original is the image of the
+restated one.
+
+| Area | rows | outcome | how |
+|---|---|---|---|
+| AIML | 5 | counterpart + bridge | literals by `decide`; `max` bound; `OnGridQ` (identity by `qring` after `T·T⁻¹ = 1`; the negative row compares denominators); Archimedean |
+| ARC | 1 | counterpart + bridge | `coordsQ`, `Pairwise` by `decide`; `List.pairwise_map` |
+| Biology | 2 | counterpart + bridge | `identifyTarget` compares with `(1/2 : ℚ)`, which is `Rat.div`; `runPipelineQ` is the same code over `QRat` |
+| Complexity | 3 | counterpart + bridge | `DepthQ`, `discPointQ`, `InEffectZoneQ`; `TowerConstruction` conjuncts were already axiom-free |
+| Foundations | 4 | counterpart + bridge | `revealsAssumptionQ` |
+| Geometry | 16 | counterpart + bridge | tower depths, diamond reflections, chart bounds, `MC.classify` (bridge `classify_ofQ`), tower charts |
+| Millennium | 1 | counterpart + bridge | `eulerZeta_facts` |
+| NumberTheory | 25 | 23 counterpart + bridge, 2 re-proved | `QInterval.v`; `BinarySearchOfMath.v` (dyadic intervals by `qring`); IEEE rows; `one_tenth_not_dyadic` (`5 ∤ 2^n`). `q_interval_equiv`/`q_interval_eq` only use core `Rat`'s order, which is choice-free: re-proved with `Rat.not_le`, same statement |
+| Packages | 2 | 1 counterpart + bridge, 1 re-proved | `triple_depths` over `DepthQ`/`towerQ`/`TripleQ`; `zone_partition` re-proved with the decidable order and `Rat.not_le` |
+| Symbols | 11 | counterpart + bridge | half-step and reflection facts over `QRat` |
+| Millennium (`BSD.W32_model`) | 1 | skipped | statement about Mathlib `WeierstrassCurve ℚ` (`IsModelOf`, `baseChange`); needs elliptic curves over `QRat` |
+| Spectral (interval certificates) | 14 | skipped | `IntervalGint`, `FirstZero*`, `ZetaCertHalf2`, `ThetaEnclose`, `ThirdZeroCheap`, `FourthZero`: kernel-checked interval certificates over `ℚ` with `ℚ → ℝ` casts; needs the interval library ported to `QRat` |
+| Spectral (`ZMod p` proofs) | 9 | skipped | `CEisenstein*`, `SelfPowerFixedCount`: the choice comes from the `ZMod p` field (`field_simp`, inverses), not from `ℚ`; a rational type does not help |
+| **total** | **93** | 67 counterpart + bridge, 3 re-proved, 23 skipped | |
+
+`ieee_add_not_associative` is proved by contradiction in the original. Its counterpart finds the
+witness: with `e = fl (1/10) − 1/10` and `N = e.den`, only the `2N` instances
+`(0, 1/10, k·e − 1/10)` and `(k·e, 0, 0)`, `k < N`, matter; their equalities are decidable, so
+either one fails (a witness) or `fl` is `e`-periodic on `0, e, …, N·e = e.num`, which
+contradicts `fl (e.num) = e.num ≠ 0 = fl 0`.
+
+**Guards.** `Audit/CoreQRat.lean` (the type: `#eval` and `decide` tests, `qring` examples, 259
+guards), `Audit/CoreQRatBridge.lean` (bridge), `Audit/ConstructiveQ.lean` (counterparts,
+restated definitions and bridges).
+
+**New patterns.**
+- A `QRat` literal is `OfNat.ofNat n` (`ofInt n`); `simp` lemmas about it need `no_index`
+  (`toRat_ofNat`, `ofRat_ofNat`, `ofNat_num`).
+- Mathlib's `simp` turns `1 / 2` into `2⁻¹`; to move `1/2` across the bridge rewrite with
+  `ofRat_div, ofRat_one, ofRat_ofNat` instead.
+- `decide` needs a `Decidable` instance: a predicate defined with `def` has none, so `show`
+  the unfolded form (e.g. `(1/2 : QRat) = 1 - 1/2`), and give restated structures
+  `deriving DecidableEq`.
+- A `match` over `Fin n` with `(key _ _ (by decide) …)` inside fails ("expected type must not
+  contain free variables"): prove the closed inequalities as `have`s before the `match`.
+- Two definitions that differ only in their `if` condition (`runPipeline`/`runPipelineQ`)
+  compile to different `match` auxiliaries; after rewriting the condition,
+  `generalize … = t; cases t <;> rfl`.
