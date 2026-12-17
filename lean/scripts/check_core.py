@@ -12,7 +12,8 @@ Usage (from lean/):  python3 scripts/check_core.py [--strict] [--list]
 """
 import os, re, sys, collections
 
-CORE_AREAS = ["Core", "PureReal", "Constructive", "TypeSys", "Factor"]
+CORE_AREAS = ["Core", "PureReal", "Constructive", "TypeSys", "Factor",
+              "Dynamics", "Algorithms", "Simulations"]
 ROOT = "TDLean"
 
 

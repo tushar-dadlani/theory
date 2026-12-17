@@ -22,6 +22,19 @@ only; everything else is the standard library. The generators marked "Lean" also
 | `lib/leanrun.py` | `leanrun.py FILE`: compile one file with `lake env lean` in `lean/`, write `FILE.log`, print the errors and a summary line (wall time, peak memory); used by `gentile.py` |
 | `data/logd_roots_515.json` | the `_roots.json` that `genlogd.py plan` wrote for W780 (leaves and kernel calls per root); input of `genlogd_asm.py` |
 
+## Workflow tools
+
+The iteration cycle (docs/ARCHITECTURE.md): check single files, build a wave of at most a few hundred
+affected modules, and let the nightly build keep main fully built.
+
+| file | what |
+|---|---|
+| `check_core.py` | how many core modules (Core, PureReal, Constructive, TypeSys, Factor, Dynamics, Algorithms, Simulations) are Mathlib-free, and the gateway imports that pull Mathlib in |
+| `sigcmp.py BASE` | signature comparison against a base commit; a refactor must print `changed 0 removed 0` |
+| `guards_from_log.py LOG LEAN_DIR [--apply]` | rewrite axiom guards from a failed build log; refuses any guard that would gain an axiom |
+| `status_report.py [LOG] [--tsv HISTORY]` | one-page Markdown status: build result, banned terms, Mathlib-free core, axiom guards by area |
+| `nightly.sh [OUTDIR]` | full build under the build lock (20 GB, two threads) plus `status_report.py`; reports in `/var/tmp/td-nightly/` (`latest.md`, `history.tsv`). Installed as the user systemd timer `td-nightly.timer` (02:00 UTC) |
+
 ## Generator families
 
 Times: "Python" is the generator alone on this machine; "kernel" is the checking cost of the produced modules where
