@@ -17,6 +17,7 @@
 -/
 import TDLean.Constructive.CxTuringInst
 import TDLean.Constructive.CxSideZLog
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -47,7 +48,7 @@ theorem side_two_eqv {y a b a' b' hS q : Q} (hab1 : Q.Le a q) (hab2 : Q.Le q b) 
     Eqv (hp y c d (R.ofQ q) + hp y c d (R.ofQ q)) (hp hS a' b' (R.ofQ (qr 2 0) * R.ofQ q)) :=
   ⟨R.eqv_trans (R.add_respects (R.clampQ_eqv (R.ofQ_le hc) (R.ofQ_le hd)) (R.clampQ_eqv (R.ofQ_le hc) (R.ofQ_le hd)))
       (R.eqv_trans (RE.eqv [R.ofQ q] (e1 := .add (.var 0) (.var 0)) (e2 := .mul (.const (qr 2 0)) (.var 0))
-        fun v => by simp only [RE.ev]; unfold Q.Eqv qr mq ofInt invSucc; simp only [Q.add_num, Q.add_den, Q.mul_num, Q.mul_den]; push_cast; ring)
+        fun v => by simp only [RE.ev]; unfold Q.Eqv qr mq ofInt invSucc; simp only [Q.add_num, Q.add_den, Q.mul_num, Q.mul_den]; push_cast; iring)
       (R.eqv_symm (two_q_clamp ha hb hab1 hab2))),
     R.eqv_trans R.ofQ_add (R.ofQ_eqv hy)⟩
 

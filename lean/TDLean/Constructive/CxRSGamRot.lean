@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRSGam
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -126,12 +127,12 @@ theorem vp_refl_uci {r : Rct} {F : Cx → Cx} {ω : Nat → Nat} (hF : UCS r.In 
 theorem qsub_self (a : Q) : Q.Eqv (a - a) 0 := by
   show Q.Eqv (a + -a) 0
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl]; push_cast; ring
+    show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem qsub_zero (a : Q) : Q.Eqv (a - 0) a := by
   show Q.Eqv (a + -0) a
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl]; push_cast; ring
+    show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **The vertical piece of `z ↦ H(iφ − z)` is the vertical piece of `H`** (the segment run backwards). -/
 theorem vpiece_refl {H : Cx → Cx} (hHe : ∀ {a b : Cx}, Eqv a b → Eqv (H a) (H b)) {φ : Q} (hφ : Q.Lt 0 φ)
@@ -322,7 +323,7 @@ theorem Hrot'_bd {v : Cx} {S : Nat} (hS : R.Le (norm v) (R.ofQ (mq S))) {L : R} 
   have e : R.Eqv (R.ofQ (mq (2 * eB (hgB3 S Lb B))) * R.ofQ (mq (hgB4 S Lb B))) (R.ofQ (mq (BHrot' S Lb B))) :=
     R.eqv_trans (R.eqv_symm (ofQ_mul2 _ _)) (R.ofQ_eqv (by
       unfold BHrot'; generalize eB (hgB3 S Lb B) = E; generalize hgB4 S Lb B = F
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring))
   show R.Le (norm (Hrot v L z * (v + -(exp (z + ofR L) * ofR (R.ofQ 1))))) _
   exact R.le_trans (norm_mul_le _ _) (R.le_trans (rmul_le2 (norm_exp_ball hK) hGK (R.ofQ_le (ofInt_nonneg _))
     (norm_nonneg _)) (R.le_of_eqv e))
@@ -353,7 +354,7 @@ theorem Hrot_decay {v : Cx} {j S : Nat} (hv : ZStrip j v) (hS : R.Le (norm v) (R
   have hS0 : R.Le (R.ofQ 0) (R.ofQ (mq S)) := R.ofQ_le (ofInt_nonneg _)
   have hSφ : R.Le (R.ofQ (mq S) * R.ofQ φ) (R.ofQ (mq (S * Bb))) :=
     R.le_trans (R.mul_le_mul_left' hS0 (R.ofQ_le hbB)) (R.le_of_eqv (R.eqv_trans (R.eqv_symm (ofQ_mul2 _ _))
-      (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))))
+      (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))))
   have hr := R.rpow_nonneg (R.ofQ 1 + R.ofQ (invSucc 0)) n
   -- the real part of the exponent
   show R.Le (norm (exp (v * z + -exp (z + ofR L)))) _
@@ -369,7 +370,7 @@ theorem Hrot_decay {v : Cx} {j S : Nat} (hv : ZStrip j v) (hS : R.Le (norm v) (R
       (e2 := .mul (.const (mq (KsG j S Kk Bb))) (.var 0)) fun v => by
         simp only [RE.ev]; unfold KsG; generalize v 0 = a; generalize eB (S * Bb) = E1
         generalize eB ((S + 1) * (S + 1) * (2 * Kk + 1 + 1)) = E2; unfold Q.Eqv mq ofInt
-        simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add, Int.natCast_mul]; push_cast; ring)
+        simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add, Int.natCast_mul]; push_cast; iring)
   have p1 := R.mul_nonneg (R.ofQ_le (ofInt_nonneg (2 * eB (S * Bb))))
     (R.mul_nonneg (R.ofQ_le (ofInt_nonneg (6 * eB ((S + 1) * (S + 1) * (2 * Kk + 1 + 1))))) hr)
   have p2 := R.mul_nonneg (R.ofQ_le (ofInt_nonneg (2 * eB (S * Bb))))
@@ -399,7 +400,7 @@ theorem Hrot_decay {v : Cx} {j S : Nat} (hv : ZStrip j v) (hS : R.Le (norm v) (R
       (e1 := .mul (.const (mq 2)) (.mul (.const (mq (eB (S * Bb)))) (.mul (.const (mq (6 * (j + 1) * (j + 1)))) (.var 0))))
       (e2 := .mul (.const (mq (2 * eB (S * Bb)))) (.mul (.const (mq (6 * (j + 1) * (j + 1)))) (.var 0))) fun v => by
         simp only [RE.ev]; generalize v 0 = a; generalize eB (S * Bb) = E1; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)) ?_
+        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring)) ?_
     exact R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv [R.ofQ (mq (2 * eB (S * Bb))) *
       (R.ofQ (mq (6 * (j + 1) * (j + 1))) * R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc 0)) n)]
       (e1 := .var 0) (e2 := .add (.const 0) (.var 0)) fun v => by qr2)) (R.add_le_add p1 (R.le_refl _))) split
@@ -428,7 +429,7 @@ theorem Hrot_decay {v : Cx} {j S : Nat} (hv : ZStrip j v) (hS : R.Le (norm v) (R
       fun v => by
         simp only [RE.ev]; generalize v 0 = a; generalize eB (S * Bb) = E1
         generalize eB ((S + 1) * (S + 1) * (2 * Kk + 1 + 1)) = E2; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)) ?_
+        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring)) ?_
     exact R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv [R.ofQ (mq (2 * eB (S * Bb))) *
       (R.ofQ (mq (6 * eB ((S + 1) * (S + 1) * (2 * Kk + 1 + 1)))) * R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc 0)) n)]
       (e1 := .var 0) (e2 := .add (.var 0) (.const 0)) fun v => by qr2)) (R.add_le_add (R.le_refl _) p2)) split

@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSelQ2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -52,7 +53,7 @@ theorem EBP_le {Rb N N1 a b a' b' Lm : Nat} {p0 r0 : Q} {E : R} (ha : a ≤ N) (
       R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv (by
         have hW' : W = (W - 1) + 1 := by omega
         rw [hW']; unfold Q.Eqv mq ofInt invSucc
-        simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))
     have hXi : R.Le (R.ofQ 0) (R.exp (R.ofQ (mq (2 * Rb))) * R.ofQ (invSucc (W - 1))) :=
       R.mul_nonneg hX0 (R.ofQ_le (invSucc_nonneg _))
     refine R.le_trans (R.mul_le_mul_nonneg (R.mul_le_mul_left' hX0 (R.ofQ_le hinv)) hl0) ?_
@@ -170,12 +171,12 @@ theorem blk_lin {Bk Bb ℓc Sb E : R} {η : Q} (hη : Q.Le 0 η) {N N1 Rb C0 Lm 
 
 theorem mq_dbl_sub (X : Nat) : Q.Eqv (mq (2 * X) - mq X) (mq X) := by
   show Q.Eqv (mq (2 * X) + -mq X) (mq X)
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem mq_sub_zero (X : Nat) : Q.Eqv (mq X - 0) (mq X) := by
   show Q.Eqv (mq X + -0) (mq X)
   unfold Q.Eqv mq ofInt
-  simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+  simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- `|r − p| = x` from `r − p ≡ x`, `x ≥ 0`. -/
 theorem abs_eq_mq {c : Q} {X : Nat} (h : Q.Eqv c (mq X)) : R.Eqv (R.ofQ (Q.abs c)) (R.ofQ (mq X)) :=

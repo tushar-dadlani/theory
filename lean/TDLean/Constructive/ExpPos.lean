@@ -10,6 +10,7 @@
   Also `exp x · exp (−x) = 1`. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.ExpAdd
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -39,7 +40,7 @@ theorem neg_nonneg_of_not {q : Q} (h : ¬ Le 0 q) : Le 0 (-q) := by
   have h0n : (0 : Q).num = 0 := rfl
   have h0d : (0 : Q).den = 1 := rfl
   unfold Lt at h1; unfold Le
-  simp only [h0n, h0d, neg_num, neg_den, Int.zero_mul, Nat.cast_one, Int.mul_one] at h1 ⊢
+  simp only [h0n, h0d, neg_num, neg_den, Int.zero_mul, Int.natCast_one, Int.mul_one] at h1 ⊢
   omega
 
 theorem abs_neg_le {q : Q} {M : Nat} (hq : Le (abs q) (mq M)) : Le (abs (-q)) (mq M) :=
@@ -67,7 +68,7 @@ theorem lower_of_mul {t w : Q} {C : Nat} (hw : Le 1 w) (hwC : Le w (ofInt (C : I
     have hd : (0 : Int) < ((t.den * w.den : Nat) : Int) :=
       Int.ofNat_lt.2 (Nat.mul_pos t.den_pos w.den_pos)
     generalize t.num * w.num = P at this hP
-    simp only [Nat.cast_add, Nat.cast_one] at hP
+    simp only [Int.natCast_add, Int.natCast_one] at hP
     omega
   | isTrue ht =>
     have h2 := Q.le_trans hP (Q.mul_le_mul ht (Q.le_refl t) hw0 hwC)
@@ -75,9 +76,9 @@ theorem lower_of_mul {t w : Q} {C : Nat} (hw : Le 1 w) (hwC : Le w (ofInt (C : I
     unfold Le at h2 ⊢
     change (1 : Int) * ((t.den * 1 : Nat) : Int) ≤ t.num * C * ((1 + 1 : Nat) : Int) at h2
     change (1 : Int) * (t.den : Int) ≤ t.num * ((2 * C + 1 : Nat) : Int)
-    simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat, Int.mul_one,
+    simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one, Int.cast_ofNat_Int, Int.mul_one,
       Int.one_mul] at h2 ⊢
-    have : t.num * (2 * (C : Int) + 1) = t.num * C * (1 + 1) + t.num := by ring
+    have : t.num * (2 * (C : Int) + 1) = t.num * C * (1 + 1) + t.num := by iring
     omega
 
 /-- **At the product degree, `T_K(q) ≥ 1/(2C+1)`** for `|q| ≤ M`. -/
@@ -153,8 +154,8 @@ theorem sub_inv_eqv (a v : Q) (h : 0 < a.num) : Eqv (v - inv a h) ((a * v - 1) *
   have h1 : (1 : Q).num = 1 := rfl
   have h1' : (1 : Q).den = 1 := rfl
   unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, mul_num, mul_den, inv,
-    Int.natCast_mul, h1, h1', t, Nat.cast_one]
-  ring
+    Int.natCast_mul, h1, h1', t, Int.natCast_one]
+  iring
 
 /-- The bookkeeping: `((B_u · 2/(m+1) + B_v · 2/(m+1)) + 2/(m+1)) · (c+1) = D/(m+1)`. -/
 theorem inv_unique_arith (Bu Bv c m : Nat) :
@@ -162,7 +163,7 @@ theorem inv_unique_arith (Bu Bv c m : Nat) :
         (invSucc m + invSucc m)) * ofInt ((c + 1 : Nat) : Int))
       (ofInt (((c + 1) * (2 * Bu + 2 * Bv + 2) : Nat) : Int) * invSucc m) := by
   unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- **Inverses are unique**: if `u · v = 1` and `u` is bounded below, then `v = 1/u`. By Bishop's
   criterion with `N j = D(j+1)`, `D = (c+1)(2B_u + 2B_v + 2)`: at index `m`, with `p` the

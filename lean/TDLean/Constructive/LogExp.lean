@@ -14,6 +14,7 @@
   The three half-planes cover `ℂ ∖ (−∞, 0]`. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.ArcSin
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -77,7 +78,7 @@ theorem Cx.log_exp (w : Cx) (hy : R.Le (R.abs w.im) (R.ofQ (mq 2)))
     exact RE.eqv [w.re] (e1 := .mul (.const qhalf) (.add (.var 0) (.var 0))) (e2 := .var 0)
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [add_num, add_den, mul_num, mul_den,
-          Int.natCast_mul]; ring
+          Int.natCast_mul]; iring
   · change R.Eqv (R.arctan (R.exp w.re * R.sin w.im * R.inv (R.exp w.re * R.cos w.im) h)) w.im
     exact R.eqv_trans (R.arctan_respects (R.div_exp_eq_tan w.re w.im hc h)) (R.arctan_tan hy hc)
 
@@ -122,7 +123,7 @@ theorem Cx.exp_logUp (z : Cx) (hb : R.PosBound z.im) : Cx.Eqv (Cx.exp (Cx.logUp 
       (e2 := .var 1) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
           Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring))
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring))
   have sθ' : R.Eqv sT c := R.eqv_trans sθ (R.eqv_trans (R.add_respects
     (R.mul_respects R.sin_piHalf (R.eqv_refl _)) (R.neg_respects (R.mul_respects R.cos_piHalf
       (R.eqv_refl _)))) (RE.eqv [c, sn] (e1 := .add (.mul (.const 1) (.var 0))
@@ -130,7 +131,7 @@ theorem Cx.exp_logUp (z : Cx) (hb : R.PosBound z.im) : Cx.Eqv (Cx.exp (Cx.logUp 
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
           show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; ring))
+          show (1 : Q).den = 1 from rfl]; iring))
   have sq := R.log_re_sq hρ hat hc
   have ρc := R.eqv_symm (R.eqv_of_sq_eqv hge (R.mul_nonneg hρ0 hc0) (R.eqv_symm sq))
   refine ⟨?_, R.eqv_trans (R.mul_respects (R.eqv_refl _) sθ') ρc⟩

@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxMuRate
 import TDLean.Constructive.CxPsiX
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -25,7 +26,7 @@ set_option linter.unusedSimpArgs false
 namespace Cx
 
 theorem ofInt_add_eqv (a b : Int) : R.Eqv (R.ofQ (ofInt a) + R.ofQ (ofInt b)) (R.ofQ (ofInt (a + b))) :=
-  R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv ofInt; simp only [add_num, add_den]; push_cast; ring))
+  R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv ofInt; simp only [add_num, add_den]; push_cast; iring))
 
 /-- **`Σ_{d ≤ N} μ(d+1) = M(N+1)`** with `M = TDLean.Factor.mertens`. -/
 theorem mertN_eq : ∀ N, R.Eqv (mertN N) (R.ofQ (ofInt (TDLean.Factor.mertens (N + 1))))
@@ -54,10 +55,10 @@ theorem mu_X {B h m r : Nat} (hm : 4 ≤ m) (hr : 2 * r ≤ m) (hHX : (h + 1) * 
   have hnum := num_gen eN1 gKq gKd (Nat.log2 (B + (h + 1) + (h + 1))) (2 ^ m - 8) ((m + 1) ^ 19) ((m + 1) ^ 9)
     ((Nat.log2 (B + (h + 1) + (h + 1)) + 1) ^ 2) (SBn (Nat.log2 (B + (h + 1) + (h + 1))))
     (Nat.pow_le_pow_right hm1 (by decide)) (Nat.pow_pos hm1)
-    (by generalize Nat.log2 (B + (h + 1) + (h + 1)) = j; unfold SBn; have : 2 * (8 * j + 8) * (2 * j + 3) + 16 * ((j + 1) * j) = 48 * (j + 1) ^ 2 := by ring
+    (by generalize Nat.log2 (B + (h + 1) + (h + 1)) = j; unfold SBn; have : 2 * (8 * j + 8) * (2 * j + 3) + 16 * ((j + 1) * j) = 48 * (j + 1) ^ 2 := by iring
         omega)
     (by generalize Nat.log2 (B + (h + 1) + (h + 1)) = j
-        have : (j + 1) ^ 2 = (j + 1) * (j + 1) := by ring
+        have : (j + 1) ^ 2 = (j + 1) * (j + 1) := by iring
         have : j + 1 ≤ (j + 1) * (j + 1) := Nat.le_mul_of_pos_left _ (Nat.succ_pos j)
         omega)
   have fq := fin_q h (B + h + 2) (B + (h + 1) + (h + 1) + 1) (2 ^ m - 8 + 2) (2 ^ r) gKE

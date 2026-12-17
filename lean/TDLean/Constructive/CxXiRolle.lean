@@ -38,6 +38,7 @@
 -/
 import TDLean.Constructive.CxSignVar
 import TDLean.Constructive.CxHardyGrid
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -147,14 +148,14 @@ theorem Der.step {F F' : R → R} {T : Nat} {ω : Nat → Nat} (hD : Der F F' T 
     (e2 := .add (.var 0) (.const ((q + invSucc k) * h))) fun v => by qring
 
 theorem grid_succ (a h : Q) (N : Nat) : Q.Eqv (a + mq (N + 1) * h) (a + mq N * h + h) := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem tele_zero (c : Q) : Q.Eqv 0 (mq 0 * c) := by
   unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl]; push_cast; ring
+    show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem tele_succ (c : Q) (N : Nat) : Q.Eqv (mq N * c + c) (mq (N + 1) * c) := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- **Telescoping over a grid**: if `F′ ≤ q` at the first `N` grid points, then
 `F(a + N·h) ≤ F(a) + N·(q + 1/(k+1))·h`. -/
@@ -170,7 +171,7 @@ theorem Der.tele {F F' : R → R} {T : Nat} {ω : Nat → Nat} (hF : ∀ t t', R
       (e2 := .add (.var 0) (.const (mq 0 * ((q + invSucc k) * h)))) fun v => by
         refine Q.eqv_trans ?_ (Q.add_respects (Q.eqv_refl (v 0)) (tele_zero _))
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; push_cast; ring)
+          show (0 : Q).den = 1 from rfl]; push_cast; iring)
   | succ N ih =>
     intro hT hq
     have ih' := ih (fun i hi => hT i (Nat.le_succ_of_le hi)) (fun i hi => hq i (Nat.lt_succ_of_lt hi))
@@ -184,7 +185,7 @@ theorem Der.tele {F F' : R → R} {T : Nat} {ω : Nat → Nat} (hF : ∀ t t', R
       (e1 := .add (.add (.var 0) (.const (mq N * ((q + invSucc k) * h)))) (.const ((q + invSucc k) * h)))
       (e2 := .add (.var 0) (.const (mq (N + 1) * ((q + invSucc k) * h)))) fun v => by
         refine Q.eqv_trans ?_ (Q.add_respects (Q.eqv_refl (v 0)) (tele_succ _ N))
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den]; push_cast; iring
 
 /-- The test `a + 1/(n+1) < xₙ`: if it holds then `a ≤ x`, and if it fails then `x ≤ a + 2/(n+1)`. -/
 def geT (x : R) (a : Q) (n : Nat) : Bool := !decide (Q.Le (x.seq n) (a + invSucc n))
@@ -195,7 +196,7 @@ theorem geT_true {x : R} {a : Q} {n : Nat} (h : geT x a n = true) : R.Le (R.ofQ 
   refine R.le_trans ?_ (hi_of_abs (R.abs_sub_seq x n))
   refine R.le_trans (R.le_of_eqv ?_) (R.add_le_add (R.ofQ_le hlt) (R.le_refl (-R.ofQ (invSucc n))))
   exact RE.eqv [] (e1 := .const a) (e2 := .add (.const (a + invSucc n)) (.neg (.const (invSucc n)))) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem geT_false {x : R} {a : Q} {n : Nat} (h : geT x a n = false) :
     R.Le x (R.ofQ (a + invSucc n + invSucc n)) := by
@@ -271,16 +272,16 @@ def pt (F' : R → R) (ω : Nat → Nat) (m T : Nat) (a b : Q) : Q :=
   a + mq (idx F' a (step ω m T a b) (invSucc (K m T)) (K m T) (M ω m T + 1)) * step ω m T a b
 
 theorem mq_two (T : Nat) : Q.Eqv (mq T + mq T) (mq (T + T)) := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
 
 theorem sum_eqv (a b : Q) (K M : Nat) :
     Q.Eqv (mq (M + 1) * ((invSucc K + invSucc K + invSucc K + invSucc K) * ((b + -a) * invSucc M)))
       (mq 4 * invSucc K * (b + -a)) := by
   unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-  push_cast; ring
+  push_cast; iring
 
 theorem eight_eqv (T K : Nat) : Q.Eqv (mq 4 * invSucc K * mq (T + T)) (mq (8 * T) * invSucc K) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **Rolle with the point as data.** If `F(a) ≤ −1/(m+1)` and `F(b) ≥ 1/(m+1)` at rationals `a ≤ b` of
 `[−T, T]`, the Rolle point `c ∈ [a, b]` has `F′(c) ≥ 1/(K+1)`, `K = 8T(m+1)`. -/
@@ -292,7 +293,7 @@ theorem rolle {F F' : R → R} {T : Nat} {ω : Nat → Nat} (hF : ∀ t t', R.Eq
       R.Le (R.ofQ (invSucc (K m T))) (F' (R.ofQ (pt F' ω m T a b))) := by
   have hba : Q.Le 0 (b + -a) := Q.le_trans (Q.le_of_eqv (show Q.Eqv 0 (a + -a) by
     unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring))
+      show (0 : Q).den = 1 from rfl]; push_cast; iring))
     (Q.add_le_add hab (Q.le_refl _))
   have hna : Q.Le (-a) (mq T) := Q.le_trans (Q.le_abs_self (-a)) (Q.le_of_eqv_of_le (Q.eqv_symm (Q.abs_neg a)) ha)
   have hbT : Q.Le b (mq T) := Q.le_trans (Q.le_abs_self b) hb
@@ -312,7 +313,7 @@ theorem rolle {F F' : R → R} {T : Nat} {ω : Nat → Nat} (hF : ∀ t t', R.Eq
       Q.le_of_eqv_of_le (Q.mul_comm _ _) (Q.le_of_le_of_eqv (Q.mul_le_mul_left'
         (Q.mul_nonneg hba (invSucc_nonneg _)) (ofInt_le (Int.ofNat_le.2 hi))) (Q.mul_comm _ _))
     refine ⟨Q.le_trans (Q.le_of_eqv (show Q.Eqv a (a + 0) by unfold Q.Eqv; simp only [add_num, add_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring))
       (Q.add_le_add (Q.le_refl _) (Q.mul_nonneg (ofInt_nonneg _) (Q.mul_nonneg hba (invSucc_nonneg _)))), ?_⟩
     exact Q.le_trans (Q.add_le_add (Q.le_refl a) hmul) (Q.le_of_eqv (grid_end_eqv a b M'))
   have hT : ∀ i, i ≤ M' + 1 → Q.Le (Q.abs (a + mq i * ((b + -a) * invSucc M'))) (mq T) := fun i hi =>
@@ -324,7 +325,7 @@ theorem rolle {F F' : R → R} {T : Nat} {ω : Nat → Nat} (hF : ∀ t t', R.Eq
         (hF _ _ (R.ofQ_eqv (Q.eqv_symm (grid_end_eqv a b M'))))))
     exact RE.eqv [] (e1 := .add (.const (-invSucc m)) (.const (invSucc m + invSucc m)))
       (e2 := .const (invSucc m)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   have hlt : Q.Lt (mq (M' + 1) * ((invSucc (K m T) + invSucc (K m T) + invSucc (K m T) + invSucc (K m T))
       * ((b + -a) * invSucc M'))) (invSucc m + invSucc m) := by
     refine Q.lt_of_le_of_lt (Q.le_of_eqv_of_le (Q.eqv_symm (sum_eqv a b (K m T) M')) ?_) (Q.lt_add_of_pos (invSucc_pos' m))
@@ -341,7 +342,7 @@ end RolleQ
 theorem RXi_der (T : Nat) : RolleQ.Der RXi RXd T (xdω T) := fun k x h h1 h2 h3 h4 => by
   have e : R.Eqv (R.ofQ (x + h) + -R.ofQ x) (R.ofQ h) :=
     RE.eqv [] (e1 := .add (.const (x + h)) (.neg (.const x))) (e2 := .const h) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   have ea : R.Eqv (R.abs (R.ofQ (x + h) + -R.ofQ x)) (R.ofQ h) :=
     R.eqv_trans (R.abs_respects e) (R.abs_of_nonneg (R.ofQ_le h3))
   have D := RXi_deriv (T := T) k (R.abs_ofQ_le h1) (R.abs_ofQ_le h2) (R.le_of_eqv_of_le ea (R.ofQ_le h4))
@@ -356,7 +357,7 @@ theorem RXi_der (T : Nat) : RolleQ.Der RXi RXd T (xdω T) := fun k x h h1 h2 h3 
 
 theorem neg_flip1 {x : R} {q : Q} (h : R.Le x (R.ofQ (-q))) : R.Le (R.ofQ q) (-x) :=
   R.le_of_eqv_of_le (RE.eqv [] (e1 := .const q) (e2 := .neg (.const (-q))) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring) (R.neg_le_neg h)
+    simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring) (R.neg_le_neg h)
 
 theorem neg_flip2 {x : R} {q : Q} (h : R.Le (R.ofQ q) x) : R.Le (-x) (R.ofQ (-q)) :=
   R.le_of_le_of_eqv (R.neg_le_neg h) (RE.eqv [] (e1 := .neg (.const q)) (e2 := .const (-q)) fun v =>

@@ -35,7 +35,7 @@ import TDLean.Constructive.CxXiLocNZ
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pos_den_le
 
-/-- info: 'TDLean.Constructive.Cx.quarter_split' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.quarter_split' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.quarter_split
 
@@ -47,7 +47,7 @@ import TDLean.Constructive.CxXiLocNZ
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.half_le_of
 
-/-- info: 'TDLean.Constructive.Cx.hi_split' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.hi_split' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.hi_split
 

@@ -18,6 +18,7 @@
   RH is open; nothing here bears on it. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxJgTur2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -87,7 +88,7 @@ theorem jo_lpe (k n : Nat) :
   · rw [Nat.pow_succ]
     exact RE.eqv [] (e1 := .mul (.const (invSucc 1)) (.mul (.const (mq (fact (k + 1)))) (.const (mq ((1 + 1) ^ k * (1 + 1))))))
       (e2 := .const (mq (2 ^ k * fact (k + 1)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; try ring
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; try iring
 
 /-! ## Numerical facts on the window `|v| ≤ 1/4`, `|h| ≤ 1/32` -/
 
@@ -158,7 +159,7 @@ theorem jo_B_bd {a : Q} (ha0 : Q.Le 0 a) (ha7 : Q.Le a (mq 7)) (d n : Nat) {v : 
   · exact RE.eqv [R.ofQ (invSucc n) * R.ofQ (invSucc n)]
       (e1 := .mul (.const (mq 6)) (.mul (.const (mq (2 ^ d * fact (d + 1)))) (.var 0)))
       (e2 := .mul (.const (mq (joKB d))) (.var 0)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt joKB; simp only [mul_num, mul_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt joKB; simp only [mul_num, mul_den]; push_cast; iring
 
 
 /-! ## The remainder of a basis term -/
@@ -382,7 +383,7 @@ theorem jo_B_rem {a : Q} (ha0 : Q.Le 0 a) (ha7 : Q.Le a (mq 7)) (d n : Nat) {v h
         (.mul (.const (mq (2 ^ d * fact (d + 1)))) (.var 1))) (.mul (.const (mq 15)) (.mul (.const (mq (2 ^ (d + 1) * fact (d + 1 + 1)))) (.var 1))))
           (.mul (.const (mq 2)) (.mul (.const (mq (2 ^ (d + 2) * fact (d + 2 + 1)))) (.var 1)))))
       (e2 := .mul (.mul (.mul (.var 0) (.var 0)) (.const (mq (joKR d)))) (.var 1)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt joKR; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt joKR; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-! ## Finite combinations -/
 

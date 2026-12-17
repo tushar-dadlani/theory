@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxOddM1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -140,7 +141,7 @@ theorem hTo_rpb {c : Nat → Int} (hc : ∀ i, -1 ≤ c i ∧ c i ≤ 1) {S : Na
       (e2 := .mul (.mul (.const (mq (hKo S P))) (.var 1)) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold hKo
         generalize fact (S + 2) = F; generalize eB ((S + 2) * (P + 1)) = E; generalize eB P = E'
-        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   exact R.le_trans (norm_mul_le _ _) (R.le_trans (rmul_le2 n1 n2 (R.mul_nonneg h2 (R.exp_nonneg _))
     (norm_nonneg _)) (R.le_trans (R.le_of_eqv eL) (R.le_trans b4 (R.le_of_eqv eR))))
 

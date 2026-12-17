@@ -15,12 +15,13 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.Order
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
 open Q
 
-macro "tlq" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc]; push_cast; ring))
+macro "tlq" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc]; first | iring | (push_cast; iring)))
 
 /-- `Σ_{k ≤ n} t k`. -/
 def tqsum (t : Nat → Q) : Nat → Q
@@ -155,10 +156,10 @@ theorem q3_le {a b c : Q} (G g1 g2 g3 : Nat) (hG : 0 < G) (e1 : a.den * g1 = G) 
   have h1 := Int.mul_le_mul_of_nonneg_right h hD
   have L : (a.num * g1 + b.num * g2) * (a.den * b.den * c.den) =
       (G : Int) * ((a.num * b.den + b.num * a.den) * c.den) := by
-    rw [← e1']; calc _ = a.num * (a.den * g1) * b.den * c.den + b.num * a.den * c.den * (b.den * g2) := by ring
-      _ = _ := by rw [e2', ← e1']; ring
+    rw [← e1']; calc _ = a.num * (a.den * g1) * b.den * c.den + b.num * a.den * c.den * (b.den * g2) := by iring
+      _ = _ := by rw [e2', ← e1']; iring
   have Rr : c.num * g3 * (a.den * b.den * c.den) = (G : Int) * (c.num * ((a.den * b.den : Nat) : Int)) := by
-    rw [← e3']; push_cast; ring
+    rw [← e3']; first | iring | (push_cast; iring)
   rw [L, Rr] at h1
   push_cast
   exact Int.le_of_mul_le_mul_left h1 (Int.ofNat_lt.2 hG)
@@ -175,10 +176,10 @@ theorem q3_ge {a b c : Q} (G g1 g2 g3 : Nat) (hG : 0 < G) (e1 : a.den * g1 = G) 
   have h1 := Int.mul_le_mul_of_nonneg_right h hD
   have L : (a.num * g1 + b.num * g2) * (a.den * b.den * c.den) =
       (G : Int) * ((a.num * b.den + b.num * a.den) * c.den) := by
-    rw [← e1']; calc _ = a.num * (a.den * g1) * b.den * c.den + b.num * a.den * c.den * (b.den * g2) := by ring
-      _ = _ := by rw [e2', ← e1']; ring
+    rw [← e1']; calc _ = a.num * (a.den * g1) * b.den * c.den + b.num * a.den * c.den * (b.den * g2) := by iring
+      _ = _ := by rw [e2', ← e1']; iring
   have Rr : c.num * g3 * (a.den * b.den * c.den) = (G : Int) * (c.num * ((a.den * b.den : Nat) : Int)) := by
-    rw [← e3']; push_cast; ring
+    rw [← e3']; first | iring | (push_cast; iring)
   rw [L, Rr] at h1
   push_cast
   exact Int.le_of_mul_le_mul_left h1 (Int.ofNat_lt.2 hG)

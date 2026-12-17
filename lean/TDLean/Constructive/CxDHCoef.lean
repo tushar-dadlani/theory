@@ -26,6 +26,7 @@ import TDLean.Constructive.CxZFParts
 import TDLean.Constructive.CxSpecGEnc
 import TDLean.Constructive.CxWeilConst
 import TDLean.Constructive.ArcSin
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

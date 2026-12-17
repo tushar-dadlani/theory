@@ -16,6 +16,7 @@ import TDLean.Constructive.CxPsiTerm
 import TDLean.Constructive.CxWeilPsi
 import TDLean.Constructive.CxPoisson
 import TDLean.Constructive.CxLineSeries
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -28,7 +29,7 @@ theorem ws_bd4 (t : R) (k : Nat) : R.Le (norm (wsT t k)) (R.ofQ (mq 4)) := by
     (R.le_of_eqv_of_le (norm_neg _) (inv_bd_re (wsA t k) k (rE_shift_re t k)))) (R.le_trans (R.le_of_eqv R.ofQ_add)
     (R.ofQ_le ?_)))
   unfold Q.Le; simp only [add_num, add_den, invSucc, mq, ofInt]
-  apply le_of_sub_eq_nat (12 * k * k + 13 * k + 1); push_cast; ring
+  apply le_of_sub_eq_nat (12 * k * k + 13 * k + 1); push_cast; iring
 
 theorem ws_loc (k : Nat) : LocUC (fun t => wsT t k) (fun _ m => 64 * (m + 1)) := fun A m x y _ _ hxy => by
   have e : Eqv (wsT x k + -wsT y k) (inv _ (wsA y k) + -inv _ (wsA x k)) := by
@@ -84,7 +85,7 @@ theorem ws_tpb : TPB wsF (12 * CW) 0 := by
     (e1 := .const _) (e2 := .mul (.mul (.const _) (.const _)) (.const _)) fun v => by simp only [RE.ev]; exact Q.eqv_refl _)))
   generalize CW = c
   unfold Q.Le; simp only [mul_num, mul_den, invSucc, mq, ofInt]
-  apply le_of_sub_eq_nat (4 * c * (m + 1) * (m + 1) * (n + 1) * (n + 1)); push_cast; ring
+  apply le_of_sub_eq_nat (4 * c * (m + 1) * (m + 1) * (n + 1) * (n + 1)); push_cast; iring
 
 /-- `Σ_k wsF k t = tfW(rE t)·Σ_k wsT t k`. -/
 theorem ws_sum (t : R) : Eqv (tsumF wsF ws_tpb t) (tfW (rE t) * dLim (wsT t) (ws_db t)) :=

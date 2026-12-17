@@ -19,6 +19,7 @@
 -/
 import TDLean.Constructive.CxDBNPair
 import TDLean.Constructive.CxZPtGen
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

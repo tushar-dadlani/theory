@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyXi
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,7 +37,7 @@ theorem u2_small {x : R} {B k : Nat} (hx : R.Le x (R.ofQ (invSucc (2 * (B + 1) *
     (e1 := .mul (.const (mq B)) (.const (invSucc (2 * (B + 1) * (k + 1))))) (e2 := .const (mq B * invSucc (2 * (B + 1) * (k + 1))))
     fun _ => Q.eqv_refl _)) (R.ofQ_le ?_))
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-  ring_nf
+  iring_nf
   have p1 : (0 : Int) ≤ (B : Int) * (k : Int) := Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   omega
 
@@ -104,7 +105,7 @@ theorem uc2_phase (M : Nat) : UC2 phH M (ωph M) := by
   have hMd : Q.Le (mq M * δ) (mq 1) := by
     rw [hδ]; unfold ωph; generalize eB 1 = E
     unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-    ring_nf
+    iring_nf
     have p1 : (0 : Int) ≤ (M : Int) * (E : Int) := Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
     have p2 : (0 : Int) ≤ (M : Int) * (E : Int) * (k : Int) := Int.mul_nonneg p1 (Int.natCast_nonneg _)
     have p3 : (0 : Int) ≤ (E : Int) * (k : Int) := Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
@@ -137,7 +138,7 @@ theorem uc2_phase (M : Nat) : UC2 phH M (ωph M) := by
   have Qf : Q.Le (mq 2 * (mq (1 + 1 * eB 1) * (mq M * δ))) (invSucc k) := by
     rw [hδ]; unfold ωph; generalize eB 1 = E
     unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-    ring_nf
+    iring_nf
     have p1 : (0 : Int) ≤ (M : Int) * (E : Int) := Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
     have p2 : (0 : Int) ≤ (M : Int) * (E : Int) * (k : Int) := Int.mul_nonneg p1 (Int.natCast_nonneg _)
     have p3 : (0 : Int) ≤ (E : Int) * (k : Int) := Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)

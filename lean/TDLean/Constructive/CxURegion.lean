@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxZetaRegionW
 import TDLean.Constructive.CxEFConj
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -106,13 +107,13 @@ theorem δU_le_inv (a b T0 T : Nat) : Q.Le (δU a b T0 T) (invSucc (MmR16 a b (T
   have h := Q.mul_le_mul (zδ_nonneg (T0 + 2)) (Q.le_trans (zδ_le_eighth (T0 + 2)) (invSucc_le_one 7))
     (invSucc_nonneg (MmR16 a b (T + 1) + zA T)) (Q.le_refl (invSucc (MmR16 a b (T + 1) + zA T)))
   refine Q.le_trans h (Q.le_of_eqv ?_)
-  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem δU_le_z (a b T0 T : Nat) : Q.Le (δU a b T0 T) (zδ (T0 + 2)) := by
   have h := Q.mul_le_mul (zδ_nonneg _) (Q.le_refl (zδ (T0 + 2))) (invSucc_nonneg _)
     (invSucc_le_one (MmR16 a b (T + 1) + zA T))
   refine Q.le_trans h (Q.le_of_eqv ?_)
-  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem δU_le_m (a b T0 T : Nat) : Q.Le (δU a b T0 T) (invSucc (MmR16 a b (T + 1))) :=
   Q.le_trans (δU_le_inv a b T0 T) (invSucc_anti (Nat.le_add_right _ _))
@@ -147,7 +148,7 @@ theorem q_read1 (M : Nat) : Q.Le (1 + invSucc (2 * M + 1) + invSucc (8 * M + 8))
   push_cast
   have h : (0 : Int) ≤ (M : Int) * M := Int.mul_nonneg (by omega) (by omega)
   have h3 : (0 : Int) ≤ (M : Int) * M * M := Int.mul_nonneg h (by omega)
-  revert h h3; ring_nf; intro h h3; omega
+  revert h h3; iring_nf; intro h h3; omega
 
 theorem q_read2 (M : Nat) : Q.Le (1 + invSucc (4 * M + 3)) (1 + invSucc (2 * M + 1) + -invSucc (8 * M + 8)) := by
   unfold Q.Le invSucc; simp only [add_num, add_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
@@ -155,13 +156,13 @@ theorem q_read2 (M : Nat) : Q.Le (1 + invSucc (4 * M + 3)) (1 + invSucc (2 * M +
   push_cast
   have h : (0 : Int) ≤ (M : Int) * M := Int.mul_nonneg (by omega) (by omega)
   have h3 : (0 : Int) ≤ (M : Int) * M * M := Int.mul_nonneg h (by omega)
-  revert h h3; ring_nf; intro h h3; omega
+  revert h h3; iring_nf; intro h h3; omega
 
 theorem lamR_ge (M C : Nat) : Q.Le (invSucc ((2 * (M + 2) + 2) * 2 * 2 * (2 * C + 1) * 2)) (lamR M C) := by
-  unfold lamR gMz Q.Le invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold lamR gMz Q.Le invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem gR_ge (j : Nat) : Q.Le (invSucc ((2 * (j + 2) + 2) * 2)) (invSucc (2 * (j + 2) + 2 - 1) * invSucc 1) := by
-  unfold Q.Le invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem Kr_mono {m1 m2 : Nat} (h : m1 ≤ m2) : (2 * (4 * m1 + 3 + 2) + 2) * 2 ≤ (2 * (4 * m2 + 3 + 2) + 2) * 2 := by omega
 
@@ -242,7 +243,7 @@ theorem q_read_hi {x : Q} {T0 : Nat} (h : ¬ Q.Le x (mq (T0 + 1))) : Q.Le (mq T0
   simp only [add_num, add_den, neg_num, neg_den] at *
   push_cast at *
   have hd := x.den_pos
-  ring_nf at *; omega
+  iring_nf at *; omega
 
 theorem q_read_lo {x : Q} {T0 : Nat} (h : ¬ Q.Le (-mq (T0 + 1)) x) : Q.Le (x + invSucc 999) (-mq T0) := by
   have := Q.lt_of_not_le h
@@ -250,7 +251,7 @@ theorem q_read_lo {x : Q} {T0 : Nat} (h : ¬ Q.Le (-mq (T0 + 1)) x) : Q.Le (x + 
   simp only [add_num, add_den, neg_num, neg_den] at *
   push_cast at *
   have hd := x.den_pos
-  ring_nf at *; omega
+  iring_nf at *; omega
 
 theorem q_read_mid {T0 : Nat} : Q.Le (mq (T0 + 1) + invSucc 999) (mq (T0 + 2)) := by
   unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den]; push_cast; omega
@@ -276,7 +277,7 @@ theorem urg_apart (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 2) 
       have hpos : R.Le (R.ofQ (mq T0)) (conj s).im := by
         change R.Le _ (-s.im)
         exact R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq T0)) (e2 := .neg (.const (-mq T0))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring))
+          simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring))
           (R.neg_le_neg (R.le_trans (rhi s.im) (R.ofQ_le (q_read_lo hB))))
       have r := urg_apart_pos a b hdeg hT0 hb0 hbW hc hpos
       have e := G_conj_norm (urg_edom h).1 (urg_edom h).2 (urg_edom hc).1 (urg_edom hc).2
@@ -292,7 +293,7 @@ theorem urg_apart (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 2) 
         have e := eta_eqv (zrg_edom (T0 + 2) hZ).1 (zrg_edom (T0 + 2) hZ).2 (urg_edom h).1 (urg_edom h).2 (eqv_refl s)
         exact R.le_trans (R.ofQ_le (invSucc_anti (zrK_le_KU a b T0 T)))
           (R.le_of_le_of_eqv w (norm_respects (add_respects (eqv_refl _) (mul_respects (eqv_refl _) e))))
-      · unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+      · unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 /-- **The region `σ ≥ 1 − c/log T` as a Newman region.** -/
 def uReg (a b T0 T : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 2) + b) (hT0 : 6 ≤ T0)

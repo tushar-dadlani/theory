@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxThreeZetaUp
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -35,7 +36,7 @@ theorem absorb {Y X K M P Qe : Nat} (hQ : P + 1 ≤ Qe) (hY : 1 ≤ Y) (h : Y ^ 
     have h4 : Y ≤ Y ^ (Qe - P) := by
       have := Nat.pow_le_pow_right hY (show 1 ≤ Qe - P by omega); rwa [Nat.pow_one] at this
     have h5 : M * Y ≤ M * (K * M ^ P) := Nat.mul_le_mul_left _ (Nat.le_trans h4 h3)
-    have e2 : M * (K * M ^ P) = K * M ^ (P + 1) := by rw [Nat.pow_succ]; ring
+    have e2 : M * (K * M ^ P) = K * M ^ (P + 1) := by rw [Nat.pow_succ]; iring
     omega
   · omega
 
@@ -80,7 +81,7 @@ theorem kc_bits (j m K0 T L : Nat) (hL : T + 7 ≤ 2 ^ L) :
   have h2K : K0 + 1 ≤ 2 ^ K0 := Nat.lt_two_pow_self
   have hx : K0 + (x + 1) ≤ 2 ^ K0 * (x + 1) := by
     have := Nat.mul_le_mul_right (x + 1) h2K
-    have e : (K0 + 1) * (x + 1) = K0 * (x + 1) + (x + 1) := by ring
+    have e : (K0 + 1) * (x + 1) = K0 * (x + 1) + (x + 1) := by iring
     have := Nat.le_mul_of_pos_right K0 (show 0 < x + 1 by omega)
     omega
   refine Nat.le_trans (show K0 + x + 1 ≤ 2 ^ K0 * (x + 1) by omega)
@@ -89,7 +90,7 @@ theorem kc_bits (j m K0 T L : Nat) (hL : T + 7 ≤ 2 ^ L) :
   refine Nat.pow_le_pow_right (by decide) ?_
   have h1 : 8 * a + 14 + eN1 ≤ P * (8 * a + 14 + eN1) := Nat.le_mul_of_pos_left _ hP
   have h2 : K0 ≤ P * K0 := Nat.le_mul_of_pos_left _ hP
-  have e : P * 10 * (8 * a + 14 + (eN1 + K0)) = 10 * (P * (8 * a + 14 + eN1)) + 10 * (P * K0) := by ring
+  have e : P * 10 * (8 * a + 14 + (eN1 + K0)) = 10 * (P * (8 * a + 14 + eN1)) + 10 * (P * K0) := by iring
   rw [e]; omega
 
 /-- The slope of `t(T)` in `log₂(T+7)`. -/
@@ -132,12 +133,12 @@ theorem eps_bits (m c n : Nat) (hc : 1 ≤ c) : ∃ Z : Nat, ∀ t L : Nat, 1 �
     (E1 * 2 * (Jm m + 1) * (n + 1) * (2 ^ (β0 m + 1) * c)) ^ (5 ^ (Jm m + 1) - 3 ^ (Jm m + 1) + 1) = Z0 at ab ⊢
   have hG : 1 ≤ 2 ^ (β0 m + 1) * c := Nat.mul_pos Nat.one_le_two_pow hc
   generalize 2 ^ (β0 m + 1) * c = G at ab hG
-  have e1 : E1 * ((Jm m + 1) * Y + (Jm m + 1) * Y) = E1 * 2 * (Jm m + 1) * Y := by ring
+  have e1 : E1 * ((Jm m + 1) * Y + (Jm m + 1) * Y) = E1 * 2 * (Jm m + 1) * Y := by iring
   rw [e1]
   generalize E1 * 2 * (Jm m + 1) = H at ab ⊢
-  have e2 : H * (n + 1) * G * Y = G * ((n + 1) * (H * Y)) := by ring
+  have e2 : H * (n + 1) * G * Y = G * ((n + 1) * (H * Y)) := by iring
   have hZG : Z0 ≤ G * Z0 := Nat.le_mul_of_pos_left _ hG
-  have e3 : G * (L + 2 + Z0) = G * (L + 2) + G * Z0 := by ring
+  have e3 : G * (L + 2 + Z0) = G * (L + 2) + G * Z0 := by iring
   have h1 : G * ((n + 1) * (H * Y)) ≤ G * (L + 2 + Z0) := by omega
   have h2 : (n + 1) * (H * Y) ≤ L + 2 + Z0 := Nat.le_of_mul_le_mul_left h1 hG
   generalize H * Y = W at h2 ⊢
@@ -149,7 +150,7 @@ theorem eps_bits (m c n : Nat) (hc : 1 ≤ c) : ∃ Z : Nat, ∀ t L : Nat, 1 �
   · omega
   · exfalso
     have h3 := Nat.mul_le_mul_left (n + 1) h
-    have e4 : (n + 1) * (w + Z0 + 4) = (n + 1) * w + (n + 1) * Z0 + 4 * (n + 1) := by ring
+    have e4 : (n + 1) * (w + Z0 + 4) = (n + 1) * w + (n + 1) * Z0 + 4 * (n + 1) := by iring
     have h5 : Z0 ≤ (n + 1) * Z0 := Nat.le_mul_of_pos_left _ (by omega)
     omega
 
@@ -159,7 +160,7 @@ theorem eps_bits (m c n : Nat) (hc : 1 ≤ c) : ∃ Z : Nat, ∀ t L : Nat, 1 �
 theorem exp_bits (N : Nat) : R.Le (R.exp (R.ofQ (mq N) + R.ofQ (mq N))) (R.ofQ (mq (2 ^ (E1 * (N + N))))) := by
   refine R.le_trans (R.le_of_eqv (R.exp_respects (RE.eqv [] (e1 := .add (.const (mq N)) (.const (mq N)))
     (e2 := .const (mq (N + N))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))) ?_
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))) ?_
   refine R.le_trans (exp_le_E1 (N + N)) (R.le_trans (R.le_of_eqv (pw_mq E1 (N + N)))
     (R.ofQ_le (ofInt_le (Int.ofNat_le.mpr ?_))))
   exact p2_pow (N + N) (p2_self E1)

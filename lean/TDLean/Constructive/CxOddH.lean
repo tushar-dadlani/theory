@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxOddM4
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -120,7 +121,7 @@ theorem Hvo_rem {v h : Cx} {S S' : Nat} (hS : R.Le (norm v) (R.ofQ (mq S)))
     (e1 := .mul (.mul (.mul (.var 0) (.var 0)) (.const (mq 2))) (.mul (.const (mq (hvoK P S 2))) (.var 1)))
     (e2 := .mul (.mul (.mul (.var 0) (.var 0)) (.const (mq (2 * hvoK P S 2)))) (.var 1)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; generalize hvoK P S 2 = F
-      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring
 
 /-! ## The unit pieces -/
 

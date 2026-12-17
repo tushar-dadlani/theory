@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaArg
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -117,7 +118,7 @@ theorem Xi_ucs (S : Nat) : UCS (Ball S) Xi (fun k => (Xi_hasDeriv S).1 0 + (XB' 
 theorem db_ball {S : Nat} {z0 w : Cx} (h0 : Ball S z0) (hw : DB z0 3 w) : Ball (S + 1) w :=
   R.le_trans (R.le_of_eqv (norm_respects (bk3 w z0))) (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hw h0)
     (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq 4 * rho 3)) (.const (mq S))) (e2 := .const (mq (S + 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv rho mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))))
+      simp only [RE.ev]; unfold Q.Eqv rho mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)))))
 
 /-- The generic bound of the second derivative from the Taylor series. -/
 abbrev BSddG (BS m : Nat) : Nat :=

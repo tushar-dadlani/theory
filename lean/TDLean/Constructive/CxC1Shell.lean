@@ -23,6 +23,7 @@
 -/
 import TDLean.Constructive.CxC1Cls
 import TDLean.Constructive.CxWeilPrimeSum
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -74,14 +75,14 @@ theorem bzz_nalg (c : Q) (x : R) :
   RE.eqv [x] (e1 := .mul (.add (.mul (.const c) (.var 0)) (.mul (.const c) (.var 0))) (.const (mq (0 + 2))))
     (e2 := .mul (.const (mq 4 * c)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = z; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem bzz_nalg2 (c : Q) :
     R.Eqv ((R.ofQ (mq 4 * c) + R.ofQ (mq 4 * c)) * R.ofQ (mq (0 + 2))) (R.ofQ (mq 16 * c)) :=
   RE.eqv [] (e1 := .mul (.add (.const (mq 4 * c)) (.const (mq 4 * c))) (.const (mq (0 + 2))))
     (e2 := .const (mq 16 * c)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem q_mq_nonneg {c : Q} (hc : Q.Le 0 c) (n : Nat) : Q.Le 0 (mq n * c) := Q.mul_nonneg (ofInt_nonneg _) hc
 
@@ -160,12 +161,12 @@ theorem qK_inv_anti (K : Nat) {m n : Nat} (h : m ≤ n) : Q.Le (mq K * invSucc n
 
 theorem tdom_pd {F : Int → Int → Cx} {K : Nat} (hT : TDom F K) : PDomZ F K 1 := fun a b =>
   R.le_trans (hT a b) (R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le (Q.le_of_le_of_eqv
-    (qK_inv_anti K (Nat.zero_le _)) (by unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring)))
+    (qK_inv_anti K (Nat.zero_le _)) (by unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring)))
     (R.mul_nonneg (R.rpow_nonneg _ _) (R.rpow_nonneg _ _)))
     (R.le_of_eqv (RE.eqv [bRp 0 (zi a), bRp 0 (zi b)] (e1 := .mul (.const (mq K)) (.mul (.var 0) (.var 1)))
       (e2 := .mul (.mul (.const (mq K)) (.var 0)) (.mul (.const (mq 1)) (.var 1))) fun v => by
         simp only [RE.ev]; generalize v 0 = x; generalize v 1 = z; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den]; push_cast; ring)))
+        simp only [mul_num, mul_den]; push_cast; iring)))
 
 /-- The shell `a² + b² = n + 1`. -/
 abbrev shE (F : Int → Int → Cx) (n : Nat) (a b : Int) : Cx := ifc (a * a + b * b = (n : Int) + 1) * F a b
@@ -271,7 +272,7 @@ theorem shell_q {K k N : Nat} (h : 16 * K * (k + 1) ≤ N) :
   simp only [mul_num, mul_den]
   have key : ((16 * K * (k + 1) : Nat) : Int) ≤ ((N + 2 : Nat) : Int) := Int.ofNat_le.2 (by omega)
   push_cast at key ⊢
-  ring_nf at key ⊢
+  iring_nf at key ⊢
   generalize (K : Int) * (k : Int) = P at *
   omega
 

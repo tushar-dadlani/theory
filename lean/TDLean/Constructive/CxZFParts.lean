@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLandau
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -127,7 +128,7 @@ theorem root_case {c u z : Cx} {Mm : Nat}
       refine R.le_of_eqv_of_le (RE.eqv [] (e1 := .const (invSucc (2 * Mm + 1)))
         (e2 := .add (.const (1 + invSucc Mm)) (.neg (.const (1 + invSucc (2 * Mm + 1))))) fun v => ?_) (R.le_refl _)
       simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
     have hg0 : R.Le (R.ofQ 0) (u + -z).re := R.le_trans (R.ofQ_le (invSucc_nonneg _)) hgap
     refine ⟨?_, Or.inl hg0⟩
     have hsq := rmul_le2 hgap hgap hg0 (R.ofQ_le (invSucc_nonneg _))
@@ -137,7 +138,7 @@ theorem root_case {c u z : Cx} {Mm : Nat}
     refine R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc 0))
       (e2 := .mul (.const (mq ((2 * Mm + 2) * (2 * Mm + 2)))) (.mul (.const (invSucc (2 * Mm + 1))) (.const (invSucc (2 * Mm + 1)))))
       fun v => ?_)
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
   | isFalse hs =>
     have hs' := Q.le_of_lt (Q.lt_of_not_le hs)
     have hz : R.Le (R.ofQ (qR39 + -invSucc 100)) (norm z) := by

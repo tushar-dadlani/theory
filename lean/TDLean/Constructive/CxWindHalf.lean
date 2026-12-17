@@ -20,6 +20,7 @@ import TDLean.Constructive.CxStirTel
 import TDLean.Constructive.LogAgree
 import TDLean.Constructive.CxPolyQ
 import TDLean.Constructive.CxCE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -138,7 +139,7 @@ theorem Yq_add (d D : Int) : Eqv (Yq (d + D)) (Yq d + Yq D) :=
   ⟨RE.eqv [] (e1 := .const 0) (e2 := .add (.const 0) (.const 0)) fun v => by simp only [RE.ev]; decide,
     RE.eqv [R.piHalf] (e1 := .mul (.const (ofInt (d + D))) (.var 0))
       (e2 := .add (.mul (.const (ofInt d)) (.var 0)) (.mul (.const (ofInt D)) (.var 0))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring⟩
+        simp only [RE.ev]; unfold Q.Eqv ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring⟩
 
 theorem Yq_zero : Eqv (Yq 0) (ofR (R.ofQ 0)) :=
   ⟨R.eqv_refl _, RE.eqv [R.piHalf] (e1 := .mul (.const (ofInt 0)) (.var 0)) (e2 := .const 0) fun v => by qrc⟩

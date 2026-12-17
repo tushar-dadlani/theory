@@ -14,6 +14,7 @@
 import TDLean.Constructive.CxBSD41Four2a
 import TDLean.Constructive.CxBSD41Four2b
 import TDLean.Constructive.CxBSD41Four2c
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,8 +41,8 @@ theorem sg41_scale (c k l m : Nat) :
   generalize (c * l) / 41 = Q2 at h2
   generalize (c * l) % 41 = R2 at h2 ⊢
   have e : c * (31 * k * A + 31 * l * B) = (31 * R1 * A + 31 * R2 * B) + 41 * (31 * Q1 * A + 31 * Q2 * B) := by
-    have e0 : c * (31 * k * A + 31 * l * B) = 31 * A * (c * k) + 31 * B * (c * l) := by ring
-    rw [e0, ← h1, ← h2]; ring
+    have e0 : c * (31 * k * A + 31 * l * B) = 31 * A * (c * k) + 31 * B * (c * l) := by iring
+    rw [e0, ← h1, ← h2]; iring
   rw [e, Nat.add_mul_mod_self_left]
 
 theorem unit41_iff {c ci s t : Nat} (hc : (c * ci) % 41 = 1) (hs : s < 41) (ht : t < 41) :

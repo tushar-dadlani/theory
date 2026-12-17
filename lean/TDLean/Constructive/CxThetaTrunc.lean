@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxThetaCoef
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -82,7 +83,7 @@ theorem tail_exp_mV {x : R} (h0 : R.Le (R.ofQ 0) x) (i : Nat) :
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
-        show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+        show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; push_cast; iring)) ?_
   have B : R.Le (-(R.ofQ 2 * R.ofQ (mq i))) (-(R.ofQ 2 * R.lnat i)) :=
     R.neg_le_neg (R.mul_le_mul_left' (R.ofQ_le (by unfold Q.Le; decide)) hli)
   have C1 : R.Le (-(R.ofQ (mq 26 + invSucc 1) * x)) (R.ofQ 0) :=
@@ -199,7 +200,7 @@ theorem tail_exp_uV {x : R} {i : Nat} (hx : R.Le (R.ofQ (mq (3 + i))) x) (m : Na
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
-        show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+        show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; push_cast; iring)) ?_
   have z0 : ∀ {a : R}, R.Le (R.ofQ 0) a → R.Le (-a) (R.ofQ 0) := fun h =>
     R.le_trans (R.neg_le_neg h) (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const 0)) (e2 := .const 0) fun v => by qr2))
   have A : R.Le (-(R.ofQ 2 * (x + -R.ofQ (mq 3)))) (-(R.ofQ 2 * R.lnat i)) :=
@@ -353,7 +354,7 @@ theorem tail_exp_q {x : R} {q : Q} (hq0 : Q.Le 0 q) (hqx : R.Le (R.ofQ q) x) (i 
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-      push_cast; ring)) ?_
+      push_cast; iring)) ?_
   have z0 : ∀ {a : R}, R.Le (R.ofQ 0) a → R.Le (-a) (R.ofQ 0) := fun h =>
     R.le_trans (R.neg_le_neg h) (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const 0)) (e2 := .const 0) fun v => by qr2))
   have B : R.Le (-(R.ofQ 2 * R.ofQ (mq i))) (-(R.ofQ 2 * R.lnat i)) :=

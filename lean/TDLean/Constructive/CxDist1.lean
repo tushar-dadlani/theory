@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxClassLimit8
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -30,12 +31,12 @@ theorem zi_block (P r : Nat) (hr : r ≤ P) (n : Int) : zi n ≤ zi (((P : Int) 
   have hP : (0 : Int) ≤ (P : Int) := Int.natCast_nonneg P
   rcases a with ⟨h1, h2⟩ | ⟨h1, h2⟩
   · have : (0 : Int) ≤ (P : Int) * n := Int.mul_nonneg hP h1
-    have e : ((P : Int) + 1) * n = (P : Int) * n + n := by ring
+    have e : ((P : Int) + 1) * n = (P : Int) * n + n := by iring
     rcases b with ⟨_, hb⟩ | ⟨_, hb⟩ <;> omega
   · have : (P : Int) * n ≤ -(P : Int) := by
       have := Int.mul_le_mul_of_nonneg_left (show n ≤ -1 by omega) hP
-      rw [show (P : Int) * -1 = -(P : Int) by ring] at this; exact this
-    have e : ((P : Int) + 1) * n = (P : Int) * n + n := by ring
+      rw [show (P : Int) * -1 = -(P : Int) by iring] at this; exact this
+    have e : ((P : Int) + 1) * n = (P : Int) * n + n := by iring
     rcases b with ⟨_, hb⟩ | ⟨_, hb⟩ <;> omega
 
 theorem modP_le (P r : Nat) : r % (P + 1) ≤ P := Nat.le_of_lt_succ (Nat.mod_lt _ (Nat.succ_pos P))
@@ -49,11 +50,11 @@ theorem blk_neg_idx (P k i : Nat) (hi : i < P + 1) :
       Int.negSucc ((P + 1) * k + i) := by
   rw [Nat.mod_eq_of_lt (show P + 1 - 1 - i < P + 1 by omega)]
   have h1 : ((P + 1 - 1 - i : Nat) : Int) = (P : Int) - i := by omega
-  rw [h1, Int.negSucc_eq, Int.negSucc_eq]; push_cast; ring
+  rw [h1, Int.negSucc_eq, Int.negSucc_eq]; push_cast; iring
 
 theorem blk_pos_idx (P k r : Nat) (hr : r < P + 1) :
     ((P : Int) + 1) * ((k : Nat) : Int) + ((r % (P + 1) : Nat) : Int) = (((P + 1) * k + r : Nat) : Int) := by
-  rw [Nat.mod_eq_of_lt hr]; push_cast; ring
+  rw [Nat.mod_eq_of_lt hr]; push_cast; iring
 
 /-- The paired terms of a block, regrouped. -/
 theorem blk_term (h : Int → Cx) (P k : Nat) :
@@ -203,7 +204,7 @@ theorem bzs_sparseN (P : Nat) (c : Int) {g : Int → Cx} {K j K1 j1 : Nat}
 theorem dvI_shift_neg (P : Nat) (x : Int) :
     Eqv (dvI ((P : Int) + 1) (x - ((P : Int) + 1))) (dvI (-((P : Int) + 1)) x) := by
   refine dvI_congr ?_
-  rw [Int.emod_neg, show x - ((P : Int) + 1) = x + ((P : Int) + 1) * (-1) by ring, Int.add_mul_emod_self_left]
+  rw [Int.emod_neg, show x - ((P : Int) + 1) = x + ((P : Int) + 1) * (-1) by iring, Int.add_mul_emod_self_left]
 
 /-- **Sparse reindexing**: `Σ_n g(mn + c) = Σ_z [m ∣ z − c] g(z)` for every integer `m ≠ 0`. -/
 theorem bzs_sparse (m c : Int) (hm : m ≠ 0) {g : Int → Cx} {K j K1 j1 : Nat}
@@ -220,13 +221,13 @@ theorem bzs_sparse (m c : Int) (hm : m ≠ 0) {g : Int → Cx} {K j K1 j1 : Nat}
     have h1 : BZD (fun n => g ((-((P : Int)) - 1) * (-n - 1) + c)) K1 j1 :=
       zd_refl (g := fun n => g ((-((P : Int)) - 1) * n + c)) hg
     have ei : ∀ n, (-((P : Int)) - 1) * (-n - 1) + c = ((P : Int) + 1) * n + (c + ((P : Int) + 1)) := fun n => by
-      ring
+      iring
     have h2 : BZD (fun n => g (((P : Int) + 1) * n + (c + ((P : Int) + 1)))) K1 j1 :=
       zd_of_eqv h1 fun n => geq g (ei n).symm
     have ed : ∀ z, Eqv (dvI ((P : Int) + 1) (z - (c + ((P : Int) + 1))) * g z) (dvI (-((P : Int)) - 1) (z - c) * g z) :=
       fun z => mul_respects (eqv_trans (dvI_congr (by rw [show z - (c + ((P : Int) + 1)) = (z - c) - ((P : Int) + 1) by
-        ring])) (eqv_trans (dvI_shift_neg P (z - c)) (dvI_congr (by rw [show -((P : Int) + 1) = -((P : Int)) - 1 by
-          ring])))) (eqv_refl _)
+        iring])) (eqv_trans (dvI_shift_neg P (z - c)) (dvI_congr (by rw [show -((P : Int) + 1) = -((P : Int)) - 1 by
+          iring])))) (eqv_refl _)
     have h3 : BZD (fun z => dvI ((P : Int) + 1) (z - (c + ((P : Int) + 1))) * g z) K j := zd_of_eqv hI ed
     have s1 : Eqv (bzs _ h1) (bzs _ hg) := bzs_refl (g := fun n => g ((-((P : Int)) - 1) * n + c)) hg h1
     have s2 : Eqv (bzs _ h1) (bzs _ h2) := bzs_congr h1 h2 fun n => geq g (ei n)

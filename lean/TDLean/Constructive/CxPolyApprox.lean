@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxArgSeg
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -95,7 +96,7 @@ theorem eta_k (K : Nat) : Eqv (ofR (R.ofQ (invSucc K)) * ofR (R.ofQ (mq (K + 1))
       (e2 := .const 1) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
           mq, ofInt, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring,
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring,
    RE.eqv [] (e1 := .add (.mul (.const (invSucc K)) (.const 0)) (.mul (.const 0) (.const (mq (K + 1)))))
       (e2 := .const 0) fun v => by qringc⟩
 

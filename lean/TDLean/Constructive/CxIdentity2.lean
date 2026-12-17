@@ -10,6 +10,7 @@
 import TDLean.Constructive.CxIdentity
 import TDLean.Constructive.CxZetaDerivAgree
 import TDLean.Constructive.CxClamp
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,7 +37,7 @@ theorem deriv_resp {E : Cx → Prop} (hEe : ∀ {a b : Cx}, Eqv a b → E a → 
   exact R.le_trans r (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc k + invSucc k))
     (e2 := .add (.const 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
 
 theorem quarter_le_DB (m : Nat) : Q.Le (invSucc (4 * m + 3)) (mq 4 * rho m) := by
   unfold Q.Le rho mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; omega

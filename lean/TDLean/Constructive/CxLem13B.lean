@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLem13A
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -100,9 +101,9 @@ theorem Phi_near (S : Nat → Bool) {L : Nat} (hL : ∀ i, L ≤ i → S i = fal
     (ht : R.Le (R.abs t) (R.ofQ (mq (4 ^ (k + 1))))) :
     R.Le (norm (alSer S (wL m ε T t) (wL_half hε0 hε T t))) (lam S L m * R.ofQ (mq (2 ^ (k + 1) - 1 + 1))) := by
   have h4 : (4 : Nat) ^ (k + 1) = 2 ^ ((2 * k + 1) + 1) := by
-    rw [show (2 * k + 1) + 1 = 2 * (k + 1) by ring, Nat.pow_mul]
+    rw [show (2 * k + 1) + 1 = 2 * (k + 1) by iring, Nat.pow_mul]
   rw [h4] at ht
-  have hF := F_near S hL hε0 hε T (2 * k + 1) (by rw [show 2 * k + 1 + 4 = 2 * k + 5 by ring]; exact hnear) t ht
+  have hF := F_near S hL hε0 hε T (2 * k + 1) (by rw [show 2 * k + 1 + 4 = 2 * k + 5 by iring]; exact hnear) t ht
   refine le_lam_mul (norm_nonneg _) _ (R.le_trans hF (R.le_trans (R.le_of_eqv (R.eqv_trans (ofQ_mulA _ _)
     (R.mul_respects (R.eqv_symm (lam_sq S L m)) (R.eqv_refl _)))) (R.mul_le_mul_left' (R.mul_self_nonneg _) (R.ofQ_le ?_))))
   have hp : 1 ≤ 2 ^ (k + 1) := Nat.one_le_two_pow
@@ -122,7 +123,7 @@ theorem Phi_far (S : Nat → Bool) {L : Nat} (hL : ∀ i, L ≤ i → S i = fals
   refine R.eqv_trans ?_ (R.mul_respects (R.eqv_symm (lam_sq S L m)) (R.eqv_refl _))
   refine R.eqv_trans ?_ (ofQ_mulA _ _)
   refine R.ofQ_eqv ?_
-  unfold Q.Eqv mq ofInt invSucc BS; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc BS; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem negc_le {x : R} {c : Q} (h : R.Le (R.abs x) (R.ofQ c)) : R.Le (R.ofQ (-c)) x := by
   have h1 : R.Le (-x) (R.ofQ c) := R.le_trans (R.le_trans (R.le_abs_self' _) (R.le_of_eqv (R.abs_neg_eqv x))) h

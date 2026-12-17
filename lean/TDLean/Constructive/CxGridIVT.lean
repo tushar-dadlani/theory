@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxStripId
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -25,7 +26,7 @@ def dIvt (e : Q) : (Nat → Q) → Nat → Nat
   | q, N + 1 => if Q.Le (-(e + e)) (q 0) then 0 else dIvt e (fun i => q (i + 1)) N + 1
 
 theorem q3e (e : Q) : Q.Eqv (-(e + e) + (e + e + e)) e := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; first | iring | (push_cast; iring)
 
 /-- **The search succeeds**: values starting `≤ e`, ending `≥ −e`, rising by at most `3e` per step,
 pass through `[−2e, 2e]`. -/
@@ -88,7 +89,7 @@ theorem grid_ivt_e (f : R → R) (g : Nat → Q) (N m : Nat) (ha : R.Le (f (R.of
       (.const (invSucc m))) (.const (invSucc m)))
       (e2 := .const ((f (R.ofQ (g i))).seq m + (invSucc m + invSucc m + invSucc m)))
       fun v => by simp only [RE.ev]; generalize (f (R.ofQ (g i))).seq m = x; generalize invSucc m = u
-                  unfold Q.Eqv; simp only [add_num, add_den]; push_cast; ring
+                  unfold Q.Eqv; simp only [add_num, add_den]; first | iring | (push_cast; iring)
   obtain ⟨hi, lo, up⟩ := dIvt_spec (invSucc m) he N _ h0 hN hst
   refine ⟨hi, ?_⟩
   generalize dIvt (invSucc m) (fun i => (f (R.ofQ (g i))).seq m) N = j at lo up ⊢
@@ -104,10 +105,10 @@ theorem grid_ivt_e (f : R → R) (g : Nat → Q) (N m : Nat) (ha : R.Le (f (R.of
   exact RE.eqv [] (e1 := .neg (.add (.const (-(invSucc m + invSucc m))) (.neg (.const (invSucc m)))))
     (e2 := .const (invSucc m + invSucc m + invSucc m)) fun v => by
       simp only [RE.ev]; generalize invSucc m = u; unfold Q.Eqv; simp only [add_num, add_den, neg_num,
-        neg_den]; push_cast; ring
+        neg_den]; first | iring | (push_cast; iring)
 
 theorem q3k (k : Nat) : Q.Eqv (invSucc (3 * k + 2) + invSucc (3 * k + 2) + invSucc (3 * k + 2)) (invSucc k) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den]; first | iring | (push_cast; iring)
 
 /-- The index found on the grid `g` for precision `1/(k+1)`. -/
 def gIdx (f : R → R) (g : Nat → Q) (N k : Nat) : Nat :=
@@ -136,18 +137,18 @@ def ivtPt (f : R → R) (a b : Q) (L : Nat) (ω : Nat → Nat) (k : Nat) : Q :=
 
 theorem grid_step_eqv (a h : Q) (i : Nat) :
     Q.Eqv (a + mq (i + 1) * h + -(a + mq i * h)) h := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem grid_end_eqv (a b : Q) (M : Nat) : Q.Eqv (a + mq (M + 1) * ((b + -a) * invSucc M)) b := by
   unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem grid_zero_eqv (a b : Q) (M : Nat) : Q.Eqv (a + mq 0 * ((b + -a) * invSucc M)) a := by
   unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem gM_eqv (L w : Nat) : Q.Eqv (mq (L + 1) * invSucc (L * (w + 1) + w)) (invSucc w) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
 
 /-- **Approximate IVT for a uniformly continuous `f` on `[a, b]`**: `f(a) ≤ 0 ≤ f(b)` ⇒ for every
 `k` the rational `t = ivtPt … k ∈ [a, b]` has `|f(t)| ≤ 1/(k+1)`. -/
@@ -161,7 +162,7 @@ theorem uc_ivt (f : R → R) (hfe : ∀ x y, R.Eqv x y → R.Eqv (f x) (f y)) {a
       R.Le (R.abs (f (R.ofQ (ivtPt f a b L ω k)))) (R.ofQ (invSucc k)) := by
   have hba : Q.Le 0 (b + -a) := Q.le_trans (Q.le_of_eqv (show Q.Eqv 0 (a + -a) by
     unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring))
+      show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
     (Q.add_le_add hab (Q.le_refl _))
   unfold ivtPt
   generalize hM : gM L ω k = M
@@ -176,7 +177,7 @@ theorem uc_ivt (f : R → R) (hfe : ∀ x y, R.Eqv x y → R.Eqv (f x) (f y)) {a
       Q.le_of_eqv_of_le (Q.mul_comm _ _) (Q.le_of_le_of_eqv (Q.mul_le_mul_left'
         (Q.mul_nonneg hba (invSucc_nonneg _)) (ofInt_le (Int.ofNat_le.2 hi))) (Q.mul_comm _ _))
     refine ⟨Q.le_trans (Q.le_of_eqv (show Q.Eqv a (a + 0) by unfold Q.Eqv; simp only [add_num, add_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
       (Q.add_le_add (Q.le_refl _) (Q.mul_nonneg (ofInt_nonneg _) (Q.mul_nonneg hba (invSucc_nonneg _)))), ?_⟩
     exact Q.le_trans (Q.add_le_add (Q.le_refl a) hmul) (Q.le_of_eqv (grid_end_eqv a b M))
   have ha' : R.Le (f (R.ofQ (gridQ a b M 0))) (R.ofQ 0) :=

@@ -15,6 +15,7 @@ import TDLean.Constructive.CxZetaSeg100
 import TDLean.Constructive.CxZetaHalf100
 import TDLean.Constructive.CxPhaseHalf100
 import TDLean.Constructive.CxWindLin
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -123,15 +124,15 @@ theorem top_low_all100 {x : R} (h1 : R.Le (R.ofQ r100.x1) x) (h2 : R.Le x (R.ofQ
   have hlt : Q.Lt ((invSucc 3 + -invSucc (2 * w + 1)) + (invSucc (4 * w + 4) + invSucc (4 * w + 4))) (invSucc 3) :=
     Q.lt_of_lt_of_le (Q.add_lt_add_of_lt_of_le (two_invSucc_lt w) (Q.le_refl (invSucc 3 + -invSucc (2 * w + 1))) |>
       fun h => Q.lt_of_le_of_lt (Q.le_of_eqv_of_le (by
-        unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring) (Q.le_refl _)) h)
-      (Q.le_of_eqv_of_le (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring :
+        unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring) (Q.le_refl _)) h)
+      (Q.le_of_eqv_of_le (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring :
         Q.Eqv (invSucc 3) (invSucc (2 * w + 1) + (invSucc 3 + -invSucc (2 * w + 1)))) (Q.le_refl _))
   rcases (ltQ (a := invSucc 3 + -invSucc (2 * w + 1)) (b := invSucc 3) (4 * w + 4) hlt).cotrans x with hA | hB
   · -- `x > 1/4 − δ`: compare with `x' = clamp x ∈ [1/4, 1]`, `|x − x'| ≤ 2δ = 1/(w+1)`
     have hx' : R.Eqv (R.clampQ (invSucc 3) r100.x2 x) (R.clampLo (invSucc 3) x) := R.clampLo_respects (R.clampHi_eqv h2)
     have hxd : R.Le (R.ofQ (invSucc 3)) (x + R.ofQ (invSucc (2 * w + 1))) :=
       R.le_trans (R.le_of_eqv (R.eqv_trans (R.ofQ_eqv (by
-        unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring :
+        unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring :
         Q.Eqv (invSucc 3) ((invSucc 3 + -invSucc (2 * w + 1)) + invSucc (2 * w + 1)))) (R.eqv_symm R.ofQ_add)))
         (R.add_le_add (R.le_of_lt hA) (R.le_refl _))
     have hcl := R.clamp_eqv hxd
@@ -158,14 +159,14 @@ theorem top_low_all100 {x : R} (h1 : R.Le (R.ofQ r100.x1) x) (h2 : R.Le x (R.ofQ
         (e1 := .add (.var 0) (.neg (.var 0))) (e2 := .const 0) fun v => by qringc)) (R.eqv_trans (R.abs_ofQ_eqv _)
         (R.ofQ_eqv (by decide : Q.Eqv (Q.abs 0) 0)))))) (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by
           unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-          push_cast; ring : Q.Eqv (invSucc w + 0) (invSucc w)))))
+          push_cast; iring : Q.Eqv (invSucc w + 0) (invSucc w)))))
     have hU := hw _ _ (ball51 h1 h2) (ball51 (R.le_trans (R.ofQ_le (by decide)) (R.clampQ_lo _ _ x))
       (R.clampQ_hi (by decide) x)) hnear
     -- `|ξ(x')| ≤ |ξ(x)| + |ξ(x) − ξ(x')|`
     refine R.le_trans hz' (R.le_trans (R.le_of_eqv (norm_respects (subback_alg _ (Xi ⟨x, R.ofQ r100.y2⟩))))
       (R.le_trans (norm_add_le _ _) (R.add_le_add (R.le_refl _) (R.le_trans (R.le_of_eqv (norm_sub_comm _ _))
         (R.le_trans hU (R.ofQ_le (Q.le_of_eqv_of_le (by
-          unfold Q.Eqv ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring :
+          unfold Q.Eqv ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring :
           Q.Eqv (ofInt 1 * invSucc n) (invSucc n)) (Q.le_refl _))))))))
   · -- `x < 1/4`: reflect to `½ − x ∈ [1/4, 1]`
     have h1' : R.Le (R.ofQ (invSucc 3)) (R.ofQ (invSucc 1) + -x) :=

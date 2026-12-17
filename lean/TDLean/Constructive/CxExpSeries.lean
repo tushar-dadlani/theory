@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSeriesDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,7 +30,7 @@ theorem one_mul_eqv (c : Cx) : Eqv (ofR (R.ofQ 1) * c) c :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [c.re, c.im]
     (e1 := (.add (.mul (.const 1) (.var 1)) (.mul (.const 0) (.var 0))))
     (e2 := (.var 1))
@@ -37,7 +38,7 @@ theorem one_mul_eqv (c : Cx) : Eqv (ofR (R.ofQ 1) * c) c :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem zero_mul_eqv (c : Cx) : Eqv (ofR (R.ofQ 0) * c) (ofR (R.ofQ 0)) :=
   ⟨RE.eqv [c.re, c.im]
@@ -47,7 +48,7 @@ theorem zero_mul_eqv (c : Cx) : Eqv (ofR (R.ofQ 0) * c) (ofR (R.ofQ 0)) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [c.re, c.im]
     (e1 := (.add (.mul (.const 0) (.var 1)) (.mul (.const 0) (.var 0))))
     (e2 := (.const 0))
@@ -55,7 +56,7 @@ theorem zero_mul_eqv (c : Cx) : Eqv (ofR (R.ofQ 0) * c) (ofR (R.ofQ 0)) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem line_alg (X H c : Cx) : Eqv ((X + H) * c) (X * c + H * c) :=
   ⟨RE.eqv [X.re, X.im, H.re, H.im, c.re, c.im]
@@ -86,7 +87,7 @@ theorem norm_ofR_le_one {x : R} (hx : R.Le (R.abs x) (R.ofQ (mq 1))) {c : Cx} {M
     (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq M)) (.const (mq 1))) (e2 := .const (mq M))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-          Int.natCast_mul]; push_cast; ring)))
+          Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 /-- The remainder of `F` along the line `t ↦ t c`, for `F' = 0`. -/
 theorem along_zero {F : Cx → Cx} {M : Nat} {ω : Nat → Nat}
@@ -121,7 +122,7 @@ theorem ofR_zero_mul_re (w : Cx) (h : R) :
     (.neg (.mul (.const 0) (.var 1))))) (e2 := .neg (.mul (.const 0) (.var 2))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring
+        show (0 : Q).den = 1 from rfl]; iring
 
 theorem ofR_zero_mul_im (w : Cx) (h : R) :
     R.Eqv (-((ofR (R.ofQ 0) * w).im)) (-(R.ofQ 0 * h)) :=
@@ -129,7 +130,7 @@ theorem ofR_zero_mul_im (w : Cx) (h : R) :
     (.mul (.const 0) (.var 0)))) (e2 := .neg (.mul (.const 0) (.var 2))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring
+        show (0 : Q).den = 1 from rfl]; iring
 
 theorem line_re_deriv {F : Cx → Cx} {M : Nat} {ω : Nat → Nat}
     (hD : HasDerivOn F (fun _ => ofR (R.ofQ 0)) M ω) (hF : ∀ {u v : Cx}, Eqv u v → Eqv (F u) (F v))
@@ -184,7 +185,7 @@ theorem mul_one_eqv (X : Cx) : Eqv (X * ofR (R.ofQ 1)) X :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [X.re, X.im]
     (e1 := (.add (.mul (.var 0) (.const 0)) (.mul (.var 1) (.const 1))))
     (e2 := (.var 1))
@@ -192,7 +193,7 @@ theorem mul_one_eqv (X : Cx) : Eqv (X * ofR (R.ofQ 1)) X :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem mul_zero_eqv (X : Cx) : Eqv (X * ofR (R.ofQ 0)) (ofR (R.ofQ 0)) :=
   ⟨RE.eqv [X.re, X.im]
@@ -202,7 +203,7 @@ theorem mul_zero_eqv (X : Cx) : Eqv (X * ofR (R.ofQ 0)) (ofR (R.ofQ 0)) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [X.re, X.im]
     (e1 := (.add (.mul (.var 0) (.const 0)) (.mul (.var 1) (.const 0))))
     (e2 := (.const 0))
@@ -210,7 +211,7 @@ theorem mul_zero_eqv (X : Cx) : Eqv (X * ofR (R.ofQ 0)) (ofR (R.ofQ 0)) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem add_zero_term (X Y P : Cx) : Eqv (X + Y * (P * ofR (R.ofQ 0))) X :=
   ⟨RE.eqv [X.re, X.im, Y.re, Y.im, P.re, P.im]
@@ -222,7 +223,7 @@ theorem add_zero_term (X Y P : Cx) : Eqv (X + Y * (P * ofR (R.ofQ 0))) X :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [X.re, X.im, Y.re, Y.im, P.re, P.im]
     (e1 := (.add (.var 1) (.add (.mul (.var 2) (.add (.mul (.var 4) (.const 0)) (.mul (.var 5)
       (.const 0)))) (.mul (.var 3) (.add (.mul (.var 4) (.const 0)) (.neg (.mul (.var 5) (.const
@@ -232,7 +233,7 @@ theorem add_zero_term (X Y P : Cx) : Eqv (X + Y * (P * ofR (R.ofQ 0))) X :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem sub_back (s w : Cx) : Eqv w (s + -(s + -w)) :=
   ⟨RE.eqv [s.re, s.im, w.re, w.im]
@@ -253,7 +254,7 @@ theorem add_mone_mul (c : Cx) : Eqv (c + (-ofR (R.ofQ 1)) * c) (ofR (R.ofQ 0)) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [c.re, c.im]
     (e1 := (.add (.var 1) (.add (.mul (.neg (.const 1)) (.var 1)) (.mul (.neg (.const 0)) (.var
       0)))))
@@ -262,7 +263,7 @@ theorem add_mone_mul (c : Cx) : Eqv (c + (-ofR (R.ofQ 1)) * c) (ofR (R.ofQ 0)) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem rearr (X f e : Cx) : Eqv (X * (f * e)) (f * (X * e)) :=
   ⟨RE.eqv [X.re, X.im, f.re, f.im, e.re, e.im]
@@ -292,7 +293,7 @@ theorem prod_zero (f e : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [f.re, f.im, e.re, e.im]
     (e1 := (.add (.add (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2))) (.add (.mul (.var 0)
       (.add (.mul (.var 2) (.add (.mul (.neg (.const 1)) (.const 0)) (.mul (.neg (.const 0))
@@ -305,7 +306,7 @@ theorem prod_zero (f e : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-! ## Limits of constant sequences, coefficients, bounds -/
 
@@ -320,7 +321,7 @@ theorem CauchySeq.lim_const (s : CauchySeq) {w : Cx} (h : ∀ i, Eqv (s.zs i) w)
     (e2 := .add (.const 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
         invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 theorem psumN_coeff {a b : Nat → Cx} (h : ∀ n, Eqv (a n) (b n)) (z : Cx) :
     ∀ N, Eqv (psumN a z N) (psumN b z N)
@@ -353,7 +354,7 @@ theorem psumN_norm {a : Nat → Cx} {B M : Nat} (hA : ExpCoeffs a B) {z : Cx}
           simp only [RE.ev, tay]
           generalize tay (mq M) N = T
           generalize tm (mq M) (N + 1) = t
-          unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; ring)))
+          unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; iring)))
 
 /-- **`‖Σ aₙ zⁿ‖ ≤ B C + 2`** for `‖z‖ ≤ M`, `C = Cbd M`. -/
 theorem psum_norm {a : Nat → Cx} {B M : Nat} (hA : ExpCoeffs a B) {z : Cx}
@@ -369,7 +370,7 @@ theorem psum_norm {a : Nat → Cx} {B M : Nat} (hA : ExpCoeffs a B) {z : Cx}
   exact RE.eqv [] (e1 := .add (.const (mq B * ofInt (Cbd M : Int)))
     (.const (invSucc 0 + invSucc 0))) (e2 := .const (mq (B * Cbd M + 2))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem norm_mul_le_one {u w : Cx} {B : Nat} (hu : R.Le (norm u) (R.ofQ (mq B)))
     (hw : R.Le (norm w) (R.ofQ (mq 1))) : R.Le (norm (u * w)) (R.ofQ (mq B)) :=
@@ -377,7 +378,7 @@ theorem norm_mul_le_one {u w : Cx} {B : Nat} (hu : R.Le (norm u) (R.ofQ (mq B)))
     (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq B)) (.const (mq 1))) (e2 := .const (mq B))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-          Int.natCast_mul]; push_cast; ring)))
+          Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 theorem norm_one_le : R.Le (norm (ofR (R.ofQ 1))) (R.ofQ (mq 1)) :=
   R.le_of_eqv_of_le norm_ofR_one (R.ofQ_le (by unfold Q.Le; decide))
@@ -394,7 +395,7 @@ theorem ecoef_exp : ExpCoeffs ecoef 1 := fun n =>
   R.le_of_eqv_of_le (norm_ofR _) (R.abs_ofQ_le (Q.le_of_eqv (Q.eqv_trans
     (Q.abs_of_nonneg (tm_nonneg 1 n)) (by
       generalize tm (mq 1) n = T
-      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring))))
+      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)))))
 
 /-- **`(n+1)/(n+1)! = 1/n!`.** -/
 theorem ecoef_d (n : Nat) : Eqv (dCoeffs ecoef n) (ecoef n) :=
@@ -404,14 +405,14 @@ theorem ecoef_d (n : Nat) : Eqv (dCoeffs ecoef n) (ecoef n) :=
       generalize tm (mq 1) n = T
       unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
         invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring,
+        show (0 : Q).den = 1 from rfl]; push_cast; iring,
     RE.eqv [] (e1 := .add (.mul (.const (ofInt ((n + 1 : Nat) : Int))) (.const 0))
       (.mul (.const 0) (.const (tm (mq 1) (n + 1))))) (e2 := .const 0) fun v => by
       simp only [RE.ev]
       generalize tm (mq 1) (n + 1) = T
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
         Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+        show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 /-- **`Σ zⁿ/n!`**, on all of `ℂ`. -/
 def expS (z : Cx) : Cx := psum ecoef 1 ecoef_exp z
@@ -439,7 +440,7 @@ theorem norm_mone_mul {M : Nat} {z : Cx} (hz : R.Le (norm z) (R.ofQ (mq M))) :
     (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq 1)) (.const (mq M))) (e2 := .const (mq M))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-          Int.natCast_mul]; push_cast; ring)))
+          Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 /-- **`(Σ zⁿ/n!) · exp (−z)` has derivative `0`.** -/
 theorem expS_mul_hasDeriv_zero {M : Nat} (hM : 1 ≤ M) :
@@ -451,7 +452,7 @@ theorem expS_mul_hasDeriv_zero {M : Nat} (hM : 1 ≤ M) :
     R.le_mq_up (expS_norm (R.le_trans (norm_add_le z h) (R.le_of_le_of_eqv (R.add_le_add hz hh)
       (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by
         unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, Int.natCast_mul]; push_cast
-        ring)))))) (Nat.le_add_right _ _)
+        iring)))))) (Nat.le_add_right _ _)
   have hE1 : ∀ z, R.Le (norm z) (R.ofQ (mq M)) →
       R.Le (norm (exp ((-ofR (R.ofQ 1)) * z))) (R.ofQ (mq (cxB M))) := fun z hz =>
     norm_exp_le (norm_mone_mul hz)

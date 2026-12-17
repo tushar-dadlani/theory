@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxGaussSum
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -53,12 +54,12 @@ theorem esum_le_const {g : Nat → Cx} {c : Q} : ∀ n, (∀ i, i < n → R.Le (
   | 0, _ => R.le_trans norm_zero_le' (R.le_of_eqv (RE.eqv [] (e1 := .const 0) (e2 := .const (mq 0 * c))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring))
   | n + 1, h => R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (esum_le_const n fun i hi => h i (by omega))
       (h n (by omega))) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq n * c)) (.const c))
         (e2 := .const (mq (n + 1) * c)) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]
-          push_cast; ring)))
+          push_cast; iring)))
 
 theorem rgp_alg (Sn SL T X : Cx) : Eqv (Sn + -X) (-(SL + -Sn) + ((SL + -T) + (T + -X))) :=
   ⟨RE.eqv [Sn.re, SL.re, T.re, X.re] (e1 := .add (.var 0) (.neg (.var 3)))
@@ -98,7 +99,7 @@ theorem dLim_regroup {f : Nat → Cx} {K j : Nat} (hf : DBound f K j) (P : Nat) 
     (e2 := .const (ofInt ((1 + 2 * (P + 1) : Nat) : Int) * invSucc k)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl, Int.natCast_add, Int.natCast_mul]; push_cast; ring
+        show (0 : Q).den = 1 from rfl, Int.natCast_add, Int.natCast_mul]; push_cast; iring
 
 end Cx
 

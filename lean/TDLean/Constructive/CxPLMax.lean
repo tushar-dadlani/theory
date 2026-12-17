@@ -18,6 +18,7 @@ clamp), and `F` is uniformly continuous there (`ucs_of_deriv`).
 Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxCauchyEst
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,7 +33,7 @@ namespace Cx
 theorem plGapQ (a : Q) (g : Nat) :
     Q.Eqv ((a + invSucc (4 * g + 3)) + invSucc (2 * g + 1)) ((a + invSucc g) + -invSucc (4 * g + 3)) := by
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, invSucc, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 /-- A strict inequality between reals has a rational gap `1/(j+1)`. -/
 theorem plGap {x y : R} (h : R.Lt x y) : ∃ j : Nat, R.Le (x + R.ofQ (invSucc j)) y := by
@@ -86,7 +87,7 @@ theorem plRootQ (j K B : Nat) (t : Q) :
     Q.Eqv (mq K * (t * mq B) + -(mq (j * (K * B + 1) + K * B + 1) * (invSucc j * t))) (0 + -t) := by
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc,
     Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 /-- **A comparison of powers gives a comparison of bases**: if `xⁿ ≤ c · Yⁿ` for every `n ≥ 1`, with `Y ≥ 0`
 and `c` any real, then `x ≤ Y`. -/
@@ -385,7 +386,7 @@ theorem plNsqLip {a b : Cx} {B : Nat} (ha : R.Le (norm a) (R.ofQ (mq B))) (hb : 
       R.Le (R.abs (u + w)) (R.ofQ (mq (2 * B))) := fun hu hw =>
     R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add hu hw)
       (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by
-        unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring)))))
+        unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring)))))
   have hre : R.Le (R.abs ((a.re + -b.re) * (a.re + b.re))) (R.ofQ (mq (2 * B)) * R.abs (a.re + -b.re)) :=
     R.le_of_eqv_of_le (R.abs_respects (R.mul_comm _ _))
       (R.abs_mul_le_of (ofInt_nonneg (2 * B))

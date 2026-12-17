@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxThetaModel
 import TDLean.Constructive.CxPolyQ
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

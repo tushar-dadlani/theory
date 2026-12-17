@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxIntervalInt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -47,7 +48,7 @@ theorem R.pt_mem {a b : Q} (hab : Q.Le a b) {N i : Nat} (hi : i ≤ N) :
       (b + -a) * (ofInt ((d + 1 : Nat) : Int) * invSucc (i + d))) b := by
     unfold R.pt R.step
     unfold Q.Eqv; simp only [Q.sub_def', add_num, add_den, mul_num, mul_den, neg_num, neg_den,
-      ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+      ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
   exact Q.le_of_le_of_eqv (Q.le_add_of_nonneg_right (Q.mul_nonneg (Q.sub_nonneg' hab)
     (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)))) e
 
@@ -117,7 +118,7 @@ theorem mulcI_alg (a b : Cx) : Eqv (a * cI + -(b * cI)) ((a + -b) * cI) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring,
+        show (0 : Q).den = 1 from rfl]; push_cast; iring,
   RE.eqv [a.re, a.im, b.re, b.im]
     (e1 := (.add (.add (.mul (.var 0) (.const 1)) (.mul (.var 1) (.const 0))) (.neg (.add (.mul
       (.var 2) (.const 1)) (.mul (.var 3) (.const 0))))))
@@ -127,7 +128,7 @@ theorem mulcI_alg (a b : Cx) : Eqv (a * cI + -(b * cI)) ((a + -b) * cI) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+        show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 theorem distrcI_alg (a b : Cx) : Eqv ((a + b) * cI) (a * cI + b * cI) :=
   ⟨RE.eqv [a.re, a.im, b.re, b.im]
@@ -139,7 +140,7 @@ theorem distrcI_alg (a b : Cx) : Eqv ((a + b) * cI) (a * cI + b * cI) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring,
+        show (0 : Q).den = 1 from rfl]; push_cast; iring,
   RE.eqv [a.re, a.im, b.re, b.im]
     (e1 := (.add (.mul (.add (.var 0) (.var 2)) (.const 1)) (.mul (.add (.var 1) (.var 3)) (.const
       0))))
@@ -149,7 +150,7 @@ theorem distrcI_alg (a b : Cx) : Eqv ((a + b) * cI) (a * cI + b * cI) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+        show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 theorem negcI_alg (a : Cx) : Eqv (-a * cI) (-(a * cI)) :=
   ⟨RE.eqv [a.re, a.im]
@@ -159,7 +160,7 @@ theorem negcI_alg (a : Cx) : Eqv (-a * cI) (-(a * cI)) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring,
+        show (0 : Q).den = 1 from rfl]; push_cast; iring,
   RE.eqv [a.re, a.im]
     (e1 := (.add (.mul (.neg (.var 0)) (.const 1)) (.mul (.neg (.var 1)) (.const 0))))
     (e2 := (.neg (.add (.mul (.var 0) (.const 1)) (.mul (.var 1) (.const 0)))))
@@ -167,7 +168,7 @@ theorem negcI_alg (a : Cx) : Eqv (-a * cI) (-(a * cI)) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+        show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 /-! ## Rectangles -/
 
@@ -211,7 +212,7 @@ theorem abs_self_sub (y : Q) : R.Eqv (R.abs (R.ofQ y + -R.ofQ y)) (R.ofQ 0) :=
   R.eqv_trans (R.abs_respects (RE.eqv [] (e1 := .add (.const y) (.neg (.const y)))
     (e2 := .const 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring))
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring))
     (R.abs_of_nonneg (R.le_refl _))
 
 theorem norm_hp_sub (y a b : Q) (t t' : R) :
@@ -568,7 +569,7 @@ theorem poly_alg (α β c0 z H : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring,
+        show (0 : Q).den = 1 from rfl]; push_cast; iring,
   RE.eqv [α.re, α.im, β.re, β.im, c0.re, c0.im, z.re, z.im, H.re, H.im]
     (e1 := (.add (.add (.add (.add (.mul (.var 0) (.add (.add (.var 7) (.var 9)) (.neg (.var 5))))
       (.mul (.var 1) (.add (.add (.var 6) (.var 8)) (.neg (.var 4))))) (.add (.mul (.add (.mul
@@ -605,7 +606,7 @@ theorem poly_alg (α β c0 z H : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+        show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 theorem norm_hlf_le : R.Le (norm hlf) (R.ofQ 1) :=
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .add (.abs (.const (invSucc 1))) (.abs (.const 0)))
@@ -637,13 +638,13 @@ theorem hasDerivRM_of_quad {G g : R → Cx} {B M : Nat}
     fun v => by
       simp only [RE.ev]; generalize v 0 = x
       unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-      push_cast; ring))
+      first | iring | (push_cast; iring)))
     (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))) ha)
 
 theorem hsh_h (t h : R) (y : Q) : Eqv (⟨t + h, R.ofQ y⟩ : Cx) (⟨t, R.ofQ y⟩ + ofR h) :=
   ⟨R.eqv_refl _, RE.eqv [] (e1 := .const y) (e2 := .add (.const y) (.const 0)) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring⟩
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem hsh_v (x : Q) (t h : R) : Eqv (⟨R.ofQ x, t + h⟩ : Cx) (⟨R.ofQ x, t⟩ + cI * ofR h) :=
   ⟨RE.eqv [h] (e1 := .const x)
@@ -737,7 +738,7 @@ theorem corner_alg (P11 P21 P22 P12 : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring,
+        show (0 : Q).den = 1 from rfl]; push_cast; iring,
   RE.eqv [P11.re, P11.im, P21.re, P21.im, P22.re, P22.im, P12.re, P12.im]
     (e1 := (.add (.add (.add (.add (.var 3) (.neg (.var 1))) (.add (.var 5) (.neg (.var 3))))
       (.neg (.add (.var 5) (.neg (.var 7))))) (.neg (.add (.var 7) (.neg (.var 1))))))
@@ -746,7 +747,7 @@ theorem corner_alg (P11 P21 P22 P12 : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+        show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 /-- **Affine functions integrate to `0`** over the boundary of a rectangle. -/
 theorem rint_aff (α β c0 : Cx) {r : Rct} {ω : Nat → Nat} (hF : UCS r.In (aff α β c0) ω)

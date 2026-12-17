@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPoisson2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -82,7 +83,7 @@ theorem fejer_unique : Eqv (H (R.ofQ 0)) (ofR (R.ofQ 0)) := by
   generalize norm (H (R.ofQ 0)) = x at hz ⊢
   have qf : Q.Le (mq (2 * Cf)) (mq ((2 * Cf + 1) * (k + 1)) * invSucc k) := by
     refine Q.le_trans (ofInt_le (Int.ofNat_le.2 (Nat.le_succ _))) (Q.le_of_eqv ?_)
-    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)
   have hpos : 1 ≤ (2 * Cf + 1) * (k + 1) := Nat.one_le_iff_ne_zero.2 (Nat.mul_ne_zero
     (by omega) (by omega))
   generalize (2 * Cf + 1) * (k + 1) = M at hz qf hpos
@@ -94,17 +95,17 @@ theorem fejer_unique : Eqv (H (R.ofQ 0)) (ofR (R.ofQ 0)) := by
         (.const (mq (2 * Cf)))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
           simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-          push_cast; ring)) (R.le_trans (R.add_le_add (R.le_refl _) (R.ofQ_le qf)) (R.le_of_eqv
+          first | iring | (push_cast; iring))) (R.le_trans (R.add_le_add (R.le_refl _) (R.ofQ_le qf)) (R.le_of_eqv
             (RE.eqv [] (e1 := .add (.mul (.const (mq 2)) (.mul (.const (invSucc k)) (.const (mq M))))
               (.const (mq M * invSucc k)))
               (e2 := .mul (.const (mq M)) (.const (ofInt ((3 : Nat) : Int) * invSucc k)))
               fun v => by
                 simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-                simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)))
+                simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring))))
   obtain ⟨M', rfl⟩ : ∃ M', M = M' + 1 := ⟨M - 1, by omega⟩
   have e1 : Q.Eqv (invSucc M' * mq (M' + 1)) 1 := by
     unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   have cancel : ∀ X : R, R.Eqv (R.ofQ (invSucc M') * (R.ofQ (mq (M' + 1)) * X)) X := fun X =>
     R.eqv_trans (RE.eqv [X] (e1 := .mul (.const (invSucc M')) (.mul (.const (mq (M' + 1))) (.var 0)))
       (e2 := .mul (.const (invSucc M' * mq (M' + 1))) (.var 0)) fun v => by qring)

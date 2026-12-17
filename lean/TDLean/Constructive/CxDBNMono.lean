@@ -23,6 +23,7 @@ import TDLean.Constructive.CxDBNPar
 import TDLean.Constructive.CxZetaSeg
 import TDLean.Constructive.CxLipQ
 import TDLean.Constructive.ArcSin
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -98,7 +99,7 @@ theorem dbe_wbd {t : R} {T : Nat} (h1 : R.Le (norm (ofR t)) (R.ofQ (mq T))) : WB
   refine R.le_trans (norm_mul_le _ _) (R.le_trans (prod_hi (R.le_of_eqv (norm_ofRq (tm_nonneg 1 k)))
     (dbd_pow_bd h1 k) (norm_nonneg _) (norm_nonneg _)) (R.le_of_eqv (R.ofQ_eqv ?_)))
   generalize tm (mq 1) k = a
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; iring
 
 theorem dbe_qpw (T m : Nat) : Q.Eqv (Cx.qpw (mq T) m) (mq (T ^ m)) := by
   rw [qpw_cx, dbd_qpw]; exact jg_pq_nat T m
@@ -136,11 +137,11 @@ theorem dbe_w_close {t t' : R} {T e : Nat} (hT : 1 ≤ T) (ht : R.Le (norm (ofR 
     have hq := Q.le_trans (Q.le_of_eqv (Q.mul_respects (Q.eqv_refl _) (dbe_qpw T m))) (Q.le_refl (mq (m + 1) * mq (T ^ m)))
     generalize tm (mq 1) (m + 1) = a at htm hR0 ⊢
     have e1 : Q.Eqv (a * (mq (m + 1) * invSucc e * Cx.qpw (mq T) m)) ((invSucc e * a) * (mq (m + 1) * Cx.qpw (mq T) m)) := by
-      generalize Cx.qpw (mq T) m = P; unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+      generalize Cx.qpw (mq T) m = P; unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
     have e2 : Q.Eqv (mq (m + 1) * mq (T ^ m)) (mq ((m + 1) * T ^ m)) := by
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
     have e3 : Q.Eqv ((invSucc e * a) * mq ((2 * T) ^ (m + 1))) (invSucc e * (mq ((2 * T) ^ (m + 1)) * a)) := by
-      unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
     have h0 : Q.Le 0 (invSucc e * a) := Q.mul_nonneg (invSucc_nonneg e) htm
     refine Q.le_trans (Q.le_of_eqv e1) (Q.le_trans (Q.mul_le_mul_left' h0 (Q.le_trans hq (Q.le_trans (Q.le_of_eqv e2)
       (jg_mq_nat_le hn)))) (Q.le_of_eqv e3))
@@ -176,7 +177,7 @@ theorem dbe_shift (t : R) (j : Nat) (x : Cx) :
 /-! ## The flowed models -/
 
 theorem dbe_q3 (j S : Nat) : Q.Eqv (invSucc j + (invSucc j + invSucc j * mq S)) (invSucc j * mq (S + 2)) := by
-  unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- One point: model error, cosine-flow error and the `t`-shift add up. -/
 theorem dbe_point {t t' l : R} {n j ρ S : Nat} {κ : Cx} {V : List Cx} (hl0 : R.Le (R.ofQ 0) l)
@@ -211,9 +212,9 @@ theorem dbe_strip_q (j : Nat) :
   push_cast
   have hj : (0 : Int) ≤ j := Int.natCast_nonneg j
   have hjj : (0 : Int) ≤ j * j := Int.mul_nonneg hj hj
-  calc _ = 8 * ((j : Int) * j * j) + 32 * (j * j) + 42 * j + 18 := by ring
+  calc _ = 8 * ((j : Int) * j * j) + 32 * (j * j) + 42 * j + 18 := by iring
     _ ≤ 8 * ((j : Int) * j * j) + 40 * (j * j) + 56 * j + 24 := by omega
-    _ = _ := by ring
+    _ = _ := by iring
 
 /-- **The flowed models are monotone and approximate `H_t` at `z` and `z'`.** -/
 theorem dbe_approx {t : R} (ht : R.Le (R.ofQ (invSucc 1)) t) {z z' : Cx} (hre : R.Eqv z'.re z.re)
@@ -303,7 +304,7 @@ theorem dbn_mono {t : R} (ht : R.Le (R.ofQ (invSucc 1)) t) : HMono t := by
   refine R.le_trans hf (R.add_le_add (R.le_refl _) ?_)
   have hηA : R.Le (R.ofQ (invSucc j * mq A)) (R.ofQ (mq A)) := by
     refine R.ofQ_le (Q.le_trans (Q.mul_le_mul (invSucc_nonneg j) (invSucc_le_one j) (ofInt_nonneg A) (Q.le_refl _)) (Q.le_of_eqv ?_))
-    unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
   refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le hη) (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg 2))
     (R.add_le_add (R.le_refl _) hηA))) (R.le_of_eqv ?_)
   exact RE.eqv [] (e1 := .mul (.const (invSucc j * mq A)) (.mul (.const (mq 2)) (.add (.mul (.const (mq 2)) (.const (mq B)))

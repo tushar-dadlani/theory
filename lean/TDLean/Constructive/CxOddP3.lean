@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.CxOddP2
 import TDLean.Constructive.CxCE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -68,7 +69,7 @@ theorem gb_lo (i : Nat) : Q.Le (invSucc p' * mq (i + 1)) (gb p' q (i + 1)) := by
   unfold gb qr Q.Le mq ofInt
   simp only [mul_num, mul_den, show (invSucc p').num = 1 from rfl, show (invSucc p').den = p' + 1 from rfl]
   push_cast
-  exact le_of_le_of_eq (le_of_eq_of_le (by ring) h) (by ring)
+  exact le_of_le_of_eq (le_of_eq_of_le (by iring) h) (by iring)
 
 theorem gb_hi (i : Nat) : Q.Le (mq 9 * mq (i + 1)) (mq (9 * (p' + 1)) * gb p' q (i + 1)) := by
   have h : ((i : Int) + 1) * ((p' : Int) + 1) * 1 ≤ ((i : Int) + 1) * ((p' : Int) + 1) * ((q : Int) + 1) :=
@@ -76,7 +77,7 @@ theorem gb_hi (i : Nat) : Q.Le (mq 9 * mq (i + 1)) (mq (9 * (p' + 1)) * gb p' q 
   unfold gb qr Q.Le mq ofInt
   simp only [mul_num, mul_den, show (invSucc p').num = 1 from rfl, show (invSucc p').den = p' + 1 from rfl]
   push_cast
-  exact le_of_le_of_eq (le_of_eq_of_le (by ring) (Int.mul_le_mul_of_nonneg_left h (by decide : (0 : Int) ≤ 9))) (by ring)
+  exact le_of_le_of_eq (le_of_eq_of_le (by iring) (Int.mul_le_mul_of_nonneg_left h (by decide : (0 : Int) ≤ 9))) (by iring)
 
 theorem bI_nonneg (i : Nat) : R.Le (R.ofQ 0) (bIo p' q i) :=
   R.ofQ_le (Q.le_trans (Q.mul_nonneg (invSucc_nonneg _) (ofInt_nonneg _)) (gb_lo p' q i))
@@ -102,7 +103,7 @@ theorem coreG (i : Nat) :
     (e2 := .mul (.const (mq (kCo p' q))) (.var 0)) fun v => by
       simp only [RE.ev]; unfold kCo
       generalize eB (4 * (p' + 1) * (((q + 1) * (9 * (p' + 1) + 1)) * ((q + 1) * (9 * (p' + 1) + 1)))) = E
-      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring
 
 /-! ## The derivative series -/
 
@@ -141,7 +142,7 @@ theorem twd1_bd (α : R) (i : Nat) : R.Le (norm (twd1 p' q α i)) (R.ofQ (mq (32
   exact RE.eqv [r2 i] (e1 := .mul (.const (mq 32)) (.mul (.const (mq (kCo p' q))) (.var 0)))
     (e2 := .mul (.const (mq (32 * kCo p' q))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize kCo p' q = K; unfold Q.Eqv
-      simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring
 
 theorem twd1_dbound (α : R) : DBound (twd1 p' q α) (32 * kCo p' q) 0 := fun i => twd1_bd p' q α i
 
@@ -254,7 +255,7 @@ theorem twd_rem {α α' h : R} (hα : R.Eqv α' (α + h)) (hh : R.Le (R.abs h) (
     (e1 := .mul (.mul (.var 0) (.const (mq 256))) (.mul (.const (mq 2)) (.mul (.const (mq (kCo p' q))) (.var 1))))
     (e2 := .mul (.mul (.var 0) (.const (mq (512 * kCo p' q)))) (.var 1)) fun v => by
       simp only [RE.ev]; generalize kCo p' q = K; unfold Q.Eqv
-      simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring
 
 theorem twW_alg (A B T : Cx) : Eqv ((ofR (R.ofQ 1) + A) + -(ofR (R.ofQ 1) + B) + -T) (A + -B + -T) :=
   CE.eqv [A, B, T] (e1 := .add (.add (.add (.const 1) (.var 0)) (.neg (.add (.const 1) (.var 1)))) (.neg (.var 2)))

@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxCauchy
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -54,7 +55,7 @@ theorem tau_succ (i N : Nat) :
   RE.eqv [] (e1 := .const (mq (i + 1) * invSucc N))
     (e2 := .add (.const (mq i * invSucc N)) (.const (invSucc N))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem tau_zero (N : Nat) : R.Eqv (R.ofQ (mq 0 * invSucc N)) (R.ofQ 0) :=
   RE.eqv [] (e1 := .const (mq 0 * invSucc N)) (e2 := .const 0) fun v => by qr2
@@ -63,7 +64,7 @@ theorem tau_one (N : Nat) : R.Eqv (R.ofQ (mq (N + 1) * invSucc N)) (R.ofQ 1) :=
   RE.eqv [] (e1 := .const (mq (N + 1) * invSucc N)) (e2 := .const 1) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
       Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast
-    ring
+    iring
 
 /-! ## `φ(0) = 0` and `φ(1) = ∮ (F(w) − F(z))/(w − z) dw` -/
 
@@ -138,7 +139,7 @@ theorem segw_mem {m : Nat} {z0 z : Cx} (hz : R.Le (norm (z + -z0)) (R.ofQ (invSu
   refine R.le_of_eqv_of_le (norm_respects (segz_alg _ _ _ _)) (R.le_trans (norm_add_le _ _)
     (R.le_trans (R.add_le_add hz hτW) (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le (Q.le_of_eqv ?_)))))
   unfold Q.Eqv rho; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-    Int.natCast_mul]; push_cast; ring
+    Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- `H(w) = F(z + τ(w − z))` has derivative `τ F'(z + τ(w − z))` on `‖w − z₀‖ ≤ 3ρ`. -/
 theorem H_hasDeriv {m : Nat} {z0 z : Cx}
@@ -226,7 +227,7 @@ theorem B_zero_pos {m : Nat} {z0 z : Cx}
   obtain ⟨ω', hg'⟩ := ucH_ex hz hF hFe hBF' hτ
   have e2 : Q.Eqv ((mq (N + 1) * invSucc j) * (mq (j + 1) * invSucc N)) 1 := by
     unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   exact eqv_trans (eqv_symm (ofR_cancel e2 _)) (eqv_trans (mul_respects (eqv_refl _)
     (eqv_trans (eqv_symm (circH_eq hz hBF' hτ hg hg')) (circH_zero hz hF hFe hBF' hτ hg')))
     (mul_zero_eqv _))
@@ -295,7 +296,7 @@ theorem E_pt {m : Nat} {z0 z : Cx} (hz : R.Le (norm (z + -z0)) (R.ofQ (invSucc (
     (e2 := .const (cstep m N K)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv cstep; simp only [add_num, add_den, mul_num, mul_den, mq,
         ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-- **One step**: `‖φ(τ+δ) − φ(τ) − δ ∫ B_τ‖ ≤ 2 · cstep`. -/
 theorem A_step {m : Nat} {z0 z : Cx} (hz : R.Le (norm (z + -z0)) (R.ofQ (invSucc (2 * m + 1))))
@@ -423,7 +424,7 @@ theorem cauchy_core {m : Nat} {z0 z : Cx}
   refine Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le (S := 2 * (3 * (2 * (2 * m + 1 + 1)) *
     16)) (p := K) (m := k) (by rw [hK]; omega))
   unfold Q.Eqv cstep; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-    Int.natCast_mul]; push_cast; ring
+    Int.natCast_mul]; first | iring | (push_cast; iring)
 
 end Cx
 

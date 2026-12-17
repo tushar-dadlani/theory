@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDerivRulesD
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,7 +33,7 @@ theorem psumN_norm_le {a : Nat → Cx} {B m : Nat} {z : Cx}
         (e1 := .add (.const (mq B * qsum (qpw (rad m)) N)) (.const (mq B * qpw (rad m) (N + 1))))
         (e2 := .const (mq B * qsum (qpw (rad m)) (N + 1))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [qsum, add_num, add_den, mul_num, mul_den,
-            Int.natCast_mul]; ring)))
+            Int.natCast_mul]; iring)))
 
 /-- **`‖Σ aₙ zⁿ‖ ≤ B(m+1) + 2`** inside the radius. -/
 theorem psumRho_norm_le {a : Nat → Cx} {B : Nat} {ρ : Q} (hρ : Q.Le 0 ρ) (hA : RhoCoeffs a B ρ)
@@ -48,7 +49,7 @@ theorem psumRho_norm_le {a : Nat → Cx} {B : Nat} {ρ : Q} (hρ : Q.Le 0 ρ) (h
   exact RE.eqv [] (e1 := .add (.const (mq B * mq (m + 1))) (.const (invSucc 0 + invSucc 0)))
     (e2 := .const (mq (B * (m + 1) + 2))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- Derivatives restrict to subsets. -/
 theorem hasDerivOnD_mono {D D' : Cx → Prop} (hsub : ∀ z, D' z → D z)

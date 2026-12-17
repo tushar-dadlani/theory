@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRH51
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -47,7 +48,7 @@ theorem a2f_dist {z w : Cx} (hz : r515.In z) (hw : r515.In w) : R.Le (norm (z + 
   exact R.le_trans (R.add_le_add hx hy) (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le (by decide)))
 
 theorem a2f_mq_pow (n : Nat) : Q.Eqv (mq 53 * mq (53 ^ n)) (mq (53 ^ (n + 1))) := by
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- `|Π(z − w)| ≤ 53^|l|` for `z` and all `w ∈ l` in `r₅₁₅`. -/
 theorem a2f_prod_le : ∀ (l : List Cx) (z : Cx), r515.In z → (∀ w, w ∈ l → r515.In w) →
@@ -72,8 +73,8 @@ def a2f_pb (P : Nat) (hP : 1 ≤ P) : R.PosBound (R.ofQ (mq P)) where
 
 theorem a2f_qle (c P : Nat) : Q.Le (mq P * invSucc ((c + 1) * P)) (invSucc c) := by
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-  rw [show (P : Int) * 1 * ((c : Int) + 1) = ((c : Int) + 1) * (P : Int) from by ring,
-    show (1 : Int) * (1 * (((c : Int) + 1) * (P : Int) + 1)) = ((c : Int) + 1) * (P : Int) + 1 from by ring]
+  rw [show (P : Int) * 1 * ((c : Int) + 1) = ((c : Int) + 1) * (P : Int) from by iring,
+    show (1 : Int) * (1 * (((c : Int) + 1) * (P : Int) + 1)) = ((c : Int) + 1) * (P : Int) + 1 from by iring]
   exact Int.le_add_of_nonneg_right (by decide)
 
 /-- Cancelling a positive factor (as `Cx.R.le_of_mul_le_mul_pos` of `CxThetaDeriv`). -/
@@ -131,17 +132,17 @@ theorem a2f_step {f P N : R} {x y t : Q} (hf : R.Le (R.ofQ x) f) (hP : R.Le (R.o
     (rmul_le2 hf hP (R.le_trans (R.ofQ_le hx) hf) (R.ofQ_le hy))
 
 theorem a2f_qAA (y : Q) : Q.Eqv (y * a2fa) (invSucc 1 * (invSucc 15 * y)) := by
-  unfold a2fa Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold a2fa Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem a2f_qBB (δ y : Q) : Q.Eqv (δ * (y * a2fa)) (invSucc 1 * (invSucc 15 * (δ * y))) := by
-  unfold a2fa Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold a2fa Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem a2f_qcomm (a b : Q) : Q.Eqv (a * b) (b * a) := by
-  unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem a2f_qAB {δ y : Q} (hδ : Q.Le 0 δ) (hy : Q.Le 0 y) : Q.Le (δ * (y * a2fa)) (invSucc 1 * (δ * y)) := by
   have e1 : Q.Eqv (δ * (y * a2fa)) ((δ * y) * a2fa) := by
-    unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; iring
   have h : Q.Le ((δ * y) * a2fa) ((δ * y) * invSucc 1) :=
     Q.mul_le_mul_left' (Q.mul_nonneg hδ hy) (show Q.Le a2fa (invSucc 1) by decide)
   exact Q.le_trans (Q.le_of_eqv e1) (Q.le_trans h (Q.le_of_eqv (a2f_qcomm _ _)))
@@ -237,7 +238,7 @@ theorem a2f_idx' (a b : Nat) : 2 * (2 * b + 1) + 1 ≤ 2 * (2 * max a b + 1) + 1
 abbrev a2fC (c : Nat) : Q := invSucc 1 * (Constructive.qpw a2fa 20 * invSucc (2 * (2 * a2fK c + 1) + 1))
 
 theorem a2f_qfin (δ y u : Q) : Q.Eqv (invSucc 1 * ((δ * y) * u)) ((invSucc 1 * (y * u)) * δ) := by
-  unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **A2 at finite height, unconditionally**: for every rational `0 ≤ δ ≤ 1/16` and every `w` with
   `δ ≤ |Re w − ¼|`, `−¼ ≤ Re w ≤ ¾`, `|Im w| ≤ 25` (`s = 2w`: `|Im s| ≤ 50`, `−½ ≤ Re s ≤ 3/2`), `|ξ(w)| ≥ a2fC·δ`. -/

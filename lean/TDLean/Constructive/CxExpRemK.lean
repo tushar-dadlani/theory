@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNTLog
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -48,7 +49,7 @@ theorem psumN_remK (w : Cx) (K : Nat) : ∀ N,
     exact RE.eqv [R.pw (norm w) (K + 1)] (e1 := .mul (.const 1) (.var 0))
       (e2 := .mul (.var 0) (.mul (.const (tm (mq 1) 0)) (.const 1))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv tm; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   | N + 1 => by
     have hx := norm_nonneg w
     have ih := psumN_remK w K N
@@ -86,12 +87,12 @@ theorem exp_remK (w : Cx) (K : Nat) :
     (e2 := .add (.var 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; generalize v 0 = u
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring)
+        Int.natCast_mul]; first | iring | (push_cast; iring))
 
 /-- `1/(a+b)! ≤ 1/(a! b!)`. -/
 theorem tm_add_le (a : Nat) : ∀ b, Q.Le (tm (mq 1) (a + b)) (tm (mq 1) a * tm (mq 1) b)
-  | 0 => Q.le_of_le_of_eqv (Q.le_refl _) (by unfold Q.Eqv tm; simp only [mul_num, mul_den,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)
+  | 0 => Q.le_of_le_of_eqv (Q.le_refl _) (by unfold Q.Eqv tm; simp only [Nat.add_zero, mul_num, mul_den,
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
   | b + 1 => by
     have ih := tm_add_le a b
     have h0 := tm_nonneg 1 (a + b)
@@ -99,7 +100,7 @@ theorem tm_add_le (a : Nat) : ∀ b, Q.Le (tm (mq 1) (a + b)) (tm (mq 1) a * tm 
     change Q.Le (tm (mq 1) (a + b) * mq 1 * invSucc (a + b)) (tm (mq 1) a * (tm (mq 1) b * mq 1 * invSucc b))
     refine Q.le_trans (Q.mul_le_mul (Q.mul_nonneg h0 hm) (Q.mul_le_mul h0 ih hm (Q.le_refl _)) (invSucc_nonneg _)
       (invSucc_anti (Nat.le_add_left b a))) (Q.le_of_le_of_eqv (Q.le_refl _) ?_)
-    unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 /-- `‖S_{N+K+1}(w) − S_K(w)‖ ≤ ‖w‖^{K+1}/(K+1)! · Σ_{k ≤ N} ‖w‖ᵏ/k!`. -/
 theorem psumN_remKs (w : Cx) (K : Nat) : ∀ N,
@@ -112,7 +113,7 @@ theorem psumN_remKs (w : Cx) (K : Nat) : ∀ N,
     exact RE.eqv [R.pw (norm w) (K + 1)] (e1 := .mul (.const (tm (mq 1) (K + 1))) (.var 0))
       (e2 := .mul (.const (tm (mq 1) (K + 1))) (.mul (.var 0) (.mul (.const (tm (mq 1) 0)) (.const 1)))) fun v => by
         simp only [RE.ev]; generalize tm (mq 1) (K + 1) = T; unfold Q.Eqv tm; simp only [mul_num, mul_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   | N + 1 => by
     have hx := norm_nonneg w
     have ih := psumN_remKs w K N
@@ -158,7 +159,7 @@ theorem exp_remKs (w : Cx) (K : Nat) :
     (e2 := .add (.var 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; generalize v 0 = u
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring)
+        Int.natCast_mul]; first | iring | (push_cast; iring))
 
 end Cx
 

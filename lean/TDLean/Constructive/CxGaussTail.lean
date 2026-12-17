@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxTrigSmall
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -65,11 +66,11 @@ theorem LInt_tail {f : R → Cx} {ω : Nat → Nat → Nat} {K : Nat} (hU : LocU
 
 theorem q_gauss_lin {E N : Nat} (hEN : E ≤ N) (i : Nat) :
     Q.Le (mq (2 * i)) (invSucc E * mq (2 * (N + 1) * i + i * i)) := by
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf
   have hE : (E : Int) ≤ N := Int.ofNat_le.mpr hEN
   have m1 := Int.mul_le_mul_of_nonneg_left hE (Int.natCast_nonneg i)
   have := Int.natCast_nonneg (i ^ 2); push_cast at this
-  ring_nf at m1
+  iring_nf at m1
   omega
 
 theorem q_gauss_exp {E N : Nat} (hEN : E ≤ N) (i : Nat) :
@@ -77,7 +78,7 @@ theorem q_gauss_exp {E N : Nat} (hEN : E ≤ N) (i : Nat) :
   refine R.le_trans (R.add_le_add (R.le_refl _) (R.ofQ_le (q_gauss_lin hEN i))) (R.le_of_eqv ?_)
   exact RE.eqv [] (e1 := .add (.const (invSucc E * (mq (N + 1) * mq (N + 1)))) (.const (invSucc E * mq (2 * (N + 1) * i + i * i))))
     (e2 := .const (invSucc E * (mq (N + 1 + i) * mq (N + 1 + i)))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- `e^{−2i}(i+1)² ≤ 4E₁`. -/
 theorem exp_neg_two_i (i : Nat) : R.Le (R.exp (-R.ofQ (mq (2 * i)))) (R.ofQ (mq (4 * E1)) * r2 i) := by
@@ -91,11 +92,11 @@ theorem exp_neg_two_i (i : Nat) : R.Le (R.exp (-R.ofQ (mq (2 * i)))) (R.ofQ (mq 
   refine R.le_trans h1 (R.le_trans (R.mul_le_mul_nonneg exp_one_le_E1 (R.exp_nonneg _)) ?_)
   refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (div_sq i (R.le_trans (R.le_of_eqv (R.mul_respects (R.eqv_refl _)
     (RE.eqv [] (e1 := .const (mq ((i + 1) * (i + 1)))) (e2 := .mul (.const (mq (i + 1))) (.const (mq (i + 1)))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))) s))) (R.le_of_eqv ?_)
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))) s))) (R.le_of_eqv ?_)
   refine R.eqv_trans ?_ (R.mul_respects (R.eqv_refl _) (R.eqv_symm (rpow2 i)))
   exact RE.eqv [R.ofQ (invSucc i) * R.ofQ (invSucc i)] (e1 := .mul (.const (mq E1)) (.mul (.const 4) (.var 0)))
     (e2 := .mul (.const (mq (4 * E1))) (.var 0)) fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den,
-      show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; push_cast; ring
+      show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; push_cast; iring
 
 /-! ### The truncated Gaussian transform -/
 
@@ -144,7 +145,7 @@ theorem gPh_tail {E N : Nat} (hEN : E ≤ N) (x : R) (i : Nat) (u : R) (hu : R.L
   exact RE.eqv [R.exp (-R.ofQ (invSucc E * (mq (N + 1) * mq (N + 1)))), r2 i]
     (e1 := .mul (.mul (.const (mq 2)) (.mul (.var 0) (.mul (.const (mq (4 * E1))) (.var 1)))) (.const (mq 2)))
     (e2 := .mul (.mul (.const (mq (16 * E1))) (.var 0)) (.var 1)) fun v => by
-      simp only [RE.ev]; generalize E1 = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; generalize E1 = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem invE_norm (E : Nat) : R.Le (norm (ofR (R.ofQ (invSucc E)))) (R.ofQ (mq 1)) :=
   R.le_trans (R.le_of_eqv (R.eqv_trans (norm_ofR _) (R.abs_of_nonneg (R.ofQ_le (invSucc_nonneg _)))))

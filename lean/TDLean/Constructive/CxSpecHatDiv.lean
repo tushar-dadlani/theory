@@ -22,6 +22,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSpecHat
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -44,7 +45,7 @@ theorem shDich (x : R) (a : Q) (k : Nat) : R.Le x (R.ofQ (a + invSucc k + invSuc
     refine Or.inr (R.le_trans ?_ (hi_of_abs A))
     refine R.le_trans (R.le_of_eqv ?_) (R.add_le_add (R.ofQ_le hlt) (R.le_refl (-R.ofQ (invSucc k))))
     exact RE.eqv [] (e1 := .const a) (e2 := .add (.const (a + invSucc k)) (.neg (.const (invSucc k)))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 /-- **A product of two numbers apart from `0` is apart from `0`** (as data). -/
 def sh_apart_mul {x y : Cx} (a : Apart0 x) (b : Apart0 y) : Apart0 (x * y) where

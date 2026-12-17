@@ -19,6 +19,7 @@
   Analysis of explicit series. Nothing here concerns zeros of `ξ`; RH is open. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDBNRad
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -75,7 +76,7 @@ theorem dbv_geo {f : Nat → Cx} {K : Nat} (hf : ∀ n, R.Le (norm (f n)) (R.ofQ
   refine Q.le_trans (Q.add_le_add k1 (Q.le_refl _)) (Q.le_of_eqv ?_)
   show Q.Eqv (mq K * 1 + mq K * 1) (mq (2 * K))
   unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring
+    show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; iring
 
 theorem dbv_sum_le {f : Nat → Cx} {K : Nat} (hf : ∀ n, R.Le (norm (f n)) (R.ofQ (mq K * liPq (invSucc 1) n))) :
     R.Le (norm (dbG f K hf)) (R.ofQ (mq (2 * K))) :=
@@ -112,7 +113,7 @@ theorem dbv_G_lin {f g h : Nat → Cx} {Bf Bg Bh E : Nat}
     (R.add_le_add sf (R.le_of_eqv_of_le (norm_neg _) sg)))) ?_
   refine R.le_trans (R.le_of_eqv (R.mul_respects (R.abs_of_nonneg (R.ofQ_le (ofInt_nonneg E))) R.ofQ_add))
     (R.le_trans (R.le_of_eqv (R.eqv_symm (ofQ_mul2 _ _))) (R.le_of_eqv (R.ofQ_eqv ?_)))
-  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-! ## The estimate -/
 
@@ -122,7 +123,7 @@ theorem dbv_div {X : R} {e B : Nat} (h : R.Le (R.ofQ (mq (e + 1)) * X) (R.ofQ (m
   refine R.le_trans (R.le_of_eqv ?_) (R.le_trans h3 (R.le_of_eqv (R.eqv_symm (ofQ_mul2 _ _))))
   refine RE.eqv [X] (e1 := .var 0) (e2 := .mul (.const (invSucc e)) (.mul (.const (mq (e + 1))) (.var 0))) fun v => ?_
   simp only [RE.ev]; generalize v 0 = x
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show ((1 : Nat) : Int) = 1 from rfl]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show ((1 : Nat) : Int) = 1 from rfl]; push_cast; iring
 
 theorem dbv_hU {w w' : Nat → Cx} {T' e : Nat}
     (hu : ∀ k, R.Le (norm (w' k + -w k)) (R.ofQ (invSucc e * (mq (T' ^ k) * tm (mq 1) k)))) :
@@ -131,7 +132,7 @@ theorem dbv_hU {w w' : Nat → Cx} {T' e : Nat}
     (R.le_trans (R.le_of_eqv (R.mul_respects (R.abs_of_nonneg (R.ofQ_le (ofInt_nonneg _))) (R.eqv_refl _)))
       (R.le_trans (R.le_of_eqv (R.eqv_symm (ofQ_mul2 _ _))) (R.le_of_eqv (R.ofQ_eqv ?_)))))
   generalize mq (T' ^ k) * tm (mq 1) k = a
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show ((1 : Nat) : Int) = 1 from rfl]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show ((1 : Nat) : Int) = 1 from rfl]; push_cast; iring
 
 /-- **Continuity of `F_w` in the weights, with a rate.** -/
 theorem hdF_close {w w' : Nat → Cx} {T T' U e : Nat} (hw : WBd w T) (hw' : WBd w' T)

@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDiagR
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -65,11 +66,11 @@ theorem alpha_r {y ℓc : R} (hℓc : R.Eqv (R.exp ℓc) (R.ofQ (mq 2) * R.cos y
   have e := lnat3_eq (x := n) (y := a) (z := (b + 1) * (b' + 1) - 1) (u := r) (v := L - 1) (w := b) (by
     rw [Nat.sub_add_cancel hD, Nat.sub_add_cancel hL]
     have : (n + 1) * (a + 1) * (b' + 1) = (r + 1) * L := hU
-    calc (n + 1) * (a + 1) * ((b + 1) * (b' + 1)) = (n + 1) * (a + 1) * (b' + 1) * (b + 1) := by ring
+    calc (n + 1) * (a + 1) * ((b + 1) * (b' + 1)) = (n + 1) * (a + 1) * (b' + 1) * (b + 1) := by iring
       _ = (r + 1) * L * (b + 1) := by rw [this])
   refine R.eqv_trans (RE.eqv [alF n (θab a b), R.cos y] (e1 := .mul (.add (.var 0) (.var 0)) (.var 1))
     (e2 := .mul (.var 0) (.mul (.const (mq 2)) (.var 1))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring)
     (R.eqv_trans (R.mul_respects (R.eqv_refl _) (R.eqv_symm hℓc)) (R.eqv_trans (R.eqv_symm (R.exp_add _ _)) (R.exp_respects ?_)))
   have s1 : R.Eqv (R.Lm n + -θab a b + ℓc) (R.lpi + ((R.lnat n + R.lnat a + R.lnat ((b + 1) * (b' + 1) - 1)) +
       (R.lnat n + R.lnat a + R.lnat ((b + 1) * (b' + 1) - 1))) + -((R.lnat ((b + 1) * (b' + 1) - 1) + R.lnat b) +

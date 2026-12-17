@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxLaguerre
 import TDLean.Constructive.CxXiRolle
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -76,7 +77,7 @@ theorem RXd_deriv {T : Nat} (k : Nat) {x y : R} (hx : R.Le (R.abs x) (R.ofQ (mq 
 theorem RXd_der (T : Nat) : RolleQ.Der RXd RXdd T (xddω T) := fun k x h h1 h2 h3 h4 => by
   have e : R.Eqv (R.ofQ (x + h) + -R.ofQ x) (R.ofQ h) :=
     RE.eqv [] (e1 := .add (.const (x + h)) (.neg (.const x))) (e2 := .const h) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   have ea : R.Eqv (R.abs (R.ofQ (x + h) + -R.ofQ x)) (R.ofQ h) :=
     R.eqv_trans (R.abs_respects e) (R.abs_of_nonneg (R.ofQ_le h3))
   have D := RXd_deriv (T := T) k (R.abs_ofQ_le h1) (R.abs_ofQ_le h2) (R.le_of_eqv_of_le ea (R.ofQ_le h4))

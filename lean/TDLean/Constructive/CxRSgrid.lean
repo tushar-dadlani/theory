@@ -10,6 +10,7 @@
 import TDLean.Constructive.CxFk
 import TDLean.Constructive.CxGamLine
 import TDLean.Constructive.CxGamSharp
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -20,7 +21,7 @@ set_option linter.unusedSimpArgs false
 namespace Cx
 
 theorem step_grid (T0 δ : Q) (K' : Nat) : Q.Eqv (R.step T0 (T0 + mq (K' + 1) * δ) K') δ := by
-  unfold R.step Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, sub_def]; push_cast; ring
+  unfold R.step Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, sub_def]; push_cast; iring
 
 theorem pt_grid (T0 δ : Q) (K' i : Nat) (Jm : Nat) (hi : i ≤ Jm) :
     Q.Eqv (R.pt T0 (T0 + mq (K' + 1) * δ) K' i) (tgc T0 δ Jm i) := by
@@ -45,7 +46,7 @@ theorem rs_grid {f : R → Cx} {M : Nat} {ω : Nat → Nat} (hf : UCI f M ω) (h
       (R.ofQ_eqv hst)) (sumR_mulR _ _ K')
   have hlen : Q.Eqv (Q.abs (T0 + mq (K' + 1) * δ - T0)) (mq (K' + 1) * δ) := by
     refine Q.eqv_trans (Q.abs_respects ?_) (Q.abs_of_nonneg (Q.mul_nonneg (ofInt_nonneg _) hδ))
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, sub_def, mq, ofInt]; push_cast; ring
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, sub_def, mq, ofInt]; push_cast; iring
   refine R.le_trans (R.le_of_eqv (R.eqv_symm hRS)) ?_
   refine R.le_trans (R.le_of_eqv (RE.eqv [(intI f hf ha hb).re, R.RS (fun x => (f x).re) T0 (T0 + mq (K' + 1) * δ) K']
     (e1 := .var 1) (e2 := .add (.var 0) (.neg (.add (.var 0) (.neg (.var 1))))) fun _ => by qfm))

@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxBSDpFour3
 import TDLean.Constructive.CxBSD41Four4
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,16 +41,16 @@ theorem c4P_spec (q : Nat) (hq : q % 2 = 0) : ∃ m : Int, 4 * (c4P q : Int) = 1
   · rw [if_pos h]
     obtain ⟨j, rfl⟩ : ∃ j, q = 4 * j := ⟨q / 4, by omega⟩
     rw [show 4 * j / 4 = j by omega]
-    exact ⟨3, by push_cast; ring⟩
+    exact ⟨3, by push_cast; iring⟩
   · rw [if_neg h]
     obtain ⟨j, rfl⟩ : ∃ j, q = 4 * j + 2 := ⟨q / 4, by omega⟩
     rw [show (4 * j + 2 + 2) / 4 = j + 1 by omega]
-    exact ⟨1, by push_cast; ring⟩
+    exact ⟨1, by push_cast; iring⟩
 
 theorem c4P_unit {q : Nat} (hq : q % 2 = 0) (h3 : 3 ≤ q + 1) : ¬ ((q + 1 : Nat) : Int) ∣ (c4P q : Int) := by
   intro ⟨a, ha⟩
   obtain ⟨m, hm⟩ := c4P_spec q hq
-  exact not_dvd_small h3 (n := 1) (by decide) (by decide) ⟨4 * a - m, by linear_combination 4 * ha - hm⟩
+  exact not_dvd_small h3 (n := 1) (by decide) (by decide) ⟨4 * a - m, by ilinear_combination 4 * ha - hm⟩
 
 /-! ## CRT -/
 
@@ -59,7 +60,7 @@ theorem eQ_crtP (q a b : Nat) : Eqv (eQ 3 a * eQ q b) (eQ (4 * q + 3) ((q + 1) *
   exact eqv_trans (ee_add _ _) (ee_respects (RE.eqv [] (e1 := .add (.const (mq a * invSucc 3)) (.const (mq b * invSucc q)))
     (e2 := .const (mq ((q + 1) * a + 4 * b) * invSucc (4 * q + 3))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; ring))
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; iring))
 
 theorem crt_idxP (q : Nat) (hq : q % 2 = 0) (n : Nat) :
     ((q + 1) * (((q + 1) * n) % 4) + 4 * ((c4P q * n) % (q + 1))) % (4 * q + 3 + 1) = n % (4 * q + 3 + 1) := by
@@ -83,12 +84,12 @@ theorem crt_idxP (q : Nat) (hq : q % 2 = 0) (n : Nat) :
     obtain ⟨j, rfl⟩ : ∃ j, q = 4 * j := ⟨q / 4, by omega⟩
     rw [show 4 * j / 4 = j by omega] at hb'
     push_cast at ha' hb' ⊢
-    exact ⟨(j + 1) * n - s - s', by linear_combination (4 * (j : Int) + 1) * ha' + 4 * hb'⟩
+    exact ⟨(j + 1) * n - s - s', by ilinear_combination (4 * (j : Int) + 1) * ha' + 4 * hb'⟩
   · rw [if_neg h] at hb'
     obtain ⟨j, rfl⟩ : ∃ j, q = 4 * j + 2 := ⟨q / 4, by omega⟩
     rw [show (4 * j + 2 + 2) / 4 = j + 1 by omega] at hb'
     push_cast at ha' hb' ⊢
-    exact ⟨(j + 1) * n - s - s', by linear_combination (4 * (j : Int) + 3) * ha' + 4 * hb'⟩
+    exact ⟨(j + 1) * n - s - s', by ilinear_combination (4 * (j : Int) + 3) * ha' + 4 * hb'⟩
 
 /-- **CRT**: `e(n/4p) = e(pn/4) e(cn/p)`. -/
 theorem eQ_splitP (q : Nat) (hq : q % 2 = 0) (n : Nat) :
@@ -103,7 +104,7 @@ theorem eQ_splitP (q : Nat) (hq : q % 2 = 0) (n : Nat) :
 theorem mod4_redP (m a b : Nat) : (m * a + b) % 4 = ((m % 4) * a + b % 4) % 4 := by
   conv_lhs => rw [← Nat.div_add_mod m 4, ← Nat.div_add_mod b 4]
   rw [show (4 * (m / 4) + m % 4) * a + (4 * (b / 4) + b % 4) = ((m % 4) * a + b % 4) + 4 * ((m / 4) * a + b / 4) by
-    ring, Nat.add_mul_mod_self_left]
+    iring, Nat.add_mul_mod_self_left]
 
 theorem fib4_tabP : ∀ M, M < 4 → M % 2 = 1 → ∀ B, B < 4 → ∀ t, t < 4 →
     fibZ (fun _ => 1) (fun a => (M * a + B) % 4) 4 t = 1 := by decide
@@ -186,7 +187,7 @@ theorem leg_scaleP {q : Nat} (hp : IsPrime (q + 1)) (h3 : 3 ≤ q + 1) (k l : Na
   have hq : q % 2 = 0 := by have := prime_odd hp h3; omega
   rw [chiP_legP hp h3]
   calc leg (q + 1) (((c4P q * k : Nat) : Int) ^ 2 + ((c4P q * l : Nat) : Int) ^ 2)
-      = leg (q + 1) ((c4P q : Int) ^ 2 * (((k * k + l * l : Nat) : Int))) := by congr 1; push_cast; ring
+      = leg (q + 1) ((c4P q : Int) ^ 2 * (((k * k + l * l : Nat) : Int))) := by congr 1; push_cast; iring
     _ = leg (q + 1) (((k * k + l * l : Nat) : Int)) := leg_sq_mul hp h3 _ _ (c4P_unit hq h3)
     _ = leg (q + 1) ((((k * k + l * l : Nat) : Int)) % ((q + 1 : Nat) : Int)) := leg_periodic _ _
     _ = leg (q + 1) (((k * k + l * l) % (q + 1) : Nat) : Int) := by rw [natmod_castP]

@@ -21,6 +21,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEllCM
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -91,9 +92,9 @@ theorem ap_bzt (x : Cx) (m : Nat) : Eqv (bzt (ell1t x) m)
   have hs : Eqv (ofZ (bsgn (Int.negSucc m))) (-ofZ (bsgn (m : Int))) := by
     rw [ap_bsgn]; exact ap_ofZ_neg _
   have hg : Eqv (gq (R.ofQ (invSucc 3)) (1 * ((2 * Int.negSucc m + 1) * (2 * Int.negSucc m + 1)))) (apG m) :=
-    gq_congr _ (by rw [Int.negSucc_eq]; ring)
+    gq_congr _ (by rw [Int.negSucc_eq]; iring)
   have hp : Eqv (ellPh (2 * Int.negSucc m + 1) x) (ellPh (-(2 * (m : Int) + 1)) x) :=
-    ellPh_idx x (by rw [Int.negSucc_eq]; ring)
+    ellPh_idx x (by rw [Int.negSucc_eq]; iring)
   show Eqv (ofZ (bsgn (m : Int)) * (apG m * ellPh (2 * (m : Int) + 1) x) +
     ofZ (bsgn (Int.negSucc m)) * (gq (R.ofQ (invSucc 3)) (1 * ((2 * Int.negSucc m + 1) * (2 * Int.negSucc m + 1))) *
       ellPh (2 * Int.negSucc m + 1) x)) _
@@ -107,7 +108,7 @@ theorem ap_bzt_D (x : Cx) (m : Nat) : Eqv (bzt (ell1t x) m)
     (apD x * (ofZ (bsgn (m : Int)) * (apG m * apP (2 * m + 1) x))) := by
   have hf := ap_fact (2 * m + 1) x
   have e : Eqv (ellPh (2 * (m : Int) + 1) x + -ellPh (-(2 * (m : Int) + 1)) x) (apD x * apP (2 * m + 1) x) :=
-    eqv_symm (eqv_trans hf (add_respects (ellPh_idx x (by push_cast; ring)) (neg_respects (ellPh_idx x (by push_cast; ring)))))
+    eqv_symm (eqv_trans hf (add_respects (ellPh_idx x (by push_cast; iring)) (neg_respects (ellPh_idx x (by push_cast; iring)))))
   refine eqv_trans (ap_bzt x m) (eqv_trans (mul_respects (eqv_refl _) (mul_respects (eqv_refl _) e)) ?_)
   exact CE.eqv [ofZ (bsgn (m : Int)), apG m, apD x, apP (2 * m + 1) x]
     (e1 := .mul (.var 0) (.mul (.var 1) (.mul (.var 2) (.var 3))))
@@ -623,8 +624,8 @@ theorem ap_rate_q (n N : Nat) (h1 : 1 ≤ n) : Q.Le (invSucc (48 * N + 47)) (inv
   unfold Q.Le
   show (1 : Int) * ((47 + 1) * (N + 1) : Nat) ≤ (1 * (n : Int)) * ((48 * N + 47 + 1 : Nat) : Int)
   have h := Int.mul_le_mul_of_nonneg_right (show (1 : Int) ≤ n by omega) (show (0 : Int) ≤ 48 * (N : Int) + 48 by omega)
-  rw [show (1 * (n : Int)) * ((48 * N + 47 + 1 : Nat) : Int) = (n : Int) * (48 * (N : Int) + 48) by push_cast; ring,
-    show (1 : Int) * (((47 + 1) * (N + 1) : Nat) : Int) = 1 * (48 * (N : Int) + 48) by push_cast; ring]
+  rw [show (1 * (n : Int)) * ((48 * N + 47 + 1 : Nat) : Int) = (n : Int) * (48 * (N : Int) + 48) by push_cast; iring,
+    show (1 : Int) * (((47 + 1) * (N + 1) : Nat) : Int) = 1 * (48 * (N : Int) + 48) by push_cast; iring]
   exact h
 
 /-- **`θ₁(π(A + Bi)/(N+1))` is apart from `0`**, with the explicit rate `‖θ₁‖ ≥ 1/(48(N+1))`, for integers with

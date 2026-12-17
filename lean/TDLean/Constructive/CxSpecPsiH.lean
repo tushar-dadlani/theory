@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSpecHat
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -75,7 +76,7 @@ theorem wsF_realH (k : Nat) :
     simp only [sqT, hqT, add_num, add_den, neg_num, neg_den, mul_num, mul_den, qr, mq, ofInt, invSucc,
       Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
       show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-    push_cast; ring
+    push_cast; iring
 
 /-- **The `k`-th term of `S_H` in real form.** -/
 theorem gwsF_splitH (k : Nat) :
@@ -230,7 +231,7 @@ theorem wDH_geo (n : Nat) : R.Le (R.abs (wDH n)) (R.ofQ (mq 3 * qp2 n)) := by
       (t (qr 3 1) (qr 3 1) (b := qr 3 1) (by decide) (by decide))))
     (t (-invSucc 1) (qr 5 1) (b := invSucc 1) (by decide) (by decide))) (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .add (.add (.const (mq 1 * qp2 n)) (.const (qr 3 1 * qp2 n))) (.const (invSucc 1 * qp2 n)))
-    (e2 := .const (mq 3 * qp2 n)) fun v => by simp only [RE.ev]; generalize qp2 n = x; (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, qr, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring)
+    (e2 := .const (mq 3 * qp2 n)) fun v => by simp only [RE.ev]; generalize qp2 n = x; (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, qr, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; iring)
 
 /-- The tail constant `3·hqT 2 (K+1)`. -/
 abbrev gcTH (K : Nat) : Q := hqT 2 (K + 1) * mq 3
@@ -241,7 +242,7 @@ theorem wf4H_tb {K n : Nat} (h : K + 1 ≤ n) : R.Le (norm (wf4H n)) (R.ofQ (gcT
       (wDH_geo n) (R.ofQ_le ((hqS 2).nonneg _)) (R.abs_nonneg _)) (R.le_of_eqv ?_)))
   exact RE.eqv [] (e1 := .mul (.const (hqT 2 (K + 1))) (.const (mq 3 * qp2 n)))
     (e2 := .const (hqT 2 (K + 1) * mq 3 * qp2 n)) fun v => by
-      simp only [RE.ev]; generalize hqT 2 (K + 1) = a; generalize qp2 n = x; (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, qr, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring)
+      simp only [RE.ev]; generalize hqT 2 (K + 1) = a; generalize qp2 n = x; (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, qr, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; iring)
 
 theorem tail_normH (K : Nat) : ∀ d, R.Le (norm (dsum wf4H (K + d) + -dsum wf4H K)) (R.ofQ (gcTH K * tsQ2 K d))
   | 0 => R.le_trans (R.le_of_eqv (norm_zero_eqv (add_neg _)))

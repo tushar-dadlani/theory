@@ -24,6 +24,7 @@
 -/
 import TDLean.Constructive.CxDBNRw
 import TDLean.Constructive.CxRootsUnity
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -353,12 +354,12 @@ theorem dbz_binfact (a b : Nat) : Q.Eqv (mq (bin (a + b) a) * tm (mq 1) (a + b))
   have e1 : Q.Eqv (mq (bin (a + b) a) * C) (mq (bin (a + b) a) * C * ((mq (fact a) * A) * (mq (fact b) * B))) := by
     refine Q.eqv_trans ?_ (Q.mul_respects (Q.eqv_refl _) (Q.eqv_symm (Q.mul_respects fa fb)))
     generalize mq (bin (a + b) a) * C = X
-    unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
   have e2 : Q.Eqv (mq (bin (a + b) a) * C * ((mq (fact a) * A) * (mq (fact b) * B)))
       (mq (bin (a + b) a * fact a * fact b) * C * (A * B)) := by
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   refine Q.eqv_trans e1 (Q.eqv_trans e2 (Q.eqv_trans (Q.mul_respects fab (Q.eqv_refl _)) ?_))
-  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
 
 /-- **The coefficient identity** `(2m)!/(2m−2k)!·C(2m−2k, 2i) = (2m)!/(2m−2k−2i)!·1/(2i)!`. -/
 theorem dbz_coef (m k i : Nat) (h : k + i ≤ m) (c : Q) :
@@ -372,9 +373,9 @@ theorem dbz_coef (m k i : Nat) (h : k + i ≤ m) (c : Q) :
   generalize tm (mq 1) (2 * i) = A at hb ⊢
   generalize tm (mq 1) (2 * m - 2 * (k + i)) = B at hb ⊢
   generalize mq (fact (2 * m)) = F
-  have e1 : Q.Eqv (F * C * c * P) (F * c * (P * C)) := by unfold Q.Eqv; simp only [mul_num, mul_den]; ring
+  have e1 : Q.Eqv (F * C * c * P) (F * c * (P * C)) := by unfold Q.Eqv; simp only [mul_num, mul_den]; iring
   refine Q.eqv_trans e1 (Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) hb) ?_)
-  unfold Q.Eqv; simp only [mul_num, mul_den]; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den]; iring
 
 theorem dbz_sumTo (f : Nat → Q) (q : Q) (P : Cx) : ∀ K,
     Eqv (dsum (fun k => ofR (R.ofQ (q * f k)) * P) K) (ofR (R.ofQ (q * sumTo f K)) * P)
@@ -513,7 +514,7 @@ theorem dbn_cos_id {l : R} (hl : R.Le (R.ofQ 0) l) (N : Nat) {w : Nat → Cx} {T
   have hc := dbZk_close hl (G := dbzP M) (G' := Hdb (R.ofQ 0)) (fun w' hw' => dbz_tail hM w' hw') N x hU
   refine R.le_of_eqv_of_le (norm_respects (add_respects (eqv_symm (dbz_flowP hwk M x)) (eqv_refl _)))
     (R.le_trans hc (R.le_of_eqv (R.ofQ_eqv ?_)))
-  unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- **The cosine flows converge to the heat flow**: for `λ ≥ 0` with `λ² = 2t/N`, `N = n + 1`,
 `‖cos(λD)ᴺ H_0 (z) − H_t(z)‖ ≤ (1/N)·2·hdK (4·R.bound t) (cxM (iz))`. -/

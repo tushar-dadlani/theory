@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPolyLowAsm
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -101,11 +102,11 @@ theorem qround_far (q : Q) (i : Int) (h : i ≠ qround q) :
       unfold Q.Le invSucc ofInt
       simp only [add_num, add_den, neg_num, neg_den]
       push_cast
-      have : r * (2 * (q.den : Int)) = 2 * ((q.den : Int) * r) := by ring
-      have : (r + 1) * (2 * (q.den : Int)) = 2 * ((q.den : Int) * r) + 2 * q.den := by ring
-      have : (q.den : Int) * (r - 1) = (q.den : Int) * r - q.den := by ring
-      rw [show (1 : Int) * ((q.den : Int) * 1) = q.den by ring,
-        show (q.num * 1 + -i * (q.den : Int)) * 2 = 2 * q.num - 2 * ((q.den : Int) * i) by ring]
+      have : r * (2 * (q.den : Int)) = 2 * ((q.den : Int) * r) := by iring
+      have : (r + 1) * (2 * (q.den : Int)) = 2 * ((q.den : Int) * r) + 2 * q.den := by iring
+      have : (q.den : Int) * (r - 1) = (q.den : Int) * r - q.den := by iring
+      rw [show (1 : Int) * ((q.den : Int) * 1) = q.den by iring,
+        show (q.num * 1 + -i * (q.den : Int)) * 2 = 2 * q.num - 2 * ((q.den : Int) * i) by iring]
       generalize (q.den : Int) * r = A at *
       generalize (q.den : Int) * i = Bi at *
       omega
@@ -117,17 +118,17 @@ theorem qround_far (q : Q) (i : Int) (h : i ≠ qround q) :
       unfold Q.Le invSucc ofInt
       simp only [add_num, add_den, neg_num, neg_den]
       push_cast
-      have : (r + 1) * (2 * (q.den : Int)) = 2 * ((q.den : Int) * r) + 2 * q.den := by ring
-      have : (q.den : Int) * (r + 1) = (q.den : Int) * r + q.den := by ring
-      rw [show (1 : Int) * (1 * (q.den : Int)) = q.den by ring,
-        show (i * (q.den : Int) + -q.num * 1) * 2 = 2 * ((q.den : Int) * i) - 2 * q.num by ring]
-      have : r * (2 * (q.den : Int)) = 2 * ((q.den : Int) * r) := by ring
+      have : (r + 1) * (2 * (q.den : Int)) = 2 * ((q.den : Int) * r) + 2 * q.den := by iring
+      have : (q.den : Int) * (r + 1) = (q.den : Int) * r + q.den := by iring
+      rw [show (1 : Int) * (1 * (q.den : Int)) = q.den by iring,
+        show (i * (q.den : Int) + -q.num * 1) * 2 = 2 * ((q.den : Int) * i) - 2 * q.num by iring]
+      have : r * (2 * (q.den : Int)) = 2 * ((q.den : Int) * r) := by iring
       generalize (q.den : Int) * r = A at *
       generalize (q.den : Int) * i = Bi at *
       omega
     exact R.le_trans (R.le_of_le_of_eqv (R.ofQ_le hq) (RE.eqv [] (e1 := .const (ofInt i + -q))
       (e2 := .neg (.add (.const q) (.neg (.const (ofInt i))))) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
       (R.neg_le_abs _)
 
 theorem abs_seq_le (x : R) (N : Nat) : R.Le (R.abs (R.ofQ (x.seq N) + -x)) (R.ofQ (invSucc N)) :=
@@ -159,7 +160,7 @@ theorem height_pigeon {B S N : Nat} (y0 : Q) (L : List Cx) (hL : L.length ≤ B)
     exact RE.eqv [] (e1 := .mul (.add (.const ((a.im.seq N + -y0) * mq (S + 1))) (.neg (.const (ofInt (i : Int)))))
       (.const (invSucc S))) (e2 := .add (.const (a.im.seq N)) (.neg (.const (y0 + mq i * invSucc S)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-          invSucc]; push_cast; ring
+          invSucc]; push_cast; iring
   have ht : R.Le (R.abs (R.ofQ (a.im.seq N) + -R.ofQ (y0 + mq i * invSucc S)))
       (R.ofQ (invSucc N) + R.abs (a.im + -R.ofQ (y0 + mq i * invSucc S))) :=
     R.le_of_eqv_of_le (R.abs_respects (RE.eqv [a.im] (e1 := .add (.const (a.im.seq N)) (.neg (.const (y0 + mq i * invSucc S))))
@@ -169,7 +170,7 @@ theorem height_pigeon {B S N : Nat} (y0 : Q) (L : List Cx) (hL : L.length ≤ B)
   exact RE.eqv [R.abs (a.im + -R.ofQ (y0 + mq i * invSucc S))]
     (e1 := .add (.add (.const (invSucc N)) (.var 0)) (.neg (.mul (.const (invSucc 1)) (.const (invSucc S)))))
     (e2 := .add (.var 0) (.neg (.add (.const (invSucc 1 * invSucc S)) (.neg (.const (invSucc N)))))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 end Cx
 

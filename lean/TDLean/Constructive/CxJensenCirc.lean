@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBorelLow
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -50,7 +51,7 @@ theorem jc_sum (S w : Cx) (M : Nat) :
       (R.ofQ (mq (M + 1)) * (normSq S + R.ofQ (mq M) * normSq w)) :=
   RE.eqv [S.re, S.im, w.re, w.im]
     (e1 := (.add (.mul (.const (mq M)) (.add (.mul (.add (.var 0) (.var 2)) (.add (.var 0) (.var 2))) (.mul (.add (.var 1) (.var 3)) (.add (.var 1) (.var 3))))) (.add (.mul (.add (.var 0) (.neg (.add (.mul (.const (mq M)) (.var 2)) (.neg (.mul (.const 0) (.var 3)))))) (.add (.var 0) (.neg (.add (.mul (.const (mq M)) (.var 2)) (.neg (.mul (.const 0) (.var 3))))))) (.mul (.add (.var 1) (.neg (.add (.mul (.const (mq M)) (.var 3)) (.mul (.const 0) (.var 2))))) (.add (.var 1) (.neg (.add (.mul (.const (mq M)) (.var 3)) (.mul (.const 0) (.var 2)))))))))
-    (e2 := (.mul (.const (mq (M + 1))) (.add (.add (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1))) (.mul (.const (mq M)) (.add (.mul (.var 2) (.var 2)) (.mul (.var 3) (.var 3))))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+    (e2 := (.mul (.const (mq (M + 1))) (.add (.add (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1))) (.mul (.const (mq M)) (.add (.mul (.var 2) (.var 2)) (.mul (.var 3) (.var 3))))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 theorem jc_nsneg (a : Cx) : R.Eqv (normSq (ofR (R.ofQ 0) + -a)) (normSq a) :=
   RE.eqv [a.re, a.im]
     (e1 := (.add (.mul (.add (.const 0) (.neg (.var 0))) (.add (.const 0) (.neg (.var 0)))) (.mul (.add (.const 0) (.neg (.var 1))) (.add (.const 0) (.neg (.var 1))))))
@@ -139,7 +140,7 @@ theorem mean_val (p : List Cx) (hp : p.length ≤ 2 ^ m) (r : R) :
   refine eqv_trans (esum_respects' e1) (eqv_trans (bc_sum_swap (K := K) (fun k j => pow (ωm m) (k * j)) _ _) ?_)
   refine eqv_trans (esum_single1 (l := 0) (by omega) (fun k hk hk0 => eqv_trans (mul_respects (eqv_refl _)
     (dft_zero m k (fun hd => by have := Nat.le_of_dvd (by omega) hd; omega))) (mul_zero_eqv _))) ?_
-  exact eqv_trans (mul_respects (jc_m1 _) (dft_full (dvd_zero _))) (eqv_trans (mul_comm _ _)
+  exact eqv_trans (mul_respects (jc_m1 _) (dft_full (Nat.dvd_zero _))) (eqv_trans (mul_comm _ _)
     (mul_respects (eqv_refl _) (eqv_symm (peval_zero p))))
 
 end
@@ -150,7 +151,7 @@ theorem ns_sum_le {z : Nat → Cx} {Y : R} (hY : R.Le (R.ofQ 0) Y) : ∀ M, (∀
   | 0, _ => R.le_of_eqv_of_le (jc_nsofR _) (R.le_of_eqv (RE.eqv [Y] (e1 := .mul (.const 0) (.const 0))
       (e2 := .mul (.mul (.const (mq 0)) (.const (mq 0))) (.var 0)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
   | M + 1, h => by
     have ih := ns_sum_le hY M (fun j hj => h j (by omega))
     have hw := h M (by omega)
@@ -167,11 +168,11 @@ theorem ns_sum_le {z : Nat → Cx} {Y : R} (hY : R.Le (R.ofQ 0) Y) : ∀ M, (∀
       exact RE.eqv [Y] (e1 := .mul (.const (mq (M + 1))) (.add (.mul (.mul (.const (mq M)) (.const (mq M))) (.var 0))
         (.mul (.const (mq M)) (.var 0))))
         (e2 := .mul (.const (mq M)) (.mul (.mul (.const (mq (M + 1))) (.const (mq (M + 1)))) (.var 0))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; first | iring | (push_cast; iring)
     rcases M with _ | N
     · refine R.le_of_eqv_of_le (normSq_respects (jc_0add _)) (R.le_trans (h 0 (by omega)) (R.le_of_eqv
         (RE.eqv [Y] (e1 := .var 0) (e2 := .mul (.mul (.const (mq (0 + 1))) (.const (mq (0 + 1)))) (.var 0)) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring)))
+          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; first | iring | (push_cast; iring))))
     · exact R.le_of_sub_nonneg (nonneg_of_mq_mul (N := N) (R.le_of_le_of_eqv (R.sub_nonneg key)
         (RE.eqv [normSq (esum z (N + 1 + 1)), R.ofQ (mq (N + 1 + 1)) * R.ofQ (mq (N + 1 + 1)) * Y]
           (e1 := .add (.mul (.const (mq (N + 1))) (.var 1)) (.neg (.mul (.const (mq (N + 1))) (.var 0))))

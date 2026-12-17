@@ -17,6 +17,7 @@
   `Classical.choice`.
 -/
 import TDLean.Constructive.ExpMono
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -26,7 +27,7 @@ open Q
 
 theorem quad_term_eqv (t h I J : Q) :
     Eqv (t * h * I * h * J) ((h * h) * (t * (I * J))) := by
-  unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 /-- `|h^{k+2}/(k+2)!| ≤ h² · M^k/k!` for `|h| ≤ M`. -/
 theorem tm2_le {h : Q} {M : Nat} (hh : Le (abs h) (mq M)) (k : Nat) :
@@ -42,7 +43,7 @@ theorem tm2_le {h : Q} {M : Nat} (hh : Le (abs h) (mq M)) (k : Nat) :
   have t := le_of_le_of_eqv (Q.mul_le_mul (abs_nonneg _) (abs_tm_le hh k)
     (Q.mul_nonneg (invSucc_nonneg _) (invSucc_nonneg _)) II)
     (by unfold Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring)
+      show (1 : Q).den = 1 from rfl, Int.natCast_mul]; first | iring | (push_cast; iring))
   exact le_of_eqv_of_le (Q.eqv_symm e)
     (Q.mul_le_mul (Q.mul_nonneg (abs_nonneg _) (abs_nonneg _)) (Q.le_refl _)
       (Q.mul_nonneg (abs_nonneg _) (Q.mul_nonneg (invSucc_nonneg _) (invSucc_nonneg _))) t)
@@ -51,10 +52,10 @@ theorem quad_base_eqv (h t : Q) :
     Eqv ((1 + 1 * h * invSucc 0) + t - (1 + h)) t := by
   unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
     show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem quad_step_eqv (X t c : Q) : Eqv ((X + t) - c) ((X - c) + t) := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- **The quadratic remainder**: `|T_{K+2}(h) − (1 + h)| ≤ h² · T_K(M)` for `|h| ≤ M`. -/
 theorem tay_quad {h : Q} {M : Nat} (hh : Le (abs h) (mq M)) :
@@ -73,11 +74,11 @@ theorem tay_quad {h : Q} {M : Nat} (hh : Le (abs h) (mq M)) :
 theorem deriv_split_eqv (P A T H : Q) :
     Eqv (P - A - A * H) ((P - A * T) + A * (T - (1 + H))) := by
   unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]; ring
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]; iring
 
 theorem CC_eqv (C : Nat) (q : Q) :
     Eqv (ofInt (C : Int) * (q * ofInt (C : Int))) (ofInt ((C * C : Nat) : Int) * q) := by
-  unfold Eqv; simp only [mul_num, mul_den, ofInt, Int.natCast_mul]; push_cast; ring
+  unfold Eqv; simp only [mul_num, mul_den, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **The derivative estimate on the rationals**: at the product degree `L = pdeg M e`, for
   `|a|, |h| ≤ M`, `|T(a+h) − T(a) − T(a) h| ≤ C² h² + 1/(j+1)`. -/
@@ -129,7 +130,7 @@ theorem close3 (p q w p' q' w' : Q) :
     Le (abs ((p + -q) + -w))
       (abs (p' - q' - w') + (abs (p - p') + (abs (q - q') + abs (w - w')))) := by
   have e : Eqv ((p + -q) + -w) ((p' - q' - w') + ((p - p') + (-(q - q') + -(w - w')))) := by
-    unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+    unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
   refine le_of_eqv_of_le (Q.eqv_symm (abs_respects e)) (Q.le_trans (Q.abs_add_le _ _)
     (Q.add_le_add (Q.le_refl _) (Q.le_trans (Q.abs_add_le _ _) (Q.add_le_add (Q.le_refl _)
       (Q.le_trans (Q.abs_add_le _ _) (Q.add_le_add (Q.le_of_eqv (abs_neg _))
@@ -137,10 +138,10 @@ theorem close3 (p q w p' q' w' : Q) :
 
 theorem mul_sub_mul_right (x y h : Q) : Eqv (x * h - y * h) ((x - y) * h) := by
   unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    Int.natCast_mul]; ring
+    Int.natCast_mul]; iring
 
 theorem final_rearr (D J : Q) : Eqv ((D + J) + (J + (J + J))) (D + ((J + J) + (J + J))) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- **The quadratic estimate for `exp`**, on the reals: for rationals `|a|, |h| ≤ M`,
   `|exp (a + h) − exp a − exp a · h| ≤ C² h²`, `C = Cbd M`. -/
@@ -163,8 +164,8 @@ theorem R.exp_quad {M : Nat} {a h : Q} (ha : Q.Le (Q.abs a) (mq M)) (hh : Q.Le (
         2 * (R.bound (R.exp (R.ofQ a)) + R.bound (R.ofQ h)) - 1) + 1 + 1 := by
     generalize R.bound (R.exp (R.ofQ a)) + R.bound (R.ofQ h) = B at hBh hB
     generalize R.bound (R.ofQ h) = Bh at hBh
-    have e1 : 2 * B * (2 * n + 1) + 2 * B = 4 * (B * (n + 1)) := by ring
-    have e2 : Bh * (2 * (2 * n + 1) + 1 + 1) = 4 * (Bh * (n + 1)) := by ring
+    have e1 : 2 * B * (2 * n + 1) + 2 * B = 4 * (B * (n + 1)) := by iring
+    have e2 : Bh * (2 * (2 * n + 1) + 1 + 1) = 4 * (Bh * (n + 1)) := by iring
     have m1 : Bh * (n + 1) ≤ B * (n + 1) := Nat.mul_le_mul_right _ hBh
     have m2 : 1 ≤ B * (n + 1) := Nat.mul_pos hB (Nat.succ_pos n)
     omega
@@ -217,12 +218,12 @@ theorem R.exp_hasDeriv (M : Nat) :
   have s := Q.mul_le_mul (abs_nonneg h) (Q.le_refl _) (Q.mul_nonneg (ofInt_nonneg _)
     (abs_nonneg h)) (Q.le_trans (Q.mul_le_mul (ofInt_nonneg _) (Q.le_refl _) (abs_nonneg _) hω)
       (ofInt_mul_invSucc_le (Nat.le_succ _)))
-  exact le_of_eqv_of_le (by unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring) s
+  exact le_of_eqv_of_le (by unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring) s
 
 theorem id_deriv_eqv (a h : Q) : Eqv (((a + h) + -a) + -(1 * h)) ((0 : Q) - 0) := by
   unfold Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, sub_def,
     show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring
+    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring
 
 /-- A sanity check of the definition: `x' = 1`, with any modulus. -/
 theorem R.id_hasDeriv (M : Nat) (ω : Nat → Nat) : R.HasDerivOn id (fun _ => R.ofQ 1) M ω := by
@@ -236,7 +237,7 @@ theorem R.id_hasDeriv (M : Nat) (ω : Nat → Nat) : R.HasDerivOn id (fun _ => R
 
 theorem ev_rearr (yn In Im Ij : Q) :
     Eqv (((yn + (Im + In)) + Ij) + (In + Im)) ((yn + (In + In)) + ((Im + Im) + Ij)) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- **`≤` from eventual closeness**, with the index function `N` as data: if from `N j` on
   `xₘ ≤ yₘ + 1/(j+1)`, then `x ≤ y`. Through the far index `m = N j + n + j`. -/
@@ -257,7 +258,7 @@ theorem Z_eqv (D θ : Q) (C M : Nat) :
         mq M * (θ + ofInt (C : Int) * θ)))))
       (D + ofInt ((3 + 2 * C + M + M * C : Nat) : Int) * θ) := by
   unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- **The rational core at real points**: the three `exp` readings `T_{K₁}(u₁)`, `T_{K₂}(a)`,
   `T_{K₃}(u₃)` and the reading `h_r`, each within `θ` (tails, and `u₁ ≈ a + η`, `u₃ ≈ a`,
@@ -300,7 +301,7 @@ theorem quad_to_lin {η s : Q} {C2 k w M : Nat} (hw : C2 * (k + 1) ≤ w + 1)
     Le (ofInt (C2 : Int) * (abs η * abs η))
       (invSucc k * abs η + mq M * (ofInt (C2 : Int) * s)) := by
   have e1 : Eqv (ofInt (C2 : Int) * (abs η * abs η)) (abs η * (ofInt (C2 : Int) * abs η)) := by
-    unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+    unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
   have s1 : Le (ofInt (C2 : Int) * abs η) (invSucc k + ofInt (C2 : Int) * s) :=
     Q.le_trans (Q.mul_le_mul (ofInt_nonneg _) (Q.le_refl _) (abs_nonneg _) hη)
       (le_of_eqv_of_le (Q.eqv_symm (Q.mul_add _ _ _))
@@ -331,7 +332,7 @@ theorem read_le {x : R} {M : Nat} (hx : R.Le (R.abs x) (R.ofQ (mq M))) (k : Nat)
     (le_of_le_of_eqv (Q.add_le_add (Q.le_refl _)
     (Q.add_le_add (invSucc_le_one k) (invSucc_le_one k)))
     (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring))
+      show (1 : Q).den = 1 from rfl, Int.natCast_mul]; first | iring | (push_cast; iring)))
 
 theorem mq_up {w : Q} {M : Nat} (h : Q.Le (Q.abs w) (mq (M + 2))) :
     Q.Le (Q.abs w) (mq (dM2 M)) :=
@@ -341,7 +342,7 @@ theorem mq_sum {w v : Q} {M : Nat} (hw : Q.Le (Q.abs w) (mq (M + 2)))
     (hv : Q.Le (Q.abs v) (mq (M + 2))) : Q.Le (Q.abs (w + v)) (mq (dM2 M)) :=
   Q.le_trans (Q.abs_add_le _ _) (le_of_le_of_eqv (Q.add_le_add hw hv)
     (by unfold Q.Eqv dM2; simp only [add_num, add_den, mq, ofInt, Int.natCast_mul]
-        push_cast; ring))
+        first | iring | (push_cast; iring)))
 
 theorem im_le_err4 (m : Nat) : Q.Le (invSucc m) (R.err4 m) :=
   Q.le_trans (Q.le_add_of_nonneg_right (invSucc_nonneg m))
@@ -356,7 +357,7 @@ theorem final_err_eqv (M2 CC Z m : Nat) :
     Eqv (mq M2 * (ofInt (CC : Int) * (invSucc m + invSucc m)) + ofInt (Z : Int) * R.err4 m)
       (ofInt ((2 * (M2 * CC) + 4 * Z : Nat) : Int) * invSucc m) := by
   unfold Eqv R.err4; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-    Int.natCast_mul]; push_cast; ring
+    Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **`exp' = exp` at real points**, with `ω k = C²(k+1)`, `C = Cbd (2(M + 2))`. By `≤` from
   eventual closeness with `N j = (2 M₂ C² + 4Z)(j+1)`: at index `m`, with `a` the reading of `x`

@@ -23,6 +23,7 @@ import TDLean.Constructive.CxWeilBudget
 import TDLean.Constructive.CxEFTopLine
 import TDLean.Constructive.CxEFRightLogd
 import TDLean.Constructive.CxEFPsiL
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -168,14 +169,14 @@ theorem ysL_one {k : Nat} {qq : Q} (h1 : Q.Le y0c qq) : R.Le (R.ofQ 1) (R.abs (R
 theorem pt_true (x : R) (ys : Q) :
     Eqv ((⟨x, R.ofQ (ysg (ys * invSucc 1) true)⟩ : Cx) + ⟨x, R.ofQ (ysg (ys * invSucc 1) true)⟩) ⟨x + x, R.ofQ ys⟩ :=
   ⟨R.eqv_refl _, RE.eqv [] (e1 := .add (.const (ys * invSucc 1)) (.const (ys * invSucc 1))) (e2 := .const ys) fun v => by
-    simp only [RE.ev]; generalize ys = a; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring⟩
+    simp only [RE.ev]; generalize ys = a; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring⟩
 
 theorem pt_false (x : R) (ys : Q) :
     Eqv ((⟨x, R.ofQ (ysg (ys * invSucc 1) false)⟩ : Cx) + ⟨x, R.ofQ (ysg (ys * invSucc 1) false)⟩) (conj ⟨x + x, R.ofQ ys⟩) :=
   ⟨R.eqv_refl _, RE.eqv [] (e1 := .add (.const (-(ys * invSucc 1))) (.const (-(ys * invSucc 1)))) (e2 := .neg (.const ys))
     fun v => by
       simp only [RE.ev]; generalize ys = a; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num,
-        neg_den]; push_cast; ring⟩
+        neg_den]; push_cast; iring⟩
 
 theorem re2_of {x : R} (hx1 : R.Le (R.ofQ (invSucc 3)) x) : R.Le (R.ofQ (invSucc 1)) (x + x) :=
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc 1)) (e2 := .add (.const (invSucc 3)) (.const (invSucc 3)))
@@ -218,7 +219,7 @@ theorem tbW_alg (a b c d e f : Nat) :
       (.add (.add (.const (mq b)) (.const (mq d))) (.mul (.const (mq 2)) (.add (.add (.const (mq e)) (.const (mq f)))
         (.const (mq a)))))))
     (e2 := .const (mq (2 * a + (b + c + (b + d + 2 * ((e + f) + a)))))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- **`TopB` as an integer**, with `‖log π‖ ≤ c` and the constant part of `PsiB` at most `b`. -/
 theorem topB_le (T S0 N : Nat) {c b : Nat} (hc : R.Le (norm (ofR (R.ofQ 1) * ofR R.lpi)) (R.ofQ (mq c)))
@@ -234,14 +235,14 @@ theorem kl_core (A cQ q k L : Nat) (hQ : q ≤ cQ * ((2 * k + 3 + 8) * (2 * k + 
   have h11 : (2 * k + 3 + 8) * (2 * k + 3 + 8) ≤ 121 * ((k + 1) * (k + 1)) := by
     have h : 2 * k + 3 + 8 ≤ 11 * (k + 1) := by omega
     refine Nat.le_trans (Nat.mul_le_mul h h) (Nat.le_of_eq ?_)
-    ring
+    iring
   have hX : cQ * ((2 * k + 3 + 8) * (2 * k + 3 + 8)) ≤ 121 * (cQ * ((k + 1) * (k + 1))) := by
-    refine Nat.le_trans (Nat.mul_le_mul_left _ h11) (Nat.le_of_eq ?_); ring
+    refine Nat.le_trans (Nat.mul_le_mul_left _ h11) (Nat.le_of_eq ?_); iring
   have hq1 : 1 ≤ (k + 1) * (k + 1) := Nat.mul_pos (Nat.succ_pos k) (Nat.succ_pos k)
   have hq : k + 1 ≤ (k + 1) * (k + 1) := Nat.le_mul_of_pos_right _ (Nat.succ_pos k)
   have hA : A ≤ A * ((k + 1) * (k + 1)) := Nat.le_mul_of_pos_right _ hq1
   have e : (A + 4 + 4114 * cQ) * (k + 1) * (k + 1) =
-      A * ((k + 1) * (k + 1)) + 4 * ((k + 1) * (k + 1)) + 4114 * (cQ * ((k + 1) * (k + 1))) := by ring
+      A * ((k + 1) * (k + 1)) + 4 * ((k + 1) * (k + 1)) + 4114 * (cQ * ((k + 1) * (k + 1))) := by iring
   rw [e]
   generalize cQ * ((2 * k + 3 + 8) * (2 * k + 3 + 8)) = P at hQ hX
   generalize cQ * ((k + 1) * (k + 1)) = X at hX

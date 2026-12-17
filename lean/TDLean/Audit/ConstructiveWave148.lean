@@ -71,11 +71,11 @@ import TDLean.Constructive.CxStripId
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.q_L16
 
-/-- info: 'TDLean.Constructive.Cx.cJ' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.cJ' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cJ
 
-/-- info: 'TDLean.Constructive.Cx.cK' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.cK' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cK
 
@@ -147,7 +147,7 @@ import TDLean.Constructive.CxStripId
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.hi_of_abs
 
-/-- info: 'TDLean.Constructive.Cx.start_one' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.start_one' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.start_one
 

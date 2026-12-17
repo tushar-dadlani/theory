@@ -10,10 +10,18 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRectExact
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
 open Q
+
+/-- `cering` with Mathlib's `ring` as the closer (the `iring` version exhausts memory here). -/
+macro "ceringR" : tactic =>
+  `(tactic| (simp only [CE.ri, RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring))
 
 set_option linter.unusedSimpArgs false
 
@@ -39,9 +47,9 @@ theorem tm1_succ_le (n : Nat) : Q.Le (tm (mq 1) (n + 1)) (tm (mq 1) n) := by
   have h := tm_nonneg 1 n
   generalize tm (mq 1) n = T at h ⊢
   refine Q.le_trans (Q.le_of_eqv (show Q.Eqv (T * mq 1 * invSucc n) (T * invSucc n) by
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)) ?_
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)) ?_
   refine Q.le_trans (Q.mul_le_mul_left' h (invSucc_le_one n)) (Q.le_of_eqv ?_)
-  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem expC_rstl {a : Nat → Cx} {A : Nat} (hA : ExpCoeffs a A) : ExpCoeffs (rstl a) A := fun n =>
   R.le_trans (hA (n + 1)) (R.ofQ_le (Q.mul_le_mul_left' (ofInt_nonneg _) (tm1_succ_le n)))
@@ -60,11 +68,11 @@ theorem expC_rshd {a : Nat → Cx} {A : Nat} (hA : ExpCoeffs a A) : ExpCoeffs (r
 theorem rs1_base_alg (z a : Cx) :
     Eqv (ofR (R.ofQ 0) * ofR (R.ofQ 1) + a * (ofR (R.ofQ 1) * z)) (z * (a * ofR (R.ofQ 1))) :=
   CE.eqv [z, a] (e1 := .add (.mul (.const 0) (.const 1)) (.mul (.var 1) (.mul (.const 1) (.var 0))))
-    (e2 := .mul (.var 0) (.mul (.var 1) (.const 1))) (fun v => by cering) (fun v => by cering)
+    (e2 := .mul (.var 0) (.mul (.var 1) (.const 1))) (fun v => by ceringR) (fun v => by ceringR)
 
 theorem rs1_step_alg (z S a P : Cx) : Eqv (z * S + a * (P * z)) (z * (S + a * P)) :=
   CE.eqv [z, S, a, P] (e1 := .add (.mul (.var 0) (.var 1)) (.mul (.var 2) (.mul (.var 3) (.var 0))))
-    (e2 := .mul (.var 0) (.add (.var 1) (.mul (.var 2) (.var 3)))) (fun v => by cering) (fun v => by cering)
+    (e2 := .mul (.var 0) (.add (.var 1) (.mul (.var 2) (.var 3)))) (fun v => by ceringR) (fun v => by ceringR)
 
 theorem psumN_rssh1 (a : Nat → Cx) (z : Cx) : ∀ N, Eqv (psumN (rssh1 a) z (N + 1)) (z * psumN a z N)
   | 0 => rs1_base_alg z (a 0)
@@ -147,7 +155,7 @@ theorem res_pt_alg (z K c e0 e1 e2 S : Cx) :
         (.mul (.var 1) (.var 1)))))
       (.mul (.mul (.mul (.var 2) (.var 2)) (.var 2)) (.mul (.mul (.mul (.mul (.var 0) (.var 1)) (.mul (.var 0) (.var 1)))
         (.mul (.var 0) (.var 1))) (.mul (.var 6) (.var 1)))))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringR) (fun v => by ceringR)
 
 theorem res_one_alg (K c e1 e2 S X : Cx) (hX : Eqv X (ofR (R.ofQ 1))) :
     Eqv (ecoef 0 * (K * K * K * K) + (c * e1) * (X * (K * K * K)) + (c * c * e2) * (X * X * (K * K)) +
@@ -166,7 +174,7 @@ theorem res_one_alg (K c e1 e2 S X : Cx) (hX : Eqv X (ofR (R.ofQ 1))) :
         (.mul (.mul (.var 1) (.var 2)) (.mul (.mul (.var 0) (.var 0)) (.var 0))))
         (.mul (.mul (.mul (.var 1) (.var 1)) (.var 3)) (.mul (.var 0) (.var 0))))
         (.mul (.mul (.mul (.var 1) (.var 1)) (.var 1)) (.mul (.var 4) (.var 0))))
-      (fun v => by cering) (fun v => by cering)
+      (fun v => by ceringR) (fun v => by ceringR)
   refine eqv_trans ?_ e
   exact add_respects (add_respects (add_respects (eqv_refl _) (mul_respects (eqv_refl _) (mul_respects hX (eqv_refl _))))
     (mul_respects (eqv_refl _) (mul_respects (mul_respects hX hX) (eqv_refl _))))
@@ -190,7 +198,7 @@ theorem res_fin_alg (c e1 e2 S0 Z4 Z3 Z2 : Cx) (h4 : Eqv Z4 (ofR (R.ofQ 0))) (h3
   exact CE.eqv [c, e1, e2, S0, c2pi] (e1 := .add (.add (.add (.const 0) (.mul (.mul (.var 0) (.var 1)) (.const 0)))
       (.mul (.mul (.mul (.var 0) (.var 0)) (.var 2)) (.const 0))) (.mul (.mul (.mul (.var 0) (.var 0)) (.var 0))
       (.mul (.var 4) (.var 3))))
-    (e2 := .mul (.var 4) (.mul (.mul (.mul (.var 0) (.var 0)) (.var 0)) (.var 3))) (fun v => by cering) (fun v => by cering)
+    (e2 := .mul (.var 4) (.mul (.mul (.mul (.var 0) (.var 0)) (.var 0)) (.var 3))) (fun v => by ceringR) (fun v => by ceringR)
 
 include hM hM1 hx1 hx2 hy1 hy2 in
 /-- **`∮_{∂r} e^{cz} K⁴ = 2πi c³/6`** (`K = 1/z` on `∂r`, `0` inside `r`). -/
@@ -214,7 +222,7 @@ theorem resid4 (c : Cx) {Bc : Nat} (hc : R.Le (norm c) (R.ofQ (mq Bc))) {ω : Na
           (c * c * ecoef 2) * (rxKK E0 z * rxKK E0 z) + (c * c * c) * (rsF c z * rxKK E0 z)) := by
     intro z hz
     have eS : Eqv (rsS3 (c * z)) (rsF c z) := rsS3Ent.eF (CE.eqv [c, z] (e1 := .mul (.var 0) (.var 1))
-      (e2 := .add (.mul (.var 0) (.var 1)) (.const 0)) (fun v => by cering) (fun v => by cering))
+      (e2 := .add (.mul (.var 0) (.var 1)) (.const 0)) (fun v => by ceringR) (fun v => by ceringR))
     refine eqv_trans (mul_respects (rs_exp3 (c * z)) (eqv_refl _)) (eqv_trans (res_pt_alg _ _ _ _ _ _ _) ?_)
     refine eqv_trans (res_one_alg _ _ _ _ _ _ (rxKK_mul hz)) ?_
     exact add_respects (eqv_refl _) (mul_respects (eqv_refl _) (mul_respects eS (eqv_refl _)))
@@ -243,7 +251,7 @@ theorem resid4 (c : Cx) {Bc : Nat} (hc : R.Le (norm c) (R.ofQ (mq Bc))) {ω : Na
   have cif := rect_cif (F := rsF c) (fun e => hF.eF e) hF.uF hF.der (fun z hz => hF.bF z hz) (fun z hz => hF.bF' z hz) hM1
     (px := 0) (py := 0) (C := 0) (by decide) (by decide) r (fun z hz => hz) hM (fun z hz => rxin_box hM hz) hx1 hx2 hy1 hy2 uFK
   have e0 : Eqv (rsF c (ctr 0 0)) (rsS3c 0) := eqv_trans (rsS3Ent.eF (CE.eqv [c] (e1 := .add (.mul (.var 0) (.const 0)) (.const 0))
-    (e2 := .const 0) (fun v => by cering) (fun v => by cering))) rsS3_zero
+    (e2 := .const 0) (fun v => by ceringR) (fun v => by ceringR))) rsS3_zero
   refine eqv_trans s1 (eqv_trans (add_respects (eqv_trans s2 (add_respects (eqv_trans s3 (add_respects (eqv_refl _) m3))
     m2)) m1) ?_)
   exact res_fin_alg c (ecoef 1) (ecoef 2) (rsS3c 0) _ _ _ k4 (k3 |> fun h => h) k2 |> fun h =>

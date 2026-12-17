@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZFLog
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -34,16 +35,16 @@ theorem rnd_spec {x : Q} (hx : Q.Le 0 x) :
   generalize x.num.toNat = N at *
   -- `2dT + r = 2N + d`, `0 ≤ r < 2d`
   have e' : 2 * ((x.den : Int) * (T : Int)) + (r : Int) = 2 * (N : Int) + (x.den : Int) := by
-    have := congrArg (fun n : Nat => (n : Int)) e; push_cast at this; rw [← this]; ring
+    have := congrArg (fun n : Nat => (n : Int)) e; push_cast at this; rw [← this]; iring
   have hr' : (r : Int) < 2 * (x.den : Int) := by have := Int.ofNat_lt.mpr hr; push_cast at this; exact this
   constructor
   · unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast
     rw [← hN]
-    have k : ((T : Int) * 2 + -1) * (x.den : Int) = 2 * ((x.den : Int) * (T : Int)) - (x.den : Int) := by ring
+    have k : ((T : Int) * 2 + -1) * (x.den : Int) = 2 * ((x.den : Int) * (T : Int)) - (x.den : Int) := by iring
     rw [k]; generalize (x.den : Int) * (T : Int) = P at *; omega
   · unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den]; push_cast
     rw [← hN]
-    have k : ((T : Int) * 2 + 1) * (x.den : Int) = 2 * ((x.den : Int) * (T : Int)) + (x.den : Int) := by ring
+    have k : ((T : Int) * 2 + 1) * (x.den : Int) = 2 * ((x.den : Int) * (T : Int)) + (x.den : Int) := by iring
     rw [k]; generalize (x.den : Int) * (T : Int) = P at *; omega
 
 /-- **The zone of a zero**: `1/2 ≤ Re w ≤ 2`, `|Im w − T| ≤ 11/20`, `T ≥ 6`. -/

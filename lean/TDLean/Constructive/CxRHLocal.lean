@@ -13,6 +13,7 @@
 import TDLean.Constructive.CxHoloUniform
 import TDLean.Constructive.CxZetaChain
 import TDLean.Constructive.CxRH
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -63,11 +64,11 @@ theorem lip_uc {L k : Nat} {a b : R} (h : R.Le a (R.ofQ (mq L) * b)) (hb : R.Le 
   R.le_trans h (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hb) (R.le_trans (R.le_of_eqv (ofQ_mulE _ _))
     (R.ofQ_le (by
       unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-      have e : ((L : Int) * ((k : Int) + 1) + (k : Int) + 1) = ((L : Int) + 1) * ((k : Int) + 1) := by ring
+      have e : ((L : Int) * ((k : Int) + 1) + (k : Int) + 1) = ((L : Int) + 1) * ((k : Int) + 1) := by iring
       rw [e]
       have h0 : (0 : Int) ≤ (L : Int) * ((k : Int) + 1) := Int.mul_nonneg (by omega) (by omega)
-      have e2 : (L : Int) * 1 * ((k : Int) + 1) = (L : Int) * ((k : Int) + 1) := by ring
-      have e3 : (1 : Int) * (1 * (((L : Int) + 1) * ((k : Int) + 1))) = (L : Int) * ((k : Int) + 1) + ((k : Int) + 1) := by ring
+      have e2 : (L : Int) * 1 * ((k : Int) + 1) = (L : Int) * ((k : Int) + 1) := by iring
+      have e3 : (1 : Int) * (1 * (((L : Int) + 1) * ((k : Int) + 1))) = (L : Int) * ((k : Int) + 1) + ((k : Int) + 1) := by iring
       rw [e2, e3]; omega))))
 
 /-- The Lipschitz constant of `G` on the strip piece. -/
@@ -107,9 +108,9 @@ theorem sq_db {m : Nat} {σ y0 : Q} {s : Cx} (h1 : R.Le (R.abs (s.re + -R.ofQ σ
     (e2 := .const (lh m + lh m)) fun _ => Q.eqv_refl _)) (R.ofQ_le (by
       unfold lh q15 rho Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
       have e1 : (1 * (5 * (16 * (8 * (m : Int) + 7) + 15 + 1)) + 1 * (5 * (16 * (8 * (m : Int) + 7) + 15 + 1))) * (1 * (8 * (m : Int) + 7 + 1)) =
-          10240 * (((m : Int) + 1) * ((m : Int) + 1)) := by ring
+          10240 * (((m : Int) + 1) * ((m : Int) + 1)) := by iring
       have e2 : 4 * (5 * (16 * (8 * (m : Int) + 7) + 15 + 1) * (5 * (16 * (8 * (m : Int) + 7) + 15 + 1))) =
-          1638400 * (((m : Int) + 1) * ((m : Int) + 1)) := by ring
+          1638400 * (((m : Int) + 1) * ((m : Int) + 1)) := by iring
       rw [e1, e2]
       have h0 : (0 : Int) ≤ ((m : Int) + 1) * ((m : Int) + 1) := Int.mul_nonneg (by omega) (by omega)
       omega)))

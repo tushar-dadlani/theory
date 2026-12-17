@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRootBd
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -72,7 +73,7 @@ theorem norm_le_parts {w : Cx} {B : Nat} (h1 : R.Le (R.abs w.re) (R.ofQ (mq B)))
     (e2 := .const (mq (2 * B))) fun v => by qringc))
 
 theorem Q.add_assoc' (a b c : Q) : Q.Eqv ((a + b) + c) (a + (b + c)) := by
-  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- `(η/4 + η/8) + η/8 ≤ η/2`. -/
 theorem q_478 (K : Nat) : Q.Le ((invSucc (2 * (2 * K + 1) + 1) + invSucc (2 * (2 * (2 * K + 1) + 1) + 1)) +
@@ -131,7 +132,7 @@ abbrev sepK (p : List Cx) (m M c : Nat) : Nat := c * sepL p m M + c + sepL p m M
 abbrev sepE (p : List Cx) (m M c : Nat) : Nat := 2 * (2 * sepK p m M c + 1) + 1
 
 theorem invSucc_mul (c L : Nat) : Q.Eqv (invSucc (c * L + c + L)) (invSucc c * invSucc L) := by
-  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
 
 /-- **Root separation**: where `|p(x)| ≥ 1/(c+1)` for `x ∈ r`, every root has `‖x − w‖ ≥ 1/(K+1)`. -/
 theorem root_sep {r : Rct} {M m c : Nat} (hM : r.Bd M) {p : List Cx} (hlen : p.length = m + 2)

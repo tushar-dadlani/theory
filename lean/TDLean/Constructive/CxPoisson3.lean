@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPoisson2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -48,7 +49,7 @@ theorem gC_bd (m : Nat) : R.Le (norm (gC p' q m)) (R.ofQ (mq (gKc p')) * (r2 m *
         fun _ => Q.eqv_refl _) (R.ofQ_eqv (gx_gb p' q m))) (R.eqv_refl _)))
   have hmm : Q.Le (mq m * invSucc p') (mq m * (mq m * invSucc p')) := by
     rcases Nat.eq_zero_or_pos m with h | h
-    · subst h; unfold Q.Le mq ofInt; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+    · subst h; unfold Q.Le mq ofInt; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
     · refine Q.le_trans (Q.le_of_eqv (Q.eqv_symm (one_mul' _))) (Q.mul_le_mul (by unfold Q.Le; decide)
         ?_ hb0 (Q.le_refl _))
       unfold Q.Le mq ofInt; simp only [show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
@@ -61,7 +62,7 @@ theorem gC_bd (m : Nat) : R.Le (norm (gC p' q m)) (R.ofQ (mq (gKc p')) * (r2 m *
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
         simp only [add_num, add_den, mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-          show (2 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+          show (2 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))) ?_
     refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (by unfold Q.Le; decide)) (R.ofQ_le hmm)) ?_
     refine rmul_le2 hpi2 (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq m * (mq m * invSucc p')))
       (e2 := .mul (.const (mq m)) (.const (mq m * invSucc p'))) fun _ => Q.eqv_refl _))
@@ -80,7 +81,7 @@ theorem gC_bd (m : Nat) : R.Le (norm (gC p' q m)) (R.ofQ (mq (gKc p')) * (r2 m *
       (.var 0)) (.mul (.const (mq (6 * (p' + 1) * (p' + 1)))) (.var 0))))
     (e2 := .mul (.const (mq (gKc p'))) (.mul (.var 0) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold gKc Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 end
 
@@ -156,7 +157,7 @@ theorem gTail_tele (M : Nat) :
     (e2 := .mul (.const (mq (2 * gKc p'))) (.add (.var 0) (.neg (.var 1)))) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv mq ofInt
       simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, Int.natCast_mul]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 end
 
@@ -268,7 +269,7 @@ theorem E_step (S X W D T : Cx) (M : Nat) (hW : Eqv W (ofR (R.ofQ 1) + (D + D)))
         generalize v 3 = d; unfold Q.Eqv mq ofInt
         simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
           show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring,
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring,
     RE.eqv [S.im, X.im, D.re, D.im]
       (e1 := .add (.add (.add (.var 0) (.add (.var 1) (.var 1))) (.const 0))
         (.neg (.add (.mul (.const (mq (M + 1))) (.add (.const 0) (.add (.var 3) (.var 3))))
@@ -281,7 +282,7 @@ theorem E_step (S X W D T : Cx) (M : Nat) (hW : Eqv W (ofR (R.ofQ 1) + (D + D)))
         generalize v 3 = d; unfold Q.Eqv mq ofInt
         simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
           show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 /-- **`‖S_M − M W‖ ≤ 4K (1 − 1/(M+1))`.** -/
 theorem gS_close : ∀ M, R.Le (norm (gS p' q M + -(ofR (R.ofQ (mq M)) * gWW p' q)))
@@ -316,7 +317,7 @@ theorem gS_close : ∀ M, R.Le (norm (gS p' q M + -(ofR (R.ofQ (mq M)) * gWW p' 
         unfold Q.Eqv mq ofInt
         simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
           show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-        push_cast; ring
+        first | iring | (push_cast; iring)
 
 theorem gS_close' (M : Nat) :
     R.Le (norm (gS p' q M + -(ofR (R.ofQ (mq M)) * gWW p' q))) (R.ofQ (mq (4 * gKc p'))) :=

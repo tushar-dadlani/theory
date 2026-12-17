@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSpace
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -229,7 +230,7 @@ theorem ibp_bd_gen {z : Cx} (hz : R.Le (R.ofQ 0) z.re) {q : Q} (hq0 : Q.Le 0 q) 
   exact RE.eqv [R.ofQ (Q.abs (b - a))]
     (e1 := .add (.add (.mul (.const (mq 2)) (.var 0)) (.mul (.const (mq 2)) (.var 0))) (.add (.const (mq 2)) (.const (mq 2))))
     (e2 := .add (.const (mq 4)) (.mul (.const (mq 4)) (.var 0))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- **The ε-weight**: `e^{−εx/2}·e^{x/2}e^{−zeˣ} = e^{(1−ε)x/2}e^{−zeˣ}`. -/
 theorem wv_eE (e : Nat) (z : Cx) (x : R) :

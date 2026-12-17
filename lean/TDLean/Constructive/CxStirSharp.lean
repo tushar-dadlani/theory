@@ -30,6 +30,7 @@ import TDLean.Constructive.CxZetaHolo
 import TDLean.Constructive.CxDirPoly
 import TDLean.Constructive.CxWindVal
 import TDLean.Constructive.PiFacts
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -77,7 +78,7 @@ theorem scl_hi (e : Nat) (t : R) : R.Le (scl e t) (R.ofQ (sbq e)) := R.clampQ_hi
 theorem scl_abs (e : Nat) (t : R) : R.Le (R.abs (scl e t)) (R.ofQ (sbq e)) :=
   R.abs_le_of_both (scl_hi e t) (R.le_trans (R.neg_le_neg (scl_lo e t)) (R.le_of_eqv (RE.eqv []
     (e1 := .neg (.const (-(sbq e)))) (e2 := .const (sbq e)) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)))
+      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))
 
 theorem scl_abs2 (e : Nat) (t : R) : R.Le (R.abs (scl e t)) (R.ofQ (mq 2)) :=
   R.le_trans (scl_abs e t) (R.ofQ_le (sb_le_two e))
@@ -460,7 +461,7 @@ theorem uci_lipP {f : R → R} {M P : Nat}
   refine R.le_of_eqv_of_le (norm_respects e) (R.le_of_eqv_of_le (norm_ofR _) (R.le_trans (hf x y) ?_))
   refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hxy) (R.le_of_eqv ?_)
   exact R.eqv_trans (RE.eqv [] (e1 := .mul (.const (mq (P + 1))) (.const (invSucc (k * (P + 1) + P))))
-    (e2 := .const (invSucc (k * (P + 1) + P) * mq (P + 1))) fun _ => by qrh2) (R.ofQ_eqv (by unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))
+    (e2 := .const (invSucc (k * (P + 1) + P) * mq (P + 1))) fun _ => by qrh2) (R.ofQ_eqv (by unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))
 
 theorem uci_id0 : UCI (fun t => ofR (t + -R.ofQ 0)) 1 (fun k => k * (0 + 1) + 0) :=
   uci_lipP fun x y => R.le_of_eqv (R.eqv_trans (R.abs_respects (RE.eqv [x, y]

@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.CxZetaLogBd
 import TDLean.Constructive.CxMomentExact
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -34,7 +35,7 @@ theorem wF1cI_re (F F' : Cx → Cx) (m : Nat) (c0 z : Cx) :
     (e1 := .add (.mul (.var 0) (.const 0)) (.neg (.mul (.var 1) (.const 1)))) (e2 := .neg (.var 1)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring) ?_
+        show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring) ?_
   exact R.neg_respects e
 
 section Side
@@ -67,7 +68,7 @@ theorem sideV_re {c E' : Nat} (hE : 2 * (2 * c + 1) + 1 ≤ E')
         (e1 := .neg (.add (.mul (.var 0) (.var 1)) (.mul (.var 2) (.var 3))))
         (e2 := .add (.mul (.var 0) (.neg (.var 1))) (.neg (.mul (.var 2) (.var 3)))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv
-          simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; ring)
+          simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; iring)
         (R.add_respects (R.eqv_refl _) (R.neg_respects (R.mul_respects (R.add_respects hcl (R.eqv_refl _)) (R.eqv_refl _)))))
     s4
   exact R.integral_unique (R.integral_spec (reUCI hg) hM.y1 hM.y2) s5
@@ -146,7 +147,7 @@ theorem wind1_re {r : Rct} {F F' : Cx → Cx} (hF : HoloR r F F') {c : Nat} (hlo
     (e2 := .add (.add (.add (.add (.add (.neg (.var 6)) (.var 7)) (.neg (.var 8))) (.var 9)) (.neg (.var 10))) (.var 11))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv
-      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; ring
+      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 end Side
 

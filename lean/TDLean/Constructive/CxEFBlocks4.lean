@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEFBlocks3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -86,7 +87,7 @@ theorem join_gen2 :
 
 end
 
-theorem qneg_neg2 (a : Q) : Q.Eqv (-(-a)) a := by unfold Q.Eqv; simp only [neg_num, neg_den]; ring
+theorem qneg_neg2 (a : Q) : Q.Eqv (-(-a)) a := by unfold Q.Eqv; simp only [neg_num, neg_den]; iring
 
 section
 variable {Hl : Cx → Cx} (hHe : ∀ {a b : Cx}, Eqv a b → Eqv (Hl a) (Hl b)) {X M N : Nat} {y : Nat → Q}

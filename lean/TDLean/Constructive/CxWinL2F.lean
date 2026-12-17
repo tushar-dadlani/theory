@@ -12,6 +12,7 @@
   Nothing here is progress on RH: an equivalence between unproved statements. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWinL2E
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -35,14 +36,14 @@ def wlG (ε : Q) : Nat → R
 theorem wlEx_zero (ε : Q) : R.Eqv (wlEx ε 0) (R.ofQ 1) :=
   R.eqv_trans (R.exp_respects (RE.eqv [] (e1 := .neg (.mul (.const ε) (.const (mq 0)))) (e2 := .const 0) fun v => by
     simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [neg_num, neg_den, mul_num, mul_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring)) R.exp_zero
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring)) R.exp_zero
 
 theorem wlEx_succ (ε : Q) (n : Nat) : R.Eqv (R.exp (-(R.ofQ ε)) * wlEx ε n) (wlEx ε (n + 1)) :=
   R.eqv_trans (R.eqv_symm (R.exp_add _ _)) (R.exp_respects (RE.eqv []
     (e1 := .add (.neg (.const ε)) (.neg (.mul (.const ε) (.const (mq n)))))
     (e2 := .neg (.mul (.const ε) (.const (mq (n + 1))))) fun v => by
       simp only [RE.ev]; generalize ε = e; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring))
+      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring))
 
 /-- **`(1 − e^{−ε})·Σ_{n≤N} e^{−εn} = 1 − e^{−ε(N+1)}`.** -/
 theorem wlG_id (ε : Q) : ∀ N, R.Eqv ((R.ofQ 1 + -R.exp (-(R.ofQ ε))) * wlG ε N) (R.ofQ 1 + -wlEx ε (N + 1))
@@ -82,12 +83,12 @@ theorem wl_expneg_le {ε : Q} (hε : Q.Lt 0 ε) :
     refine R.le_trans ?_ (R.one_add_le_exp (R.ofQ_le (Q.le_of_lt hε)))
     refine R.le_trans (R.ofQ_le (Q.le_trans (Q.le_of_eqv ?_) (Q.add_le_add (Q.le_refl 1) hE))) (R.le_of_eqv R.ofQ_add)
     unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; push_cast; iring
   have hxy : R.Eqv (R.exp (-(R.ofQ ε)) * R.exp (R.ofQ ε)) (R.ofQ 1) :=
     R.eqv_trans (R.eqv_symm (R.exp_add _ _)) (R.eqv_trans (R.exp_respects (RE.eqv [] (e1 := .add (.neg (.const ε)) (.const ε))
       (e2 := .const 0) fun v => by simp only [RE.ev]; generalize ε = e; unfold Q.Eqv
                                    simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-                                     show (0 : Q).den = 1 from rfl]; push_cast; ring)) R.exp_zero)
+                                     show (0 : Q).den = 1 from rfl]; push_cast; iring)) R.exp_zero)
   have hx0 := R.exp_nonneg (-(R.ofQ ε))
   have h1 : R.Le (R.exp (-(R.ofQ ε)) * R.ofQ (mq (ε.den + 2) * invSucc ε.den)) (R.ofQ 1) :=
     R.le_trans (R.mul_le_mul_left' hx0 hy) (R.le_of_eqv hxy)
@@ -96,11 +97,11 @@ theorem wl_expneg_le {ε : Q} (hε : Q.Lt 0 ε) :
   refine R.le_trans (R.le_of_eqv ?_) (R.le_trans h2 (R.le_of_eqv ?_))
   · refine RE.eqv [x] (e1 := .var 0) (e2 := .mul (.const (mq (ε.den + 1) * invSucc (ε.den + 1)))
       (.mul (.var 0) (.const (mq (ε.den + 2) * invSucc ε.den)))) fun v => ?_
-    simp only [RE.ev]; generalize v 0 = z; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; generalize v 0 = z; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
   · exact RE.eqv [] (e1 := .mul (.const (mq (ε.den + 1) * invSucc (ε.den + 1))) (.const 1))
       (e2 := .const (mq (ε.den + 1) * invSucc (ε.den + 1))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **`Σ_{n≤N} e^{−εn} ≤ den ε + 2`.** -/
 theorem wlG_bd {ε : Q} (hε : Q.Lt 0 ε) (N : Nat) : R.Le (wlG ε N) (R.ofQ (mq (ε.den + 2))) := by
@@ -114,7 +115,7 @@ theorem wlG_bd {ε : Q} (hε : Q.Lt 0 ε) (N : Nat) : R.Le (wlG ε N) (R.ofQ (mq
     exact R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc (ε.den + 1)))
       (e2 := .add (.const 1) (.neg (.const (mq (ε.den + 1) * invSucc (ε.den + 1))))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)
   have h1 : R.Le (R.ofQ (invSucc (ε.den + 1)) * wlG ε N) (R.ofQ 1) :=
     R.le_trans (R.mul_le_mul_nonneg hc hG) (R.le_trans (R.le_of_eqv hid)
       (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg hy0)) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const 1) (.neg (.const 0)))
@@ -124,10 +125,10 @@ theorem wlG_bd {ε : Q} (hε : Q.Lt 0 ε) (N : Nat) : R.Le (wlG ε N) (R.ofQ (mq
   refine R.le_trans (R.le_of_eqv ?_) (R.le_trans h2 (R.le_of_eqv ?_))
   · refine RE.eqv [G] (e1 := .var 0) (e2 := .mul (.const (mq (ε.den + 2))) (.mul (.const (invSucc (ε.den + 1))) (.var 0)))
       fun v => ?_
-    simp only [RE.ev]; generalize v 0 = z; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; generalize v 0 = z; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
   · exact RE.eqv [] (e1 := .mul (.const (mq (ε.den + 2))) (.const 1)) (e2 := .const (mq (ε.den + 2))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-! ## Pieces -/
 
@@ -171,7 +172,7 @@ theorem wl_exp_comb {ε σ : Q} (h : Q.Le (ε + ε) σ) (n : Nat) :
   exact RE.eqv [] (e1 := .add (.neg (.mul (.const (ε + ε)) (.const (mq n)))) (.mul (.const ε) (.const (mq (n + 1)))))
     (e2 := .add (.const ε) (.neg (.mul (.const ε) (.const (mq n))))) fun v => by
       simp only [RE.ev]; generalize ε = e; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 /-- The piece bound `∫_n^{n+1} q²e^{−σu} ≤ |C|e^{ε}·e^{−εn}` from `L2Growth`. -/
 theorem wl_piece_bd {ε σ : Q} (hε : Q.Lt 0 ε) (h2 : Q.Le (ε + ε) σ) {C : R}
@@ -214,7 +215,7 @@ theorem rh_iff_window_L2 : RiemannHypothesis ↔
   have hε : Q.Lt 0 (σ * invSucc 1) := by
     unfold Q.Lt invSucc at *; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
       show (0 : Q).den = 1 from rfl] at *; push_cast at *; omega
-  exact L2growth_L2w hε (Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))
+  exact L2growth_L2w hε (Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring))
     (h _ hε)
 
 end Cx

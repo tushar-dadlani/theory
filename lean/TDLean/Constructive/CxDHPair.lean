@@ -29,6 +29,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDHArch
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

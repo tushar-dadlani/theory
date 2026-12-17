@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRadiusDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -50,7 +51,7 @@ theorem R.lower_of_mul_ge {X : R} {B : Nat} (h : R.Le (R.ofQ 1) (X * R.ofQ (mq (
       fun v => by
         simp only [RE.ev]; generalize v 0 = u
         unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-        push_cast; ring)))
+        first | iring | (push_cast; iring))))
 
 namespace Cx
 
@@ -112,7 +113,7 @@ theorem sq_le_two_sq (A B : R) : R.Le ((A + B) * (A + B)) ((A * A + B * B) + (A 
   R.le_of_eqv_of_le (RE.eqv [A, B] (e1 := .mul (.add (.var 0) (.var 1)) (.add (.var 0) (.var 1)))
     (e2 := .add (.mul (.add (.var 0) (.var 1)) (.add (.var 0) (.var 1))) (.const 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
     (R.le_of_le_of_eqv (R.add_le_add (R.le_refl _) (R.mul_self_nonneg (A + -B))) (RE.eqv [A, B]
       (e1 := .add (.mul (.add (.var 0) (.var 1)) (.add (.var 0) (.var 1)))
         (.mul (.add (.var 0) (.neg (.var 1))) (.add (.var 0) (.neg (.var 1)))))
@@ -121,7 +122,7 @@ theorem sq_le_two_sq (A B : R) : R.Le ((A + B) * (A + B)) ((A * A + B * B) + (A 
 
 theorem rate_sq_le (k : Nat) :
     Q.Le (invSucc (2 * (k + 1) * (k + 1))) (invSucc 1 * (invSucc k * invSucc k)) := by
-  unfold Q.Le; simp only [mul_num, mul_den, invSucc]; push_cast; ring_nf; omega
+  unfold Q.Le; simp only [mul_num, mul_den, invSucc]; push_cast; iring_nf; omega
 
 /-- **`|z|² ≥ 1/(2(k+1)²+1)`** for `‖z‖ = |re| + |im| ≥ 1/(k+1)`. -/
 theorem normSq_lower {z : Cx} (a : Apart0 z) :
@@ -142,7 +143,7 @@ theorem normSq_lower {z : Cx} (a : Apart0 z) :
       (e1 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0))) (e2 := .var 0) fun v => by
         simp only [RE.ev]; generalize v 0 = u
         unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc, Int.natCast_mul]
-        push_cast; ring))))
+        first | iring | (push_cast; iring)))))
 
 /-- The positivity data of `|z|²`. -/
 def normSqPB {z : Cx} (a : Apart0 z) : R.PosBound (normSq z) :=
@@ -164,7 +165,7 @@ theorem mul_inv_alg (x y I : R) (hI : R.Eqv ((x * x + y * y) * I) (R.ofQ 1)) :
       (.mul (.var 1) (.mul (.var 0) (.var 2)))) (e2 := .const 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring⟩
+          show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem mul_inv (z : Cx) (a : Apart0 z) : Eqv (z * inv z a) (ofR (R.ofQ 1)) :=
   mul_inv_alg z.re z.im _ (R.mul_inv (normSq z) (normSqPB a))
@@ -203,11 +204,11 @@ theorem one_split (z : Cx) : Eqv (ofR (R.ofQ 1)) ((ofR (R.ofQ 1) + -z) + z) :=
   ⟨RE.eqv [z.re] (e1 := .const 1) (e2 := .add (.add (.const 1) (.neg (.var 0))) (.var 0))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring,
+          Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring,
     RE.eqv [z.im] (e1 := .const 0) (e2 := .add (.add (.const 0) (.neg (.var 0))) (.var 0))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring⟩
+          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-- **`1 − z` has no zeros on `‖z‖ ≤ m/(m+1)`**, with the rate `1/(m+1)`. -/
 def one_sub_zeroFree (m : Nat) :
@@ -222,7 +223,7 @@ def one_sub_zeroFree (m : Nat) :
       (e2 := .add (.const 1) (.neg (.const (rad m)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, rad,
           invSucc, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast
-        ring)
+        iring)
       (R.le_of_le_of_eqv (R.add_le_add h (R.le_refl (-R.ofQ (rad m)))) (RE.eqv [Y]
         (e1 := .add (.add (.var 0) (.const (rad m))) (.neg (.const (rad m)))) (e2 := .var 0)
         fun v => by qring))

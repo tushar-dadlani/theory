@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxKnSel
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -96,7 +97,7 @@ theorem ns_dsum (g : Nat → Cx) : ∀ N,
       have := R.sumR_le (n := N) (g := fun _ => R.ofQ 0) (c := fun j => normSq (g j)) (fun j _ => normSq_nonneg _)
       exact R.le_trans (R.le_of_eqv (R.eqv_symm (R.eqv_trans (R.sumR_const 0 N) (R.ofQ_eqv
         (by unfold Q.Eqv ofInt; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring))))) this
+          show (0 : Q).den = 1 from rfl]; iring))))) this
     refine R.le_trans (ns_add2 _ _) (R.le_trans (R.add_le_add (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg 2)) ih)
       (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_le (Int.ofNat_le.2 (Nat.le_trans (Nat.le_refl 2)
         (Nat.pow_le_pow_right (Nat.succ_pos 1) (Nat.succ_le_succ (Nat.zero_le N)) |> fun h => by
@@ -106,7 +107,7 @@ theorem ns_dsum (g : Nat → Cx) : ∀ N,
       (e1 := .add (.mul (.const (mq 2)) (.mul (.const (mq (2 ^ N))) (.var 0))) (.mul (.const (mq (2 ^ (N + 1)))) (.var 1)))
       (e2 := .mul (.const (mq (2 ^ (N + 1)))) (.add (.var 0) (.var 1))) fun v => by
         simp only [RE.ev]; rw [Nat.pow_succ]; generalize 2 ^ N = P; generalize v 0 = a; generalize v 1 = b
-        unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+        unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-! ## The size `α` of the cancellation -/
 
@@ -442,7 +443,7 @@ def kn_descent {et n Dd : Nat} (hlen : p.length ≤ n + 1) (hkn : m + 1 ≤ n) (
     refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .mul (.mul (.const (mq (2 ^ n))) (.const (mq (n + 1)))) (.const (invSucc Dd)))
       (e2 := .const (mq (2 ^ n * (n + 1)) * invSucc Dd)) fun v => by
         simp only [RE.ev]; generalize 2 ^ n = P; unfold Q.Eqv mq ofInt invSucc
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)) (R.ofQ_le ?_)
+        simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring))) (R.ofQ_le ?_)
     generalize 2 ^ n * (n + 1) = M at hDd
     unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; omega
   refine desc_final hsp.2.2.2 hsp.2.2.1 hsp.2.1 (normSq_nonneg _)

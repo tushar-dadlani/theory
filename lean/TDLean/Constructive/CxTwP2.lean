@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxTwP1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -100,7 +101,7 @@ theorem gphi_ld (j l : Nat) : ∃ (ω : Nat → Nat → Nat) (K : Nat),
           (e1 := .mul (.add (.const (mq j)) (.neg (.const (mq (j + (m + 1)))))) (.var 0))
           (e2 := .neg (.mul (.const (mq (m + 1))) (.var 0))) fun v => by
             simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-            simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring))))
+            simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring)))))
       exact ⟨_, _, locuc_congr pt hU', decay_congr pt hD'⟩
     · obtain ⟨m, rfl⟩ : ∃ m, j = l + (m + 1) := ⟨j - l - 1, by omega⟩
       have hU' := gft_locuc p' q (m + 1) (hm := by omega)
@@ -115,7 +116,7 @@ theorem gphi_ld (j l : Nat) : ∃ (ω : Nat → Nat → Nat) (K : Nat),
           (RE.eqv [u] (e1 := .mul (.add (.const (mq (l + (m + 1)))) (.neg (.const (mq l)))) (.var 0))
           (e2 := .neg (.mul (.const (mq (m + 1))) (.neg (.var 0)))) fun v => by
             simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-            simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring))))
+            simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring)))))
       exact ⟨_, _, locuc_congr pt hUn, decay_congr pt hDn⟩
 
 /-- The phase moves out: `e((l−j)a) φ_{jl}(u + a) = φ_{jl}(u)`. -/

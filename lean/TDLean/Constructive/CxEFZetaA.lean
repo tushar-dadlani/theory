@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEFShift
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -80,7 +81,7 @@ theorem near_q (m : Nat) : Q.Le (mq 4 * rho m + (invSucc (32 * m + 31) + invSucc
   unfold Q.Le mq ofInt rho invSucc; simp only [add_num, add_den, mul_num, mul_den]
   have h0 : (0 : Int) ≤ (m : Int) * m := Int.mul_nonneg (by omega) (by omega)
   have h1 : (0 : Int) ≤ (m : Int) * m * m := Int.mul_nonneg h0 (by omega)
-  push_cast; revert h0 h1; ring_nf; intro h0 h1; omega
+  push_cast; revert h0 h1; iring_nf; intro h0 h1; omega
 
 include hDZ hDB in
 /-- **The model's derivative at a point** whose `8/(m+1)`-neighbourhood lies in the domain. -/

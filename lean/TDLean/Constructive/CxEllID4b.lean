@@ -53,31 +53,31 @@ theorem id4_S3_alg {G1 G2 h Dz Nz D Dv Nv E Nh f0 fh eh eT : Cx}
     refine eqv_trans (CE.eqv [h, Dz, Nz, Dv, E]
       (e1 := (.mul (.mul (.mul (.add (.neg (.mul (.const 2) (.var 0))) (.neg (.mul (.const 2) (.var 0)))) (.var 1)) (.var 2)) (.var 3)))
       (e2 := (.mul (.mul (.add (.neg (.mul (.const 2) (.var 0))) (.neg (.mul (.const 2) (.var 0)))) (.var 1)) (.add (.mul (.var 2) (.var 3)) (.neg (.mul (.var 1) (.const 0))))))
-      (fun v => by cering) (fun v => by cering)) ?_
+      (fun v => by ceringE) (fun v => by ceringE)) ?_
     refine eqv_trans (eqv_symm (mul_respects (mul_respects (add_respects hG1 (eqv_refl _)) (eqv_refl _))
       (add_respects (eqv_refl _) (neg_respects (mul_respects (eqv_refl _) hNv))))) (eqv_trans h1 ?_)
-    exact CE.eqv [Dv, D] (e1 := .mul (.var 0) (.var 1)) (e2 := .mul (.var 1) (.var 0)) (fun v => by cering) (fun v => by cering)
+    exact CE.eqv [Dv, D] (e1 := .mul (.var 0) (.var 1)) (e2 := .mul (.var 1) (.var 0)) (fun v => by ceringE) (fun v => by ceringE)
   have i2 : Eqv ((c2 * (cI * h) + -(c2 * h)) * Dz * (Nz + -Dz) * E) (D * E) := by
     refine eqv_trans (CE.eqv [h, Dz, Nz, Dv, E]
       (e1 := (.mul (.mul (.mul (.add (.mul (.const 2) (.mul .ci (.var 0))) (.neg (.mul (.const 2) (.var 0)))) (.var 1)) (.add (.var 2) (.neg (.var 1)))) (.var 4)))
       (e2 := (.mul (.mul (.add (.mul (.const 2) (.mul .ci (.var 0))) (.neg (.mul (.const 2) (.var 0)))) (.var 1)) (.add (.mul (.var 2) (.var 4)) (.neg (.mul (.var 1) (.var 4))))))
-      (fun v => by cering) (fun v => by cering)) ?_
+      (fun v => by ceringE) (fun v => by ceringE)) ?_
     refine eqv_trans (eqv_symm (mul_respects (mul_respects (add_respects hG2 (eqv_refl _)) (eqv_refl _))
       (add_respects (eqv_refl _) (neg_respects (mul_respects (eqv_refl _) hNh))))) (eqv_trans h2 ?_)
-    exact CE.eqv [E, D] (e1 := .mul (.var 0) (.var 1)) (e2 := .mul (.var 1) (.var 0)) (fun v => by cering) (fun v => by cering)
+    exact CE.eqv [E, D] (e1 := .mul (.var 0) (.var 1)) (e2 := .mul (.var 1) (.var 0)) (fun v => by ceringE) (fun v => by ceringE)
   have e1 := elx3_canc i1 hf0
   have e2 := elx3_canc i2 hfh
   have hK : Eqv (c2 * (c1 + cI) * h * Dz * (ofR (R.ofQ (invSucc 3)) * (c1 + -cI) * eh * eT)) c1 := by
     refine eqv_trans (CE.eqv [h, Dz, Nz, eh, eT]
       (e1 := (.mul (.mul (.mul (.mul (.const 2) (.add (.const 1) .ci)) (.var 0)) (.var 1)) (.mul (.mul (.mul (.const (invSucc 3)) (.add (.const 1) (.neg .ci))) (.var 3)) (.var 4))))
       (e2 := (.mul (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 4))))
-      (fun v => by cering) (fun v => by cering)) (eqv_trans (mul_respects heh heT) ?_)
+      (fun v => by ceringE) (fun v => by ceringE)) (eqv_trans (mul_respects heh heT) ?_)
     exact CE.eqv [] (e1 := .mul (.const 1) (.const 1)) (e2 := .const 1) (fun v => by cez) (fun v => by cez)
   have hm : Eqv (Nz * (c2 * (c1 + cI) * h * Dz)) (cI * Dz * (c2 * (c1 + cI) * h * Dz)) := by
     refine eqv_trans (CE.eqv [h, Dz, Nz, eh, eT]
       (e1 := (.mul (.var 2) (.mul (.mul (.mul (.const 2) (.add (.const 1) .ci)) (.var 0)) (.var 1))))
       (e2 := (.add (.add (.mul (.mul (.add (.mul (.const 2) (.mul .ci (.var 0))) (.neg (.mul (.const 2) (.var 0)))) (.var 1)) (.add (.var 2) (.neg (.var 1)))) (.neg (.mul (.mul (.add (.neg (.mul (.const 2) (.var 0))) (.neg (.mul (.const 2) (.var 0)))) (.var 1)) (.var 2)))) (.mul (.mul .ci (.var 1)) (.mul (.mul (.mul (.const 2) (.add (.const 1) .ci)) (.var 0)) (.var 1)))))
-      (fun v => by cering) (fun v => by cering)) ?_
+      (fun v => by ceringE) (fun v => by ceringE)) ?_
     exact eqv_trans (add_respects (id4_dz (eqv_trans e2 (eqv_symm e1))) (eqv_refl _)) (zero_add' _)
   have hz := elx3_canc hm hK
   refine ⟨hz, eqv_trans (eqv_symm e1) (eqv_trans (mul_respects (eqv_refl _) hz) ?_)⟩
@@ -102,7 +102,7 @@ theorem id4_y {Ni Dw Nw Di x ew : Cx} (h : Eqv (Ni * Dw) (-(Nw * Di))) (hx : Eqv
     (hew : Eqv (Dw * ew) c1) : Eqv Ni ((-x) * Di) := by
   refine elx3_canc (eqv_trans h (eqv_trans (neg_respects (mul_respects hx (eqv_refl _))) ?_)) hew
   exact CE.eqv [x, Dw, Di] (e1 := (.neg (.mul (.mul (.var 0) (.var 1)) (.var 2))))
-    (e2 := (.mul (.mul (.neg (.var 0)) (.var 2)) (.var 1))) (fun v => by cering) (fun v => by cering)
+    (e2 := (.mul (.mul (.neg (.var 0)) (.var 2)) (.var 1))) (fun v => by ceringE) (fun v => by ceringE)
 
 /-- C5's normalisation: `ORB·(x² + 1) = 4h(x² − 1)` gives `ORB·(1+i)h⁻¹/2 = 2(1+i)(x² − 1)s`. -/
 theorem id4_norm_alg {O h x eh s : Cx} (hO : Eqv (O * (x * x + c1)) (c4 * h * (x * x + -c1)))
@@ -112,13 +112,13 @@ theorem id4_norm_alg {O h x eh s : Cx} (hO : Eqv (O * (x * x + c1)) (c4 * h * (x
     CE.eqv [O, h, x, eh, s]
       (e1 := (.mul (.var 0) (.mul (.mul (.add (.const 1) .ci) (.var 3)) (.const (invSucc 1)))))
       (e2 := (.mul (.mul (.var 0) (.mul (.mul (.add (.const 1) .ci) (.var 3)) (.const (invSucc 1)))) (.const 1)))
-      (fun v => by cering) (fun v => by cering)
+      (fun v => by ceringE) (fun v => by ceringE)
   have k2 : Eqv (O * ((c1 + cI) * eh * ofR (R.ofQ (invSucc 1))) * ((x * x + c1) * s))
       (O * (x * x + c1) * (((c1 + cI) * eh * ofR (R.ofQ (invSucc 1))) * s)) :=
     CE.eqv [O, h, x, eh, s]
       (e1 := (.mul (.mul (.var 0) (.mul (.mul (.add (.const 1) .ci) (.var 3)) (.const (invSucc 1)))) (.mul (.add (.mul (.var 2) (.var 2)) (.const 1)) (.var 4))))
       (e2 := (.mul (.mul (.var 0) (.add (.mul (.var 2) (.var 2)) (.const 1))) (.mul (.mul (.mul (.add (.const 1) .ci) (.var 3)) (.const (invSucc 1))) (.var 4))))
-      (fun v => by cering) (fun v => by cering)
+      (fun v => by ceringE) (fun v => by ceringE)
   have k3 : Eqv (c4 * h * (x * x + -c1) * (((c1 + cI) * eh * ofR (R.ofQ (invSucc 1))) * s))
       (c2 * ((c1 + cI) * (x * x + -c1) * s) * (h * eh)) :=
     CE.eqv [O, h, x, eh, s]
@@ -129,7 +129,7 @@ theorem id4_norm_alg {O h x eh s : Cx} (hO : Eqv (O * (x * x + c1)) (c4 * h * (x
     CE.eqv [O, h, x, eh, s]
       (e1 := (.mul (.mul (.const 2) (.mul (.mul (.add (.const 1) .ci) (.add (.mul (.var 2) (.var 2)) (.neg (.const 1)))) (.var 4))) (.const 1)))
       (e2 := (.mul (.const 2) (.mul (.mul (.add (.const 1) .ci) (.add (.mul (.var 2) (.var 2)) (.neg (.const 1)))) (.var 4))))
-      (fun v => by cering) (fun v => by cering)
+      (fun v => by ceringE) (fun v => by ceringE)
   exact eqv_trans k1 (eqv_trans (mul_respects (eqv_refl _) (eqv_symm hs)) (eqv_trans k2 (eqv_trans
     (mul_respects hO (eqv_refl _)) (eqv_trans k3 (eqv_trans (mul_respects (eqv_refl _) heh) k4)))))
 
@@ -215,14 +215,14 @@ theorem id4_Hm2 {k : Nat} (hm : LA k (ellZ2 + -ellHalf)) : Eqv (Hs k (ellZ2 + -e
 theorem id4_Sv0 {k1 k2 : Nat} (hp : LA k1 (ellZ2 + ellV0)) (hm : LA k2 (ellZ2 + -ellV0)) :
     Eqv (Hs k1 (ellZ2 + ellV0) hp + Hs k2 (ellZ2 + -ellV0) hm) (-(c2 * id4h)) :=
   eqv_trans (add_respects (id4_Hp1 hp) (id4_Hm1 hm)) (CE.eqv [id4h] (e1 := .add (.neg (.var 0)) (.neg (.var 0)))
-    (e2 := .neg (.mul (.const 2) (.var 0))) (fun v => by cering) (fun v => by cering))
+    (e2 := .neg (.mul (.const 2) (.var 0))) (fun v => by ceringE) (fun v => by ceringE))
 
 /-- **`S(½) = 2ih`** (`z₂ ± ½ ≡ −iz₂`, CM `H(iz) = −iH(z)`). -/
 theorem id4_Shalf {k1 k2 : Nat} (hp : LA k1 (ellZ2 + ellHalf)) (hm : LA k2 (ellZ2 + -ellHalf)) :
     Eqv (Hs k1 (ellZ2 + ellHalf) hp + Hs k2 (ellZ2 + -ellHalf) hm) (c2 * (cI * id4h)) :=
   eqv_trans (add_respects (id4_Hp2 hp) (id4_Hm2 hm)) (CE.eqv [id4h]
     (e1 := .add (.neg (.mul .ci (.neg (.var 0)))) (.neg (.mul .ci (.neg (.var 0)))))
-    (e2 := .mul (.const 2) (.mul .ci (.var 0))) (fun v => by cering) (fun v => by cering))
+    (e2 := .mul (.const 2) (.mul .ci (.var 0))) (fun v => by ceringE) (fun v => by ceringE))
 
 /-! ## Step 3: `X(z₂) = i` and `d = −4ih` -/
 

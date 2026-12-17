@@ -22,6 +22,7 @@ import TDLean.Constructive.CxGamBot
 import TDLean.Constructive.CxRgtFold
 import TDLean.Constructive.CxXiHalf
 import TDLean.Constructive.CxArgSmall
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -46,7 +47,7 @@ theorem q_neg_lt_self {a : Q} (h : Q.Lt 0 a) : Q.Lt (-a) a := by
 theorem q_neg_add (a : Q) : Q.Eqv (-a + a) 0 := by
   unfold Q.Eqv; simp only [Q.add_num, Q.add_den, Q.neg_num, Q.neg_den]
   change (-a.num * a.den + a.num * a.den) * 1 = 0 * ((a.den * a.den : Nat) : Int)
-  ring
+  iring
 
 theorem q5_le_q3 : Q.Le (invSucc (2 * 2 + 1)) (invSucc 3) := by unfold Q.Le; decide
 

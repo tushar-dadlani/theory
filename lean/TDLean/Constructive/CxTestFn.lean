@@ -25,6 +25,7 @@ import TDLean.Constructive.CxWindWeight
 import TDLean.Constructive.CxEntire
 import TDLean.Constructive.CxIntHolo
 import TDLean.Constructive.CxExpSeries
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -108,7 +109,7 @@ def tfa : Nat → Q
 
 theorem tm_two (n : Nat) : Q.Eqv (tm (mq 1) (n + 2)) (tm (mq 1) n * (invSucc n * invSucc (n + 1))) := by
   show Q.Eqv (tm (mq 1) n * mq 1 * invSucc n * mq 1 * invSucc (n + 1)) _
-  generalize tm (mq 1) n = T; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  generalize tm (mq 1) n = T; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **`|tfaₙ| ≤ 1/n!`.** -/
 theorem tfa_le : ∀ n, Q.Le (Q.abs (tfa n)) (tm (mq 1) n)
@@ -130,7 +131,7 @@ abbrev tfc (n : Nat) : Cx := ofR (R.ofQ (tfa n))
 theorem tfa_exp : ExpCoeffs tfc 1 := fun n =>
   R.le_trans (R.le_of_eqv (R.eqv_trans (norm_ofR _) (RE.eqv [] (e1 := .abs (.const (tfa n))) (e2 := .const (Q.abs (tfa n)))
     fun _ => Q.eqv_refl _))) (R.ofQ_le (Q.le_of_le_of_eqv (tfa_le n) (by
-      generalize tm (mq 1) n = T; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+      generalize tm (mq 1) n = T; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)))
 
 /-- **`f̂`** for the hat spline. -/
 def tfS (z : Cx) : Cx := psum tfc 1 tfa_exp z

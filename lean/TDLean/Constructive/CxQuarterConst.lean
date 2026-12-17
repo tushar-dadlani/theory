@@ -16,6 +16,7 @@
 import TDLean.Constructive.CxTeleCert
 import TDLean.Constructive.PiFacts
 import TDLean.Constructive.Deriv
+import Mathlib.Tactic.Ring
 
 namespace TDLean.Constructive
 

@@ -12,6 +12,7 @@
 -/
 import TDLean.Constructive.CxMeanValue2
 import TDLean.Constructive.CxIntMono
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,12 +33,12 @@ theorem R.pt_le {a b : Q} (hab : Q.Le a b) {N i : Nat} (hi : i ≤ N + 1) : Q.Le
     push_cast; omega
   have h2 : Q.Le (ofInt (i : Int) * R.step a b N) (1 * (b - a)) := by
     have e : Q.Eqv (ofInt (i : Int) * R.step a b N) ((ofInt (i : Int) * invSucc N) * (b - a)) := by
-      unfold R.step Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+      unfold R.step Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
     refine Q.le_of_eqv_of_le (Q.eqv_symm e) ?_
     exact Q.mul_le_mul (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)) h1 (Q.sub_nonneg' hab) (Q.le_refl _)
   refine Q.le_of_le_of_eqv (Q.add_le_add (Q.le_refl a) h2) ?_
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, sub_def, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring
+    show (1 : Q).den = 1 from rfl, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- Riemann sums compare when `f ≤ g` at the rational points of `[a, b]`. -/
 theorem R.RS_le_RS' {f g : R → R} {a b : Q} (hab : Q.Le a b) (N : Nat)
@@ -68,7 +69,7 @@ theorem R.integral_mono' {f g : R → R} {M : Nat} {ωf ωg : Nat → Nat} (hf :
     have hc : Q.Le (invSucc n * Q.abs (b - a)) (invSucc n * mq (ceilQ (Q.abs (b - a)))) :=
       Q.mul_le_mul (invSucc_nonneg _) (Q.le_refl _) (abs_nonneg _) (Q.le_ceil _)
     refine Q.le_trans (Q.add_le_add hc hc) (Q.le_of_eqv ?_)
-    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
   refine R.le_trans h1 (R.le_trans (R.add_le_add hRS (R.le_refl _)) (R.le_trans (R.add_le_add h2 (R.le_refl _)) ?_))
   exact R.le_trans (R.le_of_eqv (RE.eqv [R.integral hg ha hb, R.ofQ (invSucc n * Q.abs (b - a))]
     (e1 := .add (.add (.var 0) (.var 1)) (.var 1)) (e2 := .add (.var 0) (.add (.var 1) (.var 1))) fun v => by qrng))
@@ -89,7 +90,7 @@ theorem R.sq_hasDeriv {M : Nat} (hM : 1 ≤ M) :
     R.abs_ofQ_le h12
   exact ⟨_, R.HasDerivOnR.mul (B := 2 * M) (R.HasDerivOnR.id M fun k => k) (R.HasDerivOnR.id M fun k => k)
     (fun x h hx hh => R.le_trans (R.abs_add_le x h) (R.le_of_le_of_eqv (R.add_le_add hx hh)
-      (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, Int.natCast_mul]; push_cast; ring)))))
+      (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring))))))
     hb h1 h1⟩
 
 /-- The chord `F a (b − t) + F b (t − a)` as the derivative of `F a (b t − t²/2) + F b (t²/2 − a t)`. -/
@@ -107,7 +108,7 @@ theorem R.chord_hasDeriv {M : Nat} (hM : 1 ≤ M) (Fa Fb : R) (a b : Q) :
     (.mul (.var 1) (.add (.mul (.const qhalf) (.add (.mul (.const 1) (.var 2)) (.mul (.var 2) (.const 1)))) (.neg (.mul (.const a) (.const 1))))))
     (e2 := .add (.mul (.var 0) (.add (.const b) (.neg (.var 2)))) (.mul (.var 1) (.add (.var 2) (.neg (.const a))))) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, qhalf,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **The trapezoid bound**: for `F` with a nondecreasing derivative on `[a, b]`,
   `(b − a) ∫ₐᵇ F ≤ ½ (b − a)² (F a + F b)`. The integrands' uniform continuity is supplied. -/
@@ -126,7 +127,7 @@ theorem R.integral_le_trapezoid {F F' : R → R} {M : Nat} {ω : Nat → Nat} (h
     refine R.le_of_eqv_of_le ?_ hc
     exact RE.eqv [F (R.ofQ q)] (e1 := .mul (.const (b - a)) (.var 0)) (e2 := .mul (.var 0) (.add (.const b) (.neg (.const a))))
       fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, sub_def,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; first | iring | (push_cast; iring)
   have hmon := R.integral_mono' hU1 hU2 ha hb hab hpt
   obtain ⟨ωL, hL⟩ := R.chord_hasDeriv hM (F (R.ofQ a)) (F (R.ofQ b)) a b
   have hLe : ∀ x y, R.Eqv x y → R.Eqv (F (R.ofQ a) * (R.ofQ b * x + -(R.ofQ qhalf * (x * x))) +
@@ -145,7 +146,7 @@ theorem R.integral_le_trapezoid {F F' : R → R} {M : Nat} {ω : Nat → Nat} (h
         (.mul (.var 1) (.add (.mul (.const qhalf) (.mul (.const a) (.const a))) (.neg (.mul (.const a) (.const a))))))))
     (e2 := .mul (.const qhalf) (.mul (.const ((b - a) * (b - a))) (.add (.var 0) (.var 1)))) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, sub_def, qhalf,
-      Int.natCast_mul]; push_cast; ring
+      Int.natCast_mul]; first | iring | (push_cast; iring)
 
 end Cx
 

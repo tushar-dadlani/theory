@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxFejer
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -59,7 +60,7 @@ theorem uc_sum01 : UC01 (sum01 hD) (fun k => ωD ω (dμ K j (5 * k + 4)) (5 * k
   exact RE.eqv [] (e1 := .add (.const (invSucc (5 * k + 4) + invSucc (5 * k + 4)))
       (.add (.const (invSucc (5 * k + 4))) (.const (invSucc (5 * k + 4) + invSucc (5 * k + 4)))))
     (e2 := .const (invSucc k)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; first | iring | (push_cast; iring)
 
 include hf in
 theorem int01_dsum : ∀ N, Eqv (int01 _ (uc_dsum hf N)) (dsum (fun n => int01 (f n) (hf n)) N)
@@ -91,7 +92,7 @@ theorem int01_sum01 :
   exact R.eqv_trans (q10_eqv _) (RE.eqv [] (e1 := .mul (.const (mq 2)) (.const (invSucc k + invSucc k)))
     (e2 := .const (ofInt ((4 : Nat) : Int) * invSucc k)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)
+      simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring))
 
 end
 
@@ -165,7 +166,7 @@ theorem left_refl (n : Nat) :
         (e2 := .add (.neg (.const (mq (n + 1)))) (.add (.const 1) (.neg (.var 0)))) fun v => by
           simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv mq ofInt
           simp only [add_num, add_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring)
+            show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
         (R.add_respects (R.eqv_refl _) (R.eqv_symm (R.eqv_trans (R.clampQ_respects 0 1
           (RE.eqv [] (e1 := .add (.const 1) (.neg (.const x))) (e2 := .const (1 + -x))
             fun _ => Q.eqv_refl _)) (R.eqv_trans (clamp_self (Q.sub_nonneg' hx1)
@@ -200,13 +201,13 @@ theorem ee_mqmul (j n : Nat) : Eqv (ee (R.ofQ (mq j) * R.ofQ (mq n))) (ofR (R.of
   eqv_trans (ee_respects (RE.eqv [] (e1 := .mul (.const (mq j)) (.const (mq n)))
     (e2 := .const (mq (j * n))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]
-      push_cast; ring)) (ee_nat _)
+      first | iring | (push_cast; iring))) (ee_nat _)
 
 theorem ee_mqmul_neg (j n : Nat) : Eqv (ee (-(R.ofQ (mq j) * R.ofQ (mq n)))) (ofR (R.ofQ 1)) :=
   eqv_trans (ee_respects (RE.eqv [] (e1 := .neg (.mul (.const (mq j)) (.const (mq n))))
     (e2 := .neg (.const (mq (j * n)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [neg_num, neg_den, mul_num, mul_den,
-        Int.natCast_mul]; push_cast; ring)) (ee_negnat _)
+        Int.natCast_mul]; first | iring | (push_cast; iring))) (ee_negnat _)
 
 /-- `e(j(s + x)) = e(jx)` when `e(js) = 1`. -/
 theorem fe_shift (j : Nat) (s x : R) (h : Eqv (ee (R.ofQ (mq j) * s)) (ofR (R.ofQ 1))) :
@@ -312,7 +313,7 @@ theorem phpt_dbound (t : R) :
       (e1 := .mul (.const (mq (2 * 2))) (.mul (.const (mq (K + K))) (.var 0)))
       (e2 := .mul (.const (mq (2 * 2 * (K + K)))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; ring)))
+        simp only [mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; first | iring | (push_cast; iring))))
 
 include hU hg2 in
 theorem phpt_uc (n : Nat) :

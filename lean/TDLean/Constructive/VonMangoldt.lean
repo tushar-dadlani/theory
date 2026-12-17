@@ -18,6 +18,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.Chebyshev
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -30,7 +31,7 @@ macro "qringc" : tactic =>
   `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
     mul_num, mul_den, mq, ofInt, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring))
+    show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
 
 /-! ## Finite sums in `Nat` -/
 

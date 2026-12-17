@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNewmanHead
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -145,23 +146,23 @@ abbrev nkm (T : Nat) : Nat := nE0 T + 1
 
 theorem nx1 (T : Nat) : Q.Lt (1 + -invSucc (nwE T)) (1 + -invSucc (nE0 T)) := by
   unfold Q.Lt invSucc; simp only [add_num, add_den, neg_num, neg_den,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
 
 theorem nx2 (T X : Nat) (hX : 1 ≤ X) : Q.Lt (1 + invSucc (nE0 T)) (mq (X + 1)) :=
   Q.lt_of_lt_of_le (by unfold Q.Lt invSucc ofInt; simp only [add_num, add_den,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring_nf; omega)
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring_nf; omega)
     (ofInt_le (Int.ofNat_le.2 (show 2 ≤ X + 1 by omega)))
 
 theorem ny1 (T : Nat) : Q.Lt (-mq (T + 1)) (0 + -invSucc (nE0 T)) :=
   Q.lt_of_le_of_lt (show Q.Le (-mq (T + 1)) (-mq 1) by
     unfold Q.Le mq ofInt; simp only [neg_num, neg_den]; push_cast; omega) (by
     unfold Q.Lt invSucc mq ofInt; simp only [add_num, add_den, neg_num, neg_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring_nf; omega)
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring_nf; omega)
 
 theorem ny2 (T : Nat) : Q.Lt (0 + invSucc (nE0 T)) (mq (T + 1)) :=
   Q.lt_of_lt_of_le (show Q.Lt (0 + invSucc (nE0 T)) (mq 1) by
     unfold Q.Lt invSucc mq ofInt; simp only [add_num, add_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring_nf; omega)
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring_nf; omega)
     (ofInt_le (Int.ofNat_le.2 (by omega)))
 
 /-- **Newman's contour identity**: `∮_{∂R} F(s) N(s) ds = 2πi F(1)` with Newman's kernel

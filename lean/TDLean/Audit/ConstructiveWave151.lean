@@ -75,7 +75,7 @@ import TDLean.Constructive.CxExpLog
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pt_zero
 
-/-- info: 'TDLean.Constructive.Cx.pt_last' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.pt_last' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pt_last
 

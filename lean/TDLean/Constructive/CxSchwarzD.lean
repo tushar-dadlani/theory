@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBorelCoef
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,12 +37,12 @@ theorem sw_scal (N : Nat) (b Z : Cx) :
     (e1 := .add (.mul (.const (mq 2 * invSucc N)) (.add (.mul (.add (.mul (.const (invSucc 1)) (.add (.mul (.const (mq (N + 1))) (.var 0)) (.neg (.mul (.const 0) (.var 1))))) (.neg (.mul (.const 0) (.add (.mul (.const (mq (N + 1))) (.var 1)) (.mul (.const 0) (.var 0)))))) (.var 2)) (.neg (.mul (.add (.mul (.const (invSucc 1)) (.add (.mul (.const (mq (N + 1))) (.var 1)) (.mul (.const 0) (.var 0)))) (.mul (.const 0) (.add (.mul (.const (mq (N + 1))) (.var 0)) (.neg (.mul (.const 0) (.var 1)))))) (.var 3))))) (.neg (.mul (.const 0) (.add (.mul (.add (.mul (.const (invSucc 1)) (.add (.mul (.const (mq (N + 1))) (.var 0)) (.neg (.mul (.const 0) (.var 1))))) (.neg (.mul (.const 0) (.add (.mul (.const (mq (N + 1))) (.var 1)) (.mul (.const 0) (.var 0)))))) (.var 3)) (.mul (.add (.mul (.const (invSucc 1)) (.add (.mul (.const (mq (N + 1))) (.var 1)) (.mul (.const 0) (.var 0)))) (.mul (.const 0) (.add (.mul (.const (mq (N + 1))) (.var 0)) (.neg (.mul (.const 0) (.var 1)))))) (.var 2))))))
     (e2 := .add (.mul (.var 0) (.var 2)) (.neg (.mul (.var 1) (.var 3)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, mq, ofInt,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring,
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring,
   RE.eqv [b.re, b.im, Z.re, Z.im]
     (e1 := .add (.mul (.const (mq 2 * invSucc N)) (.add (.mul (.add (.mul (.const (invSucc 1)) (.add (.mul (.const (mq (N + 1))) (.var 0)) (.neg (.mul (.const 0) (.var 1))))) (.neg (.mul (.const 0) (.add (.mul (.const (mq (N + 1))) (.var 1)) (.mul (.const 0) (.var 0)))))) (.var 3)) (.mul (.add (.mul (.const (invSucc 1)) (.add (.mul (.const (mq (N + 1))) (.var 1)) (.mul (.const 0) (.var 0)))) (.mul (.const 0) (.add (.mul (.const (mq (N + 1))) (.var 0)) (.neg (.mul (.const 0) (.var 1)))))) (.var 2)))) (.mul (.const 0) (.add (.mul (.add (.mul (.const (invSucc 1)) (.add (.mul (.const (mq (N + 1))) (.var 0)) (.neg (.mul (.const 0) (.var 1))))) (.neg (.mul (.const 0) (.add (.mul (.const (mq (N + 1))) (.var 1)) (.mul (.const 0) (.var 0)))))) (.var 2)) (.neg (.mul (.add (.mul (.const (invSucc 1)) (.add (.mul (.const (mq (N + 1))) (.var 1)) (.mul (.const 0) (.var 0)))) (.mul (.const 0) (.add (.mul (.const (mq (N + 1))) (.var 0)) (.neg (.mul (.const 0) (.var 1)))))) (.var 3))))))
     (e2 := .add (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, mq, ofInt,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 /-- Real parts of finite sums respect termwise equality of real parts. -/
 theorem esum_re_respects {f g : Nat → Cx} : ∀ {M : Nat}, (∀ j, j < M → R.Eqv (f j).re (g j).re) →

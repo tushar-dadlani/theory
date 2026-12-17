@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaModelL
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -78,7 +79,7 @@ theorem hcondL (t : Q) (a c : Nat) :
     Q.Le (mq 4 * ((mq (2 * (1 * 2)) * mq (2 * (a + 1)) * t + mq c * t) * (mq (2 * (1 * 2)) * mq (2 * (a + 1)) * t + mq c * t)))
       ((t * invSucc 7 * mq (16 * (4 * (2 * (a + 1)) + c))) * (t * invSucc 7 * mq (16 * (4 * (2 * (a + 1)) + c)))) :=
   Q.le_of_eqv (by
-    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring)
+    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; iring)
 
 /-- **Landau's bound on the line**, `O(log² T)` (`A`-free). -/
 def qLL (T : Nat) : Nat :=

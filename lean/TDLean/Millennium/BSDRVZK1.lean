@@ -6,6 +6,7 @@ import TDLean.Constructive.FTCPos
 import TDLean.Constructive.Arctan
 import TDLean.Constructive.DerivRules
 import TDLean.Constructive.ExpUC
+import Mathlib.Tactic.Ring
 
 /-!
 # Route T, M1, piece (b2), part 1: the Gaussian antiderivative at real points, choice-free
@@ -369,7 +370,7 @@ open TDLean.Millennium.BSD.RVZ in
 #print axioms rk_ge_of_abs
 
 open TDLean.Millennium.BSD.RVZ in
-/-- info: 'TDLean.Millennium.BSD.RVZ.rk_mqN_le' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Millennium.BSD.RVZ.rk_mqN_le' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms rk_mqN_le
 

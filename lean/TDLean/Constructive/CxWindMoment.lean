@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxWindIter
 import TDLean.Constructive.CxCE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

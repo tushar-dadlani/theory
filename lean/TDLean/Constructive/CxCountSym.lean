@@ -18,6 +18,7 @@ import TDLean.Constructive.CxCountSides
 import TDLean.Constructive.CxXiFirst
 import TDLean.Constructive.CxEFConj
 import TDLean.Constructive.CxEFJoin1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -43,7 +44,7 @@ theorem count_alg (N P b ρ τ : R) (e : R.Eqv (R.ofQ 2 * P * N) (((b + ρ) + -�
   refine R.eqv_trans (RE.eqv [N, P] (e1 := .mul (.var 0) (.var 1))
     (e2 := .mul (.const (invSucc 1)) (.mul (.mul (.const 2) (.var 1)) (.var 0))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-        Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring) ?_
+        Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring) ?_
   refine R.eqv_trans (R.mul_respects (R.eqv_refl _) (R.eqv_trans e (R.add_respects
     (R.add_respects (R.add_respects hb (R.eqv_refl _)) (R.eqv_refl _))
     (R.add_respects (R.add_respects hb (R.eqv_refl _)) (R.eqv_refl _))))) ?_
@@ -51,7 +52,7 @@ theorem count_alg (N P b ρ τ : R) (e : R.Eqv (R.ofQ 2 * P * N) (((b + ρ) + -�
     (.add (.add (.neg (.var 1)) (.var 0)) (.neg (.var 1))))) (e2 := .add (.var 0) (.neg (.add (.var 1) (.var 1))))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-        Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+        Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **`π n = Im R − 2 Im T`** on the symmetric rectangle. -/
 theorem count_sym {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M) (c : Nat) (hlow : BdLowF r Xi c)

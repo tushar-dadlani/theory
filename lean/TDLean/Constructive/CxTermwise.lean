@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZeroFree
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -43,7 +44,7 @@ theorem dsum_le_real {g : Nat → Cx} {c : R} {j : Nat} (hc : R.Le (R.ofQ 0) c)
             (.add (.const 1) (.neg (.const 1))))) (e2 := .const 1) fun v => by
               simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
                 mul_num, mul_den, mq, ofInt, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-                show (1 : Q).den = 1 from rfl]; push_cast; ring))))))
+                show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))))))
   | N + 1 => by
     have ih := dsum_le_real hc hg N
     have ht := R.rpow_tele' j N
@@ -68,7 +69,7 @@ theorem dsum_le_real' {g : Nat → Cx} {c : R} {j : Nat} (hc : R.Le (R.ofQ 0) c)
       (e2 := .const (mq (j + 2))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
           Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-        push_cast; ring))
+        first | iring | (push_cast; iring)))
 
 theorem tsplit_alg (F1 F0 Fd h A1 A0 B : Cx) :
     Eqv (F1 + -F0 + -(Fd * h))
@@ -163,7 +164,7 @@ theorem series_rem {s h : Cx} (hs : D s) (hsh : D (s + h))
     (e2 := .add (.var 0) (.const (ofInt ((6 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [add_num, add_den, mul_num,
         mul_den, ofInt, invSucc, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; first | iring | (push_cast; iring)
 
 include hrem in
 /-- **Term-by-term differentiation**: `(Σ fₙ)' = Σ fₙ'` on `D`, modulus `K₂(j+2)(k+1) + m`
@@ -185,12 +186,12 @@ theorem series_hasDeriv :
         (e2 := .const (ofInt ((K2 * (j + 2) : Nat) : Int) * invSucc (K2 * (j + 2) * (k + 1))))
         fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
-            Int.natCast_mul]; push_cast; ring)) (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))))
+            Int.natCast_mul]; first | iring | (push_cast; iring))) (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))))
   refine R.le_trans (R.le_of_eqv (RE.eqv [norm h] (e1 := .mul (.mul (.mul (.var 0) (.var 0))
     (.const (mq K2))) (.const (mq (j + 2)))) (e2 := .mul (.mul (.var 0)
       (.const (mq (K2 * (j + 2))))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [mul_num, mul_den, mq,
-          ofInt, Int.natCast_mul]; push_cast; ring)) ?_
+          ofInt, Int.natCast_mul]; first | iring | (push_cast; iring))) ?_
   refine R.le_trans (R.mul_le_mul_nonneg hq hn) (R.le_refl _)
 
 end

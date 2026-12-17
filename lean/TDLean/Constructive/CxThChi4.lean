@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxThChi3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -30,7 +31,7 @@ theorem tauG_bd (P : Nat) (v : Nat → Int) (hb : ∀ r, r < P + 1 → -1 ≤ v 
     R.Le (norm (tauGc P v)) (R.ofQ (mq (2 * (P + 1)))) := by
   refine R.le_trans (esum_le_const (c := mq 2) (P + 1) fun t ht => ?_) (R.le_of_eqv (RE.eqv []
     (e1 := .const (mq (P + 1) * mq 2)) (e2 := .const (mq (2 * (P + 1)))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))
   exact R.le_trans (norm_mul_le_of (ofZ_le1 (hb t ht).1 (hb t ht).2)) (R.le_trans
     (R.mul_le_mul_ofQ (ofInt_le (Int.ofNat_le.2 (Nat.zero_le _))) (norm_ee_le _))
     (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq 1)) (.const (mq 2))) (e2 := .const (mq 2))
@@ -45,7 +46,7 @@ theorem abs_scale_le {a : R} {c A : Q} (hc0 : Q.Le 0 c) (hc1 : Q.Le c 1) (ha : R
       (R.abs_nonneg _)) (R.le_trans (R.mul_le_mul_ofQ (by unfold Q.Le; decide) ha)
         (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const 1) (.const A)) (e2 := .const A) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den,
-            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)))))
+            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)))))
 
 /-- The error split `y A_y − τ B_z` around the rational identity `r A_r = τ B_r`. -/
 theorem theta_err_chi (y r : R) (t AY AR BP BZ : Cx) (hrat : Eqv (ofR r * AR) (t * BP)) :
@@ -88,7 +89,7 @@ theorem prod5 {A k : Nat} {a d : R} (ha : R.Le a (R.ofQ (mq A))) (hd0 : R.Le (R.
     (ofInt_le (Int.ofNat_le.2 (Nat.zero_le _))) hd) (R.le_trans (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (mq A)) (.const (mq 5 * invSucc (A * (k + 1)))))
       (e2 := .mul (.const (mq 5)) (.const (mq A * invSucc (A * (k + 1))))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring))
     (R.le_trans (R.mul_le_mul_ofQ (ofInt_le (Int.ofNat_le.2 (Nat.zero_le _))) (R.ofQ_le (qsmall _ k)))
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq 5)) (.const (invSucc k)))
         (e2 := .const (mq 5 * invSucc k)) fun v => Q.eqv_refl _)))))
@@ -101,7 +102,7 @@ theorem sum11 {a b c : R} {k : Nat} (ha : R.Le a (R.ofQ (invSucc k)))
     (e2 := .add (.const 0) (.const (ofInt ((11 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).den = 1 from rfl]; push_cast; iring))
 
 /-- Squares of numbers in `[1/B, B]`, `B = 2L + 2`. -/
 theorem sqbL (L : Nat) {x : R} (hx0 : R.Le (R.ofQ (invSucc (2 * L + 1))) x) (hx1 : R.Le x (R.ofQ (mq (thBL L)))) :
@@ -113,11 +114,11 @@ theorem sqbL (L : Nat) {x : R} (hx0 : R.Le (R.ofQ (invSucc (2 * L + 1))) x) (hx1
   refine ⟨?_, R.le_trans (R.abs_mul_le_sq ax ax) (R.le_of_eqv (RE.eqv []
     (e1 := .mul (.const (mq (thBL L))) (.const (mq (thBL L)))) (e2 := .const (mq (thBL L * thBL L)))
       fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)), ax⟩
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)), ax⟩
   refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (gx 0 (thL0 L)))
     (e2 := .mul (.const (invSucc (2 * L + 1))) (.const (invSucc (2 * L + 1)))) fun v => by
       simp only [RE.ev]; unfold gx qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]
-      push_cast; ring)) ?_
+      push_cast; iring)) ?_
   exact R.le_trans (R.mul_le_mul_nonneg hx0 (R.ofQ_le hc0)) (R.mul_le_mul_left' hxn hx0)
 
 /-! ## Constants -/
@@ -141,18 +142,18 @@ theorem eF_pos : 0 < eF B D T k M := by
     (Nat.mul_pos (by omega) hB) hB) hB) (Nat.succ_pos _)) (Nat.succ_pos _)) (Nat.succ_pos _)) hM
 
 theorem eF_a : (B + B) * (D + 1) ≤ eF B D T k M :=
-  Nat.le_of_dvd (eF_pos hB hM) ⟨B * B * (T + 1) * (k + 1) * M, by unfold eF; ring⟩
+  Nat.le_of_dvd (eF_pos hB hM) ⟨B * B * (T + 1) * (k + 1) * M, by unfold eF; iring⟩
 
 theorem eF_b : (B + B) * B * B * (D + 1) ≤ eF B D T k M :=
-  Nat.le_of_dvd (eF_pos hB hM) ⟨(T + 1) * (k + 1) * M, by unfold eF; ring⟩
+  Nat.le_of_dvd (eF_pos hB hM) ⟨(T + 1) * (k + 1) * M, by unfold eF; iring⟩
 
 theorem eF_c : T * (k + 1) ≤ eF B D T k M :=
   Nat.le_trans (Nat.mul_le_mul_right _ (Nat.le_succ _))
     (Nat.le_of_dvd (eF_pos hB hM) (show (T + 1) * (k + 1) ∣ eF B D T k M from
-      ⟨2 * B * B * B * (D + 1) * M, by unfold eF; ring⟩))
+      ⟨2 * B * B * B * (D + 1) * M, by unfold eF; iring⟩))
 
 theorem eF_d : M ≤ eF B D T k M :=
-  Nat.le_of_dvd (eF_pos hB hM) ⟨2 * B * B * B * (D + 1) * (T + 1) * (k + 1), by unfold eF; ring⟩
+  Nat.le_of_dvd (eF_pos hB hM) ⟨2 * B * B * B * (D + 1) * (T + 1) * (k + 1), by unfold eF; iring⟩
 
 end
 
@@ -165,7 +166,7 @@ theorem sq_near {y r : R} {B E D : Nat} (ay : R.Le (R.abs y) (R.ofQ (mq B))) (ar
     (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq B + mq B)) (.const (invSucc E)))
       (e2 := .const (mq (B + B) * invSucc E)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-        simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))
+        simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring))
       (R.ofQ_le (qsmall' hE))))
 
 /-- The same for the inverses `z = 1/y`, `r' = 1/r`. -/
@@ -181,7 +182,7 @@ theorem sq_near_inv {y z r r' : R} {B E D : Nat} (hzy : R.Eqv (z * y) (R.ofQ 1))
         (e1 := .mul (.const (mq B + mq B)) (.mul (.const (mq B)) (.mul (.const (mq B)) (.const (invSucc E)))))
         (e2 := .const (mq ((B + B) * B * B) * invSucc E)) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-          simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))
+          simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring))
       (R.ofQ_le (qsmall' hE))))
 
 theorem lin_near {a T : R} {E TB k : Nat} (ha : R.Le a (R.ofQ (invSucc E))) (hT0 : R.Le (R.ofQ 0) T)
@@ -197,7 +198,7 @@ theorem thBL_pos (L : Nat) : 0 < thBL L := by unfold thBL; omega
 
 theorem gx_chL0 (L P : Nat) :
     Q.Eqv (gx 0 (chL0 L P)) (gx 0 (thL0 L) * (invSucc P * invSucc P)) := by
-  unfold gx qr chL0 thL0 Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold gx qr chL0 thL0 Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem cq_nonneg (P : Nat) : Q.Le 0 (invSucc P * invSucc P) := Q.mul_nonneg (invSucc_nonneg P) (invSucc_nonneg P)
 
@@ -242,7 +243,7 @@ theorem theta_chi_real (P : Nat) (v : Nat → Int) (hb : ∀ r, r < P + 1 → -1
     RE.eqv [] (e1 := .mul (.const (invSucc (2 * L + 1))) (.const (mq (thBL L)))) (e2 := .const 1)
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc thBL; simp only [mul_num, mul_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   have hcL : Q.Le (invSucc (2 * L + 1)) (invSucc L) := invSucc_anti (by omega)
   have hLB : Q.Le (mq (L + 1)) (mq (thBL L)) := ofInt_le (Int.ofNat_le.2 (by unfold thBL; omega))
   refine eqv_of_norm_sub (R.le_of_le_add_small (c := 11) fun k => ?_)
@@ -251,7 +252,7 @@ theorem theta_chi_real (P : Nat) (v : Nat → Int) (hb : ∀ r, r < P + 1 → -1
     RE.eqv [] (e1 := .mul (.const (qr (S + 1) T)) (.const (qr (T + 1) S))) (e2 := .const 1)
       fun v => by
         simp only [RE.ev]; unfold qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   have hη := R.le_trans hρ (R.ofQ_le (invSucc_anti (show 2 * L + 1 ≤ chE L P k from
     Nat.le_trans (Nat.le_succ _) (eF_d (thBL_pos L) (Nat.succ_pos _)))))
   -- bounds on `y, r, z, r'`
@@ -260,13 +261,13 @@ theorem theta_chi_real (P : Nat) (v : Nat → Int) (hb : ∀ r, r < P + 1 → -1
   have br0 : R.Le (R.ofQ (invSucc (2 * L + 1))) (R.ofQ (qr (S + 1) T)) :=
     R.le_trans (R.le_of_eqv (R.ofQ_eqv (show Q.Eqv (invSucc (2 * L + 1))
       (invSucc L + -invSucc (2 * L + 1)) by
-        unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)))
+        unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring)))
       (near_lo hy0 hη)
   have br1 : R.Le (R.ofQ (qr (S + 1) T)) (R.ofQ (mq (thBL L))) :=
     R.le_trans (near_hi hy1 hη) (R.ofQ_le (Q.le_trans (Q.add_le_add (Q.le_refl _)
       (Q.le_trans (invSucc_le_one _) (ofInt_le (Int.ofNat_le.2 (show 1 ≤ L + 1 by omega)))))
       (Q.le_of_eqv (show Q.Eqv (mq (L + 1) + mq (L + 1)) (mq (thBL L)) by
-        unfold Q.Eqv mq ofInt thBL; simp only [add_num, add_den]; push_cast; ring))))
+        unfold Q.Eqv mq ofInt thBL; simp only [add_num, add_den]; push_cast; iring))))
   have hyz : R.Eqv (y * z) (R.ofQ 1) := R.eqv_trans (R.mul_comm _ _) hzy
   obtain ⟨bz0, bz1⟩ := inv_bounds hyz hcB (R.ofQ_le hc0) (R.ofQ_le hBL0) hz0 by0 by1
   have hr'0 := qr_nonneg' T S

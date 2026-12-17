@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZFNat
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,7 +30,7 @@ abbrev CcZ (a b c : Nat) : Nat := 2 * (116 + 8 * mCz a b c * ((a + b) + 3)) * (4
 theorem DmL_le (a b : Nat) {L : Nat} (hL : 1 ≤ L) : DmL a b L ≤ (a + b) * L := by
   unfold DmL
   have : b ≤ b * L := Nat.le_mul_of_pos_right _ (by omega)
-  have e : (a + b) * L = a * L + b * L := by ring
+  have e : (a + b) * L = a * L + b * L := by iring
   omega
 
 theorem MmL_le (a b c : Nat) {L : Nat} (hL : 1 ≤ L) : MmL a b c L + 1 ≤ mCz a b c * L := by
@@ -37,7 +38,7 @@ theorem MmL_le (a b c : Nat) {L : Nat} (hL : 1 ≤ L) : MmL a b c L + 1 ≤ mCz 
   unfold MmL mCz
   generalize DmL a b L = D at *
   have : 6 * c + 48 ≤ (6 * c + 48) * L := Nat.le_mul_of_pos_right _ (by omega)
-  have e : (8 * (a + b) + 6 * c + 48) * L = 8 * ((a + b) * L) + (6 * c + 48) * L := by ring
+  have e : (8 * (a + b) + 6 * c + 48) * L = 8 * ((a + b) * L) + (6 * c + 48) * L := by iring
   omega
 
 theorem blen_two_mul (n : Nat) : blen (2 * n) ≤ blen n + 1 :=
@@ -56,11 +57,11 @@ theorem big_ok (a b c : Nat) {T1 T2 : Nat} (h12 : T1 ≤ T2) (h21 : T2 ≤ 2 * T
   have b1 := big_le (D := DmL a b L) (M := MmL a b c L) hL (DmL_le a b hL) (MmL_le a b c hL)
   have b2 := cube_le_pow (4 * CcZ a b c) L (by omega)
   have b3 : 2 ^ L = 4 * 2 ^ (L - 2) := by
-    rw [show L = L - 2 + 2 by omega, Nat.pow_add]; simp only [Nat.add_sub_cancel]; ring
+    rw [show L = L - 2 + 2 by omega, Nat.pow_add]; simp only [Nat.add_sub_cancel]; iring
   have b4 : 2 ^ (L - 2) ≤ 2 ^ (blen (T1 + 8) - 1) := Nat.pow_le_pow_right (by decide) (by omega)
   have b5 := pow_blen_pred (show 1 ≤ T1 + 8 by omega)
   have b6 : CcZ a b c * (L * L * L) ≤ 2 ^ (L - 2) := by
-    have e : 4 * CcZ a b c * (L * L * L) = 4 * (CcZ a b c * (L * L * L)) := by ring
+    have e : 4 * CcZ a b c * (L * L * L) = 4 * (CcZ a b c * (L * L * L)) := by iring
     rw [e, b3] at b2
     generalize CcZ a b c * (L * L * L) = P at b2 ⊢
     generalize 2 ^ (L - 2) = Q at b2 ⊢
@@ -85,14 +86,14 @@ theorem condX2 {A X : Nat} (hA : 1 ≤ A) (h : 4 * ((X + 1) * (X + 1) + 1) ≤ A
 theorem xs_cond {A X : Nat} (hX : 5 * (X + 1) ≤ A) (hX2 : 2 ≤ X + 1) : 16 * ((X + 1) * (X + 1) + 1) ≤ A * A := by
   have h1 := Nat.mul_le_mul hX hX
   have h2 : 4 ≤ (X + 1) * (X + 1) := Nat.mul_le_mul hX2 hX2
-  have e : 5 * (X + 1) * (5 * (X + 1)) = 25 * ((X + 1) * (X + 1)) := by ring
+  have e : 5 * (X + 1) * (5 * (X + 1)) = 25 * ((X + 1) * (X + 1)) := by iring
   rw [e] at h1
   generalize (X + 1) * (X + 1) = y at *
   omega
 
 theorem sq_cond {x y K : Nat} (h : 2 * x * y ≤ K) : 2 * (x * x) * (y * y) ≤ K * K := by
   have h1 := Nat.mul_le_mul h h
-  have e : 2 * x * y * (2 * x * y) = 2 * (2 * (x * x) * (y * y)) := by ring
+  have e : 2 * x * y * (2 * x * y) = 2 * (2 * (x * x) * (y * y)) := by iring
   rw [e] at h1
   omega
 
@@ -131,9 +132,9 @@ theorem kz_pos {z1 T1 z2 T2 Mm : Nat} : 0 < (KZ z1 T1 z2 T2 Mm).num := by
   have hc := Q.add_nonneg (Q.mul_nonneg (show Q.Le 0 4 by decide) (cM_nonneg (DM z1 T1 + 2))) (cM_nonneg (DM z2 T2 + 3))
   have e0 : Q.Eqv (3 * (mq (Mm + 1) + mq C0n)) (3 * (mq (Mm + 1) + mq C0n) + 0) := by
     unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-    push_cast; ring
+    push_cast; iring
   refine Q.le_trans (Q.le_of_eqv e0) (Q.le_trans (Q.add_le_add (Q.le_refl _) hc) (Q.le_of_eqv ?_))
-  unfold KZ; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold KZ; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- `K ≤ (7/2)(n+1)` gives `4/K ≥ 8/(7(n+1))`. -/
 theorem inv_bound {K : Q} (hK : 0 < K.num) {n : Nat} (hKB : Q.Le K (mq (7 * (n + 1)) * invSucc 1)) :
@@ -142,7 +143,7 @@ theorem inv_bound {K : Q} (hK : 0 < K.num) {n : Nat} (hKB : Q.Le K (mq (7 * (n +
   have h1 := Q.mul_le_mul_left' hx hKB
   have e1 : Q.Eqv (mq 8 * invSucc (7 * n + 6) * (mq (7 * (n + 1)) * invSucc 1)) 4 := by
     unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (4 : Q).num = 4 from rfl,
-      show (4 : Q).den = 1 from rfl]; push_cast; ring
+      show (4 : Q).den = 1 from rfl]; push_cast; iring
   have h2 : Q.Le (mq 8 * invSucc (7 * n + 6) * K) 4 := Q.le_trans h1 (Q.le_of_eqv e1)
   have h3 := Q.mul_le_mul_left' (qinv_nonneg hK) h2
   refine Q.le_trans (Q.le_of_eqv (Q.eqv_trans (qinv_cancel hK _) (Q.mul_respects (Q.eqv_refl _) (Q.mul_comm _ _)))) h3
@@ -156,7 +157,7 @@ theorem final_re {β : R} {Mm : Nat} (h : R.Le (R.ofQ (mq 8 * invSucc (7 * Mm + 
   refine R.le_trans t (R.le_of_eqv (RE.eqv [] (e1 := .add (.add (.const 1) (.const (invSucc Mm)))
     (.neg (.const (mq 8 * invSucc (7 * Mm + 6))))) (e2 := .add (.const 1) (.neg (.const (invSucc (7 * Mm + 6))))) fun v => ?_))
   simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **The zero-free region, generic in the degree bound `D ≤ a·blen + b`.** -/
 theorem zf_log_gen (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 2) + b) {T1 T2 : Nat} (hT1 : 6 ≤ T1)
@@ -189,13 +190,13 @@ theorem zf_log_gen (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 2)
   have hq1 : 116 + 2 * (2 * (2 * Mm + 2) + (DM (T1 + 6 + 2) T1 + 2) * (2 * (2 * Mm + 2))) ≤
       116 + 8 * (Mm + 1) * (Dm + 3) := by
     have e : 2 * (2 * (2 * Mm + 2) + (DM (T1 + 6 + 2) T1 + 2) * (2 * (2 * Mm + 2))) =
-        8 * (Mm + 1) * (DM (T1 + 6 + 2) T1 + 3) := by ring
+        8 * (Mm + 1) * (DM (T1 + 6 + 2) T1 + 3) := by iring
     rw [e]; exact Nat.add_le_add_left (Nat.mul_le_mul_left _ (by omega)) _
   have hq2 : 116 + 1 * ((DM (T2 + 6 + 2) T2 + 3) * (2 * (2 * Mm + 2))) ≤ 116 + 8 * (Mm + 1) * (Dm + 3) := by
-    have e : 1 * ((DM (T2 + 6 + 2) T2 + 3) * (2 * (2 * Mm + 2))) = 4 * (Mm + 1) * (DM (T2 + 6 + 2) T2 + 3) := by ring
+    have e : 1 * ((DM (T2 + 6 + 2) T2 + 3) * (2 * (2 * Mm + 2))) = 4 * (Mm + 1) * (DM (T2 + 6 + 2) T2 + 3) := by iring
     rw [e]
     have := Nat.mul_le_mul_left (4 * (Mm + 1)) (show DM (T2 + 6 + 2) T2 + 3 ≤ Dm + 3 by omega)
-    have e2 : 8 * (Mm + 1) * (Dm + 3) = 2 * (4 * (Mm + 1) * (Dm + 3)) := by ring
+    have e2 : 8 * (Mm + 1) * (Dm + 3) = 2 * (4 * (Mm + 1) * (Dm + 3)) := by iring
     omega
   -- the Cauchy scales
   have hKK1 : 2 * (T1 + 7 + 1) ≤ bpA (T1 + 6 + 2) (T1 + 6) ∧ T1 + 8 ≤ T1 + 7 + 1 := ⟨by omega, by omega⟩

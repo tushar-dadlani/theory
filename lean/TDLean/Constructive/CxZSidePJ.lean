@@ -20,6 +20,7 @@
 -/
 import TDLean.Constructive.CxZNum
 import TDLean.Constructive.CxPJSide
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -59,7 +60,7 @@ include hK10 in
 theorem rR1_qi : Q.Eqv (rR1 s K * rqi s K) 1 := by
   unfold rR1 rqi Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl]; push_cast
-  rw [Nat.cast_sub (by omega : 1 ≤ K)]; push_cast; ring
+  rw [Nat.cast_sub (by omega : 1 ≤ K)]; push_cast; iring
 
 include hKs1 in
 theorem rqi_beta : Q.Le (rqi s K * βq) (invSucc 3) := by
@@ -71,8 +72,8 @@ theorem riR_le : Q.Le (riR s K) (mq 400 * invSucc 2400) := by
   have h1 : 1 ≤ (s + 2) * (s + 2) := Nat.mul_pos (by omega) (by omega)
   refine frac_leJ (D := (s + 2) * (s + 2)) (M := 2401) h1 (by decide) ?_
   have := Nat.mul_le_mul hKs1 hKs1
-  have e1 : 2401 * (K * K) = 49 * K * (49 * K) := by ring
-  have e2 : (s + 2) * (s + 2) * 400 = 20 * (s + 2) * (20 * (s + 2)) := by ring
+  have e1 : 2401 * (K * K) = 49 * K * (49 * K) := by iring
+  have e2 : (s + 2) * (s + 2) * 400 = 20 * (s + 2) * (20 * (s + 2)) := by iring
   omega
 
 include hK10 hKs2 in
@@ -310,7 +311,7 @@ theorem pj_core {p roots : List Cx} (hp : ∀ x, Eqv (peval p x) (prodLin roots 
   have hl : Q.Le (invSucc (32 * (Ms + 1) - 1) + invSucc (32 * (Ms + 1) - 1)) (invSucc 15 * invSucc Ms) := by
     refine Q.le_of_eqv ?_
     unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
-    rw [Nat.cast_sub (by omega : 1 ≤ 32 * (Ms + 1))]; push_cast; ring
+    rw [Nat.cast_sub (by omega : 1 ≤ 32 * (Ms + 1))]; push_cast; iring
   have hsep' : ∀ t : Q, Q.Le (-βq) t → Q.Le t βq → ∀ a, a ∈ rLi (K * K) (4 * (K * K)) (s + 2) τq roots →
       R.Le (R.ofQ (invSucc Ms) * R.ofQ (invSucc Ms)) (normSq (ofR (R.ofQ t) + -a)) :=
     fun t h1 h2 a ha => hsep a (mem_rLi ha).1 t h1 h2
@@ -347,7 +348,7 @@ theorem pj_core {p roots : List Cx} (hp : ∀ x, Eqv (peval p x) (prodLin roots 
     (Q.le_trans (invSucc_anti (by omega : 4 ≤ 32 * (Ms + 1) - 1)) (by unfold Q.Le; decide)) (by decide) (by unfold Q.Le; decide)
     (s := sq) (y := sq * sq * (βq * βq)) (G := Gzq) (by decide) hso hρo (Q.eqv_refl _) (by unfold Q.Le; decide)
     (by unfold Q.Le; decide) (Q.le_of_eqv_of_le (by unfold Q.Eqv; simp only [mul_num, mul_den,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring) num_out2)
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring) num_out2)
     (num_inr (invSucc_nonneg _) (invSucc_anti hNi) (Q.le_trans (invSucc_anti (by omega : 4 ≤ 32 * (Ms + 1) - 1)) (by unfold Q.Le; decide)) m (num_D m))
     (R.le_trans (R.ofQ_le num_out3) (R.le_trans (R.le_of_eqv (R.eqv_symm (ofQ_mulE _ _)))
       (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) (R.le_of_eqv (R.eqv_symm (num_D m))))))

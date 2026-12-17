@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEFLocal
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -85,7 +86,7 @@ theorem wsum_kSum (m n B : Nat) (x : Cx) : ∀ zs : List Cx,
         (.const (mq zs.length * (mq (kL m B) * (invSucc n + invSucc n)))))
       (e2 := .const (mq (zs.length + 1) * (mq (kL m B) * (invSucc n + invSucc n)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-          Int.natCast_mul]; push_cast; ring
+          Int.natCast_mul]; push_cast; iring
 
 theorem kf_alg (k A A1 A2 : Cx) (h : Eqv A (A1 + A2)) : Eqv (k + A) (k + A1 + A2) :=
   eqv_trans (add_respects (eqv_refl _) h)

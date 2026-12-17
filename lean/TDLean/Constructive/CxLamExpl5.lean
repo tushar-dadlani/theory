@@ -25,6 +25,7 @@
 import TDLean.Constructive.CxLamCount
 import TDLean.Constructive.CxLExpl18
 import TDLean.Constructive.CxLExpl11
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -50,7 +51,7 @@ theorem chi5_mulmod : ∀ a, a < 5 → ∀ b, b < 5 → chi5v (a * b % 5) = chi5
 /-- **`χ₅` is completely multiplicative**: `a(m + n + mn) = a(m)·a(n)` for `a(m) = χ₅(m + 1)`. -/
 theorem chi5_cm : LchCM (aN 4 chi5v) := fun m n => by
   have e : (m + n + m * n + 1) % (4 + 1) = ((m + 1) % (4 + 1)) * ((n + 1) % (4 + 1)) % 5 := by
-    rw [show m + n + m * n + 1 = (m + 1) * (n + 1) by ring, Nat.mul_mod]
+    rw [show m + n + m * n + 1 = (m + 1) * (n + 1) by iring, Nat.mul_mod]
   have hz : chi5v ((m + n + m * n + 1) % (4 + 1)) = chi5v ((m + 1) % (4 + 1)) * chi5v ((n + 1) % (4 + 1)) := by
     rw [e]; exact chi5_mulmod _ (Nat.mod_lt _ (by decide)) _ (Nat.mod_lt _ (by decide))
   show Eqv (ofZ (chi5v ((m + n + m * n + 1) % (4 + 1)))) (ofZ (chi5v ((m + 1) % (4 + 1))) * ofZ (chi5v ((n + 1) % (4 + 1))))

@@ -14,6 +14,7 @@ import TDLean.Constructive.CxDirMVT
 import TDLean.Constructive.CxStirR
 import TDLean.Constructive.CxLine
 import TDLean.Constructive.CxGammaHolo
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -83,7 +84,7 @@ theorem emterm_sharp {S T : Nat} {s : Cx} (hS : R.Le (norm s) (R.ofQ (mq S))) (a
 /-- The telescoping step `1/(k+2)² + 1/(k+2) ≤ 1/(k+1)`. -/
 theorem qsq_step (k : Nat) : Q.Le (invSucc (k + 1) * invSucc (k + 1) + invSucc (k + 1)) (invSucc k) := by
   unfold Q.Le invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast
-  ring_nf; omega
+  iring_nf; omega
 
 /-- **`Σ_{m ≤ M} (N₀+2+m)^{−2} + 1/(N₀+2+M) ≤ 1/(N₀+1)`.** -/
 theorem qsq_tail (N0 : Nat) : ∀ M, R.Le (R.sumR (fun m => R.ofQ (invSucc (N0 + 1 + m) * invSucc (N0 + 1 + m))) M +

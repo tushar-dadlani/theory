@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEllApart3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -45,12 +46,12 @@ theorem ap_dvd_two {P : Nat} {c : Int} (h : (((2 * P : Nat) : Int) + 1) ∣ 2 * 
   obtain ⟨k, hk⟩ := h
   refine ⟨c - (P : Int) * k, ?_⟩
   push_cast at hk ⊢
-  linear_combination (-(P : Int)) * hk
+  ilinear_combination (-(P : Int)) * hk
 
 theorem ap_dvd_pow {P : Nat} : ∀ (j : Nat) (c : Int), (((2 * P : Nat) : Int) + 1) ∣ 2 ^ j * c →
     (((2 * P : Nat) : Int) + 1) ∣ c
   | 0, c, h => by rw [pow_zero, Int.one_mul] at h; exact h
-  | j + 1, c, h => ap_dvd_two (ap_dvd_pow j (2 * c) (by rw [show (2 : Int) ^ j * (2 * c) = 2 ^ (j + 1) * c by ring]; exact h))
+  | j + 1, c, h => ap_dvd_two (ap_dvd_pow j (2 * c) (by rw [show (2 : Int) ^ j * (2 * c) = 2 ^ (j + 1) * c by iring]; exact h))
 
 theorem ap_orb_pos {P : Nat} {a b : Int} (hab : ¬ ((((2 * P : Nat) : Int) + 1) ∣ a ∧ (((2 * P : Nat) : Int) + 1) ∣ b))
     (j : Nat) : 1 ≤ (apRed (2 ^ j * a) (2 * P)).natAbs + (apRed (2 ^ j * b) (2 * P)).natAbs :=
@@ -75,10 +76,10 @@ theorem ap_orb_close {P : Nat} (a b : Int) (k : Nat) (t : Int)
     ellXEq (apz (2 ^ k * a) (2 ^ k * b) (2 * P)) (apz a b (2 * P)) := by
   rcases h2k with h | h
   · refine ellXEq_trans (ellXEq_of_eqv (eqv_trans (ap_z_idx (2 * P) (A' := a + (t * a) * (((2 * P : Nat) : Int) + 1))
-      (B' := b + (t * b) * (((2 * P : Nat) : Int) + 1)) (by rw [h]; ring) (by rw [h]; ring)) (ap_z_lat a b (2 * P) _ _)))
+      (B' := b + (t * b) * (((2 * P : Nat) : Int) + 1)) (by rw [h]; iring) (by rw [h]; iring)) (ap_z_lat a b (2 * P) _ _)))
       (ellXEq_lat _ _ _)
   · refine ellXEq_trans (ellXEq_of_eqv (eqv_trans (ap_z_idx (2 * P) (A' := -a + (t * a) * (((2 * P : Nat) : Int) + 1))
-      (B' := -b + (t * b) * (((2 * P : Nat) : Int) + 1)) (by rw [h]; ring) (by rw [h]; ring)) (ap_z_lat (-a) (-b) (2 * P) _ _)))
+      (B' := -b + (t * b) * (((2 * P : Nat) : Int) + 1)) (by rw [h]; iring) (by rw [h]; iring)) (ap_z_lat (-a) (-b) (2 * P) _ _)))
       (ellXEq_trans (ellXEq_lat _ _ _) (ellXEq_trans (ellXEq_of_eqv (ap_z_neg a b (2 * P))) (ellXEq_neg _)))
 
 /-! ## The orbit -/
@@ -94,7 +95,7 @@ theorem apOx_step (P : Nat) (a b : Int) (hab : ¬ ((((2 * P : Nat) : Int) + 1) �
       ((apOx P a b hab j * apOx P a b hab j + c1) * (apOx P a b hab j * apOx P a b hab j + c1)) := by
   have e : Eqv (apz (2 ^ j * a) (2 ^ j * b) (2 * P) + apz (2 ^ j * a) (2 ^ j * b) (2 * P))
       (apz (2 ^ (j + 1) * a) (2 ^ (j + 1) * b) (2 * P)) :=
-    eqv_trans (ap_z_dbl _ _ _) (ap_z_idx _ (by ring) (by ring))
+    eqv_trans (ap_z_dbl _ _ _) (ap_z_idx _ (by iring) (by iring))
   refine ellX_step_v (apXv_spec _ _ P _) ?_ (ap_XD_inv _ _ (2 * P) (ap_orb_pos hab j)).spec
   exact eqv_trans (ellXN_congr e) (eqv_trans (apXv_spec _ _ P _) (mul_respects (eqv_refl _) (ellXD_congr (eqv_symm e))))
 
@@ -109,7 +110,7 @@ def apOrbit (P : Nat) (a b : Int) (hab : ¬ ((((2 * P : Nat) : Int) + 1) ∣ a �
   step := apOx_step P a b hab
   per := by
     have h0 := apXv_spec (2 ^ 0 * a) (2 ^ 0 * b) P (ap_orb_pos hab 0)
-    have e0 : Eqv (apz (2 ^ 0 * a) (2 ^ 0 * b) (2 * P)) (apz a b (2 * P)) := ap_z_idx _ (by ring) (by ring)
+    have e0 : Eqv (apz (2 ^ 0 * a) (2 ^ 0 * b) (2 * P)) (apz a b (2 * P)) := ap_z_idx _ (by iring) (by iring)
     exact ap_val_eq (ellXEq_trans (ap_orb_close a b k t h2k) (ellXEq_of_eqv (eqv_symm e0))) h0
       (apXv_spec _ _ P _) (ap_XD_inv _ _ (2 * P) (ap_orb_pos hab k)).spec
   xinv := fun j => (apXv_inv (2 ^ j * a) (2 ^ j * b) P (ap_orb_pos hab j)).v
@@ -125,7 +126,7 @@ theorem apOrbit_xs0 (P : Nat) (a b : Int) (hab : ¬ ((((2 * P : Nat) : Int) + 1)
     (k : Nat) (hk : 1 ≤ k) (t : Int)
     (h2k : (2 : Int) ^ k = 1 + (((2 * P : Nat) : Int) + 1) * t ∨ (2 : Int) ^ k = -1 + (((2 * P : Nat) : Int) + 1) * t) :
     Eqv ((apOrbit P a b hab k hk t h2k).xs 0) (apXv a b P (ap_pos_of hab)) :=
-  ap_val_eq (ellXEq_of_eqv (ap_z_idx (2 * P) (by ring) (by ring))) (apXv_spec a b P _) (apXv_spec _ _ P _)
+  ap_val_eq (ellXEq_of_eqv (ap_z_idx (2 * P) (by iring) (by iring))) (apXv_spec a b P _) (apXv_spec _ _ P _)
     (ap_XD_inv _ _ (2 * P) (ap_orb_pos hab 0)).spec
 
 theorem ap_hab_mulI {P : Nat} {a b : Int} (hab : ¬ ((((2 * P : Nat) : Int) + 1) ∣ a ∧ (((2 * P : Nat) : Int) + 1) ∣ b)) :

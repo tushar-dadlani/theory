@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWindPt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -211,7 +212,7 @@ theorem lip_le_one {r : Rct} {M K N : Nat} (hM : r.Bd M) (hN : 32 * K * M ≤ N)
   have hP : Q.Le 0 (Q.abs (r.x2 - r.x1) + Q.abs (r.y2 - r.y1)) :=
     Q.le_of_eqv_of_le (Q.zero_add_eqv 0) (Q.add_le_add (Q.abs_nonneg _) (Q.abs_nonneg _))
   have EQ : Q.Eqv (mq (32 * K * M) * invSucc N) (mq 4 * (mq K * (invSucc N + invSucc N)) * ((mq M + mq M) + (mq M + mq M))) := by
-    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul]; first | iring | (push_cast; iring)
   exact Q.le_trans (Q.mul_le_mul hC (Q.le_refl _) hP (Q.add_le_add hx hy)) (Q.le_of_eqv_of_le EQ (wq_small hN))
 
 theorem in_of {x : R} {q a b ρ ε : Q} (ha : Q.Lt a (q + -ρ)) (hb : Q.Lt (q + ρ) b) (hερ : Q.Le ε ρ)

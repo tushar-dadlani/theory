@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyNum
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -26,7 +27,7 @@ abbrev hα (p : Q) (K : Nat) : Q := (p + -(mq 5 * invSucc 3 * invSucc K)) * invS
 theorem two_bJ (p : Q) (n K : Nat) (j : Int) :
     Q.Eqv (bJ (hα p K) (hH n K) j + bJ (hα p K) (hH n K) j)
       (p + (-(mq 5 * invSucc 3 * invSucc K) + (ofInt j * hH n K + ofInt j * hH n K))) := by
-  unfold Q.Eqv bJ hα hH mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv bJ hα hH mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 /-- `|2jh| ≤ 1/(4(K+1))` for `|j| ≤ n+1`. -/
 theorem jh_bound (n K : Nat) {j : Int} (h1 : -((n + 1 : Nat) : Int) ≤ j - 0) (h2 : j - 0 ≤ ((n + 1 : Nat) : Int)) :
@@ -45,21 +46,21 @@ theorem jh_bound (n K : Nat) {j : Int} (h1 : -((n + 1 : Nat) : Int) ≤ j - 0) (
     have m1 := Int.mul_le_mul_of_nonneg_left k1 hD
     calc (j * 1 * (1 * (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1)) + j * 1 * (1 * (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1)))
           * (4 * ((K : Int) + 1))
-        = (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1) * (j * (8 * ((K : Int) + 1))) := by ring
+        = (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1) * (j * (8 * ((K : Int) + 1))) := by iring
       _ ≤ (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1) * (((n : Int) + 1) * (8 * ((K : Int) + 1))) := m1
       _ ≤ _ := by
         have e : 1 * (1 * (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1) * (1 * (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1))) =
             (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1) * (((n : Int) + 1) * (8 * ((K : Int) + 1))) +
-              (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1) := by ring
+              (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1) := by iring
         rw [e]; exact Int.le_add_of_nonneg_right hD
   · unfold Q.Le hH ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast
     have m2 := Int.mul_le_mul_of_nonneg_left k2 hD
     calc -1 * (1 * (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1) * (1 * (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1)))
         ≤ -1 * (1 * (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1) * (1 * (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1))) +
             (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1) := Int.le_add_of_nonneg_right hD
-      _ = (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1) * (-(((n : Int) + 1) * (8 * ((K : Int) + 1)))) := by ring
+      _ = (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1) * (-(((n : Int) + 1) * (8 * ((K : Int) + 1)))) := by iring
       _ ≤ (8 * ((n : Int) + 1) * ((K : Int) + 1) + 1) * (j * (8 * ((K : Int) + 1))) := m2
-      _ = _ := by ring
+      _ = _ := by iring
 
 theorem lin1 {x y e : R} (h : R.Le (x + -y) e) : R.Le (x + -e) y :=
   R.le_trans (R.le_of_eqv (RE.eqv [x, y, e] (e1 := .add (.var 0) (.neg (.var 2)))
@@ -163,10 +164,10 @@ theorem hfam_par {p : Q} (hp1 : Q.Le 1 p) (hp2 : Q.Le p 2) {n K : Nat} (hK : 79 
   exact ⟨Q.le_trans (Q.abs_le_of_bounds ble (Q.le_trans (by decide) bnn)) (by decide), fb, fc, fd, fe', ff'⟩
 
 theorem inv8K (K : Nat) : Q.Eqv (invSucc (8 * K + 7)) (invSucc 7 * invSucc K) := by
-  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem inv4K (K : Nat) : Q.Eqv (invSucc (4 * K + 3)) (invSucc 3 * invSucc K) := by
-  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **The strip**: `y₁ + 4ρ ≤ y₀`, `cos ≥ 1/(8K+8)` on `[−y₀, y₀]`, `0 ≤ y₀ ≤ 2`, `0 ≤ y₁`. -/
 theorem strip_par {K : Nat} {p : Q} (hp : R.Le (R.abs (R.piHalf + -R.ofQ p)) (R.ofQ (invSucc (8 * K + 7)))) :
@@ -199,7 +200,7 @@ theorem strip_par {K : Nat} {p : Q} (hp : R.Le (R.abs (R.piHalf + -R.ofQ p)) (R.
     have c := R.cos_lowP pl (invSucc_nonneg _) (show Q.Le (invSucc (4 * K + 3)) qhalf by
       unfold Q.Le invSucc qhalf; simp only []; push_cast; omega) a b
     exact R.le_trans (R.ofQ_le (Q.le_of_eqv (show Q.Eqv (invSucc (8 * K + 7)) (invSucc (4 * K + 3) * qhalf) by
-      unfold Q.Eqv invSucc qhalf; simp only [mul_num, mul_den]; push_cast; ring))) c
+      unfold Q.Eqv invSucc qhalf; simp only [mul_num, mul_den]; push_cast; iring))) c
   · have e8 : Q.Le (invSucc (8 * K + 7)) (invSucc 7) := invSucc_anti (by omega)
     have e4 : Q.Le (invSucc (4 * K + 3)) (invSucc 3) := invSucc_anti (by omega)
     refine R.ofQ_le_reflect (R.le_trans (R.ofQ_le (show Q.Le 0 ((1 + -invSucc 7) + -invSucc 3) by decide))
@@ -219,11 +220,11 @@ theorem xi_key (K e : Nat) (he : 1 ≤ e) : Q.Le (mq e * invSucc (2 * e * (K + 1
   have m : 1 ≤ e * (K + 1) ^ 2 := Nat.le_trans he (Nat.le_mul_of_pos_right _ (Nat.pow_pos (Nat.succ_pos K)))
   constructor
   · unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-    have e1 : (e : Int) * 1 * (2 * (((K : Int) + 1) * ((K : Int) + 1))) = 2 * (e : Int) * ((K : Int) + 1) ^ 2 := by ring
+    have e1 : (e : Int) * 1 * (2 * (((K : Int) + 1) * ((K : Int) + 1))) = 2 * (e : Int) * ((K : Int) + 1) ^ 2 := by iring
     rw [e1]; omega
   · unfold Q.Lt mq ofInt invSucc; simp only []; push_cast
     have m' := Int.ofNat_le.mpr m; push_cast at m'
-    have e3 : 2 * (e : Int) * ((K : Int) + 1) ^ 2 = 2 * ((e : Int) * ((K : Int) + 1) ^ 2) := by ring
+    have e3 : 2 * (e : Int) * ((K : Int) + 1) ^ 2 = 2 * ((e : Int) * ((K : Int) + 1) ^ 2) := by iring
     rw [e3]; omega
 
 theorem xi_pos (X : Nat) : Q.Lt 0 (invSucc X) := by
@@ -237,7 +238,7 @@ theorem xi_par (K : Nat) : Q.Le (mq E1 * invSucc (hXi K)) (invSucc 1 * (invSucc 
 theorem cXi_key (E X K : Nat) (h : E + 1 = 16 * (X + 1) ^ 2 * (K + 1)) : Q.Eqv (cXi E (invSucc X)) (mq (K + 1)) := by
   have h' := congrArg (fun n : Nat => (n : Int)) h; simp only [] at h'; push_cast at h'
   unfold cXi Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-  rw [h']; ring
+  rw [h']; iring
 
 theorem cXi_par (K : Nat) : Q.Eqv (cXi (hEp K - 1) (invSucc (hXi K))) (mq (K + 1)) :=
   cXi_key _ _ _ (by have := hEp_pos K; unfold hEp at this ⊢; omega)

@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWeilRHPos
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,12 +33,12 @@ theorem perim_le {r : Rct} {M : Nat} (hM : r.Bd M) : Q.Le (Q.abs (r.x2 - r.x1) +
   have hy : Q.Le (Q.abs (r.y2 - r.y1)) (mq M + mq M) :=
     Q.le_trans (Q.abs_add_le _ _) (Q.add_le_add hM.y2 (Q.le_of_eqv_of_le (Q.eqv_symm (Q.abs_neg _)) hM.y1))
   refine Q.le_trans (Q.add_le_add hx hy) (Q.le_of_eqv ?_)
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
 
 theorem err_q {B P E n : Nat} (hE : 8 * B * P * (2 * n + 1 + 1) ≤ E + 1) :
     Q.Le (mq 4 * (mq B * (invSucc E + invSucc E)) * mq P) (invSucc (2 * n + 1)) := by
   refine Q.le_of_eqv_of_le ?_ (qmi_le hE)
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 /-- The error term of `Cx.box_xi` is at most `1/(2n+2)` once `8·B·P·(2n+2) ≤ E + 1`, `P` a perimeter bound. -/
 theorem err_le {r : Rct} {M B E n : Nat} (hM : r.Bd M) (hE : 8 * B * (4 * M) * (2 * n + 1 + 1) ≤ E + 1) :
@@ -53,7 +54,7 @@ theorem err_le {r : Rct} {M B E n : Nat} (hM : r.Bd M) (hE : 8 * B * (4 * M) * (
     generalize mq B * (invSucc E + invSucc E) = u
     generalize Q.abs (r.x2 - r.x1) + Q.abs (r.y2 - r.y1) = v
     unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]
-    push_cast; ring
+    push_cast; iring
   refine R.le_trans (R.le_of_eqv ?_) (R.ofQ_le (Q.le_of_eqv_of_le (Q.eqv_symm eX) (Q.le_trans h1 (err_q hE))))
   exact RE.eqv [] (e1 := .mul (.const 4) (.mul (.mul (.const (mq B)) (.const (invSucc E + invSucc E)))
       (.add (.const (Q.abs (r.x2 - r.x1))) (.const (Q.abs (r.y2 - r.y1))))))
@@ -72,7 +73,7 @@ theorem im_ge_sub (A B : Cx) : R.Le (B.im + -norm (A + -B)) A.im := by
 
 theorem cnt_q (W1 M : Nat) : Q.Eqv (mq 4 * mq W1 * mq (4 * M) + 1) (mq (4 * W1 * (4 * M) + 1)) := by
   unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **The number of readings is bounded by the winding integral**: `|L| ≤ 16·W₁·M + 1`, where `‖ξ′·kern(ξ)‖ ≤ W₁`
   on `r`, whenever the residue formula with the weight `1` holds to within `1`. -/
@@ -91,7 +92,7 @@ theorem count_le {r : Rct} {M : Nat} (hM : r.Bd M) {kg W1 : Nat}
     fSum_re_lb (F := fun _ => ofR (R.ofQ 1)) (a := -1) L (fun _ _ => R.ofQ_le (by decide))
   have hre' : R.Le (R.ofQ (mq L.length)) (fSum (fun _ => ofR (R.ofQ 1)) L).re :=
     R.le_trans (R.ofQ_le (Q.le_of_eqv (by unfold Q.Eqv mq ofInt; simp only [neg_num, neg_den, mul_num, mul_den,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))) hre
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))) hre
   have hpi0 : R.Le (R.ofQ 0) (R.ofQ 2 * R.pi) :=
     R.mul_nonneg (R.ofQ_le (by decide)) (R.le_trans (R.ofQ_le (by unfold Q.Le; decide)) R.two_le_pi)
   have hpi1 : R.Le (R.ofQ 1) (R.ofQ 2 * R.pi) :=
@@ -103,7 +104,7 @@ theorem count_le {r : Rct} {M : Nat} (hM : r.Bd M) {kg W1 : Nat}
     refine R.le_trans ?_ (R.mul_le_mul_left' hpi0 hre')
     refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq L.length)) (e2 := .mul (.const 1) (.const (mq L.length)))
       fun _ => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring)) (R.mul_le_mul_nonneg hpi1 (R.ofQ_le (ofInt_nonneg _)))
+        show (1 : Q).den = 1 from rfl]; push_cast; iring)) (R.mul_le_mul_nonneg hpi1 (R.ofQ_le (ofInt_nonneg _)))
   have hup : R.Le (c2pi * fSum (fun _ => ofR (R.ofQ 1)) L).im (R.ofQ (mq 4 * mq W1 * mq (4 * M)) + R.ofQ 1) :=
     R.le_trans (R.le_abs_self' _) (R.le_trans (abs_im_le _) (R.le_trans (norm_split_le _
       (rint (fun z => ofR (R.ofQ 1) * wF Xi Xid (2 * kg + 2) z) r hU hM)) (R.add_le_add hI'
@@ -128,7 +129,7 @@ theorem kkW_q {len Lc : Nat} (n : Nat) (hl : Q.Le (mq len) (mq Lc)) :
     Q.mul_le_mul_left' (ofInt_nonneg _) (Q.le_of_eqv_of_le (Q.mul_comm _ _) (Q.le_of_le_of_eqv
       (Q.mul_le_mul_left' (invSucc_nonneg _) hl) (Q.mul_comm _ _)))
   refine Q.le_trans h1 (Q.le_of_eqv_of_le ?_ (qmi_le (a := 8 * Lc) (b := kkW Lc n) (c := 2 * n + 1) (Nat.le_succ _)))
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem inv_succ_lt (c : Nat) : Q.Lt (invSucc (c + 1)) (invSucc c) := by
   unfold Q.Lt invSucc; simp only; push_cast; omega
@@ -137,7 +138,7 @@ theorem neg_half_eqv (n : Nat) :
     R.Eqv (-(R.ofQ (invSucc n))) (R.ofQ (-invSucc (2 * n + 1)) + -R.ofQ (invSucc (2 * n + 1))) :=
   RE.eqv [] (e1 := .neg (.const (invSucc n))) (e2 := .add (.const (-invSucc (2 * n + 1))) (.neg (.const (invSucc (2 * n + 1)))))
     fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [neg_num, neg_den, add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [neg_num, neg_den, add_num, add_den]; push_cast; iring
 
 /-- **Under RH, `Im ∮ tfW ξ′/ξ ≥ −1/(n+1)` on every Weil rectangle, for every `n`.** -/
 theorem rh_windW_small (hRH : RiemannHypothesis) {k Kg : Nat} (G : WSide k Kg) (n : Nat) :
@@ -180,7 +181,7 @@ theorem rh_windW_pos (hRH : RiemannHypothesis) {k Kg : Nat} (G : WSide k Kg) : R
   R.le_of_le_add_small (c := 1) fun n => R.le_trans (R.le_of_eqv (RE.eqv []
     (e1 := .const 0) (e2 := .add (.neg (.const (invSucc n))) (.const (ofInt ((1 : Nat) : Int) * invSucc n)))
       fun _ => by simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den,
-        mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring))
     (R.add_le_add (rh_windW_small hRH G n) (R.le_refl _))
 
 theorem im_2cI (W : Cx) : R.Eqv (cI * W + cI * W).im (W.re + W.re) :=

@@ -18,6 +18,7 @@
 import TDLean.Constructive.CxLMellin6
 import TDLean.Constructive.CxExpFix
 import TDLean.Constructive.CxPiCert
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -123,7 +124,7 @@ theorem qN_le (P m : Nat) :
     (e2 := .mul (.const (mq 3)) (.mul (.const (invSucc P)) (.const (mq ((m + 1) * (m + 3))))))
     fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
       Int.natCast_mul, show (invSucc P).num = 1 from rfl,
-      show (invSucc P).den = P + 1 from rfl]; push_cast; ring))
+      show (invSucc P).den = P + 1 from rfl]; push_cast; iring))
     (R.le_trans (R.mul_le_mul_nonneg three_le_pi h0) (R.le_of_eqv (R.eqv_symm (R.mul_assoc _ _ _))))
 
 /-- `π(m+2)² e^{−ℓ} = π/N + (π/N)(m+1)(m+3)`. -/
@@ -176,7 +177,7 @@ theorem qN_sq (P m : Nat) (h : 8 * ((P + 1) * (P + 1)) ≤ 9 * ((m + 3) * (m + 3
   simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
     show (invSucc P).num = 1 from rfl, show (invSucc P).den = P + 1 from rfl]
   push_cast
-  exact le_of_le_of_eq (le_of_eq_of_le (by ring) h3) (by ring)
+  exact le_of_le_of_eq (le_of_eq_of_le (by iring) h3) (by iring)
 
 /-- A rational Taylor certificate: `L ≤ e^q`. -/
 theorem exp_ge_cert {q : Q} (hq : Q.Le 0 q) (Pp : Nat) {K : Nat} (hK : 2 * R.bound (R.ofQ q) ≤ K) {A : Nat}

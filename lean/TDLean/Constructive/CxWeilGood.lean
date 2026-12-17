@@ -23,6 +23,7 @@
 -/
 import TDLean.Constructive.CxWeilZeros
 import TDLean.Constructive.CxXiLow
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -52,7 +53,7 @@ theorem ysg_ge {y : Q} {k : Nat} (hlo : Q.Le (mq (k + 1)) y) :
     ∀ sg, R.Le (R.ofQ (mq (k + 1))) (R.abs (R.ofQ (ysg y sg)))
   | true => R.le_trans (R.ofQ_le hlo) (R.le_abs_self' _)
   | false => R.le_trans (R.ofQ_le hlo) (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const y)
-      (e2 := .neg (.const (-y))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring))
+      (e2 := .neg (.const (-y))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring))
       (R.le_trans (R.le_abs_self' _) (R.le_of_eqv (R.abs_neg_eqv _))))
 
 /-- **A good height for `ζ`** in `[k+1, k+2)` (on both segments `Im s = ±2y`, `1/2 ≤ Re s ≤ 3/2`). -/
@@ -153,7 +154,7 @@ theorem zl_sum (a b c p z : R) {A B C P Zb k : Nat} (ha : R.Le a (R.ofQ (mq A)))
   exact RE.eqv [] (e1 := .add (.add (.const (mq A)) (.const (mq B))) (.add (.add (.const (mq C)) (.add (.const (mq P))
       (.const (mq (k + 1))))) (.mul (.const (mq Zb)) (.const (mq 2)))))
     (e2 := .const (mq (A + B + C + P + (k + 1) + Zb * 2))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem zrLd {k K : Nat} (Z : ZSide k K) (sg : Bool) {x : R} (hx1 : R.Le (R.ofQ (invSucc 3)) x)
     (hx2 : R.Le x (R.ofQ (invSucc 3 + invSucc 1))) (a : Apart0 (Xi ⟨x, R.ofQ (ysg (Z.y) sg)⟩)) :
@@ -183,7 +184,7 @@ theorem refl_side (y : Q) (x : R) :
       fun v => by qrc,
    RE.eqv [] (e1 := .add (.const 0) (.neg (.const y))) (e2 := .const (-y)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+        show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 theorem refl_x1 {x : R} (h : R.Le x (R.ofQ (invSucc 3))) : R.Le (R.ofQ (invSucc 3)) (R.ofQ (invSucc 1) + -x) :=
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc 3)) (e2 := .add (.const (invSucc 1)) (.neg (.const (invSucc 3))))

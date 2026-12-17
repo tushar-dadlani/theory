@@ -10,8 +10,12 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBacklund2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
+
+-- (core `push_cast` on the piece centres needs a deeper recursion limit than with Mathlib)
+set_option maxRecDepth 8192
 
 open Q
 
@@ -63,9 +67,9 @@ theorem qtwo_le {a t : Q} (ha : Q.Le 0 a) (h : Q.Le a t) : Q.Le (qtwo * a) (qtwo
 theorem qtwo_step {t t' : Q} {n : Nat} (htt : Q.Le t t') (h : Q.Le (t' + -t) (invSucc (2 * n + 1))) :
     Q.Le (qtwo * t' + -(qtwo * t)) (invSucc n) := by
   have e1 : Q.Eqv (qtwo * t' + -(qtwo * t)) (qtwo * (t' + -t)) := by
-    unfold Q.Eqv qtwo qr mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+    unfold Q.Eqv qtwo qr mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; first | iring | (push_cast; iring)
   have e2 : Q.Eqv (qtwo * invSucc (2 * n + 1)) (invSucc n) := by
-    unfold Q.Eqv qtwo qr mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv qtwo qr mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
   exact Q.le_of_eqv_of_le (Q.eqv_symm e1) (Q.le_trans (Q.mul_le_mul qtwo_nonneg (Q.le_refl _) (Q.sub_nonneg' htt) h)
     (Q.le_of_eqv_of_le (Q.eqv_symm e2) (Q.le_refl _)))
 
@@ -83,7 +87,7 @@ theorem HasDerivI_scale2 {G G' : R → Cx} {a b : Q} {ω : Nat → Nat} (ha0 : Q
     RE.eqv [] (e1 := .add (.const (qtwo * t')) (.neg (.const (qtwo * t))))
       (e2 := .mul (.const qtwo) (.add (.const t') (.neg (.const t)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv qtwo qr mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]
-        push_cast; ring
+        first | iring | (push_cast; iring)
   have e : Eqv (G (R.ofQ qtwo * R.ofQ t') + -G (R.ofQ qtwo * R.ofQ t) +
       -((ofR (R.ofQ qtwo) * G' (R.ofQ qtwo * R.ofQ t)) * ofR (R.ofQ t' + -R.ofQ t)))
       (G (R.ofQ (qtwo * t')) + -G (R.ofQ (qtwo * t)) + -(G' (R.ofQ (qtwo * t)) * ofR (R.ofQ (qtwo * t') + -R.ofQ (qtwo * t)))) :=
@@ -96,24 +100,24 @@ theorem HasDerivI_scale2 {G G' : R → Cx} {a b : Q} {ω : Nat → Nat} (ha0 : Q
   exact RE.eqv [R.abs (R.ofQ t' + -R.ofQ t)] (e1 := .mul (.const (invSucc (2 * k + 1))) (.mul (.const qtwo) (.var 0)))
     (e2 := .mul (.const (invSucc k)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv qtwo qr mq ofInt invSucc; simp only [mul_num, mul_den]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 theorem abs_qtwo_mul (x : R) : R.Eqv (R.abs (R.ofQ qtwo * x)) (R.ofQ qtwo * R.abs x) :=
   R.eqv_trans (R.abs_mul_eqv _ _) (R.mul_respects (R.abs_of_nonneg (R.ofQ_le qtwo_nonneg)) (R.eqv_refl _))
 
 theorem qtwo_half (n : Nat) : R.Eqv (R.ofQ qtwo * R.ofQ (invSucc (2 * n + 1))) (R.ofQ (invSucc n)) :=
   RE.eqv [] (e1 := .mul (.const qtwo) (.const (invSucc (2 * n + 1)))) (e2 := .const (invSucc n)) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv qtwo qr mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv qtwo qr mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
 
 /-- **Uniform continuity of `t ↦ g(2t)`.** -/
 theorem uci_comp2 {g : R → Cx} {M : Nat} {ω : Nat → Nat} (hg : UCI g (M + M) ω) :
     UCI (fun t => g (R.ofQ qtwo * t)) M (fun k => 2 * ω k + 1) := fun k x y hx hy h =>
   hg k _ _ (R.le_trans (R.le_of_eqv (abs_qtwo_mul x)) (R.le_trans (R.mul_le_mul_ofQ qtwo_nonneg hx)
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const qtwo) (.const (mq M))) (e2 := .const (mq (M + M))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv qtwo qr mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring))))
+        simp only [RE.ev]; unfold Q.Eqv qtwo qr mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)))))
     (R.le_trans (R.le_of_eqv (abs_qtwo_mul y)) (R.le_trans (R.mul_le_mul_ofQ qtwo_nonneg hy)
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const qtwo) (.const (mq M))) (e2 := .const (mq (M + M))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv qtwo qr mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring))))
+        simp only [RE.ev]; unfold Q.Eqv qtwo qr mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)))))
     (R.le_trans (R.le_of_eqv (R.eqv_trans (R.abs_respects (RE.eqv [x, y]
       (e1 := .add (.mul (.const qtwo) (.var 0)) (.neg (.mul (.const qtwo) (.var 1))))
       (e2 := .mul (.const qtwo) (.add (.var 0) (.neg (.var 1)))) fun v => by qringc)) (abs_qtwo_mul _)))
@@ -163,9 +167,9 @@ abbrev pa (x0 : Q) : Q := (x0 + -pd 15) * invSucc 1
 abbrev pb (x0 : Q) : Q := (x0 + pd 15) * invSucc 1
 
 theorem pa_two (x0 : Q) : Q.Eqv (qtwo * pa x0) (x0 + -pd 15) := by
-  unfold Q.Eqv qtwo qr pa pd mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv qtwo qr pa pd mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; first | iring | (push_cast; iring)
 theorem pb_two (x0 : Q) : Q.Eqv (qtwo * pb x0) (x0 + pd 15) := by
-  unfold Q.Eqv qtwo qr pb pd mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv qtwo qr pb pd mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 theorem pa_lt_pb (x0 : Q) : Q.Lt (pa x0) (pb x0) := by
   have hd : (0 : Int) < (x0.den : Int) := Int.ofNat_lt.mpr x0.den_pos
   unfold Q.Lt pa pb pd invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast
@@ -249,7 +253,7 @@ theorem xi_piece {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M) {cξ E' : Nat
         (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const qtwo) (.const (mq (pZH hT hTS hx1 hx2).B')))
           (e2 := .const (mq (2 * (pZH hT hTS hx1 hx2).B'))) fun v => by
             generalize (pZH hT hTS hx1 hx2).B' = B; simp only [RE.ev]; unfold Q.Eqv qtwo qr mq ofInt invSucc
-            simp only [mul_num, mul_den]; push_cast; ring))))
+            simp only [mul_num, mul_den]; first | iring | (push_cast; iring)))))
   refine xi_side_h hM hM1 hE hy1 hy2 hlow hxa (pa_lt_pb x0) hxb ha hb hd2
     (fun _ _ e => (pZH hT hTS hx1 hx2).eF (hp_resp _ _ _ (R.mul_respects (R.eqv_refl _) e))) (fun _ => hlowZ _)
     (fun _ => (pZH hT hTS hx1 hx2).bF _ (hp_in (zrect x0 (y + y) 15) (Q.le_refl _) hzr _)) hB2'
@@ -266,7 +270,7 @@ theorem xi_piece {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M) {cξ E' : Nat
       (hp y r.x1 r.x2 (R.ofQ s) + hp y r.x1 r.x2 (R.ofQ s)) :=
     ⟨R.eqv_trans (R.clampQ_respects _ _ (ofQ_qtwo_mul s)) (R.eqv_trans (clamp_self p1 p2) (R.eqv_trans
       (RE.eqv [] (e1 := .const (qtwo * s)) (e2 := .add (.const s) (.const s)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv qtwo qr mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)
+        simp only [RE.ev]; unfold Q.Eqv qtwo qr mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring))
       (R.add_respects (R.eqv_symm (clamp_self hs1 hs2)) (R.eqv_symm (clamp_self hs1 hs2))))),
      R.eqv_symm R.ofQ_add⟩
   unfold pzT

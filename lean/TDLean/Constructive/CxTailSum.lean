@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxTailBound
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -249,7 +250,7 @@ theorem Fk_lim (s : Cx) (a : Apart0 s) (b : Apart0 (s + -ofR (R.ofQ 1))) {j : Na
         (e1 := .mul (.const (mq (4 * (K + 1)))) (.mul (.const (mq 2)) (.var 0)))
         (e2 := .mul (.const (mq (8 * (K + 1)))) (.var 0)) fun v => by
           simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq,
-            ofInt, Int.natCast_mul]; push_cast; ring
+            ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
     have Ql : Q.Le (mq (8 * (K + 1))) (mq (8 * (K + 1 + 1))) := by
       unfold Q.Le mq ofInt; simp only; push_cast; omega
     have E2 : R.Eqv (R.ofQ (mq (8 * (K + 1 + 1))) * R.rpowNeg ((s.re + -R.ofQ 1) + R.ofQ 1) (K + 1))
@@ -259,7 +260,7 @@ theorem Fk_lim (s : Cx) (a : Apart0 s) (b : Apart0 (s + -ofR (R.ofQ 1))) {j : Na
         (e1 := .mul (.const (mq (8 * (K + 1 + 1)))) (.var 0))
         (e2 := .mul (.const (mq 8)) (.mul (.const (mq (K + 1 + 1))) (.var 0))) fun v => by
           simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq,
-            ofInt, Int.natCast_mul]; push_cast; ring
+            ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
     exact R.le_trans A (R.le_trans (R.le_of_eqv E1) (R.le_trans (R.mul_le_mul_nonneg
       (R.ofQ_le Ql) hy) (R.le_trans (R.le_of_eqv E2) (R.le_trans (R.mul_le_mul_ofQ
         (ofInt_nonneg _) (R.le_of_eqv e4)) (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) hsm)
@@ -283,7 +284,7 @@ theorem Fk_lim (s : Cx) (a : Apart0 s) (b : Apart0 (s + -ofR (R.ofQ 1))) {j : Na
       (.mul (.const (mq 2 * invSucc k)) (.const (mq (2 * (b.k + 1))))))
     (e2 := .const (mq (Cf a.k b.k) * invSucc k)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **The tail bound**: `x ‖Φ(s)/s − F_M‖ ≤ 24 (M+1)^{−x}`, `x = Re s − 1 ∈ (0, X]`. -/
 theorem tail_bound (s : Cx) (a : Apart0 s) (b : Apart0 (s + -ofR (R.ofQ 1))) {j : Nat}
@@ -310,7 +311,7 @@ theorem tail_bound (s : Cx) (a : Apart0 s) (b : Apart0 (s + -ofR (R.ofQ 1))) {j 
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq X)) (.const (mq (Cf a.k b.k) * invSucc k)))
         (e2 := .const (ofInt ((X * Cf a.k b.k : Nat) : Int) * invSucc k)) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
-            Int.natCast_mul]; push_cast; ring)) (R.ofQ_le (Q.le_trans (ofInt_mul_invSucc_le
+            Int.natCast_mul]; first | iring | (push_cast; iring))) (R.ofQ_le (Q.le_trans (ofInt_mul_invSucc_le
               (by rw [hk]; omega)) (Q.le_of_eqv (Q.eqv_symm (one_mul' _))))))
   have hr0 := R.rpow_nonneg (s.re + -R.ofQ 1) (M + d)
   have hdist : R.Eqv ((s.re + -R.ofQ 1) * (norm (Fk s a b (M + d) +

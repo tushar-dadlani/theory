@@ -16,6 +16,7 @@
 import TDLean.Constructive.CxShiftK4
 import TDLean.Constructive.CxMellin
 import TDLean.Constructive.CxGaussFT
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -84,7 +85,7 @@ theorem tdecay_add' {f g : R → Cx} {K1 K2 : Nat} (h1 : TDecay f K1) (h2 : TDec
     (e1 := .add (.mul (.const (mq K1)) (.var 0)) (.mul (.const (mq K2)) (.var 0)))
     (e2 := .mul (.const (mq (K1 + K2))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; ring)))
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; iring)))
 
 theorem LInt_add' {f g : R → Cx} {ω1 ω2 ω3 : Nat → Nat → Nat} {K1 K2 K3 : Nat} (hU1 : LocUC f ω1) (hD1 : TDecay f K1)
     (hU2 : LocUC g ω2) (hD2 : TDecay g K2) (hU3 : LocUC (fun u => f u + g u) ω3) (hD3 : TDecay (fun u => f u + g u) K3) :

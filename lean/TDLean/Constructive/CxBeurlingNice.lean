@@ -19,6 +19,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBeurlingLim
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -63,7 +64,7 @@ theorem zNice_low (w : Cx) (hw : D w) (a : Apart w (ofR (R.ofQ 1))) :
       (norm_mul_le_of (R.le_trans hp hq)))
   refine div_out1 h1 (Q.le_of_eqv ?_)
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **Agreement**: where the prime-side zeta `F` satisfies `F(w)·(w − 1) = e^{G(w)}` (the prime series is
   `log(1/(w−1)) + G`), it equals the continuation. -/

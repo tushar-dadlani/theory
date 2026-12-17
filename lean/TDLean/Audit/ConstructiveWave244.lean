@@ -11,7 +11,7 @@ import TDLean.Constructive.CxGamLow
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.R.neg_abs_le_self'
 
-/-- info: 'TDLean.Constructive.Cx.gpt' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.gpt' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.gpt
 

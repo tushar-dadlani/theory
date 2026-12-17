@@ -19,6 +19,7 @@
 import TDLean.Constructive.CxThetaTrunc
 import TDLean.Constructive.CxThetaQuart
 import TDLean.Constructive.CxMidpoint3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -72,12 +73,12 @@ theorem pEnd_abs {j : Nat} (hj : j ≤ 2000) : Q.Le (Q.abs (pEnd j)) (mq 3) := b
 theorem pm_lo (j : Nat) : Q.Eqv (pMid j + -pdel) (pEnd j) := by
   unfold Q.Eqv pMid pEnd
   simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 theorem pm_hi (j : Nat) : Q.Eqv (pMid j + pdel) (pEnd (j + 1)) := by
   unfold Q.Eqv pMid pEnd
   simp only [add_num, add_den, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 theorem pEnd_nonneg (j : Nat) : Q.Le 0 (pEnd j) := by
   show (0 : Int) * 4000 ≤ ((6 * j : Nat) : Int) * 1
@@ -301,7 +302,7 @@ theorem add0_algW (X T : Cx) : Eqv (X + -(T + ofR (R.ofQ 0))) (X + -T) :=
       fun v => by qrc⟩
 
 theorem qS_add (n s : Int) : Q.Eqv (qS n + qS s) (qS (n + s)) := by
-  unfold Q.Eqv qS; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv qS; simp only [add_num, add_den]; push_cast; iring
 
 /-- **A certified run**: `|∫ g_w − Σ T_j(w)| ≤ Σ e_j`. -/
 theorem runE_int {w : Cx} (hv : R.Le w.re (R.ofQ (invSucc 1))) (hN : R.Le (norm w) (R.ofQ wN)) :

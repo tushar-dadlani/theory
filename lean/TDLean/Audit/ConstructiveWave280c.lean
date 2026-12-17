@@ -9,7 +9,7 @@
 import TDLean.Constructive.CxThetaCoef
 import TDLean.Constructive.CxThetaMom
 
-/-- info: 'TDLean.Constructive.Cx.cq' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.cq' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cq
 
@@ -85,11 +85,11 @@ import TDLean.Constructive.CxThetaMom
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bPhi
 
-/-- info: 'TDLean.Constructive.Cx.bY' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.bY' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bY
 
-/-- info: 'TDLean.Constructive.Cx.bA' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.bA' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bA
 

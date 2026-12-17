@@ -25,6 +25,7 @@ import TDLean.Constructive.CxWindSimple
 import TDLean.Constructive.CxGamAll
 import TDLean.Constructive.CxXiLow
 import TDLean.Constructive.CxXiData
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -51,7 +52,7 @@ theorem rho15_im_le {T : Nat} (hT : 8 ≤ T) : R.Le (R.abs rho15.im) (R.ofQ (mq 
 
 /-- **The lower side**: `1/4 − 1/(k+1)` is in the truncated cut for `T ≥ 8`, by `ρ₁`. -/
 theorem zcutT_quarter {T : Nat} (hT : 8 ≤ T) (k : Nat) : ZCutT T (invSucc 3 + -invSucc k) :=
-  ⟨rho15, rho15_zero, rho15_im_le hT, k, R.ofQ_le (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring_nf))⟩
+  ⟨rho15, rho15_zero, rho15_im_le hT, k, R.ofQ_le (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring_nf))⟩
 
 /-! ## The upper side -/
 
@@ -73,7 +74,7 @@ theorem tb_rearr (P E G Z : Cx) : Eqv (P * ((E * G) * Z)) ((P * Z) * (E * G)) :=
     (fun v => by cering) (fun v => by cering)
 
 theorem tb_q_re (d : Q) : Q.Eqv (-d) ((invSucc 1 + -(invSucc 1 * d)) + (invSucc 1 + -(invSucc 1 * d)) + -1) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem tb_quarter (T : Nat) : Q.Le (invSucc 3) (invSucc 1 + -(invSucc 1 * nδ T)) :=
   Q.le_trans (by decide : Q.Le (invSucc 3) (invSucc 1 + -(invSucc 1 * invSucc 7)))

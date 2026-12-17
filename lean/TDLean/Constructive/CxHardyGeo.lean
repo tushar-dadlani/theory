@@ -1,4 +1,5 @@
 import TDLean.Constructive.CxHardyBot
+import TDLean.Core.Ring
 
 /-!
 # Hardy G7a: geometric block bounds
@@ -28,13 +29,13 @@ theorem negmq_abs_le' {n M : Nat} (h : n ≤ M) : Q.Le (Q.abs (-mq n)) (mq M) :=
 theorem mq_sub_abs (p d : Nat) : Q.Eqv (Q.abs (mq (p + d) - mq p)) (mq d) := by
   have e : Q.Eqv (mq (p + d) - mq p) (mq d) := by
     unfold Q.Eqv mq ofInt; show (_ + -_ : Q).num * _ = _ * ((_ + -_ : Q).den : Int)
-    simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+    simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   exact Q.eqv_trans (Q.abs_respects e) (Q.abs_of_nonneg (ofInt_nonneg _))
 
 theorem negmq_sub_abs (p d : Nat) : Q.Eqv (Q.abs (-mq p - -mq (p + d))) (mq d) := by
   have e : Q.Eqv (-mq p - -mq (p + d)) (mq d) := by
     unfold Q.Eqv mq ofInt; show (_ + -_ : Q).num * _ = _ * ((_ + -_ : Q).den : Int)
-    simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+    simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   exact Q.eqv_trans (Q.abs_respects e) (Q.abs_of_nonneg (ofInt_nonneg _))
 
 theorem geoB_comb {g0 g1 X D : R} (hX : R.Eqv X D) (hD : R.Le (R.ofQ 0) D) (hg : R.Le (g1 + g1) g0) :
@@ -69,24 +70,24 @@ theorem intI_geoR {f : R → Cx} {M : Nat} {ω : Nat → Nat} (h : UCI f M ω) (
       (∀ i, i ≤ L → ∀ y, R.Le (R.ofQ (mq (p + d * i))) y → R.Le y (R.ofQ (mq (p + d * (i + 1)))) → R.Le (norm (f y)) (g i)) →
       R.Le (norm (intI f h (mq_abs_le' (show p ≤ M by subst hq; omega)) (mq_abs_le' hqM))) ((R.ofQ (mq 4) * R.ofQ (mq d)) * g 0)
   | 0, p, q, g, hq, hqM, hg0, _, hB => by
-    have hq' : q = p + d := by rw [hq]; ring
+    have hq' : q = p + d := by rw [hq]; iring
     have hpq : p < q := by omega
     have b := intI_bound_on h (mq_abs_le' (show p ≤ M by omega)) (mq_abs_le' hqM) (Q.le_of_lt (mq_lt hpq)) (hg0 0)
-      (fun y h1 h2 => hB 0 (Nat.le_refl _) y (by rw [show p + d * 0 = p by ring]; exact h1) (by rw [hq] at h2; exact h2))
+      (fun y h1 h2 => hB 0 (Nat.le_refl _) y (by rw [show p + d * 0 = p by iring]; exact h1) (by rw [hq] at h2; exact h2))
     have hX : Q.Eqv (Q.abs (mq q - mq p)) (mq d) := by rw [hq']; exact mq_sub_abs p d
     exact R.le_trans b (geoB_base (R.ofQ_eqv hX) (R.ofQ_le (ofInt_nonneg _)) (hg0 0))
   | L + 1, p, q, g, hq, hqM, hg0, hg, hB => by
-    have e2 : d * (L + 1 + 1) = d * (L + 1) + d := by ring
+    have e2 : d * (L + 1 + 1) = d * (L + 1) + d := by iring
     have hpd : p + d ≤ M := by omega
     have hlt1 : Q.Lt (mq p) (mq (p + d)) := mq_lt (by omega)
     have hlt2 : Q.Lt (mq (p + d)) (mq q) := mq_lt (by have : 1 ≤ d * (L + 1) := Nat.mul_pos hd (Nat.succ_pos L); omega)
     have s := intI_split h hfe (mq_abs_le' (show p ≤ M by omega)) (mq_abs_le' hpd) (mq_abs_le' hqM) hlt1 hlt2
     have b1 := intI_bound_on h (mq_abs_le' (show p ≤ M by omega)) (mq_abs_le' hpd) (Q.le_of_lt hlt1) (hg0 0)
-      (fun y h1 h2 => hB 0 (Nat.zero_le _) y (by rw [show p + d * 0 = p by ring]; exact h1)
-        (by rw [show p + d * (0 + 1) = p + d by ring]; exact h2))
-    have ih := intI_geoR h hfe hd L (p + d) q (fun i => g (i + 1)) (by rw [hq]; ring) hqM (fun i => hg0 _) (fun i => hg _)
-      (fun i hi y h1 h2 => hB (i + 1) (by omega) y (by rw [show p + d * (i + 1) = p + d + d * i by ring]; exact h1)
-        (by rw [show p + d * (i + 1 + 1) = p + d + d * (i + 1) by ring]; exact h2))
+      (fun y h1 h2 => hB 0 (Nat.zero_le _) y (by rw [show p + d * 0 = p by iring]; exact h1)
+        (by rw [show p + d * (0 + 1) = p + d by iring]; exact h2))
+    have ih := intI_geoR h hfe hd L (p + d) q (fun i => g (i + 1)) (by rw [hq]; iring) hqM (fun i => hg0 _) (fun i => hg _)
+      (fun i hi y h1 h2 => hB (i + 1) (by omega) y (by rw [show p + d * (i + 1) = p + d + d * i by iring]; exact h1)
+        (by rw [show p + d * (i + 1 + 1) = p + d + d * (i + 1) by iring]; exact h2))
     exact R.le_of_eqv_of_le (norm_respects s) (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add b1 ih)
       (geoB_comb (R.ofQ_eqv (mq_sub_abs p d)) (R.ofQ_le (ofInt_nonneg _)) (hg 0))))
 
@@ -98,24 +99,24 @@ theorem intI_geoL {f : R → Cx} {M : Nat} {ω : Nat → Nat} (h : UCI f M ω) (
       (∀ i, i ≤ L → ∀ y, R.Le (R.ofQ (-mq (p + d * (i + 1)))) y → R.Le y (R.ofQ (-mq (p + d * i))) → R.Le (norm (f y)) (g i)) →
       R.Le (norm (intI f h (negmq_abs_le' hqM) (negmq_abs_le' (show p ≤ M by subst hq; omega)))) ((R.ofQ (mq 4) * R.ofQ (mq d)) * g 0)
   | 0, p, q, g, hq, hqM, hg0, _, hB => by
-    have hq' : q = p + d := by rw [hq]; ring
+    have hq' : q = p + d := by rw [hq]; iring
     have hpq : p < q := by omega
     have b := intI_bound_on h (negmq_abs_le' hqM) (negmq_abs_le' (show p ≤ M by omega)) (Q.le_of_lt (negmq_ltN hpq)) (hg0 0)
-      (fun y h1 h2 => hB 0 (Nat.le_refl _) y (by rw [hq] at h1; exact h1) (by rw [show p + d * 0 = p by ring]; exact h2))
+      (fun y h1 h2 => hB 0 (Nat.le_refl _) y (by rw [hq] at h1; exact h1) (by rw [show p + d * 0 = p by iring]; exact h2))
     have hX : Q.Eqv (Q.abs (-mq p - -mq q)) (mq d) := by rw [hq']; exact negmq_sub_abs p d
     exact R.le_trans b (geoB_base (R.ofQ_eqv hX) (R.ofQ_le (ofInt_nonneg _)) (hg0 0))
   | L + 1, p, q, g, hq, hqM, hg0, hg, hB => by
-    have e2 : d * (L + 1 + 1) = d * (L + 1) + d := by ring
+    have e2 : d * (L + 1 + 1) = d * (L + 1) + d := by iring
     have hpd : p + d ≤ M := by omega
     have hlt1 : Q.Lt (-mq (p + d)) (-mq p) := negmq_ltN (by omega)
     have hlt2 : Q.Lt (-mq q) (-mq (p + d)) := negmq_ltN (by have : 1 ≤ d * (L + 1) := Nat.mul_pos hd (Nat.succ_pos L); omega)
     have s := intI_split h hfe (negmq_abs_le' hqM) (negmq_abs_le' hpd) (negmq_abs_le' (show p ≤ M by omega)) hlt2 hlt1
     have b1 := intI_bound_on h (negmq_abs_le' hpd) (negmq_abs_le' (show p ≤ M by omega)) (Q.le_of_lt hlt1) (hg0 0)
-      (fun y h1 h2 => hB 0 (Nat.zero_le _) y (by rw [show p + d * (0 + 1) = p + d by ring]; exact h1)
-        (by rw [show p + d * 0 = p by ring]; exact h2))
-    have ih := intI_geoL h hfe hd L (p + d) q (fun i => g (i + 1)) (by rw [hq]; ring) hqM (fun i => hg0 _) (fun i => hg _)
-      (fun i hi y h1 h2 => hB (i + 1) (by omega) y (by rw [show p + d * (i + 1 + 1) = p + d + d * (i + 1) by ring]; exact h1)
-        (by rw [show p + d * (i + 1) = p + d + d * i by ring]; exact h2))
+      (fun y h1 h2 => hB 0 (Nat.zero_le _) y (by rw [show p + d * (0 + 1) = p + d by iring]; exact h1)
+        (by rw [show p + d * 0 = p by iring]; exact h2))
+    have ih := intI_geoL h hfe hd L (p + d) q (fun i => g (i + 1)) (by rw [hq]; iring) hqM (fun i => hg0 _) (fun i => hg _)
+      (fun i hi y h1 h2 => hB (i + 1) (by omega) y (by rw [show p + d * (i + 1 + 1) = p + d + d * (i + 1) by iring]; exact h1)
+        (by rw [show p + d * (i + 1) = p + d + d * i by iring]; exact h2))
     exact R.le_of_eqv_of_le (norm_respects s) (R.le_trans (norm_add_le _ _) (R.le_trans (R.le_of_eqv (RE.eqv [norm (intI f h (negmq_abs_le' hqM) (negmq_abs_le' hpd)), norm (intI f h (negmq_abs_le' hpd) (negmq_abs_le' (show p ≤ M by omega)))]
         (e1 := .add (.var 0) (.var 1)) (e2 := .add (.var 1) (.var 0)) fun v => by qring))
       (R.le_trans (R.add_le_add b1 ih) (geoB_comb (R.ofQ_eqv (negmq_sub_abs p d)) (R.ofQ_le (ofInt_nonneg _)) (hg 0)))))
@@ -125,7 +126,7 @@ theorem geo_exp {K : R} (hK : R.Le (R.ofQ 0) K) (i : Nat) :
   have e1 : R.Eqv (R.exp (-R.ofQ (mq (i + 1)))) (R.exp (-R.ofQ (mq i)) * R.exp (-R.ofQ 1)) :=
     R.eqv_trans (R.exp_respects (RE.eqv [] (e1 := .neg (.const (mq (i + 1)))) (e2 := .add (.neg (.const (mq i))) (.neg (.const 1)))
       fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))
       (R.exp_add _ _)
   have e0 : R.Eqv (R.exp (-R.ofQ 1) * R.exp (R.ofQ 1)) (R.ofQ 1) :=
     R.eqv_trans (R.eqv_symm (R.exp_add _ _)) (R.eqv_trans (R.exp_respects (RE.eqv [] (e1 := .add (.neg (.const 1)) (.const 1))
@@ -168,7 +169,7 @@ theorem split5_bd {f : R → Cx} {M : Nat} {ω : Nat → Nat} (h : UCI f M ω) (
   have l2 : Q.Lt (-ξ) ξ := by
     unfold Q.Lt at hξ0 ⊢; simp only [neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl] at hξ0 ⊢
     have := ξ.den_pos_int
-    have e1 : -ξ.num * (ξ.den : Int) = -(ξ.num * ξ.den) := by ring
+    have e1 : -ξ.num * (ξ.den : Int) = -(ξ.num * ξ.den) := by iring
     have : 0 < ξ.num * (ξ.den : Int) := Int.mul_pos (by omega) this
     omega
   have s1 := intI_split h hfe (negmq_abs_le' hqM) (negmq_abs_le' h1M) (mq_abs_le' hqM) (negmq_ltN h1q)
@@ -205,7 +206,7 @@ theorem split5_bd {f : R → Cx} {M : Nat} {ω : Nat → Nat} (h : UCI f M ω) (
   have u2 : R.Eqv (R.ofQ (Q.abs (ξ - -ξ))) (R.ofQ (mq 2) * R.ofQ ξ) := by
     have e : Q.Eqv (ξ - -ξ) (mq 2 * ξ) := by
       unfold Q.Eqv mq ofInt; show (_ + -_ : Q).num * _ = _ * ((_ + -_ : Q).den : Int)
-      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
     have h2 : Q.Le 0 (mq 2 * ξ) := by
       unfold Q.Lt at hξ0; unfold Q.Le mq ofInt; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
         show (0 : Q).den = 1 from rfl] at hξ0 ⊢; push_cast at hξ0 ⊢; omega

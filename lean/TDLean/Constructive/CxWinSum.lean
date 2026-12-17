@@ -19,6 +19,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWinFT
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -173,7 +174,7 @@ theorem win_cover (u : R) : R.Le (u + R.ofQ (mq 2)) (R.lnat (0 + 2 ^ (2 * (R.bou
   refine R.le_trans (R.add_le_add (R.le_trans (R.le_abs_self' u) (R.abs_le_bound u)) (R.le_refl _)) (R.le_of_eqv ?_)
   refine R.eqv_trans (mq_add _ _) (R.ofQ_eqv ?_)
   generalize R.bound u = B
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 end Cx
 

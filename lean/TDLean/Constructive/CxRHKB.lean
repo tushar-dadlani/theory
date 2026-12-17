@@ -17,6 +17,7 @@
 -/
 import TDLean.Constructive.CxRHStepBase
 import TDLean.Constructive.CxZetaEpsD
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -99,7 +100,7 @@ def kbX (n : Nat) : Nat := (2 * (kbP n + 1) * (kbP n + 1) + 1) * kbC n
 
 theorem kb_sLo (n : Nat) : Q.Le (sLo3 (invSucc 1) (kbM n) (kbM n)) (invSucc 1 + invSucc (2 * n + 1)) := by
   refine Q.le_trans (sLo3_le12 _ _) (Q.add_le_add (Q.le_refl _) ?_)
-  unfold kbM Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold kbM Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem kbC_pos (n : Nat) : 1 ≤ kbC n := by
   unfold kbC epsCX epsC

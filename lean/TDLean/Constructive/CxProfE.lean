@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPsiR
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -116,7 +117,7 @@ theorem ofR_mul3 (a b c : R) : Eqv (ofR a * (ofR b * ofR c)) (ofR (a * (b * c)))
     (e2 := .const 0) fun _ => by simp only [RE.ev]; qeqA⟩
 
 theorem mq_hq (e : Nat) : Q.Eqv (mq (e + 1) * hqe e) (invSucc 1) := by
-  unfold Q.Eqv hqe mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv hqe mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **`P_ε = e^{−εz/2}e^{−e^z}(½ + e^z/ε)`.** -/
 theorem PE_eqv (e : Nat) (z : R) : Eqv (PE e z) (ofR (peE e z)) := by
@@ -129,7 +130,7 @@ theorem PE_eqv (e : Nat) (z : R) : Eqv (PE e z) (ofR (peE e z)) := by
   generalize v 0 = a at *; generalize v 1 = b at *
   -- `−(e+1)·a·(−ε/2 − b) = a(½ + (e+1)b)` using `(e+1)ε/2 = ½`
   refine Q.eqv_trans ?_ (Q.mul_respects (Q.eqv_refl a) (Q.add_respects hm (Q.eqv_refl _)))
-  unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 /-! ## The remainder `R_ε` -/
 
@@ -217,7 +218,7 @@ theorem Rpf_neg {A : Nat} (e : Nat) {z : R} (hz : R.Le (R.abs z) (R.ofQ (mq A)))
   · exact R.eqv_trans (RE.eqv [wv e z, R.exp (R.ofQ (invSucc 1) * z)]
       (e1 := .add (.mul (.var 0) (.mul (.const (mq 5)) (.var 1))) (.mul (.var 0) (.mul (.const (mq (e + 2))) (.var 1))))
       (e2 := .mul (.const (mq (5 + (e + 2)))) (.mul (.var 0) (.var 1))) fun v => by
-        simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)
+        simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring)
       (R.eqv_refl _)
 
 theorem wv_le_one (e : Nat) {z : R} (h0 : R.Le (R.ofQ 0) z) : R.Le (wv e z) (R.ofQ 1) :=
@@ -270,7 +271,7 @@ theorem Rpf_pos {A : Nat} (e : Nat) {z : R} (hz : R.Le (R.abs z) (R.ofQ (mq A)))
           (R.mul_le_mul_left' (mq_nn _) hτE)) (R.le_of_eqv ?_))
       exact RE.eqv [D] (e1 := .add (.mul (.const (invSucc 1)) (.mul (.const (mq 4)) (.var 0)))
         (.mul (.const (mq (e + 1))) (.mul (.const (mq 4)) (.var 0)))) (e2 := .mul (.const (mq (4 * e + 6))) (.var 0)) fun v => by
-          simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+          simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
     have hb0 : R.Le (R.ofQ 0) (τ * (R.ofQ (invSucc 1) + R.ofQ (mq (e + 1)) * E)) :=
       R.mul_nonneg hτ0 (R.add_nonneg' (R.ofQ_le (invSucc_nonneg 1)) (R.mul_nonneg (mq_nn _) hE0))
     refine R.le_trans (R.le_of_eqv (RE.eqv [w, τ, R.ofQ (invSucc 1) + R.ofQ (mq (e + 1)) * E]
@@ -281,7 +282,7 @@ theorem Rpf_pos {A : Nat} (e : Nat) {z : R} (hz : R.Le (R.abs z) (R.ofQ (mq A)))
   refine R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hn1 hn2) (R.le_of_eqv ?_))
   exact RE.eqv [R.exp (-z)] (e1 := .add (.mul (.const (mq 4)) (.var 0)) (.mul (.const (mq (4 * e + 6))) (.var 0)))
     (e2 := .mul (.const (mq (Kpf e))) (.var 0)) fun v => by
-      simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv Kpf mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv Kpf mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 end Cx
 

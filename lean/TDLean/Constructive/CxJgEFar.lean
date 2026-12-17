@@ -18,6 +18,7 @@
   (Csordas–Norfolk–Varga 1986); they do not bear on RH, which is open. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxJgEDef
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxKern2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -148,7 +149,7 @@ theorem mhS_bd (S : Nat) {hq : Q} (hb : Q.Le (Q.abs hq) (mq S)) (h0 : Q.Le 0 hq)
   refine R.le_trans (intI_bound _ _ _ (ofInt_nonneg 2) fun v _ => phH_norm v _) (R.ofQ_le ?_)
   have ha : Q.Le (Q.abs (hq - 0)) 1 := by
     have e : Q.Eqv (hq - 0) hq := by unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
     exact Q.le_trans (Q.le_of_eqv (Q.eqv_trans (Q.abs_respects e) (Q.abs_of_nonneg h0))) h1
   have := Q.mul_le_mul_left' (ofInt_nonneg 2) ha
   refine Q.le_trans (Q.add_le_add this this) (Q.le_of_eqv ?_)
@@ -253,7 +254,7 @@ theorem avg_eq {S M : Nat} (hS : S + Rb ≤ A') (hSM : S ≤ M) (hM : M + Rb ≤
   set x := R.ofQ q
   have hxS : R.Le (R.abs x) (R.ofQ (mq S)) := R.abs_le_of_both (R.ofQ_le hq2) (R.le_trans (R.neg_le_neg (R.ofQ_le hq1))
     (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (-mq S))) (e2 := .const (mq S)) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)))
+      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))
   have hxM : R.Le (R.abs x) (R.ofQ (mq M)) := R.le_trans hxS (R.ofQ_le (by unfold Q.Le mq ofInt; push_cast; omega))
   have eM : R.Eqv (clM M x) x := clM_fix hxM
   have eS : R.Eqv (clM S x) x := clM_fix hxS

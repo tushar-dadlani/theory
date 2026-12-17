@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEllCore
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -137,7 +138,7 @@ theorem ell_liouville (z : Cx) : Eqv (f z) (f (ofR (R.ofQ 0))) := by
     (e2 := .add (.const 0) (.const (ofInt ((1 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring)
+        show (0 : Q).den = 1 from rfl]; push_cast; iring)
 
 include E h1 hi in
 /-- **Two values agree**: `f(z) = f(w)`. -/

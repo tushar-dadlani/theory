@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMaxPrinc
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -49,7 +50,7 @@ theorem R.le_of_sq_le_ge1 {x c : R} (hx : R.Le (R.ofQ 0) x) (hc : R.Le (R.ofQ 1)
 theorem normSq_ge_half (z : Cx) : R.Le (R.ofQ (invSucc 1) * (norm z * norm z)) (normSq z) :=
   R.le_of_le_of_eqv (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) (norm_sq_le_two z))
     (RE.eqv [normSq z] (e1 := .mul (.const (invSucc 1)) (.mul (.const (mq 2)) (.var 0))) (e2 := .var 0) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt]; push_cast; ring)
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt]; push_cast; iring)
 
 theorem ofQ_sub_sq (a b : Q) : R.Eqv ((R.ofQ a + -R.ofQ b) * (R.ofQ a + -R.ofQ b)) (R.ofQ ((a + -b) * (a + -b))) :=
   RE.eqv [] (e1 := .mul (.add (.const a) (.neg (.const b))) (.add (.const a) (.neg (.const b))))

@@ -19,6 +19,7 @@
 -/
 import TDLean.Constructive.CxLogSieve
 import TDLean.Constructive.CxZeta341
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -67,7 +68,7 @@ theorem split_alg (X c u : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [X.re, X.im, c.re, c.im, u.re, u.im]
     (e1 := (.add (.mul (.var 0) (.var 5)) (.mul (.var 1) (.var 4))))
     (e2 := (.add (.add (.var 1) (.add (.mul (.add (.mul (.var 0) (.var 2)) (.neg (.mul (.var 1)
@@ -80,7 +81,7 @@ theorem split_alg (X c u : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem egt_alg (E c G d u : Cx) :
     Eqv ((E * (ofR (R.ofQ 1) + -c)) * (G + d * u))
@@ -102,7 +103,7 @@ theorem egt_alg (E c G d u : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [E.re, E.im, c.re, c.im, G.re, G.im, d.re, d.im, u.re, u.im]
     (e1 := (.add (.mul (.add (.mul (.var 0) (.add (.const 1) (.neg (.var 2)))) (.neg (.mul (.var
       1) (.add (.const 0) (.neg (.var 3)))))) (.add (.var 5) (.add (.mul (.var 6) (.var 9)) (.mul
@@ -120,7 +121,7 @@ theorem egt_alg (E c G d u : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem lim_alg (G Z D Gf E : Cx) :
     Eqv (G * Z + -(-D))
@@ -145,7 +146,7 @@ theorem lim_alg (G Z D Gf E : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [G.re, G.im, Z.re, Z.im, D.re, D.im, Gf.re, Gf.im, E.re, E.im]
     (e1 := (.add (.add (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2))) (.neg (.neg (.var 5)))))
     (e2 := (.add (.add (.neg (.add (.mul (.var 2) (.add (.add (.mul (.var 8) (.neg (.var 5)))
@@ -164,7 +165,7 @@ theorem lim_alg (G Z D Gf E : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-! ## Limits of sums, and bounds on Dirichlet sums -/
 
@@ -191,7 +192,7 @@ theorem CauchySeq.lim_add (s t u : CauchySeq) (h : ∀ i, Eqv (s.zs i) (t.zs i +
     (e2 := .add (.const 0) (.const (ofInt ((6 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
         invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-- `‖Σ_{n ≤ N} f n‖ ≤ K + K(j+1)` for terms bounded by `K (n+1)^{−1−1/(j+1)}`. -/
 theorem dsum_norm_le {f : Nat → Cx} {K j : Nat} (hf : DBound f K j) (N : Nat) :
@@ -212,7 +213,7 @@ theorem dsum_norm_le {f : Nat → Cx} {K j : Nat} (hf : DBound f K j) (N : Nat) 
     (.mul (.const (mq K)) (.const 1))) (e2 := .const (mq (K + K * (j + 1)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
         Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 /-- `‖Σ f‖ ≤ K + K(j+1) + 2` for the limit. -/
 theorem dlim_norm_le {f : Nat → Cx} {K j : Nat} (hf : DBound f K j) :
@@ -227,7 +228,7 @@ theorem dlim_norm_le {f : Nat → Cx} {K j : Nat} (hf : DBound f K j) :
   exact RE.eqv [] (e1 := .add (.const (mq (K + K * (j + 1)))) (.const (invSucc 0 + invSucc 0)))
     (e2 := .const (mq (K + K * (j + 1) + 2))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem zetaD_norm_le {j : Nat} {s : Cx} (hs : ZHalf j s) :
     R.Le (norm (zetaD j s hs))
@@ -248,7 +249,7 @@ theorem npow_re_abs (s : Cx) (n : Nat) : R.Le (R.abs (npow s n).re) (R.rpowNeg s
       (.neg (.mul (.var 1) (.const 0))))) (e2 := .neg (.mul (.var 0) (.var 2))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring
+          show (0 : Q).den = 1 from rfl]; iring
   have he := R.exp_respects ea
   change R.Le (R.abs (R.exp (-(s * ofR (R.lnat n))).re * R.cos (-(s * ofR (R.lnat n))).im)) _
   have h0 := R.exp_nonneg (-(s * ofR (R.lnat n))).re
@@ -362,7 +363,7 @@ theorem tG_bound {j : Nat} {s : Cx} (hs : ZHalf j s) :
       (e1 := .mul (.mul (.const (mq (2 * (8 * j + 8)))) (.var 0)) (.const (mq 4)))
       (e2 := .mul (.const (mq (4 * (2 * (8 * j + 8))))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq,
-          ofInt, Int.natCast_mul]; push_cast; ring)))
+          ofInt, Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 theorem rT_bound {j : Nat} {s : Cx} (hs : ZHalf j s) :
     DBound (rT s (one_le_re hs)) (8 * (2 * (8 * j + 8))) (2 * j + 1) := fun n =>
@@ -373,7 +374,7 @@ theorem rT_bound {j : Nat} {s : Cx} (hs : ZHalf j s) :
         (.const (mq 4)))
       (e2 := .mul (.const (mq (8 * (2 * (8 * j + 8))))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq,
-          ofInt, Int.natCast_mul]; push_cast; ring)))
+          ofInt, Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 /-- **`G(s) = Σ_p log p · p^{−s}/(1 − p^{−s})`** on `Re s ≥ 1 + 1/(j+1)`. -/
 def Gs (j : Nat) (s : Cx) (hs : ZHalf j s) : Cx :=
@@ -460,7 +461,7 @@ theorem gz_bound {G Z D Gf E H : Cx} {k Bz Bd BG : Nat} {r1 r2 : R}
           (e1 := .add (.const (mq Bd)) (.mul (.const (mq BG)) (.const (mq Bz))))
           (e2 := .const (mq (Bd + BG * Bz))) fun v => by
             simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq,
-              ofInt, Int.natCast_mul]; push_cast; ring)))
+              ofInt, Int.natCast_mul]; first | iring | (push_cast; iring))))
   refine R.le_of_eqv_of_le (norm_respects (lim_alg G Z D Gf E)) (R.le_trans (norm_add_le _ _)
     (R.le_trans (R.add_le_add (R.le_trans (norm_add_le _ _) (R.add_le_add
       (R.le_of_eqv_of_le (norm_neg _) (R.le_trans (norm_mul_le_of hZ) (R.mul_le_mul_ofQ
@@ -475,7 +476,7 @@ theorem gz_bound {G Z D Gf E H : Cx} {k Bz Bd BG : Nat} {r1 r2 : R}
       invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
         invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-- **`G(s) · ζ(s) = −ζ'(s)`** on `Re s ≥ 1 + 1/(j+1)`: `G = −ζ'/ζ` without dividing. -/
 theorem G_zeta {j : Nat} {s : Cx} (hs : ZHalf j s) :

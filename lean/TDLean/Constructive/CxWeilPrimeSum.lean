@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWeilPrime
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -45,7 +46,7 @@ theorem tfW_rE_bd {t : R} {n : Nat} (hn : R.Le (R.ofQ (mq n)) (R.abs t)) :
       (R.add_respects (R.abs_respects hzim) (R.abs_respects hzim)))) e2_le8')) (R.le_of_eqv ?_)
     exact RE.eqv [] (e1 := .mul (.const (mq (tfC * tfC))) (.const (mq 8))) (e2 := .const (mq CW)) fun v => by
       simp only [RE.ev]; unfold CW; generalize tfC = c; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; push_cast; iring
   -- `(n+1)² ≤ (1 + x²)²`
   have hx2 : R.Le (R.ofQ (mq n * mq n)) (z.re * z.re) := by
     have e1 : R.Eqv (R.abs z.re) (R.ofQ (mq 2) * R.abs t) :=
@@ -58,7 +59,7 @@ theorem tfW_rE_bd {t : R} {n : Nat} (hn : R.Le (R.ofQ (mq n)) (R.abs t)) :
   have hq : Q.Le (mq (n + 1)) (1 + mq n * mq n) :=
     Q.le_trans (mq_le_of (Nat.add_le_add_right (Nat.le_mul_self n) 1)) (Q.le_of_eqv (by
       unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).den = 1 from rfl]; push_cast; iring))
   have h1 : R.Le (R.ofQ (mq (n + 1))) (R.ofQ 1 + z.re * z.re) :=
     R.le_trans (R.le_trans (R.ofQ_le hq) (R.le_of_eqv (R.eqv_symm R.ofQ_add))) (R.add_le_add (R.le_refl _) hx2)
   have hP0 : R.Le (R.ofQ 0) (R.ofQ (mq (n + 1))) := R.ofQ_le (ofInt_nonneg _)
@@ -102,7 +103,7 @@ theorem wpF_tpb : TPB wpF (CW * (2 * (8 * 1 + 8))) (2 * 1 + 1) := by
   exact RE.eqv [P] (e1 := .mul (.const (mq CW * (invSucc n * invSucc n))) (.mul (.const (mq (2 * (8 * 1 + 8)))) (.var 0)))
     (e2 := .mul (.mul (.const (mq (CW * (2 * (8 * 1 + 8))))) (.var 0)) (.const (invSucc n * invSucc n))) fun v => by
       simp only [RE.ev]; generalize CW = c; generalize v 0 = x; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- Line data of one term. -/
 def wpF_loc (m : Nat) : (ω : Nat → Nat → Nat) ×' LocUC (wpF m) ω :=
@@ -122,7 +123,7 @@ where
         (e1 := .mul (.const (mq (cxM (tfW (rE t))))) (.mul (.const (mq (2 * (8 * 1 + 8)))) (.var 0)))
         (e2 := .mul (.const (mq (cxM (tfW (rE t)) * (2 * (8 * 1 + 8))))) (.var 0)) fun v => by
           simp only [RE.ev]; generalize cxM (tfW (rE t)) = c; generalize v 0 = x; unfold Q.Eqv mq ofInt
-          simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)))
+          simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring)))
 
 /-! ## The value -/
 

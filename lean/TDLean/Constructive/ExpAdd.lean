@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.Exp
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -79,7 +80,7 @@ theorem abs_sumTo_le (f : Nat → Q) : ∀ n,
 theorem succ_mul_eqv (k : Nat) (c : Q) :
     Eqv (ofInt ((k : Nat) : Int) * c + c) (ofInt ((k + 1 : Nat) : Int) * c) := by
   unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem sumTo_const_le {f : Nat → Q} {c : Q} : ∀ {n : Nat}, (∀ i, i ≤ n → Le (f i) c) →
     Le (sumTo f n) (ofInt ((n + 1 : Nat) : Int) * c)
@@ -94,7 +95,7 @@ theorem ofInt_succ_mul_tm (q : Q) (i : Nat) :
     Eqv (ofInt ((i + 1 : Nat) : Int) * tm q (i + 1)) (tm q i * q) := by
   change Eqv (ofInt ((i + 1 : Nat) : Int) * (tm q i * q * invSucc i)) (tm q i * q)
   unfold Eqv; simp only [mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem eqv_zero_of_num {z : Q} (h : z.num = 0) : Eqv z 0 := by
   unfold Eqv; rw [h, show (0 : Q).num = 0 from rfl, Int.zero_mul, Int.zero_mul]
@@ -104,30 +105,30 @@ theorem split_pt {i k N : Nat} (h : i + k = N) (x y : Q) :
       (ofInt ((i : Nat) : Int) * x * y + x * (ofInt ((k : Nat) : Int) * y)) := by
   subst h
   unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem eqv_div_succ {S Z : Q} {n : Nat} (h : Eqv (ofInt ((n + 1 : Nat) : Int) * S) Z) :
     Eqv S (Z * invSucc n) := by
   unfold Eqv at h ⊢
   simp only [mul_num, mul_den, ofInt, invSucc, Int.natCast_mul] at h ⊢
   push_cast at h ⊢
-  calc S.num * (↑Z.den * ((n : Int) + 1)) = ((n : Int) + 1) * S.num * ↑Z.den := by ring
+  calc S.num * (↑Z.den * ((n : Int) + 1)) = ((n : Int) + 1) * S.num * ↑Z.den := by iring
     _ = Z.num * (1 * ↑S.den) := h
-    _ = Z.num * 1 * ↑S.den := by ring
+    _ = Z.num * 1 * ↑S.den := by iring
 
 theorem binom_lhs (P a b : Q) (n : Nat) :
     Eqv (P * (a + b) * invSucc n) ((a * P + b * P) * invSucc n) := by
-  unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem mul_left_comm' (a x y : Q) : Eqv (x * a * y) (a * (x * y)) := by
-  unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem mul_right_comm' (b x y : Q) : Eqv (x * (y * b)) (b * (x * y)) := by
-  unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem add_zero' (a z : Q) (hz : z.num = 0) : Eqv (a + z) a := by
   unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]
-  rw [hz]; ring
+  rw [hz]; iring
 
 theorem zero_add_eqv (a z : Q) (hz : z.num = 0) : Eqv (z + a) a :=
   Q.eqv_trans (Q.add_comm _ _) (add_zero' a z hz)
@@ -197,7 +198,7 @@ theorem tay_add_tri (a b : Q) (K : Nat) :
 
 theorem mul_sub' (c x y : Q) : Eqv (c * x - c * y) (c * (x - y)) := by
   unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    Int.natCast_mul]; ring
+    Int.natCast_mul]; iring
 
 /-- `T_K(a)T_K(b) − T_K(a+b) = Σ_{i ≤ K} (a^i/i!)(T_K(b) − T_{K−i}(b))`. -/
 theorem tay_mul_sub (a b : Q) (K : Nat) :
@@ -272,7 +273,7 @@ theorem prod_arith (K C : Nat) (t : Q) :
     Eqv (ofInt ((K + 1 : Nat) : Int) * ((ofInt (C : Int) + ofInt (C : Int)) * t))
       (ofInt (((K + 1) * (2 * C) : Nat) : Int) * t) := by
   unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- The exponent count: `A · W · (j+1) ≤ 2^{2e}` with `W = (4M + 4e + 1) · 2C`. -/
 theorem pe_arith {M j e : Nat} (he : pe M j ≤ e) :
@@ -284,12 +285,12 @@ theorem pe_arith {M j e : Nat} (he : pe M j ≤ e) :
     exact Nat.lt_of_lt_of_le this (Nat.pow_le_pow_right (by decide) he)
   have h2 : e + 1 ≤ 2 ^ e := Nat.lt_two_pow_self
   have h3 : 4 * M + 4 * e + 1 ≤ (4 * M + 5) * (e + 1) := by
-    have : (4 * M + 5) * (e + 1) = 4 * M * e + 4 * M + 5 * e + 5 := by ring
+    have : (4 * M + 5) * (e + 1) = 4 * M * e + 4 * M + 5 * e + 5 := by iring
     omega
   calc Abd M * ((2 * (2 * M + 2 * e) + 1) * (2 * Cbd M) * (j + 1))
-      = G * (4 * M + 4 * e + 1) := by rw [← hG]; ring
+      = G * (4 * M + 4 * e + 1) := by rw [← hG]; iring
     _ ≤ G * ((4 * M + 5) * (e + 1)) := Nat.mul_le_mul_left G h3
-    _ = (G * (4 * M + 5)) * (e + 1) := by ring
+    _ = (G * (4 * M + 5)) * (e + 1) := by iring
     _ ≤ 2 ^ e * 2 ^ e := Nat.mul_le_mul (Nat.le_of_lt h1) h2
     _ = 2 ^ (2 * e) := by rw [← Nat.pow_add]; congr 1; omega
 
@@ -323,16 +324,16 @@ theorem tay_mul_close {a b : Q} {M : Nat} (ha : Le (abs a) (mq M)) (hb : Le (abs
 
 theorem sub_split4 (a b c d e : Q) :
     Eqv (a - e) ((a - b) + ((b - c) + ((c - d) + (d - e)))) := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 theorem quarter_eqv (X : Q) : Eqv (X + (X + (X + X))) ((X + X) + (X + X)) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 theorem two_C_eqv (C m : Nat) :
     Eqv (ofInt (C : Int) * invSucc m + ofInt (C : Int) * invSucc m)
       (ofInt ((2 * C : Nat) : Int) * invSucc m) := by
   unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- **`exp (x + y) = exp x · exp y`**, by Bishop's criterion with `N j = 16C(j+1)`, `C` the
   Lipschitz constant for `M = bound (x+y) + bound x + bound y`. At index `m` the left side is
@@ -374,7 +375,7 @@ theorem R.exp_add (x y : R) : R.Eqv (R.exp (x + y)) (R.exp x * R.exp y) :=
           (mq (R.bound (x + y) + R.bound x + R.bound y)) := by
         refine ofInt_le ?_
         have h' := Int.ofNat_le.2 (Nat.le_add_left (R.bound x + R.bound y) (R.bound (x + y)))
-        simp only [Nat.cast_add] at h' ⊢
+        simp only [Int.natCast_add] at h' ⊢
         omega
       exact Q.le_trans (Q.abs_add_le _ _)
         (Q.le_trans (le_of_le_of_eqv (Q.add_le_add hu hv) (ofInt_add _ _)) hxy)
@@ -395,13 +396,13 @@ theorem R.exp_add (x y : R) : R.Eqv (R.exp (x + y)) (R.exp x * R.exp y) :=
     generalize pdeg (R.bound (x + y) + R.bound x + R.bound y) e = L at hK0 hK1 hK2 p3 ⊢
     -- index arithmetic
     have hCj : j + 1 ≤ C * (j + 1) := Nat.le_mul_of_pos_left _ hC
-    have e16 : 16 * C * (j + 1) = 16 * (C * (j + 1)) := by ring
+    have e16 : 16 * C * (j + 1) = 16 * (C * (j + 1)) := by iring
     have h41 : 2 * (2 * j + 1) + 1 ≤ 2 * m + 1 := by omega
     have h4 : 4 * C * (2 * (2 * j + 1) + 1 + 1) ≤ m + 1 := by
-      have : 4 * C * (2 * (2 * j + 1) + 1 + 1) = 16 * (C * (j + 1)) := by ring
+      have : 4 * C * (2 * (2 * j + 1) + 1 + 1) = 16 * (C * (j + 1)) := by iring
       omega
     have h2 : 2 * C * (2 * (2 * j + 1) + 1 + 1) ≤ m + 1 := by
-      have : 2 * C * (2 * (2 * j + 1) + 1 + 1) = 8 * (C * (j + 1)) := by ring
+      have : 2 * C * (2 * (2 * j + 1) + 1 + 1) = 8 * (C * (j + 1)) := by iring
       omega
     have hr := le_expIdx (R.bound (x + y)) m
     have hp1 := le_expIdx (R.bound x) c

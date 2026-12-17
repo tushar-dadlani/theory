@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDmol
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -34,10 +35,10 @@ theorem sumR_le4 {F G : Nat → Nat → Nat → Nat → R} (N : Nat)
 
 theorem inv_half_eqv {a b : Nat} (h : a + 1 = 2 * (b + 1)) : Q.Eqv (invSucc a + invSucc a) (invSucc b) := by
   obtain rfl : a = 2 * b + 1 := by omega
-  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
 
 theorem inv_sq_mul (P : Nat) : Q.Eqv (invSucc (P * P + 2 * P) * mq (P + 1)) (invSucc P) := by
-  unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem invsq_le (P : Nat) : Q.Le (invSucc (P * P + 2 * P)) (invSucc P) := by
   unfold Q.Le invSucc; push_cast
@@ -96,7 +97,7 @@ theorem dyad_sum (N0 J : Nat) {c U V : R} (hc : R.Le (R.ofQ 0) c) (hU : R.Le (R.
 
 theorem mq_amul (a b c : Nat) : R.Eqv (R.ofQ (mq (a + b * c))) (R.ofQ (mq a) + R.ofQ (mq b) * R.ofQ (mq c)) :=
   RE.eqv [] (e1 := .const (mq (a + b * c))) (e2 := .add (.const (mq a)) (.mul (.const (mq b)) (.const (mq c)))) fun _ => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem EPP_nonneg (e S0 S Rb N1 a b a' b' : Nat) : R.Le (R.ofQ 0) (EPP e S0 S Rb N1 a b a' b') := by
   have hi := R.ofQ_le (invSucc_nonneg (RpP a b a' b' N1 - 1))
@@ -162,9 +163,9 @@ theorem thR_split (e : Nat) (Bk ℓc : R) (η : Q) (N N1 S0 S Rb : Nat) (hℓ : 
     have hpt : ∀ a b a' b', R.Le (EPP e S0 S Rb N1 a b a' b')
         (EPP 0 S0 S Rb N1 a b a' b' + R.ofQ (mq (e + 1)) * R.ofQ (mq (4 * (4 * S + 8)))) := fun a b a' b' => by
       have hn : (4 * S + 8) * Kpf e ≤ (4 * S + 8) * Kpf 0 + (e + 1) * (4 * (4 * S + 8)) := by
-        have h1 : (4 * S + 8) * Kpf e = (4 * S + 8) * 10 + e * (4 * (4 * S + 8)) := by unfold Kpf; ring
-        have h2 : (4 * S + 8) * Kpf 0 = (4 * S + 8) * 10 := by unfold Kpf; ring
-        have h3 : (e + 1) * (4 * (4 * S + 8)) = e * (4 * (4 * S + 8)) + 4 * (4 * S + 8) := by ring
+        have h1 : (4 * S + 8) * Kpf e = (4 * S + 8) * 10 + e * (4 * (4 * S + 8)) := by unfold Kpf; iring
+        have h2 : (4 * S + 8) * Kpf 0 = (4 * S + 8) * 10 := by unfold Kpf; iring
+        have h3 : (e + 1) * (4 * (4 * S + 8)) = e * (4 * (4 * S + 8)) + 4 * (4 * S + 8) := by iring
         omega
       exact add_mq_step _ hn
     refine R.le_trans (sumR_le4 N fun a b a' b' _ _ _ _ => R.le_trans (R.mul_le_mul_left' (R.abs_nonneg _) (hpt a b a' b'))

@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaLine
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -52,7 +53,7 @@ theorem lineC_le_one (m T : Nat) : Q.Le (lineC m T) 1 := by
         Nat.mul_pos (Nat.pow_pos (by omega)) (by unfold lineD; omega)
       have h2 : lineL m T ≤ lineL m T ^ 4 := by
         cases Nat.eq_zero_or_pos (lineL m T) with
-        | inl e => rw [e]; exact Nat.zero_le _
+        | inl e => rw [e]
         | inr e => exact Nat.le_self_pow (by decide) _
       calc lineL m T ≤ lineL m T ^ 4 := h2
         _ = lineL m T ^ 4 * 1 := (Nat.mul_one _).symm
@@ -60,7 +61,7 @@ theorem lineC_le_one (m T : Nat) : Q.Le (lineC m T) 1 := by
         _ = lineL m T ^ 4 * (lineB T + 2) ^ 3 * lineD m T := (Nat.mul_assoc _ _ _).symm
     unfold lineX lX
     have e : 16 * lineL m T ^ 4 * (lineB T + 2) ^ 3 * lineD m T =
-      16 * (lineL m T ^ 4 * (lineB T + 2) ^ 3 * lineD m T) := by ring
+      16 * (lineL m T ^ 4 * (lineB T + 2) ^ 3 * lineD m T) := by iring
     omega
   unfold lineC
   exact Q.le_of_le_of_eqv (ofInt_mul_invSucc_le (S := lineL m T) (m := 0) (by omega))
@@ -90,8 +91,8 @@ theorem nearRho_lip (m T : Nat) :
   unfold Q.Le; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast
   have hd : (0 : Int) < c.den := den_pos_int c
   have : (L : Int) * c.num * (2 * c.den) ≤ c.num * (c.den * (2 * L + 1)) := by
-    have h1 : (L : Int) * c.num * (2 * c.den) = 2 * L * (c.num * c.den) := by ring
-    have h2 : c.num * (c.den * (2 * L + 1)) = (2 * L + 1) * (c.num * c.den) := by ring
+    have h1 : (L : Int) * c.num * (2 * c.den) = 2 * L * (c.num * c.den) := by iring
+    have h2 : c.num * (c.den * (2 * L + 1)) = (2 * L + 1) * (c.num * c.den) := by iring
     rw [h1, h2]
     exact Int.mul_le_mul_of_nonneg_right (by omega) (Int.mul_nonneg hn (Int.le_of_lt hd))
   simp only [Int.mul_one, Int.one_mul]; exact this
@@ -192,7 +193,7 @@ theorem zeta_near_lower {m T : Nat} {t σ : R} (hm : R.Le (R.ofQ (invSucc m)) (R
     (e2 := .add (.const (lineC m T)) (.neg (.const (invSucc 1 * lineC m T)))) fun v => by
       simp only [RE.ev]; generalize lineC m T = c
       unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
-        Int.natCast_mul]; push_cast; ring) (R.le_of_le_of_eqv (R.add_le_add h2 (R.le_refl _))
+        Int.natCast_mul]; first | iring | (push_cast; iring)) (R.le_of_le_of_eqv (R.add_le_add h2 (R.le_refl _))
           (RE.eqv [norm F1] (e1 := .add (.add (.var 0) (.const (invSucc 1 * lineC m T)))
             (.neg (.const (invSucc 1 * lineC m T)))) (e2 := .var 0) fun v => by qring))
 

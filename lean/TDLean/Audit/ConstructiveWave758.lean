@@ -26,7 +26,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bt_neg_le_abs
 
-/-- info: 'TDLean.Constructive.Cx.bt_In' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.bt_In' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bt_In
 
@@ -38,7 +38,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bt_chk
 
-/-- info: 'TDLean.Constructive.Cx.bt_Avoid' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.bt_Avoid' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bt_Avoid
 
@@ -50,7 +50,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bt_full
 
-/-- info: 'TDLean.Constructive.Cx.bt_full_avoid' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.bt_full_avoid' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bt_full_avoid
 
@@ -74,15 +74,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bt_all_of
 
-/-- info: 'TDLean.Constructive.Cx.bt_terms' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.bt_terms' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bt_terms
 
-/-- info: 'TDLean.Constructive.Cx.bt_terms_spec' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.bt_terms_spec' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bt_terms_spec
 
-/-- info: 'TDLean.Constructive.Cx.bt_terms_of' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.bt_terms_of' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bt_terms_of
 
@@ -158,7 +158,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bt_LZG_sound
 
-/-- info: 'TDLean.Constructive.Cx.bt_LN_sound' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.bt_LN_sound' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bt_LN_sound
 

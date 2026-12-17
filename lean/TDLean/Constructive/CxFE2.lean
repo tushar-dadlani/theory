@@ -7,6 +7,7 @@
 -/
 import TDLean.Constructive.CxFE1
 import TDLean.Constructive.CxNewmanHead
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -53,7 +54,7 @@ theorem eL_lip {c : Cx} {C A : Nat} (hC : R.Le (norm c) (R.ofQ (mq C))) {x y : R
   have hd1 : R.Le (norm (-(c * ofR x) + -(-(c * ofR y)))) (R.ofQ (mq C)) :=
     R.le_trans hd (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) hxy) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (mq C)) (.const (mq 1))) (e2 := .const (mq C)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; first | iring | (push_cast; iring))))
   have hb : R.Le (norm (eL c y)) (R.ofQ (mq (2 * eB (C * A)))) :=
     norm_exp_ball (bd_neg (bd_mul hC (R.le_of_eqv_of_le (norm_ofR _) hy)))
   refine R.le_trans (exp_sub_le _ _ hd1) (R.le_trans (rmul_le2 hb (R.mul_le_mul_left'
@@ -64,7 +65,7 @@ theorem eL_lip {c : Cx} {C A : Nat} (hC : R.Le (norm c) (R.ofQ (mq C))) {x y : R
     (e2 := .mul (.const (mq (eLip C A))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = z; unfold eLip; generalize eB (C * A) = E1
       generalize eB C = E2
-      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem eL_locuc (c : Cx) : LocUC (eL c) (fun A k => eLip (cxM c) A * (k + 1)) := by
   intro A k x y hx hy h
@@ -107,7 +108,7 @@ theorem eL_rdecay {c : Cx} {j S : Nat} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) 
     (.mul (.const (mq (gKL j))) (.var 0))))
     (e2 := .mul (.const (mq (2 * (eB S * gKL j)))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = z; generalize eB S = E; generalize gKL j = G
-      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem fe_expo_alg (c : Cx) (a b : R) : Eqv (-(c * ofR (a + b)))
     (-(c * ofR a) + -((c + ofR (R.ofQ 0)) * ofR (R.ofQ 1 * b))) :=
@@ -217,14 +218,14 @@ theorem HInt_eL {c : Cx} {j S : Nat} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) c.
     (R.ofQ_le (ofInt_nonneg _))) (R.le_trans (R.le_of_eqv ?_) (R.le_trans (derr hN)
       (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc k)) (e2 := .const (ofInt ((1 : Nat) : Int) *
         invSucc k)) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring))))
+          simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)))))
   exact RE.eqv [R.rpowNeg (R.ofQ (invSucc 0)) N]
     (e1 := .mul (.mul (.const (mq (2 * (eB S * gKL j)))) (.var 0)) (.const (mq (2 * ((apart_of_re hd).k + 1)))))
     (e2 := .mul (.const (mq (2 * (eB S * gKL j) * (2 * ((apart_of_re hd).k + 1)) * (0 + 1)))) (.var 0))
     fun v => by
       simp only [RE.ev]; generalize v 0 = z; generalize eB S * gKL j = E
       generalize (apart_of_re hd).k = A
-      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 end Cx
 

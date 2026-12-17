@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBeta
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -56,7 +57,7 @@ theorem three_err (i c : Nat) {A : Q} (hA : Q.Le A (ofInt (c : Int))) :
   have h := Q.mul_le_mul_left' (invSucc_nonneg i) hA
   refine Q.le_trans (Q.add_le_add (Q.add_le_add h h) h) (Q.le_of_eqv ?_)
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- **Dominated bound**: `|∫ f₁| + |∫ f₂| ≤ ∫ g` for `|f₁| + |f₂| ≤ g` and `a ≤ b`. -/
 theorem R.integral_dom2 {f1 f2 g : R → R} {M : Nat} {ω1 ω2 ω3 : Nat → Nat} (h1 : R.UCOn f1 M ω1)
@@ -148,7 +149,7 @@ theorem dLim_dom {f g : Nat → Cx} {K j K' j' : Nat} (hf : DBound f K j) (hg : 
   exact RE.eqv [] (e1 := .add (.const (invSucc k + invSucc k)) (.const (invSucc k + invSucc k)))
     (e2 := .const (ofInt ((4 : Nat) : Int) * invSucc k)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 /-- **`‖∫_0^∞ h‖ ≤ Re ∫_0^∞ g`** for `‖h(u)‖ ≤ Re g(u)` on `u ≥ 0`. -/
 theorem HInt_dom {h g : R → Cx} {ω ω' : Nat → Nat → Nat} {K K' : Nat} (hU : LocUC h ω)

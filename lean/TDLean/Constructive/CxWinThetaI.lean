@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxWinThetaX
 import TDLean.Constructive.CxQShiftI
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -37,7 +38,7 @@ theorem twy_rec {δ : Q} (hδ : Q.Le δ 1) (s : Cx) (k : Nat) :
   have eq : Eqv (ecoef (k + 1) * ofR (R.ofQ (mq (k + 1)))) (ecoef k) := by
     refine eqv_trans (eqv_symm (ofR_mul' _ _)) (ofR_respects' (R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv ?_)))
     show Q.Eqv ((tm (mq 1) k * mq 1 * invSucc k) * mq (k + 1)) (tm (mq 1) k)
-    generalize tm (mq 1) k = T; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    generalize tm (mq 1) k = T; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
   show Eqv (twc δ * ((ecoef (k + 1) * (pow (qxr s) k * qxr s)) * qmu (twc δ) (twc_two hδ) (k + 1)))
     (qxr s * ((ecoef k * pow (qxr s) k) * qmu (twc δ) (twc_two hδ) k))
   refine eqv_trans (CE.eqv [twc δ, ecoef (k + 1), pow (qxr s) k, qxr s, qmu (twc δ) (twc_two hδ) (k + 1)]
@@ -146,7 +147,7 @@ theorem tw_nsq_inv {c a : Cx} (ha : Eqv (c * a) (ofR (R.ofQ 1)))
     (e2 := .mul (.mul (.const (mq 4 * invSucc 10)) (.const (mq 4 * invSucc 10)))
       (.mul (.mul (.const (mq 11 * invSucc 3)) (.const (mq 11 * invSucc 3))) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]
-      push_cast; ring)) (R.le_trans (R.mul_le_mul_left' (R.mul_nonneg (R.ofQ_le (show Q.Le 0 (mq 4 * invSucc 10) by decide))
+      push_cast; iring)) (R.le_trans (R.mul_le_mul_left' (R.mul_nonneg (R.ofQ_le (show Q.Le 0 (mq 4 * invSucc 10) by decide))
         (R.ofQ_le (show Q.Le 0 (mq 4 * invSucc 10) by decide)))
         (R.le_trans (R.mul_le_mul_nonneg hc (normSq_nn a)) (R.le_of_eqv E))) (R.le_of_eqv (RE.eqv []
           (e1 := .mul (.mul (.const (mq 4 * invSucc 10)) (.const (mq 4 * invSucc 10))) (.const 1))
@@ -163,7 +164,7 @@ theorem tw_ratio {r a : Cx} (hr : R.Le (norm r) (R.ofQ (mq 41 * invSucc 15)))
 theorem tw_ecf (k : Nat) : Eqv (ecoef k * ofR (R.ofQ (mq (fact k)))) (ofR (R.ofQ 1)) :=
   eqv_trans (eqv_symm (ofR_mul' _ _)) (ofR_respects' (R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv
     (Q.eqv_trans (by generalize tm (mq 1) k = t; generalize fact k = F; unfold Q.Eqv mq ofInt
-                     simp only [mul_num, mul_den]; push_cast; ring) (tm_fact k)))))
+                     simp only [mul_num, mul_den]; push_cast; iring) (tm_fact k)))))
 
 /-- **`(3−δ)·y_{n+1} = ((3−s)/(3−δ))^{n+1}`.** -/
 theorem twy_closed {δ : Q} (hδ : Q.Le δ (invSucc 3)) (hδ1 : Q.Le δ 1) (s : Cx) (n : Nat) :
@@ -267,7 +268,7 @@ theorem twq_ident (H : QsHd) {c : Nat} (hl : ∀ z, qyR.In z → R.Le (R.ofQ (in
       (.mul (.const (mq 2)) (.const (mq 10 * (mq (13 * B) * q)))))
     (e2 := .mul (.const (mq (4 * (jd + 1) * (a + b) + 2 * a + 256 * k + 260 * B))) (.const q)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-        Int.natCast_add]; push_cast; ring
+        Int.natCast_add]; push_cast; iring
 
 end Cx
 

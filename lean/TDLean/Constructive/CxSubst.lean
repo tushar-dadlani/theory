@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxGammaHolo
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -20,12 +21,12 @@ set_option linter.unusedSimpArgs false
 
 theorem step_shift (a b q : Q) (N : Nat) : Q.Eqv (R.step (a + q) (b + q) N) (R.step a b N) := by
   unfold R.step; simp only [Q.sub_def']; unfold Q.Eqv
-  simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; ring
+  simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem pt_shift (a b q : Q) (N i : Nat) :
     Q.Eqv (R.pt (a + q) (b + q) N i) (R.pt a b N i + q) := by
   unfold R.pt R.step; simp only [Q.sub_def']; unfold Q.Eqv
-  simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; ring
+  simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 /-- **`∫ₐᵇ f(u + q) du = ∫_{a+q}^{b+q} f`.** -/
 theorem R.integral_shift {f : R → R} {M M' : Nat} {ω ω' : Nat → Nat} (q : Q)
@@ -45,7 +46,7 @@ theorem R.integral_shift {f : R → R} {M M' : Nat} {ω ω' : Nat → Nat} (q : 
     (R.eqv_symm hRS)))) (R.le_trans sp (R.ofQ_le (Q.le_of_eqv (Q.mul_respects (Q.eqv_refl _)
       (Q.abs_respects ?_)))))
   simp only [Q.sub_def']; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-    Int.natCast_mul]; ring
+    Int.natCast_mul]; iring
 
 /-! ## Reflections -/
 
@@ -97,7 +98,7 @@ theorem R.RS_right_close {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn
           (abs_neg _))) hm))
       unfold R.pt R.step; simp only [Q.sub_def']; unfold Q.Eqv
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, ofInt, Int.natCast_mul]
-      push_cast; ring
+      first | iring | (push_cast; iring)
     have hd := hf k _ _ hx hy hxy
     refine R.le_of_eqv_of_le (R.abs_respects (RE.eqv [f (R.ofQ (R.pt a b N i)),
       f (R.ofQ (R.pt a b N (i + 1)))] (e1 := .add (.mul (.var 0) (.const (R.step a b N)))
@@ -112,11 +113,11 @@ theorem R.RS_right_close {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn
       (Q.sub_nonneg' hab))))
     unfold R.step; simp only [Q.sub_def']; unfold Q.Eqv
     simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, ofInt, invSucc,
-      Int.natCast_mul]; push_cast; ring
+      Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem step_refl (a b c : Q) (N : Nat) : Q.Eqv (R.step (c - b) (c - a) N) (R.step a b N) := by
   unfold R.step; simp only [Q.sub_def']; unfold Q.Eqv
-  simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; ring
+  simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem pt_refl (a b c : Q) {N j : Nat} (hj : j ≤ N) :
     Q.Eqv (c + -R.pt a b N (N - j)) (R.pt (c - b) (c - a) N (j + 1)) := by
@@ -124,7 +125,7 @@ theorem pt_refl (a b c : Q) {N j : Nat} (hj : j ≤ N) :
   rw [show j + m - j = m by omega]
   unfold R.pt R.step; simp only [Q.sub_def']; unfold Q.Eqv
   simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, ofInt, invSucc,
-    Int.natCast_mul]; push_cast; ring
+    Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **`∫ₐᵇ f(c − u) du = ∫_{c−b}^{c−a} f`.** -/
 theorem R.integral_refl {f : R → R} {M M' : Nat} {ω ω' : Nat → Nat} (c : Q)
@@ -164,7 +165,7 @@ theorem R.integral_refl {f : R → R} {M M' : Nat} {ω ω' : Nat → Nat} (c : Q
         (R.le_of_eqv ?_)))
   have hw : Q.Eqv (Q.abs ((c - a) - (c - b))) (Q.abs (b - a)) := Q.abs_respects (by
     simp only [Q.sub_def']; unfold Q.Eqv
-    simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring)
+    simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring)
   exact RE.eqv [] (e1 := .add (.const (invSucc (2 * k + 1) * Q.abs ((c - a) - (c - b))))
       (.const (invSucc (2 * k + 1) * Q.abs ((c - a) - (c - b)))))
     (e2 := .const (invSucc k * Q.abs (b - a))) fun v => by

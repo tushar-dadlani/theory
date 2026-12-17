@@ -10,7 +10,7 @@ import TDLean.Constructive.CxJgTur0
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.Cx.jmc3' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.jmc3' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jmc3
 

@@ -15,6 +15,7 @@
   Nothing here is progress on RH. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxQShiftJ
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -52,7 +53,7 @@ theorem qn_comp {D D' : Cx → Prop} (hDe : ∀ {a b : Cx}, Eqv a b → D a → 
   refine R.le_trans d (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg _)) nbh) ?_)
   refine R.le_trans (R.le_of_eqv (RE.eqv [norm h] (e1 := .mul (.const (invSucc (Bb * (k + 1)))) (.mul (.const (mq Bb)) (.var 0)))
     (e2 := .mul (.const (ofInt (Bb : Int) * invSucc (Bb * (k + 1)))) (.var 0)) fun v => by
-      simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq; simp only [mul_num, mul_den]; push_cast; ring))
+      simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq; simp only [mul_num, mul_den]; push_cast; iring))
     (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))) (norm_nonneg _))
 
 /-- **Entire functions are holomorphic on bounded sets.** -/
@@ -96,7 +97,7 @@ theorem qn_dom1 {j S : Nat} {w : Cx} (hw : qnD j S w) : qeDom j (qns w) :=
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc j))
     (e2 := .add (.mul (.const (mq 2)) (.const (invSucc 3 + invSucc (2 * j + 1)))) (.const (-invSucc 1))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]
-      push_cast; ring))
+      push_cast; iring))
     (R.le_trans (R.add_le_add (R.mul_le_mul_left' (R.ofQ_le (by decide)) hw.1) (R.le_refl _))
       (R.le_of_eqv (R.eqv_symm (qns_re w))))
 
@@ -240,7 +241,7 @@ theorem qn_dense {D : Cx → Prop} (hDe : ∀ {a b : Cx}, Eqv a b → D a → D 
     (e2 := .add (.const 0) (.const (ofInt ((B' + 1 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den,
         show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_add]; push_cast; ring
+        show (1 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_add]; push_cast; iring
 
 /-! ## `𝒢 = 0` on a disk around `1/2` -/
 
@@ -248,9 +249,9 @@ theorem qn_rle {x a b : Q} (h : R.Le (R.ofQ x + -R.ofQ a) (R.ofQ b)) : Q.Le x (a
   R.ofQ_le_reflect (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const x)
     (e2 := .add (.add (.const x) (.neg (.const a))) (.const a)) fun v => by
       simp only [RE.ev]; generalize x = p; generalize a = q; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]
-      push_cast; ring)) (R.le_trans (R.add_le_add h (R.le_refl _)) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const b) (.const a))
+      push_cast; iring)) (R.le_trans (R.add_le_add h (R.le_refl _)) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const b) (.const a))
         (e2 := .const (a + b)) fun v => by
-          simp only [RE.ev]; generalize a = p; generalize b = q; unfold Q.Eqv; simp only [add_num, add_den]; push_cast; ring))))
+          simp only [RE.ev]; generalize a = p; generalize b = q; unfold Q.Eqv; simp only [add_num, add_den]; push_cast; iring))))
 
 theorem qn_rge {x a b : Q} (h : R.Le (-(R.ofQ x + -R.ofQ a)) (R.ofQ b)) : Q.Le (a + -b) x :=
   R.ofQ_le_reflect (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (a + -b))
@@ -258,7 +259,7 @@ theorem qn_rge {x a b : Q} (h : R.Le (-(R.ofQ x + -R.ofQ a)) (R.ofQ b)) : Q.Le (
     (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg h)) (R.le_of_eqv (RE.eqv []
       (e1 := .add (.const a) (.neg (.neg (.add (.const x) (.neg (.const a)))))) (e2 := .const x) fun v => by
         simp only [RE.ev]; generalize x = p; generalize a = q; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]
-        push_cast; ring))))
+        push_cast; iring))))
 
 /-- A rational point within `1/64` of `1/2` is admissible. -/
 theorem qn_near_P {x y : Q} (h : R.Le (norm (ctr x y + -ctr (invSucc 1) 0)) (R.ofQ (invSucc 63))) : QkP x y := by

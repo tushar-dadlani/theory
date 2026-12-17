@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxEFLeftGen
 import TDLean.Constructive.CxZetaLogdL
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -65,7 +66,7 @@ theorem yl_lo (B iy : Nat) : Q.Le y0c (y0c + mq iy * invSucc (2 * B + 1)) :=
 /-- `|x| ≤ c` from `−c ≤ x ≤ c`. -/
 theorem abs_le_both {x : R} {c : Q} (h1 : R.Le (R.ofQ (-c)) x) (h2 : R.Le x (R.ofQ c)) : R.Le (R.abs x) (R.ofQ c) :=
   R.abs_le_of_both h2 (R.le_trans (R.neg_le_neg h1) (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (-c))) (e2 := .const c)
-    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)))
+    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))
 
 section
 variable {j S : Nat} {x0 y0 w0 : Q} (hw : Q.Le 0 w0) (hbox : ∀ s, Box x0 y0 w0 s → EDom j S s)
@@ -242,7 +243,7 @@ theorem TopB_ge (T S0 N : Nat) :
     fun v => by qrpr
 
 theorem kg_eqv (A : Nat) : Q.Eqv (invSucc A * invSucc 7) (invSucc (8 * A + 7)) := by
-  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 section
 variable {j S : Nat} {x0 w0 : Q} (hw : Q.Le 0 w0) (hbox : ∀ s, Box x0 (mq 0) w0 s → EDom j S s)

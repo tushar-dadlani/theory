@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEMTail
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -136,7 +137,7 @@ theorem zetaE_eqv_zetaC {j S N0 K j' : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.L
         (.mul (.mul (.const (mq S)) (.const (mq 1))) (.mul (.const (mq 2)) (.const (invSucc k)))))) (.const 0))
     (e2 := .add (.const 0) (.const (ofInt ((6 + 2 * S : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 end Cx
 

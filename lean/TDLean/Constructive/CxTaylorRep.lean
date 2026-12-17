@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxTaylor
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -39,7 +40,7 @@ theorem splitc_alg (Fg Fz cv dp : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [Fg.re, Fg.im, Fz.re, Fz.im, cv.re, cv.im, dp.re, dp.im]
     (e1 := (.add (.mul (.add (.mul (.add (.var 0) (.neg (.var 2))) (.var 4)) (.neg (.mul (.add
       (.var 1) (.neg (.var 3))) (.var 5)))) (.var 7)) (.mul (.add (.mul (.add (.var 0) (.neg (.var
@@ -55,7 +56,7 @@ theorem splitc_alg (Fg Fz cv dp : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem csub_alg' (c A S : Cx) : Eqv (c * (A + -S)) (c * A + -(c * S)) :=
   ⟨RE.eqv [c.re, c.im, A.re, A.im, S.re, S.im]
@@ -150,7 +151,7 @@ theorem cR_small (m BF N : Nat) :
   refine Q.le_trans (Q.le_of_eqv (show Q.Eqv _ (ofInt ((2 * (BF * (2 * (2 * m + 1 + 1)) *
     (16 * 1)) : Nat) : Int) * q) by
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-      push_cast; ring)) (Q.mul_le_mul_left' (ofInt_nonneg _) h)
+      first | iring | (push_cast; iring))) (Q.mul_le_mul_left' (ofInt_nonneg _) h)
 
 /-- **`∮ dw/(w − z) = 2πi`** for `‖z − z₀‖ ≤ r/4`. -/
 theorem circ_inv_2pii {m : Nat} {z0 z : Cx}

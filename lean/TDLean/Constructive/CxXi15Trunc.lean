@@ -10,6 +10,7 @@ import TDLean.Constructive.CxPoisson3
 import TDLean.Constructive.CxTailBound
 import TDLean.Constructive.CxLineTrunc
 import TDLean.Constructive.CxRectInt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -46,7 +47,7 @@ theorem thexp_term {t x : R} {m i : Nat} {A U : Q}
     (e2 := .mul (.mul (.const (mq 2)) (.const U)) (.var 0)) fun v => by qrh2
 
 theorem q96_le (i : Nat) : Q.Le (mq 9 + mq 6 * mq i) (mq (2 + i + 1) * mq (2 + i + 1)) := by
-  unfold Q.Le mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring_nf
+  unfold Q.Le mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring_nf
   have h := Int.natCast_nonneg (i ^ 2); push_cast at h; omega
 
 theorem q96_nonneg (i : Nat) : Q.Le 0 (mq 9 + mq 6 * mq i) := by
@@ -83,7 +84,7 @@ theorem tail_exp_m {x : R} (h0 : R.Le (R.ofQ 0) x) (i : Nat) :
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
-        show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+        show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; push_cast; iring)) ?_
   have B : R.Le (-(R.ofQ 2 * R.ofQ (mq i))) (-(R.ofQ 2 * R.lnat i)) :=
     R.neg_le_neg (R.mul_le_mul_left' (R.ofQ_le (by unfold Q.Le; decide)) hli)
   have C1 : R.Le (-(R.ofQ (mq 26 + mq 3 * invSucc 3) * x)) (R.ofQ 0) :=
@@ -183,7 +184,7 @@ theorem thexp_term2 {t x : R} {m i : Nat} {A U : Q}
 
 theorem q12m_le (m : Nat) : Q.Le (1 + mq 2 * mq m) (mq (m + 1) * mq (m + 1)) := by
   unfold Q.Le mq ofInt; simp only [add_num, add_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring_nf
+    show (1 : Q).den = 1 from rfl]; push_cast; iring_nf
   have h := Int.natCast_nonneg (m ^ 2); push_cast at h; omega
 
 /-- **The exponent on `u ≥ 3 + i`**: `≤ −40 − 2 log(i+1) − 2 log(m+1)`. -/
@@ -237,7 +238,7 @@ theorem tail_exp_u {x : R} {i : Nat} (hx : R.Le (R.ofQ (mq (3 + i))) x) (m : Nat
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
-        show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+        show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; push_cast; iring)) ?_
   have z0 : ∀ {a : R}, R.Le (R.ofQ 0) a → R.Le (-a) (R.ofQ 0) := fun h =>
     R.le_trans (R.neg_le_neg h) (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const 0)) (e2 := .const 0) fun v => by qr2))
   have A : R.Le (-(R.ofQ 2 * (x + -R.ofQ (mq 3)))) (-(R.ofQ 2 * R.lnat i)) :=

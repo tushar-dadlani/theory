@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZFExcl
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -324,7 +325,7 @@ theorem point_zero (z T Mm KK : Nat) (hT : 6 ≤ T) (hMm : 1 ≤ Mm) {ρ : Cx} (
     refine R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc (2 * Mm + 1)))
       (e2 := .add (.add (.const 1) (.const (invSucc Mm))) (.neg (.add (.const 1) (.const (invSucc (2 * Mm + 1)))))) fun v => ?_)
     simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   have hsep : R.Le (R.ofQ (invSucc (2 * Mm + 1))) (norm ((⟨σM Mm, ρ.im⟩ : Cx) + -ρ)) :=
     R.le_trans hd0 (R.le_trans (R.le_abs_self' _) (abs_re_le ((⟨σM Mm, ρ.im⟩ : Cx) + -ρ)))
   have hI := mul_inv ((⟨σM Mm, ρ.im⟩ : Cx) + -ρ) ⟨2 * Mm + 1, hsep⟩

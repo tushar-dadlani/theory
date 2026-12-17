@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRadius
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -27,7 +28,7 @@ theorem qpw_mul (x y : Q) : ∀ n, Q.Eqv (qpw (x * y) n) (qpw x n * qpw y n)
   | n + 1 => Q.eqv_trans (Q.mul_respects (qpw_mul x y n) (Q.eqv_refl _)) (by
       change Q.Eqv (qpw x n * qpw y n * (x * y)) (qpw x n * x * (qpw y n * y))
       generalize qpw x n = X; generalize qpw y n = Y
-      unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring)
+      unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring)
 
 theorem qpw_le_one {q : Q} (h0 : Q.Le 0 q) (h1 : Q.Le q 1) : ∀ n, Q.Le (qpw q n) 1
   | 0 => Q.le_refl _
@@ -57,7 +58,7 @@ theorem term_bound_rho {a : Nat → Cx} {B : Nat} {ρ : Q} (hρ : Q.Le 0 ρ) (hA
       simp only [RE.ev]
       refine Q.eqv_trans (Q.mul_respects (qpw_mul ρ (rad m) n) (Q.eqv_refl _)) ?_
       generalize qpw ρ n = P; generalize qpw (rad m) n = W; generalize v 0 = u
-      unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring))
+      unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring))
     (R.le_trans (R.mul_le_mul_ofQ (qpw_nonneg m n) hA') (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (qpw (rad m) n)) (.const (mq B))) (e2 := .const (mq B * qpw (rad m) n))
       fun v => Q.mul_comm _ _)))
@@ -140,7 +141,7 @@ theorem norm_cz_le {c z : Cx} {q ρ : Q} {m : Nat} (hq : Q.Le 0 q) (hρ : Q.Le 0
     (R.ofQ_le (Q.le_of_le_of_eqv (Q.mul_le_mul (mul_nonneg hq hρ) hqρ (rad_nonneg m)
       (Q.le_refl _)) (by
         unfold Q.Eqv; simp only [mul_num, mul_den, rad, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring)))))
+          show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))))))
 
 /-- **Termwise equal series have equal sums.** -/
 theorem psumT_terms {a b : Nat → Cx} {B B' m m' : Nat} {z w : Cx}

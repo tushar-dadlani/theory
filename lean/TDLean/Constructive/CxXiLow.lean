@@ -19,6 +19,7 @@
 -/
 import TDLean.Constructive.CxZetaSide
 import TDLean.Constructive.CxZetaLowMu
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -46,7 +47,7 @@ theorem exp_lpi_low {K : Nat} {w : Cx} (h0 : R.Le (R.ofQ 0) w.re) (hK : R.Le w.r
   refine R.le_trans (R.le_of_eqv ?_) (R.add_le_add (R.neg_le_neg hp) (R.neg_le_neg hp))
   exact RE.eqv [] (e1 := .neg (.const (mq (8 * K)))) (e2 := .add (.neg (.mul (.const (mq K)) (.const (mq 4))))
       (.neg (.mul (.const (mq K)) (.const (mq 4))))) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 /-- `1/(AB·2(c+1)²)` as a product of four reciprocals, generic in `A`, `B`. -/
 theorem xinv4_eqv {A B c : Nat} (hA : 1 ≤ A) (hB : 1 ≤ B) :
@@ -58,7 +59,7 @@ theorem xinv4_eqv {A B c : Nat} (hA : 1 ≤ A) (hB : 1 ≤ B) :
     (.const (invSucc (B - 1)))) (.mul (.const (invSucc 1)) (.mul (.const (invSucc c)) (.const (invSucc c)))))) fun v => ?_
   simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl]; push_cast
-  rw [Nat.cast_sub hD, Nat.cast_sub hA, Nat.cast_sub hB]; push_cast; ring
+  rw [Nat.cast_sub hD, Nat.cast_sub hA, Nat.cast_sub hB]; push_cast; iring
 
 /-- The constant of `Cx.xi_low_gen`. -/
 abbrev xiC (S K cz : Nat) : Nat := E1 ^ (8 * K) * E1 ^ (2 * gK2 1 S) * (2 * ((cz + 1) * (cz + 1))) - 1
@@ -131,12 +132,12 @@ theorem le_of_sub_le0 {x : R} {q : Q} (h : R.Le (x + -R.ofQ q) (R.ofQ 0)) : R.Le
   R.le_trans (R.le_of_eqv (RE.eqv [x] (e1 := .var 0) (e2 := .add (.add (.var 0) (.neg (.const q))) (.const q)) fun v => by qringc))
     (R.le_trans (R.add_le_add h (R.le_refl _)) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const 0) (.const q)) (e2 := .const q)
       fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring)))
+        show (0 : Q).den = 1 from rfl]; push_cast; iring)))
 
 theorem ge_of_sub_ge0 {x : R} {q : Q} (h : R.Le (R.ofQ 0) (x + -R.ofQ q)) : R.Le (R.ofQ q) x :=
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const q) (e2 := .add (.const 0) (.const q)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).den = 1 from rfl]; push_cast; iring))
     (R.le_trans (R.add_le_add h (R.le_refl _)) (R.le_of_eqv (RE.eqv [x] (e1 := .add (.add (.var 0) (.neg (.const q))) (.const q))
       (e2 := .var 0) fun v => by qringc)))
 
@@ -161,7 +162,7 @@ theorem im_double {w : Cx} {y : Q} (h : R.Eqv w.im (R.ofQ y)) : R.Eqv (w + w).im
 theorem im_double_neg {w : Cx} {y : Q} (h : R.Eqv w.im (-R.ofQ y)) : R.Eqv (w + w).im (-R.ofQ (y + y)) :=
   R.eqv_trans (R.add_respects h h) (R.eqv_trans (RE.eqv [] (e1 := .add (.neg (.const y)) (.neg (.const y)))
     (e2 := .neg (.add (.const y) (.const y))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring)
     (R.neg_respects (R.eqv_refl _)))
 
 theorem re_double {w : Cx} (h : R.Le (R.ofQ (invSucc 3)) w.re) : R.Le (R.ofQ (invSucc 1)) (w + w).re :=
@@ -172,7 +173,7 @@ theorem re_double {w : Cx} (h : R.Le (R.ofQ (invSucc 3)) w.re) : R.Le (R.ofQ (in
 theorem norm_le_KK {w : Cx} {K : Nat} (h1 : R.Le (R.abs w.re) (R.ofQ (mq K))) (h2 : R.Le (R.abs w.im) (R.ofQ (mq K))) :
     R.Le (norm w) (R.ofQ (mq (K + K))) :=
   R.le_trans (R.add_le_add h1 h2) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq K)) (.const (mq K))) (e2 := .const (mq (K + K)))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring))
+    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring))
 
 theorem q_nonneg_of {q : Q} (h : Q.Le (mq Z0) q) : Q.Le (-mq 0) q :=
   Q.le_trans (show Q.Le (-mq 0) (mq 8) by unfold Q.Le mq ofInt; simp only [neg_num, neg_den]; decide) (Q.le_trans Z0_ge8 h)
@@ -222,7 +223,7 @@ theorem xi_bot {yT x2 : Q} {K cL : Nat} (hZy : Q.Le (mq Z0) yT) (hyK : Q.Le yT (
   have hyim : R.Le (R.ofQ (mq 8)) (-w.im) :=
     R.le_trans (R.ofQ_le hy8) (R.le_of_eqv (R.eqv_symm (R.eqv_trans (R.neg_respects him)
       (RE.eqv [] (e1 := .neg (.neg (.const yT))) (e2 := .const yT) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; push_cast; ring))))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; push_cast; iring))))
   have hS : R.Le (norm w) (R.ofQ (mq (K + K))) := norm_le_KK
     (abs_btw hre1 hre2 (by unfold Q.Le invSucc mq ofInt; simp only [neg_num, neg_den]; push_cast; omega) hxK)
     (abs_btw (R.le_of_eqv (R.eqv_symm him')) (R.le_of_eqv him') (qneg_le hyK) (neg_mq_le_neg yT (q0_le_of hZy)))
@@ -230,7 +231,7 @@ theorem xi_bot {yT x2 : Q} {K cL : Nat} (hZy : Q.Le (mq Z0) yT) (hyK : Q.Le yT (
     R.le_trans hyim (R.le_of_eqv (RE.eqv [w.im] (e1 := .neg (.var 0)) (e2 := .neg (.add (.var 0) (.neg (.const 0)))) fun v => by qringc))
   have hyy : R.Eqv (-w.im) (R.ofQ yT) := R.eqv_trans (R.neg_respects him)
     (RE.eqv [] (e1 := .neg (.neg (.const yT))) (e2 := .const yT) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; push_cast; ring)
+      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; push_cast; iring)
   have hZ : R.Le (R.ofQ (mq Z0)) (norm w) := le_norm_negim (R.le_trans (R.ofQ_le hZy) (R.le_of_eqv (R.eqv_symm hyy)))
   have hk : R.Le (R.ofQ (invSucc 0)) (norm (w + -hf)) :=
     le_norm_negim (R.le_trans (R.ofQ_le (show Q.Le (invSucc 0) (mq 8) by unfold Q.Le invSucc mq ofInt; decide)) hdim)
@@ -278,7 +279,7 @@ def nRect (x2 yT : Q) (h1 : Q.Lt (invSucc 1 + -x2) x2) (h2 : Q.Lt (-yT) yT) : Rc
 
 theorem half_sub_eqv (x2 : Q) : R.Eqv (R.ofQ (invSucc 1) + -R.ofQ (invSucc 1 + -x2)) (R.ofQ x2) :=
   RE.eqv [] (e1 := .add (.const (invSucc 1)) (.neg (.const (invSucc 1 + -x2)))) (e2 := .const x2) fun _ => by
-    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 /-- Reflection `w ↦ ½ − w` of a point left of `Re w = 1/4`: real part in `[1/4, x₂]`. -/
 theorem refl_re {w : Cx} {x2 : Q} (h0 : R.Le (w.re + -R.ofQ (invSucc 3)) (R.ofQ 0)) (hlo : R.Le (R.ofQ (invSucc 1 + -x2)) w.re) :
@@ -304,7 +305,7 @@ theorem bd_low {yT x2 : Q} {K cL : Nat} (hZy : Q.Le (mq Z0) yT) (hZx : Q.Le (mq 
   have hx12 : Q.Le (invSucc 1 + -x2) x2 := Q.le_of_lt h1
   have hy12 : Q.Le (-yT) yT := Q.le_of_lt h2
   have nyy : R.Eqv (-(-R.ofQ yT)) (R.ofQ yT) := RE.eqv [] (e1 := .neg (.neg (.const yT))) (e2 := .const yT) fun _ => by
-    simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; push_cast; iring
   have symmX : ∀ w : Cx, R.Eqv (norm (Xi w)) (norm (Xi (hf + -w))) := fun w => norm_respects (eqv_symm (Xi_symm w))
   -- a horizontal side at height `y`, given the two half-bounds
   have horiz : ∀ (y : Q) (t : R),
@@ -353,10 +354,10 @@ theorem piece_low {y x0 : Q} {Y : R} {ST cL : Nat} (hT : Q.Le (mq 2) (y + y) ∨
   have hhi := R.clampQ_hi hpd t
   have e1 : R.Eqv (R.ofQ (-pd 15)) (R.ofQ (x0 + -pd 15) + -R.ofQ x0) :=
     RE.eqv [] (e1 := .const (-pd 15)) (e2 := .add (.const (x0 + -pd 15)) (.neg (.const x0))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   have e2 : R.Eqv (R.ofQ (x0 + pd 15) + -R.ofQ x0) (R.ofQ (pd 15)) :=
     RE.eqv [] (e1 := .add (.const (x0 + pd 15)) (.neg (.const x0))) (e2 := .const (pd 15)) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   have hbox : Box x0 (y + y) (invSucc 3) (hp (y + y) (x0 + -pd 15) (x0 + pd 15) t) :=
     ⟨abs_btw (R.le_trans (R.le_of_eqv e1) (R.add_le_add hlo (R.le_refl _)))
         (R.le_trans (R.add_le_add hhi (R.le_refl _)) (R.le_of_eqv e2))

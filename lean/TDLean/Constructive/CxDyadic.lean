@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxPerron1Psi
 import TDLean.Constructive.CxLogBC
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -62,14 +63,14 @@ theorem q_piece (Q0 : Nat) {a b : Q} (ha : Q.Le (mq (Q0 + 1)) a) (hab : Q.Le a b
     Q.Le (invSucc Q0 * Q.abs (b - a)) 1 := by
   have hd : Q.Le 0 (b - a) := Q.le_trans (Q.le_of_eqv (by
     unfold Q.Eqv; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; ring)) (Q.add_le_add hab (Q.le_refl (-a)))
+      show (0 : Q).den = 1 from rfl]; iring)) (Q.add_le_add hab (Q.le_refl (-a)))
   have hba : Q.Le (b - a) (mq (Q0 + 1)) :=
     Q.le_trans (Q.add_le_add hb (Q.neg_le_neg' ha)) (Q.le_of_eqv (by
-      unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+      unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
   refine Q.le_trans (Q.mul_le_mul_left' (invSucc_nonneg _) (Q.le_of_eqv_of_le (Q.eqv_symm (Q.abs_of_nonneg hd))
     hba)) (Q.le_of_eqv ?_)
   unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- `2^k = (2^k − 1) + 1`. -/
 theorem p2_pred (k : Nat) : 2 ^ k - 1 + 1 = 2 ^ k := by have := Nat.one_le_two_pow (n := k); omega
@@ -132,7 +133,7 @@ theorem dyad_pos (K : Nat) : ∀ {b : Q} (hb1 : Q.Le 1 b) (hbK : Q.Le b (mq (2 ^
         refine R.le_of_eqv_of_le (norm_respects e) (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add i1 i2) ?_))
         refine R.le_trans (R.le_of_eqv (RE.eqv [B] (e1 := .add (.mul (.var 0) (.const (mq (4 * K + 2))))
           (.mul (.var 0) (.const (mq 2)))) (e2 := .mul (.var 0) (.const (mq (4 * K + 2 + 2)))) fun v => by
-            simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))
+            simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring))
           (hmono _ _ (by omega))
     · exact R.le_trans (ih hb1 hle hbU hb) (hmono _ _ (by omega))
 
@@ -162,12 +163,12 @@ theorem dyad_neg {h : R → Cx} {M : Nat} {ω : Nat → Nat} (hh : UCI h M ω) (
   have d := dyad_pos hh' hhe' hB0 hdec' h1 K hb1 hbK hbU hb
   have ha' : Q.Le (Q.abs (0 - b)) (mq M) := Q.le_of_eqv_of_le (Q.abs_respects (by
     unfold Q.Eqv; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; ring_nf)) hnb
+      show (0 : Q).den = 1 from rfl]; iring_nf)) hnb
   have hb' : Q.Le (Q.abs (0 - 1)) (mq M) := Q.le_trans (by unfold Q.Le Q.abs; decide) hn1
   have r := intI_refl 0 hh hh' hhe hb1 h1 hb ha' hb'
   have en := intI_endpoints hh hh hhe (a := 0 - b) (b := 0 - 1) (a' := -b) (b' := -1) (by
     unfold Q.Eqv; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; ring_nf) (by unfold Q.Eqv; decide) ha' hb' hnb hn1
+      show (0 : Q).den = 1 from rfl]; iring_nf) (by unfold Q.Eqv; decide) ha' hb' hnb hn1
   exact R.le_of_eqv_of_le (norm_respects (eqv_symm (eqv_trans r en))) d
 
 end

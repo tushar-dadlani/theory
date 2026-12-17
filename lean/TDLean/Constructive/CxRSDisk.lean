@@ -18,6 +18,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRSTerm
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -77,9 +78,9 @@ theorem rdn_err (q : Q) : Q.Le q (rdn PRC q + dy 1) := by
   have h' : q.num * 1208925819614629174706176 ≤ (E + 1) * q.den := Int.le_of_lt h
   have h'' := Int.mul_le_mul_of_nonneg_right h' (by decide : (0 : Int) ≤ 1208925819614629174706176)
   calc q.num * (1208925819614629174706176 * 1208925819614629174706176)
-      = q.num * 1208925819614629174706176 * 1208925819614629174706176 := by ring
+      = q.num * 1208925819614629174706176 * 1208925819614629174706176 := by iring
     _ ≤ (E + 1) * q.den * 1208925819614629174706176 := h''
-    _ = (E * 1208925819614629174706176 + 1 * 1208925819614629174706176) * q.den := by ring
+    _ = (E * 1208925819614629174706176 + 1 * 1208925819614629174706176) * q.den := by iring
 
 /-! ## A square-root upper bound -/
 

@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLMellin1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -174,7 +175,7 @@ theorem hT_rpb {c : Nat → Int} (hc : ∀ i, -1 ≤ c i ∧ c i ≤ 1) {S : Nat
     (e2 := .mul (.mul (.const (mq (hK S P))) (.var 1)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold hK
       generalize fact (S + 2) = F; generalize eB ((S + 2) * P) = E
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- The modulus of continuity of `hT`. -/
 abbrev hTω (c : Nat → Int) (v : Cx) (P m : Nat) : Nat → Nat → Nat := fun A k =>

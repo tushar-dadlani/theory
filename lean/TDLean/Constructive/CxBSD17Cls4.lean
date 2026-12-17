@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSD17Cls3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -78,7 +79,7 @@ theorem twd1_cls17 (p' q P r i : Nat) :
       (e1 := .mul (.const (mq (i + 1))) (.const (mq (r + 1) * invSucc P)))
       (e2 := .const (mq ((i + 1) * (r + 1)) * invSucc P)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]
-        push_cast; ring))) (eQ_neg P _)))) (mul_respects (eqv_refl _) (gC_pt p' q i))))
+        push_cast; iring))) (eQ_neg P _)))) (mul_respects (eqv_refl _) (gC_pt p' q i))))
 
 /-- `W'_{c/N} = 2πi Ψ₁_{ωO'}(1/x)`. -/
 theorem twD1_cls17 (p' q P r : Nat) {K j : Nat}

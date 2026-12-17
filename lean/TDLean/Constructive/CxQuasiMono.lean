@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMonoConvIdent
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -35,8 +36,8 @@ theorem qm_half_le {γ : Q} (h : Q.Le 0 γ) : Q.Le (γ * invSucc 1) γ := by
   push_cast at *
   have hd := γ.den_pos
   have h1 : (0 : Int) ≤ γ.num * (γ.den : Int) := Int.mul_nonneg (by omega) (by omega)
-  have e1 : γ.num * 1 * (γ.den : Int) = γ.num * (γ.den : Int) := by ring
-  have e2 : γ.num * ((γ.den : Int) * 2) = 2 * (γ.num * (γ.den : Int)) := by ring
+  have e1 : γ.num * 1 * (γ.den : Int) = γ.num * (γ.den : Int) := by iring
+  have e2 : γ.num * ((γ.den : Int) * 2) = 2 * (γ.num * (γ.den : Int)) := by iring
   rw [e1, e2]; omega
 
 /-- At `σ = ½` the symmetric form `Cx.XiMono` gives `MonoFrom ½`. -/

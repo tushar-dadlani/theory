@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPhiCont
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -50,7 +51,7 @@ theorem pd_alg (u e e1 w v : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [u.re, u.im, e.re, e.im, e1.re, e1.im, w.re, w.im, v.re, v.im]
     (e1 := (.add (.add (.neg (.add (.mul (.add (.var 2) (.add (.mul (.var 6) (.var 4)) (.neg (.mul
       (.var 7) (.var 5))))) (.var 9)) (.mul (.add (.var 3) (.add (.mul (.var 6) (.var 5)) (.mul
@@ -74,7 +75,7 @@ theorem pd_alg (u e e1 w v : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem zeta_inv_alg (u e w v : Cx) :
     Eqv ((u + e) * (w * v)) ((w * u + -ofR (R.ofQ 1)) * v + (ofR (R.ofQ 1) + w * e) * v) :=
@@ -91,7 +92,7 @@ theorem zeta_inv_alg (u e w v : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [u.re, u.im, e.re, e.im, w.re, w.im, v.re, v.im]
     (e1 := (.add (.mul (.add (.var 0) (.var 2)) (.add (.mul (.var 4) (.var 7)) (.mul (.var 5)
       (.var 6)))) (.mul (.add (.var 1) (.var 3)) (.add (.mul (.var 4) (.var 6)) (.neg (.mul (.var
@@ -105,7 +106,7 @@ theorem zeta_inv_alg (u e w v : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem sum_alg (A B C : Cx) : Eqv ((A + -B) + C) ((A + C) + -B) :=
   ⟨RE.eqv [A.re, A.im, B.re, B.im, C.re, C.im]
@@ -135,7 +136,7 @@ theorem onesplit_alg (x : Cx) : Eqv (ofR (R.ofQ 1)) ((ofR (R.ofQ 1) + x) + -x) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [x.re, x.im]
     (e1 := (.const 0))
     (e2 := (.add (.add (.const 0) (.var 1)) (.neg (.var 1))))
@@ -143,7 +144,7 @@ theorem onesplit_alg (x : Cx) : Eqv (ofR (R.ofQ 1)) ((ofR (R.ofQ 1) + x) + -x) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-- **`Ψ(s) = −(η + (s−1)η')/(1 + (s−1)η) − R(s)`**, given `1 + (s−1)η(s)` apart from `0`. -/
 def PsiOne {j S j' : Nat} (s : Cx) (hE : EDom j S s) (hR : RHalf j' s)

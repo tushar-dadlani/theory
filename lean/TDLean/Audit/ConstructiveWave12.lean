@@ -6,12 +6,13 @@
   module so that adding it does not re-elaborate the existing guards.
 -/
 import TDLean.Constructive.FTC
+import Mathlib.Tactic.Ring
 
 /-! ### Constructive ladder -- the fundamental theorem of calculus, the integral as data
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.R.sumR' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.R.sumR' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.sumR
 

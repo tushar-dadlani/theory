@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaHolo
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -72,7 +73,7 @@ theorem inv_rem_alg (ia ic a c g h : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [ia.re, ia.im, ic.re, ic.im, a.re, a.im, c.re, c.im, g.re, g.im, h.re, h.im]
     (e1 := (.add (.add (.var 1) (.neg (.var 3))) (.neg (.add (.mul (.neg (.add (.mul (.var 8)
       (.add (.mul (.var 2) (.var 2)) (.neg (.mul (.var 3) (.var 3))))) (.neg (.mul (.var 9) (.add
@@ -120,7 +121,7 @@ theorem inv_rem_alg (ia ic a c g h : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem addr_alg (A1 A0 B1 B0 G1 G2 h : Cx) :
     Eqv ((A1 + B1) + -(A0 + B0) + -((G1 + G2) * h))
@@ -175,7 +176,7 @@ theorem addD {F F' G G' : (z : Cx) → D z → Cx} {ωF ωG : Nat → Nat}
     (.mul (.const (invSucc (2 * k + 1))) (.var 0))) (e2 := .mul (.const (invSucc k)) (.var 0))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **`(−F)' = −F'`.** -/
 theorem negD {F F' : (z : Cx) → D z → Cx} {ω : Nat → Nat} (hF : HasDerivOnD D F F' ω) :
@@ -239,7 +240,7 @@ theorem mulD {F F' G G' : (z : Cx) → D z → Cx} {ωF ωG : Nat → Nat} {BF B
     (.const (invSucc (3 * k + 2)))) (.var 0)) (.mul (.const (invSucc (3 * k + 2))) (.var 0)))
     (e2 := .mul (.const (invSucc k)) (.var 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem inv_core {ia ic a c g h : Cx} {K BF' k : Nat}
     (ia1 : Eqv (a * ia) (ofR (R.ofQ 1))) (ic1 : Eqv (c * ic) (ofR (R.ofQ 1)))
@@ -300,7 +301,7 @@ theorem inv_core {ia ic a c g h : Cx} {K BF' k : Nat}
     (.mul (.const (invSucc (2 * k + 1))) (.var 0))) (e2 := .mul (.const (invSucc k)) (.var 0))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; first | iring | (push_cast; iring)
 
 
 /-- **The inverse rule on a set**: `(1/F)' = −F'/F²` for `F` apart from `0` on `D` with the

@@ -8,10 +8,11 @@
   the cross-multiplication relation `Eqv`, a setoid, with no quotient type. Everything a later layer
   needs is decidable (`Eqv`, `≤`, `<`) and every operation is computable.
 
-  Tactics: `ring` and `omega` are used; on `ℤ`/`ℕ` both produce choice-free proofs (checked). The
-  guards in `TDLean/Audit/ConstructiveWave1.lean` assert that nothing here uses `Classical.choice`.
+  Tactics: `iring` (`TDLean/Core/Ring.lean`, a reflective ring normaliser on `ℤ`/`ℕ` with no
+  Mathlib) and `omega`; both produce choice-free proofs. No Mathlib is imported. The guards in
+  `TDLean/Audit/ConstructiveWave1.lean` assert that nothing here uses `Classical.choice`.
 -/
-import Mathlib.Tactic.Ring
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -49,41 +50,41 @@ theorem eqv_symm {a b : Q} (h : Eqv a b) : Eqv b a := h.symm
 theorem eqv_trans {a b c : Q} (h₁ : Eqv a b) (h₂ : Eqv b c) : Eqv a c := by
   unfold Eqv at *
   apply Int.eq_of_mul_eq_mul_right b.den_ne_zero_int
-  calc a.num * c.den * b.den = (a.num * b.den) * c.den := by ring
+  calc a.num * c.den * b.den = (a.num * b.den) * c.den := by iring
     _ = (b.num * a.den) * c.den := by rw [h₁]
-    _ = (b.num * c.den) * a.den := by ring
+    _ = (b.num * c.den) * a.den := by iring
     _ = (c.num * b.den) * a.den := by rw [h₂]
-    _ = c.num * a.den * b.den := by ring
+    _ = c.num * a.den * b.den := by iring
 
 theorem le_refl (a : Q) : Le a a := Int.le_refl _
 
 theorem le_trans {a b c : Q} (h₁ : Le a b) (h₂ : Le b c) : Le a c := by
   unfold Le at *
   apply Int.le_of_mul_le_mul_right _ b.den_pos_int
-  calc a.num * c.den * b.den = (a.num * b.den) * c.den := by ring
+  calc a.num * c.den * b.den = (a.num * b.den) * c.den := by iring
     _ ≤ (b.num * a.den) * c.den := Int.mul_le_mul_of_nonneg_right h₁ (Int.le_of_lt c.den_pos_int)
-    _ = (b.num * c.den) * a.den := by ring
+    _ = (b.num * c.den) * a.den := by iring
     _ ≤ (c.num * b.den) * a.den := Int.mul_le_mul_of_nonneg_right h₂ (Int.le_of_lt a.den_pos_int)
-    _ = c.num * a.den * b.den := by ring
+    _ = c.num * a.den * b.den := by iring
 
 /-- `≤` respects equality. -/
 theorem le_of_eqv_of_le {a a' b : Q} (ha : Eqv a a') (h : Le a b) : Le a' b := by
   unfold Le Eqv at *
   apply Int.le_of_mul_le_mul_right _ a.den_pos_int
-  calc a'.num * b.den * a.den = (a'.num * a.den) * b.den := by ring
+  calc a'.num * b.den * a.den = (a'.num * a.den) * b.den := by iring
     _ = (a.num * a'.den) * b.den := by rw [ha]
-    _ = (a.num * b.den) * a'.den := by ring
+    _ = (a.num * b.den) * a'.den := by iring
     _ ≤ (b.num * a.den) * a'.den := Int.mul_le_mul_of_nonneg_right h (Int.le_of_lt a'.den_pos_int)
-    _ = b.num * a'.den * a.den := by ring
+    _ = b.num * a'.den * a.den := by iring
 
 theorem le_of_le_of_eqv {a b b' : Q} (h : Le a b) (hb : Eqv b b') : Le a b' := by
   unfold Le Eqv at *
   apply Int.le_of_mul_le_mul_right _ b.den_pos_int
-  calc a.num * b'.den * b.den = (a.num * b.den) * b'.den := by ring
+  calc a.num * b'.den * b.den = (a.num * b.den) * b'.den := by iring
     _ ≤ (b.num * a.den) * b'.den := Int.mul_le_mul_of_nonneg_right h (Int.le_of_lt b'.den_pos_int)
-    _ = (b.num * b'.den) * a.den := by ring
+    _ = (b.num * b'.den) * a.den := by iring
     _ = (b'.num * b.den) * a.den := by rw [hb]
-    _ = b'.num * a.den * b.den := by ring
+    _ = b'.num * a.den * b.den := by iring
 
 /-! ## Operations -/
 
@@ -124,39 +125,39 @@ theorem add_respects {a a' b b' : Q} (ha : Eqv a a') (hb : Eqv b b') : Eqv (a + 
   unfold Eqv at *
   simp only [add_num, add_den, Int.natCast_mul]
   calc (a.num * b.den + b.num * a.den) * (a'.den * b'.den)
-      = (a.num * a'.den) * b.den * b'.den + (b.num * b'.den) * a.den * a'.den := by ring
+      = (a.num * a'.den) * b.den * b'.den + (b.num * b'.den) * a.den * a'.den := by iring
     _ = (a'.num * a.den) * b.den * b'.den + (b'.num * b.den) * a.den * a'.den := by rw [ha, hb]
-    _ = (a'.num * b'.den + b'.num * a'.den) * (a.den * b.den) := by ring
+    _ = (a'.num * b'.den + b'.num * a'.den) * (a.den * b.den) := by iring
 
 theorem mul_respects {a a' b b' : Q} (ha : Eqv a a') (hb : Eqv b b') : Eqv (a * b) (a' * b') := by
   unfold Eqv at *
   simp only [mul_num, mul_den, Int.natCast_mul]
-  calc a.num * b.num * (a'.den * b'.den) = (a.num * a'.den) * (b.num * b'.den) := by ring
+  calc a.num * b.num * (a'.den * b'.den) = (a.num * a'.den) * (b.num * b'.den) := by iring
     _ = (a'.num * a.den) * (b'.num * b.den) := by rw [ha, hb]
-    _ = a'.num * b'.num * (a.den * b.den) := by ring
+    _ = a'.num * b'.num * (a.den * b.den) := by iring
 
 theorem neg_respects {a a' : Q} (ha : Eqv a a') : Eqv (-a) (-a') := by
   unfold Eqv at *; simp only [neg_num, neg_den]; rw [Int.neg_mul, Int.neg_mul, ha]
 
 theorem add_comm (a b : Q) : Eqv (a + b) (b + a) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 theorem add_assoc (a b c : Q) : Eqv (a + b + c) (a + (b + c)) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 theorem mul_comm (a b : Q) : Eqv (a * b) (b * a) := by
-  unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem mul_assoc (a b c : Q) : Eqv (a * b * c) (a * (b * c)) := by
-  unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem mul_add (a b c : Q) : Eqv (a * (b + c)) (a * b + a * c) := by
-  unfold Eqv; simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul]; iring
 
 theorem add_neg_self (a : Q) : Eqv (a + -a) 0 := by
   unfold Eqv; simp only [add_num, add_den, neg_num, neg_den]
   change (a.num * a.den + -a.num * a.den) * 1 = 0 * ((a.den * a.den : Nat) : Int)
-  ring
+  iring
 
 /-! ## Order and absolute value -/
 
@@ -168,9 +169,9 @@ theorem add_le_add {a b c d : Q} (h₁ : Le a b) (h₂ : Le c d) : Le (a + c) (b
   have e₁ := Int.mul_le_mul_of_nonneg_right h₁ (Int.le_of_lt (Int.mul_pos hc hd))
   have e₂ := Int.mul_le_mul_of_nonneg_right h₂ (Int.le_of_lt (Int.mul_pos ha hb))
   calc (a.num * c.den + c.num * a.den) * (b.den * d.den)
-      = a.num * b.den * (c.den * d.den) + c.num * d.den * (a.den * b.den) := by ring
+      = a.num * b.den * (c.den * d.den) + c.num * d.den * (a.den * b.den) := by iring
     _ ≤ b.num * a.den * (c.den * d.den) + d.num * c.den * (a.den * b.den) := Int.add_le_add e₁ e₂
-    _ = (b.num * d.den + d.num * b.den) * (a.den * c.den) := by ring
+    _ = (b.num * d.den + d.num * b.den) * (a.den * c.den) := by iring
 
 theorem abs_num (a : Q) : (abs a).num = (a.num.natAbs : Int) := rfl
 theorem abs_den (a : Q) : (abs a).den = a.den := rfl
@@ -214,19 +215,19 @@ theorem abs_neg (a : Q) : Eqv (abs (-a)) (abs a) := by
 
 /-- `(a + b) − (c + d) = (a − c) + (b − d)`. -/
 theorem sub_add_sub (a b c d : Q) : Eqv ((a + b) - (c + d)) ((a - c) + (b - d)) := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- `(−a) − (−b) = −(a − b)`. -/
 theorem neg_sub_neg (a b : Q) : Eqv (-a - -b) (-(a - b)) := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- `a − b = −(b − a)`. -/
 theorem sub_comm (a b : Q) : Eqv (a - b) (-(b - a)) := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- `(p + q) + (r + s) = (p + r) + (q + s)`. -/
 theorem add_add_add_comm (p q r s : Q) : Eqv ((p + q) + (r + s)) ((p + r) + (q + s)) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- `1/(2n+2) + 1/(2n+2) = 1/(n+1)`: why `add` reads its inputs at index `2n+1`. -/
 theorem invSucc_double (n : Nat) : Eqv (invSucc (2 * n + 1) + invSucc (2 * n + 1)) (invSucc n) := by
@@ -234,14 +235,14 @@ theorem invSucc_double (n : Nat) : Eqv (invSucc (2 * n + 1) + invSucc (2 * n + 1
   change (1 * ((2 * n + 1 + 1 : Nat) : Int) + 1 * ((2 * n + 1 + 1 : Nat) : Int)) * ((n + 1 : Nat)
       : Int) =
     1 * (((2 * n + 1 + 1) * (2 * n + 1 + 1) : Nat) : Int)
-  push_cast; ring
+  push_cast; iring
 
 /-- `a − a = 0` up to equality, so `|a − a| ≤ q` for any `q ≥ 0`. -/
 theorem abs_sub_self_le {a q : Q} (hq : Le 0 q) : Le (abs (a - a)) q := by
   unfold Le at *
   change ((a.num * a.den + -a.num * a.den).natAbs : Int) * q.den ≤ q.num * ((a.den * a.den : Nat)
       : Int)
-  have e : a.num * a.den + -a.num * a.den = 0 := by ring
+  have e : a.num * a.den + -a.num * a.den = 0 := by iring
   rw [e, Int.natAbs_zero, Int.natCast_zero, Int.zero_mul]
   have hq' : 0 ≤ q.num := by
     have := hq; simp only [] at this
@@ -272,7 +273,7 @@ theorem le_of_forall_le_add_frac {a b : Q} (h : ∀ j, Le a (b + frac 6 j)) : Le
         (b.num * ((6 * a.den * b.den + 1 : Nat) : Int) + 6 * (b.den : Int)) * (a.den : Int) :=
       h (6 * a.den * b.den)
     have hJ : ((6 * a.den * b.den + 1 : Nat) : Int) = 6 * (a.den : Int) * b.den + 1 := by
-      push_cast; ring
+      push_cast; iring
     rw [Int.natCast_mul, hJ] at hj
     have hA : (0 : Int) ≤ a.den := Int.natCast_nonneg _
     have hB : (0 : Int) ≤ b.den := Int.natCast_nonneg _
@@ -281,12 +282,12 @@ theorem le_of_forall_le_add_frac {a b : Q} (h : ∀ j, Le a (b + frac 6 j)) : Le
     have h0 : 0 ≤ 6 * A * B := Int.mul_nonneg (Int.mul_nonneg (by decide) hA) hB
     -- `D · (6AB + 1) ≤ 6AB` with `D = a.num·B − b.num·A ≥ 1`: impossible
     have hmain : (a.num * B - b.num * A) * (6 * A * B + 1) ≤ 6 * A * B := by
-      have e1 : a.num * (B * (6 * A * B + 1)) = a.num * B * (6 * A * B + 1) := by ring
+      have e1 : a.num * (B * (6 * A * B + 1)) = a.num * B * (6 * A * B + 1) := by iring
       have e2 : (b.num * (6 * A * B + 1) + 6 * B) * A = b.num * A * (6 * A * B + 1) + 6 * A * B :=
           by
-        ring
+        iring
       have e3 : (a.num * B - b.num * A) * (6 * A * B + 1) =
-          a.num * B * (6 * A * B + 1) - b.num * A * (6 * A * B + 1) := by ring
+          a.num * B * (6 * A * B + 1) - b.num * A * (6 * A * B + 1) := by iring
       rw [e1, e2] at hj; rw [e3]; omega
     have hmul : 6 * A * B + 1 ≤ (a.num * B - b.num * A) * (6 * A * B + 1) := by
       have := Int.mul_le_mul_of_nonneg_right hD (show (0 : Int) ≤ 6 * A * B + 1 by omega)
@@ -296,7 +297,7 @@ theorem le_of_forall_le_add_frac {a b : Q} (h : ∀ j, Le a (b + frac 6 j)) : Le
 /-- `a − e = ((a − b) + (b − c)) + ((c − d) + (d − e))`. -/
 theorem telescope (a b c d e : Q) :
     Eqv (a - e) (((a - b) + (b - c)) + ((c - d) + (d - e))) := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- The bookkeeping in Bishop's transitivity argument: `2/(n+1) + 6/(j+1)`. -/
 theorem six_bound (n j : Nat) :
@@ -304,7 +305,7 @@ theorem six_bound (n j : Nat) :
       ((invSucc j + invSucc j) + (invSucc j + invSucc n))) (invSucc n + invSucc n + frac 6 j) := by
   unfold Eqv; simp only [add_num, add_den]
   simp only [invSucc, frac, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 /-! ## Lemmas for multiplication of reals -/
 
@@ -317,7 +318,7 @@ theorem abs_mul (a b : Q) : Eqv (abs (a * b)) (abs a * abs b) := by
 /-- `ab − cd = a(b − d) + d(a − c)`. -/
 theorem mul_sub_mul (a b c d : Q) : Eqv (a * b - c * d) (a * (b - d) + d * (a - c)) := by
   unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    Int.natCast_mul]; ring
+    Int.natCast_mul]; iring
 
 theorem num_nonneg_of_le {a : Q} (h : Le 0 a) : 0 ≤ a.num := by
   have h1 : (0 : Int) * a.den ≤ a.num * 1 := h
@@ -335,23 +336,23 @@ theorem mul_le_mul {a b c d : Q} (ha : Le 0 a) (hab : Le a b) (hc : Le 0 c) (hcd
     exact Int.nonneg_of_mul_nonneg_left h2 a.den_pos_int
   have hdb := b.den_pos_int; have hdd := d.den_pos_int; have hda := a.den_pos_int
   have hdc := c.den_pos_int
-  calc a.num * c.num * (b.den * d.den) = (a.num * b.den) * (c.num * d.den) := by ring
+  calc a.num * c.num * (b.den * d.den) = (a.num * b.den) * (c.num * d.den) := by iring
     _ ≤ (b.num * a.den) * (c.num * d.den) :=
         Int.mul_le_mul_of_nonneg_right hab (Int.mul_nonneg hc' (Int.le_of_lt hdd))
     _ ≤ (b.num * a.den) * (d.num * c.den) :=
         Int.mul_le_mul_of_nonneg_left hcd (Int.mul_nonneg hb' (Int.le_of_lt hda))
-    _ = b.num * d.num * (a.den * c.den) := by ring
+    _ = b.num * d.num * (a.den * c.den) := by iring
 
 theorem le_add_of_nonneg_right {a b : Q} (hb : Le 0 b) : Le a (a + b) := by
   unfold Le
   simp only [add_num, add_den, Int.natCast_mul]
   have hb' := num_nonneg_of_le hb
   have hda := a.den_pos_int
-  calc a.num * (a.den * b.den) = a.num * b.den * a.den := by ring
+  calc a.num * (a.den * b.den) = a.num * b.den * a.den := by iring
     _ ≤ a.num * b.den * a.den + b.num * a.den * a.den :=
         Int.le_add_of_nonneg_right (Int.mul_nonneg (Int.mul_nonneg hb' (Int.le_of_lt hda))
           (Int.le_of_lt hda))
-    _ = (a.num * b.den + b.num * a.den) * a.den := by ring
+    _ = (a.num * b.den + b.num * a.den) * a.den := by iring
 
 /-- `|a| ≤ ⌊|a|⌋ + 1`. -/
 theorem abs_le_floor_succ (a : Q) : Le (abs a) (ofInt ((a.num.natAbs / a.den + 1 : Nat) : Int)) :=
@@ -366,14 +367,14 @@ theorem invSucc_le_one (n : Nat) : Le (invSucc n) 1 := by
   unfold Le; change (1 : Int) * 1 ≤ 1 * ((n + 1 : Nat) : Int); push_cast; omega
 
 theorem ofInt_add (p q : Int) : Eqv (ofInt p + ofInt q) (ofInt (p + q)) := by
-  unfold Eqv; change (p * 1 + q * 1) * 1 = (p + q) * (1 * 1 : Nat); push_cast; ring
+  unfold Eqv; change (p * 1 + q * 1) * 1 = (p + q) * (1 * 1 : Nat); push_cast; iring
 
 theorem ofInt_le {p q : Int} (h : p ≤ q) : Le (ofInt p) (ofInt q) := by
   unfold Le; change p * 1 ≤ q * 1; rw [Int.mul_one, Int.mul_one]; exact h
 
 /-- `a = b + (a − b)`. -/
 theorem eq_add_sub (a b : Q) : Eqv a (b + (a - b)) := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- The bookkeeping for multiplication of reals: at index `2B(m+1) − 1` the error `1/(2B(m+1))`
   times the bound `B`, twice, is `1/(m+1)`. -/
@@ -396,7 +397,7 @@ theorem mul_bound_arith (B m n : Nat) (hB : 1 ≤ B) :
       (((1 * ((2 * B * m + 2 * B - 1 + 1) * (2 * B * n + 2 * B - 1 + 1))) *
         (1 * ((2 * B * m + 2 * B - 1 + 1) * (2 * B * n + 2 * B - 1 + 1))) : Nat) : Int)
   rw [em, en]
-  push_cast; ring
+  push_cast; iring
 
 /-- `1/(n+1)` is antitone in `n`. -/
 theorem invSucc_anti {i j : Nat} (h : i ≤ j) : Le (invSucc j) (invSucc i) := by
@@ -405,11 +406,11 @@ theorem invSucc_anti {i j : Nat} (h : i ≤ j) : Le (invSucc j) (invSucc i) := b
 
 /-- `a − c = (a − b) + (b − c)`. -/
 theorem sub_split (a b c : Q) : Eqv (a - c) ((a - b) + (b - c)) := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- `a − d = (a − b) + ((b − c) + (c − d))`. -/
 theorem sub_split3 (a b c d : Q) : Eqv (a - d) ((a - b) + ((b - c) + (c - d))) := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 theorem le_add_of_nonneg_left {a b : Q} (ha : Le 0 a) : Le b (a + b) :=
   le_of_le_of_eqv (le_add_of_nonneg_right ha) (add_comm b a)
@@ -427,7 +428,7 @@ theorem lim_bound_eqv (m n r : Nat) :
       ((invSucc m + invSucc n) + frac 4 r) := by
   unfold Eqv; simp only [add_num, add_den]
   simp only [invSucc, frac, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 theorem lim_bound (m n r : Nat) :
     Le ((invSucc (2 * m + 1) + invSucc r) +
@@ -445,7 +446,7 @@ theorem lim_spec_bound_eqv (k n r : Nat) :
       ((invSucc k + (invSucc n + invSucc n)) + frac 4 r) := by
   unfold Eqv; simp only [add_num, add_den]
   simp only [invSucc, frac, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 theorem lim_spec_bound (k n r : Nat) :
     Le ((invSucc n + invSucc r) +
@@ -467,19 +468,19 @@ theorem abs_sub_le_of {a b c : Q} (h₁ : Le a (b + c)) (h₂ : Le b (a + c)) : 
   have u₁ : (a.num * b.den + -b.num * a.den) * c.den ≤ c.num * (a.den * b.den) := by
     apply Int.le_of_mul_le_mul_right _ ha
     have e1 : (a.num * b.den + -b.num * a.den) * c.den * a.den =
-        a.num * (b.den * c.den) * a.den - b.num * c.den * a.den * a.den := by ring
-    have e2 : c.num * (a.den * b.den) * a.den = c.num * b.den * a.den * a.den := by ring
+        a.num * (b.den * c.den) * a.den - b.num * c.den * a.den * a.den := by iring
+    have e2 : c.num * (a.den * b.den) * a.den = c.num * b.den * a.den * a.den := by iring
     have e3 : (b.num * c.den + c.num * b.den) * a.den * a.den =
-        b.num * c.den * a.den * a.den + c.num * b.den * a.den * a.den := by ring
+        b.num * c.den * a.den * a.den + c.num * b.den * a.den * a.den := by iring
     have := Int.mul_le_mul_of_nonneg_right h₁ (Int.le_of_lt ha)
     rw [e3] at this; rw [e1, e2]; omega
   have u₂ : -(a.num * b.den + -b.num * a.den) * c.den ≤ c.num * (a.den * b.den) := by
     apply Int.le_of_mul_le_mul_right _ hb
     have e1 : -(a.num * b.den + -b.num * a.den) * c.den * b.den =
-        b.num * (a.den * c.den) * b.den - a.num * c.den * b.den * b.den := by ring
-    have e2 : c.num * (a.den * b.den) * b.den = c.num * a.den * b.den * b.den := by ring
+        b.num * (a.den * c.den) * b.den - a.num * c.den * b.den * b.den := by iring
+    have e2 : c.num * (a.den * b.den) * b.den = c.num * a.den * b.den * b.den := by iring
     have e3 : (a.num * c.den + c.num * a.den) * b.den * b.den =
-        a.num * c.den * b.den * b.den + c.num * a.den * b.den * b.den := by ring
+        a.num * c.den * b.den * b.den + c.num * a.den * b.den * b.den := by iring
     have := Int.mul_le_mul_of_nonneg_right h₂ (Int.le_of_lt hb)
     rw [e3] at this; rw [e1, e2]; omega
   generalize a.num * b.den + -b.num * a.den = X at u₁ u₂ ⊢
@@ -532,7 +533,7 @@ theorem inv_sub_le {a b : Q} {c : Nat} (ha : Le (invSucc c) a) (hb : Le (invSucc
   simp only [Int.natCast_mul, Int.natCast_one, Int.one_mul, ta, tb]
   -- the two numerators are negatives of each other
   have e : (a.den : Int) * b.num + -(b.den : Int) * a.num = -(a.num * b.den + -b.num * a.den) := by
-    ring
+    iring
   rw [e, Int.natAbs_neg]
   generalize hX : ((a.num * b.den + -b.num * a.den).natAbs : Int) = X
   have hX0 : 0 ≤ X := by rw [← hX]; exact Int.natCast_nonneg _
@@ -542,12 +543,12 @@ theorem inv_sub_le {a b : Q} {c : Nat} (ha : Le (invSucc c) a) (hb : Le (invSucc
     have h1 := Int.mul_le_mul da db (Int.natCast_nonneg _) (Int.mul_nonneg (Int.natCast_nonneg _)
         (by omega))
     have e2 : ((c + 1 : Nat) : Int) * a.num * (((c + 1 : Nat) : Int) * b.num) =
-        ((c + 1 : Nat) : Int) * ((c + 1 : Nat) : Int) * (a.num * b.num) := by ring
+        ((c + 1 : Nat) : Int) * ((c + 1 : Nat) : Int) * (a.num * b.num) := by iring
     rw [e2] at h1; exact h1
   calc X * ((a.den : Int) * b.den) ≤
         X * (((c + 1 : Nat) : Int) * ((c + 1 : Nat) : Int) * (a.num * b.num)) :=
         Int.mul_le_mul_of_nonneg_left hab hX0
-    _ = ((c + 1 : Nat) : Int) * ((c + 1 : Nat) : Int) * X * (a.num * b.num) := by ring
+    _ = ((c + 1 : Nat) : Int) * ((c + 1 : Nat) : Int) * X * (a.num * b.num) := by iring
 
 /-- `S · 1/(p+1) ≤ 1/(m+1)` when `S (m+1) ≤ p + 1`. -/
 theorem ofInt_mul_invSucc_le {S p m : Nat} (h : S * (m + 1) ≤ p + 1) :
@@ -568,7 +569,7 @@ theorem crit_bound_eqv (n j : Nat) :
       ((invSucc n + invSucc n) + frac 3 j) := by
   unfold Eqv; simp only [add_num, add_den]
   simp only [invSucc, frac, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 /-- `a · (1/b) − 1 = (a − b) · (1/b)`. -/
 theorem mul_inv_sub_one (a b : Q) (h : 0 < b.num) : Eqv (a * inv b h - 1) ((a - b) * inv b h) := by
@@ -578,7 +579,7 @@ theorem mul_inv_sub_one (a b : Q) (h : 0 < b.num) : Eqv (a * inv b h - 1) ((a - 
       (((a.den * b.den) * b.num.toNat : Nat) : Int) =
     ((a.num * b.den + -b.num * a.den) * b.den) * (((a.den * b.num.toNat) * 1 : Nat) : Int)
   simp only [Int.natCast_mul, Int.natCast_one, t]
-  ring
+  iring
 
 /-- `|1/b| ≤ c + 1` when `b ≥ 1/(c+1)`. -/
 theorem abs_inv_le {b : Q} {c : Nat} (hb : Le (invSucc c) b) :
@@ -602,14 +603,14 @@ theorem two_err_le {a q c j : Nat} (haq : a ≤ q) (h : 2 * (c + 1) * (j + 1) �
   change (1 * ((a + 1 : Nat) : Int) + 1 * ((a + 1 : Nat) : Int)) * ((c + 1 : Nat) : Int) *
       ((j + 1 : Nat) : Int) ≤ 1 * ((((a + 1) * (a + 1)) * 1 : Nat) : Int)
   have h' := Int.ofNat_le.2 h
-  simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] at h' ⊢
+  simp only [Int.natCast_mul, Int.natCast_add, Int.cast_ofNat_Int] at h' ⊢
   generalize hA : (a : Int) + 1 = A at h' ⊢
   have hA0 : 0 ≤ A := by omega
   calc (1 * A + 1 * A) * ((c : Int) + 1) * ((j : Int) + 1) = A * (2 * ((c : Int) + 1) * ((j : Int)
       + 1)) := by
-        ring
+        iring
     _ ≤ A * A := Int.mul_le_mul_of_nonneg_left h' hA0
-    _ = 1 * (A * A * 1) := by ring
+    _ = 1 * (A * A * 1) := by iring
 
 /-- `|a − b| ≤ e` gives `a ≤ b + e`. -/
 theorem le_add_of_abs_sub_le {a b e : Q} (h : Le (abs (a - b)) e) : Le a (b + e) := by
@@ -626,10 +627,10 @@ theorem le_add_of_abs_sub_le {a b e : Q} (h : Le (abs (a - b)) e) : Le a (b + e)
   -- `(a.num·b.den − b.num·a.den)·e.den ≤ e.num·a.den·b.den`, multiply by `b.den`
   have s3 := Int.mul_le_mul_of_nonneg_right s2 (Int.le_of_lt hb)
   have e1 : (a.num * b.den + -b.num * a.den) * e.den * b.den =
-      a.num * (b.den * e.den) * b.den - b.num * e.den * a.den * b.den := by ring
-  have e2 : e.num * (a.den * b.den) * b.den = e.num * b.den * a.den * b.den := by ring
+      a.num * (b.den * e.den) * b.den - b.num * e.den * a.den * b.den := by iring
+  have e2 : e.num * (a.den * b.den) * b.den = e.num * b.den * a.den * b.den := by iring
   have e3 : (b.num * e.den + e.num * b.den) * a.den * b.den =
-      b.num * e.den * a.den * b.den + e.num * b.den * a.den * b.den := by ring
+      b.num * e.den * a.den * b.den + e.num * b.den * a.den * b.den := by iring
   rw [e1, e2] at s3
   apply Int.le_of_mul_le_mul_right _ hb
   rw [e3]; omega
@@ -641,9 +642,9 @@ theorem le_of_add_le_add_right {u b w : Q} (h : Le (u + w) (b + w)) : Le u b := 
   have hw := w.den_pos_int
   apply Int.le_of_mul_le_mul_right _ (Int.mul_pos hw hw)
   have e1 : (u.num * w.den + w.num * u.den) * (b.den * w.den) =
-      u.num * b.den * (w.den * w.den) + w.num * u.den * b.den * w.den := by ring
+      u.num * b.den * (w.den * w.den) + w.num * u.den * b.den * w.den := by iring
   have e2 : (b.num * w.den + w.num * b.den) * (u.den * w.den) =
-      b.num * u.den * (w.den * w.den) + w.num * u.den * b.den * w.den := by ring
+      b.num * u.den * (w.den * w.den) + w.num * u.den * b.den * w.den := by iring
   rw [e1, e2] at h; omega
 
 /-! ## Strict order -/
@@ -655,20 +656,20 @@ theorem le_of_lt {a b : Q} (h : Lt a b) : Le a b := Int.le_of_lt h
 theorem lt_of_le_of_lt {a b c : Q} (h₁ : Le a b) (h₂ : Lt b c) : Lt a c := by
   unfold Le Lt at *
   apply Int.lt_of_mul_lt_mul_right _ (Int.le_of_lt b.den_pos_int)
-  calc a.num * c.den * b.den = (a.num * b.den) * c.den := by ring
+  calc a.num * c.den * b.den = (a.num * b.den) * c.den := by iring
     _ ≤ (b.num * a.den) * c.den := Int.mul_le_mul_of_nonneg_right h₁ (Int.le_of_lt c.den_pos_int)
-    _ = (b.num * c.den) * a.den := by ring
+    _ = (b.num * c.den) * a.den := by iring
     _ < (c.num * b.den) * a.den := Int.mul_lt_mul_of_pos_right h₂ a.den_pos_int
-    _ = c.num * a.den * b.den := by ring
+    _ = c.num * a.den * b.den := by iring
 
 theorem lt_of_lt_of_le {a b c : Q} (h₁ : Lt a b) (h₂ : Le b c) : Lt a c := by
   unfold Le Lt at *
   apply Int.lt_of_mul_lt_mul_right _ (Int.le_of_lt b.den_pos_int)
-  calc a.num * c.den * b.den = (a.num * b.den) * c.den := by ring
+  calc a.num * c.den * b.den = (a.num * b.den) * c.den := by iring
     _ < (b.num * a.den) * c.den := Int.mul_lt_mul_of_pos_right h₁ c.den_pos_int
-    _ = (b.num * c.den) * a.den := by ring
+    _ = (b.num * c.den) * a.den := by iring
     _ ≤ (c.num * b.den) * a.den := Int.mul_le_mul_of_nonneg_right h₂ (Int.le_of_lt a.den_pos_int)
-    _ = c.num * a.den * b.den := by ring
+    _ = c.num * a.den * b.den := by iring
 
 theorem not_lt_of_le {a b : Q} (h : Le a b) : ¬ Lt b a := fun h' => by
   unfold Le Lt at *; omega
@@ -682,24 +683,24 @@ theorem add_lt_add_of_lt_of_le {a b c d : Q} (h₁ : Lt a b) (h₂ : Le c d) : L
   have e₁ := Int.mul_lt_mul_of_pos_right h₁ (Int.mul_pos hc hd)
   have e₂ := Int.mul_le_mul_of_nonneg_right h₂ (Int.le_of_lt (Int.mul_pos ha hb))
   calc (a.num * c.den + c.num * a.den) * (b.den * d.den)
-      = a.num * b.den * (c.den * d.den) + c.num * d.den * (a.den * b.den) := by ring
+      = a.num * b.den * (c.den * d.den) + c.num * d.den * (a.den * b.den) := by iring
     _ < b.num * a.den * (c.den * d.den) + d.num * c.den * (a.den * b.den) :=
         Int.add_lt_add_of_lt_of_le e₁ e₂
-    _ = (b.num * d.den + d.num * b.den) * (a.den * c.den) := by ring
+    _ = (b.num * d.den + d.num * b.den) * (a.den * c.den) := by iring
 
 /-- `2/(n+1) > 1/(n+1)`, as `1/(n+1) < 0 + 2/(n+1)` style facts follow from this. -/
 theorem invSucc_lt_double (n : Nat) : Lt (invSucc n) (invSucc n + invSucc n) := by
   unfold Lt; simp only [add_num, add_den]
   change (1 : Int) * (((n + 1) * (n + 1) : Nat) : Int) <
     (1 * ((n + 1 : Nat) : Int) + 1 * ((n + 1 : Nat) : Int)) * ((n + 1 : Nat) : Int)
-  simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one]
+  simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one]
   generalize hN : (n : Int) + 1 = N
   have : 0 < N := by omega
   have h2 : N * N < (N + N) * N := by
     have := Int.mul_lt_mul_of_pos_right (show N < N + N by omega) this; exact this
   calc 1 * (N * N) = N * N := Int.one_mul _
     _ < (N + N) * N := h2
-    _ = (1 * N + 1 * N) * N := by ring
+    _ = (1 * N + 1 * N) * N := by iring
 
 /-! ## Lemmas for cotransitivity -/
 
@@ -713,9 +714,9 @@ theorem lt_of_add_lt_add_right {u b w : Q} (h : Lt (u + w) (b + w)) : Lt u b := 
   have hw := w.den_pos_int
   apply Int.lt_of_mul_lt_mul_right _ (Int.le_of_lt (Int.mul_pos hw hw))
   have e1 : (u.num * w.den + w.num * u.den) * (b.den * w.den) =
-      u.num * b.den * (w.den * w.den) + w.num * u.den * b.den * w.den := by ring
+      u.num * b.den * (w.den * w.den) + w.num * u.den * b.den * w.den := by iring
   have e2 : (b.num * w.den + w.num * b.den) * (u.den * w.den) =
-      b.num * u.den * (w.den * w.den) + w.num * u.den * b.den * w.den := by ring
+      b.num * u.den * (w.den * w.den) + w.num * u.den * b.den * w.den := by iring
   rw [e1, e2] at h; omega
 
 /-- Halving: `a + a < b + b` gives `a < b`. -/
@@ -726,9 +727,9 @@ theorem lt_of_double_lt {a b : Q} (h : Lt (a + a) (b + b)) : Lt a b := by
   apply Int.lt_of_mul_lt_mul_right _
     (Int.le_of_lt (Int.mul_pos (Int.mul_pos ha hb) (by decide : (0:Int) < 2)))
   have e1 : (a.num * a.den + a.num * a.den) * (b.den * b.den) =
-      a.num * b.den * (a.den * b.den * 2) := by ring
+      a.num * b.den * (a.den * b.den * 2) := by iring
   have e2 : (b.num * b.den + b.num * b.den) * (a.den * a.den) =
-      b.num * a.den * (a.den * b.den * 2) := by ring
+      b.num * a.den * (a.den * b.den * 2) := by iring
   rw [e1, e2] at h; exact h
 
 /-- The gap: if `W < Y` then `W + 6/(m+1) < Y` for `m = 6 · W.den · Y.den`. -/
@@ -737,7 +738,7 @@ theorem gap_frac {W Y : Q} (h : Lt W Y) : Lt (W + frac 6 (6 * W.den * Y.den)) Y 
   simp only [add_num, add_den]
   change (W.num * ((6 * W.den * Y.den + 1 : Nat) : Int) + 6 * (W.den : Int)) * (Y.den : Int) <
     Y.num * ((W.den * (6 * W.den * Y.den + 1) : Nat) : Int)
-  simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat]
+  simp only [Int.natCast_mul, Int.natCast_add, Int.cast_ofNat_Int]
   generalize hA : (W.den : Int) = A at h ⊢
   generalize hB : (Y.den : Int) = B at h ⊢
   have hA0 : 0 ≤ A := by rw [← hA]; exact Int.natCast_nonneg _
@@ -748,10 +749,10 @@ theorem gap_frac {W Y : Q} (h : Lt W Y) : Lt (W + frac 6 (6 * W.den * Y.den)) Y 
   have hmul := Int.mul_le_mul_of_nonneg_right hD (show (0 : Int) ≤ 6 * A * B + 1 by omega)
   rw [Int.one_mul] at hmul
   have e1 : (W.num * (6 * A * B + 1) + 6 * A) * B =
-      W.num * B * (6 * A * B + 1) + 6 * A * B := by ring
-  have e2 : Y.num * (A * (6 * A * B + 1)) = Y.num * A * (6 * A * B + 1) := by ring
+      W.num * B * (6 * A * B + 1) + 6 * A * B := by iring
+  have e2 : Y.num * (A * (6 * A * B + 1)) = Y.num * A * (6 * A * B + 1) := by iring
   have e3 : (Y.num * A - W.num * B) * (6 * A * B + 1) =
-      Y.num * A * (6 * A * B + 1) - W.num * B * (6 * A * B + 1) := by ring
+      Y.num * A * (6 * A * B + 1) - W.num * B * (6 * A * B + 1) := by iring
   rw [e1, e2]; rw [e3] at hmul; omega
 
 end Q

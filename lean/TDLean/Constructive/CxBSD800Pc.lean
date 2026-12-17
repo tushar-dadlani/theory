@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSDTh8
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -198,7 +199,7 @@ theorem fold_Gw {K j : Nat} (h : BZD (latGw w y) K j) :
   bzs_even1 _ fun m => by
     show Eqv (ofZ (w (2 * Int.negSucc m + 1)) * gq y ((2 * Int.negSucc m + 1) * (2 * Int.negSucc m + 1))) _
     rw [negSucc_odd, hw]
-    exact mul_respects (eqv_refl _) (gq_congr y (by ring))
+    exact mul_respects (eqv_refl _) (gq_congr y (by iring))
 
 include hw in
 theorem fold_Hw {K j : Nat} (h : BZD (latHw w y) K j) :
@@ -207,8 +208,8 @@ theorem fold_Hw {K j : Nat} (h : BZD (latHw w y) K j) :
     show Eqv (ofZ (w (2 * Int.negSucc m + 1)) * (ofZ (bsgn (Int.negSucc m) * (2 * Int.negSucc m + 1)) *
       gq y ((2 * Int.negSucc m + 1) * (2 * Int.negSucc m + 1)))) _
     rw [negSucc_odd, hw, bsgn_negSucc,
-      show -bsgn (m : Int) * -(2 * (m : Int) + 1) = bsgn (m : Int) * (2 * (m : Int) + 1) by ring]
-    exact mul_respects (eqv_refl _) (mul_respects (eqv_refl _) (gq_congr y (by ring)))
+      show -bsgn (m : Int) * -(2 * (m : Int) + 1) = bsgn (m : Int) * (2 * (m : Int) + 1) by iring]
+    exact mul_respects (eqv_refl _) (mul_respects (eqv_refl _) (gq_congr y (by iring)))
 
 include hw in
 theorem fold_Sw {K j : Nat} (h : BZD (latSw w y) K j) :
@@ -217,8 +218,8 @@ theorem fold_Sw {K j : Nat} (h : BZD (latSw w y) K j) :
     show Eqv (ofZ (w (2 * Int.negSucc m + 1)) * (ofZ (bsgn (Int.negSucc m) * (2 * Int.negSucc m + 1)) *
       gq y (2 * ((2 * Int.negSucc m + 1) * (2 * Int.negSucc m + 1))))) _
     rw [negSucc_odd, hw, bsgn_negSucc,
-      show -bsgn (m : Int) * -(2 * (m : Int) + 1) = bsgn (m : Int) * (2 * (m : Int) + 1) by ring]
-    exact mul_respects (eqv_refl _) (mul_respects (eqv_refl _) (gq_congr y (by ring)))
+      show -bsgn (m : Int) * -(2 * (m : Int) + 1) = bsgn (m : Int) * (2 * (m : Int) + 1) by iring]
+    exact mul_respects (eqv_refl _) (mul_respects (eqv_refl _) (gq_congr y (by iring)))
 
 include hw in
 theorem fold_Aw {K j K1 j1 : Nat} (h : BZD (latAw w y) K j)
@@ -227,7 +228,7 @@ theorem fold_Aw {K j K1 j1 : Nat} (h : BZD (latAw w y) K j)
   bzs_even0 _ (fun m => by
     show Eqv (ofZ (w (Int.negSucc m)) * (ofZ (bsgn (Int.negSucc m)) * gq y (8 * (Int.negSucc m * Int.negSucc m)))) _
     rw [show Int.negSucc m = -(((m + 1 : Nat) : Int)) by omega, hw, bsg_neg]
-    exact mul_respects (eqv_refl _) (mul_respects (eqv_refl _) (gq_congr y (by ring)))) h1
+    exact mul_respects (eqv_refl _) (mul_respects (eqv_refl _) (gq_congr y (by iring)))) h1
 
 end Fold
 

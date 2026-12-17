@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPsiReal
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -39,17 +40,17 @@ theorem dbq {t : Nat → Q} (K : Nat) (h0 : ∀ k, Q.Le 0 (t k)) (h : ∀ k, Q.L
 theorem psq_db (k : Nat) : Q.Le (sqS.t k) (mq 3 * (invSucc k * invSucc k)) := by
   show Q.Le (sqT k) _
   unfold Q.Le; simp only [sqT, mul_num, mul_den, mq, ofInt, invSucc]
-  apply le_of_sub_eq_nat (9 * k * k + 9 * k); push_cast; ring
+  apply le_of_sub_eq_nat (9 * k * k + 9 * k); push_cast; iring
 
 theorem h2_db (k : Nat) : Q.Le ((hqS 2).t k) (mq 256 * (invSucc k * invSucc k)) := by
   show Q.Le (hqT 2 k) _
   unfold Q.Le; simp only [hqT, mul_num, mul_den, mq, ofInt, invSucc]
-  apply le_of_sub_eq_nat (256 * (256 * k * k * k * k + 256 * k * k * k + 95 * k * k + 14 * k)); push_cast; ring
+  apply le_of_sub_eq_nat (256 * (256 * k * k * k * k + 256 * k * k * k + 95 * k * k + 14 * k)); push_cast; iring
 
 theorem h1_db (k : Nat) : Q.Le ((hqS 1).t k) (mq 64 * (invSucc k * invSucc k)) := by
   show Q.Le (hqT 1 k) _
   unfold Q.Le; simp only [hqT, mul_num, mul_den, mq, ofInt, invSucc]
-  apply le_of_sub_eq_nat (64 * (64 * k * k * k + 47 * k * k + 10 * k)); push_cast; ring
+  apply le_of_sub_eq_nat (64 * (64 * k * k * k + 47 * k * k + 10 * k)); push_cast; iring
 
 theorem db1 : DBound wf1 3 0 := dbq 3 sqS.nonneg psq_db
 theorem db2 : DBound wf2 256 0 := dbq 256 (hqS 2).nonneg h2_db

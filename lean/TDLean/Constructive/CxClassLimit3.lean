@@ -20,6 +20,7 @@
 import TDLean.Constructive.CxClassLimit2
 import TDLean.Constructive.CxRSGam
 import TDLean.Constructive.CxFE3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -46,7 +47,7 @@ theorem in_alg (A B : Nat) (ba bm r : R) (hba : R.Le ba (R.ofQ 1)) (hba0 : R.Le 
       (.mul (.mul (.mul (.const (mq A)) (.const (mq B))) (.var 0)) (.var 1)))
     (e2 := .mul (.mul (.const (mq (2 * A * B))) (.var 0)) (.var 1)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; generalize v 1 = z; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 section HB
 
@@ -87,7 +88,7 @@ theorem tin_alg (A B : Nat) (ba r bm : R) :
     (e2 := .mul (.mul (.mul (.mul (.const (mq 2)) (.mul (.const (mq A)) (.var 0))) (.const (mq B))) (.var 1)) (.var 2))
     fun v => by
       simp only [RE.ev]; generalize v 0 = x; generalize v 1 = z; generalize v 2 = w; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem tout_alg (A B : Nat) (ba r : R) :
     R.Eqv ((((R.ofQ (mq 2) * (R.ofQ (mq A) * ba)) * R.ofQ (mq B)) * r) * R.ofQ (mq (0 + 2)))
@@ -97,7 +98,7 @@ theorem tout_alg (A B : Nat) (ba r : R) :
       (.const (mq (0 + 2))))
     (e2 := .mul (.mul (.const (mq (4 * A * B))) (.var 0)) (.var 1)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; generalize v 1 = z; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 include hφ in
 /-- `‖Σ_b φ a b u‖ ≤ 4AB (|a|′+1)^{−2} (n+1)^{−2}`. -/
@@ -119,7 +120,7 @@ theorem tsq_alg (K : Nat) (bm r : R) :
   RE.eqv [bm, r] (e1 := .add (.mul (.mul (.const (mq K)) (.var 0)) (.var 1)) (.mul (.mul (.const (mq K)) (.var 0)) (.var 1)))
     (e2 := .mul (.mul (.const (mq (2 * K))) (.var 0)) (.var 1)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; generalize v 1 = z; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 include hφ in
 theorem hb_tpb_out : TPB (hbOut φ (hb_tpb_in hφ)) (2 * (4 * A * B)) 0 := fun m n u hu =>
@@ -140,7 +141,7 @@ theorem hb_rdecay (a b : Int) : RDecay (φ a b) (A * B) := fun n u hu =>
         (e2 := .const (mq (A * B))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt
           simp only [mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-          push_cast; ring))))
+          push_cast; iring))))
     (R.rpow_nonneg _ _))
 
 include hφ in
@@ -155,7 +156,7 @@ theorem hb_int_dom (a b : Int) :
     (e1 := .mul (.mul (.mul (.const (mq A)) (.var 0)) (.mul (.const (mq B)) (.var 1))) (.const (mq 4)))
     (e2 := .mul (.mul (.const (mq (4 * A))) (.var 0)) (.mul (.const (mq B)) (.var 1))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; generalize v 1 = z; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 include hU hφ in
 /-- The inner interchange: `∫_0^∞ Σ_b φ a b = Σ_b ∫_0^∞ φ a b`. -/

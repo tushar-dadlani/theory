@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxThreeCircles
 import TDLean.Constructive.CxLogChain
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -46,10 +47,10 @@ theorem re_add_logs {u v w X C C' : Cx} (a : Apart0 C) (a' : Apart0 C')
   exact R.eqv_trans (RE.eqv [w.re + v.re] (e1 := .var 0) (e2 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0)))
     fun v => by
       simp only [RE.ev]; generalize v 0 = y
-      unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring) (R.eqv_trans (R.mul_respects (R.eqv_refl _) r1) (RE.eqv [u.re]
+      unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)) (R.eqv_trans (R.mul_respects (R.eqv_refl _) r1) (RE.eqv [u.re]
       (e1 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0))) (e2 := .var 0) fun v => by
         simp only [RE.ev]; generalize v 0 = y
-        unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))
+        unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)))
 
 namespace LogHyp
 

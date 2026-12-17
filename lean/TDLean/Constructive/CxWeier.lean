@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxEMHolo
 import TDLean.Constructive.CxPolyLow
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -88,7 +89,7 @@ theorem uc_of_approx {D : Cx → Prop} {F : Cx → Cx} {Fn : Nat → Cx → Cx} 
     (R.le_trans (R.add_le_add (R.le_trans (norm_add_le _ _) (R.add_le_add a1 a2)) a3') (R.le_of_eqv ?_)))
   exact RE.eqv [] (e1 := .add (.add (.const (invSucc (3 * k + 2))) (.const (invSucc (3 * k + 2))))
     (.const (invSucc (3 * k + 2)))) (e2 := .const (invSucc k)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
 
 /-- The integrand of the Cauchy formula. -/
 abbrev cifI (F : Cx → Cx) (z0 : Cx) (m : Nat) (z : Cx) (hz : R.Le (norm (z + -z0)) (R.ofQ (invSucc (2 * m + 1))))
@@ -144,8 +145,8 @@ theorem cif_limit {F : Cx → Cx} {Fn : Nat → Cx → Cx} {z0 : Cx} {m : Nat}
   have hq : Q.Le (invSucc K * mq (2 * (2 * m + 1 + 1)) * mq (16 * 1) +
       invSucc K * mq (2 * (2 * m + 1 + 1)) * mq (16 * 1) + mq 8 * invSucc K) (ofInt ((1 : Nat) : Int) * invSucc k) := by
     refine Q.le_trans (Q.le_of_eqv ?_) (Q.le_trans (ofInt_mul_invSucc_le hS) (Q.le_of_eqv ?_))
-    · unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
-    · unfold Q.Eqv invSucc ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    · unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
+    · unfold Q.Eqv invSucc ofInt; simp only [mul_num, mul_den]; push_cast; iring
   refine R.le_of_eqv_of_le (norm_respects (wr_split _ _ _ _)) (R.le_trans (norm_add_le _ _) (R.le_trans
     (R.add_le_add h1 h2) (R.le_trans (R.le_of_eqv R.ofQ_add) (R.le_trans (R.ofQ_le hq) (R.le_of_eqv ?_)))))
   exact RE.eqv [] (e1 := .const (ofInt ((1 : Nat) : Int) * invSucc k))

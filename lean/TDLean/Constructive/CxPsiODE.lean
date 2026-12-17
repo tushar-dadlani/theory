@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxEtaDM
 import TDLean.Constructive.CxPsiSer
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -107,7 +108,7 @@ theorem psi_G_identity {σ0 : R} {C : Nat} (hM : CBnd cψ σ0 C) (h0 : R.Le (R.o
   rw [rr_end2 hd (cId2 m) (Nat.le_refl _)]
   have e1 : R.Eqv (R.ofQ (x + 0)) (R.ofQ x) := R.ofQ_eqv (by
     unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring)
+      show (0 : Q).den = 1 from rfl]; push_cast; iring)
   exact R.le_trans (R.add_le_add (R.le_of_eqv_of_le (R.abs_respects (R.add_respects (R.eqv_refl _)
     (R.neg_respects e1))) ex) ey) (R.le_trans (R.le_of_eqv (R.eqv_symm (ofQ_add' _ _))) (R.ofQ_le (cδq m)))
 

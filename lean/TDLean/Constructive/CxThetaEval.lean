@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXiEval
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -114,7 +115,7 @@ theorem lo_enc {P co : R} {PL PU cL : Q} (p1 : R.Le (R.ofQ PL) P) (p2 : R.Le P (
       refine R.le_trans (R.le_of_eqv (RE.eqv [P] (e1 := .const (PU * cL))
         (e2 := .add (.mul (.var 0) (.const cL)) (.neg (.mul (.add (.const PU) (.neg (.var 0))) (.neg (.const cL)))))
         fun v => by simp only [RE.ev]; generalize v 0 = y; generalize PU = a; generalize cL = b
-                    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring))
+                    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring))
         (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg hd)) (R.le_of_eqv (RE.eqv [P * R.ofQ cL]
           (e1 := .add (.var 0) (.neg (.const 0))) (e2 := .var 0) fun v => by qr2)))
     exact R.le_trans hA (R.mul_le_mul_left' hP0 k1)

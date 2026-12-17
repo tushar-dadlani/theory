@@ -30,7 +30,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.decay_sc2
 
-/-- info: 'TDLean.Constructive.Cx.rE' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.rE' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.rE
 
@@ -74,11 +74,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.lnat_ge_of
 
-/-- info: 'TDLean.Constructive.Cx.sgn_pos' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.sgn_pos' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.sgn_pos
 
-/-- info: 'TDLean.Constructive.Cx.sgn_neg' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.sgn_neg' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.sgn_neg
 

@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHurHolo
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -232,9 +233,9 @@ theorem gsq_db {m' : Nat} {σ y0 : Q} {s : Cx} (h1 : R.Le (R.abs (s.re + -R.ofQ 
     (e2 := .const (glh m' + glh m')) fun _ => Q.eqv_refl _)) (R.ofQ_le (by
       unfold glh q15 rho Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
       have e1 : (1 * (5 * (16 * (m' : Int) + 15 + 1)) + 1 * (5 * (16 * (m' : Int) + 15 + 1))) * (1 * ((m' : Int) + 1)) =
-          160 * (((m' : Int) + 1) * ((m' : Int) + 1)) := by ring
+          160 * (((m' : Int) + 1) * ((m' : Int) + 1)) := by iring
       have e2 : 4 * (5 * (16 * (m' : Int) + 15 + 1) * (5 * (16 * (m' : Int) + 15 + 1))) =
-          25600 * (((m' : Int) + 1) * ((m' : Int) + 1)) := by ring
+          25600 * (((m' : Int) + 1) * ((m' : Int) + 1)) := by iring
       rw [e1, e2]
       have h0 : (0 : Int) ≤ ((m' : Int) + 1) * ((m' : Int) + 1) := Int.mul_nonneg (by omega) (by omega)
       omega)))

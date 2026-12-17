@@ -26,6 +26,7 @@
 -/
 import TDLean.Constructive.CxLamExpl5
 import TDLean.Constructive.CxLExpl21
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -53,7 +54,7 @@ theorem kap63_one (x : R) : R.Eqv (R.ofQ (invSucc (16 * 3 + 15) * mq (63 + 1)) *
     (R.eqv_refl _)) (RE.eqv [x] (e1 := .mul (.const 1) (.var 0)) (e2 := .var 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv
       simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-      push_cast; ring)
+      push_cast; iring)
 
 /-- **The bottom edge from two pointwise bounds** (generic): `2·H_b·(D·2(c₀+1))·|x₂ − x₁|` when `|h| ≤ H_b`,
 `|F′| ≤ D` and `|F| ≥ 1/(c₀+1)` along the bottom edge; the kernel index `c` only needs `|F| ≥ 1/(c+1)`. -/

@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxIntChain
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -55,7 +56,7 @@ theorem blk_x {K m : R → Cx} {M : Nat} {ω1 ω2 : Nat → Nat} (e : Nat)
   have hεu : R.Le (R.ofQ (hqe e) * u) (R.ofQ 1) := R.le_trans (R.mul_le_mul_left' (R.ofQ_le (hqe_nn e)) h2) hε
   have h1' := ksq_P (K u) (m u) (Pm + 1) h1 (hm u h1 h2)
   have h2' := K_le_wv e hεu (K u)
-  have eP : Pm * Pm + 2 * Pm + 1 = (Pm + 1) * (Pm + 1) := by ring
+  have eP : Pm * Pm + 2 * Pm + 1 = (Pm + 1) * (Pm + 1) := by iring
   rw [eP]
   refine R.le_trans (R.le_of_eqv ?_) (R.le_trans h1' (R.le_trans (R.mul_le_mul_nonneg h2' (mq_nn 64)) (R.le_of_eqv ?_)))
   · exact RE.eqv [R.ofQ (mq ((Pm + 1) * (Pm + 1))), ((K u * m u) * conj (K u * m u)).re, ((K u * m u) * conj (K u * m u)).im]
@@ -71,7 +72,7 @@ abbrev Pmd (N0 j : Nat) : Nat := (N0 + 1) * 2 ^ j - 1
 
 theorem Pmd_succ (N0 j : Nat) : Pmd N0 (j + 1) + 1 = 2 * (Pmd N0 j + 1) := by
   have h1 : 1 ≤ (N0 + 1) * 2 ^ j := Nat.mul_pos (Nat.succ_pos _) (Nat.two_pow_pos j)
-  have h2 : (N0 + 1) * 2 ^ (j + 1) = 2 * ((N0 + 1) * 2 ^ j) := by rw [Nat.pow_succ]; ring
+  have h2 : (N0 + 1) * 2 ^ (j + 1) = 2 * ((N0 + 1) * 2 ^ j) := by rw [Nat.pow_succ]; iring
   unfold Pmd; omega
 
 theorem Pmd_mono (N0 : Nat) {j k : Nat} (h : j ≤ k) : Pmd N0 j ≤ Pmd N0 k := by
@@ -86,7 +87,7 @@ theorem Pmd_bd {N0 J S0 M : Nat} (hS0 : Pmd N0 (J + 1) + 1 < S0) (hS0M : S0 ≤ 
 theorem hqe_mul_le (P : Nat) : Q.Le (hqe P * mq (2 * (P + 1))) 1 := by
   unfold Q.Le hqe invSucc mq ofInt
   simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast
-  exact Int.le_of_eq (by ring)
+  exact Int.le_of_eq (by iring)
 
 /-- **The positive side, dyadically**: `Re∫_0^{x_{J+1}}|Km|² ≤ H²Re∫_0^{x_0}|K|² + Σ_{j≤J}(64e/x_j²)T_j`,
   where `T_j` bounds `Re∫_0^{S₀}e^{−ε_jx/2}|K|²` with `ε_j = 1/x_j`. -/

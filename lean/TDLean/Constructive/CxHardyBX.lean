@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyPos
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -75,7 +76,7 @@ theorem y_lo {X y c : R} {qX : Nat} (hX : R.Le (R.ofQ (invSucc 3)) X) (hXQ : R.L
   have h0 : R.Le (R.ofQ 0) (c * R.ofQ (invSucc qX)) := R.mul_nonneg hc (R.ofQ_le (invSucc_nonneg _))
   refine R.le_cancel hX (R.le_trans (R.mul_le_mul_nonneg hXQ h0) (R.le_trans (R.le_of_eqv ?_) h))
   exact RE.eqv [c] (e1 := .mul (.const (mq (qX + 1))) (.mul (.var 0) (.const (invSucc qX)))) (e2 := .var 0) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem y_neg {X y η : R} (hX : R.Le (R.ofQ (invSucc 3)) X) (hη : R.Le (R.ofQ 0) η) (h : R.Le (-η) (X * y)) :
     R.Le (-(R.ofQ (mq 4) * η)) y := by

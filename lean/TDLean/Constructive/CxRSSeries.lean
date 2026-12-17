@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRSGamRot
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -80,7 +81,7 @@ theorem exp_ray_bd {v : Cx} {S : Nat} (hS : R.Le (norm v) (R.ofQ (mq S))) {φ : 
   refine R.le_trans (R.exp_mono (re_wu_le hS hu (R.ofQ_le hφ) (R.le_refl _))) (R.le_trans (R.le_of_eqv (R.exp_add _ _)) ?_)
   refine R.mul_le_mul_left' (R.exp_nonneg _) (R.le_trans (R.exp_mono (R.le_trans (R.mul_le_mul_left' hS0 (R.ofQ_le hbB))
     (R.le_of_eqv (R.eqv_symm (ofQ_mul2 _ _))))) ?_)
-  exact R.le_of_eqv_of_le (R.exp_respects (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+  exact R.le_of_eqv_of_le (R.exp_respects (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)))
     (exp_le_eB (S * Bb))
 
 /-- `e^{Su} e^{−2κ(eᵘ−1)} (Kk+1) ≤ (Kk+1) eB(A) · 6 (m+1)^{−2}` for `u ≥ m`. -/
@@ -97,7 +98,7 @@ theorem absorb_ray {S Kk : Nat} {m : Nat} {u : R} (hu : R.Le (R.ofQ (mq m)) u) :
   exact RE.eqv [r2 m] (e1 := .mul (.const (mq (Kk + 1))) (.mul (.const (mq (eB ((S + 1) * (S + 1) * (Kk + 1))))) (.mul (.const (mq 6)) (.var 0))))
     (e2 := .mul (.const (mq ((Kk + 1) * eB ((S + 1) * (S + 1) * (Kk + 1)) * 6))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize eB ((S + 1) * (S + 1) * (Kk + 1)) = E
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **The ray terms**: `‖e^{v(u+iφ)} tₙ(u+iφ)‖ ≤ KTr (n+1)^{−2} (m+1)^{−2}` for `u ≥ m`. -/
 theorem ray_term_bd {v : Cx} {S : Nat} (hS : R.Le (norm v) (R.ofQ (mq S))) {φ : Q} {Kk : Nat} (hc : CosLow φ Kk)
@@ -117,13 +118,13 @@ theorem ray_term_bd {v : Cx} {S : Nat} (hS : R.Le (norm v) (R.ofQ (mq S))) {φ :
     (e2 := .mul (.const (mq (2 * eB (S * Bb)))) (.mul (.var 2) (.mul (.var 0) (.mul (.var 1) (.const (mq (Kk + 1)))))))
     fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; generalize v 2 = c; generalize eB (S * Bb) = E
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)) ?_
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring)) ?_
   refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.mul_le_mul_left' (R.rpow_nonneg _ _) hab)) (R.le_of_eqv ?_)
   exact RE.eqv [r2 n, r2 m] (e1 := .mul (.const (mq (2 * eB (S * Bb)))) (.mul (.var 0) (.mul (.const (mq ((Kk + 1) * eB ((S + 1) * (S + 1) * (Kk + 1)) * 6))) (.var 1))))
     (e2 := .mul (.const (mq (KTr S Kk Bb))) (.mul (.var 0) (.var 1))) fun v => by
       simp only [RE.ev]; unfold KTr; generalize v 0 = a; generalize v 1 = b; generalize eB (S * Bb) = E1
       generalize eB ((S + 1) * (S + 1) * (Kk + 1)) = E2
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- `‖e^{−ivφ}‖ ≤ 2 eB(S Bb)`. -/
 theorem exp_negY_bd {v : Cx} {S : Nat} (hS : R.Le (norm v) (R.ofQ (mq S))) {φ : Q} (hφ : Q.Le 0 φ) {Bb : Nat}
@@ -137,11 +138,11 @@ theorem exp_negY_bd {v : Cx} {S : Nat} (hS : R.Le (norm v) (R.ofQ (mq S))) {φ :
   have h1 : R.Le (R.exp (-(v * cYφ φ)).re) (R.ofQ (mq (eB (S * Bb)))) := by
     refine R.le_trans (R.exp_mono hre) (R.le_trans (R.exp_mono (R.le_trans (R.mul_le_mul_left' hS0 (R.ofQ_le hbB))
       (R.le_of_eqv (R.eqv_symm (ofQ_mul2 _ _))))) ?_)
-    exact R.le_of_eqv_of_le (R.exp_respects (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+    exact R.le_of_eqv_of_le (R.exp_respects (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)))
       (exp_le_eB (S * Bb))
   have e2 : R.Eqv (R.ofQ (mq 2) * R.ofQ (mq (eB (S * Bb)))) (R.ofQ (mq (2 * eB (S * Bb)))) :=
     R.eqv_trans (R.eqv_symm (ofQ_mul2 _ _)) (R.ofQ_eqv (by
-      generalize eB (S * Bb) = E; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+      generalize eB (S * Bb) = E; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring))
   exact R.le_trans (norm_exp_le2 _) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) h1) (R.le_of_eqv e2))
 
 /-- The bound of the incomplete-gamma integrands on the ray, with the decay in `n` and in `u`. -/
@@ -158,7 +159,7 @@ theorem eE_lam_bd {v : Cx} {S : Nat} (hS : R.Le (norm v) (R.ofQ (mq S))) {φ : Q
   exact RE.eqv [r2 n * r2 m] (e1 := .mul (.const (mq (2 * eB (S * Bb)))) (.mul (.const (mq (KTr S Kk Bb))) (.var 0)))
     (e2 := .mul (.const (mq (KTe S Kk Bb))) (.var 0)) fun v => by
       simp only [RE.ev]; unfold KTe; generalize v 0 = a; generalize eB (S * Bb) = E1; generalize KTr S Kk Bb = E2
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-! ## The series of ray integrals -/
 
@@ -175,7 +176,7 @@ theorem Tser_dbound {v : Cx} {S : Nat} (hS : R.Le (norm v) (R.ofQ (mq S))) {φ :
   exact RE.eqv [r2 n] (e1 := .mul (.mul (.const (mq (KTe S Kk Bb))) (.var 0)) (.const (mq 4)))
     (e2 := .mul (.const (mq (KTe S Kk Bb * 4))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize KTe S Kk Bb = E
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **The series** `S(v) = Σₙ T_{λₙ}(v)`. -/
 def Tser (v : Cx) {S : Nat} (hS : R.Le (norm v) (R.ofQ (mq S))) {φ : Q} {Kk : Nat} (hc : CosLow φ Kk)
@@ -235,7 +236,7 @@ theorem ray_tail_bd {v : Cx} {S : Nat} (hS : R.Le (norm v) (R.ofQ (mq S))) {φ :
     (e2 := .mul (.const (mq (2 * eB (S * Bb)))) (.mul (.var 2) (.mul (.var 0) (.mul (.var 1) (.const (mq (Kk + 1)))))))
     fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; generalize v 2 = c; generalize eB (S * Bb) = E
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)) ?_
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring)) ?_
   refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg _)) hab))
     (R.le_of_eqv ?_)
   exact RE.eqv [R.ofQ (invSucc N), r2 m]
@@ -243,7 +244,7 @@ theorem ray_tail_bd {v : Cx} {S : Nat} (hS : R.Le (norm v) (R.ofQ (mq S))) {φ :
     (e2 := .mul (.mul (.const (mq (KTr S Kk Bb))) (.var 0)) (.var 1)) fun v => by
       simp only [RE.ev]; unfold KTr; generalize v 0 = a; generalize v 1 = b; generalize eB (S * Bb) = E1
       generalize eB ((S + 1) * (S + 1) * (Kk + 1)) = E2
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **`J(v) = e^{ivφ} Σₙ T_{λₙ}(v)`**: the ray integral is the series of the incomplete-gamma integrals. -/
 theorem Jrot_series {v : Cx} {S : Nat} (hS : R.Le (norm v) (R.ofQ (mq S))) {φ : Q} {Kk : Nat} (hc : CosLow φ Kk)
@@ -271,7 +272,7 @@ theorem Jrot_series {v : Cx} {S : Nat} (hS : R.Le (norm v) (R.ofQ (mq S))) {φ :
   exact RE.eqv [] (e1 := .mul (.mul (.const (mq (KTr S Kk Bb))) (.const (invSucc k))) (.const (mq 4)))
     (e2 := .const (ofInt ((KTr S Kk Bb * 4 : Nat) : Int) * invSucc k)) fun v => by
       simp only [RE.ev]; generalize KTr S Kk Bb = E; unfold Q.Eqv mq ofInt invSucc
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-! ## `Ξ` as a series of incomplete-gamma integrals -/
 

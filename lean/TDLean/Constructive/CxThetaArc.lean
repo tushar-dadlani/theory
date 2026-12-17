@@ -17,6 +17,7 @@
 -/
 import TDLean.Constructive.CxThetaCFE
 import TDLean.Constructive.CxZPtGen
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -132,7 +133,7 @@ theorem chain_zero {K : Nat} (hK : Q.Le (yK m K + mq 4 * rho m) b) :
       have e : R.Eqv (R.ofQ (yK m (k + 1) + -invSucc j) + -R.ofQ (yK m k)) (R.ofQ (invSucc (4 * m + 3) + -invSucc j)) := by
         refine R.eqv_trans (R.add_respects (R.eqv_refl _) (negq' _)) (R.eqv_trans R.ofQ_add (R.ofQ_eqv ?_))
         unfold yK; generalize invSucc (4 * m + 3) = r; generalize invSucc j = q
-        unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, Int.natCast_add]; push_cast; ring
+        unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, Int.natCast_add]; push_cast; iring
       refine R.le_of_eqv_of_le (R.abs_respects e) (R.le_of_eqv_of_le (R.abs_ofQ_eqv _) (R.ofQ_le ?_))
       have hnn : Q.Le 0 (invSucc (4 * m + 3) + -invSucc j) :=
         Q.le_of_eqv_of_le (by generalize invSucc (4 * m + 3) = r; qeq : Q.Eqv (invSucc (4 * m + 3) + -invSucc (4 * m + 3)) 0)
@@ -166,7 +167,7 @@ theorem cover_zero {K : Nat} (hK : Q.Le (yK m K + mq 4 * rho m) b) :
     have hlt := ltQ_shift (yK m k) (ltQ_margin (4 * m + 3))
     have eK : Q.Eqv (yK m k + invSucc (4 * m + 3)) (yK m (k + 1)) := by
       unfold yK; generalize invSucc (4 * m + 3) = r
-      unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_add]; push_cast; ring
+      unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_add]; push_cast; iring
     rcases hlt.cotrans y with hA | hB'
     · -- `y > k r₀` and `y ≤ (k+2) r₀`: the disc at `i(k+1) r₀`
       refine chain_zero hB hb hbB hm hK (k + 1) (Nat.le_of_succ_le hk) _ (R.le_of_eqv_of_le (norm_vert y _) ?_)
@@ -175,7 +176,7 @@ theorem cover_zero {K : Nat} (hK : Q.Le (yK m K + mq 4 * rho m) b) :
         refine R.le_trans (R.add_le_add hy1 (R.le_refl _)) (R.le_of_eqv (R.eqv_trans (R.add_respects (R.eqv_refl _) (negq' _))
           (R.eqv_trans R.ofQ_add (R.ofQ_eqv ?_))))
         unfold yK; generalize invSucc (4 * m + 3) = r
-        unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, Int.natCast_add]; push_cast; ring
+        unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, Int.natCast_add]; push_cast; iring
       · -- `(k+1) r₀ − y ≤ r₀` from `y ≥ k r₀`
         have hyk : R.Le (R.ofQ (yK m k)) y :=
           R.le_trans (R.ofQ_le (Q.le_of_le_of_eqv (Q.add_le_add (Q.le_refl _) (invSucc_nonneg _)) (Q.eqv_refl _) |>
@@ -186,7 +187,7 @@ theorem cover_zero {K : Nat} (hK : Q.Le (yK m K + mq 4 * rho m) b) :
         refine R.eqv_trans (R.neg_respects (R.eqv_trans (R.add_respects (R.eqv_refl _) (negq' _)) R.ofQ_add))
           (R.eqv_trans (negq' _) (R.ofQ_eqv ?_))
         unfold yK; generalize invSucc (4 * m + 3) = r
-        unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, Int.natCast_add]; push_cast; ring
+        unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, Int.natCast_add]; push_cast; iring
     · exact ih (Nat.le_of_succ_le hk) y hy0 (R.le_of_le_of_eqv (R.le_of_lt hB') (R.ofQ_eqv eK))
 
 

@@ -24,6 +24,7 @@ import TDLean.Constructive.CxRgtWeight
 import TDLean.Constructive.CxLogBC
 import TDLean.Constructive.CxNTLog
 import TDLean.Constructive.CxLogHolo
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -55,7 +56,7 @@ theorem R.clampLo_abs {q : Q} (hq : Q.Le q 1) {y : R} {M : Nat} (hy : R.Le (R.ab
     (R.le_of_eqv (R.abs_of_nonneg (R.ofQ_le (by decide))))) (R.le_of_eqv ?_)
   exact RE.eqv [] (e1 := .add (.add (.const (mq M)) (.const 1)) (.const 1)) (e2 := .const (mq (M + 2))) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- The Lipschitz constant of `logC c` on `|y| ≤ M`. -/
 abbrev lipC (c M : Nat) : Nat := 2 * TDLean.Constructive.dC (lgA (M + 2 + 5) c) + 1
@@ -293,23 +294,23 @@ theorem int_nonneg_of {f : R → R} {M : Nat} {ω : Nat → Nat} (hU : R.UCOn f 
     (R.integral_mono' (R.ucOn_constR (R.ofQ 0) M) hU ha hb hab h)
 
 theorem q_eqv_sub_add (a p : Q) : Q.Eqv a (a + -p + p) := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 /-- `a − p < d ⇒ a < p + d`. -/
 theorem q_lt_add {a p d : Q} (h : Q.Lt (a + -p) d) : Q.Lt a (p + d) :=
   Q.lt_of_le_of_lt (Q.le_of_eqv (q_eqv_sub_add a p)) (Q.lt_of_lt_of_le (Q.add_lt_add_of_lt_of_le h (Q.le_refl p))
-    (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den]; push_cast; ring)))
+    (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den]; push_cast; iring)))
 
 /-- `d < b − p ⇒ p + d < b`. -/
 theorem q_add_lt {b p d : Q} (h : Q.Lt d (b + -p)) : Q.Lt (p + d) b :=
-  Q.lt_of_le_of_lt (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den]; push_cast; ring))
+  Q.lt_of_le_of_lt (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den]; push_cast; iring))
     (Q.lt_of_lt_of_le (Q.add_lt_add_of_lt_of_le h (Q.le_refl p)) (Q.le_of_eqv (Q.eqv_symm (q_eqv_sub_add b p))))
 
 theorem q_pd_sub (p d : Q) : Q.Eqv (p + d + -p) d := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem q_p_sub_pd (p d : Q) : Q.Eqv (p + -(p + -d)) d := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 /-- **`∫ₐᵇ log(x − p) ≥ −1`** whenever `a − p ≥ 1/(c+1)`, for any `b ≥ a`. -/
 theorem int_lnR_ge {c M : Nat} {p a b : Q} {ω : Nat → Nat} (hU : R.UCOn (lnR c p) M ω) (hab : Q.Le a b)
@@ -345,11 +346,11 @@ theorem int_lnL_ge {c M : Nat} {p a b : Q} {ω : Nat → Nat} (hU : R.UCOn (lnL 
   · exact R.le_trans (R.ofQ_le (by decide)) (pos ha hb hab h2)
   -- split at `m = p − 1`
   have hm1 : Q.Lt a (p + -1) := qlt_congr (Q.add_lt_add_of_lt_of_le (Q.lt_of_not_le h1) (Q.le_refl (a + -1)))
-    (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, q1n, q1d]; push_cast; ring)
-    (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, q1n, q1d]; push_cast; ring)
+    (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, q1n, q1d]; push_cast; iring)
+    (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, q1n, q1d]; push_cast; iring)
   have hm2 : Q.Lt (p + -1) b := qlt_congr (Q.add_lt_add_of_lt_of_le (Q.lt_of_not_le h2) (Q.le_refl (b + -1)))
-    (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, q1n, q1d]; push_cast; ring)
-    (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, q1n, q1d]; push_cast; ring)
+    (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, q1n, q1d]; push_cast; iring)
+    (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, q1n, q1d]; push_cast; iring)
   have hmM := abs_between (Q.le_of_lt hm1) (Q.le_of_lt hm2) ha hb
   refine R.le_of_le_of_eqv ?_ (R.eqv_symm (R.integral_add hU (lnL_respects c p) ha hmM hb hm1 hm2))
   refine R.le_trans ?_ (R.add_le_add (pos ha hmM (Q.le_of_lt hm1) (Q.le_of_eqv (Q.eqv_symm (q_p_sub_pd p 1))))
@@ -368,7 +369,7 @@ theorem sub_bd {x : R} {p : Q} {M : Nat} (hx : R.Le (R.abs x) (R.ofQ (mq M))) (h
     R.Le (R.abs (x + -R.ofQ p)) (R.ofQ (mq (2 * M + 1))) :=
   R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add hx (R.le_of_eqv_of_le (R.abs_neg_eqv _) (R.abs_ofQ_le hp)))
     (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq M)) (.const (mq (M + 1)))) (e2 := .const (mq (2 * M + 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring)))
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring)))
 
 theorem sub_bd' {x : R} {p : Q} {M : Nat} (hx : R.Le (R.abs x) (R.ofQ (mq M))) (hp : Q.Le (Q.abs p) (mq (M + 1))) :
     R.Le (R.abs (R.ofQ p + -x)) (R.ofQ (mq (2 * M + 1))) :=
@@ -389,7 +390,7 @@ theorem q_shift_bd {q s : Q} {M : Nat} (hq : Q.Le (Q.abs q) (mq M)) (hs : Q.Le (
   R.ofQ_le_reflect (R.le_trans (R.le_of_eqv (R.eqv_symm (R.abs_ofQ_eqv _))) (R.le_of_eqv_of_le
     (R.abs_respects (R.eqv_symm R.ofQ_add)) (R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add (R.abs_ofQ_le hq)
       (R.abs_ofQ_le hs)) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq M)) (.const 1)) (e2 := .const (mq (M + 1)))
-        fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, q1n, q1d]; push_cast; ring))))))
+        fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, q1n, q1d]; push_cast; iring))))))
 
 theorem q_abs_le_one {s : Q} (h0 : Q.Le (-1) s) (h1 : Q.Le s 1) : Q.Le (Q.abs s) 1 :=
   R.ofQ_le_reflect (R.le_trans (R.le_of_eqv (R.eqv_symm (R.abs_ofQ_eqv _))) (R.abs_le_of_both (R.ofQ_le h1)

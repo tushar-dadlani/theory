@@ -39,15 +39,15 @@ import TDLean.Constructive.CxKnData
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.findIdx_min
 
-/-- info: 'TDLean.Constructive.Cx.chat' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.chat' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.chat
 
-/-- info: 'TDLean.Constructive.Cx.topOK' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.topOK' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.topOK
 
-/-- info: 'TDLean.Constructive.Cx.tstar' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.tstar' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tstar
 
@@ -63,7 +63,7 @@ import TDLean.Constructive.CxKnData
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.chat_nonneg
 
-/-- info: 'TDLean.Constructive.Cx.kM_pos' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.kM_pos' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.kM_pos
 
@@ -79,7 +79,7 @@ import TDLean.Constructive.CxKnData
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.R.pw_mono_exp
 
-/-- info: 'TDLean.Constructive.Cx.g0' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.g0' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.g0
 
@@ -111,11 +111,11 @@ import TDLean.Constructive.CxKnData
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tstar_min
 
-/-- info: 'TDLean.Constructive.Cx.badTop' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.badTop' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.badTop
 
-/-- info: 'TDLean.Constructive.Cx.kj0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.kj0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.kj0
 
@@ -171,7 +171,7 @@ import TDLean.Constructive.CxKnData
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ku_low
 
-/-- info: 'TDLean.Constructive.Cx.ksc' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.ksc' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ksc
 
@@ -179,7 +179,7 @@ import TDLean.Constructive.CxKnData
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ksc_spec
 
-/-- info: 'TDLean.Constructive.Cx.tstar_le' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.tstar_le' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tstar_le
 

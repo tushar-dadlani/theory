@@ -12,6 +12,7 @@
 import TDLean.Constructive.CxPolyMoment
 import TDLean.Constructive.CxDeriv2
 import TDLean.Constructive.CxIntHolo
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,9 +37,9 @@ theorem div_mq_le {K C : Nat} {X : R} (h : R.Le (R.ofQ (mq (K + 1)) * X) (R.ofQ 
   have h2 := R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg K)) h
   refine R.le_trans (R.le_of_eqv ?_) (R.le_trans h2 (R.le_of_eqv ?_))
   · exact RE.eqv [X] (e1 := .var 0) (e2 := .mul (.const (invSucc K)) (.mul (.const (mq (K + 1))) (.var 0))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring_nf
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring_nf
   · exact RE.eqv [] (e1 := .mul (.const (invSucc K)) (.const (mq C))) (e2 := .const (mq C * invSucc K)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den]; ring_nf
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den]; iring_nf
 
 section
 variable {rB : Rct} {F F' P P' : Cx → Cx} (hF : HoloR rB F F') (hP : HoloR rB P P') {m : Nat} {x : Cx}
@@ -62,10 +63,10 @@ theorem deriv_close {K : Nat} (hcl : ∀ w, DS x m w → R.Le (norm (F w + -P w)
       (fun z hz => bd_sub (hF.bF z hz) (hP.bF z hz))⟩
   have hBF : ∀ w, DB x m w → R.Le (norm (ofR (R.ofQ (mq (K + 1))) * (F w + -P w))) (R.ofQ (mq ((K + 1) * (hF.B + hP.B)))) :=
     fun w hw => R.le_trans (norm_mul_le _ _) (R.le_trans (rmul_le2 hc (bd_sub (hF.bF w (hsub w hw)) (hP.bF w (hsub w hw)))
-      (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv (R.eqv_trans (R.eqv_symm (ofQ_mul2 _ _)) (R.ofQ_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring_nf)))))
+      (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv (R.eqv_trans (R.eqv_symm (ofQ_mul2 _ _)) (R.ofQ_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring_nf)))))
   have hBF' : ∀ w, DB x m w → R.Le (norm (ofR (R.ofQ (mq (K + 1))) * (F' w + -P' w))) (R.ofQ (mq ((K + 1) * (hF.B' + hP.B')))) :=
     fun w hw => R.le_trans (norm_mul_le _ _) (R.le_trans (rmul_le2 hc (bd_sub (hF.bF' w (hsub w hw)) (hP.bF' w (hsub w hw)))
-      (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv (R.eqv_trans (R.eqv_symm (ofQ_mul2 _ _)) (R.ofQ_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring_nf)))))
+      (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv (R.eqv_trans (R.eqv_symm (ofQ_mul2 _ _)) (R.ofQ_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring_nf)))))
   have hFB : ∀ w, DS x m w → R.Le (norm (ofR (R.ofQ (mq (K + 1))) * (F w + -P w))) (R.ofQ (mq 1)) := fun w hw =>
     R.le_trans (R.le_of_eqv (norm_mq_mul K _)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (hcl w hw))
       (R.le_of_eqv (R.eqv_trans (R.eqv_symm (ofQ_mul2 _ _)) (R.ofQ_eqv (Q.eqv_trans (me_one K) (by unfold Q.Eqv mq ofInt; decide))))))

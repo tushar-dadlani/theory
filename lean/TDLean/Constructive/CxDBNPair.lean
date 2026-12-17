@@ -20,6 +20,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxJgHyp
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

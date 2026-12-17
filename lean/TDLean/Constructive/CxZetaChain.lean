@@ -19,6 +19,7 @@
 import TDLean.Constructive.CxRegLip
 import TDLean.Constructive.CxMertensG
 import TDLean.Constructive.CxPsiHolo
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -46,9 +47,9 @@ theorem abs_clamp_le {a b B : Q} (hab : Q.Le a b) (hb : Q.Le b B) (ha : Q.Le (-a
 
 theorem q_im_hi {y0 : Q} {Sy : Nat} (hy : Q.Le (Q.abs y0) (mq Sy)) : Q.Le (y0 + 1) (mq (Sy + 1)) ∧ Q.Le (-(y0 + -1)) (mq (Sy + 1)) := by
   have e1 : Q.Eqv (mq Sy + 1) (mq (Sy + 1)) := by unfold Q.Eqv mq ofInt; simp only [add_num, add_den,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   have e2 : Q.Eqv (-(y0 + -1)) (-y0 + 1) := by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   refine ⟨Q.le_trans (Q.add_le_add (Q.le_trans (Q.le_abs_self y0) hy) (Q.le_refl 1)) (Q.le_of_eqv e1), ?_⟩
   exact Q.le_trans (Q.le_of_eqv e2) (Q.le_trans (Q.add_le_add (Q.le_trans (Q.le_abs_self (-y0))
     (Q.le_trans (Q.le_of_eqv (Q.abs_neg y0)) hy)) (Q.le_refl 1)) (Q.le_of_eqv e1))
@@ -61,7 +62,7 @@ theorem clR_norm {σL y0 : Q} {Sy : Nat} (h0 : Q.Le 0 σL) (h3 : Q.Le σL 3) (hy
   have him := abs_clamp_le (q_ylo y0) (q_im_hi hy).1 (q_im_hi hy).2 w.im
   exact R.le_trans (R.add_le_add hre him) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const 3) (.const (mq (Sy + 1))))
     (e2 := .const (mq (Sy + 4))) fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den,
-      show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; push_cast; ring))
+      show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; push_cast; iring))
 
 theorem clR_strip {σL y0 : Q} {j : Nat} (hj : Q.Le (invSucc j) σL) (w : Cx) : ZStrip j (clR σL y0 w) :=
   R.le_trans (R.ofQ_le hj) (R.clampQ_lo σL 3 w.re)

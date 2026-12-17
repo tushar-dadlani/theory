@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.CxWeilRHMain
 import TDLean.Constructive.CxGWLim
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -37,7 +38,7 @@ theorem gtfW_near (A : AdmW) (hpos : GLinePos A) {S k : Nat} {r : Cx} (hr : R.Le
     refine R.le_trans (R.add_le_add (R.abs_ofQ_le (by decide : Q.Le (Q.abs (invSucc 3)) (mq 1)))
       (R.le_trans (abs_im_le r) hr)) (R.le_of_eqv ?_)
     exact RE.eqv [] (e1 := .add (.const (mq 1)) (.const (mq S))) (e2 := .const (mq (S + 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
   have hr1 : Ball (S + 1) r := R.le_trans hr (mq_cast_le (Nat.le_succ S))
   have hd : R.Le (norm (r + -(⟨R.ofQ (invSucc 3), r.im⟩ : Cx))) (R.ofQ (invSucc (gωT A (S + 1) k))) := by
     show R.Le (R.abs (r.re + -R.ofQ (invSucc 3)) + R.abs (r.im + -r.im)) _
@@ -142,7 +143,7 @@ theorem grh_windW_pos (A : AdmW) (hpos : GLinePos A) (hRH : RiemannHypothesis) {
   R.le_of_le_add_small (c := 1) fun n => R.le_trans (R.le_of_eqv (RE.eqv []
     (e1 := .const 0) (e2 := .add (.neg (.const (invSucc n))) (.const (ofInt ((1 : Nat) : Int) * invSucc n)))
       fun _ => by simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den,
-        mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring))
     (R.add_le_add (grh_windW_small A hpos hRH G n) (R.le_refl _))
 
 

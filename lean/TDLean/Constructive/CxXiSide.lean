@@ -11,8 +11,12 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXiPiece
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
+
+-- (core `push_cast` on the piece centres needs a deeper recursion limit than with Mathlib)
+set_option maxRecDepth 8192
 
 open Q
 
@@ -45,19 +49,19 @@ theorem xi_ok {i m ST : Nat} (hi : i ≤ m) (h : 2 * m + 1 + 128 ≤ 256 * ST) :
 abbrev tp (i : Nat) : Q := pa (xc i)
 
 theorem tp_succ (i : Nat) : Q.Eqv (pb (xc i)) (tp (i + 1)) := by
-  unfold tp pa pb xc pd Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+  unfold tp pa pb xc pd Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; first | iring | (push_cast; iring)
 
 theorem tp_zero : Q.Eqv (tp 0) (invSucc 3) := by
   unfold tp pa xc pd Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; decide
 
 theorem tp_lt (i : Nat) : Q.Lt (tp i) (tp (i + 1)) := by
-  unfold tp pa xc pd Q.Lt mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; omega
+  unfold tp pa xc pd Q.Lt mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; omega
 
 theorem tp_ge (i : Nat) : Q.Le (invSucc 3) (tp i) := by
-  unfold tp pa xc pd Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; omega
+  unfold tp pa xc pd Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; omega
 
 theorem tp_le {i j : Nat} (h : i ≤ j) : Q.Le (tp i) (tp j) := by
-  unfold tp pa xc pd Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast
+  unfold tp pa xc pd Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]
   have : (i : Int) ≤ j := Int.ofNat_le.mpr h
   omega
 

@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEFEdge
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

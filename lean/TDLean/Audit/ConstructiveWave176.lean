@@ -31,7 +31,7 @@ import TDLean.Constructive.CxWindPoly
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cadd
 
-/-- info: 'TDLean.Constructive.Cx.pder' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.pder' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pder
 

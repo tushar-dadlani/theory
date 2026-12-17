@@ -16,6 +16,7 @@ import TDLean.Constructive.CxXi
 import TDLean.Constructive.CxXiGamma
 import TDLean.Constructive.CxZetaNear
 import TDLean.Constructive.CxEFRefl
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -59,7 +60,7 @@ theorem holo_dbl {E : Cx → Prop} (hEe : ∀ {a b : Cx}, Eqv a b → E a → E 
     refine R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hh hh) (R.le_trans (R.le_of_eqv R.ofQ_add)
       (R.ofQ_le (Q.le_of_eqv ?_))))
     show Q.Eqv (invSucc (2 * ω (2 * k + 1) + 1) + invSucc (2 * ω (2 * k + 1) + 1)) (invSucc (ω (2 * k + 1)))
-    unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+    unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
   have d := hd (2 * k + 1) (w + w) (h + h) hw hE h2
   refine R.le_of_eqv_of_le (norm_respects (add_respects (add_respects (hFe _ _ _ _ (fe_dbl_alg w h)) (eqv_refl _))
     (neg_respects (eqv_symm (fe_two_alg _ _))))) (R.le_trans d ?_)
@@ -68,7 +69,7 @@ theorem holo_dbl {E : Cx → Prop} (hEe : ∀ {a b : Cx}, Eqv a b → E a → E 
   exact RE.eqv [norm h] (e1 := .mul (.const (invSucc (2 * k + 1))) (.add (.var 0) (.var 0)))
     (e2 := .mul (.const (invSucc k)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]
-      push_cast; ring
+      push_cast; iring
 
 theorem ERm_resp {S k j : Nat} {a b : Cx} (e : Eqv a b) (ha : ERm S k j a) : ERm S k j b :=
   ⟨R.le_trans (R.add_le_add (R.le_of_eqv (norm_respects (eqv_symm e))) (R.le_refl _)) ha.1,
@@ -134,14 +135,14 @@ theorem twoh_alg (w : Cx) : Eqv ((ofR (R.ofQ (2))) * (w * (w + -(ofR (R.ofQ (inv
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
           show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring,
+          show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring,
    RE.eqv [(w).re, (w).im]
       (e1 := (.add (.mul (.const (2)) (.add (.mul (.var 0) (.add (.var 1) (.neg (.const 0)))) (.mul (.var 1) (.add (.var 0) (.neg (.const (invSucc 1))))))) (.mul (.const 0) (.add (.mul (.var 0) (.add (.var 0) (.neg (.const (invSucc 1))))) (.neg (.mul (.var 1) (.add (.var 1) (.neg (.const 0)))))))))
       (e2 := (.add (.mul (.var 0) (.add (.add (.var 1) (.var 1)) (.neg (.const 0)))) (.mul (.var 1) (.add (.add (.var 0) (.var 0)) (.neg (.const (1)))))))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
           show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+          show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 
 theorem zstrip_one {j : Nat} {w : Cx} (h : ZStrip j w) : ZStrip j (w + ofR (R.ofQ 1)) :=
@@ -235,13 +236,13 @@ theorem pch_re (m m' : Nat) (h : m' = m + 1 ∨ m' = m) :
       (e1 := .add (.const (invSucc 3 + -(mq (m + 1) * invSucc 511))) (.neg (.const (invSucc 3 + -(mq m * invSucc 511)))))
       (e2 := .const (-invSucc 511)) fun v => ?_)) (R.abs_ofQ_eqv _))) (R.ofQ_le (by unfold Q.Le Q.abs invSucc; decide))
     simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-    simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+    simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; iring
   · refine R.le_trans (R.le_of_eqv (R.eqv_trans (R.abs_respects (RE.eqv []
       (e1 := .add (.const (invSucc 3 + -(mq m * invSucc 511))) (.neg (.const (invSucc 3 + -(mq m * invSucc 511)))))
       (e2 := .const 0) fun v => ?_)) (R.abs_ofQ_eqv _))) (R.ofQ_le (by unfold Q.Le Q.abs invSucc; decide))
     simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
     simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring
+      show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem pch_step (I : Nat) (b : Q) (i : Nat) :
     R.Le (norm (ctr (Pch I b (i + 1)).1 (Pch I b (i + 1)).2 + -ctr (Pch I b i).1 (Pch I b i).2)) (R.ofQ (invSucc 511)) := by

@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxGammaScale
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -69,7 +70,7 @@ theorem dLim_tail_real {f : Nat → Cx} {K j : Nat} (hf' : DBound f K j) {c : R}
     (e1 := .add (.const (invSucc k + invSucc k)) (.var 0))
     (e2 := .add (.var 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv ofInt invSucc
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 /-- `‖Σ fₘ‖ ≤ c (j+2)`. -/
 theorem dLim_norm_real {f : Nat → Cx} {K j : Nat} (hf' : DBound f K j) {c : R}
@@ -138,7 +139,7 @@ theorem HInt_diff_le {F G : R → Cx} {ω ω' : Nat → Nat → Nat} {K K' : Nat
     (R.le_trans hN (R.le_of_eqv (RE.eqv [c] (e1 := .mul (.mul (.const (mq 2)) (.var 0))
       (.const (mq (0 + 2)))) (e2 := .mul (.var 0) (.const (mq 4))) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den]; push_cast; ring)))
+        simp only [mul_num, mul_den]; first | iring | (push_cast; iring))))
 
 /-! ## Finite sums of functions -/
 
@@ -169,13 +170,13 @@ theorem rdecay_add {f g : R → Cx} {K K' : Nat} (hf : RDecay f K) (hg : RDecay 
       (e1 := .add (.mul (.const (mq K)) (.var 0)) (.mul (.const (mq K')) (.var 0)))
       (e2 := .mul (.const (mq (K + K'))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; ring)))
+        simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; first | iring | (push_cast; iring))))
 
 theorem rdecay_dsum {f : Nat → R → Cx} {K : Nat} (hD : ∀ m, RDecay (f m) K) :
     ∀ M, RDecay (fun u => dsum (fun m => f m u) M) (K * (M + 1))
   | 0 => by rw [show K * (0 + 1) = K by omega]; exact hD 0
   | M + 1 => by
-    rw [show K * (M + 1 + 1) = K * (M + 1) + K by ring]
+    rw [show K * (M + 1 + 1) = K * (M + 1) + K by iring]
     exact rdecay_add (rdecay_dsum hD M) (hD (M + 1))
 
 /-- **Finite sums commute with `∫_0^∞`.** -/
@@ -236,7 +237,7 @@ theorem tdecay_tsum {f : Nat → R → Cx} {K j : Nat} (hP : TPB f K j) :
     (RE.eqv [r2 n] (e1 := .mul (.mul (.const (mq K)) (.var 0)) (.const (mq (j + 2))))
       (e2 := .mul (.const (mq (K * (j + 2)))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+        simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)))
 
 /-- The tail at `n = 0` is below `1/(k+1)` from `M = dμ K j k` on. -/
 theorem tail0_small {K j k M : Nat} (hM : dμ K j k ≤ M) :
@@ -248,7 +249,7 @@ theorem tail0_small {K j k M : Nat} (hM : dμ K j k ≤ M) :
       (e2 := .mul (.const (mq (K * (j + 1)))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
         simp only [mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring))) (derr hM)
+          show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))) (derr hM)
 
 theorem three_alg (Fx Fy Sx Sy : Cx) :
     Eqv (Fx + -Fy) ((Fx + -Sx) + ((Sx + -Sy) + -(Fy + -Sy))) :=
@@ -274,7 +275,7 @@ theorem locuc_tsum {f : Nat → R → Cx} {ω : Nat → Nat → Nat → Nat} {K 
       (R.le_of_eqv_of_le (norm_neg _) ty)))) (R.le_of_eqv ?_)))
   exact RE.eqv [] (e1 := .add (.const (invSucc (3 * k + 2))) (.add (.const (invSucc (3 * k + 2)))
       (.const (invSucc (3 * k + 2))))) (e2 := .const (invSucc k)) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; first | iring | (push_cast; iring)
 
 theorem rpow_le_one' {x : R} (hx : R.Le (R.ofQ 0) x) (m : Nat) : R.Le (R.rpowNeg x m) (R.ofQ 1) :=
   R.le_trans (R.rpow_mono_n hx (Nat.zero_le m)) (R.le_of_eqv (rpow_zero_eqv _))
@@ -308,7 +309,7 @@ theorem HInt_le {h : R → Cx} {ω : Nat → Nat → Nat} {K : Nat} (hU : LocUC 
     hp) (R.le_of_eqv (RE.eqv [c] (e1 := .mul (.mul (.const (mq 2)) (.var 0)) (.const (mq (0 + 2))))
       (e2 := .mul (.var 0) (.const (mq 4))) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den]; push_cast; ring))
+        simp only [mul_num, mul_den]; first | iring | (push_cast; iring)))
 
 theorem hint_dbound {f : Nat → R → Cx} {ω : Nat → Nat → Nat → Nat} {K j : Nat}
     (hU : ∀ m, LocUC (f m) (ω m)) (hP : TPB f K j) :
@@ -319,7 +320,7 @@ theorem hint_dbound {f : Nat → R → Cx} {ω : Nat → Nat → Nat → Nat} {K
       (e1 := .mul (.mul (.const (mq K)) (.var 0)) (.const (mq 4)))
       (e2 := .mul (.const (mq (4 * K))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+        simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)))
 
 /-- **`∫_0^∞ Σₘ fₘ = Σₘ ∫_0^∞ fₘ`.** -/
 theorem HInt_tsum {f : Nat → R → Cx} {ω : Nat → Nat → Nat → Nat} {K j : Nat}
@@ -345,13 +346,13 @@ theorem HInt_tsum {f : Nat → R → Cx} {ω : Nat → Nat → Nat → Nat} {K j
       (e1 := .mul (.const (mq K)) (.mul (.const (mq (j + 1))) (.var 0)))
       (e2 := .mul (.const (mq (K * (j + 1)))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)) (derr hM)
+        simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring))) (derr hM)
   refine R.le_of_eqv_of_le (norm_respects (add_respects (eqv_symm e) (eqv_refl _)))
     (R.le_trans d (R.le_trans (R.mul_le_mul_nonneg hc (R.ofQ_le (ofInt_nonneg 4)))
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (invSucc k)) (.const (mq 4)))
         (e2 := .const (ofInt ((4 : Nat) : Int) * invSucc k)) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]
-          push_cast; ring))))
+          first | iring | (push_cast; iring)))))
 
 theorem tdecay_m {f : Nat → R → Cx} {K j : Nat} (hP : TPB f K j) (m : Nat) : TDecay (f m) K :=
   fun n u hu => R.le_trans (hP m n u hu) (R.mul_le_mul_nonneg
@@ -374,7 +375,7 @@ theorem lint_dbound {f : Nat → R → Cx} {ω : Nat → Nat → Nat → Nat} {K
     (e2 := .mul (.const (mq (4 * K + 4 * K))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
       simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add, Int.natCast_mul]
-      push_cast; ring)
+      first | iring | (push_cast; iring))
 
 /-- **`∫_ℝ Σₘ fₘ = Σₘ ∫_ℝ fₘ`** under the product bound. -/
 theorem LInt_tsum {f : Nat → R → Cx} {ω : Nat → Nat → Nat → Nat} {K j : Nat}

@@ -20,6 +20,14 @@ namespace TDLean.Constructive
 
 open Q
 
+/-- `cering`/`pwcer` with Mathlib's `ring` as the closer (the `iring` version exhausts memory here). -/
+macro "ceringP" : tactic =>
+  `(tactic| (simp only [CE.ri, RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring))
+macro "pwcerR" : tactic => `(tactic| first | ceringP | (simp only [CE.ri, RE.ev]; done) | (simp only [CE.ri, RE.ev]; unfold Q.Eqv; decide))
+
 set_option linter.unusedSimpArgs false
 
 namespace Cx
@@ -67,7 +75,7 @@ theorem spP_z5 (l c : Q) (z : Cx) : Eqv (spP l c z) (spK l c * (rsS4c 0 + rsS4c 
       (.add (.var 1) (.mul (.add (.mul (.neg (.mul .ci (.var 2))) (.var 3)) (.const 0)) (.var 5)))))
     (e2 := .add (.mul (.var 0) (.add (.var 1) (.var 1)))
       (.mul (.var 3) (.mul (.var 0) (.mul (.mul .ci (.var 2)) (.add (.var 4) (.mul (.const (-1)) (.var 5)))))))
-    (fun v => by pwcer) (fun v => by pwcer)
+    (fun v => by pwcerR) (fun v => by pwcerR)
 
 /-- **`H₅ = Σ cλ⁴·iλ(S₅(iλz) − S₅(−iλz))`.** -/
 def spH5 : List (Q × Q) → Cx → Cx
@@ -87,7 +95,7 @@ def spM4 : List (Q × Q) → Cx
 /-- **`H(z) = (Σ cλ⁴)·(2/24) + z·H₅(z)`.** -/
 theorem spH_z5 : ∀ (L : List (Q × Q)) (z : Cx), Eqv (spH L z) (spM4 L * (rsS4c 0 + rsS4c 0) + z * spH5 L z)
   | [], z => CE.eqv [rsS4c 0, z] (e1 := .const 0) (e2 := .add (.mul (.const 0) (.add (.var 0) (.var 0))) (.mul (.var 1) (.const 0)))
-      (fun v => by pwcer) (fun v => by pwcer)
+      (fun v => by pwcerR) (fun v => by pwcerR)
   | p :: L, z => by
     show Eqv (spP p.1 p.2 z + spH L z) ((spK p.1 p.2 + spM4 L) * (rsS4c 0 + rsS4c 0) + z * (spP5 p.1 p.2 z + spH5 L z))
     refine eqv_trans (add_respects (spP_z5 p.1 p.2 z) (spH_z5 L z)) ?_
@@ -95,7 +103,7 @@ theorem spH_z5 : ∀ (L : List (Q × Q)) (z : Cx), Eqv (spH L z) (spM4 L * (rsS4
       (e1 := .add (.add (.mul (.var 0) (.add (.var 1) (.var 1))) (.mul (.var 2) (.var 3)))
         (.add (.mul (.var 4) (.add (.var 1) (.var 1))) (.mul (.var 2) (.var 5))))
       (e2 := .add (.mul (.add (.var 0) (.var 4)) (.add (.var 1) (.var 1))) (.mul (.var 2) (.add (.var 3) (.var 5))))
-      (fun v => by pwcer) (fun v => by pwcer)
+      (fun v => by pwcerR) (fun v => by pwcerR)
 
 theorem spP5_odd (l c : Q) (z : Cx) : Eqv (spP5 l c (-z)) (-spP5 l c z) := by
   have h1 : Eqv (rsS5 (spFr l * -z + ofR (R.ofQ 0))) (rsS5 (-spFr l * z + ofR (R.ofQ 0))) := rsS5Ent.eF (sp_arg1 z _)
@@ -107,15 +115,15 @@ theorem spP5_odd (l c : Q) (z : Cx) : Eqv (spP5 l c (-z)) (-spP5 l c z) := by
   exact CE.eqv [spK l c, ofR (R.ofQ l), rsS5 (spFr l * z + ofR (R.ofQ 0)), rsS5 (-spFr l * z + ofR (R.ofQ 0))]
     (e1 := .mul (.var 0) (.mul (.mul .ci (.var 1)) (.add (.var 3) (.mul (.const (-1)) (.var 2)))))
     (e2 := .neg (.mul (.var 0) (.mul (.mul .ci (.var 1)) (.add (.var 2) (.mul (.const (-1)) (.var 3))))))
-    (fun v => by pwcer) (fun v => by pwcer)
+    (fun v => by pwcerR) (fun v => by pwcerR)
 
 /-- **`H₅` is odd.** -/
 theorem spH5_odd : ∀ (L : List (Q × Q)) (z : Cx), Eqv (spH5 L (-z)) (-spH5 L z)
-  | [], _ => CE.eqv [] (e1 := .const 0) (e2 := .neg (.const 0)) (fun v => by pwcer) (fun v => by pwcer)
+  | [], _ => CE.eqv [] (e1 := .const 0) (e2 := .neg (.const 0)) (fun v => by pwcerR) (fun v => by pwcerR)
   | p :: L, z => by
     refine eqv_trans (add_respects (spP5_odd p.1 p.2 z) (spH5_odd L z)) ?_
     exact CE.eqv [spP5 p.1 p.2 z, spH5 L z] (e1 := .add (.neg (.var 0)) (.neg (.var 1))) (e2 := .neg (.add (.var 0) (.var 1)))
-      (fun v => by pwcer) (fun v => by pwcer)
+      (fun v => by pwcerR) (fun v => by pwcerR)
 
 /-! ## The fourth moment of the pair list -/
 
@@ -130,13 +138,13 @@ def pwlS4 : List (Q × Q) → Cx
   | p :: K => ofR (R.ofQ p.2) * ofR (R.ofQ p.1) * ofR (R.ofQ p.1) * ofR (R.ofQ p.1) * ofR (R.ofQ p.1) + pwlS4 K
 
 theorem spM4_app : ∀ L1 L2 : List (Q × Q), Eqv (spM4 (L1 ++ L2)) (spM4 L1 + spM4 L2)
-  | [], L2 => CE.eqv [spM4 L2] (e1 := .var 0) (e2 := .add (.const 0) (.var 0)) (fun v => by pwcer) (fun v => by pwcer)
+  | [], L2 => CE.eqv [spM4 L2] (e1 := .var 0) (e2 := .add (.const 0) (.var 0)) (fun v => by pwcerR) (fun v => by pwcerR)
   | p :: L1, L2 => by
     show Eqv (spK p.1 p.2 + spM4 (L1 ++ L2)) _
     refine eqv_trans (add_respects (eqv_refl _) (spM4_app L1 L2)) ?_
     exact CE.eqv [spK p.1 p.2, spM4 L1, spM4 L2]
       (e1 := .add (.var 0) (.add (.var 1) (.var 2))) (e2 := .add (.add (.var 0) (.var 1)) (.var 2))
-      (fun v => by pwcer) (fun v => by pwcer)
+      (fun v => by pwcerR) (fun v => by pwcerR)
 
 set_option maxHeartbeats 4000000 in
 /-- The fourth moment of one row. -/
@@ -151,7 +159,7 @@ theorem spM4_row (p : Q × Q) : ∀ K : List (Q × Q),
         (.mul (.mul (.mul (.const (mq 6)) (.var 1)) (.var 1)) (.const 0)))
         (.neg (.mul (.mul (.mul (.mul (.const (mq 4)) (.var 1)) (.var 1)) (.var 1)) (.const 0))))
         (.mul (.mul (.mul (.mul (.var 1) (.var 1)) (.var 1)) (.var 1)) (.const 0))))
-      (fun v => by pwcer) (fun v => by pwcer)
+      (fun v => by pwcerR) (fun v => by pwcerR)
   | q :: K => by
     show Eqv (ofR (R.ofQ (p.2 * q.2)) * (ofR (R.ofQ (q.1 + -p.1)) * ofR (R.ofQ (q.1 + -p.1)) * ofR (R.ofQ (q.1 + -p.1)) *
       ofR (R.ofQ (q.1 + -p.1))) + spM4 (K.map (fun q => (q.1 + -p.1, p.2 * q.2)))) _
@@ -176,14 +184,14 @@ theorem spM4_row (p : Q × Q) : ∀ K : List (Q × Q),
           (.mul (.mul (.mul (.const (mq 6)) (.var 1)) (.var 1)) (.add (.mul (.mul (.var 2) (.var 3)) (.var 3)) (.var 6))))
           (.neg (.mul (.mul (.mul (.mul (.const (mq 4)) (.var 1)) (.var 1)) (.var 1)) (.add (.mul (.var 2) (.var 3)) (.var 5)))))
           (.mul (.mul (.mul (.mul (.var 1) (.var 1)) (.var 1)) (.var 1)) (.add (.var 2) (.var 4)))))
-      (fun v => by pwcer) (fun v => by pwcer)
+      (fun v => by pwcerR) (fun v => by pwcerR)
 
 set_option maxHeartbeats 4000000 in
 /-- **The fourth moment of the pair list**: `Σ_{k<l} a_k a_l (x_l − x_k)⁴ = S₀S₄ − 4S₁S₃ + 3S₂²`. -/
 theorem pwl_m4 : ∀ K : List (Q × Q),
     Eqv (spM4 (pwlPr K)) (pwlS0 K * pwlS4 K + -(ofR (R.ofQ (mq 4)) * pwlS1 K * pwlS3 K) + ofR (R.ofQ (mq 3)) * pwlS2 K * pwlS2 K)
   | [] => CE.eqv [] (e1 := .const 0) (e2 := .add (.add (.mul (.const 0) (.const 0)) (.neg (.mul (.mul (.const (mq 4)) (.const 0))
-      (.const 0)))) (.mul (.mul (.const (mq 3)) (.const 0)) (.const 0))) (fun v => by pwcer) (fun v => by pwcer)
+      (.const 0)))) (.mul (.mul (.const (mq 3)) (.const 0)) (.const 0))) (fun v => by pwcerR) (fun v => by pwcerR)
   | p :: K => by
     show Eqv (spM4 (K.map (fun q => (q.1 + -p.1, p.2 * q.2)) ++ pwlPr K))
       ((ofR (R.ofQ p.2) + pwlS0 K) * (ofR (R.ofQ p.2) * ofR (R.ofQ p.1) * ofR (R.ofQ p.1) * ofR (R.ofQ p.1) * ofR (R.ofQ p.1) + pwlS4 K) +
@@ -204,7 +212,7 @@ theorem pwl_m4 : ∀ K : List (Q × Q),
             (.add (.mul (.mul (.mul (.var 0) (.var 1)) (.var 1)) (.var 1)) (.var 5)))))
         (.mul (.mul (.const (mq 3)) (.add (.mul (.mul (.var 0) (.var 1)) (.var 1)) (.var 4)))
           (.add (.mul (.mul (.var 0) (.var 1)) (.var 1)) (.var 4))))
-      (fun v => by pwcer) (fun v => by pwcer)
+      (fun v => by pwcerR) (fun v => by pwcerR)
 
 /-! ## The mean-zero class -/
 
@@ -222,14 +230,14 @@ theorem pwl_s2q : ∀ K : List (Q × Q), Eqv (pwlS2 K) (ofR (R.ofQ (pwlS2q K)))
     show Eqv (ofR (R.ofQ p.2) * ofR (R.ofQ p.1) * ofR (R.ofQ p.1) + pwlS2 K) (ofR (R.ofQ (p.2 * p.1 * p.1 + pwlS2q K)))
     refine eqv_trans (add_respects (eqv_refl _) (pwl_s2q K)) ?_
     exact CE.eqv [] (e1 := .add (.mul (.mul (.const p.2) (.const p.1)) (.const p.1)) (.const (pwlS2q K)))
-      (e2 := .const (p.2 * p.1 * p.1 + pwlS2q K)) (fun v => by pwcer) (fun v => by pwcer)
+      (e2 := .const (p.2 * p.1 * p.1 + pwlS2q K)) (fun v => by pwcerR) (fun v => by pwcerR)
 
 /-- The Boolean test of the class. -/
 def pwlMZB (K : List (Q × Q)) : Bool := decide ((pwlS2q K).num = 0)
 
 theorem pwl_mzB {a : Q} (f : PWL a) (h : pwlMZB f.K = true) : f.MZ := by
   have h0 : (pwlS2q f.K).num = 0 := of_decide_eq_true h
-  refine eqv_trans (pwl_s2q f.K) (CE.eqv [] (e1 := .const (pwlS2q f.K)) (e2 := .const 0) (fun v => ?_) (fun v => by pwcer))
+  refine eqv_trans (pwl_s2q f.K) (CE.eqv [] (e1 := .const (pwlS2q f.K)) (e2 := .const 0) (fun v => ?_) (fun v => by pwcerR))
   simp only [CE.ri, RE.ev]; unfold Q.Eqv; rw [h0, Int.zero_mul, show (0 : Q).num = 0 from rfl, Int.zero_mul]
 
 /-- **The fourth moment vanishes on the class.** -/
@@ -237,13 +245,13 @@ theorem PWL.m4 {a : Q} (f : PWL a) (hz : f.MZ) : Eqv (spM4 f.spec.L) (ofR (R.ofQ
   refine eqv_trans (pwl_m4 f.K) (eqv_trans (add_respects (add_respects (mul_respects f.s0 (eqv_refl _))
     (neg_respects (mul_respects (mul_respects (eqv_refl _) f.s1) (eqv_refl _)))) (mul_respects (mul_respects (eqv_refl _) hz) hz)) ?_)
   exact CE.eqv [pwlS3 f.K, pwlS4 f.K] (e1 := .add (.add (.mul (.const 0) (.var 1)) (.neg (.mul (.mul (.const (mq 4)) (.const 0)) (.var 0))))
-    (.mul (.mul (.const (mq 3)) (.const 0)) (.const 0))) (e2 := .const 0) (fun v => by pwcer) (fun v => by pwcer)
+    (.mul (.mul (.const (mq 3)) (.const 0)) (.const 0))) (e2 := .const 0) (fun v => by pwcerR) (fun v => by pwcerR)
 
 /-- **`|f̂|² = z·H₅`** for a mean-zero `f`. -/
 theorem PWL.h5 {a : Q} (f : PWL a) (hz : f.MZ) (z : Cx) : Eqv (spH f.spec.L z) (z * spH5 f.spec.L z) := by
   refine eqv_trans (spH_z5 f.spec.L z) (eqv_trans (add_respects (mul_respects (f.m4 hz) (eqv_refl _)) (eqv_refl _)) ?_)
   exact CE.eqv [rsS4c 0, z * spH5 f.spec.L z] (e1 := .add (.mul (.const 0) (.add (.var 0) (.var 0))) (.var 1)) (e2 := .var 1)
-    (fun v => by pwcer) (fun v => by pwcer)
+    (fun v => by pwcerR) (fun v => by pwcerR)
 
 /-- **`‖z⁵ H₅(z) e^{ibz}‖ ≤ K₀`** on the closed upper half-plane, for mean-zero `f` and `2a ≤ b`. -/
 theorem odd_z5 {a : Q} (f : PWL a) (hz : f.MZ) {b : Q} (hb : Q.Le 0 b) (hab : Q.Le (a + a) b) {z : Cx}
@@ -256,7 +264,7 @@ theorem odd_z5 {a : Q} (f : PWL a) (hz : f.MZ) {b : Q} (hb : Q.Le 0 b) (hab : Q.
     exact CE.eqv [z, spH5 f.spec.L z, exp (spFr b * z)]
       (e1 := .mul (.mul (.mul (.mul (.mul (.var 0) (.var 0)) (.var 0)) (.var 0)) (.var 0)) (.mul (.var 1) (.var 2)))
       (e2 := .mul (.mul (.mul (.mul (.var 0) (.var 0)) (.var 0)) (.var 0)) (.mul (.mul (.var 0) (.var 1)) (.var 2)))
-      (fun v => by pwcer) (fun v => by pwcer)
+      (fun v => by pwcerR) (fun v => by pwcerR)
   exact R.le_of_eqv_of_le (norm_respects e) (pu_z4 f.spec hb hfr hy)
 
 end Cx

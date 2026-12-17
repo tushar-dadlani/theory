@@ -12,6 +12,7 @@
 -/
 import TDLean.Constructive.CxLog1p
 import TDLean.Constructive.CxTaylorRep
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -117,21 +118,21 @@ theorem tS_step (i : Nat) : Q.Le 0 (H.tS (i + 1) + -H.tS i) ∧ Q.Le (H.tS (i + 
     · unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
         show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast
       have h2 := Int.mul_nonneg (Int.natCast_nonneg H.N) (Int.natCast_nonneg H.N)
-      ring_nf at h2 ⊢; omega
+      iring_nf at h2 ⊢; omega
     · unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
         show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast
       have h2 := Int.mul_nonneg (Int.natCast_nonneg H.N) (Int.natCast_nonneg H.N)
-      ring_nf at h2 ⊢; omega
+      iring_nf at h2 ⊢; omega
   · rw [Nat.min_eq_right (show H.N + 1 ≤ i + 1 by omega), Nat.min_eq_right h]
     constructor
     · unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
         show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast
       have h2 := Int.mul_nonneg (Int.natCast_nonneg H.N) (Int.natCast_nonneg H.N)
-      ring_nf at h2 ⊢; omega
+      iring_nf at h2 ⊢; omega
     · unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
         show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast
       have h2 := Int.mul_nonneg (Int.natCast_nonneg H.N) (Int.natCast_nonneg H.N)
-      ring_nf at h2 ⊢; omega
+      iring_nf at h2 ⊢; omega
 
 theorem ofR_sub (a b : Q) : Eqv (ofR (R.ofQ a) + -ofR (R.ofQ b)) (ofR (R.ofQ (a + -b))) :=
   ⟨RE.eqv [] (e1 := .add (.const a) (.neg (.const b))) (e2 := .const (a + -b)) fun _ => Q.eqv_refl _,
@@ -160,36 +161,36 @@ theorem pS_step {z : Cx} (hz : DB H.c0 H.m z) (i : Nat) :
 theorem pS_zero (z : Cx) : Eqv (H.pS z 0) H.c0 := by
   have e : Q.Eqv (H.tS 0) 0 := by
     unfold tS; rw [Nat.zero_min]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   show Eqv (H.c0 + ofR (R.ofQ (H.tS 0)) * (z + -H.c0)) H.c0
   exact ⟨RE.eqv [H.c0.re, z.re, H.c0.im, z.im] (e1 := .add (.var 0) (.add (.mul (.const (H.tS 0)) (.add (.var 1) (.neg (.var 0))))
       (.neg (.mul (.const 0) (.add (.var 3) (.neg (.var 2))))))) (e2 := .var 0) fun v => by
         simp only [RE.ev]; refine Q.eqv_trans (Q.add_respects (Q.eqv_refl _) (Q.add_respects (Q.mul_respects e (Q.eqv_refl _))
           (Q.eqv_refl _))) ?_; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring,
+            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring,
     RE.eqv [H.c0.re, z.re, H.c0.im, z.im] (e1 := .add (.var 2) (.add (.mul (.const (H.tS 0)) (.add (.var 3) (.neg (.var 2))))
       (.mul (.const 0) (.add (.var 1) (.neg (.var 0)))))) (e2 := .var 2) fun v => by
         simp only [RE.ev]; refine Q.eqv_trans (Q.add_respects (Q.eqv_refl _) (Q.add_respects (Q.mul_respects e (Q.eqv_refl _))
           (Q.eqv_refl _))) ?_; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 theorem pS_end (z : Cx) : Eqv (H.pS z (H.N + 1)) z := by
   have e : Q.Eqv (H.tS (H.N + 1)) 1 := by
     unfold tS; rw [Nat.min_self]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   show Eqv (H.c0 + ofR (R.ofQ (H.tS (H.N + 1))) * (z + -H.c0)) z
   exact ⟨RE.eqv [H.c0.re, z.re, H.c0.im, z.im] (e1 := .add (.var 0) (.add (.mul (.const (H.tS (H.N + 1))) (.add (.var 1) (.neg (.var 0))))
       (.neg (.mul (.const 0) (.add (.var 3) (.neg (.var 2))))))) (e2 := .var 1) fun v => by
         simp only [RE.ev]; refine Q.eqv_trans (Q.add_respects (Q.eqv_refl _) (Q.add_respects (Q.mul_respects e (Q.eqv_refl _))
           (Q.eqv_refl _))) ?_; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
             show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring,
+            show (1 : Q).den = 1 from rfl]; push_cast; iring,
     RE.eqv [H.c0.re, z.re, H.c0.im, z.im] (e1 := .add (.var 2) (.add (.mul (.const (H.tS (H.N + 1))) (.add (.var 3) (.neg (.var 2))))
       (.mul (.const 0) (.add (.var 1) (.neg (.var 0)))))) (e2 := .var 3) fun v => by
         simp only [RE.ev]; refine Q.eqv_trans (Q.add_respects (Q.eqv_refl _) (Q.add_respects (Q.mul_respects e (Q.eqv_refl _))
           (Q.eqv_refl _))) ?_; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
             show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring⟩
+            show (1 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 /-! ### The ratios and their logarithms -/
 

@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxMertensZero
 import TDLean.Constructive.CxRH15
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,7 +37,7 @@ theorem zeta15_ge1 : R.Le (R.ofQ 1) zeta15 := by
 
 theorem q_mdom (L : Nat) : Q.Le (invSucc (4 * L + 3) + invSucc (2 * (4 * L + 3) + 1)) (invSucc L) := by
   have h : (0 : Int) ≤ (L : Int) * L := Int.mul_nonneg (by omega) (by omega)
-  unfold Q.Le invSucc; simp only [add_num, add_den]; push_cast; revert h; ring_nf; intro h; omega
+  unfold Q.Le invSucc; simp only [add_num, add_den]; push_cast; revert h; iring_nf; intro h; omega
 
 set_option maxHeartbeats 1000000 in
 /-- **No Mertens bound below `1/2`**: `|M(n+1)| ≤ C(n+1)^{σ₀}` for all `n`, with `0 ≤ σ₀` and

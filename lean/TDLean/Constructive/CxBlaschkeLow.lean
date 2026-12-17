@@ -18,6 +18,7 @@ import TDLean.Constructive.CxMaxPrinc4
 import TDLean.Constructive.CxXiPoly
 import TDLean.Constructive.CxDirMVT
 import TDLean.Constructive.CxCE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -56,11 +57,11 @@ theorem bl_factor {r2 iR : Q} (h : Q.Eqv (r2 * iR) 1) (a u : Cx) :
   have e2 : Eqv (ofR (R.ofQ r2) * ofR (R.ofQ iR)) (ofR (R.ofQ 1)) :=
     ⟨R.eqv_trans (RE.eqv [] (e1 := .add (.mul (.const r2) (.const iR)) (.neg (.mul (.const 0) (.const 0))))
         (e2 := .const (r2 * iR)) fun _ => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num,
-          neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+          neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
         (R.ofQ_eqv h),
      RE.eqv [] (e1 := .add (.mul (.const r2) (.const 0)) (.mul (.const 0) (.const iR))) (e2 := .const 0) fun _ => by
        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
-         show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring⟩
+         show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring⟩
   refine eqv_symm (eqv_trans e1 (add_respects (eqv_refl _) (neg_respects (eqv_trans (mul_respects e2 (eqv_refl _))
     (one_mul_eqv' _)))))
 
@@ -122,7 +123,7 @@ theorem norm_ofRq {q : Q} (h : Q.Le 0 q) : R.Eqv (norm (ofR (R.ofQ q))) (R.ofQ q
   refine R.eqv_trans (R.add_respects (R.abs_of_nonneg (R.ofQ_le h)) (R.abs_ofQ_eqv 0)) ?_
   exact RE.eqv [] (e1 := .add (.const q) (.const (Q.abs 0))) (e2 := .const q) fun _ => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, show (Q.abs 0).num = 0 from rfl,
-      show (Q.abs 0).den = 1 from rfl]; push_cast; ring
+      show (Q.abs 0).den = 1 from rfl]; push_cast; iring
 
 /-- `|u ā/R²|₁ ≤ n_u n_a iR` from `2|u|² ≤ n_u²` and `2|a|² ≤ n_a²`. -/
 theorem norm_blI_le {u a : Cx} {iR nu na : Q} (hiR : Q.Le 0 iR) (hna1 : Q.Le 1 na)

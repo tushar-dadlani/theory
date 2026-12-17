@@ -107,11 +107,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.invSqrt2
 
-/-- info: 'TDLean.Constructive.R.eqv_refl' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.R.eqv_refl' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.eqv_refl
 
-/-- info: 'TDLean.Constructive.R.eqv_symm' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.R.eqv_symm' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.eqv_symm
 
@@ -119,11 +119,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.eqv_trans
 
-/-- info: 'TDLean.Constructive.R.add' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.R.add' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.add
 
-/-- info: 'TDLean.Constructive.R.neg' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.R.neg' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.neg
 
@@ -135,11 +135,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.bound_spec
 
-/-- info: 'TDLean.Constructive.R.add_respects' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.R.add_respects' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.add_respects
 
-/-- info: 'TDLean.Constructive.R.neg_respects' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.R.neg_respects' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.neg_respects
 
@@ -159,7 +159,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.UCFun.apply
 
-/-- info: 'TDLean.Constructive.UCFun.double' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.UCFun.double' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.UCFun.double
 

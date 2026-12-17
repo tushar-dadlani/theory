@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSdec
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -85,17 +86,17 @@ theorem loc_h (i e : Nat) : hNum i e * (cid i e * cid i e) ≤ hDen i e * cconv 
     have hc : cconv fNc cid i 1 = p + 241 := by
       show fNc i 0 * cid i (1 - 0) + (fNc i 1 * cid i (1 - 1) + 0) = p + 241
       show 1 * p ^ 1 + (241 * p ^ 0 + 0) = p + 241
-      rw [Int.pow_one, Int.pow_zero]; ring
+      rw [Int.pow_one, Int.pow_zero]; iring
     rw [hc]
     show (if 1 = 0 then (1 : Int) else (p ^ 1 + p ^ (1 - 1)) * p ^ 2 * (if 1 = 0 then (1 : Int) else if 1 = 1 then p + 7 else _) ^ 2) *
         (p ^ 1 * p ^ 1) ≤ (if 1 = 0 then (1 : Int) else (p - 1) ^ 2 * (p ^ 1 * (if 1 = 1 then p else 1)) ^ 2) * (p + 241)
     rw [if_neg (by decide), if_neg (by decide), if_pos rfl, if_neg (by decide), if_pos rfl]
-    have key : (p - 1) ^ 2 * (p + 241) - (p + 1) * (p + 7) ^ 2 = 32 * ((7 * p - 3) * (p - 2)) := by ring
+    have key : (p - 1) ^ 2 * (p + 241) - (p + 1) * (p + 7) ^ 2 = 32 * ((7 * p - 3) * (p - 2)) := by iring
     have hk : 0 ≤ (7 * p - 3) * (p - 2) := Int.mul_nonneg (by omega) (by omega)
     have hp4 : 0 ≤ p ^ 4 := Int.pow_nonneg hp0
     have e1 : (p ^ 1 + p ^ (1 - 1)) * p ^ 2 * (p + 7) ^ 2 * (p ^ 1 * p ^ 1) = p ^ 4 * ((p + 1) * (p + 7) ^ 2) := by
-      rw [show 1 - 1 = 0 from rfl]; ring
-    have e2 : (p - 1) ^ 2 * (p ^ 1 * p) ^ 2 * (p + 241) = p ^ 4 * ((p - 1) ^ 2 * (p + 241)) := by ring
+      rw [show 1 - 1 = 0 from rfl]; iring
+    have e2 : (p - 1) ^ 2 * (p ^ 1 * p) ^ 2 * (p + 241) = p ^ 4 * ((p - 1) ^ 2 * (p + 241)) := by iring
     rw [e1, e2]
     exact Int.mul_le_mul_of_nonneg_left (by omega) hp4
   -- `e ≥ 2`
@@ -121,15 +122,15 @@ theorem loc_h (i e : Nat) : hNum i e * (cid i e * cid i e) ≤ hDen i e * cconv 
   have hD0 : 0 ≤ (p - 1) ^ 2 * (q * p) ^ 2 := Int.mul_nonneg (Int.pow_nonneg (by omega)) (Int.pow_nonneg (Int.mul_nonneg hq hp0))
   refine Int.le_trans ?_ (Int.mul_le_mul_of_nonneg_left hc hD0)
   rw [hpe]
-  have key : 6 * (p - 1) ^ 2 - p * (p + 1) = (5 * p - 3) * (p - 2) := by ring
+  have key : 6 * (p - 1) ^ 2 - p * (p + 1) = (5 * p - 3) * (p - 2) := by iring
   have hk : 0 ≤ (5 * p - 3) * (p - 2) := Int.mul_nonneg (by omega) (by omega)
   have hA : 0 ≤ (2 * ((k + 1 : Nat) : Int) + 4) ^ 2 * (q * p) ^ 2 * q := by
     refine Int.mul_nonneg (Int.mul_nonneg ?_ (Int.pow_nonneg (Int.mul_nonneg hq hp0))) hq
     rw [Int.pow_succ, Int.pow_one]; exact isq_nonneg _
   have e1 : (q * p + q) * p ^ 2 * (2 * ((k + 1 : Nat) : Int) + 4) ^ 2 * (q * p * (q * p)) =
-      ((2 * ((k + 1 : Nat) : Int) + 4) ^ 2 * (q * p) ^ 2 * q) * (p * (p + 1)) * p := by ring
+      ((2 * ((k + 1 : Nat) : Int) + 4) ^ 2 * (q * p) ^ 2 * q) * (p * (p + 1)) * p := by iring
   have e2 : (p - 1) ^ 2 * (q * p) ^ 2 * (6 * (2 * ((k + 1 : Nat) : Int) + 4) ^ 2 * (q * p)) =
-      ((2 * ((k + 1 : Nat) : Int) + 4) ^ 2 * (q * p) ^ 2 * q) * (6 * (p - 1) ^ 2) * p := by ring
+      ((2 * ((k + 1 : Nat) : Int) + 4) ^ 2 * (q * p) ^ 2 * q) * (6 * (p - 1) ^ 2) * p := by iring
   rw [e1, e2]
   exact Int.mul_le_mul_of_nonneg_right (Int.mul_le_mul_of_nonneg_left (by omega) hA) hp0
 
@@ -283,7 +284,7 @@ theorem h_ident {ρ : Nat} (hρ : 0 < ρ) (N : Nat) :
     unfold hDen
     rw [if_neg he, if_neg he]
     simp only [ite_true]
-    ring
+    iring
 
 theorem zprod_nonneg' {f : Nat → Int} (h : ∀ i, 0 ≤ f i) : ∀ n, 0 ≤ zprod f n
   | 0 => show (0 : Int) ≤ 1 by decide
@@ -318,7 +319,7 @@ theorem hq_le {ρ : Nat} (hρ : 0 < ρ) (N : Nat) :
   refine Int.le_of_eq ?_
   have := h_ident hρ N
   show mulN (cconv cAbsMu cid) ρ * (RSp (Sρ ρ) ρ * hNP ρ (Mρ ρ N)) * (RSp (Sρ ρ) ρ * hNP ρ (Mρ ρ N)) * mulN hDen ρ = _
-  rw [this]; ring
+  rw [this]; iring
 
 /-- **The `ρ`-term of `S(ε)`**: `|J_ε(ρ)|·|Ŷ_ρ|² ≤ K²·h(ρ)` with `K = 64η(e^{2ηℓ}C₁₃)²e^{εℓ}`. -/
 theorem JY_le (ρ : Nat) (hρ : 0 < ρ) {m : Nat} {ε : Q} (hε0 : Q.Le 0 ε) (hε : Q.Le (ε + ε) (invSucc m)) (N : Nat) :

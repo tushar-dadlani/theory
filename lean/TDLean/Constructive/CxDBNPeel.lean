@@ -17,6 +17,7 @@
 import TDLean.Constructive.CxDBNRoots
 import TDLean.Constructive.CxPigeon
 import TDLean.Constructive.CxPolyBd
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -131,7 +132,7 @@ theorem dbp_cancel (h : List Cx) (b : Cx) (H : ∀ y, Eqv (peval h y * (y + -b))
       (e2 := .add (.add (.var 0) (.neg (.var 1))) (.neg (.var 2))) (fun v => by dbc) (fun v => by dbc)
   have hpar := dbp_par (x + -b) (invSucc k)
   have hsq : Q.Eqv (invSucc (k * k + k + k)) (invSucc k * invSucc k) := by
-    unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
   rcases (ltQ_margin (k * k + k + k)).cotrans (normSq (x + ofR (R.ofQ (invSucc k)) + -b)) with h1 | h1
   · exact dbp_near H hy1 hd1 (jg_le_of_lt h1)
   · refine dbp_near H hy2 hd2 (c := 2 * (k * k + k + k) + 1) ?_

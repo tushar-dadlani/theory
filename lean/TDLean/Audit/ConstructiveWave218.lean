@@ -71,7 +71,7 @@ import TDLean.Constructive.CxLogPoly
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.mq_add_eqv
 
-/-- info: 'TDLean.Constructive.Cx.lq_one_le' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.lq_one_le' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.lq_one_le
 

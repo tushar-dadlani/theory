@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxCauchyPrep
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -58,7 +59,7 @@ theorem step_alg (a b c iv dp d f W : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [a.re, a.im, b.re, b.im, c.re, c.im, iv.re, iv.im, dp.re, dp.im, d.re, d.im, f.re,
       f.im, W.re, W.im]
     (e1 := (.add (.add (.add (.mul (.add (.mul (.add (.var 0) (.neg (.var 4))) (.var 6)) (.neg
@@ -91,7 +92,7 @@ theorem step_alg (a b c iv dp d f W : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem segh_alg (z t w h : Cx) : Eqv (z + t * ((w + h) + -z)) ((z + t * (w + -z)) + t * h) :=
   ⟨RE.eqv [z.re, z.im, t.re, t.im, w.re, w.im, h.re, h.im]
@@ -156,7 +157,7 @@ theorem zc_alg (z c : Cx) : Eqv (z + ofR (R.ofQ 1) * (c + -z)) c :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [z.re, z.im, c.re, c.im]
     (e1 := (.add (.var 1) (.add (.mul (.const 1) (.add (.var 3) (.neg (.var 1)))) (.mul (.const 0)
       (.add (.var 2) (.neg (.var 0)))))))
@@ -165,7 +166,7 @@ theorem zc_alg (z c : Cx) : Eqv (z + ofR (R.ofQ 1) * (c + -z)) c :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem sh_alg (w h z0 : Cx) : Eqv ((w + h) + -z0) ((w + -z0) + h) :=
   ⟨RE.eqv [w.re, w.im, h.re, h.im, z0.re, z0.im]
@@ -331,7 +332,7 @@ theorem circ_apart {m : Nat} {z0 z : Cx} (hz : R.Le (norm (z + -z0)) (R.ofQ (inv
     RE.eqv [] (e1 := .const (invSucc (2 * m + 1)))
       (e2 := .add (.const (rho m)) (.neg (.const (invSucc (2 * m + 1))))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv rho; simp only [add_num, add_den, neg_num, neg_den,
-          invSucc, Int.natCast_mul]; push_cast; ring
+          invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
   exact R.le_of_eqv_of_le hq (R.le_of_le_of_eqv (R.add_le_add h (R.le_refl _))
     (RE.eqv [W] (e1 := .add (.add (.var 0) (.const (invSucc (2 * m + 1))))
       (.neg (.const (invSucc (2 * m + 1))))) (e2 := .var 0) fun v => by qring))
@@ -363,7 +364,7 @@ theorem seg_mem {m : Nat} {z0 z : Cx} (hz : R.Le (norm (z + -z0)) (R.ofQ (invSuc
   refine R.le_of_eqv_of_le (norm_respects (segz_alg _ _ _ _)) (R.le_trans (norm_add_le _ _)
     (R.le_trans (R.add_le_add hz hτW) (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le (Q.le_of_eqv ?_)))))
   unfold Q.Eqv rho; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-    Int.natCast_mul]; push_cast; ring
+    Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem circ_mem (z0 : Cx) (m : Nat) (t : R) : DS z0 m (cpath z0 (R.ofQ (rho m)) t) :=
   R.le_of_eqv_of_le (norm_respects (csub_alg _ _)) (R.le_trans (norm_circ_le m t)
@@ -377,7 +378,7 @@ theorem DS_shift (z0 : Cx) (m : Nat) {w : Cx} (n : Nat) (hw : DS z0 m w) (hn : m
       (R.ofQ_le (invSucc_nonneg n)))))) (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le
         (Q.le_trans (Q.add_le_add (Q.le_refl _) (invSucc_anti hn)) (Q.le_of_eqv (by
           unfold Q.Eqv rho; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-            Int.natCast_mul]; push_cast; ring)))))))
+            Int.natCast_mul]; first | iring | (push_cast; iring))))))))
 
 /-! ## Lipschitz paths -/
 

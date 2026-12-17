@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxLineK4UC
 import TDLean.Constructive.CxGaussShift
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -104,7 +105,7 @@ theorem shift_gen {F : Cx → Cx} (Fe : ∀ {a b : Cx}, Eqv a b → Eqv (F a) (F
     fun v => by
       simp only [RE.ev]; generalize C * Bb = E; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_add]; push_cast; ring
+        show (0 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_add]; push_cast; iring
 
 end Cx
 

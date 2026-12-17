@@ -12,6 +12,7 @@
   `∫ₐᵇ exp = exp b − exp a`. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.LogDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -34,7 +35,7 @@ theorem R.sumR_telescope (F g : Nat → R) : ∀ n,
           (.add (.add (.var 3) (.neg (.var 0))) (.neg (.var 4))))
         (e2 := .add (.add (.var 3) (.neg (.var 1))) (.neg (.add (.var 2) (.var 4)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul]; ring)
+          Int.natCast_mul]; iring)
 
 theorem R.abs_sumR_le (g : Nat → R) : ∀ n,
     R.Le (R.abs (R.sumR g n)) (R.sumR (fun i => R.abs (g i)) n)
@@ -83,19 +84,19 @@ theorem pt_succ (a b : Q) (N i : Nat) :
   unfold R.pt
   generalize R.step a b N = h
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem pt_zero (a b : Q) (N : Nat) : Q.Eqv (R.pt a b N 0) a := by
   unfold R.pt
   generalize R.step a b N = h
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem pt_top (a b : Q) (N : Nat) : Q.Eqv (R.pt a b N (N + 1)) b := by
   unfold R.pt R.step Q.Eqv
   simp only [add_num, add_den, sub_def, neg_num, neg_den, mul_num, mul_den, ofInt, invSucc,
     Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- The partition points stay in `[−M, M]`: `pt i = (1 − s) a + s b` with
   `s = i/(N+1) ∈ [0, 1]`. -/
@@ -108,7 +109,7 @@ theorem pt_le {a b : Q} {M N i : Nat} (ha : Q.Le (Q.abs a) (mq M)) (hb : Q.Le (Q
       show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
       show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
     have := Int.ofNat_le.2 hi
-    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one] at this ⊢
+    simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one] at this ⊢
     omega
   have h1s := le_sub_of_add_le hs1
   have e : Q.Eqv (R.pt a b N i) ((1 - ofInt (i : Int) * invSucc N) * a +
@@ -116,7 +117,7 @@ theorem pt_le {a b : Q} {M N i : Nat} (ha : Q.Le (Q.abs a) (mq M)) (hb : Q.Le (Q
     unfold R.pt R.step Q.Eqv
     simp only [add_num, add_den, sub_def, neg_num, neg_den, mul_num, mul_den, ofInt, invSucc,
       show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
   generalize ofInt (i : Int) * invSucc N = s at hs0 h1s e
   have t1 : Q.Le (Q.abs ((1 - s) * a)) ((1 - s) * mq M) :=
     Q.le_of_eqv_of_le (Q.eqv_symm (Q.eqv_trans (abs_mul _ _)
@@ -130,7 +131,7 @@ theorem pt_le {a b : Q} {M N i : Nat} (ha : Q.Le (Q.abs a) (mq M)) (hb : Q.Le (Q
     (Q.le_of_le_of_eqv (Q.add_le_add t1 t2) ?_))
   unfold Q.Eqv; simp only [add_num, add_den, sub_def, neg_num, neg_den, mul_num, mul_den, mq,
     ofInt, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-  ring
+  iring
 
 /-! ## The fundamental theorem of calculus -/
 
@@ -141,7 +142,7 @@ theorem total_eqv (N k : Nat) (a b : Q) :
     Q.eqv_trans (abs_mul _ _) (Q.mul_respects (Q.eqv_refl _) (abs_invSucc N))
   refine Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) (Q.mul_respects (Q.eqv_refl _) e)) ?_
   generalize Q.abs (b - a) = A
-  unfold Q.Eqv; simp only [mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **The fundamental theorem of calculus**: if `F' = f` on `[−M, M]` with modulus `ω`
   (`F` respecting equality, `M ≥ 1`), then for rationals `a, b ∈ [−M, M]`, `F(b) − F(a)` is an
@@ -187,10 +188,10 @@ theorem six_le (m j : Nat) (h : 6 * (2 * j + 1 + 1) ≤ m + 1) :
       (invSucc (2 * j + 1)) := by
   refine Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le (S := 6) h)
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem small_rearr (P J : Q) : Q.Eqv (P + ((J + P) + P)) (((P + P) + P) + J) := by
-  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- Reals within `C/(k+1)` of each other for every `k` are equal. -/
 theorem R.eqv_of_small {X Y : R} {C : Nat}
@@ -239,7 +240,7 @@ theorem R.integral_unique {f : R → R} {a b : Q} {I I' : R} {δ1 δ2 : Nat → 
         (e2 := .add (.add (.var 0) (.neg (.var 2))) (.neg (.add (.var 1) (.neg (.var 2)))))
         fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul]; ring
+          Int.natCast_mul]; iring
     have eN : R.Eqv (R.abs (-(I' + -S))) (R.abs (I' + -S)) :=
       RE.eqv [I' + -S] (e1 := .abs (.neg (.var 0))) (e2 := .abs (.var 0)) fun _ => by
         simp only [RE.ev]; exact abs_neg _
@@ -251,7 +252,7 @@ theorem R.integral_unique {f : R → R} {a b : Q} {I I' : R} {δ1 δ2 : Nat → 
     refine Q.le_trans (Q.add_le_add (Q.mul_le_mul_left' (invSucc_nonneg k) hc)
       (Q.mul_le_mul_left' (invSucc_nonneg k) hc)) (Q.le_of_eqv ?_)
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
-      Int.natCast_mul]; push_cast; ring
+      Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-! ## A first integral -/
 

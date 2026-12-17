@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxTuringFar
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -21,7 +22,7 @@ open Q
 namespace Cx
 
 theorem yC_zero (y0 : Q) (S : Nat) : Q.Eqv (yC y0 S 0) y0 := by
-  unfold yC Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+  unfold yC Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
 
 /-- The line `iy = 0` is at height `T − ¼`. -/
 theorem zHt_zero (T : Nat) : Q.Eqv (zHt T 0) (mq T + y0c) := Q.add_respects (Q.eqv_refl _) (yC_zero _ _)

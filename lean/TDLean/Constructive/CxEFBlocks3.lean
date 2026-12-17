@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEFBlocks2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -33,9 +34,9 @@ theorem vint_conj {F : Cx → Cx} (hFe : ∀ {a b : Cx}, Eqv a b → Eqv (F a) (
     fun a b s t h => mul_respects (hFe (vp_resp x a b h)) (eqv_refl _)
   have hab : Q.Le r.y1 r.y2 := Q.le_of_lt r.hy
   have e2 : Q.Eqv (-r.y2) (0 - r.y2) := by unfold Q.Eqv; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den,
-    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
   have e1 : Q.Eqv (-r.y1) (0 - r.y1) := by unfold Q.Eqv; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den,
-    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
   have ha' : Q.Le (Q.abs (0 - r.y2)) (mq M) := Q.le_of_eqv_of_le (Q.abs_respects e2) hM'.y1
   have hb' : Q.Le (Q.abs (0 - r.y1)) (mq M) := Q.le_of_eqv_of_le (Q.abs_respects e1) hM'.y2
   have u := vp_uci hF hx1 hx2 M

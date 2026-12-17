@@ -9,6 +9,7 @@
 -/
 import TDLean.Constructive.CxZFHMu
 import TDLean.Constructive.CxPerron1Mu
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -156,7 +157,7 @@ theorem left_intM {N U : Nat} (hU : P.UHyp U) {ω : Nat → Nat} (hF : UCS P.rP.
       simp only [RE.ev]; generalize v 0 = a
       have e : Q.abs (1 - -1) = mq 2 := rfl
       rw [e]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]
-      push_cast; ring
+      push_cast; iring
 
 /-! ### The right side is the Perron integral -/
 

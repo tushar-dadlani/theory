@@ -19,6 +19,7 @@
 -/
 import TDLean.Constructive.CxXiA1
 import TDLean.Constructive.CxGamSharp
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -85,7 +86,7 @@ theorem gb_arith {L P a b c : R}
           (.neg (.const (mq 1)))) (.neg (.const (rhoBd 46))))))
       fun _ => by
         simp only [RE.ev]; unfold Q.Eqv qGB rhoBd; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-          invSucc]; push_cast; ring
+          invSucc]; push_cast; iring
   · exact RE.eqv [a, b, c]
       (e1 := .add (.add (.var 0) (.var 0)) (.add (.add (.var 1) (.var 2)) (.add (.var 1) (.var 2))))
       (e2 := .add (.add (.var 0) (.add (.var 1) (.var 2))) (.add (.var 0) (.add (.var 1) (.var 2)))) fun _ => by qringc
@@ -155,7 +156,7 @@ theorem gam_band_nsq {S N : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc (2 * 1 + 1)
       (e1 := .add (.mul (.add (.var 0) (.neg (.const (invSucc 3)))) (.var 1)) (.neg (.mul (.const (invSucc 3)) (.var 1))))
       (e2 := .mul (.add (.var 0) (.neg (.const qhalf))) (.var 1)) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc];
-          push_cast; ring
+          push_cast; iring
   have hiw : R.Eqv (R.abs (wk w 0).im) (R.abs w.im) := R.abs_respects (wk_zero w).2
   have pB : R.Le (-(R.ofQ (invSucc 1) * (R.abs w.im * R.piHalf + R.abs w.im * R.piHalf)))
       (-(R.abs (wk w 0).im * R.piHalf)) := by
@@ -194,7 +195,7 @@ theorem one_le_of_exp {X y : R} {c : Nat} (h : R.Le (R.ofQ (invSucc c) * R.exp (
       (R.mul_respects (R.eqv_refl _) e1)))
     exact RE.eqv [] (e1 := .const 1) (e2 := .mul (.mul (.const (mq (c + 1))) (.const (invSucc c))) (.const 1)) fun _ => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-      simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   · exact RE.eqv [R.exp X, y] (e1 := .mul (.mul (.const (mq (c + 1))) (.var 0)) (.var 1))
       (e2 := .mul (.const (mq (c + 1))) (.mul (.var 0) (.var 1))) fun _ => by qrh
 
@@ -256,7 +257,7 @@ theorem xi_sharpD {σ0 : Q} (hD : ZeroFreeHalfPlaneUD (R.ofQ σ0)) {m0 j m : Nat
   exact RE.eqv [nP, Ex, nG, Zn]
     (e1 := .mul (.const (mq (1 * (3999 + 1) * M))) (.mul (.mul (.var 0) (.mul (.var 1) (.var 2))) (.var 3)))
     (e2 := .mul (.const (mq (4000 * M))) (.mul (.var 1) (.mul (.mul (.var 0) (.var 2)) (.var 3)))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- The sharp constant under RH (computable relative to RH). -/
 def xiShRH (hRH : RiemannHypothesis) (m0 j m n T : Nat) : Nat :=

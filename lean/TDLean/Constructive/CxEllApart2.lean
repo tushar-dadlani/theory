@@ -16,6 +16,7 @@
 import TDLean.Constructive.CxEllApart
 import TDLean.Constructive.CxEllDist
 import TDLean.Constructive.CxEllDup
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -118,23 +119,23 @@ theorem ap_z_addI (A B : Int) (N : Nat) :
 /-- One step `A ↦ A + (N+1)`. -/
 def th1_stR (N : Nat) (B : Int) (k : Nat) (A : Int) (a : CInv (ellTh1 (ofR R.pi * apz (A + (k : Int) * ((N : Int) + 1)) B N))) :
     CInv (ellTh1 (ofR R.pi * apz (A + ((k + 1 : Nat) : Int) * ((N : Int) + 1)) B N)) :=
-  (th1_addR a).congr (ellTh1_congr (eqv_trans (eqv_symm (ap_z_addR _ B N)) (ap_apz_idx N (by push_cast; ring) rfl)))
+  (th1_addR a).congr (ellTh1_congr (eqv_trans (eqv_symm (ap_z_addR _ B N)) (ap_apz_idx N (by push_cast; iring) rfl)))
 
 def th1_stL (N : Nat) (B : Int) (k : Nat) (A : Int) (a : CInv (ellTh1 (ofR R.pi * apz (A - (k : Int) * ((N : Int) + 1)) B N))) :
     CInv (ellTh1 (ofR R.pi * apz (A - ((k + 1 : Nat) : Int) * ((N : Int) + 1)) B N)) :=
   th1_subR (a.congr (ellTh1_congr (eqv_trans
     (ap_apz_idx N (show A - (k : Int) * ((N : Int) + 1) = (A - ((k + 1 : Nat) : Int) * ((N : Int) + 1)) + ((N : Int) + 1) by
-      push_cast; ring) rfl) (ap_z_addR _ B N))))
+      push_cast; iring) rfl) (ap_z_addR _ B N))))
 
 def th1_stRI (N : Nat) (A : Int) (k : Nat) (B : Int) (a : CInv (ellTh1 (ofR R.pi * apz A (B + (k : Int) * ((N : Int) + 1)) N))) :
     CInv (ellTh1 (ofR R.pi * apz A (B + ((k + 1 : Nat) : Int) * ((N : Int) + 1)) N)) :=
-  (th1_addI a).congr (ellTh1_congr (eqv_trans (eqv_symm (ap_z_addI A _ N)) (ap_apz_idx N rfl (by push_cast; ring))))
+  (th1_addI a).congr (ellTh1_congr (eqv_trans (eqv_symm (ap_z_addI A _ N)) (ap_apz_idx N rfl (by push_cast; iring))))
 
 def th1_stLI (N : Nat) (A : Int) (k : Nat) (B : Int) (a : CInv (ellTh1 (ofR R.pi * apz A (B - (k : Int) * ((N : Int) + 1)) N))) :
     CInv (ellTh1 (ofR R.pi * apz A (B - ((k + 1 : Nat) : Int) * ((N : Int) + 1)) N)) :=
   th1_subI (a.congr (ellTh1_congr (eqv_trans
     (ap_apz_idx N rfl (show B - (k : Int) * ((N : Int) + 1) = (B - ((k + 1 : Nat) : Int) * ((N : Int) + 1)) + ((N : Int) + 1) by
-      push_cast; ring)) (ap_z_addI A _ N))))
+      push_cast; iring)) (ap_z_addI A _ N))))
 
 def th1_st0 (N : Nat) (A B A' B' : Int) (hA : A = A') (hB : B = B') (a : CInv (ellTh1 (ofR R.pi * apz A B N))) :
     CInv (ellTh1 (ofR R.pi * apz A' B' N)) :=
@@ -143,38 +144,38 @@ def th1_st0 (N : Nat) (A B A' B' : Int) (hA : A = A') (hB : B = B') (a : CInv (e
 /-- Shift the real coordinate by `+k(N+1)`. -/
 def th1_shR (N : Nat) (B : Int) (A : Int) (a : CInv (ellTh1 (ofR R.pi * apz A B N))) : (k : Nat) →
     CInv (ellTh1 (ofR R.pi * apz (A + (k : Int) * ((N : Int) + 1)) B N))
-  | 0 => th1_st0 N A B _ B (by push_cast; ring) rfl a
+  | 0 => th1_st0 N A B _ B (by push_cast; iring) rfl a
   | k + 1 => th1_stR N B k A (th1_shR N B A a k)
 
 /-- Shift the real coordinate by `−k(N+1)`. -/
 def th1_shL (N : Nat) (B : Int) (A : Int) (a : CInv (ellTh1 (ofR R.pi * apz A B N))) : (k : Nat) →
     CInv (ellTh1 (ofR R.pi * apz (A - (k : Int) * ((N : Int) + 1)) B N))
-  | 0 => th1_st0 N A B _ B (by push_cast; ring) rfl a
+  | 0 => th1_st0 N A B _ B (by push_cast; iring) rfl a
   | k + 1 => th1_stL N B k A (th1_shL N B A a k)
 
 /-- Shift the imaginary coordinate by `+k(N+1)`. -/
 def th1_shRI (N : Nat) (A : Int) (B : Int) (a : CInv (ellTh1 (ofR R.pi * apz A B N))) : (k : Nat) →
     CInv (ellTh1 (ofR R.pi * apz A (B + (k : Int) * ((N : Int) + 1)) N))
-  | 0 => th1_st0 N A B A _ rfl (by push_cast; ring) a
+  | 0 => th1_st0 N A B A _ rfl (by push_cast; iring) a
   | k + 1 => th1_stRI N A k B (th1_shRI N A B a k)
 
 /-- Shift the imaginary coordinate by `−k(N+1)`. -/
 def th1_shLI (N : Nat) (A : Int) (B : Int) (a : CInv (ellTh1 (ofR R.pi * apz A B N))) : (k : Nat) →
     CInv (ellTh1 (ofR R.pi * apz A (B - (k : Int) * ((N : Int) + 1)) N))
-  | 0 => th1_st0 N A B A _ rfl (by push_cast; ring) a
+  | 0 => th1_st0 N A B A _ rfl (by push_cast; iring) a
   | k + 1 => th1_stLI N A k B (th1_shLI N A B a k)
 
 /-- Shift the real coordinate by `m(N+1)`, `m ∈ ℤ`. -/
 def th1_shZR (N : Nat) (B : Int) (A : Int) (a : CInv (ellTh1 (ofR R.pi * apz A B N))) :
     (m : Int) → CInv (ellTh1 (ofR R.pi * apz (A + m * ((N : Int) + 1)) B N))
   | Int.ofNat k => th1_shR N B A a k
-  | Int.negSucc k => th1_st0 N _ B _ B (by rw [Int.negSucc_eq]; push_cast; ring) rfl (th1_shL N B A a (k + 1))
+  | Int.negSucc k => th1_st0 N _ B _ B (by rw [Int.negSucc_eq]; push_cast; iring) rfl (th1_shL N B A a (k + 1))
 
 /-- Shift the imaginary coordinate by `n(N+1)`, `n ∈ ℤ`. -/
 def th1_shZI (N : Nat) (A : Int) (B : Int) (a : CInv (ellTh1 (ofR R.pi * apz A B N))) :
     (n : Int) → CInv (ellTh1 (ofR R.pi * apz A (B + n * ((N : Int) + 1)) N))
   | Int.ofNat k => th1_shRI N A B a k
-  | Int.negSucc k => th1_st0 N A _ A _ rfl (by rw [Int.negSucc_eq]; push_cast; ring) (th1_shLI N A B a (k + 1))
+  | Int.negSucc k => th1_st0 N A _ A _ rfl (by rw [Int.negSucc_eq]; push_cast; iring) (th1_shLI N A B a (k + 1))
 
 /-- **Lattice shifts**: an inverse of `θ₁(πz)` gives one of `θ₁(π(z + m + ni))`. -/
 def th1_shZ (A B : Int) (N : Nat) (m n : Int) (a : CInv (ellTh1 (ofR R.pi * apz A B N))) :
@@ -197,7 +198,7 @@ theorem apRed_bd2 (A : Int) (N : Nat) : -((N : Int) + 1) ≤ 2 * apRed A N ∧ 2
   unfold apRed apQt
   generalize (2 * A + ((N : Int) + 1)) / (2 * ((N : Int) + 1)) = q at h1 ⊢
   generalize (2 * A + ((N : Int) + 1)) % (2 * ((N : Int) + 1)) = r at h1 h2 h3
-  rw [show 2 * ((N : Int) + 1) * q = 2 * (q * ((N : Int) + 1)) by ring] at h1
+  rw [show 2 * ((N : Int) + 1) * q = 2 * (q * ((N : Int) + 1)) by iring] at h1
   generalize q * ((N : Int) + 1) = X at h1 ⊢
   constructor <;> omega
 
@@ -219,7 +220,7 @@ theorem apRed_bd (A : Int) (N : Nat) : 2 * (apRed A N).natAbs ≤ N + 1 := by
   omega
 
 theorem apRed_eq (A : Int) (N : Nat) : apRed A N + apQt A N * ((N : Int) + 1) = A := by
-  unfold apRed; ring
+  unfold apRed; iring
 
 theorem ap_red_zero {A : Int} {N : Nat} (h : (apRed A N).natAbs = 0) : ((N : Int) + 1) ∣ A :=
   ⟨apQt A N, by
@@ -227,7 +228,7 @@ theorem ap_red_zero {A : Int} {N : Nat} (h : (apRed A N).natAbs = 0) : ((N : Int
     have h0 : apRed A N = 0 := Int.natAbs_eq_zero.mp h
     rw [h0] at e
     calc A = 0 + apQt A N * ((N : Int) + 1) := e.symm
-      _ = ((N : Int) + 1) * apQt A N := by ring⟩
+      _ = ((N : Int) + 1) * apQt A N := by iring⟩
 
 /-- Off the lattice the reduced point is not `0`. -/
 theorem ap_red_pos {A B : Int} {N : Nat} (h : ¬ (((N : Int) + 1) ∣ A ∧ ((N : Int) + 1) ∣ B)) :

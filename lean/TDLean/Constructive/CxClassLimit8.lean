@@ -32,6 +32,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxClassLimit7
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -50,7 +51,7 @@ theorem hY2 {L : Nat} {Y : R} (hY : R.Le (R.ofQ (invSucc L)) Y) :
     R.Le (R.ofQ (invSucc (2 * L + 1))) (R.ofQ (invSucc 1) * Y) := by
   refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc (2 * L + 1)))
     (e2 := .mul (.const (invSucc 1)) (.const (invSucc L))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring))
+      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring))
     (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) hY)
 
 theorem sq_pos_q (a b : Int) (h : a * a + b * b ≠ 0) :
@@ -64,7 +65,7 @@ theorem sq_pos_q (a b : Int) (h : a * a + b * b ≠ 0) :
   generalize a * a = X at *
   generalize b * b = Z at *
   have : 1 ≤ X + Z := by omega
-  have e2 : 1 * ((X * 1 + Z * 1) * 1 + -1) * 1 = X + Z - 1 := by ring
+  have e2 : 1 * ((X * 1 + Z * 1) * 1 + -1) * 1 = X + Z - 1 := by iring
   rw [e2]; omega
 
 /-- `e^{−πa²Y} e^{−πb²Y} ≤ e^{−πY/2} · e^{−πa²Y/2} e^{−πb²Y/2}` for `a² + b² ≥ 1`. -/
@@ -91,7 +92,7 @@ theorem tail_exp (a b : Int) (h : a * a + b * b ≠ 0) {Y : R} (hY : R.Le (R.ofQ
       simp only [RE.ev]; generalize ofInt (a * a) = A; generalize ofInt (b * b) = B
       generalize v 0 = x0; generalize v 1 = x1; unfold Q.Eqv invSucc
       simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem tail_alg8 (E x z : R) (K : Nat) :
     R.Eqv (R.ofQ (mq 2) * (E * ((R.ofQ (mq K) * x) * (R.ofQ (mq K) * z))))
@@ -100,7 +101,7 @@ theorem tail_alg8 (E x z : R) (K : Nat) :
     (e1 := .mul (.const (mq 2)) (.mul (.var 0) (.mul (.mul (.const (mq K)) (.var 1)) (.mul (.const (mq K)) (.var 2)))))
     (e2 := .mul (.mul (.var 0) (.mul (.const (mq (2 * K))) (.var 1))) (.mul (.const (mq K)) (.var 2))) fun v => by
       simp only [RE.ev]; generalize v 0 = x0; generalize v 1 = x1; generalize v 2 = x2; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- `e^{−πY/2}`. -/
 abbrev Eh (Y : R) : R := R.exp (-(R.pi * (R.ofQ (invSucc 1) * Y)))
@@ -162,7 +163,7 @@ theorem ctail_mid_alg (E x : R) (A B : Nat) :
       (.mul (.mul (.var 0) (.mul (.const (mq A)) (.var 1))) (.const (mq B)))) (.const (mq (0 + 2))))
     (e2 := .mul (.mul (.var 0) (.const (mq (4 * A * B)))) (.var 1)) fun v => by
       simp only [RE.ev]; generalize v 0 = x0; generalize v 1 = x1; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem ctail_out_alg (E : R) (A B : Nat) :
     R.Eqv (((E * R.ofQ (mq (4 * A * B))) + (E * R.ofQ (mq (4 * A * B)))) * R.ofQ (mq (0 + 2)))
@@ -172,7 +173,7 @@ theorem ctail_out_alg (E : R) (A B : Nat) :
       (.const (mq (0 + 2))))
     (e2 := .mul (.const (mq (16 * A * B))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x0; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **The tail bound of a class sum**: `‖Cls1 P k l (Y)‖ ≤ 16 · 2KE · KEt · e^{−πY/2}`. -/
 theorem cls_tail (P k l : Nat) {L : Nat} {Y : R} (hY : R.Le (R.ofQ (invSucc L)) Y) :
@@ -210,7 +211,7 @@ theorem dual_alg (A B C D : Nat) (E : R) :
       (.mul (.const (mq 4)) (.mul (.const (mq D)) (.var 0))))))
     (e2 := .mul (.const (mq (A * (B * (C * (4 * D)))))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x0; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **The dual tail**: `‖(−i/M) DualS P r s (Y)‖ ≤ BB · e^{−πY/2}`. -/
 theorem dual_tail (P r s : Nat) (hr : r < P + 1) (hs : s < P + 1) {L : Nat} {Y : R}
@@ -248,15 +249,15 @@ theorem lnat_le (m : Nat) : R.Le (R.lnat m) (R.ofQ (mq m)) := by
     (R.one_add_le_exp (R.ofQ_le (ofInt_nonneg m)))))
   exact RE.eqv [] (e1 := .const (mq (m + 1))) (e2 := .add (.const 1) (.const (mq m))) fun v => by
     simp only [RE.ev]; unfold Q.Eqv mq ofInt
-    simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem q_lim1 (m P : Nat) :
     Q.Le (mq m) (invSucc 1 * (mq (2 * m * (P * P + 2 * P + 1) + 1) * (invSucc P * invSucc P))) := by
   unfold Q.Le mq ofInt invSucc
   simp only [mul_num, mul_den]
   push_cast
-  have e : (m : Int) * (2 * (1 * ((P + 1) * (P + 1)))) = 2 * m * (P * P + 2 * P + 1) := by ring
-  have e2 : 1 * ((2 * (m : Int) * (P * P + 2 * P + 1) + 1) * 1) * 1 = 2 * m * (P * P + 2 * P + 1) + 1 := by ring
+  have e : (m : Int) * (2 * (1 * ((P + 1) * (P + 1)))) = 2 * m * (P * P + 2 * P + 1) := by iring
+  have e2 : 1 * ((2 * (m : Int) * (P * P + 2 * P + 1) + 1) * 1) * 1 = 2 * m * (P * P + 2 * P + 1) + 1 := by iring
   rw [e, e2]
   omega
 
@@ -264,8 +265,8 @@ theorem q_lim2 (B e : Nat) : Q.Le (mq B * invSucc (B * (e + 1))) (invSucc e) := 
   unfold Q.Le mq ofInt invSucc
   simp only [mul_num, mul_den]
   push_cast
-  have e1 : ((B : Int) * 1) * ((e : Int) + 1) = B * (e + 1) := by ring
-  have e2 : (1 : Int) * (1 * ((B * (e + 1) + 1 : Nat) : Int)) = B * (e + 1) + 1 := by push_cast; ring
+  have e1 : ((B : Int) * 1) * ((e : Int) + 1) = B * (e + 1) := by iring
+  have e2 : (1 : Int) * (1 * ((B * (e + 1) + 1 : Nat) : Int)) = B * (e + 1) + 1 := by push_cast; iring
   rw [e1]
   generalize (B : Int) * (e + 1) = X at *
   omega
@@ -314,7 +315,7 @@ theorem cls_lim (P r s : Nat) (hr : r < P + 1) (hs : s < P + 1) (e : Nat) :
     have h0 : R.Le (R.ofQ 0) (R.ofQ (invSucc 1) * Y) := R.le_trans (R.ofQ_le (ofInt_nonneg m)) hq
     refine R.le_trans (lnat_le m) (R.le_trans hq (R.le_trans (R.le_of_eqv (RE.eqv [R.ofQ (invSucc 1) * Y]
       (e1 := .var 0) (e2 := .mul (.const (invSucc 0)) (.var 0)) fun v => by
-        simp only [RE.ev]; generalize v 0 = x0; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring))
+        simp only [RE.ev]; generalize v 0 = x0; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring))
       (R.mul_le_mul_nonneg R.one_le_pi h0)))
   have hEm : R.Le (Eh Y) (R.ofQ (invSucc m)) :=
     R.le_trans (R.exp_mono (R.neg_le_neg hpY)) (R.le_of_eqv (R.exp_neg_lnat m))
@@ -341,7 +342,7 @@ theorem addsub_alg8 (A B C D : Cx) : Eqv ((A + B) + -(C + D)) ((A + -C) + (B + -
 theorem half_q8 (e : Nat) : R.Le (R.ofQ (invSucc (2 * e + 1)) + R.ofQ (invSucc (2 * e + 1))) (R.ofQ (invSucc e)) :=
   R.le_of_eqv (RE.eqv [] (e1 := .add (.const (invSucc (2 * e + 1))) (.const (invSucc (2 * e + 1))))
     (e2 := .const (invSucc e)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring)
+      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring)
 
 /-- **The class limit modulo `g`**: `ClsG P d b₁ b₂ (y) → LgG P d b₁ b₂` as `y → 0`, explicit moduli. -/
 theorem clsG_lim (P d b1 b2 e : Nat) :

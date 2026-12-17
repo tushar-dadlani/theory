@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyTB
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -41,7 +42,7 @@ theorem gPh_tdecay (E : Nat) (x : R) : TDecay (gPh E x) (2 * gHK 1 0 E) := by
     (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.rpow_nonneg _ _)) (norm_nonneg _)) (R.le_of_eqv ?_))
   exact RE.eqv [R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc 0)) n] (e1 := .mul (.mul (.const (mq (gHK 1 0 E))) (.var 0)) (.const (mq 2)))
     (e2 := .mul (.const (mq (2 * gHK 1 0 E))) (.var 0)) fun v => by
-      simp only [RE.ev]; generalize gHK 1 0 E = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; generalize gHK 1 0 E = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem tri_norm (a b : Cx) : R.Le (norm a) (norm (a + -b) + norm b) :=
   R.le_of_eqv_of_le (norm_respects (show Eqv a ((a + -b) + b) from

@@ -25,6 +25,7 @@ import TDLean.Constructive.CxSpeiserBox
 import TDLean.Constructive.CxWindLin
 import TDLean.Constructive.CxArgMul
 import TDLean.Constructive.CxWindIter
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -132,7 +133,7 @@ theorem sg_end {x : R} {c0 a c : Nat} (hc : (2 * c0 + 2) * (a + 1) ≤ c + 1)
         (e1 := .mul (.const (invSucc (2 * c0 + 1))) (.mul (.var 0) (.const (mq (2 * (c0 + 1)))))) (e2 := .var 0)
         fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-          push_cast; ring))))
+          push_cast; iring))))
 
 /-- **The segment from `B` to `A` stays away from `0`** when a functional `φ` is `≥ 1/(a+1)` at `A/f` and at
   `B/f`, and `|f| ≥ 1/(c₀+1)`. -/

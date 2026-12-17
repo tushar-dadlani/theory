@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxRoot
 import TDLean.Core.CountingCore
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -246,7 +247,7 @@ theorem bad_facts {u : Nat → Nat → Q} {n D s w j0 : Nat} {L : Q} (hn : 1 ≤
     have a1 : Q.Le (L * invSucc D) (u s w * mq (D + 1) * invSucc D) :=
       Q.mul_le_mul hL0 (Q.le_trans hLk hkj) (invSucc_nonneg D) (Q.le_refl _)
     refine R.ofQ_le (Q.le_of_le_of_eqv a1 ?_)
-    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
   rcases Nat.lt_or_gt_of_ne hne with h | h
   · rw [Nat.min_eq_left (Nat.le_of_lt h), Nat.max_eq_right (Nat.le_of_lt h)]
     exact ⟨h, hk.2, lw, vkj, vjk⟩

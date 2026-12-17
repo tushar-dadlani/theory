@@ -15,6 +15,7 @@
 import TDLean.Constructive.CxRPolyInt
 import TDLean.Constructive.CxSchwarzD
 import TDLean.Constructive.CxZetaDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,7 +37,7 @@ theorem rpw_unit {q qi : Q} (hq : Q.Eqv (q * qi) 1) : ∀ k, R.Eqv (R.pw (R.ofQ 
         ((R.pw (R.ofQ q) k * R.pw (R.ofQ qi) k) * R.ofQ (q * qi)) :=
       RE.eqv [R.pw (R.ofQ q) k, R.pw (R.ofQ qi) k] (e1 := .mul (.mul (.var 0) (.const q)) (.mul (.var 1) (.const qi)))
         (e2 := .mul (.mul (.var 0) (.var 1)) (.const (q * qi))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
     exact R.eqv_trans e (R.eqv_trans (R.mul_respects ih (R.ofQ_eqv hq))
       (RE.eqv [] (e1 := .mul (.const 1) (.const 1)) (e2 := .const 1) fun v => by simp only [RE.ev]; decide))
 
@@ -56,7 +57,7 @@ theorem seg_term (a : Cx) (P Pi c : R) (h : R.Eqv (P * Pi) (R.ofQ 1)) :
         (.neg (.mul (.add (.mul (.var 0) (.const 0)) (.mul (.var 1) (.var 2))) (.const 0))))
       (e2 := .mul (.var 0) (.mul (.mul (.var 2) (.var 3)) (.var 4))) fun v => by qringc
   exact R.eqv_trans e (R.mul_respects (R.eqv_refl _) (R.eqv_trans (R.mul_respects h (R.eqv_refl _))
-    (RE.eqv [c] (e1 := .mul (.const 1) (.var 0)) (e2 := .var 0) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)))
+    (RE.eqv [c] (e1 := .mul (.const 1) (.var 0)) (e2 := .var 0) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)))
 
 /-- **`Re Σ_k a_k qᵏ c_k = F(β) − F(α)`**, `F` the primitive of `Σ_k Re a_k xᵏ`. -/
 theorem seg_int_re (a : Nat → Cx) {q qi : Q} (hq : Q.Eqv (q * qi) 1) (α β : Q) : ∀ n,
@@ -77,7 +78,7 @@ theorem seg_int_re (a : Nat → Cx) {q qi : Q} (hq : Q.Eqv (q * qi) 1) (α β : 
       (e2 := .add (.add (.var 0) (.mul (.var 2) (.mul (.const (invSucc n)) (.var 3))))
         (.neg (.add (.var 1) (.mul (.var 2) (.mul (.const (invSucc n)) (.var 4)))))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-          Int.natCast_mul]; ring
+          Int.natCast_mul]; iring
 
 /-- **The discrete Poisson bound along a real segment**: upper bounds `λ_j` for `Re g` at the samples `qω^j` and a
   bound `D ≥ Re H_j[c]` give `Σ_j (Re H_j[c] − D) λ_j ≤ ∫_α^β h` for any uniformly continuous `h` agreeing with
@@ -115,7 +116,7 @@ theorem swKc_re_le (K m j : Nat) (y : Nat → R) :
   refine R.le_of_eqv_of_le h1 (R.le_trans (R.le_abs_self' _) (R.le_of_eqv_of_le (R.abs_mul_eqv _ _) ?_))
   exact R.le_trans (R.mul_le_mul_nonneg (ωpow_re_le m _) (R.abs_nonneg _)) (R.le_of_eqv (RE.eqv [R.abs (y (l + 1))]
     (e1 := .mul (.const 1) (.var 0)) (e2 := .var 0) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num,
-      mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+      mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))
 
 end Cx
 

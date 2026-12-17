@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxEllLinkK
 import TDLean.Constructive.CxEllFejU
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -85,21 +86,21 @@ theorem lnk_c2pi : Eqv c2pi (ofZ 2 * (cI * ofR R.pi)) := by
         (.mul (.const 1) (.var 0)))))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, ofInt,
         show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).den = 1 from rfl]; push_cast; iring
   · show R.Eqv (R.ofQ 2 * R.pi) (R.ofQ (ofInt 2) * (R.ofQ 0 * R.ofQ 0 + R.ofQ 1 * R.pi) + R.ofQ 0 * (R.ofQ 0 * R.pi + -(R.ofQ 1 * R.ofQ 0)))
     exact RE.eqv [R.pi] (e1 := .mul (.const 2) (.var 0)) (e2 := .add (.mul (.const (ofInt 2)) (.add (.mul (.const 0)
       (.const 0)) (.mul (.const 1) (.var 0)))) (.mul (.const 0) (.add (.mul (.const 0) (.var 0))
         (.neg (.mul (.const 1) (.const 0)))))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, ofInt,
         show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem lnk_ofR_neg (x : R) : Eqv (ofR (-x)) (-ofR x) :=
   ⟨R.eqv_refl _, RE.eqv [] (e1 := .const 0) (e2 := .neg (.const 0)) fun v => by qrell⟩
 
 theorem lnk_ofZ_2m (j l : Nat) : Eqv (ofZ (2 * ((l : Int) - (j : Int)))) (ofZ 2 * (ofZ (l : Int) + -ofZ (j : Int))) := by
   refine eqv_trans (ofZ_mul _ _) (mul_respects (eqv_refl _) ?_)
-  rw [show (l : Int) - (j : Int) = (l : Int) + -(j : Int) by ring]
+  rw [show (l : Int) - (j : Int) = (l : Int) + -(j : Int) by iring]
   exact eqv_trans (eqv_symm (ofZ_add _ _)) (add_respects (eqv_refl _) (ofZ_negE _))
 
 /-- `e^{2πi(l−j)u}·e(ju)e(−lu) = 1`. -/
@@ -141,7 +142,7 @@ theorem lnk_coef_alg (D P1 Pu Pw Φ : Cx) (h : Eqv (Pu * Φ) (ofR (R.ofQ 1))) :
 theorem lnk_coef_pt {k : Nat} {y : Q} (h : StripOK k y y) (q : Q) (j l : Nat) (u : R) :
     Eqv (lnkRw 0 k y h (u + R.ofQ q) * phiJL j l u)
       (lnkPh (2 * ((l : Int) - (j : Int))) (rpt y (R.ofQ q)) * lnkRw ((l : Int) - (j : Int)) k y h (u + R.ofQ q)) := by
-  have hidx : -(2 * (0 : Int) + 1) = -(2 * ((l : Int) - (j : Int)) + 1) + 2 * ((l : Int) - (j : Int)) := by ring
+  have hidx : -(2 * (0 : Int) + 1) = -(2 * ((l : Int) - (j : Int)) + 1) + 2 * ((l : Int) - (j : Int)) := by iring
   have e1 : Eqv (lnkPh (-(2 * (0 : Int) + 1)) (rpt y (u + R.ofQ q)))
       (lnkPh (-(2 * ((l : Int) - (j : Int)) + 1)) (rpt y (u + R.ofQ q)) *
         (lnkPh (2 * ((l : Int) - (j : Int))) (ofR u) * lnkPh (2 * ((l : Int) - (j : Int))) (rpt y (R.ofQ q)))) := by

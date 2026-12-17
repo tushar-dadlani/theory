@@ -13,6 +13,7 @@ import TDLean.Constructive.CxMuSeries
 import TDLean.Constructive.CxGammaHolo
 import TDLean.Constructive.CxRSDisk
 import TDLean.Constructive.CxLowPt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -143,7 +144,7 @@ theorem normSq_muSer_le : R.Le (normSq (muSer j s hs)) (R.ofQ (mq (j + 2) * mq (
   · refine RE.eqv [] (e1 := .add (.const (mq (j + 2) * mq (j + 2))) (.mul (.const (invSucc k + invSucc k))
         (.add (.add (.const (mq (j + 2))) (.const (mq (j + 2)))) (.const (mq 2)))))
       (e2 := .add (.const (mq (j + 2) * mq (j + 2))) (.const (ofInt ((4 * (j + 2) + 4 : Nat) : Int) * invSucc k))) fun v => ?_
-    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
 
 include hs in
 /-- **`|ζ(s)|² ≥ 1/(j + 2)²`** on `Re s ≥ 1 + 1/(j+1)`. -/
@@ -163,7 +164,7 @@ theorem zeta_lower_sq : R.Le (R.ofQ (invSucc ((j + 2) * (j + 2) - 1))) (normSq (
   refine RE.eqv [Z] (e1 := .mul (.const (invSucc ((j + 2) * (j + 2) - 1)))
     (.mul (.var 0) (.const (mq (j + 2) * mq (j + 2))))) (e2 := .var 0) fun v => ?_
   simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast
-  rw [Nat.cast_sub (Nat.mul_pos (by omega : 0 < j + 2) (by omega : 0 < j + 2))]; push_cast; ring
+  rw [Nat.cast_sub (Nat.mul_pos (by omega : 0 < j + 2) (by omega : 0 < j + 2))]; push_cast; iring
 
 end Ser
 

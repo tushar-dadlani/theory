@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSelGrid
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -49,7 +50,7 @@ theorem invSucc_mul_le {a b : Q} {ca cb : Nat} (ha : Q.Le (invSucc ca) a) (hb : 
   have h1 : 1 ≤ (ca + 1) * (cb + 1) := Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos _)
   unfold Q.Eqv invSucc; simp only [mul_num, mul_den]
   have e : (ca + 1) * (cb + 1) - 1 + 1 = (ca + 1) * (cb + 1) := by omega
-  rw [e]; push_cast; ring
+  rw [e]; push_cast; iring
 
 
 theorem SbE_nn (m : Nat) : R.Le (R.ofQ 0) (SbE m) :=
@@ -82,7 +83,7 @@ theorem sgT0_nn {Tl hd w : Nat} (hw : 1 ≤ w) : Q.Le 0 (sgT0 Tl hd w) := by
 theorem mq_sym_le (S : Nat) : Q.Le (Q.abs (mq S - -mq S)) (mq (2 * S)) := by
   have e : Q.Eqv (mq S - -mq S) (mq (2 * S)) := by
     show Q.Eqv (mq S + - -mq S) (mq (2 * S))
-    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   exact Q.le_trans (Q.le_of_eqv (Q.abs_of_nonneg (Q.le_trans (ofInt_nonneg _) (Q.le_of_eqv (Q.eqv_symm e))))) (Q.le_of_eqv e)
 
 
@@ -346,7 +347,7 @@ theorem selberg_wired (A AD : Nat) {C0 : Nat} {y0 : Q} (hy0 : Q.Le 0 y0)
   have e : R.Eqv (R.ofQ (sgδ hd (ωmt + 1)) * R.ofQ (mq ((sgm (ωmt + 1) + 2) * l.length)))
       (R.ofQ (mq (sgm (ωmt + 1) + 2) * sgδ hd (ωmt + 1)) * R.ofQ (mq l.length)) := by
     refine R.eqv_trans (ofQ_mulE _ _) (R.eqv_trans (R.ofQ_eqv ?_) (R.eqv_symm (ofQ_mulE _ _)))
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   exact R.le_trans (R.le_of_eqv e) (R.mul_le_mul_nonneg (R.ofQ_le (g_m2 hw)) (R.ofQ_le (ofInt_nonneg _)))
 
 end Cx

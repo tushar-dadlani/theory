@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNewmanW
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,7 +33,7 @@ theorem Q.abs_le_mq_of {q : Q} {M : Nat} (h1 : Q.Le (-mq M) q) (h2 : Q.Le q (mq 
       (R.ofQ_le_reflect (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (-q))
         (e2 := .neg (.const q)) fun _ => Q.eqv_refl _)) (R.le_trans (R.neg_le_neg (R.ofQ_le h1))
           (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (-mq M))) (e2 := .const (mq M))
-            fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring))))))))
+            fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring))))))))
 
 namespace Cx
 
@@ -43,7 +44,7 @@ abbrev nwE (T : Nat) : Nat := 2 * (nδ (T + 1 + 1)).den + 1
 
 theorem nwE_le (T : Nat) : Q.Le (invSucc (nwE T)) (invSucc 1 * nδ (T + 1 + 1)) :=
   Q.le_trans (Q.le_of_eqv (by
-    unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, Int.natCast_mul]; push_cast; ring :
+    unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring) :
       Q.Eqv (invSucc (2 * (nδ (T + 1 + 1)).den + 1)) (invSucc 1 * invSucc (nδ (T + 1 + 1)).den)))
     (Q.mul_le_mul (invSucc_nonneg 1) (Q.le_refl _) (invSucc_nonneg _)
       (invSucc_den_le (nδ_num (T + 2))))
@@ -109,7 +110,7 @@ theorem wide_cover (T X : Nat) {s : Cx} (hs : (nwR T X).In s) :
   have him : R.Le (R.abs s.im) (R.ofQ (mq (T + 1))) :=
     R.abs_le_of_both hs.2.2 (R.le_trans (R.neg_le_neg hs.2.1) (R.le_of_eqv (RE.eqv []
       (e1 := .neg (.const (-mq (T + 1)))) (e2 := .const (mq (T + 1))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))
   refine ⟨fun z hb => ⟨⟨?_, ?_⟩, R.le_trans (tri3' z.im s.im _) (R.le_trans (R.add_le_add
     (R.add_le_add hb.2 eb) him) (cover_im hm (nδ_le_one _)))⟩, ?_⟩
   · -- `z.re − 1 ≥ −δ`
@@ -130,11 +131,11 @@ theorem wide_cover (T X : Nat) {s : Cx} (hs : (nwR T X).In s) :
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
           show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring))
+          show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
     refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (-d))
       (e2 := .add (.const 0) (.neg (.const d))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring))
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring))
       (R.add_le_add (R.le_refl _) (R.neg_le_neg c))
   · -- `z.re ≤ X + 2`
     refine R.le_trans (upper_from z.re s.re (s.re.seq (32 * nmT (T + 1) + 31))) (R.le_trans
@@ -146,7 +147,7 @@ theorem wide_cover (T X : Nat) {s : Cx} (hs : (nwR T X).In s) :
         (.const (mq 4 * rho (nmT (T + 1)))))
       (e2 := .add (.add (.const (mq 4 * rho (nmT (T + 1))))
         (.const (invSucc (32 * nmT (T + 1) + 31)))) (.const (mq (X + 1)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring)) c
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring)) c
   · change R.Le (R.abs (s.re + -R.ofQ (s.re.seq (32 * nmT (T + 1) + 31))) +
       R.abs (s.im + -R.ofQ (s.im.seq (32 * nmT (T + 1) + 31)))) _
     exact R.le_trans (R.add_le_add ea eb) (R.le_of_eqv (RE.eqv []
@@ -154,7 +155,7 @@ theorem wide_cover (T X : Nat) {s : Cx} (hs : (nwR T X).In s) :
         (.const (invSucc (32 * nmT (T + 1) + 31))))
       (e2 := .const (invSucc (16 * nmT (T + 1) + 15))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, invSucc, Int.natCast_mul]
-        push_cast; ring))
+        first | iring | (push_cast; iring)))
 
 /-! ## `g` made total -/
 
@@ -176,12 +177,12 @@ theorem clampW_in (T X : Nat) (s : Cx) : WRect (T + 1 + 1) (X + 1) (clampW T X s
   refine ⟨⟨R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (-nδ (T + 1 + 1)))
     (e2 := .add (.const (1 + -nδ (T + 1 + 1))) (.neg (.const 1))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul]; ring)) (R.add_le_add hlo (R.le_refl _)),
+        Int.natCast_mul]; iring)) (R.add_le_add hlo (R.le_refl _)),
     R.clampQ_hi (lo_le_hi T X) s.re⟩, ?_⟩
   exact R.abs_le_of_both (R.clampQ_hi (Q.le_of_lt (neg_lt_mq (T + 1))) s.im)
     (R.le_trans (R.neg_le_neg (R.clampQ_lo _ _ s.im)) (R.le_of_eqv (RE.eqv []
       (e1 := .neg (.const (-mq (T + 1 + 1)))) (e2 := .const (mq (T + 1 + 1))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))
 
 theorem clampW_respects (T X : Nat) {a b : Cx} (h : Eqv a b) : Eqv (clampW T X a) (clampW T X b) :=
   ⟨R.clampQ_respects _ _ h.1, R.clampQ_respects _ _ h.2⟩
@@ -277,7 +278,7 @@ theorem nwIdx_mem2 (T X : Nat) (z h : Cx) (hz : (nwR T X).In z)
         (.const (invSucc (16 * nmT (T + 1) + 15))))
       (e2 := .const (invSucc (8 * nmT (T + 1) + 7))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, invSucc,
-          Int.natCast_mul]; push_cast; ring))))
+          Int.natCast_mul]; first | iring | (push_cast; iring)))))
 
 /-- **One derivative modulus for Newman's function on Newman's rectangle.** -/
 theorem gTot_deriv (T X : Nat) :

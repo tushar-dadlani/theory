@@ -10,6 +10,7 @@
 import TDLean.Constructive.CxGenSer
 import TDLean.Constructive.CxLogDerivG
 import TDLean.Constructive.CxPsiDiff
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -28,7 +29,7 @@ def bψ (d : Nat) : Cx := ofR (R.vonM (d + 1) + -R.ofQ 1)
 theorem cψ_zero : Eqv (cψ 0) (bψ 0) :=
   ⟨RE.eqv [R.vonM 1] (e1 := .add (.var 0) (.neg (.const (mq (0 + 1))))) (e2 := .add (.var 0) (.neg (.const 1)))
     fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring, R.eqv_refl _⟩
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring, R.eqv_refl _⟩
 
 theorem cψ_succ (N : Nat) : Eqv (cψ (N + 1)) (cψ N + bψ (N + 1)) := by
   constructor
@@ -39,7 +40,7 @@ theorem cψ_succ (N : Nat) : Eqv (cψ (N + 1)) (cψ N + bψ (N + 1)) := by
     exact RE.eqv [a, b] (e1 := .add (.add (.var 0) (.var 1)) (.neg (.const (mq (N + 1 + 1)))))
       (e2 := .add (.add (.var 0) (.neg (.const (mq (N + 1))))) (.add (.var 1) (.neg (.const 1)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   · show R.Eqv (R.ofQ 0) (R.ofQ 0 + R.ofQ 0)
     exact RE.eqv [] (e1 := .const 0) (e2 := .add (.const 0) (.const 0)) fun _ => by qr2
 
@@ -95,7 +96,7 @@ theorem bdry_smallC {c : Nat → Cx} {σ0 : R} {C j : Nat} (hM : CBnd c σ0 C) {
   refine R.eqv_trans ?_ (R.mul_respects (R.eqv_refl _) (rpow_mul_eqv (-σ0) s.re N))
   exact RE.eqv [R.rpowNeg (-σ0) N, R.rpowNeg s.re N] (e1 := .mul (.mul (.const (mq C)) (.var 0)) (.mul (.const (mq 2)) (.var 1)))
     (e2 := .mul (.const (mq (2 * C))) (.mul (.var 0) (.var 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 theorem v5_alg (V L Z X Y W B : Cx) (h : Eqv X ((Y + -W) + -B)) :
     Eqv (V + -(L + -Z)) ((-(X + -V)) + (Y + -L) + -(W + -Z) + -B) := by
@@ -142,7 +143,7 @@ theorem psiSer_eq {σ0 : R} {C S j j' : Nat} (hP : CBnd cψ σ0 C) {s : Cx} (hS 
       (.const (invSucc k + invSucc k))) (.const (mq (2 * C) * invSucc k)))
     (e2 := .add (.const 0) (.const (ofInt ((6 + 2 * C : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 end Cx
 

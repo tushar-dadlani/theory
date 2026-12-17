@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHurBox
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -142,7 +143,7 @@ theorem hb_win {a0 a : Cx} {n : Nat} (hs : HurStart H a0) (hi : HInv H a0 n a) {
 
 theorem qabs_le_of {q : Q} {M : Nat} (h1 : Q.Le (-(mq M)) q) (h2 : Q.Le q (mq M)) : Q.Le (Q.abs q) (mq M) := by
   unfold Q.Le Q.abs at *; simp only [neg_num, neg_den, mq, ofInt] at *
-  have e : -(M : Int) * (q.den : Int) = -((M : Int) * q.den) := by ring
+  have e : -(M : Int) * (q.den : Int) = -((M : Int) * q.den) := by iring
   rcases Int.natAbs_eq q.num with h | h <;> omega
 
 theorem win_q {a b : Q} {x : R} (h1 : R.Le (R.ofQ a) x) (h2 : R.Le x (R.ofQ b)) : Q.Le a b :=
@@ -350,9 +351,9 @@ theorem hμ_q (k : Nat) : Q.Le (mq (4 * H.B + 6) * invSucc (Sc H.S0 (hμ H k)) +
   refine Q.le_of_eqv_of_le (a := mq (4 * (4 * H.B + 6)) * invSucc N) (by qeq) ?_
   unfold Q.Le; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast
   have h3 : ((4 * (4 * H.B + 6) * (k + 1) : Nat) : Int) ≤ (N : Int) := Int.ofNat_le.mpr h1
-  have h2 : ((4 * (4 * H.B + 6) * (k + 1) : Nat) : Int) = 4 * (4 * (H.B : Int) + 6) * ((k : Int) + 1) := by push_cast; ring
-  have e1 : (4 * (4 * (H.B : Int) + 6) * 1 * ((k : Int) + 1)) = 4 * (4 * (H.B : Int) + 6) * ((k : Int) + 1) := by ring
-  have e2 : (1 : Int) * (1 * ((N : Int) + 1)) = (N : Int) + 1 := by ring
+  have h2 : ((4 * (4 * H.B + 6) * (k + 1) : Nat) : Int) = 4 * (4 * (H.B : Int) + 6) * ((k : Int) + 1) := by push_cast; iring
+  have e1 : (4 * (4 * (H.B : Int) + 6) * 1 * ((k : Int) + 1)) = 4 * (4 * (H.B : Int) + 6) * ((k : Int) + 1) := by iring
+  have e2 : (1 : Int) * (1 * ((N : Int) + 1)) = (N : Int) + 1 := by iring
   rw [e1, e2]; omega
 
 theorem hseq_close {a0 : Cx} (hs : HurStart H a0) (k i j : Nat) (hi : hμ H k ≤ i) (hj : hμ H k ≤ j) :

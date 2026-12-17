@@ -18,6 +18,7 @@
   RH is open; nothing here bears on it. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLiCoef
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -306,7 +307,7 @@ theorem lp_comp (p : Nat) {z u : Cx} {U : Nat} (hzu : Eqv (u * (ofR (R.ofQ 1) + 
         (liPq (lcB p) i * lcB p)))) (RE.eqv [] (e1 := .const (lcA p * (liPq (lcB p) i * lcB p)))
           (e2 := .mul (.const (lcA p * lcB p)) (.const (liPq (lcB p) i))) fun v => by
             simp only [RE.ev]; generalize lcA p = A; generalize lcB p = B; generalize liPq B i = P
-            unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring)) (R.eqv_refl _)) ?_
+            unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring)) (R.eqv_refl _)) ?_
       refine R.eqv_trans (R.mul_respects (R.mul_respects (R.eqv_refl _) (R.eqv_symm (li_pw_ofQ _ i))) (R.eqv_refl _)) ?_
       exact RE.eqv [R.ofQ (lcA p * lcB p), R.pw (R.ofQ (lcB p)) i, lpp (R.ofQ (mq U)) K i]
         (e1 := .mul (.mul (.var 0) (.var 1)) (.var 2)) (e2 := .mul (.var 0) (.mul (.var 1) (.var 2))) fun v => by qring
@@ -322,7 +323,7 @@ theorem lp_comp (p : Nat) {z u : Cx} {U : Nat} (hzu : Eqv (u * (ofR (R.ofQ 1) + 
       (R.abs_of_nonneg (R.ofQ_le (by decide))))) hU) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const 1) (.const (mq U)))
         (e2 := .const (mq (1 + U))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, Int.natCast_add,
-            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)))
+            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)))
   refine R.le_of_eqv_of_le (norm_respects (lp_err hzu K)) (R.le_trans (norm_mul_le _ _) (R.le_trans
     (R.mul_le_mul_nonneg (norm_mul_le _ _) (norm_nonneg _)) ?_))
   refine R.le_trans (R.le_of_eqv (RE.eqv [norm (pow z (K + 1)), norm (ofR (R.ofQ 1) + u), norm (lpEs u K)]

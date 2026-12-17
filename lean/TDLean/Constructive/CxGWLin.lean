@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxGWLim
 import TDLean.Constructive.CxPsiLink
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -45,7 +46,7 @@ theorem lin2_bd (a b : Cx) {u v : Cx} {Y : R} (hY : R.Le (R.ofQ 0) Y) {CA CB : N
     (R.le_trans (R.add_le_add (R.mul_le_mul_left' ha hu) (R.mul_le_mul_left' hb hv)) (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .add (.mul (.const (mq p)) (.const (mq CA))) (.mul (.const (mq q)) (.const (mq CB))))
     (e2 := .const (mq (p * CA + q * CB))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem lin2_Y (z : Cx) : R.Le (R.ofQ 0) ((R.ofQ 1 + z.re * z.re) * (R.ofQ 1 + z.re * z.re)) :=
   R.mul_nonneg (sp_x2_nn z) (sp_x2_nn z)

@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.CxPNTPsi1
 import TDLean.Constructive.CxBudgetTools
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -84,7 +85,7 @@ theorem den3_le (δ : Q) (h : 1 ≤ δ.num) : Q.Le 3 (invSucc 1 * δ * mq (6 * �
   push_cast
   generalize (δ.den : Int) = d at hd hP ⊢
   generalize δ.num = n at hP ⊢
-  ring_nf at hP ⊢
+  iring_nf at hP ⊢
   omega
 
 theorem xs_gen {L ℓ : R} {δ : Q} (hn : 1 ≤ δ.num) (hℓ : R.Le (R.ofQ 0) ℓ)
@@ -137,7 +138,7 @@ abbrev Ebd (T j : Nat) : Q := EbdG eN1 (QB T) (pE1 T j) j T
 
 theorem tw_eqv (T : Nat) : Q.Eqv (tw T) (mq 2 * invSucc (T + 1)) := by
   unfold tw Q.inv mq ofInt invSucc Q.Eqv
-  simp only [mul_num, mul_den, Int.toNat_natCast]; push_cast; ring
+  simp only [mul_num, mul_den, Int.toNat_natCast]; push_cast; iring
 
 theorem pSB_nonneg (j : Nat) : Q.Le 0 (SB j) :=
   Q.mul_nonneg (ofInt_nonneg _) (Q.add_nonneg (by decide) (ofInt_nonneg _))
@@ -157,7 +158,7 @@ theorem prate_q (x e q p j T : Nat) :
   simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul,
     show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl,
     show (4 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 theorem tot_le {P E V : R} {a b c m : Q} (hm : Q.Le 0 m) (hP : R.Le P (R.ofQ a)) (hE : R.Le E (R.ofQ b))
     (hV : R.Le V (R.ofQ c)) :

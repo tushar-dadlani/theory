@@ -10,7 +10,7 @@ import TDLean.Constructive.CxDBNPair
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.Cx.dbI' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.dbI' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dbI
 
@@ -50,7 +50,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dbn_pp_gap
 
-/-- info: 'TDLean.Constructive.Cx.dbn_conj_resp' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.dbn_conj_resp' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dbn_conj_resp
 
@@ -74,7 +74,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dbn_sq
 
-/-- info: 'TDLean.Constructive.Cx.dbn_inv_nn' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.dbn_inv_nn' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dbn_inv_nn
 

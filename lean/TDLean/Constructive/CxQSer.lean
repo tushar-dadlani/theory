@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxAlphaSer
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -122,14 +123,14 @@ abbrev cFs (S : Nat → Bool) (i : Nat) (_ : Nat) : Int := if S i then (nthPrime
 abbrev cRs (S : Nat → Bool) (i : Nat) (_ : Nat) : Int := if S i then (nthPrime i : Int) else 1
 
 theorem geo_sum (p : Int) : ∀ k, lsum (fun j => p ^ (k - j)) (List.range (k + 1)) * (p - 1) = p ^ (k + 1) - 1
-  | 0 => by show (p ^ 0 + 0) * (p - 1) = p ^ 1 - 1; rw [Int.pow_zero, Int.pow_one]; ring
+  | 0 => by show (p ^ 0 + 0) * (p - 1) = p ^ 1 - 1; rw [Int.pow_zero, Int.pow_one]; iring
   | k + 1 => by
     rw [lsum_range_succ']
     rw [lsum_range_congr (g := fun j => p ^ (k - j)) _ fun j hj => by
       show p ^ (k + 1 - (j + 1)) = p ^ (k - j); congr 1; omega]
     have ih := geo_sum p k
     rw [Nat.sub_zero, Int.add_mul, ih, Int.pow_succ, Int.pow_succ, Int.pow_succ]
-    ring
+    iring
 
 theorem cconv_cSm_cid (S : Nat → Bool) (i k : Nat) :
     cconv (cSm S) cid i k = if S i then lsum (fun j => (nthPrime i : Int) ^ (k - j)) (List.range (k + 1)) else (nthPrime i : Int) ^ k := by
@@ -241,7 +242,7 @@ theorem zsum_muS (S : Nat → Bool) (n : Nat) :
 theorem dconv_muQ (S : Nat → Bool) (w : Cx) (n : Nat) : Eqv (dconv (muT w) (qSmT S w) n) (muST S w n) := by
   have hw : ∀ d e n, (d + 1) * (e + 1) = n + 1 → Eqv (npow w d * npow w e) (npow w n) := fun d e n h => by
     have hn : d + e + d * e = n := by
-      have : (d + 1) * (e + 1) = d * e + d + e + 1 := by ring
+      have : (d + 1) * (e + 1) = d * e + d + e + 1 := by iring
       omega
     exact eqv_trans (npow_mul w d e) (by rw [hn]; exact eqv_refl _)
   refine eqv_trans (dconv_int (fun m => muNat m) (fun m => mulN (cSm S) m) (npow w) (npow w) (npow w) hw n) ?_
@@ -363,14 +364,14 @@ theorem sumTo_common (a : Nat → Int) {M : Nat} (hM : 0 < M) : ∀ N,
   | 0 => Q.eqv_refl _
   | N + 1 => by
     refine Q.eqv_trans (Q.add_respects (sumTo_common a hM N) (Q.eqv_refl _)) ?_
-    unfold Q.Eqv; simp only [add_num, add_den]; show _ = (isumZ a N + a (N + 1)) * _; push_cast; ring
+    unfold Q.Eqv; simp only [add_num, add_den]; show _ = (isumZ a N + a (N + 1)) * _; push_cast; iring
 
 theorem sumTo_cmul (c : Q) (f : Nat → Q) : ∀ N, Q.Eqv (sumTo (fun n => c * f n) N) (c * sumTo f N)
   | 0 => Q.eqv_refl _
   | N + 1 => by
     show Q.Eqv (sumTo (fun n => c * f n) N + c * f (N + 1)) (c * (sumTo f N + f (N + 1)))
     refine Q.eqv_trans (Q.add_respects (sumTo_cmul c f N) (Q.eqv_refl _)) ?_
-    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem term_common (S : Nat → Bool) {L : Nat} (hL : ∀ i, L ≤ i → S i = false) {N n : Nat} (hn : n ≤ N) :
     Q.Eqv (ofInt (mulN (cSm S) (n + 1)) * invSucc n) ⟨gSm S (Mof S L N) (n + 1), Mof S L N, eval_pos _⟩ := by
@@ -391,7 +392,7 @@ theorem term_common (S : Nat → Bool) {L : Nat} (hL : ∀ i, L ≤ i → S i = 
       · exact h0
     have hdiv : Mof S L N / (n + 1) = q := by rw [hq]; exact Nat.mul_div_cancel_left q (Nat.succ_pos n)
     unfold gSm; rw [if_pos hmod, hdiv, mulN_cid hqpos, hq]
-    push_cast; ring
+    push_cast; iring
 
 /-- **The partial sums of `Q_S`**: `‖Σ_{n≤N} 1_S(n+1)(n+1)^{−w}‖ ≤ 2 B_S` on `Re w ≥ 1`. -/
 theorem dsum_qSmT_le (S : Nat → Bool) {L : Nat} (hL : ∀ i, L ≤ i → S i = false) {w : Cx} (hw : R.Le (R.ofQ 1) w.re) (N : Nat) :

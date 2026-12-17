@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEllLinkV
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,14 +33,14 @@ def lnkAp (a : Q) (L : Nat) : Q :=
 theorem lnkAp_close (a : Q) (L : Nat) : Q.Le (Q.abs (a - lnkAp a L)) (invSucc L) := by
   have hd := a.den_pos
   have e : a.num * ((2 * a.den * (L + 1) : Nat) : Int) + -(2 * a.num * ((L : Int) + 1) + 1) * (a.den : Int) = -(a.den : Int) := by
-    push_cast; ring
+    push_cast; iring
   unfold Q.Le Q.abs lnkAp invSucc
   show (((a.num * ((2 * a.den * (L + 1) : Nat) : Int) + -(2 * a.num * ((L : Int) + 1) + 1) * (a.den : Int)).natAbs : Nat) : Int) * ((L + 1 : Nat) : Int) ≤ 1 * ((a.den * (2 * a.den * (L + 1)) : Nat) : Int)
   rw [e]
   have k1 : ((a.den : Int) * 1) ≤ (a.den : Int) * ((2 * a.den : Nat) : Int) := Int.mul_le_mul_of_nonneg_left (by push_cast; omega) (by omega)
   have k2 := Int.mul_le_mul_of_nonneg_right k1 (show (0 : Int) ≤ ((L + 1 : Nat) : Int) by omega)
   rw [Int.natAbs_neg, Int.natAbs_natCast]; clear e
-  push_cast at k2 ⊢; ring_nf; ring_nf at k2; omega
+  push_cast at k2 ⊢; iring_nf; iring_nf at k2; omega
 
 theorem lnk_split_gen (N : Int) (Dn : Nat) (hp : 0 < Dn) (h0 : N % (Dn : Int) ≠ 0) :
     ∃ m : Int, ∃ q : Q, Q.Lt 0 q ∧ Q.Lt q 1 ∧ Q.Eqv ⟨N, Dn, hp⟩ (ofInt m + q) := by
@@ -53,7 +54,7 @@ theorem lnk_split_gen (N : Int) (Dn : Nat) (hp : 0 < Dn) (h0 : N % (Dn : Int) �
   · unfold Q.Eqv; simp only [add_num, add_den, ofInt]
     generalize N / (Dn : Int) = m at h3 ⊢
     generalize N % (Dn : Int) = r at h3 ⊢
-    subst h3; push_cast; ring
+    subst h3; push_cast; iring
 
 theorem lnk_odd (x y : Int) (h : 2 * x = 2 * y + 1) : False := by omega
 
@@ -182,7 +183,7 @@ theorem Zr_shift {z : Cx} (h : Zr z) (m n : Int) : Zr (z + lgm m n) :=
 def lnkPt (z : Cx) (N : Nat) : Cx := ⟨R.ofQ (lnkAp (z.re.seq N) N), R.ofQ (lnkAp (z.im.seq N) N)⟩
 
 theorem lnk_qcomm (q : Q) (m : Int) : Q.Eqv (q + ofInt m) (ofInt m + q) := by
-  unfold Q.Eqv; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den]; push_cast; iring
 
 /-- **`D(p_N(z)) = 0`**: `p_N(z)` is a lattice translate of a rational point of the open period square. -/
 theorem Zr_pt (z : Cx) (N : Nat) : Zr (lnkPt z N) := by
@@ -207,7 +208,7 @@ theorem lnk_zp (z : Cx) (T : Nat) : R.Le (norm (z + -lnkPt z (4 * T + 3))) (R.of
     R.abs (z.im + -R.ofQ (lnkAp (z.im.seq (4 * T + 3)) (4 * T + 3)))) _
   refine R.le_trans (R.add_le_add (lnk_ap_closeR _ _) (lnk_ap_closeR _ _)) (R.le_of_eqv (R.eqv_trans R.ofQ_add
     (R.ofQ_eqv ?_)))
-  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
 
 theorem la_mono {k k' : Nat} {z : Cx} (h : LA k z) (hk : k ≤ k') : LA k' z := fun a b =>
   R.le_trans (R.ofQ_le (invSucc_anti hk)) (h a b)
@@ -220,7 +221,7 @@ theorem la_near {k : Nat} {z p : Cx} (hz : LA k z) (hp : R.Le (norm (z + -p)) (R
       (e2 := .add (.add (.var 1) (.var 2)) (.add (.var 0) (.neg (.var 1)))) (fun v => by cering) (fun v => by cering)))
       (norm_add_le _ _)
   have e : R.Eqv (R.ofQ (invSucc (2 * k + 1)) + R.ofQ (invSucc (2 * k + 1))) (R.ofQ (invSucc k)) :=
-    R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring))
+    R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring))
   exact R.le_of_add_le_add_r (R.le_of_eqv_of_le e (R.le_trans (hz a b) (R.le_trans t
     (R.add_le_add (R.le_refl _) hp))))
 
@@ -230,7 +231,7 @@ theorem lnk_norm_near {z p : Cx} {B T : Nat} (hz : R.Le (norm z) (R.ofQ (mq B)))
     (.neg (.var 1))))) (fun v => by cering) (fun v => by cering))) (R.le_trans (norm_add_le _ _) ?_)
   refine R.le_trans (R.add_le_add hz (R.le_of_eqv_of_le (norm_neg _) h)) (R.le_trans (R.le_of_eqv R.ofQ_add)
     (R.ofQ_le ?_))
-  unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den]; push_cast; ring_nf; omega
+  unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den]; push_cast; iring_nf; omega
 
 theorem lnkPh0_one (z : Cx) : Eqv (lnkPh 0 z) (ofR (R.ofQ 1)) := eqv_trans (ellPh0 _) ofZ_one
 

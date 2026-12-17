@@ -14,6 +14,7 @@ import TDLean.Constructive.CxLindRat
 import TDLean.Constructive.CxRHMertensHalf
 import TDLean.Constructive.CxXiPiece
 import TDLean.Constructive.CxBorelCoef
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -49,9 +50,9 @@ theorem q_lo9 {y : Q} {k : Nat} (h : Q.Le 9 (y + invSucc k)) : Q.Le 8 y := by
   have := y.den_pos
   have h2 := Int.mul_nonneg (Int.natCast_nonneg y.den) (Int.natCast_nonneg k)
   have hk : ((k : Int) + 1) * ((y.den : Int) * 8) ≤ ((k : Int) + 1) * y.num := by
-    have eL : ((k : Int) + 1) * ((y.den : Int) * 8) = 8 * ((y.den : Int) * (k : Int)) + 8 * (y.den : Int) := by ring
-    have eR : ((k : Int) + 1) * y.num = (k : Int) * y.num + y.num := by ring
-    rw [eL, eR]; ring_nf at h; omega
+    have eL : ((k : Int) + 1) * ((y.den : Int) * 8) = 8 * ((y.den : Int) * (k : Int)) + 8 * (y.den : Int) := by iring
+    have eR : ((k : Int) + 1) * y.num = (k : Int) * y.num + y.num := by iring
+    rw [eL, eR]; iring_nf at h; omega
   have h4 := Int.le_of_mul_le_mul_left hk (by omega)
   omega
 
@@ -70,24 +71,24 @@ theorem exp_eps_succ (ε : Q) (h0 : Q.Le 0 ε) (h1 : Q.Le ε 1) (S : Nat) :
 
 theorem q_up {y : Q} {k S : Nat} (h : Q.Le (y + -invSucc k) (mq S)) (h0 : Q.Le 0 y) : Q.Le (Q.abs y) (mq (S + 1)) := by
   refine Q.le_trans (Q.le_of_eqv (Q.abs_of_nonneg h0)) (Q.le_trans (Q.le_of_eqv (show Q.Eqv y ((y + -invSucc k) + invSucc k)
-    by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+    by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
     (Q.le_trans (Q.add_le_add h (invSucc_le_one k)) (Q.le_of_eqv ?_)))
   unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 theorem q_lo_shift {a b e : Q} (h : Q.Le (a + -invSucc 1) (b + e)) (he : Q.Le e (invSucc 1)) : Q.Le (a + -1) b := by
   refine Q.le_trans (Q.le_of_eqv (show Q.Eqv (a + -1) ((a + -invSucc 1) + -invSucc 1) by
     unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring))
+      show (1 : Q).den = 1 from rfl]; push_cast; iring))
     (Q.le_trans (Q.add_le_add (Q.le_trans h (Q.add_le_add (Q.le_refl b) he)) (Q.le_refl _)) (Q.le_of_eqv ?_))
-  unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem q_hi_shift {a b e : Q} (h : Q.Le (b + -e) (a + invSucc 1)) (he : Q.Le e (invSucc 1)) : Q.Le b (a + 1) := by
   refine Q.le_trans (Q.le_of_eqv (show Q.Eqv b ((b + -e) + e) by
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
     (Q.le_trans (Q.add_le_add h he) (Q.le_of_eqv ?_))
   unfold Q.Eqv invSucc; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 theorem sub_add_back (A Z : Cx) : Eqv A ((A + -Z) + Z) :=
   ⟨RE.eqv [A.re, Z.re] (e1 := .var 0) (e2 := .add (.add (.var 0) (.neg (.var 1))) (.var 1)) fun v => by qr2,
@@ -240,7 +241,7 @@ theorem lind_small {j S : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (R
     (R.add_le_add hi (eta_norm_le h1 h12)) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const 4) (.const (mq (etaB 1 12))))
       (e2 := .const (mq (4 + etaB 1 12))) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (4 : Q).num = 4 from rfl,
-          show (4 : Q).den = 1 from rfl]; push_cast; ring))))
+          show (4 : Q).den = 1 from rfl]; push_cast; iring))))
 
 /-- **The Riemann hypothesis (uniform form) implies the Lindelöf hypothesis.** -/
 theorem rh_lindelof (h : RiemannHypothesisU) : Lindelof := fun m => by

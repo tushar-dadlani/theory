@@ -17,6 +17,7 @@
 import TDLean.Constructive.CxIdentThm
 import TDLean.Constructive.CxRSRot
 import TDLean.Constructive.CxLogDerivHolo
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -201,7 +202,7 @@ theorem hf_norm_le : R.Le (norm hf) (R.ofQ (mq 1)) := norm_hf_le
 theorem boxS_norm {b : Q} {Bb : Nat} (hbB : Q.Le b (mq Bb)) {z : Cx} (hz : BoxS b z) : R.Le (norm z) (R.ofQ (mq (1 + Bb))) := by
   have h : R.Le (R.abs z.re + R.abs z.im) (R.ofQ 1 + R.ofQ (mq Bb)) := R.add_le_add hz.1 (R.le_trans hz.2 (R.ofQ_le hbB))
   have eq : Q.Eqv (1 + mq Bb) (mq (1 + Bb)) := by
-    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   have e : R.Eqv (R.ofQ 1 + R.ofQ (mq Bb)) (R.ofQ (mq (1 + Bb))) := R.eqv_trans R.ofQ_add (R.ofQ_eqv eq)
   exact R.le_of_le_of_eqv h e
 

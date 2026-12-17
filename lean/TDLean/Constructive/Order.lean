@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.Real
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -54,16 +55,16 @@ theorem le_trans {x y z : R} (h₁ : Le x y) (h₂ : Le y z) : Le x z := fun n =
     -- `z_n + S = (z_n + 2/(n+1)) + 6/(j+1)`
     unfold Q.Eqv; simp only [add_num, add_den]
     simp only [invSucc, frac, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
 
 /-- Rearrangements used below (pure ring identities on `Q`). -/
 theorem _root_.TDLean.Constructive.Q.rearr₁ (a u v : Q) :
     Q.Eqv ((a + (u + v)) + (v + v)) ((a + (v + v)) + (u + v)) := by
-  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 theorem _root_.TDLean.Constructive.Q.rearr₂ (b u v : Q) :
     Q.Eqv ((b + (v + u)) + (u + v)) ((b + (u + u)) + (v + v)) := by
-  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- `<` implies `≤`, at every index: `x_m ≤ x_N + ⋯ < y_N − 2/(N+1) + ⋯ ≤ y_m + 2/(m+1)`. -/
 theorem le_of_lt {x y : R} (h : Lt x y) : Le x y := fun m => by
@@ -94,7 +95,7 @@ theorem _root_.TDLean.Constructive.Q.zero_add_eqv (a : Q) : Q.Eqv (0 + a) a := b
   unfold Q.Eqv
   change (0 * (a.den : Int) + a.num * ((1 : Nat) : Int)) * (a.den : Int) =
     a.num * ((1 * a.den : Nat) : Int)
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- `0 < x` in the order gives the positivity witness of `Real`:
   `1/(n+1) < 2/(n+1) = 0 + 2/(n+1)`. -/
@@ -119,7 +120,7 @@ theorem cotrans_eqv (xN : Q) (N m : Nat) :
         (invSucc N + invSucc m)) ((xN + (invSucc N + invSucc N)) + frac 6 m) := by
   unfold Q.Eqv; simp only [add_num, add_den]
   simp only [invSucc, frac, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- At the chosen index `m`, `x_m + 4/(m+1) < y_m`. -/
 theorem cotrans_key {x y : R} (h : Lt x y) :
@@ -138,14 +139,14 @@ theorem cotrans_key {x y : R} (h : Lt x y) :
 
 theorem twice_eqv (a u : Q) :
     Q.Eqv ((a + ((u + u) + (u + u))) + a) ((a + (u + u)) + (a + (u + u))) := by
-  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 theorem twice_eqv' (z u : Q) :
     Q.Eqv ((z + (u + u)) + (z + (u + u))) ((z + z) + ((u + u) + (u + u))) := by
-  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 theorem swap_eqv (a b c : Q) : Q.Eqv ((a + b) + c) ((a + c) + b) := by
-  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- **Cotransitivity**: from `x < y`, for any `z`, COMPUTE `x < z` or `z < y`. At the index `m`
   of `cotrans_key`, decide the rational comparison `x_m + y_m ≤ 2 z_m`. -/

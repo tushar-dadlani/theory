@@ -9,6 +9,7 @@
 import TDLean.Constructive.CxGaussShift
 import TDLean.Constructive.CxLineSeries
 import TDLean.Constructive.CxNewmanG
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,7 +30,7 @@ theorem gr_sub4 (A B C D : Cx) : Eqv ((A + -B) + -(C + -D)) ((A + -C) + -(B + -D
 
 theorem half_k (k : Nat) : R.Eqv (R.ofQ (invSucc (2 * k + 1)) + R.ofQ (invSucc (2 * k + 1))) (R.ofQ (invSucc k)) :=
   RE.eqv [] (e1 := .add (.const (invSucc (2 * k + 1))) (.const (invSucc (2 * k + 1)))) (e2 := .const (invSucc k))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+    fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; first | iring | (push_cast; iring)
 
 theorem uci_sub {g1 g2 : R → Cx} {M : Nat} {ω1 ω2 : Nat → Nat} (h1 : UCI g1 M ω1) (h2 : UCI g2 M ω2) :
     UCI (fun x => g1 x + -g2 x) M (fun k => ω1 (2 * k + 1) + ω2 (2 * k + 1)) := fun k x y hx hy hxy => by
@@ -88,7 +89,7 @@ theorem gHr_tdecay {a : R} {A J : Nat} (ha0 : R.Le (R.ofQ (invSucc J)) a)
         (R.abs_nonneg _)) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq Y)) (.const (mq Y)))
           (e2 := .const (mq (Y * Y))) fun v => by
             simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]
-            push_cast; ring)))
+            first | iring | (push_cast; iring))))
   have hX : R.Le (a * (y * y) + -(a * (u * u)))
       (R.ofQ (mq (A * (Y * Y + 1))) + -R.ofQ (invSucc J * mq n)) := by
     have s1 : R.Le (-(a * (u * u))) (-(a * (R.abs u + -R.ofQ (invSucc 3)))) :=
@@ -109,7 +110,7 @@ theorem gHr_tdecay {a : R} {A J : Nat} (ha0 : R.Le (R.ofQ (invSucc J)) a)
         (e2 := .const (mq (A * (Y * Y + 1)))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den,
             show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul,
-            Int.natCast_add]; push_cast; ring))
+            Int.natCast_add]; first | iring | (push_cast; iring)))
   refine R.le_trans (gF_norm_le a u _) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
     (R.le_trans (R.exp_mono hX) (R.le_trans (R.le_of_eqv (R.exp_add _ _)) (rmul_le2
       (rexp_le_eB' (R.le_refl _)) (exp_neg_lin_le J n) (R.ofQ_le (ofInt_nonneg _))
@@ -118,7 +119,7 @@ theorem gHr_tdecay {a : R} {A J : Nat} (ha0 : R.Le (R.ofQ (invSucc J)) a)
       (.mul (.const (mq (6 * (J + 1) * (J + 1)))) (.var 0))))
     (e2 := .mul (.const (mq (gHK A Y J))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold gHK; generalize eB (A * (Y * Y + 1)) = E
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **Lipschitz in the height**: `‖e^{−a(u+iy)²} − e^{−a(u+iy′)²}‖ ≤ L |y − y′|`. -/
 theorem gHr_lip {a : R} {A : Nat} (ha : R.Le (norm (ofR a)) (R.ofQ (mq A))) {y y' u : R} {B : Nat}
@@ -164,7 +165,7 @@ theorem gauss_ratq {a : R} {A J : Nat} (ha0 : R.Le (R.ofQ (invSucc J)) a)
         (gHl_tdecay ha0 haA (b_abs hb hbB)) (fun u => ?_)) (gauss_shift ha0 haA hb hbB))
     refine eqv_trans (gF_respects a (show Eqv (⟨-u, R.ofQ q⟩ : Cx) (-⟨u, R.ofQ (-q)⟩) from
       ⟨R.eqv_refl _, RE.eqv [] (e1 := .const q) (e2 := .neg (.const (-q))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring⟩)) (gF_neg a _)
+        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring⟩)) (gF_neg a _)
   · refine LInt_congr _ _ _ _ (fun u => gF_respects a ⟨R.eqv_refl _, R.ofQ_eqv ?_⟩)
     unfold Q.Eqv; rw [hz]; show (0 : Int) * 1 = 0 * (q.den : Int); simp
   · have hb : Q.Lt 0 q := by unfold Q.Lt; show 0 * (q.den : Int) < q.num * 1; omega
@@ -179,11 +180,11 @@ theorem gr_q (N L k : Nat) :
       (mq (2 * (N + 1))).num * (mq (N + 1) + -(-mq (N + 1))).den
     unfold mq ofInt; simp only [add_num, add_den, neg_num, neg_den]
     have h : ((N + 1 : Nat) : Int) * ((1 : Nat) : Int) + - -((N + 1 : Nat) : Int) * ((1 : Nat) : Int) =
-        ((2 * (N + 1) : Nat) : Int) := by push_cast; ring
+        ((2 * (N + 1) : Nat) : Int) := by push_cast; iring
     rw [h, Int.natAbs_natCast]
   refine Q.le_of_eqv_of_le (Q.eqv_symm (Q.add_respects (Q.mul_respects (Q.eqv_refl _) e) (Q.mul_respects (Q.eqv_refl _) e))) ?_
   unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
-  ring_nf
+  iring_nf
   have p1 : (0 : Int) ≤ (L : Int) * (N : Int) := Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   have p2 : (0 : Int) ≤ (L : Int) * (N : Int) * (k : Int) := Int.mul_nonneg p1 (Int.natCast_nonneg _)
   have p3 : (0 : Int) ≤ (L : Int) * (k : Int) := Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
@@ -213,7 +214,7 @@ theorem gauss_real {a : R} {A J : Nat} (ha0 : R.Le (R.ofQ (invSucc J)) a)
         (R.le_trans hqy (R.ofQ_le (invSucc_le_one P))))) (R.le_of_eqv ?_)))
     exact RE.eqv [] (e1 := .add (.const (mq Y)) (.const 1)) (e2 := .const (mq (Y + 1))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   have tb1 := LInt_trunc (gHr_locuc haA hy) (gHr_tdecay ha0 haA hy) k N (by omega)
   have tb2 := LInt_trunc (gHr_locuc haA hq) (gHr_tdecay ha0 haA hq) k N (by omega)
   have rq := gauss_ratq ha0 haA (y.seq P) hq
@@ -238,7 +239,7 @@ theorem gauss_real {a : R} {A J : Nat} (ha0 : R.Le (R.ofQ (invSucc J)) a)
   exact RE.eqv [] (e1 := .add (.const (ofInt ((4 : Nat) : Int) * invSucc k)) (.add (.const (invSucc k))
       (.const (ofInt ((4 : Nat) : Int) * invSucc k)))) (e2 := .add (.const 0) (.const (ofInt ((9 : Nat) : Int) * invSucc k)))
     fun v => by simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 theorem gftR_pt (a y u : R) :
     Eqv (ofR (R.exp (-(a * (y * y)))) * gHr a y u) (gHr a (R.ofQ 0) u * exp ⟨R.ofQ 0, -(R.ofQ 2 * a * y * u)⟩) := by

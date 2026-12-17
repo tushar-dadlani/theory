@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxEMShift
 import TDLean.Constructive.CxZetaLowMu
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -151,7 +152,7 @@ theorem zeta_below {σ T0 : Q} {Rr N0 D Kη S j i k' : Nat} {R1 e : Q}
     (normSq_le_norm_sq _))
   have hG := R.le_trans (R.add_le_add h2 (R.le_refl _)) (sub_le_norm (tay x hx2))
   refine R.le_trans (R.le_of_eqv_of_le (RE.eqv [] (e1 := .const e) (e2 := .add (.const (mq 2 * e)) (.neg (.const e)))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt]; push_cast; ring) hG) (R.le_trans (norm_mul_le _ _) (R.mul_le_mul_nonneg (norm_sm1_le (bS x hx2)) (norm_nonneg _)))
+    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt]; push_cast; iring) hG) (R.le_trans (norm_mul_le _ _) (R.mul_le_mul_nonneg (norm_sm1_le (bS x hx2)) (norm_nonneg _)))
 
 end Cx
 

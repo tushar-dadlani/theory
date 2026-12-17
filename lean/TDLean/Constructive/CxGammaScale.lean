@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLineReal
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -44,7 +45,7 @@ theorem gexp_two_sided {j S n : Nat} {σ u : R} (hδ : R.Le (R.ofQ (invSucc j)) 
       (e2 := .mul (.const (mq (fact (S + 4) + 6 * (j + 1) * (j + 1)))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; generalize fact (S + 4) = F; unfold Q.Eqv mq ofInt
         simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add, Int.natCast_mul]
-        push_cast; ring)
+        first | iring | (push_cast; iring))
   have p1 := R.mul_nonneg (R.ofQ_le (ofInt_nonneg (fact (S + 4)))) hr
   have p2 := R.mul_nonneg (R.ofQ_le (ofInt_nonneg (6 * (j + 1) * (j + 1)))) hr
   refine R.le_cases u (fun hneg => ?_) (fun hpos => ?_)
@@ -77,7 +78,7 @@ theorem gexp_two_sided {j S n : Nat} {σ u : R} (hδ : R.Le (R.ofQ (invSucc j)) 
       (e2 := .add (.mul (.add (.var 0) (.const (mq 0))) (.var 1)) (.neg (.var 2))) fun v => by
         simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; generalize v 2 = c
         unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]
-        push_cast; ring))) hb) ?_
+        first | iring | (push_cast; iring)))) hb) ?_
     exact R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv [R.ofQ (mq (fact (S + 4))) *
         R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc 0)) n] (e1 := .var 0)
         (e2 := .add (.var 0) (.const 0)) fun v => by qr2)) (R.add_le_add (R.le_refl _) p2)) split
@@ -106,7 +107,7 @@ theorem gu_tdecay {j S C : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (
     R.le_trans (rmul_le2 hσS hcC (R.ofQ_le (ofInt_nonneg _)) hc0) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (mq S)) (.const (mq C))) (e2 := .const (mq (S * C))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]
-        push_cast; ring))
+        first | iring | (push_cast; iring)))
   have hE := gexp_two_sided hs hσS hu
   refine R.le_trans (gu_norm s _) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
     (R.le_trans (R.exp_mono hX) (R.le_trans (R.le_of_eqv (R.exp_add _ _)) (rmul_le2
@@ -117,7 +118,7 @@ theorem gu_tdecay {j S C : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (
     (e2 := .mul (.const (mq (gK j S C))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold gK; generalize eB (S * C) = E
       generalize fact (S + 4) + 6 * (j + 1) * (j + 1) = F; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **Local uniform continuity of `g_s(· + c)`**, `|c| ≤ C`. -/
 theorem gu_locuc (s : Cx) {c : R} {C : Nat} (hc : R.Le (R.abs c) (R.ofQ (mq C))) :
@@ -186,7 +187,7 @@ theorem gL_refl {s : Cx} {ω : Nat → Nat → Nat} (hU : LocUC (fun u => gu s u
         (e2 := .add (.neg (.const (mq (n + 1)))) (.add (.const 1) (.neg (.var 0)))) fun v => by
           simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv mq ofInt
           simp only [add_num, add_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring)
+            show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
         (R.add_respects (R.eqv_refl _) (R.eqv_symm (R.eqv_trans (R.clampQ_respects 0 1
           (RE.eqv [] (e1 := .add (.const 1) (.neg (.const x))) (e2 := .const (1 + -x))
             fun _ => Q.eqv_refl _)) (R.eqv_trans (clamp_self (Q.sub_nonneg' hx1)

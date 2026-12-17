@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEtaDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -72,13 +73,13 @@ theorem norm_inv_le (z : Cx) (a : Apart0 z) :
     (e2 := .mul (.mul (.var 0) (.const (invSucc k))) (.const (mq (k + 1)))) fun v => by
       simp only [RE.ev]; generalize v 0 = x
       unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-      push_cast; ring)
+      first | iring | (push_cast; iring))
     (R.le_trans (R.mul_le_mul_nonneg h1 (R.ofQ_le (ofInt_nonneg _))) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const 2) (.const (mq (k + 1)))) (e2 := .const (mq (2 * (k + 1))))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
           Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-        push_cast; ring)))
+        first | iring | (push_cast; iring))))
 
 /-! ## `1/(s−1)` is differentiable -/
 
@@ -102,7 +103,7 @@ theorem inv_i1_alg (A B s h : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [A.re, A.im, B.re, B.im, s.re, s.im, h.re, h.im]
     (e1 := (.add (.add (.add (.mul (.var 2) (.add (.mul (.add (.var 4) (.neg (.const 1))) (.var
       1)) (.mul (.add (.var 5) (.neg (.const 0))) (.var 0)))) (.mul (.var 3) (.add (.mul (.add
@@ -120,7 +121,7 @@ theorem inv_i1_alg (A B s h : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem inv_i2_alg (A B s h : Cx) :
     Eqv (A * (((s + h) + -ofR (R.ofQ 1)) * B) + -(B * ((s + -ofR (R.ofQ 1)) * A)))
@@ -139,7 +140,7 @@ theorem inv_i2_alg (A B s h : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [A.re, A.im, B.re, B.im, s.re, s.im, h.re, h.im]
     (e1 := (.add (.add (.mul (.var 0) (.add (.mul (.add (.add (.var 4) (.var 6)) (.neg (.const
       1))) (.var 3)) (.mul (.add (.add (.var 5) (.var 7)) (.neg (.const 0))) (.var 2)))) (.mul
@@ -154,7 +155,7 @@ theorem inv_i2_alg (A B s h : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-- The domain `‖s − 1‖ ≥ 1/(k+1)`. -/
 abbrev PDom (k : Nat) (s : Cx) : Prop := R.Le (R.ofQ (invSucc k)) (norm (s + -ofR (R.ofQ 1)))
@@ -183,7 +184,7 @@ theorem cube_bound {k : Nat} {a b H : R} (ha0 : R.Le (R.ofQ 0) a) (hb0 : R.Le (R
     (.const (mq (2 * (k + 1)))))) (.mul (.var 0) (.var 0)))
     (e2 := .mul (.const (mq (pC k))) (.mul (.var 0) (.var 0))) fun v => by
       simp only [RE.ev]; unfold pC; generalize v 0 = x
-      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **`‖1/(s+h−1) − 1/(s−1) + h/(s−1)²‖ ≤ (2(k+1))³ ‖h‖²`.** -/
 theorem inv_rem {k : Nat} {s h : Cx} (hs : PDom k s) (hsh : PDom k (s + h)) :
@@ -235,7 +236,7 @@ theorem quad_to_lin {q c : Nat} (m : Nat) {η : R} (hn : R.Le (R.ofQ 0) η)
     fun v => by
       simp only [RE.ev]; generalize v 0 = x
       unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-      push_cast; ring))
+      first | iring | (push_cast; iring)))
     (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))) hn)
 
 /-- **`1/(s−1)` is differentiable** on `‖s − 1‖ ≥ 1/(k+1)`, with derivative `−1/(s−1)²`. -/
@@ -265,7 +266,7 @@ theorem zetaC_hasDeriv (j S k : Nat) :
       simp only [RE.ev]; unfold zpC; generalize pC k = A; generalize eC j S = B
       generalize v 0 = x
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 /-! ## The residue -/
 
@@ -299,7 +300,7 @@ theorem eta_norm_le {j S : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (
       simp only [RE.ev]; unfold etaB; generalize Kb S = B
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
         Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 theorem res_alg (u I E : Cx) :
     Eqv (u * (I + E) + -ofR (R.ofQ 1)) ((u * I + -ofR (R.ofQ 1)) + u * E) :=
@@ -312,7 +313,7 @@ theorem res_alg (u I E : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [u.re, u.im, I.re, I.im, E.re, E.im]
     (e1 := (.add (.add (.mul (.var 0) (.add (.var 3) (.var 5))) (.mul (.var 1) (.add (.var 2)
       (.var 4)))) (.neg (.const 0))))
@@ -322,7 +323,7 @@ theorem res_alg (u I E : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-- **The residue**: `‖(s − 1) ζ(s) − 1‖ ≤ etaB ‖s − 1‖` -- a simple pole with residue `1`. -/
 theorem zetaC_residue {j S : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (R.ofQ (mq S)))
@@ -341,7 +342,7 @@ theorem zetaC_residue {j S : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s)
     fun v => by
       simp only [RE.ev]; generalize mq (etaB j S) = B; generalize v 0 = x
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
 
 end Cx
 

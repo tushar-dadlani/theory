@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.CxBorelLow
 import TDLean.Constructive.CxTaylorRep
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -180,7 +181,7 @@ theorem holo_bc {m mB K n : Nat} {z0 : Cx} {F F' : Cx → Cx} {ωF ωu : Nat →
       R.le_of_eqv_of_le (norm_ofR_mulE _ _) (R.le_trans (R.mul_le_mul_left' (R.abs_nonneg _) (norm_ωpow mB j))
         (R.le_of_eqv (R.eqv_trans (R.mul_respects (R.abs_of_nonneg (R.ofQ_le hR00)) (R.eqv_refl _)) (RE.eqv []
           (e1 := .mul (.const R0) (.const (mq 2))) (e2 := .const (mq 2 * R0)) fun v => by
-            simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring))))
+            simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)))))
     have hzj : R.Le (norm (z0 + ofR (R.ofQ R0) * pow (ωm mB) j + -z0)) (R.ofQ (mq 2 * R0)) :=
       R.le_of_eqv_of_le (norm_respects (zh_alg _ _)) hu
     have ap := approx _ (hd _ hzj)
@@ -197,12 +198,12 @@ theorem holo_bc {m mB K n : Nat} {z0 : Cx} {F F' : Cx → Cx} {ωF ωu : Nat →
     have h := hR00; unfold Q.Le at h; simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl] at h
     unfold Q.Le mq ofInt; simp only [mul_num, mul_den]; push_cast
     have hP : (0 : Int) ≤ R0.num * R0.den := Int.mul_nonneg (by omega) (Int.natCast_nonneg _)
-    ring_nf; ring_nf at hP; omega
+    iring_nf; iring_nf at hP; omega
   have hxd : R.Le (norm (x + -z0)) (R.ofQ (invSucc (4 * m + 3))) :=
     R.le_trans hx (R.le_trans (R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le hθ1) (R.ofQ_le hR00)) (R.le_of_eqv
       (RE.eqv [] (e1 := .mul (.const 1) (.const R0)) (e2 := .const R0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring))) (R.ofQ_le (Q.le_trans hR0' hR0)))
+          show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))) (R.ofQ_le (Q.le_trans hR0' hR0)))
   refine R.le_of_eqv_of_le (norm_respects (ap_alg (F x) (esum (fun k => bcA (tcoef hFuc hFB) (K + 1) k * pow (x + -z0) k) (K + 1))))
     (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (approx x hxd) hP) (R.le_of_eqv ?_)))
   generalize lam + R.ofQ ((cR m BS (K + 1) + cR m BS (K + 1)) + (cR m BS (K + 1) + cR m BS (K + 1))) = Λ

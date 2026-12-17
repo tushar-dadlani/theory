@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNearFar
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -37,7 +38,7 @@ theorem ns_dsum_geo : ∀ (N : Nat) (z : Nat → Cx) {Y : R}, R.Le (R.ofQ 0) Y �
       refine R.le_of_eqv_of_le ?_ (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 3)) h1)
       exact RE.eqv [R.pw (R.ofQ (mq 4)) k, normSq (z (k + 1))] (e1 := .mul (.var 0) (.var 1))
         (e2 := .mul (.const (invSucc 3)) (.mul (.mul (.var 0) (.const (mq 4))) (.var 1))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt]; push_cast; ring)
+          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt]; push_cast; iring)
     have h0 := h 0 (by omega)
     have h0' : R.Le (normSq (z 0)) Y := R.le_trans (R.le_of_eqv (RE.eqv [normSq (z 0)] (e1 := .var 0)
       (e2 := .mul (.const 1) (.var 0)) fun v => by qringc)) h0
@@ -47,7 +48,7 @@ theorem ns_dsum_geo : ∀ (N : Nat) (z : Nat → Cx) {Y : R}, R.Le (R.ofQ 0) Y �
     exact RE.eqv [Y] (e1 := .add (.mul (.const (mq 2)) (.var 0))
         (.mul (.const (mq 2)) (.mul (.const (mq 4)) (.mul (.const (invSucc 3)) (.var 0)))))
       (e2 := .mul (.const (mq 4)) (.var 0)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc, mq, ofInt]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc, mq, ofInt]; push_cast; iring
 
 section
 variable {m : Nat}
@@ -61,7 +62,7 @@ theorem max_princ4 (p : List Cx) (hp : p.length ≤ 2 ^ m) (r : R) {Y : R} (hY0 
   have e := peval_dsum p u K (by omega)
   have h4 : R.Eqv (R.ofQ (mq 4) * Y) (R.ofQ (mq 2) * R.ofQ (mq 2) * Y) := RE.eqv [Y] (e1 := .mul (.const (mq 4)) (.var 0))
     (e2 := .mul (.mul (.const (mq 2)) (.const (mq 2))) (.var 0)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
   refine R.le_of_eqv_of_le (normSq_respects e) (R.le_of_le_of_eqv (ns_dsum_geo K _ hY0 (fun k hk => ?_)) h4)
   have hc := coef_bd p hp r hY0 hY (k := k) (by omega)
   have h44 : R.Eqv (R.ofQ (mq 4)) (R.ofQ (mq 2) * R.ofQ (mq 2)) := RE.eqv [] (e1 := .const (mq 4))

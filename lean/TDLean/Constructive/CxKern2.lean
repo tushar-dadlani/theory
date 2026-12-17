@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxKern
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -105,7 +106,7 @@ theorem Hline_bd (θ : R) {Rb : Nat} (hθ : R.Le (R.abs θ) (R.ofQ (mq Rb))) {x 
   have h3 := R.add_le_add h2 (R.le_refl (-R.ofQ (mq Rb)))
   refine R.le_trans (R.le_of_eqv ?_) (R.le_trans h3 (R.le_of_eqv ?_))
   · exact RE.eqv [] (e1 := .const (mq c)) (e2 := .add (.const (mq (c + Rb))) (.neg (.const (mq Rb)))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   · exact RE.eqv [R.abs (x + -θ), R.ofQ (mq Rb)] (e1 := .add (.add (.var 0) (.var 1)) (.neg (.var 1))) (e2 := .var 0) fun _ => by
       simp only [RE.ev]; qeqA
 

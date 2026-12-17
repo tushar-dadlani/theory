@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxEntire
 import TDLean.Constructive.CxXiRolle
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -68,14 +69,14 @@ theorem re_zero_step {A X Y : Cx} {k M : Nat} (hX : R.Eqv X.im (R.ofQ 0)) (hY : 
     (e2 := .mul (.const (mq (2 * (M + 1)))) (.mul (.mul (.const (invSucc 1)) (.var 0)) (.const (invSucc M))))
     fun v => by
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring)
+        invSucc, Int.natCast_mul]; push_cast; iring)
     (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) h2) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (mq (2 * (M + 1)))) (.mul (.const (invSucc k))
         (.mul (.const (invSucc M)) (.const (invSucc 1)))))
       (e2 := .add (.const 0) (.const (ofInt ((1 : Nat) : Int) * invSucc k))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
           invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; push_cast; ring)))
+          show (0 : Q).den = 1 from rfl]; push_cast; iring)))
 
 /-- The step used at `x` for accuracy `1/(k+1)`. -/
 abbrev xlM (x : R) (k : Nat) : Nat := (Xi_hasDeriv (R.bound x + 2)).1 k
@@ -122,7 +123,7 @@ theorem norm_le_RXd (t : R) : R.Le (norm (Xid (wLine t))) (R.ofQ (mq 2) * R.abs 
   exact RE.eqv [Z] (e1 := .mul (.const (mq 2)) (.mul (.const (invSucc 1)) (.var 0)))
     (e2 := .add (.const 0) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **A zero of `Ξ'` is a zero of `ξ'`** on the line. -/
 theorem Xid_line_zero {t : R} (h : R.Eqv (RXd t) (R.ofQ 0)) : Eqv (Xid (wLine t)) (ofR (R.ofQ 0)) :=

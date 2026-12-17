@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxThreeZeta
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,10 +41,10 @@ theorem gap_rec (D : Nat) : ∀ i, 3 ^ i * D ≤ 5 ^ i * gaps D i + 115 * 5 ^ i
     rw [h5, h3]
     have a1 : 3 * (3 ^ i * D) ≤ 3 * (5 ^ i * gaps D i + 115 * 5 ^ i) := Nat.mul_le_mul_left 3 ih
     have a2 : 5 ^ i * (3 * gaps D i) ≤ 5 ^ i * (5 * gapN (gaps D i) + 44) := Nat.mul_le_mul_left _ hs
-    have e1 : 3 ^ i * 3 * D = 3 * (3 ^ i * D) := by ring
-    have e2 : 3 * (5 ^ i * gaps D i + 115 * 5 ^ i) = 5 ^ i * (3 * gaps D i) + 345 * 5 ^ i := by ring
-    have e3 : 5 ^ i * (5 * gapN (gaps D i) + 44) = 5 ^ i * 5 * gapN (gaps D i) + 44 * 5 ^ i := by ring
-    have e4 : 115 * (5 ^ i * 5) = 575 * 5 ^ i := by ring
+    have e1 : 3 ^ i * 3 * D = 3 * (3 ^ i * D) := by iring
+    have e2 : 3 * (5 ^ i * gaps D i + 115 * 5 ^ i) = 5 ^ i * (3 * gaps D i) + 345 * 5 ^ i := by iring
+    have e3 : 5 ^ i * (5 * gapN (gaps D i) + 44) = 5 ^ i * 5 * gapN (gaps D i) + 44 * 5 ^ i := by iring
+    have e4 : 115 * (5 ^ i * 5) = 575 * 5 ^ i := by iring
     rw [e1, e4]; rw [e2] at a1; rw [e3] at a2
     omega
 
@@ -51,7 +52,7 @@ theorem gap_rec (D : Nat) : ∀ i, 3 ^ i * D ≤ 5 ^ i * gaps D i + 115 * 5 ^ i
 
 theorem pw_two_add (a b : Nat) : R.Eqv (R.ofQ (mq (2 ^ (a + b)))) (R.ofQ (mq (2 ^ a)) * R.ofQ (mq (2 ^ b))) :=
   RE.eqv [] (e1 := .const (mq (2 ^ (a + b)))) (e2 := .mul (.const (mq (2 ^ a))) (.const (mq (2 ^ b)))) fun _ => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; rw [Nat.pow_add]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; rw [Nat.pow_add]; push_cast; iring
 
 theorem pw4_eq : ∀ n, R.Eqv (R.pw (R.ofQ 4) n) (R.ofQ (mq (2 ^ (2 * n))))
   | 0 => RE.eqv [] (e1 := .const 1) (e2 := .const (mq (2 ^ (2 * 0)))) fun _ => by
@@ -59,7 +60,7 @@ theorem pw4_eq : ∀ n, R.Eqv (R.pw (R.ofQ 4) n) (R.ofQ (mq (2 ^ (2 * n))))
   | n + 1 => R.eqv_trans (R.mul_respects (pw4_eq n) (R.eqv_refl _)) (RE.eqv []
       (e1 := .mul (.const (mq (2 ^ (2 * n)))) (.const 4)) (e2 := .const (mq (2 ^ (2 * (n + 1))))) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (4 : Q).num = 4 from rfl,
-          show (4 : Q).den = 1 from rfl]; rw [show 2 * (n + 1) = 2 * n + 2 by ring, Nat.pow_add]; push_cast; ring)
+          show (4 : Q).den = 1 from rfl]; rw [show 2 * (n + 1) = 2 * n + 2 by iring, Nat.pow_add]; push_cast; iring)
 
 /-- `8^{−n}·2^{3n} = 1`. -/
 theorem pw8_mul : ∀ n, R.Eqv (R.pw (R.ofQ (invSucc 7)) n * R.ofQ (mq (2 ^ (3 * n)))) (R.ofQ 1)
@@ -73,7 +74,7 @@ theorem pw8_mul : ∀ n, R.Eqv (R.pw (R.ofQ (invSucc 7)) n * R.ofQ (mq (2 ^ (3 *
       (.const (mq (2 ^ (3 * (n + 1)))))) (e2 := .mul (.var 0) (.const (mq (2 ^ (3 * n))))) fun v => by
         simp only [RE.ev]; generalize v 0 = y
         unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]
-        rw [show 3 * (n + 1) = 3 * n + 3 by ring, Nat.pow_add]; push_cast; ring) (R.eqv_refl _)
+        rw [show 3 * (n + 1) = 3 * n + 3 by iring, Nat.pow_add]; push_cast; iring) (R.eqv_refl _)
 
 /-- `2^β·8^{−n} = 2^{β−3n}` for `3n ≤ β`. -/
 theorem pw8_shift {β n : Nat} (h : 3 * n ≤ β) :
@@ -81,7 +82,7 @@ theorem pw8_shift {β n : Nat} (h : 3 * n ≤ β) :
   have e : 2 ^ β = 2 ^ (β - 3 * n) * 2 ^ (3 * n) := by rw [← Nat.pow_add]; congr 1; omega
   have h8 := pw8_mul n
   refine R.eqv_trans (R.mul_respects (R.eqv_trans (R.ofQ_eqv (show Q.Eqv (mq (2 ^ β)) (mq (2 ^ (β - 3 * n)) * mq (2 ^ (3 * n)))
-    by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; rw [e]; push_cast; ring)) (RE.eqv []
+    by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; rw [e]; push_cast; iring)) (RE.eqv []
       (e1 := .const (mq (2 ^ (β - 3 * n)) * mq (2 ^ (3 * n)))) (e2 := .mul (.const (mq (2 ^ (β - 3 * n))))
         (.const (mq (2 ^ (3 * n))))) fun _ => Q.eqv_refl _)) (R.eqv_refl _)) ?_
   refine R.eqv_trans (RE.eqv [R.ofQ (mq (2 ^ (β - 3 * n))), R.ofQ (mq (2 ^ (3 * n))), R.pw (R.ofQ (invSucc 7)) n]
@@ -119,7 +120,7 @@ theorem phi_step {ε : Q} (hε0 : Q.Le 0 ε) (hε1 : Q.Le ε 1) {lam α : R} (hl
     refine RE.eqv [] (e1 := .mul (.mul (.const (mq 4)) (.const (mq (2 ^ (β - d))))) (.const (mq (2 ^ (2 * (d / 5 + 1))))))
       (e2 := .const (mq (2 ^ (β - d + 2 + 2 * (d / 5 + 1))))) fun _ => ?_
     simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]
-    rw [Nat.pow_add, Nat.pow_add]; push_cast; ring
+    rw [Nat.pow_add, Nat.pow_add]; push_cast; iring
   have t2 : R.Le (R.ofQ 2 * (R.ofQ (mq 4) * (lam + R.ofQ ε) * R.pw (R.ofQ (invSucc 7)) (d / 5 + 1)))
       (R.ofQ (mq (2 ^ (β + 3 - 3 * (d / 5 + 1))))) := by
     refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (by decide)) (R.mul_le_mul_nonneg (R.mul_le_mul_left'
@@ -130,12 +131,12 @@ theorem phi_step {ε : Q} (hε0 : Q.Le 0 ε) (hε1 : Q.Le ε 1) {lam α : R} (hl
       (e2 := .mul (.const (mq 8)) (.mul (.var 0) (.var 1))) fun v => by
         simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b
         unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-          show (2 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+          show (2 : Q).den = 1 from rfl]; push_cast; iring)) ?_
     refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.le_of_eqv sh)) (R.le_of_eqv ?_)
     refine RE.eqv [] (e1 := .mul (.const (mq 8)) (.const (mq (2 ^ (β - 3 * (d / 5 + 1))))))
       (e2 := .const (mq (2 ^ (β + 3 - 3 * (d / 5 + 1))))) fun _ => ?_
     simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]
-    rw [show β + 3 - 3 * (d / 5 + 1) = (β - 3 * (d / 5 + 1)) + 3 by omega, Nat.pow_add]; push_cast; ring
+    rw [show β + 3 - 3 * (d / 5 + 1) = (β - 3 * (d / 5 + 1)) + 3 by omega, Nat.pow_add]; push_cast; iring
   -- `2Φ + ε ≤ 2·2^{e₁} + 2·2^{e₂} + 3 ≤ 2^{β − d′}`
   have hN := nat_step3 hdβ hd h3
   refine R.le_trans (R.add_le_add (R.mul_le_mul_left' (R.ofQ_le (by decide)) (R.add_le_add (R.add_le_add t1 t2)
@@ -145,7 +146,7 @@ theorem phi_step {ε : Q} (hε0 : Q.Le 0 ε) (hε1 : Q.Le ε 1) {lam α : R} (hl
     (e2 := .const (mq (2 * 2 ^ (β - d + 2 + 2 * (d / 5 + 1)) + 2 * 2 ^ (β + 3 - 3 * (d / 5 + 1)) + 3))) fun _ => ?_
   simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den,
     show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 end Cx
 

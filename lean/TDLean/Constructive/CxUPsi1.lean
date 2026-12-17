@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxUDeriv
 import TDLean.Constructive.CxPNTPsi1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -78,7 +79,7 @@ theorem u1_x1 (P : UPar) (T j : Nat) : Q.Lt (1 + -(invSucc 1 * udT P T)) (1 + -i
   have h3 : 0 ≤ e * y := Int.mul_nonneg (by omega) hj
   have h4 : e * e * 1 ≤ e * e * n := Int.mul_le_mul_of_nonneg_left hn (Int.mul_nonneg (by omega) (by omega))
   have h5 : 0 ≤ e * y * n := Int.mul_nonneg h3 (by omega)
-  ring_nf; ring_nf at h1 h2 h3 h4 h5; omega
+  iring_nf; iring_nf at h1 h2 h3 h4 h5; omega
 
 theorem u1_x2 (P : UPar) (T j : Nat) : Q.Lt (1 + invSucc (pE1U P T j)) (cj j) := by
   unfold pE1U cj
@@ -91,7 +92,7 @@ theorem u1_x2 (P : UPar) (T j : Nat) : Q.Lt (1 + invSucc (pE1U P T j)) (cj j) :=
   generalize (j : Int) = y at *
   have h2 : 0 ≤ x * y := Int.mul_nonneg ha hj
   have h3 : 0 ≤ y * y := Int.mul_nonneg hj hj
-  ring_nf; ring_nf at h2 h3; omega
+  iring_nf; iring_nf at h2 h3; omega
 
 theorem u1_y1 (P : UPar) (T j : Nat) : Q.Lt (-mq (T + 2)) (0 + -invSucc (pE1U P T j)) := qneg_lt_inv _ _ (by omega)
 

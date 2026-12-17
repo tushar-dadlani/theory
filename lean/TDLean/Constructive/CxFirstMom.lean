@@ -13,6 +13,7 @@ import TDLean.Constructive.CxPhiSq
 import TDLean.Constructive.CxRHalf
 import TDLean.Constructive.CxLem13B
 import TDLean.Constructive.CxLogSieve
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -50,14 +51,14 @@ theorem hsum_step (N : Nat) :
   generalize R.rpowNeg (-R.ofQ (invSucc 1)) N = v at hvv hv0 ⊢
   -- `uv ≤ N + 3/2`
   have hq1 : Q.Le (invSucc 0) (mq N + mq 1 + invSucc 1) := by
-    unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den]; push_cast; ring_nf; omega
+    unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den]; push_cast; iring_nf; omega
   have pb : R.PosBound (R.ofQ (mq N + mq 1 + invSucc 1)) := R.posBound_of_ge 0 (R.ofQ_le hq1)
   have huv : R.Le (u * v) (R.ofQ (mq N + mq 1 + invSucc 1)) := by
     refine R.le_of_sq_le_pos pb (R.mul_nonneg hu0 hv0) ?_
     refine R.le_trans (R.le_of_eqv (R.eqv_trans (RE.eqv [u, v] (e1 := .mul (.mul (.var 0) (.var 1)) (.mul (.var 0) (.var 1)))
       (e2 := .mul (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1))) fun _ => by qringc) (R.mul_respects huu hvv)))
       (R.le_of_eqv_of_le (ofQ_mulE _ _) (R.le_of_le_of_eqv (R.ofQ_le ?_) (R.eqv_symm (ofQ_mulE _ _))))
-    unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring_nf; omega
+    unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring_nf; omega
   -- `2(u − v) − p = p(2u² − 2uv − 1) ≥ 0`
   have hk : R.Le (R.ofQ 0) (R.ofQ (mq 2) * (u * u) + -(R.ofQ (mq 2) * (u * v)) + -R.ofQ 1) := by
     refine R.le_trans ?_ (R.add_le_add (R.add_le_add (R.le_of_eqv (R.mul_respects (R.eqv_refl _) (R.eqv_symm huu)))

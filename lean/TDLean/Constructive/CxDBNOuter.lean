@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxDBNSplit
 import TDLean.Constructive.CxDBNConv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -88,18 +89,18 @@ theorem dbo_step {q' x : Cx} {η : Q} {k : Nat} (hη : Q.Le 0 η) (hk : Q.Le (mq
     (e2 := .add (.add (.const (mq (2 * k) * η)) (.const η)) (.const (η * (mq (2 * k) * η)))) fun v => by
       simp only [RE.ev]; generalize η = a; generalize mq (2 * k) = b
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring))
+        show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; iring))
     (R.le_trans (R.add_le_add (R.le_refl _) (R.ofQ_le hq2)) (R.le_of_eqv ?_))
   refine RE.eqv [] (e1 := .add (.add (.const (mq (2 * k) * η)) (.const η)) (.const (η * 1)))
     (e2 := .const (mq (2 * (k + 1)) * η)) fun v => by
       simp only [RE.ev]; generalize η = a
       unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring
+        show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; iring
 
 theorem dbo_q_mono {η : Q} (hη : Q.Le 0 η) {a b : Nat} (h : a ≤ b) : Q.Le (mq a * η) (mq b * η) := by
   have := Q.mul_le_mul_left' hη (jg_mq_nat_le h)
   refine Q.le_trans (Q.le_of_eqv ?_) (Q.le_trans this (Q.le_of_eqv ?_)) <;>
-    (generalize η = x; unfold Q.Eqv; simp only [mul_num, mul_den]; ring)
+    (generalize η = x; unfold Q.Eqv; simp only [mul_num, mul_den]; iring)
 
 /-- **The outer product**: `Π_{Lo}(w − o) = c·q(w)` with `‖q(w) − 1‖ ≤ 2|Lo|·η` on `‖w‖ ≤ ρ²`. -/
 theorem dbo_outer (ρ r : Nat) : ∀ (Lo : List Cx), (∀ o, o ∈ Lo → R.Le (R.ofQ (mq (r + 2))) (norm o)) →
@@ -184,7 +185,7 @@ theorem dbo_alg {A q Mv H : Cx} {θ P τ : Q} (hθ0 : Q.Le 0 θ) (hθ : Q.Le θ 
         (.neg (.mul (.var 0) (.const (invSucc 1)))))) (e2 := .const (mq 2 * P)) fun v => by
           simp only [RE.ev]; generalize P = p; generalize v 0 = y
           unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
-            Int.natCast_mul]; push_cast; ring
+            Int.natCast_mul]; push_cast; iring
   have eH : Eqv (A + -H) ((A + -Mv) + (Mv + -H)) :=
     CE.eqv [A, Mv, H] (e1 := .add (.var 0) (.neg (.var 2))) (e2 := .add (.add (.var 0) (.neg (.var 1)))
       (.add (.var 1) (.neg (.var 2)))) (fun v => by dbc) (fun v => by dbc)

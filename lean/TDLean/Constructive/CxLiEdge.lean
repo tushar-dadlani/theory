@@ -14,6 +14,7 @@
   RH is open; nothing here bears on it. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLiBox1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -44,7 +45,7 @@ theorem le_expneg {x : R} {P : Nat} (h : R.Le (R.ofQ (mq (P + 1))) (R.exp x)) : 
   have h1 : R.Le (R.ofQ 1) (R.exp x * R.ofQ (invSucc P)) :=
     R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 1) (e2 := .mul (.const (mq (P + 1))) (.const (invSucc P)))
       fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))
       (R.mul_le_mul_nonneg h (R.ofQ_le (invSucc_nonneg _)))
   refine R.le_trans (R.le_of_eqv (RE.eqv [R.exp (-x)] (e1 := .var 0) (e2 := .mul (.var 0) (.const 1))
     fun v => by qrc)) (R.le_trans (R.mul_le_mul_left' he0 h1) (R.le_of_eqv ?_))
@@ -62,7 +63,7 @@ theorem le_box {S : Nat} {z : Cx} (hz : R.Le (norm z) (R.ofQ (mq S))) : PBox (in
       fun v => by qrc))) (R.le_trans (abs_im_le z) (R.le_trans hz (mq_cast_le (Nat.le_succ S))))⟩
   exact RE.eqv [] (e1 := .add (.const (mq S)) (.const 1)) (e2 := .const (mq (S + 1))) fun v => by
     simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem le_nsq_im {v : Cx} (h : R.Le (R.ofQ 1) (R.abs v.im)) : R.Le (R.ofQ (mq (0 + 1) * mq (0 + 1))) (normSq v) := by
   show R.Le _ (v.re * v.re + v.im * v.im)
@@ -84,7 +85,7 @@ theorem le_Wb {S E0 : Nat} {z : Cx} (hz : R.Le (norm z) (R.ofQ (mq S))) (him : R
 
 theorem le_hfz_norm {S : Nat} {z : Cx} (hz : R.Le (norm z) (R.ofQ (mq S))) : R.Le (norm (hf + -z)) (R.ofQ (mq (S + 1))) :=
   R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add norm_hf_le (R.le_of_eqv_of_le (norm_neg _) hz))
-    (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring)))))
+    (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring)))))
 
 theorem le_hfz_im (z : Cx) : R.Eqv (R.abs (hf + -z).im) (R.abs z.im) :=
   R.eqv_trans (R.abs_respects (RE.eqv [z.im] (e1 := .add (.const 0) (.neg (.var 0))) (e2 := .neg (.var 0)) fun v => by qrc))

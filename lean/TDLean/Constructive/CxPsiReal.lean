@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxPsiJk
 import TDLean.Constructive.CxQuarterConst
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -50,7 +51,7 @@ theorem wsF_real (k : Nat) :
     simp only [sqS, hqS, sqT, hqT, add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc,
       Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
       show (1 : Q).den = 1 from rfl, show (-1 : Q).num = -1 from rfl, show (-1 : Q).den = 1 from rfl]
-    push_cast; ring
+    push_cast; iring
 
 /-- **The `k`-th term in real form.** -/
 theorem wsF_split (k : Nat) :

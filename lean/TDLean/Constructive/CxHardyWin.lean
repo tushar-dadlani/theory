@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyFin
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -18,10 +19,10 @@ set_option linter.unusedSimpArgs false
 namespace Cx
 
 theorem q_halfL (L : Nat) : Q.Eqv (invSucc L + -invSucc (2 * L + 1)) (invSucc (2 * L + 1)) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem q_unit_quarter (t : Nat) : Q.Eqv ((mq (t + 1) + -mq t) * invSucc 3) (invSucc 3) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 /-- **The window**: a point `t₀` above `T` and a sign `σ` with `σΞ ≥ 1/(2L+2)` near `t₀`. -/
 theorem hardy_window (T : Nat) : ∃ (σ t0 : Q) (L : Nat), (σ = 1 ∨ σ = -1) ∧

@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaConj
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,7 +33,7 @@ theorem gpt_re : ∀ n, R.Eqv (gpt n).re (R.ofQ (mq (n + 1)))
   | n + 1 => R.eqv_trans (R.add_respects (gpt_re n) (R.eqv_refl _)) (RE.eqv [] (e1 := .add (.const (mq (n + 1))) (.const 1))
       (e2 := .const (mq (n + 1 + 1))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring)
+          show (1 : Q).den = 1 from rfl]; push_cast; iring)
 
 theorem gpt_im : ∀ n, R.Eqv (gpt n).im (R.ofQ 0)
   | 0 => R.eqv_refl _
@@ -44,7 +45,7 @@ theorem gpt_norm_le (n : Nat) : R.Le (norm (gpt n)) (R.ofQ (mq (n + 1))) :=
     (R.le_of_eqv (R.eqv_trans (R.abs_respects (gpt_im n)) R.abs_zero_eqv)))
     (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq (n + 1))) (.const 0)) (e2 := .const (mq (n + 1))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).den = 1 from rfl]; push_cast; iring))
 
 theorem gpt_norm_ge (n : Nat) : R.Le (R.ofQ (mq (n + 1))) (norm (gpt n)) :=
   R.le_trans (R.le_of_eqv (R.eqv_symm (gpt_re n))) (R.le_trans (R.le_abs_self' _) (abs_re_le _))
@@ -96,7 +97,7 @@ theorem sx_diff {j S : Nat} {w w0 : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1)))
   have hw : R.Le (norm (w + -w0)) (R.ofQ (mq (S + Z0 + 1))) :=
     R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hS (R.le_of_eqv_of_le (norm_neg _) hS0)) (R.le_of_eqv
       (RE.eqv [] (e1 := .add (.const (mq S)) (.const (mq (Z0 + 1)))) (e2 := .const (mq (S + Z0 + 1))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring)))
   have hp := R.le_trans (phk_lip hd hd0 hS2 hS2') (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hw)
   have hr := rhoS_bd hd hZ
   have hr0 := rhoS_bd hd0 hZ0
@@ -112,7 +113,7 @@ theorem sx_diff {j S : Nat} {w w0 : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1)))
   exact RE.eqv [] (e1 := .add (.mul (.const (mq (phC j (S + Z0 + 1)))) (.const (mq (S + Z0 + 1))))
       (.add (.const (mq (rhoK j * 2 + 2))) (.const (mq (rhoK j * 2 + 2)))))
     (e2 := .const (mq (gK2 j S))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 /-- **`|Γ(w)|² ≥ E₁^{−2K}`** for `Re w ≥ 1/(2j+2)`, `Z₀ ≤ ‖w‖ ≤ S`. -/
 theorem gam_low {j S : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) w.re)
@@ -142,12 +143,12 @@ theorem gam_low {j S : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) w.
       R.le_trans (R.neg_le_neg (R.le_trans (abs_re_le _) hdiff)) (R.neg_abs_le_self' _)
     refine R.le_trans (R.le_of_eqv ?_) (R.add_le_add h1 h1)
     exact RE.eqv [] (e1 := .neg (.const (mq (2 * gK2 j S)))) (e2 := .add (.neg (.const (mq (gK2 j S)))) (.neg (.const (mq (gK2 j S)))))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mq, ofInt]; push_cast; ring
+      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mq, ofInt]; push_cast; iring
   have he := R.le_trans (exp_neg_ge (2 * gK2 j S)) (R.exp_mono hy)
   refine R.le_trans (R.le_of_eqv ?_) (R.le_trans (rmul_le2 g0 he (R.le_trans (R.ofQ_le (by unfold Q.Le; decide)) g0)
     (R.ofQ_le (invSucc_nonneg _))) (R.le_of_eqv (R.eqv_symm eN)))
   exact RE.eqv [] (e1 := .const (invSucc (E1 ^ (2 * gK2 j S) - 1))) (e2 := .mul (.const 1) (.const (invSucc (E1 ^ (2 * gK2 j S) - 1))))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **`‖Γ(w)‖ ≥ E₁^{−2K}`**. -/
 theorem gam_low_norm {j S : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) w.re)

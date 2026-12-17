@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMulFun
+import TDLean.Core.Ring
 import Mathlib.Tactic.Ring
 
 namespace TDLean.Constructive
@@ -111,7 +112,7 @@ theorem lsum_range_le {f g : Nat → Int} : ∀ n, (∀ k, k < n → f k ≤ g k
 theorem lsum_range_const (c : Int) : ∀ n, lsum (fun _ => c) (List.range n) = n * c
   | 0 => by show (0 : Int) = (0 : Nat) * c; rw [Int.ofNat_zero, Int.zero_mul]
   | n + 1 => by
-    rw [lsum_range_succ, lsum_range_const c n]; push_cast; rw [Int.add_mul, Int.one_mul]
+    rw [lsum_range_succ, lsum_range_const c n, Int.natCast_add, Int.natCast_one, Int.add_mul, Int.one_mul]
 
 theorem cat_nonneg : ∀ n m, m ≤ n → 0 ≤ cat m
   | 0, m, h => by rw [Nat.le_zero.mp h]; decide
@@ -182,8 +183,8 @@ theorem cat_W : ∀ N, lsum (fun m => cat m * 4 ^ (N - m)) (List.range (N + 1)) 
         Int.mul_nonneg (Int.mul_nonneg (cat_nn _) (Int.pow_nonneg (by decide))) (Int.mul_nonneg (cat_nn _) (Int.pow_nonneg (by decide)))))
       have : (4 : Int) ^ N * 4 ^ (N - (i + j)) = 4 ^ (N - i) * 4 ^ (N - j) := by
         rw [← Int.pow_add, ← Int.pow_add]; congr 1; omega
-      calc (4 : Int) ^ N * (cat i * cat j * 4 ^ (N - (i + j))) = cat i * cat j * (4 ^ N * 4 ^ (N - (i + j))) := by ring
-        _ = _ := by rw [this]; ring
+      calc (4 : Int) ^ N * (cat i * cat j * 4 ^ (N - (i + j))) = cat i * cat j * (4 ^ N * 4 ^ (N - (i + j))) := by iring
+        _ = _ := by rw [this]; iring
     have h4 : (0 : Int) < 4 ^ N := Int.pow_pos (by decide)
     have hW0 : 0 ≤ lsum (fun m => cat m * 4 ^ (N - m)) (List.range (N + 1)) :=
       lsum_range_nonneg _ fun m _ => Int.mul_nonneg (cat_nn m) (Int.pow_nonneg (by decide))
@@ -191,7 +192,7 @@ theorem cat_W : ∀ N, lsum (fun m => cat m * 4 ^ (N - m)) (List.range (N + 1)) 
     have : lsum (fun i => lsum (fun j => cat i * cat j * 4 ^ (N - (i + j))) (List.range (N - i + 1))) (List.range (N + 1)) ≤ 4 ^ (N + 1) := by
       refine Int.le_of_mul_le_mul_left ?_ h4
       calc _ ≤ 2 * 4 ^ N * (2 * 4 ^ N) := hsq2
-        _ = 4 ^ N * 4 ^ (N + 1) := by rw [Int.pow_succ]; ring
+        _ = 4 ^ N * 4 ^ (N + 1) := by rw [Int.pow_succ]; iring
     rw [Int.pow_succ] at this ⊢
     omega
 
@@ -218,14 +219,14 @@ theorem aLoc_sq (i : Nat) : ∀ e, cconv aLoc aLoc i e = 4 ^ e * cMu i e
       refine lsum_range_congr _ fun k hk => ?_
       show (if k + 1 = 0 then 1 else -2 * cat (k + 1 - 1)) * (if m + 2 - (k + 1) = 0 then 1 else -2 * cat (m + 2 - (k + 1) - 1)) = _
       rw [if_neg (by omega), if_neg (by omega), show k + 1 - 1 = k by omega, show m + 2 - (k + 1) - 1 = m - k by omega]
-      ring
+      iring
     rw [hmid]
     show (if (0:Nat) = 0 then (1:Int) else -2 * cat (0 - 1)) * (if m + 2 - 0 = 0 then 1 else -2 * cat (m + 2 - 0 - 1)) + (4 * cat (m + 1) +
       (if m + 1 + 1 = 0 then 1 else -2 * cat (m + 1 + 1 - 1)) * (if m + 2 - (m + 1 + 1) = 0 then 1 else -2 * cat (m + 2 - (m + 1 + 1) - 1))) =
       4 ^ (m + 2) * (if m + 2 = 0 then 1 else if m + 2 = 1 then -1 else 0)
     rw [if_pos rfl, if_neg (by omega), if_neg (by omega), if_pos (by omega), if_neg (by omega), if_neg (by omega),
       show m + 2 - 0 - 1 = m + 1 by omega, show m + 1 + 1 - 1 = m + 1 by omega]
-    ring
+    iring
 
 /-- The dominating local data: `1, 2, 4², 4³, …`. -/
 def bLoc (_ : Nat) (k : Nat) : Int := if k = 0 then 1 else if k = 1 then 2 else 4 ^ k
@@ -266,7 +267,7 @@ theorem cconv_restr (S : Nat → Bool) (c c' : Nat → Nat → Int) (i e : Nat) 
 
 theorem zprod_mul (f g : Nat → Int) : ∀ n, zprod (fun i => f i * g i) n = zprod f n * zprod g n
   | 0 => rfl
-  | n + 1 => by show zprod _ n * (f n * g n) = zprod f n * f n * (zprod g n * g n); rw [zprod_mul f g n]; ring
+  | n + 1 => by show zprod _ n * (f n * g n) = zprod f n * f n * (zprod g n * g n); rw [zprod_mul f g n]; iring
 
 /-- **Pointwise products of local data.** -/
 theorem mulN_mul (c c' : Nat → Nat → Int) (N : Nat) :
@@ -292,7 +293,7 @@ theorem zprod_add_exp (c : Nat → Nat → Int) (hexp : ∀ i k l, c i (k + l) =
     show zprod _ n * c n (v n + w n) = zprod _ n * c n (v n) * (zprod _ n * c n (w n))
     have := zprod_add_exp c hexp v w n
     unfold mulV at this
-    rw [this, hexp]; ring
+    rw [this, hexp]; iring
 
 /-- **Exponential local data are multiplicative along divisor pairs**: `f(d) f(N/d) = f(N)`. -/
 theorem mulN_div_exp (c : Nat → Nat → Int) (hc : ∀ i, c i 0 = 1) (hexp : ∀ i k l, c i (k + l) = c i k * c i l) {N d : Nat}

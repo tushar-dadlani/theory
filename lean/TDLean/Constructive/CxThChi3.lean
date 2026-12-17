@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxThChi2
 import TDLean.Constructive.CxTheta2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -77,7 +78,7 @@ theorem dLim_near {f g : Nat → Cx} {K j : Nat} (hf : DBound f K j) (hg : DBoun
       (.add (.const (invSucc k)) (.add (.const (invSucc k)) (.const (invSucc k)))))
     (e2 := .const (mq 5 * invSucc k)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]
-      push_cast; ring
+      push_cast; iring
 
 /-- **Continuity of `Ψ_w`**, with the modulus of `Ψ`. -/
 theorem psiw_close {w : Nat → Int} (hw : ∀ i, -1 ≤ w i ∧ w i ≤ 1) {K j S k : Nat} {s s' : R}
@@ -98,7 +99,7 @@ theorem psiw_close {w : Nat → Int} (hw : ∀ i, -1 ≤ w i ∧ w i ≤ 1) {K j
       (.const (invSucc ((N + 1) * Cbd (psC N * S + 2) * psC N * (k + 1)))))))
     (e2 := .const (mq ((N + 1) * Cbd (psC N * S + 2) * psC N) *
       invSucc ((N + 1) * Cbd (psC N * S + 2) * psC N * (k + 1)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))
     (R.ofQ_le (qsmall _ k))
 
 /-! ## The character theta series in `Ψ` form -/
@@ -149,7 +150,7 @@ theorem rearr4 (r t g D : Cx) : Eqv (r * (t * (g * D))) (t * ((r * g) * D)) :=
 /-- `x/N²` at `x = r²` is `(r/N)²`. -/
 theorem gx_chi (S T P : Nat) :
     Q.Eqv (gx (S * S + 2 * S) (qSq (T * T + 2 * T) P)) (qr (S + 1) T * qr (S + 1) T * (invSucc P * invSucc P)) := by
-  unfold gx qr qSq Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold gx qr qSq Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **The rational theta identity in `Ψ` form**: `r Ψ_w(r²/N²) = τ Ψ_w(1/r²)`, `r = (S+1)/(T+1)`. -/
 theorem theta_chi_rat (S T P : Nat) (v : Nat → Int) (hb : ∀ r, r < P + 1 → -1 ≤ v r ∧ v r ≤ 1)

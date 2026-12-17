@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxFE2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -20,7 +21,7 @@ macro "qrh" : tactic =>
   `(tactic| (simp only [RE.ev]; unfold Q.Eqv; (try unfold invSucc); simp only [add_num, add_den, neg_num, neg_den,
     mul_num, mul_den, mq, ofInt, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring))
+    show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
 
 namespace Cx
 
@@ -160,7 +161,7 @@ theorem rdecay_cmul' (c : Cx) {f : R → Cx} {K : Nat} (hD : RDecay f K) :
     (hD n u hu)) (R.le_of_eqv (RE.eqv [r2 n] (e1 := .mul (.const (mq (cxM c)))
       (.mul (.const (mq K)) (.var 0))) (e2 := .mul (.const (mq (cxM c * K))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = z; generalize cxM c = C
-        unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring)))
+        unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 theorem rdecay_negf {f : R → Cx} {K : Nat} (hD : RDecay f K) : RDecay (fun u => -f u) K :=
   fun n u hu => R.le_of_eqv_of_le (norm_neg _) (hD n u hu)
@@ -203,7 +204,7 @@ theorem re_whf_ge {j : Nat} {w : Cx} (hσ : R.Le (R.ofQ (sigP j + invSucc (2 * j
     R.Le (R.ofQ (invSucc (2 * j + 1))) (w + -hf).re := by
   have q : Q.Eqv (sigP j + invSucc (2 * j + 1) + -invSucc 1) (invSucc (2 * j + 1) + invSucc (2 * j + 1)) := by
     unfold sigP Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   show R.Le _ (w.re + -R.ofQ (invSucc 1))
   refine R.le_trans (R.ofQ_le (le_add_of_nonneg_right (invSucc_nonneg (2 * j + 1)))) (R.le_trans
     (R.le_of_eqv (R.ofQ_eqv (Q.eqv_symm q))) (R.le_trans (R.le_of_eqv (RE.eqv []

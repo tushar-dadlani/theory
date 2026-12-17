@@ -26,6 +26,7 @@ import TDLean.Constructive.CxMertensSeries
 import TDLean.Constructive.CxDeriv
 import TDLean.Constructive.CxWindVal
 import TDLean.Constructive.CxTailSum
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -122,7 +123,7 @@ theorem two_inv_le {n : Nat} (hn : 1 ≤ n) {a : Q} (h0 : Q.Le 0 a) (h1 : Q.Le a
   obtain ⟨n', rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by omega⟩
   unfold Q.Le; simp only [add_num, add_den, mul_num, mul_den, invSucc, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl]
-  apply le_of_sub_eq_nat (n' * n' + 2 * n'); push_cast; ring
+  apply le_of_sub_eq_nat (n' * n' + 2 * n'); push_cast; iring
 
 /-- For `0 ≤ a ≤ 1` and `n ≥ 1`, `2 aⁿ⁺¹/(n+1)! ≤ aⁿ/n!`. -/
 theorem tm_halve {a : Q} (h0 : Q.Le 0 a) (h1 : Q.Le a 1) {n : Nat} (hn : 1 ≤ n) :
@@ -192,19 +193,19 @@ theorem expDen_pos (n : Nat) : ∀ K, 0 < expDen n K
 theorem tm_inv (n : Nat) : ∀ K, Q.Eqv (tm (invSucc n) K) ⟨1, expDen n K, expDen_pos n K⟩
   | 0 => rfl
   | K + 1 => Q.eqv_trans (Q.mul_respects (Q.mul_respects (tm_inv n K) (Q.eqv_refl _)) (Q.eqv_refl _))
-      (by unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, expDen]; push_cast; ring)
+      (by unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, expDen]; push_cast; iring)
 
 theorem tay_inv (n : Nat) : ∀ K, Q.Eqv (tay (invSucc n) K) ⟨expNum n K, expDen n K, expDen_pos n K⟩
   | 0 => rfl
   | K + 1 => Q.eqv_trans (Q.add_respects (tay_inv n K) (tm_inv n (K + 1)))
-      (by unfold Q.Eqv; simp only [add_num, add_den, expNum, expDen]; push_cast; ring)
+      (by unfold Q.Eqv; simp only [add_num, add_den, expNum, expDen]; push_cast; iring)
 
 /-- **`e^{1/(n+1)} ≤ (expNum·(n+1)(K+1) + 2)/dK_{K+1}`**. -/
 theorem exp_inv_le (n K : Nat) : R.Le (R.exp (R.ofQ (invSucc n)))
     (R.ofQ ⟨((expNum n K * ((n + 1) * (K + 1)) + 2 : Nat) : Int), expDen n (K + 1), expDen_pos n (K + 1)⟩) := by
   refine R.le_trans (exp_le_tay (invSucc_nonneg n) (invSucc_le_one n) K) (R.ofQ_le (Q.le_of_le_of_eqv (Q.le_refl _) ?_))
   exact Q.eqv_trans (Q.add_respects (tay_inv n K) (Q.add_respects (tm_inv n (K + 1)) (tm_inv n (K + 1))))
-    (by unfold Q.Eqv; simp only [add_num, add_den, expDen]; push_cast; ring)
+    (by unfold Q.Eqv; simp only [add_num, add_den, expDen]; push_cast; iring)
 
 /-- **`expNum/expDen ≤ e^{1/(n+1)}`**. -/
 theorem exp_inv_ge (n K : Nat) :

@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWinding
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -134,7 +135,7 @@ theorem sq_ge {a : R} {e : Q} (he : Q.Le 0 e) (h : R.Le (R.ofQ e) (R.abs a)) :
 
 theorem sq_one (E : Nat) :
     Q.Eqv (invSucc 0) (mq ((E + 1) * (E + 1)) * (invSucc E * invSucc E)) := by
-  unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem far_key {E E' : Nat} (hE : E ≤ E') {a b : R} (ha : R.Le (R.ofQ (invSucc E)) (R.abs a)) :
     R.Le (R.ofQ (invSucc 0)) (R.ofQ (mq ((E' + 1) * (E' + 1))) * (a * a + b * b)) := by
@@ -299,7 +300,7 @@ theorem square_est {px py : Q} {E C : Nat} (subS : ∀ z, (sqR px py E).In z →
         (.mul (.const (invSucc E + invSucc E)) (.const (mq ((E + 1) * (E + 1))))))
       (e2 := .const (mq (4 * (BG + 1)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-          invSucc, Int.natCast_mul]; push_cast; ring)
+          invSucc, Int.natCast_mul]; first | iring | (push_cast; iring))
   have b := rint_bound hErr hMS (ofInt_nonneg _) hE
   refine R.le_of_eqv_of_le (norm_respects (eqv_trans (add_respects (eqv_trans e1 (eqv_trans e2
     (add_respects (eqv_trans e3 (mul_respects (eqv_refl _) e4)) (eqv_refl _)))) (eqv_refl _))
@@ -318,7 +319,7 @@ theorem far_re_le {x : R} {c e : Q} (h : R.Le x (R.ofQ (c + -e))) :
   R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const e)
     (e2 := .add (.const c) (.neg (.const (c + -e)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul]; ring)) (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg h))
+        Int.natCast_mul]; iring)) (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg h))
       (R.le_of_eqv (RE.eqv [x] (e1 := .add (.const c) (.neg (.var 0)))
         (e2 := .neg (.add (.var 0) (.neg (.const c)))) fun v => by qring))))
     (R.le_trans (R.le_abs_self' _) (R.le_of_eqv (R.abs_neg_eqv _)))
@@ -328,11 +329,11 @@ theorem far_re_ge {x : R} {c e : Q} (h : R.Le (R.ofQ (c + e)) x) :
   R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const e)
     (e2 := .add (.const (c + e)) (.neg (.const c))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul]; ring)) (R.add_le_add h (R.le_refl _))) (R.le_abs_self' _)
+        Int.natCast_mul]; iring)) (R.add_le_add h (R.le_refl _))) (R.le_abs_self' _)
 
 theorem mid_sym (c e : Q) : Q.Eqv (Q.mid (c + -e) (c + e)) c := by
   unfold Q.mid Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
-    Int.natCast_mul]; push_cast; ring
+    Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem ctr_in_sq (px py : Q) (E : Nat) : (sqR px py E).In (ctr px py) :=
   ⟨⟨R.ofQ_le (Q.le_of_le_of_eqv (Q.le_of_lt (Q.mid_gt (Q.sq_lt px E))) (mid_sym px _)),
@@ -345,7 +346,7 @@ theorem eps_bd {E n K : Nat} (_hE : 2 * (K + 1) ≤ E + 1) (hn : n ≤ E) (BG : 
       (py + invSucc E + -(py + -invSucc E)))) (ofInt ((64 * (BG + 1) : Nat) : Int) * invSucc n) :=
   Q.le_trans (Q.le_of_eqv (by
     unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-      invSucc, Int.natCast_mul]; push_cast; ring :
+      invSucc, Int.natCast_mul]; first | iring | (push_cast; iring) :
       Q.Eqv (mq 4 * mq (4 * (BG + 1)) * ((px + invSucc E + -(px + -invSucc E)) +
         (py + invSucc E + -(py + -invSucc E)))) (ofInt ((64 * (BG + 1) : Nat) : Int) * invSucc E)))
     (Q.mul_le_mul (ofInt_nonneg _) (Q.le_refl _) (invSucc_nonneg E) (invSucc_anti hn))
@@ -353,7 +354,7 @@ theorem eps_bd {E n K : Nat} (_hE : 2 * (K + 1) ≤ E + 1) (hn : n ≤ E) (BG : 
 theorem eps_d {E K : Nat} (hE : 2 * (K + 1) ≤ E + 1) : Q.Le (invSucc E + invSucc E) (invSucc K) :=
   Q.le_trans (Q.le_of_eqv (by
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-      Int.natCast_mul]; push_cast; ring :
+      Int.natCast_mul]; first | iring | (push_cast; iring) :
       Q.Eqv (invSucc E + invSucc E) (ofInt ((2 : Nat) : Int) * invSucc E)))
     (ofInt_mul_invSucc_le hE)
 
@@ -479,7 +480,7 @@ theorem rect_cif {px py : Q} {C B E0 : Nat} (hpx : Q.Le (Q.abs px) (mq C))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
           invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; push_cast; ring))))
+          show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))))
   exact Q.le_trans (Q.mul_le_mul (Q.mul_nonneg (ofInt_nonneg 4) (ofInt_nonneg _)) (Q.le_refl _)
     (add_nonneg (abs_nonneg _) (abs_nonneg _)) (Q.add_le_add (abs_side_le (Q.le_of_lt c2))
       (abs_side_le (Q.le_of_lt d2)))) (eps_bd (K := ωd 0) (by omega) (by omega) BG px py)

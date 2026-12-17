@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.Pyth
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -159,10 +160,10 @@ theorem sumTo_neg (f : Nat → Q) : ∀ n, Eqv (sumTo (fun i => -(f i)) n) (-(su
   | n + 1 => by
     change Eqv (sumTo (fun i => -(f i)) n + -(f (n + 1))) (-(sumTo f n + f (n + 1)))
     refine Q.eqv_trans (Q.add_respects (sumTo_neg f n) (Q.eqv_refl _)) ?_
-    unfold Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+    unfold Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 theorem nim_mul (n : Nat) (t : Q) : Eqv (nim n * t) (-(im n * t)) := by
-  unfold nim Eqv; simp only [mul_num, mul_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold nim Eqv; simp only [mul_num, mul_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 theorem nsinT_sum (q : Q) (K : Nat) :
     Eqv (-(sinT q K)) (sumTo (fun n => nim n * tm q n) (2 * K + 1)) :=
@@ -199,7 +200,7 @@ theorem sin_add_small {a b : Q} {M : Nat} (ha : Le (abs a) (mq M)) (hb : Le (abs
 
 theorem sub_split5 (a b c d e f : Q) :
     Eqv (a - f) ((a - b) + ((b - c) + ((c - d) + ((d - e) + (e - f))))) := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- A series bounded by `Cbd M` on `|q| ≤ M`. -/
 def Series.Bdd (S : Series) : Prop :=
@@ -269,7 +270,7 @@ theorem R.ofSeries_add {S0 S1 S2 S3 S4 : Series}
       have hxy : Q.Le (ofInt ((R.bound x : Int) + (R.bound y : Int))) (mq M) := by
         refine ofInt_le ?_
         have h' := Int.ofNat_le.2 (show R.bound x + R.bound y ≤ M by omega)
-        simp only [Nat.cast_add] at h' ⊢
+        simp only [Int.natCast_add] at h' ⊢
         omega
       exact Q.le_trans (Q.abs_add_le _ _)
         (Q.le_trans (Q.le_of_le_of_eqv (Q.add_le_add hu hv) (ofInt_add _ _)) hxy)
@@ -333,7 +334,7 @@ theorem R.ofSeries_add {S0 S1 S2 S3 S4 : Series}
       (Q.add_le_add p3 p4))))) (Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le
         (S := E + 8 * Cbd M + 2) (p := m) (m := j) (by omega)))
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
 
 /-! ## `cos (x + y)` and `sin (x + y)` -/
 
@@ -353,7 +354,7 @@ theorem R.neg_mul_eqv (a b : R) : R.Eqv (-a * b) (-(a * b)) :=
   RE.eqv [a, b] (e1 := .mul (.neg (.var 0)) (.var 1)) (e2 := .neg (.mul (.var 0) (.var 1)))
     fun v => by
       change Q.Eqv (-(v 0) * v 1) (-(v 0 * v 1))
-      unfold Q.Eqv; simp only [mul_num, mul_den, neg_num, neg_den, Int.natCast_mul]; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- **`cos (x + y) = cos x cos y − sin x sin y`.** -/
 theorem R.cos_add (x y : R) :

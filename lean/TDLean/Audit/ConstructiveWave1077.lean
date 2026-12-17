@@ -10,11 +10,11 @@ import TDLean.Constructive.CxJgPos
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.Cx.jmc1' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.jmc1' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jmc1
 
-/-- info: 'TDLean.Constructive.Cx.jmc2' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.jmc2' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jmc2
 
@@ -34,11 +34,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jm_real
 
-/-- info: 'TDLean.Constructive.Cx.jmr1' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.jmr1' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jmr1
 
-/-- info: 'TDLean.Constructive.Cx.jmr2' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.jmr2' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jmr2
 

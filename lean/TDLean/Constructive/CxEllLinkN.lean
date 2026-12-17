@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEllLinkF
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -39,15 +40,15 @@ theorem tel_c1 {m i : Nat} (h : i ≤ m + 1) : Q.Le (mq i * invSucc m) 1 := by
   omega
 
 theorem tel_step_q (m i : Nat) : Q.Eqv (mq (i + 1) * invSucc m) (mq i * invSucc m + invSucc m) := by
-  unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; iring
 
 theorem tel_last_q (m : Nat) : Q.Eqv (mq (m + 1) * invSucc m) 1 := by
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem tel_zero_q (m : Nat) : Q.Eqv (mq 0 * invSucc m) 0 := by
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl]; push_cast; ring
+    show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem tel_norm {c : Q} (hc : Q.Le 0 c) (z : Cx) : R.Eqv (norm (ofR (R.ofQ c) * z)) (R.ofQ c * norm z) :=
   R.eqv_trans (norm_ofR_mul _ _) (R.mul_respects (R.abs_of_nonneg (R.ofQ_le hc)) (R.eqv_refl _))
@@ -92,7 +93,7 @@ theorem tel_ind {z : Cx} (hz : Ball 1 z) : ∀ i, i ≤ m + 1 →
       R.le_trans hd (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg m)) hz) (R.le_of_eqv
         (RE.eqv [] (e1 := .mul (.const (invSucc m)) (.const (mq 1))) (e2 := .const (invSucc m)) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul];
-          push_cast; ring)))
+          push_cast; iring)))
     have st := hloc _ _ (tel_ball hi hz) (tel_ball (Nat.le_of_succ_le hi) hz) hd1
     refine R.le_trans (R.le_of_eqv (norm_respects (eqv_symm (bzodd_alg _ _ _)))) (R.le_trans (norm_add_le _ _)
       (R.le_trans (R.add_le_add (R.le_trans st (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hd)) ih)
@@ -101,7 +102,7 @@ theorem tel_ind {z : Cx} (hz : Ball 1 z) : ∀ i, i ≤ m + 1 →
       (.mul (.const (mq L)) (.mul (.const (mq i * invSucc m)) (.var 0))))
       (e2 := .mul (.const (mq L)) (.mul (.const (mq (i + 1) * invSucc m)) (.var 0))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-          invSucc, Int.natCast_mul]; push_cast; ring
+          invSucc, Int.natCast_mul]; push_cast; iring
 
 include hFe hloc in
 /-- **Lipschitz from `0`** on the unit disk. -/
@@ -200,14 +201,14 @@ theorem lnk_alg4 (K : Nat) (x y : R) :
   RE.eqv [x, y] (e1 := .mul (.mul (.mul (.const (mq (2 * K))) (.var 0)) (.mul (.const (mq K)) (.var 1)))
       (.const (mq (2 * (1 + 1)))))
     (e2 := .mul (.mul (.const (mq (4 * (2 * K)))) (.var 0)) (.mul (.const (mq K)) (.var 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring
 
 theorem lnk_alg5 (K : Nat) :
     R.Eqv ((R.ofQ (mq (2 * K)) * R.ofQ 1) * (R.ofQ (mq K) * R.ofQ 1)) (R.ofQ (mq (2 * K * K))) :=
   RE.eqv [] (e1 := .mul (.mul (.const (mq (2 * K))) (.const 1)) (.mul (.const (mq K)) (.const 1)))
     (e2 := .const (mq (2 * K * K))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem lnk_half_le1 : R.Le (R.ofQ (invSucc 1)) (R.ofQ (mq 1)) := R.ofQ_le (by unfold Q.Le invSucc mq ofInt; decide)
 

@@ -22,6 +22,7 @@ import TDLean.Constructive.CxEFRefl
 import TDLean.Constructive.CxMolBd
 import TDLean.Constructive.CxURegion
 import TDLean.Constructive.CxKnDesc
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -37,10 +38,10 @@ theorem pfx_q34 : Q.Le ((⟨3, 4, by decide⟩ : Q) + invSucc 3) 1 := by unfold 
 
 theorem pfx_qC (C : Nat) : Q.Le (invSucc C * mq C) 1 := by
   unfold Q.Le invSucc mq ofInt
-  simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+  simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
 
 theorem pfx_qP (B : Nat) : Q.Le (invSucc (2 * B) * mq B) (invSucc 1) := by
-  unfold Q.Le invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 /-- **`1 ≤ C·|z|²` gives `‖z‖ ≥ 1/(C+1)`** (for `C ≥ 1`). -/
 theorem pfx_inv_norm {z : Cx} {C : Nat} (hC : 1 ≤ C) (h : R.Le (R.ofQ 1) (R.ofQ (mq C) * normSq z)) :
@@ -159,7 +160,7 @@ theorem pfx_KB1 (M G : Nat) (hG : 1 ≤ G) : 1 ≤ (2 * (M + 1) * (M + 1) + 1) *
 
 theorem pfx_mqmul (a b : Nat) : R.Eqv (R.ofQ (mq a) * R.ofQ (mq b)) (R.ofQ (mq (a * b))) :=
   RE.eqv [] (e1 := .mul (.const (mq a)) (.const (mq b))) (e2 := .const (mq (a * b))) fun _ => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- The arithmetic of case B, for any bound `G` on `‖Γ‖`: `1 ≤ A·|ξ|²`, `|ξ|² = P·Z`, `P ≤ 26²·G²` give
   `1 ≤ A·26²·G²·Z`. -/
@@ -170,7 +171,7 @@ theorem pfx_combB {A G : Nat} {X P Z : R} (hX : R.Le (R.ofQ 1) (R.ofQ (mq A) * X
     (R.le_trans (R.le_of_eqv hXP) (R.mul_le_mul_nonneg hP hZ))) (R.le_of_eqv ?_))
   exact RE.eqv [Z] (e1 := .mul (.const (mq A)) (.mul (.const (mq (26 * 26 * (G * G)))) (.var 0)))
     (e2 := .mul (.const (mq (A * (26 * 26 * (G * G))))) (.var 0)) fun v => by
-      simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- The constant of case B. -/
 def pfxKB : Nat := (2 * (pfxM + 1) * (pfxM + 1) + 1) * (26 * 26 * (GamB 3 26 * GamB 3 26))
@@ -238,7 +239,7 @@ theorem pfx_caseB {j S P : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (
     refine R.le_trans ?_ (R.mul_le_mul_left' (R.le_trans (R.ofQ_le (invSucc_nonneg _)) (R.le_abs_self' _)) hk)
     refine R.le_trans ?_ (R.le_of_eqv (R.mul_respects (R.eqv_symm (R.abs_of_nonneg (R.ofQ_le hh0))) (R.eqv_refl _)))
     refine pfx_lemulq ?_
-    unfold Q.Le invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+    unfold Q.Le invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
   -- the factorisation
   have hfd : FD 3 26 (2 * P + 1) (hf * s) := ⟨hq, hw, hkw⟩
   have hc := FD_cdom hfd
@@ -308,12 +309,12 @@ theorem pfx_caseB {j S P : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (
 def pfxK : Nat := pfxKA + pfxKB + 1
 
 theorem pfx_qN1 (P : Nat) : Q.Le (invSucc (2 * P + 1) + invSucc (4 * P + 3)) (invSucc P) := by
-  unfold Q.Le invSucc; simp only [add_num, add_den]; push_cast; ring_nf
+  unfold Q.Le invSucc; simp only [add_num, add_den]; push_cast; iring_nf
   have h : (0 : Int) ≤ (P : Int) * (P : Int) := Int.mul_nonneg (Int.natCast_nonneg P) (Int.natCast_nonneg P)
-  ring_nf at h ⊢; omega
+  iring_nf at h ⊢; omega
 
 theorem pfx_qN2 (P : Nat) : Q.Le (invSucc (4 * P + 3)) (invSucc (2 * P + 1) + -invSucc (4 * P + 3)) := by
-  unfold Q.Le invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring_nf; omega
+  unfold Q.Le invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring_nf; omega
 
 /-- **The lower bound on the boxes `n ≤ 46`**: `‖(s−1)ζ(s)‖ ≥ 1/(K+1)` on `Re s ≥ 1/2 + 1/(2m+2)`, `‖s‖ ≤ S + 4`. -/
 theorem pfx_region {m S : Nat} (hm : m ≤ 46) (hSm : S ≤ 46) {s : Cx} (hs : ZStrip 2 s)

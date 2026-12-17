@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxExpSeries
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -42,7 +43,7 @@ theorem rad_le_mq1 (m : Nat) : Q.Le (rad m) (mq 1) := by
 
 theorem qmul_one (x : Q) : Q.Eqv (x * 1) x := by
   unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring
+    show (1 : Q).den = 1 from rfl, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem qpw_nonneg (m : Nat) : ∀ n, Q.Le 0 (qpw (rad m) n)
   | 0 => one_nonneg
@@ -56,12 +57,12 @@ theorem qpw_anti (m n : Nat) : ∀ d, Q.Le (qpw (rad m) (n + d)) (qpw (rad m) n)
 theorem rad_step (m n : Nat) :
     Q.Le (ofInt ((m + 1 + (n + 1) : Nat) : Int) * rad m) (ofInt ((m + 1 + n : Nat) : Int)) := by
   have h : (m + 1 + (n + 1)) * m ≤ (m + 1 + n) * (m + 1) := by
-    rw [show (m + 1 + n) * (m + 1) = (m + 1 + (n + 1)) * m + (n + 1) by ring]
+    rw [show (m + 1 + n) * (m + 1) = (m + 1 + (n + 1)) * m + (n + 1) by iring]
     exact Nat.le_add_right _ _
   have h' := Int.ofNat_le.2 h
   unfold Q.Le; simp only [mul_num, mul_den, ofInt, rad]
   push_cast at h' ⊢
-  ring_nf at h' ⊢
+  iring_nf at h' ⊢
   exact h'
 
 /-- **The decay**: `(m+1+n) (m/(m+1))ⁿ ≤ m+1`. -/
@@ -82,7 +83,7 @@ theorem qpw_small (m j N : Nat) (h : (m + 1) * (j + 1) ≤ N) : Q.Le (qpw (rad m
 
 theorem sub_le_self' {p q : Q} (hq : Q.Le 0 q) : Q.Le (p + -q) p :=
   Q.le_of_le_of_eqv (Q.le_add_of_nonneg_right hq) (by
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring)
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring)
 
 /-- The modulus: `μ k = (m+1)(B(m+1)(k+1) + 1)`. -/
 def radμ (B m k : Nat) : Nat := (m + 1) * (B * (m + 1) * (k + 1) + 1)
@@ -109,7 +110,7 @@ theorem geo_base (z : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [z.re, z.im]
     (e1 := (.add (.mul (.add (.const 1) (.neg (.var 0))) (.add (.mul (.const 1) (.const 0)) (.mul
       (.const 0) (.const 1)))) (.mul (.add (.const 0) (.neg (.var 1))) (.add (.mul (.const 1)
@@ -119,7 +120,7 @@ theorem geo_base (z : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem geo_step (z S P : Cx) :
     Eqv ((ofR (R.ofQ 1) + -z) * (S + ofR (R.ofQ 1) * (P * z)))
@@ -140,7 +141,7 @@ theorem geo_step (z S P : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [z.re, z.im, S.re, S.im, P.re, P.im]
     (e1 := (.add (.mul (.add (.const 1) (.neg (.var 0))) (.add (.var 3) (.add (.mul (.const 1)
       (.add (.mul (.var 4) (.var 1)) (.mul (.var 5) (.var 0)))) (.mul (.const 0) (.add (.mul (.var
@@ -156,7 +157,7 @@ theorem geo_step (z S P : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem geo_alg (W z : Cx) :
     Eqv ((ofR (R.ofQ 1) + -W) + (W + -(W * z))) (ofR (R.ofQ 1) + -(W * z)) :=
@@ -169,7 +170,7 @@ theorem geo_alg (W z : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [W.re, W.im, z.re, z.im]
     (e1 := (.add (.add (.const 0) (.neg (.var 1))) (.add (.var 1) (.neg (.add (.mul (.var 0) (.var
       3)) (.mul (.var 1) (.var 2)))))))
@@ -178,7 +179,7 @@ theorem geo_alg (W z : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem geo_split (z L S : Cx) :
     Eqv ((ofR (R.ofQ 1) + -z) * L + -ofR (R.ofQ 1))
@@ -194,7 +195,7 @@ theorem geo_split (z L S : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [z.re, z.im, L.re, L.im, S.re, S.im]
     (e1 := (.add (.add (.mul (.add (.const 1) (.neg (.var 0))) (.var 3)) (.mul (.add (.const 0)
       (.neg (.var 1))) (.var 2))) (.neg (.const 0))))
@@ -206,7 +207,7 @@ theorem geo_split (z L S : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem geo_drop (W : Cx) : Eqv ((ofR (R.ofQ 1) + -W) + -ofR (R.ofQ 1)) (-W) :=
   ⟨RE.eqv [W.re, W.im]
@@ -216,7 +217,7 @@ theorem geo_drop (W : Cx) : Eqv ((ofR (R.ofQ 1) + -W) + -ofR (R.ofQ 1)) (-W) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [W.re, W.im]
     (e1 := (.add (.add (.const 0) (.neg (.var 1))) (.neg (.const 0))))
     (e2 := (.neg (.var 1)))
@@ -224,7 +225,7 @@ theorem geo_drop (W : Cx) : Eqv ((ofR (R.ofQ 1) + -W) + -ofR (R.ofQ 1)) (-W) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-! ## Series with radius `1` -/
 
@@ -266,7 +267,7 @@ theorem rad_tail {a : Nat → Cx} {B m : Nat} {z : Cx}
     exact R.le_of_eqv_of_le (norm_zero_eqv ⟨R.sub_self_eqv _, R.sub_self_eqv _⟩)
       (R.ofQ_le (Q.le_of_eqv (by
         unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)))
+          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)))
   | d + 1 => by
     refine R.le_of_eqv_of_le (norm_respects (psum_step_eqv _ _ _)) (R.le_trans (norm_add_le _ _)
       (R.le_trans (R.add_le_add (rad_tail hT N d) (hT _)) (R.le_of_eqv ?_)))
@@ -280,7 +281,7 @@ theorem rad_tail {a : Nat → Cx} {B m : Nat} {z : Cx}
           (qpw (rad m) (N + 1) + -(qpw (rad m) (N + d + 1) * rad m)))
         generalize qpw (rad m) (N + 1) = p; generalize qpw (rad m) (N + d + 1) = q
         unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-          rad, Int.natCast_mul]; push_cast; ring
+          rad, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem rad_close {a : Nat → Cx} {B m : Nat} {z : Cx}
     (hT : ∀ n, R.Le (norm (a n * pow z n)) (R.ofQ (mq B * qpw (rad m) n)))
@@ -379,7 +380,7 @@ theorem geom (m : Nat) (z : Cx) (hz : R.Le (norm z) (R.ofQ (rad m))) :
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
         invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 end Cx
 

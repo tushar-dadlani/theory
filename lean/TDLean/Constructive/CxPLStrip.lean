@@ -20,6 +20,7 @@ vertical sides it is at most `exp(2εM²)`. At a fixed point this gives `|F|² �
 Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPLMax
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -190,7 +191,7 @@ theorem plEle3 {δ s t : R} {p q : Nat} (hδ : R.Le (R.ofQ 0) δ) (hs : R.Le (R.
 
 theorem plUnitQ (N : Nat) (k : Q) : Q.Eqv (mq (N + 1) * ((invSucc N + invSucc N) * k)) (k + k) := by
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 /-- **The limit `ε → 0` without logarithms**: `n ≤ exp ((2/(N+1)) K)` for every `N` gives `n ≤ 1`. -/
 theorem plFinal {n K : R} (hn : R.Le (R.ofQ 0) n)

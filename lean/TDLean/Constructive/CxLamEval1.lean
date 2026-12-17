@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxLamEval
 import TDLean.Constructive.CxLamTrunc1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -115,12 +116,12 @@ theorem kEnd_abs {j : Nat} (hj : j ≤ 1000) : Q.Le (Q.abs (kEnd j)) (mq 5) := b
 theorem km_lo (j : Nat) : Q.Eqv (kMid j + -kdel) (kEnd j) := by
   unfold Q.Eqv kMid kEnd
   simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 theorem km_hi (j : Nat) : Q.Eqv (kMid j + kdel) (kEnd (j + 1)) := by
   unfold Q.Eqv kMid kEnd
   simp only [add_num, add_den, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 theorem kEnd_nonneg (j : Nat) : Q.Le 0 (kEnd j) := by
   show (0 : Int) * 400 ≤ ((2 * j : Nat) : Int) * 1

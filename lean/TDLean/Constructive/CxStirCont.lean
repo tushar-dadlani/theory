@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxArgMul
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -120,7 +121,7 @@ theorem one_shift_alg (w : Cx) (k : Nat) : Eqv (wk w (k + 1) + -wk w k) (ofR (R.
   ⟨RE.eqv [w.re] (e1 := .add (.add (.var 0) (.const (mq (k + 1)))) (.neg (.add (.var 0) (.const (mq k)))))
       (e2 := .const 1) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring,
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring,
     RE.eqv [w.im] (e1 := .add (.add (.var 0) (.const 0)) (.neg (.add (.var 0) (.const 0))))
       (e2 := .const 0) fun v => by qringc⟩
 
@@ -182,7 +183,7 @@ theorem dLim_close {f g : Nat → Cx} {K i : Nat} (hf : DBound f K i) (hg : DBou
   exact RE.eqv [] (e1 := .add (.add (.const (invSucc (2 * (2 * (2 * k + 1) + 1) + 1) + invSucc (2 * (2 * (2 * k + 1) + 1) + 1)))
       (.const (invSucc (2 * k + 1)))) (.const (invSucc (2 * (2 * (2 * k + 1) + 1) + 1) + invSucc (2 * (2 * (2 * k + 1) + 1) + 1))))
     (e2 := .const (invSucc k)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; first | iring | (push_cast; iring)
 
 /-- The truncation index of the modulus of `ρ`. -/
 abbrev rhoN (j k : Nat) : Nat := dμ (rhoK j) 0 (2 * (2 * (2 * k + 1) + 1) + 1)

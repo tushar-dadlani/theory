@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSideRe
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,7 +41,7 @@ theorem side_v_alg (ar ai fr fi I : R) :
     simp only [RE.ev]; unfold Q.Eqv qhalf
     simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul, show (2 : Q).num = 2 from rfl,
       show (2 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
 
 theorem mul_inv_im (g a : Cx) (ap : Apart0 a) :
     R.Eqv ((g * inv a ap).im) (g.re * -(a.im * R.inv (normSq a) (normSqPB ap)) + g.im * (a.re * R.inv (normSq a) (normSqPB ap))) :=
@@ -76,7 +77,7 @@ theorem sideUv_ucOn {c : Nat} (hlow : ∀ t, R.Le (R.ofQ (invSucc c)) (norm (F (
       (RE.eqv [R.log (sideKv F r x s) (R.posBound_of_ge _ (hK s)), R.log (sideKv F r x s') (R.posBound_of_ge _ (hK s'))]
         (e1 := .add (.mul (.const qhalf) (.var 0)) (.neg (.mul (.const qhalf) (.var 1))))
         (e2 := .mul (.const qhalf) (.add (.var 0) (.neg (.var 1)))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; ring)
+          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; iring)
   refine R.le_of_eqv_of_le (R.abs_respects e) (R.le_trans (R.abs_mul_le_of hq (R.le_of_eqv (R.abs_of_nonneg (R.ofQ_le hq)))) ?_)
   refine R.le_trans (R.mul_le_mul_ofQ hq (R.le_trans hL (R.mul_le_mul_ofQ (ofInt_nonneg _) (R.le_trans hN
     (R.mul_le_mul_ofQ (ofInt_nonneg _) hγ))))) ?_
@@ -89,9 +90,9 @@ theorem sideUv_ucOn {c : Nat} (hlow : ∀ t, R.Le (R.ofQ (invSucc c)) (norm (F (
   have hA : Q.Le (mq (lgL hF.B c) * (mq (2 * hF.B) * invSucc (lgL hF.B c * (2 * hF.B) * (k + 1)))) (invSucc k) := by
     refine Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le (S := lgL hF.B c * (2 * hF.B))
       (p := lgL hF.B c * (2 * hF.B) * (k + 1)) (m := k) (Nat.le_succ _))
-    unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; iring
   exact Q.le_trans (Q.le_of_le_of_eqv (Q.mul_le_mul (b := 1) hq (by unfold qhalf Q.Le; decide) hX (Q.le_refl _))
-    (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring)) hA
+    (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring)) hA
 
 include hF hx1 hx2 in
 /-- **`(log |F(x + it)|)' = −Im(F'/F)`** at the rational points of `[y₁, y₂]`. -/
@@ -118,7 +119,7 @@ theorem sideUv_deriv {c E' : Nat} (hE : 2 * (2 * c + 1) + 1 ≤ E')
     refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const 2) (.mul (.const (mq hF.B)) (.const (mq (hF.B' * 1)))))
       (e2 := .const (mq (2 * hF.B * (hF.B' * 1)))) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, show (2 : Q).num = 2 from rfl,
-          show (2 : Q).den = 1 from rfl]; push_cast; ring)) (R.ofQ_le (ofInt_le (by omega)))
+          show (2 : Q).den = 1 from rfl]; push_cast; iring)) (R.ofQ_le (ofInt_le (by omega)))
   have hC := R.HasDerivIQ.comp_pos (R.log_hasDeriv (c2i c) (hF.B * hF.B + 1)) hK (fun a b h => R.logC_respects _ h)
     (fun t _ _ => hlo _) (fun t _ _ => R.le_trans (sideKv_bd hF hx1 hx2 _) (R.ofQ_le (ofInt_le (by omega)))) hGb hGK
     (by omega)

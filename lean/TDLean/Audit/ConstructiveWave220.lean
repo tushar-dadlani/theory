@@ -71,7 +71,7 @@ import TDLean.Constructive.CxBorelCoef
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bc_fin_re
 
-/-- info: 'TDLean.Constructive.Cx.cj_respects' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.cj_respects' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cj_respects
 

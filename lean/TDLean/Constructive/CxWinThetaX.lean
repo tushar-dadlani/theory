@@ -12,6 +12,7 @@
 -/
 import TDLean.Constructive.CxWinThetaE
 import TDLean.Constructive.CxQShiftX
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -114,7 +115,7 @@ theorem twx_phiB (H : QsHd) {jb jd : Nat} (hq : Q.Le (H.δ + invSucc jd) (invSuc
   have hd : R.Le (R.ofQ (invSucc jd)) (R.ofQ (invSucc jb + -H.δ)) :=
     R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc jd)) (e2 := .add (.const (H.δ + invSucc jd)) (.neg (.const H.δ)))
       fun v => by simp only [RE.ev]; generalize H.δ = d; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]
-                  push_cast; ring)) (R.le_trans (R.add_le_add (R.ofQ_le hq) (R.le_refl _)) (R.le_of_eqv (R.eqv_symm (tw_sub_eq _ _))))
+                  push_cast; iring)) (R.le_trans (R.add_le_add (R.ofQ_le hq) (R.le_refl _)) (R.le_of_eqv (R.eqv_symm (tw_sub_eq _ _))))
   generalize (intI (twoF H.δ H.C (ofR (R.ofQ (invSucc jb))))
     ((two_loc H.hG H.δ H.C (ofR (R.ofQ (invSucc jb)))).2 (N + 1)) (zero_abs_le (N + 1)) (mq_abs_le (N + 1))).re = X
     at h2 h3
@@ -122,7 +123,7 @@ theorem twx_phiB (H : QsHd) {jb jd : Nat} (hq : Q.Le (H.δ + invSucc jd) (invSuc
   refine R.le_trans (R.le_of_eqv h2) (R.le_trans (R.le_of_eqv (RE.eqv [X] (e1 := .var 0)
     (e2 := .mul (.const (mq (jd + 1))) (.mul (.const (invSucc jd)) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]
-      push_cast; ring)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
+      push_cast; iring)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
         (R.le_trans (R.mul_le_mul_nonneg hd hX0) h3)) (R.le_of_eqv ?_)))
   exact RE.eqv [H.C] (e1 := .mul (.const (mq (jd + 1))) (.add (.var 0) (.const (mq H.M))))
     (e2 := .mul (.add (.var 0) (.const (mq H.M))) (.const (mq (jd + 1)))) fun v => by qrc

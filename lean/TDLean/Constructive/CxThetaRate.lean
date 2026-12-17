@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxPsiTheta
 import TDLean.Constructive.CxUMu
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -106,11 +107,11 @@ theorem pp_q (n r L a b : Nat) (hL : 2 * r + 18 ≤ L) (hLn : 2 ^ (L - 1) ≤ n 
   show ((2 ^ a * (2 * a) * a : Nat) : Int) * ((2 ^ r : Nat) : Int) ≤ (((n + 1) * (2 * b ^ 2) : Nat) : Int) * ((1 : Nat) : Int)
   rw [← Int.natCast_mul, ← Int.natCast_mul]
   refine Int.ofNat_le.2 (Nat.le_trans (Nat.le_of_eq ?_) (Nat.le_trans h4 (Nat.le_of_eq (Nat.mul_one _).symm)))
-  rw [Nat.mul_assoc (2 ^ a), Nat.mul_assoc]; ring
+  rw [Nat.mul_assoc (2 ^ a), Nat.mul_assoc]; iring
 
 theorem q_add_same (A B d : Nat) (hd : 0 < d) :
     Q.Eqv ((⟨((A : Nat) : Int), d, hd⟩ : Q) + ⟨((B : Nat) : Int), d, hd⟩) ⟨(((A + B) : Nat) : Int), d, hd⟩ := by
-  unfold Q.Eqv; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den]; push_cast; iring
 
 /-- **`|θ(X) − X| ≤ X ((48 K_E + 2) blen(2X)² + 48 K_E (m+1)³ + 1)/2^r`** for every `X = n + 1 ≥ 2^{12K_d(m+1)²+1}`. -/
 theorem theta_unif (P : UPar) {m r n : Nat} (hm : 4 ≤ m) (hr1 : 1 ≤ r) (hr : 2 * r ≤ m)
@@ -135,7 +136,7 @@ theorem theta_unif (P : UPar) {m r n : Nat} (hm : 4 ≤ m) (hr1 : 1 ≤ r) (hr :
   have hq := pp_q n r L a (blen (2 * n + 2)) (by omega) hLn ha hb
   refine R.le_trans (sandwich h1 h2) (R.le_trans (R.add_le_add hp (R.ofQ_le hq)) ?_)
   refine R.le_trans (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (q_add_same _ _ _ _)))) (R.ofQ_le (qnum_le _ (Nat.le_of_eq ?_)))
-  ring
+  iring
 
 end Cx
 

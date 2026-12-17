@@ -42,11 +42,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.sin_tail
 
-/-- info: 'TDLean.Constructive.cos_lip_tay' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.cos_lip_tay' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.cos_lip_tay
 
-/-- info: 'TDLean.Constructive.sin_lip_tay' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.sin_lip_tay' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.sin_lip_tay
 
@@ -74,7 +74,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.sin_zero
 
-/-- info: 'TDLean.Constructive.tm_neg' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.tm_neg' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.tm_neg
 

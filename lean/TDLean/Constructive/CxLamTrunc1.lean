@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxLamTrunc
 import TDLean.Constructive.CxExpCert
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -110,7 +111,7 @@ theorem tail_exp_mL1 {y : R} (h0 : R.Le (R.ofQ 0) y) (i : Nat) :
           (.neg (.mul (.const ⟨1092, 125, by decide⟩) (.mul (.const (mq i)) (.var 0))))))) fun v => by
       simp only [RE.ev]; generalize v 0 = z; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+        show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring)) ?_
   have B : R.Le (-(R.ofQ 2 * R.ofQ (mq i))) (-(R.ofQ 2 * R.lnat i)) :=
     R.neg_le_neg (R.mul_le_mul_left' (R.ofQ_le (by unfold Q.Le; decide)) hli)
   have C1 := z0le (R.ofQ_le (show Q.Le 0 (⟨322, 125, by decide⟩ : Q) by unfold Q.Le; decide))
@@ -169,7 +170,7 @@ theorem tail_exp_uL1 {y : R} {i : Nat} (hy : R.Le (R.ofQ (mq (5 + i))) y) (m : N
           (.neg (.mul (.const ⟨23088, 125, by decide⟩) (.mul (.const (mq m)) (.add (.var 0) (.neg (.const (mq 5)))))))))) fun v => by
       simp only [RE.ev]; generalize v 0 = z; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+        show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring)) ?_
   have A : R.Le (-(R.ofQ 2 * (y + -R.ofQ (mq 5)))) (-(R.ofQ 2 * R.lnat i)) :=
     R.neg_le_neg (R.mul_le_mul_left' (R.ofQ_le (by unfold Q.Le; decide)) (R.le_trans hli hiw))
   have B : R.Le (-(R.ofQ 2 * R.ofQ (mq m))) (-(R.ofQ 2 * R.lnat m)) :=

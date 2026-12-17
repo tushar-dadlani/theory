@@ -21,6 +21,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRolleCount
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -90,7 +91,7 @@ theorem RXd_le_of_quot {z : Cx} {t : R} (e : Eqv z (wLine t)) {c0 a m : Nat}
 /-! ## A strict sign persists inside the modulus -/
 
 theorem neg_inv_half (K : Nat) : Q.Eqv (-invSucc K + invSucc (2 * K + 1)) (-invSucc (2 * K + 1)) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 /-- **A certified negative sign persists**: `f(a) ≤ −1/(K+1)` and `0 ≤ a − t ≤ 1/(W+1)`, with `W` the modulus of `f`
 on `[−T, T]` at precision `1/(2K+2)`, give `f(t) ≤ −1/(2K+2)`. -/
@@ -210,22 +211,22 @@ theorem tIn_le (t : Q) (n : Nat) : Q.Le (tIn t n) t :=
   Q.le_trans (Q.add_le_add (Q.le_refl t) (Q.le_trans (Q.neg_le_neg'
     (Q.le_trans (invSucc_nonneg n) (sv_le_add (invSucc n) n))) (show Q.Le (-(0 : Q)) 0 by decide)))
     (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring))
+      show (0 : Q).den = 1 from rfl]; push_cast; iring))
 
 theorem tIn_ge (t : Q) {n : Nat} (h : 1 ≤ n) : Q.Le (t + -1) (tIn t n) :=
   Q.add_le_add (Q.le_refl t) (Q.neg_le_neg' (Q.le_trans (sc_rho (m := 0) (by omega)) (by decide)))
 
 /-- `t − (t − 2/(n+1)) = 2/(n+1)`. -/
 theorem tIn_sub (t : Q) (n : Nat) : Q.Eqv (t + -tIn t n) (invSucc n + invSucc n) := by
-  unfold tIn Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold tIn Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 /-- **The point `t − 2/(n+1)` keeps the distance `1/(n+1)` from the height `t/2`**: `(t − 2/(n+1))/2 + 1/(n+1) = t/2`. -/
 theorem tIn_top (t : Q) (n : Nat) : Q.Eqv (tIn t n * invSucc 1 + invSucc n) (t * invSucc 1) := by
-  unfold tIn Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold tIn Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 /-- The mirror image: `−t/2 + 1/(n+1) = −(t − 2/(n+1))/2`. -/
 theorem tIn_bot (t : Q) (n : Nat) : Q.Eqv (-(t * invSucc 1) + invSucc n) (-tIn t n * invSucc 1) := by
-  unfold tIn Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold tIn Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 theorem tIn_abs {t : Q} {n T : Nat} (hn : 1 ≤ n) (hlo : Q.Le (-(mq T)) (t + -1)) (hhi : Q.Le t (mq T)) :
     Q.Le (Q.abs (tIn t n)) (mq T) :=

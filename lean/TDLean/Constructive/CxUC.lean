@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxCircle
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -38,7 +39,7 @@ theorem iv_alg (ia ib a b : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [ia.re, ia.im, ib.re, ib.im, a.re, a.im, b.re, b.im]
     (e1 := (.add (.var 1) (.neg (.var 3))))
     (e2 := (.add (.add (.add (.mul (.add (.mul (.var 0) (.var 2)) (.neg (.mul (.var 1) (.var 3))))
@@ -53,7 +54,7 @@ theorem iv_alg (ia ib a b : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem add2_alg (A B C D : Cx) : Eqv ((A + B) + -(C + D)) ((A + -C) + (B + -D)) :=
   ⟨RE.eqv [A.re, A.im, B.re, B.im, C.re, C.im, D.re, D.im]
@@ -85,7 +86,7 @@ theorem lin_alg (c x h : Cx) : Eqv (c * (x + h) + -(c * x) + -(c * h)) (ofR (R.o
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [c.re, c.im, x.re, x.im, h.re, h.im]
     (e1 := (.add (.add (.add (.mul (.var 0) (.add (.var 3) (.var 5))) (.mul (.var 1) (.add (.var
       2) (.var 4)))) (.neg (.add (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2))))) (.neg (.add
@@ -95,7 +96,7 @@ theorem lin_alg (c x h : Cx) : Eqv (c * (x + h) + -(c * x) + -(c * h)) (ofR (R.o
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem id_alg (z h : Cx) : Eqv (z + h + -z + -(ofR (R.ofQ 1) * h)) (ofR (R.ofQ 0)) :=
   ⟨RE.eqv [z.re, z.im, h.re, h.im]
@@ -106,7 +107,7 @@ theorem id_alg (z h : Cx) : Eqv (z + h + -z + -(ofR (R.ofQ 1) * h)) (ofR (R.ofQ 
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [z.re, z.im, h.re, h.im]
     (e1 := (.add (.add (.add (.var 1) (.var 3)) (.neg (.var 1))) (.neg (.add (.mul (.const 1)
       (.var 3)) (.mul (.const 0) (.var 2))))))
@@ -115,7 +116,7 @@ theorem id_alg (z h : Cx) : Eqv (z + h + -z + -(ofR (R.ofQ 1) * h)) (ofR (R.ofQ 
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-! ## Uniform continuity -/
 

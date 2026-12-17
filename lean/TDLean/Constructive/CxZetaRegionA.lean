@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLamRe
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,10 +37,10 @@ theorem b1_aux {Mm m L C : Nat} (hL : 1 ≤ L) (hMW : Mm + 1 ≤ m * L) :
     64 * C * (4 * Mm + 12) ≤ 64 * C * (4 * m + 8) * (L * L * L) := by
   have hL3 : L ≤ L * L * L := Nat.le_trans (Nat.le_mul_of_pos_right _ hL) (Nat.le_mul_of_pos_right _ hL)
   have h4 : 4 * Mm + 12 ≤ (4 * m + 8) * L := by
-    have e : (4 * m + 8) * L = 4 * (m * L) + 8 * L := by ring
+    have e : (4 * m + 8) * L = 4 * (m * L) + 8 * L := by iring
     omega
   have h5 : (4 * m + 8) * L ≤ (4 * m + 8) * (L * L * L) := Nat.mul_le_mul_left _ hL3
-  have e2 : 64 * C * (4 * m + 8) * (L * L * L) = 64 * C * ((4 * m + 8) * (L * L * L)) := by ring
+  have e2 : 64 * C * (4 * m + 8) * (L * L * L) = 64 * C * ((4 * m + 8) * (L * L * L)) := by iring
   rw [e2]; exact Nat.mul_le_mul_left _ (Nat.le_trans h4 h5)
 
 theorem fin_aux {X Y P1 P2 S T : Nat} (hs : S = P1 + P2) (h : S ≤ T) (h1 : X ≤ P1) (h2 : Y ≤ P2) : X ≤ T ∧ Y ≤ T :=
@@ -49,7 +50,7 @@ theorem q_mul_inv1 (q : Q) (h : 0 < q.num) : Q.Eqv (q * Q.inv q h) 1 := by
   have t : ((q.num.toNat : Nat) : Int) = q.num := Int.toNat_of_nonneg (by omega)
   unfold Q.Eqv Q.inv
   simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul, t]
-  ring
+  iring
 
 theorem big_okW (a b c C : Nat) {T1 : Nat} (hbig : 2 * blen (4 * CcW a b c C) + 32 ≤ blen (T1 + 8)) :
     2 * (116 + 8 * (MmW a b c (blen (2 * T1 + 10)) + 1) * (DmL a b (blen (2 * T1 + 10)) + 3)) *
@@ -66,11 +67,11 @@ theorem big_okW (a b c C : Nat) {T1 : Nat} (hbig : 2 * blen (4 * CcW a b c C) + 
   have b1' : 64 * C * (4 * MmW a b c L + 12) ≤ 64 * C * (4 * mW a b c + 8) * (L * L * L) := b1_aux hL hMW
   have b2 := cube_le_pow (4 * CcW a b c C) L (by omega)
   have b3 : 2 ^ L = 4 * 2 ^ (L - 2) := by
-    rw [show L = L - 2 + 2 by omega, Nat.pow_add]; simp only [Nat.add_sub_cancel]; ring
+    rw [show L = L - 2 + 2 by omega, Nat.pow_add]; simp only [Nat.add_sub_cancel]; iring
   have b4 : 2 ^ (L - 2) ≤ 2 ^ (blen (T1 + 8) - 1) := Nat.pow_le_pow_right (by decide) (by omega)
   have b5 := pow_blen_pred (show 1 ≤ T1 + 8 by omega)
   have b6 : CcW a b c C * (L * L * L) ≤ 2 ^ (L - 2) := by
-    have e : 4 * CcW a b c C * (L * L * L) = 4 * (CcW a b c C * (L * L * L)) := by ring
+    have e : 4 * CcW a b c C * (L * L * L) = 4 * (CcW a b c C * (L * L * L)) := by iring
     rw [e, b3] at b2
     generalize CcW a b c C * (L * L * L) = P at b2 ⊢
     generalize 2 ^ (L - 2) = Q at b2 ⊢
@@ -119,7 +120,7 @@ theorem K_zone {u K : Cx} (hK : Eqv (u * K) (ofR (R.ofQ 1))) {q : Q} (hq : 0 < q
   refine R.eqv_trans (RE.eqv [K.re] (e1 := .var 0) (e2 := .mul (.var 0) (.const 1)) fun v => by qr2)
     (R.eqv_trans (R.mul_respects (R.eqv_refl _) (R.ofQ_eqv (Q.eqv_symm (q_mul_inv1 q hq)))) ?_)
   exact RE.eqv [K.re] (e1 := .mul (.var 0) (.const (q * Q.inv q hq))) (e2 := .mul (.mul (.var 0) (.const q)) (.const (Q.inv q hq)))
-    fun v => by simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring
+    fun v => by simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; iring
 
 /-! ### The root sum -/
 

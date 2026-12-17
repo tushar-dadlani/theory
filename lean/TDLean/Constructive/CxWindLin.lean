@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxDivZero
 import TDLean.Constructive.CxCauchyEst
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -84,11 +85,11 @@ variable {r : Rct} {M : Nat} (hM : r.Bd M) {px py : Q} {E0 : Nat}
   (hy1 : Q.Lt r.y1 (py + -invSucc E0)) (hy2 : Q.Lt (py + invSucc E0) r.y2)
 
 theorem Q.eqv_ring1 (b e : Q) : Q.Eqv ((b + -e) + e) b := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; (try push_cast); (try ring)
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; (try push_cast); (try iring)
 theorem Q.eqv_ring2 (a e : Q) : Q.Eqv ((a + e) + -a) e := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; (try push_cast); (try ring)
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; (try push_cast); (try iring)
 theorem Q.eqv_ring3 (p : Q) : Q.Eqv (p + 0) p := by
-  unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 theorem Q.neg_nonpos {e : Q} (he : Q.Le 0 e) : Q.Le (-e) 0 := by
   unfold Q.Le at *; simp only [neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl] at *; omega
 
@@ -113,7 +114,7 @@ theorem ctr_in {r : Rct} {px py : Q} {E0 : Nat} (hx1 : Q.Lt r.x1 (px + -invSucc 
 /-- `|q − p| ≥ e` from `e ≤ p − q` or `e ≤ q − p`, in `R`. -/
 theorem abs_ofQ_sub_ge {q p e : Q} (h : Q.Le e (p + -q)) : R.Le (R.ofQ e) (R.abs (R.ofQ q + -R.ofQ p)) :=
   R.le_trans (R.ofQ_le (Q.le_trans h (Q.le_trans (Q.le_abs_self _) (Q.le_of_eqv (Q.eqv_trans (Q.eqv_symm (Q.abs_neg _))
-    (Q.abs_respects (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)))))))
+    (Q.abs_respects (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring)))))))
     (R.le_of_eqv (R.eqv_symm (R.eqv_trans (R.abs_respects (R.eqv_trans (R.add_respects (R.eqv_refl _) (negq p)) R.ofQ_add))
       (R.abs_ofQ_eqv _))))
 

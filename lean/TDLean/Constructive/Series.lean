@@ -12,6 +12,7 @@
   regularity and `R.ofSeries_respects`. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.Fast
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -78,11 +79,11 @@ theorem R.ofSeries_respects (S : Series) {x x' : R} (hx : R.Eqv x x') :
       (S.tail hu' (le_deg _ m) (Nat.le_add_left (deg (R.bound x') m) (deg (R.bound x) m)))
       (tm_deg_le _ m)
     have h8 : 4 * C * (2 * j + 1 + 1) ≤ m + 1 := by
-      have e : 4 * C * (2 * j + 1 + 1) = 8 * C * (j + 1) := by ring
+      have e : 4 * C * (2 * j + 1 + 1) = 8 * C * (j + 1) := by iring
       omega
     have hm2 : 2 * j + 1 ≤ m := by
       have := Nat.le_mul_of_pos_left (j + 1) hC
-      have e : 8 * C * (j + 1) = 8 * (C * (j + 1)) := by ring
+      have e : 8 * C * (j + 1) = 8 * (C * (j + 1)) := by iring
       omega
     have t2 := S.lip hu2 hu2' (deg (R.bound x) m + deg (R.bound x') m)
     rw [hCdef] at t2

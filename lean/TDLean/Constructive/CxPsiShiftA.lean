@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPsiLineA
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -30,11 +31,11 @@ theorem ab_k (k : Nat) : Eqv (ctr 0 (pyk k) * bk k) (ofR (R.ofQ 1)) :=
       (e2 := .const 1) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
           invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring,
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring,
    RE.eqv [] (e1 := .add (.mul (.const 0) (.const (mq 2 * invSucc (4 * k)))) (.mul (.const (pyk k)) (.const 0)))
       (e2 := .const 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-          invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+          invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 /-- **The residue value** `V_{m,k}`. -/
 abbrev VAk (k : Nat) (m : R) : Cx := paVA (cIm m) (ctr 0 (pyk k)) (bk k)
@@ -46,7 +47,7 @@ theorem psA_resp (k : Nat) {m : R} {Bm : Nat} (hm : R.Le (R.abs m) (R.ofQ (mq Bm
 
 theorem vs4 (C : Nat) (q : Q) : R.Eqv (R.ofQ (mq 4) * R.ofQ (mq C * q)) (R.ofQ (mq (4 * C) * q)) :=
   RE.eqv [] (e1 := .mul (.const (mq 4)) (.const (mq C * q))) (e2 := .const (mq (4 * C) * q)) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 section
 variable (k : Nat) {m : R} {Bm : Nat} (hm : R.Le (R.abs m) (R.ofQ (mq Bm)))
@@ -104,11 +105,11 @@ end
 
 theorem fq4 (q : Q) (x : R) : R.Eqv (R.ofQ (mq 4) * (R.ofQ (mq 512 * q) * x)) (R.ofQ (mq 2048 * q) * x) :=
   RE.eqv [x] (e1 := .mul (.const (mq 4)) (.mul (.const (mq 512 * q)) (.var 0))) (e2 := .mul (.const (mq 2048 * q)) (.var 0))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem fq4' (q : Q) : R.Eqv (R.ofQ (mq 4) * R.ofQ (mq 512 * q)) (R.ofQ (mq 2048 * q)) :=
   RE.eqv [] (e1 := .mul (.const (mq 4)) (.const (mq 512 * q))) (e2 := .const (mq 2048 * q))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem pfar_sum (b : Q) : R.Eqv ((R.ofQ (mq 2) * R.ofQ (mq 2048 * b)) * R.ofQ (mq (0 + 2)) +
     (R.ofQ (mq 2) * R.ofQ (mq 2048 * b)) * R.ofQ (mq (0 + 2)) +
@@ -118,7 +119,7 @@ theorem pfar_sum (b : Q) : R.Eqv ((R.ofQ (mq 2) * R.ofQ (mq 2048 * b)) * R.ofQ (
       (.add (.mul (.const (mq 2048 * b)) (.const (mq (1 + 1)))) (.mul (.const (mq 2048 * b)) (.const (mq (1 + 1))))))
     (e2 := .const (mq 24576 * b)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 section Far
 variable (k : Nat) {m : R} {y : Q} {Y' : Nat} (hre : R.Le (-(m * R.ofQ y)) (R.ofQ 0))

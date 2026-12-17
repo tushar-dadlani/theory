@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxLogF2
 import TDLean.Constructive.CxBorelHolo
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -57,10 +58,10 @@ theorem sq_clamp_near {x0 a : Q} (ha : Q.Le 0 a) (x : R) :
   have hi := R.clampQ_hi (q_lohi2 x0 a ha) x
   refine R.abs_le_of_both (R.le_trans (R.add_le_add hi (R.le_refl _)) (R.le_of_eqv (RE.eqv []
     (e1 := .add (.const (x0 + a)) (.neg (.const x0))) (e2 := .const a) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)))
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; first | iring | (push_cast; iring))))
     (R.le_trans (R.neg_le_neg (R.add_le_add lo (R.le_refl _))) (R.le_of_eqv (RE.eqv []
       (e1 := .neg (.add (.const (x0 + -a)) (.neg (.const x0)))) (e2 := .const a) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; first | iring | (push_cast; iring))))
 
 /-- The square lies in the `L¹`-ball of radius `2a`. -/
 theorem sqP_near (x0 y0 a : Q) (ha : Q.Le 0 a) (w : Cx) :
@@ -175,7 +176,7 @@ theorem lgT_re_le {A : Nat} (hA1 : 1 ≤ A) (hA : ∀ w, DB H.c0 H.m w → R.Le 
   exact Q.eqv_refl _
 
 theorem q_lipk (c k : Nat) : Q.Le (mq c * invSucc (c * (k + 1))) (invSucc k) := by
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 /-- **The logarithm is bounded by the logarithm of the bound** (Borel–Carathéodory for `L_T`): with `‖G‖ ≤ A` and
   `‖G′‖ ≤ B_G` on the disk, `‖L(x)‖ ≤ 4(log(2(K+1)A) + ε)(n+1) + ε` on `‖x − c₀‖ ≤ θR₀`, `2R₀ ≤ 1/(4m_T+4)`,

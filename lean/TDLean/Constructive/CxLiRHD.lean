@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLiRHC
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,7 +30,7 @@ theorem li_nonneg_of_small {x : R} (h : ∀ N, R.Le (-(R.ofQ (invSucc N))) (c2pi
   have hι : R.Le (R.ofQ 0) (R.ofQ (ofInt ((1 : Nat) : Int) * invSucc n)) :=
     R.ofQ_le (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg n))
   have eι : R.Eqv (R.ofQ (ofInt ((1 : Nat) : Int) * invSucc n)) (R.ofQ (invSucc n)) :=
-    R.ofQ_eqv (by unfold Q.Eqv ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring)
+    R.ofQ_eqv (by unfold Q.Eqv ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring)
   refine R.le_cases x (fun hx => ?_) (fun hx => R.le_trans hx (le_addR' hι))
   -- `x ≤ 0`: `2πx ≤ x`
   have hp1 : R.Le (R.ofQ 0) (R.ofQ 2 * R.pi + -R.ofQ 1) :=

@@ -27,11 +27,11 @@ import TDLean.Constructive.CxXi15Trunc
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tail_exp_m
 
-/-- info: 'TDLean.Constructive.Cx.e27_lo' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.e27_lo' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.e27_lo
 
-/-- info: 'TDLean.Constructive.Cx.e40_lo' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.e40_lo' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.e40_lo
 

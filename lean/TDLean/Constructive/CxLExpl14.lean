@@ -18,6 +18,7 @@
 -/
 import TDLean.Constructive.CxLExpl13
 import TDLean.Constructive.CxGoodLine5
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -35,7 +36,7 @@ def q310 : Q := ⟨3, 10, by decide⟩
 
 theorem kap_one (Lp : Nat) : Q.Eqv (mq (Lp + 1) * (invSucc (16 * 3 + 15) * kapQ Lp)) 1 := by
   unfold Q.Eqv kapQ; simp only [mul_num, mul_den, mq, ofInt, invSucc, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem kap_nonneg (Lp : Nat) : Q.Le 0 (kapQ Lp) := by
   unfold Q.Le kapQ; simp only [mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl,
@@ -68,7 +69,7 @@ theorem bwin_im (a0 b0 x1 x2 : Q) (Lp : Nat) (η : Q) (t : R) :
     (e2 := .const η) fun v => by
       simp only [RE.ev]; unfold Q.Eqv kapQ
       simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, mq, ofInt, invSucc,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- The real part of the stretched coordinate: `κ·ct − κ·a₀`. -/
 theorem bwin_re (a0 b0 x1 x2 y1 : Q) (Lp : Nat) (t : R) :
@@ -80,7 +81,7 @@ theorem bwin_re (a0 b0 x1 x2 y1 : Q) (Lp : Nat) (t : R) :
     (e2 := .add (.mul (.const (kapQ Lp)) (.var 0)) (.neg (.const (kapQ Lp * a0)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv
       simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem ofQ_addneg (a b : Q) : R.Eqv (R.ofQ a + -R.ofQ b) (R.ofQ (a + -b)) :=
   RE.eqv [] (e1 := .add (.const a) (.neg (.const b))) (e2 := .const (a + -b)) fun _ => Q.eqv_refl _
@@ -90,7 +91,7 @@ theorem negsub_r (A B : R) : R.Eqv (-(A + -B)) (B + -A) :=
 
 theorem zaddQ (X : Q) : Q.Eqv X (0 + X) := by
   unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 theorem neg0_le310 : R.Le (-R.ofQ 0) (R.ofQ q310) :=
   R.le_of_eqv_of_le (RE.eqv [] (e1 := .neg (.const 0)) (e2 := .const 0) fun _ => by

@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMellin
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,7 +41,7 @@ theorem hpiece_dsum {h : R → Cx} {ω : Nat → Nat → Nat} (hU : LocUC h ω) 
         (clamp_self hx0 hx1)) (RE.eqv [R.ofQ x] (e1 := .add (.const (mq 0)) (.var 0))
           (e2 := .var 0) fun v => by
             simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv mq ofInt
-            simp only [add_num, add_den]; push_cast; ring))
+            simp only [add_num, add_den]; first | iring | (push_cast; iring)))
   | N + 1 => by
     have ih := hpiece_dsum hU N
     have hlt1 : Q.Lt 0 (mq (N + 1)) := by
@@ -58,22 +59,22 @@ theorem hpiece_dsum {h : R → Cx} {ω : Nat → Nat → Nat} (hU : LocUC h ω) 
         (e1 := .add (.const (mq 1)) (.const (mq (N + 1)))) (e2 := .const (mq (N + 1 + 1)))
         fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast
-          ring)))
+          iring)))
     have b0 : Q.Le (Q.abs (0 + mq (N + 1))) (mq (N + 1 + 1)) :=
       Q.le_of_eqv_of_le (Q.abs_respects (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring :
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring) :
         Q.Eqv (mq (N + 1)) (0 + mq (N + 1)))) (mq_abs_le' (Nat.le_succ _))
     have b1 : Q.Le (Q.abs (1 + mq (N + 1))) (mq (N + 1 + 1)) :=
       Q.le_of_eqv_of_le (Q.abs_respects (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring :
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring) :
         Q.Eqv (mq (N + 1 + 1)) (1 + mq (N + 1)))) (mq_abs_le _)
     have es := intI_shift (mq (N + 1)) (hU (N + 1 + 1)) U1 (fun _ _ e => locuc_respects hU e)
       q_abs0 q_abs1 b0 b1
     have en := intI_endpoints (hU (N + 1 + 1)) (hU (N + 1 + 1)) (fun _ _ e => locuc_respects hU e)
       (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring : Q.Eqv (0 + mq (N + 1)) (mq (N + 1)))
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring) : Q.Eqv (0 + mq (N + 1)) (mq (N + 1)))
       (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring : Q.Eqv (1 + mq (N + 1)) (mq (N + 1 + 1)))
+        show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring) : Q.Eqv (1 + mq (N + 1)) (mq (N + 1 + 1)))
       b0 b1 (mq_abs_le' (Nat.le_succ _)) (mq_abs_le _)
     have cp : Eqv (hpiece h hU (N + 1)) (intI (fun x => h (x + R.ofQ (mq (N + 1)))) U1 q_abs0 q_abs1) :=
       intI_congr_on (pc_uc hU (argR_abs (N + 1))) U1 q_abs0 q_abs1 q_abs0 q_abs1
@@ -109,7 +110,7 @@ theorem hpiece_dsum_neg {h : R → Cx} {ω : Nat → Nat → Nat} (hU : LocUC h 
     (zero_abs_le (N + 1)) (mq_abs_le (N + 1)) fun x => locuc_respects hU (R.eqv_symm (z0n x))
   have e00 : Q.Eqv (0 - mq (N + 1)) (-mq (N + 1)) := by
     simp only [Q.sub_def']; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   have e0 : Q.Eqv (0 - 0) 0 := by unfold Q.Eqv; decide
   have ha' : Q.Le (Q.abs (0 - mq (N + 1))) (mq (N + 1)) :=
     Q.le_of_eqv_of_le (Q.abs_respects (Q.eqv_symm e00)) (negmq_abs_le _)

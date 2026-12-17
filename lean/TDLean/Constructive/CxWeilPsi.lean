@@ -23,6 +23,7 @@
 import TDLean.Constructive.CxWeilEdgeLow
 import TDLean.Constructive.CxPoisson
 import TDLean.Constructive.CxFE3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -152,7 +153,7 @@ theorem polE_loc : LocUC polE (fun _ k => 128 * (k + 1)) := fun A k x y _ _ hxy 
 theorem tfW_rE_bd0 (t : R) : R.Le (norm (tfW (rE t))) (R.ofQ (mq CW)) :=
   R.le_trans (tfW_rE_bd (n := 0) (R.le_trans (R.ofQ_le (ofInt_nonneg 0)) (R.abs_nonneg t)))
     (R.le_of_eqv (RE.eqv [] (e1 := .const (mq CW * (invSucc 0 * invSucc 0))) (e2 := .const (mq CW)) fun v => by
-      simp only [RE.ev]; generalize CW = c; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring))
+      simp only [RE.ev]; generalize CW = c; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring))
 
 theorem wp_le_add (x : R) {p : R} (hp : R.Le (R.ofQ 0) p) : R.Le x (x + p) :=
   R.le_trans (R.le_of_eqv (RE.eqv [x] (e1 := .var 0) (e2 := .add (.var 0) (.const 0)) fun v => by qrc))
@@ -198,7 +199,7 @@ theorem tfW_rE_bd3 {t : R} {n : Nat} (hn : R.Le (R.ofQ (mq n)) (R.abs t)) :
       (R.add_respects (R.abs_respects hzim) (R.abs_respects hzim)))) e2_le8')) (R.le_of_eqv ?_)
     exact RE.eqv [] (e1 := .mul (.const (mq (tfC * tfC))) (.const (mq 8))) (e2 := .const (mq CW)) fun v => by
       simp only [RE.ev]; unfold CW; generalize tfC = c; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; push_cast; iring
   -- `1 + x² = 1 + 4a²`, `a = |t|`
   have eY : R.Eqv (R.ofQ 1 + z.re * z.re) (R.ofQ 1 + R.ofQ (mq 4) * (R.abs t * R.abs t)) := by
     refine R.eqv_trans (R.add_respects (R.eqv_refl _) (R.mul_respects hzre hzre)) ?_
@@ -216,7 +217,7 @@ theorem tfW_rE_bd3 {t : R} {n : Nat} (hn : R.Le (R.ofQ (mq n)) (R.abs t)) :
   have s4 : R.Le (R.ofQ (mq (n + 1))) (R.ofQ 1 + a) :=
     R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq (n + 1))) (e2 := .add (.const 1) (.const (mq n))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).den = 1 from rfl]; push_cast; iring))
       (R.add_le_add (R.le_refl _) hn)
   have hq0 : R.Le (R.ofQ 0) (R.ofQ (mq (n + 1))) := R.ofQ_le (ofInt_nonneg _)
   have s5 : R.Le ((R.ofQ 1 + a) * (R.ofQ (mq (n + 1)) * R.ofQ (mq (n + 1))))
@@ -234,7 +235,7 @@ theorem tfW_rE_bd3 {t : R} {n : Nat} (hn : R.Le (R.ofQ (mq n)) (R.abs t)) :
       (.mul (.const (mq 2)) (.var 1)))) (e2 := .mul (.const (mq 4)) (.mul (.var 0) (.mul (.var 1) (.var 1)))) fun v => by qrc))
       (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (by decide)) (R.le_trans hd hB)) (R.le_of_eqv ?_))
     exact RE.eqv [] (e1 := .mul (.const (mq 4)) (.const (mq CW))) (e2 := .const (mq (4 * CW))) fun v => by
-      simp only [RE.ev]; generalize CW = c; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; generalize CW = c; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   generalize norm (tfH z) = X at s6 hN ⊢
   have e : R.Eqv (X * (R.ofQ 1 + a))
       (X * ((R.ofQ 1 + a) * (R.ofQ (mq (n + 1)) * R.ofQ (mq (n + 1)))) * R.ofQ (invSucc n * invSucc n)) :=
@@ -341,7 +342,7 @@ theorem psiRE_bd0 (t : R) : R.Le (norm (psiRE t)) (Cps + R.abs t) := by
     generalize R.bound (R.ofQ (invSucc 3 + invSucc 1)) + Z0 = B
     exact RE.eqv [R.abs t] (e1 := .add (.add (.var 0) (.const (mq 4))) (.const (mq (B + 4))))
       (e2 := .add (.const (mq (B + 8))) (.var 0)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
   refine R.le_trans hp (R.le_trans (R.add_le_add (R.add_le_add (R.add_le_add (R.le_refl _) (R.add_le_add
     (R.add_le_add (R.add_le_add (R.add_le_add hL (R.le_refl _)) (R.le_refl _)) (R.le_refl _)) (R.le_refl _)))
     (R.le_refl _)) (R.le_refl _)) (R.le_of_eqv ?_))
@@ -369,7 +370,7 @@ theorem psiW_bd {t : R} {n : Nat} (hn : R.Le (R.ofQ (mq n)) (R.abs t)) :
     exact RE.eqv [a] (e1 := .add (.add (.const (mq K)) (.var 0)) (.add (.const 1) (.mul (.const (mq K)) (.var 0))))
       (e2 := .mul (.const (mq (K + 1))) (.add (.const 1) (.var 0))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   refine R.le_trans (R.mul_le_mul_left' hN (R.le_trans hP h1)) ?_
   refine R.le_trans (R.le_of_eqv (RE.eqv [X, a] (e1 := .mul (.var 0) (.mul (.const (mq (Kps + 1))) (.add (.const 1) (.var 1))))
     (e2 := .mul (.const (mq (Kps + 1))) (.mul (.var 0) (.add (.const 1) (.var 1)))) fun v => by qrc))
@@ -378,7 +379,7 @@ theorem psiW_bd {t : R} {n : Nat} (hn : R.Le (R.ofQ (mq n)) (R.abs t)) :
   generalize CW = c
   exact RE.eqv [] (e1 := .mul (.const (mq (K + 1))) (.const (mq (4 * c) * (invSucc n * invSucc n))))
     (e2 := .const (mq ((K + 1) * (4 * c)) * (invSucc n * invSucc n))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **`t ↦ tfW(3/4 + it)·ψ(3/4 + it)` has two-sided decay.** -/
 def psiW_dec : (K : Nat) ×' TDecay (fun t => tfW (rE t) * psiRE t) K :=

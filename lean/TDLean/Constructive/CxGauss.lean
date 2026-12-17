@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxIntDom
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -22,7 +23,7 @@ theorem mq_succ_eqv' (a : Nat) : R.Eqv (R.ofQ (mq (a + 1))) (R.ofQ (mq a) + R.of
   RE.eqv [] (e1 := .const (mq (a + 1))) (e2 := .add (.const (mq a)) (.const 1)) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt,
       show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
 
 theorem R.pw_mono {a b : R} (ha : R.Le (R.ofQ 0) a) (hab : R.Le a b) :
     ∀ N, R.Le (R.pw a N) (R.pw b N)
@@ -363,7 +364,7 @@ theorem ga_real (w : Cx) (n : Nat) (G : R) :
       (.mul (.const (invSucc n)) (.const (invSucc n)))) (.var 0))
     (e2 := .mul (.mul (.const (mq 4)) (.var 0)) (.const (invSucc n))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt invSucc
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **Gauss's formula with a rate**: `‖Γ(w) − Nʷ N!/(w(w+1)⋯(w+N))‖ ≤ 4‖Γ(σ+2)‖/N` for
   `N = n + 1`, `Nʷ = e^{w log N}`, on `Re w ≥ 1/(2j+2)`. -/

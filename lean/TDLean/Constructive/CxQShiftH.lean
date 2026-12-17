@@ -15,6 +15,7 @@
   Nothing here is progress on RH. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxQShiftD
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

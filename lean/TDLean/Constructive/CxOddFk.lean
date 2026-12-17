@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxOddSinc
 import TDLean.Constructive.CxPhiFk
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -397,7 +398,7 @@ theorem fk_chkLZ {D : PxPar} {G : PyPar} {F : FkPar} {O : FzPar} {κ ℓ : R} {Y
     rcases shDich u (fkq D.P y) k with h1 | h1
     · have h1' : R.Le u (R.ofQ (fkq D.P (y + dk))) := R.le_trans h1 (R.ofQ_le (Q.le_trans
         (Q.le_of_eqv (show Q.Eqv (fkq D.P y + invSucc k + invSucc k) (fkq D.P y + (invSucc k + invSucc k)) by
-          unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring))
+          unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring))
         (Q.le_trans (Q.add_le_add (Q.le_refl _) hdk) (Q.le_of_eqv (Q.eqv_symm (fkq_add _ _ _))))))
       exact fk_intZ H.H.hG H.H.hP H.H.hF H.hO H.H.hk1 H.H.hk2 H.H.hl1 H.H.hl2 Y H.H.hY H.H.hX hB hB2 hm hFar h.1 hx h1'
     · exact fk_chkLZ H hdk hB hB2 hm hFar r y h.2 u h1 ht

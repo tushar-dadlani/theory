@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxIBP
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -70,7 +71,7 @@ theorem qt_sq_bd (u : R) (n : Nat) :
       (e2 := .mul (.var 1) (.mul (.mul (.const (mq (2 * (n + 1)))) (.var 0)) (.mul (.const (mq (2 * (n + 1)))) (.var 0))))
       fun v => by
         simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b
-        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   · exact RE.eqv [] (e1 := .const (mq 4)) (e2 := .mul (.const (mq 4)) (.const 1)) fun _ => by
       simp only [RE.ev]; first | decide | (unfold Q.Eqv; decide) | (unfold Q.Eqv mq ofInt; decide) | qeqA
 

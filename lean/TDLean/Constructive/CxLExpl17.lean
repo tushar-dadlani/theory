@@ -26,6 +26,7 @@ import TDLean.Constructive.CxPsiResA
 import TDLean.Constructive.CxSpecWt
 import TDLean.Constructive.CxUciBd
 import TDLean.Constructive.CxRectCIF
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -39,7 +40,7 @@ namespace Cx
 theorem inv5_eqv (k : Nat) :
     Q.Eqv (invSucc (5 * k + 4) + invSucc (5 * k + 4) + invSucc (5 * k + 4) + invSucc (5 * k + 4) + invSucc (5 * k + 4))
       (invSucc k) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
 
 /-- **A uniformly bounded Dirichlet-type series with uniformly continuous partial sums is uniformly continuous.** -/
 theorem uci_dLim {f : R → Nat → Cx} {K j M : Nat} (hf : ∀ t, DBound (f t) K j) {Sn : Nat → R → Cx}
@@ -63,7 +64,7 @@ theorem uci_dLim {f : R → Nat → Cx} {K j M : Nat} (hf : ∀ t, DBound (f t) 
     (R.le_trans (norm_add_le _ _) (R.add_le_add (R.le_of_eqv_of_le (norm_neg _) ex) es')) ey) (R.le_of_eqv ?_)))
   exact RE.eqv [] (e1 := .add (.add (.const (invSucc (5 * k + 4) + invSucc (5 * k + 4))) (.const (invSucc (5 * k + 4))))
       (.const (invSucc (5 * k + 4) + invSucc (5 * k + 4)))) (e2 := .const (invSucc k)) fun _ => by
-    simp only [RE.ev]; exact Q.eqv_trans (by unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring)
+    simp only [RE.ev]; exact Q.eqv_trans (by unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring)
       (inv5_eqv k)
 
 /-! ## The terms and the partial sums as entire functions of `w` -/

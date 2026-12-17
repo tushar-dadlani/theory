@@ -9,6 +9,7 @@
 -/
 import TDLean.Constructive.CxHardyShift
 import TDLean.Constructive.CxXiReal
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -37,7 +38,7 @@ theorem ccH_inv_re (t : R) (a : Apart0 (ccH t)) : R.Eqv ((R.ofQ (invSucc 3) + t 
       (.mul (.mul (.const (-2)) (.var 0)) (.add (.mul (.const (invSucc 3)) (.var 2))
         (.mul (.neg (.mul (.const (invSucc 1)) (.var 0))) (.var 1))))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
-        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring) ?_
+        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring) ?_
   refine R.eqv_trans (R.add_respects e1 (R.mul_respects (R.eqv_refl _) e2)) ?_
   exact RE.eqv [t] (e1 := .add (.const 1) (.mul (.mul (.const (-2)) (.var 0)) (.const 0))) (e2 := .const 1) fun v => by
     simp only [RE.ev]; qeq

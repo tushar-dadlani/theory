@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxDBNMom
 import TDLean.Constructive.Chebyshev
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,12 +30,12 @@ namespace Cx
 
 theorem dbg_q0 (B : Nat) (l : Q) : Q.Eqv 0 (mq B * (l + -l)) := by
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
 
 theorem dbg_q1 (B : Nat) (a b : Q) : Q.Eqv (mq B * (a + -b) + mq B * (b * invSucc 1))
     (mq B * (a + -(b * invSucc 1))) := by
   unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    Int.natCast_mul]; push_cast; ring
+    Int.natCast_mul]; push_cast; iring
 
 theorem dbg_tail0 (f : Nat → Cx) (B N : Nat) :
     R.Le (norm (dsum f N + -dsum f N)) (R.ofQ (mq B * (liPq (invSucc 1) N + -liPq (invSucc 1) N))) :=
@@ -108,7 +109,7 @@ theorem dbG_eqv_of {f : Nat → Cx} {B : Nat} (hf : ∀ n, R.Le (norm (f n)) (R.
     (e2 := .add (.const 0) (.const (ofInt ((C + 2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl, Int.natCast_add]; push_cast; ring
+        show (0 : Q).den = 1 from rfl, Int.natCast_add]; push_cast; iring
 
 /-- **Termwise equal series have equal sums** (for any two bounds). -/
 theorem dbG_congr {f g : Nat → Cx} {B B' : Nat}
@@ -127,7 +128,7 @@ theorem dbG_le {f : Nat → Cx} {B : Nat} (hf : ∀ n, R.Le (norm (f n)) (R.ofQ 
       (e2 := .add (.var 1) (.neg (.add (.var 1) (.neg (.var 0))))) (fun v => by cering) (fun v => by cering)
   refine R.le_of_eqv_of_le (norm_respects e2) (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (h _)
     (R.le_of_eqv_of_le (norm_neg _) e)) (R.le_of_eqv (R.add_respects (R.eqv_refl _) (R.ofQ_eqv ?_)))))
-  unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-! ## Factorials -/
 

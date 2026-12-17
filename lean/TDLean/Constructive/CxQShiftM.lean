@@ -15,6 +15,7 @@ import TDLean.Constructive.CxQShiftC
 import TDLean.Constructive.CxLiPoly
 import TDLean.Constructive.CxEEmod
 import TDLean.Constructive.CxRSGam
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -140,13 +141,13 @@ theorem qj_der (c : Cx) (A : R) (k M : Nat) : ∃ ω, HasDerivRM (qjF c A (k + 1
       (rmul_le2 (R.le_of_eqv (R.abs_of_nonneg (R.ofQ_le (ofInt_nonneg _)))) (li_abs_pw_le hx k)
         (R.ofQ_le (ofInt_nonneg _)) (R.abs_nonneg _)) (R.le_of_eqv (RE.eqv []
           (e1 := .mul (.const (mq (k + 1))) (.const (mq (M ^ k)))) (e2 := .const (mq ((k + 1) * M ^ k)))
-          fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))))
+          fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))))
       (by omega))
     (fun x hx => R.le_mq_up (R.le_trans (norm_mul_le_of (qj_eE_bd c A hx))
       (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) (eKd_bd c (-(ofR A)) (nofR_le hx)))
         (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (cxB (eMF c (-(ofR A)) M)))) (.const (mq (eBd c (-(ofR A)) M))))
           (e2 := .const (mq (cxB (eMF c (-(ofR A)) M) * eBd c (-(ofR A)) M))) fun _ => by
-            simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))) (by omega))
+            simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)))) (by omega))
   refine ⟨_, hasDerivRM_congr hm fun x => ?_⟩
   exact eqv_trans (add_respects (mul_respects (ofR_mul' _ _) (eqv_refl _)) (eqv_refl _))
     (qj_der_alg _ _ _ _ _ _ _ _ (eE_mul_exp1 c (ofR A) x))
@@ -194,7 +195,7 @@ theorem qm_expo {c : Cx} (hc : R.Le (R.ofQ 2) c.re) {n : Nat} {u : R} (hu : R.Le
     (e1 := .add (.var 0) (.neg (.mul (.const 2) (.var 0)))) (e2 := .neg (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-        show (2 : Q).den = 1 from rfl]; push_cast; ring)) (R.neg_le_neg hu))
+        show (2 : Q).den = 1 from rfl]; push_cast; iring)) (R.neg_le_neg hu))
 
 /-- **Decay of `uᵏ e^{−cu}`** for `Re c ≥ 2`. -/
 theorem qm_rdecay {c : Cx} (hc : R.Le (R.ofQ 2) c.re) (k : Nat) : RDecay (qmF c k) (12 * fact k) := by
@@ -206,7 +207,7 @@ theorem qm_rdecay {c : Cx} (hc : R.Le (R.ofQ 2) c.re) (k : Nat) : RDecay (qmF c 
   exact RE.eqv [r2 n] (e1 := .mul (.const (mq (fact k) * mq 2)) (.mul (.const (mq 6)) (.var 0)))
     (e2 := .mul (.const (mq (12 * fact k))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize fact k = F
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **`μ_k(c) = ∫₀^∞ uᵏ e^{−cu} du`** (`Re c ≥ 2`). -/
 def qmu (c : Cx) (hc : R.Le (R.ofQ 2) c.re) (k : Nat) : Cx :=
@@ -273,7 +274,7 @@ theorem qmpw_resp {a b : Cx} (h : Eqv a b) : ∀ k, Eqv (qmpw a k) (qmpw b k)
 theorem qm_ofR_mul (a b : Nat) : Eqv (ofR (R.ofQ (mq a)) * ofR (R.ofQ (mq b))) (ofR (R.ofQ (mq (a * b)))) :=
   eqv_trans (eqv_symm (ofR_mul' _ _)) (ofR_respects' (RE.eqv [] (e1 := .mul (.const (mq a)) (.const (mq b)))
     (e2 := .const (mq (a * b))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))
 
 theorem qm_step_alg (P c M : Cx) : Eqv ((P * c) * M) (P * (c * M)) :=
   CE.eqv [P, c, M] (e1 := .mul (.mul (.var 0) (.var 1)) (.var 2)) (e2 := .mul (.var 0) (.mul (.var 1) (.var 2)))
@@ -322,7 +323,7 @@ theorem qm_cos_le (u : R) {z : Cx} (hy : R.Le (R.abs z.im) (R.ofQ (mq 1))) :
   exact RE.eqv [R.exp (R.abs u)] (e1 := .mul (.const (invSucc 1)) (.add (.mul (.const (mq 2)) (.var 0))
     (.mul (.const (mq 2)) (.var 0)))) (e2 := .mul (.const (mq 2)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv mq ofInt invSucc
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem qm_edge_le {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (u : R) (n : Nat) (t : R)
     (ht : R.Le (R.ofQ (mq n)) (R.abs t)) :
@@ -351,7 +352,7 @@ theorem qm_Q_le {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (u : R) :
     (.mul (.mul (.mul (.const (mq 2)) (.var 0)) (.const (mq K))) (.const (mq 4))))
     (e2 := .mul (.const (mq (16 * K))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-! ## The `Q`-moment integrand `Q(u)·uᵏe^{−3u}` -/
 
@@ -370,14 +371,14 @@ theorem qm_F3_bd (k A : Nat) (u : R) (hu : R.Le (R.abs u) (R.ofQ (mq A))) :
     (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (mq (A ^ k))) (.const (mq (cxB (eMF (-ofR (R.ofQ 3)) (-(ofR (R.ofQ 0))) A)))))
       (e2 := .const (mq (qmB3 k A))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)))
 
 theorem qm_Q_bd {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (A : Nat) (u : R) (hu : R.Le (R.abs u) (R.ofQ (mq A))) :
     R.Le (norm (gWArith (qAdm u))) (R.ofQ (mq (16 * K * spEB A))) :=
   R.le_trans (qm_Q_le hG u) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (sp_exp_le hu))
     (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (16 * K))) (.const (mq (spEB A))))
       (e2 := .const (mq (16 * K * spEB A))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)))
 
 /-- The modulus of `qmQ k`. -/
 abbrev qmQω (K k : Nat) : Nat → Nat → Nat := fun A j =>
@@ -399,7 +400,7 @@ theorem qmQ_rdecay {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (k : Nat) : RDecay 
       (e2 := .neg (.var 0)) fun v => ?_)
     simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv
     simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (3 : Q).num = 3 from rfl,
-      show (3 : Q).den = 1 from rfl]; push_cast; ring
+      show (3 : Q).den = 1 from rfl]; push_cast; iring
   refine R.le_trans (norm_mul_le _ _) (R.le_trans (rmul_le2 (qm_Q_le hG u) (qm_norm _ k hu0)
     (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.exp_nonneg _)) (norm_nonneg _)) ?_)
   refine R.le_trans (R.le_of_eqv (RE.eqv [R.exp (R.abs u), R.exp (u + -((ofR (R.ofQ 3)).re * u))]
@@ -410,7 +411,7 @@ theorem qmQ_rdecay {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (k : Nat) : RDecay 
   exact RE.eqv [r2 n] (e1 := .mul (.const (mq (16 * K) * (mq (fact k) * mq 2))) (.mul (.const (mq 6)) (.var 0)))
     (e2 := .mul (.const (mq (16 * K * (fact k * 2) * 6))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize fact k = F
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-! ## The cosine moment -/
 

@@ -26,6 +26,7 @@ import TDLean.Constructive.CxLchGrow
 import TDLean.Constructive.CxEuler
 import TDLean.Constructive.CxDirPoly
 import TDLean.Constructive.CxZetaApart
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -178,7 +179,7 @@ theorem ZaSieve {a : Nat → Cx} (ha : ∀ n, R.Le (norm (a n)) (R.ofQ (mq 1))) 
     (.const 0)) (e2 := .add (.const 0) (.const (ofInt ((8 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
         invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 /-! ## The Euler product -/
 
@@ -240,7 +241,7 @@ theorem lch_euler {a : Nat → Cx} (ha : ∀ n, R.Le (norm (a n)) (R.ofQ (mq 1))
       simp only [RE.ev]; generalize v 0 = y
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
         Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-      push_cast; ring
+      push_cast; iring
 
 /-! ## `L(s, a)` apart from `0` on `Re s > 1` -/
 
@@ -284,7 +285,7 @@ theorem lch_lower {a : Nat → Cx} (ha : ∀ n, R.Le (norm (a n)) (R.ofQ (mq 1))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+          show (1 : Q).den = 1 from rfl]; push_cast; iring)) ?_
     refine R.le_trans (R.add_le_add h1 (R.le_refl _)) (R.le_of_eqv ?_)
     exact RE.eqv [Y] (e1 := .add (.add (.var 0) (.mul (.const (mq (2 * (j + 1))))
       (.const (invSucc (4 * j + 3))))) (.neg (.mul (.const (mq (2 * (j + 1))))
@@ -292,7 +293,7 @@ theorem lch_lower {a : Nat → Cx} (ha : ∀ n, R.Le (norm (a n)) (R.ofQ (mq 1))
   have h3 := R.le_trans h2 (R.le_trans (norm_mul_le_of (R.le_trans hE (R.ofQ_le (ofInt_le
     (Int.ofNat_le.2 (Nat.le_succ (3 ^ (zP j + 1)))))))) (R.le_refl _))
   refine div_out1 h3 (Q.le_of_eqv ?_)
-  unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; iring
 
 end Cx
 

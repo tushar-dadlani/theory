@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxLam341
 import TDLean.Constructive.CxZetaDerivAgree
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -120,7 +121,7 @@ theorem qhalfB {m B : Nat} (h : 2 * B ≤ m + 1) : Q.Le (mq B) (mq (m + 1) * inv
 theorem qfinB (m B B' : Nat) : Q.Le (mq 2 * invSucc m * (mq B' + mq (m + 1) * mq B)) (mq (2 * (B + B'))) := by
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast
   have e : (2 : Int) * ((B : Int) + B') * (1 * ((m : Int) + 1) * 1) =
-      2 * ((B' : Int) * 1 + ((m : Int) + 1) * B * 1) * 1 + 2 * (B' : Int) * m := by ring
+      2 * ((B' : Int) * 1 + ((m : Int) + 1) * B * 1) * 1 + 2 * (B' : Int) * m := by iring
   rw [e]; exact Int.le_add_of_nonneg_right (Int.mul_nonneg (Int.mul_nonneg (by decide) (Int.natCast_nonneg _))
     (Int.natCast_nonneg _))
 

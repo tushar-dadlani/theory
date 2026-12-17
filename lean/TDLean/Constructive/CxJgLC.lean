@@ -20,6 +20,7 @@
 -/
 import TDLean.Constructive.CxJgMono0
 import TDLean.Constructive.CxJgEDer
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -129,7 +130,7 @@ theorem jc_C1_eqv (N B0 B1 B2 n : Nat) :
         (invSucc n + invSucc n + invSucc n) * (mq B0 * mq B1)))
       (mq (N * N * (3 * (N * (B2 * B0)) + 3 * (B0 * B1))) * invSucc n) := by
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 theorem jc_x3 {x : R} (n : Nat) (h : Q.Le (x.seq n) (invSucc n + invSucc n)) :
     R.Le x (R.ofQ (invSucc n + invSucc n + invSucc n)) :=
@@ -245,7 +246,7 @@ theorem jc_weak {W : R} {q q' : Q} (h : R.Le (R.ofQ 0) (W + R.ofQ q)) (hq : Q.Le
 theorem jc_C2_eqv (X n : Nat) :
     Q.Eqv ((invSucc n + invSucc n + invSucc n + invSucc n + invSucc n) * mq X) (mq (5 * X) * invSucc n) := by
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 theorem jc_Cle {C C' : Nat} (n : Nat) (h : C ≤ C') : Q.Le (mq C * invSucc n) (mq C' * invSucc n) :=
   Q.mul_le_mul (ofInt_nonneg _) (ofInt_le (Int.ofNat_le.2 h)) (invSucc_nonneg n) (Q.le_refl _)

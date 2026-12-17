@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMertensSeries
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -44,7 +45,7 @@ theorem lchV_bound {a : Nat → Cx} {σ0 : R} {C S : Nat} (hA : LchPSB a σ0 C) 
   exact RE.eqv [R.rpowNeg (-σ0) n, R.rpowNeg (s.re + R.ofQ 1) n]
     (e1 := .mul (.mul (.const (mq C)) (.var 0)) (.mul (.const (mq (dKm S))) (.var 1)))
     (e2 := .mul (.const (mq (C * dKm S))) (.mul (.var 0) (.var 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 /-- **The Abel terms are summable** on `Re s ≥ σ₀ + 1/(j+1)`, `‖s‖ ≤ S`. -/
 theorem lchV_dbound {a : Nat → Cx} {σ0 : R} {C S j : Nat} (hA : LchPSB a σ0 C) {s : Cx}
@@ -98,7 +99,7 @@ theorem lchT_dbound {a : Nat → Cx} {B : Nat} (ha : ∀ n, R.Le (norm (a n)) (R
   R.le_trans (norm_mul_le_of (ha m)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
     (npow_dbound hs m)) (R.le_of_eqv (RE.eqv [R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc j)) m]
       (e1 := .mul (.const (mq B)) (.mul (.const (mq 2)) (.var 0))) (e2 := .mul (.const (mq (B * 2))) (.var 0))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring)))
+      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring)))
 
 /-- **The Dirichlet series `Σ a n (n+1)^{−s}`** on `Re s ≥ 1 + 1/(j+1)`, for `‖a n‖ ≤ B`. -/
 def lchD {a : Nat → Cx} {B : Nat} (ha : ∀ n, R.Le (norm (a n)) (R.ofQ (mq B))) {j : Nat} {s : Cx}
@@ -122,7 +123,7 @@ theorem lch_bdry {a : Nat → Cx} {σ0 : R} {C j : Nat} (hA : LchPSB a σ0 C) {s
   exact RE.eqv [R.rpowNeg (-σ0) N, R.rpowNeg s.re N]
     (e1 := .mul (.mul (.const (mq C)) (.var 0)) (.mul (.const (mq 2)) (.var 1)))
     (e2 := .mul (.const (mq (2 * C))) (.mul (.var 0) (.var 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 /-- **The continuation agrees with the Dirichlet series**: on `Re s ≥ 1 + 1/(j'+1)` (and `Re s ≥ σ₀ + 1/(j+1)`),
   `Σ A(n)Δₙ(s) = Σ a n (n+1)^{−s}`. -/
@@ -152,7 +153,7 @@ theorem lchL_eq {a : Nat → Cx} {σ0 : R} {B C S j j' : Nat} (hA : LchPSB a σ0
       (.const (mq (2 * C) * invSucc k)))
     (e2 := .add (.const 0) (.const (ofInt ((4 + 2 * C : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 end Cx
 

@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxThreeBits
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -64,7 +65,7 @@ theorem Φ_bits (i : Nat) (hi : i ≤ J) : R.Le (T.Φ i (T.α a0 i)) (R.ofQ (mq 
     (e2 := .add (.mul (.const 2) (.var 0)) (.const ε)) fun v => by
       simp only [RE.ev]; generalize v 0 = y
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-        show (2 : Q).den = 1 from rfl]; push_cast; ring
+        show (2 : Q).den = 1 from rfl]; push_cast; iring
 
 include hε0 hε1 hl0 hΦ hlam hDβ hJ h0 ha0 in
 /-- **`S_J ≤ (J+1)·2^{β−d_{J+1}}`.** -/
@@ -83,7 +84,7 @@ theorem S_bits : ∀ i, i ≤ J → R.Le (T.S a0 i) (R.ofQ (mq ((i + 1) * 2 ^ (�
     refine R.le_trans (R.add_le_add ih (R.le_trans hp (R.ofQ_le (ofInt_le (Int.ofNat_le.mpr hmono))))) (R.le_of_eqv ?_)
     refine RE.eqv [] (e1 := .add (.const (mq ((i + 1) * 2 ^ (β - gaps D (J + 1))))) (.const (mq (2 ^ (β - gaps D (J + 1))))))
       (e2 := .const (mq ((i + 1 + 1) * 2 ^ (β - gaps D (J + 1))))) fun _ => ?_
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
 
 end
 

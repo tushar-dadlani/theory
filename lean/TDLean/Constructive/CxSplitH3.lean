@@ -17,6 +17,7 @@
 -/
 import TDLean.Constructive.CxThetaShift
 import TDLean.Constructive.CxBSDTh7
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -130,7 +131,7 @@ theorem sh3_cq (a b : Int) :
       unfold Q.Eqv clnq invSucc ofInt
       simp only [mul_num, mul_den, Nat.cast_mul, Nat.cast_one, e1, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl]
-      ring
+      iring
     exact ⟨R.eqv_trans (R.ofQ_eqv hq) (RE.eqv [] (e1 := .const 1) (e2 := .add (.const 1) (.neg (.const 0)))
       fun v => by qrell), RE.eqv [] (e1 := .const 0) (e2 := .add (.const 0) (.neg (.const 0))) fun v => by qrell⟩
 
@@ -277,7 +278,7 @@ theorem hd_of_rem2 {D : Cx → Prop} {F G : (z : Cx) → D z → Cx} {K : Nat}
         (e2 := .const (ofInt ((K : Nat) : Int) * invSucc (K * (j + 1))))
         fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
-            Int.natCast_mul]; push_cast; ring)) (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))))
+            Int.natCast_mul]; push_cast; iring)) (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))))
   refine R.le_trans (R.le_of_eqv (RE.eqv [norm h] (e1 := .mul (.mul (.var 0) (.var 0)) (.const (mq K)))
     (e2 := .mul (.mul (.var 0) (.const (mq K))) (.var 0)) fun v => by qrell)) ?_
   exact R.mul_le_mul_nonneg hq hn

@@ -24,6 +24,7 @@ import TDLean.Constructive.CxLiRes
 import TDLean.Constructive.CxZeroModel
 import TDLean.Constructive.CxWeilRHMain
 import TDLean.Constructive.CxWindF
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -100,7 +101,7 @@ theorem lxd_geo (A : Nat) : ∀ m, A + lxdNs (fun i => 2 * A * (2 * A + 1) ^ i *
   | 0 => by simp [lxdNs]
   | m + 1 => by
     show A + (lxdNs (fun i => 2 * A * (2 * A + 1) ^ i * A) m + 2 * A * (2 * A + 1) ^ m * A) = _
-    rw [← Nat.add_assoc, lxd_geo A m, Nat.pow_succ]; ring
+    rw [← Nat.add_assoc, lxd_geo A m, Nat.pow_succ]; iring
 
 theorem lxd_hA1 {A : Nat} (hA : ∀ i, R.Le (R.ofQ (mq (i + 1)) * R.abs (xiA (i + 1))) (R.ofQ (mq A))) (i : Nat) :
     R.Le (R.abs (xiA (i + 1))) (R.ofQ (mq A)) := by
@@ -135,7 +136,7 @@ theorem lxd_bd_step {A : Nat} (hA : ∀ i, R.Le (R.ofQ (mq (i + 1)) * R.abs (xiA
   refine R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) (R.le_trans (lxd_abs_sub _ _)
     (R.add_le_add hP hS))) (R.le_of_eqv ?_)
   refine R.eqv_trans (R.mul_respects (R.eqv_refl _) (mq_add_eqv _ _)) (R.eqv_trans (lq_mul_eqv _ _) ?_)
-  rw [lxd_geo A m, show 2 * (A * (2 * A + 1) ^ m) = 2 * A * (2 * A + 1) ^ m by ring]
+  rw [lxd_geo A m, show 2 * (A * (2 * A + 1) ^ m) = 2 * A * (2 * A + 1) ^ m by iring]
   exact R.eqv_refl _
 
 /-- **`|e_m| ≤ 2A(2A+1)^m`** from `(i+1)|a_{i+1}| ≤ A`. -/
@@ -160,15 +161,15 @@ theorem lxd_pq0 : ∀ k, Q.Eqv (liPq (lcB 0) k * mq (2 ^ k)) 1
     simp only [mul_num, mul_den, mq, ofInt, invSucc, lcB, show (1 : Q).num = 1 from rfl,
       show (1 : Q).den = 1 from rfl] at *
     push_cast at *
-    rw [show P.num * 1 * (↑T * 2) * 1 = (P.num * ↑T * 1) * 2 by ring, ih]; ring
+    rw [show P.num * 1 * (↑T * 2) * 1 = (P.num * ↑T * 1) * 2 by iring, ih]; iring
 
 theorem lxd_hAq (G k : Nat) (P : Q) (h : Q.Eqv (P * mq k) 1) :
     Q.Eqv (mq k * (mq (4 * G) * mq (4 * (0 + 1) * (0 + 1)) * P)) (mq (4 * G * (4 * (0 + 1) * (0 + 1)))) := by
   unfold Q.Eqv at *
   simp only [mul_num, mul_den, mq, ofInt, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl] at *
   push_cast at *
-  rw [show (↑k : Int) * (4 * ↑G * 4 * P.num) * 1 = (P.num * ↑k * 1) * (4 * ↑G * 4) by ring, h]
-  ring
+  rw [show (↑k : Int) * (4 * ↑G * 4 * P.num) * 1 = (P.num * ↑k * 1) * (4 * ↑G * 4) by iring, h]
+  iring
 
 /-- The hypothesis of `Cx.lxd_bd` holds. -/
 theorem lxd_hA : ∃ A, ∀ i, R.Le (R.ofQ (mq (i + 1)) * R.abs (xiA (i + 1))) (R.ofQ (mq A)) := by
@@ -266,8 +267,8 @@ theorem lxd_xs {A : Nat} (hA : ∀ i, R.Le (R.abs (xiA (i + 1))) (R.ofQ (mq A)))
     have e := lxd_small (lxC U) (mq (lxdNs (fun j => (A + 1) * U ^ j) 3)) _ hX (ofInt_nonneg _) hc
     refine R.le_trans (R.le_of_eqv ?_) (R.le_of_le_of_eqv e (R.ofQ_eqv ?_))
     · exact R.add_respects (R.ofQ_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, liPq,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)) (R.eqv_refl _)
-    · unfold lxdC Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, mq, ofInt]; push_cast; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)) (R.eqv_refl _)
+    · unfold lxdC Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, mq, ofInt]; push_cast; iring
 
 
 /-! ## The series of `ξ′` at `s = 1` (Cauchy's estimate) -/
@@ -388,13 +389,13 @@ theorem lxd_pq_main (c : Nat) : ∀ l, Q.Eqv (mq ((c + 1) ^ l) * liPq (invSucc 1
     simp only [mul_num, mul_den, mq, ofInt, invSucc] at *
     push_cast at *
     rw [show (↑T : Int) * (↑c + 1) * (P.num * 1) * (↑H.den * 2 * (↑H.den * 2)) =
-      (↑T * P.num * (↑H.den * ↑H.den)) * (4 * (↑c + 1)) by ring, ih]; ring
+      (↑T * P.num * (↑H.den * ↑H.den)) * (4 * (↑c + 1)) by iring, ih]; iring
 
 theorem lxd_pq_add (q : Q) (a : Nat) : ∀ b, Q.Eqv (liPq q a * liPq q b) (liPq q (a + b))
   | 0 => by
     show Q.Eqv (liPq q a * 1) (liPq q a)
     generalize liPq q a = P
-    unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   | b + 1 => by
     have ih := lxd_pq_add q a b
     show Q.Eqv (liPq q a * (liPq q b * q)) (liPq q (a + b) * q)
@@ -404,7 +405,7 @@ theorem lxd_pq_add (q : Q) (a : Nat) : ∀ b, Q.Eqv (liPq q a * liPq q b) (liPq 
     unfold Q.Eqv at *
     simp only [mul_num, mul_den] at *
     push_cast at *
-    rw [show P.num * (B.num * q.num) * (↑S.den * ↑q.den) = (P.num * B.num * ↑S.den) * (q.num * ↑q.den) by ring, ih]; ring
+    rw [show P.num * (B.num * q.num) * (↑S.den * ↑q.den) = (P.num * B.num * ↑S.den) * (q.num * ↑q.den) by iring, ih]; iring
 
 theorem lxd_geo_sum (c : Q) : ∀ N, R.Eqv (liSum (fun l => R.ofQ (c * liPq (invSucc 1) l)) N +
     R.ofQ (c * (mq 2 * liPq (invSucc 1) N))) (R.ofQ (c * mq 2))
@@ -564,7 +565,7 @@ theorem lxd_div {K : Nat} {n : R} {c : Q} (h : R.Le (R.ofQ (mq (K + 1)) * n) (R.
   R.le_trans (R.le_of_eqv (RE.eqv [n] (e1 := .var 0) (e2 := .mul (.const (invSucc K)) (.mul (.const (mq (K + 1)))
     (.var 0))) fun v => by qrc)) (R.le_of_le_of_eqv (R.mul_le_mul_ofQ (invSucc_nonneg K) h)
       (R.eqv_trans (R.eqv_symm (ofQ_mul2 _ _)) (R.ofQ_eqv (by
-        unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring))))
+        unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; iring))))
 
 theorem lxd_inv_alg (Y X I E c : Cx) (h : Eqv (X * I) (ofR (R.ofQ 1))) :
     Eqv (Y * I + -(c * E)) ((Y + -(c * E * X)) * I) := by
@@ -653,7 +654,7 @@ theorem lxd_pqh : ∀ k, Q.Eqv (liPq (invSucc 1) k * mq (2 ^ k)) 1
     simp only [mul_num, mul_den, mq, ofInt, invSucc, show (1 : Q).num = 1 from rfl,
       show (1 : Q).den = 1 from rfl] at *
     push_cast at *
-    rw [show P.num * 1 * (↑T * 2) * 1 = (P.num * ↑T * 1) * 2 by ring, ih]; ring
+    rw [show P.num * 1 * (↑T * 2) * 1 = (P.num * ↑T * 1) * 2 by iring, ih]; iring
 
 theorem lxd_pqh_le (N : Nat) : Q.Le (liPq (invSucc 1) N) (invSucc N) := by
   have e := lxd_pqh N
@@ -670,7 +671,7 @@ theorem lxd_pqh_le (N : Nat) : Q.Le (liPq (invSucc 1) N) (invSucc N) := by
   have := Int.mul_le_mul_of_nonneg_left hT hp
   rw [show P.num * (↑N + 1) = P.num * (↑N + 1) by rfl]
   calc P.num * (↑N + 1) ≤ P.num * ↑T := this
-    _ = 1 * ↑P.den := by rw [show P.num * (T : Int) = P.num * ↑T * 1 by ring, e]; ring
+    _ = 1 * ↑P.den := by rw [show P.num * (T : Int) = P.num * ↑T * 1 by iring, e]; iring
 
 theorem lxd_qfrac {a b c : Nat} {P : Q} (hP : Q.Le P (invSucc b)) (h : a * (c + 1) ≤ b + 1) :
     Q.Le (mq a * P) (invSucc c) := by
@@ -678,16 +679,16 @@ theorem lxd_qfrac {a b c : Nat} {P : Q} (hP : Q.Le P (invSucc b)) (h : a * (c + 
   unfold Q.Le; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast
   have h' : ((a * (c + 1) : Nat) : Int) ≤ ((b + 1 : Nat) : Int) := Int.ofNat_le.mpr h
   push_cast at h'
-  calc (a : Int) * 1 * ((c : Int) + 1) = (a : Int) * ((c : Int) + 1) := by ring
+  calc (a : Int) * 1 * ((c : Int) + 1) = (a : Int) * ((c : Int) + 1) := by iring
     _ ≤ (b : Int) + 1 := h'
-    _ = 1 * (1 * ((b : Int) + 1)) := by ring
+    _ = 1 * (1 * ((b : Int) + 1)) := by iring
 
 theorem lxd_C_nat (U A : Nat) : ∃ c : Nat, Q.Le (lxdC U A) (mq c) := by
   refine ⟨4 * (4 * (3 * U + U * U) * lxG U) + 4 * lxdNs (fun j => (A + 1) * U ^ j) 3, Q.le_of_eqv ?_⟩
   unfold lxdC lxC
   generalize lxG U = G
   generalize lxdNs (fun j => (A + 1) * U ^ j) 3 = Y
-  unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, mq, ofInt]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, mq, ofInt]; push_cast; iring
 
 theorem lxd_err_alg (A : Nat) (C P K : Q) :
     R.Eqv (R.ofQ (mq (2 * (3 + 1)) * (mq (2 * (1 * 2)) * mq 2 * K + mq 2 * (mq (2 * A) * C * P * mq 2))))
@@ -696,14 +697,14 @@ theorem lxd_err_alg (A : Nat) (C P K : Q) :
     (e2 := .add (.const (mq 64 * K)) (.const (mq (64 * A) * (C * P)))) fun v => by qrc
 
 theorem lxd_half (n : Nat) : R.Eqv (R.ofQ (invSucc (2 * n + 1)) + R.ofQ (invSucc (2 * n + 1))) (R.ofQ (invSucc n)) :=
-  R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, invSucc]; push_cast; ring))
+  R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, invSucc]; push_cast; iring))
 
 theorem lxd_cmul {a c : Nat} {C P : Q} (hC : Q.Le C (mq c)) (hP : Q.Le 0 P) :
     Q.Le (mq a * (C * P)) (mq (a * c) * P) := by
   have e1 : Q.Eqv (mq a * (C * P)) ((mq a * P) * C) := by
-    unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
   have e2 : Q.Eqv ((mq a * P) * mq c) (mq (a * c) * P) := by
-    unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
   exact Q.le_trans (Q.le_of_eqv e1) (Q.le_trans (Q.mul_le_mul_left' (Q.mul_nonneg (ofInt_nonneg _) hP) hC)
     (Q.le_of_eqv e2))
 

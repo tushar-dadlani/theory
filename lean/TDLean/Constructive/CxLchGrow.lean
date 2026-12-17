@@ -19,6 +19,7 @@
 -/
 import TDLean.Constructive.CxLchPer
 import TDLean.Constructive.CxPoisson3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -51,7 +52,7 @@ theorem delT_sharp {S : Nat} {s : Cx} (hS : R.Le (norm s) (R.ofQ (mq S))) {n : N
     RE.eqv [R.rpowNeg s.re n] (e1 := .mul (.mul (.const (mq 2)) (.var 0)) (.mul (.mul (.const (invSucc n))
         (.const (mq S))) (.const (mq ((Cbd 1 + 2) * 1 + 1)))))
       (e2 := .mul (.const (mq (dK1 * S))) (.mul (.var 0) (.const (invSucc n)))) fun v => by
-        simp only [RE.ev, dK1]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+        simp only [RE.ev, dK1]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
   exact R.le_trans (R.le_of_eqv (norm_respects (delT_eq s n))) (R.le_trans h3 (R.le_of_eqv (R.eqv_trans eC
     (R.mul_respects (R.eqv_refl _) eR))))
 

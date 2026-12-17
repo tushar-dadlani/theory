@@ -76,7 +76,7 @@ import TDLean.Constructive.CxThetaModel
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pEnd
 
-/-- info: 'TDLean.Constructive.Cx.eD' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.eD' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.eD
 
@@ -88,11 +88,11 @@ import TDLean.Constructive.CxThetaModel
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pFm
 
-/-- info: 'TDLean.Constructive.Cx.pAarg' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.pAarg' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pAarg
 
-/-- info: 'TDLean.Constructive.Cx.pEAw' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.pEAw' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pEAw
 
@@ -112,7 +112,7 @@ import TDLean.Constructive.CxThetaModel
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pEnd_abs
 
-/-- info: 'TDLean.Constructive.Cx.pm_lo' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.pm_lo' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pm_lo
 
@@ -256,11 +256,11 @@ import TDLean.Constructive.CxThetaModel
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.Tj_factor
 
-/-- info: 'TDLean.Constructive.Cx.lsumP' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.lsumP' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.lsumP
 
-/-- info: 'TDLean.Constructive.Cx.lsumP_congr' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.lsumP_congr' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.lsumP_congr
 
@@ -280,11 +280,11 @@ import TDLean.Constructive.CxThetaModel
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.Tsum_eq_Ssum
 
-/-- info: 'TDLean.Constructive.Cx.psumK' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.psumK' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.psumK
 
-/-- info: 'TDLean.Constructive.Cx.psumK_congr' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.psumK_congr' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.psumK_congr
 

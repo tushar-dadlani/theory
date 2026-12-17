@@ -17,6 +17,7 @@
   RH is open; nothing here bears on it. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLiSound
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -60,7 +61,7 @@ theorem ld_rec (n : Nat) : R.Eqv (R.ofQ (mq (n + 1)) * ldD (n + 1)) (-conv liGs 
   refine RE.eqv [conv liGs ldD n] (e1 := .mul (.const (mq (n + 1))) (.neg (.mul (.const (invSucc n)) (.var 0))))
     (e2 := .neg (.var 0)) fun v => ?_
   simp only [RE.ev]; generalize v 0 = x
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, neg_num, neg_den]; push_cast; iring
 
 /-! ## Commutativity and the Leibniz rule -/
 
@@ -92,7 +93,7 @@ theorem lv_split (p q : Nat) (x y : R) :
     (e2 := .add (.mul (.mul (.const (mq p)) (.var 0)) (.var 1)) (.mul (.var 0) (.mul (.const (mq q)) (.var 1))))
     fun v => ?_
   simp only [RE.ev]; generalize v 0 = s; generalize v 1 = t
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; iring
 
 /-- **The Leibniz rule**: `(m+1)·(a ∗ b)_{m+1} = (Da ∗ b)_m + (a ∗ Db)_m`. -/
 theorem conv_leib (a b : Nat → R) (m : Nat) :
@@ -161,7 +162,7 @@ theorem ld_inv (n : Nat) : R.Eqv (conv ldD cPhi n) (R.ofQ (if n = 0 then 1 else 
       refine RE.eqv [conv ldD cPhi (n + 1)] (e1 := .var 0)
         (e2 := .mul (.const (invSucc n)) (.mul (.const (mq (n + 1))) (.var 0))) fun v => ?_
       simp only [RE.ev]; generalize v 0 = x
-      unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+      unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
     refine R.eqv_trans e (R.eqv_trans (R.mul_respects (R.eqv_refl _) h) ?_)
     exact RE.eqv [] (e1 := .mul (.const (invSucc n)) (.const 0)) (e2 := .const 0) fun v => by qrc
 
@@ -204,7 +205,7 @@ theorem ld_bd (hL : ∀ n, 1 ≤ n → R.Le (R.ofQ 0) (liL n)) : ∀ n, R.Le (R.
       refine RE.eqv [cPhi (n + 1)] (e1 := .mul (.const (invSucc n)) (.mul (.const (mq 4)) (.mul (.const (mq (n + 1)))
         (.var 0)))) (e2 := .mul (.const (mq 4)) (.var 0)) fun v => ?_
       simp only [RE.ev]; generalize v 0 = x
-      unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+      unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
   exact fun n => key n n (Nat.le_refl n)
 
 end Cx

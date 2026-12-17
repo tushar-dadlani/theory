@@ -104,7 +104,7 @@ open TDLean.Constructive
 #guard_msgs (whitespace := lax) in
 #print axioms Cx.apRed_bd
 
-/-- info: 'TDLean.Constructive.Cx.ap_red_pos' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ap_red_pos' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Cx.ap_red_pos
 
@@ -164,11 +164,11 @@ open TDLean.Constructive
 #guard_msgs (whitespace := lax) in
 #print axioms Cx.apXv_mulI
 
-/-- info: 'TDLean.Constructive.Cx.ap_dvd_pow' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ap_dvd_pow' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Cx.ap_dvd_pow
 
-/-- info: 'TDLean.Constructive.Cx.ap_orb_pos' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ap_orb_pos' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Cx.ap_orb_pos
 

@@ -14,6 +14,7 @@
   (Csordas–Norfolk–Varga 1986); they do not bear on RH, which is open. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxJgEDef
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -103,7 +104,7 @@ theorem jk_sc (q : Q) {x : R} {u : Q × Q} (hx : jkIn x u) : jkIn (R.ofQ q * x) 
   show Q.Le (Q.abs q * u.2 + Q.abs u.1 * 0 + 0 * u.2) (Q.abs q * u.2)
   refine Q.le_of_eqv ?_
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring
+    show (0 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; iring
 
 theorem jk_lo {y : R} {u : Q × Q} (h : jkIn y u) : R.Le (R.ofQ (u.1 + -u.2)) y := by
   have h1 := R.neg_le_of_abs_le h
@@ -268,7 +269,7 @@ theorem jk_pw2 (y : R) : ∀ d, R.Eqv (R.pw (R.ofQ 2 * y) d) (R.ofQ (mq (2 ^ d))
     exact RE.eqv [R.pw y d, y] (e1 := .mul (.mul (.const (mq (2 ^ d))) (.var 0)) (.mul (.const 2) (.var 1)))
       (e2 := .mul (.const (mq (2 ^ (d + 1)))) (.mul (.var 0) (.var 1))) fun v => by
         simp only [RE.ev, Nat.pow_succ]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul,
-          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **`Xᵈ ≤ 2ᵈ d! e^{X/2}`** for `X ≥ 0`. -/
 theorem jk_pwX {X : R} (hX : R.Le (R.ofQ 0) X) (d : Nat) :
@@ -281,7 +282,7 @@ theorem jk_pwX {X : R} (hX : R.Le (R.ofQ 0) X) (d : Nat) :
     (R.pw_nonneg hy d)) (R.le_of_eqv ?_)
   exact RE.eqv [R.exp (R.ofQ (invSucc 1) * X)] (e1 := .mul (.const (mq (2 ^ d))) (.mul (.const (mq (fact d))) (.var 0)))
     (e2 := .mul (.const (mq (2 ^ d * fact d))) (.var 0)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring
 
 theorem jk_PA_le : ∀ (p : List Q) (d : Nat) {X : R}, R.Le (R.ofQ 0) X →
     R.Le (jkPA p d X) (R.ofQ (jkW p d) * R.exp (R.ofQ (invSucc 1) * X))
@@ -295,7 +296,7 @@ theorem jk_PA_le : ∀ (p : List Q) (d : Nat) {X : R}, R.Le (R.ofQ 0) X →
     exact RE.eqv [R.exp (R.ofQ (invSucc 1) * X)] (e1 := .add (.mul (.mul (.const (mq (2 ^ d * fact d))) (.var 0))
         (.const (Q.abs c))) (.mul (.const (jkW p (d + 1))) (.var 0)))
       (e2 := .mul (.const (Q.abs c * mq (2 ^ d * fact d) + jkW p (d + 1))) (.var 0)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem jk_W_nonneg : ∀ (p : List Q) (d : Nat), Q.Le 0 (jkW p d)
   | [], _ => Q.le_refl _
@@ -349,7 +350,7 @@ theorem jk_emj : ∀ j : Nat, R.Le (R.exp (-R.ofQ (mq j))) (R.pw (R.ofQ (invSucc
       R.eqv_trans (R.exp_respects (RE.eqv [] (e1 := .neg (.const (mq (j + 1))))
         (e2 := .add (.neg (.const (mq j))) (.neg (.const 1))) fun _ => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mq, ofInt,
-            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)) (R.exp_add _ _)
+            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)) (R.exp_add _ _)
     exact R.le_of_eqv_of_le e (rmul_le2 (jk_emj j) jk_em1 (R.pw_nonneg (R.ofQ_le (invSucc_nonneg 1)) j) (R.exp_nonneg _))
 
 /-- `e^{−25}` bound. -/
@@ -359,7 +360,7 @@ set_option maxHeartbeats 1000000 in
 theorem jk_e25 : R.Le (R.exp (-R.ofQ (mq 25))) (R.ofQ jkE25) := negHi_spec (by decide +kernel)
 
 theorem jk_sq_ge (j : Nat) : 25 + j ≤ (j + 3 + 2) * (j + 3 + 2) := by
-  have : (j + 3 + 2) * (j + 3 + 2) = 25 + (10 * j + j * j) := by ring
+  have : (j + 3 + 2) * (j + 3 + 2) = 25 + (10 * j + j * j) := by iring
   rw [this]; exact Nat.add_le_add_left (Nat.le_trans (Nat.le_mul_of_pos_left j (by decide)) (Nat.le_add_right _ _)) 25
 
 /-- **One tail term**: `|e^{−X} p(X)| ≤ W(p) e^{−25} 2^{−j}` at `m = 4 + j`, `t ≥ 0`. -/
@@ -378,10 +379,10 @@ theorem jk_tail_term (p : List Q) (j : Nat) {t : R} (ht : R.Le (R.ofQ 0) t) :
     refine R.le_trans ?_ (jk_lmul (R.le_trans hl hX) (R.ofQ_le (invSucc_nonneg 1)))
     refine R.le_of_eqv (RE.eqv [] (e1 := .const (mq ((j + 3 + 2) * (j + 3 + 2))))
       (e2 := .mul (.const (invSucc 1)) (.const (mq (2 * ((3 + j + 1 + 1) * (3 + j + 1 + 1)))))) fun _ => ?_)
-    simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; iring
   have h2 : R.Le (R.ofQ (mq 25) + R.ofQ (mq j)) (R.ofQ (mq ((j + 3 + 2) * (j + 3 + 2)))) :=
     R.le_trans (R.le_of_eqv (R.eqv_symm (jk_ofQ_add _ _))) (R.ofQ_le (Q.le_trans (Q.le_of_eqv (by
-      unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring)) (mq_le_mq_q (jk_sq_ge j))))
+      unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring)) (mq_le_mq_q (jk_sq_ge j))))
   have h3 : R.Le (R.exp (-(R.ofQ (invSucc 1) * (jmA (3 + j + 1) * R.exp t)))) (R.exp (-(R.ofQ (mq 25) + R.ofQ (mq j)))) :=
     R.exp_mono (R.neg_le_neg (R.le_trans h2 h1))
   refine R.le_trans h3 (R.le_of_eqv_of_le ?_ (rmul_le2 (R.le_refl _) (jk_emj j) (R.exp_nonneg _) (R.exp_nonneg _)))

@@ -18,6 +18,7 @@ import TDLean.Constructive.CxLExpl3
 import TDLean.Constructive.CxTermwise
 import TDLean.Constructive.CxLineSeries
 import TDLean.Constructive.CxZetaDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -65,7 +66,7 @@ theorem ltw_rem : ∀ n s h, ZHalf j s → ZHalf j (s + h) → R.Le (norm h) (R.
   exact RE.eqv [η, ρ] (e1 := .mul (.const (mq 1)) (.mul (.mul (.const (mq (zC0 j))) (.mul (.var 0) (.var 0)))
       (.var 1)))
     (e2 := .mul (.mul (.mul (.var 0) (.var 0)) (.const (mq (zC0 j)))) (.var 1)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 /-- `L(s) = Σ a(n) n^{−s}` on `Re s ≥ 1 + 1/(j+1)`. -/
 def lchS (s : Cx) (hs : ZHalf j s) : Cx := sF (ltf a) (ltf_bd ha j) s hs

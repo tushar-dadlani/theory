@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaRight
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -89,6 +90,8 @@ theorem backlund_piece2 {T x0 : Q} {ST c : Nat} (hT : Q.Le (mq 2) T ∨ Q.Le (mq
     (by show _ ≤ (2 * Kb1 (ST + ST + 1) * (3 + 1) + 1) ^ (3 + 1) + (ST + ST + 1) + 1; omega)
     (zrect_bd2 hTS hx1 hx2) (by omega) hlow
 
+-- (core `push_cast` needs a deeper recursion limit here than with Mathlib)
+set_option maxRecDepth 8192 in
 /-- The centres `xᵢ = 1/2 + (2i+1)/256` stay in `[1/2, S]` while `2i + 129 ≤ 256 S`. -/
 theorem xc_ok2 {i ST : Nat} (h : 2 * i + 1 + 128 ≤ 256 * ST) : Q.Le (invSucc 1) (xc i) ∧ Q.Le (xc i) (mq ST) := by
   refine ⟨Q.le_add_of_nonneg_right (Q.mul_nonneg (ofInt_nonneg _) (Q.le_of_lt (pd_pos 15))), ?_⟩
@@ -96,7 +99,7 @@ theorem xc_ok2 {i ST : Nat} (h : 2 * i + 1 + 128 ≤ 256 * ST) : Q.Le (invSucc 1
 
 /-- The right end of the first `n` pieces: `xₙ + d = 1/2 + (n+1)/128`. -/
 theorem xc_end (n : Nat) : Q.Eqv (xc n + pd 15) (invSucc 1 + mq (n + 1) * qr 1 127) := by
-  unfold xc pd qr Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold xc pd qr Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 end Cx
 

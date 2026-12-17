@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxOddR1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -85,10 +86,10 @@ abbrev odE (L P k : Nat) : Nat := 3 * eF (thBL L) (odD L P k) (odTB L P) k (2 * 
 theorem odE_cube {B D T k M : Nat} (hB : 0 < B) (hM : 0 < M) :
     3 * (B * B) * (T * (k + 1) + 1) ≤ 3 * eF B D T k M := by
   have h1 : T * (k + 1) + 1 ≤ (T + 1) * (k + 1) := by
-    have : (T + 1) * (k + 1) = T * (k + 1) + (k + 1) := by ring
+    have : (T + 1) * (k + 1) = T * (k + 1) + (k + 1) := by iring
     omega
   have h2 : B * B * ((T + 1) * (k + 1)) ≤ eF B D T k M :=
-    Nat.le_of_dvd (eF_pos hB hM) ⟨2 * B * (D + 1) * M, by unfold eF; ring⟩
+    Nat.le_of_dvd (eF_pos hB hM) ⟨2 * B * (D + 1) * M, by unfold eF; iring⟩
   rw [Nat.mul_assoc 3]
   exact Nat.mul_le_mul_left 3 (Nat.le_trans (Nat.mul_le_mul_left _ h1) h2)
 
@@ -112,7 +113,7 @@ theorem theta_odd_real (P : Nat) (v : Nat → Int) (hb : ∀ r, r < P + 1 → -1
     RE.eqv [] (e1 := .mul (.const (invSucc (2 * L + 1))) (.const (mq (thBL L)))) (e2 := .const 1)
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc thBL; simp only [mul_num, mul_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   have hcL : Q.Le (invSucc (2 * L + 1)) (invSucc L) := invSucc_anti (by omega)
   have hLB : Q.Le (mq (L + 1)) (mq (thBL L)) := ofInt_le (Int.ofNat_le.2 (by unfold thBL; omega))
   refine eqv_of_norm_sub (R.le_of_le_add_small (c := 11) fun k => ?_)
@@ -125,7 +126,7 @@ theorem theta_odd_real (P : Nat) (v : Nat → Int) (hb : ∀ r, r < P + 1 → -1
     RE.eqv [] (e1 := .mul (.const (qr (S + 1) T)) (.const (qr (T + 1) S))) (e2 := .const 1)
       fun v => by
         simp only [RE.ev]; unfold qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   have hη := R.le_trans hρ (R.ofQ_le (invSucc_anti (show 2 * L + 1 ≤
     eF (thBL L) (odD L P k) (odTB L P) k (2 * L + 2) from
     Nat.le_trans (Nat.le_succ _) (eF_d (thBL_pos L) (Nat.succ_pos _)))))
@@ -135,13 +136,13 @@ theorem theta_odd_real (P : Nat) (v : Nat → Int) (hb : ∀ r, r < P + 1 → -1
   have br0 : R.Le (R.ofQ (invSucc (2 * L + 1))) (R.ofQ (qr (S + 1) T)) :=
     R.le_trans (R.le_of_eqv (R.ofQ_eqv (show Q.Eqv (invSucc (2 * L + 1))
       (invSucc L + -invSucc (2 * L + 1)) by
-        unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)))
+        unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring)))
       (near_lo hy0 hη)
   have br1 : R.Le (R.ofQ (qr (S + 1) T)) (R.ofQ (mq (thBL L))) :=
     R.le_trans (near_hi hy1 hη) (R.ofQ_le (Q.le_trans (Q.add_le_add (Q.le_refl _)
       (Q.le_trans (invSucc_le_one _) (ofInt_le (Int.ofNat_le.2 (show 1 ≤ L + 1 by omega)))))
       (Q.le_of_eqv (show Q.Eqv (mq (L + 1) + mq (L + 1)) (mq (thBL L)) by
-        unfold Q.Eqv mq ofInt thBL; simp only [add_num, add_den]; push_cast; ring))))
+        unfold Q.Eqv mq ofInt thBL; simp only [add_num, add_den]; push_cast; iring))))
   have hyz : R.Eqv (y * z) (R.ofQ 1) := R.eqv_trans (R.mul_comm _ _) hzy
   obtain ⟨bz0, bz1⟩ := inv_bounds hyz hcB (R.ofQ_le hc0) (R.ofQ_le hBL0) hz0 by0 by1
   have hr'0 := qr_nonneg' T S

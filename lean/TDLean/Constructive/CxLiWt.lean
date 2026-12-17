@@ -13,6 +13,7 @@
   RH is open; nothing here bears on it. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLiRot
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -177,7 +178,7 @@ theorem lw_W_le {u : Cx} {x : Q} (hx0 : Q.Le 0 x) {n : Nat} (hn : Q.Le (mq (2 * 
   refine R.le_trans (lw_pow_sub u n) (R.le_trans (R.add_le_add h2 (R.le_refl _)) (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .add (.const (1 + mq (2 * n) * x)) (.neg (.const 1))) (e2 := .const (mq (2 * n) * x))
     fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem lw_pw2 : ∀ n, R.Le (R.pw (R.ofQ (1 + 1)) n) (R.ofQ (mq (2 ^ n)))
   | 0 => R.ofQ_le (by decide)
@@ -185,7 +186,7 @@ theorem lw_pw2 : ∀ n, R.Le (R.pw (R.ofQ (1 + 1)) n) (R.ofQ (mq (2 ^ n)))
     refine R.le_trans (R.mul_le_mul_nonneg (lw_pw2 n) (R.ofQ_le (by decide))) (R.le_of_eqv ?_)
     refine R.eqv_trans (R.eqv_symm (ofQ_mul2 _ _)) (R.ofQ_eqv ?_)
     unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl, Nat.pow_succ]; push_cast; ring
+      show (1 : Q).den = 1 from rfl, Nat.pow_succ]; push_cast; iring
 
 /-- **`‖(1 + u)^n − 1‖ ≤ 2^n`** for `‖u‖ ≤ 1`. -/
 theorem lw_W_crude {u : Cx} (hu : R.Le (norm u) (R.ofQ 1)) (n : Nat) :
@@ -219,17 +220,17 @@ theorem lw_le_of_sq {x : R} {b c : Q} (hc : Q.Le 0 c) (hcb : Q.Eqv (c * (b + b))
   refine R.le_of_eqv_of_le e1 (R.le_trans (R.mul_le_mul_left' (R.ofQ_le hc) h1) (R.le_of_eqv ?_))
   refine R.eqv_trans (R.eqv_symm (ofQ_mul2 _ _)) (R.ofQ_eqv ?_)
   have e2 : Q.Eqv (c * ((b + b) * b)) ((c * (b + b)) * b) := by
-    unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
   refine Q.eqv_trans e2 (Q.eqv_trans (Q.mul_respects hcb (Q.eqv_refl b)) ?_)
-  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
 
 theorem lw_qA (a : Nat) : Q.Eqv (mq (a + 1) * mq (a + 1) * (invSucc a * invSucc a)) 1 := by
   unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem lw_qc (a : Nat) : Q.Eqv (mq (a + 1) * invSucc 1 * (invSucc a + invSucc a)) 1 := by
   unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem norm_hf_eqv : R.Eqv (norm hf) (R.ofQ (invSucc 1)) :=
   R.eqv_trans (norm_ofR _) (R.abs_of_nonneg (R.ofQ_le (invSucc_nonneg 1)))
@@ -267,7 +268,7 @@ theorem lw_K_le {v K : Cx} {a : Nat} (hK : Eqv (v * K) (ofR (R.ofQ 1)))
     exact RE.eqv [] (e1 := .const (invSucc 1 * ι))
       (e2 := .add (.const ι) (.neg (.mul (.const (invSucc 1 * invSucc 1)) (.mul (.const (mq 2)) (.const ι)))))
       fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den,
-        mq, ofInt, invSucc]; push_cast; ring
+        mq, ofInt, invSucc]; push_cast; iring
   exact lw_le_of_sq (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg 1)) (lw_qc a) hsq
 
 /-! ## `W(w) + W(1/2 − w) = W(w)·W(1/2 − w)` -/

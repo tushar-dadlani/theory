@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNewmanApart
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -42,7 +43,7 @@ theorem agree_alg (P s u v : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [P.re, P.im, s.re, s.im, u.re, u.im, v.re, v.im]
     (e1 := (.add (.add (.mul (.add (.var 0) (.var 6)) (.var 5)) (.mul (.add (.var 1) (.var 7))
       (.var 4))) (.neg (.var 7))))
@@ -58,7 +59,7 @@ theorem agree_alg (P s u v : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem qr_alg (A B v : Cx) : Eqv (A + v) (A + -B + v + B) :=
   ⟨RE.eqv [A.re, A.im, B.re, B.im, v.re, v.im]
@@ -225,7 +226,7 @@ theorem _root_.TDLean.Constructive.R.abs_sub_seq (x : R) (N : Nat) :
   exact Q.le_trans (x.reg (2 * n + 1) N) (Q.le_trans (Q.add_le_add (invSucc_anti
     (show n ≤ 2 * n + 1 by omega)) (Q.le_refl _)) (Q.le_of_le_of_eqv
       (Q.le_add_of_nonneg_right (invSucc_nonneg n)) (by
-        unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring)))
+        unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring)))
 
 theorem tri3 (a x : R) (q c : Q) :
     R.Le (R.abs (a + -R.ofQ c))
@@ -257,12 +258,12 @@ theorem cover_re {m : Nat} {d : Q} (hm : Q.Le (mq 10 * rho m) d) :
       (e2 := .add (.mul (.const (invSucc 1)) (.const (mq 10 * rho m))) (.const (invSucc 1 * d)))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv rho; simp only [add_num, add_den, mul_num, mul_den, mq,
-          ofInt, invSucc, Int.natCast_mul]; push_cast; ring))
+          ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)))
     (R.le_trans (R.add_le_add (R.mul_le_mul_ofQ (invSucc_nonneg 1) (R.ofQ_le hm)) (R.le_refl _))
       (R.le_of_eqv (RE.eqv [] (e1 := .add (.mul (.const (invSucc 1)) (.const d))
         (.const (invSucc 1 * d))) (e2 := .const d) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
-            invSucc, Int.natCast_mul]; push_cast; ring))))
+            invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)))))
 
 theorem cover_im {m T : Nat} {d : Q} (hm : Q.Le (mq 10 * rho m) d) (hd : Q.Le d 1) :
     R.Le (R.ofQ (mq 4 * rho m) + R.ofQ (invSucc (32 * m + 31)) + R.ofQ (mq T))
@@ -274,7 +275,7 @@ theorem cover_im {m T : Nat} {d : Q} (hm : Q.Le (mq 10 * rho m) d) (hd : Q.Le d 
       (e2 := .add (.add (.const (mq 4 * rho m)) (.const (invSucc (32 * m + 31)))) (.const 0))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring)
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring)
       (R.add_le_add (R.le_refl _) (R.ofQ_le (Q.mul_nonneg (invSucc_nonneg 1)
         (Q.le_trans (Q.mul_nonneg (ofInt_nonneg 10) (invSucc_nonneg m)) hm))))) h
   exact R.le_trans (R.add_le_add h1 (R.le_refl _)) (R.le_of_eqv (RE.eqv []
@@ -301,7 +302,7 @@ theorem newman_cover {T m : Nat} (hm : Q.Le (mq 10 * rho m) (nδ (T + 1))) {s : 
     (e1 := .add (.const (invSucc (32 * m + 31))) (.const (invSucc (32 * m + 31))))
     (e2 := .const (invSucc (16 * m + 15))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, invSucc, Int.natCast_mul]
-      push_cast; ring))
+      first | iring | (push_cast; iring)))
 
 theorem nδ_num (T : Nat) : 1 ≤ (nδ T).num := by
   unfold nδ nearRho lineC
@@ -318,7 +319,7 @@ theorem nmT_spec (T : Nat) : Q.Le (mq 10 * rho (nmT T)) (nδ (T + 1)) := by
   generalize nδ (T + 1) = d at h1 ⊢
   have h := Int.mul_le_mul_of_nonneg_right h1 (Int.natCast_nonneg d.den)
   unfold Q.Le; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast
-  ring_nf at h ⊢
+  iring_nf at h ⊢
   omega
 
 theorem w4_nonneg (m : Nat) : Q.Le 0 (mq 4 * rho m) :=

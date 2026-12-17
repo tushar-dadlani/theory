@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSDTh7
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -37,7 +38,7 @@ theorem psiJ_split (x : R) : Eqv (psiJ x) (oddT x + evenT x) :=
 
 theorem evenT_eq (x : R) : Eqv (evenT x) (psiJ (x + R.lnat 3)) :=
   dLim_congr _ _ fun k => eqv_trans (qt_one x _) (eqv_trans (eqv_symm (gq_pts _ 1 _ (Eq.refl _)))
-    (eqv_trans (gq_congr _ (by push_cast; ring)) (eqv_trans (gq_pts _ 4 k (Eq.refl _)) (eqv_symm (qt_scale x 3 k)))))
+    (eqv_trans (gq_congr _ (by push_cast; iring)) (eqv_trans (gq_pts _ 4 k (Eq.refl _)) (eqv_symm (qt_scale x 3 k)))))
 
 theorem bsgn_odd (k : Nat) : bsgn ((((1 + 1) * k + 0 : Nat) : Int) + 1) = -1 := by simp only [bsgn]; omega
 theorem bsgn_even (k : Nat) : bsgn ((((1 + 1) * k + 1 : Nat) : Int) + 1) = 1 := by simp only [bsgn]; omega

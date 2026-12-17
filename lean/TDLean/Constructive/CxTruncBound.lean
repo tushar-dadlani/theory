@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNewmanIdent
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -217,7 +218,7 @@ theorem tI_left (s : Cx) (n : Nat) : R.Le (norm (tI s n)) (stepB (yL s) (n + 2))
     (e2 := .mul (.const (mq 20)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [add_num, add_den, mul_num,
         mul_den, mq, ofInt, Int.natCast_mul, show (Q.abs (1 - 0)).num = 1 from rfl,
-        show (Q.abs (1 - 0)).den = 1 from rfl]; push_cast; ring
+        show (Q.abs (1 - 0)).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-! ## The sum -/
 
@@ -292,7 +293,7 @@ theorem tsum_left (s : Cx) (n : Nat) (hy : R.Le (R.ofQ 0) (yL s))
         (.const (invSucc (n + 2)))) (e2 := .const 1) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
             Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-          push_cast; ring))
+          first | iring | (push_cast; iring)))
   have p3 : R.Le (rpw (yL s) (n + 3) * R.exp (-(yL s * R.lnat (n + 2)))) (R.exp (R.ofQ 1)) :=
     R.le_trans (R.le_of_eqv (R.eqv_trans (R.eqv_symm (R.exp_add _ _)) (R.exp_respects (RE.eqv
       [yL s, R.lnat (n + 2), R.lnat (n + 2 + 1)]

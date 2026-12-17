@@ -13,6 +13,7 @@ import TDLean.Constructive.CxTheta1
 import TDLean.Constructive.CxHardyPos
 import TDLean.Constructive.CxDigammaBd
 import TDLean.Constructive.CxGamma
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -49,7 +50,7 @@ theorem gR_re_nonneg {b : R} (hb0 : R.Le (R.ofQ 0) b) (n : Nat) : R.Le (R.ofQ 0)
         R.le_trans (R.add_le_add (R.le_refl _) (clamp01_hi y)) (R.le_of_eqv (RE.eqv []
           (e1 := .add (.const (mq n)) (.const 1)) (e2 := .const (mq (n + 1))) fun v => by
             simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den,
-              show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+              show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))
       refine R.le_trans (R.add_le_add (R.mul_le_mul_left' hb0 hu) (R.neg_le_neg (R.exp_nonneg _)))
         (R.le_of_eqv (RE.eqv [b * R.ofQ (mq (n + 1))] (e1 := .add (.var 0) (.neg (.const 0))) (e2 := .var 0)
           fun v => by qringc)))
@@ -67,7 +68,7 @@ theorem gL_re_nonneg {b : R} (hb0 : R.Le (R.ofQ 0) b) (n : Nat) : R.Le (R.ofQ 0)
         R.le_trans (R.add_le_add (R.le_refl _) (clamp01_hi y)) (R.le_of_eqv_of_le (RE.eqv []
           (e1 := .add (.neg (.const (mq (n + 1)))) (.const 1)) (e2 := .neg (.const (mq n))) fun v => by
             simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den,
-              show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)
+              show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)
           (R.le_trans (R.neg_le_neg (R.ofQ_le (ofInt_nonneg n))) (R.le_of_eqv (RE.eqv []
             (e1 := .neg (.const 0)) (e2 := .const 0) fun v => by simp only [RE.ev]; decide))))
       have hbu := R.mul_le_mul_left' hb0 hu

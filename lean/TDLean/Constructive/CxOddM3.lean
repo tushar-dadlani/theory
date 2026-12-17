@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxOddM2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -35,7 +36,7 @@ theorem qto_dbound {u : R} {A : Nat} (hu : R.Le (R.abs u) (R.ofQ (mq A))) : DBou
     (pto_dbound (eB A) (R.le_trans (R.le_of_eqv
       (RE.eqv [] (e1 := .const (gx 0 (eB A))) (e2 := .const (invSucc (eB A))) fun v => by
         simp only [RE.ev]; unfold gx qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]
-        push_cast; ring)) (exp_two_bounds hu).1) n)
+        push_cast; iring)) (exp_two_bounds hu).1) n)
 
 theorem thTo_split (c : Nat → Int) (w : Cx) (m : Nat) (t : R) :
     Eqv (thTo c w m t) (exp (w * ofR t) * (ofZ (c (m + 1)) * qto t m)) :=

@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLogBC
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,9 +41,9 @@ abbrev stepK (k A n : Nat) : Nat := (k + 1) * (2 * ((A * (2 * (k + 1))) ^ (4 * (
 theorem mq_pow' (a : Nat) : ∀ n, R.Eqv (R.ofQ (mq (a ^ n))) (R.pw (R.ofQ (mq a)) n)
   | 0 => RE.eqv [] (e1 := .const (mq (a ^ 0))) (e2 := .const 1) fun v => by
       simp only [RE.ev, Nat.pow_zero]; unfold Q.Eqv mq ofInt; simp only [show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; try ring
+        show (1 : Q).den = 1 from rfl]; push_cast; try iring
   | n + 1 => R.eqv_trans (RE.eqv [] (e1 := .const (mq (a ^ (n + 1)))) (e2 := .mul (.const (mq (a ^ n))) (.const (mq a)))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Nat.pow_succ]; push_cast; ring)
+      fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Nat.pow_succ]; first | iring | (push_cast; iring))
       (R.mul_respects (mq_pow' a n) (R.eqv_refl _))
 
 theorem exp_lin_le {lam : R} {c : Nat} {e : Q} {X : Nat} (hX : 1 ≤ X) (hl : R.Eqv (R.exp lam) (R.ofQ (mq X)))
@@ -56,7 +57,7 @@ theorem exp_lin_le {lam : R} {c : Nat} {e : Q} {X : Nat} (hX : 1 ≤ X) (hl : R.
 theorem q_div_step (k Y : Nat) (hY : 1 ≤ Y) : Q.Le (invSucc ((k + 1) * Y - 1) * mq (Y - 1 + 1)) (invSucc k) := by
   have h1 : (k + 1) * Y - 1 + 1 = (k + 1) * Y := by have := Nat.le_mul_of_pos_left Y (show 0 < k + 1 by omega); omega
   have h2 : Y - 1 + 1 = Y := by omega
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; rw [h1, h2]; push_cast; ring_nf; omega
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; rw [h1, h2]; push_cast; iring_nf; omega
 
 namespace LogHyp
 

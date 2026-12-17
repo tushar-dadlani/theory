@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWindIter
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -116,22 +117,22 @@ theorem readQ_close {x : R} {M : Nat} (hx : R.Le (R.abs x) (R.ofQ (mq M))) (n : 
 
 /-- The fine unit `u = 1/(8μ'+8)`: `1/(μ'+1) = 8u`, `1/(2μ'+2) = 4u`, `1/(4μ'+4) = 2u`. -/
 theorem mu_eq_8u (μ' : Nat) : Q.Eqv (invSucc μ') (mq 8 * invSucc (8 * μ' + 7)) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 theorem half_eq_4u (μ' : Nat) : Q.Eqv (invSucc (2 * μ' + 1)) (mq 4 * invSucc (8 * μ' + 7)) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 theorem u_pos (μ' : Nat) : Q.Lt 0 (mq 3 * invSucc (8 * μ' + 7)) := by
   unfold Q.Lt mq ofInt invSucc; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; omega
 
 theorem Q.eqv_ring4 (x u : Q) : Q.Eqv (x + mq 3 * u) ((x + mq 7 * u) + -(mq 4 * u)) := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 theorem Q.eqv_ring5 (x u : Q) : Q.Eqv (x + (mq 8 * u + -u)) (x + mq 7 * u) := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 theorem Q.eqv_ring6 (x u : Q) : Q.Eqv (x + -(mq 8 * u + -u)) (x + -(mq 7 * u)) := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 theorem Q.eqv_ring7 (x u : Q) : Q.Eqv ((x + -(mq 7 * u)) + mq 4 * u) (x + -(mq 3 * u)) := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 theorem Q.eqv_ring8 (x u : Q) : Q.Eqv (x + -(mq 3 * u) + mq 3 * u) x := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 theorem Q.neg_lt_zero {q : Q} (h : Q.Lt 0 q) : Q.Lt (-q) 0 := by
   unfold Q.Lt at *; simp only [neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl] at *; omega
@@ -153,10 +154,10 @@ theorem Q.margin_lt' {x p u : Q} (hu : Q.Lt 0 (mq 3 * u)) (h : Q.Le p (x + -(mq 
 
 theorem Q.read_lo_id (a : Q) (μ' : Nat) :
     Q.Eqv ((a + invSucc μ') + -invSucc (8 * μ' + 7)) (a + mq 7 * invSucc (8 * μ' + 7)) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 theorem Q.read_hi_id (a : Q) (μ' : Nat) :
     Q.Eqv ((a + -invSucc μ') + invSucc (8 * μ' + 7)) (a + -(mq 7 * invSucc (8 * μ' + 7))) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 section OfMargin
 variable {r : Rct} {M : Nat} (hM : r.Bd M) {w : Cx} (hw : r.In w) {μ' : Nat}
@@ -211,7 +212,7 @@ theorem read_hi_q {a p : Q} {x : R} {μ' : Nat} (h : R.Le (x + R.ofQ (invSucc μ
 
 theorem u_double (μ' : Nat) :
     Q.Eqv (invSucc (8 * μ' + 7) + invSucc (8 * μ' + 7)) (invSucc (2 * (2 * μ' + 1) + 1)) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
 
 include hM hw hmar in
 /-- **The `ZPt` data of an interior point `w` with margin `1/(μ'+1)`**: the approximant is the reading of `w` at

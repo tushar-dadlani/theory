@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxIntegral
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -28,7 +29,7 @@ macro "qr2" : tactic =>
     mul_num, mul_den, mq, ofInt, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
     show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl,
-    show (4 : Q).den = 1 from rfl]; try push_cast; try ring))
+    show (4 : Q).den = 1 from rfl]; first | iring | (try push_cast; try iring)))
 
 namespace Cx
 
@@ -45,7 +46,7 @@ theorem expd_alg (E X c H : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [E.re, E.im, X.re, X.im, c.re, c.im, H.re, H.im]
     (e1 := (.add (.add (.add (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2))) (.neg (.var 1)))
       (.neg (.add (.mul (.add (.mul (.var 4) (.var 0)) (.neg (.mul (.var 5) (.var 1)))) (.var 7))
@@ -57,7 +58,7 @@ theorem expd_alg (E X c H : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem ch_alg (A1 A0 g p H Dl : Cx) :
     Eqv (A1 + -A0 + -((g * p) * H)) ((A1 + -A0 + -(g * Dl)) + g * (Dl + -(p * H))) :=
@@ -393,7 +394,7 @@ theorem ee_lip {s t : R} (ht : R.Le (R.abs t) (R.ofQ (mq 1)))
   exact RE.eqv [R.abs (s + -t)] (e1 := .add (.mul (.const (invSucc 0)) (.var 0))
     (.mul (.const (mq 16)) (.var 0))) (e2 := .mul (.const (mq 17)) (.var 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem small_mul {a : R} {S W : Nat} (ha : R.Le a (R.ofQ (invSucc (S * (W + 1))))) :
     R.Le (R.ofQ (mq S) * a) (R.ofQ (invSucc W)) :=

@@ -12,6 +12,7 @@
 -/
 import TDLean.Constructive.CxJgEVal
 import TDLean.Constructive.CxJgEDer
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -231,7 +232,7 @@ theorem jk_cell (L : JeQ) {μ x h : Q} (hc : jkCell L μ x h = true) (M : Nat) (
     exact R.le_trans (R.neg_le_neg hab) (R.neg_abs_le_self' _)
   have T := je_taylor (G := jkGf L M) (K := 2) (by decide) (fun j => jk_Gf_der L M 2 j)
     (fun j _ _ e => jeG_resp _ M e) 3 (hK _ hxr (R.ofQ_le (Q.le_trans (Q.le_of_eqv (by
-      unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0:Q).den = 1 from rfl]; ring))
+      unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0:Q).den = 1 from rfl]; iring))
       (Q.add_le_add (Q.le_refl x) h0))))
     (hK _ (R.le_trans hxr hyr) (R.le_of_le_of_eqv (R.le_refl _) exh)) hyr hL4 t ht1 ht2
   -- the pieces at s = t − x
@@ -254,7 +255,7 @@ theorem jk_cell (L : JeQ) {μ x h : Q} (hc : jkCell L μ x h = true) (M : Nat) (
     refine R.eqv_trans (R.eqv_symm (jeG_hat _ M _)) ?_
     exact RE.eqv [jkGf L M 0 (R.ofQ x)] (e1 := .var 0) (e2 := .mul (.var 0) (.mul (.const 1) (.const 1)))
       fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; ring
+        show (1 : Q).den = 1 from rfl]; iring
   have p4 : R.Le ((E * R.ofQ (eh * S4)) * (R.pw (t + -R.ofQ x) 4 * R.ofQ (jeIF 4)))
       (E * R.ofQ (eh * S4 * (jkQp h 4 * jeIF 4))) := by
     have hS : R.Le (R.ofQ 0) (R.ofQ (eh * S4)) := by

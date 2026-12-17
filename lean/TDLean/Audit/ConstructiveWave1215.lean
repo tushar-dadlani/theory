@@ -74,7 +74,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dbTerm
 
-/-- info: 'TDLean.Constructive.Cx.hdK' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.hdK' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.hdK
 
@@ -118,7 +118,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dbd_dsum_head
 
-/-- info: 'TDLean.Constructive.Cx.dbd_ofRq' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.dbd_ofRq' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dbd_ofRq
 
@@ -130,7 +130,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dbV_zero
 
-/-- info: 'TDLean.Constructive.Cx.dbQ4' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.dbQ4' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dbQ4
 

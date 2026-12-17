@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWire1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -33,7 +34,7 @@ theorem gw8_le4 {E W q N S : Nat} (hE : E + 1 = W * W) (hW : 1 ≤ W) (hN : N + 
     have h2 : ((N : Int) + 1) = (q : Int) * W + W := by
       have := congrArg (fun n : Nat => (n : Int)) hN; simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one] at this; exact this
     unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast
-    rw [h1, h2]; ring
+    rw [h1, h2]; iring
   have hx0 : R.Le (R.ofQ 0) (R.ofQ (mq ((q + 1) * (q + 1)))) := R.ofQ_le (ofInt_nonneg _)
   have hexp := one_add_exp_neg hx0
   have e1 : R.Eqv (gw8 E N) (R.ofQ (mq (128 * E1)) * R.exp (-R.ofQ (mq ((q + 1) * (q + 1))))) := by
@@ -49,7 +50,7 @@ theorem gw8_le4 {E W q N S : Nat} (hE : E + 1 = W * W) (hW : 1 ≤ W) (hN : N + 
   refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.le_of_eqv e1)) (R.le_trans ?_ hexp)
   have hn : 4 * S * (128 * E1) ≤ 1 + (q + 1) * (q + 1) := by
     generalize E1 = e at hq ⊢
-    have : 4 * S * (128 * e) = 512 * e * S := by ring
+    have : 4 * S * (128 * e) = 512 * e * S := by iring
     omega
   have hle : R.Le (R.ofQ (mq (4 * S)) * R.ofQ (mq (128 * E1))) (R.ofQ 1 + R.ofQ (mq ((q + 1) * (q + 1)))) := by
     refine R.le_trans (R.le_of_eqv (mqm_eqv _ _)) (R.le_trans (R.ofQ_le (ofInt_le (Int.ofNat_le.mpr hn))) (R.le_of_eqv ?_))
@@ -71,11 +72,11 @@ theorem R0_step_le {W E N P Nn S : Nat} (hW : 1 ≤ W) (hP : 1 ≤ P) (hS : 1 �
   have eD1 : R.Eqv (R.ofQ (mq 2) * R.ofQ (R.step (-mq S) (mq S) Nn) * R.ofQ (mq (W * P))) (R.ofQ (mq 4)) := by
     refine R.eqv_trans (R.mul_respects (ofQ_mulE _ _) (R.eqv_refl _)) (R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv ?_))
     unfold R.step Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, sub_def]; push_cast
-    rw [hNi]; ring
+    rw [hNi]; iring
   have eD2 : R.Eqv (R.ofQ (mq 2) * R.ofQ (R.step (-mq S) (mq S) Nn) * R.ofQ (mq (Nn + 1))) (R.ofQ (mq (4 * S))) := by
     refine R.eqv_trans (R.mul_respects (ofQ_mulE _ _) (R.eqv_refl _)) (R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv ?_))
     unfold R.step Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, sub_def]; push_cast
-    ring
+    iring
   have hD0 : R.Le (R.ofQ 0) (R.ofQ (mq 2) * R.ofQ (R.step (-mq S) (mq S) Nn)) :=
     R.mul_nonneg (R.ofQ_le (ofInt_nonneg 2)) (R.ofQ_le (Q.mul_nonneg (by unfold Q.Le mq ofInt; simp only [sub_def, add_num,
       add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; omega) (invSucc_nonneg _)))
@@ -97,7 +98,7 @@ theorem R0_step_le {W E N P Nn S : Nat} (hW : 1 ≤ W) (hP : 1 ≤ P) (hS : 1 �
       (R.ofQ_le (ofInt_nonneg _))) hD0) (R.le_of_eqv ?_)
     refine R.eqv_trans ?_ (R.mul_respects (R.eqv_refl _) (R.eqv_refl _))
     have e3 : R.Eqv (R.ofQ (mq (17 * W)) * R.ofQ (mq (3 * P))) (R.ofQ (mq 51) * R.ofQ (mq (W * P))) :=
-      R.eqv_trans (mqm_eqv _ _) (R.eqv_trans (R.ofQ_eqv (by rw [show 17 * W * (3 * P) = 51 * (W * P) by ring]; exact Q.eqv_refl _))
+      R.eqv_trans (mqm_eqv _ _) (R.eqv_trans (R.ofQ_eqv (by rw [show 17 * W * (3 * P) = 51 * (W * P) by iring]; exact Q.eqv_refl _))
         (R.eqv_symm (mqm_eqv _ _)))
     generalize R.ofQ (mq 2) * R.ofQ (R.step (-mq S) (mq S) Nn) = D at eD1 ⊢
     generalize R.exp (R.ofQ (invSucc 3)) = e

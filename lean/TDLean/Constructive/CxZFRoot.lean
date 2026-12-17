@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZFCore
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -44,7 +45,7 @@ theorem q_mroot (Mm : Nat) : Q.Le 0 (1 + invSucc Mm + -(1 + invSucc (2 * Mm + 1)
   unfold Q.Le invSucc; simp only [add_num, add_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast
   have h : (0 : Int) ≤ (Mm : Int) * Mm := Int.mul_nonneg (by omega) (by omega)
-  revert h; ring_nf; intro h; omega
+  revert h; iring_nf; intro h; omega
 
 theorem fin_lemma3 {L i W K Wr : Cx} {cq : Q} (hcmp : R.Le (L + -i + W).re (R.ofQ 1)) (hi : R.Le i.re (R.ofQ 2))
     (hW : Eqv W (K + Wr)) (hWr : R.Le (-Wr.re) (R.ofQ cq)) : R.Le L.re (R.ofQ (1 + 2 + cq) + -K.re) := by

@@ -11,6 +11,7 @@ import TDLean.Constructive.CxCoefLow
 import TDLean.Constructive.CxRescale
 import TDLean.Constructive.CxGeom
 import TDLean.Constructive.CxRootsUnity
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -24,7 +25,7 @@ namespace Cx
 
 theorem two_mul_half {y x : Q} (hy : Q.Le 0 y) (hx : Q.Le x (invSucc 1)) : Q.Le (mq 2 * (y * x)) y :=
   Q.le_trans (Q.mul_le_mul_left' (ofInt_nonneg 2) (Q.mul_le_mul_left' hy hx)) (Q.le_of_eqv (by
-    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring))
+    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)))
 
 theorem geom_tail {x : Q} (h0 : Q.Le 0 x) (h1 : Q.Le x (invSucc 1)) (c : Nat) : ∀ r,
     R.Le (R.fsum (fun t => R.ofQ (qpw x (c + t))) r + R.ofQ (mq 2 * qpw x (c + r))) (R.ofQ (mq 2 * qpw x c))
@@ -41,7 +42,7 @@ theorem geom_tail {x : Q} (h0 : Q.Le 0 x) (h1 : Q.Le x (invSucc 1)) (c : Nat) : 
     exact RE.eqv [R.fsum (fun t => R.ofQ (qpw x (c + t))) r] (e1 := .add (.add (.var 0) (.const (qpw x (c + r))))
       (.const (qpw x (c + r)))) (e2 := .add (.var 0) (.const (mq 2 * qpw x (c + r)))) fun v => by
         simp only [RE.ev]; generalize qpw x (c + r) = y; generalize v 0 = z
-        unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+        unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 /-! ## The isolated coefficient -/
 
@@ -70,7 +71,7 @@ theorem tail_term {a : Nat → Cx} {η : Cx} {A : Nat} {ηn : Q} (hη0 : Q.Le 0 
     (.mul (.const (mq (2 ^ n))) (.const (qpw (mq n) m))))
     (e2 := .const (mq A * mq (2 ^ n) * (qpw (mq n) m * qpw ηn m))) fun v => by
       simp only [RE.ev]; generalize qpw ηn m = p; generalize qpw (mq n) m = q
-      unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring) (R.ofQ_eqv (Q.mul_respects (Q.eqv_refl _)
+      unfold Q.Eqv; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)) (R.ofQ_eqv (Q.mul_respects (Q.eqv_refl _)
         (Q.eqv_symm (qpw_mul _ _ m))))
 
 /-- A geometric tail of complex terms: `|Σ_{t<r} g(t)| + 2C xᶜ⁺ʳ ≤ 2C xᶜ` when `|g(t)| ≤ C x^{c+t}`. -/
@@ -89,7 +90,7 @@ theorem tail_sum {g : Nat → Cx} {C x : Q} (hC : Q.Le 0 C) (h0 : Q.Le 0 x) (h1 
     exact RE.eqv [norm (esum g r)] (e1 := .add (.add (.var 0) (.const (C * qpw x (c + r)))) (.const (C * qpw x (c + r))))
       (e2 := .add (.var 0) (.const (C * (mq 2 * qpw x (c + r))))) fun v => by
         simp only [RE.ev]; generalize qpw x (c + r) = y; generalize v 0 = z
-        unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+        unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem split4_alg (E0 fn T Er : Cx) : Eqv (fn + -(((E0 + fn) + T) + Er)) (-((E0 + T) + Er)) :=
   ⟨RE.eqv [E0.re, fn.re, T.re, Er.re] (e1 := .add (.var 1) (.neg (.add (.add (.add (.var 0) (.var 1)) (.var 2)) (.var 3))))
@@ -136,7 +137,7 @@ theorem fd_main {G : Nat → Cx} {a : Nat → Cx} {η : Cx} {n r A Θ : Nat} {η
     refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc Θ * qpw ηn n))
       (e2 := .mul (.const 1) (.mul (.const (invSucc Θ)) (.const (qpw ηn n)))) fun v => by
         simp only [RE.ev]; generalize qpw ηn n = p; unfold Q.Eqv; simp only [mul_num, mul_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
       (R.le_trans (R.mul_le_mul_nonneg hfact (R.mul_nonneg (R.ofQ_le (invSucc_nonneg _)) (R.ofQ_le (qpw_nonneg' hη0 n))))
         (R.mul_le_mul_left' (R.abs_nonneg _) hlo))
   -- the tail
@@ -178,7 +179,7 @@ theorem fd_main {G : Nat → Cx} {a : Nat → Cx} {η : Cx} {n r A Θ : Nat} {η
   exact RE.eqv [] (e1 := .const (invSucc Θ * qpw ηn n * invSucc 1))
     (e2 := .add (.const (invSucc Θ * qpw ηn n)) (.neg (.const (invSucc Θ * qpw ηn n * invSucc 3 + invSucc Θ * qpw ηn n * invSucc 3))))
     fun v => by simp only [RE.ev]; generalize invSucc Θ * qpw ηn n = M; unfold Q.Eqv invSucc
-                simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+                simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 /-! ## Finding the point -/
 
@@ -187,7 +188,7 @@ def fdIdx (G : Nat → Cx) (n Λ : Nat) : Nat :=
   firstIdx (fun k => decide (Q.Le (invSucc (4 * Λ + 3) + invSucc (4 * Λ + 3)) ((norm (G k)).seq (4 * Λ + 3)))) n
 
 theorem inv_contra3 (Λ : Nat) : ¬ Q.Le (invSucc Λ) (invSucc (4 * Λ + 3) + invSucc (4 * Λ + 3) + invSucc (4 * Λ + 3)) := by
-  unfold Q.Le invSucc; simp only [add_num, add_den]; push_cast; intro h; ring_nf at h
+  unfold Q.Le invSucc; simp only [add_num, add_den]; push_cast; intro h; iring_nf at h
   have h2 : (0 : Int) ≤ (Λ : Int) ^ 2 := by have := Int.natCast_nonneg (Λ ^ 2); push_cast at this; exact this
   have h3 : (0 : Int) ≤ (Λ : Int) ^ 3 := by have := Int.natCast_nonneg (Λ ^ 3); push_cast at this; exact this
   omega
@@ -196,7 +197,7 @@ theorem pow2_inv (n : Nat) : Q.Eqv (invSucc (2 ^ n - 1) * mq (2 ^ n)) 1 := by
   have h := Nat.one_le_two_pow (n := n)
   unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl]
-  rw [Nat.sub_add_cancel h]; push_cast; ring
+  rw [Nat.sub_add_cancel h]; first | iring | (push_cast; iring)
 
 /-- **`|ΔⁿG(0)| ≥ 2ⁿ/(Λ+1)` ⇒ the search finds `k ≤ n` with `|G(k)| ≥ 1/(4Λ+4)`.** -/
 theorem fd_search {G : Nat → Cx} {n Λ : Nat}
@@ -211,7 +212,7 @@ theorem fd_search {G : Nat → Cx} {n Λ : Nat}
     refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc (4 * Λ + 3)))
       (e2 := .add (.const (invSucc (4 * Λ + 3) + invSucc (4 * Λ + 3))) (.neg (.const (invSucc (4 * Λ + 3)))))
       fun v => by simp only [RE.ev]; generalize invSucc (4 * Λ + 3) = x; unfold Q.Eqv
-                  simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+                  simp only [add_num, add_den, neg_num, neg_den]; first | iring | (push_cast; iring)))
       (R.add_le_add (R.ofQ_le hq) (R.le_refl _))
   · have hsmall : ∀ k, 0 ≤ k → k ≤ 0 + n → R.Le (norm (G k))
         (R.ofQ (invSucc (4 * Λ + 3) + invSucc (4 * Λ + 3) + invSucc (4 * Λ + 3))) := fun k _ hk => by
@@ -230,7 +231,7 @@ theorem fd_search {G : Nat → Cx} {n Λ : Nat}
         (e2 := .mul (.mul (.const (invSucc (2 ^ n - 1))) (.const (mq (2 ^ n)))) (.const (invSucc Λ))) fun v => by
           simp only [RE.ev]; exact Q.eqv_trans (Q.eqv_symm (Q.eqv_trans (Q.mul_respects (pow2_inv n) (Q.eqv_refl _))
             (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-              show (1 : Q).den = 1 from rfl]; push_cast; ring))) (Q.eqv_refl _))
+              show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))) (Q.eqv_refl _))
         (RE.eqv [] (e1 := .mul (.mul (.const (invSucc (2 ^ n - 1))) (.const (mq (2 ^ n)))) (.const (invSucc Λ)))
           (e2 := .mul (.const (invSucc (2 ^ n - 1))) (.mul (.const (mq (2 ^ n))) (.const (invSucc Λ))))
           fun v => by simp only [RE.ev]; exact Q.mul_assoc _ _ _)
@@ -245,7 +246,7 @@ theorem fd_search {G : Nat → Cx} {n Λ : Nat}
           simp only [RE.ev]; exact Q.eqv_trans (Q.mul_respects (pow2_inv n) (Q.eqv_refl _))
             (by generalize invSucc (4 * Λ + 3) + invSucc (4 * Λ + 3) + invSucc (4 * Λ + 3) = y
                 unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-                  show (1 : Q).den = 1 from rfl]; push_cast; ring)
+                  show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
 
 end Cx
 

@@ -18,6 +18,7 @@
 -/
 import TDLean.Constructive.CxQShiftR
 import TDLean.Constructive.CxGaussReal
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -39,13 +40,13 @@ theorem qc_mm (p q : Nat) (x : R) : R.Eqv (R.ofQ (mq p) * (R.ofQ (mq q) * x)) (R
   RE.eqv [x] (e1 := .mul (.const (mq p)) (.mul (.const (mq q)) (.var 0))) (e2 := .mul (.const (mq (p * q))) (.var 0))
     fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem qc_uy {u y : R} {A : Nat} (hu : R.Le (R.abs u) (R.ofQ (mq A))) (hy : R.Le (R.abs y) (R.ofQ (mq 1))) :
     R.Le (R.abs (u * y)) (R.ofQ (mq A)) :=
   R.le_trans (R.le_of_eqv (R.abs_mul_eqv _ _)) (R.le_trans (rmul_le2 hu hy (R.ofQ_le (ofInt_nonneg _)) (R.abs_nonneg _))
     (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq A)) (.const (mq 1))) (e2 := .const (mq A)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)))
 
 /-- **`‖cos(u z)‖ ≤ 4e^{A}`** for `|u| ≤ A`, `|Im z| ≤ 1`. -/
 theorem qc_cos_bd {u : R} {A : Nat} (hu : R.Le (R.abs u) (R.ofQ (mq A))) {z : Cx}
@@ -144,13 +145,13 @@ theorem qc_cos_lip {x y : R} {A Z : Nat} (hx : R.Le (R.abs x) (R.ofQ (mq A))) (h
   have hxy : R.Le (R.abs (x + -y)) (R.ofQ (mq (2 * A))) :=
     R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add hx (R.le_of_eqv_of_le (R.abs_neg_eqv _) hy))
       (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq A)) (.const (mq A))) (e2 := .const (mq (2 * A))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring)))
   have hdz : R.Le (R.abs (x + -y) * norm z) (R.abs (x + -y) * R.ofQ (mq Z)) :=
     R.mul_le_mul_left' (R.abs_nonneg _) hZ
   have hw : R.Le (norm (cIm x * z + -(cIm y * z))) (R.ofQ (mq (qcW A Z))) :=
     R.le_trans hd (R.le_trans (rmul_le2 hxy hZ (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _))
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (2 * A))) (.const (mq Z))) (e2 := .const (mq (2 * A * Z)))
-        fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+        fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)))
   have en := qc_neg_diff (cIm x) (cIm y) z
   have hw' : R.Le (norm (-cIm x * z + -(-cIm y * z))) (R.ofQ (mq (qcW A Z))) :=
     R.le_of_eqv_of_le (R.eqv_trans (norm_respects en) (norm_neg _)) hw
@@ -174,7 +175,7 @@ theorem qc_cos_lip {x y : R} {A Z : Nat} (hx : R.Le (R.abs x) (R.ofQ (mq A))) (h
       (.mul (.const (mq (qcE A (qcW A Z)))) (.mul (.var 0) (.const (mq Z))))))
     (e2 := .mul (.const (mq ((qcE A (qcW A Z) + qcE A (qcW A Z)) * Z))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = w; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add, Int.natCast_mul]; push_cast; iring
 
 /-- `‖z_t‖ ≤ 2(N+1) + 1` for `|t| ≤ N+1`. -/
 theorem qc_znorm {t : R} {N : Nat} (ht : R.Le (R.abs t) (R.ofQ (mq (N + 1)))) :
@@ -191,7 +192,7 @@ theorem qc_znorm {t : R} {N : Nat} (ht : R.Le (R.abs t) (R.ofQ (mq (N + 1)))) :
   refine R.le_trans (R.add_le_add h3 (qc_zim t)) (R.le_of_eqv ?_)
   exact RE.eqv [] (e1 := .add (.mul (.const (mq 2)) (.const (mq (N + 1)))) (.const (mq 1)))
     (e2 := .const (mq (2 * (N + 1) + 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-! ## Local uniform continuity -/
 
@@ -228,14 +229,14 @@ theorem qc_hB {K : Nat} (hG : TDecay (gedgeF S0.adm) K) {x y : R} {A N P : Nat} 
       (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.ofQ_le (invSucc_nonneg _))) (norm_nonneg _)) (R.le_of_eqv ?_)))
   exact RE.eqv [] (e1 := .mul (.mul (.const (mq (qcLc A (2 * (N + 1) + 1)))) (.const (invSucc P))) (.const (mq K)))
     (e2 := .const (mq (qcLc A (2 * (N + 1) + 1) * K) * invSucc P)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem qc_final (k : Nat) :
     R.Eqv (R.ofQ (ofInt ((4 : Nat) : Int) * invSucc (9 * k + 8)) + (R.ofQ (invSucc (9 * k + 8)) +
       R.ofQ (ofInt ((4 : Nat) : Int) * invSucc (9 * k + 8)))) (R.ofQ (invSucc k)) :=
   RE.eqv [] (e1 := .add (.const (ofInt ((4 : Nat) : Int) * invSucc (9 * k + 8))) (.add (.const (invSucc (9 * k + 8)))
       (.const (ofInt ((4 : Nat) : Int) * invSucc (9 * k + 8))))) (e2 := .const (invSucc k)) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- **`u ↦ Q(u)` is locally uniformly continuous with the explicit modulus `qcω`.** -/
 theorem qsQ_locuc' {K : Nat} (hG : TDecay (gedgeF S0.adm) K) : LocUC (fun u => gWArith (qAdm u)) (qcω K) := by

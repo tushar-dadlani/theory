@@ -11,6 +11,7 @@
 import TDLean.Constructive.CxBk
 import TDLean.Constructive.CxDirPoly
 import TDLean.Constructive.CxLine
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

@@ -12,6 +12,7 @@
 -/
 import TDLean.Constructive.CxEFEta
 import TDLean.Constructive.CxZFPointFree
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -107,7 +108,7 @@ theorem mderr_q1 (m : Nat) : Q.Le ((1 + invSucc 2) * (mq (m + 1) * invSucc (4 * 
     show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl]
   have h0 : (0 : Int) ≤ (m : Int) * m := Int.mul_nonneg (by omega) (by omega)
-  push_cast; revert h0; ring_nf; intro h0; omega
+  push_cast; revert h0; iring_nf; intro h0; omega
 
 theorem mderr_q2 (m : Nat) :
     Q.Le ((1 + invSucc 2) * mq (m + 1) + (mq (2 * (m + 1)) * (mq (m + 1) * invSucc (4 * m + 3)) + -mq (2 * (m + 1)))) 0 := by
@@ -116,7 +117,7 @@ theorem mderr_q2 (m : Nat) :
     show (0 : Q).den = 1 from rfl]
   have h0 : (0 : Int) ≤ (m : Int) * m := Int.mul_nonneg (by omega) (by omega)
   have h1 : (0 : Int) ≤ (m : Int) * m * m := Int.mul_nonneg h0 (by omega)
-  push_cast; revert h0 h1; ring_nf; intro h0 h1; omega
+  push_cast; revert h0 h1; iring_nf; intro h0 h1; omega
 
 theorem mderr_q3 (m : Nat) : Q.Le (invSucc (32 * m + 31) + invSucc (32 * m + 31) + invSucc (16 * m + 15))
     (invSucc (4 * m + 3)) :=

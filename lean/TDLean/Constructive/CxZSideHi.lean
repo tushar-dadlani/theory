@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxZSidePJ
 import TDLean.Constructive.CxZetaLogJ
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -34,7 +35,7 @@ theorem half_log_le_lg {y : R} (pb : R.PosBound y) {B : Nat} (hy : R.Le y (R.ofQ
   refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le hq) h2) (R.le_of_eqv ?_)
   refine RE.eqv [] (e1 := .mul (.const qhalf) (.mul (.const (mq (lg2N B + lg2N B))) (.const L2q)))
     (e2 := .mul (.const (mq (lg2N B))) (.const L2q)) fun v => ?_
-  simp only [RE.ev]; generalize L2q = l; unfold Q.Eqv qhalf mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  simp only [RE.ev]; generalize L2q = l; unfold Q.Eqv qhalf mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- `u = ⌈(7/10) lg zUB⌉`. -/
 abbrev zUu (T : Nat) : Nat := (7 * lg2N (zUB T) + 9) / 10

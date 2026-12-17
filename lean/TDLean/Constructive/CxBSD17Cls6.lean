@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSD17Cls5
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -114,7 +115,7 @@ theorem wcl17_shift0 (P m : Nat) : wcl17 P 0 (m + 1) = wcl17 P P m := by
   have ha := Nat.mod_lt m (Nat.succ_pos P)
   generalize m % (P + 1) = a at hn ha ⊢
   subst hn
-  rw [show (P + 1) * q + a + 1 = (P + 1) * q + (a + 1) by ring, Nat.mul_add_mod]
+  rw [show (P + 1) * q + a + 1 = (P + 1) * q + (a + 1) by iring, Nat.mul_add_mod]
   rcases Nat.lt_or_ge a P with h | h
   · rw [Nat.mod_eq_of_lt (by omega), if_neg (by omega), if_neg (by omega)]
   · have e : a = P := by omega
@@ -128,7 +129,7 @@ theorem qt_scale17 (t : R) (P k : Nat) :
     RE.eqv [] (e1 := .const (mq ((P + 1) * k + P + 1))) (e2 := .mul (.const (mq (k + 1))) (.const (mq (P + 1))))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul,
-          Int.natCast_add]; push_cast; ring
+          Int.natCast_add]; push_cast; iring
   have hE : R.Eqv (R.exp (t + R.lnat P + R.lnat P)) (R.exp t * R.ofQ (mq (P + 1)) * R.ofQ (mq (P + 1))) :=
     R.eqv_trans (R.exp_add _ _) (R.mul_respects (R.eqv_trans (R.exp_add _ _) (R.mul_respects (R.eqv_refl _)
       (R.exp_lnat P))) (R.exp_lnat P))

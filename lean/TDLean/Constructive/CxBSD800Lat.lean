@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSDTh7
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -80,7 +81,7 @@ abbrev latShw (φ : Int → Int) (y : R) (b d : Int) : Cx := latTw φ y (d + b) 
 theorem latZ_negS (y : R) (m : Nat) : Eqv (latZ y (Int.negSucc m)) (-latZ y (m : Int)) := by
   refine eqv_trans (mul_respects (eqv_refl _) (gq_congr y (show 2 * ((2 * Int.negSucc m + 1) * (2 * Int.negSucc m + 1))
     = 2 * ((2 * (m : Int) + 1) * (2 * (m : Int) + 1)) by
-      rw [show 2 * Int.negSucc m + 1 = -(2 * (m : Int) + 1) by omega]; ring))) ?_
+      rw [show 2 * Int.negSucc m + 1 = -(2 * (m : Int) + 1) by omega]; iring))) ?_
   refine eqv_trans (mul_respects (show Eqv (ofZ (bsgn (Int.negSucc m))) (ofZ (-bsgn (m : Int))) by
     rw [show bsgn (Int.negSucc m) = -bsgn (m : Int) by simp only [bsgn]; omega]; exact eqv_refl _) (eqv_refl _)) ?_
   exact eqv_trans (mul_respects (ofZ_negE _) (eqv_refl _)) (CE.eqv [ofZ (bsgn (m : Int)), gq y _]
@@ -88,8 +89,8 @@ theorem latZ_negS (y : R) (m : Nat) : Eqv (latZ y (Int.negSucc m)) (-latZ y (m :
 
 theorem latW_negE (y : R) (n : Int) : Eqv (latW y (-n)) (-latW y n) := by
   refine eqv_trans (mul_respects (show Eqv (ofZ (2 * -n * bsgn (-n))) (ofZ (-(2 * n * bsgn n))) by
-    rw [show 2 * -n * bsgn (-n) = -(2 * n * bsgn n) by rw [bsg_neg]; ring]; exact eqv_refl _)
-    (gq_congr y (show 8 * (-n * -n) = 8 * (n * n) by ring))) ?_
+    rw [show 2 * -n * bsgn (-n) = -(2 * n * bsgn n) by rw [bsg_neg]; iring]; exact eqv_refl _)
+    (gq_congr y (show 8 * (-n * -n) = 8 * (n * n) by iring))) ?_
   exact eqv_trans (mul_respects (ofZ_negE _) (eqv_refl _)) (CE.eqv [ofZ (2 * n * bsgn n), gq y (8 * (n * n))]
     (e1 := .mul (.neg (.var 0)) (.var 1)) (e2 := .neg (.mul (.var 0) (.var 1))) (fun v => by cering) (fun v => by cering))
 
@@ -157,7 +158,7 @@ theorem twXE_sum (n : Int) :
   refine bzs_zero _ fun m => ?_
   have hs : 8 * (n * n) + 2 * ((2 * Int.negSucc m + 1) * (2 * Int.negSucc m + 1))
       = 8 * (n * n) + 2 * ((2 * (m : Int) + 1) * (2 * (m : Int) + 1)) := by
-    rw [show 2 * Int.negSucc m + 1 = -(2 * (m : Int) + 1) by omega]; ring
+    rw [show 2 * Int.negSucc m + 1 = -(2 * (m : Int) + 1) by omega]; iring
   have e : Eqv (ofZ (φ (8 * (n * n) + 2 * ((2 * Int.negSucc m + 1) * (2 * Int.negSucc m + 1)))) *
       (latW y n * latZ y (Int.negSucc m)))
       (-(ofZ (φ (8 * (n * n) + 2 * ((2 * (m : Int) + 1) * (2 * (m : Int) + 1)))) * (latW y n * latZ y (m : Int)))) :=
@@ -170,7 +171,7 @@ theorem twXO_sum (n : Int) :
       (zd_ofZ_mul (fun _ => hφ _) (zd_cmul (latZ y n) (zd_latW hy)))) (ofR (R.ofQ 0)) := by
   refine bzs_odd _ fun c => ?_
   have hs : 2 * ((2 * n + 1) * (2 * n + 1)) + 8 * (-c * -c) = 2 * ((2 * n + 1) * (2 * n + 1)) + 8 * (c * c) := by
-    ring
+    iring
   exact eqv_trans (mul_respects (twofZ (congrArg φ hs)) (mul_respects (eqv_refl _) (latW_negE y c)))
     (twN_alg _ _ _)
 
@@ -187,12 +188,12 @@ theorem tw_even (n : Int) :
   have e : ∀ c, Eqv (latShw φ y (c + -n) (2 * n)) (latASw φ y n c +
       -(ofZ (φ (8 * (n * n) + 2 * ((2 * c + 1) * (2 * c + 1)))) * (latW y n * latZ y c))) := fun c => by
     have hN : (2 * (2 * n + (c + -n)) + 1) * (2 * (2 * n + (c + -n)) + 1) + (2 * (c + -n) + 1) * (2 * (c + -n) + 1)
-        = 8 * (n * n) + 2 * ((2 * c + 1) * (2 * c + 1)) := by ring
+        = 8 * (n * n) + 2 * ((2 * c + 1) * (2 * c + 1)) := by iring
     have hb := bl2 y (z := bsgn (c + -n) * (2 * (c + -n) + 1)) (z1 := bsgn n) (z2 := bsgn c * (2 * c + 1))
       (z3 := 2 * n * bsgn n) (z4 := bsgn c)
       (N := (2 * (2 * n + (c + -n)) + 1) * (2 * (2 * n + (c + -n)) + 1) + (2 * (c + -n) + 1) * (2 * (c + -n) + 1))
       (N1 := 8 * (n * n)) (N2 := 2 * ((2 * c + 1) * (2 * c + 1)))
-      (by rw [bsg_add, bsg_neg]; ring) (by ring)
+      (by rw [bsg_add, bsg_neg]; iring) (by iring)
     exact eqv_trans (mul_respects (twofZ (congrArg φ hN)) hb) (twL_alg _ _ _)
   have h' := zd_of_eqv zR e
   have sh := bzs_shift (pd_col (t := latShw φ y) (latShw_pd φ hφ hy) (2 * n)) (-n) h'
@@ -213,13 +214,13 @@ theorem tw_odd (n : Int) :
       -(ofZ (φ (2 * ((2 * n + 1) * (2 * n + 1)) + 8 * (c * c))) * (latZ y n * latW y c))) := fun c => by
     have hN : (2 * (2 * n + 1 + (c + -(n + 1))) + 1) * (2 * (2 * n + 1 + (c + -(n + 1))) + 1)
         + (2 * (c + -(n + 1)) + 1) * (2 * (c + -(n + 1)) + 1)
-        = 2 * ((2 * n + 1) * (2 * n + 1)) + 8 * (c * c) := by ring
+        = 2 * ((2 * n + 1) * (2 * n + 1)) + 8 * (c * c) := by iring
     have hb := bl2 y (z := bsgn (c + -(n + 1)) * (2 * (c + -(n + 1)) + 1)) (z1 := bsgn n * (2 * n + 1))
       (z2 := bsgn c) (z3 := bsgn n) (z4 := 2 * c * bsgn c)
       (N := (2 * (2 * n + 1 + (c + -(n + 1))) + 1) * (2 * (2 * n + 1 + (c + -(n + 1))) + 1)
         + (2 * (c + -(n + 1)) + 1) * (2 * (c + -(n + 1)) + 1))
       (N1 := 2 * ((2 * n + 1) * (2 * n + 1))) (N2 := 8 * (c * c))
-      (by rw [bsg_add, bsg_neg, bsg_add n 1, bsgn_one]; ring) (by ring)
+      (by rw [bsg_add, bsg_neg, bsg_add n 1, bsgn_one]; iring) (by iring)
     exact eqv_trans (mul_respects (twofZ (congrArg φ hN)) hb) (twL_alg _ _ _)
   have h' := zd_of_eqv zR e
   have sh := bzs_shift (pd_col (t := latShw φ y) (latShw_pd φ hφ hy) (2 * n + 1)) (-(n + 1)) h'

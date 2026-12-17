@@ -36,6 +36,7 @@ import TDLean.Constructive.CxGaussReal
 import TDLean.Constructive.CxGammaRec
 import TDLean.Constructive.CxRealPow
 import TDLean.Constructive.CxCE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -275,7 +276,7 @@ theorem hasDerivRM_add {G1 G2 g1 g2 : R → Cx} {M : Nat} {ω1 ω2 : Nat → Nat
     (.mul (.const (invSucc (2 * k + 1))) (.var 0))) (e2 := .mul (.const (invSucc k)) (.var 0))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; push_cast; iring
 
 theorem hasDerivRM_cmul (c : Cx) {G g : R → Cx} {M : Nat} {ω : Nat → Nat} (h : HasDerivRM G g M ω) :
     HasDerivRM (fun t => c * G t) (fun t => c * g t) M (fun k => ω (cxM c * (k + 1))) := by
@@ -290,7 +291,7 @@ theorem hasDerivRM_cmul (c : Cx) {G g : R → Cx} {M : Nat} {ω : Nat → Nat} (
     (e2 := .mul (.const (ofInt ((cxM c : Nat) : Int) * invSucc (cxM c * (k + 1)))) (.var 0))
     fun v => by
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring))
+        invSucc, Int.natCast_mul]; push_cast; iring))
     (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))) ha)
 
 theorem hasDerivRM_congr {G g g' : R → Cx} {M : Nat} {ω : Nat → Nat} (h : HasDerivRM G g M ω)

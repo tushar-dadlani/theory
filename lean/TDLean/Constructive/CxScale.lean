@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLineTrunc
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -21,12 +22,12 @@ abbrev qr (p q : Nat) : Q := mq p * invSucc q
 theorem step_scale (r a b : Q) (N : Nat) :
     Q.Eqv (R.step (r * a) (r * b) N) (r * R.step a b N) := by
   unfold R.step; simp only [Q.sub_def']; unfold Q.Eqv
-  simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; ring
+  simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem pt_scale (r a b : Q) (N i : Nat) :
     Q.Eqv (R.pt (r * a) (r * b) N i) (r * R.pt a b N i) := by
   unfold R.pt R.step; simp only [Q.sub_def']; unfold Q.Eqv
-  simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; ring
+  simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 /-- `|x| ≤ (q+1) |r x|` for `r = p/(q+1)`, `p ≥ 1`. -/
 theorem abs_le_scaled {p q : Nat} (hp : 1 ≤ p) (x : Q) :
@@ -37,7 +38,7 @@ theorem abs_le_scaled {p q : Nat} (hp : 1 ≤ p) (x : Q) :
       (Q.mul_respects (Q.abs_of_nonneg (Q.mul_nonneg (ofInt_nonneg p) (invSucc_nonneg q)))
         (Q.eqv_refl _)))) ?_
     generalize Q.abs x = y
-    unfold qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    unfold qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
   refine Q.le_of_le_of_eqv ?_ (Q.eqv_symm e)
   generalize Q.abs x = y at hx
   have h1 : Q.Le 1 (mq p) := by
@@ -88,11 +89,11 @@ theorem R.integral_scale {f : R → R} {M M' : Nat} {ω ω' : Nat → Nat} {p q 
       (invSucc k * Q.abs (qr p q * b - qr p q * a)) := by
     have e1 : Q.Eqv (qr p q * b - qr p q * a) (qr p q * (b - a)) := by
       simp only [Q.sub_def']; unfold Q.Eqv
-      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; ring
+      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; iring
     refine Q.eqv_symm (Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) (Q.eqv_trans (Q.abs_respects e1)
       (Q.eqv_trans (abs_mul _ _) (Q.mul_respects (Q.abs_of_nonneg hr) (Q.eqv_refl _))))) ?_)
     generalize Q.abs (b - a) = y
-    unfold qr Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+    unfold qr Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
   exact RE.eqv [] (e1 := .mul (.const (qr p q)) (.const (invSucc k * Q.abs (b - a))))
     (e2 := .const (invSucc k * Q.abs (qr p q * b - qr p q * a))) fun v => by
       simp only [RE.ev]; exact e
@@ -158,9 +159,9 @@ theorem LInt_scale {f : R → Cx} {ω ω' : Nat → Nat → Nat} {K K' p q : Nat
   have t1 := LInt_trunc hU' hD' k _ hN1
   have t2 := LInt_trunc hU hD k _ hN2
   have eA : Q.Eqv (qr (p' + 1) q * -mq ((q + 1) * L + q + 1)) (-mq ((p' + 1) * L + p' + 1)) := by
-    unfold qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+    unfold qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, neg_num, neg_den]; first | iring | (push_cast; iring)
   have eB : Q.Eqv (qr (p' + 1) q * mq ((q + 1) * L + q + 1)) (mq ((p' + 1) * L + p' + 1)) := by
-    unfold qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    unfold qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
   have ha' := Q.le_of_eqv_of_le (Q.abs_respects (Q.eqv_symm eA)) (negmq_abs_le ((p' + 1) * L + p' + 1))
   have hb' := Q.le_of_eqv_of_le (Q.abs_respects (Q.eqv_symm eB)) (mq_abs_le ((p' + 1) * L + p' + 1))
   have sc := intI_scale (by omega) (hU ((p' + 1) * L + p' + 1)) (hU' ((q + 1) * L + q + 1))
@@ -173,7 +174,7 @@ theorem LInt_scale {f : R → Cx} {ω ω' : Nat → Nat → Nat} {K K' p q : Nat
   have hqr : Q.Le (qr (p' + 1) q) (mq (p' + 1)) :=
     Q.le_trans (Q.mul_le_mul_left' (ofInt_nonneg _) (invSucc_le_one q)) (Q.le_of_eqv (by
       unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
   refine R.le_trans (R.add_le_add (R.mul_le_mul_nonneg (R.ofQ_le hqr) (R.ofQ_le (Q.mul_nonneg
     (ofInt_nonneg _) (invSucc_nonneg _)))) (R.le_refl _)) (R.le_of_eqv ?_)
   exact RE.eqv [] (e1 := .add (.mul (.const (mq (p' + 1))) (.const (ofInt ((4 : Nat) : Int) *
@@ -182,7 +183,7 @@ theorem LInt_scale {f : R → Cx} {ω ω' : Nat → Nat → Nat} {K K' p q : Nat
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 end Cx
 

@@ -19,6 +19,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLchDef
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -59,7 +60,7 @@ theorem lch_esum_le {a : Nat → Cx} {B : Nat} : ∀ r, (∀ k, k < r → R.Le (
       (lch_esum_le r (fun k hk => h k (Nat.lt_succ_of_lt hk))) (h r (Nat.lt_succ_self r)))
       (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq (r * B))) (.const (mq B)))
         (e2 := .const (mq ((r + 1) * B))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring)))
+          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring)))
 
 theorem lch_per_bd_aux {q B : Nat} {a : Nat → Cx} (hq : 0 < q) (hP : LchPer q a)
     (hZ : Eqv (esum a q) (ofR (R.ofQ 0))) (hB : ∀ k, k < q → R.Le (norm (a k)) (R.ofQ (mq B))) :
@@ -170,13 +171,13 @@ theorem lch_mean_cancel (p : Nat) (E : Cx) :
         (.neg (.mul (.const 0) (.add (.mul (.const (invSucc p)) (.var 1)) (.mul (.const 0) (.var 0))))))))
       (e2 := .const 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq,
-          ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring,
+          ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring,
     RE.eqv [E.re, E.im] (e1 := .add (.var 1) (.neg (.add (.mul (.const (mq (p + 1)))
         (.add (.mul (.const (invSucc p)) (.var 1)) (.mul (.const 0) (.var 0))))
         (.mul (.const 0) (.add (.mul (.const (invSucc p)) (.var 0)) (.neg (.mul (.const 0) (.var 1))))))))
       (e2 := .const 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq,
-          ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+          ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 /-- **The centred data have mean zero.** -/
 theorem lchCen_mz (p : Nat) (a : Nat → Cx) : Eqv (esum (lchCen p a) (p + 1)) (ofR (R.ofQ 0)) :=
@@ -191,7 +192,7 @@ theorem lchMean_le {p B : Nat} {a : Nat → Cx} (hB : ∀ k, k < p + 1 → R.Le 
   R.le_trans (norm_mul_le_of (norm_ofQ_invS p)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg p))
     (lch_esum_le (p + 1) hB)) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (invSucc p)) (.const (mq ((p + 1) * B))))
       (e2 := .const (mq B)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring)))
 
 /-- **`‖a k − m‖ ≤ 2B`.** -/
 theorem lchCen_le {p B : Nat} {a : Nat → Cx} (hB : ∀ k, k < p + 1 → R.Le (norm (a k)) (R.ofQ (mq B))) (k : Nat)

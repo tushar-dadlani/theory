@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHoloBudget
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -122,7 +123,7 @@ theorem gap_sq {S : Nat} {w : Cx} (h : R.Le (R.ofQ (invSucc (4 * S + 3))) (norm 
   refine R.le_trans (R.le_of_eqv (ofQ_mulE _ _)) (R.le_trans (R.ofQ_le ?_) (R.le_of_eqv (R.eqv_symm (R.eqv_trans
     (R.mul_respects (R.eqv_refl _) (ofQ_mulE _ _)) (ofQ_mulE _ _)))))
   unfold Q.Le invSucc; simp only [mul_num, mul_den]; push_cast
-  have e : ((8 * (S : Int) + 7 + 1) * (8 * (S : Int) + 7 + 1)) = 4 * ((4 * (S : Int) + 3 + 1) * (4 * (S : Int) + 3 + 1)) := by ring
+  have e : ((8 * (S : Int) + 7 + 1) * (8 * (S : Int) + 7 + 1)) = 4 * ((4 * (S : Int) + 3 + 1) * (4 * (S : Int) + 3 + 1)) := by iring
   rw [e]
   have h0 : (0 : Int) ≤ (4 * (S : Int) + 3 + 1) * (4 * (S : Int) + 3 + 1) := Int.mul_nonneg (by omega) (by omega)
   omega
@@ -131,7 +132,7 @@ theorem gap_sq {S : Nat} {w : Cx} (h : R.Le (R.ofQ (invSucc (4 * S + 3))) (norm 
 abbrev hFn (S0 n : Nat) : Nat := 8 * Sc S0 n + 7
 
 theorem hFn_succ (S0 n : Nat) : hFn S0 (n + 1) = 2 * hFn S0 n + 1 := by
-  show 8 * (2 * Sc S0 n + 1) + 7 = 2 * (8 * Sc S0 n + 7) + 1; ring
+  show 8 * (2 * Sc S0 n + 1) + 7 = 2 * (8 * Sc S0 n + 7) + 1; iring
 
 theorem sub_scale (z0 x y : Cx) (r : Q) (hr0 : Q.Le 0 r) (hr1 : Q.Le r 1) :
     R.Le (norm ((z0 + ofR (R.ofQ r) * x) + -(z0 + ofR (R.ofQ r) * y))) (norm (x + -y)) := by
@@ -192,13 +193,13 @@ abbrev hS0 (z X : Nat) : Nat := 16 * hbB z X + 27
 theorem qabs_lo {q b : Q} (h : Q.Le (Q.abs q) b) : Q.Le (-b) q ∧ Q.Le q b := by
   unfold Q.Le Q.abs at *; simp only [neg_num, neg_den] at *
   have hA : (0 : Int) ≤ ((q.num.natAbs : Nat) : Int) * (b.den : Int) := Int.mul_nonneg (by omega) (by omega)
-  have e : -b.num * (q.den : Int) = -(b.num * q.den) := by ring
+  have e : -b.num * (q.den : Int) = -(b.num * q.den) := by iring
   rcases Int.natAbs_eq q.num with h1 | h1
   · have e2 : q.num * (b.den : Int) = ((q.num.natAbs : Nat) : Int) * b.den := by rw [← h1]
     have hB : (0 : Int) ≤ q.num * (b.den : Int) := by rw [e2]; exact hA
     constructor <;> omega
   · have e2 : q.num * (b.den : Int) = -(((q.num.natAbs : Nat) : Int) * b.den) := by
-      have := congrArg (· * (b.den : Int)) h1; simp only at this; rw [this]; ring
+      have := congrArg (· * (b.den : Int)) h1; simp only at this; rw [this]; iring
     constructor <;> omega
 
 /-- The room for the start: `b + τ + (4B+6)/(S₀+1) ≤ 9/20`. -/

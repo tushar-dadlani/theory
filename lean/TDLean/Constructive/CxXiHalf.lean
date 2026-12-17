@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXiFirst
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,11 +33,11 @@ theorem R.integral_half {f : R → R} {M : Nat} {ω ω' : Nat → Nat} (hf : R.U
       R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add (R.abs_ofQ_le (t := invSucc 1) (c := 1)
         (by unfold Q.abs Q.Le invSucc; decide : Q.Le (Q.abs (invSucc 1)) 1)) (R.le_of_eqv_of_le (R.abs_neg_eqv _) hz))
         (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)))))
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)))))
     refine hf k _ _ (hb x hx') (hb y hy') (R.le_of_eqv_of_le (R.abs_respects ?_) (R.le_of_eqv_of_le (R.abs_neg_eqv _) hxy))
     exact RE.eqv [x, y] (e1 := .add (.add (.const (invSucc 1)) (.neg (.var 0))) (.neg (.add (.const (invSucc 1)) (.neg (.var 1)))))
       (e2 := .neg (.add (.var 0) (.neg (.var 1)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
   have eA : Q.Eqv (invSucc 1 - x2) x1 := Cx.q_end1 hx
   have eB : Q.Eqv (invSucc 1 - invSucc 3) (invSucc 3) := by unfold Q.Eqv invSucc; decide
   have ha' : Q.Le (Q.abs (invSucc 1 - x2)) (mq (M + 1)) := Q.le_trans (Q.le_of_eqv_of_le (Q.abs_respects (Q.eqv_symm eA)) h1M) hMM
@@ -136,7 +137,7 @@ theorem wind1_re_xi_half {r : Rct} {M : Nat} (hM : r.Bd M) (hx : Q.Eqv (r.x1 + r
       (.mul (.var 4) (.var 5))) (.neg (.var 6)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul, show (2 : Q).num = 2 from rfl,
-        show (2 : Q).den = 1 from rfl]; ring
+        show (2 : Q).den = 1 from rfl]; iring
 
 end Cx
 

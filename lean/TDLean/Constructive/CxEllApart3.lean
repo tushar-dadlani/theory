@@ -19,6 +19,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEllApart2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,7 +37,7 @@ local notation "c1" => ofR (R.ofQ 1)
 
 theorem ap_odd_ndvd {A : Int} (P : Nat) (hA : A % 2 = 1) (h : (((4 * P + 1 : Nat) : Int) + 1) ∣ A) : False := by
   obtain ⟨k, hk⟩ := h
-  have e : A = 2 * ((2 * (P : Int) + 1) * k) := by rw [hk]; push_cast; ring
+  have e : A = 2 * ((2 * (P : Int) + 1) * k) := by rw [hk]; push_cast; iring
   generalize (2 * (P : Int) + 1) * k = X at e
   omega
 
@@ -61,7 +62,7 @@ theorem ap_pt_v0 (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P))
     (e1 := .mul (.add (.var 0) (.var 0)) (.add (.const (apq A (2 * P))) (.mul .ci (.const (apq B (2 * P))))))
     (e2 := .add (.add (.mul (.add (.var 0) (.var 0)) (.add (.const (apq (2 * A - (2 * (P : Int) + 1)) (4 * P + 1)))
       (.mul .ci (.const (apq (2 * B - (2 * (P : Int) + 1)) (4 * P + 1)))))) (.mul .ci (.var 0))) (.var 0))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 /-- **An inverse of `θ₃(π(A + Bi)/p)`**, `p` odd. -/
 def ap_th3_inv (A B : Int) (P : Nat) : CInv (ellTh3 (ofR R.pi * apz A B (2 * P))) :=
@@ -80,7 +81,7 @@ theorem ap_pt_hp (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P) + ofR R
   exact CE.eqv [ofR R.pi]
     (e1 := .add (.mul (.var 0) (.add (.const (apq A (2 * P))) (.mul .ci (.const (apq B (2 * P)))))) (.mul (.var 0) (.const (invSucc 1))))
     (e2 := .mul (.var 0) (.add (.const (apq (2 * A + (2 * (P : Int) + 1)) (4 * P + 1))) (.mul .ci (.const (apq (2 * B) (4 * P + 1))))))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 theorem ap_pt_hm (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P) + -(ofR R.pi * ellHalf))
     (ofR R.pi * apz (2 * A - (2 * (P : Int) + 1)) (2 * B) (4 * P + 1)) := by
@@ -88,7 +89,7 @@ theorem ap_pt_hm (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P) + -(ofR
   exact CE.eqv [ofR R.pi]
     (e1 := .add (.mul (.var 0) (.add (.const (apq A (2 * P))) (.mul .ci (.const (apq B (2 * P)))))) (.neg (.mul (.var 0) (.const (invSucc 1)))))
     (e2 := .mul (.var 0) (.add (.const (apq (2 * A - (2 * (P : Int) + 1)) (4 * P + 1))) (.mul .ci (.const (apq (2 * B) (4 * P + 1))))))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 theorem ap_pt_ip (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P) + ofR R.pi * (cI * ellHalf))
     (ofR R.pi * apz (2 * A) (2 * B + (2 * (P : Int) + 1)) (4 * P + 1)) := by
@@ -96,7 +97,7 @@ theorem ap_pt_ip (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P) + ofR R
   exact CE.eqv [ofR R.pi]
     (e1 := .add (.mul (.var 0) (.add (.const (apq A (2 * P))) (.mul .ci (.const (apq B (2 * P)))))) (.mul (.var 0) (.mul .ci (.const (invSucc 1)))))
     (e2 := .mul (.var 0) (.add (.const (apq (2 * A) (4 * P + 1))) (.mul .ci (.const (apq (2 * B + (2 * (P : Int) + 1)) (4 * P + 1))))))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 theorem ap_pt_im (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P) + -(ofR R.pi * (cI * ellHalf)))
     (ofR R.pi * apz (2 * A) (2 * B - (2 * (P : Int) + 1)) (4 * P + 1)) := by
@@ -104,7 +105,7 @@ theorem ap_pt_im (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P) + -(ofR
   exact CE.eqv [ofR R.pi]
     (e1 := .add (.mul (.var 0) (.add (.const (apq A (2 * P))) (.mul .ci (.const (apq B (2 * P)))))) (.neg (.mul (.var 0) (.mul .ci (.const (invSucc 1))))))
     (e2 := .mul (.var 0) (.add (.const (apq (2 * A) (4 * P + 1))) (.mul .ci (.const (apq (2 * B - (2 * (P : Int) + 1)) (4 * P + 1))))))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 /-- `θ₃(0)` is invertible. -/
 def CInv.th30 : CInv (ellTh3 c0) := CInv.ofApart dth3_ap
@@ -113,13 +114,13 @@ theorem ap_T1_alg (D N d n : Cx) (h : Eqv n (-d)) :
     Eqv (D * n + -(N * d)) (-(d * (N + D))) :=
   eqv_trans (add_respects (mul_respects (eqv_refl _) h) (eqv_refl _))
     (CE.eqv [D, N, d] (e1 := .add (.mul (.var 0) (.neg (.var 2))) (.neg (.mul (.var 1) (.var 2))))
-      (e2 := .neg (.mul (.var 2) (.add (.var 1) (.var 0)))) (fun v => by cering) (fun v => by cering))
+      (e2 := .neg (.mul (.var 2) (.add (.var 1) (.var 0)))) (fun v => by ceringE) (fun v => by ceringE))
 
 theorem ap_T1_alg' (D N d n : Cx) (h : Eqv n d) :
     Eqv (D * n + -(N * d)) (-(d * (N + -D))) :=
   eqv_trans (add_respects (mul_respects (eqv_refl _) h) (eqv_refl _))
     (CE.eqv [D, N, d] (e1 := .add (.mul (.var 0) (.var 2)) (.neg (.mul (.var 1) (.var 2))))
-      (e2 := .neg (.mul (.var 2) (.add (.var 1) (.neg (.var 0))))) (fun v => by cering) (fun v => by cering))
+      (e2 := .neg (.mul (.var 2) (.add (.var 1) (.neg (.var 0))))) (fun v => by ceringE) (fun v => by ceringE))
 
 /-- **An inverse of `XN − XD`** at `(A + Bi)/p` (`X ≠ 1`). -/
 def ap_XNmD_inv (A B : Int) (P : Nat) : CInv (ellXN (apz A B (2 * P)) + -ellXD (apz A B (2 * P))) :=
@@ -139,7 +140,7 @@ theorem ap_ihalf_val : Eqv (ellXN (cI * ellHalf)) (-ellXD (cI * ellHalf)) := by
   refine eqv_trans hN (eqv_trans (mul_respects (eqv_refl _) ellX_half) ?_)
   refine eqv_trans ?_ (neg_respects (eqv_symm hD))
   exact CE.eqv [G, ellXD ellHalf] (e1 := .mul (.var 0) (.var 1)) (e2 := .neg (.neg (.mul (.var 0) (.var 1))))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 /-- **An inverse of `XN + XD`** at `(A + Bi)/p` (`X ≠ −1`). -/
 def ap_XNpD_inv (A B : Int) (P : Nat) : CInv (ellXN (apz A B (2 * P)) + ellXD (apz A B (2 * P))) :=
@@ -162,8 +163,8 @@ def apXv (A B : Int) (P : Nat) (h : 1 ≤ (apRed A (2 * P)).natAbs + (apRed B (2
 
 theorem ap_val_of_inv {N D d : Cx} (hd : Eqv (D * d) c1) : Eqv N ((N * d) * D) :=
   eqv_trans (eqv_symm (eqv_trans (mul_respects (eqv_refl _) hd) (CE.eqv [N] (e1 := .mul (.var 0) (.const 1)) (e2 := .var 0)
-    (fun v => by cering) (fun v => by cering)))) (CE.eqv [N, D, d] (e1 := .mul (.var 0) (.mul (.var 1) (.var 2)))
-      (e2 := .mul (.mul (.var 0) (.var 2)) (.var 1)) (fun v => by cering) (fun v => by cering))
+    (fun v => by ceringE) (fun v => by ceringE)))) (CE.eqv [N, D, d] (e1 := .mul (.var 0) (.mul (.var 1) (.var 2)))
+      (e2 := .mul (.mul (.var 0) (.var 2)) (.var 1)) (fun v => by ceringE) (fun v => by ceringE))
 
 /-- `XN(w) = x·XD(w)`. -/
 theorem apXv_spec (A B : Int) (P : Nat) (h : 1 ≤ (apRed A (2 * P)).natAbs + (apRed B (2 * P)).natAbs) :
@@ -185,7 +186,7 @@ theorem ap_xm_alg {N D d : Cx} (hd : Eqv (D * d) c1) :
   exact CE.eqv [N, D, d] (e1 := .add (.mul (.mul (.var 0) (.var 2)) (.mul (.var 0) (.var 2)))
       (.neg (.mul (.mul (.var 1) (.var 2)) (.mul (.var 1) (.var 2)))))
     (e2 := .mul (.mul (.add (.var 0) (.neg (.var 1))) (.add (.var 0) (.var 1))) (.mul (.var 2) (.var 2)))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 /-- **An inverse of `x² − 1`.** -/
 def apXm_inv (A B : Int) (P : Nat) (h : 1 ≤ (apRed A (2 * P)).natAbs + (apRed B (2 * P)).natAbs) :

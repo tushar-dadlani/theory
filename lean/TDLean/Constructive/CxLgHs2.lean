@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLgHs
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -72,7 +73,7 @@ theorem lgh2_q (P r i : Nat) (a q : Int) (hi : (i : Int) = a - ((P : Int) + 1) *
   unfold Q.Eqv mq ofInt invSucc
   simp only [add_num, add_den, mul_num, mul_den, Nat.cast_mul, hi]
   push_cast
-  ring
+  iring
 
 theorem lgh2_add (x y : Q) : R.Eqv (R.ofQ (x + y)) (R.ofQ x + R.ofQ y) :=
   RE.eqv [] (e1 := .const (x + y)) (e2 := .add (.const x) (.const y)) fun _ => Q.eqv_refl _

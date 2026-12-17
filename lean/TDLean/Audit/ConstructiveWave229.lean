@@ -43,7 +43,7 @@ import TDLean.Constructive.CxZetaLow
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.im_cu1
 
-/-- info: 'TDLean.Constructive.Cx.re_cu' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.re_cu' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.re_cu
 

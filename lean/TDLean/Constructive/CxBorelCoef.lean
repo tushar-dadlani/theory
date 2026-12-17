@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRootsUnity
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -22,17 +23,17 @@ namespace Cx
 theorem bc_re (G : Cx) : Eqv (ofR G.re) (ofR (R.ofQ (invSucc 1)) * (G + conj G)) :=
   ⟨RE.eqv [G.re, G.im]
     (e1 := (.var 0))
-    (e2 := (.add (.mul (.const (invSucc 1)) (.add (.var 0) (.var 0))) (.neg (.mul (.const 0) (.add (.var 1) (.neg (.var 1))))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring,
+    (e2 := (.add (.mul (.const (invSucc 1)) (.add (.var 0) (.var 0))) (.neg (.mul (.const 0) (.add (.var 1) (.neg (.var 1))))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring,
   RE.eqv [G.re, G.im]
     (e1 := (.const 0))
-    (e2 := (.add (.mul (.const (invSucc 1)) (.add (.var 1) (.neg (.var 1)))) (.mul (.const 0) (.add (.var 0) (.var 0))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring⟩
+    (e2 := (.add (.mul (.const (invSucc 1)) (.add (.var 1) (.neg (.var 1)))) (.mul (.const 0) (.add (.var 0) (.var 0))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring⟩
 theorem bc_fE (G X : Cx) : Eqv (ofR G.re * X) (ofR (R.ofQ (invSucc 1)) * (G * X + conj G * X)) :=
   ⟨RE.eqv [G.re, G.im, X.re, X.im]
     (e1 := (.add (.mul (.var 0) (.var 2)) (.neg (.mul (.const 0) (.var 3)))))
-    (e2 := (.add (.mul (.const (invSucc 1)) (.add (.add (.mul (.var 0) (.var 2)) (.neg (.mul (.var 1) (.var 3)))) (.add (.mul (.var 0) (.var 2)) (.neg (.mul (.neg (.var 1)) (.var 3)))))) (.neg (.mul (.const 0) (.add (.add (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2))) (.add (.mul (.var 0) (.var 3)) (.mul (.neg (.var 1)) (.var 2)))))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring,
+    (e2 := (.add (.mul (.const (invSucc 1)) (.add (.add (.mul (.var 0) (.var 2)) (.neg (.mul (.var 1) (.var 3)))) (.add (.mul (.var 0) (.var 2)) (.neg (.mul (.neg (.var 1)) (.var 3)))))) (.neg (.mul (.const 0) (.add (.add (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2))) (.add (.mul (.var 0) (.var 3)) (.mul (.neg (.var 1)) (.var 2)))))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring,
   RE.eqv [G.re, G.im, X.re, X.im]
     (e1 := (.add (.mul (.var 0) (.var 3)) (.mul (.const 0) (.var 2))))
-    (e2 := (.add (.mul (.const (invSucc 1)) (.add (.add (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2))) (.add (.mul (.var 0) (.var 3)) (.mul (.neg (.var 1)) (.var 2))))) (.mul (.const 0) (.add (.add (.mul (.var 0) (.var 2)) (.neg (.mul (.var 1) (.var 3)))) (.add (.mul (.var 0) (.var 2)) (.neg (.mul (.neg (.var 1)) (.var 3)))))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring⟩
+    (e2 := (.add (.mul (.const (invSucc 1)) (.add (.add (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2))) (.add (.mul (.var 0) (.var 3)) (.mul (.neg (.var 1)) (.var 2))))) (.mul (.const 0) (.add (.add (.mul (.var 0) (.var 2)) (.neg (.mul (.var 1) (.var 3)))) (.add (.mul (.var 0) (.var 2)) (.neg (.mul (.neg (.var 1)) (.var 3)))))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring⟩
 theorem bc_X (L F : R) (s E : Cx) : Eqv (ofR (L + -F) * (ofR (R.ofQ 1) + s * E)) ((ofR L + s * (ofR L * E)) + -(ofR F + s * (ofR F * E))) :=
   ⟨RE.eqv [L, F, s.re, s.im, E.re, E.im]
     (e1 := (.add (.mul (.add (.var 0) (.neg (.var 1))) (.add (.const 1) (.add (.mul (.var 2) (.var 4)) (.neg (.mul (.var 3) (.var 5)))))) (.neg (.mul (.const 0) (.add (.const 0) (.add (.mul (.var 2) (.var 5)) (.mul (.var 3) (.var 4))))))))
@@ -71,17 +72,17 @@ theorem bc_conj0 : Eqv (conj (ofR (R.ofQ 0))) (ofR (R.ofQ 0)) :=
 theorem bc_h0 : Eqv (ofR (R.ofQ (invSucc 1)) * (ofR (R.ofQ 0) + ofR (R.ofQ 0))) (ofR (R.ofQ 0)) :=
   ⟨RE.eqv []
     (e1 := (.add (.mul (.const (invSucc 1)) (.add (.const 0) (.const 0))) (.neg (.mul (.const 0) (.add (.const 0) (.const 0))))))
-    (e2 := (.const 0)) fun v => by first | qr2 | qrh2 | (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring),
+    (e2 := (.const 0)) fun v => by first | qr2 | qrh2 | (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)),
   RE.eqv []
     (e1 := (.add (.mul (.const (invSucc 1)) (.add (.const 0) (.const 0))) (.mul (.const 0) (.add (.const 0) (.const 0)))))
-    (e2 := (.const 0)) fun v => by first | qr2 | qrh2 | (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)⟩
+    (e2 := (.const 0)) fun v => by first | qr2 | qrh2 | (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))⟩
 theorem bc_h1 (Y : Cx) : Eqv (ofR (R.ofQ (invSucc 1)) * (Y + ofR (R.ofQ 0))) (ofR (R.ofQ (invSucc 1)) * Y) :=
   ⟨RE.eqv [Y.re, Y.im]
     (e1 := (.add (.mul (.const (invSucc 1)) (.add (.var 0) (.const 0))) (.neg (.mul (.const 0) (.add (.var 1) (.const 0))))))
-    (e2 := (.add (.mul (.const (invSucc 1)) (.var 0)) (.neg (.mul (.const 0) (.var 1))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring,
+    (e2 := (.add (.mul (.const (invSucc 1)) (.var 0)) (.neg (.mul (.const 0) (.var 1))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring,
   RE.eqv [Y.re, Y.im]
     (e1 := (.add (.mul (.const (invSucc 1)) (.add (.var 1) (.const 0))) (.mul (.const 0) (.add (.var 0) (.const 0)))))
-    (e2 := (.add (.mul (.const (invSucc 1)) (.var 1)) (.mul (.const 0) (.var 0)))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring⟩
+    (e2 := (.add (.mul (.const (invSucc 1)) (.var 1)) (.mul (.const 0) (.var 0)))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring⟩
 theorem bc_lin (A B C D : Cx) : Eqv ((A + B) + -(C + D)) ((A + B) + -(C + D)) :=
   ⟨RE.eqv [A.re, A.im, B.re, B.im, C.re, C.im, D.re, D.im]
     (e1 := (.add (.add (.var 0) (.var 2)) (.neg (.add (.var 4) (.var 6)))))
@@ -130,7 +131,7 @@ theorem bc_fin_re (lam : R) (s c : Cx) (M : Nat) :
       (R.ofQ (mq M) * (lam + -(R.ofQ (invSucc 1) * (s * c).re))) :=
   RE.eqv [lam, s.re, s.im, c.re, c.im]
     (e1 := (.add (.add (.add (.mul (.var 0) (.const (mq M))) (.neg (.mul (.const 0) (.const 0)))) (.add (.mul (.var 1) (.add (.mul (.var 0) (.const 0)) (.neg (.mul (.const 0) (.const 0))))) (.neg (.mul (.var 2) (.add (.mul (.var 0) (.const 0)) (.mul (.const 0) (.const 0))))))) (.neg (.add (.const 0) (.add (.mul (.var 1) (.add (.mul (.const (invSucc 1)) (.add (.mul (.const (mq M)) (.var 3)) (.neg (.mul (.const 0) (.var 4))))) (.neg (.mul (.const 0) (.add (.mul (.const (mq M)) (.var 4)) (.mul (.const 0) (.var 3))))))) (.neg (.mul (.var 2) (.add (.mul (.const (invSucc 1)) (.add (.mul (.const (mq M)) (.var 4)) (.mul (.const 0) (.var 3)))) (.mul (.const 0) (.add (.mul (.const (mq M)) (.var 3)) (.neg (.mul (.const 0) (.var 4)))))))))))))
-    (e2 := (.mul (.const (mq M)) (.add (.var 0) (.neg (.mul (.const (invSucc 1)) (.add (.mul (.var 1) (.var 3)) (.neg (.mul (.var 2) (.var 4))))))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, mq, ofInt, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    (e2 := (.mul (.const (mq M)) (.add (.var 0) (.neg (.mul (.const (invSucc 1)) (.add (.mul (.var 1) (.var 3)) (.neg (.mul (.var 2) (.var 4))))))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, mq, ofInt, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-- The sample `g(R₀ ω^j)` of `g(u) = Σ_{k≤K} a_k uᵏ`. -/
 abbrev bcG (a : Nat → Cx) (K m : Nat) (R0 : R) (j : Nat) : Cx :=
@@ -243,7 +244,7 @@ theorem bc_sumGE {l : Nat} (hl1 : 1 ≤ l) (hlK : l ≤ K) (hK : 2 * K < 2 ^ m) 
   have e2 : l + (2 ^ m - l) = 2 ^ m := by omega
   show Eqv (bcc a R0 l * esum (fun j => pow (ωm m) ((l + (2 ^ m - l)) * j)) (2 ^ m)) _
   rw [e2]
-  exact eqv_trans (mul_respects (eqv_refl _) (dft_full (dvd_refl _))) (mul_comm _ _)
+  exact eqv_trans (mul_respects (eqv_refl _) (dft_full (Nat.dvd_refl _))) (mul_comm _ _)
 
 /-- `Σ_j conj g(u_j) ω^{−jl} = 0`. -/
 theorem bc_sumcGE {l : Nat} (hl1 : 1 ≤ l) (hlK : l ≤ K) (hK : 2 * K < 2 ^ m) :
@@ -254,7 +255,7 @@ theorem bc_sumcGE {l : Nat} (hl1 : 1 ≤ l) (hlK : l ≤ K) (hK : 2 * K < 2 ^ m)
       (eqv_trans (eqv_symm (esum_mul_right _ _ _)) (esum_respects' (fun k _ => ?_)))
     refine eqv_trans (mul_respects (eqv_trans (ru_conjmul _ _) (mul_respects (eqv_refl _) (conj_ωpow m _)))
       (eqv_refl _)) (eqv_trans (bc_assoc2 _ _ _) (mul_respects (eqv_refl _) (eqv_trans (eqv_symm (pow_addN _ _ _)) ?_)))
-    rw [show k * j * (2 ^ m - 1) + (2 ^ m - l) * j = (k * (2 ^ m - 1) + (2 ^ m - l)) * j by ring]
+    rw [show k * j * (2 ^ m - 1) + (2 ^ m - l) * j = (k * (2 ^ m - 1) + (2 ^ m - l)) * j by iring]
     exact eqv_refl _
   refine eqv_trans (esum_respects' e1) (eqv_trans (bc_sum_swap
     (fun k j => pow (ωm m) ((k * (2 ^ m - 1) + (2 ^ m - l)) * j)) (fun k => conj (bcc a R0 k)) _) ?_)
@@ -279,7 +280,7 @@ theorem bc_sumfE {l : Nat} (hl1 : 1 ≤ l) (hlK : l ≤ K) (hK : 2 * K < 2 ^ m) 
 theorem nonneg_of_mq_mul {N : Nat} {x : R} (h : R.Le (R.ofQ 0) (R.ofQ (mq (N + 1)) * x)) : R.Le (R.ofQ 0) x :=
   R.le_of_le_of_eqv (R.mul_nonneg (R.ofQ_le (invSucc_nonneg N)) h)
     (RE.eqv [x] (e1 := .mul (.const (invSucc N)) (.mul (.const (mq (N + 1))) (.var 0))) (e2 := .var 0) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring)
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; first | iring | (push_cast; iring))
 
 /-- **One direction**: `½ Re(s a_l R₀^l) ≤ λ` when `|Re(s ω^t)| ≤ 1`. -/
 theorem bc_dir {l : Nat} {lam : R} (ha0 : Eqv (a 0) (ofR (R.ofQ 0))) (hl1 : 1 ≤ l) (hlK : l ≤ K)
@@ -317,7 +318,7 @@ theorem bc_dir {l : Nat} {lam : R} (ha0 : Eqv (a 0) (ofR (R.ofQ 0))) (hl1 : 1 �
 theorem two_half_le {x lam : R} (h : R.Le (R.ofQ (invSucc 1) * x) lam) : R.Le x (R.ofQ 2 * lam) :=
   R.le_of_eqv_of_le (RE.eqv [x] (e1 := .var 0) (e2 := .mul (.const 2) (.mul (.const (invSucc 1)) (.var 0)))
     fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc,
-      show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring)
+      show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
     (R.mul_le_mul_left' (R.ofQ_le (by unfold Q.Le; decide)) h)
 
 /-- **The Borel–Carathéodory coefficient bound**: `Re g ≤ λ` at the `2^m` samples gives `‖a_l R₀^l‖ ≤ 4λ`. -/
@@ -349,7 +350,7 @@ theorem bc_coef {l : Nat} {lam : R} (ha0 : Eqv (a 0) (ofR (R.ofQ 0))) (hl1 : 1 �
   exact R.le_trans (R.add_le_add hre him) (R.le_of_eqv (RE.eqv [lam] (e1 := .add (.mul (.const 2) (.var 0))
     (.mul (.const 2) (.var 0))) (e2 := .mul (.const (mq 4)) (.var 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring))
+        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
 
 end
 

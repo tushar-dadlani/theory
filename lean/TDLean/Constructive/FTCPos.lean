@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.ExpUC
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -27,7 +28,7 @@ theorem pt_ge {a b lo : Q} {N i : Nat} (ha : Q.Le lo a) (hb : Q.Le lo b) (hi : i
       show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
       show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
     have := Int.ofNat_le.2 hi
-    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one] at this ⊢
+    simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one] at this ⊢
     omega
   have h1s := le_sub_of_add_le hs1
   have e : Q.Eqv (R.pt a b N i) ((1 - ofInt (i : Int) * invSucc N) * a +
@@ -35,13 +36,13 @@ theorem pt_ge {a b lo : Q} {N i : Nat} (ha : Q.Le lo a) (hb : Q.Le lo b) (hi : i
     unfold R.pt R.step Q.Eqv
     simp only [add_num, add_den, sub_def, neg_num, neg_den, mul_num, mul_den, ofInt, invSucc,
       show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
   generalize ofInt (i : Int) * invSucc N = s at hs0 h1s e
   refine Q.le_of_le_of_eqv (Q.le_of_eqv_of_le ?_ (Q.add_le_add (Q.mul_le_mul_left' h1s ha)
     (Q.mul_le_mul_left' hs0 hb))) (Q.eqv_symm e)
   unfold Q.Eqv; simp only [add_num, add_den, sub_def, neg_num, neg_den, mul_num, mul_den,
     show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-  ring
+  iring
 
 /-- **The fundamental theorem of calculus on `x ≥ 1/(c+1)`**: if `F' = f` there (`F` respecting
   equality, `M ≥ 1`), then for rationals `a, b ≥ 1/(c+1)` in `[−M, M]`, `F(b) − F(a)` is an
@@ -145,7 +146,7 @@ theorem R.invC_lip (c : Nat) (y y' : R) :
       (Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le (S := 4 * ((c + 1) * (c + 1)))
         (p := m) (m := j) (by omega)))))
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
 
 /-- `1/x` (clamped) is uniformly continuous on any `[−M, M]`, with modulus `(c+1)²(k+1)`. -/
 theorem R.invC_ucOn (c M : Nat) : R.UCOn (R.invC c) M (fun k => (c + 1) * (c + 1) * (k + 1)) := by
@@ -187,7 +188,7 @@ theorem R.HasDerivOnR.ucOn {F G : R → R} {M B : Nat} {ω : Nat → Nat}
     RE.eqv [x, y] (e1 := .add (.var 0) (.add (.var 1) (.neg (.var 0)))) (e2 := .var 1)
       fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul]; ring
+        Int.natCast_mul]; iring
   have D' := R.le_of_eqv_of_le (R.abs_respects (R.add_respects (R.add_respects
     (hFe _ _ (R.eqv_symm ey)) (R.eqv_refl _)) (R.eqv_refl _))) D
   -- `F x − F y = −(D + G x · h)`
@@ -198,7 +199,7 @@ theorem R.HasDerivOnR.ucOn {F G : R → R} {M B : Nat} {ω : Nat → Nat}
       fun v => by
       simp only [RE.ev]
       refine Q.eqv_trans (Q.abs_sub_comm' _ _) (Q.abs_respects ?_)
-      unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+      unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
   refine R.le_of_eqv_of_le eE (R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add D'
     (R.abs_mul_le_of (ofInt_nonneg _) (hG x hx))) ?_))
   -- `(1 + B) |h| ≤ (B + 1)/(ω' k + 1) ≤ 1/(k+1)`
@@ -208,7 +209,7 @@ theorem R.HasDerivOnR.ucOn {F G : R → R} {M B : Nat} {ω : Nat → Nat}
       (.mul (.const (mq B)) (.abs (.var 0)))) (e2 := .mul (.const (mq (B + 1))) (.abs (.var 0)))
       fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
   refine R.le_of_eqv_of_le e2 (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) hs) ?_)
   refine R.le_of_eqv_of_le (RE.eqv [] (e1 := .mul (.const (mq (B + 1)))
     (.const (invSucc (ω 0 + (B + 1) * (k + 1)))))

@@ -8,6 +8,7 @@
 -/
 import TDLean.Constructive.CxGamLow
 import TDLean.Constructive.CxGammaLeft
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -55,7 +56,7 @@ abbrev KG (j S : Nat) : Nat :=
   (E1 ^ (2 * gK2 j (S + Z0)) - 1) * ((S + Z0) ^ Z0 * (S + Z0) ^ Z0 + 1) + (S + Z0) ^ Z0 * (S + Z0) ^ Z0
 
 theorem kg_arith (c P : Nat) : Q.Le (invSucc (c * (P + 1) + P) * mq (P + 1)) (invSucc c) :=
-  Q.le_of_eqv (by unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)
+  Q.le_of_eqv (by unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)
 
 theorem norm_shN_ge {w : Cx} (h0 : R.Le (R.ofQ 0) w.re) (N : Nat) :
     R.Le (R.ofQ (mq N)) (norm (shN N w)) :=

@@ -26,6 +26,7 @@ import TDLean.Constructive.CxZetaBelow
 import TDLean.Constructive.CxKnDesc
 import TDLean.Constructive.CxFTA
 import TDLean.Constructive.CxRDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -55,7 +56,7 @@ theorem lnAbs_ucOn (c M : Nat) {q ρ : Q} (hq : Q.Le (Q.abs q) (mq M)) (hρ0 : Q
       refine R.le_of_eqv_of_le (R.abs_of_nonneg h0) (R.le_trans (R.add_le_add (R.le_trans (R.abs_add_le _ _)
         (R.add_le_add hx (R.le_of_eqv_of_le (R.abs_neg_eqv _) (R.abs_ofQ_le hq)))) (R.ofQ_le hρ1)) (R.le_of_eqv ?_))
       exact RE.eqv [] (e1 := .add (.add (.const (mq M)) (.const (mq M))) (.const 1)) (e2 := .const (mq (2 * M + 1)))
-        fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, q1n, q1d]; push_cast; ring)
+        fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, q1n, q1d]; push_cast; iring)
 
 theorem sumAbs_ucOn (c M : Nat) {ρ : Q} (hρ0 : Q.Le 0 ρ) (hρ1 : Q.Le ρ 1) :
     ∀ qs : List Q, (∀ q, q ∈ qs → Q.Le (Q.abs q) (mq M)) → ∃ ω, R.UCOn (sumAbs c ρ qs) M ω
@@ -86,7 +87,7 @@ theorem int_sumAbs_ge {c M : Nat} {ρ a b : Q} (hab : Q.Le a b) (ha : Q.Le (Q.ab
     refine R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (mq (2 * (qs.length + 1)))))
       (e2 := .add (.const (-2)) (.neg (.const (mq (2 * qs.length))))) fun v => ?_)
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mq, ofInt,
-      show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+      show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
 
 /-! ## Separation from the roots by a lower bound -/
 
@@ -132,10 +133,10 @@ theorem kp_bounds {G P : Cx} {ε cg : R} (hG : R.Le (norm (G + -P)) ε) (hGl : R
   · refine R.le_trans (normSq_le_norm_sq P) (R.le_trans (rmul_le2 hP2 hP2 (R.add_nn hnG hnG) (norm_nonneg P)) ?_)
     refine R.le_trans (R.le_of_eqv (RE.eqv [norm G] (e1 := .mul (.add (.var 0) (.var 0)) (.add (.var 0) (.var 0)))
       (e2 := .mul (.const (mq 4)) (.mul (.var 0) (.var 0))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring)) ?_
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring)) ?_
     refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (by decide)) (norm_sq_le_two G)) (R.le_of_eqv ?_)
     exact RE.eqv [normSq G] (e1 := .mul (.const (mq 4)) (.mul (.const (mq 2)) (.var 0))) (e2 := .mul (.const (mq 8)) (.var 0))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
   · have h3 : R.Le (cg + -ε) (norm P) := R.le_trans (R.add_le_add hGl (R.le_refl _)) (R.le_of_le_of_eqv
       (R.add_le_add h2 (R.le_refl _)) (RE.eqv [norm P, ε] (e1 := .add (.add (.var 0) (.var 1)) (.neg (.var 1)))
         (e2 := .var 0) fun v => by qringc))
@@ -144,7 +145,7 @@ theorem kp_bounds {G P : Cx} {ε cg : R} (hG : R.Le (norm (G + -P)) ε) (hGl : R
     have h4 := R.le_trans (rmul_le2 h3 h3 (norm_nonneg P) h30) (norm_sq_le_two P)
     refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) h4) (R.le_of_eqv ?_)
     exact RE.eqv [normSq P] (e1 := .mul (.const (invSucc 1)) (.mul (.const (mq 2)) (.var 0))) (e2 := .var 0)
-      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
 
 /-- **Separation**: a lower bound `m ≤ |p(u)|²` and `|u − b|² ≤ W` for every root give `ρ² ≤ |u − a|²` for every root
   `a`, once `ρ² W^n ≤ m`. -/
@@ -190,7 +191,7 @@ theorem sq_add_le (A B : R) : R.Le ((A + B) * (A + B)) (R.ofQ (mq 2) * (A * A) +
     (R.le_trans (R.add_le_add (R.le_refl _) (R.mul_self_nonneg (A + -B))) (R.le_of_eqv (RE.eqv [A, B]
       (e1 := .add (.mul (.add (.var 0) (.var 1)) (.add (.var 0) (.var 1))) (.mul (.add (.var 0) (.neg (.var 1))) (.add (.var 0) (.neg (.var 1)))))
       (e2 := .add (.mul (.const (mq 2)) (.mul (.var 0) (.var 0))) (.mul (.const (mq 2)) (.mul (.var 1) (.var 1))))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt]; push_cast; ring)))
+      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt]; push_cast; iring)))
 
 /-- **A near factor dominates its log-integrand**: with `Y = |σ − q_a| + ρ'`, `q_a` the reading of `x₀ + Re a`,
   `Y² ≤ 4|u − a|²` once `ρ² ≤ |u − a|²`, `1/(N+1) ≤ ρ'` and `2ρ' ≤ ρ`. -/
@@ -221,7 +222,7 @@ theorem Ysq_le {x0 y σ ρ ρ' : Q} {N : Nat} {a : Cx} (hρ0 : Q.Le 0 ρ) (hρ'0
     (R.le_of_eqv ?_)
   exact RE.eqv [normSq (mpt x0 y σ + -a)] (e1 := .add (.mul (.const (mq 2)) (.var 0)) (.mul (.const (mq 2)) (.var 0)))
     (e2 := .mul (.const (mq 4)) (.var 0)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 /-! ## The product of the near factors, through `exp` -/
 
@@ -333,7 +334,7 @@ theorem near_pt {G : Cx} {p roots near : List Cx} {κ ε x0 y σ ρ ρ' : Q} {cg
   have h5 : R.Le (normSq (ofR (R.ofQ κ) * peval p (mpt x0 y σ)) * R.ofQ (invSucc 7)) (normSq G) :=
     R.le_trans (R.mul_le_mul_nonneg ha8 (R.ofQ_le (invSucc_nonneg 7))) (R.le_of_eqv (RE.eqv [normSq G]
       (e1 := .mul (.mul (.const (mq 8)) (.var 0)) (.const (invSucc 7))) (e2 := .var 0) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring))
   have c4 : R.Le (ρB * ((R.ofQ κ * R.ofQ κ * normSq (peval p (mpt x0 y σ))) * R.ofQ (invSucc 7))) (ρB * normSq G) :=
     R.mul_le_mul_left' hρB0 (R.le_of_eqv_of_le (R.mul_respects (R.eqv_symm eP) (R.eqv_refl _)) h5)
   have c5 : R.Le (ρB * normSq G) (R.exp k' * normSq G) := R.mul_le_mul_nonneg hk' (normSq_nn G)
@@ -343,7 +344,7 @@ theorem near_pt {G : Cx} {p roots near : List Cx} {κ ε x0 y σ ρ ρ' : Q} {cg
   have eL : R.Eqv (R.logC (c2i cg) (normSq G)) (R.log (normSq G) hpbG) := R.log_respects _ _ (R.clamp_eqv (normSq_low hGl))
   refine R.le_of_eqv_of_le (RE.eqv [S, k, k'] (e1 := .add (.var 0) (.mul (.const qhalf) (.add (.var 1) (.neg (.var 2)))))
     (e2 := .mul (.const qhalf) (.add (.add (.add (.var 0) (.var 0)) (.var 1)) (.neg (.var 2)))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring)
+      simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring)
     (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (by unfold qhalf Q.Le; decide)) lg) (R.le_of_eqv (R.mul_respects (R.eqv_refl _)
       (R.eqv_symm eL))))
 

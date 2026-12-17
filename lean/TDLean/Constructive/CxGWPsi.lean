@@ -11,6 +11,7 @@
   The W892/W894 statements for `tfW`, made generic. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSpecClosed1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -50,7 +51,7 @@ theorem gws_tpb (A : AdmW) : TPB (gwsF A) (12 * A.CH) 0 := by
     (e1 := .const _) (e2 := .mul (.mul (.const _) (.const _)) (.const _)) fun v => by simp only [RE.ev]; exact Q.eqv_refl _)))
   generalize A.CH = c
   unfold Q.Le; simp only [mul_num, mul_den, invSucc, mq, ofInt]
-  apply le_of_sub_eq_nat (4 * c * (m + 1) * (m + 1) * (n + 1) * (n + 1)); push_cast; ring
+  apply le_of_sub_eq_nat (4 * c * (m + 1) * (m + 1) * (n + 1) * (n + 1)); push_cast; iring
 
 /-- `Σ_k (gwsF A) k t = (adW A)(rE t)·Σ_k wsT t k`. -/
 theorem gws_sum (A : AdmW) (t : R) : Eqv (tsumF (gwsF A) (gws_tpb A) t) ((adW A) (rE t) * dLim (wsT t) (ws_db t)) :=

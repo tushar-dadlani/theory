@@ -12,6 +12,7 @@
   model errors, as needed for `ζ′/ζ`. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXiHole
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -93,7 +94,7 @@ theorem cauchy_deriv {r α β : Q} (hr : Q.Le r (invSucc (4 * m + 3))) (hr0 : Q.
   have hb : R.Le (norm (z + -z0)) (R.ofQ r) :=
     R.le_trans hz (R.ofQ_le (Q.le_trans (Q.le_trans (Q.le_of_eqv (show Q.Eqv r1 (r1 + 0) by
       unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl];
-        push_cast; ring)) (Q.add_le_add (Q.le_refl _) (invSucc_nonneg j))) hj))
+        push_cast; iring)) (Q.add_le_add (Q.le_refl _) (invSucc_nonneg j))) hj))
   have hDB : DB z0 m z := R.le_trans hb (R.le_trans (R.ofQ_le hr) (R.ofQ_le (by
     unfold Q.Le mq ofInt rho invSucc; simp only [mul_num, mul_den]; push_cast; omega)))
   refine R.le_of_le_add_small (c := 1) fun k => ?_

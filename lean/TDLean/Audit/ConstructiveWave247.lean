@@ -19,7 +19,7 @@ import TDLean.Constructive.CxNTUncond
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.nyT
 
-/-- info: 'TDLean.Constructive.Cx.tp_eqv' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.tp_eqv' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tp_eqv
 
@@ -71,7 +71,7 @@ import TDLean.Constructive.CxNTUncond
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.x1_lt_x2
 
-/-- info: 'TDLean.Constructive.Cx.x12_eqv' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.x12_eqv' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.x12_eqv
 
@@ -95,19 +95,19 @@ import TDLean.Constructive.CxNTUncond
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.xc_ha
 
-/-- info: 'TDLean.Constructive.Cx.neg_neg_q' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.neg_neg_q' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.neg_neg_q
 
-/-- info: 'TDLean.Constructive.Cx.neg_sum_q' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.neg_sum_q' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.neg_sum_q
 
-/-- info: 'TDLean.Constructive.Cx.negsum_q' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.negsum_q' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.negsum_q
 
-/-- info: 'TDLean.Constructive.Cx.y_sum0' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.y_sum0' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.y_sum0
 

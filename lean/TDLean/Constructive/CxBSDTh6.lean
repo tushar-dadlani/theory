@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSDTh5
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -54,7 +55,7 @@ theorem latZ_sum : Eqv (bzs (latZ y) (zd_latZ hy)) (ofR (R.ofQ 0)) := by
   have e : Eqv (latZ y (Int.negSucc m)) (-latZ y (m : Int)) := by
     refine eqv_trans (mul_respects (eqv_refl _) (gq_congr y (show 2 * ((2 * Int.negSucc m + 1) * (2 * Int.negSucc m + 1))
       = 2 * ((2 * (m : Int) + 1) * (2 * (m : Int) + 1)) by
-        rw [show 2 * Int.negSucc m + 1 = -(2 * (m : Int) + 1) by omega]; ring))) ?_
+        rw [show 2 * Int.negSucc m + 1 = -(2 * (m : Int) + 1) by omega]; iring))) ?_
     refine eqv_trans (mul_respects (show Eqv (ofZ (bsgn (Int.negSucc m))) (ofZ (-bsgn (m : Int))) by
       rw [show bsgn (Int.negSucc m) = -bsgn (m : Int) by simp only [bsgn]; omega]; exact eqv_refl _) (eqv_refl _)) ?_
     exact eqv_trans (mul_respects (ofZ_negE _) (eqv_refl _)) (CE.eqv [ofZ (bsgn (m : Int)), gq y _]
@@ -65,8 +66,8 @@ include hy in
 theorem latW_sum : Eqv (bzs (latW y) (zd_latW hy)) (ofR (R.ofQ 0)) := by
   refine bzs_odd _ fun n => ?_
   refine eqv_trans (mul_respects (show Eqv (ofZ (2 * -n * bsgn (-n))) (ofZ (-(2 * n * bsgn n))) by
-    rw [show 2 * -n * bsgn (-n) = -(2 * n * bsgn n) by rw [bsg_neg]; ring]; exact eqv_refl _)
-    (gq_congr y (show 8 * (-n * -n) = 8 * (n * n) by ring))) ?_
+    rw [show 2 * -n * bsgn (-n) = -(2 * n * bsgn n) by rw [bsg_neg]; iring]; exact eqv_refl _)
+    (gq_congr y (show 8 * (-n * -n) = 8 * (n * n) by iring))) ?_
   exact eqv_trans (mul_respects (ofZ_negE _) (eqv_refl _)) (CE.eqv [ofZ (2 * n * bsgn n), gq y (8 * (n * n))]
     (e1 := .mul (.neg (.var 0)) (.var 1)) (e2 := .neg (.mul (.var 0) (.var 1))) (fun v => by cering) (fun v => by cering))
 
@@ -77,7 +78,7 @@ theorem lat_even (n : Int) :
       (latA y n * bzs (latS y) (zd_latS hy)) := by
   have zR := zd_add (zd_cmul (latA y n) (zd_latS hy)) (zd_neg (zd_cmul (latW y n) (zd_latZ hy)))
   have e : ∀ c, Eqv (latSh y (c + -n) (2 * n)) (latA y n * latS y c + -(latW y n * latZ y c)) := fun c =>
-    bl2 y (by rw [bsg_add, bsg_neg]; ring) (by ring)
+    bl2 y (by rw [bsg_add, bsg_neg]; iring) (by iring)
   have h' := zd_of_eqv zR e
   have sh := bzs_shift (pd_col (lat_shear hy) (2 * n)) (-n) h'
   refine eqv_trans (eqv_symm sh) (eqv_trans (bzs_congr h' zR e) ?_)
@@ -96,7 +97,7 @@ theorem lat_odd (n : Int) :
       (latS y n * bzs (latA y) (zd_latA hy)) := by
   have zR := zd_add (zd_cmul (latS y n) (zd_latA hy)) (zd_neg (zd_cmul (latZ y n) (zd_latW hy)))
   have e : ∀ c, Eqv (latSh y (c + -(n + 1)) (2 * n + 1)) (latS y n * latA y c + -(latZ y n * latW y c)) := fun c =>
-    bl2 y (by rw [bsg_add, bsg_neg, bsg_add n 1, bsgn_one]; ring) (by ring)
+    bl2 y (by rw [bsg_add, bsg_neg, bsg_add n 1, bsgn_one]; iring) (by iring)
   have h' := zd_of_eqv zR e
   have sh := bzs_shift (pd_col (lat_shear hy) (2 * n + 1)) (-(n + 1)) h'
   refine eqv_trans (eqv_symm sh) (eqv_trans (bzs_congr h' zR e) ?_)

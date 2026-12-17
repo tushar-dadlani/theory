@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.CxZFReg
 import TDLean.Constructive.CxPsi1C
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -42,7 +43,7 @@ theorem zmT_spec (T : Nat) : Q.Le (mq 10 * rho (zmT T)) (zdT T) := by
   generalize zdT T = d at h1 ⊢
   have h := Int.mul_le_mul_of_nonneg_right h1 (Int.natCast_nonneg d.den)
   unfold Q.Le; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast
-  ring_nf at h ⊢
+  iring_nf at h ⊢
   omega
 
 /-! ### The contour rectangle -/
@@ -87,7 +88,7 @@ theorem clampZ_in (T : Nat) (s : Cx) : ZRg (T + 3) (clampZ T s) := by
   exact R.abs_le_of_both (R.clampQ_hi (Q.le_of_lt (neg_lt_mq (T + 2))) s.im)
     (R.le_trans (R.neg_le_neg (R.clampQ_lo _ _ s.im)) (R.le_of_eqv (RE.eqv []
       (e1 := .neg (.const (-mq (T + 3)))) (e2 := .const (mq (T + 3))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))
 
 theorem clampZ_respects (T : Nat) {a b : Cx} (h : Eqv a b) : Eqv (clampZ T a) (clampZ T b) :=
   ⟨R.clampQ_respects _ _ h.1, R.clampQ_respects _ _ h.2⟩
@@ -111,10 +112,10 @@ theorem zcR_in {T j : Nat} {s : Cx} (hs : (zcR T j).In s) : ZRg (T + 3) s := by
   · have h := Q.mul_le_mul (invSucc_nonneg 1) (invSucc_le_one 1) (zδ_nonneg (T + 3)) (Q.le_refl (zdT T))
     refine Q.add_le_add (Q.le_refl 1) (zqneg_le (Q.le_trans h (Q.le_of_eqv ?_)))
     unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-    push_cast; ring
+    push_cast; iring
   · exact R.le_trans (R.abs_le_of_both hs.2.2 (R.le_trans (R.neg_le_neg hs.2.1) (R.le_of_eqv (RE.eqv []
       (e1 := .neg (.const (-mq (T + 2)))) (e2 := .const (mq (T + 2))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring))))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring))))
       (R.ofQ_le (ofInt_le (Int.ofNat_le.2 (by omega))))
 
 /-! ### The cover -/
@@ -149,7 +150,7 @@ theorem zcover (T j : Nat) {s : Cx} (hs : (zcR T j).In s) :
   have him : R.Le (R.abs s.im) (R.ofQ (mq (T + 2))) :=
     R.abs_le_of_both hs.2.2 (R.le_trans (R.neg_le_neg hs.2.1) (R.le_of_eqv (RE.eqv []
       (e1 := .neg (.const (-mq (T + 2)))) (e2 := .const (mq (T + 2))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))
   refine ⟨fun z hb => ⟨⟨cover_lo _ s.re z.re (zdT T) _ _ hs.1.1 (cover_re hm) ea hb.1, ?_⟩,
     R.le_trans (tri3' z.im s.im _) (R.le_trans (R.add_le_add (R.add_le_add hb.2 eb) him)
       (cover_im hm (zdT_le_one T)))⟩, ?_⟩

@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxMuSeries
 import TDLean.Constructive.CxGammaHolo
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,7 +33,7 @@ theorem zeta_lower_mu {j : Nat} {s : Cx} (hs : ZHalf j s) :
     (R.le_trans (R.mul_le_mul_ofQ (invSucc_nonneg _) h1) (R.le_of_eqv ?_))
   refine RE.eqv [norm (zeta j s hs)] (e1 := .mul (.const (invSucc (2 * (j + 2) + 2 - 1)))
     (.mul (.var 0) (.const (mq (2 * (j + 2) + 2))))) (e2 := .var 0) fun v => ?_
-  simp only [RE.ev]; rw [← hk]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+  simp only [RE.ev]; rw [← hk]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
 
 /-- **The rate of `ζ` on `Re s ≥ 1 + 1/(j+1)`**: `2(j+2) + 1` (`Cx.zeta_lower_mu`). Until W656 it was the Euler-product
   rate `zKe j = 2·3^{(4j+4)^{j+1}+1} + 1` (`Cx.zeta_lower_euler`); `zK 7` drops from `2·3^{2^{40}+1}+1` to `19`. -/

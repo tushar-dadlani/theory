@@ -24,6 +24,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxClassLimit6
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -114,7 +115,7 @@ theorem hYt (P : Nat) {t : R} (ht : R.Le t (R.ofQ 0)) :
       (e2 := .add (.neg (.var 0)) (.neg (.var 0))) fun v => by qring)) ?_
     refine R.eqv_trans (R.exp_add _ _) (R.eqv_trans (R.mul_respects (R.exp_neg_lnat P) (R.exp_neg_lnat P)) ?_)
     exact RE.eqv [] (e1 := .mul (.const (invSucc P)) (.const (invSucc P))) (e2 := .const (invSucc (P * P + 2 * P)))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+      fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
   refine R.le_trans (R.le_of_eqv (R.eqv_symm e)) (R.exp_mono ?_)
   refine R.le_trans (R.le_of_eqv (RE.eqv [R.lnat P] (e1 := .neg (.add (.var 0) (.var 0)))
     (e2 := .add (.const 0) (.neg (.add (.var 0) (.var 0)))) fun v => by qringc)) (R.add_le_add ?_ (R.le_refl _))

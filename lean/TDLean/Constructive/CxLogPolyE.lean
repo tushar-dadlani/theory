@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBlPoisson
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -66,7 +67,7 @@ theorem lS_DB {B : Nat} (hB : 2 ≤ B) {z : Cx} (hz : DBall B z) : ∀ K, R.Le (
         (norm_invSucc_le K) (pow_DB hz (K + 1)) (R.ofQ_le (by unfold Q.Le; decide)) (norm_nonneg _))
           (RE.eqv [] (e1 := .mul (.const 1) (.const (mq (B ^ (K + 1))))) (e2 := .const (mq (B ^ (K + 1))))
             fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-              show (1 : Q).den = 1 from rfl]; push_cast; ring)))))
+              show (1 : Q).den = 1 from rfl]; push_cast; iring)))))
       (mq_add_eqv _ _)) (pw_dbl hB (K + 1)))
 
 theorem lSd_DB {B : Nat} (hB : 2 ≤ B) {z : Cx} (hz : DBall B z) : ∀ K, R.Le (norm (lSd K z)) (R.ofQ (mq (B ^ K)))
@@ -135,7 +136,7 @@ theorem reS_le {w : Cx} {q : Q} {m : Nat} (hq : 0 < q.num) (hqm : R.Le (R.ofQ q 
   | 0 => R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (invSucc m)) (.neg (.const 0)))
       (e2 := .add (.const q) (.neg (.mul (.const 1) (.const q)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl]; ring)
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl]; iring)
   | K + 1 => by
     have ih := reS_le hq hqm hw K
     have hP0 := R.pw_nonneg (R.ofQ_le (qle_of_pos hq)) (K + 1)
@@ -150,7 +151,7 @@ theorem reS_le {w : Cx} {q : Q} {m : Nat} (hq : 0 < q.num) (hqm : R.Le (R.ofQ q 
       exact R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le (invSucc_le_one K)) hP0) (R.le_of_eqv (RE.eqv
         [R.pw (R.ofQ q) (K + 1)] (e1 := .mul (.const 1) (.var 0)) (e2 := .var 0) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring))
+            show (1 : Q).den = 1 from rfl]; push_cast; iring))
     have e1 : R.Eqv (-(lS (K + 1) w)).re ((-(lS K w)).re + (ofR (R.ofQ (invSucc K)) * pow w (K + 1)).re) :=
       RE.eqv [(lS K w).re, (ofR (R.ofQ (invSucc K)) * pow w (K + 1)).re]
         (e1 := .neg (.add (.var 0) (.neg (.var 1)))) (e2 := .add (.neg (.var 0)) (.var 1)) fun v => by qringc
@@ -208,7 +209,7 @@ theorem lPhiE_err {v : Cx} {q : Q} {m : Nat} (hq : 0 < q.num) (hqm : R.Le (R.ofQ
       R.le_of_eqv_of_le (normSq_ofR_mul z v) (R.le_trans (R.mul_le_mul_nonneg hz2 (normSq_nn _))
         (R.le_of_eqv_of_le (RE.eqv [normSq v] (e1 := .mul (.const 1) (.var 0)) (e2 := .var 0) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring) hv))
+            show (1 : Q).den = 1 from rfl]; push_cast; iring) hv))
     generalize ofR z * v = w at hw ⊢
     have e1 : R.Eqv (normSq (((-pow w K) * exp (-(lS K w))) * v))
         (R.pw (normSq w) K * (R.exp ((-(lS K w)).re + (-(lS K w)).re) * normSq v)) :=
@@ -227,11 +228,11 @@ theorem lPhiE_err {v : Cx} {q : Q} {m : Nat} (hq : 0 < q.num) (hqm : R.Le (R.ofQ
           (e1 := .add (.const 1) (.neg (.const 0))) (e2 := .const 1) fun v => by simp only [RE.ev]; decide))
       refine R.le_of_eqv_of_le (RE.eqv [(-(lS K w)).re] (e1 := .var 0)
         (e2 := .mul (.const (mq (m + 1))) (.mul (.const (invSucc m)) (.var 0))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring)
+          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring)
         (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) (R.le_trans r1 r2)) (R.le_of_eqv (RE.eqv []
           (e1 := .mul (.const (mq (m + 1))) (.const 1)) (e2 := .const (mq (m + 1))) fun v => by
             simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, show (1 : Q).num = 1 from rfl,
-              show (1 : Q).den = 1 from rfl]; push_cast; ring)))
+              show (1 : Q).den = 1 from rfl]; push_cast; iring)))
     have hE1 : R.Le (R.exp (R.ofQ (mq (m + 1)))) (R.ofQ (mq (eB (m + 1) + 1))) :=
       R.le_mq_up (R.le_trans (R.le_abs_self' _) (R.abs_le_bound _)) (Nat.le_add_right _ _)
     have hE : R.Le (R.exp ((-(lS K w)).re + (-(lS K w)).re))
@@ -248,7 +249,7 @@ theorem lPhiE_err {v : Cx} {q : Q} {m : Nat} (hq : 0 < q.num) (hqm : R.Le (R.ofQ
         (.mul (.mul (.const (mq (eB (m + 1) + 1))) (.const (mq (eB (m + 1) + 1)))) (.mul (.const q) (.const q))))
       (e2 := .mul (.const (mq (eB (m + 1) + 1) * TDLean.Constructive.qpw q (K + 1)))
         (.const (mq (eB (m + 1) + 1) * TDLean.Constructive.qpw q (K + 1)))) fun v => by
-        simp only [RE.ev, TDLean.Constructive.qpw]; unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+        simp only [RE.ev, TDLean.Constructive.qpw]; unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   have h0 : R.Le (R.abs (R.ofQ 0)) (R.ofQ (mq 1)) := R.abs_zero_le 1
   have h1 : R.Le (R.abs (R.ofQ 1)) (R.ofQ (mq 1)) := R.abs_ofQ_le (by unfold Q.Le; decide)
   have mre := R.mean_value_le hre (fun h => (hFe (mul_respects (show Eqv (ofR _) (ofR _) from ⟨h, R.eqv_refl _⟩)
@@ -265,7 +266,7 @@ theorem lPhiE_err {v : Cx} {q : Q} {m : Nat} (hq : 0 < q.num) (hqm : R.Le (R.ofQ
   exact RE.eqv [] (e1 := .add (.mul (.const (bqE m K q)) (.const 1)) (.mul (.const (bqE m K q)) (.const 1)))
     (e2 := .const (bqE m K q + bqE m K q)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 end Cx
 

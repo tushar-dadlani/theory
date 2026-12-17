@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -211,7 +212,7 @@ theorem HasDerivOn.comp {F G K GK : Cx → Cx} {M MF B : Nat} {ωF ωK : Nat →
     refine Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le (S := B + 1) (Nat.le_succ _))
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
       show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
   have hηs := R.le_trans hη2 (R.ofQ_le cη)
   have hηM := R.le_trans hηs (R.ofQ_le (Q.le_trans (invSucc_le_one _)
     (ofInt_le (Int.ofNat_le.2 hMF))))
@@ -249,7 +250,7 @@ theorem exp_mul_hasDeriv {M Bc : Nat} (c : Cx) (hc : R.Le (norm c) (R.ofQ (mq Bc
       (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq Bc)) (.const (mq M)))
         (e2 := .const (mq (Bc * M))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-            Int.natCast_mul]; push_cast; ring)) (R.le_mq_up (R.le_refl _) (Nat.le_succ _))))
+            Int.natCast_mul]; first | iring | (push_cast; iring))) (R.le_mq_up (R.le_refl _) (Nat.le_succ _))))
   exact ⟨_, HasDerivOn.comp (B := cxB (Bc * M + 1) + Bc) (Cx.exp_hasDeriv (Bc * M + 1)) hK
     (fun h => exp_respects h) hKb
     (fun y hy => R.le_mq_up (norm_exp_le hy) (Nat.le_add_right _ _))

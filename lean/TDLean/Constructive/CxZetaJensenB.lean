@@ -12,6 +12,7 @@
 -/
 import TDLean.Constructive.CxZetaJensen
 import TDLean.Constructive.CxBlaschkeLow
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -45,7 +46,7 @@ theorem hlam_okB (z : Nat) {Kη X P L0 : Nat}
   · exact RE.eqv [R.ofQ (mq ((Kη + 1) * X * ((Kη + 1) * X)))]
       (e1 := .mul (.const (mq 2)) (.mul (.mul (.const (mq 2)) (.const (mq 2))) (.var 0)))
       (e2 := .mul (.const (mq 2)) (.mul (.const 1) (.mul (.mul (.const (mq 2)) (.const (mq 2))) (.var 0)))) fun v => by qringc
-  · unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+  · unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **`Cx.holo_pt_exact4` with Blaschke factors** (`Cx.poly_pt_exact4B`): the `λ` inequality without `ρ` and the
   conclusion with `(ρ²D)^B`. -/
@@ -163,7 +164,7 @@ theorem hk'_okB (B : Nat) : R.Le (R.pw (R.ofQ ρJ * R.ofQ ρJ * R.ofQ DJ) B) (R.
     R.mul_nonneg (R.mul_self_nonneg _) (R.ofQ_le (by unfold DJ Q.Le mq ofInt invSucc; decide))
   refine R.le_trans (R.pw_mono h0 h7 B) (R.le_of_eqv (R.eqv_trans (R.pw_exp _ B) (R.exp_respects ?_)))
   exact RE.eqv [] (e1 := .mul (.const (mq B)) (.const (mq 2))) (e2 := .const (mq (2 * B))) fun _ => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- The constant of the lower bound with Blaschke factors: `16(λ₀ + 2) + 2B + 11 + lg(T + 4)`, `λ₀ = Cx.zL0B`. -/
 abbrev zKloB (T : Nat) : Nat := 16 * (zL0B T + 2) + 2 * zB0 T + 11 + lg2N (T + 1 + 2 + 1)
@@ -199,7 +200,7 @@ theorem zeta_int_loB {T iy : Nat} (hT : 5 ≤ T) (hiy : iy ≤ zKc T)
   have hρ := hrho_ok (cg := 2 * zLB T + 1) (len := roots.length) hWn1 hE2
   rw [hMρ] at hρ
   have hρρ : Q.Le (invSucc (2 * Mρ + 1) + invSucc (2 * Mρ + 1)) (invSucc Mρ) :=
-    Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring)
+    Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring)
   have hτ : R.Le (R.ofQ τJ + R.ofQ (invSucc 15)) (R.ofQ ρJ * R.ofQ ρJ) := cle (a := τJ + invSucc 15) (b := ρJ * ρJ) (fun _ => rfl) (fun _ => rfl) (by unfold τJ ρJ Q.Le mq ofInt invSucc; decide)
   have hKc0 : R.Le (R.ofQ 0) (R.ofQ (m0c (zK 7) (bpKη (zF T) (T + 6))) * zκ (R.ofQ (mq (zL0B T))) 3) :=
     R.mul_nonneg (R.ofQ_le (qle_of_pos (m0c_pos _ _))) (R.mul_nonneg (R.ofQ_le (invSucc_nonneg 1))
@@ -232,7 +233,7 @@ theorem zeta_int_loB {T iy : Nat} (hT : 5 ≤ T) (hiy : iy ≤ zKc T)
       (.neg (.const (mq (32 * (zL0B T + 2) + 2 * zB0 T + 22)))) (.neg (.const (mq (2 * zB0 T)))))
       (.neg (.const (mq (2 * lg2N (T + 1 + 2 + 1))))))) (.const (s17 + -invSucc 1)))) fun v => ?_
   simp only [RE.ev]; unfold Q.Eqv qhalf zKloB
-  simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+  simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 end Cx
 

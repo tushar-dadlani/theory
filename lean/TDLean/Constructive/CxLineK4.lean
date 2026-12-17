@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxResid4
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -117,11 +118,11 @@ theorem line_far {E0 : Nat} {y : Q} (hyF : R.Le (R.ofQ (invSucc E0)) (R.abs (R.o
 
 theorem q_far_n (n E0 : Nat) : Q.Le (mq (n + 1) * invSucc E0) (mq n + invSucc E0) := by
   refine Q.le_trans (Q.le_of_eqv (show Q.Eqv (mq (n + 1) * invSucc E0) (mq n * invSucc E0 + invSucc E0) by
-    generalize invSucc E0 = i; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))
+    generalize invSucc E0 = i; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring))
     (Q.add_le_add ?_ (Q.le_refl _))
   exact Q.le_trans (Q.mul_le_mul_left' (ofInt_nonneg _) (invSucc_le_one E0)) (Q.le_of_eqv (by
     unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl];
-    push_cast; ring))
+    push_cast; iring))
 
 theorem qbd_mul {a b : Cx} {α β : Q} (hα : Q.Le 0 α) (ha : R.Le (norm a) (R.ofQ α)) (hb : R.Le (norm b) (R.ofQ β)) :
     R.Le (norm (a * b)) (R.ofQ (α * β)) :=
@@ -157,10 +158,10 @@ theorem lineK4_tdecay {E0 : Nat} {m : R} {Bm : Nat} (hm : R.Le (R.abs m) (R.ofQ 
   have hii : Q.Le (invSucc n * invSucc n) 1 :=
     Q.le_trans (Q.mul_le_mul_left' hi (invSucc_le_one n)) (Q.le_trans (Q.le_of_eqv (by
       generalize invSucc n = i; unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring : Q.Eqv (invSucc n * 1) (invSucc n))) (invSucc_le_one n))
+        show (1 : Q).den = 1 from rfl]; push_cast; iring : Q.Eqv (invSucc n * 1) (invSucc n))) (invSucc_le_one n))
   refine Q.mul_le_mul_left' (ofInt_nonneg _) (Q.le_trans (Q.mul_le_mul_left' (Q.mul_nonneg hi hi) hii) (Q.le_of_eqv ?_))
   generalize invSucc n * invSucc n = j; unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 end Cx
 

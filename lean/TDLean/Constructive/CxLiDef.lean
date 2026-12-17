@@ -31,6 +31,7 @@
 import TDLean.Constructive.CxXi
 import TDLean.Constructive.Chebyshev
 import TDLean.Constructive.CxCE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -93,7 +94,7 @@ theorem li_abs_pw_le {u : R} {A : Nat} (hu : R.Le (R.abs u) (R.ofQ (mq A))) :
     refine R.le_of_eqv_of_le (R.abs_mul_eqv _ _) (R.le_trans (rmul_le2 (li_abs_pw_le hu k) hu
       (R.ofQ_le (ofInt_nonneg _)) (R.abs_nonneg _)) (R.le_of_eqv (RE.eqv []
         (e1 := .mul (.const (mq (A ^ k))) (.const (mq A))) (e2 := .const (mq (A ^ (k + 1)))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Nat.pow_succ]; push_cast; ring)))
+          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Nat.pow_succ]; first | iring | (push_cast; iring))))
 
 theorem li_pw_bd {A : Nat} (k : Nat) (u : R) (hu : R.Le (R.abs u) (R.ofQ (mq A))) :
     R.Le (norm (ofR (R.pw u k))) (R.ofQ (mq (A ^ k))) :=
@@ -146,7 +147,7 @@ theorem momF_rdecay (v : Cx) (k : Nat) : RDecay (liMomF v k) (fact k * gvK (cxM 
   exact RE.eqv [r2 n] (e1 := .mul (.const (mq (fact k))) (.mul (.const (mq (gvK (cxM v) 1))) (.var 0)))
     (e2 := .mul (.const (mq (fact k * gvK (cxM v) 1))) (.var 0)) fun w => by
       simp only [RE.ev]; generalize w 0 = x; generalize gvK (cxM v) 1 = F
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **The `k`-th moment `m_k(v) = ∫₀^∞ uᵏ e^{vu} ψ(eᵘ) du`.** -/
 def liMom (v : Cx) (k : Nat) : Cx := HInt (liMomF v k) (momF_locuc v k) (momF_rdecay v k)
@@ -231,7 +232,7 @@ theorem liL_one : R.Eqv (liL 1) (liMomH 0 + liMom0 0) := by
     (e2 := .add (.var 0) (.var 1)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
         mq, ofInt, invSucc, liD, bin, fact, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 end Cx
 

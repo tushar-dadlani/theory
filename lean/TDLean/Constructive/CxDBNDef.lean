@@ -27,6 +27,7 @@ import TDLean.Constructive.CxDBNSer
 import TDLean.Constructive.CxDBNStep
 import TDLean.Constructive.CxRescale
 import TDLean.Constructive.CxRectInt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -59,10 +60,10 @@ theorem dbd_qle {a i j X : Nat} (h : a ≤ X * fact i * fact j) :
   have a1 : Q.Eqv (mq (X * fact i * fact j) * (tm (mq 1) i * tm (mq 1) j))
       (mq X * ((mq (fact i) * tm (mq 1) i) * (mq (fact j) * tm (mq 1) j))) := by
     generalize tm (mq 1) i = a; generalize tm (mq 1) j = b
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   refine Q.eqv_trans a1 (Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) (Q.mul_respects (tm_fact i) (tm_fact j))) ?_)
   unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem dbd_pow_bd {y : Cx} {U : Nat} (hy : R.Le (norm y) (R.ofQ (mq U))) (j : Nat) :
     R.Le (norm (pow y j)) (R.ofQ (mq (U ^ j))) :=
@@ -71,7 +72,7 @@ theorem dbd_pow_bd {y : Cx} {U : Nat} (hy : R.Le (norm y) (R.ofQ (mq U))) (j : N
 theorem dbCo_nonneg (m k : Nat) : Q.Le 0 (dbCo m k) := Q.mul_nonneg (ofInt_nonneg _) (tm_nonneg 1 _)
 
 theorem dbd_q3 (F a b : Nat) (s t : Q) : Q.Eqv (mq F * s * (mq a * t) * mq b) (mq (F * a * b) * (s * t)) := by
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- One term of the heat polynomial. -/
 theorem dbV_term_bd {w : Nat → Cx} {T U : Nat} (hw : WBd w T) {y : Cx} (hy : R.Le (norm y) (R.ofQ (mq U)))
@@ -96,7 +97,7 @@ theorem dbd_dsum_le {g : Nat → Cx} {Y : Nat} :
     have ih := dbd_dsum_le m fun k hk => h k (by omega)
     refine R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add ih (h (m + 1) (Nat.le_refl _)))
       (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv ?_))))
-    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, Int.natCast_mul]; push_cast; iring
 
 theorem dbd_succ_le_two_pow : ∀ m, m + 1 ≤ 2 ^ m
   | 0 => Nat.le_refl _
@@ -130,7 +131,7 @@ def hdK (T U : Nat) : Nat := dbmC (4 * (T + U ^ 2)) (cxM jq + 7)
 theorem dbd_q16 (V m : Nat) : Q.Eqv (liPq (invSucc 15) m * invSucc 7 * mq ((2 * (4 * 4 * V * (m + 1))) ^ m))
     (invSucc 7 * (mq ((4 * V * (m + 1)) ^ m) * liPq (invSucc 1) m)) := by
   have e1 : (2 * (4 * 4 * V * (m + 1))) ^ m = 8 ^ m * (4 * V * (m + 1)) ^ m := by
-    rw [← Nat.mul_pow]; congr 1; ring
+    rw [← Nat.mul_pow]; congr 1; iring
   rw [e1]
   have a1 := jg_pq_nat 8 m
   have a2 := lc_pq_mul (invSucc 15) (mq 8) m
@@ -138,7 +139,7 @@ theorem dbd_q16 (V m : Nat) : Q.Eqv (liPq (invSucc 15) m * invSucc 7 * mq ((2 * 
   have b1 : Q.Eqv (liPq (invSucc 15) m * invSucc 7 * mq (8 ^ m * (4 * V * (m + 1)) ^ m))
       (invSucc 7 * (mq ((4 * V * (m + 1)) ^ m) * (liPq (invSucc 15) m * mq (8 ^ m)))) := by
     generalize liPq (invSucc 15) m = l
-    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   refine Q.eqv_trans b1 (Q.mul_respects (Q.eqv_refl _) (Q.mul_respects (Q.eqv_refl _) ?_))
   exact Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) (Q.eqv_symm a1)) (Q.eqv_trans a2 a3)
 
@@ -164,7 +165,7 @@ theorem dbTerm_bd {w : Nat → Cx} {T U : Nat} (hw : WBd w T) {y : Cx} (hy : R.L
         (.var 0)) fun v => by
           simp only [RE.ev]; generalize liPq (invSucc 15) m * invSucc 7 = a
           generalize mq ((2 * (4 * 4 * (T + U ^ 2) * (m + 1))) ^ m) = b; generalize v 0 = x
-          unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring) ?_
+          unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring) ?_
     refine R.eqv_trans (R.mul_respects (R.ofQ_eqv (dbd_q16 _ _)) (R.eqv_refl _)) ?_
     refine RE.eqv [R.abs (jb m)]
       (e1 := .mul (.const (invSucc 7 * (mq ((4 * (T + U ^ 2) * (m + 1)) ^ m) * liPq (invSucc 1) m))) (.var 0))
@@ -172,7 +173,7 @@ theorem dbTerm_bd {w : Nat → Cx} {T U : Nat} (hw : WBd w T) {y : Cx} (hy : R.L
         (.var 0))) fun v => by
           simp only [RE.ev]; generalize mq ((4 * (T + U ^ 2) * (m + 1)) ^ m) = a
           generalize liPq (invSucc 1) m = b; generalize v 0 = x
-          unfold Q.Eqv invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+          unfold Q.Eqv invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; iring
   have hq1 : Q.Le 0 (invSucc 7 * liPq (invSucc 1) m) :=
     Q.mul_nonneg (invSucc_nonneg 7) (ls_pq_nonneg (invSucc_nonneg 1) m)
   have hs' : R.Le (R.ofQ (mq ((4 * (T + U ^ 2) * (m + 1)) ^ m)) * R.abs (jb m)) (R.ofQ (mq (hdK T U))) := hs
@@ -183,10 +184,10 @@ theorem dbTerm_bd {w : Nat → Cx} {T U : Nat} (hw : WBd w T) {y : Cx} (hy : R.L
   have main := Q.mul_le_mul_left' hlk (by decide : Q.Le (invSucc 7) 1)
   have e1 : Q.Eqv (invSucc 7 * liPq (invSucc 1) m * mq (hdK T U)) (liPq (invSucc 1) m * mq (hdK T U) * invSucc 7) := by
     generalize liPq (invSucc 1) m = l; generalize mq (hdK T U) = K
-    unfold Q.Eqv; simp only [mul_num, mul_den]; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den]; iring
   have e2 : Q.Eqv (liPq (invSucc 1) m * mq (hdK T U) * 1) (mq (hdK T U) * liPq (invSucc 1) m) := by
     generalize liPq (invSucc 1) m = l; generalize mq (hdK T U) = K
-    unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
   exact Q.le_trans (Q.le_of_eqv e1) (Q.le_trans main (Q.le_of_eqv e2))
 
 /-- **`F(y) = Σ_m a_m v_m(y)`** for weights `‖w_k‖ ≤ Tᵏ/k!` and `‖y‖ ≤ U`. -/
@@ -212,7 +213,7 @@ theorem dbHw_bd (t : R) : WBd (dbHw t) (R.bound t) := fun k => by
   refine R.le_trans (norm_mul_le _ _) (R.le_trans (prod_hi (R.le_of_eqv (norm_ofRq (tm_nonneg 1 k)))
     (dbd_pow_bd h1 k) (norm_nonneg _) (norm_nonneg _)) (R.le_of_eqv (R.ofQ_eqv ?_)))
   generalize tm (mq 1) k = a
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; iring
 
 /-- **The de Bruijn–Newman heat flow** `H_t(z) = F_t(iz) = Σ_m a_m Σ_k (2m)!/((2m−2k)!k!)·(iz)^{2m−2k}tᵏ`. -/
 def Hdb (t : R) (z : Cx) : Cx :=
@@ -272,7 +273,7 @@ theorem dbd_q4_bd {y : Cx} {U : Nat} (hy : R.Le (norm y) (R.ofQ (mq U))) : R.Le 
     (R.abs_ofQ_le (by decide : Q.Le (Q.abs (invSucc 3)) 1)) hy (R.ofQ_le (by decide)) (norm_nonneg _))
     (R.le_of_eqv (R.eqv_symm (ofQ_mul2 _ _)))) (R.le_of_eqv (R.ofQ_eqv ?_)))
   unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **`F_0(y) = (1/8)·Xi(1/4 + y/4)`**: at `t = 0` the moment series is the Taylor series of `ξ` at `1/2`. -/
 theorem dbn_F0 {T U : Nat} (hw : WBd (dbHw (R.ofQ 0)) T) (y : Cx) (hy : R.Le (norm y) (R.ofQ (mq U))) :
@@ -298,7 +299,7 @@ theorem dbn_F0 {T U : Nat} (hw : WBd (dbHw (R.ofQ 0)) T) (y : Cx) (hy : R.Le (no
   have hJ : Q.Le 0 (jgC U) := ofInt_nonneg _
   have q1 : Q.Eqv (1 * (jgC U * liPq (invSucc 1) (2 * N' + 1 + 1))) (jgC U * liPq (invSucc 1) (2 * N' + 1 + 1)) := by
     generalize jgC U = a; generalize liPq (invSucc 1) (2 * N' + 1 + 1) = b
-    unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
   refine R.le_trans (R.le_of_eqv (R.ofQ_eqv q1)) (R.le_trans (R.le_of_eqv (ofQ_mul2 _ _)) (R.le_trans
     (R.mul_le_mul_left' (R.ofQ_le hJ) (R.le_trans hl (R.ofQ_le (dbd_inv_anti (a := 2 * N' + 1 + 1) (b := k) (by omega)))))
     (R.le_of_eqv (R.eqv_symm (ofQ_mul2 _ _)))))

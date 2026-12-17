@@ -17,6 +17,7 @@
 -/
 import TDLean.Constructive.CxMidpoint2
 import TDLean.Constructive.CxIntDom
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -399,7 +400,7 @@ theorem midpt3 {g : R → Cx} {M : Nat} {ω : Nat → Nat} (hg : UCI g M ω)
   -- the four exact integrals
   have hXY : R.Eqv (R.ofQ (m + δ) + -R.ofQ (m + -δ)) (R.ofQ (δ + δ)) :=
     RE.eqv [] (e1 := .add (.const (m + δ)) (.neg (.const (m + -δ)))) (e2 := .const (δ + δ)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   have ec : Eqv (intI _ (uciC (g (R.ofQ m)) M) ha hb) (g (R.ofQ m) * ofR (R.ofQ (δ + δ))) :=
     eqv_trans (intI_const (g (R.ofQ m)) hM ha hb) (mul_respects (eqv_refl _) (ofR_respects' hXY))
   have eL : Eqv (intI _ hL ha hb) (ofR (R.ofQ 0)) :=

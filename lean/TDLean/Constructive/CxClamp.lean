@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHoloDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -100,13 +101,13 @@ theorem box_coord {c w : Q} (hw : Q.Le 0 w) (x : R) :
   · exact R.le_of_le_of_eqv (R.add_le_add hhi (R.le_refl _)) (RE.eqv []
       (e1 := .add (.const (c + w)) (.neg (.const c))) (e2 := .const w) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul]; try ring)
+          Int.natCast_mul]; try iring)
   · exact R.le_of_eqv_of_le (RE.eqv [y] (e1 := .neg (.add (.var 0) (.neg (.const c))))
       (e2 := .add (.const c) (.neg (.var 0))) fun v => by qring)
       (R.le_of_le_of_eqv (R.add_le_add (R.le_refl (R.ofQ c)) (R.neg_le_neg hlo)) (RE.eqv []
         (e1 := .add (.const c) (.neg (.const (c + -w)))) (e2 := .const w) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num,
-            neg_den, Int.natCast_mul]; try ring))
+            neg_den, Int.natCast_mul]; try iring))
 
 theorem clampSq_box {x0 y0 w : Q} (hw : Q.Le 0 w) (s : Cx) : Box x0 y0 w (clampSq x0 y0 w s) :=
   ⟨box_coord hw s.re, box_coord hw s.im⟩
@@ -119,7 +120,7 @@ theorem coord_in {c w : Q} {x : R} (h : R.Le (R.abs (x + -R.ofQ c)) (R.ofQ w)) :
   · refine R.le_of_eqv_of_le (RE.eqv [] (e1 := .const (c + -w))
       (e2 := .add (.const c) (.neg (.const w))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num,
-          neg_den, Int.natCast_mul]; try ring) (R.le_of_le_of_eqv (R.add_le_add (R.le_refl
+          neg_den, Int.natCast_mul]; try iring) (R.le_of_le_of_eqv (R.add_le_add (R.le_refl
             (R.ofQ c)) (R.neg_le_neg h2)) (RE.eqv [x]
               (e1 := .add (.const c) (.neg (.neg (.add (.var 0) (.neg (.const c))))))
               (e2 := .var 0) fun v => by qring))
@@ -127,7 +128,7 @@ theorem coord_in {c w : Q} {x : R} (h : R.Le (R.abs (x + -R.ofQ c)) (R.ofQ w)) :
       (e2 := .add (.add (.var 0) (.neg (.const c))) (.const c)) fun v => by qring)
       (R.le_of_le_of_eqv (R.add_le_add h1 (R.le_refl (R.ofQ c))) (RE.eqv []
         (e1 := .add (.const w) (.const c)) (e2 := .const (c + w)) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; try ring))
+          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; try iring))
 
 theorem clampSq_eqv {x0 y0 w : Q} {s : Cx} (h : Box x0 y0 w s) : Eqv (clampSq x0 y0 w s) s :=
   ⟨R.clampQ_eqv (coord_in h.1).1 (coord_in h.1).2, R.clampQ_eqv (coord_in h.2).1 (coord_in h.2).2⟩

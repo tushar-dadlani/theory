@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyPB
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -95,14 +96,14 @@ theorem wHR_small {a : R} (ha : R.Le (R.ofQ 0) a) {h : Q} (h0 : Q.Le 0 h) (α : 
       (R.le_trans (R.abs_nonneg _) ht)) (R.abs_nonneg _)) (R.le_of_eqv ?_))
     exact RE.eqv [] (e1 := .mul (.mul (.const h) (.const T)) (.mul (.const h) (.const T)))
       (e2 := .mul (.mul (.const h) (.const h)) (.mul (.const T) (.const T))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; iring
   have lb : R.Le (lamHR h t) (R.ofQ (h * h) * (cQ * R.ofQ (T * T) + R.ofQ (invSucc 7))) := by
     refine R.le_trans (R.le_abs_self' _) (R.le_trans la (R.le_trans (R.add_le_add (R.mul_le_mul_left' cQ_nonneg sq) (R.le_refl _))
       (R.le_of_eqv ?_)))
     exact RE.eqv [cQ] (e1 := .add (.mul (.var 0) (.mul (.const (h * h)) (.const (T * T))))
         (.mul (.const (invSucc 1)) (.mul (.mul (.const (invSucc 1)) (.const h)) (.mul (.const (invSucc 1)) (.const h)))))
       (e2 := .mul (.const (h * h)) (.add (.mul (.var 0) (.const (T * T))) (.const (invSucc 7)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
   have pl := R.pw_mono (lam_nonneg h t) lb n
   refine rmul_le2 (R.le_trans (R.mul_le_mul_nonneg (exp_gauss_le1 ha t) (R.pw_nonneg (lam_nonneg h t) n)) (R.le_trans (R.le_of_eqv
     (RE.eqv [R.pw (lamHR h t) n] (e1 := .mul (.const 1) (.var 0)) (e2 := .var 0) fun v => by simp only [RE.ev]; qeq)) pl))

@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMuSeries
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -68,7 +69,7 @@ theorem norm_phi_le {S : Nat} {w : Cx} (hw : R.Le (norm w) (R.ofQ (mq S))) :
     (R.le_trans h (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hw)) (R.le_of_eqv norm_ofR_one)) (R.le_of_eqv ?_)))
   exact RE.eqv [] (e1 := .add (.mul (.const (mq (Cbd S + 2))) (.const (mq S))) (.const 1)) (e2 := .const (mq ((Cbd S + 2) * S + 1)))
     fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- The constant of `Cx.delT_bound`. -/
 abbrev dKm (S : Nat) : Nat := 2 * S * ((Cbd S + 2) * S + 1)
@@ -82,7 +83,7 @@ theorem delT_bound {S : Nat} {s : Cx} (hS : R.Le (norm s) (R.ofQ (mq S))) (n : N
     R.le_trans hw (R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le (invSucc_le_one n)) (R.ofQ_le (ofInt_nonneg S)))
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const 1) (.const (mq S))) (e2 := .const (mq S)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring)))
+          show (1 : Q).den = 1 from rfl]; push_cast; iring)))
   have hP := norm_phi_le hw1
   have h1 := R.le_trans (norm_mul_le (wgapU s n) (phi (wgapU s n))) (R.mul_le_mul_nonneg hw (norm_nonneg (phi (wgapU s n))))
   have h2 := R.le_trans h1 (R.mul_le_mul_left' (R.mul_nonneg (R.ofQ_le (invSucc_nonneg n)) (R.ofQ_le (ofInt_nonneg S))) hP)
@@ -95,7 +96,7 @@ theorem delT_bound {S : Nat} {s : Cx} (hS : R.Le (norm s) (R.ofQ (mq S))) (n : N
     RE.eqv [R.rpowNeg s.re n] (e1 := .mul (.mul (.const (mq 2)) (.var 0)) (.mul (.mul (.const (invSucc n)) (.const (mq S)))
         (.const (mq ((Cbd S + 2) * S + 1)))))
       (e2 := .mul (.const (mq (dKm S))) (.mul (.var 0) (.const (invSucc n)))) fun v => by
-        simp only [RE.ev, dKm]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+        simp only [RE.ev, dKm]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
   exact R.le_trans (R.le_of_eqv (norm_respects (delT_eq s n))) (R.le_trans h3 (R.le_of_eqv (R.eqv_trans eC
     (R.mul_respects (R.eqv_refl _) eR))))
 
@@ -112,7 +113,7 @@ theorem vT_bound {σ0 : R} {C S : Nat} (hM : MertensBound σ0 C) {s : Cx} (hS : 
   exact RE.eqv [R.rpowNeg (-σ0) n, R.rpowNeg (s.re + R.ofQ 1) n]
     (e1 := .mul (.mul (.const (mq C)) (.var 0)) (.mul (.const (mq (dKm S))) (.var 1)))
     (e2 := .mul (.const (mq (C * dKm S))) (.mul (.var 0) (.var 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 theorem vT_dbound {σ0 : R} {C S j : Nat} (hM : MertensBound σ0 C) {s : Cx} (hS : R.Le (norm s) (R.ofQ (mq S)))
     (hσ : R.Le (σ0 + R.ofQ (invSucc j)) s.re) : DBound (vT s) (C * dKm S) j := fun n =>
@@ -178,7 +179,7 @@ theorem bdry_small {σ0 : R} {C j : Nat} (hM : MertensBound σ0 C) {s : Cx} (hσ
   refine R.eqv_trans ?_ (R.mul_respects (R.eqv_refl _) (rpow_mul_eqv (-σ0) s.re N))
   exact RE.eqv [R.rpowNeg (-σ0) N, R.rpowNeg s.re N] (e1 := .mul (.mul (.const (mq C)) (.var 0)) (.mul (.const (mq 2)) (.var 1)))
     (e2 := .mul (.const (mq (2 * C))) (.mul (.var 0) (.var 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 theorem v3_alg (V U X Y B : Cx) (h : Eqv X (Y + -B)) : Eqv (V + -U) ((-(X + -V)) + (Y + -U) + -B) := by
   have e : Eqv (V + -U) ((-((Y + -B) + -V)) + (Y + -U) + -B) :=
@@ -214,7 +215,7 @@ theorem mSer_eq {σ0 : R} {C S j j' : Nat} (hM : MertensBound σ0 C) {s : Cx} (h
   exact RE.eqv [] (e1 := .add (.add (.const (invSucc k + invSucc k)) (.const (invSucc k + invSucc k))) (.const (mq (2 * C) * invSucc k)))
     (e2 := .add (.const 0) (.const (ofInt ((4 + 2 * C : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **`ζ(s)V(s) = 1`** on `Re s ≥ 1 + 1/(j'+1)`. -/
 theorem zeta_mSer {σ0 : R} {C S j j' : Nat} (hM : MertensBound σ0 C) {s : Cx} (hS : R.Le (norm s) (R.ofQ (mq S)))

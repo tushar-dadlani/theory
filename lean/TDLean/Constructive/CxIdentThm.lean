@@ -21,6 +21,7 @@ import TDLean.Constructive.CxThetaSeries
 import TDLean.Constructive.CxLambdaSeries
 import TDLean.Constructive.CxLipQ
 import TDLean.Constructive.CxHardyGap
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -41,7 +42,7 @@ theorem rsQpw_mul (a b : Q) : ∀ k, Q.Eqv (Constructive.qpw (a * b) k) (Constru
   | k + 1 => by
     show Q.Eqv (Constructive.qpw (a * b) k * (a * b)) (Constructive.qpw a k * a * (Constructive.qpw b k * b))
     refine Q.eqv_trans (Q.mul_respects (rsQpw_mul a b k) (Q.eqv_refl _)) ?_
-    unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- `Constructive.qpw (mq a) k = mq (a^k)`. -/
 theorem rsQpw_mq (a : Nat) : ∀ k, Q.Eqv (Constructive.qpw (mq a) k) (mq (a ^ k))
@@ -49,7 +50,7 @@ theorem rsQpw_mq (a : Nat) : ∀ k, Q.Eqv (Constructive.qpw (mq a) k) (mq (a ^ k
   | k + 1 => by
     show Q.Eqv (Constructive.qpw (mq a) k * mq a) (mq (a ^ (k + 1)))
     refine Q.eqv_trans (Q.mul_respects (rsQpw_mq a k) (Q.eqv_refl _)) ?_
-    unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Nat.pow_succ, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Nat.pow_succ, Int.natCast_mul]; push_cast; iring
 
 /-- `(j+1)^k · (1/(j+1))^k = 1`. -/
 theorem rsQpw_inv_cancel (j : Nat) : ∀ k, Q.Eqv (mq ((j + 1) ^ k) * Constructive.qpw (invSucc j) k) 1
@@ -58,10 +59,10 @@ theorem rsQpw_inv_cancel (j : Nat) : ∀ k, Q.Eqv (mq ((j + 1) ^ k) * Constructi
     show Q.Eqv (mq ((j + 1) ^ (k + 1)) * (Constructive.qpw (invSucc j) k * invSucc j)) 1
     have e : Q.Eqv (mq ((j + 1) ^ (k + 1)) * (Constructive.qpw (invSucc j) k * invSucc j))
         ((mq ((j + 1) ^ k) * Constructive.qpw (invSucc j) k) * (mq (j + 1) * invSucc j)) := by
-      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, Nat.pow_succ]; push_cast; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, Nat.pow_succ]; push_cast; iring
     refine Q.eqv_trans e (Q.eqv_trans (Q.mul_respects (rsQpw_inv_cancel j k) (Q.eqv_refl _)) ?_)
     unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- `2^{−N} ≤ 1/(N+1)`. -/
 theorem rsQpw_half_leN (N : Nat) : Q.Le (Constructive.qpw (invSucc 1) N) (invSucc N) := by
@@ -182,7 +183,7 @@ theorem rs_tail_bd {d : Cx} (hd1 : R.Le (norm d) (R.ofQ 1)) {j : Nat} (hj : 2 * 
         (mq (4 * BS) * Constructive.qpw (mq (m + 1) * invSucc j) (n + 1 + t)) := by
       refine Q.eqv_trans ?_ (Q.mul_respects (Q.eqv_refl _) (Q.eqv_symm (rsQpw_mul _ _ _)))
       generalize Constructive.qpw (invSucc j) (n + 1 + t) = A; generalize Constructive.qpw (mq (m + 1)) (n + 1 + t) = B
-      unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; iring
     have e2 : R.Eqv (R.ofQ (Constructive.qpw (invSucc j) (n + 1 + t)) *
         (R.ofQ (mq (4 * BS)) * R.ofQ (Constructive.qpw (mq (m + 1)) (n + 1 + t))))
         (R.ofQ (mq (4 * BS)) * R.ofQ (Constructive.qpw (mq (m + 1) * invSucc j) (n + 1 + t))) :=
@@ -224,7 +225,7 @@ theorem cR2_le (m BS N : Nat) :
   refine Q.le_of_eqv_of_le (Q.eqv_symm e) (Q.le_trans (Q.mul_le_mul h0 (Q.le_refl _) (rsQpw_nonneg (by decide) N) h) ?_)
   refine Q.le_of_eqv ?_
   generalize invSucc N = I
-  unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul, Int.natCast_add]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul, Int.natCast_add]; push_cast; iring
 
 section Coef
 variable {F F' : Cx → Cx} {z0 : Cx} {m : Nat} {ωF ωu : Nat → Nat} {BF BF' BS : Nat}
@@ -307,10 +308,10 @@ theorem rs_coef_small {d : Cx} (hd : ∀ (a : Cx) (n : Nat), R.Eqv (norm (pow d 
   generalize hB : Constructive.qpw (invSucc j) n = B at *
   have e : Q.Eqv (mq ((j + 1) ^ n) * (mq (4 * BS) * (mq 2 * (A * (B * invSucc j)))))
       ((mq ((j + 1) ^ n) * B) * (mq (4 * BS) * (mq 2 * (A * invSucc j)))) := by
-    unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; iring
   refine Q.eqv_trans e (Q.eqv_trans (Q.mul_respects hc' (Q.eqv_refl _)) ?_)
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-    Int.natCast_mul]; push_cast; ring
+    Int.natCast_mul]; push_cast; iring
 
 include hF hFe hF'e hBF hBF' hFuc hFB in
 /-- **All Taylor coefficients vanish** when `F` vanishes on the segment. -/
@@ -339,7 +340,7 @@ theorem rs_coef_zero {d : Cx} (hd : ∀ (a : Cx) (n : Nat), R.Eqv (norm (pow d n
         (invSucc_nonneg _) (invSucc_anti (Nat.le_add_right k _))) (Q.le_of_eqv ?_)
       refine Q.eqv_trans (Q.mul_respects (Q.mul_respects (Q.eqv_refl _) (rsQpw_mq (m + 1) (i + 1))) (Q.eqv_refl _)) ?_
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_pow]; push_cast; ring
+        show (0 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_pow]; push_cast; iring
     exact R.le_of_eqv_of_le (norm_respects e0) (R.le_trans hs (R.ofQ_le hq))
 
 include hF hFe hF'e hBF hBF' hFuc hFB in

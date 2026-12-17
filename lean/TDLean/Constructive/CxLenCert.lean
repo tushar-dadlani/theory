@@ -18,6 +18,7 @@
 import TDLean.Constructive.CxLenRH
 import TDLean.Constructive.CxMeshQ3
 import TDLean.Constructive.CxWeilGram2M
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -46,7 +47,7 @@ theorem len_inst : ∀ L : Nat, L ≤ 3 → WinAt lenC0 (R.ofQ (mq L)) := fun L 
   len_of_qsh (R.ofQ_le (ofInt_nonneg L)) (R.le_trans (len_q_le L hL) (R.le_of_eqv
     (RE.eqv [qSh (R.ofQ 0)] (e1 := .var 0) (e2 := .mul (.const (mq 2)) (.mul (.const (invSucc 1)) (.var 0)))
       fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring)))
 
 end Cx
 

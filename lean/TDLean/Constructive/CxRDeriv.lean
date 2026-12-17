@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxCIFHolo
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -62,7 +63,7 @@ theorem alpha_alg (c c1 u u1 : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [c.re, c.im, c1.re, c1.im, u.re, u.im, u1.re, u1.im]
     (e1 := (.add (.add (.mul (.add (.mul (.var 2) (.var 2)) (.neg (.mul (.var 3) (.var 3)))) (.var
       7)) (.mul (.add (.mul (.var 2) (.var 3)) (.mul (.var 3) (.var 2))) (.var 6))) (.neg (.add
@@ -96,7 +97,7 @@ theorem alpha_alg (c c1 u u1 : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem beta_alg (c c1 u u1 : Cx) :
     Eqv ((c + c * (ofR (R.ofQ 1) + -c)) * u)
@@ -138,7 +139,7 @@ theorem beta_alg (c c1 u u1 : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [c.re, c.im, c1.re, c1.im, u.re, u.im, u1.re, u1.im]
     (e1 := (.add (.mul (.add (.var 0) (.add (.mul (.var 0) (.add (.const 1) (.neg (.var 0))))
       (.neg (.mul (.var 1) (.add (.const 0) (.neg (.var 1))))))) (.var 5)) (.mul (.add (.var 1)
@@ -174,7 +175,7 @@ theorem beta_alg (c c1 u u1 : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem comb1_alg (a c c1 u u1 g h N : Cx) :
     Eqv (a * c1 * c1 * u1 + -(a * c * c * u) + -(a * g * N * (u * u) * h))
@@ -484,7 +485,7 @@ theorem hqx_le (j n : Nat) :
       simp only [RE.ev]; generalize v 0 = y
       unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
         ofInt, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+        show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))) ?_
   refine R.le_of_le_of_eqv (R.add_le_add (R.le_refl _) (R.le_of_le_of_eqv (R.neg_le_neg
     (R.ofQ_mul_nonneg (Q.mul_nonneg (ofInt_nonneg 9) (invSucc_nonneg _)) hL)) (RE.eqv []
       (e1 := .neg (.const 0)) (e2 := .const 0) fun v => by
@@ -765,7 +766,7 @@ theorem Rh_rem {j : Nat} {s h : Cx} (hs : RHalf j s) (hsh : RHalf j (s + h))
       (.const (ofInt ((6 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold rC; generalize rK j = A; generalize v 0 = x
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring)
+        Int.natCast_mul]; first | iring | (push_cast; iring))
 
 /-- **`R` is differentiable** on `Re s ≥ 1/2 + 1/(j+1)`, with `R' = Σ_p (log p · p^{−2s}/(1 −
   p^{−s}))'` and the modulus `ω k = rC (k+1) + 16j + 15`. -/
@@ -787,7 +788,7 @@ theorem Rh_hasDeriv (j : Nat) :
     fun v => by
       simp only [RE.ev]; generalize rC j = A; generalize v 0 = x
       unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-      push_cast; ring))
+      first | iring | (push_cast; iring)))
     (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))) hn)
 
 end Cx

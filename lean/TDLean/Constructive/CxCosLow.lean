@@ -7,6 +7,7 @@
 -/
 import TDLean.Constructive.CxFejerPrep
 import TDLean.Constructive.CxPiCert
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -21,14 +22,14 @@ theorem R.cos_low {a : Q} (ha0 : Q.Le 0 a) (ha : Q.Le a qhalf) {y : R} (h1 : R.L
         (.mul (.var 1) (.const 1))) (e2 := .var 1) fun v => by qr2))
   have t1 : R.Le (R.ofQ a) (y + R.piHalf) :=
     R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const a) (e2 := .add (.const (-(Cx.qpiL + -a))) (.const Cx.qpiL)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
       (R.add_le_add h1 pl)
   have t2 : R.Le (y + R.piHalf) (R.pi + -R.ofQ a) := by
     refine R.le_trans (R.add_le_add h2 (R.le_refl _)) ?_
     show R.Le (R.ofQ (Cx.qpiL + -a) + R.piHalf) (R.piHalf + R.piHalf + -R.ofQ a)
     refine R.le_trans (R.le_of_eqv (RE.eqv [R.piHalf] (e1 := .add (.const (Cx.qpiL + -a)) (.var 0))
       (e2 := .add (.add (.const Cx.qpiL) (.var 0)) (.neg (.const a))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
       (R.add_le_add (R.add_le_add pl (R.le_refl _)) (R.le_refl _))
   exact R.le_trans (R.sin_ge_mid ha0 ha t1 t2) (R.le_of_eqv hs)
 

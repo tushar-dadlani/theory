@@ -10,6 +10,7 @@
 import TDLean.Constructive.CxExactIVT
 import TDLean.Constructive.CxXiIVT
 import TDLean.Constructive.CxFTA
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -21,10 +22,10 @@ namespace Cx
 
 theorem q_half_inv (k : Nat) : Q.Eqv ((mq 2 * invSucc k) * (mq (k + 1) * invSucc 1)) 1 := by
   unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem q_sq_half (k : Nat) : Q.Eqv (invSucc k * invSucc k * (mq (k + 1) * invSucc 1)) (invSucc (2 * k + 1)) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **`x² ≤ 0 ⇒ x ≤ 0`**, via `2εx ≤ x² + ε²`. -/
 theorem le_zero_of_sq {x : R} (h : R.Le (x * x) (R.ofQ 0)) : R.Le x (R.ofQ 0) := by
@@ -38,7 +39,7 @@ theorem le_zero_of_sq {x : R} (h : R.Le (x * x) (R.ofQ 0)) : R.Le x (R.ofQ 0) :=
           (.mul (.add (.var 0) (.neg (.const (invSucc k)))) (.add (.var 0) (.neg (.const (invSucc k))))))
         (e2 := .add (.mul (.var 0) (.var 0)) (.const (invSucc k * invSucc k))) fun v => by
           simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv mq ofInt invSucc
-          simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring)))
+          simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring)))
   have B : R.Le (R.ofQ (mq 2 * invSucc k) * x) (R.ofQ (invSucc k * invSucc k)) :=
     R.le_trans A (R.le_trans (R.add_le_add h (R.le_refl _)) (R.le_of_eqv (RE.eqv []
       (e1 := .add (.const 0) (.const (invSucc k * invSucc k))) (e2 := .const (invSucc k * invSucc k))
@@ -51,7 +52,7 @@ theorem le_zero_of_sq {x : R} (h : R.Le (x * x) (R.ofQ 0)) : R.Le x (R.ofQ 0) :=
         (RE.eqv [x] (e1 := .mul (.var 0) (.const ((mq 2 * invSucc k) * (mq (k + 1) * invSucc 1))))
           (e2 := .mul (.mul (.const (mq 2 * invSucc k)) (.var 0)) (.const (mq (k + 1) * invSucc 1)))
           fun v => by simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv mq ofInt invSucc
-                      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring))
+                      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring))
   · exact RE.eqv [] (e1 := .mul (.const (invSucc k * invSucc k)) (.const (mq (k + 1) * invSucc 1)))
       (e2 := .const (invSucc k * invSucc k * (mq (k + 1) * invSucc 1))) fun _ => Q.eqv_refl _
   · exact R.le_trans (R.ofQ_le (Q.le_trans (Q.le_of_eqv (q_sq_half k)) (Q.le_trans

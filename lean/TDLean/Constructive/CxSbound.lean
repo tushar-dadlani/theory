@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHsum
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -52,7 +53,7 @@ theorem Seps_le {m : Nat} {ε : Q} (hε0 : Q.Le 0 ε) (hε : Q.Le (ε + ε) (inv
   -- `ηℓ ≤ 3`
   have hηL : R.Le (R.ofQ (invSucc m) * R.lnat ((N + 1) * (N + 1))) (R.ofQ (mq 3)) := by
     refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le hη0) hL) (R.le_of_eqv (R.eqv_trans (R.eqv_symm (ofQ_mulA _ _)) (R.ofQ_eqv ?_)))
-    unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   have hℓQ : R.Le (R.lnat N) (R.lnat ((N + 1) * (N + 1))) := R.lnat_le (by
     have : N + 1 ≤ (N + 1) * (N + 1) := Nat.le_mul_of_pos_left _ (Nat.succ_pos N); omega)
   have hηℓ : R.Le (R.ofQ (invSucc m) * R.lnat N) (R.ofQ (mq 3)) := R.le_trans (R.mul_le_mul_left' (R.ofQ_le hη0) hℓQ) hηL
@@ -83,7 +84,7 @@ theorem Seps_le {m : Nat} {ε : Q} (hε0 : Q.Le 0 ε) (hε : Q.Le (ε + ε) (inv
     rw [Nat.sub_add_cancel (Nat.mul_pos (Nat.succ_pos N) (Nat.succ_pos N))]
     refine R.le_trans (R.add_le_add (R.le_refl _) hL) (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv ?_)))
     unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-    push_cast; ring
+    push_cast; iring
   have hexp0 : R.Le (R.ofQ 0) (R.exp (R.ofQ (mq 71))) := R.exp_nonneg _
   refine R.le_trans (Seps_le0 hε0 hε N) (R.le_trans (rmul_le2 (rmul_le2 hK hK hηK0 hKc0)
     (R.mul_le_mul_left' hexp0 hlog) (R.mul_nonneg hηK0 hηK0) (R.mul_nonneg hexp0 (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 0)
@@ -95,8 +96,8 @@ theorem Seps_le {m : Nat} {ε : Q} (hε0 : Q.Le 0 ε) (hε : Q.Le (ε + ε) (inv
     have : (0 : Int) ≤ (m : Int) := Int.natCast_nonneg _
     have h := Int.mul_le_mul_of_nonneg_right (show 3 * (m : Int) + 4 ≤ 4 * ((m : Int) + 1) by omega)
       (show (0 : Int) ≤ (m : Int) + 1 by omega)
-    have e1 : 1 * (3 * (m : Int) + 4) * (1 * ((m : Int) + 1)) = (3 * (m : Int) + 4) * ((m : Int) + 1) := by ring
-    have e2 : 4 * (((m : Int) + 1) * ((m : Int) + 1) * 1) = 4 * ((m : Int) + 1) * ((m : Int) + 1) := by ring
+    have e1 : 1 * (3 * (m : Int) + 4) * (1 * ((m : Int) + 1)) = (3 * (m : Int) + 4) * ((m : Int) + 1) := by iring
+    have e2 : 4 * (((m : Int) + 1) * ((m : Int) + 1) * 1) = 4 * ((m : Int) + 1) * ((m : Int) + 1) := by iring
     rw [e1, e2]; exact h
   have hP0 : R.Le (R.ofQ 0) (KS0 * KS0 * R.exp (R.ofQ (mq 71))) := R.mul_nonneg (R.mul_nonneg hKS0 hKS0) hexp0
   refine R.le_trans (R.le_of_eqv ?_) (R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le hQ4) hP0) (R.le_of_eqv ?_))

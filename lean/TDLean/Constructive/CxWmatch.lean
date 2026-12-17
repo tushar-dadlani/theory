@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPairPP
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -39,7 +40,7 @@ theorem lnat_LG (a b a' b' : Nat) :
   rw [Nat.sub_add_cancel (Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos _)), Nat.sub_add_cancel (Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos _))]
   have : B1P a b a' b' * ApP a b' * Nat.gcd (ApP a b') (BpP a' b) = ApP a b' * BpP a' b := by
     rw [show B1P a b a' b' * ApP a b' * Nat.gcd (ApP a b') (BpP a' b) =
-      ApP a b' * (BpP a' b / Nat.gcd (ApP a b') (BpP a' b) * Nat.gcd (ApP a b') (BpP a' b)) by unfold B1P; ring, eB]
+      ApP a b' * (BpP a' b / Nat.gcd (ApP a b') (BpP a' b) * Nat.gcd (ApP a b') (BpP a' b)) by unfold B1P; iring, eB]
   rw [this]
 
 theorem lnat_D (b b' : Nat) : R.Eqv (R.lnat ((b + 1) * (b' + 1) - 1)) (R.lnat b + R.lnat b') := R.eqv_symm (lnat_add b b')

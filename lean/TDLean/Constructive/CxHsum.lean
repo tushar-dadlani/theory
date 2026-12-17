@@ -9,6 +9,7 @@
 -/
 import TDLean.Constructive.CxEulerF2
 import TDLean.Constructive.CxDirMVT
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -110,7 +111,7 @@ theorem h_conv {ρ : Nat} (hρ : 0 < ρ) :
     unfold Q.Eqv invSucc
     simp only [mul_num, mul_den]
     show mulN fNc (d + 1) * (b : Int) * ((((d + 1) * (d + 1)) * (b - 1 + 1) : Nat) : Int) = mulN fNc (d + 1) * 1 * ((ρ * ρ : Nat) : Int)
-    rw [Nat.sub_add_cancel hb0, hb]; push_cast; ring
+    rw [Nat.sub_add_cancel hb0, hb]; push_cast; iring
   · rw [if_neg (fun h => hd (Nat.dvd_of_mod_eq_zero h)), if_neg hd]
     exact R.ofQ_eqv (by unfold Q.Eqv; show (0 : Int) * _ = 0 * _; rw [Int.zero_mul, Int.zero_mul])
 

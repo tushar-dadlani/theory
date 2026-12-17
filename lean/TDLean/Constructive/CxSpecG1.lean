@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSpecPsi1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,7 +41,7 @@ theorem wEj_le1 (j n : Nat) (hj : 1 ≤ j) : R.Le (wEj j n) (wEj 1 n) := by
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, show (0 : Q).num = 0 from rfl,
         show (0 : Q).den = 1 from rfl]
       have : ((j - 1 : Nat) : Int) = (j : Int) - 1 := by omega
-      push_cast [this]; ring)) ?_)
+      push_cast [this]; iring)) ?_)
   refine R.le_trans (R.add_le_add (R.le_refl _) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
     (R.ofQ_le (pyk_np n))) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (j - 1))) (.const 0)) (e2 := .const 0)
       fun v => by qk8)))) (R.le_of_eqv ?_)
@@ -60,7 +61,7 @@ theorem wD1_geo (n : Nat) : R.Le (R.abs (wD1 n)) (R.ofQ (mq 6 * qp7 n)) := by
       (t (mq 2) 2 (b := mq 2) (by decide) (by decide))))
     (t (-invSucc 1) 3 (b := invSucc 1) (by decide) (by decide))) (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .add (.add (.const (qr 7 1 * qp7 n)) (.const (mq 2 * qp7 n))) (.const (invSucc 1 * qp7 n)))
-    (e2 := .const (mq 6 * qp7 n)) fun v => by simp only [RE.ev]; generalize qp7 n = x; (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, qr, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring)
+    (e2 := .const (mq 6 * qp7 n)) fun v => by simp only [RE.ev]; generalize qp7 n = x; (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, qr, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; iring)
 
 /-- The tail constant `6·hqT 2 (K+1)`. -/
 abbrev gcT1 (K : Nat) : Q := hqT 2 (K + 1) * mq 6
@@ -71,7 +72,7 @@ theorem wf4S_tb {K n : Nat} (h : K + 1 ≤ n) : R.Le (norm (wf4S n)) (R.ofQ (gcT
       (wD1_geo n) (R.ofQ_le ((hqS 2).nonneg _)) (R.abs_nonneg _)) (R.le_of_eqv ?_)))
   exact RE.eqv [] (e1 := .mul (.const (hqT 2 (K + 1))) (.const (mq 6 * qp7 n)))
     (e2 := .const (hqT 2 (K + 1) * mq 6 * qp7 n)) fun v => by
-      simp only [RE.ev]; generalize hqT 2 (K + 1) = a; generalize qp7 n = x; (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, qr, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring)
+      simp only [RE.ev]; generalize hqT 2 (K + 1) = a; generalize qp7 n = x; (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, qr, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; iring)
 
 theorem tail_norm1 (K : Nat) : ∀ d, R.Le (norm (dsum wf4S (K + d) + -dsum wf4S K)) (R.ofQ (gcT1 K * tsQ K d))
   | 0 => R.le_trans (R.le_of_eqv (norm_zero_eqv (add_neg _)))

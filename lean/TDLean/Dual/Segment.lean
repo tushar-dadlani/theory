@@ -17,6 +17,7 @@
   not the multiplicative structure being completed. `ω = 1` is a boundary point of the picture, not "∞" as a number.
 -/
 import TDLean.Dual.Ends
+import TDLean.Core.Ring
 import TDLean.Constructive.Rat
 
 namespace TDLean.Dual
@@ -37,10 +38,10 @@ theorem zero_den : (0 : Q).den = 1 := rfl
 
 /-- **Reciprocal is reflection**: `1 − t(x) = t(1/x)`. -/
 theorem seg_recip (a b : Nat) : Q.Eqv (D (seg a b)) (seg b a) := by
-  unfold Q.Eqv D seg; simp only [Q.add_num, Q.add_den, Q.neg_num, Q.neg_den, one_num, one_den]; push_cast; ring
+  unfold Q.Eqv D seg; simp only [Q.add_num, Q.add_den, Q.neg_num, Q.neg_den, one_num, one_den]; first | iring | (push_cast; iring)
 
 theorem D_invol (t : Q) : Q.Eqv (D (D t)) t := by
-  unfold Q.Eqv D; simp only [Q.add_num, Q.add_den, Q.neg_num, Q.neg_den, one_num, one_den]; push_cast; ring
+  unfold Q.Eqv D; simp only [Q.add_num, Q.add_den, Q.neg_num, Q.neg_den, one_num, one_den]; first | iring | (push_cast; iring)
 
 theorem D_zero : Q.Eqv (D 0) 1 := by decide
 theorem D_one : Q.Eqv (D 1) 0 := by decide
@@ -57,14 +58,14 @@ def frac (a b : Nat) : Q := ⟨((a + 1 : Nat) : Int), b + 1, by omega⟩
 
 theorem seg_mono {a b c d : Nat} (h : Q.Lt (frac a b) (frac c d)) : Q.Lt (seg a b) (seg c d) := by
   unfold Q.Lt frac seg at *; push_cast at *
-  have e1 : ((a : Int) + 1) * ((c : Int) + d + 2) = ((a : Int) + 1) * ((c : Int) + 1) + ((a : Int) + 1) * ((d : Int) + 1) := by ring
-  have e2 : ((c : Int) + 1) * ((a : Int) + b + 2) = ((a : Int) + 1) * ((c : Int) + 1) + ((c : Int) + 1) * ((b : Int) + 1) := by ring
+  have e1 : ((a : Int) + 1) * ((c : Int) + d + 1 + 1) = ((a : Int) + 1) * ((c : Int) + 1) + ((a : Int) + 1) * ((d : Int) + 1) := by iring
+  have e2 : ((c : Int) + 1) * ((a : Int) + b + 1 + 1) = ((a : Int) + 1) * ((c : Int) + 1) + ((c : Int) + 1) * ((b : Int) + 1) := by iring
   rw [e1, e2]; omega
 
 theorem seg_reflect {a b c d : Nat} (h : Q.Lt (seg a b) (seg c d)) : Q.Lt (frac a b) (frac c d) := by
   unfold Q.Lt frac seg at *; push_cast at *
-  have e1 : ((a : Int) + 1) * ((c : Int) + d + 2) = ((a : Int) + 1) * ((c : Int) + 1) + ((a : Int) + 1) * ((d : Int) + 1) := by ring
-  have e2 : ((c : Int) + 1) * ((a : Int) + b + 2) = ((a : Int) + 1) * ((c : Int) + 1) + ((c : Int) + 1) * ((b : Int) + 1) := by ring
+  have e1 : ((a : Int) + 1) * ((c : Int) + d + 1 + 1) = ((a : Int) + 1) * ((c : Int) + 1) + ((a : Int) + 1) * ((d : Int) + 1) := by iring
+  have e2 : ((c : Int) + 1) * ((a : Int) + b + 1 + 1) = ((a : Int) + 1) * ((c : Int) + 1) + ((c : Int) + 1) * ((b : Int) + 1) := by iring
   rw [e1, e2] at h; omega
 
 /-! ### The two paths -/
@@ -90,7 +91,7 @@ def segS : NbSpace Q where
   nb := fun c k x => Q.Le (Q.abs (x + -c)) (invSucc k)
   refl := fun c k => by
     unfold Q.Le Q.abs invSucc; simp only [Q.add_num, Q.add_den, Q.neg_num, Q.neg_den]
-    rw [show c.num * (c.den : Int) + -c.num * (c.den : Int) = 0 by ring]
+    rw [show c.num * (c.den : Int) + -c.num * (c.den : Int) = 0 by iring]
     have := Int.natCast_nonneg (c.den * c.den)
     show ((0 : Nat) : Int) * _ ≤ _; omega
 
@@ -143,7 +144,7 @@ theorem D_cont : Cont segS segS D := fun c k => ⟨k, fun x hx => by
   unfold Q.Le Q.abs D at *; simp only [Q.add_num, Q.add_den, Q.neg_num, Q.neg_den, one_num, one_den] at *
   simp only [Int.one_mul, Int.mul_one, Nat.one_mul, Nat.mul_one, Int.natCast_one] at *
   have e : ((x.den : Int) + -x.num) * (c.den : Int) + -((c.den : Int) + -c.num) * (x.den : Int)
-      = -(x.num * c.den + -c.num * x.den) := by ring
+      = -(x.num * c.den + -c.num * x.den) := by iring
   rw [e, Int.natAbs_neg]; exact hx⟩
 
 /-- **The canonical continuous map E₂ → segment**, `fin k ↦ t(2ᵏ)`, `lo ↦ 0`, `hi ↦ 1`. -/

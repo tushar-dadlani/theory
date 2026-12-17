@@ -12,6 +12,7 @@
 -/
 import TDLean.Constructive.CxBSDpFour1
 import TDLean.Constructive.CxBSDpFour2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -72,7 +73,7 @@ theorem rhatP (q : Nat) (hp : IsPrime (q + 1)) (h3 : 3 ≤ q + 1) (K L : Nat) :
     · rw [CP_legP, chiP_legP hp h3, natmod_castP]
       refine eqv_of_eqP (congrArg ofZ (leg_congr (q + 1) ?_))
       obtain ⟨m, hm⟩ := dvd_sub_emod (q + 1) (((v * v + w * w : Nat)) : Int)
-      exact ⟨-m, by push_cast at hm ⊢; linear_combination -hm⟩
+      exact ⟨-m, by push_cast at hm ⊢; ilinear_combination -hm⟩
     · rw [← Nat.add_mod]; exact eqv_refl _
   refine eqv_trans e1 (eqv_trans (esum_fiber2P _ (fun v w => (K * v + L * w) % (q + 1)) (eQ q) (q + 1)
     (q + 1) (q + 1) fun v w _ _ => Nat.mod_lt _ hp0) ?_)
@@ -102,11 +103,11 @@ theorem rhatP (q : Nat) (hp : IsPrime (q + 1)) (h3 : 3 ≤ q + 1) (K L : Nat) :
       cases h : zmodz (q + 1) ((1 : Nat) : Int)
       · rfl
       · exact absurd ((zmodz_iff _ _).mp h) (TDLean.Millennium.BSD.CF.not_dvd_of_lt (by decide) (by omega))
-    have h0 : zmodz (q + 1) ((0 : Nat) : Int) = true := (zmodz_iff _ _).mpr ⟨0, by push_cast; ring⟩
+    have h0 : zmodz (q + 1) ((0 : Nat) : Int) = true := (zmodz_iff _ _).mpr ⟨0, by push_cast; iring⟩
     rw [h0, h1, if_pos rfl, if_neg (by decide)]
     congr 1
     push_cast
-    ring
+    iring
 
 end Cx
 

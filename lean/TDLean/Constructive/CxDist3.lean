@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDist2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -90,12 +91,12 @@ theorem imod_cast (P : Nat) (n : Int) : ((imod P n : Nat) : Int) = n % ((P : Int
     · subst h0
       rw [Nat.sub_zero, Nat.mod_self]
       have e : Int.negSucc m = ((P : Int) + 1) * (-(q : Int)) := by
-        rw [Int.negSucc_eq]; rw [Int.natCast_zero, Int.add_zero] at hqI; rw [← hqI]; ring
+        rw [Int.negSucc_eq]; rw [Int.natCast_zero, Int.add_zero] at hqI; rw [← hqI]; iring
       rw [e, Int.mul_emod_right]; rfl
     · rw [Nat.mod_eq_of_lt (show P + 1 - t < P + 1 by omega)]
       have e1 : ((P + 1 - t : Nat) : Int) = (P : Int) + 1 - t := by omega
       have e : Int.negSucc m = ((P : Int) + 1 - t) + ((P : Int) + 1) * (-(q : Int) - 1) := by
-        rw [Int.negSucc_eq, ← hqI]; ring
+        rw [Int.negSucc_eq, ← hqI]; iring
       rw [e1, e, Int.add_mul_emod_self_left, Int.emod_eq_of_lt (by omega) (by omega)]
 
 theorem icl_ifc (P b : Nat) (a : Int) :
@@ -135,8 +136,8 @@ theorem coset_iff {pN : Int} (_h1 : 1 ≤ pN) (e1 e2 : Int) :
   rw [emz_iff, emz_iff]
   constructor
   · rintro (⟨⟨k, hk⟩, ⟨l, hl⟩⟩ | ⟨⟨k, hk⟩, ⟨l, hl⟩⟩)
-    · exact ⟨⟨k + l, by linear_combination hk + hl⟩, ⟨l - k, by linear_combination hl - hk⟩⟩
-    · exact ⟨⟨k + l + 1, by linear_combination hk + hl⟩, ⟨l - k, by linear_combination hl - hk⟩⟩
+    · exact ⟨⟨k + l, by ilinear_combination hk + hl⟩, ⟨l - k, by ilinear_combination hl - hk⟩⟩
+    · exact ⟨⟨k + l + 1, by ilinear_combination hk + hl⟩, ⟨l - k, by ilinear_combination hl - hk⟩⟩
   · rintro ⟨⟨k, hk⟩, ⟨l, hl⟩⟩
     have hD := Int.emod_two_eq (k - l)
     have hdiv : k - l = 2 * ((k - l) / 2) + (k - l) % 2 := by omega
@@ -144,21 +145,21 @@ theorem coset_iff {pN : Int} (_h1 : 1 ≤ pN) (e1 e2 : Int) :
     rcases hD with h0 | h1'
     · rw [h0] at hdiv
       refine Or.inl ⟨⟨j, ?_⟩, ⟨j + l, ?_⟩⟩
-      · have : 2 * e1 = 2 * (4 * pN * j) := by linear_combination hk - hl + (4 * pN) * hdiv
+      · have : 2 * e1 = 2 * (4 * pN * j) := by ilinear_combination hk - hl + (4 * pN) * hdiv
         omega
-      · have : 2 * e2 = 2 * (4 * pN * (j + l)) := by linear_combination hk + hl + (4 * pN) * hdiv
+      · have : 2 * e2 = 2 * (4 * pN * (j + l)) := by ilinear_combination hk + hl + (4 * pN) * hdiv
         omega
     · rw [h1'] at hdiv
       refine Or.inr ⟨⟨j, ?_⟩, ⟨j + l, ?_⟩⟩
-      · have : 2 * (e1 - 2 * pN) = 2 * (4 * pN * j) := by linear_combination hk - hl + (4 * pN) * hdiv
+      · have : 2 * (e1 - 2 * pN) = 2 * (4 * pN * j) := by ilinear_combination hk - hl + (4 * pN) * hdiv
         omega
-      · have : 2 * (e2 - 2 * pN) = 2 * (4 * pN * (j + l)) := by linear_combination hk + hl + (4 * pN) * hdiv
+      · have : 2 * (e2 - 2 * pN) = 2 * (4 * pN * (j + l)) := by ilinear_combination hk + hl + (4 * pN) * hdiv
         omega
 
 theorem coset_excl {pN : Int} (h1 : 1 ≤ pN) (e1 e2 : Int) :
     ¬((4 * pN ∣ e1 ∧ 4 * pN ∣ e2) ∧ (4 * pN ∣ e1 - 2 * pN ∧ 4 * pN ∣ e2 - 2 * pN)) := by
   rintro ⟨⟨h, _⟩, ⟨h', _⟩⟩
-  exact dvd_two_p_false h1 (by have := Int.dvd_sub h h'; rwa [show e1 - (e1 - 2 * pN) = 2 * pN by ring] at this)
+  exact dvd_two_p_false h1 (by have := Int.dvd_sub h h'; rwa [show e1 - (e1 - 2 * pN) = 2 * pN by iring] at this)
 
 /-! ## The coset count -/
 
@@ -181,8 +182,8 @@ theorem cc_q {s t : Int} {c : Nat} (h : Cc pN a0 b0 s t c) : Qc pN a0 b0 s t := 
   rw [emz_iff] at h1 h2
   obtain ⟨k, hk⟩ := h1
   obtain ⟨l, hl⟩ := h2
-  exact ⟨emz_iff.2 ⟨(c : Int) + a0 * k + b0 * l, by linear_combination a0 * hk + b0 * hl - 4 * (c : Int) * hp⟩,
-    emz_iff.2 ⟨a0 * l - b0 * k, by linear_combination a0 * hl - b0 * hk⟩⟩
+  exact ⟨emz_iff.2 ⟨(c : Int) + a0 * k + b0 * l, by ilinear_combination a0 * hk + b0 * hl - 4 * (c : Int) * hp⟩,
+    emz_iff.2 ⟨a0 * l - b0 * k, by ilinear_combination a0 * hl - b0 * hk⟩⟩
 
 include hp hbez h1 in
 /-- **Existence** (Bézout): `π̄(α − β) ∈ gℤ[i]` gives a class `c < p` with `α − β − g′c ∈ gℤ[i]`. -/
@@ -193,9 +194,9 @@ theorem q_cc {s t : Int} (h : Qc pN a0 b0 s t) : ∃ c, c < pN ∧ Cc pN a0 b0 s
   obtain ⟨l, hl⟩ := hq2
   have hp0 : (pN : Int) ≠ 0 := by omega
   have hs : s = 4 * (a0 * k - b0 * l) :=
-    Int.eq_of_mul_eq_mul_left hp0 (by linear_combination a0 * hk - b0 * hl + s * hp)
+    Int.eq_of_mul_eq_mul_left hp0 (by ilinear_combination a0 * hk - b0 * hl + s * hp)
   have ht : t = 4 * (a0 * l + b0 * k) :=
-    Int.eq_of_mul_eq_mul_left hp0 (by linear_combination a0 * hl + b0 * hk + t * hp)
+    Int.eq_of_mul_eq_mul_left hp0 (by ilinear_combination a0 * hl + b0 * hk + t * hp)
   have hC := Int.emod_add_mul_ediv (u * (a0 * k - b0 * l) + w * (a0 * l + b0 * k)) (pN : Int)
   have hnn := Int.emod_nonneg (u * (a0 * k - b0 * l) + w * (a0 * l + b0 * k)) hp0
   have hlt := Int.emod_lt_of_pos (u * (a0 * k - b0 * l) + w * (a0 * l + b0 * k)) (show (0 : Int) < pN by omega)
@@ -204,8 +205,8 @@ theorem q_cc {s t : Int} (h : Qc pN a0 b0 s t) : ∃ c, c < pN ∧ Cc pN a0 b0 s
   refine ⟨r.toNat, by omega, ?_⟩
   have hc0 : ((r.toNat : Nat) : Int) = (u * (a0 * k - b0 * l) + w * (a0 * l + b0 * k)) - pN * qq := by omega
   refine ⟨emz_iff.2 ⟨a0 * qq - w * l, ?_⟩, emz_iff.2 ⟨b0 * qq + u * l, ?_⟩⟩
-  · linear_combination hs - 4 * a0 * hc0 - 4 * (a0 * k - b0 * l) * hbez + 4 * w * l * hp
-  · linear_combination ht - 4 * b0 * hc0 - 4 * (a0 * l + b0 * k) * hbez - 4 * u * l * hp
+  · ilinear_combination hs - 4 * a0 * hc0 - 4 * (a0 * k - b0 * l) * hbez + 4 * w * l * hp
+  · ilinear_combination ht - 4 * b0 * hc0 - 4 * (a0 * l + b0 * k) * hbez - 4 * u * l * hp
 
 include hbez in
 /-- **Uniqueness** modulo `p`. -/
@@ -219,7 +220,7 @@ theorem cc_unique {s t : Int} {c c' : Nat} (hc : Cc pN a0 b0 s t c) (hc' : Cc pN
   obtain ⟨k', hk'⟩ := h1'
   obtain ⟨l', hl'⟩ := h2'
   have h4 : 4 * ((c' : Int) - c) = 4 * ((pN : Int) * (u * (k - k') + w * (l - l'))) := by
-    linear_combination (-4 * ((c' : Int) - c)) * hbez + u * (hk - hk') + w * (hl - hl')
+    ilinear_combination (-4 * ((c' : Int) - c)) * hbez + u * (hk - hk') + w * (hl - hl')
   have h5 : ((c' : Int) - c) = (pN : Int) * (u * (k - k') + w * (l - l')) := by omega
   have h6 : ((c' : Int) - c) % (pN : Int) = 0 := by rw [h5]; exact Int.mul_emod_right _ _
   have := mod_small_zero (show (0 : Int) < pN by omega) (by omega) (by omega) h6

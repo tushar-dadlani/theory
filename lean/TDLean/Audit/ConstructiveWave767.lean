@@ -96,7 +96,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.RolleQ.fstT_spec
 
-/-- info: 'TDLean.Constructive.Cx.RolleQ.idx' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.RolleQ.idx' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.RolleQ.idx
 
@@ -120,7 +120,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.RolleQ.step
 
-/-- info: 'TDLean.Constructive.Cx.RolleQ.pt' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.RolleQ.pt' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.RolleQ.pt
 
@@ -128,7 +128,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.RolleQ.mq_two
 
-/-- info: 'TDLean.Constructive.Cx.RolleQ.sum_eqv' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.RolleQ.sum_eqv' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.RolleQ.sum_eqv
 
@@ -236,7 +236,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.DWf.all
 
-/-- info: 'TDLean.Constructive.Cx.neg_invSucc_le' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.neg_invSucc_le' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.neg_invSucc_le
 

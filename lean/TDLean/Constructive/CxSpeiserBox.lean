@@ -22,6 +22,7 @@
 import TDLean.Constructive.CxRouche
 import TDLean.Constructive.CxWindNonneg
 import TDLean.Constructive.CxCE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -94,7 +95,7 @@ theorem rouche_hom {r : Rct} {F F' G G' : Cx → Cx} (hF : HoloR r F F') (hG : H
     ⟨R.ofQ_eqv (me_one _), R.eqv_refl _⟩
   have zero : Eqv (ofR (R.ofQ (sk (16 * hCst hF hG (E' + 1) * M) 0))) (ofR (R.ofQ 0)) :=
     ⟨R.ofQ_eqv (by unfold Q.Eqv sk mq ofInt invSucc; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring), R.eqv_refl _⟩
+      show (0 : Q).den = 1 from rfl]; push_cast; iring), R.eqv_refl _⟩
   have eF := rint_congr ((hF.hom hG _ (sk_le (Nat.le_refl _))).ucs (E' + 1)).2 (hF.ucs (E' + 1)).2 hM hM fun z _ =>
     mul_respects (eqv_trans (add_respects (eqv_refl _) (mul_respects one (eqv_refl _))) (rh1one _ _))
       (kern_respects 0 0 _ (eqv_trans (add_respects (eqv_refl _) (mul_respects one (eqv_refl _))) (rh1one _ _)))
@@ -132,9 +133,9 @@ theorem sp_qc_le {c0 a c : Nat} (hc : (2 * c0 + 2) * (a + 1) ≤ c + 1) :
   unfold Q.Le invSucc; simp only [mul_num, mul_den]
   have h' : (((2 * c0 + 2) * (a + 1) : Nat) : Int) ≤ ((c + 1 : Nat) : Int) := Int.ofNat_le.2 hc
   push_cast at h' ⊢
-  calc _ = ((2 : Int) * c0 + 2) * (a + 1) := by ring
+  calc _ = ((2 : Int) * c0 + 2) * (a + 1) := by iring
     _ ≤ c + 1 := h'
-    _ = _ := by ring
+    _ = _ := by iring
 
 /-- **The segment from `f` to `−u` stays away from `0`** when `|f| ≥ 1/(c₀+1)` and `Re u/f ≤ −1/(a+1)`. -/
 theorem speiser_pt {f u : Cx} {s : Q} (hs0 : Q.Le 0 s) (hs1 : Q.Le s 1) {c0 a c : Nat}
@@ -158,7 +159,7 @@ theorem speiser_pt {f u : Cx} {s : Q} (hs0 : Q.Le 0 s) (hs1 : Q.Le s 1) {c0 a c 
       (e1 := .mul (.const (invSucc (2 * c0 + 1))) (.mul (.var 0) (.const (mq (2 * (c0 + 1)))))) (e2 := .var 0)
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-        push_cast; ring))))
+        push_cast; iring))))
 
 /-! ## The box lemma -/
 

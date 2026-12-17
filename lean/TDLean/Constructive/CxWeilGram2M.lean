@@ -28,6 +28,7 @@
 import TDLean.Constructive.CxGWLin
 import TDLean.Constructive.CxWeilFam0
 import TDLean.Constructive.CxWeilGram2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -65,7 +66,7 @@ theorem qG2_split (c0 c1 W0 W1 : R) : R.Eqv (c0 * c0 * W0 + R.ofQ 2 * (c0 * c1) 
       simp only [RE.ev]; unfold Q.Eqv
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (2 : Q).num = 2 from rfl,
         show (2 : Q).den = 1 from rfl]
-      push_cast; ring
+      push_cast; iring
 
 theorem qG2_lo (c0 c1 : R) (m : Q) : R.Eqv
     (R.ofQ (invSucc 1) * ((c0 + c1) * (c0 + c1) * R.ofQ m) + R.ofQ (invSucc 1) * ((c0 + -c1) * (c0 + -c1) * R.ofQ m))
@@ -76,7 +77,7 @@ theorem qG2_lo (c0 c1 : R) (m : Q) : R.Eqv
     (e2 := .mul (.const m) (.add (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1)))) fun v => by
       simp only [RE.ev]; generalize m = p; unfold Q.Eqv
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc]
-      push_cast; ring
+      push_cast; iring
 
 /-- **Strict positivity**: `Q(c) ≥ 8.1·10⁻⁴·(c₀² + c₁²)` for all real `c₀, c₁`. -/
 theorem weil_gram2_strict (c0 c1 : R) : R.Le (R.ofQ g2Min * (c0 * c0 + c1 * c1)) (qG2 c0 c1) := by
@@ -108,7 +109,7 @@ theorem qG2_alg (c0 c1 W0 W1 : R) :
       (.mul (.mul (.var 1) (.var 1)) (.var 2))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv
       simp only [add_num, add_den, mul_num, mul_den, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-      push_cast; ring
+      push_cast; iring
 
 /-- **The arithmetic side of `F ∗ F̃` is the Gram form**: `gWArith (admF c₀ c₁) ≈ Q(c)`. -/
 theorem gWArith_F (c0 c1 : R) : Eqv (gWArith (admF c0 c1)) (ofR (qG2 c0 c1)) :=

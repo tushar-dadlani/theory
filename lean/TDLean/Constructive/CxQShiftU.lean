@@ -15,6 +15,7 @@ import TDLean.Constructive.CxQShiftQ
 import TDLean.Constructive.CxWeilEdgeLow
 import TDLean.Constructive.CxPiCert
 import TDLean.Constructive.CxHardyNum
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -112,7 +113,7 @@ theorem qlb_one_sub {s : Cx} {K : Nat} (hre : R.Le (R.ofQ (invSucc K)) s.re) :
   have h2 : R.Eqv (R.ofQ 2 * R.ofQ (invSucc (2 * K + 1))) (R.ofQ (invSucc K)) :=
     RE.eqv [] (e1 := .mul (.const 2) (.const (invSucc (2 * K + 1)))) (e2 := .const (invSucc K)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-        show (2 : Q).den = 1 from rfl]; push_cast; ring
+        show (2 : Q).den = 1 from rfl]; push_cast; iring
   have he1 : R.Le (R.exp (-s.re)) (R.exp (-(R.ofQ 2 * R.ofQ (invSucc (2 * K + 1))))) :=
     R.exp_mono (R.neg_le_neg (R.le_trans (R.le_of_eqv h2) hre))
   have he2 : R.Le (R.exp (-(R.ofQ 2 * R.ofQ (invSucc (2 * K + 1))))) (R.ofQ 1 + -R.ofQ (invSucc (2 * K + 1))) :=
@@ -135,7 +136,7 @@ theorem qlb_kappa : R.Le (R.ofQ (invSucc 0)) (norm qnκ) := by
         simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv invSucc
         simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (2 : Q).num = 2 from rfl,
           show (2 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   refine R.le_trans ?_ (R.le_trans (R.le_abs_self' _) (Cx.abs_re_le _))
   refine R.le_trans ?_ (R.le_of_eqv (R.eqv_symm e))
   refine R.le_trans ?_ (R.mul_le_mul_nonneg pi_ge_cert (R.ofQ_le (invSucc_nonneg 1)))

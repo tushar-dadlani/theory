@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxStirAsym
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -42,7 +43,7 @@ theorem norm_wk_ge_k {j : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1)))
     R.Le (R.ofQ (mq (k + 1) * invSucc (2 * j + 1))) (norm (wk w k)) := by
   have h1 : Q.Le (invSucc (2 * j + 1)) 1 := invSucc_le_one _
   have e : Q.Eqv (mq (k + 1) * invSucc (2 * j + 1)) (invSucc (2 * j + 1) + mq k * invSucc (2 * j + 1)) := by
-    unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
   have hq : Q.Le (mq (k + 1) * invSucc (2 * j + 1)) (invSucc (2 * j + 1) + mq k) :=
     Q.le_of_eqv_of_le (Q.eqv_symm e) (Q.add_le_add (Q.le_refl _) (Q.le_of_le_of_eqv (Q.mul_le_mul_left' (ofInt_nonneg k) h1)
       (qmul_one _)))
@@ -132,7 +133,7 @@ theorem rk_dbound {j : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) w.
       (.const (mq (4 * j + 4) * invSucc k))))
     (e2 := .mul (.const (mq (rhoK j))) (.const (invSucc k * invSucc k))) fun v => by
       simp only [RE.ev]; unfold rhoK; generalize R.bound rCst = B; unfold Q.Eqv mq ofInt invSucc
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **The Stirling series** `ρ(w) = Σ_{k ≥ 0} r(w + k)`. -/
 def rhoS {j : Nat} (w : Cx) (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) w.re)

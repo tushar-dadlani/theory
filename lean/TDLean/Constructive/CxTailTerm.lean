@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRealPow
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -110,7 +111,7 @@ theorem sm1p1 (s : Cx) : Eqv (s + -ofR (R.ofQ 1) + ofR (R.ofQ 1)) s :=
    RE.eqv [s.im] (e1 := .add (.add (.var 0) (.neg (.const 0))) (.const 0)) (e2 := .var 0)
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring⟩
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem tder_eq (s : Cx) {m : Nat} (hm : 2 ≤ m) (a : Apart0 s) (b : Apart0 (s + -ofR (R.ofQ 1)))
     (τ : R) :

@@ -22,6 +22,7 @@ import TDLean.Constructive.CxRHXi
 import TDLean.Constructive.CxRH15
 import TDLean.Constructive.CxRShift
 import TDLean.Constructive.CxHurBox
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -41,7 +42,7 @@ theorem zcut_down {q q' : Q} (h : Q.Le q' q) : ZCut q → ZCut q'
   | ⟨w, h0, k, hk⟩ => ⟨w, h0, k, R.le_trans (R.ofQ_le (Q.add_le_add h (Q.le_refl _))) hk⟩
 
 theorem zc_half (q : Q) (k : Nat) : Q.Eqv ((q + invSucc (2 * k + 1)) + invSucc (2 * k + 1)) (q + invSucc k) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring_nf
+  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring_nf
 
 theorem zc_lt (q : Q) (k : Nat) : Q.Lt q (q + invSucc k) := qlt_add_pos q _ (invSucc_pos' k)
 
@@ -52,7 +53,7 @@ theorem zcut_open {q : Q} : ZCut q → ∃ q', Q.Lt q q' ∧ ZCut q'
 
 /-- **The cut is inhabited below `1/4`**: `1/4 − 1/(k+1)` is a member, by the zero `ρ₁` on the line. -/
 theorem zcut_quarter (k : Nat) : ZCut (invSucc 3 + -invSucc k) :=
-  ⟨rho15, rho15_zero, k, R.ofQ_le (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring_nf))⟩
+  ⟨rho15, rho15_zero, k, R.ofQ_le (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring_nf))⟩
 
 /-- **RH ⇔ `Θ ≤ 1/2`**: no rational above `1/4` (in `w`) is in the lower cut. A reformulation. -/
 theorem rh_iff_zcut : RiemannHypothesis ↔ ∀ q, Q.Lt (invSucc 3) q → ¬ ZCut q := by
@@ -64,7 +65,7 @@ theorem rh_iff_zcut : RiemannHypothesis ↔ ∀ q, Q.Lt (invSucc 3) q → ¬ ZCu
     · have hg := gd_gap hl
       exact h (invSucc 3 + invSucc (8 * hl.n + 7)) (zc_lt _ _) ⟨w, h0, 8 * hl.n + 7,
         R.le_trans (R.ofQ_le (Q.le_of_eqv (by
-          unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring_nf))) hg⟩
+          unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring_nf))) hg⟩
     · have h2 := gd_gap2 hl
       have hre : R.Le (R.ofQ (invSucc 3 + invSucc hl.n)) (R.ofQ (invSucc 1) + -w.re) :=
         R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc 3 + invSucc hl.n))

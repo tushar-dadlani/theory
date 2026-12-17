@@ -20,6 +20,7 @@
 import TDLean.Constructive.CxZSidePJ
 import TDLean.Constructive.CxZetaLogJ
 import TDLean.Constructive.CxEMHalf
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -123,7 +124,7 @@ theorem zeta_int_loPJ
       rw [Nat.cast_sub (by omega : 1 ≤ T)]; push_cast; omega
     have hT1 : Q.Le (mq (T - 1)) (zHt T iy) := Q.le_trans hq zHt_lo
     have e : Q.Eqv (mq (T - 1) * mq (2 ^ zkX T)) (mq ((T - 1) * 2 ^ zkX T)) := by
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
     exact Q.le_trans (mq_le_of k) (Q.le_of_eqv_of_le e (Q.mul_le_mul (ofInt_nonneg _) hT1 (ofInt_nonneg _) (Q.le_refl _)))
   have hU' := fun j (_ : j < 2 ^ (4 * J + 1)) => zmodelH_up hT zHt_lo (zHt_hi hiy) (6 * (zLB T + 1)) (rR1_nonneg (s := s)
     (K := 20 * (2 * n + 1))) (rR1_le hK10 hKs2) (4 * J + 1) j
@@ -190,7 +191,7 @@ theorem lo_form (k : Nat) (hk : 13 ≤ k) :
     fun v => by
       simp only [RE.ev]; generalize cZS = c; generalize L2q = l; generalize s17 = σ
       unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-      push_cast; ring
+      push_cast; iring
 
 /-- `u + (k + 6) ≤ 3L + 24`, `u = ⌈(7/10) lg zUH⌉` (W738; `8L + 28` with `u = ⌈(7/10) lg zUB⌉` in W737,
   `lg zUB² + (k + 6) ≤ 17L + 41` in W736). -/

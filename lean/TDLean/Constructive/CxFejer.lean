@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxGaussFT
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -31,14 +32,14 @@ theorem normSq_ee_sub (t : R) :
         simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
           show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
           show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring)
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
     (R.eqv_trans (R.add_respects (R.pyth θ) (R.eqv_refl _)) ?_)
   exact RE.eqv [R.cos θ] (e1 := .add (.const 1) (.add (.const 1) (.neg (.mul (.const 2) (.var 0)))))
     (e2 := .add (.const 2) (.neg (.mul (.const 2) (.var 0)))) fun v => by
       simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring
+        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring
 
 theorem normSq_ee_sub_le (t : R) : R.Le (normSq (ee t + -ofR (R.ofQ 1))) (R.ofQ 4) := by
   refine R.le_trans (R.le_of_eqv (normSq_ee_sub t)) ?_
@@ -60,7 +61,7 @@ theorem normSq_ee_sin (t : R) :
       (e2 := .add (.mul (.var 0) (.var 1)) (.mul (.var 0) (.var 1))) fun v => by
         simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv
         simp only [add_num, add_den, mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-          show (2 : Q).den = 1 from rfl]; push_cast; ring)) (R.cos_two_sin _))))) ?_)
+          show (2 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))) (R.cos_two_sin _))))) ?_)
   exact RE.eqv [R.sin (R.pi * t)]
     (e1 := .add (.const 2) (.neg (.mul (.const 2) (.add (.const 1) (.neg (.mul (.const 2)
       (.mul (.var 0) (.var 0))))))))
@@ -69,7 +70,7 @@ theorem normSq_ee_sin (t : R) :
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
         show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
-        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; ring
+        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; iring
 
 /-! ## The kernel -/
 
@@ -123,7 +124,7 @@ theorem fejer_geom (u : R) : ∀ M,
       (ee_respects (RE.eqv [u] (e1 := .add (.mul (.const (mq 1)) (.var 0)) (.mul (.const (mq M))
         (.var 0))) (e2 := .mul (.const (mq (M + 1))) (.var 0)) fun v => by
           simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-          simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))) (eqv_refl _))
+          simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)))) (eqv_refl _))
 
 theorem FKr_nonneg (M : Nat) (u : R) : R.Le (R.ofQ 0) (FKr M u) := normSq_nonneg _
 
@@ -179,13 +180,13 @@ theorem FKr_le {d : Nat} (hd : 1 ≤ d) (M : Nat) {u : R} (h1 : R.Le (R.ofQ (inv
       (e2 := .mul (.const 4) (.mul (.const (invSucc d * qhalf)) (.const (invSucc d * qhalf))))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv invSucc qhalf; simp only [mul_num, mul_den,
-          show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; push_cast; ring))
+          show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
       (R.mul_le_mul_left' (R.ofQ_le (by unfold Q.Le; decide)) hss)
   have hKd : R.Le (K * R.ofQ (invSucc d * invSucc d)) (R.ofQ 4) :=
     R.le_trans (R.mul_le_mul_left' hK0 h4) hK
   have e1 : Q.Eqv (invSucc d * invSucc d * mq ((d + 1) * (d + 1))) 1 := by
     unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   refine R.le_trans (R.le_of_eqv (R.eqv_trans (RE.eqv [K] (e1 := .var 0)
     (e2 := .mul (.var 0) (.const 1)) fun v => by qringc) (R.eqv_trans (R.mul_respects
       (R.eqv_refl K) (R.ofQ_eqv (Q.eqv_symm e1))) (RE.eqv [K]
@@ -197,7 +198,7 @@ theorem FKr_le {d : Nat} (hd : 1 ≤ d) (M : Nat) {u : R} (h1 : R.Le (R.ofQ (inv
               (e2 := .const (mq (4 * ((d + 1) * (d + 1))))) fun v => by
                 simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den,
                   show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl, Int.natCast_mul]
-                push_cast; ring)))
+                first | iring | (push_cast; iring))))
 
 /-! ## Orthogonality -/
 
@@ -260,7 +261,7 @@ theorem ortho {ω : Nat → Nat} (j l : Nat) (hg : UC01 (fun u => fe j u * fc l 
           (e1 := .add (.const (mq j)) (.neg (.const (mq (j + (n + 1))))))
           (e2 := .neg (.const (mq (n + 1)))) fun v => by
             simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num,
-              neg_den]; push_cast; ring) (R.eqv_refl u)))
+              neg_den]; first | iring | (push_cast; iring)) (R.eqv_refl u)))
       exact eqv_trans (int01_congr hg (eeS_uc hκ) e) (int_eeS_zero (n + 1) (by omega) _)
     · obtain ⟨n, rfl⟩ : ∃ n, j = l + (n + 1) := ⟨j - l - 1, by omega⟩
       have hκ := abs_mq_R (n + 1)
@@ -269,7 +270,7 @@ theorem ortho {ω : Nat → Nat} (j l : Nat) (hg : UC01 (fun u => fe j u * fc l 
           (e1 := .add (.const (mq (l + (n + 1)))) (.neg (.const (mq l))))
           (e2 := .const (mq (n + 1))) fun v => by
             simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num,
-              neg_den]; push_cast; ring) (R.eqv_refl u)))
+              neg_den]; first | iring | (push_cast; iring)) (R.eqv_refl u)))
       exact eqv_trans (int01_congr hg (eeS_uc hκ) e) (int_eeS_pos (n + 1) (by omega) _)
 
 /-! ## `∫₀¹ K_M = M` -/
@@ -326,7 +327,7 @@ theorem esum_ones : ∀ M, Eqv (esum (fun _ => ofR (R.ofQ 1)) M) (ofR (R.ofQ (mq
   | M + 1 => eqv_trans (add_respects (esum_ones M) (eqv_refl _))
       ⟨RE.eqv [] (e1 := .add (.const (mq M)) (.const 1)) (e2 := .const (mq (M + 1))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den,
-            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring,
+            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring,
         RE.eqv [] (e1 := .add (.const 0) (.const 0)) (e2 := .const 0) fun v => by qr2⟩
 
 theorem fefc_uc (j l : Nat) :
@@ -389,7 +390,7 @@ theorem esum_norm_c {f : Nat → Cx} {c : Nat} (hf : ∀ j, R.Le (norm (f j)) (R
       (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq (M * c))) (.const (mq c)))
         (e2 := .const (mq ((M + 1) * c))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, Int.natCast_mul]
-          push_cast; ring)))
+          first | iring | (push_cast; iring))))
 
 theorem fc_eq (l : Nat) (u : R) : Eqv (ee (-R.ofQ (mq l) * u)) (fc l u) :=
   ee_respects (RE.eqv [R.ofQ (mq l), u] (e1 := .mul (.neg (.var 0)) (.var 1))
@@ -468,13 +469,13 @@ theorem fejer_pt (k M : Nat) (u : R) :
           (R.le_of_eqv_of_le (norm_neg _) (hB _ abs01))) (R.le_of_eqv (RE.eqv []
             (e1 := .add (.const (mq B)) (.const (mq B))) (e2 := .const (mq (2 * B))) fun v => by
               simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den,
-                Int.natCast_mul]; push_cast; ring)))
+                Int.natCast_mul]; first | iring | (push_cast; iring))))
       refine R.le_trans (rmul_le2 hX hF (R.ofQ_le (ofInt_nonneg _)) hF0) (R.le_trans
         (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (2 * B)))
           (.const (mq (4 * ((ωH k + 1 + 1) * (ωH k + 1 + 1))))))
           (e2 := .const (mq (fejC B (ωH k + 1)))) fun v => by
             simp only [RE.ev]; unfold fejC Q.Eqv mq ofInt; simp only [mul_num, mul_den,
-              Int.natCast_mul]; push_cast; ring))
+              Int.natCast_mul]; first | iring | (push_cast; iring)))
         (R.le_trans (R.le_of_eqv (RE.eqv [R.ofQ (invSucc k) * (FKr M c)] (e1 := .const (mq (fejC B (ωH k + 1))))
           (e2 := .add (.const 0) (.const (mq (fejC B (ωH k + 1))))) fun v => by qringc))
           (R.add_le_add (R.mul_nonneg hε0 hF0) (R.le_refl _))))
@@ -506,7 +507,7 @@ theorem uc01_respects {g : R → Cx} {ω : Nat → Nat} (hg : UC01 g ω) {x y : 
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
 
 theorem FS_respects (M : Nat) {x y : R} (h : R.Eqv x y) : Eqv (FS M x) (FS M y) :=
   esum_respects' fun _ _ => ee_respects (R.mul_respects (R.eqv_refl _) h)
@@ -600,7 +601,7 @@ theorem fejer (k M : Nat) {ω : Nat → Nat} (hG : UC01 (fun u => H u * (FS M u 
   exact RE.eqv [R.ofQ (invSucc k) * R.ofQ (mq M) + R.ofQ (mq (fejC B (ωH k + 1)))]
     (e1 := .add (.var 0) (.var 0)) (e2 := .mul (.const (mq 2)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 end
 

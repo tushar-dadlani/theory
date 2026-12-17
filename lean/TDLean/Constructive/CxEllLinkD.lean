@@ -30,6 +30,7 @@
 -/
 import TDLean.Constructive.CxSplitHSym
 import TDLean.Constructive.CxEllDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -84,9 +85,9 @@ theorem ellTh1d_neg (x : Cx) : Eqv (ellTh1d (-x)) (ellTh1d x) := by
   show Eqv (ofZ (bsgn n) * ((ofZ (2 * n + 1) * cI) * ellTm 1 (2 * n + 1) (-x)))
     (ofR (R.ofQ 1) * (ofZ (bsgn (-n - 1)) * ((ofZ (2 * (-n - 1) + 1) * cI) * ellTm 1 (2 * (-n - 1) + 1) x)))
   have hT : Eqv (ellTm 1 (2 * n + 1) (-x)) (ellTm 1 (2 * (-n - 1) + 1) x) :=
-    eqv_trans (ellTm_neg 1 _ x) (ellTm_idx 1 x (by ring))
+    eqv_trans (ellTm_neg 1 _ x) (ellTm_idx 1 x (by iring))
   have hJ : Eqv (ofZ (2 * (-n - 1) + 1)) (-ofZ (2 * n + 1)) :=
-    eqv_trans (by rw [show 2 * (-n - 1) + 1 = -(2 * n + 1) by ring]; exact eqv_refl _) (ofZ_negE _)
+    eqv_trans (by rw [show 2 * (-n - 1) + 1 = -(2 * n + 1) by iring]; exact eqv_refl _) (ofZ_negE _)
   refine eqv_trans (mul_respects (ell_ofZ_mulE (ell_sgn_r1 n)) (mul_respects (eqv_refl _) hT)) ?_
   refine eqv_trans (lnk_neg_alg _ _ _) ?_
   exact mul_respects (eqv_refl _) (mul_respects (eqv_refl _) (mul_respects (mul_respects (eqv_symm hJ)
@@ -102,7 +103,7 @@ theorem lnk_tm_pI (j : Int) (x : Cx) :
     Eqv (ellTm 1 j (x + cI * ofR R.pi)) ((gq (R.ofQ (invSucc 3)) (-4) * ellPh (-2) x) * ellTm 1 (j + 2) x) := by
   refine eqv_trans (ellTm_congr 1 j (ell_pI x)) (eqv_trans (ellTm_hI j _) (eqv_trans (mul_respects (eqv_refl _)
     (ellTm_hI (j + 1) x)) ?_))
-  refine eqv_trans (ell_pI_alg _ _ _) (mul_respects (ellE_two x) (ellTm_idx 1 x (by ring)))
+  refine eqv_trans (ell_pI_alg _ _ _) (mul_respects (ellE_two x) (ellTm_idx 1 x (by iring)))
 
 theorem lnk_pI_alg (b J T Two Qx : Cx) :
     Eqv ((-ofR (R.ofQ 1) * b) * (((J + -Two) * cI) * (Qx * T)))
@@ -120,12 +121,12 @@ theorem lnk_d_pI_t (x : Cx) (n : Int) :
         -(ofZ 2 * cI) * (ofZ (bsgn (n + 1)) * ellTm 1 (2 * (n + 1) + 1) x))) := by
   have hT : Eqv (ellTm 1 (2 * n + 1) (x + cI * ofR R.pi))
       ((gq (R.ofQ (invSucc 3)) (-4) * ellPh (-2) x) * ellTm 1 (2 * (n + 1) + 1) x) :=
-    eqv_trans (lnk_tm_pI _ x) (mul_respects (eqv_refl _) (ellTm_idx 1 x (by ring)))
+    eqv_trans (lnk_tm_pI _ x) (mul_respects (eqv_refl _) (ellTm_idx 1 x (by iring)))
   have hb : Eqv (ofZ (bsgn n)) (-ofR (R.ofQ 1) * ofZ (bsgn (n + 1))) :=
     eqv_trans (ell_ofZ_mulE (ell_sgn_s1 n)) (mul_respects (eqv_trans (ofZ_negE 1) (neg_respects ofZ_one))
       (eqv_refl _))
   have hJ : Eqv (ofZ (2 * n + 1)) (ofZ (2 * (n + 1) + 1) + -ofZ 2) :=
-    eqv_trans (by rw [show 2 * n + 1 = 2 * (n + 1) + 1 + -2 by ring]; exact eqv_refl _)
+    eqv_trans (by rw [show 2 * n + 1 = 2 * (n + 1) + 1 + -2 by iring]; exact eqv_refl _)
       (eqv_trans (eqv_symm (ofZ_add _ _)) (add_respects (eqv_refl _) (ofZ_negE 2)))
   refine eqv_trans (mul_respects hb (mul_respects (mul_respects hJ (eqv_refl _)) hT)) ?_
   exact lnk_pI_alg _ _ _ _ _

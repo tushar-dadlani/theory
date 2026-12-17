@@ -24,6 +24,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWinRH
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -107,7 +108,7 @@ theorem len_dist {u : R} {D N : Nat} (h1 : R.Le (R.ofQ (lenQ D N)) u) (h2 : R.Le
   refine R.abs_le_of_both ?_ ?_
   · refine R.le_trans (R.add_le_add h2 (R.le_refl _)) (R.le_of_eqv ?_)
     exact RE.eqv [] (e1 := .add (.const (lenQ D (N + 1))) (.neg (.const (lenQ D N)))) (e2 := .const (invSucc D))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv lenQ; simp only [add_num, add_den, neg_num, neg_den, invSucc]; push_cast; ring
+      fun v => by simp only [RE.ev]; unfold Q.Eqv lenQ; simp only [add_num, add_den, neg_num, neg_den, invSucc]; push_cast; iring
   · refine R.le_trans (R.le_of_eqv ?_) (R.le_trans (R.add_le_add (R.le_refl (R.ofQ (lenQ D N))) (R.neg_le_neg h1))
       (R.le_trans (R.le_of_eqv ?_) (R.ofQ_le (invSucc_nonneg D))))
     · exact RE.eqv [u] (e1 := .neg (.add (.var 0) (.neg (.const (lenQ D N)))))

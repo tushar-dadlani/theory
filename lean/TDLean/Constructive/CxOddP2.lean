@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxOddP1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -60,7 +61,7 @@ theorem oT_bd (t : R) {n : Nat} (hn : R.Le (R.ofQ (mq n)) (R.abs t)) :
       (RE.eqv [r2 n] (e1 := .mul (.const (mq (gwK (4 * (p' + 1)) q))) (.mul (.const (mq 6)) (.var 0)))
         (e2 := .mul (.const (mq (gwK (4 * (p' + 1)) q * 6))) (.var 0)) fun v => by
           simp only [RE.ev]; generalize gwK (4 * (p' + 1)) q = G; unfold Q.Eqv
-          simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring))))
+          simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring))))
 
 /-- **The Gaussian under a shift, pointwise**: `‖g(t+h) − g(t) − h(−2at)g(t)‖ ≤ h² K (n+1)^{−2}` for `|t| ≥ n`. -/
 theorem gG_rem (t : R) (hq : Q) (hh : R.Le (R.abs (R.ofQ hq)) (R.ofQ 1)) {u1 : R}
@@ -86,7 +87,7 @@ theorem gG_rem (t : R) (hq : Q) (hh : R.Le (R.abs (R.ofQ hq)) (R.ofQ 1)) {u1 : R
     (e2 := .mul (.mul (.mul (.var 0) (.var 0)) (.const (mq (grK (4 * (p' + 1)) q * 6)))) (.var 1))
     fun v => by
       simp only [RE.ev]; generalize grK (4 * (p' + 1)) q = G; unfold Q.Eqv
-      simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring
 
 /-! ## The two halves -/
 

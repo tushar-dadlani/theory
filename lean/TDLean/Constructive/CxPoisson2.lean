@@ -5,6 +5,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPoisson
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -72,7 +73,7 @@ theorem coef_LInt (j l : Nat) {ω : Nat → Nat → Nat} {K : Nat}
           (e1 := .mul (.add (.const (mq j)) (.neg (.const (mq (j + (m + 1)))))) (.var 0))
           (e2 := .neg (.mul (.const (mq (m + 1))) (.var 0))) fun v => by
             simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-            simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring)))
+            simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring))))
       have hU' := gft_locuc p' q (m + 1) (hm := by omega)
       have hD' := gft_tdecay p' q (m + 1) (hm := by omega)
       exact eqv_trans (LInt_congr hU hD hU' hD' pt) (gauss_ft p' q (m + 1) (by omega) hU' hD')
@@ -91,7 +92,7 @@ theorem coef_LInt (j l : Nat) {ω : Nat → Nat → Nat} {K : Nat}
           (e1 := .mul (.add (.const (mq (l + (m + 1)))) (.neg (.const (mq l)))) (.var 0))
           (e2 := .neg (.mul (.const (mq (m + 1))) (.neg (.var 0)))) fun v => by
             simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-            simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring)))
+            simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring))))
       have e1 := LInt_congr hU hD hUn hDn pt
       have e2 := LInt_neg hU' hD' hUn hDn
       exact eqv_trans e1 (eqv_trans e2 (gauss_ft p' q (m + 1) (by omega) hU' hD'))
@@ -132,7 +133,7 @@ theorem coefG (j l : Nat) {ωF : Nat → Nat} (hFφ : UC01 (fun t => gPer p' q t
           (e1 := .mul (.add (.const (mq j)) (.neg (.const (mq (j + (m + 1)))))) (.var 0))
           (e2 := .neg (.mul (.const (mq (m + 1))) (.var 0))) fun v => by
             simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-            simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring))))
+            simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring)))))
       have hUh := locuc_congr pt hU'
       have hDh := decay_congr pt hD'
       exact eqv_trans (coefF hUg hDg hg2 _ _ hFφ hUh hDh) (coef_LInt p' q _ _ hUh hDh)
@@ -149,7 +150,7 @@ theorem coefG (j l : Nat) {ωF : Nat → Nat} (hFφ : UC01 (fun t => gPer p' q t
           (RE.eqv [u] (e1 := .mul (.add (.const (mq (l + (m + 1)))) (.neg (.const (mq l)))) (.var 0))
           (e2 := .neg (.mul (.const (mq (m + 1))) (.neg (.var 0)))) fun v => by
             simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-            simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring))))
+            simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring)))))
       have hUh := locuc_congr pt hUn
       have hDh := decay_congr pt hDn
       exact eqv_trans (coefF hUg hDg hg2 _ _ hFφ hUh hDh) (coef_LInt p' q _ _ hUh hDh)

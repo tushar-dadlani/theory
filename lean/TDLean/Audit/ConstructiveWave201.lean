@@ -23,7 +23,7 @@ import TDLean.Constructive.CxXiSide
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.xi_ok
 
-/-- info: 'TDLean.Constructive.Cx.tp_succ' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.tp_succ' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tp_succ
 

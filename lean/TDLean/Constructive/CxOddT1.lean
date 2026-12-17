@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxOddP4
 import TDLean.Constructive.CxThChi2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -123,14 +124,14 @@ theorem oT2_resR (k r : Nat) :
     Eqv (oT2 p' q P ((P + 1) * k + (r + 1))) (ofR (R.ofQ (mq (P + 1))) * oT p' q (tAo (aR P r) k)) := by
   have hQ : Q.Eqv (mq ((P + 1) * k + (r + 1))) (mq (P + 1) * (mq k + aR P r)) := by
     unfold aR Q.Eqv mq ofInt invSucc
-    simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; ring
+    simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; iring
   have hg : R.Eqv (gRl (ga p' (qSq q P)) (R.ofQ (mq ((P + 1) * k + (r + 1)))))
       (gRl (ga p' q) (tAo (aR P r) k)) := by
     refine R.eqv_trans (gRl_eq_of p' q (qSq q P) _ (mq k + aR P r) ?_) (R.exp_respects (R.neg_respects
       (R.mul_respects (R.eqv_refl _) (R.mul_respects (ofQ_add' _ _) (ofQ_add' _ _)))))
     unfold aR gx qr qSq Q.Eqv mq ofInt invSucc
     simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-    push_cast; ring
+    push_cast; iring
   refine eqv_trans (ofR_respects' (R.mul_respects (R.eqv_trans (R.ofQ_eqv hQ) (R.eqv_trans
     (ofQ_mulO _ _) (R.mul_respects (R.eqv_refl _) (ofQ_add' _ _)))) hg)) (oT_res_alg _ _ _)
 
@@ -142,14 +143,14 @@ theorem oT2_resL (k r : Nat) (hr : r ≤ P) :
   have hQ : Q.Eqv (mq ((r + d + 1) * k + d)) (-(mq (r + d + 1) * (-mq (k + 1) + aR (r + d) r))) := by
     unfold aR Q.Eqv mq ofInt invSucc
     simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-    push_cast; ring
+    push_cast; iring
   have hg : R.Eqv (gRl (ga p' (qSq q (r + d))) (R.ofQ (mq ((r + d + 1) * k + d))))
       (gRl (ga p' q) (tBo (aR (r + d) r) k)) := by
     refine R.eqv_trans (gRl_eq_of p' q (qSq q (r + d)) _ (-mq (k + 1) + aR (r + d) r) ?_) (R.exp_respects
       (R.neg_respects (R.mul_respects (R.eqv_refl _) (R.mul_respects (hneg_add _ _) (hneg_add _ _)))))
     unfold aR gx qr qSq Q.Eqv mq ofInt invSucc
     simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-    push_cast; ring
+    push_cast; iring
   refine eqv_trans (ofR_respects' (R.mul_respects (R.eqv_trans (R.ofQ_eqv hQ) (R.eqv_trans
     (ofQ_negE _) (R.neg_respects (R.eqv_trans (ofQ_mulO _ _) (R.mul_respects (R.eqv_refl _)
       (hneg_add _ _)))))) hg)) ?_

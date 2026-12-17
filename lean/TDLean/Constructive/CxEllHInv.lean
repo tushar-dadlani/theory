@@ -24,6 +24,7 @@
 import TDLean.Constructive.CxEllID4b
 import TDLean.Constructive.CxEllApart
 import TDLean.Constructive.CxEllDist
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -57,7 +58,7 @@ theorem hiT_C (x : Cx) (n : Int) : Eqv (hiT x n) (-cI * hiC x n) := by
     (e1 := .mul (.var 0) (.mul (.const (ofInt (4 * n + 1))) (.var 1)))
     (e2 := .mul (.neg .ci) (.add (.mul (.const 2) (.mul (.var 0) (.mul (.mul (.const (ofInt (2 * n + 1))) .ci) (.var 1))))
       (.neg (.mul .ci (.mul (.var 0) (.var 1))))))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 /-- The constant of `hiT_dom`. -/
 abbrev hiTK (x : Cx) : Nat :=
@@ -103,7 +104,7 @@ theorem hi_link_alg {T0 T1 h p Y : Cx} (hY : Eqv Y (p * ofR (R.ofQ (-invSucc 1))
       (.mul (.neg .ci) (.add (.mul (.const 2) (.var 1)) (.neg (.mul .ci (.var 0))))))))
     (e2 := .add (.mul (.neg (.mul .ci (.var 0))) (.add (.var 2) (.neg (.mul .ci (.mul (.var 3) (.const (-invSucc 1)))))))
       (.neg (.mul (.var 3) (.neg (.mul .ci (.var 1))))))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 /-- **The link at `z₂`**: `θ₁(πz₂)·h = (π/2)·G(πz₂)`. -/
 theorem hi_link : Eqv (ellTh1 hiA * id4h) ((ofR R.pi * ofR (R.ofQ (invSucc 1))) * hiG hiA) := by
@@ -131,22 +132,22 @@ def congr {z z' : Cx} (a : Inv4 z) (h : Eqv z z') : Inv4 z' :=
 
 def mul {z w : Cx} (a : Inv4 z) (b : Inv4 w) : Inv4 (z * w) :=
   ⟨a.v * b.v, eqv_trans (CE.eqv [z, w, a.v, b.v] (e1 := .mul (.mul (.var 0) (.var 1)) (.mul (.var 2) (.var 3)))
-    (e2 := .mul (.mul (.var 0) (.var 2)) (.mul (.var 1) (.var 3))) (fun v => by cering) (fun v => by cering))
+    (e2 := .mul (.mul (.var 0) (.var 2)) (.mul (.var 1) (.var 3))) (fun v => by ceringE) (fun v => by ceringE))
     (eqv_trans (mul_respects a.spec b.spec) (one_mul_eqv _))⟩
 
 def neg {z : Cx} (a : Inv4 z) : Inv4 (-z) :=
   ⟨-a.v, eqv_trans (CE.eqv [z, a.v] (e1 := .mul (.neg (.var 0)) (.neg (.var 1))) (e2 := .mul (.var 0) (.var 1))
-    (fun v => by cering) (fun v => by cering)) a.spec⟩
+    (fun v => by ceringE) (fun v => by ceringE)) a.spec⟩
 
 /-- Cancel a factor on the left: `zw` invertible gives `w` invertible. -/
 def right {z w : Cx} (a : Inv4 (z * w)) : Inv4 w :=
   ⟨z * a.v, eqv_trans (CE.eqv [z, w, a.v] (e1 := .mul (.var 1) (.mul (.var 0) (.var 2)))
-    (e2 := .mul (.mul (.var 0) (.var 1)) (.var 2)) (fun v => by cering) (fun v => by cering)) a.spec⟩
+    (e2 := .mul (.mul (.var 0) (.var 1)) (.var 2)) (fun v => by ceringE) (fun v => by ceringE)) a.spec⟩
 
 /-- Cancel a factor on the right: `zw` invertible gives `z` invertible. -/
 def left {z w : Cx} (a : Inv4 (z * w)) : Inv4 z :=
   ⟨w * a.v, eqv_trans (CE.eqv [z, w, a.v] (e1 := .mul (.var 0) (.mul (.var 1) (.var 2)))
-    (e2 := .mul (.mul (.var 0) (.var 1)) (.var 2)) (fun v => by cering) (fun v => by cering)) a.spec⟩
+    (e2 := .mul (.mul (.var 0) (.var 1)) (.var 2)) (fun v => by ceringE) (fun v => by ceringE)) a.spec⟩
 
 def ofExp (z : Cx) : Inv4 (exp z) := ⟨exp (-z), eqv_trans (mul_comm _ _) (exp_neg_mul z)⟩
 
@@ -190,7 +191,7 @@ theorem hiF_sum : Eqv (bzs hiF hiF_dom) (hiMi * hiG hiA) := bzs_cmul hiMi (hiT_d
 theorem hi_f0 : Eqv (hiF ((0 : Nat) : Int)) c1 := by
   show Eqv (hiMi * (ofZ 1 * (ofZ 1 * hiM))) c1
   exact eqv_trans (CE.eqv [hiMi, hiM] (e1 := .mul (.var 0) (.mul (.const (ofInt 1)) (.mul (.const (ofInt 1)) (.var 1))))
-    (e2 := .mul (.var 1) (.var 0)) (fun v => by cering) (fun v => by cering)) hiMi_spec
+    (e2 := .mul (.var 1) (.var 0)) (fun v => by ceringE) (fun v => by ceringE)) hiMi_spec
 
 /-- `e^{−iπ/2} = −i`. -/
 theorem hi_Pm1 : Eqv (ellPh (-1) ellHR) (-cI) := by
@@ -199,7 +200,7 @@ theorem hi_Pm1 : Eqv (ellPh (-1) ellHR) (-cI) := by
       (eqv_trans (ellPh0 _) ofZ_one))
   have e' : Eqv (cI * ellPh (-1) ellHR) c1 := eqv_trans (mul_respects (eqv_symm ell_2i_cI) (eqv_refl _)) e
   refine eqv_trans (CE.eqv [ellPh (-1) ellHR] (e1 := .var 0) (e2 := .mul (.neg .ci) (.mul .ci (.var 0)))
-    (fun v => by cering) (fun v => by cering)) (eqv_trans (mul_respects (eqv_refl _) e') ?_)
+    (fun v => by ceringE) (fun v => by ceringE)) (eqv_trans (mul_respects (eqv_refl _) e') ?_)
   exact CE.eqv [] (e1 := .mul (.neg .ci) (.const 1)) (e2 := .neg .ci) (fun v => by cering0) (fun v => by cering0)
 
 /-- `e^{−2ia} = −i·e^{−π/2}`. -/
@@ -211,7 +212,7 @@ theorem hi_P2 : Eqv (ellPh (-2) hiA) (-cI * ofR (R.exp (-R.piHalf))) := by
       (e1 := .mul (.const (ofInt (-2))) (.mul .ci (.mul (.add (.var 0) (.var 0))
         (.add (.const (invSucc 3)) (.neg (.mul .ci (.const (invSucc 3))))))))
       (e2 := .add (.mul (.const (ofInt (-1))) (.mul .ci (.var 0))) (.neg (.var 0)))
-      (fun v => by cering) (fun v => by cering)
+      (fun v => by ceringE) (fun v => by ceringE)
   have eneg : Eqv (exp (-ellHR)) (ofR (R.exp (-R.piHalf))) :=
     eqv_trans (exp_respects (show Eqv (-ellHR) (ofR (-R.piHalf)) from
       ⟨R.eqv_refl _, RE.eqv [] (e1 := .neg (.const 0)) (e2 := .const 0) fun v => by qrell⟩)) (exp_ofR _)
@@ -222,10 +223,10 @@ theorem hi_fm1_alg {Mi g P1 P2 : Cx} (hs : Eqv (g * P1 * Mi) c1) :
   refine eqv_trans (CE.eqv [Mi, g, P1, P2]
     (e1 := .mul (.var 0) (.mul (.const (ofInt (-1))) (.mul (.const (ofInt (-3))) (.mul (.var 1) (.mul (.var 2) (.var 3))))))
     (e2 := .mul (.mul (.const (ofInt 3)) (.mul (.mul (.var 1) (.var 2)) (.var 0))) (.var 3))
-    (fun v => by cering) (fun v => by cering)) ?_
+    (fun v => by ceringE) (fun v => by ceringE)) ?_
   refine eqv_trans (mul_respects (mul_respects (eqv_refl _) hs) (eqv_refl _)) ?_
   exact CE.eqv [P2] (e1 := .mul (.mul (.const (ofInt 3)) (.const 1)) (.var 0))
-    (e2 := .mul (.const (ofInt 3)) (.var 0)) (fun v => by cering) (fun v => by cering)
+    (e2 := .mul (.const (ofInt 3)) (.var 0)) (fun v => by ceringE) (fun v => by ceringE)
 
 theorem hi_fm1 : Eqv (hiF (Int.negSucc 0)) (ofZ 3 * ellPh (-2) hiA) := by
   show Eqv (hiMi * (ofZ (-1) * (ofZ (-3) * (gq (R.ofQ (invSucc 3)) (1 * (1 * 1)) * ellPh (-1) hiA)))) _
@@ -307,7 +308,7 @@ theorem hi_F_alg (A E1 s c B E2 : Cx) :
   CE.eqv [A, E1, s, c, B, E2]
     (e1 := .mul (.mul (.var 0) (.var 1)) (.mul (.var 2) (.mul (.var 3) (.mul (.var 4) (.var 5)))))
     (e2 := .mul (.var 2) (.mul (.var 3) (.mul (.var 0) (.mul (.var 4) (.mul (.var 5) (.var 1))))))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 /-- `M⁻¹`, `T(n)` written out. -/
 theorem hi_F_eq (n : Int) : Eqv (hiF n) (ofZ (bsgn n) * (ofZ (4 * n + 1) *
@@ -350,13 +351,13 @@ theorem hi_mm (m : Nat) : 0 ≤ (m : Int) * (m : Int) := Int.mul_nonneg (Int.nat
 theorem hi_j1 (m : Nat) : 6 * ((m : Int) + 1) ≤
     (2 * ((m + 1 : Nat) : Int) + 1) * (2 * ((m + 1 : Nat) : Int) + 1) - (2 * ((m + 1 : Nat) : Int) + 1) := by
   have e : (2 * ((m + 1 : Nat) : Int) + 1) * (2 * ((m + 1 : Nat) : Int) + 1) - (2 * ((m + 1 : Nat) : Int) + 1) =
-      4 * ((m : Int) * (m : Int)) + 10 * (m : Int) + 6 := by push_cast; ring
+      4 * ((m : Int) * (m : Int)) + 10 * (m : Int) + 6 := by push_cast; iring
   rw [e]; have h := hi_mm m; generalize (m : Int) * (m : Int) = Y at h ⊢; omega
 
 theorem hi_j2 (m : Nat) : 6 * ((m : Int) + 1) ≤
     (2 * Int.negSucc (m + 1) + 1) * (2 * Int.negSucc (m + 1) + 1) - (2 * Int.negSucc (m + 1) + 1) := by
   have e : (2 * Int.negSucc (m + 1) + 1) * (2 * Int.negSucc (m + 1) + 1) - (2 * Int.negSucc (m + 1) + 1) =
-      4 * ((m : Int) * (m : Int)) + 14 * (m : Int) + 12 := by rw [Int.negSucc_eq]; push_cast; ring
+      4 * ((m : Int) * (m : Int)) + 14 * (m : Int) + 12 := by rw [Int.negSucc_eq]; push_cast; iring
   rw [e]; have h := hi_mm m; generalize (m : Int) * (m : Int) = Y at h ⊢; omega
 
 theorem hi_c1 (m : Nat) : (4 * ((m + 1 : Nat) : Int) + 1).natAbs ≤ 4 * m + 7 :=

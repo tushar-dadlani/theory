@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxQuadS
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -104,7 +105,7 @@ theorem K3_bd (x : R) (hbox : ∀ a b, a ≤ N → b ≤ N → sBox A y0 ⟨x + 
       (R.ofQ (mq (bK A C0 + 1)) * R.ofQ (invSucc N1)) := by
     refine R.le_of_eqv_of_le (norm_respects (add_respects hp (eqv_refl _))) (R.le_trans ht (R.le_of_eqv (R.mul_respects (R.eqv_refl _) ?_)))
     refine R.eqv_trans (RE.eqv [R.rpowNeg (R.ofQ (invSucc 0)) N1] (e1 := .mul (.const (mq (0 + 1))) (.var 0)) (e2 := .var 0)
-      fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring) ?_
+      fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring) ?_
     exact R.eqv_trans (R.exp_respects (RE.eqv [R.lnat N1] (e1 := .neg (.mul (.const (invSucc 0)) (.var 0))) (e2 := .neg (.var 0))
       fun _ => by simp only [RE.ev]; qeqA)) (exp_neg_lnat N1)
   have he := eq4_norm_le (⟨x + -θ a b, R.ofQ yq⟩ : Cx)

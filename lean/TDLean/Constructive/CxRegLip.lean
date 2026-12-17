@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxLogChain2
 import TDLean.Constructive.CxCauchyPrep
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -91,38 +92,38 @@ theorem qSeg_end_gen {a b : Cx} {t : Q} (e : Q.Eqv t 1) : Eqv (b + ofR (R.ofQ t)
         simp only [RE.ev]; refine Q.eqv_trans (Q.add_respects (Q.eqv_refl _) (Q.add_respects (Q.mul_respects e (Q.eqv_refl _))
           (Q.eqv_refl _))) ?_; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
             show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring,
+            show (1 : Q).den = 1 from rfl]; push_cast; iring,
     RE.eqv [b.im, a.im, a.re, b.re] (e1 := .add (.var 0) (.add (.mul (.const t) (.add (.var 1) (.neg (.var 0))))
       (.mul (.const 0) (.add (.var 2) (.neg (.var 3)))))) (e2 := .var 1) fun v => by
         simp only [RE.ev]; refine Q.eqv_trans (Q.add_respects (Q.eqv_refl _) (Q.add_respects (Q.mul_respects e (Q.eqv_refl _))
           (Q.eqv_refl _))) ?_; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
             show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring⟩
+            show (1 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 theorem qSeg_zero_gen {a b : Cx} {t : Q} (e : Q.Eqv t 0) : Eqv (b + ofR (R.ofQ t) * (a + -b)) b :=
   ⟨RE.eqv [b.re, a.re, a.im, b.im] (e1 := .add (.var 0) (.add (.mul (.const t) (.add (.var 1) (.neg (.var 0))))
       (.neg (.mul (.const 0) (.add (.var 2) (.neg (.var 3))))))) (e2 := .var 0) fun v => by
         simp only [RE.ev]; refine Q.eqv_trans (Q.add_respects (Q.eqv_refl _) (Q.add_respects (Q.mul_respects e (Q.eqv_refl _))
           (Q.eqv_refl _))) ?_; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring,
+            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring,
     RE.eqv [b.im, a.im, a.re, b.re] (e1 := .add (.var 0) (.add (.mul (.const t) (.add (.var 1) (.neg (.var 0))))
       (.mul (.const 0) (.add (.var 2) (.neg (.var 3)))))) (e2 := .var 0) fun v => by
         simp only [RE.ev]; refine Q.eqv_trans (Q.add_respects (Q.eqv_refl _) (Q.add_respects (Q.mul_respects e (Q.eqv_refl _))
           (Q.eqv_refl _))) ?_; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 theorem qSeg_eqv_end (a b : Cx) (n : Nat) : Eqv (qSeg a b n (n + 1)) a :=
   qSeg_end_gen (by unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring)
+      show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
 
 theorem qSeg_eqv_zero (a b : Cx) (n : Nat) : Eqv (qSeg a b n 0) b :=
   qSeg_zero_gen (by unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring)
+      show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
 
 theorem qSeg_step (a b : Cx) (n i : Nat) :
     R.Eqv (norm (qSeg a b n (i + 1) + -qSeg a b n i)) (R.ofQ (invSucc n) * norm (a + -b)) := by
   have e : Q.Eqv (mq (i + 1) * invSucc n + -(mq i * invSucc n)) (invSucc n) := by
-    unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring)
   have e1 : Eqv (qSeg a b n (i + 1) + -qSeg a b n i) (ofR (R.ofQ (invSucc n)) * (a + -b)) :=
     eqv_trans (lf_ps b (ofR (R.ofQ (mq (i + 1) * invSucc n))) (ofR (R.ofQ (mq i * invSucc n))) a)
       (mul_respects (eqv_trans (LogHyp.ofR_sub (mq (i + 1) * invSucc n) (mq i * invSucc n)) ⟨R.ofQ_eqv e, R.eqv_refl _⟩)
@@ -136,7 +137,7 @@ theorem rl_tri_alg (A B C : Cx) : Eqv (A + -C) ((A + -B) + (B + -C)) :=
       fun v => by qr2⟩
 
 theorem rl_q_five (d : Nat) : Q.Le (invSucc (5 * (d + 1)) * mq 5) (invSucc d) := by
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 /-- **Local Lipschitz bounds are global on the strip piece.** -/
 theorem reg_lip {σL y0 : Q} (hσ : Q.Le 0 σL) {F : Cx → Cx} (hFe : ∀ {a b : Cx}, Eqv a b → Eqv (F a) (F b)) {L d0 : Nat}

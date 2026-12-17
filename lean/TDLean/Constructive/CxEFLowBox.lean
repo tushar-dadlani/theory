@@ -12,6 +12,7 @@
 -/
 import TDLean.Constructive.CxEFLowG
 import TDLean.Constructive.CxEFHoloJ
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -24,7 +25,7 @@ namespace Cx
 theorem inv_den_le {d : Q} (h : 1 ≤ d.num) : Q.Le (invSucc d.den) d := by
   have h1 := Int.mul_le_mul_of_nonneg_right h (show (0 : Int) ≤ ((d.den : Int) + 1) by omega)
   unfold Q.Le invSucc; simp only; push_cast
-  revert h1; ring_nf; intro h1; omega
+  revert h1; iring_nf; intro h1; omega
 
 /-- The constant of the low box: independent of `X`. -/
 abbrev KLow (T : Nat) : Nat := CGX 9 9 + zrK (T + 3)
@@ -95,7 +96,7 @@ theorem lowmar_q (m : Nat) :
   have h1 : (0 : Int) ≤ (m : Int) * m * m := Int.mul_nonneg h0 (by omega)
   have h2 : (0 : Int) ≤ (m : Int) * m * m * m := Int.mul_nonneg h1 (by omega)
   have h3 : (0 : Int) ≤ (m : Int) * m * m * m * m := Int.mul_nonneg h2 (by omega)
-  push_cast; revert h0 h1 h2 h3; ring_nf; intro h0 h1 h2 h3; omega
+  push_cast; revert h0 h1 h2 h3; iring_nf; intro h0 h1 h2 h3; omega
 
 section
 variable {T X : Nat} (hT : 4 ≤ T) {y : Q} {hy : Q.Lt (-y) y} (hy6 : Q.Le y (mq 6))

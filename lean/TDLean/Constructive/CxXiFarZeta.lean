@@ -20,6 +20,7 @@
 import TDLean.Constructive.CxDigammaLow
 import TDLean.Constructive.CxLogdFE
 import TDLean.Constructive.CxZetaExp
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 open Q
@@ -111,7 +112,7 @@ theorem far8_tail {σ : R} (h8 : R.Le (R.ofQ (mq 8)) σ) {N : Nat} (hN : 3 ≤ N
   refine R.le_trans (far8_term h8 (R.lnat_le_nat (N + 1))) (R.ofQ_le (far8_q_le ?_))
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hN
   exact Nat.le.intro (k := (k + 5) * (k ^ 7 + 35 * k ^ 6 + 525 * k ^ 5 + 4375 * k ^ 4 + 21875 * k ^ 3
-    + 62500 * k ^ 2 + 84375 * k + 28125)) (by ring)
+    + 62500 * k ^ 2 + 84375 * k + 28125)) (by iring)
 
 /-! ## The series `Σ log(n+1) (n+1)^{−σ}`, `σ ≥ 8` -/
 

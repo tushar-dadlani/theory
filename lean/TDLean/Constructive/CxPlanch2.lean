@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPlanch1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -75,10 +76,10 @@ theorem geo_bound (K : Nat) (n : Nat) :
   have h4 := R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg (K + 1))) h3
   refine R.le_trans (R.le_of_eqv ?_) (R.le_trans h4 (R.le_of_eqv ?_))
   · exact RE.eqv [S] (e1 := .var 0) (e2 := .mul (.const (mq (K + 1))) (.mul (.const (invSucc K)) (.var 0))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
   · exact RE.eqv [] (e1 := .mul (.const (mq (K + 1))) (.add (.const 1) (.const (invSucc K)))) (e2 := .const (mq (K + 2)))
       fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-! ## The Gaussian `e^{−t²/W²}` on blocks -/
 
@@ -120,10 +121,10 @@ theorem gWt_pt {b : Nat} {y : R} (hy : R.Le (R.ofQ (mq (b * W))) (R.abs y)) :
     unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
     have hE' : (E : Int) + 1 = (W : Int) * W := by
       have := congrArg (fun n : Nat => (n : Int)) hE; push_cast at this; exact this
-    rw [hE']; ring
+    rw [hE']; iring
   have hb' : R.Le (R.ofQ (mq b) * R.ofQ (invSucc 0)) (R.ofQ (invSucc E) * (y * y)) :=
     R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq b)) (.const (invSucc 0))) (e2 := .const (mq b)) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring)) hb
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring)) hb
   refine R.le_trans (R.le_of_eqv ?_) (R.neg_le_neg hb')
   exact RE.eqv [R.ofQ (invSucc E) * (y * y)] (e1 := .add (.mul (.const (invSucc E)) (.mul (.const 0) (.const 0))) (.neg (.var 0)))
     (e2 := .neg (.var 0)) fun _ => by simp only [RE.ev]; qeqA
@@ -140,7 +141,7 @@ theorem gblock_pos (b M : Nat) (hM : b * W + W ≤ M) :
     (R.mul_respects (R.eqv_refl _) (R.ofQ_eqv (mq_sub_abs _ _)))) ?_
   exact RE.eqv [R.pw rho1 b] (e1 := .add (.mul (.mul (.const (mq 2)) (.var 0)) (.const (mq W)))
     (.mul (.mul (.const (mq 2)) (.var 0)) (.const (mq W)))) (e2 := .mul (.const (mq (4 * W))) (.var 0)) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 include hE in
 /-- **A negative block**: `|∫_{−bW−W}^{−bW} e^{−t²/W²}| ≤ 4W e^{−b}`. -/
@@ -153,12 +154,12 @@ theorem gblock_neg (b M : Nat) (hM : b * W + W ≤ M) :
   refine R.le_trans (intI_bound_on _ _ _ hab hC fun y _ h2 => gWt_pt hE ?_) (R.le_of_eqv ?_)
   · refine R.le_trans ?_ (R.le_trans (R.neg_le_neg h2) (R.le_trans (R.le_abs_self' (-y)) (R.le_of_eqv (R.abs_neg_eqv y))))
     exact R.le_of_eqv (RE.eqv [] (e1 := .const (mq (b * W))) (e2 := .neg (.const (-mq (b * W)))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [neg_num, neg_den]; push_cast; ring)
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [neg_num, neg_den]; push_cast; iring)
   refine R.eqv_trans (R.add_respects (R.mul_respects (R.eqv_refl _) (R.ofQ_eqv (negmq_sub_abs _ _)))
     (R.mul_respects (R.eqv_refl _) (R.ofQ_eqv (negmq_sub_abs _ _)))) ?_
   exact RE.eqv [R.pw rho1 b] (e1 := .add (.mul (.mul (.const (mq 2)) (.var 0)) (.const (mq W)))
     (.mul (.mul (.const (mq 2)) (.var 0)) (.const (mq W)))) (e2 := .mul (.const (mq (4 * W))) (.var 0)) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 include hE in
 theorem ghalf_pos (hW : 1 ≤ W) : ∀ q M (hM : q * W + W ≤ M),
@@ -220,7 +221,7 @@ theorem gauss_int_le (hW : 1 ≤ W) (q M : Nat) (hM : q * W + W ≤ M) :
     (R.le_trans (ghalf_neg hE hW q M hM) (R.mul_le_mul_left' h4 hg)) (R.le_trans (ghalf_pos hE hW q M hM)
       (R.mul_le_mul_left' h4 hg))) (R.le_of_eqv ?_)))
   exact RE.eqv [] (e1 := .add (.mul (.const (mq (4 * W))) (.const (mq (0 + 2)))) (.mul (.const (mq (4 * W))) (.const (mq (0 + 2)))))
-    (e2 := .const (mq (16 * W))) fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+    (e2 := .const (mq (16 * W))) fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 end GBlock
 

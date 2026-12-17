@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxUC
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -24,7 +25,7 @@ theorem total_eqvQ (N : Nat) (c a b : Q) :
     Q.eqv_trans (abs_mul _ _) (Q.mul_respects (Q.eqv_refl _) (abs_invSucc N))
   refine Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) (Q.mul_respects (Q.eqv_refl _) e)) ?_
   generalize Q.abs (b - a) = A
-  unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **`|∫ₚ^q f| ≤ c |q − p|`** for `f` bounded by a rational `c ≥ 0`. -/
 theorem R.integral_abs_le_q {f : R → R} {M : Nat} {ω : Nat → Nat} {c : Q} (hc : Q.Le 0 c)
@@ -130,7 +131,7 @@ theorem deriv_lip {D : Cx → Prop} (hDe : ∀ {a b : Cx}, Eqv a b → D a → D
   exact RE.eqv [norm (a + -b)] (e1 := .add (.mul (.const (invSucc 0)) (.var 0))
     (.mul (.const (mq B)) (.var 0))) (e2 := .mul (.const (mq (B + 1))) (.var 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **`F` is uniformly continuous** on `D`, modulus `ω 0 + (B+1)(k+1)`. -/
 theorem deriv_ucF {D : Cx → Prop} (hDe : ∀ {a b : Cx}, Eqv a b → D a → D b) {F F' : Cx → Cx}
@@ -146,9 +147,9 @@ theorem deriv_ucF {D : Cx → Prop} (hDe : ∀ {a b : Cx}, Eqv a b → D a → D
 theorem q_small (S n K : Nat) :
     Q.Le (ofInt (S : Int) * invSucc (S * ((n + 1) * (K + 1)))) (invSucc n * invSucc K) := by
   refine Q.le_trans (ofInt_mul_invSucc_le (m := n * K + n + K) ?_) (Q.le_of_eqv ?_)
-  · have e : (n + 1) * (K + 1) = n * K + n + K + 1 := by ring
+  · have e : (n + 1) * (K + 1) = n * K + n + K + 1 := by iring
     rw [e]; omega
-  · unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, Int.natCast_mul]; push_cast; ring
+  · unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- The modulus of `F'`. -/
 abbrev ducω (ω : Nat → Nat) (B Mδ : Nat) (k : Nat) : Nat :=
@@ -218,13 +219,13 @@ theorem deriv_uc {D DS : Cx → Prop} (hDe : ∀ {a b : Cx}, Eqv a b → D a →
   refine R.le_of_eqv_of_le (RE.eqv [X] (e1 := .var 0)
     (e2 := .mul (.const (mq (n + 1))) (.mul (.const (invSucc n)) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring)
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring))
     (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) m2) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (mq (n + 1))) (.const (invSucc n * invSucc (3 * k + 2) +
         invSucc n * invSucc (3 * k + 2) + invSucc n * invSucc (3 * k + 2))))
       (e2 := .const (invSucc k)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-          invSucc, Int.natCast_mul]; push_cast; ring)))
+          invSucc, Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 end Cx
 

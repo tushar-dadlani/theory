@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxJensen
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -116,7 +117,7 @@ theorem abs_pt_one {a b : Q} (hab : Q.Le a b) (N : Nat) : Q.Eqv (Q.abs (ptk a b 
 theorem abs_pt_zero (a b : Q) (N : Nat) : Q.Eqv (Q.abs (ptk a b N 0 - a)) 0 :=
   Q.eqv_trans (Q.abs_respects (Q.eqv_trans (Q.add_respects (pt_zero a b N) (Q.eqv_refl _))
     (show Q.Eqv (a + -a) 0 by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring))) (Q.eqv_refl _)
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring))) (Q.eqv_refl _)
 
 theorem q_quarter : Q.Le ((invSucc 3 + invSucc 3) + invSucc 1) 1 := by unfold Q.Le invSucc; decide
 

@@ -9,6 +9,7 @@
 import TDLean.Constructive.CxArgPrin
 import TDLean.Constructive.ComplexLog
 import TDLean.Constructive.MVI
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -75,7 +76,7 @@ theorem N_lo {e S : Nat} {z : Cx} (hz : LD e S z) :
   refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc (lgCc e)))
     (e2 := .add (.mul (.const (invSucc e)) (.const (invSucc e))) (.const 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv invSucc lgCc; simp only [add_num, add_den, mul_num, mul_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
     (R.add_le_add (rmul_le2 hz.1 hz.1 (R.le_trans h0 hz.1) h0) (R.mul_self_nonneg _))
 
 theorem N_hi {e S : Nat} {z : Cx} (hz : LD e S z) :
@@ -93,7 +94,7 @@ theorem N_hi {e S : Nat} {z : Cx} (hz : LD e S z) :
   refine R.le_of_eqv_of_le (R.abs_of_nonneg hN0) (R.le_trans (R.le_of_eqv e1) (R.le_trans ?_
     (R.le_trans (rmul_le2 hn hn (R.ofQ_le (ofInt_nonneg _)) hn0) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (mq S)) (.const (mq S))) (e2 := .const (mq (S * S))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; first | iring | (push_cast; iring))))))
   have hx := R.mul_nonneg (R.abs_nonneg z.re) (R.abs_nonneg z.im)
   refine R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv [R.abs z.re * R.abs z.re + R.abs z.im * R.abs z.im]
     (e1 := .var 0) (e2 := .add (.var 0) (.add (.const 0) (.const 0))) fun v => by qringc))
@@ -118,7 +119,7 @@ theorem N_diff {e S : Nat} {z w : Cx} (hz : LD e S z) (hw : LD e S w) :
       (.add (.mul (.const (mq S)) (.var 1)) (.mul (.const (mq S)) (.var 1))))
     (e2 := .mul (.const (mq (2 * S))) (.add (.var 0) (.var 1))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; generalize v 1 = y; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 /-- **The real part of `log` is Lipschitz.** -/
 theorem lg_re_lip {e S : Nat} {z w : Cx} (hz : LD e S z) (hw : LD e S w) :
@@ -139,7 +140,7 @@ theorem lg_re_lip {e S : Nat} {z w : Cx} (hz : LD e S z) (hw : LD e S w) :
   exact RE.eqv [norm (w + -z)] (e1 := .mul (.const qhalf) (.mul (.const (mq (lgCL e S)))
     (.mul (.const (mq (2 * S))) (.var 0)))) (e2 := .mul (.const (mq (lgCL e S * S))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; generalize lgCL e S = C; unfold Q.Eqv mq ofInt qhalf
-      simp only [mul_num, mul_den]; push_cast; ring
+      simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
 
 abbrev lgCI (e S : Nat) : Nat := (e + 1) + S * ((e + 1) * (e + 1))
 
@@ -154,7 +155,7 @@ theorem lg_im_lip {e S : Nat} {z w : Cx} (hz : LD e S z) (hw : LD e S w) :
     fun hu => R.le_trans (R.le_of_eqv (R.abs_mul_eqv _ _)) (R.le_trans (R.mul_le_mul_nonneg (abs_im_le_S hu)
       (R.abs_nonneg _)) (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) (R.invC_bound e _)) (R.le_trans
         (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq S)) (.const (mq (e + 1)))) (e2 := .const (mq (S * (e + 1))))
-          fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))
+          fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)))
         (R.ofQ_le (ofInt_le (Int.ofNat_le.2 (Nat.le_succ _)))))))
   have al := R.arctan_lip (M := S * (e + 1) + 1) (by omega) (bnd hz) (bnd hw)
   have pd := prod_diff (a := R.invC e z.re) (a' := R.invC e w.re) (b := z.im) (b' := w.im)
@@ -174,7 +175,7 @@ theorem lg_im_lip {e S : Nat} {z w : Cx} (hz : LD e S z) (hw : LD e S w) :
     (e1 := .add (.mul (.const (mq (e + 1))) (.var 0)) (.mul (.const (mq S)) (.mul (.const (mq ((e + 1) * (e + 1)))) (.var 1))))
     (e2 := .add (.mul (.const (mq (e + 1))) (.var 0)) (.mul (.const (mq (S * ((e + 1) * (e + 1))))) (.var 1))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; generalize v 1 = y; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)) ?_
+      simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring))) ?_
   refine R.le_trans (R.add_le_add (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_le (Int.ofNat_le.2 (Nat.le_add_right (e + 1)
     (S * ((e + 1) * (e + 1))))))) h2) (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_le (Int.ofNat_le.2
       (Nat.le_add_left (S * ((e + 1) * (e + 1))) (e + 1))))) h1)) (R.le_of_eqv ?_)
@@ -192,7 +193,7 @@ theorem lg_lip {e S : Nat} {z w : Cx} (hz : LD e S z) (hw : LD e S w) :
   exact RE.eqv [norm (w + -z)] (e1 := .add (.mul (.const (mq (lgCL e S * S))) (.var 0)) (.mul (.const (mq (lgCI e S))) (.var 0)))
     (e2 := .mul (.const (mq (lgK e S))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold lgK; generalize lgCL e S * S = A; generalize lgCI e S = B
-      unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem lh_iz_alg (I Z E : Cx) : Eqv (I * (Z * E + -Z)) ((I * Z) * E + -(I * Z)) :=
   ⟨RE.eqv [I.re, I.im, Z.re, Z.im, E.re, E.im]
@@ -270,7 +271,7 @@ theorem lg_hasDeriv (e S : Nat) :
     (.mul (.const (mq (lgK e S))) (.var 0))) (.const (mq (eB (lgK e S)))))
     (e2 := .mul (.mul (.const (mq (lgK e S * lgK e S * eB (lgK e S)))) (.var 0)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; generalize lgK e S = K; generalize eB K = E
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)) ?_
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; first | iring | (push_cast; iring))) ?_
   refine R.le_trans (R.mul_le_mul_nonneg (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hh) hn)
     (R.mul_le_mul_nonneg (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (lgK e S * lgK e S * eB (lgK e S))))
       (.const (invSucc (lgW e S k)))) (e2 := .const (mq (lgK e S * lgK e S * eB (lgK e S)) *

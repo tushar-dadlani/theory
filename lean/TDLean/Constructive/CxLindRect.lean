@@ -13,6 +13,7 @@
 import TDLean.Constructive.CxCauchyEst
 import TDLean.Constructive.CxIntHolo
 import TDLean.Constructive.CxStirR
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -69,7 +70,7 @@ theorem q_y01 (y0 : Q) : Q.Lt (y0 + -1) (y0 + 1) := by
     show (1 : Q).den = 1 from rfl]; push_cast
   have h := Int.mul_pos (show (0 : Int) < y0.den by have := y0.den_pos; omega)
     (show (0 : Int) < y0.den by have := y0.den_pos; omega)
-  ring_nf; ring_nf at h; omega
+  iring_nf; iring_nf at h; omega
 
 /-- The rectangle `[1/4, 1/2 + δ] × [y₀ − 1, y₀ + 1]`. -/
 def lRct (y0 δ : Q) (hδ : Q.Le 0 δ) : Rct :=
@@ -123,7 +124,7 @@ theorem side_right (y0 δ : Q) (z : Cx) (hz : R.Eqv z.re (R.ofQ (invSucc 1 + δ)
     (.add (.const (invSucc 1 + δ)) (.neg (.const (invSucc 1))))) (.add (.const (invSucc 1 + δ)) (.neg (.const (invSucc 1)))))
     (e2 := .const (δ * δ + δ)) fun _ => by
       simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]
-      push_cast; ring
+      push_cast; iring
 
 /-- Top and bottom: `b = ±1` and `−1/4 ≤ a ≤ 1/4`, so `a² + a − b² ≤ −3/16`. -/
 theorem side_tb {a b : R} (h1 : R.Le (R.ofQ (-invSucc 3)) a) (h2 : R.Le a (R.ofQ (invSucc 3)))
@@ -190,18 +191,18 @@ theorem lind_core {H : Cx → Cx} (hHe : ∀ {a b : Cx}, Eqv a b → Eqv (H a) (
         simp only [RE.ev]; unfold Q.Eqv invSucc; decide)) (R.add_le_add hlo (R.le_refl _)))
       (R.le_trans (R.add_le_add hhi (R.le_refl _)) (R.le_trans (R.le_of_eqv (RE.eqv []
         (e1 := .add (.const (invSucc 1 + δ)) (.neg (.const (invSucc 1)))) (e2 := .const δ) fun _ => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
         (R.ofQ_le hδ4))) ?_
     show R.Eqv ((R.ofQ y + -R.ofQ y0) * (R.ofQ y + -R.ofQ y0)) (R.ofQ 1)
     rcases hy with h | h <;> rw [h]
     · exact RE.eqv [] (e1 := .mul (.add (.const (y0 + -1)) (.neg (.const y0))) (.add (.const (y0 + -1)) (.neg (.const y0))))
         (e2 := .const 1) fun _ => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
-            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
     · exact RE.eqv [] (e1 := .mul (.add (.const (y0 + 1)) (.neg (.const y0))) (.add (.const (y0 + 1)) (.neg (.const y0))))
         (e2 := .const 1) fun _ => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
-            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   have hb : ∀ t, R.Le (norm (H (hp (lRct y0 δ hδ).y1 (lRct y0 δ hδ).x1 (lRct y0 δ hδ).x2 t) *
         lW lam (ctr (invSucc 1) y0) (hp (lRct y0 δ hδ).y1 (lRct y0 δ hδ).x1 (lRct y0 δ hδ).x2 t)))
         (Qr * (R.ofQ (mq 2) * R.exp (lam * R.ofQ (δ * δ + δ))) + P * (R.ofQ (mq 2) * R.exp (lam * R.ofQ (-q316)))) ∧

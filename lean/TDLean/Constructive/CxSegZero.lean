@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxPdil
 import TDLean.Constructive.CxHurBox
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -87,8 +88,8 @@ theorem q_left {P K N i : Nat} (h : P * K * (i + 1) ≤ N + 1) : Q.Le (mq P * (m
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
   have h' := Int.ofNat_le.mpr h
   push_cast at h'
-  have e1 : (P : Int) * ((K : Int) * 1) * ((i : Int) + 1) = (P : Int) * K * ((i : Int) + 1) := by ring
-  have e2 : (1 : Int) * (1 * (1 * ((N : Int) + 1))) = (N : Int) + 1 := by ring
+  have e1 : (P : Int) * ((K : Int) * 1) * ((i : Int) + 1) = (P : Int) * K * ((i : Int) + 1) := by iring
+  have e2 : (1 : Int) * (1 * (1 * ((N : Int) + 1))) = (N : Int) + 1 := by iring
   rw [e1, e2]; exact h'
 
 theorem q_right {P C Mk M i : Nat} (hP : 1 ≤ P) (h : 2 * C * Mk * (i + 1) ≤ M + 1) :
@@ -103,9 +104,9 @@ theorem q_right {P C Mk M i : Nat} (hP : 1 ≤ P) (h : 2 * C * Mk * (i + 1) ≤ 
   have key : (P : Int) * (P * (M + 1)) * (2 * C * Mk * (i + 1)) ≤ (P : Int) * (P * (M + 1)) * ((M : Int) + 1) :=
     Int.mul_le_mul_of_nonneg_left h' (Int.mul_nonneg hP' hp)
   have e1 : (P : Int) * ((C : Int) * ((1 * ((P : Int) * ((M : Int) + 1) - 1 + 1) + 1 * ((P : Int) * ((M : Int) + 1) - 1 + 1)) * (Mk : Int))) * ((i : Int) + 1)
-      = (P : Int) * (P * (M + 1)) * (2 * C * Mk * (i + 1)) := by ring
+      = (P : Int) * (P * (M + 1)) * (2 * C * Mk * (i + 1)) := by iring
   have e2 : (1 : Int) * (1 * (1 * ((((P : Int) * ((M : Int) + 1) - 1 + 1) * ((P : Int) * ((M : Int) + 1) - 1 + 1)) * 1)))
-      = (P : Int) * (P * (M + 1)) * ((M : Int) + 1) := by ring
+      = (P : Int) * (P * (M + 1)) * ((M : Int) + 1) := by iring
   rw [e1, e2]; exact key
 
 section Main
@@ -149,7 +150,7 @@ theorem coef_step {M0 K : Nat} {e : Nat → Q} (he : ∀ N, Q.Le (e N) (mq K * i
   have hinv : R.Eqv (R.pw (R.ofQ (mq (M + 1))) k * R.pw (R.ofQ (invSucc M)) k) (R.ofQ 1) := by
     refine R.eqv_trans (R.eqv_symm (R.pw_mul _ _ k)) (R.eqv_trans (R.pw_respects (R.eqv_trans (ofQ_mulE _ _)
       (R.ofQ_eqv (show Q.Eqv (mq (M + 1) * invSucc M) 1 by unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))) k) ?_)
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))) k) ?_)
     exact pw_one_eqv1 k
   have hak : R.Eqv (norm (a k)) (R.pw (R.ofQ (mq (M + 1))) k * norm (sT a (invSucc M) k)) :=
     R.eqv_symm (R.eqv_trans (R.mul_respects (R.eqv_refl _) (norm_pow_ofQ (invSucc_nonneg M) k _))
@@ -202,7 +203,7 @@ theorem cR_le2 (m BS N : Nat) : Q.Le (cR m BS N + cR m BS N) (mq (2 * (BS * (2 *
   have h := qpw_half_le N
   refine Q.le_of_eqv_of_le (a := mq (2 * (BS * (2 * (2 * m + 1 + 1)) * 16)) * TDLean.Constructive.qpw (invSucc 1) N) ?_
     (Q.mul_le_mul_left' (ofInt_nonneg _) h)
-  unfold cR Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+  unfold cR Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 section Seg
 variable {F F' : Cx → Cx} {z0 : Cx} {m : Nat} {ωF ωu : Nat → Nat} {BF BF' BS : Nat}

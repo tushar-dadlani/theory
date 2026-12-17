@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRules
+import TDLean.Core.Ring
 
 set_option linter.unusedSimpArgs false
 
@@ -72,7 +73,7 @@ theorem cos_deriv_eqv (e1 e2 : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [qhalf, qmhalf, add_num, add_den, neg_num,
         neg_den, mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [e1.re, e1.im, e2.re, e2.im]
     (e1 := (.add (.mul (.const qhalf) (.add (.add (.mul (.var 0) (.add (.mul (.const 0) (.const
       0)) (.mul (.const 1) (.const 1)))) (.mul (.var 1) (.add (.mul (.const 0) (.const 1)) (.neg
@@ -90,7 +91,7 @@ theorem cos_deriv_eqv (e1 e2 : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [qhalf, qmhalf, add_num, add_den, neg_num,
         neg_den, mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem sin_deriv_eqv (e1 e2 : Cx) :
     Eqv (mhalfI * (e1 * (I * ofR (R.ofQ 1)) + -(e2 * (-I * ofR (R.ofQ 1)))))
@@ -112,7 +113,7 @@ theorem sin_deriv_eqv (e1 e2 : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [qhalf, qmhalf, add_num, add_den, neg_num,
         neg_den, mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [e1.re, e1.im, e2.re, e2.im]
     (e1 := (.add (.mul (.const 0) (.add (.add (.mul (.var 0) (.add (.mul (.const 0) (.const 0))
       (.mul (.const 1) (.const 1)))) (.mul (.var 1) (.add (.mul (.const 0) (.const 1)) (.neg (.mul
@@ -130,7 +131,7 @@ theorem sin_deriv_eqv (e1 e2 : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [qhalf, qmhalf, add_num, add_den, neg_num,
         neg_den, mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem norm_I : R.Le (norm I) (R.ofQ (mq 1)) :=
   R.le_of_eqv_of_le (R.add_respects R.abs_zero_eqv (RE.eqv [] (e1 := .abs (.const 1))
@@ -175,7 +176,7 @@ theorem cos_real_eqv (w : Cx) : Eqv (half * (w + conj w)) (ofR w.re) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [qhalf, qmhalf, add_num, add_den, neg_num,
         neg_den, mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [w.re, w.im]
     (e1 := (.add (.mul (.const qhalf) (.add (.var 1) (.neg (.var 1)))) (.mul (.const 0) (.add
       (.var 0) (.var 0)))))
@@ -184,7 +185,7 @@ theorem cos_real_eqv (w : Cx) : Eqv (half * (w + conj w)) (ofR w.re) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [qhalf, qmhalf, add_num, add_den, neg_num,
         neg_den, mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem sin_real_eqv (w : Cx) : Eqv (mhalfI * (w + -conj w)) (ofR w.im) :=
   ⟨RE.eqv [w.re, w.im]
@@ -195,7 +196,7 @@ theorem sin_real_eqv (w : Cx) : Eqv (mhalfI * (w + -conj w)) (ofR w.im) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [qhalf, qmhalf, add_num, add_den, neg_num,
         neg_den, mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [w.re, w.im]
     (e1 := (.add (.mul (.const 0) (.add (.var 1) (.neg (.neg (.var 1))))) (.mul (.const qmhalf)
       (.add (.var 0) (.neg (.var 0))))))
@@ -204,7 +205,7 @@ theorem sin_real_eqv (w : Cx) : Eqv (mhalfI * (w + -conj w)) (ofR w.im) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [qhalf, qmhalf, add_num, add_den, neg_num,
         neg_den, mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem I_mul_ofR (x : R) : Eqv (I * ofR x) ⟨R.ofQ 0, x⟩ :=
   ⟨RE.eqv [x] (e1 := .add (.mul (.const 0) (.var 0)) (.neg (.mul (.const 1) (.const 0))))
@@ -212,12 +213,12 @@ theorem I_mul_ofR (x : R) : Eqv (I * ofR x) ⟨R.ofQ 0, x⟩ :=
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
           show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; ring,
+          show (1 : Q).den = 1 from rfl]; iring,
     RE.eqv [x] (e1 := .add (.mul (.const 0) (.const 0)) (.mul (.const 1) (.var 0)))
       (e2 := .var 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
           Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring⟩
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring⟩
 
 theorem negI_mul_ofR (x : R) : Eqv (-I * ofR x) ⟨R.ofQ 0, -x⟩ :=
   ⟨RE.eqv [x] (e1 := .add (.mul (.neg (.const 0)) (.var 0))
@@ -225,13 +226,13 @@ theorem negI_mul_ofR (x : R) : Eqv (-I * ofR x) ⟨R.ofQ 0, -x⟩ :=
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
           show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; ring,
+          show (1 : Q).den = 1 from rfl]; iring,
     RE.eqv [x] (e1 := .add (.mul (.neg (.const 0)) (.const 0)) (.mul (.neg (.const 1)) (.var 0)))
       (e2 := .neg (.var 0)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
           show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; ring⟩
+          show (1 : Q).den = 1 from rfl]; iring⟩
 
 theorem exp_I_ofR (x : R) : Eqv (exp (I * ofR x)) (cis x) :=
   eqv_trans (exp_respects (I_mul_ofR x)) (exp_I_mul x)
@@ -271,7 +272,7 @@ theorem pyth_eqv (e1 e2 : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [qhalf, qmhalf, add_num, add_den, neg_num,
         neg_den, mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [e1.re, e1.im, e2.re, e2.im]
     (e1 := (.add (.add (.mul (.add (.mul (.const qhalf) (.add (.var 0) (.var 2))) (.neg (.mul
       (.const 0) (.add (.var 1) (.var 3))))) (.add (.mul (.const qhalf) (.add (.var 1) (.var 3)))
@@ -289,7 +290,7 @@ theorem pyth_eqv (e1 e2 : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [qhalf, qmhalf, add_num, add_den, neg_num,
         neg_den, mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem exp_mul_exp_neg (z : Cx) : Eqv (exp (I * z) * exp (-I * z)) (ofR (R.ofQ 1)) := by
   refine eqv_trans (eqv_symm (exp_add _ _)) (eqv_trans (exp_respects (show
@@ -301,14 +302,14 @@ theorem exp_mul_exp_neg (z : Cx) : Eqv (exp (I * z) * exp (-I * z)) (ofR (R.ofQ 
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
           show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; ring,
+          show (1 : Q).den = 1 from rfl]; iring,
     RE.eqv [z.re, z.im] (e1 := .add (.add (.mul (.const 0) (.var 1)) (.mul (.const 1) (.var 0)))
       (.add (.mul (.neg (.const 0)) (.var 1)) (.mul (.neg (.const 1)) (.var 0))))
       (e2 := .const 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
           show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; ring⟩
+          show (1 : Q).den = 1 from rfl]; iring⟩
 
 /-- **`cos² z + sin² z = 1`** for every complex `z`. -/
 theorem pyth (z : Cx) : Eqv (cos z * cos z + sin z * sin z) (ofR (R.ofQ 1)) :=

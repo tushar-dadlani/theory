@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNT
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -81,7 +82,7 @@ theorem Mn_log {r : Rct} (h4x : Q.Le (invSucc 3) r.x2) (hY : Q.Le (invSucc 0) r.
             (.neg (.mul (.add (.var 0) (.var 0)) (.var 3))))))
         (e2 := .mul (.var 0) (.add (.var 1) (.neg (.add (.var 2) (.var 2))))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]
-          push_cast; ring)
+          first | iring | (push_cast; iring))
         (R.mul_respects (R.eqv_refl _) (R.add_respects (R.eqv_refl _) (R.neg_respects (R.eqv_symm hlm))))
     have hYd0 := R.mul_nonneg hY0 d0
     refine R.le_trans (R.le_of_eqv (R.eqv_trans (R.abs_respects e) (R.abs_of_nonneg hYd0))) ?_

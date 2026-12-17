@@ -17,6 +17,7 @@
 -/
 import TDLean.Constructive.CxThChi4
 import TDLean.Constructive.CxFE4
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -90,18 +91,18 @@ theorem sq_le_shift (n C : Nat) :
     · obtain ⟨d, rfl⟩ : ∃ d, n = C + d := ⟨n - C, by omega⟩
       rw [show C + d - C = d by omega]
       have : C + d + 1 ≤ (C + 1) * (d + 1) := by
-        have e : (C + 1) * (d + 1) = C * d + C + d + 1 := by ring
+        have e : (C + 1) * (d + 1) = C * d + C + d + 1 := by iring
         omega
       exact this
   have h2 : (n + 1) * (n + 1) ≤ (C + 1) * (C + 1) * ((n - C + 1) * (n - C + 1)) := by
     have := Nat.mul_le_mul h1 h1
     calc (n + 1) * (n + 1) ≤ (C + 1) * (n - C + 1) * ((C + 1) * (n - C + 1)) := this
-      _ = (C + 1) * (C + 1) * ((n - C + 1) * (n - C + 1)) := by ring
+      _ = (C + 1) * (C + 1) * ((n - C + 1) * (n - C + 1)) := by iring
   generalize n - C = m at h2
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
   have h3 := Int.ofNat_le.2 h2
   push_cast at h3
-  exact le_of_le_of_eq (le_of_eq_of_le (by ring) h3) (by ring)
+  exact le_of_le_of_eq (le_of_eq_of_le (by iring) h3) (by iring)
 
 /-- **Two-sided decay survives translations by `|c| ≤ C`.** -/
 theorem decay_shiftC {f : R → Cx} {K : Nat} (hD : TDecay f K) {c : R} {C : Nat}
@@ -120,7 +121,7 @@ theorem decay_shiftC {f : R → Cx} {K : Nat} (hD : TDecay f K) {c : R} {C : Nat
       have h3 : R.Le (R.ofQ (mq C) + R.ofQ (mq d)) (R.abs (u + c) + R.ofQ (mq C)) :=
         R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq C)) (.const (mq d)))
           (e2 := .const (mq (C + d))) fun v => by
-            simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))
+            simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))
           (R.le_trans hn h1)
       exact R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq d))
         (e2 := .add (.add (.const (mq C)) (.const (mq d))) (.neg (.const (mq C)))) fun v => by qrh))
@@ -137,7 +138,7 @@ theorem decay_shiftC {f : R → Cx} {K : Nat} (hD : TDecay f K) {c : R} {C : Nat
     (e1 := .mul (.const (mq K)) (.mul (.const (mq ((C + 1) * (C + 1)))) (.var 0)))
     (e2 := .mul (.const (mq (K * ((C + 1) * (C + 1))))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; generalize (C + 1) * (C + 1) = D
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem tdecay_cmul (c : Cx) {f : R → Cx} {K : Nat} (hD : TDecay f K) :
     TDecay (fun u => c * f u) (cxM c * K) := fun n u hu =>
@@ -146,7 +147,7 @@ theorem tdecay_cmul (c : Cx) {f : R → Cx} {K : Nat} (hD : TDecay f K) :
       (e1 := .mul (.const (mq (cxM c))) (.mul (.const (mq K)) (.var 0)))
       (e2 := .mul (.const (mq (cxM c * K))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = z; generalize cxM c = C
-        unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring)))
+        unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring)))
 
 /-- **`∫_ℝ G(u − ℓ) du = ∫_ℝ G`** for `0 ≤ ℓ ≤ 2^J`. -/
 theorem LInt_shiftNeg {G : R → Cx} {ω : Nat → Nat → Nat} {K : Nat} (hU : LocUC G ω) (hD : TDecay G K)

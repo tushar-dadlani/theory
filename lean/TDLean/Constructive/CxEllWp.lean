@@ -22,6 +22,7 @@ import TDLean.Constructive.CxEllLink
 import TDLean.Constructive.CxEllWr
 import TDLean.Constructive.CxEllSpecial
 import TDLean.Constructive.CxEllX2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -59,7 +60,7 @@ theorem ewp_unique {D : Cx → Prop} {F1 F2 G1 G2 : (z : Cx) → D z → Cx} {ω
   exact R.le_trans r (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc k + invSucc k))
     (e2 := .add (.const 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring))
 
 theorem ewp_near (z : Cx) {M T : Nat} (h : T ≤ M) :
     R.Le (norm (z + -(z + ofR (R.ofQ (invSucc M))))) (R.ofQ (invSucc T)) :=

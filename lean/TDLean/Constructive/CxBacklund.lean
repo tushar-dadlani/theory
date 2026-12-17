@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxArgPoly
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -137,7 +138,7 @@ theorem piece_arg {r : Rct} {F F' : Cx → Cx} (hF : HoloR r F F') {M : Nat} (hM
     refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc (2 * c + 1)))
       (e2 := .add (.const (invSucc c)) (.neg (.const (invSucc (2 * c + 1))))) fun v => by
         simp only [RE.ev]; exact Q.eqv_symm (Q.eqv_trans (Q.add_respects (Q.eqv_symm (invSucc_double c)) (Q.eqv_refl _))
-          (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring))))
+          (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring))))
       (R.le_trans (R.add_le_add (R.le_trans (hlowF t) k1) (R.neg_le_neg (R.ofQ_le hD))) (R.le_trans (R.le_of_eqv (RE.eqv
         [norm (ofR (R.ofQ (invSucc K)) * peval p (hp r.y1 r.x1 r.x2 t))]
         (e1 := .add (.add (.var 0) (.const (invSucc (2 * ((K + 1) * (2 * (2 * c + 1 + 1))))))) (.neg (.const (invSucc (2 * ((K + 1) * (2 * (2 * c + 1 + 1))))))))

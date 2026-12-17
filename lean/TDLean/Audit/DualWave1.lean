@@ -108,7 +108,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Dual.seg_recip
 
-/-- info: 'TDLean.Dual.D_invol' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Dual.D_invol' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Dual.D_invol
 

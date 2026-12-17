@@ -27,7 +27,7 @@ import TDLean.Constructive.CxPolyApprox
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.peval_snoc
 
-/-- info: 'TDLean.Constructive.Cx.pcoef_snoc' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.pcoef_snoc' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pcoef_snoc
 

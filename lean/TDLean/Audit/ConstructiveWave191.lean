@@ -47,11 +47,11 @@ import TDLean.Constructive.CxXiSym
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.wXi_respects
 
-/-- info: 'TDLean.Constructive.Cx.q_end1' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.q_end1' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.q_end1
 
-/-- info: 'TDLean.Constructive.Cx.q_end2' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.q_end2' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.q_end2
 

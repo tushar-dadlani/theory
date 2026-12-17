@@ -21,6 +21,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxQuarterConst
+import Mathlib.Tactic.Ring
 
 namespace TDLean.Constructive
 

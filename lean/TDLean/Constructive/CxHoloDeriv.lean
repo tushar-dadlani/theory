@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxTaylorRep
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -31,7 +32,7 @@ theorem qpw_respects {a b : Q} (h : Q.Eqv a b) : ∀ n, Q.Eqv (qpw a n) (qpw b n
 theorem qpw_inv (m n : Nat) : Q.Eqv (qpw (mq (m + 1)) n * qpw (rho m) n) 1 := by
   have h : Q.Eqv (mq (m + 1) * rho m) 1 := by
     unfold Q.Eqv rho; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   exact Q.eqv_trans (Q.eqv_symm (qpw_mul _ _ n)) (Q.eqv_trans (qpw_respects h n) (qpw_one n))
 
 section
@@ -61,7 +62,7 @@ theorem tcoef_rho : RhoCoeffs (tcoef hFuc hFB) (2 * (BS * 2)) (rho m) := fun n =
     (invSucc_nonneg m) n))) (R.le_of_eqv (R.eqv_trans (RE.eqv []
       (e1 := .mul (.const (qpw (mq (m + 1)) n * mq (2 * (BS * 2)))) (.const (qpw (rho m) n)))
       (e2 := .const ((qpw (mq (m + 1)) n * qpw (rho m) n) * mq (2 * (BS * 2)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring)
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring)
       (R.ofQ_eqv (Q.eqv_trans (Q.mul_respects (qpw_inv m n) (Q.eqv_refl _)) (one_mul' _)))))
 
 end
@@ -117,7 +118,7 @@ theorem F_eq_S {z : Cx} (hz4 : R.Le (norm (z + -z0)) (R.ofQ (invSucc (4 * m + 3)
     (e2 := .add (.const 0) (.const (ofInt ((3 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
         invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 theorem hz48 {m : Nat} {u : Cx} (h : R.Le (norm u) (R.ofQ (invSucc (8 * m + 7)))) :
     R.Le (norm u) (R.ofQ (invSucc (4 * m + 3))) :=
@@ -167,7 +168,7 @@ theorem Fd_eq_Sd {z : Cx} (hz8 : R.Le (norm (z + -z0)) (R.ofQ (invSucc (8 * m + 
     (e2 := .add (.const 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
         invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
 
 end
 

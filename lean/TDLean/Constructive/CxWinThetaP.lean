@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.CxWinThetaI
 import TDLean.Constructive.CxQShiftP
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -54,7 +55,7 @@ theorem twn_dom1 {δ : Q} {j S : Nat} {w : Cx} (hw : twnD δ j S w) : tweDom δ 
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (δ + invSucc j))
     (e2 := .add (.mul (.const (mq 2)) (.const (twnL δ j))) (.const (-invSucc 1))) fun v => by
       simp only [RE.ev]; generalize δ = d; unfold Q.Eqv twnL mq ofInt invSucc
-      simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; ring))
+      simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; iring))
     (R.le_trans (R.add_le_add (R.mul_le_mul_left' (R.ofQ_le (by decide)) hw.1) (R.le_refl _))
       (R.le_of_eqv (R.eqv_symm (qns_re w))))
 
@@ -69,7 +70,7 @@ theorem twsd_ap {δ : Q} {j : Nat} {s : Cx} (hs : tweDom δ j s) : R.Le (R.ofQ (
   have h : R.Le (R.ofQ (invSucc j)) (twsd δ s).re :=
     R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc j)) (e2 := .add (.const (δ + invSucc j)) (.neg (.const δ)))
       fun v => by simp only [RE.ev]; generalize δ = d; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]
-                  push_cast; ring)) (R.add_le_add hs (R.le_refl _))
+                  push_cast; iring)) (R.add_le_add hs (R.le_refl _))
   exact R.le_trans h (R.le_trans (R.le_abs_self' _) (abs_re_le _))
 
 /-- The apartness datum of `s − δ`. -/

@@ -17,6 +17,7 @@
 import TDLean.Constructive.CxPsiInU
 import TDLean.Constructive.CxWeilConst
 import TDLean.Constructive.CxWeilArith
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

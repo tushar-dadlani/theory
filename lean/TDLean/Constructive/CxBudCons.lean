@@ -16,6 +16,7 @@
   About the archimedean place alone. Not progress on RH; RH stays open. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBudKer
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -35,7 +36,7 @@ theorem innerC_colR : ∀ (y : List Int), R.Eqv (innerC (colR y) (colR y)) (R.of
       (R.eqv_trans (R.eqv_symm (ofQ_add' _ _)) (R.ofQ_eqv ?_))
     unfold Q.Eqv
     simp only [add_num, add_den, mul_num, mul_den]
-    push_cast; ring
+    push_cast; iring
 
 theorem colR_len (y : List Int) : (colR y).length = y.length := List.length_map ..
 

@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxGaussReal
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -76,7 +77,7 @@ theorem dsum_close {f g : Nat → Cx} {c : R} : ∀ N, (∀ i, i ≤ N → R.Le 
     refine R.le_of_eqv_of_le (norm_respects (addsub4_alg _ _ _ _)) (R.le_trans (norm_add_le _ _)
       (R.le_trans (R.add_le_add ih (h (N + 1) (Nat.le_refl _))) (R.le_of_eqv ?_)))
     exact RE.eqv [c] (e1 := .add (.mul (.const (mq (N + 1))) (.var 0)) (.var 0)) (e2 := .mul (.const (mq (N + 1 + 1))) (.var 0))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 /-! ### Joint uniform continuity, and the two iterated integrals -/
 
@@ -139,7 +140,7 @@ theorem fub_q (M k : Nat) {X : Q} (hX0 : Q.Le 0 X) (hX : Q.Le X (mq M + mq M)) :
     Q.mul_le_mul (invSucc_nonneg _) (Q.le_refl _) hX0 hX
   refine Q.le_trans (Q.add_le_add h1 h1) ?_
   unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
-  ring_nf
+  iring_nf
   have p1 : (0 : Int) ≤ (M : Int) * (k : Int) := Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   have p2 : (0 : Int) ≤ ((k ^ 2 : Nat) : Int) := Int.natCast_nonneg _
   push_cast at p2
@@ -195,7 +196,7 @@ theorem step_total (a b : Q) (N : Nat) (e : Q) :
     Q.eqv_trans (abs_mul _ _) (Q.mul_respects (Q.eqv_refl _) (abs_invSucc N))
   refine Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) (Q.mul_respects (Q.eqv_refl _) h)) ?_
   generalize Q.abs (b - a) = X
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
 
 /-- **Close values, close Riemann sums**: `|gᵢ − hᵢ| ≤ e` gives `|Σ gᵢ s − Σ hᵢ s| ≤ e |b − a|`. -/
 theorem riem_close (g h : Nat → Cx) (a b : Q) (N : Nat) {e : Q} (he : Q.Le 0 e)
@@ -227,7 +228,7 @@ theorem fub_tot (M k : Nat) {X Y : Q} (hX0 : Q.Le 0 X) (hX : Q.Le X (mq M + mq M
   refine Q.le_trans (Q.add_le_add (Q.add_le_add (m1 hX0 hX) (m1 hX0 hX)) (Q.add_le_add (m2 hY0 hY hX0 hX)
     (Q.add_le_add (m2 hX0 hX hY0 hY) (Q.add_le_add (m1 hY0 hY) (m1 hY0 hY))))) ?_
   unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
-  ring_nf
+  iring_nf
   have p1 : (0 : Int) ≤ (M : Int) * (k : Int) := Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   have p2 : (0 : Int) ≤ ((M ^ 2 : Nat) : Int) := Int.natCast_nonneg _
   push_cast at p2

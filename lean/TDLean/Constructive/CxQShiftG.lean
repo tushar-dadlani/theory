@@ -11,6 +11,7 @@
   Nothing here is progress on RH. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxQShiftX
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,11 +30,11 @@ theorem qg_ck (s : Cx) (k : Nat) :
     refine R.eqv_trans (RE.eqv [] (e1 := .mul (.const (tm (mq 1) k)) (.const (mq (fact k) * qz3 (k + 1))))
       (e2 := .mul (.const (mq (fact k) * tm (mq 1) k)) (.const (qz3 (k + 1)))) fun v => by
         simp only [RE.ev]; generalize tm (mq 1) k = t; generalize qz3 (k + 1) = z; generalize fact k = F
-        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring) ?_
+        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring) ?_
     refine R.eqv_trans (R.mul_respects h (R.eqv_refl _)) ?_
     exact RE.eqv [] (e1 := .mul (.const 1) (.const (qz3 (k + 1)))) (e2 := .const (qz3 (k + 1))) fun v => by
       simp only [RE.ev]; generalize qz3 (k + 1) = z; unfold Q.Eqv
-      simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   exact eqv_trans (CE.eqv [ecoef k, pow (qxr s) k, ofR (R.ofQ (qzB k))]
     (e1 := .mul (.mul (.var 0) (.var 1)) (.var 2)) (e2 := .mul (.var 1) (.mul (.var 0) (.var 2)))
     (fun v => by cering) (fun v => by cering)) (mul_respects (eqv_refl _) e)

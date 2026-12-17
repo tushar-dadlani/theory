@@ -16,6 +16,7 @@ import TDLean.Constructive.CxLogScale
 import TDLean.Constructive.CxZetaSide
 import TDLean.Constructive.CxEMBd
 import TDLean.Constructive.CxEMAgree
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -46,7 +47,7 @@ theorem logAbsU_bd (x : R) : R.Le (R.abs (logAbsU g c x)) (R.ofQ (mq (lg2N (B * 
   refine R.le_trans (R.le_of_eqv (R.eqv_symm (Cx.ofQ_mul2 _ _))) (R.ofQ_le ?_)
   exact Q.le_trans (Q.mul_le_mul hq (by unfold qhalf Q.Le; decide : Q.Le qhalf 1) (ofInt_nonneg _) (Q.le_refl _))
     (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; ring))
+      show (1 : Q).den = 1 from rfl]; iring))
 
 include hlow hup in
 /-- **`log |g|` is uniformly continuous.** -/
@@ -71,7 +72,7 @@ theorem logAbsU_ucOn {ωg : Nat → Nat}
       (RE.eqv [R.log (normSq (g x)) (R.posBound_of_ge _ (hK x)), R.log (normSq (g x')) (R.posBound_of_ge _ (hK x'))]
         (e1 := .add (.mul (.const qhalf) (.var 0)) (.neg (.mul (.const qhalf) (.var 1))))
         (e2 := .mul (.const qhalf) (.add (.var 0) (.neg (.var 1)))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; ring)
+          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; iring)
   refine R.le_of_eqv_of_le (R.abs_respects e) (R.le_trans (R.abs_mul_le_of hq (R.le_of_eqv (R.abs_of_nonneg (R.ofQ_le hq)))) ?_)
   refine R.le_trans (R.mul_le_mul_ofQ hq (R.le_trans hL (R.mul_le_mul_ofQ (ofInt_nonneg _) (R.le_trans hN
     (R.mul_le_mul_ofQ (ofInt_nonneg _) hγ))))) ?_
@@ -84,9 +85,9 @@ theorem logAbsU_ucOn {ωg : Nat → Nat}
   have hA : Q.Le (mq (lgL B c) * (mq (2 * B) * invSucc (lgL B c * (2 * B) * (k + 1)))) (invSucc k) := by
     refine Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le (S := lgL B c * (2 * B))
       (p := lgL B c * (2 * B) * (k + 1)) (m := k) (Nat.le_succ _))
-    unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; iring
   exact Q.le_trans (Q.le_of_le_of_eqv (Q.mul_le_mul (b := 1) hq (by unfold qhalf Q.Le; decide) hX (Q.le_refl _))
-    (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring)) hA
+    (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring)) hA
 
 include hlow hup in
 /-- **`|∫ log |g|| ≤ (lg B² + lg (c₂+1)) |b − a|`.** -/
@@ -119,7 +120,7 @@ theorem zsp_norm (x : R) : R.Le (norm (zsp h x)) (R.ofQ (mq (H + 2))) := by
       (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const 0)) (e2 := .const 0) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv; decide)) (R.ofQ_le (ofInt_nonneg 2)))
   exact R.le_trans (R.add_le_add habs (R.abs_ofQ_le hhH)) (R.le_of_eqv (R.eqv_trans R.ofQ_add
-    (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring))))
+    (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring))))
 
 include hh1 in
 theorem zsp_far (x : R) : R.Le (R.ofQ (invSucc 0)) (norm (zsp h x + -ofR (R.ofQ 1))) := by
@@ -128,7 +129,7 @@ theorem zsp_far (x : R) : R.Le (R.ofQ (invSucc 0)) (norm (zsp h x + -ofR (R.ofQ 
   exact R.le_trans (R.ofQ_le (Q.le_trans (by unfold Q.Le invSucc; decide : Q.Le (invSucc 0) 1) hh1))
     (R.le_of_eqv (RE.eqv [] (e1 := .const h) (e2 := .add (.const h) (.neg (.const 0))) fun _ => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring))
+        show (0 : Q).den = 1 from rfl]; iring))
 
 include hh1 in
 /-- The apartness of `zsp` from `1`, as data. -/

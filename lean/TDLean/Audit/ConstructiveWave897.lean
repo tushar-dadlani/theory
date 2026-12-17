@@ -10,7 +10,7 @@ import TDLean.Constructive.CxPsiShiftA
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.Cx.bk' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.bk' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.bk
 

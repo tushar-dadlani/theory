@@ -22,6 +22,7 @@ import TDLean.Constructive.CxPigeon
 import TDLean.Constructive.CxMinModPoly
 import TDLean.Constructive.CxLamRe
 import TDLean.Constructive.CxCE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -44,7 +45,7 @@ theorem im_sub_abs (x a : Cx) {y : R} (hx : R.Eqv x.im y) :
 theorem two_minus_one (i : Q) : R.Eqv (R.ofQ (mq 2 * i) + -R.ofQ i) (R.ofQ i) :=
   RE.eqv [] (e1 := .add (.const (mq 2 * i)) (.neg (.const i))) (e2 := .const i) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, mq, ofInt];
-    push_cast; ring
+    push_cast; iring
 
 section HL
 variable {F F' : Cx → Cx} {z0 : Cx} {m' : Nat} {ωF ωu : Nat → Nat} {BF BF' X : Nat}

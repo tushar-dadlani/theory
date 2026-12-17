@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxTwP2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -54,7 +55,7 @@ theorem poissonT : Eqv (gPerS p' q a ha0 ha1 (R.ofQ 0)) (gA p' q * twW p' q (R.o
   have qf : Q.Le (mq (2 * Cf + Y)) (mq ((2 * Cf + 8 * gKc p' * cxM (gA p' q) + 1) * (k + 1)) * invSucc k) := by
     rw [hY']
     refine Q.le_trans (ofInt_le (Int.ofNat_le.2 (Nat.le_succ _))) (Q.le_of_eqv ?_)
-    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)
   rw [hY'] at qf
   have hpos : 1 ≤ (2 * Cf + Y + 1) * (k + 1) := Nat.one_le_iff_ne_zero.2 (Nat.mul_ne_zero
     (by omega) (by omega))
@@ -66,7 +67,7 @@ theorem poissonT : Eqv (gPerS p' q a ha0 ha1 (R.ofQ 0)) (gA p' q * twW p' q (R.o
       R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (8 * gKc p'))) (.const (mq (cxM (gA p' q)))))
         (e2 := .const (mq Y)) fun v => by
           simp only [RE.ev]; rw [← hY']; unfold Q.Eqv mq ofInt
-          simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)
+          simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring))
     refine R.le_trans (R.add_le_add (R.le_refl _) hY0) (R.le_trans (R.le_of_eqv (RE.eqv []
       (e1 := .add (.mul (.const (mq 2)) (.add (.mul (.const (invSucc k)) (.const (mq M)))
         (.const (mq Cf)))) (.const (mq Y)))
@@ -74,18 +75,18 @@ theorem poissonT : Eqv (gPerS p' q a ha0 ha1 (R.ofQ 0)) (gA p' q * twW p' q (R.o
         (.const (mq (2 * Cf + Y)))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
           simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-          push_cast; ring)) (R.le_trans (R.add_le_add (R.le_refl _) (R.ofQ_le qf)) (R.le_of_eqv
+          first | iring | (push_cast; iring))) (R.le_trans (R.add_le_add (R.le_refl _) (R.ofQ_le qf)) (R.le_of_eqv
             (RE.eqv [] (e1 := .add (.mul (.const (mq 2)) (.mul (.const (invSucc k)) (.const (mq M))))
               (.const (mq M * invSucc k)))
               (e2 := .mul (.const (mq M)) (.const (ofInt ((3 : Nat) : Int) * invSucc k)))
               fun v => by
                 simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-                simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))))
+                simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)))))
   -- cancel `M ≥ 1`
   obtain ⟨M', rfl⟩ : ∃ M', M = M' + 1 := ⟨M - 1, by omega⟩
   have e1 : Q.Eqv (invSucc M' * mq (M' + 1)) 1 := by
     unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   have cancel : ∀ X : R, R.Eqv (R.ofQ (invSucc M') * (R.ofQ (mq (M' + 1)) * X)) X := fun X =>
     R.eqv_trans (RE.eqv [X] (e1 := .mul (.const (invSucc M')) (.mul (.const (mq (M' + 1))) (.var 0)))
       (e2 := .mul (.const (invSucc M' * mq (M' + 1))) (.var 0)) fun v => by qring)

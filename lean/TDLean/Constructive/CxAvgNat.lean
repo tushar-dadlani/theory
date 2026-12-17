@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEMShift
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -28,7 +29,7 @@ theorem prange_first (c : Int) : ∀ (K : Nat) (a : Int), prange c a (K + 1) = f
   | K + 1, a => by
     show prange c a (K + 1) * fd c (a + ↑(K + 1) + 1) = fd c a * (prange c (a + 1) K * fd c (a + 1 + ↑K + 1))
     rw [prange_first c K a]
-    have : a + ↑(K + 1) + 1 = a + 1 + ↑K + 1 := by push_cast; ring
+    have : a + ↑(K + 1) + 1 = a + 1 + ↑K + 1 := by push_cast; iring
     rw [this, Nat.mul_assoc]
 
 /-- `Π_{k ≤ K} max(⌈k/2⌉, 1)`. -/
@@ -58,7 +59,7 @@ theorem gHalf_fact : ∀ K, fact K ≤ 2 ^ K * gHalf K
     rw [Nat.pow_succ]
     have h2 : K + 1 ≤ 2 * max ((K + 2) / 2) 1 := by omega
     calc (K + 1) * fact K ≤ (2 * max ((K + 2) / 2) 1) * (2 ^ K * gHalf K) := Nat.mul_le_mul h2 ih
-      _ = 2 ^ K * 2 * (gHalf K * max ((K + 2) / 2) 1) := by ring
+      _ = 2 ^ K * 2 * (gHalf K * max ((K + 2) / 2) 1) := by iring
 
 /-- Product of `f` over a list. -/
 def lprod (f : Nat → Nat) : List Nat → Nat
@@ -73,9 +74,9 @@ theorem lprod_filter (f : Nat → Nat) (p : Nat → Bool) : ∀ l : List Nat,
     unfold List.filter
     cases hp : p i
     · show f i * lprod f l = lprod f (l.filter p) * (f i * lprod f (l.filter (fun i => !p i)))
-      rw [ih]; ring
+      rw [ih]; iring
     · show f i * lprod f l = f i * lprod f (l.filter p) * lprod f (l.filter (fun i => !p i))
-      rw [ih]; ring
+      rw [ih]; iring
 
 /-- **Max beats the geometric mean**: some member `i` of a nonempty list has `f(i)^n ≥ Π f`. -/
 theorem exists_pow_ge_prod (f : Nat → Nat) : ∀ (l : List Nat), l ≠ [] → ∃ i, i ∈ l ∧ lprod f l ≤ f i ^ l.length
@@ -107,7 +108,7 @@ theorem cprod_cons (c : Int) (cs : List Int) (i : Nat) : cprod (c :: cs) i = fd 
 
 theorem lprod_mul (f g : Nat → Nat) : ∀ l : List Nat, lprod (fun i => f i * g i) l = lprod f l * lprod g l
   | [] => rfl
-  | i :: l => by show f i * g i * lprod _ l = f i * lprod f l * (g i * lprod g l); rw [lprod_mul f g l]; ring
+  | i :: l => by show f i * g i * lprod _ l = f i * lprod f l * (g i * lprod g l); rw [lprod_mul f g l]; iring
 
 /-- `Π_{i ∈ range(K+1)} fd c i = prange c 0 K`. -/
 theorem lprod_range (c : Int) : ∀ K, lprod (fun i => fd c i) (List.range (K + 1)) = prange c 0 K
@@ -116,11 +117,11 @@ theorem lprod_range (c : Int) : ∀ K, lprod (fun i => fd c i) (List.range (K + 
     rw [List.range_succ]
     have h : ∀ l : List Nat, lprod (fun i => fd c i) (l ++ [K + 1]) = lprod (fun i => fd c i) l * fd c (K + 1) := by
       intro l; induction l with
-      | nil => show fd c ↑(K + 1) * 1 = 1 * fd c ↑(K + 1); ring
+      | nil => show fd c ↑(K + 1) * 1 = 1 * fd c ↑(K + 1); iring
       | cons x l ih => show fd c ↑x * lprod _ (l ++ [K + 1]) = fd c ↑x * lprod _ l * fd c ↑(K + 1); rw [ih, Nat.mul_assoc]; push_cast; rfl
     rw [h, lprod_range c K]
     show prange c 0 K * fd c ↑(K + 1) = prange c 0 K * fd c (0 + ↑K + 1)
-    congr 2; push_cast; ring
+    congr 2; push_cast; iring
 
 /-- **The averaging product over the whole range**: `Π_i Π_c fd c i ≥ (gHalf K)^{|cs|}`. -/
 theorem lprod_cprod_ge (K : Nat) : ∀ cs : List Int, gHalf K ^ cs.length ≤ lprod (cprod cs) (List.range (K + 1))

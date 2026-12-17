@@ -20,6 +20,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXiA1All
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -130,7 +131,7 @@ theorem xiNB_le (X k : Nat) : xiNB X k ≤ (2 * lzS X + 1) * ((X + k + 1) * (X +
   generalize (X + k) * (X + k + 1) = p at h1 ⊢
   generalize (X + k + 1) * (X + k + 1) = q at h1 h2 ⊢
   have h3 : 2 * p * C ≤ 2 * q * C := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h1)
-  have e : (2 * C + 1) * q = 2 * q * C + q := by ring
+  have e : (2 * C + 1) * q = 2 * q * C + q := by iring
   omega
 
 /-- The constants of (U): `|ξ(w)|² ≤ e^{xiUpA·k + xiUpB X}`. -/

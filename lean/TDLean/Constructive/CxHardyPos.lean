@@ -6,6 +6,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyGs
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -62,7 +63,7 @@ theorem intI_re_ge {f : R → Cx} {M : Nat} {ω : Nat → Nat} (h : UCI f M ω) 
     have hq : Q.Le 0 (b - a) := by
       unfold Q.Le at hab ⊢; show (0 : Q).num * ((b + -a).den : Int) ≤ (b + -a).num * ((0 : Q).den : Int)
       simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-      rw [Int.zero_mul]; push_cast; rw [Int.mul_one]; have e : -a.num * (b.den : Int) = -(a.num * b.den) := by ring
+      rw [Int.zero_mul]; push_cast; rw [Int.mul_one]; have e : -a.num * (b.den : Int) = -(a.num * b.den) := by iring
       omega
     exact R.eqv_trans (R.eqv_symm (R.eqv_trans (R.ofQ_eqv (Q.abs_of_nonneg hq)) (R.eqv_symm (qofQ_sub b a)))) (R.eqv_refl _)
   have hcC : R.Le c C := R.le_trans (hlo _ (R.le_refl _) (R.ofQ_le hab)) (hhi _ (R.le_refl _) (R.ofQ_le hab))

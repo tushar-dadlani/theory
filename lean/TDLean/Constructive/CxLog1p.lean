@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxGauss
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -41,7 +42,7 @@ theorem psumN_rem3 (w : Cx) : ∀ N,
         simp only [RE.ev]; generalize tm (mq 1) 3 = T; generalize v 0 = u
         unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
           show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring)
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring)
       (R.mul_le_mul_left' (R.mul_nonneg (R.mul_self_nonneg x) hx) (R.le_of_le_of_eqv (R.ofQ_le
         (Q.le_trans (tm_succ_le 2) (Q.le_trans (tm_succ_le 1) (tm_succ_le 0))))
         (RE.eqv [] (e1 := .const (tm (mq 1) 0))
@@ -96,7 +97,7 @@ theorem exp_rem3 (w : Cx) :
     (e2 := .add (.var 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; generalize v 0 = u
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring)
+        Int.natCast_mul]; first | iring | (push_cast; iring))
 
 theorem l1p_hu (u v c : Cx) :
     Eqv (v + (c * ((ofR (R.ofQ 1) * v) * v) + ((ofR (R.ofQ 1) + u) +
@@ -194,7 +195,7 @@ theorem log_cubic {u v : Cx} (h : Eqv (exp v) (ofR (R.ofQ 1) + u)) (hv : R.Le (n
           fun v => by
             simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt,
               show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-            push_cast; ring)) (R.eqv_refl _))
+            first | iring | (push_cast; iring))) (R.eqv_refl _))
   have hm := l1p_main v (ecoef 2) (ecoef 2 * pow v 2 + (exp v + -q2 v))
   have hpr := l1p_pr v (ecoef 2) (exp v + -q2 v)
   have e1 : Eqv (v + -u + ecoef 2 * pow u 2)

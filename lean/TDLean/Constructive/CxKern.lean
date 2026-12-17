@@ -9,6 +9,7 @@
 -/
 import TDLean.Constructive.CxRShift
 import TDLean.Constructive.CxHardyLam
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -111,13 +112,13 @@ theorem intI_ext_close {f : R → Cx} {M : Nat} {ω : Nat → Nat} (hf : UCI f M
         (R.ofQ_le (ofInt_nonneg _)))))
   have bL := intI_bound_on hf qa qc (Q.le_of_lt l1) hB0 fun y h1 h2 => by
     have hy : R.Le (R.ofQ (mq U)) (-y) := R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq U)) (e2 := .neg (.const (-mq U)))
-      fun _ => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)) (R.neg_le_neg h2)
+      fun _ => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)) (R.neg_le_neg h2)
     have hy0 : R.Le y (R.ofQ 0) := R.le_trans h2 (R.ofQ_le (by unfold Q.Le mq ofInt; simp only [neg_num, neg_den,
       show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; omega))
     refine hB y (R.le_trans hy (R.le_trans (R.le_abs_self' (-y)) (R.le_of_eqv (R.abs_neg_eqv y))))
       (R.abs_le_of_both (R.le_trans hy0 (R.ofQ_le (ofInt_nonneg _))) (R.le_trans (R.neg_le_neg h1) (R.le_of_eqv ?_)))
     exact RE.eqv [] (e1 := .neg (.const (-mq (U + D)))) (e2 := .const (mq (U + D))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring
   have eR : R.Eqv (R.ofQ (Q.abs (mq (U + D) - mq U))) (R.ofQ (mq D)) := R.ofQ_eqv (mq_sub_abs U D)
   have eL : R.Eqv (R.ofQ (Q.abs (-mq U - -mq (U + D)))) (R.ofQ (mq D)) := R.ofQ_eqv (negmq_sub_abs U D)
   set X := intI f hf qa qc

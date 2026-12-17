@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxPWUp
 import TDLean.Constructive.CxGWPsi
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -35,7 +36,7 @@ theorem ps_H_bd (A : AdmW) {z : Cx} (hy : R.Le (R.abs z.im) (R.ofQ (mq 1))) {n :
   have hq : Q.Le (mq (n + 1)) (1 + mq n * mq n) :=
     Q.le_trans (mq_le_of (Nat.add_le_add_right (Nat.le_mul_self n) 1)) (Q.le_of_eqv (by
       unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).den = 1 from rfl]; push_cast; iring))
   have h1 : R.Le (R.ofQ (mq (n + 1))) (R.ofQ 1 + z.re * z.re) :=
     R.le_trans (R.le_trans (R.ofQ_le hq) (R.le_of_eqv (R.eqv_symm R.ofQ_add))) (R.add_le_add (R.le_refl _) hx2)
   have hP0 : R.Le (R.ofQ 0) (R.ofQ (mq (n + 1))) := R.ofQ_le (ofInt_nonneg _)
@@ -56,7 +57,7 @@ theorem ps_H_bd (A : AdmW) {z : Cx} (hy : R.Le (R.abs z.im) (R.ofQ (mq 1))) {n :
 
 theorem ps_H_bd0 (A : AdmW) {z : Cx} (hy : R.Le (R.abs z.im) (R.ofQ (mq 1))) : R.Le (norm (A.H z)) (R.ofQ (mq A.CH)) :=
   R.le_trans (ps_H_bd A hy (n := 0) (R.le_trans (R.ofQ_le (ofInt_nonneg 0)) (R.abs_nonneg _)))
-    (R.le_of_eqv (R.ofQ_eqv (by generalize A.CH = c; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring)))
+    (R.le_of_eqv (R.ofQ_eqv (by generalize A.CH = c; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring)))
 
 /-- An entire function along a horizontal line is locally uniformly continuous. -/
 theorem ps_locE {F F' : Cx → Cx} (E : Ent F F') (y0 : Q) {Yb : Nat} (hy : R.Le (R.abs (R.ofQ y0)) (R.ofQ (mq Yb))) :
@@ -70,7 +71,7 @@ theorem ps_locE {F F' : Cx → Cx} (E : Ent F F') (y0 : Q) {Yb : Nat} (hy : R.Le
     (e1 := .add (.const y0) (.neg (.const y0))) (e2 := .const 0) fun v => by qrc)) (R.abs_ofQ_eqv 0))) ?_)
   exact RE.eqv [R.abs (x + -y)] (e1 := .add (.var 0) (.const (Q.abs 0))) (e2 := .var 0) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, show (Q.abs 0).num = 0 from rfl,
-      show (Q.abs 0).den = 1 from rfl]; push_cast; ring
+      show (Q.abs 0).den = 1 from rfl]; push_cast; iring
 
 theorem ps_abs0 : R.Le (R.abs (R.ofQ 0)) (R.ofQ (mq 1)) := R.le_trans (R.le_of_eqv (R.abs_ofQ_eqv 0)) (R.ofQ_le (by decide))
 
@@ -107,7 +108,7 @@ theorem psK_pt (A : AdmW) {px py : Q} {E : Nat} (hFS : PsFar px py E) {y0 : Q} (
   refine R.le_trans (qbd_mul (Q.mul_nonneg (ofInt_nonneg _) (Q.mul_nonneg (invSucc_nonneg n) (invSucc_nonneg n)))
     (ps_H_bd A hy hu) (pu_kern_bd (hFS _ (ps_im01 h0 h1 u).1 (ps_im01 h0 h1 u).2))) (R.le_of_eqv (R.ofQ_eqv ?_))
   generalize invSucc n = i; generalize A.CH = c
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem psK_dec (A : AdmW) {px py : Q} {E : Nat} (hFS : PsFar px py E) {y0 : Q} (h0 : Q.Le 0 y0) (h1 : Q.Le y0 (mq 1))
     (hy : R.Le (R.abs (R.ofQ y0)) (R.ofQ (mq 1))) : TDecay (psK A px py E y0) (A.CH * (2 * (E + 1))) :=
@@ -153,7 +154,7 @@ theorem ps_vside_k (A : AdmW) {px py : Q} {E : Nat} (hFS : PsFar px py E) (N : N
   refine R.le_trans (qbd_mul (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)) (ps_vside_one A N hx t)
     (pu_kern_bd (hFS _ (ps_vim N t).1 (ps_vim N t).2.1))) (R.le_of_eqv (R.ofQ_eqv ?_))
   generalize invSucc N = i; generalize A.CH = c
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem ps_lim_alg (T B : Cx) (h : Eqv (T + -B) (-ofR (R.ofQ 0))) : Eqv T B :=
   eqv_of_norm_sub (R.le_of_eqv (norm_zero_eqv (eqv_trans h (CE.eqv [] (e1 := .neg (.const 0)) (e2 := .const 0)

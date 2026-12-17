@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRouchePoly
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -94,13 +95,13 @@ theorem norm_ofR_mulE (a : R) (u : Cx) : R.Eqv (norm (ofR a * u)) (R.abs a * nor
       simp only [RE.ev]
       have e1 : Q.Eqv (v 0 * v 1 + -(0 * v 2)) (v 0 * v 1) := by
         unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
       have e2 : Q.Eqv (v 0 * v 2 + 0 * v 1) (v 0 * v 2) := by
         unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
       refine Q.eqv_trans (Q.add_respects (Q.eqv_trans (Q.abs_respects e1) (Q.abs_mul _ _))
         (Q.eqv_trans (Q.abs_respects e2) (Q.abs_mul _ _))) ?_
-      unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; ring
+      unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem four_le_2pi : R.Le (R.ofQ 4) (R.ofQ 2 * R.pi) :=
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 4) (e2 := .mul (.const 2) (.const 2)) fun v => by
@@ -118,17 +119,17 @@ theorem norm_c2pi (u : Cx) : R.Le (R.ofQ 4 * norm u) (norm (c2pi * u)) := by
         simp only [RE.ev]
         have e1 : Q.Eqv (0 * v 1 + -(2 * v 0 * v 2)) (-(2 * v 0 * v 2)) := by
           unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul,
-            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
         have e2 : Q.Eqv (0 * v 2 + 2 * v 0 * v 1) (2 * v 0 * v 1) := by
           unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
         exact Q.add_respects (Q.eqv_trans (Q.abs_respects e1) (Q.eqv_trans (Q.abs_neg _) (Q.abs_mul _ _)))
           (Q.eqv_trans (Q.abs_respects e2) (Q.abs_mul _ _))
   have h4 : R.Le (R.ofQ 4) (R.abs (R.ofQ 2 * R.pi)) := R.le_trans four_le_2pi (R.le_abs_self' _)
   refine R.le_trans (R.le_of_eqv (RE.eqv [R.abs u.re, R.abs u.im] (e1 := .mul (.const 4) (.add (.var 0) (.var 1)))
     (e2 := .add (.mul (.const 4) (.var 1)) (.mul (.const 4) (.var 0))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; ring)) (R.le_trans (R.add_le_add
+        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; iring)) (R.le_trans (R.add_le_add
       (R.mul_le_mul_nonneg h4 (R.abs_nonneg _)) (R.mul_le_mul_nonneg h4 (R.abs_nonneg _))) (R.le_of_eqv (R.eqv_symm e)))
 
 /-- **`|u|² ≤ ‖u²‖`.** -/
@@ -141,7 +142,7 @@ theorem normSq_le_norm_sqr (u : Cx) : R.Le (normSq u) (norm (u * u)) := by
         simp only [RE.ev]
         have e1 : Q.Eqv (v 0 * v 1 + v 1 * v 0) (2 * (v 0 * v 1)) := by
           unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-            show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring
+            show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring
         exact Q.eqv_trans (Q.abs_respects e1) (Q.eqv_trans (Q.abs_mul _ _) (Q.mul_respects (Q.eqv_refl _) (Q.abs_mul _ _)))
   have hW0 : R.Le (R.ofQ 0) (R.ofQ 2 * (R.abs u.re * R.abs u.im)) :=
     R.mul_nonneg (R.ofQ_le (by unfold Q.Le; decide)) (R.mul_nonneg (R.abs_nonneg _) (R.abs_nonneg _))
@@ -221,7 +222,7 @@ theorem rint_bound_bd {F : Cx → Cx} {r : Rct} {ω : Nat → Nat} (hF : UCS r.I
       (.add (.mul (.var 0) (.var 2)) (.mul (.var 0) (.var 2))))
     (e2 := .mul (.const 4) (.mul (.var 0) (.add (.var 1) (.var 2)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; ring
+        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; iring
 
 /-- The four sides are far from an interior rational centre. -/
 theorem side_far {r : Rct} {px py : Q} {E0 : Nat} (hx1 : Q.Lt r.x1 (px + -invSucc E0)) (hx2 : Q.Lt (px + invSucc E0) r.x2)
@@ -239,11 +240,11 @@ theorem kern_far_bd {px py : Q} {E0 : Nat} {z : Cx} (h : Far px py E0 z) :
 theorem cancel4 {a b : R} (h : R.Le (R.ofQ 4 * a) (R.ofQ 4 * b)) : R.Le a b :=
   R.le_trans (R.le_of_eqv (RE.eqv [a] (e1 := .var 0) (e2 := .mul (.const (invSucc 3)) (.mul (.const 4) (.var 0)))
     fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, Int.natCast_mul,
-      show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; push_cast; ring))
+      show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
     (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 3)) h) (R.le_of_eqv (RE.eqv [b]
       (e1 := .mul (.const (invSucc 3)) (.mul (.const 4) (.var 0))) (e2 := .var 0)
       fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, Int.natCast_mul,
-        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; push_cast; ring)))
+        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))))
 
 /-- **The Cauchy estimate**: `|T(c)| ≤ C κ (|x₂ − x₁| + |y₂ − y₁|)` for a polynomial `T` with `|T| ≤ C` on `∂r`. -/
 theorem cauchy_est {r : Rct} {px py : Q} {E0 Bb M : Nat} (T : List Cx) (hM : r.Bd M) (hM1 : 1 ≤ M)
@@ -298,7 +299,7 @@ theorem ns_sep {u : Cx} {d : Q} (hd0 : Q.Le 0 d) (h : R.Le (R.ofQ d) (norm u)) :
     (e2 := .mul (.const (invSucc 1)) (.mul (.const d) (.const d))) fun v => by qringc))
     (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) h3) (R.le_of_eqv ?_))
   exact RE.eqv [normSq u] (e1 := .mul (.const (invSucc 1)) (.mul (.const (mq 2)) (.var 0))) (e2 := .var 0)
-    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt, Int.natCast_mul]; push_cast; ring
+    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **Jensen's inequality** for a monic polynomial: with `A = (R − ρ)²/2`, any sublist `L` of the roots
   within `ρ` of the centre has `A^|L| |p(c)|² ≤ (ρ²)^|L| · 2M κ (|x₂ − x₁| + |y₂ − y₁|)`. -/

@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWindF
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -152,7 +153,7 @@ theorem rou_small {r : Rct} {M C J : Nat} (hM : r.Bd M) (hJ : 16 * C * M ≤ J) 
   have hP : Q.Le 0 (Q.abs (r.x2 - r.x1) + Q.abs (r.y2 - r.y1)) :=
     Q.le_of_eqv_of_le (Q.zero_add_eqv 0) (Q.add_le_add (Q.abs_nonneg _) (Q.abs_nonneg _))
   have EQ : Q.Eqv (mq (16 * C * M) * invSucc J) (mq 4 * (invSucc J * mq C) * ((mq M + mq M) + (mq M + mq M))) := by
-    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul]; first | iring | (push_cast; iring)
   exact Q.le_trans (Q.mul_le_mul hC (Q.le_refl _) hP (Q.add_le_add hx hy)) (Q.le_of_eqv_of_le EQ (wq_small hJ))
 
 /-- The steps `s_k = k/(J+1)`. -/
@@ -233,7 +234,7 @@ theorem rouche {r : Rct} {F F' G G' : Cx → Cx} (hF : HoloR r F F') (hG : HoloR
     ⟨R.ofQ_eqv (me_one _), R.eqv_refl _⟩
   have zero : Eqv (ofR (R.ofQ (sk (16 * hCst hF hG (E' + 1) * M) 0))) (ofR (R.ofQ 0)) :=
     ⟨R.ofQ_eqv (by unfold Q.Eqv sk mq ofInt invSucc; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring), R.eqv_refl _⟩
+      show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)), R.eqv_refl _⟩
   have eF := rint_congr ((hF.hom hG _ (sk_le (Nat.le_refl _))).ucs (E' + 1)).2 (hF.ucs (E' + 1)).2 hM hM fun z _ =>
     mul_respects (eqv_trans (add_respects (eqv_refl _) (mul_respects one (eqv_refl _))) (rh1one _ _))
       (kern_respects 0 0 _ (eqv_trans (add_respects (eqv_refl _) (mul_respects one (eqv_refl _))) (rh1one _ _)))

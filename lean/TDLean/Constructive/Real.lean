@@ -16,6 +16,7 @@
       reduces, by squaring, to the
   two integer facts `k_m (n+1) < (k_n + 1)(m+1)` and the symmetric one.
 -/
+import TDLean.Core.Ring
 import TDLean.Constructive.Rat
 
 namespace TDLean.Constructive
@@ -62,7 +63,7 @@ theorem isqrtAux_spec (n : Nat) : ∀ lo hi, lo * lo ≤ n → n < hi * hi →
 theorem isqrt_spec (n : Nat) : isqrt n * isqrt n ≤ n ∧ n < (isqrt n + 1) * (isqrt n + 1) :=
   isqrtAux_spec n 0 (n + 1) (Nat.zero_le _) (by
     have : n < (n + 1) * (n + 1) := by
-      have e : (n + 1) * (n + 1) = n * n + 2 * n + 1 := by ring
+      have e : (n + 1) * (n + 1) = n * n + 2 * n + 1 := by iring
       rw [e]; omega
     exact this)
 
@@ -190,7 +191,7 @@ theorem bound_spec (x : R) (n : Nat) : Le (abs (x.seq n)) (ofInt (bound x)) := b
   generalize ((x.seq 0).num.natAbs + (x.seq 0).den - 1) / (x.seq 0).den = c
   simp only [add_num, add_den, ofInt, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- Multiplication: with `B = bound x + bound y`, read both inputs at index `2B(n+1) − 1`, where
   their errors are `1/(2B(n+1))`; the product's error is then `B · (that) · 2`. -/
@@ -269,10 +270,10 @@ theorem sqrt2_cross (m n : Nat) :
       Nat.mul_le_mul_right _ hm
     have e1 : (b + 1) * (m + 1) * ((b + 1) * (m + 1)) = (b + 1) * (b + 1) * ((m + 1) * (m + 1)) :=
         by
-      ring
-    have e2 : a * (n + 1) * (a * (n + 1)) = a * a * ((n + 1) * (n + 1)) := by ring
+      iring
+    have e2 : a * (n + 1) * (a * (n + 1)) = a * a * ((n + 1) * (n + 1)) := by iring
     have e3 : 2 * (n + 1) * (n + 1) * ((m + 1) * (m + 1)) =
-        2 * (m + 1) * (m + 1) * ((n + 1) * (n + 1)) := by ring
+        2 * (m + 1) * (m + 1) * ((n + 1) * (n + 1)) := by iring
     rw [e1, e2] at sq
     omega
 
@@ -295,14 +296,14 @@ theorem sqrt2_reg (m n : Nat) :
     have h := Int.ofNat_lt.2 c1
     rw [Int.natCast_mul, Int.natCast_mul, Int.natCast_add b 1] at h
     have e : ((b : Int) + ((1 : Nat) : Int)) * ((m + 1 : Nat) : Int) =
-        b * ((m + 1 : Nat) : Int) + ((m + 1 : Nat) : Int) := by push_cast; ring
+        b * ((m + 1 : Nat) : Int) + ((m + 1 : Nat) : Int) := by push_cast; iring
     rw [e] at h; exact h
   have c2' : (b : Int) * ((m + 1 : Nat) : Int) <
       (a : Int) * ((n + 1 : Nat) : Int) + ((n + 1 : Nat) : Int) := by
     have h := Int.ofNat_lt.2 c2
     rw [Int.natCast_mul, Int.natCast_mul, Int.natCast_add a 1] at h
     have e : ((a : Int) + ((1 : Nat) : Int)) * ((n + 1 : Nat) : Int) =
-        a * ((n + 1 : Nat) : Int) + ((n + 1 : Nat) : Int) := by push_cast; ring
+        a * ((n + 1 : Nat) : Int) + ((n + 1 : Nat) : Int) := by push_cast; iring
     rw [e] at h; exact h
   rw [Int.neg_mul]
   generalize (a : Int) * ((n + 1 : Nat) : Int) = P at c1' c2' ⊢
@@ -375,33 +376,33 @@ theorem sqrt2_mul_self : R.Eqv (sqrt2 * sqrt2) (R.ofQ 2) := by
       have h' : 2 * (12 * (n + 1)) + 1 ≤ k := Nat.lt_of_not_le h
       have := Nat.mul_self_le_mul_self h'
       have e : (2 * (12 * (n + 1)) + 1) * (2 * (12 * (n + 1)) + 1) =
-          4 * (12 * (n + 1) * (12 * (n + 1))) + 4 * (12 * (n + 1)) + 1 := by ring
-      have e2 : 2 * (12 * (n + 1)) * (12 * (n + 1)) = 2 * (12 * (n + 1) * (12 * (n + 1))) := by ring
+          4 * (12 * (n + 1) * (12 * (n + 1))) + 4 * (12 * (n + 1)) + 1 := by iring
+      have e2 : 2 * (12 * (n + 1)) * (12 * (n + 1)) = 2 * (12 * (n + 1) * (12 * (n + 1))) := by iring
       omega
   -- the error `t = 2A² − k²` satisfies `t < 2k + 1`
-  have e3 : (k + 1) * (k + 1) = k * k + 2 * k + 1 := by ring
+  have e3 : (k + 1) * (k + 1) = k * k + 2 * k + 1 := by iring
   -- cast arithmetic only: `push_cast` would rewrite `↑(natAbs _)` to the lattice `|·|` (choice)
-  simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat]
+  simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one, Int.cast_ofNat_Int]
   generalize hN : ((n : Int) + 1) = N
   have hN0 : 0 ≤ N := by omega
   -- casts by `Int.ofNat_le`/`Int.ofNat_lt` (`exact_mod_cast` goes through choice-using
   -- order lemmas)
   have hK : (k : Int) ≤ 24 * N := by
     have := Int.ofNat_le.2 (show k ≤ 24 * (n + 1) by omega)
-    simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] at this
+    simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one, Int.cast_ofNat_Int] at this
     rw [← hN]; exact this
   have hlo : (k : Int) * k ≤ 2 * (12 * N) * (12 * N) := by
     have := Int.ofNat_le.2 s1
-    simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] at this
+    simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one, Int.cast_ofNat_Int] at this
     rw [← hN]; exact this
   have hhi : 2 * (12 * N) * (12 * N) < (k : Int) * k + 2 * k + 1 := by
     rw [e3] at s2
     have := Int.ofNat_lt.2 s2
-    simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] at this
+    simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one, Int.cast_ofNat_Int] at this
     rw [← hN]; exact this
   have e4 : (k : Int) * k * 1 + -2 * (12 * N * (12 * N)) = (k : Int) * k - 2 * (12 * N) * (12 * N)
       := by
-    ring
+    iring
   rw [e4]
   generalize hP : (k : Int) * k = P at hlo hhi ⊢
   generalize hQ : 2 * (12 * N) * (12 * N) = Q at hlo hhi ⊢
@@ -414,7 +415,7 @@ theorem sqrt2_mul_self : R.Eqv (sqrt2 * sqrt2) (R.ofQ 2) := by
   calc ((P - Q).natAbs : Int) * (N * N) ≤ 48 * N * (N * N) :=
         Int.mul_le_mul_of_nonneg_right ht hNN
     _ ≤ (1 * N + 1 * N) * (12 * N * (12 * N) * 1) := by
-        have : (1 * N + 1 * N) * (12 * N * (12 * N) * 1) = 288 * N * (N * N) := by ring
+        have : (1 * N + 1 * N) * (12 * N * (12 * N) * 1) = 288 * N * (N * N) := by iring
         rw [this]
         exact Int.mul_le_mul_of_nonneg_right (by omega) hNN
 
@@ -487,7 +488,7 @@ theorem R.Pos.margin {x : R} (hp : R.Pos x) :
       hw
   generalize (x.seq hp.n).num = a at hw' ⊢
   generalize hB : ((x.seq hp.n).den : Int) = B at hw' ⊢
-  simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat, hB] at hw' ⊢
+  simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one, Int.cast_ofNat_Int, hB] at hw' ⊢
   generalize hN : ((hp.n : Int) + 1) = N at hw' ⊢
   have hB0 : 0 ≤ B := by rw [← hB]; exact Int.natCast_nonneg _
   have hN0 : 0 ≤ N := by omega
@@ -498,8 +499,8 @@ theorem R.Pos.margin {x : R} (hp : R.Pos x) :
   have hC : 0 ≤ 2 * (B * N) := by have := Int.mul_nonneg hB0 hN0; omega
   have s2 := Int.mul_le_mul_of_nonneg_left s hC
   have e1 : (1 * (N * (2 * (B * N))) + (1 * (2 * (B * N)) + 1 * N) * (2 * (B * N))) * B =
-      2 * (B * N) * (2 * B * N * (1 + B)) := by ring
-  have e2 : a * (2 * (B * N) * (N * (2 * (B * N)))) = 2 * (B * N) * (2 * B * N * (a * N)) := by ring
+      2 * (B * N) * (2 * B * N * (1 + B)) := by iring
+  have e2 : a * (2 * (B * N) * (N * (2 * (B * N)))) = 2 * (B * N) * (2 * B * N * (a * N)) := by iring
   rw [e1, e2]; exact s2
 
 /-- **From a positivity witness to a lower bound**: from index `c = 2q − 1` on (`q = b(n+1)`),
@@ -571,7 +572,7 @@ theorem R.err8_eqv (C m : Nat) :
       (ofInt ((8 * C : Nat) : Int) * invSucc m) := by
   unfold Q.Eqv R.err4; simp only [add_num, add_den, mul_num, mul_den]
   simp only [ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- The product's read index `2B(m+1) − 1` is at least `m`. -/
 theorem R.le_mul_idx {B : Nat} (m : Nat) (hB : 1 ≤ B) : m ≤ 2 * B * m + 2 * B - 1 := by
@@ -629,7 +630,7 @@ def sqrt2_posBound : R.PosBound sqrt2 where
         exfalso
         have h' : isqrt (2 * (m + 1) * (m + 1)) + 1 ≤ m + 1 := Nat.lt_of_not_le h
         have := Nat.mul_self_le_mul_self h'
-        have e : 2 * (m + 1) * (m + 1) = (m + 1) * (m + 1) + (m + 1) * (m + 1) := by ring
+        have e : 2 * (m + 1) * (m + 1) = (m + 1) * (m + 1) + (m + 1) * (m + 1) := by iring
         omega
     unfold Le
     change (1 : Int) * ((m + 1 : Nat) : Int) ≤ ((isqrt (2 * (m + 1) * (m + 1)) : Nat) : Int) * ((0

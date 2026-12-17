@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.DerivRules
 import TDLean.Constructive.Log
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -115,13 +116,13 @@ theorem R.invC_bound (c : Nat) (y : R) : R.Le (R.abs (R.invC c y)) (R.ofQ (mq (c
 theorem sub_of_add_le {P X Y e : Q} (h : Le (P + X) (Y + e)) : Le X ((Y - P) + e) := by
   have s := Q.add_le_add h (Q.le_refl (-P))
   refine Q.le_of_eqv_of_le ?_ (Q.le_of_le_of_eqv s ?_)
-  · unfold Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
-  · unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  · unfold Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
+  · unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 theorem undo_invSucc (g : Nat) (d Y : Q) (h : Le (invSucc g * d) Y) :
     Le d (ofInt ((g + 1 : Nat) : Int) * Y) := by
   refine Q.le_of_eqv_of_le ?_ (Q.mul_le_mul_left' (ofInt_nonneg _) h)
-  unfold Eqv; simp only [mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+  unfold Eqv; simp only [mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- One side: for `b ≥ a`, `b − a ≤ G (|T(b) − T(a)| + ε)`, `G = 2C + 1`. -/
 theorem inv_lip_side {a b : Q} {M : Nat} (ha : Le (abs a) (mq M)) (hdM : Le (abs (b - a)) (mq M))
@@ -143,13 +144,13 @@ theorem inv_lip_side {a b : Q} {M : Nat} (ha : Le (abs a) (mq M)) (hdM : Le (abs
     Q.le_of_le_of_eqv (Q.add_le_add (Q.le_refl _)
       (Q.mul_le_mul (invSucc_nonneg _) low hd0 (Q.le_refl _)))
       (by unfold Eqv; simp only [add_num, add_den, mul_num, mul_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]; ring)
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]; iring)
   have s := sub_of_add_le (Q.le_trans p3 (Q.le_trans p1 p2))
   have s' := Q.le_trans s (Q.add_le_add (le_abs_self _) (Q.le_refl _))
   exact Q.le_trans (Q.le_of_eqv (Q.abs_of_nonneg hd0)) (undo_invSucc _ _ _ s')
 
 theorem neg_sub_eqv (a b : Q) : Eqv (-(b - a)) (a - b) := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- **The inverse Lipschitz bound of `T`**: `|b − a| ≤ G (|T(b) − T(a)| + ε)` at the product
   degree, for `|a|, |b|, |b − a| ≤ M`. -/
@@ -172,10 +173,10 @@ theorem inv_combine {L1 D T X : Q} {G m : Nat}
   refine Q.le_trans h1 (Q.le_trans (Q.add_le_add (Q.le_trans h2 (Q.mul_le_mul_left'
     (ofInt_nonneg _) (Q.add_le_add h3 (Q.le_refl _)))) (Q.le_refl _)) (Q.le_of_eqv ?_))
   unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem split3_rearr (P X R' : Q) : Eqv (P + (X + R')) (X + (P + R')) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- **The inverse Lipschitz bound of `exp`** on the reals: for `|u|, |v| ≤ A`,
   `|v − u| ≤ G |exp v − exp u|`, `G = 2 Cbd(2(A+2)) + 1`. -/
@@ -254,7 +255,7 @@ theorem R.abs_le_double {x h : R} {M : Nat} (hx : R.Le (R.abs x) (R.ofQ (mq M)))
   R.le_trans (R.abs_add_le _ _) (R.le_of_le_of_eqv (R.add_le_add hx hh)
     (RE.eqv [] (e1 := .add (.const (mq M)) (.const (mq M))) (e2 := .const (mq (2 * M)))
       fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring))
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; first | iring | (push_cast; iring)))
 
 theorem R.le_double {x : R} {M : Nat} (hx : R.Le (R.abs x) (R.ofQ (mq M))) :
     R.Le (R.abs x) (R.ofQ (mq (2 * M))) :=
@@ -265,7 +266,7 @@ theorem log_K_le (c M k : Nat) :
   refine Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le (S := (c + 1) * lG c M)
     (p := lK c M k) (m := k) (Nat.le_succ _))
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- **`log' = 1/x`** on `x ≥ 1/(c+1)`, `|x| ≤ M`: with `u = log x`, `d = log(x+h) − log x`,
   `h = exp u · d + R(d)` and `(1/x) exp u = 1`, so the remainder is `−(1/x) R(d)`; and
@@ -287,7 +288,7 @@ theorem R.log_hasDeriv (c M : Nat) :
       (RE.eqv [x, h] (e1 := .add (.add (.var 0) (.var 1)) (.neg (.var 0))) (e2 := .var 1)
         fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul]; ring)
+          Int.natCast_mul]; iring)
   have hd := R.le_of_le_of_eqv (R.exp_inv_lip hu hv)
     (R.mul_respects (R.eqv_refl _) (R.abs_respects eE))
   change R.Le _ (R.ofQ (mq (lG c M)) * R.abs h) at hd
@@ -305,7 +306,7 @@ theorem R.log_hasDeriv (c M : Nat) :
         (e2 := .abs (.var 0)) fun _ => by simp only [RE.ev]; exact abs_neg _) hu))
       (RE.eqv [] (e1 := .add (.const (mq (lA c M))) (.const (mq (lA c M))))
         (e2 := .const (mq (2 * lA c M))) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; first | iring | (push_cast; iring)))
   -- `exp' = exp` at `u = log x` with increment `d`
   have hE := R.exp_hasDerivR (2 * lA c M) (lK c M k) (R.logC c x)
     (R.logC c (x + h) + -R.logC c x) (R.le_double hu) hdM hds
@@ -314,7 +315,7 @@ theorem R.log_hasDeriv (c M : Nat) :
     RE.eqv [R.logC c x, R.logC c (x + h)] (e1 := .var 1)
       (e2 := .add (.var 0) (.add (.var 1) (.neg (.var 0)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul]; ring
+        Int.natCast_mul]; iring
   have eh : R.Eqv h (R.exp (R.logC c x) * (R.logC c (x + h) + -R.logC c x) +
       (R.exp (R.logC c x + (R.logC c (x + h) + -R.logC c x)) + -R.exp (R.logC c x) +
         -(R.exp (R.logC c x) * (R.logC c (x + h) + -R.logC c x)))) :=
@@ -326,7 +327,7 @@ theorem R.log_hasDeriv (c M : Nat) :
         (e2 := .add (.mul (.var 1) (.var 2)) (.add (.add (.var 0) (.neg (.var 1)))
           (.neg (.mul (.var 1) (.var 2))))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          mul_num, mul_den, Int.natCast_mul]; ring))
+          mul_num, mul_den, Int.natCast_mul]; iring))
   -- `(1/x) exp u = 1`
   have eW : R.Eqv (R.invC c x * R.exp (R.logC c x)) (R.ofQ 1) :=
     R.eqv_trans (R.mul_respects (R.eqv_refl _) (R.exp_log _ _))
@@ -344,7 +345,7 @@ theorem R.log_hasDeriv (c M : Nat) :
         (e2 := .add (.mul (.mul (.var 0) (.var 1)) (.var 2)) (.mul (.var 0) (.var 3)))
         fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
-          Int.natCast_mul]; ring))) ?_
+          Int.natCast_mul]; iring))) ?_
     refine R.eqv_trans (R.add_respects (R.eqv_refl d) (R.neg_respects (R.add_respects
       (R.mul_respects eW (R.eqv_refl d)) (R.eqv_refl _)))) ?_
     exact RE.eqv [d, R.invC c x * Rr]
@@ -352,7 +353,7 @@ theorem R.log_hasDeriv (c M : Nat) :
       (e2 := .neg (.var 1)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        Int.natCast_mul]; ring
+        Int.natCast_mul]; iring
   have eA : R.Eqv (R.abs (-(R.invC c x * Rr))) (R.abs (R.invC c x * Rr)) :=
     RE.eqv [R.invC c x * Rr] (e1 := .abs (.neg (.var 0))) (e2 := .abs (.var 0)) fun _ => by
       simp only [RE.ev]; exact abs_neg _
@@ -366,6 +367,6 @@ theorem R.log_hasDeriv (c M : Nat) :
       (.mul (.const (mq (lG c M))) (.abs (.var 0)))))
     (e2 := .mul (.const (mq (c + 1) * (invSucc (lK c M k) * mq (lG c M)))) (.abs (.var 0)))
     fun v => by
-    simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+    simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 end TDLean.Constructive

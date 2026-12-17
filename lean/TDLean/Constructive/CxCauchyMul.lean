@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDirMul
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -101,7 +102,7 @@ theorem out_termA {a b : Nat → Cx} {Ka Kb j : Nat} (ha : DBound a Ka j) (hb : 
   · rw [decide_eq_false (fun h => h hP)]; exact R.le_trans norm_zero_le' h0
   · rw [decide_eq_true hP]
     have hm := R.rpow_mono_n hη (show N ≤ d + e + d * e by
-      have : (d + 1) * (e + 1) = d + e + d * e + 1 := by ring
+      have : (d + 1) * (e + 1) = d + e + d * e + 1 := by iring
       omega)
     have hab : R.Le (norm (a d * b e))
         ((R.ofQ (mq Ka) * R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc j)) d) *
@@ -194,7 +195,7 @@ theorem cmul_lim {a b : Nat → Cx} {Ka Kb j Kc jc : Nat} (ha : DBound a Ka j) (
     (e2 := .mul (.const (mq (Ka * (2 * j + 1 + 2) * (Kb * (2 * j + 1 + 2))))) (.const (invSucc k)))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; first | iring | (push_cast; iring)
 
 end Cx
 

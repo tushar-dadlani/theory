@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.CxWinThetaA
 import TDLean.Constructive.CxQShiftE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -87,7 +88,7 @@ theorem qd_exp_core (δ : Q) (j n : Nat) {x u η : R} (hx : R.Le (R.ofQ (δ + in
     (e2 := .add (.neg (.mul (.const (invSucc (4 * j + 3))) (.var 0))) (.neg (.mul (.const (δ + invSucc (2 * j + 1))) (.var 0))))
     fun v => by
       simp only [RE.ev]; generalize v 0 = y; generalize δ = d; unfold Q.Eqv invSucc
-      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring))
+      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring))
     (R.add_le_add h3 (R.le_refl _)))
 
 /-- `‖uᵏF(u)e^{−cu}‖ ≤ (F(u)uᵏ)·2e^{−Re c·u}` where `F(u) ≥ 0`. -/
@@ -127,7 +128,7 @@ theorem twe_phiL (H : QsHd) (j n : Nat) :
   refine R.le_trans h1 (R.le_trans (R.le_of_eqv h2) (R.le_trans (R.le_of_eqv (RE.eqv [X] (e1 := .var 0)
     (e2 := .mul (.const (mq (2 * j + 2))) (.mul (.const ((H.δ + invSucc (2 * j + 1)) + -H.δ)) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = y; generalize H.δ = d; unfold Q.Eqv mq ofInt invSucc
-      simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; ring)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) h3) (R.le_of_eqv ?_))))
+      simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; iring)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) h3) (R.le_of_eqv ?_))))
   exact RE.eqv [H.C] (e1 := .mul (.const (mq (2 * j + 2))) (.add (.var 0) (.const (mq H.M))))
     (e2 := .mul (.add (.var 0) (.const (mq H.M))) (.const (mq (2 * j + 2)))) fun v => by qrc
 
@@ -247,7 +248,7 @@ theorem twe_Lle (H : QsHd) (j : Nat) : R.Le (tweL H j) (R.ofQ (mq (tweLn H j))) 
     (R.le_refl _)) (R.ofQ_le (ofInt_nonneg _))) (R.le_of_eqv ?_)
   exact RE.eqv [] (e1 := .mul (.add (.const (mq (R.bound H.C))) (.const (mq H.M))) (.const (mq (2 * j + 2))))
     (e2 := .const (mq ((R.bound H.C + H.M) * (2 * j + 2)))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 /-- `(2(n+1)ᵏe^{−σn/4})·L ≤ K (n+1)^{−2}` for `k ≤ 2`. -/
 theorem twe_cn (H : QsHd) (j n k : Nat) (hk : k ≤ 2) :
@@ -269,13 +270,13 @@ theorem twe_cn (H : QsHd) (j n k : Nat) (hk : k ≤ 2) :
       (e1 := .mul (.mul (.const (mq 2)) (.var 0)) (.const (mq (tweLn H j))))
       (e2 := .mul (.const (mq (2 * tweLn H j))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = y; generalize tweLn H j = L; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring))
       (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hP) (R.le_of_eqv ?_)))
   exact RE.eqv [R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc 0)) n] (e1 := .mul (.const (mq (2 * tweLn H j)))
       (.mul (.const (mq (6 * (8 * j + 7 + 1) * (8 * j + 7 + 1) * (6 * (8 * j + 7 + 1) * (8 * j + 7 + 1))))) (.var 0)))
     (e2 := .mul (.const (mq (tweK H j))) (.var 0)) fun v => by
     simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv mq ofInt tweK; generalize tweLn H j = L
-    simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **The value pieces decay.** -/
 theorem twe_bound (H : QsHd) (j : Nat) {s : Cx} (hs : R.Le (R.ofQ (H.δ + invSucc j)) s.re) :

@@ -83,7 +83,7 @@ import TDLean.Constructive.CxXiPiece
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pZH
 
-/-- info: 'TDLean.Constructive.Cx.pa_two' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.pa_two' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pa_two
 

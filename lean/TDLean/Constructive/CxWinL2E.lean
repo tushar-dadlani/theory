@@ -14,6 +14,7 @@
   Nothing here is progress on RH: an equivalence between unproved statements. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWinL2D
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -93,7 +94,7 @@ theorem wl_A_split {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (ε : Q) (N : Nat) 
 theorem wl_mq_mono (a b : Nat) {x : Q} (hx : Q.Le 0 x) : Q.Le (mq a * x) (mq (a + b) * x) := by
   have h := Q.mul_le_mul_left' hx (show Q.Le (mq a) (mq (a + b)) by unfold Q.Le mq ofInt; push_cast; omega)
   refine Q.le_trans (Q.le_of_eqv ?_) (Q.le_trans h (Q.le_of_eqv ?_)) <;>
-    (unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring)
+    (unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; iring)
 
 /-- **The data `QsL` from the weighted mean-square bound** (`δ = ε`, `0 < ε ≤ 1`, `C = 0`). -/
 theorem wl_qsl {ε : Q} (hε : Q.Lt 0 ε) (hε1 : Q.Le ε 1) (h : L2wBd ε) : ∃ H : QsL, H.δ = ε := by
@@ -120,7 +121,7 @@ theorem wl_qsl {ε : Q} (hε : Q.Lt 0 ε) (hε1 : Q.Le ε 1) (h : L2wBd ε) : �
       (Ke + R.abs C2) := R.le_trans h1 (R.le_trans (R.le_of_eqv h2) (R.add_le_add h3 h4))
   have hs0 : Q.Le 0 (σ + -ε) :=
     Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring :
+      show (0 : Q).den = 1 from rfl]; push_cast; iring :
       Q.Eqv 0 (ε + -ε))) (Q.add_le_add hσ (Q.le_refl _))
   have hneg : Q.Le (-ε) 0 := by
     unfold Q.Le; simp only [neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; omega
@@ -133,7 +134,7 @@ theorem wl_qsl {ε : Q} (hε : Q.Lt 0 ε) (hε1 : Q.Le ε 1) (h : L2wBd ε) : �
         unfold Q.Le mq ofInt; push_cast; omega)) (R.le_of_eqv (RE.eqv [] (e1 := .const (mq (Ma + R.bound (R.ofQ (mq 3) * (Ke + R.abs C2)))))
           (e2 := .add (.const 0) (.const (mq (Ma + R.bound (R.ofQ (mq 3) * (Ke + R.abs C2)))))) fun v => by
             simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-              show (0 : Q).den = 1 from rfl]; push_cast; ring)))))
+              show (0 : Q).den = 1 from rfl]; push_cast; iring)))))
 
 /-! ## The equivalence -/
 
@@ -141,7 +142,7 @@ theorem wl_dq (m : Nat) : Q.Le ((invSucc 1 + invSucc (2 * m + 7)) + invSucc (2 *
   refine Q.le_trans (Q.add_le_add (Q.add_le_add (Q.le_refl _) (invSucc_anti (by omega : 2 * m + 1 ≤ 2 * m + 7)))
     (Q.le_refl _)) (Q.le_of_eqv ?_)
   refine Q.eqv_trans ?_ (Q.add_respects (Q.eqv_refl _) (Q.eqv_symm (wc_half_inv m)))
-  generalize invSucc (2 * m + 1) = i; unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+  generalize invSucc (2 * m + 1) = i; unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
 
 /-- **The weighted mean-square bound for every `ε > 0` gives RH** (the hypothesis is not proved; RH stays open). -/
 theorem L2w_rh (h : ∀ ε : Q, Q.Lt 0 ε → L2wBd ε) : RiemannHypothesis := by

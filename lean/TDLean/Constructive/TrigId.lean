@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.MVI
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -24,7 +25,7 @@ theorem R.sin_two (x : R) : R.Eqv (R.sin (x + x)) (R.ofQ 2 * (R.sin x * R.cos x)
     (e2 := .mul (.const 2) (.mul (.var 0) (.var 1))) fun v => by
     simp only [RE.ev]
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-      show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring)
+      show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring)
 
 /-- **`cos 2x = cos² x − sin² x`.** -/
 theorem R.cos_two (x : R) :
@@ -40,7 +41,7 @@ theorem R.cos_two_cos (x : R) :
       (.neg (.add (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1))))) fun v => by
     simp only [RE.ev]
     unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-      Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring) ?_)
+      Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring) ?_)
   exact R.add_respects (R.eqv_refl _) (R.neg_respects (R.pyth x))
 
 /-- **`cos 2x = 1 − 2 sin² x`.** -/
@@ -52,7 +53,7 @@ theorem R.cos_two_sin (x : R) :
       (.neg (.mul (.const 2) (.mul (.var 0) (.var 0))))) fun v => by
     simp only [RE.ev]
     unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-      Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring) ?_)
+      Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring) ?_)
   exact R.add_respects (R.pyth x) (R.eqv_refl _)
 
 /-! ## Differences -/
@@ -68,7 +69,7 @@ theorem R.cos_sub (x y : R) :
     (e2 := .add (.mul (.var 1) (.var 3)) (.mul (.var 0) (.var 2))) fun v => by
     simp only [RE.ev]
     unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-      Int.natCast_mul]; ring
+      Int.natCast_mul]; iring
 
 /-- **`sin (x − y) = sin x cos y − cos x sin y`.** -/
 theorem R.sin_sub (x y : R) :
@@ -81,6 +82,6 @@ theorem R.sin_sub (x y : R) :
     (e2 := .add (.mul (.var 0) (.var 3)) (.neg (.mul (.var 1) (.var 2)))) fun v => by
     simp only [RE.ev]
     unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-      Int.natCast_mul]; ring
+      Int.natCast_mul]; iring
 
 end TDLean.Constructive

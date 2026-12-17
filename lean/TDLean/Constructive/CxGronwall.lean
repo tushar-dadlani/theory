@@ -12,6 +12,7 @@
 import TDLean.Constructive.CxRootProd
 import TDLean.Constructive.CxIdentity2
 import TDLean.Constructive.CxPerronC
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -88,7 +89,7 @@ theorem gronwall {D : Cx → Prop} (hDe : ∀ {a b : Cx}, Eqv a b → D a → D 
         (e1 := .add (.neg (.mul (.const 2) (.mul (.const (mq n)) (.var 0)))) (.neg (.mul (.const 2) (.var 0))))
         (e2 := .neg (.mul (.const 2) (.mul (.const (mq (n + 1))) (.var 0)))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]
-          push_cast; ring))
+          push_cast; iring))
     generalize R.exp (-(R.ofQ 2 * (R.ofQ (mq n) * (norm h * B)))) = En at ih hE hEE
     generalize R.exp (-(R.ofQ 2 * (norm h * B))) = E1 at hexp hEE
     generalize norm h * B = u at hu0 hq0 hexp hEE st
@@ -102,7 +103,7 @@ theorem gronwall {D : Cx → Prop} (hDe : ∀ {a b : Cx}, Eqv a b → D a → D 
         (e1 := .add (.var 0) (.neg (.mul (.const (mq (n + 1))) (.var 1))))
         (e2 := .add (.add (.var 0) (.neg (.mul (.const (mq n)) (.var 1)))) (.neg (.var 1))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]
-          push_cast; ring))) ?_
+          push_cast; iring))) ?_
     have hm : R.Le (a * (En * E1)) ((a * En) * (R.ofQ 1 + -u)) :=
       R.le_trans (R.le_of_eqv (RE.eqv [a, En, E1] (e1 := .mul (.var 0) (.mul (.var 1) (.var 2)))
         (e2 := .mul (.mul (.var 0) (.var 1)) (.var 2)) fun v => by qr2))

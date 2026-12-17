@@ -17,6 +17,7 @@ Route: the strip principle `strip_pl` (wave 787) for `F(z)·exp(κ(z − a))`, w
 Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPLStrip
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -113,7 +114,7 @@ theorem strip_three {a X : Q} (haX : Q.Lt a X) {F : Cx → Cx}
         (R.ofQ (mq (A * k + (B + D)))) :=
       R.le_trans (R.add_le_add (R.le_refl _) (hD z.re h1 h2))
         (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by
-          unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring))))
+          unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring))))
     R.le_of_eqv_of_le (plLns (F z) κ a z) (plSide (hg k z h1 h2 h3) hE)
   intro z hz1 hz2
   have hfin : R.Le (normSq (F z * exp (ofR (R.ofQ κ) * (z + -ofR (R.ofQ a))))) (R.ofQ 1) :=

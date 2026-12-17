@@ -27,7 +27,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.theta_int_up
 
-/-- info: 'TDLean.Constructive.Cx.thChk100' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.thChk100' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.thChk100
 

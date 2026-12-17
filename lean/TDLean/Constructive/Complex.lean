@@ -13,6 +13,7 @@
   Every identity is checked part by part with `RE.eqv`. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.Pi
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -21,7 +22,7 @@ open Q
 /-- A ring identity on rational readings. -/
 macro "qring" : tactic =>
   `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-    mul_num, mul_den, Int.natCast_mul]; ring))
+    mul_num, mul_den, Int.natCast_mul]; iring))
 
 /-! ## The pairs -/
 
@@ -81,10 +82,10 @@ theorem add_assoc (z w u : Cx) : Eqv ((z + w) + u) (z + (w + u)) :=
 theorem add_neg (z : Cx) : Eqv (z + -z) (ofR (R.ofQ 0)) :=
   ⟨RE.eqv [z.re] (e1 := .add (.var 0) (.neg (.var 0))) (e2 := .const 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring,
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring,
     RE.eqv [z.im] (e1 := .add (.var 0) (.neg (.var 0))) (e2 := .const 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring⟩
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem mul_comm (z w : Cx) : Eqv (z * w) (w * z) :=
   ⟨RE.eqv [z.re, z.im, w.re, w.im]
@@ -126,13 +127,13 @@ theorem mul_one (z : Cx) : Eqv (z * ofR (R.ofQ 1)) z :=
       simp only [reE, RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
     RE.eqv [z.re, z.im] (e1 := imE (.var 0, .var 1) (.const 1, .const 0)) (e2 := .var 1)
       fun v => by
       simp only [imE, RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
         Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-- **`i² = −1`.** -/
 theorem I_mul_I : Eqv (I * I) (-ofR (R.ofQ 1)) :=
@@ -160,7 +161,7 @@ theorem mul_conj (z : Cx) : Eqv (z * conj z) (ofR (normSq z)) :=
       (e2 := .const 0) fun v => by
       simp only [imE, RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-! ## `cis x = cos x + i sin x` -/
 

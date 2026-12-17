@@ -20,6 +20,7 @@
 -/
 import TDLean.Constructive.CxWeilFam1
 import TDLean.Constructive.CxGramCert
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -77,7 +78,7 @@ theorem g2_qf (c0 c1 : R) : R.Eqv (qfC gram2 [c0, c1] [c0, c1]) (c0 * c0 * gW0 +
       simp only [RE.ev]; unfold Q.Eqv
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
         show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-      push_cast; ring
+      push_cast; iring
 
 /-- **`0 ≤ c₀²W₀ + 2c₀c₁W₁ + c₁²W₀`** for all constructive reals `c₀, c₁`. -/
 theorem weil_gram2' (c0 c1 : R) : R.Le (R.ofQ 0) (c0 * c0 * gW0 + R.ofQ 2 * (c0 * c1) * gW1 + c1 * c1 * gW0) :=

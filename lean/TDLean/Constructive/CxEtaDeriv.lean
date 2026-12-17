@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -42,7 +43,7 @@ theorem expo_strip {j : Nat} {σ a : R} (c d : Q) (hd : Q.Le 0 d)
       simp only [RE.ev]; generalize v 0 = y; generalize invSucc j = A; generalize c = C
       generalize invSucc (2 * j + 1) = B
       unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-        Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring) ?_
+        Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring) ?_
   refine R.le_of_le_of_eqv (R.add_le_add (R.le_refl _) (R.le_of_le_of_eqv (R.neg_le_neg
     (R.ofQ_mul_nonneg (Q.le_of_le_of_eqv hd (Q.eqv_symm hc)) ha)) (RE.eqv []
       (e1 := .neg (.const 0)) (e2 := .const 0) fun v => by
@@ -50,7 +51,7 @@ theorem expo_strip {j : Nat} {σ a : R} (c d : Q) (hd : Q.Le 0 d)
     [(R.ofQ 1 + R.ofQ (invSucc (2 * j + 1))) * a] (e1 := .add (.neg (.var 0)) (.const 0))
     (e2 := .neg (.var 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
 
 /-- `(n+1)^{−σ} e^{c log(n+1)} / (n+1) ≤ (n+1)^{−1−δ/2}` on the strip. -/
 theorem comb_strip {j : Nat} {σ : R} (hs : R.Le (R.ofQ (invSucc j)) σ) (c d : Q) (hd : Q.Le 0 d)
@@ -65,13 +66,13 @@ theorem comb_strip {j : Nat} {σ : R} (hs : R.Le (R.ofQ (invSucc j)) σ) (c d : 
 theorem hc_half (j : Nat) :
     Q.Eqv (invSucc j + -invSucc (2 * j + 1) + -invSucc (2 * j + 1)) 0 := by
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, invSucc, Int.natCast_mul,
-    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 theorem hc_eighth (j : Nat) :
     Q.Eqv (invSucc j + -invSucc (8 * j + 7) + -invSucc (2 * j + 1))
       (ofInt 3 * invSucc (8 * j + 7)) := by
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, ofInt,
-    Int.natCast_mul]; push_cast; ring
+    Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem d8_nonneg (j : Nat) : Q.Le 0 (ofInt 3 * invSucc (8 * j + 7)) :=
   Q.mul_nonneg (ofInt_nonneg 3) (invSucc_nonneg _)
@@ -119,7 +120,7 @@ theorem zterm_rem_gen {j : Nat} {s h : Cx} (hh : R.Le (norm h) (R.ofQ (invSucc (
     (e2 := .mul (.const (invSucc (2 * j + 1))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = y
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc, Int.natCast_mul]
-      push_cast; ring)
+      first | iring | (push_cast; iring))
   have he0 := R.exp_nonneg (R.ofQ (invSucc (8 * j + 7)) * R.lnat n)
   have hr0 := R.exp_nonneg (R.ofQ (invSucc (4 * j + 3)) * R.lnat n)
   generalize R.exp (R.ofQ (invSucc (8 * j + 7)) * R.lnat n) = e at s2 hEx2 hEx3 he0
@@ -140,7 +141,7 @@ theorem zterm_rem_gen {j : Nat} {s h : Cx} (hh : R.Le (norm h) (R.ofQ (invSucc (
     (e2 := .mul (.mul (.const (mq (zC0 j))) (.mul (.var 1) (.var 1)))
       (.mul (.var 0) (.mul (.var 2) (.mul (.var 2) (.var 3))))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv zC0; simp only [mul_num, mul_den, mq, ofInt,
-        Int.natCast_mul]; push_cast; ring)
+        Int.natCast_mul]; first | iring | (push_cast; iring))
     (R.mul_respects (R.eqv_refl _) (R.mul_respects (R.eqv_refl P) hee)))
 
 /-! ## `φ'` -/
@@ -165,7 +166,7 @@ theorem phi_rem {M : Nat} (hM : 1 ≤ M) {w k : Cx} (hw : R.Le (norm w) (R.ofQ (
     R.Le (norm (phi (w + k) + -phi w + -(phiD w * k))) (R.ofQ (mq (phCr M)) * (norm k * norm k)) :=
   R.le_of_le_of_eqv (psum_rem phi_exp hM hw hk) (R.mul_respects (R.ofQ_eqv (by
     unfold Q.Eqv phCr; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast
-    ring)) (R.eqv_refl _))
+    iring)) (R.eqv_refl _))
 
 theorem lip_split (P1 P0 D k : Cx) : Eqv (P1 + -P0) ((P1 + -P0 + -(D * k)) + D * k) :=
   ⟨RE.eqv [P1.re, P1.im, P0.re, P0.im, D.re, D.im, k.re, k.im]
@@ -197,7 +198,7 @@ theorem phi_lip {M : Nat} (hM : 1 ≤ M) {w k : Cx} (hw : R.Le (norm w) (R.ofQ (
     (e2 := .mul (.const (mq (phCd M + phCr M))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = u
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-      push_cast; ring)
+      first | iring | (push_cast; iring))
 
 /-! ## The bracket factor -/
 
@@ -233,7 +234,7 @@ theorem w_step_alg (Lr s h : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [Lr.re, Lr.im, s.re, s.im, h.re, h.im]
     (e1 := (.add (.mul (.var 0) (.add (.add (.var 3) (.var 5)) (.neg (.const 0)))) (.mul (.var 1)
       (.add (.add (.var 2) (.var 4)) (.neg (.const 1))))))
@@ -243,7 +244,7 @@ theorem w_step_alg (Lr s h : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem wgap_step (s h : Cx) (n : Nat) : Eqv (wgap (s + h) n) (wgap s n + kgap h n) :=
   w_step_alg _ _ _
@@ -272,7 +273,7 @@ theorem bdiff_alg (X P1 P0 : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [X.re, X.im, P1.re, P1.im, P0.re, P0.im]
     (e1 := (.add (.add (.const 0) (.neg (.add (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2)))))
       (.neg (.add (.const 0) (.neg (.add (.mul (.var 0) (.var 5)) (.mul (.var 1) (.var 4))))))))
@@ -282,7 +283,7 @@ theorem bdiff_alg (X P1 P0 : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem rbeta_alg (X P1 P0 D Lr h : Cx) :
     Eqv ((ofR (R.ofQ 1) + -(X * P1)) + -(ofR (R.ofQ 1) + -(X * P0)) + -((-(X * (D * Lr))) * h))
@@ -305,7 +306,7 @@ theorem rbeta_alg (X P1 P0 D Lr h : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [X.re, X.im, P1.re, P1.im, P0.re, P0.im, D.re, D.im, Lr.re, Lr.im, h.re, h.im]
     (e1 := (.add (.add (.add (.const 0) (.neg (.add (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var
       2))))) (.neg (.add (.const 0) (.neg (.add (.mul (.var 0) (.var 5)) (.mul (.var 1) (.var
@@ -324,7 +325,7 @@ theorem rbeta_alg (X P1 P0 D Lr h : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem bracket_step (s h : Cx) (n : Nat) :
     Eqv (bracket (s + h) n) (ofR (R.ofQ 1) + -(ofR (xgap n) * phi (wgap s n + kgap h n))) :=
@@ -451,7 +452,7 @@ theorem comb_t1 {j S n : Nat} {nRE nb1 H P e' Q1 : R} (hP0 : R.Le (R.ofQ 0) P)
       (.mul (.var 1) (.mul (.var 2) (.const (invSucc n))))) fun v => by
       simp only [RE.ev]; generalize invSucc n = I; generalize v 0 = x; generalize v 1 = y
       generalize v 2 = z
-      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem comb_t2 {S n : Nat} {nE nRb H P Q1 : R} (hP0 : R.Le (R.ofQ 0) P)
     (hE : R.Le nE (R.ofQ (mq 2) * P))
@@ -468,7 +469,7 @@ theorem comb_t2 {S n : Nat} {nE nRb H P Q1 : R} (hP0 : R.Le (R.ofQ 0) P)
     (e2 := .mul (.mul (.const (mq (2 * phCr (S + 1)))) (.mul (.var 0) (.var 0)))
       (.mul (.var 1) (.const (invSucc n)))) fun v => by
       simp only [RE.ev]; generalize invSucc n = I; generalize v 0 = x; generalize v 1 = y
-      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem comb_t3 {j S n : Nat} {ng nbd H P e8 Q1 : R} (hP0 : R.Le (R.ofQ 0) P)
     (he8 : R.Le (R.ofQ 0) e8) (hh0 : R.Le (R.ofQ 0) H)
@@ -491,7 +492,7 @@ theorem comb_t3 {j S n : Nat} {ng nbd H P e8 Q1 : R} (hP0 : R.Le (R.ofQ 0) P)
     fun v => by
       simp only [RE.ev]; generalize invSucc n = I; generalize v 0 = x; generalize v 1 = y
       generalize v 2 = z; generalize phCd (S + 1) = A; generalize phCr (S + 1) = B
-      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem comb_sum (j S : Nat) (H Q1 : R) :
     R.Eqv (R.ofQ (mq (zC0 j * Kb S)) * (H * H) * Q1 +
@@ -507,7 +508,7 @@ theorem comb_sum (j S : Nat) (H Q1 : R) :
       generalize phCr (S + 1) = C; generalize phCd (S + 1) = D; generalize v 0 = x
       generalize v 1 = y
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 theorem le_e8_inv {e8 : R} (he1 : R.Le (R.ofQ 1) e8) (n : Nat) :
     R.Le (R.ofQ (invSucc n)) (e8 * R.ofQ (invSucc n)) :=
@@ -566,7 +567,7 @@ theorem comb_d {j S n : Nat} {ng nb nE nd P e8 Q1 : R} (hP0 : R.Le (R.ofQ 0) P)
           (.const (invSucc n))))) fun v => by
           simp only [RE.ev]; generalize invSucc n = I; generalize Kb S = B
           generalize v 0 = x; generalize v 1 = y
-          unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring)
+          unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring))
         (R.mul_le_mul_ofQ (ofInt_nonneg _) c2)))
   have a2 : R.Le (nE * nd) (R.ofQ (mq (2 * phCd (S + 1))) * Q1) :=
     R.le_trans (R.mul_le_mul_nonneg hE hd0) (R.le_trans (R.mul_le_mul_left' (R.ofQ_mul_nonneg
@@ -577,7 +578,7 @@ theorem comb_d {j S n : Nat} {ng nb nE nd P e8 Q1 : R} (hP0 : R.Le (R.ofQ 0) P)
         fun v => by
           simp only [RE.ev]; generalize invSucc n = I; generalize phCd (S + 1) = B
           generalize v 0 = x
-          unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring)
+          unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring))
         (R.mul_le_mul_ofQ (ofInt_nonneg _) c2')))
   refine R.le_trans (R.add_le_add a1 a2) (R.le_of_eqv ?_)
   exact RE.eqv [Q1] (e1 := .add (.mul (.const (mq (2 * (8 * j + 8) * Kb S))) (.var 0))
@@ -586,7 +587,7 @@ theorem comb_d {j S n : Nat} {ng nb nE nd P e8 Q1 : R} (hP0 : R.Le (R.ofQ 0) P)
       simp only [RE.ev]; unfold eKd; generalize Kb S = B; generalize phCd (S + 1) = C
       generalize v 0 = x
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 /-- `‖c'ₙ(s)‖ ≤ eKd (n+1)^{−1−δ/2}` on the strip. -/
 theorem cD_bound {j S : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (R.ofQ (mq S))) :
@@ -672,7 +673,7 @@ theorem eta_rem {j S : Nat} {s h : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (R.
       (.const (ofInt ((6 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold eC; generalize eK j S = A; generalize v 0 = x
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring)
+        Int.natCast_mul]; first | iring | (push_cast; iring))
 
 /-- The domain of `η`: the strip `Re s ≥ 1/(j+1)` and the disk `‖s‖ ≤ S`. -/
 abbrev EDom (j S : Nat) (s : Cx) : Prop := ZStrip j s ∧ R.Le (norm s) (R.ofQ (mq S))
@@ -699,7 +700,7 @@ theorem eta_hasDeriv (j S : Nat) :
     fun v => by
       simp only [RE.ev]; generalize eC j S = A; generalize v 0 = x
       unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-      push_cast; ring))
+      first | iring | (push_cast; iring)))
     (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))) hn)
 
 end Cx

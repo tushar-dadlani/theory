@@ -42,23 +42,23 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cIm_i
 
-/-- info: 'TDLean.Constructive.Cx.iq_refl' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.iq_refl' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.iq_refl
 
-/-- info: 'TDLean.Constructive.Cx.rq_refl' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.rq_refl' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.rq_refl
 
-/-- info: 'TDLean.Constructive.Cx.pS1_r' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.pS1_r' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pS1_r
 
-/-- info: 'TDLean.Constructive.Cx.pS2_r' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.pS2_r' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pS2_r
 
-/-- info: 'TDLean.Constructive.Cx.pS3_r' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.pS3_r' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pS3_r
 
@@ -78,15 +78,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.paVA_resp
 
-/-- info: 'TDLean.Constructive.Cx.ofR_respR' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ofR_respR' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ofR_respR
 
-/-- info: 'TDLean.Constructive.Cx.pR' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.pR' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pR
 
-/-- info: 'TDLean.Constructive.Cx.qR' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.qR' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qR
 

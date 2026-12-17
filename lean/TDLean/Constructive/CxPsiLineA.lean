@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxPsiResA
 import TDLean.Constructive.CxShiftK4
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -86,7 +87,7 @@ def lineA_loc (k : Nat) {m : R} {Bm : Nat} (hm : R.Le (R.abs m) (R.ofQ (mq Bm)))
 
 theorem td_mul4 (K : Nat) (x : R) : R.Eqv (R.ofQ (mq 4) * (R.ofQ (mq K) * x)) (R.ofQ (mq (4 * K)) * x) :=
   RE.eqv [x] (e1 := .mul (.const (mq 4)) (.mul (.const (mq K)) (.var 0))) (e2 := .mul (.const (mq (4 * K))) (.var 0))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **The decay on the line**: `‖ψ(x+iy)‖ ≤ 4C(|x|+1)^{−2}`. -/
 theorem lineA_tdecay (k : Nat) {m : R} {Bm : Nat} (hm : R.Le (R.abs m) (R.ofQ (mq Bm))) {y : Q} {Y : Nat}

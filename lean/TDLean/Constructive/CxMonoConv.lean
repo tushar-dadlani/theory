@@ -20,6 +20,7 @@ import TDLean.Constructive.CxMonoConvIdent
 import TDLean.Constructive.CxMonoConvDich
 import TDLean.Constructive.CxXiA1
 import TDLean.Constructive.CxMertensG
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -33,7 +34,7 @@ namespace Cx
 
 theorem mcv_qC (C : Nat) : Q.Le (invSucc C * mq C) 1 := by
   unfold Q.Le invSucc mq ofInt
-  simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+  simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
 
 /-- `1 ≤ C·y` and `y ≥ 0` give `1/(C+1) ≤ y`. -/
 theorem mcv_inv {y : R} {C : Nat} (hy0 : R.Le (R.ofQ 0) y) (h1 : R.Le (R.ofQ 1) (R.ofQ (mq C) * y)) :

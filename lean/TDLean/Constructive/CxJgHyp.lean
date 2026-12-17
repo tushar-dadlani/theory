@@ -15,6 +15,7 @@
   RH is open; nothing here bears on it. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxJgAlg
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -41,7 +42,7 @@ theorem jg_le_of_lt {x y : R} (h : R.Lt x y) : R.Le x y := by
   refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (x.seq h.n)) (.const (invSucc h.n)))
     (e2 := .add (.const (x.seq h.n + (invSucc h.n + invSucc h.n))) (.neg (.const (invSucc h.n)))) fun v => by
       simp only [RE.ev]; generalize x.seq h.n = a; generalize invSucc h.n = i
-      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)) ?_
+      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring)) ?_
   exact R.add_le_add (R.ofQ_le w) (R.le_refl _)
 
 theorem jpoly_resp (d n : Nat) {z z' : Cx} (e : Eqv z z') : Eqv (jpoly d n z) (jpoly d n z') :=

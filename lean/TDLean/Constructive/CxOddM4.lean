@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxOddM3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -182,7 +183,7 @@ theorem qN_cube (P m : Nat)
   simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
     show (invSucc P).num = 1 from rfl, show (invSucc P).den = P + 1 from rfl]
   push_cast
-  exact le_of_le_of_eq (le_of_eq_of_le (by ring) h3) (by ring)
+  exact le_of_le_of_eq (le_of_eq_of_le (by iring) h3) (by iring)
 
 /-- The head of `Ψ₁(1/N)`: `‖v(1) · 1 · e^{−π/N}‖ = e^{−π/N}` when `v(1) = 1`. -/
 theorem psiO_head (P : Nat) (v : Nat → Int) (hv1 : vN P v (0 + 1) = 1) :
@@ -229,7 +230,7 @@ theorem cube3_tail (k : Nat) :
       (show 4 ≤ k + 1 + 3 by omega)
   have h2 := Nat.mul_le_mul_left (27 * (k + 1 + 1)) h1
   generalize (k + 1 + 3) * (k + 1 + 3) * (k + 1 + 3) = X at h2
-  have : 27 * (k + 1 + 1) * 64 = 1728 * k + 3456 := by ring
+  have : 27 * (k + 1 + 1) * 64 = 1728 * k + 3456 := by iring
   omega
 
 theorem cube4_tail (k : Nat) :
@@ -238,8 +239,8 @@ theorem cube4_tail (k : Nat) :
     Nat.mul_le_mul (Nat.mul_le_mul (show 6 ≤ k + 3 + 3 by omega) (show 6 ≤ k + 3 + 3 by omega))
       (show 6 ≤ k + 3 + 3 by omega)
   have h2 := Nat.mul_le_mul_left (27 * (k + 3 + 1)) h1
-  have e1 : 24 * ((3 + 1) * (3 + 1) * (3 + 1)) * (k + 3 + 2) = 1536 * k + 7680 := by ring
-  have e2 : 27 * (k + 3 + 1) * 216 = 5832 * k + 23328 := by ring
+  have e1 : 24 * ((3 + 1) * (3 + 1) * (3 + 1)) * (k + 3 + 2) = 1536 * k + 7680 := by iring
+  have e2 : 27 * (k + 3 + 1) * 216 = 5832 * k + 23328 := by iring
   rw [e1]
   generalize (k + 3 + 3) * (k + 3 + 3) * (k + 3 + 3) = X at h2 ⊢
   omega

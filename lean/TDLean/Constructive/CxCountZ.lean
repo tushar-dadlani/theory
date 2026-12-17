@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMolBd
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -89,14 +90,14 @@ theorem tgc_eq (T0 δ : Q) {Jm j : Nat} (hj : j ≤ Jm) : tgc T0 δ Jm j = T0 + 
 theorem grid_lt (T0 : Q) {δ : Q} (hδ : Q.Lt 0 δ) {i j : Nat} (h : i < j) : Q.Lt (T0 + mq i * δ) (T0 + mq j * δ) := by
   refine Q.lt_of_lt_of_le (Q.lt_add_of_pos hδ) (Q.le_trans (Q.le_of_eqv ?_) (Q.add_le_add (Q.le_refl T0)
     (Q.mul_le_mul (ofInt_nonneg _) (ofInt_le (Int.ofNat_le.mpr (show i + 1 ≤ j from h))) (Q.le_of_lt hδ) (Q.le_refl _))))
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem gap_eqv (θ a δ0 T0 δ : Q) (k m' : Nat) :
     Q.Eqv (mq 2 * (θ + a + a) * ((T0 + mq (k + m' + 1) * δ) + -(T0 + mq k * δ)) +
         mq 2 * ((T0 + mq (k + m' + 1) * δ) + -(T0 + mq k * δ)) * a + δ0)
       (mq 2 * (θ + a + a) * (mq (m' + 1) * δ) + mq 2 * (mq (m' + 1) * δ) * a + δ0) := by
   have e : Q.Eqv ((T0 + mq (k + m' + 1) * δ) + -(T0 + mq k * δ)) (mq (m' + 1) * δ) := by
-    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; iring
   exact Q.add_respects (Q.add_respects (Q.mul_respects (Q.eqv_refl _) e) (Q.mul_respects (Q.mul_respects (Q.eqv_refl _) e)
     (Q.eqv_refl _))) (Q.eqv_refl _)
 
@@ -172,7 +173,7 @@ theorem count_zeros (m' L : Nat) (hJ : m' + L + m' + 1 ≤ Jm) {ν lam θ δ0 : 
     R.le_of_eqv (R.eqv_trans (RE.eqv [] (e1 := .add (.const (W j)) (.const δ)) (e2 := .const (W j + δ)) fun _ => Q.eqv_refl _)
       (R.ofQ_eqv (by
         show Q.Eqv (T0 + mq j * δ + δ) (T0 + mq (j + 1) * δ)
-        unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)))
+        unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring)))
   obtain ⟨r, _, hcnt⟩ := pigeon_cls good (d := m' + 2) (by omega) (m' + L)
   obtain ⟨l, hlen, hmem, hgp, _⟩ := zero_list (Z := fun γ => Eqv (zLine γ) (ofR (R.ofQ 0))) (good := goodB) (W := W)
     (δ := R.ofQ δ) (m' := m') (d := m' + 2) rfl hz hW hWδ r (m' + L)

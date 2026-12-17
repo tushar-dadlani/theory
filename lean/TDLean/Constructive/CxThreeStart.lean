@@ -14,6 +14,7 @@ import TDLean.Constructive.CxPolyLowAsm
 import TDLean.Constructive.CxKnDesc
 import TDLean.Constructive.CxZetaLowMu
 import TDLean.Constructive.CxURegion
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -28,7 +29,7 @@ namespace TChain
 variable (T : TChain)
 
 theorem q_nsq_pos (k : Nat) : Q.Le (invSucc (2 * (k + 1) * (k + 1))) (invSucc 1 * (invSucc k * invSucc k)) := by
-  unfold Q.Le invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 /-- `|G(c_i)|² ≥ 1/(2(k+1)²+1)`. -/
 theorem nsq_pos (i : Nat) : R.Le (R.ofQ (invSucc (2 * (T.kc + 1) * (T.kc + 1)))) (normSq (T.G (T.c i))) := by

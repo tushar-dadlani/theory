@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyGap
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -24,11 +25,11 @@ theorem e8c_le {U L Lw qX : Nat} (hU : U + 1 = 1 + 4 * (L + 1)) (hLe8 : hE8 * ((
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]
   have k := Int.ofNat_le.mpr hLe8; push_cast at k ⊢
   have e1 : (8 * (9 * (256 * (e : Int)))) * 1 * ((2 * (Lw : Int) + 1 + 1) * ((qX : Int) + 1)) =
-      8 * (9 * (256 * (e : Int))) * ((2 * (Lw : Int) + 2) * ((qX : Int) + 1)) := by ring
+      8 * (9 * (256 * (e : Int))) * ((2 * (Lw : Int) + 2) * ((qX : Int) + 1)) := by iring
   rw [e1, Int.one_mul, Int.one_mul]; exact k
 
 theorem gp_end (lo w D : Nat) : Q.Eqv (gHp (mq lo) w (D * (w + 1))) (mq (lo + D)) := by
-  unfold gHp Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold gHp Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem hEb_of {E B : Nat} {b : Q} (hb0 : Q.Le 0 b) (hb : Q.Le b (mq B)) (h : 2 * (B * B) ≤ E + 1) :
     Q.Le (invSucc E * (b * b)) (invSucc 1) := by
@@ -38,7 +39,7 @@ theorem hEb_of {E B : Nat} {b : Q} (hb0 : Q.Le 0 b) (hb : Q.Le b (mq B)) (h : 2 
   refine Q.le_trans (Q.mul_le_mul_left' (invSucc_nonneg E) (R.ofQ_le_reflect sq)) ?_
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]
   have k := Int.ofNat_le.mpr h; push_cast at k ⊢
-  have e1 : (1 : Int) * ((B : Int) * (B : Int)) * 2 = 2 * ((B : Int) * B) := by ring
+  have e1 : (1 : Int) * ((B : Int) * (B : Int)) * 2 = 2 * ((B : Int) * B) := by iring
   rw [e1, Int.mul_one, Int.one_mul]; exact k
 
 theorem qle_sub_of {x y d e : Q} (h : Q.Le (x + d) y) (he : Q.Le e d) : Q.Le x (y + -e) :=
@@ -67,7 +68,7 @@ theorem qlt_pm {x w : Q} (h : Q.Lt 0 w) : Q.Lt (x + -w) (x + w) := by
   push_cast
   have e : (x.num * (w.den : Int) + w.num * (x.den : Int)) * ((x.den : Int) * (w.den : Int)) =
       (x.num * (w.den : Int) + -w.num * (x.den : Int)) * ((x.den : Int) * (w.den : Int)) +
-        2 * (w.num * (x.den : Int) * ((x.den : Int) * (w.den : Int))) := by ring
+        2 * (w.num * (x.den : Int) * ((x.den : Int) * (w.den : Int))) := by iring
   rw [e]; omega
 
 theorem nat_j {X q t j : Nat} (h : j = X + q + t) : X ≤ j + 1 ∧ q + t ≤ j := ⟨by omega, by omega⟩
@@ -84,7 +85,7 @@ theorem nat_K2 {j D K : Nat} (h : K + 1 = 81 * (j + 1) * (D + 1)) : 79 ≤ K ∧
 
 theorem hEp_ge (K : Nat) : 16 * (K + 1) ≤ hEp K := by
   unfold hEp; have : 1 ≤ (hXi K + 1) ^ 2 := Nat.one_le_pow _ _ (Nat.succ_pos _)
-  calc 16 * (K + 1) = 16 * 1 * (K + 1) := by ring
+  calc 16 * (K + 1) = 16 * 1 * (K + 1) := by iring
     _ ≤ 16 * (hXi K + 1) ^ 2 * (K + 1) := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ this)
 
 theorem nat_N (H J : Nat) (hH : 1 ≤ H) (hJ : 1 ≤ J) : ∃ N, N + 1 = H * J ∧ H - 1 ≤ N ∧ H ≤ N + 1 := by

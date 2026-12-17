@@ -22,6 +22,7 @@
 import TDLean.Constructive.CxEllDeriv
 import TDLean.Constructive.CxDerivRulesD
 import TDLean.Constructive.CxZetaDerivAgree
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -138,7 +139,7 @@ theorem ell_unique {F1 F2 G1 G2 : Cx → Cx} (h1 : ellHDr B F1 G1) (h2 : ellHDr 
   exact R.le_trans r (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc k + invSucc k))
     (e2 := .add (.const 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring))
 
 end Calc
 

@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxOddT2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -67,7 +68,7 @@ theorem wt_le_T (L m : Nat) {s : R} (hs : R.Le (R.ofQ (gx 0 L)) s) :
     RE.eqv [X] (e1 := .mul (.const (mq (L + 1))) (.mul (.mul (.const 2) (.var 0))
       (.mul (.const (gx 0 L)) (.const (invSucc 1))))) (e2 := .var 0) fun v => by
         simp only [RE.ev]; unfold gx qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den,
-          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
   refine R.le_trans ?_ (R.le_of_eqv (R.eqv_symm e))
   rw [← hX]
   refine R.le_trans (R.ofQ_le (show Q.Le (mq (m + 1)) (mq ((m + 1) * (m + 1))) from
@@ -109,7 +110,7 @@ theorem pto_le (L m : Nat) {s : R} (hs : R.Le (R.ofQ (gx 0 L)) s) :
 
 theorem gx_half (L : Nat) : R.Le (R.ofQ (gx 0 (2 * L + 1))) (R.ofQ (gx 0 L) * R.ofQ (invSucc 1)) :=
   R.le_of_eqv (RE.eqv [] (e1 := .const (gx 0 (2 * L + 1))) (e2 := .mul (.const (gx 0 L)) (.const (invSucc 1)))
-    fun v => by simp only [RE.ev]; unfold gx qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring)
+    fun v => by simp only [RE.ev]; unfold gx qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring)
 
 /-- The domination constant of `Ψ₁` at `s ≥ 1/(L+1)`. -/
 abbrev p1K (L : Nat) : Nat := (L + 1) * gHK (4 * (0 + 1)) 0 (2 * L + 1)
@@ -122,7 +123,7 @@ theorem pto_dbound (L : Nat) {s : R} (hs : R.Le (R.ofQ (gx 0 L)) s) : DBound (pt
     (e1 := .mul (.const (mq (L + 1))) (.mul (.const (mq (gHK (4 * (0 + 1)) 0 (2 * L + 1)))) (.var 0)))
     (e2 := .mul (.const (mq (p1K L))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = z; unfold p1K; generalize gHK (4 * (0 + 1)) 0 (2 * L + 1) = G
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem ptw1_dbound {w : Nat → Int} (hw : ∀ i, -1 ≤ w i ∧ w i ≤ 1) (L : Nat) {s : R}
     (hs : R.Le (R.ofQ (gx 0 L)) s) : DBound (ptw1 w s) (p1K L) 0 :=
@@ -167,7 +168,7 @@ theorem psiw1_close {w : Nat → Int} (hw : ∀ i, -1 ≤ w i ∧ w i ≤ 1) {K 
         (.const (invSucc ((N + 1) * (N + 1) * Cbd (psC N * S + 2) * psC N * (k + 1))))))))
     (e2 := .const (mq ((N + 1) * (N + 1) * Cbd (psC N * S + 2) * psC N) *
       invSucc ((N + 1) * (N + 1) * Cbd (psC N * S + 2) * psC N * (k + 1)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))
     (R.ofQ_le (qsmall _ k))
 
 /-! ## The odd theta series in `Ψ₁` form -/
@@ -223,7 +224,7 @@ theorem c2pi_eq : Eqv c2pi (ofR (R.ofQ 2 * R.pi) * I) := by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
         show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-      push_cast; ring⟩
+      push_cast; iring⟩
 
 theorem ga2_eq (S T : Nat) : Eqv (ofR (-(ga (S * S + 2 * S) (T * T + 2 * T) + ga (S * S + 2 * S) (T * T + 2 * T))))
     (-(ofR (R.ofQ 2 * R.pi) * (ofR (R.ofQ (qr (S + 1) T)) * ofR (R.ofQ (qr (S + 1) T))))) := by

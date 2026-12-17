@@ -21,6 +21,7 @@ import TDLean.Constructive.CxXiEval
 import TDLean.Constructive.DerivRules
 import TDLean.Constructive.PiFacts
 import TDLean.Constructive.CxRSVert
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -88,7 +89,7 @@ theorem li_abs_add2 {x h : R} {M : Nat} (hx : R.Le (R.abs x) (R.ofQ (mq M))) (hh
     R.Le (R.abs (x + h)) (R.ofQ (mq (2 * M))) :=
   R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add hx hh) (R.le_of_eqv (RE.eqv []
     (e1 := .add (.const (mq M)) (.const (mq M))) (e2 := .const (mq (2 * M))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring)))
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring)))
 
 /-- **`(x^{p+1})′ = (p+1)xᵖ`** along `[−M, M]`. -/
 theorem li_pw_der (M : Nat) : ∀ p, ∃ ω, R.HasDerivOnR (fun x => R.pw x (p + 1))
@@ -105,7 +106,7 @@ theorem li_pw_der (M : Nat) : ∀ p, ∃ ω, R.HasDerivOnR (fun x => R.pw x (p +
         (R.le_of_eqv (R.abs_of_nonneg (R.ofQ_le (ofInt_nonneg _)))) (li_abs_pw_le hx p)
         (R.ofQ_le (ofInt_nonneg _)) (R.abs_nonneg _)) (R.le_trans (R.le_of_eqv (RE.eqv []
           (e1 := .mul (.const (mq (p + 1))) (.const (mq (M ^ p)))) (e2 := .const (mq ((p + 1) * M ^ p)))
-          fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))
+          fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))
           (R.ofQ_le (li_mq_le (li_nat_b3 M p))))))
       (fun x _ => R.le_of_eqv_of_le (R.abs_of_nonneg (R.ofQ_le (by decide)))
         (R.ofQ_le (Q.le_trans (by decide) (li_mq_le (li_nat_b4 M p)))))
@@ -115,7 +116,7 @@ theorem li_pw_der (M : Nat) : ∀ p, ∃ ω, R.HasDerivOnR (fun x => R.pw x (p +
         (.mul (.mul (.var 0) (.var 1)) (.const 1)))
       (e2 := .mul (.const (mq (p + 1 + 1))) (.mul (.var 0) (.var 1))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-! ## Polynomials as lists -/
 
@@ -149,7 +150,7 @@ theorem li_lanti_der (M : Nat) : ∀ (cs : List Cx) (k : Nat), ∃ ω, HasDerivR
     have h2 := hasDerivRM_congr h1 (g' := fun t => c * ofR (R.pw t k)) (fun t => mul_respects (eqv_refl c)
       (ofR_respects' (RE.eqv [R.pw t k] (e1 := .mul (.const (invSucc k)) (.mul (.const (mq (k + 1))) (.var 0)))
         (e2 := .var 0) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring)))
+          simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring)))
     exact ⟨_, hasDerivRM_add h2 h⟩
 
 theorem li_lanti_resp : ∀ (cs : List Cx) (k : Nat) (x y : R), R.Eqv x y → Eqv (lanti cs k x) (lanti cs k y)

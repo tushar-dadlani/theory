@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSDnFour1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -131,8 +132,8 @@ theorem symI2N (q : Nat) (χ : Nat → Int) (k l : Nat) (hq : q % 2 = 0) (hk : k
       (l % 4) (Nat.mod_lt _ (by decide))]
   unfold Tq2GN sgnP
   by_cases h : (q + 1) % 4 = 1
-  · rw [if_pos h]; ring
-  · rw [if_neg h]; ring
+  · rw [if_pos h]; iring
+  · rw [if_neg h]; iring
 
 /-! ## The Fourier transform -/
 

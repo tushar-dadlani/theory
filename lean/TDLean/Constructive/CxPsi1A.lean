@@ -9,6 +9,7 @@
 -/
 import TDLean.Constructive.CxPerronD
 import TDLean.Constructive.CxLambdaSeries
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,7 +37,7 @@ theorem pmt_eq {N d : Nat} (h : d ≤ N) : Q.Eqv (1 + -(mq (d + 1) * invSucc N))
   unfold mt; rw [if_pos h]
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc,
     show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  rw [Int.ofNat_sub h]; push_cast; ring
+  rw [Int.ofNat_sub h]; push_cast; iring
 
 theorem mt_zero {N d : Nat} (h : ¬ d ≤ N) : mt N d = 0 := by unfold mt; rw [if_neg h]
 
@@ -89,7 +90,7 @@ theorem puci_cmul (a : Cx) {g : R → Cx} {M : Nat} {ω : Nat → Nat} (hg : UCI
     have h1 : cxM a * (k + 1) ≤ (cxM a + 1) * (k + 1) := Nat.mul_le_mul_right _ (Nat.le_succ _)
     unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
     have h2 : ((cxM a * (k + 1) : Nat) : Int) ≤ (((cxM a + 1) * (k + 1) : Nat) : Int) := Int.ofNat_le.2 h1
-    push_cast at h2; ring_nf; ring_nf at h2; omega
+    push_cast at h2; iring_nf; iring_nf at h2; omega
   refine R.le_of_eqv_of_le (norm_respects (eqv_symm (pdist_alg a (g x) (g y)))) (R.le_trans (norm_mul_le _ _)
     (R.le_trans (rmul_le2 (norm_le_cxM a) h (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) ?_))
   exact R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (cxM a))) (.const (invSucc ((cxM a + 1) * (k + 1)))))

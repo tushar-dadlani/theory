@@ -30,6 +30,7 @@ import TDLean.Constructive.CxGauss
 import TDLean.Constructive.CxKnData
 import TDLean.Constructive.CxKnDesc
 import TDLean.Constructive.CxZeta341
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -46,7 +47,7 @@ theorem lr_lzT2 : ∀ K, 2 * lzT K + K = K * K
   | K + 1 => by
     have ih := lr_lzT2 K
     show 2 * (lzT K + K) + (K + 1) = (K + 1) * (K + 1)
-    have e : (K + 1) * (K + 1) = K * K + 2 * K + 1 := by ring
+    have e : (K + 1) * (K + 1) = K * K + 2 * K + 1 := by iring
     rw [e]; generalize K * K = Q at ih ⊢; omega
 
 theorem lr_nat (Cn t m : Nat) (hm : m = 4 * ((Cn + 1) * ((t + 1) * (t + 1))) + 1)
@@ -57,9 +58,9 @@ theorem lr_nat (Cn t m : Nat) (hm : m = 4 * ((Cn + 1) * ((t + 1) * (t + 1))) + 1
   have hm1 : 1 ≤ m := by omega
   have e1 : m * m = 4 * ((Cn + 1) * Y * m) + m := by
     calc m * m = (4 * ((Cn + 1) * Y) + 1) * m := by rw [← hm]
-      _ = 4 * ((Cn + 1) * Y * m) + m := by ring
-  have e2 : (Cn + 1) * Y * m = Cn * Y * m + Y * m := by ring
-  have e3 : Cn * (m + 1) * Y = Cn * Y * m + Cn * Y := by ring
+      _ = 4 * ((Cn + 1) * Y * m) + m := by iring
+  have e2 : (Cn + 1) * Y * m = Cn * Y * m + Y * m := by iring
+  have e3 : Cn * (m + 1) * Y = Cn * Y * m + Cn * Y := by iring
   have hab : Cn * Y ≤ Cn * Y * m := Nat.le_mul_of_pos_right _ hm1
   have hc : 1 ≤ Y * m := Nat.mul_pos hY1 hm1
   rw [e1, e2] at hT
@@ -131,20 +132,20 @@ theorem lr_s_norm (w : Cx) : R.Le (norm (lrS w)) (R.ofQ (mq (2 * cxM w))) :=
     (c := 2) (by decide))) (norm_le_cxM w) (R.ofQ_le (by decide)) (norm_nonneg _)) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const 2) (.const (mq (cxM w)))) (e2 := .const (mq (2 * cxM w))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-          show (2 : Q).den = 1 from rfl]; push_cast; ring)))
+          show (2 : Q).den = 1 from rfl]; push_cast; iring)))
 
 theorem lr_u_norm (w : Cx) : R.Le (norm (lrU w)) (R.ofQ (mq (2 * cxM w + 1))) :=
   R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (lr_s_norm w) (R.le_of_eqv (R.eqv_trans (norm_neg _)
     (R.eqv_trans (norm_ofR _) (R.abs_of_nonneg (R.ofQ_le (by decide))))))) (R.le_of_eqv (RE.eqv []
       (e1 := .add (.const (mq (2 * cxM w))) (.const 1)) (e2 := .const (mq (2 * cxM w + 1))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, Int.natCast_add,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)))
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)))
 
 theorem lr_s_nsq (w : Cx) : R.Le (normSq (lrS w)) (R.ofQ (mq (lrN w))) :=
   R.le_trans (normSq_le_norm_sq _) (R.le_trans (rmul_le2 (lr_s_norm w) (lr_s_norm w) (R.ofQ_le (ofInt_nonneg _))
     (norm_nonneg _)) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (2 * cxM w))) (.const (mq (2 * cxM w))))
       (e2 := .const (mq (lrN w))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring)))
 
 /-- `η = 1/((d+1)(N+1))`. -/
 abbrev lrE (d N : Nat) : Q := invSucc d * invSucc N
@@ -165,7 +166,7 @@ theorem lr_nsq : R.Le (normSq (lrZ hl)) (R.ofQ 1 + -R.ofQ (lrE d (lrN w))) := by
     refine RE.eqv [normSq (inv (lrS w) (lrA hl))] (e1 := .mul (.const (invSucc (lrN w))) (.mul (.const (mq (lrN w + 1)))
       (.var 0))) (e2 := .var 0) fun v => ?_
     simp only [RE.ev]; generalize v 0 = x; generalize lrN w = N
-    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
   -- D = 2 Re s − 1 ≥ 1/(d+1)
   have h1 : R.Le (R.ofQ 2 * R.ofQ (invSucc 3 + invSucc (2 * d + 1))) (lrS w).re :=
     R.le_trans (R.mul_le_mul_left' (R.ofQ_le (by decide)) hl) (R.le_of_eqv (R.eqv_symm (lr_res w)))
@@ -178,7 +179,7 @@ theorem lr_nsq : R.Le (normSq (lrZ hl)) (R.ofQ 1 + -R.ofQ (lrE d (lrN w))) := by
               (.neg (.const 1))) fun v => ?_))
     simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den,
       neg_num, neg_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-      show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+      show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
   have hD0 : R.Le (R.ofQ 0) (R.ofQ (invSucc d)) := R.ofQ_le (invSucc_nonneg d)
   -- |z|² = |u|²|I|² = (|s|² − D)|I|² = 1 − D|I|²
   have eu : R.Eqv (normSq (lrU w)) (normSq (lrS w) + -(R.ofQ (mq 2) * (lrS w).re + -R.ofQ 1)) :=
@@ -232,7 +233,7 @@ theorem lr_pow (n : Nat) : R.Le (norm (pow (lrZ hl) n)) (R.ofQ (mq 2) * R.pw (R.
         (e2 := .mul (.const (lrR d (lrN w))) (.const (lrR d (lrN w)))) fun v => by qrc)))
     simp only [RE.ev]; generalize lrN w = N
     unfold Q.Eqv lrR lrE lrT mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   have hsq : R.Le (normSq (pow (lrZ hl) n)) (R.pw (R.ofQ (lrR d (lrN w))) n * R.pw (R.ofQ (lrR d (lrN w))) n) :=
     R.le_trans (R.le_of_eqv (normSq_pow _ n)) (R.le_trans (R.pw_mono (normSq_nonneg _) (R.le_trans hz hρ2) n)
       (R.le_of_eqv (R.pw_mul _ _ n)))
@@ -276,7 +277,7 @@ theorem lr_q1 {d N p : Nat} (hb : R.Le (R.ofQ (lcB p)) (R.ofQ (invSucc (lrT d N)
     fun v => ?_
   simp only [RE.ev]; unfold lrR; generalize lrT d N = T
   unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem lr_qh (d N p : Nat) : R.Le (R.ofQ (invSucc 1)) (lrQ d N p) := by
   have h : Q.Le (invSucc (lrT d N)) (invSucc 3) := invSucc_anti (Nat.le_add_left 3 _)
@@ -302,7 +303,7 @@ theorem liSum_constE (c : R) : ∀ n, R.Eqv (liSum (fun _ => c) n) (R.ofQ (mq n)
   | n + 1 => R.eqv_trans (R.add_respects (liSum_constE c n) (R.eqv_refl _)) (RE.eqv [c]
       (e1 := .add (.mul (.const (mq n)) (.var 0)) (.var 0)) (e2 := .mul (.const (mq (n + 1))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; ring)
+        simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; iring)
 
 /-! ## No zero to the right of the line -/
 
@@ -378,7 +379,7 @@ theorem li_nozero (hL : ∀ n, 1 ≤ n → R.Le (R.ofQ 0) (liL n)) (d : Nat) {w 
         (e2 := .mul (.const (mq 4 * mq (1 + (2 * cxM w + 1)) * (lcA p * lcB p))) (.mul (.var 0) (.var 1))) fun v => ?_)
         (R.mul_respects (R.eqv_refl _) (hqpw (K + 2)))
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; generalize lcA p = A; generalize lcB p = B
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; iring
     refine R.le_trans (R.add_le_add (R.add_le_add (R.le_trans hX b1) (R.le_trans hC b2)) (R.le_refl _)) (R.le_of_eqv ?_)
     rw [← hC2d]
     exact RE.eqv [R.pw (lrQ d (lrN w) p) (K + 2)] (e1 := .add (.add (.mul (.const (mq 2 * lxC (2 * cxM w + 1))) (.var 0))
@@ -414,7 +415,7 @@ theorem li_nozero (hL : ∀ n, 1 ≤ n → R.Le (R.ofQ 0) (liL n)) (d : Nat) {w 
         (e2 := .const (1 + mq 2 * (lcA p * lcB p))) fun v => by
           simp only [RE.ev]; generalize lcA p * lcB p = X; unfold Q.Eqv mq ofInt
           simp only [add_num, add_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring
+            show (1 : Q).den = 1 from rfl]; push_cast; iring
   -- all m
   have hC20 : R.Le (R.ofQ 0) (R.ofQ C2) := R.ofQ_le hC2
   have hB00 : R.Le (R.ofQ 0) (R.ofQ B0) := R.ofQ_le hB0
@@ -479,7 +480,7 @@ theorem li_nozero (hL : ∀ n, 1 ≤ n → R.Le (R.ofQ 0) (liL n)) (d : Nat) {w 
         (.mul (.var 1) (.var 4)))
       (e2 := .mul (.mul (.mul (.const (mq 8)) (.var 0)) (.var 1)) (.mul (.mul (.var 3) (.var 2)) (.var 4))) fun v => by
         simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; generalize v 2 = c; generalize v 3 = e
-        generalize v 4 = f; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring) ?_
+        generalize v 4 = f; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring) ?_
     exact R.mul_respects (R.eqv_refl _) (R.eqv_trans (R.mul_respects (hqpw l) (R.eqv_refl _)) (R.eqv_symm hpa))
   -- 1 ≤ (m+1)·K₈·qᵐ
   have hsum : ∀ m, R.Le (R.ofQ 1) (R.ofQ (mq (m + 1)) * ((R.ofQ (mq 8) * A1 * C4) * R.pw (lrQ d (lrN w) p) m)) := by
@@ -508,7 +509,7 @@ theorem li_nozero (hL : ∀ n, 1 ≤ n → R.Le (R.ofQ 0) (liL n)) (d : Nat) {w 
         (e2 := .add (.const 1) (.neg (.mul (.const (invSucc (lrT d (lrN w)))) (.const (invSucc (lrT d (lrN w))))))) fun v => by
           simp only [RE.ev]; generalize invSucc (lrT d (lrN w)) = y; unfold Q.Eqv
           simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+            show (1 : Q).den = 1 from rfl]; push_cast; iring)) ?_
       exact R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg (R.mul_self_nonneg _))) (R.le_of_eqv (RE.eqv []
         (e1 := .add (.const 1) (.neg (.const 0))) (e2 := .const 1) fun v => by simp only [RE.ev]; decide))
     have hs := hsum m
@@ -552,11 +553,11 @@ theorem li_nozero (hL : ∀ n, 1 ≤ n → R.Le (R.ofQ 0) (liL n)) (d : Nat) {w 
     · refine RE.eqv [] (e1 := .const (mq (lzT m))) (e2 := .mul (.const (mq ((lrT d (lrN w) + 1) * (lrT d (lrN w) + 1))))
         (.mul (.const (mq (lzT m))) (.mul (.const (invSucc (lrT d (lrN w)))) (.const (invSucc (lrT d (lrN w))))))) fun v => ?_
       simp only [RE.ev]; generalize lrT d (lrN w) = T; generalize lzT m = L
-      unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+      unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
     · refine RE.eqv [] (e1 := .mul (.const (mq ((lrT d (lrN w) + 1) * (lrT d (lrN w) + 1)))) (.mul (.const (mq (m + 1)))
         (.const (mq Cn)))) (e2 := .const (mq (Cn * (m + 1) * ((lrT d (lrN w) + 1) * (lrT d (lrN w) + 1))))) fun v => ?_
       simp only [RE.ev]; generalize lrT d (lrN w) = T
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; iring
   have hq := R.ofQ_le_reflect hf2
   have hle : lzT m ≤ Cn * (m + 1) * ((lrT d (lrN w) + 1) * (lrT d (lrN w) + 1)) := by
     generalize Cn * (m + 1) * ((lrT d (lrN w) + 1) * (lrT d (lrN w) + 1)) = B at hq ⊢

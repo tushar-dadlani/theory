@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxSpecPsiGen
 import TDLean.Constructive.CxWeilPlace
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

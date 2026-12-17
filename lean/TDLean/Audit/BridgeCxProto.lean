@@ -16,6 +16,7 @@
 import TDLean.Constructive.CxDeriv
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Tactic.Ring
 
 namespace TDLean.Audit.BridgeCx
 

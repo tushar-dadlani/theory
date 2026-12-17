@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWire4
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -99,7 +100,7 @@ theorem θab_bits {N k : Nat} (hN : N + 1 ≤ 2 ^ k) (a b : Nat) (ha : a ≤ N) 
   have h1 : R.Le (R.lnat N) (R.ofQ (mq k)) := R.le_trans (R.lnat_le (by omega)) (lnat_bits_le k)
   refine R.le_trans (θab_abs_le ha hb) (R.le_trans (R.add_le_add h1 h1) (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .add (.const (mq k)) (.const (mq k))) (e2 := .const (mq (2 * k))) fun _ => by
-    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring_nf
+    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring_nf
 
 /-! ## The pair-of-pairs exponents `ℓ` -/
 

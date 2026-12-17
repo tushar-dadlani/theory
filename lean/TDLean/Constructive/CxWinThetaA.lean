@@ -13,6 +13,7 @@
   Nothing here is progress on RH (RH is open). Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxQShiftO
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -129,7 +130,7 @@ theorem twx_rec {δ : Q} (hδ : Q.Le δ 1) (a : Q) (k : Nat) :
   have r := qm_rec (twc_two hδ) k
   have eq : Q.Eqv (tm a (k + 1) * mq (k + 1)) (a * tm a k) := by
     show Q.Eqv ((tm a k * a * invSucc k) * mq (k + 1)) (a * tm a k)
-    generalize tm a k = T; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    generalize tm a k = T; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
   have e1 : Eqv (twc δ * twx hδ a (k + 1)) (ofR (R.ofQ (tm a (k + 1))) * (twc δ * qmu (twc δ) (twc_two hδ) (k + 1))) :=
     CE.eqv [twc δ, ofR (R.ofQ (tm a (k + 1))), qmu (twc δ) (twc_two hδ) (k + 1)]
       (e1 := .mul (.var 0) (.mul (.var 1) (.var 2))) (e2 := .mul (.var 1) (.mul (.var 0) (.var 2)))
@@ -157,7 +158,7 @@ theorem twc_split (δ σ : Q) : Eqv (twc δ) (ofR (R.ofQ (σ + -δ)) + ofR (R.of
   ⟨RE.eqv [] (e1 := .add (.const 3) (.neg (.const δ))) (e2 := .add (.const (σ + -δ)) (.const (mq 3 + -σ))) fun v => by
       simp only [RE.ev]; generalize σ = s; generalize δ = d; unfold Q.Eqv mq ofInt
       simp only [add_num, add_den, neg_num, neg_den, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]
-      push_cast; ring,
+      push_cast; iring,
     RE.eqv [] (e1 := .const 0) (e2 := .add (.const 0) (.const 0)) fun v => by simp only [RE.ev]; decide⟩
 
 /-- **`(σ−δ)·Σ_{k≤n} x_k + (3−δ)·x_{n+1} = 1`**, `x_k = tm(3−σ,k)·μ_k(3−δ)`. -/
@@ -284,7 +285,7 @@ theorem twl_F_le {K : Nat} (hG : TDecay (gedgeF S0.adm) K) {δ : Q} (hδ0 : Q.Le
   have hCe : R.Le (C * R.exp (R.ofQ δ * u)) (R.ofQ (mq (R.bound C)) * R.ofQ (mq (spEB U))) :=
     rmul_le2 (R.le_trans (R.le_abs_self' _) (R.abs_le_bound C)) he (R.ofQ_le (ofInt_nonneg _)) (R.exp_nonneg _)
   exact R.le_trans (R.add_le_add hCe hq) (R.le_of_eqv (R.eqv_trans (R.add_respects (ofQ_mulE _ _) (R.eqv_refl _))
-    (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)))))
+    (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring)))))
 
 theorem tw_sub_eq (σ δ : Q) : R.Eqv (R.ofQ (σ + -δ)) (R.ofQ σ + -R.ofQ δ) :=
   RE.eqv [] (e1 := .const (σ + -δ)) (e2 := .add (.const σ) (.neg (.const δ))) fun v => by
@@ -401,7 +402,7 @@ theorem twl_landau {K : Nat} (hG : TDecay (gedgeF S0.adm) K) {M : Nat}
     exact RE.eqv [] (e1 := .mul (.const (mq 3)) (.mul (.mul (.const (mq BN)) (.mul (.const (ofInt (Cb : Int))) (.const T)))
         (.const (mq (N + 1))))) (e2 := .mul (.const (mq (3 * (N + 1) * BN * Cb))) (.const T)) fun v => by
       simp only [RE.ev]; generalize T = x; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   have hQS : R.Le (R.ofQ (σ + -δ) * R.ofQ (qoS (mq 3 + -σ) n)) (R.ofQ 1) :=
     R.le_trans (R.mul_le_mul_nonneg hsdσ (R.ofQ_le (twqoS_nonneg ha n))) hS2
   have hM0 : R.Le (R.ofQ 0) (R.ofQ (mq M)) := R.ofQ_le (ofInt_nonneg _)

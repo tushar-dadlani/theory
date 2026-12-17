@@ -17,6 +17,7 @@
   RH is open; nothing here bears on it. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxJgPos0
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -126,7 +127,7 @@ theorem jm_exp_shift (S : Nat) (u : R) :
     (e2 := .add (.mul (.const (mq (S + 1))) (.var 0)) (.neg (.mul (.const (invSucc 0)) (.var 1)))) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b
       unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]
-      push_cast; ring))
+      push_cast; iring))
 
 /-- **Decay**: `‖uᵏ e^{cu − Aeᵘ}‖ ≤ jmK (n+1)^{−2}` for `u ≥ n`, `A ≥ 1`. -/
 theorem jm_rdecay (c : Cx) {A : R} (hA : R.Le (R.ofQ (invSucc 0)) A) (k : Nat) :
@@ -152,7 +153,7 @@ theorem jm_rdecay (c : Cx) {A : R} (hA : R.Le (R.ofQ (invSucc 0)) A) (k : Nat) :
     (e2 := .mul (.const (mq (jmK c k))) (.var 0)) fun v => by
       simp only [RE.ev]; unfold jmK; generalize v 0 = a
       generalize eB ((cxM c + 1 + 1) * (cxM c + 1 + 1) * (2 * 0 + 1 + 1)) = E; generalize fact k = F
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **`μ_k(c) = ∫₀^∞ uᵏ e^{cu − Aeᵘ} du`** (`A ≥ 1`). -/
 def jmu (c : Cx) {A : R} (hA : R.Le (R.ofQ (invSucc 0)) A) (k : Nat) : Cx :=
@@ -186,13 +187,13 @@ theorem jm_der (c : Cx) (A : R) (k M : Nat) : ∃ ω, HasDerivRM (jmF c A (k + 1
       (rmul_le2 (R.le_of_eqv (R.abs_of_nonneg (R.ofQ_le (ofInt_nonneg _)))) (li_abs_pw_le hx k)
         (R.ofQ_le (ofInt_nonneg _)) (R.abs_nonneg _)) (R.le_of_eqv (RE.eqv []
           (e1 := .mul (.const (mq (k + 1))) (.const (mq (M ^ k)))) (e2 := .const (mq ((k + 1) * M ^ k)))
-          fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))))
+          fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))))
       (by omega))
     (fun x hx => R.le_mq_up (R.le_trans (norm_mul_le_of (jm_eE_bd c A hx))
       (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) (eKd_bd c (-(ofR A)) (nofR_le hx)))
         (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (cxB (eMF c (-(ofR A)) M)))) (.const (mq (eBd c (-(ofR A)) M))))
           (e2 := .const (mq (cxB (eMF c (-(ofR A)) M) * eBd c (-(ofR A)) M))) fun _ => by
-            simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))) (by omega))
+            simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)))) (by omega))
   refine ⟨_, hasDerivRM_congr hm fun x => ?_⟩
   exact eqv_trans (add_respects (mul_respects (ofR_mul' _ _) (eqv_refl _)) (eqv_refl _))
     (jm_der_alg _ _ _ _ _ _ _ _ (eE_mul_exp1 c (ofR A) x))

@@ -7,15 +7,15 @@
 -/
 import TDLean.Constructive.CxFinDiff
 
-/-- info: 'TDLean.Constructive.Cx.fdf' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.fdf' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fdf
 
-/-- info: 'TDLean.Constructive.Cx.fdn' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.fdn' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fdn
 
-/-- info: 'TDLean.Constructive.Cx.fdn_congr' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.fdn_congr' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fdn_congr
 
@@ -35,7 +35,7 @@ import TDLean.Constructive.CxFinDiff
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fdn_cmul
 
-/-- info: 'TDLean.Constructive.Cx.fdn_shift' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.fdn_shift' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fdn_shift
 

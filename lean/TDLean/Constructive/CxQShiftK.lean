@@ -16,6 +16,7 @@
   Nothing here is progress on RH. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxQShiftB
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -61,7 +62,7 @@ theorem qz_nsq9 {c a : Cx} (ha : Eqv (c * a) (ofR (R.ofQ 1))) (hc : R.Le (R.ofQ 
   refine R.le_trans (R.le_of_eqv (RE.eqv [normSq a] (e1 := .var 0)
     (e2 := .mul (.const (invSucc 8)) (.mul (.const (mq 9)) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]
-      push_cast; ring)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 8))
+      push_cast; iring)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 8))
         (R.le_trans (R.mul_le_mul_nonneg hc (normSq_nn a)) (R.le_of_eqv E))) (R.le_of_eqv (RE.eqv []
           (e1 := .mul (.const (invSucc 8)) (.const 1)) (e2 := .const (invSucc 8)) fun v => by
             simp only [RE.ev]; decide)))
@@ -69,7 +70,7 @@ theorem qz_nsq9 {c a : Cx} (ha : Eqv (c * a) (ofR (R.ofQ 1))) (hc : R.Le (R.ofQ 
 theorem qz_q9 (q : Q) : R.Eqv (R.ofQ (q * q) * R.ofQ (invSucc 8)) (R.ofQ ((q * invSucc 2) * (q * invSucc 2))) :=
   RE.eqv [] (e1 := .mul (.const (q * q)) (.const (invSucc 8))) (e2 := .const ((q * invSucc 2) * (q * invSucc 2)))
     fun v => by
-      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- `normSq a ≤ 1/9` ⇒ `normSq (aⁿ) ≤ 9^{−n}`. -/
 theorem qz_nsq_pow {a : Cx} (h : R.Le (normSq a) (R.ofQ (invSucc 8))) :
@@ -85,7 +86,7 @@ theorem qz_two_sq (q : Q) (hq : Q.Le 0 q) :
   R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le (show Q.Le (mq 2) (mq 4) by decide)) (R.ofQ_le (Q.mul_nonneg hq hq)))
     (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq 4)) (.const (q * q)))
       (e2 := .mul (.const (mq 2 * q)) (.const (mq 2 * q))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring))
 
 theorem qz_pos2 (n : Nat) : 0 < (mq 2 * qz3 n).num := by
   rw [mul_num]; exact Int.mul_pos (by decide) (qz3_pos n)
@@ -146,7 +147,7 @@ theorem qz_kB (k : Nat) : R.Le (R.ofQ (mq (fact k)) * R.ofQ (mq 2 * qz3 (k + 1))
   R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (fact k))) (.const (mq 2 * qz3 (k + 1))))
     (e2 := .const (mq 2 * qzB k)) fun v => by
       simp only [RE.ev, qzB]; generalize qz3 (k + 1) = q; generalize fact k = F
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring)
 
 /-- **`‖μ_k(c)‖ ≤ 2·k!/3^{k+1}`** when `normSq c ≥ 9`. -/
 theorem qz_mu_bd {c : Cx} (hc : R.Le (R.ofQ 2) c.re) (a : Apart0 c) (h9 : R.Le (R.ofQ (mq 9)) (normSq c)) (k : Nat) :
@@ -158,7 +159,7 @@ theorem qz_mu_bd {c : Cx} (hc : R.Le (R.ofQ 2) c.re) (a : Apart0 c) (h9 : R.Le (
 theorem qz_half_sum (T : Q) : R.Eqv (R.ofQ (invSucc 1) * (R.ofQ T + R.ofQ T)) (R.ofQ T) :=
   RE.eqv [] (e1 := .mul (.const (invSucc 1)) (.add (.const T) (.const T))) (e2 := .const T) fun v => by
     simp only [RE.ev]; generalize T = x; unfold Q.Eqv invSucc; simp only [mul_num, mul_den, add_num, add_den,
-      Int.natCast_mul]; push_cast; ring
+      Int.natCast_mul]; push_cast; iring
 
 theorem qz_half_bd {X Y : Cx} {T : Q} (hX : R.Le (norm X) (R.ofQ T)) (hY : R.Le (norm Y) (R.ofQ T)) :
     R.Le (norm (ofR (R.ofQ (invSucc 1)) * (X + Y))) (R.ofQ T) :=
@@ -194,7 +195,7 @@ theorem qz_P_bd {w : Cx} (lA : R.Le (R.ofQ (invSucc 0)) (norm (qyA w))) (lB : R.
   exact RE.eqv [] (e1 := .mul (.const (invSucc 1)) (.const (mq (fact k) * (mq 2 * qz3 (k + 1) + mq 2 * qz3 (k + 1)))))
     (e2 := .const (mq 2 * qzB k)) fun v => by
       simp only [RE.ev, qzB]; generalize qz3 (k + 1) = q; generalize fact k = F
-      unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul]; push_cast; iring
 
 /-! ## `3 ∓ iz(w)` -/
 

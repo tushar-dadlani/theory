@@ -6,6 +6,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPoisson4
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -18,7 +19,7 @@ namespace Cx
 /-- `r² = (P+1)²/(Q+1)²` as `(p'+1)/(q+1)`. -/
 theorem gx_sq (P Qn : Nat) :
     Q.Eqv (gx (P * P + 2 * P) (Qn * Qn + 2 * Qn)) (qr (P + 1) Qn * qr (P + 1) Qn) := by
-  unfold gx qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold gx qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem gG_scale_pt (P Qn : Nat) (u : R) :
     Eqv (gG 0 0 (R.ofQ (qr (P + 1) Qn) * u)) (gG (P * P + 2 * P) (Qn * Qn + 2 * Qn) u) := by
@@ -111,7 +112,7 @@ theorem dLim_im_zero {f : Nat → Cx} {K j : Nat} (hf : DBound f K j)
     (e2 := .const (ofInt ((2 : Nat) : Int) * invSucc k)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 
 section
@@ -159,7 +160,7 @@ end
 
 theorem gC00 (m : Nat) : Eqv (gC 0 0 m) (gG 0 0 (R.ofQ (mq m))) := by
   have hb : Q.Eqv (gb 0 0 m) (mq m) := by
-    unfold gb qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    unfold gb qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
   have hbR : R.Eqv (R.ofQ (gb 0 0 m)) (R.ofQ (mq m)) := R.ofQ_eqv hb
   refine exp_respects ⟨?_, ?_⟩
   · refine R.eqv_trans (R.neg_respects (R.mul_respects (R.eqv_refl _) (R.mul_respects hbR hbR))) ?_

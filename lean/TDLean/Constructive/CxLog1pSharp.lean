@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLog1p
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -25,7 +26,7 @@ macro "l1qs" : tactic =>
   `(tactic| (simp only [RE.ev]; unfold Q.Eqv; (try unfold invSucc); (try unfold qhalf); simp only [add_num, add_den,
     neg_num, neg_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl] <;> (try push_cast) <;> first | done | ring | decide))
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl] <;> (try push_cast) <;> first | done | iring | decide))
 
 /-- **`log Y ≤ |Y − 1|`**, from `Y ≤ 1 + |Y − 1| ≤ e^{|Y−1|}`. -/
 theorem R.log_le_abs_sub {Y : R} (hY : R.PosBound Y) : R.Le (R.log Y hY) (R.abs (Y + -R.ofQ 1)) := by
@@ -186,7 +187,7 @@ theorem log1p_sharp {u : Cx} (hu : R.Le (norm u) (R.ofQ (invSucc 1))) (h8 : R.Le
       (.mul (.const (invSucc 7)) (.add (.var 0) (.var 1))))) (.mul (.const (mq 2)) (.var 1)))
     (e2 := .add (.mul (.const (frac 17 3)) (.var 0)) (.mul (.const (frac 9 3)) (.var 1))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv frac invSucc; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-        Int.natCast_mul]; push_cast; ring)) ?_
+        Int.natCast_mul]; first | iring | (push_cast; iring))) ?_
   refine R.le_trans (R.add_le_add (R.mul_le_mul_nonneg (R.ofQ_le (by unfold Q.Le frac mq ofInt; decide) :
     R.Le (R.ofQ (frac 17 3)) (R.ofQ (mq 5))) ha) (R.mul_le_mul_nonneg (R.ofQ_le (by unfold Q.Le frac mq ofInt; decide) :
     R.Le (R.ofQ (frac 9 3)) (R.ofQ (mq 5))) hb)) (R.le_of_eqv ?_)

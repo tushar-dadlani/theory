@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxJensenCount
 import TDLean.Constructive.CxEMMonic
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -118,11 +119,11 @@ abbrev D2 (z : Cx) : Prop := R.Le (norm z) (R.ofQ (mq 2))
 
 theorem lq_mul_eqv (a b : Nat) : R.Eqv (R.ofQ (mq a) * R.ofQ (mq b)) (R.ofQ (mq (a * b))) :=
   RE.eqv [] (e1 := .mul (.const (mq a)) (.const (mq b))) (e2 := .const (mq (a * b))) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem mq_add_eqv (a b : Nat) : R.Eqv (R.ofQ (mq a) + R.ofQ (mq b)) (R.ofQ (mq (a + b))) :=
   RE.eqv [] (e1 := .add (.const (mq a)) (.const (mq b))) (e2 := .const (mq (a + b))) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; first | iring | (push_cast; iring)
 
 theorem lq_one_le : R.Le (R.ofQ 1) (R.ofQ (mq 1)) := R.ofQ_le (by unfold Q.Le mq ofInt; decide)
 
@@ -135,7 +136,7 @@ theorem ofR_mq_succ (n : Nat) :
     Eqv (ofR (R.ofQ (mq (n + 1))) + ofR (R.ofQ 1)) (ofR (R.ofQ (mq (n + 2)))) :=
   ⟨R.eqv_trans R.ofQ_add (R.ofQ_eqv (by
       unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring)),
+        show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))),
     RE.eqv [] (e1 := .add (.const 0) (.const 0)) (e2 := .const 0) fun v => by first | qr2 | qrh2 | qringc⟩
 
 theorem one_mq1_eqv : Eqv (ofR (R.ofQ 1)) (ofR (R.ofQ (mq 1)) * ofR (R.ofQ 1)) :=
@@ -358,7 +359,7 @@ theorem lS_bd {w : Cx} {m : Nat} (h1 : R.Le (norm w + R.ofQ (invSucc m)) (R.ofQ 
   refine R.le_of_eqv_of_le (RE.eqv [norm (lS K w)] (e1 := .var 0)
     (e2 := .mul (.const (mq (m + 1))) (.mul (.const (invSucc m)) (.var 0))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring)
+        Int.natCast_mul]; first | iring | (push_cast; iring))
     (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.le_trans hs hw1)) (R.le_of_eqv
       (RE.eqv [] (e1 := .mul (.const (mq (m + 1))) (.const 1)) (e2 := .const (mq (m + 1))) fun v => by
         first | qr2 | qrh2 | qringc)))
@@ -384,7 +385,7 @@ theorem lPhi_err {v : Cx} {q : Q} {m : Nat} (hq0 : Q.Le 0 q) (hq : R.Le (R.ofQ q
     have hw : R.Le (norm (ofR z * v)) (R.ofQ q) :=
       R.le_of_eqv_of_le (norm_ofR_mulE _ _) (R.le_of_le_of_eqv (rmul_le2 hz hv (R.ofQ_le (ofInt_nonneg _))
         (norm_nonneg _)) (RE.eqv [] (e1 := .mul (.const (mq 1)) (.const q)) (e2 := .const q) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring))
+          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; first | iring | (push_cast; iring)))
     have h1 : R.Le (norm (ofR z * v) + R.ofQ (invSucc m)) (R.ofQ 1) := R.le_trans (R.add_le_add hw (R.le_refl _)) hq
     have hP : R.Le (norm (-pow (ofR z * v) K)) (R.ofQ (qpw q K)) :=
       R.le_of_eqv_of_le (norm_neg _) (R.le_trans (norm_pow_le_pw _ K) (R.pw_le_qpw (norm_nonneg _) hw hq0 K))
@@ -396,7 +397,7 @@ theorem lPhi_err {v : Cx} {q : Q} {m : Nat} (hq0 : Q.Le 0 q) (hq : R.Le (R.ofQ q
         (norm_nonneg _)))) (norm_nonneg _)) (R.le_of_eqv ?_))
     exact RE.eqv [] (e1 := .mul (.mul (.const (qpw q K)) (.const (mq (2 * eB (m + 1))))) (.const q))
       (e2 := .const (mq (2 * eB (m + 1)) * qpw q (K + 1))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, qpw]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, qpw]; first | iring | (push_cast; iring)
   have h0 : R.Le (R.abs (R.ofQ 0)) (R.ofQ (mq 1)) := R.abs_zero_le 1
   have h1 : R.Le (R.abs (R.ofQ 1)) (R.ofQ (mq 1)) := R.abs_ofQ_le (by unfold Q.Le; decide)
   have mre := R.mean_value_le hre (fun h => (hFe (mul_respects (show Eqv (ofR _) (ofR _) from ⟨h, R.eqv_refl _⟩)
@@ -414,7 +415,7 @@ theorem lPhi_err {v : Cx} {q : Q} {m : Nat} (hq0 : Q.Le 0 q) (hq : R.Le (R.ofQ q
       (.mul (.const (mq (2 * eB (m + 1)) * qpw q (K + 1))) (.const 1)))
     (e2 := .const (mq (2 * eB (m + 1)) * qpw q (K + 1) + mq (2 * eB (m + 1)) * qpw q (K + 1))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 end Cx
 

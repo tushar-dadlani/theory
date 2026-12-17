@@ -13,6 +13,7 @@
   `Classical.choice`.
 -/
 import TDLean.Constructive.Series
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -31,7 +32,7 @@ theorem abs_sgn (k : Nat) (t : Q) : Eqv (abs (sgn k t)) (abs t) := by
 theorem sgn_sub (k : Nat) (s t : Q) : Eqv (sgn k s - sgn k t) (sgn k (s - t)) := by
   unfold sgn; split
   · exact Q.eqv_refl _
-  · unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  · unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 theorem sgn_respects (k : Nat) {s t : Q} (h : Eqv s t) : Eqv (sgn k s) (sgn k t) := by
   unfold sgn; split
@@ -51,7 +52,7 @@ def sinT (q : Q) : Nat → Q
   | K + 1 => sinT q K + sgn (K + 1) (tm q (2 * (K + 1) + 1))
 
 theorem add_sgn_sub (a b s : Q) : Eqv (a + s - b) ((a - b) + s) := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- The two extra `exp` terms: `T_{n+2}(M) = T_n(M) + t_{n+1} + t_{n+2}`. -/
 theorem tay_two (M n : Nat) (h : Le 0 (tm (mq M) (n + 1))) :
@@ -70,7 +71,7 @@ theorem cos_abs_sub_le {q : Q} {M : Nat} (hq : Le (abs q) (mq M)) (K : Nat) :
     have s1 := le_of_eqv_of_le (Q.eqv_symm (abs_respects (add_sgn_sub (cosT q (K + d)) (cosT q K)
       (sgn (K + d + 1) (tm q (2 * (K + d + 1))))))) (Q.abs_add_le _ _)
     have t := le_of_eqv_of_le (Q.eqv_symm (abs_sgn (K + d + 1) _)) (abs_tm_le hq (2 * (K + d + 1)))
-    have e : 2 * (K + d + 1) = 2 * (K + d) + 2 := by ring
+    have e : 2 * (K + d + 1) = 2 * (K + d) + 2 := by iring
     rw [e] at t ⊢
     refine Q.le_trans (le_of_le_of_eqv (Q.add_le_add s1 (Q.le_refl _)) (Q.swap3 _ _ _))
       (Q.le_trans (Q.add_le_add (cos_abs_sub_le hq K d) t) (tay_two M _ (tm_nonneg M _)))
@@ -88,7 +89,7 @@ theorem sin_abs_sub_le {q : Q} {M : Nat} (hq : Le (abs q) (mq M)) (K : Nat) :
       (sgn (K + d + 1) (tm q (2 * (K + d + 1) + 1)))))) (Q.abs_add_le _ _)
     have t := le_of_eqv_of_le (Q.eqv_symm (abs_sgn (K + d + 1) _))
       (abs_tm_le hq (2 * (K + d + 1) + 1))
-    have e : 2 * (K + d + 1) + 1 = 2 * (K + d) + 1 + 2 := by ring
+    have e : 2 * (K + d + 1) + 1 = 2 * (K + d) + 1 + 2 := by iring
     rw [e] at t ⊢
     refine Q.le_trans (le_of_le_of_eqv (Q.add_le_add s1 (Q.le_refl _)) (Q.swap3 _ _ _))
       (Q.le_trans (Q.add_le_add (sin_abs_sub_le hq K d) t) (tay_two M _ (tm_nonneg M _)))
@@ -102,12 +103,12 @@ theorem cos_tail {q : Q} {M : Nat} (hq : Le (abs q) (mq M)) {K L : Nat} (hK : 2 
     (hKL : K ≤ L) : Le (abs (cosT q L - cosT q K)) (tm (mq M) K) := by
   obtain ⟨d, rfl⟩ : ∃ d, L = K + d := ⟨L - K, by omega⟩
   have a := cos_abs_sub_le hq K d
-  obtain ⟨d', hd'⟩ : ∃ d', 2 * (K + d) = 2 * K + d' := ⟨2 * d, by ring⟩
+  obtain ⟨d', hd'⟩ : ∃ d', 2 * (K + d) = 2 * K + d' := ⟨2 * d, by iring⟩
   have b := Q.le_trans (Q.le_add_of_nonneg_right (tm_nonneg M (2 * K + d')))
     (tay_tail (M := M) (K := 2 * K) (by omega) d')
   rw [← hd'] at b
   have c := tail_of_abs (M := M) (K := 2 * K) a b
-  obtain ⟨e, he⟩ : ∃ e, 2 * K = K + e := ⟨K, by ring⟩
+  obtain ⟨e, he⟩ : ∃ e, 2 * K = K + e := ⟨K, by iring⟩
   rw [he] at c
   exact Q.le_trans c (tm_anti hK e)
 
@@ -115,12 +116,12 @@ theorem sin_tail {q : Q} {M : Nat} (hq : Le (abs q) (mq M)) {K L : Nat} (hK : 2 
     (hKL : K ≤ L) : Le (abs (sinT q L - sinT q K)) (tm (mq M) K) := by
   obtain ⟨d, rfl⟩ : ∃ d, L = K + d := ⟨L - K, by omega⟩
   have a := sin_abs_sub_le hq K d
-  obtain ⟨d', hd'⟩ : ∃ d', 2 * (K + d) + 1 = (2 * K + 1) + d' := ⟨2 * d, by ring⟩
+  obtain ⟨d', hd'⟩ : ∃ d', 2 * (K + d) + 1 = (2 * K + 1) + d' := ⟨2 * d, by iring⟩
   have b := Q.le_trans (Q.le_add_of_nonneg_right (tm_nonneg M ((2 * K + 1) + d')))
     (tay_tail (M := M) (K := 2 * K + 1) (by omega) d')
   rw [← hd'] at b
   have c := tail_of_abs (M := M) (K := 2 * K + 1) a b
-  obtain ⟨e, he⟩ : ∃ e, 2 * K + 1 = K + e := ⟨K + 1, by ring⟩
+  obtain ⟨e, he⟩ : ∃ e, 2 * K + 1 = K + e := ⟨K + 1, by iring⟩
   rw [he] at c
   exact Q.le_trans c (tm_anti hK e)
 
@@ -139,10 +140,10 @@ theorem cos_lip_tay {a b : Q} {M : Nat} (ha : Le (abs a) (mq M)) (hb : Le (abs b
       refine le_of_eqv_of_le (Q.eqv_symm (Q.eqv_trans (abs_respects (sgn_sub _ _ _))
         (abs_sgn _ _))) ?_
       have := abs_tm_sub ha hb (2 * K + 1)
-      rwa [show 2 * K + 1 + 1 = 2 * (K + 1) by ring] at this
+      rwa [show 2 * K + 1 + 1 = 2 * (K + 1) by iring] at this
     have δ0 := abs_nonneg (a - b)
     refine Q.le_trans s (Q.le_trans (Q.add_le_add (cos_lip_tay ha hb K) t) ?_)
-    rw [show 2 * (K + 1) = 2 * K + 2 by ring]
+    rw [show 2 * (K + 1) = 2 * K + 2 by iring]
     refine le_of_le_of_eqv (Q.le_trans (Q.le_add_of_nonneg_right (Q.mul_nonneg (tm_nonneg M
       (2 * K + 2)) δ0)) (Q.le_refl _)) ?_
     change Eqv _ (((tay (mq M) (2 * K) + tm (mq M) (2 * K + 1)) + tm (mq M) (2 * K + 2)) *
@@ -166,10 +167,10 @@ theorem sin_lip_tay {a b : Q} {M : Nat} (ha : Le (abs a) (mq M)) (hb : Le (abs b
       refine le_of_eqv_of_le (Q.eqv_symm (Q.eqv_trans (abs_respects (sgn_sub _ _ _))
         (abs_sgn _ _))) ?_
       have := abs_tm_sub ha hb (2 * K + 2)
-      rwa [show 2 * K + 2 + 1 = 2 * (K + 1) + 1 by ring] at this
+      rwa [show 2 * K + 2 + 1 = 2 * (K + 1) + 1 by iring] at this
     have δ0 := abs_nonneg (a - b)
     refine Q.le_trans s (Q.le_trans (Q.add_le_add (sin_lip_tay ha hb K) t) ?_)
-    rw [show 2 * (K + 1) + 1 = 2 * K + 1 + 2 by ring]
+    rw [show 2 * (K + 1) + 1 = 2 * K + 1 + 2 by iring]
     refine le_of_le_of_eqv (Q.le_trans (Q.le_add_of_nonneg_right (Q.mul_nonneg (tm_nonneg M
       (2 * K + 1 + 2)) δ0)) (Q.le_refl _)) ?_
     change Eqv _ (((tay (mq M) (2 * K + 1) + tm (mq M) (2 * K + 1 + 1)) +
@@ -212,7 +213,7 @@ theorem cosT_zero : ∀ K, Eqv (cosT 0 K) 1
   | 0 => Q.eqv_refl _
   | K + 1 => by
     change Eqv (cosT 0 K + sgn (K + 1) (tm 0 (2 * (K + 1)))) 1
-    rw [show 2 * (K + 1) = (2 * K + 1) + 1 by ring]
+    rw [show 2 * (K + 1) = (2 * K + 1) + 1 by iring]
     exact Q.eqv_trans (Q.add_respects (cosT_zero K) (sgn_zero _ (tm_zero _)))
       (by unfold Eqv; decide)
 
@@ -239,22 +240,22 @@ theorem tm_neg (q : Q) : ∀ k, Eqv (tm (-q) (2 * k)) (tm q (2 * k)) ∧
   | 0 => ⟨Q.eqv_refl _, by
       change Eqv (1 * -q * invSucc 0) (-(1 * q * invSucc 0))
       unfold Eqv; simp only [mul_num, mul_den, neg_num, neg_den, Int.natCast_mul]
-      ring⟩
+      iring⟩
   | k + 1 => by
     obtain ⟨_, h2⟩ := tm_neg q k
     have e1 : Eqv (tm (-q) (2 * (k + 1))) (tm q (2 * (k + 1))) := by
-      rw [show 2 * (k + 1) = (2 * k + 1) + 1 by ring]
+      rw [show 2 * (k + 1) = (2 * k + 1) + 1 by iring]
       change Eqv (tm (-q) (2 * k + 1) * -q * invSucc (2 * k + 1))
         (tm q (2 * k + 1) * q * invSucc (2 * k + 1))
       refine Q.eqv_trans (Q.mul_respects (Q.mul_respects h2 (Q.eqv_refl _)) (Q.eqv_refl _)) ?_
       generalize tm q (2 * k + 1) = t
-      unfold Eqv; simp only [mul_num, mul_den, neg_num, neg_den, Int.natCast_mul]; ring
+      unfold Eqv; simp only [mul_num, mul_den, neg_num, neg_den, Int.natCast_mul]; iring
     refine ⟨e1, ?_⟩
     change Eqv (tm (-q) (2 * (k + 1)) * -q * invSucc (2 * (k + 1)))
       (-(tm q (2 * (k + 1)) * q * invSucc (2 * (k + 1))))
     refine Q.eqv_trans (Q.mul_respects (Q.mul_respects e1 (Q.eqv_refl _)) (Q.eqv_refl _)) ?_
     generalize tm q (2 * (k + 1)) = t
-    unfold Eqv; simp only [mul_num, mul_den, neg_num, neg_den, Int.natCast_mul]; ring
+    unfold Eqv; simp only [mul_num, mul_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 theorem sgn_neg (k : Nat) (t : Q) : Eqv (sgn k (-t)) (-(sgn k t)) := by
   unfold sgn; split
@@ -272,7 +273,7 @@ theorem sinT_neg (q : Q) : ∀ K, Eqv (sinT (-q) K) (-(sinT q K))
       (-(sinT q K + sgn (K + 1) (tm q (2 * (K + 1) + 1))))
     refine Q.eqv_trans (Q.add_respects (sinT_neg q K) (Q.eqv_trans (sgn_respects _
       (tm_neg q (K + 1)).2) (sgn_neg _ _))) ?_
-    unfold Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+    unfold Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 theorem R.bound_neg (x : R) : R.bound (-x) = R.bound x := by
   unfold R.bound

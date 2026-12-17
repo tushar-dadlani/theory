@@ -20,6 +20,7 @@ import TDLean.Constructive.CxWindNonneg
 import TDLean.Constructive.CxRoucheSc
 import TDLean.Constructive.CxDivZero
 import TDLean.Constructive.CxCE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,7 +41,7 @@ theorem low_sub2 {n a b : R} {A : Nat} (h : R.Le (R.ofQ (invSucc A)) (n + a + b)
     RE.eqv [] (e1 := .const (invSucc (2 * A + 1)))
       (e2 := .add (.add (.const (invSucc A)) (.neg (.const (invSucc (4 * A + 3))))) (.neg (.const (invSucc (4 * A + 3)))))
       fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   refine R.le_of_eqv_of_le e1 (R.le_trans (R.add_le_add (R.add_le_add h (R.neg_le_neg ha)) (R.neg_le_neg hb)) ?_)
   exact R.le_of_eqv (RE.eqv [n, a, b] (e1 := .add (.add (.add (.add (.var 0) (.var 1)) (.var 2)) (.neg (.var 1))) (.neg (.var 2)))
     (e2 := .var 0) fun v => by qr2)
@@ -51,7 +52,7 @@ theorem low_sub1 {n a : R} {c : Nat} (h : R.Le (R.ofQ (invSucc c)) (n + a)) (ha 
   have e1 : R.Eqv (R.ofQ (invSucc (2 * c + 1))) (R.ofQ (invSucc c) + -R.ofQ (invSucc (2 * c + 1))) :=
     RE.eqv [] (e1 := .const (invSucc (2 * c + 1))) (e2 := .add (.const (invSucc c)) (.neg (.const (invSucc (2 * c + 1)))))
       fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   refine R.le_of_eqv_of_le e1 (R.le_trans (R.add_le_add h (R.neg_le_neg ha)) ?_)
   exact R.le_of_eqv (RE.eqv [n, a] (e1 := .add (.add (.var 0) (.var 1)) (.neg (.var 1))) (e2 := .var 0) fun v => by qr2)
 
@@ -75,10 +76,10 @@ theorem ntri2 (a b : Cx) : R.Le (norm b) (norm a + norm (a + -b)) := by
 /-! ## Near a side -/
 
 theorem qeq_lo (q ρ ε : Q) : Q.Eqv ((q + ε) + -(q + -ρ)) (ρ + ε) := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 theorem qeq_hi (q ρ ε : Q) : Q.Eqv ((q + ρ) + -(q + -ε)) (ρ + ε) := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- `q − ρ ≤ a ≤ x ≤ q + ε` gives `|x − a| ≤ ρ + ε`. -/
 theorem side_lo {x : R} {q a ρ ε : Q} (hf : Q.Le (q + -ρ) a) (hx : R.Le (R.ofQ a) x) (hu : R.Le x (R.ofQ q + R.ofQ ε))
@@ -188,7 +189,7 @@ theorem low_of_centres {r : Rct} {F F' : Cx → Cx} (hF : HoloR r F F') {M c A :
       (e2 := .const (invSucc (2 * hF.ωF (2 * c + 1) + 1) + invSucc (2 * (hF.ωF (4 * A + 3) + hF.ωF (2 * c + 1)) + 1)))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv
-        simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring)) (R.ofQ_le (two_halves hN1)))
+        simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring)) (R.ofQ_le (two_halves hN1)))
   have sclose' : ∀ {u v : R}, R.Le v (R.ofQ (invSucc (2 * hF.ωF (2 * c + 1) + 1) +
       invSucc (2 * (hF.ωF (4 * A + 3) + hF.ωF (2 * c + 1)) + 1))) → R.Le u (R.ofQ 0) →
       R.Le (u + v) (R.ofQ (invSucc (hF.ωF (2 * c + 1)))) := fun {u v} hv hu =>

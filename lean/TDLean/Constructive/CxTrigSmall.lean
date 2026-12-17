@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyNearI
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -38,7 +39,7 @@ theorem R.cos_ge_quad {x : R} {M : Nat} (hM : 1 ≤ M) (hx : R.Le (R.abs x) (R.o
   have hc : R.Eqv (R.cos x) (R.ofQ 1 + -(R.ofQ 2 * (R.sin (R.ofQ (invSucc 1) * x) * R.sin (R.ofQ (invSucc 1) * x)))) := by
     have e2 : R.Eqv x (R.ofQ (invSucc 1) * x + R.ofQ (invSucc 1) * x) :=
       RE.eqv [x] (e1 := .var 0) (e2 := .add (.mul (.const (invSucc 1)) (.var 0)) (.mul (.const (invSucc 1)) (.var 0))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
     refine R.eqv_trans (R.cos_respects e2) (R.eqv_trans (R.cos_add _ _) ?_)
     have p := R.pyth (R.ofQ (invSucc 1) * x)
     refine R.eqv_trans ?_ (R.add_respects (R.eqv_refl _) (R.neg_respects (R.mul_respects (R.eqv_refl _) (R.eqv_refl _))))
@@ -46,7 +47,7 @@ theorem R.cos_ge_quad {x : R} {M : Nat} (hM : 1 ≤ M) (hx : R.Le (R.abs x) (R.o
       (e1 := .add (.mul (.var 1) (.var 1)) (.neg (.mul (.var 0) (.var 0))))
       (e2 := .add (.add (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1))) (.neg (.mul (.const 2) (.mul (.var 0) (.var 0)))))
       fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
-        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring) ?_
+        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring) ?_
     exact R.add_respects p (R.eqv_refl _)
   refine R.le_trans ?_ (R.le_of_eqv (R.eqv_symm hc))
   refine R.add_le_add (R.le_refl _) (R.neg_le_neg (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (by unfold Q.Le; decide))
@@ -54,7 +55,7 @@ theorem R.cos_ge_quad {x : R} {M : Nat} (hM : 1 ≤ M) (hx : R.Le (R.abs x) (R.o
   exact RE.eqv [x] (e1 := .mul (.const 2) (.mul (.mul (.const (invSucc 1)) (.var 0)) (.mul (.const (invSucc 1)) (.var 0))))
     (e2 := .mul (.const (invSucc 1)) (.mul (.var 0) (.var 0))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-        show (2 : Q).den = 1 from rfl]; push_cast; ring
+        show (2 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **`|eˣ − 1| ≤ E₁|x|`** on `[−1, 1]`. -/
 theorem R.exp_sub_one_abs {x : R} (hx : R.Le (R.abs x) (R.ofQ (mq 1))) :
@@ -80,21 +81,21 @@ theorem R.sin_piHalf_sub (t : R) : R.Eqv (R.sin (R.piHalf + -t)) (R.cos t) :=
 namespace Cx
 
 theorem q_tlo {K N : Nat} (hN : 3 * (K + 1) ≤ N) : Q.Le (mq 2 * invSucc 2 * invSucc K) (-(invSucc N) + invSucc K) := by
-  unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring_nf
+  unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring_nf
   have hN' : (3 : Int) * ((K : Int) + 1) ≤ (N : Int) := by have := Int.ofNat_le.mpr hN; push_cast at this; exact this
   have m1 := Int.mul_le_mul_of_nonneg_left hN' (Int.natCast_nonneg K)
   have m2 : (K : Int) * N = N * K := Int.mul_comm _ _
-  have m3 : (K : Int) ^ 2 = K * K := by ring
-  ring_nf at m1
+  have m3 : (K : Int) ^ 2 = K * K := by iring
+  iring_nf at m1
   omega
 
 theorem q_thi {K N : Nat} (hN : 3 * (K + 1) ≤ N) : Q.Le (invSucc N + mq 3 * invSucc 1 * invSucc K) (mq 11 * invSucc 5 * invSucc K) := by
-  unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring_nf
+  unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring_nf
   have hN' : (3 : Int) * ((K : Int) + 1) ≤ (N : Int) := by have := Int.ofNat_le.mpr hN; push_cast at this; exact this
   have m1 := Int.mul_le_mul_of_nonneg_left hN' (Int.natCast_nonneg K)
   have m2 : (K : Int) * N = N * K := Int.mul_comm _ _
-  have m3 : (K : Int) ^ 2 = K * K := by ring
-  ring_nf at m1
+  have m3 : (K : Int) ^ 2 = K * K := by iring
+  iring_nf at m1
   omega
 
 theorem rle_sub_of_add_le {a b c : R} (h : R.Le (a + b) c) : R.Le b (c + -a) :=
@@ -117,7 +118,7 @@ abbrev etaK (K : Nat) : Q := invSucc K
 
 theorem qa_lo {K : Nat} (hK : 79 ≤ K) : Q.Le (invSucc (4 * K + 3)) ((1 + -(invSucc 1 * (invSucc K * invSucc K))) * (mq 2 * invSucc 2 * invSucc K * qhalf)) := by
   unfold Q.Le mq ofInt invSucc qhalf; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring_nf
+    show (1 : Q).den = 1 from rfl]; push_cast; iring_nf
   have k2 := Int.natCast_nonneg (K ^ 2); have k3 := Int.natCast_nonneg (K ^ 3); have k4 := Int.natCast_nonneg (K ^ 4)
   have k5 := Int.natCast_nonneg (K ^ 5); have k6 := Int.natCast_nonneg (K ^ 6); have k7 := Int.natCast_nonneg (K ^ 7)
   push_cast at k2 k3 k4 k5 k6 k7
@@ -126,7 +127,7 @@ theorem qa_lo {K : Nat} (hK : 79 ≤ K) : Q.Le (invSucc (4 * K + 3)) ((1 + -(inv
 
 theorem qb_hi {K : Nat} (hK : 79 ≤ K) : Q.Le ((1 + invSucc 1 * (invSucc K * invSucc K)) * (mq 11 * invSucc 5 * invSucc K)) (mq 2 * invSucc K) := by
   unfold Q.Le; simp only [mq, ofInt, invSucc]; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring_nf
+    show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring_nf
   have k2 := Int.natCast_nonneg (K ^ 2); have k3 := Int.natCast_nonneg (K ^ 3); have k4 := Int.natCast_nonneg (K ^ 4)
   have k5 := Int.natCast_nonneg (K ^ 5); have k6 := Int.natCast_nonneg (K ^ 6); have k7 := Int.natCast_nonneg (K ^ 7)
   have k8 := Int.natCast_nonneg (K ^ 8); have k9 := Int.natCast_nonneg (K ^ 9)
@@ -139,7 +140,7 @@ theorem qb_hi {K : Nat} (hK : 79 ≤ K) : Q.Le ((1 + invSucc 1 * (invSucc K * in
 
 theorem qc_lo {K : Nat} (hK : 79 ≤ K) : Q.Le (-(mq 3 * (invSucc K * invSucc K))) ((1 + -(invSucc 1 * (invSucc K * invSucc K))) * (1 + -(invSucc 1 * ((mq 11 * invSucc 5 * invSucc K) * (mq 11 * invSucc 5 * invSucc K)))) + -1) := by
   unfold Q.Le; simp only [mq, ofInt, invSucc]; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring_nf
+    show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring_nf
   have k2 := Int.natCast_nonneg (K ^ 2); have k3 := Int.natCast_nonneg (K ^ 3); have k4 := Int.natCast_nonneg (K ^ 4)
   have k5 := Int.natCast_nonneg (K ^ 5); have k6 := Int.natCast_nonneg (K ^ 6); have k7 := Int.natCast_nonneg (K ^ 7)
   have k8 := Int.natCast_nonneg (K ^ 8); have k9 := Int.natCast_nonneg (K ^ 9)
@@ -152,7 +153,7 @@ theorem qc_lo {K : Nat} (hK : 79 ≤ K) : Q.Le (-(mq 3 * (invSucc K * invSucc K)
 
 theorem qd_hi {K : Nat} (hK : 79 ≤ K) : Q.Le ((1 + invSucc 1 * (invSucc K * invSucc K)) + -1) (mq 3 * (invSucc K * invSucc K)) := by
   unfold Q.Le; simp only [mq, ofInt, invSucc]; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring_nf
+    show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring_nf
   have k2 := Int.natCast_nonneg (K ^ 2); have k3 := Int.natCast_nonneg (K ^ 3); have k4 := Int.natCast_nonneg (K ^ 4)
   have k5 := Int.natCast_nonneg (K ^ 5); have k6 := Int.natCast_nonneg (K ^ 6); have k7 := Int.natCast_nonneg (K ^ 7)
   have k8 := Int.natCast_nonneg (K ^ 8); have k9 := Int.natCast_nonneg (K ^ 9)
@@ -165,7 +166,7 @@ theorem qd_hi {K : Nat} (hK : 79 ≤ K) : Q.Le ((1 + invSucc 1 * (invSucc K * in
 
 theorem q_thi1 {K : Nat} (hK : 79 ≤ K) : Q.Le (mq 11 * invSucc 5 * invSucc K) 1 := by
   unfold Q.Le; simp only [mq, ofInt, invSucc]; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring_nf
+    show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring_nf
   have k2 := Int.natCast_nonneg (K ^ 2); have k3 := Int.natCast_nonneg (K ^ 3); have k4 := Int.natCast_nonneg (K ^ 4)
   have k5 := Int.natCast_nonneg (K ^ 5); have k6 := Int.natCast_nonneg (K ^ 6); have k7 := Int.natCast_nonneg (K ^ 7)
   have k8 := Int.natCast_nonneg (K ^ 8); have k9 := Int.natCast_nonneg (K ^ 9)
@@ -178,7 +179,7 @@ theorem q_thi1 {K : Nat} (hK : 79 ≤ K) : Q.Le (mq 11 * invSucc 5 * invSucc K) 
 
 theorem q_a1 {K : Nat} (hK : 79 ≤ K) : Q.Le (mq 2 * invSucc 2 * invSucc K) 1 := by
   unfold Q.Le; simp only [mq, ofInt, invSucc]; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring_nf
+    show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring_nf
   have k2 := Int.natCast_nonneg (K ^ 2); have k3 := Int.natCast_nonneg (K ^ 3); have k4 := Int.natCast_nonneg (K ^ 4)
   have k5 := Int.natCast_nonneg (K ^ 5); have k6 := Int.natCast_nonneg (K ^ 6); have k7 := Int.natCast_nonneg (K ^ 7)
   have k8 := Int.natCast_nonneg (K ^ 8); have k9 := Int.natCast_nonneg (K ^ 9)
@@ -191,7 +192,7 @@ theorem q_a1 {K : Nat} (hK : 79 ≤ K) : Q.Le (mq 2 * invSucc 2 * invSucc K) 1 :
 
 theorem q_cos0 {K : Nat} (hK : 79 ≤ K) : Q.Le 0 (1 + -(invSucc 1 * ((mq 11 * invSucc 5 * invSucc K) * (mq 11 * invSucc 5 * invSucc K)))) := by
   unfold Q.Le; simp only [mq, ofInt, invSucc]; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring_nf
+    show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring_nf
   have k2 := Int.natCast_nonneg (K ^ 2); have k3 := Int.natCast_nonneg (K ^ 3); have k4 := Int.natCast_nonneg (K ^ 4)
   have k5 := Int.natCast_nonneg (K ^ 5); have k6 := Int.natCast_nonneg (K ^ 6); have k7 := Int.natCast_nonneg (K ^ 7)
   have k8 := Int.natCast_nonneg (K ^ 8); have k9 := Int.natCast_nonneg (K ^ 9)
@@ -204,7 +205,7 @@ theorem q_cos0 {K : Nat} (hK : 79 ≤ K) : Q.Le 0 (1 + -(invSucc 1 * ((mq 11 * i
 
 theorem q_e0 {K : Nat} (hK : 79 ≤ K) : Q.Le 0 (1 + -(invSucc 1 * (invSucc K * invSucc K))) := by
   unfold Q.Le; simp only [mq, ofInt, invSucc]; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring_nf
+    show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring_nf
   have k2 := Int.natCast_nonneg (K ^ 2); have k3 := Int.natCast_nonneg (K ^ 3); have k4 := Int.natCast_nonneg (K ^ 4)
   have k5 := Int.natCast_nonneg (K ^ 5); have k6 := Int.natCast_nonneg (K ^ 6); have k7 := Int.natCast_nonneg (K ^ 7)
   have k8 := Int.natCast_nonneg (K ^ 8); have k9 := Int.natCast_nonneg (K ^ 9)

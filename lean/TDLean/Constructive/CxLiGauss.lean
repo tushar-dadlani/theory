@@ -15,6 +15,7 @@
   RH is open; nothing here bears on it. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLiRead
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -196,13 +197,13 @@ theorem dpPhi_near1 (C : Nat) {w : Cx} (hw : R.Le (norm (dpU w)) (R.ofQ (mq 1)))
       (R.abs_of_nonneg (R.ofQ_le (invSucc_nonneg C))))) (norm_nonneg _)) ?_)
     refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg C)) (bd_mul hw hw)) (R.le_of_eqv ?_)
     exact RE.eqv [] (e1 := .mul (.const (invSucc C)) (.const (mq (1 * 1)))) (e2 := .const (invSucc C))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   have hK1 : R.Le (norm (dpK C w)) (R.ofQ (mq 1)) := R.le_trans hK (R.ofQ_le (invSucc_le_one C))
   have he : R.Le (R.exp (norm (dpK C w))) (R.ofQ (mq 3)) := R.le_trans (R.exp_mono hK1) e_le3
   refine R.le_trans (exp_rem0 _) (R.le_trans (R.mul_le_mul_nonneg hK (R.exp_nonneg _)) ?_)
   refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg C)) he) (R.le_of_eqv ?_)
   exact RE.eqv [] (e1 := .mul (.const (invSucc C)) (.const (mq 3))) (e2 := .const (mq 3 * invSucc C))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den]; ring
+    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den]; iring
 
 end Cx
 

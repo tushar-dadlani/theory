@@ -14,6 +14,7 @@
   `Classical.choice`.
 -/
 import TDLean.Constructive.ExpMono
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -94,15 +95,15 @@ def grid (A D i : Nat) : Q := ⟨(i : Int) - ((A * (D + 1) : Nat) : Int), D + 1,
 
 theorem grid_succ (A D i : Nat) : Eqv (grid A D (i + 1)) (grid A D i + invSucc D) := by
   unfold Eqv grid; simp only [add_num, add_den, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem grid_zero (A D : Nat) : Eqv (grid A D 0) (-(mq A)) := by
   unfold Eqv grid; simp only [neg_num, neg_den, mq, ofInt]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem grid_top (A D : Nat) : Eqv (grid A D (2 * A * (D + 1))) (mq A) := by
   unfold Eqv grid; simp only [mq, ofInt]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- `|a| ≤ k` from `−k·den ≤ num ≤ k·den`. -/
 theorem abs_le_of_num {a : Q} {k : Nat} (h1 : a.num ≤ (k : Int) * a.den)
@@ -117,11 +118,11 @@ theorem abs_grid_le {A D i : Nat} (hi : i ≤ 2 * A * (D + 1)) : Le (abs (grid A
   apply abs_le_of_num
   · change (i : Int) - ((A * (D + 1) : Nat) : Int) ≤ (A : Int) * ((D + 1 : Nat) : Int)
     have := Int.ofNat_le.2 hi
-    simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] at this ⊢
-    have e : (2 : Int) * A * ((D : Int) + 1) = A * ((D : Int) + 1) + A * ((D : Int) + 1) := by ring
+    simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one, Int.cast_ofNat_Int] at this ⊢
+    have e : (2 : Int) * A * ((D : Int) + 1) = A * ((D : Int) + 1) + A * ((D : Int) + 1) := by iring
     omega
   · change -((A : Int) * ((D + 1 : Nat) : Int)) ≤ (i : Int) - ((A * (D + 1) : Nat) : Int)
-    simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one]
+    simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one]
     omega
 
 /-! ## The ends of the range -/
@@ -131,7 +132,7 @@ theorem one_add_mq_not_le {A B : Nat} (h : B ≤ A) : ¬ Le (1 + mq A) (ofInt (B
   unfold Le at h'
   simp only [add_num, add_den, mq, ofInt, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl] at h'
-  simp only [Nat.cast_mul, Nat.cast_one] at h'
+  simp only [Int.natCast_mul, Int.natCast_one] at h'
   omega
 
 /-- At the top of the range, `T(A) ≥ 1 + A > B ≥ τ`. -/
@@ -152,15 +153,15 @@ theorem upper_of_mul {t w : Q} {A c : Nat} (hw : Le (1 + mq A) w)
     unfold Le at h2 ⊢
     simp only [mul_num, mul_den, add_num, add_den, mq, ofInt, invSucc,
       show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl] at h2 ⊢
-    simp only [Nat.cast_add, Nat.cast_one, Int.mul_one,
+    simp only [Int.natCast_add, Int.natCast_one, Int.mul_one,
       Int.one_mul, Nat.zero_add, Nat.mul_one] at h2 ⊢
     have hA' := Int.ofNat_le.2 hA
-    simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] at hA'
+    simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one, Int.cast_ofNat_Int] at hA'
     have m := Int.mul_le_mul_of_nonneg_left hA' ha
     generalize t.num = a at ha h2 m ⊢
     generalize (t.den : Int) = b at h2 ⊢
-    have e1 : a * (2 * ((c : Int) + 1)) = 2 * (a * ((c : Int) + 1)) := by ring
-    have e2 : a * ((A : Int) + 1) = a * (1 + A) := by ring
+    have e1 : a * (2 * ((c : Int) + 1)) = 2 * (a * ((c : Int) + 1)) := by iring
+    have e2 : a * ((A : Int) + 1) = a * (1 + A) := by iring
     rw [e1, e2] at m
     omega
 
@@ -192,7 +193,7 @@ theorem quad_le_tay {q : Q} (hq : Le 0 q) :
     refine Q.le_of_eqv (by
       unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-      push_cast; ring)
+      first | iring | (push_cast; iring))
   | K + 1 => Q.le_trans (quad_le_tay hq K) (Q.le_add_of_nonneg_right (tm_nonneg_of hq _))
 
 theorem quad_eqv (A : Nat) :
@@ -200,7 +201,7 @@ theorem quad_eqv (A : Nat) :
       (ofInt ((2 + 2 * A + A * A : Nat) : Int) * invSucc 1) := by
   unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
     show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- At the top: `T(A) ≥ (2 + 2A + A²)/2 > B ≥ τ`. -/
 theorem top_not_le2 {A B D K : Nat} {τ : Q} (hA : 2 * B < 2 + 2 * A + A * A)
@@ -210,7 +211,7 @@ theorem top_not_le2 {A B D K : Nat} {τ : Q} (hA : 2 * B < 2 + 2 * A + A * A)
   unfold Le at s
   change ((2 + 2 * A + A * A : Nat) : Int) * 1 * 1 ≤ (B : Int) * (1 * (1 + 1 : Nat)) at s
   have := Int.ofNat_lt.2 hA
-  simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one, Int.mul_one,
+  simp only [Int.natCast_add, Int.natCast_mul, Int.cast_ofNat_Int, Int.natCast_one, Int.mul_one,
     Int.one_mul] at s this
   omega
 
@@ -226,14 +227,14 @@ theorem upper_of_mul2 {t w : Q} {W c : Nat} (hw : Le (ofInt (W : Int)) (w + w))
     unfold Le at s2 ⊢
     simp only [mul_num, mul_den, add_num, add_den, ofInt, invSucc,
       show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl] at s2 ⊢
-    simp only [Nat.cast_add, Nat.cast_one, Int.mul_one, Int.one_mul, Nat.zero_add,
+    simp only [Int.natCast_add, Int.natCast_one, Int.mul_one, Int.one_mul, Nat.zero_add,
       Nat.mul_one] at s2 ⊢
     have hW' := Int.ofNat_le.2 hW
-    simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] at hW'
+    simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one, Int.cast_ofNat_Int] at hW'
     have m := Int.mul_le_mul_of_nonneg_left hW' ha
     generalize t.num = a at ha s2 m ⊢
     generalize (t.den : Int) = b at s2 ⊢
-    have e1 : a * (4 * ((c : Int) + 1)) = 4 * (a * ((c : Int) + 1)) := by ring
+    have e1 : a * (4 * ((c : Int) + 1)) = 4 * (a * ((c : Int) + 1)) := by iring
     rw [e1] at m
     have e2 : a * (W : Int) * 1 = a * (W : Int) := Int.mul_one _
     omega
@@ -259,7 +260,7 @@ theorem bottom_le2 {A D c e : Nat} (he : pe (2 * A) 0 ≤ e)
   have hw : Le (ofInt ((2 + 2 * A + A * A : Nat) : Int))
       (tay (mq A) (pdeg (2 * A) e) + tay (mq A) (pdeg (2 * A) e)) :=
     Q.le_of_eqv_of_le (by unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring) (Q.add_le_add hq hq)
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)) (Q.add_le_add hq hq)
   exact Q.le_trans (Q.le_of_eqv (tay_respects (grid_zero A D) _)) (upper_of_mul2 hw s hA)
 
 /-! ## The rise with the sharp constant -/
@@ -290,7 +291,7 @@ theorem tay_core2 {a d : Q} {A : Nat} (ha : Le (abs a) (mq A)) (hd : Le (abs d) 
       (le_of_le_of_eqv (Q.mul_le_mul (invSucc_nonneg _) hd0 (invSucc_nonneg _) low)
         (Q.mul_comm _ _)))
       (by unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
   exact Q.le_trans p3 (Q.le_trans p1 p2)
 
 /-! ## The parameters and one level of the search -/
@@ -304,12 +305,12 @@ theorem lgA_spec (B c : Nat) :
 
 theorem lgA_top (B c : Nat) : 2 * B < 2 + 2 * lgA B c + lgA B c * lgA B c := by
   have := lgA_spec B c
-  have e : (lgA B c + 1) * (lgA B c + 1) = lgA B c * lgA B c + 2 * lgA B c + 1 := by ring
+  have e : (lgA B c + 1) * (lgA B c + 1) = lgA B c * lgA B c + 2 * lgA B c + 1 := by iring
   omega
 
 theorem lgA_bot (B c : Nat) : 4 * (c + 1) ≤ 2 + 2 * lgA B c + lgA B c * lgA B c := by
   have := lgA_spec B c
-  have e : (lgA B c + 1) * (lgA B c + 1) = lgA B c * lgA B c + 2 * lgA B c + 1 := by ring
+  have e : (lgA B c + 1) * (lgA B c + 1) = lgA B c * lgA B c + 2 * lgA B c + 1 := by iring
   omega
 
 theorem lgA_pos (B c : Nat) : 1 ≤ lgA B c := by
@@ -353,7 +354,7 @@ def lgIdx (A k : Nat) (τ : Q) : Nat :=
   (bis (lgP A k τ) 0 (lgN A k) (Nat.log2 (lgN A k) + 1)).1
 
 theorem sub_self_add (g I : Q) : Eqv ((g + I) - g) I := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- **One level of the search**: for `1/(c+1) ≤ τ ≤ B`, the result `t` has
   `T_K(t) ≤ τ ≤ T_K(t) + 1/(U+1)` and `|t| ≤ A`. -/
@@ -423,20 +424,20 @@ theorem six_lt (m C : Nat) :
       (frac 6 (8 * (2 * C + 1) * (m + 1))) := by
     unfold Eqv; simp only [add_num, add_den, invSucc, frac, Int.natCast_mul]
     generalize 8 * (2 * C + 1) * (m + 1) = n
-    push_cast; ring
+    first | iring | (push_cast; iring)
   refine Q.lt_of_le_of_lt (Q.le_of_eqv eL) ?_
   unfold Lt
   change (6 : Int) * (((m + 1) * (2 * C + 1) : Nat) : Int) <
     (1 * 1) * ((8 * (2 * C + 1) * (m + 1) + 1 : Nat) : Int)
-  have e : 8 * (2 * C + 1) * (m + 1) = 8 * ((m + 1) * (2 * C + 1)) := by ring
+  have e : 8 * (2 * C + 1) * (m + 1) = 8 * ((m + 1) * (2 * C + 1)) := by iring
   rw [e]
   generalize (m + 1) * (2 * C + 1) = G
-  simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, Nat.cast_ofNat]
+  simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one, Int.cast_ofNat_Int]
   omega
 
 theorem six_rearr (P e : Q) :
     Eqv ((((P + e) + e) + (e + e)) + e + e) (P + (e + e + (e + e) + (e + e))) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- The contradiction: `P + η` would be at most `P + 6e`. -/
 theorem lin_contra {P Q1 X Y Z e η : Q} (h1 : Le (P + η) (Q1 + e)) (h2 : Le Q1 (X + e))
@@ -472,7 +473,7 @@ theorem lg_side {B c : Nat} {k l m : Nat} (hmk : m ≤ k) (hml : m ≤ l) {τk �
       fun hw => Q.le_trans hw (ofInt_le (Int.ofNat_le.2 (by omega)))
     have hd : Le (abs (a - b)) (mq (2 * A)) :=
       Q.le_trans (abs_sub_le_add _ _) (le_of_le_of_eqv (Q.add_le_add ha hb)
-        (Q.eqv_trans (ofInt_add _ _) (by unfold Eqv; simp only [ofInt]; push_cast; ring)))
+        (Q.eqv_trans (ofInt_add _ _) (by unfold Eqv; simp only [ofInt]; first | iring | (push_cast; iring))))
     obtain ⟨e, he⟩ : ∃ e, e = pe A 1 + pe (2 * A) (lgU A m) + lgK A k + lgK A l :=
       ⟨_, rfl⟩
     have hLk : lgK A k ≤ pdeg (2 * A) e := by unfold pdeg; omega
@@ -525,17 +526,17 @@ def R.log (y : R) (hy : R.PosBound y) : R where
 theorem three_small {u n : Nat} (h : 8 * (n + 1) ≤ u) :
     Le ((invSucc u + invSucc u) + invSucc u) (invSucc (2 * n + 1)) := by
   have e : Eqv ((invSucc u + invSucc u) + invSucc u) (frac 3 u) := by
-    unfold Eqv; simp only [add_num, add_den, invSucc, frac, Int.natCast_mul]; push_cast; ring
+    unfold Eqv; simp only [add_num, add_den, invSucc, frac, Int.natCast_mul]; first | iring | (push_cast; iring)
   refine Q.le_trans (Q.le_of_eqv e) ?_
   unfold Le; change (3 : Int) * ((2 * n + 1 + 1 : Nat) : Int) ≤ 1 * ((u + 1 : Nat) : Int)
-  simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, Nat.cast_ofNat]
+  simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one, Int.cast_ofNat_Int]
   have := Int.ofNat_le.2 h
-  simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, Nat.cast_ofNat] at this
+  simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one, Int.cast_ofNat_Int] at this
   omega
 
 theorem expLog_rearr (X e q n : Q) :
     Eqv (X + (e + (e + (q + n)))) ((X + ((e + e) + q)) + n) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- **`exp (log y) = y`**: at each `n`, through the level `p` that `exp` reads, a tail of `exp`,
   a tail of the search degree, the search error, and the regularity of `y`. -/
@@ -605,7 +606,7 @@ theorem R.log_respects {y y' : R} (hy : R.PosBound y) (hy' : R.PosBound y') (h :
 
 theorem invSucc_mul_eqv (a b : Nat) :
     Eqv (invSucc a * invSucc b) (invSucc (a * b + a + b)) := by
-  unfold Eqv; simp only [mul_num, mul_den, invSucc, Int.natCast_mul]; push_cast; ring
+  unfold Eqv; simp only [mul_num, mul_den, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **A product of positive reals is bounded below**: `(x y)ₘ ≥ 1/((c_x+1)(c_y+1))` once the
   product's read index is past both thresholds. -/

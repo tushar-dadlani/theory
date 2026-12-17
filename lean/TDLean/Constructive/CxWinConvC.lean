@@ -16,6 +16,7 @@
   Nothing here is progress on RH. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWinConvB
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,7 +37,7 @@ theorem wc_inv_of_one_le {x : R} {C : Nat} (hx : R.Le (R.ofQ 0) x) (h : R.Le (R.
       show (1 : Q).den = 1 from rfl]; push_cast; omega
   refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc C)) (e2 := .mul (.const (invSucc C)) (.const 1))
     fun _ => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring)) (R.le_trans h1 ?_)
+      show (1 : Q).den = 1 from rfl]; push_cast; iring)) (R.le_trans h1 ?_)
   refine R.le_trans (R.le_of_eqv (RE.eqv [x] (e1 := .mul (.const (invSucc C)) (.mul (.const (mq C)) (.var 0)))
     (e2 := .mul (.const (invSucc C * mq C)) (.var 0)) fun v => by qrc)) ?_
   refine R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le hq) hx) (R.le_of_eqv ?_)
@@ -92,7 +93,7 @@ theorem wc_xi_low {θ : Q} (hz : ZeroFreeHalfPlaneU (R.ofQ θ)) {M : Nat} {a : Q
       show R.Le (R.abs w.re + R.abs w.im) _
       refine R.le_trans (R.add_le_add (xe_abs_of h0 hre1) hY) (R.le_of_eqv (RE.eqv []
         (e1 := .add (.const (mq 1)) (.const (mq Y))) (e2 := .const (mq (Y + 1))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))
+          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))
     have hk : R.Le (R.ofQ (invSucc 0)) (norm (w + -hf)) := by
       have e : R.Eqv (R.abs (w + -hf).im) (R.abs w.im) :=
         R.abs_respects (RE.eqv [w.im] (e1 := .add (.var 0) (.neg (.const 0))) (e2 := .var 0) fun v => by qrc)

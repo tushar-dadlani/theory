@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxStirSer
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -118,7 +119,7 @@ theorem conv_eqv {X Y : Cx} (C : R) (h : ∀ k, R.Le (norm (X + -Y)) (C * R.ofQ 
       (e2 := .add (.const 0) (.const (ofInt ((R.bound C : Nat) : Int) * invSucc k))) fun v => by
         simp only [RE.ev]; generalize R.bound C = B; unfold Q.Eqv mq ofInt invSucc
         simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; push_cast; ring))))
+          show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))))
 
 /-- **The abstract estimate** behind Stirling's formula. -/
 theorem stir_est {H H0 G G0 b d : Cx} {A1 A2 DD i ik : R} (hA1 : R.Le (R.ofQ 0) A1)
@@ -180,7 +181,7 @@ theorem regime_m (S m : Nat) (h : 2 * ((lgK 1 2 + 1) * (S + 1)) ≤ m) :
   · refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (lgK 1 2))) (.mul (.const (invSucc m))
       (.const (mq S)))) (e2 := .mul (.const (mq (lgK 1 2 * S))) (.const (invSucc m))) fun v => by
         simp only [RE.ev]; generalize lgK 1 2 = K; unfold Q.Eqv mq ofInt invSucc
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+        simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)))
       (R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_le (Int.ofNat_le.2 hKS'))) hi0)
         (R.le_trans (R.le_of_eqv hMi) (R.ofQ_le (by unfold Q.Le mq ofInt; decide))))
 

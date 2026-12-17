@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxQShiftM
 import TDLean.Constructive.CxFubini
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -28,7 +29,7 @@ namespace Cx
 /-! ## Arithmetic -/
 
 theorem qf_q (P k : Nat) : Q.Le (mq P * invSucc (P * (k + 1))) (invSucc k) := by
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf
   have p1 : (0 : Int) ≤ (P : Int) * (k : Int) := Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   omega
 
@@ -68,11 +69,11 @@ theorem qf_cos_lipz {u : R} {A Z : Nat} (hu : R.Le (R.abs u) (R.ofQ (mq A))) {z 
   have hzw : R.Le (norm (z + -w)) (R.ofQ (mq (2 * Z))) :=
     R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hz (R.le_of_eqv_of_le (norm_neg _) hw))
       (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq Z)) (.const (mq Z))) (e2 := .const (mq (2 * Z))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring)))
   have hW : R.Le (norm (cIm u * z + -(cIm u * w))) (R.ofQ (mq (2 * A * Z))) :=
     R.le_trans hd (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hzw)
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq A)) (.const (mq (2 * Z)))) (e2 := .const (mq (2 * A * Z)))
-        fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+        fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)))
   have en := qf_ndz (cIm u) z w
   have hW' : R.Le (norm (-cIm u * z + -(-cIm u * w))) (R.ofQ (mq (2 * A * Z))) :=
     R.le_of_eqv_of_le (R.eqv_trans (norm_respects en) (norm_neg _)) hW
@@ -96,7 +97,7 @@ theorem qf_cos_lipz {u : R} {A Z : Nat} (hu : R.Le (R.abs u) (R.ofQ (mq A))) {z 
       (.mul (.const (mq (qcE A (2 * A * Z)))) (.var 0))))
     (e2 := .mul (.const (mq (qcE A (2 * A * Z) + qcE A (2 * A * Z)))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; iring
 
 /-! ## The path `z_t = 2t − i` -/
 
@@ -159,7 +160,7 @@ theorem qf_tpb {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (k : Nat) :
   exact RE.eqv [r2 n, r2 m] (e1 := .mul (.mul (.const (mq K)) (.var 0)) (.mul (.const (mq (2 * qfKc k))) (.var 1)))
     (e2 := .mul (.mul (.const (mq (K * (2 * qfKc k)))) (.var 1)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- The Lipschitz constant of `p_m` on `[−A, A]`. -/
 abbrev qfPL (k m A : Nat) : Nat :=
@@ -187,7 +188,7 @@ theorem qf_p_pt {k m A : Nat} {t t' : R} (ht : R.Le (R.abs t) (R.ofQ (mq A))) (h
   generalize qmB3 k (m + 1) = B
   exact RE.eqv [] (e1 := .mul (.mul (.const (mq (L + L))) (.mul (.const (mq (m + 1))) (.mul (.const (mq 2)) (.const δ))))
       (.const (mq B))) (e2 := .const (mq ((L + L) * (m + 1) * 2 * B) * δ)) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 /-- **`t ↦ p_m(t)` is locally uniformly continuous.** -/
 theorem qfp_locuc (k m : Nat) : LocUC (qfp k m) (fun A j => 2 * qfPL k m A * (j + 1)) := by
@@ -199,7 +200,7 @@ theorem qfp_locuc (k m : Nat) : LocUC (qfp k m) (fun A j => 2 * qfPL k m A * (j 
   generalize qfPL k m A = P
   unfold Q.Eqv mq ofInt invSucc
   simp only [add_num, add_den, mul_num, mul_den, show (Q.abs (1 - 0)).num = 1 from rfl,
-    show (Q.abs (1 - 0)).den = 1 from rfl]; push_cast; ring
+    show (Q.abs (1 - 0)).den = 1 from rfl]; push_cast; iring
 
 /-- **`t ↦ f_m(t)` is locally uniformly continuous** (data). -/
 def qff_loc {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (k m : Nat) : (ω : Nat → Nat → Nat) ×' LocUC (qff k m) ω :=
@@ -255,14 +256,14 @@ theorem qf_uc2_cos (m M : Nat) : UC2 (fun τ t => qsCos (qfu m τ) (qsZ t)) M (f
   exact RE.eqv [] (e1 := .add (.mul (.const (mq Lu)) (.const (invSucc J)))
       (.mul (.const (mq (L + L))) (.mul (.const (mq (m + 1))) (.mul (.const (mq 2)) (.const (invSucc J))))))
     (e2 := .mul (.const (mq (Lu + (L + L) * (m + 1) * 2))) (.const (invSucc J))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 theorem qf_Gphi_bd {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (k m : Nat) (τ t : R) :
     R.Le (norm (gedgeF S0.adm t * qmF (ofR (R.ofQ 3)) k (qfu m τ))) (R.ofQ (mq (K * qmB3 k (m + 1)))) :=
   R.le_trans (norm_mul_le _ _) (R.le_trans (rmul_le2 (qc_G_le hG t) (qm_F3_bd k (m + 1) _ (argR_abs m τ))
     (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (mq K)) (.const (mq (qmB3 k (m + 1))))) (e2 := .const (mq (K * qmB3 k (m + 1)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)))
 
 /-- **Joint uniform continuity of the Fubini integrand.** -/
 theorem qf_uc2 {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (k m M : Nat) : ∃ ω : Nat → Nat, UC2 (qfF k m) M ω :=
@@ -383,7 +384,7 @@ theorem qf_piece {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (k m : Nat) :
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (Q.abs (1 - 0)).num = 1 from rfl,
         show (Q.abs (1 - 0)).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-      push_cast; ring
+      push_cast; iring
 
 /-- The sum of the pieces at `t`: `Σ_m f_m(t) = G(t)P_k(z_t)`. -/
 theorem qf_tsum_pt {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (k : Nat) (t : R) :

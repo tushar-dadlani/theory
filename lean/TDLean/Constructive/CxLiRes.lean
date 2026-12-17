@@ -26,6 +26,7 @@ import TDLean.Constructive.CxRectExact
 import TDLean.Constructive.CxIntHolo
 import TDLean.Constructive.CxPsiHolo
 import TDLean.Constructive.CxRouche
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -496,14 +497,14 @@ theorem ro_perim {r : Rct} {M : Nat} (hM : r.Bd M) :
   have hy : Q.Le (Q.abs (r.y2 - r.y1)) (mq M + mq M) :=
     Q.le_trans (Q.abs_add_le _ _) (Q.add_le_add hM.y2 (Q.le_of_eqv_of_le (Q.eqv_symm (Q.abs_neg _)) hM.y1))
   refine Q.le_trans (Q.add_le_add hx hy) (Q.le_of_eqv ?_)
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
 
 theorem ro_err_q (n B M : Nat) {P : Q} (hP0 : Q.Le 0 P) (hP : Q.Le P (mq (4 * M))) :
     Q.Le (mq 4 * (invSucc n * mq B) * P) (ofInt ((16 * B * M : Nat) : Int) * invSucc n) := by
   have h0 : Q.Le 0 (mq 4 * (invSucc n * mq B)) :=
     Q.mul_nonneg (ofInt_nonneg _) (Q.mul_nonneg (invSucc_nonneg _) (ofInt_nonneg _))
   refine Q.le_trans (Q.mul_le_mul_left' h0 hP) (Q.le_of_eqv ?_)
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 section Main
 variable {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M) {px py : Q} {C E0 : Nat}

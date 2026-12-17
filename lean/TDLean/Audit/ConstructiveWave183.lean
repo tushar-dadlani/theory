@@ -55,7 +55,7 @@ import TDLean.Constructive.CxArgSeg
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.abs_pt_one
 
-/-- info: 'TDLean.Constructive.Cx.abs_pt_zero' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.abs_pt_zero' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.abs_pt_zero
 

@@ -12,6 +12,7 @@
 import TDLean.Constructive.CxPerron1
 import TDLean.Constructive.CxPsi1C
 import TDLean.Constructive.CxBudgetTools
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,7 +30,7 @@ theorem lnat_add (a b : Nat) : R.Eqv (R.lnat a + R.lnat b) (R.lnat ((a + 1) * (b
     omega
   rw [e]
   exact RE.eqv [] (e1 := .mul (.const (mq (a + 1))) (.const (mq (b + 1)))) (e2 := .const (mq ((a + 1) * (b + 1))))
-    fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- `ℓ_d = log((2N+3)/(2d+2))`: `x = N + 3/2` against `d + 1`. -/
 def ℓh (N d : Nat) : R := R.lnat (2 * N + 2) + -R.lnat (2 * d + 1)
@@ -66,10 +67,10 @@ theorem ℓh_neg {N d : Nat} (h : N < d) : R.Le (ℓh N d) (-R.ofQ (invSucc (2 *
 
 theorem q_tW {N W t : Nat} (hW : t * (2 * N + 4) ≤ W + 1) : Q.Le (mq t) (mq (W + 1) * invSucc (2 * N + 3)) := by
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-  have h := Int.ofNat_le.mpr hW; push_cast at h; ring_nf; ring_nf at h; omega
+  have h := Int.ofNat_le.mpr hW; push_cast at h; iring_nf; iring_nf at h; omega
 
 theorem lnat_T2 {T t : Nat} (ht : (T + 1) * (T + 1) ≤ 2 ^ t) : R.Le (R.lnat (T * T + 2 * T)) (R.ofQ (mq t)) :=
-  lnat_le_pow2 (by have : (T + 1) * (T + 1) = T * T + 2 * T + 1 := by ring
+  lnat_le_pow2 (by have : (T + 1) * (T + 1) = T * T + 2 * T + 1 := by iring
                    omega)
 
 theorem exp_bd_gen {a b L : R} {T : Nat} (hL : R.Eqv (R.exp (-L)) (R.ofQ (invSucc T))) (h : R.Le a (b + -L)) :
@@ -136,7 +137,7 @@ theorem q_err (T W : Nat) :
   have h11 := Int.mul_nonneg h3 hT
   have h12 := Int.mul_nonneg h5 hW
   have h13 := Int.mul_nonneg hW hW
-  ring_nf at h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 ⊢; omega
+  iring_nf at h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 ⊢; omega
 
 /-- **The error of one term**, over abstract `E = e^{cℓ}`, `F = e^{∓(W+3)ℓ} ≤ E/(T+1)²`. -/
 theorem err_gen {E F : R} {T W : Nat} (hE : R.Le (R.ofQ 0) E) (hF : R.Le F (E * R.ofQ (invSucc (T * T + 2 * T)))) :

@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNewmanSplit
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -170,7 +171,7 @@ theorem hsq_pos (T : Nat) :
     (e2 := .const (mq ((T + 1) * (T + 1)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num,
         neg_den, mq, ofInt, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem hsq_neg (T : Nat) :
     R.Eqv ((R.ofQ (-mq (T + 1)) + -R.ofQ 0) * (R.ofQ (-mq (T + 1)) + -R.ofQ 0))
@@ -180,7 +181,7 @@ theorem hsq_neg (T : Nat) :
     (e2 := .const (mq ((T + 1) * (T + 1)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num,
         neg_den, mq, ofInt, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem clampH_abs (T : Nat) (t : R) :
     R.Le (R.abs (R.clampQ (-mq (T + 1)) (mq (T + 1)) t + -R.ofQ 0)) (R.ofQ (mq (T + 1))) :=
@@ -288,7 +289,7 @@ theorem newman_bound (T n J BG : Nat) (hTn : T ≤ n)
         (e2 := .const (mq (T + 1))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mq,
             ofInt, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-            Int.natCast_mul]; push_cast; ring))
+            Int.natCast_mul]; first | iring | (push_cast; iring)))
   have b7 := sBot_bd (F := St T n) (r := nW T) (hF := hS) (hM := nW_bd T) kW fun t =>
     tsum_topW hT2 (hx0W t) (hxTW t) (habs_neg T) (hsq_neg T)
   have b8 := sTop_bd (F := St T n) (r := nW T) (hF := hS) (hM := nW_bd T) kW fun t =>

@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxXiChain
 import TDLean.Constructive.CxZetaLineZero
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,7 +41,7 @@ theorem wline_step (tc h : Q) (k : Nat) :
         simp only [RE.ev]; generalize mq k = K'; unfold Q.Eqv invSucc
         simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
           show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-        push_cast; ring⟩
+        push_cast; iring⟩
 
 /-! ## The last step -/
 
@@ -101,7 +102,7 @@ abbrev xC (a b a' b' : Q) : Prop := Q.Le a a' ∧ Q.Le b' b ∧ Q.Lt 0 (b' + -a'
 
 theorem quarter_split (a' b' : Q) :
     Q.Eqv ((b' + -a') * invSucc 3 + (b' + -a') * (mq 3 * invSucc 3)) (b' + -a') := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem tc_bounds {a b a' b' : Q} (h : xC a b a' b') :
     Q.Le a (a' + (b' + -a') * invSucc 3) ∧ Q.Le (a' + (b' + -a') * invSucc 3) b := by
@@ -114,13 +115,13 @@ theorem tc_bounds {a b a' b' : Q} (h : xC a b a' b') :
   exact Q.le_trans (Q.add_le_add (Q.le_refl a') hl) (Q.le_of_eqv (e_ay a' b'))
 
 theorem half_le_of {L : Nat} {l : Q} (h : Q.Le (invSucc L) l) : Q.Le (invSucc (2 * L + 1)) (l * invSucc 1) :=
-  Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring :
+  Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring :
     Q.Eqv (invSucc (2 * L + 1)) (invSucc L * invSucc 1))) (Q.le_of_le_of_eqv (Q.mul_le_mul_left' (invSucc_nonneg 1) h
       |> fun h' => Q.le_of_eqv_of_le (Q.mul_comm _ _) h') (Q.mul_comm _ _))
 
 theorem hi_split (a' b' : Q) :
     Q.Eqv (a' + (b' + -a') * invSucc 3 + (b' + -a') * invSucc 1) (b' + -((b' + -a') * invSucc 3)) := by
-  unfold Q.Eqv invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 /-- **`Ξ` is locally non-vanishing on `[a, b] ⊆ [−T, T]`**, with explicit points and levels. -/
 def xiLocNZ {T : Nat} {a b : Q} (hTa : Q.Le (-(mq T)) a) (hTb : Q.Le b (mq T)) : LocNZ RXi a b where

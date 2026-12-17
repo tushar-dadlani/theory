@@ -6,6 +6,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxIdentity2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -86,7 +87,7 @@ theorem dblD {D E : Cx → Prop} (hEe : ∀ {a b : Cx}, Eqv a b → E a → E b)
   have h2 : R.Le (norm (h + h)) (R.ofQ (invSucc (ω (2 * k + 1)))) :=
     R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hh hh) (R.le_trans (R.le_of_eqv R.ofQ_add)
       (R.ofQ_le (Q.le_of_eqv (by
-        unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring)))))
+        unfold Q.Eqv invSucc; simp only [add_num, add_den]; first | iring | (push_cast; iring))))))
   have d := hF (2 * k + 1) (z + z) (h + h) (hDE z hz) hE' h2
   refine R.le_of_eqv_of_le (norm_respects (add_respects (add_respects (hFe _ _ _ _ (sh_zh_alg z h))
     (eqv_refl _)) (neg_respects (sh_g2_alg _ _)))) (R.le_trans d (R.le_trans (R.mul_le_mul_ofQ
@@ -94,7 +95,7 @@ theorem dblD {D E : Cx → Prop} (hEe : ∀ {a b : Cx}, Eqv a b → E a → E b)
   exact RE.eqv [norm h] (e1 := .mul (.const (invSucc (2 * k + 1))) (.add (.var 0) (.var 0)))
     (e2 := .mul (.const (invSucc k)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv invSucc
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 /-! ## The pieces -/
 

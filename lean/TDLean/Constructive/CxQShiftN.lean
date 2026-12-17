@@ -13,6 +13,7 @@
   Nothing here is progress on RH. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxQShiftL
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -34,7 +35,7 @@ theorem qo_F_bd (c : Cx) (A : Nat) (u : R) (hu : R.Le (R.abs u) (R.ofQ (mq A))) 
     (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (mq (A ^ 0))) (.const (mq (cxB (eMF (-c) (-(ofR (R.ofQ 0))) A)))))
       (e2 := .const (mq (A ^ 0 * cxB (eMF (-c) (-(ofR (R.ofQ 0))) A)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)))
 
 /-- Continuity data of `qoF C c`. -/
 def qo_loc {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (C : R) (c : Cx) :
@@ -90,7 +91,7 @@ theorem qo_tq (a : Q) (u : R) : ∀ k, R.Eqv (R.tq k (R.ofQ a * u)) (R.ofQ (tm a
     exact RE.eqv [R.pw u k, u] (e1 := .mul (.mul (.const (tm a k)) (.var 0)) (.mul (.mul (.const a) (.var 1))
         (.const (invSucc k)))) (e2 := .mul (.const (tm a k * a * invSucc k)) (.mul (.var 0) (.var 1))) fun v => by
       simp only [RE.ev]; generalize tm a k = T; generalize v 0 = p; generalize v 1 = x; unfold Q.Eqv invSucc
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- The `k`-th Taylor term at `0`, `e⁰·(au − 0)ᵏ/k!`. -/
 theorem qo_tp (a : Q) (u : R) (k : Nat) :
@@ -112,7 +113,7 @@ theorem qo_term (C : R) (a : Q) (k : Nat) (u : R) :
     (e2 := .mul (.var 0) (.mul (.var 2) (.mul (.const (tm a k)) (.var 1)))) fun v => by
       simp only [RE.ev]; generalize tm a k = T; generalize v 0 = x0; generalize v 1 = x1; generalize v 2 = x2
       generalize v 3 = x3; unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **`Re Σ_{k≤n} tm a k · qtF C k u = (C − qSh u)·e^{−3u}·Σ_{k≤n} (au)ᵏ/k!`.** -/
 theorem qo_gsum_re (C : R) (a : Q) (u : R) : ∀ n,
@@ -152,7 +153,7 @@ theorem qo_exp_split (σ : Q) (u : R) :
       (e2 := .add (.neg (.mul (.const 3) (.var 0))) (.mul (.const (mq 3 + -σ)) (.var 0))) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den,
           neg_num, neg_den, Int.natCast_mul, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]
-        push_cast; ring)) (R.exp_add _ _))
+        push_cast; iring)) (R.exp_add _ _))
 
 theorem qo_exp3_le {u : R} (hu : R.Le (R.ofQ 0) u) : R.Le (R.exp (-(R.ofQ 3 * u))) (R.ofQ 1) :=
   R.le_trans (R.exp_mono (R.le_trans (R.neg_le_neg (R.mul_nonneg (R.ofQ_le (by decide)) hu))

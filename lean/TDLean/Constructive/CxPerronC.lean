@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPerronB
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -102,7 +103,7 @@ theorem pk_split (ℓ : R) {z : Cx} (h0 : Far 0 0 0 z) (h1 : Far (-1) 0 0 z) :
 theorem farHi {x : R} {q a ρ : Q} (h : Q.Le a (q + -ρ)) (hx : R.Le x (R.ofQ a)) :
     R.Le (R.ofQ ρ) (R.abs (x + -R.ofQ q)) :=
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const ρ) (e2 := .add (.const q) (.neg (.const (q + -ρ))))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring))
+      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring))
     (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg (R.le_trans hx (R.ofQ_le h))))
       (R.le_trans (R.le_of_eqv (RE.eqv [x] (e1 := .add (.const q) (.neg (.var 0)))
         (e2 := .neg (.add (.var 0) (.neg (.const q)))) fun v => by qr2))
@@ -175,7 +176,7 @@ theorem pfin_q (T : Nat) :
   have hT : (0 : Int) ≤ T := Int.natCast_nonneg T
   generalize (T : Int) = t at *
   have h2 : 0 ≤ t * t := Int.mul_nonneg hT hT
-  ring_nf; ring_nf at h2; omega
+  iring_nf; iring_nf at h2; omega
 
 theorem pfin_R (E : R) (hE : R.Le (R.ofQ 0) E) (T : Nat) :
     R.Le ((R.ofQ (mq 2) * E * (R.ofQ (mq 2 * invSucc (T + 1)) * R.ofQ (mq 2 * invSucc (T + 1))) * R.ofQ (mq (T + 5)) +

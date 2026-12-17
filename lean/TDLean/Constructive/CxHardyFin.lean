@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyGrid
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -25,14 +26,14 @@ theorem R.cos_lowP {P a : Q} (pl : R.Le (R.ofQ P) R.piHalf) (ha0 : Q.Le 0 a) (ha
         (.mul (.var 1) (.const 1))) (e2 := .var 1) fun v => by qr2))
   have t1 : R.Le (R.ofQ a) (y + R.piHalf) :=
     R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const a) (e2 := .add (.const (-(P + -a))) (.const P)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
       (R.add_le_add h1 pl)
   have t2 : R.Le (y + R.piHalf) (R.pi + -R.ofQ a) := by
     refine R.le_trans (R.add_le_add h2 (R.le_refl _)) ?_
     show R.Le (R.ofQ (P + -a) + R.piHalf) (R.piHalf + R.piHalf + -R.ofQ a)
     refine R.le_trans (R.le_of_eqv (RE.eqv [R.piHalf] (e1 := .add (.const (P + -a)) (.var 0))
       (e2 := .add (.add (.const P) (.var 0)) (.neg (.const a))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
       (R.add_le_add (R.add_le_add pl (R.le_refl _)) (R.le_refl _))
   exact R.le_trans (R.sin_ge_mid ha0 ha t1 t2) (R.le_of_eqv hs)
 
@@ -55,7 +56,7 @@ theorem HZ_np_of {t : R} (h : R.Le (R.ofQ 0) (RXi t)) : R.Le (HZ t) (R.ofQ 0) :=
 theorem qlt_sub_pos {a b : Q} (h : Q.Lt a b) : Q.Lt 0 (b + -a) := by
   unfold Q.Lt at h ⊢; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl]; push_cast
-  have e : -a.num * (b.den : Int) = -(a.num * b.den) := by ring
+  have e : -a.num * (b.den : Int) = -(a.num * b.den) := by iring
   omega
 
 /-- **A sign change of `Ξ` between rationals gives an exact zero of `ζ` on the line.** -/

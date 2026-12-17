@@ -146,11 +146,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.wp_lnat1_enc
 
-/-- info: 'TDLean.Constructive.Cx.wpEL' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.wpEL' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.wpEL
 
-/-- info: 'TDLean.Constructive.Cx.wpEH' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.wpEH' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.wpEH
 
@@ -186,7 +186,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.wp_K_enc
 
-/-- info: 'TDLean.Constructive.Cx.wpHb3B' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.wpHb3B' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.wpHb3B
 
