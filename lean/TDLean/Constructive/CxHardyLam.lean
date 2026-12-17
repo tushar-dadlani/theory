@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyFG
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -52,7 +53,7 @@ theorem eBt_norm {β : Q} {Bβ M : Nat} (hβ : Q.Le (Q.abs β) (mq Bβ)) {t : R}
   norm_exp_ball (R.le_trans (R.le_of_eqv (R.eqv_trans (norm_ofR _) (R.abs_mul_eqv _ _)))
     (R.le_trans (rmul_le2 (R.abs_ofQ_le hβ) ht (R.ofQ_le (ofInt_nonneg _)) (R.abs_nonneg _))
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq Bβ)) (.const (mq M))) (e2 := .const (mq (Bβ * M))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))))
 
 /-- The modulus of `e^{βt}` on `[−M, M]`. -/
 abbrev ωeB (Bβ M k : Nat) : Nat := 2 * (2 * eB (Bβ * M) + 1) * (1 + 1 * eB 1) * (Bβ + 1) * (k + 1)
@@ -73,7 +74,7 @@ theorem uci_eBt {β : Q} {Bβ : Nat} (hβ : Q.Le (Q.abs β) (mq Bβ)) (M : Nat) 
     unfold ωeB
     have h1 : Bβ ≤ Bβ + 1 := Nat.le_succ _
     have h2 : 1 * 1 ≤ 2 * (2 * eB (Bβ * M) + 1) * (1 + 1 * eB 1) := Nat.mul_le_mul (by omega) (by omega)
-    calc Bβ * (0 + 1) = 1 * 1 * Bβ * 1 := by ring
+    calc Bβ * (0 + 1) = 1 * 1 * Bβ * 1 := by iring
       _ ≤ 2 * (2 * eB (Bβ * M) + 1) * (1 + 1 * eB 1) * (Bβ + 1) * (k + 1) :=
         Nat.mul_le_mul (Nat.mul_le_mul h2 h1) (by omega)
   have hMd : Q.Le (mq Bβ * δ) (mq 1) := by
@@ -99,7 +100,7 @@ theorem uci_eBt {β : Q} {Bβ : Nat} (hβ : Q.Le (Q.abs β) (mq Bβ)) (M : Nat) 
     rw [hδ]
     refine Q.le_trans (Q.le_of_eqv ?_) (qsmall' hω2)
     generalize invSucc (ωeB Bβ M k) = d
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   exact R.le_trans hs (R.le_trans b1 (R.le_trans (R.le_of_eqv E) (R.ofQ_le Qf)))
 
 section Kern

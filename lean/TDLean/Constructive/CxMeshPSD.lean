@@ -19,6 +19,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMeshQ3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -106,7 +107,7 @@ theorem mesh3_qf (c0 c1 c2 : R) : R.Eqv (qfC [[qM 0, qM 1, qM 2], [qM 1, qM 0, q
       simp only [RE.ev]; unfold Q.Eqv
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
         show (0 : Q).den = 1 from rfl]
-      push_cast; ring
+      push_cast; iring
 
 /-- **Rung `N = 3` at mesh 1**: `Σ_{i,j<3} c_i c_j qM |i − j| ≥ ε·Σ c_i²` (`ε = 1/10000`), unconditionally. -/
 theorem mesh_psd3 (c0 c1 c2 : R) : R.Le (R.ofQ m3e * innerC [c0, c1, c2] [c0, c1, c2]) (qfC (meshT 3) [c0, c1, c2] [c0, c1, c2]) := by
@@ -173,7 +174,7 @@ theorem mesh4_qf (c0 c1 c2 c3 : R) : R.Eqv (qfC [[qM 0, qM 1, qM 2, qM 3], [qM 1
       simp only [RE.ev]; unfold Q.Eqv
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
         show (0 : Q).den = 1 from rfl]
-      push_cast; ring
+      push_cast; iring
 
 /-- **Rung `N = 4` at mesh 1**: `Σ_{i,j<4} c_i c_j qM |i − j| ≥ ε·Σ c_i²` (`ε = 3/100000`), unconditionally. -/
 theorem mesh_psd4 (c0 c1 c2 c3 : R) : R.Le (R.ofQ m4e * innerC [c0, c1, c2, c3] [c0, c1, c2, c3]) (qfC (meshT 4) [c0, c1, c2, c3] [c0, c1, c2, c3]) := by

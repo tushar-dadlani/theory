@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLExpl15
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -31,7 +32,7 @@ theorem kap_inv_r (Lp : Nat) (N : R) :
   RE.eqv [N] (e1 := .var 0) (e2 := .mul (.const (kapQ Lp)) (.mul (.const (invSucc (16 * 3 + 15) * mq (Lp + 1)))
     (.var 0))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv kapQ
-      simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+      simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
 
 /-- **The bottom edge is bounded** by `2·H·(64/L)·M·|x₂ − x₁|` when `|F| ≥ 1/(c+1)` and `(L/64)‖F′/F‖ ≤ M` along
 it and `|h| ≤ H` on the rectangle. -/

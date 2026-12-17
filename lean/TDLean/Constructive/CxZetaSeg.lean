@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxZetaCert
 import TDLean.Constructive.CxZSign
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -379,13 +380,13 @@ theorem split_yx (X Y : Cx) : Eqv X (Y + (X + -Y)) :=
 theorem one_step_id (ρ δ : Q) : Q.Eqv δ (mq 1 * δ * qpw ρ 0) := by
   show Q.Eqv δ (mq 1 * δ * 1)
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem qpw_step_id (ρ δ : Q) (k : Nat) :
     Q.Eqv (qpw ρ (k + 1) * δ + mq (k + 1) * δ * qpw ρ k * ρ) (mq (k + 2) * δ * qpw ρ (k + 1)) := by
   show Q.Eqv (qpw ρ k * ρ * δ + mq (k + 1) * δ * qpw ρ k * ρ) (mq (k + 2) * δ * (qpw ρ k * ρ))
   generalize qpw ρ k = P
-  unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring
 
 /-- **`‖a^{k+1} − b^{k+1}‖ ≤ (k+1) δ ρᵏ`** for `‖a‖, ‖b‖ ≤ ρ`, `‖a − b‖ ≤ δ`. -/
 theorem norm_pow_sub {a b : Cx} {ρ δ : Q} (ha : R.Le (norm a) (R.ofQ ρ)) (hb : R.Le (norm b) (R.ofQ ρ))

@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.Taylor
 import TDLean.Constructive.PiFacts
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -26,7 +27,7 @@ macro "qrng" : tactic =>
   `(tactic| first
     | (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
         Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring)
+        show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
     | (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
         Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl]))
@@ -65,7 +66,7 @@ theorem R.cmp_steps2 {F F' G G' : R → R} {M : Nat} {ωF ωG : Nat → Nat}
         (.mul (.const (invSucc k + invSucc k)) (.var 1)))) (e2 := .const 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, ofInt, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   | i + 1, hi => by
     have hp := R.mvPt_bound hx hy (N := mvN M (fun j => ωF j + ωG j) k) (i := i) (by omega)
     have hpx := R.mvPt_ge hxy (mvN M (fun j => ωF j + ωG j) k) i
@@ -105,7 +106,7 @@ theorem R.cmp_steps2 {F F' G G' : R → R} {M : Nat} {ωF ωG : Nat → Nat}
         (e2 := .add (.add (.var 0) (.neg (.var 2))) (.mul (.const (ofInt ((i + 1 : Nat) : Int)))
           (.mul (.const (invSucc k + invSucc k)) (.var 3)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
-          mul_den, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+          mul_den, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
     exact R.le_of_eqv_of_le (R.abs_respects eF) (R.le_trans (R.abs_add_le _ _)
       (R.le_trans (R.add_le_add DF (R.le_trans (R.abs_add_le _ _) (R.add_le_add hb P)))
         (R.le_of_le_of_eqv (R.add_le_add (R.le_refl _) (R.add_le_add hg (R.le_refl _))) col)))
@@ -140,7 +141,7 @@ theorem R.mean_value_cmp2 {F F' G G' : R → R} {M : Nat} {ωF ωG : Nat → Nat
             (Q.eqv_refl _))))) ?_
         generalize Q.abs (v 1 + -v 0) = A
         unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
-          Int.natCast_mul]; push_cast; ring
+          Int.natCast_mul]; first | iring | (push_cast; iring)
     have e3 : R.Le (R.ofQ (invSucc k + invSucc k) * R.abs (y + -x))
         (R.ofQ (ofInt ((4 * M : Nat) : Int) * invSucc k)) :=
       R.le_trans (R.mul_le_mul_ofQ (add_nonneg (invSucc_nonneg _) (invSucc_nonneg _))
@@ -148,7 +149,7 @@ theorem R.mean_value_cmp2 {F F' G G' : R → R} {M : Nat} {ωF ωG : Nat → Nat
           (e1 := .mul (.const (invSucc k + invSucc k)) (.const (mq (2 * M))))
           (e2 := .const (ofInt ((4 * M : Nat) : Int) * invSucc k)) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq,
-            ofInt, invSucc, Int.natCast_mul]; push_cast; ring))
+            ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)))
     exact R.le_of_eqv_of_le (R.eqv_symm eF) (R.le_trans S (R.le_of_eqv_of_le eG
       (R.add_le_add (R.le_refl _) e3)))
 

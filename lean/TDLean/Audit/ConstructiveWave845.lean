@@ -10,7 +10,7 @@ import TDLean.Constructive.CxZPoly
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.Cx.zpc' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.zpc' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.zpc
 
@@ -94,7 +94,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.zpc_zero
 
-/-- info: 'TDLean.Constructive.Cx.ofR_resp' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ofR_resp' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ofR_resp
 

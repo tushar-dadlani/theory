@@ -91,7 +91,7 @@ import TDLean.Constructive.CxKnSel
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pcode_inj
 
-/-- info: 'TDLean.Constructive.Cx.qle_R' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.qle_R' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qle_R
 

@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxKnData
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -118,7 +119,7 @@ theorem kn_A1 : R.Le (R.ofQ (invSucc (kEll n)) * normSq (pcoef p 0))
     refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc (kEll n)))
       (e2 := .mul (.const (invSucc 1)) (.const (invSucc ((kGm (kDd n) + 1) ^ (n * (kS n + 1)))))) fun v => by
         simp only [RE.ev]; unfold kEll; generalize (kGm (kDd n) + 1) ^ (n * (kS n + 1)) = N
-        unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring))
+        unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)))
       (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) (R.le_trans (invSucc_le_gpow _ _) (R.le_of_eqv (pw_ofQ _ _))))
   refine R.le_trans (R.mul_le_mul_nonneg (R.le_trans hL f) (normSq_nonneg _)) (R.le_of_eqv ?_)
   exact R.eqv_trans (R.mul_comm _ _) (R.eqv_symm (kA_eq hb0 _ _))

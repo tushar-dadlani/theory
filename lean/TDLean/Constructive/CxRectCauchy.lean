@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRectInt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -31,7 +32,7 @@ theorem Q.mid_gt {a b : Q} (h : Q.Lt a b) : Q.Lt a (Q.mid a b) := by
   unfold Q.mid; unfold Q.Lt at *
   simp only [add_num, add_den, mul_num, mul_den, invSucc, Int.natCast_mul] at *
   push_cast at *
-  ring_nf at h2 ⊢
+  iring_nf at h2 ⊢
   omega
 
 theorem Q.mid_lt {a b : Q} (h : Q.Lt a b) : Q.Lt (Q.mid a b) b := by
@@ -39,7 +40,7 @@ theorem Q.mid_lt {a b : Q} (h : Q.Lt a b) : Q.Lt (Q.mid a b) b := by
   unfold Q.mid; unfold Q.Lt at *
   simp only [add_num, add_den, mul_num, mul_den, invSucc, Int.natCast_mul] at *
   push_cast at *
-  ring_nf at h2 ⊢
+  iring_nf at h2 ⊢
   omega
 
 theorem Q.abs_le_between {a b q : Q} {M : Nat} (ha : Q.Le (Q.abs a) (mq M))
@@ -141,7 +142,7 @@ theorem sz_nonneg (r : Rct) : Q.Le 0 r.sz :=
     (e2 := .add (.add (.const r.x1) (.neg (.const r.x1))) (.add (.const r.y1) (.neg (.const r.y1))))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring))
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring))
     (R.le_trans (R.add_le_add (R.add_le_add (R.ofQ_le (Q.le_of_lt r.hx)) (R.le_refl _))
       (R.add_le_add (R.ofQ_le (Q.le_of_lt r.hy)) (R.le_refl _))) (R.le_of_eqv (RE.eqv []
         (e1 := .add (.add (.const r.x2) (.neg (.const r.x1))) (.add (.const r.y2)
@@ -189,24 +190,24 @@ end
 
 theorem half_lo (a b : Q) : Q.Eqv (Q.mid a b + -a) ((b + -a) * invSucc 1) := by
   unfold Q.mid Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
-    Int.natCast_mul]; push_cast; ring
+    Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem half_hi (a b : Q) : Q.Eqv (b + -Q.mid a b) ((b + -a) * invSucc 1) := by
   unfold Q.mid Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
-    Int.natCast_mul]; push_cast; ring
+    Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem half_sum {u v X Y : Q} (hu : Q.Eqv u (X * invSucc 1)) (hv : Q.Eqv v (Y * invSucc 1)) :
     Q.Eqv (u + v) ((X + Y) * invSucc 1) :=
   Q.eqv_trans (Q.add_respects hu hv) (by
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc, Int.natCast_mul]
-    push_cast; ring)
+    first | iring | (push_cast; iring))
 
 theorem sz_half_step {s : Q} {n K : Nat} (hs : Q.Le s (mq (2 ^ (n + 1)) * invSucc K))
     (h0 : Q.Le 0 s) {s' : Q} (h' : Q.Eqv s' (s * invSucc 1)) : Q.Le s' (mq (2 ^ n) * invSucc K) :=
   Q.le_of_eqv_of_le (Q.eqv_symm h') (Q.le_of_le_of_eqv
     (Q.mul_le_mul h0 hs (invSucc_nonneg 1) (Q.le_refl _))
     (by unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-        push_cast; ring))
+        first | iring | (push_cast; iring)))
 
 theorem piece_bd {X : R} {k : Nat} {s s' : Q} (h' : Q.Eqv s' (s * invSucc 1))
     (b : R.Le X (R.ofQ (mq 4 * (invSucc k * s') * s'))) :
@@ -280,7 +281,7 @@ theorem quad_bound {k : Nat} (n : Nat) : ∀ (r : Rct) (sub : ∀ z, r.In z → 
         (.const (mq 4 * (invSucc k * (S * invSucc 1)) * (S * invSucc 1)))))
       (e2 := .const (mq 4 * (invSucc k * S) * S)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq,
-          ofInt, invSucc, Int.natCast_mul]; push_cast; ring)
+          ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring))
 
 theorem sz_le (r : Rct) {M : Nat} (hM : r.Bd M) : Q.Le r.sz (mq (4 * M)) := by
   have hn : ∀ q : Q, R.Le (-R.ofQ q) (R.ofQ (Q.abs q)) := fun q =>
@@ -301,7 +302,7 @@ theorem pow_big (M K : Nat) : Q.Le (mq (4 * M)) (mq (2 ^ (4 * M * (K + 1))) * in
     Int.ofNat_le.2 (Nat.le_of_lt h)
   unfold Q.Le; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
   push_cast at h' ⊢
-  ring_nf at h' ⊢
+  iring_nf at h' ⊢
   omega
 
 theorem neg0_alg (A : Cx) : Eqv (A + -ofR (R.ofQ 0)) A :=
@@ -327,7 +328,7 @@ theorem rect_cauchy (r : Rct) (sub : ∀ z, r.In z → r0.In z) (hM : r.Bd M) :
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
           invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; push_cast; ring))))
+          show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))))
 
 end
 

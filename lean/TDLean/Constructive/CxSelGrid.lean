@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSelWire
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -42,7 +43,7 @@ theorem g_iota : Q.Eqv (sgδ hd w * mq ((hd + 1) * w)) 1 := by
   unfold sgδ Q.Eqv invSucc mq ofInt
   simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
   have e : (hd + 1) * w - 1 + 1 = (hd + 1) * w := by omega
-  rw [e]; push_cast; ring
+  rw [e]; push_cast; iring
 
 include hw in
 /-- **The window**: `1/(h_d+1) = (m′+1)δ`. -/
@@ -51,7 +52,7 @@ theorem g_hq : Q.Eqv (invSucc hd) (mq (sgm w + 1) * sgδ hd w) := by
   have e1 : sgm w + 1 = w := by unfold sgm; omega
   have e : (hd + 1) * w - 1 + 1 = (hd + 1) * w := by omega
   unfold sgδ Q.Eqv invSucc mq ofInt; rw [e1]
-  simp only [mul_num, mul_den]; rw [e]; push_cast; ring
+  simp only [mul_num, mul_den]; rw [e]; push_cast; iring
 
 include hw hΛ in
 /-- **The range**: `(L+1)δ = Λ`. -/
@@ -61,12 +62,12 @@ theorem g_len : Q.Eqv (mq (sgL hd Λ w + 1) * sgδ hd w) (mq Λ) := by
   have e1 : sgL hd Λ w + 1 = Λ * (hd + 1) * w := by unfold sgL; omega
   have e : (hd + 1) * w - 1 + 1 = (hd + 1) * w := by omega
   unfold sgδ Q.Eqv invSucc mq ofInt; rw [e1]
-  simp only [mul_num, mul_den]; rw [e]; push_cast; ring
+  simp only [mul_num, mul_den]; rw [e]; push_cast; iring
 
 include hw in
 theorem g_tm (Tl : Nat) : Q.Eqv (tgc (sgT0 Tl hd w) (sgδ hd w) (sgJ hd Λ w) (sgm w)) (mq (Tl + 1)) := by
   rw [tgc_eq _ _ (show sgm w ≤ sgJ hd Λ w by unfold sgJ; omega)]
-  unfold sgT0; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold sgT0; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 include hw hΛ in
 theorem g_tend (Tl : Nat) :
@@ -75,7 +76,7 @@ theorem g_tend (Tl : Nat) :
   have hl := g_len (hd := hd) hw hΛ
   have e : Q.Eqv (sgT0 Tl hd w + mq (sgm w + sgL hd Λ w + 1) * sgδ hd w)
       (mq (Tl + 1) + mq (sgL hd Λ w + 1) * sgδ hd w) := by
-    unfold sgT0; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+    unfold sgT0; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
   exact Q.eqv_trans e (Q.add_respects (Q.eqv_refl _) hl)
 
 theorem mq_inv_le_one {a b : Nat} (h : a ≤ b + 1) : Q.Le (mq a * invSucc b) 1 := by
@@ -110,12 +111,12 @@ theorem g_top (Tl : Nat) (j : Nat) : Q.Le (tgc (sgT0 Tl hd w) (sgδ hd w) (sgJ h
   have hm := g_mδ (hd := hd) hw
   have e : Q.Eqv (sgT0 Tl hd w + mq (sgJ hd Λ w) * sgδ hd w)
       (mq (Tl + 1) + mq (sgL hd Λ w + 1) * sgδ hd w + mq (sgm w) * sgδ hd w) := by
-    unfold sgT0 sgJ; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+    unfold sgT0 sgJ; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
   exact Q.le_trans h1 (Q.le_trans (Q.le_of_eqv e) (Q.add_le_add (Q.add_le_add (Q.le_refl _) (Q.le_of_eqv hl)) hm))
 
 include hw in
 theorem g_Lm : sgm w + sgL hd Λ w + 1 ≤ w * (1 + Λ * (hd + 1)) := by
-  have e : w * (1 + Λ * (hd + 1)) = w + Λ * (hd + 1) * w := by ring
+  have e : w * (1 + Λ * (hd + 1)) = w + Λ * (hd + 1) * w := by iring
   rw [e]; unfold sgm sgL; omega
 
 include hw in
@@ -128,9 +129,9 @@ theorem g_m2 : Q.Le (mq (sgm w + 2) * sgδ hd w) (mq 2 * invSucc hd) := by
   simp only [mul_num, mul_den]; rw [e]; push_cast
   have : (w : Int) + 1 ≤ 2 * w := by omega
   have hh : (0 : Int) ≤ (hd : Int) + 1 := by omega
-  calc ((w : Int) + 1) * 1 * (1 * ((hd : Int) + 1)) = ((w : Int) + 1) * ((hd : Int) + 1) := by ring
+  calc ((w : Int) + 1) * 1 * (1 * ((hd : Int) + 1)) = ((w : Int) + 1) * ((hd : Int) + 1) := by iring
     _ ≤ (2 * w) * ((hd : Int) + 1) := Int.mul_le_mul_of_nonneg_right this hh
-    _ = 2 * (1 * (((hd : Int) + 1) * w)) := by ring
+    _ = 2 * (1 * (((hd : Int) + 1) * w)) := by iring
 
 include hw hΛ in
 /-- **`(m′+L+1)δ ≤ Λ + 1`.** -/
@@ -138,7 +139,7 @@ theorem g_Kδ : Q.Le (mq (sgm w + sgL hd Λ w + 1) * sgδ hd w) (mq Λ + 1) := b
   have hl := g_len (hd := hd) hw hΛ
   have hm := g_mδ (hd := hd) hw
   have e : Q.Eqv (mq (sgm w + sgL hd Λ w + 1) * sgδ hd w) (mq (sgL hd Λ w + 1) * sgδ hd w + mq (sgm w) * sgδ hd w) := by
-    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
   exact Q.le_trans (Q.le_of_eqv e) (Q.add_le_add (Q.le_of_eqv hl) hm)
 
 /-- The decision mesh: twice the sum of the moduli over the windows. -/
@@ -159,7 +160,7 @@ theorem g_mesh (Tl : Nat) (f : Nat → Nat) :
       show Q.Eqv (tgc (sgT0 Tl hd w) (sgδ hd w) (sgJ hd Λ w) (k + sgm w + 1) +
         -tgc (sgT0 Tl hd w) (sgδ hd w) (sgJ hd Λ w) k) (invSucc hd)
       refine Q.eqv_trans (Q.add_respects hs (Q.eqv_refl _)) ?_
-      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
     refine Q.le_trans (Q.le_of_eqv (Q.eqv_trans (Q.abs_of_nonneg (Q.le_trans (invSucc_nonneg hd) (Q.le_of_eqv (Q.eqv_symm e)))) e)) ?_
     unfold Q.Le invSucc mq ofInt; simp only; push_cast; omega
   refine step_small hab ?_

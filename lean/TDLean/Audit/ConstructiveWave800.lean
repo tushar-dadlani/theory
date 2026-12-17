@@ -10,7 +10,7 @@ import TDLean.Constructive.CxMonoQ
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.Cx.qpt' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.qpt' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qpt
 
@@ -46,7 +46,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.mqK
 
-/-- info: 'TDLean.Constructive.Cx.mqw' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.mqw' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.mqw
 

@@ -888,12 +888,12 @@ open TDLean.Millennium.BSD.RVZ in
 #print axioms intI_esum
 
 open TDLean.Millennium.BSD.RVZ in
-/-- info: 'TDLean.Millennium.BSD.RVZ.rvsum_congr' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Millennium.BSD.RVZ.rvsum_congr' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms rvsum_congr
 
 open TDLean.Millennium.BSD.RVZ in
-/-- info: 'TDLean.Millennium.BSD.RVZ.rvsum_le' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Millennium.BSD.RVZ.rvsum_le' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms rvsum_le
 
@@ -1053,7 +1053,7 @@ open TDLean.Millennium.BSD.RVZ in
 #print axioms rv_g_bd
 
 open TDLean.Millennium.BSD.RVZ in
-/-- info: 'TDLean.Millennium.BSD.RVZ.rvsum_re' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Millennium.BSD.RVZ.rvsum_re' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms rvsum_re
 

@@ -17,6 +17,7 @@
 -/
 import TDLean.Constructive.CxLamModel
 import TDLean.Constructive.CxXiPoly
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -164,7 +165,7 @@ theorem re_rot_low {p q : Q} (hpq : Q.Le (Q.abs p + Q.abs q) 1) {z : Cx} {c : CQ
   have hn : R.Le (norm (cq p q * (z + -cqc c))) (R.ofQ X) :=
     R.le_trans (normMulB (norm_cq p q) hX) (R.ofQ_le (Q.le_trans
       (Q.mul_le_mul (Q.add_nonneg (Q.abs_nonneg _) (Q.abs_nonneg _)) hpq hX0 (Q.le_refl X))
-      (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))))
+      (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))))
   have hre : R.Le (-R.ofQ X) (cq p q * (z + -cqc c)).re := by
     have h1 : R.Le (R.abs (cq p q * (z + -cqc c)).re) (R.ofQ X) := R.le_trans (abs_re_le _) hn
     generalize (cq p q * (z + -cqc c)).re = y at h1 ⊢

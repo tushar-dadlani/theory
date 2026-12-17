@@ -20,6 +20,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWindNonneg
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -156,7 +157,7 @@ theorem invSucc_double_mq (m : Nat) : Q.Le (invSucc (2 * m + 1) + invSucc (2 * m
   Q.le_trans (Q.le_of_eqv (invSucc_double m)) (Q.le_trans (invSucc_le_one m) (Q.le_of_eqv one_mq))
 
 theorem mq_addQ (a b : Nat) : Q.Eqv (mq a + mq b) (mq (a + b)) := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
 
 theorem nmul_mq {u v : Cx} {a b : Nat} (hu : R.Le (norm u) (R.ofQ (mq a))) (hv : R.Le (norm v) (R.ofQ (mq b))) :
     R.Le (norm (u * v)) (R.ofQ (mq (a * b))) :=
@@ -305,7 +306,7 @@ theorem qK_lip {u u' : Cx} (hu : DH z0 m u) (hu' : DH z0 m u') {s : Cx} (hs : DH
   refine R.le_of_le_of_eqv (R.mul_le_mul_left' (norm_nonneg _) (int01_bound uS fun t _ => ?_)) (R.mul_comm _ _)
   have h1 := nmul_mq (nmul_mq (nmul_mq (nmul_mq (hB _ (circ_mem z0 m t)) (civ_norm hu t)) (civ_norm hu' t))
     (norm_dpath_le (abs_rho_le m) t)) (civ_norm hs t)
-  exact R.le_trans h1 (R.ofQ_le (Q.le_of_eqv (by unfold BqD BqQ Bq0 cvB mq ofInt; simp only [Q.Eqv, mul_num, mul_den]; push_cast; ring)))
+  exact R.le_trans h1 (R.ofQ_le (Q.le_of_eqv (by unfold BqD BqQ Bq0 cvB mq ofInt; simp only [Q.Eqv, mul_num, mul_den]; push_cast; iring)))
 
 /-- **`K'` is Lipschitz**: `‖K'(u') − K'(u)‖ ≤ 2·2 B_D (2m+2)·2 ‖u' − u‖`. -/
 theorem qKq'_lip {u u' : Cx} (hu : DH z0 m u) (hu' : DH z0 m u') {s : Cx} (hs : DH z0 m s) :
@@ -338,7 +339,7 @@ theorem qKq'_lip {u u' : Cx} (hu : DH z0 m u) (hu' : DH z0 m u') {s : Cx} (hs : 
       (eqv_refl _))) (qm2_alg _ _ _ _ _ _))
   refine R.le_trans (R.le_of_eqv (norm_respects e)) (R.le_trans (norm_mul_le _ _) ?_)
   refine R.le_of_le_of_eqv (R.mul_le_mul_left' (norm_nonneg _) (int01_bound uS fun t _ => ?_)) (R.mul_comm _ _)
-  exact R.le_trans (bS t) (R.ofQ_le (Q.le_of_eqv (by unfold BqD BqQ Bq0 cvB mq ofInt; simp only [Q.Eqv, mul_num, mul_den, add_num, add_den]; push_cast; ring)))
+  exact R.le_trans (bS t) (R.ofQ_le (Q.le_of_eqv (by unfold BqD BqQ Bq0 cvB mq ofInt; simp only [Q.Eqv, mul_num, mul_den, add_num, add_den]; push_cast; iring)))
 
 /-- **`K` has the derivative `K'`** on the quarter disc, with the modulus `k ↦ 2 B_D (2m+2)(k+1)`. -/
 theorem qK_der {s : Cx} (hs : DH z0 m s) :
@@ -640,7 +641,7 @@ theorem icLi2_norm : R.Le (norm (ic2pi * (LiW L' * LiW L'))) (R.ofQ (mq 2)) :=
     (R.le_trans (norm_LiW_le L') (R.ofQ_le (Q.le_of_eqv one_mq))))) (R.le_refl _)
 
 theorem two_invSucc (k : Nat) : Q.Eqv (mq 2 * invSucc (2 * k + 1)) (invSucc k) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- `2 · (ε X) ≤ invSucc k · X` for `ε = 1/(2k+2)`, `X ≥ 0`. -/
 theorem two_halfW_le {X : R} (hX : R.Le (R.ofQ 0) X) (k : Nat) :
@@ -835,7 +836,7 @@ theorem deriv_unique_rect {r : Rct} {M : Nat} (hM : r.Bd M) {F F1 F2 : Cx → Cx
   have hc1 : r.In ⟨R.ofQ r.x1, R.ofQ r.y1⟩ :=
     ⟨⟨R.le_refl _, R.ofQ_le (Q.le_of_lt r.hx)⟩, ⟨R.le_refl _, R.ofQ_le (Q.le_of_lt r.hy)⟩⟩
   have e2 : R.Eqv (R.ofQ r.x1 + R.ofQ (r.x2 + -r.x1)) (R.ofQ r.x2) :=
-    R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+    R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
   have hc2 : r.In (⟨R.ofQ r.x1, R.ofQ r.y1⟩ + ofR (R.ofQ (r.x2 + -r.x1))) :=
     ⟨⟨R.le_trans (R.le_of_eqv (R.eqv_symm (R.add_zero0 _))) (R.add_le_add (R.le_refl _) (R.ofQ_le (Q.le_of_lt hq))),
       R.le_of_eqv e2⟩, ⟨R.le_of_eqv (R.eqv_symm (R.add_zero0 _)), R.le_of_eqv_of_le (R.add_zero0 _) (R.ofQ_le (Q.le_of_lt r.hy))⟩⟩
@@ -897,7 +898,7 @@ theorem deriv_unique_rect {r : Rct} {M : Nat} (hM : r.Bd M) {F F1 F2 : Cx → Cx
         (R.mul_respects (R.eqv_refl _) (ofQ_mulW _ _))))
   have fin := R.le_cancelW (c := (r.x2 + -r.x1).den - 1) (R.le_refl _) hden
   refine R.le_trans fin (R.le_of_eqv (R.eqv_trans (R.eqv_symm (zero_addW _)) (R.add_respects (R.eqv_refl _) (R.ofQ_eqv ?_))))
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 /-! ## The derivative identity and the boundary lower bound -/
 

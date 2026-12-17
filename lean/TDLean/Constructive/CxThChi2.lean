@@ -18,6 +18,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxThChi1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -174,7 +175,7 @@ theorem twd_char (h0 : v 0 = 0)
       (eqv_trans (ee_respects (R.neg_respects (RE.eqv [] (e1 := .mul (.const (mq (i + 1)))
         (.const (mq (r + 1) * invSucc P))) (e2 := .const (mq ((i + 1) * (r + 1)) * invSucc P)) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]
-          push_cast; ring))) (eQ_neg P _))) (eqv_refl _))) ?_
+          push_cast; iring))) (eQ_neg P _))) (eqv_refl _))) ?_
     rw [Nat.mul_assoc]; exact cxyg_alg _ _ _ _
   refine eqv_trans (esum_respects' fun r _ => pt r) (eqv_trans (esum_mul_right _ _ _) (eqv_trans
     (mul_respects (eqv_trans (esum_add2 _ _ _) (add_respects (gauss_tail P v h0 _) (gauss_tail P v h0 _)))

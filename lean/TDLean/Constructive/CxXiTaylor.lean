@@ -13,6 +13,7 @@ import TDLean.Constructive.CxXiData
 import TDLean.Constructive.CxHardyZ
 import TDLean.Constructive.CxXiIVT
 import TDLean.Constructive.CxZetaLowMu
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -57,7 +58,7 @@ theorem qpw_one1 : ∀ n, Q.Eqv (qpw (mq (0 + 1)) n) 1
 theorem tb_gen (B n : Nat) : Q.Le (qpw (mq (0 + 1)) n * mq (2 * (B * 2))) (mq (4 * B)) :=
   Q.le_of_eqv (Q.eqv_trans (Q.mul_respects (qpw_one1 n) (Q.eqv_refl _)) (by
     unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring))
+      show (1 : Q).den = 1 from rfl]; push_cast; iring))
 
 theorem xTc_bd (T0 : Nat) (z0 : Cx) (h0 : Ball T0 z0) (n : Nat) :
     R.Le (norm (xTc T0 z0 h0 n)) (R.ofQ (mq (4 * XB (T0 + 4)))) := by
@@ -85,7 +86,7 @@ theorem cR_le (B N : Nat) : Q.Le (cR 0 B N + cR 0 B N) (mq (128 * B) * invSucc N
   unfold cR
   generalize qpw (invSucc 1) N = p at h
   refine Q.le_trans (Q.le_of_eqv (show Q.Eqv _ (mq (128 * B) * p) by
-    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))
+    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring))
     (Q.mul_le_mul_left' (ofInt_nonneg _) h)
 
 /-! ## `|ξ|` at `s = 3 + it` -/
@@ -117,7 +118,7 @@ theorem re_sq_le (z : Cx) : R.Le (z.re * z.re) (normSq z) :=
 def kprod (a b : Nat) : Nat := a * b + a + b
 
 theorem inv_mul_eqv (a b : Nat) : Q.Eqv (invSucc a * invSucc b) (invSucc (kprod a b)) := by
-  unfold Q.Eqv invSucc kprod; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc kprod; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- The lower-bound constant at `s = 3 + it`, `|t| ≤ T`. -/
 def KRt (T : Nat) : Nat :=
@@ -125,7 +126,7 @@ def KRt (T : Nat) : Nat :=
 
 theorem one_mul_q (x : Q) : Q.Eqv (1 * x) x := by
   unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 theorem KRt_eqv (T : Nat) : Q.Eqv (invSucc (KRt T))
     (1 * ((invSucc (E1 ^ (8 * 2) - 1) * invSucc (KG 0 (T + 2))) * (invSucc (zK 1) * invSucc (zK 1) * invSucc 1))) := by
@@ -165,7 +166,7 @@ theorem normSq_half_low {z : Cx} {c : Nat} (h : R.Le (R.ofQ (invSucc c)) (norm z
       (e2 := .mul (.const (invSucc 1)) (.const (invSucc c * invSucc c))) fun _ => Q.mul_comm _ _
   · exact RE.eqv [normSq z] (e1 := .mul (.const (invSucc 1)) (.mul (.const (mq 2)) (.var 0))) (e2 := .var 0)
       fun v => by simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv mq ofInt invSucc
-                  simp only [mul_num, mul_den]; push_cast; ring
+                  simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **`|ξ(s)|² ≥ 1/(KRt T + 1)` at `s = 3 + it`, `|t| ≤ T`.** -/
 theorem xi_right_low {T : Nat} {t : R} (ht : R.Le (R.abs t) (R.ofQ (mq T))) :

@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNearInt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -103,11 +104,11 @@ theorem phiQ_nonpos {c : Nat} {ρ : Q} (hρ : Q.Le (invSucc c) ρ) (hρ1 : Q.Le 
 /-! ## The two endpoint integrals -/
 
 theorem q_le_sub_bd {a b q ρ : Q} (hq : Q.Le a q) (hρ1 : Q.Le ρ 1) : Q.Le (b + -(q + -ρ)) (b + -a + 1) :=
-  Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+  Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
     (Q.add_le_add (Q.add_le_add (Q.le_refl b) (Q.neg_le_neg' hq)) hρ1)
 
 theorem q_le_sub_bd' {a b q ρ : Q} (hq : Q.Le q b) (hρ1 : Q.Le ρ 1) : Q.Le (q + ρ + -a) (b + -a + 1) :=
-  Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+  Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
     (Q.add_le_add (Q.add_le_add hq (Q.le_refl _)) hρ1)
 
 set_option maxHeartbeats 1000000 in
@@ -120,7 +121,7 @@ theorem int_abs_rgt {c M N : Nat} (hN : 1 ≤ N) {a b ρ : Q} {ω : Nat → Nat}
   have hp := q_shift_bd (s := -ρ) ha (q_abs_le_one (Q.neg_le_neg' hρ1)
     (Q.le_trans (Q.neg_le_neg' hρ0) (by decide)))
   have hUR := R.ucOn_logC_comp (K := fun x => x + -R.ofQ (a + -ρ)) c M (2 * M + 1) (lip_subR _) (fun x hx => sub_bd hx hp)
-  have eap : Q.Eqv (a + -(a + -ρ)) ρ := by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  have eap : Q.Eqv (a + -(a + -ρ)) ρ := by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   have hap : Q.Le (invSucc c) (a + -(a + -ρ)) := Q.le_trans hρ (Q.le_of_eqv (Q.eqv_symm eap))
   have e : ∀ t : Q, Q.Le a t → Q.Le t b → R.Eqv (lnR c (a + -ρ) (R.ofQ t)) (lnAbs c a ρ (R.ofQ t)) := fun t h1 _ => by
     have h0 : R.Le (R.ofQ 0) (R.ofQ t + -R.ofQ a) := R.le_of_le_of_eqv (R.ofQ_le (Q.sub_nonneg' h1))
@@ -153,7 +154,7 @@ theorem int_abs_lft {c M N : Nat} (hN : 1 ≤ N) {a b ρ : Q} {ω : Nat → Nat}
   have hρ0 : Q.Le 0 ρ := Q.le_trans (invSucc_nonneg c) hρ
   have hp := q_shift_bd (s := ρ) hb (q_abs_le_one (Q.le_trans (by decide) hρ0) hρ1)
   have hUL := R.ucOn_logC_comp (K := fun x => R.ofQ (b + ρ) + -x) c M (2 * M + 1) (lip_subL _) (fun x hx => sub_bd' hx hp)
-  have ebp : Q.Eqv (b + ρ + -b) ρ := by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  have ebp : Q.Eqv (b + ρ + -b) ρ := by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   have hbp : Q.Le (invSucc c) (b + ρ + -b) := Q.le_trans hρ (Q.le_of_eqv (Q.eqv_symm ebp))
   have e : ∀ t : Q, Q.Le a t → Q.Le t b → R.Eqv (lnL c (b + ρ) (R.ofQ t)) (lnAbs c b ρ (R.ofQ t)) := fun t _ h2 => by
     have h0 : R.Le (R.ofQ 0) (R.ofQ b + -R.ofQ t) := R.le_of_le_of_eqv (R.ofQ_le (Q.sub_nonneg' h2))
@@ -219,7 +220,7 @@ theorem int_lnAbs_sharp {c M N : Nat} (hN : 1 ≤ N) {q ρ a b t : Q} {ω : Nat 
     have hr := int_abs_rgt hN hUa hab ha hb hρ hρ1 (Q.le_trans (q_le_sub_bd (Q.le_refl a) hρ1) hL)
     refine R.le_trans ?_ (R.le_trans hr hmono)
     have k := phi2_tan (hs1 hab) hρ ht (S := b + -a + (ρ + ρ))
-      (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)
+      (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring)
     refine R.le_trans k ?_
     exact R.le_trans (R.add_le_add (R.le_refl _) (phiQ_nonpos hρ hρ1)) (R.le_of_eqv (RE.eqv [phiQ c (b + -a + ρ)]
       (e1 := .add (.var 0) (.const 0)) (e2 := .var 0) fun v => by qringc))
@@ -241,7 +242,7 @@ theorem int_lnAbs_sharp {c M N : Nat} (hN : 1 ≤ N) {q ρ a b t : Q} {ω : Nat 
     have hl := int_abs_lft hN hUb hab ha hb hρ hρ1 (Q.le_trans (q_le_sub_bd' (Q.le_refl b) hρ1) hL)
     refine R.le_trans ?_ (R.le_trans hl hmono)
     have k := phi2_tan (hs1 hab) hρ ht (S := b + -a + (ρ + ρ))
-      (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)
+      (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring)
     refine R.le_trans k ?_
     exact R.le_trans (R.add_le_add (R.le_refl _) (phiQ_nonpos hρ hρ1)) (R.le_of_eqv (RE.eqv [phiQ c (b + -a + ρ)]
       (e1 := .add (.var 0) (.const 0)) (e2 := .var 0) fun v => by qringc))
@@ -253,7 +254,7 @@ theorem int_lnAbs_sharp {c M N : Nat} (hN : 1 ≤ N) {q ρ a b t : Q} {ω : Nat 
   have hr := int_abs_rgt hN hU (Q.le_of_lt hm2) hq hb hρ hρ1 (Q.le_trans (q_le_sub_bd (Q.le_of_lt hm1) hρ1) hL)
   refine R.le_trans ?_ (R.add_le_add hl hr)
   exact phi2_tan (hs1 (Q.le_of_lt hm1)) (hs1 (Q.le_of_lt hm2)) ht
-    (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)
+    (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring)
 
 end Cx
 

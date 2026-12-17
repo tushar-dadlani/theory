@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPhiPole
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -176,7 +177,7 @@ theorem int01_bound {g : R → Cx} {ω : Nat → Nat} (hg : UC01 g ω) {B : Nat}
   have ha : Q.Eqv (Q.abs (1 - 0)) 1 := by unfold Q.Eqv; decide
   have hq : Q.Eqv (mq B * 1 + mq B * 1) (mq (2 * B)) := by
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   exact R.le_trans (R.add_le_add e1 e2) (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le (Q.le_of_eqv
     (Q.eqv_trans (Q.add_respects (Q.mul_respects (Q.eqv_refl _) ha) (Q.mul_respects (Q.eqv_refl _)
       ha)) hq))))

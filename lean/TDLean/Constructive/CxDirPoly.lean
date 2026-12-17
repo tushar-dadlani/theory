@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyThm
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -78,7 +79,7 @@ theorem phs_hasDerivRM {θ : R} {B : Nat} (hθ : R.Le (R.abs θ) (R.ofQ (mq B)))
   refine R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) h1) (R.le_of_eqv_of_le (RE.eqv [a]
     (e1 := .mul (.const (mq 2)) (.mul (.mul (.mul (.const (mq B)) (.var 0)) (.mul (.const (mq B)) (.var 0))) (.const (mq (eB B)))))
     (e2 := .mul (.mul (.const (mq (2 * (B * B * eB B)))) (.var 0)) (.var 0)) fun v => by
-      simp only [RE.ev]; generalize eB B = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)
+      simp only [RE.ev]; generalize eB B = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)
     (R.mul_le_mul_nonneg (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) hs)
       (R.le_of_eqv_of_le (RE.eqv []
         (e1 := .mul (.const (mq (2 * (B * B * eB B)))) (.const (invSucc (phsω B k))))
@@ -109,7 +110,7 @@ theorem uci_of_derivRM {G g : R → Cx} {M : Nat} {ω : Nat → Nat} (hM : 1 ≤
     (by have : (Bg + 1) * (k + 1) ≤ ω 0 + (Bg + 1) * (k + 1) := Nat.le_add_left _ _; omega)))
   exact RE.eqv [] (e1 := .mul (.add (.const (invSucc 0)) (.const (mq Bg))) (.const (invSucc (ω 0 + (Bg + 1) * (k + 1)))))
     (e2 := .const (ofInt ((Bg + 1 : Nat) : Int) * invSucc (ω 0 + (Bg + 1) * (k + 1)))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 theorem phs_resp (θ : R) (x y : R) (e : R.Eqv x y) : Eqv (phs θ x) (phs θ y) :=
   exp_respects (mul_respects (eqv_refl _) (ofR_respE e))
@@ -166,7 +167,7 @@ theorem lnat_diff (k : Nat) : ∀ d l : Nat, k + d = l →
     subst h
     refine R.le_of_eqv (R.eqv_trans (R.ofQ_eqv (show Q.Eqv (mq 0 * invSucc (k + 0)) 0 by
       unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring)) ?_)
+        show (0 : Q).den = 1 from rfl]; push_cast; iring)) ?_)
     exact RE.eqv [R.lnat k] (e1 := .const 0) (e2 := .add (.var 0) (.neg (.var 0))) fun v => by
       simp only [RE.ev]; exact Q.eqv_symm (Q.add_neg_self _)
   | d + 1, l, h => by
@@ -180,7 +181,7 @@ theorem lnat_diff (k : Nat) : ∀ d l : Nat, k + d = l →
     refine R.le_trans (R.le_of_eqv ?_) (R.le_trans (R.add_le_add ih' g') (R.le_of_eqv ?_))
     · exact RE.eqv [] (e1 := .const (mq (d + 1) * invSucc (k + d + 1)))
         (e2 := .add (.const (mq d * invSucc (k + d + 1))) (.const (invSucc (k + d + 1)))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+          simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
     · exact RE.eqv [R.lnat (k + d), R.lnat k, R.lnat (k + d + 1)]
         (e1 := .add (.add (.var 0) (.neg (.var 1))) (.add (.var 2) (.neg (.var 0))))
         (e2 := .add (.var 2) (.neg (.var 1))) fun v => by qring
@@ -292,7 +293,7 @@ theorem offdiag_bd {θ : R} {B : Nat} (hθ : R.Le (R.abs θ) (R.ofQ (mq B))) {N 
     rw [Int.one_mul] at this; rw [Int.one_mul, Int.one_mul, Int.mul_one]; exact this
   refine R.le_cancel (R.ofQ_le q1) (R.le_trans (R.mul_le_mul_nonneg hq (norm_nonneg _)) (R.le_trans i4 (R.le_of_eqv ?_)))
   refine R.eqv_trans (R.ofQ_eqv ?_) (R.eqv_symm (ofQ_mulE _ _))
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- `λ_l − λ_k ≥ (e+1)/(N+1)` for `l = k + e + 1 ≤ N`. -/
 theorem gap_lo {k e N : Nat} (h : k + e + 1 ≤ N) :

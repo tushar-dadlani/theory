@@ -18,6 +18,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRHGood
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -54,7 +55,7 @@ def Win (n : Nat) : Prop :=
         ∃ k, R.Le (R.ofQ (invSucc k)) (norm (zeta1 j S s hs hS))
 
 theorem st_q (n : Nat) : Q.Lt ((mq n + -(mq 1)) + (invSucc 3 + invSucc 3)) (mq n) := by
-  unfold Q.Lt; simp only [add_num, add_den, neg_num, neg_den]; unfold mq ofInt invSucc; push_cast; ring_nf; omega
+  unfold Q.Lt; simp only [add_num, add_den, neg_num, neg_den]; unfold mq ofInt invSucc; push_cast; iring_nf; omega
 
 /-- **RH up to `n+1` is RH up to `n` plus the window at `n`.** -/
 theorem loc_succ_iff (n : Nat) : Loc (n + 1) ↔ Loc n ∧ Win n := by

@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxStripId
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -41,7 +42,7 @@ theorem shN_succ (N : Nat) (s : Cx) : Eqv (shN (N + 1) s) (shN N s + ofR (R.ofQ 
       (e2 := .add (.add (.var 0) (.const (mq N))) (.const 1)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
         simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-        push_cast; ring,
+        push_cast; iring,
    RE.eqv [s.im] (e1 := .add (.var 0) (.const 0))
       (e2 := .add (.add (.var 0) (.const 0)) (.const 0)) fun v => by qringc⟩
 
@@ -78,7 +79,7 @@ theorem shN_one (N : Nat) (s : Cx) : Eqv (shN N (s + ofR (R.ofQ 1))) (shN (N + 1
       (e2 := .add (.var 0) (.const (mq (N + 1)))) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
         simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-        push_cast; ring,
+        push_cast; iring,
    RE.eqv [s.im] (e1 := .add (.add (.var 0) (.const 0)) (.const 0))
       (e2 := .add (.var 0) (.const 0)) fun v => by qringc⟩
 

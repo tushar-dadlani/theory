@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxFTA
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -35,7 +36,7 @@ theorem fM_ge (p : List Cx) : R.Le (normSq (peval p (ofR (R.ofQ 0)))) (R.ofQ (mq
 
 theorem fx_fK (n : Nat) : Q.Eqv (fx n * mq (fK n)) 1 := by
   unfold fx fK Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; generalize n * (kEll n + 1) = K; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; generalize n * (kEll n + 1) = K; first | iring | (push_cast; iring)
 
 theorem fs_eq (n : Nat) : R.Eqv (R.ofQ (fs n)) (R.ofQ 1 + -R.ofQ (fx n)) :=
   RE.eqv [] (e1 := .const (fs n)) (e2 := .add (.const 1) (.neg (.const (fx n)))) fun v => Q.eqv_refl _
@@ -128,9 +129,9 @@ theorem fkeep_le {X : R} {a e θ : Q} (h0 : R.Le (R.ofQ 0) (R.ofQ θ)) (hX : R.L
       (R.le_of_eqv ?_))))
   · exact RE.eqv [] (e1 := .add (.const (θ * invSucc 1)) (.mul (.const (invSucc 3)) (.const θ)))
       (e2 := .add (.add (.mul (.const (invSucc 1)) (.const θ)) (.mul (.const (invSucc 3)) (.const θ))) (.const 0))
-      fun v => by (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring)
+      fun v => by (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
   · exact RE.eqv [] (e1 := .add (.add (.mul (.const (invSucc 1)) (.const θ)) (.mul (.const (invSucc 3)) (.const θ)))
-      (.mul (.const (invSucc 3)) (.const θ))) (e2 := .const θ) fun v => by (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring)
+      (.mul (.const (invSucc 3)) (.const θ))) (e2 := .const θ) fun v => by (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
 
 /-- Moving: `a − e ≤ X`, `θ/2 ≤ a`, `e ≤ θ/4` give `e ≤ X`. -/
 theorem fmove_ge {X : R} {a e θ : Q} (hX : R.Le (R.ofQ a + -R.ofQ e) X)
@@ -139,7 +140,7 @@ theorem fmove_ge {X : R} {a e θ : Q} (hX : R.Le (R.ofQ a + -R.ofQ e) X)
   refine R.le_trans he (R.le_trans (R.le_of_eqv ?_) (R.le_trans (R.add_le_add ha (R.neg_le_neg he)) hX))
   exact RE.eqv [] (e1 := .mul (.const (invSucc 3)) (.const θ))
     (e2 := .add (.const (θ * invSucc 1)) (.neg (.mul (.const (invSucc 3)) (.const θ)))) fun v => by
-      (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring)
+      (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
 
 /-- The new value bound after a Kneser step. -/
 theorem fnew_le {Y Xc X B f : R} (hf : R.Le (R.ofQ 0) f) (hY : R.Le Y (f * Xc)) (hXc : R.Eqv Xc X) (hX : R.Le X B) :
@@ -222,7 +223,7 @@ theorem fmod_eq (p : List Cx) (n k : Nat) :
   RE.eqv [] (e1 := .mul (.const (mq (k + 1))) (.mul (.const (mq (2 * fM p))) (.const (mq (fK n)))))
     (e2 := .add (.const 0) (.mul (.const (mq (fmod p n k))) (.const (fx n)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, fx, fK, invSucc,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-- **The modulus works**: `2M K sᵐ ≤ 1/(k+1)` from `m ≥ μ k`. -/
 theorem fmod_le (p : List Cx) (n k : Nat) {m : Nat} (hm : fmod p n k ≤ m) :

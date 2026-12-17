@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXiData
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -84,12 +85,12 @@ theorem wXi_respects (m : Nat) {a b : Cx} (h : Eqv a b) : Eqv (wF Xi Xid m a) (w
 theorem q_end1 {a b c : Q} (h : Q.Eqv (a + b) c) : Q.Eqv (c - b) a := by
   simp only [Q.sub_def']; unfold Q.Eqv at *; simp only [add_num, add_den, neg_num, neg_den] at *; push_cast at *
   rw [show (c.num * (b.den : Int) + -b.num * (c.den : Int)) * (a.den : Int) =
-    c.num * ((a.den : Int) * (b.den : Int)) - b.num * (a.den : Int) * (c.den : Int) by ring, ← h]; ring
+    c.num * ((a.den : Int) * (b.den : Int)) - b.num * (a.den : Int) * (c.den : Int) by iring, ← h]; iring
 
 theorem q_end2 {a b c : Q} (h : Q.Eqv (a + b) c) : Q.Eqv (c - a) b := by
   simp only [Q.sub_def']; unfold Q.Eqv at *; simp only [add_num, add_den, neg_num, neg_den] at *; push_cast at *
   rw [show (c.num * (a.den : Int) + -a.num * (c.den : Int)) * (b.den : Int) =
-    c.num * ((a.den : Int) * (b.den : Int)) - a.num * (b.den : Int) * (c.den : Int) by ring, ← h]; ring
+    c.num * ((a.den : Int) * (b.den : Int)) - a.num * (b.den : Int) * (c.den : Int) by iring, ← h]; iring
 
 /-- `t ∈ [x₁, x₂]` gives `c − t ∈ [x₁, x₂]` when `x₁ + x₂ = c`. -/
 theorem refl_bounds {x1 x2 c : Q} {t : R} (hs : R.Eqv (R.ofQ x1 + R.ofQ x2) (R.ofQ c)) (h1 : R.Le (R.ofQ x1) t)

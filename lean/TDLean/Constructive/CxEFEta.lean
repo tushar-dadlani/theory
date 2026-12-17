@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEFSep
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -44,14 +45,14 @@ theorem marg_q (m : Nat) :
   have h0 : (0 : Int) ≤ (m : Int) * m := Int.mul_nonneg (by omega) (by omega)
   have h1 : (0 : Int) ≤ (m : Int) * m * m := Int.mul_nonneg h0 (by omega)
   have h2 : (0 : Int) ≤ (m : Int) * m * m * m := Int.mul_nonneg h1 (by omega)
-  push_cast; revert h0 h1 h2; ring_nf; intro h0 h1 h2; omega
+  push_cast; revert h0 h1 h2; iring_nf; intro h0 h1 h2; omega
 
 theorem d8_q (m : Nat) : Q.Le (invSucc (32 * m + 31) + invSucc (32 * m + 31) + invSucc (16 * m + 15))
     (invSucc (8 * m + 7)) := by
   unfold Q.Le invSucc; simp only [add_num, add_den]
   have h0 : (0 : Int) ≤ (m : Int) * m := Int.mul_nonneg (by omega) (by omega)
   have h1 : (0 : Int) ≤ (m : Int) * m * m := Int.mul_nonneg h0 (by omega)
-  push_cast; revert h0 h1; ring_nf; intro h0 h1; omega
+  push_cast; revert h0 h1; iring_nf; intro h0 h1; omega
 
 include hrB in
 /-- **`η′` is uniformly continuous on the box**, from local discs at rational readings. -/

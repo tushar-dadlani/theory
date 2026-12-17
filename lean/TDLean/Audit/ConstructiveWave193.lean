@@ -47,7 +47,7 @@ import TDLean.Constructive.CxStirCont
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.lsub0_alg
 
-/-- info: 'TDLean.Constructive.Cx.mqle' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.mqle' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.mqle
 

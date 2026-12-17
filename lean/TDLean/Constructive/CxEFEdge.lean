@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEFRefl
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -43,7 +44,7 @@ theorem HLine.cj {y : Q} {c : Nat} (h : HLine y c) {s : Cx} (him : R.Eqv s.im (-
     R.le_trans (cle (a := 1 + invSucc 15) (b := invSucc 1 + mq 4) (fun _ => rfl) (fun _ => rfl)
       (by unfold Q.Le invSucc mq ofInt; decide)) (R.add_le_add hre1 (R.le_refl _))
   have hc := h (conj s) (R.eqv_trans (R.neg_respects him) (RE.eqv [] (e1 := .neg (.neg (.const y))) (e2 := .const y)
-    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)) hre1 hre2
+    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)) hre1 hre2
     (j := j) (S := S) hs hS' a'
   exact R.le_of_le_of_eqv hc (zetaC_norm_conj hs hS a hs hS' a' hσ)
 

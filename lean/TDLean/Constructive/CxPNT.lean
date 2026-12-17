@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNewmanConv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -45,7 +46,7 @@ theorem re_int_ge {g : R → Cx} {ω : Nat → Nat} (hg : UCI g 1 ω) {lo hi : R
         (e2 := .mul (.const (invSucc 1)) (.add (.var 1) (.neg (.var 0)))) fun v => by
           simp only [RE.ev]; generalize v 0 = a; generalize v 1 = c; unfold Q.Eqv; simp only
             [add_num, add_den, mul_num, mul_den, neg_num, neg_den, invSucc, Int.natCast_mul]
-          push_cast; ring))
+          first | iring | (push_cast; iring)))
     · exact R.le_trans (R.le_of_eqv (RE.eqv [(g y).re, lo, hi]
         (e1 := .neg (.add (.var 0) (.neg (.mul (.const (invSucc 1)) (.add (.var 1) (.var 2))))))
         (e2 := .add (.mul (.const (invSucc 1)) (.add (.var 1) (.var 2))) (.neg (.var 0)))
@@ -55,7 +56,7 @@ theorem re_int_ge {g : R → Cx} {ω : Nat → Nat} (hg : UCI g 1 ω) {lo hi : R
             (e2 := .mul (.const (invSucc 1)) (.add (.var 1) (.neg (.var 0)))) fun v => by
           simp only [RE.ev]; generalize v 0 = a; generalize v 1 = c; unfold Q.Eqv; simp only
             [add_num, add_den, mul_num, mul_den, neg_num, neg_den, invSucc, Int.natCast_mul]
-          push_cast; ring)))) q_abs0 q_abs1
+          first | iring | (push_cast; iring))))) q_abs0 q_abs1
   -- `Re ∫ h = Re ∫ g − c`
   have eh : R.Eqv (intI _ uh q_abs0 q_abs1).re
       ((intI g hg q_abs0 q_abs1).re + -(R.ofQ (invSucc 1) * (lo + hi))) :=
@@ -75,7 +76,7 @@ theorem re_int_ge {g : R → Cx} {ω : Nat → Nat} (hg : UCI g 1 ω) {lo hi : R
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = c; unfold Q.Eqv; simp only
         [add_num, add_den, mul_num, mul_den, neg_num, neg_den, invSucc,
         show (Q.abs (1 - 0)).num = 1 from rfl, show (Q.abs (1 - 0)).den = 1 from rfl,
-        Int.natCast_mul]; push_cast; ring))
+        Int.natCast_mul]; first | iring | (push_cast; iring)))
     (R.le_trans (R.add_le_add (R.le_refl _) hx) (R.le_of_eqv (RE.eqv
       [(intI g hg q_abs0 q_abs1).re, R.ofQ (invSucc 1) * (lo + hi)]
       (e1 := .add (.var 1) (.add (.var 0) (.neg (.var 1)))) (e2 := .var 0) fun v => by qring)))
@@ -109,7 +110,7 @@ theorem gam_s1 (k : Nat) (τ : R) :
       simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv; simp only [add_num, add_den, mul_num,
         mul_den, neg_num, neg_den, mq, ofInt, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring,
+        show (0 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; iring,
    RE.eqv [lg k τ] (e1 := .neg (.add (.mul (.add (.const 1) (.const 1)) (.const 0))
       (.mul (.add (.const 0) (.const 0)) (.var 0))))
     (e2 := .const 0) fun v => by qringc⟩
@@ -141,7 +142,7 @@ theorem E_u2 {k : Nat} (hk : 2 ≤ k) (τ : R) :
     fun v => by
       simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv; simp only [add_num, add_den, mul_num,
         mul_den, neg_num, neg_den, mq, ofInt, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring)) R.exp_zero)
+        show (0 : Q).den = 1 from rfl, Int.natCast_mul]; first | iring | (push_cast; iring))) R.exp_zero)
 
 /-! ## Pointwise bounds of `(θ(n) − u)/u²` on a step -/
 
@@ -191,7 +192,7 @@ theorem Eu_ge {M : Nat} (hM : k + 1 + 1 ≤ M + 1) : R.Le (R.ofQ (nq M)) (Eu k �
       (e1 := .mul (.const (mq (M + 1))) (.const (mq (M + 1))))
       (e2 := .const (mq ((M + 1) * (M + 1)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-          Int.natCast_mul]; push_cast; ring))
+          Int.natCast_mul]; first | iring | (push_cast; iring)))
   refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (nq M))
     (e2 := .mul (.const (nq M)) (.const 1)) fun v => by qr2)) (R.le_trans
       (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg _)) (R.le_of_eqv (R.eqv_symm (E_u2 hk τ))))
@@ -337,7 +338,7 @@ theorem sum_ge (a : Nat) (c : R) : ∀ d, (∀ i, i < d → R.Le c (tI s1 (a + i
     refine R.le_trans (R.le_of_eqv (RE.eqv [c] (e1 := .mul (.const (mq (d + 1))) (.var 0))
       (e2 := .add (.mul (.const (mq d)) (.var 0)) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [add_num, add_den,
-          mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring))
+          mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)))
       (R.le_trans (R.add_le_add ih hd) (R.le_of_eqv (R.eqv_symm (re_step _ _ _))))
 
 /-- **`d` steps each at most `c`.** -/
@@ -352,15 +353,15 @@ theorem sum_le (a : Nat) (c : R) : ∀ d, (∀ i, i < d → R.Le (tI s1 (a + i))
       (R.le_of_eqv (RE.eqv [c] (e1 := .add (.mul (.const (mq d)) (.var 0)) (.var 0))
         (e2 := .mul (.const (mq (d + 1))) (.var 0)) fun v => by
           simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [add_num, add_den,
-            mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring)))
+            mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 /-! ## Integer arithmetic -/
 
 theorem contra_int {X K Y W : Int} (hK : 0 < K) (h : X * (K * K) ≤ (K + K) * Y)
     (hXK : X * K = 64 * W + X) (hY : Y ≤ 16 * W) (hX : 1 ≤ X) (hW : 0 ≤ W) : False := by
   have h1 : K * (X * K) ≤ K * (2 * Y) := by
-    have e1 : K * (X * K) = X * (K * K) := by ring
-    have e2 : K * (2 * Y) = (K + K) * Y := by ring
+    have e1 : K * (X * K) = X * (K * K) := by iring
+    have e2 : K * (2 * Y) = (K + K) * Y := by iring
     rw [e1, e2]; exact h
   have h2 := Int.le_of_mul_le_mul_left h1 hK
   omega
@@ -383,7 +384,7 @@ theorem sq_bound {M D L : Nat} (h : M ≤ 4 * (D * L)) :
   have h0 : (0 : Int) ≤ M := Int.natCast_nonneg M
   have h' := Int.mul_le_mul hi hi h0 (Int.le_trans h0 hi)
   have e : 4 * ((D : Int) * L) * (4 * ((D : Int) * L)) = 16 * (((D : Int) * D) * ((L : Int) * L)) := by
-    ring
+    iring
   rw [e] at h'
   exact h'
 
@@ -428,7 +429,7 @@ theorem theta_upper (D : Nat) : ∀ N, NU D ≤ N →
     exact RE.eqv [] (e1 := .add (.const (mq (N + L))) (.const (mq L)))
       (e2 := .const (mq (N + 2 * L))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt,
-          Int.natCast_mul]; push_cast; ring
+          Int.natCast_mul]; first | iring | (push_cast; iring)
   have sg := sum_ge (N - 3) _ L step
   have hcc := hc (N - 3 + L) (N - 3) (by omega) (by omega)
   have hR : R.Le (R.ofQ (mq L * (mq L * nq M')))
@@ -453,9 +454,9 @@ theorem theta_upper (D : Nat) : ∀ N, NU D ≤ N →
   refine contra_int (X := (L : Int) * L) (K := 64 * ((D + 1 : Nat) : Int) * ((D + 1 : Nat) : Int) + 1)
     (Y := ((M' : Int) + 1) * ((M' : Int) + 1))
     (W := (((D + 1 : Nat) : Int) * ((D + 1 : Nat) : Int)) * ((L : Int) * L))
-    (K_pos _) ?_ (by ring) (by rw [hM'i]; exact hY) (sq_ge1 hL1) hW
+    (K_pos _) ?_ (by iring) (by rw [hM'i]; exact hY) (sq_ge1 hL1) hW
   push_cast
-  ring_nf at hQ ⊢
+  iring_nf at hQ ⊢
   exact hQ
 
 /-- The threshold of the lower bound. -/
@@ -486,7 +487,7 @@ theorem theta_lower (D : Nat) : ∀ N, NL D ≤ N →
         (e1 := .add (.const (mq (N - 2 * L))) (.const (mq L)))
         (e2 := .const (mq (N - 2 * L + L))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt,
-            Int.natCast_mul]; push_cast; ring)) (R.ofQ_le (ofInt_le (Int.ofNat_le.2
+            Int.natCast_mul]; first | iring | (push_cast; iring))) (R.ofQ_le (ofInt_le (Int.ofNat_le.2
               (by omega))))))
   have sl := sum_le (N - L - 3) _ L step
   have hcc := hc (N - L - 3 + L) (N - L - 3) (by omega) (by omega)
@@ -520,9 +521,9 @@ theorem theta_lower (D : Nat) : ∀ N, NL D ≤ N →
   refine contra_int (X := (L : Int) * L) (K := 64 * ((D + 2 : Nat) : Int) * ((D + 2 : Nat) : Int) + 1)
     (Y := ((M' : Int) + 1) * ((M' : Int) + 1))
     (W := (((D + 2 : Nat) : Int) * ((D + 2 : Nat) : Int)) * ((L : Int) * L))
-    (K_pos _) ?_ (by ring) (by rw [hM'i]; exact hY) (sq_ge1 hL1) hW
+    (K_pos _) ?_ (by iring) (by rw [hM'i]; exact hY) (sq_ge1 hL1) hW
   push_cast
-  ring_nf at hQ ⊢
+  iring_nf at hQ ⊢
   exact hQ
 
 /-- **The prime number theorem** (Chebyshev's form, with the modulus `D`):
@@ -545,13 +546,13 @@ theorem pnt_theta (D : Nat) : ∀ N, NU (D + 1) + NL D ≤ N →
       (e1 := .add (.const (mq (N + 2 * A))) (.neg (.const (mq N))))
       (e2 := .const (mq (2 * A))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mq,
-          ofInt, Int.natCast_mul]; push_cast; ring))
+          ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)))
   · obtain ⟨B, hB⟩ : ∃ B, B + 2 * A = N := ⟨N - 2 * A, by omega⟩
     have hBe : N - 2 * A = B := by omega
     rw [hBe] at hl
     have hq : Q.Eqv (mq N + -mq B) (mq (2 * A)) := by
       rw [← hB]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; first | iring | (push_cast; iring)
     refine R.le_trans (R.le_of_eqv (RE.eqv [R.theta N]
       (e1 := .neg (.add (.var 0) (.neg (.const (mq N)))))
       (e2 := .add (.const (mq N)) (.neg (.var 0))) fun v => by qring)) (R.le_trans

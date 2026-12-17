@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEFStack
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -71,27 +72,27 @@ theorem boxG_edom (X W Y0 : Nat) :
   have h0 : (0 : Int) ≤ (W : Int) * X := Int.mul_nonneg (by omega) (by omega)
   refine ⟨R.le_trans (R.ofQ_le (by
     simp only [x0G, Q.Le, invSucc, mq, ofInt, add_num, add_den, neg_num, neg_den]; push_cast
-    revert h0; ring_nf; intro h0; omega)) re1, ?_⟩
+    revert h0; iring_nf; intro h0; omega)) re1, ?_⟩
   show R.Le (R.abs s.re + R.abs s.im) (R.ofQ (mq (2 * W + 1 + (Y0 + W))))
   exact R.le_trans (R.add_le_add (abs_btw (c := mq (2 * W + 1)) re1 re2 (by
       simp only [x0G, Q.Le, invSucc, mq, ofInt, add_num, add_den, neg_num, neg_den]; push_cast
-      revert h0; ring_nf; intro h0; omega) (by
+      revert h0; iring_nf; intro h0; omega) (by
       simp only [x0G, Q.Le, invSucc, mq, ofInt, add_num, add_den, neg_num, neg_den]; push_cast
-      revert h0; ring_nf; intro h0; omega))
+      revert h0; iring_nf; intro h0; omega))
     (abs_btw (c := mq (Y0 + W)) im1 im2 (by qfx) (by qfx))) (R.le_of_eqv (mq_addR _ _))
 
 
 theorem x0G_lo (X W : Nat) : Q.Le (-mq W) (invSucc (2 * X + 1) + -x0G X W) := by
   have h0 : (0 : Int) ≤ (W : Int) * X := Int.mul_nonneg (by omega) (by omega)
   simp only [x0G, Q.Le, invSucc, mq, ofInt, add_num, add_den, neg_num, neg_den]; push_cast
-  revert h0; ring_nf; intro h0; omega
+  revert h0; iring_nf; intro h0; omega
 
 theorem x0G_hi (X W : Nat) (hW : 1 ≤ W) : Q.Le (σc + invSucc 1 + -x0G X W) (mq W) := by
   have h0 : (0 : Int) ≤ (W : Int) * X := Int.mul_nonneg (by omega) (by omega)
   have hW' : ((1 : Nat) : Int) ≤ (W : Int) := Int.ofNat_le.2 hW
   have h1 : (X : Int) * ((1 : Nat) : Int) ≤ (X : Int) * W := Int.mul_le_mul_of_nonneg_left hW' (by omega)
   simp only [x0G, σc, Q.Le, invSucc, mq, ofInt, add_num, add_den, neg_num, neg_den]; push_cast at h1 ⊢
-  revert h0 h1; ring_nf; intro h0 h1; omega
+  revert h0 h1; iring_nf; intro h0 h1; omega
 
 /-- The margin of the tall rectangle lies in the clamp square of half-width `N + 3` around `T₀ + N + 1`. -/
 theorem fatG_box {X T0 N : Nat} {y1 y2 : Q} {hy : Q.Lt y1 y2} {μ : Q} (hμ : Q.Le μ (invSucc (2 * X + 1)))

@@ -19,6 +19,7 @@ import TDLean.Constructive.CxFELeftBd
 import TDLean.Constructive.CxFELeftT
 import TDLean.Constructive.CxKnDesc
 import TDLean.Constructive.CxLog1pSharp
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,7 +37,7 @@ theorem total_eqvC (N : Nat) (C : Q) (a b : Q) :
     Q.eqv_trans (abs_mul _ _) (Q.mul_respects (Q.eqv_refl _) (abs_invSucc N))
   refine Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) (Q.mul_respects (Q.eqv_refl _) e)) ?_
   generalize Q.abs (b - a) = A
-  unfold Q.Eqv; simp only [mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]; push_cast; iring
 
 /-- **`|∫ₚ^q f| ≤ C (q − p)`** when `|f| ≤ C` at the rational points of `[p, q]` only. -/
 theorem R.integral_abs_le_on {f : R → R} {M : Nat} {ω : Nat → Nat} {C : Q} (hC : Q.Le 0 C) (hf : R.UCOn f M ω)
@@ -63,7 +64,7 @@ theorem R.integral_abs_le_on {f : R → R} {M : Nat} {ω : Nat → Nat} {C : Q} 
       RE.eqv [I, S] (e1 := .var 0) (e2 := .add (.add (.var 0) (.neg (.var 1))) (.var 1))
         fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul]; ring
+          Int.natCast_mul]; iring
     refine R.le_of_eqv_of_le (R.abs_respects e) (R.le_trans (R.abs_add_le _ _)
       (R.le_trans (R.add_le_add sp hRS) (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le ?_))))
     have hc : Q.Le (Q.abs (q - p)) (ofInt ((ceilQ (Q.abs (q - p)) : Nat) : Int)) := Q.le_ceil _
@@ -144,7 +145,7 @@ theorem logAbsU_near {g : R → Cx} {c : Nat} {ε C : Q} {x : R}
         (RE.eqv [R.log _ pbY] (e1 := .neg (.mul (.const qhalf) (.var 0))) (e2 := .mul (.const qhalf) (.neg (.var 0)))
           fun v => by qringc)
     · exact RE.eqv [] (e1 := .mul (.const qhalf) (.const (C + C))) (e2 := .const C) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 /-! ## `ζ` near `1` on the far segment -/
 
@@ -153,7 +154,7 @@ theorem zNc_le {σ : R} {k : Nat} (h : R.Le (R.ofQ (mq (k + 2))) σ) :
     R.Le (zNc σ) (R.ofQ (mq 2 * invSucc (2 ^ k - 1))) := by
   have hk : R.Le (R.ofQ (mq k)) (σ + -R.ofQ (mq 2)) :=
     R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq k)) (e2 := .add (.const (mq (k + 2))) (.neg (.const (mq 2))))
-      fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+      fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
       (R.add_le_add h (R.le_refl _))
   have hr : R.Le (R.rpowNeg (σ + -R.ofQ (mq 2)) 1) (R.rpowNeg (R.ofQ (mq k)) 1) :=
     R.exp_mono (R.neg_le_neg (R.mul_le_mul_nonneg hk (R.lnat_nonneg 1)))
@@ -200,7 +201,7 @@ theorem abs_mq_leX {j M : Nat} {x : Q} (hj : Q.Le (mq j) x) (h : Q.Le (Q.abs x) 
   Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv Q.abs mq ofInt; simp)) (Q.le_trans hj (Q.le_trans (le_abs_self x) h))
 
 theorem two_mul_le {j : Nat} {r : Q} (h : Q.Le (mq j) r) : Q.Le (mq (2 * j)) (qr 2 0 * r) :=
-  Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv qr mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring))
+  Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv qr mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring))
     (Q.mul_le_mul_left' (qr_nonneg 2 0) h)
 
 theorem mq_lt_mq {i j : Nat} (h : i < j) : Q.Lt (mq i) (mq j) := by
@@ -291,7 +292,7 @@ theorem side_zfar_dec {hS x2 : Q} {H Bb : Nat} (hb : Q.Le s17 (qr 2 0 * x2)) (hb
       generalize qr 3 1 * Q.abs (mq 3 - mq 2) = B
       generalize invSucc 5 * Q.abs (mq 4 - mq 3) = C
       generalize invSucc 29 * Q.abs (mq 8 - mq 4) = D
-      unfold Q.Eqv; simp only [add_num, add_den]; push_cast; ring)) (R.ofQ_le (Q.le_of_eqv (Q.add_respects hK (Q.eqv_refl _))))
+      unfold Q.Eqv; simp only [add_num, add_den]; push_cast; iring)) (R.ofQ_le (Q.le_of_eqv (Q.add_respects hK (Q.eqv_refl _))))
 
 end Cx
 

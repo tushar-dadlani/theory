@@ -18,6 +18,7 @@
 import TDLean.Constructive.CxEllLinkB
 import TDLean.Constructive.CxRectCauchy
 import TDLean.Constructive.CxEllPer
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -31,7 +32,7 @@ namespace Cx
 
 theorem lnkPh_add1 (n : Int) (z : Cx) :
     Eqv (lnkPh (-(2 * n + 1)) (z + ofR (R.ofQ 1))) (-lnkPh (-(2 * n + 1)) z) := by
-  have hj : -(2 * n + 1) = 2 * (-n - 1) + 1 := by ring
+  have hj : -(2 * n + 1) = 2 * (-n - 1) + 1 := by iring
   refine eqv_trans (exp_respects (mul_respects (eqv_refl _) (mul_respects (eqv_refl _) (lnk_sc_add1 z))))
     (eqv_trans (ellPh_add _ _ _) ?_)
   rw [hj]
@@ -108,7 +109,7 @@ theorem lnkRw_per (n : Int) {k : Nat} {y : Q} (h : StripOK k y y) (u : R) :
 theorem lnk_ab_le {x y : R} {X Y : Nat} (hx : R.Le (R.abs x) (R.ofQ (mq X))) (hy : R.Le (R.abs y) (R.ofQ (mq Y))) :
     R.Le (norm (⟨x, y⟩ : Cx)) (R.ofQ (mq (X + Y))) :=
   R.le_trans (R.add_le_add hx hy) (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by
-    unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))))
+    unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))))
 
 theorem lnk_absq1 {y : Q} (h : Q.Le (Q.abs y) (mq 1)) : R.Le (R.abs (R.ofQ y)) (R.ofQ (mq 1)) :=
   R.ofQ_le h
@@ -258,7 +259,7 @@ theorem lnkPh_addI (n : Int) (z : Cx) :
 
 theorem lnk_ph_m2 (n : Int) (x : Cx) :
     Eqv (ellPh (-2) x * ellPh (-(2 * n + 1)) x) (ellPh (-(2 * (n + 1) + 1)) x) := by
-  have h : -(2 * (n + 1) + 1) = -2 + -(2 * n + 1) := by ring
+  have h : -(2 * (n + 1) + 1) = -2 + -(2 * n + 1) := by iring
   rw [h]; exact eqv_symm (ellPh_addI _ _ _)
 
 theorem lnk_addI_alg (g E2 D Ej P : Cx) :
@@ -299,7 +300,7 @@ theorem lnkA_addI (n : Int) {k : Nat} {y : Q} (h : StripOK k y y) (h' : StripOK 
 /-! ## C3: reflection -/
 
 theorem lnkPh_neg (n : Int) (z : Cx) : Eqv (lnkPh (-(2 * n + 1)) (-z)) (lnkPh (-(2 * (-n - 1) + 1)) z) := by
-  have h : -(2 * (-n - 1) + 1) = 2 * n + 1 := by ring
+  have h : -(2 * (-n - 1) + 1) = 2 * n + 1 := by iring
   rw [h]
   refine exp_respects (eqv_trans (mul_respects (ofZ_negE _) (eqv_refl _)) ?_)
   exact CE.eqv [ofZ (2 * n + 1), ofR R.pi, z] (e1 := .mul (.neg (.var 0)) (.mul .ci (.mul (.var 1) (.neg (.var 2)))))

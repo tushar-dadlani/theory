@@ -38,7 +38,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.RXd_le_of_quot
 
-/-- info: 'TDLean.Constructive.Cx.neg_inv_half' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.neg_inv_half' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.neg_inv_half
 
@@ -114,15 +114,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tIn_ge
 
-/-- info: 'TDLean.Constructive.Cx.tIn_sub' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.tIn_sub' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tIn_sub
 
-/-- info: 'TDLean.Constructive.Cx.tIn_top' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.tIn_top' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tIn_top
 
-/-- info: 'TDLean.Constructive.Cx.tIn_bot' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.tIn_bot' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.tIn_bot
 

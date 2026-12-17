@@ -14,6 +14,7 @@
 import TDLean.Constructive.CxPdil
 import TDLean.Constructive.CxZetaLowL
 import TDLean.Constructive.CxHurwitz
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -42,22 +43,22 @@ def hB_okG (z : Nat) {Kη B X : Nat}
     refine R.le_trans (rmul_le2 a1 (R.le_of_eqv (R.mul_respects a2 (R.eqv_refl _))) (R.ofQ_le (ofInt_nonneg _))
       (R.mul_nonneg (R.pw_nonneg (R.mul_self_nonneg _) _) hz0)) (R.le_of_eqv ?_)
     exact RE.eqv [] (e1 := .mul (.const (mq (3 ^ (B + 1)))) (.mul (.const (mq (4 ^ (B + 1)))) (.const (mq ((Kη + 1) * X * ((Kη + 1) * X))))))
-      (e2 := .const (mq (3 ^ (B + 1) * 4 ^ (B + 1) * ((Kη + 1) * X * ((Kη + 1) * X))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+      (e2 := .const (mq (3 ^ (B + 1) * 4 ^ (B + 1) * ((Kη + 1) * X * ((Kη + 1) * X))))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
   have hN : 8 * (2 * z + 2) * (2 * z + 2) * (3 ^ (B + 1) * 4 ^ (B + 1) * ((Kη + 1) * X * ((Kη + 1) * X))) + 1 ≤
       16 ^ (B + 1) * ((Kη + 1) * (Kη + 1)) := by
     have h1 : 1 ≤ 4 ^ (B + 1) * ((Kη + 1) * (Kη + 1)) :=
       Nat.le_trans (by decide : 1 ≤ 1 * 1) (Nat.mul_le_mul (Nat.one_le_pow _ _ (by decide)) (Nat.le_trans (by decide : 1 ≤ 1 * 1) (Nat.mul_le_mul (by omega) (by omega))))
     have h2 := Nat.mul_le_mul_right (4 ^ (B + 1) * ((Kη + 1) * (Kη + 1))) hBn
     have e1 : (8 * (2 * z + 2) * (2 * z + 2) * (X * X) * 3 ^ (B + 1) + 1) * (4 ^ (B + 1) * ((Kη + 1) * (Kη + 1))) =
-        8 * (2 * z + 2) * (2 * z + 2) * (3 ^ (B + 1) * 4 ^ (B + 1) * ((Kη + 1) * X * ((Kη + 1) * X))) + 4 ^ (B + 1) * ((Kη + 1) * (Kη + 1)) := by ring
+        8 * (2 * z + 2) * (2 * z + 2) * (3 ^ (B + 1) * 4 ^ (B + 1) * ((Kη + 1) * X * ((Kη + 1) * X))) + 4 ^ (B + 1) * ((Kη + 1) * (Kη + 1)) := by iring
     have e2 : 4 ^ (B + 1) * (4 ^ (B + 1) * ((Kη + 1) * (Kη + 1))) = 16 ^ (B + 1) * ((Kη + 1) * (Kη + 1)) := by
-      rw [show (16 : Nat) = 4 * 4 by rfl, Nat.mul_pow]; ring
+      rw [show (16 : Nat) = 4 * 4 by rfl, Nat.mul_pow]; iring
     rw [e1, e2] at h2; omega
   refine R.lt_of_le_q hp (frac_add_le hM hN) (R.le_of_eqv ?_)
   refine R.eqv_trans ?_ (R.eqv_symm (R.mul_respects (R.eqv_trans (R.pw_respects (R.mul_respects mq22 mq22) _)
     (R.eqv_trans (R.pw_respects (lq_mul_eqv 4 4) _) (R.eqv_symm (mq_pow 16 (B + 1))))) (R.eqv_refl _)))
   exact RE.eqv [] (e1 := .const (mq (16 ^ (B + 1) * ((Kη + 1) * (Kη + 1))) * invSucc (8 * (2 * z + 2) * (2 * z + 2) - 1)))
-    (e2 := .mul (.const (mq (16 ^ (B + 1)))) (.const (m0c z Kη))) fun v => by simp only [RE.ev, m0c]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+    (e2 := .mul (.const (mq (16 ^ (B + 1)))) (.const (m0c z Kη))) fun v => by simp only [RE.ev, m0c]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
 
 /-- **The `λ` inequality** (generic sample bound) from `16G²X²·1200^B·4^m ≤ 49^B·4^{L₀}` (with `λ₀ = L₀`). -/
 theorem hlam_okG (z : Nat) {Kη B m X L0 : Nat}
@@ -78,7 +79,7 @@ theorem hlam_okG (z : Nat) {Kη B m X L0 : Nat}
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq 2)) (.mul (.const (mq (3 ^ B))) (.mul (.const (mq (2 ^ m * 2 ^ m)))
         (.const (mq ((Kη + 1) * X * ((Kη + 1) * X)))))))
         (e2 := .const (mq (2 * (3 ^ B * (2 ^ m * 2 ^ m * ((Kη + 1) * X * ((Kη + 1) * X))))))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring))
+          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring))
   -- the exponential factor
   have hexp : R.Le (R.ofQ (mq (2 ^ L0 * 2 ^ L0))) (R.exp (R.ofQ (mq L0)) * R.exp (R.ofQ (mq L0))) :=
     R.le_of_eqv_of_le (R.eqv_symm (lq_mul_eqv _ _)) (rmul_le2 (exp_ge_two_pow L0) (exp_ge_two_pow L0)
@@ -99,15 +100,15 @@ theorem hlam_okG (z : Nat) {Kη B m X L0 : Nat}
     have h2 := Nat.mul_le_mul_right ((Kη + 1) * (Kη + 1)) hN
     rw [show (1200 : Nat) ^ B = 3 ^ B * 400 ^ B by rw [← Nat.mul_pow], show (4 : Nat) ^ m = 2 ^ m * 2 ^ m by rw [← Nat.mul_pow],
       show (4 : Nat) ^ L0 = 2 ^ L0 * 2 ^ L0 by rw [← Nat.mul_pow]] at h2
-    calc _ = 16 * ((2 * z + 2) * (2 * z + 2)) * (X * X) * (3 ^ B * 400 ^ B) * (2 ^ m * 2 ^ m) * ((Kη + 1) * (Kη + 1)) := by ring
+    calc _ = 16 * ((2 * z + 2) * (2 * z + 2)) * (X * X) * (3 ^ B * 400 ^ B) * (2 ^ m * 2 ^ m) * ((Kη + 1) * (Kη + 1)) := by iring
       _ ≤ _ := h2
-      _ = _ := by ring
+      _ = _ := by iring
   refine R.le_trans hL (R.le_trans (frac_le2 hM hNat) (R.le_trans (R.le_of_eqv ?_) (R.mul_le_mul_left' hnn hexp)))
   refine R.eqv_trans ?_ (R.mul_respects (R.eqv_symm hqm) (R.eqv_refl _))
   refine RE.eqv [] (e1 := .const (mq (49 ^ B * ((Kη + 1) * (Kη + 1)) * (2 ^ L0 * 2 ^ L0)) * invSucc (400 ^ B * (8 * (2 * z + 2) * (2 * z + 2)) - 1)))
     (e2 := .mul (.mul (.mul (.const (mq (49 ^ B))) (.const (invSucc ((399 + 1) ^ B - 1)))) (.const (m0c z Kη))) (.const (mq (2 ^ L0 * 2 ^ L0)))) fun v => ?_
   simp only [RE.ev, m0c]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast
-  rw [Nat.cast_sub hM, Nat.cast_sub h4, Nat.cast_sub hG]; push_cast; ring
+  rw [Nat.cast_sub hM, Nat.cast_sub h4, Nat.cast_sub hG]; push_cast; iring
 
 
 /-- **A function with a monic model, bounded below off the model's near roots.** -/

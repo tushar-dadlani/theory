@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.RExprDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -47,13 +48,13 @@ theorem R.cosk_rec (θ : R) (k : Nat) :
       (e2 := .add (.mul (.const (mq (k + 1))) (.var 0)) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = y
         unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-        push_cast; ring)
+        first | iring | (push_cast; iring))
   have e2 : R.Eqv (R.cosk θ k) (R.cos (R.ofQ (mq (k + 1)) * θ + -θ)) :=
     R.cos_respects (RE.eqv [θ] (e1 := .mul (.const (mq k)) (.var 0))
       (e2 := .add (.mul (.const (mq (k + 1))) (.var 0)) (.neg (.var 0))) fun v => by
         simp only [RE.ev]; generalize v 0 = y
         unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-          Int.natCast_mul]; push_cast; ring)
+          Int.natCast_mul]; first | iring | (push_cast; iring))
   have a1 := R.cos_add (R.ofQ (mq (k + 1)) * θ) θ
   have a2 := R.eqv_trans (R.cos_add (R.ofQ (mq (k + 1)) * θ) (-θ)) (R.add_respects
     (R.mul_respects (R.eqv_refl _) (R.cos_neg θ)) (R.neg_respects (R.mul_respects (R.eqv_refl _)
@@ -66,7 +67,7 @@ theorem R.cosk_rec (θ : R) (k : Nat) :
     (e2 := .mul (.mul (.const 2) (.var 1)) (.var 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-      ring
+      iring
 
 /-! ## Finite geometric identities -/
 
@@ -96,7 +97,7 @@ theorem R.geo_cos_sum {a r : R} {C : Nat → R} (h0 : R.Eqv (C 0) (R.ofQ 1)) (h1
         (.mul (.var 1) (.var 1))) (.mul (.const 1) (.var 0))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring
+          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring
   | K + 1 => by
     have ih := R.geo_cos_sum (r := r) h0 h1 hrec K
     have c3 := R.eq_sub_of_add (hrec (K + 1))
@@ -119,7 +120,7 @@ theorem R.geo_cos_sum {a r : R} {C : Nat → R} (h0 : R.Eqv (C 0) (R.ofQ 1)) (h1
           (.mul (.var 1) (.var 1))) (.mul (.var 2) (.var 4)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring
+          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring
 
 /-- `(1 − r) Σ_{k ≤ K} rᵏ = 1 − r^{K+1}`. -/
 theorem R.geo_sum_real (r : R) : ∀ K,
@@ -128,7 +129,7 @@ theorem R.geo_sum_real (r : R) : ∀ K,
       (e2 := .add (.const 1) (.neg (.mul (.const 1) (.var 0)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; ring
+          show (1 : Q).den = 1 from rfl]; iring
   | K + 1 => by
     have ih := R.geo_sum_real r K
     change R.Eqv ((R.ofQ 1 + -r) * (R.rsum (R.pw r) K + R.pw r (K + 1)))
@@ -143,7 +144,7 @@ theorem R.geo_sum_real (r : R) : ∀ K,
       (e2 := .add (.const 1) (.neg (.mul (.var 1) (.var 0)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; ring
+          show (1 : Q).den = 1 from rfl]; iring
 
 /-! ## Positivity of the terms -/
 
@@ -175,7 +176,7 @@ theorem R.three_four_one_term (θ : R) (k : Nat) :
         mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
         show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
         show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl,
-        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; ring
+        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; iring
 
 theorem R.rsum_lin3 (f g h : Nat → R) : ∀ K,
     R.Eqv (R.rsum (fun k => R.ofQ 3 * f k + R.ofQ 4 * g k + h k) K)
@@ -217,7 +218,7 @@ theorem R.Nq_nonneg {a r : R} (ha : R.Le (a * a) (R.ofQ 1)) : R.Le (R.ofQ 0) (R.
       (.mul (.var 1) (.var 1))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring)
+        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring)
 
 /-- The error term `3N₁N₂ + 4(1−r)N₂E₁ + (1−r)N₁E₂`, as an expression in
   `r, a, b, C_{K+1}, C_{K+2}, D_{K+1}, D_{K+2}`. -/
@@ -290,7 +291,7 @@ theorem R.pbr_expand (r a b G SC SD : R) :
         mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
         show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
         show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl,
-        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; ring
+        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; iring
 
 theorem R.pbr_err (r a b C1 C2 D1 D2 p : R) :
     R.Eqv (R.ofQ 3 * (R.Nq a r * R.Nq b r) * (R.ofQ 1 + -p) +
@@ -324,7 +325,7 @@ theorem R.pbr_err (r a b C1 C2 D1 D2 p : R) :
         mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
         show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
         show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl,
-        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; ring
+        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; iring
 
 /-- The core of `P ≥ 0`, on plain real variables. -/
 theorem R.pbr_core {r a b G SC SD C1 C2 D1 D2 p Err : R} {B n : Nat}
@@ -410,7 +411,7 @@ theorem dv_pw_toR (xs : Nat → R) (e : RE) : ∀ n,
       (e2 := .mul (.mul (.const (mq 1)) (.const 1)) (.var 0)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
           Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
   | n + 1 => by
     have ih := dv_pw_toR xs e n
     change R.Eqv ((dv (pw e (n + 1))).toR xs * e.toR xs + (pw e (n + 1)).toR xs * (dv e).toR xs) _
@@ -422,7 +423,7 @@ theorem dv_pw_toR (xs : Nat → R) (e : RE) : ∀ n,
         (.mul (.mul (.var 0) (.var 1)) (.var 2)))
       (e2 := .mul (.mul (.const (mq (n + 1 + 1))) (.mul (.var 0) (.var 1))) (.var 2)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-          Int.natCast_mul]; push_cast; ring
+          Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- `e(u)` respects equality of `u`. -/
 theorem toR_respects {u u' : R} (h : R.Eqv u u') (xs : Nat → R) :
@@ -501,7 +502,7 @@ theorem fE_dv_factor (xs : Nat → R) (u : R) :
       (.mul (.mul (.var 2) (.var 3)) (.var 7)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
         Int.natCast_mul, show (6 : Q).num = 6 from rfl, show (6 : Q).den = 1 from rfl,
-        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; push_cast; ring
+        show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-- The bracket of `f'` is `−P(u/2)`. -/
 theorem fE_bracket (a b u : R) :
@@ -555,7 +556,7 @@ theorem fE_bracket (a b u : R) :
         show (2 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl,
         show (3 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl,
         show (4 : Q).den = 1 from rfl, show (6 : Q).num = 6 from rfl,
-        show (6 : Q).den = 1 from rfl]; push_cast; ring
+        show (6 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 
 theorem fE_dv_eq (a b u : R) :
@@ -594,7 +595,7 @@ theorem fE_dv_nonpos (θ : R) {t : R} (h0 : R.Le (R.ofQ 0) t) (h1 : R.Le t (R.of
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
           show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl,
-          show (2 : Q).den = 1 from rfl]; push_cast; ring)
+          show (2 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
   have hP := R.pbr_nonneg θ ht0 (R.le_of_le_of_eqv (half_le_half h1) (R.ofQ_eqv invSucc1_eqv_rad1))
   refine R.le_of_eqv_of_le (fE_dv_eq _ _ t) (R.le_of_le_of_eqv (R.neg_le_neg (R.mul_nonneg
     (R.mul_nonneg (R.pw_nonneg hX 5) (R.pw_nonneg hY 3)) hP)) (RE.eqv [] (e1 := .neg (.const 0))
@@ -614,7 +615,7 @@ theorem R.nonneg_of_double {x : R} (h : R.Le (R.ofQ 0) (x + x)) : R.Le (R.ofQ 0)
       fun v => by
         simp only [RE.ev]; generalize v 0 = y
         unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc, Int.natCast_mul]
-        push_cast; ring)
+        first | iring | (push_cast; iring))
 
 /-- **The per-prime 3–4–1 inequality**: `(1−r)⁶ N₁⁴ N₂ ≤ 1` for `0 ≤ r ≤ 1/2`,
   `N₁ = 1 − 2r cos θ + r²`, `N₂ = 1 − 2r cos 2θ + r²`. -/
@@ -665,14 +666,14 @@ theorem R.three_four_one_prime (θ : R) {r : R} (hr0 : R.Le (R.ofQ 0) r)
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
             mul_den, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
             show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; ring
+            show (1 : Q).den = 1 from rfl]; iring
     have eN2 : R.Eqv (fN2.toR (RE.envU (R.ofQ 0) (RE.env [R.cos θ, R.cos (θ + θ)]))) (R.ofQ 1) :=
       RE.eqv [R.cos (θ + θ)] (e1 := .add (.add (.const 1) (.neg (.mul (.var 0) (.const 0))))
         (.mul (.const (invSucc 3)) (.mul (.const 0) (.const 0)))) (e2 := .const 1) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
             mul_den, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
             show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; ring
+            show (1 : Q).den = 1 from rfl]; iring
     refine R.eqv_trans (R.mul_respects (R.mul_respects (R.eqv_trans (R.pw_respects eA 6)
       (R.pw_one 6)) (R.eqv_trans (R.pw_respects (eN (R.cos θ)) 4) (R.pw_one 4))) eN2) ?_
     exact RE.eqv [] (e1 := .mul (.mul (.const 1) (.const 1)) (.const 1)) (e2 := .const 1)
@@ -688,7 +689,7 @@ theorem R.three_four_one_prime (θ : R) {r : R} (hr0 : R.Le (R.ofQ 0) r)
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
             mul_den, invSucc, Int.natCast_mul, show (2 : Q).num = 2 from rfl,
             show (2 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring
+            show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
     have eN : ∀ c d : R, R.Eqv ((RE.add (RE.add (RE.const 1) (RE.neg (RE.mul (RE.var 1)
         (RE.var 0)))) (RE.mul (RE.const (invSucc 3)) (RE.mul (RE.var 0) (RE.var 0)))).toR
           (RE.envU (R.ofQ 2 * r) (RE.env [c, d]))) (R.Nq c r) := fun c d =>
@@ -699,7 +700,7 @@ theorem R.three_four_one_prime (θ : R) {r : R} (hr0 : R.Le (R.ofQ 0) r)
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
             mul_den, invSucc, Int.natCast_mul, show (2 : Q).num = 2 from rfl,
             show (2 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring
+            show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
     have eN2 : R.Eqv (fN2.toR (RE.envU (R.ofQ 2 * r) (RE.env [R.cos θ, R.cos (θ + θ)])))
         (R.Nq (R.cos (θ + θ)) r) :=
       RE.eqv [r, R.cos (θ + θ)] (e1 := .add (.add (.const 1) (.neg (.mul (.var 1) (.mul
@@ -710,7 +711,7 @@ theorem R.three_four_one_prime (θ : R) {r : R} (hr0 : R.Le (R.ofQ 0) r)
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
             mul_den, invSucc, Int.natCast_mul, show (2 : Q).num = 2 from rfl,
             show (2 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring
+            show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
     exact R.mul_respects (R.mul_respects (R.pw_respects eA 6)
       (R.pw_respects (eN (R.cos θ) (R.cos (θ + θ))) 4)) eN2
   generalize fE.toR (RE.envU (R.ofQ 2 * r) (RE.env [R.cos θ, R.cos (θ + θ)])) = Fy at m hFy

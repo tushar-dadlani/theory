@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXi15Trunc
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -79,17 +80,17 @@ theorem intI_lin_zero (D : Cx) {M : Nat} (hM : 1 ≤ M) {m δ : Q} (ha : Q.Le (Q
       (R.ofQ (δ * δ * invSucc 1)) := RE.eqv [] (e1 := .mul (.mul (.add (.const (m + δ)) (.neg (.const m)))
         (.add (.const (m + δ)) (.neg (.const m)))) (.const (invSucc 1))) (e2 := .const (δ * δ * invSucc 1)) fun v => by
           simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-          push_cast; ring
+          push_cast; iring
   have h2 : R.Eqv ((R.ofQ (m + -δ) + -R.ofQ m) * (R.ofQ (m + -δ) + -R.ofQ m) * R.ofQ (invSucc 1))
       (R.ofQ (δ * δ * invSucc 1)) := RE.eqv [] (e1 := .mul (.mul (.add (.const (m + -δ)) (.neg (.const m)))
         (.add (.const (m + -δ)) (.neg (.const m)))) (.const (invSucc 1))) (e2 := .const (δ * δ * invSucc 1)) fun v => by
           simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-          push_cast; ring
+          push_cast; iring
   exact eqv_trans (add_respects (mul_respects (eqv_refl D) (ofR_respects' h1))
     (neg_respects (mul_respects (eqv_refl D) (ofR_respects' h2)))) (add_neg _)
 
 theorem sub2_eqv (m δ : Q) : Q.Eqv ((m + δ) - (m + -δ)) (δ + δ) := by
-  unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem zero2_eqv : Q.Eqv 0 (0 + 0) := by unfold Q.Eqv; decide
 
@@ -130,7 +131,7 @@ theorem midpt {g : R → Cx} {M : Nat} {ω : Nat → Nat} (hg : UCI g M ω)
   have hrb := intI_bound hr ha hb hK fun y _ => hrem _ (R.clampQ_lo _ _ y) (R.clampQ_hi hab y)
   have hXY : R.Eqv (R.ofQ (m + δ) + -R.ofQ (m + -δ)) (R.ofQ (δ + δ)) :=
     RE.eqv [] (e1 := .add (.const (m + δ)) (.neg (.const (m + -δ)))) (e2 := .const (δ + δ)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   have E : Eqv (intI g hg ha hb + -(g (R.ofQ m) * ofR (R.ofQ (δ + δ)))) (intI _ hr ha hb) := by
     refine eqv_trans (add_respects (eqv_trans e1 (eqv_trans e2 (eqv_trans e3 (add_respects e5
       (eqv_trans e4 (add_respects e6 (eqv_refl _))))))) (eqv_refl _)) ?_

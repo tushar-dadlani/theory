@@ -12,6 +12,9 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxJensenCirc
+import TDLean.Core.Ring
+-- Kept: `TDLean.Factor.Flow` uses Mathlib's `ring` and reaches Mathlib only through this module.
+import Mathlib.Tactic.Ring
 
 namespace TDLean.Constructive
 
@@ -51,10 +54,10 @@ theorem pl_4 (A P B C : Cx) : Eqv ((A * P) * (B * C)) ((A * B) * (P * C)) :=
 theorem qmul_inv {q : Q} (h : 0 < q.num) : Q.Eqv (q * Q.inv q h) 1 := by
   unfold Q.Eqv Q.inv
   simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; rw [Int.toNat_of_nonneg (Int.le_of_lt h)]; ring
+  push_cast; rw [Int.toNat_of_nonneg (Int.le_of_lt h)]; iring
 
 theorem qinv_cancel {q : Q} (h : 0 < q.num) (a : Q) : Q.Eqv a (Q.inv q h * (q * a)) := by
-  unfold Q.Eqv Q.inv; simp only [mul_num, mul_den]; push_cast; rw [Int.toNat_of_nonneg (Int.le_of_lt h)]; ring
+  unfold Q.Eqv Q.inv; simp only [mul_num, mul_den]; push_cast; rw [Int.toNat_of_nonneg (Int.le_of_lt h)]; iring
 
 theorem qinv_nonneg {q : Q} (h : 0 < q.num) : Q.Le 0 (Q.inv q h) := by
   unfold Q.Le Q.inv; simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; omega
@@ -105,7 +108,7 @@ theorem dist_circ_in {w a : Cx} {Rq ρ : Q} (hρ : 0 < ρ.num) (hR : 0 < Rq.num)
       (.add (.const Rq) (.neg (.const ρ)))))
       (e2 := .mul (.add (.const Rq) (.neg (.const ρ))) (.add (.mul (.const ρ) (.mul (.const Rq) (.const Rq)))
         (.neg (.mul (.const Rq) (.mul (.const ρ) (.const ρ)))))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
   exact cancel_qmul (qmul_pos hρ hR) (R.le_of_eqv_of_le (R.mul_respects (R.eqv_symm (ofQ_mulE _ _)) (R.eqv_refl _))
     (R.le_of_le_of_eqv key (R.mul_respects (ofQ_mulE _ _) (R.eqv_refl _))))
 
@@ -126,13 +129,13 @@ theorem dist_circ_out {w a : Cx} {Rq ρ : Q} (hρ : 0 < ρ.num) (hR : 0 < Rq.num
       (R.add_le_add (normSq_nn _) (R.le_of_eqv (RE.eqv [normSq w, normSq a]
         (e1 := .mul (.add (.const ρ) (.neg (.const Rq))) (.add (.mul (.const Rq) (.var 1)) (.neg (.mul (.const ρ) (.var 0)))))
         (e2 := .mul (.add (.const Rq) (.neg (.const ρ))) (.add (.mul (.const ρ) (.var 0)) (.neg (.mul (.const Rq) (.var 1)))))
-        fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring)))) (R.eqv_symm (pl_lam _ _ w a)))
+        fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring)))) (R.eqv_symm (pl_lam _ _ w a)))
     refine R.le_trans (R.le_of_eqv ?_) (R.mul_le_mul_left' hd hin)
     exact RE.eqv [] (e1 := .mul (.mul (.const ρ) (.const Rq)) (.mul (.add (.const ρ) (.neg (.const Rq)))
       (.add (.const ρ) (.neg (.const Rq)))))
       (e2 := .mul (.add (.const ρ) (.neg (.const Rq))) (.add (.mul (.const Rq) (.mul (.const ρ) (.const ρ)))
         (.neg (.mul (.const ρ) (.mul (.const Rq) (.const Rq)))))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
   exact cancel_qmul (qmul_pos hρ hR) (R.le_of_eqv_of_le (R.mul_respects (R.eqv_symm (ofQ_mulE _ _)) (R.eqv_refl _))
     (R.le_of_le_of_eqv key (R.mul_respects (ofQ_mulE _ _) (R.eqv_refl _))))
 

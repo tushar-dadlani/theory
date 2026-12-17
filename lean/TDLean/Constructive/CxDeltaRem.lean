@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMertensSeries
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -101,7 +102,7 @@ theorem bg_le {S : Nat} {u : Cx} (hu : R.Le (norm u) (R.ofQ (mq S))) (n : Nat) :
   refine R.le_trans (R.le_of_eqv (norm_respects e)) (R.le_trans h1 (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .mul (.mul (.const (invSucc n)) (.const (mq S))) (.const (mq ((Cbd S + 2) * S + 1))))
     (e2 := .mul (.const (mq (S * ((Cbd S + 2) * S + 1)))) (.const (invSucc n))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
 
 theorem kgap_le' (h : Cx) (n : Nat) : R.Le (norm (ofR (lgap n) * h)) (R.ofQ (invSucc n) * norm h) :=
   R.le_trans (norm_mul_le _ _) (R.mul_le_mul_nonneg (R.le_of_eqv_of_le (R.eqv_trans (norm_ofR _) (R.abs_of_nonneg (lgap_nonneg n)))
@@ -124,7 +125,7 @@ theorem bg_rem {S : Nat} {s h : Cx} (hs : R.Le (norm s) (R.ofQ (mq S))) (hh : R.
     R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le (invSucc_le_one n)) (R.ofQ_le (invSucc_nonneg n)))
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const 1) (.const (invSucc n))) (e2 := .const (invSucc n)) fun v => by
         show Q.Eqv (1 * invSucc n) (invSucc n); unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring))
+          show (1 : Q).den = 1 from rfl]; push_cast; iring))
   have hww : R.Le (norm (-(ofR (lgap n) * h)) * norm (-(ofR (lgap n) * h))) ((norm h * norm h) * R.ofQ (invSucc n)) :=
     R.le_trans (rmul_le2 hw hw (R.mul_nonneg (R.ofQ_le (invSucc_nonneg n)) (norm_nonneg h)) (norm_nonneg _))
       (R.le_trans (R.le_of_eqv (RE.eqv [norm h, R.ofQ (invSucc n)] (e1 := .mul (.mul (.var 1) (.var 0)) (.mul (.var 1) (.var 0)))
@@ -135,7 +136,7 @@ theorem bg_rem {S : Nat} {s h : Cx} (hs : R.Le (norm s) (R.ofQ (mq S))) (hh : R.
     (R.le_trans (rmul_le2 (Eg_le hs n) hr2 (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv ?_)))
   exact RE.eqv [norm h * norm h * R.ofQ (invSucc n)] (e1 := .mul (.const (mq (2 * eB S))) (.mul (.var 0) (.const (mq eN1))))
     (e2 := .mul (.const (mq (2 * eB S * eN1))) (.var 0)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 /-- `‖b(s+h) − b(s)‖ ≤ K‖h‖/(n+1)` for `‖h‖ ≤ 1`. -/
 theorem bg_diff {S : Nat} {s h : Cx} (hs : R.Le (norm s) (R.ofQ (mq S))) (hh : R.Le (norm h) (R.ofQ 1)) (n : Nat) :
@@ -154,7 +155,7 @@ theorem bg_diff {S : Nat} {s h : Cx} (hs : R.Le (norm s) (R.ofQ (mq S))) (hh : R
     (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv ?_)))
   exact RE.eqv [norm h] (e1 := .mul (.const (mq (2 * eB S))) (.mul (.mul (.const (invSucc n)) (.var 0)) (.const (mq ((Cbd 1 + 2) * 1 + 1)))))
     (e2 := .mul (.const (mq (2 * eB S * ((Cbd 1 + 2) * 1 + 1)))) (.mul (.var 0) (.const (invSucc n)))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
 
 /-! ## The remainder of `Δₙ` -/
 
@@ -241,13 +242,13 @@ theorem delT_rem {j S : Nat} {s h : Cx} (hs : R.Le (norm s) (R.ofQ (mq S))) (hsh
     R.le_of_eqv (RE.eqv [norm h, P, X, R.ofQ (invSucc n)]
       (e1 := .mul (.mul (.mul (.const (mq (zC0 j))) (.mul (.var 0) (.var 0))) (.mul (.var 1) (.var 2))) (.mul (.const (mq (KS S))) (.var 3)))
       (e2 := .mul (.const (mq (zC0 j * KS S))) (.mul (.mul (.var 0) (.var 0)) (.mul (.mul (.var 1) (.var 2)) (.var 3)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring)
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring)
   have u2 : R.Le (R.ofQ (mq 2) * P * (R.ofQ (mq (KE S)) * ((norm h * norm h) * R.ofQ (invSucc n))))
       (R.ofQ (mq (2 * KE S)) * ((norm h * norm h) * (P * X * R.ofQ (invSucc n)))) := by
     refine R.le_trans (R.le_of_eqv (RE.eqv [norm h, P, R.ofQ (invSucc n)]
       (e1 := .mul (.mul (.const (mq 2)) (.var 1)) (.mul (.const (mq (KE S))) (.mul (.mul (.var 0) (.var 0)) (.var 2))))
       (e2 := .mul (.const (mq (2 * KE S))) (.mul (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 2)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring)) ?_
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring)) ?_
     refine R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.mul_le_mul_left' (R.mul_self_nonneg _) ?_)
     refine R.le_trans (le_mulX (R.mul_nonneg hP0 hI0) hX1) (R.le_of_eqv (RE.eqv [P, X, R.ofQ (invSucc n)]
       (e1 := .mul (.mul (.var 0) (.var 2)) (.var 1)) (e2 := .mul (.mul (.var 0) (.var 1)) (.var 2)) fun v => by qringc))
@@ -257,7 +258,7 @@ theorem delT_rem {j S : Nat} {s h : Cx} (hs : R.Le (norm s) (R.ofQ (mq S))) (hsh
       (e1 := .mul (.mul (.mul (.mul (.const (mq (8 * j + 8))) (.var 2)) (.mul (.const (mq 2)) (.var 1))) (.var 0))
         (.mul (.const (mq (KD S))) (.mul (.var 0) (.var 3))))
       (e2 := .mul (.const (mq (2 * (8 * j + 8) * KD S))) (.mul (.mul (.var 0) (.var 0)) (.mul (.mul (.var 1) (.var 2)) (.var 3))))
-        fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring)) ?_
+        fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring)) ?_
     exact R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.mul_le_mul_left' (R.mul_self_nonneg _)
       (R.mul_le_mul_nonneg (R.mul_le_mul_left' hP0 hX8) hI0))
   refine R.le_trans (R.le_of_eqv (norm_respects (eqv_trans (add_respects (add_respects (delT_ab _ _)
@@ -268,7 +269,7 @@ theorem delT_rem {j S : Nat} {s h : Cx} (hs : R.Le (norm s) (R.ofQ (mq S))) (hsh
     (e1 := .add (.mul (.const (mq (zC0 j * KS S))) (.var 0)) (.add (.mul (.const (mq (2 * KE S))) (.var 0))
       (.mul (.const (mq (2 * (8 * j + 8) * KD S))) (.var 0))))
     (e2 := .mul (.const (mq (dRK j S))) (.var 0)) fun v => by
-      simp only [RE.ev, dRK]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev, dRK]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 /-- The constant of `Cx.delD_bound`. -/
 abbrev dDK (j S : Nat) : Nat := 2 * (8 * j + 8) * KS S + 2 * (2 * eB S)
@@ -300,14 +301,14 @@ theorem delD_bound {j S : Nat} {s : Cx} (hs : R.Le (norm s) (R.ofQ (mq S))) (n :
     refine R.le_trans (R.le_of_eqv (RE.eqv [P, X8, R.ofQ (invSucc n)]
       (e1 := .mul (.mul (.mul (.const (mq (8 * j + 8))) (.var 1)) (.mul (.const (mq 2)) (.var 0))) (.mul (.const (mq (KS S))) (.var 2)))
       (e2 := .mul (.const (mq (2 * (8 * j + 8) * KS S))) (.mul (.mul (.var 0) (.var 1)) (.var 2))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring)) ?_
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring)) ?_
     exact R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.mul_le_mul_nonneg (R.mul_le_mul_left' hP0 hX8) hI0)
   have u2 : R.Le (R.ofQ (mq 2) * P * (R.ofQ (invSucc n) * R.ofQ (mq (2 * eB S))))
       (R.ofQ (mq (2 * (2 * eB S))) * (P * X * R.ofQ (invSucc n))) := by
     refine R.le_trans (R.le_of_eqv (RE.eqv [P, R.ofQ (invSucc n)]
       (e1 := .mul (.mul (.const (mq 2)) (.var 0)) (.mul (.var 1) (.const (mq (2 * eB S)))))
       (e2 := .mul (.const (mq (2 * (2 * eB S)))) (.mul (.var 0) (.var 1))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring)) ?_
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring)) ?_
     refine R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.le_trans (le_mulX (R.mul_nonneg hP0 hI0) hX1) (R.le_of_eqv
       (RE.eqv [P, X, R.ofQ (invSucc n)] (e1 := .mul (.mul (.var 0) (.var 2)) (.var 1)) (e2 := .mul (.mul (.var 0) (.var 1)) (.var 2))
         fun v => by qringc)))
@@ -315,7 +316,7 @@ theorem delD_bound {j S : Nat} {s : Cx} (hs : R.Le (norm s) (R.ofQ (mq S))) (n :
   exact RE.eqv [P * X * R.ofQ (invSucc n)]
     (e1 := .add (.mul (.const (mq (2 * (8 * j + 8) * KS S))) (.var 0)) (.mul (.const (mq (2 * (2 * eB S)))) (.var 0)))
     (e2 := .mul (.const (mq (dDK j S))) (.var 0)) fun v => by
-      simp only [RE.ev, dDK]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev, dDK]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 end Cx
 

@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPrimePowers
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,7 +41,7 @@ theorem R.exp_neg_quarter : R.Le (R.exp (-R.ofQ (invSucc 3))) (R.ofQ (rad 4)) :=
     (e2 := .mul (.const (rad 4)) (.mul (.add (.const 1) (.const (invSucc 3))) (.var 0)))
     fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
       rad, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring)
+      show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
     (R.le_trans (R.mul_le_mul_ofQ (by unfold Q.Le rad; decide) h2) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (rad 4)) (.const 1)) (e2 := .const (rad 4)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv rad; decide)))
@@ -86,7 +87,7 @@ theorem uniq_alg (u v z : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [u.re, u.im, v.re, v.im, z.re, z.im]
     (e1 := (.add (.var 1) (.neg (.var 3))))
     (e2 := (.add (.add (.mul (.var 0) (.add (.const 0) (.neg (.add (.mul (.var 4) (.var 3)) (.mul
@@ -98,7 +99,7 @@ theorem uniq_alg (u v z : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-- **Inverses are unique.** -/
 theorem inv_unique {z u v : Cx} (hu : Eqv (z * u) (ofR (R.ofQ 1)))
@@ -153,7 +154,7 @@ theorem zhalf_double {j : Nat} {s : Cx} (hs : RHalf j s) : ZHalf j (s + s) :=
       (e2 := .add (.add (.const (invSucc 1)) (.const (invSucc j)))
         (.add (.const (invSucc 1)) (.const (invSucc j)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, invSucc,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)))
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))))
     (R.add_le_add hs hs)
 
 theorem rhalf_of_zhalf {j : Nat} {s : Cx} (hs : ZHalf j s) : RHalf j s :=
@@ -194,7 +195,7 @@ theorem rTh_bound {j : Nat} {s : Cx} (hs : RHalf j s) :
       (e1 := .mul (.mul (.const (mq (2 * (8 * j + 8)))) (.var 0)) (.const (mq 10)))
       (e2 := .mul (.const (mq (10 * (2 * (8 * j + 8))))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq,
-          ofInt, Int.natCast_mul]; push_cast; ring)))
+          ofInt, Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 /-- **`R(s) = Σ_p log p · p^{−2s}/(1 − p^{−s})`** on `Re s ≥ 1/2 + 1/(j+1)`. -/
 def Rh (j : Nat) (s : Cx) (hs : RHalf j s) : Cx :=

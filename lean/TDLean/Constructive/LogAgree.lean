@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.LogExp
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -33,7 +34,7 @@ theorem R.arctan_nonneg_on {M : Nat} (hM : 1 ≤ M) {y : R} (hy : R.Le (R.abs y)
   exact R.le_of_le_of_eqv k (R.eqv_trans (R.add_respects (R.eqv_refl _) (R.neg_respects z))
     (RE.eqv [A] (e1 := .add (.var 0) (.neg (.const 0))) (e2 := .var 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring))
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring))
 
 /-- **`arctan t ≥ 0` for `t ≥ 0`.** -/
 theorem R.arctan_nonneg {y : R} (h0 : R.Le (R.ofQ 0) y) : R.Le (R.ofQ 0) (R.arctan y) :=
@@ -71,7 +72,7 @@ theorem R.arctan_add_alg {u v t s : R} (hts : R.Eqv (t * s) (R.ofQ 1))
       (e2 := .const 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
   have s0' : R.Le (R.ofQ 0) (R.sin (u + v)) := by
     refine R.le_of_le_of_eqv (R.mul_nonneg (R.mul_nonneg cu cv) (R.le_of_eqv_of_le
       (RE.eqv [] (e1 := .const 0) (e2 := .add (.const 0) (.const 0)) fun v => by
@@ -90,7 +91,7 @@ theorem R.arctan_add_alg {u v t s : R} (hts : R.Eqv (t * s) (R.ofQ 1))
       (e2 := .const 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
   have cd0 : R.Le (R.ofQ 0) (R.cos (u + v + -R.piHalf)) := by
     refine R.le_of_le_of_eqv s0' (R.eqv_symm (R.eqv_trans cd (R.eqv_trans (R.add_respects
       (R.mul_respects c0 R.cos_piHalf) (R.mul_respects (R.eqv_refl _) R.sin_piHalf)) ?_)))
@@ -99,7 +100,7 @@ theorem R.arctan_add_alg {u v t s : R} (hts : R.Eqv (t * s) (R.ofQ 1))
       (e2 := .var 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
           Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
   -- `|d| ≤ π/2 ≤ 4`
   have hu := R.le_trans (R.le_abs_self' u) u1
   have hv := R.le_trans (R.le_abs_self' v) v1
@@ -119,7 +120,7 @@ theorem R.arctan_add_alg {u v t s : R} (hts : R.Eqv (t * s) (R.ofQ 1))
       exact RE.eqv [P] (e1 := .add (.var 0) (.neg (.add (.const 0) (.const 0)))) (e2 := .var 0)
         fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-            Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+            Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
   have d0 := R.eqv_zero_of_sin_cos hd sd0 cd0
   exact R.eqv_trans (RE.eqv [u + v, P] (e1 := .var 0)
     (e2 := .add (.add (.var 0) (.neg (.var 1))) (.var 1)) fun v => by qring)

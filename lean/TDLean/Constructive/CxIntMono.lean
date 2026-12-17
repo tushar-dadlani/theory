@@ -9,6 +9,7 @@
 -/
 import TDLean.Constructive.FTCReal
 import TDLean.Constructive.CxSubst
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -44,7 +45,7 @@ theorem R.integral_mono {f g : R → R} {M : Nat} {ωf ωg : Nat → Nat} (hf : 
     have hc : Q.Le (invSucc n * Q.abs (b - a)) (invSucc n * mq (ceilQ (Q.abs (b - a)))) :=
       Q.mul_le_mul (invSucc_nonneg _) (Q.le_refl _) (abs_nonneg _) (Q.le_ceil _)
     refine Q.le_trans (Q.add_le_add hc hc) (Q.le_of_eqv ?_)
-    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
   refine R.le_trans h1 (R.le_trans (R.add_le_add hRS (R.le_refl _)) (R.le_trans (R.add_le_add h2 (R.le_refl _)) ?_))
   exact R.le_trans (R.le_of_eqv (RE.eqv [R.integral hg ha hb, R.ofQ (invSucc n * Q.abs (b - a))]
     (e1 := .add (.add (.var 0) (.var 1)) (.var 1)) (e2 := .add (.var 0) (.add (.var 1) (.var 1))) fun v => by qringc))

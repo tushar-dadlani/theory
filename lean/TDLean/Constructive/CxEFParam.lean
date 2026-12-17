@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEFZetaT
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -24,7 +25,7 @@ namespace Cx
 
 theorem qmi_le {a b c : Nat} (h : a * (c + 1) ≤ b + 1) : Q.Le (mq a * invSucc b) (invSucc c) := by
   have h' : ((a * (c + 1) : Nat) : Int) ≤ ((b + 1 : Nat) : Int) := Int.ofNat_le.2 h
-  simp only [Q.Le, mq, ofInt, invSucc, mul_num, mul_den]; push_cast at h' ⊢; ring_nf at h' ⊢; omega
+  simp only [Q.Le, mq, ofInt, invSucc, mul_num, mul_den]; push_cast at h' ⊢; iring_nf at h' ⊢; omega
 
 theorem halves_le {a c : Nat} (h : 2 * c + 1 ≤ a) {x y : Q} (hx : Q.Le x (invSucc a)) (hy : Q.Le y (invSucc a)) :
     Q.Le (x + y) (invSucc c) :=
@@ -67,7 +68,7 @@ variable {A k N m BD : Nat}
 theorem epsZ_le (hA : 4 * (2 * (m + 1)) * (2 * N + 1 + 1) ≤ A - 1 + 1) :
     Q.Le (mq (2 * (1 * 2)) * mq (2 * (m + 1)) * invSucc (A - 1)) (invSucc (2 * N + 1)) := by
   have h' : ((4 * (2 * (m + 1)) * (2 * N + 1 + 1) : Nat) : Int) ≤ ((A - 1 + 1 : Nat) : Int) := Int.ofNat_le.2 hA
-  simp only [Q.Le, mq, ofInt, invSucc, mul_num, mul_den]; push_cast at h' ⊢; ring_nf at h' ⊢; omega
+  simp only [Q.Le, mq, ofInt, invSucc, mul_num, mul_den]; push_cast at h' ⊢; iring_nf at h' ⊢; omega
 
 theorem eM_le {a : Nat} (hA : a ≤ A - 1) : Q.Le (invSucc (A - 1)) (invSucc a) := invSucc_anti hA
 
@@ -95,7 +96,7 @@ theorem hmG_q (k : Nat) :
     Q.Le (invSucc 0) (mq ((2 * k + 2) * (2 * k + 2)) * (invSucc k * invSucc k * invSucc 1)) := by
   simp only [Q.Le, mq, ofInt, invSucc, mul_num, mul_den]; push_cast
   have h0 : (0 : Int) ≤ (k : Int) * k := Int.mul_nonneg (by omega) (by omega)
-  revert h0; ring_nf; intro h0; omega
+  revert h0; iring_nf; intro h0; omega
 
 theorem he_q (k E : Nat) : 0 < (invSucc k * invSucc E).num := by
   simp only [invSucc, mul_num]; decide
@@ -110,12 +111,12 @@ theorem cond_fin (k E : Nat) :
   have h4 : (0 : Int) ≤ (k : Int) * k * E := Int.mul_nonneg h2 (by omega)
   have h5 : (0 : Int) ≤ (k : Int) * E * E := Int.mul_nonneg h1 (by omega)
   have h6 : (0 : Int) ≤ (k : Int) * k * E * E := Int.mul_nonneg h4 (by omega)
-  revert h1 h2 h3 h4 h5 h6; ring_nf; intro h1 h2 h3 h4 h5 h6; omega
+  revert h1 h2 h3 h4 h5 h6; iring_nf; intro h1 h2 h3 h4 h5 h6; omega
 
 theorem read_q {L K n E : Nat} (h : L * (K * 2) * (E + 1) ≤ n + 1) :
     Q.Le (mq L * (mq K * (invSucc n + invSucc n))) (invSucc E) := by
   refine Q.le_of_eqv_of_le ?_ (qmi_le h)
-  simp only [Q.Eqv, mq, ofInt, invSucc, mul_num, mul_den, add_num, add_den]; push_cast; ring
+  simp only [Q.Eqv, mq, ofInt, invSucc, mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 theorem lmul_le {a b c : Nat} (h : b ≤ c) : a * b ≤ a * c := Nat.mul_le_mul_left a h
 
@@ -124,15 +125,15 @@ theorem zE_gen (k N m BD : Nat) :
     4 * (2 * (m + 1)) * (2 * N + 1 + 1) ≤ (2 * N + 2) * (8 * (m + 1) + (BD + 1) * (4 * k + 4)) ∧
     (BD + 1) * (2 * (2 * k + 1 + 1)) * (2 * N + 1 + 1) ≤ (2 * N + 2) * (8 * (m + 1) + (BD + 1) * (4 * k + 4)) ∧
     4 * k + 4 ≤ (2 * N + 2) * (8 * (m + 1) + (BD + 1) * (4 * k + 4)) := by
-  have e1 : 4 * (2 * (m + 1)) * (2 * N + 1 + 1) = (2 * N + 2) * (8 * (m + 1)) := by ring
-  have e2 : (BD + 1) * (2 * (2 * k + 1 + 1)) * (2 * N + 1 + 1) = (2 * N + 2) * ((BD + 1) * (4 * k + 4)) := by ring
+  have e1 : 4 * (2 * (m + 1)) * (2 * N + 1 + 1) = (2 * N + 2) * (8 * (m + 1)) := by iring
+  have e2 : (BD + 1) * (2 * (2 * k + 1 + 1)) * (2 * N + 1 + 1) = (2 * N + 2) * ((BD + 1) * (4 * k + 4)) := by iring
   refine ⟨?_, ?_, ?_⟩
   · rw [e1]; exact lmul_le (Nat.le_add_right _ _)
   · rw [e2]; exact lmul_le (Nat.le_add_left _ _)
   · exact Nat.le_trans (Nat.le_trans (le_mul_one (Nat.succ_pos BD)) (Nat.le_add_left _ _)) (le_mul_one (Nat.succ_pos _))
 
 theorem read_gen (L K E m0 : Nat) : L * (K * 2) * (E + 1) ≤ 8 * m0 + 7 + 2 * (L * K) * (E + 1) + 1 := by
-  have e : L * (K * 2) * (E + 1) = 2 * (L * K) * (E + 1) := by ring
+  have e : L * (K * 2) * (E + 1) = 2 * (L * K) * (E + 1) := by iring
   rw [e]; omega
 
 theorem inv_le_8 (m : Nat) : Q.Le (invSucc m) (mq 8 * rho m) := by

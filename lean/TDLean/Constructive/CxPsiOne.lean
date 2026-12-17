@@ -16,6 +16,7 @@
 import TDLean.Constructive.CxEulerEnc
 import TDLean.Constructive.CxDigammaLow
 import TDLean.Constructive.CxRHalf
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -101,7 +102,7 @@ theorem rho4_le (Y : Nat) : Q.Le (rhoBd Y + rhoBd Y + (rhoBd Y + rhoBd Y)) ⟨1,
       (rhoBd Y + rhoBd Y + (rhoBd Y + rhoBd Y)) := by unfold rhoBd; glq
   refine Q.le_of_eqv_of_le e ?_
   unfold Q.Le; show ((2 * Y + 3 : Nat) : Int) * ((Y + 1 : Nat) : Int) ≤ 1 * ((3 * (Y + 1) * (Y + 1) : Nat) : Int)
-  apply le_of_sub_eq_nat (Y * Y + Y); push_cast; ring
+  apply le_of_sub_eq_nat (Y * Y + Y); push_cast; iring
 
 theorem rho4_nonneg (Y : Nat) : Q.Le 0 (rhoBd Y + rhoBd Y + (rhoBd Y + rhoBd Y)) := by
   have e : Q.Eqv (⟨((2 * Y + 3 : Nat) : Int), 3 * (Y + 1) * (Y + 1), Nat.mul_pos (Nat.mul_pos (by decide) (Nat.succ_pos Y)) (Nat.succ_pos Y)⟩ : Q)

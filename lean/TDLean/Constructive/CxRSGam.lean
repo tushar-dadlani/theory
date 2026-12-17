@@ -20,6 +20,7 @@
 import TDLean.Constructive.CxRSVert
 import TDLean.Constructive.CxMellin
 import TDLean.Constructive.CxGauss
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -95,7 +96,7 @@ theorem eE_rdecay {v lam : Cx} {S Kk : Nat} (hS : R.Le (norm v) (R.ofQ (mq S)))
     (e2 := .mul (.const (mq (KeE S Kk))) (.var 0)) fun v => by
       simp only [RE.ev]; unfold KeE; generalize v 0 = a
       generalize eB ((S + 1) * (S + 1) * (2 * Kk + 1 + 1)) = E
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- `Re v · x ≤ x/(j+1)` for `x ≤ 0`, `Re v ≥ 1/(j+1)`. -/
 theorem re_mul_nonpos {v : Cx} {j : Nat} (hv : ZStrip j v) {x : R} (hx : R.Le x (R.ofQ 0)) :
@@ -135,7 +136,7 @@ theorem eE_ldecay {v lam : Cx} {j : Nat} (hv : ZStrip j v) (hlam : R.Le (R.ofQ 0
     (e1 := .mul (.const (mq 2)) (.mul (.const (mq (6 * (j + 1) * (j + 1)))) (.var 0)))
     (e2 := .mul (.const (mq (2 * (6 * (j + 1) * (j + 1))))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- The two-sided decay constant. -/
 abbrev KeT (j S Kk : Nat) : Nat := KeE S Kk + 2 * (6 * (j + 1) * (j + 1))
@@ -154,7 +155,7 @@ theorem eE_tdecay {v lam : Cx} {j S Kk : Nat} (hv : ZStrip j v) (hS : R.Le (norm
       (e2 := .mul (.const (mq (KeT j S Kk))) (.var 0)) fun v => by
         simp only [RE.ev]; unfold KeT; generalize v 0 = a; generalize KeE S Kk = E
         unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add, Int.natCast_mul]
-        push_cast; ring)
+        push_cast; iring)
   have p1 := R.mul_nonneg (R.ofQ_le (ofInt_nonneg (KeE S Kk))) hr
   have p2 := R.mul_nonneg (R.ofQ_le (ofInt_nonneg (2 * (6 * (j + 1) * (j + 1))))) hr
   refine R.le_cases x (fun hneg => ?_) (fun hpos => ?_)
@@ -399,7 +400,7 @@ theorem Tint_bd {v lam : Cx} {S Kk : Nat} (hS : R.Le (norm v) (R.ofQ (mq S)))
     (e1 := .mul (.const (mq 2)) (.mul (.mul (.const (mq 6)) (.var 0)) (.var 1)))
     (e2 := .mul (.mul (.const (mq 12)) (.var 1)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **`‖L_λ(v)‖ ≤ 48`** for `Re v ≥ 1`. -/
 theorem Lneg_bd {v lam : Cx} {j Kk : Nat} (hv : ZStrip j v) (hlam : R.Le (R.ofQ (invSucc Kk)) lam.re)

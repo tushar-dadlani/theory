@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxOddR2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -53,7 +54,7 @@ theorem thexp_half {j S m n : Nat} {σ u : R} (hσ : R.Le (R.ofQ (sigP j + invSu
         (.mul (.const (mq (6 * (0 + 1) * (0 + 1)))) (.var 0)))
       (e2 := .mul (.const (mq (6 * fact (S + 4)))) (.mul (.var 0) (.var 1))) fun v => by
         simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; generalize fact (S + 4) = F
-        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **The key estimate**: `l + σu − F ≤ (σ−½)ℓ + ((σ−½)(u−ℓ) − E)` when `2l ≤ L`, `L + u ≤ F = 2E`. -/
 theorem oexp_key {l Lm u σ ℓ F E : R} (hL : R.Le (l + l) Lm) (hX : R.Le (Lm + u) F)
@@ -95,7 +96,7 @@ theorem abs_shift_ge {u c : R} {n C : Nat} (hc : R.Le (R.abs c) (R.ofQ (mq C)))
     have h3 : R.Le (R.ofQ (mq C) + R.ofQ (mq d)) (R.abs (u + c) + R.ofQ (mq C)) :=
       R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq C)) (.const (mq d)))
         (e2 := .const (mq (C + d))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))
+          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))
         (R.le_trans hn h1)
     exact R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq d))
       (e2 := .add (.add (.const (mq C)) (.const (mq d))) (.neg (.const (mq C)))) fun v => by qrh))
@@ -125,7 +126,7 @@ theorem sigO_shift {j : Nat} {σ : R} (h : R.Le (R.ofQ (SigO j)) σ) :
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (sigP j + invSucc (2 * j + 1)))
     (e2 := .add (.const (SigO j)) (.neg (.const (invSucc 1)))) fun v => by
       simp only [RE.ev]; unfold SigO sigP Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den,
-        mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))
     (R.add_le_add h (R.le_refl _))
 
 theorem sub_half_le (σ : R) : R.Le (σ + -R.ofQ (invSucc 1)) σ :=
@@ -203,7 +204,7 @@ theorem thTo_tpb {c : Nat → Int} (hc : ∀ i, -1 ≤ c i ∧ c i ≤ 1) {j S :
     (e2 := .mul (.mul (.const (mq (thoK j S))) (.var 0)) (.var 1)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold thoK
       generalize thoH j S = H; generalize eB S = E
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- Local uniform continuity of the weighted terms. -/
 theorem thTo_locuc (c : Nat → Int) (w : Cx) (m : Nat) :

@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZero
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,7 +41,7 @@ theorem R.not_lt_of_le {x y : R} (h : R.Le y x) (l : R.Lt x y) : False :=
 theorem R.le_of_sub_nonneg {a b : R} (h : R.Le (R.ofQ 0) (b + -a)) : R.Le a b :=
   R.le_of_eqv_of_le (RE.eqv [a] (e1 := .var 0) (e2 := .add (.var 0) (.const 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
     (R.le_of_le_of_eqv (R.add_le_add (R.le_refl a) h) (RE.eqv [a, b]
       (e1 := .add (.var 0) (.add (.var 1) (.neg (.var 0)))) (e2 := .var 1) fun v => by qring))
 
@@ -88,7 +89,7 @@ theorem R.one_add_le_exp {t : R} (ht : R.Le (R.ofQ 0) t) : R.Le (R.ofQ 1 + t) (R
   exact R.le_of_eqv_of_le (RE.eqv [t] (e1 := .add (.const 1) (.var 0))
     (e2 := .add (.const 1) (.add (.var 0) (.neg (.const 0)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
     (R.le_of_le_of_eqv (R.add_le_add (R.le_refl _) m3) (RE.eqv [E]
       (e1 := .add (.const 1) (.add (.var 0) (.neg (.const 1)))) (e2 := .var 0) fun v => by
         qring))
@@ -122,7 +123,7 @@ theorem R.one_sub_le_exp_neg {s : R} (hs : R.Le (R.ofQ 0) s) :
     (e2 := .add (.var 0) (.neg (.add (.const 1) (.neg (.var 1))))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
 
 /-! ## `log (n+1)` -/
 
@@ -165,7 +166,7 @@ theorem R.exp_neg_lnat (n : Nat) : R.Eqv (R.exp (-R.lnat n)) (R.ofQ (invSucc n))
     (e2 := .mul (.mul (.const (mq (n + 1))) (.var 0)) (.const (invSucc n))) fun v => by
       simp only [RE.ev]; generalize v 0 = u
       unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast
-      ring)
+      iring)
     (R.eqv_trans (R.mul_respects (R.mul_respects (R.eqv_symm hE) (R.eqv_refl X)) (R.eqv_refl _))
       (R.eqv_trans (R.mul_respects h (R.eqv_refl _)) (RE.eqv []
         (e1 := .mul (.const 1) (.const (invSucc n))) (e2 := .const (invSucc n)) fun v => by
@@ -192,7 +193,7 @@ theorem R.lnat_gap (n : Nat) :
         simp only [RE.ev]; generalize v 0 = u
         unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
           Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-        push_cast; ring)
+        first | iring | (push_cast; iring))
     (R.le_of_le_of_eqv (R.add_le_add h2 (R.le_refl _)) (RE.eqv [L]
       (e1 := .add (.const (mq (n + 1)))
         (.add (.mul (.var 0) (.const (mq (n + 1 + 1)))) (.neg (.const (mq (n + 1))))))
@@ -227,7 +228,7 @@ theorem R.rpow_telescope {δ : R} (hδ : R.Le (R.ofQ 0) δ) (n : Nat) :
       (e2 := .add (.neg (.mul (.var 0) (.var 1))) (.neg (.var 1))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; ring))
+          show (1 : Q).den = 1 from rfl]; iring))
       (R.eqv_trans (R.exp_add _ _) (R.mul_respects (R.eqv_refl _) (R.exp_neg_lnat (n + 1))))
   have eR : R.Eqv (R.rpowNeg δ n)
       (R.exp (-(δ * R.lnat (n + 1))) * R.exp (δ * (R.lnat (n + 1) + -R.lnat n))) :=
@@ -254,7 +255,7 @@ theorem R.rpow_telescope {δ : R} (hδ : R.Le (R.ofQ 0) δ) (n : Nat) :
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; ring) (R.add_le_add g4 (R.le_refl _))))
+          show (1 : Q).den = 1 from rfl]; iring) (R.add_le_add g4 (R.le_refl _))))
 
 /-! ## `|cos|, |sin| ≤ 1` -/
 
@@ -274,7 +275,7 @@ theorem R.sin_sq_le (y : R) : R.Le (R.sin y * R.sin y) (R.ofQ 1) :=
   R.le_of_le_of_eqv (R.le_of_eqv_of_le (RE.eqv [R.sin y] (e1 := .mul (.var 0) (.var 0))
     (e2 := .add (.mul (.var 0) (.var 0)) (.const 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
     (R.add_le_add (R.le_refl _) (R.mul_self_nonneg (R.cos y)))) (R.pyth y)
 
 theorem R.abs_cos_le_one (y : R) : R.Le (R.abs (R.cos y)) (R.ofQ 1) :=
@@ -321,7 +322,7 @@ theorem norm_npow_le (s : Cx) (n : Nat) :
       (.neg (.mul (.var 1) (.const 0))))) (e2 := .neg (.mul (.var 0) (.var 2))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring
+          show (0 : Q).den = 1 from rfl]; iring
   have he := R.exp_respects ea
   change R.Le (R.abs (R.exp (-(s * ofR (R.lnat n))).re * R.cos (-(s * ofR (R.lnat n))).im) +
     R.abs (R.exp (-(s * ofR (R.lnat n))).re * R.sin (-(s * ofR (R.lnat n))).im)) _
@@ -336,7 +337,7 @@ theorem norm_npow_le (s : Cx) (n : Nat) :
     (e1 := .add (.var 0) (.var 0)) (e2 := .mul (.const (mq 2)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = u
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-      push_cast; ring))
+      first | iring | (push_cast; iring)))
 
 end Cx
 

@@ -17,6 +17,7 @@
 import TDLean.Constructive.CxGWTerms
 import TDLean.Constructive.CxSpecFT
 import TDLean.Constructive.CxWeilPos
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -206,10 +207,10 @@ theorem spX_zp (l c : Q) : Eqv (spX l c zp)
       (iq_rr (rq_refl _) (rq_refl _)))
 
 theorem sp_mlneg (l : Q) : Q.Eqv (-(l * -invSucc 1)) (l * invSucc 1) := by
-  unfold Q.Eqv; simp only [neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv; simp only [neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 theorem sp_mlneg' (l : Q) : Q.Eqv (l * -invSucc 1) (-(l * invSucc 1)) := by
-  unfold Q.Eqv; simp only [neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv; simp only [neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 theorem spX_zm (l c : Q) : Eqv (spX l c zm)
     (ofR (R.ofQ c * (R.exp (R.ofQ (l * invSucc 1)) + R.exp (R.ofQ (-(l * invSucc 1)))))) :=

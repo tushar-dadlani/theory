@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.FTC1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -98,8 +99,8 @@ theorem Q.clampK_eqv {K : Nat} {t : Q} (h : Le (abs t) (mq K)) : Q.Eqv (Q.clampK
     have := Q.le_trans (le_abs_self (-t)) (Q.le_of_eqv_of_le (Q.eqv_symm (abs_neg t)) h)
     have s := Q.add_le_add this (Q.le_refl (t + -(mq K)))
     refine Q.le_of_eqv_of_le ?_ (Q.le_of_le_of_eqv s ?_)
-    · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
-    · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+    · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
+    · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
   unfold Q.clampK Q.min
   rw [if_pos h1]
   unfold Q.max; split
@@ -114,7 +115,7 @@ theorem total_eqvB (N : Nat) (B : Nat) (a b : Q) :
     Q.eqv_trans (abs_mul _ _) (Q.mul_respects (Q.eqv_refl _) (abs_invSucc N))
   refine Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) (Q.mul_respects (Q.eqv_refl _) e)) ?_
   generalize Q.abs (b - a) = A
-  unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **`|∫ₚ^q f| ≤ B |q − p|`** for `f` bounded by `B`. -/
 theorem R.integral_abs_le {f : R → R} {M : Nat} {ω : Nat → Nat} {B : Nat} (hf : R.UCOn f M ω)
@@ -141,7 +142,7 @@ theorem R.integral_abs_le {f : R → R} {M : Nat} {ω : Nat → Nat} {B : Nat} (
       RE.eqv [I, S] (e1 := .var 0) (e2 := .add (.add (.var 0) (.neg (.var 1))) (.var 1))
         fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul]; ring
+          Int.natCast_mul]; iring
     refine R.le_of_eqv_of_le (R.abs_respects e) (R.le_trans (R.abs_add_le _ _)
       (R.le_trans (R.add_le_add sp hRS) (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le ?_))))
     have hc : Q.Le (Q.abs (q - p)) (ofInt ((ceilQ (Q.abs (q - p)) : Nat) : Int)) := Q.le_ceil _
@@ -168,7 +169,7 @@ theorem R.Gq_lip {f : R → R} {M : Nat} {ω : Nat → Nat} {B : Nat} (hf : R.UC
         (RE.eqv [R.integral hf ha hp, R.integral hf hp hq]
           (e1 := .add (.add (.var 0) (.var 1)) (.neg (.var 0))) (e2 := .var 1) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-            Int.natCast_mul]; ring)
+            Int.natCast_mul]; iring)
     exact R.le_of_eqv_of_le (R.abs_respects e) (R.integral_abs_le hf hB hp hq)
   | isFalse hpq =>
     cases Q.instDecidableLt q p with
@@ -182,7 +183,7 @@ theorem R.Gq_lip {f : R → R} {M : Nat} {ω : Nat → Nat} {B : Nat} (hf : R.UC
             fun v => by
             simp only [RE.ev]
             refine Q.eqv_trans (Q.abs_respects ?_) (abs_neg _)
-            unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring)
+            unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring)
       exact R.le_of_eqv_of_le e (R.le_trans (R.integral_abs_le hf hB hq hp) (R.ofQ_le
         (Q.le_of_eqv (Q.mul_respects (Q.eqv_refl _) (Q.abs_sub_comm' _ _)))))
     | isFalse hqp =>
@@ -193,7 +194,7 @@ theorem R.Gq_lip {f : R → R} {M : Nat} {ω : Nat → Nat} {B : Nat} (hf : R.UC
           (RE.eqv [R.integral hf ha hp] (e1 := .add (.var 0) (.neg (.var 0))) (e2 := .const 0)
             fun v => by
             simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-              show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring)
+              show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring)
       exact R.le_of_eqv_of_le (R.abs_respects e) (R.ofQ_le (Q.mul_nonneg (ofInt_nonneg _)
         (abs_nonneg _)))
 
@@ -231,7 +232,7 @@ theorem gψ_err (B k : Nat) {i : Nat} (hi : k ≤ i) :
     (by unfold gψ; have := Nat.mul_le_mul_right (k + 1) (show 2 * B ≤ 2 * B + 2 by omega)
         omega))
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-    Int.natCast_mul]; push_cast; ring
+    Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- `G` at the readings of `x`, as a Cauchy sequence with modulus `μ k = k`. -/
 def R.GrSeq {f : R → R} {K B : Nat} {ω : Nat → Nat} (hf : R.UCOn f (K + 1) ω)
@@ -274,7 +275,7 @@ theorem R.Gr_approx {f : R → R} {K B : Nat} {ω : Nat → Nat} (hf : R.UCOn f 
         (e2 := .add (.neg (.add (.var 2) (.neg (.var 0)))) (.add (.var 2) (.neg (.var 1))))
         fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul]; ring
+          Int.natCast_mul]; iring
     have eN : R.Eqv (R.abs (-(X + -L))) (R.abs (X + -L)) :=
       RE.eqv [X + -L] (e1 := .abs (.neg (.var 0))) (e2 := .abs (.var 0)) fun _ => by
         simp only [RE.ev]; exact abs_neg _
@@ -291,7 +292,7 @@ theorem R.Gr_approx {f : R → R} {K B : Nat} {ω : Nat → Nat} (hf : R.UCOn f 
     refine Q.le_trans (Q.le_of_eqv ?_) (Q.add_le_add (Q.le_refl (mq B * invSucc r))
       (Q.le_of_le_of_eqv (Q.add_le_add (Q.le_refl _) t) (invSucc_double j)))
     generalize mq B = b
-    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 /-! ## FTC part 1 at real points -/
 
@@ -299,7 +300,7 @@ theorem four_im (m j : Nat) (h : 4 * (2 * j + 1 + 1) ≤ m + 1) :
     Q.Le ((invSucc m + invSucc m) + (invSucc m + invSucc m)) (invSucc (2 * j + 1)) := by
   refine Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le (S := 4) h)
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- `X ≤ Y + c/(n+1)` for every `n` gives `X ≤ Y`. -/
 theorem R.le_of_le_add_small {X Y : R} {c : Nat}
@@ -317,7 +318,7 @@ theorem R.le_of_le_add_small {X Y : R} {c : Nat}
         ofInt (c : Int) * invSucc (c * (2 * j + 1 + 1))) + (invSucc m + invSucc m))
         (Y.seq m + (ofInt (c : Int) * invSucc (c * (2 * j + 1 + 1)) +
           ((invSucc (2 * m + 1) + invSucc m) + (invSucc m + invSucc m)))) := by
-      unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+      unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
     refine Q.le_trans (Q.le_of_le_of_eqv s e) (Q.add_le_add (Q.le_refl _) ?_)
     refine Q.le_trans (Q.add_le_add hc (Q.le_trans (Q.add_le_add (Q.add_le_add
       (invSucc_anti (show m ≤ 2 * m + 1 by omega)) (Q.le_refl _)) (Q.le_refl _))
@@ -336,7 +337,7 @@ theorem Q.abs5 (d t1 t2 u v : Q) :
   refine Q.le_trans (Q.abs_add_le _ _) (Q.le_of_le_of_eqv (Q.add_le_add (Q.le_trans
     (Q.abs_add_le _ _) (Q.add_le_add (Q.abs_add_le _ _) (Q.le_of_eqv (abs_neg _))))
     (Q.le_of_eqv_of_le (Q.eqv_symm (abs_neg _)) (Q.abs_add_le _ _))) ?_)
-  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 theorem ftcR_const (k B n r : Nat) (hrn : n ≤ r) (v : Q) :
     Le ((((invSucc (2 * k + 1) * Q.abs v + invSucc (2 * k + 1) *
@@ -352,7 +353,7 @@ theorem ftcR_const (k B n r : Nat) (hrn : n ≤ r) (v : Q) :
     generalize invSucc (2 * k + 1) = c
     generalize Q.abs v = w
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-      Int.natCast_mul]; push_cast; ring
+      Int.natCast_mul]; first | iring | (push_cast; iring)
   refine Q.le_of_eqv_of_le (Q.eqv_symm e1) (Q.add_le_add (Q.le_of_eqv (Q.mul_respects
     (invSucc_double k) (Q.eqv_refl _))) ?_)
   have hδ : Q.Le (invSucc (2 * k + 1) * ((invSucc r + invSucc r) + invSucc r))
@@ -363,7 +364,7 @@ theorem ftcR_const (k B n r : Nat) (hrn : n ≤ r) (v : Q) :
   refine Q.le_trans (Q.add_le_add hδ (Q.le_refl _)) ?_
   refine Q.le_trans (Q.le_of_eqv ?_) (Q.mul_le_mul_left' (ofInt_nonneg _) (invSucc_anti hrn))
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- **FTC part 1 at real points**: `Gr' = f` on `[−M, M]` (`R.HasDerivOnR`), for `f` uniformly
   continuous and bounded by `B` on `[−(K+1), K+1]`, `K ≥ 2M + 4`. At a far reading index `r`, the
@@ -398,7 +399,7 @@ theorem R.ftcR {f : R → R} {K B M : Nat} {ω : Nat → Nat} (hf : R.UCOn f (K 
       (h.seq (2 * r + 1) + (x.seq (2 * r + 1) - x.seq r)) := by
     refine Q.eqv_trans (Q.add_respects ep' (Q.neg_respects ep)) ?_
     change Q.Eqv (x.seq (2 * r + 1) + h.seq (2 * r + 1) + -x.seq r) _
-    unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
   have hxd : Q.Le (Q.abs (x.seq (2 * r + 1) - x.seq r)) (invSucc r + invSucc r) :=
     Q.le_trans (x.reg _ _) (Q.add_le_add (invSucc_anti (by omega)) (Q.le_refl _))
   have hη : Q.Le (Q.abs (Q.clampK K ((x + h).seq r) - Q.clampK K (x.seq r)))
@@ -445,7 +446,7 @@ theorem R.ftcR {f : R → R} {K B M : Nat} {ω : Nat → Nat} (hf : R.UCOn f (K 
           (e2 := .add (.add (.var 0) (.neg (.const (h.seq (2 * r + 1)))))
             (.neg (.const (x.seq (2 * r + 1) - x.seq r)))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num,
-            neg_den, Int.natCast_mul]; ring)
+            neg_den, Int.natCast_mul]; iring)
     have e2 : R.Eqv (R.abs (-R.ofQ (x.seq (2 * r + 1) - x.seq r)))
         (R.ofQ (Q.abs (x.seq (2 * r + 1) - x.seq r))) :=
       RE.eqv [] (e1 := .abs (.neg (.const (x.seq (2 * r + 1) - x.seq r))))
@@ -456,7 +457,7 @@ theorem R.ftcR {f : R → R} {K B M : Nat} {ω : Nat → Nat} (hf : R.UCOn f (K 
         (R.ofQ_le (invSucc_anti (show r ≤ 2 * r + 1 by omega))))
         (R.le_of_eqv_of_le e2 (R.ofQ_le hxd))) (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le
           (Q.le_of_eqv ?_)))))
-    unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
   have hV := R.le_trans (R.abs_mul_le_of (ofInt_nonneg B) hfP)
     (R.mul_le_mul_ofQ (ofInt_nonneg B) hδ)
   -- `|η|/(k₁+1) ≤ |h|/(k₁+1) + δ/(k₁+1)`
@@ -495,7 +496,7 @@ theorem R.ftcR {f : R → R} {K B M : Nat} {ω : Nat → Nat} (hf : R.UCOn f (K 
         (.neg (.add (.mul (.add (.var 4) (.neg (.var 5))) (.var 6))
           (.mul (.var 5) (.add (.var 6) (.neg (.const η))))))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
-        mul_den, Int.natCast_mul]; ring
+        mul_den, Int.natCast_mul]; iring
   generalize R.Gq hf (x + h) r + -R.Gq hf x r + -(f (R.ofQ (Q.clampK K (x.seq r))) * R.ofQ η)
     = D at hD eE
   generalize R.Gr hf hfe hB (x + h) + -R.Gq hf (x + h) r = U1 at T1 eE

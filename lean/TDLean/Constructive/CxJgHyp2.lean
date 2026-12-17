@@ -17,6 +17,7 @@ import TDLean.Constructive.CxJgTuranAll
 import TDLean.Constructive.CxJgPos1
 import TDLean.Constructive.CxJgHyp
 import TDLean.Constructive.CxZetaLineZero
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -72,7 +73,7 @@ theorem jh2_ident (z : Cx) (A B C : R) :
     simp only [jh2Re, jh2Im, RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
       mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
       show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **Generic core**: a zero of `C + 2B z + A z²` with `A ≥ 1/(e+1)` and `CA ≤ B²` is real. -/
 theorem jh2_core (z : Cx) (A B C : R) (e : Nat) (hA : R.Le (R.ofQ (invSucc e)) A)

@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxZetaTaylor
 import TDLean.Constructive.CxZetaLowMu
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -30,7 +31,7 @@ theorem norm_ωpt_le (m : Nat) {r : R} (hr : R.Le (R.ofQ 0) r) (j : Nat) :
     (R.le_of_le_of_eqv (R.mul_le_mul_left' hr (R.add_le_add (ωpow_re_le m j) (ωpow_im_le m j)))
       (RE.eqv [r] (e1 := .mul (.var 0) (.add (.const 1) (.const 1))) (e2 := .mul (.const (mq 2)) (.var 0)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)))
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)))
 
 theorem eta_mul_eqv (Kη : Nat) (P : Cx) :
     Eqv (ofR (R.ofQ (mq (Kη + 1))) * (ofR (R.ofQ (invSucc Kη)) * P)) P :=
@@ -98,7 +99,7 @@ theorem g0_sq_le (z : Nat) : R.Le (R.ofQ (invSucc (2 * z + 1)) * R.ofQ (invSucc 
   refine R.le_of_eqv_of_le (ofQ_mulE _ _) (R.le_of_le_of_eqv (R.ofQ_le ?_) (R.eqv_symm (R.eqv_trans
     (R.mul_respects (R.eqv_refl _) (ofQ_mulE _ _)) (ofQ_mulE _ _))))
   unfold Q.Le invSucc; simp only [mul_num, mul_den]; push_cast
-  have : ((2 * (z : Int) + 1 + 1) * (2 * z + 1 + 1)) = 4 * ((z + 1) * (z + 1)) := by ring
+  have : ((2 * (z : Int) + 1 + 1) * (2 * z + 1 + 1)) = 4 * ((z + 1) * (z + 1)) := by iring
   rw [this]
   have hP : (0 : Int) ≤ ((z : Int) + 1) * (z + 1) := Int.mul_nonneg (by omega) (by omega)
   generalize ((z : Int) + 1) * (z + 1) = P at *

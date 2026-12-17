@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxBSDpDefs
 import TDLean.Millennium.BSDGaussLeg
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -61,7 +62,7 @@ theorem chiP_legP {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) (r : Nat) : chiP p r
       have h2 : Y % (p : Int) = 1 := by rw [← hpow, h1]; rfl
       obtain ⟨c1, hc1⟩ := (emod_eq_iff p Y 1 (by decide) (by omega)).mp h2
       obtain ⟨c2, hc2⟩ := he
-      exact not_dvd_small h3 (n := 2) (by decide) (by decide) ⟨c2 - c1, by linear_combination hc2 - hc1⟩
+      exact not_dvd_small h3 (n := 2) (by decide) (by decide) ⟨c2 - c1, by ilinear_combination hc2 - hc1⟩
 
 /-! ## Counting square roots -/
 
@@ -118,7 +119,7 @@ theorem sum_leg_sqP {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) (c : Int) (hc : ¬
     intro n _
     rw [leg_mul hp h3]
     unfold leg
-    ring
+    iring
   rw [sumZ_congr p e, sumZ_add, sum_leg_addP hp c, Int.add_zero]
   exact sum_leg_shift hp h3 c hc
 
@@ -126,7 +127,7 @@ theorem sum_leg_sqP {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) (c : Int) (hc : ¬
 theorem sum_leg_sq0P {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) :
     sumZ (fun v => leg p ((v : Int) ^ 2)) p = p - 1 := by
   rw [← sum_leg_sq hp h3 0]
-  exact sumZ_congr p fun v _ => by congr 1; ring
+  exact sumZ_congr p fun v _ => by congr 1; iring
 
 /-! ## The fibre sums -/
 
@@ -148,13 +149,13 @@ theorem solve_wP {p : Nat} (hp1 : 1 < p) {b b' : Int} (hb : (b * b') % p = 1) (a
       constructor
       · intro ⟨m, hm⟩
         have := (emod_eq_iff p (b' * (t - a * v)) (w : Int) (by omega) (by omega)).mpr
-          ⟨k * w - b' * m, by linear_combination (-b') * hm + (w : Int) * hk⟩
+          ⟨k * w - b' * m, by ilinear_combination (-b') * hm + (w : Int) * hk⟩
         omega
       · intro h
         have e : ((w : Nat) : Int) = (b' * (t - a * v)) % p := by rw [h, hc]
         obtain ⟨m, hm⟩ := dvd_sub_emod p (b' * (t - a * v))
         rw [e]
-        exact ⟨-(b * m) + k * (t - a * v), by linear_combination (-b) * hm + (t - a * v) * hk⟩
+        exact ⟨-(b * m) + k * (t - a * v), by ilinear_combination (-b) * hm + (t - a * v) * hk⟩
     beta_reduce
     by_cases h : w = ((b' * (t - a * v)) % p).toNat
     · rw [if_pos (key.mpr h), if_pos h]
@@ -163,7 +164,7 @@ theorem solve_wP {p : Nat} (hp1 : 1 < p) {b b' : Int} (hb : (b * b') % p = 1) (a
 theorem unit_of_invP {p : Nat} (h3 : 3 ≤ p) {b b' : Int} (hb : (b * b') % p = 1) : ¬ (p : Int) ∣ b' := by
   intro ⟨m, hm⟩
   obtain ⟨k, hk⟩ := (emod_eq_iff p _ 1 (by decide) (by omega)).mp hb
-  exact not_dvd_small h3 (n := 1) (by decide) (by decide) ⟨b * m - k, by linear_combination (-1 : Int) * hk + b * hm⟩
+  exact not_dvd_small h3 (n := 1) (by decide) (by decide) ⟨b * m - k, by ilinear_combination (-1 : Int) * hk + b * hm⟩
 
 theorem mul_unitP {p : Nat} (hp : IsPrime p) {a b : Int} (ha : ¬ (p : Int) ∣ a) (hb : ¬ (p : Int) ∣ b) :
     ¬ (p : Int) ∣ a * b := fun h => (zdvd_mul hp a b h).elim ha hb
@@ -184,20 +185,20 @@ theorem quad_sumP {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) (a b t : Int) (hb : 
         apply hb
         obtain ⟨x, hx⟩ := ha
         obtain ⟨y, hy⟩ := hA
-        rcases zdvd_mul hp b b ⟨y - p * x * x, by linear_combination hy - (a + p * x) * hx⟩ with h | h <;> exact h
+        rcases zdvd_mul hp b b ⟨y - p * x * x, by ilinear_combination hy - (a + p * x) * hx⟩ with h | h <;> exact h
       have h2 : ¬ (p : Int) ∣ 2 := not_dvd_small h3 (by decide) (by decide)
       have hu : ¬ (p : Int) ∣ -2 * a * t := by
         intro h
         apply mul_unitP hp (mul_unitP hp h2 ha) ht
         obtain ⟨m, hm⟩ := h
-        exact ⟨-m, by linear_combination -hm⟩
+        exact ⟨-m, by ilinear_combination -hm⟩
       obtain ⟨c', hc'⟩ := exists_inv' hp _ hu
       have e := sumZ_affine p hp0 (leg p) (leg_periodic p) (-2 * a * t) c' (t ^ 2) hc'
       rw [sum_leg hp] at e
       rw [Int.neg_zero]
       refine Eq.trans (sumZ_congr p fun v _ => leg_congr p ?_) e
       obtain ⟨y, hy⟩ := hA
-      exact ⟨y * (v : Int) ^ 2, by linear_combination (v : Int) ^ 2 * hy⟩
+      exact ⟨y * (v : Int) ^ 2, by ilinear_combination (v : Int) ^ 2 * hy⟩
     · obtain ⟨A', hA'⟩ := exists_inv' hp _ hA
       have hl := leg_unit hp h3 _ hA
       have e1 : ∀ v, v < p → leg p ((a ^ 2 + b ^ 2) * (v : Int) ^ 2 - 2 * a * t * v + t ^ 2) =
@@ -205,7 +206,7 @@ theorem quad_sumP {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) (a b t : Int) (hb : 
         intro v _
         rw [← leg_mul hp h3]
         have e2 : (a ^ 2 + b ^ 2) * ((((a ^ 2 + b ^ 2) * (v : Int) - a * t)) ^ 2 + (b * t) ^ 2) =
-            (a ^ 2 + b ^ 2) ^ 2 * ((a ^ 2 + b ^ 2) * (v : Int) ^ 2 - 2 * a * t * v + t ^ 2) := by ring
+            (a ^ 2 + b ^ 2) ^ 2 * ((a ^ 2 + b ^ 2) * (v : Int) ^ 2 - 2 * a * t * v + t ^ 2) := by iring
         rw [e2, leg_sq_mul hp h3 _ _ hA]
       rw [sumZ_congr p e1, sumZ_mul_left]
       have hG : ∀ z, leg p (z ^ 2 + (b * t) ^ 2) = leg p ((z % p) ^ 2 + (b * t) ^ 2) := fun z =>
@@ -217,10 +218,10 @@ theorem quad_sumP {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) (a b t : Int) (hb : 
         show _ = leg p (_ ^ 2 + _)
         rw [Int.sub_eq_add_neg]
       have hbt : ¬ (p : Int) ∣ (b * t) ^ 2 := by
-        rw [show (b * t) ^ 2 = (b * t) * (b * t) by ring]
+        rw [show (b * t) ^ 2 = (b * t) * (b * t) by iring]
         exact mul_unitP hp (mul_unitP hp hb ht) (mul_unitP hp hb ht)
       rw [e4, sum_leg_sqP hp h3 _ hbt]
-      ring
+      iring
   · -- `p ∣ t`
     have ht : (p : Int) ∣ t := (zmodz_iff p t).mp hz
     rw [if_pos rfl]
@@ -229,9 +230,9 @@ theorem quad_sumP {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) (a b t : Int) (hb : 
       intro v _
       rw [← leg_mul hp h3]
       obtain ⟨m, hm⟩ := ht
-      exact leg_congr p ⟨-(2 * a * m * v) + m * t, by rw [hm]; ring⟩
+      exact leg_congr p ⟨-(2 * a * m * v) + m * t, by rw [hm]; iring⟩
     rw [sumZ_congr p e1, sumZ_mul_left, sum_leg_sq0P hp h3]
-    ring
+    iring
 
 /-- The fibre sums for `p ∤ b`. -/
 theorem fibP_unitb {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) (a b t : Int) (hb : ¬ (p : Int) ∣ b) :
@@ -251,7 +252,7 @@ theorem fibP_unitb {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) (a b t : Int) (hb :
   obtain ⟨m, hm⟩ := dvd_sub_emod p (b' * (t - a * v))
   generalize (b' * (t - a * v)) % p = R at hm ⊢
   exact ⟨-(k * (b * b' + 1) * (v : Int) ^ 2) - m * (R + b' * (t - a * v)), by
-    linear_combination (-(b * b' + 1) * (v : Int) ^ 2) * hk - (R + b' * (t - a * v)) * hm⟩
+    ilinear_combination (-(b * b' + 1) * (v : Int) ^ 2) * hk - (R + b' * (t - a * v)) * hm⟩
 
 /-- Transposition. -/
 theorem fibP_swap (p : Nat) (a b t : Int) : fibP p a b t = fibP p b a t := by
@@ -271,15 +272,15 @@ theorem sum_leg_twoP {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) :
     · subst h
       rw [if_pos rfl]
       calc sumZ (fun w => leg p (((0 : Nat) : Int) ^ 2 + (w : Int) ^ 2)) p
-          = sumZ (fun w => leg p ((w : Int) ^ 2)) p := sumZ_congr p fun w _ => by congr 1; push_cast; ring
+          = sumZ (fun w => leg p ((w : Int) ^ 2)) p := sumZ_congr p fun w _ => by congr 1; push_cast; iring
         _ = p - 1 := sum_leg_sq0P hp h3
-        _ = p + -1 := by ring
+        _ = p + -1 := by iring
     · rw [if_neg (by omega), Int.zero_add, ← sum_leg_sqP hp h3 ((v : Int) ^ 2) (fun hd => by
-        rcases zdvd_mul hp _ _ (show (p : Int) ∣ (v : Int) * v by rw [show (v : Int) * v = (v : Int) ^ 2 by ring]; exact hd) with h' | h' <;>
+        rcases zdvd_mul hp _ _ (show (p : Int) ∣ (v : Int) * v by rw [show (v : Int) * v = (v : Int) ^ 2 by iring]; exact hd) with h' | h' <;>
           exact TDLean.Millennium.BSD.CF.not_dvd_of_lt h hv h')]
       exact sumZ_congr p fun w _ => by rw [Int.add_comm]
   rw [sumZ_congr p e, sumZ_add, sumZ_single (fun _ => (p : Int)) 0 p (by omega), sumZ_const]
-  ring
+  iring
 
 /-- The fibre sums for `p ∣ a`, `p ∣ b`. -/
 theorem fibP_zz {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) (a b t : Int) (ha : (p : Int) ∣ a) (hb : (p : Int) ∣ b) :
@@ -293,10 +294,10 @@ theorem fibP_zz {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) (a b t : Int) (ha : (p
       · rfl
       · exfalso
         obtain ⟨m, hm⟩ := (zmodz_iff p _).mp h2
-        have : zmodz p t = true := (zmodz_iff p t).mpr ⟨x * v + y * w - m, by rw [hx, hy] at hm; linear_combination -hm⟩
+        have : zmodz p t = true := (zmodz_iff p t).mpr ⟨x * v + y * w - m, by rw [hx, hy] at hm; ilinear_combination -hm⟩
         rw [h1] at this; exact absurd this (by decide)
     · obtain ⟨m, hm⟩ := (zmodz_iff p _).mp h1
-      exact (zmodz_iff p _).mpr ⟨x * v + y * w - m, by rw [hx, hy, hm]; ring⟩
+      exact (zmodz_iff p _).mpr ⟨x * v + y * w - m, by rw [hx, hy, hm]; iring⟩
   unfold fibP
   cases h1 : zmodz p t
   · refine Eq.trans (sumZ_congr p fun v _ => ?_) (sumZ_zero p)
@@ -312,7 +313,7 @@ theorem fibP_val {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) (a b t : Int) :
     · rw [fibP_zz hp h3 a b t ha hb]
       have hA : (p : Int) ∣ a ^ 2 + b ^ 2 := by
         obtain ⟨x, hx⟩ := ha; obtain ⟨y, hy⟩ := hb
-        exact ⟨p * x * x + p * y * y, by rw [hx, hy]; ring⟩
+        exact ⟨p * x * x + p * y * y, by rw [hx, hy]; iring⟩
       rw [leg_dvd hp hA]
       cases zmodz p t
       · rw [if_neg (by decide)]; rfl

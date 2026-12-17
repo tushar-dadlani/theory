@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLineShift
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -52,13 +53,13 @@ theorem rpow_pred_le (n : Nat) :
     R.Le (R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc 0)) n)
       (R.ofQ (mq 4) * R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc 0)) (n + 1)) := by
   have hnat : (n + 2) * (n + 2) ≤ 4 * ((n + 1) * (n + 1)) := by
-    have e1 : (n + 2) * (n + 2) = n * n + 4 * n + 4 := by ring
-    have e2 : 4 * ((n + 1) * (n + 1)) = 4 * (n * n) + 8 * n + 4 := by ring
+    have e1 : (n + 2) * (n + 2) = n * n + 4 * n + 4 := by iring
+    have e2 : 4 * ((n + 1) * (n + 1)) = 4 * (n * n) + 8 * n + 4 := by iring
     omega
   refine R.le_trans (R.le_of_eqv (R.eqv_symm (inv_sq_rpow n))) (R.le_trans (R.ofQ_le
     (show Q.Le (invSucc n * invSucc n) (mq 4 * (invSucc (n + 1) * invSucc (n + 1))) by
       unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-      have := Int.ofNat_le.2 hnat; push_cast at this; ring_nf; ring_nf at this; omega))
+      have := Int.ofNat_le.2 hnat; push_cast at this; iring_nf; iring_nf at this; omega))
     (R.le_of_eqv (R.eqv_trans (RE.eqv [] (e1 := .const (mq 4 * (invSucc (n + 1) * invSucc (n + 1))))
       (e2 := .mul (.const (mq 4)) (.const (invSucc (n + 1) * invSucc (n + 1)))) fun _ => Q.eqv_refl _)
       (R.mul_respects (R.eqv_refl _) (inv_sq_rpow (n + 1))))))
@@ -85,7 +86,7 @@ theorem decay_shift {f : R → Cx} {K : Nat} (hD : TDecay f K) {c : R}
       refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq m))
         (e2 := .add (.const (mq (m + 1))) (.neg (.const (mq 1)))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]
-          push_cast; ring)) (R.le_trans (R.add_le_add h2 (R.le_refl _)) (R.le_of_eqv (RE.eqv
+          first | iring | (push_cast; iring))) (R.le_trans (R.add_le_add h2 (R.le_refl _)) (R.le_of_eqv (RE.eqv
           [R.abs (u + c)] (e1 := .add (.add (.var 0) (.const (mq 1))) (.neg (.const (mq 1))))
           (e2 := .var 0) fun v => by qring)))
     refine R.le_trans (hD m _ hm) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
@@ -94,7 +95,7 @@ theorem decay_shift {f : R → Cx} {K : Nat} (hD : TDecay f K) {c : R}
       (e1 := .mul (.const (mq K)) (.mul (.const (mq 4)) (.var 0)))
       (e2 := .mul (.const (mq (4 * K))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+        simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem decay_neg {f : R → Cx} {K : Nat} (hD : TDecay f K) : TDecay (fun u => f (-u)) K :=
   fun n u hu => hD n (-u) (R.le_trans hu (R.le_of_eqv (R.eqv_symm (R.abs_neg_eqv u))))
@@ -169,10 +170,10 @@ theorem Bq_refl {ω' : Nat → Nat → Nat} (hU' : LocUC (fun u => f (-u + R.ofQ
   have hq1 : Q.Le q 1 := Q.le_of_lt h1
   have eqq : Q.Eqv (q - q) 0 := by
     simp only [Q.sub_def']; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
   have eq0 : Q.Eqv (q - 0) q := by
     simp only [Q.sub_def']; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   have ha' : Q.Le (Q.abs (q - q)) (mq 1) := Q.le_of_eqv_of_le (Q.abs_respects (Q.eqv_symm eqq)) q_abs0
   have hb' : Q.Le (Q.abs (q - 0)) (mq 1) := Q.le_of_eqv_of_le (Q.abs_respects (Q.eqv_symm eq0)) hq
   have r := intI_refl q (pc_uc hU (argR_abs 0)) (pc_ucR hU) (P_respects hU 0) hq0 q_abs0 hq ha' hb'
@@ -185,7 +186,7 @@ theorem Bq_refl {ω' : Nat → Nat → Nat} (hU' : LocUC (fun u => f (-u + R.ofQ
         (RE.eqv [R.ofQ x, R.ofQ q] (e1 := .add (.neg (.add (.const (mq 0)) (.var 0))) (.var 1))
           (e2 := .add (.const (mq 0)) (.add (.var 1) (.neg (.var 0)))) fun v => by
             simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv mq ofInt
-            simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)
+            simp only [add_num, add_den, neg_num, neg_den]; first | iring | (push_cast; iring))
         (R.add_respects (R.eqv_refl _) (R.eqv_trans (RE.eqv [] (e1 := .add (.const q) (.neg (.const x)))
           (e2 := .const (q + -x)) fun _ => Q.eqv_refl _) (R.eqv_trans (R.eqv_symm (clamp_self
             (Q.sub_nonneg' hx1) (Q.le_trans (Q.add_le_add hq1 (Q.neg_le_neg' hx0))

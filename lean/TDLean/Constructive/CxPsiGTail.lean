@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxPsiDB
 import TDLean.Constructive.CxPsiNeg
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

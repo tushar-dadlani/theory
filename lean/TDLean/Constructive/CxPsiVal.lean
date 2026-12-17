@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPsiDB
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,7 +30,7 @@ theorem wPsiR_alg :
   RE.eqv [R.pi, sqS.toR, (hqS 2).toR, (hqS 1).toR, wG, eulerGamma.re] (e1 := (.add (.add (.mul (.mul (.const (-(mq 2 * invSucc 2))) (.var 0)) (.var 1)) (.add (.mul (.mul (.const (-(mq 3 * invSucc 7))) (.var 0)) (.var 2)) (.add (.mul (.mul (.const (invSucc 1)) (.var 0)) (.var 3)) (.mul (.mul (.const (invSucc 7)) (.var 0)) (.var 4))))) (.mul (.neg (.var 5)) (.mul (.const (invSucc 1)) (.mul (.mul (.const (mq 2)) (.var 0)) (.const (mq 2 * invSucc 2))))))) (e2 := (.add (.add (.add (.mul (.mul (.const (mq 2 * invSucc 2)) (.var 0)) (.add (.neg (.var 1)) (.neg (.var 5)))) (.neg (.mul (.mul (.const (mq 3 * invSucc 7)) (.var 0)) (.var 2)))) (.mul (.mul (.const (invSucc 1)) (.var 0)) (.var 3))) (.mul (.mul (.const (invSucc 7)) (.var 0)) (.var 4)))) fun v => by
     simp only [RE.ev]; unfold Q.Eqv
     simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-    push_cast; ring
+    push_cast; iring
 
 /-- **`wPsi = (2π/3)(S − γ) − (3π/8)ζ(4,¼) + (π/2)ζ(3,¼) + (π/8)G`.** -/
 theorem wPsi_val : Eqv wPsi (ofR wPsiR) := by

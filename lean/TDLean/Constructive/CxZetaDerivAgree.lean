@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRHalf
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -74,14 +75,14 @@ theorem deriv_unique_core {A0 A1 B0 B1 F G : Cx} {k M : Nat}
   refine R.le_of_eqv_of_le (RE.eqv [X] (e1 := .var 0)
     (e2 := .mul (.const (mq (M + 1))) (.mul (.const (invSucc M)) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring)
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring))
     (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) main) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (mq (M + 1))) (.add (.add (.mul (.const (invSucc k)) (.const (invSucc M)))
         (.mul (.const (invSucc k)) (.const (invSucc M)))) (.const 0)))
       (e2 := .const (invSucc k + invSucc k)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
           invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; push_cast; ring)))
+          show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))))
 
 /-! ## Moving right from `Re s > 1` -/
 
@@ -143,7 +144,7 @@ theorem zetaD_eq_zetaCD_core {j S : Nat} {s : Cx} (hs : ZHalf j s)
     (e2 := .add (.const 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
         invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
 
 /-- **`ζ'(s) = ζ_C'(s)` on `Re s > 1`**: the series `−Σ log n · n^{−s}` equals the derivative
   `−1/(s−1)² + η'(s)` of the continuation, for any parameters of the latter. -/

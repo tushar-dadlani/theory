@@ -22,6 +22,7 @@
 -/
 import TDLean.Constructive.CxThetaPiece
 import TDLean.Constructive.CxLamTrunc
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -310,12 +311,12 @@ theorem lEnd_abs {j : Nat} (hj : j ≤ 500) : Q.Le (Q.abs (lEnd j)) (mq 5) := by
 theorem lm_lo (j : Nat) : Q.Eqv (lMid j + -ldel) (lEnd j) := by
   unfold Q.Eqv lMid lEnd
   simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 theorem lm_hi (j : Nat) : Q.Eqv (lMid j + ldel) (lEnd (j + 1)) := by
   unfold Q.Eqv lMid lEnd
   simp only [add_num, add_den, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 theorem lEnd_nonneg (j : Nat) : Q.Le 0 (lEnd j) := by
   show (0 : Int) * 200 ≤ ((2 * j : Nat) : Int) * 1
@@ -622,7 +623,7 @@ theorem runV_sum (b : Q) : ∀ (ps : List PV) (a : Nat), runV b ps a = true →
     have v := valOK_spec hc
     rw [he] at v
     refine InB_congr (ball_add v (ih (a + 1) hr)) (qS_add _ _) (qS_add _ _) (Q.le_of_eqv ?_)
-    unfold Q.Eqv mq ofInt; simp only [List.length_cons, add_num, add_den, mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [List.length_cons, add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-! ## The value of `Λ(¼ + 2ib/2, χ₅)` from the certificates -/
 

@@ -30,7 +30,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.blk_lin
 
-/-- info: 'TDLean.Constructive.Cx.mq_dbl_sub' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.mq_dbl_sub' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.mq_dbl_sub
 
@@ -38,7 +38,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.mq_sub_zero
 
-/-- info: 'TDLean.Constructive.Cx.abs_eq_mq' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.abs_eq_mq' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.abs_eq_mq
 

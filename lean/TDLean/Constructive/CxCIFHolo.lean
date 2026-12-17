@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPsiHolo
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -62,7 +63,7 @@ theorem F_eq_S_cif {z : Cx} (hz4 : R.Le (norm (z + -z0)) (R.ofQ (invSucc (4 * m 
     (e2 := .add (.const 0) (.const (ofInt ((3 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
         invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-- The disk `‖z − z₀‖ ≤ ρ/4`. -/
 abbrev D4 (z0 : Cx) (m : Nat) (z : Cx) : Prop := R.Le (norm (z + -z0)) (R.ofQ (invSucc (4 * m + 3)))

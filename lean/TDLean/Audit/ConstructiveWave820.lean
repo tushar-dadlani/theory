@@ -14,11 +14,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.rstl
 
-/-- info: 'TDLean.Constructive.Cx.rssh1' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.rssh1' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.rssh1
 
-/-- info: 'TDLean.Constructive.Cx.rshd' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.rshd' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.rshd
 
@@ -70,7 +70,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.rs_head
 
-/-- info: 'TDLean.Constructive.Cx.rsS3c' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.rsS3c' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.rsS3c
 

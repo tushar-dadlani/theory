@@ -23,6 +23,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDistLabel
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -44,7 +45,7 @@ theorem c1_dom_alg (C A B : Nat) (r s : R) :
   RE.eqv [r, s] (e1 := .mul (.const (mq C)) (.mul (.mul (.const (mq A)) (.var 0)) (.mul (.const (mq B)) (.var 1))))
     (e2 := .mul (.mul (.const (mq (C * A))) (.var 0)) (.mul (.const (mq B)) (.var 1))) fun v => by
       simp only [RE.ev]; generalize v 0 = x0; generalize v 1 = x1; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem c1S_dom (p : Nat) {ph : Nat → Nat → Cx} {C : Nat} (hph : ∀ u v, R.Le (norm (ph u v)) (R.ofQ (mq C)))
     {L : Nat} {y : R} (hy : R.Le (R.ofQ (invSucc L)) y) (a b : Int) :
@@ -116,19 +117,19 @@ theorem cls_iff {u v : Nat} (hu : u < p) (hv : v < p) (a b : Int) :
   · rintro ⟨h1, h2⟩
     have s1 := dvd_four_p h1
     have s2 := dvd_four_p h2
-    have f1 : (p : Int) ∣ a - (u + p * t1) := dvd_of_dvd_two hm (dvd_of_eq_lin _ (Int.dvd_sub s1 s2) (by ring))
-    have f2 : (p : Int) ∣ b - (v + p * t2) := dvd_of_dvd_two hm (dvd_of_eq_lin _ (Int.dvd_add s1 s2) (by ring))
+    have f1 : (p : Int) ∣ a - (u + p * t1) := dvd_of_dvd_two hm (dvd_of_eq_lin _ (Int.dvd_sub s1 s2) (by iring))
+    have f2 : (p : Int) ∣ b - (v + p * t2) := dvd_of_dvd_two hm (dvd_of_eq_lin _ (Int.dvd_add s1 s2) (by iring))
     refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
-    · exact dvd_of_eq_lin _ (Int.dvd_add (dvd_four_p' h1) (Int.dvd_add m1 m2)) (by ring)
-    · exact dvd_of_eq_lin _ (Int.dvd_add (dvd_four_p' h2) (Int.dvd_sub m2 m1)) (by ring)
-    · exact dvd_of_eq_lin _ (Int.dvd_add f1 (Int.dvd_mul_right (p : Int) t1)) (by ring)
-    · exact dvd_of_eq_lin _ (Int.dvd_add f2 (Int.dvd_mul_right (p : Int) t2)) (by ring)
+    · exact dvd_of_eq_lin _ (Int.dvd_add (dvd_four_p' h1) (Int.dvd_add m1 m2)) (by iring)
+    · exact dvd_of_eq_lin _ (Int.dvd_add (dvd_four_p' h2) (Int.dvd_sub m2 m1)) (by iring)
+    · exact dvd_of_eq_lin _ (Int.dvd_add f1 (Int.dvd_mul_right (p : Int) t1)) (by iring)
+    · exact dvd_of_eq_lin _ (Int.dvd_add f2 (Int.dvd_mul_right (p : Int) t2)) (by iring)
   · rintro ⟨⟨g1, g2⟩, f1, f2⟩
-    have f1' : (p : Int) ∣ a - (u + p * t1) := dvd_of_eq_lin _ (Int.dvd_sub f1 (Int.dvd_mul_right (p : Int) t1)) (by ring)
-    have f2' : (p : Int) ∣ b - (v + p * t2) := dvd_of_eq_lin _ (Int.dvd_sub f2 (Int.dvd_mul_right (p : Int) t2)) (by ring)
+    have f1' : (p : Int) ∣ a - (u + p * t1) := dvd_of_eq_lin _ (Int.dvd_sub f1 (Int.dvd_mul_right (p : Int) t1)) (by iring)
+    have f2' : (p : Int) ∣ b - (v + p * t2) := dvd_of_eq_lin _ (Int.dvd_sub f2 (Int.dvd_mul_right (p : Int) t2)) (by iring)
     refine ⟨dvd_four_mul hm (Int.dvd_add f1' f2') ?_, dvd_four_mul hm (Int.dvd_sub f2' f1') ?_⟩
-    · exact dvd_of_eq_lin _ (Int.dvd_sub g1 (Int.dvd_add m1 m2)) (by ring)
-    · exact dvd_of_eq_lin _ (Int.dvd_sub g2 (Int.dvd_sub m2 m1)) (by ring)
+    · exact dvd_of_eq_lin _ (Int.dvd_sub g1 (Int.dvd_add m1 m2)) (by iring)
+    · exact dvd_of_eq_lin _ (Int.dvd_sub g2 (Int.dvd_sub m2 m1)) (by iring)
 
 end Cls
 

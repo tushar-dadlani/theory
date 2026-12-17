@@ -26,6 +26,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBeurling
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -169,7 +170,7 @@ theorem ev_master {x : R} {C j d : Nat} {σ τ : Q} (hσ : Q.Le (1 + mq 4 * invS
   have ht : Q.Le (1 + invSucc j) (σ + τ + -(mq 3 * invSucc j)) := by
     refine Q.le_trans (Q.le_of_eqv ?_) (Q.add_le_add hσ (Q.le_refl _))
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, mq, ofInt, invSucc,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   have eexp : R.Eqv (R.rpowNeg (R.ofQ τ) d * R.exp (R.lnat d * R.ofQ (invSucc j)) * R.exp (-(R.lnat d * R.ofQ σ)))
       (R.exp (-(R.lnat d * R.ofQ (invSucc j))) * R.exp (-(R.lnat d * R.ofQ (invSucc j))) *
         R.exp (-(R.lnat d * R.ofQ (σ + τ + -(mq 3 * invSucc j))))) :=

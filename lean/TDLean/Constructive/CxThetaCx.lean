@@ -15,6 +15,7 @@ import TDLean.Constructive.CxTermwise
 import TDLean.Constructive.CxMellin
 import TDLean.Constructive.CxRealPow
 import TDLean.Constructive.CxHurBox
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -90,7 +91,7 @@ theorem exp_neg_cube {y : R} (hy : R.Le (R.ofQ 0) y) : R.Le (R.exp (-y) * (y * y
         (.mul (.const (invSucc 2)) (.var 0))) (e2 := .var 0) fun v => by simp only [RE.ev]; qeq)))
   refine R.le_trans (R.le_of_eqv (RE.eqv [R.exp (-y), y] (e1 := .mul (.var 0) (.mul (.mul (.var 1) (.var 1)) (.var 1)))
     (e2 := .mul (.const 27) (.mul (.var 0) (.mul (.mul (.mul (.const (invSucc 2)) (.var 1)) (.mul (.const (invSucc 2)) (.var 1)))
-      (.mul (.const (invSucc 2)) (.var 1))))) fun v => by (simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den, show (27 : Q).num = 27 from rfl, show (27 : Q).den = 1 from rfl]; push_cast; ring)))
+      (.mul (.const (invSucc 2)) (.var 1))))) fun v => by (simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den, show (27 : Q).num = 27 from rfl, show (27 : Q).den = 1 from rfl]; push_cast; iring)))
     (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (by unfold Q.Le; decide)) (R.mul_le_mul_left' (R.exp_nonneg _)
       (R.le_trans h2 (R.le_of_eqv e3)))) (R.le_of_eqv (R.eqv_trans (R.mul_respects (R.eqv_refl _) (exp_neg_inv y))
         (RE.eqv [] (e1 := .mul (.const 27) (.const 1)) (e2 := .const 27) fun v => by simp only [RE.ev]; decide))))
@@ -371,7 +372,7 @@ theorem rem_coef (Kk X n : Nat) :
     (e2 := .const (mq (tK2 Kk X))) fun v => by
       simp only [RE.ev]; unfold tK2 Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
         show (27 : Q).num = 27 from rfl, show (27 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl,
-        show (4 : Q).den = 1 from rfl]; push_cast; ring
+        show (4 : Q).den = 1 from rfl]; push_cast; iring
 
 include hk hX in
 /-- **The remainder of one term**, summable: `≤ ‖h‖² K₂ (n+1)^{−2}` for `‖h‖ ≤ 1`. -/

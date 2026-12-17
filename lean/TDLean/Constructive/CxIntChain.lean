@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMh
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -69,7 +70,7 @@ theorem intI_sub_le {f : R → Cx} {M : Nat} {ω : Nat → Nat} (hf : UCI f M ω
 theorem div_mq {Y Z : R} (m : Nat) (h : R.Le (R.ofQ (mq (m + 1)) * Y) Z) : R.Le Y (R.ofQ (invSucc m) * Z) := by
   refine R.le_trans (R.le_of_eqv ?_) (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg m)) h)
   exact RE.eqv [Y] (e1 := .var 0) (e2 := .mul (.const (invSucc m)) (.mul (.const (mq (m + 1))) (.var 0))) fun v => by
-    simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **`1 ≤ e·e^{−εx/2}`** for `εx/2 ≤ 1`. -/
 theorem one_le_wv (e : Nat) {u : R} (hu : R.Le (R.ofQ (hqe e) * u) (R.ofQ 1)) :

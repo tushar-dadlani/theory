@@ -17,6 +17,7 @@ import TDLean.Constructive.CxBSD800Pc
 import TDLean.Constructive.CxBSD800Lat
 import TDLean.Constructive.CxBSD800Chi20
 import TDLean.Constructive.CxDirMul
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -90,7 +91,7 @@ theorem twG_pt (y : R) (a b : Int) :
   have hS : 1 * wOne (2 * b + 1) * wOne (2 * a + 1) + (-3) * wOne (2 * b + 1) * w5d (2 * a + 1) +
       (-3) * w5d (2 * b + 1) * wOne (2 * a + 1) + 5 * w5d (2 * b + 1) * w5d (2 * a + 1) +
       1 * w5c (2 * b + 1) * w5c (2 * a + 1) = 2 * phi5 ((2 * a + 1) * (2 * a + 1) + (2 * b + 1) * (2 * b + 1)) := by
-    unfold phi5; rw [w5_idG]; simp only [wOne]; ring
+    unfold phi5; rw [w5_idG]; simp only [wOne]; iring
   refine eqv_symm (eqv_trans (lin5_ofZ 1 (-3) (-3) 5 1 (wOne (2 * b + 1)) (wOne (2 * b + 1)) (w5d (2 * b + 1))
     (w5d (2 * b + 1)) (w5c (2 * b + 1)) (wOne (2 * a + 1)) (w5d (2 * a + 1)) (wOne (2 * a + 1)) (w5d (2 * a + 1))
     (w5c (2 * a + 1)) (latH y b) (latG y a)) ?_)
@@ -105,7 +106,7 @@ theorem twAS_pt (y : R) (n c : Int) :
   have hS : (-1) * wOne n * wOne (2 * c + 1) + 3 * wOne n * w5d (2 * c + 1) + 3 * w5d n * wOne (2 * c + 1) +
       (-5) * w5d n * w5d (2 * c + 1) + 1 * w5c n * w5c (2 * c + 1) =
         2 * phi5 (8 * (n * n) + 2 * ((2 * c + 1) * (2 * c + 1))) := by
-    unfold phi5; rw [w5_idF]; simp only [wOne]; ring
+    unfold phi5; rw [w5_idF]; simp only [wOne]; iring
   refine eqv_symm (eqv_trans (lin5_ofZ (-1) 3 3 (-5) 1 (wOne n) (wOne n) (w5d n) (w5d n) (w5c n)
     (wOne (2 * c + 1)) (w5d (2 * c + 1)) (wOne (2 * c + 1)) (w5d (2 * c + 1)) (w5c (2 * c + 1))
     (latA y n) (latS y c)) ?_)
@@ -120,7 +121,7 @@ theorem twSA_pt (y : R) (n c : Int) :
   have hS : (-1) * wOne (2 * n + 1) * wOne c + 3 * w5d (2 * n + 1) * wOne c + 3 * wOne (2 * n + 1) * w5d c +
       (-5) * w5d (2 * n + 1) * w5d c + 1 * w5c (2 * n + 1) * w5c c =
         2 * phi5 (2 * ((2 * n + 1) * (2 * n + 1)) + 8 * (c * c)) := by
-    unfold phi5; rw [w5_idF']; simp only [wOne]; ring
+    unfold phi5; rw [w5_idF']; simp only [wOne]; iring
   refine eqv_symm (eqv_trans (lin5_ofZ (-1) 3 3 (-5) 1 (wOne (2 * n + 1)) (w5d (2 * n + 1)) (wOne (2 * n + 1))
     (w5d (2 * n + 1)) (w5c (2 * n + 1)) (wOne c) (wOne c) (w5d c) (w5d c) (w5c c) (latS y n) (latA y c)) ?_)
   rw [hS]
@@ -229,7 +230,7 @@ theorem serGd {K j : Nat} (h : BZD (latGw w5d (R.exp t)) K j) :
     show Eqv (ofZ (w5d (2 * (((4 + 1) * k + 2 : Nat) : Int) + 1)) * gq (R.exp t)
       ((2 * (((4 + 1) * k + 2 : Nat) : Int) + 1) * (2 * (((4 + 1) * k + 2 : Nat) : Int) + 1))) _
     rw [w5d_one (x := 2 * (((4 + 1) * k + 2 : Nat) : Int) + 1) (by unfold res5; omega)]
-    exact eqv_trans (oz1 _) (eqv_trans (gq_pts _ 25 ((1 + 1) * k + 0) (by push_cast; ring))
+    exact eqv_trans (oz1 _) (eqv_trans (gq_pts _ 25 ((1 + 1) * k + 0) (by push_cast; iring))
       (eqv_symm (qt_scale t 24 _)))
 
 theorem bsgn_52 (k : Nat) : bsgn (((4 + 1) * k + 2 : Nat) : Int) = bsgn (k : Int) := by
@@ -254,8 +255,8 @@ theorem serHd {K j : Nat} (h : BZD (latHw w5d (R.exp t)) K j) :
       ((2 * (((4 + 1) * k + 2 : Nat) : Int) + 1) * (2 * (((4 + 1) * k + 2 : Nat) : Int) + 1)))) _
     rw [w5d_one (x := 2 * (((4 + 1) * k + 2 : Nat) : Int) + 1) (by unfold res5; omega), bsgn_52,
       show bsgn (k : Int) * (2 * (((4 + 1) * k + 2 : Nat) : Int) + 1) = 5 * (bsgn (k : Int) * (2 * (k : Int) + 1)) by
-        push_cast; ring]
-    exact eqv_trans (oz1 _) (eqv_trans (mul_respects (ofZ_mul _ _) (gq_congr _ (by push_cast; ring)))
+        push_cast; iring]
+    exact eqv_trans (oz1 _) (eqv_trans (mul_respects (ofZ_mul _ _) (gq_congr _ (by push_cast; iring)))
       (mul_assoc _ _ _))
 
 theorem serSd {K j : Nat} (h : BZD (latSw w5d (R.exp t)) K j) :
@@ -277,8 +278,8 @@ theorem serSd {K j : Nat} (h : BZD (latSw w5d (R.exp t)) K j) :
       (2 * ((2 * (((4 + 1) * k + 2 : Nat) : Int) + 1) * (2 * (((4 + 1) * k + 2 : Nat) : Int) + 1))))) _
     rw [w5d_one (x := 2 * (((4 + 1) * k + 2 : Nat) : Int) + 1) (by unfold res5; omega), bsgn_52,
       show bsgn (k : Int) * (2 * (((4 + 1) * k + 2 : Nat) : Int) + 1) = 5 * (bsgn (k : Int) * (2 * (k : Int) + 1)) by
-        push_cast; ring]
-    exact eqv_trans (oz1 _) (eqv_trans (mul_respects (ofZ_mul _ _) (gq_congr _ (by push_cast; ring)))
+        push_cast; iring]
+    exact eqv_trans (oz1 _) (eqv_trans (mul_respects (ofZ_mul _ _) (gq_congr _ (by push_cast; iring)))
       (mul_assoc _ _ _))
 
 theorem serAd {K j : Nat} (h : BZD (latAw w5d (R.exp t)) K j) : Eqv (bzs _ h) (thAt (t + R.lnat 199)) := by
@@ -299,7 +300,7 @@ theorem serAd {K j : Nat} (h : BZD (latAw w5d (R.exp t)) K j) : Eqv (bzs _ h) (t
         (ofZ (bsgn ((k : Int) + 1)) * qt (t + R.lnat 199) k)
       rw [w5d_one (x := (((4 + 1) * k + 4 + 1 : Nat) : Int)) (by unfold res5; omega),
         show bsgn (((4 + 1) * k + 4 + 1 : Nat) : Int) = bsgn ((k : Int) + 1) by simp only [bsgn]; push_cast; omega]
-      exact eqv_trans (oz1 _) (mul_respects (eqv_refl _) (eqv_trans (gq_pts _ 200 k (by push_cast; ring))
+      exact eqv_trans (oz1 _) (mul_respects (eqv_refl _) (eqv_trans (gq_pts _ 200 k (by push_cast; iring))
         (eqv_symm (qt_scale t 199 k))))
 
 end Ser

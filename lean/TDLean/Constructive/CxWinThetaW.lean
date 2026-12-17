@@ -28,6 +28,7 @@
 -/
 import TDLean.Constructive.CxWinThetaV
 import TDLean.Constructive.CxWinRH
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -87,7 +88,7 @@ theorem twgr_nozero (H : QsHd) {jd : Nat} (hq : Q.Le (H.δ + invSucc jd) (invSuc
     RE.eqv [] (e1 := .const (invSucc 3 + H.δ * invSucc 1 + invSucc (2 * m + 1)))
       (e2 := .mul (.const (invSucc 1)) (.const ((invSucc 1 + H.δ) + invSucc m))) fun v => by
         simp only [RE.ev]; generalize H.δ = d; unfold Q.Eqv invSucc
-        simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+        simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
   exact twgr_noXi H hq _ hz (2 * m + 1) (R.le_of_eqv_of_le e (R.le_trans h1 (R.le_of_eqv (R.eqv_symm (qgm_re s)))))
 
 /-! ## The growth hypothesis -/
@@ -99,7 +100,7 @@ theorem tw_hq {θ : Q} {jd : Nat} (hθ : Q.Le (θ + invSucc jd) (mq 3 * invSucc 
     Q.Le ((θ + -invSucc 1) + invSucc jd) (invSucc 3) := by
   have e1 : Q.Eqv ((θ + -invSucc 1) + invSucc jd) ((θ + invSucc jd) + -invSucc 1) := by
     generalize θ = t; generalize invSucc jd = i; unfold Q.Eqv invSucc
-    simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+    simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   exact Q.le_trans (Q.le_of_eqv e1) (Q.le_trans (Q.add_le_add hθ (Q.le_refl _)) (by decide))
 
 theorem tw_d0 {θ : Q} (hθ0 : Q.Le (invSucc 1) θ) : Q.Le 0 (θ + -invSucc 1) := by
@@ -127,7 +128,7 @@ theorem qgrowth_zerofree {θ : Q} (hθ0 : Q.Le (invSucc 1) θ) {jd : Nat} (hθ :
   intro j S s hs hS m hre h0
   refine twgr_nozero H hq j S s hs hS m (R.le_trans (R.ofQ_le (Q.le_of_eqv ?_)) hre) h0
   rw [hH]; generalize θ = t; generalize invSucc m = i; unfold Q.Eqv invSucc
-  simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 /-- **`(G_θ)` ⇒ `Θ ≤ θ` in the cut form** (`ThetaLe θ` written out: no rational `q > θ/2` is in `ZCut`). -/
 theorem qgrowth_theta {θ : Q} (hθ0 : Q.Le (invSucc 1) θ) {jd : Nat} (hθ : Q.Le (θ + invSucc jd) (mq 3 * invSucc 3))
@@ -138,7 +139,7 @@ theorem qgrowth_theta {θ : Q} (hθ0 : Q.Le (invSucc 1) θ) {jd : Nat} (hθ : Q.
   intro q hlt ⟨w, hz, k, hk⟩
   have e : Q.Eqv (invSucc 3 + H.δ * invSucc 1) (θ * invSucc 1) := by
     rw [hH]; generalize θ = t; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-    push_cast; ring
+    push_cast; iring
   refine twgr_noXi H hq w hz k (R.le_trans (R.ofQ_le ?_) hk)
   exact Q.add_le_add (Q.le_trans (Q.le_of_eqv e) (Q.le_of_lt hlt)) (Q.le_refl _)
 
@@ -174,7 +175,7 @@ theorem window_growth {θ : Q} {C : R} (h : WinGrowth θ C) : QGrowth θ := by
     (e2 := .mul (.mul (.const (mq 2)) (.var 1)) (.var 2)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; generalize v 2 = c; unfold Q.Eqv
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc,
-        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **Window form**: if the window sums cancel half the pole up to `C·e^{(θ−1/2)u}` (θ ∈ [1/2, 3/4)), then no zero of
   `(s−1)ζ(s)` has `Re s ≥ θ + 1/(m+1)`. A consequence of an unproved hypothesis; RH stays open. -/

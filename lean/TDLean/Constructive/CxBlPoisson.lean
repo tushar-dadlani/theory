@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxSegPoisson
 import TDLean.Constructive.CxBlaschkeLow
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -118,12 +119,12 @@ theorem re_g_sample {K : Nat} {B : List Cx} {u : Cx} {e : Q} (he : Q.Le e 1)
     (e2 := .mul (.const (invSucc 1)) (.add (.add (.add (.var 1) (.var 1)) (.add (.var 0) (.var 0)))
       (.neg (.add (.var 1) (.var 1))))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)
     (R.le_of_le_of_eqv s4 (RE.eqv [U, η, Λ] (e1 := .mul (.const (invSucc 1)) (.add (.add (.add (.var 0) (.var 0))
       (.add (.var 1) (.var 1))) (.neg (.add (.var 2) (.var 2)))))
       (e2 := .add (.add (.var 0) (.neg (.var 2))) (.var 1)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))
 
 /-- **The Poisson bound for the Blaschke-normalised model**: from `|p(R₁ω^j)|² ≤ e^{2U_j}` and
   `e^{2Λ} ≤ (R₁²)^{|L|}|C₀|²`, `Σ_j (Re H_j[c] − D)(U_j − Λ + η) ≤ ∫_α^β Re g`, `g` the truncated logarithm of `h`. -/

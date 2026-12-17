@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLMellin4
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,7 +33,7 @@ theorem nat_sq_bd (n : Nat) : 8 * ((n + 1) * (n + 1)) ≤ ((n + 1) * (n + 3)) * 
   have h := Nat.mul_le_mul_left ((n + 1) * (n + 1)) h9
   calc 8 * ((n + 1) * (n + 1)) ≤ (n + 1) * (n + 1) * 9 := by omega
     _ ≤ (n + 1) * (n + 1) * ((n + 3) * (n + 3)) := h
-    _ = ((n + 1) * (n + 3)) * ((n + 1) * (n + 3)) := by ring
+    _ = ((n + 1) * (n + 3)) * ((n + 1) * (n + 3)) := by iring
 
 /-- `e^{−(n+1)(n+3)} ≤ (1/4)(n+1)^{−2}`. -/
 theorem expM_le (n : Nat) :
@@ -48,7 +49,7 @@ theorem expM_le (n : Nat) :
       show (1 : Q).den = 1 from rfl]; push_cast
     have h3 := Int.ofNat_le.2 hnat
     push_cast at h3
-    exact le_of_le_of_eq (le_of_eq_of_le (by ring) h3) (by ring)
+    exact le_of_le_of_eq (le_of_eq_of_le (by iring) h3) (by iring)
   have h2 : R.Le (R.ofQ (mq 2) * R.ofQ (mq (4 * ((n + 1) * (n + 1))))) (R.ofQ (mq 2) * R.exp (R.ofQ (mq M))) :=
     R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq 2)) (.const (mq (4 * ((n + 1) * (n + 1))))))
       (e2 := .const (mq 2 * mq (4 * ((n + 1) * (n + 1))))) fun _ => Q.eqv_refl _))

@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZFQ
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -110,7 +111,7 @@ theorem q_near (T j : Nat) {s : Cx} (hs : (zcR T j).In s) (him : R.Le (R.abs s.i
         (etaD_norm_le hs1 hS5)) (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)))) (R.le_of_eqv ?_))
     exact RE.eqv [] (e1 := .add (.const (mq (etaB 1 5))) (.mul (.const (mq 3)) (.const (mq (etaDB 1 5)))))
       (e2 := .const (mq (etaB 1 5 + 3 * etaDB 1 5))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
   exact R.le_of_eqv_of_le (norm_respects (qTot_eq hz)) (rQ_bd' (zReg (T + 3)) s hz hA)
 
 /-! ### Away from the real axis: Cauchy's estimate -/
@@ -152,7 +153,7 @@ theorem disk_q (m : Nat) (hm : 10 ≤ m) : Q.Le 1 (⟨7, 5, by decide⟩ + -(inv
   generalize (m : Int) = x at *
   have h2 : 10 * x ≤ x * x := Int.mul_le_mul_of_nonneg_right hx (show (0 : Int) ≤ x by omega)
   have h3 : 10 * x * x ≤ x * x * x := Int.mul_le_mul_of_nonneg_right h2 (show (0 : Int) ≤ x by omega)
-  ring_nf; ring_nf at h2 h3; omega
+  iring_nf; iring_nf at h2 h3; omega
 
 theorem zD_pos (a : Nat) : 1 ≤ zD a := by unfold zD; omega
 
@@ -174,12 +175,12 @@ theorem ccq_bd (T : Nat) : R.Le (norm (ofR (R.ofQ (ccq T)))) (R.ofQ (mq 1)) :=
 
 theorem ccq_mul (T : Nat) : Q.Eqv (ccq T * mq ((T + 5) * zD (zaT T))) 1 := by
   unfold Q.Eqv ccq mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem hc1_q (m : Nat) : Q.Le ((1 + 1) * (mq (m + 1) * invSucc (4 * m + 3)) + -1) 0 := by
   unfold Q.Le invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
     show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+    show (0 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
 
 theorem hc2_q (m : Nat) :
     Q.Le ((1 + 1) * mq (m + 1) + (mq (3 * (m + 1)) * (mq (m + 1) * invSucc (4 * m + 3)) + -mq (3 * (m + 1)))) 0 := by
@@ -190,14 +191,14 @@ theorem hc2_q (m : Nat) :
   generalize (m : Int) = x at *
   have h2 : 0 ≤ x * x := Int.mul_nonneg hx hx
   have h3 : 0 ≤ x * x * x := Int.mul_nonneg h2 hx
-  ring_nf; ring_nf at h2 h3; omega
+  iring_nf; iring_nf at h2 h3; omega
 
 theorem hj_q (m : Nat) : Q.Le (invSucc (16 * m + 15) + invSucc (16 * m + 15)) (invSucc (4 * m + 3)) := by
   unfold Q.Le invSucc; simp only [add_num, add_den]; push_cast
   have hx : (0 : Int) ≤ m := Int.natCast_nonneg m
   generalize (m : Int) = x at *
   have h2 : 0 ≤ x * x := Int.mul_nonneg hx hx
-  ring_nf at h2 ⊢; omega
+  iring_nf at h2 ⊢; omega
 
 /-- The bound on `G'` away from the real axis. -/
 abbrev GB (T : Nat) : Nat := (T + 5) * zD (zaT T) * (12 * (zmT T + 1))
@@ -249,7 +250,7 @@ theorem q_far (T j : Nat) {s : Cx} (hs : (zcR T j).In s) (hr : ¬ Q.Le (Q.abs (s
       (R.abs_of_nonneg (ccq_nonneg T)) (R.eqv_refl _))) (R.le_trans (R.mul_le_mul_left' (ccq_nonneg T) hG) ?_))
     refine R.le_of_eqv (R.eqv_trans (RE.eqv [] (e1 := .mul (.const (ccq T)) (.mul (.const (mq (T + 5)))
       (.const (mq (zD (zaT T)))))) (e2 := .const (ccq T * mq ((T + 5) * zD (zaT T)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring) ?_)
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring) ?_)
     exact R.ofQ_eqv (Q.eqv_trans (ccq_mul T) (by decide))
   have d := cauchy_deriv (F := fun z => ofR (R.ofQ (ccq T)) * GT hw hbox z)
     (F' := fun z => ofR (R.ofQ (ccq T)) * GTD hw hbox z) hF
@@ -265,7 +266,7 @@ theorem q_far (T j : Nat) {s : Cx} (hs : (zcR T j).In s) (hr : ¬ Q.Le (Q.abs (s
         (R.abs (R.ofQ (ccq T)) * norm (GTD hw hbox s))) :=
       R.eqv_trans (RE.eqv [norm (GTD hw hbox s)] (e1 := .var 0)
         (e2 := .mul (.mul (.const (mq ((T + 5) * zD (zaT T)))) (.const (ccq T))) (.var 0)) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, ccq]; push_cast; ring)
+          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, ccq]; push_cast; iring)
         (R.eqv_trans (RE.eqv [norm (GTD hw hbox s), R.ofQ (ccq T)]
           (e1 := .mul (.mul (.const (mq ((T + 5) * zD (zaT T)))) (.var 1)) (.var 0))
           (e2 := .mul (.const (mq ((T + 5) * zD (zaT T)))) (.mul (.var 1) (.var 0))) fun v => by qr2)
@@ -274,7 +275,7 @@ theorem q_far (T j : Nat) {s : Cx} (hs : (zcR T j).In s) (hr : ¬ Q.Le (Q.abs (s
       (R.le_of_eqv_of_le (R.eqv_symm (norm_ofR_mul _ _)) d)) (R.le_of_eqv ?_))
     exact RE.eqv [] (e1 := .mul (.const (mq ((T + 5) * zD (zaT T)))) (.const (mq (2 * (1 * 2)) * mq (3 * (zmT T + 1)))))
       (e2 := .const (mq (GB T))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv GB; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv GB; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
   -- `Q = −G'/G` at `s`
   have hbs : Box (s.re.seq (32 * zmT T + 31)) (s.im.seq (32 * zmT T + 31)) (mq 4 * rho (zmT T)) s :=
     DB_box hDB (R.le_trans hnear (R.ofQ_le (near_le_db _)))
@@ -291,7 +292,7 @@ theorem qb_gen (A B K : Nat) (hA : A ≤ B) :
   R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_le (Int.ofNat_le.2 hA))) (R.ofQ_le (ofInt_nonneg _)))
     (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq B)) (.const (mq (2 * (K + 1)))))
       (e2 := .const (mq (B * (2 * (K + 1))))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring))
 
 /-- **`|Q| ≤ QB(T)` on the whole contour rectangle**, `QB(T) = O(T · polylog T)`. -/
 theorem qTot_bd (T j : Nat) {s : Cx} (hs : (zcR T j).In s) : R.Le (norm (qTot T s)) (R.ofQ (mq (QB T))) := by

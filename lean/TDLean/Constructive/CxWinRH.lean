@@ -19,6 +19,7 @@
 -/
 import TDLean.Constructive.CxWinSum
 import TDLean.Constructive.CxQShiftW
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

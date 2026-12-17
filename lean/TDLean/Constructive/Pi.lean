@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.TrigId
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -38,16 +39,16 @@ theorem tm_step2_le {q : Q} (hq0 : Le 0 q) (hq2 : Le q 2) {n : Nat} (hn : 1 ≤ 
       (Q.mul_nonneg (invSucc_nonneg _) (invSucc_nonneg _)) II) (by unfold Le; decide)
   refine le_of_eqv_of_le (Q.eqv_symm e) (Q.le_trans (Q.le_of_eqv (show Eqv _
     (tm q n * ((q * q) * (invSucc n * invSucc (n + 1)))) by
-      unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring))
+      unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring))
     (Q.le_trans (Q.mul_le_mul ht (Q.le_refl _)
       (Q.mul_nonneg (Q.mul_nonneg hq0 hq0) (Q.mul_nonneg (invSucc_nonneg _) (invSucc_nonneg _))) f)
       (Q.le_of_eqv (show Eqv (tm q n * 1) (tm q n) by
         unfold Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl, Int.natCast_mul]; ring))))
+          show (1 : Q).den = 1 from rfl, Int.natCast_mul]; iring))))
 
 theorem le_add_sub_of_le {S t1 t2 : Q} (h : Le t2 t1) : Le S ((S + t1) + -t2) :=
   le_of_eqv_of_le (show Eqv ((S + t2) + -t2) S by
-      unfold Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring)
+      unfold Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring)
     (Q.add_le_add (Q.add_le_add (Q.le_refl S) h) (Q.le_refl _))
 
 theorem sinT_odd_ge {q : Q} (hq0 : Le 0 q) (hq2 : Le q 2) :
@@ -78,7 +79,7 @@ theorem sinT_one_ge {q c : Q} (hq0 : Le 0 q) (hc : Le (q * q) c) :
     change Eqv (1 * q * invSucc 0 + -(1 * q * invSucc 0 * q * invSucc 1 * q * invSucc 2)) _
     unfold Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
       show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
   refine le_of_le_of_eqv (Q.add_le_add (Q.le_refl q) (Q.neg_le_neg' ?_)) (Q.eqv_symm e)
   exact Q.mul_le_mul (Q.mul_nonneg hq0 (Q.mul_nonneg hq0 hq0)) (Q.mul_le_mul hq0 (Q.le_refl q)
     (Q.mul_nonneg hq0 hq0) hc) (by unfold Le; decide) (Q.le_refl _)
@@ -95,7 +96,7 @@ theorem mul_nonneg_aux {a b e T : Q} (ha : Le 0 (a + e)) (hb : Le 0 (b + e)) (he
     (hT : Le (e * (a + e) + e * (b + e)) T) : Le 0 (a * b + T) := by
   have e1 : Eqv ((a + e) * (b + e) + (e * e + (T - (e * (a + e) + e * (b + e))))) (a * b + T) := by
     unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-      Int.natCast_mul]; ring
+      Int.natCast_mul]; iring
   refine le_of_le_of_eqv (add_nonneg (Q.mul_nonneg ha hb) (add_nonneg (Q.mul_nonneg he he) ?_)) e1
   exact le_sub_of_add_le (le_of_eqv_of_le (Q.eqv_symm (add_zero' _ 0 rfl)) hT)
 
@@ -105,7 +106,7 @@ theorem mul_nonneg_err (Bu Bv r : Nat) :
       (ofInt ((2 * (Bu + Bv + 4) : Nat) : Int) * invSucc r) := by
   unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
     show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- **A product of nonnegative reals is nonnegative.** -/
 theorem R.mul_nonneg {u v : R} (hu : R.Le (R.ofQ 0) u) (hv : R.Le (R.ofQ 0) v) :
@@ -141,7 +142,7 @@ theorem R.mul_ge {a b : R} {α β : Q} (hα : Q.Le 0 α) (hβ : Q.Le 0 β)
       fun v => by
         simp only [RE.ev]
         unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
       (R.add_le_add h (R.le_refl _))
   have p1 := R.mul_le_mul_ofQ hα (z hb)
   have p2 := R.mul_le_mul_ofQ hβ (z ha)
@@ -153,7 +154,7 @@ theorem R.mul_ge {a b : R} {α β : Q} (hα : Q.Le 0 α) (hβ : Q.Le 0 β)
       fun v => by
       simp only [RE.ev]
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
   · exact RE.eqv [a, b] (e1 := .add (.const (α * β)) (.add (.add
         (.mul (.const α) (.add (.var 1) (.neg (.const β))))
         (.mul (.const β) (.add (.var 0) (.neg (.const α)))))
@@ -161,7 +162,7 @@ theorem R.mul_ge {a b : R} {α β : Q} (hα : Q.Le 0 α) (hβ : Q.Le 0 β)
       (e2 := .mul (.var 0) (.var 1)) fun v => by
       simp only [RE.ev]
       unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-        Int.natCast_mul]; ring
+        Int.natCast_mul]; iring
 
 /-! ## The slope of `cos` on `[1, 2]` -/
 
@@ -183,7 +184,7 @@ theorem R.sin_ge_third {x : Q} (h1 : Q.Le 1 x) (h2 : Q.Le x 2) :
     (Q.mul_le_mul (by unfold Q.Le; decide) h1 (by unfold Q.Le qthird; decide) (Q.le_refl _)))
     (Q.le_of_eqv ?_)
   unfold Q.Eqv qthird; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl, Int.natCast_mul]; ring
+    show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl, Int.natCast_mul]; iring
 
 /-- `sin y ≥ y/2` at rational `y ∈ [0, 1]`. -/
 theorem R.sin_ge_half {y : Q} (h0 : Q.Le 0 y) (h1 : Q.Le y 1) :
@@ -195,7 +196,7 @@ theorem R.sin_ge_half {y : Q} (h0 : Q.Le 0 y) (h1 : Q.Le y 1) :
   refine Q.le_trans (Q.mul_le_mul h0 (Q.le_refl y) (by unfold Q.Le qhalf; decide)
     (show Q.Le qhalf ⟨5, 6, by decide⟩ by unfold Q.Le qhalf; decide)) (Q.le_of_eqv ?_)
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]; ring
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]; iring
 
 /-- **The slope**: `cos (p + d) + d/6 ≤ cos p` for rational `1 ≤ p`, `0 ≤ d ≤ 1`, `p + d ≤ 2`,
   from `cos (x − y) − cos (x + y) = 2 sin x sin y` at `x = p + d/2`, `y = d/2`. -/
@@ -208,19 +209,19 @@ theorem R.cos_slope {p d : Q} (hp : Q.Le 1 p) (hd0 : Q.Le 0 d) (hd1 : Q.Le d 1)
   have hyd : Q.Le (d * qhalf) d := Q.le_of_le_of_eqv (Q.mul_le_mul hd0 (Q.le_refl d)
     (by unfold Q.Le qhalf; decide) (show Q.Le qhalf 1 by unfold Q.Le qhalf; decide))
     (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl, Int.natCast_mul]; ring)
+      show (1 : Q).den = 1 from rfl, Int.natCast_mul]; iring)
   have hx1 : Q.Le 1 (p + d * qhalf) := Q.le_trans hp (Q.le_add_of_nonneg_right hy0)
   have hx2 : Q.Le (p + d * qhalf) 2 := Q.le_trans (Q.add_le_add (Q.le_refl p) hyd) hpd
   have ex1 : R.Eqv (R.ofQ p) (R.ofQ (p + d * qhalf) + -R.ofQ (d * qhalf)) :=
     RE.eqv [] (e1 := .const p) (e2 := .add (.const _) (.neg (.const _))) fun v => by
       simp only [RE.ev]
       unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-        Int.natCast_mul]; ring
+        Int.natCast_mul]; iring
   have ex2 : R.Eqv (R.ofQ (p + d)) (R.ofQ (p + d * qhalf) + R.ofQ (d * qhalf)) :=
     RE.eqv [] (e1 := .const (p + d)) (e2 := .add (.const _) (.const _)) fun v => by
       simp only [RE.ev]
       unfold Q.Eqv qhalf; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]
-      push_cast; ring
+      first | iring | (push_cast; iring)
   have cp := R.eqv_trans (R.cos_respects ex1) (R.cos_sub _ _)
   have cq := R.eqv_trans (R.cos_respects ex2) (R.cos_add _ _)
   have pr := R.mul_ge (by unfold Q.Le qthird; decide) (Q.mul_nonneg hy0
@@ -232,7 +233,7 @@ theorem R.cos_slope {p d : Q} (hp : Q.Le 1 p) (hd0 : Q.Le 0 d) (hd1 : Q.Le d 1)
     fun v => by
       simp only [RE.ev]
       unfold Q.Eqv qthird qhalf qsixth; simp only [add_num, add_den, mul_num, mul_den,
-        Int.natCast_mul]; push_cast; ring)) ?_
+        Int.natCast_mul]; first | iring | (push_cast; iring))) ?_
   refine R.le_of_le_of_eqv (R.add_le_add (R.le_refl _) (R.add_le_add pr pr)) ?_
   refine R.eqv_trans ?_ (R.eqv_symm cp)
   exact RE.eqv [R.cos (R.ofQ (p + d * qhalf)) * R.cos (R.ofQ (d * qhalf)),
@@ -240,7 +241,7 @@ theorem R.cos_slope {p d : Q} (hp : Q.Le 1 p) (hd0 : Q.Le 0 d) (hd1 : Q.Le d 1)
     (e1 := .add (.add (.var 0) (.neg (.var 1))) (.add (.var 1) (.var 1)))
     (e2 := .add (.var 0) (.var 1)) fun v => by
     simp only [RE.ev]
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-! ## Rational evaluation at rational points -/
 
@@ -262,13 +263,13 @@ theorem R.ofSeries_ofQ_close (S : Series) {a : Q} (ha : Q.Le (Q.abs a) (mq 2)) {
 theorem shift_ge {t z e i : Q} (h : Q.Le t (z + (e + i))) (hi : Q.Le 0 i) :
     Q.Le (t + -e) (z + (i + i)) :=
   Q.le_trans (Q.add_le_add h (Q.le_refl (-e))) (Q.le_trans (Q.le_of_eqv (show Q.Eqv _ (z + i) by
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring))
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring))
     (Q.add_le_add (Q.le_refl z) (Q.le_add_of_nonneg_right hi)))
 
 theorem shift_le {t z e i : Q} (h : Q.Le z (t + (e + i))) (hi : Q.Le 0 i) :
     Q.Le z ((t + e) + (i + i)) :=
   Q.le_trans h (Q.le_trans (Q.le_of_eqv (show Q.Eqv _ ((t + e) + i) by
-    unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring))
+    unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring))
     (Q.add_le_add (Q.le_refl _) (Q.le_add_of_nonneg_right hi)))
 
 theorem R.ofSeries_ofQ_ge (S : Series) {a : Q} (ha : Q.Le (Q.abs a) (mq 2)) {K : Nat}
@@ -304,10 +305,10 @@ def pzA : Nat → Q
       Q.norm (pzA s + pzT s) else pzA s
 
 theorem pzW_split (s : Nat) : Q.Eqv (pzW s) (pzT s + pzW (s + 1)) := by
-  unfold Q.Eqv pzW pzT; simp only [add_num, add_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv pzW pzT; simp only [add_num, add_den, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem pzW_two (s : Nat) : Q.Eqv (pzW (s + 1)) (pzT s + pzT s) := by
-  unfold Q.Eqv pzW pzT; simp only [add_num, add_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv pzW pzT; simp only [add_num, add_den, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem pzT_nonneg (s : Nat) : Q.Le 0 (pzT s) := by
   unfold Q.Le pzT; change (0 : Int) * _ ≤ _ * _; rw [Int.zero_mul]; exact Int.mul_nonneg
@@ -362,7 +363,7 @@ theorem pzInv_zero : pzInv 0 := by
       (R.ofQ_le (by unfold Q.Le; decide : Q.Le (cosT (1 + 1) 12 + tm (mq 2) 12) 0))
 
 theorem add_assoc_eqv (a b c : Q) : Q.Eqv ((a + b) + c) (a + (b + c)) := by
-  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- `X + c ≤ c'` with `c' = c` gives `X ≤ 0`. -/
 theorem R.le_zero_of_add_le {X : R} {c c' : Q} (h : R.Le (X + R.ofQ c) (R.ofQ c'))
@@ -370,17 +371,17 @@ theorem R.le_zero_of_add_le {X : R} {c c' : Q} (h : R.Le (X + R.ofQ c) (R.ofQ c'
   refine R.le_of_eqv_of_le (RE.eqv [X] (e1 := .var 0)
     (e2 := .add (.add (.var 0) (.const c)) (.neg (.const c))) fun v => by
       simp only [RE.ev]
-      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring)
+      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring)
     (R.le_of_le_of_eqv (R.add_le_add h (R.le_refl _)) ?_)
   exact RE.eqv [] (e1 := .add (.const c') (.neg (.const c))) (e2 := .const 0) fun v => by
     simp only [RE.ev]
     exact Q.eqv_trans (Q.add_respects hc (Q.eqv_refl _)) (show Q.Eqv (c + -c) 0 by
       unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
 
 theorem twelfths_eqv (t : Q) : Q.Eqv (t * q12 + t * q12) (t * qsixth) := by
   unfold Q.Eqv q12 qsixth; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- **The step keeps the invariant**, and the intervals are nested. -/
 theorem pzInv_succ {s : Nat} (h : pzInv s) :
@@ -464,11 +465,11 @@ theorem pow_two_three : ∀ k, 2 ^ (2 * k) * (k + 1) ≤ 3 ^ (2 * k)
   | 0 => by decide
   | k + 1 => by
     have ih := pow_two_three k
-    rw [show 2 * (k + 1) = 2 * k + 2 by ring, Nat.pow_add, Nat.pow_add]
+    rw [show 2 * (k + 1) = 2 * k + 2 by iring, Nat.pow_add, Nat.pow_add]
     generalize 2 ^ (2 * k) = A at ih ⊢
     generalize 3 ^ (2 * k) = B at ih ⊢
     have hA : A ≤ A * (k + 1) := Nat.le_mul_of_pos_right _ (Nat.succ_pos _)
-    have e : A * 2 ^ 2 * (k + 1 + 1) = 4 * (A * (k + 1)) + 4 * A := by ring
+    have e : A * 2 ^ 2 * (k + 1 + 1) = 4 * (A * (k + 1)) + 4 * A := by iring
     rw [e]
     generalize A * (k + 1) = X at ih hA ⊢
     omega
@@ -519,8 +520,8 @@ theorem pz_abs_right (s t : Nat) :
   refine abs_sub_le_of (Q.le_trans (pz_le s t) (Q.le_of_le_of_eqv
     (Q.le_add_of_nonneg_right (add_nonneg w w)) ?_))
     (Q.le_trans (Q.add_le_add (pz_le t s) (Q.le_refl _)) (Q.le_of_eqv ?_))
-  · unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
-  · unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  · unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
+  · unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 theorem R.le_abs_self' (u : R) : R.Le u (R.abs u) := fun n =>
   Q.le_trans (le_abs_self _) (Q.le_add_of_nonneg_right
@@ -531,7 +532,7 @@ theorem R.le_of_abs_add {X Y : R} {e : Q} (h : R.Le (R.abs (X + -Y)) (R.ofQ e)) 
   R.le_of_eqv_of_le (RE.eqv [X, Y] (e1 := .var 0) (e2 := .add (.add (.var 0) (.neg (.var 1)))
     (.var 1)) fun v => by
       simp only [RE.ev]
-      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring)
+      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring)
     (R.le_trans (R.add_le_add (R.le_trans (R.le_abs_self' _) h) (R.le_refl Y))
       (R.le_of_eqv (RE.eqv [Y] (e1 := .add (.const e) (.var 0)) (e2 := .add (.var 0) (.const e))
         fun v => by simp only [RE.ev]; exact Q.add_comm _ _)))
@@ -541,7 +542,7 @@ theorem R.ge_of_abs_add {X Y : R} {e : Q} (h : R.Le (R.abs (X + -Y)) (R.ofQ e)) 
   R.le_of_eqv_of_le (RE.eqv [X, Y] (e1 := .var 1) (e2 := .add (.neg (.add (.var 0)
     (.neg (.var 1)))) (.var 0)) fun v => by
       simp only [RE.ev]
-      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring)
+      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring)
     (R.le_trans (R.add_le_add (R.le_trans (R.le_abs_self' _)
         (R.le_of_eqv_of_le (R.abs_neg_eqv _) h)) (R.le_refl X))
       (R.le_of_eqv (RE.eqv [X] (e1 := .add (.const e) (.var 0)) (e2 := .add (.var 0) (.const e))
@@ -551,7 +552,7 @@ theorem lip_err_le (C n : Nat) {E : Q} (hE0 : Q.Le 0 E) (hE : Q.Le E (invSucc n 
     Q.Le (ofInt (C : Int) * E) (ofInt ((2 * C : Nat) : Int) * invSucc n) :=
   Q.le_trans (Q.mul_le_mul (ofInt_nonneg _) (Q.le_refl _) hE0 hE)
     (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
-      Int.natCast_mul]; push_cast; ring))
+      Int.natCast_mul]; first | iring | (push_cast; iring)))
 
 /-- `|cos (π/2) − cos c| ≤ C E` from `|π/2 − c| ≤ E`, `c ∈ [0, 2]`. -/
 theorem R.cos_piHalf_near {c E : Q} (hc0 : Q.Le 0 c) (hc2 : Q.Le c 2)
@@ -621,7 +622,7 @@ theorem R.sin_add_pi (x : R) : R.Eqv (R.sin (x + R.pi)) (-R.sin x) :=
       simp only [RE.ev]
       unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring))
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring))
 
 /-- **`cos (x + π) = −cos x`.** -/
 theorem R.cos_add_pi (x : R) : R.Eqv (R.cos (x + R.pi)) (-R.cos x) :=
@@ -633,13 +634,13 @@ theorem R.cos_add_pi (x : R) : R.Eqv (R.cos (x + R.pi)) (-R.cos x) :=
       simp only [RE.ev]
       unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring))
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring))
 
 theorem R.add_assoc_eqv (x a : R) : R.Eqv (x + (a + a)) ((x + a) + a) :=
   RE.eqv [x, a] (e1 := .add (.var 0) (.add (.var 1) (.var 1)))
     (e2 := .add (.add (.var 0) (.var 1)) (.var 1)) fun v => by
     simp only [RE.ev]
-    unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 theorem R.neg_neg_eqv (y : R) : R.Eqv (-(-y)) y :=
   RE.eqv [y] (e1 := .neg (.neg (.var 0))) (e2 := .var 0) fun v => by

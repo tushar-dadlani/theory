@@ -14,6 +14,7 @@ import TDLean.Constructive.CxLineSeries
 import TDLean.Constructive.CxRegroup
 import TDLean.Constructive.CxPsiSeries
 import TDLean.Constructive.CxFubini
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -57,7 +58,7 @@ theorem bth_half {t : Nat → Nat → Cx} {KA jA KB jB Kr : Nat}
         (.const (mq (jA + 2))))
       (e2 := .mul (.const (mq (KA * KB * (jA + 2) * (jB + 1)))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)))
+        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring)))
 
 theorem bth_alg (A S S' C Y : Cx) (h : Eqv S' S) :
     Eqv (A + -Y) ((A + -S) + (-(C + -S') + (C + -Y))) := by
@@ -70,7 +71,7 @@ theorem bth_alg (A S S' C Y : Cx) (h : Eqv S' S) :
 theorem bth_q (k : Nat) :
     Q.Le (invSucc (2 * k + 1) + (invSucc (2 * k + 1) + (invSucc (2 * k + 1) + invSucc (2 * k + 1))))
       (invSucc k + invSucc k) :=
-  Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring)
+  Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring)
 
 /-- **Fubini for dominated double series**: `Σ_i Σ_j t i j = Σ_j Σ_i t i j`. -/
 theorem fubiniD {t : Nat → Nat → Cx} {KA jA KB jB Kr Kc K1 j1 K2 j2 : Nat}

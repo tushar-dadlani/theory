@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxQ2Inst
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -50,12 +51,12 @@ theorem ellc_eight' {ℓc : R} {yq : Q} (hℓc : R.Eqv (R.exp ℓc) (R.ofQ (mq 2
   have hKE : R.Le (R.ofQ (mq (2 * (N + 1) ^ 8 * E1 ^ X))) (R.ofQ (mq (T + 1))) :=
     R.ofQ_le (ofInt_le (Int.ofNat_le.mpr hNT))
   have hqKE : Q.Eqv (mq (2 * (N + 1) ^ 8 * E1 ^ X)) (mq 2 * mq ((N + 1) ^ 8) * mq (E1 ^ X)) := by
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   have eKE : R.Eqv (R.ofQ (mq 2) * R.ofQ (mq ((N + 1) ^ 8)) * R.ofQ (mq (E1 ^ X))) (R.ofQ (mq (2 * (N + 1) ^ 8 * E1 ^ X))) :=
     R.eqv_symm (R.eqv_trans (R.ofQ_eqv hqKE) (R.eqv_trans (ofQ_mulA _ _) (R.mul_respects (ofQ_mulA _ _) (R.eqv_refl _))))
   have hq1 : Q.Eqv (invSucc T * mq (T + 1)) 1 := by
     unfold Q.Eqv invSucc mq ofInt
-    simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   have e1v : R.Eqv (R.ofQ (invSucc T) * R.ofQ (mq (T + 1))) (R.ofQ 1) :=
     R.eqv_trans (R.eqv_symm (ofQ_mulA _ _)) (R.ofQ_eqv hq1)
   have hT0 : R.Le (R.ofQ 0) (R.ofQ (invSucc T)) := R.ofQ_le (invSucc_nonneg T)

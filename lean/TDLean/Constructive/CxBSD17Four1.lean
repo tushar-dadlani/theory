@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSD17Defs
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,7 +33,7 @@ theorem eQ_mul17 (p a b : Nat) : Eqv (eQ p a * eQ p b) (eQ p (a + b)) := by
   exact eqv_trans (ee_add _ _) (ee_respects (RE.eqv [] (e1 := .add (.const (mq a * invSucc p)) (.const (mq b * invSucc p)))
     (e2 := .const (mq (a + b) * invSucc p)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; ring))
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; iring))
 
 /-- `e_q(a) e_q(b) = e_q((a + b) mod q)`. -/
 theorem eQ_mulm17 (p a b : Nat) : Eqv (eQ p a * eQ p b) (eQ p ((a + b) % (p + 1))) :=
@@ -44,7 +45,7 @@ theorem eQ417 (a b : Nat) : Eqv (eQ 3 a * eQ 16 b) (eQ 67 (17 * a + 4 * b)) := b
   exact eqv_trans (ee_add _ _) (ee_respects (RE.eqv [] (e1 := .add (.const (mq a * invSucc 3)) (.const (mq b * invSucc 16)))
     (e2 := .const (mq (17 * a + 4 * b) * invSucc 67)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; ring))
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; iring))
 
 /-- **CRT**: `e(n/68) = e((n mod 4)/4) e((13n mod 17)/17)`. -/
 theorem eQ68_split17 (n : Nat) : Eqv (eQ 67 n) (eQ 3 (n % 4) * eQ 16 ((13 * n) % 17)) := by
@@ -63,7 +64,7 @@ theorem eQ3_one17 : Eqv (eQ 3 1) I := by
       (e2 := .var 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
           show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring
+          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; iring
   exact eqv_trans (ee_trig _) ⟨R.eqv_trans (R.cos_respects h) R.cos_piHalf, R.eqv_trans (R.sin_respects h) R.sin_piHalf⟩
 
 theorem eQ3_two17 : Eqv (eQ 3 2) (-ofR (R.ofQ 1)) :=

@@ -28,6 +28,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLExpl23
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -222,7 +223,7 @@ theorem Z_low {w : Cx} (hw : P.HP w) : R.Le (R.ofQ (invSucc (2 * eB P.LB))) (nor
       (norm_respects (eqv_symm (exp_neg_mul (P.L w hw)))) (norm_mul_le_of hE))
   refine div_out1 h1 (Q.le_of_eqv ?_)
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- `ζ_P(w)` is apart from `0` on `Re w ≥ σ`. -/
 def Z_apart {w : Cx} (hw : P.HP w) : Apart0 (P.Z w hw) := ⟨_, P.Z_low hw⟩
@@ -259,7 +260,7 @@ theorem bgr_pk (hℓ : R.Le (R.ofQ 0) ℓ) : R.Le (ℓ * R.exp (-(ℓ * R.ofQ (i
   generalize R.exp (-(ℓ * R.ofQ (invSucc j))) = e
   exact RE.eqv [ℓ, e] (e1 := .mul (.var 0) (.var 1))
     (e2 := .mul (.const (mq (j + 1))) (.mul (.var 1) (.mul (.var 0) (.const (invSucc j))))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
 
 /-- `e^{−ℓ t} ≤ (d+1)^{−1−1/(j+1)}` for `ℓ ≥ log(d+1)`, `t ≥ 1 + 1/(j+1)`. -/
 theorem bgr_tail {d : Nat} (hℓ : R.Le (R.lnat d) ℓ) {t : Q} (ht : Q.Le (1 + invSucc j) t) :

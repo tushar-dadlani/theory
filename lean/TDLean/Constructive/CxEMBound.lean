@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEMTaylor
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -50,14 +51,14 @@ include hS in
 theorem emA_bd : R.Le (norm (emA s)) (R.ofQ (mq (S + 1))) :=
   R.le_trans (norm_mul_le _ _) (R.le_trans (rmul_le2 (sm1_bd hS) (norm_q_le1 (by unfold Q.Le Q.abs mq ofInt invSucc; decide))
     (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv (R.eqv_trans (mq_mul _ _) (R.ofQ_eqv (by
-      unfold Q.Eqv mq ofInt; simp only [Int.natCast_mul]; push_cast; ring)))))
+      unfold Q.Eqv mq ofInt; simp only [Int.natCast_mul]; first | iring | (push_cast; iring))))))
 
 include hS in
 theorem emB_bd : R.Le (norm (emB s)) (R.ofQ (mq (S * (S + 1)))) :=
   R.le_trans (norm_mul_le _ _) (R.le_trans (rmul_le2 (R.le_trans (norm_mul_le _ _) (R.le_trans (rmul_le2 hS (sm1_bd hS)
     (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv (mq_mul _ _))))
     (norm_q_le1 (by unfold Q.Le Q.abs mq ofInt invSucc; decide)) (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _))
-    (R.le_of_eqv (R.eqv_trans (mq_mul _ _) (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [Int.natCast_mul]; push_cast; ring)))))
+    (R.le_of_eqv (R.eqv_trans (mq_mul _ _) (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [Int.natCast_mul]; first | iring | (push_cast; iring))))))
 
 include hS in
 theorem emc_gen {x : Cx} (h : R.Le (norm x) (norm (emA s) + (norm (emB s) + norm (emB s)) + R.ofQ (mq 1))) :

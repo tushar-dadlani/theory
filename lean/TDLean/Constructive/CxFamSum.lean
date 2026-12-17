@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxFamAvg
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -163,7 +164,7 @@ theorem fam_prog (q : Nat) (hq : 0 < q) (φ : Nat → R) (h0 : ∀ d, R.Le (R.of
     refine R.le_trans (R.le_of_eqv ?_) (h0 0)
     exact RE.eqv [φ 0] (e1 := .add (.mul (.const (mq q)) (.mul (.const 0) (.var 0))) (.mul (.const (mq 0)) (.var 0)))
       (e2 := .const 0) fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
   | D + 1 => by
     have ih := fam_prog q hq φ h0 hm D
     have hmD := hm D
@@ -186,7 +187,7 @@ theorem fam_prog (q : Nat) (hq : 0 < q) (φ : Nat → R) (h0 : ∀ d, R.Le (R.of
       refine R.eqv_trans (RE.eqv [Qq, S, P'] (e1 := .add (.mul (.var 0) (.add (.var 1) (.mul (.const 1) (.var 2)))) (.mul (.const (mq 0)) (.var 2)))
         (e2 := .add (.mul (.var 0) (.var 1)) (.mul (.var 0) (.var 2))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den,
-            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)
+            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)
         (R.eqv_trans (R.add_respects (R.eqv_refl _) (R.mul_respects hqq (R.eqv_refl _))) ?_)
       exact RE.eqv [Qq, S, P', r] (e1 := .add (.mul (.var 0) (.var 1)) (.mul (.add (.var 3) (.const 1)) (.var 2)))
         (e2 := .add (.add (.mul (.var 0) (.var 1)) (.mul (.var 3) (.var 2))) (.var 2)) fun v => by qrc
@@ -281,7 +282,7 @@ theorem fam_ES_le (p M : Nat) :
     have a2 := R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg (p + 2))) a1
     refine R.le_trans (R.le_of_eqv ?_) a2
     exact RE.eqv [S] (e1 := .var 0) (e2 := .mul (.const (invSucc (p + 2))) (.mul (.const (mq (p + 3))) (.var 0))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
   have e12 : R.Eqv X (L * S + L * R.ofQ (invSucc p) * T) := R.eqv_trans h2 (R.add_respects h3 h4)
   have b1 : R.Le (L * S) (L * (R.ofQ (invSucc (p + 2)) * T)) := R.mul_le_mul_left' hL0 hS
   have b3 : R.Le (L * T * R.ofQ (invSucc (p + 2) + invSucc p)) (L * (R.ofQ (mq 2) * Q2) * R.ofQ (invSucc (p + 2) + invSucc p)) :=

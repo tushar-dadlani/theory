@@ -14,6 +14,7 @@
 import TDLean.Constructive.CxLambdaSeries
 import TDLean.Constructive.ThreeFourOne
 import TDLean.Constructive.CxZetaLine
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -28,7 +29,7 @@ macro "qr34" : tactic =>
     mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
     show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl,
-    show (4 : Q).den = 1 from rfl]; try (push_cast; ring); try simp))
+    show (4 : Q).den = 1 from rfl]; try (first | iring | (push_cast; iring)); try simp))
 
 /-- **The real part of a term**: `Re(Λ(n) n^{−σ−iτ}) = Λ(n) · e^{−σ log n} · cos(−τ log n)`. -/
 theorem lam_re (σ τ : R) (d : Nat) :
@@ -107,7 +108,7 @@ theorem lam_341 {j : Nat} {σ : R} (hσ : R.Le (R.ofQ 1 + R.ofQ (invSucc j)) σ)
       (.const (ofInt ((16 : Nat) : Int) * invSucc k))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
           Int.natCast_mul, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl,
-          show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; push_cast; ring
+          show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 end Cx
 

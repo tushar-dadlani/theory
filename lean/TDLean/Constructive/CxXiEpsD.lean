@@ -22,6 +22,7 @@
 import TDLean.Constructive.CxZetaEpsD
 import TDLean.Constructive.CxXiConj
 import TDLean.Constructive.CxRadPig
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,7 +33,7 @@ namespace Cx
 /-- `|x| ≤ c` from `−c ≤ x ≤ c` (local copy). -/
 theorem xe_abs_le {x : R} {c : Q} (h1 : R.Le (R.ofQ (-c)) x) (h2 : R.Le x (R.ofQ c)) : R.Le (R.abs x) (R.ofQ c) :=
   R.abs_le_of_both h2 (R.le_trans (R.neg_le_neg h1) (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (-c))) (e2 := .const c)
-    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)))
+    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))
 
 theorem xe_neg_le (n : Nat) : Q.Le (-(mq n)) 0 := by
   unfold Q.Le mq ofInt; simp only [neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; omega

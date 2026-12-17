@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxKern3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -45,7 +46,7 @@ theorem mq_add_mul (p q r s : Nat) :
     R.Eqv (R.ofQ (mq p) * R.ofQ (mq q) + R.ofQ (mq r) * R.ofQ (mq s)) (R.ofQ (mq (p * q + r * s))) :=
   RE.eqv [] (e1 := .add (.mul (.const (mq p)) (.const (mq q))) (.mul (.const (mq r)) (.const (mq s))))
     (e2 := .const (mq (p * q + r * s))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem eKf_bd (c a : Cx) {M : Nat} {w : Cx} (hw : R.Le (norm w) (R.ofQ (mq M))) :
     R.Le (norm (eKf c a w)) (R.ofQ (mq (eMF c a M))) :=
@@ -63,7 +64,7 @@ theorem eKd_bd (c a : Cx) {M : Nat} {w : Cx} (hw : R.Le (norm w) (R.ofQ (mq M)))
   exact RE.eqv [] (e1 := .add (.mul (.const (mq (cxM c))) (.const 1)) (.mul (.const (mq (cxM a))) (.const (mq (cxB M)))))
     (e2 := .const (mq (cxM c + cxM a * cxB M))) fun _ => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **`(exp(c x + a eˣ))′ = exp(c x + a eˣ)·(c + a eˣ)`** along `[−M, M]`. -/
 theorem eE_hasDerivRM (c a : Cx) (M : Nat) :
@@ -86,7 +87,7 @@ theorem eE_uci (c a : Cx) {M : Nat} (hM : 1 ≤ M) : ∃ ω, UCI (eE c a) M ω :
       (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) (eKd_bd c a (nofR_le hx)))
         (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (cxB (eMF c a M)))) (.const (mq (eBd c a M))))
           (e2 := .const (mq (cxB (eMF c a M) * eBd c a M))) fun _ => by
-            simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))))
+            simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))))
     (eE_resp c a)⟩
 
 /-! ## The identity -/

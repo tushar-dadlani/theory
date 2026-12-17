@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxGeom
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -164,7 +165,7 @@ theorem lip_eeS {κ : R} {K : Nat} (hκ : R.Le (R.abs κ) (R.ofQ (mq K))) :
     (.mul (.const (mq (16 * K))) (.var 0))) (e2 := .mul (.const (mq (16 * K + 1))) (.var 0))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-! ## The expansion integrated -/
 
@@ -172,7 +173,7 @@ theorem qpw_mq (a : Nat) : ∀ n, Q.Eqv (qpw (mq a) n) (mq (a ^ n))
   | 0 => by rw [Nat.pow_zero]; change Q.Eqv 1 (mq 1); unfold Q.Eqv mq ofInt; decide
   | n + 1 => Q.eqv_trans (Q.mul_respects (qpw_mq a n) (Q.eqv_refl _)) (by
       unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul, Nat.pow_succ]
-      push_cast; ring)
+      first | iring | (push_cast; iring))
 
 theorem norm_ofQ_qpw (a n : Nat) : R.Le (norm (ofR (R.ofQ (qpw (mq a) n)))) (R.ofQ (mq (a ^ n))) :=
   norm_ofR_le (R.le_of_eqv (R.eqv_trans (R.abs_of_nonneg (R.ofQ_le (qpw_nonneg' (ofInt_nonneg _)

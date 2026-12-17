@@ -28,6 +28,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSpeiserSign
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -173,7 +174,7 @@ theorem lg_re_low' {e S : Nat} {z : Cx} (hz : LD e S z) {c q : Q} (hc : R.Le (R.
 theorem dgl_qinv_mul {c : Q} (h : 0 < c.num) : Q.Eqv (c * qinvS c) 1 := by
   unfold qinvS; rw [dif_pos h]; unfold Q.Eqv
   simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; rw [Int.toNat_of_nonneg (Int.le_of_lt h)]; ring
+  push_cast; rw [Int.toNat_of_nonneg (Int.le_of_lt h)]; iring
 
 theorem dgl_qinv_nonneg (c : Q) : Q.Le 0 (qinvS c) := by
   unfold qinvS; split

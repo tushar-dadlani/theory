@@ -13,6 +13,7 @@
   Nothing here is progress on RH. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxQShiftH
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -46,7 +47,7 @@ theorem qq_bern : ∀ n, Q.Le (qkq n * (1 + mq n * qqδ)) 1
 theorem qq_mono (n : Nat) : Q.Le (qkq (n + 1)) (qkq n) :=
   Q.le_trans (Q.mul_le_mul (qkq_nonneg n) (Q.le_refl _) qvθ_nonneg qvθ_le1) (Q.le_of_eqv (by
     unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast
-    ring))
+    iring))
 
 theorem qq_kb (k : Nat) : Q.Le (mq (k + 1)) (1 + mq (15 * (k + 1)) * qqδ) := by
   unfold Q.Le qqδ mq ofInt invSucc
@@ -59,11 +60,11 @@ theorem qq_le_inv (k : Nat) : Q.Le (qkq (15 * (k + 1))) (invSucc k) := by
     Q.le_trans (Q.mul_le_mul (qkq_nonneg _) (Q.le_refl _) (ofInt_nonneg _) (qq_kb k)) (qq_bern _)
   have e : Q.Eqv (qkq (15 * (k + 1))) (qkq (15 * (k + 1)) * mq (k + 1) * invSucc k) := by
     generalize qkq (15 * (k + 1)) = a
-    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
   refine Q.le_trans (Q.le_of_eqv e) (Q.le_trans (Q.mul_le_mul (Q.mul_nonneg (qkq_nonneg _) (ofInt_nonneg _)) h1
     (invSucc_nonneg k) (Q.le_refl _)) (Q.le_of_eqv ?_))
   unfold Q.Eqv invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 /-- **`‖X‖ ≤ K·θ^{n+1}` for all `n` ⇒ `X = 0`.** -/
 theorem qq_small {X : Cx} {Kc : Nat} (h : ∀ n, R.Le (norm X) (R.ofQ (mq Kc) * R.ofQ (qkq (n + 1)))) :
@@ -76,7 +77,7 @@ theorem qq_small {X : Cx} {Kc : Nat} (h : ∀ n, R.Le (norm X) (R.ofQ (mq Kc) * 
     (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq Kc)) (.const (invSucc k)))
       (e2 := .add (.const 0) (.const (ofInt (Kc : Int) * invSucc k))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq; simp only [add_num, add_den, mul_num, mul_den,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))))
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring))))
 
 /-! ## `(3 − s)^{n+1}/3^{n+1}` -/
 
@@ -178,7 +179,7 @@ theorem qq_ident (H : QsH) {c : Nat} (hl : ∀ z, qyR.In z → R.Le (R.ofQ (invS
       (.const (mq 10 * (mq (13 * B) * q))))
     (e2 := .mul (.const (mq (8 * (a + b) + 2 * a + 128 * k + 130 * B))) (.const q)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-        Int.natCast_add]; push_cast; ring
+        Int.natCast_add]; push_cast; iring
 
 end Cx
 

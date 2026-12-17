@@ -11,7 +11,7 @@ import TDLean.Constructive.CxGridIVT
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dIvt
 
-/-- info: 'TDLean.Constructive.Cx.q3e' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.q3e' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.q3e
 
@@ -35,7 +35,7 @@ import TDLean.Constructive.CxGridIVT
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.q3k
 
-/-- info: 'TDLean.Constructive.Cx.gIdx' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.gIdx' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.gIdx
 
@@ -43,19 +43,19 @@ import TDLean.Constructive.CxGridIVT
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.grid_ivt
 
-/-- info: 'TDLean.Constructive.Cx.ivtPt' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ivtPt' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ivtPt
 
-/-- info: 'TDLean.Constructive.Cx.grid_step_eqv' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.grid_step_eqv' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.grid_step_eqv
 
-/-- info: 'TDLean.Constructive.Cx.grid_end_eqv' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.grid_end_eqv' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.grid_end_eqv
 
-/-- info: 'TDLean.Constructive.Cx.grid_zero_eqv' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.grid_zero_eqv' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.grid_zero_eqv
 

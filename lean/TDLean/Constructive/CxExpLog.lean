@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXi
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -175,11 +176,11 @@ theorem lstep (hM : 1 ≤ M) (K : Nat) {t t' : Q} (ht : Q.Le (Q.abs t) (mq M))
       (mq (2 * elC c B') * Δ) by
         refine Q.eqv_trans (Q.add_respects (Q.mul_respects (Q.eqv_refl _) hAbs)
           (Q.mul_respects (Q.eqv_refl _) hAbs)) ?_
-        unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)))
+        unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring))))
   have hI2 : R.Le (norm I) (R.ofQ (mq (2 * elC c B'))) :=
     R.le_trans hI' (R.ofQ_le (Q.le_of_le_of_eqv (Q.mul_le_mul_left' (ofInt_nonneg _) hΔ1)
       (by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring)))
+        show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))))
   have hn0 := norm_nonneg I
   have e2 : R.Le (norm (exp I + -(ofR (R.ofQ 1) + I)))
       (R.ofQ (mq (2 * elC c B') * Δ) * R.ofQ (mq (2 * elC c B') * Δ) * R.ofQ (mq (eB (2 * elC c B')))) :=
@@ -216,7 +217,7 @@ theorem lstep (hM : 1 ≤ M) (K : Nat) {t t' : Q} (ht : Q.Le (Q.abs t) (mq M))
       simp only [RE.ev]; generalize elC c B' = C; generalize eB (2 * C) = E
       unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 end
 
@@ -231,17 +232,17 @@ theorem pΔ_nonneg {a b : Q} (hab : Q.Le a b) (N : Nat) : Q.Le 0 (pΔ a b N) :=
 theorem pt_step {a b : Q} {N k : Nat} (hk : k ≤ N) : Q.Eqv (ptk a b N (k + 1) + -ptk a b N k) (pΔ a b N) := by
   unfold ptk; rw [Nat.min_eq_left (by omega : k + 1 ≤ N + 1), Nat.min_eq_left (by omega : k ≤ N + 1)]
   generalize pΔ a b N = d
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem pt_zero (a b : Q) (N : Nat) : Q.Eqv (ptk a b N 0) a := by
   unfold ptk; rw [Nat.min_eq_left (Nat.zero_le _)]
   generalize pΔ a b N = d
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem pt_last (a b : Q) (N : Nat) : Q.Eqv (ptk a b N (N + 1)) b := by
   unfold ptk pΔ; rw [Nat.min_self]
   unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem pt_ge {a b : Q} (hab : Q.Le a b) (N k : Nat) : Q.Le a (ptk a b N k) :=
   le_add_of_nonneg_right (Q.mul_nonneg (ofInt_nonneg _) (pΔ_nonneg hab N))
@@ -254,7 +255,7 @@ theorem pt_le {a b : Q} (hab : Q.Le a b) (N k : Nat) : Q.Le (ptk a b N k) b := b
       (ofInt_le (Int.ofNat_le.2 hm))) (Q.mul_comm _ _))
   refine Q.le_trans (Q.add_le_add (Q.le_refl a) h1) (Q.le_of_eqv ?_)
   unfold pΔ Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem pt_abs {a b : Q} {M : Nat} (hab : Q.Le a b) (ha : Q.Le (Q.abs a) (mq M))
     (hb : Q.Le (Q.abs b) (mq M)) (N k : Nat) : Q.Le (Q.abs (ptk a b N k)) (mq M) :=
@@ -275,7 +276,7 @@ theorem pt_succ {a b : Q} {N k : Nat} (hk : k ≤ N) :
     Q.Eqv (ptk a b N (k + 1)) (ptk a b N k + pΔ a b N) := by
   unfold ptk; rw [Nat.min_eq_left (by omega : k + 1 ≤ N + 1), Nat.min_eq_left (by omega : k ≤ N + 1)]
   generalize pΔ a b N = d
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem pt_lt {a b : Q} (hab : Q.Lt a b) {N k : Nat} (hk : k ≤ N) :
     Q.Lt (ptk a b N k) (ptk a b N (k + 1)) :=
@@ -342,25 +343,25 @@ theorem pcB (N : Nat) {k : Nat} (hk : k ≤ N) :
   refine R.le_trans hI (R.le_of_eqv (R.ofQ_eqv (Q.eqv_trans (Q.add_respects (Q.mul_respects
     (Q.eqv_refl _) hA) (Q.mul_respects (Q.eqv_refl _) hA)) ?_)))
   generalize pΔ a b N = d
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 include hB' in
 theorem pcS (N : Nat) : ∀ n, n ≤ N + 1 →
     R.Le (norm (esum (piece hlow hgu hab ha hb N) n)) (R.ofQ (mq n * (mq (2 * elC c B') * pΔ a b N)))
   | 0, _ => R.le_trans norm_zero_le' (R.ofQ_le (Q.le_of_eqv (by
       unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring)))
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))))
   | n + 1, hn => R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (pcS N n (by omega))
       (pcB hlow hB' hgu hab ha hb N (by omega))) (R.le_of_eqv (R.eqv_trans (R.eqv_symm (ofQ_add' _ _))
         (R.ofQ_eqv (by generalize mq (2 * elC c B') * pΔ a b N = d
                        unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]
-                       push_cast; ring_nf)))))
+                       push_cast; iring_nf)))))
 
 include ha hb in
 theorem width_le (N : Nat) : Q.Le (mq (N + 1) * pΔ a b N) (mq (2 * M)) := by
   have e : Q.Eqv (mq (N + 1) * pΔ a b N) (b + -a) := by
     unfold pΔ Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-    push_cast; ring
+    first | iring | (push_cast; iring)
   refine Q.le_of_eqv_of_le (Q.eqv_symm e) (R.ofQ_le_reflect (R.le_trans (R.le_of_eqv (ofQ_sub _ _))
     (R.le_trans (R.add_le_add (R.le_trans (R.le_abs_self' _) (abs_ofQ_le hb))
       (R.le_trans (R.le_abs_self' _) (R.le_of_eqv_of_le (R.abs_neg_eqv _) (abs_ofQ_le ha))))
@@ -377,9 +378,9 @@ theorem psum_mq (N : Nat) {n : Nat} (hn : n ≤ N + 1) :
       (Q.mul_comm _ _))) ?_))
   have w := width_le ha hb N
   refine Q.le_trans (Q.le_of_eqv (show Q.Eqv _ (mq (2 * elC c B') * (mq (N + 1) * pΔ a b N)) by
-    generalize pΔ a b N = d; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))
+    generalize pΔ a b N = d; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)))
     (Q.le_trans (Q.mul_le_mul_left' (ofInt_nonneg _) w) (Q.le_of_eqv (by
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; first | iring | (push_cast; iring))))
 
 /-- `D_k = e^{−∫_{t_0}^{t_k} γ'/γ} γ(t_k)`. -/
 def Dk (N n : Nat) : Cx :=
@@ -424,7 +425,7 @@ theorem D_tele (hM : 1 ≤ M) (K N : Nat) (hΔd : Q.Le (pΔ a b N) (invSucc (ωd
         pΔ a b N * pΔ a b N * mq (elE2 c B B')))))
   | 0, _ => R.le_trans (R.le_of_eqv (norm_zero_eqv (sub_self_zero _))) (R.ofQ_le (Q.le_of_eqv (by
       unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring)))
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))))
   | n + 1, hn => by
     have ih := D_tele hM K N hΔd hΔg hΔ1 n (by omega)
     have st := D_step hd hγe hlow hB hB' hgu hge hab ha hb hM K N (k := n) (by omega) hΔd hΔg hΔ1
@@ -435,7 +436,7 @@ theorem D_tele (hM : 1 ≤ M) (K N : Nat) (hΔd : Q.Le (pΔ a b N) (invSucc (ωd
       (e2 := .const (mq (elXB c B' M) * E)) fun _ => Q.eqv_refl _) (R.eqv_refl _))
       (R.eqv_trans (R.eqv_symm (ofQ_add' _ _)) (R.ofQ_eqv ?_))
     generalize mq (elXB c B' M) * E = F
-    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 
 include ha hb in
@@ -443,7 +444,7 @@ theorem pΔ_small (N T : Nat) (h : 2 * M * (T + 1) ≤ N + 1) : Q.Le (pΔ a b N)
   have w := width_le ha hb 0
   have e : Q.Eqv (mq (0 + 1) * pΔ a b 0) (b + -a) := by
     unfold pΔ Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-    push_cast; ring
+    first | iring | (push_cast; iring)
   have hw : Q.Le (b + -a) (mq (2 * M)) := Q.le_of_eqv_of_le e w
   refine Q.le_trans (Q.le_of_eqv_of_le (Q.mul_comm _ _) (Q.le_of_le_of_eqv
     (Q.mul_le_mul_left' (invSucc_nonneg N) hw) (Q.mul_comm _ _))) (ofInt_mul_invSucc_le h)
@@ -489,7 +490,7 @@ theorem exp_ld_approx (hM : 1 ≤ M) (K : Nat) :
       Δ * Δ * mq (elE2 c B B')))) (mq (elXB c B' M) * (X * (invSucc K * mq (1 + 2 * B) +
         Δ * mq (elE2 c B B')))) := by
     rw [← hX]; generalize elXB c B' M = XB; generalize elE2 c B B' = E2
-    unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
   have he1 : Q.Le 0 (invSucc K * mq (1 + 2 * B) + invSucc K) :=
     add_nonneg (Q.mul_nonneg (invSucc_nonneg _) (ofInt_nonneg _)) (invSucc_nonneg _)
   have sa := Q.add_le_add (Q.le_refl (invSucc K * mq (1 + 2 * B))) hΔE
@@ -501,7 +502,7 @@ theorem exp_ld_approx (hM : 1 ≤ M) (K : Nat) :
     (Q.mul_respects (Q.eqv_refl _) (Q.add_respects (Q.eqv_refl _) (Q.eqv_refl _)))) sc)
   refine Q.le_of_eqv_of_le (Q.eqv_symm e) (Q.le_trans sd (Q.le_of_eqv ?_))
   unfold elCt; generalize elXB c B' M = XB
-  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 
 include hγe hge in
@@ -527,7 +528,7 @@ theorem exp_logderiv (hM : 1 ≤ M) : Eqv (exp (intI _ hgu ha hb) * γ (R.ofQ a)
       exact RE.eqv [] (e1 := .const (ofInt ((elCt c B B' M : Nat) : Int) * invSucc K))
         (e2 := .add (.const 0) (.const (ofInt ((elCt c B B' M : Nat) : Int) * invSucc K))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-            show (0 : Q).den = 1 from rfl]; push_cast; ring)
+            show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
   exact eqv_trans (mul_respects (eqv_refl _) (eqv_symm h)) (eqv_trans (eqv_symm (mul_assoc _ _ _))
     (eqv_trans (mul_respects (exp_mul_exp_neg' _) (eqv_refl _)) (one_mul_eqv' _)))
 

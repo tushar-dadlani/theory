@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEuler
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -87,7 +88,7 @@ def om (M C : Nat) : RE → Nat → Nat
 theorem abs_add_two {x h : R} {M : Nat} (hx : R.Le (R.abs x) (R.ofQ (mq M)))
     (hh : R.Le (R.abs h) (R.ofQ (mq M))) : R.Le (R.abs (x + h)) (R.ofQ (mq (2 * M))) :=
   R.le_trans (R.abs_add_le _ _) (R.le_of_le_of_eqv (le_mq_sum hx hh) (R.ofQ_eqv (by
-    unfold Q.Eqv; simp only [mq, ofInt]; push_cast; ring)))
+    unfold Q.Eqv; simp only [mq, ofInt]; first | iring | (push_cast; iring))))
 
 /-- **Abs-free expressions are differentiable**: `e(u)` has derivative `(dv e)(u)` on `[−M, M]`,
   with the modulus `om M C e`, when all other variables are bounded by `C`. -/
@@ -113,9 +114,9 @@ theorem toR_envU (u : R) (l : List R) : ∀ e : RE, e.toR (envU u (env l)) = e.t
   | var 0 => rfl
   | var (_ + 1) => rfl
   | const _ => rfl
-  | add a b => congrArg₂ (· + ·) (toR_envU u l a) (toR_envU u l b)
+  | add a b => by show _ + _ = _ + _; rw [toR_envU u l a, toR_envU u l b]
   | neg a => congrArg (fun x => -x) (toR_envU u l a)
-  | mul a b => congrArg₂ (· * ·) (toR_envU u l a) (toR_envU u l b)
+  | mul a b => by show _ * _ = _ * _; rw [toR_envU u l a, toR_envU u l b]
   | abs a => congrArg R.abs (toR_envU u l a)
 
 end RE

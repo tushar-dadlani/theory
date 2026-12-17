@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSD800Pd
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -26,7 +27,7 @@ theorem chi5_dbl : ∀ r, r < 5 → chi5v ((2 * r) % 5) = -chi5v r := by decide
 
 theorem qt_dbl (x : R) (k : Nat) : Eqv (qt x ((1 + 1) * k + 1)) (qt (x + R.lnat 3) k) :=
   eqv_trans (qt_one x _) (eqv_trans (eqv_symm (gq_pts _ 1 _ (Eq.refl _)))
-    (eqv_trans (gq_congr _ (by push_cast; ring)) (eqv_trans (gq_pts _ 4 k (Eq.refl _)) (eqv_symm (qt_scale x 3 k)))))
+    (eqv_trans (gq_congr _ (by push_cast; iring)) (eqv_trans (gq_pts _ 4 k (Eq.refl _)) (eqv_symm (qt_scale x 3 k)))))
 
 theorem negZ8_alg (c : Int) (X : Cx) : Eqv (ofZ (-c) * X) (-(ofZ c * X)) :=
   eqv_trans (mul_respects (ofZ_negE c) (eqv_refl _)) (CE.eqv [ofZ c, X] (e1 := .mul (.neg (.var 0)) (.var 1))
@@ -78,9 +79,9 @@ theorem psi20_odd_term (t : R) (c : Nat) (k : Nat) :
     show Eqv (ofZ (chi20v (((1 + 1) * k + 0 + 1) % (19 + 1)) * (((1 + 1) * k + 0 + 1 : Nat) : Int))) _
     rw [chi20_oddw]; push_cast
     rw [show bsgn (k : Int) * w5c (2 * (k : Int) + 1) * (2 * (k : Int) + 0 + 1) =
-      w5c (2 * (k : Int) + 1) * (bsgn (k : Int) * (2 * (k : Int) + 1)) by ring]
+      w5c (2 * (k : Int) + 1) * (bsgn (k : Int) * (2 * (k : Int) + 1)) by iring]
     exact eqv_refl _
-  · exact eqv_trans (qt_scale t c _) (eqv_symm (gq_pts _ (c + 1) _ (by push_cast; ring)))
+  · exact eqv_trans (qt_scale t c _) (eqv_symm (gq_pts _ (c + 1) _ (by push_cast; iring)))
 
 theorem psi20_even_term (x : R) (k : Nat) :
     Eqv (ofZ (vN 19 chi20v ((1 + 1) * k + 1 + 1)) * qto x ((1 + 1) * k + 1)) (ofR (R.ofQ 0)) := by
@@ -117,9 +118,9 @@ theorem serHc {K j : Nat} (h : BZD (latHw w5c (R.exp t)) K j) :
   have hD : DBound (fun k : Nat => ofZ (w5c (2 * (k : Int) + 1)) * (ofZ (bsgn (k : Int) * (2 * (k : Int) + 1)) *
       gq (R.exp t) (((0 + 1 : Nat) : Int) * ((2 * (k : Int) + 1) * (2 * (k : Int) + 1))))) _ _ :=
     dbound_of_eqv (fun m => h (m : Int)) fun m => mul_respects (eqv_refl _) (mul_respects (eqv_refl _)
-      (gq_congr _ (by push_cast; ring)))
+      (gq_congr _ (by push_cast; iring)))
   exact eqv_trans (fold_Hw w5c w5c_neg h) (mul_respects (eqv_refl _) (eqv_trans
-    (dLim_congr _ hD fun m => mul_respects (eqv_refl _) (mul_respects (eqv_refl _) (gq_congr _ (by push_cast; ring))))
+    (dLim_congr _ hD fun m => mul_respects (eqv_refl _) (mul_respects (eqv_refl _) (gq_congr _ (by push_cast; iring))))
     (eqv_symm (eqv_trans (psi20_zero t) (psi20_lat t 0 hD)))))
 
 theorem serSc {K j : Nat} (h : BZD (latSw w5c (R.exp t)) K j) :
@@ -127,9 +128,9 @@ theorem serSc {K j : Nat} (h : BZD (latSw w5c (R.exp t)) K j) :
   have hD : DBound (fun k : Nat => ofZ (w5c (2 * (k : Int) + 1)) * (ofZ (bsgn (k : Int) * (2 * (k : Int) + 1)) *
       gq (R.exp t) (((1 + 1 : Nat) : Int) * ((2 * (k : Int) + 1) * (2 * (k : Int) + 1))))) _ _ :=
     dbound_of_eqv (fun m => h (m : Int)) fun m => mul_respects (eqv_refl _) (mul_respects (eqv_refl _)
-      (gq_congr _ (by push_cast; ring)))
+      (gq_congr _ (by push_cast; iring)))
   exact eqv_trans (fold_Sw w5c w5c_neg h) (mul_respects (eqv_refl _) (eqv_trans
-    (dLim_congr _ hD fun m => mul_respects (eqv_refl _) (mul_respects (eqv_refl _) (gq_congr _ (by push_cast; ring))))
+    (dLim_congr _ hD fun m => mul_respects (eqv_refl _) (mul_respects (eqv_refl _) (gq_congr _ (by push_cast; iring))))
     (eqv_symm (psi20_lat t 1 hD))))
 
 theorem l7_3 (t : R) : R.Eqv (t + R.lnat 7 + R.lnat 3) (t + R.lnat 31) :=
@@ -160,13 +161,13 @@ theorem serAc {K j : Nat} (h : BZD (latAw w5c (R.exp t)) K j) :
       (neg_respects (eqv_trans (oxL _ hD) (add_respects (eqv_refl _) (psiX5_respects (l7_3 t))))))
     show Eqv (ofZ (w5c (((1 + 1) * k + 0 + 1 : Nat) : Int)) * (ofZ (bsgn (((1 + 1) * k + 0 + 1 : Nat) : Int)) *
       gq (R.exp t) (8 * ((((1 + 1) * k + 0 + 1 : Nat) : Int) * (((1 + 1) * k + 0 + 1 : Nat) : Int))))) _
-    rw [show (((1 + 1) * k + 0 + 1 : Nat) : Int) = 2 * (k : Int) + 1 by push_cast; ring,
+    rw [show (((1 + 1) * k + 0 + 1 : Nat) : Int) = 2 * (k : Int) + 1 by push_cast; iring,
       show bsgn (2 * (k : Int) + 1) = -1 by simp only [bsgn]; omega]
     refine eqv_trans (mul_respects (eqv_refl _) (eqv_trans (negZ8_alg _ _) (neg_respects (oz1 _))))
       (eqv_trans (CE.eqv [ofZ (w5c (2 * (k : Int) + 1)), gq (R.exp t) (8 * ((2 * (k : Int) + 1) * (2 * (k : Int) + 1)))]
         (e1 := .mul (.var 0) (.neg (.var 1))) (e2 := .neg (.mul (.var 0) (.var 1))) (fun v => by cering)
         (fun v => by cering)) (neg_respects (mul_respects (eqv_refl _) ?_)))
-    exact eqv_trans (gq_pts _ 8 ((1 + 1) * k + 0) (by push_cast; ring)) (eqv_symm (qt_scale t 7 _))
+    exact eqv_trans (gq_pts _ 8 ((1 + 1) * k + 0) (by push_cast; iring)) (eqv_symm (qt_scale t 7 _))
   · refine eqv_trans (dLim_congr _ (DBound_neg hE) fun k => ?_) (dLim_neg hE _)
     show Eqv (ofZ (w5c (((1 + 1) * k + 1 + 1 : Nat) : Int)) * (ofZ (bsgn (((1 + 1) * k + 1 + 1 : Nat) : Int)) *
       gq (R.exp t) (8 * ((((1 + 1) * k + 1 + 1 : Nat) : Int) * (((1 + 1) * k + 1 + 1 : Nat) : Int)))))
@@ -177,7 +178,7 @@ theorem serAc {K j : Nat} (h : BZD (latAw w5c (R.exp t)) K j) :
         exact chi5_dbl _ (Nat.mod_lt _ (by decide)),
       show bsgn (((1 + 1) * k + 1 + 1 : Nat) : Int) = 1 by simp only [bsgn]; push_cast; omega]
     refine eqv_trans (negZ8_alg _ _) (neg_respects (mul_respects (eqv_refl _) (eqv_trans (oz1 _) ?_)))
-    exact eqv_trans (gq_pts _ 32 k (by push_cast; ring)) (eqv_symm (qt_scale t 31 k))
+    exact eqv_trans (gq_pts _ 32 k (by push_cast; iring)) (eqv_symm (qt_scale t 31 k))
 
 end Ser
 

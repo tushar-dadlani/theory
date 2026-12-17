@@ -34,6 +34,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxClassLimit3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -82,7 +83,7 @@ theorem xexp_le {w : R} (hw : R.Le (R.ofQ 0) w) :
       (e2 := .mul (.const (mq 2)) (.add (.const 0) (.mul (.const (invSucc 1)) (.var 0)))) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt invSucc
         simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+          show (0 : Q).den = 1 from rfl]; push_cast; iring)) ?_
     refine R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.le_trans (R.add_le_add
       (R.ofQ_le (show Q.Le 0 1 by unfold Q.Le; decide)) (R.le_refl _)) (R.one_add_le_exp hh))
   refine R.le_trans (R.mul_le_mul_nonneg h1 (R.exp_nonneg _)) (R.le_of_eqv ?_)
@@ -93,7 +94,7 @@ theorem xexp_le {w : R} (hw : R.Le (R.ofQ 0) w) :
   exact RE.eqv [w] (e1 := .add (.mul (.const (invSucc 1)) (.var 0)) (.neg (.var 0)))
     (e2 := .neg (.mul (.const (invSucc 1)) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv invSucc
-      simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; iring
 
 theorem le_mul_E {X E : R} (hX : R.Le (R.ofQ 0) X) (hE : R.Le (R.ofQ 1) E) : R.Le X (X * E) :=
   R.le_trans (R.le_of_eqv (RE.eqv [X] (e1 := .var 0) (e2 := .mul (.var 0) (.const 1)) fun v => by qringc))
@@ -151,7 +152,7 @@ include hy in
 theorem hy4 : R.Le (R.ofQ (invSucc (4 * L + 3))) (R.ofQ (invSucc 3) * y) := by
   refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc (4 * L + 3)))
     (e2 := .mul (.const (invSucc 3)) (.const (invSucc L))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring))
+      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring))
     (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 3)) hy)
 
 /-- `‖πy[a≡r][b≡s]α‖ ≤ πy N′`. -/
@@ -198,7 +199,7 @@ theorem expo_split (a b : Int) {σ : R} (hσ : R.Le (R.ofQ 0) σ) :
   have hsq : R.Le (R.ofQ (ofInt (a * a)) + R.ofQ (ofInt (b * b))) (R.ofQ (mq (Nn a b))) :=
     R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (ofInt (a * a))) (.const (ofInt (b * b))))
       (e2 := .const (ofInt (a * a + b * b))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv ofInt; simp only [add_num, add_den]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv ofInt; simp only [add_num, add_den]; push_cast; iring))
       (R.ofQ_le (ofInt_le (sq_le_Nn a b)))
   -- κ ≤ π y/4
   have hk : R.Le (R.ofQ (invSucc (4 * L + 3))) (R.pi * (R.ofQ (invSucc 3) * y)) :=
@@ -233,7 +234,7 @@ theorem expo_split (a b : Int) {σ : R} (hσ : R.Le (R.ofQ 0) σ) :
       simp only [RE.ev]; generalize v 0 = x0; generalize v 1 = x1; generalize v 2 = x2; generalize v 3 = x3
       unfold Q.Eqv invSucc
       simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- The decay constants of the integrand. -/
 abbrev phiB (L : Nat) : Nat := latKP (4 * L + 3) + 1
@@ -255,7 +256,7 @@ theorem phi_fin_alg (Kg E : Nat) (ba bb r : R) :
     (e2 := .mul (.mul (.mul (.const (mq (4 * Kg * E * 6))) (.var 0)) (.mul (.const (mq Kg)) (.var 1))) (.var 2))
     fun v => by
       simp only [RE.ev]; generalize v 0 = x0; generalize v 1 = x1; generalize v 2 = x2
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 include hy in
 /-- **The product decay of the lattice integrand**:
@@ -278,7 +279,7 @@ theorem phiC_dom (P r s : Nat) (a b : Int) (n : Nat) (x : R) (hx : R.Le (R.ofQ (
     refine R.le_of_eqv_of_le (R.exp_respects (RE.eqv [R.abs x, R.ofQ (invSucc (4 * L + 3)) * R.exp (R.abs x)]
       (e1 := .neg (.var 1)) (e2 := .add (.mul (.const (mq 0)) (.var 0)) (.neg (.var 1))) fun v => by
         simp only [RE.ev]; generalize v 0 = x0; generalize v 1 = x1; unfold Q.Eqv mq ofInt
-        simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; ring))
+        simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; iring))
       (R.le_trans (absorb_kappa 0 (4 * L + 3) hσ) (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
         (R.le_trans (R.exp_mono (R.neg_le_neg hx)) (exp_neg_n_le n))))
   have h3 : R.Le (R.exp (-(R.ofQ (invSucc 1) * ((R.pi * R.ofQ (mq (Nn a b)) * y) * R.exp (R.abs x)))))
@@ -316,7 +317,7 @@ theorem clnq_Nn (a b : Int) : Q.Eqv (clnq a b * mq (Nn a b)) 1 := by
   generalize (a * a + b * b).toNat - 1 = k
   unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]
   show (1 * ((k + 1 : Nat) : Int)) * 1 = 1 * (((k + 1) * 1 : Nat) : Int)
-  push_cast; ring
+  push_cast; iring
 
 /-- `π y = (1/N′) λ`. -/
 theorem piy_eq (y : R) (a b : Int) : Eqv (ofR (R.pi * y)) (ofR (R.ofQ (clnq a b)) * lamC y a b) := by
@@ -327,7 +328,7 @@ theorem piy_eq (y : R) (a b : Int) : Eqv (ofR (R.pi * y)) (ofR (R.ofQ (clnq a b)
     (e2 := .mul (.const (clnq a b)) (.mul (.mul (.var 0) (.const (mq (Nn a b)))) (.var 1))) fun v => ?_
   simp only [RE.ev]
   generalize clnq a b = c; generalize mq (Nn a b) = m; generalize v 0 = x0; generalize v 1 = x1
-  unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem term_alg (c lam ir is α T E : Cx) (hT : Eqv (lam * T) E) :
     Eqv (((c * lam) * (ir * (is * α))) * T) (ir * (is * ((c * α) * E))) := by
@@ -351,7 +352,7 @@ theorem expl_gq (y : R) {a b : Int} (h : a * a + b * b ≠ 0) :
         (.mul (.mul (.var 0) (.const (ofInt (b * b)))) (.var 1))) fun v => ?_
     simp only [RE.ev]; unfold mq; rw [hN]
     generalize a * a = X; generalize b * b = Y; generalize v 0 = x0; generalize v 1 = x1
-    unfold Q.Eqv ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
   refine eqv_trans (exp_respects (cl_neg_ofR _)) (eqv_trans (exp_ofR _) ?_)
   refine eqv_trans (ofR_respects' ?_) (eqv_symm (cl_ofR_mul _ _))
   refine R.eqv_trans (R.exp_respects (R.neg_respects hq)) (R.eqv_trans (R.exp_respects ?_) (R.exp_add _ _))
@@ -492,7 +493,7 @@ theorem real_gq (y σ : R) {a b : Int} (h : a * a + b * b ≠ 0) :
         (.mul (.mul (.var 0) (.const (ofInt (b * b)))) (.mul (.var 1) (.var 2)))) fun v => ?_
     simp only [RE.ev]; unfold mq; rw [hN]
     generalize a * a = X; generalize b * b = Y; generalize v 0 = x0; generalize v 1 = x1; generalize v 2 = x2
-    unfold Q.Eqv ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
   refine eqv_trans (cl_ofR_mul _ _) (eqv_trans (ofR_respects' (real_core _ _ _ _ _ σ hq)) ?_)
   exact eqv_symm (eqv_trans (mul_respects (eqv_refl _) (cl_ofR_mul _ _)) (cl_ofR_mul _ _))
 

@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.CxGaussShift
 import TDLean.Constructive.CxLineTrunc
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -94,14 +95,14 @@ theorem rside_small {H : Cx → Cx} {φ : Q} (hφ : Q.Lt 0 φ) {Bb : Nat} (hbB :
     refine Q.le_of_eqv_of_le (Q.abs_respects (?_ : Q.Eqv φ (φ - 0))) (Q.le_trans
       (Q.le_of_eqv (Q.abs_of_nonneg (Q.le_of_lt hφ))) hbB)
     simp only [Q.sub_def']; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   refine R.le_trans (R.add_le_add (R.mul_le_mul_left' hC (R.ofQ_le hφa))
     (R.mul_le_mul_left' hC (R.ofQ_le hφa))) ?_
   exact R.le_of_eqv (RE.eqv [] (e1 := .add (.mul (.mul (.const (mq Ks)) (.const (invSucc k))) (.const (mq Bb)))
     (.mul (.mul (.const (mq Ks)) (.const (invSucc k))) (.const (mq Bb))))
     (e2 := .mul (.const (mq (2 * (Ks * Bb)))) (.const (invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring)
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring))
 
 /-! ## The horizontal sides are the truncated half-line integrals -/
 
@@ -196,7 +197,7 @@ theorem hint_rotate {H : Cx → Cx} (hHe : ∀ {a b : Cx}, Eqv a b → Eqv (H a)
       (e2 := .add (.const 0) (.const (ofInt ((4 + 2 * (Ks * Bb) : Nat) : Int) * invSucc k))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
         simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_add]; push_cast; ring
+          show (0 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_add]; first | iring | (push_cast; iring)
 
 end Cx
 

@@ -9,6 +9,7 @@
   and `e` is `CauchySeq.lim` of it: a diagonal, computed, no choice.
 -/
 import TDLean.Constructive.Complete
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -51,12 +52,12 @@ theorem term_step (q : Nat) : Le (term (q + 2) + invSucc (q + 1)) (invSucc q) :=
     apply Nat.mul_le_mul_left
     exact Nat.le_mul_of_pos_right _ h1
   generalize (q + 2) * ((q + 1) * fact q) = F at key ⊢
-  have e : (q + 2) * (q + 1) = q * q + 3 * q + 2 := by ring
+  have e : (q + 2) * (q + 1) = q * q + 3 * q + 2 := by iring
   rw [e] at key
   have := Int.ofNat_le.2 key
-  simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] at this ⊢
-  have e2 : (1 * ((q : Int) + 1 + 1) + 1 * F) * (q + 1) = q * q + 3 * q + 2 + F * (q + 1) := by ring
-  have e3 : 1 * (F * ((q : Int) + 1 + 1)) = F * (q + 1) + F := by ring
+  simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one, Int.cast_ofNat_Int] at this ⊢
+  have e2 : (1 * ((q : Int) + 1 + 1) + 1 * F) * (q + 1) = q * q + 3 * q + 2 + F * (q + 1) := by iring
+  have e3 : 1 * (F * ((q : Int) + 1 + 1)) = F * (q + 1) + F := by iring
   rw [e2, e3]; omega
 
 /-- **The tail bound** (additive form): `S_{p+1+d} + 1/(p+d+1) ≤ S_{p+1} + 1/(p+1)`. -/

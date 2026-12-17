@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxDiagC
 import TDLean.Constructive.CxDirMVT
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -68,7 +69,7 @@ theorem sum_invd_le (N k : Nat) :
   refine R.le_trans (R.le_of_eqv (R.sumR_add _ _ N)) (R.le_trans (R.add_le_add (fS_all N (k + 1)) (fS_all N k)) (R.le_of_eqv ?_))
   exact RE.eqv [R.ofQ 1 + R.lnat N] (e1 := .add (.mul (.const (mq 2)) (.var 0)) (.mul (.const (mq 2)) (.var 0)))
     (e2 := .mul (.const (mq 4)) (.var 0)) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- The Nat core of the spacing bound: `|m − k| + 1 ≤ 3|U − (m+1)B|` for `U ≠ (m+1)B`, `k = ⌊U/B⌋`. -/
 theorem spacing_nat {B U m : Nat} (hB : 1 ≤ B) (hne : U ≠ (m + 1) * B) :
@@ -81,7 +82,7 @@ theorem spacing_nat {B U m : Nat} (hB : 1 ≤ B) (hne : U ≠ (m + 1) * B) :
   · -- `q = m + 1 + s`
     obtain ⟨s, rfl⟩ : ∃ s, q = m + 1 + s := ⟨q - (m + 1), by omega⟩
     have hs : s ≤ s * B := Nat.le_mul_of_pos_right s (by omega)
-    have e1 : B * (m + 1 + s) = (m + 1) * B + s * B := by ring
+    have e1 : B * (m + 1 + s) = (m + 1) * B + s * B := by iring
     have e2 : dN m (m + 1 + s) = s + 1 := by simp only [dN, if_pos (show m ≤ m + 1 + s by omega)]; omega
     rw [e2]
     by_cases hUV : U ≤ (m + 1) * B
@@ -94,7 +95,7 @@ theorem spacing_nat {B U m : Nat} (hB : 1 ≤ B) (hne : U ≠ (m + 1) * B) :
         omega
   · obtain ⟨t, rfl⟩ : ∃ t, m = q + t := ⟨m - q, by omega⟩
     have ht : t ≤ t * B := Nat.le_mul_of_pos_right t (by omega)
-    have e1 : (q + t + 1) * B = B * q + t * B + B := by ring
+    have e1 : (q + t + 1) * B = B * q + t * B + B := by iring
     have e2 : dN (q + t) q = t := by simp only [dN]; split <;> omega
     rw [e2]
     simp only [dN, if_pos (show U ≤ (q + t + 1) * B by omega)]
@@ -125,7 +126,7 @@ theorem spacing_sum {B : Nat} (hB : 1 ≤ B) (U N : Nat) :
       (R.le_of_eqv ?_)))
   exact RE.eqv [R.ofQ 1 + R.lnat N] (e1 := .mul (.const (mq 3)) (.mul (.const (mq 4)) (.var 0)))
     (e2 := .mul (.const (mq 12)) (.var 0)) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 end Cx
 

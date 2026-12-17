@@ -162,7 +162,7 @@ open TDLean.Millennium.BSD.RVZ in
 #print axioms ie_ofR_rkc
 
 open TDLean.Millennium.BSD.RVZ in
-/-- info: 'TDLean.Millennium.BSD.RVZ.ie_rpB' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Millennium.BSD.RVZ.ie_rpB' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ie_rpB
 

@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxWeilRHModel
 import TDLean.Constructive.CxEFParam
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -30,7 +31,7 @@ namespace Cx
 theorem epsW_le {A N : Nat} (hA : 4 * (2 * (0 + 1)) * (2 * N + 1 + 1) ≤ A + 1) :
     Q.Le (mq (2 * (1 * 2)) * mq (2 * (0 + 1)) * invSucc A) (invSucc (2 * N + 1)) := by
   have h' : ((4 * (2 * (0 + 1)) * (2 * N + 1 + 1) : Nat) : Int) ≤ ((A + 1 : Nat) : Int) := Int.ofNat_le.2 hA
-  simp only [Q.Le, mq, ofInt, invSucc, mul_num, mul_den]; push_cast at h' ⊢; ring_nf at h' ⊢; omega
+  simp only [Q.Le, mq, ofInt, invSucc, mul_num, mul_den]; push_cast at h' ⊢; iring_nf at h' ⊢; omega
 
 theorem qW_le {A N k BD : Nat} (hA : 4 * (2 * (0 + 1)) * (2 * N + 1 + 1) ≤ A + 1)
     (hB : (BD + 1) * (2 * (2 * k + 1 + 1)) * (2 * N + 1 + 1) ≤ A + 1) :
@@ -58,9 +59,9 @@ theorem AW_ge (kg E B' A0 : Nat) :
     4 * (2 * (0 + 1)) * (2 * (2 * (kg + 1) * (E + 1)) + 1 + 1) ≤ AW kg E B' A0 + 1 ∧
     (B' + 1) * (2 * (2 * kg + 1 + 1)) * (2 * (2 * (kg + 1) * (E + 1)) + 1 + 1) ≤ AW kg E B' A0 + 1 ∧
     4 * kg + 3 ≤ AW kg E B' A0 ∧ A0 ≤ AW kg E B' A0 := by
-  have e1 : 4 * (2 * (0 + 1)) * (2 * (2 * (kg + 1) * (E + 1)) + 1 + 1) = (2 * (2 * (kg + 1) * (E + 1)) + 2) * 8 := by ring
+  have e1 : 4 * (2 * (0 + 1)) * (2 * (2 * (kg + 1) * (E + 1)) + 1 + 1) = (2 * (2 * (kg + 1) * (E + 1)) + 2) * 8 := by iring
   have e2 : (B' + 1) * (2 * (2 * kg + 1 + 1)) * (2 * (2 * (kg + 1) * (E + 1)) + 1 + 1) =
-      (2 * (2 * (kg + 1) * (E + 1)) + 2) * ((B' + 1) * (4 * kg + 4)) := by ring
+      (2 * (2 * (kg + 1) * (E + 1)) + 2) * ((B' + 1) * (4 * kg + 4)) := by iring
   have m1 : (2 * (2 * (kg + 1) * (E + 1)) + 2) * 8 ≤ (2 * (2 * (kg + 1) * (E + 1)) + 2) * (8 + (B' + 1) * (4 * kg + 4)) :=
     Nat.mul_le_mul_left _ (Nat.le_add_right _ _)
   have m2 : (2 * (2 * (kg + 1) * (E + 1)) + 2) * ((B' + 1) * (4 * kg + 4)) ≤

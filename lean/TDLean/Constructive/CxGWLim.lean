@@ -19,6 +19,7 @@
 -/
 import TDLean.Constructive.CxGWTerms
 import TDLean.Constructive.CxWeilLandau
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -103,7 +104,7 @@ theorem gbotW_pt (A : AdmW) {k Kg : Nat} (G : WSide k Kg) (t : R) :
     R.clampQ_hi (by decide) _
   have him : R.Le (R.ofQ (mq (k + 1))) (R.abs (R.ofQ (-G.y))) :=
     R.le_trans (R.ofQ_le (G.ylo)) (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (G.y))
-      (e2 := .neg (.const (-G.y))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring))
+      (e2 := .neg (.const (-G.y))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring))
       (R.le_trans (R.le_abs_self' _) (R.le_of_eqv (R.abs_neg_eqv _))))
   have hW := gW_hz4 A (z := ⟨R.clampQ (-invSucc 3) (invSucc 3 + invSucc 1) t, R.ofQ (-G.y)⟩) (N := k) hre1 hre2 him
   have hl := G.low _ hre1 hre2
@@ -122,7 +123,7 @@ theorem gbotW_pt (A : AdmW) {k Kg : Nat} (G : WSide k Kg) (t : R) :
   generalize Kg = K
   exact RE.eqv [] (e1 := .mul (.const (mq c * (invSucc k * invSucc k * (invSucc k * invSucc k)))) (.const (mq (K * (k + 1) * (k + 1)))))
     (e2 := .const (mq (c * K) * (invSucc k * invSucc k))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem gbotW_bd (A : AdmW) {k Kg : Nat} (G : WSide k Kg) :
     R.Le (norm (intI (fun t => wFh (adW A) Xi Xid (mWk G) (hp (rWk G).y1 (rWk G).x1 (rWk G).x2 t))
@@ -169,7 +170,7 @@ theorem gwindW_lim (A : AdmW) {k Kg : Nat} (G : WSide k Kg) {n : Nat} (hk : (gkW
   have hkn : Q.Le (invSucc k * invSucc k) (invSucc n) :=
     Q.le_trans (Q.le_trans (Q.mul_le_mul_left' (invSucc_nonneg k) (invSucc_le_one k))
       (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; ring))) (invSucc_anti (by unfold gkW at hk; omega))
+        show (1 : Q).den = 1 from rfl]; iring))) (invSucc_anti (by unfold gkW at hk; omega))
   have hB' := R.le_trans hB (R.ofQ_le (Q.mul_le_mul_left' (ofInt_nonneg (2 * (A.CH * Kg))) hkn))
   refine R.le_of_eqv_of_le (norm_respects (eqv_trans (add_respects e (eqv_refl _)) (wl_alg _ _ _ _)))
     (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (R.le_trans (norm_add_le _ _) (R.add_le_add

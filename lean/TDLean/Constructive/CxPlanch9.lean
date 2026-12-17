@@ -6,6 +6,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPlanch8
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -97,7 +98,7 @@ variable (k : R → Cx) {M : Nat} {ωk : Nat → Nat} (hk : UCI k M ωk) {Bk : N
 theorem twoS_abs (S : Nat) : Q.Le (Q.abs (mq S - -mq S)) (mq (2 * S)) := by
   have e : Q.Eqv (mq S - -mq S) (mq (2 * S)) := by
     unfold Q.Eqv mq ofInt; show (_ + -_ : Q).num * _ = _ * ((_ + -_ : Q).den : Int)
-    simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+    simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   exact Q.le_of_eqv (Q.eqv_trans (Q.abs_respects e) (Q.abs_of_nonneg (ofInt_nonneg _)))
 
 include hk hBk in
@@ -106,10 +107,10 @@ theorem IkP_bd (S : Nat) (hS : S ≤ M) (t : R) : R.Le (norm (IkP k hk hBk S hS 
   refine R.le_trans (intI_bound _ _ _ (ofInt_nonneg (2 * Bk)) fun y _ => ?_) (R.ofQ_le ?_)
   · refine R.le_trans (norm_mul_le _ _) (R.le_trans (rmul_le2 (hBk y) (phH_norm y _) (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _))
       (R.le_of_eqv (R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv ?_))))
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   · have h := Q.mul_le_mul_left' (ofInt_nonneg (2 * Bk)) (twoS_abs S)
     refine Q.le_trans (Q.add_le_add h h) (Q.le_of_eqv ?_)
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 include hBk in
 /-- `‖TS(t)‖ ≤ 4B_k S`. -/
@@ -124,7 +125,7 @@ theorem TSk_bd (S Nn : Nat) (t : R) : R.Le (norm (TSk k S Nn t)) (R.ofQ (mq (4 *
     (R.le_of_eqv ?_)))
   refine R.eqv_trans (R.mul_respects (R.eqv_refl _) (R.eqv_trans (R.mul_respects (ofQ_mulE _ _) (R.eqv_refl _)) (ofQ_mulE _ _)))
     (R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv ?_))
-  unfold Q.Eqv R.step mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, sub_def]; push_cast; ring
+  unfold Q.Eqv R.step mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, sub_def]; push_cast; iring
 
 /-- The modulus of the trigonometric sum. -/
 abbrev ωTS (k : R → Cx) (M S Nn : Nat) : Nat → Nat := ωDS (fun j m => ωph (M + S) (cxM (aRS k S Nn j) * (m + 1))) Nn
@@ -134,7 +135,7 @@ theorem TSk_uci (S Nn M : Nat) : UCI (TSk k S Nn) M (ωTS k M S Nn) :=
     (by have := Nat.min_le_right j Nn; omega)) M)) Nn
 
 theorem mqmul_eqv (a b : Nat) : R.Eqv (R.ofQ (mq a) * R.ofQ (mq b)) (R.ofQ (mq (a * b))) :=
-  R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))
+  R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))
 
 include hBk in
 theorem TT_bd (S Nn : Nat) (t : R) :

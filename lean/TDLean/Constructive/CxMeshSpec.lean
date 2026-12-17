@@ -50,7 +50,7 @@ theorem mesh_m2_alg (K A1 A2 A3 A4 : Cx) (h1 : Eqv A1 (K + ofR (R.ofQ (mq 1)))) 
       (.add (.mul (.mul (.const (-mq 2)) (.add (.var 0) (.const (mq 3)))) (.add (.var 0) (.const (mq 3))))
       (.add (.mul (.mul (.const (invSucc 1)) (.add (.var 0) (.const (mq 4)))) (.add (.var 0) (.const (mq 4))))
         (.const 0))))))
-    (e2 := .const 0) (fun v => by cering) (fun v => by cering)
+    (e2 := .const 0) (fun v => by ceringR) (fun v => by ceringR)
 
 /-- **The spectral weight of `cos((k+2) z)·ĝ(z)`.** -/
 def meshW (k : Nat) : Spec where
@@ -63,13 +63,13 @@ theorem mfr_add (k j : Nat) (z : Cx) : Eqv (spFr (mq (k + j)) * z) (spFr (mq k) 
   eqv_trans (mul_respects (mul_respects (eqv_refl cI) (mesh_ofR_add k j)) (eqv_refl z))
     (CE.eqv [z, ofR (R.ofQ (mq k)), ofR (R.ofQ (mq j))] (e1 := .mul (.mul .ci (.add (.var 1) (.var 2))) (.var 0))
       (e2 := .add (.mul (.mul .ci (.var 1)) (.var 0)) (.mul (.mul .ci (.var 2)) (.var 0)))
-      (fun v => by cering) (fun v => by cering))
+      (fun v => by ceringR) (fun v => by ceringR))
 
 theorem mfr_addn (k j : Nat) (z : Cx) : Eqv (-spFr (mq (k + j)) * z) (-spFr (mq k) * z + -spFr (mq j) * z) :=
   eqv_trans (mul_respects (neg_respects (mul_respects (eqv_refl cI) (mesh_ofR_add k j))) (eqv_refl z))
     (CE.eqv [z, ofR (R.ofQ (mq k)), ofR (R.ofQ (mq j))] (e1 := .mul (.neg (.mul .ci (.add (.var 1) (.var 2)))) (.var 0))
       (e2 := .add (.mul (.neg (.mul .ci (.var 1))) (.var 0)) (.mul (.neg (.mul .ci (.var 2))) (.var 0)))
-      (fun v => by cering) (fun v => by cering))
+      (fun v => by ceringR) (fun v => by ceringR))
 
 theorem mexp (k j : Nat) (z : Cx) :
     Eqv (exp (spFr (mq (k + j)) * z)) (exp (spFr (mq k) * z) * exp (spFr (mq j) * z)) :=
@@ -121,7 +121,7 @@ theorem mesh_poly (X Y u v : Cx) (huv : Eqv (u * v) (ofR (R.ofQ 1))) :
             (.mul (.const (-mq 4)) (.var 2)))))
           (.mul (.const (invSucc 1)) (.mul (.var 1) (.add (.add (.mul (.var 2) (.var 3)) (.const 1))
             (.mul (.const (-mq 4)) (.var 3)))))))))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringR) (fun v => by ceringR)
 
 theorem mesh_qsCos (k : Nat) (z : Cx) : Eqv (qsCos (R.ofQ (mq (k + 2))) z)
     (ofR (R.ofQ (invSucc 1)) * (exp (spFr (mq k) * z) * (exp (cI * z) * exp (cI * z)) +

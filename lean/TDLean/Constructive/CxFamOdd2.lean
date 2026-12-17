@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxFamOdd1
 import TDLean.Constructive.CxDHConst
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -126,10 +127,10 @@ theorem wf_q43 (k : Nat) : Q.Le (invSucc 0) (mq ((1 + 1) * (1 + 1)) * ((-(mq (2 
   simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, Int.natCast_mul]
   push_cast
   have e : (4 : Int) * ((-((2 * (k : Int) + 1) * 2 + 1)) * (-((2 * (k : Int) + 1) * 2 + 1))) * 1 - 1 * (1 * (2 * 2)) =
-      4 * (4 * (k : Int) + 3) * (4 * (k : Int) + 3) - 4 := by ring
+      4 * (4 * (k : Int) + 3) * (4 * (k : Int) + 3) - 4 := by iring
   have h0 : (0 : Int) ≤ 4 * (4 * (k : Int) + 3) * (4 * (k : Int) + 3) - 4 := by
     have := Int.mul_nonneg (show (0 : Int) ≤ 4 * (4 * (k : Int) + 3) by omega) (show (0 : Int) ≤ 4 * (k : Int) + 2 by omega)
-    have e2 : 4 * (4 * (k : Int) + 3) * (4 * (k : Int) + 3) - 4 = 4 * (4 * (k : Int) + 3) * (4 * (k : Int) + 2) + (16 * (k : Int) + 8) := by ring
+    have e2 : 4 * (4 * (k : Int) + 3) * (4 * (k : Int) + 3) - 4 = 4 * (4 * (k : Int) + 3) * (4 * (k : Int) + 2) + (16 * (k : Int) + 8) := by iring
     omega
   omega
 
@@ -272,9 +273,9 @@ theorem fam_negq (q : Q) : R.Eqv (-R.ofQ q) (R.ofQ (-q)) :=
 theorem tser_part_le (S : TSer) (N : Nat) : R.Le (R.ofQ (tqsum S.t N)) S.toR := by
   have h := S.le_lo (N := N) (C := 0) (T := fun _ => 0) (fun m => Q.le_trans (S.nonneg _)
     (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring))) (fun m => tq_nonneg_of (Int.le_refl _))
+      show (0 : Q).den = 1 from rfl]; push_cast; iring))) (fun m => tq_nonneg_of (Int.le_refl _))
   refine R.le_trans (R.le_of_eqv (R.ofQ_eqv ?_)) h
-  unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **A series whose doubled terms dominate `−t_k·I`** (`I ≥ 0`, `t` the terms of a `TSer`) has doubled sum
 `≥ −(Σ t)·I`. -/
@@ -299,11 +300,11 @@ theorem fam_lim_lb {g : Nat → Cx} {K j : Nat} (hf : DBound g K j) (S : TSer) {
 
 theorem fam_sq_eqv (k : Nat) : Q.Eqv (-(sqT k)) (invSucc k + -(mq 4 * invSucc (4 * k))) := by
   unfold sqT Q.Eqv mq ofInt invSucc
-  simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+  simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; iring
 
 theorem fam_ds3_eqv (k : Nat) : Q.Eqv (-(dsT3 k)) (invSucc k + -(q43 k)) := by
   unfold dsT3 Q.Eqv invSucc
-  simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem fam_gam_alg (D g I G : R) (hg : R.Eqv (R.ofQ (qr 2 0) * g) I) :
     R.Eqv (R.ofQ (qr 2 0) * (D + -(G * g))) (R.ofQ (qr 2 0) * D + -(G * I)) := by

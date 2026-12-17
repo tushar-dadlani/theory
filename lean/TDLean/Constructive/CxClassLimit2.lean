@@ -19,6 +19,7 @@
 -/
 import TDLean.Constructive.CxClassLimit
 import TDLean.Constructive.CxBSDTh6
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -112,7 +113,7 @@ theorem zd_gO : BZD (fun n => ofZ n * gq y (n * n)) (1 * latKO L) 0 := fun n => 
       (RE.eqv [bRp 0 (zi n)] (e1 := .mul (.const (mq 1)) (.mul (.const (mq (latKO L))) (.var 0)))
         (e2 := .mul (.const (mq (1 * latKO L))) (.var 0)) fun v => by
           simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-          simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+          simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring))
 
 /-- **`Σ_{n ≡ c (M)} e^{−πn²y}`**. -/
 def Eb (P c : Nat) : Cx := bzs (fun n => icl P c n * gq y (n * n)) (zd_icl P c (zd_gE hy))
@@ -266,7 +267,7 @@ theorem alpha_le (a b : Int) : R.Le (norm (ofZ a + I * ofZ b)) (R.ofQ (mq (a.nat
   exact RE.eqv [] (e1 := .add (.const (mq a.natAbs)) (.mul (.const (mq 1)) (.const (mq b.natAbs))))
     (e2 := .const (mq (a.natAbs + b.natAbs))) fun v => by
       simp only [RE.ev]; generalize a.natAbs = A; generalize b.natAbs = B; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem wq_le (a b : Int) : Q.Le (clnq a b * mq (a.natAbs + b.natAbs)) (mq 2) := by
   unfold Q.Le clnq invSucc mq ofInt
@@ -314,7 +315,7 @@ theorem cgT_dom {L : Nat} {y : R} (hy : R.Le (R.ofQ (invSucc L)) y) (a b : Int) 
       (e2 := .mul (.mul (.const (mq (2 * (latKP L + 1)))) (.var 0)) (.mul (.const (mq (latKP L + 1))) (.var 1)))
       fun v => by
         simp only [RE.ev]; generalize v 0 = x; generalize v 1 = z; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- The summand of the class `(r, s) mod M`. -/
 abbrev cgS (P r s : Nat) (y : R) (a b : Int) : Cx := icl P r a * (icl P s b * cgT y a b)
@@ -367,7 +368,7 @@ theorem clThS_dom {L : Nat} {y : R} (hy : R.Le (R.ofQ (invSucc L)) y) (P r s : N
     (e1 := .mul (.mul (.const (mq 2)) (.mul (.const (mq (clKT L))) (.var 0))) (.mul (.const (mq (clKT L))) (.var 1)))
     (e2 := .mul (.mul (.const (mq (2 * clKT L))) (.var 0)) (.mul (.const (mq (clKT L))) (.var 1))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; generalize v 1 = z; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **The theta integrand** `Σ_{α ≡ r + si (M)} α e^{−π|α|²y}` as an iterated two-sided series. -/
 def Th1 (P r s : Nat) {L : Nat} {y : R} (hy : R.Le (R.ofQ (invSucc L)) y) : Cx :=

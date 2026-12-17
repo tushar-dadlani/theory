@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxTruncBound
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -109,7 +110,7 @@ theorem x_le_of_in {T : Nat} {s : Cx} (hs : (nwR T (T + 1)).In s) :
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mq, ofInt,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-      push_cast; ring))
+      first | iring | (push_cast; iring)))
 
 theorem mq_mul_inv_le (B : Nat) : Q.Le (mq B * invSucc B) 1 :=
   Q.le_trans (ofInt_mul_invSucc_le (m := 0) (by omega)) (by unfold Q.Le invSucc; decide)
@@ -153,7 +154,7 @@ theorem nFk_topB {T n : Nat} (hTn : T ≤ n) {s : Cx} (hs : (nwR T (T + 1)).In s
             (e1 := .mul (.mul (.const (mq 48)) (.var 0)) (.const (mq 3 * nq T)))
             (e2 := .mul (.const (nq T)) (.mul (.const (mq 144)) (.var 0))) fun v => by
               simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [mul_num,
-                mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring)) hfin))))
+                mul_den, mq, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring))) hfin))))
   · have hxs : R.Le (s.re + -R.ofQ 1) (R.ofQ (invSucc BF)) := R.le_of_lt h
     refine R.le_trans (norm_mul_le _ _) (R.le_trans (rmul_le2 (hb s hs) (R.le_trans hk'
       (R.mul_le_mul_nonneg hxs (R.ofQ_le (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)))))
@@ -167,7 +168,7 @@ theorem nFk_topB {T n : Nat} (hTn : T ≤ n) {s : Cx} (hs : (nwR T (T + 1)).In s
       (e2 := .mul (.const (nq T)) (.const (mq 3))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
           show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-        push_cast; ring)) (R.mul_le_mul_left' hq0 ?_)
+        first | iring | (push_cast; iring))) (R.mul_le_mul_left' hq0 ?_)
     exact R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq 3))
       (e2 := .add (.const 0) (.const (mq 3))) fun v => by qr2)) (R.add_le_add
         (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) he) (R.le_refl _))
@@ -184,7 +185,7 @@ theorem nFk_rightB {T n : Nat} (hTn : T ≤ n) {s : Cx} (hs : (nwR T (T + 1)).In
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mq,
           ofInt, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-        push_cast; ring)
+        first | iring | (push_cast; iring))
   have hax : R.Eqv (R.abs (s.re + -R.ofQ 1)) (R.ofQ (mq (T + 1))) :=
     R.eqv_trans (R.abs_respects hx) (R.abs_of_nonneg (R.ofQ_le (ofInt_nonneg _)))
   have hsq : R.Eqv ((s.re + -R.ofQ 1) * (s.re + -R.ofQ 1)) (R.ofQ (mq ((T + 1) * (T + 1)))) :=
@@ -192,7 +193,7 @@ theorem nFk_rightB {T n : Nat} (hTn : T ≤ n) {s : Cx} (hs : (nwR T (T + 1)).In
       (e1 := .mul (.const (mq (T + 1))) (.const (mq (T + 1))))
       (e2 := .const (mq ((T + 1) * (T + 1)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-          Int.natCast_mul]; push_cast; ring)
+          Int.natCast_mul]; first | iring | (push_cast; iring))
   have hfar : Far 1 0 0 s := Or.inl (R.le_trans (R.ofQ_le (Q.le_trans (invSucc_le_one 0)
     one_le_mq)) (R.le_of_eqv (R.eqv_symm hax)))
   have hk := nkern_right (Rp := T) (E' := nE0 T) (Nat.zero_le _) hfar hsq (R.le_of_eqv hax) him
@@ -209,7 +210,7 @@ theorem nFk_rightB {T n : Nat} (hTn : T ≤ n) {s : Cx} (hs : (nwR T (T + 1)).In
     (e1 := .mul (.var 0) (.const (mq 3 * (mq (T + 1) * nq T))))
     (e2 := .mul (.mul (.const (mq (T + 1))) (.var 0)) (.const (mq 3 * nq T))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [mul_num, mul_den, mq,
-        ofInt, invSucc, Int.natCast_mul]; push_cast; ring)) ?_
+        ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring))) ?_
   refine R.le_trans (R.mul_le_mul_nonneg (R.le_trans (R.mul_le_mul_nonneg (R.le_of_eqv
     (R.eqv_symm hx)) (norm_nonneg _)) nr) (R.ofQ_le (Q.mul_nonneg (ofInt_nonneg _)
       (invSucc_nonneg _)))) (R.le_of_eqv ?_)
@@ -217,7 +218,7 @@ theorem nFk_rightB {T n : Nat} (hTn : T ≤ n) {s : Cx} (hs : (nwR T (T + 1)).In
     (e1 := .mul (.mul (.const (mq 48)) (.var 0)) (.const (mq 3 * nq T)))
     (e2 := .mul (.const (nq T)) (.mul (.const (mq 144)) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [mul_num, mul_den, mq,
-        ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+        ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-! ## Bounds left of `Re s = 1` -/
 
@@ -278,7 +279,7 @@ theorem gH_topA {T n BG : Nat} {s : Cx} (hs : (nwR T (T + 1)).In s)
         (e2 := .const (invSucc (nwE T))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
             invSucc, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-            Int.natCast_mul]; push_cast; ring) (R.ofQ_le (invSucc_le_one _)))
+            Int.natCast_mul]; first | iring | (push_cast; iring)) (R.ofQ_le (invSucc_le_one _)))
   have ha := abs_of_nonpos' hx0
   have hax : R.Le (R.abs (s.re + -R.ofQ 1)) (R.ofQ (mq (T + 1))) :=
     R.le_trans (R.le_of_eqv ha) (R.le_trans hx1 (R.ofQ_le one_le_mq))
@@ -299,7 +300,7 @@ theorem gH_topA {T n BG : Nat} {s : Cx} (hs : (nwR T (T + 1)).In s)
       (.mul (.var 1) (.const (mq 3 * nq T))))
     (e2 := .mul (.const (mq 6 * mq BG * nq T)) (.mul (.var 1) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv; simp only [mul_num,
-        mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring)) ?_
+        mul_den, mq, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring))) ?_
   exact R.mul_le_mul_left' (R.ofQ_le (Q.mul_nonneg (Q.mul_nonneg (ofInt_nonneg _)
     (ofInt_nonneg _)) (invSucc_nonneg _))) sx
 
@@ -317,7 +318,7 @@ theorem gH_leftA {T n BG : Nat} {s : Cx}
       (e2 := .neg (.const (invSucc (nwE T)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
           invSucc, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-          Int.natCast_mul]; push_cast; ring)
+          Int.natCast_mul]; first | iring | (push_cast; iring))
   have hax : R.Eqv (R.abs (s.re + -R.ofQ 1)) (R.ofQ (invSucc (nwE T))) :=
     R.eqv_trans (R.abs_respects hx) (R.eqv_trans (R.abs_neg_eqv _) (R.abs_of_nonneg
       (R.ofQ_le (invSucc_nonneg _))))
@@ -330,7 +331,7 @@ theorem gH_leftA {T n BG : Nat} {s : Cx}
         (e2 := .const (mq (T + 2))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt,
             show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-          push_cast; ring))
+          first | iring | (push_cast; iring)))
   have hk' : R.Le (norm (nkern T (nkm T) s)) (R.ofQ (mq (2 * (nwE T + 1) + (T + 2)))) :=
     R.le_trans hk (R.le_trans (R.add_le_add (R.le_refl _) (rmul_le2 hn1 (R.ofQ_le
       (invSucc_le_one _)) (R.ofQ_le (ofInt_nonneg _)) (R.ofQ_le (invSucc_nonneg _))))
@@ -339,7 +340,7 @@ theorem gH_leftA {T n BG : Nat} {s : Cx}
         (e2 := .const (mq (2 * (nwE T + 1) + (T + 2)))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq,
             ofInt, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-            Int.natCast_mul]; push_cast; ring)))
+            Int.natCast_mul]; first | iring | (push_cast; iring))))
   have hE : R.Le (norm (eN n s)) (R.ofQ (mq 2) *
       R.exp (-(R.ofQ (invSucc (nwE T)) * R.lnat (n + 2)))) :=
     R.le_trans (eN_bd n s) (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.le_of_eqv
@@ -355,7 +356,7 @@ theorem gH_leftA {T n BG : Nat} {s : Cx}
       (.const (mq (2 * (nwE T + 1) + (T + 2)))))
     (e2 := .mul (.const (mq 2 * mq BG * mq (2 * (nwE T + 1) + (T + 2)))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv; simp only [mul_num, mul_den, mq,
-        ofInt, Int.natCast_mul]; push_cast; ring
+        ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **The top and bottom of the far-left rectangle, the `tsum` part**: `≤ 240 e (e+1)/R²`. -/
 theorem tsum_topW {T n : Nat} (hTn : T ≤ n + 2) {s : Cx}
@@ -404,7 +405,7 @@ theorem tsum_leftW {T n : Nat} (hTn : T ≤ n + 2) {s : Cx}
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mq,
           ofInt, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-        push_cast; ring)
+        first | iring | (push_cast; iring))
   have hy : R.Eqv (yL s) (R.ofQ (mq (T + 1))) :=
     R.eqv_trans (RE.eqv [s.re] (e1 := .add (.const 1) (.neg (.var 0)))
       (e2 := .neg (.add (.var 0) (.neg (.const 1)))) fun v => by qringc)
@@ -418,7 +419,7 @@ theorem tsum_leftW {T n : Nat} (hTn : T ≤ n + 2) {s : Cx}
       (e1 := .mul (.neg (.const (mq (T + 1)))) (.neg (.const (mq (T + 1)))))
       (e2 := .const (mq ((T + 1) * (T + 1)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, neg_num, neg_den, mq,
-          ofInt, Int.natCast_mul]; push_cast; ring)
+          ofInt, Int.natCast_mul]; first | iring | (push_cast; iring))
   have hy0 : R.Le (R.ofQ 0) (yL s) := R.le_trans (R.ofQ_le (ofInt_nonneg _))
     (R.le_of_eqv (R.eqv_symm hy))
   have hyN : R.Le (yL s) (R.ofQ (mq (n + 3))) := R.le_trans (R.le_of_eqv hy)
@@ -432,7 +433,7 @@ theorem tsum_leftW {T n : Nat} (hTn : T ≤ n + 2) {s : Cx}
       (e1 := .const (mq 3 * (mq (T + 1) * nq T)))
       (e2 := .mul (.const (mq (T + 1))) (.const (mq 3 * nq T))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
-          Int.natCast_mul]; push_cast; ring) (R.mul_respects (R.eqv_symm hy) (R.eqv_refl _))))
+          Int.natCast_mul]; first | iring | (push_cast; iring)) (R.mul_respects (R.eqv_symm hy) (R.eqv_refl _))))
   refine R.le_trans (norm_mul_le _ _) (R.le_trans (R.mul_le_mul_left' (norm_nonneg _) hk')
     (R.le_trans (R.le_trans (R.mul_le_mul_nonneg (norm_mul_le _ _) (R.mul_nonneg hy0
       (R.ofQ_le (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _))))) (R.le_of_eqv (RE.eqv

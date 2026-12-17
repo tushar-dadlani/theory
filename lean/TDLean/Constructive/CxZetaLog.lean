@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRH
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -57,7 +58,7 @@ theorem bracket_le1 {S : Nat} {s : Cx} (hS : R.Le (norm s) (R.ofQ (mq S))) {n : 
     (.mul (.const (mq (S + 1))) (.const (invSucc n))))) (e2 := .const (mq (Kb1 S) * invSucc n))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv Kb1; simp only [add_num, add_den, mul_num, mul_den, mq,
-        ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+        ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem cterm_le1 {j S : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (R.ofQ (mq S)))
     {n : Nat} (hn : S ≤ n) :
@@ -74,7 +75,7 @@ theorem cterm_le1 {j S : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (R.
     (.var 0)) (.const (mq (Kb1 S) * invSucc n))) (e2 := .mul (.const (mq (2 * Kb1 S)))
       (.mul (.var 0) (.const (invSucc n)))) fun v => by
         simp only [RE.ev]; generalize v 0 = u
-        unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring)
+        unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring))
     (R.mul_respects (R.eqv_refl _) e))) (R.mul_le_mul_ofQ (ofInt_nonneg _) ha)
 
 theorem re3_alg (A B C : Cx) : Eqv (A + B + -C) ((A + -C) + B) :=
@@ -140,7 +141,7 @@ theorem eta_tail {j S N : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (R
     (e1 := .add (.const (invSucc k + invSucc k)) (.var 0))
     (e2 := .add (.var 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [add_num, add_den, mul_num,
-        mul_den, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+        mul_den, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem tel_alg2 (A B O P1 P2 I : Cx) :
     Eqv ((A + -((O + -P1) * I)) + (B + -((P1 + -P2) * I))) ((A + B) + -((O + -P2) * I)) :=
@@ -286,7 +287,7 @@ theorem zeta_log_bound {S N : Nat} {s : Cx} (hs : ZStrip 1 s) (hS : R.Le (norm s
         (e1 := .mul (.mul (.const (mq 2)) (.var 0)) (.const (mq (2 * (0 + 1)))))
         (e2 := .mul (.const (mq 4)) (.var 0)) fun v => by
           simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [mul_num, mul_den, mq,
-            ofInt, Int.natCast_mul]; push_cast; ring)))
+            ofInt, Int.natCast_mul]; first | iring | (push_cast; iring))))
   -- the tail
   have b3 : R.Le (norm (eta 1 S s hs hS + -dsum (cterm s) N)) (R.ofQ 1) := by
     have t := eta_tail hs hS hN
@@ -296,7 +297,7 @@ theorem zeta_log_bound {S N : Nat} {s : Cx} (hs : ZStrip 1 s) (hS : R.Le (norm s
         (e1 := .mul (.const (mq (2 * Kb1 S * (1 + 1)))) (.const (invSucc (4 * Kb1 S))))
         (e2 := .const (mq (4 * Kb1 S) * invSucc (4 * Kb1 S))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
-            Int.natCast_mul]; push_cast; ring)) (R.le_trans (R.ofQ_le (mq_mul_inv_le _))
+            Int.natCast_mul]; first | iring | (push_cast; iring))) (R.le_trans (R.ofQ_le (mq_mul_inv_le _))
               (R.le_refl _)))))
   exact R.le_of_eqv_of_le (norm_respects (zetaC_split hs hS (apart1 ht) N)) (R.le_trans
     (norm_add_le _ _) (R.add_le_add (R.le_trans (norm_add_le _ _) (R.add_le_add b1 b2)) b3))

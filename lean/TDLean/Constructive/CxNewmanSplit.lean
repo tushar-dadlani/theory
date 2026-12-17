@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNewmanEst
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -243,7 +244,7 @@ theorem nL_gap {T : Nat} {z : Cx} (hz : (nL T).In z) :
         (.neg (.const 1)))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
             invSucc, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-            Int.natCast_mul]; push_cast; ring))
+            Int.natCast_mul]; first | iring | (push_cast; iring)))
       (R.neg_le_neg (R.add_le_add hz.1.2 (R.le_refl _)))
   exact R.le_trans h (R.le_trans (R.le_abs_self' _) (R.le_of_eqv (R.abs_neg_eqv _)))
 

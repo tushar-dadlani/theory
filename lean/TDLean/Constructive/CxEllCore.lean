@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEllCoef
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -122,7 +123,7 @@ theorem el_coefF_zero {j l : Nat} (hjl : j ≠ l) (y : Q) :
         (.neg (.const (mq (j + (n + 1))))))))
         (e2 := .mul (.mul (.const 2) (.var 0)) (.const (mq (n + 1)))) fun v => by
           simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-          simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+          simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
     have hv : Eqv (exp (elCw j (j + (n + 1)) * cI))
         (ofR (R.exp (R.ofQ 2 * R.pi * R.ofQ (mq (n + 1))))) :=
       eqv_trans (exp_respects (eqv_trans (el_cI _) (ofR_respects hk))) (exp_ofR _)
@@ -135,7 +136,7 @@ theorem el_coefF_zero {j l : Nat} (hjl : j ≠ l) (y : Q) :
         (.add (.const (mq (l + (n + 1)))) (.neg (.const (mq l)))))))
         (e2 := .mul (.mul (.const 2) (.var 0)) (.const (mq (n + 1)))) fun v => by
           simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-          simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+          simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
     have hv : Eqv (exp (-(elCw (l + (n + 1)) l * cI)))
         (ofR (R.exp (R.ofQ 2 * R.pi * R.ofQ (mq (n + 1))))) :=
       eqv_trans (exp_respects (eqv_trans (neg_respects (el_cI _)) (ofR_respects hk)))

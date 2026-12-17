@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.CxPsiCrit
 import TDLean.Constructive.CxSpecPrime1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -204,7 +205,7 @@ theorem wf_q4 (k : Nat) : Q.Le (invSucc 0) (mq ((1 + 1) * (1 + 1)) * ((-(mq (2 *
   simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, Int.natCast_mul]
   push_cast
   have e : (4 : Int) * ((-(2 * (k : Int) * 2 + 1)) * (-(2 * (k : Int) * 2 + 1))) * 1 - 1 * (1 * (2 * 2)) =
-      4 * (4 * (k : Int)) * (4 * (k : Int)) + 8 * (4 * (k : Int)) := by ring
+      4 * (4 * (k : Int)) * (4 * (k : Int)) + 8 * (4 * (k : Int)) := by iring
   have h0 : (0 : Int) ≤ 4 * (4 * (k : Int)) * (4 * (k : Int)) := by
     have := Int.mul_nonneg (show (0 : Int) ≤ 4 * (4 * (k : Int)) by omega) (show (0 : Int) ≤ 4 * (k : Int) by omega); omega
   omega
@@ -340,7 +341,7 @@ theorem wf_tq (N : Nat) : Q.Le (-(mq 3 * invSucc 3 * (invSucc N + -invSucc (N + 
   unfold Q.Le mq ofInt invSucc
   simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, Int.natCast_mul]
   push_cast
-  ring_nf
+  iring_nf
   omega
 
 theorem wf_step_alg (sK i : R) (p q r : Q) :
@@ -350,7 +351,7 @@ theorem wf_step_alg (sK i : R) (p q r : Q) :
     (e2 := .add (.add (.mul (.const (qr 2 0)) (.var 0)) (.neg (.mul (.const (mq 3 * invSucc 3 * (p + -q))) (.var 1))))
       (.mul (.const (-(mq 3 * invSucc 3 * (q + -r)))) (.var 1))) fun v => by
     simp only [RE.ev]; generalize v 0 = x0; generalize v 1 = x1; unfold Q.Eqv mq ofInt qr invSucc
-    simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; push_cast; ring
+    simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; push_cast; iring
 
 /-- The `k`-th Weierstrass integral `∫ gwsF_k`. -/
 abbrev wfA (k : Nat) : Cx := LInt ((gwsF f.spec.adm) k) ((gwsF_loc f.spec.adm) k).2 (tdecay_m (gws_tpb f.spec.adm) k)
@@ -364,7 +365,7 @@ theorem wf_tail (K : Nat) : ∀ d, R.Le (R.ofQ (qr 2 0) * (dsum (wfA f) K).re +
     -(R.ofQ (mq 3 * invSucc 3 * (invSucc K + -invSucc (K + d))) * (wfI0 f).re)) (R.ofQ (qr 2 0) * (dsum (wfA f) (K + d)).re)
   | 0 => R.le_trans (R.add_le_add (R.le_refl _) (R.le_of_eqv (R.eqv_trans (R.neg_respects (R.mul_respects (R.ofQ_eqv
       (by unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Nat.add_zero]; push_cast; ring :
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Nat.add_zero]; push_cast; iring :
         Q.Eqv (mq 3 * invSucc 3 * (invSucc K + -invSucc (K + 0))) 0)) (R.eqv_refl _)))
       (RE.eqv [(wfI0 f).re] (e1 := .neg (.mul (.const 0) (.var 0))) (e2 := .const 0) fun v => by qrc))))
       (R.le_of_eqv (RE.eqv [(dsum (wfA f) K).re] (e1 := .add (.mul (.const (qr 2 0)) (.var 0)) (.const 0))
@@ -415,7 +416,7 @@ theorem wf_psi_lb (K : Nat) :
       R.mul_le_mul_nonneg (R.ofQ_le (Q.mul_le_mul_left' (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _))
         (Q.le_trans (Q.add_le_add (Q.le_refl _) (Q.neg_le_neg' (invSucc_nonneg _)))
           (Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den,
-            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))))) i0
+            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring))))) i0
     have t2 := R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg drop)) t
     have := R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) t2
     refine R.le_trans this (R.le_of_eqv ?_)

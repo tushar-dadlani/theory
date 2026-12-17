@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPolyBd
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -59,7 +60,7 @@ theorem fx2_nonneg (n : Nat) : Q.Le 0 (fx n + fx n) :=
 theorem fq_le_fr (n : Nat) : R.Le (R.ofQ (fq n)) (R.pw (R.ofQ (fr n)) n) := by
   have hb := R.bernoulli (R.ofQ_le (fx2_nonneg n)) (R.ofQ_le (fx_le n)) n
   have hA : Q.Eqv (mq n * (fx n + fx n)) ((invSucc (kEll n) * invSucc 1) * (mq (4 * (n * (kEll n + 1))) * fx n)) := by
-    unfold fx Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul]; push_cast; ring
+    unfold fx Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul]; first | iring | (push_cast; iring)
   have hB : Q.Le (mq (4 * (n * (kEll n + 1))) * fx n) 1 := by
     unfold fx Q.Le mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
     generalize n * (kEll n + 1) = M; push_cast; omega
@@ -79,7 +80,7 @@ theorem fr_le_fs2 (n : Nat) : R.Le (R.ofQ (fr n)) (R.ofQ (fs n) * R.ofQ (fs n)) 
     (e2 := .add (.mul (.const (fs n)) (.const (fs n))) (.neg (.mul (.const (fx n)) (.const (fx n))))) fun v => by
       simp only [RE.ev]; unfold fr fs; generalize fx n = x; unfold Q.Eqv
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+        show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))) ?_
   refine R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg (R.mul_self_nonneg (R.ofQ (fx n)) |> fun h =>
     R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 0) (e2 := .const 0) fun v => Q.eqv_refl _)) (R.le_trans h
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (fx n)) (.const (fx n))) (e2 := .mul (.const (fx n)) (.const (fx n)))
@@ -114,7 +115,7 @@ theorem fr_pos {n : Nat} (hn : 1 ≤ n) : Q.Lt 0 (fr n) := by
   have hk' : (1 : Int) ≤ (K : Int) := Int.ofNat_le.2 hk
   generalize (K : Int) = k at hk' ⊢
   have e : (1 : Int) * ((4 * k + 1 + 1) * (4 * k + 1 + 1)) + -(1 * (4 * k + 1 + 1) + 1 * (4 * k + 1 + 1)) * 1 =
-      (4 * k + 2) * (4 * k) := by ring
+      (4 * k + 2) * (4 * k) := by iring
   rw [e]; exact Int.mul_pos (by omega) (by omega)
 
 theorem fq_nonneg (n : Nat) : R.Le (R.ofQ 0) (R.ofQ (fq n)) := by

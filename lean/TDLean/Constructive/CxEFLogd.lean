@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxEFBox
 import TDLean.Constructive.CxLogDerivCmp
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -115,7 +116,7 @@ theorem qsub_le {c δ : Q} (hδ : Q.Le 0 δ) : Q.Le (c + -δ) c := by
       show (0 : Q).den = 1 from rfl] at hδ ⊢; omega
   refine Q.le_trans (Q.add_le_add (Q.le_refl c) h1) (Q.le_of_eqv ?_)
   unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 theorem qmin_ge {c b δ : Q} (hb : Q.Le (c + -δ) b) (hδ : Q.Le 0 δ) : Q.Le (c + -δ) (Q.min c b) := by
   unfold Q.min; split
@@ -244,7 +245,7 @@ theorem sep_q (m0 n : Nat) (hn : 8 * m0 + 7 ≤ n) :
     Q.add_le_add (Q.le_refl _) (Q.add_le_add (invSucc_anti hn) (invSucc_anti hn))
   have h2 : Q.Eqv (invSucc (4 * m0 + 3) + invSucc (4 * m0 + 3) + (invSucc (8 * m0 + 7) + invSucc (8 * m0 + 7)))
       ⟨3, 4 * (m0 + 1), by omega⟩ := by
-    unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+    unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
   have h3 : Q.Lt ⟨3, 4 * (m0 + 1), by omega⟩ (invSucc m0) := by
     unfold Q.Lt invSucc; simp only; push_cast; omega
   exact Q.lt_of_le_of_lt (Q.le_trans h1 (Q.le_of_eqv h2)) h3
@@ -253,7 +254,7 @@ theorem hm_q (m0 : Nat) :
     Q.Le (invSucc 0) (mq ((4 * m0 + 3 + 1) * (4 * m0 + 3 + 1)) * (invSucc m0 * invSucc m0 * invSucc 1)) := by
   unfold Q.Le invSucc mq ofInt; simp only [mul_num, mul_den]
   have h0 : (0 : Int) ≤ (m0 : Int) * m0 := Int.mul_nonneg (by omega) (by omega)
-  push_cast; revert h0; ring_nf; intro h0; omega
+  push_cast; revert h0; iring_nf; intro h0; omega
 
 section
 variable {r0 : Rct} {F F' : Cx → Cx} (H : HoloR r0 F F') {M : Nat} (hM1 : 1 ≤ M) (r : Rct)

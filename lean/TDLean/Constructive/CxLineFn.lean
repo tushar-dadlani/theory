@@ -25,6 +25,7 @@
 import TDLean.Constructive.CxEntStep
 import TDLean.Constructive.CxXidLine
 import TDLean.Constructive.CxDeficit
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -71,14 +72,14 @@ theorem wLine_sub (x y : Q) : Eqv (wLine (R.ofQ x) + -wLine (R.ofQ y)) (ofR (R.o
         simp only [RE.ev]; generalize x + -y = q; unfold Q.Eqv invSucc
         simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
           show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-        push_cast; ring,
+        push_cast; iring,
    RE.eqv [] (e1 := .add (.mul (.const (invSucc 1)) (.const x)) (.neg (.mul (.const (invSucc 1)) (.const y))))
       (e2 := .add (.mul (.const (x + -y)) (.add (.mul (.const (invSucc 1)) (.const 1)) (.mul (.const 0) (.const 0))))
         (.mul (.const 0) (.add (.mul (.const (invSucc 1)) (.const 0)) (.neg (.mul (.const 0) (.const 1)))))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv invSucc
         simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
           show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-        push_cast; ring⟩
+        push_cast; iring⟩
 
 /-! ## The centres of the chain along the line -/
 
@@ -96,25 +97,25 @@ theorem lD_le (p tc : Q) : Q.Le (lD p tc) (invSucc 3) := by
 
 theorem lD_ge (p tc : Q) : Q.Le (-(lD p tc)) (invSucc 3) := by
   have h1 : Q.Le (-(tc + -p)) (mq (lM p tc)) :=
-    Q.le_trans (Q.neg_le_neg' (scB_lo (tc + -p) (tc + -p))) (Q.le_of_eqv (by unfold Q.Eqv; simp only [neg_num, neg_den]; ring))
+    Q.le_trans (Q.neg_le_neg' (scB_lo (tc + -p) (tc + -p))) (Q.le_of_eqv (by unfold Q.Eqv; simp only [neg_num, neg_den]; iring))
   have e : Q.Eqv (-(lD p tc)) (invSucc (4 * lM p tc) * -(tc + -p)) := by
-    unfold Q.Eqv; simp only [neg_num, neg_den, mul_num, mul_den]; ring
+    unfold Q.Eqv; simp only [neg_num, neg_den, mul_num, mul_den]; iring
   exact Q.le_trans (Q.le_of_eqv e) (Q.le_trans (Q.mul_le_mul_left' (invSucc_nonneg _) h1)
     (Q.le_trans (Q.le_of_eqv (Q.mul_comm _ _)) (frac_leN (by omega))))
 
 theorem lτ_diff (p d : Q) (j : Nat) : Q.Eqv ((p + mq j * d) + -(p + mq (j + 1) * d)) (-d) := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 theorem lτ_diff' (p d : Q) (j : Nat) : Q.Eqv (-((p + mq j * d) + -(p + mq (j + 1) * d))) d := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 theorem lτ_zero (p d : Q) : Q.Eqv (p + mq 0 * d) p := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 theorem lτ_end (p tc : Q) : Q.Eqv (lτ p tc (4 * lM p tc + 1)) tc := by
   show Q.Eqv (p + mq (4 * lM p tc + 1) * (invSucc (4 * lM p tc) * (tc + -p))) tc
   generalize lM p tc = M
-  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 /-- Consecutive centres are at distance at most `1/8`. -/
 theorem lC_step (p tc : Q) (j : Nat) :
@@ -135,11 +136,11 @@ theorem half_low {l : Nat} {x : R} (h : R.Le (R.ofQ (invSucc l)) (R.ofQ (mq 2) *
     R.Le (R.ofQ (invSucc (2 * l + 1))) x :=
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc (2 * l + 1)))
       (e2 := .mul (.const (invSucc 1)) (.const (invSucc l))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring))
     (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) h)
       (R.le_of_eqv (RE.eqv [x] (e1 := .mul (.const (invSucc 1)) (.mul (.const (mq 2)) (.var 0))) (e2 := .var 0) fun v => by
         simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv
-        simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring)))
+        simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring)))
 
 namespace LineFn
 

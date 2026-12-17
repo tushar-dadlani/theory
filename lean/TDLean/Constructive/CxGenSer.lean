@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMertensId
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -34,7 +35,7 @@ theorem dcT_bound {σ0 : R} {C S : Nat} (hM : CBnd c σ0 C) {s : Cx} (hS : R.Le 
   exact RE.eqv [R.rpowNeg (-σ0) n, R.rpowNeg (s.re + R.ofQ 1) n]
     (e1 := .mul (.mul (.const (mq C)) (.var 0)) (.mul (.const (mq (dKm S))) (.var 1)))
     (e2 := .mul (.const (mq (C * dKm S))) (.mul (.var 0) (.var 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 theorem dcT_dbound {σ0 : R} {C S j : Nat} (hM : CBnd c σ0 C) {s : Cx} (hS : R.Le (norm s) (R.ofQ (mq S)))
     (hσ : R.Le (σ0 + R.ofQ (invSucc j)) s.re) : DBound (dcT c s) (C * dKm S) j := fun n =>
@@ -63,7 +64,7 @@ theorem dcD_dbound {σ0 : R} {C j j' S : Nat} (hM : CBnd c σ0 C) {s : Cx} (hs :
   exact RE.eqv [R.rpowNeg (-σ0) n, R.exp (-(s.re * R.lnat n)) * R.exp (R.ofQ (invSucc (2 * j + 1)) * R.lnat n) * R.ofQ (invSucc n)]
     (e1 := .mul (.mul (.const (mq C)) (.var 0)) (.mul (.const (mq (dDK j S))) (.var 1)))
     (e2 := .mul (.const (mq (C * dDK j S))) (.mul (.var 0) (.var 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 theorem dcT_rem {σ0 : R} {C j j' S : Nat} (hM : CBnd c σ0 C) (n : Nat) (s h : Cx) (hs : MDom σ0 j j' S s)
     (hsh : MDom σ0 j j' S (s + h)) (hh : R.Le (norm h) (R.ofQ (invSucc (4 * j + 3)))) :
@@ -77,7 +78,7 @@ theorem dcT_rem {σ0 : R} {C j j' S : Nat} (hM : CBnd c σ0 C) (n : Nat) (s h : 
   exact RE.eqv [R.rpowNeg (-σ0) n, norm h, R.exp (-(s.re * R.lnat n)) * R.exp (R.ofQ (invSucc (2 * j + 1)) * R.lnat n) * R.ofQ (invSucc n)]
     (e1 := .mul (.mul (.const (mq C)) (.var 0)) (.mul (.const (mq (dRK j S))) (.mul (.mul (.var 1) (.var 1)) (.var 2))))
     (e2 := .mul (.mul (.mul (.var 1) (.var 1)) (.const (mq (C * dRK j S)))) (.mul (.var 0) (.var 2))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 theorem dcSer_hasDeriv {σ0 : R} {C : Nat} (hM : CBnd c σ0 C) (j j' S : Nat) :
     HasDerivOnD (MDom σ0 j j' S)

@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaPole
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -159,7 +160,7 @@ theorem zero_add' (x : Cx) : Eqv (ofR (R.ofQ 0) + x) x :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [x.re, x.im]
     (e1 := (.add (.const 0) (.var 1)))
     (e2 := (.var 1))
@@ -167,7 +168,7 @@ theorem zero_add' (x : Cx) : Eqv (ofR (R.ofQ 0) + x) x :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem add_zero' (x : Cx) : Eqv x (x + ofR (R.ofQ 0)) :=
   ⟨RE.eqv [x.re, x.im]
@@ -177,7 +178,7 @@ theorem add_zero' (x : Cx) : Eqv x (x + ofR (R.ofQ 0)) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [x.re, x.im]
     (e1 := (.var 1))
     (e2 := (.add (.var 1) (.const 0)))
@@ -185,7 +186,7 @@ theorem add_zero' (x : Cx) : Eqv x (x + ofR (R.ofQ 0)) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem dist_alg (c X y : Cx) : Eqv (c * (X + y)) (c * X + c * y) :=
   ⟨RE.eqv [c.re, c.im, X.re, X.im, y.re, y.im]
@@ -234,7 +235,7 @@ theorem eul_step_alg (E c Z : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [E.re, E.im, c.re, c.im, Z.re, Z.im]
     (e1 := (.add (.mul (.add (.mul (.var 0) (.add (.const 1) (.neg (.var 2)))) (.neg (.mul (.var
       1) (.add (.const 0) (.neg (.var 3)))))) (.var 5)) (.mul (.add (.mul (.var 0) (.add (.const
@@ -246,7 +247,7 @@ theorem eul_step_alg (E c Z : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem rate_alg (Z SL SQ : Cx) :
     Eqv (Z + -ofR (R.ofQ 1)) ((-(SL + -Z) + (SL + -SQ)) + (SQ + -ofR (R.ofQ 1))) :=
@@ -258,7 +259,7 @@ theorem rate_alg (Z SL SQ : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [Z.re, Z.im, SL.re, SL.im, SQ.re, SQ.im]
     (e1 := (.add (.var 1) (.neg (.const 0))))
     (e2 := (.add (.add (.neg (.add (.var 3) (.neg (.var 1)))) (.add (.var 3) (.neg (.var 5))))
@@ -267,7 +268,7 @@ theorem rate_alg (Z SL SQ : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-! ## `p^{−s} n^{−s} = (pn)^{−s}` -/
 
@@ -277,7 +278,7 @@ theorem _root_.TDLean.Constructive.R.lnat_add (a b : Nat) :
     (R.exp_lnat b)) (R.eqv_trans (RE.eqv [] (e1 := .mul (.const (mq (a + 1))) (.const (mq (b + 1))))
       (e2 := .const (mq (a + b + a * b + 1))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-        push_cast; ring) (R.eqv_symm (R.exp_lnat _)))))
+        first | iring | (push_cast; iring)) (R.eqv_symm (R.exp_lnat _)))))
 
 /-- **`(a+1)^{−s} (b+1)^{−s} = ((a+1)(b+1))^{−s}`.** -/
 theorem npow_mul (s : Cx) (a b : Nat) : Eqv (npow s a * npow s b) (npow s (a + b + a * b)) :=
@@ -464,7 +465,7 @@ theorem Zs_sieve {P j : Nat} (hp : isPrimeB (P + 1) = true) {s : Cx} (hs : ZHalf
     (.const 0)) (e2 := .add (.const 0) (.const (ofInt ((8 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
         invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-! ## The Euler product -/
 
@@ -523,7 +524,7 @@ theorem euler_product {j : Nat} {s : Cx} (hs : ZHalf j s) (M : Nat) :
       simp only [RE.ev]; generalize v 0 = y
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
         Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 end Cx
 

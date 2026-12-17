@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDiagE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,11 +30,11 @@ theorem geo_half (K : Nat) (i : Nat) :
   have e1 : R.Eqv (R.exp (-R.ofQ (mq i))) (R.exp (-R.ofQ (mq (i + 1))) * R.exp (R.ofQ 1)) :=
     R.eqv_trans (R.exp_respects (RE.eqv [] (e1 := .neg (.const (mq i))) (e2 := .add (.neg (.const (mq (i + 1)))) (.const 1))
       fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)) (R.exp_add _ _)
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)) (R.exp_add _ _)
   have h0 := R.exp_nonneg (-R.ofQ (mq (i + 1)))
   refine R.le_trans (R.le_of_eqv (RE.eqv [R.exp (-R.ofQ (mq (i + 1)))] (e1 := .add (.mul (.const (mq K)) (.var 0))
     (.mul (.const (mq K)) (.var 0))) (e2 := .mul (.const (mq K)) (.mul (.var 0) (.const (mq 2)))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring))
     (R.le_trans (R.mul_le_mul_left' (mq_nn K) (R.mul_le_mul_left' h0 two_le_e)) (R.le_of_eqv (R.mul_respects (R.eqv_refl _)
       (R.eqv_symm e1))))
 
@@ -69,13 +70,13 @@ theorem CR_bd (e : Nat) (he : 1 ≤ e) {L M : Nat} (hSM : 4 * (L + 1) ≤ M) (hM
         (R.mul_le_mul_left' (mq_nn _) (R.exp_mono ?_)))
       -- `(1−ε)/2 · y ≤ −i` from `y ≤ −4i`
       have hy4 : R.Le y (-R.ofQ (mq (4 * i))) := R.le_trans h2 (R.le_of_eqv (RE.eqv [] (e1 := .const (-mq (0 + 4 * i)))
-        (e2 := .neg (.const (mq (4 * i)))) fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [neg_num, neg_den]; push_cast; ring))
+        (e2 := .neg (.const (mq (4 * i)))) fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [neg_num, neg_den]; push_cast; iring))
       have hqn : Q.Le 0 ((1 + -invSucc e) * invSucc 1) := Q.le_trans (invSucc_nonneg 3) hq0
       refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le hqn) hy4) (R.le_trans (R.le_of_eqv (RE.eqv []
         (e1 := .mul (.const ((1 + -invSucc e) * invSucc 1)) (.neg (.const (mq (4 * i)))))
         (e2 := .neg (.mul (.const ((1 + -invSucc e) * invSucc 1)) (.const (mq (4 * i))))) fun _ => by simp only [RE.ev]; qeqA))
         (R.neg_le_neg (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq i)) (e2 := .mul (.const (invSucc 3)) (.const (mq (4 * i))))
-          fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring))
+          fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring))
           (R.mul_le_mul_nonneg (R.ofQ_le hq0) (mq_nn _))))))
   have hz : Q.Le (Q.abs (mq 0)) (mq M) := mq_abs_le' (Nat.zero_le M)
   have sp := intI_split hR (Rpl_resp A hy0 hcos e) (negmq_abs_le' hSM) hz (mq_abs_le' hSM)
@@ -93,7 +94,7 @@ theorem CR_bd (e : Nat) (he : 1 ≤ e) {L M : Nat} (hSM : 4 * (L + 1) ≤ M) (hM
     (.mul (.mul (.const (mq 4)) (.const (mq 4))) (.mul (.const (mq (Kpf e))) (.const 1))))
     (e2 := .const (mq (32 * Kpf e))) fun _ => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **The ε = 0 diagonal integrand** `e^{x/2}ψ(e^{x+ℓ})`. -/
 abbrev D0g (ℓ : R) (x : R) : Cx := ofR (R.exp (R.ofQ (invSucc 1) * x)) * psL A hy0 hcos (x + ℓ)

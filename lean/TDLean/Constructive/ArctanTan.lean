@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.Arctan
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -33,7 +34,7 @@ theorem R.tq_bound_tm {u : R} {A : Nat} (hu : R.Le (R.abs u) (R.ofQ (mq A))) :
         (e1 := .mul (.const (tm (mq A) k)) (.mul (.const (invSucc k)) (.const (mq A))))
         (e2 := .const (tm (mq A) (k + 1))) fun v => by
           simp only [RE.ev]; change Q.Eqv _ (tm (mq A) k * mq A * invSucc k)
-          unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring)))
+          unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring)))
 
 theorem tm_scale (L M : Nat) : ∀ n, Q.Eqv (mq (L ^ n) * tm (mq M) n) (tm (mq (L * M)) n)
   | 0 => by change Q.Eqv (mq (L ^ 0) * 1) 1; rw [Nat.pow_zero]; unfold Q.Eqv; decide
@@ -44,7 +45,7 @@ theorem tm_scale (L M : Nat) : ∀ n, Q.Eqv (mq (L ^ n) * tm (mq M) n) (tm (mq (
       (Q.eqv_refl _))
     generalize tm (mq M) n = T
     unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Nat.pow_succ, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
 
 /-! ## Grönwall -/
 
@@ -74,7 +75,7 @@ theorem R.gronwall_steps {G G' : R → R} {M : Nat} {ω : Nat → Nat}
           [R.tp (R.ofQ 0) n s] (e1 := .mul (.const (mq L)) (.mul (.const (mq (B * L ^ n)))
             (.var 0))) (e2 := .mul (.const (mq (B * L ^ (n + 1)))) (.var 0)) fun v => by
             simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-              Nat.pow_succ, Int.natCast_mul]; push_cast; ring))))
+              Nat.pow_succ, Int.natCast_mul]; first | iring | (push_cast; iring)))))
       hM (R.abs_zero_le M) ht h0t
     exact R.abs_le_of_cmp (F := G)
       (G := fun s => R.ofQ (mq (B * L ^ (n + 1))) * R.tp (R.ofQ 0) (n + 1) s) c h0
@@ -96,7 +97,7 @@ theorem R.gronwall_pos {G G' : R → R} {M : Nat} {ω : Nat → Nat}
     R.le_of_eqv_of_le (R.abs_respects (RE.eqv [t] (e1 := .add (.var 0) (.neg (.const 0)))
       (e2 := .var 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring))
+          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring))
       ht
   refine R.le_trans S (R.le_trans (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _)
     (R.le_trans (R.le_abs_self' _) (R.tq_bound_tm hu _))) (R.le_of_eqv (RE.eqv []
@@ -105,7 +106,7 @@ theorem R.gronwall_pos {G G' : R → R} {M : Nat} {ω : Nat → Nat}
         simp only [RE.ev]
         refine Q.eqv_trans ?_ (Q.mul_respects (Q.eqv_refl _) (tm_scale L M _))
         unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-        push_cast; ring)))
+        first | iring | (push_cast; iring))))
     (R.le_of_eqv_of_le (RE.eqv [] (e1 := .const (mq B * tm (mq (L * M)) (deg (L * M) j)))
       (e2 := .add (.const 0) (.const (mq B * tm (mq (L * M)) (deg (L * M) j))))
       fun v => by simp only [RE.ev]; exact Q.eqv_symm (Q.zero_add_eqv _))
@@ -114,7 +115,7 @@ theorem R.gronwall_pos {G G' : R → R} {M : Nat} {ω : Nat → Nat}
 
 theorem Q.neg_add_le {a e t : Q} (h : Q.Le (-(a + e)) t) : Q.Le (-a) (t + e) :=
   Q.le_of_eqv_of_le (show Q.Eqv (-(a + e) + e) (-a) by
-      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring)
+      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring)
     (Q.add_le_add h (Q.le_refl e))
 
 /-- The clamped reading moves at most the excess: `|clampK K t − t| ≤ e` for `|t| ≤ K + e`. -/
@@ -123,11 +124,14 @@ theorem Q.clampK_close {K : Nat} {t e : Q} (he : Q.Le 0 e) (h : Q.Le (Q.abs t) (
   have hu : Q.Le t (mq K + e) := Q.le_trans (le_abs_self t) h
   have hl : Q.Le (-(mq K)) (t + e) := Q.neg_add_le (Q.neg_le_of_abs_le h)
   unfold Q.clampK Q.max Q.min
-  split_ifs with h1 h2 h2
-  · exact abs_sub_le_of hl (Q.le_trans h2 (Q.le_add_of_nonneg_right he))
-  · exact abs_sub_self_le he
-  · exact abs_sub_le_of hl (Q.le_trans hu (Q.add_le_add h2 (Q.le_refl e)))
-  · exact abs_sub_le_of (Q.le_trans (Q.le_of_not_le' h1) (Q.le_add_of_nonneg_right he)) hu
+  by_cases h1 : Q.Le t (mq K)
+  · rw [if_pos h1]; by_cases h2 : Q.Le t (-(mq K))
+    · rw [if_pos h2]; exact abs_sub_le_of hl (Q.le_trans h2 (Q.le_add_of_nonneg_right he))
+    · rw [if_neg h2]; exact abs_sub_self_le he
+  · rw [if_neg h1]; by_cases h2 : Q.Le (mq K) (-(mq K))
+    · rw [if_pos h2]; exact abs_sub_le_of hl (Q.le_trans hu (Q.add_le_add h2 (Q.le_refl e)))
+    · rw [if_neg h2]
+      exact abs_sub_le_of (Q.le_trans (Q.le_of_not_le' h1) (Q.le_add_of_nonneg_right he)) hu
 
 /-- A real point of `[−M, M]` is within `3/(n+1)` of its clamped reading. -/
 theorem R.nearK {y : R} {M : Nat} (hy : R.Le (R.abs y) (R.ofQ (mq M))) (n : Nat) :
@@ -168,7 +172,7 @@ theorem R.gronwall {G G' : R → R} {M : Nat} {ω : Nat → Nat}
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq L)) (.const (mq B)))
         (e2 := .const (mq (L * B))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-            Int.natCast_mul]; push_cast; ring)))
+            Int.natCast_mul]; first | iring | (push_cast; iring))))
   refine R.eqv_zero_of_abs_le (R.le_of_le_add_small (c := 3 * (L * B)) fun n => ?_)
   have hq : Q.Le (Q.abs (Q.clampK M (y.seq n))) (mq M) := Q.abs_clampK_le M _
   have Gq : R.Eqv (G (R.ofQ (Q.clampK M (y.seq n)))) (R.ofQ 0) := by
@@ -182,7 +186,7 @@ theorem R.gronwall {G G' : R → R} {M : Nat} {ω : Nat → Nat}
       (e2 := .var 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
           Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-        ring)))) ?_
+        iring)))) ?_
   refine R.le_trans lip (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) (R.nearK hy n))
     (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .mul (.const (mq (L * B))) (.const (invSucc n + (invSucc n +
@@ -190,7 +194,7 @@ theorem R.gronwall {G G' : R → R} {M : Nat} {ω : Nat → Nat}
       invSucc n))) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
       invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-    push_cast; ring
+    first | iring | (push_cast; iring)
 
 /-! ## `tan (arctan x) = x` -/
 
@@ -209,7 +213,7 @@ theorem R.abs_mul_mq {a b : R} {A B : Nat} (ha : R.Le (R.abs a) (R.ofQ (mq A)))
     hb) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq A)) (.const (mq B)))
       (e2 := .const (mq (A * B))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-          Int.natCast_mul]; push_cast; ring)))
+          Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 /-- The derivative of `G = sin ∘ arctan − x cos ∘ arctan` is `(x/(1 + x²)) G`. -/
 theorem R.atanG_identity (t a : R) :
@@ -232,7 +236,7 @@ theorem R.atanG_identity (t a : R) :
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; ring
+        show (1 : Q).den = 1 from rfl]; iring
 
 theorem R.atanG_zero :
     R.Eqv (R.sin (R.arctan (R.ofQ 0)) + -(R.ofQ 0 * R.cos (R.arctan (R.ofQ 0)))) (R.ofQ 0) := by
@@ -243,7 +247,7 @@ theorem R.atanG_zero :
     (e2 := .const 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring
+        show (0 : Q).den = 1 from rfl]; iring
 
 theorem R.abs_arctan_mq {M : Nat} (hM : 1 ≤ M) {x : R} (hx : R.Le (R.abs x) (R.ofQ (mq M))) :
     R.Le (R.abs (R.arctan x)) (R.ofQ (mq M)) := R.le_trans (R.abs_arctan_le hM hx) hx
@@ -341,7 +345,7 @@ theorem R.atanF_ge_half {t : R} (h0 : R.Le (R.ofQ 0) t) (h1 : R.Le t (R.ofQ 1)) 
   exact RE.eqv [R.atanF t] (e1 := .mul (.const qhalf) (.mul (.const 2) (.var 0))) (e2 := .var 0)
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [mul_num, mul_den, Int.natCast_mul,
-        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring
+        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring
 
 def q34 : Q := ⟨3, 4, by decide⟩
 def q14 : Q := ⟨1, 4, by decide⟩
@@ -377,7 +381,7 @@ theorem R.half_le_of {A A0 : R} (z : R.Eqv A0 (R.ofQ 0))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv q34; simp only [add_num, add_den, neg_num, neg_den,
           mul_num, mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring)
+          show (0 : Q).den = 1 from rfl]; iring)
   refine R.le_of_eqv_of_le e0 (R.le_trans (R.add_le_add g (R.le_refl _)) (R.le_of_eqv ?_))
   exact RE.eqv [A] (e1 := .add (.add (.add (.var 0) (.neg (.mul (.const q34) (.const 1))))
       (.add (.mul (.const q14) (.const 1)) (.neg (.mul (.const q14) (.const 0))))) (.const qhalf))
@@ -385,7 +389,7 @@ theorem R.half_le_of {A A0 : R} (z : R.Eqv A0 (R.ofQ 0))
       simp only [RE.ev]; unfold Q.Eqv q34 q14 qhalf; simp only [add_num, add_den, neg_num,
         neg_den, mul_num, mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
         show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; ring
+        show (1 : Q).den = 1 from rfl]; iring
 
 /-- **`arctan 1 ≥ 1/2`**, by the comparison mean value inequality for `arctan t − 3t/4`. -/
 theorem R.arctan_one_ge : R.Le (R.ofQ qhalf) (R.arctan (R.ofQ 1)) := by
@@ -423,7 +427,7 @@ theorem R.pi_eq_four_arctan_one : R.Eqv R.pi (R.ofQ 4 * R.arctan (R.ofQ 1)) := b
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
           mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
           show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring
+          show (0 : Q).den = 1 from rfl]; iring
   generalize R.arctan (R.ofQ 1) = a at lo hi cz ⊢
   have h1 : R.Le (R.ofQ 1) (a + a) := R.le_of_eqv_of_le (RE.eqv []
     (e1 := .const 1) (e2 := .add (.const qhalf) (.const qhalf)) fun v => by
@@ -436,6 +440,6 @@ theorem R.pi_eq_four_arctan_one : R.Eqv R.pi (R.ofQ 4 * R.arctan (R.ofQ 1)) := b
   exact RE.eqv [a] (e1 := .add (.add (.var 0) (.var 0)) (.add (.var 0) (.var 0)))
     (e2 := .mul (.const 4) (.var 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
-        Int.natCast_mul, show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; ring
+        Int.natCast_mul, show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; iring
 
 end TDLean.Constructive

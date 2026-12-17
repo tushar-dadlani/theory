@@ -16,6 +16,7 @@
 import TDLean.Constructive.CxEFPieces
 import TDLean.Constructive.CxEFTopLine
 import TDLean.Constructive.CxEFSharpPsi
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -30,10 +31,10 @@ theorem q2_hi (X W : Nat) (hW : 1 ≤ W) : Q.Le (mq 2 + -x0G X W) (mq W) := by
   have hW' : ((1 : Nat) : Int) ≤ (W : Int) := Int.ofNat_le.2 hW
   have h1 : (X : Int) * ((1 : Nat) : Int) ≤ (X : Int) * W := Int.mul_le_mul_of_nonneg_left hW' (by omega)
   simp only [x0G, Q.Le, invSucc, mq, ofInt, add_num, add_den, neg_num, neg_den]; push_cast at h1 ⊢
-  revert h0 h1; ring_nf; intro h0 h1; omega
+  revert h0 h1; iring_nf; intro h0 h1; omega
 
 theorem q_sub_mq0 (a : Q) : Q.Eqv a (a + -mq 0) := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem sc_le2 : Q.Le σc (mq 2) := by unfold σc Q.Le mq ofInt; decide
 

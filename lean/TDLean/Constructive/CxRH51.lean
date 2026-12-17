@@ -16,6 +16,7 @@ import TDLean.Constructive.CxZPtGen
 import TDLean.Constructive.CxWindSimple
 import TDLean.Constructive.CxZeroList50
 import TDLean.Constructive.CxCount515
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -79,11 +80,11 @@ theorem im_dev {y : R} {a b : Q} (h1 : R.Le (R.ofQ (a * invSucc 1)) y) (h2 : R.L
     R.Le (R.abs (y + -R.ofQ ((a + b) * invSucc 3))) (R.ofQ ((b + -a) * invSucc 3)) := by
   refine R.abs_le_of_both ?_ ?_
   · exact R.le_of_le_of_eqv (R.add_le_add h2 (R.le_refl _)) (R.eqv_trans (R.add_respects (R.eqv_refl _) (negq _))
-      (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring))))
+      (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring))))
   · refine R.le_of_eqv_of_le (RE.eqv [y, R.ofQ ((a + b) * invSucc 3)] (e1 := .neg (.add (.var 0) (.neg (.var 1))))
       (e2 := .add (.var 1) (.neg (.var 0))) fun v => by qringc) ?_
     exact R.le_of_le_of_eqv (R.add_le_add (R.le_refl _) (R.neg_le_neg h1)) (R.eqv_trans (R.add_respects (R.eqv_refl _) (negq _))
-      (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring))))
+      (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring))))
 
 /-- **The `ZPt` of a located zero on the line.** -/
 def lzPt {a b : Q} (L : LZ a b) (ha : Q.Le 0 (a * invSucc 1)) (hb : Q.Le (b * invSucc 1) (mq 25)) (δ : Q)
@@ -339,10 +340,10 @@ theorem no_extra_zero (L1 : LZ t14 t15) (L2 : LZ t21 t22) (L3 : LZ t25 t26) (L4 
 /-! ## The theorem -/
 
 theorem q_two_quarter (k : Nat) : Q.Eqv (invSucc (4 * k + 3) + invSucc (4 * k + 3)) (invSucc (2 * k + 1)) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
 
 theorem q_small_one (k : Nat) : Q.Eqv (invSucc k) (0 + ofInt ((1 : Nat) : Int) * invSucc k) := by
-  unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+  unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **The Riemann hypothesis up to height `51.5`**: every zero `w` of `ξ` in `[-1/2, 1] × [-103/4, 103/4]`
   (`s = 2w`: `-1 ≤ Re s ≤ 2`, `|Im s| ≤ 51.5`) has `Re w = 1/4`, i.e. `Re s = 1/2`. -/

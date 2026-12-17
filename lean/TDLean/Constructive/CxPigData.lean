@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPigeon
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -72,7 +73,7 @@ theorem dpig_spec (co : Cx → R) {B S N : Nat} (y0 : Q) (L : List Cx) (hL : L.l
     exact RE.eqv [] (e1 := .mul (.add (.const (((co a).seq N + -y0) * mq (S + 1))) (.neg (.const (ofInt (i : Int)))))
       (.const (invSucc S))) (e2 := .add (.const ((co a).seq N)) (.neg (.const (y0 + mq i * invSucc S)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-          invSucc]; push_cast; ring
+          invSucc]; push_cast; iring
   have ht : R.Le (R.abs (R.ofQ ((co a).seq N) + -R.ofQ (y0 + mq i * invSucc S)))
       (R.ofQ (invSucc N) + R.abs (co a + -R.ofQ (y0 + mq i * invSucc S))) :=
     R.le_of_eqv_of_le (R.abs_respects (RE.eqv [co a] (e1 := .add (.const ((co a).seq N)) (.neg (.const (y0 + mq i * invSucc S))))
@@ -82,7 +83,7 @@ theorem dpig_spec (co : Cx → R) {B S N : Nat} (y0 : Q) (L : List Cx) (hL : L.l
   exact RE.eqv [R.abs (co a + -R.ofQ (y0 + mq i * invSucc S))]
     (e1 := .add (.add (.const (invSucc N)) (.var 0)) (.neg (.mul (.const (invSucc 1)) (.const (invSucc S)))))
     (e2 := .add (.var 0) (.neg (.add (.const (invSucc 1 * invSucc S)) (.neg (.const (invSucc N)))))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 end Cx
 

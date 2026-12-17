@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxOddP3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -33,7 +34,7 @@ theorem step_lt1 (a : Q) (ha1 : Q.Lt a 1) (k : Nat) : Q.Lt (a + invSucc (a.den +
   have h1 : a.num * ((a.den : Int) + k + 1) ≤ ((a.den : Int) - 1) * ((a.den : Int) + k + 1) :=
     Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
   have hr : ((a.den : Int) - 1) * ((a.den : Int) + k + 1) =
-      (a.den : Int) * ((a.den : Int) + k + 1) - ((a.den : Int) + k + 1) := by ring
+      (a.den : Int) * ((a.den : Int) + k + 1) - ((a.den : Int) + k + 1) := by iring
   rw [hr] at h1
   generalize a.num * ((a.den : Int) + k + 1) = X at *
   generalize (a.den : Int) * ((a.den : Int) + k + 1) = Y at *
@@ -141,7 +142,7 @@ theorem poissonOdd (a : Q) (ha0 : Q.Lt 0 a) (ha1 : Q.Lt a 1) :
         simp only [RE.ev]; unfold oddC; generalize cxM (gA p' q) = c1
         generalize grK (4 * (p' + 1)) q = g1; generalize kCo p' q = k1
         unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul,
-          Int.natCast_add]; push_cast; ring
+          Int.natCast_add]; push_cast; iring
   have key : R.Le (R.ofQ hq * norm ((DA + DB) + -(gA p' q * T))) (R.ofQ hq * (R.ofQ hq * R.ofQ (mq (oddC p' q)))) :=
     R.le_trans (R.le_of_eqv (R.eqv_symm hN)) (R.le_trans hD (R.le_of_eqv hB))
   have key2 := R.mul_le_mul_ofQ (q := mq (a.den + k + 1)) (ofInt_nonneg _) key
@@ -152,14 +153,14 @@ theorem poissonOdd (a : Q) (ha0 : Q.Lt 0 a) (ha1 : Q.Lt a 1) :
       (.mul (.const (invSucc (a.den + k))) (.mul (.const (invSucc (a.den + k))) (.const (mq (oddC p' q))))))
       (e2 := .mul (.const (invSucc (a.den + k))) (.const (mq (oddC p' q)))) fun v => by
         (simp only [RE.ev]; generalize oddC p' q = C; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-          invSucc, Int.natCast_mul, Int.natCast_add]; push_cast; ring))) ?_)
+          invSucc, Int.natCast_mul, Int.natCast_add]; push_cast; iring))) ?_)
   refine R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le (invSucc_anti (Nat.le_add_left k a.den)))
     (R.ofQ_le (ofInt_nonneg _))) (R.le_of_eqv ?_)
   exact RE.eqv [] (e1 := .mul (.const (invSucc k)) (.const (mq (oddC p' q))))
     (e2 := .add (.const 0) (.const (ofInt ((oddC p' q : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; generalize oddC p' q = C; unfold Q.Eqv
       simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, Int.natCast_add,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 end
 

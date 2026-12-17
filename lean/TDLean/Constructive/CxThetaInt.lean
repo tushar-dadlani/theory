@@ -14,6 +14,7 @@
 import TDLean.Constructive.CxTuringFarN
 import TDLean.Constructive.CxThetaBridge
 import TDLean.Constructive.CxPiCert
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -69,7 +70,7 @@ theorem theta_up_pt {p q L : Q} (hc : thPc p q L = true) {r : Q} (hr1 : Q.Le p r
   have hu : Q.Eqv (mq 2 * (mq 2 * r) * u) 1 := by
     unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, u, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
     have : ((r.num.toNat : Nat) : Int) = r.num := Int.toNat_of_nonneg (by omega)
-    push_cast; rw [this]; ring
+    push_cast; rw [this]; iring
   have hs98 : Q.Le (mq 98) (mq 2 * r) := Q.le_of_eqv_of_le (by unfold Q.Eqv mq ofInt; decide : Q.Eqv (mq 2 * mq 49) (mq 98))
     (Q.mul_le_mul_left' (by decide) (Q.le_trans c49 hr1))
   have ht : Q.Le (invSucc 0) (mq 2 * (mq 2 * r)) := Q.le_trans (by decide : Q.Le (invSucc 0) (mq 2 * mq 98))
@@ -77,7 +78,7 @@ theorem theta_up_pt {p q L : Q} (hc : thPc p q L = true) {r : Q} (hr1 : Q.Le p r
   have hv1 : Q.Le (invSucc 0) (invSucc 15 + invSucc 3 * ((mq 2 * r) * (mq 2 * r))) :=
     Q.le_trans (by decide : Q.Le (invSucc 0) (invSucc 15 + invSucc 3 * (mq 98 * mq 98))) (v_mono (by decide) hs98)
   have hY : Q.Le (mq (48 + 1)) (invSucc 1 * (mq 2 * r)) :=
-    Q.le_of_le_of_eqv (Q.le_trans c49 hr1) (by unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)
+    Q.le_of_le_of_eqv (Q.le_trans c49 hr1) (by unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)
   have hrho := thetaRS_rho_bd hu ht (Q.eqv_refl _) hv1 hY
   have hθ := R.le_trans (R.le_abs_self' _) hrho
   -- the five terms of `θ₀`
@@ -130,7 +131,7 @@ theorem theta_up_pt {p q L : Q} (hc : thPc p q L = true) {r : Q} (hr1 : Q.Le p r
     (e2 := .const (thC p q L)) fun v => by
       simp only [RE.ev, thC]; generalize rhoBd 48 = ρ; generalize lpiL = lp; generalize qpiL = pl; generalize qpiU = pu
       unfold Q.Eqv invSucc qhalf mq ofInt
-      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 /-! ## One-sided quadrature over a checked list of pieces -/
 
@@ -177,7 +178,7 @@ theorem R.integral_th {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f 
       (theta_up_pt h'.1.2 h1 h2)) hp h'.1.1.2
     refine R.le_trans b (R.ofQ_le (Q.le_of_eqv ?_))
     show Q.Eqv (thC p q L * (q - p)) (thC p q L * (q - p) + 0)
-    unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+    unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
   | (q, L), y :: rest, p, h, ha, hb, hp => by
     have h' := h
     simp only [thChk, Bool.and_eq_true, decide_eq_true_eq] at h'

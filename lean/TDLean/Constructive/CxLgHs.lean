@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.CxHsConj
 import TDLean.Constructive.CxDist4
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -55,7 +56,7 @@ theorem lgh_clnq (a b : Int) (hN : 1 ≤ a * a + b * b) : Q.Eqv (clnq a b * ofIn
   simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
   have e2 : (((a * a + b * b).toNat - 1 + 1 : Nat) : Int) = a * a + b * b := by omega
   simp only [Nat.cast_mul, Nat.cast_one, e2]
-  ring
+  iring
 
 /-- `y₀ = e^{−2 log M} = 1/M²`. -/
 theorem lgh_y0 (P : Nat) : R.Eqv (R.exp (-(R.lnat P + R.lnat P))) (R.ofQ (invSucc (P * P + 2 * P))) := by
@@ -63,7 +64,7 @@ theorem lgh_y0 (P : Nat) : R.Eqv (R.exp (-(R.lnat P + R.lnat P))) (R.ofQ (invSuc
     (e2 := .add (.neg (.var 0)) (.neg (.var 0))) fun v => by qring)) ?_
   refine R.eqv_trans (R.exp_add _ _) (R.eqv_trans (R.mul_respects (R.exp_neg_lnat P) (R.exp_neg_lnat P)) ?_)
   exact RE.eqv [] (e1 := .mul (.const (invSucc P)) (.const (invSucc P))) (e2 := .const (invSucc (P * P + 2 * P)))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem lgh_lgm (a b : Int) :
     Eqv (lgm a b) (ofR (R.ofQ (ofInt a)) + cI * ofR (R.ofQ (ofInt b))) :=
@@ -148,8 +149,8 @@ theorem lgh_nz (P r s : Nat) (hr : r < P + 1) (hs : s < P + 1) (hrs : r ≠ 0 �
     obtain ⟨ha, hb⟩ := sq_zero_both h
     have er := lgh_emod_r P r hr m
     have es := lgh_emod_r P s hs n
-    rw [show (r : Int) + ((P : Int) + 1) * m = ((P : Int) + 1) * m + r by ring, ha] at er
-    rw [show (s : Int) + ((P : Int) + 1) * n = ((P : Int) + 1) * n + s by ring, hb] at es
+    rw [show (r : Int) + ((P : Int) + 1) * m = ((P : Int) + 1) * m + r by iring, ha] at er
+    rw [show (s : Int) + ((P : Int) + 1) * n = ((P : Int) + 1) * n + s by iring, hb] at es
     have er' : (r : Int) = 0 := by rw [← er]; rfl
     have es' : (s : Int) = 0 := by rw [← es]; rfl
     rcases hrs with h1 | h1

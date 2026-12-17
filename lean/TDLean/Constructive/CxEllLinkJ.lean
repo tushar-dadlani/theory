@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEllLinkN
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -75,17 +76,17 @@ theorem lnk_q_eps0 (e : Nat) : Q.Le 0 (invSucc e) := invSucc_nonneg e
 theorem lnk_e2 (e : Nat) (he : 3 ≤ e) : (3 : Int) * 3 ≤ (e : Int) ^ 2 := by
   have h3 : (3 : Int) ≤ e := by omega
   have := Int.mul_le_mul h3 h3 (by omega) (by omega)
-  rw [show (e : Int) ^ 2 = e * e by ring]; exact this
+  rw [show (e : Int) ^ 2 = e * e by iring]; exact this
 
 theorem lnk_q_le1 (e : Nat) (he : 3 ≤ e) : Q.Le (invSucc e) (1 + -invSucc e) := by
   have h9 := lnk_e2 e he
   unfold Q.Le; simp only [add_num, add_den, neg_num, neg_den, invSucc, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+    show (1 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
 
 theorem lnk_q_lt1 (e : Nat) (he : 3 ≤ e) : Q.Lt (invSucc e) (1 + -invSucc e) := by
   have h9 := lnk_e2 e he
   unfold Q.Lt; simp only [add_num, add_den, neg_num, neg_den, invSucc, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+    show (1 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
 
 theorem lnk_q_lt_one (e : Nat) (he : 3 ≤ e) : Q.Lt (invSucc e) 1 := by
   unfold Q.Lt invSucc; simp only [show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; omega
@@ -99,7 +100,7 @@ theorem lnk_q_pos (e : Nat) : Q.Lt 0 (invSucc e) := by
 
 theorem lnk_q_ltb (e : Nat) : Q.Lt (1 + -invSucc e) 1 := by
   unfold Q.Lt; simp only [add_num, add_den, neg_num, neg_den, invSucc, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+    show (1 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
 
 theorem lnk_q_abs_e (e : Nat) : Q.Le (Q.abs (invSucc e)) (mq 2) := by
   unfold Q.Le Q.abs invSucc mq ofInt; simp only []; push_cast; omega
@@ -108,22 +109,22 @@ theorem lnk_q_abs_1e (e : Nat) : Q.Le (Q.abs (1 + -invSucc e)) (mq 2) :=
   per_qabs (lnk_q_nn1 e) (by
     unfold Q.Le; simp only [add_num, add_den, neg_num, neg_den, invSucc, show (1 : Q).num = 1 from rfl,
       show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast;
-      ring_nf; omega)
+      iring_nf; omega)
 
 theorem lnk_w1 (e : Nat) : Q.Le (Q.abs (invSucc e - 0)) (invSucc e) := by
   refine Q.le_trans (abs_side_le (invSucc_nonneg e)) (Q.le_of_eqv_of_le ?_ (Q.le_refl _))
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, invSucc, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl]; push_cast; ring
+    show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem lnk_w2 (e : Nat) (he : 3 ≤ e) : Q.Le (Q.abs ((1 + -invSucc e) - invSucc e)) 1 := by
   refine Q.le_trans (abs_side_le (lnk_q_le1 e he)) ?_
   unfold Q.Le; simp only [add_num, add_den, neg_num, neg_den, invSucc, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+    show (1 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
 
 theorem lnk_w3 (e : Nat) : Q.Le (Q.abs (1 - (1 + -invSucc e))) (invSucc e) := by
   refine Q.le_trans (abs_side_le (Q.le_of_lt (lnk_q_ltb e))) (Q.le_of_eqv_of_le ?_ (Q.le_refl _))
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, invSucc, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem lnk_cross_alg (P1 M1 Q1 P2 M2 Q2 : Cx) :
     Eqv ((P1 + (M1 + Q1)) + -(P2 + (M2 + Q2))) ((P1 + -P2) + (M1 + -M2) + (Q1 + -Q2)) :=
@@ -154,7 +155,7 @@ theorem lnk_shift1 {t : R} {e : Nat} (h1 : R.Le (R.ofQ (1 + -invSucc e)) t) (h2 
   · refine R.le_trans (R.le_of_eqv ?_) (R.add_le_add h1 (R.le_refl _))
     exact RE.eqv [] (e1 := .const (-invSucc e)) (e2 := .add (.const (1 + -invSucc e)) (.neg (.const 1))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, invSucc,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   · refine R.le_trans (R.add_le_add h2 (R.le_refl _)) (R.le_trans (R.le_of_eqv ?_) (R.ofQ_le (invSucc_nonneg e)))
     exact RE.eqv [] (e1 := .add (.const 1) (.neg (.const 1))) (e2 := .const 0) fun v => by qrell
 
@@ -202,7 +203,7 @@ end cross
 /-! ## Strips above and below the real axis -/
 
 theorem lnk_qa0 (y : Q) : Q.Eqv (y + ofInt 0) y := by
-  unfold Q.Eqv ofInt; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv ofInt; simp only [add_num, add_den]; push_cast; iring
 
 theorem lnk_ib_nn {b : Int} (hb : 0 ≤ b) : Q.Le (ofInt 0) (ofInt b) := by
   unfold Q.Le ofInt; simp only []; omega
@@ -261,7 +262,7 @@ theorem la_mid {e : Nat} (he : 3 ≤ e) {t v : R} (h1 : R.Le (R.ofQ (invSucc e))
         (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (1 + -invSucc e)) (.const (ofInt (-1))))
           (e2 := .const (-invSucc e)) fun v => by
             simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, invSucc, ofInt,
-              show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)))
+              show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)))
   · refine hR _ _ (R.le_trans (R.ofQ_le (lnk_qe4 e he)) ?_) (R.abs_nonneg _)
     by_cases hb1 : 1 ≤ b
     · refine lnk_absge1 (R.le_trans ?_ (R.add_le_add (R.le_trans (R.neg_le_neg hv2) (R.le_of_eqv (RE.eqv [v]
@@ -276,7 +277,7 @@ theorem la_mid {e : Nat} (he : 3 ≤ e) {t v : R} (h1 : R.Le (R.ofQ (invSucc e))
 
 theorem lnk_qX (C j e : Nat) (he : (C + 1) * (j + 1) + 3 = e) : Q.Le (mq C * invSucc e) (invSucc j) := by
   subst he
-  unfold Q.Le; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring_nf; omega
+  unfold Q.Le; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring_nf; omega
 
 theorem lnk_qfin (C j e : Nat) (he : (C + 1) * (j + 1) + 3 = e) :
     Q.Le ((mq C * invSucc e + mq C * invSucc e) + (mq C * invSucc e + mq C * invSucc e) +
@@ -287,7 +288,7 @@ theorem lnk_qfin (C j e : Nat) (he : (C + 1) * (j + 1) + 3 = e) :
   have h4 := Q.add_le_add h2 h2
   refine Q.le_trans (Q.add_le_add (Q.add_le_add h4 (Q.le_refl _)) h4) (Q.le_of_eqv_of_le ?_ (Q.le_refl _))
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc, ofInt, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem lnk_qabs_n (d : Nat) : Q.Le (Q.abs (-invSucc d)) (invSucc d) := by
   unfold Q.Le Q.abs invSucc; simp only [neg_num, neg_den]; push_cast; omega
@@ -300,7 +301,7 @@ theorem lnk_qabs_1 {q : Q} {d : Nat} (h : Q.Le (Q.abs q) (invSucc d)) : Q.Le (Q.
 
 theorem lnk_q_ee (e : Nat) (he : 3 ≤ e) : Q.Le (invSucc e + invSucc e) (invSucc 1) := by
   have h3 : (4 : Int) * (e + 1) ≤ (e + 1) * (e + 1) := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-  unfold Q.Le; simp only [add_num, add_den, invSucc]; push_cast; ring_nf; ring_nf at h3; omega
+  unfold Q.Le; simp only [add_num, add_den, invSucc]; push_cast; iring_nf; iring_nf at h3; omega
 
 theorem lnk_rpt_nb {v : Q} {t : R} {X : Q} (ht : R.Le (R.abs t) (R.ofQ X)) {Y : Q} (hv : Q.Le (Q.abs v) Y) :
     R.Le (norm (rpt v t)) (R.ofQ (X + Y)) :=
@@ -330,7 +331,7 @@ theorem lnk_dist_pm {d w : Nat} (hd : 2 * w + 1 ≤ d) (t : R) :
       (R.abs_of_nonneg (R.le_refl _))
   have e2 : R.Eqv (R.ofQ (invSucc d) + -R.ofQ (-invSucc d)) (R.ofQ (invSucc d + invSucc d)) :=
     RE.eqv [] (e1 := .add (.const (invSucc d)) (.neg (.const (-invSucc d)))) (e2 := .const (invSucc d + invSucc d))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, invSucc]; push_cast; ring
+      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, invSucc]; push_cast; iring
   have hq : Q.Le (invSucc d + invSucc d) (invSucc w) :=
     Q.le_trans (Q.add_le_add (invSucc_anti hd) (invSucc_anti hd)) (Q.le_of_eqv_of_le (Q.eqv_symm (invSucc_double w))
       (Q.le_refl _))
@@ -353,9 +354,9 @@ theorem lnk_cross_core (n : Int) {k1 k2 : Nat} (h1 : StripOK k1 (invSucc 1) (inv
   have hde : e ≤ d := by omega
   have hd2 : 2 ≤ d := by omega
   have hsP : StripOK d (invSucc d) (invSucc 1) := strip_pos (Q.le_refl _) (by
-    unfold Q.Le; simp only [add_num, add_den, neg_num, neg_den, invSucc, ofInt]; push_cast; ring_nf; omega)
+    unfold Q.Le; simp only [add_num, add_den, neg_num, neg_den, invSucc, ofInt]; push_cast; iring_nf; omega)
   have hsN : StripOK d (-invSucc 1) (-invSucc d) := strip_neg (by
-    unfold Q.Le; simp only [add_num, add_den, neg_num, neg_den, invSucc, ofInt]; push_cast; ring_nf; omega) (Q.le_refl _)
+    unfold Q.Le; simp only [add_num, add_den, neg_num, neg_den, invSucc, ofInt]; push_cast; iring_nf; omega) (Q.le_refl _)
   have hltP : Q.Lt (invSucc d) (invSucc 1) := by unfold Q.Lt invSucc; simp only []; push_cast; omega
   have hltN : Q.Lt (-invSucc 1) (-invSucc d) := by unfold Q.Lt invSucc; simp only [neg_num, neg_den]; push_cast; omega
   have aP := lnk_qabs_1 (lnk_qabs_p d)

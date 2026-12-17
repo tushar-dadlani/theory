@@ -20,6 +20,7 @@
   RH is open; nothing here bears on it. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLiSer
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -67,17 +68,17 @@ theorem lx_pq2 : ∀ k, Q.Eqv (liPq (mq 2) k) (mq (2 ^ k))
     have ih := lx_pq2 k
     show Q.Eqv (liPq (mq 2) k * mq 2) (mq (2 ^ (k + 1)))
     refine Q.eqv_trans (Q.mul_respects ih (Q.eqv_refl _)) ?_
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Nat.pow_succ]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Nat.pow_succ]; push_cast; iring
 
 theorem lx_cancel {a b c : Q} (hA : Q.Eqv (a * c) 1) (hB : Q.Eqv (b * c) 1) : Q.Eqv a b := by
   have e1 : Q.Eqv a (a * (b * c)) := Q.eqv_trans (by unfold Q.Eqv; simp only [mul_num, mul_den,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring : Q.Eqv a (a * 1))
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring : Q.Eqv a (a * 1))
     (Q.mul_respects (Q.eqv_refl a) (Q.eqv_symm hB))
   have e2 : Q.Eqv (a * (b * c)) (b * (a * c)) := by
-    unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
   have e3 : Q.Eqv (b * (a * c)) b := Q.eqv_trans (Q.mul_respects (Q.eqv_refl b) hA)
     (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring)
+      show (1 : Q).den = 1 from rfl]; push_cast; iring)
   exact Q.eqv_trans e1 (Q.eqv_trans e2 e3)
 
 /-- **`1/(k!·2ᵏ) = (1/k!)·(1/2)ᵏ`.** -/
@@ -85,8 +86,8 @@ theorem lx_liD (k : Nat) : Q.Eqv (⟨1, liD k, liD_pos k⟩ : Q) (tm (mq 1) k * 
   refine lx_cancel (c := mq (fact k) * liPq (mq 2) k) ?_ ?_
   · refine Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) (Q.mul_respects (Q.eqv_refl _) (lx_pq2 k))) ?_
     unfold Q.Eqv mq ofInt liD; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
-  · refine Q.eqv_trans (by unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring :
+      show (1 : Q).den = 1 from rfl]; push_cast; iring
+  · refine Q.eqv_trans (by unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring :
       Q.Eqv (tm (mq 1) k * liPq (invSucc 1) k * (mq (fact k) * liPq (mq 2) k))
         ((mq (fact k) * tm (mq 1) k) * (liPq (invSucc 1) k * liPq (mq 2) k)))
       (Q.eqv_trans (Q.mul_respects (tm_fact k) (ls_pq_inv2 k)) (by decide))
@@ -213,7 +214,7 @@ theorem lx_lz_ser (u : Cx) {U : Nat} (hU : R.Le (norm u) (R.ofQ (mq U))) (K : Na
   simp only [RE.ev]; generalize liPq (invSucc 1) (K + 1) = p
   generalize gvK (cxM hf) (3 * U) = a; generalize gvK (cxM (ofR (R.ofQ 0))) (3 * U) = b
   unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-  push_cast; ring
+  push_cast; iring
 
 /-! ## The series of `ξ` -/
 
@@ -310,7 +311,7 @@ theorem li_xi_ser (u : Cx) {U : Nat} (hU : R.Le (norm u) (R.ofQ (mq U))) (N : Na
     (e2 := .const (mq (4 * (3 * U + U * U) * lxG U) * liPq (invSucc 1) (N + 1))) fun v => ?_
   simp only [RE.ev]; generalize liPq (invSucc 1) (N + 1) = p; generalize lxG U = g
   unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-  push_cast; ring
+  push_cast; iring
 
 end Cx
 

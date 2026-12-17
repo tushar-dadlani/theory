@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxFejerPrep
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -24,7 +25,7 @@ theorem decay_cmul (c : Cx) {f : R → Cx} {K : Nat} (hD : TDecay f K) :
       (e1 := .mul (.const (mq (cxM c))) (.mul (.const (mq K)) (.var 0)))
       (e2 := .mul (.const (mq (cxM c * K))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)))
+        simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 section
 variable (p' q : Nat)
@@ -37,7 +38,7 @@ abbrev ga : R := R.pi * R.ofQ (gx p' q)
 abbrev gb (m : Nat) : Q := mq m * qr (q + 1) p'
 
 theorem gx_gb (m : Nat) : Q.Eqv (gx p' q * gb p' q m) (mq m) := by
-  unfold gx gb qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold gx gb qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem ga_ge : R.Le (R.ofQ (invSucc q)) (ga p' q) := by
   have h1 : Q.Le 1 (mq (p' + 1)) := by
@@ -56,7 +57,7 @@ theorem ga_norm : R.Le (norm (ofR (ga p' q))) (R.ofQ (mq (4 * (p' + 1)))) := by
   have hx : Q.Le (gx p' q) (mq (p' + 1)) :=
     Q.le_trans (Q.mul_le_mul_left' (ofInt_nonneg _) (invSucc_le_one q)) (Q.le_of_eqv (by
       unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
   have hpi0 : R.Le (R.ofQ 0) R.pi := R.le_trans (R.ofQ_le (by unfold Q.Le; decide)) R.two_le_pi
   refine R.le_of_eqv_of_le (R.eqv_trans (norm_ofR _) (R.abs_of_nonneg (R.mul_nonneg hpi0
     (R.ofQ_le hx0)))) (R.le_trans (rmul_le2 R.pi_le_four (R.ofQ_le hx) (R.ofQ_le (by
@@ -65,7 +66,7 @@ theorem ga_norm : R.Le (norm (ofR (ga p' q))) (R.ofQ (mq (4 * (p' + 1)))) := by
         fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den,
             show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl, Int.natCast_mul]
-          push_cast; ring)))
+          first | iring | (push_cast; iring))))
 
 theorem gb_pos {m : Nat} (hm : 1 ≤ m) : Q.Lt 0 (gb p' q m) := by
   unfold gb qr Q.Lt mq ofInt invSucc; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
@@ -125,7 +126,7 @@ theorem gft_exp (m : Nat) (u : R) :
         simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; generalize v 2 = c
         generalize v 3 = d; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-- **The pointwise identity**: `e^{−au²} e(−mu) = e^{−ab²} e^{−a(u+ib)²}`. -/
 theorem gft_pt (m : Nat) (u : R) :
@@ -143,7 +144,7 @@ theorem gb_le (m : Nat) : Q.Le (gb p' q m) (mq (m * (q + 1))) := by
   unfold gb qr; refine Q.le_trans (Q.mul_le_mul_left' (ofInt_nonneg _)
     (Q.mul_le_mul_left' (ofInt_nonneg _) (invSucc_le_one p'))) (Q.le_of_eqv ?_)
   unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring
+    show (1 : Q).den = 1 from rfl, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- The constant `e^{−ab²} = e^{−πm²/x}`. -/
 abbrev gC (m : Nat) : Cx := exp (-ofR (ga p' q * (R.ofQ (gb p' q m) * R.ofQ (gb p' q m))))

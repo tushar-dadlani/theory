@@ -18,6 +18,7 @@
   RH is open; nothing here bears on it. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxJgPos
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -94,7 +95,7 @@ theorem jm_term_bd (m k n : Nat) {u : R} (hu : R.Le (R.ofQ (mq n)) u) :
       (e1 := .mul (.mul (.const (mq (fact k))) (.var 0)) (.mul (.const (mq 2)) (.var 1)))
       (e2 := .mul (.const (mq (2 * fact k))) (.mul (.var 0) (.var 1))) fun v => by
         simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; generalize fact k = F
-        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring))
       (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) h1) (R.le_of_eqv (RE.eqv []
         (e1 := .mul (.const (mq (2 * fact k))) (.const 1)) (e2 := .const (mq (2 * fact k))) fun v => by qr2)))
   have hT := rpb_at (thTc_rpb (norm_le_cxM jmc1)) (R.le_trans hu (R.le_rpos u)) m
@@ -144,7 +145,7 @@ theorem jm_mom_tail (k M : Nat) :
       (.mul (.const (mq (0 + 1))) (.const (invSucc M)))) (.const (mq 4)))
     (e2 := .mul (.const (mq (4 * jmCk k))) (.const (invSucc M))) fun v => by
       simp only [RE.ev]; unfold jmCk; generalize fact k = F; generalize thKR (cxM jmc1) = K
-      unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-! ## The total difference -/
 
@@ -212,7 +213,7 @@ theorem jm_Dtot_ge (j : Nat) : R.Le jmδ (jmDt j).re := by
       (e2 := .const (ofInt ((jmB j : Nat) : Int) * invSucc M)) fun v => by
         simp only [RE.ev]; unfold jmB; generalize jmCk j = a; generalize jmCk (j + 1 + 1) = b
         unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   -- `Re D ≥ Re D_M − ‖D − D_M‖`
   generalize jmDt j = X at hE ⊢
   generalize dsum (fun m => jmD (jmAh m) j) M = Y at hE hDM
@@ -229,7 +230,7 @@ theorem jm_Dtot_ge (j : Nat) : R.Le jmδ (jmDt j).re := by
 theorem jm_tm_rec (k : Nat) : Q.Eqv (tm (mq 1) k) (mq ((k + 1) * (k + 1 + 1)) * tm (mq 1) (k + 1 + 1)) := by
   show Q.Eqv (tm (mq 1) k) (mq ((k + 1) * (k + 1 + 1)) * (tm (mq 1) k * mq 1 * invSucc k * mq 1 * invSucc (k + 1)))
   generalize tm (mq 1) k = t
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem jm_jP_succ (n : Nat) : jP (n + 1) = R.ofQ (mq 2 * tm (mq 1) (2 * n + 1 + 1)) * jM (2 * n + 1 + 1) := by
   show R.ofQ (mq 2 * tm (mq 1) (2 * (n + 1))) * jM (2 * (n + 1)) = _
@@ -247,7 +248,7 @@ theorem jm_jb_alg (p q : Nat) (s t : Q) (x y : R) (et : Q.Eqv s (mq (p * q) * t)
       (.neg (.mul (.const (invSucc 15)) (.var 1))))) fun v => ?_
   simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b
   unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 theorem jm_re_alg (a b c : Q) (z w : Cx) :
     R.Eqv (ofR (R.ofQ a) * (ofR (R.ofQ b) * z) + -(ofR (R.ofQ c) * w)).re
@@ -274,16 +275,16 @@ theorem jm_exp2k : ∀ k, R.Le (R.exp (R.ofQ (mq (2 * k)))) (R.ofQ (mq (8 ^ k)))
     have e : R.Eqv (R.exp (R.ofQ (mq (2 * (k + 1))))) (R.exp (R.ofQ (mq (2 * k))) * R.exp (R.ofQ (mq 2))) :=
       R.eqv_trans (R.exp_respects (RE.eqv [] (e1 := .const (mq (2 * (k + 1))))
         (e2 := .add (.const (mq (2 * k))) (.const (mq 2))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring)) (R.exp_add _ _)
+          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring)) (R.exp_add _ _)
     refine R.le_trans (R.le_of_eqv e) (R.le_trans (rmul_le2 (jm_exp2k k) jm_e2_le8 (R.ofQ_le (ofInt_nonneg _))
       (R.exp_nonneg _)) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (8 ^ k))) (.const (mq 8)))
         (e2 := .const (mq (8 ^ (k + 1)))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Nat.pow_succ]; push_cast; ring)))
+          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Nat.pow_succ]; push_cast; iring)))
 
 theorem jm_inv_alg (M : Nat) (x : R) : R.Eqv (R.ofQ (invSucc M) * (x * R.ofQ (mq (M + 1)))) x :=
   RE.eqv [x] (e1 := .mul (.const (invSucc M)) (.mul (.var 0) (.const (mq (M + 1))))) (e2 := .var 0) fun v => by
     simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv mq ofInt invSucc
-    simp only [mul_num, mul_den]; push_cast; ring
+    simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **`e^{−32} ≥ 1/8¹⁶`.** -/
 theorem jm_δ_ge : R.Le (R.ofQ (invSucc (8 ^ 16 - 1))) jmδ := by

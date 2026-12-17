@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLogF
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -26,7 +27,7 @@ macro "qrlf" : tactic =>
   `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
     mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; try (push_cast; ring)))
+    show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; try (first | iring | (push_cast; iring))))
 
 theorem lf_dr (Fa Fa1 Fb Fb1 Ib Ib1 : Cx) : Eqv ((Fa + -Fa1) * Ib + (Fa1 * Ib1) * ((Fb1 + -Fb) * Ib)) ((Fa * Ib + -(Fa1 * Ib1)) + (Fa1 * Ib) * (Ib1 * Fb1 + -ofR (R.ofQ 1)) + -((Fa1 * Ib1) * (Fb * Ib + -ofR (R.ofQ 1)))) :=
   ⟨RE.eqv [(Fa).re, (Fa).im, (Fa1).re, (Fa1).im, (Ib).re, (Ib).im, (Ib1).re, (Ib1).im, (Fb1).re, (Fb1).im, (Fb).re, (Fb).im]
@@ -360,13 +361,13 @@ theorem mq_le_of' {a b : Nat} (h : a ≤ b) : Q.Le (mq a) (mq b) := by
   unfold Q.Le mq ofInt; simp only [show ((1 : Nat) : Int) = 1 from rfl]; push_cast; omega
 
 theorem q_w0 (y W : Nat) : Q.Le (mq y * invSucc ((W + 1) * y)) (invSucc W) := by
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem q_w (x y W : Nat) (h : x ≤ y) : Q.Le (mq x * invSucc ((W + 1) * y)) (invSucc W) :=
   Q.le_trans (Q.mul_le_mul (ofInt_nonneg _) (mq_le_of' h) (invSucc_nonneg _) (Q.le_refl _)) (q_w0 y W)
 
 theorem q_kk (c k : Nat) : Q.Le (invSucc (c * (k + 1)) * mq c) (invSucc k) := by
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 /-- **`L′ = F′/F`**: the segment logarithm is a holomorphic logarithm of `F`. -/
 theorem lgS_hasDeriv (F' : Cx → Cx) {ωF : Nat → Nat}
@@ -374,7 +375,7 @@ theorem lgS_hasDeriv (F' : Cx → Cx) {ωF : Nat → Nat}
     HasDerivOnD (DB H.c0 H.m) (fun z hz => H.lgS hz) (fun z hz => F' z * inv (H.F z) (H.apF hz))
       (fun k => ωF (H.kkL k) + (lgW 1 2 (H.kkL k) + 1) * (2 * (H.K + 1) * (H.B + 1)) + H.Mloc) := by
   intro k z h hz hzh hh
-  beta_reduce at hh
+  dsimp only at hh
   have h1 : R.Le (norm h) (R.ofQ (invSucc (ωF (H.kkL k)))) := R.le_trans hh (R.ofQ_le (invSucc_anti (by omega)))
   have h2 : R.Le (norm h) (R.ofQ (invSucc H.Mloc)) := R.le_trans hh (R.ofQ_le (invSucc_anti (by omega)))
   have h3 : R.Le (norm h) (R.ofQ (invSucc ((lgW 1 2 (H.kkL k) + 1) * (2 * (H.K + 1) * (H.B + 1))))) :=

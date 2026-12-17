@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBlkK
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,10 +37,10 @@ theorem intI_negside {g : R → Cx} {M : Nat} {ω : Nat → Nat} (hg : UCI g M �
       (intI (fun x => g (R.ofQ 0 + -x)) (uci_refl0 hg) (zero_abs_le M) (mq_abs_le' hX)) := by
   have q1 : Q.Eqv (0 - mq X) (-(mq X)) := by
     unfold Q.Eqv; show (0 + -mq X).num * ((-(mq X)).den : Int) = (-(mq X)).num * ((0 + -mq X).den : Int)
-    simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+    simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
   have q2 : Q.Eqv (0 - 0) (0 : Q) := by
     unfold Q.Eqv; show (0 + -0 : Q).num * ((0 : Q).den : Int) = (0 : Q).num * ((0 + -0 : Q).den : Int)
-    simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; try ring
+    simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; try iring
   have ha' : Q.Le (Q.abs (0 - mq X)) (mq M) := Q.le_trans (Q.le_of_eqv (Q.abs_respects q1)) (negmq_abs_le' hX)
   have hb' : Q.Le (Q.abs (0 - 0)) (mq M) := Q.le_trans (Q.le_of_eqv (Q.abs_respects q2)) (zero_abs_le M)
   exact eqv_symm (eqv_trans (intI_refl0 hg hge (ofInt_nonneg X) (zero_abs_le M) (mq_abs_le' hX) ha' hb')

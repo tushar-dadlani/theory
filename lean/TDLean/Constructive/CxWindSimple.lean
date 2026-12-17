@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxZPtGen
 import TDLean.Constructive.CxLowPt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -179,7 +180,7 @@ theorem ptsList_length {r : Rct} {M : Nat} : ∀ (zs : Nat → ZPt r M) (n : Nat
   | zs, n + 1 => by simp [ptsList, ptsList_length (fun i => zs (i + 1)) n]
 
 theorem q_half_A (A : Nat) (x : Q) : Q.Eqv (invSucc 1 * (invSucc A * x)) (x * invSucc (2 * A + 1)) := by
-  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **`|Π(z − w)| ≥ (1/(2A+2))^|l|`** when every `|z − w| ≥ 1/(A+1)`. -/
 theorem norm_prodL_ge {A : Nat} : ∀ (l : List Cx) (z : Cx), (∀ w, w ∈ l → R.Le (R.ofQ (invSucc A)) (norm (z + -w))) →
@@ -197,7 +198,7 @@ theorem qpw_step (A n : Nat) (x : Q) :
     Q.Eqv ((invSucc 1 * Constructive.qpw (invSucc (2 * A + 1)) (n + 1)) * x)
       (invSucc 1 * (invSucc A * ((invSucc 1 * Constructive.qpw (invSucc (2 * A + 1)) n) * x))) := by
   show Q.Eqv ((invSucc 1 * (Constructive.qpw (invSucc (2 * A + 1)) n * invSucc (2 * A + 1))) * x) _
-  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem qpw_anti_succ {a : Q} (h0 : Q.Le 0 a) (h1 : Q.Le a 1) (n : Nat) : Q.Le (Constructive.qpw a (n + 1)) (Constructive.qpw a n) :=
   Q.le_of_le_of_eqv (Q.mul_le_mul_left' (qpw_nonneg' h0 n) h1) (Q.mul_one_eqv _)

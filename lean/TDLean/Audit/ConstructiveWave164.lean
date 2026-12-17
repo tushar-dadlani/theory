@@ -11,7 +11,7 @@ import TDLean.Constructive.CxPoly
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.peval
 
-/-- info: 'TDLean.Constructive.Cx.padd' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.padd' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.padd
 
@@ -27,7 +27,7 @@ import TDLean.Constructive.CxPoly
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pshift
 
-/-- info: 'TDLean.Constructive.Cx.pcoef' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.pcoef' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pcoef
 
@@ -107,11 +107,11 @@ import TDLean.Constructive.CxPoly
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pcoef_pscale
 
-/-- info: 'TDLean.Constructive.Cx.pcoef_ge' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.pcoef_ge' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pcoef_ge
 
-/-- info: 'TDLean.Constructive.Cx.padd_length' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.padd_length' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.padd_length
 

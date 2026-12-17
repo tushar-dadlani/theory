@@ -22,6 +22,7 @@
 import TDLean.Constructive.CxLogPolyE
 import TDLean.Constructive.CxZetaJensen
 import TDLean.Constructive.CxRadPig
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -44,7 +45,7 @@ theorem binom2 (x : Nat) : ∀ n, x ^ (n + 1) + (n + 1) * x ^ n ≤ (x + 1) ^ (n
     have ih := binom2 x n
     have h1 : (x ^ (n + 1) + (n + 1) * x ^ n) * (x + 1) ≤ (x + 1) ^ (n + 1) * (x + 1) := Nat.mul_le_mul_right _ ih
     have e : (x ^ (n + 1) + (n + 1) * x ^ n) * (x + 1) =
-        x ^ (n + 1 + 1) + (n + 1 + 1) * x ^ (n + 1) + (n + 1) * x ^ n := by ring
+        x ^ (n + 1 + 1) + (n + 1 + 1) * x ^ (n + 1) + (n + 1) * x ^ n := by iring
     rw [Nat.pow_succ (x + 1) (n + 1)]
     omega
 
@@ -149,7 +150,7 @@ theorem phiL_16 {x K w n : Nat} (hx : 1 ≤ x) (hK : (x + 1) * w ≤ K + 1)
   generalize eB (x + 1) = eb at hw ⊢
   have e : Q.Eqv (mq n * (mq (eb + 1) * invSucc (P - 1) + mq (eb + 1) * invSucc (P - 1)))
       (mq (2 * (n * (eb + 1))) * invSucc (P - 1)) := by
-    unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
   refine Q.le_of_eqv_of_le (Q.eqv_symm e) (Q.le_trans (frac_leJ (a := 2 * (n * (eb + 1))) (D := P) (b := 1) (M := 32) hP1 (by decide) (by omega))
     (Q.le_of_eqv (by unfold Q.Eqv mq ofInt invSucc; decide)))
 
@@ -179,7 +180,7 @@ theorem rad_in_q (s M : Nat) (hM : 1 ≤ M) :
   have key : ((2 * (s : Int) + 3) * 1 * ((2 * s + 3) * 1) * (1 * ((s + 2) * (s + 2) - 1 + 1) * (1 * ((m + 1) - 1 + 1) *
       (4 * (m + 1) + 1)))) = ((m : Int) + 1) * 1 * ((s + 1) * (s + 1) * 1 * (4 * (m + 1) + 1) + 1 * (1 * ((m + 1) - 1 + 1))) *
       (1 * (2 * s + 3 + 1) * (1 * (2 * s + 3 + 1))) + ((16*m^2*s^3 + 80*m^2*s^2 + 128*m^2*s + 64*m^2 + 36*m*s^3 +
-        181*m*s^2 + 292*m*s + 148*m + 20*s^3 + 101*s^2 + 164*s + 84 : Nat) : Int) := by push_cast; ring
+        181*m*s^2 + 292*m*s + 148*m + 20*s^3 + 101*s^2 + 164*s + 84 : Nat) : Int) := by push_cast; iring
   rw [key]; exact Int.le_add_of_nonneg_right (Int.natCast_nonneg _)
 
 /-- **Outer side**: `r²/M ≤ ((2r − 1)/(2r))² ((r + 1)²/M − 1/(4M + 1))`. -/
@@ -196,7 +197,7 @@ theorem rad_out_q (s M : Nat) (hM : 1 ≤ M) :
       -1 * (1 * ((m + 1) - 1 + 1))) * (1 * ((m + 1) - 1 + 1) * 1 * 1)) =
       ((s : Int) + 2) * 1 * (s + 2) * 1 * (1 * (2 * s + 3 + 1) * (1 * (2 * s + 3 + 1)) * (1 * ((m + 1) - 1 + 1) *
         (4 * (m + 1) + 1))) + ((16*m^2*s^3 + 80*m^2*s^2 + 124*m^2*s + 59*m^2 + 36*m*s^3 + 181*m*s^2 + 282*m*s +
-          135*m + 20*s^3 + 101*s^2 + 158*s + 76 : Nat) : Int) := by push_cast; ring
+          135*m + 20*s^3 + 101*s^2 + 158*s + 76 : Nat) : Int) := by push_cast; iring
   rw [key]; exact Int.le_add_of_nonneg_right (Int.natCast_nonneg _)
 
 /-- The radius `R₁ = r/K` and `1/R₁² = K²/r²`, `r = s + 2`. -/
@@ -209,14 +210,14 @@ theorem rR1_iR (s K : Nat) (hK : 1 ≤ K) : Q.Eqv (rR1 s K * rR1 s K * riR s K) 
   have h1 : 1 ≤ (s + 2) * (s + 2) := Nat.mul_pos (by omega) (by omega)
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl]; push_cast
-  rw [Nat.cast_sub hK, Nat.cast_sub h1]; push_cast; ring
+  rw [Nat.cast_sub hK, Nat.cast_sub h1]; push_cast; iring
 
 theorem rR1_sq (s K : Nat) (hK : 1 ≤ K) :
     Q.Eqv (rR1 s K * rR1 s K) ((mq (s + 2) * invSucc (K * K - 1)) * (mq (s + 2)) * 1) := by
   have hKK : 1 ≤ K * K := Nat.mul_pos hK hK
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl]; push_cast
-  rw [Nat.cast_sub hK, Nat.cast_sub hKK]; push_cast; ring
+  rw [Nat.cast_sub hK, Nat.cast_sub hKK]; push_cast; iring
 
 theorem riR_nonneg (s K : Nat) : Q.Le 0 (riR s K) := Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)
 
@@ -226,7 +227,7 @@ theorem rad_out_pos (s M : Nat) (hM : 1 ≤ M) : 0 < (mq ((s + 3) * (s + 3)) * i
   have h9 : (9 : Int) ≤ ((s : Int) + 3) * (s + 3) := by
     have : (0 : Int) ≤ (s : Int) * s + 6 * s := Int.add_nonneg (Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _))
       (Int.mul_nonneg (by decide) (Int.natCast_nonneg _))
-    have e : ((s : Int) + 3) * (s + 3) = s * s + 6 * s + 9 := by ring
+    have e : ((s : Int) + 3) * (s + 3) = s * s + 6 * s + 9 := by iring
     omega
   have hM' : (1 : Int) ≤ (M : Int) := Int.ofNat_le.mpr hM
   have k : ((s : Int) + 3) * (s + 3) * 1 * (4 * M + 1) ≥ 9 * (4 * M + 1) :=
@@ -314,7 +315,7 @@ theorem seg_inv {t β Y q : Q} (hb : Q.Le 0 β) (h1 : Q.Le (-β) t) (h2 : Q.Le t
 abbrev q9 : Q := mq 9 * invSucc 9
 
 theorem one_mulQ (y : Q) : Q.Eqv (1 * y) y := by
-  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem riR_le1 {s K : Nat} (hKs : K ≤ s + 2) : Q.Le (riR s K) 1 := by
   have h1 : 1 ≤ (s + 2) * (s + 2) := Nat.mul_pos (by omega) (by omega)

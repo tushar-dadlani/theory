@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.Integral
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -26,7 +27,7 @@ theorem step_of_count {a b s : Q} {N : Nat} (h : Q.Eqv (b - a) (ofInt ((N + 1 : 
     Q.Eqv (R.step a b N) s := by
   unfold R.step
   refine Q.eqv_trans (Q.mul_respects h (Q.eqv_refl _)) ?_
-  unfold Q.Eqv; simp only [mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem pt_of_step {a b s : Q} {N : Nat} (h : Q.Eqv (R.step a b N) s) (i : Nat) :
     Q.Eqv (R.pt a b N i) (a + ofInt (i : Int) * s) :=
@@ -41,14 +42,14 @@ theorem R.RS_concat {f : R → R} (hfe : ∀ x y, R.Eqv x y → R.Eqv (f x) (f y
   have s2 := step_of_count h2
   have h3 : Q.Eqv (b - a) (ofInt ((N1 + (N2 + 1) + 1 : Nat) : Int) * s) := by
     have e : Q.Eqv (b - a) ((c - a) + (b - c)) := by
-      unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+      unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
     refine Q.eqv_trans e (Q.eqv_trans (Q.add_respects h1 h2) ?_)
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
   have s3 := step_of_count h3
   have hc : Q.Eqv c (a + ofInt ((N1 + 1 : Nat) : Int) * s) := by
     refine Q.eqv_trans ?_ (Q.add_respects (Q.eqv_refl a) h1)
-    unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
   unfold R.RS
   refine R.eqv_trans (R.sumR_split _ N1 N2) (R.add_respects (R.sumR_congr fun i _ => ?_)
     (R.sumR_congr fun j _ => ?_))
@@ -60,7 +61,7 @@ theorem R.RS_concat {f : R → R} (hfe : ∀ x y, R.Eqv x y → R.Eqv (f x) (f y
     refine Q.eqv_trans (Q.add_respects hc (Q.eqv_refl _)) ?_
     generalize s = t
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
 
 /-! ## Commensurable lengths -/
 
@@ -80,7 +81,7 @@ theorem count_eqv {d : Q} (hd : 0 < d.num) (X L : Nat) (hX : 1 ≤ X) (hL : 1 �
   have t : ((d.num.toNat : Nat) : Int) = d.num := Int.toNat_of_nonneg (by omega)
   unfold Q.Eqv; simp only [mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
   rw [Nat.sub_add_cancel h1, Nat.sub_add_cancel h2]
-  push_cast; rw [t]; ring
+  push_cast; rw [t]; iring
 
 /-! ## Additivity -/
 
@@ -114,10 +115,10 @@ theorem R.integral_add {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f
     omega
   have e3 : Q.Eqv (b - a) (ofInt ((N1 + (N2 + 1) + 1 : Nat) : Int) * s) := by
     have e : Q.Eqv (b - a) ((c - a) + (b - c)) := by
-      unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+      unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
     refine Q.eqv_trans e (Q.eqv_trans (Q.add_respects h1 h2) ?_)
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
   have sab := R.integral_spec hf ha hb k (N1 + (N2 + 1))
     (Q.le_trans (Q.le_of_eqv (abs_step_eqv (step_of_count e3))) hsm)
   have sac := R.integral_spec hf ha hc k N1
@@ -139,7 +140,7 @@ theorem R.integral_add {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f
         (.add (.neg (.add (.var 1) (.neg (.var 3)))) (.neg (.add (.var 2) (.neg (.var 4))))))
       fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul]; ring
+        Int.natCast_mul]; iring
   have absneg : ∀ X : R, R.Eqv (R.abs (-X)) (R.abs X) := fun X =>
     RE.eqv [X] (e1 := .abs (.neg (.var 0))) (e2 := .abs (.var 0)) fun _ => by
       simp only [RE.ev]; exact abs_neg _
@@ -161,13 +162,13 @@ theorem R.integral_add {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f
     (Q.add_le_add (Q.mul_le_mul_left' (invSucc_nonneg k) c2)
       (Q.mul_le_mul_left' (invSucc_nonneg k) c3))) (Q.le_of_eqv ?_)
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-! ## The local estimate and end-point congruence -/
 
 theorem step_zero (y z : Q) : Q.Eqv (R.step y z 0) (z - y) := by
   unfold R.step; generalize z - y = d
-  unfold Q.Eqv; simp only [mul_num, mul_den, invSucc]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, invSucc]; first | iring | (push_cast; iring)
 
 /-- **The local estimate**: `|∫ᵧᶻ f − f(y)(z − y)| ≤ |z − y|/(k+1)` for `|z − y| ≤ 1/(ω(2k+1)+1)`:
   the one-step Riemann sum, and the integral's own specification. -/
@@ -215,7 +216,7 @@ theorem Q.lt_add_of_pos {x h : Q} (hh : Q.Lt 0 h) : Q.Lt x (x + h) := by
   have hp : 0 < h.num * ((x.den : Int) * x.den) := Int.mul_pos hn
     (Int.mul_pos x.den_pos_int x.den_pos_int)
   have e : (x.num * h.den + h.num * x.den) * (x.den : Int) =
-      x.num * ((x.den : Int) * h.den) + h.num * ((x.den : Int) * x.den) := by ring
+      x.num * ((x.den : Int) * h.den) + h.num * ((x.den : Int) * x.den) := by iring
   rw [e]; omega
 
 theorem Q.add_lt_of_neg {x h : Q} (hh : Q.Lt h 0) : Q.Lt (x + h) x := by
@@ -226,7 +227,7 @@ theorem Q.add_lt_of_neg {x h : Q} (hh : Q.Lt h 0) : Q.Lt (x + h) x := by
   have hp : 0 < -h.num * ((x.den : Int) * x.den) := Int.mul_pos hn
     (Int.mul_pos x.den_pos_int x.den_pos_int)
   have e : (x.num * h.den + h.num * x.den) * (x.den : Int) =
-      x.num * ((x.den : Int) * h.den) - -h.num * ((x.den : Int) * x.den) := by ring
+      x.num * ((x.den : Int) * h.den) - -h.num * ((x.den : Int) * x.den) := by iring
   rw [e]; omega
 
 theorem Q.eqv_zero_of_not_lt {h : Q} (h1 : ¬ Q.Lt 0 h) (h2 : ¬ Q.Lt h 0) : Q.Eqv h 0 := by
@@ -240,10 +241,10 @@ theorem Q.eqv_zero_of_not_lt {h : Q} (h1 : ¬ Q.Lt 0 h) (h2 : ¬ Q.Lt h 0) : Q.E
 def ftcω (ω : Nat → Nat) (k : Nat) : Nat := ω (2 * (2 * k + 1) + 1) + ω (2 * k + 1)
 
 theorem sub_self_add_eqv (x h : Q) : Q.Eqv ((x + h) - x) h := by
-  unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 theorem sub_add_self_eqv (x h : Q) : Q.Eqv (x - (x + h)) (-h) := by
-  unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- **The fundamental theorem of calculus, part 1**: for `G(x) = ∫ₐˣ f` at rational points with
   `a < x`, `a < x + h`, and `|h| ≤ 1/(ω' k + 1)`, `|G(x+h) − G(x) − f(x) h| ≤ |h|/(k+1)`. -/
@@ -276,7 +277,7 @@ theorem R.ftc1 {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f M ω)
         (e1 := .add (.add (.add (.var 0) (.var 1)) (.neg (.var 0))) (.neg (.var 2)))
         (e2 := .add (.var 1) (.neg (.var 2))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul]; ring
+          Int.natCast_mul]; iring
     exact R.le_of_eqv_of_le (R.abs_respects e) (R.le_trans loc (R.ofQ_le (Q.le_trans
       (Q.mul_le_mul_left' (invSucc_nonneg _) (Q.le_of_eqv (Q.abs_respects (sub_self_add_eqv x h))))
       hkk)))
@@ -304,7 +305,7 @@ theorem R.ftc1 {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f M ω)
           (e2 := .add (.neg (.add (.var 1) (.neg (.mul (.var 3) (.const (x - (x + h)))))))
             (.mul (.add (.var 3) (.neg (.var 2))) (.const h))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num,
-            neg_den, mul_num, mul_den, Int.natCast_mul]; ring
+            neg_den, mul_num, mul_den, Int.natCast_mul]; iring
       have absneg : ∀ X : R, R.Eqv (R.abs (-X)) (R.abs X) := fun X =>
         RE.eqv [X] (e1 := .abs (.neg (.var 0))) (e2 := .abs (.var 0)) fun _ => by
           simp only [RE.ev]; exact abs_neg _
@@ -320,7 +321,7 @@ theorem R.ftc1 {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f M ω)
       have h0 := Q.eqv_zero_of_not_lt hp hn
       have hxx : Q.Eqv (x + h) x := Q.eqv_trans (Q.add_respects (Q.eqv_refl x) h0)
         (by unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring)
+          show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring)
       have cg := R.integral_congr hf hfe ha hxh hx hxx
       have e : R.Eqv (R.integral hf ha hxh + -R.integral hf ha hx + -(f (R.ofQ x) * R.ofQ h))
           (R.ofQ 0) := by
@@ -331,7 +332,7 @@ theorem R.ftc1 {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f M ω)
           (e2 := .const 0) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
             mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-            Int.natCast_mul]; ring
+            Int.natCast_mul]; iring
       exact R.le_of_eqv_of_le (R.abs_respects e) (R.ofQ_le (Q.le_trans (Q.le_of_eqv (Q.eqv_refl _))
         (Q.mul_nonneg (invSucc_nonneg _) (abs_nonneg _))))
 

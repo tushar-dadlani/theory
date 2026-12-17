@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxMertensZero
 import TDLean.Constructive.CxOpen
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -168,7 +169,7 @@ theorem path_goodG {σ0 : R} {L S : Nat} {d x y δ e : Q} {s : Cx}
         (R.add_le_add hxy (R.le_refl _)) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq S + e)) (.const 2))
           (e2 := .const (mq (S + 2) + e)) fun v => by
             simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den,
-              show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring))))
+              show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring))))
 
 /-- **`F = 0` on the start circle** (`Re ≥ 3/2`). -/
 theorem start_zeroG {σ0 : R} {C : Nat} (hM : MertensBound σ0 C) (h0 : R.Le (R.ofQ 0) σ0) {j S m : Nat}
@@ -189,7 +190,7 @@ theorem mD_of {σ0 : R} {L S : Nat} {s : Cx} (hre : R.Le (σ0 + R.ofQ (invSucc L
     Q.le_trans (cJM (m := 64 * L + 63) rfl) (Q.le_of_le_of_eqv (Q.add_le_add (Q.add_le_add (Q.le_refl _)
       (Q.neg_le_neg' (invSucc_nonneg _))) (Q.neg_le_neg' (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _))))
       (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).den = 1 from rfl]; push_cast; iring))
   refine ⟨R.le_trans ?_ hre, R.le_mq_up hS (by omega)⟩
   refine R.le_trans (R.le_of_eqv (RE.eqv [σ0] (e1 := .add (.add (.var 0) (.const (invSucc (4 * L + 3))))
     (.const (invSucc (2 * (4 * L + 3) + 1))))
@@ -234,7 +235,7 @@ theorem mertens_G_identity {σ0 : R} {C : Nat} (hM : MertensBound σ0 C) (h0 : R
   rw [rr_end2 hd (cId2 m) (Nat.le_refl _)]
   have e1 : R.Eqv (R.ofQ (x + 0)) (R.ofQ x) := R.ofQ_eqv (by
     unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring)
+      show (0 : Q).den = 1 from rfl]; push_cast; iring)
   exact R.le_trans (R.add_le_add (R.le_of_eqv_of_le (R.abs_respects (R.add_respects (R.eqv_refl _)
     (R.neg_respects e1))) ex) ey) (R.le_trans (R.le_of_eqv (R.eqv_symm (ofQ_add' _ _))) (R.ofQ_le (cδq m)))
 
@@ -257,23 +258,23 @@ theorem qg_a (B : Nat) : Q.Le (invSucc (4 * B + 3) + invSucc (8 * B + 7)) (invSu
   have hb : (0 : Int) ≤ (B : Int) := Int.natCast_nonneg B
   generalize (B : Int) = b at *
   have h2 : 0 ≤ b * b := Int.mul_nonneg hb hb
-  ring_nf; ring_nf at h2; omega
+  iring_nf; iring_nf at h2; omega
 
 theorem qg_b (B : Nat) : Q.Le (invSucc 1) (1 + -(invSucc (2 * B + 1) * mq B)) := by
   unfold Q.Le invSucc mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
 
 theorem qg_c (B : Nat) {r : Q} (h : Q.Lt (invSucc (4 * B + 3)) r) :
     Q.Le (invSucc (8 * B + 7)) (r + -invSucc (8 * B + 7)) := by
   have e : Q.Eqv (invSucc (4 * B + 3)) (invSucc (8 * B + 7) + invSucc (8 * B + 7)) := by
-    unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+    unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
   have e2 : Q.Eqv (invSucc (8 * B + 7)) ((invSucc (8 * B + 7) + invSucc (8 * B + 7)) + -invSucc (8 * B + 7)) := by
-    unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+    unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   exact Q.le_trans (Q.le_of_eqv e2) (Q.add_le_add (Q.le_trans (Q.le_of_eqv (Q.eqv_symm e)) (Q.le_of_lt h))
     (Q.le_refl _))
 
 theorem qg_d (B V : Nat) : Q.Le (invSucc ((8 * B + 8) * (V + 1)) * mq (V + 1)) (invSucc (8 * B + 7)) := by
-  unfold Q.Le invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem qg_e (B V : Nat) : Q.Le (invSucc ((8 * B + 8) * (V + 1))) (invSucc 1) :=
   invSucc_anti (by have : 8 ≤ (8 * B + 8) * (V + 1) := Nat.le_trans (by omega) (Nat.le_mul_of_pos_right _ (Nat.succ_pos V)); omega)
@@ -336,7 +337,7 @@ theorem mertens_zfhp {σ0 : R} {C : Nat} (hM : MertensBound σ0 C) (h0 : R.Le (R
   exact R.le_trans (mertens_G_low hM h0 hre hS hD) (R.le_of_eqv (norm_respects (zeta1_resp _ _ _ _ (eqv_refl s))))
 
 theorem q_half_split (m : Nat) : Q.Eqv (invSucc 1 + invSucc (2 * m + 1) + invSucc (2 * m + 1)) (invSucc 1 + invSucc m) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
 
 /-- **`M(x) = O(x^{1/2+ε})` for every `ε` gives the uniform zero-free half-plane `Re s > 1/2`**: the right half of
   RH. -/
@@ -348,7 +349,7 @@ theorem mertensHalf_zfhp (h : MertensHalf) : ZeroFreeHalfPlaneU (R.ofQ (invSucc 
   refine ⟨k, fun j S' s hs hS' hS hre => hk j S' s hs hS' hS (R.le_trans ?_ hre)⟩
   exact R.le_of_eqv (RE.eqv [] (e1 := .add (.const (invSucc 1 + invSucc (2 * m + 1))) (.const (invSucc (2 * m + 1))))
     (e2 := .add (.const (invSucc 1)) (.const (invSucc m))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring)
+      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring)
 
 end Cx
 

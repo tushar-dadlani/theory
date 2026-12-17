@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLchChar
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -85,7 +86,7 @@ theorem eQ_mod (n : Nat) : Eqv (eQ p n) (eQ p (n % (p + 1))) := by
   refine eqv_trans (ee_respects (RE.eqv [] (e1 := .const (mq ((p + 1) * k + t) * invSucc p))
     (e2 := .add (.const (mq k)) (.const (mq t * invSucc p))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; ring))
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; iring))
     (ee_one_mul _ _ (ee_nat k))
 
 /-- `e(−n/q) = e_q(pn)`. -/
@@ -94,7 +95,7 @@ theorem eQ_neg (n : Nat) : Eqv (ee (-R.ofQ (mq n * invSucc p))) (eQ p (p * n)) :
   refine eqv_symm (eqv_trans (ee_respects (RE.eqv [] (e1 := .const (mq (p * n) * invSucc p))
     (e2 := .add (.const (mq n)) (.neg (.const (mq n * invSucc p)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring))
     (ee_one_mul _ _ (ee_nat n)))
 
 /-- The Gauss sums `G(m) = Σ_{r<q} v(r) e_q(mr)`. -/

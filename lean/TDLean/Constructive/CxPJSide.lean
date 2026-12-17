@@ -18,6 +18,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPJInt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -33,7 +34,7 @@ theorem esum_ofR_re_mul (h : Nat → R) (D X : R) : ∀ n,
     R.Eqv (esum (fun j => ofR ((h j + -D) * X)) n).re (((esum (fun j => ofR (h j)) n).re + -(R.ofQ (mq n) * D)) * X)
   | 0 => RE.eqv [D, X] (e1 := .const 0) (e2 := .mul (.add (.const 0) (.neg (.mul (.const (mq 0)) (.var 0)))) (.var 1))
       fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
   | n + 1 => by
     have ih := esum_ofR_re_mul h D X n
     show R.Eqv ((esum (fun j => ofR ((h j + -D) * X)) n).re + ((h n + -D) * X))
@@ -43,7 +44,7 @@ theorem esum_ofR_re_mul (h : Nat → R) (D X : R) : ∀ n,
       (e1 := .add (.mul (.add (.var 0) (.neg (.mul (.const (mq n)) (.var 2)))) (.var 3)) (.mul (.add (.var 1) (.neg (.var 2))) (.var 3)))
       (e2 := .mul (.add (.add (.var 0) (.var 1)) (.neg (.mul (.const (mq (n + 1))) (.var 2)))) (.var 3)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt]
-        push_cast; ring
+        push_cast; iring
 
 /-- **A uniform bound on the circle**: `Σ_j (Re H_j − D) X = −2^m D X`. -/
 theorem poisson_const (K m : Nat) (hK : K < 2 ^ m) (c : Nat → Cx) (D X : R) :
@@ -152,7 +153,7 @@ theorem pj_Lam {p Li Lo Lf : List Cx} (hp0 : Eqv (peval p (ofR (R.ofQ 0)))
         (.add (.add (.var 0) (.mul (.const (mq Li.length)) (.var 1))) (.mul (.const (invSucc 1)) (.var 2))))
       (e2 := .add (.add (.add (.var 0) (.var 0)) (.mul (.const (mq Li.length)) (.add (.var 1) (.var 1)))) (.var 2)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc, mq, ofInt,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)) ?_
     exact R.eqv_trans (R.exp_add _ _) (R.mul_respects (R.eqv_trans (R.exp_add _ _) (R.mul_respects (R.eqv_refl _)
       (R.eqv_symm (R.pw_exp _ _)))) (R.eqv_refl _))
   refine R.le_of_eqv_of_le eE ?_

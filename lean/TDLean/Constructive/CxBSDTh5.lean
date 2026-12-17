@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSDTh4
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -43,7 +44,7 @@ theorem mqAB (A B : Nat) (x : R) : R.Eqv ((R.ofQ (mq A) * R.ofQ (mq B)) * x) (R.
   RE.eqv [x] (e1 := .mul (.mul (.const (mq A)) (.const (mq B))) (.var 0)) (e2 := .mul (.const (mq (A * B))) (.var 0))
     fun v => by
       simp only [RE.ev]; generalize v 0 = z; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 include ht in
 theorem pd_row (a : Int) : BZD (t a) (A * B) 0 := fun b =>
@@ -63,7 +64,7 @@ theorem pd_outer_alg (A B : Nat) (r : R) :
       (.mul (.mul (.const (mq A)) (.var 0)) (.const (mq B)))) (.const (mq (0 + 2))))
     (e2 := .mul (.const (mq (A * B * 4))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = z; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring)
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring)
 
 include ht in
 theorem pd_R : BZD (fun a => bzs (t a) (pd_row ht a)) (A * B * 4) 0 := fun a =>
@@ -81,7 +82,7 @@ theorem pd_C : BZD (fun b => bzs (fun a => t a b) (pd_col ht b)) (A * B * 4) 0 :
         (e2 := .mul (.mul (.mul (.const (mq B)) (.var 1)) (.const (mq A))) (.var 0)) fun v => by qring)))
     (R.le_trans (R.le_of_eqv (R.mul_respects (R.add_respects (R.mul_respects (R.mul_respects (R.eqv_refl _)
       (R.eqv_refl _)) (R.eqv_refl _)) (R.eqv_refl _)) (R.eqv_refl _))) (R.le_trans (pd_outer_alg B A _)
-        (R.le_of_eqv (R.mul_respects (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only; push_cast; ring))
+        (R.le_of_eqv (R.mul_respects (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only; push_cast; iring))
           (R.eqv_refl _)))))
 
 end PD
@@ -119,7 +120,7 @@ include hy in
 theorem lat_s : R.Le (R.ofQ (gx 0 (16 * L + 15))) (R.ofQ (invSucc 15) * y) :=
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (gx 0 (16 * L + 15)))
     (e2 := .mul (.const (invSucc 15)) (.const (invSucc L))) fun v => by
-      simp only [RE.ev]; unfold gx qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring))
+      simp only [RE.ev]; unfold gx qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring))
     (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg _)) hy)
 
 include hy in
@@ -179,7 +180,7 @@ theorem pt_K {f : Nat → Cx} {K j : Nat} (hf : DBound f K j) (C m : Nat) :
     (RE.eqv [bRp j m] (e1 := .mul (.const (mq C)) (.mul (.const (mq K)) (.var 0)))
       (e2 := .mul (.const (mq (C * K))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring))
 
 include hy in
 theorem zd_latA : BZD (latA y) (1 * latKP L + 1) 0 := fun n => by

@@ -38,6 +38,7 @@
 -/
 import TDLean.Constructive.CxDeficit
 import TDLean.PureReal.SignVar
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -70,7 +71,7 @@ def svG (m g T : Nat) : Nat := xiω (T + 1) m + (2 * g + 1)
 
 theorem sv_dbl {g G : Nat} (h : 2 * g + 1 ≤ G) : Q.Le (invSucc G + invSucc G) (invSucc g) :=
   Q.le_trans (Q.add_le_add (invSucc_anti h) (invSucc_anti h)) (Q.le_of_eqv (by
-    unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring))
+    unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring))
 
 /-- `(t + δ) + δ ≤ t + 1/(g+1)`. -/
 theorem sv_step (t : Q) {g G : Nat} (h : 2 * g + 1 ≤ G) :

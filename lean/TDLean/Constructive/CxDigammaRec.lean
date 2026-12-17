@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEFDecay
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -79,7 +80,7 @@ theorem deriv_agree {E : Cx → Prop} {F G F' G' : (z : Cx) → E z → Cx} {ωF
   exact R.le_trans r (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc k + invSucc k))
     (e2 := .add (.const 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring))
 
 theorem gd_resp {s s' : Cx} (e : Eqv s s') (u : R) : Eqv (gd s u) (gd s' u) :=
   mul_respects (eqv_refl _) (gu_resp_s e u)

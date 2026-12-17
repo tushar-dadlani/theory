@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZFWide
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -37,11 +38,11 @@ theorem big_okW16 (a b c C : Nat) {T1 : Nat} (hbig : 2 * blen (4 * CcW a b c C) 
   have b1' : 64 * C * (4 * MmW a b c L + 12) ≤ 64 * C * (4 * mW a b c + 8) * (L * L * L) := b1_aux hL hMW
   have b2 := cube_le_pow (4 * CcW a b c C) L (by omega)
   have b3 : 2 ^ L = 4 * 2 ^ (L - 2) := by
-    rw [show L = L - 2 + 2 by omega, Nat.pow_add]; simp only [Nat.add_sub_cancel]; ring
+    rw [show L = L - 2 + 2 by omega, Nat.pow_add]; simp only [Nat.add_sub_cancel]; iring
   have b4 : 2 ^ (L - 2) ≤ 2 ^ (blen (T1 + 8) - 1) := Nat.pow_le_pow_right (by decide) (by omega)
   have b5 := pow_blen_pred (show 1 ≤ T1 + 8 by omega)
   have b6 : CcW a b c C * (L * L * L) ≤ 2 ^ (L - 2) := by
-    have e : 4 * CcW a b c C * (L * L * L) = 4 * (CcW a b c C * (L * L * L)) := by ring
+    have e : 4 * CcW a b c C * (L * L * L) = 4 * (CcW a b c C * (L * L * L)) := by iring
     rw [e, b3] at b2
     generalize CcW a b c C * (L * L * L) = P at b2 ⊢
     generalize 2 ^ (L - 2) = Q at b2 ⊢
@@ -179,10 +180,10 @@ theorem pointW_conds16 (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S 
     (by have := xs_cond (A := bpA (T1 + 6 + 2) (T1 + 6)) (X := 2 * ((2 * Mm + 1) + 2) + 2 - 1) (by omega) (by omega); omega)
   have hK := condK2 (KK := bpA (T1 + 6 + 2) (T1 + 6) - 1) hA1' (by omega)
   have hq1 : 116 + 1 * ((DM (T1 + 6 + 2) T1 + 3) * (2 * (2 * Mm + 2))) ≤ 116 + 8 * (Mm + 1) * (Dm + 3) := by
-    have e : 1 * ((DM (T1 + 6 + 2) T1 + 3) * (2 * (2 * Mm + 2))) = 4 * (Mm + 1) * (DM (T1 + 6 + 2) T1 + 3) := by ring
+    have e : 1 * ((DM (T1 + 6 + 2) T1 + 3) * (2 * (2 * Mm + 2))) = 4 * (Mm + 1) * (DM (T1 + 6 + 2) T1 + 3) := by iring
     rw [e]
     have := Nat.mul_le_mul_left (4 * (Mm + 1)) (show DM (T1 + 6 + 2) T1 + 3 ≤ Dm + 3 by omega)
-    have e2 : 8 * (Mm + 1) * (Dm + 3) = 2 * (4 * (Mm + 1) * (Dm + 3)) := by ring
+    have e2 : 8 * (Mm + 1) * (Dm + 3) = 2 * (4 * (Mm + 1) * (Dm + 3)) := by iring
     omega
   have hC := condC_core (hqb := qbF_eqv (T1 + 6 + 2) T1 Mm) (hε := one_e (bpA (T1 + 6 + 2) (T1 + 6) - 1))
     (KK := bpA (T1 + 6 + 2) (T1 + 6) - 1) (hKA := Nat.le_refl _) (hg := gMz_sq Mm) (h := by
@@ -260,7 +261,7 @@ theorem zeta_region_gen_w (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen 
     R.le_trans (R.mul_le_mul_left' (R.ofQ_le (by decide)) hhδ) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const 2) (.const (mq 2 * invSucc (MmR16 a b T1)))) (e2 := .const (mq 2 * (mq 2 * invSucc (MmR16 a b T1))))
       fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-        show (2 : Q).den = 1 from rfl, mq, ofInt]; push_cast; ring))
+        show (2 : Q).den = 1 from rfl, mq, ofInt]; push_cast; iring))
   have hs5 := R.le_of_eqv_of_le hlin (sumw_le h2h hA hW hsum)
   have hexp : R.Le (R.exp (-R.ofQ (mq 30))) (R.exp (-(R.ofQ (mq 5) *
       rsumL (fun a0 => R.ofQ 2 * (σM (MmR16 a b T1) + -s.re) * (wkn a0 (2 * MmR16 a b T1 + 2) ((⟨σM (MmR16 a b T1), s.im⟩ : Cx) + -zcT T1)).re +

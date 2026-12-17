@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxUGrowth
 import TDLean.Constructive.CxMertensX
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -254,14 +255,14 @@ theorem mu_XU (P : UPar) {B h m r : Nat} (hm : 4 ≤ m) (hr : 2 * r ≤ m) (hHX 
   have hm1 : 1 ≤ m + 1 := Nat.succ_pos m
   have hnum := num_gen eN1 (gKqU P) (gKdU P) (Nat.log2 (B + (h + 1) + (h + 1))) (2 ^ m - 8) ((m + 1) ^ 3) (m + 1)
     ((Nat.log2 (B + (h + 1) + (h + 1)) + 1) ^ 2) (SBn (Nat.log2 (B + (h + 1) + (h + 1))))
-    (by have : (m + 1) ^ 3 = (m + 1) * ((m + 1) * (m + 1)) := by ring
+    (by have : (m + 1) ^ 3 = (m + 1) * ((m + 1) * (m + 1)) := by iring
         have : 1 ≤ (m + 1) * (m + 1) := Nat.mul_pos hm1 hm1
         have : m + 1 ≤ (m + 1) * ((m + 1) * (m + 1)) := Nat.le_mul_of_pos_right _ this
         omega) (Nat.pow_pos hm1)
-    (by generalize Nat.log2 (B + (h + 1) + (h + 1)) = j; unfold SBn; have : 2 * (8 * j + 8) * (2 * j + 3) + 16 * ((j + 1) * j) = 48 * (j + 1) ^ 2 := by ring
+    (by generalize Nat.log2 (B + (h + 1) + (h + 1)) = j; unfold SBn; have : 2 * (8 * j + 8) * (2 * j + 3) + 16 * ((j + 1) * j) = 48 * (j + 1) ^ 2 := by iring
         omega)
     (by generalize Nat.log2 (B + (h + 1) + (h + 1)) = j
-        have : (j + 1) ^ 2 = (j + 1) * (j + 1) := by ring
+        have : (j + 1) ^ 2 = (j + 1) * (j + 1) := by iring
         have : j + 1 ≤ (j + 1) * (j + 1) := Nat.le_mul_of_pos_left _ (Nat.succ_pos j)
         omega)
   have fq := fin_q h (B + h + 2) (B + (h + 1) + (h + 1) + 1) (2 ^ m - 8 + 2) (2 ^ r) (gKEU P)

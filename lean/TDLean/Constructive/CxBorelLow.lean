@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBorelCoef
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -187,7 +188,7 @@ theorem phi_half {P : Cx} (h : R.Le (norm (P + -ofR (R.ofQ 1))) (R.ofQ (invSucc 
     (e1 := .add (.add (.var 0) (.const (invSucc 1))) (.neg (.const 1)))
     (e2 := .add (.var 0) (.neg (.const (invSucc 1)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, invSucc,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
 
 theorem exp_three_ge : R.Le (R.ofQ 8) (R.exp (R.ofQ 3)) := by
   have h1 : R.Le (R.ofQ 2) (R.exp (R.ofQ 1)) := R.le_of_eqv_of_le (RE.eqv [] (e1 := .const 2)
@@ -195,10 +196,10 @@ theorem exp_three_ge : R.Le (R.ofQ 8) (R.exp (R.ofQ 3)) := by
   have h0 : R.Le (R.ofQ 0) (R.ofQ 2) := R.ofQ_le (by unfold Q.Le; decide)
   have h2 := rmul_le2 (rmul_le2 h1 h1 (R.exp_nonneg _) h0) h1 (R.mul_nonneg (R.exp_nonneg _) (R.exp_nonneg _)) h0
   refine R.le_of_eqv_of_le (RE.eqv [] (e1 := .const 8) (e2 := .mul (.mul (.const 2) (.const 2)) (.const 2))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, show (8 : Q).num = 8 from rfl, show (8 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; first | (push_cast; ring) | push_cast) (R.le_of_le_of_eqv h2 ?_)
+    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, show (8 : Q).num = 8 from rfl, show (8 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; first | (first | iring | (push_cast; iring)) | push_cast) (R.le_of_le_of_eqv h2 ?_)
   exact R.eqv_trans (R.mul_respects (R.eqv_symm (R.exp_add _ _)) (R.eqv_refl _)) (R.eqv_trans (R.eqv_symm (R.exp_add _ _))
     (R.exp_respects (RE.eqv [] (e1 := .add (.add (.const 1) (.const 1)) (.const 1)) (e2 := .const 3)
-      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, show (8 : Q).num = 8 from rfl, show (8 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; first | (push_cast; ring) | push_cast)))
+      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, show (8 : Q).num = 8 from rfl, show (8 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; first | (first | iring | (push_cast; iring)) | push_cast)))
 
 /-- **`Re g ≤ λ₀ + 2`** where `‖h‖ ≤ e^{λ₀}` and `h e^{−g}` is within `1/2` of `1`. -/
 theorem re_gL_le {K : Nat} {B : List Cx} {u : Cx} {lam0 : R}
@@ -221,10 +222,10 @@ theorem re_gL_le {K : Nat} {B : List Cx} {u : Cx} {lam0 : R}
     have q2 := R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) q
     exact R.le_of_eqv_of_le (RE.eqv [] (e1 := .const (invSucc 7))
       (e2 := .mul (.const (invSucc 1)) (.mul (.const (invSucc 1)) (.const (invSucc 1)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (invSucc 7).num = 1 from rfl, show (invSucc 7).den = 8 from rfl, show (invSucc 1).num = 1 from rfl, show (invSucc 1).den = 2 from rfl]; first | (push_cast; ring) | push_cast | rfl)
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (invSucc 7).num = 1 from rfl, show (invSucc 7).den = 8 from rfl, show (invSucc 1).num = 1 from rfl, show (invSucc 1).den = 2 from rfl]; first | (first | iring | (push_cast; iring)) | push_cast | rfl)
       (R.le_of_le_of_eqv q2 (RE.eqv [normSq (phiL K B u)] (e1 := .mul (.const (invSucc 1)) (.mul (.const (mq 2)) (.var 0)))
         (e2 := .var 0) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt]; push_cast; ring))
+          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt]; first | iring | (push_cast; iring)))
   have hX := R.exp_nonneg ((gLs K B u).re + (gLs K B u).re)
   have h6 : R.Le (R.ofQ (invSucc 7) * R.exp ((gLs K B u).re + (gLs K B u).re)) (R.exp (lam0 + lam0)) :=
     R.le_trans (R.mul_le_mul_nonneg h5 hX) (R.le_of_eqv_of_le (R.eqv_symm h2) h3)
@@ -232,19 +233,19 @@ theorem re_gL_le {K : Nat} {B : List Cx} {u : Cx} {lam0 : R}
     refine R.le_of_eqv_of_le (RE.eqv [R.exp ((gLs K B u).re + (gLs K B u).re)] (e1 := .var 0)
       (e2 := .mul (.const 8) (.mul (.const (invSucc 7)) (.var 0))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc,
-          show (8 : Q).num = 8 from rfl, show (8 : Q).den = 1 from rfl]; push_cast; ring)
+          show (8 : Q).num = 8 from rfl, show (8 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
       (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (by unfold Q.Le; decide)) h6) ?_)
     exact R.le_of_le_of_eqv (R.mul_le_mul_nonneg exp_three_ge (R.exp_nonneg _)) (R.eqv_symm (R.exp_add _ _))
   have h8 := R.le_of_exp_le h7
   refine R.le_of_eqv_of_le (RE.eqv [(gLs K B u).re] (e1 := .var 0)
     (e2 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc]; push_cast; ring)
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc]; first | iring | (push_cast; iring))
     (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) h8) (R.le_of_le_of_eqv
       (R.le_trans (R.le_of_eqv (RE.eqv [lam0] (e1 := .mul (.const (invSucc 1)) (.add (.const 3) (.add (.var 0) (.var 0))))
         (e2 := .add (.add (.var 0) (.const 2)) (.neg (.const (invSucc 1)))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
             show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
-            show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; first | (push_cast; ring) | push_cast))
+            show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; first | (first | iring | (push_cast; iring)) | push_cast))
         (R.add_le_add (R.le_refl _) (R.neg_le_neg (R.ofQ_le (invSucc_nonneg 1)))))
       (RE.eqv [lam0] (e1 := .add (.add (.var 0) (.const 2)) (.neg (.const 0))) (e2 := .add (.var 0) (.const 2))
         fun v => by first | qr2 | qrh2 | qringc)))
@@ -285,7 +286,7 @@ theorem gs_bd {x : R} {n : Nat} (hx0 : R.Le (R.ofQ 0) x) (h1 : R.Le (x + R.ofQ (
   refine R.le_of_eqv_of_le (RE.eqv [gsR x K] (e1 := .var 0)
     (e2 := .mul (.const (mq (n + 1))) (.mul (.const (invSucc n)) (.var 0))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring)
+        Int.natCast_mul]; first | iring | (push_cast; iring))
     (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.le_trans hs hw1)) (R.le_of_eqv
       (RE.eqv [] (e1 := .mul (.const (mq (n + 1))) (.const 1)) (e2 := .const (mq (n + 1))) fun v => by
         first | qr2 | qrh2 | qringc)))
@@ -369,12 +370,12 @@ theorem borel_low {B : List Cx} {K m n mq_ : Nat} {q θ R0 : Q} {lam0 : R} {x : 
     have q1 := R.mul_le_mul_left' (R.mul_nonneg (R.ofQ_le (invSucc_nonneg 1)) hF0) hup
     refine R.le_of_eqv_of_le (RE.eqv [R.exp (-norm (gLs K B x))] (e1 := .mul (.const (invSucc 3)) (.var 0))
       (e2 := .mul (.mul (.const (invSucc 1)) (.var 0)) (.const (invSucc 1))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc]; push_cast; ring)
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc]; first | iring | (push_cast; iring))
       (R.le_trans q1 (R.le_of_eqv ?_))
     refine R.eqv_trans (RE.eqv [R.exp (-norm (gLs K B x)), norm (prodL B x), R.exp (norm (gLs K B x))]
       (e1 := .mul (.mul (.const (invSucc 1)) (.var 0)) (.mul (.var 1) (.mul (.const (mq 2)) (.var 2))))
       (e2 := .mul (.var 1) (.mul (.var 2) (.var 0))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt]; push_cast; ring)
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt]; first | iring | (push_cast; iring))
       (R.eqv_trans (R.mul_respects (R.eqv_refl _) hEF) (RE.eqv [norm (prodL B x)] (e1 := .mul (.var 0) (.const 1))
         (e2 := .var 0) fun v => by qringc))
   exact R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 3)) (R.exp_mono (R.neg_le_neg hg))) hlow

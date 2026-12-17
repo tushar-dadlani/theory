@@ -18,7 +18,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ChainHyp.εC_le_one
 
-/-- info: 'TDLean.Constructive.Cx.q_xi' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.q_xi' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.q_xi
 
@@ -70,7 +70,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.q_th4
 
-/-- info: 'TDLean.Constructive.Cx.q_x0' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.q_x0' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.q_x0
 

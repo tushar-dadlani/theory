@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxSubst
 import TDLean.Constructive.CxZetaLip
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -45,7 +46,7 @@ theorem dLim_eqv_of {f : Nat → Cx} {K j : Nat} (hf : DBound f K j) {X : Cx} {C
     (e2 := .add (.const 0) (.const (ofInt ((C + 2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl, Int.natCast_add]; push_cast; ring
+        show (0 : Q).den = 1 from rfl, Int.natCast_add]; first | iring | (push_cast; iring)
 
 theorem addsub4_alg (A B C D : Cx) : Eqv ((A + B) + -(C + D)) ((A + -C) + (B + -D)) :=
   ⟨RE.eqv [A.re, B.re, C.re, D.re] (e1 := .add (.add (.var 0) (.var 1)) (.neg (.add (.var 2) (.var 3))))
@@ -83,14 +84,14 @@ theorem dsum_succ (f : Nat → Cx) : ∀ N,
 theorem two_k_eqv (k : Nat) : R.Eqv (R.ofQ (invSucc k + invSucc k))
     (R.ofQ (ofInt ((2 : Nat) : Int) * invSucc k)) :=
   R.ofQ_eqv (by unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]
-                push_cast; ring)
+                first | iring | (push_cast; iring))
 
 theorem four_k_eqv (k : Nat) : R.Eqv (R.ofQ (invSucc k + invSucc k) + R.ofQ (invSucc k + invSucc k))
     (R.ofQ (ofInt ((4 : Nat) : Int) * invSucc k)) :=
   RE.eqv [] (e1 := .add (.const (invSucc k + invSucc k)) (.const (invSucc k + invSucc k)))
     (e2 := .const (ofInt ((4 : Nat) : Int) * invSucc k)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 /-- **Congruence of sums.** -/
 theorem dLim_congr {f g : Nat → Cx} {K K' j j' : Nat} (hf : DBound f K j) (hg : DBound g K' j')
@@ -120,7 +121,7 @@ theorem dLim_cmul (c : Cx) {f : Nat → Cx} {K K' j j' : Nat} (hf : DBound f K j
           (RE.eqv [] (e1 := .mul (.const (mq (cxM c))) (.const (invSucc k + invSucc k)))
             (e2 := .const (ofInt ((2 * cxM c : Nat) : Int) * invSucc k)) fun v => by
               simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-              simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring))))
+              simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)))))
 
 theorem dsucc_alg (a D L : Cx) : Eqv ((a + D) + -(a + L)) (D + -L) :=
   ⟨RE.eqv [a.re, D.re, L.re] (e1 := .add (.add (.var 0) (.var 1)) (.neg (.add (.var 0) (.var 2))))
@@ -145,7 +146,7 @@ theorem DBound_add {f g : Nat → Cx} {K K' j : Nat} (hf : DBound f K j) (hg : D
       (e1 := .add (.mul (.const (mq K)) (.var 0)) (.mul (.const (mq K')) (.var 0)))
       (e2 := .mul (.const (mq (K + K'))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; ring)))
+        simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; first | iring | (push_cast; iring))))
 
 theorem DBound_cmul (c : Cx) {f : Nat → Cx} {K j : Nat} (hf : DBound f K j) :
     DBound (fun n => c * f n) (cxM c * K) j := fun n =>
@@ -155,7 +156,7 @@ theorem DBound_cmul (c : Cx) {f : Nat → Cx} {K j : Nat} (hf : DBound f K j) :
       (e1 := .mul (.const (mq (cxM c))) (.mul (.const (mq K)) (.var 0)))
       (e2 := .mul (.const (mq (cxM c * K))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)))
+        simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 /-! ## Half-line integrals -/
 
@@ -183,7 +184,7 @@ theorem locuc_respects {f : R → Cx} {ω : Nat → Nat → Nat} (hU : LocUC f �
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
 
 /-- A piece `τ ↦ f(a + τ)` on `[0, 1]` is uniformly continuous. -/
 theorem pc_uc {f : R → Cx} {ω : Nat → Nat → Nat} (hU : LocUC f ω) {a : R} {A : Nat}

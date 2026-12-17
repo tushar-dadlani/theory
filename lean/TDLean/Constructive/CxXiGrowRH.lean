@@ -22,6 +22,7 @@
   Label: consequences of RH (RH stays open). Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXiGrowLow
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -133,7 +134,7 @@ theorem band_left_of_re {d : Nat} {w : Cx} (h : R.Le (R.ofQ (invSucc 3 + invSucc
     R.Le (R.ofQ (invSucc 1 + invSucc d)) (w + w).re := by
   have e : Q.Eqv (invSucc 1 + invSucc d)
       ((invSucc 3 + invSucc (2 * d + 1)) + (invSucc 3 + invSucc (2 * d + 1))) := by
-    unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+    unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
   have h2 : R.Le (R.ofQ (invSucc 3 + invSucc (2 * d + 1)) + R.ofQ (invSucc 3 + invSucc (2 * d + 1))) (w + w).re :=
     R.add_le_add h h
   exact R.le_trans (R.le_of_eqv (R.eqv_trans (R.ofQ_eqv e) (R.eqv_symm R.ofQ_add))) h2

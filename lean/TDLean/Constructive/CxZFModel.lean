@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxZFRoot
 import TDLean.Constructive.CxZFRound
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -81,13 +82,13 @@ theorem zf_log_root_gen (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S
   have hq1 : 116 + 2 * (2 * (2 * Mm + 2) + (DM (T1 + 6 + 2) T1 + 2) * (2 * (2 * Mm + 2))) ≤
       116 + 8 * (Mm + 1) * (Dm + 3) := by
     have e : 2 * (2 * (2 * Mm + 2) + (DM (T1 + 6 + 2) T1 + 2) * (2 * (2 * Mm + 2))) =
-        8 * (Mm + 1) * (DM (T1 + 6 + 2) T1 + 3) := by ring
+        8 * (Mm + 1) * (DM (T1 + 6 + 2) T1 + 3) := by iring
     rw [e]; exact Nat.add_le_add_left (Nat.mul_le_mul_left _ (by omega)) _
   have hq2 : 116 + 1 * ((DM (T2 + 6 + 2) T2 + 3) * (2 * (2 * Mm + 2))) ≤ 116 + 8 * (Mm + 1) * (Dm + 3) := by
-    have e : 1 * ((DM (T2 + 6 + 2) T2 + 3) * (2 * (2 * Mm + 2))) = 4 * (Mm + 1) * (DM (T2 + 6 + 2) T2 + 3) := by ring
+    have e : 1 * ((DM (T2 + 6 + 2) T2 + 3) * (2 * (2 * Mm + 2))) = 4 * (Mm + 1) * (DM (T2 + 6 + 2) T2 + 3) := by iring
     rw [e]
     have := Nat.mul_le_mul_left (4 * (Mm + 1)) (show DM (T2 + 6 + 2) T2 + 3 ≤ Dm + 3 by omega)
-    have e2 : 8 * (Mm + 1) * (Dm + 3) = 2 * (4 * (Mm + 1) * (Dm + 3)) := by ring
+    have e2 : 8 * (Mm + 1) * (Dm + 3) = 2 * (4 * (Mm + 1) * (Dm + 3)) := by iring
     omega
   -- the Cauchy scales
   have hKK1 : 2 * (T1 + 7 + 1) ≤ bpA (T1 + 6 + 2) (T1 + 6) ∧ T1 + 8 ≤ T1 + 7 + 1 := ⟨by omega, by omega⟩
@@ -101,10 +102,10 @@ theorem zf_log_root_gen (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S
   have hK1 := condK2 (KK := bpA (T1 + 6 + 2) (T1 + 6) - 1) hA1' (by omega)
   have hK2 := condK2 (KK := bpA (T2 + 6 + 2) (T2 + 6) - 1) hA2' (by omega)
   have hq1' : 116 + 1 * ((DM (T1 + 6 + 2) T1 + 3) * (2 * (2 * Mm + 2))) ≤ 116 + 8 * (Mm + 1) * (Dm + 3) := by
-    have e : 1 * ((DM (T1 + 6 + 2) T1 + 3) * (2 * (2 * Mm + 2))) = 4 * (Mm + 1) * (DM (T1 + 6 + 2) T1 + 3) := by ring
+    have e : 1 * ((DM (T1 + 6 + 2) T1 + 3) * (2 * (2 * Mm + 2))) = 4 * (Mm + 1) * (DM (T1 + 6 + 2) T1 + 3) := by iring
     rw [e]
     have := Nat.mul_le_mul_left (4 * (Mm + 1)) (show DM (T1 + 6 + 2) T1 + 3 ≤ Dm + 3 by omega)
-    have e2 : 8 * (Mm + 1) * (Dm + 3) = 2 * (4 * (Mm + 1) * (Dm + 3)) := by ring
+    have e2 : 8 * (Mm + 1) * (Dm + 3) = 2 * (4 * (Mm + 1) * (Dm + 3)) := by iring
     omega
   have hC1 := condC_core (hqb := qbF_eqv (T1 + 6 + 2) T1 Mm) (hε := one_e (bpA (T1 + 6 + 2) (T1 + 6) - 1))
     (KK := bpA (T1 + 6 + 2) (T1 + 6) - 1) (hKA := Nat.le_refl _) (hg := gMz_sq Mm) (h := by

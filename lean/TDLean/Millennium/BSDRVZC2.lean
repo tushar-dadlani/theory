@@ -840,7 +840,7 @@ open TDLean.Millennium.BSD.RVZ in
 #print axioms hk_b_eq
 
 open TDLean.Millennium.BSD.RVZ in
-/-- info: 'TDLean.Millennium.BSD.RVZ.hk_cond_congr' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Millennium.BSD.RVZ.hk_cond_congr' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms hk_cond_congr
 

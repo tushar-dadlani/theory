@@ -13,6 +13,7 @@
 import TDLean.Constructive.CxPigData
 import TDLean.Constructive.CxRoucheSc
 import TDLean.Constructive.CxZFModel
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -42,7 +43,7 @@ theorem pgv_far (co : Cx → R) {B : Nat} (S : Nat) (y0 : Q) {L : List Cx} (hL :
     ∀ a, a ∈ L → R.Le (R.ofQ (invSucc (4 * S + 3))) (R.abs (co a + -R.ofQ (pgv co B S y0 L))) := fun a ha =>
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc (4 * S + 3)))
     (e2 := .add (.const (invSucc 1 * invSucc S)) (.neg (.const (invSucc (4 * S + 3))))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring))
+      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring))
     ((dpig_spec co (N := 4 * S + 3) y0 L hL).2 a ha)
 
 /-- The four edges. -/
@@ -54,14 +55,14 @@ abbrev hy2 (B S : Nat) (L : List Cx) (a : Cx) : Q := pgv (fun z => z.im) B S (a.
 theorem qneg_le' {q : Q} (h : Q.Le 0 q) : Q.Le (-q) q := by
   unfold Q.Le at h ⊢; simp only [neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl] at h ⊢
   have : 0 ≤ q.num * (q.den : Int) := Int.mul_nonneg (by omega) (by omega)
-  have e : -q.num * (q.den : Int) = -(q.num * q.den) := by ring
+  have e : -q.num * (q.den : Int) = -(q.num * q.den) := by iring
   omega
 
 /-- `b − (2B+2)s + Bs + s ≤ b + (B+1)s`. -/
 theorem q_gap (b : Q) (B S : Nat) :
     Q.Le ((b + -(mq (2 * B + 2) * invSucc S) + mq B * invSucc S) + invSucc S) (b + mq (B + 1) * invSucc S) := by
   refine Q.le_of_eqv_of_le (a := b + (-(mq (B + 1) * invSucc S))) ?_ (Q.add_le_add (Q.le_refl b) ?_)
-  · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+  · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
   · exact qneg_le' (qms_nonneg _ _)
 
 theorem hlt_of {a b c : Q} (h : Q.Le (a + c) b) (hc : Q.Lt 0 c) : Q.Lt a b := Q.lt_of_lt_of_le (Q.lt_add_of_pos hc) h
@@ -82,8 +83,8 @@ macro "qeq" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, ne
 
 theorem qneg_mono {a b : Q} (h : Q.Le a b) : Q.Le (-b) (-a) := by
   unfold Q.Le at h ⊢; simp only [neg_num, neg_den]
-  have e1 : -b.num * (a.den : Int) = -(b.num * a.den) := by ring
-  have e2 : -a.num * (b.den : Int) = -(a.num * b.den) := by ring
+  have e1 : -b.num * (a.den : Int) = -(b.num * a.den) := by iring
+  have e2 : -a.num * (b.den : Int) = -(a.num * b.den) := by iring
   omega
 
 theorem qadd_l (a : Q) {c d : Q} (h : Q.Le c d) : Q.Le (a + c) (a + d) := Q.add_le_add (Q.le_refl a) h

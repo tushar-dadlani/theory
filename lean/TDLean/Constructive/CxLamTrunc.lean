@@ -22,6 +22,7 @@
 -/
 import TDLean.Constructive.CxLamLine
 import TDLean.Constructive.CxThetaTrunc
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,7 +41,7 @@ theorem exp_neg_l4 : R.Eqv (R.exp (-R.lnat 4)) (R.ofQ (invSucc 4)) := by
   generalize R.exp (-R.lnat 4) = a at h1 ⊢
   generalize R.exp (R.lnat 4) = b at h1 h2
   refine R.eqv_trans (RE.eqv [a] (e1 := .var 0) (e2 := .mul (.mul (.var 0) (.const (mq (4 + 1)))) (.const (invSucc 4)))
-    fun v => by simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring)
+    fun v => by simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring)
     (R.eqv_trans (R.mul_respects (R.mul_respects (R.eqv_refl a) (R.eqv_symm h2)) (R.eqv_refl _))
       (R.eqv_trans (R.mul_respects h1 (R.eqv_refl _)) (RE.eqv [] (e1 := .mul (.const 1) (.const (invSucc 4)))
         (e2 := .const (invSucc 4)) fun v => by qringc)))
@@ -125,7 +126,7 @@ theorem thL_term {v : Cx} (hv : R.Le v.re (R.ofQ (invSucc 1))) {y : R} (hy : R.L
     (e2 := .mul (.mul (.const (mq 2)) (.const U)) (.var 0)) fun v => by qrh2
 
 theorem q49_le (i : Nat) : Q.Le (mq 49 + mq 14 * mq i) (mq (6 + i + 1) * mq (6 + i + 1)) := by
-  unfold Q.Le mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring_nf
+  unfold Q.Le mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring_nf
   have h := Int.natCast_nonneg (i ^ 2); push_cast at h; omega
 
 theorem q49_nonneg (i : Nat) : Q.Le 0 (mq 49 + mq 14 * mq i) := by
@@ -165,7 +166,7 @@ theorem tail_exp_mL {y : R} (h0 : R.Le (R.ofQ 0) y) (i : Nat) :
           (.neg (.mul (.const ⟨1092, 125, by decide⟩) (.mul (.const (mq i)) (.var 0))))))) fun v => by
       simp only [RE.ev]; generalize v 0 = z; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+        show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring)) ?_
   have B : R.Le (-(R.ofQ 2 * R.ofQ (mq i))) (-(R.ofQ 2 * R.lnat i)) :=
     R.neg_le_neg (R.mul_le_mul_left' (R.ofQ_le (by unfold Q.Le; decide)) hli)
   have C1 := z0le (R.ofQ_le (show Q.Le 0 (⟨322, 125, by decide⟩ : Q) by unfold Q.Le; decide))
@@ -226,7 +227,7 @@ theorem tail_exp_uL {y : R} {i : Nat} (hy : R.Le (R.ofQ (mq (5 + i))) y) (m : Na
           (.neg (.mul (.const ⟨2496, 125, by decide⟩) (.mul (.const (mq m)) (.add (.var 0) (.neg (.const (mq 5)))))))))) fun v => by
       simp only [RE.ev]; generalize v 0 = z; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+        show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring)) ?_
   have A : R.Le (-(R.ofQ 2 * (y + -R.ofQ (mq 5)))) (-(R.ofQ 2 * R.lnat i)) :=
     R.neg_le_neg (R.mul_le_mul_left' (R.ofQ_le (by unfold Q.Le; decide)) (R.le_trans hli hiw))
   have B : R.Le (-(R.ofQ 2 * R.ofQ (mq m))) (-(R.ofQ 2 * R.lnat m)) :=

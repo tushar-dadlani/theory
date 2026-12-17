@@ -18,6 +18,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDist1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,10 +37,10 @@ theorem zisqR (a : Int) : ((zi a : Nat) : Int) * ((zi a : Nat) : Int) + 2 * ((zi
   rcases h with ⟨_, h2⟩ | ⟨_, h2⟩
   · subst h2
     have q := bsq_nn (Z - 1)
-    have e : (Z - 1) * (Z - 1) = Z * Z - 2 * Z + 1 := by ring
+    have e : (Z - 1) * (Z - 1) = Z * Z - 2 * Z + 1 := by iring
     generalize Z * Z = X at *; omega
   · subst h2
-    have e2 : (-a - 1) * (-a - 1) + 2 * (-a - 1) + 1 = a * a := by ring
+    have e2 : (-a - 1) * (-a - 1) + 2 * (-a - 1) + 1 = a * a := by iring
     rw [e2]; have := bsq_nn a; omega
 
 theorem zi_two_le (a b : Int) (N : Int) (hN : 1 ≤ N) (h : a * a + b * b ≤ 4 * N) :
@@ -48,9 +49,9 @@ theorem zi_two_le (a b : Int) (N : Int) (hN : 1 ≤ N) (h : a * a + b * b ≤ 4 
   have ha := zisqR a
   have hb := zisqR b
   have ea : (((zi a : Nat) : Int) + 1) * (((zi a : Nat) : Int) + 1) =
-      ((zi a : Nat) : Int) * ((zi a : Nat) : Int) + 2 * ((zi a : Nat) : Int) + 1 := by ring
+      ((zi a : Nat) : Int) * ((zi a : Nat) : Int) + 2 * ((zi a : Nat) : Int) + 1 := by iring
   have eb : (((zi b : Nat) : Int) + 1) * (((zi b : Nat) : Int) + 1) =
-      ((zi b : Nat) : Int) * ((zi b : Nat) : Int) + 2 * ((zi b : Nat) : Int) + 1 := by ring
+      ((zi b : Nat) : Int) * ((zi b : Nat) : Int) + 2 * ((zi b : Nat) : Int) + 1 := by iring
   rw [ea, eb]
   generalize ((zi a : Nat) : Int) * ((zi a : Nat) : Int) + 2 * ((zi a : Nat) : Int) + 1 = A at *
   generalize ((zi b : Nat) : Int) * ((zi b : Nat) : Int) + 2 * ((zi b : Nat) : Int) + 1 = B at *
@@ -70,7 +71,7 @@ theorem pdg_alg (C K : Nat) (x z : R) :
   RE.eqv [x, z] (e1 := .mul (.const (mq C)) (.mul (.mul (.const (mq K)) (.var 0)) (.mul (.const (mq K)) (.var 1))))
     (e2 := .mul (.mul (.const (mq (C * K))) (.var 0)) (.mul (.const (mq K)) (.var 1))) fun v => by
       simp only [RE.ev]; generalize v 0 = x0; generalize v 1 = x1; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **Gaussian bound ⇒ product domination.** -/
 theorem pdg {T : Int → Int → Cx} {C L : Nat} {s : R} (hs : R.Le (R.ofQ (invSucc L)) s) (h : GBR T C s) :
@@ -127,7 +128,7 @@ theorem rot_q1 (x y : Int) :
     x * x + y * y ≤ 4 * (p * ((a0 * x + b0 * y) * (a0 * x + b0 * y) + (a0 * y - b0 * x) * (a0 * y - b0 * x))) := by
   have hp1 := p_ge_one hp ha0
   have e : (a0 * x + b0 * y) * (a0 * x + b0 * y) + (a0 * y - b0 * x) * (a0 * y - b0 * x) = p * (x * x + y * y) := by
-    rw [hp]; ring
+    rw [hp]; iring
   rw [e]
   have hS : 0 ≤ x * x + y * y := Int.add_nonneg (bsq_nn x) (bsq_nn y)
   have h1 := mul_le_mul_one hp1 hS
@@ -142,11 +143,11 @@ theorem rot_q2 {x v1 v2 : Int} (h : a0 * v1 = p * x + b0 * v2) :
   have hp1 := p_ge_one hp ha0
   have e : (p * x) * (p * x) + (b0 * v1 + a0 * v2) * (b0 * v1 + a0 * v2) = p * (v1 * v1 + v2 * v2) := by
     have : p * x = a0 * v1 - b0 * v2 := by omega
-    rw [this, hp]; ring
+    rw [this, hp]; iring
   have q1 := bsq_nn (b0 * v1 + a0 * v2)
   have hN : 0 ≤ v1 * v1 + v2 * v2 := Int.add_nonneg (bsq_nn v1) (bsq_nn v2)
   -- `x² ≤ (px)²`
-  have e2 : (p * x) * (p * x) = (p * p) * (x * x) := by ring
+  have e2 : (p * x) * (p * x) = (p * p) * (x * x) := by iring
   have hpp : 1 ≤ p * p := Int.le_trans hp1 (mul_le_mul_one hp1 (Int.le_trans (by decide) hp1))
   have q2 := mul_le_mul_one hpp (bsq_nn x)
   have q3 := mul_le_mul_one hp1 hN
@@ -164,7 +165,7 @@ theorem rot_q3 (v1 v2 : Int) :
     (a0 * v1) * (a0 * v1) + v2 * v2 ≤ 4 * (p * (v1 * v1 + v2 * v2)) := by
   have hp1 := p_ge_one hp ha0
   have e : p * (v1 * v1 + v2 * v2) = (a0 * v1) * (a0 * v1) + ((b0 * v1) * (b0 * v1) + p * (v2 * v2)) := by
-    rw [hp]; ring
+    rw [hp]; iring
   have q1 := bsq_nn (b0 * v1)
   have q2 := mul_le_mul_one hp1 (bsq_nn v2)
   have q5 := bsq_nn (a0 * v1)
@@ -190,9 +191,9 @@ theorem rot_dvd (x v2 : Int) : (v2 - -(b0 * x)) % a0 = 0 ↔ (p * x + b0 * v2) %
   rw [← Int.dvd_iff_emod_eq_zero, ← Int.dvd_iff_emod_eq_zero]
   constructor
   · rintro ⟨k, hk⟩
-    exact ⟨a0 * x + b0 * k, by rw [hp]; linear_combination b0 * hk⟩
+    exact ⟨a0 * x + b0 * k, by rw [hp]; ilinear_combination b0 * hk⟩
   · rintro ⟨k, hk⟩
-    exact ⟨u * (b0 * x + v2) + w * (k - a0 * x), by linear_combination (-(b0 * x + v2)) * hbez + w * hk - (w * x) * hp⟩
+    exact ⟨u * (b0 * x + v2) + w * (k - a0 * x), by ilinear_combination (-(b0 * x + v2)) * hbez + w * hk - (w * x) * hp⟩
 
 /-! ## The four summands -/
 
@@ -238,7 +239,7 @@ theorem rgb2 : GBR (rT2 a0 b0 p F) C s := fun x v2 => by
   · have hz : (p * x + b0 * v2) % a0 = 0 := by
       rw [← Int.dvd_iff_emod_eq_zero] at hd ⊢
       obtain ⟨k, hk⟩ := hd
-      exact ⟨a0 * x + b0 * k, by rw [hp]; linear_combination b0 * hk⟩
+      exact ⟨a0 * x + b0 * k, by rw [hp]; ilinear_combination b0 * hk⟩
     have hv1 : a0 * ((p * x + b0 * v2) / a0) = p * x + b0 * v2 :=
       Int.mul_ediv_cancel' (Int.dvd_of_emod_eq_zero hz)
     exact gb_pt hp ha0 F hF hF0 x v2 _ _ (dvI_pos hd _) (rot_q2 hp ha0 hv1)
@@ -289,7 +290,7 @@ theorem rot_sum (hs : R.Le (R.ofQ (invSucc L)) s) {K1 j1 K2 j2 K3 j3 K4 j4 : Nat
     have e : ∀ n, Eqv (F ((p * x + b0 * (a0 * n + -(b0 * x))) / a0) (a0 * n + -(b0 * x)))
         (F (a0 * x + b0 * n) (a0 * n - b0 * x)) := fun n => by
       refine F2c F ?_ (by omega)
-      rw [show p * x + b0 * (a0 * n + -(b0 * x)) = a0 * (a0 * x + b0 * n) by rw [hp]; ring]
+      rw [show p * x + b0 * (a0 * n + -(b0 * x)) = a0 * (a0 * x + b0 * n) by rw [hp]; iring]
       exact Int.mul_ediv_cancel_left _ ha0
     have hg : BZD (fun n => (fun v2 => F ((p * x + b0 * v2) / a0) v2) (a0 * n + -(b0 * x))) K1 j1 :=
       zd_of_eqv (hr1 x) e

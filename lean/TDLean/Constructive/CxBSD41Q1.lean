@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSD41Defs
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -39,13 +40,13 @@ theorem cs41_add (f g : Nat → Int) : ∀ N, chIsum (fun i => f i + g i) N = ch
   | 0 => rfl
   | N + 1 => by
     show chIsum (fun i => f i + g i) N + (f N + g N) = (chIsum f N + f N) + (chIsum g N + g N)
-    rw [cs41_add f g N]; ring
+    rw [cs41_add f g N]; iring
 
 theorem cs41_mul (c : Int) (f : Nat → Int) : ∀ N, chIsum (fun i => c * f i) N = c * chIsum f N
-  | 0 => by show (0 : Int) = c * 0; ring
+  | 0 => by show (0 : Int) = c * 0; iring
   | N + 1 => by
     show chIsum (fun i => c * f i) N + c * f N = c * (chIsum f N + f N)
-    rw [cs41_mul c f N]; ring
+    rw [cs41_mul c f N]; iring
 
 theorem cs41_mulr (c : Int) (f : Nat → Int) (N : Nat) : chIsum (fun i => f i * c) N = chIsum f N * c := by
   rw [cs41_congr (g := fun i => c * f i) (fun i _ => Int.mul_comm _ _), cs41_mul, Int.mul_comm]
@@ -66,18 +67,18 @@ theorem cs41_pick (g : Nat → Int) {x : Nat} : ∀ {N : Nat}, x < N →
   | N + 1, h => by
     show chIsum (fun i => if i = x then g i else 0) N + (if N = x then g N else 0) = g x
     by_cases hN : N = x
-    · rw [if_pos hN, cs41_zero (fun i hi => by rw [if_neg (by omega)]), hN]; ring
-    · rw [if_neg hN, cs41_pick g (by omega)]; ring
+    · rw [if_pos hN, cs41_zero (fun i hi => by rw [if_neg (by omega)]), hN]; iring
+    · rw [if_neg hN, cs41_pick g (by omega)]; iring
 
 theorem cs41_pick0 (g : Nat → Int) {x N : Nat} (hx : N ≤ x) :
     chIsum (fun i => if i = x then g i else 0) N = 0 :=
   cs41_zero fun i hi => by rw [if_neg (by omega)]
 
 theorem cs41_split (f : Nat → Int) (N : Nat) : ∀ M, chIsum f (N + M) = chIsum f N + chIsum (fun i => f (N + i)) M
-  | 0 => by show chIsum f N = chIsum f N + 0; ring
+  | 0 => by show chIsum f N = chIsum f N + 0; iring
   | M + 1 => by
     show chIsum f (N + M) + f (N + M) = chIsum f N + (chIsum (fun i => f (N + i)) M + f (N + M))
-    rw [cs41_split f N M]; ring
+    rw [cs41_split f N M]; iring
 
 theorem cs41_rev (f : Nat → Int) : ∀ N, chIsum f N = chIsum (fun i => f (N - 1 - i)) N
   | 0 => rfl
@@ -168,14 +169,14 @@ theorem sq_ge41 (a : Int) (h : 1 ≤ a ∨ a ≤ -1) : a ≤ a * a ∧ -a ≤ a 
   · have h1 : a * 1 ≤ a * a := Int.mul_le_mul_of_nonneg_left h (by omega)
     constructor <;> omega
   · have h1 : (-a) * 1 ≤ (-a) * (-a) := Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-    have h2 : (-a) * (-a) = a * a := by ring
+    have h2 : (-a) * (-a) = a * a := by iring
     constructor <;> omega
 
 theorem sq_nn41 (a : Int) : 0 ≤ a * a := by
   rcases Int.le_total 0 a with h | h
   · exact Int.mul_nonneg h h
   · have := Int.mul_nonneg (show 0 ≤ -a by omega) (show 0 ≤ -a by omega)
-    have h2 : (-a) * (-a) = a * a := by ring
+    have h2 : (-a) * (-a) = a * a := by iring
     omega
 
 /-- `Σ_{a² = n, a ≡ r (164)} a`: the `qⁿ` coefficient of `Σ_{a ≡ r} a q^{a²}`. -/

@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSDTh1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -107,7 +108,7 @@ theorem bth_esum_le {f : Nat → Cx} {B : R} : ∀ n, (∀ i, i < n → R.Le (no
       (h n (by omega))) (R.le_of_eqv (RE.eqv [B] (e1 := .add (.mul (.const (mq n)) (.var 0)) (.var 0))
         (e2 := .mul (.const (mq (n + 1))) (.var 0)) fun v => by
           simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-          simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; ring)))
+          simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; iring)))
 
 theorem bRp_mono (j : Nat) {n m : Nat} (h : n ≤ m) : R.Le (bRp j m) (bRp j n) :=
   R.rpow_mono_n (rpowj_nonneg' j) h
@@ -137,7 +138,7 @@ theorem bzB_le {g : Int → Cx} {K j : Nat} (h : BZD g K j) {M c : Nat} (hc : c 
   exact RE.eqv [bRp j (M + 1 - c)] (e1 := .add (.mul (.const (mq K)) (.var 0)) (.mul (.const (mq K)) (.var 0)))
     (e2 := .mul (.const (mq (K + K))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; iring
 
 theorem bth_q3 (k : Nat) :
     Q.Le (invSucc (2 * k + 1) + invSucc (2 * k + 1) + invSucc (2 * k + 1)) (invSucc k + invSucc k) := by
@@ -146,7 +147,7 @@ theorem bth_q3 (k : Nat) :
   have h2 := Int.mul_nonneg h1 h1
   have h3 := Int.mul_nonneg h2 h1
   have h4 := Int.mul_nonneg h3 h1
-  ring_nf at h2 h3 h4 ⊢; omega
+  iring_nf at h2 h3 h4 ⊢; omega
 
 theorem bzsh_alg (A X B : Cx) : Eqv (A + B + -X) ((A + -X) + B) :=
   CE.eqv [A, X, B] (e1 := .add (.add (.var 0) (.var 2)) (.neg (.var 1)))
@@ -171,7 +172,7 @@ theorem bzs_shiftN {g : Int → Cx} {K j : Nat} (h : BZD g K j) (c : Nat) {K' j'
       (e1 := .mul (.const (mq c)) (.mul (.const (mq (K + K))) (.var 0)))
       (e2 := .mul (.const (mq (c * (K + K)))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   unfold bzs
   refine R.le_of_eqv_of_le (norm_respects (eqv_trans (add_respects (bz_finc g N c) (eqv_refl _))
     (bzsh_alg _ _ _))) (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add e1 hb2) ?_))
@@ -280,7 +281,7 @@ theorem bzs_odd {g : Int → Cx} {K j : Nat} (h : BZD g K j) (hodd : ∀ n, Eqv 
   unfold Q.Le invSucc; simp only [add_num, add_den]; push_cast
   have h1 : (0 : Int) ≤ (k : Int) := Int.natCast_nonneg k
   have h2 := Int.mul_nonneg h1 h1
-  ring_nf at h2 ⊢; omega
+  iring_nf at h2 ⊢; omega
 
 theorem bztwo_alg (a : Cx) : Eqv (a + a) (ofR (R.ofQ 2) * a) :=
   CE.eqv [a] (e1 := .add (.var 0) (.var 0)) (e2 := .mul (.const 2) (.var 0)) (fun v => by cering) (fun v => by cering)
@@ -349,7 +350,7 @@ theorem bzdom4_alg (X : R) (KA : Nat) (r s : R) (KB : Nat)
       (.mul (.mul (.const (mq KA)) (.var 0)) (.mul (.const (mq KB)) (.var 1)))))
     (e2 := .mul (.mul (.const (mq (4 * KA))) (.var 0)) (.mul (.const (mq KB)) (.var 1))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **Fubini over `ℤ²`**: `Σ_a Σ_b t(a,b) = Σ_b Σ_a t(a,b)` under a product domination. -/
 theorem bzs_fubini {t : Int → Int → Cx} {KA jA KB jB Kr Kc K1 j1 K2 j2 : Nat}

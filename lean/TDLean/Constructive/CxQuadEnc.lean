@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaFarDecay
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -30,7 +31,7 @@ namespace Cx
 theorem total_eqvQ (N : Nat) (C : Q) (a b : Q) :
     Q.Eqv (ofInt ((N + 1 : Nat) : Int) * (C * R.step a b N)) (C * (b - a)) := by
   unfold R.step Q.Eqv; simp only [mul_num, mul_den, ofInt, invSucc, add_num, add_den, neg_num, neg_den, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 theorem step_nonneg {a b : Q} (hab : Q.Le a b) (N : Nat) : Q.Le 0 (R.step a b N) :=
   Q.mul_nonneg (Q.sub_nonneg' hab) (invSucc_nonneg N)
@@ -76,7 +77,7 @@ theorem R.integral_le_on {f : R → R} {M : Nat} {ω : Nat → Nat} {C : Q} (hf 
       RE.eqv [I, S] (e1 := .var 0) (e2 := .add (.add (.var 0) (.neg (.var 1))) (.var 1))
         fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul]; ring
+          Int.natCast_mul]; iring
     refine R.le_of_eqv_of_le e (R.le_trans (R.add_le_add (R.le_trans (R.le_abs_self' _) sp) hRS)
       (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le ?_)))
     exact Q.le_of_le_of_eqv (Q.add_le_add (mesh_small p q i) (Q.le_refl _)) (Q.add_comm _ _)
@@ -102,12 +103,12 @@ theorem R.integral_ge_on {f : R → R} {M : Nat} {ω : Nat → Nat} {C : Q} (hf 
         (e2 := .add (.add (.const K) (.neg (.var 1))) (.neg (.add (.var 0) (.neg (.var 1)))))
         fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul]; ring
+          Int.natCast_mul]; iring
     have e2 : R.Eqv ((S + -S) + R.ofQ E) (R.ofQ (0 + E)) :=
       RE.eqv [S] (e1 := .add (.add (.var 0) (.neg (.var 0))) (.const E)) (e2 := .const (0 + E))
         fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
     refine R.le_of_eqv_of_le e (R.le_trans (R.add_le_add (R.add_le_add hRS (R.le_refl _))
       (R.le_trans (R.le_abs_self' _) (R.le_trans (R.le_of_eqv (R.abs_neg_eqv _)) sp)))
       (R.le_trans (R.le_of_eqv e2) (R.ofQ_le (Q.add_le_add (Q.le_refl _) hEi))))
@@ -116,7 +117,7 @@ theorem R.integral_ge_on {f : R → R} {M : Nat} {ω : Nat → Nat} {C : Q} (hf 
       simp only [RE.ev]; unfold Q.Eqv; decide
   exact RE.eqv [R.integral hf hp hq] (e1 := .neg (.add (.const (C * (q - p))) (.neg (.var 0))))
     (e2 := .add (.var 0) (.neg (.const (C * (q - p))))) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-! ## Pieces -/
 
@@ -166,8 +167,8 @@ theorem R.integral_enc {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f
     have b1 := R.integral_ge_on hf hpq (fun r h1 h2 => (h.2.2.1 r h1 h2).1) hp h.2.1
     have b2 := R.integral_le_on hf hpq (fun r h1 h2 => (h.2.2.1 r h1 h2).2) hp h.2.1
     refine ⟨R.le_trans (R.ofQ_le (Q.le_of_eqv ?_)) b1, R.le_trans b2 (R.ofQ_le (Q.le_of_eqv ?_))⟩
-    · show Q.Eqv (lo * (q - p) + 0) (lo * (q - p)); unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
-    · show Q.Eqv (hi * (q - p)) (hi * (q - p) + 0); unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+    · show Q.Eqv (lo * (q - p) + 0) (lo * (q - p)); unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
+    · show Q.Eqv (hi * (q - p)) (hi * (q - p) + 0); unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
   | y :: L, (q, lo, hi), p, h, hp => by
     have hpq : Q.Le p q := Q.le_of_lt h.1
     have ht : PcOK f M q (y :: L) := h.2.2.2

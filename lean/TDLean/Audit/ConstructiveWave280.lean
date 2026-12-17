@@ -52,7 +52,7 @@ import TDLean.Constructive.CxThetaEval
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.hi_enc
 
-/-- info: 'TDLean.Constructive.Cx.vB' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.vB' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.vB
 

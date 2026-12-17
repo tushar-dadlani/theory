@@ -30,7 +30,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qj_resp
 
-/-- info: 'TDLean.Constructive.Cx.qjω' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.qjω' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qjω
 
@@ -146,7 +146,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qm_Q_le
 
-/-- info: 'TDLean.Constructive.Cx.qm_three' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.qm_three' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qm_three
 
@@ -154,7 +154,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qmQ
 
-/-- info: 'TDLean.Constructive.Cx.qmB3' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.qmB3' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qmB3
 

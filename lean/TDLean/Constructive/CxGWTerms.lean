@@ -18,6 +18,7 @@
 -/
 import TDLean.Constructive.CxGWPrime
 import TDLean.Constructive.CxWeilArith
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -62,7 +63,7 @@ theorem gW_rE_bd3 (A : AdmW) {t : R} {n : Nat} (hn : R.Le (R.ofQ (mq n)) (R.abs 
   have s4 : R.Le (R.ofQ (mq (n + 1))) (R.ofQ 1 + a) :=
     R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq (n + 1))) (e2 := .add (.const 1) (.const (mq n))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).den = 1 from rfl]; push_cast; iring))
       (R.add_le_add (R.le_refl _) hn)
   have hq0 : R.Le (R.ofQ 0) (R.ofQ (mq (n + 1))) := R.ofQ_le (ofInt_nonneg _)
   have s5 : R.Le ((R.ofQ 1 + a) * (R.ofQ (mq (n + 1)) * R.ofQ (mq (n + 1))))
@@ -80,7 +81,7 @@ theorem gW_rE_bd3 (A : AdmW) {t : R} {n : Nat} (hn : R.Le (R.ofQ (mq n)) (R.abs 
       (.mul (.const (mq 2)) (.var 1)))) (e2 := .mul (.const (mq 4)) (.mul (.var 0) (.mul (.var 1) (.var 1)))) fun v => by qrc))
       (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (by decide)) hd) (R.le_of_eqv ?_))
     exact RE.eqv [] (e1 := .mul (.const (mq 4)) (.const (mq A.CH))) (e2 := .const (mq (4 * A.CH))) fun v => by
-      simp only [RE.ev]; generalize A.CH = c; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; generalize A.CH = c; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   generalize norm (A.H z) = X at s6 hN ⊢
   have e : R.Eqv (X * (R.ofQ 1 + a))
       (X * ((R.ofQ 1 + a) * (R.ofQ (mq (n + 1)) * R.ofQ (mq (n + 1)))) * R.ofQ (invSucc n * invSucc n)) :=
@@ -138,7 +139,7 @@ theorem gpsiW_bd (A : AdmW) {t : R} {n : Nat} (hn : R.Le (R.ofQ (mq n)) (R.abs t
     exact RE.eqv [a] (e1 := .add (.add (.const (mq K)) (.var 0)) (.add (.const 1) (.mul (.const (mq K)) (.var 0))))
       (e2 := .mul (.const (mq (K + 1))) (.add (.const 1) (.var 0))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   refine R.le_trans (R.mul_le_mul_left' hN (R.le_trans hP h1)) ?_
   refine R.le_trans (R.le_of_eqv (RE.eqv [X, a] (e1 := .mul (.var 0) (.mul (.const (mq (Kps + 1))) (.add (.const 1) (.var 1))))
     (e2 := .mul (.const (mq (Kps + 1))) (.mul (.var 0) (.add (.const 1) (.var 1)))) fun v => by qrc))
@@ -147,7 +148,7 @@ theorem gpsiW_bd (A : AdmW) {t : R} {n : Nat} (hn : R.Le (R.ofQ (mq n)) (R.abs t
   generalize A.CH = c
   exact RE.eqv [] (e1 := .mul (.const (mq (K + 1))) (.const (mq (4 * c) * (invSucc n * invSucc n))))
     (e2 := .const (mq ((K + 1) * (4 * c)) * (invSucc n * invSucc n))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **`t ↦ (adW A)(3/4 + it)·ψ(3/4 + it)` has two-sided decay.** -/
 def gpsiW_dec (A : AdmW) : (K : Nat) ×' TDecay (fun t => (adW A) (rE t) * psiRE t) K :=
@@ -190,7 +191,7 @@ theorem gpol_dec (A : AdmW) : TDecay (fun t => (adW A) (rE t) * polE t) (A.CH * 
     (R.le_of_eqv (R.eqv_trans
       (RE.eqv [] (e1 := .mul (.const (mq A.CH * (invSucc n * invSucc n))) (.const (mq 16)))
         (e2 := .mul (.const (mq (A.CH * 16))) (.const (invSucc n * invSucc n))) fun v => by
-          simp only [RE.ev]; generalize A.CH = c; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)
+          simp only [RE.ev]; generalize A.CH = c; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)
       (R.mul_respects (R.eqv_refl _) (R.eqv_symm (r2_eqv n)))))
 
 /-- **The pole term**: `(gwPole A) = ∫_ℝ (adW A)(3/4 + it)·(1/w + 1/(w − 1/2)) dt`, `w = 3/4 + it`. -/
@@ -339,7 +340,7 @@ theorem gGP_hz_bd (A : AdmW) {N : Nat} (t : R) :
   exact RE.eqv [] (e1 := .add (.mul (.const (mq c * invSucc N)) (.const (mq (2 * (7 + 1)))))
       (.mul (.const (mq c * invSucc N)) (.const (mq (2 * (7 + 1))))))
     (e2 := .const (mq (32 * c) * invSucc N)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem gbottom_W (A : AdmW) (N : Nat) :
     R.Le (norm (intI (fun t => (gGP A) (hp (rWP N).y1 (rWP N).x1 (rWP N).x2 t))
@@ -356,7 +357,7 @@ theorem gbottom_W (A : AdmW) (N : Nat) :
   exact RE.eqv [] (e1 := .add (.mul (.const (mq (32 * c) * invSucc N)) (.const 1)) (.mul (.const (mq (32 * c) * invSucc N))
       (.const 1))) (e2 := .const (mq (64 * c) * invSucc N)) fun v => by
     simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **The pole term by residues**: `∫_ℝ (adW A)(3/4 + it)·(1/w + 1/(w − 1/2)) dt = π·((adW A)(0) + (adW A)(1/2))`. -/
 theorem gwPole_val (A : AdmW) : Eqv (gwPole A) (ofR R.pi * ((adW A) (ctr 0 0) + (adW A) (ctr hfQ 0))) := by

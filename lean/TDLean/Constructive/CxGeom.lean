@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxFourier
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -38,7 +39,7 @@ theorem geo1_alg (cv b u a : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [cv.re, cv.im, b.re, b.im, u.re, u.im, a.re, a.im]
     (e1 := (.add (.var 1) (.neg (.add (.var 3) (.add (.mul (.add (.mul (.var 4) (.var 2)) (.neg
       (.mul (.var 5) (.var 3)))) (.var 1)) (.mul (.add (.mul (.var 4) (.var 3)) (.mul (.var 5)
@@ -53,7 +54,7 @@ theorem geo1_alg (cv b u a : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem exp_alg (S P b q cv : Cx) : Eqv (S + P * (b + q * cv)) ((S + P * b) + (P * q) * cv) :=
   ⟨RE.eqv [S.re, S.im, P.re, P.im, b.re, b.im, q.re, q.im, cv.re, cv.im]
@@ -165,7 +166,7 @@ theorem ab_one (m : Nat) (t : R) : Eqv ((ofR (R.ofQ (rho m)) * ee t) * bt m t) (
       (e2 := .const 1) fun v => by
         simp only [RE.ev]; unfold Q.Eqv rho; simp only [mul_num, mul_den, mq, ofInt, invSucc,
           Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-        push_cast; ring))) (eqv_trans (ee_add _ _) (eqv_trans (ee_respects (R.sub_self_eqv _))
+        first | iring | (push_cast; iring)))) (eqv_trans (ee_add _ _) (eqv_trans (ee_respects (R.sub_self_eqv _))
           ee_zero))) (one_mul_eqv _))
 
 theorem norm_bt_le (m : Nat) (t : R) : R.Le (norm (bt m t)) (R.ofQ (mq (2 * (m + 1)))) :=
@@ -186,7 +187,7 @@ theorem norm_ub {m : Nat} {z0 z : Cx} (hz : R.Le (norm (z + -z0)) (R.ofQ (invSuc
       (e1 := .mul (.const (invSucc (4 * m + 3))) (.const (mq (2 * (m + 1)))))
       (e2 := .const (invSucc 1)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
-          Int.natCast_mul]; push_cast; ring)))
+          Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 /-! ## The expansion -/
 
@@ -234,7 +235,7 @@ theorem bdp (m n : Nat) (t : R) :
   refine Q.eqv_trans (Q.mul_assoc _ _ _) (Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) ?_)
     (qmul_one _))
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 end Cx
 

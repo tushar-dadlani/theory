@@ -54,7 +54,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jz_nn_add
 
-/-- info: 'TDLean.Constructive.Cx.jz_nn_q' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.jz_nn_q' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jz_nn_q
 
@@ -62,19 +62,19 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jz_core
 
-/-- info: 'TDLean.Constructive.Cx.jz_IF0' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.jz_IF0' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jz_IF0
 
-/-- info: 'TDLean.Constructive.Cx.jz_IF1' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.jz_IF1' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jz_IF1
 
-/-- info: 'TDLean.Constructive.Cx.jz_IF2' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.jz_IF2' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jz_IF2
 
-/-- info: 'TDLean.Constructive.Cx.jz_IF3' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.jz_IF3' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jz_IF3
 

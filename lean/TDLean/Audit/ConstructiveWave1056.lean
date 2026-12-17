@@ -10,15 +10,15 @@ import TDLean.Constructive.CxLiGauss
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.Cx.dpq4' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.dpq4' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dpq4
 
-/-- info: 'TDLean.Constructive.Cx.dpU' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.dpU' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dpU
 
-/-- info: 'TDLean.Constructive.Cx.dpc' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.dpc' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dpc
 

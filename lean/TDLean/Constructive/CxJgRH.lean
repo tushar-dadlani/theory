@@ -17,6 +17,7 @@
 -/
 import TDLean.Constructive.CxJgLim
 import TDLean.Constructive.CxMonoConv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -61,7 +62,7 @@ abbrev jgE (U : Nat) : Nat := 2 * jbA (3 * U) + 8 * (2 * (U * U) + 3) * jK U
 
 theorem jg_qE (A K U : Nat) (i : Q) :
     Q.Eqv (mq (2 * A) * i + mq (8 * (2 * (U * U) + 3) * K) * i) (mq (2 * A + 8 * (2 * (U * U) + 3) * K) * i) := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; iring
 
 theorem jg_polyaE (D : Nat) (h : Cx) {U : Nat} (hU : R.Le (norm h) (R.ofQ (mq U))) :
     R.Le (norm (jgQd D (h * h) + -Xi (jq + h))) (R.ofQ (mq (jgE U) * invSucc D)) :=
@@ -74,24 +75,24 @@ theorem jg_nsq_diff (a b : Cx) :
     (e2 := .add (.mul (.add (.var 0) (.neg (.var 2))) (.add (.var 0) (.var 2)))
       (.mul (.add (.var 1) (.neg (.var 3))) (.add (.var 1) (.var 3)))) fun v => by
     simp only [RE.ev]; unfold Q.Eqv
-    simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; ring
+    simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 /-- `|K(a) − K(b)| ≤ 2B ‖a − b‖` for `‖a‖, ‖b‖ ≤ B` (a copy of `Cx.normSq_lip`). -/
 theorem jg_nsq_lip {a b : Cx} {B : Nat} (ha : R.Le (norm a) (R.ofQ (mq B))) (hb : R.Le (norm b) (R.ofQ (mq B))) :
     R.Le (R.abs (normSq a + -normSq b)) (R.ofQ (mq (2 * B)) * norm (a + -b)) := by
   have hs1 : R.Le (R.abs (a.re + b.re)) (R.ofQ (mq (2 * B))) :=
     R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add (R.le_trans (abs_re_le a) ha) (R.le_trans (abs_re_le b) hb))
-      (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring)))))
+      (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring)))))
   have hs2 : R.Le (R.abs (a.im + b.im)) (R.ofQ (mq (2 * B))) :=
     R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add (R.le_trans (abs_im_le a) ha) (R.le_trans (abs_im_le b) hb))
-      (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring)))))
+      (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring)))))
   refine R.le_of_eqv_of_le (R.abs_respects (jg_nsq_diff a b)) (R.le_trans (R.abs_add_le _ _) ?_)
   refine R.le_trans (R.add_le_add (R.le_of_eqv_of_le (R.abs_respects (R.mul_comm _ _)) (R.abs_mul_le_of (ofInt_nonneg _) hs1))
     (R.le_of_eqv_of_le (R.abs_respects (R.mul_comm _ _)) (R.abs_mul_le_of (ofInt_nonneg _) hs2))) ?_
   exact R.le_of_eqv (RE.eqv [R.abs (a.re + -b.re), R.abs (a.im + -b.im)]
     (e1 := .add (.mul (.const (mq (2 * B))) (.var 0)) (.mul (.const (mq (2 * B))) (.var 1)))
     (e2 := .mul (.const (mq (2 * B))) (.add (.var 0) (.var 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; ring)
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; iring)
 
 theorem jg_inv_le1 (D : Nat) : Q.Le (invSucc D) 1 := by
   unfold Q.Le invSucc; simp only [show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; omega
@@ -109,7 +110,7 @@ theorem jg_nsq_close {Qv X : Cx} {B0 E : Nat} {ε : R} (hX : R.Le (norm X) (R.of
     have e : Eqv Qv ((Qv + -X) + X) := CE.eqv [Qv, X] (e1 := .var 0) (e2 := .add (.add (.var 0) (.neg (.var 1))) (.var 1))
       (fun v => by cering) (fun v => by cering)
     exact R.le_of_eqv_of_le (norm_respects e) (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (R.le_trans hd hε) hX)
-      (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring))))))
+      (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring))))))
   have hX' : R.Le (norm X) (R.ofQ (mq (B0 + E))) := R.le_trans hX (R.ofQ_le (jg_mq_nat_le (Nat.le_add_right _ _)))
   exact R.le_trans (jg_nsq_lip hQ hX') (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hd)
 
@@ -146,7 +147,7 @@ theorem jg_mono_lim {h h' : Cx} (hQ : ∀ D, R.Le (normSq (jgQd D (h' * h'))) (n
       (.mul (.const (mq (2 * (B1 + B2 + E)))) (.const (mq E * invSucc n))))
     (e2 := .add (.var 0) (.const (ofInt ((4 * (B1 + B2 + E) * E : Nat) : Int) * invSucc n))) fun v => ?_
   simp only [RE.ev]; generalize v 0 = x; generalize invSucc n = i
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; iring
 
 theorem jg_re_sq (X γ : R) (hγ : R.Le (R.ofQ 0) γ) (hw : R.Le (R.ofQ (invSucc 3) + γ * R.ofQ (invSucc 1)) X) :
     R.Le (((X + -γ) + -R.ofQ (invSucc 3)) * ((X + -γ) + -R.ofQ (invSucc 3)))

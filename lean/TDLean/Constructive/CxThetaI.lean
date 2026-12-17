@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxThetaE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -133,7 +134,7 @@ theorem alt_add2 (a : Nat) : ∀ b, R.Eqv (R.ofQ (alt (a + 2 * b))) (R.ofQ (alt 
 theorem alt_sq : ∀ k : Nat, R.Eqv (R.ofQ (alt (k * k))) (R.ofQ (alt k))
   | 0 => R.eqv_refl _
   | k + 1 => by
-    have e : (k + 1) * (k + 1) = (k * k + 1) + 2 * k := by ring
+    have e : (k + 1) * (k + 1) = (k * k + 1) + 2 * k := by iring
     rw [e]
     exact R.eqv_trans (alt_add2 _ k) (R.eqv_trans (RE.eqv [] (e1 := .const (alt (k * k + 1))) (e2 := .neg (.const (alt (k * k))))
       fun _ => Q.eqv_refl _) (R.eqv_trans (R.neg_respects (alt_sq k))

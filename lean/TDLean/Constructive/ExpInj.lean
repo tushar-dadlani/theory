@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.LogAgree
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -45,9 +46,9 @@ def qm920 : Q := ⟨-9, 20, by decide⟩
 theorem Q.le_of_nonneg_add {a c : Q} (h : Le 0 (a + c)) : Le (-c) a :=
   Q.le_trans (Q.le_of_eqv (show Eqv (-c) (-c + 0) by
     unfold Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring))
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring))
     (Q.le_trans (Q.add_le_add (Q.le_refl _) h) (Q.le_of_eqv (by
-      unfold Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring)))
+      unfold Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring)))
 
 /-- **`cosT q 3 ≥ −9/20`** for `0 ≤ q ≤ 2`. -/
 theorem cosT3_ge {q : Q} (hq0 : Le 0 q) (hq2 : Le q 2) : Le qm920 (cosT q 3) := by
@@ -66,7 +67,7 @@ theorem cosT3_ge {q : Q} (hq0 : Le 0 q) (hq2 : Le q 2) : Le qm920 (cosT q 3) := 
       show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
       show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl,
       show (16 : Q).num = 16 from rfl, show (16 : Q).den = 1 from rfl, Int.natCast_mul]
-    push_cast; ring
+    iring
   have nn : Le 0 (⟨1, 36, by decide⟩ + (4 + -(q * q)) *
       ((⟨1, 6, by decide⟩ + (4 + -(q * q)) * ⟨1, 24, by decide⟩) +
         (q * q * (q * q) + 4 * (q * q) + 16) * ⟨1, 720, by decide⟩)) := by
@@ -117,7 +118,7 @@ theorem R.cos_ge_real {t : R} (ht : R.Le (R.abs t) (R.ofQ (mq 2))) :
         (.const (invSucc n + (invSucc n + invSucc n))))
       (e2 := .const (ofInt ((3 * Cbd (2 + 2) : Nat) : Int) * invSucc n)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-! ## `cis d = 1` and `|d| ≤ 6` give `d = 0` -/
 
@@ -134,7 +135,7 @@ theorem R.eqv_zero_of_mul_pos {d w : R} {e : Nat} (hw : R.Le (R.ofQ (invSucc e))
     (e2 := .mul (.const (ofInt ((e + 1 : Nat) : Int))) (.mul (.const (invSucc e))
       (.abs (.var 0)))) fun v => by
         simp only [RE.ev]; generalize Q.abs (v 0) = A; unfold Q.Eqv
-        simp only [mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]; push_cast; ring)
+        simp only [mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring))
     (R.le_of_le_of_eqv q (RE.eqv [] (e1 := .mul (.const (ofInt ((e + 1 : Nat) : Int)))
       (.const 0)) (e2 := .const 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den,
@@ -156,14 +157,14 @@ theorem R.triple_cos {c s : R} (py : R.Eqv (s * s + c * c) (R.ofQ 1))
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
         show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
-        show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; ring) ?_
+        show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; iring) ?_
   refine R.eqv_trans (R.add_respects (R.eqv_trans (R.add_respects hre (R.eqv_refl _))
     (R.sub_self_eqv _)) (R.mul_respects (R.eqv_refl _) (R.eqv_trans (R.add_respects py
       (R.eqv_refl _)) (R.sub_self_eqv _)))) ?_
   exact RE.eqv [c] (e1 := .add (.const 0) (.mul (.mul (.const 3) (.var 0)) (.const 0)))
     (e2 := .const 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
 
 theorem R.triple_sin {c s : R} (py : R.Eqv (s * s + c * c) (R.ofQ 1))
     (him : R.Eqv (c * (c * s + s * c) + s * (c * c + -(s * s))) (R.ofQ 0))
@@ -177,13 +178,13 @@ theorem R.triple_sin {c s : R} (py : R.Eqv (s * s + c * c) (R.ofQ 1))
           (.neg (.const 1))))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-          show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; ring) ?_
+          show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; iring) ?_
     refine R.eqv_trans (R.add_respects him (R.mul_respects (R.eqv_refl _) (R.eqv_trans
       (R.add_respects py (R.eqv_refl _)) (R.sub_self_eqv _)))) ?_
     exact RE.eqv [s] (e1 := .add (.const 0) (.mul (.var 0) (.const 0))) (e2 := .const 0)
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
-          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
   have k3 : R.Eqv (s * R.ofQ 3) (R.ofQ 0) := R.eqv_trans (R.mul_respects (R.eqv_refl _)
     (R.eqv_symm (R.eqv_trans (R.add_respects (R.mul_respects (R.eqv_refl _)
       (R.mul_respects hc1 hc1)) (R.eqv_refl _)) (RE.eqv []
@@ -200,7 +201,7 @@ theorem R.eqv_zero_of_cis_one {d : R} (hd : R.Le (R.abs d) (R.ofQ (mq 6)))
     RE.eqv [d] (e1 := .var 0) (e2 := .add (.mul (.const q13) (.var 0))
       (.add (.mul (.const q13) (.var 0)) (.mul (.const q13) (.var 0)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv q13; simp only [add_num, add_den, mul_num, mul_den,
-        Int.natCast_mul]; ring
+        Int.natCast_mul]; iring
   have hf : R.Le (R.abs (R.ofQ q13 * d)) (R.ofQ (mq 2)) :=
     R.le_trans (R.abs_ofQ_mul_le (by unfold Q.Le q13; decide) hd) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const q13) (.const (mq 6))) (e2 := .const (mq 2)) fun v => by
@@ -272,10 +273,10 @@ theorem Cx.exp_inj {w₁ w₂ : Cx} (hd : R.Le (R.abs (w₁.im + -w₂.im)) (R.o
   have re : R.Eqv w₁.re w₂.re := R.eqv_trans (RE.eqv [w₁.re] (e1 := .var 0)
     (e2 := .mul (.const qhalf) (.add (.var 0) (.var 0))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [add_num, add_den, mul_num, mul_den,
-        Int.natCast_mul]; ring) (R.eqv_trans (R.mul_respects (R.eqv_refl _) re2) (RE.eqv [w₂.re]
+        Int.natCast_mul]; iring) (R.eqv_trans (R.mul_respects (R.eqv_refl _) re2) (RE.eqv [w₂.re]
       (e1 := .mul (.const qhalf) (.add (.var 0) (.var 0))) (e2 := .var 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [add_num, add_den, mul_num, mul_den,
-          Int.natCast_mul]; ring))
+          Int.natCast_mul]; iring))
   refine ⟨re, ?_⟩
   -- divide by `e^{re}`
   have hE := (R.expPosBound w₁.re).ge
@@ -300,7 +301,7 @@ theorem Cx.exp_inj {w₁ w₂ : Cx} (hd : R.Le (R.abs (w₁.im + -w₂.im)) (R.o
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring
+          show (0 : Q).den = 1 from rfl]; iring
   have d0 := R.eqv_zero_of_cis_one hd hc hs
   exact R.eqv_trans (RE.eqv [w₁.im, w₂.im] (e1 := .var 0)
     (e2 := .add (.add (.var 0) (.neg (.var 1))) (.var 1)) fun v => by qring)

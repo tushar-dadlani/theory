@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSDnFour1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -38,21 +39,21 @@ theorem eQ_crtN (P S q0 a b : Nat) (h0 : q0 + 1 = (P + 1) * (S + 1)) :
     (.const (mq b * invSucc S))) (e2 := .const (mq ((S + 1) * a + (P + 1) * b) * invSucc q0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast
-      rw [h0']; ring))
+      rw [h0']; iring))
 
 theorem nmodN (a m : Nat) : ∃ k : Int, ((a % m : Nat) : Int) = (a : Int) - (m : Int) * k :=
   ⟨((a / m : Nat) : Int), by
     have := Nat.div_add_mod a m
     have h := congrArg (Nat.cast : Nat → Int) this
     rw [Nat.cast_add, Nat.cast_mul] at h
-    linear_combination h⟩
+    ilinear_combination h⟩
 
 theorem dvd_two_primesN {p q : Nat} (hq : IsPrime q) (hpq : ¬ (q : Int) ∣ (p : Int)) {z : Int}
     (h1 : (p : Int) ∣ z) (h2 : (q : Int) ∣ z) : ((p * q : Nat) : Int) ∣ z := by
   obtain ⟨k, rfl⟩ := h1
   rcases zdvd_mul hq _ _ h2 with h | h
   · exact absurd h hpq
-  · obtain ⟨j, rfl⟩ := h; exact ⟨j, by push_cast; ring⟩
+  · obtain ⟨j, rfl⟩ := h; exact ⟨j, by push_cast; iring⟩
 
 theorem not_dvd_primeN {p q : Nat} (hp : IsPrime p) (hq : IsPrime q) (hpq : p ≠ q) :
     ¬ (q : Int) ∣ (p : Int) := fun h => by
@@ -68,9 +69,9 @@ theorem bezN {p q : Nat} (hp : IsPrime p) (hq : IsPrime q) (hpq : p ≠ q) :
   have b := invp_mul hq p (not_dvd_primeN hp hq hpq)
   refine dvd_two_primesN hq (not_dvd_primeN hp hq hpq) ?_ ?_
   · obtain ⟨c, hc⟩ := a
-    exact ⟨c + (invp q p : Int), by push_cast; linear_combination hc⟩
+    exact ⟨c + (invp q p : Int), by push_cast; ilinear_combination hc⟩
   · obtain ⟨c, hc⟩ := b
-    exact ⟨c + (invp p q : Int), by push_cast; linear_combination hc⟩
+    exact ⟨c + (invp p q : Int), by push_cast; ilinear_combination hc⟩
 
 /-- **CRT**: `e(n/pq) = e(xn/p) e(yn/q)` when `qx + py ≡ 1 (mod pq)`. -/
 theorem eQ_splitN (P S q0 x y : Nat) (h0 : q0 + 1 = (P + 1) * (S + 1))
@@ -87,7 +88,7 @@ theorem eQ_splitN (P S q0 x y : Nat) (h0 : q0 + 1 = (P + 1) * (S + 1))
   rw [h0]
   push_cast at hk1 hk2 hc ⊢
   rw [hk1, hk2]
-  exact ⟨c * n - k1 - k2, by linear_combination (n : Int) * hc⟩
+  exact ⟨c * n - k1 - k2, by ilinear_combination (n : Int) * hc⟩
 
 /-! ## CRT reindexing -/
 
@@ -118,19 +119,19 @@ theorem permN {p : Nat} (hp : IsPrime p) (m b : Nat) (hm : ¬ (p : Int) ∣ (m :
       push_cast at hk ⊢
       rw [hk, hp1]
       refine ⟨(b : Int) + c * ((t : Int) + ((p : Int) - 1) * b) - m * k, ?_⟩
-      linear_combination ((t : Int) + ((p : Int) - 1) * b) * hc
+      ilinear_combination ((t : Int) + ((p : Int) - 1) * b) * hc
     refine fibZ_singleN _ _ _ t _ hr0 fun r hr => ?_
     constructor
     · intro h
       have h1 : (p : Int) ∣ ((m * r + b : Nat) : Int) - (t : Int) := by
         obtain ⟨k, hk⟩ := nmodN (m * r + b) p
         rw [h] at hk
-        exact ⟨k, by linear_combination -hk⟩
+        exact ⟨k, by ilinear_combination -hk⟩
       have h2 : (p : Int) ∣ (m : Int) * ((r : Int) - (((t + (p - 1) * b) * invp p m) % p : Nat)) := by
         have := Int.dvd_sub h1 key0
         push_cast at this ⊢
         have e : (m : Int) * r + b - t - ((m : Int) * ((((t + (p - 1) * b) * invp p m) % p : Nat) : Int) + b - t) =
-            (m : Int) * ((r : Int) - ((((t + (p - 1) * b) * invp p m) % p : Nat) : Int)) := by ring
+            (m : Int) * ((r : Int) - ((((t + (p - 1) * b) * invp p m) % p : Nat) : Int)) := by iring
         push_cast at e
         rw [← e]; exact this
       rcases zdvd_mul hp _ _ h2 with h | h
@@ -141,7 +142,7 @@ theorem permN {p : Nat} (hp : IsPrime p) (m b : Nat) (hm : ¬ (p : Int) ∣ (m :
       obtain ⟨c, hc⟩ := key0
       obtain ⟨k, hk⟩ := nmodN (m * (((t + (p - 1) * b) * invp p m) % p) + b) p
       apply eq_of_dvd_lt (p := p) (Nat.mod_lt _ hp0) ht
-      exact ⟨c - k, by rw [hk]; linear_combination hc⟩
+      exact ⟨c - k, by rw [hk]; ilinear_combination hc⟩
   have h1 := esum_fiber (fun _ => 1) (fun a => (m * a + b) % p) H p p (fun r _ => Nat.mod_lt _ hp0)
   refine eqv_trans ?_ (eqv_trans h1 ?_)
   · exact esum_respects' fun a _ => eqv_symm (one_mul41 _)

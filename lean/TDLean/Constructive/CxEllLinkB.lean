@@ -16,6 +16,7 @@
 import TDLean.Constructive.CxEllLinkD
 import TDLean.Constructive.CxEllCoef
 import TDLean.Constructive.CxDerivRulesD
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -120,7 +121,7 @@ theorem duc_lip {D : Cx → Prop} (hDe : ∀ {a b : Cx}, Eqv a b → D a → D b
   exact RE.eqv [norm (a + -b)] (e1 := .add (.mul (.const (invSucc 0)) (.var 0))
     (.mul (.const (mq C)) (.var 0))) (e2 := .mul (.const (mq (C + 1))) (.var 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring
+        invSucc, Int.natCast_mul]; push_cast; iring
 
 /-- **Uniform continuity** of a proof-dependent function with a bounded derivative. -/
 theorem duc_of_der {D : Cx → Prop} (hDe : ∀ {a b : Cx}, Eqv a b → D a → D b) {F G : (z : Cx) → D z → Cx}

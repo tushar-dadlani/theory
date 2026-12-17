@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxTailSum
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -59,7 +60,7 @@ theorem compD {E : Cx → Prop} (hEe : ∀ {a b : Cx}, Eqv a b → E a → E b) 
     refine Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le (S := B + 1) (Nat.le_succ _))
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
       show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
   have hηs := R.le_trans hη2 (R.ofQ_le cη)
   have DF := hF ((B + 1) * (2 * k + 1 + 1)) (K z hz) (K (z + h) hzh + -K z hz) (hKE z hz)
     (hEe (shift_eqv _ _) (hKE _ hzh)) hηs
@@ -129,7 +130,7 @@ theorem cmulD {F G : (z : Cx) → D z → Cx} {ω : Nat → Nat} (hF : HasDerivO
     (e2 := .mul (.const (ofInt ((C : Nat) : Int) * invSucc (C * (k + 1)))) (.var 0))
     fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring))
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)))
     (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))) hn)
 
 /-- The derivative may be replaced by an equal one. -/
@@ -154,7 +155,7 @@ def HoloI (D : Cx → Prop) (f : Cx → R → Cx) : Prop :=
 theorem abs10_alg (c : Q) : Q.Eqv (c * Q.abs (1 - 0) + c * Q.abs (1 - 0)) (c + c) := by
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
     show (Q.abs (1 - 0)).num = 1 from rfl, show (Q.abs (1 - 0)).den = 1 from rfl,
-    Int.natCast_mul]; push_cast; ring
+    Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- `‖∫₀¹ g‖ ≤ 2B` for `‖g‖ ≤ B`. -/
 theorem intI01_bd {g : R → Cx} {ω : Nat → Nat} (hg : UCI g 1 ω) {B : Nat}
@@ -162,7 +163,7 @@ theorem intI01_bd {g : R → Cx} {ω : Nat → Nat} (hg : UCI g 1 ω) {B : Nat}
     R.Le (norm (intI g hg q_abs0 q_abs1)) (R.ofQ (mq (B + B))) :=
   R.le_trans (intI_bound hg q_abs0 q_abs1 (ofInt_nonneg _) hB) (R.ofQ_le (Q.le_of_eqv
     (Q.eqv_trans (abs10_alg _) (by
-      unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, Int.natCast_mul]; push_cast; ring))))
+      unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)))))
 
 /-- **Differentiation under the integral sign**: `z ↦ ∫₀¹ f(z, τ) dτ` is holomorphic. -/
 theorem holo_intI {f : Cx → R → Cx} {ωf : Cx → Nat → Nat} (hu : ∀ z, UCI (f z) 1 (ωf z))
@@ -203,7 +204,7 @@ theorem holo_intI {f : Cx → R → Cx} {ωf : Cx → Nat → Nat} (hu : ∀ z, 
     (e2 := .mul (.const (invSucc k)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [add_num, add_den, mul_num,
         mul_den, invSucc, show (Q.abs (1 - 0)).num = 1 from rfl,
-        show (Q.abs (1 - 0)).den = 1 from rfl, Int.natCast_mul]; push_cast; ring
+        show (Q.abs (1 - 0)).den = 1 from rfl, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 end
 

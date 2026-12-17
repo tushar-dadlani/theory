@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxGamBot
 import TDLean.Constructive.CxThetaRS
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -77,7 +78,7 @@ theorem theta_bridge (hx : Q.Eqv r.x1 (invSucc 3)) (t : R) :
     ⟨hre, RE.eqv [R.clampQ r.y1 r.y2 t] (e1 := .var 0) (e2 := .mul (.const (invSucc 1)) (.mul (.const 2) (.var 0)))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv invSucc
-        simp only [Q.mul_num, Q.mul_den, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring⟩
+        simp only [Q.mul_num, Q.mul_den, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring⟩
   have i3 := (neg_respects (mul_respects ew (eqv_refl (ofR R.lpi)))).2
   have i4 := (Sx_rhoA h1.1 (wLine_hd (R.ofQ 2 * R.clampQ r.y1 r.y2 t)) (vp_ZlR hZ t) ew).2
   show R.Eqv ((((lgD (2 * 2 + 1) (M + M) (vp r.x1 r.y1 r.y2 t) h1).im +

@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWeilTerms
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -62,7 +63,7 @@ theorem tfW_hz {z : Cx} {N : Nat} (h1 : R.Le (R.ofQ (-invSucc 3)) z.re) (h2 : R.
       (R.add_le_add him him) (R.le_of_eqv (mq_addR 1 1)))) e2_le8)) (R.le_of_eqv ?_)
     exact RE.eqv [] (e1 := .mul (.const (mq (tfC * tfC))) (.const (mq 8))) (e2 := .const (mq CW)) fun v => by
       simp only [RE.ev]; unfold CW; generalize tfC = c; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; push_cast; iring
   -- `N + 1 ≤ 1 + (Re u)²`
   have hab : R.Le (R.ofQ (mq (N + 1))) (R.abs u.re) := by
     refine R.le_trans hy (R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv [R.abs z.im] (e1 := .var 0)
@@ -148,11 +149,11 @@ theorem rWP_bd (N : Nat) : (rWP N).Bd (N + 1) :=
 
 theorem ys_eqv (N : Nat) : Q.Eqv (0 - mq (N + 1)) (-mq (N + 1)) := by
   unfold Q.Eqv; simp only [Q.sub_def', add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl]; push_cast; ring
+    show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem ys_eqv' (N : Nat) : Q.Eqv (0 - -mq (N + 1)) (mq (N + 1)) := by
   unfold Q.Eqv; simp only [Q.sub_def', add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl]; push_cast; ring
+    show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem y_lt1 (N : Nat) : Q.Lt (-mq (N + 1)) (0 + -invSucc 7) := by
   unfold Q.Lt mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
@@ -306,7 +307,7 @@ theorem GP_hz_bd {N : Nat} (t : R) :
   exact RE.eqv [] (e1 := .add (.mul (.const (mq c * invSucc N)) (.const (mq (2 * (7 + 1)))))
       (.mul (.const (mq c * invSucc N)) (.const (mq (2 * (7 + 1))))))
     (e2 := .const (mq (32 * c) * invSucc N)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem bottom_W (N : Nat) :
     R.Le (norm (intI (fun t => GP (hp (rWP N).y1 (rWP N).x1 (rWP N).x2 t))
@@ -323,7 +324,7 @@ theorem bottom_W (N : Nat) :
   exact RE.eqv [] (e1 := .add (.mul (.const (mq (32 * c) * invSucc N)) (.const 1)) (.mul (.const (mq (32 * c) * invSucc N))
       (.const 1))) (e2 := .const (mq (64 * c) * invSucc N)) fun v => by
     simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-! ## The limit -/
 
@@ -356,7 +357,7 @@ theorem edge_lim {f : R → Cx} {ω : Nat → Nat → Nat} {K : Nat} (hU : LocUC
       (.add (.const (mq C * invSucc k)) (.const (mq C * invSucc k))))
     (e2 := .add (.const 0) (.const (ofInt ((8 + 2 * C : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_add]; push_cast; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_add]; push_cast; iring
 
 theorem pole_alg {L S : Cx} (h : Eqv (cI * L + cI * L) (c2pi * S)) : Eqv L (ofR R.pi * S) := by
   have e1 : Eqv c2pi (⟨R.ofQ 0, R.ofQ (mq 2) * R.pi⟩ : Cx) :=

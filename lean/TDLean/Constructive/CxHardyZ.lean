@@ -11,6 +11,7 @@
 import TDLean.Constructive.CxXiConj
 import TDLean.Constructive.CxGamShift
 import TDLean.Constructive.CxXiLow
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -85,7 +86,7 @@ theorem lowmul {a b : Q} {x y : R} (ha : R.Le (R.ofQ a) x) (hb : R.Le (R.ofQ b) 
 
 theorem q_prod (A B : Nat) :
     Q.Eqv (invSucc (64 * (A * B + A + B) + 63)) ((invSucc 7 * invSucc 7) * (invSucc A * invSucc B)) := by
-  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem pT_ge (t : R) : R.Le (R.ofQ (invSucc 7)) (pT t) :=
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc 7)) (e2 := .add (.const (invSucc 7)) (.const 0))

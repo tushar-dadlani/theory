@@ -11,6 +11,7 @@
 import TDLean.Constructive.CxZFHSides
 import TDLean.Constructive.CxJensen
 import TDLean.Constructive.CxNewmanIdent
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,7 +37,7 @@ theorem kern_side {px py : Q} {E0 : Nat} {z : Cx} (hfar : Far px py E0 z) :
     · exact R.le_trans h (nrm_ge_im z (px, py))
   refine R.le_trans (kern_far_q (invSucc_num_pos _) hfar hd) (R.ofQ_le (Q.le_of_eqv ?_))
   refine Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) (inv_invSucc_eqv E0)) ?_
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **The Cauchy estimate**: `|F(p)| ≤ C · 2(E₀+1) · (width + height)` from `|F| ≤ C` on `∂r`. -/
 theorem cauchy_est_holo {F : Cx → Cx} (hFe : ∀ {a b : Cx}, Eqv a b → Eqv (F a) (F b)) {r : Rct} {M : Nat}

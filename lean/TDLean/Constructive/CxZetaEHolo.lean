@@ -12,6 +12,7 @@
 -/
 import TDLean.Constructive.CxWeier
 import TDLean.Constructive.CxClamp
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -51,7 +52,7 @@ theorem EzE_approx {N0 S k j : Nat} (hN : S + 2 ≤ N0 + 2) {s : Cx} (hs : ER S 
     R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hs.1 (R.le_of_eqv_of_le (norm_neg _)
       (norm_q_le1 (by unfold Q.Le Q.abs mq ofInt; decide)))) (R.le_of_eqv (RE.eqv []
         (e1 := .add (.const (mq S)) (.const (mq 1))) (e2 := .const (mq (S + 1))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring)))
+          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring)))
   have hmi := mul_inv (s + -ofR (R.ofQ 1)) ⟨k, hs.2.1⟩
   unfold EzE zetaE EMf
   refine R.le_of_eqv_of_le (norm_respects (zEapx_alg _ _ _ _ _ _ _ _)) ?_
@@ -88,7 +89,7 @@ theorem zE_happ (k' : Nat) {w : Cx} (hw : Box x0 y0 bw w) :
     (R.ofQ_le ?_))
   have hS : (2 * (S + 1)) * (k' + 1) ≤ 2 * (S + 1) * (k' + 1) + 1 := Nat.le_succ _
   refine Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le hS)
-  unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- The moduli of continuity of the approximants on `‖s‖ ≤ S`. -/
 def zE_Om (S N0 : Nat) (n k : Nat) : Nat := (EMf_totH S N0 n).ω 0 + ((EMf_totH S N0 n).B' + 1) * (k + 1)
@@ -129,7 +130,7 @@ theorem zE_holo {m : Nat} (hm : Q.Le (mq 4 * rho m) bw) :
     refine R.le_trans (R.le_of_eqv (R.eqv_symm e)) (R.le_trans c (R.le_of_eqv ?_))
     exact RE.eqv [] (e1 := .add (.const (invSucc 0)) (.const (mq BB)))
       (e2 := .const (mq (1 + BB))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den]; push_cast; iring
   have hFuc := uc_of_approx (D := DS (ctr x0 y0) m) (F := zEtot hbw hN hReg) (Fn := fun n => EMf N0 n) (zEk S k j)
     (fun k' w hw => zE_happ hbw hN hReg k' (hBox w hw)) (zE_Om S N0)
     (fun n k z w hz hw hzw => EMf_uc S N0 n k z w (hReg _ (hBox z hz)).1 (hReg _ (hBox w hw)).1 hzw)
@@ -141,7 +142,7 @@ theorem EzE_approx1 {N0 S k j : Nat} (hN : S + 2 ≤ N0 + 2) {s : Cx} (hs : ER S
   refine R.le_trans (EzE_approx hN hs (2 * (S + 1) * (k' + 1))) (R.ofQ_le ?_)
   have hS : (2 * (S + 1)) * (k' + 1) ≤ 2 * (S + 1) * (k' + 1) + 1 := Nat.le_succ _
   refine Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le hS)
-  unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem zetot_alg (x y f : Cx) : Eqv (x + -y) (x + -f + -(y + -f)) :=
   ⟨RE.eqv [(x).re, (x).im, (y).re, (y).im, (f).re, (f).im]
@@ -165,7 +166,7 @@ theorem zEtot_eqv {s : Cx} (hs : Box x0 y0 bw s) : Eqv (zEtot hbw hN hReg s) (Ez
   exact RE.eqv [] (e1 := .add (.const (invSucc k')) (.const (invSucc k')))
     (e2 := .add (.const 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k'))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv invSucc ofInt; simp only [add_num, add_den, mul_num, mul_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 end Box
 

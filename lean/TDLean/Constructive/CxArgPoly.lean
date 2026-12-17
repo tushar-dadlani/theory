@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxArgRatio
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -45,7 +46,7 @@ theorem lt_shift {q b r : Q} (h : Q.Lt q (b + r)) : Q.Le (q + -r) b :=
       fun v => by qringc))))
 
 theorem eK16 (K : Nat) : Q.Eqv (invSucc K) (mq 16 * invSucc (16 * K + 15)) := by
-  unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem not_16_14 (K : Nat) : ¬ Q.Le (invSucc K)
     ((mq 4 * invSucc (16 * K + 15) + invSucc (16 * K + 15)) + (mq 8 * invSucc (16 * K + 15) + invSucc (16 * K + 15))) := by
@@ -53,7 +54,7 @@ theorem not_16_14 (K : Nat) : ¬ Q.Le (invSucc K)
   have h1 : Q.Le (mq 16 * invSucc (16 * K + 15)) (mq 14 * invSucc (16 * K + 15)) :=
     Q.le_of_eqv_of_le (eK16 K) (Q.le_trans h (Q.le_of_eqv_of_le (show Q.Eqv (mq 14 * invSucc (16 * K + 15))
       ((mq 4 * invSucc (16 * K + 15) + invSucc (16 * K + 15)) + (mq 8 * invSucc (16 * K + 15) + invSucc (16 * K + 15))) by
-        unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring) (Q.le_refl _)))
+        unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; first | iring | (push_cast; iring)) (Q.le_refl _)))
   unfold Q.Le invSucc mq ofInt at h1; simp only [mul_num, mul_den] at h1; push_cast at h1; omega
 
 /-- The rotations `±1, ±i`. -/
@@ -153,7 +154,7 @@ theorem root_arg {y a b : Q} {z : Cx} {K M Bz : Nat} (hab : Q.Lt a b) (ha : Q.Le
   have u := root_rot (Q.le_of_lt hab) hd
   have hγe : ∀ x x', R.Eqv x x' → Eqv (hp y a b x + -z) (hp y a b x' + -z) := fun _ _ h =>
     add_respects (hp_resp y a b h) (eqv_refl _)
-  exact arg_half_im (hp_shift_deriv y a b z 0) hγe hd hBz (fun _ => one_le_mq1) (lip_uci (inv_path_lip hd))
+  exact arg_half_im (hp_shift_deriv y a b z fun _ => 0) hγe hd hBz (fun _ => one_le_mq1) (lip_uci (inv_path_lip hd))
     (fun x x' h => mul_respects (eqv_refl _) (inv_resp (hγe x x' h) _ _)) hab ha hb hM u.2.1
     (fun s _ _ => ⟨u.2.2 _, R.le_trans (norm_mul_le _ _) (R.le_trans (rmul_le2 u.2.1 (hBz _) (R.ofQ_le (ofInt_nonneg _))
       (norm_nonneg _)) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq 1)) (.const (mq Bz))) (e2 := .const (mq Bz))

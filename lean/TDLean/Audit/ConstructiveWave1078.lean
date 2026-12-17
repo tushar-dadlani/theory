@@ -46,7 +46,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jm_term_bd
 
-/-- info: 'TDLean.Constructive.Cx.jmCk' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.jmCk' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jmCk
 
@@ -74,7 +74,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jm_norm_mq
 
-/-- info: 'TDLean.Constructive.Cx.jmB' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.jmB' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jmB
 

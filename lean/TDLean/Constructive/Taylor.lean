@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.Complex
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -28,7 +29,7 @@ theorem R.sub_nonneg {a b : R} (h : R.Le a b) : R.Le (R.ofQ 0) (b + -a) :=
   R.le_of_eqv_of_le (RE.eqv [a] (e1 := .const 0) (e2 := .add (.var 0) (.neg (.var 0)))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
     (R.add_le_add h (R.le_refl _))
 
 /-- **Multiplying by a nonnegative real preserves `≤`.** -/
@@ -38,7 +39,7 @@ theorem R.mul_le_mul_nonneg {a b c : R} (hab : R.Le a b) (hc : R.Le (R.ofQ 0) c)
   refine R.le_of_eqv_of_le (RE.eqv [a, c] (e1 := .mul (.var 0) (.var 1))
     (e2 := .add (.mul (.var 0) (.var 1)) (.const 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
     (R.le_of_le_of_eqv (R.add_le_add (R.le_refl _) p) ?_)
   exact RE.eqv [a, b, c] (e1 := .add (.mul (.var 0) (.var 2))
       (.mul (.add (.var 1) (.neg (.var 0))) (.var 2)))
@@ -51,10 +52,10 @@ theorem Q.abs_sub_self_abs {a e : Q} (h : Q.Le 0 (a + e)) (he : Q.Le 0 e) :
       (Q.le_of_le_of_eqv (Q.le_add_of_nonneg_right (add_nonneg he he)) (Q.eqv_symm
         (Q.zero_add_eqv _)))
       (Q.le_of_le_of_eqv (add_nonneg h h) (by
-        unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring))
+        unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring))
     refine Q.le_trans (Q.le_of_eqv_of_le (Q.abs_respects (show Q.Eqv (a - 0) a by
       unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)) k)
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)) k)
       (Q.add_le_add (Q.le_refl a) (Q.le_add_of_nonneg_right (add_nonneg he he)))
   exact abs_sub_le_of (Q.le_trans h1 (Q.le_refl _))
     (Q.le_trans (le_abs_self a) (Q.le_add_of_nonneg_right
@@ -70,7 +71,7 @@ theorem R.abs_of_nonneg {d : R} (hd : R.Le (R.ofQ 0) d) : R.Eqv (R.abs d) d :=
     refine Q.le_trans (Q.abs_sub_self_abs h (add_nonneg (invSucc_nonneg m) (invSucc_nonneg m)))
       (Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le (S := 8) (p := m) (m := j) ?_))
     · unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; first | iring | (push_cast; iring)
     · omega
 
 theorem R.abs_mul_eqv (a b : R) : R.Eqv (R.abs (a * b)) (R.abs a * R.abs b) :=
@@ -99,7 +100,7 @@ theorem R.ofQ_mul_nonneg {c : Q} (hc : Q.Le 0 c) {d : R} (hd : R.Le (R.ofQ 0) d)
 theorem R.mvPt_ge {x y : R} (hxy : R.Le x y) (N i : Nat) : R.Le x (R.mvPt x y N i) :=
   R.le_of_eqv_of_le (RE.eqv [x] (e1 := .var 0) (e2 := .add (.var 0) (.const 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
     (R.add_le_add (R.le_refl x) (R.ofQ_mul_nonneg (ofInt_mul_invSucc_nonneg _ _)
       (R.sub_nonneg hxy)))
 
@@ -112,7 +113,7 @@ theorem R.abs_zero_of_self (a : R) : R.Eqv (R.abs (a + -a)) (R.ofQ 0) :=
     simp only [RE.ev]
     exact Q.eqv_trans (Q.abs_respects (show Q.Eqv (v 0 + -v 0) 0 by
       unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring))
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring))
       (by unfold Q.Eqv; decide)
 
 /-- **The telescoped comparison**: `|F(pᵢ) − F x| ≤ (G(pᵢ) − G x) + i · 2/(k+1) · |h|`. -/
@@ -137,7 +138,7 @@ theorem R.cmp_steps {F F' G G' : R → R} {M : Nat} {ωF ωG : Nat → Nat}
         (.mul (.const (invSucc k + invSucc k)) (.var 1)))) (e2 := .const 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, ofInt, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   | i + 1, hi => by
     have hp := R.mvPt_bound hx hy (N := mvN M (fun j => ωF j + ωG j) k) (i := i) (by omega)
     have hpx := R.mvPt_ge hxy (mvN M (fun j => ωF j + ωG j) k) i
@@ -176,7 +177,7 @@ theorem R.cmp_steps {F F' G G' : R → R} {M : Nat} {ωF ωG : Nat → Nat}
         (e2 := .add (.add (.var 0) (.neg (.var 2))) (.mul (.const (ofInt ((i + 1 : Nat) : Int)))
           (.mul (.const (invSucc k + invSucc k)) (.var 3)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
-          mul_den, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+          mul_den, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
     exact R.le_of_eqv_of_le (R.abs_respects eF) (R.le_trans (R.abs_add_le _ _)
       (R.le_trans (R.add_le_add DF (R.le_trans (R.abs_add_le _ _) (R.add_le_add hb P)))
         (R.le_of_le_of_eqv (R.add_le_add (R.le_refl _) (R.add_le_add hg (R.le_refl _))) col)))
@@ -212,7 +213,7 @@ theorem R.mean_value_cmp {F F' G G' : R → R} {M : Nat} {ωF ωG : Nat → Nat}
             (Q.eqv_refl _))))) ?_
         generalize Q.abs (v 1 + -v 0) = A
         unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
-          Int.natCast_mul]; push_cast; ring
+          Int.natCast_mul]; first | iring | (push_cast; iring)
     have e3 : R.Le (R.ofQ (invSucc k + invSucc k) * R.abs (y + -x))
         (R.ofQ (ofInt ((4 * M : Nat) : Int) * invSucc k)) :=
       R.le_trans (R.mul_le_mul_ofQ (add_nonneg (invSucc_nonneg _) (invSucc_nonneg _))
@@ -220,7 +221,7 @@ theorem R.mean_value_cmp {F F' G G' : R → R} {M : Nat} {ωF ωG : Nat → Nat}
           (e1 := .mul (.const (invSucc k + invSucc k)) (.const (mq (2 * M))))
           (e2 := .const (ofInt ((4 * M : Nat) : Int) * invSucc k)) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq,
-            ofInt, invSucc, Int.natCast_mul]; push_cast; ring))
+            ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)))
     exact R.le_of_eqv_of_le (R.eqv_symm eF) (R.le_trans S (R.le_of_eqv_of_le eG
       (R.add_le_add (R.le_refl _) e3)))
 
@@ -246,7 +247,7 @@ theorem R.HasDerivOnR.const (c : R) (M : Nat) (ω : Nat → Nat) :
     (.neg (.mul (.const 0) (.var 1)))) (e2 := .const 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring) k
+        show (0 : Q).den = 1 from rfl]; iring) k
 
 theorem R.abs_le_bound (c : R) : R.Le (R.abs c) (R.ofQ (mq (R.bound c))) := fun n =>
   Q.le_trans (R.bound_spec c n) (Q.le_add_of_nonneg_right
@@ -305,7 +306,7 @@ theorem R.tp_respects (x : R) (k : Nat) {u v : R} (h : R.Eqv u v) :
 theorem R.sub_self_eqv (x : R) : R.Eqv (x + -x) (R.ofQ 0) :=
   RE.eqv [x] (e1 := .add (.var 0) (.neg (.var 0))) (e2 := .const 0) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-      Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+      Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
 
 /-- `(x − x)^{k+1}/(k+1)! = 0`. -/
 theorem R.tp_self (x : R) (k : Nat) : R.Eqv (R.tp x (k + 1) x) (R.ofQ 0) :=
@@ -339,14 +340,14 @@ theorem R.tq_bound {u : R} {A : Nat} (hu : R.Le (R.abs u) (R.ofQ (mq A))) :
         (RE.eqv [] (e1 := .mul (.const (mq (A ^ k))) (.const (mq A)))
           (e2 := .const (mq (A ^ (k + 1)))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Nat.pow_succ,
-            Int.natCast_mul]; ring)))
+            Int.natCast_mul]; iring)))
 
 theorem R.abs_add_mq {a b : R} {A B : Nat} (ha : R.Le (R.abs a) (R.ofQ (mq A)))
     (hb : R.Le (R.abs b) (R.ofQ (mq B))) : R.Le (R.abs (a + b)) (R.ofQ (mq (A + B))) :=
   R.le_trans (R.abs_add_le _ _) (R.le_of_le_of_eqv (R.add_le_add ha hb) (RE.eqv []
     (e1 := .add (.const (mq A)) (.const (mq B))) (e2 := .const (mq (A + B))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, Int.natCast_mul]
-      push_cast; ring))
+      first | iring | (push_cast; iring)))
 
 theorem R.abs_neg_mq {a : R} {A : Nat} (ha : R.Le (R.abs a) (R.ofQ (mq A))) :
     R.Le (R.abs (-a)) (R.ofQ (mq A)) := R.le_of_eqv_of_le (R.abs_neg_eqv a) ha
@@ -363,7 +364,7 @@ theorem R.tp_hasDeriv {M : Nat} {x : R} (hx : R.Le (R.abs x) (R.ofQ (mq M))) :
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
           show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring) k⟩
+          show (0 : Q).den = 1 from rfl]; iring) k⟩
   | k + 1 => by
     obtain ⟨ω, hD⟩ := R.tp_hasDeriv hx k
     -- `L t = (t − x)/(k+2)` has derivative `1/(k+2)`
@@ -377,7 +378,7 @@ theorem R.tp_hasDeriv {M : Nat} {x : R} (hx : R.Le (R.abs x) (R.ofQ (mq M))) :
         (e2 := .const 0) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
             mul_num, mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-            show (0 : Q).den = 1 from rfl]; ring) j
+            show (0 : Q).den = 1 from rfl]; iring) j
     -- bounds, all by `B = (3M + 1)^(k+3)`
     have hA : ∀ t, R.Le (R.abs t) (R.ofQ (mq (2 * M))) →
         R.Le (R.abs (t + -x)) (R.ofQ (mq (3 * M + 1))) := fun t ht =>
@@ -411,7 +412,7 @@ theorem R.tp_hasDeriv {M : Nat} {x : R} (hx : R.Le (R.abs x) (R.ofQ (mq M))) :
         (.mul (.mul (.var 0) (.mul (.var 1) (.const (invSucc k)))) (.const (invSucc (k + 1)))))
       (e2 := .mul (.var 0) (.mul (.var 1) (.const (invSucc k)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-! ## The Taylor sum and its remainder -/
 
@@ -439,7 +440,7 @@ theorem R.trem_self (D : Nat → R → R) (x : R) : ∀ n, R.Eqv (R.trem D x n x
       (e2 := .const 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
   | n + 1 => by
     refine R.eqv_trans (R.add_respects (R.eqv_refl _) (R.neg_respects (R.add_respects
       (R.eqv_refl _) (R.mul_respects (R.eqv_refl _) (R.tp_self x n))))) ?_
@@ -449,7 +450,7 @@ theorem R.trem_self (D : Nat → R → R) (x : R) : ∀ n, R.Eqv (R.trem D x n x
       (e2 := .add (.var 0) (.neg (.var 1))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring
+        show (0 : Q).den = 1 from rfl]; iring
 
 /-- **The Taylor sum's derivative** is the Taylor sum of the shifted family. -/
 theorem R.tsum_hasDeriv {M : Nat} {x : R} (hx : R.Le (R.abs x) (R.ofQ (mq M))) :
@@ -482,7 +483,7 @@ theorem R.trem0_hasDeriv {M : Nat} {x : R} {D : Nat → R → R} {ω0 : Nat → 
     (R.HasDerivOnR.const (D 0 x * R.ofQ 1) M (fun _ => 0)))) fun t =>
     RE.eqv [D 1 t] (e1 := .add (.var 0) (.neg (.const 0))) (e2 := .var 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring⟩
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-! ## Taylor's theorem -/
 
@@ -493,7 +494,7 @@ theorem R.abs_le_of_cmp {F G : R → R} {x y : R} (h : R.Le (R.abs (F y + -F x))
     R.eqv_trans (R.add_respects (R.eqv_refl _) (R.neg_respects hb)) (RE.eqv [_]
       (e1 := .add (.var 0) (.neg (.const 0))) (e2 := .var 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
   exact R.le_of_eqv_of_le (R.abs_respects (R.eqv_symm (z hF))) (R.le_of_le_of_eqv h (z hG))
 
 theorem R.G_self (B : Q) (x : R) (n : Nat) : R.Eqv (R.ofQ B * R.tp x (n + 1) x) (R.ofQ 0) :=

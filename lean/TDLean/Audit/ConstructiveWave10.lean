@@ -43,7 +43,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.abs_add_le
 
-/-- info: 'TDLean.Constructive.R.add_le_add' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.R.add_le_add' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.add_le_add
 

@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.CxLiXiSer
 import TDLean.Constructive.CxLiInv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -31,9 +32,9 @@ theorem lc_pq_inv (p : Nat) : ∀ k, Q.Eqv (liPq (invSucc p) k * liPq (mq (p + 1
     have ih := lc_pq_inv p k
     show Q.Eqv (liPq (invSucc p) k * invSucc p * (liPq (mq (p + 1)) k * mq (p + 1))) 1
     refine Q.eqv_trans ?_ (Q.eqv_trans (Q.mul_respects ih (Q.eqv_refl (invSucc p * mq (p + 1)))) ?_)
-    · unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+    · unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
     · unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem lc_pq_mul (a b : Q) : ∀ k, Q.Eqv (liPq a k * liPq b k) (liPq (a * b) k)
   | 0 => by show Q.Eqv (1 * 1) 1; decide
@@ -41,7 +42,7 @@ theorem lc_pq_mul (a b : Q) : ∀ k, Q.Eqv (liPq a k * liPq b k) (liPq (a * b) k
     have ih := lc_pq_mul a b k
     show Q.Eqv (liPq a k * a * (liPq b k * b)) (liPq (a * b) k * (a * b))
     refine Q.eqv_trans ?_ (Q.mul_respects ih (Q.eqv_refl _))
-    unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 /-- **`uᵏ ≤ k!(p+1)^{−k} e^{(p+1)u}`** for `u ≥ 0`. -/
 theorem lc_pw_fact (p : Nat) {x : R} (hx : R.Le (R.ofQ 0) x) (k : Nat) :
@@ -118,7 +119,7 @@ theorem lc_xiL_bd (p k : Nat) : R.Le (R.abs (xiL k)) (R.ofQ (lcG p * liPq (lcB p
     generalize tm (mq 1) k = T; generalize liPq (invSucc 1) k = H
     generalize gvK (cxM hf) (p + 1) = a; generalize gvK (cxM (ofR (R.ofQ 0))) (p + 1) = b
     unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-    push_cast; ring
+    push_cast; iring
   · refine R.eqv_trans (R.mul_respects (R.ofQ_eqv (tm_fact k)) (R.mul_respects (R.eqv_refl _)
       (R.ofQ_eqv (lc_pq_mul _ _ k)))) ?_
     exact RE.eqv [] (e1 := .mul (.const 1) (.mul (.const (lcG p)) (.const (liPq (lcB p) k))))
@@ -150,7 +151,7 @@ theorem lc_xiA_bd (p : Nat) : ∀ i, R.Le (R.abs (xiA (i + 1))) (R.ofQ (lcA p * 
       simp only [RE.ev]; show Q.Eqv (lcG p * mq (2 * (p + 1))) (lcG p * mq (4 * (p + 1) * (p + 1)) * (1 * (invSucc p * invSucc 1)))
       generalize lcG p = G
       unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).den = 1 from rfl]; push_cast; iring
   | j + 1 => by
     show R.Le (R.abs ((xiL (j + 1) + xiL j) * R.ofQ (invSucc 1))) _
     have hb0 := lc_B_nonneg p
@@ -161,7 +162,7 @@ theorem lc_xiA_bd (p : Nat) : ∀ i, R.Le (R.abs (xiA (i + 1))) (R.ofQ (lcA p * 
       refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (lcG p * liPq (lcB p) (j + 1)))
         (e2 := .mul (.const (lcG p * liPq (lcB p) j)) (.const (lcB p))) fun v => by
           simp only [RE.ev]; show Q.Eqv (lcG p * (liPq (lcB p) j * lcB p)) _
-          unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring))
+          unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring))
         (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (Q.mul_nonneg hG hP)) (R.ofQ_le (q := 1) (by
           unfold Q.Le lcB invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
             show (1 : Q).den = 1 from rfl]; push_cast; omega)))
@@ -177,7 +178,7 @@ theorem lc_xiA_bd (p : Nat) : ∀ i, R.Le (R.abs (xiA (i + 1))) (R.ofQ (lcA p * 
     show Q.Eqv _ (lcG p * mq (4 * (p + 1) * (p + 1)) * (liPq (lcB p) j * (invSucc p * invSucc 1) * (invSucc p * invSucc 1)))
     generalize lcG p = G; generalize liPq (lcB p) j = P
     unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-! ## The binomial theorem -/
 
@@ -186,7 +187,7 @@ theorem lc_bin_cast (K j : Nat) :
   show R.Eqv (R.ofQ (mq (bin K j + bin K (j + 1)))) _
   refine RE.eqv [] (e1 := .const (mq (bin K j + bin K (j + 1)))) (e2 := .add (.const (mq (bin K j))) (.const (mq (bin K (j + 1)))))
     fun v => ?_
-  simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, Int.natCast_add]; push_cast; ring
+  simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, Int.natCast_add]; push_cast; iring
 
 /-- **The binomial theorem**: `Σ_{j ≤ K} C(K, j) xʲ = (1 + x)^K`. -/
 theorem lc_binom (x : R) : ∀ K, R.Eqv (liSum (fun j => R.ofQ (mq (bin K j)) * R.pw x j) (K + 1))
@@ -247,7 +248,7 @@ theorem lc_cPhi_bd (p k : Nat) :
   refine R.eqv_trans (RE.eqv [] (e1 := .mul (.const (mq (bin k j))) (.const (lcA p * (liPq (lcB p) j * lcB p))))
     (e2 := .mul (.const (lcA p * lcB p)) (.mul (.const (mq (bin k j))) (.const (liPq (lcB p) j)))) fun v => by
       simp only [RE.ev]; generalize lcA p = A; generalize lcB p = B; generalize liPq B j = P
-      unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring) ?_
+      unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring) ?_
   exact R.mul_respects (R.eqv_refl _) (R.mul_respects (R.eqv_refl _) (R.eqv_symm (li_pw_ofQ _ j)))
 
 end Cx

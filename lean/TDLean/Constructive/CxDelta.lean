@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyLam
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -78,7 +79,7 @@ theorem dlt_close {c : Cx} (hc : R.Le (norm c) (R.ofQ 1)) {Φ Ψ : Int → Cx} {
 theorem pow2_eqv (n : Nat) (e : R) : R.Eqv (R.ofQ (mq 2) * (R.ofQ (mq (2 ^ n)) * e)) (R.ofQ (mq (2 ^ (n + 1))) * e) := by
   rw [Nat.pow_succ]; generalize 2 ^ n = P
   exact RE.eqv [e] (e1 := .mul (.const (mq 2)) (.mul (.const (mq P)) (.var 0))) (e2 := .mul (.const (mq (P * 2))) (.var 0))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **`Δ′ⁿ` multiplies distances by at most `2ⁿ`.** -/
 theorem dltN_close {c : Cx} (hc : R.Le (norm c) (R.ofQ 1)) : ∀ (n : Nat) (Φ Ψ : Int → Cx) (e : R) (j0 : Int),
@@ -184,11 +185,11 @@ abbrev bJ (α h : Q) (j : Int) : Q := α + ofInt j * h
 
 theorem bJ_succ (α h : Q) (j : Int) : R.Eqv (R.ofQ (bJ α h (j + 1))) (R.ofQ (bJ α h j) + R.ofQ h) :=
   RE.eqv [] (e1 := .const (bJ α h (j + 1))) (e2 := .add (.const (bJ α h j)) (.const h)) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt]; push_cast; iring
 
 theorem bJ_pred (α h : Q) (j : Int) : R.Eqv (R.ofQ (bJ α h (j - 1))) (R.ofQ (bJ α h j) + -R.ofQ h) :=
   RE.eqv [] (e1 := .const (bJ α h (j - 1))) (e2 := .add (.const (bJ α h j)) (.neg (.const h))) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, ofInt]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, ofInt]; push_cast; iring
 
 /-- `cos(h/2)`. -/
 abbrev cHf (h : Q) : Cx := ofR (R.cos (R.ofQ (invSucc 1) * R.ofQ h))

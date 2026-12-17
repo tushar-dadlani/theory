@@ -27,6 +27,7 @@
 -/
 import TDLean.Constructive.CxC1Cls
 import TDLean.Millennium.BSDpZeroCx4
+import TDLean.Core.Ring
 
 namespace TDLean.Millennium.BSD.MCx
 
@@ -71,7 +72,7 @@ theorem kg_const (n C : Nat) (x : Q) :
   RE.eqv [] (e1 := .mul (.const (mq n)) (.mul (.const (mq n)) (.mul (.const (mq C)) (.const x))))
     (e2 := .const (mq (n * n * C) * x)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem kg_zero_add (i : Nat) : R.Le (R.ofQ (invSucc i)) (R.ofQ (0 + invSucc i)) :=
   R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc i)) (e2 := .const (0 + invSucc i)) fun v => by qringc)

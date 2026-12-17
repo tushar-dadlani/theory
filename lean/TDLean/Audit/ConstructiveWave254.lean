@@ -31,7 +31,7 @@ import TDLean.Constructive.CxMertensZero
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.q_L8
 
-/-- info: 'TDLean.Constructive.Cx.cJM' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.cJM' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cJM
 

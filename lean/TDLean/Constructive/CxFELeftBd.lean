@@ -12,6 +12,7 @@ import TDLean.Constructive.CxFELeft
 import TDLean.Constructive.CxGamRealLow
 import TDLean.Constructive.CxThetaDeriv
 import TDLean.Constructive.CxStripId
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -200,12 +201,12 @@ theorem E_left_core {jf Sf kf Sh BQ BA : Nat} {z : Cx} (hzE : Ew Sx jg Sg Ss ks 
     · exact RE.eqv [normSq E] (e1 := .var 0) (e2 := .mul (.const (mq ((K0 + 1) * (K0 + 1))))
         (.mul (.var 0) (.mul (.const (invSucc K0)) (.const (invSucc K0))))) fun v => by
           simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt invSucc
-          simp only [mul_num, mul_den]; push_cast; ring
+          simp only [mul_num, mul_den]; push_cast; iring
     · exact RE.eqv [] (e1 := .mul (.const (mq ((K0 + 1) * (K0 + 1)))) (.mul (.mul (.mul (.mul (.const (mq BQ))
         (.const (mq BQ))) (.mul (.const (mq BA)) (.const (mq BA)))) (.mul (.const (mq (2 * (15 + 1) + 3)))
         (.const (mq (2 * (15 + 1) + 3))))) (.mul (.const (mq GB)) (.const (mq GB)))))
         (e2 := .const (mq (BQ * BQ * (BA * BA) * (35 * 35) * (GB * GB) * ((K0 + 1) * (K0 + 1))))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   have h3 := R.le_trans (norm_sq_le_two E) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg 2)) h2)
     (R.le_of_eqv (lq_mul_eqv _ _)))
   have hGB' : GamB 1 2 = GB := hGB
@@ -218,7 +219,7 @@ theorem E_left_core {jf Sf kf Sh BQ BA : Nat} {z : Cx} (hzE : Ew Sx jg Sg Ss ks 
   refine R.le_of_sq_le_ge1 (norm_nonneg E) (R.ofQ_le (ofInt_le (Int.ofNat_le.mpr hX1))) (R.le_trans h3
     (R.le_trans (R.ofQ_le (ofInt_le (Int.ofNat_le.mpr ?_))) (R.le_of_eqv (R.eqv_symm (lq_mul_eqv _ _)))))
   have e : (2 * BQ * BA * 35 * GB * (K0 + 1)) * (2 * BQ * BA * 35 * GB * (K0 + 1)) =
-      4 * (BQ * BQ * (BA * BA) * (35 * 35) * (GB * GB) * ((K0 + 1) * (K0 + 1))) := by ring
+      4 * (BQ * BQ * (BA * BA) * (35 * 35) * (GB * GB) * ((K0 + 1) * (K0 + 1))) := by iring
   rw [e]; omega
 
 end FE

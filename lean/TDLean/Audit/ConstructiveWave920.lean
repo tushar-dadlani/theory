@@ -14,7 +14,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.hj
 
-/-- info: 'TDLean.Constructive.Cx.ePj' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ePj' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ePj
 
@@ -30,15 +30,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.eMj_in
 
-/-- info: 'TDLean.Constructive.Cx.eP1c' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.eP1c' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.eP1c
 
-/-- info: 'TDLean.Constructive.Cx.eP2c' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.eP2c' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.eP2c
 
-/-- info: 'TDLean.Constructive.Cx.eP3c' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.eP3c' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.eP3c
 

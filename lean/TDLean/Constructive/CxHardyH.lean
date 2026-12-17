@@ -8,6 +8,7 @@
 -/
 import TDLean.Constructive.CxThetaI
 import TDLean.Constructive.CxFubini
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -167,7 +168,7 @@ theorem psi_decay {u : Cx} (hu : sBox A y0 u) (hx : R.Le (R.ofQ 0) u.re) :
       unfold Q.Le mq ofInt; simp only [mul_num, mul_den]; push_cast
       have h := Int.mul_le_mul_of_nonneg_left (show (4 : Int) ≤ (B : Int) + 4 by omega) (show (0 : Int) ≤ (C0 : Int) + 1 by omega)
       simp only [Int.mul_one, Int.one_mul]
-      have e : 4 * ((C0 : Int) + 1) = ((C0 : Int) + 1) * 4 := by ring
+      have e : 4 * ((C0 : Int) + 1) = ((C0 : Int) + 1) * 4 := by iring
       rw [e]; exact h
 
 abbrev bHD (A C0 : Nat) : Nat := 1 + 2 * ((C0 + 1) * (bPs0 C0 + 4))
@@ -199,7 +200,7 @@ theorem HT_decay {u : Cx} (hu : sBox A y0 u) (hx : R.Le (R.ofQ 0) u.re) :
     (e1 := .add (.var 0) (.mul (.const (mq 2)) (.mul (.const (mq ((C0 + 1) * (bPs0 C0 + 4)))) (.var 0))))
     (e2 := .mul (.const (mq (bHD A C0))) (.var 0)) fun v => by
       simp only [RE.ev]; unfold bHD; generalize bPs0 C0 = B; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 end HDecay
 

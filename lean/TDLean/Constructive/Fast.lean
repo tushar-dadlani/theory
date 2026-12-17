@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.Tagged
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,10 +41,10 @@ theorem Q.norm_eqv (q : Q) : Q.Eqv (Q.norm q) q := by
   unfold Q.Eqv
   change q.num / (q.g : Int) * (q.den : Int) = q.num * ((q.den / q.g : Nat) : Int)
   rw [h2]
-  conv_rhs => rw [h1]
+  conv => rhs; rw [h1]
   generalize q.num / (q.g : Int) = A
   generalize ((q.den / q.g : Nat) : Int) = B
-  ring
+  iring
 
 /-! ## Fast Taylor polynomials -/
 

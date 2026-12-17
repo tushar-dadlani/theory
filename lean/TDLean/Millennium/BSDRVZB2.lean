@@ -228,7 +228,7 @@ open TDLean.Millennium.BSD.RVZ in
 #print axioms jl_qabs
 
 open TDLean.Millennium.BSD.RVZ in
-/-- info: 'TDLean.Millennium.BSD.RVZ.jlPt' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Millennium.BSD.RVZ.jlPt' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms jlPt
 

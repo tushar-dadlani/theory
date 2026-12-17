@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWindLin
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -115,7 +116,7 @@ theorem pw32_pos (n K : Nat) : 1 ≤ pw32 n K := by
   unfold pw32; have : 0 < 32 ^ n * (K + 1) := Nat.mul_pos (Nat.pow_pos (by decide)) (Nat.succ_pos K)
   omega
 theorem pw32_zero (K : Nat) : pw32 0 K = K + 1 := by simp [pw32]
-theorem pw32_succ (n K : Nat) : pw32 (n + 1) K = 32 * pw32 n K := by unfold pw32; rw [Nat.pow_succ]; ring
+theorem pw32_succ (n K : Nat) : pw32 (n + 1) K = 32 * pw32 n K := by unfold pw32; rw [Nat.pow_succ]; iring
 theorem pw32_ge (n K : Nat) : K + 1 ≤ pw32 n K := by
   unfold pw32; have : 0 < 32 ^ n := Nat.pow_pos (by decide)
   exact Nat.le_mul_of_pos_left (K + 1) this
@@ -146,7 +147,7 @@ theorem hin_sq (x0 y0 : Q) (n K : Nat) :
     rw [Lv_succ, pw32_succ]
     have e : 4 * pw32 n K - 1 + 1 = 4 * pw32 n K := by have := pw32_pos n K; omega
     rw [e]
-    unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)))
+    unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring)))
 
 /-! ## The iteration -/
 

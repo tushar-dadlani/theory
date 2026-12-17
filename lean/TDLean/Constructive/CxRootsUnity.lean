@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLogPoly
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -107,14 +108,14 @@ abbrev ωm (m : Nat) : Cx := ee (R.ofQ (hpw2 m))
 
 theorem ωm_sq (m : Nat) : Eqv (pow (ωm (m + 1)) 2) (ωm m) :=
   eqv_trans (ru_sq _) (eqv_trans (ee_add _ _) (ee_respects (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by
-    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, hpw2, qpw, invSucc]; push_cast; ring)))))
+    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, hpw2, qpw, invSucc]; first | iring | (push_cast; iring))))))
 
 theorem ωm_one : Eqv (ωm 1) (-ofR (R.ofQ 1)) := by
   have h : R.Eqv (R.ofQ 2 * R.pi * R.ofQ (hpw2 1)) R.pi :=
     RE.eqv [R.pi] (e1 := .mul (.mul (.const 2) (.var 0)) (.const (hpw2 1))) (e2 := .var 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, hpw2, qpw, invSucc,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   refine eqv_trans (ee_trig _) ⟨R.eqv_trans (R.cos_respects h) R.cos_pi, R.eqv_trans (R.sin_respects h)
     (R.eqv_trans R.sin_pi (RE.eqv [] (e1 := .const 0) (e2 := .neg (.const 0)) fun v => by
       first | qr2 | qrh2 | qringc))⟩
@@ -173,7 +174,7 @@ theorem esum_cones : ∀ M, Eqv (esum (fun _ => ofR (R.ofQ 1)) M) (ofR (R.ofQ (m
       R.eqv_refl _⟩
   | M + 1 => eqv_trans (add_respects (esum_cones M) (eqv_refl _))
       ⟨R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)),
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))),
        RE.eqv [] (e1 := .add (.const 0) (.const 0)) (e2 := .const 0) fun v => by first | qr2 | qrh2 | qringc⟩
 
 theorem pow_one_base : ∀ n, Eqv (pow (ofR (R.ofQ 1)) n) (ofR (R.ofQ 1))

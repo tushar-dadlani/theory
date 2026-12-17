@@ -28,6 +28,7 @@
 -/
 import TDLean.Constructive.CxLineFn
 import TDLean.Constructive.CxSignVar
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -261,7 +262,7 @@ theorem q_sub_nonpos {a b : Q} (h : Q.Le a b) : Q.Le (a + -b) 0 := by
 
 theorem q_add_of_le_sub {c c' d : Q} (h : Q.Le d (c' + -c)) : Q.Le (c + d) c' :=
   Q.le_trans (Q.add_le_add (Q.le_refl c) h) (Q.le_of_eqv (by
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
 
 /-- `|c′ − c| ≤ e` for rationals `c ≤ c′` with `c′ − c ≤ e`. -/
 theorem lv_close {c c' e : Q} (h : Q.Le c c') (hle : Q.Le (c' + -c) e) (he : Q.Le 0 e) :

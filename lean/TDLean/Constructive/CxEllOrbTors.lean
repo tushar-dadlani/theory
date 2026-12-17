@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEllApart4
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -34,19 +35,19 @@ theorem a4_strip_l {c b : Int} {N : Nat} (hX : 1 ≤ c + b * ((N : Int) + 1)) :
     Q.Le (invSucc N) (apq c N + ofInt b) := by
   show (1 : Int) * (((N + 1) * 1 : Nat) : Int) ≤ (c * ((1 : Nat) : Int) + b * ((N + 1 : Nat) : Int)) * ((N + 1 : Nat) : Int)
   have e : (c * ((1 : Nat) : Int) + b * ((N + 1 : Nat) : Int)) * ((N + 1 : Nat) : Int) - (1 : Int) * (((N + 1) * 1 : Nat) : Int)
-      = (c + b * ((N : Int) + 1) - 1) * ((N : Int) + 1) := by push_cast; ring
+      = (c + b * ((N : Int) + 1) - 1) * ((N : Int) + 1) := by push_cast; iring
   exact Int.sub_nonneg.mp (by rw [e]; exact Int.mul_nonneg (by omega) (by omega))
 
 theorem a4_strip_r {c b : Int} {N : Nat} (hX : c + b * ((N : Int) + 1) ≤ -1) :
     Q.Le (apq c N + ofInt b) (-invSucc N) := by
   show (c * ((1 : Nat) : Int) + b * ((N + 1 : Nat) : Int)) * ((N + 1 : Nat) : Int) ≤ (-1 : Int) * (((N + 1) * 1 : Nat) : Int)
   have e : (-1 : Int) * (((N + 1) * 1 : Nat) : Int) - (c * ((1 : Nat) : Int) + b * ((N + 1 : Nat) : Int)) * ((N + 1 : Nat) : Int)
-      = (-1 - (c + b * ((N : Int) + 1))) * ((N : Int) + 1) := by push_cast; ring
+      = (-1 - (c + b * ((N : Int) + 1))) * ((N : Int) + 1) := by push_cast; iring
   exact Int.sub_nonneg.mp (by rw [e]; exact Int.mul_nonneg (by omega) (by omega))
 
 theorem a4_odd_ne {c b : Int} {M : Nat} (hc : c % 2 = 1) (h : ¬ 1 ≤ c + b * (2 * (M : Int))) :
     c + b * (2 * (M : Int)) ≤ -1 := by
-  have e : b * (2 * (M : Int)) = 2 * (b * (M : Int)) := by ring
+  have e : b * (2 * (M : Int)) = 2 * (b * (M : Int)) := by iring
   rw [e] at h ⊢
   generalize b * (M : Int) = Y at h ⊢
   omega
@@ -61,7 +62,7 @@ theorem a4_la {z : Cx} (c : Int) (N M : Nat) (hN : (N : Int) + 1 = 2 * (M : Int)
     (e : R.Eqv z.im (R.ofQ (apq c N))) : LA N z :=
   la_strip (a4_strip c N M hN hc) (R.le_of_eqv (R.eqv_symm e)) (R.le_of_eqv e)
 
-theorem a4_hN (P : Nat) : ((8 * P + 3 : Nat) : Int) + 1 = 2 * ((4 * P + 2 : Nat) : Int) := by push_cast; ring
+theorem a4_hN (P : Nat) : ((8 * P + 3 : Nat) : Int) + 1 = 2 * ((4 * P + 2 : Nat) : Int) := by push_cast; iring
 
 /-! ## The four lattice rates -/
 

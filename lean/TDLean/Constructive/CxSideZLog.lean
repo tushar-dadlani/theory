@@ -21,6 +21,7 @@
 import TDLean.Constructive.CxScale
 import TDLean.Constructive.CxZetaLogJ
 import TDLean.Constructive.CxZSideInst
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -42,14 +43,14 @@ theorem R.ucOn_double {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f 
   have h2 : ∀ z : R, R.Le (R.abs z) (R.ofQ (mq M)) → R.Le (R.abs (R.ofQ (qr 2 0) * z)) (R.ofQ (mq (2 * M))) := fun z hz =>
     R.le_trans (R.le_of_eqv (abs_qr2_mul z)) (R.le_trans (R.mul_le_mul_left' qr2_nonneg hz)
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (qr 2 0)) (.const (mq M))) (e2 := .const (mq (2 * M)))
-        fun v => by simp only [RE.ev]; unfold Q.Eqv qr mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring)))
+        fun v => by simp only [RE.ev]; unfold Q.Eqv qr mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring)))
   refine hf k _ _ (h2 x hx) (h2 y hy) ?_
   refine R.le_trans (R.le_of_eqv (R.eqv_trans (R.abs_respects (RE.eqv [x, y]
     (e1 := .add (.mul (.const (qr 2 0)) (.var 0)) (.neg (.mul (.const (qr 2 0)) (.var 1))))
     (e2 := .mul (.const (qr 2 0)) (.add (.var 0) (.neg (.var 1)))) fun v => by qringc)) (abs_qr2_mul _)))
     (R.le_trans (R.mul_le_mul_left' qr2_nonneg hxy) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (qr 2 0)) (.const (invSucc (2 * ω k + 1)))) (e2 := .const (invSucc (ω k)))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv qr mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring)))
+      fun v => by simp only [RE.ev]; unfold Q.Eqv qr mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring)))
 
 /-- **`∫ₐᵇ f(2t) dt = ½ ∫_{2a}^{2b} f`.** -/
 theorem R.integral_double {f : R → R} {M M' : Nat} {ω ω' ω2 : Nat → Nat} (hf : R.UCOn f M ω)
@@ -63,7 +64,7 @@ theorem R.integral_double {f : R → R} {M M' : Nat} {ω ω' ω2 : Nat → Nat} 
   have he := R.integral_endpoints hf hf2 hfe ea eb ha' hb' ha2 hb2
   generalize R.integral hg ha hb = I at hs ⊢
   refine R.eqv_trans (RE.eqv [I] (e1 := .var 0) (e2 := .mul (.const (invSucc 1)) (.mul (.const (qr 2 0)) (.var 0)))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv qr mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring) ?_
+    fun v => by simp only [RE.ev]; unfold Q.Eqv qr mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring) ?_
   exact R.mul_respects (R.eqv_refl _) (R.eqv_trans hs he)
 
 /-- `side_zlow_bd` at a chosen line `iy` with the `|ζ|` lower bound `hl` supplied, constants explicit (W685); since W735
@@ -211,7 +212,7 @@ theorem qabs_double {a : Q} {M : Nat} (h : Q.Le (Q.abs a) (mq M)) : Q.Le (Q.abs 
   refine R.le_trans (R.le_of_eqv (abs_qr2_mul _)) (R.le_trans (R.mul_le_mul_left' qr2_nonneg
     (R.le_trans (R.le_of_eqv (R.abs_ofQ_eqv a)) (R.ofQ_le h))) (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .mul (.const (qr 2 0)) (.const (mq M))) (e2 := .const (mq (2 * M)))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv qr mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    fun v => by simp only [RE.ev]; unfold Q.Eqv qr mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem s17_eqv : Q.Eqv (qr 2 0 * qr 17 19) s17 := by unfold Q.Eqv qr mq ofInt invSucc s17; decide
 

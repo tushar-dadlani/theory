@@ -16,6 +16,7 @@
 import TDLean.Constructive.CxPWLClass
 import TDLean.Constructive.CxSpecFT
 import TDLean.Constructive.CxRectCIF
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -77,10 +78,10 @@ theorem pu_lb {l b : Q} (h : Q.Le (Q.abs l) b) : Q.Le 0 (b + l) ∧ Q.Le 0 (b + 
   constructor
   · have := Q.add_le_add a2 (Q.le_refl l)
     exact Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring)) this
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring)) this
   · have := Q.add_le_add a1 (Q.le_refl (-l))
     exact Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring)) this
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring)) this
 
 theorem pu_Xs_bd (b : Q) {z : Cx} (hy : R.Le (R.ofQ 0) z.im) : ∀ L : List (Q × Q), (∀ q, q ∈ L → Q.Le (Q.abs q.1) b) →
     R.Le (norm (spXs L z * exp (spFr b * z))) (R.ofQ (mq (puXB L)))
@@ -151,7 +152,7 @@ theorem pu_H0_bd (S : Spec) {u : R} {n : Nat} (hn : R.Le (R.ofQ (mq n)) (R.abs u
   have hq : Q.Le (mq (n + 1)) (1 + mq n * mq n) :=
     Q.le_trans (mq_le_of (Nat.add_le_add_right (Nat.le_mul_self n) 1)) (Q.le_of_eqv (by
       unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).den = 1 from rfl]; push_cast; iring))
   have h1 : R.Le (R.ofQ (mq (n + 1))) (R.ofQ 1 + u * u) :=
     R.le_trans (R.le_trans (R.ofQ_le hq) (R.le_of_eqv (R.eqv_symm R.ofQ_add))) (R.add_le_add (R.le_refl _) hx2)
   have hP0 : R.Le (R.ofQ 0) (R.ofQ (mq (n + 1))) := R.ofQ_le (ofInt_nonneg _)
@@ -191,16 +192,16 @@ theorem pu_locG (S : Spec) (b y0 : Q) {Yb : Nat} (hy : R.Le (R.abs (R.ofQ y0)) (
     LocUC (fun u => puG S b ⟨u, R.ofQ y0⟩) (fun A k => (puGEnt S b).ωu (A + Yb) k) := by
   intro A k x y hx hy' hxy
   have bx : Ball (A + Yb) ⟨x, R.ofQ y0⟩ := R.le_trans (R.add_le_add hx hy) (R.le_of_eqv (R.eqv_trans R.ofQ_add
-    (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))))
+    (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))))
   have byy : Ball (A + Yb) ⟨y, R.ofQ y0⟩ := R.le_trans (R.add_le_add hy' hy) (R.le_of_eqv (R.eqv_trans R.ofQ_add
-    (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))))
+    (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))))
   refine (puGEnt S b).uc (A + Yb) k _ _ bx byy (R.le_trans ?_ hxy)
   show R.Le (R.abs (x + -y) + R.abs (R.ofQ y0 + -R.ofQ y0)) _
   refine R.le_of_eqv (R.eqv_trans (R.add_respects (R.eqv_refl _) (R.eqv_trans (R.abs_respects (RE.eqv []
     (e1 := .add (.const y0) (.neg (.const y0))) (e2 := .const 0) fun v => by qrc)) (R.abs_ofQ_eqv 0))) ?_)
   exact RE.eqv [R.abs (x + -y)] (e1 := .add (.var 0) (.const (Q.abs 0))) (e2 := .var 0) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, show (Q.abs 0).num = 0 from rfl,
-      show (Q.abs 0).den = 1 from rfl]; push_cast; ring
+      show (Q.abs 0).den = 1 from rfl]; push_cast; iring
 
 /-- The kernel along a horizontal line is locally uniformly continuous. -/
 theorem pu_lock (px py y0 : Q) (E : Nat) {C : Nat} (hC1 : Q.Le (Q.abs px) (mq C))
@@ -210,7 +211,7 @@ theorem pu_lock (px py y0 : Q) (E : Nat) {C : Nat} (hC1 : Q.Le (Q.abs px) (mq C)
   have pb : ∀ u : R, R.Le (R.abs u) (R.ofQ (mq A)) → PBox px py (A + C) ⟨u, R.ofQ y0⟩ := fun u hu =>
     ⟨R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add hu (R.le_trans (R.le_of_eqv (R.abs_neg_eqv _))
       (R.le_trans (R.le_of_eqv (R.abs_ofQ_eqv px)) (R.ofQ_le hC1)))) (R.le_of_eqv (R.eqv_trans R.ofQ_add
-      (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))))),
+      (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))))),
      R.le_trans hC2 (R.ofQ_le (mq_le_of (Nat.le_add_left _ _)))⟩
   refine kern_ucs px py (E + 1) (A + C) k _ _ (pb x hx) (pb y hy) (R.le_trans ?_ hxy)
   show R.Le (R.abs (x + -y) + R.abs (R.ofQ y0 + -R.ofQ y0)) _
@@ -218,7 +219,7 @@ theorem pu_lock (px py y0 : Q) (E : Nat) {C : Nat} (hC1 : Q.Le (Q.abs px) (mq C)
     (e1 := .add (.const y0) (.neg (.const y0))) (e2 := .const 0) fun v => by qrc)) (R.abs_ofQ_eqv 0))) ?_)
   exact RE.eqv [R.abs (x + -y)] (e1 := .add (.var 0) (.const (Q.abs 0))) (e2 := .var 0) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, show (Q.abs 0).num = 0 from rfl,
-      show (Q.abs 0).den = 1 from rfl]; push_cast; ring
+      show (Q.abs 0).den = 1 from rfl]; push_cast; iring
 
 
 /-- Where the kernel is bounded: the closed upper half-plane points with `|Re z| ≥ 1`, `Im z ≥ 1` or `Im z ≤ 0`. -/
@@ -249,7 +250,7 @@ theorem pu_L0_pt (n : Nat) (u : R) (hu : R.Le (R.ofQ (mq n)) (R.abs u)) :
   refine R.le_trans (qbd_mul (Q.mul_nonneg (Q.mul_nonneg (ofInt_nonneg _) (Q.mul_nonneg (invSucc_nonneg n)
     (invSucc_nonneg n))) (ofInt_nonneg _)) hG hK) (R.le_of_eqv (R.ofQ_eqv ?_))
   generalize invSucc n = i; generalize S.CH = c
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 include hb hPF in
 theorem pu_L0_dec : TDecay (fun u => puF S b px py E ⟨u, R.ofQ 0⟩) (S.CH * 2 * (2 * (E + 1))) :=
@@ -261,7 +262,7 @@ theorem pu_G0_bd (u : R) : R.Le (norm (puG S b ⟨u, R.ofQ 0⟩)) (R.ofQ (mq (S.
     (pu_H0_bd S (n := 0) (R.le_trans (R.ofQ_le (ofInt_nonneg 0)) (R.abs_nonneg u))) (pu_paE_le hb (z := ⟨u, R.ofQ 0⟩) (R.le_refl _))
   refine R.le_trans hG (R.le_of_eqv (R.ofQ_eqv ?_))
   generalize S.CH = c
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 include hb hPF in
 /-- Line data on the real line. -/
@@ -307,7 +308,7 @@ theorem pu_q4 (i : Q) (h0 : Q.Le 0 i) (h1 : Q.Le i 1) (c : Q) (hc : Q.Le 0 c) :
     Q.Le (c * (mq 4 * i * (mq 4 * i) * (mq 4 * i) * (mq 4 * i))) (c * mq 256 * (i * i)) := by
   have hii : Q.Le (i * i) 1 := Q.le_trans (Q.mul_le_mul_left' h0 h1) (Q.le_trans (Q.le_of_eqv (qmul1 i)) h1)
   have e : Q.Eqv (c * (mq 4 * i * (mq 4 * i) * (mq 4 * i) * (mq 4 * i))) (c * mq 256 * (i * i) * (i * i)) := by
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   refine Q.le_trans (Q.le_of_eqv e) (Q.le_trans (Q.mul_le_mul_left' (Q.mul_nonneg (Q.mul_nonneg hc (ofInt_nonneg _))
     (Q.mul_nonneg h0 h0)) hii) (Q.le_of_eqv (qmul1 _)))
 
@@ -327,7 +328,7 @@ theorem pu_Y_pt (Y' : Nat) (n : Nat) (u : R) (hu : R.Le (R.ofQ (mq n)) (R.abs u)
   have e2 : Q.Eqv ((mq (puK0 S.L) * mq 256 * (invSucc n * invSucc n)) * mq (2 * (E + 1)))
       (mq (puK0 S.L * 256 * (2 * (E + 1))) * (invSucc n * invSucc n)) := by
     generalize invSucc n = i; generalize puK0 S.L = c
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   exact Q.le_trans (Q.le_of_eqv e1) (Q.le_trans (Q.mul_le_mul (Q.mul_nonneg (ofInt_nonneg _) (Q.mul_nonneg (Q.mul_nonneg (Q.mul_nonneg h0' h0') h0') h0')) q (ofInt_nonneg _) (Q.le_refl _)) (Q.le_of_eqv e2))
 
 include hb hfr hPF in
@@ -347,7 +348,7 @@ theorem pu_GY_bd (Y' : Nat) (u : R) : R.Le (norm (puG S b ⟨u, R.ofQ (mq (Y' + 
   have h0 : Q.Le 0 (mq (2 * (1 + 1)) * invSucc 0) := Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)
   refine R.le_trans (pu_far_mix S hb hfr (pu_Y_im Y' u) (kmul_far (pu_Y_far Y' u)) h0 h0 hK hK) (R.le_of_eqv (R.ofQ_eqv ?_))
   generalize puK0 S.L = c
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem pu_absY (Y' : Nat) : R.Le (R.abs (R.ofQ (mq (Y' + 1)))) (R.ofQ (mq (Y' + 1))) := R.abs_ofQ_le (mq_abs_le _)
 
@@ -366,10 +367,10 @@ def pu_Y_loc (Y' : Nat) : (ω : Nat → Nat → Nat) ×' LocUC (fun u => puF S b
 theorem pu_q_mix (i y : Q) (hi0 : Q.Le 0 i) (hy0 : Q.Le 0 y) (hy1 : Q.Le y 1) (c e : Q) (hc : Q.Le 0 c) (he : Q.Le 0 e) :
     Q.Le (c * (mq 4 * i * (mq 4 * i) * (mq 4 * y) * (mq 4 * y)) * e) (c * mq 256 * e * y * (i * i)) := by
   have e1 : Q.Eqv (c * (mq 4 * i * (mq 4 * i) * (mq 4 * y) * (mq 4 * y)) * e) (c * mq 256 * e * (i * i) * y * y) := by
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   have e2 : Q.Eqv (c * mq 256 * e * (i * i) * y * 1) (c * mq 256 * e * y * (i * i)) := by
     unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; push_cast; iring
   exact Q.le_trans (Q.le_of_eqv e1) (Q.le_trans (Q.mul_le_mul_left' (Q.mul_nonneg (Q.mul_nonneg (Q.mul_nonneg
     (Q.mul_nonneg hc (ofInt_nonneg _)) he) (Q.mul_nonneg hi0 hi0)) hy0) hy1) (Q.le_of_eqv e2))
 
@@ -390,7 +391,7 @@ theorem pu_Y_tail (Y' : Nat) (i : Nat) (u : R) (hu : R.Le (R.ofQ (mq (0 + 1 + i)
   refine R.eqv_trans ?_ (R.mul_respects (R.eqv_refl _) (R.eqv_symm (r2_eqv i)))
   refine R.eqv_trans (R.ofQ_eqv ?_) (ofQ_mul2 _ _)
   generalize invSucc i = a; generalize invSucc Y' = y; unfold puCY; generalize puK0 S.L = c
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 include hb hfr hPF in
 theorem pu_Y_mid (Y' : Nat) (u : R) :
@@ -406,7 +407,7 @@ theorem pu_Y_mid (Y' : Nat) (u : R) :
   have e : Q.Eqv (mq (puK0 S.L) * mq 256 * mq (2 * (E + 1)) * invSucc Y' * 1) (mq (puCY S E) * invSucc Y') := by
     unfold puCY; generalize invSucc Y' = y; generalize puK0 S.L = c
     unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; push_cast; iring
   exact Q.le_trans (Q.mul_le_mul_left' (Q.mul_nonneg (Q.mul_nonneg (Q.mul_nonneg (ofInt_nonneg _) (ofInt_nonneg _))
     (ofInt_nonneg _)) hy) hyy) (Q.le_of_eqv e)
 
@@ -418,7 +419,7 @@ theorem pu_sum_eqv (c : Q) : R.Eqv ((R.ofQ (mq 2) * R.ofQ c) * R.ofQ (mq (0 + 2)
       (.add (.mul (.const c) (.const (mq (1 + 1)))) (.mul (.const c) (.const (mq (1 + 1))))))
     (e2 := .const (mq 12 * c)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 include hb hfr hPF in
 /-- **The top line is small**: `‖∫ G(x + iY)/(x + iY − ζ) dx‖ ≤ 12C/(Y'+1)`. -/
@@ -468,7 +469,7 @@ theorem pu_vside (Y : Q) (hY : Q.Le 0 Y) (N : Nat) {x : Q} (hx : Q.Le (mq (N + 1
       (Q.mul_nonneg (invSucc_nonneg N) (invSucc_nonneg N))) (Q.mul_le_mul_left' (Q.mul_nonneg (ofInt_nonneg _) (ofInt_nonneg _)) hii)
       (ofInt_nonneg _) (Q.le_refl _)) (Q.le_of_eqv ?_))
   unfold puCY; generalize invSucc N = i; generalize puK0 S.L = c
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 end Shift
 
@@ -564,7 +565,7 @@ theorem pw_main (S : Spec) {b : Q} (hb : Q.Le 0 b) (hfr : ∀ q, q ∈ S.L → Q
     (e2 := .add (.const 0) (.const (ofInt ((12 * puCY S E : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; generalize puCY S E = c; unfold Q.Eqv mq ofInt
       simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 
 /-! ## The two cases -/

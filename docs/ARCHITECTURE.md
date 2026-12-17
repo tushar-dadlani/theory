@@ -95,6 +95,34 @@ through one line, `import Mathlib.Tactic.Ring` in `Constructive/Rat.lean`, and t
 `Factor` modules. Lean core's `grind` cannot replace `ring` here: its proofs use
 `Classical.choice` even for `1 = 1`.
 
+Phase 1, first step (2026-12-14): `lean/TDLean/Core/Ring.lean` provides `iring` and
+`ilinear_combination`, a reflective ring normaliser on `Int` and `Nat` with no Mathlib, whose
+proofs use `propext` only (guards in `TDLean/Audit/CoreRing.lean`). `Constructive/Rat.lean` and
+`Constructive/CxMulLoc.lean` no longer import Mathlib, and 348 guards downstream of `Rat` lose
+`Quot.sound`. This exposed the real dependency: reading the `.olean` files shows that 1,370 of the
+3,119 `Constructive` modules use Mathlib declarations themselves. Of these, 1,294 use only
+`ring`, `norm_num` numerals and `push_cast`'s `Nat.cast_*` lemmas, 13 also use
+`linear_combination`, and 63 use other Mathlib lemmas. The second rung, `Constructive/Real.lean`,
+is one of them, so it now imports `Mathlib.Tactic.Ring` itself, and the count moves only to
+1,374 of 4,513. `EllGoodModel` and `EllMulAlg` state their results over Mathlib's `CommRing`
+(and `RingHom`), so they cannot drop Mathlib without changing their statements.
+
+Phase 1, second step (2026-12-14): `ring`, `push_cast; ring` and `ring_nf` are replaced by
+`iring` and `iring_nf` (also in `Core/Ring.lean`) across `Constructive`, with statements unchanged.
+The reach of this is bounded by the imports: `Factor.Primes`, `Factor.Graph`,
+`Factor.Evaluation` and `Factor.Mobius` (through `NumberTheory.Symbols`) import Mathlib directly
+and sit under 2,818 `Constructive` modules, so at most about 300 can be Mathlib-free until those
+four are. 282 `Constructive` modules are now Mathlib-free (`check_core.py`: 1,655 of 4,515 core
+modules). Another 13 have converted proofs but still see Mathlib through `Constructive/CxPolyLow`,
+which keeps `import Mathlib.Tactic.Ring` because `Factor.Flow` uses Mathlib's `ring` through it.
+About 630 more have converted proofs but keep their Mathlib imports, ready for when the `Factor`
+gateways are cut. `CxQuarterConst` and `CxDHConst` stay on Mathlib's `ring` (their conversion did not
+build), and so do the 38 modules whose converted proofs did not elaborate. 66 more keep Mathlib's `ring` inside local proof macros (they still see Mathlib through the `Factor`
+gateways). Without Mathlib, `x ^ n` on `Nat` elaborates to core's
+`instPowNat` rather than `Monoid.npow`, so 140 statements have a different (defeq) elaborated
+type. Everything downstream (9,866 build jobs) was rebuilt against them; 108 further guards were
+rewritten, each losing an axiom (94 `Quot.sound`, 14 `propext`), none gaining one.
+
 ## Phases
 
 | Phase | What | Moves files? |

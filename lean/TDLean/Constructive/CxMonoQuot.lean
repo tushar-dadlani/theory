@@ -29,6 +29,7 @@ import TDLean.Constructive.CxPLThree
 import TDLean.Constructive.CxXiGrowRH
 import TDLean.Constructive.CxXiFarMono
 import TDLean.Constructive.CxMonoSDef
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -63,7 +64,7 @@ theorem rm_strip {γ X : Q} (hγ : Q.Lt 0 γ) (hX : Q.Le (mq 4 + γ) X) :
       (Q.mul_one_eqv γ)
   have lt4 : Q.Lt (invSucc 3) (mq 4) := by unfold Q.Lt; decide
   have e1 : Q.Eqv (invSucc γ.den * invSucc 1) (invSucc (2 * γ.den + 1)) := by
-    unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
   have h5 : Q.Le (invSucc (2 * γ.den + 1)) (γ * invSucc 1) :=
     Q.le_of_eqv_of_le e1
       (Q.mul_le_mul (invSucc_nonneg _) (mod_den_le hγ) (invSucc_nonneg 1) (Q.le_refl _))
@@ -76,7 +77,7 @@ theorem rm_strip {γ X : Q} (hγ : Q.Lt 0 γ) (hX : Q.Le (mq 4 + γ) X) :
       XN := le_bound_mq (R.ofQ X)
       sym := by
         unfold Q.Eqv invSucc
-        simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+        simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
       far := hX }
 
 /-! ## The clamped point -/

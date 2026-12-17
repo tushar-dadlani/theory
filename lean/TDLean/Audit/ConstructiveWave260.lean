@@ -31,19 +31,19 @@ import TDLean.Constructive.CxExactIVT
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.quarter_pos
 
-/-- info: 'TDLean.Constructive.Cx.e_left' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.e_left' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.e_left
 
-/-- info: 'TDLean.Constructive.Cx.e_right' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.e_right' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.e_right
 
-/-- info: 'TDLean.Constructive.Cx.e_len_left' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.e_len_left' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.e_len_left
 
-/-- info: 'TDLean.Constructive.Cx.e_len_right' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.e_len_right' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.e_len_right
 
@@ -51,11 +51,11 @@ import TDLean.Constructive.CxExactIVT
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.e_a0
 
-/-- info: 'TDLean.Constructive.Cx.e_ay' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.e_ay' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.e_ay
 
-/-- info: 'TDLean.Constructive.Cx.ql_left' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ql_left' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ql_left
 
@@ -63,7 +63,7 @@ import TDLean.Constructive.CxExactIVT
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ql_right
 
-/-- info: 'TDLean.Constructive.Cx.ql_len_left' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ql_len_left' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ql_len_left
 
@@ -71,7 +71,7 @@ import TDLean.Constructive.CxExactIVT
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ql_len_right
 
-/-- info: 'TDLean.Constructive.Cx.le_of_len' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.le_of_len' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.le_of_len
 
@@ -91,7 +91,7 @@ import TDLean.Constructive.CxExactIVT
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pw34_succ
 
-/-- info: 'TDLean.Constructive.Cx.e_pw0' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.e_pw0' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.e_pw0
 

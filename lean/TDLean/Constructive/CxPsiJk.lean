@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxPsiVA
 import TDLean.Constructive.CxPsiLink
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

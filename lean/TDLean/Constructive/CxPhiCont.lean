@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaDerivAgree
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,7 +33,7 @@ theorem id1_alg (P W : Cx) : Eqv P ((P + W) * ofR (R.ofQ 1) + -W) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [P.re, P.im, W.re, W.im]
     (e1 := (.var 1))
     (e2 := (.add (.add (.mul (.add (.var 0) (.var 2)) (.const 0)) (.mul (.add (.var 1) (.var 3))
@@ -41,7 +42,7 @@ theorem id1_alg (P W : Cx) : Eqv P ((P + W) * ofR (R.ofQ 1) + -W) :=
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem negmul_alg (D u : Cx) : Eqv ((-D) * u) (-(D * u)) :=
   ⟨RE.eqv [D.re, D.im, u.re, u.im]

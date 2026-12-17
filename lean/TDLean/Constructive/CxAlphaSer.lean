@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxMulLoc
 import TDLean.Constructive.CxMuSeries
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -148,7 +149,7 @@ theorem wF4_mul (w : Cx) {d e n : Nat} (h : (d + 1) * (e + 1) = n + 1) : Eqv (wF
     rw [← invF4_mul h]
     exact ofR_respects (ofQ_mulA _ _)
   · have hn : d + e + d * e = n := by
-      have : (d + 1) * (e + 1) = d * e + d + e + 1 := by ring
+      have : (d + 1) * (e + 1) = d * e + d + e + 1 := by iring
       omega
     exact eqv_trans (npow_mul w d e) (by rw [hn]; exact eqv_refl _)
 
@@ -281,7 +282,7 @@ theorem cxInt_F4_cancel (m : Int) (n : Nat) : Eqv (cxInt (F4 n * m) * ofR (R.ofQ
   refine eqv_trans (eqv_symm (ofR_mul' _ _)) (ofR_respects (R.eqv_trans (R.eqv_symm (ofQ_mulA _ _)) (R.ofQ_eqv ?_)))
   unfold Q.Eqv invF4 ofInt; simp only [mul_num, mul_den]
   show F4 n * m * 1 * ((1 : Nat) : Int) = m * ((1 * (F4 n).toNat : Nat) : Int)
-  rw [Nat.one_mul, Int.toNat_of_nonneg (by omega)]; push_cast; ring
+  rw [Nat.one_mul, Int.toNat_of_nonneg (by omega)]; push_cast; iring
 
 /-- **`(α_S ⋆ α_S)(n) = μ_S(n)`** termwise. -/
 theorem dconv_alS (S : Nat → Bool) (w : Cx) (n : Nat) : Eqv (dconv (alT S w) (alT S w) n) (muST S w n) := by

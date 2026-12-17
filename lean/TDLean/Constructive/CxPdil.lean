@@ -12,6 +12,7 @@
 import TDLean.Constructive.CxPolyPt
 import TDLean.Constructive.CxZetaArg
 import TDLean.Constructive.CxBudgetTools
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -79,7 +80,7 @@ theorem presc_length (R0 N : Nat) (q : List Cx) : (presc R0 N q).length = q.leng
 theorem mq_inv_pow (R0 N : Nat) : Q.Eqv (mq ((R0 + 1) ^ N) * invSucc ((R0 + 1) ^ N - 1)) 1 := by
   have h : 1 ≤ (R0 + 1) ^ N := Nat.pow_pos (Nat.succ_pos _)
   unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  rw [Nat.sub_add_cancel h]; push_cast; ring
+  rw [Nat.sub_add_cancel h]; push_cast; iring
 
 theorem presc_lead (R0 N : Nat) {q : List Cx} (hl : Eqv (pcoef q N) (ofR (R.ofQ 1))) :
     Eqv (pcoef (presc R0 N q) N) (ofR (R.ofQ 1)) := by
@@ -100,7 +101,7 @@ abbrev kres (K R0 N : Nat) : Nat := (K + 1) * (R0 + 1) ^ N - 1
 theorem kres_eqv (K R0 N : Nat) : Q.Eqv (invSucc (kres K R0 N) * mq ((R0 + 1) ^ N)) (invSucc K) := by
   have h : 1 ≤ (K + 1) * (R0 + 1) ^ N := Nat.mul_pos (Nat.succ_pos _) (Nat.pow_pos (Nat.succ_pos _))
   unfold Q.Eqv mq ofInt invSucc kres; simp only [mul_num, mul_den]
-  rw [Nat.sub_add_cancel h]; push_cast; ring
+  rw [Nat.sub_add_cancel h]; push_cast; iring
 
 theorem presc_eval (K R0 N : Nat) (q : List Cx) (v : Cx) :
     Eqv (ofR (R.ofQ (invSucc (kres K R0 N))) * peval (presc R0 N q) v)
@@ -125,7 +126,7 @@ theorem resc_norm (m : Nat) {v : Cx} (hv : R.Le (norm v) (R.ofQ (mq 4))) :
   R.le_trans (R.le_of_eqv (norm_ofR_mulE _ _)) (R.le_trans (R.le_of_eqv (R.mul_respects
     (R.abs_of_nonneg (R.ofQ_le (invSucc_nonneg _))) (R.eqv_refl _))) (R.le_trans (R.mul_le_mul_left'
       (R.ofQ_le (invSucc_nonneg _)) hv) (R.le_of_eqv (R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv (by
-        unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))))))
+        unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))))))
 
 /-- **The rescaled model**: `‖F(z₀ + rv) − κ̃ q̃(v)‖ ≤ 2c_R + η(4m+4)^{−N}` on `‖v‖ ≤ 4`, `r = 1/(16m+16)`. -/
 theorem resc_model {m : Nat} {z0 : Cx} {F F' : Cx → Cx} {ωF ωu : Nat → Nat} {BF BF' BS : Nat}

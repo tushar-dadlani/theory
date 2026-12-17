@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.ExpInjWide
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -101,7 +102,7 @@ theorem CauchySeq.lim_eqv (s t : CauchySeq) (h : ∀ i, Eqv (s.zs i) (t.zs i)) :
     (e2 := .add (.const 0) (.const (ofInt ((4 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
         invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-! ## Power series -/
 
@@ -133,7 +134,7 @@ theorem pow_bound {z : Cx} {M : Nat} (hz : R.Le (norm z) (R.ofQ (mq M))) :
         (e1 := .mul (.const (mq (M ^ n))) (.const (mq M))) (e2 := .const (mq (M ^ (n + 1))))
         fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Nat.pow_succ,
-            Int.natCast_mul]; ring))))
+            Int.natCast_mul]; iring))))
 
 /-- Coefficients of `exp` type: `‖aₙ‖ ≤ B/n!`. -/
 def ExpCoeffs (a : Nat → Cx) (B : Nat) : Prop :=
@@ -153,7 +154,7 @@ theorem term_bound {a : Nat → Cx} {B M : Nat} (hA : ExpCoeffs a B) {z : Cx}
           rw [Nat.mul_one] at k
           refine Q.eqv_trans ?_ (Q.mul_respects (Q.eqv_refl _) k)
           generalize tm (mq 1) n = T
-          unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring))))
+          unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring))))
 
 theorem psum_step_eqv (S T t : Cx) : Eqv ((S + t) + -T) ((S + -T) + t) :=
   ⟨RE.eqv [S.re, T.re, t.re] (e1 := .add (.add (.var 0) (.var 2)) (.neg (.var 1)))
@@ -171,7 +172,7 @@ theorem psum_tail {a : Nat → Cx} {B M : Nat} (hA : ExpCoeffs a B) {z : Cx}
     exact R.le_of_eqv_of_le (norm_zero_eqv ⟨R.sub_self_eqv _, R.sub_self_eqv _⟩)
       (R.ofQ_le (Q.le_of_eqv (by
         unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)))
+          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)))
   | d + 1 => by
     refine R.le_of_eqv_of_le (norm_respects (psum_step_eqv _ _ _)) (R.le_trans (norm_add_le _ _)
       (R.le_trans (R.add_le_add (psum_tail hA hz K d) (term_bound hA hz _)) (R.le_of_eqv ?_)))
@@ -183,7 +184,7 @@ theorem psum_tail {a : Nat → Cx} {B M : Nat} (hA : ExpCoeffs a B) {z : Cx}
         generalize tay (mq M) (K + d) = A; generalize tm (mq M) (K + d + 1) = T
         generalize tay (mq M) K = C
         unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-          Int.natCast_mul]; ring
+          Int.natCast_mul]; iring
 
 /-- `‖S_L − S_K‖ ≤ B Mᴷ/K!` for `2M ≤ K ≤ L`. -/
 theorem psum_close {a : Nat → Cx} {B M : Nat} (hA : ExpCoeffs a B) {z : Cx}
@@ -211,10 +212,10 @@ def psumSeq (a : Nat → Cx) (B M : Nat) (hA : ExpCoeffs a B) (z : Cx)
   cauchy k i j hi hj := by
     cases Nat.decLe j i with
     | isTrue h =>
-      exact R.le_trans (psum_close hA hz (le_trans (le_deg _ _) hj) h) (R.ofQ_le (psum_err hj))
+      exact R.le_trans (psum_close hA hz (Nat.le_trans (le_deg _ _) hj) h) (R.ofQ_le (psum_err hj))
     | isFalse h =>
       exact R.le_of_eqv_of_le (norm_sub_comm _ _) (R.le_trans (psum_close hA hz
-        (le_trans (le_deg _ _) hi) (Nat.le_of_lt (Nat.lt_of_not_le h))) (R.ofQ_le (psum_err hi)))
+        (Nat.le_trans (le_deg _ _) hi) (Nat.le_of_lt (Nat.lt_of_not_le h))) (R.ofQ_le (psum_err hi)))
 
 /-- The bound used for `z`: `bound (re z) + bound (im z)`. -/
 def cxM (z : Cx) : Nat := R.bound z.re + R.bound z.im
@@ -224,7 +225,7 @@ theorem norm_le_cxM (z : Cx) : R.Le (norm z) (R.ofQ (mq (cxM z))) :=
     (e1 := .add (.const (mq (R.bound z.re))) (.const (mq (R.bound z.im))))
     (e2 := .const (mq (cxM z))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv cxM; simp only [add_num, add_den, mq, ofInt,
-        Int.natCast_mul]; push_cast; ring))
+        Int.natCast_mul]; first | iring | (push_cast; iring)))
 
 /-- **`Σ aₙ zⁿ`**, for coefficients of `exp` type, on all of `ℂ`. -/
 def psum (a : Nat → Cx) (B : Nat) (hA : ExpCoeffs a B) (z : Cx) : Cx :=

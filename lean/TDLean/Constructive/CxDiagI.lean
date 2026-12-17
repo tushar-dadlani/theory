@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxProfE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -161,7 +162,7 @@ theorem gLp_bd {M : Nat} {z : R} (hz : R.Le (R.abs z) (R.ofQ (mq M))) :
   R.le_trans (norm_mul_le_of (rexp_bd _ hz)) (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) (psiT_bd A hy0 hcos _))
     (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (cxB (eMF (ofR (R.ofQ (invSucc 1))) (ofR (R.ofQ 0)) M)))) (.const (mq (bPs A C0))))
       (e2 := .const (mq (cxB (eMF (ofR (R.ofQ (invSucc 1))) (ofR (R.ofQ 0)) M) * bPs A C0))) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)))
 
 include hy0 hcos in
 theorem gLp_uci {M : Nat} (hM : 1 ≤ M) (hMA : M ≤ A) : ∃ ω, UCI (gLp A hy0 hcos) M ω := by

@@ -19,6 +19,7 @@ import TDLean.Constructive.CxArgPrin
 import TDLean.Constructive.CxRgtWeight
 import TDLean.Constructive.CxLineCount
 import TDLean.Constructive.CxWinding
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -98,7 +99,7 @@ theorem Yq_lin (a b c d e f g k : Int) :
         (.mul (.const (ofInt k)) (.var 0)))
       (e2 := .mul (.const (ofInt (a + b - c - d + e + f + g + k))) (.var 0)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-        push_cast; ring⟩
+        push_cast; iring⟩
 
 include hM1 hE in
 /-- **The winding integral from half-plane pieces**: `∮ F'/F = −i(π/2)·D_loop`. -/
@@ -173,7 +174,7 @@ theorem yq_count (N : Nat) : Eqv (-Yq (-(4 * (N : Int)))) (c2pi * ofR (R.ofQ (mq
         simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
           show (0 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
           show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]
-        push_cast; ring
+        push_cast; iring
 
 /-- **The count**: half-plane pieces whose quarter steps add up to `−4N` give `∮ F'/F = 2πi N`. -/
 theorem wind_count {r : Rct} {F F' : Cx → Cx} (h : HoloR r F F') {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M) {c E' : Nat}

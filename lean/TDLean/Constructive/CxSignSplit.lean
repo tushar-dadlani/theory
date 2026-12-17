@@ -14,6 +14,7 @@ import TDLean.Constructive.CxHardyGrid
 import TDLean.Constructive.CxSubst
 import TDLean.Constructive.CxExpLog
 import TDLean.Constructive.CxHardyFin
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -27,7 +28,7 @@ namespace Cx
 theorem step_sumR (u v : Q) (N : Nat) (c : Q) :
     R.Eqv (R.sumR (fun _ => R.ofQ (c * R.step u v N)) N) (R.ofQ (c * (v + -u))) := by
   refine R.eqv_trans (R.sumR_const _ N) (R.ofQ_eqv ?_)
-  unfold R.step Q.Eqv ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, sub_def]; push_cast; ring
+  unfold R.step Q.Eqv ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, sub_def]; push_cast; iring
 
 /-- **A gap forces a large positive grid value.** -/
 theorem wsign_pos {g : R → Cx} {M : Nat} {ω : Nat → Nat} (hg : UCI g M ω) {u v : Q} (hu : Q.Le (Q.abs u) (mq M))

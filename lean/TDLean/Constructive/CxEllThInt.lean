@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxEllUniq
 import TDLean.Constructive.CxEllLinkB
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -186,7 +187,7 @@ theorem cm_pt (n : Nat) {q : Q} (h0 : Q.Le 0 q) (h1 : Q.Le q 1) :
   have kb : R.Eqv (R.ofQ (ofInt (Int.negSucc n))) (R.ofQ (mq 0) + -R.ofQ (mq (n + 1))) :=
     RE.eqv [] (e1 := .const (ofInt (Int.negSucc n))) (e2 := .add (.const (mq 0)) (.neg (.const (mq (n + 1)))))
       fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den,
-        Int.negSucc_eq]; push_cast; ring
+        Int.negSucc_eq]; push_cast; iring
   refine add_respects (mul_respects (eqv_refl _) ?_) (mul_respects (eqv_refl _) ?_)
   · exact eqv_trans (exp_respects (mul_respects (eqv_refl _) (mul_respects (eqv_refl _) (mul_respects (eqv_refl _) e))))
       (eqv_trans (cm_phk _ _) (eu_phi ka _))

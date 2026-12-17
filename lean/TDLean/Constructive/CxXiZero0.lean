@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxExpCert
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -43,7 +44,7 @@ theorem xi0_exp {x : R} {m n : Nat} (hx : R.Le (R.ofQ (mq n)) x) :
   have hm : R.Le (R.ofQ (1 + mq 2 * mq m)) (R.ofQ (mq (m + 1)) * R.ofQ (mq (m + 1))) :=
     R.le_trans (R.ofQ_le (show Q.Le (1 + mq 2 * mq m) (mq (m + 1) * mq (m + 1)) by
       unfold Q.Le mq ofInt; simp only [add_num, add_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring_nf
+        show (1 : Q).den = 1 from rfl]; push_cast; iring_nf
       have h := Int.natCast_nonneg (m ^ 2); push_cast at h; omega))
       (R.le_of_eqv (RE.eqv [] (e1 := .const (mq (m + 1) * mq (m + 1)))
         (e2 := .mul (.const (mq (m + 1))) (.const (mq (m + 1)))) fun _ => Q.eqv_refl _))
@@ -72,7 +73,7 @@ theorem xi0_exp {x : R} {m n : Nat} (hx : R.Le (R.ofQ (mq n)) x) :
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
-        show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+        show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; push_cast; iring)) ?_
   have hxn : R.Le (R.lnat n) x := R.le_trans hln hx
   have A : R.Le (-(R.ofQ 2 * x)) (-(R.ofQ 2 * R.lnat n)) :=
     R.neg_le_neg (R.mul_le_mul_left' (R.ofQ_le (by unfold Q.Le; decide)) hxn)

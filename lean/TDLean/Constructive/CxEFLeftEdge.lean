@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaLogdNear1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -22,7 +23,7 @@ namespace Cx
 
 theorem apart_div_q (k B : Nat) : Q.Le (mq (k + 1) * invSucc ((k + 1) * B) * mq B) 1 := by
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; generalize (k : Int) * B = t; ring_nf; omega
+    show (1 : Q).den = 1 from rfl]; push_cast; generalize (k : Int) * B = t; iring_nf; omega
 
 /-- **Apart after dividing by a bounded factor**: `y x` apart and `‖y‖ ≤ B` give `x` apart. -/
 def apart_div {x y : Cx} {B : Nat} (hy : R.Le (norm y) (R.ofQ (mq B))) (a : Apart0 (y * x)) : Apart0 x :=
@@ -126,7 +127,7 @@ theorem hq2_alg (q : Cx) : Eqv (hf + -q + -hf) (-q) :=
 
 
 theorem half_x_eqv (X : Nat) : Q.Eqv (invSucc 1 * invSucc X) (invSucc (2 * X + 1)) := by
-  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 section
 variable {X S0 : Nat} (hX : 3 ≤ X) {s : Cx} (hre : R.Eqv s.re (R.ofQ (invSucc X)))

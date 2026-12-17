@@ -90,11 +90,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.xL
 
-/-- info: 'TDLean.Constructive.Cx.EUv' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.EUv' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.EUv
 
-/-- info: 'TDLean.Constructive.Cx.ELv' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ELv' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ELv
 
@@ -102,7 +102,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.xU_nn
 
-/-- info: 'TDLean.Constructive.Cx.xU_bd' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.xU_bd' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.xU_bd
 
@@ -110,7 +110,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.xL_nn
 
-/-- info: 'TDLean.Constructive.Cx.xL_bd' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.xL_bd' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.xL_bd
 
@@ -122,11 +122,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.expL
 
-/-- info: 'TDLean.Constructive.Cx.numU_q' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.numU_q' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.numU_q
 
-/-- info: 'TDLean.Constructive.Cx.numL_q' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.numL_q' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.numL_q
 

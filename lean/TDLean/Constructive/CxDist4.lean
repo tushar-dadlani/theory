@@ -22,6 +22,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDist3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -44,7 +45,7 @@ theorem gS_dom_alg (A B : Nat) (r s : R) :
       (.mul (.mul (.const (mq A)) (.var 0)) (.mul (.const (mq B)) (.var 1))))
     (e2 := .mul (.mul (.const (mq (2 * A))) (.var 0)) (.mul (.const (mq B)) (.var 1))) fun v => by
       simp only [RE.ev]; generalize v 0 = x0; generalize v 1 = x1; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem gS_dom {L : Nat} {y : R} (hy : R.Le (R.ofQ (invSucc L)) y) (P d b1 b2 : Nat) (a b : Int) :
     R.Le (norm (gSG P d b1 b2 y a b))
@@ -107,8 +108,8 @@ theorem gS_ifc (b1 b2 : Nat) (y : R) (a b : Int) :
       (4 * ((q + 1 : Nat) : Int) ∣ (a - b1) - 2 * ((q + 1 : Nat) : Int) ∧
         4 * ((q + 1 : Nat) : Int) ∣ (b - b2) - 2 * ((q + 1 : Nat) : Int)) := by
     rw [emod_eq_iff_dvd, emod_eq_iff_dvd, hM]
-    have x1 : a - ((b1 + 2 * (q + 1) : Nat) : Int) = (a - b1) - 2 * ((q + 1 : Nat) : Int) := by push_cast; ring
-    have x2 : b - ((b2 + 2 * (q + 1) : Nat) : Int) = (b - b2) - 2 * ((q + 1 : Nat) : Int) := by push_cast; ring
+    have x1 : a - ((b1 + 2 * (q + 1) : Nat) : Int) = (a - b1) - 2 * ((q + 1 : Nat) : Int) := by push_cast; iring
+    have x2 : b - ((b2 + 2 * (q + 1) : Nat) : Int) = (b - b2) - 2 * ((q + 1 : Nat) : Int) := by push_cast; iring
     rw [x1, x2]
   have hx : ¬((a % ((P : Int) + 1) = (b1 : Int) % ((P : Int) + 1) ∧ b % ((P : Int) + 1) = (b2 : Int) % ((P : Int) + 1)) ∧
       (a % ((P : Int) + 1) = ((b1 + 2 * (q + 1) : Nat) : Int) % ((P : Int) + 1) ∧
@@ -123,8 +124,8 @@ theorem gS_ifc (b1 b2 : Nat) (y : R) (a b : Int) :
     (mul_respects (eqv_trans (ifc_add hx) (ifc_congr hiff)) (eqv_refl _)))
 
 theorem dvd_iff_of_dvd_sub {m X Y : Int} (h : m ∣ X - Y) : m ∣ X ↔ m ∣ Y :=
-  ⟨fun hX => by have := Int.dvd_sub hX h; rwa [show X - (X - Y) = Y by ring] at this,
-   fun hY => by have := Int.dvd_add hY h; rwa [show Y + (X - Y) = X by ring] at this⟩
+  ⟨fun hX => by have := Int.dvd_sub hX h; rwa [show X - (X - Y) = Y by iring] at this,
+   fun hY => by have := Int.dvd_add hY h; rwa [show Y + (X - Y) = X by iring] at this⟩
 
 variable {a0 b0 : Int} {β1 β2 : Int}
 
@@ -140,11 +141,11 @@ theorem lab_iff {B1 B2 c : Nat} (hB1 : ((B1 : Nat) : Int) % ((P : Int) + 1) = (�
   rw [hM, emz_iff, emz_iff, emz_iff, emz_iff]
   have d1 : 4 * ((q + 1 : Nat) : Int) ∣ (a - B1 + (b - B2)) - ((a - β1) + (b - β2) - 4 * (c : Int) * a0) := by
     have e : (a - B1 + (b - B2)) - ((a - β1) + (b - β2) - 4 * (c : Int) * a0) =
-        -((B1 : Int) - (β1 + 2 * (c : Int) * (a0 - b0))) - ((B2 : Int) - (β2 + 2 * (c : Int) * (a0 + b0))) := by ring
+        -((B1 : Int) - (β1 + 2 * (c : Int) * (a0 - b0))) - ((B2 : Int) - (β2 + 2 * (c : Int) * (a0 + b0))) := by iring
     rw [e]; exact Int.dvd_sub (Int.dvd_neg.2 hB1) hB2
   have d2 : 4 * ((q + 1 : Nat) : Int) ∣ (b - B2 - (a - B1)) - ((b - β2) - (a - β1) - 4 * (c : Int) * b0) := by
     have e : (b - B2 - (a - B1)) - ((b - β2) - (a - β1) - 4 * (c : Int) * b0) =
-        ((B1 : Int) - (β1 + 2 * (c : Int) * (a0 - b0))) - ((B2 : Int) - (β2 + 2 * (c : Int) * (a0 + b0))) := by ring
+        ((B1 : Int) - (β1 + 2 * (c : Int) * (a0 - b0))) - ((B2 : Int) - (β2 + 2 * (c : Int) * (a0 + b0))) := by iring
     rw [e]; exact Int.dvd_sub hB1 hB2
   rw [dvd_iff_of_dvd_sub d1, dvd_iff_of_dvd_sub d2]
 
@@ -162,12 +163,12 @@ theorem rlab_iff {R1 R2 : Nat} (hR1 : ((R1 : Nat) : Int) % ((P : Int) + 1) = (a0
   have d1 : 4 * ((q + 1 : Nat) : Int) ∣ (a0 * a + b0 * b - R1 + (a0 * b - b0 * a - R2)) -
       (a0 * ((a - β1) + (b - β2)) + b0 * ((b - β2) - (a - β1))) := by
     have e : (a0 * a + b0 * b - R1 + (a0 * b - b0 * a - R2)) - (a0 * ((a - β1) + (b - β2)) + b0 * ((b - β2) - (a - β1))) =
-        -((R1 : Int) - (a0 * β1 + b0 * β2)) - ((R2 : Int) - (a0 * β2 - b0 * β1)) := by ring
+        -((R1 : Int) - (a0 * β1 + b0 * β2)) - ((R2 : Int) - (a0 * β2 - b0 * β1)) := by iring
     rw [e]; exact Int.dvd_sub (Int.dvd_neg.2 hR1) hR2
   have d2 : 4 * ((q + 1 : Nat) : Int) ∣ (a0 * b - b0 * a - R2 - (a0 * a + b0 * b - R1)) -
       (a0 * ((b - β2) - (a - β1)) - b0 * ((a - β1) + (b - β2))) := by
     have e : (a0 * b - b0 * a - R2 - (a0 * a + b0 * b - R1)) - (a0 * ((b - β2) - (a - β1)) - b0 * ((a - β1) + (b - β2))) =
-        ((R1 : Int) - (a0 * β1 + b0 * β2)) - ((R2 : Int) - (a0 * β2 - b0 * β1)) := by ring
+        ((R1 : Int) - (a0 * β1 + b0 * β2)) - ((R2 : Int) - (a0 * β2 - b0 * β1)) := by iring
     rw [e]; exact Int.dvd_sub hR1 hR2
   rw [dvd_iff_of_dvd_sub d1, dvd_iff_of_dvd_sub d2]
 
@@ -191,14 +192,14 @@ theorem dvI_absorb (hp : ((q + 1 : Nat) : Int) = a0 * a0 + b0 * b0)
       obtain ⟨k1, hk1⟩ := hR1
       obtain ⟨k2, hk2⟩ := hR2
       have he1 : v1 - R1 = 2 * ((q + 1 : Nat) : Int) * (k - l) := by
-        have : 2 * (v1 - R1) = 2 * (2 * ((q + 1 : Nat) : Int) * (k - l)) := by linear_combination hk - hl
+        have : 2 * (v1 - R1) = 2 * (2 * ((q + 1 : Nat) : Int) * (k - l)) := by ilinear_combination hk - hl
         omega
       have he2 : v2 - R2 = 2 * ((q + 1 : Nat) : Int) * (k + l) := by
-        have : 2 * (v2 - R2) = 2 * (2 * ((q + 1 : Nat) : Int) * (k + l)) := by linear_combination hk + hl
+        have : 2 * (v2 - R2) = 2 * (2 * ((q + 1 : Nat) : Int) * (k + l)) := by ilinear_combination hk + hl
         omega
       rw [emz_iff]
       exact ⟨2 * a0 * (k - l) - 2 * b0 * (k + l) + 4 * a0 * k1 - 4 * b0 * k2 + β1,
-        by linear_combination a0 * he1 - b0 * he2 + a0 * hk1 - b0 * hk2 - β1 * hp⟩
+        by ilinear_combination a0 * he1 - b0 * he2 + a0 * hk1 - b0 * hk2 - β1 * hp⟩
     exact dvI_pos hd _
   · have z : Eqv (ifc (cGc ((P : Int) + 1) (v1 - R1) (v2 - R2)) * T) (ofR (R.ofQ 0)) :=
       eqv_trans (mul_respects (ifc_neg h) (eqv_refl _)) (zero_mul_eqv T)
@@ -218,7 +219,7 @@ theorem gq_rs1 (q : Nat) (y : R) (N : Int) :
     (e1 := .mul (.mul (.var 0) (.const (ofInt (((q + 1 : Nat) : Int) * N)))) (.mul (.const (invSucc q)) (.var 1)))
     (e2 := .mul (.mul (.var 0) (.const (ofInt N))) (.var 1)) fun v => by
       simp only [RE.ev]; generalize v 0 = x0; generalize v 1 = x1; unfold Q.Eqv ofInt invSucc
-      simp only [mul_num, mul_den]; push_cast; ring)))
+      simp only [mul_num, mul_den]; push_cast; iring)))
 
 theorem gq_rs2 (q : Nat) (y : R) (N : Int) :
     Eqv (gq (R.ofQ (invSucc q) * y) N) (gq (R.ofQ (invSucc (q * q + 2 * q)) * y) (((q + 1 : Nat) : Int) * N)) :=
@@ -227,7 +228,7 @@ theorem gq_rs2 (q : Nat) (y : R) (N : Int) :
     (e2 := .mul (.mul (.var 0) (.const (ofInt (((q + 1 : Nat) : Int) * N)))) (.mul (.const (invSucc (q * q + 2 * q))) (.var 1)))
     fun v => by
       simp only [RE.ev]; generalize v 0 = x0; generalize v 1 = x1; unfold Q.Eqv ofInt invSucc
-      simp only [mul_num, mul_den]; push_cast; ring)))
+      simp only [mul_num, mul_den]; push_cast; iring)))
 
 theorem qw (X Y pz : Int) (hX : X = pz * Y) (hY : 1 ≤ Y) (hp : 1 ≤ pz) :
     Q.Eqv (invSucc (X.toNat - 1) * ofInt pz) (invSucc (Y.toNat - 1)) := by
@@ -238,7 +239,7 @@ theorem qw (X Y pz : Int) (hX : X = pz * Y) (hY : 1 ≤ Y) (hp : 1 ≤ pz) :
   have e1 : ((Y.toNat - 1 + 1 : Nat) : Int) = Y := by omega
   have e2 : ((X.toNat - 1 + 1 : Nat) : Int) = X := by omega
   simp only [Nat.cast_mul, Nat.cast_one, e1, e2]
-  rw [hX]; ring
+  rw [hX]; iring
 
 theorem wA_zero : Eqv (wA 0 0) (ofR (R.ofQ 0)) := by
   unfold wA; exact eqv_trans (mul_respects (eqv_refl _) alpha_zero) (mul_zero_eqv _)
@@ -254,7 +255,7 @@ theorem oz_sub (a0 b0 x1 x2 : Int) : Eqv (ofZ (a0 * x2 - b0 * x1)) (ofZ a0 * ofZ
 theorem wgt_pi {a0 b0 : Int} {q : Nat} (hp : ((q + 1 : Nat) : Int) = a0 * a0 + b0 * b0) (y : R) (x1 x2 : Int) :
     Eqv ((ofZ a0 + I * ofZ b0) * cgT (R.ofQ (invSucc q) * y) (a0 * x1 + b0 * x2) (a0 * x2 - b0 * x1)) (cgT y x1 x2) := by
   have hAB : (a0 * x1 + b0 * x2) * (a0 * x1 + b0 * x2) + (a0 * x2 - b0 * x1) * (a0 * x2 - b0 * x1) =
-      ((q + 1 : Nat) : Int) * (x1 * x1 + x2 * x2) := by rw [hp]; ring
+      ((q + 1 : Nat) : Int) * (x1 * x1 + x2 * x2) := by rw [hp]; iring
   have gpart : Eqv (gq (R.ofQ (invSucc q) * y) ((a0 * x1 + b0 * x2) * (a0 * x1 + b0 * x2)) *
       gq (R.ofQ (invSucc q) * y) ((a0 * x2 - b0 * x1) * (a0 * x2 - b0 * x1))) (gq y (x1 * x1) * gq y (x2 * x2)) :=
     eqv_trans (gq_mul _ _ _) (eqv_trans (gq_congr _ hAB) (eqv_trans (gq_rs1 q y _) (eqv_symm (gq_mul _ _ _))))
@@ -262,7 +263,7 @@ theorem wgt_pi {a0 b0 : Int} {q : Nat} (hp : ((q + 1 : Nat) : Int) = a0 * a0 + b
     by_cases hN : x1 * x1 + x2 * x2 = 0
     · obtain ⟨e1, e2⟩ := sq_zero_both hN
       subst e1; subst e2
-      rw [show a0 * 0 + b0 * 0 = 0 by ring, show a0 * 0 - b0 * 0 = 0 by ring]
+      rw [show a0 * 0 + b0 * 0 = 0 by iring, show a0 * 0 - b0 * 0 = 0 by iring]
       exact eqv_trans (mul_respects (eqv_refl _) wA_zero) (eqv_trans (mul_zero_eqv _) (eqv_symm wA_zero))
     · have hN1 : 1 ≤ x1 * x1 + x2 * x2 := by have := bsq_nn x1; have := bsq_nn x2; omega
       have palpha : Eqv ((ofZ a0 + I * ofZ b0) * (ofZ (a0 * x1 + b0 * x2) + I * ofZ (a0 * x2 - b0 * x1)))
@@ -305,7 +306,7 @@ theorem hs_lb (q : Nat) {L : Nat} {y : R} (hy : R.Le (R.ofQ (invSucc L)) y) :
     R.Le (R.ofQ (invSucc ((q * q + 2 * q + 1) * L + (q * q + 2 * q)))) (R.ofQ (invSucc (q * q + 2 * q)) * y) :=
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc ((q * q + 2 * q + 1) * L + (q * q + 2 * q))))
     (e2 := .mul (.const (invSucc (q * q + 2 * q))) (.const (invSucc L))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring))
+      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring))
     (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg _)) hy)
 
 
@@ -414,7 +415,7 @@ theorem esum_close_alg (n : Nat) (X : R) :
   RE.eqv [X] (e1 := .add (.mul (.const (mq n)) (.var 0)) (.var 0)) (e2 := .mul (.const (mq (n + 1))) (.var 0))
     fun v => by
       simp only [RE.ev]; generalize v 0 = x0; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem esum_close (f g : Nat → Cx) (X : R) (hX : R.Le (R.ofQ 0) X) :
     ∀ n, (∀ c, c < n → R.Le (norm (f c + -g c)) X) → R.Le (norm (esum f n + -esum g n)) (R.ofQ (mq n) * X)
@@ -461,7 +462,7 @@ theorem lim_fin_alg (A B : Nat) (x : Q) :
   RE.eqv [] (e1 := .add (.mul (.const (mq A)) (.const x)) (.mul (.const (mq B)) (.const x)))
     (e2 := .const (mq (A + B) * x)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem lim_split_alg (A π C G : Cx) : Eqv (A + -(π * G)) ((A + -(π * C)) + π * (C + -G)) :=
   CE.eqv [A, π, C, G] (e1 := .add (.var 0) (.neg (.mul (.var 1) (.var 3))))
@@ -471,13 +472,13 @@ theorem lim_split_alg (A π C G : Cx) : Eqv (A + -(π * G)) ((A + -(π * C)) + �
 theorem y_pair (q T : Nat) :
     R.Le (R.ofQ (invSucc (q * T + q + T))) (R.ofQ (invSucc q) * R.ofQ (invSucc T)) :=
   R.le_of_eqv (R.eqv_symm (R.eqv_trans (rq_mul _ _) (R.ofQ_eqv (by
-    unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring))))
+    unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring))))
 
 theorem y_le (q T : Nat) : R.Le (R.ofQ (invSucc q) * R.ofQ (invSucc T)) (R.ofQ (invSucc T)) :=
   R.le_trans (R.le_of_eqv (rq_mul _ _)) (R.ofQ_le (by
     unfold Q.Le invSucc; simp only [mul_num, mul_den]; push_cast
     have : (0 : Int) ≤ (q : Int) * ((T : Int) + 1) := Int.mul_nonneg (by omega) (by omega)
-    have e : ((q : Int) + 1) * ((T : Int) + 1) = (q : Int) * ((T : Int) + 1) + ((T : Int) + 1) := by ring
+    have e : ((q : Int) + 1) * ((T : Int) + 1) = (q : Int) * ((T : Int) + 1) + ((T : Int) + 1) := by iring
     rw [Int.one_mul, Int.one_mul, e]
     generalize (q : Int) * ((T : Int) + 1) = Z at this ⊢
     omega))

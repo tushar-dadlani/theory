@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyCore
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -33,24 +34,24 @@ theorem R.dichQ (x : R) (a : Q) (k : Nat) : R.Le x (R.ofQ (a + invSucc k + invSu
     refine Or.inr (R.le_trans ?_ (hi_of_abs A))
     refine R.le_trans (R.le_of_eqv ?_) (R.add_le_add (R.ofQ_le hlt) (R.le_refl (-R.ofQ (invSucc k))))
     exact RE.eqv [] (e1 := .const a) (e2 := .add (.const (a + invSucc k)) (.neg (.const (invSucc k)))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 /-- The grid point `lo + i/(w+1)`. -/
 abbrev gHp (lo : Q) (w i : Nat) : Q := lo + mq i * invSucc w
 
 theorem gp_succ (lo : Q) (w i : Nat) : Q.Eqv (gHp lo w i + -invSucc w) (gHp lo w (i + 1) + -(invSucc w + invSucc w)) := by
-  unfold Q.Eqv gHp mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv gHp mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 theorem gp_back (lo : Q) (w i : Nat) :
     Q.Eqv (gHp lo w i + -invSucc w + invSucc (2 * w + 1) + invSucc (2 * w + 1)) (gHp lo w i) := by
-  unfold Q.Eqv gHp mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv gHp mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 theorem gp_zero_eqv (lo : Q) (w : Nat) : Q.Eqv (gHp lo w 0) lo := by
-  unfold Q.Eqv gHp mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv gHp mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem q_sub_le {x y : Q} (hy : Q.Le 0 y) : Q.Le (x + -y) x :=
   Q.le_trans (Q.le_add_of_nonneg_right hy) (Q.le_of_eqv (by
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
 
 theorem two_inv_nonneg (w : Nat) : Q.Le 0 (invSucc w + invSucc w) := by
   unfold Q.Le invSucc; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; omega
@@ -108,7 +109,7 @@ theorem grid_dec (f : R → R) {lo : Q} {w Gm k : Nat}
         unfold Q.Le invSucc; simp only [neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl];
         push_cast; omega))))⟩
     exact RE.eqv [] (e1 := .add (.const (-(invSucc k + invSucc k))) (.const (invSucc k))) (e2 := .const (-invSucc k))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+      fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   | false =>
     refine Or.inr (fun τ a b => grid_cover f (B := -R.ofQ (mq 4 * invSucc k)) (fun i hi τ' a' b' => ?_) Gm (Nat.le_refl _) τ a b)
     have nl := anyLE_false r th Gm h i hi
@@ -119,7 +120,7 @@ theorem grid_dec (f : R → R) {lo : Q} {w Gm k : Nat}
     exact R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (mq 4 * invSucc k)))
       (e2 := .add (.add (.const (-(invSucc k + invSucc k))) (.neg (.const (invSucc k)))) (.neg (.const (invSucc k))))
       fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-                  push_cast; ring)
+                  push_cast; iring)
 
 theorem gp_mono (lo : Q) (w : Nat) {i j : Nat} (h : i ≤ j) : Q.Le (gHp lo w i) (gHp lo w j) := by
   have e : ∀ m : Nat, Q.Eqv (gHp lo w m) (lo + mq m * invSucc w) := fun m => Q.eqv_refl _
@@ -132,7 +133,7 @@ theorem gp_mono (lo : Q) (w : Nat) {i j : Nat} (h : i ≤ j) : Q.Le (gHp lo w i)
     (R.le_of_eqv (R.eqv_symm (qofQ_add _ _)))))
 
 theorem two_inv_half (X : Nat) : Q.Eqv (invSucc (2 * X + 1) + invSucc (2 * X + 1)) (invSucc X) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
 
 /-- **The grid search for `σΞ`** on `[lo, g_G] ⊆ [−T_b, T_b]`, mesh from the modulus of `Ξ`. -/
 theorem grid_xi {σ : Q} (hσ : Q.Le (Q.abs σ) 1) {lo : Q} {Gm k Tb : Nat}
@@ -162,7 +163,7 @@ theorem grid_xi {σ : Q} (hσ : Q.Le (Q.abs σ) 1) {lo : Q} {Gm k Tb : Nat}
     exact R.eqv_trans (RE.eqv [] (e1 := .add (.const (gHp lo (2 * xiω Tb k + 1) i))
       (.neg (.const (gHp lo (2 * xiω Tb k + 1) i + -(invSucc (2 * xiω Tb k + 1) + invSucc (2 * xiω Tb k + 1))))))
       (e2 := .const (invSucc (2 * xiω Tb k + 1) + invSucc (2 * xiω Tb k + 1))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring) (R.ofQ_eqv s2)
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring) (R.ofQ_eqv s2)
   have u := RXi_uc k hτ hg hd
   refine R.le_trans (R.le_of_eqv (R.abs_respects (RE.eqv [R.ofQ σ, RXi τ, RXi (R.ofQ (gHp lo (2 * xiω Tb k + 1) i))]
     (e1 := .add (.mul (.var 0) (.var 1)) (.neg (.mul (.var 0) (.var 2)))) (e2 := .mul (.var 0) (.add (.var 1) (.neg (.var 2))))

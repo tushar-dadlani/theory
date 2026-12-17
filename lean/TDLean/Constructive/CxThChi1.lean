@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxRegroup
 import TDLean.Constructive.CxTwP3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -51,7 +52,7 @@ theorem gG_eq_of (p' q q2 : Nat) (s t : Q) (h : Q.Eqv (gx p' q2 * (s * s)) (gx p
 abbrev qSq (q P : Nat) : Nat := q * (P + 1) * (P + 1) + P * (P + 2)
 
 theorem qSq_succ (q P : Nat) : qSq q P + 1 = (q + 1) * (P + 1) * (P + 1) := by
-  unfold qSq; ring
+  unfold qSq; iring
 
 /-- `e^{−πx(k + ρ/N)²} = e^{−π(x/N²)(Nk + ρ)²}`. -/
 theorem gG_resR (p' q P k ρ : Nat) :
@@ -60,7 +61,7 @@ theorem gG_resR (p' q P k ρ : Nat) :
   refine gG_eq_of p' q (qSq q P) _ _ ?_
   unfold gx qr qSq Q.Eqv mq ofInt invSucc
   simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-  push_cast; ring
+  push_cast; iring
 
 /-- `e^{−πx(−(k+1) + (r+1)/N)²} = e^{−π(x/N²)(Nk + P − r)²}` for `r ≤ P`. -/
 theorem gG_resL (p' q P k r : Nat) (hr : r ≤ P) :
@@ -71,7 +72,7 @@ theorem gG_resL (p' q P k r : Nat) (hr : r ≤ P) :
   rw [show r + d - r = d by omega]
   unfold gx qr qSq Q.Eqv mq ofInt invSucc
   simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-  push_cast; ring
+  push_cast; iring
 
 /-! ## Finite sums of series -/
 
@@ -95,7 +96,7 @@ theorem esum_dLim {f : Nat → Nat → Cx} {K j : Nat} (hf : ∀ r, DBound (f r)
           (e2 := .const (ofInt ((0 : Nat) : Int) * invSucc k)) fun v => by
             simp only [RE.ev]; unfold Q.Eqv ofInt invSucc
             simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-            push_cast; ring)))
+            push_cast; iring)))
   | n + 1 => by
     have hs : DBound (fun i => esum (fun r => f r i) n + f n i) (n * K + K) j := DBound_add (dbound_esum hf n) (hf n)
     refine eqv_trans (add_respects (esum_dLim hf n) (eqv_refl _)) (eqv_trans
@@ -108,15 +109,15 @@ theorem eQ_phase (P m ρ : Nat) : Eqv (ee (R.ofQ (mq m) * R.ofQ (mq ρ * invSucc
   ee_respects (RE.eqv [] (e1 := .mul (.const (mq m)) (.const (mq ρ * invSucc P)))
     (e2 := .const (mq (m * ρ) * invSucc P)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]
-      push_cast; ring)
+      push_cast; iring)
 
 theorem half_eqvC {X Y : Cx} (h : Eqv (X + X) (Y + Y)) : Eqv X Y :=
   ⟨R.eqv_trans (RE.eqv [X.re] (e1 := .var 0) (e2 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0)))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring) (R.eqv_trans (R.mul_respects (R.eqv_refl _) h.1) (RE.eqv [Y.re]
-        (e1 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0))) (e2 := .var 0) fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)),
+      fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring) (R.eqv_trans (R.mul_respects (R.eqv_refl _) h.1) (RE.eqv [Y.re]
+        (e1 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0))) (e2 := .var 0) fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring)),
     R.eqv_trans (RE.eqv [X.im] (e1 := .var 0) (e2 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0)))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring) (R.eqv_trans (R.mul_respects (R.eqv_refl _) h.2) (RE.eqv [Y.im]
-        (e1 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0))) (e2 := .var 0) fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))⟩
+      fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring) (R.eqv_trans (R.mul_respects (R.eqv_refl _) h.2) (RE.eqv [Y.im]
+        (e1 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0))) (e2 := .var 0) fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring))⟩
 
 end Cx
 

@@ -20,6 +20,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEllSym
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -41,7 +42,7 @@ theorem imB_respects {B : Nat} {x y : Cx} (e : Eqv x y) (h : ImB B x) : ImB B y 
 
 theorem ell_mq_add (B C : Nat) : R.Eqv (R.ofQ (mq B) + R.ofQ (mq C)) (R.ofQ (mq (B + C))) :=
   RE.eqv [] (e1 := .add (.const (mq B)) (.const (mq C))) (e2 := .const (mq (B + C))) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
 
 theorem imB_add {B C : Nat} {x c : Cx} (hx : ImB B x) (hc : ImB C c) : ImB (B + C) (x + c) :=
   R.le_trans (R.abs_add_le _ _) (R.le_of_le_of_eqv (R.add_le_add hx hc) (ell_mq_add B C))
@@ -66,7 +67,7 @@ theorem ellW_nn (c : Nat) (j : Int) : R.Le (R.ofQ 0) (ellW c j) := R.exp_nonneg 
 -- Rational identities over a variable `N` (instantiated at `|j|`; `push_cast` on `natAbs` would leak choice).
 theorem ell_mqN_add (a b N : Nat) : R.Eqv (R.ofQ (mq (a * N)) + R.ofQ (mq (b * N))) (R.ofQ (mq ((a + b) * N))) :=
   RE.eqv [] (e1 := .add (.const (mq (a * N))) (.const (mq (b * N)))) (e2 := .const (mq ((a + b) * N)))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
 
 theorem ell_mqN_one (N : Nat) : R.Eqv (R.ofQ (mq N) * R.ofQ 1) (R.ofQ (mq N)) :=
   RE.eqv [] (e1 := .mul (.const (mq N)) (.const 1)) (e2 := .const (mq N)) fun v => by qrell
@@ -91,7 +92,7 @@ theorem ell_sgn_abs (j : Int) (c : Nat) : ((c : Int) * j.sign).natAbs ≤ c := b
 where Nat.le_of_eq_of_le {a b c : Nat} (h : a = b) (h' : b ≤ c) : a ≤ c := h ▸ h'
 
 theorem ell_sgn_mul (j : Int) (c : Nat) : j * ((c : Int) * j.sign) = ((c * j.natAbs : Nat) : Int) := by
-  rw [Int.natCast_mul, ← Int.mul_sign_self j]; ring
+  rw [Int.natCast_mul, ← Int.mul_sign_self j]; iring
 
 /-- The exponent with the shifted imaginary part. -/
 theorem ell_wre (j s : Int) (c : Nat) (hjs : j * s = ((c * j.natAbs : Nat) : Int)) (x : Cx) :
@@ -112,7 +113,7 @@ theorem ellTm_wbd {w : Int} (hw : 1 ≤ w) {B : Nat} (c : Nat) {x : Cx} (hx : Im
     R.Le (norm (ellTm w j x) * ellW c j)
       (R.ofQ (mq (ellC (B + c))) * norm (gq (R.ofQ (invSucc 7)) (j * j + 1))) := by
   have hD : 0 ≤ (w - 1) * (j * j) := Int.mul_nonneg (by omega) (bsq_nn j)
-  have hN : w * (j * j) = j * j + (w - 1) * (j * j) := by ring
+  have hN : w * (j * j) = j * j + (w - 1) * (j * j) := by iring
   have hs : R.Le (R.abs (R.ofQ (ofInt ((c : Int) * j.sign)))) (R.ofQ (mq c)) :=
     abs_ofQ_le (by
       unfold Q.Le Q.abs mq ofInt
@@ -291,7 +292,7 @@ theorem ell_bzs_bd {g : Int → Cx} {K : Nat} (h : BZD g K 0) : R.Le (norm (bzs 
   refine R.le_of_le_of_eqv hb ?_
   exact RE.eqv [] (e1 := .mul (.add (.const (mq K)) (.const (mq K))) (.const (mq (0 + 2))))
     (e2 := .const (mq (4 * K))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem ellD_bd (F : EllFam) (p : Nat) {B : Nat} {x : Cx} (hx : ImB B x) :
     R.Le (norm (ellD F p x)) (R.ofQ (mq (ellDB p B))) :=
@@ -330,14 +331,14 @@ theorem ellT_rem (F : EllFam) (p : Nat) {B : Nat} {x : Cx} (hx : ImB B x) (h : C
   exact RE.eqv [bRp 0 (zi n)] (e1 := .mul (.const (mq (ellC (B + (p + 3))))) (.mul (.const (mq (latKP 7))) (.var 0)))
     (e2 := .mul (.const (mq (ellC (B + (p + 3)) * latKP 7))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize ellC (B + (p + 3)) = C; generalize latKP 7 = L; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den]; push_cast; ring
+      simp only [mul_num, mul_den]; push_cast; iring
 
 theorem ell_two_alg (H b : R) (K : Nat) :
     R.Eqv ((H * H) * (R.ofQ (mq K) * b) + (H * H) * (R.ofQ (mq K) * b)) ((H * H * R.ofQ (mq (2 * K))) * b) :=
   RE.eqv [H, b] (e1 := .add (.mul (.mul (.var 0) (.var 0)) (.mul (.const (mq K)) (.var 1)))
       (.mul (.mul (.var 0) (.var 0)) (.mul (.const (mq K)) (.var 1))))
     (e2 := .mul (.mul (.mul (.var 0) (.var 0)) (.const (mq (2 * K)))) (.var 1))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- The remainder of a paired term. -/
 theorem ellT_remP (F : EllFam) (p : Nat) {B : Nat} {x : Cx} (hx : ImB B x) (h : Cx)
@@ -390,7 +391,7 @@ theorem ell_hdC {D : Cx → Prop} {F G : Cx → Cx} {ω : Nat → Nat}
     (e2 := .mul (.const (ofInt ((C : Nat) : Int) * invSucc (C * (k + 1)))) (.var 0))
     fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring))
+        invSucc, Int.natCast_mul]; push_cast; iring))
     (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))) hn)
 
 theorem ell_negcI_le (X : Cx) : R.Le (norm (-(cI * X))) (norm X) :=
@@ -531,9 +532,9 @@ theorem ellTh3d_zero : Eqv (ellTh3d (ofR (R.ofQ 0))) (ofR (R.ofQ 0)) := by
   refine bzs_odd (zd_ellT ellF3 1 (imB_cxM _)) fun n => ?_
   change Eqv (ofZ 1 * ((ofZ (2 * -n) * cI) * ellTm 1 (2 * -n) (ofR (R.ofQ 0))))
     (-(ofZ 1 * ((ofZ (2 * n) * cI) * ellTm 1 (2 * n) (ofR (R.ofQ 0)))))
-  have e1 : Eqv (ofZ (2 * -n)) (-ofZ (2 * n)) := by rw [show 2 * -n = -(2 * n) by ring]; exact ofZ_negE _
+  have e1 : Eqv (ofZ (2 * -n)) (-ofZ (2 * n)) := by rw [show 2 * -n = -(2 * n) by iring]; exact ofZ_negE _
   have e2 : Eqv (ellTm 1 (2 * -n) (ofR (R.ofQ 0))) (ellTm 1 (2 * n) (ofR (R.ofQ 0))) := by
-    rw [show 2 * -n = -(2 * n) by ring]; exact ellTm_negj0 _ _
+    rw [show 2 * -n = -(2 * n) by iring]; exact ellTm_negj0 _ _
   exact eqv_trans (mul_respects (eqv_refl _) (mul_respects (mul_respects e1 (eqv_refl _)) e2)) (ell_d0_alg _ _ _)
 
 end Cx

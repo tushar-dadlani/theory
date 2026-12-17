@@ -261,7 +261,7 @@ open TDLean.Millennium.BSD.RVZ in
 #print axioms rk_nat_le
 
 open TDLean.Millennium.BSD.RVZ in
-/-- info: 'TDLean.Millennium.BSD.RVZ.rkh_nonneg' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Millennium.BSD.RVZ.rkh_nonneg' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms rkh_nonneg
 
@@ -376,12 +376,12 @@ open TDLean.Millennium.BSD.RVZ in
 #print axioms rk_reUCI
 
 open TDLean.Millennium.BSD.RVZ in
-/-- info: 'TDLean.Millennium.BSD.RVZ.rk_re_ofR' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Millennium.BSD.RVZ.rk_re_ofR' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms rk_re_ofR
 
 open TDLean.Millennium.BSD.RVZ in
-/-- info: 'TDLean.Millennium.BSD.RVZ.rk_im_ofR' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Millennium.BSD.RVZ.rk_im_ofR' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms rk_im_ofR
 

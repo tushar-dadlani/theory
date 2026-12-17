@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSDpFour4
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -116,7 +117,7 @@ theorem ng_sqP (q k l : Nat) (hk : k < 4 * q + 3 + 1) :
     have e : ((4 * q + 3 + 1 - k : Nat) : Int) = 4 * ((q : Int) + 1) - k := by omega
     push_cast
     rw [e]
-    exact ⟨16 * ((q : Int) + 1) - 8 * k, by ring⟩
+    exact ⟨16 * ((q : Int) + 1) - 8 * k, by iring⟩
 
 /-- `p·(−k) ≡ 3·(pk) (mod 4)`. -/
 theorem ng_fourP (q k : Nat) (hk : k < 4 * q + 3 + 1) :
@@ -132,7 +133,7 @@ theorem ng_fourP (q k : Nat) (hk : k < 4 * q + 3 + 1) :
     have hm' := congrArg (fun x : Nat => (x : Int)) hm
     push_cast at hm' ⊢
     rw [e]
-    exact ⟨((q : Int) + 1) * ((q : Int) + 1) - ((q : Int) + 1) * k + 3 * t, by linear_combination (-3 : Int) * hm'⟩
+    exact ⟨((q : Int) + 1) * ((q : Int) + 1) - ((q : Int) + 1) * k + 3 * t, by ilinear_combination (-3 : Int) * hm'⟩
 
 theorem gt41_congrP (L : List (List Int)) {a a' b b' : Nat} (ha : a % 4 = a' % 4) (hb : b % 4 = b' % 4) :
     gt41 L a b = gt41 L a' b' := by
@@ -175,7 +176,7 @@ theorem refl4P (L : List (List Int)) (q k l : Nat) (hk : k < 4 * q + 3 + 1) (hl 
     gt41_congrP L (a' := 3 * (((q + 1) * k) % 4)) (ng_fourP q k hk) (m0 ((q + 1) * l)),
     gt41_congrP L (b' := 3 * (((q + 1) * l) % 4)) (m0 ((q + 1) * k)) (ng_fourP q l hl),
     gt41_congrP L (a' := 3 * (((q + 1) * k) % 4)) (b' := 3 * (((q + 1) * l) % 4)) (ng_fourP q k hk) (ng_fourP q l hl)]
-  ring
+  iring
 
 /-- The `(odd, even)` part of `ThrP` vanishes. -/
 theorem symRP (q k l : Nat) (hk : k < 4 * q + 3 + 1) (hl : l < 4 * q + 3 + 1) :
@@ -196,8 +197,8 @@ theorem symIP (q k l : Nat) (hq : q % 2 = 0) (hk : k < 4 * q + 3 + 1) (hl : l < 
       (l % 4) (Nat.mod_lt _ (by decide))]
   unfold TqP sgnP
   by_cases h : (q + 1) % 4 = 1
-  · rw [if_pos h]; ring
-  · rw [if_neg h]; ring
+  · rw [if_pos h]; iring
+  · rw [if_neg h]; iring
 
 /-! ## The Fourier transform -/
 

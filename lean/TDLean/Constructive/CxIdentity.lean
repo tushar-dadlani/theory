@@ -9,6 +9,7 @@
 -/
 import TDLean.Constructive.CxFE4
 import TDLean.Constructive.CxTaylorRep
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -151,13 +152,13 @@ theorem small_bound (m BS k N : Nat) (hN : k ≤ N) :
   refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (A * mq 2 + A * mq 2))
     (e2 := .mul (.const (mq 4)) (.const A)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]
-      push_cast; ring)) (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) (R.ofQ_le (Q.le_trans h
+      first | iring | (push_cast; iring))) (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) (R.ofQ_le (Q.le_trans h
         (Q.mul_le_mul_left' (ofInt_nonneg _) (invSucc_anti hN))))) (R.le_of_eqv (RE.eqv []
           (e1 := .mul (.const (mq 4)) (.const (ofInt (K : Int) * invSucc k)))
           (e2 := .add (.const 0) (.const (ofInt ((4 * K : Nat) : Int) * invSucc k))) fun v => by
             simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
             simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-              show (0 : Q).den = 1 from rfl]; push_cast; ring)))
+              show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))))
 
 theorem esum_zero' {f : Nat → Cx} : ∀ {N : Nat}, (∀ k, k < N → Eqv (f k) (ofR (R.ofQ 0))) →
     Eqv (esum f N) (ofR (R.ofQ 0))

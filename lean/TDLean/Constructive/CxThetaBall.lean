@@ -18,6 +18,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMidpoint2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

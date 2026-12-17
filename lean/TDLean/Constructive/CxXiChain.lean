@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXiStep
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -28,7 +29,7 @@ theorem norm_pow_scale {w : Cx} {c : Q} (hw : ∀ z, R.Eqv (norm (z * w)) (R.ofQ
     exact RE.eqv [norm z] (e1 := .mul (.const c) (.mul (.const (qpw c m)) (.var 0)))
       (e2 := .mul (.const (qpw c m * c)) (.var 0)) fun v => by
         simp only [RE.ev]; generalize qpw c m = a; generalize v 0 = y; unfold Q.Eqv
-        simp only [mul_num, mul_den]; push_cast; ring
+        simp only [mul_num, mul_den]; push_cast; iring
 
 theorem norm_mul_ofR' (z : Cx) (r : R) : R.Eqv (norm (z * ofR r)) (R.abs r * norm z) :=
   R.eqv_trans (norm_respects (mul_comm' _ _)) (norm_ofR_mul _ _)
@@ -69,7 +70,7 @@ theorem axis_dirL (z : Cx) (h : Q) (m : Nat) (h0 : Q.Le 0 h) :
           (e2 := .const 0) fun v => by qr2⟩
     refine R.eqv_trans (norm_respects (mul_respects (eqv_refl z) e)) (R.eqv_trans (norm_mul_ofR' _ _)
       (R.mul_respects (R.eqv_trans (R.abs_neg_eqv _) (R.eqv_trans (R.abs_of_nonneg (R.ofQ_le h0))
-        (R.ofQ_eqv (by unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring)))) (R.eqv_refl _)))
+        (R.ofQ_eqv (by unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring)))) (R.eqv_refl _)))
   exact R.le_of_eqv (R.eqv_trans (R.mul_comm _ _) (R.eqv_symm (norm_pow_scale hw m z)))
 
 theorem axis_dirU (z : Cx) (h : Q) (m : Nat) (h0 : Q.Le 0 h) :
@@ -114,13 +115,13 @@ theorem zc_step (tc : Q) {j : Nat} (hj : j < 10) :
         (.neg (.add (.var 0) (.const (mq (10 - (j + 1)) * invSucc 7)))))
         (e2 := .const (mq (10 - j) * invSucc 7 + -(mq (10 - (j + 1)) * invSucc 7))) fun v => by
           simp only [RE.ev]; generalize mq (10 - j) * invSucc 7 = a; generalize mq (10 - (j + 1)) * invSucc 7 = b
-          generalize v 0 = y; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring,
+          generalize v 0 = y; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring,
      RE.eqv [(wLine (R.ofQ tc)).im] (e1 := .add (.add (.var 0) (.const 0)) (.neg (.add (.var 0) (.const 0))))
         (e2 := .const 0) fun v => by qrh2⟩
   have hq : Q.Eqv (mq (10 - j) * invSucc 7 + -(mq (10 - (j + 1)) * invSucc 7)) (invSucc 7) := by
     have : 10 - j = (10 - (j + 1)) + 1 := by omega
     rw [this]; generalize 10 - (j + 1) = d
-    unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
   exact R.le_of_eqv (R.eqv_trans (norm_respects e) (R.eqv_trans (norm_ofR _) (R.eqv_trans (R.abs_respects
     (R.ofQ_eqv hq)) (R.abs_of_nonneg (R.ofQ_le (invSucc_nonneg 7))))))
 

@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXiA1Sharp
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -53,9 +54,9 @@ theorem nsq_le_T {w : Cx} {T : Nat} (h0 : R.Le (R.ofQ 0) w.re) (h1 : R.Le w.re (
     R.add_respects (R.mul_respects (wk_zero w).1 (wk_zero w).1) (R.mul_respects (wk_zero w).2 (wk_zero w).2)
   have hq : Q.Le (mq 1 * mq 1 + mq T * mq T) (mq (T + 1 + 1) * mq (T + 1 + 1)) := by
     unfold Q.Le mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast
-    calc (1 + (T : Int) * (T : Int) * 1) * 1 = (T : Int) * (T : Int) + 1 := by ring
+    calc (1 + (T : Int) * (T : Int) * 1) * 1 = (T : Int) * (T : Int) + 1 := by iring
       _ ≤ (T : Int) * (T : Int) + (4 * (T : Int) + 4) := Int.add_le_add_left (by omega) _
-      _ = ((T : Int) + 1 + 1) * ((T : Int) + 1 + 1) * 1 := by ring
+      _ = ((T : Int) + 1 + 1) * ((T : Int) + 1 + 1) * 1 := by iring
   refine R.le_trans (R.le_of_eqv e) (R.le_trans (R.add_le_add hr hi) ?_)
   refine R.le_trans (R.le_of_eqv (R.add_respects (ofQ_mulE _ _) (ofQ_mulE _ _))) ?_
   exact R.le_trans (R.le_of_eqv R.ofQ_add) (R.le_trans (R.ofQ_le hq) (R.le_of_eqv (ofQ_mulE' _ _)))

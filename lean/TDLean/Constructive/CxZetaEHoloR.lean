@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxZetaEHolo
 import TDLean.Constructive.CxNearInt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -54,7 +55,7 @@ theorem zE_FB {m : Nat} (hm : Q.Le (mq 4 * rho m) bw) : ∀ w, DS (ctr x0 y0) m 
   refine R.le_trans (R.le_of_eqv (R.eqv_symm e)) (R.le_trans c (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .add (.const (invSucc 0)) (.const (mq BB)))
     (e2 := .const (mq (1 + BB))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den]; push_cast; iring
 
 /-- **The derivative of `(s−1)ζ_E`** on the quarter disc of the box: the termwise derivative of its Taylor series. -/
 def zE_D {m : Nat} (hm : Q.Le (mq 4 * rho m) bw) (z : Cx) (hz : D4 (ctr x0 y0) m z) : Cx :=
@@ -202,7 +203,7 @@ theorem EzE_holo : HoloOn (ERm S kk jj) (fun s hs => EzE N0 S kk jj hN s (ER_clo
     refine R.le_trans (R.le_of_eqv (norm_respects (wr_back _ _))) (R.le_trans c (R.le_of_eqv ?_))
     exact RE.eqv [] (e1 := .add (.const (invSucc 0)) (.const (mq BB)))
       (e2 := .const (mq (1 + BB))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den]; push_cast; iring
   · intro s hs
     exact zE_Dbd hbw8 hN (hRegS hs) hm31 s (hD4S s)
 
@@ -219,7 +220,7 @@ theorem EzE_resp {s s' : Cx} (hs : ER S kk jj s) (hs' : ER S kk jj s') (e : Eqv 
   exact RE.eqv [] (e1 := .add (.const (invSucc k')) (.const (invSucc k')))
     (e2 := .add (.const 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k'))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv invSucc ofInt; simp only [add_num, add_den, mul_num, mul_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 end Region
 

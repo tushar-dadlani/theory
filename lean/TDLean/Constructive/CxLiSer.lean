@@ -20,6 +20,7 @@ import TDLean.Constructive.CxExpRemK
 import TDLean.Constructive.CxMellin
 import TDLean.Constructive.CxRescale
 import TDLean.Constructive.CxRSRot
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -71,7 +72,7 @@ theorem ls_pq_inv2 : ∀ k, Q.Eqv (liPq (invSucc 1) k * liPq (mq 2) k) 1
     have ih := ls_pq_inv2 k
     show Q.Eqv (liPq (invSucc 1) k * invSucc 1 * (liPq (mq 2) k * mq 2)) 1
     refine Q.eqv_trans ?_ (Q.eqv_trans (Q.mul_respects ih (Q.eqv_refl (invSucc 1 * mq 2))) ?_)
-    · unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+    · unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
     · unfold Q.Eqv invSucc mq ofInt; decide
 
 /-- **`yⁿ/n! ≤ 2⁻ⁿ e^{2y}`** for `y ≥ 0`. -/
@@ -178,7 +179,7 @@ theorem ls_rem_pt (v0 h : Cx) {H : Nat} (hH : R.Le (norm h) (R.ofQ (mq H))) (K :
     exact RE.eqv [u] (e1 := .mul (.const (mq 3)) (.mul (.const (mq H)) (.var 0)))
       (e2 := .mul (.const (mq (3 * H))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   have hw2 := Gv_wdecay (norm_le_cxM v0) (3 * H) hu
   refine R.le_of_eqv_of_le (norm_respects e1) (R.le_trans (norm_mul_le _ _) (R.le_trans
     (R.mul_le_mul_nonneg (R.le_trans r hb) (norm_nonneg _)) ?_))

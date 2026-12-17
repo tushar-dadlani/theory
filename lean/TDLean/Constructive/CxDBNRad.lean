@@ -17,6 +17,7 @@
 -/
 import TDLean.Constructive.CxDBNDef
 import TDLean.Constructive.ExpAdd
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -56,20 +57,20 @@ theorem dbr_tm2 : ∀ j, Q.Le (tm (mq 1) (2 * j)) (tm (invSucc 1) j)
       have m0 := Q.mul_le_mul (invSucc_nonneg (2 * j)) (invSucc_le_one (2 * j)) (invSucc_nonneg (2 * j + 1))
         (Q.le_refl (invSucc (2 * j + 1)))
       refine Q.le_trans (Q.le_of_eqv ?_) (Q.le_trans m0 (Q.le_of_eqv ?_))
-      · unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+      · unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
       · unfold Q.Eqv invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).den = 1 from rfl]; push_cast; iring
     have hq0 : Q.Le 0 (mq 1 * invSucc (2 * j) * mq 1 * invSucc (2 * j + 1)) :=
       Q.mul_nonneg (Q.mul_nonneg (Q.mul_nonneg (ofInt_nonneg 1) (invSucc_nonneg _)) (ofInt_nonneg 1)) (invSucc_nonneg _)
     have m := Q.mul_le_mul h0 ih hq0 hq
     refine Q.le_trans (Q.le_of_eqv ?_) (Q.le_trans m (Q.le_of_eqv ?_))
     · generalize tm (mq 1) (2 * j) = a
-      unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
     · generalize tm (invSucc 1) j = a
-      unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+      unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem dbr_half (n : Nat) : Q.Eqv (mq n * invSucc 1 + invSucc 1) (mq (n + 1) * invSucc 1) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- **`c_{n,k} ≤ (n/2)ᵏ/k!`** (`coshⁿ ≤ e^{nx²/2}` coefficientwise). -/
 theorem dbr_up : ∀ n k, Q.Le (dbrC n k) (tm (mq n * invSucc 1) k)
@@ -98,7 +99,7 @@ theorem dbrF_succ (n : Nat) : ∀ k, dbrF (n + 1) (k + 1) = dbrF n (k + 1) + (k 
     rcases Nat.lt_or_ge k n with h | h
     · obtain ⟨d, rfl⟩ : ∃ d, n = k + 1 + d := ⟨n - (k + 1), by omega⟩
       rw [show k + 1 + d + 1 - (k + 1) = d + 1 from by omega, show k + 1 + d - (k + 1) = d from by omega]
-      rw [e, show k + 1 + d - k = d + 1 from by omega]; ring
+      rw [e, show k + 1 + d - k = d + 1 from by omega]; iring
     · have h0 : dbrF n (k + 1) = 0 := by rw [e, show n - k = 0 from by omega, Nat.mul_zero]
       rw [h0, show n + 1 - (k + 1) = 0 from by omega]; simp
 
@@ -116,7 +117,7 @@ theorem dbr_lo_q (a b k : Nat) (t : Q) :
     Q.Eqv (mq a * (t * invSucc 1 * invSucc k) + mq b * t * (mq 1 * mq 1 * invSucc 0 * mq 1 * invSucc 1))
       (mq (a + (k + 1) * b) * (t * invSucc 1 * invSucc k)) := by
   unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-  push_cast; ring
+  push_cast; iring
 
 /-- **`c_{n,k} ≥ n(n−1)⋯(n−k+1)/(2ᵏk!)`**. -/
 theorem dbr_lo : ∀ n k, Q.Le (mq (dbrF n k) * tm (invSucc 1) k) (dbrC n k)
@@ -127,14 +128,14 @@ theorem dbr_lo : ∀ n k, Q.Le (mq (dbrF n k) * tm (invSucc 1) k) (dbrC n k)
     refine Q.le_of_eqv ?_
     generalize tm (invSucc 1) (k + 1) = t
     unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring
+      show (0 : Q).den = 1 from rfl]; push_cast; iring
   | n + 1, 0 => by
     have ih := dbr_lo n 0
     show Q.Le (mq 1 * 1) (dbrC n 0 * tm (mq 1) (2 * (0 - 0)))
     refine Q.le_trans ih (Q.le_of_eqv ?_)
     show Q.Eqv (dbrC n 0) (dbrC n 0 * 1)
     generalize dbrC n 0 = a
-    unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
   | n + 1, k + 1 => by
     have i0 := dbr_lo n k
     have i1 := dbr_lo n (k + 1)
@@ -160,7 +161,7 @@ theorem dbr_lo : ∀ n k, Q.Le (mq (dbrF n k) * tm (invSucc 1) k) (dbrC n k)
     generalize tm (invSucc 1) k = t
     unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add,
       show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-    push_cast; ring
+    push_cast; iring
 
 /-! ## Falling factorials against powers -/
 
@@ -181,11 +182,11 @@ theorem dbrF_pow (n : Nat) : ∀ k, n ^ k * n ≤ dbrF n k * n + k * k * n ^ k
       have e1 : (k + d) ^ k * (k + d) * (k + d) = ((k + d) ^ k * (k + d)) * (k + d) := rfl
       have m1 := Nat.mul_le_mul_right (k + d) ih
       have e2 : (dbrF (k + d) k * (k + d) + k * k * (k + d) ^ k) * (k + d) =
-          dbrF (k + d) k * d * (k + d) + dbrF (k + d) k * k * (k + d) + k * k * ((k + d) ^ k * (k + d)) := by ring
+          dbrF (k + d) k * d * (k + d) + dbrF (k + d) k * k * (k + d) + k * k * ((k + d) ^ k * (k + d)) := by iring
       rw [e2] at m1
       have m2 := Nat.mul_le_mul_right (k + d) h1
       have e3 : (k + 1) * (k + 1) * ((k + d) ^ k * (k + d)) =
-          k * k * ((k + d) ^ k * (k + d)) + 2 * ((k + d) ^ k * k * (k + d)) + (k + d) ^ k * (k + d) := by ring
+          k * k * ((k + d) ^ k * (k + d)) + 2 * ((k + d) ^ k * k * (k + d)) + (k + d) ^ k * (k + d) := by iring
       rw [e3]
       have e4 : (k + d) ^ k * k * (k + d) ≤ 2 * ((k + d) ^ k * k * (k + d)) := by omega
       omega
@@ -199,7 +200,7 @@ theorem dbrF_pow (n : Nat) : ∀ k, n ^ k * n ≤ dbrF n k * n + k * k * n ^ k
       calc n ^ k * n * n ≤ k * k * n ^ k * n := Nat.mul_le_mul_right _ this
         _ ≤ (k + 1) * (k + 1) * (n ^ k * n) := by
           have : k * k ≤ (k + 1) * (k + 1) := Nat.mul_le_mul (Nat.le_succ k) (Nat.le_succ k)
-          calc k * k * n ^ k * n = k * k * (n ^ k * n) := by ring
+          calc k * k * n ^ k * n = k * k * (n ^ k * n) := by iring
             _ ≤ (k + 1) * (k + 1) * (n ^ k * n) := Nat.mul_le_mul_right _ this
 
 end Cx

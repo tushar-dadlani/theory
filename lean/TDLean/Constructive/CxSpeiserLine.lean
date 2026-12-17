@@ -17,6 +17,7 @@
 -/
 import TDLean.Constructive.CxXiLogd
 import TDLean.Constructive.CxXidLine
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -34,7 +35,7 @@ theorem R.eqv_zero_of_mul_apart {p x : R} {m : Nat} (hp : R.Le (R.ofQ (invSucc m
   exact R.le_of_eqv_of_le (RE.eqv [Z] (e1 := .var 0)
     (e2 := .mul (.const (mq (m + 1))) (.mul (.var 0) (.const (invSucc m)))) fun v => by
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring)
+        invSucc, Int.natCast_mul]; push_cast; iring)
     (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) h1) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (mq (m + 1))) (.const 0)) (e2 := .const 0) fun v => by qringc)))
 

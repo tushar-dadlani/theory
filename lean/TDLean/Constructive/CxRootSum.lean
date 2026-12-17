@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZeroModel
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -103,7 +104,7 @@ theorem mm_inv {m : Nat} {x : R} (h : R.Le (R.ofQ (invSucc 0)) (R.ofQ (mq (m * m
     (e2 := .mul (.const (invSucc (m * m - 1))) (.const (invSucc 0))) fun v => by qrc; try simp)) (R.le_trans t
       (R.le_of_eqv (RE.eqv [x] (e1 := .mul (.const (invSucc (m * m - 1))) (.mul (.const (mq (m * m))) (.var 0)))
         (e2 := .var 0) fun v => ?_)))
-  simp only [RE.ev]; rw [← hm2]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; ring
+  simp only [RE.ev]; rw [← hm2]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
 
 /-- **The partial-fraction sum**: `−Re Σ 1/(x − z) ≤ (#roots)·2/δ` when each root is to the left of `x`
 or at distance `≥ δ`. -/
@@ -113,7 +114,7 @@ theorem wsum_re_lower {m : Nat} (hm : 1 ≤ m) {x : Cx} {δ : Q} (hδ : 0 < δ.n
     R.Le (-(wsumL zs m x).re) (R.ofQ (mq zs.length * (mq 2 * Q.inv δ hδ)))
   | [], _, _ => R.le_of_eqv (RE.eqv [] (e1 := .neg (.const 0)) (e2 := .const (mq 0 * (mq 2 * Q.inv δ hδ)))
       fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring)
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring)
   | z :: zs, hsep, hcase => by
     have ih := wsum_re_lower hm hδ zs (fun w hw => hsep w (List.Mem.tail _ hw)) (fun w hw => hcase w (List.Mem.tail _ hw))
     have hmul := wkn_mul (hsep z (List.Mem.head _))
@@ -132,7 +133,7 @@ theorem wsum_re_lower {m : Nat} (hm : 1 ≤ m) {x : Cx} {δ : Q} (hδ : 0 < δ.n
     exact RE.eqv [] (e1 := .add (.const (mq 2 * Q.inv δ hδ)) (.const (mq zs.length * (mq 2 * Q.inv δ hδ))))
       (e2 := .const (mq (z :: zs).length * (mq 2 * Q.inv δ hδ))) fun v => by
         simp only [RE.ev, List.length_cons]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]
-        push_cast; ring
+        push_cast; iring
 
 end Cx
 

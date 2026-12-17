@@ -16,6 +16,7 @@
 import TDLean.Constructive.CxTestFn
 import TDLean.Constructive.CxRealPow
 import TDLean.Constructive.CxLowPt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -52,7 +53,7 @@ theorem expC_add {a b : Nat → Cx} {A B : Nat} (hA : ExpCoeffs a A) (hB : ExpCo
   R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (hA n) (hB n)) (R.le_of_eqv (RE.eqv []
     (e1 := .add (.const (mq A * tm (mq 1) n)) (.const (mq B * tm (mq 1) n))) (e2 := .const (mq (A + B) * tm (mq 1) n))
     fun v => by simp only [RE.ev]; generalize tm (mq 1) n = t; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num,
-      mul_den]; push_cast; ring)))
+      mul_den]; push_cast; iring)))
 
 /-- **`Σ (aₙ + bₙ) zⁿ = Σ aₙ zⁿ + Σ bₙ zⁿ`.** -/
 theorem psum_add {a b : Nat → Cx} {A B : Nat} (hA : ExpCoeffs a A) (hB : ExpCoeffs b B) (z : Cx) :
@@ -77,7 +78,7 @@ theorem expC_scale {a : Nat → Cx} {A : Nat} (hA : ExpCoeffs a A) {c : Cx} (hc 
     (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (Q.mul_nonneg (ofInt_nonneg _) (tm_nonneg 1 n))) (pow_norm_one hc n))
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq A * tm (mq 1) n)) (.const (mq 1))) (e2 := .const (mq A * tm (mq 1) n))
         fun v => by simp only [RE.ev]; generalize mq A * tm (mq 1) n = t; unfold Q.Eqv mq ofInt; simp only [mul_num,
-          mul_den]; push_cast; ring))))
+          mul_den]; push_cast; iring))))
 
 theorem tfscale_term_alg (a P Q : Cx) : Eqv (a * (P * Q)) ((a * P) * Q) :=
   CE.eqv [a, P, Q] (e1 := .mul (.var 0) (.mul (.var 1) (.var 2))) (e2 := .mul (.mul (.var 0) (.var 1)) (.var 2))
@@ -302,7 +303,7 @@ theorem tfS_big (z : Cx) : R.Le (norm (z * z * tfS z)) (R.ofQ (mq 6) * R.exp (R.
     (.mul (.const (mq 2)) (.var 0))) (.const 0)) (e2 := .mul (.const (mq 6)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = e; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
         show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- `‖z‖² ‖f̂‖ ≤ 24 e^{|y|}` (the ℓ¹ norm is only quasi-multiplicative: `‖ab‖ ≥ ½‖a‖‖b‖`). -/
 theorem tfS_big2 (z : Cx) :

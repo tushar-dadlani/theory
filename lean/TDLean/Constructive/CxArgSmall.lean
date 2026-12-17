@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxZetaExp
 import TDLean.Constructive.CxKneser
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -51,7 +52,7 @@ theorem rpow1_half : R.Eqv (R.rpowNeg (R.ofQ 1) 1) (R.ofQ (invSucc 1)) := by
       (R.exp_lnat 1)
   refine R.eqv_trans (RE.eqv [R.rpowNeg (R.ofQ 1) 1] (e1 := .var 0)
     (e2 := .mul (.mul (.var 0) (.const (mq 2))) (.const (invSucc 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring) ?_
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)) ?_
   refine R.eqv_trans (R.mul_respects (R.mul_respects (R.eqv_refl _) (R.eqv_symm hE)) (R.eqv_refl _)) ?_
   refine R.eqv_trans (R.mul_respects (R.eqv_trans (R.mul_comm _ _) (R.exp_mul_exp_neg _)) (R.eqv_refl _)) ?_
   exact RE.eqv [] (e1 := .mul (.const 1) (.const (invSucc 1))) (e2 := .const (invSucc 1)) fun v => by qr2
@@ -65,7 +66,7 @@ theorem rpowNeg_two_pow : ∀ m : Nat, R.Le (R.rpowNeg (R.ofQ (mq m)) 1) (R.ofQ 
       R.eqv_trans (R.exp_respects (R.neg_respects (R.mul_respects (RE.eqv [] (e1 := .const (mq (m + 1)))
         (e2 := .add (.const (mq m)) (.const 1)) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring) (R.eqv_refl _)))) (rpow_split _ _ _)
+            show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)) (R.eqv_refl _)))) (rpow_split _ _ _)
     refine R.le_trans (R.le_of_eqv hs) (R.le_trans (rmul_le2 (rpowNeg_two_pow m) (R.le_of_eqv rpow1_half)
       (R.ofQ_le (invSucc_nonneg _)) (R.exp_nonneg _)) (R.le_of_eqv ?_))
     have h1 : 1 ≤ 2 ^ m := Nat.one_le_two_pow
@@ -73,7 +74,7 @@ theorem rpowNeg_two_pow : ∀ m : Nat, R.Le (R.rpowNeg (R.ofQ (mq m)) 1) (R.ofQ 
     refine RE.eqv [] (e1 := .mul (.const (invSucc (2 ^ m - 1))) (.const (invSucc 1)))
       (e2 := .const (invSucc (2 ^ (m + 1) - 1))) fun v => ?_
     simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast
-    rw [Nat.cast_sub h1, Nat.cast_sub h2, pow_succ]; push_cast; ring
+    rw [Int.natCast_sub h1, Int.natCast_sub h2, Nat.pow_succ]; first | iring | (push_cast; iring)
 
 /-- The constant of `Cx.zeta_near_exp` decreases in `σ`. -/
 theorem zNc_mono {σ σ' : R} (h : R.Le σ' σ) : R.Le (zNc σ) (zNc σ') := by
@@ -87,7 +88,7 @@ theorem zNc_le_pow {σ : R} {m : Nat} (h : R.Le (R.ofQ (mq (2 + m))) σ) :
   refine R.le_trans (zNc_mono h) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
     (R.le_trans (R.le_of_eqv (R.exp_respects (R.neg_respects (R.mul_respects (RE.eqv []
       (e1 := .add (.const (mq (2 + m))) (.neg (.const (mq 2)))) (e2 := .const (mq m)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]; first | iring | (push_cast; iring))
       (R.eqv_refl _))))) (rpowNeg_two_pow m))) (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .mul (.const (mq 2)) (.const (invSucc (2 ^ m - 1))))
     (e2 := .const (mq 2 * invSucc (2 ^ m - 1))) fun _ => Q.eqv_refl _
@@ -99,7 +100,7 @@ theorem two_pow_inv_half {m : Nat} (hm : 2 ≤ m) : Q.Le (mq 2 * invSucc (2 ^ m 
   have h1 : 1 ≤ 2 ^ m := Nat.one_le_two_pow
   generalize 2 ^ m = P at h4 h1 ⊢
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-  rw [Nat.cast_sub h1]; push_cast; omega
+  rw [Int.natCast_sub h1]; push_cast; omega
 
 /-- **On the right edge, `|arg ζ(2w)| ≤ 4/2^m`** when `2x₂ ≥ m + 2`, `m ≥ 2`. -/
 theorem zlogR_im_small {r : Rct} {M : Nat} (hM : r.Bd M) {k : Nat} (h14 : Q.Le (invSucc 3) r.x2)

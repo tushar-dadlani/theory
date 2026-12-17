@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXiPoly
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -172,7 +173,7 @@ theorem tS_inv {M r α β : Q} (hM : Q.Le 0 M) (hr : Q.Le 0 r)
     ∀ N, Q.Le (tS M r N + α * tM M r N + β * Constructive.qpw (M * r) N) β
   | 0 => Q.le_of_eqv (show Q.Eqv (0 + α * 0 + β * 1) β by
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)
+        show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)
   | N + 1 => by
     have ih := tS_inv hM hr hc1 hc2 N
     have hT := tM_nonneg hM hr N

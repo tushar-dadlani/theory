@@ -16,6 +16,7 @@
   Nothing here is progress on RH. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxQShiftG
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -63,7 +64,7 @@ theorem qv_norm_pow {x : Cx} {θ : Q} (hθ : Q.Le 0 θ) (h : R.Le (normSq x) (R.
   exact RE.eqv [P] (e1 := .mul (.const (mq 4)) (.mul (.var 0) (.var 0)))
     (e2 := .mul (.mul (.const (mq 2)) (.var 0)) (.mul (.const (mq 2)) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]
-      push_cast; ring
+      push_cast; iring
 
 /-- `‖r‖ ≤ 41/16`, `normSq a ≤ 1/9` ⇒ `normSq (r a) ≤ (41/44)²`. -/
 theorem qv_ratio {r a : Cx} (hr : R.Le (norm r) (R.ofQ (mq 41 * invSucc 15)))
@@ -189,7 +190,7 @@ theorem qv_ck (s : Cx) (k : Nat) (X : Cx) :
     refine R.eqv_trans (RE.eqv [] (e1 := .mul (.const (tm (mq 1) k)) (.const (mq (fact k))))
       (e2 := .const (mq (fact k) * tm (mq 1) k)) fun v => by
         simp only [RE.ev]; generalize tm (mq 1) k = t; generalize fact k = F
-        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring) (R.ofQ_eqv (tm_fact k))
+        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring) (R.ofQ_eqv (tm_fact k))
   refine eqv_trans (CE.eqv [ecoef k, pow (qxr s) k, ofR (R.ofQ (mq (fact k))), X]
     (e1 := .mul (.mul (.var 0) (.var 1)) (.mul (.var 2) (.var 3)))
     (e2 := .mul (.mul (.var 1) (.var 3)) (.mul (.var 0) (.var 2))) (fun v => by cering) (fun v => by cering)) ?_
@@ -307,7 +308,7 @@ theorem qv_two_inv (N : Nat) {d : R} (h : R.Le d (R.ofQ (invSucc (2 * N + 1)))) 
     (e1 := .mul (.const (mq 2)) (.const (invSucc (2 * N + 1))))
     (e2 := .const (invSucc (2 * N + 1) + invSucc (2 * N + 1))) fun v => by
       simp only [RE.ev]; generalize invSucc (2 * N + 1) = q; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring) (R.ofQ_eqv (invSucc_double N))))
+      simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring) (R.ofQ_eqv (invSucc_double N))))
 
 /-- **`t ↦ kern(f(t))` is locally uniformly continuous** for `f` 2-Lipschitz and bounded on `[−A, A]`. -/
 theorem qv_kern_loc {f : R → Cx} {B : Nat → Nat} (hd : ∀ x y, R.Le (norm (f x + -f y)) (R.ofQ (mq 2) * R.abs (x + -y)))
@@ -345,7 +346,7 @@ theorem qv_GKdec {K : Nat} (hG : TDecay (gedgeF S0.adm) K) {s : Cx} (hs0 : R.Le 
       (e1 := .mul (.mul (.const (mq K)) (.var 0)) (.const (mq 8))) (e2 := .mul (.const (mq (K * 8))) (.var 0))
       fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]
-        push_cast; ring)))
+        push_cast; iring)))
 
 /-- **`Φ(s) = ∫_ℝ G(t)K_s(z_t) dt`** (line `Re w = 3/4`), for `0 ≤ Re s ≤ 3/4`. -/
 def qvPhi {K : Nat} (hG : TDecay (gedgeF S0.adm) K) {s : Cx} (hs0 : R.Le (R.ofQ 0) s.re)
@@ -445,7 +446,7 @@ theorem qv_D_bd {s : Cx} (hs0 : R.Le (R.ofQ 0) s.re) (hs1 : R.Le s.re (R.ofQ (mq
       (.mul (.const (mq (2 * (3 + 1)))) (.mul (.const (mq 2)) (.var 0)))))
     (e2 := .mul (.const (mq 16)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt invSucc
-      simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+      simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 theorem qv_tail_pt {K : Nat} (hG : TDecay (gedgeF S0.adm) K) {s : Cx} (hs0 : R.Le (R.ofQ 0) s.re)
     (hs1 : R.Le s.re (R.ofQ (mq 3 * invSucc 3))) (hr : R.Le (norm (qxr s)) (R.ofQ (mq 41 * invSucc 15))) (n i : Nat)
@@ -460,7 +461,7 @@ theorem qv_tail_pt {K : Nat} (hG : TDecay (gedgeF S0.adm) K) {s : Cx} (hs0 : R.L
   exact RE.eqv [r2 i, P] (e1 := .mul (.mul (.const (mq K)) (.var 0)) (.mul (.const (mq 16)) (.var 1)))
     (e2 := .mul (.mul (.const (mq (16 * K))) (.var 1)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; generalize v 1 = y; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **The line part**: `‖Σ_{k≤n} c_k a_k − Φ(s) − ∫_{−2}^{2} G·D_n‖ ≤ 8·(2·16K θ^{n+1})`. -/
 theorem qv_line {K : Nat} (hG : TDecay (gedgeF S0.adm) K) {s : Cx} (hs0 : R.Le (R.ofQ 0) s.re)

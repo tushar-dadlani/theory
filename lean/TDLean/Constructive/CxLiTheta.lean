@@ -15,6 +15,7 @@
 import TDLean.Constructive.CxLiPoly
 import TDLean.Constructive.CxThetaTrunc
 import TDLean.Constructive.CxThetaQuart
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -120,7 +121,7 @@ abbrev li_uci_kgT {v : Cx} (hv : R.Le v.re (R.ofQ (invSucc 1))) (k : Nat) :=
 
 theorem li_q_add0 (m : Q) : Q.Eqv (m + 0) m := by
   unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 theorem li_quartK_nonneg {Nv Ce Fm eδ eA : Q} (h1 : Q.Le 0 Nv) (h2 : Q.Le 0 Ce) (h3 : Q.Le 0 Fm) (h4 : Q.Le 0 eδ)
     (h5 : Q.Le 0 eA) : Q.Le 0 (quartK Nv Ce Fm eδ eA) := by

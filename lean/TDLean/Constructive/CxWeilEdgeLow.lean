@@ -22,6 +22,7 @@
 import TDLean.Constructive.CxWeilSplit
 import TDLean.Constructive.CxCountLog
 import TDLean.Constructive.CxZetaLowMu
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -81,7 +82,7 @@ theorem rE_normA {A : Nat} {t : R} (ht : R.Le (R.abs t) (R.ofQ (mq A))) : R.Le (
   refine R.le_trans (R.add_le_add (R.abs_ofQ_le (by decide : Q.Le (Q.abs (invSucc 3 + invSucc 1)) (mq 1))) ht)
     (R.le_of_eqv ?_)
   exact RE.eqv [] (e1 := .add (.const (mq 1)) (.const (mq A))) (e2 := .const (mq (A + 1))) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
 
 /-- `rE t ∈ FD 3 (A+2) 3` for `|t| ≤ A`. -/
 theorem rE_fdA {A : Nat} {t : R} (ht : R.Le (R.abs t) (R.ofQ (mq A))) : FD 3 (A + 2) 3 (rE t) :=
@@ -109,7 +110,7 @@ theorem wcm_le {a b : Q} {ca cb : Nat} (ha : Q.Le (invSucc ca) a) (hb : Q.Le (in
   have h1 : 1 ≤ (ca + 1) * (cb + 1) := Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos _)
   unfold cmW Q.Eqv invSucc; simp only [mul_num, mul_den]
   have e : (ca + 1) * (cb + 1) - 1 + 1 = (ca + 1) * (cb + 1) := by omega
-  rw [e]; push_cast; ring
+  rw [e]; push_cast; iring
 
 /-- **The constant of the lower bound of `|ξ|` on the right edge**, `|t| ≤ A`. -/
 abbrev cXE (A : Nat) : Nat := cmW 15 (cmW 3 (cmW 3 (cmW (mE A) (cmW (GLA (A + 2)) (zK 1)))))

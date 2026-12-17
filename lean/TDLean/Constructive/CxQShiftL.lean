@@ -11,6 +11,7 @@
   Nothing here is progress on RH. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxQShiftK
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -82,7 +83,7 @@ theorem qw_sum {e X Y : Q} (he : Q.Le 0 e) (hX : Q.Le (X + X) 1) (hY : Q.Le (Y +
   have g : ∀ Z : Q, R.Eqv (R.ofQ (e * Z + e * Z)) (R.ofQ e * R.ofQ (Z + Z)) := fun Z =>
     RE.eqv [] (e1 := .const (e * Z + e * Z)) (e2 := .mul (.const e) (.const (Z + Z))) fun v => by
       simp only [RE.ev]; generalize e = a; generalize Z = b; unfold Q.Eqv
-      simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul]; push_cast; iring
   have m : ∀ {Z c : Q}, Q.Le (Z + Z) c → R.Le (R.ofQ (e * Z + e * Z)) (R.ofQ e * R.ofQ c) := fun hZ =>
     R.le_trans (R.le_of_eqv (g _)) (R.mul_le_mul_left' (R.ofQ_le he) (R.ofQ_le hZ))
   refine R.le_trans (R.add_le_add (R.add_le_add (m hX) (m hX)) (m hY)) (R.le_of_eqv ?_)
@@ -90,7 +91,7 @@ theorem qw_sum {e X Y : Q} (he : Q.Le 0 e) (hX : Q.Le (X + X) 1) (hY : Q.Le (Y +
     (e2 := .const (mq 10 * e)) fun v => by
       simp only [RE.ev]; generalize e = a; unfold Q.Eqv mq ofInt
       simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem qw_ci (X : Cx) : R.Le (norm X) (norm (cI * X)) := by
   have e : Eqv X (-(cI * (cI * X))) :=
@@ -149,7 +150,7 @@ theorem qw_zsq (u : R) : R.Eqv ((qsZ u).re * (qsZ u).re) (R.ofQ (mq 4) * (R.abs 
     (e1 := .mul (.mul (.const (mq 2)) (.var 0)) (.mul (.const (mq 2)) (.var 0)))
     (e2 := .mul (.const (mq 4)) (.mul (.var 0) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]
-      push_cast; ring) (R.mul_respects (R.eqv_refl _) (R.eqv_symm (abs_sq_eqv u))))
+      push_cast; iring) (R.mul_respects (R.eqv_refl _) (R.eqv_symm (abs_sq_eqv u))))
 
 theorem qw_A9 {u : R} (hu : R.Le (R.ofQ (mq 2)) (R.abs u)) : R.Le (R.ofQ (mq 9)) (normSq (qmA (qsZ u))) :=
   qw_im_sq (R.eqv_trans (RE.eqv [(qsZ u).re, (qsZ u).im]
@@ -177,7 +178,7 @@ theorem qw_tail_pt {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (k i : Nat) (u : R)
   exact RE.eqv [r2 i] (e1 := .mul (.mul (.const (mq K)) (.var 0)) (.const (mq 2 * qzB k)))
     (e2 := .mul (.const (qwT K k)) (.var 0)) fun v => by
       simp only [RE.ev, qwT]; generalize v 0 = x; generalize mq 2 * qzB k = q; unfold Q.Eqv
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **The tails**: `‖a_k − ∫_{−2}^{2}‖ ≤ 8·K·2k!/3^{k+1}`. -/
 theorem qw_tail {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (k : Nat) :
@@ -195,7 +196,7 @@ theorem qw_final (K B : Nat) (q : Q) :
       (.mul (.mul (.const (mq 2)) (.const (mq K * (mq 2 * q)))) (.const (mq (0 + 2))))))
     (e2 := .const (mq (16 * K + 20 * B) * q)) fun v => by
       simp only [RE.ev]; generalize q = x; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul, Int.natCast_add]; push_cast; ring
+      simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul, Int.natCast_add]; push_cast; iring
 
 /-- **`‖a_k‖ ≤ M·k!/3^{k+1}`** with `M = 16K + 20B₀`, for a lower bound `1/(c+1)` of `ξ` on the box. -/
 theorem qa_bd_of {K : Nat} (hG : TDecay (gedgeF S0.adm) K) {c : Nat}

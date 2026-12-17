@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNewmanIdent
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -187,7 +188,7 @@ theorem ePow_ctrm1 (ℓ : R) : Eqv (ePow ℓ (ctr (-1) 0)) (exp (ofR (-ℓ))) :=
 theorem farLo {x : R} {q a ρ : Q} (h : Q.Le (q + ρ) a) (hx : R.Le (R.ofQ a) x) :
     R.Le (R.ofQ ρ) (R.abs (x + -R.ofQ q)) :=
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const ρ) (e2 := .add (.const (q + ρ)) (.neg (.const q)))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring))
+    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring))
     (R.le_trans (R.add_le_add (R.le_trans (R.ofQ_le h) hx) (R.le_refl _)) (R.le_abs_self' _))
 
 /-- The kernel `1/(s(s+1))` (the inverses wherever `|s|, |s+1| ≥ 1`). -/

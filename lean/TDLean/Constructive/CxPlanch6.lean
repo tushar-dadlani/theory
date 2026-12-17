@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPlanch5
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -67,7 +68,7 @@ theorem e_gEa_ge {E W : Nat} (hE : E + 1 = W * W) {t : R} (ht : R.Le (R.abs t) (
     refine R.eqv_trans (R.mul_respects (R.eqv_refl _) (ofQ_mulE _ _)) (R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv ?_))
     have hE' : (E : Int) + 1 = (W : Int) * W := by have := congrArg (fun n : Nat => (n : Int)) hE; push_cast at this; exact this
     unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-    push_cast; rw [hE']; ring
+    push_cast; rw [hE']; iring
   refine R.le_trans (R.le_of_eqv (R.eqv_symm R.exp_zero)) (R.le_trans (R.exp_mono ?_) (R.le_of_eqv (R.exp_add _ _)))
   refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 0) (e2 := .add (.const 1) (.neg (.const 1))) fun _ => by
     simp only [RE.ev]; unfold Q.Eqv; decide)) (R.add_le_add (R.le_refl _) (R.neg_le_neg h1))

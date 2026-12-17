@@ -19,6 +19,7 @@
   RH is open; nothing here bears on it. Definitions and series only. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLiCoef
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -149,7 +150,7 @@ theorem jg_lz_ser (h : Cx) {U : Nat} (hU : R.Le (norm h) (R.ofQ (mq U))) (N : Na
     (e2 := .mul (.const (liPq (invSucc 1) (2 * N + 1 + 1) * mq (jK U))) (.const (mq 8))) fun v => ?_
   simp only [RE.ev]; generalize liPq (invSucc 1) (2 * N + 1 + 1) = p; generalize jK U = g
   unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 /-! ## The series of `ξ` at `s = 1/2` -/
 
@@ -271,7 +272,7 @@ theorem jg_ser (h : Cx) {U : Nat} (hU : R.Le (norm h) (R.ofQ (mq U))) (N : Nat) 
   simp only [RE.ev]; generalize liPq (invSucc 1) (2 * N + 1 + 1) = p; generalize jK U = g
   unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add,
     show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 /-! ## Coefficient bounds -/
 
@@ -279,9 +280,9 @@ theorem jg_ser (h : Cx) {U : Nat} (hU : R.Le (norm h) (R.ofQ (mq U))) (N : Nat) 
 theorem jg_q8 (t l : Q) (F g : Nat) (h : Q.Eqv (mq F * t) 1) :
     Q.Eqv (mq 2 * t * (mq F * l * mq g * mq 4)) (mq (8 * g) * l) := by
   have e1 : Q.Eqv (mq 2 * t * (mq F * l * mq g * mq 4)) ((mq F * t) * (mq (8 * g) * l)) := by
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   refine Q.eqv_trans e1 (Q.eqv_trans (Q.mul_respects h (Q.eqv_refl _)) ?_)
-  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem jg_absx {a : R} {q c : Q} (hq : Q.Le 0 q) (h : R.Le (R.abs a) (R.ofQ c)) :
     R.Le (R.abs (R.ofQ q * a)) (R.ofQ (q * c)) :=
@@ -309,13 +310,13 @@ theorem jg_nle1 (X g : Nat) : 16 * X + g ≤ 17 * X + g + 1 := by omega
 
 theorem jg_q0 (g : Nat) : Q.Eqv (1 + invSucc 7 * (mq (8 * g) * 1)) (mq (g + 1) * 1) := by
   unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem jg_q1 (p g : Nat) (l : Q) :
     Q.Eqv (mq 2 * (mq (8 * g) * l) + invSucc 7 * (mq (8 * g) * (l * invSucc p * invSucc p)))
       (mq (16 * ((p + 1) * (p + 1) * g) + g) * (l * invSucc p * invSucc p)) := by
   unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-  push_cast; ring
+  push_cast; iring
 
 /-- **`|b_n| ≤ A_p·(p+1)^{−2n}`** for every `p`: the Taylor coefficients of `ξ` at `s = 1/2` decay faster than any
 geometric sequence, with explicit constants. -/

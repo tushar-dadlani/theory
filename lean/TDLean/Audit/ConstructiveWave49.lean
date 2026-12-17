@@ -11,7 +11,7 @@ import TDLean.Constructive.CxZero
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.R.le_zero_of_not_pos' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.R.le_zero_of_not_pos' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.le_zero_of_not_pos
 

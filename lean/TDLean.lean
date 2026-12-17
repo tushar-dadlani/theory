@@ -1265,6 +1265,9 @@ import TDLean.Core.EuclidCore
 -- Constructive arithmetic core -- choice-free counting
 import TDLean.Core.CountingCore
 
+-- Constructive arithmetic core -- `iring`, a choice-free ring normaliser on Int/Nat without Mathlib
+import TDLean.Core.Ring
+
 -- Constructive ladder -- rationals to analysis, choice-free
 import TDLean.Constructive.Complete
 import TDLean.Constructive.Continuous
@@ -4024,6 +4027,7 @@ import TDLean.Audit.ConstructiveWave280b
 import TDLean.Audit.ConstructiveWave280c
 import TDLean.Audit.ConstructiveWave281
 import TDLean.Audit.CoreWave6
+import TDLean.Audit.CoreRing
 import TDLean.Audit.FactorWave1
 import TDLean.Audit.FactorWave2
 import TDLean.Audit.FactorWave3

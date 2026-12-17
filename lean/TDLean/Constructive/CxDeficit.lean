@@ -37,6 +37,7 @@ import TDLean.Constructive.CxRHGood
 import TDLean.Constructive.CxZetaLineZero
 import TDLean.Constructive.CxXiLocNZ
 import TDLean.Constructive.CxRH51
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -96,7 +97,7 @@ theorem scB_hi (a b : Q) : Q.Le b (mq (scB a b)) := sc_le_mq b (Nat.le_add_left 
 
 theorem scB_len (a b : Q) : Q.Le (b + -a) (mq (2 * scB a b + 1)) := by
   have h1 : Q.Le (-a) (mq (scB a b)) :=
-    Q.le_trans (Q.neg_le_neg' (scB_lo a b)) (Q.le_of_eqv (by unfold Q.Eqv; simp only [neg_num, neg_den]; ring))
+    Q.le_trans (Q.neg_le_neg' (scB_lo a b)) (Q.le_of_eqv (by unfold Q.Eqv; simp only [neg_num, neg_den]; iring))
   exact Q.le_trans (Q.add_le_add (scB_hi a b) h1) (Q.le_trans (Q.le_of_eqv (mq_addQ _ _)) (mqw_mono (by omega)))
 
 theorem sc_inv_up {a b : Q} (hab : Q.Lt 0 (b + -a)) (h : SgnChg false a b) : BInv RXi a b (a, b) :=
@@ -218,7 +219,7 @@ theorem sc_apart {z w : Cx} {hi lo G : Q} (hz : R.Le z.im (R.ofQ hi)) (hw : R.Le
 /-- A gap `1/(g+1)` between the intervals is a gap `1/(2g+2)` between the half-intervals. -/
 theorem sc_half_gap {b a' : Q} {g : Nat} (h : Q.Le (b + invSucc g) a') :
     Q.Le (b * invSucc 1 + invSucc (2 * g + 1)) (a' * invSucc 1) :=
-  Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))
+  Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring))
     (Q.le_trans (Q.mul_le_mul_left' (invSucc_nonneg 1) h) (Q.le_of_eqv (Q.mul_comm _ _)))
 
 /-! ## Lists of sign changes and the deficit -/
@@ -362,38 +363,38 @@ is decided on a rational approximation, and the first-order estimate `|Ξ(x) + I
 
 theorem sc_q1 {y p e d c : Q} (h1 : Q.Le y (p + -e)) (h2 : Q.Le (d + c) e) : Q.Le (y + c) (p + -d) :=
   Q.le_of_add_le_add_right (w := d) (Q.le_trans (Q.le_of_eqv (by
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring))
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring))
     (Q.le_trans (Q.add_le_add h1 h2) (Q.le_of_eqv (by
-      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring))))
+      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring))))
 
 theorem sc_q2 {y p e d c : Q} (h1 : Q.Le (p + e) y) (h2 : Q.Le (d + c) e) : Q.Le ((p + d) + c) y :=
-  Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring))
+  Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring))
     (Q.le_trans (Q.add_le_add (Q.le_refl p) h2) h1)
 
 theorem sc_q3 {y p ρ m C : Q} (h : Q.Le (y + C) (p + ρ)) (hm : Q.Le (m + (ρ + ρ)) C) : Q.Le (y + m) (p + -ρ) :=
   Q.le_of_add_le_add_right (w := ρ + ρ) (Q.le_trans (Q.le_of_eqv (by
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring))
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring))
     (Q.le_trans (Q.add_le_add (Q.le_refl y) hm) (Q.le_trans h (Q.le_of_eqv (by
-      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring)))))
+      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring)))))
 
 theorem sc_q4 {y p ρ m C : Q} (h : Q.Le ((p + -ρ) + C) y) (hm : Q.Le (m + (ρ + ρ)) C) : Q.Le ((p + ρ) + m) y :=
   Q.le_trans (Q.le_of_eqv (by
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring))
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring))
     (Q.le_trans (Q.add_le_add (Q.le_refl (p + -ρ)) hm) h)
 
 theorem sc_two_half (x : Q) : Q.Eqv ((mq 2 * x) * invSucc 1) x := by
-  unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem sc_q5 {p ρ E : Q} (h : Q.Le (ρ + ρ) E) :
     Q.Le ((mq 2 * (p + ρ)) * invSucc 1) ((mq 2 * (p + -ρ)) * invSucc 1 + E) :=
   Q.le_trans (Q.le_of_eqv (sc_two_half _)) (Q.le_trans (Q.le_of_eqv (by
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring))
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring))
     (Q.add_le_add (Q.le_of_eqv (Q.eqv_symm (sc_two_half (p + -ρ)))) h))
 
 theorem sc_pos4 {p ρ : Q} (h : Q.Lt 0 ρ) : Q.Lt 0 (mq 2 * (p + ρ) + -(mq 2 * (p + -ρ))) :=
   Q.lt_of_lt_of_le (Q.lt_zero_mul (by decide : Q.Lt 0 (mq 4)) h) (Q.le_of_eqv (by
     unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]
-    push_cast; ring))
+    push_cast; iring))
 
 theorem sc_ofQ_sub (p ρ : Q) : R.Eqv (R.ofQ (p + -ρ)) (R.ofQ p + -R.ofQ ρ) :=
   RE.eqv [] (e1 := .const (p + -ρ)) (e2 := .add (.const p) (.neg (.const ρ))) fun _ => Q.eqv_refl _
@@ -534,7 +535,7 @@ theorem sc_rho {n m : Nat} (h : 2 * m + 1 ≤ n) : Q.Le (invSucc n + invSucc n) 
   Q.le_trans (Q.add_le_add (invSucc_anti h) (invSucc_anti h)) (Q.le_of_eqv (invSucc_double m))
 
 theorem sc_half_two (x : Q) : Q.Eqv (invSucc 1 * (mq 2 * x)) x := by
-  unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem sc_q6 {y m a : Q} (hm : Q.Le 0 m) (h : Q.Le (y + m) a) : Q.Le y a :=
   Q.le_trans (Q.le_add_of_nonneg_right hm) h
@@ -708,10 +709,10 @@ theorem sc_exists {n : Nat} (H : HData n) (hL : OnLine H) (j : Nat) (hj : j < H.
 theorem sc_half_gap' {b a' : Q} {g : Nat} (h : Q.Le a' (b + invSucc g)) :
     Q.Le (a' * invSucc 1) (b * invSucc 1 + invSucc (2 * g + 1)) :=
   Q.le_trans (Q.le_of_eqv (Q.mul_comm _ _)) (Q.le_trans (Q.mul_le_mul_left' (invSucc_nonneg 1) h)
-    (Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)))
+    (Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring)))
 
 theorem sc_q7 {E G F : Q} (h1 : Q.Le (E + E) G) (h2 : Q.Le (G + G) F) : Q.Le (E + G + E) F :=
-  Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring))
+  Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring))
     (Q.le_trans (Q.add_le_add (Q.le_refl G) h1) h2)
 
 theorem sc_close {yi yj : R} {Ai Bi Aj Bj E G : Q} (i2 : R.Le yi (R.ofQ Bi)) (i3 : Q.Le Bi (Ai + E))

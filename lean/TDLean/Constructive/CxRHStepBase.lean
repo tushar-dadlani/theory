@@ -14,6 +14,7 @@
 import TDLean.Constructive.CxRHStep
 import TDLean.Constructive.CxNewmanApart
 import TDLean.Constructive.CxEFLowBox
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,7 +30,7 @@ def stKA (q : Nat) : Nat :=
 
 theorem st_one_le (q : Nat) : Q.Le (invSucc 1) (1 + invSucc q) := by
   unfold Q.Le; simp only [add_num, add_den, invSucc, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; ring_nf; omega
+  push_cast; iring_nf; omega
 
 /-- **`Re s ≥ 1 + 1/(q+1)`**: `‖(s−1)ζ(s)‖ ≥ 1/(stKA q + 1)`. -/
 theorem st_caseA {j S q : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (R.ofQ (mq S)))

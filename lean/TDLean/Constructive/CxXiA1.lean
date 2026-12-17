@@ -28,6 +28,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxXiEpsD
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -48,7 +49,7 @@ theorem a1_gap (k : Nat) : Q.Lt (invSucc (2 * k + 1) + (invSucc (8 * k + 7) + in
     Int.mul_pos (Int.mul_pos (by omega) (by omega)) (by omega)
   have e : (1 * ((2 * (k:Int) + 1 + 1) * ((8 * ↑k + 7 + 1) * (8 * ↑k + 7 + 1)))) -
       (1 * ((8 * (k:Int) + 7 + 1) * (8 * ↑k + 7 + 1)) + (1 * (8 * ↑k + 7 + 1) + 1 * (8 * ↑k + 7 + 1)) * (2 * ↑k + 1 + 1)) *
-      (↑k + 1) = 32 * (((k:Int) + 1) * ((k:Int) + 1) * ((k:Int) + 1)) := by ring
+      (↑k + 1) = 32 * (((k:Int) + 1) * ((k:Int) + 1) * ((k:Int) + 1)) := by iring
   omega
 
 /-- `1 ≤ (c+1)·x` from `1/(c+1) ≤ x`. -/
@@ -58,7 +59,7 @@ theorem one_le_of_inv {x : R} {c : Nat} (h : R.Le (R.ofQ (invSucc c)) x) :
     (e2 := .mul (.const (mq (c + 1))) (.const (invSucc c))) fun _ => ?_))
     (R.le_trans (R.le_of_eqv (R.eqv_symm (ofQ_mulE _ _))) (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) h))
   simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-  simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+  simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- Enlarging the constant. -/
 theorem one_le_mono {x : R} {a b : Nat} (hab : a ≤ b) (hx : R.Le (R.ofQ 0) x) (h : R.Le (R.ofQ 1) (R.ofQ (mq a) * x)) :
@@ -73,7 +74,7 @@ theorem one_le_mul2 {x y : R} {a b : Nat} (hx : R.Le (R.ofQ 1) (R.ofQ (mq a) * x
     simp only [RE.ev]; unfold Q.Eqv; decide)) (R.le_trans h (R.le_of_eqv ?_))
   exact RE.eqv [x, y] (e1 := .mul (.mul (.const (mq a)) (.var 0)) (.mul (.const (mq b)) (.var 1)))
     (e2 := .mul (.const (mq (a * b))) (.mul (.var 0) (.var 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem xa1_cancel_add_alg (a b : Cx) : Eqv ((a + b) + -a) b :=
   ⟨RE.eqv [a.re, a.im, b.re, b.im] (e1 := .add (.add (.var 0) (.var 2)) (.neg (.var 0))) (e2 := .var 2)
@@ -245,11 +246,11 @@ theorem gapm32 : Q.Lt (-(mq 3) + (invSucc 4 + invSucc 4)) (-(mq 2)) := by decide
 
 theorem neg_q_le {x : R} {c : Q} (h : R.Le x (R.ofQ (-c))) : R.Le (R.ofQ c) (-x) :=
   R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const c) (e2 := .neg (.const (-c))) fun _ => by
-    simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)) (R.neg_le_neg h)
+    simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)) (R.neg_le_neg h)
 
 theorem le_neg_q {x : R} {c : Q} (h : R.Le (R.ofQ (-c)) x) : R.Le (-x) (R.ofQ c) :=
   R.le_trans (R.neg_le_neg h) (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (-c))) (e2 := .const c) fun _ => by
-    simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring))
+    simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring))
 
 /-- **A1 for `ξ` to the right of the critical line, `|Im v| ≤ T`, from the rate data.** -/
 theorem xi_A1rightD {σ0 : Q} (hD : ZeroFreeHalfPlaneUD (R.ofQ σ0)) {m0 j m : Nat}
@@ -346,10 +347,10 @@ theorem sLo3_le12 (σ0 : Q) (K : Nat) : Q.Le (sLo3 σ0 K K) (σ0 + mq 12 * invSu
     Q.add_le_add (Q.add_le_add (Q.add_le_add (Q.add_le_add (Q.add_le_add (Q.le_refl _) (Q.le_refl _)) (thS_le K))
       (Q.le_refl _)) h4) hS3
   refine Q.le_trans hsum (Q.le_of_eqv ?_)
-  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem q12_eqv (d : Nat) : Q.Eqv (mq 12 * invSucc (12 * d + 11)) (invSucc d) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- The band `½ + 1/(d+1) ≤ Re 2u ≤ 2`, i.e. `Re s ≥ ½ + δ` with `δ = 1/(d+1)`. -/
 abbrev XiBandD (d : Nat) (u : Cx) : Prop :=

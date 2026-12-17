@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxUQ
 import TDLean.Constructive.CxZFDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -105,7 +106,7 @@ theorem q_nearU (P : UPar) (T j : Nat) {s : Cx} (hs : (ucR P T j).In s) (him : R
         (etaD_norm_le hs1 hS5)) (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)))) (R.le_of_eqv ?_))
     exact RE.eqv [] (e1 := .add (.const (mq (etaB 1 5))) (.mul (.const (mq 3)) (.const (mq (etaDB 1 5)))))
       (e2 := .const (mq (etaB 1 5 + 3 * etaDB 1 5))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
   exact R.le_of_eqv_of_le (norm_respects (qTotU_eq hz)) (rQ_bd' (uR P (T + 3)) s hz hA)
 
 /-! ### Away from the real axis: Cauchy's estimate -/
@@ -180,7 +181,7 @@ theorem q_farU (P : UPar) (T j : Nat) {s : Cx} (hs : (ucR P T j).In s) (hr : ¬ 
       (R.abs_of_nonneg (ccq_nonneg T)) (R.eqv_refl _))) (R.le_trans (R.mul_le_mul_left' (ccq_nonneg T) hG) ?_))
     refine R.le_of_eqv (R.eqv_trans (RE.eqv [] (e1 := .mul (.const (ccq T)) (.mul (.const (mq (T + 5)))
       (.const (mq (zD (zaT T)))))) (e2 := .const (ccq T * mq ((T + 5) * zD (zaT T)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring) ?_)
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring) ?_)
     exact R.ofQ_eqv (Q.eqv_trans (ccq_mul T) (by decide))
   have d := cauchy_deriv (F := fun z => ofR (R.ofQ (ccq T)) * GT hw hbox z)
     (F' := fun z => ofR (R.ofQ (ccq T)) * GTD hw hbox z) hF
@@ -196,7 +197,7 @@ theorem q_farU (P : UPar) (T j : Nat) {s : Cx} (hs : (ucR P T j).In s) (hr : ¬ 
         (R.abs (R.ofQ (ccq T)) * norm (GTD hw hbox s))) :=
       R.eqv_trans (RE.eqv [norm (GTD hw hbox s)] (e1 := .var 0)
         (e2 := .mul (.mul (.const (mq ((T + 5) * zD (zaT T)))) (.const (ccq T))) (.var 0)) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, ccq]; push_cast; ring)
+          simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, ccq]; push_cast; iring)
         (R.eqv_trans (RE.eqv [norm (GTD hw hbox s), R.ofQ (ccq T)]
           (e1 := .mul (.mul (.const (mq ((T + 5) * zD (zaT T)))) (.var 1)) (.var 0))
           (e2 := .mul (.const (mq ((T + 5) * zD (zaT T)))) (.mul (.var 1) (.var 0))) fun v => by qr2)
@@ -205,7 +206,7 @@ theorem q_farU (P : UPar) (T j : Nat) {s : Cx} (hs : (ucR P T j).In s) (hr : ¬ 
       (R.le_of_eqv_of_le (R.eqv_symm (norm_ofR_mul _ _)) d)) (R.le_of_eqv ?_))
     exact RE.eqv [] (e1 := .mul (.const (mq ((T + 5) * zD (zaT T)))) (.const (mq (2 * (1 * 2)) * mq (3 * (umT P T + 1)))))
       (e2 := .const (mq (GBU P T))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv GBU; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv GBU; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
   -- `Q = −G'/G` at `s`
   have hbs : Box (s.re.seq (32 * umT P T + 31)) (s.im.seq (32 * umT P T + 31)) (mq 4 * rho (umT P T)) s :=
     DB_box hDB (R.le_trans hnear (R.ofQ_le (near_le_db _)))

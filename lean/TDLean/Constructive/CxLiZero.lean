@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxLiComp
 import TDLean.Constructive.CxRootsUnity
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -131,7 +132,7 @@ theorem lz_bern {x : R} (hx : R.Le (R.ofQ 0) x) : ∀ K,
         (.add (.const 1) (.var 0))) fun v => ?_
     simp only [RE.ev]; generalize v 0 = y; generalize lzT K = T
     unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 end Cx
 

@@ -11,7 +11,7 @@ import TDLean.Constructive.CxZetaConj
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cj_add
 
-/-- info: 'TDLean.Constructive.Cx.cj_neg' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.cj_neg' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cj_neg
 

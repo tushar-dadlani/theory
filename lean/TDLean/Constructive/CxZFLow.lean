@@ -11,6 +11,7 @@
 import TDLean.Constructive.CxZFRound
 import TDLean.Constructive.CxZeroFree
 import TDLean.Constructive.CxZetaLowMu
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -46,13 +47,13 @@ theorem qA (X : Nat) : Q.Le (1 + invSucc (2 * X + 1) + invSucc (4 * X + 3)) (1 +
   generalize (X : Int) = x at *
   have h2 : 0 ≤ x * x := Int.mul_nonneg h0 h0
   have h3 : 0 ≤ x * x * x := Int.mul_nonneg h2 h0
-  ring_nf; ring_nf at h2 h3; omega
+  iring_nf; iring_nf at h2 h3; omega
 
 theorem qB (X : Nat) (r : Q) (h : Q.Lt (1 + invSucc (2 * X + 1)) r) :
     Q.Le (1 + invSucc (4 * X + 3)) (r + -invSucc (4 * X + 3)) := by
   have h1 : Q.Le (1 + invSucc (4 * X + 3)) (1 + invSucc (2 * X + 1) + -invSucc (4 * X + 3)) := by
     unfold Q.Le invSucc; simp only [add_num, add_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+      show (1 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
   exact Q.le_trans h1 (Q.add_le_add (Q.le_of_lt h) (Q.le_refl _))
 
 theorem qL' (L X : Nat) (hL : 1 ≤ L) : Q.Le (invSucc (8 * X + 11)) (mq L * invSucc (4 * X + 3)) := by
@@ -61,7 +62,7 @@ theorem qL' (L X : Nat) (hL : 1 ≤ L) : Q.Le (invSucc (8 * X + 11)) (mq L * inv
   unfold Q.Le invSucc mq ofInt; simp only [mul_num, mul_den]
   have h : ((4 * X + 3 + 1 : Nat) : Int) ≤ ((L * (4 * X + 3 + 1) : Nat) : Int) :=
     Int.ofNat_le.2 (Nat.le_trans (by omega : 4 * X + 3 + 1 ≤ 1 * (4 * X + 3 + 1)) (Nat.mul_le_mul_right _ hL))
-  push_cast at h ⊢; ring_nf; ring_nf at h; omega
+  push_cast at h ⊢; iring_nf; iring_nf at h; omega
 
 /-- **`|ζ| ≥ 1/(8X+12)` on the whole log⁹ region.** -/
 theorem zeta_low_reg (T : Nat) {s : Cx} (ht1 : R.Le (R.ofQ 1) (R.abs s.im)) (htT : R.Le (R.abs s.im) (R.ofQ (mq T)))

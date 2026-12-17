@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSD41Q3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -51,7 +52,7 @@ theorem sqsum41_bd (n : Nat) : ∀ N,
     obtain ⟨h1, h2⟩ := sqsum41_bd n N
     show chIsum _ N + (if (N + 1) * (N + 1) ≤ n then ((N : Int) + 1) else 0) ≤ n ∧
       chIsum _ N + (if (N + 1) * (N + 1) ≤ n then ((N : Int) + 1) else 0) ≤ (((N + 1) * (N + 1) : Nat) : Int)
-    have hc : (((N + 1) * (N + 1) : Nat) : Int) = ((N * N : Nat) : Int) + 2 * (N : Int) + 1 := by push_cast; ring
+    have hc : (((N + 1) * (N + 1) : Nat) : Int) = ((N * N : Nat) : Int) + 2 * (N : Int) + 1 := by push_cast; iring
     by_cases h : (N + 1) * (N + 1) ≤ n
     · have hh := Int.ofNat_le.mpr h
       rw [if_pos h, hc]
@@ -93,7 +94,7 @@ theorem inner41_bd (n : Nat) (a : Int) :
       rw [cs41_congr (g := fun i => if ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) - a * a then
           T41 (md164 a) (md164 (-((i : Int) + 1))) * a else 0) fun i _ => by
         beta_reduce
-        have e : -((i : Int) + 1) * -((i : Int) + 1) = ((i : Int) + 1) * ((i : Int) + 1) := by ring
+        have e : -((i : Int) + 1) * -((i : Int) + 1) = ((i : Int) + 1) * ((i : Int) + 1) := by iring
         by_cases h : a * a + ((i : Int) + 1) * ((i : Int) + 1) = (n : Int)
         · rw [if_pos (by rw [e]; exact h), if_pos (by omega)]
         · rw [if_neg (by rw [e]; exact h), if_neg (by omega)]]
@@ -148,7 +149,7 @@ theorem c41L_lin_aux (n : Nat) (F : Int → Int)
     have := key n
     omega
   have sqc : ∀ i : Nat, ((i : Int) + 1) * ((i : Int) + 1) = (((i + 1) * (i + 1) : Nat) : Int) := fun i => by
-    push_cast; ring
+    push_cast; iring
   have hp : (chIsum (fun i => F ((i : Int) + 1)) n).natAbs ≤ 3 * n := hpos _ fun i => by
     have := hFb ((i : Int) + 1)
     rw [sqc] at this
@@ -157,7 +158,7 @@ theorem c41L_lin_aux (n : Nat) (F : Int → Int)
     · rw [if_neg h]; rw [if_neg (fun h' => h (Int.ofNat_le.mp h'))] at this; omega
   have hm : (chIsum (fun i => F (-((i : Int) + 1))) n).natAbs ≤ 3 * n := hpos _ fun i => by
     have := hFb (-((i : Int) + 1))
-    have e : -((i : Int) + 1) * -((i : Int) + 1) = (((i + 1) * (i + 1) : Nat) : Int) := by push_cast; ring
+    have e : -((i : Int) + 1) * -((i : Int) + 1) = (((i + 1) * (i + 1) : Nat) : Int) := by push_cast; iring
     rw [e] at this
     by_cases h : (i + 1) * (i + 1) ≤ n
     · rw [if_pos h]; rw [if_pos (Int.ofNat_le.mpr h)] at this; omega

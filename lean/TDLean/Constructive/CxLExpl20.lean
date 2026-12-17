@@ -27,6 +27,7 @@ import TDLean.Constructive.CxBudgetTools
 import TDLean.Constructive.CxClamp
 import TDLean.Constructive.CxHurHolo
 import TDLean.Constructive.CxOddM3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -102,7 +103,7 @@ theorem gauK_re (δ a : Q) (w : Cx) :
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Int.natCast_mul,
         show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-      push_cast; ring
+      push_cast; iring
 
 theorem sq_of_abs {u X : R} (h : R.Le (R.abs u) X) : R.Le (u * u) (X * X) :=
   R.le_trans (R.le_of_eqv (R.eqv_symm (abs_sq_eqv u))) (rmul_le2 h h (R.le_trans (R.abs_nonneg _) h) (R.abs_nonneg _))

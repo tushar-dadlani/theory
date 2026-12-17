@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxNewmanGlobal
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -26,7 +27,7 @@ abbrev nq (Rp : Nat) : Q := invSucc (Rp * Rp + 2 * Rp)
 
 theorem nq_R2 (Rp : Nat) : Q.Eqv (mq ((Rp + 1) * (Rp + 1)) * nq Rp) 1 := by
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-- **Newman's kernel** `1/(s−1) + (s−1)/R²`. -/
 def nkern (Rp m : Nat) (s : Cx) : Cx :=
@@ -53,7 +54,7 @@ theorem W_le_q (hW0 : R.Le (R.ofQ 0) W) (hP : R.Eqv (W * (a * a + b * b)) (R.ofQ
     (e2 := .mul (.mul (.var 0) (.const (mq ((Rp + 1) * (Rp + 1))))) (.const (nq Rp)))
     fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring))
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)))
     (R.le_trans (R.mul_le_mul_nonneg (R.mul_le_mul_left' hW0 hR) (R.ofQ_le (invSucc_nonneg _)))
       (R.le_of_eqv (R.eqv_trans (R.mul_respects hP (R.eqv_refl _)) (RE.eqv []
         (e1 := .mul (.const 1) (.const (nq Rp))) (e2 := .const (nq Rp)) fun v => by qr2))))
@@ -69,7 +70,7 @@ theorem q_sub_W (hP : R.Eqv (W * (a * a + b * b)) (R.ofQ 1))
       (RE.eqv [W] (e1 := .mul (.var 0) (.mul (.const (nq Rp))
         (.const (mq ((Rp + 1) * (Rp + 1)))))) (e2 := .var 0) fun v => by
           simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [mul_num, mul_den, mq,
-            ofInt, invSucc, Int.natCast_mul]; push_cast; ring))
+            ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)))
   exact R.eqv_trans (R.add_respects e1 (R.neg_respects e2)) (RE.eqv [a, b, W]
     (e1 := .add (.mul (.const (nq Rp)) (.mul (.var 2) (.add (.mul (.var 0) (.var 0))
       (.mul (.var 1) (.var 1))))) (.neg (.mul (.var 2) (.mul (.const (nq Rp))
@@ -93,14 +94,14 @@ theorem nkern_parts (Rp m : Nat) (s : Cx) :
     (e2 := .add (.mul (.var 0) (.var 2)) (.mul (.var 0) (.const (nq Rp)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring))
+        show (0 : Q).den = 1 from rfl]; iring))
     (R.abs_respects (RE.eqv [s.re + -R.ofQ 1, s.im + -R.ofQ 0, wK 1 0 m s]
     (e1 := .add (.neg (.mul (.var 1) (.var 2))) (.add (.mul (.var 0) (.const 0))
       (.mul (.var 1) (.const (nq Rp)))))
     (e2 := .add (.neg (.mul (.var 1) (.var 2))) (.mul (.var 1) (.const (nq Rp)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring))
+        show (0 : Q).den = 1 from rfl]; iring))
 
 theorem first_part {a W : R} {q : Q} (hW0 : R.Le (R.ofQ 0) W) (hWq : R.Le W (R.ofQ q))
     (hq : Q.Le 0 q) :
@@ -156,7 +157,7 @@ theorem nkern_top {Rp E E' : Nat} (hE : E ≤ E') {s : Cx} (hfar : Far 1 0 E s)
       (.mul (.mul (.const (nq Rp)) (.const (nq Rp))) (.mul (.var 0) (.const (mq (Rp + 1)))))))
     (e2 := .mul (.var 0) (.const (mq 3 * nq Rp))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [add_num, add_den, mul_num,
-        mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+        mul_den, mq, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **The right side**: `‖N(s)‖ ≤ 3/R` for `|Re z| = R`, `|Im z| ≤ R`. -/
 theorem nkern_right {Rp E E' : Nat} (hE : E ≤ E') {s : Cx} (hfar : Far 1 0 E s)
@@ -190,7 +191,7 @@ theorem nkern_right {Rp E E' : Nat} (hE : E ≤ E') {s : Cx} (hfar : Far 1 0 E s
             fun v => by
               simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
                 Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-                show (0 : Q).den = 1 from rfl]; ring)) (R.ofQ_le (invSucc_nonneg _)))))
+                show (0 : Q).den = 1 from rfl]; iring)) (R.ofQ_le (invSucc_nonneg _)))))
   have T2 : R.Le (R.abs (-(b * W) + b * R.ofQ (nq Rp))) (R.ofQ (mq (Rp + 1)) * R.ofQ (nq Rp)) :=
     R.le_trans (R.le_of_eqv (R.eqv_trans (R.abs_respects (RE.eqv [b, W]
       (e1 := .add (.neg (.mul (.var 0) (.var 1))) (.mul (.var 0) (.const (nq Rp))))
@@ -201,7 +202,7 @@ theorem nkern_right {Rp E E' : Nat} (hE : E ≤ E') {s : Cx} (hfar : Far 1 0 E s
       (.mul (.const (mq (Rp + 1))) (.const (nq Rp))))
     (e2 := .const (mq 3 * (mq (Rp + 1) * nq Rp))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **Away from `0`**: `‖N(s)‖ ≤ 2(E+1) + ‖s − 1‖/R²`. -/
 theorem nkern_far {Rp E E' : Nat} (hE : E ≤ E') {s : Cx} (hfar : Far 1 0 E s) :

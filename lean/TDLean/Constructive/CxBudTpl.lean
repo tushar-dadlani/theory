@@ -24,6 +24,7 @@
   Not progress on RH; RH stays open. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMeshPSD
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -57,7 +58,7 @@ theorem budM2q (l : Nat) : Q.Eqv (spM2q (budL (l + 3))) 0 := by
     (0 : Q).num * (qi 8 * bq (l + 1) * bq (l + 1) + (qi (-32) * bq (l + 2) * bq (l + 2) +
       (qi 48 * bq (l + 3) * bq (l + 3) + (qi (-32) * bq (l + 4) * bq (l + 4) + (qi 8 * bq (l + 5) * bq (l + 5) + 0))))).den
   simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 theorem budM2 : ∀ l : Nat, Eqv (spM2 (budL l)) (ofR (R.ofQ 0))
   | 0 => eqv_trans (spM2_q _) (ofR_respR (R.ofQ_eqv (by unfold Q.Eqv; decide)))
@@ -287,7 +288,7 @@ abbrev bdq (n : Int) : Q := ⟨n, D, hD⟩
 theorem bdq_add (a b : Int) : R.Eqv (R.ofQ (bdq D hD (a + b))) (R.ofQ (bdq D hD a) + R.ofQ (bdq D hD b)) := by
   refine R.eqv_trans (R.ofQ_eqv ?_) (ofQ_add' _ _)
   show (a + b) * ((D * D : Nat) : Int) = (a * D + b * D) * (D : Int)
-  push_cast; ring
+  push_cast; iring
 
 theorem dq_mul (p a : Int) : R.Eqv (R.ofQ (bdq D hD (p * a))) (R.ofQ (qi p) * R.ofQ (bdq D hD a)) := by
   refine R.eqv_trans (R.ofQ_eqv ?_) (ofQ_mul2 _ _)

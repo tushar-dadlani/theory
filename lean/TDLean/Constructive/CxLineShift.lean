@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLine
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -23,7 +24,7 @@ theorem argW_abs (n : Nat) (τ : R) :
     (R.clampQ_hi (show Q.Le 0 2 by unfold Q.Le; decide) τ)) (R.le_of_eqv (RE.eqv []
     (e1 := .add (.const (mq n)) (.const 2)) (e2 := .const (mq (n + 2))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den,
-        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring)))
+        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))))
     (R.le_trans (R.neg_le_neg (R.add_le_add (R.ofQ_le (ofInt_nonneg n)) (R.clampQ_lo 0 2 τ)))
       (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .neg (.add (.const 0) (.const 0)))
         (e2 := .const 0) fun v => by qr2)) (R.ofQ_le (ofInt_nonneg _))))
@@ -134,7 +135,7 @@ theorem shift_piece {ω' : Nat → Nat → Nat} (hU' : LocUC (fun u => f (u + R.
         (clamp_self (Q.le_trans hq0 hx0) (Q.le_trans hx1 (by unfold Q.Le; decide)))
         (R.eqv_symm (clamp_self (Q.le_trans hq0 hx0) hx1))))
   have e6 := intI_endpoints UW UW (W_respects hU n) (by unfold Q.Eqv; decide : Q.Eqv 1 (0 + 1))
-    (by unfold Q.Eqv; simp only [add_num, add_den]; ring : Q.Eqv (1 + q) (q + 1)) b1_2 b12 b011 bq1
+    (by unfold Q.Eqv; simp only [add_num, add_den]; iring : Q.Eqv (1 + q) (q + 1)) b1_2 b12 b011 bq1
   have e7 := intI_shift 1 UW U2 (W_respects hU n) q_abs0 hq b011 bq1
   have e8 : Eqv (intI _ U2 q_abs0 hq) (Bq hU h0 h1 (n + 1)) :=
     intI_congr_on U2 (pc_uc hU (argR_abs (n + 1))) q_abs0 hq q_abs0 hq hq0 fun x hx0 hx1 =>
@@ -196,7 +197,7 @@ theorem Bq_small {K : Nat} (hD : RDecay f K) {k m : Nat} (hkm : k ≤ m) :
     R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.rpow_nonneg _ m)
   have eq0 : Q.Eqv q (q - 0) := by
     simp only [Q.sub_def']; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   have hq' : Q.Le (Q.abs (q - 0)) (mq 1) := Q.le_of_eqv_of_le (Q.abs_respects eq0) hq
   refine R.le_trans (intI_bound_R _ q_abs0 hq hC fun τ _ => hD m _ (argR_ge m τ)) ?_
   refine R.le_trans (R.add_le_add (R.mul_le_mul_left' hC (R.ofQ_le hq'))
@@ -206,7 +207,7 @@ theorem Bq_small {K : Nat} (hD : RDecay f K) {k m : Nat} (hkm : k ≤ m) :
     (e1 := .add (.mul (.var 0) (.const (mq 1))) (.mul (.var 0) (.const (mq 1))))
     (e2 := .mul (.const (mq 2)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring) (two_C_eqv _ _)))
+      simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)) (two_C_eqv _ _)))
     (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (sq_inv_le hkm))
 
 /-- **Rational shifts**: `∫_0^∞ f(u + q) du = ∫_0^∞ f − ∫_0^q f` for `0 < q < 1`. -/
@@ -228,7 +229,7 @@ theorem HInt_shiftQ {ω' : Nat → Nat → Nat} {K K' : Nat} (hD : RDecay f K)
         (e2 := .const (ofInt ((2 + 2 * K : Nat) : Int) * invSucc k)) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
           simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add, Int.natCast_mul]
-          push_cast; ring
+          first | iring | (push_cast; iring)
 
 end
 

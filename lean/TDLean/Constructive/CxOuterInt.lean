@@ -21,6 +21,7 @@
 import TDLean.Constructive.CxSegPt
 import TDLean.Constructive.CxLogPolyE
 import TDLean.Constructive.CxKnData
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -38,7 +39,7 @@ theorem bernR {ρ : R} (h0 : R.Le (R.ofQ 0) ρ) (h1 : R.Le ρ (R.ofQ 1)) :
   | 0 => R.le_of_eqv (RE.eqv [ρ] (e1 := .add (.const 1) (.neg (.const 1)))
       (e2 := .mul (.const (mq 0)) (.add (.const 1) (.neg (.var 0)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)
   | n + 1 => by
     have ih := bernR h0 h1 n
     have hp := R.pw_le_one h0 h1 n
@@ -51,7 +52,7 @@ theorem bernR {ρ : R} (h0 : R.Le (R.ofQ 0) ρ) (h1 : R.Le ρ (R.ofQ 1)) :
         (.mul (.const 1) (.add (.const 1) (.neg (.var 0)))))
       (e2 := .mul (.const (mq (n + 1))) (.add (.const 1) (.neg (.var 0)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **`(−x)^{2n} = x^{2n}` and `(−x)^{2n+1} = −x^{2n+1}`**. -/
 theorem pw_negE {x x' : R} (hx : R.Eqv x' (-x)) :
@@ -147,7 +148,7 @@ theorem even_term (hs : 0 < s.num) (hw : R.Le (normSq w) (R.ofQ s * R.ofQ s)) (h
     exact RE.eqv [R.ofQ 1 + -ρ, R.pw (R.ofQ s) (2 * J + 2)]
       (e1 := .mul (.const (invSucc (2 * J + 1))) (.mul (.mul (.const (mq (2 * J + 1 + 1))) (.var 0)) (.var 1)))
       (e2 := .mul (.var 0) (.var 1)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt]; push_cast; iring
   -- the weight
   have hY0 : R.Le (R.ofQ 0) (R.ofQ (invSucc (2 * J + 2)) * (R.pw (R.ofQ β) (2 * J + 3) + R.pw (R.ofQ β) (2 * J + 3))) :=
     R.mul_nonneg (R.ofQ_le (invSucc_nonneg _)) (R.add_nn hB hB)
@@ -326,7 +327,7 @@ theorem int_sumIn_ge {c N M K : Nat} (hK : 1 ≤ K) {ρ' a b t : Q} {Ll : R} (ha
         -(Ll * (R.ofQ b + -R.ofQ a))] (e1 := .mul (.const (mq 0)) (.var 0))
       (e2 := .mul (.const 0) (.add (.const b) (.neg (.const a)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring)
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring)
   | q :: L, h, ω, hU => by
     have hρ0 : Q.Le 0 ρ' := Q.le_trans (invSucc_nonneg c) hρ
     have hq := h q List.mem_cons_self
@@ -351,7 +352,7 @@ theorem int_sumIn_ge {c N M K : Nat} (hK : 1 ≤ K) {ρ' a b t : Q} {Ll : R} (ha
         (.mul (.const (mq L.length)) (.add (.var 0) (.neg (.mul (.var 1) (.add (.const b) (.neg (.const a))))))))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt]
-        push_cast; ring)
+        push_cast; iring)
 
 /-! ## Polynomials are uniformly continuous -/
 

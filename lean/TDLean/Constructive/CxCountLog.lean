@@ -19,6 +19,7 @@ import TDLean.Constructive.CxStirCont
 import TDLean.Constructive.CxGamAll
 import TDLean.Constructive.CxXiConj
 import TDLean.Constructive.CxLowPt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -112,7 +113,7 @@ theorem rpow_two_le {σ : R} (h : R.Le (R.ofQ (mq 2)) σ) (n : Nat) : R.Le (R.rp
   have e2 := R.exp_mul_exp_neg (R.ofQ (mq 2) * R.lnat n)
   have hq : Q.Eqv 1 (mq ((n + 1) ^ 2) * qisq n) := by
     unfold Q.Eqv mq ofInt qisq; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; push_cast; iring
   unfold R.rpowNeg
   generalize R.ofQ (mq 2) * R.lnat n = x at e1 e2
   refine R.eqv_trans (RE.eqv [R.exp (-x)] (e1 := .var 0) (e2 := .mul (.var 0) (.const 1)) fun v => by qringc) ?_
@@ -310,7 +311,7 @@ theorem rhoA_bd {j : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) w.re
     R.Le (norm (rhoA hd)) (R.ofQ (mq (2 * ((2 * j + 2) * (2 * j + 2))))) :=
   R.le_trans (dLim_norm_real (rkS_dbound hd) (R.ofQ_le (ofInt_nonneg _)) (rkS_dbound hd))
     (R.le_of_eqv (R.eqv_trans (mq_mul _ _) (R.ofQ_eqv (by
-      generalize (2 * j + 2) * (2 * j + 2) = K; unfold Q.Eqv mq ofInt; push_cast; ring))))
+      generalize (2 * j + 2) * (2 * j + 2) = K; unfold Q.Eqv mq ofInt; push_cast; iring))))
 
 /-- The bound on `‖L‖`. -/
 def BLa (j S e' S' e3 S3 : Nat) : Nat :=

@@ -16,6 +16,7 @@
 import TDLean.Constructive.CxRSRotate
 import TDLean.Constructive.CxThetaCx
 import TDLean.Constructive.CxHardyNum
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -259,7 +260,7 @@ theorem Hth_decay {w : Cx} {S : Nat} (hS : R.Le (norm w) (R.ofQ (mq S))) {φ : Q
     refine R.le_trans (R.exp_mono (re_wu_le hS hu0 hu1 hu2)) (R.le_trans (R.le_of_eqv (R.exp_add _ _)) ?_)
     refine R.mul_le_mul_left' (R.exp_nonneg _) (R.le_trans (R.exp_mono (R.le_trans (R.mul_le_mul_left' hS0 (R.ofQ_le hbB))
       (R.le_of_eqv (R.eqv_symm (ofQ_mul2 _ _))))) ?_)
-    exact R.le_of_eqv_of_le (R.exp_respects (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+    exact R.le_of_eqv_of_le (R.exp_respects (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)))
       (exp_le_eB (S * Bb))
   have hP := Psi_strip hc (clS_DK hc hφ z) hu0 (R.le_refl _) hu1 hu2
   have hA := exp_absorb (S := S) (Kk := Kk) hu0
@@ -275,7 +276,7 @@ theorem Hth_decay {w : Cx} {S : Nat} (hS : R.Le (norm w) (R.ofQ (mq S))) {φ : Q
     (e1 := .mul (.mul (.const (mq 2)) (.mul (.var 0) (.const (mq (eB (S * Bb)))))) (.mul (.mul (.var 1) (.const (mq (Kk + 1)))) (.const (mq (0 + 2)))))
     (e2 := .mul (.const (mq (2 * eB (S * Bb) * ((Kk + 1) * (0 + 2))))) (.mul (.var 0) (.var 1))) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; generalize eB (S * Bb) = E
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)) ?_
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring)) ?_
   refine R.le_trans (R.mul_le_mul_left' hC0 (R.le_trans hA (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
     (R.le_trans hEn (exp_neg_n_le n))))) (R.le_of_eqv ?_)
   exact RE.eqv [R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc 0)) n]
@@ -284,7 +285,7 @@ theorem Hth_decay {w : Cx} {S : Nat} (hS : R.Le (norm w) (R.ofQ (mq S))) {φ : Q
     (e2 := .mul (.const (mq (KsTh S Kk Bb))) (.var 0)) fun v => by
       simp only [RE.ev]; unfold KsTh; generalize v 0 = a; generalize eB (S * Bb) = E
       generalize eB ((S + 1) * (S + 1) * (Kk + 1)) = E'
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 end Cx
 

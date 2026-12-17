@@ -17,6 +17,7 @@
   RH is open; nothing here bears on it. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxJgPos1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -147,7 +148,7 @@ theorem jt_D_tail (j M : Nat) :
     (e2 := .const (ofInt ((jmB j : Nat) : Int) * invSucc M)) fun v => by
       simp only [RE.ev]; unfold jmB; generalize jmCk j = a; generalize jmCk (j + 1 + 1) = b
       unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-! ## The algebra of the Turán inequality -/
 
@@ -173,7 +174,7 @@ theorem jt_q_id (p F : Nat) (L T : Q) :
           invSucc (2 * p + 1 + 1 + 1))))) * invSucc (2 * p + 1 + 1 + 1 + 1) * mq (2 * p + 1 + 1 + 1)) := by
   unfold Q.Eqv mq ofInt invSucc
   simp only [mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-  push_cast; ring
+  push_cast; iring
 
 /-- `γ(p+1)γ(p+3) = s·(2p+3)` and `γ(p+2)² = s·(2p+5)` with one rational `s ≥ 0` (times the β's). -/
 theorem jt_scale (p : Nat) :
@@ -186,7 +187,7 @@ theorem jt_scale2 (p : Nat) :
     Q.Eqv (jgq (p + 1) * jgq (p + 1)) ((jgq (p + 1) * jgq (p + 1)) * invSucc (2 * p + 1 + 1 + 1 + 1) *
       mq (2 * p + 1 + 1 + 1 + 1 + 1)) := by
   generalize jgq (p + 1) * jgq (p + 1) = g
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem jt_red_alg (a b x y : R) :
     R.Eqv ((a * x) * (b * y)) ((a * b) * (x * y)) :=

@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxTrig
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -27,7 +28,7 @@ theorem R.sin_pi_sub (e : R) : R.Eqv (R.sin (R.pi + -e)) (R.sin e) := by
     (.var 1)))) (e2 := .var 1) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
 
 theorem R.pi_le_165 : R.Le R.pi (R.ofQ (q85 + q85)) :=
   R.le_trans (R.add_le_add R.piHalf_le_85 R.piHalf_le_85) (R.le_of_eqv (RE.eqv []
@@ -100,7 +101,7 @@ theorem R.eqv_zero_of_cis_one_wide {d : R} {j : Nat}
     RE.eqv [d] (e1 := .var 0) (e2 := .add (.mul (.const qhalf) (.var 0))
       (.mul (.const qhalf) (.var 0))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [add_num, add_den, mul_num, mul_den,
-        Int.natCast_mul]; ring
+        Int.natCast_mul]; iring
   have he : R.Le (R.abs (R.ofQ qhalf * d)) (R.pi + -R.ofQ (invSucc j)) := by
     refine R.le_trans (R.abs_mul_le_of (c := qhalf) (by unfold Q.Le qhalf; decide)
       (R.abs_ofQ_le (show Q.Le (Q.abs qhalf) qhalf by unfold Q.Le qhalf; decide)))
@@ -110,7 +111,7 @@ theorem R.eqv_zero_of_cis_one_wide {d : R} {j : Nat}
       (.neg (.const (invSucc j + invSucc j))))) (e2 := .add (.var 0) (.neg (.const (invSucc j))))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [add_num, add_den, neg_num, neg_den,
-          mul_num, mul_den, Int.natCast_mul]; ring
+          mul_num, mul_den, Int.natCast_mul]; iring
   have s2 := R.eqv_trans (R.eqv_symm (R.sin_two _)) (R.eqv_trans (R.eqv_symm
     (R.sin_respects de)) hs)
   have c2 := R.eqv_trans (R.eqv_symm (R.cos_two_cos _)) (R.eqv_trans (R.eqv_symm
@@ -120,7 +121,7 @@ theorem R.eqv_zero_of_cis_one_wide {d : R} {j : Nat}
     R.eqv_trans (RE.eqv [R.sin e * R.cos e] (e1 := .var 0)
       (e2 := .mul (.const qhalf) (.mul (.const 2) (.var 0))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [mul_num, mul_den, Int.natCast_mul,
-          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring)
+          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring)
       (R.eqv_trans (R.mul_respects (R.eqv_refl _) s2) (RE.eqv []
         (e1 := .mul (.const qhalf) (.const 0)) (e2 := .const 0) fun v => by
           simp only [RE.ev]; unfold Q.Eqv qhalf; decide))
@@ -132,7 +133,7 @@ theorem R.eqv_zero_of_cis_one_wide {d : R} {j : Nat}
         simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [add_num, add_den, neg_num, neg_den,
           mul_num, mul_den, Int.natCast_mul, show (2 : Q).num = 2 from rfl,
           show (2 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; ring)
+          show (1 : Q).den = 1 from rfl]; iring)
       (R.eqv_trans (R.mul_respects (R.eqv_refl _) (R.add_respects c2 (R.eqv_refl _)))
         (RE.eqv [] (e1 := .mul (.const qhalf) (.add (.const 1) (.const 1))) (e2 := .const 1)
           fun v => by simp only [RE.ev]; unfold Q.Eqv qhalf; decide))
@@ -153,7 +154,7 @@ theorem R.eqv_zero_of_cis_one_wide {d : R} {j : Nat}
       (e2 := .mul (.const 2) (.mul (.const (invSucc 1)) (.abs (.var 0)))) fun v => by
         simp only [RE.ev]; generalize Q.abs (v 0) = A; unfold Q.Eqv
         simp only [mul_num, mul_den, invSucc, Int.natCast_mul, show (2 : Q).num = 2 from rfl,
-          show (2 : Q).den = 1 from rfl]; push_cast; ring)
+          show (2 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
       (R.le_of_le_of_eqv (R.mul_le_mul_ofQ (by unfold Q.Le; decide) (R.le_of_le_of_eqv p z))
         (RE.eqv [] (e1 := .mul (.const 2) (.const 0)) (e2 := .const 0) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; decide))
@@ -175,10 +176,10 @@ theorem Cx.exp_inj_wide {w₁ w₂ : Cx} {j : Nat}
   have re : R.Eqv w₁.re w₂.re := R.eqv_trans (RE.eqv [w₁.re] (e1 := .var 0)
     (e2 := .mul (.const qhalf) (.add (.var 0) (.var 0))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [add_num, add_den, mul_num, mul_den,
-        Int.natCast_mul]; ring) (R.eqv_trans (R.mul_respects (R.eqv_refl _) re2) (RE.eqv [w₂.re]
+        Int.natCast_mul]; iring) (R.eqv_trans (R.mul_respects (R.eqv_refl _) re2) (RE.eqv [w₂.re]
       (e1 := .mul (.const qhalf) (.add (.var 0) (.var 0))) (e2 := .var 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [add_num, add_den, mul_num, mul_den,
-          Int.natCast_mul]; ring))
+          Int.natCast_mul]; iring))
   refine ⟨re, ?_⟩
   have hE := (R.expPosBound w₁.re).ge
   have E12 := R.exp_respects re
@@ -201,7 +202,7 @@ theorem Cx.exp_inj_wide {w₁ w₂ : Cx} {j : Nat}
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring
+          show (0 : Q).den = 1 from rfl]; iring
   have d0 := R.eqv_zero_of_cis_one_wide hd hc hs
   exact R.eqv_trans (RE.eqv [w₁.im, w₂.im] (e1 := .var 0)
     (e2 := .add (.add (.var 0) (.neg (.var 1))) (.var 1)) fun v => by qring)

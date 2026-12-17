@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxThetaDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -60,7 +61,7 @@ theorem one_le_vq {t : Q} (ht : Q.Le (mq 2) t) : Q.Le (invSucc 0) (vqQ t) := by
   have hd := t.den_pos
   have h1 : 2 * (t.den : Int) ≤ t.num := by omega
   have h2 : 2 * (t.den : Int) * (2 * t.den) ≤ t.num * t.num := Int.mul_le_mul h1 h1 (by omega) (by omega)
-  have h3 : 2 * (t.den : Int) * (2 * t.den) = 4 * ((t.den : Int) * t.den) := by ring
+  have h3 : 2 * (t.den : Int) * (2 * t.den) = 4 * ((t.den : Int) * t.den) := by iring
   rw [h3] at h2
   have hD : 0 ≤ (t.den : Int) * t.den := Int.mul_nonneg (by omega) (by omega)
   generalize (t.den : Int) * t.den = D at h2 hD ⊢
@@ -123,7 +124,7 @@ theorem theta0_eq_theta0R {t : Q} (ht : Q.Le (mq 2) t) :
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc, qhalf, Int.natCast_mul]
-      push_cast; ring
+      push_cast; iring
 
 /-- **`θ(t) = θ₀R(t) + Im ρ(w)` at rational `t ≥ 2`.** -/
 theorem thetaRS_eq_theta0R {t : Q} (ht : Q.Le (mq 2) t) :

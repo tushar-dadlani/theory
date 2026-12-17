@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDiagT
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -51,7 +52,7 @@ theorem eE_uci' (c a : Cx) {M : Nat} (hM : 1 ≤ M) : UCI (eE c a) M (ωEU c a M
       (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) (eKd_bd c a (nofR_le hx)))
         (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (cxB (eMF c a M)))) (.const (mq (eBd c a M))))
           (e2 := .const (mq (cxB (eMF c a M) * eBd c a M))) fun _ => by
-            simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))))
+            simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))))
     (eE_resp c a)
   exact h
 

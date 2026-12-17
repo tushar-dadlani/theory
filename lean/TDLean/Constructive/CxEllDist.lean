@@ -19,6 +19,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEllCM
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -27,9 +28,16 @@ open Q
 set_option linter.unusedSimpArgs false
 set_option linter.style.longLine false
 
+/-- `cering` with Mathlib's `ring` as the closer (the `iring` version exhausts memory here). -/
+macro "ceringE" : tactic =>
+  `(tactic| (simp only [CE.ri, RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring))
+
 /-- `cering`, also when the goal closes before `ring`. -/
 macro "cering0" : tactic =>
-  `(tactic| first | cering | (simp only [CE.ri, RE.ev] <;> unfold Q.Eqv <;> simp only [add_num, add_den, neg_num, neg_den,
+  `(tactic| first | ceringE | (simp only [CE.ri, RE.ev] <;> unfold Q.Eqv <;> simp only [add_num, add_den, neg_num, neg_den,
     mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
     show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl] <;> push_cast <;> ring))

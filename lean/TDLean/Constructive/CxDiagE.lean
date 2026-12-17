@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDiagI
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -90,7 +91,7 @@ theorem exp_lin_bd {ℓ : R} {Rb : Nat} (hℓ : R.Le (R.abs ℓ) (R.ofQ (mq Rb))
 theorem cl_le (e : Nat) {ℓ : R} {Rb : Nat} (hℓ : R.Le (R.abs ℓ) (R.ofQ (mq Rb))) :
     R.Le (cl e ℓ) (R.exp (R.ofQ (invSucc 1 * mq Rb))) := by
   refine R.exp_mono (R.le_trans (R.le_of_eqv (R.mul_respects (R.ofQ_eqv (show Q.Eqv (hqe e + -invSucc 1) (-(invSucc 1 + -hqe e)) by
-    unfold Q.Eqv hqe invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; ring)) (R.eqv_refl ℓ)))
+    unfold Q.Eqv hqe invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; iring)) (R.eqv_refl ℓ)))
     (R.le_trans (negmul_le hℓ (hqc0_nn e)) (R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le (show Q.Le (invSucc 1 + -hqe e) (invSucc 1) by
       unfold Q.Le hqe invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; omega)) (mq_nn Rb))
       (R.le_of_eqv (ofQ_mulE _ _)))))
@@ -156,7 +157,7 @@ theorem dg_pt (e : Nat) (ℓ x : R) :
 theorem absS_eqv (S : Nat) : R.Eqv (R.ofQ (Q.abs (mq 0 - -mq S))) (R.ofQ (mq S)) :=
   R.ofQ_eqv (Q.eqv_trans (Q.abs_of_nonneg (by unfold Q.Le mq ofInt; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den,
     show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; omega))
-    (by unfold Q.Eqv mq ofInt; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den]; push_cast; ring))
+    (by unfold Q.Eqv mq ofInt; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den]; push_cast; iring))
 
 theorem absSS_le {S0 S : Nat} (h : S0 ≤ S) : R.Le (R.ofQ (Q.abs (mq S - mq S0))) (R.ofQ (mq S)) := by
   have h0 : Q.Le 0 (mq S - mq S0) := by
@@ -208,10 +209,10 @@ theorem dpiece_left (e : Nat) {ℓ : R} {Rb : Nat} (hℓ : R.Le (R.abs ℓ) (R.o
   refine R.eqv_trans (RE.eqv [c, X] (e1 := .mul (.var 0) (.add (.mul (.mul (.const (mq (Kpf e))) (.var 1)) (.const (mq S)))
     (.mul (.mul (.const (mq (Kpf e))) (.var 1)) (.const (mq S)))))
     (e2 := .mul (.const (mq (2 * S * Kpf e))) (.mul (.var 0) (.var 1))) fun v => by
-      simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)
+      simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring)
     (R.eqv_trans (R.mul_respects (R.eqv_refl _) hc) ?_)
   exact RE.eqv [] (e1 := .mul (.const (mq (2 * S * Kpf e))) (.const 1)) (e2 := .const (mq (2 * S * Kpf e))) fun _ => by
-    simp only [RE.ev]; first | qeqA | (unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)
+    simp only [RE.ev]; first | qeqA | (unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)
 
 include hy0 hcos in
 /-- The right end piece: `‖c_ℓ ∫_{S₀}^{S} R_ε(x+ℓ)dx‖ ≤ 2S K_ε` for `2R_b ≤ S₀ ≤ S`. -/
@@ -258,12 +259,12 @@ theorem dpiece_right (e : Nat) {ℓ : R} {Rb : Nat} (hℓ : R.Le (R.abs ℓ) (R.
     (.mul (.mul (.const (mq (Kpf e))) (.var 1)) (.var 2))))
     (e2 := .mul (.mul (.const (mq (2 * Kpf e))) (.mul (.var 0) (.var 1))) (.var 2)) fun v => by
       simp only [RE.ev]; generalize v 0 = p; generalize v 1 = q; generalize v 2 = r
-      unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))
+      unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring))
     (R.le_trans (R.mul_le_mul_nonneg (R.mul_le_mul_left' (mq_nn _) hE) hAn) (R.le_trans (R.mul_le_mul_left'
       (R.mul_nonneg (mq_nn _) (R.ofQ_le (by decide))) hA) (R.le_of_eqv ?_)))
   exact RE.eqv [] (e1 := .mul (.mul (.const (mq (2 * Kpf e))) (.const 1)) (.const (mq S))) (e2 := .const (mq (2 * S * Kpf e)))
     fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 include hy0 hcos in
 /-- The shift piece: `‖c_ℓ(∫_{−S}^{S}R_ε(x+ℓ) − ∫_{−S}^{S}R_ε)‖ ≤ 4K_ε` for `7R_b + 5 ≤ S`. -/
@@ -307,10 +308,10 @@ theorem dpiece_shift (e : Nat) (he : 1 ≤ e) {ℓ : R} {Rb : Nat} (hℓ : R.Le 
     (.mul (.mul (.const (mq (Kpf e))) (.var 1)) (.var 2))))
     (e2 := .mul (.const (mq (4 * Kpf e))) (.mul (.var 0) (.mul (.var 1) (.var 2)))) fun v => by
       simp only [RE.ev]; generalize v 0 = p; generalize v 1 = q; generalize v 2 = r
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))
     (R.le_trans (R.mul_le_mul_left' (mq_nn _) hP) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (4 * Kpf e))) (.const 1))
       (e2 := .const (mq (4 * Kpf e))) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)))
 
 /-- The explicit part: `‖c_ℓ∫₀^{S₀}P_ε(x+ℓ)dx − (1/ε)e^{−ℓ/2}e^{−e^ℓ}‖ ≤ 4(e+1)`. -/
 theorem dpiece_PE (e : Nat) {ℓ : R} {Rb : Nat} (hℓ : R.Le (R.abs ℓ) (R.ofQ (mq Rb)))
@@ -334,7 +335,7 @@ theorem dpiece_PE (e : Nat) {ℓ : R} {Rb : Nat} (hℓ : R.Le (R.abs ℓ) (R.ofQ
       refine R.le_trans (R.le_of_eqv (R.eqv_trans (R.eqv_symm (R.exp_add _ _)) (R.exp_respects (RE.eqv [ℓ]
         (e1 := .add (.mul (.const (hqe e + -invSucc 1)) (.var 0)) (.neg (.add (.add (.const (mq S0)) (.var 0)) (.add (.const (mq S0)) (.var 0)))))
         (e2 := .add (.mul (.const (-(mq 2 + invSucc 1 + -hqe e))) (.var 0)) (.const (-(mq (2 * S0))))) fun _ => by
-          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, hqe, mq, ofInt, invSucc]; push_cast; ring))))
+          simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, hqe, mq, ofInt, invSucc]; push_cast; iring))))
         (exp_lin_bd hℓ (hqc2_nn e) (q' := mq 5 * invSucc 1) ?_ ?_)
       · unfold Q.Le hqe mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den]; push_cast; omega
       · unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den,
@@ -374,11 +375,11 @@ theorem dpiece_PE (e : Nat) {ℓ : R} {Rb : Nat} (hℓ : R.Le (R.abs ℓ) (R.ofQ
       (.neg (.mul (.const (mq (e + 1))) (.mul (.var 0) (.var 2)))))
       (e2 := .neg (.mul (.const (mq (e + 1))) (.mul (.var 0) (.var 1)))) fun v => by
         simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; generalize v 2 = d
-        unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+        unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; iring
   refine R.le_of_eqv_of_le (R.eqv_trans (R.abs_respects hv) (R.eqv_trans (R.abs_neg_eqv _)
     (R.abs_of_nonneg (R.mul_nonneg (mq_nn _) hW10)))) (R.le_trans (R.mul_le_mul_left' (mq_nn _) hW1) (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .mul (.const (mq (e + 1))) (.const (mq 4))) (e2 := .const (mq (4 * (e + 1)))) fun _ => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 include hy0 hcos in
 /-- **One ε-weighted diagonal integral**: `|∫₀^{S₀}D − (1/ε)e^{−ℓ/2}e^{−e^ℓ} − c_ℓC_ε| ≤ (4S + 8)K_ε`, `C_ε = ∫_{−S}^{S}R_ε`. -/
@@ -418,12 +419,12 @@ theorem diag_eps (e : Nat) (he : 1 ≤ e) {ℓ : R} {Rb : Nat} (hℓ : R.Le (R.a
     (R.le_trans (norm_add_le _ _) (R.add_le_add (R.le_trans (norm_add_le _ _) (R.add_le_add n1
       (R.le_of_eqv_of_le (norm_neg _) n2))) (R.le_of_eqv_of_le (norm_neg _) n3))) n4) (R.le_trans (R.le_of_eqv ?_)
         (mqle (show 4 * Kpf e + 2 * S * Kpf e + 2 * S * Kpf e + 4 * (e + 1) ≤ (4 * S + 8) * Kpf e by
-          rw [show 4 * Kpf e + 2 * S * Kpf e + 2 * S * Kpf e + 4 * (e + 1) = 4 * S * Kpf e + (4 * Kpf e + 4 * (e + 1)) by ring,
-            show (4 * S + 8) * Kpf e = 4 * S * Kpf e + 8 * Kpf e by ring]
+          rw [show 4 * Kpf e + 2 * S * Kpf e + 2 * S * Kpf e + 4 * (e + 1) = 4 * S * Kpf e + (4 * Kpf e + 4 * (e + 1)) by iring,
+            show (4 * S + 8) * Kpf e = 4 * S * Kpf e + 8 * Kpf e by iring]
           exact Nat.add_le_add_left (by unfold Kpf; omega) _)))))
   exact RE.eqv [] (e1 := .add (.add (.add (.const (mq (4 * Kpf e))) (.const (mq (2 * S * Kpf e)))) (.const (mq (2 * S * Kpf e))))
     (.const (mq (4 * (e + 1))))) (e2 := .const (mq (4 * Kpf e + 2 * S * Kpf e + 2 * S * Kpf e + 4 * (e + 1)))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
 
 end Diag
 

@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSelLow
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -27,7 +28,7 @@ theorem nest5 (a : Nat) : R.Eqv (R.ofQ (mq a) * (R.ofQ (mq a) * (R.ofQ (mq a) * 
   refine R.eqv_trans (R.mul_respects (R.eqv_refl _) (R.mul_respects (R.eqv_refl _) (mq_mulR a (a * a)))) ?_
   refine R.eqv_trans (R.mul_respects (R.eqv_refl _) (mq_mulR a (a * (a * a)))) ?_
   refine R.eqv_trans (mq_mulR a (a * (a * (a * a)))) ?_
-  exact R.ofQ_eqv (by rw [show a * (a * (a * (a * a))) = a ^ 5 by ring]; exact Q.eqv_refl _)
+  exact R.ofQ_eqv (by rw [show a * (a * (a * (a * a))) = a ^ 5 by iring]; exact Q.eqv_refl _)
 
 /-- `e^{−ℓ/2} ≤ √(C₀+1)` for `ℓ ≥ −log(C₀+1)`. -/
 theorem selExpHalf_le {ℓc : R} {C0 : Nat} (hℓ : R.Le (-R.lnat C0) ℓc) :
@@ -91,7 +92,7 @@ theorem BkE_le {A C0 : Nat} {η : Q} (hη : Q.Le 0 η) {N N1 S0 Rb : Nat}
     refine R.le_trans (R.le_of_eqv (RE.eqv [K', R.ofQ (mq (bK A C0 + 1)), R.ofQ (invSucc N1)]
       (e1 := .mul (.var 0) (.mul (.var 1) (.var 2))) (e2 := .mul (.mul (.var 0) (.var 1)) (.var 2)) fun v => by qringc))
       (R.le_trans (R.mul_le_mul_nonneg hN1 (R.ofQ_le (invSucc_nonneg N1))) (R.le_of_eqv ?_))
-    exact R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv (by unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+    exact R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv (by unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))
   have hZ0 : R.Le (R.ofQ 0) (R.ofQ (mq (bK A C0 + 1)) * R.ofQ (invSucc N1)) :=
     R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.ofQ_le (invSucc_nonneg _))
   have s2' := R.mul_le_mul_nonneg s2 hZ0
@@ -145,7 +146,7 @@ theorem EPP_le {e S0 S Rb N N1 a b a' b' : Nat} (ha : a ≤ N) (hb : b ≤ N) (h
       R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv (by
         have hW' : W = (W - 1) + 1 := by omega
         rw [hW']; unfold Q.Eqv mq ofInt invSucc
-        simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))
     refine R.le_trans (R.mul_le_mul_nonneg (R.mul_le_mul_left' hX0 (R.ofQ_le hinv)) hS0) ?_
     exact R.le_trans (R.le_of_eqv e1) (R.le_trans (R.mul_le_mul_nonneg hW (R.ofQ_le (invSucc_nonneg _))) (R.le_of_eqv e2))
   have hbb : (b + 1) * (b' + 1) * ((b + 1) * (b' + 1)) ≤ (N + 1) * (N + 1) * ((N + 1) * (N + 1)) :=

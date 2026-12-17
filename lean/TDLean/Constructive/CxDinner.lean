@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHbox
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -30,7 +31,7 @@ theorem blk_x0 {K m : R → Cx} {M : Nat} {ω1 ω2 : Nat → Nat}
   refine div_mq _ (R.le_trans (R.le_of_eqv (R.eqv_symm (intI_re_cmul _ hk hk2 ha hb)))
     (R.le_trans (intI_re_mono' hk2 hc hM ha hb hab fun u h1 h2 => ?_) (R.le_of_eqv (intI_re_cmul _ hK hc ha hb))))
   have h1' := ksq_P (K u) (m u) (Pm + 1) h1 (hm u h1 h2)
-  have eP : Pm * Pm + 2 * Pm + 1 = (Pm + 1) * (Pm + 1) := by ring
+  have eP : Pm * Pm + 2 * Pm + 1 = (Pm + 1) * (Pm + 1) := by iring
   rw [eP]
   refine R.le_trans (R.le_of_eqv ?_) (R.le_trans h1' (R.le_of_eqv ?_))
   · exact RE.eqv [R.ofQ (mq ((Pm + 1) * (Pm + 1))), ((K u * m u) * conj (K u * m u)).re, ((K u * m u) * conj (K u * m u)).im]

@@ -6,6 +6,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxTheta2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -35,7 +36,7 @@ theorem inv_lo {x w c B : R} (hxw : R.Eqv (x * w) (R.ofQ 1)) (hcB : R.Eqv (c * B
 theorem cB_eqv (L : Nat) : R.Eqv (R.ofQ (invSucc L) * R.ofQ (mq (L + 1))) (R.ofQ 1) :=
   RE.eqv [] (e1 := .mul (.const (invSucc L)) (.const (mq (L + 1)))) (e2 := .const 1) fun v => by
     simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den,
-      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-- `e^t ∈ [1/(eB A + 1), eB A + 1]` for `|t| ≤ A`. -/
 theorem exp_two_bounds {t : R} {A : Nat} (ht : R.Le (R.abs t) (R.ofQ (mq A))) :
@@ -58,7 +59,7 @@ theorem half_add (u : R) : R.Eqv (R.ofQ (invSucc 1) * u + R.ofQ (invSucc 1) * u)
   RE.eqv [u] (e1 := .add (.mul (.const (invSucc 1)) (.var 0)) (.mul (.const (invSucc 1)) (.var 0)))
     (e2 := .var 0) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv invSucc
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 /-- A domination of `ψ(e^u)` for `|u| ≤ A`. -/
 theorem qt_dbound {u : R} {A : Nat} (hu : R.Le (R.abs u) (R.ofQ (mq A))) :
@@ -66,7 +67,7 @@ theorem qt_dbound {u : R} {A : Nat} (hu : R.Le (R.abs u) (R.ofQ (mq A))) :
   R.le_of_eqv_of_le (norm_respects (qt_pt u n)) (pt_dbound (eB A) (R.le_trans (R.le_of_eqv
     (RE.eqv [] (e1 := .const (gx 0 (eB A))) (e2 := .const (invSucc (eB A))) fun v => by
       simp only [RE.ev]; unfold gx qr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]
-      push_cast; ring)) (exp_two_bounds hu).1) n)
+      first | iring | (push_cast; iring))) (exp_two_bounds hu).1) n)
 
 /-- **`e^{u/2}(1 + 2ψ(e^u)) = 1 + 2ψ(e^{−u})`** (any dominations). -/
 theorem theta_u {u : R} {A : Nat} (hu : R.Le (R.abs u) (R.ofQ (mq A))) {K j K' j' : Nat}

@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.ArctanInv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -53,13 +54,13 @@ theorem R.cos_arcsin_alg {x s t c : R} {e : Nat} (hs : R.Eqv (s * s) (R.ofQ 1 + 
       (e2 := .add (.mul (.var 1) (.var 1)) (.mul (.mul (.var 0) (.var 1)) (.mul (.var 0) (.var 1))))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
-          Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring) ?_
+          Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring) ?_
     refine R.eqv_trans (R.add_respects hs (R.mul_respects hts hts)) ?_
     exact RE.eqv [x] (e1 := .add (.add (.const 1) (.neg (.mul (.var 0) (.var 0))))
       (.mul (.var 0) (.var 0))) (e2 := .const 1) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; ring
+          show (1 : Q).den = 1 from rfl]; iring
   have sq : R.Eqv (s * s) (c * c) := by
     refine R.eqv_symm (R.eqv_trans (RE.eqv [c] (e1 := .mul (.var 0) (.var 0))
       (e2 := .mul (.mul (.var 0) (.var 0)) (.const 1)) fun v => by
@@ -111,7 +112,7 @@ theorem R.cos_arccos (x : R) (h : R.PosBound (R.ofQ 1 + -(x * x))) :
     (e2 := .var 1) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
         Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
 
 /-- `sin (arccos x) = √(1 − x²)`. -/
 theorem R.sin_arccos (x : R) (h : R.PosBound (R.ofQ 1 + -(x * x))) :
@@ -125,7 +126,7 @@ theorem R.sin_arccos (x : R) (h : R.PosBound (R.ofQ 1 + -(x * x))) :
     (e2 := .var 1) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
 
 /-! ## `arcsin (sin y) = y` -/
 

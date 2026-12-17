@@ -22,6 +22,7 @@ import TDLean.Constructive.CxXiA1
 import TDLean.Constructive.CxZPtGen
 import TDLean.Constructive.PiFacts
 import TDLean.Constructive.CxKnDesc
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,8 +37,8 @@ theorem gd_gap {a : Q} {x : R} (h : R.Lt (R.ofQ a) x) : R.Le (R.ofQ (a + invSucc
   have W : Q.Le (a + (invSucc h.n + invSucc h.n)) (x.seq h.n) := Q.le_of_lt h.witness
   have c1 : Q.Le (a + (invSucc h.n + invSucc h.n)) (x.seq n + (invSucc h.n + invSucc n)) := Q.le_trans W L1
   have c2 : Q.Le ((a + invSucc h.n) + invSucc h.n) ((x.seq n + invSucc n) + invSucc h.n) :=
-    Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring))
-      (Q.le_trans c1 (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring)))
+    Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring))
+      (Q.le_trans c1 (Q.le_of_eqv (by unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring)))
   have c3 : Q.Le (a + invSucc h.n) (x.seq n + invSucc n) := le_of_add_le_add_right c2
   have q4 : Q.Le (invSucc (4 * h.n + 3)) (invSucc h.n) := invSucc_anti (by omega)
   have c4 : Q.Le (a + invSucc (4 * h.n + 3)) (x.seq n + invSucc n) :=
@@ -85,7 +86,7 @@ theorem gd_xi_far (hRH : RiemannHypothesis) {S k m : Nat} {w : Cx}
     refine R.le_trans (R.le_of_eqv ?_) t
     exact RE.eqv [] (e1 := .const (invSucc m))
       (e2 := .add (.const (invSucc 1 + invSucc m)) (.neg (.const (invSucc 1)))) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
   obtain ⟨kz, hz⟩ := hRH 3 (S + S) (w + w) hc.1.1 hc.1.2 m hm'
   have b4 := one_le_nsq hz
   have b := one_le_mul2 (one_le_mul2 b1 (one_le_mul2 b2 b3)) b4
@@ -98,12 +99,12 @@ theorem gd_gap2 {a : Q} {x : R} (h : R.Lt x (R.ofQ a)) : R.Le x (R.ofQ (a + -inv
   have W : Q.Le (x.seq h.n + (invSucc h.n + invSucc h.n)) a := Q.le_of_lt h.witness
   have c1 : Q.Le (x.seq n + invSucc h.n) (a + invSucc n) :=
     Q.le_trans (Q.add_le_add L1 (Q.le_refl _)) (Q.le_trans (Q.le_of_eqv (by
-      unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring)) (Q.add_le_add W (Q.le_refl _)))
+      unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring)) (Q.add_le_add W (Q.le_refl _)))
   have c2 : Q.Le (x.seq n) ((a + -invSucc h.n) + invSucc n) := by
     have t := Q.add_le_add c1 (Q.le_refl (-invSucc h.n))
     refine Q.le_trans (Q.le_of_eqv ?_) (Q.le_trans t (Q.le_of_eqv ?_))
-    · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
-    · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+    · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
+    · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
   exact Q.le_trans c2 (Q.add_le_add (Q.le_refl _) (le_add_of_nonneg_right (invSucc_nonneg n)))
 
 theorem gd_w_alg (w : Cx) : Eqv w ((w + -hf) + hf) :=
@@ -115,7 +116,7 @@ theorem gd_w_alg (w : Cx) : Eqv w ((w + -hf) + hf) :=
 theorem gd_qhalf (M : Nat) :
     Q.Le (invSucc 1 + invSucc M) ((invSucc 3 + invSucc M) + (invSucc 3 + invSucc M)) := by
   refine Q.le_trans (Q.add_le_add (Q.le_refl _) (le_add_of_nonneg_right (invSucc_nonneg M))) (Q.le_of_eqv ?_)
-  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
 
 /-- **No zero of `ξ` to the right of the line, under RH**: a zero `w` with `‖w‖ ≤ S` cannot have
 `Re w ≥ ¼ + 1/(M+1)`. -/
@@ -155,7 +156,7 @@ theorem gd_re_of_zero (hRH : RiemannHypothesis) {S : Nat} {w : Cx} (h0 : Eqv (Xi
       exact RE.eqv [] (e1 := .const (invSucc 3 + invSucc hl.n))
         (e2 := .add (.const (invSucc 1)) (.neg (.const (invSucc 3 + -invSucc hl.n)))) fun _ => by
           simp only [RE.ev]; unfold Q.Eqv invSucc
-          simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+          simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
     exact gd_no_right hRH hv0 hvS hge
 
 /-- **RH puts the listed zeros of any height data on the line.** -/

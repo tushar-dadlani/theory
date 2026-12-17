@@ -11,6 +11,7 @@
 import TDLean.Constructive.CxHardyZ
 import TDLean.Constructive.CxGridIVT
 import TDLean.Constructive.CxXiData
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -131,7 +132,7 @@ theorem sq_small {x : R} {c : Q} (h : R.Le (R.abs x) (R.ofQ c)) (hc1 : Q.Le c 1)
       (e1 := .mul (.const c) (.const 1)) (e2 := .const c) fun v => by qrh2))))
 
 theorem qK (k K : Nat) : Q.Eqv (invSucc (k * (K + 1) + K) * mq (K + 1)) (invSucc k) := by
-  unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **`|Ξ(t)|` small ⇒ `|ζ(1/2 + it)|²` small**, uniformly for `|t| ≤ T`. -/
 theorem small_of_xi {T k : Nat} {t : R} (ht : R.Le (R.abs t) (R.ofQ (mq T)))

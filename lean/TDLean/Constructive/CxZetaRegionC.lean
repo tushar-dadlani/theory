@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaRegionB
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -26,7 +27,7 @@ theorem q_hq (Mm : Nat) : Q.Le (mq 2 * (mq 2 * invSucc Mm) * Q.inv (mq 5 * invSu
   unfold Q.inv q45 mq ofInt invSucc Q.Le
   simp only [mul_num, mul_den]
   push_cast
-  ring_nf
+  iring_nf
   omega
 
 theorem hhq_of {h : R} {Mm : Nat} (_hh0 : R.Le (R.ofQ 0) h) (hh : R.Le h (R.ofQ (mq 2 * invSucc Mm))) :
@@ -36,7 +37,7 @@ theorem hhq_of {h : R} {Mm : Nat} (_hh0 : R.Le (R.ofQ 0) h) (hh : R.Le h (R.ofQ 
   exact RE.eqv [] (e1 := .mul (.mul (.const 2) (.const (mq 2 * invSucc Mm))) (.const (Q.inv (mq 5 * invSucc Mm) (q5_pos Mm))))
     (e2 := .const (mq 2 * (mq 2 * invSucc Mm) * Q.inv (mq 5 * invSucc Mm) (q5_pos Mm))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-        show (2 : Q).den = 1 from rfl, mq, ofInt]; push_cast; ring
+        show (2 : Q).den = 1 from rfl, mq, ofInt]; push_cast; iring
 
 theorem q_h8 {Mm : Nat} (hM : 39 ≤ Mm) : Q.Le (mq 2 * (mq 2 * invSucc Mm) * mq 8) q45 := by
   unfold q45 mq ofInt invSucc Q.Le; simp only [mul_num, mul_den]; push_cast; omega
@@ -48,14 +49,14 @@ theorem hh8_of {h : R} {Mm : Nat} (hM : 39 ≤ Mm) (hh : R.Le h (R.ofQ (mq 2 * i
   exact RE.eqv [] (e1 := .mul (.mul (.const 2) (.const (mq 2 * invSucc Mm))) (.const (mq 8)))
     (e2 := .const (mq 2 * (mq 2 * invSucc Mm) * mq 8)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-        show (2 : Q).den = 1 from rfl, mq, ofInt]; push_cast; ring
+        show (2 : Q).den = 1 from rfl, mq, ofInt]; push_cast; iring
 
 /-- `4/(M+1) · (3 + (M+1) + C₀ + 8n) ≤ 5` when `4(3 + C₀) + 32n ≤ M + 1`. -/
 theorem q_sum {Mm C0 n : Nat} (h : 4 * (3 + C0) + 32 * n ≤ Mm + 1) :
     Q.Le (mq 2 * (mq 2 * invSucc Mm) * ((1 + 2 + (mq (Mm + 1) + mq C0)) + mq 8 * mq n)) (mq 5) := by
   unfold mq ofInt invSucc Q.Le; simp only [mul_num, mul_den, add_num, add_den, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast
-  ring_nf; omega
+  iring_nf; omega
 
 /-- **The root sum**: `A Re W + A·8·n ≤ 5` for `0 ≤ A ≤ 4/(M+1)`, `Re W ≤ 3 + (M+1) + C₀`. -/
 theorem sumw_le {A W : R} {Mm C0 n : Nat} (hA0 : R.Le (R.ofQ 0) A) (hA : R.Le A (R.ofQ (mq 2 * (mq 2 * invSucc Mm))))
@@ -71,7 +72,7 @@ theorem sumw_le {A W : R} {Mm C0 n : Nat} (hA0 : R.Le (R.ofQ 0) A) (hA : R.Le A 
   exact RE.eqv [] (e1 := .add (.mul (.const (mq 2 * (mq 2 * invSucc Mm))) (.const (1 + 2 + (mq (Mm + 1) + mq C0))))
       (.mul (.mul (.const (mq 2 * (mq 2 * invSucc Mm))) (.const (mq 8))) (.const (mq n))))
     (e2 := .const (mq 2 * (mq 2 * invSucc Mm) * ((1 + 2 + (mq (Mm + 1) + mq C0)) + mq 8 * mq n))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 /-- **`e^{−30} · C ≥ 1`**, `C = Cbd 34`. -/
 theorem exp30_low : R.Le (R.ofQ 1) (R.exp (-R.ofQ (mq 30)) * R.ofQ (mq (Cbd 34))) := by

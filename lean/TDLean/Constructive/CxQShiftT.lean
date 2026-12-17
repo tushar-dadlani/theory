@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxQShiftF
 import TDLean.Constructive.CxUciBd
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -89,7 +90,7 @@ theorem qt_dlim_ge {f : Nat → Cx} {K j : Nat} (hf : DBound f K j) (hpos : ∀ 
   refine R.le_trans m (R.le_trans h1 (R.add_le_add (R.le_refl _) (R.le_trans (abs_re_le _) (R.le_trans e
     (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc k + invSucc k)) (e2 := .const (ofInt ((2 : Nat) : Int) * invSucc k))
       fun v => by simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]
-                  push_cast; ring))))))
+                  push_cast; iring))))))
 
 theorem qt_piece_nonneg {g : R → Cx} {ω : Nat → Nat → Nat} (hU : LocUC g ω)
     (hpos : ∀ u, R.Le (R.ofQ 0) u → R.Le (R.ofQ 0) (g u).re) (n : Nat) : R.Le (R.ofQ 0) (hpiece g hU n).re :=

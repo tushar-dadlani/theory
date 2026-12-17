@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxShiftGen
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -47,7 +48,7 @@ where
         fun v => by qrc)) (R.ofQ_le (Q.le_trans (Q.le_trans (le_abs_self _) (Q.le_of_eqv (Q.abs_neg a))) ha))))
 
 theorem qmul1 (a : Q) : Q.Eqv (a * 1) a := by
-  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 section
 variable {m : R} {Bm : Nat} (hm : R.Le (R.abs m) (R.ofQ (mq Bm)))
@@ -99,7 +100,7 @@ theorem k4_vside (N : Nat) {x : Q} (hx : Q.Le (mq (N + 1)) (Q.abs x)) (t : R) :
   have hz : R.Le (R.ofQ (mq (N + 1) * invSucc 1)) (norm (vp x y1 y2 t)) :=
     R.le_trans (R.ofQ_le (Q.le_trans (Q.mul_le_mul_left' (ofInt_nonneg _) (invSucc_le_one 1))
       (Q.le_of_eqv (by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring))))
+        show (1 : Q).den = 1 from rfl]; push_cast; iring))))
       (R.le_trans hre (R.le_trans (R.le_of_eqv (RE.eqv [R.abs (vp x y1 y2 t).re] (e1 := .var 0)
         (e2 := .add (.var 0) (.const 0)) fun v => by qrc)) (R.add_le_add (R.le_refl _) (R.abs_nonneg _))))
   have hK := kern_inv_bd (kmul_far hfar) hz
@@ -113,7 +114,7 @@ theorem k4_vside (N : Nat) {x : Q} (hx : Q.Le (mq (N + 1)) (Q.abs x)) (t : R) :
       (mq (2 * (1 + 1)) * invSucc N) * (mq (2 * (1 + 1)) * invSucc N)))
       (mq (k4C Bm Bb) * (invSucc N * (invSucc N * (invSucc N * invSucc N)))) := by
     unfold k4C; generalize eB (Bm * Bb) = E; generalize invSucc N = i
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   refine Q.le_trans (Q.le_of_eqv e) (Q.mul_le_mul_left' (ofInt_nonneg _) ?_)
   have h2 : Q.Le (invSucc N * (invSucc N * invSucc N)) 1 :=
     Q.le_trans (Q.mul_le_mul_left' hi (Q.le_trans (Q.mul_le_mul_left' hi hi1) (Q.le_of_eqv (qmul1 _) |> fun h =>
@@ -186,7 +187,7 @@ theorem far_pt_tail (i : Nat) (u : R) (hu : R.Le (R.ofQ (mq (0 + 1 + i))) (R.abs
       (mq (2 * (1 + 1)) * invSucc Y') * (mq (2 * (1 + 1)) * invSucc Y')))
       (mq 512 * invSucc Y' * (invSucc i * invSucc i) * invSucc Y') := by
     generalize invSucc i = a; generalize invSucc Y' = b
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   exact Q.le_trans (Q.le_of_eqv e) (Q.le_trans (Q.mul_le_mul_left' (Q.mul_nonneg (Q.mul_nonneg (ofInt_nonneg _) hiY)
     (Q.mul_nonneg (invSucc_nonneg _) (invSucc_nonneg _))) (invSucc_le_one Y')) (Q.le_of_eqv (qmul1 _)))
 
@@ -200,7 +201,7 @@ theorem far_pt_mid (u : R) : R.Le (norm (lineK4 1 m y u)) (R.ofQ (mq 512 * invSu
   have e : Q.Eqv (mq 2 * (mq (2 * (1 + 1)) * invSucc Y' * (mq (2 * (1 + 1)) * invSucc Y') *
       (mq (2 * (1 + 1)) * invSucc Y') * (mq (2 * (1 + 1)) * invSucc Y')))
       (mq 512 * invSucc Y' * (invSucc Y' * (invSucc Y' * invSucc Y'))) := by
-    generalize invSucc Y' = b; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    generalize invSucc Y' = b; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   have h2 : Q.Le (invSucc Y' * (invSucc Y' * invSucc Y')) 1 :=
     Q.le_trans (Q.mul_le_mul_left' hiY (Q.le_trans (Q.mul_le_mul_left' hiY hiY1) (Q.le_trans (Q.le_of_eqv (qmul1 _))
       hiY1))) (Q.le_trans (Q.le_of_eqv (qmul1 _)) hiY1)
@@ -215,7 +216,7 @@ theorem far_sum_eqv (b : Q) : R.Eqv ((R.ofQ (mq 2) * R.ofQ (mq 512 * b)) * R.ofQ
       (.add (.mul (.const (mq 512 * b)) (.const (mq (1 + 1)))) (.mul (.const (mq 512 * b)) (.const (mq (1 + 1))))))
     (e2 := .const (mq 6144 * b)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 include hre hlo in
 /-- **A far line**: `‖∫ φ_m(u + iy) du‖ ≤ 6144/(Y'+1)` for `|y| ≥ Y'+1` when the exponential does not grow. -/

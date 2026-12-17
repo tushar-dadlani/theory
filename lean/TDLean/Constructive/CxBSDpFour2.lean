@@ -13,6 +13,7 @@
 import TDLean.Constructive.CxBSD41Four1
 import TDLean.Constructive.ExpInjWide
 import TDLean.Constructive.PiFacts
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -118,7 +119,7 @@ theorem eQ_zeroP (q : Nat) : Eqv (eQ q 0) (ofR (R.ofQ 1)) :=
   eqv_trans (ee_respects (R.ofQ_eqv (by
     unfold Q.Eqv mq ofInt invSucc
     simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-    push_cast; ring))) ee_zero
+    push_cast; iring))) ee_zero
 
 /-- **`Σ_{t<q+1} f(t) e(t/(q+1)) = f(0) − f(1)`** when `f` is constant on `[1, q + 1)`. -/
 theorem sum_fconstP (q : Nat) (hq : q = 2 ∨ q = 4 ∨ 6 ≤ q) (f : Nat → Int)

@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxASize
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -77,7 +78,7 @@ theorem cj_lim {X Y : Cx} {S T : Nat → Cx} (μ1 μ2 : Nat → Nat)
   exact RE.eqv [] (e1 := .add (.const (invSucc k + invSucc k)) (.const (invSucc k + invSucc k)))
     (e2 := .add (.const 0) (.const (ofInt ((4 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem cj_psum (a : Nat → Cx) {B : Nat} (hA : ExpCoeffs a B) (ha : ∀ n, Eqv (conj (a n)) (a n)) (z : Cx) :
     Eqv (conj (psum a B hA z)) (psum a B hA (conj z)) :=

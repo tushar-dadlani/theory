@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyGeo
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -103,7 +104,7 @@ theorem HJ_far_neg (hy : Q.Le y0 2) {A' m : Nat} {y1 : Q} (hm : 3 ≤ m) (hA : A
   have nn : Eqv (-u) ⟨x, R.ofQ (bJ α h j + bJ α h j)⟩ :=
     ⟨RE.eqv [x] (e1 := .neg (.neg (.var 0))) (e2 := .var 0) fun v => by qring,
       RE.eqv [] (e1 := .neg (.const (-(bJ α h j + bJ α h j)))) (e2 := .const (bJ α h j + bJ α h j)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring⟩
+        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring⟩
   have dec := HT_decay A hy0 hcos (sbox_ofQ hnA' (Q.le_trans hjn hy10)) (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 0) (e2 := .neg (.const 0)) fun v => by simp only [RE.ev]; decide)) (R.neg_le_neg hx0))
   exact R.le_of_eqv_of_le (norm_respects (eqv_trans (HT_resp A hy0 hcos (eqv_symm nn)) ev)) dec
 

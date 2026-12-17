@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxEMBits
 import TDLean.Constructive.CxZSideHi
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -35,7 +36,7 @@ theorem npow_half {s : Cx} (hs : R.Le (R.ofQ (invSucc 1)) s.re) (b : Nat) {n : N
     refine R.le_trans (R.le_of_eqv (RE.eqv [R.lnat 1] (e1 := .mul (.const (mq b)) (.var 0))
       (e2 := .mul (.const (invSucc 1)) (.mul (.const (mq (b + b))) (.var 0))) fun v => ?_))
       (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) hg)
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
   have hL : R.Le (R.ofQ (mq (2 ^ b))) (R.exp (R.ofQ (invSucc 1) * R.lnat n)) :=
     R.le_trans (R.le_of_eqv (R.eqv_symm (R.exp_mul_lnat 1 b))) (R.exp_mono h1)
   have hP : 1 ≤ 2 ^ b := Nat.one_le_two_pow
@@ -64,7 +65,7 @@ theorem dsum_block {f : Nat → Cx} {c : R} (M : Nat) : ∀ D, (∀ n, M < n →
     refine RE.eqv [c] (e1 := .add (.mul (.const (mq D)) (.var 0)) (.var 0)) (e2 := .mul (.const (mq (D + 1))) (.var 0))
       fun v => ?_
     simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]
-    push_cast; ring
+    push_cast; iring
 
 /-- **The head on `Re s ≥ ½`**: `‖Σ_{n < 4^b} (n+1)^{−s}‖ ≤ 6·2^b`. -/
 theorem zsum_half {s : Cx} (hs : R.Le (R.ofQ (invSucc 1)) s.re) :
@@ -95,7 +96,7 @@ theorem zsum_half {s : Cx} (hs : R.Le (R.ofQ (invSucc 1)) s.re) :
     rw [hP', Nat.add_sub_cancel]
     refine RE.eqv [] (e1 := .add (.mul (.const (mq (3 * ((P + 1) * (P + 1))))) (.const (mq 2 * invSucc P)))
       (.const (mq (6 * (P + 1))))) (e2 := .const (mq (6 * ((P + 1) * 2)))) fun v => ?_
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- The bound of `Cx.zetaE_half`. -/
 abbrev zHB (b k S K j : Nat) : Nat :=
@@ -153,7 +154,7 @@ theorem zetaE_half {S k j b d K : Nat} {r : Q} {s : Cx} (hS : R.Le (norm s) (R.o
       (.const (mq (K * (j + 2) + 2))))
     (e2 := .const (mq (zHB b k S K j))) fun v => by
       simp only [RE.ev]; unfold zHB; generalize 2 ^ b = A; generalize 2 ^ (b + 1) = C1
-      unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+      unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 /-! ## Along a Turing side -/
 
@@ -175,7 +176,7 @@ theorem emK0_le (S : Nat) : emK S 0 ≤ 300 * (S + 2) ^ 7 := by
   calc 2 * (0 + 1) * 2 * (5 * (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * 5)) * (S + 2) ^ 5
       ≤ 2 * (0 + 1) * 2 * (5 * ((3 * (S + 2) ^ 2) * 5)) * (S + 2) ^ 5 :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hC)))
-    _ = 300 * (S + 2) ^ 7 := by ring
+    _ = 300 * (S + 2) ^ 7 := by iring
 
 /-- `S + 2 ≤ 2^b`. -/
 theorem zbH_ge (H : Nat) : H + 2 + 2 ≤ 2 ^ zbH H := by

@@ -21,6 +21,7 @@
 -/
 import TDLean.Constructive.CxBSDTh6
 import TDLean.Constructive.CxRealPow
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -106,13 +107,13 @@ theorem ell_c_alg (E : Nat) (X : R) :
   RE.eqv [X] (e1 := .mul (.const (mq 2)) (.mul (.const (mq E)) (.var 0)))
     (e2 := .mul (.const (mq (2 * E))) (.var 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **The term bound**: `‖e^{−πwj²/4} e^{ijx}‖ ≤ 2e^{B²+1} e^{−π(j²+1)/8}` for `‖x‖ ≤ B`, `w ≥ 1`. -/
 theorem ellTm_bd {w : Int} (hw : 1 ≤ w) {B : Nat} {x : Cx} (hx : R.Le (norm x) (R.ofQ (mq B))) (j : Int) :
     R.Le (norm (ellTm w j x)) (R.ofQ (mq (ellC B)) * norm (gq (R.ofQ (invSucc 7)) (j * j + 1))) := by
   have hD : 0 ≤ (w - 1) * (j * j) := Int.mul_nonneg (by omega) (bsq_nn j)
-  have hN : w * (j * j) = j * j + (w - 1) * (j * j) := by ring
+  have hN : w * (j * j) = j * j + (w - 1) * (j * j) := by iring
   have ht : R.Le (R.abs x.im) (R.ofQ (mq B)) := R.le_trans (abs_im_le x) hx
   have ex := ell_expo j _ hD ht
   have hE : R.Le (R.exp (R.ofQ (mq (B * B + 1)))) (R.ofQ (mq (eB (B * B + 1)))) :=
@@ -153,7 +154,7 @@ theorem ell_zi0 (n : Int) :
     (((zi n : Nat) : Int) + 1) * (((zi n : Nat) : Int) + 1) ≤ 16 * ((2 * n) * (2 * n) + 1) := by
   have h1 := zi_sq_le2 n
   have h2 := bsq_nn n
-  rw [show (2 * n) * (2 * n) = 4 * (n * n) by ring]
+  rw [show (2 * n) * (2 * n) = 4 * (n * n) by iring]
   generalize (((zi n : Nat) : Int) + 1) * (((zi n : Nat) : Int) + 1) = X at *
   generalize n * n = Y at *
   omega

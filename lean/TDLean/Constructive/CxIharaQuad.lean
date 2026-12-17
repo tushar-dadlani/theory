@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxResid4
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -136,7 +137,7 @@ theorem ih_lt_gap {a : Q} {y : R} (h : R.Lt (R.ofQ a) y) : R.Le (R.ofQ (a + invS
   generalize y.seq h.n = s at w ⊢
   generalize invSucc h.n = i at w ⊢
   refine Q.le_trans (Q.le_of_eqv (show Q.Eqv (a + i) ((a + (i + i)) + -i) by
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)) (Q.add_le_add w (Q.le_refl _))
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring)) (Q.add_le_add w (Q.le_refl _))
 
 /-- The real zero `x₀ = (λ − d)/(2q)` when `d² = λ² − 4q`. -/
 theorem ih_root (g : Nat) (lam d : R) (hd : R.Eqv (d * d) (lam * lam + -R.ofQ (mq (4 * (g + 1))))) :
@@ -187,7 +188,7 @@ theorem ih_zero_of_mul_apart {p x : R} {m : Nat} (hp : R.Le (R.ofQ (invSucc m)) 
   exact R.le_of_eqv_of_le (RE.eqv [Z] (e1 := .var 0)
     (e2 := .mul (.const (mq (m + 1))) (.mul (.var 0) (.const (invSucc m)))) fun v => by
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring)
+        invSucc, Int.natCast_mul]; push_cast; iring)
     (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) h1) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (mq (m + 1))) (.const 0)) (e2 := .const 0) fun v => by qringc)))
 
@@ -215,7 +216,7 @@ theorem ih_core {g m : Nat} {lam d : R} (h : ihRH g lam) (hd : R.Eqv (d * d) (la
     exact RE.eqv [] (e1 := .add (.const 0) (.neg (.const 0))) (e2 := .const 0) fun v => by simp only [RE.ev]; decide
   -- `d − λ = 0`
   have hc : R.Le (R.ofQ (invSucc ((2 * g + 1) * g + 2 * g + 1 + g))) (R.abs (R.ofQ (invSucc (2 * g + 1) * invSucc g))) :=
-    R.le_trans (R.ofQ_le (Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring)))
+    R.le_trans (R.ofQ_le (Q.le_of_eqv (by unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring)))
       (R.le_abs_self' _)
   have h1 := ih_zero_of_mul_apart hc h0
   have h2 := ih_zero_of_mul_apart (R.le_trans hdl (R.le_abs_self' d)) h1

@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.Taylor
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,7 +30,7 @@ theorem R.ofQ_le_reflect {a b : Q} (h : R.Le (R.ofQ a) (R.ofQ b)) : Q.Le a b :=
 theorem Q.abs_le_of_two {a c : Q} (h1 : Q.Le a c) (h2 : Q.Le 0 (a + c)) : Q.Le (Q.abs a) c :=
   Q.le_of_eqv_of_le (Q.abs_respects (show Q.Eqv (a - 0) a by
       unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring))
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring))
     (abs_sub_le_of (Q.le_of_le_of_eqv h1 (Q.eqv_symm (Q.zero_add_eqv _))) h2)
 
 theorem Q.nonneg_add_of_neg_le {a c : Q} (h : Q.Le (-a) c) : Q.Le 0 (a + c) := by
@@ -42,26 +43,35 @@ def Q.clamp12 (c : Q) : Q := Q.min (Q.max c 1) 2
 
 theorem Q.clamp12_ge (c : Q) : Q.Le 1 (Q.clamp12 c) := by
   unfold Q.clamp12 Q.min Q.max
-  split_ifs with h1 h2 <;> first
-    | exact Q.le_refl _
-    | (unfold Q.Le; decide)
-    | exact Q.le_of_not_le' h1
+  by_cases h1 : Q.Le c 1
+  · rw [if_pos h1]; by_cases h2 : Q.Le 1 2
+    · rw [if_pos h2]; exact Q.le_refl _
+    · rw [if_neg h2]; unfold Q.Le; decide
+  · rw [if_neg h1]; by_cases h2 : Q.Le c 2
+    · rw [if_pos h2]; exact Q.le_of_not_le' h1
+    · rw [if_neg h2]; unfold Q.Le; decide
 
 theorem Q.clamp12_le (c : Q) : Q.Le (Q.clamp12 c) 2 := by
   unfold Q.clamp12 Q.min Q.max
-  split_ifs with h1 h2 <;> first
-    | exact Q.le_refl _
-    | (unfold Q.Le; decide)
-    | assumption
+  by_cases h1 : Q.Le c 1
+  · rw [if_pos h1]; by_cases h2 : Q.Le 1 2
+    · rw [if_pos h2]; unfold Q.Le; decide
+    · rw [if_neg h2]; exact Q.le_refl _
+  · rw [if_neg h1]; by_cases h2 : Q.Le c 2
+    · rw [if_pos h2]; exact h2
+    · rw [if_neg h2]; exact Q.le_refl _
 
 theorem Q.clamp12_close {c e : Q} (he : Q.Le 0 e) (h1 : Q.Le 1 (c + e)) (h2 : Q.Le c (2 + e)) :
     Q.Le (Q.abs (Q.clamp12 c - c)) e := by
   unfold Q.clamp12 Q.min Q.max
-  split_ifs with ha hb hb
-  · exact abs_sub_le_of h1 (Q.le_trans ha (Q.le_add_of_nonneg_right he))
-  · exact absurd (by unfold Q.Le; decide) hb
-  · exact abs_sub_self_le he
-  · exact abs_sub_le_of (Q.le_trans (Q.le_of_not_le' hb) (Q.le_add_of_nonneg_right he)) h2
+  by_cases ha : Q.Le c 1
+  · rw [if_pos ha]; by_cases hb : Q.Le 1 2
+    · rw [if_pos hb]; exact abs_sub_le_of h1 (Q.le_trans ha (Q.le_add_of_nonneg_right he))
+    · exact absurd (by unfold Q.Le; decide) hb
+  · rw [if_neg ha]; by_cases hb : Q.Le c 2
+    · rw [if_pos hb]; exact abs_sub_self_le he
+    · rw [if_neg hb]
+      exact abs_sub_le_of (Q.le_trans (Q.le_of_not_le' hb) (Q.le_add_of_nonneg_right he)) h2
 
 /-! ## Real points of `[1, 2]` -/
 
@@ -75,7 +85,7 @@ theorem R.abs_le_two_of {t : R} (h1 : R.Le (R.ofQ 1) t) (h2 : R.Le t (R.ofQ 2)) 
   change Q.Le (Q.abs (t.seq n)) ((2 : Q) + (invSucc n + invSucc n))
   refine Q.abs_le_of_two b (Q.le_trans (show Q.Le 0 (1 + 2) by unfold Q.Le; decide)
     (Q.le_trans (Q.add_le_add a (Q.le_refl 2)) (Q.le_of_eqv ?_)))
-  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- A real point of `[1, 2]` is within `3/(n+1)` of a rational point of `[1, 2]`. -/
 theorem R.near12 {t : R} (h1 : R.Le (R.ofQ 1) t) (h2 : R.Le t (R.ofQ 2)) (n : Nat) :
@@ -107,7 +117,7 @@ theorem R.sin_ge_third_real {t : R} (h1 : R.Le (R.ofQ 1) t) (h2 : R.Le t (R.ofQ 
         (.const (invSucc n + (invSucc n + invSucc n))))
       (e2 := .const (ofInt ((3 * Cbd (2 + 2) : Nat) : Int) * invSucc n)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-! ## `sin (π/2) = 1` -/
 
@@ -127,7 +137,7 @@ theorem R.eqv_one_of_sq {s : R} (h : R.Eqv (s * s) (R.ofQ 1)) (hs : R.Le (R.ofQ 
         (e2 := .add (.mul (.var 0) (.var 0)) (.neg (.const 1))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
             mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; ring)
+            show (1 : Q).den = 1 from rfl]; iring)
         (R.eqv_trans (R.add_respects h (R.eqv_refl _)) (R.sub_self_eqv _))))
       (RE.eqv [] (e1 := .abs (.const 0)) (e2 := .const 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; decide))
@@ -154,7 +164,7 @@ theorem R.sin_piHalf : R.Eqv (R.sin R.piHalf) (R.ofQ 1) := by
   refine R.eqv_trans (RE.eqv [R.sin R.piHalf * R.sin R.piHalf] (e1 := .var 0)
     (e2 := .add (.var 0) (.const 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring) ?_
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring) ?_
   exact R.eqv_trans (R.add_respects (R.eqv_refl _) (R.eqv_symm cc)) (R.pyth _)
 
 /-! ## The slope of `cos` at real points -/
@@ -166,7 +176,7 @@ theorem R.HasDerivOnR.id (M : Nat) (ω : Nat → Nat) :
     (.neg (.mul (.const 1) (.var 1)))) (e2 := .const 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring) k
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring) k
 
 theorem R.neg_le_neg {a b : R} (h : R.Le a b) : R.Le (-b) (-a) :=
   R.le_of_eqv_of_le (RE.eqv [a, b] (e1 := .neg (.var 1))
@@ -210,12 +220,12 @@ theorem R.cos_slope_real {x y : R} (hx1 : R.Le (R.ofQ 1) x) (hxy : R.Le x y)
         (e2 := .mul (.const slG) (.const 1)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv slC slG qthird qhalf; simp only [add_num, add_den,
           neg_num, neg_den, mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; ring
+          show (1 : Q).den = 1 from rfl]; iring
     · exact RE.eqv [] (e1 := .add (.const slS) (.neg (.mul (.const slC) (.const 1))))
         (e2 := .mul (.const slG) (.const 1)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv slC slG qthird qhalf; simp only [add_num, add_den,
           neg_num, neg_den, mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; ring
+          show (1 : Q).den = 1 from rfl]; iring
   have c := R.mean_value_cmp (F := fun t => R.cos t + R.ofQ slC * t)
     (F' := fun t => -R.sin t + R.ofQ slC * R.ofQ 1) (G := fun t => R.ofQ slG * t)
     (G' := fun _ => R.ofQ slG * R.ofQ 1) hF hG
@@ -231,7 +241,7 @@ theorem R.cos_slope_real {x y : R} (hx1 : R.Le (R.ofQ 1) x) (hxy : R.Le x y)
         (.add (.var 1) (.neg (.add (.mul (.const slG) (.var 2))
           (.neg (.mul (.const slG) (.var 3))))))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv slC slG qthird qhalf; simp only [add_num, add_den,
-        neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; ring
+        neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; iring
   · exact RE.eqv [R.cos x, R.ofQ slG * y, R.ofQ slG * x]
       (e1 := .add (.add (.var 1) (.neg (.var 2))) (.add (.var 0) (.neg (.add (.var 1)
         (.neg (.var 2)))))) (e2 := .var 0) fun v => by qring
@@ -259,7 +269,7 @@ theorem R.le_of_cos_eqv {u v : R} (hu2 : R.Le u (R.ofQ 2)) (hv1 : R.Le (R.ofQ 1)
     have mid : Q.Le (v.seq n + invSucc n) (u.seq n + -invSucc n) :=
       Q.le_trans (Q.le_of_eqv (show Q.Eqv (v.seq n + invSucc n)
         ((v.seq n + (invSucc n + invSucc n)) + -invSucc n) by
-          unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring))
+          unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring))
         (Q.add_le_add hlt (Q.le_refl _))
     have hvu : R.Le v u := R.le_trans a1 (R.le_trans (R.ofQ_le mid) a2)
     have sl := R.cos_slope_real hv1 hvu hu2
@@ -273,7 +283,7 @@ theorem R.le_of_cos_eqv {u v : R} (hu2 : R.Le u (R.ofQ 2)) (hv1 : R.Le (R.ofQ 1)
       R.le_of_eqv_of_le (RE.eqv [u + -v] (e1 := .var 0)
         (e2 := .mul (.const 3) (.mul (.const qthird) (.var 0))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv qthird; simp only [mul_num, mul_den, Int.natCast_mul,
-            show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; ring)
+            show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]; iring)
         (R.le_of_le_of_eqv (R.mul_le_mul_ofQ (by unfold Q.Le; decide) k) (RE.eqv []
           (e1 := .mul (.const 3) (.const 0)) (e2 := .const 0) fun v => by
             simp only [RE.ev]; unfold Q.Eqv; decide))
@@ -284,9 +294,9 @@ theorem R.le_of_cos_eqv {u v : R} (hu2 : R.Le u (R.ofQ 2)) (hv1 : R.Le (R.ofQ 1)
           simp only [RE.ev]; exact Q.zero_add_eqv _))
     have r := R.ofQ_le_reflect (R.le_trans a2 (R.le_trans huv a1))
     exact h (Q.le_trans (Q.le_of_eqv (show Q.Eqv (u.seq n) ((u.seq n + -invSucc n) + invSucc n) by
-      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring))
+      unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring))
       (Q.le_trans (Q.add_le_add r (Q.le_refl _)) (Q.le_of_eqv (by
-        unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring))))
+        unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring))))
 
 /-- **`π/2` is the only zero of `cos` in `[1, 2]`.** -/
 theorem R.cos_zero_unique {w : R} (h1 : R.Le (R.ofQ 1) w) (h2 : R.Le w (R.ofQ 2))

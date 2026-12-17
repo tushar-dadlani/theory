@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWire6
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -114,7 +115,7 @@ theorem selberg_cond
   have hδ0 := Q.le_of_lt hδ
   have e0 : tgc T0 δ Jm 0 = T0 + mq 0 * δ := tgc_eq T0 δ (Nat.zero_le _)
   have hT0e : Q.Eqv (tgc T0 δ Jm 0) T0 := by
-    rw [e0]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+    rw [e0]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
   -- the lower bound
   have hLow := low_FK A hy0 hcos hy hH hm hA hy1 yq hyq β N hθ hcB hSM hM hy10 hyp hyy hyB hD1 hSR hSA hS'1 hDt1 hSDt hcS hTU
     hTM hPb hEm hpi hN0 hTN hZT hM1 (hb m') (hb (m' + L + 1)) (tgc_le T0 hδ0 Jm (by omega)) hT0l

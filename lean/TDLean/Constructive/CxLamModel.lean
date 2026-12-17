@@ -20,6 +20,7 @@
 -/
 import TDLean.Constructive.CxLamEval1
 import TDLean.Constructive.CxThetaModel
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -288,9 +289,9 @@ theorem qpw_kMid (j : Nat) : ∀ k, Q.Eqv (qpw (kMid j) k) (mpwK j k)
         (((2 * j + 1) ^ k : Nat) : Int) * ((qpw (kMid j) k).den : Int) := ih
     push_cast at e
     calc (qpw (kMid j) k).num * (2 * (j : Int) + 1) * ((400 : Int) ^ k * 400)
-        = ((qpw (kMid j) k).num * (400 : Int) ^ k) * ((2 * (j : Int) + 1) * 400) := by ring
+        = ((qpw (kMid j) k).num * (400 : Int) ^ k) * ((2 * (j : Int) + 1) * 400) := by iring
       _ = ((2 * (j : Int) + 1) ^ k * ((qpw (kMid j) k).den : Int)) * ((2 * (j : Int) + 1) * 400) := by rw [e]
-      _ = (2 * (j : Int) + 1) ^ k * (2 * (j : Int) + 1) * (((qpw (kMid j) k).den : Int) * 400) := by ring
+      _ = (2 * (j : Int) + 1) ^ k * (2 * (j : Int) + 1) * (((qpw (kMid j) k).den : Int) * 400) := by iring
 
 /-- The integer moment `Σ (2j+1)^k f(p)`. -/
 def momSK (k : Nat) (f : PD → Int) : List PD → Int
@@ -312,9 +313,9 @@ theorem qK_termK (j k : Nat) (n s : Int) :
   generalize ((2 * (j : Int) + 1) ^ k) = P at e ⊢
   generalize ((400 : Int) ^ k) = T at e ⊢
   calc (A * n * (T * 10 ^ 20) + s * (B * 10 ^ 20)) * (T * 10 ^ 20)
-      = (A * T) * n * (T * 10 ^ 20 * 10 ^ 20) + s * (B * 10 ^ 20) * (T * 10 ^ 20) := by ring
+      = (A * T) * n * (T * 10 ^ 20 * 10 ^ 20) + s * (B * 10 ^ 20) * (T * 10 ^ 20) := by iring
     _ = (P * B) * n * (T * 10 ^ 20 * 10 ^ 20) + s * (B * 10 ^ 20) * (T * 10 ^ 20) := by rw [e]
-    _ = (P * n + s) * (B * 10 ^ 20 * (T * 10 ^ 20)) := by ring
+    _ = (P * n + s) * (B * 10 ^ 20 * (T * 10 ^ 20)) := by iring
 
 theorem qK_zeroK (k : Nat) : Q.Eqv 0 (momQK k 0) := by
   unfold Q.Eqv momQK; simp only [show (0 : Q).num = 0 from rfl, Int.zero_mul]
@@ -333,7 +334,7 @@ theorem mom_ballK (G : Q → Q → Cx) {b ε : Q} (hε : Q.Le 0 ε) (fr fi : PD 
     exact Q.le_of_eqv (by
       unfold Q.Eqv mq ofInt
       simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-      push_cast; ring)
+      push_cast; iring)
   | cons p ps ih =>
     intro a h hl
     have h' : (decide (p.1 = a) && chkK b p && runK b ps (a + 1)) = true := h
@@ -370,7 +371,7 @@ theorem mom_ballK (G : Q → Q → Cx) {b ε : Q} (hε : Q.Le 0 ε) (fr fi : PD 
       unfold Q.Eqv mq ofInt
       simp only [add_num, add_den, mul_num, mul_den]
       push_cast
-      ring
+      iring
 
 /-- **The moments of a certified run of 1000 pieces**, for `G₀, G₁, G₂`. -/
 theorem mom_certK {b : Q} {ps : List PD} (h : runK b ps 0 = true) (hl : ps.length = 1000) (k : Nat) :

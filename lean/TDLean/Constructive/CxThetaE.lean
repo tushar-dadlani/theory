@@ -16,6 +16,7 @@ import TDLean.Constructive.CxStripZero
 import TDLean.Constructive.CxThetaCx
 import TDLean.Constructive.CxHoloUniform
 import TDLean.Constructive.CxTheta3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -57,8 +58,8 @@ theorem uc_of_deriv {S : Cx → Prop} (hSe : ∀ {a b : Cx}, Eqv a b → S a →
   refine R.le_trans h1 (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.le_trans hzw
     (R.ofQ_le (invSucc_anti (Nat.le_add_left _ _))))) (R.le_trans (R.le_of_eqv (ofQ_mulE _ _)) (R.ofQ_le ?_)))
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-  have e1 : ((B : Int) + 1) * 1 * ((k : Int) + 1) = ((B : Int) + 1) * ((k : Int) + 1) := by ring
-  have e2 : (1 : Int) * (1 * (((B : Int) + 1) * ((k : Int) + 1) + 1)) = ((B : Int) + 1) * ((k : Int) + 1) + 1 := by ring
+  have e1 : ((B : Int) + 1) * 1 * ((k : Int) + 1) = ((B : Int) + 1) * ((k : Int) + 1) := by iring
+  have e2 : (1 : Int) * (1 * (((B : Int) + 1) * ((k : Int) + 1) + 1)) = ((B : Int) + 1) * ((k : Int) + 1) + 1 := by iring
   rw [e1, e2]; omega
 
 /-- `e^{u/4}`. -/
@@ -109,7 +110,7 @@ theorem sbox_re {u : Cx} (hu : sBox A y0 u) : R.Le (R.ofQ (invSucc (bK A C0))) (
   refine R.le_trans (R.le_of_eqv ?_) (rmul_le2 h1 h2 (R.exp_nonneg _) (R.ofQ_le (invSucc_nonneg _)))
   refine R.eqv_trans (R.ofQ_eqv ?_) (R.eqv_symm (ofQ_mulE _ _))
   unfold Q.Eqv invSucc bK; simp only [mul_num, mul_den]
-  rw [Nat.sub_add_cancel hp, Nat.sub_add_cancel (Nat.mul_pos hp (Nat.succ_pos _) : 1 ≤ E1 ^ A * (C0 + 1))]; ring
+  rw [Nat.sub_add_cancel hp, Nat.sub_add_cancel (Nat.mul_pos hp (Nat.succ_pos _) : 1 ≤ E1 ^ A * (C0 + 1))]; iring
 
 theorem sbox_norm {u : Cx} (hu : sBox A y0 u) : R.Le (norm (exp u)) (R.ofQ (mq (2 * E1 ^ A))) :=
   R.le_trans (norm_exp_le2 u) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))

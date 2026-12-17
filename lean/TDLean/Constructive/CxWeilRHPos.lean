@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxWeilRHBox
 import TDLean.Constructive.CxEFStackZ
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -31,11 +32,11 @@ theorem clampW_abs {k Kg : Nat} (G : WSide k Kg) (t : R) :
   R.abs_le_of_both (R.le_trans (R.clampQ_hi (Q.le_of_lt (ylt_k G)) t) (R.ofQ_le (Q.le_of_lt G.yhi)))
     (R.le_trans (R.neg_le_neg (R.clampQ_lo _ _ t)) (R.le_trans (R.le_of_eqv (RE.eqv []
       (e1 := .neg (.const (-G.y))) (e2 := .const G.y) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)) (R.ofQ_le (Q.le_of_lt G.yhi))))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)) (R.ofQ_le (Q.le_of_lt G.yhi))))
 
 theorem topW_eqv (x : R) (y : Q) : Eqv (⟨x, R.ofQ y⟩ : Cx) (conj ⟨x, R.ofQ (-y)⟩) :=
   ⟨R.eqv_refl _, RE.eqv [] (e1 := .const y) (e2 := .neg (.const (-y))) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring⟩
+    simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring⟩
 
 theorem leftW_eqv (s : R) : Eqv (⟨R.ofQ (-invSucc 3), s⟩ : Cx) (hf + -rE (-s)) :=
   ⟨RE.eqv [] (e1 := .const (-invSucc 3)) (e2 := .add (.const (invSucc 1)) (.neg (.const (invSucc 3 + invSucc 1))))
@@ -80,11 +81,11 @@ theorem windW_eqk {k Kg : Nat} (G : WSide k Kg) {ω : Nat → Nat}
 
 theorem fsum_q0 (a : Q) : Q.Le (-(mq 0 * a)) 0 := by
   have e : Q.Eqv (-(mq 0 * a)) 0 := by
-    unfold Q.Eqv mq ofInt; simp only [neg_num, neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [neg_num, neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
   exact Q.le_of_eqv e
 
 theorem fsum_qs (a : Q) (n : Nat) : Q.Eqv (-a + -(mq n * a)) (-(mq (n + 1) * a)) := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 /-- `Re Σ_{q ∈ L} F(q) ≥ −|L|·a` from `Re F(q) ≥ −a`. -/
 theorem fSum_re_lb {F : Cx → Cx} {a : Q} : ∀ L : List (Q × Q), (∀ q ∈ L, R.Le (R.ofQ (-a)) (F (ctr q.1 q.2)).re) →

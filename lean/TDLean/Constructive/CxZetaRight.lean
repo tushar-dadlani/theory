@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRightRegion
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -47,7 +48,7 @@ theorem exp_neg_le_inv {x : R} {m : Nat} (h : R.Le (R.ofQ (mq (m + 1))) x) : R.L
   have h1 : R.Le (R.ofQ 1) (R.exp x * R.ofQ (invSucc m)) :=
     R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const 1) (e2 := .mul (.const (mq (m + 1))) (.const (invSucc m)))
       fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
       (R.mul_le_mul_nonneg (R.le_trans h (R.le_exp_self hx0)) (R.ofQ_le (invSucc_nonneg _)))
   refine R.le_trans (R.le_of_eqv (RE.eqv [R.exp (-x)] (e1 := .var 0) (e2 := .mul (.var 0) (.const 1))
     fun v => by first | qr2 | qrh2 | qringc)) (R.le_trans (R.mul_le_mul_left' he0 h1) (R.le_of_eqv ?_))
@@ -62,7 +63,7 @@ theorem rpow1_small {σ : R} {m : Nat} (h : R.Le (R.ofQ (mq (2 * (m + 1)))) σ) 
     R.Le (R.rpowNeg σ 1) (R.ofQ (invSucc m)) := by
   refine exp_neg_le_inv (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq (m + 1)))
     (e2 := .mul (.const (mq (2 * (m + 1)))) (.const (invSucc 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring))
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)))
     (rmul_le2 h R.lnat_one_ge (R.le_trans (R.ofQ_le (ofInt_nonneg _)) h) (R.ofQ_le (invSucc_nonneg _))))
 
 /-- **`|n^{−s}| ≤ 2/(m+1)` for `n ≥ 1`** (i.e. `(n+1)^{−s}`, `n + 1 ≥ 2`) and `Re s ≥ 2(m+1)`. -/
@@ -92,7 +93,7 @@ theorem rpow2_inv (n : Nat) : R.Le (R.rpowNeg (R.ofQ (mq 2)) n) (R.ofQ (invSucc 
   have hE : R.Eqv (R.exp (R.ofQ (mq 2) * R.lnat n)) (R.ofQ (mq (n + 1) * mq (n + 1))) :=
     R.eqv_trans (R.exp_respects (RE.eqv [R.lnat n] (e1 := .mul (.const (mq 2)) (.var 0))
       (e2 := .add (.var 0) (.var 0)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; first | iring | (push_cast; iring)))
       (R.eqv_trans (R.exp_add _ _) (R.eqv_trans (R.mul_respects (R.exp_lnat n) (R.exp_lnat n))
         (RE.eqv [] (e1 := .mul (.const (mq (n + 1))) (.const (mq (n + 1)))) (e2 := .const (mq (n + 1) * mq (n + 1)))
           fun _ => Q.eqv_refl _)))
@@ -101,7 +102,7 @@ theorem rpow2_inv (n : Nat) : R.Le (R.rpowNeg (R.ofQ (mq 2)) n) (R.ofQ (invSucc 
       ((R.rpowNeg (R.ofQ (mq 2)) n * R.ofQ (mq (n + 1) * mq (n + 1))) * R.ofQ (invSucc (n * n + 2 * n))) :=
     RE.eqv [R.rpowNeg (R.ofQ (mq 2)) n] (e1 := .var 0)
       (e2 := .mul (.mul (.var 0) (.const (mq (n + 1) * mq (n + 1)))) (.const (invSucc (n * n + 2 * n)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
   refine R.eqv_trans e1 (R.eqv_trans (R.mul_respects (R.mul_respects (R.eqv_refl _) (R.eqv_symm hE)) (R.eqv_refl _)) ?_)
   refine R.eqv_trans (R.mul_respects (R.eqv_trans (R.mul_comm _ _) (R.exp_mul_exp_neg _)) (R.eqv_refl _)) ?_
   exact RE.eqv [] (e1 := .mul (.const 1) (.const (invSucc (n * n + 2 * n)))) (e2 := .const (invSucc (n * n + 2 * n)))
@@ -123,7 +124,7 @@ theorem npow_near1 {s : Cx} (hσ : R.Le (R.ofQ (mq 2)) s.re) (N : Nat) :
       (rpow_splitR _ _ _)
   have hb2 : R.Le (R.rpowNeg (R.ofQ (mq 2)) (N + 1)) (R.ofQ (invSucc (N * N + 3 * N + 1))) := by
     refine R.le_trans (rpow2_inv (N + 1)) (R.ofQ_le (invSucc_anti ?_))
-    have : (N + 1) * (N + 1) + 2 * (N + 1) = N * N + 3 * N + 1 + (N + 2) := by ring
+    have : (N + 1) * (N + 1) + 2 * (N + 1) = N * N + 3 * N + 1 + (N + 2) := by iring
     rw [this]; exact Nat.le_add_right _ _
   refine R.le_trans (norm_npow_le s (N + 1)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
     (R.le_trans (R.le_of_eqv hsp) (rmul_le2 hb2 (R.rpow_mono_n h0 (Nat.le_add_left 1 N))
@@ -136,7 +137,7 @@ theorem tele_step (N : Nat) : Q.Eqv ((1 - invSucc N) + invSucc (N * N + 3 * N + 
   show Q.Eqv (Q.add (Q.add 1 (Q.neg (invSucc N))) (invSucc (N * N + 3 * N + 1))) (Q.add 1 (Q.neg (invSucc (N + 1))))
   unfold Q.Eqv Q.add Q.neg invSucc
   simp only [show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- **The partial sums: `|Σ_{n=0}^{N} (n+1)^{−s} − 1| ≤ 2·2^{−(σ−2)}(1 − 1/(N+1))`** for `Re s ≥ 2`. -/
 theorem zsum_near1 {s : Cx} (hσ : R.Le (R.ofQ (mq 2)) s.re) :

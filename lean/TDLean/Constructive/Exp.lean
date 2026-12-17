@@ -15,6 +15,7 @@
   splitting at a common degree. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.E
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,10 +41,10 @@ theorem abs_sub_comm' (a b : Q) : Eqv (abs (a - b)) (abs (b - a)) :=
 theorem zero_add' (a : Q) : Eqv (0 + a) a := by
   have h0 : (0 : Q).num = 0 := rfl
   have h1 : (0 : Q).den = 1 := rfl
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul, h0, h1]; push_cast; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul, h0, h1]; first | iring | (push_cast; iring)
 
 theorem swap3 (a b c : Q) : Eqv ((a + b) + c) ((a + c) + b) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 theorem sub_step (a b c d : Q) : Eqv ((a + c) - (b + d)) ((a - b) + (c - d)) := sub_add_sub a c b d
 
@@ -106,14 +107,14 @@ theorem half_step {t : Q} (ht : Le 0 t) {M k : Nat} (h : 2 * M ≤ k + 1) :
   generalize hb : (t.den : Int) = b
   have hb0 : 0 ≤ b := by rw [← hb]; exact Int.natCast_nonneg _
   have h' := Int.ofNat_le.2 h
-  simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] at h' ⊢
+  simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one, Int.cast_ofNat_Int] at h' ⊢
   have X : 0 ≤ a * b * b * ((k : Int) + 1) :=
     Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg ha hb0) hb0) (by omega)
   have s := Int.mul_le_mul_of_nonneg_left h' X
   calc (a * (M : Int) * 1 * (b * 1 * ((k : Int) + 1)) + a * M * 1 * (b * 1 * (k + 1))) * b
-      = a * b * b * ((k : Int) + 1) * (2 * M) := by ring
+      = a * b * b * ((k : Int) + 1) * (2 * M) := by iring
     _ ≤ a * b * b * ((k : Int) + 1) * ((k : Int) + 1) := s
-    _ = a * (b * 1 * ((k : Int) + 1) * (b * 1 * (k + 1))) := by ring
+    _ = a * (b * 1 * ((k : Int) + 1) * (b * 1 * (k + 1))) := by iring
 
 theorem tm_half {M k : Nat} (h : 2 * M ≤ k + 1) :
     Le (tm (mq M) (k + 1) + tm (mq M) (k + 1)) (tm (mq M) k) :=
@@ -137,7 +138,7 @@ theorem abs_tay_sub_le {q : Q} {M : Nat} (hq : Le (abs q) (mq M)) (K : Nat) :
     -- `T_{K+d+1}(q) − T_K(q) = (T_{K+d}(q) − T_K(q)) + t_{K+d+1}(q)`
     have e : Eqv (tay q (K + d) + tm q (K + d + 1) - tay q K)
         ((tay q (K + d) - tay q K) + tm q (K + d + 1)) := by
-      unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+      unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
     have s1 := le_of_eqv_of_le (Q.eqv_symm (abs_respects e)) (Q.abs_add_le _ _)
     exact Q.le_trans (le_of_le_of_eqv (Q.add_le_add s1 (Q.le_refl _)) (Q.swap3 _ _ _))
       (Q.add_le_add (abs_tay_sub_le hq K d) (abs_tm_le hq (K + d + 1)))
@@ -153,15 +154,15 @@ theorem tay_close {q : Q} {M : Nat} (hq : Le (abs q) (mq M)) {K L : Nat} (hK : 2
 /-! ## The terms become small -/
 
 theorem one_mul' (a : Q) : Eqv (ofInt 1 * a) a := by
-  unfold Eqv; simp only [mul_num, mul_den, ofInt, Int.natCast_mul]; push_cast; ring
+  unfold Eqv; simp only [mul_num, mul_den, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem pow2_succ_mul (d : Nat) (x : Q) :
     Eqv (ofInt ((2 ^ (d + 1) : Nat) : Int) * x) (ofInt ((2 ^ d : Nat) : Int) * (x + x)) := by
   rw [Nat.pow_succ]
   unfold Eqv; simp only [mul_num, mul_den, add_num, add_den, ofInt,
-    Nat.cast_mul, Nat.cast_ofNat]
+    Int.natCast_mul, Int.cast_ofNat_Int]
   generalize ((2 ^ d : Nat) : Int) = P
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- From `K ≥ 2M` on, `2^d · t_{K+d} ≤ t_K`. -/
 theorem tm_pow_le {M K : Nat} (hK : 2 * M ≤ K) :
@@ -182,16 +183,16 @@ theorem le_invSucc_of {x : Q} (hx0 : Le 0 x) {S A j : Nat} (hA : 1 ≤ A)
   change x.num * ((j + 1 : Nat) : Int) ≤ 1 * (x.den : Int)
   have h' := Int.ofNat_le.2 h
   have hA' := Int.ofNat_le.2 hA
-  simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one] at h' hA' hx ⊢
+  simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_one] at h' hA' hx ⊢
   generalize x.num = a at ha hx ⊢
   generalize (x.den : Int) = b at hx ⊢
   generalize (S : Int) = S' at h' hx
   generalize (A : Int) = A' at h' hA' hx
   have s1 := Int.mul_le_mul_of_nonneg_left h' ha
   have s2 : A' * (a * ((j : Int) + 1)) ≤ A' * (1 * b) := by
-    calc A' * (a * ((j : Int) + 1)) = a * (A' * ((j : Int) + 1)) := by ring
+    calc A' * (a * ((j : Int) + 1)) = a * (A' * ((j : Int) + 1)) := by iring
       _ ≤ a * S' := s1
-      _ = S' * a * 1 := by ring
+      _ = S' * a * 1 := by iring
       _ ≤ A' * (1 * b) := hx
   exact Int.le_of_mul_le_mul_left s2 (by omega)
 
@@ -222,19 +223,19 @@ theorem one_mul_sub_eqv (a b : Q) : Eqv (1 * a * invSucc 0 - 1 * b * invSucc 0) 
   have h0 : (1 : Q).num = 1 := rfl
   have h1 : (1 : Q).den = 1 := rfl
   unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    Int.natCast_mul, h0, h1, invSucc]; push_cast; ring
+    Int.natCast_mul, h0, h1, invSucc]; first | iring | (push_cast; iring)
 
 theorem mul_step_eqv (s t a b I : Q) :
     Eqv (s * a * I - t * b * I) ((s * (a - b) + b * (s - t)) * I) := by
   unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    Int.natCast_mul]; ring
+    Int.natCast_mul]; iring
 
 theorem lip_eqv (t0 δ : Q) (M k : Nat) :
     Eqv ((t0 * mq M * invSucc k * δ + mq M * (t0 * δ)) * invSucc (k + 1))
       (t0 * mq M * invSucc k * δ) := by
   unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]
   simp only [mq, ofInt, invSucc]
-  simp only [Nat.cast_add, Nat.cast_one]; ring
+  simp only [Int.natCast_add, Int.natCast_one]; iring
 
 /-- `|a^{k+1}/(k+1)! − b^{k+1}/(k+1)!| ≤ (M^k/k!) |a − b|` for `|a|, |b| ≤ M`. -/
 theorem abs_tm_sub {a b : Q} {M : Nat} (ha : Le (abs a) (mq M)) (hb : Le (abs b) (mq M)) :
@@ -255,10 +256,10 @@ theorem abs_tm_sub {a b : Q} {M : Nat} (ha : Le (abs a) (mq M)) (hb : Le (abs b)
         (lip_eqv _ _ M k))
 
 theorem add_sub_add_left (c x y : Q) : Eqv ((c + x) - (c + y)) (x - y) := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 theorem add_mul' (x y z : Q) : Eqv ((x + y) * z) (x * z + y * z) := by
-  unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem abs_tay_sub_lip {a b : Q} {M : Nat} (ha : Le (abs a) (mq M)) (hb : Le (abs b) (mq M)) :
     ∀ K, Le (abs (tay a (K + 1) - tay b (K + 1))) (tay (mq M) K * abs (a - b))
@@ -310,16 +311,16 @@ theorem lip_idx (M n : Nat) :
   ofInt_mul_invSucc_le (Nat.le_succ _)
 
 theorem rearr_reg (X Y Z W : Q) : Eqv (X + ((Y + Z) + W)) ((X + Y) + (Z + W)) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 theorem rearr_resp (X Y Z : Q) : Eqv (X + (Y + Z)) ((X + Z) + Y) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 theorem err4_eqv (C m : Nat) :
     Eqv (ofInt (C : Int) * R.err4 m) (ofInt ((4 * C : Nat) : Int) * invSucc m) := by
   unfold Eqv R.err4; simp only [add_num, add_den, mul_num, mul_den]
   simp only [ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- **`exp`** as a function on the reals: `(exp x)ₙ = T_{K n}(x_{p n})`, with `M = bound x`, the
   degree `K n = deg M n` and the index `p n = C(2n+2)` computed. -/
@@ -371,11 +372,11 @@ theorem R.exp_respects {x x' : R} (hx : R.Eqv x x') : R.Eqv (R.exp x) (R.exp x')
       (tay_close hu' (le_deg _ m) (Nat.le_add_left (deg (R.bound x') m) (deg (R.bound x) m)))
       (tm_deg_le _ m)
     have h8 : 4 * C * (2 * j + 1 + 1) ≤ m + 1 := by
-      have e : 4 * C * (2 * j + 1 + 1) = 8 * C * (j + 1) := by ring
+      have e : 4 * C * (2 * j + 1 + 1) = 8 * C * (j + 1) := by iring
       omega
     have hm2 : 2 * j + 1 ≤ m := by
       have := Nat.le_mul_of_pos_left (j + 1) hC
-      have e : 8 * C * (j + 1) = 8 * (C * (j + 1)) := by ring
+      have e : 8 * C * (j + 1) = 8 * (C * (j + 1)) := by iring
       omega
     have t2 := tay_lip hu2 hu2' (deg (R.bound x) m + deg (R.bound x') m)
     rw [hCdef] at t2
@@ -428,8 +429,8 @@ theorem tm_one_eqv : ∀ k, Eqv (tm 1 k) (term k)
     have hf : fact (k + 1) = (k + 1) * fact k := rfl
     have h1 : (1 : Q).num = 1 := rfl
     have h1' : (1 : Q).den = 1 := rfl
-    unfold Eqv; simp only [term, invSucc, mul_num, mul_den, h1, h1', hf, Nat.cast_mul,
-      Nat.cast_add, Nat.cast_one]; ring
+    unfold Eqv; simp only [term, invSucc, mul_num, mul_den, h1, h1', hf, Int.natCast_mul,
+      Int.natCast_add, Int.natCast_one]; iring
 
 theorem partialE_eqv : ∀ i, Eqv (partialE i) (tay 1 i)
   | 0 => Q.eqv_refl _

@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEFZetaA
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -80,7 +81,7 @@ theorem root_far_c {D : Cx → Prop} (hDe : ∀ {a b : Cx}, Eqv a b → D a → 
     key _ (hnb t).2.2.2 (hlow t).2.2.2⟩
 
 theorem half_q (kg : Nat) : Q.Eqv (invSucc kg * invSucc 1) (invSucc (2 * kg + 1)) := by
-  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **The root sum on the boundary, without the degree**: `‖Σ 1/(x − c − aᵢ)‖ ≤ (B′ + ε′)·2(2k+2)`. -/
 theorem wsum_pt {c x Gx G'x : Cx} {p : List Cx} {deg : Nat} (hlen : p.length = deg + 1)
@@ -100,7 +101,7 @@ theorem wsum_pt {c x Gx G'x : Cx} {p : List Cx} {deg : Nat} (hlen : p.length = d
       (e1 := .const (invSucc kg + -ε)) (e2 := .add (.const (invSucc kg)) (.neg (.const ε))) fun _ => Q.eqv_refl _))
     have := Q.add_le_add hε (Q.le_refl (-ε))
     refine Q.le_trans (Q.le_of_eqv ?_) (Q.le_trans this (Q.le_of_eqv ?_))
-    · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+    · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
     · exact Q.eqv_refl _
   have hκn : R.Le (norm (ofR (R.ofQ (invSucc K)))) (R.ofQ 1) :=
     R.le_of_eqv_of_le (R.eqv_trans (norm_ofR _) (R.abs_of_nonneg (R.ofQ_le (invSucc_nonneg K))))

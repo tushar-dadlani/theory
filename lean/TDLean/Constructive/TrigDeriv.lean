@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.TrigAdd
 import TDLean.Constructive.DerivRules
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -27,7 +28,7 @@ theorem wt_le {w t B : Q} (hw : Le (abs w) 1) (ht : Le (abs t) B) : Le (abs (w *
     (Q.mul_le_mul (abs_nonneg _) hw (abs_nonneg _) ht) (one_mul' _))
 
 theorem add_sub_left_eqv (X t : Q) : Eqv ((X + t) - X) t := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- **The weighted quadratic remainder**: `|Σ_{n ≤ K+2} wₙ qⁿ/n! − (w₀ + w₁ q)| ≤ q² T_K(M)`. -/
 theorem wquad {w : Nat → Q} (hw : ∀ n, Le (abs (w n)) 1) {q : Q} {M : Nat}
@@ -57,16 +58,16 @@ theorem cos_quad {q : Q} {M : Nat} (hq : Le (abs q) (mq M)) :
       change Eqv 1 (0 * q + 1)
       unfold Eqv; simp only [add_num, add_den, mul_num, mul_den,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring)
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring)
       (Q.mul_nonneg (sq_nonneg' q) (ofInt_nonneg _))
   | K + 1 => by
     have e01 : Eqv (re 0 * tm q 0 + re 1 * tm q 1) (0 * q + 1) := by
       change Eqv (1 * 1 + 0 * (1 * q * invSucc 0)) (0 * q + 1)
       unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring
     have s := cosT_sum q (K + 1)
-    rw [show 2 * (K + 1) + 1 = (2 * K + 1) + 2 by ring] at s
+    rw [show 2 * (K + 1) + 1 = (2 * K + 1) + 2 by iring] at s
     exact le_of_eqv_of_le (abs_respects (Q.add_respects (Q.eqv_symm s) (Q.neg_respects e01)))
       (Q.le_trans (wquad abs_re_le hq (2 * K + 1)) (Q.mul_le_mul (sq_nonneg' q) (Q.le_refl _)
         (tay_nonneg M _) (tay_le_Cbd M _)))
@@ -78,16 +79,16 @@ theorem sin_quad {q : Q} {M : Nat} (hq : Le (abs q) (mq M)) :
       change Eqv (1 * q * invSucc 0) (1 * q + 0)
       unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring)
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring)
       (Q.mul_nonneg (sq_nonneg' q) (ofInt_nonneg _))
   | K + 1 => by
     have e01 : Eqv (im 0 * tm q 0 + im 1 * tm q 1) (1 * q + 0) := by
       change Eqv (0 * 1 + 1 * (1 * q * invSucc 0)) (1 * q + 0)
       unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring
     have s := sinT_sum q (K + 1)
-    rw [show 2 * (K + 1) + 1 = (2 * K + 1) + 2 by ring] at s
+    rw [show 2 * (K + 1) + 1 = (2 * K + 1) + 2 by iring] at s
     exact le_of_eqv_of_le (abs_respects (Q.add_respects (Q.eqv_symm s) (Q.neg_respects e01)))
       (Q.le_trans (wquad abs_im_le hq (2 * K + 1)) (Q.mul_le_mul (sq_nonneg' q) (Q.le_refl _)
         (tay_nonneg M _) (tay_le_Cbd M _)))
@@ -97,10 +98,10 @@ theorem sin_quad {q : Q} {M : Nat} (hq : Le (abs q) (mq M)) :
 theorem shift_eqv (P α β u w : Q) :
     Eqv (P + -(α * w + β)) ((P - (α * u + β)) + α * (u - w)) := by
   unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    Int.natCast_mul]; ring
+    Int.natCast_mul]; iring
 
 theorem rearr_quad (X T c t : Q) : Eqv ((X + T) * c + t) (c * X + (c * T + t)) := by
-  unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 /-- Moving the remainder from the reading `u` to the reading `w`: if `|P − (αu + β)| ≤ c u²`,
   then `|P − (αw + β)| ≤ c |w²| + c t (2B) + t` for `|u − w| ≤ t`. -/
@@ -127,10 +128,10 @@ theorem qerr_eqv (E1 E2 C B m : Nat) :
         (mq B + mq B)) + (invSucc m + invSucc m)) + ofInt (E1 : Int) * invSucc m))
       (ofInt ((E1 + E2 + 4 * C * B + 2 : Nat) : Int) * invSucc m) := by
   unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem rearr_le3 (Y A B' C : Q) : Eqv (((Y + A) + B') + C) (Y + (A + (B' + C))) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- **The quadratic remainder of a series function** on `|h| ≤ M`: from the rational
   `|P q K − (αq + β)| ≤ C q²` (`C = Cbd (M+2)`, on the readings' bound `M + 2`),
@@ -202,7 +203,7 @@ theorem trig_K_le (C k : Nat) :
       ofInt (C : Int) * (ofInt (C : Int) * invSucc (2 * C * C * (k + 1)))) (invSucc k) :=
   Q.le_trans (Q.le_of_eqv (by
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-    push_cast; ring : Q.Eqv _ (ofInt ((2 * C * C : Nat) : Int) * invSucc (2 * C * C * (k + 1)))))
+    first | iring | (push_cast; iring) : Q.Eqv _ (ofInt ((2 * C * C : Nat) : Int) * invSucc (2 * C * C * (k + 1)))))
     (ofInt_mul_invSucc_le (Nat.le_succ _))
 
 /-- Two pieces add to at most `|h|/(k+1)`. -/
@@ -224,7 +225,7 @@ theorem R.trig_collect (h : R) (M k : Nat) :
       ofInt (Cbd (M + 2) : Int) * (ofInt (Cbd (M + 2) : Int) *
         invSucc (2 * Cbd (M + 2) * Cbd (M + 2) * (k + 1))))) (.abs (.var 0))) fun v => by
     simp only [RE.ev, trigω]
-    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem abs_zero_le_one : Q.Le (Q.abs 0) 1 := by unfold Q.Le; decide
 theorem abs_one_le_one : Q.Le (Q.abs 1) 1 := by unfold Q.Le; decide
@@ -256,7 +257,7 @@ theorem R.sin_hasDerivR (M : Nat) : R.HasDerivOnR R.sin R.cos M (trigω M) := by
           simp only [RE.ev]
           unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
             show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring)
+            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring)
   have P1 := R.trig_piece (R.ofSeries_abs_le bdd_sin hx) (R.cos_rem hh) hsm
   have P2 := R.trig_piece (R.ofSeries_abs_le bdd_cos hx) (R.sin_rem hh) hsm
   exact R.le_of_eqv_of_le (R.abs_respects e) (R.le_trans (R.abs_add_le _ _)
@@ -285,7 +286,7 @@ theorem R.cos_hasDerivR (M : Nat) : R.HasDerivOnR R.cos (fun x => -R.sin x) M (t
           simp only [RE.ev]
           unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
             show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; ring)
+            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_mul]; iring)
   have P1 := R.trig_piece (R.ofSeries_abs_le bdd_cos hx) (R.cos_rem hh) hsm
   have P2 := R.le_of_eqv_of_le (R.abs_neg_eqv _)
     (R.trig_piece (R.ofSeries_abs_le bdd_sin hx) (R.sin_rem hh) hsm)

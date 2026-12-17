@@ -23,7 +23,7 @@ import TDLean.Constructive.CxMidpoint
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.intI_lin_zero
 
-/-- info: 'TDLean.Constructive.Cx.sub2_eqv' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.sub2_eqv' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.sub2_eqv
 

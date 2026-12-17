@@ -14,6 +14,7 @@
 -/
 import TDLean.Constructive.CxNTUncond
 import TDLean.Constructive.CxZetaLowMu
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -126,15 +127,15 @@ theorem nErrP_le (A R2 : Nat) {p : R} (hp : R.Le p (R.ofQ 4)) :
         (.add (.const (invSucc 15)) (.const (invSucc 15))))
       (e2 := .const (mq (2 * (8 * A + 24 + R2)) + (invSucc 15 + invSucc 15))) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-          show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; push_cast; ring
+          show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; push_cast; iring
   · unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den]; push_cast; omega
 
 theorem arith_logT {M L lc e lt R2 : Nat} (hz : L ≤ lc + (lt + 1) * e) :
     2 * (8 * (M * (L + 2)) + 24 + R2) + 1 ≤ (16 * M * (lc + e + 2) + 48 + 2 * R2 + 1) + 16 * M * e * lt := by
   have h1' : M * (L + 2) ≤ M * (lc + (lt + 1) * e + 2) := Nat.mul_le_mul_left _ (by omega)
-  have e1 : M * (lc + (lt + 1) * e + 2) = M * (lc + e + 2) + M * e * lt := by ring
-  have e2 : 16 * M * (lc + e + 2) = 16 * (M * (lc + e + 2)) := by ring
-  have e3 : 16 * M * e * lt = 16 * (M * e * lt) := by ring
+  have e1 : M * (lc + (lt + 1) * e + 2) = M * (lc + e + 2) + M * e * lt := by iring
+  have e2 : 16 * M * (lc + e + 2) = 16 * (M * (lc + e + 2)) := by iring
+  have e3 : 16 * M * e * lt = 16 * (M * e * lt) := by iring
   rw [e2, e3]; omega
 
 /-- **`N(T)` with an explicit `O(log T)` error.** For every Nat `T ≥ 2Z₀ + 5`, at a height `T + y_C`

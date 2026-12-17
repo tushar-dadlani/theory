@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSpecPsi0
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -108,7 +109,7 @@ theorem spB_step (k : Nat) (p : Q × Q) (L : List (Q × Q)) :
   generalize gq k = q; generalize p.1 = l; generalize p.2 = c
   generalize spM0q L = m0; generalize spM1q L = m1; generalize spM2q L = m2; generalize gS0q L = g
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
-    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **`spB` in moments**: `Σ_j c_j jgB(k, λ_j) = −2q⁴M₀ + 2q³M₁ − q²M₂ + 2q·g(0)`. -/
 theorem spB_mom (k : Nat) : ∀ L : List (Q × Q), R.Eqv (R.ofQ (spB k L)) (R.ofQ (spBm k L))
@@ -145,7 +146,7 @@ theorem wsF_gen_alg (k : Nat) (L : List (Q × Q)) (P E : R) :
     simp only [sqT, hqT, add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc,
       Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
       show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-    push_cast; ring
+    push_cast; iring
 
 theorem m2_zero (S : Spec) : R.Eqv (R.ofQ (spM2q S.L)) (R.ofQ 0) := (eqv_trans (eqv_symm (spM2_q S.L)) S.m2).1
 
@@ -195,7 +196,7 @@ theorem dbE_alg (k B : Nat) : R.Eqv (R.ofQ (mq 256 * (invSucc k * invSucc k)) * 
   R.eqv_trans (RE.eqv [] (e1 := .mul (.const (mq 256 * (invSucc k * invSucc k))) (.const (mq B)))
     (e2 := .mul (.const (mq (256 * B))) (.const (invSucc k * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring)
+        Int.natCast_mul]; push_cast; iring)
     (R.mul_respects (R.eqv_refl _) (R.eqv_symm (r2_eqv k)))
 
 /-- **The `DBound` of the exponential sum**, given `Σ|c_j| ≤ B`. -/

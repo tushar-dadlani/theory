@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSDTh3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -27,7 +28,7 @@ theorem zd_add {f g : Int → Cx} {K K' j : Nat} (hf : BZD f K j) (hg : BZD g K'
     (RE.eqv [bRp j (zi n)] (e1 := .add (.mul (.const (mq K)) (.var 0)) (.mul (.const (mq K')) (.var 0)))
       (e2 := .mul (.const (mq (K + K'))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; ring)))
+        simp only [add_num, add_den, mul_num, mul_den, Int.natCast_add]; push_cast; iring)))
 
 theorem zd_neg {f : Int → Cx} {K j : Nat} (hf : BZD f K j) : BZD (fun n => -f n) K j := fun n =>
   R.le_of_eqv_of_le (norm_neg _) (hf n)
@@ -39,7 +40,7 @@ theorem zd_cmul (c : Cx) {f : Int → Cx} {K j : Nat} (hf : BZD f K j) :
     (RE.eqv [bRp j (zi n)] (e1 := .mul (.const (mq (cxM c))) (.mul (.const (mq K)) (.var 0)))
       (e2 := .mul (.const (mq (cxM c * K))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)))
+        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring)))
 
 theorem zd_mulc (c : Cx) {f : Int → Cx} {K j : Nat} (hf : BZD f K j) :
     BZD (fun n => f n * c) (cxM c * K) j :=
@@ -105,7 +106,7 @@ theorem cg_alg (C m : Nat) (p : R) :
   RE.eqv [p] (e1 := .mul (.const (mq (C * (m + 1)))) (.var 0))
     (e2 := .mul (.const (mq C)) (.mul (.const (mq (m + 1))) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- `‖ofZ z e^{−πNy}‖ ≤ C (m+1) e^{−π(m+1)²y/16}` for `|z| ≤ C(m+1)`, `(m+1)² ≤ 16N`. -/
 theorem cg_le_pto {y : R} (hy : R.Le (R.ofQ 0) y) {z N : Int} {C m : Nat} (hz : z.natAbs ≤ C * (m + 1))
@@ -126,7 +127,7 @@ theorem cg_le_pto2 {y : R} (hy : R.Le (R.ofQ 0) y) {z N : Int} {C a b : Nat} (hz
     (e1 := .mul (.const (mq (C * (a + 1)))) (.mul (.var 0) (.var 1)))
     (e2 := .mul (.mul (.const (mq C)) (.mul (.const (mq (a + 1))) (.var 0))) (.var 1)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- A two-sided domination from a termwise comparison with a one-sided dominated sequence at `zi n`. -/
 theorem zd_of_pt {g : Int → Cx} {f : Nat → Cx} {C K j : Nat} (hf : DBound f K j)
@@ -135,7 +136,7 @@ theorem zd_of_pt {g : Int → Cx} {f : Nat → Cx} {C K j : Nat} (hf : DBound f 
     (RE.eqv [bRp j (zi n)] (e1 := .mul (.const (mq C)) (.mul (.const (mq K)) (.var 0)))
       (e2 := .mul (.const (mq (C * K))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)))
+        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring)))
 
 /-! ## Bilinear rearrangement -/
 

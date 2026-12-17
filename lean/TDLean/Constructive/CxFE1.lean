@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxTheta3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,21 +30,21 @@ theorem R.le_rpos (u : R) : R.Le u (R.rpos u) :=
   R.le_trans (R.le_of_eqv (RE.eqv [u] (e1 := .var 0) (e2 := .mul (.const (invSucc 1))
     (.add (.var 0) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv invSucc
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))
+      simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)))
     (R.mul_le_mul_ofQ (invSucc_nonneg 1) (R.add_le_add (R.le_refl u) (R.le_abs_self' u)))
 
 theorem R.rpos_of_nonneg {u : R} (hu : R.Le (R.ofQ 0) u) : R.Eqv (R.rpos u) u :=
   R.eqv_trans (R.mul_respects (R.eqv_refl _) (R.add_respects (R.eqv_refl u) (R.abs_of_nonneg hu)))
     (RE.eqv [u] (e1 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0))) (e2 := .var 0) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv invSucc
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)
+      simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring))
 
 theorem R.rpos_abs (u : R) : R.Le (R.abs (R.rpos u)) (R.abs u) :=
   R.le_of_eqv_of_le (R.abs_of_nonneg (R.rpos_nonneg u)) (R.le_trans (R.mul_le_mul_ofQ
     (invSucc_nonneg 1) (R.add_le_add (R.le_abs_self' u) (R.le_refl _))) (R.le_of_eqv (RE.eqv [R.abs u]
       (e1 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0))) (e2 := .var 0) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv invSucc
-        simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)))
+        simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring))))
 
 theorem R.abs_abs_sub (x y : R) : R.Le (R.abs (R.abs x + -R.abs y)) (R.abs (x + -y)) :=
   RE.le [x, y] (e1 := .abs (.add (.abs (.var 0)) (.neg (.abs (.var 1)))))
@@ -62,7 +63,7 @@ theorem R.rpos_lip (x y : R) : R.Le (R.abs (R.rpos x + -R.rpos y)) (R.abs (x + -
         (R.le_refl _) (R.abs_abs_sub x y)))) (R.le_of_eqv (RE.eqv [R.abs (x + -y)]
           (e1 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0))) (e2 := .var 0) fun v => by
             simp only [RE.ev]; generalize v 0 = z; unfold Q.Eqv invSucc
-            simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))))
+            simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)))))
 
 namespace Cx
 
@@ -108,7 +109,7 @@ theorem rdecay_tsumR {f : Nat → R → Cx} {K j : Nat} (hP : RPB f K j) :
     (RE.eqv [r2 n] (e1 := .mul (.mul (.const (mq K)) (.var 0)) (.const (mq (j + 2))))
       (e2 := .mul (.const (mq (K * (j + 2)))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+        simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)))
 
 /-- **The sum is locally uniformly continuous.** -/
 theorem locuc_tsumR {f : Nat → R → Cx} {ω : Nat → Nat → Nat → Nat} {K j : Nat}
@@ -123,7 +124,7 @@ theorem locuc_tsumR {f : Nat → R → Cx} {ω : Nat → Nat → Nat → Nat} {K
       (R.le_of_eqv_of_le (norm_neg _) ty)))) (R.le_of_eqv ?_)))
   exact RE.eqv [] (e1 := .add (.const (invSucc (3 * k + 2))) (.add (.const (invSucc (3 * k + 2)))
       (.const (invSucc (3 * k + 2))))) (e2 := .const (invSucc k)) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den]; first | iring | (push_cast; iring)
 
 /-! ## The `θ`-terms at `u⁺` -/
 
@@ -154,7 +155,7 @@ theorem thTc_rpb {S : Nat} {v : Cx} (hS : R.Le (norm v) (R.ofQ (mq S))) : RPB (t
         (.mul (.const (mq (6 * (0 + 1) * (0 + 1)))) (.var 0)))
       (e2 := .mul (.const (mq (6 * fact (S + 4)))) (.mul (.var 0) (.var 1))) fun v => by
         simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; generalize fact (S + 4) = F
-        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)
   refine R.le_trans (norm_exp_le2 _) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
     (R.le_trans (R.le_of_eqv (R.exp_respects hre)) half)) (R.le_of_eqv ?_))
   exact RE.eqv [R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc 0)) m, r2 n]
@@ -162,7 +163,7 @@ theorem thTc_rpb {S : Nat} {v : Cx} (hS : R.Le (norm v) (R.ofQ (mq S))) : RPB (t
     (e2 := .mul (.mul (.const (mq (thKR S))) (.var 0)) (.var 1)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold thKR
       generalize 6 * fact (S + 4) = F
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem thTc_locuc (v : Cx) (m : Nat) :
     LocUC (thTc v m) (fun A k => Lg (cxM v) (A + LmB m) * (cxM (exp (-(v * ofR (R.Lm m)))) * (k + 1)

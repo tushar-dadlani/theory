@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSD800Th
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -147,7 +148,7 @@ theorem e8expC (t α1 α2 : R) (m n c : Nat)
     subst hc
     exact RE.eqv [] (e1 := .mul (.const (mq ((1 + 1) ^ m))) (.const (mq ((4 + 1) ^ n))))
       (e2 := .const (mq (2 ^ m * 5 ^ n))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   refine eqv_trans (eqv_symm (ofR_mul' _ _)) (eqv_trans (ofR_respects' ?_) (ofR_mul' _ _))
   exact R.eqv_trans (R.eqv_symm (R.exp_add _ _)) (R.eqv_trans (R.exp_respects h) (R.eqv_trans (R.exp_add _ _)
     (R.mul_respects (R.eqv_trans (R.exp_add _ _) (R.eqv_trans (R.mul_respects (R.exp_mul_lnat 1 m)
@@ -172,7 +173,7 @@ theorem e8cK (a b : Nat) (E Y : Cx) (h : 2 * a = b) :
   exact eqv_trans (CE.eqv [E, Y, ofR (R.ofQ (mq a))] (e1 := .mul (.mul (.const 2) (.mul (.var 2) (.var 0))) (.var 1))
     (e2 := .mul (.add (.var 2) (.var 2)) (.mul (.var 0) (.var 1))) (fun v => by cering) (fun v => by cering))
     (mul_respects (show Eqv (ofR (R.ofQ (mq a)) + ofR (R.ofQ (mq a))) (ofR (R.ofQ (mq (2 * a)))) from
-      eqv_trans (ofZ_add _ _) (by rw [show ((a : Int) + (a : Int)) = ((2 * a : Nat) : Int) by push_cast; ring]; exact eqv_refl _))
+      eqv_trans (ofZ_add _ _) (by rw [show ((a : Int) + (a : Int)) = ((2 * a : Nat) : Int) by push_cast; iring]; exact eqv_refl _))
       (eqv_refl _))
 
 theorem e8cK5 (a b : Nat) (E Y : Cx) (h : 10 * a = b) :
@@ -182,7 +183,7 @@ theorem e8cK5 (a b : Nat) (E Y : Cx) (h : 10 * a = b) :
     refine eqv_trans (mul_respects (eqv_trans (mul_respects (show Eqv (ofR (R.ofQ 2)) (ofZ 2) from
       eqv_symm e8two) (eqv_refl _)) (eqv_symm (ofZ_mul 2 5))) (show Eqv (ofR (R.ofQ (mq a))) (ofZ (a : Int)) from
         eqv_refl _)) (eqv_trans (eqv_symm (ofZ_mul _ _)) ?_)
-    rw [show (2 * 5 * (a : Int)) = ((10 * a : Nat) : Int) by push_cast; ring]; exact eqv_refl _
+    rw [show (2 * 5 * (a : Int)) = ((10 * a : Nat) : Int) by push_cast; iring]; exact eqv_refl _
   refine eqv_trans (CE.eqv [E, Y, ofR (R.ofQ 2), ofZ 5, ofR (R.ofQ (mq a))]
     (e1 := .mul (.mul (.mul (.var 2) (.var 3)) (.mul (.var 4) (.var 0))) (.var 1))
     (e2 := .mul (.mul (.mul (.var 2) (.var 3)) (.var 4)) (.mul (.var 0) (.var 1))) (fun v => by cering)
@@ -298,7 +299,7 @@ theorem F800_respects {t t' : R} (h : R.Eqv t t') : Eqv (F800 t) (F800 t') :=
 theorem e8zprod (a b c : Nat) (h : a = b * c) : Eqv (ofR (R.ofQ (mq a))) (ofR (R.ofQ (mq b)) * ofZ (c : Int)) := by
   subst h
   exact eqv_trans (show Eqv (ofR (R.ofQ (mq (b * c)))) (ofZ ((b * c : Nat) : Int)) from eqv_refl _)
-    (by rw [show ((b * c : Nat) : Int) = (b : Int) * (c : Int) by push_cast; ring]; exact ofZ_mul _ _)
+    (by rw [show ((b * c : Nat) : Int) = (b : Int) * (c : Int) by push_cast; iring]; exact ofZ_mul _ _)
 
 theorem e8T1 (W z5 E A B : Cx) (hW : Eqv (ofR (R.ofQ (mq 20000))) (W * (z5 * z5))) :
     Eqv (ofZ (-1) * (ofR (R.ofQ (mq 20000)) * (E * (A * B)))) (-(W * (E * (z5 * (A * (z5 * B)))))) := by

@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSDTh2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -53,7 +54,7 @@ theorem zi_sq_le (n : Int) :
   have h3 := bsq_nn (n + 1)
   have hs := zi_spec n
   generalize ((zi n : Nat) : Int) = z at *
-  rcases hs with ⟨h0, hz⟩ | ⟨h0, hz⟩ <;> subst hz <;> ring_nf <;> ring_nf at h1 h2 h3 <;> omega
+  rcases hs with ⟨h0, hz⟩ | ⟨h0, hz⟩ <;> subst hz <;> iring_nf <;> iring_nf at h1 h2 h3 <;> omega
 
 /-- `(zi n + 1)² ≤ 2n² + 2`. -/
 theorem zi_sq_le2 (n : Int) :
@@ -62,7 +63,7 @@ theorem zi_sq_le2 (n : Int) :
   have h2 := bsq_nn n
   have hs := zi_spec n
   generalize ((zi n : Nat) : Int) = z at *
-  rcases hs with ⟨h0, hz⟩ | ⟨h0, hz⟩ <;> subst hz <;> ring_nf <;> ring_nf at h1 h2 <;> omega
+  rcases hs with ⟨h0, hz⟩ | ⟨h0, hz⟩ <;> subst hz <;> iring_nf <;> iring_nf at h1 h2 <;> omega
 
 /-- `(zi n + 1)² ≤ 4n²` for `n ≠ 0`. -/
 theorem zi_sq_le4 {n : Int} (hn : n ≠ 0) :
@@ -72,7 +73,7 @@ theorem zi_sq_le4 {n : Int} (hn : n ≠ 0) :
   have h3 := bcons_nn n
   have hs := zi_spec n
   generalize ((zi n : Nat) : Int) = z at *
-  rcases hs with ⟨h0, hz⟩ | ⟨h0, hz⟩ <;> subst hz <;> ring_nf <;> ring_nf at h1 h2 h3 <;> omega
+  rcases hs with ⟨h0, hz⟩ | ⟨h0, hz⟩ <;> subst hz <;> iring_nf <;> iring_nf at h1 h2 h3 <;> omega
 
 /-- **The shear inequality**: `(zi b + 1)² + (zi d + 1)² ≤ 16((2(d+b)+1)² + (2b+1)²)`. -/
 theorem shear_le (b d : Int) :
@@ -86,7 +87,7 @@ theorem shear_le (b d : Int) :
   have g2 := zi_sq_le2 d
   generalize (((zi b : Nat) : Int) + 1) * (((zi b : Nat) : Int) + 1) = A at *
   generalize (((zi d : Nat) : Int) + 1) * (((zi d : Nat) : Int) + 1) = B at *
-  ring_nf at f1 f2 f3 f4 g1 g2 ⊢; omega
+  iring_nf at f1 f2 f3 f4 g1 g2 ⊢; omega
 
 /-! ## Signs -/
 
@@ -133,13 +134,13 @@ theorem gq_mul (y : R) (A B : Int) : Eqv (gq y A * gq y B) (gq y (A + B)) :=
         (.neg (.mul (.mul (.var 0) (.const (ofInt B))) (.var 1))))
       (e2 := .neg (.mul (.mul (.var 0) (.const (ofInt (A + B)))) (.var 1))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-        push_cast; ring))))
+        push_cast; iring))))
 
 theorem gq_zero (y : R) : Eqv (gq y 0) (ofR (R.ofQ 1)) :=
   ofR_respects' (R.eqv_trans (R.exp_respects (RE.eqv [R.pi, y]
     (e1 := .neg (.mul (.mul (.var 0) (.const (ofInt 0))) (.var 1))) (e2 := .const 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt; simp only [neg_num, neg_den, mul_num, mul_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring)) R.exp_zero)
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring)) R.exp_zero)
 
 theorem bpi_nn : R.Le (R.ofQ 0) R.pi := R.le_trans (R.ofQ_le (by unfold Q.Le; decide)) R.two_le_pi
 
@@ -157,7 +158,7 @@ theorem gq_expo2 {y : R} (hy : R.Le (R.ofQ 0) y) {N : Int} {a b : Nat}
       (RE.eqv [R.pi, y] (e1 := .mul (.mul (.var 0) (.var 1)) (.const (ofInt N)))
         (e2 := .mul (.mul (.var 0) (.const (ofInt N))) (.var 1)) fun v => by qring))
   unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
-  ring_nf; ring_nf at h; omega
+  iring_nf; iring_nf at h; omega
 
 theorem gq_norm (y : R) (N : Int) : R.Eqv (norm (gq y N)) (R.exp (-(R.pi * R.ofQ (ofInt N) * y))) :=
   R.eqv_trans (norm_ofR _) (R.abs_of_nonneg (R.exp_nonneg _))
@@ -188,7 +189,7 @@ theorem gq_expo1 {y : R} (hy : R.Le (R.ofQ 0) y) {N : Int} {a : Nat}
       (RE.eqv [R.pi, y] (e1 := .mul (.mul (.var 0) (.var 1)) (.const (ofInt N)))
         (e2 := .mul (.mul (.var 0) (.const (ofInt N))) (.var 1)) fun v => by qring))
   unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
-  ring_nf; ring_nf at h; omega
+  iring_nf; iring_nf at h; omega
 
 /-- **`e^{−πNy} ≤ e^{−π(a+1)²y/16}`** for `(a+1)² ≤ 16N`. -/
 theorem gq_le_pt {y : R} (hy : R.Le (R.ofQ 0) y) {N : Int} {a : Nat}

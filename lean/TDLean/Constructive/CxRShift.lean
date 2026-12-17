@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxPlanch9
 import TDLean.Constructive.CxNewmanG
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -26,7 +27,7 @@ theorem qlt_add_pos (a q : Q) (h : Q.Lt 0 q) : Q.Lt a (a + q) := by
   push_cast at *
   have hd : (0 : Int) < (a.den : Int) := by have := a.den_pos; omega
   have hq : 0 < q.num := by omega
-  have e : (a.num * (q.den : Int) + q.num * a.den) * a.den - a.num * ((a.den : Int) * q.den) = q.num * ((a.den : Int) * a.den) := by ring
+  have e : (a.num * (q.den : Int) + q.num * a.den) * a.den - a.num * ((a.den : Int) * q.den) = q.num * ((a.den : Int) * a.den) := by iring
   have := Int.mul_pos hq (Int.mul_pos hd hd)
   omega
 
@@ -35,7 +36,7 @@ theorem qadd_lt_of_neg (a q : Q) (h : Q.Lt q 0) : Q.Lt (a + q) a := by
   push_cast at *
   have hd : (0 : Int) < (a.den : Int) := by have := a.den_pos; omega
   have hq : q.num < 0 := by omega
-  have e : a.num * ((a.den : Int) * q.den) - (a.num * (q.den : Int) + q.num * a.den) * a.den = -q.num * ((a.den : Int) * a.den) := by ring
+  have e : a.num * ((a.den : Int) * q.den) - (a.num * (q.den : Int) + q.num * a.den) * a.den = -q.num * ((a.den : Int) * a.den) := by iring
   have := Int.mul_pos (show 0 < -q.num by omega) (Int.mul_pos hd hd)
   omega
 
@@ -93,7 +94,7 @@ theorem intI_shiftQ_close {S Rb : Nat} (q : Q) (hq : Q.Le (Q.abs q) (mq Rb)) (hS
       R.Le (R.abs y) (R.ofQ (mq M)) := fun h1 h2 hy1 hy2 =>
     R.abs_le_of_both (R.le_trans hy2 (R.ofQ_le h2)) (R.le_trans (R.neg_le_neg (R.le_trans (R.ofQ_le h1) hy1))
       (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (-mq M))) (e2 := .const (mq M)) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))
   have hMq : Q.Le (mq S + mq Rb) (mq M) := by unfold Q.Le mq ofInt; simp only [add_num, add_den]; push_cast; omega
   have qS0 : Q.Le 0 (mq S) := ofInt_nonneg _
   -- real-valued facts about `q`
@@ -152,9 +153,9 @@ theorem intI_shiftQ_close {S Rb : Nat} (q : Q) (hq : Q.Le (Q.abs q) (mq Rb)) (hS
         (RE.eqv [R.ofQ (mq S), R.ofQ q] (e1 := .neg (.add (.neg (.var 0)) (.var 1))) (e2 := .add (.var 0) (.neg (.var 1)))
           fun _ => by simp only [RE.ev]; qeqA))
     have eB : R.Eqv (R.ofQ (Q.abs (mq S + q - mq S))) (R.ofQ (Q.abs q)) :=
-      absq (Or.inl (by unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den]; push_cast; ring))
+      absq (Or.inl (by unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den]; push_cast; iring))
     have eC : R.Eqv (R.ofQ (Q.abs (-mq S + q - -mq S))) (R.ofQ (Q.abs q)) :=
-      absq (Or.inl (by unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den]; push_cast; ring))
+      absq (Or.inl (by unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den]; push_cast; iring))
     refine R.le_of_eqv_of_le (norm_respects (eqv_trans (add_respects (eqv_trans e1 s2) (neg_respects s1)) (rearr _ _ _)))
       (fin (bnd bB eB) (bnd bC eC))
   · by_cases hneg : Q.Lt q 0
@@ -187,9 +188,9 @@ theorem intI_shiftQ_close {S Rb : Nat} (q : Q) (hq : Q.Le (Q.abs q) (mq Rb)) (hS
         unfold Q.Le mq ofInt; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
           show (0 : Q).den = 1 from rfl]; push_cast; omega
       have eC : R.Eqv (R.ofQ (Q.abs (-mq S - (-mq S + q)))) (R.ofQ (Q.abs q)) :=
-        absq (Or.inr (by unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den]; push_cast; ring))
+        absq (Or.inr (by unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den]; push_cast; iring))
       have eB : R.Eqv (R.ofQ (Q.abs (mq S - (mq S + q)))) (R.ofQ (Q.abs q)) :=
-        absq (Or.inr (by unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den]; push_cast; ring))
+        absq (Or.inr (by unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den]; push_cast; iring))
       refine R.le_of_eqv_of_le (norm_respects (eqv_trans (add_respects (eqv_trans e1 s1) (neg_respects s2)) (rearr' _ _ _)))
         (fin (bnd bC eC) (bnd bB eB))
     · -- `q = 0`
@@ -198,9 +199,9 @@ theorem intI_shiftQ_close {S Rb : Nat} (q : Q) (hq : Q.Le (Q.abs q) (mq Rb)) (hS
       have hq0 : q.num = 0 := by
         unfold Q.Le at h1 h2; simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl] at h1 h2; omega
       have ea : Q.Eqv (-mq S + q) (-mq S) := by
-        unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; rw [hq0]; push_cast; ring
+        unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; rw [hq0]; push_cast; iring
       have eb : Q.Eqv (mq S + q) (mq S) := by
-        unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; rw [hq0]; push_cast; ring
+        unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; rw [hq0]; push_cast; iring
       have ee := intI_endpoints hf hf hfe ea eb ha' hb' qa0 qb0
       refine R.le_trans (R.le_of_eqv (R.eqv_trans (norm_respects (add_respects (eqv_trans e1 ee) (eqv_refl _)))
         (norm_zero_eqv (Cx.add_neg _)))) ?_
@@ -260,7 +261,7 @@ theorem intI_shiftR_close {S Rb : Nat} (r : R) (hr : R.Le (R.abs r) (R.ofQ (mq R
   have h2 := twoS_abs S
   have := Q.mul_le_mul_left' (invSucc_nonneg n) h2
   refine Q.le_trans (Q.add_le_add this this) (Q.le_of_eqv ?_)
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
 
 end RShift
 

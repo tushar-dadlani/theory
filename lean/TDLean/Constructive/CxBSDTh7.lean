@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSDTh6
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -98,7 +99,7 @@ variable {L : Nat} {y : R} (hy : R.Le (R.ofQ (invSucc L)) y)
 include hy in
 theorem fold_G : Eqv (bzs (latG y) (zd_latG hy))
     (ofR (R.ofQ 2) * dLim (fun m : Nat => latG y (m : Int)) (fun m => zd_latG hy (m : Int))) :=
-  bzs_even1 _ fun m => gq_congr y (by rw [show 2 * Int.negSucc m + 1 = -(2 * (m : Int) + 1) by omega]; ring)
+  bzs_even1 _ fun m => gq_congr y (by rw [show 2 * Int.negSucc m + 1 = -(2 * (m : Int) + 1) by omega]; iring)
 
 theorem bsgn_negSucc (m : Nat) : bsgn (Int.negSucc m) = -bsgn (m : Int) := by simp only [bsgn]; omega
 
@@ -107,8 +108,8 @@ theorem fold_H : Eqv (bzs (latH y) (zd_latH hy))
     (ofR (R.ofQ 2) * dLim (fun m : Nat => latH y (m : Int)) (fun m => zd_latH hy (m : Int))) :=
   bzs_even1 _ fun m => by
     have e : 2 * Int.negSucc m + 1 = -(2 * (m : Int) + 1) := by omega
-    refine mul_respects ?_ (gq_congr y (by rw [e]; ring))
-    rw [bsgn_negSucc, e, show -bsgn (m : Int) * -(2 * (m : Int) + 1) = bsgn (m : Int) * (2 * (m : Int) + 1) by ring]
+    refine mul_respects ?_ (gq_congr y (by rw [e]; iring))
+    rw [bsgn_negSucc, e, show -bsgn (m : Int) * -(2 * (m : Int) + 1) = bsgn (m : Int) * (2 * (m : Int) + 1) by iring]
     exact eqv_refl _
 
 include hy in
@@ -116,8 +117,8 @@ theorem fold_S : Eqv (bzs (latS y) (zd_latS hy))
     (ofR (R.ofQ 2) * dLim (fun m : Nat => latS y (m : Int)) (fun m => zd_latS hy (m : Int))) :=
   bzs_even1 _ fun m => by
     have e : 2 * Int.negSucc m + 1 = -(2 * (m : Int) + 1) := by omega
-    refine mul_respects ?_ (gq_congr y (by rw [e]; ring))
-    rw [bsgn_negSucc, e, show -bsgn (m : Int) * -(2 * (m : Int) + 1) = bsgn (m : Int) * (2 * (m : Int) + 1) by ring]
+    refine mul_respects ?_ (gq_congr y (by rw [e]; iring))
+    rw [bsgn_negSucc, e, show -bsgn (m : Int) * -(2 * (m : Int) + 1) = bsgn (m : Int) * (2 * (m : Int) + 1) by iring]
     exact eqv_refl _
 
 include hy in
@@ -133,7 +134,7 @@ include hy in
 theorem fold_A : Eqv (bzs (latA y) (zd_latA hy))
     (ofR (R.ofQ 1) + ofR (R.ofQ 2) * dLim _ (zd_latA1 hy)) := by
   refine eqv_trans (bzs_even0 _ (fun m => ?_) (zd_latA1 hy)) (add_respects (latA0 y) (eqv_refl _))
-  refine mul_respects ?_ (gq_congr y (by rw [show Int.negSucc m = -(((m + 1 : Nat) : Int)) by omega]; ring))
+  refine mul_respects ?_ (gq_congr y (by rw [show Int.negSucc m = -(((m + 1 : Nat) : Int)) by omega]; iring))
   rw [show bsgn (Int.negSucc m) = bsgn ((m + 1 : Nat) : Int) by simp only [bsgn]; omega]; exact eqv_refl _
 
 /-- **The lattice identity, one-sided**: `P·O = A'·S'` with `G = 2O`, `H = 2P`, `S = 2S'`, `A = A'`. -/
@@ -171,7 +172,7 @@ theorem chi4_even (k : Nat) : chi4v (((1 + 1) * k + 1 + 1) % (3 + 1)) = 0 := by
   · rw [show ((1 + 1) * k + 1 + 1) % (3 + 1) = 0 by omega]; rfl
 
 theorem latG_qt (t : R) (m : Nat) : Eqv (latG (R.exp t) (m : Int)) (qt t ((1 + 1) * m + 0)) :=
-  eqv_trans (gq_pts _ 1 ((1 + 1) * m + 0) (by push_cast; ring)) (eqv_symm (qt_one t _))
+  eqv_trans (gq_pts _ 1 ((1 + 1) * m + 0) (by push_cast; iring)) (eqv_symm (qt_one t _))
 
 theorem oddT_eq (t : R) {K j : Nat} (h : DBound (fun m : Nat => latG (R.exp t) (m : Int)) K j) :
     Eqv (dLim _ h) (oddT t) := dLim_congr _ _ (latG_qt t)
@@ -185,8 +186,8 @@ theorem psi_odd_term (t : R) (c : Nat) (k : Nat) :
   · refine eqv_trans (mul_respects (eqv_refl _) (show Eqv (ofR (R.ofQ (mq ((1 + 1) * k + 0 + 1))))
       (ofZ (((1 + 1) * k + 0 + 1 : Nat) : Int)) from eqv_refl _)) (eqv_trans (eqv_symm (ofZ_mul _ _)) ?_)
     show Eqv (ofZ (chi4v (((1 + 1) * k + 0 + 1) % (3 + 1)) * (((1 + 1) * k + 0 + 1 : Nat) : Int))) _
-    rw [chi4_odd]; push_cast; rw [show 2 * (k : Int) + 0 + 1 = 2 * (k : Int) + 1 by ring]; exact eqv_refl _
-  · exact eqv_trans (qt_scale t c _) (eqv_symm (gq_pts _ (c + 1) _ (by push_cast; ring)))
+    rw [chi4_odd]; push_cast; rw [show 2 * (k : Int) + 0 + 1 = 2 * (k : Int) + 1 by iring]; exact eqv_refl _
+  · exact eqv_trans (qt_scale t c _) (eqv_symm (gq_pts _ (c + 1) _ (by push_cast; iring)))
 
 theorem psi_even_term (x : R) (k : Nat) :
     Eqv (ofZ (vN 3 chi4v ((1 + 1) * k + 1 + 1)) * qto x ((1 + 1) * k + 1)) (ofR (R.ofQ 0)) := by
@@ -213,19 +214,19 @@ theorem latH_eq (t : R) : Eqv (psiC4 t) (dLim (fun m : Nat => latH (R.exp t) (m 
   eqv_trans (psiC4_respects (RE.eqv [t] (e1 := .var 0) (e2 := .add (.var 0) (.const 0)) fun v => by qr2))
     (eqv_trans (eqv_trans (psiC4_respects (R.add_respects (R.eqv_refl _) (R.eqv_symm R.lnat_zero)))
       (psi_lat t 0 (dbound_of_eqv (fun m => zd_latH (mel_hy t) (m : Int)) fun k =>
-        mul_respects (eqv_refl _) (gq_congr _ (by push_cast; ring)))))
-      (dLim_congr _ _ fun k => mul_respects (eqv_refl _) (gq_congr _ (by push_cast; ring))))
+        mul_respects (eqv_refl _) (gq_congr _ (by push_cast; iring)))))
+      (dLim_congr _ _ fun k => mul_respects (eqv_refl _) (gq_congr _ (by push_cast; iring))))
 
 theorem latS_eq (t : R) : Eqv (psiC4 (t + R.lnat 1))
     (dLim (fun m : Nat => latS (R.exp t) (m : Int)) (fun m => zd_latS (mel_hy t) (m : Int))) :=
   eqv_trans (psi_lat t 1 (dbound_of_eqv (fun m => zd_latS (mel_hy t) (m : Int)) fun k =>
-      mul_respects (eqv_refl _) (gq_congr _ (by push_cast; ring))))
-    (dLim_congr _ _ fun k => mul_respects (eqv_refl _) (gq_congr _ (by push_cast; ring)))
+      mul_respects (eqv_refl _) (gq_congr _ (by push_cast; iring))))
+    (dLim_congr _ _ fun k => mul_respects (eqv_refl _) (gq_congr _ (by push_cast; iring)))
 
 theorem latA_eq (t : R) : Eqv (thAt (t + R.lnat 7))
     (ofR (R.ofQ 1) + ofR (R.ofQ 2) * dLim _ (zd_latA1 (mel_hy t))) :=
   add_respects (eqv_refl _) (mul_respects (eqv_refl _) (dLim_congr _ _ fun m =>
-    mul_respects (eqv_refl _) (eqv_trans (qt_scale t 7 m) (eqv_symm (gq_pts _ 8 m (by push_cast; ring))))))
+    mul_respects (eqv_refl _) (eqv_trans (qt_scale t 7 m) (eqv_symm (gq_pts _ 8 m (by push_cast; iring))))))
 
 /-- **The lattice identity in the Mellin variable**: with `y = e^t`,
 `(Σ_k e^{−π(2k+1)²y}) Ψ₁(y) = θ_A(8y) Ψ₁(2y)`. -/

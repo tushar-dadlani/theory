@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxZFLow
 import TDLean.Constructive.CxNewmanGlobal
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -37,13 +38,13 @@ theorem zδ_le_h (T : Nat) : Q.Le (zδ T) (invSucc (4 * zXT T + 3)) :=
   Q.le_trans (Q.mul_le_mul (invSucc_nonneg _) (Q.le_refl _) (Q.le_trans (by decide)
     (Q.mul_nonneg (invSucc_nonneg _) (nearRho_nonneg _ _))) (nδ_le_one 2))
     (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring))
+      show (1 : Q).den = 1 from rfl]; push_cast; iring))
 
 theorem zδ_le_n (T : Nat) : Q.Le (zδ T) (nδ 2) :=
   Q.le_trans (Q.mul_le_mul (invSucc_nonneg _) (invSucc_le_one _) (Q.le_trans (by decide)
     (Q.mul_nonneg (invSucc_nonneg _) (nearRho_nonneg _ _))) (Q.le_refl _))
     (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring))
+      show (1 : Q).den = 1 from rfl]; push_cast; iring))
 
 theorem zδ_le_eighth (T : Nat) : Q.Le (zδ T) (invSucc 7) := Q.le_trans (zδ_le_n T) (nδ_le_eighth 2)
 
@@ -105,7 +106,7 @@ theorem zG_low {s Z : Cx} {k : Nat} (him : R.Le (R.ofQ 1) (R.abs (s + -ofR (R.of
     have hk : (0 : Int) ≤ k := Int.natCast_nonneg k
     generalize (k : Int) = x at *
     have h2 : 0 ≤ x * x := Int.mul_nonneg hk hk
-    ring_nf; ring_nf at h2; omega
+    iring_nf; iring_nf at h2; omega
   refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (invSucc (2 * k + 1))) (.const (invSucc (2 * k + 1))))
     (e2 := .const (invSucc (2 * k + 1) * invSucc (2 * k + 1))) fun _ => Q.eqv_refl _)) (R.le_trans (R.ofQ_le hq2) ?_)
   refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc 1 * (invSucc k * invSucc k)))

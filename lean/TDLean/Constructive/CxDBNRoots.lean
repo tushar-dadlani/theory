@@ -18,6 +18,7 @@
 import TDLean.Constructive.CxDBNLow
 import TDLean.Constructive.CxMinModPoly
 import TDLean.Constructive.CxJensen
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -145,7 +146,7 @@ theorem dbr_strip {p zs : List Cx} {E : R} (hf : ∀ x, Eqv (peval p x) (prodLin
         refine RE.eqv [] (e1 := .const (invSucc ((B + 1) * ((c + 1) * (c + 1)) - 1)))
           (e2 := .mul (.const (invSucc B)) (.mul (.const (invSucc c)) (.const (invSucc c)))) fun v => ?_
         simp only [RE.ev]; unfold Q.Eqv invSucc
-        simp only [mul_num, mul_den, Nat.sub_add_cancel hp]; push_cast; ring
+        simp only [mul_num, mul_den, Nat.sub_add_cancel hp]; push_cast; iring
       · exact RE.eqv [z.im + -a.im] (e1 := .mul (.const (invSucc B)) (.mul (.mul (.var 0) (.var 0))
           (.const (mq (B + 1))))) (e2 := .mul (.var 0) (.var 0)) fun v => by dbq
     refine R.le_trans hx2 (R.le_trans (R.le_of_eqv (RE.eqv [(z + -a).im] (e1 := .mul (.var 0) (.var 0))

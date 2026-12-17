@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxThetaQuad
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -129,7 +130,7 @@ theorem C_bounds (c : Nat) : R.Le (R.ofQ (zCL c)) (R.exp (R.Lm c)) ∧ R.Le (R.e
   have e := R.exp_Lm c
   have hm : R.Eqv (R.ofQ (mq (c + 1)) * R.ofQ (mq (c + 1))) (R.ofQ (mq ((c + 1) * (c + 1)))) :=
     RE.eqv [] (e1 := .mul (.const (mq (c + 1))) (.const (mq (c + 1)))) (e2 := .const (mq ((c + 1) * (c + 1))))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   have hM0 : R.Le (R.ofQ 0) (R.ofQ (mq ((c + 1) * (c + 1)))) := R.ofQ_le (ofInt_nonneg _)
   have hpi0 : R.Le (R.ofQ 0) R.pi := R.le_trans (R.ofQ_le piL_nonneg) pi_ge_cert2
   constructor
@@ -228,7 +229,7 @@ theorem Re_lo {m : Q} (h : ptOK m = true) {c : Nat} (hlo : negLoOK (zyU c m) = t
       refine R.le_trans (R.le_of_eqv (RE.eqv [P] (e1 := .const (zPU c m * zcL m))
         (e2 := .add (.mul (.var 0) (.const (zcL m))) (.neg (.mul (.add (.const (zPU c m)) (.neg (.var 0))) (.neg (.const (zcL m))))))
         fun v => by simp only [RE.ev]; generalize v 0 = y; generalize zPU c m = a; generalize zcL m = b
-                    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring))
+                    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring))
         (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg hd)) (R.le_of_eqv (RE.eqv [P * R.ofQ (zcL m)]
           (e1 := .add (.var 0) (.neg (.const 0))) (e2 := .var 0) fun v => by qr2)))
     exact R.le_trans hA (R.mul_le_mul_left' hP0 k1')

@@ -25,6 +25,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDHCoef
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -104,7 +105,7 @@ theorem spE3_bd (k : Nat) : ∀ L : List (Q × Q), SpecPos L → R.Le (R.abs (sp
 
 theorem h3_db (k : Nat) : Q.Le (dhT3 2 k) (mq 256 * (invSucc k * invSucc k)) := by
   unfold Q.Le; simp only [dhT3, mul_num, mul_den, mq, ofInt, invSucc]
-  apply le_of_sub_eq_nat (256 * (256 * k * k * k * k + 768 * k * k * k + 863 * k * k + 430 * k + 80)); push_cast; ring
+  apply le_of_sub_eq_nat (256 * (256 * k * k * k * k + 768 * k * k * k + 863 * k * k + 430 * k + 80)); push_cast; iring
 
 /-- **The `DBound` of the shift-3/4 exponential sum**, given `Σ|c_j| ≤ B`. -/
 theorem dbE3 {L : List (Q × Q)} (hp : SpecPos L) {B : Nat} (hB : Q.Le (spAbsq L) (mq B)) :

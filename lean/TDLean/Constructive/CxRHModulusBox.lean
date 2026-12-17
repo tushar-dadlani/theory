@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRHModulus
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -85,10 +86,10 @@ theorem loc_modulus_gen {m S KB : Nat} (hBand : BandBound m S KB) : rhTestMS m S
 /-! ## The band from a lower bound on `ξ`, at height `2T` -/
 
 theorem mod_qhalf (T : Nat) : Q.Le (invSucc 1 * mq (2 * T)) (mq T) := by
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem mod_qnhalf (T : Nat) : Q.Eqv (-mq T) (-(invSucc 1 * mq (2 * T))) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, neg_num, neg_den]; push_cast; iring
 
 /-- The constant of the band. -/
 def modKB (Mx T : Nat) : Nat := (2 * (Mx + 1) * (Mx + 1) + 1) * ((1 + T) * (1 + T) * (GamB 3 (1 + T) * GamB 3 (1 + T)))
@@ -109,7 +110,7 @@ theorem mod_combB {A G : Nat} {X P Z : R} (hX : R.Le (R.ofQ 1) (R.ofQ (mq A) * X
     (R.le_trans (R.le_of_eqv hXP) (R.mul_le_mul_nonneg hP hZ))) (R.le_of_eqv ?_))
   exact RE.eqv [Z] (e1 := .mul (.const (mq A)) (.mul (.const (mq G)) (.var 0)))
     (e2 := .mul (.const (mq (A * G))) (.var 0)) fun v => by
-      simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **The band at height `2T`**: `Re s ≥ 1/2`, `Re s ≤ 5/4`, `‖s‖ ≤ 2T`, `‖s − 1‖ ≥ 1/(P+1)` and
   `|ξ(s/2)| ≥ 1/(Mx+1)` give `‖(s−1)ζ(s)‖ ≥ 1/(modKB Mx T + 1)`. -/
@@ -173,7 +174,7 @@ theorem mod_caseB {j S P T Mx : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm
     refine R.le_trans ?_ (R.mul_le_mul_left' (R.le_trans (R.ofQ_le (invSucc_nonneg _)) (R.le_abs_self' _)) hk)
     refine R.le_trans ?_ (R.le_of_eqv (R.mul_respects (R.eqv_symm (R.abs_of_nonneg (R.ofQ_le hh0))) (R.eqv_refl _)))
     refine pfx_lemulq ?_
-    unfold Q.Le invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+    unfold Q.Le invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
   -- the factorisation
   have hfd : FD 3 (1 + T) (2 * P + 1) (hf * s) := ⟨hq, hw, hkw⟩
   have hc := FD_cdom hfd
@@ -276,7 +277,7 @@ def modMx (A N D c m : Nat) : Nat := (modC A N D c * invSucc (4 * m + 3)).den
 
 theorem mod_qband (m : Nat) :
     Q.Eqv (invSucc 3 + invSucc (4 * m + 3)) (invSucc 1 * (invSucc 1 + invSucc (2 * m + 1))) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- **The band from a rectangle**: a rectangle with the data of `Cx.mod_xi_low` (edge bound `c`, exact count `N`,
   the zeros on the line and `1/(A+1)` apart) that contains `[0, 1] × [−T, T]` (in `w = s/2`) with margin `1/4`

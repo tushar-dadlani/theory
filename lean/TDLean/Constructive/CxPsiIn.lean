@@ -17,6 +17,7 @@
 import TDLean.Constructive.CxPsiVal
 import TDLean.Constructive.CxPsiGTail
 import TDLean.Constructive.CxPiCert
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -113,7 +114,7 @@ theorem wPsiR_Z : R.Eqv wPsiR (-(R.pi * wZ)) :=
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-      push_cast; ring
+      push_cast; iring
 
 def ZLq : Q := mq 2 * invSucc 2 * (-⟨-365023786847473254, 100000000000000000, by decide⟩) +
   mq 2 * invSucc 2 * ⟨57721566490153259, 100000000000000000, by decide⟩ +

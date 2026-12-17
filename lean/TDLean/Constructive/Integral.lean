@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.FTC
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -35,7 +36,7 @@ theorem R.sumR_sub (g g' : Nat → R) : ∀ n,
         (e1 := .add (.add (.var 0) (.var 2)) (.neg (.add (.var 1) (.var 3))))
         (e2 := .add (.add (.var 0) (.neg (.var 1))) (.add (.var 2) (.neg (.var 3)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul]; ring)
+          Int.natCast_mul]; iring)
       (R.add_respects (R.sumR_sub g g' n) (R.eqv_refl _))
 
 /-- `Σ_{i ≤ m + q + 1} g = Σ_{i ≤ m} g + Σ_{j ≤ q} g(m + 1 + j)`. -/
@@ -79,7 +80,7 @@ theorem R.sumR_const_mul (X : R) (c : Q) : ∀ q,
           (.mul (.var 0) (.const c)))
         (e2 := .mul (.var 0) (.const (ofInt ((q + 1 : Nat) : Int) * c + c))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
-            Int.natCast_mul]; ring)
+            Int.natCast_mul]; iring)
         (R.mul_respects (R.eqv_refl X) (R.ofQ_eqv (succ_mul_eqv (q + 1) c))))
 
 /-! ## Refined grids -/
@@ -89,7 +90,7 @@ theorem step_refine (a b : Q) {N q P : Nat} (hP : P + 1 = (N + 1) * (q + 1)) :
   unfold R.step
   generalize b - a = d
   unfold Q.Eqv; simp only [mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-  rw [hP]; push_cast; ring
+  rw [hP]; first | iring | (push_cast; iring)
 
 theorem pt_refine (a b : Q) {N q P : Nat} (hP : P + 1 = (N + 1) * (q + 1)) (i j : Nat) :
     Q.Eqv (R.pt a b P (i * (q + 1) + j)) (R.pt a b N i + ofInt (j : Int) * R.step a b P) := by
@@ -98,7 +99,7 @@ theorem pt_refine (a b : Q) {N q P : Nat} (hP : P + 1 = (N + 1) * (q + 1)) (i j 
     (Q.eqv_refl _) (Q.eqv_symm (step_refine a b hP)))) (Q.eqv_refl _))
   generalize R.step a b P = s
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem pt_dist (a b : Q) {N q P : Nat} (hP : P + 1 = (N + 1) * (q + 1)) (i : Nat) {j : Nat}
     (hj : j ≤ q) :
@@ -107,7 +108,7 @@ theorem pt_dist (a b : Q) {N q P : Nat} (hP : P + 1 = (N + 1) * (q + 1)) (i : Na
       (-(ofInt (j : Int) * R.step a b P)) :=
     Q.eqv_trans (Q.add_respects (Q.eqv_refl _) (Q.neg_respects (pt_refine a b hP i j)))
       (by generalize R.pt a b N i = t; generalize ofInt (j : Int) * R.step a b P = w
-          unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring)
+          unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring)
   refine Q.le_of_eqv_of_le (Q.eqv_symm (Q.eqv_trans (Q.abs_respects e) (Q.eqv_trans (abs_neg _)
     (Q.eqv_trans (abs_mul _ _) (Q.mul_respects (Q.abs_of_nonneg (ofInt_nonneg j))
       (Q.eqv_refl _)))))) ?_
@@ -173,7 +174,7 @@ theorem R.RS_refine {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f M 
     have h2 : R.Le (R.abs (R.ofQ (R.pt a b P (i * (q + 1) + j)))) (R.ofQ (mq M)) :=
       R.abs_ofQ_le (pt_le ha hb (by
         have : i * (q + 1) + j ≤ N * (q + 1) + q := Nat.add_le_add (Nat.mul_le_mul_right _ hi) hj
-        have : (N + 1) * (q + 1) = N * (q + 1) + (q + 1) := by ring
+        have : (N + 1) * (q + 1) = N * (q + 1) + (q + 1) := by iring
         omega))
     have hu := hf k _ _ h1 h2 hd
     have e : R.Eqv (f (R.ofQ (R.pt a b N i)) * R.ofQ (R.step a b P) +
@@ -185,7 +186,7 @@ theorem R.RS_refine {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f M 
         (e1 := .add (.mul (.var 0) (.var 2)) (.neg (.mul (.var 1) (.var 2))))
         (e2 := .mul (.add (.var 0) (.neg (.var 1))) (.var 2)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          mul_num, mul_den, Int.natCast_mul]; ring
+          mul_num, mul_den, Int.natCast_mul]; iring
     refine R.le_of_eqv_of_le (R.abs_respects e) (R.le_trans (R.abs_mul_le_of (invSucc_nonneg _) hu)
       (R.le_of_eqv ?_))
     exact RE.eqv [] (e1 := .mul (.const (invSucc k)) (.abs (.const (R.step a b P))))
@@ -196,7 +197,7 @@ theorem R.RS_refine {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f M 
     refine Q.eqv_trans ?_ (Q.mul_respects (Q.eqv_refl _) (Q.eqv_symm (Q.eqv_trans (abs_mul _ _)
       (Q.mul_respects (Q.abs_of_nonneg (ofInt_nonneg _)) (Q.eqv_refl _)))))
     generalize Q.abs (R.step a b P) = w
-    unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 /-- **Two fine grids are close**: both are compared with their common refinement. -/
 theorem R.RS_close {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f M ω)
@@ -215,7 +216,7 @@ theorem R.RS_close {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f M �
       (e2 := .add (.add (.var 0) (.neg (.var 2))) (.neg (.add (.var 1) (.neg (.var 2)))))
       fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul]; ring
+        Int.natCast_mul]; iring
   have eN : R.Eqv (R.abs (-(R.RS f a b N' + -S))) (R.abs (R.RS f a b N' + -S)) :=
     RE.eqv [R.RS f a b N' + -S] (e1 := .abs (.neg (.var 0))) (e2 := .abs (.var 0)) fun _ => by
       simp only [RE.ev]; exact abs_neg _
@@ -250,7 +251,7 @@ theorem four_le_six (j : Nat) :
       (((j : Int) + 1) * ((j : Int) + 1)) +
       (1 * ((j : Int) + 1) + 1 * ((j : Int) + 1)) * (((j : Int) + 1) * ((j : Int) + 1))) *
       ((j : Int) + 1)) = 4 * ((((j : Int) + 1) * ((j : Int) + 1)) * (((j : Int) + 1) *
-        ((j : Int) + 1))) := by ring
+        ((j : Int) + 1))) := by iring
   rw [e]
   have : 0 ≤ (((j : Int) + 1) * ((j : Int) + 1)) * (((j : Int) + 1) * ((j : Int) + 1)) :=
     Int.mul_nonneg (Int.mul_nonneg h h) (Int.mul_nonneg h h)
@@ -275,7 +276,7 @@ theorem R.near_of_le {x y : R} {c : Q} (h : R.Le (R.abs (x + -y)) (R.ofQ c)) (n 
         (invSucc_anti (show j ≤ 2 * (n + j) + 1 by omega)))
         (Q.add_le_add (invSucc_anti (show j ≤ n + j by omega))
           (invSucc_anti (show j ≤ n + j by omega)))) (four_le_six j))))
-    unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- `R.Near` gives a real bound on `|x − y|`. -/
 theorem R.le_of_near {x y : R} {k : Nat} (h : R.Near k x y) :
@@ -297,7 +298,7 @@ theorem R.le_of_le_add_all {X : R} {c : Q} (h : ∀ i, R.Le X (R.ofQ (c + invSuc
       (Q.add_le_add (Q.le_refl _) (invSucc_le_six j)))
     change Q.Eqv ((c + invSucc j) + (invSucc n + invSucc n)) ((c + (invSucc n + invSucc n)) +
       invSucc j)
-    unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- The grid at stage `i`: `N_i = ⌈|b − a|⌉ (wmax ω (κ i) + 1)`, `κ i = 2⌈|b − a|⌉(i+1)`. -/
 def intK (a b : Q) (i : Nat) : Nat := 2 * ceilQ (Q.abs (b - a)) * (i + 1)
@@ -322,7 +323,7 @@ theorem two_err_cB (a b : Q) (k : Nat) :
   refine Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le (S := 2 * c) (p := 2 * c * (k + 1))
     (m := k) (Nat.le_succ _))
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- The Riemann sums at the stage grids, as a Cauchy sequence with modulus `μ k = k`. -/
 def R.intSeq {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn f M ω)
@@ -377,7 +378,7 @@ theorem R.integral_spec {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCOn 
       (e2 := .add (.neg (.add (.var 2) (.neg (.var 0)))) (.add (.var 2) (.neg (.var 1))))
       fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul]; ring
+        Int.natCast_mul]; iring
   have eN : R.Eqv (R.abs (-(X + -L))) (R.abs (X + -L)) :=
     RE.eqv [X + -L] (e1 := .abs (.neg (.var 0))) (e2 := .abs (.var 0)) fun _ => by
       simp only [RE.ev]; exact abs_neg _

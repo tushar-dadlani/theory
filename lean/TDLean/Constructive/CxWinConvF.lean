@@ -23,6 +23,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWinConvE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -66,7 +67,7 @@ theorem wc_choose {θ ε : Q} (hθ0 : Q.Le (invSucc 1) θ) (hθ1 : Q.Lt θ 1) (h
   have hθM : Q.Le (θ + invSucc M) 1 :=
     Q.le_trans (Q.add_le_add (Q.le_refl θ) (Q.le_trans hiF hF)) (Q.le_of_eqv (by
       unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).den = 1 from rfl]; push_cast; iring))
   refine ⟨M, 4 * F + 3, invSucc 1 * θ + mq 3 * invSucc M, ?_, ?_, hθM, ?_, ?_, ?_, ?_, ?_⟩
   · exact Q.le_trans (Q.le_trans (by unfold Q.Le invSucc; decide) hθ0) (le_add_of_nonneg_right hi0)
   · exact Q.le_trans (Q.le_trans (by unfold Q.Le invSucc; decide) hθ0) (le_add_of_nonneg_right hi0)
@@ -76,7 +77,7 @@ theorem wc_choose {θ ε : Q} (hθ0 : Q.Le (invSucc 1) θ) (hθ1 : Q.Lt θ 1) (h
     show Q.Le (((θ + invSucc M) + mq 4 * invSucc M) + thS M) _
     refine Q.le_trans (Q.add_le_add (Q.le_refl _) (wc_thS M)) (Q.le_of_eqv ?_)
     generalize invSucc M = i; unfold Q.Eqv mq ofInt invSucc
-    simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+    simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
   · -- `1/4 ≤ a`
     have h3 : Q.Le 0 (mq 3 * invSucc M) := Q.mul_nonneg (ofInt_nonneg _) hi0
     refine Q.le_trans ?_ (le_add_of_nonneg_right h3)
@@ -87,21 +88,21 @@ theorem wc_choose {θ ε : Q} (hθ0 : Q.Le (invSucc 1) θ) (hθ1 : Q.Lt θ 1) (h
       Q.le_trans (Q.add_le_add (wc_q3 hMF) (Q.le_refl _)) (Q.le_of_eqv (Q.eqv_symm (by
         have := wc_half_inv (2 * F + 1); rwa [show 2 * (2 * F + 1) + 1 = 4 * F + 3 by omega] at this)))
     have h2 : Q.Eqv (invSucc (2 * F + 1)) (invSucc 1 * invSucc F) := by
-      unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+      unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
     have h3 : Q.Le (invSucc 1 * θ + invSucc 1 * invSucc F) (invSucc 1) := by
       refine Q.le_trans (Q.le_of_eqv (show Q.Eqv (invSucc 1 * θ + invSucc 1 * invSucc F) (invSucc 1 * (θ + invSucc F)) by
-        generalize invSucc F = i; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))
+        generalize invSucc F = i; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring))
         (Q.le_trans (Q.mul_le_mul_left' (invSucc_nonneg 1) (Q.add_le_add (Q.le_refl θ) hF)) (Q.le_of_eqv ?_))
       unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
     refine Q.le_trans (Q.le_of_eqv ?_) (Q.le_trans (Q.add_le_add (Q.le_refl _) (Q.le_trans h1 (Q.le_of_eqv h2))) h3)
     generalize invSucc M = i; generalize invSucc (4 * F + 3) = j
-    unfold Q.Eqv; simp only [add_num, add_den]; push_cast; ring
+    unfold Q.Eqv; simp only [add_num, add_den]; push_cast; iring
   · -- `2a − 1/2 ≤ θ + ε − 1/2`
     refine Q.le_trans (Q.le_of_eqv ?_) (Q.add_le_add (Q.add_le_add (Q.le_refl θ) (Q.le_trans (wc_q6 hME) hE))
       (Q.le_refl (-invSucc 1)))
     generalize invSucc M = i; unfold Q.Eqv mq ofInt invSucc
-    simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+    simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; iring
 
 /-! ## The converse -/
 
@@ -145,12 +146,12 @@ theorem qgrowth_iff_nozero {θ : Q} (hθ0 : Q.Le (invSucc 1) θ) {j : Nat}
     refine Q.le_trans (Q.le_trans (Q.add_le_add (Q.add_le_add (Q.le_refl θ) hle) (Q.le_refl _)) (Q.le_of_eqv ?_)) hθ
     have e := wc_half_inv j
     refine Q.eqv_trans ?_ (Q.add_respects (Q.eqv_refl θ) (Q.eqv_symm e))
-    generalize invSucc (2 * j + 1) = i; unfold Q.Eqv; simp only [add_num, add_den]; push_cast; ring
+    generalize invSucc (2 * j + 1) = i; unfold Q.Eqv; simp only [add_num, add_den]; push_cast; iring
   refine qgrowth_zerofree hθ0' hθ' (hG _ hε) js S s hs hS (2 * m + 1) (R.le_trans (R.ofQ_le ?_) hre) h0
   refine Q.le_trans (Q.le_trans (Q.le_of_eqv ?_) (Q.add_le_add (Q.le_refl θ) (Q.add_le_add hle' (Q.le_refl _))))
     (Q.le_of_eqv (Q.add_respects (Q.eqv_refl θ) (Q.eqv_symm (wc_half_inv m))))
   generalize invSucc (2 * (m + 2 * j + 1) + 1) = e; generalize invSucc (2 * m + 1) = i
-  unfold Q.Eqv; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den]; push_cast; iring
 
 end Cx
 

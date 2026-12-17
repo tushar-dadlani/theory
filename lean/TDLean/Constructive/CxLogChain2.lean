@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLogChain
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -66,10 +67,10 @@ theorem abs_le_lo {d : R} {r : Q} (h : R.Le (R.abs d) (R.ofQ r)) : R.Le (R.ofQ (
       (R.le_of_eqv (RE.eqv [d] (e1 := .neg (.neg (.var 0))) (e2 := .var 0) fun v => by qr2))))
 
 theorem q_sub (a b : Q) : Q.Eqv a ((a + b) + -b) := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; first | iring | (push_cast; iring)
 
 theorem q_aa (m : Nat) : Q.Eqv (mq 2 * rho m + mq 2 * rho m) (mq 4 * rho m) := by
-  unfold Q.Eqv mq ofInt rho invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt rho invSucc; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 /-- A disk of radius `4ρ` centred at `x + iy₀` with `σ_L + 4ρ ≤ x ≤ 3 − 4ρ` lies in the strip piece. -/
 theorem disk_reg {x : Q} (hlo : Q.Le (C.σL + mq 4 * rho C.m) x) (hhi : Q.Le (x + mq 4 * rho C.m) 3)
@@ -94,7 +95,7 @@ theorem q_step (B K m : Nat) : Q.Le (mq B * (invSucc (16 * B * (K + 1)) * (mq 4 
   have hP : (0 : Int) ≤ (B : Int) * ((K : Int) + 1) := Int.mul_nonneg (Int.natCast_nonneg B) (by omega)
   have hm : (0 : Int) ≤ (m : Int) := Int.natCast_nonneg m
   have h2 := Int.mul_nonneg (show (0 : Int) ≤ 16 * ((B : Int) * ((K : Int) + 1)) + 1 by omega) hm
-  ring_nf; ring_nf at hP h2; omega
+  iring_nf; iring_nf at hP h2; omega
 
 /-- **The logarithm data of the disk at `x + iy₀`.** -/
 def mkH (x : Q) (hlo : Q.Le (C.σL + mq 4 * rho C.m) x) (hhi : Q.Le (x + mq 4 * rho C.m) 3) : LogHyp :=
@@ -119,10 +120,10 @@ theorem hD_mk {x : Q} (hlo : Q.Le (C.σL + mq 4 * rho C.m) x) (hhi : Q.Le (x + m
   R.le_trans (sqP_near x C.y0 C.aS C.aS_nonneg w) (R.ofQ_le (Q.le_of_eqv (q_aa C.m)))
 
 theorem q_in (m : Nat) : Q.Le (mq 4 * rho (2 * m + 1)) (mq 2 * rho m) := by
-  unfold Q.Le mq ofInt rho invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le mq ofInt rho invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem q_in2 (m : Nat) : Q.Le (mq 2 * rho m) (mq 4 * rho m) := by
-  unfold Q.Le mq ofInt rho invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le mq ofInt rho invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem hin_mk {x : Q} (hlo : Q.Le (C.σL + mq 4 * rho C.m) x) (hhi : Q.Le (x + mq 4 * rho C.m) 3) (w : Cx)
     (hw : DB (C.mkH x hlo hhi).c0 C.mT w) :
@@ -134,7 +135,7 @@ theorem hder_mk {x : Q} (hlo : Q.Le (C.σL + mq 4 * rho C.m) x) (hhi : Q.Le (x +
   fun k z h hz hzh hh => C.der k z h (C.disk_reg hlo hhi hz) (C.disk_reg hlo hhi hzh) hh
 
 theorem q_R0 (mT : Nat) : Q.Le (mq 2 * invSucc (8 * mT + 7)) (invSucc (4 * mT + 3)) := by
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem hθ_half : R.Le (R.ofQ (invSucc 1) + R.ofQ (invSucc 1)) (R.ofQ 1) :=
   R.le_of_eqv (RE.eqv [] (e1 := .add (.const (invSucc 1)) (.const (invSucc 1))) (e2 := .const 1) fun v => by
@@ -148,7 +149,7 @@ theorem q_eps_eq (BS mT : Nat) (p : Q) :
     Q.Eqv (((mq BS * (p * mq (2 * (2 * mT + 1 + 1))) * mq (16 * 1) + mq BS * (p * mq (2 * (2 * mT + 1 + 1))) * mq (16 * 1)) +
       (mq BS * (p * mq (2 * (2 * mT + 1 + 1))) * mq (16 * 1) + mq BS * (p * mq (2 * (2 * mT + 1 + 1))) * mq (16 * 1))) *
         mq (4 * (1 + 1) + 1)) (mq (2304 * BS * (mT + 1)) * p) := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem q_eps (BS mT : Nat) :
     Q.Le (((cR mT BS (2304 * BS * (mT + 1) + 1) + cR mT BS (2304 * BS * (mT + 1) + 1)) +
@@ -157,10 +158,10 @@ theorem q_eps (BS mT : Nat) :
   unfold cR
   refine Q.le_trans (Q.le_of_eqv (q_eps_eq BS mT _)) (Q.le_trans (Q.mul_le_mul_left' (ofInt_nonneg _) h) ?_)
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; omega
+    show (1 : Q).den = 1 from rfl]; omega
 
 theorem q_st_le (m : Nat) : Q.Le (invSucc 1 * invSucc (8 * (2 * m + 1) + 7)) (mq 2 * rho m) := by
-  unfold Q.Le mq ofInt rho invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le mq ofInt rho invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem st_eqv : R.Eqv (R.ofQ C.st) (R.ofQ (invSucc 1) * R.ofQ C.R0) :=
   RE.eqv [] (e1 := .const C.st) (e2 := .mul (.const (invSucc 1)) (.const C.R0)) fun _ => Q.eqv_refl _
@@ -183,7 +184,7 @@ theorem ctr_step_norm (u t y : Q) (ht : Q.Le 0 t) : R.Le (norm (ctr (u + -t) y +
   show R.Le (R.abs (R.ofQ (u + -t) + -R.ofQ u) + R.abs (R.ofQ y + -R.ofQ y)) _
   have e1 : R.Eqv (R.ofQ (u + -t) + -R.ofQ u) (-R.ofQ t) :=
     RE.eqv [] (e1 := .add (.const (u + -t)) (.neg (.const u))) (e2 := .neg (.const t)) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; first | iring | (push_cast; iring)
   have e2 : R.Eqv (R.ofQ y + -R.ofQ y) (R.ofQ 0) := RE.eqv [] (e1 := .add (.const y) (.neg (.const y))) (e2 := .const 0)
     fun v => by qr2
   refine R.le_of_eqv_of_le (R.add_respects (R.eqv_trans (R.abs_respects e1) (R.eqv_trans (R.abs_neg_eqv _)
@@ -191,10 +192,10 @@ theorem ctr_step_norm (u t y : Q) (ht : Q.Le 0 t) : R.Le (norm (ctr (u + -t) y +
   exact RE.eqv [] (e1 := .add (.const t) (.const 0)) (e2 := .const t) fun v => by qr2
 
 theorem q_jst (xs st : Q) (j : Nat) : Q.Eqv (xs + -(mq (j + 1) * st)) ((xs + -(mq j * st)) + -st) := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem q_j0 (xs st : Q) : Q.Eqv (xs + -(mq 0 * st)) xs := by
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem ctr_eqv {a b : Q} (y : Q) (h : Q.Eqv a b) : Eqv (ctr a y) (ctr b y) := ⟨R.ofQ_eqv h, R.eqv_refl _⟩
 

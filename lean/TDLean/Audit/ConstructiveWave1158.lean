@@ -50,7 +50,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.wflowP
 
-/-- info: 'TDLean.Constructive.Cx.wflowT' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.wflowT' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.wflowT
 
@@ -194,7 +194,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.rh_wflow_pos
 
-/-- info: 'TDLean.Constructive.Cx.wfPair' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.wfPair' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.wfPair
 

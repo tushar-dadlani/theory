@@ -16,6 +16,7 @@
   Nothing here is progress on RH. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxQShiftN
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -68,7 +69,7 @@ theorem qo_grec (a : Q) (k : Nat) : Q.Eqv (tm a (k + 1) * qzB (k + 1)) ((tm a k 
   show Q.Eqv ((tm a k * a * invSucc k) * (mq ((k + 1) * fact k) * (qz3 (k + 1) * invSucc 2)))
     ((tm a k * (mq (fact k) * qz3 (k + 1))) * (a * invSucc 2))
   generalize tm a k = T; generalize qz3 (k + 1) = z; generalize fact k = F
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **`σ·Σ_{k≤n} g_k + 3g_{n+1} = 1`** for `g_k = tm(3 − σ, k)·μ_k(3)`. -/
 theorem qo_geo (σ : Q) : ∀ n, R.Eqv (R.ofQ σ * R.ofQ (qoS (mq 3 + -σ) n) +
@@ -77,7 +78,7 @@ theorem qo_geo (σ : Q) : ∀ n, R.Eqv (R.ofQ σ * R.ofQ (qoS (mq 3 + -σ) n) +
       (.const (mq 3 * (tm (mq 3 + -σ) (0 + 1) * qzB (0 + 1))))) (e2 := .const 1) fun v => by
       simp only [RE.ev, qoS, qzB, tm, qz3, fact]; generalize σ = s; unfold Q.Eqv mq ofInt invSucc
       simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, Int.natCast_mul,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
   | n + 1 => by
     have ih := qo_geo σ n
     have hg := R.ofQ_eqv (qo_grec (mq 3 + -σ) (n + 1))
@@ -92,7 +93,7 @@ theorem qo_geo (σ : Q) : ∀ n, R.Eqv (R.ofQ σ * R.ofQ (qoS (mq 3 + -σ) n) +
         (.const (mq 3 * (tm (mq 3 + -σ) (n + 1) * qzB (n + 1))))) fun v => by
       simp only [RE.ev]; generalize qoS (mq 3 + -σ) n = S; generalize tm (mq 3 + -σ) (n + 1) * qzB (n + 1) = g
       generalize σ = s; unfold Q.Eqv mq ofInt invSucc
-      simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; push_cast; iring
 
 theorem qoS_le {σ : Q} (hσ3 : Q.Le σ (mq 3)) (n : Nat) : R.Le (R.ofQ σ * R.ofQ (qoS (mq 3 + -σ) n)) (R.ofQ 1) := by
   have ha : Q.Le 0 (mq 3 + -σ) := by
@@ -167,7 +168,7 @@ theorem qo_sum_int {K : Nat} (hG : TDecay (gedgeF S0.adm) K) {M : Nat}
         (.mul (.var 0) (.const (tm a (n + 1) * qzB (n + 1)))))
         (e2 := .mul (.var 0) (.const (qoS a n + tm a (n + 1) * qzB (n + 1)))) fun v => by
           simp only [RE.ev]; generalize qoS a n = S; generalize tm a (n + 1) * qzB (n + 1) = g; generalize v 0 = x
-          unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul]; push_cast; ring))
+          unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, Int.natCast_mul]; push_cast; iring))
 
 /-! ## The Landau sum -/
 
@@ -177,7 +178,7 @@ theorem qo_F_le {K : Nat} (hG : TDecay (gedgeF S0.adm) K) (C : R) {U : Nat} {u :
   have hq : R.Le (-qSh u) (R.ofQ (mq (16 * K * spEB U))) :=
     R.le_trans (R.neg_le_abs _) (R.le_trans (abs_re_le _) (qm_Q_bd hG U u hau))
   exact R.le_trans (R.add_le_add (R.le_trans (R.le_abs_self' _) (R.abs_le_bound C)) hq) (R.le_of_eqv (R.eqv_trans
-    R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))))
+    R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))))
 
 theorem qo_small {P j : Nat} {t : Q} (ht : Q.Le t (invSucc (P * (j + 1)))) :
     R.Le (R.ofQ (mq P) * R.ofQ t) (R.ofQ (ofInt ((1 : Nat) : Int) * invSucc j)) :=
@@ -274,7 +275,7 @@ theorem qo_landau {K : Nat} (hG : TDecay (gedgeF S0.adm) K) {M : Nat}
     exact RE.eqv [] (e1 := .mul (.const (mq 3)) (.mul (.mul (.const (mq BN)) (.mul (.const (ofInt (Cb : Int))) (.const T)))
         (.const (mq (N + 1))))) (e2 := .mul (.const (mq (3 * (N + 1) * BN * Cb))) (.const T)) fun v => by
       simp only [RE.ev]; generalize T = x; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   refine R.le_trans (R.mul_le_mul_left' hσR hI) (R.le_trans (R.le_of_eqv (RE.eqv [R.ofQ σ, C + R.ofQ (mq M),
     R.ofQ (qoS (mq 3 + -σ) n), E * R.ofQ (mq (N + 1))]
     (e1 := .mul (.var 0) (.add (.mul (.var 1) (.var 2)) (.var 3)))

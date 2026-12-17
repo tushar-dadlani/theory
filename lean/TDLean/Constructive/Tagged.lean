@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.FTCPos
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -43,7 +44,7 @@ theorem R.sumR_ofQ (g : Nat → Q) : ∀ n, R.Eqv (R.sumR (fun i => R.ofQ (g i))
   | n + 1 => R.eqv_trans (R.add_respects (R.sumR_ofQ g n) (R.eqv_refl _)) R.ofQ_add
 
 theorem tel_step (o p q : Q) : Q.Eqv ((p - o) + (q - p)) (q - o) := by
-  unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 theorem sumTo_telescope (x : Nat → Q) : ∀ n,
     Q.Eqv (sumTo (fun i => x (i + 1) - x i) n) (x (n + 1) - x 0)
@@ -76,8 +77,8 @@ theorem Q.neg_le_of_abs_le {t c : Q} (h : Le (abs t) c) : Le (-c) t := by
   have := Q.le_trans (le_abs_self (-t)) (Q.le_of_eqv_of_le (Q.eqv_symm (abs_neg t)) h)
   have s := Q.add_le_add this (Q.le_refl (t + -c))
   refine Q.le_of_eqv_of_le ?_ (Q.le_of_le_of_eqv s ?_)
-  · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
-  · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
+  · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-! ## Riemann sums on tagged partitions -/
 
@@ -125,7 +126,7 @@ theorem R.integral_tagged {f : R → R} {M : Nat} {ω : Nat → Nat} (hf : R.UCO
         (e2 := .add (.add (.var 0) (.neg (.mul (.var 2) (.const (P.x (i + 1) - P.x i)))))
           (.mul (.add (.var 2) (.neg (.var 1))) (.const (P.x (i + 1) - P.x i)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          mul_num, mul_den, Int.natCast_mul]; ring
+          mul_num, mul_den, Int.natCast_mul]; iring
     have p2 := R.le_trans (R.abs_mul_le_of (invSucc_nonneg _) uc) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (invSucc (2 * k + 1))) (.abs (.const (P.x (i + 1) - P.x i))))
       (e2 := .const (invSucc (2 * k + 1) * Q.abs (P.x (i + 1) - P.x i))) fun _ => Q.eqv_refl _))

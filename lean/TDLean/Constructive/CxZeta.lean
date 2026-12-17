@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.DirichletTerm
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,12 +37,12 @@ theorem R.exp_mul_lnat (k : Nat) : ∀ m, R.Eqv (R.exp (R.ofQ (mq m) * R.lnat k)
       (e2 := .add (.mul (.const (mq m)) (.var 0)) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = u
         unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-        push_cast; ring))
+        first | iring | (push_cast; iring)))
       (R.eqv_trans (R.exp_add _ _) (R.eqv_trans (R.mul_respects (R.exp_mul_lnat k m)
         (R.exp_lnat k)) (RE.eqv [] (e1 := .mul (.const (mq ((k + 1) ^ m))) (.const (mq (k + 1))))
           (e2 := .const (mq ((k + 1) ^ (m + 1)))) fun v => by
             simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Nat.pow_succ,
-              Int.natCast_mul]; push_cast; ring)))
+              Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 /-- **`(N+1)^{−1/(j+1)} ≤ 1/(k+1)`** once `(k+1)^{j+1} ≤ N + 1`. -/
 theorem R.rpow_small (j k N : Nat) (h : (k + 1) ^ (j + 1) ≤ N + 1) :
@@ -54,7 +55,7 @@ theorem R.rpow_small (j k N : Nat) (h : (k + 1) ^ (j + 1) ≤ N + 1) :
       (e2 := .mul (.const (invSucc j)) (.mul (.const (mq (j + 1))) (.var 0))) fun v => by
         simp only [RE.ev]; generalize v 0 = u
         unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-        push_cast; ring) (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg j)) h1)
+        first | iring | (push_cast; iring)) (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg j)) h1)
   exact R.le_of_le_of_eqv (R.exp_mono (R.neg_le_neg h2)) (R.exp_neg_lnat k)
 
 /-- `δ X ≤ D` with `δ = 1/(j+1)` gives `X ≤ (j+1) D`. -/
@@ -69,7 +70,7 @@ theorem R.rpow_tele' (j m : Nat) :
     (e2 := .mul (.const (mq (j + 1))) (.mul (.const (invSucc j)) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = u
       unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-      push_cast; ring) (R.mul_le_mul_ofQ (ofInt_nonneg _) T)
+      first | iring | (push_cast; iring)) (R.mul_le_mul_ofQ (ofInt_nonneg _) T)
 
 namespace Cx
 
@@ -103,7 +104,7 @@ theorem zeta_tail {j : Nat} {s : Cx} (hs : ZHalf j s) (N : Nat) : ∀ d,
         (e2 := .mul (.const (mq (2 * (j + 1)))) (.add (.var 0) (.neg (.var 0)))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
             mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-            show (0 : Q).den = 1 from rfl]; ring))
+            show (0 : Q).den = 1 from rfl]; iring))
   | d + 1 => by
     refine R.le_of_eqv_of_le (norm_respects (psum_step_eqv _ _ _)) (R.le_trans (norm_add_le _ _)
       (R.le_trans (R.add_le_add (zeta_tail hs N d) (R.le_trans (zterm_le hs (N + d + 1))
@@ -114,7 +115,7 @@ theorem zeta_tail {j : Nat} {s : Cx} (hs : ZHalf j s) (N : Nat) : ∀ d,
         (.mul (.const (mq 2)) (.mul (.const (mq (j + 1))) (.add (.var 1) (.neg (.var 2))))))
       (e2 := .mul (.const (mq (2 * (j + 1)))) (.add (.var 0) (.neg (.var 2)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
-          mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+          mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem zeta_close {j : Nat} {s : Cx} (hs : ZHalf j s) {N L : Nat} (hNL : N ≤ L) :
     R.Le (norm (zsum s L + -zsum s N))
@@ -189,7 +190,7 @@ theorem zeta_norm_le {j : Nat} {s : Cx} (hs : ZHalf j s) :
     (.const (invSucc 0 + invSucc 0))) (e2 := .const (mq (2 * (j + 1) + 3))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
         invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 end Cx
 

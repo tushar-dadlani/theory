@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxIharaQuad
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -251,7 +252,7 @@ theorem ihs_lt_gap' {c : Q} {y : R} (h : R.Lt y (R.ofQ c)) : R.Le y (R.ofQ c + -
   generalize y.seq h.n = s at w ⊢
   generalize invSucc h.n = i at w ⊢
   refine Q.le_trans (Q.le_of_eqv (show Q.Eqv (s + i) ((s + (i + i)) + -i) by
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)) (Q.add_le_add w (Q.le_refl _))
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring)) (Q.add_le_add w (Q.le_refl _))
 
 /-- **σ-Ramanujan ⇒ σ-RH for the factor.** -/
 theorem ihs_sig_of_ram {g : Nat} {lam : R} {rho : Q} (h1 : Q.Le (mq (g + 1) * rho) 1) (h : ihRamS g lam rho) :

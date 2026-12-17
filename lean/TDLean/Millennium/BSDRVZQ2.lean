@@ -363,7 +363,7 @@ open TDLean.Millennium.BSD.RVZ in
 #print axioms rz_inv_le1
 
 open TDLean.Millennium.BSD.RVZ in
-/-- info: 'TDLean.Millennium.BSD.RVZ.rzα_nn' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Millennium.BSD.RVZ.rzα_nn' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms rzα_nn
 

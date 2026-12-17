@@ -9,6 +9,7 @@
   (Csordas–Norfolk–Varga 1986); they do not bear on RH, which is open. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxJgECert
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -23,7 +24,7 @@ namespace Cx
 def jkDy (n : Nat) : Q := ⟨(n : Int), 16384, by decide⟩
 
 theorem jk_dy_add (a b : Nat) : Q.Eqv (jkDy a + jkDy b) (jkDy (a + b)) := by
-  unfold Q.Eqv jkDy; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv jkDy; simp only [add_num, add_den]; push_cast; iring
 
 /-- One checked cell on `[a, a + b]` (units `2⁻¹⁴`). -/
 theorem jk_cell' (L : JeQ) {μ : Q} {a b : Nat} (hc : jkCell L μ (jkDy a) (jkDy b) = true) (M : Nat) (hM : 3 ≤ M) :

@@ -17,6 +17,7 @@ import TDLean.Constructive.CxRDeriv
 import TDLean.Constructive.CxDigammaRec
 import TDLean.Constructive.CxPNT
 import TDLean.Constructive.CxGamma
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -94,7 +95,7 @@ theorem ws_db (t : R) : DBound (wsT t) (3 * (cxM (rE t) + 1)) 0 := fun k => by
   unfold Q.Le
   show ((8 * (cxM (rE t) + 1) : Nat) : Int) * (((k + 1) * (k + 1) : Nat) : Int) ≤
     ((3 * (cxM (rE t) + 1) : Nat) : Int) * ((3 * (k + 1) * (k + 1) : Nat) : Int)
-  apply le_of_sub_eq_nat ((cxM (rE t) + 1) * (k + 1) * (k + 1)); push_cast; ring
+  apply le_of_sub_eq_nat ((cxM (rE t) + 1) * (k + 1) * (k + 1)); push_cast; iring
 
 end Cx
 

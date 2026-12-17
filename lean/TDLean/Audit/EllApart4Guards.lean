@@ -60,7 +60,7 @@ open TDLean.Constructive
 #guard_msgs (whitespace := lax) in
 #print axioms Cx.a4_th1_shZ
 
-/-- info: 'TDLean.Constructive.Cx.a4_red_pos' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.a4_red_pos' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Cx.a4_red_pos
 

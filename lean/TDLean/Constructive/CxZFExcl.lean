@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZFZone
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -70,7 +71,7 @@ theorem norm_ge_of_dsq {m : Nat} {d : Cx} (hm : 1 ≤ m) (h : R.Le (R.ofQ (invSu
     (e2 := .const (invSucc (m * m - 1))) fun v => ?_)
   have h1 : m - 1 + 1 = m := by omega
   have h2 : m * m - 1 + 1 = m * m := by have : 1 ≤ m * m := Nat.mul_pos (by omega) (by omega); omega
-  simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; rw [h1, h2]; push_cast; ring
+  simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; rw [h1, h2]; push_cast; iring
 
 theorem qinv_invSucc (k : Nat) : Q.Eqv (Q.inv (invSucc k) (by simp only [invSucc]; decide)) (mq (k + 1)) := by
   unfold Q.Eqv Q.inv invSucc mq ofInt; simp
@@ -91,7 +92,7 @@ theorem wsum_norm_le {m : Nat} (hm : 1 ≤ m) {x : Cx} : ∀ (zs : List Cx),
     refine R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (R.le_trans one (R.le_of_eqv (R.ofQ_eqv e1))) ih)
       (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq 2 * mq m)) (.const (mq zs.length * (mq 2 * mq m))))
         (e2 := .const (mq (z :: zs).length * (mq 2 * mq m))) fun v => ?_)))
-    simp only [RE.ev, List.length_cons]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+    simp only [RE.ev, List.length_cons]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 end Cx
 

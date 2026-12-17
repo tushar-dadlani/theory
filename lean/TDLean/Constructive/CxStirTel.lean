@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxStirR
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -22,7 +23,7 @@ macro "qrhq" : tactic =>
   `(tactic| (simp only [RE.ev]; unfold Q.Eqv; (try unfold invSucc); simp only [add_num, add_den, neg_num,
     neg_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-    show qhalf.num = 1 from rfl, show qhalf.den = 2 from rfl]; push_cast; ring))
+    show qhalf.num = 1 from rfl, show qhalf.den = 2 from rfl]; first | iring | (push_cast; iring)))
 
 theorem R.inv_resp {x x' : R} (hx : R.PosBound x) (hx' : R.PosBound x') (h : R.Eqv x x') :
     R.Eqv (R.inv x hx) (R.inv x' hx') := by
@@ -96,7 +97,7 @@ theorem fact_exp : ∀ n, Eqv (ofR (R.ofQ (mq (fact (n + 1))))) (exp (dsum (fun 
       (e2 := .const (mq (fact (n + 1 + 1)))) fun v => by
         simp only [RE.ev]; rw [show fact (n + 1 + 1) = (n + 1 + 1) * fact (n + 1) from rfl]
         generalize fact (n + 1) = F; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]
-        push_cast; ring
+        first | iring | (push_cast; iring)
 
 /-- **The Gauss term is an exponential**:
   `(n+1)^w (n+1)!/(w⋯(w+n+1)) = exp(w log(n+1) + Σ_{m ≤ n} log(m+1) − Σ_{k ≤ n+1} log(w+k))`. -/

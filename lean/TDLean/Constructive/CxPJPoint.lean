@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxOuterInt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -120,12 +121,12 @@ theorem gLs_upper {K : Nat} {B : List Cx} {u : Cx} {e q : Q} (he : Q.Le e 1) (hq
   refine R.le_of_eqv_of_le (RE.eqv [g] (e1 := .var 0) (e2 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0)))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)
     (R.le_of_le_of_eqv s3 (RE.eqv [η] (e1 := .mul (.const (invSucc 1)) (.add (.mul (.const (mq B.length))
       (.add (.const q) (.const q))) (.add (.var 0) (.var 0))))
       (e2 := .add (.mul (.const (mq B.length)) (.const q)) (.var 0)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, invSucc,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))
 
 /-! ## The outer roots in the form of `Cx.outer_int` -/
 

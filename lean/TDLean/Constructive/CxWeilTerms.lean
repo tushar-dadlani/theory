@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWeilPsi
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -129,7 +130,7 @@ theorem pol_dec : TDecay (fun t => tfW (rE t) * polE t) (CW * 16) := fun n u hu 
     (R.le_of_eqv (R.eqv_trans
       (RE.eqv [] (e1 := .mul (.const (mq CW * (invSucc n * invSucc n))) (.const (mq 16)))
         (e2 := .mul (.const (mq (CW * 16))) (.const (invSucc n * invSucc n))) fun v => by
-          simp only [RE.ev]; generalize CW = c; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)
+          simp only [RE.ev]; generalize CW = c; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring)
       (R.mul_respects (R.eqv_refl _) (R.eqv_symm (r2_eqv n)))))
 
 /-- **The pole term**: `wPole = ∫_ℝ tfW(3/4 + it)·(1/w + 1/(w − 1/2)) dt`, `w = 3/4 + it`. -/

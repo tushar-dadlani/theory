@@ -87,11 +87,11 @@ import TDLean.Constructive.CxFTA2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fstep
 
-/-- info: 'TDLean.Constructive.Cx.fx_nonneg' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.fx_nonneg' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fx_nonneg
 
-/-- info: 'TDLean.Constructive.Cx.fx_le_one' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.fx_le_one' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fx_le_one
 
@@ -107,7 +107,7 @@ import TDLean.Constructive.CxFTA2
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fq_le_fr1
 
-/-- info: 'TDLean.Constructive.Cx.one_le_fK' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.one_le_fK' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.one_le_fK
 

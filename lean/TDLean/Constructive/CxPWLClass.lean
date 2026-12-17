@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSpecHatDiv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -375,7 +376,7 @@ theorem PWL.re_off {a : Q} (f : PWL a) {t : R} {j : Nat} (h : R.Le (R.ofQ (invSu
 /-! ## Continuity at `0` -/
 
 theorem pwl_q3 (M : Nat) : Q.Eqv (invSucc (4 * M + 3) + invSucc (8 * M + 7) + invSucc (8 * M + 7)) (invSucc (2 * M + 1)) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den, Int.natCast_mul]; push_cast; iring
 
 /-- The step: `Re F(t) ≥ Re F(t') − 1/(k+1)` for nearby points in a disk. -/
 theorem pwl_re_step {F F' : Cx → Cx} (E : Ent F F') (k : Nat) {z w : Cx} (hz : Ball 2 z) (hw : Ball 2 w)

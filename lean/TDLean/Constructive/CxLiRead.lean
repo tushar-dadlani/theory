@@ -13,6 +13,7 @@
   `Cx.box_xi` under RH. RH is open; nothing here bears on it. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLiBox
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -129,14 +130,14 @@ theorem lr_nsqK {q K : Cx} (h : Eqv ((q + -hf) * K) (ofR (R.ofQ 1))) :
       (.neg (.const (invSucc 3)))) (.var 2))) fun v => by qrc) (R.add_respects e1 (R.eqv_refl _))
 
 theorem lr_qmc (a c : Q) : Q.Eqv (a * c) (c * a) := by
-  unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem lr_mulr {a b c : Q} (hc : Q.Le 0 c) (h : Q.Le a b) : Q.Le (a * c) (b * c) :=
   Q.le_trans (Q.le_of_eqv (lr_qmc a c)) (Q.le_trans (Q.mul_le_mul_left' hc h) (Q.le_of_eqv (lr_qmc c b)))
 
 theorem lr_bern0 (x : Q) : Q.Eqv 1 (1 + mq (2 * 0) * x) := by
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **Bernoulli upside down**: `(1+x)^m ≤ 1 + 2mx` for `0 ≤ x`, `2nx ≤ 1`, `m ≤ n`. -/
 theorem lr_bern {x : Q} (hx : Q.Le 0 x) {n : Nat} (hn : Q.Le (mq (2 * n) * x) 1) :
@@ -151,13 +152,13 @@ theorem lr_bern {x : Q} (hx : Q.Le 0 x) {n : Nat} (hn : Q.Le (mq (2 * n) * x) 1)
     have hmx : Q.Le (mq (2 * m) * x) 1 := Q.le_trans (lr_mulr hx (mq_le_of (by omega))) hn
     have key : Q.Le (mq (2 * m) * x * x) x := Q.le_trans (lr_mulr hx hmx)
       (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).den = 1 from rfl]; push_cast; iring))
     refine Q.le_trans (Q.le_of_eqv ?_) (Q.le_trans (Q.add_le_add (Q.le_refl (1 + mq (2 * m + 1) * x)) key)
       (Q.le_of_eqv ?_))
     · unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).den = 1 from rfl]; push_cast; iring
     · unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 
 theorem lr_sq_ge {x : R} {c : Q} (hc : Q.Le 0 c) (h : R.Le (R.ofQ c) (R.abs x)) : R.Le (R.ofQ (c * c)) (x * x) := by
@@ -166,7 +167,7 @@ theorem lr_sq_ge {x : R} {c : Q} (hc : Q.Le 0 c) (h : R.Le (R.ofQ c) (R.abs x)) 
   exact R.eqv_trans (R.eqv_symm (R.abs_mul_eqv _ _)) (R.abs_of_nonneg (R.mul_self_nonneg x))
 
 theorem lrd_q1 (n k : Nat) : Q.Le (mq (2 * n) * (mq 64 * invSucc (128 * n * (k + 1)))) (mq 1) := by
-  refine Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring :
+  refine Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring :
     Q.Eqv (mq (2 * n) * (mq 64 * invSucc (128 * n * (k + 1)))) (mq (128 * n) * invSucc (128 * n * (k + 1)))))
     (Q.le_trans (lxd_qfrac (c := 0) (Q.le_refl _) ?_) (Q.le_of_eqv (by decide)))
   exact Nat.le_succ_of_le (Nat.mul_le_mul_left _ (by omega))
@@ -174,7 +175,7 @@ theorem lrd_q1 (n k : Nat) : Q.Le (mq (2 * n) * (mq 64 * invSucc (128 * n * (k +
 theorem lr_q2 (n k : Nat) :
     Q.Le (invSucc 1 * (1 + (1 + mq (2 * n) * (mq 64 * invSucc (128 * n * (k + 1)))))) (1 + invSucc k) := by
   refine Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, mq, ofInt,
-    invSucc, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring :
+    invSucc, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring :
     Q.Eqv (invSucc 1 * (1 + (1 + mq (2 * n) * (mq 64 * invSucc (128 * n * (k + 1))))))
       (1 + mq (64 * n) * invSucc (128 * n * (k + 1))))) (Q.add_le_add (Q.le_refl _) (lxd_qfrac (Q.le_refl _) ?_))
   exact Nat.le_succ_of_le (Nat.mul_le_mul_right _ (by omega))

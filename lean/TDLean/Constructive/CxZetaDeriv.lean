@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaCont
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -49,7 +50,7 @@ theorem R.esum_mono {x : R} (hx : R.Le (R.ofQ 0) x) (N : Nat) : ∀ d,
   | d + 1 => R.le_trans (R.esum_mono hx N d) (R.le_of_eqv_of_le (RE.eqv [R.esum x (N + d)]
       (e1 := .var 0) (e2 := .add (.var 0) (.const 0)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
       (R.add_le_add (R.le_refl _) (R.eterm_nonneg hx _)))
 
 theorem R.esum_nonneg {x : R} (hx : R.Le (R.ofQ 0) x) (N : Nat) : R.Le (R.ofQ 0) (R.esum x N) :=
@@ -89,7 +90,7 @@ theorem R.esum_le_exp {x : R} (hx : R.Le (R.ofQ 0) x) (N : Nat) : R.Le (R.esum x
       (R.add_le_add (R.le_of_eqv hE.1) hre))
   exact R.le_trans hm (R.le_of_le_of_eqv h2 (R.add_respects (R.eqv_refl _) (R.ofQ_eqv (by
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
-      Int.natCast_mul]; push_cast; ring))))
+      Int.natCast_mul]; first | iring | (push_cast; iring)))))
 
 namespace Cx
 
@@ -118,7 +119,7 @@ theorem s1_alg (w : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [w.re, w.im]
     (e1 := (.add (.add (.mul (.const 1) (.const 0)) (.mul (.const 0) (.const 1))) (.add (.mul
       (.const 1) (.add (.mul (.const 1) (.var 1)) (.mul (.const 0) (.var 0)))) (.mul (.const 0)
@@ -128,7 +129,7 @@ theorem s1_alg (w : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem psumN_one (w : Cx) : Eqv (psumN ecoef w 1) (ofR (R.ofQ 1) + w) := by
   have e0 : Eqv (ecoef 0) (ofR (R.ofQ 1)) := eqv_refl _
@@ -155,7 +156,7 @@ theorem psumN_rem2 (w : Cx) : ∀ N,
         simp only [RE.ev]; generalize tm (mq 1) 2 = T; generalize v 0 = u
         unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
           show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring)
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring)
       (R.mul_le_mul_left' (R.mul_self_nonneg x) (R.le_of_le_of_eqv (R.ofQ_le (Q.le_trans
         (tm_succ_le 1) (tm_succ_le 0))) (RE.eqv [] (e1 := .const (tm (mq 1) 0))
           (e2 := .mul (.const (tm (mq 1) 0)) (.const 1)) fun v => by
@@ -189,7 +190,7 @@ theorem exp_lim_alg (Ew S w : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [Ew.re, Ew.im, S.re, S.im, w.re, w.im]
     (e1 := (.add (.var 1) (.neg (.add (.const 0) (.var 5)))))
     (e2 := (.add (.neg (.add (.var 3) (.neg (.var 1)))) (.add (.var 3) (.neg (.add (.const 0)
@@ -198,7 +199,7 @@ theorem exp_lim_alg (Ew S w : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-- **The sharp `exp` remainder**: `‖eʷ − 1 − w‖ ≤ ‖w‖² e^{‖w‖}`, for every `w`. -/
 theorem exp_rem_sharp (w : Cx) :
@@ -220,7 +221,7 @@ theorem exp_rem_sharp (w : Cx) :
     (e2 := .add (.var 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; generalize v 0 = u
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring)
+        Int.natCast_mul]; first | iring | (push_cast; iring))
 
 /-! ## `log (n+1) ≤ (q+1) (n+1)^{1/(q+1)}` -/
 
@@ -236,7 +237,7 @@ theorem _root_.TDLean.Constructive.R.lnat_le_exp (q n : Nat) :
     (e2 := .mul (.const (mq (q + 1))) (.mul (.const (invSucc q)) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = u
       unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]
-      push_cast; ring) (R.mul_le_mul_ofQ (ofInt_nonneg _) h1)
+      first | iring | (push_cast; iring)) (R.mul_le_mul_ofQ (ofInt_nonneg _) h1)
 
 theorem _root_.TDLean.Constructive.R.sq_le {x y : R} (hx : R.Le (R.ofQ 0) x) (hxy : R.Le x y) :
     R.Le (x * x) (y * y) :=
@@ -278,7 +279,7 @@ theorem term_id_alg (E W A h : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [E.re, E.im, W.re, W.im, A.re, A.im, h.re, h.im]
     (e1 := (.add (.add (.add (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2))) (.neg (.var 1)))
       (.neg (.add (.mul (.neg (.add (.mul (.var 4) (.var 0)) (.neg (.mul (.var 5) (.var 1)))))
@@ -291,7 +292,7 @@ theorem term_id_alg (E W A h : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem norm_mul_ofR_le (h : Cx) {a : R} (ha : R.Le (R.ofQ 0) a) :
     R.Le (norm (h * ofR a)) (norm h * a) :=
@@ -311,7 +312,7 @@ theorem expo_rem_le {j : Nat} {σ a : R} (hs : R.Le (R.ofQ 1 + R.ofQ (invSucc j)
     fun v => by
       simp only [RE.ev]; generalize v 0 = x; generalize v 1 = y
       unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
-        Int.natCast_mul]; push_cast; ring)
+        Int.natCast_mul]; first | iring | (push_cast; iring))
     (R.le_of_le_of_eqv (R.add_le_add (R.neg_le_neg (R.mul_le_mul_nonneg hs ha)) (R.le_refl _))
       (RE.eqv [a] (e1 := .add (.neg (.mul (.add (.const 1) (.const (invSucc j))) (.var 0)))
         (.mul (.const (invSucc (2 * j + 1))) (.var 0)))
@@ -319,7 +320,7 @@ theorem expo_rem_le {j : Nat} {σ a : R} (hs : R.Le (R.ofQ 1 + R.ofQ (invSucc j)
           simp only [RE.ev]; generalize v 0 = y
           unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
             Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-          push_cast; ring))
+          first | iring | (push_cast; iring)))
 
 /-- The constant `2 (8j+8)²`. -/
 def zC0 (j : Nat) : Nat := 2 * (8 * j + 8) * (8 * j + 8)
@@ -384,7 +385,7 @@ theorem zterm_rem {j : Nat} {s h : Cx} (hs : ZHalf j s)
     (e2 := .mul (.mul (.const (mq (zC0 j))) (.mul (.var 1) (.var 1)))
       (.mul (.var 0) (.mul (.var 2) (.mul (.var 2) (.var 3))))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv zC0; simp only [mul_num, mul_den, mq, ofInt,
-        Int.natCast_mul]; push_cast; ring))
+        Int.natCast_mul]; first | iring | (push_cast; iring)))
     (R.mul_le_mul_left' (R.ofQ_mul_nonneg (ofInt_nonneg _) (R.mul_self_nonneg H))
       (R.le_of_eqv_of_le hPe hmono))
 
@@ -411,7 +412,7 @@ theorem gterm_bound {j : Nat} {s : Cx} (hs : ZHalf j s) :
         simp only [RE.ev]; generalize v 0 = y
         unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
           ofInt, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring) ?_
+          show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)) ?_
     refine R.le_of_le_of_eqv (R.add_le_add (R.le_refl _) (R.le_of_le_of_eqv (R.neg_le_neg
       (R.ofQ_mul_nonneg (Q.mul_nonneg (ofInt_nonneg 3) (invSucc_nonneg _)) ha)) (RE.eqv []
         (e1 := .neg (.const 0)) (e2 := .const 0) fun v => by
@@ -419,7 +420,7 @@ theorem gterm_bound {j : Nat} {s : Cx} (hs : ZHalf j s) :
       [(R.ofQ 1 + R.ofQ (invSucc (2 * j + 1))) * R.lnat n] (e1 := .add (.neg (.var 0)) (.const 0))
       (e2 := .neg (.var 0)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+          Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
   unfold R.rpowNeg at hP0 ⊢
   have hmono := R.exp_mono hexp
   generalize R.exp (R.ofQ (invSucc (8 * j + 7)) * R.lnat n) = e at hEx
@@ -428,7 +429,7 @@ theorem gterm_bound {j : Nat} {s : Cx} (hs : ZHalf j s) :
     (e1 := .mul (.mul (.const (mq (8 * j + 8))) (.var 0)) (.mul (.const (mq 2)) (.var 1)))
     (e2 := .mul (.const (mq (2 * (8 * j + 8)))) (.mul (.var 1) (.var 0))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-      push_cast; ring) (R.mul_respects (R.eqv_refl _) (R.eqv_symm hEx))))
+      first | iring | (push_cast; iring)) (R.mul_respects (R.eqv_refl _) (R.eqv_symm hEx))))
     (R.mul_le_mul_ofQ (ofInt_nonneg _) hmono)
 
 /-! ## `ζ'` and the remainder of `ζ` -/
@@ -465,7 +466,7 @@ theorem rsum_rpow_le (j : Nat) : ∀ N,
         (e2 := .const (mq (j + 2))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq,
             ofInt, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring))
+            show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
   | N + 1 => by
     refine R.le_trans ?_ (rsum_rpow_le j N)
     have t := R.rpow_tele' j N
@@ -486,7 +487,7 @@ theorem rsum_rpow_le' (j N : Nat) :
   R.le_trans (R.le_of_eqv_of_le (RE.eqv [R.rsum (R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc j))) N]
     (e1 := .var 0) (e2 := .add (.var 0) (.const 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
     (R.add_le_add (R.le_refl _) (R.ofQ_mul_nonneg (ofInt_nonneg _) (R.rpow_nonneg _ N))))
     (rsum_rpow_le j N)
 
@@ -563,7 +564,7 @@ theorem zeta_rem {j : Nat} {s h : Cx} (hs : ZHalf j s) (hsh : ZHalf j (s + h))
     (e2 := .add (.mul (.const (mq (zC j))) (.var 0))
       (.const (ofInt ((6 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv zC; simp only [add_num, add_den, mul_num, mul_den, mq,
-        ofInt, invSucc, Int.natCast_mul]; push_cast; ring)
+        ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring))
 
 /-! ## Differentiability -/
 
@@ -593,7 +594,7 @@ theorem zeta_hasDeriv (j : Nat) :
     (e2 := .mul (.const (ofInt ((zC j : Nat) : Int) * invSucc (zC j * (k + 1)))) (.var 0))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring))
+        Int.natCast_mul]; first | iring | (push_cast; iring)))
     (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))) hn)
 
 end Cx

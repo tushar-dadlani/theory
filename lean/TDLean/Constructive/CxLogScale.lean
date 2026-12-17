@@ -15,6 +15,7 @@
 import TDLean.Constructive.CxSideV
 import TDLean.Constructive.CxNTLog
 import TDLean.Constructive.CxNTLogT
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -55,7 +56,7 @@ theorem R.log_pow2_le : ∀ K : Nat, R.Le (R.log (R.ofQ (mq (2 ^ K))) (R.pb2 K))
     have h2 : R.PosBound (R.ofQ (mq 2)) := R.posBound_of_ge 0 (R.ofQ_le (by unfold Q.Le; decide))
     refine R.le_of_eqv_of_le (R.eqv_trans (R.log_respects _ ((R.pb2 K).mul h2) e) (R.log_mul (R.pb2 K) h2)) ?_
     refine R.le_trans (R.add_le_add (R.log_pow2_le K) (R.log_two_le_one h2)) (R.le_of_eqv (R.eqv_trans R.ofQ_add
-      (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring))))
+      (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring))))
 
 /-- **`log y ≤ ⌊log₂ n⌋ + 1`** for `y ≤ n`. -/
 theorem R.log_le_lg {y : R} (hy : R.PosBound y) {n : Nat} (h : R.Le y (R.ofQ (mq n))) :
@@ -69,16 +70,16 @@ theorem R.log_invSucc (c : Nat) (h : R.PosBound (R.ofQ (invSucc c))) :
   have e : R.Eqv (R.ofQ (mq (c + 1)) * R.ofQ (invSucc c)) (R.ofQ 1) :=
     R.eqv_trans (R.eqv_symm (Cx.ofQ_mul2 _ _)) (R.ofQ_eqv (by
       unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        show (1 : Q).den = 1 from rfl]; push_cast; iring))
   have h0 := R.eqv_trans (R.eqv_symm (R.log_mul (R.natPB c) h)) (R.eqv_trans (R.log_respects _ (R.posBound_of_ge 0
     (R.ofQ_le (by unfold Q.Le; decide))) e) (R.log_one _))
   exact R.eqv_trans (RE.eqv [R.lnat c, R.log (R.ofQ (invSucc c)) h] (e1 := .var 1)
     (e2 := .add (.add (.var 0) (.var 1)) (.neg (.var 0))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring)
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring)
     (R.eqv_trans (R.add_respects h0 (R.eqv_refl _)) (RE.eqv [R.lnat c] (e1 := .add (.const 0) (.neg (.var 0)))
       (e2 := .neg (.var 0)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring))
+          show (0 : Q).den = 1 from rfl]; iring))
 
 /-- **`−log y ≤ ⌊log₂ (c+1)⌋ + 1`** for `y ≥ 1/(c+1)`. -/
 theorem R.neg_log_le_lg {y : R} (hy : R.PosBound y) {c : Nat} (h : R.Le (R.ofQ (invSucc c)) y) :
@@ -87,24 +88,24 @@ theorem R.neg_log_le_lg {y : R} (hy : R.PosBound y) {c : Nat} (h : R.Le (R.ofQ (
   have h1 := Cx.R.log_mono hy hc h
   refine R.le_trans (R.neg_le_neg h1) (R.le_of_eqv_of_le (R.neg_respects (R.log_invSucc c hc)) ?_)
   refine R.le_of_eqv_of_le (RE.eqv [R.lnat c] (e1 := .neg (.neg (.var 0))) (e2 := .var 0) fun v => by
-    simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring) ?_
+    simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring) ?_
   exact R.log_le_lg _ (R.le_refl _)
 
 /-- `|log y| ≤ lg n + lg (c+1)` for `1/(c+1) ≤ y ≤ n`. -/
 theorem R.abs_log_le_lg {y : R} (hy : R.PosBound y) {c n : Nat} (h1 : R.Le (R.ofQ (invSucc c)) y)
     (h2 : R.Le y (R.ofQ (mq n))) : R.Le (R.abs (R.log y hy)) (R.ofQ (mq (lg2N n + lg2N (c + 1)))) := by
   have e : R.Eqv (R.ofQ (mq (lg2N n + lg2N (c + 1)))) (R.ofQ (mq (lg2N n)) + R.ofQ (mq (lg2N (c + 1)))) :=
-    R.eqv_symm (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring)))
+    R.eqv_symm (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring)))
   refine R.abs_le_of_both ?_ ?_
   · exact R.le_trans (R.log_le_lg hy h2) (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq (lg2N n)))
       (e2 := .add (.const (mq (lg2N n))) (.const 0)) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring))
+          show (0 : Q).den = 1 from rfl]; iring))
       (R.le_trans (R.add_le_add (R.le_refl _) (R.ofQ_le (ofInt_nonneg _))) (R.le_of_eqv (R.eqv_symm e))))
   · exact R.le_trans (R.neg_log_le_lg hy h1) (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (mq (lg2N (c + 1))))
       (e2 := .add (.const 0) (.const (mq (lg2N (c + 1))))) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring))
+          show (0 : Q).den = 1 from rfl]; iring))
       (R.le_trans (R.add_le_add (R.ofQ_le (ofInt_nonneg _)) (R.le_refl _)) (R.le_of_eqv (R.eqv_symm e))))
 
 
@@ -130,7 +131,7 @@ theorem lg2N_pow (a : Nat) : ∀ e : Nat, lg2N (a ^ e) ≤ e * lg2N a + 1
     have h1 := lg2N_mul (a ^ e) a
     have h2 := lg2N_pow a e
     rw [Nat.pow_succ]
-    have : (e + 1) * lg2N a = e * lg2N a + lg2N a := by ring
+    have : (e + 1) * lg2N a = e * lg2N a + lg2N a := by iring
     omega
 
 theorem lg2N_mono {a b : Nat} (h : a ≤ b) : lg2N a ≤ lg2N b := by
@@ -162,7 +163,7 @@ theorem sideUs_bd_lg {c : Nat} (hlow : ∀ t, R.Le (R.ofQ (invSucc c)) (norm (F 
   refine R.le_trans (R.le_of_eqv (R.eqv_symm (Cx.ofQ_mul2 _ _))) (R.ofQ_le ?_)
   exact Q.le_trans (Q.mul_le_mul hq (by unfold qhalf Q.Le; decide : Q.Le qhalf 1) (ofInt_nonneg _) (Q.le_refl _))
     (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; ring))
+      show (1 : Q).den = 1 from rfl]; iring))
 
 include hF hy1 hy2 in
 /-- **`|∫_{x₁}^{x₂} log |F(t + iy)| dt| ≤ (lg (B²) + lg (c₂ + 1)) (x₂ − x₁)`.** -/

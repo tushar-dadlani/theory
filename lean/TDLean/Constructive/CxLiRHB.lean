@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLiRHA
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -35,7 +36,7 @@ theorem lq_2 {B : Nat} (hB : 7 ≤ B) : Q.Lt (-invSucc 3) (hfQ - invSucc B) := b
   unfold Q.Lt hfQ invSucc; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den]; push_cast at h' ⊢; omega
 
 theorem lq_3 (B : Nat) : Q.Lt (hfQ - invSucc B) (hfQ + invSucc B) := by
-  unfold Q.Lt hfQ invSucc; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den]; push_cast; ring_nf; omega
+  unfold Q.Lt hfQ invSucc; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den]; push_cast; iring_nf; omega
 
 theorem lq_4 (x B : Nat) : Q.Lt (hfQ + invSucc B) (mq (x + 2)) := by
   refine Q.lt_of_le_of_lt (Q.add_le_add (Q.le_refl _) (invSucc_anti (Nat.zero_le B))) ?_
@@ -49,7 +50,7 @@ theorem lq_6 (B : Nat) : Q.Lt (-invSucc B) (invSucc B) := by
   unfold Q.Lt invSucc; simp only [neg_num, neg_den]; push_cast; omega
 
 theorem lq_xs' (x : Nat) : Q.Eqv (hfQ - (hfQ - mq (x + 2))) (mq (x + 2)) := by
-  unfold Q.Eqv hfQ mq ofInt invSucc; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv hfQ mq ofInt invSucc; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem lq_abs1 (x M : Nat) (h : x + 3 ≤ M) : Q.Le (Q.abs (hfQ - mq (x + 2))) (mq M) := by
   refine Q.le_trans (Q.abs_add_le _ _) (Q.le_trans (Q.add_le_add (by decide : Q.Le (Q.abs hfQ) (mq 1))
@@ -72,18 +73,18 @@ theorem lq_abs_nb (B : Nat) : Q.Le (Q.abs (-invSucc B)) (mq 1) :=
   Q.le_of_eqv_of_le (Q.eqv_symm (Q.abs_neg _)) (lq_abs_b B)
 
 theorem lq_m1 (B : Nat) : Q.Lt (hfQ - invSucc B) (invSucc 1 + -invSucc (2 * B + 1)) := by
-  unfold Q.Lt hfQ invSucc; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den]; push_cast; ring_nf; omega
+  unfold Q.Lt hfQ invSucc; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den]; push_cast; iring_nf; omega
 
 theorem lq_m2 (B : Nat) : Q.Lt (invSucc 1 + invSucc (2 * B + 1)) (hfQ + invSucc B) := by
-  unfold Q.Lt hfQ invSucc; simp only [add_num, add_den]; push_cast; ring_nf; omega
+  unfold Q.Lt hfQ invSucc; simp only [add_num, add_den]; push_cast; iring_nf; omega
 
 theorem lq_m3 (B : Nat) : Q.Lt (-invSucc B) (0 + -invSucc (2 * B + 1)) := by
   unfold Q.Lt invSucc; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+    show (0 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
 
 theorem lq_m4 (B : Nat) : Q.Lt (0 + invSucc (2 * B + 1)) (invSucc B) := by
   unfold Q.Lt invSucc; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+    show (0 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
 
 theorem lq_off_hb {B : Nat} (hB : 7 ≤ B) : Q.Le (invSucc 3 + invSucc 8) (hfQ - invSucc B) := by
   have h' : ((7 : Nat) : Int) ≤ ((B : Nat) : Int) := Int.ofNat_le.2 hB
@@ -122,7 +123,7 @@ theorem lc_B7 {A Eb : Nat} (h : 8 * (2 * A + 1) + ωh 1 ≤ Eb) : 7 ≤ 2 * Eb +
   lc_7 (Nat.le_trans (Nat.le_trans (lc_38 A) (Nat.le_add_right _ _)) h)
 
 theorem lc_cX (a : Nat) : Q.Le (invSucc (lcC a) * (mq (a + 2) * mq (a + 2))) (mq 1) := by
-  unfold lcC Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold lcC Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem lc_hy {k Kg : Nat} (G : WSide k Kg) : R.Le (R.ofQ 1) (R.abs (R.ofQ (-G.y))) :=
   R.le_trans (R.ofQ_le (Q.le_trans (by unfold Q.Le mq ofInt; simp only [show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; omega : Q.Le 1 (mq (k + 1))) G.ylo))

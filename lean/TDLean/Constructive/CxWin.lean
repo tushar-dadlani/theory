@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxCount
 import TDLean.Constructive.CxRectCauchy
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -37,7 +38,7 @@ theorem tgc_lt (T0 : Q) {δ : Q} (hδ : Q.Lt 0 δ) (Jm : Nat) {i j : Nat} (h : i
   have hj' : min j Jm = j := Nat.min_eq_left hj
   have e : Q.Eqv (tgc T0 δ Jm j) (tgc T0 δ Jm i + (mq j + -mq i) * δ) := by
     show Q.Eqv (T0 + mq (min j Jm) * δ) (T0 + mq (min i Jm) * δ + (mq j + -mq i) * δ)
-    rw [hi, hj']; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, mq, ofInt]; push_cast; ring
+    rw [hi, hj']; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, mq, ofInt]; push_cast; iring
   refine Q.lt_of_lt_of_le (Q.lt_add_of_pos ?_) (Q.le_of_eqv (Q.eqv_symm e))
   have hp : Q.Lt 0 (mq j + -mq i) := by
     unfold Q.Lt mq ofInt; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,

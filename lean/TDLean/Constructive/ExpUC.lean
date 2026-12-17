@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.FTCReal
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -24,7 +25,7 @@ theorem lip_combine {L1 T X : Q} {C m : Nat}
   refine Q.le_trans h1 (Q.le_trans (Q.add_le_add (Q.le_refl _) (Q.add_le_add h2 (Q.le_refl _)))
     (Q.le_of_eqv ?_))
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- **`exp` is Lipschitz** on `[−M, M]`: `|exp x − exp y| ≤ C |x − y|`, `C = Cbd (M + 2)`. -/
 theorem R.exp_lip {x y : R} {M : Nat} (hx : R.Le (R.abs x) (R.ofQ (mq M)))

@@ -21,6 +21,7 @@
 import TDLean.Constructive.CxWinConvF
 import TDLean.Constructive.CxKwbd
 import TDLean.Constructive.CxRootSep
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,7 +41,7 @@ theorem wl_exp_ge_one {ε : Q} (hε : Q.Le 0 ε) {u : R} (hu : R.Le (R.ofQ 0) u)
     simp only [RE.ev]; decide)) (R.le_trans (R.add_le_add (R.le_refl _) h0) (R.one_add_le_exp h0))
 
 theorem wl_half_eqv (ε : Q) : Q.Eqv ((invSucc 1 + ε) + -invSucc 1) ε := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem wl_exp_eqv (ε : Q) (u : R) :
     R.Eqv (R.exp (R.ofQ ((invSucc 1 + ε) + -invSucc 1) * u)) (R.exp (R.ofQ ε * u)) :=
@@ -223,8 +224,8 @@ theorem wl_lin_exp {ε : Q} (hε : Q.Lt 0 ε) (N : Nat) :
       unfold Q.Le invSucc at hE; unfold Q.Le mq ofInt; simp only [mul_num, mul_den] at hE ⊢; push_cast at hE ⊢
       have hN : (0 : Int) ≤ (N : Int) + 1 := by omega
       have h3 := Int.mul_le_mul_of_nonneg_right hE hN
-      have e1 : ((N : Int) + 1) * (1 * ((ε.den : Int) * 1)) = 1 * (ε.den : Int) * ((N : Int) + 1) := by ring
-      have e2 : ((ε.den : Int) + 1) * (ε.num * ((N : Int) + 1)) * 1 = ε.num * ((ε.den : Int) + 1) * ((N : Int) + 1) := by ring
+      have e1 : ((N : Int) + 1) * (1 * ((ε.den : Int) * 1)) = 1 * (ε.den : Int) * ((N : Int) + 1) := by iring
+      have e2 : ((ε.den : Int) + 1) * (ε.num * ((N : Int) + 1)) * 1 = ε.num * ((ε.den : Int) + 1) * ((N : Int) + 1) := by iring
       rw [e1, e2]; exact h3
     refine R.le_trans (R.ofQ_le hq) (R.le_of_eqv ?_)
     exact RE.eqv [] (e1 := .const (mq (ε.den + 1) * (ε * mq (N + 1))))

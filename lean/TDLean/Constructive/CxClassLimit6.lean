@@ -20,6 +20,7 @@
 import TDLean.Constructive.CxClassLimit5
 import TDLean.Constructive.CxLMellin1
 import TDLean.Constructive.CxHardyGrid
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -161,7 +162,7 @@ theorem hyB (P : Nat) :
     (R.eqv_trans (R.exp_add _ _) (R.mul_respects (R.exp_neg_lnat P) (R.exp_neg_lnat P)))) ?_)
   exact RE.eqv [] (e1 := .mul (.const (invSucc 1)) (.mul (.const (invSucc P)) (.const (invSucc P))))
     (e2 := .const (invSucc (2 * P * P + 4 * P + 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- The dual representation function: `(−i/M) Σ_{k,l<M} ẑ(k,l) TRf_{k,l}(−u − 2ℓ − t₂)`. -/
 abbrev HDf (P r s : Nat) (u : R) : Cx :=

@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSideLog
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -37,7 +38,7 @@ variable {r : Rct} {F F' : Cx → Cx} (hF : HoloR r F F') {y : Q} (hy1 : Q.Le r.
 theorem lin_bdQ {M : Nat} {c0 : Q} {Bc0 : Nat} (hc0 : Q.Le (Q.abs c0) (mq Bc0)) {x : R} (hx : R.Le (R.abs x) (R.ofQ (mq M))) :
     R.Le (R.abs (x + -R.ofQ c0)) (R.ofQ (mq (M + Bc0))) :=
   R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add hx (R.le_of_eqv_of_le (R.abs_neg_eqv _) (R.abs_ofQ_le hc0)))
-    (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring)))))
+    (R.le_of_eqv (R.eqv_trans R.ofQ_add (R.ofQ_eqv (by unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring)))))
 
 include hF hy1 hy2 in
 /-- The bound of `w` along the side. -/
@@ -83,7 +84,7 @@ theorem side_ibp {c E' : Nat} (hE : 2 * (2 * c + 1) + 1 ≤ E')
   have e := R.eqv_trans (R.eqv_symm hsplit) hftc
   exact R.eqv_trans (RE.eqv [R.integral h1 hM.x1 hM.x2, R.integral h2 hM.x1 hM.x2]
       (e1 := .var 0) (e2 := .add (.add (.var 1) (.var 0)) (.neg (.var 1))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring)
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring)
     (R.add_respects e (R.eqv_refl _))
 
 end Side

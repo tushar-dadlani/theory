@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRSTerm
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -90,7 +91,7 @@ theorem rho_sq_grow {ρ : Q} (hρ0 : Q.Le 0 ρ) {N j : Nat} (hj : Q.Le (invSucc 
       (e2 := .add (.const (ρ * mq ((N + 2) * (N + 2)))) (.add (.mul (.const (mq 2 * ρ * mq (N + 2))) (.const (mq i)))
         (.mul (.const ρ) (.mul (.const (mq i)) (.const (mq i)))))) fun _ => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add,
-            show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+            show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
   refine R.le_of_le_of_eqv ?_ (R.eqv_symm e)
   refine R.add_le_add (R.le_refl _) ?_
   refine R.le_trans (R.le_of_eqv (ofQ_mul2 _ _)) (R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le hj) hi0) ?_)
@@ -140,12 +141,12 @@ theorem Tser_tail {t φ : Q} {Kk : Nat} (hc : CosLow φ Kk) (hφ : Q.Lt 0 φ) {B
       (e1 := .mul (.const (mq 192)) (.mul (.var 0) (.mul (.const (mq (6 * (j + 1) * (j + 1)))) (.var 1))))
       (e2 := .mul (.mul (.const (mq (192 * (6 * (j + 1) * (j + 1))))) (.var 0)) (.var 1)) fun v => by
         simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
   · exact RE.eqv [R.exp (-R.ofQ (piL * cφ * mq ((N + 2) * (N + 2))))]
       (e1 := .mul (.mul (.const (mq (192 * (6 * (j + 1) * (j + 1))))) (.var 0)) (.const (mq (0 + 2))))
       (e2 := .mul (.const (mq (tailC j))) (.var 0)) fun v => by
         simp only [RE.ev]; unfold tailC; generalize v 0 = a; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 end Cx
 

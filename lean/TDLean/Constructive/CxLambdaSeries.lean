@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDirMul
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -114,7 +115,7 @@ theorem div_collapse (X : Cx) (n d : Nat) :
 theorem lam_term (s : Cx) {n d e : Nat} (h : (d + 1) * (e + 1) = n + 1) :
     Eqv ((ofR (R.vonM (d + 1)) * npow s d) * npow s e) (ofR (R.vonM (d + 1)) * npow s n) := by
   have he : d + e + d * e = n := by
-    have : (d + 1) * (e + 1) = d + e + d * e + 1 := by ring
+    have : (d + 1) * (e + 1) = d + e + d * e + 1 := by iring
     omega
   have hm := npow_mul s d e
   rw [he] at hm

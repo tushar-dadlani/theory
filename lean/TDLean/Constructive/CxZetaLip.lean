@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPrimorial
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -172,7 +173,7 @@ theorem tail_small {S N k : Nat} {s : Cx} (hs : ZStrip 1 s) (hS : R.Le (norm s) 
       (e2 := .const (ofInt ((4 * Kb1 S : Nat) : Int) * invSucc (4 * Kb1 S * (k + 1))))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
-          Int.natCast_mul]; push_cast; ring)) (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))))))
+          Int.natCast_mul]; first | iring | (push_cast; iring))) (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))))))
 
 theorem pe_alg (P E : Cx) : Eqv (P * E + -P) (P * (E + -ofR (R.ofQ 1))) :=
   ⟨RE.eqv [P.re, P.im, E.re, E.im]
@@ -282,14 +283,14 @@ theorem zeta_shift {S N k : Nat} {s : Cx} {h : R} (h0 : R.Le (R.ofQ 0) h)
         (e1 := .mul (.mul (.mul (.const (mq 2)) (.var 0)) (.var 1)) (.const (mq (2 * (0 + 1)))))
         (e2 := .mul (.mul (.const (mq 4)) (.var 0)) (.var 1)) fun v => by
           simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv; simp only
-            [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+            [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
     · refine R.le_trans (norm_mul_le _ _) (R.le_trans (rmul_le2 hP hdI (R.mul_nonneg
         (R.ofQ_le (ofInt_nonneg _)) he) (norm_nonneg _)) (R.le_of_eqv ?_))
       exact RE.eqv [R.exp (R.ofQ 1), h]
         (e1 := .mul (.mul (.const (mq 2)) (.var 0)) (.mul (.const (mq 4)) (.var 1)))
         (e2 := .mul (.mul (.const (mq 8)) (.var 0)) (.var 1)) fun v => by
           simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv; simp only
-            [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+            [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
   -- the tails
   have t1 := tail_small hs' hS' hN hNK
   have t0 := tail_small hs hS hN hNK

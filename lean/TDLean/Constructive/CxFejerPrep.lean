@@ -5,6 +5,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxGaussShift
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -54,7 +55,7 @@ theorem R.integral_abs_le_int {f g : R → R} {M : Nat} {ω ω' : Nat → Nat} (
     exact RE.eqv [J] (e1 := .add (.const (invSucc i)) (.add (.var 0) (.const (invSucc i))))
       (e2 := .add (.var 0) (.const (ofInt ((2 : Nat) : Int) * invSucc i))) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv ofInt invSucc
-        simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+        simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 /-! ## `sin` at real points -/
 
@@ -134,7 +135,7 @@ theorem R.sin_ge_half_real {a : Q} (ha0 : Q.Le 0 a) (ha1 : Q.Le a 1) {t : R}
         (.const (invSucc n + (invSucc n + invSucc n))))
       (e2 := .const (ofInt ((3 * Cbd (2 + 2) : Nat) : Int) * invSucc n)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem R.le_of_sub_nonpos' {x c : R} (h : R.Le (x + -c) (R.ofQ 0)) : R.Le x c :=
   R.le_trans (R.le_of_eqv (RE.eqv [x, c] (e1 := .var 0) (e2 := .add (.add (.var 0) (.neg (.var 1)))

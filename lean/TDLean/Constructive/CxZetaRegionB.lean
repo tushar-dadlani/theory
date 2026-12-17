@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaRegionA
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -83,7 +84,7 @@ theorem q52_inv8 : Q.Le (mq 2 * Q.inv qR52 (by decide)) (mq 8) := by unfold qR52
 
 theorem abs_le_bothQ {x : R} {c : Q} (h1 : R.Le (R.ofQ (-c)) x) (h2 : R.Le x (R.ofQ c)) : R.Le (R.abs x) (R.ofQ c) :=
   R.abs_le_of_both h2 (R.le_trans (R.neg_le_neg h1) (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (-c))) (e2 := .const c)
-    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)))
+    fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))
 
 /-- **The root classification**: `Re K ≥ −8` and `2h Re K ≤ θ`. -/
 theorem root_K_bounds {x1 a K : Cx} {h : R} {q θ : Q} (hq : 0 < q.num)

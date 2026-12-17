@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxEMSharp
 import TDLean.Constructive.CxHardyZ
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -23,7 +24,7 @@ namespace Cx
 /-- `(N₀+2)^{−σ} = ((M+1)^{−σ})²` for `N₀ + 1 = M² + 2M`. -/
 theorem rpow_sqM (σ : R) {N0 M : Nat} (hN : N0 + 1 = M * M + 2 * M) :
     R.Eqv (R.rpowNeg σ (N0 + 1)) (R.rpowNeg σ M * R.rpowNeg σ M) := by
-  rw [hN, show M * M + 2 * M = M + M + M * M by ring]; exact R.eqv_symm (R.rpow_mul_nat σ M M)
+  rw [hN, show M * M + 2 * M = M + M + M * M by iring]; exact R.eqv_symm (R.rpow_mul_nat σ M M)
 
 theorem rpow_half_sq (M : Nat) : R.Eqv (R.rpowNeg (R.ofQ (invSucc 1)) M * R.rpowNeg (R.ofQ (invSucc 1)) M) (R.ofQ (invSucc M)) := by
   unfold R.rpowNeg

@@ -13,6 +13,7 @@
   Not progress on RH; RH stays open. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBudMom
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -35,7 +36,7 @@ theorem idot_scale (a : Int) : ∀ (u z : List Int), idot u (z.map (fun x => a *
   | _ :: _, [] => by show (0 : Int) = a * 0; rw [Int.mul_zero]
   | x :: u, w :: z => by
     show x * (a * w) + idot u (z.map (fun x => a * x)) = a * (x * w + idot u z)
-    rw [idot_scale a u z]; ring
+    rw [idot_scale a u z]; iring
 
 /-- The eliminated row `a·u − b·t`. -/
 def icomb2 (a b : Int) : List Int → List Int → List Int
@@ -52,7 +53,7 @@ theorem idot_comb (a b : Int) : ∀ (u t z : List Int), u.length = t.length →
   | x :: u, y :: t, [], _ => by show (0 : Int) = a * 0 - b * 0; rw [Int.mul_zero, Int.mul_zero, Int.sub_self]
   | x :: u, y :: t, w :: z, h => by
     show (a * x - b * y) * w + idot (icomb2 a b u t) z = a * (x * w + idot u z) - b * (y * w + idot t z)
-    rw [idot_comb a b u t z (Nat.succ.inj h)]; ring
+    rw [idot_comb a b u t z (Nat.succ.inj h)]; iring
 
 theorem isq_nn (x : Int) : 0 ≤ x * x := by
   rcases Int.le_total 0 x with h | h
@@ -71,7 +72,7 @@ theorem idot_head (a : Int) (z : List Int) (hz : 0 < idot z z) (ha : a ≠ 0) (c
     | nil => show (0 : Int) = a * a * 0; rw [Int.mul_zero]
     | cons x w ih =>
       show a * x * (a * x) + idot (w.map (fun x => a * x)) (w.map (fun x => a * x)) = a * a * (x * x + idot w w)
-      rw [ih]; ring
+      rw [ih]; iring
   rw [e z]
   have haa : 0 < a * a := by
     rcases Int.lt_or_gt_of_ne ha with h | h
@@ -157,7 +158,7 @@ theorem int_kernel : ∀ (m : Nat) (L : List (List Int)), L.length < m → (∀ 
         intro s hs
         rcases hmem s hs with rfl | hs'
         · show a0 * -idot t0 z + idot t0 (z.map (fun x => a0 * x)) = 0
-          rw [idot_scale]; ring
+          rw [idot_scale]; iring
         · have hl := hlen s hs'
           match s, hl with
           | b :: u, hl =>
@@ -167,7 +168,7 @@ theorem int_kernel : ∀ (m : Nat) (L : List (List Int)), L.length < m → (∀ 
             have h3 : a0 * idot u z - b * idot t0 z = 0 := by rw [← h2]; exact h1
             show b * -idot t0 z + idot u (z.map (fun x => a0 * x)) = 0
             rw [idot_scale]
-            calc b * -idot t0 z + a0 * idot u z = a0 * idot u z - b * idot t0 z := by ring
+            calc b * -idot t0 z + a0 * idot u z = a0 * idot u z - b * idot t0 z := by iring
               _ = 0 := h3
 
 /-- `Σ_a y_a v_a` (columns of length `k`). -/
@@ -201,7 +202,7 @@ theorem idot_icomb (k : Nat) (l : List Int) : ∀ (V : List (List Int)) (y : Lis
         | y :: w => show x * y + idot u w = y * x + idot w u; rw [ih w, Int.mul_comm]
     show idot l (icomb2 b (-1) v (icomb k V y)) = idot l v * b + idot (V.map (idot l)) y
     rw [comm l (icomb2 b (-1) v (icomb k V y)), e1, comm (icomb k V y) l, idot_icomb k l V y (fun w hw => h w (List.mem_cons_of_mem _ hw)), comm v l]
-    ring
+    iring
 
 end Cx
 

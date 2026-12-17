@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxGamma
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -346,7 +347,7 @@ theorem negmq_succ_eqv (n : Nat) : R.Eqv (-R.ofQ (mq (n + 1)) + R.ofQ 1) (-R.ofQ
   RE.eqv [] (e1 := .add (.neg (.const (mq (n + 1)))) (.const 1)) (e2 := .neg (.const (mq n)))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-- `∫_n^{n+1} g_{s+1} − s ∫_n^{n+1} g_s = g_s(n) − g_s(n+1)`. -/
 theorem gR_rec {s : Cx} {S : Nat} (hS : R.Le (norm s) (R.ofQ (mq S))) (n : Nat) :
@@ -383,7 +384,7 @@ theorem sq_inv_le {n m : Nat} (h : n ≤ m) :
   R.le_trans (R.le_of_eqv (R.eqv_symm (inv_sq_rpow m))) (R.ofQ_le (Q.le_trans
     (Q.mul_le_mul_left' (invSucc_nonneg _) (invSucc_le_one _)) (Q.le_trans (Q.le_of_eqv (by
       unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring)) (invSucc_anti h))))
+        show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))) (invSucc_anti h))))
 
 /-- `‖g_s(m)‖ ≤ 2 (S+2)! (m+1)^{−2}`. -/
 theorem gu_right_bd {S : Nat} {s : Cx} (hS : R.Le (norm s) (R.ofQ (mq S))) (m : Nat) :
@@ -395,7 +396,7 @@ theorem gu_right_bd {S : Nat} {s : Cx} (hS : R.Le (norm s) (R.ofQ (mq S))) (m : 
       (e1 := .add (.const (mq S)) (.neg (.const (mq (S + 2))))) (e2 := .neg (.const (mq 2)))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den]
-        push_cast; ring))
+        first | iring | (push_cast; iring)))
   have he : R.Le ((s.re + -R.ofQ (mq (S + 2))) * R.ofQ (mq m)) (-(R.ofQ (mq 2) * R.lnat m)) :=
     R.le_trans (R.mul_le_mul_nonneg hσ hu) (R.le_trans (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.neg (.const (mq 2))) (.const (mq m)))
@@ -408,7 +409,7 @@ theorem gu_right_bd {S : Nat} {s : Cx} (hS : R.Le (norm s) (R.ofQ (mq S))) (m : 
     (e1 := .mul (.const (mq 2)) (.mul (.const (mq (fact (S + 2)))) (.var 0)))
     (e2 := .mul (.const (mq (2 * fact (S + 2)))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; generalize fact (S + 2) = F; unfold Q.Eqv
-      simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- `‖g_s(−m)‖ ≤ 12 (j+1)² (m+1)^{−2}` on `Re s ≥ 1/(j+1)`. -/
 theorem gu_left_bd {j : Nat} {s : Cx} (hs : ZStrip j s) (m : Nat) :
@@ -433,7 +434,7 @@ theorem gu_left_bd {j : Nat} {s : Cx} (hs : ZStrip j s) (m : Nat) :
     (e1 := .mul (.const (mq 2)) (.mul (.const (mq (6 * (j + 1) * (j + 1)))) (.var 0)))
     (e2 := .mul (.const (mq (12 * (j + 1) * (j + 1)))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv
-      simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-! ## `Γ(s+1) = s Γ(s)` -/
 
@@ -486,7 +487,7 @@ theorem Gam_succ {j S S' : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (
       12 * (j + 1) * (j + 1) : Nat) : Int) * invSucc n))) fun v => by
       simp only [RE.ev]; generalize fact (S + 2) = F; unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_add]; push_cast; ring
+        show (0 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_add]; first | iring | (push_cast; iring)
 
 /-! ## `Γ(1) = 1` -/
 
@@ -598,7 +599,7 @@ theorem Gam_one {j S : Nat} (hs : ZStrip j (ofR (R.ofQ 1)))
       simp only [RE.ev]; rw [show fact (0 + 2) = 2 from rfl]; generalize eB 1 = E
       unfold Q.Eqv mq ofInt invSucc
       simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_add]; push_cast; ring
+        show (0 : Q).den = 1 from rfl, Int.natCast_mul, Int.natCast_add]; first | iring | (push_cast; iring)
 
 end Cx
 

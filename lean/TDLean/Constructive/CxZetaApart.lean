@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRectCIF
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -52,13 +53,13 @@ theorem div_out1 {Y : R} {c : Q} {A K : Nat} (h : R.Le (R.ofQ c) (R.ofQ (mq (A +
     (e2 := .mul (.const (invSucc K * mq (A + 1))) (.const (invSucc A)))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring))
+        Int.natCast_mul]; first | iring | (push_cast; iring)))
     (R.le_trans (R.mul_le_mul_nonneg (R.le_trans (R.ofQ_le hc) h)
       (R.ofQ_le (invSucc_nonneg _))) (R.le_of_eqv (RE.eqv [Y]
         (e1 := .mul (.mul (.const (mq (A + 1))) (.var 0)) (.const (invSucc A)))
         (e2 := .var 0) fun v => by
           simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq,
-            ofInt, invSucc, Int.natCast_mul]; push_cast; ring)))
+            ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 theorem back1_alg (b : Cx) : Eqv (ofR (R.ofQ 1)) (b + -(b + -ofR (R.ofQ 1))) :=
   ⟨RE.eqv [b.re] (e1 := .const 1) (e2 := .add (.var 0) (.neg (.add (.var 0) (.neg (.const 1)))))
@@ -66,7 +67,7 @@ theorem back1_alg (b : Cx) : Eqv (ofR (R.ofQ 1)) (b + -(b + -ofR (R.ofQ 1))) :=
    RE.eqv [b.im] (e1 := .const 0) (e2 := .add (.var 0) (.neg (.add (.var 0) (.neg (.const 0)))))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring⟩
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-- **`‖ζ(s)‖ ≥ 1/(2·3^{P+1} + 2)`** on `Re s ≥ 1 + 1/(j+1)`. -/
 theorem zeta_lower_euler {j : Nat} {s : Cx} (hs : ZHalf j s) :
@@ -88,7 +89,7 @@ theorem zeta_lower_euler {j : Nat} {s : Cx} (hs : ZHalf j s) :
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+          show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))) ?_
     refine R.le_trans (R.add_le_add h1 (R.le_refl _)) (R.le_of_eqv ?_)
     exact RE.eqv [Y] (e1 := .add (.add (.var 0) (.mul (.const (mq (2 * (j + 1))))
       (.const (invSucc (4 * j + 3))))) (.neg (.mul (.const (mq (2 * (j + 1))))
@@ -96,7 +97,7 @@ theorem zeta_lower_euler {j : Nat} {s : Cx} (hs : ZHalf j s) :
   have h3 := R.le_trans h2 (R.le_trans (norm_mul_le_of (R.le_trans hE (R.ofQ_le (ofInt_le
     (Int.ofNat_le.2 (Nat.le_succ (3 ^ (zP j + 1)))))))) (R.le_refl _))
   refine div_out1 h3 (Q.le_of_eqv ?_)
-  unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- The rate of `1 + (s−1)η` on `Re s ≥ 1 + 1/(j+1)`. -/
 abbrev dK (j : Nat) : Nat := 2 * (j + 1) * (zKe j + 1)
@@ -163,7 +164,7 @@ theorem wrect_half {T X : Nat} {s : Cx} (h : WRect T X s) : R.Le (R.ofQ (invSucc
 theorem invSucc_den_le {q : Q} (h : 1 ≤ q.num) : Q.Le (invSucc q.den) q := by
   have h2 := Int.mul_le_mul_of_nonneg_right h (Int.natCast_nonneg (q.den + 1))
   unfold Q.Le; simp only [invSucc]; push_cast at h2 ⊢
-  ring_nf at h2 ⊢
+  iring_nf at h2 ⊢
   have := den_pos_int q
   omega
 
@@ -189,7 +190,7 @@ theorem wden_apart (T X : Nat) (s : Cx) (h : WRect T X s) :
       R.abs_le_of_both (R.le_trans (R.le_of_lt h2) (R.ofQ_le (invSucc_den_le hnum)))
         (R.le_trans (R.neg_le_neg h.1.1) (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (-nδ T)))
           (e2 := .const (nδ T)) fun v => by
-            simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)))
+            simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))
     have a := nden_apart T s ⟨hσ, h.2⟩
     exact R.le_trans (R.ofQ_le (invSucc_anti (Nat.le_add_right _ _))) (R.le_of_le_of_eqv a
       (norm_respects (add_respects (eqv_refl _) (mul_respects (eqv_refl _)

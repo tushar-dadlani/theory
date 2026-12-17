@@ -10,6 +10,7 @@
 import TDLean.Constructive.CxEtaHolo
 import TDLean.Constructive.CxMertensG
 import TDLean.Constructive.CxZFReg
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -26,7 +27,7 @@ theorem q_mcov (j : Nat) :
   have a2 := Int.mul_nonneg a1 a1
   have a3 := Int.mul_nonneg a2 a1
   have a4 := Int.mul_nonneg a3 a1
-  ring_nf at a2 a3 a4 ⊢; omega
+  iring_nf at a2 a3 a4 ⊢; omega
 
 theorem q_mcov2 (j : Nat) :
     Q.Le ((mq 4 * rho (16 * j + 15) + invSucc (32 * (16 * j + 15) + 31)) +
@@ -37,7 +38,7 @@ theorem q_mcov2 (j : Nat) :
   have a2 := Int.mul_nonneg a1 a1
   have a3 := Int.mul_nonneg a2 a1
   have a4 := Int.mul_nonneg a3 a1
-  ring_nf at a2 a3 a4 ⊢; omega
+  iring_nf at a2 a3 a4 ⊢; omega
 
 /-- **The cover of `MDom`.** -/
 theorem mcover {σ0 : R} (h0 : R.Le (R.ofQ 0) σ0) {j S : Nat} {s : Cx} (hs : MDom σ0 j j S s) :
@@ -60,9 +61,9 @@ theorem mcover {σ0 : R} (h0 : R.Le (R.ofQ 0) σ0) {j S : Nat} {s : Cx} (hs : MD
       R.ofQ_le_reflect (R.le_trans hs0 (hi_of_absQ ea))
     refine R.le_trans (R.ofQ_le ?_) (lo_of_absQ hb.1)
     refine Q.le_trans (Q.le_of_eqv (show Q.Eqv (invSucc j) ((invSucc j + invSucc (2 * j + 1)) + -invSucc (2 * j + 1))
-      by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring)) ?_
+      by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring)) ?_
     refine Q.le_trans (Q.add_le_add hx (Q.neg_le_neg' (q_mcov j))) (Q.le_of_eqv ?_)
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
   · -- `‖z‖ ≤ S + 1`
     show R.Le (R.abs z.re + R.abs z.im) _
     refine R.le_trans (R.add_le_add (tri3' z.re s.re cx) (tri3' z.im s.im cy)) ?_

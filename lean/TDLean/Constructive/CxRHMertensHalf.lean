@@ -13,6 +13,7 @@
 import TDLean.Constructive.CxMuPS
 import TDLean.Constructive.CxZetaEps
 import TDLean.Constructive.CxRHMertens
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -41,7 +42,7 @@ theorem small3_eqv (σ0 : Q) (M : Nat) :
     Q.Eqv (σ1 (sLo (sLo3 σ0 M M) M M) M + (invSucc M + invSucc M)) (σ0 + q4505 * invSucc M) := by
   unfold σ1 sLo3 sLo thS mq ofInt rho invSucc
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, show q4505.num = 4505 from rfl,
-    show q4505.den = 256 from rfl]; push_cast; ring
+    show q4505.den = 256 from rfl]; push_cast; iring
 
 theorem q_d18 (d : Q) (h : 0 < d.num) : Q.Le (q4505 * invSucc (18 * d.den)) d := by
   unfold Q.Le invSucc; simp only [mul_num, mul_den, show q4505.num = 4505 from rfl,
@@ -49,7 +50,7 @@ theorem q_d18 (d : Q) (h : 0 < d.num) : Q.Le (q4505 * invSucc (18 * d.den)) d :=
   have hd := d.den_pos
   have h1 := Int.mul_le_mul_of_nonneg_right (show (1 : Int) ≤ d.num by omega)
     (show (0 : Int) ≤ 256 * (18 * (d.den : Int) + 1) by omega)
-  ring_nf; ring_nf at h1; omega
+  iring_nf; iring_nf at h1; omega
 
 theorem sLo3_ge (σ0 : Q) (M : Nat) : Q.Le σ0 (sLo3 σ0 M M) :=
   Q.le_trans (Q.le_trans (le_add_of_nonneg_right (invSucc_nonneg _)) (Q.le_trans (le_add_of_nonneg_right (w4_nonneg _))
@@ -100,7 +101,7 @@ theorem zfh_mertens {σ0 θ : Q} (hz : ZeroFreeHalfPlaneU (R.ofQ σ0)) (hhalf : 
       show (1 : Q).den = 1 from rfl]; push_cast
     have hM' : ((18 : Nat) : Int) ≤ (M : Int) := Int.ofNat_le.mpr hM18
     have h2 := Int.mul_le_mul_of_nonneg_right hM' (Int.natCast_nonneg M)
-    push_cast at hM' h2; ring_nf; ring_nf at h2; omega
+    push_cast at hM' h2; iring_nf; iring_nf at h2; omega
   -- `1/ζ ≪ T^ε` and the cover at the shifted edge
   obtain ⟨Cε, hε⟩ := zeta_eps hz (j := 1) hj h0 h1 hm (3 * M + 2)
   obtain ⟨K0, hK0⟩ := zeta_cover (zfhpU_mono hz hσ') (j := 1) hj' h0' hs1 hm
@@ -135,10 +136,10 @@ theorem rhU_zfhpU (h : RiemannHypothesisU) : ZeroFreeHalfPlaneU (R.ofQ (invSucc 
 theorem rh_mertensHalf (h : RiemannHypothesisU) : MertensHalf := fun m => by
   have hz := rhU_zfhpU h
   have hθ : Q.Lt (invSucc 1) (invSucc 1 + invSucc (m + 2)) := by
-    unfold Q.Lt invSucc; simp only [add_num, add_den]; push_cast; ring_nf; omega
+    unfold Q.Lt invSucc; simp only [add_num, add_den]; push_cast; iring_nf; omega
   have hθ1 : Q.Lt (invSucc 1 + invSucc (m + 2)) 1 := by
     unfold Q.Lt invSucc; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+      show (1 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
   obtain ⟨C, hC⟩ := zfh_mertens hz (Q.le_refl _) hθ hθ1
   exact ⟨C, mb_mono hC (Q.add_le_add (Q.le_refl _) (invSucc_anti (by omega)))⟩
 

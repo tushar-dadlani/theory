@@ -19,6 +19,7 @@ import TDLean.Constructive.CxPolyApprox
 import TDLean.Constructive.CxLogHolo
 import TDLean.Constructive.CxRescale
 import TDLean.Constructive.CxJgPos1
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -51,7 +52,7 @@ theorem dbm_jb_eq (n : Nat) :
       (.var 0)) fun v => by
         simp only [RE.ev]; generalize tm (mq 1) n * invSucc 7 * liPq (mq 4) n = a
         generalize mq (8 * fact n) * liPq (invSucc 3) n = b; generalize v 0 = x
-        unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring)
+        unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring)
     (R.eqv_trans (R.mul_respects (R.ofQ_eqv (dbm_inv_q n)) (R.eqv_refl _))
       (RE.eqv [jb n] (e1 := .mul (.const 1) (.var 0)) (e2 := .var 0) fun v => by qrc))
 
@@ -78,7 +79,7 @@ theorem dbm_lead_pos (N : Nat) : ∃ e, R.Le (R.ofQ (invSucc e)) (hdA (N + 1)) :
   have h1 : R.Le (R.ofQ (c * r * invSucc e)) (R.ofQ c * (R.ofQ r * jgam (N + 1))) := by
     refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (c * r * invSucc e))
       (e2 := .mul (.const c) (.mul (.const r) (.const (invSucc e)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring)) ?_
+        simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring)) ?_
     exact R.mul_le_mul_left' (R.ofQ_le hc0) (R.mul_le_mul_left' (R.ofQ_le hr0) he)
   refine R.le_trans h1 (R.le_of_eqv ?_)
   show R.Eqv (R.ofQ c * (R.ofQ r * jgam (N + 1))) (R.ofQ (liPq (invSucc 15) (N + 1) * invSucc 7) * jb (N + 1))
@@ -259,7 +260,7 @@ theorem dbt_term {V U m : Nat} (hU : U * U ≤ 2 * (4 * 4 * V * (m + 1))) {y : C
         (.var 0)) fun v => by
           simp only [RE.ev]; generalize liPq (invSucc 15) m * invSucc 7 = a
           generalize mq ((2 * (4 * 4 * V * (m + 1))) ^ m) = b; generalize v 0 = x
-          unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring) ?_
+          unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring) ?_
     refine R.eqv_trans (R.mul_respects (R.ofQ_eqv (dbd_q16 _ _)) (R.eqv_refl _)) ?_
     refine RE.eqv [R.abs (jb m)]
       (e1 := .mul (.const (invSucc 7 * (mq ((4 * V * (m + 1)) ^ m) * liPq (invSucc 1) m))) (.var 0))
@@ -267,7 +268,7 @@ theorem dbt_term {V U m : Nat} (hU : U * U ≤ 2 * (4 * 4 * V * (m + 1))) {y : C
         (.var 0))) fun v => by
           simp only [RE.ev]; generalize mq ((4 * V * (m + 1)) ^ m) = a
           generalize liPq (invSucc 1) m = b; generalize v 0 = x
-          unfold Q.Eqv invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+          unfold Q.Eqv invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; iring
   have hq1 : Q.Le 0 (invSucc 7 * liPq (invSucc 1) m) :=
     Q.mul_nonneg (invSucc_nonneg 7) (ls_pq_nonneg (invSucc_nonneg 1) m)
   have hs' : R.Le (R.ofQ (mq ((4 * V * (m + 1)) ^ m)) * R.abs (jb m)) (R.ofQ (mq (dbmC (4 * V) (cxM jq + 7)))) := hs
@@ -279,10 +280,10 @@ theorem dbt_term {V U m : Nat} (hU : U * U ≤ 2 * (4 * 4 * V * (m + 1))) {y : C
   have main := Q.mul_le_mul_left' hlk (by decide : Q.Le (invSucc 7) 1)
   have e1 : Q.Eqv (invSucc 7 * liPq (invSucc 1) m * mq K) (liPq (invSucc 1) m * mq K * invSucc 7) := by
     generalize liPq (invSucc 1) m = l; generalize mq K = K
-    unfold Q.Eqv; simp only [mul_num, mul_den]; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den]; iring
   have e2 : Q.Eqv (liPq (invSucc 1) m * mq K * 1) (mq K * liPq (invSucc 1) m) := by
     generalize liPq (invSucc 1) m = l; generalize mq K = K
-    unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
   exact Q.le_trans (Q.le_of_eqv e1) (Q.le_trans main (Q.le_of_eqv e2))
 
 /-- Partial sums from `N` on, for terms dominated by `C·2^{−n}` beyond `N`. -/
@@ -307,7 +308,7 @@ theorem dbt_aux {K N k : Nat} {P0 H P : Cx} {X : Q}
   generalize mq K * liPq (invSucc 1) N = a
   exact RE.eqv [] (e1 := .add (.const a) (.const (invSucc k + invSucc k)))
     (e2 := .add (.const a) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- **The tail of `H_0` with a fixed constant**: for `‖z‖ ≤ U` and `U² ≤ 32·V·(N+1)`,
   `‖dbzP N z − H_0(z)‖ ≤ dbmC (4V) c₀·2^{−N}`. -/

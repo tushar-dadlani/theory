@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxThetaEval
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 

@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZFDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -147,7 +148,7 @@ theorem e1_x1 (T j : Nat) : Q.Lt (1 + -(invSucc 1 * zdT T)) (1 + -invSucc (pE1 T
   have h3 : 0 ≤ e * y := Int.mul_nonneg (by omega) hj
   have h4 : e * e * 1 ≤ e * e * n := Int.mul_le_mul_of_nonneg_left hn (Int.mul_nonneg (by omega) (by omega))
   have h5 : 0 ≤ e * y * n := Int.mul_nonneg h3 (by omega)
-  ring_nf; ring_nf at h1 h2 h3 h4 h5; omega
+  iring_nf; iring_nf at h1 h2 h3 h4 h5; omega
 
 theorem e1_x2 (T j : Nat) : Q.Lt (1 + invSucc (pE1 T j)) (cj j) := by
   unfold pE1 cj
@@ -160,21 +161,21 @@ theorem e1_x2 (T j : Nat) : Q.Lt (1 + invSucc (pE1 T j)) (cj j) := by
   generalize (j : Int) = y at *
   have h2 : 0 ≤ x * y := Int.mul_nonneg ha hj
   have h3 : 0 ≤ y * y := Int.mul_nonneg hj hj
-  ring_nf; ring_nf at h2 h3; omega
+  iring_nf; iring_nf at h2 h3; omega
 
 theorem qneg_lt_inv (a b : Nat) (ha : 2 ≤ a) : Q.Lt (-mq a) (0 + -invSucc b) := by
   unfold Q.Lt invSucc mq ofInt; simp only [add_num, add_den, neg_num, neg_den,
     show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast
   have h : (0 : Int) ≤ a * b := Int.mul_nonneg (Int.natCast_nonneg a) (Int.natCast_nonneg b)
   have h' : (0 : Int) ≤ b * a := Int.mul_nonneg (Int.natCast_nonneg b) (Int.natCast_nonneg a)
-  ring_nf; omega
+  iring_nf; omega
 
 theorem qinv_lt_pos (a b : Nat) (ha : 2 ≤ a) : Q.Lt (0 + invSucc b) (mq a) := by
   unfold Q.Lt invSucc mq ofInt; simp only [add_num, add_den,
     show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast
   have h : (0 : Int) ≤ a * b := Int.mul_nonneg (Int.natCast_nonneg a) (Int.natCast_nonneg b)
   have h' : (0 : Int) ≤ b * a := Int.mul_nonneg (Int.natCast_nonneg b) (Int.natCast_nonneg a)
-  ring_nf; omega
+  iring_nf; omega
 
 theorem e1_y1 (T j : Nat) : Q.Lt (-mq (T + 2)) (0 + -invSucc (pE1 T j)) := qneg_lt_inv _ _ (by omega)
 

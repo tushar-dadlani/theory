@@ -20,6 +20,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPhaseCert
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -222,7 +223,7 @@ theorem exp_sq2 : ∀ k (y : R), R.Eqv (R.exp (R.ofQ (mq (2 ^ k)) * y)) (R.sq2 k
 
 /-- `x = 16 · (x/16)`. -/
 theorem q_div16 (x : Q) : Q.Eqv x (mq 16 * (x * invSucc 15)) := by
-  unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, mq, ofInt, Int.natCast_mul]; push_cast; iring
 
 /-- Data: `M`, a bracket `[l₁, l₂]` of `log((M+1)²)`, the claimed bracket `[c₁, c₂]` of `C`. -/
 structure StirD where
@@ -261,7 +262,7 @@ theorem gpt_logarg (M : Nat) :
   exact RE.eqv [] (e1 := .add (.mul (.const (mq (M + 1))) (.const (mq (M + 1)))) (.mul (.const 0) (.const 0)))
     (e2 := .const (mq ((M + 1) * (M + 1)))) fun _ => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem half_le_mq_succ' (M : Nat) : Q.Le qhalf (mq (M + 1)) := by
   unfold Q.Le qhalf mq ofInt; simp only; omega

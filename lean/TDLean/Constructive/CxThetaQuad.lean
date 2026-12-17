@@ -8,6 +8,7 @@
 -/
 import TDLean.Constructive.CxMidpoint
 import TDLean.Constructive.CxExpRemK
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -31,7 +32,7 @@ theorem exp_rem1 (w : Cx) :
   exact RE.eqv [norm w, R.exp (norm w)] (e1 := .mul (.const (tm (mq 1) 2)) (.mul (.mul (.mul (.const 1) (.var 0)) (.var 0)) (.var 1)))
     (e2 := .mul (.const (invSucc 1)) (.mul (.mul (.var 0) (.var 0)) (.var 1))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv tm tm tm mq ofInt invSucc
-      simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- `|e^w − 1| ≤ |w| e^{|w|}`. -/
 theorem exp_rem0 (w : Cx) : R.Le (norm (exp w + -ofR (R.ofQ 1))) (norm w * R.exp (norm w)) := by
@@ -43,7 +44,7 @@ theorem exp_rem0 (w : Cx) : R.Le (norm (exp w + -ofR (R.ofQ 1))) (norm w * R.exp
   exact RE.eqv [norm w, R.exp (norm w)] (e1 := .mul (.const (tm (mq 1) 1)) (.mul (.mul (.const 1) (.var 0)) (.var 1)))
     (e2 := .mul (.var 0) (.var 1)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv tm tm mq ofInt invSucc
-      simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+      simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- Real form: `|e^h − 1 − h| ≤ h² e^{|h|}/2`. -/
 theorem rexp_rem1 (h : R) : R.Le (R.abs (R.exp h + -(R.ofQ 1 + h))) (R.ofQ (invSucc 1) * (R.abs h * R.abs h * R.exp (R.abs h))) := by
@@ -177,7 +178,7 @@ theorem quad_rem {v : Cx} {C : R} (hC : R.Le (R.ofQ 0) C) {x m : R} {δ Nv Ce Fm
     refine R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add h1 (R.le_of_eqv_of_le (norm_neg _) h2))
       (R.le_of_eqv ?_))
     exact RE.eqv [] (e1 := .add (.const (Nv * δ)) (.const (Ce * (δ * eδ)))) (e2 := .const ((Nv + Ce * eδ) * δ))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
   -- `|e^Δ − 1 − Δ| ≤ (Aδ)² eA / 2`
   have hB1 : R.Le (norm (exp (v * ofR (x + -m) + -(ofR (C * R.exp m) * (ofR (R.exp (x + -m)) + -ofR (R.ofQ 1)))) +
       -(ofR (R.ofQ 1) + (v * ofR (x + -m) + -(ofR (C * R.exp m) * (ofR (R.exp (x + -m)) + -ofR (R.ofQ 1)))))))
@@ -212,7 +213,7 @@ theorem quad_rem {v : Cx} {C : R} (hC : R.Le (R.ofQ 0) C) {x m : R} {δ Nv Ce Fm
     (e2 := .const (Fm * (δ * δ) * ((Nv + Ce * eδ) * (Nv + Ce * eδ) * eA * invSucc 1 + Ce * eδ * invSucc 1)))
     fun v => by
       simp only [RE.ev]; generalize Nv + Ce * eδ = A; unfold Q.Eqv invSucc
-      simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 end Cx
 

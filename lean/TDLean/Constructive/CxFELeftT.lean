@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxFELeftBd
 import TDLean.Constructive.CxZetaLow
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -64,7 +65,7 @@ theorem EwT {T : Nat} (hT : 8 ≤ T) {p : Cx} (h1 : R.Le (R.ofQ xLq) p.re) (h2 :
   · refine R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hp (R.le_of_eqv_of_le (norm_ofR _)
       (R.le_of_eqv (R.abs_of_nonneg (R.ofQ_le (ofInt_nonneg 3)))))) (R.le_trans (R.le_of_eqv (RE.eqv []
         (e1 := .add (.const (mq (T + 4))) (.const (mq 3))) (e2 := .const (mq (T + 7))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))
+          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))
         (R.ofQ_le (show Q.Le (mq (T + 7)) (mq (T + 8)) by unfold Q.Le mq ofInt; push_cast; omega))))
   · -- `|p(p+1)(p+2)| ≥ 1`
     have hi : ∀ c : Q, R.Le (R.ofQ 1) (normSq (p + ofR (R.ofQ c))) := fun c => by
@@ -87,7 +88,7 @@ theorem EwT {T : Nat} (hT : 8 ≤ T) {p : Cx} (h1 : R.Le (R.ofQ xLq) p.re) (h2 :
       (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .add (.add (.const (mq (T + 4))) (.const (mq (T + 4)))) (.const 1))
         (e2 := .const (mq (2 * T + 9))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring))
+            show (1 : Q).den = 1 from rfl]; push_cast; iring))
         (R.ofQ_le (show Q.Le (mq (2 * T + 9)) (mq (2 * T + 12)) by unfold Q.Le mq ofInt; push_cast; omega)))
   · refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (invSucc 0)) (.const 1))
       (e2 := .add (.const 1) (.const 1)) fun v => by simp only [RE.ev]; unfold Q.Eqv invSucc; decide))

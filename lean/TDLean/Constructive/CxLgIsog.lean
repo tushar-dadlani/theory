@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLgHs2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -79,7 +80,7 @@ theorem isog_absorb (y : R) (v1 v2 : Int) :
       obtain ⟨k4, hk4⟩ := g2
       rw [emz_iff]
       exact ⟨2 * ((q + 1 : Nat) : Int) * (k1 - k2 + k3 - k4) + b1,
-        by linear_combination hk1 - hk2 + hk3 - hk4⟩
+        by ilinear_combination hk1 - hk2 + hk3 - hk4⟩
     exact dvI_pos hd _
   · have z : Eqv (FvI P R1 R2 y v1 v2) (ofR (R.ofQ 0)) :=
       eqv_trans (mul_respects (ifc_neg h) (eqv_refl _)) (zero_mul_eqv _)
@@ -97,10 +98,10 @@ theorem isog_iff (x1 x2 : Int) :
   unfold cGc
   rw [emod_eq_iff_dvd, emod_eq_iff_dvd, emz_iff, emz_iff]
   have d1 : ((P : Int) + 1) ∣ (1 * x1 + 1 * x2 - R1) - ((x1 - b1) + (x2 - b2)) := by
-    have e : (1 * x1 + 1 * x2 - R1) - ((x1 - b1) + (x2 - b2)) = -((R1 : Int) - ((b1 : Int) + b2)) := by ring
+    have e : (1 * x1 + 1 * x2 - R1) - ((x1 - b1) + (x2 - b2)) = -((R1 : Int) - ((b1 : Int) + b2)) := by iring
     rw [e]; exact Int.dvd_neg.2 g1
   have d2 : ((P : Int) + 1) ∣ (1 * x2 - 1 * x1 - R2) - ((x2 - b2) - (x1 - b1)) := by
-    have e : (1 * x2 - 1 * x1 - R2) - ((x2 - b2) - (x1 - b1)) = -((R2 : Int) - ((b2 : Int) - b1)) := by ring
+    have e : (1 * x2 - 1 * x1 - R2) - ((x2 - b2) - (x1 - b1)) = -((R2 : Int) - ((b2 : Int) - b1)) := by iring
     rw [e]; exact Int.dvd_neg.2 g2
   rw [dvd_iff_of_dvd_sub d1, dvd_iff_of_dvd_sub d2]
 
@@ -193,7 +194,7 @@ end TDLean.Constructive
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.isog_absorb
 
-/-- info: 'TDLean.Constructive.Cx.isog_iff' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.isog_iff' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.isog_iff
 

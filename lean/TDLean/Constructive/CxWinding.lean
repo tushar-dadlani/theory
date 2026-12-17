@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxRectCauchy
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -59,7 +60,7 @@ theorem kern_mul {px py : Q} {m : Nat} {z : Cx}
     (e2 := .const 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-- **`kern = 1/(z − p)`** where `m²|z − p|² ≥ 1`. -/
 theorem kern_eq_inv {px py : Q} {m : Nat} {z : Cx}
@@ -71,7 +72,7 @@ theorem kern_eq_inv {px py : Q} {m : Nat} {z : Cx}
 
 theorem me_one (E : Nat) : Q.Eqv (mq (E + 1) * invSucc E) 1 := by
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-- `m²(u² + ε²) = 1 + (mu)²` for `ε m = 1`. -/
 theorem dsq_h (E : Nat) (c y : Q) (hy : Q.Eqv (y + -c) (invSucc E) ∨ Q.Eqv (y + -c) (-invSucc E))
@@ -89,7 +90,7 @@ theorem dsq_h (E : Nat) (c y : Q) (hy : Q.Eqv (y + -c) (invSucc E) ∨ Q.Eqv (y 
         (.mul (.const (mq (E + 1))) (.var 0)))) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [add_num, add_den, mul_num,
           mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
   · refine R.eqv_trans (R.mul_respects (R.eqv_refl _) (R.add_respects (R.eqv_refl _)
       (R.mul_respects (R.eqv_trans e (R.ofQ_eqv hy)) (R.eqv_trans e (R.ofQ_eqv hy))))) ?_
     exact RE.eqv [u] (e1 := .mul (.const (mq ((E + 1) * (E + 1)))) (.add (.mul (.var 0) (.var 0))
@@ -98,15 +99,15 @@ theorem dsq_h (E : Nat) (c y : Q) (hy : Q.Eqv (y + -c) (invSucc E) ∨ Q.Eqv (y 
         (.mul (.const (mq (E + 1))) (.var 0)))) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [add_num, add_den, mul_num,
           mul_den, neg_num, neg_den, mq, ofInt, invSucc, Int.natCast_mul,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 theorem lo_eq (c : Q) (E : Nat) : Q.Eqv ((c + -invSucc E) + -c) (-invSucc E) := by
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem hi_eq (c : Q) (E : Nat) : Q.Eqv ((c + invSucc E) + -c) (invSucc E) := by
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- `wK` on the horizontal sides is `m² · atanF(m(t − p_x))`. -/
 theorem wK_h (px py : Q) (E : Nat) (t : R) {y : Q}
@@ -151,7 +152,7 @@ theorem side_h (px py : Q) (E : Nat) (t : R) :
       (e2 := .const 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring
+          show (0 : Q).den = 1 from rfl]; iring
   · change R.Eqv (-((R.ofQ (py + -invSucc E) + -R.ofQ py) *
       wK px py (E + 1) ⟨t, R.ofQ (py + -invSucc E)⟩) +
       - -((R.ofQ (py + invSucc E) + -R.ofQ py) * wK px py (E + 1) ⟨t, R.ofQ (py + invSucc E)⟩)) _
@@ -163,7 +164,7 @@ theorem side_h (px py : Q) (E : Nat) (t : R) :
         (.var 0))))))
       (e2 := .mul (.const (mq (2 * (E + 1)))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [add_num, add_den, neg_num,
-          neg_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+          neg_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- **Right − left**: `kern(ε + it)·i − kern(−ε + it)·i = 2i m · atanF(m(t − p_y))`. -/
 theorem side_v (px py : Q) (E : Nat) (t : R) :
@@ -200,7 +201,7 @@ theorem side_v (px py : Q) (E : Nat) (t : R) :
       (e2 := .const 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
   · change R.Eqv (((R.ofQ (px + invSucc E) + -R.ofQ px) * wK px py (E + 1) ⟨R.ofQ (px + invSucc
     E), t⟩) *
       R.ofQ 1 + -((t + -R.ofQ py) * wK px py (E + 1) ⟨R.ofQ (px + invSucc E), t⟩) * R.ofQ 0 +
@@ -221,7 +222,7 @@ theorem side_v (px py : Q) (E : Nat) (t : R) :
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
           show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-! ## The `arctan` integral -/
 
@@ -237,14 +238,14 @@ theorem hasDerivRM_im {f f' : R → R} {M : Nat} {ω : Nat → Nat} (h : R.HasDe
       (.neg (.mul (.var 1) (.const 0)))))) (e2 := .const 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring))
+          show (0 : Q).den = 1 from rfl]; iring))
     (R.abs_of_nonneg (R.le_refl _))) (R.abs_respects (RE.eqv [f (x + hx'), f x, f' x, hx']
       (e1 := .add (.add (.var 0) (.neg (.var 1))) (.neg (.add (.mul (.const 0) (.const 0))
         (.mul (.var 2) (.var 3)))))
       (e2 := .add (.add (.var 0) (.neg (.var 1))) (.neg (.mul (.var 2) (.var 3)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring))) ?_
+          show (0 : Q).den = 1 from rfl]; iring))) ?_
   exact RE.eqv [R.abs (f (x + hx') + -f x + -(f' x * hx'))] (e1 := .add (.const 0) (.var 0))
     (e2 := .var 0) fun v => by qr2
 
@@ -346,21 +347,21 @@ theorem arc_int (E : Nat) {c : Q} {C M : Nat} (hc : Q.Le (Q.abs c) (mq C)) (hM :
   refine eqv_trans f ⟨?_, ?_⟩
   · exact RE.eqv [] (e1 := .add (.const 0) (.neg (.const 0))) (e2 := .const 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+        Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
   · have e1 : R.Eqv (R.arctan (R.ofQ (mq (E + 1)) * (R.ofQ (c + invSucc E) + -R.ofQ c)))
         (R.arctan (R.ofQ 1)) := R.arctan_respects (RE.eqv []
           (e1 := .mul (.const (mq (E + 1))) (.add (.const (c + invSucc E)) (.neg (.const c))))
           (e2 := .const 1) fun v => by
             simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
               mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul,
-              show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)
+              show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
     have e2 : R.Eqv (R.arctan (R.ofQ (mq (E + 1)) * (R.ofQ (c + -invSucc E) + -R.ofQ c)))
         (-R.arctan (R.ofQ 1)) := R.eqv_trans (R.arctan_respects (RE.eqv []
           (e1 := .mul (.const (mq (E + 1))) (.add (.const (c + -invSucc E)) (.neg (.const c))))
           (e2 := .neg (.const 1)) fun v => by
             simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
               mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul,
-              show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+              show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
           (R.arctan_neg (Nat.le_refl 1) (R.le_of_eqv (RE.eqv [] (e1 := .abs (.const 1))
             (e2 := .const (mq 1)) fun v => by simp only [RE.ev]; unfold Q.Eqv; decide)))
     change R.Eqv (R.ofQ (mq 2) * R.arctan (R.ofQ (mq (E + 1)) * (R.ofQ (c + invSucc E) +
@@ -502,7 +503,7 @@ theorem Q.sq_lt (c : Q) (E : Nat) : Q.Lt (c + -invSucc E) (c + invSucc E) := by
   have h2 := Int.mul_lt_mul_of_pos_right h hd
   unfold Q.Lt; simp only [add_num, add_den, neg_num, neg_den, invSucc, Int.natCast_mul]
   push_cast
-  ring_nf at h2 ⊢
+  iring_nf at h2 ⊢
   exact h2
 
 /-- **The square** of half-width `1/(E+1)` around `p`. -/
@@ -514,13 +515,13 @@ theorem abs_le_half_width {x : R} {c e : Q} (h1 : R.Le (R.ofQ (c + -e)) x)
   R.abs_le_of_both (R.le_trans (R.add_le_add h2 (R.le_refl _)) (R.le_of_eqv (RE.eqv []
     (e1 := .add (.const (c + e)) (.neg (.const c))) (e2 := .const e) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul]; ring)))
+        Int.natCast_mul]; iring)))
     (R.le_trans (R.le_of_eqv (RE.eqv [x] (e1 := .neg (.add (.var 0) (.neg (.const c))))
       (e2 := .add (.const c) (.neg (.var 0))) fun v => by qring)) (R.le_trans (R.add_le_add
         (R.le_refl _) (R.neg_le_neg h1)) (R.le_of_eqv (RE.eqv []
           (e1 := .add (.const c) (.neg (.const (c + -e)))) (e2 := .const e) fun v => by
             simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-              Int.natCast_mul]; ring))))
+              Int.natCast_mul]; iring))))
 
 theorem sq_box (px py : Q) (E : Nat) {z : Cx} (hz : (sqR px py E).In z) : PBox px py 1 z :=
   ⟨R.le_trans (abs_le_half_width hz.1.1 hz.1.2) (R.ofQ_le (Q.le_trans (invSucc_le_one _)

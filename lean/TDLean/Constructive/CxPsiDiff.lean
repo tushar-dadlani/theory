@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPNTGrowth
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,7 +37,7 @@ theorem rs_add (f g : Nat → R) : ∀ K, R.Eqv (rs (fun d => f d + g d) K) (rs 
 
 theorem mt_mul {N d : Nat} (h : d ≤ N) : Q.Eqv (mq (N + 1) * mt N d) (mq (N - d)) := by
   unfold mt; rw [if_pos h]
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem psi1_eq (N : Nat) : R.Eqv (psi1 N) (p1 N) := by
   unfold psi1 p1
@@ -141,11 +142,11 @@ theorem down_gen {y a b z0 z1 : R} {H X A0 A1 D : Q} (h : R.Le a (b + R.ofQ H * 
 
 theorem idA (N H : Nat) : Q.Eqv (mq (N + H + 1) * mq (N + H + 1) * invSucc 1)
     (mq (N + 1) * mq (N + 1) * invSucc 1 + mq H * mq (N + 1) + mq H * mq H * invSucc 1) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem idB (B H : Nat) : Q.Eqv (mq (B + H + 1) * mq (B + H + 1) * invSucc 1)
     (mq (B + 1) * mq (B + 1) * invSucc 1 + mq H * mq (B + H + 1) + -(mq H * mq H * invSucc 1)) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; iring
 
 theorem widen_p {a D z0 zm zp : R} (h : R.Le a (D + (z0 + zp))) (hm : R.Le (R.ofQ 0) zm) :
     R.Le a (D + (z0 + (zm + zp))) :=

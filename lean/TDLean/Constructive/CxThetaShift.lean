@@ -23,6 +23,7 @@ import TDLean.Constructive.CxSplitH2
 import TDLean.Constructive.CxEllSpecial
 import TDLean.Constructive.CxDist3
 import TDLean.Constructive.CxWindInt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -99,7 +100,7 @@ theorem ts_y (P : Nat) : R.Eqv (R.exp (-R.lnat P + -R.lnat P)) (R.ofQ (invSucc P
     fun v => by qrell
 
 theorem ts_hy (P : Nat) : R.Le (R.ofQ (invSucc (P * P + 2 * P))) (R.exp (-R.lnat P + -R.lnat P)) :=
-  R.le_of_eqv (R.eqv_trans (R.ofQ_eqv (by unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; ring))
+  R.le_of_eqv (R.eqv_trans (R.ofQ_eqv (by unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; push_cast; iring))
     (R.eqv_symm (ts_y P)))
 
 theorem ts_exp0 (P : Nat) : R.Eqv (R.exp (R.lnat P + -R.lnat P)) (R.ofQ 1) :=
@@ -172,7 +173,7 @@ theorem ts_phase (P : Nat) (z c : Int) :
     unfold Q.Eqv
     simp only [mul_num, mul_den, add_num, add_den, mq, ofInt, invSucc, Int.natCast_mul, Int.natCast_add]
     push_cast
-    linear_combination ((P : Int) + 1) * (c * e1.symm + ((a : Int) + ((P : Int) + 1) * za) * e2.symm)
+    ilinear_combination ((P : Int) + 1) * (c * e1.symm + ((a : Int) + ((P : Int) + 1) * za) * e2.symm)
   refine eqv_symm (eqv_trans (ee_respects hk) (eqv_trans (eqv_symm (ee_add _ _)) ?_))
   exact eqv_trans (mul_respects (eqv_refl _) (ee_int _)) (mul_one_eqv' _)
 
@@ -437,7 +438,7 @@ theorem tsD_lip (x : R) {h : R} (hh : R.Le (R.abs h) (R.ofQ 1)) :
 theorem ts_ofQ (q : Q) : R.Eqv (R.ofQ q) (R.ofQ (ofInt q.num * invSucc (q.den - 1))) := by
   have hd : q.den - 1 + 1 = q.den := Nat.sub_add_cancel q.den_pos
   refine R.ofQ_eqv ?_
-  unfold Q.Eqv; simp only [mul_num, mul_den, ofInt, invSucc]; rw [hd]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, ofInt, invSucc]; rw [hd]; push_cast; iring
 
 /-- At every rational point. -/
 theorem theta_shift_Q (q : Q) : Eqv (tsS (R.ofQ q)) (tsD (R.ofQ q)) :=

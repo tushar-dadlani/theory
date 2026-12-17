@@ -17,6 +17,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEllHInv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -33,7 +34,7 @@ local notation "c1" => ofR (R.ofQ 1)
 local notation "c4" => ofR (R.ofQ 4)
 
 theorem a4_negneg (z : Cx) : Eqv (-(-z)) z :=
-  CE.eqv [z] (e1 := .neg (.neg (.var 0))) (e2 := .var 0) (fun v => by cering) (fun v => by cering)
+  CE.eqv [z] (e1 := .neg (.neg (.var 0))) (e2 := .var 0) (fun v => by ceringE) (fun v => by ceringE)
 
 /-! ## Lattice shifts and the reduction to the box (as in `CxEllApart2`) -/
 
@@ -65,34 +66,34 @@ theorem a4_z_addR (A B : Int) (N : Nat) :
     Eqv (ofR R.pi * apz (A + ((N : Int) + 1)) B N) (ofR R.pi * apz A B N + ofR R.pi) :=
   CE.eqv [ofR R.pi] (e1 := .mul (.var 0) (.add (.const (apq (A + ((N : Int) + 1)) N)) (.mul .ci (.const (apq B N)))))
     (e2 := .add (.mul (.var 0) (.add (.const (apq A N)) (.mul .ci (.const (apq B N))))) (.var 0))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 theorem a4_z_addI (A B : Int) (N : Nat) :
     Eqv (ofR R.pi * apz A (B + ((N : Int) + 1)) N) (ofR R.pi * apz A B N + cI * ofR R.pi) :=
   CE.eqv [ofR R.pi] (e1 := .mul (.var 0) (.add (.const (apq A N)) (.mul .ci (.const (apq (B + ((N : Int) + 1)) N)))))
     (e2 := .add (.mul (.var 0) (.add (.const (apq A N)) (.mul .ci (.const (apq B N))))) (.mul .ci (.var 0)))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 /-- One step `A ↦ A + (N+1)`. -/
 def a4_th1_stR (N : Nat) (B : Int) (k : Nat) (A : Int) (a : Inv4 (ellTh1 (ofR R.pi * apz (A + (k : Int) * ((N : Int) + 1)) B N))) :
     Inv4 (ellTh1 (ofR R.pi * apz (A + ((k + 1 : Nat) : Int) * ((N : Int) + 1)) B N)) :=
-  (a4_th1_addR a).congr (ellTh1_congr (eqv_trans (eqv_symm (a4_z_addR _ B N)) (a4_apz_idx N (by push_cast; ring) rfl)))
+  (a4_th1_addR a).congr (ellTh1_congr (eqv_trans (eqv_symm (a4_z_addR _ B N)) (a4_apz_idx N (by push_cast; iring) rfl)))
 
 def a4_th1_stL (N : Nat) (B : Int) (k : Nat) (A : Int) (a : Inv4 (ellTh1 (ofR R.pi * apz (A - (k : Int) * ((N : Int) + 1)) B N))) :
     Inv4 (ellTh1 (ofR R.pi * apz (A - ((k + 1 : Nat) : Int) * ((N : Int) + 1)) B N)) :=
   a4_th1_subR (a.congr (ellTh1_congr (eqv_trans
     (a4_apz_idx N (show A - (k : Int) * ((N : Int) + 1) = (A - ((k + 1 : Nat) : Int) * ((N : Int) + 1)) + ((N : Int) + 1) by
-      push_cast; ring) rfl) (a4_z_addR _ B N))))
+      push_cast; iring) rfl) (a4_z_addR _ B N))))
 
 def a4_th1_stRI (N : Nat) (A : Int) (k : Nat) (B : Int) (a : Inv4 (ellTh1 (ofR R.pi * apz A (B + (k : Int) * ((N : Int) + 1)) N))) :
     Inv4 (ellTh1 (ofR R.pi * apz A (B + ((k + 1 : Nat) : Int) * ((N : Int) + 1)) N)) :=
-  (a4_th1_addI a).congr (ellTh1_congr (eqv_trans (eqv_symm (a4_z_addI A _ N)) (a4_apz_idx N rfl (by push_cast; ring))))
+  (a4_th1_addI a).congr (ellTh1_congr (eqv_trans (eqv_symm (a4_z_addI A _ N)) (a4_apz_idx N rfl (by push_cast; iring))))
 
 def a4_th1_stLI (N : Nat) (A : Int) (k : Nat) (B : Int) (a : Inv4 (ellTh1 (ofR R.pi * apz A (B - (k : Int) * ((N : Int) + 1)) N))) :
     Inv4 (ellTh1 (ofR R.pi * apz A (B - ((k + 1 : Nat) : Int) * ((N : Int) + 1)) N)) :=
   a4_th1_subI (a.congr (ellTh1_congr (eqv_trans
     (a4_apz_idx N rfl (show B - (k : Int) * ((N : Int) + 1) = (B - ((k + 1 : Nat) : Int) * ((N : Int) + 1)) + ((N : Int) + 1) by
-      push_cast; ring)) (a4_z_addI A _ N))))
+      push_cast; iring)) (a4_z_addI A _ N))))
 
 def a4_th1_st0 (N : Nat) (A B A' B' : Int) (hA : A = A') (hB : B = B') (a : Inv4 (ellTh1 (ofR R.pi * apz A B N))) :
     Inv4 (ellTh1 (ofR R.pi * apz A' B' N)) :=
@@ -101,38 +102,38 @@ def a4_th1_st0 (N : Nat) (A B A' B' : Int) (hA : A = A') (hB : B = B') (a : Inv4
 /-- Shift the real coordinate by `+k(N+1)`. -/
 def a4_th1_shR (N : Nat) (B : Int) (A : Int) (a : Inv4 (ellTh1 (ofR R.pi * apz A B N))) : (k : Nat) →
     Inv4 (ellTh1 (ofR R.pi * apz (A + (k : Int) * ((N : Int) + 1)) B N))
-  | 0 => a4_th1_st0 N A B _ B (by push_cast; ring) rfl a
+  | 0 => a4_th1_st0 N A B _ B (by push_cast; iring) rfl a
   | k + 1 => a4_th1_stR N B k A (a4_th1_shR N B A a k)
 
 /-- Shift the real coordinate by `−k(N+1)`. -/
 def a4_th1_shL (N : Nat) (B : Int) (A : Int) (a : Inv4 (ellTh1 (ofR R.pi * apz A B N))) : (k : Nat) →
     Inv4 (ellTh1 (ofR R.pi * apz (A - (k : Int) * ((N : Int) + 1)) B N))
-  | 0 => a4_th1_st0 N A B _ B (by push_cast; ring) rfl a
+  | 0 => a4_th1_st0 N A B _ B (by push_cast; iring) rfl a
   | k + 1 => a4_th1_stL N B k A (a4_th1_shL N B A a k)
 
 /-- Shift the imaginary coordinate by `+k(N+1)`. -/
 def a4_th1_shRI (N : Nat) (A : Int) (B : Int) (a : Inv4 (ellTh1 (ofR R.pi * apz A B N))) : (k : Nat) →
     Inv4 (ellTh1 (ofR R.pi * apz A (B + (k : Int) * ((N : Int) + 1)) N))
-  | 0 => a4_th1_st0 N A B A _ rfl (by push_cast; ring) a
+  | 0 => a4_th1_st0 N A B A _ rfl (by push_cast; iring) a
   | k + 1 => a4_th1_stRI N A k B (a4_th1_shRI N A B a k)
 
 /-- Shift the imaginary coordinate by `−k(N+1)`. -/
 def a4_th1_shLI (N : Nat) (A : Int) (B : Int) (a : Inv4 (ellTh1 (ofR R.pi * apz A B N))) : (k : Nat) →
     Inv4 (ellTh1 (ofR R.pi * apz A (B - (k : Int) * ((N : Int) + 1)) N))
-  | 0 => a4_th1_st0 N A B A _ rfl (by push_cast; ring) a
+  | 0 => a4_th1_st0 N A B A _ rfl (by push_cast; iring) a
   | k + 1 => a4_th1_stLI N A k B (a4_th1_shLI N A B a k)
 
 /-- Shift the real coordinate by `m(N+1)`, `m ∈ ℤ`. -/
 def a4_th1_shZR (N : Nat) (B : Int) (A : Int) (a : Inv4 (ellTh1 (ofR R.pi * apz A B N))) :
     (m : Int) → Inv4 (ellTh1 (ofR R.pi * apz (A + m * ((N : Int) + 1)) B N))
   | Int.ofNat k => a4_th1_shR N B A a k
-  | Int.negSucc k => a4_th1_st0 N _ B _ B (by rw [Int.negSucc_eq]; push_cast; ring) rfl (a4_th1_shL N B A a (k + 1))
+  | Int.negSucc k => a4_th1_st0 N _ B _ B (by rw [Int.negSucc_eq]; push_cast; iring) rfl (a4_th1_shL N B A a (k + 1))
 
 /-- Shift the imaginary coordinate by `n(N+1)`, `n ∈ ℤ`. -/
 def a4_th1_shZI (N : Nat) (A : Int) (B : Int) (a : Inv4 (ellTh1 (ofR R.pi * apz A B N))) :
     (n : Int) → Inv4 (ellTh1 (ofR R.pi * apz A (B + n * ((N : Int) + 1)) N))
   | Int.ofNat k => a4_th1_shRI N A B a k
-  | Int.negSucc k => a4_th1_st0 N A _ A _ rfl (by rw [Int.negSucc_eq]; push_cast; ring) (a4_th1_shLI N A B a (k + 1))
+  | Int.negSucc k => a4_th1_st0 N A _ A _ rfl (by rw [Int.negSucc_eq]; push_cast; iring) (a4_th1_shLI N A B a (k + 1))
 
 /-- **Lattice shifts**: an inverse of `θ₁(πz)` gives one of `θ₁(π(z + m + ni))`. -/
 def a4_th1_shZ (A B : Int) (N : Nat) (m n : Int) (a : Inv4 (ellTh1 (ofR R.pi * apz A B N))) :
@@ -155,7 +156,7 @@ theorem a4_apRed_bd2 (A : Int) (N : Nat) : -((N : Int) + 1) ≤ 2 * a4_apRed A N
   unfold a4_apRed a4_apQt
   generalize (2 * A + ((N : Int) + 1)) / (2 * ((N : Int) + 1)) = q at h1 ⊢
   generalize (2 * A + ((N : Int) + 1)) % (2 * ((N : Int) + 1)) = r at h1 h2 h3
-  rw [show 2 * ((N : Int) + 1) * q = 2 * (q * ((N : Int) + 1)) by ring] at h1
+  rw [show 2 * ((N : Int) + 1) * q = 2 * (q * ((N : Int) + 1)) by iring] at h1
   generalize q * ((N : Int) + 1) = X at h1 ⊢
   constructor <;> omega
 
@@ -177,7 +178,7 @@ theorem a4_apRed_bd (A : Int) (N : Nat) : 2 * (a4_apRed A N).natAbs ≤ N + 1 :=
   omega
 
 theorem a4_apRed_eq (A : Int) (N : Nat) : a4_apRed A N + a4_apQt A N * ((N : Int) + 1) = A := by
-  unfold a4_apRed; ring
+  unfold a4_apRed; iring
 
 theorem a4_red_zero {A : Int} {N : Nat} (h : (a4_apRed A N).natAbs = 0) : ((N : Int) + 1) ∣ A :=
   ⟨a4_apQt A N, by
@@ -185,7 +186,7 @@ theorem a4_red_zero {A : Int} {N : Nat} (h : (a4_apRed A N).natAbs = 0) : ((N : 
     have h0 : a4_apRed A N = 0 := Int.natAbs_eq_zero.mp h
     rw [h0] at e
     calc A = 0 + a4_apQt A N * ((N : Int) + 1) := e.symm
-      _ = ((N : Int) + 1) * a4_apQt A N := by ring⟩
+      _ = ((N : Int) + 1) * a4_apQt A N := by iring⟩
 
 /-- Off the lattice the reduced point is not `0`. -/
 theorem a4_red_pos {A B : Int} {N : Nat} (h : ¬ (((N : Int) + 1) ∣ A ∧ ((N : Int) + 1) ∣ B)) :
@@ -254,13 +255,13 @@ theorem ellX_iz2 : Eqv (ellXN (cI * ellZ2)) (-(cI * ellXD (cI * ellZ2))) := by
   refine eqv_trans hN (eqv_trans (mul_respects (eqv_refl _) ellX_z2) ?_)
   refine eqv_trans ?_ (neg_respects (mul_respects (eqv_refl _) (eqv_symm hD)))
   exact CE.eqv [G, ellXD ellZ2] (e1 := .mul (.var 0) (.mul .ci (.var 1)))
-    (e2 := .neg (.mul .ci (.neg (.mul (.var 0) (.var 1))))) (fun v => by cering) (fun v => by cering)
+    (e2 := .neg (.mul .ci (.neg (.mul (.var 0) (.var 1))))) (fun v => by ceringE) (fun v => by ceringE)
 
 /-! ## Points with an odd real coordinate over `4p` -/
 
 theorem a4_odd_ndvd {X : Int} (P : Nat) (hX : X % 2 = 1) (h : (((8 * P + 3 : Nat) : Int) + 1) ∣ X) : False := by
   obtain ⟨k, hk⟩ := h
-  have e : X = 2 * ((4 * (P : Int) + 2) * k) := by rw [hk]; push_cast; ring
+  have e : X = 2 * ((4 * (P : Int) + 2) * k) := by rw [hk]; push_cast; iring
   generalize (4 * (P : Int) + 2) * k = Y at e
   omega
 
@@ -277,7 +278,7 @@ theorem a4_pt_zp (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P) + ofR R
       (.mul (.var 0) (.add (.const (invSucc 3)) (.neg (.mul .ci (.const (invSucc 3)))))))
     (e2 := .mul (.var 0) (.add (.const (apq (4 * A + (2 * (P : Int) + 1)) (8 * P + 3)))
       (.mul .ci (.const (apq (4 * B - (2 * (P : Int) + 1)) (8 * P + 3))))))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 theorem a4_pt_zm (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P) + -(ofR R.pi * ellZ2))
     (ofR R.pi * apz (4 * A - (2 * (P : Int) + 1)) (4 * B + (2 * (P : Int) + 1)) (8 * P + 3)) := by
@@ -287,7 +288,7 @@ theorem a4_pt_zm (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P) + -(ofR
       (.neg (.mul (.var 0) (.add (.const (invSucc 3)) (.neg (.mul .ci (.const (invSucc 3))))))))
     (e2 := .mul (.var 0) (.add (.const (apq (4 * A - (2 * (P : Int) + 1)) (8 * P + 3)))
       (.mul .ci (.const (apq (4 * B + (2 * (P : Int) + 1)) (8 * P + 3))))))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 theorem a4_pt_izp (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P) + ofR R.pi * (cI * ellZ2))
     (ofR R.pi * apz (4 * A + (2 * (P : Int) + 1)) (4 * B + (2 * (P : Int) + 1)) (8 * P + 3)) := by
@@ -297,7 +298,7 @@ theorem a4_pt_izp (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P) + ofR 
       (.mul (.var 0) (.mul .ci (.add (.const (invSucc 3)) (.neg (.mul .ci (.const (invSucc 3))))))))
     (e2 := .mul (.var 0) (.add (.const (apq (4 * A + (2 * (P : Int) + 1)) (8 * P + 3)))
       (.mul .ci (.const (apq (4 * B + (2 * (P : Int) + 1)) (8 * P + 3))))))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 theorem a4_pt_izm (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P) + -(ofR R.pi * (cI * ellZ2)))
     (ofR R.pi * apz (4 * A - (2 * (P : Int) + 1)) (4 * B - (2 * (P : Int) + 1)) (8 * P + 3)) := by
@@ -307,7 +308,7 @@ theorem a4_pt_izm (A B : Int) (P : Nat) : Eqv (ofR R.pi * apz A B (2 * P) + -(of
       (.neg (.mul (.var 0) (.mul .ci (.add (.const (invSucc 3)) (.neg (.mul .ci (.const (invSucc 3)))))))))
     (e2 := .mul (.var 0) (.add (.const (apq (4 * A - (2 * (P : Int) + 1)) (8 * P + 3)))
       (.mul .ci (.const (apq (4 * B - (2 * (P : Int) + 1)) (8 * P + 3))))))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 /-! ## `X − i` and `X + i` -/
 
@@ -315,13 +316,13 @@ theorem a4_T1m_alg (Dw Nw DZ NZ : Cx) (h : Eqv NZ (cI * DZ)) :
     Eqv (Dw * NZ + -(Nw * DZ)) (-(DZ * (Nw + -(cI * Dw)))) :=
   eqv_trans (add_respects (mul_respects (eqv_refl _) h) (eqv_refl _))
     (CE.eqv [Dw, Nw, DZ] (e1 := .add (.mul (.var 0) (.mul .ci (.var 2))) (.neg (.mul (.var 1) (.var 2))))
-      (e2 := .neg (.mul (.var 2) (.add (.var 1) (.neg (.mul .ci (.var 0)))))) (fun v => by cering) (fun v => by cering))
+      (e2 := .neg (.mul (.var 2) (.add (.var 1) (.neg (.mul .ci (.var 0)))))) (fun v => by ceringE) (fun v => by ceringE))
 
 theorem a4_T1p_alg (Dw Nw DZ NZ : Cx) (h : Eqv NZ (-(cI * DZ))) :
     Eqv (Dw * NZ + -(Nw * DZ)) (-(DZ * (Nw + cI * Dw))) :=
   eqv_trans (add_respects (mul_respects (eqv_refl _) h) (eqv_refl _))
     (CE.eqv [Dw, Nw, DZ] (e1 := .add (.mul (.var 0) (.neg (.mul .ci (.var 2)))) (.neg (.mul (.var 1) (.var 2))))
-      (e2 := .neg (.mul (.var 2) (.add (.var 1) (.mul .ci (.var 0))))) (fun v => by cering) (fun v => by cering))
+      (e2 := .neg (.mul (.var 2) (.add (.var 1) (.mul .ci (.var 0))))) (fun v => by ceringE) (fun v => by ceringE))
 
 /-- **An inverse of `XN − i·XD`** at `(A + Bi)/p` (`X ≠ i`). -/
 def a4_XNmiD_inv (A B : Int) (P : Nat) : Inv4 (ellXN (apz A B (2 * P)) + -(cI * ellXD (apz A B (2 * P)))) :=
@@ -357,8 +358,8 @@ def apXv4 (A B : Int) (P : Nat) (h : 1 ≤ (a4_apRed A (2 * P)).natAbs + (a4_apR
 
 theorem a4_val_of_inv {N D d : Cx} (hd : Eqv (D * d) c1) : Eqv N ((N * d) * D) :=
   eqv_trans (eqv_symm (eqv_trans (mul_respects (eqv_refl _) hd) (CE.eqv [N] (e1 := .mul (.var 0) (.const 1)) (e2 := .var 0)
-    (fun v => by cering) (fun v => by cering)))) (CE.eqv [N, D, d] (e1 := .mul (.var 0) (.mul (.var 1) (.var 2)))
-      (e2 := .mul (.mul (.var 0) (.var 2)) (.var 1)) (fun v => by cering) (fun v => by cering))
+    (fun v => by ceringE) (fun v => by ceringE)))) (CE.eqv [N, D, d] (e1 := .mul (.var 0) (.mul (.var 1) (.var 2)))
+      (e2 := .mul (.mul (.var 0) (.var 2)) (.var 1)) (fun v => by ceringE) (fun v => by ceringE))
 
 /-- `XN(w) = x·XD(w)`. -/
 theorem apXv4_spec (A B : Int) (P : Nat) (h : 1 ≤ (a4_apRed A (2 * P)).natAbs + (a4_apRed B (2 * P)).natAbs) :
@@ -372,7 +373,7 @@ theorem a4_xp_alg {N D d : Cx} (hd : Eqv (D * d) c1) :
   exact CE.eqv [N, D, d] (e1 := .add (.mul (.mul (.var 0) (.var 2)) (.mul (.var 0) (.var 2)))
       (.mul (.mul (.var 1) (.var 2)) (.mul (.var 1) (.var 2))))
     (e2 := .mul (.mul (.add (.var 0) (.neg (.mul .ci (.var 1)))) (.add (.var 0) (.mul .ci (.var 1)))) (.mul (.var 2) (.var 2)))
-    (fun v => by cering) (fun v => by cering)
+    (fun v => by ceringE) (fun v => by ceringE)
 
 /-- **An inverse of `x² + 1`** at `w = (A + Bi)/p`, `p` odd, `¬(p ∣ A ∧ p ∣ B)`. -/
 def apXp_inv (A B : Int) (P : Nat) (h : 1 ≤ (a4_apRed A (2 * P)).natAbs + (a4_apRed B (2 * P)).natAbs) :

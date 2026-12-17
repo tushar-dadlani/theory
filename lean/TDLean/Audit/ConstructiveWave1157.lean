@@ -30282,7 +30282,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125Z
 
-/-- info: 'TDLean.Constructive.Cx.z1125_side' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.z1125_side' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125_side
 

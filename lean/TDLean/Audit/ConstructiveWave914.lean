@@ -26,7 +26,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.spPrimeT
 
-/-- info: 'TDLean.Constructive.Cx.KnotLe' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.KnotLe' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.KnotLe
 
@@ -118,11 +118,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.spX_zp
 
-/-- info: 'TDLean.Constructive.Cx.sp_mlneg' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.sp_mlneg' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.sp_mlneg
 
-/-- info: 'TDLean.Constructive.Cx.sp_mlneg'' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.sp_mlneg'' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.sp_mlneg'
 

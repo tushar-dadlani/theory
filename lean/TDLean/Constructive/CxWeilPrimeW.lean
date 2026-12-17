@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxWeilOsc
 import TDLean.Constructive.CxExpCert
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -77,7 +78,7 @@ def wp_loc (A : AdmW) (b : R) (y0 : Q) (hy : R.Le (R.abs (R.ofQ y0)) (R.ofQ (mq 
 
 theorem wp_q2 (c n : Nat) (i : Q) : R.Eqv (R.ofQ (mq c * i) * R.ofQ (mq 2)) (R.ofQ (mq (c * 2) * i)) := by
   refine R.eqv_trans (R.eqv_symm (ofQ_mul2 _ _)) (R.ofQ_eqv ?_)
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem wp_dec (A : AdmW) {b : R} (hb : R.Le (R.ofQ 0) b) (y0 : Q) (h0 : Q.Le 0 y0)
     (hy : R.Le (R.abs (R.ofQ y0)) (R.ofQ (mq 1))) : TDecay (fun u => wpHF A b ⟨u, R.ofQ y0⟩) (A.CH * 2) :=

@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWbound
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -54,7 +55,7 @@ theorem T_pow_le {p : Nat} (E a : Nat) (ha : a ≤ E) : Tt p E a * (p : Int) ^ a
   have hp0 : (0 : Int) ≤ (p : Int) := Int.natCast_nonneg _
   have h1 : bLoc 0 a * (p : Int) ^ a ≤ (4 * (p : Int)) ^ a := by
     rw [Int.mul_pow]; exact Int.mul_le_mul_of_nonneg_right (bLoc_le_pow a) (Int.pow_nonneg hp0)
-  calc Tt p E a * (p : Int) ^ a = bLoc 0 a * (p : Int) ^ a * (4 * (p : Int)) ^ (E - a) := by unfold Tt; ring
+  calc Tt p E a * (p : Int) ^ a = bLoc 0 a * (p : Int) ^ a * (4 * (p : Int)) ^ (E - a) := by unfold Tt; iring
     _ ≤ (4 * (p : Int)) ^ a * (4 * (p : Int)) ^ (E - a) :=
         Int.mul_le_mul_of_nonneg_right h1 (Int.pow_nonneg (by omega))
     _ = (4 * (p : Int)) ^ E := by rw [← Int.pow_add]; congr 1; omega
@@ -101,7 +102,7 @@ theorem tail_le {p : Nat} (hp : 2 ≤ p) (E : Nat) : ∀ j k, E + 1 - k = j → 
     -- multiply by p
     have key : (Tt p E k + Stl p E (k + 1)) * (p : Int) ^ k * p ≤ 2 * (4 * (p : Int)) ^ E * p := by
       have e1 : (Tt p E k + Stl p E (k + 1)) * (p : Int) ^ k * p = Tt p E k * (p : Int) ^ k * p + Stl p E (k + 1) * (p : Int) ^ (k + 1) := by
-        rw [Int.pow_succ]; ring
+        rw [Int.pow_succ]; iring
       rw [e1]
       have h1 : Tt p E k * (p : Int) ^ k * p ≤ (4 * (p : Int)) ^ E * p := Int.mul_le_mul_of_nonneg_right hT (by omega)
       have h2 : (4 * (p : Int)) ^ E * 2 ≤ (4 * (p : Int)) ^ E * p := Int.mul_le_mul_of_nonneg_left hp' hP
@@ -109,7 +110,7 @@ theorem tail_le {p : Nat} (hp : 2 ≤ p) (E : Nat) : ∀ j k, E + 1 - k = j → 
         _ ≤ (4 * (p : Int)) ^ E * p + (4 * (p : Int)) ^ E * p := by
             have : 2 * (4 * (p : Int)) ^ E = (4 * (p : Int)) ^ E * 2 := Int.mul_comm _ _
             rw [this]; exact Int.add_le_add (Int.le_refl _) h2
-        _ = 2 * (4 * (p : Int)) ^ E * p := by ring
+        _ = 2 * (4 * (p : Int)) ^ E * p := by iring
     exact Int.le_of_mul_le_mul_right key (by omega)
 
 /-- `Λ_e = Σ_{a,b ≤ E, a+b ≥ e} T(a)T(b)`. -/
@@ -122,8 +123,8 @@ theorem inner_tail (p E e a : Nat) :
   rw [← lsum_mul_left]
   refine lsum_range_congr _ fun b _ => ?_
   by_cases h : e ≤ a + b
-  · rw [if_pos h, if_pos (by omega)]; ring
-  · rw [if_neg h, if_neg (by omega)]; ring
+  · rw [if_pos h, if_pos (by omega)]; iring
+  · rw [if_neg h, if_neg (by omega)]; iring
 
 theorem Stl_nonneg (p E k : Nat) : 0 ≤ Stl p E k :=
   lsum_range_nonneg _ fun a _ => by split
@@ -147,16 +148,16 @@ theorem loc_ge2 {p : Nat} (hp : 2 ≤ p) (E e : Nat) :
       have h1 := T_pow_le (p := p) E a (by omega)
       have h2 := tail_le hp E (E + 1 - (e - a)) (e - a) rfl
       calc Tt p E a * Stl p E (e - a) * (p : Int) ^ e = (Tt p E a * (p : Int) ^ a) * (Stl p E (e - a) * (p : Int) ^ (e - a)) := by
-            rw [show (p : Int) ^ e = (p : Int) ^ a * (p : Int) ^ (e - a) by rw [← Int.pow_add]; congr 1; omega]; ring
+            rw [show (p : Int) ^ e = (p : Int) ^ a * (p : Int) ^ (e - a) by rw [← Int.pow_add]; congr 1; omega]; iring
         _ ≤ P * (2 * P) := Int.mul_le_mul h1 h2 (Int.mul_nonneg (Stl_nonneg _ _ _) (Int.pow_nonneg hpp)) hP
-        _ = 2 * (P * P) := by ring
+        _ = 2 * (P * P) := by iring
     · rw [if_neg hae, if_pos (by omega), Int.zero_add, show e - a = 0 by omega]
       have h0 := tail_le hp E (E + 1) 0 (by omega)
       rw [Int.pow_zero, Int.mul_one] at h0
       have hT := Tt_nonneg (p := p) E a
-      calc Tt p E a * Stl p E 0 * (p : Int) ^ e = (Stl p E 0) * (Tt p E a * (p : Int) ^ e) := by ring
+      calc Tt p E a * Stl p E 0 * (p : Int) ^ e = (Stl p E 0) * (Tt p E a * (p : Int) ^ e) := by iring
         _ ≤ (2 * P) * (Tt p E a * (p : Int) ^ e) := Int.mul_le_mul_of_nonneg_right h0 (Int.mul_nonneg hT (Int.pow_nonneg hpp))
-        _ = Tt p E a * (2 * P) * (p : Int) ^ e := by ring
+        _ = Tt p E a * (2 * P) * (p : Int) ^ e := by iring
   refine Int.le_trans (lsum_range_le _ hterm) ?_
   rw [lsum_add]
   -- the first part: at most `e` terms
@@ -179,12 +180,12 @@ theorem loc_ge2 {p : Nat} (hp : 2 ≤ p) (E e : Nat) :
     have eq : lsum (fun a => if e ≤ a then Tt p E a * (2 * P) * (p : Int) ^ e else 0) (List.range (E + 1)) =
         Stl p E e * (p : Int) ^ e * (2 * P) := by
       unfold Stl; rw [← lsum_mul_right, ← lsum_mul_right]
-      exact lsum_range_congr _ fun a _ => by split <;> ring
+      exact lsum_range_congr _ fun a _ => by split <;> iring
     rw [eq]
     calc Stl p E e * (p : Int) ^ e * (2 * P) ≤ (2 * P) * (2 * P) := Int.mul_le_mul_of_nonneg_right he (Int.mul_nonneg (by decide) hP)
-      _ = 4 * (P * P) := by ring
+      _ = 4 * (P * P) := by iring
   calc _ ≤ (e : Int) * (2 * (P * P)) + 4 * (P * P) := Int.add_le_add c1 c2
-    _ = (2 * e + 4) * (P * P) := by ring
+    _ = (2 * e + 4) * (P * P) := by iring
 
 theorem Lam1_eq (p E : Nat) : Lam2 p E 1 = Stl p E 1 * (Tt p E 0 + Stl p E 0) := by
   unfold Lam2
@@ -194,7 +195,7 @@ theorem Lam1_eq (p E : Nat) : Lam2 p E 1 = Stl p E 1 * (Tt p E 0 + Stl p E 0) :=
   have h1 : Stl p E 1 = lsum (fun k => Tt p E (k + 1)) (List.range E) := by
     unfold Stl; rw [lsum_range_succ', if_neg (by decide), Int.zero_add]
     exact lsum_range_congr _ fun k _ => by rw [if_pos (by omega)]
-  rw [← h1, show 1 - 0 = 1 from rfl]; ring
+  rw [← h1, show 1 - 0 = 1 from rfl]; iring
 
 /-- **`Λ₁ p² ≤ (4p)^{2E}(p + 7)`** for `E ≥ 1`. -/
 theorem loc_one {p : Nat} (hp : 2 ≤ p) (E : Nat) (hE : 1 ≤ E) :
@@ -208,7 +209,7 @@ theorem loc_one {p : Nat} (hp : 2 ≤ p) (E : Nat) (hE : 1 ≤ E) :
   have hT1 : 2 * (p : Int) * Tt p E 1 = P := by
     show 2 * (p : Int) * (bLoc 0 1 * (4 * (p : Int)) ^ (E - 1)) = P
     rw [show bLoc 0 1 = 2 from rfl]
-    calc 2 * (p : Int) * (2 * (4 * (p : Int)) ^ (E - 1)) = (4 * (p : Int)) ^ (E - 1) * (4 * (p : Int)) ^ 1 := by ring
+    calc 2 * (p : Int) * (2 * (4 * (p : Int)) ^ (E - 1)) = (4 * (p : Int)) ^ (E - 1) * (4 * (p : Int)) ^ 1 := by iring
       _ = P := by rw [← Int.pow_add]; congr 1; omega
   have hS0 : Stl p E 0 = Tt p E 0 + Stl p E 1 := by rw [Stl_succ, if_pos (Nat.zero_le _)]
   have hS1 : Stl p E 1 = Tt p E 1 + Stl p E 2 := by rw [Stl_succ, if_pos hE]
@@ -219,14 +220,14 @@ theorem loc_one {p : Nat} (hp : 2 ≤ p) (E : Nat) (hE : 1 ≤ E) :
   rw [Lam1_eq, hS0, hS1, hT0]
   -- `A = 2p·s·p`, `B = 2(2P + s)p`
   have hA : 2 * (p : Int) * (t1 + s2) * (p : Int) = P * (p : Int) + 2 * (s2 * (p : Int) ^ 2) := by
-    rw [← hT1]; ring
+    rw [← hT1]; iring
   have hsp : 2 * (p : Int) * s2 ≤ 2 * P := by
     calc 2 * (p : Int) * s2 ≤ (p : Int) * (p : Int) * s2 :=
           Int.mul_le_mul_of_nonneg_right (Int.mul_le_mul_of_nonneg_right hp' (by omega)) hs2
-      _ = s2 * (p : Int) ^ 2 := by ring
+      _ = s2 * (p : Int) ^ 2 := by iring
       _ ≤ 2 * P := h2
   have hB : 2 * (P + (P + (t1 + s2))) * (p : Int) = 4 * P * (p : Int) + P + 2 * (p : Int) * s2 := by
-    rw [← hT1]; ring
+    rw [← hT1]; iring
   have hAle : 2 * (p : Int) * (t1 + s2) * (p : Int) ≤ P * (p : Int) + 4 * P := by
     rw [hA]; have := Int.mul_le_mul_of_nonneg_left h2 (show (0 : Int) ≤ 2 by decide); omega
   have hBle : 2 * (P + (P + (t1 + s2))) * (p : Int) ≤ 4 * P * (p : Int) + 3 * P := by rw [hB]; omega
@@ -238,12 +239,12 @@ theorem loc_one {p : Nat} (hp : 2 ≤ p) (E : Nat) (hE : 1 ≤ E) :
     (Int.add_nonneg (Int.mul_nonneg hP hpp) (Int.mul_nonneg (by decide) hP))
   have hPP : 0 ≤ P * P := Int.mul_nonneg hP hP
   have hfin : (P * (p : Int) + 4 * P) * (4 * P * (p : Int) + 3 * P) ≤ 4 * (p : Int) * ((P * P) * ((p : Int) + 7)) := by
-    have e1 : (P * (p : Int) + 4 * P) * (4 * P * (p : Int) + 3 * P) = (P * P) * (4 * ((p : Int) * (p : Int)) + 19 * (p : Int) + 12) := by ring
-    have e2 : 4 * (p : Int) * ((P * P) * ((p : Int) + 7)) = (P * P) * (4 * ((p : Int) * (p : Int)) + 28 * (p : Int)) := by ring
+    have e1 : (P * (p : Int) + 4 * P) * (4 * P * (p : Int) + 3 * P) = (P * P) * (4 * ((p : Int) * (p : Int)) + 19 * (p : Int) + 12) := by iring
+    have e2 : 4 * (p : Int) * ((P * P) * ((p : Int) + 7)) = (P * P) * (4 * ((p : Int) * (p : Int)) + 28 * (p : Int)) := by iring
     rw [e1, e2]; exact Int.mul_le_mul_of_nonneg_left (by omega) hPP
   have key : 4 * (p : Int) * ((t1 + s2) * (P + (P + (t1 + s2))) * (p : Int) ^ 2) ≤ 4 * (p : Int) * ((P * P) * ((p : Int) + 7)) := by
     refine Int.le_trans (Int.le_of_eq ?_) (Int.le_trans hAB hfin)
-    ring
+    iring
   exact Int.le_of_mul_le_mul_left key (by omega)
 
 /-- Local numerator `1, p + 7, 2e + 4` for `e = 0, 1, ≥ 2`. -/

@@ -46,7 +46,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.Lt.cotrans
 
-/-- info: 'TDLean.Constructive.R.cross_close' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.R.cross_close' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.cross_close
 

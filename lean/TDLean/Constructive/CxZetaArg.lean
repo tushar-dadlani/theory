@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBacklund
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -40,7 +41,7 @@ theorem deriv_lip_dep {D : Cx → Prop} (hDe : ∀ {a b : Cx}, Eqv a b → D a �
   exact RE.eqv [norm (a + -b)] (e1 := .add (.mul (.const (invSucc 0)) (.var 0))
     (.mul (.const (mq B)) (.var 0))) (e2 := .mul (.const (mq (B + 1))) (.var 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 theorem deriv_ucF_dep {D : Cx → Prop} (hDe : ∀ {a b : Cx}, Eqv a b → D a → D b) {F : Cx → Cx}
     {G : (z : Cx) → D z → Cx} {ω : Nat → Nat} {B : Nat} (hF : HasDerivOnD D (fun z _ => F z) G ω)
@@ -209,7 +210,7 @@ theorem z_budget (m BS D : Nat) (hBS : 1 ≤ BS) :
     refine R.ofQ_le_reflect (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (cR m BS (zDeg m BS D) + cR m BS (zDeg m BS D)))
       (e2 := .mul (.const (mq (zAc m BS))) (.const (qpw (invSucc 1) (zDeg m BS D)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv cR zAc mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]
-        push_cast; ring)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.ofQ_le hq)) (R.le_trans (R.le_of_eqv (RE.eqv []
+        first | iring | (push_cast; iring))) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.ofQ_le hq)) (R.le_trans (R.le_of_eqv (RE.eqv []
           (e1 := .mul (.const (mq (zAc m BS))) (.const (invSucc (zAc m BS * (2 * D + 1 + 1)))))
           (e2 := .const (ofInt ((zAc m BS : Nat) : Int) * invSucc (zAc m BS * (2 * D + 1 + 1)))) fun _ => Q.eqv_refl _))
           (R.ofQ_le (ofInt_mul_invSucc_le (by omega))))))
@@ -218,7 +219,7 @@ theorem z_budget (m BS D : Nat) (hBS : 1 ≤ BS) :
     have hL : 2 * D + 1 + 1 ≤ zAc m BS * (2 * D + 1 + 1) := Nat.le_mul_of_pos_left _ hA
     have hq := Q_qpw_inv_le (a := 4 * m + 3) (L := 2 * D + 1) (N := zDeg m BS D) (by omega)
     exact Q.le_of_eqv_of_le (Q.eqv_symm (show Q.Eqv (invSucc 0 * Q.qpw (invSucc (4 * m + 3)) (zDeg m BS D))
-      (Q.qpw (invSucc (4 * m + 3)) (zDeg m BS D)) by unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; ring)) hq
+      (Q.qpw (invSucc (4 * m + 3)) (zDeg m BS D)) by unfold Q.Eqv invSucc; simp only [mul_num, mul_den]; iring)) hq
   exact Q.le_trans (Q.add_le_add h1 h2) (Q.le_of_eqv_of_le (Q.eqv_symm (invSucc_double D)) (Q.le_refl _))
 
 /-! ## One piece of the segment, for `ζ` -/
@@ -294,7 +295,7 @@ theorem seg_box {T x0 : Q} {ST : Nat} (hT : Q.Le (mq 2) T) (hTS : Q.Le (Q.abs T)
     R.add_le_add (R.le_trans (R.le_of_eqv (R.abs_ofQ_eqv _)) (R.ofQ_le hx0)) (R.le_trans (R.le_of_eqv (R.abs_ofQ_eqv _)) (R.ofQ_le hTS))
   have hd : R.Le (norm (s + -ctr x0 T)) (R.ofQ (invSucc 3) + R.ofQ (invSucc 3)) := R.add_le_add hs.1 hs.2
   have eq1 : Q.Eqv ((invSucc 3 + invSucc 3) + (mq 2 + mq ST)) (invSucc 3 + invSucc 3 + mq 2 + mq ST) := by
-    unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
   have le1 : Q.Le (invSucc 3 + invSucc 3 + mq 2 + mq ST) (mq (ST + 3)) := by
     unfold Q.Le invSucc mq ofInt; simp only [add_num, add_den]; push_cast; omega
   have hn : R.Le (norm s) (R.ofQ (mq (ST + 3))) :=
@@ -358,13 +359,15 @@ theorem backlund_piece {T x0 : Q} {ST c : Nat} (hT : Q.Le (mq 2) T) (hTS : Q.Le 
 /-- The centres `xᵢ = 1/2 + (2i+1)/256`, `i < 192`. -/
 abbrev xc (i : Nat) : Q := invSucc 1 + mq (2 * i + 1) * pd 15
 
+-- (core `push_cast` needs a deeper recursion limit here than with Mathlib)
+set_option maxRecDepth 8192 in
 theorem xc_ok {i : Nat} (hi : i < 192) : Q.Le (invSucc 1) (xc i) ∧ Q.Le (xc i) (mq 2) := by
   refine ⟨Q.le_add_of_nonneg_right (Q.mul_nonneg (ofInt_nonneg _) (Q.le_of_lt (pd_pos 15))), ?_⟩
   unfold xc pd Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; omega
 
 /-- Neighbouring pieces meet: `xᵢ + d = xᵢ₊₁ − d`. -/
 theorem xc_adj (i : Nat) : Q.Eqv (xc i + pd 15) (xc (i + 1) + -pd 15) := by
-  unfold xc pd Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+  unfold xc pd Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; first | iring | (push_cast; iring)
 
 /-- The ends: `x₀ − d = 1/2`, `x₁₉₁ + d = 2`. -/
 theorem xc_ends : Q.Eqv (xc 0 + -pd 15) (invSucc 1) ∧ Q.Eqv (xc 191 + pd 15) (mq 2) := by

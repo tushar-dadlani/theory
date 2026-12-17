@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPNT
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -41,7 +42,7 @@ theorem mq_succ_eqv (a : Nat) : R.Eqv (R.ofQ (mq (a + 1))) (R.ofQ (mq a) + R.ofQ
   RE.eqv [] (e1 := .const (mq (a + 1))) (e2 := .add (.const (mq a)) (.const 1)) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt,
       show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
 
 /-- **`θ(N) ≤ π(N) log(N+1)`.** -/
 theorem theta_le_pi : ∀ N, R.Le (R.theta N) (piR N * R.lnat N)
@@ -135,10 +136,10 @@ theorem sq_le_pow2 : ∀ c, 4 ≤ c → c * c ≤ 2 ^ c
   | 4, _ => by decide
   | c + 5, _ => by
     have ih := sq_le_pow2 (c + 4) (by omega)
-    have e1 : (c + 5) * (c + 5) = (c + 4) * (c + 4) + 2 * c + 9 := by ring
+    have e1 : (c + 5) * (c + 5) = (c + 4) * (c + 4) + 2 * c + 9 := by iring
     have e2 : 2 ^ (c + 5) = 2 ^ (c + 4) + 2 ^ (c + 4) := by
       rw [Nat.pow_succ]; omega
-    have e3 : (c + 4) * (c + 4) = c * c + 8 * c + 16 := by ring
+    have e3 : (c + 4) * (c + 4) = c * c + 8 * c + 16 := by iring
     rw [e1, e2]; omega
 
 /-- The shift `c = ⌊(b − D − 1)/(D+2)⌋`. -/
@@ -152,8 +153,8 @@ theorem shift_ratio {D b : Nat} (hb : D + 1 ≤ b) :
   have h := Nat.div_mul_le_self (b - D - 1) (D + 2)
   have e2 : (b - D - 1) / (D + 2) * (D + 2) = (D + 2) * cShift D b := Nat.mul_comm _ _
   have e : (D + 2) * (b - cShift D b) = (D + 2) * b - (D + 2) * cShift D b := Nat.mul_sub _ _ _
-  have e3 : (D + 2) * b = (D + 1) * b + b := by ring
-  have e4 : (D + 1) * (b + 1) = (D + 1) * b + (D + 1) := by ring
+  have e3 : (D + 2) * b = (D + 1) * b + b := by iring
+  have e4 : (D + 1) * (b + 1) = (D + 1) * b + (D + 1) := by iring
   omega
 
 theorem shift_big {D b : Nat} (hb : B0 D ≤ b) : (D + 1) * (b + 1) ≤ 2 ^ cShift D b := by
@@ -168,13 +169,13 @@ theorem shift_big {D b : Nat} (hb : B0 D ≤ b) : (D + 1) * (b + 1) ≤ 2 ^ cShi
   have hlt : b - D - 1 < (D + 2) * (c + 1) := by
     rw [hc]; exact Nat.lt_mul_div_succ _ (by omega)
   have hb1 : b + 1 ≤ (D + 2) * (c + 2) := by
-    have e : (D + 2) * (c + 2) = (D + 2) * (c + 1) + (D + 2) := by ring
+    have e : (D + 2) * (c + 2) = (D + 2) * (c + 1) + (D + 2) := by iring
     omega
   have h1 : (D + 1) * (b + 1) ≤ (D + 2) * ((D + 2) * (c + 2)) :=
     Nat.mul_le_mul (by omega) hb1
-  have e1 : (D + 2) * ((D + 2) * (c + 2)) = Q * c + 2 * Q := by rw [hQ]; ring
+  have e1 : (D + 2) * ((D + 2) * (c + 2)) = Q * c + 2 * Q := by rw [hQ]; iring
   have h2 : (4 * Q + 5) * c ≤ c * c := Nat.mul_le_mul_right c hc1
-  have e2 : (4 * Q + 5) * c = 4 * (Q * c) + 5 * c := by ring
+  have e2 : (4 * Q + 5) * c = 4 * (Q * c) + 5 * c := by iring
   have hQc : Q ≤ Q * c := Nat.le_mul_of_pos_right Q (by omega)
   have h3 := sq_le_pow2 c (by omega)
   rw [← hc]; omega
@@ -188,7 +189,7 @@ theorem qfloor (N K D : Nat) (h : D + 1 ≤ K) : Q.Le (mq (N / K)) (mq N * invSu
   unfold Q.Le mq ofInt invSucc
   simp only [mul_num, mul_den, Int.natCast_mul] at h3 ⊢
   push_cast at h3 ⊢
-  ring_nf at h3 ⊢
+  iring_nf at h3 ⊢
   omega
 
 theorem qfinal (D : Nat) :
@@ -197,14 +198,14 @@ theorem qfinal (D : Nat) :
   simp only [add_num, add_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl, Int.natCast_mul]
   push_cast
-  ring_nf
+  iring_nf
   have h : (0 : Int) ≤ (D : Int) ^ 2 := by
-    rw [pow_two]; exact Int.mul_nonneg (Int.natCast_nonneg D) (Int.natCast_nonneg D)
+    exact Int.pow_nonneg (Int.natCast_nonneg D)
   omega
 
 theorem q_inv_mul (D : Nat) : Q.Eqv (invSucc D * mq (D + 1)) 1 := by
   unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring
+    show (1 : Q).den = 1 from rfl, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 /-- `x ≤ y/(D+1)` from `(D+1) x ≤ y`. -/
 theorem div_le_of {x y : R} {D : Nat} (h : R.Le (R.ofQ (mq (D + 1)) * x) y) :
@@ -212,7 +213,7 @@ theorem div_le_of {x y : R} {D : Nat} (h : R.Le (R.ofQ (mq (D + 1)) * x) y) :
   R.le_trans (R.le_of_eqv (R.eqv_trans (RE.eqv [x] (e1 := .var 0)
     (e2 := .mul (.mul (.const (invSucc D)) (.const (mq (D + 1)))) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = z; unfold Q.Eqv; simp only [mul_num, mul_den, mq,
-        ofInt, invSucc, Int.natCast_mul]; push_cast; ring) (RE.eqv [x]
+        ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)) (RE.eqv [x]
       (e1 := .mul (.mul (.const (invSucc D)) (.const (mq (D + 1)))) (.var 0))
       (e2 := .mul (.const (invSucc D)) (.mul (.const (mq (D + 1))) (.var 0))) fun v => by qr2)))
     (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg D)) h)
@@ -220,7 +221,7 @@ theorem div_le_of {x y : R} {D : Nat} (h : R.Le (R.ofQ (mq (D + 1)) * x) y) :
 theorem mq_mul_eqv (a b : Nat) : R.Eqv (R.ofQ (mq (a * b))) (R.ofQ (mq a) * R.ofQ (mq b)) :=
   RE.eqv [] (e1 := .const (mq (a * b))) (e2 := .mul (.const (mq a)) (.const (mq b))) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
 
 /-! ## The prime number theorem -/
 
@@ -283,7 +284,7 @@ theorem pnt_pi (D : Nat) : ∀ N, NPi D ≤ N →
     exact RE.eqv [] (e1 := .mul (.const (mq (D + 1))) (.mul (.const (mq M))
       (.const (mq (b + 1))))) (e2 := .const (mq (M * ((D + 1) * (b + 1))))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-          Int.natCast_mul]; push_cast; ring
+          Int.natCast_mul]; first | iring | (push_cast; iring)
   -- the upper bound
   have hpu := pi_upper hMN
   have hX1 : R.Le (R.ofQ (mq (D + 1)) * (piR N * R.lnat N))
@@ -309,7 +310,7 @@ theorem pnt_pi (D : Nat) : ∀ N, NPi D ≤ N →
       R.le_trans hu (R.ofQ_le (Q.le_trans (Q.le_of_eqv (show Q.Eqv (mq (N + 2 * (N / (D + 1))))
         (mq N + mq 2 * mq (N / (D + 1))) by
           unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]
-          push_cast; ring)) (Q.add_le_add (Q.le_refl _) (Q.mul_le_mul_left' (ofInt_nonneg _)
+          first | iring | (push_cast; iring))) (Q.add_le_add (Q.le_refl _) (Q.mul_le_mul_left' (ofInt_nonneg _)
             (qfloor N (D + 1) D (Nat.le_refl _))))))
     have hm := div_le_of hML
     refine R.le_trans (R.add_le_add ht hm) (R.le_of_eqv (RE.eqv []
@@ -318,7 +319,7 @@ theorem pnt_pi (D : Nat) : ∀ N, NPi D ≤ N →
       (e2 := .const (mq N * (1 + mq 3 * invSucc D))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq,
           ofInt, invSucc, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-          Int.natCast_mul]; push_cast; ring))
+          Int.natCast_mul]; first | iring | (push_cast; iring)))
   have hX : R.Le (piR N * R.lnat N) (R.ofQ (mq N * (1 + mq 7 * invSucc D))) := by
     refine R.le_trans (div_le_of (R.le_trans hX1 (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _))
       hsum))) (R.le_trans (R.le_of_eqv (RE.eqv []
@@ -328,7 +329,7 @@ theorem pnt_pi (D : Nat) : ∀ N, NPi D ≤ N →
         fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq,
             ofInt, invSucc, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-            Int.natCast_mul]; push_cast; ring)) (R.ofQ_le (Q.mul_le_mul_left' (ofInt_nonneg _)
+            Int.natCast_mul]; first | iring | (push_cast; iring))) (R.ofQ_le (Q.mul_le_mul_left' (ofInt_nonneg _)
               (qfinal D))))
   -- the lower bound
   have hF : 2 * (N / (D + 2)) ≤ N := by
@@ -348,14 +349,14 @@ theorem pnt_pi (D : Nat) : ∀ N, NPi D ≤ N →
       (e2 := .const (mq N * (mq 7 * invSucc D))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, mq, ofInt, invSucc, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring))
+          show (1 : Q).den = 1 from rfl, Int.natCast_mul]; first | iring | (push_cast; iring)))
   · have hq : Q.Le (mq N + -mq B) (mq N * (mq 7 * invSucc D)) := by
       refine Q.le_trans (Q.le_of_eqv (show Q.Eqv (mq N + -mq B) (mq 2 * mq F) by
         rw [← hB]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den,
-          mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+          mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)))
         (Q.le_trans (Q.mul_le_mul_left' (ofInt_nonneg _) hFq) ?_)
       unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast
-      ring_nf
+      iring_nf
       have h0 : (0 : Int) ≤ (N : Int) * (D : Int) := Int.mul_nonneg (Int.natCast_nonneg _)
         (Int.natCast_nonneg _)
       omega

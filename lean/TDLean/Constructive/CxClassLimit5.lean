@@ -21,6 +21,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxClassLimit4
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -132,7 +133,7 @@ theorem fp_exp_alg (v l w : R) (hw : R.Eqv w (-v + -(l + l))) :
     (e2 := .add (.add (.neg (.var 1)) (.neg (.var 1))) (.add (.neg (.var 0)) (.neg (.add (.var 1) (.var 1)))))
     fun v => by
       simp only [RE.ev]; generalize v 0 = x0; generalize v 1 = x1; unfold Q.Eqv mq ofInt invSucc
-      simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; iring
 
 /-- The real constant: `π eᵛ · e^{(3/2)w′} e^{(1/2)w′} · M = (1/M) · π e^w` (`w′ = −v − 2ℓ = w`). -/
 theorem fp_real (P : Nat) (v w : R) (hw : R.Eqv w (-v + -(R.lnat P + R.lnat P))) :
@@ -161,7 +162,7 @@ theorem fp_real (P : Nat) (v w : R) (hw : R.Eqv w (-v + -(R.lnat P + R.lnat P)))
     (e1 := .mul (.mul (.var 0) (.mul (.mul (.const (invSucc P)) (.const (invSucc P))) (.var 1))) (.const (mq (P + 1))))
     (e2 := .mul (.const (invSucc P)) (.mul (.var 0) (.var 1))) fun v => by
       simp only [RE.ev]; generalize v 0 = x0; generalize v 1 = x1; unfold Q.Eqv mq ofInt invSucc
-      simp only [mul_num, mul_den]; push_cast; ring
+      simp only [mul_num, mul_den]; push_cast; iring
 
 theorem fp_cx_alg (A B C m nI T : Cx) : Eqv (A * ((B * C) * (m * nI) * T)) ((A * ((B * C) * m)) * nI * T) :=
   CE.eqv [A, B, C, m, nI, T]

@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSelInst
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -91,15 +92,15 @@ theorem sch_key (hs : 15 * r ≤ schS a r) :
       _ ≤ a := h3
   · unfold schA
     have h5 : a / r + 1 ≤ 2 ^ (Nat.log2 (a / r) + 1) := h2
-    have e : 2 ^ (Nat.log2 (a / r) + 1) = 2 * 2 ^ Nat.log2 (a / r) := by rw [Nat.pow_succ]; ring
+    have e : 2 ^ (Nat.log2 (a / r) + 1) = 2 * 2 ^ Nat.log2 (a / r) := by rw [Nat.pow_succ]; iring
     rw [e] at h5
     have h6 : (a / r + 1) * r ≤ 2 * 2 ^ Nat.log2 (a / r) * r := Nat.mul_le_mul_right _ h5
-    have e2 : (a / r + 1) * r = a / r * r + r := by ring
-    have e3 : 2 * 2 ^ Nat.log2 (a / r) * r = 2 * (r * 2 ^ Nat.log2 (a / r)) := by ring
+    have e2 : (a / r + 1) * r = a / r * r + r := by iring
+    have e3 : 2 * 2 ^ Nat.log2 (a / r) * r = 2 * (r * 2 ^ Nat.log2 (a / r)) := by iring
     omega
   · unfold schN0p
     have : 1 ≤ 24 * r * 2 ^ schA a r := Nat.mul_pos (by omega) (Nat.two_pow_pos _)
-    have e : 24 * r * 2 ^ schA a r = 24 * (r * 2 ^ schA a r) := by ring
+    have e : 24 * r * 2 ^ schA a r = 24 * (r * 2 ^ schA a r) := by iring
     omega
 
 include ha hr in
@@ -125,21 +126,21 @@ include ha hr in
 theorem schC0_succ : schC0 a r + 1 = 2 ^ schkc a r := by
   unfold schC0 schK schkc
   have h := schT_succ a r
-  have e : 2 ^ (40 * schI a r + 4) = 16 * 2 ^ (40 * schI a r) := by rw [Nat.pow_add]; ring
+  have e : 2 ^ (40 * schI a r + 4) = 16 * 2 ^ (40 * schI a r) := by rw [Nat.pow_add]; iring
   rw [e]; omega
 
 include ha hr in
 theorem sNT8 : 2 * (schN a r + 1) ^ 8 ≤ schT a r + 1 := by
   rw [schN_succ, schT_succ, ← Nat.pow_mul]
   have hi := schI_pos ha hr
-  calc 2 * 2 ^ (schI a r * 8) = 2 ^ (schI a r * 8 + 1) := by rw [Nat.pow_succ]; ring
+  calc 2 * 2 ^ (schI a r * 8) = 2 ^ (schI a r * 8 + 1) := by rw [Nat.pow_succ]; iring
     _ ≤ 2 ^ (40 * schI a r) := Nat.pow_le_pow_right (by decide) (by omega)
 
 include ha hr in
 theorem sNj : (schN a r + 1) * (schN a r + 1) + 1 ≤ 2 ^ schjj a r := by
   rw [schN_succ]; unfold schjj
   have e : 2 ^ (2 * schI a r + 1) = 2 ^ schI a r * 2 ^ schI a r + 2 ^ schI a r * 2 ^ schI a r := by
-    rw [Nat.pow_succ, Nat.mul_comm 2 (schI a r), Nat.pow_mul]; ring
+    rw [Nat.pow_succ, Nat.mul_comm 2 (schI a r), Nat.pow_mul]; iring
   rw [e]; have := Nat.one_le_two_pow (n := schI a r); have := Nat.mul_le_mul this this; omega
 
 theorem sj_le (a r : Nat) : schjj a r ≤ 3 * (schmη a r + 1) := by unfold schjj schmη schI; omega
@@ -150,7 +151,7 @@ theorem schN0p_eq (hs : 15 * r ≤ schS a r) : (schn1 r + 1) * 2 ^ ((schA a r - 
   have e1 : schA a r - 1 + 1 = schA a r := by omega
   rw [e1, k3]; unfold schn1
   have h2 : 24 * r - 1 + 1 = 24 * r := by omega
-  rw [h2]; ring
+  rw [h2]; iring
 
 include ha hr in
 theorem sN0m (hs : 15 * r ≤ schS a r) : 2 * schmη a r + 1 ≤ schN0p a r := by
@@ -168,19 +169,19 @@ theorem sNTp (hs : 15 * r ≤ schS a r) : 2 * (schN a r + 1) ^ 8 * E1 ^ (schN0p 
     exact Nat.pow_le_pow_left (show E1 ≤ 2 ^ 3 by decide) (8 * schI a r)
   calc 2 * 2 ^ (schI a r * 8) * E1 ^ (8 * schI a r) ≤ 2 * 2 ^ (schI a r * 8) * 2 ^ (3 * (8 * schI a r)) :=
         Nat.mul_le_mul_left _ h6
-    _ = 2 ^ (schI a r * 8 + 3 * (8 * schI a r) + 1) := by rw [Nat.pow_succ, Nat.pow_add]; ring
+    _ = 2 ^ (schI a r * 8 + 3 * (8 * schI a r) + 1) := by rw [Nat.pow_succ, Nat.pow_add]; iring
     _ ≤ 2 ^ (40 * schI a r) := Nat.pow_le_pow_right (by decide) (by omega)
 
 theorem schS'E (a r : Nat) (hr : 1 ≤ r) : schS' a r = Pmd (schN0p a r) (7 + 1) + 1 := by
   unfold Pmd schS' schN0p
   have h0 : 1 ≤ r * 2 ^ schA a r := Nat.mul_pos hr (Nat.two_pow_pos _)
-  have e0 : 24 * r * 2 ^ schA a r = 24 * (r * 2 ^ schA a r) := by ring
+  have e0 : 24 * r * 2 ^ schA a r = 24 * (r * 2 ^ schA a r) := by iring
   rw [e0]
   generalize r * 2 ^ schA a r = X at *
   have e1 : 24 * X - 1 + 1 = 24 * X := by omega
   rw [e1]
   have h : 1 ≤ 24 * X * 2 ^ (7 + 1) := Nat.mul_pos (by omega) (Nat.two_pow_pos _)
-  have e2 : 24 * X * 2 ^ (7 + 1) = 6144 * X := by ring
+  have e2 : 24 * X * 2 ^ (7 + 1) = 6144 * X := by iring
   omega
 
 include ha hr in
@@ -192,7 +193,7 @@ theorem schN0_ge : schT a r + 1 ≤ schN0 a r := by
     unfold schMz
     generalize 2 ^ (36 * schI a r) = X at hM ⊢
     obtain ⟨Y, rfl⟩ : ∃ Y, X = Y + 1 := ⟨X - 1, by omega⟩
-    simp only [Nat.add_sub_cancel]; ring
+    simp only [Nat.add_sub_cancel]; iring
   have h1 : 2 ^ (40 * schI a r) * 2 ≤ 2 ^ (36 * schI a r) * 2 ^ (36 * schI a r) := by
     rw [← Nat.pow_succ, ← Nat.pow_add]; exact Nat.pow_le_pow_right (by decide) (by omega)
   have h2 := Nat.one_le_two_pow (n := 40 * schI a r)
@@ -208,8 +209,8 @@ theorem strip_gap (T : Nat) : Q.Le (invSucc (2 * T + 1) + invSucc (8 * (2 * T + 
   unfold Q.Le invSucc; simp only [add_num, add_den]; push_cast
   have h : (0 : Int) ≤ ((T : Int) + 1) * ((T : Int) + 1) := Int.mul_nonneg (by omega) (by omega)
   have e1 : (1 * (8 * (2 * (T : Int) + 1) + 7 + 1) + 1 * (2 * (T : Int) + 1 + 1)) * ((T : Int) + 1) =
-      18 * (((T : Int) + 1) * ((T : Int) + 1)) := by ring
-  have e2 : 1 * ((2 * (T : Int) + 1 + 1) * (8 * (2 * (T : Int) + 1) + 7 + 1)) = 32 * (((T : Int) + 1) * ((T : Int) + 1)) := by ring
+      18 * (((T : Int) + 1) * ((T : Int) + 1)) := by iring
+  have e2 : 1 * ((2 * (T : Int) + 1 + 1) * (8 * (2 * (T : Int) + 1) + 7 + 1)) = 32 * (((T : Int) + 1) * ((T : Int) + 1)) := by iring
   rw [e1, e2]; omega
 
 theorem nat_le4 {x y y' w v : Nat} (hy : y ≤ y') (hw : 1 ≤ w) (hv : 1 ≤ v) : x * y ≤ x * y' * w * v :=
@@ -344,7 +345,7 @@ theorem selberg_sched {a r : Nat} (ha : 1 ≤ a) (hr : 1 ≤ r) (hs : 15 * r ≤
       calc 2 * 5 ^ (schS0 a r + schRb a r) * (bK (schAD' a r + 1) (schC0 a r) + 1)
           ≤ 5 ^ (2 * schRb a r) * (schS0 a r + schN0p a r + 1) * (2 * 5 ^ (schS0 a r + schRb a r) *
             (bK (schAD' a r + 1) (schC0 a r) + 1)) := Nat.le_mul_of_pos_left _ h3
-        _ = _ := by ring
+        _ = _ := by iring
     have := Nat.le_trans h2 (Nat.le_mul_of_pos_left (schWv a r) h1)
     unfold schN1; omega
   -- the ζ-head

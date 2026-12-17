@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxFamOdd2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -53,7 +54,7 @@ theorem famF_pt (A : AdmW) {u : R} {Bu : Nat} (hu : R.Le (R.abs u) (R.ofQ (mq Bu
   refine R.le_trans (qbd_mul (Q.mul_nonneg (ofInt_nonneg _) (Q.mul_nonneg (invSucc_nonneg n) (invSucc_nonneg n)))
     (ps_H_bd A ps_abs0 (z := ⟨x, R.ofQ 0⟩) hx) (eIm_bd hu (z := ⟨x, R.ofQ 0⟩) fam_abs0)) (R.le_of_eqv (R.ofQ_eqv ?_))
   generalize invSucc n = i; generalize A.CH = c; generalize eB (Bu * 0) = e
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 theorem famF_dec (A : AdmW) {u : R} {Bu : Nat} (hu : R.Le (R.abs u) (R.ofQ (mq Bu))) :
     TDecay (fun x => psP A 0 x * famE u x) (A.CH * (2 * eB (Bu * 0))) :=

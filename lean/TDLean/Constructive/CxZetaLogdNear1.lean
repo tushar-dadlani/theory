@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEFRightLogd
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -79,7 +80,7 @@ theorem q_rad (a : Nat) : Q.Le (mq 10 * invSucc (64 * (a + 2))) (invSucc (4 * a 
 
 theorem q_near1 (a : Nat) : Q.Le (invSucc (2 * a + 3) + invSucc (4 * a + 7)) (invSucc (a + 1)) := by
   refine Q.le_trans (Q.le_of_eqv (show Q.Eqv (invSucc (2 * a + 3) + invSucc (4 * a + 7)) (mq 3 * invSucc (4 * a + 7)) by
-    unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)) ?_
+    unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring)) ?_
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; omega
 
 /-- The bound of `ζ` near `Re s = 1` at scale `a`. -/

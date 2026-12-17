@@ -11,6 +11,7 @@
 -/
 import TDLean.Constructive.CxMuContour
 import TDLean.Constructive.CxPsiDiff
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -43,7 +44,7 @@ theorem SBM_le (j : Nat) : Q.Le (SBM j) (SB j) := by
   unfold SBM SB Q.Le mq ofInt; simp only [add_num, add_den, mul_num, mul_den,
     show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast
   have h : (0 : Int) ≤ (j : Int) * j := Int.mul_nonneg (by omega) (by omega)
-  revert h; ring_nf; intro h; omega
+  revert h; iring_nf; intro h; omega
 
 theorem tot_mono {P P' E E' V V' : R} {m : Q} (hm : Q.Le 0 m) (hP : R.Le P P') (hE : R.Le E E') (hV : R.Le V V') :
     R.Le (P + ((E * R.ofQ (mq 2) + E * R.ofQ (mq 2)) + (E * R.ofQ (mq 2) + E * R.ofQ (mq 2)) +
@@ -141,7 +142,7 @@ theorem mertN_diff (N : Nat) : ∀ k, R.Le (R.abs (mertN (N + k) + -mertN N)) (R
 theorem qhalf_step (H : Nat) : Q.Le (mq H * mq H * invSucc 1 + mq H) (mq (H + 1) * mq (H + 1) * invSucc 1) := by
   unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
   have h : (0 : Int) ≤ (H : Int) * H := Int.mul_nonneg (by omega) (by omega)
-  revert h; ring_nf; intro h; omega
+  revert h; iring_nf; intro h; omega
 
 /-- **`|M₁(X+H) − M₁(X) − H·M(X)| ≤ H²/2`**. -/
 theorem m1_diff (N : Nat) : ∀ H, R.Le (R.abs (m1 (N + H) + -m1 N + -(R.ofQ (mq H) * mertN N)))

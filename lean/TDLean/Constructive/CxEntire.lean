@@ -21,6 +21,7 @@
 -/
 import TDLean.Constructive.CxXiData
 import TDLean.Constructive.CxDeriv2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -49,7 +50,7 @@ theorem deriv_unique2 {D1 D2 : Cx → Prop} {G : Cx → Cx} (hGe : ∀ {a b : Cx
   exact R.le_trans r (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc k + invSucc k))
     (e2 := .add (.const 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
 
 theorem self64 (z : Cx) : R.Le (norm (z + -z)) (R.ofQ (invSucc 63)) :=
   R.le_trans (R.le_of_eqv (norm_zero_eqv (sub_self_zero _))) (R.ofQ_le (invSucc_nonneg _))

@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaNear
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -96,9 +97,9 @@ theorem bin_mul_fact : ∀ a b, bin (a + b) a * nfact a * nfact b =
     calc (bin (a + b + 1) a + bin (a + b + 1) (a + 1)) * nfact (a + 1) * nfact (b + 1)
         = (a + 1) * (bin (a + b + 1) a * nfact a * nfact (b + 1)) +
           (b + 1) * (bin (a + b + 1) (a + 1) * nfact (a + 1) * nfact b) := by
-          rw [nfact_succ a, nfact_succ b]; ring
+          rw [nfact_succ a, nfact_succ b]; iring
       _ = (a + 1) * nfact (a + b + 1) + (b + 1) * nfact (a + b + 1) := by rw [h1, h2]
-      _ = (a + b + 1 + 1) * nfact (a + b + 1) := by ring
+      _ = (a + b + 1 + 1) * nfact (a + b + 1) := by iring
 
 /-! ## Euclid for primes -/
 
@@ -219,7 +220,7 @@ theorem R.lg_mul {a b : Nat} (ha : 1 ≤ a) (hb : 1 ≤ b) :
   obtain ⟨a', rfl⟩ : ∃ a', a = a' + 1 := ⟨a - 1, by omega⟩
   obtain ⟨b', rfl⟩ : ∃ b', b = b' + 1 := ⟨b - 1, by omega⟩
   have e : (a' + 1) * (b' + 1) - 1 = a' + b' + a' * b' := by
-    rw [show (a' + 1) * (b' + 1) = a' + b' + a' * b' + 1 by ring]; rfl
+    rw [show (a' + 1) * (b' + 1) = a' + b' + a' * b' + 1 by iring]; rfl
   unfold R.lg; rw [e]; exact R.eqv_symm (R.lnat_add a' b')
 
 theorem R.lg_one : R.Eqv (R.lg 1) (R.ofQ 0) := R.lnat_zero
@@ -241,7 +242,7 @@ theorem R.lg_pow4 : ∀ n, R.Eqv (R.lg (4 ^ n)) (R.ofQ (mq n) * R.lg 4)
       (e2 := .mul (.const (mq (n + 1))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x
         unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-        push_cast; ring
+        first | iring | (push_cast; iring)
 
 /-- **`log 4 ≤ 2`**, from `e ≥ 2`. -/
 theorem R.lg4_le : R.Le (R.lg 4) (R.ofQ 2) := by
@@ -278,7 +279,7 @@ theorem R.theta_mono (N : Nat) : ∀ d, R.Le (R.theta N) (R.theta (N + d))
   | d + 1 => R.le_trans (R.theta_mono N d) (R.le_of_eqv_of_le (RE.eqv [R.theta (N + d)]
       (e1 := .var 0) (e2 := .add (.var 0) (.const 0)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
       (R.add_le_add (R.le_refl _) (R.theta_term_nonneg (N + d))))
 
 /-- `θ(n + i) = θ(n) + log Π_{n < p ≤ n+i} p`. -/
@@ -286,7 +287,7 @@ theorem R.theta_shift (n : Nat) : ∀ i, R.Eqv (R.theta (n + i)) (R.theta n + R.
   | 0 => R.eqv_trans (RE.eqv [R.theta n] (e1 := .var 0) (e2 := .add (.var 0) (.const 0))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
       (R.add_respects (R.eqv_refl _) (R.eqv_symm R.lg_one))
   | i + 1 => by
     have ih := R.theta_shift n i
@@ -300,7 +301,7 @@ theorem R.theta_shift (n : Nat) : ∀ i, R.Eqv (R.theta (n + i)) (R.theta n + R.
         (e1 := .add (.add (.var 0) (.var 1)) (.const 0)) (e2 := .add (.var 0) (.var 1))
         fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
     | true =>
       simp only [cond]
       refine R.eqv_trans (R.add_respects ih (R.eqv_refl _)) (R.eqv_trans ?_
@@ -333,7 +334,7 @@ theorem R.theta_pow2 : ∀ k, R.Le (R.theta (2 ^ k)) (R.ofQ (mq (2 ^ k)) * R.lg 
       (e2 := .mul (.const (mq (2 ^ k + 2 ^ k))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; generalize 2 ^ k = P
         unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-        push_cast; ring
+        first | iring | (push_cast; iring)
 
 /-- **The Chebyshev bound**: `θ(N) ≤ 2N log 4`. -/
 theorem R.theta_le (N : Nat) : R.Le (R.theta N) (R.ofQ (mq (2 * N)) * R.lg 4) := by
@@ -359,6 +360,6 @@ theorem R.chebyshev (N : Nat) : R.Le (R.theta N) (R.ofQ (mq (4 * N))) :=
       (e2 := .const (mq (4 * N))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
           Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-        push_cast; ring)))
+        first | iring | (push_cast; iring))))
 
 end TDLean.Constructive

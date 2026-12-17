@@ -11,6 +11,7 @@
 import TDLean.Constructive.CxZFHMuSides
 import TDLean.Constructive.CxZFHRate
 import TDLean.Constructive.CxLogThree
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -67,7 +68,7 @@ theorem uHyp_of {A : Nat} (hA1 : 1 ≤ A)
     (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hn) (R.le_trans (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (mq 2)) (.const (mq A))) (e2 := .mul (.const (mq (2 * A))) (.const 1)) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring))
+          show (1 : Q).den = 1 from rfl]; push_cast; iring))
       (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) h1))))
 
 end ZFC
@@ -87,11 +88,11 @@ theorem eHm_le (P : ZFC) (N U : Nat) (hT : P.T = (N + 1) ^ 3) : R.Le (P.eHm N U)
   refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hB) (R.le_of_eqv (RE.eqv []
       (e1 := .mul (.const (mq U)) (.const 16)) (e2 := .const (mq (16 * U))) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (16 : Q).num = 16 from rfl,
-          show (16 : Q).den = 1 from rfl]; push_cast; ring))
+          show (16 : Q).den = 1 from rfl]; push_cast; iring))
 
 theorem SBM_eqv (j : Nat) : Q.Eqv (SBM j) (mq (j + 2)) := by
   unfold SBM mq ofInt; unfold Q.Eqv; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- The Perron term `≤ 256(t+3)(j_c+2)` at `T = (N+1)³`, `W = t(2N+4)`. -/
 theorem perr_leM (P : ZFC) (N t : Nat) (hT : P.T = (N + 1) ^ 3) :
@@ -106,7 +107,7 @@ theorem perr_leM (P : ZFC) (N t : Nat) (hT : P.T = (N + 1) ^ 3) :
   rw [hT]
   refine Q.le_trans (Q.le_of_le_of_eqv (Q.le_refl _) (Q.mul_respects (Q.eqv_refl _) (SBM_eqv _)))
     (Q.le_trans (q_mul_le_r (ofInt_nonneg _) (q_perr N t)) (Q.le_of_eqv ?_))
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- The polynomial `M_μ(U, b)`. -/
 abbrev Mμ (U j b : Nat) : Nat := 128 * U + 256 * (2 * (3 * b + 2) + 3) * (j + 2) + (16 * (3 * b + 2) + 24) * (2 * U)
@@ -154,7 +155,7 @@ theorem mu_rate_b {σ0 : Q} {m0 j m : Nat} (hh : Q.Le (invSucc 1) (sLo σ0 m0 m)
       (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq (16 * (2 * A)))) (.const 2))
         (e2 := .const (mq (32 * (2 * A)))) fun _ => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-            show (2 : Q).den = 1 from rfl]; push_cast; ring))
+            show (2 : Q).den = 1 from rfl]; push_cast; iring))
   have hpe := perr_leM P N (2 * (Nat.log2 ((N + 1) ^ 3 + 1) + 1)) hT
   have ha : R.Le (R.ofQ (mq (16 * (Nat.log2 ((N + 1) ^ 3 + 2) + 1) + 24)) * P.aLM N (2 * A))
       (R.ofQ (mq ((16 * (3 * b + 2) + 24) * (2 * (2 * A)))) * R.exp (R.ofQ (σ1 (sLo σ0 m0 m) mP) * xlog N)) := by
@@ -165,7 +166,7 @@ theorem mu_rate_b {σ0 : Q} {m0 j m : Nat} (hh : Q.Le (invSucc 1) (sLo σ0 m0 m)
       (e2 := .mul (.const (mq ((16 * (3 * b + 2) + 24) * (2 * (2 * A))))) (.var 0))
       fun v => by
         simp only [RE.ev]; generalize v 0 = y
-        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   have hp3 : R.Le (pB1 N (cj P.jc) P.T (2 * (Nat.log2 ((N + 1) ^ 3 + 1) + 1) * (2 * N + 4)) * R.ofQ (SBM P.jc))
       (R.ofQ (mq (256 * (2 * (3 * b + 2) + 3) * (P.jc + 2)))) :=
     R.le_trans hpe (mq_mono (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (by omega))))
@@ -178,7 +179,7 @@ theorem mu_rate_b {σ0 : Q} {m0 j m : Nat} (hh : Q.Le (invSucc 1) (sLo σ0 m0 m)
       (e1 := .add (.add (.const (mq (32 * (2 * A)))) (.const (mq (32 * (2 * A)))))
         (.add (.const (mq (32 * (2 * A)))) (.const (mq (32 * (2 * A))))))
       (e2 := .const (mq (128 * (2 * A)))) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))
   refine R.le_trans (R.add_le_add (R.add_le_add e4 ha) hp3) (R.le_trans (comb_gen (R.ofQ_le (ofInt_nonneg _))
     (R.ofQ_le (ofInt_nonneg _)) hE1 (R.ofQ_le (ofInt_nonneg _))) (R.mul_le_mul_nonneg (R.le_of_eqv ?_) hE0))
   exact RE.eqv [] (e1 := .add (.add (.const (mq (128 * (2 * A))))
@@ -186,7 +187,7 @@ theorem mu_rate_b {σ0 : Q} {m0 j m : Nat} (hh : Q.Le (invSucc 1) (sLo σ0 m0 m)
       (.const (mq ((16 * (3 * b + 2) + 24) * (2 * (2 * A))))))
     (e2 := .const (mq (Mμ (2 * A) jc b))) fun _ => by
       have e1 : P.jc = jc := rfl
-      simp only [RE.ev]; rw [e1]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; rw [e1]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
 
 end Cx
 

@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSDnFour2
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,18 +33,18 @@ theorem leg_mod_mulN (p M Y : Nat) (hd : (p : Int) ∣ (M : Int)) : leg p ((Y % 
   obtain ⟨k, hk⟩ := nmodN Y M
   obtain ⟨c, hc⟩ := hd
   rw [hk]
-  exact ⟨-(c * k), by rw [hc]; ring⟩
+  exact ⟨-(c * k), by rw [hc]; iring⟩
 
 theorem unit_of_bezN {p a b : Nat} (h3 : 3 ≤ p) (h : (p : Int) ∣ (a : Int) * (b : Int) - 1) : ¬ (p : Int) ∣ (b : Int) := by
   intro ⟨c, hc⟩
   obtain ⟨d, hd⟩ := h
-  exact not_dvd_small h3 (n := 1) (by decide) (by decide) ⟨a * c - d, by rw [hc] at hd; linear_combination -hd⟩
+  exact not_dvd_small h3 (n := 1) (by decide) (by decide) ⟨a * c - d, by rw [hc] at hd; ilinear_combination -hd⟩
 
 /-- `χ_p((xK)² + (xL)²) = χ_p(K² + L²)` for a unit `x`. -/
 theorem leg_scaleN {p : Nat} (hp : IsPrime p) (h3 : 3 ≤ p) {x : Nat} (hx : ¬ (p : Int) ∣ (x : Int)) (K L : Nat) :
     leg p (((x * K : Nat) : Int) ^ 2 + ((x * L : Nat) : Int) ^ 2) = leg p ((K * K + L * L : Nat) : Int) := by
   rw [show ((x * K : Nat) : Int) ^ 2 + ((x * L : Nat) : Int) ^ 2 = (x : Int) ^ 2 * ((K * K + L * L : Nat) : Int) by
-    push_cast; ring]
+    push_cast; iring]
   exact leg_sq_mul hp h3 _ _ hx
 
 theorem sq_modN (v w p : Nat) : ((v % p) * (v % p) + (w % p) * (w % p)) % p = (v * v + w * w) % p := by
@@ -72,8 +73,8 @@ theorem rhatPQ {P S q0 : Nat} (hp : IsPrime (P + 1)) (hq : IsPrime (S + 1)) (hp3
   have hyu : ¬ ((S + 1 : Nat) : Int) ∣ (y : Int) := by
     have := invp_mul hq (P + 1) (not_dvd_primeN hp hq hpq); rw [hy] at this
     exact unit_of_bezN hq3 this
-  have hdp : ((P + 1 : Nat) : Int) ∣ ((q0 + 1 : Nat) : Int) := ⟨((S + 1 : Nat) : Int), by rw [h0]; push_cast; ring⟩
-  have hdq : ((S + 1 : Nat) : Int) ∣ ((q0 + 1 : Nat) : Int) := ⟨((P + 1 : Nat) : Int), by rw [h0]; push_cast; ring⟩
+  have hdp : ((P + 1 : Nat) : Int) ∣ ((q0 + 1 : Nat) : Int) := ⟨((S + 1 : Nat) : Int), by rw [h0]; push_cast; iring⟩
+  have hdq : ((S + 1 : Nat) : Int) ∣ ((q0 + 1 : Nat) : Int) := ⟨((P + 1 : Nat) : Int), by rw [h0]; push_cast; iring⟩
   have hb' : (((P + 1) * (S + 1) : Nat) : Int) ∣ (((S + 1) * x + (P + 1) * y : Nat) : Int) - 1 := by
     have e : (S + 1) * x + (P + 1) * y = (S + 1) * x + (P + 1) * y := rfl
     rw [Nat.mul_comm (S + 1) x, Nat.mul_comm (P + 1) y] at hb ⊢; exact hb
@@ -99,7 +100,7 @@ theorem rhatPQ {P S q0 : Nat} (hp : IsPrime (P + 1)) (hq : IsPrime (S + 1)) (hp3
   refine eqv_trans (eqv_symm (ofZ_mul _ _)) (eqv_of_eqP (congrArg ofZ ?_))
   rw [leg_scaleN hp hp3 hxu, leg_scaleN hq hq3 hyu, chiPQN_leg hp hq hp3 hq3,
     leg_mod_mulN _ _ _ (by rw [← h0]; exact hdp), leg_mod_mulN _ _ _ (by rw [← h0]; exact hdq)]
-  push_cast; ring
+  push_cast; iring
 
 /-- **`χ_{pq}` is invariant under scaling by `c = 4⁻¹ mod pq`.** -/
 theorem scalePQ {P S q0 : Nat} (hp : IsPrime (P + 1)) (hq : IsPrime (S + 1)) (hp3 : 3 ≤ P + 1) (hq3 : 3 ≤ S + 1)
@@ -107,16 +108,16 @@ theorem scalePQ {P S q0 : Nat} (hp : IsPrime (P + 1)) (hq : IsPrime (S + 1)) (hp
     chiPQN (P + 1) (S + 1) (((c4P q0 * k) * (c4P q0 * k) + (c4P q0 * l) * (c4P q0 * l)) % (q0 + 1)) =
       chiPQN (P + 1) (S + 1) ((k * k + l * l) % (q0 + 1)) := by
   obtain ⟨m, hm⟩ := c4P_spec q0 hq0
-  have hdp : ((P + 1 : Nat) : Int) ∣ ((q0 + 1 : Nat) : Int) := ⟨((S + 1 : Nat) : Int), by rw [h0]; push_cast; ring⟩
-  have hdq : ((S + 1 : Nat) : Int) ∣ ((q0 + 1 : Nat) : Int) := ⟨((P + 1 : Nat) : Int), by rw [h0]; push_cast; ring⟩
+  have hdp : ((P + 1 : Nat) : Int) ∣ ((q0 + 1 : Nat) : Int) := ⟨((S + 1 : Nat) : Int), by rw [h0]; push_cast; iring⟩
+  have hdq : ((S + 1 : Nat) : Int) ∣ ((q0 + 1 : Nat) : Int) := ⟨((P + 1 : Nat) : Int), by rw [h0]; push_cast; iring⟩
   have hu : ∀ {r : Nat}, 3 ≤ r → (r : Int) ∣ ((q0 + 1 : Nat) : Int) → ¬ (r : Int) ∣ (c4P q0 : Int) := by
     intro r hr3 hd
     obtain ⟨c, hc⟩ := hd
-    exact unit_of_bezN (a := 4) hr3 ⟨m * c, by push_cast at hm hc ⊢; rw [hm, hc]; ring⟩
+    exact unit_of_bezN (a := 4) hr3 ⟨m * c, by push_cast at hm hc ⊢; rw [hm, hc]; iring⟩
   rw [chiPQN_leg hp hq hp3 hq3, chiPQN_leg hp hq hp3 hq3, leg_mod_mulN _ _ _ hdp, leg_mod_mulN _ _ _ hdq,
     leg_mod_mulN _ _ _ hdp, leg_mod_mulN _ _ _ hdq]
   have e : (((c4P q0 * k) * (c4P q0 * k) + (c4P q0 * l) * (c4P q0 * l) : Nat) : Int) =
-      (c4P q0 : Int) ^ 2 * ((k * k + l * l : Nat) : Int) := by push_cast; ring
+      (c4P q0 : Int) ^ 2 * ((k * k + l * l : Nat) : Int) := by push_cast; iring
   rw [e, leg_sq_mul hp hp3 _ _ (hu hp3 hdp), leg_sq_mul hq hq3 _ _ (hu hq3 hdq)]
 
 end Cx

@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxExpLog
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -18,7 +19,7 @@ macro "qrh2" : tactic =>
   `(tactic| (simp only [RE.ev]; unfold Q.Eqv; (try unfold invSucc); simp only [add_num, add_den, neg_num,
     neg_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; try ring))
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; try iring))
 
 /-- **Rounding**: `n = ⌊q + 1/2⌋`. -/
 def Q.rnd (q : Q) : Int := (2 * q.num + q.den) / (2 * q.den)
@@ -33,14 +34,14 @@ theorem Q.rnd_close (q : Q) : Q.Le (q + -ofInt (Q.rnd q)) (invSucc 1) ∧
   unfold Q.rnd
   generalize (2 * q.num + q.den) / (2 * q.den) = n at e ⊢
   generalize (2 * q.num + q.den) % (2 * q.den) = r at e r0 r1
-  have e' : 2 * ((q.den : Int) * n) + r = 2 * q.num + q.den := by rw [← e]; ring
+  have e' : 2 * ((q.den : Int) * n) + r = 2 * q.num + q.den := by rw [← e]; iring
   constructor
   · unfold Q.Le ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast
-    have : q.num * 1 + -n * q.den = q.num - q.den * n := by ring
-    rw [this]; ring_nf; ring_nf at e'; omega
+    have : q.num * 1 + -n * q.den = q.num - q.den * n := by iring
+    rw [this]; iring_nf; iring_nf at e'; omega
   · unfold Q.Le ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast
-    have : n * q.den + -q.num * 1 = q.den * n - q.num := by ring
-    rw [this]; ring_nf; ring_nf at e'; omega
+    have : n * q.den + -q.num * 1 = q.den * n - q.num := by iring
+    rw [this]; iring_nf; iring_nf at e'; omega
 
 namespace Cx
 
@@ -60,7 +61,7 @@ theorem R.eqv_zero_of_sq {s : R} (h : R.Le (s * s) (R.ofQ 0)) : R.Eqv s (R.ofQ 0
   exact R.eqv_zero_of_abs_le (R.le_of_le_add_small (c := 1) fun k => R.le_trans (hk k) (R.le_of_eqv
     (RE.eqv [] (e1 := .const (invSucc k)) (e2 := .add (.const 0) (.const (ofInt ((1 : Nat) : Int) * invSucc k)))
       fun v => by simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num,
-        mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring)))
+        mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))))
 
 theorem R.le_zero_of_one_add {y : R} (h : R.Le (R.ofQ 1 + y) (R.ofQ 1)) : R.Le y (R.ofQ 0) :=
   R.le_trans (R.le_of_eqv (RE.eqv [y] (e1 := .var 0) (e2 := .add (.add (.const 1) (.var 0)) (.neg (.const 1)))
@@ -190,7 +191,7 @@ theorem R.cos_one_zero {y : R} (hc : R.Eqv (R.cos y) (R.ofQ 1))
     R.le_trans (hk k) (R.le_trans (R.ofQ_le (invSucc_anti (Nat.le_succ k))) (R.le_of_eqv (RE.eqv []
       (e1 := .const (invSucc k)) (e2 := .add (.const 0) (.const (ofInt ((1 : Nat) : Int) * invSucc k)))
         fun v => by simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num,
-          mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))))
+          mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))))
   exact R.eqv_trans (R.eqv_symm huu) (R.eqv_trans (R.add_respects hu0 hu0) (RE.eqv []
     (e1 := .add (.const 0) (.const 0)) (e2 := .const 0) fun v => by qr2))
 
@@ -201,7 +202,7 @@ theorem ee_int (n : Int) : Eqv (exp (c2pi * ofR (R.ofQ (ofInt n)))) (ofR (R.ofQ 
     refine eqv_trans (ee_respects ?_) (ee_negnat (m + 1))
     exact RE.eqv [] (e1 := .const (ofInt (Int.negSucc m))) (e2 := .neg (.const (mq (m + 1)))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [neg_num, neg_den]; push_cast
-      rw [Int.negSucc_eq] <;> (try push_cast) <;> (try ring)
+      rw [Int.negSucc_eq] <;> (try push_cast) <;> (try iring)
 
 theorem exp_neg_one {X : Cx} (h : Eqv (exp X) (ofR (R.ofQ 1))) : Eqv (exp (-X)) (ofR (R.ofQ 1)) :=
   eqv_trans (eqv_symm (mul_one_eqv _)) (eqv_trans (mul_respects (eqv_refl _) (eqv_symm h))
@@ -253,7 +254,7 @@ theorem exp_one_int {z : Cx} (h : Eqv (exp z) (ofR (R.ofQ 1))) :
         (R.le_trans (R.mul_le_mul_nonneg R.pi_le_four (R.ofQ_le (invSucc_nonneg 15))) (R.le_of_eqv (RE.eqv []
           (e1 := .mul (.const 4) (.const (invSucc 15))) (e2 := .const (invSucc 3)) fun v => by
             simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [mul_num, mul_den,
-              show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl] <;> (try push_cast) <;> (try ring)))))
+              show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl] <;> (try push_cast) <;> (try iring)))))
   have hy0 := R.cos_one_zero hcos hb
   exact eqv_of_sub_zero ⟨hre, hy0⟩
 

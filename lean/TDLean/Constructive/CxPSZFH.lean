@@ -14,6 +14,7 @@ import TDLean.Constructive.CxGronwall
 import TDLean.Constructive.CxBudgetRest
 import TDLean.Constructive.CxZFHPS
 import TDLean.Constructive.CxRHMertensHalf
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -37,12 +38,12 @@ abbrev qP (r i : Nat) : Q := 2 + -(mq i * invSucc r)
 
 theorem qP_succ (r i : Nat) : Q.Eqv (qP r i + -invSucc r) (qP r (i + 1)) := by
   unfold qP Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem qP_end (r : Nat) : Q.Eqv (qP r (2 * (r + 1))) 0 := by
   unfold qP Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
     show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-    show (0 : Q).den = 1 from rfl]; push_cast; ring
+    show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem qP_bounds (r i : Nat) (hi : i ≤ 2 * (r + 1)) : Q.Le 0 (qP r i) ∧ Q.Le (qP r i) 2 := by
   constructor
@@ -60,7 +61,7 @@ theorem q_final (X : Nat) (hX : 1 ≤ X) :
   have a1 : (0 : Int) ≤ (Y : Int) := Int.natCast_nonneg Y
   have a2 := Int.mul_nonneg a1 a1
   have a3 := Int.mul_nonneg a2 a1
-  ring_nf; ring_nf at a2 a3; omega
+  iring_nf; iring_nf at a2 a3; omega
 
 theorem path_mem {θ : Q} {m S : Nat} {s : Cx} (hre : R.Le (R.ofQ θ + R.ofQ (invSucc m)) s.re)
     (hS : R.Le (norm s) (R.ofQ (mq S))) {q : Q} (hq0 : Q.Le 0 q) (hq2 : Q.Le q 2) :
@@ -72,7 +73,7 @@ theorem path_mem {θ : Q} {m S : Nat} {s : Cx} (hre : R.Le (R.ofQ θ + R.ofQ (in
   exact R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hS hq) (R.le_of_eqv (RE.eqv []
     (e1 := .add (.const (mq S)) (.const 2)) (e2 := .const (mq (S + 2))) fun _ => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (2 : Q).num = 2 from rfl,
-        show (2 : Q).den = 1 from rfl]; push_cast; ring)))
+        show (2 : Q).den = 1 from rfl]; push_cast; iring)))
 
 theorem start_bd {s : Cx} (h0 : R.Le (R.ofQ 0) s.re) {q : Q} (hq : Q.Eqv q 2) {j S : Nat}
     (hs : ZStrip j (s + ofR (R.ofQ q))) (hS : R.Le (norm (s + ofR (R.ofQ q))) (R.ofQ (mq S))) :
@@ -116,7 +117,7 @@ theorem ps_zfhp {θ : Q} (h0θ : Q.Le 0 θ) (hP : PNTPowerSaving (R.ofQ θ)) : Z
         (eta_norm_le _ _) (dLim_bd _)) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq (etaB (4 * m + 3) (S + 2 + 3))))
           (.const (mq (C * dKm (S + 2 + 3) * (4 * m + 3 + 2) + 2))))
           (e2 := .const (mq (etaB (4 * m + 3) (S + 2 + 3) + (C * dKm (S + 2 + 3) * (4 * m + 3 + 2) + 2)))) fun _ => by
-            simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))))
+            simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))))
         (norm_nonneg _))))
   generalize etaB (4 * m + 3) (S + 2 + 3) + (C * dKm (S + 2 + 3) * (4 * m + 3 + 2) + 2) = B at hB
   refine ⟨24 * E1 ^ (4 * B), fun j S' s hs hS' hS hre => ?_⟩
@@ -151,7 +152,7 @@ theorem ps_zfhp {θ : Q} (h0θ : Q.Le 0 θ) (hP : PNTPowerSaving (R.ofQ θ)) : Z
     unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; omega
   have hq0 : Q.Eqv (qP r 0) 2 := by
     unfold qP Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-      show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+      show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
   have ha := start_bd hs0 hq0 (md_edom h0 (mdz _ (hp 0 (Nat.zero_le _)))).1 (md_edom h0 (mdz _ (hp 0 (Nat.zero_le _)))).2
   have gr := gronwall (D := fun z => R.Le (R.ofQ θ + R.ofQ (invSucc m)) z.re ∧ R.Le (norm z) (R.ofQ (mq (S + 2))))
     hDe hd (fun a b _ _ h => zeta1_resp _ _ _ _ h) hB0 hB (fun i => s + ofR (R.ofQ (qP r i))) hp
@@ -161,7 +162,7 @@ theorem ps_zfhp {θ : Q} (h0θ : Q.Le 0 θ) (hP : PNTPowerSaving (R.ofQ θ)) : Z
   have hNh : R.Le (R.ofQ (mq (2 * (r + 1))) * norm (ofR (R.ofQ (-invSucc r)))) (R.ofQ 2) :=
     R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hnh) (R.le_of_eqv (R.eqv_trans (ofQ_mulE _ _)
       (R.ofQ_eqv (by unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-        show (2 : Q).den = 1 from rfl]; push_cast; ring))))
+        show (2 : Q).den = 1 from rfl]; push_cast; iring))))
   have hn0 := norm_nonneg (ofR (R.ofQ (-invSucc r)))
   generalize norm (ofR (R.ofQ (-invSucc r))) = u at hnh hh hhB gr hNh hn0
   have hX : R.Le (R.ofQ (invSucc 11) * R.ofQ (invSucc (E1 ^ (4 * B) - 1)))
@@ -173,7 +174,7 @@ theorem ps_zfhp {θ : Q} (h0θ : Q.Le 0 θ) (hP : PNTPowerSaving (R.ofQ θ)) : Z
     refine R.le_trans (R.mul_le_mul_left' (R.mul_nonneg (R.ofQ_le (by decide)) hB0) hNh) (R.le_of_eqv ?_)
     exact RE.eqv [] (e1 := .mul (.mul (.const 2) (.const (mq B))) (.const 2)) (e2 := .const (mq (4 * B))) fun _ => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-        show (2 : Q).den = 1 from rfl]; push_cast; ring
+        show (2 : Q).den = 1 from rfl]; push_cast; iring
   have hY : R.Le (-(R.ofQ (mq 2) * R.ofQ (invSucc (48 * E1 ^ (4 * B)))))
       (-(R.ofQ (mq (2 * (r + 1))) * (u * R.ofQ (invSucc (48 * E1 ^ (4 * B)))))) := by
     refine R.neg_le_neg (R.le_trans (R.le_of_eqv (RE.eqv [R.ofQ (mq (2 * (r + 1))), u, R.ofQ (invSucc (48 * E1 ^ (4 * B)))]
@@ -197,10 +198,10 @@ theorem rh_iff_ps : RiemannHypothesisU ↔ ∀ m : Nat, PNTPowerSaving (R.ofQ (i
   · intro h m
     have hz := rhU_zfhpU h
     have hθ : Q.Lt (invSucc 1) (invSucc 1 + invSucc (m + 2)) := by
-      unfold Q.Lt invSucc; simp only [add_num, add_den]; push_cast; ring_nf; omega
+      unfold Q.Lt invSucc; simp only [add_num, add_den]; push_cast; iring_nf; omega
     have hθ1 : Q.Lt (invSucc 1 + invSucc (m + 2)) 1 := by
       unfold Q.Lt invSucc; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+        show (1 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
     exact pns_mono (zfh_power_saving hz (Q.le_refl _) hθ hθ1) (Q.add_le_add (Q.le_refl _) (invSucc_anti (by omega)))
   · intro h
     refine zfhp_rhU fun m S => ?_

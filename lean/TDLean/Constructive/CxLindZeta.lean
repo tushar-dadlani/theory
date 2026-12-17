@@ -12,6 +12,7 @@
 import TDLean.Constructive.CxLindRect
 import TDLean.Constructive.CxThreeUpperB
 import TDLean.Constructive.CxZFHMuRate
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -30,7 +31,7 @@ abbrev δM (M : Nat) : Q := q1673 * invSucc M
 theorem sLo3_half (M : Nat) : Q.Eqv (sLo3 (invSucc 1) M M) (invSucc 1 + δM M) := by
   unfold δM sLo3 sLo thS mq ofInt rho invSucc
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, show q1673.num = 1673 from rfl,
-    show q1673.den = 256 from rfl]; push_cast; ring
+    show q1673.den = 256 from rfl]; push_cast; iring
 
 theorem δM_nonneg (M : Nat) : Q.Le 0 (δM M) := Q.mul_nonneg (by decide) (invSucc_nonneg _)
 
@@ -40,7 +41,7 @@ theorem δM_le (M : Nat) (hM : 27 ≤ M) : Q.Le (δM M) (invSucc 3) := by
 
 theorem δM_gt (M : Nat) : Q.Lt (invSucc 1 + invSucc M) (invSucc 1 + δM M) := by
   unfold δM Q.Lt invSucc; simp only [add_num, add_den, mul_num, mul_den, show q1673.num = 1673 from rfl,
-    show q1673.den = 256 from rfl]; push_cast; ring_nf; omega
+    show q1673.den = 256 from rfl]; push_cast; iring_nf; omega
 
 /-- `H = G · 1/(s−1)`, with `G` on the strip piece `Re s ≥ 1/4` at height `y₀`. -/
 abbrev Hz {y0 : Q} {Sy : Nat} (hy : Q.Le (Q.abs y0) (mq Sy)) (z : Cx) : Cx :=
@@ -53,13 +54,13 @@ theorem lrct_reg {y0 δ : Q} (hδ : Q.Le 0 δ) (hδ4 : Q.Le δ (invSucc 3)) {z :
   refine R.abs_le_of_both (R.le_trans (R.add_le_add hz.2.2 (R.le_refl _)) (R.le_of_eqv (RE.eqv []
     (e1 := .add (.const (y0 + 1)) (.neg (.const y0))) (e2 := .const 1) fun _ => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring))) ?_
+        show (1 : Q).den = 1 from rfl]; push_cast; iring))) ?_
   exact R.le_trans (R.le_of_eqv (RE.eqv [z.im] (e1 := .neg (.add (.var 0) (.neg (.const y0))))
     (e2 := .add (.const y0) (.neg (.var 0))) fun v => by qr2)) (R.le_trans (R.add_le_add (R.le_refl _)
       (R.neg_le_neg hz.2.1)) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const y0) (.neg (.const (y0 + -1))))
         (e2 := .const 1) fun _ => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring)))
+            show (1 : Q).den = 1 from rfl]; push_cast; iring)))
 
 theorem lrct_im {y0 δ : Q} (hδ : Q.Le 0 δ) (hy8 : Q.Le 8 y0) {z : Cx} (hz : (lRct y0 δ hδ).In z) :
     R.Le (R.ofQ 7) z.im := R.le_trans (R.ofQ_le (Q.le_trans (by decide : Q.Le 7 (8 + -1)) (Q.add_le_add hy8 (Q.le_refl _))))
@@ -102,10 +103,10 @@ theorem q_abs_y {y0 : Q} {Sy : Nat} (hy : Q.Le (Q.abs y0) (mq Sy)) (hy8 : Q.Le 8
   · have := Q.add_le_add hS (by decide : Q.Le (-1) 1)
     refine Q.le_trans this (Q.le_of_eqv ?_)
     unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; push_cast; iring
   · refine Q.le_trans (Q.add_le_add hS (Q.le_refl 1)) (Q.le_of_eqv ?_)
     unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- **The convexity rectangle for `ζ` at `1/2 + iy₀`**, under a uniformly zero-free half-plane `Re s > 1/2`. -/
 theorem lind_zeta (hz : ZeroFreeHalfPlaneU (R.ofQ (invSucc 1))) (n M : Nat) (hM : 27 ≤ M) :
@@ -122,7 +123,7 @@ theorem lind_zeta (hz : ZeroFreeHalfPlaneU (R.ofQ (invSucc 1))) (n M : Nat) (hM 
   have h0 : Q.Le 0 (invSucc 1 + invSucc M) := Q.add_nonneg (invSucc_nonneg _) (invSucc_nonneg _)
   have h1 : Q.Le (invSucc 1 + invSucc M) 1 := by
     unfold Q.Le invSucc; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-    push_cast; ring_nf; omega
+    push_cast; iring_nf; omega
   have hm : Q.Le (mq 4 * rho M) 1 := by
     unfold Q.Le mq ofInt rho invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
       show (1 : Q).den = 1 from rfl]; push_cast; omega
@@ -176,17 +177,17 @@ theorem lind_zeta (hz : ZeroFreeHalfPlaneU (R.ofQ (invSucc 1))) (n M : Nat) (hM 
       (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hn) (R.le_trans (R.le_of_eqv (RE.eqv []
         (e1 := .mul (.const (mq 2)) (.const (mq A))) (e2 := .mul (.const (mq (2 * A))) (.const 1)) fun _ => by
           simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring))
+            show (1 : Q).den = 1 from rfl]; push_cast; iring))
         (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) h1))))
   have hx1 : Q.Lt (invSucc 3) (invSucc 1 + -invSucc M) := by
-    unfold Q.Lt invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring_nf; omega
+    unfold Q.Lt invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring_nf; omega
   have hpos : Q.Lt 0 (1 + -invSucc M) := by
     unfold Q.Lt invSucc; simp only [add_num, add_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
       show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; omega
   have hy1 : Q.Lt (y0 + -1) (y0 + -invSucc M) := Q.lt_of_lt_of_le (Q.lt_add_of_pos hpos) (Q.le_of_eqv (by
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
   have hy2 : Q.Lt (y0 + invSucc M) (y0 + 1) := Q.lt_of_lt_of_le (Q.lt_add_of_pos hpos) (Q.le_of_eqv (by
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
   have hP0 : R.Le (R.ofQ 0) (R.ofQ (mq (Az 3 Sy)) * R.ofQ (mq 2 * Q.inv (mq 1) (mq_pos 1 (Nat.le_refl 1)))) :=
     R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (R.ofQ_le (by decide))
   exact lind_core (H := Hz hy) (fun h => Hz_respects hy h) hδ hδ4 hBd (by omega) (holo_Hz hy hy8 hδ hδ4 hBd)

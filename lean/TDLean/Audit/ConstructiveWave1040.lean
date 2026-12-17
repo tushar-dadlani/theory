@@ -70,7 +70,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.li_sigma_bd
 
-/-- info: 'TDLean.Constructive.Cx.liPs' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.liPs' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.liPs
 

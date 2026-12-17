@@ -13,6 +13,7 @@
   uses `Classical.choice`.
 -/
 import TDLean.Constructive.Deriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -80,10 +81,10 @@ end RE
 /-! ## Rational bookkeeping -/
 
 theorem mq_add (a b : Nat) : Eqv (mq a + mq b) (mq (a + b)) := by
-  unfold Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring
+  unfold Eqv; simp only [add_num, add_den, mq, ofInt]; first | iring | (push_cast; iring)
 
 theorem mq_mul (a b : Nat) : Eqv (mq a * mq b) (mq (a * b)) := by
-  unfold Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+  unfold Eqv; simp only [mul_num, mul_den, mq, ofInt]; first | iring | (push_cast; iring)
 
 theorem abs_abs (a : Q) : Eqv (abs (abs a)) (abs a) := by
   unfold Eqv
@@ -93,7 +94,7 @@ theorem abs_abs (a : Q) : Eqv (abs (abs a)) (abs a) := by
 theorem ofInt_add_mul (p q : Nat) (d : Q) :
     Eqv (ofInt (p : Int) * d + ofInt (q : Int) * d) (ofInt ((p + q : Nat) : Int) * d) := by
   unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 namespace RE
 
@@ -128,7 +129,7 @@ theorem ev_lip {B : Nat} {v w : Nat → Q} {δ : Q} (hv : ∀ i, Le (Q.abs (v i)
       (Q.mul_le_mul (abs_nonneg _) (ev_bd hw b) (abs_nonneg _) (ev_lip hv hw hd hδ a))
     refine le_of_le_of_eqv (Q.add_le_add p1 p2) ?_
     unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul, lip]
-    push_cast; ring
+    first | iring | (push_cast; iring)
   | abs a => Q.le_trans (abs_abs_sub_le _ _) (ev_lip hv hw hd hδ a)
 
 end RE
@@ -144,7 +145,7 @@ theorem shift_eqv (e l : Nat) (m : Nat) :
     Eqv (ofInt (e : Int) * invSucc m + ofInt (l : Int) * (invSucc m + invSucc m))
       (ofInt ((e + 2 * l : Nat) : Int) * invSucc m) := by
   unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- Reading a subexpression at a later index `p ≥ m` costs its Lipschitz constant. -/
 theorem shift {xs : Nat → R} {B : Nat} (hB : ∀ i k, Le (Q.abs ((xs i).seq k)) (mq B)) (a : RE)
@@ -178,7 +179,7 @@ theorem approx {xs : Nat → R} {B : Nat} (hB : ∀ i k, Le (Q.abs ((xs i).seq k
         (shift hB a (approx hB a) (by omega)) (shift hB b (approx hB b) (by omega))) ?_))
     unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul,
       err]
-    push_cast; ring
+    first | iring | (push_cast; iring)
   | neg a, m => by
     change Le (Q.abs (-(a.toR xs).seq m - -(a.ev (rd xs m)))) _
     exact le_of_eqv_of_le (Q.eqv_symm (Q.eqv_trans (abs_respects (neg_sub_neg _ _))
@@ -206,7 +207,7 @@ theorem approx {xs : Nat → R} {B : Nat} (hB : ∀ i k, Le (Q.abs ((xs i).seq k
         (ev_bd (fun i => hB i m) a) (Q.le_trans sA (le_of_le_of_eqv (Q.mul_le_mul
           (ofInt_nonneg _) (Q.le_refl _) (invSucc_nonneg _) (invSucc_le_one m))
           (by unfold Eqv; simp only [mul_num, mul_den, ofInt, show (1 : Q).num = 1 from rfl,
-              show (1 : Q).den = 1 from rfl]; push_cast; ring)))) (mq_add _ _))
+              show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))))) (mq_add _ _))
     refine le_of_eqv_of_le (Q.eqv_symm (abs_respects (mul_sub_mul _ _ _ _)))
       (Q.le_trans (Q.abs_add_le _ _) (le_of_le_of_eqv (Q.add_le_add
         (le_of_eqv_of_le (Q.eqv_symm (abs_mul _ _))
@@ -215,7 +216,7 @@ theorem approx {xs : Nat → R} {B : Nat} (hB : ∀ i k, Le (Q.abs ((xs i).seq k
           (Q.mul_le_mul (abs_nonneg _) (ev_bd (fun i => hB i m) b) (abs_nonneg _) sA))) ?_))
     unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, mq, invSucc,
       Int.natCast_mul, err]
-    push_cast; ring
+    first | iring | (push_cast; iring)
 
 /-! ## Transfer: identities and inequalities -/
 
@@ -277,14 +278,14 @@ theorem R.add_mul (a b c : R) : R.Eqv ((a + b) * c) (a * c + b * c) :=
   RE.eqv [a, b, c] (e1 := .mul (.add (.var 0) (.var 1)) (.var 2))
     (e2 := .add (.mul (.var 0) (.var 2)) (.mul (.var 1) (.var 2))) fun v => by
     simp only [RE.ev]
-    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 /-- `(a b) c = a (b c)`. -/
 theorem R.mul_assoc (a b c : R) : R.Eqv ((a * b) * c) (a * (b * c)) :=
   RE.eqv [a, b, c] (e1 := .mul (.mul (.var 0) (.var 1)) (.var 2))
     (e2 := .mul (.var 0) (.mul (.var 1) (.var 2))) fun v => by
     simp only [RE.ev]
-    unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 /-- `|a + b| ≤ |a| + |b|`. -/
 theorem R.abs_add_le (a b : R) : R.Le (R.abs (a + b)) (R.abs a + R.abs b) :=

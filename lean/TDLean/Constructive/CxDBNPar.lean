@@ -20,6 +20,7 @@
   `Classical.choice`.
 -/
 import TDLean.Constructive.CxDBNOuter
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -41,7 +42,7 @@ theorem dbpa_nat {V C Kd k X : Nat} (hX : X = (C + 1) * (C + 1) * (Kd + 1) * (4 
   generalize hA : 32 * V * (X + 7) = A
   have hA1 : 1 ≤ A := by rw [← hA]; exact Nat.mul_pos (Nat.mul_pos (by decide) hV) (by omega)
   have hAX : X ≤ A * X := Nat.le_mul_of_pos_left X hA1
-  have hAs : A * (X + 7) = A * X + 7 * A := by ring
+  have hAs : A * (X + 7) = A * X + 7 * A := by iring
   -- `3888^A ≤ 2^{12A}`
   have h3 : 3888 ^ A ≤ 2 ^ (12 * A) := by
     rw [Nat.pow_mul]; exact Nat.pow_le_pow_left (by decide) A
@@ -77,11 +78,11 @@ theorem dbpa_geom {Vv s i N : Nat} (hV : 1 ≤ Vv) (hs : 1 ≤ s) (hN : N = 32 *
   have hP1 : 1 ≤ Vv * s * s := Nat.mul_pos (Nat.mul_pos hV hs) hs
   have hPQ : Vv * s * s ≤ Vv * Vv * s * s := by
     have := Nat.mul_le_mul_right (s * s) (Nat.le_mul_of_pos_left Vv hV)
-    rw [show Vv * s * s = Vv * (s * s) by ring, show Vv * Vv * s * s = Vv * Vv * (s * s) by ring]; exact this
-  have e1 : (32 * Vv * s) * (32 * Vv * s) = 1024 * (Vv * Vv * s * s) := by ring
-  have e2 : 2 * (4 * 4 * Vv * (32 * Vv * s * s + 1 + 1)) = 1024 * (Vv * Vv * s * s) + 64 * Vv := by ring
-  have e3 : 2 * (256 * Vv * Vv * s * s + i) = 512 * (Vv * Vv * s * s) + 2 * i := by ring
-  have e4 : 4 * (32 * Vv * s * s + 1) = 128 * (Vv * s * s) + 4 := by ring
+    rw [show Vv * s * s = Vv * (s * s) by iring, show Vv * Vv * s * s = Vv * Vv * (s * s) by iring]; exact this
+  have e1 : (32 * Vv * s) * (32 * Vv * s) = 1024 * (Vv * Vv * s * s) := by iring
+  have e2 : 2 * (4 * 4 * Vv * (32 * Vv * s * s + 1 + 1)) = 1024 * (Vv * Vv * s * s) + 64 * Vv := by iring
+  have e3 : 2 * (256 * Vv * Vv * s * s + i) = 512 * (Vv * Vv * s * s) + 2 * i := by iring
+  have e4 : 4 * (32 * Vv * s * s + 1) = 128 * (Vv * s * s) + 4 := by iring
   subst hN
   rw [e1, e2, e3]
   rw [e4] at hi
@@ -95,24 +96,24 @@ theorem dbpa_theta_nat {ρ K k W Vv s N i : Nat} (hW : W = (ρ + 1) * (ρ + 1) *
   have hW1 : 1 ≤ W := by rw [hW]; exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)) (by omega)
   have a1 : (2 * ρ * ρ) * (16 * (K + 1) * (k + 1) + 1) ≤ 34 * W := by
     have b1 : 16 * (K + 1) * (k + 1) + 1 ≤ 17 * ((K + 1) * (k + 1)) := by
-      rw [show 16 * (K + 1) * (k + 1) = 16 * ((K + 1) * (k + 1)) by ring]; omega
+      rw [show 16 * (K + 1) * (k + 1) = 16 * ((K + 1) * (k + 1)) by iring]; omega
     have b2 : ρ * ρ ≤ (ρ + 1) * (ρ + 1) := Nat.mul_le_mul (Nat.le_succ ρ) (Nat.le_succ ρ)
     have b3 := Nat.mul_le_mul b2 b1
     rw [hW]
-    calc (2 * ρ * ρ) * (16 * (K + 1) * (k + 1) + 1) = 2 * (ρ * ρ * (16 * (K + 1) * (k + 1) + 1)) := by ring
+    calc (2 * ρ * ρ) * (16 * (K + 1) * (k + 1) + 1) = 2 * (ρ * ρ * (16 * (K + 1) * (k + 1) + 1)) := by iring
       _ ≤ 2 * ((ρ + 1) * (ρ + 1) * (17 * ((K + 1) * (k + 1)))) := Nat.mul_le_mul_left 2 b3
       _ ≤ 34 * ((ρ + 1) * (ρ + 1) * (K + 1) * (k + 1)) := by
-        rw [show 2 * ((ρ + 1) * (ρ + 1) * (17 * ((K + 1) * (k + 1)))) = 34 * ((ρ + 1) * (ρ + 1) * (K + 1) * (k + 1)) by ring]
+        rw [show 2 * ((ρ + 1) * (ρ + 1) * (17 * ((K + 1) * (k + 1)))) = 34 * ((ρ + 1) * (ρ + 1) * (K + 1) * (k + 1)) by iring]
   have a2 : 2 * (N + 1) * (2 * ρ * ρ) * (16 * (K + 1) * (k + 1) + 1) ≤ 2 * (N + 1) * (34 * W) := by
     rw [Nat.mul_assoc (2 * (N + 1))]; exact Nat.mul_le_mul_left _ a1
   have hV1 : 1 ≤ Vv := by omega
   have hPQ : Vv ≤ Vv * Vv * s * s := by
     have h1 : 1 ≤ Vv * s * s := Nat.mul_pos (Nat.mul_pos hV1 hs) hs
     have := Nat.mul_le_mul_left Vv h1
-    rw [show Vv * (Vv * s * s) = Vv * Vv * s * s by ring] at this; omega
-  have e1 : 2 * (N + 1) * (34 * W) = 68 * W * N + 68 * W := by ring
-  have e2 : 128 * W * N = 32 * (Vv * Vv * s * s) := by rw [hN, ← hVv]; ring
-  have e3 : 256 * Vv * Vv * s * s = 256 * (Vv * Vv * s * s) := by ring
+    rw [show Vv * (Vv * s * s) = Vv * Vv * s * s by iring] at this; omega
+  have e1 : 2 * (N + 1) * (34 * W) = 68 * W * N + 68 * W := by iring
+  have e2 : 128 * W * N = 32 * (Vv * Vv * s * s) := by rw [hN, ← hVv]; iring
+  have e3 : 256 * Vv * Vv * s * s = 256 * (Vv * Vv * s * s) := by iring
   have hWN : 68 * W * N ≤ 128 * W * N := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide))
   rw [e3]
   omega
@@ -150,7 +151,7 @@ theorem dbpa_tau {C k N1 : Nat} (h : C * (4 * k + 4) ≤ 2 ^ N1) :
   simp only [mq, ofInt, invSucc]
   have := Int.ofNat_le.mpr h
   push_cast at this ⊢
-  simpa only [Int.mul_one, Int.one_mul, show (4 * (k : Int) + 3 + 1) = 4 * (k : Int) + 4 by ring] using this
+  simpa only [Int.mul_one, Int.one_mul, show (4 * (k : Int) + 3 + 1) = 4 * (k : Int) + 4 by iring] using this
 
 /-- **`θ ≤ 1/(M+1)`** from `a·b·(M+1) ≤ r + 2`. -/
 theorem dbpa_theta {a b r M : Nat} (h : a * b * (M + 1) ≤ r + 2) :
@@ -159,7 +160,7 @@ theorem dbpa_theta {a b r M : Nat} (h : a * b * (M + 1) ≤ r + 2) :
   simp only [mul_num, mul_den, mq, ofInt, invSucc]
   have := Int.ofNat_le.mpr h
   push_cast at this ⊢
-  simpa only [Int.mul_one, Int.one_mul, Int.mul_assoc, show (r : Int) + 1 + 1 = r + 2 by ring] using this
+  simpa only [Int.mul_one, Int.one_mul, Int.mul_assoc, show (r : Int) + 1 + 1 = r + 2 by iring] using this
 
 /-- **The final accuracy**: `2(2K + τ)θ + τ ≤ 1/(k+1)` for `τ ≤ 1/(4k+4)`, `θ ≤ 1/(16(K+1)(k+1)+1)`. -/
 theorem dbpa_final {K k : Nat} {τ θ : Q} (hτ0 : Q.Le 0 τ) (hτ : Q.Le τ (invSucc (4 * k + 3))) (hθ0 : Q.Le 0 θ)
@@ -176,15 +177,15 @@ theorem dbpa_final {K k : Nat} {τ θ : Q} (hτ0 : Q.Le 0 τ) (hτ : Q.Le τ (in
     simp only [mul_num, mul_den, add_num, add_den, mq, ofInt, invSucc, show (1 : Q).num = 1 from rfl,
       show (1 : Q).den = 1 from rfl]
     have hn : 2 * (2 * K + 1) * (2 * k + 2) ≤ 16 * (K + 1) * (k + 1) + 1 := by
-      have : 2 * (2 * K + 1) * (2 * k + 2) = 4 * ((2 * K + 1) * (k + 1)) := by ring
+      have : 2 * (2 * K + 1) * (2 * k + 2) = 4 * ((2 * K + 1) * (k + 1)) := by iring
       have h2 : (2 * K + 1) * (k + 1) ≤ (4 * K + 4) * (k + 1) := Nat.mul_le_mul_right _ (by omega)
-      have : 16 * (K + 1) * (k + 1) = 4 * ((4 * K + 4) * (k + 1)) := by ring
+      have : 16 * (K + 1) * (k + 1) = 4 * ((4 * K + 4) * (k + 1)) := by iring
       omega
     have := Int.ofNat_le.mpr hn
     push_cast at this ⊢
-    calc _ = (2 : Int) * (2 * K + 1) * (2 * k + 2) := by ring
+    calc _ = (2 : Int) * (2 * K + 1) * (2 * k + 2) := by iring
       _ ≤ 16 * (K + 1) * (k + 1) + 1 := this
-      _ = _ := by ring
+      _ = _ := by iring
   have s4 : Q.Le τ (invSucc (2 * k + 1)) := Q.le_trans hτ (invSucc_anti (by omega))
   exact Q.le_trans (Q.add_le_add (Q.le_trans s2 s3) s4) (Q.le_of_eqv (invSucc_double k))
 
@@ -231,7 +232,7 @@ theorem dbn_model (d ρ k : Nat) : ∃ (V : List Cx) (n : Nat) (κ : Cx), V.leng
       exact Nat.le_trans (Nat.le_succ ρ) (Nat.le_trans (Nat.le_mul_of_pos_right _ (dbl_p1 _))
         (Nat.le_trans (Nat.le_mul_of_pos_right _ (dbl_p1 _)) (Nat.le_mul_of_pos_right _ (dbl_p1 _))))
     have h2 : Vv ≤ 32 * Vv * (X + 7) := by
-      rw [show 32 * Vv * (X + 7) = Vv * (32 * (X + 7)) by ring]
+      rw [show 32 * Vv * (X + 7) = Vv * (32 * (X + 7)) by iring]
       exact Nat.le_mul_of_pos_right _ (Nat.mul_pos (by decide) h7)
     exact Nat.le_trans this (Nat.le_trans hWV h2)
   obtain ⟨κ, hκ⟩ := dbo_approx (V := Vv) he hgN hρU hθ2 hout

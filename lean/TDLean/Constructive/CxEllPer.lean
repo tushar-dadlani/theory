@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLine
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -45,11 +46,11 @@ theorem per_lt1 {q : Q} (hq0 : Q.Lt 0 q) : Q.Lt 1 (1 + q) := by
 
 theorem per_e0q (q : Q) : Q.Eqv (0 + q) q := by
   unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem per_eq1 (q : Q) : Q.Eqv (q + 1) (1 + q) := by
   unfold Q.Eqv; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem per_q01 : Q.Le (0 : Q) 0 := by unfold Q.Le; decide
 theorem per_q11 : Q.Le (0 : Q) 1 := by unfold Q.Le; decide

@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxCountMain
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -75,7 +76,7 @@ theorem FKt_win (hS : S + Rb ≤ A') (hq : Q) (hbS : Q.Le (Q.abs hq) (mq S)) (hb
       (IkP (kmol A hy0 hcos yq c θ N S hq hbS) (uci_of_clamp (kfun_uci A hy0 hcos hy hH hm hA hy1 yq hyq c θ N hθ hcB hS hq hbS h0 h1) M)
         (kmol_bd A hy0 hcos hy hm hA hy1 yq hyq c θ N hθ hcB hS hq hbS h0 h1) S hSM (R.ofQ t0)) := by
   have z0 : Q.Eqv (0 + t0) t0 := by
-    unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+    unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
   have ha' : Q.Le (Q.abs (0 + t0)) (mq M) := Q.le_of_eqv_of_le (Q.abs_respects (Q.eqv_trans ea (Q.eqv_symm z0))) ha
   have hb' : Q.Le (Q.abs (hq + t0)) (mq M) := Q.le_of_eqv_of_le (Q.abs_respects eb) hb
   have htM : R.Le (R.abs (R.ofQ t0)) (R.ofQ (mq M)) :=

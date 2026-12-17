@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWeilFourier
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -65,7 +66,7 @@ theorem ws3_bd4 (t : R) (k : Nat) : R.Le (norm (wsT3 t k)) (R.ofQ (mq 4)) := by
     (R.le_of_eqv_of_le (norm_neg _) (inv_bd_re (wsA3 t k) k (rE3_shift_re t k)))) (R.le_trans (R.le_of_eqv R.ofQ_add)
     (R.ofQ_le ?_)))
   unfold Q.Le; simp only [add_num, add_den, invSucc, mq, ofInt]
-  apply le_of_sub_eq_nat (12 * k * k + 13 * k + 1); push_cast; ring
+  apply le_of_sub_eq_nat (12 * k * k + 13 * k + 1); push_cast; iring
 
 theorem ws3_loc (k : Nat) : LocUC (fun t => wsT3 t k) (fun _ m => 64 * (m + 1)) := fun A m x y _ _ hxy => by
   have e : Eqv (wsT3 x k + -wsT3 y k) (inv _ (wsA3 y k) + -inv _ (wsA3 x k)) := by
@@ -114,7 +115,7 @@ theorem gws3_tpb (A : AdmW) : TPB (gwsF3 A) (12 * A.CH) 0 := by
     (e1 := .const _) (e2 := .mul (.mul (.const _) (.const _)) (.const _)) fun v => by simp only [RE.ev]; exact Q.eqv_refl _)))
   generalize A.CH = c
   unfold Q.Le; simp only [mul_num, mul_den, invSucc, mq, ofInt]
-  apply le_of_sub_eq_nat (4 * c * (m + 1) * (m + 1) * (n + 1) * (n + 1)); push_cast; ring
+  apply le_of_sub_eq_nat (4 * c * (m + 1) * (m + 1) * (n + 1) * (n + 1)); push_cast; iring
 
 /-- The `k`-th shift-3/4 Weierstrass integral `∫ gwsF3_k`. -/
 abbrev gwA3 (A : AdmW) (k : Nat) : Cx := LInt ((gwsF3 A) k) ((gwsF3_loc A) k).2 (tdecay_m (gws3_tpb A) k)

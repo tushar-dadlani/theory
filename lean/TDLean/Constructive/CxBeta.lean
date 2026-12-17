@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLogHolo
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -195,7 +196,7 @@ theorem shift1_eqv (w : Cx) (N : Nat) :
   ⟨RE.eqv [w.re] (e1 := .add (.add (.var 0) (.const 1)) (.const (mq (N + 1))))
       (e2 := .add (.var 0) (.const (mq (N + 1 + 1)))) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring,
+        simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring,
    RE.eqv [w.im] (e1 := .add (.add (.var 0) (.const 0)) (.const 0)) (e2 := .add (.var 0) (.const 0))
       fun v => by qr2⟩
 
@@ -223,7 +224,7 @@ theorem Pc_rec {j : Nat} {w : Cx} (hd : R.Le (R.ofQ (invSucc (2 * j + 1))) w.re)
     eqv_trans (fe4_rr_alg _ _) (ofR_respects' (RE.eqv [] (e1 := .mul (.const (mq (fact N))) (.const (mq (N + 1))))
       (e2 := .const (mq (fact (N + 1)))) fun v => by
         simp only [RE.ev]; rw [show fact (N + 1) = (N + 1) * fact N from rfl]; generalize fact N = F
-        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))
+        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)))
   exact eqv_trans (mul_respects (eqv_refl _) (mul_comm' _ _)) (eqv_trans (eqv_symm (mul_assoc _ _ _))
     (mul_respects e2 (eqv_refl _)))
 

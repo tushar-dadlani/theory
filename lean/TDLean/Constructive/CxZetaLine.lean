@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZeta341
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -33,7 +34,7 @@ theorem normSq_le_sq (z : Cx) : R.Le (normSq z) (norm z * norm z) := by
       [R.abs z.re * R.abs z.re + R.abs z.im * R.abs z.im] (e1 := .var 0)
       (e2 := .add (.var 0) (.const 0)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
       (R.add_le_add (R.le_refl _) (R.ofQ_mul_nonneg (show Q.Le 0 2 by unfold Q.Le; decide) h)))
       (R.le_of_eqv (RE.eqv [R.abs z.re, R.abs z.im]
         (e1 := .add (.add (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1)))
@@ -41,7 +42,7 @@ theorem normSq_le_sq (z : Cx) : R.Le (normSq z) (norm z * norm z) := by
         (e2 := .mul (.add (.var 0) (.var 1)) (.add (.var 0) (.var 1))) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
             Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-          ring)))
+          iring)))
 
 /-! ## Bounds away from the pole -/
 
@@ -74,7 +75,7 @@ theorem etaD_norm_le {j S : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) 
       simp only [RE.ev]; unfold etaDB; generalize eKd j S = B
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
         Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 /-- `‖ζ‖ ≤ 2(k+1) + etaB` away from the pole. -/
 theorem zetaC_norm_le {j S k : Nat} {s : Cx} (hs : CDom j S k s) :
@@ -111,7 +112,7 @@ theorem zetaC_rem {j S k : Nat} {s h : Cx} (hs : CDom j S k s) (hsh : CDom j S k
       simp only [RE.ev]; unfold zpC; generalize pC k = A; generalize eC j S = B
       generalize v 0 = x
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 /-- The Lipschitz constant `(2(k+1))² + etaDB + zpC`. -/
 def zLip (j S k : Nat) : Nat := 2 * (k + 1) * (2 * (k + 1)) + etaDB j S + zpC j S k
@@ -145,7 +146,7 @@ theorem zetaC_lip {j S k : Nat} {s h : Cx} (hs : CDom j S k s) (hsh : CDom j S k
       simp only [RE.ev]; unfold zLip; generalize zpC j S k = A; generalize etaDB j S = B
       generalize v 0 = x
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
 
 /-! ## The contradiction, in rational arithmetic -/
 
@@ -153,11 +154,11 @@ theorem zetaC_lip {j S k : Nat} {s h : Cx} (hs : CDom j S k s) (hsh : CDom j S k
 def lX (B L D : Nat) : Nat := 16 * L ^ 4 * (B + 2) ^ 3 * D
 
 theorem lX_sq (B L D : Nat) :
-    lX B L D * lX B L D = (B + 2) ^ 6 * 2 ^ 8 * L ^ 8 * D ^ 2 := by unfold lX; ring
+    lX B L D * lX B L D = (B + 2) ^ 6 * 2 ^ 8 * L ^ 8 * D ^ 2 := by unfold lX; iring
 
 theorem A_le (B L D : Nat) : 2 * (lX B L D + 1) + B ≤ (B + 2) * (lX B L D + 1) := by
   have h1 : B ≤ B * (lX B L D + 1) := Nat.le_mul_of_pos_right _ (Nat.succ_pos _)
-  have h2 : (B + 2) * (lX B L D + 1) = B * (lX B L D + 1) + 2 * (lX B L D + 1) := by ring
+  have h2 : (B + 2) * (lX B L D + 1) = B * (lX B L D + 1) + 2 * (lX B L D + 1) := by iring
   omega
 
 /-- The rational heart: `(c₁K)⁶ (2Lh)⁸ D² = X² h²` with `K h = 1`. -/
@@ -175,7 +176,7 @@ theorem U_eqv (B L D : Nat) :
     fun v => by
       simp only [RE.pw, RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
         Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-      push_cast; ring
+      iring
 
 /-- **The contradiction**: `|ζ(σ)|² ≤ A²`, `|ζ(σ+it)|² ≤ (2Lh)²`, `|ζ(σ+2it)|² ≤ D²` are
   incompatible with 3–4–1 for `h = 1/(X+1)`. -/
@@ -198,7 +199,7 @@ theorem contra341 {B L D X : Nat} (hXd : X = lX B L D) {N0 N1 N2 : R} (h0 : R.Le
   simp only [mul_num, mul_den, mq, ofInt, invSucc, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl] at hq
   push_cast at hq
-  ring_nf at hq
+  iring_nf at hq
   omega
 
 /-! ## The lower bound on `Re s = 1` -/
@@ -218,23 +219,23 @@ theorem one_le_two_q : Q.Le (invSucc 0) 1 := by unfold Q.Le; decide
 theorem abs_add_self_ge (t : R) : R.Le (R.abs t) (R.abs (t + t)) :=
   R.le_of_eqv_of_le (RE.eqv [R.abs t] (e1 := .var 0) (e2 := .add (.var 0) (.const 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
     (R.le_of_le_of_eqv (R.add_le_add (R.le_refl _) (R.abs_nonneg t)) (R.eqv_symm (R.eqv_trans
       (R.abs_respects (RE.eqv [t] (e1 := .add (.var 0) (.var 0)) (e2 := .mul (.const 2) (.var 0))
         fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
-            Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring))
+            Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring))
       (R.eqv_trans (R.abs_mul_eqv _ _) (R.eqv_trans (R.mul_respects (R.abs_of_nonneg
         (R.ofQ_le (by unfold Q.Le; decide))) (R.eqv_refl _)) (RE.eqv [R.abs t]
           (e1 := .mul (.const 2) (.var 0)) (e2 := .add (.var 0) (.var 0)) fun v => by
             simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den,
               Int.natCast_mul, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-            ring))))))
+            iring))))))
 
 theorem abs_sub_zero (t : R) : R.Eqv (R.abs (t + -R.ofQ 0)) (R.abs t) :=
   R.abs_respects (RE.eqv [t] (e1 := .add (.var 0) (.neg (.const 0))) (e2 := .var 0) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-      Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+      Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
 
 theorem pdom_of_im {k : Nat} {z : Cx} (h : R.Le (R.ofQ (invSucc k)) (R.abs z.im)) : PDom k z :=
   R.le_trans (R.le_of_le_of_eqv h (R.eqv_symm (abs_sub_zero z.im)))
@@ -285,13 +286,13 @@ theorem lineX_ge (m T : Nat) : 3 ≤ lineX m T := by
       (by unfold lineD; omega)
   unfold lineX lX
   have e : 16 * lineL m T ^ 4 * (lineB T + 2) ^ 3 * lineD m T =
-    16 * (lineL m T ^ 4 * (lineB T + 2) ^ 3 * lineD m T) := by ring
+    16 * (lineL m T ^ 4 * (lineB T + 2) ^ 3 * lineD m T) := by iring
   omega
 
 theorem t_add_zero (t : R) : R.Eqv t (t + R.ofQ 0) :=
   RE.eqv [t] (e1 := .var 0) (e2 := .add (.var 0) (.const 0)) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
 
 theorem sigma_ge_one {h : Q} (h0 : Q.Le 0 h) : R.Le (R.ofQ (invSucc 0)) (R.ofQ 1 + R.ofQ h) :=
   R.le_trans (R.ofQ_le one_le_two_q) (R.le_of_eqv_of_le (RE.eqv [] (e1 := .const 1)
@@ -305,7 +306,7 @@ theorem W_sigma (T X : Nat) :
     R.le_trans (R.le_of_eqv_of_le (RE.eqv [] (e1 := .const (invSucc X))
       (e2 := .add (.add (.const 1) (.const (invSucc X))) (.neg (.const 1))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-          Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring)
+          Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring)
       (R.le_abs_self' (R.ofQ 1 + R.ofQ (invSucc X) + -R.ofQ 1)))
       (abs_re_le ((⟨R.ofQ 1 + R.ofQ (invSucc X), R.ofQ 0⟩ : Cx) + -ofR (R.ofQ 1)))⟩
 
@@ -366,7 +367,7 @@ theorem line_core {m T X : Nat} {t : R} (hm : R.Le (R.ofQ (invSucc m)) (R.abs t)
       (e2 := .const (mq (2 * lineL m T) * invSucc X)) fun v => by
         simp only [RE.ev]; generalize lineL m T = L; generalize invSucc X = I
         unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
-          Int.natCast_mul]; push_cast; ring)))
+          Int.natCast_mul]; first | iring | (push_cast; iring))))
   exact contra341 (B := lineB T) (L := lineL m T) (D := lineD m T) hXd (normSq_nonneg _)
     (normSq_nonneg _) (normSq_nonneg _) b0 (normSq_le_of_norm n1) b2 (zeta_341 hσ t)
 

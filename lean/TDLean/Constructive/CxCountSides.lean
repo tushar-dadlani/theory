@@ -18,6 +18,7 @@
 import TDLean.Constructive.CxCountLog
 import TDLean.Constructive.CxRightHalf
 import TDLean.Constructive.CxXiSide
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -258,7 +259,7 @@ theorem Lxa_top_im {S e' S' e3 S3 k : Nat} {w : Cx} {y : Q} (hw : FD (2 * 1 + 1)
       fun v => by simp only [RE.ev]; decide) (R.eqv_symm hre))
   have ew : Eqv (wLine (R.ofQ (y + y))) w :=
     ⟨R.eqv_symm hre, R.eqv_trans (R.eqv_trans (R.eqv_symm (ofQ_mul2 _ _)) (R.ofQ_eqv (by
-      unfold Q.Eqv invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; ring))) (R.eqv_symm him)⟩
+      unfold Q.Eqv invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring))) (R.eqv_symm him)⟩
   have i3 : R.Eqv (-(w * ofR R.lpi)).im (-(wLine (R.ofQ (y + y)) * ofR R.lpi)).im :=
     (neg_respects (mul_respects (eqv_symm ew) (eqv_refl _))).2
   have i4 : R.Eqv (phk w hw.1 0).im (phk (wLine (R.ofQ (y + y))) (wLine_hd (R.ofQ (y + y))) 0).im :=
@@ -405,7 +406,7 @@ theorem count_formula {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M) (c : Nat
           (Q.le_of_le_of_eqv (Q.neg_le_neg' hs1) hy1')))))⟩
   have habs : ∀ s t : Q, Q.Eqv (Q.abs (t - s)) (Q.abs ((-t) - (-s))) := fun s t =>
     Q.eqv_symm (Q.eqv_trans (Q.abs_respects (by
-      unfold Q.Eqv; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den]; push_cast; ring)) (Q.abs_neg (t - s)))
+      unfold Q.Eqv; simp only [Q.sub_def, add_num, add_den, neg_num, neg_den]; push_cast; iring)) (Q.abs_neg (t - s)))
   have hRl := side_log_v hM hM1 (Nat.le_refl _) (Q.le_of_lt r.hx) (Q.le_refl _) (fun t => (hlow t).2.2.2) (Q.le_refl _) hy10
     (Q.le_of_lt hy0) hM.y1 h0M (fun s => conj (LRgt hM (Q.le_of_lt h2) hkR heR hζR (-s)))
     (fun s t h => conj_resp (LR_resp _ _ (Q.neg_respects h)))

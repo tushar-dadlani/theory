@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEFLeft
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,7 +30,7 @@ theorem wid_lt {Y : Q} (h : Q.Lt (-Y) Y) : Q.Lt (-(Y + invSucc 1)) (Y + invSucc 
   Q.lt_of_le_of_lt (Q.le_of_eqv (negadd_eqv Y)) (Q.add_lt_add_of_lt_of_le h (by decide))
 where
   negadd_eqv (Y : Q) : Q.Eqv (-(Y + invSucc 1)) (-Y + -invSucc 1) := by
-    unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+    unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 /-- **The margin rectangle** `[1/(2X+2), 9/8 + 1/2] × [−(Y+1/2), Y+1/2]`. -/
 def rbigS (X : Nat) (Y : Q) (hY : Q.Lt (-Y) Y) : Rct :=

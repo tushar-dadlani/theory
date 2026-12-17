@@ -14,6 +14,7 @@
 import TDLean.Constructive.CxMertensG
 import TDLean.Constructive.CxEFLowG
 import TDLean.Constructive.CxEFRefl
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -41,7 +42,7 @@ theorem abs_le_add2 {x : R} {d : Q} (hd : Q.Le 0 d) (h : R.Le (R.ofQ (-d)) x) : 
         fun v => by qr2)))
 
 theorem q_split (m : Nat) : Q.Le (invSucc (2 * m + 1)) (invSucc m + -(invSucc (4 * m + 3) + invSucc (4 * m + 3))) := by
-  unfold Q.Le invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring_nf; omega
+  unfold Q.Le invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring_nf; omega
 
 /-- **`|x| ≥ 1/(m+1)` splits by sign**: `x ≥ 1/(2m+2)` or `x ≤ −1/(2m+2)`. -/
 theorem re_split {x : R} {m : Nat} (h : R.Le (R.ofQ (invSucc m)) (R.abs x)) :
@@ -61,7 +62,7 @@ theorem re_split {x : R} {m : Nat} (h : R.Le (R.ofQ (invSucc m)) (R.abs x)) :
     refine Or.inl (key h (R.le_trans (R.ofQ_le ?_) (rloN x (4 * m + 3))))
     refine Q.le_trans (Q.le_of_eqv ?_) (Q.add_le_add h0 (Q.le_refl _))
     unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring
+      show (0 : Q).den = 1 from rfl]; push_cast; iring
   | isFalse h0 =>
     have hn : R.Le (R.ofQ (invSucc m)) (R.abs (-x)) := R.le_trans h (R.le_of_eqv (R.eqv_symm (R.abs_neg_eqv x)))
     have hlo : R.Le (R.ofQ (-invSucc (4 * m + 3))) (-x) := by
@@ -70,7 +71,7 @@ theorem re_split {x : R} {m : Nat} (h : R.Le (R.ofQ (invSucc m)) (R.abs x)) :
         (e2 := .neg (.const (x.seq (4 * m + 3) + invSucc (4 * m + 3)))) fun _ => Q.eqv_refl _))
       refine Q.le_trans (Q.le_of_eqv ?_) (Q.neg_le_neg' (Q.add_le_add (Q.le_of_lt (Q.lt_of_not_le h0)) (Q.le_refl _)))
       unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; push_cast; iring
     have k := key hn hlo
     refine Or.inr (R.le_trans (R.le_of_eqv (RE.eqv [x] (e1 := .var 0) (e2 := .neg (.neg (.var 0))) fun v => by qr2))
       (R.le_trans (R.neg_le_neg k) (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (invSucc (2 * m + 1))))
@@ -106,13 +107,13 @@ theorem im_lo4 {y : R} (h : ¬ Q.Le (Q.abs (y.seq 9)) (mq 5)) : R.Le (R.ofQ (mq 
 /-! ### The left half -/
 
 theorem q_lc (k S : Nat) : Q.Le (invSucc ((k + 1) * (S + 2)) * mq (S + 1 + 1)) (invSucc k) := by
-  unfold Q.Le invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem q_l2 (c : Nat) : Q.Le (invSucc (2 * c + 1) * mq (1 + 1)) (invSucc c) := by
-  unfold Q.Le invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem q_hm (m : Nat) : Q.Le (invSucc 1 + -invSucc m) (invSucc 1) := by
-  unfold Q.Le invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring_nf; omega
+  unfold Q.Le invSucc; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring_nf; omega
 
 theorem norm_sub1_le {u : Cx} {S : Nat} (h : R.Le (norm u) (R.ofQ (mq S))) :
     R.Le (norm (u + -ofR (R.ofQ 1))) (R.ofQ (mq (S + 1))) :=

@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.TaylorLeft
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -90,7 +91,7 @@ theorem R.atanF_ucOn (K : Nat) : R.UCOn R.atanF (K + 1) (atanω K) := by
       (e1 := .mul (.const (mq 1)) (.mul (.const (mq (2 * K + 2))) (.const (invSucc (atanω K k)))))
       (e2 := .const (ofInt ((2 * K + 2 : Nat) : Int) * invSucc (atanω K k))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
-          Int.natCast_mul]; push_cast; ring))
+          Int.natCast_mul]; first | iring | (push_cast; iring)))
     (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _)))))
 
 /-! ## `R.Gr` respects equality -/
@@ -122,7 +123,7 @@ theorem R.Gr_respects {f : R → R} {K B : Nat} {ω : Nat → Nat} (hf : R.UCOn 
     (e2 := .add (.const 0) (.const (ofInt ((4 * B : Nat) : Int) * invSucc r))) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
       invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-    push_cast; ring
+    first | iring | (push_cast; iring)
 
 /-! ## `arctan` -/
 
@@ -144,7 +145,7 @@ theorem R.atanK_hasDeriv {K M : Nat} (hK : 2 * M + 4 ≤ K) :
     (fun y _ => R.atanF_bound y) hK) (R.HasDerivOnR.const _ M (fun _ => 0))) fun t =>
     RE.eqv [R.atanF t] (e1 := .add (.var 0) (.const 0)) (e2 := .var 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem R.abs_zero_le (M : Nat) : R.Le (R.abs (R.ofQ 0)) (R.ofQ (mq M)) :=
   R.abs_ofQ_le (Q.le_trans (by unfold Q.Le; decide) (ofInt_nonneg _))
@@ -225,14 +226,14 @@ theorem R.abs_arctan_le {M : Nat} (hM : 1 ≤ M) {x : R} (hx : R.Le (R.abs x) (R
       (e1 := .add (.var 0) (.neg (.const 0))) (e2 := .var 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
           Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring))))
+          show (0 : Q).den = 1 from rfl]; iring))))
     (R.le_of_le_of_eqv m (RE.eqv [x]
       (e1 := .mul (.const 1) (.abs (.add (.var 0) (.neg (.const 0)))))
       (e2 := .abs (.var 0)) fun v => by
         simp only [RE.ev]
         exact Q.eqv_trans (one_mul' _) (Q.abs_respects (by
           unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul,
-            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring))))
+            show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring))))
 
 theorem R.atanF_neg (t : R) : R.Eqv (R.atanF (-t)) (R.atanF t) :=
   R.eqv_of_abs_sub_le_zero (R.le_trans (R.atanF_lip (-t) t) (R.le_of_eqv
@@ -241,7 +242,7 @@ theorem R.atanF_neg (t : R) : R.Eqv (R.atanF (-t)) (R.atanF t) :=
       (e2 := .const 0) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
           mul_num, mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring)) R.abs_zero_eqv))
+          show (0 : Q).den = 1 from rfl]; iring)) R.abs_zero_eqv))
       (RE.eqv [] (e1 := .mul (.const (mq 1)) (.const 0)) (e2 := .const 0)
         fun v => by simp only [RE.ev]; unfold Q.Eqv; decide))))
 
@@ -258,7 +259,7 @@ theorem R.arctan_neg {M : Nat} (hM : 1 ≤ M) {x : R} (hx : R.Le (R.abs x) (R.of
         (RE.eqv [R.atanF t] (e1 := .add (.neg (.var 0)) (.var 0)) (e2 := .const 0) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
             Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-            show (0 : Q).den = 1 from rfl]; ring)
+            show (0 : Q).den = 1 from rfl]; iring)
   have c : R.Eqv (R.arctan (-x) + R.arctan x) (R.arctan (-R.ofQ 0) + R.arctan (R.ofQ 0)) :=
     R.const_of_deriv_zero (F := fun t => R.arctan (-t) + R.arctan t) D
       (fun h => R.add_respects (R.arctan_respects (R.neg_respects h)) (R.arctan_respects h))

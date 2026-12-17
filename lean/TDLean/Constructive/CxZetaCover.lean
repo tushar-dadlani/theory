@@ -18,6 +18,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaChain
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -74,7 +75,7 @@ theorem nfl_spec {u : Q} (hu : Q.Le 0 u) : Q.Le (mq (nfl u)) u ∧ Q.Le u (mq (n
   constructor
   · unfold Q.Le mq ofInt; simp only; push_cast; omega
   · unfold Q.Le mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-    push_cast; ring_nf; ring_nf at i1 i2; omega
+    push_cast; iring_nf; iring_nf at i1 i2; omega
 
 /-! ### Rounding to the nearest centre -/
 
@@ -93,7 +94,7 @@ theorem round_lo (x : Q) (m J : Nat) (h : Q.Le (mq J) (uS x m)) :
   have hd : (0 : Int) ≤ (m : Int) := Int.natCast_nonneg m
   have h1 := Int.mul_le_mul_of_nonneg_right h (show (0 : Int) ≤ (m : Int) + 1 by omega)
   have h2 := Int.mul_le_mul_of_nonneg_right h1 (show (0 : Int) ≤ (m : Int) + 1 by omega)
-  ring_nf at h h1 h2 ⊢
+  iring_nf at h h1 h2 ⊢
   omega
 
 theorem round_hi (x : Q) (m J : Nat) (h : Q.Le (uS x m) (mq J + 1)) :
@@ -105,7 +106,7 @@ theorem round_hi (x : Q) (m J : Nat) (h : Q.Le (uS x m) (mq J + 1)) :
   have hd : (0 : Int) ≤ (m : Int) := Int.natCast_nonneg m
   have h1 := Int.mul_le_mul_of_nonneg_right h (show (0 : Int) ≤ (m : Int) + 1 by omega)
   have h2 := Int.mul_le_mul_of_nonneg_right h1 (show (0 : Int) ≤ (m : Int) + 1 by omega)
-  ring_nf at h h1 h2 ⊢
+  iring_nf at h h1 h2 ⊢
   omega
 
 /-! ### Small rational facts -/
@@ -135,11 +136,11 @@ theorem q_e_le1 (m : Nat) : Q.Le (eS m) 1 := Q.le_trans (invSucc_anti (Nat.zero_
 
 theorem q_mv_left {x X d : Q} (h : Q.Le (x + -d) X) : Q.Le (x + -X) d := by
   unfold Q.Le at h ⊢; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul] at h ⊢
-  ring_nf at h ⊢; omega
+  iring_nf at h ⊢; omega
 
 theorem q_mv_right {x X d : Q} (h : Q.Le X (x + d)) : Q.Le (-d) (x + -X) := by
   unfold Q.Le at h ⊢; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul] at h ⊢
-  ring_nf at h ⊢; omega
+  iring_nf at h ⊢; omega
 
 theorem q_add_sub {y e b c : Q} (h : Q.Le (y + -e) b) (he : Q.Le e c) : Q.Le y (b + c) :=
   Q.le_of_eqv_of_le (by qcv) (Q.add_le_add h he)
@@ -153,7 +154,7 @@ theorem u_nonneg (x : Q) (m : Nat) (h : Q.Le x (2 + eS m)) : Q.Le 0 (uS x m) := 
     show (2 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl] at h ⊢
   push_cast at h ⊢
   have := x.den_pos
-  ring_nf at h ⊢; omega
+  iring_nf at h ⊢; omega
 
 theorem J_bound (x : Q) (m J : Nat) (hx : Q.Le 0 (x + eS m)) (h : Q.Le (mq J) (uS x m)) : J ≤ 64 * m + 65 := by
   rcases Nat.lt_or_ge J (64 * m + 66) with h' | h'
@@ -166,7 +167,7 @@ theorem J_bound (x : Q) (m J : Nat) (hx : Q.Le 0 (x + eS m)) (h : Q.Le (mq J) (u
     have hd := x.den_pos
     have hJ : (64 * (m : Int) + 66) * (x.den : Int) ≤ (J : Int) * (x.den : Int) :=
       Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    ring_nf at h hx hJ; omega
+    iring_nf at h hx hJ; omega
 
 theorem q_two_le (m : Nat) : Q.Le 2 (3 + -eS m) := by
   unfold eS Q.Le invSucc
@@ -270,7 +271,7 @@ theorem q_le_total (a b : Q) : Q.Le a b ∨ Q.Le b a := Int.le_total _ _
 theorem q_neg_box {c y e : Q} (h : Q.Le (-c) y) : Q.Le (-(y + -e)) (c + e) := by
   unfold Q.Le at h ⊢; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul] at h ⊢
   have h2 := Int.mul_le_mul_of_nonneg_right h (Int.mul_nonneg (Int.natCast_nonneg e.den) (Int.natCast_nonneg e.den))
-  ring_nf at h2 ⊢; omega
+  iring_nf at h2 ⊢; omega
 
 theorem zeta1_conj_norm {j S : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (R.ofQ (mq S)))
     (hs' : ZStrip j (conj s)) (hS' : R.Le (norm (conj s)) (R.ofQ (mq S))) :

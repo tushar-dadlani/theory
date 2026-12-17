@@ -16,6 +16,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.ThreeFourOne
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -60,7 +61,7 @@ theorem normSq_one_sub_exp (W : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
         show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
-        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring) ?_
+        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring) ?_
   refine R.eqv_trans (R.add_respects (R.eqv_refl _) (R.mul_respects (R.eqv_refl _) hp)) ?_
   exact RE.eqv [E, c] (e1 := .add (.add (.const 1) (.neg (.mul (.mul (.const 2) (.var 1))
     (.var 0)))) (.mul (.mul (.var 0) (.var 0)) (.const 1)))
@@ -68,7 +69,7 @@ theorem normSq_one_sub_exp (W : Cx) :
       (.mul (.var 0) (.var 0))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring
+        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring
 
 /-- **`|1 − (n+1)^{−s}|² = 1 − 2r cos θ + r²`**, `r = (n+1)^{−σ}`, `θ = −t log(n+1)`. -/
 theorem normSq_euler (σ τ : R) (n : Nat) :
@@ -81,13 +82,13 @@ theorem normSq_euler (σ τ : R) (n : Nat) :
       (.neg (.mul (.var 1) (.const 0))))) (e2 := .neg (.mul (.var 0) (.var 2))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring
+          show (0 : Q).den = 1 from rfl]; iring
   have ei : R.Eqv (-(⟨σ, τ⟩ * ofR (R.lnat n) : Cx)).im (-(τ * R.lnat n)) :=
     RE.eqv [σ, τ, R.lnat n] (e1 := .neg (.add (.mul (.var 0) (.const 0)) (.mul (.var 1) (.var 2))))
       (e2 := .neg (.mul (.var 1) (.var 2))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring
+          show (0 : Q).den = 1 from rfl]; iring
   have hE := R.exp_respects er
   have hc := R.cos_respects ei
   exact R.add_respects (R.add_respects (R.eqv_refl _) (R.neg_respects (R.mul_respects
@@ -131,7 +132,7 @@ theorem prime_341 {σ : R} (hσ : R.Le (R.ofQ 1) σ) (τ : R) {n : Nat} (hn : 1 
       (e2 := .mul (.add (.const 1) (.neg (.var 0))) (.add (.const 1) (.neg (.var 0)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring
+          show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring
   have e2 : R.Eqv (normSq (ofR (R.ofQ 1) + -npow ⟨σ, τ + τ⟩ n))
       (R.Nq (R.cos (-(τ * R.lnat n) + -(τ * R.lnat n))) (R.rpowNeg σ n)) := by
     refine R.eqv_trans (normSq_euler σ (τ + τ) n) ?_
@@ -173,7 +174,7 @@ theorem triple_split (a0 a1 a2 b0 b1 b2 : R) :
     (e2 := .mul (.mul (.mul (RE.pw (.var 0) 3) (RE.pw (.var 1) 4)) (.var 2))
       (.mul (.mul (RE.pw (.var 3) 3) (RE.pw (.var 4) 4)) (.var 5))) fun v => by
       simp only [RE.pw, RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring
 
 /-- **All primes `≤ P`**: `|E_P(σ)|⁶ |E_P(σ+it)|⁸ |E_P(σ+2it)|² ≤ 1` for `σ ≥ 1`. -/
 theorem triple_le_one {σ : R} (hσ : R.Le (R.ofQ 1) σ) (τ : R) : ∀ P,
@@ -223,7 +224,7 @@ theorem _root_.TDLean.Constructive.R.bernoulli {η : R} (h0 : R.Le (R.ofQ 0) η)
         (.const 0)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-          show (0 : Q).den = 1 from rfl]; ring) (R.le_of_le_of_eqv (R.add_le_add (R.le_refl _)
+          show (0 : Q).den = 1 from rfl]; iring) (R.le_of_le_of_eqv (R.add_le_add (R.le_refl _)
             (R.ofQ_mul_nonneg (ofInt_nonneg n) (R.mul_self_nonneg η))) ?_)
     exact RE.eqv [η] (e1 := .add (.add (.const 1) (.neg (.mul (.const (mq (n + 1))) (.var 0))))
       (.mul (.const (mq n)) (.mul (.var 0) (.var 0))))
@@ -231,7 +232,7 @@ theorem _root_.TDLean.Constructive.R.bernoulli {η : R} (h0 : R.Le (R.ofQ 0) η)
         (.add (.const 1) (.neg (.var 0)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, mq, ofInt, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-- `|a|² ≥ 1 − 2ε` for `‖a − 1‖ ≤ ε`. -/
 theorem normSq_ge {a : Cx} {e : Q} (h : R.Le (norm (a + -ofR (R.ofQ 1))) (R.ofQ e)) :
@@ -246,7 +247,7 @@ theorem normSq_ge {a : Cx} {e : Q} (h : R.Le (norm (a + -ofR (R.ofQ 1))) (R.ofQ 
   refine R.le_trans ?_ (R.le_of_eqv_of_le (RE.eqv [a.re * a.re] (e1 := .var 0)
     (e2 := .add (.var 0) (.const 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul,
-        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; ring)
+        show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring)
     (R.add_le_add (R.le_refl _) (R.mul_self_nonneg a.im)))
   refine R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg ?_)) (R.le_of_eqv_of_le (RE.eqv
     [a.re] (e1 := .add (.const 1) (.neg (.mul (.const 2) (.neg (.add (.var 0) (.neg (.const 1)))))))
@@ -255,7 +256,7 @@ theorem normSq_ge {a : Cx} {e : Q} (h : R.Le (norm (a + -ofR (R.ofQ 1))) (R.ofQ 
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
         mul_den, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; ring)
+        show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring)
     (R.le_of_le_of_eqv (R.add_le_add (R.le_refl _) (R.mul_self_nonneg (a.re + -R.ofQ 1)))
       (RE.eqv [a.re] (e1 := .add (.add (.const 1) (.mul (.const 2) (.add (.var 0)
         (.neg (.const 1))))) (.mul (.add (.var 0) (.neg (.const 1))) (.add (.var 0)
@@ -263,7 +264,7 @@ theorem normSq_ge {a : Cx} {e : Q} (h : R.Le (norm (a + -ofR (R.ofQ 1))) (R.ofQ 
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num,
           mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
           show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl,
-          show (2 : Q).den = 1 from rfl]; ring)))
+          show (2 : Q).den = 1 from rfl]; iring)))
   exact R.le_trans (R.mul_le_mul_ofQ (by unfold Q.Le; decide) (R.neg_le_neg hx))
     (R.le_of_eqv (R.mul_respects (R.eqv_refl _) (RE.eqv [R.ofQ e] (e1 := .neg (.neg (.var 0)))
       (e2 := .var 0) fun v => by qring)))
@@ -282,7 +283,7 @@ theorem prod_lower {x0 x1 x2 L : R} (hL : R.Le (R.ofQ 0) L) (h0 : R.Le L x0) (h1
   R.le_of_eqv_of_le (RE.eqv [L] (e1 := RE.pw (.var 0) 8)
     (e2 := .mul (.mul (RE.pw (.var 0) 3) (RE.pw (.var 0) 4)) (.var 0)) fun v => by
       simp only [RE.pw, RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring)
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring)
     (mul3_le (R.pw_nonneg hL 3) (R.pw_nonneg hL 4) hL (R.pw_le_pw hL h0 3) (R.pw_le_pw hL h1 4) h2)
 
 /-- The arithmetic of the limit: `ε = 2(j+1)/(k'+1)` with `k' = 32(j+1)(k+1)` gives
@@ -293,7 +294,7 @@ theorem eps_bound (j k : Nat) :
   Q.le_of_eqv_of_le (show Q.Eqv (ofInt ((32 * (j + 1) : Nat) : Int) *
       invSucc (32 * (j + 1) * (k + 1))) _ by
     unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul,
-      show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring)
+      show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
     (Q.le_of_le_of_eqv (ofInt_mul_invSucc_le (Nat.le_succ _)) (Q.eqv_symm (one_mul' _)))
 
 /-- **The 3–4–1 inequality**: `|ζ(σ)|⁶ |ζ(σ+it)|⁸ |ζ(σ+2it)|² ≥ 1` (as `normSq`) on
@@ -359,7 +360,7 @@ theorem zeta_341 {j : Nat} {σ : R} (hσ : R.Le (R.ofQ 1 + R.ofQ (invSucc j)) σ
   refine R.le_of_eqv_of_le (RE.eqv [R.ofQ (mq 8) * η] (e1 := .const 1)
     (e2 := .add (.add (.const 1) (.neg (.var 0))) (.var 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
-        Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; ring)
+        Int.natCast_mul, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring)
     (R.add_le_add hchain h8)
 
 end Cx

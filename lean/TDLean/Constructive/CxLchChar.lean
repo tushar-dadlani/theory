@@ -20,6 +20,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLchEuler
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -79,17 +80,17 @@ theorem ofZ_mul (y z : Int) : Eqv (ofZ (y * z)) (ofZ y * ofZ z) :=
       (e2 := .add (.mul (.const (ofInt y)) (.const (ofInt z))) (.neg (.mul (.const 0) (.const 0))))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, ofInt,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring,
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring,
     RE.eqv [] (e1 := .const 0)
       (e2 := .add (.mul (.const (ofInt y)) (.const 0)) (.mul (.const 0) (.const (ofInt z))))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 theorem ofZ_add (y z : Int) : Eqv (ofZ y + ofZ z) (ofZ (y + z)) :=
   ⟨RE.eqv [] (e1 := .add (.const (ofInt y)) (.const (ofInt z))) (e2 := .const (ofInt (y + z)))
       fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, ofInt]; push_cast; ring,
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, ofInt]; push_cast; iring,
     RE.eqv [] (e1 := .add (.const 0) (.const 0)) (e2 := .const 0)
       fun v => by simp only [RE.ev]; unfold Q.Eqv; decide⟩
 

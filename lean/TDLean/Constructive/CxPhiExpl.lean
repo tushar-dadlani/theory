@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWeilFourierB
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -94,7 +95,7 @@ theorem px_W (a : Q) (u : R) : ∀ K, R.Eqv (wtW K u).re (pxWs K u)
       (e2 := .mul (.const (-(mq (4 * 0) + 1))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold psy; unfold Q.Eqv mq ofInt invSucc
         simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).den = 1 from rfl]; push_cast; iring
   | K + 1 => by
     show R.Eqv ((wtW K u).re + (ofR (R.ofQ (invSucc (K + 1))) + -(ofR (R.ofQ (mq 2)) * cI) * kern 0 (psy (K + 1)) (1 + 1) ⟨u, R.ofQ 0⟩).re) _
     refine R.add_respects (px_W a u K) (R.eqv_trans (px_ws_re _ (K + 1)) (R.add_respects (R.eqv_refl _)
@@ -103,7 +104,7 @@ theorem px_W (a : Q) (u : R) : ∀ K, R.Eqv (wtW K u).re (pxWs K u)
       (e2 := .mul (.const (-(mq (4 * (K + 1)) + 1))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold psy; unfold Q.Eqv mq ofInt invSucc
         simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring
+          show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem px_X (a : Q) (u : R) : ∀ L : List WbX, R.Eqv (wtX a L u).re (pxXs a L u)
   | [] => R.eqv_refl _

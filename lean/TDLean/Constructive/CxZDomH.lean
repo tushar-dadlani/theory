@@ -16,6 +16,7 @@
 import TDLean.Constructive.CxZModelC
 import TDLean.Constructive.CxLogSharp
 import TDLean.Constructive.CxZetaLogJ
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -32,15 +33,15 @@ theorem err17_q (c : Nat) :
       (mq 17 * invSucc ((24 * (c + 1) + 1 + 1) * (24 * (c + 1) + 1 + 1) - 1)) := by
     have h1 : 1 ≤ (24 * (c + 1) + 1 + 1) * (24 * (c + 1) + 1 + 1) := Nat.mul_pos (by omega) (by omega)
     unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-    rw [Nat.cast_sub h1]; push_cast; ring
+    rw [Nat.cast_sub h1]; push_cast; iring
   have e2 : Q.Eqv (invSucc 15 * invSucc (c2i c)) (mq 1 * invSucc (16 * (c2i c + 1) - 1)) := by
     have h1 : 1 ≤ 16 * (c2i c + 1) := by omega
     unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-    rw [Nat.cast_sub h1]; push_cast; ring
+    rw [Nat.cast_sub h1]; push_cast; iring
   have hD : 1 ≤ (24 * (c + 1) + 1 + 1) * (24 * (c + 1) + 1 + 1) := Nat.mul_pos (by omega) (by omega)
   have hM : 1 ≤ 16 * (c2i c + 1) := by omega
   have k : (24 * (c + 1) + 1 + 1) * (24 * (c + 1) + 1 + 1) = 16 * (c2i c + 1) * 17 + (32 * c * c + 160 * c + 132) := by
-    unfold c2i; ring
+    unfold c2i; iring
   have hn : 16 * (c2i c + 1) * 17 ≤ (24 * (c + 1) + 1 + 1) * (24 * (c + 1) + 1 + 1) * 1 := by rw [Nat.mul_one, k]; omega
   have hf := frac_leJ (a := 17) (b := 1) hD hM hn
   exact Q.le_of_le_of_eqv (Q.le_of_eqv_of_le (Q.eqv_symm e1) hf) (Q.eqv_symm e2)
@@ -195,7 +196,7 @@ theorem zdomH (hl : ∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy)
       (e2 := .mul (.mul (.mul (.const (mq ((bpKη z (T + 6) + 1) * (bpKη z (T + 6) + 1)))) (.const (mq 9 * invSucc 7)))
         (.add (.mul (.var 1) (.var 1)) (.const 1))) (.var 0)) fun v => by
           simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-            show (1 : Q).den = 1 from rfl]; push_cast; ring
+            show (1 : Q).den = 1 from rfl]; push_cast; iring
   have hLc' : R.Le (R.ofQ (mq ((bpKη z (T + 6) + 1) * (bpKη z (T + 6) + 1))) * R.ofQ (mq 9 * invSucc 7) *
       (R.ofQ (zHt T iy) * R.ofQ (zHt T iy) + R.ofQ 1)) (R.exp (Lc + Lc)) :=
     R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .mul (.mul (.const (mq ((bpKη z (T + 6) + 1) * (bpKη z (T + 6) + 1))))
@@ -214,7 +215,7 @@ theorem zdomH (hl : ∀ x, R.Le (R.ofQ (invSucc (zLB T))) (norm (zseg (zHt T iy)
   exact RE.eqv [Z, Lc, R.logC (c2i (zLB T)) Y] (e1 := .mul (.const qhalf) (.add (.add (.add (.var 1) (.var 1)) (.var 2))
       (.neg (.add (.var 0) (.var 0)))))
     (e2 := .add (.add (.mul (.const qhalf) (.var 2)) (.var 1)) (.neg (.var 0))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv qhalf; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 include hT hiy in
 /-- **Separation**: every root of the model is at distance `≥ ρ` from the side, `ρ = 1/(8(c_g + 1)² W^n + 1)`,

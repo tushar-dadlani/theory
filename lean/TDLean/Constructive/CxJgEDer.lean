@@ -16,6 +16,7 @@
   (Csordas–Norfolk–Varga 1986); they do not bear on RH, which is open. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxJgEDef
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -49,7 +50,7 @@ theorem jx_tq (u : R) : ∀ k, R.Eqv (R.tq k u) (R.pw u k * R.ofQ (jeIF k))
     exact RE.eqv [R.pw u k, u] (e1 := .mul (.mul (.var 0) (.const (jeIF k))) (.mul (.var 1) (.const (invSucc k))))
       (e2 := .mul (.mul (.var 0) (.var 1)) (.const (jeIF (k + 1)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv jeIF invSucc; simp only [mul_num, mul_den, fact, Int.natCast_mul]
-        push_cast; ring
+        push_cast; iring
 
 theorem jx_tay_eqv (G : Nat → R → R) (x t : R) : ∀ r, R.Eqv (R.tsum G x r t) (jeTay G x t r)
   | 0 => R.mul_respects (R.eqv_refl _) (jx_tq (t + -x) 0)
@@ -318,11 +319,11 @@ theorem jdP_hat (k M : Nat) (t : R) : R.Eqv (jdP k M t) (R.exp (R.ofQ (invSucc 3
 
 theorem jx_mqmul (a b : Nat) : R.Eqv (R.ofQ (mq a) * R.ofQ (mq b)) (R.ofQ (mq (a * b))) :=
   RE.eqv [] (e1 := .mul (.const (mq a)) (.const (mq b))) (e2 := .const (mq (a * b))) fun _ => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem jx_mqadd (a b : Nat) : R.Eqv (R.ofQ (mq a) + R.ofQ (mq b)) (R.ofQ (mq (a + b))) :=
   RE.eqv [] (e1 := .add (.const (mq a)) (.const (mq b))) (e2 := .const (mq (a + b))) fun _ => by
-    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+    simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
 
 theorem jx_T_bd (A : R) (d K : Nat) :
     ∃ B, ∀ t, R.Le (R.abs t) (R.ofQ (mq K)) → R.Le (norm (jeT A d t)) (R.ofQ (mq B)) :=

@@ -95,11 +95,11 @@ import TDLean.Constructive.CxKnDesc
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.knT_normSq
 
-/-- info: 'TDLean.Constructive.Cx.selT' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.selT' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.selT
 
-/-- info: 'TDLean.Constructive.Cx.mskT' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.mskT' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.mskT
 

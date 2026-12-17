@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyTrans
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -45,7 +46,7 @@ theorem intI_bound_on {f : R → Cx} {M : Nat} {ω : Nat → Nat} (h : UCI f M �
 theorem qabs_sub0 {y : Q} (h0 : Q.Le 0 y) : R.Eqv (R.ofQ (Q.abs (y - 0))) (R.ofQ y) :=
   R.eqv_trans (R.ofQ_eqv (Q.abs_respects (show Q.Eqv (y - 0) y by
     unfold Q.Eqv; show (y + -0).num * (y.den : Int) = y.num * ((y + -0).den : Int)
-    simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring)))
+    simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring)))
     (R.eqv_trans (RE.eqv [] (e1 := .const (Q.abs y)) (e2 := .abs (.const y)) fun _ => Q.eqv_refl _) (R.abs_of_nonneg (R.ofQ_le h0)))
 
 theorem lamCt_mono (A C0 Bβ T0 U : Nat) {y y1 : Q} (h0 : Q.Le 0 y) (h1 : Q.Le y y1) :
@@ -103,13 +104,13 @@ theorem intI_split3_bd {f : R → Cx} {M : Nat} {ω : Nat → Nat} (h : UCI f M 
   have hnξ : Q.Le (Q.abs (-ξ)) (mq M) := Q.le_trans (Q.le_of_eqv (abs_neg ξ)) hξ'
   have l1 : Q.Lt (-W) (-ξ) := by
     unfold Q.Lt at hξW ⊢; simp only [neg_num, neg_den]
-    have e1 : -W.num * (ξ.den : Int) = -(W.num * ξ.den) := by ring
-    have e2 : -ξ.num * (W.den : Int) = -(ξ.num * W.den) := by ring
+    have e1 : -W.num * (ξ.den : Int) = -(W.num * ξ.den) := by iring
+    have e2 : -ξ.num * (W.den : Int) = -(ξ.num * W.den) := by iring
     omega
   have l2 : Q.Lt (-ξ) ξ := by
     unfold Q.Lt at hξ0 ⊢; simp only [neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl] at hξ0 ⊢
     have := ξ.den_pos_int
-    have e1 : -ξ.num * (ξ.den : Int) = -(ξ.num * ξ.den) := by ring
+    have e1 : -ξ.num * (ξ.den : Int) = -(ξ.num * ξ.den) := by iring
     have : 0 < ξ.num * (ξ.den : Int) := Int.mul_pos (by omega) this
     omega
   have s1 := intI_split h hfe hW hnξ hW' l1 (Q.lt_trans l2 hξW)

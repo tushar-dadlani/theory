@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBSD41Defs
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,7 +30,7 @@ theorem dbound_wmul41 {f : Nat → Cx} {K j W : Nat} {ω : Nat → Cx}
       (e1 := .mul (.const (mq W)) (.mul (.const (mq K)) (.var 0)))
       (e2 := .mul (.const (mq (W * K))) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring)))
+        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring)))
 
 theorem wdiff41 {ω : Cx} {W : Nat} (hω : R.Le (norm ω) (R.ofQ (mq W))) (a b : Cx) :
     R.Le (norm (ω * a + -(ω * b))) (R.ofQ (mq W) * norm (a + -b)) :=
@@ -60,7 +61,7 @@ theorem psiC_close41 {ω : Nat → Cx} {W : Nat} (hω : ∀ i, R.Le (norm (ω i)
         (.const (invSucc ((N + 1) * W * Cbd (psC N * S + 2) * psC N * (k + 1))))))))
     (e2 := .const (mq ((N + 1) * W * Cbd (psC N * S + 2) * psC N) *
       invSucc ((N + 1) * W * Cbd (psC N * S + 2) * psC N * (k + 1)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))
     (R.ofQ_le (qsmall _ k))
 
 /-- The modulus of `Ψ₁_ω`. -/
@@ -96,7 +97,7 @@ theorem psiC1_close41 {ω : Nat → Cx} {W : Nat} (hω : ∀ i, R.Le (norm (ω i
         (.const (invSucc ((N + 1) * (N + 1) * W * Cbd (psC N * S + 2) * psC N * (k + 1)))))))))
     (e2 := .const (mq ((N + 1) * (N + 1) * W * Cbd (psC N * S + 2) * psC N) *
       invSucc ((N + 1) * (N + 1) * W * Cbd (psC N * S + 2) * psC N * (k + 1)))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring))
     (R.ofQ_le (qsmall _ k))
 
 end Cx

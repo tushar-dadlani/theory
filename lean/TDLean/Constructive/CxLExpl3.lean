@@ -19,6 +19,7 @@ import TDLean.Constructive.CxLambdaSeries
 import TDLean.Constructive.CxLchEuler
 import TDLean.Constructive.CxLchChar
 import TDLean.Constructive.CxCE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -33,7 +34,7 @@ theorem dbound_cmul1 {c f : Nat → Cx} (hc : ∀ n, R.Le (norm (c n)) (R.ofQ (m
     (hf : DBound f K j) : DBound (fun n => c n * f n) K j := fun n =>
   R.le_trans (norm_mul_le_of (hc n)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (hf n))
     (R.le_of_eqv (RE.eqv [R.ofQ (mq K) * R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc j)) n] (e1 := .mul (.const (mq 1))
-      (.var 0)) (e2 := .var 0) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring)))
+      (.var 0)) (e2 := .var 0) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring)))
 
 /-- `a(n) Λ(n) n^{−s}`. -/
 def lamTa (a : Nat → Cx) (s : Cx) (d : Nat) : Cx := a d * lamT s d
@@ -72,7 +73,7 @@ theorem conv_tw_term {a : Nat → Cx} (hcm : LchCM a) (s : Cx) (n d e : Nat) :
   by_cases h : (d + 1) * (e + 1) = n + 1
   · rw [decide_eq_true h, wz0]
     have he : d + e + d * e = n := by
-      have : (d + 1) * (e + 1) = d + e + d * e + 1 := by ring
+      have : (d + 1) * (e + 1) = d + e + d * e + 1 := by iring
       omega
     have hA : Eqv (a d * a e) (a n) := by
       have := hcm d e

@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMertensId
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,7 +30,7 @@ theorem rr_end2 {d : Q} {I i : Nat} (hd : Q.Le 0 d) (hId : Q.Eqv (mq I * d) 2) (
 
 theorem rr_two0 (d : Q) : Q.Le 2 (rr d 2 0) :=
   Q.le_trans (Q.le_of_eqv (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den,
-    mul_num, mul_den, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring))
+    mul_num, mul_den, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring))
     (rr_ge d 2 0)
 
 /-- **The path**: `(x + r(2, i), y)`, from `Re = x + 2` to `Re = x` at height `y`. -/
@@ -45,7 +46,7 @@ theorem hPth_step {d x y : Q} (hd : Q.Le 0 d) (i : Nat) :
       (.neg (.const (x + rr d 2 i)))) (e2 := .add (.const (rr d 2 (i + 1)))
         (.neg (.const (rr d 2 i)))) fun v => by
           simp only [RE.ev]; generalize rr d 2 (i + 1) = a; generalize rr d 2 i = b
-          unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+          unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
       (rr_step_R d _ hd i)
   have hy : R.Le (R.abs (R.ofQ y + -R.ofQ y)) (R.ofQ d) :=
     R.le_of_eqv_of_le (R.abs_respects (R.add_neg_eqv _) |> fun h => R.eqv_trans h R.abs_zero_eqv)
@@ -163,7 +164,7 @@ theorem path_goodM {σ0 : R} {L S : Nat} {d x y δ e : Q} {s : Cx}
         (R.add_le_add hxy (R.le_refl _)) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq S + e)) (.const 2))
           (e2 := .const (mq (S + 2) + e)) fun v => by
             simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den,
-              show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring))))
+              show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring))))
   · have b := abs_down (R.ofQ y) s.im
     have c := R.le_trans (R.add_le_add him (R.neg_le_neg (R.le_of_eqv_of_le (R.abs_sub_comm' _ _) ey))) b
     exact R.le_trans (R.le_of_eqv (ofQ_sub _ _)) (R.le_trans (R.add_le_add (R.le_refl _)
@@ -172,7 +173,7 @@ theorem path_goodM {σ0 : R} {L S : Nat} {d x y δ e : Q} {s : Cx}
 /-! ## The constants, in units of `u = 1/(m+1)`, `m = 64L + 63` -/
 
 theorem q_L8 {L m : Nat} (hm : m = 64 * L + 63) : Q.Eqv (invSucc (2 * (4 * L + 3) + 1)) (invSucc m * mq 8) := by
-  subst hm; unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  subst hm; unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem cJM {L m : Nat} (hm : m = 64 * L + 63) :
     Q.Le (invSucc (4 * L + 3) + invSucc (2 * (4 * L + 3) + 1))
@@ -182,11 +183,11 @@ theorem cJM {L m : Nat} (hm : m = 64 * L + 63) :
   have hu : Q.Le 0 (invSucc m) := invSucc_nonneg m
   unfold rho; generalize invSucc m = u at hu ⊢
   refine Q.le_of_eqv_of_le (show Q.Eqv (u * mq 24) (u * mq 16 + u * mq 8) by
-    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)
+    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring)
     (Q.le_of_le_of_eqv (Q.mul_le_mul_left' hu (show Q.Le (mq 24) (mq 64 + -invSucc 15 + -mq 4) by
       unfold Q.Le; decide)) ?_)
   unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
-  push_cast; ring
+  push_cast; iring
 
 theorem cKM (m : Nat) (hm : 63 ≤ m) : Q.Le (invSucc 1) (1 + -invSucc (16 * m + 15) + -(mq 4 * rho m)) :=
   Q.le_trans (show Q.Le (invSucc 1) (1 + -invSucc 63 + -(mq 4 * invSucc 63)) by unfold Q.Le; decide)
@@ -203,7 +204,7 @@ theorem c0M (m : Nat) :
 
 theorem cId2 (m : Nat) : Q.Eqv (mq (32 * m + 32) * invSucc (16 * m + 15)) 2 := by
   unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-    show (2 : Q).den = 1 from rfl]; push_cast; ring
+    show (2 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem cδw (m : Nat) : Q.Le (invSucc (64 * m + 63)) (mq 4 * rho m) := by
   unfold Q.Le invSucc mq ofInt rho invSucc; simp only [mul_num, mul_den]; push_cast; omega
@@ -230,7 +231,7 @@ theorem mE_of {σ0 : R} {L S : Nat} {s : Cx} (hre : R.Le (σ0 + R.ofQ (invSucc L
     Q.le_trans (cJM (m := 64 * L + 63) rfl) (Q.le_of_le_of_eqv (Q.add_le_add (Q.add_le_add (Q.le_refl _)
       (Q.neg_le_neg' (invSucc_nonneg _))) (Q.neg_le_neg' (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _))))
       (by unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring))
+        show (0 : Q).den = 1 from rfl]; push_cast; iring))
   refine ⟨⟨R.le_trans ?_ hre, R.le_mq_up hS (by omega)⟩, ?_⟩
   · refine R.le_trans (R.le_of_eqv (RE.eqv [σ0] (e1 := .add (.add (.var 0) (.const (invSucc (4 * L + 3))))
       (.const (invSucc (2 * (4 * L + 3) + 1))))
@@ -282,7 +283,7 @@ theorem mertens_identity {σ0 : R} {C : Nat} (hM : MertensBound σ0 C) (h0 : R.L
   rw [rr_end2 hd (cId2 m) (Nat.le_refl _)]
   have e1 : R.Eqv (R.ofQ (x + 0)) (R.ofQ x) := R.ofQ_eqv (by
     unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring)
+      show (0 : Q).den = 1 from rfl]; push_cast; iring)
   exact R.le_trans (R.add_le_add (R.le_of_eqv_of_le (R.abs_respects (R.add_respects (R.eqv_refl _)
     (R.neg_respects e1))) ex) ey) (R.le_trans (R.le_of_eqv (R.eqv_symm (ofQ_add' _ _))) (R.ofQ_le (cδq m)))
 
@@ -311,7 +312,7 @@ theorem mertens_zeta_low {σ0 : R} {C : Nat} (hM : MertensBound σ0 C) (h0 : R.L
   refine div_out1 h1 (Q.le_of_eqv ?_)
   generalize C * dKm (S + 3) * (4 * L + 3 + 2) = A
   unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; push_cast; ring
+    show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 end Cx
 

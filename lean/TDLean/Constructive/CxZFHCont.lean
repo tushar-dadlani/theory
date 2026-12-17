@@ -15,6 +15,7 @@ import TDLean.Constructive.CxGReg
 import TDLean.Constructive.CxZetaCover
 import TDLean.Constructive.CxPerron1Psi
 import TDLean.Constructive.CxPNTCont
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -36,7 +37,7 @@ theorem zr_edom {σR : Q} (hh : Q.Le (invSucc 1) σR) {Y : Nat} {s : Cx} (h : ZR
   exact R.le_trans (R.add_le_add hrb h.2) (R.le_of_eqv (RE.eqv [] (e1 := .add (.const 3) (.const (mq Y)))
     (e2 := .const (mq (Y + 3))) fun _ => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (3 : Q).num = 3 from rfl,
-        show (3 : Q).den = 1 from rfl]; push_cast; ring))
+        show (3 : Q).den = 1 from rfl]; push_cast; iring))
 
 /-- The left edge of the rectangle: `σ₁ = σ_R + 4ρ(m_P) + 1/(32m_P+32)`. -/
 abbrev σ1 (σR : Q) (mP : Nat) : Q := σR + (mq 4 * rho mP + invSucc (32 * mP + 31))
@@ -78,7 +79,7 @@ theorem gcl_in (s : Cx) : ZR P.σR P.Y (P.gcl s) := by
   exact R.abs_le_of_both (R.clampQ_hi (negY_le P.Y) s.im)
     (R.le_trans (R.neg_le_neg (R.clampQ_lo _ _ s.im)) (R.le_of_eqv (RE.eqv []
       (e1 := .neg (.const (-mq P.Y))) (e2 := .const (mq P.Y)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))
 
 theorem gcl_respects {a b : Cx} (h : Eqv a b) : Eqv (P.gcl a) (P.gcl b) :=
   ⟨R.clampQ_respects _ _ h.1, R.clampQ_respects _ _ h.2⟩
@@ -115,7 +116,7 @@ theorem rP_bd : P.rP.Bd (P.T + 4) :=
 theorem rP_im {s : Cx} (hs : P.rP.In s) : R.Le (R.abs s.im) (R.ofQ (mq (P.T + 2))) :=
   R.abs_le_of_both hs.2.2 (R.le_trans (R.neg_le_neg hs.2.1) (R.le_of_eqv (RE.eqv []
     (e1 := .neg (.const (-mq (P.T + 2)))) (e2 := .const (mq (P.T + 2))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; ring)))
+      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))
 
 /-! ### The cover -/
 

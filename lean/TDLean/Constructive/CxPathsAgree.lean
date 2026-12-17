@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLambdaSeries
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -33,7 +34,7 @@ theorem cancel_alg (X E Z : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [X.re, X.im, E.re, E.im, Z.re, Z.im]
     (e1 := (.var 1))
     (e2 := (.add (.add (.mul (.var 0) (.add (.const 0) (.neg (.add (.mul (.var 2) (.var 5)) (.mul
@@ -45,7 +46,7 @@ theorem cancel_alg (X E Z : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 theorem submul_alg (A B Z : Cx) : Eqv ((A + -B) * Z) (A * Z + -(B * Z)) :=
   ⟨RE.eqv [A.re, A.im, B.re, B.im, Z.re, Z.im]
@@ -79,7 +80,7 @@ theorem zeta_cancel {j : Nat} {s : Cx} (hs : ZHalf j s) {X : Cx} {B : Nat}
     (e2 := .add (.const 0) (.const (ofInt ((B : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
         invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 theorem norm_sub_le_mq {A B : Cx} {a b : Nat} (hA : R.Le (norm A) (R.ofQ (mq a)))
     (hB : R.Le (norm B) (R.ofQ (mq b))) : R.Le (norm (A + -B)) (R.ofQ (mq (a + b))) :=
@@ -87,7 +88,7 @@ theorem norm_sub_le_mq {A B : Cx} {a b : Nat} (hA : R.Le (norm A) (R.ofQ (mq a))
     (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq a)) (.const (mq b))) (e2 := .const (mq (a + b)))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, Int.natCast_mul]
-        push_cast; ring)))
+        first | iring | (push_cast; iring))))
 
 /-- **The two paths agree**: `G(s) = L(s)` on `Re s ≥ 1 + 1/(j+1)`. -/
 theorem G_eq_L {j : Nat} {s : Cx} (hs : ZHalf j s) : Eqv (Gs j s hs) (Lam j s hs) := by

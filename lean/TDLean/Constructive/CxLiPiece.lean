@@ -14,6 +14,7 @@
   This is a consequence of RH, used towards `RH ⇒ λ_n ≥ 0`; RH is open. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLiWt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -56,7 +57,7 @@ theorem lp_q0_ball {S : Nat} {q : Cx} (hq : Ball S q) : Ball (S + 1) (⟨R.ofQ (
   refine R.le_trans (R.add_le_add (R.abs_ofQ_le (c := 1) (by decide)) (R.le_trans (abs_im_le q) hq)) (R.le_of_eqv ?_)
   exact RE.eqv [] (e1 := .add (.const 1) (.const (mq S))) (e2 := .const (mq (S + 1))) fun v => by
     simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring
+      show (1 : Q).den = 1 from rfl]; push_cast; iring
 
 /-- `Re X ≥ −c` from `‖X‖ ≤ c`. -/
 theorem lp_re_lb {X : Cx} {c : Q} (h : R.Le (norm X) (R.ofQ c)) : R.Le (R.ofQ (-c)) X.re :=

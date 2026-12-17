@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxWeilLandau
 import TDLean.Constructive.CxRHUniform
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -41,7 +42,7 @@ theorem tfW_near {S k : Nat} {r : Cx} (hr : R.Le (norm r) (R.ofQ (mq S)))
     refine R.le_trans (R.add_le_add (R.abs_ofQ_le (by decide : Q.Le (Q.abs (invSucc 3)) (mq 1)))
       (R.le_trans (abs_im_le r) hr)) (R.le_of_eqv ?_)
     exact RE.eqv [] (e1 := .add (.const (mq 1)) (.const (mq S))) (e2 := .const (mq (S + 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
   have hr1 : Ball (S + 1) r := R.le_trans hr (mq_cast_le (Nat.le_succ S))
   have hd : R.Le (norm (r + -(⟨R.ofQ (invSucc 3), r.im⟩ : Cx))) (R.ofQ (invSucc (ωT (S + 1) k))) := by
     show R.Le (R.abs (r.re + -R.ofQ (invSucc 3)) + R.abs (r.im + -r.im)) _

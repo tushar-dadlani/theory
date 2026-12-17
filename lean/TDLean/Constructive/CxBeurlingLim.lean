@@ -22,6 +22,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxBeurlingLink
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -55,7 +56,7 @@ theorem lco_psum_le {m : Nat} {z : Cx} (hz : R.Le (norm z) (R.ofQ (rad m))) :
         fun v => by
           simp only [RE.ev]; generalize Constructive.qsum (Constructive.qpw (rad m)) N = A
           generalize Constructive.qpw (rad m) (N + 1) = W; generalize v 0 = u
-          unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)))
+          unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring)))
 
 /-- **`‖Σ_{k≥1} zᵏ/k‖ ≤ (m+1)‖z‖`** on `‖z‖ ≤ m/(m+1)`. -/
 theorem Lgs_lip {m : Nat} {z : Cx} (hz : Dkr m z) : R.Le (norm (Lgs m z hz)) (norm z * R.ofQ (mq (m + 1))) := by
@@ -70,7 +71,7 @@ theorem Lgs_lip {m : Nat} {z : Cx} (hz : Dkr m z) : R.Le (norm (Lgs m z hz)) (no
   exact RE.eqv [norm z] (e1 := .add (.mul (.var 0) (.const (mq (m + 1)))) (.const (invSucc k + invSucc k)))
     (e2 := .add (.mul (.var 0) (.const (mq (m + 1)))) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; generalize v 0 = u; unfold Q.Eqv
-      simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul]; push_cast; iring
 
 /-! ## Infinitely many primes -/
 
@@ -266,7 +267,7 @@ theorem gprod_close {y : Nat → Cx} {ε : Q} (hε0 : Q.Le 0 ε) (hε1 : Q.Le ε
     exact RE.eqv [] (e1 := .add (.mul (.const (mq (2 ^ r - 1) * ε)) (.const (mq 2))) (.const ε))
       (e2 := .const (mq ((2 ^ r - 1) * 2 + 1) * ε)) fun v => by
         simp only [RE.ev]; generalize 2 ^ r - 1 = a; unfold Q.Eqv
-        simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+        simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring
 
 /-- **The sum over generated integers converges to `ζ_P`**: `‖Σ_{v ∈ [0,N]^r} Π xᵢ^{vᵢ} − exp(L_r)‖ ≤
   ‖exp(L_r)‖ (2ʳ − 1)(m/(m+1))^{N+1}`. -/

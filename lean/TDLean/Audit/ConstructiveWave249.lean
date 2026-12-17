@@ -15,11 +15,11 @@ import TDLean.Constructive.CxMuSeries
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cxInt_add
 
-/-- info: 'TDLean.Constructive.Cx.cxInt_zero' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.cxInt_zero' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cxInt_zero
 
-/-- info: 'TDLean.Constructive.Cx.cxInt_one' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.cxInt_one' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cxInt_one
 

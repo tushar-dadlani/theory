@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxOffD
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -44,7 +45,7 @@ theorem offd_sum {A B : Nat} (hA : 1 ≤ A) (hB : 1 ≤ B) (N : Nat) :
   exact RE.eqv [R.ofQ 1 + R.lnat N] (e1 := .mul (.var 0) (.mul (.const (mq 12)) (.var 0)))
     (e2 := .mul (.const (mq 12)) (.mul (.var 0) (.var 0))) fun _ => by simp only [RE.ev]; qeqA
 
-theorem Uf_eq (n a b' : Nat) : Uf n a b' = (n + 1) * ((a + 1) * (b' + 1)) := by unfold Uf; ring
+theorem Uf_eq (n a b' : Nat) : Uf n a b' = (n + 1) * ((a + 1) * (b' + 1)) := by unfold Uf; iring
 
 /-- **The off-diagonal of one pair of pairs**: `|Σ_{U≠V}∫| ≤ D²(8+8(x₂−x₁))·12(1+log(N₁+1))²`. -/
 theorem offd_block {q : Q} (hq0 : Q.Le 0 q) (hq1 : Q.Le q 1) {y : R} (hc : R.Le (R.ofQ 0) (R.cos y))

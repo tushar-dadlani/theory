@@ -17,6 +17,7 @@
 -/
 import TDLean.Constructive.CxXiLow
 import TDLean.Constructive.CxZetaLowMu
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -38,7 +39,7 @@ def nyT (T iy : Nat) : Q := invSucc 1 * (mq T + yC y0c (2 * zKc T - 1) iy)
 /-- `tp(n+1) = 1/4 + (n+1)/256`. -/
 theorem tp_eqv (n : Nat) : Q.Eqv (tp (n + 1)) (invSucc 3 + mq (n + 1) * invSucc 255) := by
   unfold tp pa xc pd Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]
-  push_cast; ring
+  push_cast; iring
 
 theorem ntp_ge {n a : Nat} (h : 256 * a ≤ n) : Q.Le (mq a) (tp (n + 1)) := by
   refine Q.le_of_le_of_eqv ?_ (Q.eqv_symm (tp_eqv n))
@@ -62,18 +63,18 @@ theorem h_hi {T b : Nat} {q : Q} (hq : Q.Le q (invSucc 3)) (h : T + 1 ≤ b) : Q
 
 theorem half_ge {h : Q} {a : Nat} (H : Q.Le (mq (a + a)) h) : Q.Le (mq a) (invSucc 1 * h) := by
   refine Q.le_of_eqv_of_le (show Q.Eqv (invSucc 1 * mq (a + a)) (mq a) by
-    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring) ?_
+    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring) ?_
   exact Q.mul_le_mul (invSucc_nonneg 1) (Q.le_refl _) (ofInt_nonneg _) H
 
 theorem half_le {h : Q} {b : Nat} (h0 : Q.Le 0 h) (H : Q.Le h (mq b)) : Q.Le (invSucc 1 * h) (mq b) := by
   refine Q.le_trans (Q.mul_le_mul (invSucc_nonneg 1) (show Q.Le (invSucc 1) 1 by unfold Q.Le invSucc; decide) h0 (Q.le_refl h)) ?_
   exact Q.le_of_eqv_of_le (show Q.Eqv h (1 * h) by unfold Q.Eqv; simp only [mul_num, mul_den,
-    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring) H |> fun x => by
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring) H |> fun x => by
       exact Q.le_trans (Q.le_of_eqv (show Q.Eqv (1 * h) h by unfold Q.Eqv; simp only [mul_num, mul_den,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)) H
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)) H
 
 theorem twice_half (h : Q) : Q.Eqv (invSucc 1 * h + invSucc 1 * h) h := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-! ## Generic facts in the number of pieces -/
 
@@ -87,7 +88,7 @@ theorem x1_lt_x2 (n : Nat) : Q.Lt (invSucc 1 + -tp (n + 1)) (tp (n + 1)) := by
   unfold tp pa xc pd Q.Lt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; omega
 
 theorem x12_eqv (x : Q) : Q.Eqv ((invSucc 1 + -x) + x) (invSucc 1) := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem x2_half {n : Nat} (h : 256 ≤ n) : Q.Le (invSucc 1) (tp (n + 1) + -invSucc 1) := by
   unfold tp pa xc pd Q.Le; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; omega
@@ -110,17 +111,17 @@ theorem abs_q {M : Nat} (h : 1 ≤ M) : Q.Le (Q.abs (invSucc 3)) (mq M) := by
 theorem xc_ha (i : Nat) : Q.Le (invSucc 1) (xc i + -pd 15) := by
   unfold xc pd Q.Le; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; omega
 
-theorem neg_neg_q (a : Q) : Q.Eqv (-(-a)) a := by unfold Q.Eqv; simp only [neg_num, neg_den]; ring
+theorem neg_neg_q (a : Q) : Q.Eqv (-(-a)) a := by unfold Q.Eqv; simp only [neg_num, neg_den]; iring
 
 theorem neg_sum_q (a : Q) : Q.Eqv (-(-a + -a)) (a + a) := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem negsum_q (a : Q) : Q.Eqv (-a + -a) (-(a + a)) := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem y_sum0 (a : Q) : Q.Eqv (-a + a) 0 := by
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 /-- `|a| ≤ M` from `0 ≤ a ≤ M`. -/
 theorem abs_pos_le {a : Q} {M : Nat} (h0 : Q.Le 0 a) (h : Q.Le a (mq M)) : Q.Le (Q.abs a) (mq M) :=

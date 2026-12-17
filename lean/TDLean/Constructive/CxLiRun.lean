@@ -14,6 +14,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLiBall
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -82,8 +83,8 @@ theorem li_InB_shift {z : Cx} {a b r : Q} (h : InB z a b r) (a' : Q) : InB z a' 
   refine R.le_of_eqv_of_le (norm_respects e) (R.le_trans (normAddB h (norm_cq _ _)) (R.ofQ_le ?_))
   refine Q.add_le_add (Q.le_refl r) (Q.le_of_eqv ?_)
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Q.abs, Int.natCast_mul]
-  have e0 : (b.num * ↑b.den + -b.num * ↑b.den) = 0 := by ring
-  rw [e0, Int.natAbs_zero]; simp only [Int.natCast_zero, Int.zero_mul, Int.add_zero, Int.natCast_mul]; ring
+  have e0 : (b.num * ↑b.den + -b.num * ↑b.den) = 0 := by iring
+  rw [e0, Int.natAbs_zero]; simp only [Int.natCast_zero, Int.zero_mul, Int.add_zero, Int.natCast_mul]; iring
 
 theorem li_rnd_ball {z : Cx} {c r : Q} (h : InB z c 0 r) :
     InB z (liSc (rdn liP c).num) 0 (liSc (rup liP (r + (c + -rdn liP c))).num) := by
@@ -97,7 +98,7 @@ theorem li_rnd_ball {z : Cx} {c r : Q} (h : InB z c 0 r) :
     (Q.le_of_eqv (Q.abs_of_nonneg hn))) (rup_ge liP _)) h1
 
 theorem liSc_add (a b : Int) : Q.Eqv (liSc a + liSc b) (liSc (a + b)) := by
-  unfold Q.Eqv liSc; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Q.Eqv liSc; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-! ## The run theorem -/
 

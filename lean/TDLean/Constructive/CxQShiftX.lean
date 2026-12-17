@@ -14,6 +14,7 @@
   Nothing here is progress on RH. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxQShiftE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -92,7 +93,7 @@ theorem qx_exp_tail (w : Cx) {θ : Q} (hθ0 : Q.Le 0 θ) (hθ1 : Q.Le θ 1) {b :
     (e2 := .add (.var 0) (.const (ofInt ((2 : Nat) : Int) * invSucc k))) fun v => by
       simp only [RE.ev]; generalize v 0 = u
       unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring)
+        Int.natCast_mul]; push_cast; iring)
 
 /-! ## The pointwise expansion -/
 
@@ -167,7 +168,7 @@ theorem qx_ee (jb : Nat) (u : R) :
     (e2 := .neg (.mul (.const (invSucc jb)) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv qxb mq ofInt invSucc
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (3 : Q).num = 3 from rfl,
-        show (3 : Q).den = 1 from rfl]; push_cast; ring))
+        show (3 : Q).den = 1 from rfl]; push_cast; iring))
 
 theorem qx_alg (F P e3 p eb eσ : R) (ee : R.Eqv (e3 * eb) eσ) :
     R.Eqv ((F * P) * ((R.ofQ (mq 2) * e3) * (p * eb))) ((R.ofQ (mq 2) * p) * (F * (P * eσ))) :=
@@ -251,7 +252,7 @@ theorem qx_dlim_le {f : Nat → Cx} {K j : Nat} (hf : DBound f K j) {B : R}
   refine R.le_trans h1 (R.add_le_add (h _) (R.le_trans (abs_re_le _) (R.le_trans e (R.le_of_eqv (RE.eqv []
     (e1 := .const (invSucc k + invSucc k)) (e2 := .const (ofInt ((2 : Nat) : Int) * invSucc k)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]
-      push_cast; ring)))))
+      push_cast; iring)))))
 
 /-- `Re ∫₀^∞ F e^{−u/(j_b+1)} ≤ (C + M)(j_b+1)` as a sum of pieces. -/
 theorem qx_phiB (H : QsH) (jb : Nat) :
@@ -267,7 +268,7 @@ theorem qx_phiB (H : QsH) (jb : Nat) :
   refine R.le_trans (R.le_of_eqv h2) (R.le_trans (R.le_of_eqv (RE.eqv [X] (e1 := .var 0)
     (e2 := .mul (.const (mq (jb + 1))) (.mul (.const (invSucc jb)) (.var 0))) fun v => by
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]
-      push_cast; ring)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) h3) (R.le_of_eqv ?_)))
+      push_cast; iring)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) h3) (R.le_of_eqv ?_)))
   exact RE.eqv [H.C] (e1 := .mul (.const (mq (jb + 1))) (.add (.var 0) (.const (mq H.M))))
     (e2 := .mul (.add (.var 0) (.const (mq H.M))) (.const (mq (jb + 1)))) fun v => by qrc
 

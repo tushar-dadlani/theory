@@ -18,6 +18,7 @@
 -/
 import TDLean.Constructive.CxLogDeriv
 import TDLean.Constructive.VonMangoldt
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -53,7 +54,7 @@ theorem R.rpow_split (j n : Nat) :
       (.neg (.mul (.const (invSucc (2 * j + 1))) (.var 0)))) fun v => by
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [add_num, add_den, neg_num,
         neg_den, mul_num, mul_den, invSucc, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 theorem R.one_add_inv_nonneg (j : Nat) : R.Le (R.ofQ 0) (R.ofQ 1 + R.ofQ (invSucc j)) :=
   R.le_of_eqv_of_le (RE.eqv [] (e1 := .const 0) (e2 := .add (.const 0) (.const 0))
@@ -292,7 +293,7 @@ theorem out_term {a b : Nat → Cx} {Ka Kb j : Nat} (ha : DBound a Ka j) (hb : D
   · rw [decide_eq_false (fun h => h hP)]; exact R.le_trans norm_zero_le' h0
   · rw [decide_eq_true hP]
     have hm := R.rpow_mono_n hη (show N ≤ d + e + d * e by
-      have : (d + 1) * (e + 1) = d + e + d * e + 1 := by ring
+      have : (d + 1) * (e + 1) = d + e + d * e + 1 := by iring
       omega)
     have hab : R.Le (norm (a d * b e))
         ((R.ofQ (mq Ka) * R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc j)) d) *
@@ -379,7 +380,7 @@ theorem dmul_bound {A B C X Y CN : Cx} {k Ba Bb D : Nat} {r : R}
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
         invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; ring
+        show (0 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)
 
 /-- **`(Σ a)(Σ b) = Σ c`** for the Dirichlet product `c = a ∗ b`, when `c` has a bound too. -/
 theorem dmul_lim {a b : Nat → Cx} {Ka Kb j Kc jc : Nat} (ha : DBound a Ka j) (hb : DBound b Kb j)
@@ -410,7 +411,7 @@ theorem dmul_lim {a b : Nat → Cx} {Ka Kb j Kc jc : Nat} (ha : DBound a Ka j) (
     (e2 := .mul (.const (mq (Ka * (2 * j + 1 + 2) * (Kb * (2 * j + 1 + 2))))) (.const (invSucc k)))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring
+        Int.natCast_mul]; first | iring | (push_cast; iring)
 
 end Cx
 

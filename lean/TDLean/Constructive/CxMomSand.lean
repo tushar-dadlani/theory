@@ -15,6 +15,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDerivClose
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -49,7 +50,7 @@ theorem wdiff_bd {z c0 A B k1 k2 : Cx} {L D1 K1 BB KL : Nat} {ε : Q} (hε : Q.L
       (.mul (.const (mq BB)) (.const (mq KL * ε)))))
     (e2 := .const (mq (L * (D1 * K1 + BB * KL)) * ε)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv
-      simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul, Int.natCast_add]; push_cast; ring_nf
+      simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul, Int.natCast_add]; push_cast; iring_nf
 
 theorem re_close_lo (W X : Cx) : R.Le X.re (W.re + norm (W + -X)) := by
   have h : R.Le (-(W + -X).re) (norm (W + -X)) :=
@@ -67,7 +68,7 @@ theorem re_close_hi (W X : Cx) : R.Le W.re (X.re + norm (W + -X)) := by
 
 theorem q_sand (M C j E : Nat) : Q.Le (mq 4 * (mq C * invSucc (16 * M * C * (j + 1) + E)) * mq (4 * M)) (invSucc j) := by
   unfold Q.Le; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast
-  have h : 4 * ((C : Int) * 1) * (4 * (M : Int)) * ((j : Int) + 1) = 16 * (M : Int) * C * (j + 1) := by ring
+  have h : 4 * ((C : Int) * 1) * (4 * (M : Int)) * ((j : Int) + 1) = 16 * (M : Int) * C * (j + 1) := by iring
   rw [h]; omega
 
 theorem q_geo1 (L' : Nat) : Q.Le (mq 4 * rho 24 + mq (L' + 1) * invSucc 7) (mq (4 * (L' + 1))) := by
@@ -102,7 +103,7 @@ theorem mom_sand {r : Rct} {MB : Nat} (hMB : rB.Bd MB) (hF : HoloR r F F')
   suffices key : ∀ j, ∃ X : Cx, R.Le (norm (wind1 hF (mK c) hM c0 hc + -X)) (R.ofQ (invSucc j)) ∧
       R.Le (momLo r c0 n) X.re ∧ R.Le X.re (momHi r c0 n) by
     have one : ∀ j, R.Le (R.ofQ (invSucc j)) (R.ofQ (ofInt ((1 : Nat) : Int) * invSucc j)) := fun j =>
-      R.ofQ_le (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, ofInt]; push_cast; ring_nf))
+      R.ofQ_le (Q.le_of_eqv (by unfold Q.Eqv; simp only [mul_num, mul_den, ofInt]; push_cast; iring_nf))
     refine ⟨R.le_of_le_add_small (c := 1) fun j => ?_, R.le_of_le_add_small (c := 1) fun j => ?_⟩
     · obtain ⟨X, hX, hl, _⟩ := key j
       exact R.le_trans hl (R.le_trans (re_close_lo _ X) (R.add_le_add (R.le_refl _) (R.le_trans hX (one j))))

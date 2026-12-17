@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHoloCalc
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -22,7 +23,7 @@ set_option linter.unusedSimpArgs false
 /-- `1/(4B+4) + 2/(8B+8) < 1/(B+1)`. -/
 theorem Q.gap_lt (B : Nat) : Q.Lt (invSucc (4 * B + 3) + (invSucc (2 * (4 * B + 3) + 1) +
     invSucc (2 * (4 * B + 3) + 1))) (invSucc B) := by
-  unfold Q.Lt; simp only [add_num, add_den, invSucc, Int.natCast_mul]; push_cast; ring_nf
+  unfold Q.Lt; simp only [add_num, add_den, invSucc, Int.natCast_mul]; push_cast; iring_nf
   have h1 : (0 : Int) ≤ (B : Int) ^ 2 := by
     have := Int.natCast_nonneg (B ^ 2); push_cast at this; exact this
   have h2 : (0 : Int) ≤ (B : Int) ^ 3 := by
@@ -35,7 +36,7 @@ def R.gapLt (B : Nat) : R.Lt (R.ofQ (invSucc (4 * B + 3))) (R.ofQ (invSucc B)) :
 
 theorem Q.mul_one_eqv (a : Q) : Q.Eqv (a * 1) a := by
   unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, Int.natCast_mul]; push_cast; ring
+    show (1 : Q).den = 1 from rfl, Int.natCast_mul]; first | iring | (push_cast; iring)
 
 namespace Cx
 
@@ -52,7 +53,7 @@ theorem nsplit_alg (d e u : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring,
+        show (0 : Q).den = 1 from rfl]; iring,
   RE.eqv [d.re, d.im, e.re, e.im, u.re, u.im]
     (e1 := (.add (.mul (.add (.const 1) (.add (.mul (.var 0) (.var 2)) (.neg (.mul (.var 1) (.var
       3))))) (.var 5)) (.mul (.add (.const 0) (.add (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var
@@ -63,7 +64,7 @@ theorem nsplit_alg (d e u : Cx) :
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
         mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
         show (1 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; ring⟩
+        show (0 : Q).den = 1 from rfl]; iring⟩
 
 /-- The gap index `B = 2 poleR + 1`. -/
 abbrev nB : Nat := 2 * poleR + 1
@@ -124,7 +125,7 @@ theorem rate_q (m T : Nat) :
   have h3 := Int.natCast_nonneg (L * X)
   have h4 := Int.natCast_nonneg (m * X)
   push_cast at h1 h2 h3 h4
-  ring_nf at h1 h2 h3 h4 ⊢
+  iring_nf at h1 h2 h3 h4 ⊢
   omega
 
 /-- From `c ≤ Y · 2(k+1)` and `2(k+1)/(K+1) ≤ c`: `1/(K+1) ≤ Y`. -/
@@ -134,13 +135,13 @@ theorem div_out {Y : R} {c : Q} {k K : Nat} (h : R.Le (R.ofQ c) (Y * R.ofQ (mq (
     (e2 := .mul (.const (invSucc K * mq (2 * (k + 1)))) (.const (invSucc (2 * k + 1))))
     fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
-        Int.natCast_mul]; push_cast; ring))
+        Int.natCast_mul]; first | iring | (push_cast; iring)))
     (R.le_trans (R.mul_le_mul_nonneg (R.le_trans (R.ofQ_le hc) h)
       (R.ofQ_le (invSucc_nonneg _))) (R.le_of_eqv (RE.eqv [Y]
         (e1 := .mul (.mul (.var 0) (.const (mq (2 * (k + 1))))) (.const (invSucc (2 * k + 1))))
         (e2 := .var 0) fun v => by
           simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv; simp only [mul_num, mul_den, mq,
-            ofInt, invSucc, Int.natCast_mul]; push_cast; ring)))
+            ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring))))
 
 theorem nK_pos (T : Nat) : 1 ≤ nK T :=
   Nat.mul_pos (Nat.mul_pos (by decide) (Nat.succ_pos _)) (Nat.succ_pos _)
@@ -155,7 +156,7 @@ theorem nrect_pole {T : Nat} {s : Cx} (hs : NRect T s)
       (e1 := .add (.const (invSucc nB)) (.const (invSucc nB))) (e2 := .const (invSucc poleR))
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, invSucc, Int.natCast_mul]
-        push_cast; ring))
+        first | iring | (push_cast; iring)))
 
 /-- **The zero-free rectangle**: `‖1 + (s−1)η(s)‖ ≥ 1/(K(T)+1)` on `|σ − 1| ≤ δ(T)`,
   `|t| ≤ T`. -/

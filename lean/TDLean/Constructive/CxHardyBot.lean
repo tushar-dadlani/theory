@@ -7,6 +7,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHardyComb
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -153,19 +154,19 @@ theorem exp_neg_quarter_i (i : Nat) : R.Le (R.exp (-(R.ofQ (invSucc 3) * R.ofQ (
       (e2 := .const (-(invSucc 3 * mq i))) fun _ => Q.eqv_refl _)) (R.le_trans (R.ofQ_le ?_) (R.le_of_eqv (RE.eqv []
         (e1 := .const (1 + -(invSucc 7 * mq (i + 1)))) (e2 := .add (.const 1) (.neg (.const (invSucc 7 * mq (i + 1))))) fun _ => Q.eqv_refl _)))
     unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; ring_nf; omega
+      show (1 : Q).den = 1 from rfl]; push_cast; iring_nf; omega
   have h2 : R.Le (R.exp (-R.ofQ (invSucc 7 * mq (i + 1)))) (R.ofQ (mq 256) * (R.ofQ (invSucc i) * R.ofQ (invSucc i))) := by
     refine div_sq i (R.le_trans (R.le_of_eqv ?_) (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg 64)) sq) |> fun h =>
       R.le_trans h (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq 64)) (.const 4)) (e2 := .const (mq 256)) fun v => by
         simp only [RE.ev]; decide)))
     exact RE.eqv [R.exp (-R.ofQ (invSucc 7 * mq (i + 1)))] (e1 := .mul (.var 0) (.const (mq ((i + 1) * (i + 1)))))
       (e2 := .mul (.const (mq 64)) (.mul (.var 0) (.mul (.const (invSucc 7 * mq (i + 1))) (.const (invSucc 7 * mq (i + 1))))))
-      fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+      fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
   refine R.le_trans h1 (R.le_trans (rmul_le2 exp_one_le_E1 h2 (R.ofQ_le (ofInt_nonneg _)) (R.exp_nonneg _)) (R.le_of_eqv ?_))
   refine R.eqv_trans ?_ (R.mul_respects (R.eqv_refl _) (R.eqv_symm (rpow2 i)))
   exact RE.eqv [R.ofQ (invSucc i) * R.ofQ (invSucc i)] (e1 := .mul (.const (mq E1)) (.mul (.const (mq 256)) (.var 0)))
     (e2 := .mul (.const (mq (256 * E1))) (.var 0)) fun v => by
-      simp only [RE.ev]; generalize E1 = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+      simp only [RE.ev]; generalize E1 = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- The tail constant `9·256E₁·e^{−(U+1)/4}`. -/
 abbrev cH (U : Nat) : R := R.ofQ (mq (9 * (256 * E1))) * R.exp (-(R.ofQ (invSucc 3) * R.ofQ (mq (U + 1))))
@@ -188,7 +189,7 @@ theorem HlF_tail (t : R) (U : Nat) {ω : Nat → Nat → Nat} {K : Nat} (hU : Lo
   · exact RE.eqv [R.exp (-(R.ofQ (invSucc 3) * R.ofQ (mq (U + 1)))), r2 i]
       (e1 := .mul (.const (mq 9)) (.mul (.var 0) (.mul (.const (mq (256 * E1))) (.var 1))))
       (e2 := .mul (.mul (.const (mq (9 * (256 * E1)))) (.var 0)) (.var 1)) fun v => by
-        simp only [RE.ev]; generalize E1 = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+        simp only [RE.ev]; generalize E1 = e; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 /-! ### `Re Bot(t) = 2 Re ∫_0^{U+1} H(x)e^{itx/2} dx` -/
 
@@ -279,17 +280,17 @@ theorem bot_re (hy : Q.Le y0 2) {U A' m : Nat} {y1 : Q} (hm : 3 ≤ m) (hA : A' 
       fun v => by qr2)) (R.abs_neg_eqv _))) hxy)
   have ha' : Q.Le (Q.abs (0 - mq (U + 1))) (mq M) := Q.le_trans (Q.le_of_eqv (Q.abs_respects (show Q.Eqv (0 - mq (U + 1)) (-(mq (U + 1))) by
     unfold Q.Eqv; show (0 + -mq (U + 1)).num * ((-(mq (U + 1))).den : Int) = (-(mq (U + 1))).num * ((0 + -mq (U + 1)).den : Int)
-    simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))) hc
+    simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring))) hc
   have hb' : Q.Le (Q.abs (0 - 0)) (mq M) := Q.le_trans (Q.le_of_eqv (Q.abs_respects (show Q.Eqv (0 - 0) 0 by
     unfold Q.Eqv; show (0 + -0 : Q).num * ((0 : Q).den : Int) = (0 : Q).num * ((0 + -0 : Q).den : Int)
     simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast))) h0M
   have lf := intI_refl 0 hK hKr hKe (Q.le_of_lt l2) h0M hd ha' hb'
   have q1 : Q.Eqv (0 - mq (U + 1)) (-(mq (U + 1))) := by
     unfold Q.Eqv; show (0 + -mq (U + 1)).num * ((-(mq (U + 1))).den : Int) = (-(mq (U + 1))).num * ((0 + -mq (U + 1)).den : Int)
-    simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+    simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
   have q2 : Q.Eqv (0 - 0) (0 : Q) := by
     unfold Q.Eqv; show (0 + -0 : Q).num * ((0 : Q).den : Int) = (0 : Q).num * ((0 + -0 : Q).den : Int)
-    simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; try ring
+    simp only [add_num, add_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; try iring
   have ep : Eqv (intI (Kf A hy0 hcos U 0 t) hK ha' hb') (intI (Kf A hy0 hcos U 0 t) hK hc h0M) :=
     intI_endpoints hK hK hKe q1 q2 ha' hb' hc h0M
   have cnj : Eqv (intI (fun x => Kf A hy0 hcos U 0 t (R.ofQ 0 + -x)) hKr h0M hd) (intI (fun x => conj (HlF t x)) (uci_conj hHM) h0M hd) :=

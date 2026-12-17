@@ -131,11 +131,11 @@ import TDLean.Constructive.CxWindVal
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.edge_h
 
-/-- info: 'TDLean.Constructive.Cx.ofR_mq1' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ofR_mq1' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ofR_mq1
 
-/-- info: 'TDLean.Constructive.Cx.ofR_mq0' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.ofR_mq0' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ofR_mq0
 

@@ -12,6 +12,7 @@
 -/
 import TDLean.Constructive.CxLogThree
 import TDLean.Constructive.CxZetaLogDeriv
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -60,7 +61,7 @@ theorem tri4 {w c c' : Cx} {R1 : Q} (h1 : R.Le (norm (w + -c')) (R.ofQ (mq 2 * R
     (h2 : R.Le (norm (c' + -c)) (R.ofQ (mq 2 * R1))) : R.Le (norm (w + -c)) (R.ofQ (mq 4 * R1)) :=
   R.le_trans (norm_tri3 w c' c) (R.le_trans (R.add_le_add h1 h2) (R.le_of_eqv (RE.eqv []
     (e1 := .add (.const (mq 2 * R1)) (.const (mq 2 * R1))) (e2 := .const (mq 4 * R1)) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring)))
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring)))
 
 /-- **`Re L_i ≤ α_i` near every centre.** -/
 theorem re_bound {a0 : R} (h0 : R.Le (R.ofQ 0) a0)

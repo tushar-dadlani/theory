@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.ExpPos
 import TDLean.Constructive.Order
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -26,15 +27,15 @@ theorem one_add_le_tay {d : Q} (hd : Le 0 d) : ∀ K, Le (1 + d) (tay d (K + 1))
   | 0 => le_of_le_of_eqv (Q.le_refl _) (Q.add_respects (Q.eqv_refl 1)
       (by change Eqv d (1 * d * invSucc 0)
           unfold Eqv; simp only [mul_num, mul_den, invSucc, Int.natCast_mul,
-            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+            show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring)))
   | K + 1 => Q.le_trans (one_add_le_tay hd K) (Q.le_add_of_nonneg_right (tm_nonneg_of hd _))
 
 theorem le_sub_of_add_le {a b c : Q} (h : Le (a + c) b) : Le c (b - a) :=
   le_of_eqv_of_le (by unfold Eqv; simp only [add_num, add_den, neg_num, neg_den,
-    Int.natCast_mul]; ring) (Q.add_le_add h (Q.le_refl (-a)))
+    Int.natCast_mul]; iring) (Q.add_le_add h (Q.le_refl (-a)))
 
 theorem add_sub_cancel' (u v : Q) : Eqv (u + (v - u)) v := by
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
 
 /-- **The rational core**: at the product degree `K = pdeg M e`, for `|a|, |d| ≤ M` and
   `d ≥ 1/(g+1)`, `T(a) + 1/(g+1) · 1/(2C+1) ≤ T(a + d) + 1/(j+1)`. -/
@@ -59,7 +60,7 @@ theorem tay_core {a d : Q} {M : Nat} (ha : Le (abs a) (mq M)) (hd : Le (abs d) (
       (le_of_le_of_eqv (Q.mul_le_mul (invSucc_nonneg _) hd0 (invSucc_nonneg _) low)
         (Q.mul_comm _ _)))
       (by unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)
+        show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; first | iring | (push_cast; iring))
   exact Q.le_trans p3 (Q.le_trans p1 p2)
 
 /-! ## The gap -/
@@ -70,7 +71,7 @@ theorem three_le_six (m : Nat) : Le ((invSucc m + invSucc m) + invSucc m) (frac 
   have h : (0 : Int) ≤ (m : Int) + 1 := by omega
   have e1 : (((1 : Int) * ((m : Int) + 1) + 1 * ((m : Int) + 1)) * ((m : Int) + 1) +
       1 * (((m : Int) + 1) * ((m : Int) + 1))) * ((m : Int) + 1) =
-      3 * (((m : Int) + 1) * ((m : Int) + 1) * ((m : Int) + 1)) := by ring
+      3 * (((m : Int) + 1) * ((m : Int) + 1) * ((m : Int) + 1)) := by iring
   have e2 : (6 : Int) * (((m : Int) + 1) * ((m : Int) + 1) * ((m : Int) + 1)) =
       6 * (((m : Int) + 1) * ((m : Int) + 1) * ((m : Int) + 1)) := rfl
   rw [e1]
@@ -80,7 +81,7 @@ theorem three_le_six (m : Nat) : Le ((invSucc m + invSucc m) + invSucc m) (frac 
 
 theorem gap_rearr (xN a b c iN : Q) :
     Eqv (((xN + (a + iN)) + c) + (iN + b)) ((xN + (iN + iN)) + ((a + c) + b)) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-- The index past which the gap of `x < y` is visible as `1/(m₀+1)`. -/
 def R.Lt.gapIdx {x y : R} (h : R.Lt x y) : Nat :=
@@ -105,7 +106,7 @@ theorem R.Lt.gap {x y : R} (h : R.Lt x y) {p q : Nat} (hp : h.gapIdx ≤ p) (hq 
 /-! ## Combining the errors -/
 
 theorem lin_rearr (P e : Q) : Eqv ((P + e) + (e + e) + (e + e)) (P + (e + (e + e) + e + e)) := by
-  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 theorem lin_rearr' (B e : Q) : Eqv ((B + e) + e) (B + (e + e)) := Q.add_assoc _ _ _
 
@@ -131,13 +132,13 @@ theorem five_lt (g C : Nat) :
         invSucc (8 * ((g + 1) * (2 * C + 1)))) (frac 5 (8 * ((g + 1) * (2 * C + 1)))) := by
     unfold Eqv; simp only [add_num, add_den, invSucc, frac, Int.natCast_mul]
     generalize 8 * ((g + 1) * (2 * C + 1)) = n
-    push_cast; ring
+    first | iring | (push_cast; iring)
   refine Q.lt_of_le_of_lt (Q.le_of_eqv eL) ?_
   unfold Lt
   change (5 : Int) * (((g + 1) * (2 * C + 1) : Nat) : Int) <
     (1 * 1) * ((8 * ((g + 1) * (2 * C + 1)) + 1 : Nat) : Int)
   generalize (g + 1) * (2 * C + 1) = G
-  simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, Nat.cast_ofNat]
+  simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one, Int.cast_ofNat_Int]
   omega
 
 /-! ## `exp` is strictly increasing -/
@@ -171,7 +172,7 @@ def R.Lt.exp {x y : R} (h : R.Lt x y) : R.Lt (R.exp x) (R.exp y) where
         (mq (R.bound x + R.bound y)) := by
       refine Q.le_trans (abs_sub_le_add _ _)
         (Q.le_trans (le_of_le_of_eqv (Q.add_le_add hv hu) (ofInt_add _ _)) (ofInt_le ?_))
-      simp only [Nat.cast_add]; omega
+      simp only [Int.natCast_add]; omega
     -- the common degree
     obtain ⟨e, he⟩ : ∃ e, e = pe (R.bound x + R.bound y) 1 +
         pe (R.bound x + R.bound y) h.expWit + deg (R.bound x) h.expWit +

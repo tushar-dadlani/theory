@@ -63,11 +63,11 @@ import TDLean.Constructive.CxZetaArg
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.zetaHolo
 
-/-- info: 'TDLean.Constructive.Cx.Q_qpw_inv' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.Q_qpw_inv' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.Q_qpw_inv
 
-/-- info: 'TDLean.Constructive.Cx.qpw_invE' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.qpw_invE' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qpw_invE
 
@@ -131,7 +131,7 @@ import TDLean.Constructive.CxZetaArg
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.xc_ok
 
-/-- info: 'TDLean.Constructive.Cx.xc_adj' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.xc_adj' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.xc_adj
 

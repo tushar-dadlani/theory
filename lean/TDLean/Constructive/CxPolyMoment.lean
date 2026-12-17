@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.CxWindZeroLow
 import TDLean.Constructive.CxMomentExact
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -74,12 +75,12 @@ theorem mom_add_eqv (a b : Nat) (X : R) : R.Eqv (R.ofQ (mq a) * X + R.ofQ (mq b)
   RE.eqv [X] (e1 := .add (.mul (.const (mq a)) (.var 0)) (.mul (.const (mq b)) (.var 0)))
     (e2 := .mul (.const (mq (b + a))) (.var 0)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv
-      simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; ring
+      simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring
 
 theorem mom_zero_eqv (X : R) : R.Eqv (R.ofQ (mq 0) * X) (R.ofQ 0) :=
   RE.eqv [X] (e1 := .mul (.const (mq 0)) (.var 0)) (e2 := .const 0) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring
+      show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 /-! ## One root -/
 

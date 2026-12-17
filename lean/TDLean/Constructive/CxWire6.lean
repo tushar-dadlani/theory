@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLowFK
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -91,7 +92,7 @@ theorem tgc_shift (T0 δ hq : Q) {Jm m' i : Nat} (hJ : i + m' + 1 ≤ Jm) (ehq :
     Q.Eqv (tgc T0 δ Jm (i + m' + 1)) (hq + tgc T0 δ Jm i) := by
   rw [tgc_eq T0 δ hJ, tgc_eq T0 δ (show i ≤ Jm by omega)]
   refine Q.eqv_trans ?_ (Q.add_respects (Q.eqv_symm ehq) (Q.eqv_refl _))
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 include hy hH hm hA hy1 hyq in
 /-- **The window sums of `F_K` from the small-box mean square of `K·m_h`.** -/

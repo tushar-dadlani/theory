@@ -11,6 +11,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxZetaLip
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -60,12 +61,12 @@ theorem lnat_bits_le1 (a : Nat) : R.Le (R.lnat (2 ^ a - 1 + 1)) (R.ofQ (mq (a + 
 theorem mq_mul (a b : Nat) : R.Eqv (R.ofQ (mq a) * R.ofQ (mq b)) (R.ofQ (mq (a * b))) :=
   RE.eqv [] (e1 := .mul (.const (mq a)) (.const (mq b))) (e2 := .const (mq (a * b))) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
 
 theorem mq_add (a b : Nat) : R.Eqv (R.ofQ (mq a) + R.ofQ (mq b)) (R.ofQ (mq (a + b))) :=
   RE.eqv [] (e1 := .add (.const (mq a)) (.const (mq b))) (e2 := .const (mq (a + b))) fun v => by
     simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
 
 /-- **The Lipschitz constant of `Cx.zeta_shift` is `≤ L(a)`.** -/
 theorem lip_le (a : Nat) :
@@ -93,7 +94,7 @@ theorem lip_le (a : Nat) :
     (e2 := .const (mq (zL a))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 /-- **The bound of `Cx.zeta_log_bound` is `≤ D(a)`.** -/
 theorem logb_le (a : Nat) :
@@ -111,18 +112,18 @@ theorem logb_le (a : Nat) :
     (e2 := .const (mq (zD a))) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt,
         show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-      push_cast; ring
+      first | iring | (push_cast; iring)
 
 /-- The rational identity `1/(4X+4) + 5/(4X+4) + 2/(4X+4) = 2/(X+1)`. -/
 theorem width_eqv (X : Nat) :
     Q.Eqv (invSucc (4 * X + 3) + (invSucc X + invSucc (4 * X + 3)) + invSucc (2 * X + 1))
       (mq 2 * invSucc X) := by
   unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem tail_q (X : Nat) :
     Q.Le (invSucc (4 * (X + 1)) + invSucc (4 * (X + 1))) (invSucc (2 * X + 1)) := by
-  unfold Q.Le invSucc; simp only [add_num, add_den, Int.natCast_mul]; push_cast; ring_nf; omega
+  unfold Q.Le invSucc; simp only [add_num, add_den, Int.natCast_mul]; push_cast; iring_nf; omega
 
 /-! ## The region -/
 
@@ -179,7 +180,7 @@ theorem zero_free_core {T S N A L D X k B : Nat} (hSN : S ≤ N)
       (e1 := .mul (.const (invSucc (4 * X + 3))) (.const (mq A)))
       (e2 := .const (ofInt ((A : Nat) : Int) * invSucc (4 * X + 3))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc,
-          Int.natCast_mul]; push_cast; ring)) (R.ofQ_le (Q.le_trans (ofInt_mul_invSucc_le
+          Int.natCast_mul]; first | iring | (push_cast; iring))) (R.ofQ_le (Q.le_trans (ofInt_mul_invSucc_le
             (m := 0) (by omega)) (by unfold Q.Le invSucc; decide))))
   have sh := zeta_shift d0 hs hS hs' hS' hSN hNK ht1 ht' hy0 hσ1 hyL
   -- `|ζ(1+h+it)| ≤ 2 L h`
@@ -210,9 +211,9 @@ theorem zero_free_core {T S N A L D X k B : Nat} (hSN : S ≤ N)
       (e2 := .const (mq (L) * (invSucc (4 * X + 3) + (invSucc (X) +
         invSucc (4 * X + 3)) + invSucc (2 * X + 1)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq,
-          ofInt, invSucc, Int.natCast_mul]; push_cast; ring) (R.ofQ_eqv ?_)
+          ofInt, invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)) (R.ofQ_eqv ?_)
     refine Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) (width_eqv _)) ?_
-    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+    unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; first | iring | (push_cast; iring)
   have hZs' : ZHalf (X) ((⟨σ, t⟩ : Cx) + ofR ((R.ofQ 1 + R.ofQ (invSucc (X))) + -σ)) :=
     R.le_of_eqv (R.eqv_symm es'.1)
   have n1 : R.Le (norm (zeta (X) ⟨R.ofQ 1 + R.ofQ (invSucc (X)), t⟩ hσX))
@@ -293,17 +294,17 @@ abbrev zM : Nat := 16 * 20 ^ 4 * 9 * eN1 ^ 5 * (zB + 2) ^ 3
 theorem zL_le {a : Nat} (ha : 1 ≤ a) : zL a ≤ 20 * eN1 * (a * a) := by
   have h : 2 * a * (a + 1) + 4 * (a + 1) + 8 ≤ 20 * (a * a) := by
     have h1 : a ≤ a * a := Nat.le_mul_self a
-    have e : 2 * a * (a + 1) = 2 * (a * a) + 2 * a := by ring
+    have e : 2 * a * (a + 1) = 2 * (a * a) + 2 * a := by iring
     omega
   have := Nat.mul_le_mul_left eN1 h
-  have e : eN1 * (20 * (a * a)) = 20 * eN1 * (a * a) := by ring
+  have e : eN1 * (20 * (a * a)) = 20 * eN1 * (a * a) := by iring
   unfold zL; omega
 
 theorem zD_le {a : Nat} (ha : 1 ≤ a) : zD a ≤ 9 * eN1 * a := by
   have h2 := eN1_ge2
-  have h : eN1 * (2 * (1 + a) + 4) = 2 * (eN1 * a) + 6 * eN1 := by ring
+  have h : eN1 * (2 * (1 + a) + 4) = 2 * (eN1 * a) + 6 * eN1 := by iring
   have h3 : eN1 ≤ eN1 * a := Nat.le_mul_of_pos_right _ ha
-  have e : 9 * eN1 * a = 9 * (eN1 * a) := by ring
+  have e : 9 * eN1 * a = 9 * (eN1 * a) := by iring
   unfold zD; omega
 
 theorem zX_le {a : Nat} (ha : 1 ≤ a) : zX a ≤ zM * a ^ 9 := by
@@ -313,7 +314,7 @@ theorem zX_le {a : Nat} (ha : 1 ≤ a) : zX a ≤ zM * a ^ 9 := by
     unfold zX lX
     exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left 16 hL) (Nat.le_refl _)) hD
   have e : 16 * (20 * eN1 * (a * a)) ^ 4 * (zB + 2) ^ 3 * (9 * eN1 * a) = zM * a ^ 9 := by
-    unfold zM; ring
+    unfold zM; iring
   omega
 
 theorem zL_pos (a : Nat) : 1 ≤ zL a := by
@@ -327,20 +328,20 @@ theorem a_le_zX {a : Nat} (ha : 1 ≤ a) : a + 1 ≤ 4 * zX a + 4 := by
     have := eN1_ge2
     have h : a ≤ 2 * a * (a + 1) + 4 * (a + 1) + 8 := by
       have : a ≤ a * (a + 1) := Nat.le_mul_of_pos_right _ (by omega)
-      have e : 2 * a * (a + 1) = 2 * (a * (a + 1)) := by ring
+      have e : 2 * a * (a + 1) = 2 * (a * (a + 1)) := by iring
       omega
     have := Nat.mul_le_mul (show 1 ≤ eN1 by omega) h
     unfold zL; omega
   have hp := zL_pos a
   have h4 : zL a ≤ zL a ^ 4 := by
-    have : zL a ^ 4 = zL a * zL a ^ 3 := by ring
+    have : zL a ^ 4 = zL a * zL a ^ 3 := by iring
     rw [this]; exact Nat.le_mul_of_pos_right _ (Nat.pow_pos hp)
   have hD : 1 ≤ zD a := by unfold zD; omega
   have hB : 1 ≤ (zB + 2) ^ 3 := Nat.pow_pos (by omega)
   have hX : zL a ^ 4 ≤ zX a := by
     unfold zX lX
     have e : 16 * zL a ^ 4 * (zB + 2) ^ 3 * zD a = zL a ^ 4 * (16 * (zB + 2) ^ 3 * zD a) := by
-      ring
+      iring
     rw [e]; exact Nat.le_mul_of_pos_right _ (Nat.mul_pos (Nat.mul_pos (by omega) hB) hD)
   omega
 
@@ -384,7 +385,7 @@ theorem zA_good (T : Nat) : zGood T (zA T) := by
   have h18 : a ^ 18 ≤ 2 ^ (126 * z) := by
     have := Nat.pow_le_pow_left (ha ▸ lin_le_pow hz1) 18
     rw [← Nat.pow_mul] at this
-    have e : 7 * z * 18 = 126 * z := by ring
+    have e : 7 * z * 18 = 126 * z := by iring
     rw [e] at this; exact this
   have hfin : 2 ^ z * 2 ^ (126 * z) ≤ 2 ^ a := by
     rw [← Nat.pow_add]; exact Nat.pow_le_pow_right (by omega) (by omega)
@@ -403,12 +404,14 @@ theorem zA_good (T : Nat) : zGood T (zA T) := by
       have h1 : zk a + 1 ≤ 9 * (zM * a ^ 9) := by unfold zk; omega
       have h2 := Nat.mul_le_mul_left (Kb1 (zS T)) h1
       have hP : 1 ≤ Kb1 (zS T) * (zM * a ^ 9) := Nat.mul_pos hK hMa
-      have e1 : Kb1 (zS T) * (9 * (zM * a ^ 9)) = 9 * (Kb1 (zS T) * (zM * a ^ 9)) := by ring
-      have e2 : 4 * Kb1 (zS T) * (zk a + 1) = 4 * (Kb1 (zS T) * (zk a + 1)) := by ring
-      have e3 : zQ T * a ^ 9 = 40 * (Kb1 (zS T) * (zM * a ^ 9)) := by unfold zQ; ring
+      have e1 : Kb1 (zS T) * (9 * (zM * a ^ 9)) = 9 * (Kb1 (zS T) * (zM * a ^ 9)) :=
+        Nat.mul_left_comm _ _ _
+      have e2 : 4 * Kb1 (zS T) * (zk a + 1) = 4 * (Kb1 (zS T) * (zk a + 1)) := Nat.mul_assoc _ _ _
+      have e3 : zQ T * a ^ 9 = 40 * (Kb1 (zS T) * (zM * a ^ 9)) := by
+        unfold zQ; rw [Nat.mul_assoc, Nat.mul_assoc]
       rw [e2, e3]; omega
     have hsq := Nat.pow_le_pow_left hbase (1 + 1)
-    have e : (zQ T * a ^ 9) ^ (1 + 1) = zQ T * zQ T * a ^ 18 := by ring
+    have e : (zQ T * a ^ 9) ^ (1 + 1) = zQ T * zQ T * a ^ 18 := by iring
     have hQQ : zQ T * zQ T ≤ 2 ^ z := by
       have : zQ T * zQ T ≤ zQ T * zQ T * zS T := Nat.le_mul_of_pos_right _ hS0
       omega

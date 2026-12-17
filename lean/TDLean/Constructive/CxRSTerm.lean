@@ -18,6 +18,7 @@
 import TDLean.Constructive.CxRSBox
 import TDLean.Constructive.CxRSSeries
 import TDLean.Constructive.CxStirConst
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -35,7 +36,7 @@ macro "qev" : tactic => `(tactic| (simp only [RE.ev]; first | exact Q.eqv_refl _
 theorem qinvS_mul {c : Q} (h : 0 < c.num) : Q.Eqv (c * qinvS c) 1 := by
   unfold qinvS; rw [dif_pos h]; unfold Q.Eqv
   simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; rw [Int.toNat_of_nonneg (Int.le_of_lt h)]; ring
+  push_cast; rw [Int.toNat_of_nonneg (Int.le_of_lt h)]; iring
 
 theorem qinvS_nonneg (c : Q) : Q.Le 0 (qinvS c) := by
   unfold qinvS; split
@@ -76,7 +77,7 @@ def lamIm (φ : Q) (n : Nat) : Q × Q := ivMulR (pisqI n) (sφI φ)
 
 /-- `(n+1)² = (n+1)·(n+1)` as reals. -/
 theorem sq_ofQ (n : Nat) : R.Eqv (R.ofQ (mq ((n + 1) * (n + 1)))) (R.ofQ (mq (n + 1)) * R.ofQ (mq (n + 1))) :=
-  R.eqv_trans (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; ring))
+  R.eqv_trans (R.ofQ_eqv (by unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring))
     (ofQ_mul2 (mq (n + 1)) (mq (n + 1)))
 
 /-- `π(n+1)² ∈ [piL, piU]·(n+1)²`. -/

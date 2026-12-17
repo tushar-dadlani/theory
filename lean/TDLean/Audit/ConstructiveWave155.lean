@@ -115,7 +115,7 @@ import TDLean.Constructive.CxBeta
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.shift1_eqv
 
-/-- info: 'TDLean.Constructive.Cx.one_eqv_mq1' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.one_eqv_mq1' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.one_eqv_mq1
 

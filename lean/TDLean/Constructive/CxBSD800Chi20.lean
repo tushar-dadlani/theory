@@ -19,6 +19,7 @@ import TDLean.Constructive.CxOddM4
 import TDLean.Constructive.CxLMellin7
 import TDLean.Constructive.CxPerron1T
 import TDLean.Constructive.CxCE
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -69,7 +70,7 @@ theorem eQ45 (a b : Nat) : Eqv (eQ 3 a * eQ 4 b) (eQ 19 ((5 * a + 4 * b) % 20)) 
   exact ee_respects (RE.eqv [] (e1 := .add (.const (mq a * invSucc 3)) (.const (mq b * invSucc 4)))
     (e2 := .const (mq (5 * a + 4 * b) * invSucc 19)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; ring)
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]; push_cast; iring)
 
 theorem tau20_term (a b : Nat) (hb : b < 5) :
     Eqv ((ofZ (chi4v a) * eQ 3 a) * (ofZ (chi5v b) * eQ 4 b))

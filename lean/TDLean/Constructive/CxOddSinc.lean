@@ -17,6 +17,7 @@
 -/
 import TDLean.Constructive.CxOddUp
 import TDLean.Constructive.CxPhiExpl
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -267,7 +268,7 @@ theorem oz_tail (a c0 : Q) {T : Nat} {u : R} (hu : R.Le (R.ofQ (mq (T + 1))) (R.
   generalize R.abs (ozR a c0 u) = X at hX h2 ⊢
   have e : Q.Eqv (mq (T + 1) * invSucc T) 1 := by
     unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-    push_cast; ring
+    push_cast; iring
   refine R.le_trans (R.le_of_eqv (RE.eqv [X] (e1 := .var 0) (e2 := .mul (.mul (.const (mq (T + 1))) (.var 0)) (.const (invSucc T)))
     fun v => by simp only [RE.ev]; exact Q.eqv_trans (Q.eqv_symm (Q.eqv_trans (Q.mul_respects (Q.mul_comm _ _) (Q.eqv_refl _))
       (Q.eqv_trans (Q.mul_assoc _ _ _) (Q.eqv_trans (Q.mul_respects (Q.eqv_refl _) e) (qmul1 _))))) (Q.eqv_refl _)))
@@ -327,7 +328,7 @@ theorem oz_near (a c0 : Q) {u : R} (hx : R.Le (R.abs (R.ofQ (a + a) * u)) (R.ofQ
       (R.abs_respects (RE.eqv [x] (e1 := .add (.mul (.const 0) (.const 0)) (.mul (.const 1) (.var 0))) (e2 := .var 0) fun v => by qrc)))) ?_
     exact R.le_trans (R.le_of_eqv (RE.eqv [R.abs x] (e1 := .add (.const (Q.abs 0)) (.var 0)) (e2 := .var 0) fun v => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, show (Q.abs 0).num = 0 from rfl,
-        show (Q.abs 0).den = 1 from rfl]; push_cast; ring)) hx
+        show (Q.abs 0).den = 1 from rfl]; push_cast; iring)) hx
   have b1 := rsS5_bd hw
   have b2 := rsS5_bd (R.le_trans (R.le_of_eqv (norm_neg _)) hw)
   generalize hZ : ofR (R.ofQ (invSucc 1)) * (rsS5 (cI * ofR x) + rsS5 (-(cI * ofR x))) = Z
@@ -383,7 +384,7 @@ theorem oz_near (a c0 : Q) {u : R} (hx : R.Le (R.abs (R.ofQ (a + a) * u)) (R.ofQ
   refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (Q.abs_nonneg _)) (R.mul_le_mul_left' x4 hZr)) (R.le_of_eqv ?_)
   exact RE.eqv [x * x * x * x] (e1 := .mul (.const (Q.abs (-(c0 * (a + a))))) (.mul (.var 0) (.const (mq ocB))))
     (e2 := .mul (.const (Q.abs (c0 * (a + a)) * mq ocB)) (.var 0)) fun v => by
-      simp only [RE.ev]; exact Q.eqv_trans (Q.mul_respects qa (Q.eqv_refl _)) (by unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; ring)
+      simp only [RE.ev]; exact Q.eqv_trans (Q.mul_respects qa (Q.eqv_refl _)) (by unfold Q.Eqv; simp only [mul_num, mul_den]; push_cast; iring)
 
 end Cx
 

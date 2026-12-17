@@ -15,6 +15,8 @@ import TDLean.Constructive.CxDirMul
 import TDLean.Constructive.CxMellin
 import TDLean.Constructive.CxPoisson2
 import TDLean.Factor.Mertens
+import Mathlib.Tactic.Ring
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -29,14 +31,14 @@ theorem cxInt_mul (a b : Int) : Eqv (cxInt a * cxInt b) (cxInt (a * b)) :=
   ⟨RE.eqv [] (e1 := .add (.mul (.const (ofInt a)) (.const (ofInt b))) (.neg (.mul (.const 0) (.const 0))))
       (e2 := .const (ofInt (a * b))) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, ofInt,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring,
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring,
     RE.eqv [] (e1 := .add (.mul (.const (ofInt a)) (.const 0)) (.mul (.const 0) (.const (ofInt b)))) (e2 := .const 0) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring⟩
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring⟩
 
 theorem cxInt_add (a b : Int) : Eqv (cxInt a + cxInt b) (cxInt (a + b)) :=
   ⟨RE.eqv [] (e1 := .add (.const (ofInt a)) (.const (ofInt b))) (e2 := .const (ofInt (a + b))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, ofInt]; push_cast; ring,
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, ofInt]; push_cast; iring,
     RE.eqv [] (e1 := .add (.const 0) (.const 0)) (e2 := .const 0) fun _ => by
       show Q.Eqv (0 + 0) 0; decide⟩
 
@@ -111,7 +113,7 @@ theorem dconv_mu (s : Cx) (n : Nat) : Eqv (dconv (npow s) (muT s) n) (cxInt (if 
     · rw [decide_eq_true h]
       show Eqv (npow s d * (cxInt _ * npow s e)) (cxInt _ * npow s n)
       have hn : d + e + d * e = n := by
-        have : (d + 1) * (e + 1) = d * e + d + e + 1 := by ring
+        have : (d + 1) * (e + 1) = d * e + d + e + 1 := by iring
         omega
       refine eqv_trans (eqv_trans (mul_respects (eqv_refl _) (mul_comm' _ _)) ?_) (mul_comm' _ _)
       refine eqv_trans (eqv_symm (mul_assoc _ _ _)) (mul_respects ?_ (eqv_refl _))
@@ -172,7 +174,7 @@ theorem dLim_dconv (s : Cx) : Eqv (dLim (dconv (npow s) (muT s)) (dconv_dbound s
     refine R.le_trans (R.le_of_eqv (norm_zero_eqv (eqv_trans (add_respects (dsum_dconv s N) (eqv_refl _))
       one_sub_one))) (R.le_of_eqv (RE.eqv [] (e1 := .const 0) (e2 := .const (ofInt ((0 : Nat) : Int) * invSucc k))
         fun _ => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, ofInt, invSucc,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring))
 
 /-- **`ζ(s) · Σ μ(n) n^{−s} = 1`** on `Re s ≥ 1 + 1/(j+1)`. -/
 theorem zeta_muSer {j : Nat} {s : Cx} (hs : ZHalf j s) : Eqv (zeta j s hs * muSer j s hs) (ofR (R.ofQ 1)) :=

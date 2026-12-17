@@ -13,6 +13,7 @@
 import TDLean.Constructive.CxFELeftBd
 import TDLean.Constructive.CxStirRatio
 import TDLean.Constructive.CxSideLog
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -109,7 +110,7 @@ theorem E_left_core2 {jf Sf kf BQ BA Sh : Nat} {Ga : R} {z : Cx} (hzE : Ew Sx jg
   exact R.mul_respects (RE.eqv [] (e1 := .mul (.mul (.mul (.const (mq BQ)) (.const (mq BQ)))
     (.mul (.const (mq BA)) (.const (mq BA)))) (.mul (.const (mq (2 * (15 + 1) + 3))) (.const (mq (2 * (15 + 1) + 3)))))
     (e2 := .const (mq (BQ * BQ * (BA * BA) * (35 * 35)))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring) (R.eqv_refl _)
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring) (R.eqv_refl _)
 
 /-- **The `Γ`-ratio of the functional equation by Stirling**: `|Γ(w′)|² ≤ |Γ(z+3)|²·e^{2X}`, `w′ = ½ − z`. -/
 theorem fe_gam_ratio {jf Sf kf Sh Y' : Nat} {dlo dhi : Q} {z : Cx} (hzE : Ew Sx jg Sg Ss ks js z)

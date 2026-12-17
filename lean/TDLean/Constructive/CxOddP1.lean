@@ -15,6 +15,7 @@
 -/
 import TDLean.Constructive.CxLMellin7
 import TDLean.Constructive.CxTwP3
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -278,7 +279,7 @@ theorem gauss_rem_R {a : R} {A J : Nat} (ha0 : R.Le (R.ofQ (invSucc J)) a) (haA 
       simp only [RE.ev]; unfold grK; generalize eB (A + 1) = E1
       generalize eB (A * (((J + 1) * (2 * A + 2 + 1)) * ((J + 1) * (2 * A + 2 + 1)))) = E2
       unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul, Int.natCast_add]
-      push_cast; ring
+      push_cast; iring
 
 /-! ## Series of second-order remainders -/
 

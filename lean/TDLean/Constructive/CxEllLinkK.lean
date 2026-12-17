@@ -13,6 +13,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxEllLinkJ
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -75,7 +76,7 @@ theorem lnkA_rec (n : Int) {k k' : Nat} {h : StripOK k (invSucc 1) (invSucc 1)}
 theorem lnk_gq_pi : Eqv (gq (R.ofQ (invSucc 3)) (-4)) (ofR (R.exp R.pi)) :=
   ofR_respects' (R.exp_respects (RE.eqv [R.pi] (e1 := .neg (.mul (.mul (.var 0) (.const (ofInt (-4)))) (.const (invSucc 3))))
     (e2 := .var 0) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den, mul_num, mul_den, ofInt, invSucc]; push_cast; ring))
+      simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den, mul_num, mul_den, ofInt, invSucc]; push_cast; iring))
 
 theorem lnk_ph_mpi : Eqv (ellPh 1 (cI * ofR R.pi)) (ofR (R.exp (-R.pi))) := by
   refine eqv_trans (exp_respects ?_) (exp_ofR _)
@@ -128,7 +129,7 @@ theorem AZ_zero : AZ 0 := by
 
 theorem AZ_negs : ∀ m : Nat, AZ (-(m : Int))
   | 0 => AZ_congr (by decide) AZ_zero
-  | m + 1 => AZ_rec (show -((m + 1 : Nat) : Int) + 1 = -(m : Int) by push_cast; ring) (AZ_negs m)
+  | m + 1 => AZ_rec (show -((m + 1 : Nat) : Int) + 1 = -(m : Int) by push_cast; iring) (AZ_negs m)
 
 theorem lnk_int_np (n : Int) (h : n ≤ 0) : -((n.natAbs : Nat) : Int) = n := by omega
 
@@ -153,7 +154,7 @@ theorem lnk_q_den2 {y : Q} (hy1 : Q.Lt y 1) : Q.Le (y + ofInt (-1)) (-invSucc y.
     ofInt] at hy1 ⊢
   have h1 : y.num - y.den ≤ -1 := by omega
   have key := Int.mul_le_mul_of_nonneg_right h1 (show (0 : Int) ≤ (y.den : Int) + 1 by omega)
-  push_cast; ring_nf; ring_nf at key; omega
+  push_cast; iring_nf; iring_nf at key; omega
 
 theorem lnk_q_abs01 {y : Q} (hy0 : Q.Lt 0 y) (hy1 : Q.Lt y 1) : Q.Le (Q.abs y) (mq 1) := by
   unfold Q.Lt at hy0 hy1; unfold Q.Le Q.abs mq ofInt

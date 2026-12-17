@@ -16,6 +16,7 @@ import TDLean.Constructive.CxEMBd
 import TDLean.Constructive.CxPNTPi
 import TDLean.Constructive.CxZetaTaylor
 import TDLean.Constructive.CxExpSeries
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -156,7 +157,7 @@ theorem zetaE_bits {S k j a d K ch c1 c2 : Nat} {p r : Q} {s : Cx} (hS : R.Le (n
     (e2 := .const (mq (zSB a ch c1 c2 k S K j))) fun v => by
       simp only [RE.ev]; unfold zSB; generalize 2 ^ a = A; generalize 2 ^ ch = H; generalize 2 ^ c1 = C1
       generalize 2 ^ c2 = C2
-      unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+      unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 theorem ems_perm (Z B1 B2 B3 Tl : Cx) : Eqv ((((Z + B1) + B2) + B3) + Tl) ((((Z + B2) + B3) + Tl) + B1) :=
   ⟨RE.eqv [Z.re, B1.re, B2.re, B3.re, Tl.re]
@@ -246,7 +247,7 @@ theorem zetaE_bitsG {S k j a d K ch c1 c2 : Nat} {p r : Q} {s : Cx} (hS : R.Le (
         (.const (mq (K * (j + 2) + 2))))
       (e2 := .const (mq (2 ^ a * (2 * 2 ^ ch) + 1 * (2 * 2 ^ c2) + S * (2 * 2 ^ 0) + (K * (j + 2) + 2)))) fun v => by
         simp only [RE.ev]; generalize 2 ^ a = A; generalize 2 ^ ch = H; generalize 2 ^ c2 = C2
-        unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+        unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
   unfold zetaE
   refine R.le_of_eqv_of_le (norm_respects (eqv_trans (mul_respects (eqv_refl _) (ems_perm _ _ _ _ _))
     (ems_dist _ _ _))) (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (R.le_trans (norm_mul_le _ _)
@@ -257,7 +258,7 @@ theorem zetaE_bitsG {S k j a d K ch c1 c2 : Nat} {p r : Q} {s : Cx} (hS : R.Le (
   exact RE.eqv [] (e1 := .add (.mul (.const (mq (S + 1))) (.const (mq W))) (.mul (.const (mq 2)) (.const (mq (2 ^ c1)))))
     (e2 := .const (mq ((S + 1) * W + 2 * 2 ^ c1))) fun v => by
       simp only [RE.ev]; generalize 2 ^ c1 = C1
-      unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+      unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 /-- The bound of `Cx.zetaE_bitsG3`. -/
 abbrev zSBG3 (a ch c1 c2 c3 S K j : Nat) : Nat :=
@@ -309,7 +310,7 @@ theorem zetaE_bitsG3 {S k j a d K ch c1 c2 c3 : Nat} {p r p3 : Q} {s : Cx} (hS :
         (.const (mq (K * (j + 2) + 2))))
       (e2 := .const (mq (2 ^ a * (2 * 2 ^ ch) + 1 * (2 * 2 ^ c2) + S * (2 * 2 ^ c3) + (K * (j + 2) + 2)))) fun v => by
         simp only [RE.ev]; generalize 2 ^ a = A; generalize 2 ^ ch = H; generalize 2 ^ c2 = C2; generalize 2 ^ c3 = C3
-        unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+        unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
   unfold zetaE
   refine R.le_of_eqv_of_le (norm_respects (eqv_trans (mul_respects (eqv_refl _) (ems_perm _ _ _ _ _))
     (ems_dist _ _ _))) (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (R.le_trans (norm_mul_le _ _)
@@ -320,7 +321,7 @@ theorem zetaE_bitsG3 {S k j a d K ch c1 c2 c3 : Nat} {p r p3 : Q} {s : Cx} (hS :
   exact RE.eqv [] (e1 := .add (.mul (.const (mq (S + 1))) (.const (mq W))) (.mul (.const (mq 2)) (.const (mq (2 ^ c1)))))
     (e2 := .const (mq ((S + 1) * W + 2 * 2 ^ c1))) fun v => by
       simp only [RE.ev]; generalize 2 ^ c1 = C1
-      unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring
+      unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 end Cx
 

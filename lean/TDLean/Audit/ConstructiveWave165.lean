@@ -19,7 +19,7 @@ import TDLean.Constructive.CxRoot
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.quad
 
-/-- info: 'TDLean.Constructive.Cx.rotC' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.rotC' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.rotC
 

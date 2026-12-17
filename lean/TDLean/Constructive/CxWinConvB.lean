@@ -16,6 +16,7 @@
   Nothing here is progress on RH. Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxWinConvA
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -39,7 +40,7 @@ theorem wc_sLo_ge (θ : Q) (M : Nat) : Q.Le (θ + invSucc M) (sLo θ M M) :=
 
 /-- `1/(k+1) = 1/(2k+2) + 1/(2k+2)`. -/
 theorem wc_half_inv (k : Nat) : Q.Eqv (invSucc k) (invSucc (2 * k + 1) + invSucc (2 * k + 1)) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
 
 /-- The points `w + q`, `0 ≤ q ≤ 1/(2k₀+2)`, of the strip are in `FD 3 (T+2) (2k₀+1)`. -/
 theorem wc_fd {a a' q : Q} {k0 T : Nat} (ha4 : Q.Le (invSucc 3) a) (ha' : Q.Le (a' + invSucc k0) (invSucc 1))
@@ -65,7 +66,7 @@ theorem wc_fd {a a' q : Q} {k0 T : Nat} (ha4 : Q.Le (invSucc 3) a) (ha' : Q.Le (
       R.le_of_eqv_of_le (R.abs_respects (RE.eqv [w.im] (e1 := .add (.var 0) (.const 0)) (e2 := .var 0) fun v => by qrc)) hT
     refine R.le_trans (R.add_le_add (xe_abs_of r0 r1) i1) (R.le_of_eqv_of_le (RE.eqv []
       (e1 := .add (.const (mq 1)) (.const (mq T))) (e2 := .const (mq (T + 1))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring)
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring)
       (R.ofQ_le (mq_le_of (by omega))))
   · -- `‖w + q − ½‖ ≥ ½ − a′ − q ≥ 1/(2k₀+2)`
     have hQ : Q.Le (invSucc (2 * k0 + 1)) (invSucc 1 + -(a' + q)) := by
@@ -73,11 +74,11 @@ theorem wc_fd {a a' q : Q} {k0 T : Nat} (ha4 : Q.Le (invSucc 3) a) (ha' : Q.Le (
       have s4 : Q.Le ((a' + q) + invSucc (2 * k0 + 1)) (invSucc 1) := by
         have t1 : Q.Le (a' + q + invSucc (2 * k0 + 1)) (a' + invSucc k0) := by
           refine Q.le_trans (Q.le_of_eqv (show Q.Eqv (a' + q + invSucc (2 * k0 + 1)) (a' + (q + invSucc (2 * k0 + 1))) by
-            unfold Q.Eqv; simp only [add_num, add_den]; push_cast; ring)) (Q.add_le_add (Q.le_refl a') ?_)
+            unfold Q.Eqv; simp only [add_num, add_den]; push_cast; iring)) (Q.add_le_add (Q.le_refl a') ?_)
           exact Q.le_trans (Q.add_le_add hq (Q.le_refl _)) (Q.le_of_eqv (Q.eqv_symm e))
         exact Q.le_trans t1 ha'
       refine Q.le_trans (Q.le_of_eqv (show Q.Eqv (invSucc (2 * k0 + 1)) (((a' + q) + invSucc (2 * k0 + 1)) + -(a' + q)) by
-        generalize invSucc (2 * k0 + 1) = i; generalize a' + q = b; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+        generalize invSucc (2 * k0 + 1) = i; generalize a' + q = b; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
         (Q.add_le_add s4 (Q.le_refl _))
     have r2 : R.Le (w.re + R.ofQ q) (R.ofQ (a' + q)) :=
       R.le_trans (R.add_le_add h2 (R.le_refl _)) (R.le_of_eqv R.ofQ_add)
@@ -113,7 +114,7 @@ theorem wc_psi_bd {S : Nat} {w : Cx} (hw : ZStrip 3 w) (hS : R.Le (norm w) (R.of
   refine R.le_trans (R.add_le_add (R.le_trans (R.le_abs_self' _) (R.abs_le_bound wcCps)) (R.lnat_le_nat _)) ?_
   exact R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq (R.bound wcCps))) (.const (mq (S + (Z0 + 1) + 2))))
     (e2 := .const (mq (R.bound wcCps + (S + (Z0 + 1) + 2)))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring)
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring)
 
 /-- `‖D·(1/G)‖ ≤ 2B` from `‖D‖ ≤ B‖G‖`. -/
 theorem wc_ratio_bd {D G : Cx} (a : Apart0 G) {B : Nat} (h : R.Le (norm D) (R.ofQ (mq B) * norm G)) :
@@ -125,7 +126,7 @@ theorem wc_ratio_bd {D G : Cx} (a : Apart0 G) {B : Nat} (h : R.Le (norm D) (R.of
   refine R.le_trans (R.mul_le_mul_left' hB (norm_mul_inv_le2 G a)) (R.le_of_eqv ?_)
   exact RE.eqv [] (e1 := .mul (.const (mq B)) (.const 2)) (e2 := .const (mq (2 * B))) fun v => by
     simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-      show (2 : Q).den = 1 from rfl]; push_cast; ring
+      show (2 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem wc_L_nat (K C Z T : Nat) :
     8 + (2 * (K * (Nat.log2 (2 * T + 6) + 1 + 1)) + 2 * (K * (Nat.log2 (2 * T + 6) + 1 + 1))) +
@@ -174,7 +175,7 @@ theorem wc_xi_ld {θ : Q} (hz : ZeroFreeHalfPlaneU (R.ofQ θ)) {M : Nat}
   have hT2 : R.Le (R.abs (w + w).im) (R.ofQ (mq (2 * T))) :=
     R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add hT hT) (R.le_of_eqv (RE.eqv []
       (e1 := .add (.const (mq T)) (.const (mq T))) (e2 := .const (mq (2 * T))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring)))
   have b2 := wc_ratio_bd aG (hK (2 * T) hc.1.1 hc.1.2 hre hre2 hT2)
   have b3 := wc_psi_bd (FD_gd hw).1 (FD_gd hw).2
   have b4 : R.Le (norm (-ofR R.lpi)) (R.ofQ (mq 4)) := R.le_of_eqv_of_le (norm_neg _) norm_lpi_le

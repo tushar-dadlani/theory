@@ -13,6 +13,7 @@
 -/
 import TDLean.Constructive.Trig
 import TDLean.Constructive.RAlg
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -72,7 +73,7 @@ theorem k2_cases (k : Nat) : k % 2 = 0 ∨ k % 2 = 1 := by omega
 
 theorem neg_one_mul (t : Q) : Eqv (-1 * t) (-t) := by
   unfold Eqv; simp only [mul_num, mul_den, neg_num, neg_den, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl, Int.natCast_mul]; ring
+    show (1 : Q).den = 1 from rfl, Int.natCast_mul]; iring
 
 theorem zero_mul_q (t : Q) : Eqv (0 * t) 0 :=
   eqv_zero_of_num (by change (0 : Int) * t.num = 0; rw [Int.zero_mul])
@@ -105,11 +106,11 @@ theorem cosT_sum (q : Q) : ∀ K, Eqv (cosT q K) (sumTo (fun n => re n * tm q n)
   | 0 => Q.eqv_symm (Q.eqv_trans (Q.add_respects (re_even 0 (tm q 0)) (re_odd 0 (tm q 1)))
       (add0 _))
   | K + 1 => by
-    rw [show 2 * (K + 1) + 1 = (2 * K + 1) + 1 + 1 by ring]
+    rw [show 2 * (K + 1) + 1 = (2 * K + 1) + 1 + 1 by iring]
     change Eqv (cosT q K + sgn (K + 1) (tm q (2 * (K + 1))))
       ((sumTo _ (2 * K + 1) + re (2 * K + 1 + 1) * tm q (2 * K + 1 + 1)) +
         re (2 * K + 1 + 1 + 1) * tm q (2 * K + 1 + 1 + 1))
-    rw [show 2 * K + 1 + 1 = 2 * (K + 1) by ring]
+    rw [show 2 * K + 1 + 1 = 2 * (K + 1) by iring]
     exact Q.eqv_symm (Q.eqv_trans (Q.add_respects (Q.eqv_refl _) (re_odd (K + 1) _))
       (Q.eqv_trans (add0 _) (Q.add_respects (Q.eqv_symm (cosT_sum q K)) (re_even (K + 1) _))))
 
@@ -117,11 +118,11 @@ theorem sinT_sum (q : Q) : ∀ K, Eqv (sinT q K) (sumTo (fun n => im n * tm q n)
   | 0 => Q.eqv_symm (Q.eqv_trans (Q.add_respects (im_even 0 (tm q 0)) (im_odd 0 (tm q 1)))
       (Q.eqv_trans (zero_add_eqv _ _ rfl) (Q.eqv_refl _)))
   | K + 1 => by
-    rw [show 2 * (K + 1) + 1 = (2 * K + 1) + 1 + 1 by ring]
+    rw [show 2 * (K + 1) + 1 = (2 * K + 1) + 1 + 1 by iring]
     change Eqv (sinT q K + sgn (K + 1) (tm q (2 * (K + 1) + 1)))
       ((sumTo _ (2 * K + 1) + im (2 * K + 1 + 1) * tm q (2 * K + 1 + 1)) +
         im (2 * K + 1 + 1 + 1) * tm q (2 * K + 1 + 1 + 1))
-    rw [show 2 * K + 1 + 1 = 2 * (K + 1) by ring]
+    rw [show 2 * K + 1 + 1 = 2 * (K + 1) by iring]
     exact Q.eqv_symm (Q.eqv_trans (Q.add_respects (Q.add_respects (Q.eqv_refl _)
       (im_even (K + 1) _)) (im_odd (K + 1) _)) (Q.add_respects (Q.eqv_trans (add0 _)
         (Q.eqv_symm (sinT_sum q K))) (Q.eqv_refl _)))
@@ -147,10 +148,10 @@ theorem sumTo_re_tm0 : ∀ N, Eqv (sumTo (fun n => re n * tm 0 n) N) 1
 
 theorem pt_alg (a b c d t u : Q) :
     Eqv (a * t * (b * u) + c * t * (d * u)) ((a * b + c * d) * (t * u)) := by
-  unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem pt_alg2 (r s t u : Q) : Eqv ((r * s) * (t * u)) (r * (t * (s * u))) := by
-  unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+  unfold Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 /-- The `n`-th diagonal of `C² + S²`: `re n · (q + (−q))ⁿ/n!`. -/
 theorem diag_eqv (q : Q) (n : Nat) :
@@ -271,7 +272,7 @@ theorem pyth_rearr (c s P1 P2 T1 T2 : Q) (h1 : Eqv (c * c) P1) (h2 : Eqv (s * s)
     Eqv (c * c + s * s - 1) ((P1 - T1) + ((P2 - T2) + ((T1 + T2) - 1))) := by
   refine Q.eqv_trans (Q.add_respects (Q.add_respects h1 h2) (Q.eqv_refl _)) ?_
   generalize (1 : Q) = o
-  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Q.neg, Int.natCast_mul]; ring
+  unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, Q.neg, Int.natCast_mul]; iring
 
 /-- **`cosT² + sinT² = 1` up to the product errors**, for `2M ≤ h`, `2h ≤ 2K + 1`. -/
 theorem pyth_rat {q : Q} {M : Nat} (hq : Le (abs q) (mq M)) {h K : Nat} (hh : 2 * M ≤ h)
@@ -318,12 +319,12 @@ theorem pyE_arith {M j e : Nat} (he : pyE M j ≤ e) :
     exact Nat.lt_of_lt_of_le this (Nat.pow_le_pow_right (by decide) he)
   have h2 : e + 1 ≤ 2 ^ e := Nat.lt_two_pow_self
   have h3 : 8 * M + 8 * e + 4 ≤ (8 * M + 12) * (e + 1) := by
-    have : (8 * M + 12) * (e + 1) = 8 * M * e + 8 * M + 12 * e + 12 := by ring
+    have : (8 * M + 12) * (e + 1) = 8 * M * e + 8 * M + 12 * e + 12 := by iring
     omega
   calc Abd M * (2 * (2 * (2 * M + 2 * e) + 1 + 1) * (2 * Cbd M) * (j + 1))
-      = G * (8 * M + 8 * e + 4) := by rw [← hG]; ring
+      = G * (8 * M + 8 * e + 4) := by rw [← hG]; iring
     _ ≤ G * ((8 * M + 12) * (e + 1)) := Nat.mul_le_mul_left G h3
-    _ = (G * (8 * M + 12)) * (e + 1) := by ring
+    _ = (G * (8 * M + 12)) * (e + 1) := by iring
     _ ≤ 2 ^ e * 2 ^ e := Nat.mul_le_mul (Nat.le_of_lt h1) h2
     _ = 2 ^ (2 * e) := by rw [← Nat.pow_add]; congr 1; omega
 
@@ -332,7 +333,7 @@ theorem two_err_W (K C : Nat) (t : Q) :
         ofInt ((2 * K + 1 + 1 : Nat) : Int) * ((ofInt (C : Int) + ofInt (C : Int)) * t))
       (ofInt ((2 * (2 * K + 1 + 1) * (2 * C) : Nat) : Int) * t) := by
   unfold Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, Int.natCast_mul]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 /-- **`cosT² + sinT² ≈ 1` within `1/(j+1)`**, at the degree `K = 2M + 2e`, `e ≥ pyE M j`. -/
 theorem pyth_small {q : Q} {M : Nat} (hq : Le (abs q) (mq M)) {j e : Nat} (he : pyE M j ≤ e) :
@@ -369,7 +370,7 @@ theorem abs_sinT_le {q : Q} {M : Nat} (hq : Le (abs q) (mq M)) (K : Nat) :
 
 theorem sq_sub_eqv (a b : Q) : Eqv (a * a - b * b) ((a - b) * (a + b)) := by
   unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    Int.natCast_mul]; ring
+    Int.natCast_mul]; iring
 
 /-- `|a² − b²| ≤ t (C + C)` from `|a − b| ≤ t`, `|a|, |b| ≤ C`. -/
 theorem sq_sub_le {a b t : Q} {C : Nat} (h : Le (abs (a - b)) t) (ha : Le (abs a) (ofInt (C : Int)))
@@ -383,7 +384,7 @@ theorem pyth_split (s c S C : Q) :
     Eqv (s * s + c * c - 1) ((s * s - S * S) + ((c * c - C * C) + ((C * C + S * S) - 1))) := by
   generalize (1 : Q) = o
   unfold Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    Int.natCast_mul]; ring
+    Int.natCast_mul]; iring
 
 /-- The expression `v₀² + v₁²`. -/
 def pythE : RE := .add (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1))
@@ -428,6 +429,6 @@ theorem R.pyth (x : R) : R.Eqv (R.sin x * R.sin x + R.cos x * R.cos x) (R.ofQ 1)
     refine Q.le_trans tri (Q.le_trans (Q.le_of_eqv ?_) (ofInt_mul_invSucc_le
       (S := E + 4 * Cbd M + 1) (p := m) (m := j) (by omega)))
     unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, ofInt, invSucc, Int.natCast_mul]
-    push_cast; ring
+    first | iring | (push_cast; iring)
 
 end TDLean.Constructive

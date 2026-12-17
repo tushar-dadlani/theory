@@ -16,6 +16,7 @@
 -/
 import TDLean.Constructive.CxPolyApprox
 import TDLean.Constructive.CxPdil
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -174,18 +175,18 @@ theorem splitw_alg (V P : Cx) :
       (e2 := (.add (.var 3) (.add (.var 1) (.neg (.var 3))))) fun v => by qringc⟩
 
 theorem q_L4 (L' : Nat) : Q.Eqv (mq (L' + 1) * (mq 4 * rho 0)) (mq (4 * (L' + 1))) := by
-  unfold Q.Eqv rho mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv rho mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem q_L3 (L' : Nat) : Q.Eqv (invSucc L' * (mq (L' + 1) * invSucc 3)) (invSucc 3) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- `(P+1)/((c+1)(P+1)) = 1/(c+1)`. -/
 theorem q_kg (c P : Nat) : Q.Eqv (mq (P + 1) * invSucc (c * (P + 1) + P)) (invSucc c) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem eps_alg (c : Nat) :
     Q.Eqv (invSucc (4 * c + 3) + invSucc (2 * c + 1) + invSucc (4 * c + 3)) (invSucc c) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den]; push_cast; iring
 
 theorem ofQ_mulW (a b : Q) : R.Eqv (R.ofQ a * R.ofQ b) (R.ofQ (a * b)) :=
   RE.eqv [] (e1 := .mul (.const a) (.const b)) (e2 := .const (a * b)) fun _ => by
@@ -206,16 +207,16 @@ theorem cRw_le (B N : Nat) : Q.Le (cR 0 B N + cR 0 B N) (mq (128 * B) * invSucc 
   unfold cR
   generalize qpw (invSucc 1) N = p at h
   refine Q.le_trans (Q.le_of_eqv (show Q.Eqv _ (mq (128 * B) * p) by
-    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring))
+    unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring))
     (Q.mul_le_mul_left' (ofInt_nonneg _) h)
 
 theorem fracW_le {a b c : Nat} (h : a * (c + 1) ≤ b + 1) : Q.Le (mq a * invSucc b) (invSucc c) := by
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]
   have h' : ((a * (c + 1) : Nat) : Int) ≤ ((b + 1 : Nat) : Int) := Int.ofNat_le.2 h
   push_cast at h' ⊢
-  calc _ = (a : Int) * (c + 1) := by ring
+  calc _ = (a : Int) * (c + 1) := by iring
     _ ≤ b + 1 := h'
-    _ = _ := by ring
+    _ = _ := by iring
 
 theorem pow_one_w : ∀ n, Eqv (pow (ofR (R.ofQ 1)) n) (ofR (R.ofQ 1))
   | 0 => eqv_refl _

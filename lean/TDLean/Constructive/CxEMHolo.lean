@@ -14,6 +14,7 @@ import TDLean.Constructive.CxRectCIF
 import TDLean.Constructive.CxIntHolo
 import TDLean.Constructive.CxCIFHolo
 import TDLean.Constructive.CxLogSieve
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -46,7 +47,7 @@ theorem hasD_of_rem2 {D : Cx → Prop} {F G : (z : Cx) → D z → Cx} {C m : Na
     (e2 := .mul (.const (ofInt ((C : Nat) : Int) * invSucc (C * (k + 1)))) (.var 0))
     fun v => by
       simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt,
-        invSucc, Int.natCast_mul]; push_cast; ring))
+        invSucc, Int.natCast_mul]; first | iring | (push_cast; iring)))
     (R.mul_le_mul_nonneg (R.ofQ_le (ofInt_mul_invSucc_le (Nat.le_succ _))) hn)
 
 /-- `(n+1)^{−Re u} ≤ (n+1)^S` for `‖u‖ ≤ S`. -/
@@ -65,7 +66,7 @@ theorem npow_ballS {S : Nat} {u : Cx} (hu : R.Le (norm u) (R.ofQ (mq S))) (n : N
   R.le_trans (norm_npow_le u n) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (rpow_ball hu n))
     (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq 2)) (.const (mq ((n + 1) ^ S))))
       (e2 := .const (mq (2 * (n + 1) ^ S))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; first | iring | (push_cast; iring))))
 
 /-- `‖log(n+1)·(n+1)^{−u}‖ ≤ 2(n+1)^{S+1}`. -/
 theorem gterm_ball {S : Nat} {u : Cx} (hu : R.Le (norm u) (R.ofQ (mq S))) (n : Nat) :
@@ -77,7 +78,7 @@ theorem gterm_ball {S : Nat} {u : Cx} (hu : R.Le (norm u) (R.ofQ (mq S))) (n : N
     (rmul_le2 hl (npow_ballS hu n) (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv ?_)))
   refine RE.eqv [] (e1 := .mul (.const (mq (n + 1))) (.const (mq (2 * (n + 1) ^ S))))
     (e2 := .const (mq (2 * (n + 1) ^ (S + 1)))) fun v => ?_
-  simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; rw [pow_succ]; ring
+  simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; rw [Int.pow_succ]; iring
 
 theorem acomm3_alg (z h c : Cx) : Eqv ((z + h) + c) ((z + c) + h) :=
   ⟨RE.eqv [z.re, h.re, c.re] (e1 := .add (.add (.var 0) (.var 1)) (.var 2))
@@ -104,7 +105,7 @@ theorem npow_rem_ball {S : Nat} {u h : Cx} (hu : R.Le (norm u) (R.ofQ (mq S)))
   refine RE.eqv [η] (e1 := .mul (.mul (.const (mq (zC0 0))) (.mul (.var 0) (.var 0)))
     (.mul (.const (mq ((n + 1) ^ S))) (.const (mq (n + 1)))))
     (e2 := .mul (.const (mq (npC S n))) (.mul (.var 0) (.var 0))) fun v => ?_
-  simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt npC; simp only [mul_num, mul_den]; push_cast; ring
+  simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt npC; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
 
 /-- **`(n+1)^{−(s+c)}` is differentiable on `‖s‖ ≤ S`** (`‖c‖ ≤ 1`), derivative `−log(n+1)(n+1)^{−(s+c)}`. -/
 theorem npowAt_hasD (S n : Nat) {c : Cx} (hc : R.Le (norm c) (R.ofQ (mq 1))) :
@@ -114,7 +115,7 @@ theorem npowAt_hasD (S n : Nat) {c : Cx} (hc : R.Le (norm c) (R.ofQ (mq 1))) :
     have hu : R.Le (norm (z + c)) (R.ofQ (mq (S + 1))) :=
       R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hz hc) (R.le_of_eqv (RE.eqv []
         (e1 := .add (.const (mq S)) (.const (mq 1))) (e2 := .const (mq (S + 1))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring)))
+          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; first | iring | (push_cast; iring))))
     exact R.le_of_eqv_of_le (norm_respects (add_respects (add_respects (npow_respects (acomm3_alg z h c) n)
       (eqv_refl _)) (eqv_refl _))) (npow_rem_ball hu hh n)
 
@@ -186,7 +187,7 @@ def npowAt_totH (S n : Nat) {c : Cx} (hc : R.Le (norm c) (R.ofQ (mq 1))) :
   have hu : ∀ z, BallS S z → R.Le (norm (z + c)) (R.ofQ (mq (S + 1))) := fun z hz =>
     R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hz hc) (R.le_of_eqv (RE.eqv []
       (e1 := .add (.const (mq S)) (.const (mq 1))) (e2 := .const (mq (S + 1))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; first | iring | (push_cast; iring))))
   refine ⟨_, 2 * (n + 1) ^ (S + 1), 2 * (n + 1) ^ (S + 1 + 1), npowAt_hasD S n hc,
     fun z hz => npow_ballS (hu z hz) n, fun z hz => gterm_ball (hu z hz) n⟩
 

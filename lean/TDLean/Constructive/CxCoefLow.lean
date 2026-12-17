@@ -9,6 +9,7 @@
 import TDLean.Constructive.CxFinDiff
 import TDLean.Constructive.CxTaylor
 import TDLean.Constructive.CxDirMul
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -77,12 +78,12 @@ theorem R.fsum_const (c : R) : ∀ n, R.Eqv (R.fsum (fun _ => c) n) (R.ofQ (mq n
 
 theorem cP_eqv (K D : Nat) : Q.Eqv (mq (D + 1) * (invSucc (cP K D) + invSucc (cP K D) + invSucc (cP K D)))
     (mq 3 * invSucc (8 * K + 7)) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem cK_contra (K : Nat) : ¬ Q.Le (invSucc K) (invSucc (2 * K + 1) + mq 3 * invSucc (8 * K + 7)) := by
   unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
   intro h
-  ring_nf at h
+  iring_nf at h
   have h2 : (0 : Int) ≤ (K : Int) ^ 2 := by
     have := Int.natCast_nonneg (K ^ 2); push_cast at this; exact this
   generalize (K : Int) ^ 2 = X at h h2
@@ -116,7 +117,7 @@ theorem coef_low {a : Nat → Cx} {u V : Cx} {K D : Nat} (hu : R.Le (norm u) (R.
     refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc (cP K D)))
       (e2 := .add (.const (invSucc (cP K D) + invSucc (cP K D))) (.neg (.const (invSucc (cP K D)))))
       fun v => by simp only [RE.ev]; generalize invSucc (cP K D) = x; unfold Q.Eqv
-                  simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+                  simp only [add_num, add_den, neg_num, neg_den]; first | iring | (push_cast; iring)))
       (R.add_le_add (R.ofQ_le hq) (R.le_refl _))
   · -- every coefficient is `≤ 3/(P+1)`, so the sum is too small
     have hsmall : ∀ n, n ≤ D → R.Le (norm (pow u n * a n)) (R.ofQ (invSucc (cP K D) + invSucc (cP K D) + invSucc (cP K D))) := by
@@ -131,7 +132,7 @@ theorem coef_low {a : Nat → Cx} {u V : Cx} {K D : Nat} (hu : R.Le (norm u) (R.
       exact RE.eqv [] (e1 := .mul (.const (mq 1)) (.add (.const (invSucc (cP K D) + invSucc (cP K D)))
         (.const (invSucc (cP K D))))) (e2 := .const (invSucc (cP K D) + invSucc (cP K D) + invSucc (cP K D)))
         fun v => by simp only [RE.ev]; generalize invSucc (cP K D) = x; unfold Q.Eqv mq ofInt
-                    simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+                    simp only [add_num, add_den, mul_num, mul_den]; first | iring | (push_cast; iring)
     have hsum : R.Le (norm (esum (fun n => pow u n * a n) (D + 1)))
         (R.ofQ (mq (D + 1) * (invSucc (cP K D) + invSucc (cP K D) + invSucc (cP K D)))) := by
       refine R.le_trans (esum_norm_le _ _) ?_

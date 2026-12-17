@@ -15,6 +15,7 @@ import TDLean.Constructive.CxThreeStart
 import TDLean.Constructive.CxZetaBits
 import TDLean.Constructive.CxBudgetTools
 import TDLean.Constructive.CxZetaCover
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -33,7 +34,7 @@ theorem cR_le_q (m BF N : Nat) (h : 256 * BF * (m + 1) + 1 ≤ 2 ^ N) : Q.Le (cR
   have h' : ((1 : Nat) + 1) ^ N = 2 ^ N := rfl
   rw [h']
   have hc := Int.ofNat_le.mpr h
-  push_cast at hc ⊢; ring_nf at hc ⊢; omega
+  push_cast at hc ⊢; iring_nf at hc ⊢; omega
 
 namespace ChainHyp
 
@@ -53,7 +54,7 @@ end ChainHyp
 theorem q_xi (m i : Nat) :
     Q.Eqv (2 + -(mq i * thS (8 * m + 7))) (2 + -(mq i * (mq 2 * invSucc (256 * (2 * m + 1) + 255)))) := by
   unfold Q.Eqv thS mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem xi_le_two (m i : Nat) : Q.Le (2 + -(mq i * (mq 2 * invSucc (256 * (2 * m + 1) + 255)))) 2 :=
   Q.sub_le_nn (Q.mul_nonneg (ofInt_nonneg _) (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)))
@@ -184,11 +185,11 @@ theorem q_R1_3 (m : Nat) : Q.Le (mq 2 * invSucc (256 * (2 * m + 1) + 255)) (invS
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; omega
 
 theorem q_th4 (m : Nat) : Q.Le (thS (8 * m + 7)) (mq 4 * invSucc (256 * (2 * m + 1) + 255)) := by
-  unfold Q.Le thS mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le thS mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem q_x0 (R1 y : Q) (J' : Nat) (h : J' = 0) : Eqv (ctr (2 + -(mq J' * R1)) y) (ctr 2 y) := by
   subst h; exact ChainHyp.ctr_eqv y (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring)
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring)
 
 /-! ## The chain above height `3` -/
 

@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxGridIVT
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -84,23 +85,23 @@ theorem quarter_pos {l : Q} (h : Q.Lt 0 l) : Q.Lt 0 (l * invSucc 3) := by
     show (0 : Q).den = 1 from rfl] at *; push_cast at *; omega
 
 theorem e_left (a b : Q) : Q.Eqv ((b + -a) * invSucc 3) (a + (b + -a) * invSucc 3 + -a) := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem e_right (a b : Q) : Q.Eqv ((b + -a) * invSucc 3) (b + -(b + -((b + -a) * invSucc 3))) := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem e_len_left (a b : Q) : Q.Eqv (b + -((b + -a) * invSucc 3) + -a) ((b + -a) * qtq) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem e_len_right (a b : Q) : Q.Eqv (b + -(a + (b + -a) * invSucc 3)) ((b + -a) * qtq) := by
-  unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem e_a0 (a : Q) : Q.Eqv a (a + 0) := by
   unfold Q.Eqv; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-  push_cast; ring
+  first | iring | (push_cast; iring)
 
 theorem e_ay (a y : Q) : Q.Eqv (a + (y + -a)) y := by
-  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; first | iring | (push_cast; iring)
 
 theorem ql_left {a b y : Q} (h : Q.Le (a + (b + -a) * invSucc 3) y) : Q.Le ((b + -a) * invSucc 3) (y + -a) :=
   Q.le_trans (Q.le_of_eqv (e_left a b)) (Q.add_le_add h (Q.le_refl (-a)))
@@ -161,10 +162,10 @@ theorem biv_mono (f : R → R) {a0 b0 : Q} (H : LocNZ f a0 b0) (h0 : BInv f a0 b
 abbrev pw34 (n : Nat) : Q := ⟨((3 ^ n : Nat) : Int), 4 ^ n, Nat.pow_pos (by decide)⟩
 
 theorem pw34_succ (l : Q) (n : Nat) : Q.Eqv (l * pw34 n * qtq) (l * pw34 (n + 1)) := by
-  unfold Q.Eqv; simp only [mul_num, mul_den, pow_succ]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, Nat.pow_succ]; first | iring | (push_cast; iring)
 
 theorem e_pw0 (a0 b0 : Q) : Q.Eqv (b0 + -a0) ((b0 + -a0) * pw34 0) := by
-  unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, pow_zero]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, Nat.pow_zero]; first | iring | (push_cast; iring)
 
 theorem biv_len (f : R → R) {a0 b0 : Q} (H : LocNZ f a0 b0) (h0 : BInv f a0 b0 (a0, b0)) :
     ∀ n, Q.Le ((biv f H n).2 + -(biv f H n).1) ((b0 + -a0) * pw34 n)
@@ -181,10 +182,10 @@ theorem nat27 : ∀ m : Nat, 27 ^ m * (m + 1) ≤ 64 ^ m
     have ih := nat27 m
     have h1 : 27 ^ m * (m + 2) ≤ 2 * 64 ^ m :=
       calc 27 ^ m * (m + 2) ≤ 27 ^ m * (2 * (m + 1)) := Nat.mul_le_mul_left _ (by omega)
-        _ = 2 * (27 ^ m * (m + 1)) := by ring
+        _ = 2 * (27 ^ m * (m + 1)) := by iring
         _ ≤ 2 * 64 ^ m := Nat.mul_le_mul_left _ ih
-    have h2 : 27 ^ (m + 1) * (m + 1 + 1) = 27 * (27 ^ m * (m + 2)) := by ring
-    rw [h2, pow_succ]
+    have h2 : 27 ^ (m + 1) * (m + 1 + 1) = 27 * (27 ^ m * (m + 2)) := by iring
+    rw [h2, Nat.pow_succ]
     have h3 := Nat.mul_le_mul_left 27 h1
     generalize 64 ^ m = X at h3 ⊢
     omega
@@ -200,7 +201,7 @@ theorem pw34_3m (m : Nat) : Q.Le (pw34 (3 * m)) (invSucc m) := by
 abbrev bμ (L : Nat) (k : Nat) : Nat := 3 * (k * (L + 1) + L)
 
 theorem qKL (k L : Nat) : Q.Eqv (mq (L + 1) * invSucc (k * (L + 1) + L)) (invSucc k) := by
-  unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; first | iring | (push_cast; iring)
 
 theorem len_mu (f : R → R) {a0 b0 : Q} (H : LocNZ f a0 b0) (h0 : BInv f a0 b0 (a0, b0)) {L : Nat}
     (hL : Q.Le (b0 + -a0) (mq (L + 1))) (k : Nat) :
@@ -217,7 +218,7 @@ theorem absdiff_le {lo hi x y : Q} (h1 : Q.Le lo x) (h2 : Q.Le x hi) (h3 : Q.Le 
   have a := Q.add_le_add h2 (Q.neg_le_neg' h3)
   have b := Q.add_le_add h4 (Q.neg_le_neg' h1)
   refine Q.abs_le_of_two a (Q.nonneg_add_of_neg_le (Q.le_trans (Q.le_of_eqv ?_) b))
-  unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den]; push_cast; ring
+  unfold Q.Eqv; simp only [sub_def, add_num, add_den, neg_num, neg_den]; first | iring | (push_cast; iring)
 
 /-- The left ends, as a Cauchy sequence. -/
 def bseq (f : R → R) {a0 b0 : Q} (H : LocNZ f a0 b0) (h0 : BInv f a0 b0 (a0, b0)) {L : Nat}
@@ -242,7 +243,7 @@ def exactZ (f : R → R) {a0 b0 : Q} (H : LocNZ f a0 b0) (h0 : BInv f a0 b0 (a0,
 /-! ## The limit is an exact zero -/
 
 theorem one_mul_inv (n : Nat) : Q.Le (invSucc n) (ofInt ((1 : Nat) : Int) * invSucc n) :=
-  Q.le_of_eqv (by unfold Q.Eqv ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring)
+  Q.le_of_eqv (by unfold Q.Eqv ofInt invSucc; simp only [mul_num, mul_den]; first | iring | (push_cast; iring))
 
 theorem absQ_le' {T : Nat} {a b x : Q} (hTa : Q.Le (-(mq T)) a) (hTb : Q.Le b (mq T)) (hx1 : Q.Le a x)
     (hx2 : Q.Le x b) : R.Le (R.abs (R.ofQ x)) (R.ofQ (mq T)) :=
@@ -278,7 +279,7 @@ theorem exact_ivt (f : R → R) {a0 b0 : Q} (H : LocNZ f a0 b0) (h0 : BInv f a0 
     refine R.le_trans (abs_up _ (R.ofQ (biv f H (bμ L 0)).1)) (R.le_trans (R.add_le_add h1
       (R.le_of_eqv_of_le (R.abs_sub_comm' _ _) (near 0))) (R.le_of_eqv (RE.eqv []
         (e1 := .add (.const (mq T)) (.const (invSucc 0))) (e2 := .const (mq (T + 1))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den]; push_cast; ring)))
+          simp only [RE.ev]; unfold Q.Eqv invSucc mq ofInt; simp only [add_num, add_den]; first | iring | (push_cast; iring))))
   refine ⟨R.le_antisymm ?_ ?_, ?_, ?_⟩
   · -- `f(t) ≤ 0`, from the left ends
     refine R.le_of_le_add_small (c := 1) fun k => ?_

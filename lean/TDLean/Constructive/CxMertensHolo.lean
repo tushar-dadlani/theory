@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDeltaRem
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -78,7 +79,7 @@ theorem vD_dbound {σ0 : R} {C j j' S : Nat} (hM : MertensBound σ0 C) {s : Cx} 
   exact RE.eqv [R.rpowNeg (-σ0) n, R.exp (-(s.re * R.lnat n)) * R.exp (R.ofQ (invSucc (2 * j + 1)) * R.lnat n) * R.ofQ (invSucc n)]
     (e1 := .mul (.mul (.const (mq C)) (.var 0)) (.mul (.const (mq (dDK j S))) (.var 1)))
     (e2 := .mul (.const (mq (C * dDK j S))) (.mul (.var 0) (.var 1))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 /-- The second-order remainders of `M(n+1)Δₙ(s)`. -/
 theorem vT_rem {σ0 : R} {C j j' S : Nat} (hM : MertensBound σ0 C) (n : Nat) (s h : Cx) (hs : MDom σ0 j j' S s)
@@ -93,7 +94,7 @@ theorem vT_rem {σ0 : R} {C j j' S : Nat} (hM : MertensBound σ0 C) (n : Nat) (s
   exact RE.eqv [R.rpowNeg (-σ0) n, norm h, R.exp (-(s.re * R.lnat n)) * R.exp (R.ofQ (invSucc (2 * j + 1)) * R.lnat n) * R.ofQ (invSucc n)]
     (e1 := .mul (.mul (.const (mq C)) (.var 0)) (.mul (.const (mq (dRK j S))) (.mul (.mul (.var 1) (.var 1)) (.var 2))))
     (e2 := .mul (.mul (.mul (.var 1) (.var 1)) (.const (mq (C * dRK j S)))) (.mul (.var 0) (.var 2))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 /-- **`V` is holomorphic on `MDom`** with `V' = Σ M(n+1)Δₙ'`. -/
 theorem mSer_hasDeriv {σ0 : R} {C : Nat} (hM : MertensBound σ0 C) (j j' S : Nat) :

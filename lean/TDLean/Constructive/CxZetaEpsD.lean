@@ -19,6 +19,7 @@
 import TDLean.Constructive.CxZetaEps
 import TDLean.Constructive.CxRHUData3
 import TDLean.Constructive.CxGFLow
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -233,12 +234,12 @@ theorem epsZ_spec (m c n : Nat) (hc : 1 ≤ c) : ∀ t L : Nat, 1 ≤ t → t �
     (E1 * 2 * (Jm m + 1) * (n + 1) * (2 ^ (β0 m + 1) * c)) ^ (5 ^ (Jm m + 1) - 3 ^ (Jm m + 1) + 1) = Z0 at ab ⊢
   have hG : 1 ≤ 2 ^ (β0 m + 1) * c := Nat.mul_pos Nat.one_le_two_pow hc
   generalize 2 ^ (β0 m + 1) * c = G at ab hG
-  have e1 : E1 * ((Jm m + 1) * Y + (Jm m + 1) * Y) = E1 * 2 * (Jm m + 1) * Y := by ring
+  have e1 : E1 * ((Jm m + 1) * Y + (Jm m + 1) * Y) = E1 * 2 * (Jm m + 1) * Y := by iring
   rw [e1]
   generalize E1 * 2 * (Jm m + 1) = H at ab ⊢
-  have e2 : H * (n + 1) * G * Y = G * ((n + 1) * (H * Y)) := by ring
+  have e2 : H * (n + 1) * G * Y = G * ((n + 1) * (H * Y)) := by iring
   have hZG : Z0 ≤ G * Z0 := Nat.le_mul_of_pos_left _ hG
-  have e3 : G * (L + 2 + Z0) = G * (L + 2) + G * Z0 := by ring
+  have e3 : G * (L + 2 + Z0) = G * (L + 2) + G * Z0 := by iring
   have h1 : G * ((n + 1) * (H * Y)) ≤ G * (L + 2 + Z0) := by omega
   have h2 : (n + 1) * (H * Y) ≤ L + 2 + Z0 := Nat.le_of_mul_le_mul_left h1 hG
   generalize H * Y = W at h2 ⊢
@@ -250,7 +251,7 @@ theorem epsZ_spec (m c n : Nat) (hc : 1 ≤ c) : ∀ t L : Nat, 1 ≤ t → t �
   · omega
   · exfalso
     have h3 := Nat.mul_le_mul_left (n + 1) h
-    have e4 : (n + 1) * (w + Z0 + 4) = (n + 1) * w + (n + 1) * Z0 + 4 * (n + 1) := by ring
+    have e4 : (n + 1) * (w + Z0 + 4) = (n + 1) * w + (n + 1) * Z0 + 4 * (n + 1) := by iring
     have h5 : Z0 ≤ (n + 1) * Z0 := Nat.le_mul_of_pos_left _ (by omega)
     omega
 

@@ -9,6 +9,7 @@
 -/
 import TDLean.Constructive.CxDelta
 import TDLean.Constructive.CxCosLow
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -22,7 +23,7 @@ theorem ipow_step (K : Int) (h : 2 ≤ K) (j : Nat) : 2 * K ^ j ≤ K ^ (j + 1) 
   have h0 : 0 ≤ K ^ j := Int.pow_nonneg (by omega)
   rw [pow_succ]
   have := Int.mul_le_mul_of_nonneg_left h h0
-  calc 2 * K ^ j = K ^ j * 2 := by ring
+  calc 2 * K ^ j = K ^ j * 2 := by iring
     _ ≤ K ^ j * K := this
 
 section Delta
@@ -46,7 +47,7 @@ theorem dN_hi (hK : 2 ≤ K) : R.Le (δ.re * δ.re + δ.im * δ.im) (R.ofQ (mq 5
       (R.abs_nonneg _)))) (R.le_trans (R.le_of_eqv (R.add_respects (fq_mul _ _) (fq_mul _ _))) (R.le_trans (R.le_of_eqv R.ofQ_add)
         (R.ofQ_le ?_)))
   unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
-  ring_nf
+  iring_nf
   have k1 : (2 : Int) ≤ (K : Int) := Int.ofNat_le.mpr hK
   have s1 := ipow_step _ k1 1; have s2 := ipow_step _ k1 2; have s3 := ipow_step _ k1 3
   have s4 := ipow_step _ k1 4; have s5 := ipow_step _ k1 5
@@ -70,10 +71,10 @@ theorem inv_hiQ {x w : R} {c : Q} {B : Nat} (hxw : R.Eqv (x * w) (R.ofQ 1)) (hw 
 
 theorem qinv1 (K : Nat) : Q.Eqv (invSucc (4 * K + 3) * mq (4 * K + 4)) 1 := by
   unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 theorem qnI12 (K : Nat) : Q.Le (mq 3 * (invSucc K * invSucc K) * mq (4 * K + 4)) (mq 12 * invSucc K) := by
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 section LogD
 variable {K : Nat} {δ : Cx} (hr1 : R.Le (R.ofQ (invSucc (4 * K + 3))) δ.re)
@@ -89,7 +90,7 @@ include hr2 hi in
 theorem uD_re_le (hK : 2 ≤ K) : R.Le (uD hr1).re (R.ofQ 0) := by
   have h := R.le_trans (R.le_of_eqv (uD_exp2 hr1)) (R.le_trans (dN_hi hr1 hr2 hi hK) (R.ofQ_le (show Q.Le (mq 5 * (invSucc K * invSucc K)) 1 by
     unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-    push_cast; ring_nf
+    push_cast; iring_nf
     have k1 : (2 : Int) ≤ (K : Int) := Int.ofNat_le.mpr hK
     have s1 := ipow_step _ k1 1; simp only [Nat.reduceAdd, pow_one] at s1; omega)))
   have h2 := R.le_of_exp_le (R.le_trans h (R.le_of_eqv (R.eqv_symm R.exp_zero)))
@@ -99,7 +100,7 @@ theorem uD_re_le (hK : 2 ≤ K) : R.Le (uD hr1).re (R.ofQ 0) := by
 
 theorem qinv_sq (K : Nat) : Q.Eqv (invSucc (4 * K + 3) * invSucc (4 * K + 3) * mq ((4 * K + 4) * (4 * K + 4))) 1 := by
   unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 /-- `e^{−2 Re u} = 1/|δ|² ≤ (4K+4)²`. -/
 theorem uD_exp_neg : R.Le (R.exp (-((uD hr1).re + (uD hr1).re))) (R.ofQ (mq ((4 * K + 4) * (4 * K + 4)))) := by
@@ -168,11 +169,11 @@ theorem uD_inv : Eqv (exp (-(uD hr1)) * δ) (ofR (R.ofQ 1)) := by
 
 theorem qwre (K : Nat) : Q.Le (mq (K + 1) * invSucc 79)
     (invSucc (4 * K + 3) * (mq ((K + 1) * (K + 1)) * invSucc 4) * invSucc 3) := by
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem qcB (K : Nat) : Q.Eqv (mq ((K + 1) * (K + 1)) * invSucc 4 * (mq 5 * (invSucc K * invSucc K))) 1 := by
   unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; ring
+  push_cast; iring
 
 include hr2 hi in
 /-- **`Re(1/(4δ)) ≥ (K+1)/80`.** -/
@@ -244,7 +245,7 @@ theorem sBox_of_abs {A : Nat} {y0 : Q} {u : Cx} (h1 : R.Le (R.abs u.re) (R.ofQ (
     sBox A y0 u := ⟨abs_box h1, abs_box h2⟩
 
 theorem q2A (K : Nat) : Q.Le 2 (mq (A2b K)) := by
-  unfold A2b Q.Le mq ofInt; simp only [show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring_nf
+  unfold A2b Q.Le mq ofInt; simp only [show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring_nf
   have := Int.natCast_nonneg (K ^ 2); push_cast at this; omega
 
 section NearI

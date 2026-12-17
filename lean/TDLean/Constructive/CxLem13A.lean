@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxLem13U
+import TDLean.Core.Ring
 
 namespace TDLean.Constructive
 
@@ -34,18 +35,18 @@ theorem hj_line {m : Nat} {ε : Q} (hε : Q.Le (ε + ε) (invSucc m)) (hε0 : Q.
   generalize ((m : Int) + 1) = M at *
   have hn : 0 ≤ n := by omega
   have h1 : (n * M + n * M) * D ≤ D * D := by
-    have e : (n * D + n * D) * M = (n * M + n * M) * D := by ring
+    have e : (n * D + n * D) * M = (n * M + n * M) * D := by iring
     have e2 : 1 * (D * D) = D * D := Int.one_mul _
     rw [← e]; rw [e2] at hε; exact hε
   have h2 : n * M + n * M ≤ D := Int.le_of_mul_le_mul_right h1 hd
   have hnM : 0 ≤ n * M := Int.mul_nonneg hn (by omega)
-  have key : ((1 * D + -n * 1) * (M * 1) + 2 * (1 * D)) * (1 * M) - (1 * M + 1) * (1 * D * (M * 1)) = M * (D - n * M) := by ring
+  have key : ((1 * D + -n * 1) * (M * 1) + 2 * (1 * D)) * (1 * M) - (1 * M + 1) * (1 * D * (M * 1)) = M * (D - n * M) := by iring
   have hpos : 0 ≤ M * (D - n * M) := Int.mul_nonneg (by omega) (by omega)
   omega
 
 theorem int_ineq (n D M P : Int) (hD : 0 < D) (hM : 1 ≤ M) (hP : 1 ≤ P) (hn : 0 ≤ n) (h2 : n * M + n * M ≤ D) :
     (n * M + (2 + P) * D) * M ≤ 4 * P * (D * M) := by
-  have key : 4 * P * (D * M) - (n * M + (2 + P) * D) * M = M * ((3 * P - 3) * D + (D - n * M)) := by ring
+  have key : 4 * P * (D * M) - (n * M + (2 + P) * D) * M = M * ((3 * P - 3) * D + (D - n * M)) := by iring
   have hnM : 0 ≤ n * M := Int.mul_nonneg hn (by omega)
   have h3 : 0 ≤ (3 * P - 3) * D := Int.mul_nonneg (by omega) (by omega)
   have hpos : 0 ≤ M * ((3 * P - 3) * D + (D - n * M)) := Int.mul_nonneg (by omega) (by omega)
@@ -66,7 +67,7 @@ theorem q_ineq {m P : Nat} (hP : 1 ≤ P) {ε : Q} (hε0 : Q.Le 0 ε) (hε : Q.L
   generalize (P : Int) = P' at *
   have hn : 0 ≤ n := by omega
   have h1 : (n * M + n * M) * D ≤ D * D := by
-    have e : (n * D + n * D) * M = (n * M + n * M) * D := by ring
+    have e : (n * D + n * D) * M = (n * M + n * M) * D := by iring
     have e2 : 1 * (D * D) = D * D := Int.one_mul _
     rw [← e]; rw [e2] at hε; exact hε
   have h2 : n * M + n * M ≤ D := Int.le_of_mul_le_mul_right h1 hd
@@ -110,7 +111,7 @@ theorem u_norm {m : Nat} {ε : Q} (hε0 : Q.Le 0 ε) (hε : Q.Le (ε + ε) (invS
     (e1 := .add (.const ε) (.mul (.const (invSucc m)) (.add (.const 2) (.const (mq (2 ^ (k + 1)))))))
     (e2 := .const (ε + invSucc m * (2 + mq (2 ^ (k + 1))))) fun _ => Q.eqv_refl _)) (R.ofQ_le ?_))
   -- `ε + η(2 + 2^{k+1}) ≤ η·2^{k+3}`
-  have hp : 2 ^ (k + 3) = 4 * 2 ^ (k + 1) := by rw [show k + 3 = (k + 1) + 2 by omega, Nat.pow_add]; ring
+  have hp : 2 ^ (k + 3) = 4 * 2 ^ (k + 1) := by rw [show k + 3 = (k + 1) + 2 by omega, Nat.pow_add]; iring
   rw [hp]
   exact q_ineq Nat.one_le_two_pow hε0 hε
 
@@ -141,12 +142,12 @@ theorem re_u_ge {m : Nat} {ε : Q} (hε : Q.Le (ε + ε) (invSucc m)) (hε0 : Q.
   generalize ((m : Int) + 1) = M at *
   have hn : 0 ≤ n := by omega
   have h1 : (n * M + n * M) * D ≤ D * D := by
-    have e : (n * D + n * D) * M = (n * M + n * M) * D := by ring
+    have e : (n * D + n * D) * M = (n * M + n * M) * D := by iring
     have e2 : 1 * (D * D) = D * D := Int.one_mul _
     rw [← e]; rw [e2] at hε; exact hε
   have h2 : n * M + n * M ≤ D := Int.le_of_mul_le_mul_right h1 hd
   have hnM : 0 ≤ n * M := Int.mul_nonneg hn (by omega)
-  have key : (-n * (M * 1) + 2 * D) * M - 1 * (D * (M * 1)) = M * (D - n * M) := by ring
+  have key : (-n * (M * 1) + 2 * D) * M - 1 * (D * (M * 1)) = M * (D - n * M) := by iring
   have hpos : 0 ≤ M * (D - n * M) := Int.mul_nonneg (by omega) (by omega)
   omega
 
@@ -162,12 +163,12 @@ theorem F_near (S : Nat → Bool) {L : Nat} (hL : ∀ i, L ≤ i → S i = false
   -- `r E₀ ≤ 1/2`
   have hrE : Q.Le (invSucc m * mq (2 ^ (k + 3)) * mq (etaB 0 2)) (invSucc 1) := by
     unfold Q.Le invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast
-    have e : (2 : Nat) ^ (k + 4) = 2 * 2 ^ (k + 3) := by rw [Nat.pow_succ]; ring
+    have e : (2 : Nat) ^ (k + 4) = 2 * 2 ^ (k + 3) := by rw [Nat.pow_succ]; iring
     rw [e] at hnear
     have h' : ((2 * 2 ^ (k + 3) * etaB 0 2 : Nat) : Int) ≤ ((m + 1 : Nat) : Int) := Int.ofNat_le.mpr hnear
     push_cast at h'
-    rw [show (1 : Int) * 2 ^ (k + 3) * ((etaB 0 2 : Nat) : Int) * 2 = 2 * 2 ^ (k + 3) * ((etaB 0 2 : Nat) : Int) by ring,
-      show (1 : Int) * (((m : Int) + 1) * 1 * 1) = (m : Int) + 1 by ring]
+    rw [show (1 : Int) * 2 ^ (k + 3) * ((etaB 0 2 : Nat) : Int) * 2 = 2 * 2 ^ (k + 3) * ((etaB 0 2 : Nat) : Int) by iring,
+      show (1 : Int) * (((m : Int) + 1) * 1 * 1) = (m : Int) + 1 by iring]
     exact h'
   have hsmall : R.Le (norm (wL m ε T t + -ofR (R.ofQ 1)) * R.ofQ (mq (etaB 0 2))) (R.ofQ (invSucc 1)) :=
     R.le_trans (R.mul_le_mul_nonneg hu (R.ofQ_le (ofInt_nonneg _))) (R.le_trans (R.le_of_eqv (R.eqv_symm (ofQ_mulA _ _)))
@@ -199,9 +200,9 @@ theorem F_near (S : Nat → Bool) {L : Nat} (hL : ∀ i, L ≤ i → S i = false
     have : (0 : Int) < ((2 ^ (k + 3) : Nat) : Int) := Int.ofNat_lt.mpr (Nat.two_pow_pos _)
     omega
   refine R.le_trans (alSer_sq_le S hL hw hK hU2) (R.ofQ_le (Q.le_of_eqv ?_))
-  have hp : (2 : Nat) ^ (k + 3) = 8 * 2 ^ k := by rw [show k + 3 = k + 3 from rfl, Nat.pow_add]; ring
+  have hp : (2 : Nat) ^ (k + 3) = 8 * 2 ^ k := by rw [show k + 3 = k + 3 from rfl, Nat.pow_add]; iring
   rw [hp]
-  unfold Q.Eqv mq ofInt invSucc BS; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc BS; simp only [mul_num, mul_den]; push_cast; iring
 
 /-- **Anywhere on the line: `‖F_S(w(t))‖² ≤ 64B(m+1)`.** -/
 theorem F_far (S : Nat → Bool) {L : Nat} (hL : ∀ i, L ≤ i → S i = false) {m : Nat} {ε : Q} (hε0 : Q.Le 0 ε)
@@ -219,9 +220,9 @@ theorem F_far (S : Nat → Bool) {L : Nat} (hL : ∀ i, L ≤ i → S i = false)
     unfold Q.Le BS; simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; omega
   -- `4B(2m + 6) ≤ 64B(m+1)`
   have e1 : Q.Eqv (mq 2 * (mq 2 * BS S L * mq (2 * (m + 2) + 2))) (BS S L * mq (4 * (2 * (m + 2) + 2))) := by
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   have e2 : Q.Eqv (mq 64 * BS S L * mq (m + 1)) (BS S L * mq (64 * (m + 1))) := by
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   refine Q.le_of_eqv_of_le (Q.eqv_symm e1) (Q.le_of_le_of_eqv (Q.mul_le_mul_left' hB ?_) (Q.eqv_symm e2))
   unfold Q.Le mq ofInt; simp only; push_cast; omega
 
