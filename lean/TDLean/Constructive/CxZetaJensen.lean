@@ -247,7 +247,8 @@ theorem hk_okJ (Kη L0 B : Nat) :
     (e2 := .mul (.mul (.mul (.const (invSucc Kη * invSucc Kη)) (.mul (.const (m0c (zK 7) Kη))
       (.mul (.const (invSucc 1)) (.mul (.mul (.const (invSucc 3)) (.var 0)) (.mul (.const (invSucc 3)) (.var 0))))))
       (.const (invSucc 7))) (.var 1)) fun v => ?_
-  simp only [RE.ev, m0c]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
+  simp only [RE.ev, m0c]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, zK, Nat.reduceAdd, Nat.reduceMul, Nat.reduceSub]
+  simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one, Int.cast_ofNat_Int]; iring
 
 
 /-- **`Cx.heps_ok` for `q = 26/27`** (W670): `q^{19} ≤ 1/2`, so `K + 1 = 19w` with `3·len·4e_B(27) ≤ 2^w`. -/
@@ -326,7 +327,8 @@ theorem hk_okJ2 (Kη L0 B : Nat) :
     (e2 := .mul (.mul (.mul (.const (invSucc Kη * invSucc Kη)) (.mul (.const (m0c (zK 7) Kη))
       (.mul (.const (invSucc 1)) (.mul (.mul (.const (invSucc 3)) (.var 0)) (.mul (.const (invSucc 3)) (.var 0))))))
       (.const (invSucc 7))) (.var 1)) fun v => ?_
-  simp only [RE.ev, m0c]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
+  simp only [RE.ev, m0c]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, zK, Nat.reduceAdd, Nat.reduceMul, Nat.reduceSub]
+  simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one, Int.cast_ofNat_Int]; iring
 
 /-- **A monic model against its near roots, exactly**: `Cx.holo_pt` through `Cx.poly_pt_exact`, with the sample bound
   `‖κ p‖ ≤ X` at the samples `2ω^j` (W666; was on all of `‖v‖ ≤ 4`) and the centre `‖κ p(0)‖ ≥ 1/(2z+2) − e` as hypotheses. -/
@@ -666,7 +668,7 @@ theorem pow49_blk (r : Nat) (hr : r < 8) : ∀ k, 49 ^ (8 * k + r) ≤ 16 ^ (8 *
     generalize 16 ^ 8 = C8 at h ⊢
     generalize 2 ^ 13 = D8 at h ⊢
     calc A * A8 ≤ C * D * (C8 * D8) := h
-      _ = C * C8 * (D * D8) := by iring
+      _ = C * C8 * (D * D8) := by as_aux_lemma => iring
 
 /-- **`(49/16)^B ≤ 2^{⌈13B/8⌉}`** (`49⁸ ≤ 16⁸·2^{13}`; W671). -/
 theorem pow49_le (B : Nat) : 49 ^ B ≤ 16 ^ B * 2 ^ ((13 * B + 7) / 8) := by
@@ -735,7 +737,7 @@ theorem hlam_okP (z : Nat) {Kη B m X P L0 : Nat}
   refine RE.eqv [] (e1 := .const (mq (49 ^ B * ((Kη + 1) * (Kη + 1)) * P) * invSucc (400 ^ B * (8 * (2 * z + 2) * (2 * z + 2)) - 1)))
     (e2 := .mul (.mul (.mul (.const (mq (49 ^ B))) (.const (invSucc ((399 + 1) ^ B - 1)))) (.const (m0c z Kη))) (.const (mq P))) fun v => ?_
   simp only [RE.ev, m0c]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast
-  rw [Int.natCast_sub hM, Int.natCast_sub h4, Int.natCast_sub hG]; push_cast; iring
+  rw [Int.natCast_sub hM, Int.natCast_sub h4, Int.natCast_sub hG]; iring
 
 /-- `e^{10} ≥ (9/8)^{80}`, from `e^{1/8} ≥ 9/8`. -/
 theorem exp10_ge : R.Le (R.ofQ (TDLean.Constructive.qpw (1 + invSucc 7) 80)) (R.exp (R.ofQ (mq 10))) := by
@@ -846,7 +848,7 @@ theorem zbox {T : Nat} (hT : 5 ≤ T) {x : Cx} (habsr : R.Le (R.abs x.re) (R.ofQ
     refine R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add (R.add_le_add (R.abs_ofQ_le (c := σc)
       (by unfold σc Q.abs Q.Le; decide)) (abs_ofQ_mq T)) hn) ?_)
     refine cle (a := σc + mq T + (qs58 + invSucc 3)) (b := mq (T + 6)) (fun _ => rfl) (fun _ => rfl) ?_
-    unfold qs58 σc Q.Le; simp only [add_num, add_den, mq, ofInt, invSucc]; push_cast; omega
+    unfold qs58 σc Q.Le; simp only [add_num, add_den, mq, ofInt, invSucc]; omega
   have him_lo : R.Le (-R.ofQ (invSucc 3)) x.im := R.le_trans (R.neg_le_neg habsi) (R.neg_abs_le_self' _)
   have hk' : R.Le (R.ofQ (invSucc 0)) (norm (ctr σc (mq T) + x + -ofR (R.ofQ 1))) := by
     refine R.le_trans ?_ (R.le_trans (R.le_abs_self' _) (abs_im_le _))
@@ -1410,7 +1412,8 @@ theorem hk_ok (Kη L0 B : Nat) :
     (e2 := .mul (.mul (.mul (.const (invSucc Kη * invSucc Kη)) (.mul (.const (m0c (zK 7) Kη))
       (.mul (.const (invSucc 1)) (.mul (.mul (.const (invSucc 3)) (.var 0)) (.mul (.const (invSucc 3)) (.var 0))))))
       (.const (invSucc 7))) (.var 1)) fun v => ?_
-  simp only [RE.ev, m0c]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast; iring
+  simp only [RE.ev, m0c]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc, zK, Nat.reduceAdd, Nat.reduceMul, Nat.reduceSub]
+  simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one, Int.cast_ofNat_Int]; iring
 
 /-- `(ρ²)^B ≤ e^{2B}`. -/
 theorem hk'_ok (B : Nat) : R.Le (R.pw (R.ofQ ρJ * R.ofQ ρJ) B) (R.exp (R.ofQ (mq (2 * B)))) := by

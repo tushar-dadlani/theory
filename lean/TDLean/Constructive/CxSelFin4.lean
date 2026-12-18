@@ -52,7 +52,7 @@ theorem sel_interp_nat {A r s m k T : Nat} (hs1 : 1 ≤ s) (hsr : s ≤ 2 * (A *
     (hk : k = 120 * s + m) (hT : T + 1 < 2 ^ (k + 1)) : (T + 1) * k ≤ 54 * 2 ^ 120 * A * (9 * r * 2 ^ (120 * s)) := by
   have hpw : ∀ x y : Nat, x ≤ y → 2 ^ x ≤ 2 ^ y := fun x y h => Nat.pow_le_pow_right (by decide) h
   have hT' : T + 1 ≤ 2 ^ (120 * s) * 2 ^ 120 := by
-    rw [← pow_add]; exact Nat.le_trans (Nat.le_of_lt hT) (hpw _ _ (by omega))
+    rw [← Nat.pow_add]; exact Nat.le_trans (Nat.le_of_lt hT) (hpw _ _ (by omega))
   have hk2 : k ≤ 480 * (A * r) := by omega
   calc (T + 1) * k ≤ (2 ^ (120 * s) * 2 ^ 120) * (480 * (A * r)) := Nat.mul_le_mul hT' hk2
     _ = 480 * 2 ^ 120 * A * (r * 2 ^ (120 * s)) := by iring
