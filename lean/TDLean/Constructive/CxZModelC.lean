@@ -28,6 +28,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
+
 /-- `11/10`, the midpoint of the side. -/
 def qC : Q := mq 11 * invSucc 9
 /-- `5/2`, the left reach of the box. -/
@@ -257,7 +265,7 @@ theorem zmodelH_c0 (z : Nat) (hA : 26 ≤ bpA z (T + 6)) :
       (.add (.add (.mul (.mul (.const (invSucc 15)) (.add (.const 1) (.const (invSucc 15)))) (.var 1))
         (.mul (.add (.const 1) (.const (invSucc 15))) (.var 2))) (.neg (.mul (.const (invSucc 15)) (.var 3)))))
     (e2 := .add (.mul (.const (invSucc 15 * (1 + invSucc 15))) (.var 1))
-      (.neg (.mul (.const (invSucc 15 * (1 + invSucc 15))) (.mul (.var 0) (.const (invSucc 129)))))) fun v => by qrc
+      (.neg (.mul (.const (invSucc 15 * (1 + invSucc 15))) (.mul (.var 0) (.const (invSucc 129)))))) fun v => by qrcN
 
 include hT hh1 hh2 in
 /-- **The samples**: `‖κ p(R₁ω^j)‖ ≤ X_L′ + X_m + 1` for `0 ≤ R₁ ≤ 5/2`, at any precision `z`. -/

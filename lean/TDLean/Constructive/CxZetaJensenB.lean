@@ -123,8 +123,7 @@ theorem zL_hNB (T : Nat) : 16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs
   show _ ≤ _ * (_ * 2 ^ blen _)
   generalize 16 * ((2 * zK 7 + 2) * (2 * zK 7 + 2)) * (zXs T * zXs T) = Y at hY ⊢
   generalize 2 ^ blen Y = Z at hY ⊢
-  rw [show (49 : Nat) ^ 0 = 1 from rfl, show (16 : Nat) ^ 0 = 1 from rfl, show (2 : Nat) ^ 1 = 2 from rfl,
-    show (4 : Nat) ^ 1 = 4 from rfl]
+  simp only [Nat.pow_zero, Nat.pow_one] at hY ⊢
   omega
 
 /-- **The model against its near roots, with Blaschke factors**: at most `B` near roots, and

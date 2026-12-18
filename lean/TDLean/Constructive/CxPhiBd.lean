@@ -168,6 +168,9 @@ theorem eta14 : R.Le (R.ofQ 1) (R.ofQ ((1 + -invSucc 15) * (1 + -invSucc 15)) *
 
 /-! ## The radius arithmetic: `r = s + 2`, `R₁ = r/K`, `M = K²`, `N = 4M`, `x = 2r − 1` -/
 
+/-- `a ≤ b` from `b − a = c` with `c` a natural number. -/
+private theorem le_of_diff {a b : Int} (c : Nat) (h : b - a = c) : a ≤ b := by omega
+
 /-- **Inner side**: `(M/r²)((r − 1)²/M + 1/(4M + 1)) ≤ ((2r − 1)/(2r))²`. -/
 theorem rad_in_q (s M : Nat) (hM : 1 ≤ M) :
     Q.Le ((mq M * invSucc ((s + 2) * (s + 2) - 1)) * (mq ((s + 1) * (s + 1)) * invSucc (M - 1) + invSucc (4 * M)))
@@ -177,11 +180,7 @@ theorem rad_in_q (s M : Nat) (hM : 1 ≤ M) :
   rw [Int.natCast_sub hM, Int.natCast_sub h1]; push_cast
   obtain ⟨m, rfl⟩ : ∃ m, M = m + 1 := ⟨M - 1, by omega⟩
   push_cast
-  have key : ((2 * (s : Int) + 3) * 1 * ((2 * s + 3) * 1) * (1 * ((s + 2) * (s + 2) - 1 + 1) * (1 * ((m + 1) - 1 + 1) *
-      (4 * (m + 1) + 1)))) = ((m : Int) + 1) * 1 * ((s + 1) * (s + 1) * 1 * (4 * (m + 1) + 1) + 1 * (1 * ((m + 1) - 1 + 1))) *
-      (1 * (2 * s + 3 + 1) * (1 * (2 * s + 3 + 1))) + ((16*m^2*s^3 + 80*m^2*s^2 + 128*m^2*s + 64*m^2 + 36*m*s^3 +
-        181*m*s^2 + 292*m*s + 148*m + 20*s^3 + 101*s^2 + 164*s + 84 : Nat) : Int) := by push_cast; iring
-  rw [key]; exact Int.le_add_of_nonneg_right (Int.natCast_nonneg _)
+  exact le_of_diff (16*m^2*s^3 + 80*m^2*s^2 + 128*m^2*s + 64*m^2 + 36*m*s^3 + 181*m*s^2 + 292*m*s + 148*m + 20*s^3 + 101*s^2 + 164*s + 84) (by iring)
 
 /-- **Outer side**: `r²/M ≤ ((2r − 1)/(2r))² ((r + 1)²/M − 1/(4M + 1))`. -/
 theorem rad_out_q (s M : Nat) (hM : 1 ≤ M) :
@@ -193,12 +192,7 @@ theorem rad_out_q (s M : Nat) (hM : 1 ≤ M) :
   rw [Int.natCast_sub hM]; push_cast
   obtain ⟨m, rfl⟩ : ∃ m, M = m + 1 := ⟨M - 1, by omega⟩
   push_cast
-  have key : ((2 * (s : Int) + 3) * 1 * ((2 * s + 3) * 1) * ((s + 3) * (s + 3) * 1 * (4 * (m + 1) + 1) +
-      -1 * (1 * ((m + 1) - 1 + 1))) * (1 * ((m + 1) - 1 + 1) * 1 * 1)) =
-      ((s : Int) + 2) * 1 * (s + 2) * 1 * (1 * (2 * s + 3 + 1) * (1 * (2 * s + 3 + 1)) * (1 * ((m + 1) - 1 + 1) *
-        (4 * (m + 1) + 1))) + ((16*m^2*s^3 + 80*m^2*s^2 + 124*m^2*s + 59*m^2 + 36*m*s^3 + 181*m*s^2 + 282*m*s +
-          135*m + 20*s^3 + 101*s^2 + 158*s + 76 : Nat) : Int) := by push_cast; iring
-  rw [key]; exact Int.le_add_of_nonneg_right (Int.natCast_nonneg _)
+  exact le_of_diff (16*m^2*s^3 + 80*m^2*s^2 + 124*m^2*s + 59*m^2 + 36*m*s^3 + 181*m*s^2 + 282*m*s + 135*m + 20*s^3 + 101*s^2 + 158*s + 76) (by iring)
 
 /-- The radius `R₁ = r/K` and `1/R₁² = K²/r²`, `r = s + 2`. -/
 abbrev rR1 (s K : Nat) : Q := mq (s + 2) * invSucc (K - 1)
@@ -232,6 +226,8 @@ theorem rad_out_pos (s M : Nat) (hM : 1 ≤ M) : 0 < (mq ((s + 3) * (s + 3)) * i
   have hM' : (1 : Int) ≤ (M : Int) := Int.ofNat_le.mpr hM
   have k : ((s : Int) + 3) * (s + 3) * 1 * (4 * M + 1) ≥ 9 * (4 * M + 1) :=
     Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+  have e2 : ((s : Int) + 1 + 1 + 1) * ((s : Int) + 1 + 1 + 1) * 1 * (4 * (M : Int) + 1) =
+      ((s : Int) + 3) * (s + 3) * 1 * (4 * M + 1) := by iring
   omega
 
 /-- **The samples**: `‖Π Φ_K(R₁ω^j b) − 1‖ ≤ 1/16` over the Blaschke-normalised inside roots and the inverted far
