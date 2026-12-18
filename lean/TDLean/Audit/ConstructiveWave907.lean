@@ -150,7 +150,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.S2_in
 
-/-- info: 'TDLean.Constructive.Cx.w0I' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.w0I' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.w0I
 

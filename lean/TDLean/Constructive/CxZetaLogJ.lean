@@ -554,7 +554,7 @@ theorem lg_zXs (T : Nat) : lg2N (zXs T) ≤ 25 * lg2N (T + 8) / 8 + 27 := by
     have h3 : (T + 8) ^ 3 ≤ (2 ^ lg2N (T + 8)) ^ 3 := Nat.pow_le_pow_left (Nat.le_of_lt hL) 3
     have hXa : XL2 T < 2 ^ (25 * lg2N (T + 8) / 8 + 26) := by
       have e1 : (2 ^ lg2N (T + 8)) ^ 3 * 2 ^ kT8 T * 2 ^ 9 = 2 ^ (3 * lg2N (T + 8) + kT8 T + 9) := by
-        rw [← Nat.pow_mul, ← Nat.pow_add, ← Nat.pow_add]; iring_nf
+        simp only [Nat.pow_add, Nat.pow_mul']
       have p : 2 ^ (3 * lg2N (T + 8) + kT8 T + 9) ≤ 2 ^ (25 * lg2N (T + 8) / 8 + 26) :=
         Nat.pow_le_pow_right (by decide) (by unfold kT8; omega)
       have q : XL2 T ≤ 330 * ((2 ^ lg2N (T + 8)) ^ 3 * 2 ^ kT8 T) := by
@@ -596,7 +596,7 @@ theorem lg_zXs24 {T : Nat} (h24 : 24 ≤ T) : lg2N (zXs T) ≤ 25 * lg2N (T + 8)
   have h3 : (T + 8) ^ 3 ≤ (2 ^ lg2N (T + 8)) ^ 3 := Nat.pow_le_pow_left (Nat.le_of_lt hL) 3
   have hXa : XL2 T < 2 ^ (25 * lg2N (T + 8) / 8 + 10) := by
     have e1 : (2 ^ lg2N (T + 8)) ^ 3 * 2 ^ kT8 T * 2 ^ 9 = 2 ^ (3 * lg2N (T + 8) + kT8 T + 9) := by
-      rw [← Nat.pow_mul, ← Nat.pow_add, ← Nat.pow_add]; iring_nf
+      simp only [Nat.pow_add, Nat.pow_mul']
     have p : 2 ^ (3 * lg2N (T + 8) + kT8 T + 9) ≤ 2 ^ (25 * lg2N (T + 8) / 8 + 10) :=
       Nat.pow_le_pow_right (by decide) (by unfold kT8; omega)
     have q : XL2 T ≤ 330 * ((2 ^ lg2N (T + 8)) ^ 3 * 2 ^ kT8 T) := by

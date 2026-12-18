@@ -24,6 +24,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qk7N" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, qr, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; (try iring)))
+
+
 local macro "qk7" : tactic =>
   `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
     mul_num, mul_den, qr, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
@@ -130,7 +138,7 @@ theorem wsF_real1 (k : Nat) :
     simp only [sqT, hqT, add_num, add_den, neg_num, neg_den, mul_num, mul_den, qr, mq, ofInt, invSucc,
       Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
       show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-    push_cast; iring
+    iring
 
 /-- **The `k`-th term of `S₁` in real form.** -/
 theorem gwsF_split1 (k : Nat) :
@@ -164,7 +172,7 @@ theorem wD1_bd (k : Nat) : R.Le (R.abs (wD1 k)) (R.ofQ (mq 6)) := by
 theorem pdb4S_alg (k : Nat) : R.Eqv (R.ofQ (mq 256 * (invSucc k * invSucc k)) * R.ofQ (mq 6))
     (R.ofQ (mq 1536) * r2 k) :=
   R.eqv_trans (RE.eqv [] (e1 := .mul (.const (mq 256 * (invSucc k * invSucc k))) (.const (mq 6)))
-    (e2 := .mul (.const (mq 1536)) (.const (invSucc k * invSucc k))) fun v => by qk7)
+    (e2 := .mul (.const (mq 1536)) (.const (invSucc k * invSucc k))) fun v => by qk7N)
     (R.mul_respects (R.eqv_refl _) (R.eqv_symm (r2_eqv k)))
 
 theorem db4S1 : DBound wf4S 1536 0 := fun k =>
