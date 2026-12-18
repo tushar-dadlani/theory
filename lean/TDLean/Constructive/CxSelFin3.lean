@@ -66,7 +66,7 @@ theorem q2E_alg (x c : Q) (A : Nat) :
   have h5 : eN1 = 5 := by decide
   have o1 : (1 : Q).num = 1 := rfl
   have o2 : (1 : Q).den = 1 := rfl
-  rw [h5]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, o1, o2]; push_cast; iring
+  rw [h5]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den, neg_num, neg_den, o1, o2]; iring
 
 theorem q2E_tail {A D : Nat} (hAD : 8170 * (A + 1) ≤ D) :
     Q.Le (mq 8170 * sfr 1 D + mq (4 * A) * (sfr 1 D * sfr 1 D)) (mq 2) := by
@@ -74,9 +74,9 @@ theorem q2E_tail {A D : Nat} (hAD : 8170 * (A + 1) ≤ D) :
   have hDD : 1 ≤ D * D := Nat.mul_pos hD hD
   refine Q.le_trans (Q.le_of_eqv (Q.add_respects (Q.mul_respects (sfr_mq _) (Q.eqv_refl _))
     (Q.mul_respects (sfr_mq _) (sfr_mul hD hD)))) ?_
-  refine Q.le_trans (Q.le_of_eqv (Q.add_respects (sfr_mul (le_refl 1) hD) (sfr_mul (le_refl 1) hDD))) ?_
+  refine Q.le_trans (Q.le_of_eqv (Q.add_respects (sfr_mul (Nat.le_refl 1) hD) (sfr_mul (Nat.le_refl 1) hDD))) ?_
   refine Q.le_trans (Q.le_of_eqv (sfr_add (by omega) (by omega)))
-    (Q.le_trans (sfr_le (Nat.mul_pos (by omega) (by omega)) (le_refl 1) ?_) (Q.le_of_eqv (Q.eqv_symm (sfr_mq 2))))
+    (Q.le_trans (sfr_le (Nat.mul_pos (by omega) (by omega)) (Nat.le_refl 1) ?_) (Q.le_of_eqv (Q.eqv_symm (sfr_mq 2))))
   have h4 : 4 * A ≤ D := by omega
   have h2 : 8171 ≤ 2 * D := by omega
   calc (8170 * 1 * (1 * (D * D)) + 4 * A * (1 * 1) * (1 * D)) * 1 = 8170 * (D * D) + (4 * A) * D := by iring
@@ -107,7 +107,7 @@ theorem q2E_rat {S' Kq Ap : Nat} {x : Q} (hx : Q.Le 1 x) (hK : 32680 * S' * (Ap 
   have hE : Q.Le (e1 + e1) (sfr 1 (8170 * (Ap + 1))) := by
     refine Q.le_trans (Q.le_of_eqv (Q.add_respects (Q.mul_respects (sfr_inv Kq) hab) (Q.mul_respects (sfr_inv Kq) hab))) ?_
     refine Q.le_trans (Q.le_of_eqv (Q.add_respects (Q.mul_respects (Q.eqv_refl _) (sfr_mq _)) (Q.mul_respects (Q.eqv_refl _) (sfr_mq _)))) ?_
-    refine Q.le_trans (Q.le_of_eqv (Q.add_respects (sfr_mul (by omega) (le_refl 1)) (sfr_mul (by omega) (le_refl 1)))) ?_
+    refine Q.le_trans (Q.le_of_eqv (Q.add_respects (sfr_mul (by omega) (Nat.le_refl 1)) (sfr_mul (by omega) (Nat.le_refl 1)))) ?_
     refine Q.le_trans (Q.le_of_eqv (sfr_add (by omega) (by omega))) (sfr_le (Nat.mul_pos (by omega) (by omega)) (by omega) ?_)
     have hK' := Nat.mul_le_mul_left ((Kq + 1) * 1) hK
     calc (1 * (2 * S') * ((Kq + 1) * 1) + 1 * (2 * S') * ((Kq + 1) * 1)) * (8170 * (Ap + 1))
@@ -126,9 +126,9 @@ theorem q2E_rat {S' Kq Ap : Nat} {x : Q} (hx : Q.Le 1 x) (hK : 32680 * S' * (Ap 
         show Q.Le 0 (-(-mq Ap)); have z1 : (0 : Q).num = 0 := rfl
         have z2 : (0 : Q).den = 1 := rfl
         unfold Q.Le mq ofInt; simp only [neg_num, neg_den, z1, z2]; push_cast; omega))) (Q.le_refl _))) ?_
-  refine Q.le_trans (Q.le_of_eqv (q2E_alg x _ Ap)) (Q.le_trans (Q.add_le_add (Q.le_refl _) (q2E_tail (le_refl _))) ?_)
+  refine Q.le_trans (Q.le_of_eqv (q2E_alg x _ Ap)) (Q.le_trans (Q.add_le_add (Q.le_refl _) (q2E_tail (Nat.le_refl _))) ?_)
   refine Q.le_trans (Q.add_le_add (Q.le_refl _) (Q.mul_le_mul (by decide) (Q.le_refl (mq 2)) (by decide) hx)) (Q.le_of_eqv ?_)
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, add_num, add_den]; iring
 
 theorem sfr_pos {A B : Nat} (hA : 1 ≤ A) (hB : 1 ≤ B) : Q.Lt 0 (sfr A B) := by
   have e1 : B - 1 + 1 = B := by omega
@@ -160,9 +160,9 @@ theorem bal1 {G W Lm r hd clam : Nat} {Lo : R} (hG : 1 ≤ G) (hW : 1 ≤ W) (hr
   refine R.le_trans (R.le_of_eqv (R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv (Q.mul_respects (sfr_inv _) (sfr_mq _)))))
     (R.le_trans (R.ofQ_le ?_) (R.le_trans (R.le_of_eqv (ofQ_mulE' _ _)) (R.mul_le_mul_ofQ (invSucc_nonneg _) hLo)))
   have hP64 : 1 ≤ 64 * G * W := Nat.mul_pos (Nat.mul_pos (by decide) hG) hW
-  refine Q.le_trans (Q.le_of_eqv (sfr_mul (Nat.succ_le_succ (Nat.zero_le _)) (le_refl 1))) (Q.le_trans ?_ (Q.le_of_eqv (Q.eqv_symm
+  refine Q.le_trans (Q.le_of_eqv (sfr_mul (Nat.succ_le_succ (Nat.zero_le _)) (Nat.le_refl 1))) (Q.le_trans ?_ (Q.le_of_eqv (Q.eqv_symm
     (Q.eqv_trans (Q.mul_respects (sfr_inv 3) (Q.eqv_refl _)) (sfr_mul (by decide) hP64)))))
-  refine sfr_le (Nat.mul_pos (Nat.succ_le_succ (Nat.zero_le _)) (le_refl 1)) (Nat.mul_pos (by decide) hP64) ?_
+  refine sfr_le (Nat.mul_pos (Nat.succ_le_succ (Nat.zero_le _)) (Nat.le_refl 1)) (Nat.mul_pos (by decide) hP64) ?_
   rw [hhd, hc]
   have hrL : 1 ≤ r * Lm := Nat.mul_pos hr hL
   have k : 1 + Lm * (24 * r) ≤ 25 * (r * Lm) := by
@@ -208,9 +208,9 @@ theorem bal3 {G W Lm r hd kk n M : Nat} {Lo : R} (hG : 1 ≤ G) (hW : 1 ≤ W) (
     (R.le_trans (R.le_of_eqv (R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv (Q.mul_respects (sfr_mq _) (Q.eqv_refl _)))))
     (R.le_trans (R.ofQ_le ?_) (R.le_trans (R.le_of_eqv (ofQ_mulE' _ _)) (R.mul_le_mul_ofQ (invSucc_nonneg _) hLo))))
   have hP64 : 1 ≤ 64 * G * W := Nat.mul_pos (Nat.mul_pos (by decide) hG) hW
-  refine Q.le_trans (Q.le_of_eqv (sfr_mul (le_refl 1) hM)) (Q.le_trans ?_ (Q.le_of_eqv (Q.eqv_symm
+  refine Q.le_trans (Q.le_of_eqv (sfr_mul (Nat.le_refl 1) hM)) (Q.le_trans ?_ (Q.le_of_eqv (Q.eqv_symm
     (Q.eqv_trans (Q.mul_respects (sfr_inv 7) (Q.eqv_refl _)) (sfr_mul (by decide) hP64)))))
-  refine sfr_le (Nat.mul_pos (le_refl 1) hM) (Nat.mul_pos (by decide) hP64) ?_
+  refine sfr_le (Nat.mul_pos (Nat.le_refl 1) hM) (Nat.mul_pos (by decide) hP64) ?_
   rw [hhd, hMd]
   have hrL : 1 ≤ r * Lm := Nat.mul_pos hr hL
   have k : 1 + Lm * (24 * r) ≤ 25 * (r * Lm) := by
@@ -245,15 +245,15 @@ theorem bal4 {G W Lm E C S' Kq Ap : Nat} {Lo Q2 : R} (hG : 1 ≤ G) (hW : 1 ≤ 
   have hX : Q.Le 1 (mq (E * 134217728 * C)) := by
     have : 1 ≤ E * 134217728 * C := Nat.mul_pos (Nat.mul_pos hE (by decide)) hC
     have hZ := Int.ofNat_le.mpr this
-    unfold Q.Le mq ofInt; simp only [show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast at hZ ⊢; omega
+    unfold Q.Le mq ofInt; simp only [show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; omega
   refine R.le_trans (q2E_mono hQ) (R.le_trans (q2E_rat hX hK) ?_)
   refine R.le_trans ?_ (R.mul_le_mul_ofQ (invSucc_nonneg _) (R.mul_le_mul_ofQ (sfr_nn _ _) hLo))
   refine R.le_trans (R.ofQ_le ?_) (R.le_of_eqv (R.eqv_symm (R.eqv_trans (R.mul_respects (R.eqv_refl _) (ofQ_mulE _ _)) (ofQ_mulE _ _))))
   have hP : 1 ≤ 64 * G * W := Nat.mul_pos (Nat.mul_pos (by decide) hG) hW
-  refine Q.le_trans (Q.le_of_eqv (Q.eqv_trans (Q.mul_respects (sfr_mq _) (sfr_mq _)) (sfr_mul (le_refl 1) (le_refl 1))))
+  refine Q.le_trans (Q.le_of_eqv (Q.eqv_trans (Q.mul_respects (sfr_mq _) (sfr_mq _)) (sfr_mul (Nat.le_refl 1) (Nat.le_refl 1))))
     (Q.le_trans ?_ (Q.le_of_eqv (Q.eqv_symm (Q.eqv_trans (Q.mul_respects (sfr_inv 1) (sfr_mul hW hP))
       (sfr_mul (by omega) (Nat.mul_pos hW hP))))))
-  refine sfr_le (le_refl 1) (Nat.mul_pos (by omega) (Nat.mul_pos hW hP)) ?_
+  refine sfr_le (Nat.le_refl 1) (Nat.mul_pos (by omega) (Nat.mul_pos hW hP)) ?_
   -- `8172·2^{27}EC·128GW² ≤ 2^{50}GCΛ`, i.e. `4·… ≤ 2^{50}GC·E²`
   have h4 : 4 * (8172 * (E * 134217728 * C) * ((1 + 1) * (W * (64 * G * W)))) ≤ 4 * (1 * (1125899906842624 * G * C * Lm) * (1 * 1)) := by
     calc 4 * (8172 * (E * 134217728 * C) * ((1 + 1) * (W * (64 * G * W))))
@@ -302,7 +302,7 @@ theorem bal2 {G W Lm E C X8 s r hd clam kq S' Kq Ap : Nat} {Lo PK : R} (hG : 1 �
     (Q.eqv_refl _)) (Q.eqv_refl _))) ?_
   have eL : Q.Eqv ((mq 8172 * (sfr (32 * (E * 8 * C)) D + 1) + 1) * mq (hd + 1))
       (sfr ((8172 * (32 * (E * 8 * C) + D) + D) * (24 * r)) D) := by
-    unfold sfr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, o1, o2]; rw [eD, hhd]; push_cast; iring
+    unfold sfr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, o1, o2]; rw [eD, hhd]; iring
   have eR : Q.Eqv (invSucc 3 * (invSucc clam * sfr Lm (64 * G * W))) (sfr Lm (4 * ((clam + 1) * (64 * G * W)))) := by
     have e64 : 64 * G * W - 1 + 1 = 64 * G * W := by omega
     have e4 : 4 * ((clam + 1) * (64 * G * W)) - 1 + 1 = 4 * ((clam + 1) * (64 * G * W)) := by omega
@@ -344,7 +344,7 @@ theorem sel_read {G C W Lm r hd ℓ : Nat} {Lo : R} (hG : 1 ≤ G) (hC : 1 ≤ C
       (sfr (1125899906842624 * G * C * (2 * ℓ)) (W * (24 * r))) := by
     have e1 : W - 1 + 1 = W := by omega
     have e2 : W * (24 * r) - 1 + 1 = W * (24 * r) := by omega
-    unfold sfr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; rw [e1, e2, hhd]; push_cast; iring
+    unfold sfr Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; rw [e1, e2, hhd]; iring
   have hN := sfr_ge hB1 hD1 (Q.le_trans (Q.le_of_eqv (Q.eqv_symm eL)) (Q.le_trans hq (Q.le_of_eqv eR)))
   refine Nat.le_of_mul_le_mul_left (Nat.le_of_mul_le_mul_right (Nat.le_trans (Nat.le_of_eq ?_) (Nat.le_trans hN (Nat.le_of_eq ?_))) hW) (by decide : 0 < 2)
   · iring
@@ -384,7 +384,7 @@ theorem selberg_count {a r : Nat} (hr : 1 ≤ r) (hsel : 2 ^ 52 * (selG * selG *
   have hGA : G ≤ A := by
     rw [hAd]
     calc G = 1 * (G * 1 * 1) := by iring
-      _ ≤ 2 ^ 52 * (G * G * C) := Nat.mul_le_mul Nat.one_le_two_pow (Nat.mul_le_mul (Nat.mul_le_mul (le_refl _) hG) hC)
+      _ ≤ 2 ^ 52 * (G * G * C) := Nat.mul_le_mul Nat.one_le_two_pow (Nat.mul_le_mul (Nat.mul_le_mul (Nat.le_refl _) hG) hC)
   have hA52 : 2 ^ 52 ≤ A := by
     rw [hAd]; exact Nat.le_mul_of_pos_right _ (Nat.mul_pos (Nat.mul_pos hG hG) hC)
   have hAr : A ≤ A * r := Nat.le_mul_of_pos_right _ hr
@@ -413,11 +413,11 @@ theorem selberg_count {a r : Nat} (hr : 1 ≤ r) (hsel : 2 ^ 52 * (selG * selG *
   obtain ⟨E, hEd⟩ : ∃ E, E = 2 ^ (20 * i) := ⟨_, rfl⟩
   have hW : 1 ≤ W := by rw [hWd]; exact Nat.one_le_two_pow
   have hE : 1 ≤ E := by rw [hEd]; exact Nat.one_le_two_pow
-  have hWE : W * W = E := by rw [hWd, hEd, ← pow_add]; congr 1; omega
+  have hWE : W * W = E := by rw [hWd, hEd, ← Nat.pow_add]; congr 1; omega
   have hΛ : schΛ a r = 2 ^ (40 * i - 2) := by unfold schΛ; rw [hid]
   have hL : 1 ≤ schΛ a r := Nat.one_le_two_pow
   have hLE : schΛ a r * 4 = E * E := by
-    rw [hΛ, hEd, ← pow_add, show (4 : Nat) = 2 ^ 2 from rfl, ← pow_add]; congr 1; omega
+    rw [hΛ, hEd, ← Nat.pow_add, show (4 : Nat) = 2 ^ 2 from rfl, ← Nat.pow_add]; congr 1; omega
   have hT1 : 2 ^ (40 * i) = schT a r + 1 := by unfold schT; rw [hid, two_pow_sub_one_add]
   have hhd : schhd r + 1 = 24 * r := by unfold schhd; omega
   -- `M = 2^{24}·GW·r ≤ 2^{100i}`
@@ -425,12 +425,12 @@ theorem selberg_count {a r : Nat} (hr : 1 ≤ r) (hsel : 2 ^ 52 * (selG * selG *
   have hM1 : 1 ≤ M := by rw [hMd]; exact Nat.mul_pos (Nat.mul_pos (by decide) (Nat.mul_pos hG hW)) hr
   have hM : M ≤ 2 ^ (100 * i) := by
     calc M = 2 ^ 24 * W * (r * G) := by rw [hMd]; iring
-      _ ≤ 2 ^ 24 * 2 ^ (10 * i) * 2 ^ s := Nat.mul_le_mul (Nat.mul_le_mul_left _ (le_of_eq hWd)) hrG2
-      _ = 2 ^ (24 + 10 * i + s) := by rw [pow_add, pow_add]
+      _ ≤ 2 ^ 24 * 2 ^ (10 * i) * 2 ^ s := Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.le_of_eq hWd)) hrG2
+      _ = 2 ^ (24 + 10 * i + s) := by rw [Nat.pow_add, Nat.pow_add]
       _ ≤ 2 ^ (100 * i) := hpw _ _ (by omega)
   have hrGE : 2 ^ 44 * (r * G * (r * G)) ≤ E := by
     calc 2 ^ 44 * (r * G * (r * G)) ≤ 2 ^ 44 * (2 ^ s * 2 ^ s) := Nat.mul_le_mul_left _ (Nat.mul_le_mul hrG2 hrG2)
-      _ = 2 ^ (44 + s + s) := by rw [pow_add, pow_add]; iring
+      _ = 2 ^ (44 + s + s) := by rw [Nat.pow_add, Nat.pow_add]; iring
       _ ≤ E := by rw [hEd]; exact hpw _ _ (by omega)
   have hsel' : 2 ^ 52 * (G * G * C * r) ≤ s := by
     calc 2 ^ 52 * (G * G * C * r) = 2 ^ 52 * (G * G * C) * r := by iring
@@ -465,15 +465,15 @@ theorem selberg_count {a r : Nat} (hr : 1 ≤ r) (hsel : 2 ^ 52 * (selG * selG *
   have hE100 := schE_le ha hr hs15 hyq0 hy2
   rw [← hid] at hE100
   have eQ : 2 ^ (20 * schI a r + 28) * cSN = E * 134217728 * (2 * C) := by
-    rw [hEd, hCd, ← hid, pow_add, show (2 : Nat) ^ 28 = 134217728 * 2 from rfl]; iring
+    rw [hEd, ← hCd, ← hid, Nat.pow_add, show (2 : Nat) ^ 28 = 134217728 * 2 from rfl]; iring
   rw [eQ] at hQ2
   obtain ⟨X, hXd⟩ : ∃ X, X = 32680 * schS' a r * (schT a r + 1 + 1) := ⟨_, rfl⟩
-  have hK : 32680 * schS' a r * (schT a r + 1 + 1) ≤ X - 1 + 1 := by rw [← hXd]; exact Nat.sub_le_iff_le_add.mp (le_refl _)
+  have hK : 32680 * schS' a r * (schT a r + 1 + 1) ≤ X - 1 + 1 := by rw [← hXd]; exact Nat.sub_le_iff_le_add.mp (Nat.le_refl _)
   obtain ⟨Y, hYd⟩ : ∃ Y, Y = 1024 * (G * W) * (24 * r) := ⟨_, rfl⟩
   have hY1 : 1 ≤ Y := by rw [hYd]; exact Nat.mul_pos (Nat.mul_pos (by decide) (Nat.mul_pos hG hW)) (by omega)
   have hc : Y - 1 + 1 = 1024 * (G * W) * (24 * r) := by rw [← hYd]; exact Nat.sub_add_cancel hY1
   have hMk : M - 1 + 1 = M := Nat.sub_add_cancel hM1
-  have hX8 : 2 ^ (20 * schI a r + 3) = E * 8 := by rw [hEd, ← hid, pow_add]; rfl
+  have hX8 : 2 ^ (20 * schI a r + 3) = E * 8 := by rw [hEd, ← hid, Nat.pow_add]
   have hsel2 : 2 ^ 52 * (G * G * C * r) ≤ schS a r := by rw [← hsd']; exact hsel'
   have hC2 : 1 ≤ 2 * C := by omega
   have hν0 : 1 ≤ 1125899906842624 * G * (2 * C) := Nat.mul_pos (Nat.mul_pos (by decide) hG) hC2
@@ -489,7 +489,7 @@ theorem selberg_count {a r : Nat} (hr : 1 ≤ r) (hsel : 2 ^ 52 * (selG * selG *
   refine ⟨l, hl1, hl2, ?_⟩
   -- read off the count
   have h40 : 2 ^ (40 * i) = schΛ a r * 4 := by
-    rw [hLE, hEd]; exact Eq.trans (congrArg (2 ^ ·) (by iring : 40 * i = 20 * i + 20 * i)) (pow_add _ _ _)
+    rw [hLE, hEd]; exact Eq.trans (congrArg (2 ^ ·) (by iring : 40 * i = 20 * i + 20 * i)) (Nat.pow_add _ _ _)
   rw [← hid, h40]
   have e2 : 2 ^ 59 * (G * G * C) = 2 ^ 58 * (G * G * (2 * C)) := by iring
   rw [e2]

@@ -73,7 +73,7 @@ theorem mod_dist {r : Rct} {D : Nat} (hW : Q.Le ((r.x2 + -r.x1) + (r.y2 + -r.y1)
   exact R.le_trans (R.add_le_add hx hy) (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le hW))
 
 theorem mod_mq_pow (D n : Nat) : Q.Eqv (mq D * mq (D ^ n)) (mq (D ^ (n + 1))) := by
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; rw [Int.pow_succ]; iring
 
 /-- `|Π(z − w)| ≤ D^|l|` for `z` and all `w ∈ l` in `r`. -/
 theorem mod_prod_le {r : Rct} {D : Nat} (hW : Q.Le ((r.x2 + -r.x1) + (r.y2 + -r.y1)) (mq D)) :

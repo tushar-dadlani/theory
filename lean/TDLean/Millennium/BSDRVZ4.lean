@@ -139,7 +139,7 @@ theorem rv_j1_le_xR {a d : Nat} (had : a ≤ d) (j : Nat) : Q.Le (mq (j + 1)) (m
   have h3 : ((j + 1) * (1 * (d + 1)) : Nat) ≤ (d + 1) * (j * (d + 1) + (d + 1 - a)) * 1 := by
     rw [Nat.one_mul, Nat.mul_one, Nat.mul_comm (d + 1)]; exact h2
   have h4 := Int.ofNat_le.2 h3
-  rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_mul] at h4; exact h4
+  rw [Int.natCast_mul, Int.natCast_mul, Int.natCast_mul] at h4; exact h4
 
 theorem rv_jx_R {d j : Nat} {q : Q} (h : Q.Le (mq (j + 1)) (mq (d + 1) * q)) :
     R.Le (R.ofQ (mq (j + 1))) (R.ofQ (mq (d + 1)) * R.ofQ q) :=
@@ -226,7 +226,7 @@ theorem rvS1_uci {a d : Nat} (ha : 1 ≤ a) (had : a ≤ d) (M : Nat) :
 theorem rv_len (N : Nat) : Q.Eqv (Q.abs (mq N - -(mq N))) (mq (N + N)) := by
   have e : (mq N - -(mq N)).num = ((N + N : Nat) : Int) := by
     show (N : Int) * ((1 : Nat) : Int) + -(-(N : Int)) * ((1 : Nat) : Int) = _
-    push_cast; ring
+    simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one, Int.cast_ofNat_Int]; iring
   unfold Q.Eqv
   rw [Q.abs_num, e, Q.abs_den]
   show ((N + N : Nat) : Int) * ((1 : Nat) : Int) = ((N + N : Nat) : Int) * ((1 * 1 : Nat) : Int)
@@ -289,13 +289,13 @@ def rvwZ (a d : Nat) : Q := ⟨((d + 1 : Nat) : Int) - 2 * (a : Int), d + 1, Nat
 theorem rvwZ_eqv {a d : Nat} (had : 2 * a ≤ d + 1) : Q.Eqv (rvwZ a d) (rvw a d) := by
   unfold Q.Eqv rvwZ rvw
   show (((d + 1 : Nat) : Int) - 2 * (a : Int)) * ((d + 1 : Nat) : Int) = ((d + 1 - 2 * a : Nat) : Int) * ((d + 1 : Nat) : Int)
-  rw [Nat.cast_sub had]; push_cast; ring
+  rw [Int.ofNat_sub had]; simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one, Int.cast_ofNat_Int]
 
 theorem rvwZ_odd {a d : Nat} (h : a ≤ d + 1) : Q.Eqv (rvwZ a d) (-(rvwZ (d + 1 - a) d)) := by
   unfold Q.Eqv rvwZ
   show (((d + 1 : Nat) : Int) - 2 * (a : Int)) * ((d + 1 : Nat) : Int) =
     -(((d + 1 : Nat) : Int) - 2 * ((d + 1 - a : Nat) : Int)) * ((d + 1 : Nat) : Int)
-  rw [Nat.cast_sub h]; push_cast; ring
+  rw [Int.ofNat_sub h]; simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one, Int.cast_ofNat_Int]; iring
 
 theorem rvxL_odd {a d : Nat} (h : a ≤ d + 1) (j : Nat) : Q.Eqv (rvxL a d j) (rvxR (d + 1 - a) d j) := by
   unfold Q.Eqv rvxL rvxR
@@ -445,7 +445,7 @@ open TDLean.Millennium.BSD.RVZ in
 #print axioms rvS1_uci
 
 open TDLean.Millennium.BSD.RVZ in
-/-- info: 'TDLean.Millennium.BSD.RVZ.rv_len' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Millennium.BSD.RVZ.rv_len' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms rv_len
 
@@ -465,12 +465,12 @@ open TDLean.Millennium.BSD.RVZ in
 #print axioms rv_S1_lim
 
 open TDLean.Millennium.BSD.RVZ in
-/-- info: 'TDLean.Millennium.BSD.RVZ.rvwZ_eqv' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Millennium.BSD.RVZ.rvwZ_eqv' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms rvwZ_eqv
 
 open TDLean.Millennium.BSD.RVZ in
-/-- info: 'TDLean.Millennium.BSD.RVZ.rvwZ_odd' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Millennium.BSD.RVZ.rvwZ_odd' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms rvwZ_odd
 
