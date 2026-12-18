@@ -208,9 +208,9 @@ theorem schN0_ge : schT a r + 1 ≤ schN0 a r := by
 theorem strip_gap (T : Nat) : Q.Le (invSucc (2 * T + 1) + invSucc (8 * (2 * T + 1) + 7)) (invSucc T) := by
   unfold Q.Le invSucc; simp only [add_num, add_den]; push_cast
   have h : (0 : Int) ≤ ((T : Int) + 1) * ((T : Int) + 1) := Int.mul_nonneg (by omega) (by omega)
-  have e1 : (1 * (8 * (2 * (T : Int) + 1) + 7 + 1) + 1 * (2 * (T : Int) + 1 + 1)) * ((T : Int) + 1) =
+  have e1 : (1 * (8 * (2 * (T : Int) + 1) + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1) + 1 * (2 * (T : Int) + 1 + 1)) * ((T : Int) + 1) =
       18 * (((T : Int) + 1) * ((T : Int) + 1)) := by iring
-  have e2 : 1 * ((2 * (T : Int) + 1 + 1) * (8 * (2 * (T : Int) + 1) + 7 + 1)) = 32 * (((T : Int) + 1) * ((T : Int) + 1)) := by iring
+  have e2 : 1 * ((2 * (T : Int) + 1 + 1) * (8 * (2 * (T : Int) + 1) + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1)) = 32 * (((T : Int) + 1) * ((T : Int) + 1)) := by iring
   rw [e1, e2]; omega
 
 theorem nat_le4 {x y y' w v : Nat} (hy : y ≤ y') (hw : 1 ≤ w) (hv : 1 ≤ v) : x * y ≤ x * y' * w * v :=

@@ -67,7 +67,7 @@ theorem tzL_swap (F : Nat → Nat → Int) (l : List Nat) : ∀ n,
     clear tzL_swap
     induction l with
     | nil => rfl
-    | cons x l ih => show _ + _ = (_ + _) + (_ + _); rw [ih]; iring
+    | cons x l ih => show _ + _ = (_ + _) + (_ + _); rw [ih]; dsimp only; iring
 
 theorem tzS_swap (F : Nat → Nat → Int) (m : Nat) : ∀ n,
     tzS (fun x => tzS (fun k => F x k) n) m = tzS (fun k => tzS (fun x => F x k) m) n
@@ -78,7 +78,7 @@ theorem tzS_swap (F : Nat → Nat → Int) (m : Nat) : ∀ n,
     clear tzS_swap
     induction m with
     | zero => rfl
-    | succ m ih => show (_ + _) = (_ + _) + (_ + _); rw [ih]; iring
+    | succ m ih => show (_ + _) = (_ + _) + (_ + _); rw [ih]; dsimp only; iring
 
 theorem tzL_mul (c : Int) (f : Nat → Int) : ∀ l, tzL (fun x => c * f x) l = c * tzL f l
   | [] => by show (0 : Int) = c * 0; rw [Int.mul_zero]
