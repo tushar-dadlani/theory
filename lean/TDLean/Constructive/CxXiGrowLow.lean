@@ -219,7 +219,7 @@ theorem xi_strip_right_lowE {X k : Nat} {w : Cx} (h1 : R.Le (R.ofQ 1) w.re) (hX 
       (e1 := .mul (.const (mq (1 * (2 * (11 + 1) * (11 + 1) + 1) * (0 + 1))))
         (.mul (.mul (.var 0) (.mul (.var 1) (.var 2))) (.mul (.var 3) (.var 4))))
       (e2 := .mul (.const (mq 289)) (.mul (.var 3) (.mul (.mul (.mul (.var 0) (.var 1)) (.var 4)) (.var 2))))
-      fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
+      fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; iring
   have hfin : R.Le (R.ofQ 1) (R.ofQ (mq 289) * (R.exp (R.ofQ (mq a)) * nX)) := R.le_trans hall (R.le_of_eqv e3)
   exact one_le_expK hnn (mq_le_exp 289) ha hfin
 

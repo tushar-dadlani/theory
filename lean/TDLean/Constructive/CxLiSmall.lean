@@ -52,7 +52,10 @@ theorem lsm_k1 (a L : Nat) : 1 ≤ (a + 2) * (L + 1) := Nat.mul_le_mul (Nat.le_a
 /-- `(k+1)² ≥ X² + L(X² + 1)` for `k = X(L+1)`. -/
 theorem lsm_y {X L : Nat} (hX : 1 ≤ X) : X * X + L * (X * X + 1) ≤ (X * (L + 1) + 1) * (X * (L + 1) + 1) := by
   have h1 : L ≤ X * L := Nat.le_mul_of_pos_left L hX
-  iring_nf; iring_nf at h1; omega
+  have e1 : (X * (L + 1) + 1) * (X * (L + 1) + 1) =
+      X * X * (L * L) + 2 * (L * (X * X)) + X * X + 2 * (X * L) + 2 * X + 1 := by iring
+  have e2 : L * (X * X + 1) = L * (X * X) + L := by iring
+  omega
 
 theorem lsm_k0 {a p u L k : Nat} (hp : u + 1 ≤ p) (ha1 : 1 ≤ a) (hL : L = 12 * u + 4) (hk : k = (a + 2) * (L + 1)) :
     k ≤ 36 * (a * p) := by

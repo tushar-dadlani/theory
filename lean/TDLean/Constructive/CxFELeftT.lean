@@ -224,13 +224,11 @@ theorem E_left_T {T : Nat} (hT : 8 ≤ T) {s : Cx} (hre1 : R.Le (R.ofQ (-q13e)) 
         neg_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl,
         show (2 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
         show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]
-      all_goals push_cast
       all_goals omega)) hx1) (R.le_trans hx2 (R.ofQ_le (by
       simp only [Q.Le, xLq, yLq, yHq, q13s, q13e, invSucc, mq, ofInt, add_num, add_den, mul_num, mul_den, neg_num,
         neg_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl,
         show (2 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
         show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]
-      all_goals push_cast
       all_goals omega))) (R.le_trans (R.ofQ_le (by
       simp only [Q.Le, xLq, yLq, yHq, q13s, q13e, invSucc, mq, ofInt, add_num, add_den, mul_num, mul_den, neg_num,
         neg_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl,
