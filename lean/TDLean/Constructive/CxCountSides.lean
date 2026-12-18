@@ -445,7 +445,7 @@ theorem count_formula {r : Rct} {M : Nat} (hM : r.Bd M) (hM1 : 1 ≤ M) (c : Nat
   -- `Im ∮ = 2(Im B + Im Rg − Im T)`
   have e1 : R.Eqv ((R.ofQ 2 * R.pi) * R.ofQ (ofInt n)) (xiCount hM c).im := R.eqv_symm (R.eqv_trans hn.2 (c2pi_im' _))
   have e2 := hR.2
-  beta_reduce at hB hRl
+  try dsimp only at hB hRl
   generalize hTT : LTop hM hc (Q.le_of_lt h2) hkT heT hζT r.x2 = Lx2 at hT hB hrot
   generalize hT4 : LTop hM hc (Q.le_of_lt h2) hkT heT hζT (invSucc 3) = L14 at hT hB htop
   generalize hRy : LRgt hM (Q.le_of_lt h2) hkR heR hζR r.y2 = Ly at hRu hrot eLRy

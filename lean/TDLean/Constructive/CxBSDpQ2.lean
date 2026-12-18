@@ -163,7 +163,7 @@ theorem sym41_K (K : Int → Int) (g : Int → Int → Int) (a b : Int) :
   have e5 : -b * -b + a * a = a * a + b * b := by iring
   have e6 : b * b + -a * -a = a * a + b * b := by iring
   have e7 : -b * -b + -a * -a = a * a + b * b := by iring
-  beta_reduce
+  try dsimp only
   rw [e1, e2, e3, e4, e5, e6, e7]
   iring
 
@@ -245,11 +245,11 @@ theorem rotCP (p k : Nat) (a b : Int) :
   by_cases hin : (-((2 * k : Nat) : Int) ≤ a - b ∧ a - b ≤ ((2 * k : Nat) : Int)) ∧
       (-((2 * k : Nat) : Int) ≤ a + b ∧ a + b ≤ ((2 * k : Nat) : Int))
   · rw [zbx41_congr (g := fun m => if m = a - b then XqP p k m (a + b) else 0) fun m _ _ => by
-      beta_reduce
+      try dsimp only
       by_cases hm : m = a - b
       · rw [if_pos hm]
         rw [zbx41_congr (g := fun n => if n = a + b then XqP p k m n else 0) fun n _ _ => by
-          beta_reduce
+          try dsimp only
           by_cases hn : n = a + b
           · rw [if_pos hn, if_pos ⟨hm.symm, hn.symm⟩]
           · rw [if_neg hn, if_neg (fun h => hn h.2.symm)]]

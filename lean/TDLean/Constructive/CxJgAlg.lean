@@ -42,7 +42,11 @@ theorem jg_bin_rec : ∀ d j, bin d (j + 1) * (j + 1) + bin d j * j = bin d j * 
     generalize bin d j = A at h0 h1 ⊢
     generalize bin d (j + 1) = B at h0 h1 ⊢
     generalize bin d (j + 1 + 1) = C at h0 h1 ⊢
-    iring_nf at h0 h1 ⊢; omega
+    have e0 : B * (j + 1) + A * j = B * j + B + A * j := by iring
+    have e1 : C * (j + 1 + 1) + B * (j + 1) = C * j + 2 * C + B * j + B := by iring
+    have e2 : (B + C) * (j + 1 + 1) + (A + B) * (j + 1) = 2 * (B * j) + C * j + A * j + 3 * B + 2 * C + A := by iring
+    have e3 : (A + B) * (d + 1) = A * d + B * d + A + B := by iring
+    omega
 
 /-! ## The factors `C(d,j) j!/dʲ` -/
 
@@ -80,7 +84,9 @@ theorem jt_step (D j : Nat) :
   exact RE.eqv [] (e1 := .const (a + -(a * c))) (e2 := .add (.const a) (.neg (.mul (.const a) (.const c))))
     fun v => by simp only [RE.ev]; exact Q.eqv_refl _
 
-theorem jg_nsq (j : Nat) : j * j + j ≤ (j + 1) * (j + 1) := by iring_nf; omega
+theorem jg_nsq (j : Nat) : j * j + j ≤ (j + 1) * (j + 1) := by
+  have e : (j + 1) * (j + 1) = j * j + j + (j + 1) := by iring
+  omega
 
 theorem jt_le_alg {t c : R} (h1 : R.Le t (R.ofQ 1)) (h0 : R.Le (R.ofQ 0) t) (hc : R.Le (R.ofQ 0) c) :
     R.Le (t + -(t * c)) (R.ofQ 1) :=

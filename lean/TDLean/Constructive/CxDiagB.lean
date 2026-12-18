@@ -203,7 +203,7 @@ theorem GrP_pt (e : Nat) {y ℓc : R} (hℓc : R.Eqv (R.exp ℓc) (R.ofQ (mq 2) 
   have hB1r : 1 ≤ (r + 1) * B1P a b a' b' := Nat.mul_pos (Nat.succ_pos _) hB1
   have hA1r : 1 ≤ (r + 1) * A1P a b a' b' := Nat.mul_pos (Nat.succ_pos _) hA1
   have hU : Uf ((r + 1) * B1P a b a' b' - 1) a b' = (r + 1) * LPP a b a' b' := by
-    rw [Uf_eq, Nat.sub_add_cancel hB1r]; unfold LPP; iring
+    rw [Uf_eq, Nat.sub_add_cancel hB1r]; unfold LPP ApP; iring
   have hUV : Uf ((r + 1) * B1P a b a' b' - 1) a b' = Uf ((r + 1) * A1P a b a' b' - 1) a' b := by
     rw [Uf_eq, Uf_eq, Nat.sub_add_cancel hB1r, Nat.sub_add_cancel hA1r]
     calc (r + 1) * B1P a b a' b' * ((a + 1) * (b' + 1)) = (r + 1) * (B1P a b a' b' * ApP a b') := by unfold ApP; iring

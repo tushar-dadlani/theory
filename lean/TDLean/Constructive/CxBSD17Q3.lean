@@ -27,7 +27,7 @@ theorem pw17_sq (w : Nat → Int) (m : Nat) : pw17 w ((m + 1) ^ 2) = w (m + 1) :
     have : (m + 1) * 1 ≤ (m + 1) * (m + 1) := Nat.mul_le_mul_left _ (by omega)
     rw [Nat.pow_two]; omega
   rw [cs17_congr (g := fun i => if i = m then w (i + 1) else 0) fun i _ => by
-    beta_reduce
+    try dsimp only
     by_cases h : i = m
     · rw [if_pos h, if_pos (by rw [h])]
     · rw [if_neg h, if_neg (fun h' => h (by

@@ -230,7 +230,7 @@ theorem dsum41 (n r s : Nat) (a b : Int) :
   generalize b * b = B at *
   rw [cs41_congr (g := fun d => if d = A.toNat then
       (if A + B = (n : Int) ∧ md164 a = r ∧ md164 b = s then a else 0) else 0) fun d hd => by
-    beta_reduce
+    try dsimp only
     by_cases hdA : d = A.toNat
     · rw [if_pos hdA]
       by_cases hc : A + B = (n : Int) ∧ md164 a = r ∧ md164 b = s
@@ -252,11 +252,11 @@ theorem rsum41 (U : Nat → Nat → Int) (n : Nat) (a b : Int) :
   by_cases hn : a * a + b * b = (n : Int)
   · rw [if_pos hn]
     rw [cs41_congr (g := fun r => if r = md164 a then U r (md164 b) * a else 0) fun r _ => by
-      beta_reduce
+      try dsimp only
       by_cases hr : r = md164 a
       · rw [if_pos hr]
         rw [cs41_congr (g := fun s => if s = md164 b then U r s * a else 0) fun s _ => by
-          beta_reduce
+          try dsimp only
           by_cases hs : s = md164 b
           · rw [if_pos hs, if_pos ⟨hn, hr.symm, hs.symm⟩]
           · rw [if_neg hs, if_neg (fun h => hs h.2.2.symm), Int.mul_zero]]

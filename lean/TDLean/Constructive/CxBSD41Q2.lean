@@ -205,7 +205,7 @@ theorem pick2_41 (v m n : Int) (K : Nat) (hpar : (m + n) % 2 = 0)
     by_cases ha : a = (m + n) / 2
     · rw [if_pos ha]
       rw [zbx41_congr (g := fun b => if b = a - m then v else 0) fun b _ _ => by
-        beta_reduce
+        try dsimp only
         by_cases hb : b = a - m
         · rw [if_pos hb, if_pos ⟨by omega, by omega⟩]
         · rw [if_neg hb, if_neg (fun h => hb (by omega))]]
@@ -251,11 +251,11 @@ theorem rotC41 (k : Nat) (a b : Int) :
   by_cases hin : (-((2 * k : Nat) : Int) ≤ a - b ∧ a - b ≤ ((2 * k : Nat) : Int)) ∧
       (-((2 * k : Nat) : Int) ≤ a + b ∧ a + b ≤ ((2 * k : Nat) : Int))
   · rw [zbx41_congr (g := fun m => if m = a - b then Xq41 k m (a + b) else 0) fun m _ _ => by
-      beta_reduce
+      try dsimp only
       by_cases hm : m = a - b
       · rw [if_pos hm]
         rw [zbx41_congr (g := fun n => if n = a + b then Xq41 k m n else 0) fun n _ _ => by
-          beta_reduce
+          try dsimp only
           by_cases hn : n = a + b
           · rw [if_pos hn, if_pos ⟨hm.symm, hn.symm⟩]
           · rw [if_neg hn, if_neg (fun h => hn h.2.symm)]]
