@@ -96,7 +96,7 @@ theorem Seps_le {m : Nat} {ε : Q} (hε0 : Q.Le 0 ε) (hε : Q.Le (ε + ε) (inv
     have : (0 : Int) ≤ (m : Int) := Int.natCast_nonneg _
     have h := Int.mul_le_mul_of_nonneg_right (show 3 * (m : Int) + 4 ≤ 4 * ((m : Int) + 1) by omega)
       (show (0 : Int) ≤ (m : Int) + 1 by omega)
-    have e1 : 1 * (3 * (m : Int) + 4) * (1 * ((m : Int) + 1)) = (3 * (m : Int) + 4) * ((m : Int) + 1) := by iring
+    have e1 : 1 * (3 * (m : Int) + 1 + 1 + 1 + 1) * (1 * ((m : Int) + 1)) = (3 * (m : Int) + 4) * ((m : Int) + 1) := by iring
     have e2 : 4 * (((m : Int) + 1) * ((m : Int) + 1) * 1) = 4 * ((m : Int) + 1) * ((m : Int) + 1) := by iring
     rw [e1, e2]; exact h
   have hP0 : R.Le (R.ofQ 0) (KS0 * KS0 * R.exp (R.ofQ (mq 71))) := R.mul_nonneg (R.mul_nonneg hKS0 hKS0) hexp0

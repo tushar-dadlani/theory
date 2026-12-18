@@ -17,11 +17,17 @@ import TDLean.Constructive.CxZFHPS
 
 namespace TDLean.Constructive
 
+
+
 open Q
 
 set_option linter.unusedSimpArgs false
 
 namespace Cx
+
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qeqN" : tactic =>
+  `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; iring))
 
 /-- **The Taylor disc lies in the strip piece** `Re ≥ σ + 1/(2m+2)`. -/
 theorem db_regQ {σ : Q} {m : Nat} {σc y0 : Q} (hσ1 : Q.Le (σ + invSucc m) σc) (hσ2 : Q.Le (σc + invSucc (2 * m + 1)) 3) {w : Cx}
@@ -74,7 +80,7 @@ theorem zfh_local {σ : Q} (hz : ZeroFreeHalfPlane (R.ofQ σ)) (hσ : Q.Le (invS
     (R.le_of_eqv (norm_respects (Gz_eq hj h0 h3 hy (db_regQ hσ1 hσ2 (sq_db hs1 hs2)) hs hS)))⟩
 
 theorem sig_endQ (σ : Q) (m : Nat) : Q.Eqv ((σ + invSucc m) + mq (2560 * m + 1280) * invSucc (rgH m)) (σ + 2) := by
-  unfold rgH; qeq
+  unfold rgH; qeqN
 
 /-- **Pointwise ⇒ uniform zero-free half-plane at every `σ ∈ [½, 1)`.** -/
 theorem zfhp_zfhpU {σ : Q} (hz : ZeroFreeHalfPlane (R.ofQ σ)) (hσ : Q.Le (invSucc 1) σ) (hσ1 : Q.Lt σ 1) :

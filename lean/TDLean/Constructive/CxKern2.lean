@@ -176,7 +176,7 @@ theorem pair_id (θ : R) {Rb : Nat} (hθ : R.Le (R.abs θ) (R.ofQ (mq Rb))) (t :
   -- (ii) extend `[−(U+1), U+1]` to `[−S, S]`
   have hB0 : R.Le (R.ofQ 0) (R.ofQ (mq 2) * (bline A C0 * R.exp (-(R.ofQ (invSucc 3) * R.ofQ (mq (U + 1)))))) :=
     R.mul_nonneg (R.ofQ_le (ofInt_nonneg 2)) (R.mul_nonneg hbl0 (R.exp_nonneg _))
-  have ext := intI_ext_close hsh hshe (U := U + 1) (D := D) (by omega) hD1 (le_refl S) hB0 fun y h1 h2 => by
+  have ext := intI_ext_close hsh hshe (U := U + 1) (D := D) (by omega) hD1 (Nat.le_refl S) hB0 fun y h1 h2 => by
     have hyA : R.Le (R.abs y) (R.ofQ (mq A')) := R.le_trans h2 (R.ofQ_le (by unfold Q.Le mq ofInt; push_cast; omega))
     have hHy : Eqv (Hline A hy0 hcos yq θ (y + θ)) (HT A hy0 hcos ⟨y, R.ofQ yq⟩) :=
       HT_resp A hy0 hcos ⟨RE.eqv [y, θ] (e1 := .add (.add (.var 0) (.var 1)) (.neg (.var 1))) (e2 := .var 0) fun _ => by
@@ -189,7 +189,7 @@ theorem pair_id (θ : R) {Rb : Nat} (hθ : R.Le (R.abs θ) (R.ofQ (mq Rb))) (t :
   -- (iii) the real shift
   have hBe0 : R.Le (R.ofQ 0) (R.ofQ (mq 2) * (bline A C0 * R.exp (-(R.ofQ (invSucc 3) * R.ofQ (mq (U + 1 + D - (Rb + 1) - Rb)))))) :=
     R.mul_nonneg (R.ofQ_le (ofInt_nonneg 2)) (R.mul_nonneg hbl0 (R.exp_nonneg _))
-  have shf := intI_shiftR_close hfM hfe θ hθ (S := S) (show Rb + 1 < S by omega) (le_refl _) hBe0 fun u h1 h2 => by
+  have shf := intI_shiftR_close hfM hfe θ hθ (S := S) (show Rb + 1 < S by omega) (Nat.le_refl _) hBe0 fun u h1 h2 => by
     have hux : R.Le (R.abs (u + -θ)) (R.ofQ (mq A')) := R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add h2
       (R.le_of_eqv_of_le (R.abs_neg_eqv θ) hθ)) (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le (by
         unfold Q.Le mq ofInt; simp only [add_num, add_den]; push_cast; omega))))

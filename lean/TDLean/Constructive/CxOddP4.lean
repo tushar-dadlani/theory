@@ -142,7 +142,7 @@ theorem poissonOdd (a : Q) (ha0 : Q.Lt 0 a) (ha1 : Q.Lt a 1) :
         simp only [RE.ev]; unfold oddC; generalize cxM (gA p' q) = c1
         generalize grK (4 * (p' + 1)) q = g1; generalize kCo p' q = k1
         unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul,
-          Int.natCast_add]; push_cast; iring
+          Int.natCast_add]; iring
   have key : R.Le (R.ofQ hq * norm ((DA + DB) + -(gA p' q * T))) (R.ofQ hq * (R.ofQ hq * R.ofQ (mq (oddC p' q)))) :=
     R.le_trans (R.le_of_eqv (R.eqv_symm hN)) (R.le_trans hD (R.le_of_eqv hB))
   have key2 := R.mul_le_mul_ofQ (q := mq (a.den + k + 1)) (ofInt_nonneg _) key

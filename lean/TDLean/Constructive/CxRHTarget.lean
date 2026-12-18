@@ -113,8 +113,8 @@ def rhTest (n k : Nat) : Bool := rhTestMS n n k
 
 theorem tgt_qa (L k : Nat) : Q.Le (mq L * invSucc (8 * (L + 1) * k + 8 * L + 7)) (invSucc (8 * k + 7)) := by
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-  have e1 : (L : Int) * 1 * ((8 : Int) * (k : Int) + 7 + 1) = 8 * ((L : Int) * (k : Int)) + 8 * (L : Int) := by iring
-  have e2 : (1 : Int) * (1 * (8 * ((L : Int) + 1) * (k : Int) + 8 * (L : Int) + 7 + 1)) =
+  have e1 : (L : Int) * 1 * ((8 : Int) * (k : Int) + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1) = 8 * ((L : Int) * (k : Int)) + 8 * (L : Int) := by iring
+  have e2 : (1 : Int) * (1 * (8 * ((L : Int) + 1) * (k : Int) + 8 * (L : Int) + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1)) =
       8 * ((L : Int) * (k : Int)) + 8 * (k : Int) + 8 * (L : Int) + 8 := by iring
   rw [e1, e2]; omega
 

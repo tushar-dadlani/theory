@@ -25,6 +25,11 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qeqN" : tactic =>
+  `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; iring))
+
+
 /-! ## The right half -/
 
 /-- **`‖(s−1)ζ(s)‖ ≥ 1/12` on `Re s ≥ 2`.** -/
@@ -47,11 +52,11 @@ theorem right_low {j S' : Nat} {s : Cx} (hs : ZStrip j s) (hS : R.Le (norm s) (R
 /-- The grid: spacing `g = 1/(1280(m+1))`, `σ₀ = 1/2 + 1/(m+1)`. -/
 abbrev rgH (m : Nat) : Nat := 1280 * m + 1279
 
-theorem two_g (m : Nat) : Q.Eqv (invSucc (rgH m) + invSucc (rgH m)) (lh m) := by unfold lh q15; qeq
+theorem two_g (m : Nat) : Q.Eqv (invSucc (rgH m) + invSucc (rgH m)) (lh m) := by unfold lh q15; qeqN
 
-theorem sig_end (m : Nat) : Q.Eqv ((invSucc 1 + invSucc m) + mq (2560 * m + 1280) * invSucc (rgH m)) rq52 := by unfold rq52; qeq
+theorem sig_end (m : Nat) : Q.Eqv ((invSucc 1 + invSucc m) + mq (2560 * m + 1280) * invSucc (rgH m)) rq52 := by unfold rq52; qeqN
 
-theorem t_end (m S : Nat) : Q.Eqv (-(mq S) + mq (2560 * S * (m + 1)) * invSucc (rgH m)) (mq S) := by qeq
+theorem t_end (m S : Nat) : Q.Eqv (-(mq S) + mq (2560 * S * (m + 1)) * invSucc (rgH m)) (mq S) := by qeqN
 
 theorem P_mono {P : Cx → Prop} (k k' : Nat) (hk : k ≤ k')
     (h : ∀ s, P s → ∀ (j' S' : Nat) (hs : ZStrip j' s) (hS : R.Le (norm s) (R.ofQ (mq S'))), R.Le (R.ofQ (invSucc k)) (norm (zeta1 j' S' s hs hS))) :
