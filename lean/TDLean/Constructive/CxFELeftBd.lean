@@ -206,7 +206,7 @@ theorem E_left_core {jf Sf kf Sh BQ BA : Nat} {z : Cx} (hzE : Ew Sx jg Sg Ss ks 
         (.const (mq BQ))) (.mul (.const (mq BA)) (.const (mq BA)))) (.mul (.const (mq (2 * (15 + 1) + 3)))
         (.const (mq (2 * (15 + 1) + 3))))) (.mul (.const (mq GB)) (.const (mq GB)))))
         (e2 := .const (mq (BQ * BQ * (BA * BA) * (35 * 35) * (GB * GB) * ((K0 + 1) * (K0 + 1))))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
+          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; iring
   have h3 := R.le_trans (norm_sq_le_two E) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg 2)) h2)
     (R.le_of_eqv (lq_mul_eqv _ _)))
   have hGB' : GamB 1 2 = GB := hGB

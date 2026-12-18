@@ -188,7 +188,7 @@ def qb_m : QBw (fun S => bqm (fF z S) z S) :=
       generalize bpa = A
       generalize eB (9 + 1) = e
       generalize E1 = E
-      exact Nat.le_of_eq (by iring)
+      exact Nat.le_of_eq (by as_aux_lemma => iring)
 
 def qb_L0 : QBw (fun S => bqL0 (fF z S) z S) :=
   ((qb_m z).add (QBw.ofL (lb_L1 z))).mono fun S => Nat.le_refl _
