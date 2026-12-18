@@ -48,7 +48,10 @@ theorem jg_sq4 : ∀ j, j * j ≤ 4 ^ j
   | 1 => by decide
   | j + 2 => by
     have ih := jg_sq4 (j + 1)
-    have e : (j + 2) * (j + 2) ≤ 4 * ((j + 1) * (j + 1)) := by iring_nf; omega
+    have e : (j + 2) * (j + 2) ≤ 4 * ((j + 1) * (j + 1)) := by
+      have e1 : (j + 2) * (j + 2) = j * j + 4 * j + 4 := by iring
+      have e2 : 4 * ((j + 1) * (j + 1)) = 4 * (j * j) + 8 * j + 4 := by iring
+      omega
     calc (j + 2) * (j + 2) ≤ 4 * ((j + 1) * (j + 1)) := e
       _ ≤ 4 * 4 ^ (j + 1) := Nat.mul_le_mul_left 4 ih
       _ = 4 ^ (j + 2) := by rw [Nat.pow_succ 4 (j + 1)]; iring

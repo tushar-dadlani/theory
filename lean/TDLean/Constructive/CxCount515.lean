@@ -179,8 +179,8 @@ theorem ball27 {x : R} (h1 : R.Le (R.ofQ r515.x1) x) (h2 : R.Le x (R.ofQ r515.x2
 
 theorem two_invSucc_lt (w : Nat) : Q.Lt (invSucc (4 * w + 4) + invSucc (4 * w + 4)) (invSucc (2 * w + 1)) := by
   unfold Q.Lt invSucc; simp only [add_num, add_den]; push_cast
-  have e1 : (1 * (4 * (w : Int) + 4 + 1) + 1 * (4 * w + 4 + 1)) * (2 * w + 1 + 1) = (4 * w + 4 + 1) * (4 * w + 4) := by iring
-  have e2 : (1 : Int) * ((4 * w + 4 + 1) * (4 * w + 4 + 1)) = (4 * w + 4 + 1) * (4 * w + 4 + 1) := by iring
+  have e1 : (1 * (4 * (w : Int) + 1 + 1 + 1 + 1 + 1) + 1 * (4 * w + 1 + 1 + 1 + 1 + 1)) * (2 * w + 1 + 1) = (4 * w + 4 + 1) * (4 * w + 4) := by iring
+  have e2 : (1 : Int) * ((4 * w + 1 + 1 + 1 + 1 + 1) * (4 * w + 1 + 1 + 1 + 1 + 1)) = (4 * w + 4 + 1) * (4 * w + 4 + 1) := by iring
   rw [e1, e2]
   exact Int.mul_lt_mul_of_pos_left (by omega) (by omega)
 
