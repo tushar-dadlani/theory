@@ -214,7 +214,7 @@ theorem li_piece_far {v0 : Q} (hv0 : Q.Le 0 v0) (hv1 : Q.Le v0 (invSucc 1)) (k i
       (e2 := .mul (.const (mq 8 * (mq (fact k) * liPq (invSucc 3) k) * liU45)) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; generalize mq (fact k) * liPq (invSucc 3) k = F; generalize liU45 = U
         unfold Q.Eqv Q.abs mq ofInt; simp only [add_num, add_den, mul_num, mul_den, show (1 - 0 : Q) = ⟨1, 1, by decide⟩ from rfl,
-          Int.natCast_mul]; iring
+          Int.natCast_mul, show Int.natAbs 1 = 1 from rfl]; iring
 
 /-- **The far tail**: `‖Σ_{n ≥ 3} ∫_n^{n+1} uᵏ G_v‖ ≤ 16·k!·4⁻ᵏ·e^{−45}`. -/
 theorem li_mom_far {v0 : Q} (hv0 : Q.Le 0 v0) (hv1 : Q.Le v0 (invSucc 1)) (k : Nat) :

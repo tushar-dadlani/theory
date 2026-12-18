@@ -17,6 +17,9 @@ open Q
 
 set_option linter.unusedSimpArgs false
 
+/-- `qeqA` without `push_cast` (core `push_cast` loops here). -/
+local macro "qeqAN" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring))
+
 namespace Cx
 
 /-- `(1 + x)e^{−x} ≤ 1` for `x ≥ 0`. -/
@@ -127,7 +130,7 @@ theorem R0_step_le {W E N P Nn S : Nat} (hW : 1 ≤ W) (hP : 1 ≤ P) (hS : 1 �
     (e2 := .add (.add (.mul (.var 0) (.var 2)) (.mul (.var 0) (.var 2))) (.mul (.var 1) (.var 2))) fun _ => by simp only [RE.ev]; qeqA))
     (R.le_trans (R.add_le_add (R.add_le_add t1 t1) t3) (R.le_of_eqv ?_))
   exact RE.eqv [R.exp (R.ofQ (invSucc 3))] (e1 := .add (.add (.mul (.const (mq 204)) (.var 0)) (.mul (.const (mq 204)) (.var 0))) (.const 1))
-    (e2 := .add (.mul (.const (mq 408)) (.var 0)) (.const 1)) fun _ => by simp only [RE.ev]; qeqA
+    (e2 := .add (.mul (.const (mq 408)) (.var 0)) (.const 1)) fun _ => by simp only [RE.ev]; qeqAN
 
 theorem epsRS_nonneg (S Kq : Nat) : R.Le (R.ofQ 0) (epsRS S Kq) :=
   R.add_nonneg' (R.ofQ_le (Q.mul_nonneg (invSucc_nonneg _) (abs_nonneg _))) (R.ofQ_le (Q.mul_nonneg (invSucc_nonneg _) (abs_nonneg _)))

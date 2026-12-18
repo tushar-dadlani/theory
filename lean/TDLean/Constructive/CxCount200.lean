@@ -26,6 +26,15 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrprN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
+    show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; try iring))
+
+
 
 /-! ## The rectangle -/
 
@@ -317,13 +326,13 @@ theorem count_200 : Eqv (xiCount r200_bd c200) (c2pi * ofR (R.ofQ (ofInt 158))) 
       (R.ofQ (mq 4) * B + R.ofQ (mq 4) * A + -(R.ofQ (mq 312) * R.pi)) := by
     refine R.eqv_trans (RE.eqv [R.pi, R.ofQ (ofInt n)] (e1 := .add (.add (.mul (.const 0) (.const 0)) (.mul (.mul (.const 2) (.var 0)) (.var 1)))
       (.neg (.add (.mul (.const 0) (.const 0)) (.mul (.mul (.const 2) (.var 0)) (.const (ofInt 158))))))
-      (e2 := .add (.mul (.const 2) (.mul (.var 1) (.var 0))) (.neg (.mul (.const (mq 316)) (.var 0)))) fun v => by qrpr) ?_
+      (e2 := .add (.mul (.const 2) (.mul (.var 1) (.var 0))) (.neg (.mul (.const (mq 316)) (.var 0)))) fun v => by qrprN) ?_
     refine R.eqv_trans (R.add_respects (R.mul_respects (R.eqv_refl _) (R.eqv_trans hE (R.add_respects (R.eqv_refl _) ePi)))
       (R.neg_respects (R.mul_respects (R.eqv_refl _) ePi))) ?_
     refine R.eqv_trans (RE.eqv [H, B, A] (e1 := .add (.mul (.const 2) (.add (.mul (.const 2) (.add (.add (.var 0) (.var 1)) (.var 2)))
       (.add (.var 0) (.var 0)))) (.neg (.mul (.const (mq 316)) (.add (.var 0) (.var 0)))))
       (e2 := .add (.add (.mul (.const (mq 4)) (.var 1)) (.mul (.const (mq 4)) (.var 2)))
-        (.neg (.mul (.const (mq 312)) (.add (.var 0) (.var 0))))) fun v => by qrpr) ?_
+        (.neg (.mul (.const (mq 312)) (.add (.var 0) (.var 0))))) fun v => by qrprN) ?_
     exact R.add_respects (R.eqv_refl _) (R.neg_respects (R.mul_respects (R.eqv_refl _) (R.eqv_symm ePi)))
   have hRe : R.Eqv ((c2pi * ofR (R.ofQ (ofInt n)) + -(c2pi * ofR (R.ofQ (ofInt 158)))).re) (R.ofQ 0) :=
     RE.eqv [R.pi, R.ofQ (ofInt n)] (e1 := .add (.add (.mul (.const 0) (.var 1)) (.neg (.mul (.mul (.const 2) (.var 0)) (.const 0))))
@@ -340,7 +349,7 @@ theorem count_200 : Eqv (xiCount r200_bd c200) (c2pi * ofR (R.ofQ (ofInt 158))) 
   have hlo : R.Le (-(R.ofQ (mq 4) * B + R.ofQ (mq 4) * A + -(R.ofQ (mq 312) * R.pi))) (R.ofQ 1) := by
     refine R.le_trans (R.le_of_eqv (RE.eqv [B, A, R.pi] (e1 := .neg (.add (.add (.mul (.const (mq 4)) (.var 0)) (.mul (.const (mq 4)) (.var 1)))
       (.neg (.mul (.const (mq 312)) (.var 2))))) (e2 := .add (.add (.mul (.const (mq 312)) (.var 2)) (.neg (.mul (.const (mq 4)) (.var 0))))
-      (.neg (.mul (.const (mq 4)) (.var 1)))) fun v => by qrpr)) ?_
+      (.neg (.mul (.const (mq 4)) (.var 1)))) fun v => by qrprN)) ?_
     refine R.le_trans (R.add_le_add (R.add_le_add (R.mul_le_mul_ofQ (by decide) hπ2) (R.neg_le_neg
       (R.mul_le_mul_ofQ (by decide) hB.1))) (R.neg_le_neg (R.mul_le_mul_ofQ (by decide) hA.1))) ?_
     refine R.le_of_eqv_of_le (RE.eqv [] (e1 := .add (.add (.mul (.const (mq 312)) (.const (qpiU2 + qpiU2)))

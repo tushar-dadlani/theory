@@ -29,6 +29,15 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrpN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
+    show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; try iring))
+
+
 /-! ## The constants as parameters -/
 
 /-- The rate of the zero-free half-plane at the box `(m₀, 7)`: what `zeta_cover` takes from `hz m₀ 7`. -/
@@ -283,7 +292,7 @@ theorem zeta_eps_upperP {σ0 : Q} (hz : ZeroFreeHalfPlaneU (R.ofQ σ0)) {m0 j m 
   rw [Nat.pow_add]
   exact RE.eqv [normSq (zeta1 j' S' s hs' hS')]
     (e1 := .mul (.const (mq 1440)) (.mul (.var 0) (.const (mq (2 ^ (Nat.log2 (T + 7) / (n + 1)) * 2 ^ Z)))))
-    (e2 := .mul (.const (mq (1440 * 2 ^ Z * 2 ^ (Nat.log2 (T + 7) / (n + 1))))) (.var 0)) fun v => by qrp
+    (e2 := .mul (.const (mq (1440 * 2 ^ Z * 2 ^ (Nat.log2 (T + 7) / (n + 1))))) (.var 0)) fun v => by qrpN
 
 theorem zeta_epsP {σ0 : Q} (hz : ZeroFreeHalfPlaneU (R.ofQ σ0)) {m0 j m : Nat}
     (hj : Q.Le (invSucc j) (σ0 + invSucc m0)) (h0 : Q.Le 0 (σ0 + invSucc m0)) (h1 : Q.Le (σ0 + invSucc m0) 1)

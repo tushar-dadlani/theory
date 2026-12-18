@@ -240,7 +240,7 @@ theorem intR_core {c M : Nat} {p a b : Q} {ω : Nat → Nat} (hU : R.UCOn (lnR c
     (ha : Q.Le (Q.abs a) (mq M)) (hb : Q.Le (Q.abs b) (mq M))
     (hap : Q.Le (invSucc c) (a + -p)) (hbp : Q.Le (b + -p) 1) :
     R.Le (R.ofQ (-1)) (R.integral hU ha hb) := by
-  obtain ⟨ωF, hF⟩ := lnR_derivIQ c 1 (le_refl 1) hap (Q.le_trans hbp (by decide))
+  obtain ⟨ωF, hF⟩ := lnR_derivIQ c 1 (Nat.le_refl 1) hap (Q.le_trans hbp (by decide))
   have eI := R.integral_eq_of_derivI hU hab hF (FlnR_respects c p) ha hb
   have hya : R.Le (R.ofQ (invSucc c)) (R.ofQ a + -R.ofQ p) := R.le_of_le_of_eqv (R.ofQ_le hap) (R.eqv_symm (qsubR a p))
   have hyb : R.Le (R.ofQ (invSucc c)) (R.ofQ b + -R.ofQ p) :=
@@ -257,7 +257,7 @@ theorem intL_core {c M : Nat} {p a b : Q} {ω : Nat → Nat} (hU : R.UCOn (lnL c
     (ha : Q.Le (Q.abs a) (mq M)) (hb : Q.Le (Q.abs b) (mq M))
     (hbp : Q.Le (invSucc c) (p + -b)) (hap : Q.Le (p + -a) 1) :
     R.Le (R.ofQ (-1)) (R.integral hU ha hb) := by
-  obtain ⟨ωF, hF⟩ := lnL_derivIQ c 1 (le_refl 1) hbp (Q.le_trans hap (by decide))
+  obtain ⟨ωF, hF⟩ := lnL_derivIQ c 1 (Nat.le_refl 1) hbp (Q.le_trans hap (by decide))
   have eI := R.integral_eq_of_derivI hU hab hF (FlnL_respects c p) ha hb
   have hzb : R.Le (R.ofQ (invSucc c)) (R.ofQ p + -R.ofQ b) := R.le_of_le_of_eqv (R.ofQ_le hbp) (R.eqv_symm (qsubR p b))
   have hza : R.Le (R.ofQ (invSucc c)) (R.ofQ p + -R.ofQ a) :=
