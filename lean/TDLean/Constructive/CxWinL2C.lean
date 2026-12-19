@@ -121,7 +121,7 @@ theorem wlq_ident (H : QsL) {c : Nat} (hl : ∀ z, qyR.In z → R.Le (R.ofQ (inv
       (.mul (.const (mq 2)) (.const (mq 10 * (mq (13 * B) * q)))))
     (e2 := .mul (.const (mq (4 * (jd + 1) * (a + b) + 2 * a + 256 * k + 260 * B))) (.const q)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul,
-        Int.natCast_add]; push_cast; iring
+        Int.natCast_add]; iring
 
 theorem wlE_resp (H : QsL) (j : Nat) {s s' : Cx} (e : Eqv s s') (hs : tweDom H.δ j s) (hs' : tweDom H.δ j s') :
     Eqv (wlE H j s hs) (wlE H j s' hs') :=
