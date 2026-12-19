@@ -10,7 +10,7 @@ by `theorem <Name>.of_<child>`. Every closed node carries a `#guard_msgs` axiom 
 | Goal | File | Headline | Status |
 |---|---|---|---|
 | Constructive PNT with explicit error | `Goals/PNT.lean` | `\|π(N) − Li(N)\| ≤ C·N·log²N / 2^s` for `(A+1)s² ≤ log₂ N` | **closed** (`Statement.proof`, axioms `[propext, Quot.sound]`, Mathlib-free closure of 518 modules); constants explicit but astronomically large |
-| Dirichlet's theorem with a count | `Goals/Dirichlet.lean` | `Σ_{p ≤ N, p ≡ a (q)} log p/p ≥ log N/q − C` for `gcd(a,q) = 1` | **open**; pilot `Statement4` (q = 4, via `L(1,χ₄) ≥ 2/3`); next to state: `MertensFirst`, `CharGroup q`, `LOneApart q`, `MertensChi` |
+| Dirichlet's theorem with a count | `Goals/Dirichlet.lean` | `Σ_{p ≤ N, p ≡ a (q)} log p/p ≥ log N/q − C` for `gcd(a,q) = 1` | **open**; `MertensFirst` **closed** (`Cx.mertens1`: `\|Σ_{p≤N} log p/p − log N\| ≤ 4`, `[propext, Quot.sound]`); pilot `Statement4` (q = 4, via `L(1,χ₄) ≥ 2/3`); next to state: `CharGroup q`, `LOneApart q`, `MertensChi` |
 
 Choosing a goal: a known theorem with a precise statement (so progress is measurable), not an open
 conjecture; open problems are stated, not targeted, in `Constructive/CxOpen.lean`.

@@ -6292,3 +6292,4 @@ import TDLean.Core.CompileRec
 import TDLean.Constructive.CxQPoly
 import TDLean.Goals.PNT
 import TDLean.Goals.Dirichlet
+import TDLean.Constructive.CxMertens1
