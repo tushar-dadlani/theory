@@ -28,6 +28,7 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+
 /-! ## Horner lists -/
 
 /-- The Horner expression of a list, as an `RE`. -/
@@ -42,6 +43,14 @@ macro "jfqr" : tactic =>
     show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl,
     show (2 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl,
     show (8 : Q).num = 8 from rfl, show (8 : Q).den = 1 from rfl]; (try push_cast); (try iring)))
+
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "jfqrN" : tactic =>
+  `(tactic| (simp only [RE.ev, TDLean.Constructive.Cx.jfRE]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
+    mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl,
+    show (2 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl,
+    show (8 : Q).num = 8 from rfl, show (8 : Q).den = 1 from rfl]; (try iring)))
 
 theorem jf_and {a b : Bool} (h : (a && b) = true) : a = true ∧ b = true := by
   cases a <;> cases b
@@ -535,7 +544,7 @@ theorem jf_polyA_eqv (X : R) :
         (jfRE jfB0 (.var 0))) (jfRE jfB2 (.var 0)))))
       (.mul (.mul (.const jfEps) (.const jfEps)) (.mul (.mul (.const jfRho) (.const jfRho)) (.const 2))))
       (jfRE jfSA (.add (.var 0) (.neg (.const 8)))))
-    fun v => by simp only [jfL0, jfL1, jfL2, jfB0, jfB1, jfB2, jfSA]; jfqr
+    fun v => by simp only [jfL0, jfL1, jfL2, jfB0, jfB1, jfB2, jfSA]; jfqrN
 
 theorem jf_polyB_eqv (X : R) :
     R.Eqv (jePv jfL0 X * jePv jfL1 X + (jePv jfL1 X * jePv jfL1 X + -(jePv jfL0 X * jePv jfL2 X)))
@@ -549,7 +558,7 @@ theorem jf_polyB_eqv (X : R) :
         (.add (.add (.add (jfRE jfB1 (.var 0)) (jfRE jfB1 (.var 0))) (jfRE jfB0 (.var 0))) (jfRE jfB2 (.var 0))))))
       (.mul (.mul (.const jfEps) (.const jfEps)) (.mul (.mul (.const jfRho) (.const jfRho)) (.const 3))))
       (jfRE jfSB (.add (.var 0) (.neg (.const 8)))))
-    fun v => by simp only [jfL0, jfL1, jfL2, jfB0, jfB1, jfB2, jfSB]; jfqr
+    fun v => by simp only [jfL0, jfL1, jfL2, jfB0, jfB1, jfB2, jfSB]; jfqrN
 
 /-- **`ε C_A + ε² C_A′ ≤ p₁² − p₀p₂`** for `X ≥ 8`. -/
 theorem jf_polyA {X : R} (hX : R.Le (R.ofQ 8) X) :

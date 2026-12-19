@@ -24,6 +24,11 @@ open Q
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qeqN" : tactic =>
+  `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; iring))
+
+
 /-- The start: `‖ξ(½)‖ ≥ ½`. -/
 theorem zc_start : R.Le (R.ofQ (invSucc 1)) (norm (Xi (ctr (invSucc 1) 0))) := by
   have e : R.Eqv (norm hf) (R.ofQ (Q.abs (invSucc 1) + Q.abs 0)) :=
@@ -34,7 +39,7 @@ theorem zc_start : R.Le (R.ofQ (invSucc 1)) (norm (Xi (ctr (invSucc 1) 0))) := b
 
 theorem zc_init {x : Q} {A : Nat} (h : Q.Le x (mq A)) : Q.Le x (mq (46 * A + 1) * (zh0 + -ze0) + zh0) := by
   refine Q.le_trans h ?_
-  unfold zh0 ze0 mq ofInt invSucc Q.Le; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; omega
+  unfold zh0 ze0 mq ofInt invSucc Q.Le; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; omega
 
 theorem zc_ub {M a σ : Q} (hM : Q.Le 0 M) {x : R} (h : R.Le x (R.ofQ a)) :
     R.Le (R.ofQ M * (x + -R.ofQ σ)) (R.ofQ (M * (a + -σ))) :=
@@ -70,10 +75,10 @@ theorem zc_inner {w : Cx} {σ y0 : Q} {m' : Nat}
       (R.le_trans (R.le_of_eqv (R.neg_respects er)) (R.le_trans (zc_lb hM (seq_lo' w.re (160 * m' + 159))) (R.ofQ_le ?_))),
     R.abs_le_of_both (R.le_trans (R.le_of_eqv ei) (R.le_trans (zc_ub hM (seq_hi' w.im (160 * m' + 159))) (R.ofQ_le ?_)))
       (R.le_trans (R.le_of_eqv (R.neg_respects ei)) (R.le_trans (zc_lb hM (seq_lo' w.im (160 * m' + 159))) (R.ofQ_le ?_)))⟩
-  · exact zc_cert (X := zh0 + -zcD m' (w.re.seq (160 * m' + 159)) σ) (by unfold q15 zcD zh0; qeq) (zc_nn bx.2)
-  · exact zc_cert (X := zcD m' (w.re.seq (160 * m' + 159)) σ + -(-zh0)) (by unfold q15 zcD zh0; qeq) (zc_nn bx.1)
-  · exact zc_cert (X := zh0 + -zcD m' (w.im.seq (160 * m' + 159)) y0) (by unfold q15 zcD zh0; qeq) (zc_nn by'.2)
-  · exact zc_cert (X := zcD m' (w.im.seq (160 * m' + 159)) y0 + -(-zh0)) (by unfold q15 zcD zh0; qeq) (zc_nn by'.1)
+  · exact zc_cert (X := zh0 + -zcD m' (w.re.seq (160 * m' + 159)) σ) (by unfold q15 zcD zh0; qeqN) (zc_nn bx.2)
+  · exact zc_cert (X := zcD m' (w.re.seq (160 * m' + 159)) σ + -(-zh0)) (by unfold q15 zcD zh0; qeqN) (zc_nn bx.1)
+  · exact zc_cert (X := zh0 + -zcD m' (w.im.seq (160 * m' + 159)) y0) (by unfold q15 zcD zh0; qeqN) (zc_nn by'.2)
+  · exact zc_cert (X := zcD m' (w.im.seq (160 * m' + 159)) y0 + -(-zh0)) (by unfold q15 zcD zh0; qeqN) (zc_nn by'.1)
 
 /-- `c + r·v` gives back `w` (`r·(16m'+16) = 1`). -/
 theorem zc_back (w : Cx) (σ y0 : Q) (m' : Nat) :
@@ -134,7 +139,7 @@ theorem zcert_complete {q : Q} (h : ZCut q) : ∃ d, zcertChk q d = true := by
     have t := R.ofQ_le_reflect (R.le_trans hk (seq_hi' w.re (160 * k + 159)))
     have hdx := (qabs_lo hx).2
     exact zc_cert (X := (((w.re.seq (160 * k + 159)) + invSucc (160 * k + 159)) + -(q + invSucc k)) + (zh0 + -zcD k (w.re.seq (160 * k + 159)) σ) * invSucc (16 * k + 15) +
-      mq 287 * invSucc (320 * k + 319)) (by unfold q920 zcD zh0; qeq)
+      mq 287 * invSucc (320 * k + 319)) (by unfold q920 zcD zh0; qeqN)
       (Q.add_nonneg (Q.add_nonneg (zc_nn t) (Q.mul_nonneg (zc_nn hdx) (invSucc_nonneg _)))
         (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)))
   have key : xiCB (m' := k) hS (zc_center hgq) = true := by

@@ -163,7 +163,7 @@ theorem fk_ys (P : Nat) {x0 x1 : Int} {u : R} (hu0 : R.Le (R.ofQ (fkq P x0)) u) 
       RE.eqv [] (e1 := .const (fkq (P + P) (4 * (e.om.num * e.om.num)))) (e2 := .const (mq 4 * (e.om * e.om))) fun v => by
         show Q.Eqv (fkq (P + P) (4 * (e.om.num * e.om.num))) (mq 4 * (e.om * e.om))
         refine Q.eqv_trans ?_ (Q.eqv_symm (Q.mul_respects (Q.eqv_refl _) (Q.mul_respects (fk_den hom) (fk_den hom))))
-        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, fkq, Int.natCast_mul]; push_cast; iring
+        unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, fkq, Nat.pow_add, Int.pow_add, Int.natCast_mul, Int.natCast_pow]; iring
     have eC : R.Eqv (R.ofQ (fkq P e.c.num)) (R.ofQ e.c) := R.eqv_symm (fk_denR hc)
     have B1 := fk_cg (R.mul_respects e4 (R.eqv_refl _)) (R.mul_respects e4 (R.eqv_refl _)) (fk_cm (k := P + P) (4 * (e.om.num * e.om.num)) ht Pm)
     have B2 := fk_cm (k := P) e.c.num ht (fk_add ht B1 (fk_neg S))

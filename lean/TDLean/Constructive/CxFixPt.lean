@@ -36,7 +36,7 @@ def fkq (e : Nat) (m : Int) : Q := ⟨m, 2 ^ e, Nat.pow_pos (by decide)⟩
 macro "fkr" : tactic =>
   `(tactic| ((try simp only [RE.ev]); unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, fkq, cond,
     Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; (try push_cast); (try iring)))
+    show (1 : Q).den = 1 from rfl]; (try push_cast); (try simp only [Nat.pow_add, Int.pow_add, Int.natCast_mul, Int.natCast_pow]); (try iring)))
 
 theorem fk_pow_pos (e : Nat) : (0 : Int) < ((2 ^ e : Nat) : Int) := Int.ofNat_lt.2 (Nat.pow_pos (by decide))
 

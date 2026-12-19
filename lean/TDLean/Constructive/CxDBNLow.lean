@@ -37,6 +37,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "dbqN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; (try iring)))
+
+
 theorem dbl_piHalf_nn : R.Le (R.ofQ 0) R.piHalf :=
   R.le_trans (R.ofQ_le (by decide : Q.Le 0 qpiL)) piHalf_ge_cert
 
@@ -185,7 +193,7 @@ theorem dbl_gam {S T : Nat} {v : Cx} (hre : R.Le (R.ofQ (invSucc 3)) v.re) (hS :
     refine R.le_trans (R.le_of_eqv (normSq_respects e)) (R.le_trans (normSq_le_norm_sq _) (R.le_trans
       (rmul_le2 g g (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv ?_)))
     exact RE.eqv [] (e1 := .mul (.const (mq (GamB 3 1))) (.const (mq (GamB 3 1))))
-      (e2 := .const (mq (GamB 3 1 * GamB 3 1))) fun v => by dbq
+      (e2 := .const (mq (GamB 3 1 * GamB 3 1))) fun v => by dbqN
   have hC : R.Eqv (normSq (Gam (2 * 1 + 1) (S + 1) v hre hS1)) (normSq (Gam 3 S v hre hS)) :=
     normSq_respects (Gam_resp (eqv_refl _) _ _ _ _)
   refine R.le_trans (dbl_div_aux hl (R.mul_nonneg (R.ofQ_le (Q.mul_nonneg (invSucc_nonneg _) (invSucc_nonneg _)))
@@ -465,9 +473,9 @@ theorem dbl_LA_le (d U : Nat) : dbLA d U ≤ dbLK d * 3888 ^ U := by
   rw [h4, e2]
   have m := Nat.mul_le_mul_left (64 * P * (2 * 16) * (G * (L * 8) * (E * E)) * Z * 16 ^ U) h3
   calc 64 * P * (2 * (16 * 16 ^ U) * (G * (L * 8 * ((2 * U + 1) * 3 ^ (2 * (2 * U)))) * (E * E)) * Z)
-      = 64 * P * (2 * 16) * (G * (L * 8) * (E * E)) * Z * 16 ^ U * ((2 * U + 1) * 3 ^ (2 * (2 * U))) := by iring
+      = 64 * P * (2 * 16) * (G * (L * 8) * (E * E)) * Z * 16 ^ U * ((2 * U + 1) * 3 ^ (2 * (2 * U))) := by as_aux_lemma => iring
     _ ≤ 64 * P * (2 * 16) * (G * (L * 8) * (E * E)) * Z * 16 ^ U * 243 ^ U := m
-    _ = 64 * P * (2 * 16 * (G * (L * 8) * (E * E)) * Z) * (16 ^ U * 243 ^ U) := by iring
+    _ = 64 * P * (2 * 16 * (G * (L * 8) * (E * E)) * Z) * (16 ^ U * 243 ^ U) := by as_aux_lemma => iring
 
 /-- **The lower bound in clean form**: for `‖z‖ ≤ U` and `|Im z| ≥ 1 + 1/(d+1)`,
 `|H_0(z)|² ≥ 1/(K_d·3888^U)`. -/

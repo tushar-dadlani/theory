@@ -10,7 +10,7 @@ import TDLean.Constructive.CxDBNMom
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.Cx.dbm_fact_le' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.dbm_fact_le' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dbm_fact_le
 
@@ -34,7 +34,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dbmS_le
 
-/-- info: 'TDLean.Constructive.Cx.dbmC' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.dbmC' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.dbmC
 

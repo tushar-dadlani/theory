@@ -20,6 +20,7 @@
 -/
 import TDLean.Constructive.CxMeshQ3
 import TDLean.Core.Ring
+import TDLean.Constructive.CxQPoly
 
 namespace TDLean.Constructive
 
@@ -103,11 +104,7 @@ theorem mesh3_qf (c0 c1 c2 : R) : R.Eqv (qfC [[qM 0, qM 1, qM 2], [qM 1, qM 0, q
     (qfC mesh3S [c0, c1, c2] [c0, c1, c2] + R.ofQ m3e * innerC [c0, c1, c2] [c0, c1, c2]) :=
   RE.eqv [c0, c1, c2, qM 0, qM 1, qM 2] (e1 := (.add (.mul (.var 0) (.add (.mul (.var 0) (.var 3)) (.add (.mul (.var 1) (.var 4)) (.add (.mul (.var 2) (.var 5)) (.const 0))))) (.add (.mul (.var 1) (.add (.mul (.var 0) (.var 4)) (.add (.mul (.var 1) (.var 3)) (.add (.mul (.var 2) (.var 4)) (.const 0))))) (.add (.mul (.var 2) (.add (.mul (.var 0) (.var 5)) (.add (.mul (.var 1) (.var 4)) (.add (.mul (.var 2) (.var 3)) (.const 0))))) (.const 0)))))
     (e2 := .add (.add (.mul (.var 0) (.add (.mul (.var 0) (.add (.var 3) (.neg (.const m3e)))) (.add (.mul (.var 1) (.var 4)) (.add (.mul (.var 2) (.var 5)) (.const 0))))) (.add (.mul (.var 1) (.add (.mul (.var 0) (.var 4)) (.add (.mul (.var 1) (.add (.var 3) (.neg (.const m3e)))) (.add (.mul (.var 2) (.var 4)) (.const 0))))) (.add (.mul (.var 2) (.add (.mul (.var 0) (.var 5)) (.add (.mul (.var 1) (.var 4)) (.add (.mul (.var 2) (.add (.var 3) (.neg (.const m3e)))) (.const 0))))) (.const 0)))) (.mul (.const m3e) (.add (.mul (.var 0) (.var 0)) (.add (.mul (.var 1) (.var 1)) (.add (.mul (.var 2) (.var 2)) (.const 0))))))
-    fun v => by
-      simp only [RE.ev]; unfold Q.Eqv
-      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]
-      push_cast; iring
+    fun v => QP.qcheck_sound (by decide +kernel) v
 
 /-- **Rung `N = 3` at mesh 1**: `Σ_{i,j<3} c_i c_j qM |i − j| ≥ ε·Σ c_i²` (`ε = 1/10000`), unconditionally. -/
 theorem mesh_psd3 (c0 c1 c2 : R) : R.Le (R.ofQ m3e * innerC [c0, c1, c2] [c0, c1, c2]) (qfC (meshT 3) [c0, c1, c2] [c0, c1, c2]) := by
@@ -170,11 +167,7 @@ theorem mesh4_qf (c0 c1 c2 c3 : R) : R.Eqv (qfC [[qM 0, qM 1, qM 2, qM 3], [qM 1
     (qfC mesh4S [c0, c1, c2, c3] [c0, c1, c2, c3] + R.ofQ m4e * innerC [c0, c1, c2, c3] [c0, c1, c2, c3]) :=
   RE.eqv [c0, c1, c2, c3, qM 0, qM 1, qM 2, qM 3] (e1 := (.add (.mul (.var 0) (.add (.mul (.var 0) (.var 4)) (.add (.mul (.var 1) (.var 5)) (.add (.mul (.var 2) (.var 6)) (.add (.mul (.var 3) (.var 7)) (.const 0)))))) (.add (.mul (.var 1) (.add (.mul (.var 0) (.var 5)) (.add (.mul (.var 1) (.var 4)) (.add (.mul (.var 2) (.var 5)) (.add (.mul (.var 3) (.var 6)) (.const 0)))))) (.add (.mul (.var 2) (.add (.mul (.var 0) (.var 6)) (.add (.mul (.var 1) (.var 5)) (.add (.mul (.var 2) (.var 4)) (.add (.mul (.var 3) (.var 5)) (.const 0)))))) (.add (.mul (.var 3) (.add (.mul (.var 0) (.var 7)) (.add (.mul (.var 1) (.var 6)) (.add (.mul (.var 2) (.var 5)) (.add (.mul (.var 3) (.var 4)) (.const 0)))))) (.const 0))))))
     (e2 := .add (.add (.mul (.var 0) (.add (.mul (.var 0) (.add (.var 4) (.neg (.const m4e)))) (.add (.mul (.var 1) (.var 5)) (.add (.mul (.var 2) (.var 6)) (.add (.mul (.var 3) (.var 7)) (.const 0)))))) (.add (.mul (.var 1) (.add (.mul (.var 0) (.var 5)) (.add (.mul (.var 1) (.add (.var 4) (.neg (.const m4e)))) (.add (.mul (.var 2) (.var 5)) (.add (.mul (.var 3) (.var 6)) (.const 0)))))) (.add (.mul (.var 2) (.add (.mul (.var 0) (.var 6)) (.add (.mul (.var 1) (.var 5)) (.add (.mul (.var 2) (.add (.var 4) (.neg (.const m4e)))) (.add (.mul (.var 3) (.var 5)) (.const 0)))))) (.add (.mul (.var 3) (.add (.mul (.var 0) (.var 7)) (.add (.mul (.var 1) (.var 6)) (.add (.mul (.var 2) (.var 5)) (.add (.mul (.var 3) (.add (.var 4) (.neg (.const m4e)))) (.const 0)))))) (.const 0))))) (.mul (.const m4e) (.add (.mul (.var 0) (.var 0)) (.add (.mul (.var 1) (.var 1)) (.add (.mul (.var 2) (.var 2)) (.add (.mul (.var 3) (.var 3)) (.const 0)))))))
-    fun v => by
-      simp only [RE.ev]; unfold Q.Eqv
-      simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]
-      push_cast; iring
+    fun v => QP.qcheck_sound (by decide +kernel) v
 
 /-- **Rung `N = 4` at mesh 1**: `Σ_{i,j<4} c_i c_j qM |i − j| ≥ ε·Σ c_i²` (`ε = 3/100000`), unconditionally. -/
 theorem mesh_psd4 (c0 c1 c2 c3 : R) : R.Le (R.ofQ m4e * innerC [c0, c1, c2, c3] [c0, c1, c2, c3]) (qfC (meshT 4) [c0, c1, c2, c3] [c0, c1, c2, c3]) := by

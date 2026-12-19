@@ -25,6 +25,13 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "joqrN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
+    invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; (try iring)))
+
+
 /-! ## Coefficient lists -/
 
 /-- Entrywise rational equality of two lists of the same length. -/
@@ -84,7 +91,7 @@ theorem jz_Ps3 (x : R) : R.Eqv (jePv jzq3 x) (joPs jcC3 x 5) := by
       (.mul (.const (mq 1635 * invSucc 63)) (.mul (.mul (.const 1) (.var 0)) (.var 0))))
       (.mul (.const (-(mq 529 * invSucc 15))) (.mul (.mul (.mul (.const 1) (.var 0)) (.var 0)) (.var 0))))
       (.mul (.const (mq 45 * invSucc 3)) (.mul (.mul (.mul (.mul (.const 1) (.var 0)) (.var 0)) (.var 0)) (.var 0))))
-      (.mul (.const (-1)) (.mul (.mul (.mul (.mul (.mul (.const 1) (.var 0)) (.var 0)) (.var 0)) (.var 0)) (.var 0)))) fun v => by joqr
+      (.mul (.const (-1)) (.mul (.mul (.mul (.mul (.mul (.const 1) (.var 0)) (.var 0)) (.var 0)) (.var 0)) (.var 0)))) fun v => by joqrN
 
 theorem jz_P1 (x : R) : R.Eqv (jePv (jePk 1) x) (joPs jcC1 x 5) := R.eqv_trans (jz_Pv_congr _ _ jz_pk1 x) (jz_Ps1 x)
 theorem jz_P3 (x : R) : R.Eqv (jePv (jePk 3) x) (joPs jcC3 x 5) := R.eqv_trans (jz_Pv_congr _ _ jz_pk3 x) (jz_Ps3 x)
@@ -134,7 +141,7 @@ theorem jz_p3_bd {x : R} (hx : R.Le (R.ofQ (mq 50)) x) :
         (.neg (.add (.const 0) (.mul (.var 0) (.add (.const (-(mq 375 * invSucc 127))) (.mul (.var 0)
         (.add (.const (mq 1635 * invSucc 63)) (.mul (.var 0) (.add (.const (-(mq 529 * invSucc 15))) (.mul (.var 0)
         (.add (.const (mq 45 * invSucc 3)) (.mul (.var 0) (.add (.const (-1)) (.mul (.var 0) (.const 0)))))))))))))))
-      fun v => by joqr
+      fun v => by joqrN
   · exact RE.eqv [x]
       (e1 := .add (.const (mq 24239578125 * invSucc 63)) (.mul (.add (.var 0) (.neg (.const (mq 50))))
         (.add (.const (mq 4688586625 * invSucc 127)) (.mul (.add (.var 0) (.neg (.const (mq 50))))
@@ -146,7 +153,7 @@ theorem jz_p3_bd {x : R} (hx : R.Le (R.ofQ (mq 50)) x) :
         (.neg (.neg (.add (.const 0) (.mul (.var 0) (.add (.const (-(mq 375 * invSucc 127))) (.mul (.var 0)
         (.add (.const (mq 1635 * invSucc 63)) (.mul (.var 0) (.add (.const (-(mq 529 * invSucc 15))) (.mul (.var 0)
         (.add (.const (mq 45 * invSucc 3)) (.mul (.var 0) (.add (.const (-1)) (.mul (.var 0) (.const 0))))))))))))))))
-      fun v => by joqr
+      fun v => by joqrN
 
 /-! ## Partial sums at `t = 0` -/
 
@@ -277,7 +284,7 @@ theorem jz_c3_fin (Eh E r : R) (hE0 : R.Le (R.ofQ 0) Eh) (hEE : R.Le Eh E) (hr0 
   refine R.eqv_trans (R.mul_respects (R.mul_respects (R.eqv_refl _) (R.mul_respects
     (R.ofQ_eqv (by decide +kernel : Q.Eqv (mq (2 ^ 5 * fact (5 + 1))) (mq 23040))) (R.eqv_refl _))) (R.eqv_refl _)) ?_
   exact RE.eqv [r, E] (e1 := .mul (.mul (.const (mq 2)) (.mul (.const (mq 23040)) (.var 0))) (.var 1))
-    (e2 := .mul (.mul (.const (mq 46080)) (.var 1)) (.var 0)) fun v => by joqr
+    (e2 := .mul (.mul (.const (mq 46080)) (.var 1)) (.var 0)) fun v => by joqrN
 
 /-- **`|p₃(λₙ)|e^{−λₙ} ≤ 46080·e^{−Λ/2}/(i+1)²`**, `n = M + 1 + i`, `M ≥ 3`. -/
 theorem jz_c3_term {M : Nat} (hM : 3 ≤ M) (i : Nat) :
@@ -307,7 +314,7 @@ theorem jn0_P3_abs (M : Nat) (hM : 3 ≤ M) : R.Le (R.abs (jeQh 3 (R.ofQ 0) M)) 
   refine R.le_of_eqv_of_le (R.eqv_trans (R.abs_respects (jz_Q3 M)) (R.abs_neg_eqv _)) ?_
   refine R.le_trans (abs_re_le _) (R.le_trans hb (R.le_of_eqv ?_))
   exact RE.eqv [jzE M] (e1 := .mul (.mul (.const (mq 46080)) (.var 0)) (.const (mq (0 + 2))))
-    (e2 := .mul (.const (mq 92160)) (.var 0)) fun v => by joqr
+    (e2 := .mul (.const (mq 92160)) (.var 0)) fun v => by joqrN
 
 /-! ## `6 Z³ ≤ x` -/
 
@@ -349,9 +356,9 @@ theorem jz_fin (L E : R) (hE0 : R.Le (R.ofQ 0) E) (hEB : R.Le (E * R.ofQ (mq 549
   · exact RE.eqv [E] (e1 := .mul (.const (mq 6)) (.mul (.mul (.const (mq 92160)) (.var 0)) (.mul (.mul (.const (mq 92160)) (.var 0))
         (.mul (.const (mq 92160)) (.var 0)))))
       (e2 := .mul (.const (mq 4696546738176000 * invSucc 549755813887)) (.mul (.mul (.var 0) (.const (mq 549755813888)))
-        (.mul (.var 0) (.var 0)))) fun v => by joqr
+        (.mul (.var 0) (.var 0)))) fun v => by joqrN
   · exact RE.eqv [E] (e1 := .mul (.const (mq 4696546738176000 * invSucc 549755813887)) (.mul (.const 1) (.mul (.var 0) (.var 0))))
-      (e2 := .mul (.const (mq 4696546738176000 * invSucc 549755813887)) (.mul (.var 0) (.var 0))) fun v => by joqr
+      (e2 := .mul (.const (mq 4696546738176000 * invSucc 549755813887)) (.mul (.var 0) (.var 0))) fun v => by joqrN
 
 /-- **`6·Z_M³ ≤ P̂_M′(0)`** for `M ≥ 3` (with `Z_M ≥ |P̂_M‴(0)|`, `Cx.jn0_P3_abs`). -/
 theorem jn0_xZ (M : Nat) (hM : 3 ≤ M) :

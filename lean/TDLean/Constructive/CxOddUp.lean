@@ -51,7 +51,7 @@ theorem ou_Y_pt (Y' : Nat) (n : Nat) (u : R) (hu : R.Le (R.ofQ (mq n)) (R.abs u)
   have q := pu_q4 (invSucc n) (invSucc_nonneg n) (invSucc_le_one n) (mq K0) (ofInt_nonneg _)
   refine Q.le_trans (Q.le_of_eqv ?_) (Q.le_trans q (Q.le_of_eqv ?_))
   · generalize invSucc n = i; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
-  · generalize invSucc n = i; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+  · generalize invSucc n = i; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 include hG in
 theorem ou_Y_dec (Y' : Nat) : TDecay (fun u => G ⟨u, R.ofQ (mq (Y' + 1))⟩) (K0 * 256) :=
@@ -60,10 +60,10 @@ theorem ou_Y_dec (Y' : Nat) : TDecay (fun u => G ⟨u, R.ofQ (mq (Y' + 1))⟩) (
 theorem ou_q_mix (i y : Q) (hi0 : Q.Le 0 i) (hy0 : Q.Le 0 y) (hy1 : Q.Le y 1) (c : Q) (hc : Q.Le 0 c) :
     Q.Le (c * (mq 4 * i * (mq 4 * i) * (mq 4 * y) * (mq 4 * y))) (c * mq 256 * y * (i * i)) := by
   have e1 : Q.Eqv (c * (mq 4 * i * (mq 4 * i) * (mq 4 * y) * (mq 4 * y))) (c * mq 256 * (i * i) * y * y) := by
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
   have e2 : Q.Eqv (c * mq 256 * (i * i) * y * 1) (c * mq 256 * y * (i * i)) := by
     unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; iring
+      show (1 : Q).den = 1 from rfl]; iring
   exact Q.le_trans (Q.le_of_eqv e1) (Q.le_trans (Q.mul_le_mul_left' (Q.mul_nonneg (Q.mul_nonneg
     (Q.mul_nonneg hc (ofInt_nonneg _)) (Q.mul_nonneg hi0 hi0)) hy0) hy1) (Q.le_of_eqv e2))
 
@@ -80,7 +80,7 @@ theorem ou_Y_tail (Y' : Nat) (i : Nat) (u : R) (hu : R.Le (R.ofQ (mq (0 + 1 + i)
   refine R.eqv_trans ?_ (R.mul_respects (R.eqv_refl _) (R.eqv_symm (r2_eqv i)))
   refine R.eqv_trans (R.ofQ_eqv ?_) (ofQ_mul2 _ _)
   generalize invSucc i = a; generalize invSucc Y' = y
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 include hG in
 theorem ou_Y_mid (Y' : Nat) (u : R) :
@@ -95,7 +95,7 @@ theorem ou_Y_mid (Y' : Nat) (u : R) :
   have e : Q.Eqv (mq K0 * mq 256 * invSucc Y' * 1) (mq (K0 * 256) * invSucc Y') := by
     generalize invSucc Y' = y
     unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; iring
+      show (1 : Q).den = 1 from rfl]; iring
   exact Q.le_trans (Q.mul_le_mul_left' (Q.mul_nonneg (Q.mul_nonneg (ofInt_nonneg _) (ofInt_nonneg _)) hy) hyy) (Q.le_of_eqv e)
 
 include hG in
@@ -139,7 +139,7 @@ theorem ou_vside (Y : Q) (N : Nat) {x : Q} (hx : Q.Le (mq (N + 1)) (Q.abs x)) (t
   refine Q.le_trans (Q.le_of_eqv ?_) (Q.le_trans q (Q.le_trans (Q.mul_le_mul_left' (Q.mul_nonneg (ofInt_nonneg _)
     (ofInt_nonneg _)) hii) (Q.le_of_eqv ?_)))
   · generalize invSucc N = i; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
-  · generalize invSucc N = i; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+  · generalize invSucc N = i; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 /-- The top-line data. -/
 def ou_Y_loc (Y' : Nat) : (ω : Nat → Nat → Nat) ×' LocUC (fun u => G ⟨u, R.ofQ (mq (Y' + 1))⟩) ω :=
@@ -229,7 +229,7 @@ theorem ou_dec0 {a : Q} (f : PWL a) (hz : f.MZ) {b : Q} (hb : Q.Le 0 b) (hab : Q
     refine Q.le_trans (Q.le_of_eqv ?_) (Q.le_trans q (Q.le_of_eqv ?_))
     · generalize invSucc m = i; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
     · generalize invSucc m = i; generalize puK0 f.spec.L = c
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
   refine pu_tdec fun n u hu => ?_
   have hD : Q.Le (mq (puK0 f.spec.L * 4 * 256)) (mq (ouD f.spec.L b)) := mq_le_of (Nat.le_add_right _ _)
   have hii : Q.Le 0 (invSucc n * invSucc n) := Q.mul_nonneg (invSucc_nonneg n) (invSucc_nonneg n)
@@ -238,7 +238,7 @@ theorem ou_dec0 {a : Q} (f : PWL a) (hz : f.MZ) {b : Q} (hb : Q.Le 0 b) (hab : Q
     exact R.le_trans (far (n' + 1) u (Nat.succ_le_succ (Nat.zero_le _)) hu) (R.ofQ_le (Q.mul_le_mul (ofInt_nonneg _) hD hii (Q.le_refl _)))
   | zero =>
     have e1 : Q.Eqv (mq (ouD f.spec.L b) * (invSucc 0 * invSucc 0)) (mq (ouD f.spec.L b)) := by
-      unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
+      unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; iring
     refine R.le_trans ?_ (R.ofQ_le (Q.le_of_eqv (Q.eqv_symm e1)))
     rcases shDich (R.abs u) 1 1 with h1 | h1
     · have hball : Ball 2 (⟨u, R.ofQ 0⟩ : Cx) := by
