@@ -58,7 +58,7 @@ theorem budM2q (l : Nat) : Q.Eqv (spM2q (budL (l + 3))) 0 := by
     (0 : Q).num * (qi 8 * bq (l + 1) * bq (l + 1) + (qi (-32) * bq (l + 2) * bq (l + 2) +
       (qi 48 * bq (l + 3) * bq (l + 3) + (qi (-32) * bq (l + 4) * bq (l + 4) + (qi 8 * bq (l + 5) * bq (l + 5) + 0))))).den
   simp only [add_num, add_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]
-  push_cast; iring
+  iring
 
 theorem budM2 : ∀ l : Nat, Eqv (spM2 (budL l)) (ofR (R.ofQ 0))
   | 0 => eqv_trans (spM2_q _) (ofR_respR (R.ofQ_eqv (by unfold Q.Eqv; decide)))

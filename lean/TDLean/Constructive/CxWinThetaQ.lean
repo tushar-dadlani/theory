@@ -81,7 +81,7 @@ theorem twch_box_in {δ : Q} (hδ0 : Q.Le 0 δ) {j S T : Nat} (hS : T + 2 ≤ S)
     (e2 := .const (mq 5 * invSucc 7 + (mq (T + 1) + qchW)))
     fun v => by simp only [RE.ev]; exact Q.eqv_refl _)) (R.ofQ_le (Q.le_trans (Q.add_le_add (Q.le_refl _)
       (Q.add_le_add (Q.le_refl _) hW)) ?_)))
-  unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; omega
+  unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; omega
 
 /-- **`𝒢 = 0` on `1/4 + 1/(2K+2) + 2/(64K+64) ≤ Re w ≤ 9/16`, `|Im w| ≤ T`** (`3 ≤ K`, `T + 2 ≤ S`). -/
 theorem twch_zero (H : QsHd) {c : Nat} (hl : ∀ z, qyR.In z → R.Le (R.ofQ (invSucc c)) (norm (Xi z))) {K jd S T : Nat}
@@ -130,7 +130,7 @@ theorem twch_zero (H : QsHd) {c : Nat} (hl : ∀ z, qyR.In z → R.Le (R.ofQ (in
     CE.eqv [ctr (invSucc 1) 0] (e1 := .add (.var 0) (.neg (.var 0))) (e2 := .const 0) (fun v => by cering) (fun v => by cering)
   have hq0 : Q.Eqv (qchq ((T + 2) * (2 * (4 * (256 * K + 255) + 3) + 1 + 1)) 0) 0 := by
     unfold qchq; rw [if_pos (Nat.zero_le _)]; unfold Q.Eqv mq ofInt invSucc
-    simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
+    simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
   have eP0 : Eqv (ctr (qchP a b ((T + 2) * (2 * (4 * (256 * K + 255) + 3) + 1 + 1)) 0).1 (qchP a b ((T + 2) * (2 * (4 * (256 * K + 255) + 3) + 1 + 1)) 0).2) (ctr (invSucc 1) 0) := by
     refine ⟨R.ofQ_eqv ?_, R.ofQ_eqv ?_⟩
     · show Q.Eqv (invSucc 1 + (a + -invSucc 1) * qchq ((T + 2) * (2 * (4 * (256 * K + 255) + 3) + 1 + 1)) 0) (invSucc 1)
@@ -159,8 +159,8 @@ theorem twch_zero (H : QsHd) {c : Nat} (hl : ∀ z, qyR.In z → R.Le (R.ofQ (in
       (fun v => by cering)) (twch_box_in H.hδ0 hS (qch_E_le K) (hX i).1 (hX i).2 (hY i) hs (Q.le_refl _) (by decide)))
     (M0 := 64) (fun i s hs M hM => twch_box_in H.hδ0 hS (qch_E_le K) (hX i).1 (hX i).2 (hY i) hs (invSucc_nonneg M) (invSucc_anti hM))
     (m := 256 * K + 255) (M := 4 * (4 * (256 * K + 255) + 3) + 3)
-    (Q.le_of_eqv (by unfold Q.Eqv qchE rho mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring))
-    (Q.le_of_eqv (by unfold Q.Eqv rho mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast; iring))
+    (Q.le_of_eqv (by unfold Q.Eqv qchE rho mq ofInt invSucc; simp only [mul_num, mul_den]; iring))
+    (Q.le_of_eqv (by unfold Q.Eqv rho mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; iring))
     (invSucc_nonneg _) (qch_step hA3 hB1)
     (fun t ht => twnG_disk H hl hq (by omega) hS1 ht (by
       have hc := norm_cpath_sub (ctr (qchP a b ((T + 2) * (2 * (4 * (256 * K + 255) + 3) + 1 + 1)) 0).1 (qchP a b ((T + 2) * (2 * (4 * (256 * K + 255) + 3) + 1 + 1)) 0).2) (rho (4 * (4 * (256 * K + 255) + 3) + 3))
