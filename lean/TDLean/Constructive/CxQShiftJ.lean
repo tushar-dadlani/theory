@@ -37,7 +37,7 @@ theorem qΦ_kbd {u : Cx} {B : Nat} (h : R.Le (norm u) (R.ofQ (mq B))) :
   R.le_trans (kern_norm_le 0 0 _ u) (R.le_trans (R.mul_le_mul_nonneg (R.le_of_eqv_of_le (norm_respects (qΦ_c00 u)) h)
     (R.ofQ_le (ofInt_nonneg _))) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq B)) (.const (mq ((15 + 1) * (15 + 1)))))
       (e2 := .const (mq (256 * B))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring)))
 
 /-- The global bound of the kernels on `[−A, A]`. -/
 abbrev qΦB (s : Cx) (A : Nat) : Nat := 256 * qvB (cxM s) A
@@ -177,7 +177,7 @@ theorem qΦ_krem {s h : Cx} (hs : qΦD s) (hsh : qΦD (s + h)) (t : R) :
   exact RE.eqv [x] (e1 := .mul (.const (invSucc 1)) (.add (.mul (.var 0) (.const (mq 512))) (.mul (.var 0) (.const (mq 512)))))
     (e2 := .mul (.const (mq 512)) (.var 0)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]
-      push_cast; iring
+      iring
 
 /-! ## Pieces -/
 
@@ -225,7 +225,7 @@ theorem qΦ_c2 (K : Nat) (x y : R) :
   RE.eqv [x, y] (e1 := .mul (.const (mq 2)) (.mul (.mul (.const (mq K)) (.var 1)) (.mul (.const (mq 512)) (.var 0))))
     (e2 := .mul (.mul (.var 0) (.const (mq (1024 * K)))) (.var 1)) fun v => by
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv mq ofInt
-      simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+      simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem qΦ_c0 {K n : Nat} (h : Cx) : R.Le (R.ofQ 0) ((R.ofQ (mq K) * r2 n) * (R.ofQ (mq 512) * (norm h * norm h))) :=
   R.mul_nonneg (R.mul_nonneg (R.ofQ_le (ofInt_nonneg _)) (r2_nonneg n))

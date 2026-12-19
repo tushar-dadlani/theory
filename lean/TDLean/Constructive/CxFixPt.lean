@@ -54,10 +54,10 @@ theorem fkq_add (e : Nat) (a b : Int) : Q.Eqv (fkq e (a + b)) (fkq e a + fkq e b
   unfold Q.Eqv; simp only [add_num, add_den, fkq, Int.natCast_mul]; push_cast; iring
 
 theorem fkq_mul (e f : Nat) (a b : Int) : Q.Eqv (fkq (e + f) (a * b)) (fkq e a * fkq f b) := by
-  unfold Q.Eqv; simp only [mul_num, mul_den, fkq, Int.natCast_mul]; push_cast; iring
+  unfold Q.Eqv; simp only [mul_num, mul_den, fkq, Nat.pow_add, Int.natCast_mul, Int.natCast_pow]; (try iring)
 
 theorem fkq_shl (e k : Nat) (a : Int) : Q.Eqv (fkq (k + e) (a * ((2 ^ k : Nat) : Int))) (fkq e a) := by
-  unfold Q.Eqv; simp only [fkq]; push_cast; iring
+  unfold Q.Eqv; simp only [fkq, Nat.pow_add, Int.natCast_mul, Int.natCast_pow]; iring
 
 theorem fkq_zero (e : Nat) : Q.Eqv (fkq e 0) 0 := by
   unfold Q.Eqv; simp only [fkq, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
@@ -176,12 +176,12 @@ theorem fk_plT {P : Nat} {E X t : R} {eL eH lo : Int} (he0 : 0 ≤ eL) (he1 : R.
         (R.le_of_eqv (RE.eqv [t] (e1 := .mul (.var 0) (.const 0)) (e2 := .const 0) fun v => by qrc))
     refine R.le_trans (R.le_of_eqv ?_) (fk_cneg hE0 he2 L0 hx)
     exact RE.eqv [t] (e1 := .mul (.var 0) (.const (fkq (P + P) (eH * lo)))) (e2 := .mul (.const (fkq P eH)) (.mul (.var 0) (.const (fkq P lo))))
-      fun v => by fkr
+      fun v => by fkr; (try (simp only [Nat.pow_add, Int.pow_add, Int.natCast_mul, Int.natCast_pow]; iring))
   · have hl : 0 ≤ lo := fkNn_t h
     have L0 : R.Le (R.ofQ 0) (t * R.ofQ (fkq P lo)) := R.mul_nonneg ht (R.ofQ_le (fkq_nn hl))
     refine R.le_trans (R.le_of_eqv ?_) (fk_cpos (fkq_nn he0) he1 L0 hx)
     exact RE.eqv [t] (e1 := .mul (.var 0) (.const (fkq (P + P) (eL * lo)))) (e2 := .mul (.const (fkq P eL)) (.mul (.var 0) (.const (fkq P lo))))
-      fun v => by fkr
+      fun v => by fkr; (try (simp only [Nat.pow_add, Int.pow_add, Int.natCast_mul, Int.natCast_pow]; iring))
 
 /-- **`E·X ≤ fkPH`** with a real upper bound `t·hi`. -/
 theorem fk_phT {P : Nat} {E X t : R} {eL eH hi : Int} (he0 : 0 ≤ eL) (he1 : R.Le (R.ofQ (fkq P eL)) E)

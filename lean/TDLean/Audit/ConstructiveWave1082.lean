@@ -70,7 +70,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jo_Ph_le
 
-/-- info: 'TDLean.Constructive.Cx.joKB' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.joKB' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.joKB
 
@@ -102,7 +102,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jo_Pe
 
-/-- info: 'TDLean.Constructive.Cx.joKR' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.joKR' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.joKR
 
@@ -150,11 +150,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jo_ok_cons
 
-/-- info: 'TDLean.Constructive.Cx.joSB' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.joSB' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.joSB
 
-/-- info: 'TDLean.Constructive.Cx.joSR' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.joSR' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.joSR
 

@@ -15,18 +15,19 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPWUp
+import TDLean.Constructive.CxQPoly
 
 namespace TDLean.Constructive
 
 open Q
 
-/-- `cering`/`pwcer` with Mathlib's `ring` as the closer (the `iring` version exhausts memory here). -/
+/-- `cering`/`pwcer` with `iring` as the closer (used only when the `QP.qcheck` normal form does not apply). -/
 macro "ceringP" : tactic =>
   `(tactic| (simp only [CE.ri, RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
     mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring))
-macro "pwcerR" : tactic => `(tactic| first | ceringP | (simp only [CE.ri, RE.ev]; done) | (simp only [CE.ri, RE.ev]; unfold Q.Eqv; decide))
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring))
+macro "pwcerR" : tactic => `(tactic| first | exact QP.qcheck_sound (by decide +kernel) _ | ceringP | (simp only [CE.ri, RE.ev]; done) | (simp only [CE.ri, RE.ev]; unfold Q.Eqv; decide))
 
 set_option linter.unusedSimpArgs false
 

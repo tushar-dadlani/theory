@@ -97,7 +97,7 @@ theorem g3_qf (c0 c1 c2 : R) : R.Eqv (qfC gram3 [c0, c1, c2] [c0, c1, c2])
       simp only [RE.ev]; unfold Q.Eqv
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
         show (0 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-      push_cast; iring
+      iring
 
 /-- **Strict positivity on `span{hat, hat(x − ½), hat(x − 1)}`**: `Q₃(c) ≥ 5·10⁻⁴·(c₀² + c₁² + c₂²)`. -/
 theorem weil_gram3_strict (c0 c1 c2 : R) : R.Le (R.ofQ g3m * (c0 * c0 + c1 * c1 + c2 * c2)) (qG3 c0 c1 c2) := by

@@ -26,6 +26,11 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- `joqr` without `push_cast` (core `push_cast` hits maxRecDepth here). -/
+local macro "joqrN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; (try iring)))
+
+
 /-! ## Series helpers -/
 
 theorem jo_db_congr {f g : Nat → Cx} {K j : Nat} (hf : DBound f K j) (h : ∀ n, Eqv (f n) (g n)) : DBound g K j :=
@@ -389,7 +394,7 @@ theorem jo_Tm_c3 (n : Nat) :
       (.add (.mul (.const (-(mq 11 * invSucc 63))) (.mul (.var 1) (.var 3))) (.mul (.const (invSucc 3)) (.mul (.var 2) (.var 3)))))
     (e2 := .mul (.add (.mul (.const (mq 7 * invSucc 255)) (.var 0)) (.mul (.const 1)
       (.add (.mul (.const (-(mq 11 * invSucc 63))) (.var 1)) (.mul (.const (invSucc 3)) (.var 2))))) (.var 3))
-    fun v => by joqr) (R.mul_respects ?_ (R.eqv_refl _))
+    fun v => by joqrN) (R.mul_respects ?_ (R.eqv_refl _))
   refine R.eqv_trans (R.add_respects (R.eqv_refl _) (R.mul_respects (R.eqv_refl _) (jo_lin2 _ _ _ _ _ 5))) ?_
   refine R.eqv_trans (jo_lin2 _ 1 _ _ _ 5) ?_
   exact jo_Ps_congr _ _ _ 5 (by decide +kernel)

@@ -26,7 +26,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.rhTest_of_band_ge
 
-/-- info: 'TDLean.Constructive.Cx.mono_KB308' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.mono_KB308' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.mono_KB308
 

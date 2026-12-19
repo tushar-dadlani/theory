@@ -178,19 +178,19 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyGoodB
 
-/-- info: 'TDLean.Constructive.Cx.pyBcL' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pyBcL' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyBcL
 
-/-- info: 'TDLean.Constructive.Cx.pyBcH' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pyBcH' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyBcH
 
-/-- info: 'TDLean.Constructive.Cx.pyBsL' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pyBsL' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyBsL
 
-/-- info: 'TDLean.Constructive.Cx.pyBsH' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pyBsH' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyBsH
 
@@ -198,51 +198,51 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyR
 
-/-- info: 'TDLean.Constructive.Cx.pyrcL' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pyrcL' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyrcL
 
-/-- info: 'TDLean.Constructive.Cx.pyrcH' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pyrcH' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyrcH
 
-/-- info: 'TDLean.Constructive.Cx.pyrsL' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pyrsL' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyrsL
 
-/-- info: 'TDLean.Constructive.Cx.pyrsH' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pyrsH' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyrsH
 
-/-- info: 'TDLean.Constructive.Cx.pyC0L' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pyC0L' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyC0L
 
-/-- info: 'TDLean.Constructive.Cx.pyC0H' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pyC0H' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyC0H
 
-/-- info: 'TDLean.Constructive.Cx.pyS0L' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pyS0L' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyS0L
 
-/-- info: 'TDLean.Constructive.Cx.pyS0H' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pyS0H' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyS0H
 
-/-- info: 'TDLean.Constructive.Cx.pyCLi' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pyCLi' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyCLi
 
-/-- info: 'TDLean.Constructive.Cx.pyCHi' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pyCHi' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pyCHi
 
-/-- info: 'TDLean.Constructive.Cx.pySLi' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pySLi' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pySLi
 
-/-- info: 'TDLean.Constructive.Cx.pySHi' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pySHi' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pySHi
 

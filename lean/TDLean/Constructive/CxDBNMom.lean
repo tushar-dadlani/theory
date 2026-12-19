@@ -84,7 +84,7 @@ theorem dbm_main (B c k e : Nat) (he : e ≤ 1)
   have s1 := Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left 433 h1) h2) h3
   have s2 : 433 * (2 * q) ^ (c + k + c) * B' ^ (2 * (c + k) + e) * (2 * q) ^ (2 * (c + k) + e) =
       (433 * 2 ^ (4 * c) * B' ^ (2 * c)) * (2 ^ k * 2 ^ k * 2 ^ k * B' ^ k * B' ^ k) * (2 * B') ^ e *
-        q ^ (4 * c + 3 * k + e) := by iring
+        q ^ (4 * c + 3 * k + e) := by simp only [Nat.mul_add, Nat.pow_add, Nat.pow_mul', Nat.mul_pow]; iring
   have s3 : (433 * 2 ^ (4 * c) * B' ^ (2 * c)) * (2 ^ k * 2 ^ k * 2 ^ k * B' ^ k * B' ^ k) ≤ q ^ k := by
     refine Nat.le_trans (Nat.mul_le_mul_right _ hA) ?_
     have : 2 ^ k * (2 ^ k * 2 ^ k * 2 ^ k * B' ^ k * B' ^ k) = (2 * 2 * 2 * 2 * B' * B') ^ k := by
@@ -95,7 +95,8 @@ theorem dbm_main (B c k e : Nat) (he : e ≤ 1)
     refine Nat.pow_le_pow_left (Nat.le_trans ?_ hq) e
     exact Nat.mul_le_mul (show 2 ≤ 2 * 2 * 2 * 2 * B' by omega) (Nat.le_refl B')
   have s5 := Nat.mul_le_mul (Nat.mul_le_mul s3 s4) (Nat.le_refl (q ^ (4 * c + 3 * k + e)))
-  have s6 : q ^ k * q ^ e * q ^ (4 * c + 3 * k + e) = q ^ (2 * (2 * (c + k) + e)) := by iring
+  have s6 : q ^ k * q ^ e * q ^ (4 * c + 3 * k + e) = q ^ (2 * (2 * (c + k) + e)) := by
+    simp only [Nat.mul_add, Nat.pow_add, Nat.pow_mul']; iring
   rw [s2] at s1; rw [s6] at s5
   exact Nat.le_trans s1 s5
 

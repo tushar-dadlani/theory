@@ -44,6 +44,11 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qeqN" : tactic =>
+  `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; iring))
+
+
 /-! ## The linearised forward step -/
 
 /-- The rate `κ = γ·c` is admissible in `XiMonoS` when `c ≥ 0` and `2c (X − 1/4) ≤ 1/5`. -/
@@ -145,7 +150,7 @@ theorem monoS_sign_bd (hS : XiMonoS) (w : Cx) (hre : R.Le (R.ofQ (invSucc 3)) w.
   have hX : Q.Le (mq 5) (mq (R.bound w.re + 5)) := ofInt_le (Int.ofNat_le.mpr (Nat.le_add_left 5 _))
   have hc : Q.Le 0 (mq 2 * invSucc (20 * R.bound w.re + 94)) := Q.mul_nonneg (by decide) (invSucc_nonneg _)
   have e : Q.Eqv ((mq 2 * invSucc (20 * R.bound w.re + 94) + mq 2 * invSucc (20 * R.bound w.re + 94)) *
-      (mq (R.bound w.re + 5) + -invSucc 3)) (invSucc 4) := by qeq
+      (mq (R.bound w.re + 5) + -invSucc 3)) (invSucc 4) := by qeqN
   have e' : Q.Eqv (mq (R.bound w.re + 4)) (mq (R.bound w.re + 5) + -1) := by qeq
   have hb : Q.Le (mq (R.bound w.re)) (mq (R.bound w.re + 4)) := ofInt_le (Int.ofNat_le.mpr (Nat.le_add_right _ 4))
   have hreX : R.Le w.re (R.ofQ (mq (R.bound w.re + 5) + -1)) :=
