@@ -6290,3 +6290,4 @@ import TDLean.Factor.MobiusCore
 import TDLean.Factor.PureBridgeCore
 import TDLean.Core.CompileRec
 import TDLean.Constructive.CxQPoly
+import TDLean.Goals.PNT
