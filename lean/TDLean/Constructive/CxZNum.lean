@@ -32,6 +32,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
+
 /-! ## Bounds of `exp` at rationals -/
 
 /-- **`e^{a/b} ≤ b/(b − a)`** for `a < b`. -/
@@ -325,7 +333,7 @@ theorem num_inr {ρ' : Q} (hρ0 : Q.Le 0 ρ') (hρ1 : Q.Le ρ' (invSucc 999)) {c
     (e2 := .add (.add (.add (.add (.mul (.const (βq + -(-βq) + (ρ' + ρ'))) (.var 0)) (.neg (.const (βq + βq))))
         (.neg (.mul (.const (invSucc 14)) (.add (.const βq) (.neg (.const (-βq)))))))
         (.mul (.add (.add (.const βq) (.neg (.const (-βq)))) (.const (mq 8 * invSucc 4))) (.const l0q)))
-      (.neg (.mul (.add (.const βq) (.neg (.const (-βq)))) (.add (.const LRq) (.const qBq))))) fun v => by qrc
+      (.neg (.mul (.add (.const βq) (.neg (.const (-βq)))) (.add (.const LRq) (.const qBq))))) fun v => by qrcN
 
 /-- `2^m · (8/5)/2^m = 8/5`. -/
 theorem num_D (m : Nat) : R.Eqv (R.ofQ (mq (2 ^ m)) * R.ofQ (mq 8 * invSucc (5 * 2 ^ m - 1))) (R.ofQ (mq 8 * invSucc 4)) := by

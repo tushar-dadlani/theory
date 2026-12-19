@@ -66,7 +66,7 @@ import TDLean.Millennium.BSD41Cx
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.MCx.chi41_fibZ41d
 
-/-- info: 'TDLean.Millennium.BSD.MCx.fibp_valZ41d' depends on axioms: [propext] -/
+/-- info: 'TDLean.Millennium.BSD.MCx.fibp_valZ41d' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.MCx.fibp_valZ41d
 
@@ -174,7 +174,7 @@ import TDLean.Millennium.BSD41Cx
 
 /-! ### Birch's sum and the assembly (`BSD41ZeroCx11`, `BSD41ZeroCx12`) -/
 
-/-- info: 'TDLean.Millennium.BSD.MCx.legZ41' depends on axioms: [propext] -/
+/-- info: 'TDLean.Millennium.BSD.MCx.legZ41' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.MCx.legZ41
 
