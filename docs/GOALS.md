@@ -9,7 +9,7 @@ by `theorem <Name>.of_<child>`. Every closed node carries a `#guard_msgs` axiom 
 
 | Goal | File | Headline | Status |
 |---|---|---|---|
-| Constructive PNT with explicit error | `Goals/PNT.lean` | `\|π(N) − Li(N)\| ≤ C·N·log²N / 2^s` for `(A+1)s² ≤ log₂ N` | parametric bound proved (W379); reduction proved; open leaf `ParamChoice` (Nat/Q arithmetic) |
+| Constructive PNT with explicit error | `Goals/PNT.lean` | `\|π(N) − Li(N)\| ≤ C·N·log²N / 2^s` for `(A+1)s² ≤ log₂ N` | **closed** (`Statement.proof`, axioms `[propext, Quot.sound]`, Mathlib-free closure of 518 modules); constants explicit but astronomically large |
 
 Choosing a goal: a known theorem with a precise statement (so progress is measurable), not an open
 conjecture; open problems are stated, not targeted, in `Constructive/CxOpen.lean`.
