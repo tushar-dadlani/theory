@@ -26,6 +26,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
+
 section
 variable {C : R} {CL CU : Q} (hCL : R.Le (R.ofQ CL) C) (hCU : R.Le C (R.ofQ CU))
 include hCL hCU
@@ -117,12 +125,12 @@ theorem kEnd_abs {j : Nat} (hj : j ≤ 1000) : Q.Le (Q.abs (kEnd j)) (mq 5) := b
 theorem km_lo (j : Nat) : Q.Eqv (kMid j + -kdel) (kEnd j) := by
   unfold Q.Eqv kMid kEnd
   simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]
-  push_cast; iring
+  iring
 
 theorem km_hi (j : Nat) : Q.Eqv (kMid j + kdel) (kEnd (j + 1)) := by
   unfold Q.Eqv kMid kEnd
   simp only [add_num, add_den, Int.natCast_mul]
-  push_cast; iring
+  iring
 
 theorem kEnd_nonneg (j : Nat) : Q.Le 0 (kEnd j) := by
   show (0 : Int) * 400 ≤ ((2 * j : Nat) : Int) * 1
@@ -148,11 +156,11 @@ theorem piece_remK {w : Cx} (hv : R.Le w.re (R.ofQ 1)) (hN : R.Le (norm w) (R.of
   have hh : R.Le (R.abs (x + -R.ofQ m)) (R.ofQ kdel) := by
     refine R.abs_le_of_both ?_ ?_
     · refine R.le_trans (R.add_le_add h2 (R.le_refl _)) (R.le_of_eqv (RE.eqv []
-        (e1 := .add (.const (m + kdel)) (.neg (.const m))) (e2 := .const kdel) fun v => by qrc))
+        (e1 := .add (.const (m + kdel)) (.neg (.const m))) (e2 := .const kdel) fun v => by qrcN))
     · refine R.le_trans (R.le_of_eqv (RE.eqv [x] (e1 := .neg (.add (.var 0) (.neg (.const m))))
         (e2 := .add (.const m) (.neg (.var 0))) fun v => by qrc))
         (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg h1)) (R.le_of_eqv (RE.eqv []
-          (e1 := .add (.const m) (.neg (.const (m + -kdel)))) (e2 := .const kdel) fun v => by qrc)))
+          (e1 := .add (.const m) (.neg (.const (m + -kdel)))) (e2 := .const kdel) fun v => by qrcN)))
   have eD_spec := (expEnc_spec h3).2
   have term : ∀ c, c ≤ 5 → R.Le (norm (wt5 c * Φ5 w c x + -(wt5 c * Φ5 w c (R.ofQ m)) +
       -((wt5 c * e1T w c m) * ofR (x + -R.ofQ m)) +
