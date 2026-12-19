@@ -1226,11 +1226,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c333_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c333_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c333_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c333_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c333_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c333_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c333_2
 
@@ -1258,15 +1258,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o334
 
-/-- info: 'TDLean.Constructive.Cx.z1125c334_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c334_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c334_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c334_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c334_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c334_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c334_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c334_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c334_2
 
@@ -1294,15 +1294,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o335
 
-/-- info: 'TDLean.Constructive.Cx.z1125c335_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c335_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c335_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c335_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c335_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c335_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c335_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c335_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c335_2
 
@@ -1330,15 +1330,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o336
 
-/-- info: 'TDLean.Constructive.Cx.z1125c336_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c336_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c336_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c336_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c336_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c336_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c336_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c336_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c336_2
 
@@ -1366,15 +1366,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o337
 
-/-- info: 'TDLean.Constructive.Cx.z1125c337_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c337_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c337_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c337_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c337_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c337_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c337_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c337_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c337_2
 
@@ -1402,15 +1402,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o338
 
-/-- info: 'TDLean.Constructive.Cx.z1125c338_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c338_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c338_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c338_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c338_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c338_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c338_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c338_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c338_2
 
@@ -1438,15 +1438,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o339
 
-/-- info: 'TDLean.Constructive.Cx.z1125c339_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c339_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c339_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c339_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c339_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c339_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c339_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c339_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c339_2
 
@@ -1474,15 +1474,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o340
 
-/-- info: 'TDLean.Constructive.Cx.z1125c340_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c340_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c340_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c340_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c340_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c340_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c340_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c340_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c340_2
 
@@ -1510,15 +1510,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o341
 
-/-- info: 'TDLean.Constructive.Cx.z1125c341_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c341_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c341_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c341_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c341_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c341_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c341_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c341_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c341_2
 
@@ -1546,15 +1546,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o342
 
-/-- info: 'TDLean.Constructive.Cx.z1125c342_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c342_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c342_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c342_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c342_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c342_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c342_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c342_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c342_2
 
@@ -1582,15 +1582,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o343
 
-/-- info: 'TDLean.Constructive.Cx.z1125c343_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c343_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c343_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c343_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c343_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c343_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c343_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c343_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c343_2
 
@@ -1618,15 +1618,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o344
 
-/-- info: 'TDLean.Constructive.Cx.z1125c344_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c344_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c344_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c344_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c344_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c344_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c344_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c344_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c344_2
 
@@ -1654,15 +1654,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o345
 
-/-- info: 'TDLean.Constructive.Cx.z1125c345_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c345_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c345_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c345_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c345_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c345_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c345_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c345_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c345_2
 
@@ -1690,15 +1690,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o346
 
-/-- info: 'TDLean.Constructive.Cx.z1125c346_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c346_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c346_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c346_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c346_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c346_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c346_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c346_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c346_2
 
@@ -1726,15 +1726,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o347
 
-/-- info: 'TDLean.Constructive.Cx.z1125c347_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c347_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c347_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c347_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c347_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c347_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c347_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c347_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c347_2
 
@@ -1762,15 +1762,15 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o348
 
-/-- info: 'TDLean.Constructive.Cx.z1125c348_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c348_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c348_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c348_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c348_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c348_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c348_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c348_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c348_2
 
@@ -1798,14 +1798,14 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o349
 
-/-- info: 'TDLean.Constructive.Cx.z1125c349_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c349_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c349_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c349_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c349_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c349_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c349_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c349_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c349_2

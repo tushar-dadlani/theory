@@ -938,83 +938,83 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c53_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c53_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c53_29
 
@@ -1150,123 +1150,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o54
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c54_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c54_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c54_29
 
@@ -1402,123 +1402,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o55
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c55_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c55_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c55_29
 
@@ -1654,123 +1654,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o56
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c56_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c56_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c56_29
 
@@ -1906,123 +1906,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o57
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c57_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c57_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c57_29
 
@@ -2158,123 +2158,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o58
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c58_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c58_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c58_29
 
@@ -2410,123 +2410,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o59
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c59_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c59_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c59_29
 
@@ -2662,123 +2662,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o60
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c60_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c60_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c60_29
 
@@ -2914,123 +2914,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o61
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c61_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c61_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c61_29
 
@@ -3166,123 +3166,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o62
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c62_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c62_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c62_29
 
@@ -3418,123 +3418,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o63
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c63_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c63_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c63_29
 
@@ -3670,123 +3670,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o64
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c64_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c64_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c64_29
 
@@ -3922,123 +3922,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o65
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c65_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c65_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c65_29
 
@@ -4174,123 +4174,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o66
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c66_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c66_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c66_29
 
@@ -4426,123 +4426,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o67
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c67_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c67_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c67_29
 
@@ -4678,123 +4678,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o68
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c68_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c68_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c68_29
 
@@ -4930,123 +4930,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o69
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c69_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c69_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c69_29
 
@@ -5182,123 +5182,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o70
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c70_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c70_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c70_29
 
@@ -5434,123 +5434,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o71
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c71_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c71_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c71_29
 
@@ -5686,123 +5686,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o72
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c72_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c72_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c72_29
 
@@ -5938,123 +5938,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o73
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c73_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c73_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c73_29
 
@@ -6190,123 +6190,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o74
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c74_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c74_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c74_29
 
@@ -6442,123 +6442,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o75
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c75_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c75_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c75_29
 
@@ -6694,123 +6694,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o76
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c76_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c76_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c76_29
 
@@ -6946,123 +6946,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o77
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c77_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c77_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c77_29
 
@@ -7198,123 +7198,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o78
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c78_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c78_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c78_29
 
@@ -7450,123 +7450,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o79
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c79_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c79_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c79_29
 
@@ -7702,123 +7702,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o80
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c80_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c80_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c80_29
 
@@ -7954,123 +7954,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o81
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c81_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c81_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c81_29
 
@@ -8206,123 +8206,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o82
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c82_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c82_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c82_29
 
@@ -8458,123 +8458,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o83
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c83_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c83_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c83_29
 
@@ -8710,123 +8710,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o84
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c84_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c84_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c84_29
 
@@ -8962,123 +8962,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o85
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c85_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c85_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c85_29
 
@@ -9214,123 +9214,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o86
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c86_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c86_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c86_29
 
@@ -9466,123 +9466,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o87
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c87_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c87_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c87_29
 
@@ -9718,123 +9718,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o88
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c88_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c88_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c88_29
 
@@ -9970,123 +9970,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o89
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c89_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c89_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c89_29
 
@@ -10222,123 +10222,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o90
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c90_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c90_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c90_29
 
@@ -10474,123 +10474,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o91
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c91_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c91_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c91_29
 
@@ -10726,123 +10726,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o92
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c92_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c92_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c92_29
 
@@ -10978,123 +10978,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o93
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c93_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c93_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c93_29
 
@@ -11230,123 +11230,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o94
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c94_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c94_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c94_29
 
@@ -11482,123 +11482,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o95
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c95_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c95_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c95_29
 
@@ -11734,123 +11734,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o96
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c96_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c96_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c96_29
 
@@ -11986,123 +11986,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o97
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c97_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c97_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c97_29
 
@@ -12238,123 +12238,123 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o98
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c98_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c98_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c98_29
 
@@ -12490,122 +12490,122 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125o99
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_0
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_1
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_2
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_3' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_3' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_3
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_4' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_4' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_4
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_5
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_6' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_6' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_6
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_7' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_7' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_7
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_8' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_8' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_8
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_9' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_9' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_9
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_10' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_10' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_10
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_11' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_11' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_11
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_12' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_12' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_12
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_13' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_13' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_13
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_14' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_14' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_14
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_15' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_15' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_15
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_16' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_16' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_16
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_17' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_17' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_17
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_18' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_18' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_18
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_19' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_19' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_19
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_20' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_20' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_20
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_21' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_21' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_21
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_22' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_22' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_22
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_23' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_23' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_23
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_24' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_24' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_24
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_25' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_25' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_25
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_26' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_26' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_26
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_27' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_27' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_27
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_28' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_28' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_28
 
-/-- info: 'TDLean.Constructive.Cx.z1125c99_29' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.z1125c99_29' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.z1125c99_29
