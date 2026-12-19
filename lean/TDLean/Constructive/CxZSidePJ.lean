@@ -30,6 +30,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
+
 /-- The constant of the side bound. -/
 abbrev cZS : Q := (mq 14 * invSucc 4) * c1q + (mq 8 * invSucc 4) * invSucc 13 + (mq 6 * invSucc 4) * (invSucc 13 + invSucc 13) +
   (mq 6 * invSucc 4) * c2q
@@ -234,7 +242,7 @@ theorem lc_dom {Kη : Nat} {h : Q} (hh : Q.Le (mq 23) h) :
       Q.Le 0 (mq 9 * invSucc 7 * invSucc 528))) (R.sub_nonneg hH)) ?_)
     exact RE.eqv [H] (e1 := .mul (.const (mq 9 * invSucc 7 * invSucc 528)) (.add (.var 0) (.neg (.const (mq 529)))))
       (e2 := .add (.mul (.var 0) (.const (mq 9 * invSucc 7 * (1 + invSucc 528))))
-        (.neg (.mul (.const (mq 9 * invSucc 7)) (.add (.var 0) (.const 1))))) fun v => by qrc
+        (.neg (.mul (.const (mq 9 * invSucc 7)) (.add (.var 0) (.const 1))))) fun v => by qrcN
   have st2 := R.mul_le_mul_left' hH0 exp_c2
   exact R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.le_trans st1 st2)
 
@@ -370,7 +378,7 @@ theorem pj_core {p roots : List Cx} (hp : ∀ x, Eqv (peval p x) (prodLin roots 
         (.add (.add (.var 0) (.var 1)) (.neg (.const c1q))))
         (.neg (.mul (.const (mq 8 * invSucc 4)) (.add (.add (.add (.var 0) (.var 1)) (.var 2)) (.const (invSucc 13))))))
         (.neg (.mul (.add (.const βq) (.neg (.const (-βq)))) (.add (.const (invSucc 13)) (.const (invSucc 13))))))))
-    (e2 := .add (.var 3) (.neg (.neg (.add (.const cZS) (.mul (.const (mq 8 * invSucc 4)) (.var 2)))))) fun v => by qrc
+    (e2 := .add (.var 3) (.neg (.neg (.add (.const cZS) (.mul (.const (mq 8 * invSucc 4)) (.var 2)))))) fun v => by qrcN
 
 end Cx
 

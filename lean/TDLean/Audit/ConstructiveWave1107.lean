@@ -18,11 +18,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qyR_bd
 
-/-- info: 'TDLean.Constructive.Cx.qyC' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.qyC' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qyC
 
-/-- info: 'TDLean.Constructive.Cx.qy_qC' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.qy_qC' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qy_qC
 
