@@ -15,7 +15,6 @@ open Q
 
 namespace Cx
 
-set_option linter.style.longLine false
 
 /-- **The closing inequality of Turing's criterion**, from bounds on its atoms: `D = y₂ − y₁ ≡ d`, the integral
   `I ≤ Iq`, `π/2 ≤ PH`, `π ≥ P`, the zero sum `S ≥ Sq`, the tiny `X ≤ xq` and the two absolute values. -/

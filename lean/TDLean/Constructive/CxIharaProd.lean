@@ -23,6 +23,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
+
 theorem ihp_I1 (g : Nat) (x y lam B A E : R) :
     R.Eqv ((R.ofQ (mq (16 * (g + 1) * (g + 1)))) * ((B * B) + (A * A)))
       (((E * E) * (E * E)) + ((((R.ofQ (mq (8 * (g + 1) * (g + 1)))) * (A * A)) + (((((R.ofQ (mq (4 * (g + 1)))) * B) + (-(E * E))) * (((R.ofQ (mq (4 * (g + 1)))) * B) + (-(E * E)))) + ((R.ofQ (mq 2)) * (((R.ofQ (mq (4 * (g + 1)))) + (-(lam * lam))) * (E * E))))) + ((R.ofQ (mq 2)) * ((((R.ofQ (mq (4 * (g + 1) * (g + 1)))) * (A * A)) + ((R.ofQ (mq (4 * (g + 1)))) * (B * (E * E)))) + (-(((E * E) * (E * E)) + (((R.ofQ (mq (4 * (g + 1)))) + (-(lam * lam))) * (E * E)))))))) :=
@@ -146,7 +154,7 @@ theorem ihp_L2 (e : Nat) (K N : R) :
       (((R.ofQ (mq 136)) * (R.ofQ (invSucc (137 * (e * e * e * e + 4 * (e * e * e) + 6 * (e * e) + 4 * e) + 136)))) + (R.ofQ (invSucc (137 * (e * e * e * e + 4 * (e * e * e) + 6 * (e * e) + 4 * e) + 136)))) :=
   RE.eqv [K, N] (e1 := .mul (.mul (.const (invSucc e)) (.const (invSucc e))) (.mul (.const (invSucc e)) (.const (invSucc e))))
     (e2 := .add (.mul (.const (mq 136)) (.const (invSucc (137 * (e * e * e * e + 4 * (e * e * e) + 6 * (e * e) + 4 * e) + 136)))) (.const (invSucc (137 * (e * e * e * e + 4 * (e * e * e) + 6 * (e * e) + 4 * e) + 136))))
-    fun v => by qrc
+    fun v => by qrcN
 
 theorem ihp_L3 (e : Nat) (K N : R) :
     R.Eqv ((-K) * (-K))

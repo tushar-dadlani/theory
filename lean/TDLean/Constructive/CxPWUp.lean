@@ -308,7 +308,7 @@ theorem pu_q4 (i : Q) (h0 : Q.Le 0 i) (h1 : Q.Le i 1) (c : Q) (hc : Q.Le 0 c) :
     Q.Le (c * (mq 4 * i * (mq 4 * i) * (mq 4 * i) * (mq 4 * i))) (c * mq 256 * (i * i)) := by
   have hii : Q.Le (i * i) 1 := Q.le_trans (Q.mul_le_mul_left' h0 h1) (Q.le_trans (Q.le_of_eqv (qmul1 i)) h1)
   have e : Q.Eqv (c * (mq 4 * i * (mq 4 * i) * (mq 4 * i) * (mq 4 * i))) (c * mq 256 * (i * i) * (i * i)) := by
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
   refine Q.le_trans (Q.le_of_eqv e) (Q.le_trans (Q.mul_le_mul_left' (Q.mul_nonneg (Q.mul_nonneg hc (ofInt_nonneg _))
     (Q.mul_nonneg h0 h0)) hii) (Q.le_of_eqv (qmul1 _)))
 
@@ -328,7 +328,7 @@ theorem pu_Y_pt (Y' : Nat) (n : Nat) (u : R) (hu : R.Le (R.ofQ (mq n)) (R.abs u)
   have e2 : Q.Eqv ((mq (puK0 S.L) * mq 256 * (invSucc n * invSucc n)) * mq (2 * (E + 1)))
       (mq (puK0 S.L * 256 * (2 * (E + 1))) * (invSucc n * invSucc n)) := by
     generalize invSucc n = i; generalize puK0 S.L = c
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
   exact Q.le_trans (Q.le_of_eqv e1) (Q.le_trans (Q.mul_le_mul (Q.mul_nonneg (ofInt_nonneg _) (Q.mul_nonneg (Q.mul_nonneg (Q.mul_nonneg h0' h0') h0') h0')) q (ofInt_nonneg _) (Q.le_refl _)) (Q.le_of_eqv e2))
 
 include hb hfr hPF in
@@ -348,7 +348,7 @@ theorem pu_GY_bd (Y' : Nat) (u : R) : R.Le (norm (puG S b ⟨u, R.ofQ (mq (Y' + 
   have h0 : Q.Le 0 (mq (2 * (1 + 1)) * invSucc 0) := Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)
   refine R.le_trans (pu_far_mix S hb hfr (pu_Y_im Y' u) (kmul_far (pu_Y_far Y' u)) h0 h0 hK hK) (R.le_of_eqv (R.ofQ_eqv ?_))
   generalize puK0 S.L = c
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem pu_absY (Y' : Nat) : R.Le (R.abs (R.ofQ (mq (Y' + 1)))) (R.ofQ (mq (Y' + 1))) := R.abs_ofQ_le (mq_abs_le _)
 
@@ -367,10 +367,10 @@ def pu_Y_loc (Y' : Nat) : (ω : Nat → Nat → Nat) ×' LocUC (fun u => puF S b
 theorem pu_q_mix (i y : Q) (hi0 : Q.Le 0 i) (hy0 : Q.Le 0 y) (hy1 : Q.Le y 1) (c e : Q) (hc : Q.Le 0 c) (he : Q.Le 0 e) :
     Q.Le (c * (mq 4 * i * (mq 4 * i) * (mq 4 * y) * (mq 4 * y)) * e) (c * mq 256 * e * y * (i * i)) := by
   have e1 : Q.Eqv (c * (mq 4 * i * (mq 4 * i) * (mq 4 * y) * (mq 4 * y)) * e) (c * mq 256 * e * (i * i) * y * y) := by
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
   have e2 : Q.Eqv (c * mq 256 * e * (i * i) * y * 1) (c * mq 256 * e * y * (i * i)) := by
     unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; iring
+      show (1 : Q).den = 1 from rfl]; iring
   exact Q.le_trans (Q.le_of_eqv e1) (Q.le_trans (Q.mul_le_mul_left' (Q.mul_nonneg (Q.mul_nonneg (Q.mul_nonneg
     (Q.mul_nonneg hc (ofInt_nonneg _)) he) (Q.mul_nonneg hi0 hi0)) hy0) hy1) (Q.le_of_eqv e2))
 
@@ -391,7 +391,7 @@ theorem pu_Y_tail (Y' : Nat) (i : Nat) (u : R) (hu : R.Le (R.ofQ (mq (0 + 1 + i)
   refine R.eqv_trans ?_ (R.mul_respects (R.eqv_refl _) (R.eqv_symm (r2_eqv i)))
   refine R.eqv_trans (R.ofQ_eqv ?_) (ofQ_mul2 _ _)
   generalize invSucc i = a; generalize invSucc Y' = y; unfold puCY; generalize puK0 S.L = c
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 include hb hfr hPF in
 theorem pu_Y_mid (Y' : Nat) (u : R) :
@@ -407,7 +407,7 @@ theorem pu_Y_mid (Y' : Nat) (u : R) :
   have e : Q.Eqv (mq (puK0 S.L) * mq 256 * mq (2 * (E + 1)) * invSucc Y' * 1) (mq (puCY S E) * invSucc Y') := by
     unfold puCY; generalize invSucc Y' = y; generalize puK0 S.L = c
     unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul, show (1 : Q).num = 1 from rfl,
-      show (1 : Q).den = 1 from rfl]; push_cast; iring
+      show (1 : Q).den = 1 from rfl]; iring
   exact Q.le_trans (Q.mul_le_mul_left' (Q.mul_nonneg (Q.mul_nonneg (Q.mul_nonneg (ofInt_nonneg _) (ofInt_nonneg _))
     (ofInt_nonneg _)) hy) hyy) (Q.le_of_eqv e)
 
@@ -469,7 +469,7 @@ theorem pu_vside (Y : Q) (hY : Q.Le 0 Y) (N : Nat) {x : Q} (hx : Q.Le (mq (N + 1
       (Q.mul_nonneg (invSucc_nonneg N) (invSucc_nonneg N))) (Q.mul_le_mul_left' (Q.mul_nonneg (ofInt_nonneg _) (ofInt_nonneg _)) hii)
       (ofInt_nonneg _) (Q.le_refl _)) (Q.le_of_eqv ?_))
   unfold puCY; generalize invSucc N = i; generalize puK0 S.L = c
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 end Shift
 

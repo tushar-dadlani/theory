@@ -15,7 +15,6 @@ open Q
 
 namespace Cx
 
-set_option linter.style.longLine false
 set_option maxRecDepth 20000
 
 /-! ### Expansion `X10m2_68`: centre `1793/2048 + 105079/1024 i`, for `[513/1024, 5/4] × [13039/128, 52923/512]`, `N₀ = 275`, `K = 30` -/

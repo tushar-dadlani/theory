@@ -18,7 +18,6 @@ open Q
 
 namespace Cx
 
-set_option linter.style.longLine false
 
 /-- The rational side conditions of a far piece (`σ ∈ [17/10, b]`, constant `c = 7`). -/
 def pcChkF (sa sb b p q m A B : Q) (bx : ZBox) : Bool :=

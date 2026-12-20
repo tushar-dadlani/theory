@@ -112,7 +112,7 @@ theorem R.HasDerivIQ.lin_mul {U u : R → R} {a b c : Q} {ω : Nat → Nat} {Bc 
     R.HasDerivIQ (fun x => (x + -R.ofQ c) * U x) (fun x => U x + (x + -R.ofQ c) * u x) a b
       (fun k => ω (Bc * (2 * k + 1 + 1)) + ω 0 + (Bu + 1) * (2 * k + 1 + 1)) := by
   intro k t t' ha htt hb hsm
-  beta_reduce at hsm
+  try dsimp only at hsm
   have hs1 : Q.Le (t' + -t) (invSucc (ω (Bc * (2 * k + 1 + 1)))) := Q.le_trans hsm (invSucc_anti (by omega))
   have hs0 : Q.Le (t' + -t) (invSucc (ω 0)) := Q.le_trans hsm (invSucc_anti (by omega))
   have hs2 : Q.Le (t' + -t) (invSucc ((Bu + 1) * (2 * k + 1 + 1))) := Q.le_trans hsm (invSucc_anti (by omega))
@@ -243,7 +243,7 @@ theorem R.HasDerivIQ.comp_pos {F G K GK : R → R} {c MF B : Nat} {a b : Q} {ωF
     R.HasDerivIQ (fun x => F (K x)) (fun x => G (K x) * GK x) a b
       (fun k => ωK (B * (2 * k + 1 + 1)) + (B + 1) * (ωF ((B + 1) * (2 * k + 1 + 1)) + 1)) := by
   intro k t t' ha htt hb hsm
-  beta_reduce at hsm
+  try dsimp only at hsm
   have ht : Q.Le t b := Q.le_trans htt hb
   have DK := hK (B * (2 * k + 1 + 1)) t t' ha htt hb (Q.le_trans hsm (invSucc_anti (Nat.le_add_right _ _)))
   have hw := absΔ_le htt (Q.le_trans hsm (invSucc_anti (Nat.le_add_left _ _)))
@@ -303,7 +303,7 @@ theorem normSq_derivIQ {γ γ' : R → Cx} {a b : Q} {ω : Nat → Nat} {B B' : 
     R.HasDerivIQ (fun x => normSq (γ x)) (fun x => R.ofQ 2 * ((γ x).re * (γ' x).re + (γ x).im * (γ' x).im)) a b
       (fun k => ω (2 * B * (2 * k + 1 + 1)) + ω 0 + (B' + 1) * (B' + 1) * (2 * k + 1 + 1)) := by
   intro k t t' ha htt hb hsm
-  beta_reduce at hsm ⊢
+  try dsimp only at hsm ⊢
   have ht : Q.Le t b := Q.le_trans htt hb
   have E1 := hd _ t t' ha htt hb (Q.le_trans hsm (invSucc_anti (by omega : ω (2 * B * (2 * k + 1 + 1)) ≤ _)))
   have E0 := hd 0 t t' ha htt hb (Q.le_trans hsm (invSucc_anti (by omega : ω 0 ≤ _)))

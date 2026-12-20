@@ -7,6 +7,7 @@
 -/
 import TDLean.Constructive.CxPlanch8
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -56,7 +57,7 @@ theorem sumRS_le (S Nn Kq : Nat) (hSM : S ≤ M)
     R.Le (R.sumR (fun j => norm (aRS k S Nn j) * norm (aRS k S Nn j)) Nn)
       (R.ofQ (mq 2) * R.ofQ (R.step (-mq S) (mq S) Nn) *
         ((intI (fun u => k u * conj (k u)) (kk_uci k hk hBk) (negmq_abs_le' hSM) (mq_abs_le' hSM)).re + epsRS S Kq)) := by
-  set st := R.ofQ (R.step (-mq S) (mq S) Nn)
+  iset st := R.ofQ (R.step (-mq S) (mq S) Nn)
   have hst : R.Le (R.ofQ 0) st := R.ofQ_le (stepS_nonneg S Nn)
   -- termwise
   have hterm : ∀ j, R.Le (norm (aRS k S Nn j) * norm (aRS k S Nn j))
@@ -80,8 +81,8 @@ theorem sumRS_le (S Nn Kq : Nat) (hSM : S ≤ M)
       (RSc (fun u => k u * conj (k u)) (-mq S) (mq S) Nn).re :=
     R.eqv_symm (RSc_re _ _ _ Nn)
   refine R.le_trans (R.le_of_eqv hre) ?_
-  set I := intI (fun u => k u * conj (k u)) (kk_uci k hk hBk) (negmq_abs_le' hSM) (mq_abs_le' hSM)
-  set Rs := RSc (fun u => k u * conj (k u)) (-mq S) (mq S) Nn
+  iset I := intI (fun u => k u * conj (k u)) (kk_uci k hk hBk) (negmq_abs_le' hSM) (mq_abs_le' hSM)
+  iset Rs := RSc (fun u => k u * conj (k u)) (-mq S) (mq S) Nn
   have h1 : R.Le (Rs.re + -I.re) (norm (I + -Rs)) := by
     refine R.le_trans (R.le_abs_self' _) (R.le_trans (R.le_of_eqv (R.eqv_trans (R.abs_respects (RE.eqv [Rs.re, I.re]
       (e1 := .add (.var 0) (.neg (.var 1))) (e2 := .neg (.add (.var 1) (.neg (.var 0)))) fun _ => by simp only [RE.ev]; qeqA))

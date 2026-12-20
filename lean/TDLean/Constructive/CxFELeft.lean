@@ -236,13 +236,13 @@ theorem pch_re (m m' : Nat) (h : m' = m + 1 ∨ m' = m) :
       (e1 := .add (.const (invSucc 3 + -(mq (m + 1) * invSucc 511))) (.neg (.const (invSucc 3 + -(mq m * invSucc 511)))))
       (e2 := .const (-invSucc 511)) fun v => ?_)) (R.abs_ofQ_eqv _))) (R.ofQ_le (by unfold Q.Le Q.abs invSucc; decide))
     simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-    simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; push_cast; iring
+    simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]; iring
   · refine R.le_trans (R.le_of_eqv (R.eqv_trans (R.abs_respects (RE.eqv []
       (e1 := .add (.const (invSucc 3 + -(mq m * invSucc 511))) (.neg (.const (invSucc 3 + -(mq m * invSucc 511)))))
       (e2 := .const 0) fun v => ?_)) (R.abs_ofQ_eqv _))) (R.ofQ_le (by unfold Q.Le Q.abs invSucc; decide))
     simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
     simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; iring
+      show (0 : Q).den = 1 from rfl]; iring
 
 theorem pch_step (I : Nat) (b : Q) (i : Nat) :
     R.Le (norm (ctr (Pch I b (i + 1)).1 (Pch I b (i + 1)).2 + -ctr (Pch I b i).1 (Pch I b i).2)) (R.ofQ (invSucc 511)) := by

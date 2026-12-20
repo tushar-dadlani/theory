@@ -171,7 +171,7 @@ theorem pfx_combB {A G : Nat} {X P Z : R} (hX : R.Le (R.ofQ 1) (R.ofQ (mq A) * X
     (R.le_trans (R.le_of_eqv hXP) (R.mul_le_mul_nonneg hP hZ))) (R.le_of_eqv ?_))
   exact RE.eqv [Z] (e1 := .mul (.const (mq A)) (.mul (.const (mq (26 * 26 * (G * G)))) (.var 0)))
     (e2 := .mul (.const (mq (A * (26 * 26 * (G * G))))) (.var 0)) fun v => by
-      simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
+      simp only [RE.ev]; generalize v 0 = x; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; iring
 
 /-- The constant of case B. -/
 def pfxKB : Nat := (2 * (pfxM + 1) * (pfxM + 1) + 1) * (26 * 26 * (GamB 3 26 * GamB 3 26))

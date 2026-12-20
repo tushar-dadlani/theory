@@ -37,6 +37,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "dbqN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; (try iring)))
+
+
 theorem dbl_piHalf_nn : R.Le (R.ofQ 0) R.piHalf :=
   R.le_trans (R.ofQ_le (by decide : Q.Le 0 qpiL)) piHalf_ge_cert
 
@@ -185,7 +193,7 @@ theorem dbl_gam {S T : Nat} {v : Cx} (hre : R.Le (R.ofQ (invSucc 3)) v.re) (hS :
     refine R.le_trans (R.le_of_eqv (normSq_respects e)) (R.le_trans (normSq_le_norm_sq _) (R.le_trans
       (rmul_le2 g g (R.ofQ_le (ofInt_nonneg _)) (norm_nonneg _)) (R.le_of_eqv ?_)))
     exact RE.eqv [] (e1 := .mul (.const (mq (GamB 3 1))) (.const (mq (GamB 3 1))))
-      (e2 := .const (mq (GamB 3 1 * GamB 3 1))) fun v => by dbq
+      (e2 := .const (mq (GamB 3 1 * GamB 3 1))) fun v => by dbqN
   have hC : R.Eqv (normSq (Gam (2 * 1 + 1) (S + 1) v hre hS1)) (normSq (Gam 3 S v hre hS)) :=
     normSq_respects (Gam_resp (eqv_refl _) _ _ _ _)
   refine R.le_trans (dbl_div_aux hl (R.mul_nonneg (R.ofQ_le (Q.mul_nonneg (invSucc_nonneg _) (invSucc_nonneg _)))
@@ -217,7 +225,7 @@ theorem dbl_expT (T : Nat) : R.Le (R.ofQ (invSucc ((T + 1) * 3 ^ (2 * T) - 1))) 
     refine R.le_trans (R.exp_mono (R.le_trans (R.mul_le_mul_nonneg R.piHalf_le_two (R.ofQ_le (ofInt_nonneg T)))
       (R.le_of_eqv (R.eqv_trans (R.eqv_symm (ofQ_mul2 _ _)) (R.ofQ_eqv (show Q.Eqv (2 * mq T) (mq (2 * T) * mq 1) by
         unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-          show (2 : Q).den = 1 from rfl]; push_cast; ring)))))) ?_
+          show (2 : Q).den = 1 from rfl]; push_cast; iring)))))) ?_
     refine R.le_trans (exp_pw_le (2 * T) e_le3) (R.le_of_eqv (R.ofQ_eqv ?_))
     rw [dbd_qpw]; exact jg_pq_nat 3 (2 * T)
   refine R.le_trans (R.le_of_eqv (R.exp_add _ _)) (R.le_trans (rmul_le2 h1 h2 (R.ofQ_le (ofInt_nonneg _))
@@ -235,7 +243,7 @@ theorem dbl_R_mul {A B : Nat} (hA : 1 ≤ A) (hB : 1 ≤ B) :
   have e : (a + 1) * (b + 1) - 1 + 1 = (a + 1) * (b + 1) := Nat.sub_add_cancel (Nat.mul_pos (Nat.succ_pos a)
     (Nat.succ_pos b))
   unfold Q.Eqv invSucc; simp only [mul_num, mul_den, e, show a + 1 - 1 + 1 = a + 1 from by omega,
-    show b + 1 - 1 + 1 = b + 1 from by omega]; push_cast; ring
+    show b + 1 - 1 + 1 = b + 1 from by omega]; push_cast; iring
 
 theorem dbl_ofQ_mul {a b : Q} {X Y : R} (ha : Q.Le 0 a) (hb : Q.Le 0 b) (hX : R.Le (R.ofQ a) X)
     (hY : R.Le (R.ofQ b) Y) : R.Le (R.ofQ (a * b)) (X * Y) :=
@@ -276,7 +284,7 @@ theorem dbl_Q3 {G4 GL E2 X : Nat} (hX : 1 ≤ X) :
     Nat.mul_pos (Nat.mul_pos (Nat.succ_pos _) (Nat.mul_pos (Nat.mul_pos (Nat.succ_pos _) (by decide))
       (Nat.succ_pos _))) (Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos _))
   have e := Nat.sub_add_cancel hp
-  unfold Q.Eqv invSucc; simp only [mul_num, mul_den, e, show x + 1 - 1 = x from by omega]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [mul_num, mul_den, e, show x + 1 - 1 = x from by omega]; push_cast; iring
 
 theorem dbl_Q5 {AP AE AG AZ : Nat} (h1 : 1 ≤ AP) (h2 : 1 ≤ AE) (h3 : 1 ≤ AG) (h4 : 1 ≤ AZ) :
     Q.Eqv (invSucc 63 * (invSucc (AP - 1) * ((invSucc (AE - 1) * invSucc (AG - 1)) * invSucc (AZ - 1))))
@@ -291,7 +299,7 @@ theorem dbl_Q5 {AP AE AG AZ : Nat} (h1 : 1 ≤ AP) (h2 : 1 ≤ AE) (h3 : 1 ≤ A
   have ee := Nat.sub_add_cancel hp
   unfold Q.Eqv invSucc; simp only [mul_num, mul_den, ee, show a + 1 - 1 = a from by omega,
     show b + 1 - 1 = b from by omega, show c + 1 - 1 = c from by omega, show e + 1 - 1 = e from by omega]
-  push_cast; ring
+  push_cast; iring
 
 /-- The constant of the lower bound. -/
 abbrev dbLA (d U : Nat) : Nat :=
@@ -313,7 +321,7 @@ theorem dbl_xi {d U : Nat} {z : Cx} (hz : R.Le (norm z) (R.ofQ (mq U)))
     exact R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc 1 + invSucc (4 * d + 3)))
       (e2 := .add (.const (invSucc 3)) (.mul (.const (invSucc 3)) (.const (1 + invSucc d)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)
   have hq0 : Q.Le 0 (invSucc (4 * d + 3)) := invSucc_nonneg _
   have hhalf : R.Le (R.ofQ (invSucc 1)) (jq + dbQ4 * (cI * z)).re :=
     R.le_trans (R.ofQ_le (Q.le_add_of_nonneg_right hq0)) hwre
@@ -367,7 +375,7 @@ theorem dbl_xi {d U : Nat} {z : Cx} (hz : R.Le (norm z) (R.ofQ (mq U)))
     refine Q.eqv_trans (Q.eqv_symm e) ?_
     generalize invSucc (4 * d + 3) = q
     unfold Q.Eqv invSucc; simp only [mul_num, mul_den, show (4 : Q).num = 4 from rfl,
-      show (4 : Q).den = 1 from rfl]; push_cast; ring
+      show (4 : Q).den = 1 from rfl]; push_cast; iring
   -- (E) `π^{−w}`
   have hE := dbl_nsq_half (expE_lowN (N := U + 1) (R.le_trans (R.ofQ_le (invSucc_nonneg 3)) hre4)
     (R.le_trans (dbl_re_le W) hWn))
@@ -389,7 +397,7 @@ theorem dbl_xi {d U : Nat} {z : Cx} (hz : R.Le (norm z) (R.ofQ (mq U)))
     exact R.le_of_eqv (RE.eqv [] (e1 := .add (.const 1) (.const (invSucc (2 * d + 1))))
       (e2 := .add (.const (invSucc 1 + invSucc (4 * d + 3))) (.const (invSucc 1 + invSucc (4 * d + 3)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv invSucc; simp only [add_num, add_den, show (1 : Q).num = 1 from rfl,
-          show (1 : Q).den = 1 from rfl]; push_cast; ring)
+          show (1 : Q).den = 1 from rfl]; push_cast; iring)
   have hZ : R.Le (R.ofQ (invSucc (2 * ((zK (2 * d + 1) + 1) * (zK (2 * d + 1) + 1)) - 1)))
       (normSq (zetaC 3 ((U + 1) + (U + 1)) (W + W) (FD_cdom hw).1.1 (FD_cdom hw).1.2 ⟨4 * d + 3, (FD_cdom hw).2⟩)) :=
     dbl_nsq_half (R.le_of_le_of_eqv (zeta_lower zh) (norm_respects (zeta_eqv_zetaC zh _ _ _)))
@@ -455,7 +463,7 @@ theorem dbl_LA_le (d U : Nat) : dbLA d U ≤ dbLK d * 3888 ^ U := by
   generalize 2 * ((Z0' + 1) * (Z0' + 1)) = Z
   generalize (4 * d + 4) * (4 * d + 4) = P
   have h4 : 4 ^ (U + 1) * 4 ^ (U + 1) = 16 * 16 ^ U := by
-    rw [Nat.pow_succ, show (16 : Nat) = 4 * 4 from rfl, Nat.mul_pow]; ring
+    rw [Nat.pow_succ, show (16 : Nat) = 4 * 4 from rfl, Nat.mul_pow]; iring
   have h3 : (2 * U + 1) * 3 ^ (2 * (2 * U)) ≤ 243 ^ U := by
     have e : 3 ^ (2 * (2 * U)) = 81 ^ U := by
       rw [← Nat.mul_assoc, Nat.pow_mul, show (3 : Nat) ^ (2 * 2) = 81 from rfl]
@@ -465,9 +473,9 @@ theorem dbl_LA_le (d U : Nat) : dbLA d U ≤ dbLK d * 3888 ^ U := by
   rw [h4, e2]
   have m := Nat.mul_le_mul_left (64 * P * (2 * 16) * (G * (L * 8) * (E * E)) * Z * 16 ^ U) h3
   calc 64 * P * (2 * (16 * 16 ^ U) * (G * (L * 8 * ((2 * U + 1) * 3 ^ (2 * (2 * U)))) * (E * E)) * Z)
-      = 64 * P * (2 * 16) * (G * (L * 8) * (E * E)) * Z * 16 ^ U * ((2 * U + 1) * 3 ^ (2 * (2 * U))) := by ring
+      = 64 * P * (2 * 16) * (G * (L * 8) * (E * E)) * Z * 16 ^ U * ((2 * U + 1) * 3 ^ (2 * (2 * U))) := by as_aux_lemma => iring
     _ ≤ 64 * P * (2 * 16) * (G * (L * 8) * (E * E)) * Z * 16 ^ U * 243 ^ U := m
-    _ = 64 * P * (2 * 16 * (G * (L * 8) * (E * E)) * Z) * (16 ^ U * 243 ^ U) := by ring
+    _ = 64 * P * (2 * 16 * (G * (L * 8) * (E * E)) * Z) * (16 ^ U * 243 ^ U) := by as_aux_lemma => iring
 
 /-- **The lower bound in clean form**: for `‖z‖ ≤ U` and `|Im z| ≥ 1 + 1/(d+1)`,
 `|H_0(z)|² ≥ 1/(K_d·3888^U)`. -/

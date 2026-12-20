@@ -151,7 +151,7 @@ theorem zf_model_gen (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 
   have g1 : R.Le (R.ofQ (mq T1 + -qH)) (zcT T1 + a₀).im := lo_of_absQ hγ1
   have g2 : R.Le (zcT T1 + a₀).im (R.ofQ (mq T1 + qH)) := hi_of_absQ hγ1
   have q2 : Q.Le (mq T1) ((mq T1 + -qH) + (mq T1 + -qH)) := by
-    unfold Q.Le mq ofInt qH; simp only [add_num, add_den, neg_num, neg_den]; push_cast; omega
+    unfold Q.Le mq ofInt qH; simp only [add_num, add_den, neg_num, neg_den]; omega
   have hγγ : R.Le (R.ofQ (mq T1)) ((zcT T1 + a₀).im + (zcT T1 + a₀).im) :=
     R.le_trans (R.le_trans (R.ofQ_le q2)
       (R.le_of_eqv (RE.eqv [] (e1 := .const ((mq T1 + -qH) + (mq T1 + -qH)))
@@ -163,12 +163,12 @@ theorem zf_model_gen (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 
     have h := R.ofQ_le_reflect (R.le_trans (R.le_trans (R.le_of_eqv (RE.eqv []
       (e1 := .const ((mq T1 + -qH) + (mq T1 + -qH))) (e2 := .add (.const (mq T1 + -qH)) (.const (mq T1 + -qH)))
       fun _ => Q.eqv_refl _)) (R.add_le_add g1 g1)) g4)
-    unfold Q.Le mq ofInt at h; simp only [qH, add_num, add_den, neg_num, neg_den] at h; push_cast at h; omega
+    unfold Q.Le mq ofInt at h; simp only [qH, add_num, add_den, neg_num, neg_den] at h; omega
   have h21 : T2 ≤ 2 * T1 + 2 := by
     have h := R.ofQ_le_reflect (R.le_trans g3 (R.le_trans (R.add_le_add g2 g2) (R.le_of_eqv (RE.eqv []
       (e1 := .add (.const (mq T1 + qH)) (.const (mq T1 + qH))) (e2 := .const ((mq T1 + qH) + (mq T1 + qH)))
       fun _ => Q.eqv_refl _))))
-    unfold Q.Le mq ofInt at h; simp only [qH, add_num, add_den, neg_num, neg_den] at h; push_cast at h; omega
+    unfold Q.Le mq ofInt at h; simp only [qH, add_num, add_den, neg_num, neg_den] at h; omega
   have res := zf_log_root_gen a b hdeg hT1 h12 h21 hbig ha hza hγ1 hγ2
   have hM := MmL_mono a b C0n (blen_mono (show T2 + 8 ≤ 2 * T1 + 10 by omega))
   exact R.le_trans res (R.add_le_add (R.le_refl _) (R.neg_le_neg (R.ofQ_le (invSucc_anti (by omega)))))

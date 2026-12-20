@@ -163,7 +163,7 @@ theorem RpP_pos {N N1 : Nat} (hN1 : (N + 1) * (N + 1) ≤ N1 + 1) {a b a' b' : N
 /-- **`|sin y| ≥ ½`** for `|π/2 − y| ≤ 1`. -/
 theorem sin_half_of {y : R} (h : R.Le (R.abs (R.piHalf + -y)) (R.ofQ (mq 1))) :
     R.Le (R.ofQ (invSucc 1)) (R.abs (R.sin y)) := by
-  have hq := R.cos_ge_quad (le_refl 1) h
+  have hq := R.cos_ge_quad (Nat.le_refl 1) h
   have hdd : R.Le ((R.piHalf + -y) * (R.piHalf + -y)) (R.ofQ (mq 1) * R.ofQ (mq 1)) :=
     R.le_trans (R.le_abs_self' _) (R.le_trans (R.le_of_eqv (R.abs_mul_eqv _ _)) (rmul_le2 h h (R.ofQ_le (ofInt_nonneg 1)) (R.abs_nonneg _)))
   refine R.le_trans (R.le_of_eqv ?_) (R.le_trans (R.add_le_add (R.le_refl (R.ofQ 1)) (R.neg_le_neg
@@ -187,7 +187,7 @@ theorem ellc_ex {y : R} {C0 : Nat} (hc : R.Le (R.ofQ (invSucc C0)) (R.cos y))
     R.le_trans hd (R.ofQ_le (by unfold Q.Le invSucc mq ofInt; decide))
   have hcos : R.Le (R.cos y) (R.ofQ (invSucc 1)) :=
     R.le_trans (R.le_abs_self' _) (R.le_trans (R.le_of_eqv (R.abs_respects (R.eqv_symm (R.sin_piHalf_sub y))))
-      (R.le_trans (R.abs_sin_le_abs (le_refl 1) hd1) hd))
+      (R.le_trans (R.abs_sin_le_abs (Nat.le_refl 1) hd1) hd))
   have hle : R.Le (R.log _ pb) (R.ofQ 0) := by
     refine R.le_of_exp_le (R.le_trans (R.le_of_eqv (R.exp_log _ pb)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg 2)) hcos)
       (R.le_of_eqv (R.eqv_trans ?_ (R.eqv_symm R.exp_zero)))))

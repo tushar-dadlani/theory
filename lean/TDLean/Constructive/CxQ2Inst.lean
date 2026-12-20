@@ -87,7 +87,7 @@ theorem cos_le_gap {yq : Q} {T : Nat} (hyπ : R.Le (R.ofQ yq) R.piHalf)
       unfold Q.Le; change (1 : Int) * 1 ≤ 1 * ((T + 1 : Nat) : Int); push_cast; omega)))
   refine ⟨hd0, hdT, ?_⟩
   refine R.le_trans (R.le_of_eqv (R.eqv_symm (R.sin_piHalf_sub _))) (R.le_trans (R.le_abs_self' _) ?_)
-  exact R.le_trans (R.abs_sin_le_abs (le_refl 1) hd1) (R.le_of_eqv_of_le (R.abs_of_nonneg hd0) hdT)
+  exact R.le_trans (R.abs_sin_le_abs (Nat.le_refl 1) hd1) (R.le_of_eqv_of_le (R.abs_of_nonneg hd0) hdT)
 
 section QI
 variable {C0 : Nat} {y0 : Q} (hy0 : Q.Le 0 y0)

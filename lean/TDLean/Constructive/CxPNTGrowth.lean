@@ -57,38 +57,38 @@ theorem lt_pow_gen (g m : Nat) : g * g * (8 * (2 ^ m * 2 ^ m * 2 ^ m)) < 2 ^ (2 
     Nat.mul_pos (by decide) (Nat.mul_pos (Nat.mul_pos (Nat.two_pow_pos m) (Nat.two_pow_pos m)) (Nat.two_pow_pos m))
   have e : 2 ^ (2 * g + 3 * m + 3) = 2 ^ (2 * g) * (8 * (2 ^ m * 2 ^ m * 2 ^ m)) := by
     rw [Nat.pow_add, Nat.pow_add, show 3 * m = m + m + m by omega, Nat.pow_add, Nat.pow_add]
-    generalize 2 ^ (2 * g) = A; generalize 2 ^ m = P; ring
+    generalize 2 ^ (2 * g) = A; generalize 2 ^ m = P; iring
   rw [e]; exact Nat.mul_lt_mul_of_pos_right (sq_lt_pow g) hpos
 
 theorem zQ_gen (c z T P : Nat) (hT : T + 8 ≤ P) :
     40 * (1 + c * (2 * (T + 3) + 3 + 1)) * z ≤ 40 * z * (c + 1) * (2 * P) := by
   have h1 : c * (2 * (T + 3) + 3 + 1) ≤ c * (2 * P) := Nat.mul_le_mul_left c (by omega)
   have h2 : 1 + c * (2 * (T + 3) + 3 + 1) ≤ (c + 1) * (2 * P) := by
-    have e : (c + 1) * (2 * P) = c * (2 * P) + 2 * P := by ring
+    have e : (c + 1) * (2 * P) = c * (2 * P) + 2 * P := by iring
     omega
   have h3 := Nat.mul_le_mul_left 40 (Nat.mul_le_mul_right z h2)
-  have e1 : 40 * (1 + c * (2 * (T + 3) + 3 + 1)) * z = 40 * ((1 + c * (2 * (T + 3) + 3 + 1)) * z) := by ring
-  have e2 : 40 * z * (c + 1) * (2 * P) = 40 * ((c + 1) * (2 * P) * z) := by ring
+  have e1 : 40 * (1 + c * (2 * (T + 3) + 3 + 1)) * z = 40 * ((1 + c * (2 * (T + 3) + 3 + 1)) * z) := by iring
+  have e2 : 40 * z * (c + 1) * (2 * P) = 40 * ((c + 1) * (2 * P) * z) := by iring
   rw [e1, e2]; exact h3
 
 theorem zG_gen (a b g m : Nat) (hq : a ≤ g * (2 * 2 ^ m)) (hs : b ≤ 2 * 2 ^ m) :
     Nat.log2 (a * a * b) + 1 ≤ 2 * g + 3 * m + 3 := by
   have hp := Nat.mul_le_mul (Nat.mul_le_mul hq hq) hs
   have e : g * (2 * 2 ^ m) * (g * (2 * 2 ^ m)) * (2 * 2 ^ m) = g * g * (8 * (2 ^ m * 2 ^ m * 2 ^ m)) := by
-    generalize 2 ^ m = P; ring
+    generalize 2 ^ m = P; iring
   rw [e] at hp
   have := pl2_le (k := 2 * g + 3 * m + 2) (Nat.lt_of_le_of_lt hp (lt_pow_gen g m))
   omega
 
 theorem zA_gen (z g m : Nat) (h : z ≤ 2 * g + 3 * m + 3) : 128 * (z + 8) ≤ 128 * (2 * g + 11) * (m + 1) := by
-  have e : 128 * (2 * g + 11) * (m + 1) = 128 * (2 * g + 11) + 256 * (g * m) + 1408 * m := by ring
+  have e : 128 * (2 * g + 11) * (m + 1) = 128 * (2 * g + 11) + 256 * (g * m) + 1408 * m := by iring
   omega
 
 theorem den_gen (x X d M : Nat) (h : x ≤ X * M) (hM : 1 ≤ M) : (4 * x + 3 + 1) * d ≤ (4 * X + 4) * d * M := by
   have h1 : 4 * x + 3 + 1 ≤ (4 * X + 4) * M := by
-    have e : (4 * X + 4) * M = 4 * (X * M) + 4 * M := by ring
+    have e : (4 * X + 4) * M = 4 * (X * M) + 4 * M := by iring
     omega
-  have e : (4 * X + 4) * d * M = (4 * X + 4) * M * d := by ring
+  have e : (4 * X + 4) * d * M = (4 * X + 4) * M * d := by iring
   rw [e]; exact Nat.mul_le_mul_right d h1
 
 theorem QB_gen (T M a dz dm x c3 w e A Kd X : Nat) (hM : 1 ≤ M) (hdz : dz ≤ 9 * e * a) (ha : a ≤ A * M)
@@ -99,27 +99,27 @@ theorem QB_gen (T M a dz dm x c3 w e A Kd X : Nat) (hM : 1 ≤ M) (hdz : dz ≤ 
   have hdz' : dz ≤ 9 * e * A * M := by
     have := Nat.mul_le_mul_left (9 * e) ha; rw [← Nat.mul_assoc] at this; omega
   have hdm' : dm + 1 ≤ (10 * Kd + 1) * M ^ 9 := by
-    have e : (10 * Kd + 1) * M ^ 9 = 10 * (Kd * M ^ 9) + M ^ 9 := by ring
+    have e : (10 * Kd + 1) * M ^ 9 = 10 * (Kd * M ^ 9) + M ^ 9 := by iring
     omega
   have hG : (T + 5) * dz * (12 * (dm + 1)) ≤ (T + 5) * (9 * e * A * M) * (12 * ((10 * Kd + 1) * M ^ 9)) :=
     Nat.mul_le_mul (Nat.mul_le_mul_left _ hdz') (Nat.mul_le_mul_left 12 hdm')
   have eG : (T + 5) * (9 * e * A * M) * (12 * ((10 * Kd + 1) * M ^ 9)) =
-      (T + 5) * (108 * e * A * (10 * Kd + 1)) * (M * M ^ 9) := by ring
+      (T + 5) * (108 * e * A * (10 * Kd + 1)) * (M * M ^ 9) := by iring
   have h10 : 1 ≤ (T + 5) * (M * M ^ 9) := Nat.mul_pos (by omega) (Nat.mul_pos hM h9)
   have hc : c3 ≤ c3 * ((T + 5) * (M * M ^ 9)) := Nat.le_mul_of_pos_right c3 h10
   have hF : (T + 5) * dz * (12 * (dm + 1)) + c3 ≤ (T + 5) * (108 * e * A * (10 * Kd + 1) + c3) * (M * M ^ 9) := by
     have e2 : (T + 5) * (108 * e * A * (10 * Kd + 1) + c3) * (M * M ^ 9) =
-        (T + 5) * (108 * e * A * (10 * Kd + 1)) * (M * M ^ 9) + c3 * ((T + 5) * (M * M ^ 9)) := by ring
+        (T + 5) * (108 * e * A * (10 * Kd + 1)) * (M * M ^ 9) + c3 * ((T + 5) * (M * M ^ 9)) := by iring
     omega
   have hW : 2 * (w + 16 * x + 23 + 1) ≤ 2 * (w + 16 * X + 24) * M ^ 9 := by
     have h16 := Nat.mul_le_mul_left 16 hx
     have hw : w ≤ w * M ^ 9 := Nat.le_mul_of_pos_right w h9
-    have e : 2 * (w + 16 * X + 24) * M ^ 9 = 2 * (w * M ^ 9) + 32 * (X * M ^ 9) + 48 * M ^ 9 := by ring
+    have e : 2 * (w + 16 * X + 24) * M ^ 9 = 2 * (w * M ^ 9) + 32 * (X * M ^ 9) + 48 * M ^ 9 := by iring
     omega
   refine Nat.le_trans (Nat.mul_le_mul hF hW) (Nat.le_of_eq ?_)
   generalize 108 * e * A * (10 * Kd + 1) + c3 = K1
   generalize w + 16 * X + 24 = K2
-  ring
+  iring
 
 theorem pE1_gen (d K M j : Nat) (h : d ≤ K * M) : 4 * d + j + 4 ≤ 4 * K * M + j + 4 := by
   have := Nat.mul_le_mul_left 4 h; rw [← Nat.mul_assoc] at this; omega
@@ -163,6 +163,10 @@ theorem EbdG_mono (e j T : Nat) {q q' p p' : Nat} (hq : q ≤ q') (hp : p ≤ p'
 theorem EbdG_nonneg (e q p j T : Nat) : Q.Le 0 (EbdG e q p j T) := by
   unfold Q.Le; simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; omega
 
+private theorem hL_alg1 (K m : Nat) : 6 * K * (m + 1) ^ 10 = 6 * (K * (m + 1) ^ 9 * (m + 1)) := by iring
+
+private theorem hL_alg2 (d m : Nat) : 6 * d * m = 6 * (d * m) := by iring
+
 theorem hL_of_m {N T m : Nat} (hT : T + 8 ≤ 2 ^ m) (hL : R.Le (R.ofQ (mq (6 * gKd * (m + 1) ^ 10))) (R.lnat N)) :
     R.Le (R.ofQ (mq (6 * (zdT T).den)) * R.lnat (T + 1)) (R.lnat N) := by
   have hl : R.Le (R.lnat (T + 1)) (R.ofQ (mq m)) := lnat_le_pow2 (by omega)
@@ -171,8 +175,8 @@ theorem hL_of_m {N T m : Nat} (hT : T + 8 ≤ 2 ^ m) (hL : R.Le (R.ofQ (mq (6 * 
   have hn : 6 * d * m ≤ 6 * gKd * (m + 1) ^ 10 := by
     generalize gKd = K at hd ⊢
     have h1 : d * m ≤ K * (m + 1) ^ 9 * (m + 1) := Nat.mul_le_mul hd (Nat.le_succ m)
-    have e : 6 * K * (m + 1) ^ 10 = 6 * (K * (m + 1) ^ 9 * (m + 1)) := by ring
-    have e2 : 6 * d * m = 6 * (d * m) := by ring
+    have e : 6 * K * (m + 1) ^ 10 = 6 * (K * (m + 1) ^ 9 * (m + 1)) := hL_alg1 K m
+    have e2 : 6 * d * m = 6 * (d * m) := hL_alg2 d m
     omega
   refine R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) hl) (R.le_trans (R.le_of_eqv ?_) (R.le_trans (mq_cast_le hn) hL))
   exact RE.eqv [] (e1 := .mul (.const (mq (6 * d))) (.const (mq m))) (e2 := .const (mq (6 * d * m))) fun v => by qrpr

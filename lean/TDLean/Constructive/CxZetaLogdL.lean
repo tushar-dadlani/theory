@@ -26,6 +26,15 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrprN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
+    show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; try iring))
+
+
 /-- **`‖xy‖ ≥ g`** from `‖x‖ ≥ a`, `‖y‖ ≥ b` and `4g² ≤ (ab)²`. -/
 theorem norm_mul_lowR {x y : Cx} {a b : R} {g : Q} (hg : 0 < g.num) (ha : R.Le (R.ofQ 0) a)
     (hb : R.Le (R.ofQ 0) b) (hx : R.Le a (norm x)) (hy : R.Le b (norm y))
@@ -72,7 +81,7 @@ theorem landau_nat (B F L0 n K : Nat) :
   exact RE.eqv [] (e1 := .add (.mul (.const 1) (.const (mq (B * (2 * (F + 1))))))
       (.add (.mul (.mul (.const (mq 4)) (.add (.const (mq L0)) (.const 2))) (.mul (.const (mq (9 + 1))) (.const (mq (9 + 1)))))
         (.mul (.const 1) (.mul (.const (mq n)) (.mul (.const (mq (2 * (0 + 1)))) (.mul (.const 1) (.const (mq (2 * (9 + 1))))))))))
-    (e2 := .const (mq (B * (2 * (F + 1)) + 400 * (L0 + 2) + 40 * n))) fun v => by qrpr
+    (e2 := .const (mq (B * (2 * (F + 1)) + 400 * (L0 + 2) + 40 * n))) fun v => by qrprN
 
 /-- `4(ε′ + qε)² = (g e)²` for `ε = t`, `ε′ = 8(a+1)t`, `g = t/8`, `e = 16(8(a+1) + c)`. -/
 theorem hcondL (t : Q) (a c : Nat) :

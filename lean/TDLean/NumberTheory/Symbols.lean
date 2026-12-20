@@ -27,6 +27,7 @@ import Mathlib.Algebra.Group.TypeTags.Basic
 import Mathlib.Tactic.DeriveFintype
 import TDLean.Core.ListDecide
 import TDLean.NumberTheory.ZModChoiceFree
+import TDLean.NumberTheory.Sym3Core
 
 namespace TDLean.NumberTheory
 
@@ -34,23 +35,13 @@ namespace TDLean.NumberTheory
 attribute [local instance high] TDLean.Core.ListDecide.decForall
   TDLean.Core.ListDecide.decExists
 
-/-! ## `Sym3 = {I, N, F}`: the sign monoid -/
+/-! ## `Sym3 = {I, N, F}`: the sign monoid
 
-/-- ORACLE: number-theory/adelic_padic.v : Sym3 (also three_padic_suff.v, odd_padic.v). -/
-inductive Sym3 | I | N | F
-  deriving DecidableEq, Fintype, Repr
+  The type, `Sym3.op` and `Mul Sym3` are in `TDLean.NumberTheory.Sym3Core`. -/
+
+deriving instance Fintype for Sym3
 
 namespace Sym3
-
-/-- ORACLE: adelic_padic.v : field_op (= three_padic_suff.v : adelic_op), verbatim. -/
-def op : Sym3 → Sym3 → Sym3
-  | I, x => x
-  | x, I => x
-  | N, N => I
-  | F, _ => F
-  | _, F => F
-
-instance : Mul Sym3 := ⟨op⟩
 
 /-- I ↦ +1, N ↦ −1, F ↦ 0. -/
 def toSignType : Sym3 ≃ SignType where

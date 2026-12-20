@@ -16,11 +16,23 @@ import TDLean.Constructive.CxRH15
 
 namespace TDLean.Constructive
 
+
 open Q
 
 set_option linter.unusedSimpArgs false
 
 namespace Cx
+
+/-- `qrc` without `push_cast` (core `push_cast` loops on the large constants here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
+/-- `qrz` without `push_cast`. -/
+local macro "qrzN" : tactic => `(tactic| (qrcN; try simp))
+
 
 /-- `ρ₂/2 = 1/4 + i t₂/2`, `t₂ = zeta22`. -/
 abbrev rho22 : Cx := wLine zeta22
@@ -48,7 +60,7 @@ theorem rho22_hole : R.Le (norm (rho22 + -wZc2)) (R.ofQ rH2) := by
     have hi' : R.Le rho22.im (R.ofQ (rH + (bC1 + uzC1.2))) := by
       refine R.le_trans (R.le_of_eqv (RE.eqv [rho22.im] (e1 := .var 0)
         (e2 := .add (.add (.var 0) (.neg (.add (.const bC1) (.const uzC1.2)))) (.add (.const bC1) (.const uzC1.2)))
-        fun v => by qrc)) (R.le_trans (R.add_le_add hi (R.le_refl _)) (R.le_of_eqv (RE.eqv []
+        fun v => by qrcN)) (R.le_trans (R.add_le_add hi (R.le_refl _)) (R.le_of_eqv (RE.eqv []
           (e1 := .add (.const rH) (.add (.const bC1) (.const uzC1.2))) (e2 := .const (rH + (bC1 + uzC1.2)))
           fun _ => Q.eqv_refl _)))
     exact absurd (R.ofQ_le_reflect (R.le_trans rho22_im_lo hi')) (by decide)
@@ -61,7 +73,7 @@ theorem line_loc2 {t : R} (h : R.Le (norm (wLine t + -wZc2)) (R.ofQ rH2)) :
   have E : R.Eqv (t + -R.ofQ (mq 2 * (bC2 + uzC2.2))) (R.ofQ (mq 2) * (wLine t + -wZc2).im) :=
     RE.eqv [t] (e1 := .add (.var 0) (.neg (.const (mq 2 * (bC2 + uzC2.2)))))
       (e2 := .mul (.const (mq 2)) (.add (.mul (.const (invSucc 1)) (.var 0)) (.neg (.add (.const bC2) (.const uzC2.2)))))
-      fun v => by qrz
+      fun v => by qrzN
   refine R.le_trans (R.le_of_eqv (R.eqv_trans (R.abs_respects E) (R.eqv_trans (R.abs_mul_eqv _ _)
     (R.mul_respects (R.abs_of_nonneg (R.ofQ_le (by decide))) (R.eqv_refl _))))) (R.le_trans
       (R.mul_le_mul_ofQ (by decide) hi) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq 2)) (.const rH2))
@@ -79,7 +91,7 @@ theorem rho22_simple : R.Le (R.ofQ (invSucc (2 * KF2 - 1))) (norm (Xid rho22)) :
     (e2 := .mul (.const (invSucc (KF2 - 1))) (.const (invSucc 1)))
     fun _ => show Q.Eqv (invSucc (2 * KF2 - 1)) (invSucc (KF2 - 1) * invSucc 1) by decide)) (R.le_trans
       (R.mul_le_mul_ofQ (by decide) h) (R.le_of_eqv (RE.eqv [norm (Xid rho22)]
-        (e1 := .mul (.const (invSucc (KF2 - 1))) (.mul (.const (mq KF2)) (.var 0))) (e2 := .var 0) fun v => by qrz)))
+        (e1 := .mul (.const (invSucc (KF2 - 1))) (.mul (.const (mq KF2)) (.var 0))) (e2 := .var 0) fun v => by qrzN; rw [Int.mul_assoc, Int.mul_left_comm])))
 
 /-! ## RH up to height 22.5 -/
 

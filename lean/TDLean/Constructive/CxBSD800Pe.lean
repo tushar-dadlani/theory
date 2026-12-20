@@ -78,7 +78,7 @@ theorem psi20_odd_term (t : R) (c : Nat) (k : Nat) :
     refine eqv_trans ?_ (ofZ_mul _ _)
     show Eqv (ofZ (chi20v (((1 + 1) * k + 0 + 1) % (19 + 1)) * (((1 + 1) * k + 0 + 1 : Nat) : Int))) _
     rw [chi20_oddw]; push_cast
-    rw [show bsgn (k : Int) * w5c (2 * (k : Int) + 1) * (2 * (k : Int) + 0 + 1) =
+    rw [show bsgn (k : Int) * w5c (2 * (k : Int) + 1) * (2 * (k : Int) + 1) =
       w5c (2 * (k : Int) + 1) * (bsgn (k : Int) * (2 * (k : Int) + 1)) by iring]
     exact eqv_refl _
   · exact eqv_trans (qt_scale t c _) (eqv_symm (gq_pts _ (c + 1) _ (by push_cast; iring)))

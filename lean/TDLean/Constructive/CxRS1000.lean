@@ -17,7 +17,6 @@ open Q
 namespace Cx
 
 set_option Elab.async false
-set_option linter.style.longLine false
 set_option maxRecDepth 100000
 
 abbrev tCxRS1000 : Q := ⟨2001, 2, by decide⟩

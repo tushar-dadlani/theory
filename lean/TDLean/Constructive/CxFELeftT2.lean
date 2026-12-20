@@ -91,16 +91,16 @@ theorem fe_nat_core {T : Nat} (hT : 24 ≤ T) :
   rw [eH]
   generalize T / 2 - 3 + 1 = D at p2 ⊢
   generalize (T + 8) ^ 6 = S6 at p3 ⊢
-  have e8 : (T / 2 + 4) ^ 8 = (T / 2 + 4) ^ 6 * ((T / 2 + 4) * (T / 2 + 4)) := by ring
+  have e8 : (T / 2 + 4) ^ 8 = (T / 2 + 4) ^ 6 * ((T / 2 + 4) * (T / 2 + 4)) := by iring
   rw [e8] at p1
   generalize (T / 2 + 4) ^ 6 = B at p1 p3 ⊢
   generalize (T / 2 + 5) ^ 8 = A at p1 ⊢
   have q : B * (10 * (T / 2 + 4) * (10 * (T / 2 + 4))) ≤ B * (16 * D * (16 * D)) := Nat.mul_le_mul_left B p2
   have q2 : 2 ^ 6 * B * (D * D) ≤ S6 * (D * D) := Nat.mul_le_mul_right _ p3
-  have e1 : B * (10 * (T / 2 + 4) * (10 * (T / 2 + 4))) = 100 * (B * ((T / 2 + 4) * (T / 2 + 4))) := by ring
-  have e2 : B * (16 * D * (16 * D)) = 256 * (B * (D * D)) := by ring
-  have e3 : 108900 * S6 * (D * D) = 108900 * (S6 * (D * D)) := by ring
-  have e4 : 2 ^ 6 * B * (D * D) = 64 * (B * (D * D)) := by ring
+  have e1 : B * (10 * (T / 2 + 4) * (10 * (T / 2 + 4))) = 100 * (B * ((T / 2 + 4) * (T / 2 + 4))) := by iring
+  have e2 : B * (16 * D * (16 * D)) = 256 * (B * (D * D)) := by iring
+  have e3 : 108900 * S6 * (D * D) = 108900 * (S6 * (D * D)) := by iring
+  have e4 : 2 ^ 6 * B * (D * D) = 64 * (B * (D * D)) := by iring
   rw [e1, e2] at q
   rw [e4] at q2
   rw [e3]
@@ -118,10 +118,10 @@ theorem fe_nat2 {T : Nat} (hT : 24 ≤ T) :
       (151 * (2 ^ kT8 T * 2 ^ kT8 T))) ≤ XL2 T * XL2 T * ((T / 2 - 3 + 1) * (T / 2 - 3 + 1)) := by
   have c := Nat.mul_le_mul_right (2 ^ kT8 T * 2 ^ kT8 T) (fe_nat_core hT)
   have e1 : 2 * (HhT T * HhT T * (HhT T * HhT T) * (2 * (HhT T * HhT T) * (2 * (HhT T * HhT T))) * (35 * 35) *
-      (151 * (2 ^ kT8 T * 2 ^ kT8 T))) = 1479800 * HhT T ^ 8 * (2 ^ kT8 T * 2 ^ kT8 T) := by ring
+      (151 * (2 ^ kT8 T * 2 ^ kT8 T))) = 1479800 * HhT T ^ 8 * (2 ^ kT8 T * 2 ^ kT8 T) := by iring
   have e2 : XL2 T * XL2 T * ((T / 2 - 3 + 1) * (T / 2 - 3 + 1)) =
       108900 * (T + 8) ^ 6 * ((T / 2 - 3 + 1) * (T / 2 - 3 + 1)) * (2 ^ kT8 T * 2 ^ kT8 T) := by
-    show 330 * (T + 8) ^ 3 * 2 ^ kT8 T * (330 * (T + 8) ^ 3 * 2 ^ kT8 T) * _ = _; ring
+    show 330 * (T + 8) ^ 3 * 2 ^ kT8 T * (330 * (T + 8) ^ 3 * 2 ^ kT8 T) * _ = _; iring
   rw [e1, e2]; exact c
 
 /-- **From `|E|² ≤ 4900H⁸·e^{2X}` to `‖E‖ ≤ X_L′(T)`**, `T ≥ 24`. -/
@@ -137,7 +137,7 @@ theorem fe_T_conv {T : Nat} (hT : 24 ≤ T) {E : Cx}
   have hM : T / 2 - 3 + 1 ≤ 2 ^ (8 * kT8 T) := by omega
   have hMF : (T / 2 - 3 + 1) * (T / 2 - 3 + 1) ≤ (2 ^ kT8 T * 2 ^ kT8 T) ^ 8 := by
     have e : (2 ^ kT8 T * 2 ^ kT8 T) ^ 8 = 2 ^ (8 * kT8 T) * 2 ^ (8 * kT8 T) := by
-      rw [← Nat.pow_two, ← Nat.pow_mul, ← Nat.pow_mul, ← Nat.pow_two, ← Nat.pow_mul]; ring_nf
+      simp only [Nat.pow_mul']; iring
     rw [e]; exact Nat.mul_le_mul hM hM
   have hF1 : 1 ≤ 2 ^ kT8 T * 2 ^ kT8 T := Nat.mul_le_mul Nat.one_le_two_pow Nat.one_le_two_pow
   have hq := lgY_quarter hF1 hMF
@@ -257,7 +257,6 @@ theorem E_left_T2 {T : Nat} (hT : 24 ≤ T) {s : Cx} (hre1 : R.Le (R.ofQ (-q13e)
         neg_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl,
         show (2 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
         show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]
-      all_goals push_cast
       all_goals omega)
     (fun p h1 h2 h3 h4 => EwT hT8 h1 h2 h3 h4) (fun p h1 h2 h3 h4 => FDT hT8 h1 h2 h3 h4)
     (R.le_trans (R.ofQ_le (by
@@ -265,19 +264,16 @@ theorem E_left_T2 {T : Nat} (hT : 24 ≤ T) {s : Cx} (hre1 : R.Le (R.ofQ (-q13e)
         neg_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl,
         show (2 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
         show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]
-      all_goals push_cast
       all_goals omega)) hx1) (R.le_trans hx2 (R.ofQ_le (by
       simp only [Q.Le, xLq, yLq, yHq, q13s, q13e, invSucc, mq, ofInt, add_num, add_den, mul_num, mul_den, neg_num,
         neg_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl,
         show (2 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
         show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]
-      all_goals push_cast
       all_goals omega))) (R.le_trans (R.ofQ_le (by
       simp only [Q.Le, xLq, yLq, yHq, q13s, q13e, invSucc, mq, ofInt, add_num, add_den, mul_num, mul_den, neg_num,
         neg_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl,
         show (2 : Q).den = 1 from rfl, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
         show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl]
-      all_goals push_cast
       all_goals omega)) hy1)
     (R.le_trans hy2 (R.ofQ_le (by
       simp only [Q.Le, xLq, yLq, yHq, q13s, q13e, invSucc, mq, ofInt, add_num, add_den, mul_num, mul_den, neg_num,

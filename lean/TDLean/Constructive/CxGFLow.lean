@@ -28,7 +28,7 @@ theorem inv2m_eqv (a b : Nat) :
     (e2 := .mul (.const 1) (.mul (.const (invSucc a)) (.const (invSucc b)))) fun v => ?_
   simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl]; push_cast
-  rw [Nat.cast_sub hD]; push_cast; iring
+  rw [Int.natCast_sub hD]; push_cast; iring
 
 /-- The constant of `Cx.GFd_low`. -/
 abbrev gfLowC (S K : Nat) : Nat := ((E1 ^ (8 * K) - 1) + 1) * (GLA S + 1) - 1

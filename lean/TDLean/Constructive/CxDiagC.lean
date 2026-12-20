@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxDiagE
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -117,7 +118,7 @@ theorem diag_blk {ℓ : R} {Rb : Nat} (hℓ : R.Le (R.abs ℓ) (R.ofQ (mq Rb))) 
       ofR (R.ofQ b + -R.ofQ a))))
       (R.ofQ (mq 5) * R.exp (R.ofQ (invSucc 1) * R.ofQ b) * R.ofQ (Q.abs (b - a)) +
         R.ofQ (mq 5) * R.exp (R.ofQ (invSucc 1) * R.ofQ b) * R.ofQ (Q.abs (b - a))) := by
-  set c0 := ofR (R.exp (-(R.ofQ (invSucc 1) * ℓ))) * ofR (R.ofQ (invSucc 1))
+  iset c0 := ofR (R.exp (-(R.ofQ (invSucc 1) * ℓ))) * ofR (R.ofQ (invSucc 1))
   have hs := uci_sub hD (uciC c0 M)
   have hn : UCI (fun _ => -c0) M (fun _ => 0) := uci_neg (uciC c0 M)
   have e := intI_add hD hn hs ha hb

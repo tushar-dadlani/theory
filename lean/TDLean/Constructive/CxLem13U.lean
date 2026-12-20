@@ -10,6 +10,7 @@
 import TDLean.Constructive.CxLem13
 import TDLean.Constructive.CxAlPerron
 import TDLean.Constructive.CxZetaDeriv
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -121,10 +122,10 @@ theorem uci_alLine (S : Nat → Bool) {w0 η c : Q} {j : Nat} (hj : Q.Le (1 + in
       (fun k => (zC0 j * (2 * j + 1 + 2) * (0 + 1) + (4 * j + 3)) +
         (2 * (8 * j + 8) * (2 * j + 1 + 2) + 2 + 1) * (k + 1)) := by
   intro k t t' _ _ htt
-  set B' := 2 * (8 * j + 8) * (2 * j + 1 + 2) + 2
-  set ω0 := zC0 j * (2 * j + 1 + 2) * (0 + 1) + (4 * j + 3)
-  set z := wzA w0 η c T t'
-  set h := wzA w0 η c T t + -wzA w0 η c T t'
+  iset B' := 2 * (8 * j + 8) * (2 * j + 1 + 2) + 2
+  iset ω0 := zC0 j * (2 * j + 1 + 2) * (0 + 1) + (4 * j + 3)
+  iset z := wzA w0 η c T t'
+  iset h := wzA w0 η c T t + -wzA w0 η c T t'
   have hz : ZHalf j z := wzA_half hj T t'
   have ezh : Eqv (z + h) (wzA w0 η c T t) := split_algQ _ _
   have hzh : ZHalf j (z + h) := R.le_trans (wzA_half hj T t) (R.le_of_eqv (R.eqv_symm ezh.1))
@@ -142,9 +143,9 @@ theorem uci_alLine (S : Nat → Bool) {w0 η c : Q} {j : Nat} (hj : Q.Le (1 + in
   -- `‖F(z+h) − F z‖ ≤ (B'+1)‖h‖`
   have hdiff : R.Le (norm (sF (fun n s => alc S n * npow s n) (fun s hs => alf_dbound S hs) (z + h) hzh +
       -sF (fun n s => alc S n * npow s n) (fun s hs => alf_dbound S hs) z hz)) (R.ofQ (mq (B' + 1)) * norm h) := by
-    set A := sF (fun n s => alc S n * npow s n) (fun s hs => alf_dbound S hs) (z + h) hzh
-    set B := sF (fun n s => alc S n * npow s n) (fun s hs => alf_dbound S hs) z hz
-    set G := sF' (fun n s => alc S n * gterm s n) (fun s hs => alfd_dbound S hs) z hz
+    iset A := sF (fun n s => alc S n * npow s n) (fun s hs => alf_dbound S hs) (z + h) hzh
+    iset B := sF (fun n s => alc S n * npow s n) (fun s hs => alf_dbound S hs) z hz
+    iset G := sF' (fun n s => alc S n * gterm s n) (fun s hs => alfd_dbound S hs) z hz
     have e : Eqv (A + -B) ((A + -B + -(G * h)) + G * h) := eqv_symm (split_algQ' _ _)
     refine R.le_of_eqv_of_le (norm_respects e) (R.le_trans (norm_add_le _ _) (R.le_trans (R.add_le_add hD
       (R.le_trans (norm_mul_le _ _) (R.mul_le_mul_nonneg hG (norm_nonneg _)))) (R.le_of_eqv ?_)))

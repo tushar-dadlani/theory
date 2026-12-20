@@ -12,6 +12,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxThetaBall
+import TDLean.Core.CompileRec
 
 namespace TDLean.Constructive
 

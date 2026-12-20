@@ -18,6 +18,13 @@ open Q
 
 set_option linter.unusedSimpArgs false
 
+/-- `qrh2` without `Int.natCast_mul`, which overflows core's `simp` on the large denominators here. -/
+macro "qrh2_xi15" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; (try unfold invSucc); simp only [add_num, add_den, neg_num,
+    neg_den, mul_num, mul_den, mq, ofInt, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring))
+
 namespace Cx
 
 /-- The real part of a theta exponent at any height. -/
@@ -139,7 +146,7 @@ theorem gv_tail15 (u : R) {K : Nat} (hf : DBound (fun i => thTc v15 (2 + i) u) K
   refine R.le_trans (dLim_norm_real hf hc fun i => thexp_term (tail_exp_m (rpos_nonneg u) i) exp_m27_le)
     (R.le_of_eqv ?_)
   exact RE.eqv [] (e1 := .mul (.mul (.const (mq 2)) (.const U27)) (.const (mq (0 + 2))))
-    (e2 := .const (mq 4 * U27)) fun v => by qrh2
+    (e2 := .const (mq 4 * U27)) fun v => by qrh2_xi15
 
 /-- **`ψ`-integrand minus its first two theta terms**: `≤ 8·10^{−12}` everywhere. -/
 theorem gv_split15 (u : R) :
@@ -267,7 +274,7 @@ theorem GV_far_bd (i : Nat) (u : R) (hu : R.Le (R.ofQ (mq (3 + i))) u) :
     (fun m => thexp_term2 (tail_exp_u hx m) exp_m40_le)
   refine R.le_trans h (R.le_of_eqv ?_)
   exact RE.eqv [r2 i] (e1 := .mul (.mul (.mul (.const (mq 2)) (.const U40)) (.var 0)) (.const (mq (0 + 2))))
-    (e2 := .mul (.const (mq 4 * U40)) (.var 0)) fun v => by qrh2
+    (e2 := .mul (.const (mq 4 * U40)) (.var 0)) fun v => by qrh2_xi15
 
 /-- The half-line integrand's local uniform continuity, named. -/
 abbrev hU15 := Gv_locuc v15 (norm_le_cxM v15)
@@ -278,7 +285,7 @@ theorem piece_far (i : Nat) : R.Le (norm (hpiece (GV v15) hU15 (3 + i))) (R.ofQ 
   refine R.le_trans (intI_bound_R _ q_abs0 q_abs1 hC fun τ _ => GV_far_bd i _ (argR_ge (3 + i) τ))
     (R.le_trans (R.le_of_eqv (q10_eqv _)) (R.le_of_eqv ?_))
   exact RE.eqv [r2 i] (e1 := .mul (.const (mq 2)) (.mul (.const (mq 4 * U40)) (.var 0)))
-    (e2 := .mul (.const (mq 8 * U40)) (.var 0)) fun v => by qrh2
+    (e2 := .mul (.const (mq 8 * U40)) (.var 0)) fun v => by qrh2_xi15
 
 /-- **`I(v) ≈ ∫₀³`** within `16·U40`. -/
 theorem Iw_far15 :
@@ -298,7 +305,7 @@ theorem Iw_far15 :
     exact ⟨RE.eqv [A.re, T.re] (e1 := .add (.add (.var 0) (.var 1)) (.neg (.var 0))) (e2 := .var 1) fun v => by qr2,
       RE.eqv [A.im, T.im] (e1 := .add (.add (.var 0) (.var 1)) (.neg (.var 0))) (e2 := .var 1) fun v => by qr2⟩
   refine R.le_of_eqv_of_le (norm_respects e2) (R.le_trans ht (R.le_of_eqv ?_))
-  exact RE.eqv [] (e1 := .mul (.const (mq 8 * U40)) (.const (mq (0 + 2)))) (e2 := .const (mq 16 * U40)) fun v => by qrh2
+  exact RE.eqv [] (e1 := .mul (.const (mq 8 * U40)) (.const (mq (0 + 2)))) (e2 := .const (mq 16 * U40)) fun v => by qrh2_xi15
 
 /-! ## The truncated integrand -/
 

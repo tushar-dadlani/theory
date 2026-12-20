@@ -108,7 +108,7 @@ theorem hlam_okG (z : Nat) {Kη B m X L0 : Nat}
   refine RE.eqv [] (e1 := .const (mq (49 ^ B * ((Kη + 1) * (Kη + 1)) * (2 ^ L0 * 2 ^ L0)) * invSucc (400 ^ B * (8 * (2 * z + 2) * (2 * z + 2)) - 1)))
     (e2 := .mul (.mul (.mul (.const (mq (49 ^ B))) (.const (invSucc ((399 + 1) ^ B - 1)))) (.const (m0c z Kη))) (.const (mq (2 ^ L0 * 2 ^ L0)))) fun v => ?_
   simp only [RE.ev, m0c]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast
-  rw [Nat.cast_sub hM, Nat.cast_sub h4, Nat.cast_sub hG]; push_cast; iring
+  rw [Int.natCast_sub hM, Int.natCast_sub h4, Int.natCast_sub hG]; iring
 
 
 /-- **A function with a monic model, bounded below off the model's near roots.** -/

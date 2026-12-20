@@ -59,7 +59,7 @@ theorem xinv4_eqv {A B c : Nat} (hA : 1 ≤ A) (hB : 1 ≤ B) :
     (.const (invSucc (B - 1)))) (.mul (.const (invSucc 1)) (.mul (.const (invSucc c)) (.const (invSucc c)))))) fun v => ?_
   simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl]; push_cast
-  rw [Nat.cast_sub hD, Nat.cast_sub hA, Nat.cast_sub hB]; push_cast; iring
+  rw [Int.natCast_sub hD, Int.natCast_sub hA, Int.natCast_sub hB]; push_cast; iring
 
 /-- The constant of `Cx.xi_low_gen`. -/
 abbrev xiC (S K cz : Nat) : Nat := E1 ^ (8 * K) * E1 ^ (2 * gK2 1 S) * (2 * ((cz + 1) * (cz + 1))) - 1

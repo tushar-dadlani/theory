@@ -67,7 +67,7 @@ theorem jc_invC_der (c M : Nat) :
     R.HasDerivOnPos (R.invC c) (fun y => -(R.invC c y * R.invC c y)) c M
       (fun k => (c + 1) * (c + 1) * (c + 1) * (k + 1)) := by
   intro k x h hxlo hxhlo _ _ hsm
-  beta_reduce at hsm ⊢
+  try dsimp only at hsm ⊢
   have uA := R.mul_invC hxlo
   have uB := R.mul_invC hxhlo
   have bA := R.invC_bound c x

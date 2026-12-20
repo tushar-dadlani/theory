@@ -23,6 +23,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qlePN" : tactic =>
+  `(tactic| (unfold Q.Le; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc,
+    qhalf, qpiU, Int.natCast_mul, Int.natCast_add, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl,
+    show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl,
+    show (2 : Q).den = 1 from rfl]; omega))
+
+
 /-- Rational inequalities with a variable denominator. -/
 macro "qleP" : tactic =>
   `(tactic| (unfold Q.Le; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc,
@@ -35,7 +43,7 @@ macro "qringP" : tactic =>
   `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
     mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring))
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring))
 
 /-- The angle `2π/(q + 1)`. -/
 abbrev thP (q : Nat) : R := R.ofQ 2 * R.pi * R.ofQ (mq 1 * invSucc q)
@@ -68,7 +76,7 @@ def apP_big (q : Nat) (hq : 6 ≤ q) : Apart0 (eQ q 1 + -ofR (R.ofQ 1)) := by
   have hc : Q.Le 0 (2 * (mq 1 * invSucc q)) := by qleP
   have h1 : R.Le (R.ofQ (2 * (mq 1 * invSucc q) * mq 3)) (thP q) := R.le_of_le_of_eqv (cpi_geP hc) (thP_eqv q)
   have h2 : R.Le (thP q) (R.ofQ 1) :=
-    R.le_of_eqv_of_le (R.eqv_symm (thP_eqv q)) (R.le_trans (cpi_leP hc) (R.ofQ_le (by qleP)))
+    R.le_of_eqv_of_le (R.eqv_symm (thP_eqv q)) (R.le_trans (cpi_leP hc) (R.ofQ_le (by qlePN)))
   have hs := R.sin_ge_half_real (a := 2 * (mq 1 * invSucc q) * mq 3) (by qleP) (by qleP) h1 h2
   exact apP_sin q q (R.le_trans (R.ofQ_le (by qleP)) hs)
 

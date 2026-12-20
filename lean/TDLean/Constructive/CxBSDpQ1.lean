@@ -42,7 +42,7 @@ theorem mdP_cast {N : Nat} (hN : 0 < N) (a : Int) : ((mdP N a : Nat) : Int) = a 
 
 theorem mdP_natc (N i : Nat) : mdP N (i : Int) = i % N := by
   unfold mdP
-  rw [← Int.natCast_mod]
+  rw [← Int.natCast_emod]
   rfl
 
 theorem mdP_zero (N : Nat) : mdP N 0 = 0 := by
@@ -56,7 +56,7 @@ theorem mdP_neg {N : Nat} (hN : 0 < N) (x : Int) : mdP N (-x) = (N - mdP N x) % 
   have h2 := Int.emod_lt_of_pos x (show (0 : Int) < N by omega)
   have hx := Int.emod_add_mul_ediv x (N : Int)
   have e1 : -x = -(x % (N : Int)) + (N : Int) * (-(x / (N : Int))) := by
-    have : (N : Int) * (-(x / (N : Int))) = -((N : Int) * (x / (N : Int))) := by ring
+    have : (N : Int) * (-(x / (N : Int))) = -((N : Int) * (x / (N : Int))) := by iring
     rw [this]; omega
   have e2 : (-x) % (N : Int) = (-(x % (N : Int))) % (N : Int) := by
     rw [e1, Int.add_mul_emod_self_left]
@@ -71,7 +71,7 @@ theorem mdP_neg {N : Nat} (hN : 0 < N) (x : Int) : mdP N (-x) = (N - mdP N x) % 
       show (N - 0) % N = 0
       rw [Nat.sub_zero, Nat.mod_self]
     rw [this]; rfl
-  · have e4 : -r = ((N : Int) - r) + (N : Int) * (-1) := by ring
+  · have e4 : -r = ((N : Int) - r) + (N : Int) * (-1) := by iring
     have e5 : (-r) % (N : Int) = (N : Int) - r := by
       rw [e4, Int.add_mul_emod_self_left]
       exact Int.emod_eq_of_lt (by omega) (by omega)
@@ -140,7 +140,7 @@ theorem dsumP (N n r s : Nat) (a b : Int) :
   generalize b * b = B at *
   rw [cs41_congr (g := fun d => if d = A.toNat then
       (if A + B = (n : Int) ∧ mdP N a = r ∧ mdP N b = s then a else 0) else 0) fun d hd => by
-    beta_reduce
+    try dsimp only
     by_cases hdA : d = A.toNat
     · rw [if_pos hdA]
       by_cases hc : A + B = (n : Int) ∧ mdP N a = r ∧ mdP N b = s
@@ -161,11 +161,11 @@ theorem rsumP {N : Nat} (hN : 0 < N) (U : Nat → Nat → Int) (n : Nat) (a b : 
   by_cases hn : a * a + b * b = (n : Int)
   · rw [if_pos hn]
     rw [cs41_congr (g := fun r => if r = mdP N a then U r (mdP N b) * a else 0) fun r _ => by
-      beta_reduce
+      try dsimp only
       by_cases hr : r = mdP N a
       · rw [if_pos hr]
         rw [cs41_congr (g := fun s => if s = mdP N b then U r s * a else 0) fun s _ => by
-          beta_reduce
+          try dsimp only
           by_cases hs : s = mdP N b
           · rw [if_pos hs, if_pos ⟨hn, hr.symm, hs.symm⟩]
           · rw [if_neg hs, if_neg (fun h => hs h.2.2.symm), Int.mul_zero]]
@@ -225,13 +225,13 @@ theorem eSP_split {N : Nat} (hN : 0 < N) (s : Nat) (hs : s < N) (n : Nat) :
     have em : mdP N ((i : Int) + 1) = (i + 1) % N := by
       rw [show ((i : Int) + 1) = ((i + 1 : Nat) : Int) by push_cast; rfl, mdP_natc]
     by_cases h1 : (i + 1) ^ 2 = n
-    · have h1' : ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; ring
+    · have h1' : ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; iring
       rw [if_pos h1]
       by_cases h2 : (i + 1) % N = s
       · rw [if_pos h2, if_pos ⟨h1', by rw [em]; exact h2⟩]
       · rw [if_neg h2, if_neg (fun h' => h2 (by rw [← em]; exact h'.2))]
     · have h1' : ¬ ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) := fun h' => h1 (by
-        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; ring
+        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; iring
         omega)
       rw [if_neg h1, if_neg (fun h' => h1' h'.1)]
   · refine cs41_congr fun i _ => ?_
@@ -239,13 +239,13 @@ theorem eSP_split {N : Nat} (hN : 0 < N) (s : Nat) (hs : s < N) (n : Nat) :
     rw [hN1]
     have em := mdP_neg_iff hN i s hs
     by_cases h1 : (i + 1) ^ 2 = n
-    · have h1' : -((i : Int) + 1) * -((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; ring
+    · have h1' : -((i : Int) + 1) * -((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; iring
       rw [if_pos h1]
       by_cases h2 : (i + 1) % N = (N - s) % N
       · rw [if_pos h2, if_pos ⟨h1', em.mpr h2⟩]
       · rw [if_neg h2, if_neg (fun h' => h2 (em.mp h'.2))]
     · have h1' : ¬ -((i : Int) + 1) * -((i : Int) + 1) = (n : Int) := fun h' => h1 (by
-        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; ring
+        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; iring
         omega)
       rw [if_neg h1, if_neg (fun h' => h1' h'.1)]
 
@@ -266,13 +266,13 @@ theorem oSP_split {N : Nat} (hN : 0 < N) (r : Nat) (hr : r < N) (n : Nat) :
     have em : mdP N ((i : Int) + 1) = (i + 1) % N := by
       rw [show ((i : Int) + 1) = ((i + 1 : Nat) : Int) by push_cast; rfl, mdP_natc]
     by_cases h1 : (i + 1) ^ 2 = n
-    · have h1' : ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; ring
+    · have h1' : ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; iring
       rw [if_pos h1]
       by_cases h2 : (i + 1) % N = r
-      · rw [if_pos h2, if_pos ⟨h1', by rw [em]; exact h2⟩]; push_cast; ring
+      · rw [if_pos h2, if_pos ⟨h1', by rw [em]; exact h2⟩]; push_cast; iring
       · rw [if_neg h2, if_neg (fun h' => h2 (by rw [← em]; exact h'.2)), Int.zero_mul]
     · have h1' : ¬ ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) := fun h' => h1 (by
-        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; ring
+        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; iring
         omega)
       rw [if_neg h1, if_neg (fun h' => h1' h'.1)]
   · refine cs41_congr fun i _ => ?_
@@ -280,16 +280,16 @@ theorem oSP_split {N : Nat} (hN : 0 < N) (r : Nat) (hr : r < N) (n : Nat) :
     rw [hN1]
     have em := mdP_neg_iff hN i r hr
     by_cases h1 : (i + 1) ^ 2 = n
-    · have h1' : -((i : Int) + 1) * -((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; ring
+    · have h1' : -((i : Int) + 1) * -((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; iring
       rw [if_pos h1]
       by_cases h2 : (i + 1) % N = (N - r) % N
-      · rw [if_pos h2, if_pos ⟨h1', em.mpr h2⟩]; push_cast; ring
+      · rw [if_pos h2, if_pos ⟨h1', em.mpr h2⟩]; push_cast; iring
       · rw [if_neg h2, if_neg (fun h' => h2 (em.mp h'.2))]
-        ring
+        iring
     · have h1' : ¬ -((i : Int) + 1) * -((i : Int) + 1) = (n : Int) := fun h' => h1 (by
-        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; ring
+        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; iring
         omega)
-      rw [if_neg h1, if_neg (fun h' => h1' h'.1)]; ring
+      rw [if_neg h1, if_neg (fun h' => h1' h'.1)]; iring
 
 /-! ## Bounds -/
 

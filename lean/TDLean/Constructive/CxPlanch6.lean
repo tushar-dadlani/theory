@@ -8,6 +8,7 @@
 -/
 import TDLean.Constructive.CxPlanch5
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -48,9 +49,9 @@ theorem intI_re_ext {f : R → Cx} {M : Nat} {ω : Nat → Nat} (hf : UCI f M ω
   have z3 : R.Le (R.ofQ 0) (intI f hf qb (mq_abs_le' hBM)).re :=
     R.le_trans (R.le_of_eqv (RE.eqv [R.ofQ (Q.abs (mq B - mq A))] (e1 := .const 0) (e2 := .mul (.const 0) (.var 0))
       fun _ => by simp only [RE.ev]; qeqA)) p3
-  set X := (intI f hf (negmq_abs_le' hBM) qa).re
-  set Y := (intI f hf qa qb).re
-  set Z := (intI f hf qb (mq_abs_le' hBM)).re
+  iset X := (intI f hf (negmq_abs_le' hBM) qa).re
+  iset Y := (intI f hf qa qb).re
+  iset Z := (intI f hf qb (mq_abs_le' hBM)).re
   have key : R.Le Y (X + (Y + Z)) :=
     R.le_trans (R.le_of_eqv (RE.eqv [Y] (e1 := .var 0) (e2 := .add (.const 0) (.add (.var 0) (.const 0))) fun _ => by
       simp only [RE.ev]; qeqA)) (R.add_le_add z1 (R.add_le_add (R.le_refl Y) z3))

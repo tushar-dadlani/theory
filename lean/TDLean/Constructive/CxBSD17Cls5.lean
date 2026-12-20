@@ -24,7 +24,7 @@ namespace Cx
 theorem eQ_zero17 (P : Nat) : Eqv (eQ P 0) (ofR (R.ofQ 1)) :=
   eqv_trans (ee_respects (RE.eqv [] (e1 := .const (mq 0 * invSucc P)) (e2 := .const 0) fun v => by
     simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
-    simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring)) ee_zero
+    simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring)) ee_zero
 
 theorem cng17_zero (P : Nat) : cng17 P 0 = 0 := by
   show (P + 1 - 0) % (P + 1) = 0
@@ -43,13 +43,27 @@ theorem cng17_inv (P a l : Nat) (hl : l < P + 1) (h : a = cng17 P l) : l = cng17
   · rw [cng17_pos P l h0 hl] at h
     rw [cng17_pos P a (by omega) (by omega)]; omega
 
+/-- Cancel `+ c` modulo `n` (Mathlib's `Nat.ModEq.add_right_cancel'`), through `Int`. -/
+private theorem modEq_add_right_cancel' {n a b : Nat} (c : Nat) (h : (a + c) % n = (b + c) % n) :
+    a % n = b % n := by
+  have h' : ((a + c : Nat) : Int) % (n : Int) = ((b + c : Nat) : Int) % (n : Int) := by
+    rw [← Int.natCast_emod, ← Int.natCast_emod, h]
+  have h3 := Int.emod_eq_emod_iff_emod_sub_eq_zero.mp h'
+  have h4 : (a : Int) % (n : Int) = (b : Int) % (n : Int) := by
+    apply Int.emod_eq_emod_iff_emod_sub_eq_zero.mpr
+    have e : ((a + c : Nat) : Int) - ((b + c : Nat) : Int) = (a : Int) - (b : Int) := by
+      rw [Int.natCast_add, Int.natCast_add]; exact Int.add_sub_add_right _ _ _
+    rwa [e] at h3
+  rw [← Int.natCast_emod, ← Int.natCast_emod] at h4
+  exact Int.ofNat.inj h4
+
 /-- `e(−(n mod N) c/N) = e(P n c/N)`. -/
 theorem eQ_cng17 (P c n : Nat) : Eqv (eQ P (cng17 P (n % (P + 1)) * c)) (eQ P (P * (n * c))) := by
   refine eqv_trans (eQ_mod P _) (eqv_trans ?_ (eqv_symm (eQ_mod P _)))
   suffices hs : (cng17 P (n % (P + 1)) * c) % (P + 1) = (P * (n * c)) % (P + 1) by rw [hs]; exact eqv_refl _
-  refine Nat.ModEq.add_right_cancel' (n * c) ?_
+  refine modEq_add_right_cancel' (n * c) ?_
   have hR : (P * (n * c) + n * c) % (P + 1) = 0 := by
-    rw [show P * (n * c) + n * c = (P + 1) * (n * c) by ring]; exact Nat.mul_mod_right _ _
+    rw [show P * (n * c) + n * c = (P + 1) * (n * c) by iring]; exact Nat.mul_mod_right _ _
   show (cng17 P (n % (P + 1)) * c + n * c) % (P + 1) = (P * (n * c) + n * c) % (P + 1)
   rw [hR]
   have hn := Nat.div_add_mod n (P + 1)
@@ -58,11 +72,11 @@ theorem eQ_cng17 (P c n : Nat) : Eqv (eQ P (cng17 P (n % (P + 1)) * c)) (eQ P (P
   generalize n % (P + 1) = a at hn ha
   subst hn
   rcases Nat.eq_zero_or_pos a with h0 | h0
-  · subst h0; rw [cng17_zero, show 0 * c + ((P + 1) * k + 0) * c = (P + 1) * (k * c) by ring]
+  · subst h0; rw [cng17_zero, show 0 * c + ((P + 1) * k + 0) * c = (P + 1) * (k * c) by iring]
     exact Nat.mul_mod_right _ _
   · rw [cng17_pos P a h0 ha]
     obtain ⟨d, hd⟩ : ∃ d, P + 1 = a + d := ⟨P + 1 - a, by omega⟩
-    rw [hd, show a + d - a = d by omega, show d * c + ((a + d) * k + a) * c = (a + d) * (c + k * c) by ring]
+    rw [hd, show a + d - a = d by omega, show d * c + ((a + d) * k + a) * c = (a + d) * (c + k * c) by iring]
     exact Nat.mul_mod_right _ _
 
 theorem eQ_mul_zero17 (X : Cx) : Eqv (X * ofZ 0) (ofR (R.ofQ 0)) :=

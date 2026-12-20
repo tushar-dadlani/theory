@@ -299,7 +299,7 @@ theorem ps_py2 {py : Q} {m : Nat} (hm : Q.Le (invSucc 0) (mq (m * m) * (py * py)
     have e : Q.Eqv (mq (m * m) * (py * py)) 0 := by
       unfold Q.Eqv; simp only [mul_num, h0, Int.mul_zero, Int.zero_mul, show (0 : Q).num = 0 from rfl]
     exact absurd (Q.le_trans hm (Q.le_of_eqv e)) (by decide)
-  unfold Q.Lt; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Nat.cast_one,
+  unfold Q.Lt; simp only [mul_num, mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_one,
     Int.zero_mul, Int.mul_one]
   rcases Int.lt_or_gt_of_ne hz with h | h
   · exact Int.mul_pos_of_neg_of_neg h h
@@ -310,12 +310,12 @@ theorem ps_pos {s q : Q} (hs : Q.Le 0 s) (hq : Q.Lt 0 q) : Q.Lt 0 (s + q) :=
 
 theorem ps_qinv {h : Q} (hp : Q.Lt 0 h) : Q.Eqv (qinvS h * h) 1 ∧ Q.Le 0 (qinvS h) := by
   have hn : 0 < h.num := by
-    unfold Q.Lt at hp; simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Nat.cast_one, Int.zero_mul,
+    unfold Q.Lt at hp; simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_one, Int.zero_mul,
       Int.mul_one] at hp; exact hp
   unfold qinvS; rw [dif_pos hn]
   refine ⟨?_, ?_⟩
   · unfold Q.Eqv; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, Int.natCast_mul]
-    rw [Int.toNat_of_nonneg (Int.le_of_lt hn)]; simp only [Nat.cast_one, Int.mul_one, Int.one_mul]; exact Int.mul_comm _ _
+    rw [Int.toNat_of_nonneg (Int.le_of_lt hn)]; simp only [Int.natCast_one, Int.mul_one, Int.one_mul]; exact Int.mul_comm _ _
   · unfold Q.Le; simp only [show (0 : Q).num = 0 from rfl, Int.zero_mul, Int.mul_one]; exact Int.natCast_nonneg _
 
 /-- **Rounded reciprocals**: `rup(1/h)·h ≥ 1`, `rdn(1/h)·h ≤ 1`, both `≥ 0`, for `h > 0`. -/

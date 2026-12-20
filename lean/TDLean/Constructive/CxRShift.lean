@@ -11,6 +11,7 @@
 import TDLean.Constructive.CxPlanch9
 import TDLean.Constructive.CxNewmanG
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -222,7 +223,7 @@ theorem intI_shiftR_close {S Rb : Nat} (r : R) (hr : R.Le (R.abs r) (R.ofQ (mq R
         -intI f hf (negmq_abs_le' (show S ≤ M by omega)) (mq_abs_le' (show S ≤ M by omega))))
       (R.ofQ (mq 4) * (Be * R.ofQ (mq (Rb + 1)))) := by
   refine R.le_of_le_add_small (c := 4 * S) fun n => ?_
-  set q := r.seq (ω n)
+  iset q := r.seq (ω n)
   have hrq : R.Le (R.abs (r + -R.ofQ q)) (R.ofQ (invSucc (ω n))) := R.abs_sub_seq r (ω n)
   have hrq1 : R.Le (R.abs (r + -R.ofQ q)) (R.ofQ (mq 1)) :=
     R.le_trans hrq (R.ofQ_le (Q.le_trans (invSucc_le_one _) (by unfold Q.Le mq ofInt; decide)))
@@ -244,9 +245,9 @@ theorem intI_shiftR_close {S Rb : Nat} (r : R) (hr : R.Le (R.abs r) (R.ofQ (mq R
         (R.le_of_eqv_of_le R.ofQ_add (R.ofQ_le (by unfold Q.Le mq ofInt; simp only [add_num, add_den]; push_cast; omega))))
       exact hf n _ _ hyr hyq (R.le_trans (R.le_of_eqv (R.abs_respects (RE.eqv [y, r, R.ofQ q] (e1 := .add (.add (.var 0) (.var 1))
         (.neg (.add (.var 0) (.var 2)))) (e2 := .add (.var 1) (.neg (.var 2))) fun _ => by simp only [RE.ev]; qeqA))) hrq)
-  set A := intI (fun x => f (x + r)) (uci_rshift hf r hr (show S + Rb ≤ M by omega)) (negmq_abs_le S) (mq_abs_le S)
-  set B := intI (fun x => f (x + R.ofQ q)) (uci_qshift hf q hq hM) (negmq_abs_le S) (mq_abs_le S)
-  set C := intI f hf (negmq_abs_le' (show S ≤ M by omega)) (mq_abs_le' (show S ≤ M by omega))
+  iset A := intI (fun x => f (x + r)) (uci_rshift hf r hr (show S + Rb ≤ M by omega)) (negmq_abs_le S) (mq_abs_le S)
+  iset B := intI (fun x => f (x + R.ofQ q)) (uci_qshift hf q hq hM) (negmq_abs_le S) (mq_abs_le S)
+  iset C := intI f hf (negmq_abs_le' (show S ≤ M by omega)) (mq_abs_le' (show S ≤ M by omega))
   have tri : R.Le (norm (A + -C)) (norm (A + -B) + norm (B + -C)) :=
     R.le_of_eqv_of_le (norm_respects (show Eqv (A + -C) ((A + -B) + (B + -C)) from
       ⟨RE.eqv [A.re, B.re, C.re] (e1 := .add (.var 0) (.neg (.var 2))) (e2 := .add (.add (.var 0) (.neg (.var 1)))

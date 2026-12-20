@@ -122,7 +122,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jm_pq_num
 
-/-- info: 'TDLean.Constructive.Cx.jmLow' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.jmLow' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.jmLow
 

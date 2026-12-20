@@ -79,7 +79,7 @@ theorem hx_lt (co : Cx → R) (B S : Nat) {L : List Cx} (hL : L.length ≤ B) (b
 def hbox (B S : Nat) (L : List Cx) (hL : L.length ≤ B) (a : Cx) : Rct :=
   ⟨hx1 B S L a, hx2 B S L a, hy1 B S L a, hy2 B S L a, hx_lt _ B S hL _, hx_lt _ B S hL _⟩
 
-macro "qeq" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; push_cast; ring))
+macro "qeq" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; push_cast; iring))
 
 theorem qneg_mono {a b : Q} (h : Q.Le a b) : Q.Le (-b) (-a) := by
   unfold Q.Le at h ⊢; simp only [neg_num, neg_den]
@@ -92,7 +92,7 @@ theorem qadd_l (a : Q) {c d : Q} (h : Q.Le c d) : Q.Le (a + c) (a + d) := Q.add_
 theorem qms_one {k : Nat} (S : Nat) (hk : 1 ≤ k) : Q.Le (invSucc S) (mq k * invSucc S) := by
   unfold Q.Le; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast
   have h := Int.mul_le_mul_of_nonneg_right (show (1 : Int) ≤ k by omega) (show (0 : Int) ≤ (S : Int) + 1 by omega)
-  simp only [one_mul, mul_one] at h ⊢; rw [Int.mul_one]; exact h
+  simp only [Int.one_mul, Int.mul_one] at h ⊢; exact h
 
 section Edges
 variable (co : Cx → R) {B : Nat} (S : Nat) {L : List Cx}

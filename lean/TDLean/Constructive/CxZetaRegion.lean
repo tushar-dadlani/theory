@@ -23,6 +23,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- `qrh2` without `push_cast` (core `push_cast` loops here). -/
+local macro "qrh2N" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; (try unfold invSucc); simp only [add_num, add_den, neg_num,
+    neg_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; try iring))
+
+
 set_option maxHeartbeats 4000000 in
 /-- **The precision conditions of `point_W` at the line `M′`**, past the threshold. -/
 theorem pointW_conds (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 2) + b) {T1 : Nat} (hT1 : 6 ≤ T1)
@@ -144,7 +152,9 @@ theorem e_le_lam {Mm C A T1 : Nat} (hA : 4 * (T1 + 6 + 2) + 4 ≤ A) (hT : 64 * 
   push_cast
   have h1 := Int.ofNat_le.mpr hN
   push_cast at h1
-  rw [show (2 * ((Mm : Int) + 2) + 1 + 1) * 2 * 2 * (2 * ((C : Int) + 1) + 1) * 2 = 16 * (((Mm : Int) + 3) * (2 * (C : Int) + 3)) by iring]
+  have e : (2 * ((Mm : Int) + 1 + 1) + 1 + 1) * 2 * 2 * (2 * ((C : Int) + 1) + 1) * 2 =
+      16 * (((Mm : Int) + 1 + 1 + 1) * (2 * (C : Int) + 1 + 1 + 1)) := by iring
+  rw [Int.one_mul, Int.one_mul, e]
   omega
 
 theorem qhalf_le {g e L : Q} (hL : Q.Le L (g * invSucc 1)) (he : Q.Le e L) :
@@ -236,7 +246,7 @@ theorem zeta_region_gen (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S
   have hhδ : R.Le (σM (MmR a b T1) + -s.re) (R.ofQ (mq 2 * invSucc (MmR a b T1))) := by
     refine R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg hre1)) (R.le_of_eqv ?_)
     exact RE.eqv [] (e1 := .add (.add (.const 1) (.const (invSucc (MmR a b T1)))) (.neg (.const (1 + -invSucc (MmR a b T1)))))
-      (e2 := .const (mq 2 * invSucc (MmR a b T1))) fun v => by qrh2
+      (e2 := .const (mq 2 * invSucc (MmR a b T1))) fun v => by qrh2N
   have hx : Eqv (((⟨σM (MmR a b T1), s.im⟩ : Cx) + -zcT T1) + -(s + -zcT T1)) (ofR (σM (MmR a b T1) + -s.re)) := by
     constructor
     · change R.Eqv ((σM (MmR a b T1) + -R.ofQ σc) + -(s.re + -R.ofQ σc)) (σM (MmR a b T1) + -s.re)

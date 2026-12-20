@@ -19,6 +19,7 @@ import TDLean.Constructive.CxRSBox
 import TDLean.Constructive.CxRSSeries
 import TDLean.Constructive.CxStirConst
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -256,7 +257,7 @@ theorem Tint_main {t φ : Q} {Kk : Nat} (hc : CosLow φ Kk) (hφ : Q.Lt 0 φ) {B
       (ofR cStir * exp (mExp t n φ) + -Lneg (wLine (R.ofQ t)) (lamRS n φ) (wLine_hd (R.ofQ t)) (lamRS_re_ge hc hφ n)) := by
   have hG := Gam_rot (wLine_hd (R.ofQ t)) (norm_le_cxM (wLine (R.ofQ t))) hc hφ hbB (R.Lm_nonneg n) (R.Lm_le_pow n)
   have hs := stirling_all (j := 1) (wLine_hd (R.ofQ t)) (norm_le_cxM (wLine (R.ofQ t)))
-  set a := wLine (R.ofQ t) * (⟨R.Lm n, R.ofQ φ⟩ : Cx) with ha
+  iset a := wLine (R.ofQ t) * (⟨R.Lm n, R.ofQ φ⟩ : Cx) with ha
   have e1 : Eqv (Tint (wLine (R.ofQ t)) (lamRS n φ) (norm_le_cxM _) (lamRS_re_ge hc hφ n) +
       Lneg (wLine (R.ofQ t)) (lamRS n φ) (wLine_hd (R.ofQ t)) (lamRS_re_ge hc hφ n)) (exp (-a) * (stirC * exp (PHk t + RHO t))) :=
     eqv_trans (eqv_symm (expneg_cancel _ _)) (mul_respects (eqv_refl _) (eqv_trans hG hs))

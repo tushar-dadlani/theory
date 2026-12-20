@@ -56,7 +56,7 @@ theorem stepK_bits {k A a b : Nat} (hk : k + 1 ≤ 2 ^ b) (hA : A ≤ 2 ^ a) :
     show (k + 1) * (2 * ((A * (2 * (k + 1))) ^ (4 * (1 + 1)) * eN1)) - 1 + 1 ≤ _
     omega
   refine Nat.le_trans h6 (Nat.le_trans (p2_add h5 (show 1 ≤ 2 ^ 0 by decide)) (Nat.pow_le_pow_right (by omega) ?_))
-  ring_nf; omega
+  iring_nf; omega
 
 theorem iterK_bits {A a : Nat} (hA : A ≤ 2 ^ a) : ∀ J, iterK 11 A J + 1 ≤ 2 ^ (10 ^ J * (8 * a + 14 + eN1))
   | 0 => by
@@ -89,7 +89,16 @@ theorem az_gen {c1 j Sy L : Nat} (hS : Sy + 5 ≤ 2 ^ L) :
   have h3 := p2_add (p2_add h1 h2) (show 1 ≤ 2 ^ 0 by decide)
   have h4 := p2_mul (show Sy + 4 + 1 ≤ 2 ^ L by omega) h3
   refine Nat.le_trans h4 (Nat.pow_le_pow_right (by omega) ?_)
-  ring_nf; omega
+  have hX : (c1 + j + 4) * (j + 1) ≤ (c1 + j + 5) * (j + 2) := Nat.mul_le_mul (by omega) (by omega)
+  have hY : L * (j + 1) ≤ L * ((c1 + j + 5) * (j + 2)) :=
+    Nat.mul_le_mul_left _ (Nat.le_trans (by omega : j + 1 ≤ j + 2) (Nat.le_mul_of_pos_left _ (by omega)))
+  have e1 : (1 + (0 + (c1 + L) + 1) + (j + 1) + 0 + 1) * (j + 1) = (c1 + j + 4) * (j + 1) + L * (j + 1) := by iring
+  have e2 : (2 * (c1 + j + 5) * (j + 2) + 20) * (L + 1) =
+      2 * (L * ((c1 + j + 5) * (j + 2))) + 2 * ((c1 + j + 5) * (j + 2)) + 20 * L + 20 := by iring
+  rw [e1, e2]
+  generalize (c1 + j + 4) * (j + 1) = X at *; generalize L * (j + 1) = Y at *
+  generalize L * ((c1 + j + 5) * (j + 2)) = W at *; generalize (c1 + j + 5) * (j + 2) = Z at *
+  omega
 
 theorem Az_bits (j T L : Nat) (hL : T + 6 ≤ 2 ^ L) :
     Az j (T + 1) ≤ 2 ^ ((2 * ((Cbd 1 + 2) + j + 5) * (j + 2) + 20) * (L + 1)) :=
@@ -113,10 +122,10 @@ theorem tT_gen {A a P e L α : Nat} (hA1 : 1 ≤ A) {k : Nat} (hk : k + 1 ≤ 2 
   have e1 : P * (14 + e) ≤ P * (14 + e) * (L + 1) := Nat.le_mul_of_pos_right _ hL
   have e2 : 2 ≤ 2 * (L + 1) := Nat.le_mul_of_pos_right _ hL
   have e3 : ((1 + 8 * P) * α + P * (14 + e) + 2) * (L + 1) =
-      α * (L + 1) + 8 * (P * (α * (L + 1))) + P * (14 + e) * (L + 1) + 2 * (L + 1) := by ring
-  have e4 : P * (8 * a + 14 + e) = 8 * (P * a) + P * (14 + e) := by ring
-  have e5 : P * (8 * (α * (L + 1))) = 8 * (P * (α * (L + 1))) := by ring
-  have e6 : P * (8 * a) = 8 * (P * a) := by ring
+      α * (L + 1) + 8 * (P * (α * (L + 1))) + P * (14 + e) * (L + 1) + 2 * (L + 1) := by iring
+  have e4 : P * (8 * a + 14 + e) = 8 * (P * a) + P * (14 + e) := by iring
+  have e5 : P * (8 * (α * (L + 1))) = 8 * (P * (α * (L + 1))) := by iring
+  have e6 : P * (8 * a) = 8 * (P * a) := by iring
   rw [e3]; rw [e4] at hl; rw [e5, e6] at h8
   omega
 
@@ -124,10 +133,10 @@ theorem ld_nat {K1 t c L D : Nat} (ht : t ≤ c * L) (hL : 1 ≤ L) :
     K1 + (16 * (t + 1) + 1 + 1) * D ≤ (K1 + (16 * (c + 1) + 2) * D) * L := by
   have a1 : K1 ≤ K1 * L := Nat.le_mul_of_pos_right _ hL
   have a2 : 16 * (t + 1) + 1 + 1 ≤ (16 * (c + 1) + 2) * L := by
-    have e : (16 * (c + 1) + 2) * L = 16 * (c * L) + 18 * L := by ring
+    have e : (16 * (c + 1) + 2) * L = 16 * (c * L) + 18 * L := by iring
     rw [e]; omega
   have a3 := Nat.mul_le_mul_right D a2
-  have e2 : (K1 + (16 * (c + 1) + 2) * D) * L = K1 * L + (16 * (c + 1) + 2) * L * D := by ring
+  have e2 : (K1 + (16 * (c + 1) + 2) * D) * L = K1 * L + (16 * (c + 1) + 2) * L * D := by iring
   rw [e2]; omega
 
 /-- **`t(T) = O(log T)`**: `t(T) ≤ Ct·(log₂(T+6) + 2)`. -/

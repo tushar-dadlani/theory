@@ -19,7 +19,7 @@
 -/
 import TDLean.Constructive.CxRHUniform
 import TDLean.Constructive.CxUMu
-import TDLean.Factor.PureBridge
+import TDLean.Factor.PureBridgeCore
 import TDLean.Factor.PureRedheffer
 
 namespace TDLean.Constructive

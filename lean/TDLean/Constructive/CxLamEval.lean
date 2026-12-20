@@ -23,6 +23,7 @@
 import TDLean.Constructive.CxThetaPiece
 import TDLean.Constructive.CxLamTrunc
 import TDLean.Core.Ring
+import TDLean.Core.CompileRec
 
 namespace TDLean.Constructive
 
@@ -31,6 +32,14 @@ open Q
 set_option linter.unusedSimpArgs false
 
 namespace Cx
+
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
 
 /-! ## Generic theta terms with a rationally bracketed constant -/
 
@@ -311,12 +320,12 @@ theorem lEnd_abs {j : Nat} (hj : j ≤ 500) : Q.Le (Q.abs (lEnd j)) (mq 5) := by
 theorem lm_lo (j : Nat) : Q.Eqv (lMid j + -ldel) (lEnd j) := by
   unfold Q.Eqv lMid lEnd
   simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]
-  push_cast; iring
+  iring
 
 theorem lm_hi (j : Nat) : Q.Eqv (lMid j + ldel) (lEnd (j + 1)) := by
   unfold Q.Eqv lMid lEnd
   simp only [add_num, add_den, Int.natCast_mul]
-  push_cast; iring
+  iring
 
 theorem lEnd_nonneg (j : Nat) : Q.Le 0 (lEnd j) := by
   show (0 : Int) * 200 ≤ ((2 * j : Nat) : Int) * 1
@@ -347,11 +356,11 @@ theorem piece_rem5 {w : Cx} (hv : R.Le w.re (R.ofQ (invSucc 1))) (hN : R.Le (nor
   have hh : R.Le (R.abs (x + -R.ofQ m)) (R.ofQ ldel) := by
     refine R.abs_le_of_both ?_ ?_
     · refine R.le_trans (R.add_le_add h2 (R.le_refl _)) (R.le_of_eqv (RE.eqv []
-        (e1 := .add (.const (m + ldel)) (.neg (.const m))) (e2 := .const ldel) fun v => by qrc))
+        (e1 := .add (.const (m + ldel)) (.neg (.const m))) (e2 := .const ldel) fun v => by qrcN))
     · refine R.le_trans (R.le_of_eqv (RE.eqv [x] (e1 := .neg (.add (.var 0) (.neg (.const m))))
         (e2 := .add (.const m) (.neg (.var 0))) fun v => by qrc))
         (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg h1)) (R.le_of_eqv (RE.eqv []
-          (e1 := .add (.const m) (.neg (.const (m + -ldel)))) (e2 := .const ldel) fun v => by qrc)))
+          (e1 := .add (.const m) (.neg (.const (m + -ldel)))) (e2 := .const ldel) fun v => by qrcN)))
   have eD_spec := (expEnc_spec h3).2
   have term : ∀ c, c ≤ 5 → R.Le (norm (wt5 c * Φ5 w c x + -(wt5 c * Φ5 w c (R.ofQ m)) +
       -((wt5 c * e1T w c m) * ofR (x + -R.ofQ m)) +
@@ -623,7 +632,7 @@ theorem runV_sum (b : Q) : ∀ (ps : List PV) (a : Nat), runV b ps a = true →
     have v := valOK_spec hc
     rw [he] at v
     refine InB_congr (ball_add v (ih (a + 1) hr)) (qS_add _ _) (qS_add _ _) (Q.le_of_eqv ?_)
-    unfold Q.Eqv mq ofInt; simp only [List.length_cons, add_num, add_den, mul_num, mul_den]; push_cast; iring
+    unfold Q.Eqv mq ofInt; simp only [List.length_cons, add_num, add_den, mul_num, mul_den]; iring
 
 /-! ## The value of `Λ(¼ + 2ib/2, χ₅)` from the certificates -/
 

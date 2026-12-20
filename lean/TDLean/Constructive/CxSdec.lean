@@ -10,6 +10,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxMobR
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -42,7 +43,7 @@ theorem rzero_mul_eqv (x : R) : R.Eqv (R.ofQ 0 * x) (R.ofQ 0) :=
 /-- One term: `f(gcd(x,y))·W = Σ_{r < Q} [(r+1) ∣ x, (r+1) ∣ y] J_f(r+1)·W` for `1 ≤ x, y ≤ Q`. -/
 theorem term_J (f : Nat → R) {x y Q : Nat} (hx : 0 < x) (hxQ : x ≤ Q) (W : R) :
     R.Eqv (f (Nat.gcd x y) * W) (R.sumR (fun r => if (r + 1) ∣ x ∧ (r + 1) ∣ y then Jf f (r + 1) * W else R.ofQ 0) (Q - 1)) := by
-  set g := Nat.gcd x y
+  iset g := Nat.gcd x y
   have hg : 0 < g := Nat.gcd_pos_of_pos_left y hx
   have hgQ : g ≤ Q := Nat.le_trans (Nat.gcd_le_left y hx) hxQ
   refine R.eqv_trans (R.mul_respects (R.eqv_symm (Jf_sum f hg)) (R.eqv_refl W)) (R.eqv_trans (R.eqv_symm (sumR_mulR _ W _)) ?_)
@@ -59,8 +60,8 @@ theorem term_J (f : Nat → R) {x y Q : Nat} (hx : 0 < x) (hxQ : x ≤ Q) (W : R
 /-- **`Σ f(gcd) U V = Σ_{ρ ≤ (N+1)²} J_f(ρ) Y_ρ(U) Y_ρ(V)`.** -/
 theorem Spair_dec (f : Nat → R) (U V : Nat → Nat → R) (N : Nat) :
     R.Eqv (Spair f U V N) (R.sumR (fun r => Jf f (r + 1) * Ypair (r + 1) U N * Ypair (r + 1) V N) ((N + 1) * (N + 1) - 1)) := by
-  set Q := (N + 1) * (N + 1)
-  set H : Nat → Nat → Nat → Nat → Nat → R := fun a b c d r =>
+  iset Q := (N + 1) * (N + 1)
+  iset H : Nat → Nat → Nat → Nat → Nat → R := fun a b c d r =>
     if (r + 1) ∣ (a + 1) * (b + 1) ∧ (r + 1) ∣ (c + 1) * (d + 1) then Jf f (r + 1) * (U a b * V c d) else R.ofQ 0
   have hxQ : ∀ a b, a ≤ N → b ≤ N → (a + 1) * (b + 1) ≤ Q := fun a b ha hb => Nat.mul_le_mul (by omega) (by omega)
   -- expand each term
@@ -79,8 +80,8 @@ theorem Spair_dec (f : Nat → R) (U V : Nat → Nat → R) (N : Nat) :
     exact sumR_swapR _ (Q - 1) N
   refine R.eqv_trans s2 (R.sumR_congr fun r _ => ?_)
   -- factor each `r`-slice
-  set ρ := r + 1
-  set J := Jf f ρ
+  iset ρ := r + 1
+  iset J := Jf f ρ
   have inner : ∀ a b, R.Eqv (R.sumR (fun c => R.sumR (fun d => H a b c d r) N) N)
       ((if ρ ∣ (a + 1) * (b + 1) then J * U a b else R.ofQ 0) * Ypair ρ V N) := by
     intro a b

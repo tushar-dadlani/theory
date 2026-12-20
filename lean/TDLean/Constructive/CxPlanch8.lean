@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxPlanch7
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -48,8 +49,8 @@ theorem sq_two (x y : R) : R.Le (x * x) (R.ofQ (mq 2) * (y * y) + R.ofQ (mq 2) *
 theorem sqd_le_norm (a b : Cx) :
     R.Le ((a.re + -b.re) * (a.re + -b.re) + (a.im + -b.im) * (a.im + -b.im)) (norm (a + -b) * norm (a + -b)) := by
   show R.Le _ ((R.abs (a.re + -b.re) + R.abs (a.im + -b.im)) * (R.abs (a.re + -b.re) + R.abs (a.im + -b.im)))
-  set p := a.re + -b.re
-  set q := a.im + -b.im
+  iset p := a.re + -b.re
+  iset q := a.im + -b.im
   have hp : R.Eqv (p * p) (R.abs p * R.abs p) := R.eqv_trans (R.eqv_symm (R.abs_of_nonneg (R.mul_self_nonneg p))) (R.abs_mul_eqv _ _)
   have hq : R.Eqv (q * q) (R.abs q * R.abs q) := R.eqv_trans (R.eqv_symm (R.abs_of_nonneg (R.mul_self_nonneg q))) (R.abs_mul_eqv _ _)
   have hpq : R.Le (R.ofQ 0) (R.abs p * R.abs q) := R.mul_nonneg (R.abs_nonneg _) (R.abs_nonneg _)
@@ -107,9 +108,9 @@ theorem planch_ineq {ω1 ω2 : Nat → Nat}
       ((R.ofQ (mq 2) * R.exp (R.ofQ 1)) * (R0sp W E N P Nn * R.sumR (fun j => norm (aRS k S Nn j) * norm (aRS k S Nn j)) Nn) +
         (R.ofQ (mq 2) * (epsRS S Kq * epsRS S Kq)) * R.ofQ (mq A + -(-mq A))) := by
   have hAM : A ≤ M := by omega
-  set c1 := R.ofQ (mq 2) * R.exp (R.ofQ 1)
-  set c2 := R.ofQ (mq 2) * (epsRS S Kq * epsRS S Kq)
-  set g : R → Cx := fun t => ofR c1 * GTk k E S Nn t + ofR c2
+  iset c1 := R.ofQ (mq 2) * R.exp (R.ofQ 1)
+  iset c2 := R.ofQ (mq 2) * (epsRS S Kq * epsRS S Kq)
+  iset g : R → Cx := fun t => ofR c1 * GTk k E S Nn t + ofR c2
   have hGA := uci_mono hG hAM
   have hg1 := uci_cmul (ofR c1) hGA
   have hg : UCI g A _ := uci_add hg1 (uciC (ofR c2) A)
@@ -123,7 +124,7 @@ theorem planch_ineq {ω1 ω2 : Nat → Nat}
     intro t ht
     have htM : R.Le (R.abs t) (R.ofQ (mq M)) := R.le_trans ht (R.ofQ_le (by unfold Q.Le mq ofInt; push_cast; omega))
     have htW : R.Le (R.abs t) (R.ofQ (mq W)) := R.le_trans ht (R.ofQ_le (by unfold Q.Le mq ofInt; push_cast; omega))
-    set Pt := RSc (fun u => FkP k (clM M t) u) (-mq S) (mq S) Nn
+    iset Pt := RSc (fun u => FkP k (clM M t) u) (-mq S) (mq S) Nn
     have hPT : Eqv Pt (TSk k S Nn t) := eqv_trans (RS_TSh k S Nn (clM M t)) (TSh_resp _ _ _ (clM_fix htM))
     have hRS := IkP_RS k hk hBk S hSM Kq Nn hmesh t
     have he0 : R.Le (R.ofQ 0) (epsRS S Kq) := R.le_trans (norm_nonneg _) hRS

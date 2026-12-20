@@ -136,6 +136,27 @@ gateways). Without Mathlib, `x ^ n` on `Nat` elaborates to core's
 type. Everything downstream (9,866 build jobs) was rebuilt against them; 108 further guards were
 rewritten, each losing an axiom (94 `Quot.sound`, 14 `propext`), none gaining one.
 
+Phase 1, third step (2026-12-17): the `Factor` gateways are split into a Mathlib-free core and a
+bridge. `Factor/PrimesCore`, `GraphCore`, `EvaluationCore`, `MobiusCore`, `PureBridgeCore` and
+`NumberTheory/Sym3Core` hold the declarations under their old names, proved over
+`EuclidLoop.IsPrime`. `Primes`, `Graph`, `Evaluation`, `Mobius`, `Symbols` and `PureBridge` keep
+only the Mathlib-typed lemmas (`Nat.Prime`, `CommMonoid`, `Equiv`, `Fintype`), reproved from the
+core twins. `nextPrime` now searches up to core's factorial instead of `Nat.factorial`; its type
+is unchanged. Everything that only needed the core moved to it. `Factor.Flow` and the remaining
+`Constructive` modules use `iring`, a new `iset` (`Core/SetTac.lean`) replaces Mathlib's `set`,
+and about 40 hidden uses of Mathlib lemmas (`Nat.cast_*`, `Nat.le_induction`, `Int.induction_on`,
+`List.Nodup.*`, `split_ifs`, …) became core equivalents or small private lemmas. Mathlib-only
+`set_option linter.*` lines are dropped from the Mathlib-free modules. `check_core.py` (2026-12-20,
+after the full build): 4,449 of 4,533 core modules are Mathlib-free (`PureReal` and `TypeSys` all,
+`Constructive` 3,059 of 3,124, `Factor` 18 of 26, `Core` 13 of 24). What remains: the eight `Factor` bridges; `EllGoodModel` and
+`EllMulAlg` (statements over `CommRing`); `CxBSDpFour1`, `CxKg`, `CxBSDkFour`, `CxQ` and `CxC1b`,
+which import `Millennium` modules (62 modules sit under `CxBSDpFour1`); and the `Core` modules
+`Bridge`, `Division`, `Factorisation`, `FiniteBridge` and `PigeonholeChoiceFree`, which state
+results with Mathlib types. Status: the full verification build is green (13,405 jobs, 2026-12-20),
+`check_sorry.sh` is clean and declaration signatures are unchanged against `006ead15`. The same
+branch adds the first goals (`docs/GOALS.md`): the prime number theorem with an explicit error and
+Dirichlet's theorem for `q = 4`, both choice-free and Mathlib-free.
+
 ## Phases
 
 | Phase | What | Moves files? |

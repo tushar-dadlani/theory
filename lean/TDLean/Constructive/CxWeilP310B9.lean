@@ -15,7 +15,6 @@ open Q
 
 set_option Elab.async false
 set_option maxHeartbeats 0
-set_option linter.style.longLine false
 
 namespace Cx
 

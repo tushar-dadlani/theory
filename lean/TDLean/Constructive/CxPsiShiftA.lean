@@ -23,6 +23,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
+
 /-- **`b_k = 1/a_k = i·2/(4k+1)`.** -/
 abbrev bk (k : Nat) : Cx := ctr 0 (mq 2 * invSucc (4 * k))
 
@@ -105,11 +113,11 @@ end
 
 theorem fq4 (q : Q) (x : R) : R.Eqv (R.ofQ (mq 4) * (R.ofQ (mq 512 * q) * x)) (R.ofQ (mq 2048 * q) * x) :=
   RE.eqv [x] (e1 := .mul (.const (mq 4)) (.mul (.const (mq 512 * q)) (.var 0))) (e2 := .mul (.const (mq 2048 * q)) (.var 0))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem fq4' (q : Q) : R.Eqv (R.ofQ (mq 4) * R.ofQ (mq 512 * q)) (R.ofQ (mq 2048 * q)) :=
   RE.eqv [] (e1 := .mul (.const (mq 4)) (.const (mq 512 * q))) (e2 := .const (mq 2048 * q))
-    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+    fun v => by simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem pfar_sum (b : Q) : R.Eqv ((R.ofQ (mq 2) * R.ofQ (mq 2048 * b)) * R.ofQ (mq (0 + 2)) +
     (R.ofQ (mq 2) * R.ofQ (mq 2048 * b)) * R.ofQ (mq (0 + 2)) +
@@ -119,7 +127,7 @@ theorem pfar_sum (b : Q) : R.Eqv ((R.ofQ (mq 2) * R.ofQ (mq 2048 * b)) * R.ofQ (
       (.add (.mul (.const (mq 2048 * b)) (.const (mq (1 + 1)))) (.mul (.const (mq 2048 * b)) (.const (mq (1 + 1))))))
     (e2 := .const (mq 24576 * b)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 section Far
 variable (k : Nat) {m : R} {y : Q} {Y' : Nat} (hre : R.Le (-(m * R.ofQ y)) (R.ofQ 0))
@@ -226,7 +234,7 @@ theorem JA_neg (k : Nat) {m : R} {Bm : Nat} (hm : R.Le (R.abs m) (R.ofQ (mq Bm))
   refine R.le_trans (R.le_of_eqv (norm_respects (lk_alg _ _ _ sA))) (R.le_trans far (R.le_trans (R.ofQ_le hjq)
     (R.le_of_eqv ?_)))
   exact RE.eqv [] (e1 := .const (mq 24576 * invSucc j))
-    (e2 := .add (.const 0) (.const (ofInt ((24576 : Nat) : Int) * invSucc j))) fun v => by qrc
+    (e2 := .add (.const 0) (.const (ofInt ((24576 : Nat) : Int) * invSucc j))) fun v => by qrcN
 
 end Cx
 

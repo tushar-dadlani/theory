@@ -87,7 +87,7 @@ theorem li_tail_exp {x : R} {i : Nat} (hx : R.Le (R.ofQ (mq (3 + i))) x) (m : Na
           (.neg (.mul (.const ⟨624, 5, by decide⟩) (.mul (.const (mq m)) (.add (.var 0) (.neg (.const (mq 3)))))))))) fun v => by
       simp only [RE.ev]; generalize v 0 = y; unfold Q.Eqv mq ofInt
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+        show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring)) ?_
   have z0 : ∀ {a : R}, R.Le (R.ofQ 0) a → R.Le (-a) (R.ofQ 0) := fun h =>
     R.le_trans (R.neg_le_neg h) (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const 0)) (e2 := .const 0) fun v => by qr2))
   have A : R.Le (-(R.ofQ 2 * (x + -R.ofQ (mq 3)))) (-(R.ofQ 2 * R.lnat i)) :=
@@ -158,7 +158,7 @@ theorem li_pq_inv4 : ∀ k, Q.Eqv (liPq (invSucc 3) k * liPq (mq 4) k) 1
     have ih := li_pq_inv4 k
     show Q.Eqv (liPq (invSucc 3) k * invSucc 3 * (liPq (mq 4) k * mq 4)) 1
     refine Q.eqv_trans ?_ (Q.eqv_trans (Q.mul_respects ih (Q.eqv_refl (invSucc 3 * mq 4))) ?_)
-    · unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+    · unfold Q.Eqv; simp only [mul_num, mul_den, Int.natCast_mul]; iring
     · unfold Q.Eqv invSucc mq ofInt; decide
 
 /-- `uᵏ ≤ k! 4⁻ᵏ e^{4u}` for `u ≥ 0`. -/
@@ -214,7 +214,7 @@ theorem li_piece_far {v0 : Q} (hv0 : Q.Le 0 v0) (hv1 : Q.Le v0 (invSucc 1)) (k i
       (e2 := .mul (.const (mq 8 * (mq (fact k) * liPq (invSucc 3) k) * liU45)) (.var 0)) fun v => by
         simp only [RE.ev]; generalize v 0 = x; generalize mq (fact k) * liPq (invSucc 3) k = F; generalize liU45 = U
         unfold Q.Eqv Q.abs mq ofInt; simp only [add_num, add_den, mul_num, mul_den, show (1 - 0 : Q) = ⟨1, 1, by decide⟩ from rfl,
-          Int.natCast_mul]; ring
+          Int.natCast_mul, show Int.natAbs 1 = 1 from rfl]; iring
 
 /-- **The far tail**: `‖Σ_{n ≥ 3} ∫_n^{n+1} uᵏ G_v‖ ≤ 16·k!·4⁻ᵏ·e^{−45}`. -/
 theorem li_mom_far {v0 : Q} (hv0 : Q.Le 0 v0) (hv1 : Q.Le v0 (invSucc 1)) (k : Nat) :
@@ -229,7 +229,7 @@ theorem li_mom_far {v0 : Q} (hv0 : Q.Le 0 v0) (hv1 : Q.Le v0 (invSucc 1)) (k : N
   exact RE.eqv [] (e1 := .mul (.const (mq 8 * (mq (fact k) * liPq (invSucc 3) k) * liU45)) (.const (mq (0 + 2))))
     (e2 := .const (mq 16 * (mq (fact k) * liPq (invSucc 3) k) * liU45)) fun v => by
       simp only [RE.ev]; generalize mq (fact k) * liPq (invSucc 3) k = F; generalize liU45 = U
-      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; ring
+      unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 /-! ## The theta terms `m ≥ 3` on `[0, 3]` -/
 
@@ -250,7 +250,7 @@ theorem li_gtw {X a b w : Q} (h : Q.Eqv (Q.abs (b - a)) w) :
     Q.Eqv (X * Q.abs (b - a) + X * Q.abs (b - a)) (X * w * mq 2) := by
   refine Q.eqv_trans (Q.add_respects (Q.mul_respects (Q.eqv_refl X) h) (Q.mul_respects (Q.eqv_refl X) h)) ?_
   unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, show (mq 2).num = 2 from rfl,
-    show (mq 2).den = 1 from rfl]; ring
+    show (mq 2).den = 1 from rfl]; iring
 
 theorem li_gtpiece {v : Cx} (hv : R.Le v.re (R.ofQ (invSucc 1))) (k : Nat) {a b q U : Q} (hq0 : Q.Le 0 q)
     (hqa : Q.Le q a) (hab : Q.Le a b) (hU0 : Q.Le 0 U) (hU : R.Le (R.exp (-R.ofQ (mq 28 + mq 27 * q))) (R.ofQ U))
@@ -294,7 +294,7 @@ theorem li_mom_gt {v : Cx} (hv : R.Le v.re (R.ofQ (invSucc 1))) (k : Nat) {ω : 
     (add_respects (eqv_refl _) s3))))) (R.le_trans (normAddB b1 (normAddB b2 (normAddB b3 b4))) (R.ofQ_le (Q.le_of_eqv ?_)))
   refine Q.eqv_trans (Q.add_respects (li_gtw (w := invSucc 3) (by decide)) (Q.add_respects (li_gtw (w := invSucc 3) (by decide))
     (Q.add_respects (li_gtw (w := invSucc 1) (by decide)) (li_gtw (w := mq 2) (by decide))))) ?_
-  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; ring
+  unfold Q.Eqv; simp only [add_num, add_den, Int.natCast_mul]; iring
 
 /-! ## The assembly -/
 
@@ -326,7 +326,7 @@ theorem li_mom_ball {v0 : Q} (hv0 : Q.Le 0 v0) (hv1 : Q.Le v0 (invSucc 1)) (p : 
       (R.le_of_eqv_of_le (norm_neg _) (li_gT_bd hv u hu))) (R.le_of_eqv (RE.eqv []
         (e1 := .add (.const (mq (gvK (cxM (ofR (R.ofQ v0))) 0))) (.const (mq 20)))
         (e2 := .const (mq (gvK (cxM (ofR (R.ofQ v0))) 0 + 20))) fun v => by
-          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring))))
+          simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring))))
   have e3 : Eqv (intI (liMomF (ofR (R.ofQ v0)) k) (hU 3) (zero_abs_le 3) (mq_abs_le 3))
       (intI _ hT (zero_abs_le 3) (mq_abs_le 3) + intI _ hD (zero_abs_le 3) (mq_abs_le 3)) :=
     eqv_trans (intI_congr (hU 3) (uci_add hT hD) _ _ _ _ fun x => li_split_alg _ _ _) (intI_add hT hD _ _ _)

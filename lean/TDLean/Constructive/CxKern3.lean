@@ -10,6 +10,7 @@
 -/
 import TDLean.Constructive.CxKern2
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -74,7 +75,7 @@ theorem sum_id {Rb : Nat} (hθ : ∀ a b, R.Le (R.abs (θ a b)) (R.ofQ (mq Rb)))
       -intI (Fsum A hy0 hcos yq c θ N t) (Fsum_uci A hy0 hcos hy hH hm hA hy1 yq hyq c θ N hθ (show U + 1 + D + Rb ≤ A' by omega) t hT)
         (negmq_abs_le (U + 1 + D)) (mq_abs_le (U + 1 + D))))
       (epsSum A C0 U D Rb c N) := by
-  set S := U + 1 + D
+  iset S := U + 1 + D
   have hP : ∀ a b, UCI (Fpair A hy0 hcos yq (θ a b) t) S (ωFp A C0 ωH S T) := fun a b =>
     Fpair_uci A hy0 hcos hy hH hm hA hy1 yq hyq (θ a b) (hθ a b) (show S + Rb ≤ A' by omega) t hT
   have hcP : ∀ a b, UCI (fun x => ofR (c a b) * Fpair A hy0 hcos yq (θ a b) t x) S
@@ -246,12 +247,12 @@ theorem avg_eq {S M : Nat} (hS : S + Rb ≤ A') (hSM : S ≤ M) (hM : M + Rb ≤
           (zero_abs_le M) hbM)
       (IkP (kmol A hy0 hcos yq c θ N S hq hbS) (uci_of_clamp (kfun_uci A hy0 hcos hy hH hm hA hy1 yq hyq c θ N hθ hcB hS hq hbS h0 h1) M)
         (kmol_bd A hy0 hcos hy hm hA hy1 yq hyq c θ N hθ hcB hS hq hbS h0 h1) S hSM t) := by
-  set hG := G_uc2 A hy0 hcos hy hH hm hA hy1 yq hyq c θ N hθ hcB hM t hT
+  iset hG := G_uc2 A hy0 hcos hy hH hm hA hy1 yq hyq c θ N hθ hcB hM t hT
   have fub := fubini_rect hG (zero_abs_le M) hbM (negmq_abs_le' hSM) (mq_abs_le' hSM)
   refine eqv_trans fub ?_
   have hab : Q.Le (-mq S) (mq S) := by unfold Q.Le mq ofInt; simp only [neg_num, neg_den]; push_cast; omega
   refine intI_congr_on _ _ _ _ _ _ hab fun q hq1 hq2 => ?_
-  set x := R.ofQ q
+  iset x := R.ofQ q
   have hxS : R.Le (R.abs x) (R.ofQ (mq S)) := R.abs_le_of_both (R.ofQ_le hq2) (R.le_trans (R.neg_le_neg (R.ofQ_le hq1))
     (R.le_of_eqv (RE.eqv [] (e1 := .neg (.const (-mq S))) (e2 := .const (mq S)) fun _ => by
       simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring)))

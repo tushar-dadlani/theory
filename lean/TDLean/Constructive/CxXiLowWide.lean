@@ -26,7 +26,6 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
-set_option linter.style.longLine false
 
 /-! ## `‖e^{−w log π}‖ ≥ 4^{−N}` for `0 ≤ Re w ≤ N` -/
 

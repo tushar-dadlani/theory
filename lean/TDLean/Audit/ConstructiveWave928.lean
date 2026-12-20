@@ -142,7 +142,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.wDH_geo
 
-/-- info: 'TDLean.Constructive.Cx.gcTH' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.gcTH' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.gcTH
 

@@ -127,8 +127,8 @@ theorem nErrP_le (A R2 : Nat) {p : R} (hp : R.Le p (R.ofQ 4)) :
         (.add (.const (invSucc 15)) (.const (invSucc 15))))
       (e2 := .const (mq (2 * (8 * A + 24 + R2)) + (invSucc 15 + invSucc 15))) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc,
-          show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; push_cast; iring
-  · unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den]; push_cast; omega
+          show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; iring
+  · unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den]; omega
 
 theorem arith_logT {M L lc e lt R2 : Nat} (hz : L ≤ lc + (lt + 1) * e) :
     2 * (8 * (M * (L + 2)) + 24 + R2) + 1 ≤ (16 * M * (lc + e + 2) + 48 + 2 * R2 + 1) + 16 * M * e * lt := by

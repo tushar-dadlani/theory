@@ -69,7 +69,7 @@ theorem cq_one_mul (a : Q) : Q.Eqv (1 * a) a := by
   unfold Q.Eqv; simp only [Q.mul_num, Q.mul_den]
   have h1 : Q.num 1 = 1 := rfl
   have h2 : Q.den 1 = 1 := rfl
-  rw [h1, h2]; push_cast; ring
+  rw [h1, h2]; push_cast; iring
 
 /-- **One is a left unit** on the constructive quotient. -/
 theorem QQc.one_mul (x : QQc) : QQc.mul QQc.one x = x := by

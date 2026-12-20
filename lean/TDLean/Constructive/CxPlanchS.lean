@@ -17,6 +17,9 @@ open Q
 
 set_option linter.unusedSimpArgs false
 
+/-- `qeqA` without `push_cast` (core `push_cast` loops here). -/
+local macro "qeqAN" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; iring))
+
 namespace Cx
 
 /-- `(1 + x)e^{−x} ≤ 1` for `x ≥ 0`. -/
@@ -30,9 +33,9 @@ theorem gw8_le4 {E W q N S : Nat} (hE : E + 1 = W * W) (hW : 1 ≤ W) (hN : N + 
     (hq : 512 * E1 * S ≤ (q + 1) * (q + 1)) : R.Le (R.ofQ (mq (4 * S)) * gw8 E N) (R.ofQ 1) := by
   have ex : Q.Eqv (invSucc E * (mq (N + 1) * mq (N + 1))) (mq ((q + 1) * (q + 1))) := by
     have h1 : ((E : Int) + 1) = (W : Int) * W := by
-      have := congrArg (fun n : Nat => (n : Int)) hE; simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one] at this; exact this
+      have := congrArg (fun n : Nat => (n : Int)) hE; simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one] at this; exact this
     have h2 : ((N : Int) + 1) = (q : Int) * W + W := by
-      have := congrArg (fun n : Nat => (n : Int)) hN; simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one] at this; exact this
+      have := congrArg (fun n : Nat => (n : Int)) hN; simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one] at this; exact this
     unfold Q.Eqv invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast
     rw [h1, h2]; iring
   have hx0 : R.Le (R.ofQ 0) (R.ofQ (mq ((q + 1) * (q + 1)))) := R.ofQ_le (ofInt_nonneg _)
@@ -66,7 +69,7 @@ theorem R0_step_le {W E N P Nn S : Nat} (hW : 1 ≤ W) (hP : 1 ≤ P) (hS : 1 �
     R.Le (R0sp W E N P Nn * (R.ofQ (mq 2) * R.ofQ (R.step (-mq S) (mq S) Nn)))
       (R.ofQ (mq 408) * R.exp (R.ofQ (invSucc 3)) + R.ofQ 1) := by
   have hNi : ((Nn : Int) + 1) = (S : Int) * W * P := by
-    have := congrArg (fun n : Nat => (n : Int)) hNn; simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one] at this; exact this
+    have := congrArg (fun n : Nat => (n : Int)) hNn; simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one] at this; exact this
   have hg0 := gw8_nonneg E N
   -- `2Δ·WP = 4` and `2Δ(N_n+1) = 4S`
   have eD1 : R.Eqv (R.ofQ (mq 2) * R.ofQ (R.step (-mq S) (mq S) Nn) * R.ofQ (mq (W * P))) (R.ofQ (mq 4)) := by
@@ -127,7 +130,7 @@ theorem R0_step_le {W E N P Nn S : Nat} (hW : 1 ≤ W) (hP : 1 ≤ P) (hS : 1 �
     (e2 := .add (.add (.mul (.var 0) (.var 2)) (.mul (.var 0) (.var 2))) (.mul (.var 1) (.var 2))) fun _ => by simp only [RE.ev]; qeqA))
     (R.le_trans (R.add_le_add (R.add_le_add t1 t1) t3) (R.le_of_eqv ?_))
   exact RE.eqv [R.exp (R.ofQ (invSucc 3))] (e1 := .add (.add (.mul (.const (mq 204)) (.var 0)) (.mul (.const (mq 204)) (.var 0))) (.const 1))
-    (e2 := .add (.mul (.const (mq 408)) (.var 0)) (.const 1)) fun _ => by simp only [RE.ev]; qeqA
+    (e2 := .add (.mul (.const (mq 408)) (.var 0)) (.const 1)) fun _ => by simp only [RE.ev]; qeqAN
 
 theorem epsRS_nonneg (S Kq : Nat) : R.Le (R.ofQ 0) (epsRS S Kq) :=
   R.add_nonneg' (R.ofQ_le (Q.mul_nonneg (invSucc_nonneg _) (abs_nonneg _))) (R.ofQ_le (Q.mul_nonneg (invSucc_nonneg _) (abs_nonneg _)))

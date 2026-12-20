@@ -17,6 +17,7 @@
 -/
 import TDLean.Constructive.CxRSGam
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -209,7 +210,7 @@ theorem lint_rotate {H : Cx → Cx} (hHe : ∀ {a b : Cx}, Eqv a b → Eqv (H a)
     fun N => UCS.mono (rHS_sub_bxS N hφ) (hUS N)
   have eR := hint_rotate hHe hφ hbB hU1 hD1 hdecR hf0 hg0 hU (rdecay_of hD) hU' (rdecay_of hD')
   -- the left half, through the reflection
-  set c : Cx := ⟨R.ofQ 0, R.ofQ φ⟩ with hc
+  iset c : Cx := ⟨R.ofQ 0, R.ofQ φ⟩ with hc
   have hGe : ∀ {a b : Cx}, Eqv a b → Eqv (H (c + -a)) (H (c + -b)) :=
     fun e => hHe (add_respects (eqv_refl _) (neg_respects e))
   have hdecL : ∀ n (z : Cx), R.Le (R.ofQ (mq n)) z.re → R.Le (R.ofQ 0) z.im → R.Le z.im (R.ofQ φ) →

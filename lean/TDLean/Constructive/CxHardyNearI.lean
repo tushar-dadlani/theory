@@ -21,7 +21,7 @@ namespace Cx
 
 theorem ipow_step (K : Int) (h : 2 ≤ K) (j : Nat) : 2 * K ^ j ≤ K ^ (j + 1) := by
   have h0 : 0 ≤ K ^ j := Int.pow_nonneg (by omega)
-  rw [pow_succ]
+  rw [Int.pow_succ]
   have := Int.mul_le_mul_of_nonneg_left h h0
   calc 2 * K ^ j = K ^ j * 2 := by iring
     _ ≤ K ^ j * K := this
@@ -51,7 +51,7 @@ theorem dN_hi (hK : 2 ≤ K) : R.Le (δ.re * δ.re + δ.im * δ.im) (R.ofQ (mq 5
   have k1 : (2 : Int) ≤ (K : Int) := Int.ofNat_le.mpr hK
   have s1 := ipow_step _ k1 1; have s2 := ipow_step _ k1 2; have s3 := ipow_step _ k1 3
   have s4 := ipow_step _ k1 4; have s5 := ipow_step _ k1 5
-  simp only [Nat.reduceAdd, pow_one] at s1 s2 s3 s4 s5
+  simp only [Nat.reduceAdd, Int.pow_one] at s1 s2 s3 s4 s5
   have s0 : (0 : Int) ≤ (K : Int) := by omega
   omega
 
@@ -92,7 +92,7 @@ theorem uD_re_le (hK : 2 ≤ K) : R.Le (uD hr1).re (R.ofQ 0) := by
     unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
     push_cast; iring_nf
     have k1 : (2 : Int) ≤ (K : Int) := Int.ofNat_le.mpr hK
-    have s1 := ipow_step _ k1 1; simp only [Nat.reduceAdd, pow_one] at s1; omega)))
+    have s1 := ipow_step _ k1 1; simp only [Nat.reduceAdd, Int.pow_one] at s1; omega)))
   have h2 := R.le_of_exp_le (R.le_trans h (R.le_of_eqv (R.eqv_symm R.exp_zero)))
   exact R.le_trans (R.le_of_eqv (RE.eqv [(uD hr1).re] (e1 := .var 0) (e2 := .mul (.const (invSucc 1)) (.add (.var 0) (.var 0)))
     fun v => by simp only [RE.ev]; qeq)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) h2)
@@ -135,7 +135,7 @@ theorem uD_im (hK : 11 ≤ K) : R.Le (R.abs (uD hr1).im) (R.ofQ (mq 12 * invSucc
         (R.inv_nonneg _ (R.posBound_of_ge (4 * K + 3) hr1))) (R.le_trans (R.le_of_eqv (fq_mul _ _)) (R.ofQ_le (qnI12 K))))
   have h1 : R.Le (R.abs (δ.im * R.inv δ.re (R.posBound_of_ge (4 * K + 3) hr1))) (R.ofQ (mq 1)) :=
     R.le_trans hx (R.ofQ_le (by unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; omega))
-  exact R.le_trans (R.abs_arctan_le (le_refl 1) h1) hx
+  exact R.le_trans (R.abs_arctan_le (Nat.le_refl 1) h1) hx
 
 end LogD
 

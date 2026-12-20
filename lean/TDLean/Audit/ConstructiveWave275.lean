@@ -19,11 +19,11 @@ import TDLean.Constructive.CxCosFix
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.R.cos_ofQ_leM
 
-/-- info: 'TDLean.Constructive.Cx.cosLo' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.cosLo' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cosLo
 
-/-- info: 'TDLean.Constructive.Cx.cosHi' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.cosHi' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.cosHi
 

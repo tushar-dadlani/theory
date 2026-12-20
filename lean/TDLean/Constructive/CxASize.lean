@@ -46,7 +46,7 @@ def PolyB.add {f g : Nat → Nat} (P : PolyB f) (Q : PolyB g) : PolyB (fun S => 
 def PolyB.mul {f g : Nat → Nat} (P : PolyB f) (Q : PolyB g) : PolyB (fun S => f S * g S) :=
   ⟨P.c * Q.c, P.e + Q.e, fun S => by
     refine Nat.le_trans (Nat.mul_le_mul (P.le S) (Q.le S)) (Nat.le_of_eq ?_)
-    rw [Nat.pow_add]; ring⟩
+    rw [Nat.pow_add]; iring⟩
 
 def PolyB.pow {f : Nat → Nat} (P : PolyB f) (k : Nat) : PolyB (fun S => f S ^ k) :=
   ⟨P.c ^ k, P.e * k, fun S => by
@@ -155,19 +155,19 @@ def pb_blenC (z : Nat) : PolyB (fun S => blen (bpC z S)) :=
     rw [Nat.pow_one]
     have h1 : (pb_C z).e * blen (S + 2) ≤ (pb_C z).e * (S + 2) := Nat.mul_le_mul_left _ hl
     have h2 : blen (pb_C z).c ≤ blen (pb_C z).c * (S + 2) := Nat.le_mul_of_pos_right _ (by omega)
-    have e : (blen (pb_C z).c + (pb_C z).e) * (S + 2) = blen (pb_C z).c * (S + 2) + (pb_C z).e * (S + 2) := by ring
+    have e : (blen (pb_C z).c + (pb_C z).e) * (S + 2) = blen (pb_C z).c * (S + 2) + (pb_C z).e * (S + 2) := by iring
     omega⟩
 
 /-- The quantity `a + b` whose `blen` is `m` (W657). -/
 def pb_Ym (z : Nat) : PolyB (fun S => bpa + bpb' z S) :=
   (((const bpa).add ((const (168 * eB (9 + 1) + 1)).mul (((const ((8 * E1 + 7) * 16)).mul (pb_blenC z)).add
-    (const 5)))).add (const 14)).mono fun S => Nat.le_of_eq (by unfold bpb' bpβ; ring)
+    (const 5)))).add (const 14)).mono fun S => Nat.le_of_eq (by unfold bpb' bpβ; exact (Nat.add_assoc _ _ _).symm)
 
 /-- **`A` is polynomial in the box size**, with the constants as data; `E₁^{80m} = E₁^{800}·E₁^{160·blen(a+b)}`. -/
 def bpA_polyB (z : Nat) : PolyB (bpA z) :=
   (((pb_A0 z).mul (pb_EL z)).mul ((const (E1 ^ 800)).mul (blenPow E1 160 (pb_Ym z)))).mono fun S => Nat.le_of_eq (by
       rw [bpA_eq, show bpm z S = 2 * blen (bpa + bpb' z S) + 10 from rfl,
-        show 80 * (2 * blen (bpa + bpb' z S) + 10) = 800 + 160 * blen (bpa + bpb' z S) by ring, Nat.pow_add])
+        show 80 * (2 * blen (bpa + bpb' z S) + 10) = 800 + 160 * blen (bpa + bpb' z S) by iring, Nat.pow_add])
 
 /-- `A ≤ c·(T+8)^e` at `z = z_K`, `S = T + 6`. -/
 theorem zA_le (T : Nat) : bpA (zK 7) (T + 6) ≤ (bpA_polyB (zK 7)).c * (T + 8) ^ (bpA_polyB (zK 7)).e :=

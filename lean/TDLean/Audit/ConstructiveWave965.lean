@@ -54,7 +54,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ps_tup
 
-/-- info: 'TDLean.Constructive.Cx.psAdd' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.psAdd' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.psAdd
 
@@ -70,7 +70,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ps_cmul
 
-/-- info: 'TDLean.Constructive.Cx.psCmulI' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.psCmulI' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.psCmulI
 
@@ -102,7 +102,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.ps_wh
 
-/-- info: 'TDLean.Constructive.Cx.psMul' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.psMul' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.psMul
 

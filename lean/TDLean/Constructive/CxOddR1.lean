@@ -26,7 +26,7 @@ set_option linter.unusedSimpArgs false
 macro "qrw" : tactic => `(tactic| (simp only [RE.ev]; unfold Q.Eqv; (try simp only [add_num, add_den, neg_num,
   neg_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, Int.natCast_add, show (0 : Q).num = 0 from rfl,
   show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-  show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]); (try push_cast); (try ring)))
+  show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]); (try push_cast); (try iring)))
 
 /-- `t e^{−t} ≤ 1` for `t ≥ 0`. -/
 theorem R.texp_le1 {t : R} (ht : R.Le (R.ofQ 0) t) : R.Le (t * R.exp (-t)) (R.ofQ 1) :=

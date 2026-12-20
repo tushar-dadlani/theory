@@ -21,7 +21,7 @@ open PolyB
 def pz2 : PolyB (fun S => 2 * (S + 2) + 2) := (((const 2).mul lin).add (const 2)).mono fun S => Nat.le_refl _
 
 def pbz_8 : PolyB (fun S => 8 * (2 * (S + 2) + 2) * (2 * (S + 2) + 2)) :=
-  ((const 8).mul (pz2.mul pz2)).mono fun S => Nat.le_of_eq (by ring)
+  ((const 8).mul (pz2.mul pz2)).mono fun S => Nat.le_of_eq (by iring)
 
 def pbz_16 : PolyB (fun S => 16 * ((2 * (S + 2) + 2) * (2 * (S + 2) + 2))) :=
   ((const 16).mul (pz2.mul pz2)).mono fun S => Nat.le_refl _
@@ -49,6 +49,14 @@ def pbz_C : PolyB (fun S => bpC (S + 2) S) :=
   ((((((((pb_S1.mul pb_emK).mul (const 17)).mul (const 4)).mul pbz_A0).mul pbz_EL).add
     (((const 4).mul pbz_A0).mul pbz_EL)).add pb_S).add (const 2)).mono fun S => by unfold bpC; exact Nat.le_refl _
 
+/-- The algebra behind `bpD_le`, with every quantity abstract. -/
+private theorem bpD_alg (E b e a c : Nat) :
+    (8 * E + 7) * (16 * (b + 80 * e * (a + ((168 * c + 1) * ((8 * E + 7) * 16 * b + 5) + 14) + 10))) + 2 =
+      (8 * E + 7) * 16 * (1 + 80 * e * ((168 * c + 1) * ((8 * E + 7) * 16))) * b +
+        ((8 * E + 7) * 16 * (80 * e * (a + (168 * c + 1) * 5 + 24)) + 2) := by iring
+
+private theorem mul_add_mul (k c e l : Nat) : k * (c + e * l) = k * c + k * e * l := by iring
+
 /-- The degree is at most a linear function of `blen (bpC z S)` (an equality until `bpm` became logarithmic, W657). -/
 theorem bpD_le (z S : Nat) : bpD z S ≤ (8 * E1 + 7) * 16 * (1 + 80 * bE * ((168 * eB (9 + 1) + 1) * ((8 * E1 + 7) * 16))) *
     blen (bpC z S) + ((8 * E1 + 7) * 16 * (80 * bE * (bpa + (168 * eB (9 + 1) + 1) * 5 + 24)) + 2) := by
@@ -62,7 +70,7 @@ theorem bpD_le (z S : Nat) : bpD z S ≤ (8 * E1 + 7) * 16 * (1 + 80 * bE * ((16
       ≤ (8 * E + 7) * (16 * (b + 80 * e * (a + ((168 * c + 1) * ((8 * E + 7) * 16 * b + 5) + 14) + 10))) + 2 :=
         Nat.add_le_add_right (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.add_le_add_left
           (Nat.mul_le_mul_left _ hm) _))) _
-    _ = _ := by ring
+    _ = _ := bpD_alg E b e a c
 
 /-- The factor of `blen (bpC z S)` in the degree, and the constant term. -/
 abbrev kDz : Nat := (8 * E1 + 7) * 16 * (1 + 80 * bE * ((168 * eB (9 + 1) + 1) * ((8 * E1 + 7) * 16)))
@@ -76,7 +84,7 @@ theorem degZ_le_gen (P : PolyB (fun S => bpC (S + 2) S)) (S : Nat) :
   generalize blen (bpC (S + 2) S) = b at *
   generalize P.e = e at *; generalize blen P.c = c at *; generalize blen (S + 2) = l at *; generalize kDz = k at *
   generalize b0Dz = b0 at *
-  have e1 : k * (c + e * l) = k * c + k * e * l := by ring
+  have e1 : k * (c + e * l) = k * c + k * e * l := mul_add_mul k c e l
   omega
 
 /-- **The degree is logarithmic**: `bpD (S+2) S ≤ a_D·blen(S+2) + b_D`, `a_D = k·e`, `b_D = k·blen c + b₀`. -/

@@ -23,10 +23,9 @@ theorem e8c_le {U L Lw qX : Nat} (hU : U + 1 = 1 + 4 * (L + 1)) (hLe8 : hE8 * ((
   refine R.le_trans (e8_le U L hU) (R.le_trans (R.le_of_eqv (ofQ_mulE _ _)) (R.le_trans (R.ofQ_le ?_) (R.le_of_eqv (R.eqv_symm (ofQ_mulE _ _)))))
   unfold hE8 at hLe8; generalize E1 = e at hLe8 ⊢
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]
-  have k := Int.ofNat_le.mpr hLe8; push_cast at k ⊢
-  have e1 : (8 * (9 * (256 * (e : Int)))) * 1 * ((2 * (Lw : Int) + 1 + 1) * ((qX : Int) + 1)) =
-      8 * (9 * (256 * (e : Int))) * ((2 * (Lw : Int) + 2) * ((qX : Int) + 1)) := by iring
-  rw [e1, Int.one_mul, Int.one_mul]; exact k
+  simp only [Int.mul_one, Int.one_mul]
+  rw [← Int.natCast_mul]
+  exact Int.ofNat_le.mpr (by rw [Nat.one_mul]; exact hLe8)
 
 theorem gp_end (lo w D : Nat) : Q.Eqv (gHp (mq lo) w (D * (w + 1))) (mq (lo + D)) := by
   unfold gHp Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring

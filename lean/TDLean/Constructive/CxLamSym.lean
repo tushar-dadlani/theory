@@ -27,21 +27,23 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
-/-- `qrc`, then `norm_num` on what is left. -/
-macro "qrcn" : tactic => `(tactic| (qrc <;> norm_num))
+/-- `qrc`, then `push_cast; iring` on what is left. -/
+macro "qrcn" : tactic => `(tactic| (qrc <;> (push_cast <;> iring)))
 
 /-- Rational identities with `invSucc`. -/
 macro "lsq" : tactic =>
   `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
-    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring))
+    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring))
 
-theorem lsym_nn (a : Q) : Q.Eqv (-(-a)) a := by unfold Q.Eqv; simp only [neg_num, neg_den]; ring
+theorem lsym_nn (a : Q) : Q.Eqv (-(-a)) a := by unfold Q.Eqv; simp only [neg_num, neg_den]; iring
 
 theorem lsym_z0 (y : Q) : Q.Eqv y (Q.abs 0 + y) := by
   unfold Q.Eqv; simp [Q.abs, add_num, add_den, show (0 : Q).den = 1 from rfl]
+  rw [show ((num 0).natAbs : Int) = 0 from rfl]; iring
 
 theorem lsym_z1 (y : Q) : Q.Eqv y (y + Q.abs 0) := by
   unfold Q.Eqv; simp [Q.abs, add_num, add_den, show (0 : Q).den = 1 from rfl]
+  rw [show ((num 0).natAbs : Int) = 0 from rfl]; iring
 
 /-- `Λ(s, χ₅)` as a function of `w = s/2`. -/
 abbrev lam5F : Cx → Cx := LamE 4 chi5v chi5_bd
@@ -86,8 +88,8 @@ theorem qmid_abs {a c t : Q} (h1 : Q.Le a t) (h2 : Q.Le t c) :
     Q.Le (Q.abs (t + -((a + c) * invSucc 1))) ((c + -a) * invSucc 1) := by
   refine Q.abs_le_of_bounds (Q.le_of_le_of_eqv (Q.add_le_add h2 (Q.le_refl _)) ?_)
     (Q.le_of_eqv_of_le ?_ (Q.add_le_add h1 (Q.le_refl _)))
-  · unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
-  · unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; ring
+  · unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
+  · unfold Q.Eqv invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]; push_cast; iring
 
 theorem norm_cq_le {x y : Q} {r : Q} (h : Q.Le (Q.abs x + Q.abs y) r) : R.Le (norm (cq x y)) (R.ofQ r) :=
   R.le_trans (norm_cq x y) (R.ofQ_le h)
@@ -298,7 +300,7 @@ theorem SideOK_low {γ : R → Cx} {e S : Nat} : ∀ (rest : List (Q × Nat)) (a
 theorem q3_omega (W : Nat) :
     Q.Le (invSucc (3 * W + 2) + (invSucc (3 * W + 2) + invSucc (3 * W + 2))) (invSucc W) := by
   refine Q.le_of_eqv ?_
-  unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
 
 /-- **From rational points to real points**: a uniformly continuous `γ` with `|γ| ≥ L` at every rational point of
 `[a, b]` has `|γ| ≥ L` on `[a, b]`. -/

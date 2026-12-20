@@ -68,7 +68,12 @@ def chkQT (b : Q) (tab : List CQ) (Eb : Q) (uz : CQ) (hR : Q) : CQ → Q → QT 
 
 macro "qrq" : tactic =>
   `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
-    Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; try (push_cast; ring)))
+    Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; try (push_cast; iring)))
+
+/-- `qrq` without `push_cast` (core `push_cast` loops on the large constants here). -/
+macro "qrqN" : tactic =>
+  `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc,
+    Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; try iring))
 
 theorem le_of_abs_le_l {x c a : Q} (h : Q.Le (Q.abs (x + -c)) a) : Q.Le x (c + a) :=
   Q.le_add_of_abs_sub_le h
@@ -152,7 +157,7 @@ theorem qt_cover {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.lengt
       Q.Lt 0 (tileLow b tab c (a + a + etaL) + -tileErr b c (a + a + etaL) Eb))
     have hu : R.Le (norm (u + -cqc c)) (R.ofQ (a + a + etaL)) :=
       R.le_of_eqv_of_le (norm_respects (tri3c_alg u (cqc q) (cqc c))) (R.le_trans (normAddB hq (cell_norm hcell))
-        (R.ofQ_le (Q.le_of_eqv (by qrq))))
+        (R.ofQ_le (Q.le_of_eqv (by qrqN))))
     exact Or.inl ⟨_, hpos, tile_nz hr hl ht heR hEb hc hu hρ1 hre4⟩
   | hole =>
     intro c a hk hcell
@@ -162,7 +167,7 @@ theorem qt_cover {b : Q} {ps : List PD} (hr : runP b ps 0 = true) (hl : ps.lengt
     refine Or.inr (R.le_of_eqv_of_le (norm_respects (tri3c_alg u (cqc q) (cqc uz))) (R.le_trans
       (normAddB hq (R.le_of_eqv_of_le (norm_respects (tri3c_alg (cqc q) (cqc c) (cqc uz)))
         (normAddB (cell_norm hcell) (norm_cqsub _ _ _ _)))) (R.ofQ_le ?_)))
-    exact Q.le_of_eqv_of_le (by qrq : Q.Eqv ((Q.abs (c.1 + -uz.1) + Q.abs (c.2 + -uz.2) + (a + a)) + etaL)
+    exact Q.le_of_eqv_of_le (by qrqN : Q.Eqv ((Q.abs (c.1 + -uz.1) + Q.abs (c.2 + -uz.2) + (a + a)) + etaL)
       (etaL + ((a + a) + (Q.abs (c.1 + -uz.1) + Q.abs (c.2 + -uz.2))))) (Q.add_le_add hh (Q.le_refl _))
   | out =>
     intro c a hk hcell

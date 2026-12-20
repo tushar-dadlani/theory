@@ -23,6 +23,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
+
 /-- **The residue value** `V_m = 2πi (im)³/6`. -/
 abbrev k4V (m : R) : Cx := c2pi * (cIm m * cIm m * cIm m * rsS3c 0)
 
@@ -114,7 +122,7 @@ theorem k4_vside (N : Nat) {x : Q} (hx : Q.Le (mq (N + 1)) (Q.abs x)) (t : R) :
       (mq (2 * (1 + 1)) * invSucc N) * (mq (2 * (1 + 1)) * invSucc N)))
       (mq (k4C Bm Bb) * (invSucc N * (invSucc N * (invSucc N * invSucc N)))) := by
     unfold k4C; generalize eB (Bm * Bb) = E; generalize invSucc N = i
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
   refine Q.le_trans (Q.le_of_eqv e) (Q.mul_le_mul_left' (ofInt_nonneg _) ?_)
   have h2 : Q.Le (invSucc N * (invSucc N * invSucc N)) 1 :=
     Q.le_trans (Q.mul_le_mul_left' hi (Q.le_trans (Q.mul_le_mul_left' hi hi1) (Q.le_of_eqv (qmul1 _) |> fun h =>
@@ -187,7 +195,7 @@ theorem far_pt_tail (i : Nat) (u : R) (hu : R.Le (R.ofQ (mq (0 + 1 + i))) (R.abs
       (mq (2 * (1 + 1)) * invSucc Y') * (mq (2 * (1 + 1)) * invSucc Y')))
       (mq 512 * invSucc Y' * (invSucc i * invSucc i) * invSucc Y') := by
     generalize invSucc i = a; generalize invSucc Y' = b
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
   exact Q.le_trans (Q.le_of_eqv e) (Q.le_trans (Q.mul_le_mul_left' (Q.mul_nonneg (Q.mul_nonneg (ofInt_nonneg _) hiY)
     (Q.mul_nonneg (invSucc_nonneg _) (invSucc_nonneg _))) (invSucc_le_one Y')) (Q.le_of_eqv (qmul1 _)))
 
@@ -201,7 +209,7 @@ theorem far_pt_mid (u : R) : R.Le (norm (lineK4 1 m y u)) (R.ofQ (mq 512 * invSu
   have e : Q.Eqv (mq 2 * (mq (2 * (1 + 1)) * invSucc Y' * (mq (2 * (1 + 1)) * invSucc Y') *
       (mq (2 * (1 + 1)) * invSucc Y') * (mq (2 * (1 + 1)) * invSucc Y')))
       (mq 512 * invSucc Y' * (invSucc Y' * (invSucc Y' * invSucc Y'))) := by
-    generalize invSucc Y' = b; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+    generalize invSucc Y' = b; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den, Int.natCast_mul]; iring
   have h2 : Q.Le (invSucc Y' * (invSucc Y' * invSucc Y')) 1 :=
     Q.le_trans (Q.mul_le_mul_left' hiY (Q.le_trans (Q.mul_le_mul_left' hiY hiY1) (Q.le_trans (Q.le_of_eqv (qmul1 _))
       hiY1))) (Q.le_trans (Q.le_of_eqv (qmul1 _)) hiY1)
@@ -216,7 +224,7 @@ theorem far_sum_eqv (b : Q) : R.Eqv ((R.ofQ (mq 2) * R.ofQ (mq 512 * b)) * R.ofQ
       (.add (.mul (.const (mq 512 * b)) (.const (mq (1 + 1)))) (.mul (.const (mq 512 * b)) (.const (mq (1 + 1))))))
     (e2 := .const (mq 6144 * b)) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt
-      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+      simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 include hre hlo in
 /-- **A far line**: `‖∫ φ_m(u + iy) du‖ ≤ 6144/(Y'+1)` for `|y| ≥ Y'+1` when the exponential does not grow. -/
@@ -322,7 +330,7 @@ theorem J_neg {m : R} {Bm : Nat} (hm : R.Le (R.abs m) (R.ofQ (mq Bm))) (hm0 : R.
   have far := k4_far (Y' := k) hre (absQ_ge_neg (k + 1)) (lineK4_loc 1 hm Y1).2 (lineK4_tdecay hm F1 Y1)
   refine R.le_trans (R.le_of_eqv (norm_respects (lk_alg _ _ _ sA))) (R.le_trans far (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .const (mq 6144 * invSucc k))
-    (e2 := .add (.const 0) (.const (ofInt ((6144 : Nat) : Int) * invSucc k))) fun v => by qrc
+    (e2 := .add (.const 0) (.const (ofInt ((6144 : Nat) : Int) * invSucc k))) fun v => by qrcN
 
 end Cx
 

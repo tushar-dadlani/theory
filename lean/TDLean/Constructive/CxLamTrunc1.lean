@@ -26,6 +26,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrh2N" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; (try unfold invSucc); simp only [add_num, add_den, neg_num,
+    neg_den, mul_num, mul_den, mq, ofInt, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; first | iring | iring))
+
+
 /-- **`e⁵ ≥ 148`.** -/
 theorem e5_ge148 : R.Le (R.ofQ (mq 148)) (R.exp (R.ofQ (mq 5))) :=
   R.le_trans (R.ofQ_le (by decide +kernel)) (R.exp_ofQ_ge (mq 5) (K := 40) (by decide))
@@ -201,7 +209,7 @@ theorem HL_far1 {v : Cx} (hv : R.Le v.re (R.ofQ 1)) (i : Nat) (u : R) (hu : R.Le
     (fun m => R.le_trans (hT_bd c hc v m u) (thL1_term2 hv (rpos_nonneg u) (tail_exp_uL1 hx m) exp_m28_le))
   refine R.le_trans h (R.le_of_eqv ?_)
   exact RE.eqv [r2 i] (e1 := .mul (.mul (.mul (.const (mq 2)) (.const U28)) (.var 0)) (.const (mq (0 + 2))))
-    (e2 := .mul (.const (mq 4 * U28)) (.var 0)) fun v => by qrh2
+    (e2 := .mul (.const (mq 4 * U28)) (.var 0)) fun v => by qrh2N
 
 theorem pieceL_far1 {v : Cx} (hv : R.Le v.re (R.ofQ 1)) (i : Nat) :
     R.Le (norm (hpiece (HLv c hc v) (hULv c hc v) (5 + i))) (R.ofQ (mq 8 * U28) * r2 i) := by
@@ -210,7 +218,7 @@ theorem pieceL_far1 {v : Cx} (hv : R.Le v.re (R.ofQ 1)) (i : Nat) :
   refine R.le_trans (intI_bound_R _ q_abs0 q_abs1 hC fun τ _ => HL_far1 c hc hv i _ (argR_ge (5 + i) τ))
     (R.le_trans (R.le_of_eqv (q10_eqv _)) (R.le_of_eqv ?_))
   exact RE.eqv [r2 i] (e1 := .mul (.const (mq 2)) (.mul (.const (mq 4 * U28)) (.var 0)))
-    (e2 := .mul (.const (mq 8 * U28)) (.var 0)) fun v => by qrh2
+    (e2 := .mul (.const (mq 8 * U28)) (.var 0)) fun v => by qrh2N
 
 /-- **`I(v) ≈ ∫₀⁵`** within `16·U28`, `Re v ≤ 1`. -/
 theorem IvL_far1 {v : Cx} (hv : R.Le v.re (R.ofQ 1)) :
@@ -230,7 +238,7 @@ theorem IvL_far1 {v : Cx} (hv : R.Le v.re (R.ofQ 1)) :
     exact CE.eqv [A, T] (e1 := .add (.add (.var 0) (.var 1)) (.neg (.var 0))) (e2 := .var 1)
       (fun v => by cering) (fun v => by cering)
   refine R.le_of_eqv_of_le (norm_respects e2) (R.le_trans ht (R.le_of_eqv ?_))
-  exact RE.eqv [] (e1 := .mul (.const (mq 8 * U28)) (.const (mq (0 + 2)))) (e2 := .const (mq 16 * U28)) fun v => by qrh2
+  exact RE.eqv [] (e1 := .mul (.const (mq 8 * U28)) (.const (mq (0 + 2)))) (e2 := .const (mq 16 * U28)) fun v => by qrh2N
 
 theorem gL_split1 {v : Cx} (hv : R.Le v.re (R.ofQ 1)) (u : R) :
     R.Le (norm (HLv c hc v u + -gLv c v u)) (R.ofQ (mq 4 * U28)) := by
@@ -247,7 +255,7 @@ theorem gL_split1 {v : Cx} (hv : R.Le v.re (R.ofQ 1)) (u : R) :
   refine R.le_of_eqv_of_le (norm_respects e2) (R.le_trans (dLim_norm_real _ hC fun i =>
     R.le_trans (hT_bd c hc v (6 + i) u) (thL1_term hv (rpos_nonneg u) (tail_exp_mL1 (rpos_nonneg u) i) exp_m28_le)) (R.le_of_eqv ?_))
   exact RE.eqv [] (e1 := .mul (.mul (.const (mq 2)) (.const U28)) (.const (mq (0 + 2))))
-    (e2 := .const (mq 4 * U28)) fun v => by qrh2
+    (e2 := .const (mq 4 * U28)) fun v => by qrh2N
 
 /-- **`I(v) = ∫₀⁵ Σ_{m ≤ 5} χ(m+1) e^{vu − π(m+1)²eᵘ/5} du + O(56·U28)`** (`≈ 4·10⁻¹¹`) for every `Re v ≤ 1`,
   uniformly in `Im v`. -/

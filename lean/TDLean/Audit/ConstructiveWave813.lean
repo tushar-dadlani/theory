@@ -14,11 +14,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.zcClamp
 
-/-- info: 'TDLean.Constructive.Cx.zc_cert' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.zc_cert' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.zc_cert
 
-/-- info: 'TDLean.Constructive.Cx.zc_nn' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Constructive.Cx.zc_nn' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.zc_nn
 

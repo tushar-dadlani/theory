@@ -539,7 +539,7 @@ theorem ap_F_box (a b N : Nat) (ha : 2 * a ≤ N + 1) (hb : 2 * b ≤ N + 1) :
     generalize R.ofQ (apq ((a + b : Nat) : Int) N) = q at hrs hab1 ⊢
     generalize R.ofQ (apq (a : Int) N) = r at hr0 hrs hr2 hr4 h2r ht0 ht1 hsin ⊢
     generalize R.ofQ (apq (b : Int) N) = s at hs0 hrs ef ⊢
-    have hcos := R.cos_ge_quad (M := 1) (le_refl 1) (R.le_trans (R.le_of_eqv (R.abs_of_nonneg ht0))
+    have hcos := R.cos_ge_quad (M := 1) (Nat.le_refl 1) (R.le_trans (R.le_of_eqv (R.abs_of_nonneg ht0))
       (R.le_trans ht1 (R.le_of_eqv (R.ofQ_eqv (by unfold Q.Eqv; decide)))))
     have htt : R.Le ((R.pi * r) * (R.pi * r)) (R.ofQ 1) := R.le_trans (R.mul_le_mul_nonneg ht1 ht0)
       (R.le_trans (R.le_of_eqv (RE.eqv [R.pi * r] (e1 := .mul (.const 1) (.var 0)) (e2 := .var 0) fun v => by qrell)) ht1)

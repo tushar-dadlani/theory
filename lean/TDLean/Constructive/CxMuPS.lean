@@ -30,9 +30,9 @@ theorem v_pow (N e : Nat) : (2 ^ (Nat.log2 ((N + 1) ^ 3 + 9) / (3 * e + 2 + 1)))
   have h3 : ((2 ^ v) ^ (e + 1)) ^ 3 ≤ (4 * (N + 1)) ^ 3 := by
     rw [← Nat.pow_mul, ← Nat.pow_mul]
     refine Nat.le_trans (Nat.pow_le_pow_right (by decide) (show v * ((e + 1) * 3) ≤ L by
-      have e1 : v * ((e + 1) * 3) = v * (3 * e + 2 + 1) := by ring
+      have e1 : v * ((e + 1) * 3) = v * (3 * e + 2 + 1) := by iring
       rw [e1]; exact hv)) (Nat.le_trans hL2 ?_)
-    have e2 : (4 * (N + 1)) ^ 3 = 64 * (N + 1) ^ 3 := by ring
+    have e2 : (4 * (N + 1)) ^ 3 = 64 * (N + 1) ^ 3 := by iring
     have hN : 1 ≤ (N + 1) ^ 3 := Nat.one_le_pow _ _ (by omega)
     rw [e2]; omega
   rcases Nat.lt_or_ge (4 * (N + 1)) ((2 ^ v) ^ (e + 1)) with h | h
@@ -66,7 +66,18 @@ theorem vroot_le {V N e : Nat} (hV : 1 ≤ V) (h : V ^ (e + 1) ≤ 4 * (N + 1)) 
 
 /-- `M_μ(U, j, b) ≤ 2048(j+2)((U+1)(b+1))`. -/
 theorem Mμ_le (U j b : Nat) : Mμ U j b ≤ 2048 * (j + 2) * ((U + 1) * (b + 1)) := by
-  unfold Mμ; ring_nf; omega
+  unfold Mμ
+  have e1 : 128 * U + 256 * (2 * (3 * b + 2) + 3) * (j + 2) + (16 * (3 * b + 2) + 24) * (2 * U) =
+      144 * U + 96 * (U * (b + 1)) + 1536 * ((j + 2) * (b + 1)) + 256 * (j + 2) := by iring
+  have e2 : 2048 * (j + 2) * ((U + 1) * (b + 1)) = 2048 * ((j + 2) * (U * (b + 1))) + 2048 * ((j + 2) * (b + 1)) := by
+    iring
+  have h1 : U ≤ U * (b + 1) := Nat.le_mul_of_pos_right _ (Nat.succ_pos b)
+  have h2 : U * (b + 1) ≤ (j + 2) * (U * (b + 1)) := Nat.le_mul_of_pos_left _ (by omega)
+  have h3 : j + 2 ≤ (j + 2) * (b + 1) := Nat.le_mul_of_pos_right _ (Nat.succ_pos b)
+  rw [e1, e2]
+  generalize (j + 2) * (U * (b + 1)) = x2 at *; generalize U * (b + 1) = x1 at *
+  generalize (j + 2) * (b + 1) = x3 at *
+  omega
 
 /-- **`|1/ζ| ≪ T^{1/(3e+3)}` in a zero-free half-plane gives `|M(n+1)| ≤ C'(n+1)^{σ₁ + 2/(e+1)}`.** -/
 theorem mu_power' {σ0 : Q} {m0 j m : Nat} (hh : Q.Le (invSucc 1) (sLo σ0 m0 m)) (h3 : Q.Le (sLo σ0 m0 m) 3)
@@ -107,7 +118,7 @@ theorem mu_power' {σ0 : Q} {m0 j m : Nat} (hh : Q.Le (invSucc 1) (sLo σ0 m0 m)
     have a1 : 2 * (C * V) + 1 ≤ 3 * (C * V) := by omega
     have a2 : B ≤ B * B := Nat.le_mul_self B
     have a3 := Nat.mul_le_mul a1 a2
-    have e1 : 6144 * (jc + 2) * C * (V * (B * B)) = 2048 * (jc + 2) * (3 * (C * V) * (B * B)) := by ring
+    have e1 : 6144 * (jc + 2) * C * (V * (B * B)) = 2048 * (jc + 2) * (3 * (C * V) * (B * B)) := by iring
     rw [e1]; exact Nat.mul_le_mul_left _ a3
   have hℓ0 := R.lnat_nonneg n
   have hEe0 := R.exp_nonneg (R.ofQ (invSucc e) * R.lnat n)
@@ -136,7 +147,7 @@ theorem mu_power' {σ0 : Q} {m0 j m : Nat} (hh : Q.Le (invSucc 1) (sLo σ0 m0 m)
     R.le_trans hM (R.le_trans (mq_mono hNat) (R.le_of_eqv (RE.eqv []
       (e1 := .const (mq (6144 * (jc + 2) * C * (V * (B * B)))))
       (e2 := .mul (.const (mq (6144 * (jc + 2) * C))) (.mul (.const (mq V)) (.const (mq (B * B))))) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring)))
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; iring)))
   have hBB : R.Le (R.ofQ (mq (B * B))) (R.ofQ 4 * (R.ofQ (mq ((2 * e + 3) * (2 * e + 3))) * Ee)) :=
     R.le_trans hb (R.mul_le_mul_left' (R.ofQ_le (by decide)) hsq)
   have hY : R.Le (R.ofQ (mq (Mμ (2 * (C * V)) jc (Nat.log2 (n + 1) + 1))))
@@ -159,7 +170,7 @@ theorem mu_power' {σ0 : Q} {m0 j m : Nat} (hh : Q.Le (invSucc 1) (sLo σ0 m0 m)
       simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b
       unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (4 : Q).num = 4 from rfl,
         show (4 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-      push_cast; ring
+      iring
 
 end Cx
 

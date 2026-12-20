@@ -109,15 +109,15 @@ theorem round_near {y : R} {T0 : Nat} (hT0 : 1 ≤ T0) (hy : R.Le (R.ofQ (mq T0)
     have h1 := R.ofQ_le_reflect (R.le_trans hy (rhi y))
     have h2 : Q.Le (0 + invSucc 999) (mq T0) := by
       unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, show (0 : Q).num = 0 from rfl,
-        show (0 : Q).den = 1 from rfl]; push_cast; omega
+        show (0 : Q).den = 1 from rfl]; omega
     exact Q.le_of_add_le_add_right (Q.le_trans h2 h1)
   obtain ⟨r1, r2⟩ := rnd_spec hx0
   generalize rnd (y.seq 999) = T at r1 r2 ⊢
   constructor
   · refine R.le_trans (R.ofQ_le (Q.le_trans ?_ (Q.add_le_add r1 (Q.le_refl (-invSucc 999))))) (rlo y)
-    unfold Q.Le mq ofInt invSucc; simp only [qH, add_num, add_den, neg_num, neg_den]; push_cast; omega
+    unfold Q.Le mq ofInt invSucc; simp only [qH, add_num, add_den, neg_num, neg_den]; omega
   · refine R.le_trans (rhi y) (R.ofQ_le (Q.le_trans (Q.add_le_add r2 (Q.le_refl (invSucc 999))) ?_))
-    unfold Q.Le mq ofInt invSucc; simp only [qH, add_num, add_den]; push_cast; omega
+    unfold Q.Le mq ofInt invSucc; simp only [qH, add_num, add_den]; omega
 
 theorem blen_ge_of_pow {k n : Nat} (h : 2 ^ k ≤ n) : k + 1 ≤ blen n := by
   cases Nat.lt_or_ge (blen n) (k + 1) with
@@ -162,7 +162,7 @@ theorem zf_high (a b : Nat) (hdeg : ∀ S, bpD (S + 2) S ≤ a * blen (S + 2) + 
     have h := R.ofQ_le_reflect (R.le_trans g3 (R.le_trans (R.add_le_add g2 g2) (R.le_of_eqv (RE.eqv []
       (e1 := .add (.const (mq T1 + qH)) (.const (mq T1 + qH))) (e2 := .const ((mq T1 + qH) + (mq T1 + qH)))
       fun _ => Q.eqv_refl _))))
-    unfold Q.Le mq ofInt at h; simp only [qH, add_num, add_den, neg_num, neg_den] at h; push_cast at h; omega
+    unfold Q.Le mq ofInt at h; simp only [qH, add_num, add_den, neg_num, neg_den] at h; omega
   have hT2T : T2 ≤ 2 * T + 2 := by
     have h := R.ofQ_le_reflect (R.le_trans g3 (R.le_trans (R.add_le_add hT hT) (R.le_of_eqv (RE.eqv []
       (e1 := .add (.const (mq T)) (.const (mq T))) (e2 := .const (mq T + mq T)) fun _ => Q.eqv_refl _))))

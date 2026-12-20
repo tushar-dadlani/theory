@@ -35,16 +35,16 @@ abbrev ChiMul2P (p : Nat) : Prop := ∀ n : Int, chZP p (2 * n) = chiP p 2 * chZ
 
 theorem mdP_m4 {p : Nat} (hp : 0 < p) (x : Int) : mdP (4 * p) x % 4 = m4P x := by
   have hc := mdP_cast (show 0 < 4 * p by omega) x
-  have hd : (4 : Int) ∣ ((4 * p : Nat) : Int) := ⟨(p : Int), by push_cast; ring⟩
+  have hd : (4 : Int) ∣ ((4 * p : Nat) : Int) := ⟨(p : Int), by push_cast; iring⟩
   have e := Int.emod_emod_of_dvd x hd
-  have e2 : ((mdP (4 * p) x % 4 : Nat) : Int) = ((mdP (4 * p) x : Nat) : Int) % 4 := Int.natCast_mod _ _
+  have e2 : ((mdP (4 * p) x % 4 : Nat) : Int) = ((mdP (4 * p) x : Nat) : Int) % 4 := Int.natCast_emod _ _
   rw [hc, e] at e2
   unfold m4P
   omega
 
 theorem mdP_modp {p : Nat} (hp : 0 < p) (x : Int) : ((mdP (4 * p) x : Nat) : Int) % (p : Int) = x % (p : Int) := by
   rw [mdP_cast (show 0 < 4 * p by omega) x]
-  exact Int.emod_emod_of_dvd x ⟨4, by push_cast; ring⟩
+  exact Int.emod_emod_of_dvd x ⟨4, by push_cast; iring⟩
 
 theorem sqmodP (p : Int) (A B A' B' : Int) (hA : A % p = A' % p) (hB : B % p = B' % p) :
     (A * A + B * B) % p = (A' * A' + B' * B') % p := by
@@ -62,7 +62,7 @@ theorem chiP_md {p : Nat} (hp : 0 < p) (r s : Nat) (a b : Int) (hr : (r : Int) %
   congr 1
   have h1 := Int.emod_nonneg (a * a + b * b) (show (p : Int) ≠ 0 by omega)
   have h2 : (((r * r + s * s) % p : Nat) : Int) = ((r : Int) * r + (s : Int) * s) % (p : Int) := by
-    rw [Int.natCast_mod]; push_cast; rfl
+    rw [Int.natCast_emod]; push_cast; rfl
   have h3 := sqmodP (p : Int) _ _ _ _ hr hs
   rw [h3] at h2
   generalize (a * a + b * b) % (p : Int) = z at *
@@ -72,8 +72,8 @@ theorem chiP_md' {p : Nat} (hp : 0 < p) (r s : Nat) (a b : Int) (hr : (r : Int) 
     (hs : (s : Int) % (p : Int) = b % (p : Int)) :
     chiP p (((r % p) * (r % p) + (s % p) * (s % p)) % p) = chZP p (a * a + b * b) := by
   refine chiP_md hp _ _ a b ?_ ?_
-  · rw [Int.natCast_mod, Int.emod_emod_of_dvd _ (Int.dvd_refl _), hr]
-  · rw [Int.natCast_mod, Int.emod_emod_of_dvd _ (Int.dvd_refl _), hs]
+  · rw [Int.natCast_emod, Int.emod_emod_of_dvd _ (Int.dvd_refl _), hr]
+  · rw [Int.natCast_emod, Int.emod_emod_of_dvd _ (Int.dvd_refl _), hs]
 
 /-- **The weight table on integer points.** -/
 theorem TP_md {p : Nat} (hp : 0 < p) (a b : Int) :
@@ -140,32 +140,32 @@ theorem hsym4P (a b : Int) : sym41 hq4P a b = Ah4 (m4P a) (m4P b) * a + Bh4 (m4P
   unfold sym41 hq4P Ah4 Bh4
   rw [m4_1, m4_2, m4_3, m4_4, m4_5, m4_6, m4_7, m4_8, m4_9, m4_10, m4_11, m4_12,
     m4_13, m4_14, m4_15, m4_16]
-  ring
+  iring
 
 theorem fsym4P (a b : Int) : sym41 fq4P a b = Af4 (m4P a) (m4P b) * a + Bf4 (m4P a) (m4P b) * b := by
   unfold sym41 fq4P Af4 Bf4
   rw [m4_41, m4_41]
-  ring
+  iring
 
 theorem sym4P_rot (a b : Int) : sym41 hq4P a b = 4 * sym41 fq4P a b := by
   rw [hsym4P, fsym4P]
   obtain ⟨h1, h2⟩ := rot4P_tab _ (m4P_lt a) _ (m4P_lt b)
-  rw [h1, h2]; ring
+  rw [h1, h2]; iring
 
 /-- A factor depending only on `a² + b²` comes out of the symmetrisation. -/
 theorem sym41_K (K : Int → Int) (g : Int → Int → Int) (a b : Int) :
     sym41 (fun x y => K (x * x + y * y) * g x y) a b = K (a * a + b * b) * sym41 g a b := by
   unfold sym41
-  have e1 : -a * -a + b * b = a * a + b * b := by ring
-  have e2 : a * a + -b * -b = a * a + b * b := by ring
-  have e3 : -a * -a + -b * -b = a * a + b * b := by ring
-  have e4 : b * b + a * a = a * a + b * b := by ring
-  have e5 : -b * -b + a * a = a * a + b * b := by ring
-  have e6 : b * b + -a * -a = a * a + b * b := by ring
-  have e7 : -b * -b + -a * -a = a * a + b * b := by ring
-  beta_reduce
+  have e1 : -a * -a + b * b = a * a + b * b := by iring
+  have e2 : a * a + -b * -b = a * a + b * b := by iring
+  have e3 : -a * -a + -b * -b = a * a + b * b := by iring
+  have e4 : b * b + a * a = a * a + b * b := by iring
+  have e5 : -b * -b + a * a = a * a + b * b := by iring
+  have e6 : b * b + -a * -a = a * a + b * b := by iring
+  have e7 : -b * -b + -a * -a = a * a + b * b := by iring
+  try dsimp only
   rw [e1, e2, e3, e4, e5, e6, e7]
-  ring
+  iring
 
 /-! ## The weights on the lattice -/
 
@@ -178,13 +178,13 @@ abbrev fqP (p : Nat) (a b : Int) : Int := TP p (mdP (4 * p) a) (mdP (4 * p) b) *
 theorem hqP_eq {p : Nat} (hp : 0 < p) (hχ : ChiMul2P p) (a b : Int) :
     hqP p a b = chiP p 2 * chZP p (a * a + b * b) * hq4P a b := by
   unfold hqP hq4P
-  rw [TqP_md hp, show (a - b) * (a - b) + (a + b) * (a + b) = 2 * (a * a + b * b) by ring, hχ]
-  ring
+  rw [TqP_md hp, show (a - b) * (a - b) + (a + b) * (a + b) = 2 * (a * a + b * b) by iring, hχ]
+  iring
 
 theorem fqP_eq {p : Nat} (hp : 0 < p) (a b : Int) : fqP p a b = chZP p (a * a + b * b) * fq4P a b := by
   unfold fqP fq4P
   rw [TP_md hp]
-  ring
+  iring
 
 theorem symP_rot {p : Nat} (hp : 0 < p) (hχ : ChiMul2P p) (a b : Int) :
     sym41 (hqP p) a b = (4 * chiP p 2) * sym41 (fqP p) a b := by
@@ -193,7 +193,7 @@ theorem symP_rot {p : Nat} (hp : 0 < p) (hχ : ChiMul2P p) (a b : Int) :
   have e2 : sym41 (fqP p) a b = sym41 (fun x y => chZP p (x * x + y * y) * fq4P x y) a b := by
     unfold sym41; simp only [fqP_eq hp]
   rw [e1, e2, sym41_K (fun n => chiP p 2 * chZP p n) hq4P, sym41_K (fun n => chZP p n) fq4P, sym4P_rot]
-  ring
+  iring
 
 /-! ## Parity -/
 
@@ -245,11 +245,11 @@ theorem rotCP (p k : Nat) (a b : Int) :
   by_cases hin : (-((2 * k : Nat) : Int) ≤ a - b ∧ a - b ≤ ((2 * k : Nat) : Int)) ∧
       (-((2 * k : Nat) : Int) ≤ a + b ∧ a + b ≤ ((2 * k : Nat) : Int))
   · rw [zbx41_congr (g := fun m => if m = a - b then XqP p k m (a + b) else 0) fun m _ _ => by
-      beta_reduce
+      try dsimp only
       by_cases hm : m = a - b
       · rw [if_pos hm]
         rw [zbx41_congr (g := fun n => if n = a + b then XqP p k m n else 0) fun n _ _ => by
-          beta_reduce
+          try dsimp only
           by_cases hn : n = a + b
           · rw [if_pos hn, if_pos ⟨hm.symm, hn.symm⟩]
           · rw [if_neg hn, if_neg (fun h => hn h.2.symm)]]
@@ -297,7 +297,7 @@ theorem rotP_box (p k : Nat) : cUP (4 * p) (TqP p) (2 * k) = S41 k (hqP p) := by
     fun a _ _ => zbx41_congr fun b _ _ => by
       rw [rotCP]
       unfold XqP
-      have e : (a - b) * (a - b) + (a + b) * (a + b) = 2 * (a * a + b * b) := by ring
+      have e : (a - b) * (a - b) + (a + b) * (a + b) = 2 * (a * a + b * b) := by iring
       rw [e]
       by_cases h : a * a + b * b = (k : Int)
       · rw [if_pos (by push_cast; omega), if_pos h]
@@ -326,7 +326,7 @@ theorem rotP_even {p : Nat} (hp : 0 < p) (hχ : ChiMul2P p) (k : Nat) :
   generalize S41 k (hqP p) = X at *
   generalize S41 k (fqP p) = Y at *
   generalize chiP p 2 = c at *
-  have : 8 * X = 8 * ((4 * c) * Y) := by rw [e3]; ring
+  have : 8 * X = 8 * ((4 * c) * Y) := by rw [e3]; iring
   generalize (4 * c) * Y = Z at *
   omega
 

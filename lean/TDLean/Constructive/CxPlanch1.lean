@@ -8,6 +8,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSbound
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -89,7 +90,7 @@ theorem right_half (f : Nat → R) (hf : ∀ i, R.Le (R.ofQ 0) (f i)) (k : Nat) 
 /-- The left half: `Σ_{l ≤ J} [l ≤ k] f(k − l) ≤ Σ_{m ≤ k} f(m)`. -/
 theorem left_half (f : Nat → R) (hf : ∀ i, R.Le (R.ofQ 0) (f i)) (k J : Nat) :
     R.Le (R.sumR (fun l => if l ≤ k then f (k - l) else R.ofQ 0) J) (R.sumR f k) := by
-  set g := fun l => if l ≤ k then f (k - l) else R.ofQ 0
+  iset g := fun l => if l ≤ k then f (k - l) else R.ofQ 0
   have hg : ∀ i, R.Le (R.ofQ 0) (g i) := fun i => by
     show R.Le _ (if i ≤ k then _ else _); split
     · exact hf _

@@ -228,8 +228,8 @@ def liPieceOK (v0 : Q) (p : LP) : Bool :=
 theorem lp_md (p : LP) (h : p.1 < p.2.1) : Q.Eqv (lpM p + -lpD p) (lpA p) ∧ Q.Eqv (lpM p + lpD p) (lpB p) := by
   have e : ((p.2.1 - p.1 : Nat) : Int) = (p.2.1 : Int) - (p.1 : Int) := by omega
   constructor
-  · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; rw [e]; push_cast; ring
-  · unfold Q.Eqv; simp only [add_num, add_den]; rw [e]; push_cast; ring
+  · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; rw [e]; iring
+  · unfold Q.Eqv; simp only [add_num, add_den]; rw [e]; iring
 
 /-- The contribution of a piece to the `k`-th moment: centre and radius. -/
 abbrev liCen (p : LP) (k : Nat) : Q :=
@@ -273,9 +273,9 @@ theorem li_q4m {K K' P D T : Q} (h : Q.Le K K') (hP : Q.Le 0 P) (hD : Q.Le 0 D) 
   unfold Q.Le at *
   simp only [mul_num, mul_den, Int.natCast_mul]
   have e1 : K.num * P.num * D.num * T.num * (↑K'.den * ↑P.den * ↑D.den * ↑T.den) =
-      (K.num * ↑K'.den) * (P.num * D.num * T.num * (↑P.den * ↑D.den * ↑T.den)) := by ring
+      (K.num * ↑K'.den) * (P.num * D.num * T.num * (↑P.den * ↑D.den * ↑T.den)) := by iring
   have e2 : K'.num * P.num * D.num * T.num * (↑K.den * ↑P.den * ↑D.den * ↑T.den) =
-      (K'.num * ↑K.den) * (P.num * D.num * T.num * (↑P.den * ↑D.den * ↑T.den)) := by ring
+      (K'.num * ↑K.den) * (P.num * D.num * T.num * (↑P.den * ↑D.den * ↑T.den)) := by iring
   rw [e1, e2]
   refine Int.mul_le_mul_of_nonneg_right h ?_
   have z0 : (0 : Q).num = 0 := rfl
@@ -302,16 +302,16 @@ theorem li_piece_ball {v0 : Q} (hv0 : Q.Le 0 v0) (hv1 : Q.Le v0 (invSucc 1)) {p 
   obtain ⟨emd, emb⟩ := lp_md p hlt
   have hd0 : Q.Le 0 (lpD p) := by
     show ((0 : Int)) * ((8192 : Nat) : Int) ≤ ((p.2.1 - p.1 : Nat) : Int) * ((1 : Nat) : Int)
-    push_cast; omega
+    omega
   have hA0' : Q.Le 0 (lpA p) := by
     show ((0 : Int)) * ((4096 : Nat) : Int) ≤ ((p.1 : Nat) : Int) * ((1 : Nat) : Int)
-    push_cast; omega
+    omega
   have hB3 : Q.Le (lpB p) (mq 3) := by
     show ((p.2.1 : Nat) : Int) * ((1 : Nat) : Int) ≤ ((3 : Nat) : Int) * ((4096 : Nat) : Int)
-    push_cast; omega
+    omega
   have hAB : Q.Le (lpA p) (lpB p) := by
     show ((p.1 : Nat) : Int) * ((4096 : Nat) : Int) ≤ ((p.2.1 : Nat) : Int) * ((4096 : Nat) : Int)
-    push_cast; omega
+    omega
   have h0 : Q.Le 0 (lpM p + -lpD p) := Q.le_of_le_of_eqv hA0' (Q.eqv_symm emd)
   have h3 : Q.Le (lpM p + lpD p) (mq 3) := Q.le_trans (Q.le_of_eqv emb) hB3
   have hb0 : Q.Le 0 (lpM p + lpD p) := Q.le_trans h0 (Q.le_trans (Q.le_of_eqv emd) (Q.le_trans hAB (Q.le_of_eqv (Q.eqv_symm emb))))
@@ -342,15 +342,15 @@ theorem li_piece_ball {v0 : Q} (hv0 : Q.Le 0 v0) (hv1 : Q.Le v0 (invSucc 1)) {p 
   have fin := li_InB_congr eI near
   refine li_InB_mono (a := _) (b := _) (r := _) ?_ ?_ ?_ fin
   · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring
+      show (0 : Q).den = 1 from rfl]; push_cast; iring
   · unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, show (0 : Q).num = 0 from rfl,
-      show (0 : Q).den = 1 from rfl]; push_cast; ring
+      show (0 : Q).den = 1 from rfl]; push_cast; iring
   · refine Q.add_le_add (Q.le_of_eqv ?_) (li_q4m hK (R.ofQ_le_reflect (R.le_trans (R.pw_nonneg (R.ofQ_le hb0) k)
       (li_pw_le (R.ofQ_le hb0) (R.le_refl _) k)))
       (Q.mul_nonneg (Q.mul_nonneg (Q.mul_nonneg (Q.mul_nonneg hd0 hd0) hd0) hd0) hd0)
       (add_nonneg (invSucc_nonneg 4) (invSucc_nonneg 4)))
     unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, Q.abs,
-      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natAbs_zero, Int.natCast_mul]; ring
+      show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natAbs_zero, Int.natCast_mul]; iring
 
 /-! ## The same with integer powers (fast in the kernel) -/
 
@@ -443,7 +443,7 @@ theorem liN_eqv (q : Q) : Q.Eqv (liN q) q := by
   have e1 : q.num / (g : Int) = n' := by
     rw [hn]; exact Int.mul_ediv_cancel_left n' (by exact_mod_cast Nat.pos_iff_ne_zero.mp hg)
   have e2 : q.den / g = d' := by rw [hd]; exact Nat.mul_div_cancel_left d' hg
-  rw [e1, e2, hn, hd]; push_cast; ring
+  rw [e1, e2, hn, hd]; push_cast; iring
 
 abbrev liDn (p : LP) (t : Nat) : Q := liN (liDz p t)
 

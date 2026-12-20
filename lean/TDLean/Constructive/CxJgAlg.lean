@@ -42,7 +42,11 @@ theorem jg_bin_rec : ∀ d j, bin d (j + 1) * (j + 1) + bin d j * j = bin d j * 
     generalize bin d j = A at h0 h1 ⊢
     generalize bin d (j + 1) = B at h0 h1 ⊢
     generalize bin d (j + 1 + 1) = C at h0 h1 ⊢
-    ring_nf at h0 h1 ⊢; omega
+    have e0 : B * (j + 1) + A * j = B * j + B + A * j := by iring
+    have e1 : C * (j + 1 + 1) + B * (j + 1) = C * j + 2 * C + B * j + B := by iring
+    have e2 : (B + C) * (j + 1 + 1) + (A + B) * (j + 1) = 2 * (B * j) + C * j + A * j + 3 * B + 2 * C + A := by iring
+    have e3 : (A + B) * (d + 1) = A * d + B * d + A + B := by iring
+    omega
 
 /-! ## The factors `C(d,j) j!/dʲ` -/
 
@@ -61,26 +65,28 @@ theorem jt_rec (D j : Nat) : Q.Eqv (jt D (j + 1) + jt D j * (mq j * invSucc D)) 
     generalize liPq (invSucc D) j = L; generalize bin (D + 1) (j + 1) = B1; generalize bin (D + 1) j = B0
     generalize fact j = F
     unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-    push_cast; ring
+    push_cast; iring
   rw [jg_bin_rec] at e1
   refine Q.eqv_trans e1 ?_
   show Q.Eqv _ (mq (bin (D + 1) j * fact j) * liPq (invSucc D) j)
   generalize liPq (invSucc D) j = L; generalize bin (D + 1) j = B0; generalize fact j = F
   unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add]
-  push_cast; ring
+  push_cast; iring
 
 theorem jt_step (D j : Nat) :
     R.Eqv (R.ofQ (jt D (j + 1))) (R.ofQ (jt D j) + -(R.ofQ (jt D j) * R.ofQ (mq j * invSucc D))) := by
   have e : Q.Eqv (jt D (j + 1)) (jt D j + -(jt D j * (mq j * invSucc D))) := by
     refine Q.eqv_trans ?_ (Q.add_respects (jt_rec D j) (Q.eqv_refl _))
     generalize jt D (j + 1) = a; generalize jt D j * (mq j * invSucc D) = b
-    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; ring
+    unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]; iring
   refine R.eqv_trans (R.ofQ_eqv e) ?_
   generalize jt D j = a; generalize mq j * invSucc D = c
   exact RE.eqv [] (e1 := .const (a + -(a * c))) (e2 := .add (.const a) (.neg (.mul (.const a) (.const c))))
     fun v => by simp only [RE.ev]; exact Q.eqv_refl _
 
-theorem jg_nsq (j : Nat) : j * j + j ≤ (j + 1) * (j + 1) := by ring_nf; omega
+theorem jg_nsq (j : Nat) : j * j + j ≤ (j + 1) * (j + 1) := by
+  have e : (j + 1) * (j + 1) = j * j + j + (j + 1) := by iring
+  omega
 
 theorem jt_le_alg {t c : R} (h1 : R.Le t (R.ofQ 1)) (h0 : R.Le (R.ofQ 0) t) (hc : R.Le (R.ofQ 0) c) :
     R.Le (t + -(t * c)) (R.ofQ 1) :=
@@ -112,7 +118,7 @@ theorem jt_bd (D : Nat) : ∀ j, R.Le (R.ofQ (jt D j)) (R.ofQ 1) ∧
       (e2 := .const (mq (j * j + j) * invSucc D)) fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
         simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul, Int.natCast_add,
-          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring)) ?_
+          show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring)) ?_
     exact jg_mq_le (jg_nsq j) (invSucc_nonneg D)
 
 /-! ## Monotonicity of `|κh² + s|²` in `(Re h)²` -/

@@ -20,7 +20,6 @@ namespace Cx
 
 -- One kernel call per check; synchronous elaboration.
 set_option Elab.async false
-set_option linter.style.longLine false
 set_option maxRecDepth 20000
 
 /-- The root `R3`: the expansion about `2 + 9/2 i` approximates `(s − 1) ζ(s)` within `1/16384` on its rectangle. -/

@@ -22,6 +22,17 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- `qrc` without `push_cast` (core `push_cast` loops on the large constants here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
+/-- `qrz` without `push_cast`. -/
+local macro "qrzN" : tactic => `(tactic| (qrcN; try simp))
+
+
 /-- `ρ₃/2 = 1/4 + i t₃/2`, `t₃ = zeta25`. -/
 abbrev rho25 : Cx := wLine zeta25
 
@@ -64,7 +75,7 @@ theorem line_loc3 {t : R} (h : R.Le (norm (wLine t + -wZc3)) (R.ofQ rH3)) :
   have E : R.Eqv (t + -R.ofQ (mq 2 * (bC3 + uzC3.2))) (R.ofQ (mq 2) * (wLine t + -wZc3).im) :=
     RE.eqv [t] (e1 := .add (.var 0) (.neg (.const (mq 2 * (bC3 + uzC3.2)))))
       (e2 := .mul (.const (mq 2)) (.add (.mul (.const (invSucc 1)) (.var 0)) (.neg (.add (.const bC3) (.const uzC3.2)))))
-      fun v => by qrz
+      fun v => by qrzN
   refine R.le_trans (R.le_of_eqv (R.eqv_trans (R.abs_respects E) (R.eqv_trans (R.abs_mul_eqv _ _)
     (R.mul_respects (R.abs_of_nonneg (R.ofQ_le (by decide))) (R.eqv_refl _))))) (R.le_trans
       (R.mul_le_mul_ofQ (by decide) hi) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq 2)) (.const rH3))
@@ -82,7 +93,7 @@ theorem rho25_simple : R.Le (R.ofQ (invSucc (2 * KF3 - 1))) (norm (Xid rho25)) :
     (e2 := .mul (.const (invSucc (KF3 - 1))) (.const (invSucc 1)))
       fun _ => show Q.Eqv (invSucc (2 * KF3 - 1)) (invSucc (KF3 - 1) * invSucc 1) by decide)) (R.le_trans
       (R.mul_le_mul_ofQ (by decide) h) (R.le_of_eqv (RE.eqv [norm (Xid rho25)]
-        (e1 := .mul (.const (invSucc (KF3 - 1))) (.mul (.const (mq KF3)) (.var 0))) (e2 := .var 0) fun v => by qrz)))
+        (e1 := .mul (.const (invSucc (KF3 - 1))) (.mul (.const (mq KF3)) (.var 0))) (e2 := .var 0) fun v => by qrzN; rw [Int.mul_assoc, Int.mul_left_comm])))
 
 /-! ## RH up to height 29.25 -/
 

@@ -12,7 +12,6 @@ open Q
 
 namespace Cx
 
-set_option linter.style.longLine false
 set_option maxRecDepth 100000
 
 /-- Pieces 800–998 of `thL100`. -/

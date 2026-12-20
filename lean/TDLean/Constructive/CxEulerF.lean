@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxHloc
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -32,7 +33,7 @@ theorem Tf_succ (i E : Nat) : Tf i (E + 1) = (nthPrime i : Int) ^ 2 * Tf i E + f
   rw [show E + 1 - k = (E - k) + 1 by omega]
   show fNc i k * ((nthPrime i : Int) ^ (E - k + 1) * (nthPrime i : Int) ^ (E - k + 1)) =
     (nthPrime i : Int) ^ 2 * (fNc i k * ((nthPrime i : Int) ^ (E - k) * (nthPrime i : Int) ^ (E - k)))
-  rw [Int.pow_succ, Int.pow_succ]; ring
+  rw [Int.pow_succ, Int.pow_succ]; iring
 
 theorem two_pow_le {p : Int} (hp : 2 ≤ p) : ∀ j : Nat, (2 : Int) ^ j ≤ p ^ j
   | 0 => Int.le_of_eq (by rw [Int.pow_zero, Int.pow_zero])
@@ -47,19 +48,19 @@ theorem T_inv (i : Nat) : ∀ j, Tf i (j + 1) * 2 ^ (j + 1) ≤ (nthPrime i : In
     have h1 : Tf i 1 = (nthPrime i : Int) ^ 2 + 241 := by
       rw [show (1 : Nat) = 0 + 1 from rfl, Tf_succ]
       show (nthPrime i : Int) ^ 2 * (fNc i 0 * cid2 i 0 + 0) + 241 = _
-      rw [show fNc i 0 = 1 from rfl, show cid2 i 0 = 1 from rfl]; ring
-    rw [h1]; exact Int.le_of_eq (by push_cast; ring)
+      rw [show fNc i 0 = 1 from rfl, show cid2 i 0 = 1 from rfl]; iring
+    rw [h1]; exact Int.le_of_eq (by push_cast; iring)
   | j + 1 => by
     have ih := T_inv i j
     have hp := nthPrime_two i
-    set p : Int := (nthPrime i : Int)
+    iset p : Int := (nthPrime i : Int)
     have hfe : fNc i (j + 2) = 6 * (2 * ((j + 2 : Nat) : Int) + 4) ^ 2 * p ^ (j + 2) := by
       show (if j + 2 = 0 then (1 : Int) else if j + 2 = 1 then 241 else _) = _; rw [if_neg (by omega), if_neg (by omega)]
     rw [Tf_succ, hfe]
     -- `p^{j+2}2^{j+2} ≤ 4p^{2j+2}`
     have hk : p ^ (j + 2) * 2 ^ (j + 2) ≤ 4 * p ^ (2 * (j + 1)) := by
       have h2 := two_pow_le (by omega : (2 : Int) ≤ p) j
-      have e1 : p ^ (j + 2) * 2 ^ (j + 2) = 4 * (p ^ (j + 2) * 2 ^ j) := by rw [Int.pow_succ, Int.pow_succ (2 : Int) (j + 1), Int.pow_succ (2 : Int) j]; ring
+      have e1 : p ^ (j + 2) * 2 ^ (j + 2) = 4 * (p ^ (j + 2) * 2 ^ j) := by rw [Int.pow_succ, Int.pow_succ (2 : Int) (j + 1), Int.pow_succ (2 : Int) j]; iring
       have e2 : 4 * p ^ (2 * (j + 1)) = 4 * (p ^ (j + 2) * p ^ j) := by rw [← Int.pow_add]; congr 2; omega
       rw [e1, e2]
       exact Int.mul_le_mul_of_nonneg_left (Int.mul_le_mul_of_nonneg_left h2 (Int.pow_nonneg (by omega))) (by decide)
@@ -68,14 +69,14 @@ theorem T_inv (i : Nat) : ∀ j, Tf i (j + 1) * 2 ^ (j + 1) ≤ (nthPrime i : In
     have hB := Int.mul_le_mul_of_nonneg_left hk (show (0 : Int) ≤ 6 * (2 * ((j + 2 : Nat) : Int) + 4) ^ 2 by omega)
     have eL : (p ^ 2 * Tf i (j + 1) + 6 * (2 * ((j + 2 : Nat) : Int) + 4) ^ 2 * p ^ (j + 2)) * 2 ^ (j + 1 + 1) =
         2 * p ^ 2 * (Tf i (j + 1) * 2 ^ (j + 1)) + 6 * (2 * ((j + 2 : Nat) : Int) + 4) ^ 2 * (p ^ (j + 2) * 2 ^ (j + 2)) := by
-      rw [Int.pow_succ (2 : Int) (j + 1)]; ring
+      rw [Int.pow_succ (2 : Int) (j + 1)]; iring
     have eR : p ^ (2 * (j + 1)) * ((p ^ 2 + 241) * 2 ^ (j + 1 + 1) + 24 * (54 * 2 ^ (j + 1 + 1) -
         (4 * ((j + 1 + 1 : Nat) : Int) ^ 2 + 32 * ((j + 1 + 1 : Nat) : Int) + 72))) =
         2 * p ^ 2 * (p ^ (2 * j) * ((p ^ 2 + 241) * 2 ^ (j + 1) + 24 * (54 * 2 ^ (j + 1) -
           (4 * ((j + 1 : Nat) : Int) ^ 2 + 32 * ((j + 1 : Nat) : Int) + 72)))) +
         6 * (2 * ((j + 2 : Nat) : Int) + 4) ^ 2 * (4 * p ^ (2 * (j + 1))) := by
       have : p ^ (2 * (j + 1)) = p ^ 2 * p ^ (2 * j) := by rw [← Int.pow_add]; congr 1; omega
-      rw [this, Int.pow_succ (2 : Int) (j + 1)]; push_cast; ring
+      rw [this, Int.pow_succ (2 : Int) (j + 1)]; push_cast; iring
     rw [eL, eR]
     exact Int.add_le_add hA hB
 
@@ -91,7 +92,7 @@ theorem Tf_le (i j : Nat) : Tf i (j + 1) ≤ (nthPrime i : Int) ^ (2 * j) * ((nt
     omega
   refine Int.le_of_mul_le_mul_right (Int.le_trans h ?_) h2
   have e : (nthPrime i : Int) ^ (2 * j) * ((nthPrime i : Int) ^ 2 + 1537) * 2 ^ (j + 1) =
-      (nthPrime i : Int) ^ (2 * j) * (((nthPrime i : Int) ^ 2 + 241) * 2 ^ (j + 1) + 24 * (54 * 2 ^ (j + 1))) := by ring
+      (nthPrime i : Int) ^ (2 * j) * (((nthPrime i : Int) ^ 2 + 241) * 2 ^ (j + 1) + 24 * (54 * 2 ^ (j + 1))) := by iring
   rw [e]
   exact Int.mul_le_mul_of_nonneg_left (by omega) hq
 
@@ -107,7 +108,7 @@ def PrK (K : Nat) : Nat → R
 theorem prodK_inv (K : Nat) : ∀ L, R.Le (PrK K L) (R.exp (R.ofQ ⟨((K * L : Nat) : Int), L + 1, Nat.succ_pos L⟩))
   | 0 => R.le_of_eqv (R.eqv_symm (R.eqv_trans (R.exp_respects (R.ofQ_eqv (by unfold Q.Eqv; rfl))) R.exp_zero))
   | L + 1 => by
-    set x : Q := ⟨(K : Int), nthPrime L ^ 2, psq_pos L⟩
+    iset x : Q := ⟨(K : Int), nthPrime L ^ 2, psq_pos L⟩
     have hx0 : Q.Le 0 x := by unfold Q.Le; show 0 * _ ≤ (K : Int) * 1; have : (0 : Int) ≤ K := Int.natCast_nonneg _; omega
     have h1 : R.Le (R.ofQ (1 + x)) (R.exp (R.ofQ x)) :=
       R.le_trans (R.le_of_eqv (R.eqv_symm R.ofQ_add)) (R.one_add_le_exp (R.ofQ_le hx0))
@@ -129,7 +130,7 @@ theorem prodK_inv (K : Nat) : ∀ L, R.Le (PrK K L) (R.exp (R.ofQ ⟨((K * L : N
     have hK : (0 : Int) ≤ K := Int.natCast_nonneg _
     have e : (K : Int) * ((L : Int) + 1) * (((L : Int) + 1) * (nthPrime L : Int) ^ 2) -
         ((K : Int) * L * (nthPrime L : Int) ^ 2 + K * ((L : Int) + 1)) * ((L : Int) + 1 + 1) =
-        (K : Int) * ((nthPrime L : Int) ^ 2 - ((L : Int) + 1) * ((L : Int) + 2)) := by ring
+        (K : Int) * ((nthPrime L : Int) ^ 2 - ((L : Int) + 1) * ((L : Int) + 2)) := by iring
     have := Int.mul_nonneg hK (show (0 : Int) ≤ (nthPrime L : Int) ^ 2 - ((L : Int) + 1) * ((L : Int) + 2) by omega)
     omega
 
@@ -160,7 +161,7 @@ theorem zprodK_eq (K : Nat) : ∀ L, R.Eqv (R.ofQ ⟨zprod (fun i => (nthPrime i
     rw [Int.toNat_of_nonneg (Int.le_of_lt (Int.mul_pos h0 h1))]
     push_cast
     rw [Int.toNat_of_nonneg (Int.le_of_lt h0)]
-    ring
+    iring
 
 /-! ## `Σ_{a ≤ Q} f_N(a)/a² ≤ e^{1537}` -/
 
@@ -175,7 +176,7 @@ theorem sumR_den (c : Nat → Int) (D : Nat) (hD : 0 < D) : ∀ n,
   | n + 1 => by
     show R.Eqv (R.sumR _ n + _) _
     refine R.eqv_trans (R.add_respects (sumR_den c D hD n) (R.eqv_refl _)) (R.eqv_trans R.ofQ_add (R.ofQ_eqv ?_))
-    unfold Q.Eqv; simp only [add_num, add_den]; rw [lsum_range_succ (n := n + 1)]; push_cast; ring
+    unfold Q.Eqv; simp only [add_num, add_den]; rw [lsum_range_succ (n := n + 1)]; push_cast; iring
 
 theorem mulN_cid2 {b : Nat} (hb : 0 < b) : mulN cid2 b = (b : Int) * b := by
   show mulN (fun i k => cid i k * cid i k) b = _
@@ -183,9 +184,9 @@ theorem mulN_cid2 {b : Nat} (hb : 0 < b) : mulN cid2 b = (b : Int) * b := by
 
 /-- **`Σ_{a ≤ n+1} f_N(a)/a² ≤ e^{1537}`.** -/
 theorem sumF_le (n : Nat) : R.Le (R.sumR Fa n) (R.exp (R.ofQ (mq 1537))) := by
-  set S : Nat → Bool := fun i => decide (i < n + 1)
+  iset S : Nat → Bool := fun i => decide (i < n + 1)
   have hL : ∀ i, n + 1 ≤ i → S i = false := fun i hi => decide_eq_false (by omega)
-  set M := Mof S (n + 1) n
+  iset M := Mof S (n + 1) n
   have hM : 0 < M := eval_pos _
   have hexpM : ∀ i, FactorGraph.exp (ofNat M) i = if i < n + 1 then n + 1 else 0 := fun i => by
     show FactorGraph.exp (ofNat (eval (gOf (n + 1) (expM S n)))) i = _
@@ -197,7 +198,7 @@ theorem sumF_le (n : Nat) : R.Le (R.sumR Fa n) (R.exp (R.ofQ (mq 1537))) := by
     have : S i = true := decide_eq_true (by omega)
     rw [this] at hS; exact absurd hS (by decide)
   have hdvd : ∀ d, d ≤ n → (d + 1) ∣ M := fun d hd => smooth_dvd S hL (Nat.succ_pos d) (by omega) (smB_cSm S (hsm d hd))
-  set g : Nat → Int := fun a => mulN fNc a * mulN cid2 (M / a)
+  iset g : Nat → Int := fun a => mulN fNc a * mulN cid2 (M / a)
   have hMM : 0 < M * M := Nat.mul_pos hM hM
   have hterm : ∀ d, d ≤ n → R.Eqv (Fa d) (R.ofQ ⟨g (d + 1), M * M, hMM⟩) := fun d hd => by
     refine R.ofQ_eqv ?_
@@ -210,7 +211,7 @@ theorem sumF_le (n : Nat) : R.Le (R.sumR Fa n) (R.exp (R.ofQ (mq 1537))) := by
     unfold Q.Eqv
     show mulN fNc (d + 1) * ((M * M : Nat) : Int) = mulN fNc (d + 1) * mulN cid2 (M / (d + 1)) * (((d + 1) * (d + 1) : Nat) : Int)
     rw [hdiv, mulN_cid2 hb0, hb]
-    push_cast; ring
+    push_cast; iring
   refine R.le_trans (R.le_of_eqv (R.eqv_trans (R.sumR_congr hterm) (sumR_den (fun d => g (d + 1)) (M * M) hMM n))) ?_
   have hg0 : ∀ a, 0 ≤ g a := fun a => Int.mul_nonneg (zprod_nonneg' (fun i => fNc_nonneg i _) _)
     (zprod_nonneg' (fun i => Int.mul_nonneg (cid_nonneg i _) (cid_nonneg i _)) _)
@@ -222,7 +223,7 @@ theorem sumF_le (n : Nat) : R.Le (R.sumR Fa n) (R.exp (R.ofQ (mq 1537))) := by
     rw [if_pos ⟨hsm d (by omega), trivial⟩]
   have hn1 : n + 1 ≤ M := Nat.le_trans (by have := nthPrime_ge n; omega)
     (prime_le_Mof S (L := n + 1) (N := n) (Nat.lt_succ_self n) (decide_eq_true (Nat.lt_succ_self n)))
-  set K := (1537 : Nat)
+  iset K := (1537 : Nat)
   have hprod : mulN (cconv fNc cid2) M ≤
       zprod (fun i => (nthPrime i : Int) ^ (2 * n) * ((nthPrime i : Int) ^ 2 + K)) (n + 1) := by
     unfold mulN mulV
@@ -260,7 +261,8 @@ theorem sumF_le (n : Nat) : R.Le (R.sumR Fa n) (R.exp (R.ofQ (mq 1537))) := by
   unfold Q.Eqv
   show _ * (((zprod (fun i => (nthPrime i : Int) ^ 2) (n + 1)).toNat : Nat) : Int) = _ * ((M * M : Nat) : Int)
   rw [Int.toNat_of_nonneg (Int.le_of_lt h0), hM2, zprod_mul]
-  ring
+  show (zprod (fun i => (nthPrime i : Int) ^ (2 * n)) (n + 1) * zprod (fun i => (nthPrime i : Int) ^ 2 + (K : Int)) (n + 1)) * zprod (fun i => (nthPrime i : Int) ^ 2) (n + 1) = zprod (fun i => (nthPrime i : Int) ^ 2 + (K : Int)) (n + 1) * (zprod (fun i => (nthPrime i : Int) ^ (2 * n)) (n + 1) * zprod (fun i => (nthPrime i : Int) ^ 2) (n + 1))
+  iring
 
 end Cx
 

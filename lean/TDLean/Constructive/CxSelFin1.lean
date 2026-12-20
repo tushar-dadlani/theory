@@ -9,12 +9,22 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxSelSched
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
 open Q
 
 namespace Cx
+
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrprN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
+    show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; try iring))
+
 
 /-- **The algebra of the main term**: `q ≤ κ`, `x ≤ L/64`, `0 ≤ z ≤ 1/128`, `e ≤ q/256` give
   `qL/32 ≤ ¼κ(¼L − x) − (e + ½κz)L`. -/
@@ -43,14 +53,14 @@ theorem lo_alg {κ q L x z e : R} (hq0 : R.Le (R.ofQ 0) q) (hqκ : R.Le q κ) (h
       (.neg (.mul (.add (.mul (.const (invSucc 255)) (.var 1)) (.mul (.mul (.const (invSucc 1)) (.var 0)) (.const (invSucc 127))))
         (.var 2))))
       (e2 := .add (.mul (.const ⟨14, 256, by decide⟩) (.mul (.var 0) (.var 2))) (.neg (.mul (.const (invSucc 255)) (.mul (.var 1) (.var 2)))))
-      fun v => by qrpr
+      fun v => by qrprN
   refine R.le_trans ?_ (R.le_of_eqv (R.eqv_symm e1))
   refine R.le_trans ?_ (R.add_le_add (R.mul_le_mul_left' (R.ofQ_le (by decide)) hqL) (R.le_refl _))
   have hqL0 : R.Le (R.ofQ 0) (q * L) := R.mul_nonneg hq0 hL
   refine R.le_trans (R.mul_le_mul_nonneg (R.ofQ_le (show Q.Le (invSucc 31) ⟨13, 256, by decide⟩ by decide)) hqL0) ?_
   exact R.le_of_eqv (RE.eqv [q * L] (e1 := .mul (.const ⟨13, 256, by decide⟩) (.var 0))
     (e2 := .add (.mul (.const ⟨14, 256, by decide⟩) (.var 0)) (.neg (.mul (.const (invSucc 255)) (.var 0))))
-    fun v => by qrpr)
+    fun v => by qrprN)
 
 /-! ## Dyadic comparisons -/
 
@@ -64,11 +74,11 @@ theorem mq_q2i_le {A B C : Nat} (h : A * 2 ^ C ≤ 2 ^ B) : Q.Le (mq A * q2i B) 
 
 theorem q2i_mul (a b : Nat) : Q.Eqv (q2i a * q2i b) (q2i (a + b)) := by
   refine Q.eqv_trans (Q.mul_respects (q2i_eq a) (q2i_eq b)) (Q.eqv_trans ?_ (Q.eqv_symm (q2i_eq (a + b))))
-  unfold Q.Eqv; simp only [mul_num, mul_den]; rw [Nat.pow_add]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den]; rw [Nat.pow_add]; push_cast; iring
 
 theorem q2i_half (k : Nat) : Q.Eqv (q2i (k + 1) + q2i (k + 1)) (q2i k) := by
   refine Q.eqv_trans (Q.add_respects (q2i_eq _) (q2i_eq _)) (Q.eqv_trans ?_ (Q.eqv_symm (q2i_eq k)))
-  unfold Q.Eqv; simp only [add_num, add_den]; rw [Nat.pow_succ]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den]; rw [Nat.pow_succ]; push_cast; iring
 
 theorem q2i_anti {a b : Nat} (h : a ≤ b) : Q.Le (q2i b) (q2i a) := by
   unfold q2i; exact invSucc_anti (by have := Nat.pow_le_pow_right (show 0 < 2 by decide) h; omega)
@@ -99,7 +109,7 @@ theorem schX_le : R.Le (R.ofQ (mq 64) * (R.rpowNeg (-R.ofQ (invSucc 1)) (schN0 a
       unfold schMz
       generalize 2 ^ (36 * schI a r) = X at hM ⊢
       obtain ⟨Y, rfl⟩ : ∃ Y, X = Y + 1 := ⟨X - 1, by omega⟩
-      simp only [Nat.add_sub_cancel]; ring
+      simp only [Nat.add_sub_cancel]; iring
     unfold schN0; have := Nat.mul_pos hM1 hM1; omega
   have hr2 := sqrt_le_mq (Nat.one_le_two_pow) hsq
   refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg 64)) (R.mul_le_mul_nonneg hr2 (R.ofQ_le (ofInt_nonneg _)))) ?_
@@ -110,7 +120,7 @@ theorem schX_le : R.Le (R.ofQ (mq 64) * (R.rpowNeg (-R.ofQ (invSucc 1)) (schN0 a
     unfold schΛ
     rw [← Nat.pow_add]
     calc 64 * (64 * 2 ^ (36 * schI a r + schI a r)) = 2 ^ (36 * schI a r + schI a r + 12) := by
-          rw [Nat.pow_add 2 _ 12]; ring
+          rw [Nat.pow_add 2 _ 12]; iring
       _ ≤ 2 ^ (40 * schI a r - 2) := Nat.pow_le_pow_right (by decide) (by omega)
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]
   have hZ := Int.ofNat_le.mpr hN; push_cast at hZ ⊢; omega
@@ -118,10 +128,10 @@ theorem schX_le : R.Le (R.ofQ (mq 64) * (R.rpowNeg (-R.ofQ (invSucc 1)) (schN0 a
 end S
 
 theorem qmul3 (a b c : Nat) (q : Q) : Q.Eqv (mq a * mq b * (mq c * q)) (mq (a * b * c) * q) := by
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem qmul2 (a b : Nat) (q : Q) : Q.Eqv (mq a * (mq b * q)) (mq (a * b) * q) := by
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 
 theorem eB1_le : eB 1 ≤ 8 := by decide
@@ -136,7 +146,7 @@ theorem emC_le {S : Nat} (hS : 2 ≤ S) : emC S ≤ 2 ^ 14 * S ^ 7 := by
   have h2 : (S + 2) ^ 5 ≤ (2 * S) ^ 5 := Nat.pow_le_pow_left (by omega) 5
   calc 5 * (((S + 1) + (S * (S + 1) + S * (S + 1)) + 1) * eB 1) * (S + 2) ^ 5
       ≤ 5 * (8 * (S * S) * 8) * (2 * S) ^ 5 := Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.mul_le_mul h1 eB1_le)) h2
-    _ = 10240 * S ^ 7 := by ring
+    _ = 10240 * S ^ 7 := by iring
     _ ≤ 2 ^ 14 * S ^ 7 := Nat.mul_le_mul_right _ (by decide)
 
 theorem q2i_prod5 (E a1 a2 a3 a4 : Nat) :
@@ -144,7 +154,7 @@ theorem q2i_prod5 (E a1 a2 a3 a4 : Nat) :
   refine Q.eqv_trans (Q.mul_respects (Q.mul_respects (Q.eqv_refl _) (q2i_eq _)) (Q.mul_respects (Q.eqv_refl _)
     (Q.mul_respects (q2i_eq _) (Q.mul_respects (Q.mul_respects (q2i_eq _) (q2i_eq _)) (q2i_eq _)))))
     (Q.eqv_trans ?_ (Q.mul_respects (Q.eqv_refl _) (Q.eqv_symm (q2i_eq _))))
-  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; simp only [Int.pow_add]; iring
 
 section Z
 variable {a r : Nat} (ha : 1 ≤ a) (hr : 1 ≤ r) (hs : 15 * r ≤ schS a r)
@@ -157,11 +167,11 @@ theorem schN0_succ : schN0 a r + 1 = 2 ^ (72 * schI a r) - 1 := by
     have := Nat.le_trans (by decide : 2 ≤ 2 ^ 1) (Nat.pow_le_pow_right (show 0 < 2 by decide) (show 1 ≤ 36 * schI a r by omega))
     unfold schMz; omega
   have e : schMz a r * schMz a r + 2 * schMz a r + 1 = 2 ^ (72 * schI a r) := by
-    rw [show 72 * schI a r = 36 * schI a r + 36 * schI a r by ring, Nat.pow_add]
+    rw [show 72 * schI a r = 36 * schI a r + 36 * schI a r by iring, Nat.pow_add]
     unfold schMz
     generalize 2 ^ (36 * schI a r) = X at hM ⊢
     obtain ⟨Y, rfl⟩ : ∃ Y, X = Y + 1 := ⟨X - 1, by omega⟩
-    simp only [Nat.add_sub_cancel]; ring
+    simp only [Nat.add_sub_cancel]; iring
   unfold schN0; have := Nat.mul_pos hM1 hM1; omega
 
 include ha hr hs in
@@ -170,7 +180,7 @@ theorem schZ_le : R.Le (R.ofQ (mq (2 * (schN a r + 1))) * R.ofQ (mq (2 * (schN a
     zhE (schTl a r) (schT a r) (schN0 a r) (schMz a r)) (R.ofQ (invSucc 127)) := by
   have hi := schI_pos ha hr
   have hi45 : 45 ≤ schI a r := by unfold schI; omega
-  set i := schI a r with hid
+  iset i := schI a r with hid
   have hN0 : schN0 a r + 1 = 2 ^ (72 * i) - 1 := schN0_succ ha hr
   have hTl : schTl a r = 2 ^ (40 * i - 1) - 1 := rfl
   have hMz : schMz a r + 1 = 2 ^ (36 * i) := two_pow_sub_one_add _
@@ -179,11 +189,11 @@ theorem schZ_le : R.Le (R.ofQ (mq (2 * (schN a r + 1))) * R.ofQ (mq (2 * (schN a
   have t1 : Q.Le (mq 2 * mq (schMz a r + 1) * (mq 2 * invSucc (schTl a r))) (q2i (2 * i + 11)) := by
     refine Q.le_trans (Q.le_of_eqv (qmul3 _ _ _ _)) (mq_q2i_le ?_)
     rw [hMz]
-    calc 2 * 2 ^ (36 * i) * 2 * 2 ^ (2 * i + 11) = 2 ^ (36 * i + (2 * i + 11) + 2) := by rw [Nat.pow_add, Nat.pow_add]; ring
+    calc 2 * 2 ^ (36 * i) * 2 * 2 ^ (2 * i + 11) = 2 ^ (36 * i + (2 * i + 11) + 2) := by simp only [Nat.pow_add, Nat.pow_mul']; iring
       _ ≤ 2 ^ (40 * i - 1) := hpow _ _ (by omega)
   have t2 : Q.Le (mq 2 * invSucc (schMz a r)) (q2i (2 * i + 11)) := by
     refine mq_q2i_le ?_
-    calc 2 * 2 ^ (2 * i + 11) = 2 ^ (2 * i + 11 + 1) := by rw [Nat.pow_succ]; ring
+    calc 2 * 2 ^ (2 * i + 11) = 2 ^ (2 * i + 11 + 1) := by rw [Nat.pow_succ]; iring
       _ ≤ 2 ^ (36 * i) := hpow _ _ (by omega)
   have t3 : Q.Le (mq (schT a r + 1) * (mq 2 * invSucc (schN0 a r + 1))) (q2i (2 * i + 11)) := by
     have e : invSucc (schN0 a r + 1) = q2i (72 * i) := by unfold q2i; rw [hN0]
@@ -206,7 +216,7 @@ theorem schZ_le : R.Le (R.ofQ (mq (2 * (schN a r + 1))) * R.ofQ (mq (2 * (schN a
     have hE' : 2 * (2 * emC (schT a r + 1)) ≤ 2 ^ (280 * i + 16) := by
       rw [hT1']
       calc 2 * (2 * emC (2 ^ (40 * i))) ≤ 2 * (2 * (2 ^ 14 * (2 ^ (40 * i)) ^ 7)) := by omega
-        _ = 2 ^ (280 * i + 16) := by rw [← Nat.pow_mul]; simp only [Nat.pow_add, Nat.pow_succ]; ring
+        _ = 2 ^ (280 * i + 16) := by simp only [Nat.pow_add, Nat.pow_mul']; iring
     -- the rational bound
     have hq : Q.Le (mq 2 * invSucc (schTl a r) * (mq (2 * emC (schT a r + 1)) * (invSucc (schMz a r) *
         (invSucc (schN0 a r + 1) * invSucc (schN0 a r + 1) * invSucc (schN0 a r))))) (q2i (2 * i + 11)) := by
@@ -236,13 +246,13 @@ theorem schZ_le : R.Le (R.ofQ (mq (2 * (schN a r + 1))) * R.ofQ (mq (2 * (schN a
       (R.add_respects R.ofQ_add (R.eqv_refl _)) (R.eqv_trans R.ofQ_add (R.ofQ_eqv ?_)))
     have h1 := q2i_half (2 * i + 10)
     have h2 := q2i_half (2 * i + 9)
-    exact Q.eqv_trans (Q.eqv_trans (by unfold Q.Eqv; simp only [add_num, add_den]; push_cast; ring) (Q.add_respects h1 h1)) h2
+    exact Q.eqv_trans (Q.eqv_trans (by unfold Q.Eqv; simp only [add_num, add_den]; push_cast; iring) (Q.add_respects h1 h1)) h2
   have hNq : schN a r + 1 = 2 ^ i := schN_succ a r
   have hq7 : Q.Le (mq ((2 * (schN a r + 1)) * (2 * (schN a r + 1))) * q2i (2 * i + 9)) (invSucc 127) := by
     refine mq_q2i_le (C := 7) ?_
     rw [hNq]
-    calc 2 * 2 ^ i * (2 * 2 ^ i) * 2 ^ 7 = 2 ^ (2 * i + 9) := by simp only [Nat.pow_add, Nat.pow_succ, Nat.mul_comm 2 i, Nat.pow_mul]; ring
-      _ ≤ 2 ^ (2 * i + 9) := le_refl _
+    calc 2 * 2 ^ i * (2 * 2 ^ i) * 2 ^ 7 = 2 ^ (2 * i + 9) := by simp only [Nat.pow_add, Nat.pow_mul']; iring
+      _ ≤ 2 ^ (2 * i + 9) := Nat.le_refl _
   refine R.le_trans (R.mul_le_mul_left' (R.mul_self_nonneg _) hz) (R.le_trans (R.le_of_eqv ?_) (R.ofQ_le hq7))
   exact R.eqv_trans (R.mul_respects (mq_mulR _ _) (R.eqv_refl _)) (ofQ_mulE _ _)
 
@@ -265,7 +275,7 @@ theorem pt1_collapse (n b D c Dt : Nat) (q q'' : Q) :
         (.mul (.const (mq b)) (.const q'')))))) (.const (mq Dt)))))
       (e2 := .const (mq n * (mq n * (mq 1 * (mq 4 * ((mq 2 * (mq b * q)) * mq D) + mq 4 * ((mq 2 * (mq b * q)) * mq c)))) +
         mq 4 * ((mq 2 * (mq n * (mq n * (mq 1 * (mq b * q''))))) * mq Dt))) fun _ => Q.eqv_refl _) (R.ofQ_eqv ?_)
-  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 /-- The collapse of the bound of `ptE2_le` (times `B_φ·E_m`) into one rational. -/
 theorem pt2_collapse (B b E5 c : Nat) (q : Q) :
@@ -288,7 +298,7 @@ theorem pt2_collapse (B b E5 c : Nat) (q : Q) :
         ((mq b * q * (mq 2 * mq E5)) * 2 + (mq b * q * (mq 2 * mq E5)) * 2) +
         (((mq 2 * (mq c * q)) * mq (0 + 2)) + ((mq 2 * (mq c * q)) * mq (0 + 2)))))) fun _ => Q.eqv_refl _) (R.ofQ_eqv ?_)
   unfold Q.Eqv mq ofInt; simp only [add_num, add_den, mul_num, mul_den, show (2 : Q).num = 2 from rfl,
-    show (2 : Q).den = 1 from rfl]; push_cast; ring
+    show (2 : Q).den = 1 from rfl]; push_cast; iring
 
 theorem selLinPow (i c m : Nat) (h : c ≤ 2 ^ m) : c * (i + 1) ≤ 2 ^ (m + i) := by
   rw [Nat.pow_add]; exact Nat.mul_le_mul h (Nat.lt_two_pow_self)
@@ -303,13 +313,13 @@ theorem schbHD_le : bHD (schA' a r 0 + 1) (schC0 a r) ≤ 2 ^ (80 * schI a r + 1
   unfold bHD bPs0
   rw [hX]
   have e : 2 ^ (80 * schI a r + 11) = 8 * (2 ^ (40 * schI a r + 4) * 2 ^ (40 * schI a r + 4)) := by
-    rw [← Nat.pow_add]; simp only [Nat.pow_add, Nat.pow_succ]; ring
+    simp only [Nat.pow_add, Nat.pow_mul']; iring
   rw [e]
   generalize 2 ^ (40 * schI a r + 4) = X at hX4 ⊢
   have h1 : 12 * X + 1 ≤ 4 * (X * X) := by
     have : 4 * X ≤ X * X := Nat.mul_le_mul_right X hX4
     omega
-  have e2 : 1 + 2 * (X * (X * (0 + 2) + 2 + 4)) = 4 * (X * X) + 12 * X + 1 := by ring
+  have e2 : 1 + 2 * (X * (X * (0 + 2) + 2 + 4)) = 4 * (X * X) + 12 * X + 1 := by iring
   rw [e2]; generalize X * X = P at h1 ⊢; omega
 
 include ha hr hs in
@@ -322,7 +332,7 @@ theorem schE_le {p : Q} (hyq0 : Q.Le 0 (schyq p a r)) (hy2 : Q.Le (schyq p a r) 
       (R.ofQ (q2i (100 * schI a r))) := by
   have hi := schI_pos ha hr
   have hi45 : 45 ≤ schI a r := by unfold schI; omega
-  set i := schI a r with hid
+  iset i := schI a r with hid
   have hpow : ∀ x y : Nat, x ≤ y → 2 ^ x ≤ 2 ^ y := fun x y h => Nat.pow_le_pow_right (by decide) h
   have hT1 : schT a r + 1 = 2 ^ (40 * i) := schT_succ a r
   have hTbig : 4096 * i + 200 ≤ schT a r := by
@@ -375,7 +385,7 @@ theorem schE_le {p : Q} (hyq0 : Q.Le 0 (schyq p a r)) (hy2 : Q.Le (schyq p a r) 
     calc 2 ^ i * 2 ^ i * (8 * (2 * bHD (schA' a r 0 + 1) (schC0 a r)) * (schD a r + (schRb a r + 1))) * 2 ^ (100 * i + 2)
         ≤ 2 ^ i * 2 ^ i * (8 * (2 * 2 ^ (80 * i + 11)) * 2 ^ (8 * i)) * 2 ^ (100 * i + 2) :=
           Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hb)) hDc))
-      _ = 2 ^ (190 * i + 17) := by ring
+      _ = 2 ^ (190 * i + 17) := by simp only [Nat.pow_add, Nat.pow_mul']; iring
       _ ≤ 2 ^ schu a r 0 := hpow _ _ (by unfold schu; omega)
   have q2 : Q.Le (mq (8 * ((schN a r + 1) * (schN a r + 1) * (2 * bHD (schA' a r 0 + 1) (schC0 a r))) * schDt a r 0) *
       q2i (244 * i - 1)) (q2i (100 * i + 2)) := by
@@ -384,13 +394,13 @@ theorem schE_le {p : Q} (hyq0 : Q.Le 0 (schyq p a r)) (hy2 : Q.Le (schyq p a r) 
     have hDt : schDt a r 0 ≤ 2 ^ (40 * i + 5) := by
       have := hsb.2.2.2.1
       unfold schDt; rw [hu]; unfold schu schD schRb
-      have : 2 ^ (40 * i + 5) = 32 * 2 ^ (40 * i) := by rw [Nat.pow_add]; ring
+      have : 2 ^ (40 * i + 5) = 32 * 2 ^ (40 * i) := by rw [Nat.pow_add]; iring
       have h3 : 4096 * i + 200 ≤ 2 ^ (40 * i) := by omega
       omega
     calc 8 * (2 ^ i * 2 ^ i * (2 * bHD (schA' a r 0 + 1) (schC0 a r))) * schDt a r 0 * 2 ^ (100 * i + 2)
         ≤ 8 * (2 ^ i * 2 ^ i * (2 * 2 ^ (80 * i + 11))) * 2 ^ (40 * i + 5) * 2 ^ (100 * i + 2) :=
           Nat.mul_le_mul_right _ (Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hb))) hDt)
-      _ = 2 ^ (222 * i + 22) := by ring
+      _ = 2 ^ (222 * i + 22) := by simp only [Nat.pow_add, Nat.pow_mul']; iring
       _ ≤ 2 ^ (244 * i - 1) := hpow _ _ (by omega)
   have q3 : Q.Le (mq (2 * (schN a r + 1) * (2 * (schN a r + 1)) * eN1 ^ schT a r *
       (16 * bHD (schA' a r 0 + 1) (schC0 a r) * eN1 ^ schT a r + 8 * (9 * (256 * E1)))) * q2i (schu a r 0)) (q2i (100 * i + 2)) := by
@@ -403,18 +413,18 @@ theorem schE_le {p : Q} (hyq0 : Q.Le 0 (schyq p a r)) (hy2 : Q.Le (schyq p a r) 
         2 ^ (80 * i + 16) * eN1 ^ schT a r := by
       have h4 : 16 * bHD (schA' a r 0 + 1) (schC0 a r) ≤ 2 ^ (80 * i + 15) := by
         calc 16 * bHD (schA' a r 0 + 1) (schC0 a r) ≤ 16 * 2 ^ (80 * i + 11) := Nat.mul_le_mul_left _ hb
-          _ = 2 ^ (80 * i + 15) := by ring
+          _ = 2 ^ (80 * i + 15) := by simp only [Nat.pow_add, Nat.pow_mul']; iring
       have h5 : 2 ^ 17 ≤ 2 ^ (80 * i + 15) := hpow 17 (80 * i + 15) a17
-      have e : 2 ^ (80 * i + 16) = 2 ^ (80 * i + 15) + 2 ^ (80 * i + 15) := by ring
+      have e : 2 ^ (80 * i + 16) = 2 ^ (80 * i + 15) + 2 ^ (80 * i + 15) := by simp only [Nat.pow_add, Nat.pow_mul']; iring
       rw [e, Nat.add_mul]
       exact Nat.add_le_add (Nat.mul_le_mul_right _ h4) (Nat.le_trans hc (Nat.mul_le_mul_right _ h5))
     calc 2 * 2 ^ i * (2 * 2 ^ i) * eN1 ^ schT a r * (16 * bHD (schA' a r 0 + 1) (schC0 a r) * eN1 ^ schT a r +
           8 * (9 * (256 * E1))) * 2 ^ (100 * i + 2)
         ≤ 2 * 2 ^ i * (2 * 2 ^ i) * eN1 ^ schT a r * (2 ^ (80 * i + 16) * eN1 ^ schT a r) * 2 ^ (100 * i + 2) :=
           Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ hin)
-      _ = (2 * 2 ^ i * (2 * 2 ^ i) * 2 ^ (80 * i + 16) * 2 ^ (100 * i + 2)) * (eN1 ^ schT a r * eN1 ^ schT a r) := by ring
+      _ = (2 * 2 ^ i * (2 * 2 ^ i) * 2 ^ (80 * i + 16) * 2 ^ (100 * i + 2)) * (eN1 ^ schT a r * eN1 ^ schT a r) := by simp only [Nat.pow_add, Nat.pow_mul']; iring
       _ ≤ (2 * 2 ^ i * (2 * 2 ^ i) * 2 ^ (80 * i + 16) * 2 ^ (100 * i + 2)) * 2 ^ (5 * schT a r) := Nat.mul_le_mul_left _ hE5
-      _ = 2 ^ (182 * i + 20 + 5 * schT a r) := by ring
+      _ = 2 ^ (182 * i + 20 + 5 * schT a r) := by simp only [Nat.pow_add, Nat.pow_mul']; iring
       _ ≤ 2 ^ schu a r 0 := hpow (182 * i + 20 + 5 * schT a r) (schu a r 0) a182
   -- the sum
   have hsum : Q.Le (mq ((schN a r + 1) * (schN a r + 1) * (8 * (2 * bHD (schA' a r 0 + 1) (schC0 a r)) * (schD a r + (schRb a r + 1)))) *
@@ -427,7 +437,7 @@ theorem schE_le {p : Q} (hyq0 : Q.Le 0 (schyq p a r)) (hy2 : Q.Le (schyq p a r) 
     refine Q.le_trans (Q.add_le_add (Q.le_refl _) (Q.le_trans (Q.le_add_of_nonneg_right (q2i_nn (100 * i + 2))) (Q.le_refl _))) ?_
     refine Q.le_trans (Q.le_of_eqv ?_) (Q.le_of_eqv h2)
     refine Q.eqv_trans ?_ (Q.add_respects h1 h1)
-    first | (unfold Q.Eqv; simp only [add_num, add_den]; push_cast; ring) | (unfold Q.Eqv; simp only [add_num, add_den])
+    first | (unfold Q.Eqv; simp only [add_num, add_den]; push_cast; iring) | (unfold Q.Eqv; simp only [add_num, add_den])
   have t1 := R.le_trans h1 (R.le_of_eqv hc1)
   have t2 := R.le_trans h2' (R.le_of_eqv hc2)
   exact R.le_trans (R.add_le_add t1 t2) (R.le_trans (R.le_of_eqv R.ofQ_add) (R.ofQ_le hsum))
@@ -454,10 +464,11 @@ theorem q2i_le_qG {G i : Nat} (hG1 : 1 ≤ G) (hG : G ≤ 2 ^ (80 * i)) (hi : 1 
   have h : 256 * (G * (2 ^ (10 * i) * 2)) ≤ 2 ^ (100 * i) := by
     calc 256 * (G * (2 ^ (10 * i) * 2)) ≤ 256 * (2 ^ (80 * i) * (2 ^ (10 * i) * 2)) :=
           Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hG)
-      _ = 2 ^ (90 * i + 9) := by ring
+      _ = 2 ^ (90 * i + 9) := by simp only [Nat.pow_add, Nat.pow_mul']; iring
       _ ≤ 2 ^ (100 * i) := Nat.pow_le_pow_right (by decide) (by omega)
-  have hZ := Int.ofNat_le.mpr h; push_cast at hZ ⊢; simp only [Int.one_mul]
-  calc ((255 : Int) + 1) * ((G : Int) * ((2 : Int) ^ (10 * i) * (1 + 1))) = 256 * (G * (2 ^ (10 * i) * 2)) := by ring
+  have hZ := Int.ofNat_le.mpr h
+  simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_pow, Int.natCast_one, Int.cast_ofNat_Int, Int.one_mul] at hZ ⊢
+  calc ((255 : Int) + 1) * ((G : Int) * ((2 : Int) ^ (10 * i) * (1 + 1))) = 256 * (G * (2 ^ (10 * i) * 2)) := by iring
     _ ≤ 2 ^ (100 * i) := hZ
 
 theorem q2i_le_q0 {i : Nat} (hG : kapG ≤ 2 ^ (80 * i)) (hi : 1 ≤ i) :
@@ -482,7 +493,7 @@ theorem schLo_ge {p : Q} (hyq0 : Q.Le 0 (schyq p a r)) (hy2 : Q.Le (schyq p a r)
   have hi := schI_pos ha hr
   have hk : R.Le (schq0 (schI a r)) (kap0 (schT a r)) := by
     have h := kap0_pow_ge (10 * schI a r)
-    have e : 2 ^ (4 * (10 * schI a r)) - 1 = schT a r := by unfold schT; rw [show 4 * (10 * schI a r) = 40 * schI a r by ring]
+    have e : 2 ^ (4 * (10 * schI a r)) - 1 = schT a r := by unfold schT; rw [show 4 * (10 * schI a r) = 40 * schI a r by iring]
     rw [e] at h; exact h
   have hz0 : R.Le (R.ofQ 0) (R.ofQ (mq (2 * (schN a r + 1))) * R.ofQ (mq (2 * (schN a r + 1))) *
       zhE (schTl a r) (schT a r) (schN0 a r) (schMz a r)) := R.mul_nonneg (R.mul_self_nonneg _) (zhE_nonneg _ _ _ _)

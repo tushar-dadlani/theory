@@ -49,7 +49,7 @@ theorem hb_hB (z X : Nat) : 8 * (2 * z + 2) * (2 * z + 2) * ((X + 1) * (X + 1)) 
   have h2 : (Z + 1) * (3 ^ 5) ^ b ≤ 2 ^ b * (3 ^ 5) ^ b := Nat.mul_le_mul_right _ hZ
   have h3 : 2 ^ b * (3 ^ 5) ^ b ≤ (4 ^ 5) ^ b := by
     rw [← Nat.mul_pow]; exact Nat.pow_le_pow_left (by decide) _
-  have e : (Z + 1) * (3 ^ 5) ^ b = Z * (3 ^ 5) ^ b + (3 ^ 5) ^ b := by ring
+  have e : (Z + 1) * (3 ^ 5) ^ b = Z * (3 ^ 5) ^ b + (3 ^ 5) ^ b := by iring
   omega
 
 /-- The `λ` inequality: `16G²X₁²·1200^B·4^m ≤ 49^B·4^{L₀}`. -/
@@ -62,7 +62,7 @@ theorem hb_hlam (F z X m' : Nat) : 16 * ((2 * z + 2) * (2 * z + 2)) * ((X + 1) *
   have h4 : 2 ^ L ≤ 4 ^ L := Nat.pow_le_pow_left (by decide) _
   have h49 : 1 ≤ 49 ^ hbB z X := Nat.one_le_pow _ _ (by decide)
   calc Y * 4 ^ hbm F z X m' ≤ 4 ^ L * 4 ^ hbm F z X m' := Nat.mul_le_mul_right _ (Nat.le_trans (Nat.le_of_lt hY) h4)
-    _ = 1 * 4 ^ (hbm F z X m' + L) := by rw [Nat.pow_add]; ring
+    _ = 1 * 4 ^ (hbm F z X m' + L) := by rw [Nat.pow_add, Nat.one_mul, Nat.mul_comm]
     _ ≤ _ := Nat.mul_le_mul_right _ h49
 
 theorem hbA0_pos (F z X : Nat) : 1 ≤ hbA0 F z X := by
@@ -86,7 +86,7 @@ theorem hb_hdom (F z X m' : Nat) : hbA F z X m' ≤ (hbA F z X m' - 1 + 1) * (hb
 
 theorem hbA0_ge (F z X : Nat) : 8 * (2 * z + 2) * (2 * z + 2) ≤ hbA0 F z X := by
   have e : hbA0 F z X = (8 * (2 * z + 2) * (2 * z + 2)) * (4 * 3 ^ hbB z X * ((F + 1) ^ hbB z X * (F + 1) ^ hbB z X) * 32) := by
-    unfold hbA0; ring
+    unfold hbA0; iring
   rw [e]; refine Nat.le_mul_of_pos_right _ ?_
   have h1 : 1 ≤ 3 ^ hbB z X := Nat.one_le_pow _ _ (by decide)
   have h2 : 1 ≤ (F + 1) ^ hbB z X := Nat.one_le_pow _ _ (Nat.succ_pos _)
@@ -102,9 +102,12 @@ theorem hb_hE (F z X m' : Nat) : 2 * (2 * z + 2) ≤ hbA F z X m' - 1 + 1 := by
   rw [hbA_succ]
   have h1 : 2 * (2 * z + 2) ≤ 8 * (2 * z + 2) * (2 * z + 2) := by
     have : 2 * z + 2 ≤ (2 * z + 2) * (2 * z + 2) := Nat.le_mul_of_pos_right _ (by omega)
-    have e : 8 * (2 * z + 2) * (2 * z + 2) = 8 * ((2 * z + 2) * (2 * z + 2)) := by ring
+    have e : 8 * (2 * z + 2) * (2 * z + 2) = 8 * ((2 * z + 2) * (2 * z + 2)) := by iring
     omega
   exact Nat.le_trans h1 (Nat.le_trans (hbA0_ge F z X) (hbA_ge0 F z X m'))
+
+/-- The algebra behind `hbA_eq`, with every quantity abstract. -/
+private theorem hbA_alg (z a p q : Nat) : z * (2 * (a * (p * q))) = z * 2 * a * p * q := by iring
 
 theorem hbA_eq (F z X m' : Nat) : zAc m' X * (2 * (hbA F z X m' - 1) + 1 + 1) =
     (zAc m' X * 2 * hbA0 F z X * E1 ^ (80 * (hbL1 z X + 2))) * E1 ^ (80 * hbm F z X m') := by
@@ -112,8 +115,8 @@ theorem hbA_eq (F z X m' : Nat) : zAc m' X * (2 * (hbA F z X m' - 1) + 1 + 1) =
   have e : 2 * (hbA F z X m' - 1) + 1 + 1 = 2 * hbA F z X m' := by omega
   rw [e]; unfold hbA hbL0
   rw [← Nat.pow_add]
-  have e2 : 40 * (hbm F z X m' + hbL1 z X + 2) + 40 * (hbm F z X m' + hbL1 z X + 2) = 80 * (hbL1 z X + 2) + 80 * hbm F z X m' := by ring
-  rw [e2, Nat.pow_add]; ring
+  have e2 : 40 * (hbm F z X m' + hbL1 z X + 2) + 40 * (hbm F z X m' + hbL1 z X + 2) = 80 * (hbL1 z X + 2) + 80 * hbm F z X m' := by as_aux_lemma => iring
+  rw [e2, Nat.pow_add]; exact hbA_alg _ _ _ _
 
 /-- **The degree is linear in `m`**: `hbd ≤ β + 80 b_E m`. -/
 theorem zAc_pos (m' X : Nat) (hX : 1 ≤ X) : 1 ≤ zAc m' X := by
@@ -129,7 +132,7 @@ theorem hb_N (F z X m' : Nat) (hX : 1 ≤ X) : hbd F z X m' ≤ hbβ F z X m' + 
   rw [← hkd] at hC
   have hk : 2 ^ k < 2 ^ (k + 1) := by rw [Nat.pow_succ]; have := Nat.pow_pos (n := k) (by decide : 0 < 2); omega
   have := (Nat.log2_lt hpos).mpr (Nat.lt_of_le_of_lt hC hk)
-  have e : bE * (80 * hbm F z X m') = 80 * bE * hbm F z X m' := by ring
+  have e : bE * (80 * hbm F z X m') = 80 * bE * hbm F z X m' := by iring
   unfold hbd hbβ; omega
 
 
@@ -148,10 +151,10 @@ theorem hb_lin (F z X m' : Nat) (hX : 1 ≤ X) :
   generalize hbβ F z X m' = β at hN hp ⊢
   generalize hbm F z X m' = m at hN hp ⊢
   have e1 : (168 * c + 1) * (80 * bE) * m + ((168 * c + 1) * β + 168 * c + 15) =
-      168 * c * (β + 80 * bE * m) + (β + 80 * bE * m) + 168 * c + 15 := by ring
-  have e2 : 3 * ((N + 1) * (4 * c)) = 12 * (c * N) + 12 * c := by ring
+      168 * c * (β + 80 * bE * m) + (β + 80 * bE * m) + 168 * c + 15 := by as_aux_lemma => iring
+  have e2 : 3 * ((N + 1) * (4 * c)) = 12 * (c * N) + 12 * c := by as_aux_lemma => iring
   have h3 : c * N ≤ c * (β + 80 * bE * m) := Nat.mul_le_mul_left _ hN
-  have e3 : 168 * c * (β + 80 * bE * m) = 14 * (12 * (c * (β + 80 * bE * m))) := by ring
+  have e3 : 168 * c * (β + 80 * bE * m) = 14 * (12 * (c * (β + 80 * bE * m))) := by as_aux_lemma => iring
   exact ⟨by omega, by omega⟩
 
 theorem hb_hM (F z X m' : Nat) (hX : 1 ≤ X) : hbd F z X m' + 1 + 1 ≤ 2 ^ hbm F z X m' := (hb_lin F z X m' hX).1
@@ -176,7 +179,7 @@ theorem hb_err (F z X m' : Nat) (hX : 1 ≤ X) :
 theorem hbA0_dbl (F z X : Nat) : 2 * hbA0 F z X ≤ hbA0 (2 * F + 1) z X := by
   have hB := hbB_pos z X
   have e : hbA0 (2 * F + 1) z X = hbA0 F z X * (2 ^ hbB z X * 2 ^ hbB z X) := by
-    unfold hbA0; rw [show 2 * F + 1 + 1 = 2 * (F + 1) by ring, Nat.mul_pow]; ring
+    unfold hbA0; rw [show 2 * F + 1 + 1 = 2 * (F + 1) by iring, Nat.mul_pow]; iring
   rw [e]
   have h2 : 2 ≤ 2 ^ hbB z X * 2 ^ hbB z X :=
     Nat.le_trans (Nat.le_mul_of_pos_left 2 (Nat.pow_pos (by decide))) (Nat.mul_le_mul_left _
@@ -195,7 +198,7 @@ theorem hbA_dbl (F z X m' : Nat) : 2 * hbA F z X m' ≤ hbA (2 * F + 1) z X m' :
     Nat.pow_le_pow_right E1_pos (by unfold hbL0; omega)
   unfold hbA
   calc 2 * (hbA0 F z X * (E1 ^ (40 * (hbL0 F z X m' + 2)) * E1 ^ (40 * (hbL0 F z X m' + 2))))
-      = (2 * hbA0 F z X) * (E1 ^ (40 * (hbL0 F z X m' + 2)) * E1 ^ (40 * (hbL0 F z X m' + 2))) := by ring
+      = (2 * hbA0 F z X) * (E1 ^ (40 * (hbL0 F z X m' + 2)) * E1 ^ (40 * (hbL0 F z X m' + 2))) := (Nat.mul_assoc _ _ _).symm
     _ ≤ _ := Nat.mul_le_mul h0 (Nat.mul_le_mul hE hE)
 
 end Cx

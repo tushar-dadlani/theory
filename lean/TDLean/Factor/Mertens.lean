@@ -102,7 +102,7 @@ theorem lsum_nodup_eq (f : Nat → Int) : ∀ {l m : List Nat}, l.Nodup → m.No
     rw [lsum_remove f hm ha]
     show f a + lsum f l = _
     congr 1
-    refine lsum_nodup_eq f (List.nodup_cons.mp hl).2 (List.Nodup.filter _ hm) fun b => ?_
+    refine lsum_nodup_eq f (List.nodup_cons.mp hl).2 (List.Pairwise.filter _ hm) fun b => ?_
     rw [List.mem_filter]
     constructor
     · intro hb
@@ -140,7 +140,7 @@ theorem lsum_filter_range (f : Nat → Int) (p : Nat → Bool) : ∀ k,
 /-- **The divisor sum as a filtered range sum**: `Σ_{d ∣ m} f(d) = Σ_{d=1}^{m} [d ∣ m] f(d)`. -/
 theorem dsum_eq_range (f : Nat → Int) {m : Nat} (hm : 0 < m) :
     lsum f (divList m) = zsum (fun d => if m % d = 0 then f d else 0) m := by
-  rw [lsum_nodup_eq f (divList_nodup m) (List.Nodup.filter _ (range_nodup _))
+  rw [lsum_nodup_eq f (divList_nodup m) (List.Pairwise.filter _ (range_nodup _))
     (fun d => (mem_divList hm d).trans (mem_divRange hm d).symm)]
   rw [lsum_filter_range, rsum_succ_eq]
   rw [show ((0 != 0) && (m % 0 == 0)) = false from rfl, if_neg (by decide), Int.zero_add]

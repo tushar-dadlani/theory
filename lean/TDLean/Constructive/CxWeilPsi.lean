@@ -46,7 +46,7 @@ theorem R.bound_q (t : R) : Q.Le (mq (R.bound t)) (Q.abs (t.seq 0) + mq 3) := by
   have h3 : (q + 2) * d = q * d + 2 * d := Nat.add_mul q 2 d
   push_cast
   have h4 : ((q : Int) + 2) * (d : Int) ≤ (x : Int) + 3 * (d : Int) := by
-    have := congrArg (fun n : Nat => (n : Int)) h3; push_cast at this; rw [this]; omega
+    exact_mod_cast (show (q + 2) * d ≤ x + 3 * d by rw [h3]; exact h2)
   simpa [Int.mul_one] using h4
 
 /-- **`bound t ≤ |t| + 4`.** -/

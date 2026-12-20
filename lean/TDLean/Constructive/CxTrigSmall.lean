@@ -135,7 +135,7 @@ theorem qb_hi {K : Nat} (hK : 79 ≤ K) : Q.Le ((1 + invSucc 1 * (invSucc K * in
   have k1 : (79 : Int) ≤ K := Int.ofNat_le.mpr hK
   have s1 := ipow_step _ (show (2 : Int) ≤ K by omega) 1; have s2 := ipow_step _ (show (2 : Int) ≤ K by omega) 2
   have s3 := ipow_step _ (show (2 : Int) ≤ K by omega) 3; have s4 := ipow_step _ (show (2 : Int) ≤ K by omega) 4
-  simp only [Nat.reduceAdd, pow_one] at s1 s2 s3 s4
+  simp only [Nat.reduceAdd, Int.pow_one] at s1 s2 s3 s4
   omega
 
 theorem qc_lo {K : Nat} (hK : 79 ≤ K) : Q.Le (-(mq 3 * (invSucc K * invSucc K))) ((1 + -(invSucc 1 * (invSucc K * invSucc K))) * (1 + -(invSucc 1 * ((mq 11 * invSucc 5 * invSucc K) * (mq 11 * invSucc 5 * invSucc K)))) + -1) := by
@@ -148,7 +148,7 @@ theorem qc_lo {K : Nat} (hK : 79 ≤ K) : Q.Le (-(mq 3 * (invSucc K * invSucc K)
   have k1 : (79 : Int) ≤ K := Int.ofNat_le.mpr hK
   have s1 := ipow_step _ (show (2 : Int) ≤ K by omega) 1; have s2 := ipow_step _ (show (2 : Int) ≤ K by omega) 2
   have s3 := ipow_step _ (show (2 : Int) ≤ K by omega) 3; have s4 := ipow_step _ (show (2 : Int) ≤ K by omega) 4
-  simp only [Nat.reduceAdd, pow_one] at s1 s2 s3 s4
+  simp only [Nat.reduceAdd, Int.pow_one] at s1 s2 s3 s4
   omega
 
 theorem qd_hi {K : Nat} (hK : 79 ≤ K) : Q.Le ((1 + invSucc 1 * (invSucc K * invSucc K)) + -1) (mq 3 * (invSucc K * invSucc K)) := by
@@ -161,7 +161,7 @@ theorem qd_hi {K : Nat} (hK : 79 ≤ K) : Q.Le ((1 + invSucc 1 * (invSucc K * in
   have k1 : (79 : Int) ≤ K := Int.ofNat_le.mpr hK
   have s1 := ipow_step _ (show (2 : Int) ≤ K by omega) 1; have s2 := ipow_step _ (show (2 : Int) ≤ K by omega) 2
   have s3 := ipow_step _ (show (2 : Int) ≤ K by omega) 3; have s4 := ipow_step _ (show (2 : Int) ≤ K by omega) 4
-  simp only [Nat.reduceAdd, pow_one] at s1 s2 s3 s4
+  simp only [Nat.reduceAdd, Int.pow_one] at s1 s2 s3 s4
   omega
 
 theorem q_thi1 {K : Nat} (hK : 79 ≤ K) : Q.Le (mq 11 * invSucc 5 * invSucc K) 1 := by
@@ -174,7 +174,7 @@ theorem q_thi1 {K : Nat} (hK : 79 ≤ K) : Q.Le (mq 11 * invSucc 5 * invSucc K) 
   have k1 : (79 : Int) ≤ K := Int.ofNat_le.mpr hK
   have s1 := ipow_step _ (show (2 : Int) ≤ K by omega) 1; have s2 := ipow_step _ (show (2 : Int) ≤ K by omega) 2
   have s3 := ipow_step _ (show (2 : Int) ≤ K by omega) 3; have s4 := ipow_step _ (show (2 : Int) ≤ K by omega) 4
-  simp only [Nat.reduceAdd, pow_one] at s1 s2 s3 s4
+  simp only [Nat.reduceAdd, Int.pow_one] at s1 s2 s3 s4
   omega
 
 theorem q_a1 {K : Nat} (hK : 79 ≤ K) : Q.Le (mq 2 * invSucc 2 * invSucc K) 1 := by
@@ -187,7 +187,7 @@ theorem q_a1 {K : Nat} (hK : 79 ≤ K) : Q.Le (mq 2 * invSucc 2 * invSucc K) 1 :
   have k1 : (79 : Int) ≤ K := Int.ofNat_le.mpr hK
   have s1 := ipow_step _ (show (2 : Int) ≤ K by omega) 1; have s2 := ipow_step _ (show (2 : Int) ≤ K by omega) 2
   have s3 := ipow_step _ (show (2 : Int) ≤ K by omega) 3; have s4 := ipow_step _ (show (2 : Int) ≤ K by omega) 4
-  simp only [Nat.reduceAdd, pow_one] at s1 s2 s3 s4
+  simp only [Nat.reduceAdd, Int.pow_one] at s1 s2 s3 s4
   omega
 
 theorem q_cos0 {K : Nat} (hK : 79 ≤ K) : Q.Le 0 (1 + -(invSucc 1 * ((mq 11 * invSucc 5 * invSucc K) * (mq 11 * invSucc 5 * invSucc K)))) := by
@@ -200,7 +200,7 @@ theorem q_cos0 {K : Nat} (hK : 79 ≤ K) : Q.Le 0 (1 + -(invSucc 1 * ((mq 11 * i
   have k1 : (79 : Int) ≤ K := Int.ofNat_le.mpr hK
   have s1 := ipow_step _ (show (2 : Int) ≤ K by omega) 1; have s2 := ipow_step _ (show (2 : Int) ≤ K by omega) 2
   have s3 := ipow_step _ (show (2 : Int) ≤ K by omega) 3; have s4 := ipow_step _ (show (2 : Int) ≤ K by omega) 4
-  simp only [Nat.reduceAdd, pow_one] at s1 s2 s3 s4
+  simp only [Nat.reduceAdd, Int.pow_one] at s1 s2 s3 s4
   omega
 
 theorem q_e0 {K : Nat} (hK : 79 ≤ K) : Q.Le 0 (1 + -(invSucc 1 * (invSucc K * invSucc K))) := by
@@ -213,7 +213,7 @@ theorem q_e0 {K : Nat} (hK : 79 ≤ K) : Q.Le 0 (1 + -(invSucc 1 * (invSucc K * 
   have k1 : (79 : Int) ≤ K := Int.ofNat_le.mpr hK
   have s1 := ipow_step _ (show (2 : Int) ≤ K by omega) 1; have s2 := ipow_step _ (show (2 : Int) ≤ K by omega) 2
   have s3 := ipow_step _ (show (2 : Int) ≤ K by omega) 3; have s4 := ipow_step _ (show (2 : Int) ≤ K by omega) 4
-  simp only [Nat.reduceAdd, pow_one] at s1 s2 s3 s4
+  simp only [Nat.reduceAdd, Int.pow_one] at s1 s2 s3 s4
   omega
 
 /-- **`δ = e^{x + iy} − i` near `i`**: for `π/2 − y ∈ [η − 1/(N+1), 3η/2 + 1/(N+1)]` and `|x| ≤ ξ`, `E₁ξ ≤ η²/2`. -/

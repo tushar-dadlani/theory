@@ -9,6 +9,7 @@
 -/
 import TDLean.Constructive.CxLem13C
 import TDLean.Constructive.CxPiCert
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -16,7 +17,10 @@ open Q
 
 set_option linter.unusedSimpArgs false
 
-macro "qeqB" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl, show (5 : Q).num = 5 from rfl, show (5 : Q).den = 1 from rfl, show (6 : Q).num = 6 from rfl, show (6 : Q).den = 1 from rfl]; push_cast; ring))
+macro "qeqB" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl, show (5 : Q).num = 5 from rfl, show (5 : Q).den = 1 from rfl, show (6 : Q).num = 6 from rfl, show (6 : Q).den = 1 from rfl]; push_cast; iring))
+
+/-- `qeqB` without `push_cast` (core `push_cast` loops here). -/
+macro "qeqBN" : tactic => `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl, show (5 : Q).num = 5 from rfl, show (5 : Q).den = 1 from rfl, show (6 : Q).num = 6 from rfl, show (6 : Q).den = 1 from rfl]; iring))
 
 namespace Cx
 
@@ -48,7 +52,7 @@ theorem sum_vN : ∀ n, Q.Eqv (sumQv vN13 0 n + ⟨384, 2 ^ n, Nat.two_pow_pos n
   | n + 1 => by
     refine Q.eqv_trans ?_ (sum_vN n)
     show Q.Eqv (sumQv vN13 0 n + vN13 (0 + n) + ⟨384, 2 ^ (n + 1), _⟩) (sumQv vN13 0 n + ⟨384, 2 ^ n, _⟩)
-    unfold Q.Eqv vN13; simp only [add_num, add_den, Nat.zero_add]; push_cast; ring
+    unfold Q.Eqv vN13; simp only [add_num, add_den, Nat.zero_add]; push_cast; iring
 
 theorem sum_vN_le (n : Nat) : Q.Le (sumQv vN13 0 n) 384 := by
   refine Q.le_trans ?_ (Q.le_of_eqv (sum_vN n))
@@ -61,12 +65,12 @@ def vF (m k : Nat) : Q := ⟨96 * (m + 1), 4 ^ k, pow4_pos k⟩
 theorem sum_vF (m a : Nat) : ∀ n, Q.Eqv (sumQv (vF m) a n + ⟨128 * (m + 1), 4 ^ (a + n), pow4_pos _⟩) ⟨128 * (m + 1), 4 ^ a, pow4_pos _⟩
   | 0 => by
     show Q.Eqv (0 + ⟨128 * (m + 1), 4 ^ (a + 0), pow4_pos _⟩) ⟨128 * (m + 1), 4 ^ a, pow4_pos _⟩
-    unfold Q.Eqv; simp only [add_num, add_den, Nat.add_zero, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+    unfold Q.Eqv; simp only [add_num, add_den, Nat.add_zero, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
   | n + 1 => by
     refine Q.eqv_trans ?_ (sum_vF m a n)
     show Q.Eqv (sumQv (vF m) a n + vF m (a + n) + ⟨128 * (m + 1), 4 ^ (a + (n + 1)), _⟩) (sumQv (vF m) a n + ⟨128 * (m + 1), 4 ^ (a + n), _⟩)
     unfold Q.Eqv vF; simp only [add_num, add_den]; push_cast
-    rw [show a + (n + 1) = (a + n) + 1 by omega]; ring
+    rw [show a + (n + 1) = (a + n) + 1 by omega]; iring
 
 theorem sum_vF_le (m a n : Nat) : Q.Le (sumQv (vF m) a n) ⟨128 * (m + 1), 4 ^ a, pow4_pos _⟩ := by
   refine Q.le_trans ?_ (Q.le_of_eqv (sum_vF m a n))
@@ -119,16 +123,16 @@ theorem far_q (m : Nat) : Q.Le ⟨128 * (m + 1), 4 ^ ffar m (m + 1), pow4_pos _�
   have h := (ffar_lt m).2
   unfold NEARk at h
   have e : 2 ^ (2 * ffar m (m + 1) + 5) = 32 * 4 ^ ffar m (m + 1) := by
-    rw [Nat.pow_add, Nat.pow_mul]; ring
+    rw [Nat.pow_add, Nat.pow_mul]; iring
   rw [e] at h
   unfold Q.Le mq ofInt; simp only
   have h' : ((m + 1 : Nat) : Int) < ((32 * 4 ^ ffar m (m + 1) * etaB 0 2 : Nat) : Int) := Int.ofNat_lt.mpr (by omega)
-  push_cast at h' ⊢
+  simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_pow, Int.natCast_one, Int.cast_ofNat_Int] at h' ⊢
   have : (128 : Int) * ((m : Int) + 1) * 1 ≤ 4096 * (etaB 0 2 : Int) * ((4 : Int) ^ ffar m (m + 1)) := by
     have := Int.mul_le_mul_of_nonneg_left (Int.le_of_lt h') (show (0 : Int) ≤ 128 by decide)
-    calc (128 : Int) * ((m : Int) + 1) * 1 = 128 * ((m : Int) + 1) := by ring
+    calc (128 : Int) * ((m : Int) + 1) * 1 = 128 * ((m : Int) + 1) := by iring
       _ ≤ 128 * (32 * 4 ^ ffar m (m + 1) * (etaB 0 2 : Int)) := this
-      _ = _ := by ring
+      _ = _ := by iring
   exact this
 
 section
@@ -159,7 +163,7 @@ theorem exp2ℓY_le {η : Q} (hη0 : Q.Le 0 η) (hη1 : Q.Le η 1) {N E : Nat} (
     R.le_trans (R.le_of_eqv (RE.eqv [R.ofQ η * (R.lnat N + -R.lnat E)] (e1 := .mul (.const 2) (.var 0))
       (e2 := .add (.var 0) (.var 0)) fun _ => by simp only [RE.ev]; qeqB)) (R.add_le_add h1 h1)
   have qe : Q.Eqv (mq (N + 1) * mq (N + 1)) (mq ((N + 1) * (N + 1))) := by
-    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+    unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
   refine R.le_trans (R.exp_mono h2) (R.le_of_eqv ?_)
   exact R.eqv_trans (R.exp_add _ _) (R.eqv_trans (R.mul_respects (R.exp_lnat N) (R.exp_lnat N))
     (R.eqv_trans (R.eqv_symm (ofQ_mulA _ _)) (R.ofQ_eqv qe)))
@@ -226,8 +230,8 @@ theorem invmq_eq (D : Nat) (h : 0 < (mq D).num) : Q.inv (mq D) h = ⟨1, D, by u
 theorem near_term (k : Nat) :
     R.Eqv (((lam S L m * R.ofQ (mq (2 ^ (k + 1) - 1 + 1))) * G4 (m := m) N E k) * R.ofQ (lenA k))
       ((lam S L m * R.exp (R.ofQ 2 * ℓY (invSucc m) N E)) * R.ofQ (vN13 k)) := by
-  set e := R.exp (R.ofQ 2 * ℓY (invSucc m) N E)
-  set lamv := lam S L m
+  iset e := R.exp (R.ofQ 2 * ℓY (invSucc m) N E)
+  iset lamv := lam S L m
   refine R.eqv_trans (RE.eqv [lamv, e]
     (e1 := .mul (.mul (.mul (.var 0) (.const (mq (2 ^ (k + 1) - 1 + 1)))) (.mul (.mul (.const (mq 2)) (.var 1))
       (.mul (.const (mq 2 * Q.inv (mq (4 ^ k)) (mq_pos (4 ^ k) (pow4_pos k)))) (.const (mq 2 * Q.inv (mq (4 ^ k)) (mq_pos (4 ^ k) (pow4_pos k)))))))
@@ -239,13 +243,13 @@ theorem near_term (k : Nat) :
   unfold Q.Eqv vN13 lenA; rw [len_eq, Nat.sub_add_cancel Nat.one_le_two_pow]
   unfold mq ofInt; simp only [mul_num, mul_den]; push_cast
   have h4 : (4 : Int) ^ k = 2 ^ k * 2 ^ k := Int.mul_pow (a := 2) (b := 2) (n := k)
-  rw [h4]; ring
+  rw [h4]; iring
 
 theorem far_term (k : Nat) :
     R.Eqv (((lam S L m * R.ofQ (mq (m + 1))) * G4 (m := m) N E k) * R.ofQ (lenA k))
       ((lam S L m * R.exp (R.ofQ 2 * ℓY (invSucc m) N E)) * R.ofQ (vF m k)) := by
-  set e := R.exp (R.ofQ 2 * ℓY (invSucc m) N E)
-  set lamv := lam S L m
+  iset e := R.exp (R.ofQ 2 * ℓY (invSucc m) N E)
+  iset lamv := lam S L m
   refine R.eqv_trans (RE.eqv [lamv, e]
     (e1 := .mul (.mul (.mul (.var 0) (.const (mq (m + 1)))) (.mul (.mul (.const (mq 2)) (.var 1))
       (.mul (.const (mq 2 * Q.inv (mq (4 ^ k)) (mq_pos (4 ^ k) (pow4_pos k)))) (.const (mq 2 * Q.inv (mq (4 ^ k)) (mq_pos (4 ^ k) (pow4_pos k)))))))
@@ -255,7 +259,7 @@ theorem far_term (k : Nat) :
     fun _ => by simp only [RE.ev]; qeqB) (R.mul_respects (R.eqv_refl _) (R.ofQ_eqv ?_))
   rw [invmq_eq]
   unfold Q.Eqv vF lenA; rw [len_eq]
-  unfold mq ofInt; simp only [mul_num, mul_den]; push_cast; ring
+  unfold mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
 
 theorem intI_eq_of_eq {f : R → Cx} {M : Nat} {ω : Nat → Nat} (hf : UCI f M ω) {a a' b b' : Q}
     (ha : Q.Le (Q.abs a) (mq M)) (hb : Q.Le (Q.abs b) (mq M)) (ha' : Q.Le (Q.abs a') (mq M)) (hb' : Q.Le (Q.abs b') (mq M))
@@ -297,7 +301,7 @@ theorem fI_center_int {ω : Nat → Nat} (hf : UCI (fI S hε0 hε N E T) (pM T T
   exact RE.eqv [lam S L m, R.exp (R.ofQ 2 * ℓY (invSucc m) N E)]
     (e1 := .add (.mul (.mul (.mul (.var 0) (.const (mq (32 * etaB 0 2)))) (.mul (.var 1) (.const (mq 4)))) (.const 2))
       (.mul (.mul (.mul (.var 0) (.const (mq (32 * etaB 0 2)))) (.mul (.var 1) (.const (mq 4)))) (.const 2)))
-    (e2 := .mul (.mul (.var 0) (.var 1)) (.const (mq (512 * etaB 0 2)))) fun _ => by simp only [RE.ev]; qeqB
+    (e2 := .mul (.mul (.var 0) (.var 1)) (.const (mq (512 * etaB 0 2)))) fun _ => by simp only [RE.ev]; qeqBN
 
 theorem near_sum_le (k1 : Nat) :
     R.Le (dsumC (fun k => (lam S L m * R.ofQ (mq (2 ^ (k + 1) - 1 + 1))) * G4 (m := m) N E k) 0 k1)
@@ -344,7 +348,7 @@ theorem fI_int_le (K : Nat) (hK : m + 1 ≤ K) (hT : T + 2 = 4 ^ K) {ω : Nat �
       rw [intI_eq_of_eq hf _ _ (absQ_negmq 1 (pM T T) h1M) (absQ_mq 1 (pM T T) h1M) rfl rfl]; exact R.eqv_refl _) hc) sN))) sF) ?_)
   exact R.le_of_eqv (RE.eqv [lam S L m * R.exp (R.ofQ 2 * ℓY (invSucc m) N E)]
     (e1 := .add (.add (.mul (.var 0) (.const (mq (512 * etaB 0 2)))) (.mul (.var 0) (.const (mq 384)))) (.mul (.var 0) (.const (mq (4096 * etaB 0 2)))))
-    (e2 := .mul (.var 0) (.const (mq (4608 * etaB 0 2 + 384)))) fun _ => by simp only [RE.ev]; qeqB)
+    (e2 := .mul (.var 0) (.const (mq (4608 * etaB 0 2 + 384)))) fun _ => by simp only [RE.ev]; qeqBN)
 
 end
 
@@ -368,14 +372,14 @@ theorem lemma13 (S : Nat → Bool) {L : Nat} (hL : ∀ i, L ≤ i → S i = fals
     (hε : Q.Le (ε + ε) (invSucc m)) {N E : Nat} (hEN : E ≤ N) :
     R.Le (R.abs (alTarget S (w0e ε) (invSucc m) N E))
       ((lam S L m * R.exp (R.ofQ 2 * ℓY (invSucc m) N E)) * R.ofQ (mq (4608 * etaB 0 2 + 384))) := by
-  set Y := (lam S L m * R.exp (R.ofQ 2 * ℓY (invSucc m) N E)) * R.ofQ (mq (4608 * etaB 0 2 + 384))
-  set x := alTarget S (w0e ε) (invSucc m) N E
+  iset Y := (lam S L m * R.exp (R.ofQ 2 * ℓY (invSucc m) N E)) * R.ofQ (mq (4608 * etaB 0 2 + 384))
+  iset x := alTarget S (w0e ε) (invSucc m) N E
   have h6 : R.Le (R.ofQ 6 * R.abs x) Y := by
     refine R.le_of_le_add_small (c := 128 * ((N + 1) * (N + 1)) * (1 + (m + 1))) fun n => ?_
-    set K := m + 1 + n
+    iset K := m + 1 + n
     have hK4 : 4 ≤ 4 ^ K := by
       have := pow4_mono (show 1 ≤ K by omega); simpa using this
-    set T := 4 ^ K - 2
+    iset T := 4 ^ K - 2
     have hT : T + 2 = 4 ^ K := by omega
     obtain ⟨ω, hf⟩ := fI_uci S hε0 hε N E T hEN
     have p := al_perron S (invSucc_nonneg m) (show Q.Lt 1 2 by decide) (Q.le_refl 2) (hj_line hε hε0) N E T
@@ -405,7 +409,7 @@ theorem lemma13 (S : Nat → Bool) {L : Nat} (hL : ∀ i, L ≤ i → S i = fals
           (.const (1 + mq (m + 1)))) (e2 := .const ((mq 128 * mq ((N + 1) * (N + 1)) * (1 + mq (m + 1))) * invSucc (T + 1))) fun _ => by simp only [RE.ev]; qeqB))
           (R.le_trans (R.ofQ_le (Q.mul_le_mul_left' ha0 h4)) (R.le_of_eqv (R.ofQ_eqv ?_))))
       unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl]; push_cast; ring
+        show (1 : Q).den = 1 from rfl]; push_cast; iring
     exact R.le_trans (six_abs_le x) (R.le_trans hsplit (R.add_le_add hI (R.le_trans p hpB)))
   refine R.le_trans ?_ h6
   refine R.le_trans (R.le_of_eqv (RE.eqv [R.abs x] (e1 := .var 0) (e2 := .add (.mul (.const 1) (.var 0)) (.const 0))

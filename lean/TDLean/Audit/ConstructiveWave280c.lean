@@ -145,27 +145,27 @@ import TDLean.Constructive.CxThetaMom
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.balls_spec
 
-/-- info: 'TDLean.Constructive.Cx.sSC' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.sSC' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.sSC
 
-/-- info: 'TDLean.Constructive.Cx.qS' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.qS' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qS
 
-/-- info: 'TDLean.Constructive.Cx.sE0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.sE0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.sE0
 
-/-- info: 'TDLean.Constructive.Cx.sE1' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.sE1' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.sE1
 
-/-- info: 'TDLean.Constructive.Cx.sE2' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.sE2' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.sE2
 
-/-- info: 'TDLean.Constructive.Cx.near' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.near' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.near
 
@@ -225,11 +225,11 @@ import TDLean.Constructive.CxThetaMom
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.qpw
 
-/-- info: 'TDLean.Constructive.Cx.pos4000' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.pos4000' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pos4000
 
-/-- info: 'TDLean.Constructive.Cx.mpw' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.mpw' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.mpw
 
@@ -253,7 +253,7 @@ import TDLean.Constructive.CxThetaMom
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.pMid_le3
 
-/-- info: 'TDLean.Constructive.Cx.momS' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.momS' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.momS
 
@@ -261,7 +261,7 @@ import TDLean.Constructive.CxThetaMom
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.momC
 
-/-- info: 'TDLean.Constructive.Cx.momQ' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.momQ' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.momQ
 

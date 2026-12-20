@@ -39,15 +39,15 @@ def nyT (T iy : Nat) : Q := invSucc 1 * (mq T + yC y0c (2 * zKc T - 1) iy)
 /-- `tp(n+1) = 1/4 + (n+1)/256`. -/
 theorem tp_eqv (n : Nat) : Q.Eqv (tp (n + 1)) (invSucc 3 + mq (n + 1) * invSucc 255) := by
   unfold tp pa xc pd Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]
-  push_cast; iring
+  iring
 
 theorem ntp_ge {n a : Nat} (h : 256 * a ≤ n) : Q.Le (mq a) (tp (n + 1)) := by
   refine Q.le_of_le_of_eqv ?_ (Q.eqv_symm (tp_eqv n))
-  unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; omega
+  unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; omega
 
 theorem ntp_le (n : Nat) : Q.Le (tp (n + 1)) (mq (n + 1)) := by
   refine Q.le_of_eqv_of_le (Q.eqv_symm (tp_eqv n)) ?_
-  unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; omega
+  unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; omega
 
 theorem ntm_Z0 : 256 * Z0 ≤ ntm := Nat.mul_le_mul_left _ (Nat.le_add_right _ _)
 theorem ntm_sig : 256 * sig0 ≤ ntm := Nat.mul_le_mul_left _ (Nat.le_add_left _ _)
@@ -79,29 +79,29 @@ theorem twice_half (h : Q) : Q.Eqv (invSucc 1 * h + invSucc 1 * h) h := by
 /-! ## Generic facts in the number of pieces -/
 
 theorem x1_lt_q (n : Nat) : Q.Lt (invSucc 1 + -tp (n + 1)) (invSucc 3) := by
-  unfold tp pa xc pd Q.Lt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; omega
+  unfold tp pa xc pd Q.Lt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; omega
 
 theorem q_lt_x2 (n : Nat) : Q.Lt (invSucc 3) (tp (n + 1)) := by
-  unfold tp pa xc pd Q.Lt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; omega
+  unfold tp pa xc pd Q.Lt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; omega
 
 theorem x1_lt_x2 (n : Nat) : Q.Lt (invSucc 1 + -tp (n + 1)) (tp (n + 1)) := by
-  unfold tp pa xc pd Q.Lt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; omega
+  unfold tp pa xc pd Q.Lt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; omega
 
 theorem x12_eqv (x : Q) : Q.Eqv ((invSucc 1 + -x) + x) (invSucc 1) := by
   unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring
 
 theorem x2_half {n : Nat} (h : 256 ≤ n) : Q.Le (invSucc 1) (tp (n + 1) + -invSucc 1) := by
-  unfold tp pa xc pd Q.Le; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; omega
+  unfold tp pa xc pd Q.Le; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; omega
 
 theorem abs_x1 {n M : Nat} (h : n + 1 ≤ M) : Q.Le (Q.abs (invSucc 1 + -tp (n + 1))) (mq M) := by
   refine Q.abs_le_of_two ?_ ?_ <;>
   (unfold tp pa xc pd Q.Le; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc,
-    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; omega)
+    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; omega)
 
 theorem abs_x2 {n M : Nat} (h : n + 1 ≤ M) : Q.Le (Q.abs (tp (n + 1))) (mq M) := by
   refine Q.abs_le_of_two ?_ ?_ <;>
   (unfold tp pa xc pd Q.Le; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc,
-    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; omega)
+    show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; omega)
 
 theorem abs_q {M : Nat} (h : 1 ≤ M) : Q.Le (Q.abs (invSucc 3)) (mq M) := by
   refine Q.abs_le_of_two ?_ ?_ <;>
@@ -109,7 +109,7 @@ theorem abs_q {M : Nat} (h : 1 ≤ M) : Q.Le (Q.abs (invSucc 3)) (mq M) := by
     push_cast; omega)
 
 theorem xc_ha (i : Nat) : Q.Le (invSucc 1) (xc i + -pd 15) := by
-  unfold xc pd Q.Le; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; push_cast; omega
+  unfold xc pd Q.Le; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc]; omega
 
 theorem neg_neg_q (a : Q) : Q.Eqv (-(-a)) a := by unfold Q.Eqv; simp only [neg_num, neg_den]; iring
 

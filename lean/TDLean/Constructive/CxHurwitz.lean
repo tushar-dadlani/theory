@@ -352,7 +352,7 @@ theorem hμ_q (k : Nat) : Q.Le (mq (4 * H.B + 6) * invSucc (Sc H.S0 (hμ H k)) +
   unfold Q.Le; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast
   have h3 : ((4 * (4 * H.B + 6) * (k + 1) : Nat) : Int) ≤ (N : Int) := Int.ofNat_le.mpr h1
   have h2 : ((4 * (4 * H.B + 6) * (k + 1) : Nat) : Int) = 4 * (4 * (H.B : Int) + 6) * ((k : Int) + 1) := by push_cast; iring
-  have e1 : (4 * (4 * (H.B : Int) + 6) * 1 * ((k : Int) + 1)) = 4 * (4 * (H.B : Int) + 6) * ((k : Int) + 1) := by iring
+  have e1 : (4 * (4 * (H.B : Int) + 1 + 1 + 1 + 1 + 1 + 1) * 1 * ((k : Int) + 1)) = 4 * (4 * (H.B : Int) + 6) * ((k : Int) + 1) := by iring
   have e2 : (1 : Int) * (1 * ((N : Int) + 1)) = (N : Int) + 1 := by iring
   rw [e1, e2]; omega
 

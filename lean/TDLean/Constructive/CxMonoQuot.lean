@@ -39,7 +39,6 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
-set_option linter.style.longLine false
 
 /-! ## The rational bookkeeping of a strip -/
 

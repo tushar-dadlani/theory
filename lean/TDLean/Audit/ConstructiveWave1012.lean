@@ -22,7 +22,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.eLm_zero
 
-/-- info: 'TDLean.Constructive.Cx.geRnd' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.geRnd' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.geRnd
 
@@ -218,7 +218,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.geLogR
 
-/-- info: 'TDLean.Constructive.Cx.geLogI' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.geLogI' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.geLogI
 
@@ -230,7 +230,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.gwLogPi_gen
 
-/-- info: 'TDLean.Constructive.Cx.gePsiI' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.gePsiI' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.gePsiI
 

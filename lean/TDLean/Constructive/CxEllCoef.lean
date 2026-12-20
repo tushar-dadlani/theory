@@ -125,17 +125,17 @@ theorem el_coef_rel (y : Q) : Eqv (elCoef EF y) (elCoef EF 0) := by
   rcases Int.lt_trichotomy y.num 0 with h | h | h
   · refine el_coef_shift EF hper ?_
     unfold Q.Lt
-    simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Nat.cast_one,
+    simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_one,
       Int.mul_one, Int.zero_mul]
     exact h
   · refine int01_congr _ _ fun u => EF.eF ⟨R.eqv_refl _, R.ofQ_eqv ?_⟩
     unfold Q.Eqv
-    simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Nat.cast_one,
+    simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_one,
       Int.mul_one, Int.zero_mul]
     exact h
   · refine eqv_symm (el_coef_shift EF hper ?_)
     unfold Q.Lt
-    simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Nat.cast_one,
+    simp only [show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, Int.natCast_one,
       Int.mul_one, Int.zero_mul]
     exact h
 

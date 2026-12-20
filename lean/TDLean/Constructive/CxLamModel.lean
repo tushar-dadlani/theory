@@ -21,6 +21,7 @@
 import TDLean.Constructive.CxLamEval1
 import TDLean.Constructive.CxThetaModel
 import TDLean.Core.Ring
+import TDLean.Core.CompileRec
 
 namespace TDLean.Constructive
 
@@ -273,6 +274,7 @@ theorem pos400 : ∀ k, 0 < 400 ^ k
 /-- `(2j + 1)^k / 400^k`. -/
 def mpwK (j k : Nat) : Q := ⟨(((2 * j + 1) ^ k : Nat) : Int), 400 ^ k, pos400 k⟩
 
+set_option maxRecDepth 8000 in
 theorem qpw_kMid (j : Nat) : ∀ k, Q.Eqv (qpw (kMid j) k) (mpwK j k)
   | 0 => by unfold Q.Eqv mpwK qpw; simp only [Nat.pow_zero]; decide
   | k + 1 => by
@@ -307,7 +309,7 @@ theorem qK_termK (j k : Nat) (n s : Int) :
   unfold Q.Eqv mpwK at e
   unfold Q.Eqv momQK qS
   simp only [add_num, add_den, mul_num, mul_den, Int.natCast_mul] at e ⊢
-  push_cast at e ⊢
+  simp only [sSC, Int.natCast_pow, Int.natCast_mul, Int.natCast_add, Int.natCast_one, -Nat.reducePow, -Int.reducePow] at e ⊢
   generalize (qpw (kMid j) k).num = A at e ⊢
   generalize ((qpw (kMid j) k).den : Int) = B at e ⊢
   generalize ((2 * (j : Int) + 1) ^ k) = P at e ⊢

@@ -47,7 +47,7 @@ import TDLean.Constructive.CxAvgNat
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.exists_pow_ge_prod
 
-/-- info: 'TDLean.Constructive.Cx.lprod_le_pow' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.lprod_le_pow' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.lprod_le_pow
 

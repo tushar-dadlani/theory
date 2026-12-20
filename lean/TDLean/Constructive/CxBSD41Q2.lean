@@ -85,17 +85,17 @@ theorem hsym41 (a b : Int) : sym41 hq41 a b = Ah41 (md164 a) (md164 b) * a + Bh4
   unfold sym41 hq41 Ah41 Bh41
   rw [md41_1, md41_2, md41_3, md41_4, md41_5, md41_6, md41_7, md41_8, md41_9, md41_10, md41_11, md41_12,
     md41_13, md41_14, md41_15, md41_16]
-  ring
+  iring
 
 theorem fsym41 (a b : Int) : sym41 fq41 a b = Af41 (md164 a) (md164 b) * a + Bf41 (md164 a) (md164 b) * b := by
   unfold sym41 fq41 Af41 Bf41
   rw [md41_41, md41_41]
-  ring
+  iring
 
 theorem sym41_rot (a b : Int) : sym41 hq41 a b = 4 * sym41 fq41 a b := by
   rw [hsym41, fsym41]
   obtain ⟨h1, h2⟩ := rot41_tab _ (md164_lt a) _ (md164_lt b)
-  rw [h1, h2]; ring
+  rw [h1, h2]; iring
 
 /-! ## Sums over the circle `a² + b² = k` -/
 
@@ -131,20 +131,20 @@ theorem S41_negA (k : Nat) (f : Int → Int → Int) : S41 k f = S41 k (fun a b 
   unfold S41
   rw [zbx41_neg]
   refine zbx41_congr fun a _ _ => zbx41_congr fun b _ _ => ?_
-  rw [show -a * -a = a * a by ring]
+  rw [show -a * -a = a * a by iring]
 
 theorem S41_negB (k : Nat) (f : Int → Int → Int) : S41 k f = S41 k (fun a b => f a (-b)) := by
   unfold S41
   refine zbx41_congr fun a _ _ => ?_
   rw [zbx41_neg]
   refine zbx41_congr fun b _ _ => ?_
-  rw [show -b * -b = b * b by ring]
+  rw [show -b * -b = b * b by iring]
 
 theorem S41_swap (k : Nat) (f : Int → Int → Int) : S41 k f = S41 k (fun a b => f b a) := by
   unfold S41
   rw [zbx41_comm]
   refine zbx41_congr fun a _ _ => zbx41_congr fun b _ _ => ?_
-  rw [show b * b + a * a = a * a + b * b by ring]
+  rw [show b * b + a * a = a * a + b * b by iring]
 
 theorem S41_sym (k : Nat) (f : Int → Int → Int) : S41 k (sym41 f) = 8 * S41 k f := by
   unfold sym41
@@ -157,20 +157,20 @@ theorem S41_sym (k : Nat) (f : Int → Int → Int) : S41 k (sym41 f) = 8 * S41 
   have e7 := S41_negB k (fun a b => f b (-a))
   rw [S41_add, S41_add, S41_add, S41_add, S41_add, S41_add, S41_add]
   rw [← e1, ← e2, ← e3, ← e1, ← e4, ← e5, ← e4, ← e6, ← e4, ← e7, ← e5, ← e4]
-  ring
+  iring
 
 /-! ## Parity -/
 
 theorem sqpar41 (m : Int) : (m * m) % 2 = m % 2 := by
   obtain ⟨q, hq⟩ : ∃ q, q = m / 2 := ⟨_, rfl⟩
-  rcases Int.emod_two_eq_zero_or_one m with h | h
+  rcases Int.emod_two_eq m with h | h
   · have e : m = 2 * q := by omega
     subst e
-    have e2 : 2 * q * (2 * q) = 2 * (2 * (q * q)) := by ring
+    have e2 : 2 * q * (2 * q) = 2 * (2 * (q * q)) := by iring
     rw [e2]; omega
   · have e : m = 2 * q + 1 := by omega
     subst e
-    have e2 : (2 * q + 1) * (2 * q + 1) = 2 * (2 * (q * q) + 2 * q) + 1 := by ring
+    have e2 : (2 * q + 1) * (2 * q + 1) = 2 * (2 * (q * q) + 2 * q) + 1 := by iring
     rw [e2]; omega
 
 theorem md164_par (a : Int) : md164 a % 2 = (a % 2).toNat := by unfold md164; omega
@@ -205,7 +205,7 @@ theorem pick2_41 (v m n : Int) (K : Nat) (hpar : (m + n) % 2 = 0)
     by_cases ha : a = (m + n) / 2
     · rw [if_pos ha]
       rw [zbx41_congr (g := fun b => if b = a - m then v else 0) fun b _ _ => by
-        beta_reduce
+        try dsimp only
         by_cases hb : b = a - m
         · rw [if_pos hb, if_pos ⟨by omega, by omega⟩]
         · rw [if_neg hb, if_neg (fun h => hb (by omega))]]
@@ -251,11 +251,11 @@ theorem rotC41 (k : Nat) (a b : Int) :
   by_cases hin : (-((2 * k : Nat) : Int) ≤ a - b ∧ a - b ≤ ((2 * k : Nat) : Int)) ∧
       (-((2 * k : Nat) : Int) ≤ a + b ∧ a + b ≤ ((2 * k : Nat) : Int))
   · rw [zbx41_congr (g := fun m => if m = a - b then Xq41 k m (a + b) else 0) fun m _ _ => by
-      beta_reduce
+      try dsimp only
       by_cases hm : m = a - b
       · rw [if_pos hm]
         rw [zbx41_congr (g := fun n => if n = a + b then Xq41 k m n else 0) fun n _ _ => by
-          beta_reduce
+          try dsimp only
           by_cases hn : n = a + b
           · rw [if_pos hn, if_pos ⟨hm.symm, hn.symm⟩]
           · rw [if_neg hn, if_neg (fun h => hn h.2.symm)]]
@@ -303,7 +303,7 @@ theorem rot41_box (k : Nat) : cU41 Tq41 (2 * k) = S41 k hq41 := by
     fun a _ _ => zbx41_congr fun b _ _ => by
       rw [rotC41]
       unfold Xq41
-      have e : (a - b) * (a - b) + (a + b) * (a + b) = 2 * (a * a + b * b) := by ring
+      have e : (a - b) * (a - b) + (a + b) * (a + b) = 2 * (a * a + b * b) := by iring
       rw [e]
       by_cases h : a * a + b * b = (k : Int)
       · rw [if_pos (by push_cast; omega), if_pos h]

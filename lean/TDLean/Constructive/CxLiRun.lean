@@ -151,10 +151,10 @@ theorem li_run_ball {v0 : Q} (hv0 : Q.Le 0 v0) (hv1 : Q.Le v0 (invSucc 1)) :
       (fun x y hxy => mul_respects (ofR_respects' (R.pw_respects hxy k)) (gT_respT _ hxy)) ha hm hb
       (show Q.Lt ⟨(p.1 : Int), 4096, by decide⟩ ⟨(p.2.1 : Int), 4096, by decide⟩ by
         show ((p.1 : Nat) : Int) * ((4096 : Nat) : Int) < ((p.2.1 : Nat) : Int) * ((4096 : Nat) : Int)
-        push_cast; omega)
+        omega)
       (show Q.Lt ⟨(p.2.1 : Int), 4096, by decide⟩ ⟨(liEnd (q :: qs) p.2.1 : Int), 4096, by decide⟩ by
         show ((p.2.1 : Nat) : Int) * ((4096 : Nat) : Int) < ((liEnd (q :: qs) p.2.1 : Nat) : Int) * ((4096 : Nat) : Int)
-        push_cast; omega)
+        omega)
     have bs := li_InB_congr (eqv_symm sp) (ball_add b1 b2)
     refine li_InB_mono ?_ ?_ (Q.le_of_eqv (liSc_add _ _)) bs
     · exact liSc_add _ _

@@ -52,7 +52,10 @@ theorem lsm_k1 (a L : Nat) : 1 ≤ (a + 2) * (L + 1) := Nat.mul_le_mul (Nat.le_a
 /-- `(k+1)² ≥ X² + L(X² + 1)` for `k = X(L+1)`. -/
 theorem lsm_y {X L : Nat} (hX : 1 ≤ X) : X * X + L * (X * X + 1) ≤ (X * (L + 1) + 1) * (X * (L + 1) + 1) := by
   have h1 : L ≤ X * L := Nat.le_mul_of_pos_left L hX
-  ring_nf; ring_nf at h1; omega
+  have e1 : (X * (L + 1) + 1) * (X * (L + 1) + 1) =
+      X * X * (L * L) + 2 * (L * (X * X)) + X * X + 2 * (X * L) + 2 * X + 1 := by iring
+  have e2 : L * (X * X + 1) = L * (X * X) + L := by iring
+  omega
 
 theorem lsm_k0 {a p u L k : Nat} (hp : u + 1 ≤ p) (ha1 : 1 ≤ a) (hL : L = 12 * u + 4) (hk : k = (a + 2) * (L + 1)) :
     k ≤ 36 * (a * p) := by
@@ -99,7 +102,7 @@ theorem lsm_u4 {x1 x2 x3 x4 u : Nat} (h : u = x1 + x2 + x3 + x4) : x4 ≤ u := b
 /-- The residue box: `72·B_W·B_F·(D+1) ≤ X² + 1`. -/
 theorem lsm_nEB {BW BF D u p a : Nat} (h : 72 * (BW * BF * (D + 1)) ≤ u) (hp : u + 1 ≤ p) (hpa : p ≤ a) :
     4 * BW * 3 * BF * 6 * (D + 1) ≤ ((a + 2) * (a + 2) + 1) * (0 + 1) := by
-  have e : 4 * BW * 3 * BF * 6 * (D + 1) = 72 * (BW * BF * (D + 1)) := by ring
+  have e : 4 * BW * 3 * BF * 6 * (D + 1) = 72 * (BW * BF * (D + 1)) := by iring
   have h1 : a ≤ (a + 2) * (a + 2) := Nat.le_trans (Nat.le_add_right a 2) (Nat.le_mul_of_pos_left _ (by omega))
   omega
 
@@ -108,14 +111,14 @@ theorem lsm_rt {m LF k D W u p a : Nat} (hV : 3648 * ((m + 1) * (m + 1) * W * (D
     (hLF : LF ≤ W * p) (hk : k + 2 ≤ 38 * (a * p)) (ha : a = p * p * p) :
     2 * (m + 1) * (2 * (m + 1)) * (2 * 3) * LF * (k + 2 + (k + 2)) * 2 * (D + 1) ≤ (a + 1) * (a + 1) := by
   have e1 : 2 * (m + 1) * (2 * (m + 1)) * (2 * 3) * LF * (k + 2 + (k + 2)) * 2 * (D + 1) =
-      96 * ((m + 1) * (m + 1) * (D + 1)) * LF * (k + 2) := by ring
+      96 * ((m + 1) * (m + 1) * (D + 1)) * LF * (k + 2) := by iring
   have h1 : 96 * ((m + 1) * (m + 1) * (D + 1)) * LF * (k + 2) ≤ 96 * ((m + 1) * (m + 1) * (D + 1)) * (W * p) * (38 * (a * p)) :=
     Nat.mul_le_mul (Nat.mul_le_mul_left _ hLF) hk
   have e2 : 96 * ((m + 1) * (m + 1) * (D + 1)) * (W * p) * (38 * (a * p)) =
-      3648 * ((m + 1) * (m + 1) * W * (D + 1)) * (a * p * p) := by ring
+      3648 * ((m + 1) * (m + 1) * W * (D + 1)) * (a * p * p) := by iring
   have h2 : 3648 * ((m + 1) * (m + 1) * W * (D + 1)) * (a * p * p) ≤ p * (a * p * p) :=
     Nat.mul_le_mul_right _ (by omega)
-  have e3 : p * (a * p * p) = a * a := by rw [ha]; ring
+  have e3 : p * (a * p * p) = a * a := by rw [ha]; iring
   have h3 : a * a ≤ (a + 1) * (a + 1) := Nat.mul_le_mul (Nat.le_succ a) (Nat.le_succ a)
   rw [e1]; exact Nat.le_trans h1 (by rw [e2]; exact Nat.le_trans h2 (by rw [e3]; exact h3))
 
@@ -132,7 +135,7 @@ theorem lsm_bot {F Kg LF k D W u p a P0 : Nat} (hE : 56 * (F * ((1369 * Kg + W) 
   have hk2 : (k + 1) * (k + 1) ≤ (37 * (a * p)) * (37 * (a * p)) := Nat.mul_le_mul hk hk
   have hs1 : Kg * (k + 1) * (k + 1) ≤ 1369 * Kg * (a * p * (a * p)) := by
     have := Nat.mul_le_mul_left Kg hk2
-    have e : Kg * (37 * (a * p) * (37 * (a * p))) = 1369 * Kg * (a * p * (a * p)) := by ring
+    have e : Kg * (37 * (a * p) * (37 * (a * p))) = 1369 * Kg * (a * p * (a * p)) := by iring
     rw [Nat.mul_assoc]; omega
   have hs2 : LF ≤ W * (a * p * (a * p)) := Nat.le_trans hLF (Nat.mul_le_mul_left W hpp)
   have hs : Kg * (k + 1) * (k + 1) + LF ≤ (1369 * Kg + W) * (a * p * (a * p)) := by
@@ -143,10 +146,10 @@ theorem lsm_bot {F Kg LF k D W u p a P0 : Nat} (hE : 56 * (F * ((1369 * Kg + W) 
       (F + F) * 2 * ((1369 * Kg + W) * (a * p * (a * p))) * (7 * a) * 2 * (D + 1) :=
     Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _ hs) hx) (Nat.le_refl _)) (Nat.le_refl _)
   have e2 : (F + F) * 2 * ((1369 * Kg + W) * (a * p * (a * p))) * (7 * a) * 2 * (D + 1) =
-      56 * (F * ((1369 * Kg + W) * (D + 1))) * (a * p * (a * p) * a) := by ring
+      56 * (F * ((1369 * Kg + W) * (D + 1))) * (a * p * (a * p) * a) := by iring
   have h2 : 56 * (F * ((1369 * Kg + W) * (D + 1))) * (a * p * (a * p) * a) ≤ p * (a * p * (a * p) * a) :=
     Nat.mul_le_mul_right _ (by omega)
-  have e3 : p * (a * p * (a * p) * a) = a * a * a * a := by rw [ha]; ring
+  have e3 : p * (a * p * (a * p) * a) = a * a * a * a := by rw [ha]; iring
   have h3 : a * a * a * a ≤ (P0 + 1) * (0 + 1) := by
     rw [hP0, Nat.zero_add, Nat.mul_one]; exact Nat.le_mul_of_pos_right _ (by decide)
   exact Nat.le_trans h1 (by rw [e2]; exact Nat.le_trans h2 (by rw [e3]; exact h3))
@@ -156,23 +159,23 @@ theorem lsm_bot {F Kg LF k D W u p a P0 : Nat} (hE : 56 * (F * ((1369 * Kg + W) 
 theorem lsm_frac {P q1 q2 D : Nat} (h : P * (D + 1) ≤ (q1 + 1) * (q2 + 1)) :
     Q.Le (mq P * invSucc q1 * invSucc q2) (invSucc D) := by
   have h' := Int.ofNat_le.2 h
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast at h' ⊢; ring_nf; ring_nf at h'; omega
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast at h' ⊢; iring_nf; iring_nf at h'; omega
 
 theorem lsm_eqb (F Kg k LF P0 B : Nat) :
     Q.Eqv (mq (F + F) * (mq 2 * invSucc P0) * (mq (Kg * (k + 1) * (k + 1)) + mq LF) * mq B +
         mq (F + F) * (mq 2 * invSucc P0) * (mq (Kg * (k + 1) * (k + 1)) + mq LF) * mq B)
       (mq ((F + F) * 2 * (Kg * (k + 1) * (k + 1) + LF) * B * 2) * invSucc P0 * invSucc 0) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem lsm_eqr (m a LF B : Nat) :
     Q.Eqv (mq (2 * (m + 1)) * invSucc a * (mq (2 * (m + 1)) * invSucc a) * (mq 2 * mq 3) * mq LF * mq B +
         mq (2 * (m + 1)) * invSucc a * (mq (2 * (m + 1)) * invSucc a) * (mq 2 * mq 3) * mq LF * mq B)
       (mq (2 * (m + 1) * (2 * (m + 1)) * (2 * 3) * LF * B * 2) * invSucc a * invSucc a) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast; iring
 
 theorem lsm_eqB (BW BF C : Nat) :
     Q.Eqv (mq 4 * (mq BW * (mq 3 * invSucc C) * mq BF) * mq 6) (mq (4 * BW * 3 * BF * 6) * invSucc C * invSucc 0) := by
-  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring
+  unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring
 
 /-! ## The absolute values -/
 
@@ -225,13 +228,13 @@ theorem lsm_EB (m a Eb D : Nat)
     (Q.le_of_eqv_of_le (Q.eqv_symm (lsm_eqB _ _ _)) (lsm_frac h))
 
 theorem lsm_five (N : Nat) : Q.Le (mq 5 * invSucc (20 * N + 19)) (invSucc (4 * N + 3)) := by
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; ring_nf; omega
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
 
 theorem lsm_sum {N : Nat} {e1 e2 e3 e4 : Q} (h1 : Q.Le e1 (invSucc (4 * N + 3))) (h2 : Q.Le e2 (invSucc (4 * N + 3)))
     (h3 : Q.Le e3 (invSucc (4 * N + 3))) (h4 : Q.Le e4 (invSucc (4 * N + 3))) :
     Q.Le (e1 + (e2 + e3) + e4) (invSucc N) := by
   refine Q.le_trans (Q.add_le_add (Q.add_le_add h1 (Q.add_le_add h2 h3)) h4) ?_
-  unfold Q.Le invSucc; simp only [add_num, add_den]; push_cast; ring_nf; omega
+  unfold Q.Le invSucc; simp only [add_num, add_den]; push_cast; iring_nf; omega
 
 /-! ## The damping bound `e^{c(X² − y²)} ≤ 2^{−L}` -/
 
@@ -239,7 +242,7 @@ theorem lsm_expQ {X K1 L : Nat} (h : X * X + L * (X * X + 1) ≤ K1 * K1) :
     Q.Le (invSucc (X * X) * (mq X * mq X) + -(invSucc (X * X) * (mq K1 * mq K1))) (-(mq L)) := by
   have h' := Int.ofNat_le.2 (Nat.mul_le_mul_right (X * X + 1) h)
   unfold Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]
-  push_cast at h' ⊢; ring_nf; ring_nf at h'; omega
+  push_cast at h' ⊢; iring_nf; iring_nf at h'; omega
 
 theorem lsm_expy {X K1 : Nat} {y : Q} (hy : Q.Le (mq K1) y) :
     Q.Le (invSucc (X * X) * (mq X * mq X) + -(invSucc (X * X) * (y * y)))

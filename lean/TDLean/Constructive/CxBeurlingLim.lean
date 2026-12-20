@@ -29,7 +29,6 @@ namespace TDLean.Constructive
 open Q
 
 set_option linter.unusedSimpArgs false
-set_option linter.unnecessarySeqFocus false
 
 namespace Cx
 

@@ -20,7 +20,6 @@ open Q
 
 namespace Cx
 
-set_option linter.style.longLine false
 set_option maxRecDepth 100000
 
 /-- The pieces `(q, L)` of `[50, 100]` after the first, `thx100`. -/

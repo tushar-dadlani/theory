@@ -52,15 +52,15 @@ theorem zInt_le {a b : PureReal.Z} : PureReal.Z.Le a b ↔ zInt a ≤ zInt b := 
 
 theorem zInt_add (a b : PureReal.Z) : zInt (a + b) = zInt a + zInt b := by
   show ((a.p + b.p : Nat) : Int) - ((a.n + b.n : Nat) : Int) = _
-  unfold zInt; push_cast; ring
+  unfold zInt; push_cast; iring
 
 theorem zInt_neg (a : PureReal.Z) : zInt (-a) = -zInt a := by
   show (a.n : Int) - a.p = _
-  unfold zInt; ring
+  unfold zInt; iring
 
 theorem zInt_mul (a b : PureReal.Z) : zInt (a * b) = zInt a * zInt b := by
   show ((a.p * b.p + a.n * b.n : Nat) : Int) - ((a.p * b.n + b.p * a.n : Nat) : Int) = _
-  unfold zInt; push_cast; ring
+  unfold zInt; push_cast; iring
 
 theorem zInt_ofNat (k : Nat) : zInt (PureReal.Z.ofNat k) = k := by
   show (k : Int) - ((0 : Nat) : Int) = k
@@ -113,11 +113,11 @@ theorem pneg_den (a : PureReal.Q) : (-a).den = a.den := rfl
 
 theorem toQ_add (a b : PureReal.Q) : Q.Eqv (toQ (a + b)) (toQ a + toQ b) := by
   unfold Q.Eqv
-  simp only [Q.add_num, Q.add_den, Nat.cast_mul, den_cast, toQ_num, padd_num, padd_den, zInt_add, zInt_mul]
+  simp only [Q.add_num, Q.add_den, Int.natCast_mul, den_cast, toQ_num, padd_num, padd_den, zInt_add, zInt_mul]
 
 theorem toQ_mul (a b : PureReal.Q) : Q.Eqv (toQ (a * b)) (toQ a * toQ b) := by
   unfold Q.Eqv
-  simp only [Q.mul_num, Q.mul_den, Nat.cast_mul, den_cast, toQ_num, pmul_num, pmul_den, zInt_mul]
+  simp only [Q.mul_num, Q.mul_den, Int.natCast_mul, den_cast, toQ_num, pmul_num, pmul_den, zInt_mul]
 
 theorem toQ_neg (a : PureReal.Q) : Q.Eqv (toQ (-a)) (-toQ a) := by
   unfold Q.Eqv
@@ -203,7 +203,7 @@ theorem four_K_eqv (K m : Nat) :
     Q.Eqv (ofInt (K : Int) * (invSucc m + invSucc m) + ofInt (K : Int) * (invSucc m + invSucc m))
       (ofInt ((4 * K : Nat) : Int) * invSucc m) := by
   unfold Q.Eqv; simp only [Q.add_num, Q.add_den, Q.mul_num, Q.mul_den, ofInt, invSucc, Int.natCast_mul]
-  push_cast; ring
+  push_cast; iring
 
 /-- **Re-indexing a product**: two reals that read the same product `uᵢ vᵢ` at indices `a m, b m ≥ m`
 are equal. -/

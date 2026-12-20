@@ -41,7 +41,7 @@ theorem coef_extract (p : List Cx) (hp : p.length ≤ 2 ^ m) (r : R) {k : Nat} (
   have e2 : k + (2 ^ m - k) = 2 ^ m := by omega
   show Eqv (bcc (pcoef p) r k * esum (fun j => pow (ωm m) ((k + (2 ^ m - k)) * j)) (2 ^ m)) _
   rw [e2]
-  exact eqv_trans (mul_respects (eqv_refl _) (dft_full (dvd_refl _))) (mul_comm _ _)
+  exact eqv_trans (mul_respects (eqv_refl _) (dft_full (Nat.dvd_refl _))) (mul_comm _ _)
 
 theorem normSq_ωpow (t : Nat) : R.Eqv (normSq (pow (ωm m) t)) (R.ofQ 1) :=
   R.eqv_trans (normSq_respects (pow_ee _ t)) (normSq_ee _)

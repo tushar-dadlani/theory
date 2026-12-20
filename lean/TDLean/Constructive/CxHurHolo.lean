@@ -123,9 +123,11 @@ theorem gap_sq {S : Nat} {w : Cx} (h : R.Le (R.ofQ (invSucc (4 * S + 3))) (norm 
   refine R.le_trans (R.le_of_eqv (ofQ_mulE _ _)) (R.le_trans (R.ofQ_le ?_) (R.le_of_eqv (R.eqv_symm (R.eqv_trans
     (R.mul_respects (R.eqv_refl _) (ofQ_mulE _ _)) (ofQ_mulE _ _)))))
   unfold Q.Le invSucc; simp only [mul_num, mul_den]; push_cast
-  have e : ((8 * (S : Int) + 7 + 1) * (8 * (S : Int) + 7 + 1)) = 4 * ((4 * (S : Int) + 3 + 1) * (4 * (S : Int) + 3 + 1)) := by iring
-  rw [e]
-  have h0 : (0 : Int) ≤ (4 * (S : Int) + 3 + 1) * (4 * (S : Int) + 3 + 1) := Int.mul_nonneg (by omega) (by omega)
+  have e : ((8 * (S : Int) + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1) * (8 * (S : Int) + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1)) =
+      4 * ((4 * (S : Int) + 1 + 1 + 1 + 1) * (4 * (S : Int) + 1 + 1 + 1 + 1)) := by iring
+  rw [Int.one_mul, Int.one_mul, e]
+  have h0 : (0 : Int) ≤ (4 * (S : Int) + 1 + 1 + 1 + 1) * (4 * (S : Int) + 1 + 1 + 1 + 1) :=
+    Int.mul_nonneg (by omega) (by omega)
   omega
 
 /-- The gap indices `F_n = 8S_n + 7`. -/

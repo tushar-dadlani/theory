@@ -106,8 +106,9 @@ theorem sq_db {m : Nat} {σ y0 : Q} {s : Cx} (h1 : R.Le (R.abs (s.re + -R.ofQ σ
     (h2 : R.Le (R.abs (s.im + -R.ofQ y0)) (R.ofQ (lh m))) : DB (ctr σ y0) (8 * m + 7) s :=
   R.le_trans (R.add_le_add h1 h2) (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (lh m)) (.const (lh m)))
     (e2 := .const (lh m + lh m)) fun _ => Q.eqv_refl _)) (R.ofQ_le (by
-      unfold lh q15 rho Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
-      have e1 : (1 * (5 * (16 * (8 * (m : Int) + 7) + 15 + 1)) + 1 * (5 * (16 * (8 * (m : Int) + 7) + 15 + 1))) * (1 * (8 * (m : Int) + 7 + 1)) =
+      unfold lh q15 rho Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]
+      simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_pow, Int.natCast_one, Int.cast_ofNat_Int, Int.one_mul, Int.mul_one]
+      have e1 : (5 * (16 * (8 * (m : Int) + 7) + 15 + 1) + 5 * (16 * (8 * (m : Int) + 7) + 15 + 1)) * (8 * (m : Int) + 7 + 1) =
           10240 * (((m : Int) + 1) * ((m : Int) + 1)) := by iring
       have e2 : 4 * (5 * (16 * (8 * (m : Int) + 7) + 15 + 1) * (5 * (16 * (8 * (m : Int) + 7) + 15 + 1))) =
           1638400 * (((m : Int) + 1) * ((m : Int) + 1)) := by iring

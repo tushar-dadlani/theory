@@ -23,11 +23,19 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qk3N" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
+    show (-1 : Q).num = -1 from rfl, show (-1 : Q).den = 1 from rfl]; (try iring)))
+
+
 local macro "qk3" : tactic =>
   `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
     mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-    show (-1 : Q).num = -1 from rfl, show (-1 : Q).den = 1 from rfl]; (try push_cast); (try ring)))
+    show (-1 : Q).num = -1 from rfl, show (-1 : Q).den = 1 from rfl]; (try push_cast); (try iring)))
 
 /-! ## DBounds -/
 
@@ -45,7 +53,7 @@ theorem psq_db (k : Nat) : Q.Le (sqS.t k) (mq 3 * (invSucc k * invSucc k)) := by
 theorem h2_db (k : Nat) : Q.Le ((hqS 2).t k) (mq 256 * (invSucc k * invSucc k)) := by
   show Q.Le (hqT 2 k) _
   unfold Q.Le; simp only [hqT, mul_num, mul_den, mq, ofInt, invSucc]
-  apply le_of_sub_eq_nat (256 * (256 * k * k * k * k + 256 * k * k * k + 95 * k * k + 14 * k)); push_cast; iring
+  apply le_of_sub_eq_nat (256 * (256 * k * k * k * k + 256 * k * k * k + 95 * k * k + 14 * k)); iring
 
 theorem h1_db (k : Nat) : Q.Le ((hqS 1).t k) (mq 64 * (invSucc k * invSucc k)) := by
   show Q.Le (hqT 1 k) _
@@ -86,7 +94,7 @@ theorem wD_bd (k : Nat) : R.Le (R.abs (R.ofQ (mq 4) * wE1 k + -wE2 k)) (R.ofQ (m
 theorem pdb4_alg (k : Nat) : R.Eqv (R.ofQ (mq 256 * (invSucc k * invSucc k)) * R.ofQ (mq 5))
     (R.ofQ (mq 1280) * r2 k) :=
   R.eqv_trans (RE.eqv [] (e1 := .mul (.const (mq 256 * (invSucc k * invSucc k))) (.const (mq 5)))
-    (e2 := .mul (.const (mq 1280)) (.const (invSucc k * invSucc k))) fun v => by qk3)
+    (e2 := .mul (.const (mq 1280)) (.const (invSucc k * invSucc k))) fun v => by qk3N)
     (R.mul_respects (R.eqv_refl _) (R.eqv_symm (r2_eqv k)))
 
 theorem db4 : DBound wf4 1280 0 := fun k =>

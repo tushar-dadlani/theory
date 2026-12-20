@@ -36,7 +36,7 @@ def fkq (e : Nat) (m : Int) : Q := ⟨m, 2 ^ e, Nat.pow_pos (by decide)⟩
 macro "fkr" : tactic =>
   `(tactic| ((try simp only [RE.ev]); unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, fkq, cond,
     Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl]; (try push_cast); (try ring)))
+    show (1 : Q).den = 1 from rfl]; (try push_cast); (try simp only [Nat.pow_add, Int.pow_add, Int.natCast_mul, Int.natCast_pow]); (try iring)))
 
 theorem fk_pow_pos (e : Nat) : (0 : Int) < ((2 ^ e : Nat) : Int) := Int.ofNat_lt.2 (Nat.pow_pos (by decide))
 
@@ -51,16 +51,16 @@ theorem fkq_nn {e : Nat} {a : Int} (h : 0 ≤ a) : Q.Le 0 (fkq e a) := by
   rw [Int.zero_mul, Int.mul_one]; exact h
 
 theorem fkq_add (e : Nat) (a b : Int) : Q.Eqv (fkq e (a + b)) (fkq e a + fkq e b) := by
-  unfold Q.Eqv; simp only [add_num, add_den, fkq, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv; simp only [add_num, add_den, fkq, Int.natCast_mul]; push_cast; iring
 
 theorem fkq_mul (e f : Nat) (a b : Int) : Q.Eqv (fkq (e + f) (a * b)) (fkq e a * fkq f b) := by
-  unfold Q.Eqv; simp only [mul_num, mul_den, fkq, Int.natCast_mul]; push_cast; ring
+  unfold Q.Eqv; simp only [mul_num, mul_den, fkq, Nat.pow_add, Int.natCast_mul, Int.natCast_pow]; (try iring)
 
 theorem fkq_shl (e k : Nat) (a : Int) : Q.Eqv (fkq (k + e) (a * ((2 ^ k : Nat) : Int))) (fkq e a) := by
-  unfold Q.Eqv; simp only [fkq]; push_cast; ring
+  unfold Q.Eqv; simp only [fkq, Nat.pow_add, Int.natCast_mul, Int.natCast_pow]; iring
 
 theorem fkq_zero (e : Nat) : Q.Eqv (fkq e 0) 0 := by
-  unfold Q.Eqv; simp only [fkq, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+  unfold Q.Eqv; simp only [fkq, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
 
 /-! ## Rounding -/
 
@@ -176,12 +176,12 @@ theorem fk_plT {P : Nat} {E X t : R} {eL eH lo : Int} (he0 : 0 ≤ eL) (he1 : R.
         (R.le_of_eqv (RE.eqv [t] (e1 := .mul (.var 0) (.const 0)) (e2 := .const 0) fun v => by qrc))
     refine R.le_trans (R.le_of_eqv ?_) (fk_cneg hE0 he2 L0 hx)
     exact RE.eqv [t] (e1 := .mul (.var 0) (.const (fkq (P + P) (eH * lo)))) (e2 := .mul (.const (fkq P eH)) (.mul (.var 0) (.const (fkq P lo))))
-      fun v => by fkr
+      fun v => by fkr; (try (simp only [Nat.pow_add, Int.pow_add, Int.natCast_mul, Int.natCast_pow]; iring))
   · have hl : 0 ≤ lo := fkNn_t h
     have L0 : R.Le (R.ofQ 0) (t * R.ofQ (fkq P lo)) := R.mul_nonneg ht (R.ofQ_le (fkq_nn hl))
     refine R.le_trans (R.le_of_eqv ?_) (fk_cpos (fkq_nn he0) he1 L0 hx)
     exact RE.eqv [t] (e1 := .mul (.var 0) (.const (fkq (P + P) (eL * lo)))) (e2 := .mul (.const (fkq P eL)) (.mul (.var 0) (.const (fkq P lo))))
-      fun v => by fkr
+      fun v => by fkr; (try (simp only [Nat.pow_add, Int.pow_add, Int.natCast_mul, Int.natCast_pow]; iring))
 
 /-- **`E·X ≤ fkPH`** with a real upper bound `t·hi`. -/
 theorem fk_phT {P : Nat} {E X t : R} {eL eH hi : Int} (he0 : 0 ≤ eL) (he1 : R.Le (R.ofQ (fkq P eL)) E)
@@ -206,7 +206,7 @@ theorem fk_phT {P : Nat} {E X t : R} {eL eH hi : Int} (he0 : 0 ≤ eL) (he1 : R.
     fun v => by
       simp only [RE.ev]
       refine Q.eqv_trans ?_ (Q.mul_respects (Q.eqv_refl (v 0)) e)
-      unfold Q.Eqv; simp only [neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; ring
+      unfold Q.Eqv; simp only [neg_num, neg_den, mul_num, mul_den, Int.natCast_mul]; iring
 
 theorem fk_pl {P : Nat} {E X : R} {eL eH lo : Int} (he0 : 0 ≤ eL) (he1 : R.Le (R.ofQ (fkq P eL)) E)
     (he2 : R.Le E (R.ofQ (fkq P eH))) (hx : R.Le (R.ofQ (fkq P lo)) X) : R.Le (R.ofQ (fkq (P + P) (fkPL eL eH lo))) (E * X) := by

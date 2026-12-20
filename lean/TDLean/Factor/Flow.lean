@@ -83,7 +83,7 @@ theorem nsm_eqv (y : R) : ∀ n, R.Eqv (nsm y n) (R.ofQ (mq n) * y)
   | 0 => RE.eqv [y] (e1 := .const 0) (e2 := .mul (.const (mq 0)) (.var 0)) fun v => by qringc
   | n + 1 => R.eqv_trans (R.add_respects (nsm_eqv y n) (R.eqv_refl _)) (RE.eqv [y]
       (e1 := .add (.mul (.const (mq n)) (.var 0)) (.var 0)) (e2 := .mul (.const (mq (n + 1))) (.var 0)) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; ring)
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mul_num, mul_den, mq, ofInt]; push_cast; iring)
 
 theorem pw_bound {a : R} (ha : R.Le (R.abs a) (R.ofQ (mq 3))) : ∀ n, R.Le (R.abs (R.pw a n)) (R.ofQ (mq (3 ^ n)))
   | 0 => R.le_of_eqv (R.eqv_trans (R.abs_ofQ_eqv 1) (R.ofQ_eqv (by show Q.Eqv (Q.abs 1) (mq (3 ^ 0)); decide)))
@@ -91,7 +91,7 @@ theorem pw_bound {a : R} (ha : R.Le (R.abs a) (R.ofQ (mq 3))) : ∀ n, R.Le (R.a
     refine R.le_trans (R.abs_mul_le_of (ofInt_nonneg _) (pw_bound ha n)) (R.le_trans (R.mul_le_mul_ofQ (ofInt_nonneg _) ha)
       (R.le_of_eqv ?_))
     exact RE.eqv [] (e1 := .mul (.const (mq (3 ^ n))) (.const (mq 3))) (e2 := .const (mq (3 ^ (n + 1)))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring
 
 /-- The bound of `F` on `[−M, M]`. -/
 def fB (M : Nat) : Nat := 3 ^ ((M + 1) * (Φ.ω 0 + 1))
@@ -106,15 +106,15 @@ theorem bound {M : Nat} {x : R} (hx : R.Le (R.abs x) (R.ofQ (mq M))) : R.Le (R.a
     refine R.le_trans (R.abs_mul_le_of (invSucc_nonneg _) (R.abs_ofQ_le (Q.le_of_eqv (Q.abs_of_nonneg (invSucc_nonneg _))))) ?_
     refine R.le_trans (R.mul_le_mul_ofQ (invSucc_nonneg _) hx) (R.le_of_eqv_of_le (ofQ_mulE _ _) (R.ofQ_le ?_))
     unfold Q.Le invSucc mq ofInt; simp only [mul_num, mul_den]; push_cast
-    rw [Nat.cast_sub hN1]; push_cast
+    rw [Int.natCast_sub hN1]; push_cast
     have hk : M * (Φ.ω 0 + 1) ≤ N := by rw [← hN]; exact Nat.mul_le_mul_right _ (Nat.le_succ M)
     have hk' := Int.ofNat_le.mpr hk; push_cast at hk'
-    exact Eq.trans_le (by ring) (LE.le.trans_eq hk' (by ring))
+    exact Int.le_trans (Int.le_of_eq (by iring)) (Int.le_trans hk' (Int.le_of_eq (by iring)))
   have hx' : R.Eqv x (nsm (R.ofQ (invSucc (N - 1)) * x) N) := by
     refine R.eqv_symm (R.eqv_trans (nsm_eqv _ N) (RE.eqv [x] (e1 := .mul (.const (mq N)) (.mul (.const (invSucc (N - 1))) (.var 0)))
       (e2 := .var 0) fun v => ?_))
     simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, invSucc]; push_cast
-    rw [Nat.cast_sub hN1]; push_cast; ring
+    rw [Int.natCast_sub hN1]; push_cast; iring
   rw [hfb]
   exact R.le_trans (R.le_of_eqv (R.abs_respects (R.eqv_trans (Φ.resp hx') (Φ.F_nsm _ N)))) (pw_bound (Φ.near _ hy) N)
 
@@ -134,7 +134,7 @@ theorem deriv (M : Nat) : R.HasDerivOnR Φ.F Φ.F M (fun k => Φ.ω (Φ.fB M * (
   unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
   generalize Φ.fB M = B
   have : ((B : Int) * ((k : Int) + 1)) ≤ (B : Int) * ((k : Int) + 1) + 1 := by omega
-  exact Eq.trans_le (by ring) (LE.le.trans_eq this (by ring))
+  exact Int.le_trans (Int.le_of_eq (by iring)) (Int.le_trans this (Int.le_of_eq (by iring)))
 
 /-- `t ↦ F(t)e^{−t}`. -/
 abbrev P (t : R) : R := Φ.F t * R.exp (-t)
@@ -154,7 +154,7 @@ theorem P_deriv (M : Nat) : ∃ ω, R.HasDerivOnR Φ.P (fun _ => R.ofQ 0) M ω :
   have hm := R.HasDerivOnR.mul (Φ.deriv M) hE
     (fun x h hx hh => R.le_trans (Φ.bound (M := M + M) (R.le_trans (R.abs_add_le _ _) (R.le_trans (R.add_le_add hx hh)
       (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (mq M)) (.const (mq M))) (e2 := .const (mq (M + M))) fun v => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; ring)))))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, mq, ofInt]; push_cast; iring)))))
       (fmq_le (Nat.le_add_right _ _)))
     hEb hFb (fun x hx => R.le_of_eqv_of_le (TDLean.Constructive.R.abs_neg_eqv _) (hEb x hx))
   exact ⟨_, R.HasDerivOnR.congr hm fun t => RE.eqv [Φ.F t, R.exp (-t)]

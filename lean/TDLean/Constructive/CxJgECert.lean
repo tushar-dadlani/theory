@@ -13,6 +13,7 @@
 import TDLean.Constructive.CxJgEVal
 import TDLean.Constructive.CxJgEDer
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -208,12 +209,12 @@ theorem jk_cell (L : JeQ) {μ x h : Q} (hc : jkCell L μ x h = true) (M : Nat) (
     R.le_of_eqv_of_le (RE.eqv [] (e1 := .const x) (e2 := .add (.const x) (.const 0)) fun _ => by joqr)
       (R.add_le_add (R.le_refl _) (R.ofQ_le h0))
   -- the exponential factor
-  set E := R.exp (R.ofQ (invSucc 1) * R.ofQ x) with hE
+  iset E := R.exp (R.ofQ (invSucc 1) * R.ofQ x) with hE
   have hE1 : R.Le (R.ofQ 1) E := R.le_trans (R.le_of_eqv (R.eqv_symm R.exp_zero))
     (R.exp_mono (R.mul_nonneg (R.ofQ_le (invSucc_nonneg 1)) hxr))
   have hE0 : R.Le (R.ofQ 0) E := R.exp_nonneg _
-  set S4 := jkGS x h (jkNL L 4)
-  set eh := expHi (h * invSucc 1) 20
+  iset S4 := jkGS x h (jkNL L 4)
+  iset eh := expHi (h * invSucc 1) 20
   -- the fourth derivative bound
   have hL4 : ∀ τ, R.Le (R.ofQ x) τ → R.Le τ (R.ofQ x + R.ofQ h) → R.Le (-(E * R.ofQ (eh * S4))) (jkGf L M 4 τ) := by
     intro τ a b

@@ -38,6 +38,11 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qeqN" : tactic =>
+  `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; iring))
+
+
 /-! ## One grid step -/
 
 /-- **One step**: `F1(x+h)·F(x) − F1(x)·F(x+h) ≤ (2B/(k+1) − cδ²)·h`. -/
@@ -238,9 +243,9 @@ abbrev lagκ (B m : Nat) : Q := invSucc (384 * (B * B) * ((m + 1) * (m + 1)))
 theorem lag_params (B m : Nat) :
     Q.Le (lagκ B m * mq B * mq B) (invSucc 191 * (invSucc m * invSucc m) + -(mq (B + B) * invSucc (lagK B m))) := by
   have I1 : Q.Eqv (invSucc 383 * (invSucc m * invSucc m))
-      (lagκ B m * mq B * mq B + invSucc 383 * (invSucc m * invSucc m) * lagκ B m) := by qeq
+      (lagκ B m * mq B * mq B + invSucc 383 * (invSucc m * invSucc m) * lagκ B m) := by qeqN
   have I2 : Q.Eqv (invSucc 383 * (invSucc m * invSucc m) + invSucc 383 * (invSucc m * invSucc m) * invSucc (lagK B m))
-      (invSucc 191 * (invSucc m * invSucc m) + -(mq (B + B) * invSucc (lagK B m))) := by qeq
+      (invSucc 191 * (invSucc m * invSucc m) + -(mq (B + B) * invSucc (lagK B m))) := by qeqN
   have n1 : Q.Le 0 (invSucc 383 * (invSucc m * invSucc m) * lagκ B m) :=
     Q.mul_nonneg (Q.mul_nonneg (invSucc_nonneg _) (Q.mul_nonneg (invSucc_nonneg _) (invSucc_nonneg _)))
       (invSucc_nonneg _)

@@ -28,6 +28,14 @@ open Q
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
+
 /-- The Taylor degree used for `log π`. -/
 abbrev famKE (y : Q) : Nat := 2 * R.bound (R.ofQ y) + 30
 
@@ -61,14 +69,14 @@ theorem fam_sq_M (M : Nat) (hM : M ≤ 21999) : R.Le (famSq M) (R.ofQ (mq 149)) 
   have h298 : R.Le (R.ofQ (mq 298) * X) (R.ofQ (mq 44201)) := by
     refine R.le_trans (R.le_of_eqv (RE.eqv [X] (e1 := .mul (.const (mq 298)) (.var 0))
       (e2 := .add (.add (.mul (.var 0) (.var 0)) (.const (mq 22201))) (.neg (.mul (.add (.var 0) (.neg (.const (mq 149))))
-        (.add (.var 0) (.neg (.const (mq 149))))))) fun v => by qrc)) ?_
+        (.add (.var 0) (.neg (.const (mq 149))))))) fun v => by qrcN)) ?_
     refine R.le_trans (R.add_le_add (R.add_le_add (R.le_of_eqv hsq) (R.le_refl _)) (R.neg_le_neg s)) (R.le_of_eqv ?_)
     exact RE.eqv [] (e1 := .add (.add (.const (mq (21999 + 1))) (.const (mq 22201))) (.neg (.const 0))) (e2 := .const (mq 44201))
       fun v => by simp only [RE.ev]; decide
   have h2 := R.mul_le_mul_left' (R.ofQ_le (show Q.Le 0 ⟨1, 298, by decide⟩ by decide)) h298
   refine R.le_trans hmono (R.le_trans (R.le_of_eqv ?_) (R.le_trans h2 (R.le_trans (R.le_of_eqv (R.eqv_symm (ofQ_mul2 _ _)))
     (R.ofQ_le (by decide)))))
-  exact RE.eqv [X] (e1 := .var 0) (e2 := .mul (.const ⟨1, 298, by decide⟩) (.mul (.const (mq 298)) (.var 0))) fun v => by qrc
+  exact RE.eqv [X] (e1 := .var 0) (e2 := .mul (.const ⟨1, 298, by decide⟩) (.mul (.const (mq 298)) (.var 0))) fun v => by qrcN
 
 /-- `W·ℓ ≤ w·X` for `0 ≤ w ≤ W`, `ℓ ≤ 0`, `ℓ ≤ X`. -/
 theorem fam_mono_neg (w W l : Q) (X : R) (hw0 : Q.Le 0 w) (hwW : Q.Le w W) (hl : Q.Le l 0) (hX : R.Le (R.ofQ l) X) :
@@ -92,7 +100,7 @@ theorem fam_ae_le (p : Nat) : Q.Le (famAe (p + 3)) (invSucc 1) := by
 
 theorem fam_ao_le (p : Nat) (hp : 10004 ≤ p) : Q.Le (famAo (p + 3)) ⟨10006, 20010, by decide⟩ := by
   unfold famAo Q.Le; show ((p + 3 - 1 : Nat) : Int) * ((20010 : Nat) : Int) ≤ 10006 * ((2 * (p + 3 - 3 + 1) : Nat) : Int)
-  push_cast; omega
+  omega
 
 abbrev famL1 : Q := ⟨-365023786847473262, 100000000000000000, by decide⟩ + -⟨57721566490153291, 100000000000000000, by decide⟩
 abbrev famL2 : Q := ⟨-50864521488493932, 100000000000000000, by decide⟩ + -⟨57721566490153291, 100000000000000000, by decide⟩

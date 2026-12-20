@@ -33,7 +33,6 @@ open Q
 namespace Cx
 
 set_option Elab.async false
-set_option linter.style.longLine false
 set_option maxRecDepth 20000
 
 theorem qbf344_46 {x : R} (h1 : R.Le (R.ofQ sa344_46) x) (h2 : R.Le x (R.ofQ sb344_46)) {j S : Nat}

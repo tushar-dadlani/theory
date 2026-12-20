@@ -72,7 +72,7 @@ theorem halfsq_eqv (c : Nat) :
   refine RE.eqv [] (e1 := .const (invSucc (2 * ((c + 1) * (c + 1)) - 1)))
     (e2 := .mul (.const (invSucc 1)) (.mul (.const (invSucc c)) (.const (invSucc c)))) fun v => ?_
   simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, invSucc]; push_cast
-  rw [Nat.cast_sub hD]; push_cast; iring
+  rw [Int.natCast_sub hD]; push_cast; iring
 
 /-- The constant of `Cx.xi_G_low`. -/
 abbrev CGX (S c : Nat) : Nat := GamB 0 (S + 1) * GamB 0 (S + 1) * (2 * ((c + 1) * (c + 1))) - 1

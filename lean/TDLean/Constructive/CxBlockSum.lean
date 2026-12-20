@@ -9,6 +9,7 @@
   Nothing here uses `Classical.choice`.
 -/
 import TDLean.Constructive.CxDiagQ
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -114,7 +115,7 @@ theorem blk_bd (yq : Q) {ℓc : R} (hℓc : R.Eqv (R.exp ℓc) (R.ofQ (mq 2) * R
   have hK2 := K2q_sq_int yq (cMol (betaM η N)) (fun a b => θab a b) N N1 h1S hp0 hr0 hK
   have hL0 : R.Le (R.ofQ 0) (R.ofQ r0 + -R.ofQ p0) := R.le_trans (R.le_of_eqv (R.eqv_symm (R.sub_self_eqv (R.ofQ p0))))
     (R.add_le_add (R.ofQ_le hpr) (R.le_refl _))
-  set Mn : Nat → Nat → Nat → Nat → Cx := fun a b a' b' => ofR (wQ η N a b a' b') *
+  iset Mn : Nat → Nat → Nat → Nat → Cx := fun a b a' b' => ofR (wQ η N a b a' b') *
     ((ofR (R.exp (-(R.ofQ (invSucc 1) * ellPP ℓc a b a' b'))) * ofR (R.ofQ (invSucc 1))) * ofR (R.ofQ r0 + -R.ofQ p0)) with hMn
   have hsplit := dsum4_split (fun a b a' b' => intI _ (ppq_uci (cMol (betaM η N) a b) (cMol (betaM η N) a' b') (θab a b)
     (θab a' b') (R.ofQ yq) N1 h1S) hp0 hr0) Mn N

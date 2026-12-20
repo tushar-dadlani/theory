@@ -27,11 +27,11 @@ theorem pw41_sq (w : Nat → Int) (m : Nat) : pw41 w ((m + 1) ^ 2) = w (m + 1) :
     have : (m + 1) * 1 ≤ (m + 1) * (m + 1) := Nat.mul_le_mul_left _ (by omega)
     rw [Nat.pow_two]; omega
   rw [cs41_congr (g := fun i => if i = m then w (i + 1) else 0) fun i _ => by
-    beta_reduce
+    try dsimp only
     by_cases h : i = m
     · rw [if_pos h, if_pos (by rw [h])]
     · rw [if_neg h, if_neg (fun h' => h (by
-        have := Nat.pow_left_injective (n := 2) (by decide) h'
+        have := (Nat.pow_left_inj (n := 2) (by decide)).mp h'
         omega))]]
   exact cs41_pick (fun i => w (i + 1)) hm
 
@@ -52,7 +52,7 @@ theorem zbx41_split3 (f : Int → Int) (n : Nat) :
     rw [Int.zero_add]; congr 1; omega
   have e3 : chIsum (fun i => f ((((n + (1 + i) : Nat) : Int)) - n)) n = chIsum (fun i => f ((i : Int) + 1)) n :=
     cs41_congr fun i _ => by congr 1; omega
-  rw [e1, e2, e3]; ring
+  rw [e1, e2, e3]; iring
 
 theorem eS41_split (s : Nat) (hs : s < 164) (n : Nat) :
     eS41 s n = (if s = 0 ∧ n = 0 then 1 else 0) + pw41 (wcl41 163 s) n + pw41 (wcl41 163 (cng41 163 s)) n := by
@@ -66,25 +66,25 @@ theorem eS41_split (s : Nat) (hs : s < 164) (n : Nat) :
   · refine cs41_congr fun i _ => ?_
     unfold wcl41
     by_cases h1 : (i + 1) ^ 2 = n
-    · have h1' : ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; ring
+    · have h1' : ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; iring
       rw [if_pos h1]
       by_cases h2 : (i + 1) % (163 + 1) = s
       · rw [if_pos h2, if_pos ⟨h1', by unfold md164; omega⟩]
       · rw [if_neg h2, if_neg (fun h' => h2 (by have := h'.2; unfold md164 at this; omega))]
     · have h1' : ¬ ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) := fun h' => h1 (by
-        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; ring
+        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; iring
         omega)
       rw [if_neg h1, if_neg (fun h' => h1' h'.1)]
   · refine cs41_congr fun i _ => ?_
     unfold wcl41
     by_cases h1 : (i + 1) ^ 2 = n
-    · have h1' : -((i : Int) + 1) * -((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; ring
+    · have h1' : -((i : Int) + 1) * -((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; iring
       rw [if_pos h1]
       by_cases h2 : (i + 1) % (163 + 1) = cng41 163 s
       · rw [if_pos h2, if_pos ⟨h1', by unfold md164; unfold cng41 at h2; omega⟩]
       · rw [if_neg h2, if_neg (fun h' => h2 (by have := h'.2; unfold md164 at this; unfold cng41; omega))]
     · have h1' : ¬ -((i : Int) + 1) * -((i : Int) + 1) = (n : Int) := fun h' => h1 (by
-        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; ring
+        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; iring
         omega)
       rw [if_neg h1, if_neg (fun h' => h1' h'.1)]
 
@@ -104,28 +104,28 @@ theorem oS41_split (r : Nat) (hr : r < 164) (n : Nat) :
   · refine cs41_congr fun i _ => ?_
     unfold wm41 wcl41
     by_cases h1 : (i + 1) ^ 2 = n
-    · have h1' : ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; ring
+    · have h1' : ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; iring
       rw [if_pos h1]
       by_cases h2 : (i + 1) % (163 + 1) = r
-      · rw [if_pos h2, if_pos ⟨h1', by unfold md164; omega⟩]; push_cast; ring
+      · rw [if_pos h2, if_pos ⟨h1', by unfold md164; omega⟩]; push_cast; iring
       · rw [if_neg h2, if_neg (fun h' => h2 (by have := h'.2; unfold md164 at this; omega)), Int.zero_mul]
     · have h1' : ¬ ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) := fun h' => h1 (by
-        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; ring
+        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; iring
         omega)
       rw [if_neg h1, if_neg (fun h' => h1' h'.1)]
   · refine cs41_congr fun i _ => ?_
     unfold wm41 wcl41
     by_cases h1 : (i + 1) ^ 2 = n
-    · have h1' : -((i : Int) + 1) * -((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; ring
+    · have h1' : -((i : Int) + 1) * -((i : Int) + 1) = (n : Int) := by rw [← h1]; push_cast; iring
       rw [if_pos h1]
       by_cases h2 : (i + 1) % (163 + 1) = cng41 163 r
-      · rw [if_pos h2, if_pos ⟨h1', by unfold md164; unfold cng41 at h2; omega⟩]; push_cast; ring
+      · rw [if_pos h2, if_pos ⟨h1', by unfold md164; unfold cng41 at h2; omega⟩]; push_cast; iring
       · rw [if_neg h2, if_neg (fun h' => h2 (by have := h'.2; unfold md164 at this; unfold cng41; omega))]
-        ring
+        iring
     · have h1' : ¬ -((i : Int) + 1) * -((i : Int) + 1) = (n : Int) := fun h' => h1 (by
-        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; ring
+        have : (((i + 1) ^ 2 : Nat) : Int) = (n : Int) := by push_cast; rw [← h']; iring
         omega)
-      rw [if_neg h1, if_neg (fun h' => h1' h'.1)]; ring
+      rw [if_neg h1, if_neg (fun h' => h1' h'.1)]; iring
 
 /-! ## Bounds -/
 

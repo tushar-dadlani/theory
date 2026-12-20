@@ -86,7 +86,7 @@ theorem gb_arith {L P a b c : R}
           (.neg (.const (mq 1)))) (.neg (.const (rhoBd 46))))))
       fun _ => by
         simp only [RE.ev]; unfold Q.Eqv qGB rhoBd; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-          invSucc]; push_cast; iring
+          invSucc]; iring
   · exact RE.eqv [a, b, c]
       (e1 := .add (.add (.var 0) (.var 0)) (.add (.add (.var 1) (.var 2)) (.add (.var 1) (.var 2))))
       (e2 := .add (.add (.var 0) (.add (.var 1) (.var 2))) (.add (.var 0) (.add (.var 1) (.var 2)))) fun _ => by qringc
@@ -257,7 +257,7 @@ theorem xi_sharpD {σ0 : Q} (hD : ZeroFreeHalfPlaneUD (R.ofQ σ0)) {m0 j m : Nat
   exact RE.eqv [nP, Ex, nG, Zn]
     (e1 := .mul (.const (mq (1 * (3999 + 1) * M))) (.mul (.mul (.var 0) (.mul (.var 1) (.var 2))) (.var 3)))
     (e2 := .mul (.const (mq (4000 * M))) (.mul (.var 1) (.mul (.mul (.var 0) (.var 2)) (.var 3)))) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; iring
 
 /-- The sharp constant under RH (computable relative to RH). -/
 def xiShRH (hRH : RiemannHypothesis) (m0 j m n T : Nat) : Nat :=

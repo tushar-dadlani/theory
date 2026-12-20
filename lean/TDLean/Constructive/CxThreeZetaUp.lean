@@ -25,6 +25,15 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrpN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
+    show (4 : Q).num = 4 from rfl, show (4 : Q).den = 1 from rfl]; try iring))
+
+
 /-! ## The Taylor error is at most `1` -/
 
 theorem cR_le_q (m BF N : Nat) (h : 256 * BF * (m + 1) + 1 ≤ 2 ^ N) : Q.Le (cR m BF N) (invSucc 3) := by
@@ -33,8 +42,10 @@ theorem cR_le_q (m BF N : Nat) (h : 256 * BF * (m + 1) + 1 ≤ 2 ^ N) : Q.Le (cR
   unfold mq ofInt invSucc; simp only
   have h' : ((1 : Nat) + 1) ^ N = 2 ^ N := rfl
   rw [h']
-  have hc := Int.ofNat_le.mpr h
-  push_cast at hc ⊢; iring_nf at hc ⊢; omega
+  show ((BF * (1 * (2 * (2 * m + 1 + 1))) * (16 * 1) * (3 + 1) : Nat) : Int) ≤ ((1 * (1 * (2 ^ N * 1) * 1) : Nat) : Int)
+  refine Int.ofNat_le.mpr ?_
+  have e : BF * (1 * (2 * (2 * m + 1 + 1))) * (16 * 1) * (3 + 1) = 256 * BF * (m + 1) := by iring
+  rw [e]; generalize 256 * BF * (m + 1) = X at *; generalize 2 ^ N = Y at *; omega
 
 namespace ChainHyp
 
@@ -54,7 +65,7 @@ end ChainHyp
 theorem q_xi (m i : Nat) :
     Q.Eqv (2 + -(mq i * thS (8 * m + 7))) (2 + -(mq i * (mq 2 * invSucc (256 * (2 * m + 1) + 255)))) := by
   unfold Q.Eqv thS mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
-    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring
 
 theorem xi_le_two (m i : Nat) : Q.Le (2 + -(mq i * (mq 2 * invSucc (256 * (2 * m + 1) + 255)))) 2 :=
   Q.sub_le_nn (Q.mul_nonneg (ofInt_nonneg _) (Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)))
@@ -135,7 +146,7 @@ theorem end_ratio {σL y0 : Q} {j Sy : Nat} (hj : Q.Le (invSucc j) σL) (h0 : Q.
     (R.le_trans (R.le_of_eqv (RE.eqv [P] (e1 := .mul (.const 2) (.add (.var 0) (.mul (.const (mq 9)) (.var 0))))
       (e2 := .mul (.const (mq 20)) (.var 0)) fun v => by qrp)) (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) hcl)
         (R.le_of_eqv (RE.eqv [X] (e1 := .mul (.const (mq 20)) (.mul (.const (mq 72)) (.var 0)))
-          (e2 := .mul (.const (mq 1440)) (.var 0)) fun v => by qrp))))
+          (e2 := .mul (.const (mq 1440)) (.var 0)) fun v => by qrpN))))
 
 /-! ## The parameters -/
 
@@ -182,10 +193,10 @@ theorem a0_le {β : Nat} {ε : Q} (hε1 : Q.Le ε 1) (hβ : 4 ≤ β) :
     (R.le_trans (R.le_of_eqv (R.eqv_symm (ofQ_add' _ _))) (R.ofQ_le (by unfold Q.Le mq ofInt; decide)))
 
 theorem q_R1_3 (m : Nat) : Q.Le (mq 2 * invSucc (256 * (2 * m + 1) + 255)) (invSucc 3) := by
-  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; omega
+  unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; omega
 
 theorem q_th4 (m : Nat) : Q.Le (thS (8 * m + 7)) (mq 4 * invSucc (256 * (2 * m + 1) + 255)) := by
-  unfold Q.Le thS mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast; iring_nf; omega
+  unfold Q.Le thS mq ofInt invSucc; simp only [mul_num, mul_den]; iring_nf; omega
 
 theorem q_x0 (R1 y : Q) (J' : Nat) (h : J' = 0) : Eqv (ctr (2 + -(mq J' * R1)) y) (ctr 2 y) := by
   subst h; exact ChainHyp.ctr_eqv y (by unfold Q.Eqv mq ofInt; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,

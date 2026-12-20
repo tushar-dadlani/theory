@@ -10,11 +10,11 @@ import TDLean.Constructive.CxPhiFk
 
 Whitespace-lax so the guards do not depend on line wrapping. -/
 
-/-- info: 'TDLean.Constructive.Cx.fkDen' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkDen' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkDen
 
-/-- info: 'TDLean.Constructive.Cx.fk_den' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fk_den' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_den
 
@@ -22,11 +22,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_denR
 
-/-- info: 'TDLean.Constructive.Cx.fkDX' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkDX' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkDX
 
-/-- info: 'TDLean.Constructive.Cx.fkDY' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkDY' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkDY
 
@@ -42,7 +42,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_hw0
 
-/-- info: 'TDLean.Constructive.Cx.fkH' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkH' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkH
 
@@ -58,7 +58,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_half2
 
-/-- info: 'TDLean.Constructive.Cx.fkXs' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkXs' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkXs
 
@@ -66,11 +66,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_xs
 
-/-- info: 'TDLean.Constructive.Cx.fkWh0' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkWh0' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkWh0
 
-/-- info: 'TDLean.Constructive.Cx.fkYs' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkYs' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkYs
 
@@ -78,7 +78,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_ys
 
-/-- info: 'TDLean.Constructive.Cx.fkIs' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkIs' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkIs
 
@@ -86,11 +86,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_is
 
-/-- info: 'TDLean.Constructive.Cx.fkWt' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkWt' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkWt
 
-/-- info: 'TDLean.Constructive.Cx.fkWs' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkWs' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkWs
 
@@ -102,7 +102,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_ws
 
-/-- info: 'TDLean.Constructive.Cx.fkPole' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkPole' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkPole
 
@@ -110,7 +110,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_pole
 
-/-- info: 'TDLean.Constructive.Cx.fkOf' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkOf' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkOf
 
@@ -126,7 +126,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_upM
 
-/-- info: 'TDLean.Constructive.Cx.fkV' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkV' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkV
 
@@ -146,11 +146,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_t0
 
-/-- info: 'TDLean.Constructive.Cx.fkCq' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkCq' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkCq
 
-/-- info: 'TDLean.Constructive.Cx.fkSq' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkSq' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkSq
 
@@ -182,11 +182,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_pyLin_resp
 
-/-- info: 'TDLean.Constructive.Cx.fkSlope' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkSlope' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkSlope
 
-/-- info: 'TDLean.Constructive.Cx.fkLBc' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkLBc' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkLBc
 
@@ -222,7 +222,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.FkPar
 
-/-- info: 'TDLean.Constructive.Cx.fkParOK' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkParOK' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkParOK
 
@@ -230,51 +230,51 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.FkBlk
 
-/-- info: 'TDLean.Constructive.Cx.fkZp' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkZp' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkZp
 
-/-- info: 'TDLean.Constructive.Cx.fkDl' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkDl' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkDl
 
-/-- info: 'TDLean.Constructive.Cx.fkC' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkC' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkC
 
-/-- info: 'TDLean.Constructive.Cx.fkS' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkS' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkS
 
-/-- info: 'TDLean.Constructive.Cx.fkVv' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkVv' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkVv
 
-/-- info: 'TDLean.Constructive.Cx.fkAc' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkAc' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkAc
 
-/-- info: 'TDLean.Constructive.Cx.fkBc' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkBc' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkBc
 
-/-- info: 'TDLean.Constructive.Cx.fkWZ' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkWZ' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkWZ
 
-/-- info: 'TDLean.Constructive.Cx.fkFL' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkFL' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkFL
 
-/-- info: 'TDLean.Constructive.Cx.fkLBI' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkLBI' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkLBI
 
-/-- info: 'TDLean.Constructive.Cx.fkPrOK' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkPrOK' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkPrOK
 
-/-- info: 'TDLean.Constructive.Cx.fkChkI' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkChkI' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkChkI
 
@@ -298,7 +298,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_int
 
-/-- info: 'TDLean.Constructive.Cx.fkB2OK' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkB2OK' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkB2OK
 
@@ -314,7 +314,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkLast
 
-/-- info: 'TDLean.Constructive.Cx.fkChkL' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkChkL' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkChkL
 
@@ -330,7 +330,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_chkL
 
-/-- info: 'TDLean.Constructive.Cx.fkChunks' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkChunks' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkChunks
 
@@ -358,7 +358,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fk_covB
 
-/-- info: 'TDLean.Constructive.Cx.fkDe' depends on axioms: [propext] -/
+/-- info: 'TDLean.Constructive.Cx.fkDe' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Constructive.Cx.fkDe
 

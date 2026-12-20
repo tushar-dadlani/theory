@@ -151,7 +151,7 @@ theorem poly_line2 {p : List Cx} {n m K nθ mq_ k N B S N2 : Nat} (hlen : p.leng
     · exact hmF z (hL'd ▸ List.mem_filter.mpr ⟨hz, by simp [hb]⟩)
     · exact dsq_of_far (invSucc_nonneg kd) (hnd z (hLd ▸ List.mem_filter.mpr ⟨hz, hb⟩)) (hmG_mono hmw)
   refine ⟨?_, ?_, hex⟩
-  swap
+  rotate_left
   ·
     have hβ : ∀ b, b ∈ invL k L' hk' → R.Le (norm b) (R.ofQ (mq (2 * (k + 1)))) :=
       invL_forall (P := fun b => R.Le (norm b) (R.ofQ (mq (2 * (k + 1))))) L' hk' (fun a ha ap =>

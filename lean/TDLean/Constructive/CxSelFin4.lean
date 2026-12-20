@@ -52,13 +52,13 @@ theorem sel_interp_nat {A r s m k T : Nat} (hs1 : 1 ≤ s) (hsr : s ≤ 2 * (A *
     (hk : k = 120 * s + m) (hT : T + 1 < 2 ^ (k + 1)) : (T + 1) * k ≤ 54 * 2 ^ 120 * A * (9 * r * 2 ^ (120 * s)) := by
   have hpw : ∀ x y : Nat, x ≤ y → 2 ^ x ≤ 2 ^ y := fun x y h => Nat.pow_le_pow_right (by decide) h
   have hT' : T + 1 ≤ 2 ^ (120 * s) * 2 ^ 120 := by
-    rw [← pow_add]; exact Nat.le_trans (Nat.le_of_lt hT) (hpw _ _ (by omega))
+    rw [← Nat.pow_add]; exact Nat.le_trans (Nat.le_of_lt hT) (hpw _ _ (by omega))
   have hk2 : k ≤ 480 * (A * r) := by omega
   calc (T + 1) * k ≤ (2 ^ (120 * s) * 2 ^ 120) * (480 * (A * r)) := Nat.mul_le_mul hT' hk2
-    _ = 480 * 2 ^ 120 * A * (r * 2 ^ (120 * s)) := by ring
+    _ = 480 * 2 ^ 120 * A * (r * 2 ^ (120 * s)) := by iring
     _ ≤ 486 * 2 ^ 120 * A * (r * 2 ^ (120 * s)) := by
         refine Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide)))
-    _ = 54 * 2 ^ 120 * A * (9 * r * 2 ^ (120 * s)) := by ring
+    _ = 54 * 2 ^ 120 * A * (9 * r * 2 ^ (120 * s)) := by iring
 
 /-- **Selberg's positive proportion at every height** (W715). For `k ≥ 120·2^{52}G²c_S` and
 `2^k ≤ T + 1 < 2^{k+1}` there is a δ-separated list of `ℓ` zeros of `ζ(½+it)`, `0 ≤ t ≤ T`, with
@@ -80,7 +80,7 @@ theorem selberg_interp {k T : Nat} (hk : 120 * (2 ^ 52 * (selG * selG * cSN)) �
   clear hsel hp
   obtain ⟨Kc, hKc⟩ : ∃ Kc, Kc = 2 ^ 59 * (selG * selG * cSN) := ⟨_, rfl⟩
   rw [← hKc] at hl3 ⊢
-  have hI : 40 * schI s r = 120 * s := by unfold schI schS; ring
+  have hI : 40 * schI s r = 120 * s := by unfold schI schS; iring
   rw [hI] at hl3
   have hTT : schT s r ≤ T := by
     have h1 : 2 ^ (120 * s) ≤ 2 ^ k := Nat.pow_le_pow_right (by decide) (by omega)
@@ -92,7 +92,7 @@ theorem selberg_interp {k T : Nat} (hk : 120 * (2 ^ 52 * (selG * selG * cSN)) �
   · refine Nat.le_trans (sel_interp_nat hs1 hsr hm hkd hT2) ?_
     calc 54 * 2 ^ 120 * A * (9 * r * 2 ^ (120 * s)) ≤ 54 * 2 ^ 120 * A * (Kc * l.length) :=
           Nat.mul_le_mul_left _ hl3
-      _ = 54 * 2 ^ 120 * A * Kc * l.length := by ring
+      _ = 54 * 2 ^ 120 * A * Kc * l.length := by iring
 
 /-- **Selberg's theorem `N₀(T) ≥ c·T log T`**, constructively: there are explicit `K` and `k₀` such that for every
 height `T` with `2^k ≤ T + 1 < 2^{k+1}`, `k ≥ k₀`, at least `(T+1)·k / K` zeros of `ζ(½+it)` with `0 ≤ t ≤ T` are

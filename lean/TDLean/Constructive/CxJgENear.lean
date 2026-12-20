@@ -26,6 +26,13 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "joqrN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
+    invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; (try iring)))
+
+
 /-! ## Quadratic forms at `t = 0` -/
 
 /-- `Σ_{s = 0} c·P_i P_j` (the value of a form at `t = 0`). -/
@@ -148,7 +155,7 @@ theorem jz_core (P0 x P2 P3 Z t : R) (hx : R.Le (R.ofQ 0) x)
     (e2 := .add (.add (.add (.mul (.var 0) (.var 1)) (.mul (.mul (.const (mq 2)) (.mul (.var 1) (.var 1))) (.var 5)))
       (.mul (.add (.mul (.const (mq 5)) (.mul (.var 1) (.var 2))) (.neg (.mul (.var 0) (.var 3))))
         (.mul (.mul (.var 5) (.var 5)) (.const (invSucc 1)))))
-      (.mul (.const (invSucc 23)) (.mul (.mul (.var 5) (.var 5)) (.var 5)))) fun v => by joqr
+      (.mul (.const (invSucc 23)) (.mul (.mul (.var 5) (.var 5)) (.var 5)))) fun v => by joqrN
 
 theorem jz_IF0 : R.Eqv (R.ofQ (jeIF 0)) (R.ofQ 1) := R.ofQ_eqv (by decide +kernel)
 theorem jz_IF1 : R.Eqv (R.ofQ (jeIF 1)) (R.ofQ 1) := R.ofQ_eqv (by decide +kernel)

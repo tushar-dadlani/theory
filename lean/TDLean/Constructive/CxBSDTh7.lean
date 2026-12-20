@@ -186,7 +186,7 @@ theorem psi_odd_term (t : R) (c : Nat) (k : Nat) :
   · refine eqv_trans (mul_respects (eqv_refl _) (show Eqv (ofR (R.ofQ (mq ((1 + 1) * k + 0 + 1))))
       (ofZ (((1 + 1) * k + 0 + 1 : Nat) : Int)) from eqv_refl _)) (eqv_trans (eqv_symm (ofZ_mul _ _)) ?_)
     show Eqv (ofZ (chi4v (((1 + 1) * k + 0 + 1) % (3 + 1)) * (((1 + 1) * k + 0 + 1 : Nat) : Int))) _
-    rw [chi4_odd]; push_cast; rw [show 2 * (k : Int) + 0 + 1 = 2 * (k : Int) + 1 by iring]; exact eqv_refl _
+    rw [chi4_odd]; push_cast; exact eqv_refl _
   · exact eqv_trans (qt_scale t c _) (eqv_symm (gq_pts _ (c + 1) _ (by push_cast; iring)))
 
 theorem psi_even_term (x : R) (k : Nat) :

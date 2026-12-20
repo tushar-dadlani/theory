@@ -29,7 +29,7 @@ theorem uci_bounded {f : R → Cx} {M : Nat} {ω : Nat → Nat} (hf : UCI f M ω
   -- the points `t_j = (j/K)x`
   have hr1 : ∀ j, j ≤ K → Q.Le (mq j * invSucc (K - 1)) 1 := fun j hj => by
     unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-    push_cast [Nat.cast_sub hK]; omega
+    push_cast [Int.natCast_sub hK]; omega
   have hr0 : ∀ j, Q.Le 0 (mq j * invSucc (K - 1)) := fun j => Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)
   have ht : ∀ j, j ≤ K → R.Le (R.abs (R.ofQ (mq j * invSucc (K - 1)) * x)) (R.ofQ (mq M)) := fun j hj =>
     R.le_trans (R.le_of_eqv (R.abs_mul_eqv _ _)) (R.le_trans (R.mul_le_mul_nonneg (R.le_trans (R.le_of_eqv (R.abs_of_nonneg
@@ -41,14 +41,14 @@ theorem uci_bounded {f : R → Cx} {M : Nat} {ω : Nat → Nat} (hf : UCI f M ω
       (e1 := .add (.mul (.const (mq (j + 1) * invSucc (K - 1))) (.var 0)) (.neg (.mul (.const (mq j * invSucc (K - 1))) (.var 0))))
       (e2 := .mul (.const (invSucc (K - 1))) (.var 0)) fun _ => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den, neg_num, neg_den]
-        push_cast; ring)) (R.abs_mul_eqv _ _))) ?_
+        push_cast; iring)) (R.abs_mul_eqv _ _))) ?_
     refine R.le_trans (R.mul_le_mul_nonneg (R.le_of_eqv (R.abs_of_nonneg (R.ofQ_le (invSucc_nonneg _)))) hx0)
       (R.le_trans (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg _)) hx) (R.le_of_eqv_of_le (ofQ_mulE _ _) (R.ofQ_le ?_)))
     unfold Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]
-    push_cast [Nat.cast_sub hK]
-    have hKi : (K : Int) = (M : Int) * ((ω 0 : Int) + 1) + ((ω 0 : Int) + 1) := by rw [← hKd]; push_cast; ring
+    push_cast [Int.natCast_sub hK]
+    have hKi : (K : Int) = (M : Int) * ((ω 0 : Int) + 1) + ((ω 0 : Int) + 1) := by rw [← hKd]; push_cast; iring
     have h0 : (0 : Int) ≤ (M : Int) * ((ω 0 : Int) + 1) := Int.mul_nonneg (Int.ofNat_nonneg _) (by omega)
-    have e1 : (1 : Int) * (M : Int) * ((ω 0 : Int) + 1) = (M : Int) * ((ω 0 : Int) + 1) := by ring
+    have e1 : (1 : Int) * (M : Int) * ((ω 0 : Int) + 1) = (M : Int) * ((ω 0 : Int) + 1) := by iring
     omega
   -- induction along the points
   have hind : ∀ j, j ≤ K → R.Le (norm (f (R.ofQ (mq j * invSucc (K - 1)) * x))) (norm (f (R.ofQ 0)) + R.ofQ (mq j)) := by
@@ -58,11 +58,11 @@ theorem uci_bounded {f : R → Cx} {M : Nat} {ω : Nat → Nat} (hf : UCI f M ω
       intro _
       have e0 : R.Eqv (R.ofQ (mq 0 * invSucc (K - 1)) * x) (R.ofQ 0) := RE.eqv [x] (e1 := .mul (.const (mq 0 * invSucc (K - 1))) (.var 0))
         (e2 := .const 0) fun _ => by simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den,
-          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; ring
+          show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; push_cast; iring
       have hz : R.Le (R.abs (R.ofQ 0)) (R.ofQ (mq M)) := R.le_trans (R.le_of_eqv R.abs_zero_eqv) (mq_nn M)
       refine R.le_of_eqv_of_le (norm_respects (uci_eqv hf (ht 0 (Nat.zero_le _)) hz e0)) (R.le_of_eqv ?_)
       exact RE.eqv [norm (f (R.ofQ 0))] (e1 := .var 0) (e2 := .add (.var 0) (.const (mq 0))) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; ring
+        simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [add_num, add_den]; push_cast; iring
     | succ j ih =>
       intro hj
       have h1 := ih (by omega)
@@ -76,16 +76,16 @@ theorem uci_bounded {f : R → Cx} {M : Nat} {ω : Nat → Nat} (hf : UCI f M ω
         (norm_add_le _ _)) (R.le_trans (R.add_le_add h1 hd) (R.le_of_eqv ?_))
       exact RE.eqv [norm (f (R.ofQ 0))] (e1 := .add (.add (.var 0) (.const (mq j))) (.const (invSucc 0)))
         (e2 := .add (.var 0) (.const (mq (j + 1)))) fun _ => by
-          simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den]; push_cast; ring
+          simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den]; push_cast; iring
   have hKx : R.Eqv (R.ofQ (mq K * invSucc (K - 1)) * x) x := RE.eqv [x] (e1 := .mul (.const (mq K * invSucc (K - 1))) (.var 0))
     (e2 := .var 0) fun _ => by
-      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast [Nat.cast_sub hK]; ring
+      simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast [Int.natCast_sub hK]; iring
   refine R.le_of_eqv_of_le (norm_respects (uci_eqv hf hx (ht K (Nat.le_refl K)) (R.eqv_symm hKx)))
     (R.le_trans (hind K (Nat.le_refl K)) (R.le_trans (R.add_le_add (R.le_trans (R.le_abs_self' _) (R.abs_le_bound _)) (R.le_refl _))
       (R.le_of_eqv ?_)))
   rw [← hKd]
   exact RE.eqv [] (e1 := .add (.const (mq (R.bound (norm (f (R.ofQ 0)))))) (.const (mq ((M + 1) * (ω 0 + 1)))))
-    (e2 := .const (mq (uB f M ω))) fun _ => by simp only [RE.ev]; unfold Q.Eqv uB mq ofInt; simp only [add_num, add_den]; push_cast; ring
+    (e2 := .const (mq (uB f M ω))) fun _ => by simp only [RE.ev]; unfold Q.Eqv uB mq ofInt; simp only [add_num, add_den]; push_cast; iring
 
 /-- **Products of uniformly continuous functions** (no separate bounds needed). -/
 theorem uci_mulB {f g : R → Cx} {M : Nat} {ω1 ω2 : Nat → Nat} (hf : UCI f M ω1) (hg : UCI g M ω2) :

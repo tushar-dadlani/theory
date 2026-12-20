@@ -29,7 +29,6 @@ namespace TDLean.Constructive
 open Q
 
 set_option linter.unusedSimpArgs false
-set_option linter.style.longLine false
 
 namespace Cx
 
@@ -269,7 +268,7 @@ theorem wc_arith_bd {θ : Q} (hz : ZeroFreeHalfPlaneU (R.ofQ θ)) {M : Nat}
   · rw [← hBt]
     exact RE.eqv [R.exp (R.ofQ (a + a + -invSucc 1) * u)] (e1 := .mul (.mul (.const (mq (40 * L * S0.adm.CH))) (.var 0)) (.const (mq 12)))
       (e2 := .mul (.const (mq (480 * L * S0.adm.CH))) (.var 0)) fun v => by
-        simp only [RE.ev]; generalize S0.adm.CH = C0; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; push_cast; iring
+        simp only [RE.ev]; generalize S0.adm.CH = C0; unfold Q.Eqv mq ofInt; simp only [mul_num, mul_den]; iring
   -- precision `n`
   have hk1 := gkW_pos (qAdm u) n
   obtain ⟨Z⟩ := hZ ((gkW (qAdm u)) n) hk1

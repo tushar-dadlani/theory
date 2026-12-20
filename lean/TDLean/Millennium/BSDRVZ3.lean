@@ -40,9 +40,7 @@ namespace TDLean.Millennium.BSD.RVZ
 
 open TDLean.Constructive TDLean.Constructive.Cx Q
 
-set_option linter.style.longLine false
 set_option linter.unusedSimpArgs false
-set_option linter.style.show false
 
 /-! ## 1. The rows `[j + b, j + 1 − b]`, `b = a/(d+1)` -/
 
@@ -103,17 +101,17 @@ theorem rv_width (a d j : Nat) (had : 2 * a ≤ d + 1) : Q.Eqv (Q.abs (rvxR a d 
   have e : (rvxR a d j - rvxL a d j).num = (((d + 1 - 2 * a) * (d + 1) : Nat) : Int) := by
     show ((j * (d + 1) + (d + 1 - a) : Nat) : Int) * ((d + 1 : Nat) : Int) + -((j * (d + 1) + a : Nat) : Int) * ((d + 1 : Nat) : Int) = _
     have h1 : a ≤ d + 1 := by omega
-    push_cast [Nat.cast_sub h1, Nat.cast_sub had]; ring
+    simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one, Int.ofNat_sub h1, Int.ofNat_sub had]; iring
   unfold Q.Eqv
   rw [Q.abs_num, e, Q.abs_den]
   show (((d + 1 - 2 * a) * (d + 1) : Nat) : Int) * ((d + 1 : Nat) : Int) = ((d + 1 - 2 * a : Nat) : Int) * (((d + 1) * (d + 1) : Nat) : Int)
-  push_cast; ring
+  simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one, Int.ofNat_sub had]; iring
 
 theorem rv_w_le_one (a d : Nat) : Q.Le (rvw a d) 1 := by
   unfold Q.Le rvw
   show ((d + 1 - 2 * a : Nat) : Int) * ((1 : Nat) : Int) ≤ (1 : Int) * ((d + 1 : Nat) : Int)
   have : (((d + 1 - 2 * a) * 1 : Nat) : Int) ≤ ((1 * (d + 1) : Nat) : Int) := Int.ofNat_le.2 (by omega)
-  rw [Nat.cast_mul, Nat.cast_mul] at this; exact this
+  rw [Int.natCast_mul, Int.natCast_mul] at this; exact this
 
 theorem rv_w_nn (a d : Nat) : Q.Le 0 (rvw a d) := by
   unfold Q.Le; show (0 : Int) * _ ≤ _; rw [Int.zero_mul]; exact Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
@@ -127,7 +125,7 @@ theorem rv_j1_le_xL {a d : Nat} (ha : 1 ≤ a) (j : Nat) : Q.Le (mq (j + 1)) (mq
   have h3 : ((j + 1) * (1 * (d + 1)) : Nat) ≤ (d + 1) * (j * (d + 1) + a) * 1 := by
     rw [Nat.one_mul, Nat.mul_one, Nat.mul_comm (d + 1)]; exact h2
   have h4 := Int.ofNat_le.2 h3
-  rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_mul] at h4; exact h4
+  rw [Int.natCast_mul, Int.natCast_mul, Int.natCast_mul] at h4; exact h4
 
 /-! ## 2. Rows of `g`: monotonicity and the integral bounds -/
 

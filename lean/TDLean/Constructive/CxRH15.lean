@@ -27,6 +27,13 @@ namespace Cx
 
 macro "qrz" : tactic => `(tactic| (qrc; try simp))
 
+/-- `qrz` without `push_cast` (core `push_cast` loops on the large constants here). -/
+local macro "qrzN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; (try iring); try simp))
+
 /-- `xi_box` with the lower edge moved to `Im w ≥ −1/(N+1)` (the same proof). -/
 theorem xi_box' {w : Cx} (h1 : R.Le (R.ofQ 0) w.re) (h2 : R.Le w.re (R.ofQ (invSucc 1)))
     (h3 : R.Le (R.ofQ (-invSucc rdN)) w.im) (h4 : R.Le w.im (R.ofQ (mq 15 * invSucc 1))) :
@@ -91,7 +98,7 @@ theorem line_loc {t : R} (h : R.Le (norm (wLine t + -wZc)) (R.ofQ rH)) :
   have E : R.Eqv (t + -R.ofQ (mq 2 * (bC1 + uzC1.2))) (R.ofQ (mq 2) * (wLine t + -wZc).im) :=
     RE.eqv [t] (e1 := .add (.var 0) (.neg (.const (mq 2 * (bC1 + uzC1.2)))))
       (e2 := .mul (.const (mq 2)) (.add (.mul (.const (invSucc 1)) (.var 0)) (.neg (.add (.const bC1) (.const uzC1.2)))))
-      fun v => by qrz
+      fun v => by qrzN
   refine R.le_trans (R.le_of_eqv (R.eqv_trans (R.abs_respects E) (R.eqv_trans (R.abs_mul_eqv _ _)
     (R.mul_respects (R.abs_of_nonneg (R.ofQ_le (by decide))) (R.eqv_refl _))))) (R.le_trans
       (R.mul_le_mul_ofQ (by decide) hi) (R.le_of_eqv (RE.eqv [] (e1 := .mul (.const (mq 2)) (.const rH))
@@ -112,9 +119,9 @@ theorem rho15_simple : R.Le (R.ofQ (invSucc 95999)) (norm (Xid rho15)) := by
   have hB : Ball (8 + 1) rho15 := ball_of_near H1.zC_ball (R.le_trans rho15_hole (R.ofQ_le (by decide)))
   have h := inj_simple H1.inj (r1 := rH) rho15_hole rho15_zero hB (j := 199) (by decide)
   refine R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .const (invSucc 95999))
-    (e2 := .mul (.const (invSucc 47999)) (.const (invSucc 1))) fun v => by qrz)) (R.le_trans
+    (e2 := .mul (.const (invSucc 47999)) (.const (invSucc 1))) fun v => by qrzN)) (R.le_trans
       (R.mul_le_mul_ofQ (by decide) h) (R.le_of_eqv (RE.eqv [norm (Xid rho15)]
-        (e1 := .mul (.const (invSucc 47999)) (.mul (.const (mq 48000)) (.var 0))) (e2 := .var 0) fun v => by qrz)))
+        (e1 := .mul (.const (invSucc 47999)) (.mul (.const (mq 48000)) (.var 0))) (e2 := .var 0) fun v => by qrzN)))
 
 /-! ## RH up to height 15 -/
 

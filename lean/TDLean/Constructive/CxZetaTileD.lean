@@ -41,7 +41,6 @@ open Q
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedVariables false
-set_option linter.style.longLine false
 
 namespace Cx
 

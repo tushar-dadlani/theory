@@ -28,6 +28,14 @@ open Q
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
+
 /-- `2·(19/50) ≤ log 3`. -/
 theorem hb3_1950 : R.Le (R.ofQ (w1950a + w1950a)) (R.lnat 2) := wp_hb3B (KE := 30) (by decide +kernel)
 
@@ -67,7 +75,7 @@ theorem semi_pos_1950 (f : PWL w1950a) (hpos : ∀ q, q ∈ f.spec.L → Q.Le 0 
   refine R.le_trans (R.le_of_eqv ?_) (R.le_trans h2 (R.le_of_eqv ?_))
   · exact RE.eqv [g] (e1 := .mul (.const ⟨1, 20000, by decide⟩) (.var 0))
       (e2 := .mul (.const (invSucc 1)) (.mul (.const ⟨1, 20000, by decide⟩) (.mul (.const (qr 2 0)) (.var 0))))
-      fun v => by qrc
+      fun v => by qrcN
   · exact RE.eqv [S] (e1 := .mul (.const (invSucc 1)) (.mul (.const (qr 2 0)) (.var 0))) (e2 := .var 0) fun v => by qrc
 
 /-- **On `PWL(19/50)` the prime 2 is necessary and sufficient for Weil positivity.**

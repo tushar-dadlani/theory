@@ -300,7 +300,7 @@ theorem serAd {K j : Nat} (h : BZD (latAw w5d (R.exp t)) K j) : Eqv (bzs _ h) (t
         (ofZ (bsgn ((k : Int) + 1)) * qt (t + R.lnat 199) k)
       rw [w5d_one (x := (((4 + 1) * k + 4 + 1 : Nat) : Int)) (by unfold res5; omega),
         show bsgn (((4 + 1) * k + 4 + 1 : Nat) : Int) = bsgn ((k : Int) + 1) by simp only [bsgn]; push_cast; omega]
-      exact eqv_trans (oz1 _) (mul_respects (eqv_refl _) (eqv_trans (gq_pts _ 200 k (by push_cast; iring))
+      exact eqv_trans (oz1 _) (mul_respects (eqv_refl _) (eqv_trans (gq_pts _ 200 k (by iring))
         (eqv_symm (qt_scale t 199 k))))
 
 end Ser

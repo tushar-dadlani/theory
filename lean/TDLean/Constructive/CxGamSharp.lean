@@ -91,7 +91,7 @@ theorem gs_arith {L P a b c : R}
           (.neg (.const (invSucc 3)))) (.neg (.const (rhoBd 46))))))
       fun _ => by
         simp only [RE.ev]; unfold Q.Eqv qGE rhoBd; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-          invSucc, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; push_cast; iring
+          invSucc, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; iring
   · exact RE.eqv [a, b, c]
       (e1 := .add (.add (.var 0) (.var 0)) (.add (.add (.var 1) (.var 2)) (.add (.var 1) (.var 2))))
       (e2 := .add (.add (.var 0) (.add (.var 1) (.var 2))) (.add (.var 0) (.add (.var 1) (.var 2)))) fun _ => by qringc

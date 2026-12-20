@@ -30,6 +30,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
+
 /-- The constant of the side bound. -/
 abbrev cZS : Q := (mq 14 * invSucc 4) * c1q + (mq 8 * invSucc 4) * invSucc 13 + (mq 6 * invSucc 4) * (invSucc 13 + invSucc 13) +
   (mq 6 * invSucc 4) * c2q
@@ -42,13 +50,13 @@ variable {s K : Nat} (hK10 : 10 ≤ K) (hKs1 : 49 * K ≤ 20 * (s + 2)) (hKs2 : 
 include hK10 hKs1 in
 theorem rR1_ge : Q.Le (mq 49 * invSucc 19) (rR1 s K) := by
   unfold rR1 Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-  rw [Nat.cast_sub (by omega : 1 ≤ K)]; push_cast
+  rw [Int.natCast_sub (by omega : 1 ≤ K)]; push_cast
   have := Int.ofNat_le.mpr hKs1; push_cast at this; omega
 
 include hK10 hKs2 in
 theorem rR1_le : Q.Le (rR1 s K) qL52 := by
   unfold rR1 qL52 Q.Le mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-  rw [Nat.cast_sub (by omega : 1 ≤ K)]; push_cast
+  rw [Int.natCast_sub (by omega : 1 ≤ K)]; push_cast
   have := Int.ofNat_le.mpr hKs2; push_cast at this; omega
 
 theorem rR1_nonneg : Q.Le 0 (rR1 s K) := Q.mul_nonneg (ofInt_nonneg _) (invSucc_nonneg _)
@@ -60,7 +68,7 @@ include hK10 in
 theorem rR1_qi : Q.Eqv (rR1 s K * rqi s K) 1 := by
   unfold rR1 rqi Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl]; push_cast
-  rw [Nat.cast_sub (by omega : 1 ≤ K)]; push_cast; iring
+  rw [Int.natCast_sub (by omega : 1 ≤ K)]; push_cast; iring
 
 include hKs1 in
 theorem rqi_beta : Q.Le (rqi s K * βq) (invSucc 3) := by
@@ -234,7 +242,7 @@ theorem lc_dom {Kη : Nat} {h : Q} (hh : Q.Le (mq 23) h) :
       Q.Le 0 (mq 9 * invSucc 7 * invSucc 528))) (R.sub_nonneg hH)) ?_)
     exact RE.eqv [H] (e1 := .mul (.const (mq 9 * invSucc 7 * invSucc 528)) (.add (.var 0) (.neg (.const (mq 529)))))
       (e2 := .add (.mul (.var 0) (.const (mq 9 * invSucc 7 * (1 + invSucc 528))))
-        (.neg (.mul (.const (mq 9 * invSucc 7)) (.add (.var 0) (.const 1))))) fun v => by qrc
+        (.neg (.mul (.const (mq 9 * invSucc 7)) (.add (.var 0) (.const 1))))) fun v => by qrcN
   have st2 := R.mul_le_mul_left' hH0 exp_c2
   exact R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.le_trans st1 st2)
 
@@ -311,7 +319,7 @@ theorem pj_core {p roots : List Cx} (hp : ∀ x, Eqv (peval p x) (prodLin roots 
   have hl : Q.Le (invSucc (32 * (Ms + 1) - 1) + invSucc (32 * (Ms + 1) - 1)) (invSucc 15 * invSucc Ms) := by
     refine Q.le_of_eqv ?_
     unfold Q.Eqv invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
-    rw [Nat.cast_sub (by omega : 1 ≤ 32 * (Ms + 1))]; push_cast; iring
+    rw [Int.natCast_sub (by omega : 1 ≤ 32 * (Ms + 1))]; push_cast; iring
   have hsep' : ∀ t : Q, Q.Le (-βq) t → Q.Le t βq → ∀ a, a ∈ rLi (K * K) (4 * (K * K)) (s + 2) τq roots →
       R.Le (R.ofQ (invSucc Ms) * R.ofQ (invSucc Ms)) (normSq (ofR (R.ofQ t) + -a)) :=
     fun t h1 h2 a ha => hsep a (mem_rLi ha).1 t h1 h2
@@ -370,7 +378,7 @@ theorem pj_core {p roots : List Cx} (hp : ∀ x, Eqv (peval p x) (prodLin roots 
         (.add (.add (.var 0) (.var 1)) (.neg (.const c1q))))
         (.neg (.mul (.const (mq 8 * invSucc 4)) (.add (.add (.add (.var 0) (.var 1)) (.var 2)) (.const (invSucc 13))))))
         (.neg (.mul (.add (.const βq) (.neg (.const (-βq)))) (.add (.const (invSucc 13)) (.const (invSucc 13))))))))
-    (e2 := .add (.var 3) (.neg (.neg (.add (.const cZS) (.mul (.const (mq 8 * invSucc 4)) (.var 2)))))) fun v => by qrc
+    (e2 := .add (.var 3) (.neg (.neg (.add (.const cZS) (.mul (.const (mq 8 * invSucc 4)) (.var 2)))))) fun v => by qrcN
 
 end Cx
 

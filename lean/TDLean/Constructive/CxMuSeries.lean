@@ -15,7 +15,6 @@ import TDLean.Constructive.CxDirMul
 import TDLean.Constructive.CxMellin
 import TDLean.Constructive.CxPoisson2
 import TDLean.Factor.Mertens
-import Mathlib.Tactic.Ring
 import TDLean.Core.Ring
 
 namespace TDLean.Constructive

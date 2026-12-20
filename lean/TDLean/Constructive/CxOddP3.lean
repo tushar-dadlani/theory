@@ -24,6 +24,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrvN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; (try simp only [add_num, add_den, neg_num,
+  neg_den, mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, Int.natCast_add,
+  show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+  show (1 : Q).den = 1 from rfl]); (try iring)))
+
+
 /-- **`‖e(δ) − 1 − 2πiδ‖ ≤ 64 δ² e^{8|δ|}`.** -/
 theorem eeRem (δ : R) :
     R.Le (norm (ee δ + -(ofR (R.ofQ 1) + c2pi * ofR δ)))
@@ -237,7 +245,7 @@ theorem twd_rem {α α' h : R} (hα : R.Eqv α' (α + h)) (hh : R.Le (R.abs h) (
     (e1 := .add (.mul (.var 0) (.mul (.const (mq 2)) (.mul (.mul (.const (mq 64)) (.mul (.var 1) (.var 2)))
         (.var 3))))
       (.mul (.var 0) (.mul (.const (mq 2)) (.mul (.mul (.const (mq 64)) (.mul (.var 1) (.var 2))) (.var 3)))))
-    (e2 := .mul (.mul (.var 2) (.const (mq 256))) (.mul (.var 1) (.mul (.var 3) (.var 0)))) fun v => by qrv)) ?_
+    (e2 := .mul (.mul (.var 2) (.const (mq 256))) (.mul (.var 1) (.mul (.var 3) (.var 0)))) fun v => by qrvN)) ?_
   have hHH := R.mul_self_nonneg h
   refine R.le_trans (R.mul_le_mul_left' (R.mul_nonneg hHH (R.ofQ_le (ofInt_nonneg _))) (R.mul_le_mul_nonneg mm
     (R.mul_nonneg (R.exp_nonneg _) hG0))) ?_
@@ -255,7 +263,7 @@ theorem twd_rem {α α' h : R} (hα : R.Eqv α' (α + h)) (hh : R.Le (R.abs h) (
     (e1 := .mul (.mul (.var 0) (.const (mq 256))) (.mul (.const (mq 2)) (.mul (.const (mq (kCo p' q))) (.var 1))))
     (e2 := .mul (.mul (.var 0) (.const (mq (512 * kCo p' q)))) (.var 1)) fun v => by
       simp only [RE.ev]; generalize kCo p' q = K; unfold Q.Eqv
-      simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; push_cast; iring
+      simp only [mul_num, mul_den, mq, ofInt, Int.natCast_mul]; iring
 
 theorem twW_alg (A B T : Cx) : Eqv ((ofR (R.ofQ 1) + A) + -(ofR (R.ofQ 1) + B) + -T) (A + -B + -T) :=
   CE.eqv [A, B, T] (e1 := .add (.add (.add (.const 1) (.var 0)) (.neg (.add (.const 1) (.var 1)))) (.neg (.var 2)))

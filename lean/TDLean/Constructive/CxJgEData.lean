@@ -24,7 +24,7 @@ namespace Cx
 def jkDy (n : Nat) : Q := ⟨(n : Int), 16384, by decide⟩
 
 theorem jk_dy_add (a b : Nat) : Q.Eqv (jkDy a + jkDy b) (jkDy (a + b)) := by
-  unfold Q.Eqv jkDy; simp only [add_num, add_den]; push_cast; iring
+  unfold Q.Eqv jkDy; simp only [add_num, add_den]; iring
 
 /-- One checked cell on `[a, a + b]` (units `2⁻¹⁴`). -/
 theorem jk_cell' (L : JeQ) {μ : Q} {a b : Nat} (hc : jkCell L μ (jkDy a) (jkDy b) = true) (M : Nat) (hM : 3 ≤ M) :

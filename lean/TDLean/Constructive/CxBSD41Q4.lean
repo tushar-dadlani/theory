@@ -26,7 +26,7 @@ theorem one41_bd (m : Int) (g : Nat → Int) {B : Nat} (hg : ∀ i, (g i).natAbs
   by_cases h : ∃ i, i < N ∧ ((i : Int) + 1) * ((i : Int) + 1) = m
   · obtain ⟨i0, hi0, he⟩ := h
     rw [cs41_congr (g := fun i => if i = i0 then g i else 0) fun i _ => by
-      beta_reduce
+      try dsimp only
       by_cases hi : i = i0
       · rw [if_pos hi, if_pos (by rw [hi]; exact he)]
       · rw [if_neg hi, if_neg (fun h' => hi (by
@@ -81,7 +81,7 @@ theorem inner41_bd (n : Nat) (a : Int) :
         T41 (md164 a) (md164 ((i : Int) + 1)) * a else 0) n).natAbs ≤ a.natAbs := by
       rw [cs41_congr (g := fun i => if ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) - a * a then
           T41 (md164 a) (md164 ((i : Int) + 1)) * a else 0) fun i _ => by
-        beta_reduce
+        try dsimp only
         by_cases h : a * a + ((i : Int) + 1) * ((i : Int) + 1) = (n : Int)
         · rw [if_pos h, if_pos (by omega)]
         · rw [if_neg h, if_neg (by omega)]]
@@ -93,7 +93,7 @@ theorem inner41_bd (n : Nat) (a : Int) :
         T41 (md164 a) (md164 (-((i : Int) + 1))) * a else 0) n).natAbs ≤ a.natAbs := by
       rw [cs41_congr (g := fun i => if ((i : Int) + 1) * ((i : Int) + 1) = (n : Int) - a * a then
           T41 (md164 a) (md164 (-((i : Int) + 1))) * a else 0) fun i _ => by
-        beta_reduce
+        try dsimp only
         have e : -((i : Int) + 1) * -((i : Int) + 1) = ((i : Int) + 1) * ((i : Int) + 1) := by iring
         by_cases h : a * a + ((i : Int) + 1) * ((i : Int) + 1) = (n : Int)
         · rw [if_pos (by rw [e]; exact h), if_pos (by omega)]

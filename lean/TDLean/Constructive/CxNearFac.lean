@@ -41,7 +41,7 @@ theorem R.exp_neg_le_pow2 (K : Nat) : R.Le (R.exp (-R.ofQ (mq K))) (R.ofQ (invSu
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc
         simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast
-        rw [Nat.cast_sub hP]; push_cast; iring))
+        rw [Int.natCast_sub hP]; push_cast; iring))
       (R.mul_le_mul_nonneg (R.pow2_le_exp K) (R.ofQ_le (invSucc_nonneg _)))
   refine R.le_trans (R.le_of_eqv (RE.eqv [R.exp (-R.ofQ (mq K))] (e1 := .var 0) (e2 := .mul (.var 0) (.const 1))
     fun v => by qr2)) (R.le_trans (R.mul_le_mul_left' he0 h1) (R.le_of_eqv ?_))

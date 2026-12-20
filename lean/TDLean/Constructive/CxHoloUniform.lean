@@ -23,6 +23,15 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- `qeq` without `push_cast` (core `push_cast` loops here). -/
+local macro "qeqN" : tactic =>
+  `(tactic| (unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
+    mq, ofInt, invSucc, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl,
+    show (3 : Q).num = 3 from rfl, show (3 : Q).den = 1 from rfl, show (4 : Q).num = 4 from rfl,
+    show (4 : Q).den = 1 from rfl]; iring))
+
+
 /-! ## Finitely many rates -/
 
 theorem fin_max {P : Nat → Nat → Prop} (hm : ∀ i k k', k ≤ k' → P i k → P i k') :
@@ -231,8 +240,9 @@ theorem gsq_db {m' : Nat} {σ y0 : Q} {s : Cx} (h1 : R.Le (R.abs (s.re + -R.ofQ 
     (h2 : R.Le (R.abs (s.im + -R.ofQ y0)) (R.ofQ (glh m'))) : DB (ctr σ y0) m' s :=
   R.le_trans (R.add_le_add h1 h2) (R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .add (.const (glh m')) (.const (glh m')))
     (e2 := .const (glh m' + glh m')) fun _ => Q.eqv_refl _)) (R.ofQ_le (by
-      unfold glh q15 rho Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]; push_cast
-      have e1 : (1 * (5 * (16 * (m' : Int) + 15 + 1)) + 1 * (5 * (16 * (m' : Int) + 15 + 1))) * (1 * ((m' : Int) + 1)) =
+      unfold glh q15 rho Q.Le mq ofInt invSucc; simp only [add_num, add_den, mul_num, mul_den]
+      simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_one, Int.cast_ofNat_Int, Int.one_mul, Int.mul_one]
+      have e1 : (5 * (16 * (m' : Int) + 15 + 1) + 5 * (16 * (m' : Int) + 15 + 1)) * ((m' : Int) + 1) =
           160 * (((m' : Int) + 1) * ((m' : Int) + 1)) := by iring
       have e2 : 4 * (5 * (16 * (m' : Int) + 15 + 1) * (5 * (16 * (m' : Int) + 15 + 1))) =
           25600 * (((m' : Int) + 1) * ((m' : Int) + 1)) := by iring
@@ -276,7 +286,7 @@ theorem holo_local (hB1 : 1 ≤ BF) (hpt : ∀ w, D w → ∃ k, R.Le (R.ofQ (in
 /-- The grid step `1/(160(m'+1))`: two steps make the half-width of a square. -/
 abbrev gst (m' : Nat) : Nat := 160 * m' + 159
 
-theorem two_gst (m' : Nat) : Q.Eqv (invSucc (gst m') + invSucc (gst m')) (glh m') := by unfold glh q15; qeq
+theorem two_gst (m' : Nat) : Q.Eqv (invSucc (gst m') + invSucc (gst m')) (glh m') := by unfold glh q15; qeqN
 
 /-- The Taylor disc around a grid centre stays in the `4/(m'+1)`-neighbourhood of the rectangle. -/
 theorem db_box {m' : Nat} {σ y0 : Q} {w : Cx} (hw : DB (ctr σ y0) m' w) :

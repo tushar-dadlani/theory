@@ -30,11 +30,11 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Factor.exp_le_of_dvd
 
-/-- info: 'TDLean.Factor.FactorGraph.eval' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Factor.FactorGraph.eval' depends on axioms: [Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Factor.FactorGraph.eval
 
-/-- info: 'TDLean.Factor.FactorGraph.eval_eq' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Factor.FactorGraph.eval_eq' depends on axioms: [Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Factor.FactorGraph.eval_eq
 
@@ -42,7 +42,7 @@ Whitespace-lax so the guards do not depend on line wrapping. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Factor.FactorGraph.eval_pos
 
-/-- info: 'TDLean.Factor.FactorGraph.eval_one' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'TDLean.Factor.FactorGraph.eval_one' depends on axioms: [Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Factor.FactorGraph.eval_one
 

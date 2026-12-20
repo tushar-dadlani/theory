@@ -23,12 +23,21 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qkhN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, qr, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (-1 : Q).num = -1 from rfl,
+    show (-1 : Q).den = 1 from rfl]; (try iring)))
+
+
 local macro "qkh" : tactic =>
   `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
     mul_num, mul_den, qr, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
     show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl, show (-1 : Q).num = -1 from rfl,
-    show (-1 : Q).den = 1 from rfl]; (try push_cast); (try ring)))
+    show (-1 : Q).den = 1 from rfl]; (try push_cast); (try iring)))
 
 /-! ## The weight `S_H` -/
 
@@ -76,7 +85,7 @@ theorem wsF_realH (k : Nat) :
     simp only [sqT, hqT, add_num, add_den, neg_num, neg_den, mul_num, mul_den, qr, mq, ofInt, invSucc,
       Int.natCast_mul, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
       show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]
-    push_cast; iring
+    iring
 
 /-- **The `k`-th term of `S_H` in real form.** -/
 theorem gwsF_splitH (k : Nat) :
@@ -125,7 +134,7 @@ theorem wDH_bd (k : Nat) : R.Le (R.abs (wDH k)) (R.ofQ (mq 3)) := by
 theorem pdb4H_alg (k : Nat) : R.Eqv (R.ofQ (mq 256 * (invSucc k * invSucc k)) * R.ofQ (mq 3))
     (R.ofQ (mq 768) * r2 k) :=
   R.eqv_trans (RE.eqv [] (e1 := .mul (.const (mq 256 * (invSucc k * invSucc k))) (.const (mq 3)))
-    (e2 := .mul (.const (mq 768)) (.const (invSucc k * invSucc k))) fun v => by qkh)
+    (e2 := .mul (.const (mq 768)) (.const (invSucc k * invSucc k))) fun v => by qkhN)
     (R.mul_respects (R.eqv_refl _) (R.eqv_symm (r2_eqv k)))
 
 theorem db4SH : DBound wf4H 768 0 := fun k =>

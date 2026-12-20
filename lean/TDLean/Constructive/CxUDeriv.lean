@@ -20,6 +20,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrzfN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl, show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; try iring))
+
+
 theorem uedom (P : UPar) {T : Nat} {s : Cx} (h : URg P.a P.b P.T0 (T + 3) s) : EDom 1 (zS (T + 3)) s :=
   ⟨(urg_edom h).1, R.le_trans (urg_edom h).2 (R.ofQ_le (ofInt_le (Int.ofNat_le.2 (by unfold zS; omega))))⟩
 
@@ -60,7 +68,7 @@ theorem w_sub1_bdU (P : UPar) (T : Nat) {w : Cx} (hw : URg P.a P.b P.T0 (T + 3) 
       (e1 := .add (.const (mq 3)) (.neg (.const 1))) (e2 := .const (mq 2)) fun v => by
         show Q.Eqv (mq 3 + -1) (mq 2); decide))) ?_
     refine R.le_trans (R.neg_le_neg (R.add_le_add hw.1.1 (R.le_refl _))) (R.le_trans (R.le_of_eqv (RE.eqv []
-      (e1 := .neg (.add (.const (1 + -udT P T)) (.neg (.const 1)))) (e2 := .const (udT P T)) fun v => by qrzf))
+      (e1 := .neg (.add (.const (1 + -udT P T)) (.neg (.const 1)))) (e2 := .const (udT P T)) fun v => by qrzfN))
       (R.ofQ_le (Q.le_trans (udT_le_eighth P T) (by unfold Q.Le invSucc mq ofInt; decide))))
   have h2 : R.Le (R.abs (w.im + -R.ofQ 0)) (R.ofQ (mq (T + 3))) :=
     R.le_trans (R.le_of_eqv (R.abs_respects (RE.eqv [w.im] (e1 := .add (.var 0) (.neg (.const 0))) (e2 := .var 0)

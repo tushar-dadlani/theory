@@ -23,7 +23,6 @@ open Q
 namespace Cx
 
 set_option Elab.async false
-set_option linter.style.longLine false
 set_option maxRecDepth 20000
 
 /-! ### Root 66: `25311/256 ≤ Im s ≤ 51389/512`, 26 rectangles on the expansion `X10m2_66` -/

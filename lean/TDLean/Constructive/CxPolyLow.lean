@@ -13,8 +13,6 @@
 -/
 import TDLean.Constructive.CxJensenCirc
 import TDLean.Core.Ring
--- Kept: `TDLean.Factor.Flow` uses Mathlib's `ring` and reaches Mathlib only through this module.
-import Mathlib.Tactic.Ring
 
 namespace TDLean.Constructive
 

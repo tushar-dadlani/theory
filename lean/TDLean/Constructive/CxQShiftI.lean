@@ -31,7 +31,7 @@ abbrev qqδ : Q := mq 3 * invSucc 43
 theorem qq_step (n : Nat) : Q.Le (qvθ * (1 + mq (n + 1) * qqδ)) (1 + mq n * qqδ) := by
   unfold Q.Le qqδ qvθ mq ofInt invSucc
   simp only [mul_num, mul_den, add_num, add_den, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-  push_cast; omega
+  omega
 
 theorem qq_b_nonneg (n : Nat) : Q.Le 0 (1 + mq n * qqδ) :=
   Q.add_nonneg (by decide) (Q.mul_nonneg (ofInt_nonneg _) (by decide))

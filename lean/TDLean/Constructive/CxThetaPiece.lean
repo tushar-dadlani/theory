@@ -20,6 +20,7 @@ import TDLean.Constructive.CxThetaTrunc
 import TDLean.Constructive.CxThetaQuart
 import TDLean.Constructive.CxMidpoint3
 import TDLean.Core.Ring
+import TDLean.Core.CompileRec
 
 namespace TDLean.Constructive
 
@@ -73,12 +74,12 @@ theorem pEnd_abs {j : Nat} (hj : j ≤ 2000) : Q.Le (Q.abs (pEnd j)) (mq 3) := b
 theorem pm_lo (j : Nat) : Q.Eqv (pMid j + -pdel) (pEnd j) := by
   unfold Q.Eqv pMid pEnd
   simp only [add_num, add_den, neg_num, neg_den, Int.natCast_mul]
-  push_cast; iring
+  iring
 
 theorem pm_hi (j : Nat) : Q.Eqv (pMid j + pdel) (pEnd (j + 1)) := by
   unfold Q.Eqv pMid pEnd
   simp only [add_num, add_den, Int.natCast_mul]
-  push_cast; iring
+  iring
 
 theorem pEnd_nonneg (j : Nat) : Q.Le 0 (pEnd j) := by
   show (0 : Int) * 4000 ≤ ((6 * j : Nat) : Int) * 1
@@ -174,6 +175,20 @@ theorem split3T_alg (A0 A1 B0 B1 a0 a1 s0 s1 t0 t1 Y Z W : Cx) :
       (e2 := (.add (.add (.add (.add (.add (.var 1) (.neg (.var 5))) (.neg (.add (.mul (.add (.mul (.var 8) (.var 4)) (.neg (.mul (.var 9) (.var 5)))) (.var 21)) (.mul (.add (.mul (.var 8) (.var 5)) (.mul (.var 9) (.var 4))) (.var 20))))) (.neg (.add (.mul (.add (.mul (.var 12) (.var 4)) (.neg (.mul (.var 13) (.var 5)))) (.var 23)) (.mul (.add (.mul (.var 12) (.var 5)) (.mul (.var 13) (.var 4))) (.var 22))))) (.neg (.add (.mul (.add (.mul (.var 16) (.var 4)) (.neg (.mul (.var 17) (.var 5)))) (.var 25)) (.mul (.add (.mul (.var 16) (.var 5)) (.mul (.var 17) (.var 4))) (.var 24))))) (.add (.add (.add (.add (.var 3) (.neg (.var 7))) (.neg (.add (.mul (.add (.mul (.var 10) (.var 6)) (.neg (.mul (.var 11) (.var 7)))) (.var 21)) (.mul (.add (.mul (.var 10) (.var 7)) (.mul (.var 11) (.var 6))) (.var 20))))) (.neg (.add (.mul (.add (.mul (.var 14) (.var 6)) (.neg (.mul (.var 15) (.var 7)))) (.var 23)) (.mul (.add (.mul (.var 14) (.var 7)) (.mul (.var 15) (.var 6))) (.var 22))))) (.neg (.add (.mul (.add (.mul (.var 18) (.var 6)) (.neg (.mul (.var 19) (.var 7)))) (.var 25)) (.mul (.add (.mul (.var 18) (.var 7)) (.mul (.var 19) (.var 6))) (.var 24)))))))
       fun v => by qrc; try simp⟩
 
+/-- `qrc` without `push_cast` (core `push_cast` loops on large constants here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
+/-- `K₀X + K₁X = (K₀ + K₁)X`, with the constants kept abstract (so the kernel never unfolds
+the large `quartK` values). -/
+private theorem distK (K0 K1 : Q) (X : R) :
+    R.Eqv (R.ofQ K0 * X + R.ofQ K1 * X) (R.ofQ (K0 + K1) * X) :=
+  RE.eqv [X] (e1 := .add (.mul (.const K0) (.var 0)) (.mul (.const K1) (.var 0)))
+    (e2 := .mul (.const (K0 + K1)) (.var 0)) fun v => by qrcN
+
 /-- **The quartic remainder of `g_w` on the piece**: the cubic Taylor polynomial is off by at most
 `pKw(m)·(x − m)⁴`. -/
 theorem piece_remW {w : Cx} (hv : R.Le w.re (R.ofQ (invSucc 1))) (hN : R.Le (norm w) (R.ofQ wN)) {p : Nat × Int}
@@ -190,11 +205,11 @@ theorem piece_remW {w : Cx} (hv : R.Le w.re (R.ofQ (invSucc 1))) (hN : R.Le (nor
   have hh : R.Le (R.abs (x + -R.ofQ m)) (R.ofQ pdel) := by
     refine R.abs_le_of_both ?_ ?_
     · refine R.le_trans (R.add_le_add h2 (R.le_refl _)) (R.le_of_eqv (RE.eqv []
-        (e1 := .add (.const (m + pdel)) (.neg (.const m))) (e2 := .const pdel) fun v => by qrc))
+        (e1 := .add (.const (m + pdel)) (.neg (.const m))) (e2 := .const pdel) fun v => by qrcN))
     · refine R.le_trans (R.le_of_eqv (RE.eqv [x] (e1 := .neg (.add (.var 0) (.neg (.const m))))
-        (e2 := .add (.const m) (.neg (.var 0))) fun v => by qrc))
+        (e2 := .add (.const m) (.neg (.var 0))) fun v => by qrcN))
         (R.le_trans (R.add_le_add (R.le_refl _) (R.neg_le_neg h1)) (R.le_of_eqv (RE.eqv []
-          (e1 := .add (.const m) (.neg (.const (m + -pdel)))) (e2 := .const pdel) fun v => by qrc)))
+          (e1 := .add (.const m) (.neg (.const (m + -pdel)))) (e2 := .const pdel) fun v => by qrcN)))
   have eD_spec := (expEnc_spec h3).2
   have hp := ptOK_parts hpt
   have F0 := Fm_bound hv hpt (c := 0) hp.2.2.2.2.1
@@ -208,10 +223,7 @@ theorem piece_remW {w : Cx} (hv : R.Le w.re (R.ofQ (invSucc 1))) (hN : R.Le (nor
   · exact eqv_trans (add_respects (add_respects (add_respects (add_respects (gT_at hx0)
       (neg_respects (gT_at (R.ofQ_le hm0)))) (eqv_refl _)) (eqv_refl _)) (eqv_refl _))
       (split3T_alg _ _ _ _ _ _ _ _ _ _ _ _ _)
-  · exact RE.eqv [(x + -R.ofQ m) * (x + -R.ofQ m) * (x + -R.ofQ m) * (x + -R.ofQ m)]
-      (e1 := .add (.mul (.const (quartK wN (zyU 0 m) (pFm 0 m) eD (pEAw 0 m))) (.var 0))
-        (.mul (.const (quartK wN (zyU 1 m) (pFm 1 m) eD (pEAw 1 m))) (.var 0)))
-      (e2 := .mul (.const (pKw m)) (.var 0)) fun v => by qrc
+  · exact distK _ _ _
 
 theorem pEnd_le_pMid (j : Nat) : Q.Le (pMid j + -pdel) (pMid j) :=
   Q.le_of_eqv_of_le (Q.eqv_symm (pm_lo j)) (by
@@ -302,7 +314,7 @@ theorem add0_algW (X T : Cx) : Eqv (X + -(T + ofR (R.ofQ 0))) (X + -T) :=
       fun v => by qrc⟩
 
 theorem qS_add (n s : Int) : Q.Eqv (qS n + qS s) (qS (n + s)) := by
-  unfold Q.Eqv qS; simp only [add_num, add_den]; push_cast; iring
+  unfold Q.Eqv qS; simp only [add_num, add_den]; iring
 
 /-- **A certified run**: `|∫ g_w − Σ T_j(w)| ≤ Σ e_j`. -/
 theorem runE_int {w : Cx} (hv : R.Le w.re (R.ofQ (invSucc 1))) (hN : R.Le (norm w) (R.ofQ wN)) :

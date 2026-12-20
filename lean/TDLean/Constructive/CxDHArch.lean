@@ -39,7 +39,7 @@ local macro "dqa" : tactic =>
   `(tactic| ((try simp only [RE.ev]); unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
     mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
     show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl,
-    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; (try push_cast); (try ring)))
+    show (2 : Q).num = 2 from rfl, show (2 : Q).den = 1 from rfl]; (try push_cast); (try iring)))
 
 /-! ## The exponential sum at the shift 3/4 -/
 
@@ -105,7 +105,7 @@ theorem spE3_bd (k : Nat) : ∀ L : List (Q × Q), SpecPos L → R.Le (R.abs (sp
 
 theorem h3_db (k : Nat) : Q.Le (dhT3 2 k) (mq 256 * (invSucc k * invSucc k)) := by
   unfold Q.Le; simp only [dhT3, mul_num, mul_den, mq, ofInt, invSucc]
-  apply le_of_sub_eq_nat (256 * (256 * k * k * k * k + 768 * k * k * k + 863 * k * k + 430 * k + 80)); push_cast; iring
+  apply le_of_sub_eq_nat (256 * (256 * k * k * k * k + 768 * k * k * k + 863 * k * k + 430 * k + 80)); iring
 
 /-- **The `DBound` of the shift-3/4 exponential sum**, given `Σ|c_j| ≤ B`. -/
 theorem dbE3 {L : List (Q × Q)} (hp : SpecPos L) {B : Nat} (hB : Q.Le (spAbsq L) (mq B)) :

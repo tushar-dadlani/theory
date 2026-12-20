@@ -134,19 +134,21 @@ theorem Tser_tail {t φ : Q} {Kk : Nat} (hc : CosLow φ Kk) (hφ : Q.Lt 0 φ) {B
       R.le_trans (R.exp_mono (R.neg_le_neg (R.le_trans hgrow hρ))) (R.le_of_eqv (R.eqv_trans (R.exp_respects
         (RE.eqv [] (e1 := .neg (.add (.const (piL * cφ * mq ((N + 2) * (N + 2)))) (.const (invSucc j * mq i))))
           (e2 := .add (.neg (.const (piL * cφ * mq ((N + 2) * (N + 2))))) (.neg (.const (invSucc j * mq i)))) fun _ => by
-            simp only [RE.ev]; qeq)) (R.exp_add _ _)))
+            simp only [RE.ev]; generalize piL * cφ * mq ((N + 2) * (N + 2)) = a; generalize invSucc j * mq i = b
+            unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; iring))
+        (R.exp_add _ _)))
     refine R.le_trans (R.mul_le_mul_left' (R.ofQ_le (ofInt_nonneg _)) (R.le_trans hexp (R.mul_le_mul_left' (R.exp_nonneg _)
       (exp_neg_lin_le j i)))) (R.le_of_eqv ?_)
     exact RE.eqv [R.exp (-R.ofQ (piL * cφ * mq ((N + 2) * (N + 2)))), R.rpowNeg (R.ofQ 1 + R.ofQ (invSucc 0)) i]
       (e1 := .mul (.const (mq 192)) (.mul (.var 0) (.mul (.const (mq (6 * (j + 1) * (j + 1)))) (.var 1))))
       (e2 := .mul (.mul (.const (mq (192 * (6 * (j + 1) * (j + 1))))) (.var 0)) (.var 1)) fun v => by
         simp only [RE.ev]; generalize v 0 = a; generalize v 1 = b; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+        simp only [mul_num, mul_den, Int.natCast_mul]; iring
   · exact RE.eqv [R.exp (-R.ofQ (piL * cφ * mq ((N + 2) * (N + 2))))]
       (e1 := .mul (.mul (.const (mq (192 * (6 * (j + 1) * (j + 1))))) (.var 0)) (.const (mq (0 + 2))))
       (e2 := .mul (.const (mq (tailC j))) (.var 0)) fun v => by
         simp only [RE.ev]; unfold tailC; generalize v 0 = a; unfold Q.Eqv mq ofInt
-        simp only [mul_num, mul_den, Int.natCast_mul]; push_cast; iring
+        simp only [mul_num, mul_den, Int.natCast_mul]; iring
 
 end Cx
 

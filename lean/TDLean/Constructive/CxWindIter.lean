@@ -22,7 +22,6 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
-set_option linter.style.longLine false
 
 theorem cmw_alg (C X : Cx) :
     Eqv (C + C * X) (C * (X + ofR (R.ofQ 1))) :=

@@ -39,11 +39,11 @@ theorem qround_far2 (q : Q) (i : Int) (h : i ≠ qround q) :
       unfold Q.Le invSucc ofInt
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
       push_cast
-      rw [show 1 * (r - i) * ((q.den : Int) * 1) = (q.den : Int) * r - (q.den : Int) * i by ring,
-        show (q.num * 1 + -i * (q.den : Int)) * 2 = 2 * q.num - 2 * ((q.den : Int) * i) by ring]
-      have h1 : r * (2 * (q.den : Int)) = 2 * ((q.den : Int) * r) := by ring
+      rw [show 1 * (r - i) * ((q.den : Int) * 1) = (q.den : Int) * r - (q.den : Int) * i by iring,
+        show (q.num * 1 + -i * (q.den : Int)) * 2 = 2 * q.num - 2 * ((q.den : Int) * i) by iring]
+      have h1 : r * (2 * (q.den : Int)) = 2 * ((q.den : Int) * r) := by iring
       have hm2 := Int.mul_le_mul_of_nonneg_left (show i ≤ r - 1 by omega) (Int.le_of_lt hd)
-      have h3 : (q.den : Int) * (r - 1) = (q.den : Int) * r - q.den := by ring
+      have h3 : (q.den : Int) * (r - 1) = (q.den : Int) * r - q.den := by iring
       rw [h1] at e1; rw [h3] at hm2
       generalize (q.den : Int) * r = A at *
       generalize (q.den : Int) * i = Bi at *
@@ -56,18 +56,18 @@ theorem qround_far2 (q : Q) (i : Int) (h : i ≠ qround q) :
       unfold Q.Le invSucc ofInt
       simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den]
       push_cast
-      rw [show 1 * (i - r) * (1 * (q.den : Int)) = (q.den : Int) * i - (q.den : Int) * r by ring,
-        show (i * (q.den : Int) + -q.num * 1) * 2 = 2 * ((q.den : Int) * i) - 2 * q.num by ring]
-      have h1 : (r + 1) * (2 * (q.den : Int)) = 2 * ((q.den : Int) * r) + 2 * q.den := by ring
+      rw [show 1 * (i - r) * (1 * (q.den : Int)) = (q.den : Int) * i - (q.den : Int) * r by iring,
+        show (i * (q.den : Int) + -q.num * 1) * 2 = 2 * ((q.den : Int) * i) - 2 * q.num by iring]
+      have h1 : (r + 1) * (2 * (q.den : Int)) = 2 * ((q.den : Int) * r) + 2 * q.den := by iring
       have hm2 := Int.mul_le_mul_of_nonneg_left (show r + 1 ≤ i by omega) (Int.le_of_lt hd)
-      have h3 : (q.den : Int) * (r + 1) = (q.den : Int) * r + q.den := by ring
+      have h3 : (q.den : Int) * (r + 1) = (q.den : Int) * r + q.den := by iring
       rw [h1] at e2; rw [h3] at hm2
       generalize (q.den : Int) * r = A at *
       generalize (q.den : Int) * i = Bi at *
       omega
     exact R.le_of_eqv_of_le hm (R.le_trans (R.le_of_le_of_eqv (R.ofQ_le hq) (RE.eqv [] (e1 := .const (ofInt i + -q))
       (e2 := .neg (.add (.const q) (.neg (.const (ofInt i))))) fun _ => by
-        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; ring))
+        simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den]; push_cast; iring))
       (R.neg_le_abs _))
 
 /-- Clip an index into `[−K, 2K]`. -/
@@ -114,7 +114,7 @@ theorem root_dist {K N S i : Nat} {y0 : Q} {a : Cx} (hi : i ≤ K) (hne : (i : I
     exact RE.eqv [] (e1 := .mul (.add (.const (qa N y0 S a)) (.neg (.const (ofInt i)))) (.const (invSucc S)))
       (e2 := .add (.const (a.im.seq N)) (.neg (.const (yC y0 S i)))) fun v => by
         simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, mq, ofInt,
-          invSucc]; push_cast; ring
+          invSucc]; push_cast; iring
   have ht : R.Le (R.abs (R.ofQ (a.im.seq N) + -R.ofQ (yC y0 S i))) (R.ofQ (invSucc N) + R.abs (a.im + -R.ofQ (yC y0 S i))) :=
     R.le_of_eqv_of_le (R.abs_respects (RE.eqv [a.im] (e1 := .add (.const (a.im.seq N)) (.neg (.const (yC y0 S i))))
       (e2 := .add (.add (.const (a.im.seq N)) (.neg (.var 0))) (.add (.var 0) (.neg (.const (yC y0 S i)))))
@@ -126,7 +126,7 @@ theorem root_dist {K N S i : Nat} {y0 : Q} {a : Cx} (hi : i ≤ K) (hne : (i : I
     R.mul_le_mul_nonneg (R.mul_le_mul_left' (R.ofQ_le (invSucc_nonneg 1)) (R.ofQ_le (mq_le_of hfd))) hS0
   have h2 : R.Le (R.ofQ (invSucc N)) (R.ofQ (invSucc 3) * R.ofQ (invSucc S) * R.ofQ (mq (fd (ca K N y0 S a) i))) :=
     R.le_trans hN (R.le_of_le_of_eqv (R.le_of_eqv_of_le (RE.eqv [R.ofQ (invSucc 3) * R.ofQ (invSucc S)] (e1 := .var 0)
-      (e2 := .mul (.var 0) (.const (mq 1))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring) (R.mul_le_mul_left'
+      (e2 := .mul (.var 0) (.const (mq 1))) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring) (R.mul_le_mul_left'
           (R.mul_nonneg (R.ofQ_le (invSucc_nonneg 3)) hS0) hfd1)) (R.eqv_refl _))
   have h3 := R.le_trans h1 (R.le_trans hsc ht)
   refine R.le_of_sub_nonneg (R.le_of_le_of_eqv (R.sub_nonneg (R.le_trans (R.add_le_add h3 (R.le_refl _))
@@ -136,7 +136,7 @@ theorem root_dist {K N S i : Nat} {y0 : Q} {a : Cx} (hi : i ≤ K) (hne : (i : I
       (.neg (.add (.mul (.mul (.const (invSucc 1)) (.var 0)) (.const (invSucc S)))
         (.neg (.mul (.mul (.const (invSucc 3)) (.const (invSucc S))) (.var 0))))))
     (e2 := .add (.var 1) (.neg (.mul (.mul (.const (invSucc 3)) (.const (invSucc S))) (.var 0)))) fun v => by
-      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc]; push_cast; ring
+      simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den, invSucc]; push_cast; iring
 
 /-- Product of a real function over a list. -/
 def rprod (g : Cx → R) : List Cx → R
@@ -154,7 +154,7 @@ theorem prod_dist {K N S i : Nat} {y0 : Q} (hi : i ≤ K)
     R.Le (R.pw (R.ofQ (invSucc 3) * R.ofQ (invSucc S)) L.length * R.ofQ (mq (cprod (L.map (ca K N y0 S)) i)))
       (rprod (fun a => R.abs (a.im + -R.ofQ (yC y0 S i))) L)
   | [], _ => R.le_of_eqv (RE.eqv [] (e1 := .mul (.const 1) (.const (mq 1))) (e2 := .const 1) fun v => by
-      first | qr2 | qrh2 | (simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; ring))
+      first | qr2 | qrh2 | (simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt]; push_cast; iring))
   | a :: L, h => by
     simp only [List.map, inL, Bool.or_eq_false_iff, beq_eq_false_iff_ne] at h
     have ih := prod_dist hi hN L h.2
@@ -170,14 +170,22 @@ theorem prod_dist {K N S i : Nat} {y0 : Q} (hi : i ≤ K)
       (e1 := .mul (.mul (.var 0) (.mul (.const (invSucc 3)) (.const (invSucc S)))) (.mul (.var 1) (.var 2)))
       (e2 := .mul (.mul (.mul (.const (invSucc 3)) (.const (invSucc S))) (.var 1)) (.mul (.var 0) (.var 2))) fun v => by qringc
 
+/-- Induction from `m` upwards (Mathlib's `Nat.le_induction`, from core `Nat.le` induction). -/
+private theorem le_induction' {m : Nat} {P : ∀ n, m ≤ n → Prop} (base : P m (Nat.le_refl m))
+    (succ : ∀ n hmn, P n hmn → P (n + 1) (Nat.le_succ_of_le hmn)) : ∀ n hmn, P n hmn := by
+  intro n hmn
+  induction hmn with
+  | refl => exact base
+  | step h ih => exact succ _ h ih
+
 theorem pow_ge_sq : ∀ u, 10 ≤ u → 4 * ((u + 1) * (u + 1)) ≤ 2 ^ u := by
   intro u hu
-  induction u, hu using Nat.le_induction with
+  induction u, hu using le_induction' with
   | base => decide
   | succ u hu ih =>
     rw [Nat.pow_succ]
-    have e1 : (u + 1 + 1) * (u + 1 + 1) = (u + 1) * (u + 1) + 2 * u + 3 := by ring
-    have e2 : (u + 1) * (u + 1) = u * u + 2 * u + 1 := by ring
+    have e1 : (u + 1 + 1) * (u + 1 + 1) = (u + 1) * (u + 1) + 2 * u + 3 := by iring
+    have e2 : (u + 1) * (u + 1) = u * u + 2 * u + 1 := by iring
     have hu2 : 10 * u ≤ u * u := Nat.mul_le_mul_right u hu
     rw [e1]; rw [e2] at ih ⊢
     generalize u * u = P at *
@@ -187,7 +195,7 @@ theorem pow_ge_lin : ∀ n, 12 * n + 1 ≤ 2 ^ (4 * n)
   | 0 => by decide
   | n + 1 => by
     have ih := pow_ge_lin n
-    rw [show 4 * (n + 1) = 4 * n + 4 by ring, Nat.pow_add]
+    rw [show 4 * (n + 1) = 4 * n + 4 by iring, Nat.pow_add]
     have : 2 ^ 4 = 16 := by decide
     rw [this]; omega
 
@@ -202,8 +210,8 @@ theorem growth_ok (B E1 l : Nat) (hE1 : 1 ≤ E1) (hl : l ≤ B) :
   have h1 : 3 * (4 * E1 * 2 ^ u) + 1 ≤ 2 ^ (u + 4 * E1) := by
     rw [Nat.pow_add]
     have hl4 := pow_ge_lin E1
-    have e1 : 3 * (4 * E1 * 2 ^ u) = 12 * E1 * 2 ^ u := by ring
-    have e2 : (12 * E1 + 1) * 2 ^ u = 12 * E1 * 2 ^ u + 2 ^ u := by ring
+    have e1 : 3 * (4 * E1 * 2 ^ u) = 12 * E1 * 2 ^ u := by iring
+    have e2 : (12 * E1 + 1) * 2 ^ u = 12 * E1 * 2 ^ u + 2 ^ u := by iring
     calc 3 * (4 * E1 * 2 ^ u) + 1 ≤ (12 * E1 + 1) * 2 ^ u := by rw [e1, e2]; omega
       _ ≤ 2 ^ (4 * E1) * 2 ^ u := Nat.mul_le_mul_right _ hl4
       _ = 2 ^ u * 2 ^ (4 * E1) := Nat.mul_comm _ _
@@ -214,8 +222,8 @@ theorem growth_ok (B E1 l : Nat) (hE1 : 1 ≤ E1) (hl : l ≤ B) :
   have h4 : u + (u + 4 * E1) * B ≤ 4 * E1 * 2 ^ u := by
     have m1 : (u + 4 * E1) * B ≤ (2 * u) * u := Nat.mul_le_mul (by omega) hBu
     have m2 := pow_ge_sq u h10
-    have e3 : (u + 1) * (u + 1) = u * u + 2 * u + 1 := by ring
-    have e4 : (2 * u) * u = 2 * (u * u) := by ring
+    have e3 : (u + 1) * (u + 1) = u * u + 2 * u + 1 := by iring
+    have e4 : (2 * u) * u = 2 * (u * u) := by iring
     have m3 : 2 ^ u ≤ 4 * E1 * 2 ^ u := Nat.le_mul_of_pos_left _ (by omega)
     rw [e3] at m2; rw [e4] at m1
     generalize u * u = P at *
@@ -241,7 +249,7 @@ theorem cprod_pos (i : Nat) : ∀ cs : List Int, 1 ≤ cprod cs i
 theorem mq_pow (a : Nat) : ∀ n, R.Eqv (R.ofQ (mq (a ^ n))) (R.pw (R.ofQ (mq a)) n)
   | 0 => RE.eqv [] (e1 := .const (mq (a ^ 0))) (e2 := .const 1) fun v => by
       simp only [RE.ev]; unfold Q.Eqv mq ofInt; simp only [Nat.pow_zero, show (1 : Q).num = 1 from rfl,
-        show (1 : Q).den = 1 from rfl] <;> (try push_cast) <;> (try ring)
+        show (1 : Q).den = 1 from rfl] <;> (try push_cast) <;> (try iring)
   | n + 1 => R.eqv_trans (by rw [Nat.pow_succ]; exact R.eqv_symm (lq_mul_eqv _ _)) (R.mul_respects (mq_pow a n) (R.eqv_refl _))
 
 theorem mq_cast_le {a b : Nat} (h : a ≤ b) : R.Le (R.ofQ (mq a)) (R.ofQ (mq b)) := R.ofQ_le (mq_le_of h)
@@ -266,7 +274,7 @@ theorem height_avg (B : Nat) (y0 : Q) (L : List Cx) (hL : L.length ≤ B) {K S N
       (R.eqv_symm (ofQ_mulE _ _))
   have hcs : (L.map (ca K N y0 S)).length < K + 1 := by rw [List.length_map]; omega
   obtain ⟨i, hi, hinL, hnat⟩ := nat_avg K (L.map (ca K N y0 S)) hcs (X := (3 * K + 1) ^ L.length)
-    (Nat.one_le_pow' L.length (3 * K)) (fun j hj => cprod_le hj L)
+    (Nat.one_le_pow L.length (3 * K + 1) (Nat.succ_pos _)) (fun j hj => cprod_le hj L)
   rw [List.length_map] at hnat
   refine ⟨i, hi, ?_⟩
   generalize hF : cprod (L.map (ca K N y0 S)) i = F at hnat
@@ -283,18 +291,18 @@ theorem height_avg (B : Nat) (y0 : Q) (L : List Cx) (hL : L.length ≤ B) {K S N
     have a1 := pw_le_fact_exp (R.ofQ_le (ofInt_nonneg K)) K
     have a2 : R.Le (R.exp (R.ofQ (mq K))) (R.pw (R.ofQ (mq E1)) K) := by
       refine R.le_of_eqv_of_le (R.eqv_trans (R.exp_respects (RE.eqv [] (e1 := .const (mq K))
-        (e2 := .mul (.const (mq K)) (.const 1)) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; ring))
+        (e2 := .mul (.const (mq K)) (.const 1)) fun v => by simp only [RE.ev]; unfold Q.Eqv; simp only [mul_num, mul_den, mq, ofInt, show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]; push_cast; iring))
         (R.eqv_symm (R.pw_exp _ K))) (R.pw_mono (R.exp_nonneg _) e_le' K)
     have a3 := mq_cast_le (gHalf_fact K)
     have hK4 : K ^ K = (2 ^ K * E1 ^ K) * (2 ^ K * W ^ K) := by
-      rw [hK, Nat.mul_pow, Nat.mul_pow, show (4 : Nat) = 2 * 2 by rfl, Nat.mul_pow]; ring
+      rw [hK, Nat.mul_pow, Nat.mul_pow, show (4 : Nat) = 2 * 2 by rfl, Nat.mul_pow]; iring
     have c1 : R.Le (R.ofQ (mq (2 ^ K * E1 ^ K)) * R.ofQ (mq (2 ^ K * W ^ K)))
         (R.ofQ (mq (2 ^ K * E1 ^ K)) * R.ofQ (mq (gHalf K))) := by
       refine R.le_of_eqv_of_le (R.eqv_trans (lq_mul_eqv _ _) (by rw [← hK4]; exact mq_pow K K))
         (R.le_trans a1 (R.le_trans (rmul_le2 a3 a2 (R.ofQ_le (ofInt_nonneg _)) (R.exp_nonneg _)) (R.le_of_eqv ?_)))
       refine R.eqv_trans (R.mul_respects (R.eqv_symm (lq_mul_eqv _ _)) (R.eqv_symm (mq_pow E1 K))) ?_
       refine R.eqv_trans (lq_mul_eqv _ _) (R.eqv_trans ?_ (R.eqv_symm (lq_mul_eqv _ _)))
-      rw [show 2 ^ K * gHalf K * E1 ^ K = 2 ^ K * E1 ^ K * gHalf K by ring]; exact R.eqv_refl _
+      rw [show 2 ^ K * gHalf K * E1 ^ K = 2 ^ K * E1 ^ K * gHalf K by iring]; exact R.eqv_refl _
     exact cancel_qmul (mq_pos_num (Nat.le_trans (by decide : 1 ≤ 1 * 1) (Nat.mul_le_mul Nat.one_le_two_pow
       (Nat.one_le_pow _ _ (by omega))))) c1
   -- (B) `W^{K+1} X ≤ 2^K W^K`
@@ -310,7 +318,7 @@ theorem height_avg (B : Nat) (y0 : Q) (L : List Cx) (hL : L.length ≤ B) {K S N
   have hE' : R.Le (R.ofQ (mq (((3 * K + 1) ^ L.length) ^ L.length)) * R.ofQ (mq (W ^ ((K + 1) * L.length))))
       (R.ofQ (mq (((3 * K + 1) ^ L.length) ^ L.length)) * R.ofQ (mq (F ^ g))) := by
     have e1 : ((3 * K + 1) ^ L.length) ^ L.length * W ^ ((K + 1) * L.length) =
-        (W ^ (K + 1) * (3 * K + 1) ^ L.length) ^ L.length := by rw [Nat.mul_pow, ← Nat.pow_mul W]; ring
+        (W ^ (K + 1) * (3 * K + 1) ^ L.length) ^ L.length := by rw [Nat.mul_pow, ← Nat.pow_mul W]; iring
     have e2 : F ^ g * ((3 * K + 1) ^ L.length) ^ L.length = ((3 * K + 1) ^ L.length) ^ L.length * F ^ g := Nat.mul_comm _ _
     refine R.le_of_eqv_of_le (R.eqv_trans (lq_mul_eqv _ _) (R.ofQ_eqv (by rw [e1]; exact Q.eqv_refl _)))
       (R.le_of_le_of_eqv hD (R.eqv_trans (R.ofQ_eqv (by rw [e2]; exact Q.eqv_refl _)) (R.eqv_symm (lq_mul_eqv _ _))))
@@ -328,14 +336,14 @@ theorem height_avg (B : Nat) (y0 : Q) (L : List Cx) (hL : L.length ≤ B) {K S N
   refine R.le_trans (R.le_of_eqv ?_) (R.le_trans (R.mul_le_mul_left' (R.pw_nonneg hs0 _) hWF) pd)
   refine R.eqv_trans ?_ (R.eqv_trans (R.pw_mul _ _ _) (R.mul_respects (R.eqv_refl _) (R.eqv_symm (mq_pow _ _))))
   refine R.pw_respects ?_ _
-  have hS8 : S + 1 = 8 * E1 * W := by rw [hS, hK]; ring
+  have hS8 : S + 1 = 8 * E1 * W := by rw [hS, hK]; iring
   refine R.eqv_trans (R.ofQ_eqv ?_) (R.eqv_symm (R.eqv_trans (R.mul_respects (ofQ_mulE _ _) (R.eqv_refl _)) (ofQ_mulE _ _)))
   unfold Q.Eqv invSucc mq ofInt
   simp only [mul_num, mul_den]
   have h32 : 32 * E1 - 1 + 1 = 32 * E1 := by omega
   push_cast
   rw [show ((S : Int) + 1) = 8 * E1 * W by exact_mod_cast hS8, show ((32 * E1 - 1 : Nat) : Int) + 1 = 32 * E1 by omega]
-  ring
+  iring
 
 end Cx
 

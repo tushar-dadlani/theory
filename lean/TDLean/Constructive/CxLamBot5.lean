@@ -33,7 +33,6 @@ namespace TDLean.Constructive
 open Q
 
 set_option linter.unusedSimpArgs false
-set_option linter.style.longLine false
 -- `2 ^ 512` appears in the bound of the Gaussian.
 set_option exponentiation.threshold 600
 

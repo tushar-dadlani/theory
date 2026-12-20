@@ -207,15 +207,15 @@ import TDLean.Millennium.BSDeCheck3
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.MCx.LamE2PQ_one_apart
 
-/-- info: 'TDLean.Millennium.BSD.MCx.S2P_5' depends on axioms: [propext] -/
+/-- info: 'TDLean.Millennium.BSD.MCx.S2P_5' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.MCx.S2P_5
 
-/-- info: 'TDLean.Millennium.BSD.MCx.ok2P_461' depends on axioms: [propext] -/
+/-- info: 'TDLean.Millennium.BSD.MCx.ok2P_461' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.MCx.ok2P_461
 
-/-- info: 'TDLean.Millennium.BSD.MCx.ok2PQ_13_37' depends on axioms: [propext] -/
+/-- info: 'TDLean.Millennium.BSD.MCx.ok2PQ_13_37' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms TDLean.Millennium.BSD.MCx.ok2PQ_13_37
 

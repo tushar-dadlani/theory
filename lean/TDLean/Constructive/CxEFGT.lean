@@ -106,7 +106,7 @@ abbrev x0T (X : Nat) : Q := mq 2 + invSucc (2 * X + 1)
 macro "qfx" : tactic =>
   `(tactic| (simp only [Q.Le, Q.Lt, invSucc, mq, ofInt, σc, s17, x0T, add_num, add_den, neg_num, neg_den, mul_num,
     mul_den, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
-    show (1 : Q).den = 1 from rfl] <;> push_cast <;> (try ring_nf) <;> omega))
+    show (1 : Q).den = 1 from rfl] <;> push_cast <;> (try iring_nf) <;> omega))
 
 section
 variable {X T : Nat} {y1 y2 : Q} {hy : Q.Lt y1 y2} {μ : Q}
@@ -147,7 +147,7 @@ theorem fatT_zone (hT : 2 ≤ T) (hμ : Q.Le μ (invSucc (2 * X + 1))) (hy1 : Q.
   · refine R.le_trans ?_ (R.add_le_add hre0 (R.le_refl _))
     exact R.le_trans (R.le_of_eqv (RE.eqv [] (e1 := .add (.add (.const 1) (.const (invSucc 15))) (.const (invSucc 15)))
       (e2 := .const (1 + invSucc 15 + invSucc 15)) fun _ => Q.eqv_refl _)) (R.le_trans (R.ofQ_le (show Q.Le
-        (1 + invSucc 15 + invSucc 15) (0 + mq 4) by qfx)) (R.le_of_eqv (RE.eqv [] (e1 := .const (0 + mq 4))
+        (1 + invSucc 15 + invSucc 15) (0 + mq 4) by decide)) (R.le_of_eqv (RE.eqv [] (e1 := .const (0 + mq 4))
           (e2 := .add (.const 0) (.const (mq 4))) fun _ => Q.eqv_refl _)))
 
 theorem fatT_box (hμ : Q.Le μ (invSucc (2 * X + 1))) (hy1 : Q.Le (mq T + -invSucc 3) y1)

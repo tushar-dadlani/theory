@@ -32,6 +32,14 @@ set_option linter.unusedSimpArgs false
 
 namespace Cx
 
+/-- push_cast-free copy (core `push_cast` loops here). -/
+local macro "qrcN" : tactic =>
+  `(tactic| (simp only [RE.ev]; unfold Q.Eqv; simp only [add_num, add_den, neg_num, neg_den,
+    mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+    show (0 : Q).den = 1 from rfl, show (1 : Q).num = 1 from rfl,
+    show (1 : Q).den = 1 from rfl]; try iring))
+
+
 /-! ## Bounds of `exp` at rationals -/
 
 /-- **`e^{a/b} ≤ b/(b − a)`** for `a < b`. -/
@@ -51,7 +59,7 @@ theorem exp_le_frac {a b : Nat} (hab : a < b) :
       fun v => by
         simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [add_num, add_den, neg_num, neg_den, mul_num, mul_den,
           show (1 : Q).num = 1 from rfl, show (1 : Q).den = 1 from rfl]
-        rw [Nat.sub_add_cancel (by omega : 1 ≤ b)]; push_cast; rw [Nat.cast_sub (by omega : a ≤ b)]; push_cast; iring
+        rw [Nat.sub_add_cancel (by omega : 1 ≤ b)]; push_cast; rw [Int.natCast_sub (by omega : a ≤ b)]; push_cast; iring
   refine R.le_trans (R.le_of_eqv (R.mul_comm _ _)) (R.le_trans (R.le_of_eqv (R.mul_respects (R.eqv_refl _) (R.eqv_symm e2)))
     (R.le_trans h2 (R.le_of_eqv ?_)))
   refine RE.eqv [] (e1 := .const 1) (e2 := .mul (.const (mq (b - a) * invSucc (b - 1))) (.const (mq b * invSucc (b - a - 1))))
@@ -59,7 +67,7 @@ theorem exp_le_frac {a b : Nat} (hab : a < b) :
   simp only [RE.ev]; unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, show (1 : Q).num = 1 from rfl,
     show (1 : Q).den = 1 from rfl]
   rw [Nat.sub_add_cancel (by omega : 1 ≤ b), Nat.sub_add_cancel (by omega : 1 ≤ b - a)]; push_cast
-  rw [Nat.cast_sub (by omega : a ≤ b)]; iring
+  rw [Int.natCast_sub (by omega : a ≤ b)]; iring
 
 /-- `e^{ky} ≤ u^k` from `e^y ≤ u`. -/
 theorem exp_pw_le {y u : Q} (k : Nat) (h : R.Le (R.exp (R.ofQ y)) (R.ofQ u)) :
@@ -252,7 +260,7 @@ theorem swKc_seg_le {qi : Q} (hqi : Q.Le 0 qi) (hqb : Q.Le (qi * (mq 3 * invSucc
   generalize 2 ^ m = P at hP1 ⊢
   have e : Q.Eqv (mq 2 * invSucc (P - 1) * ((mq 3 * invSucc 4 + mq 3 * invSucc 4) * invSucc 2)) (mq 4 * invSucc (5 * P - 1)) := by
     unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den, add_num, add_den]; push_cast
-    rw [Nat.cast_sub hP1, Nat.cast_sub (by omega : 1 ≤ 5 * P)]; push_cast; iring
+    rw [Int.natCast_sub hP1, Int.natCast_sub (by omega : 1 ≤ 5 * P)]; push_cast; iring
   exact Q.le_of_eqv_of_le (Q.eqv_symm e) (frac_leJ (by omega) (by omega) (Nat.mul_le_mul_left _ (by decide)))
 
 /-! ## Shifts -/
@@ -325,7 +333,7 @@ theorem num_inr {ρ' : Q} (hρ0 : Q.Le 0 ρ') (hρ1 : Q.Le ρ' (invSucc 999)) {c
     (e2 := .add (.add (.add (.add (.mul (.const (βq + -(-βq) + (ρ' + ρ'))) (.var 0)) (.neg (.const (βq + βq))))
         (.neg (.mul (.const (invSucc 14)) (.add (.const βq) (.neg (.const (-βq)))))))
         (.mul (.add (.add (.const βq) (.neg (.const (-βq)))) (.const (mq 8 * invSucc 4))) (.const l0q)))
-      (.neg (.mul (.add (.const βq) (.neg (.const (-βq)))) (.add (.const LRq) (.const qBq))))) fun v => by qrc
+      (.neg (.mul (.add (.const βq) (.neg (.const (-βq)))) (.add (.const LRq) (.const qBq))))) fun v => by qrcN
 
 /-- `2^m · (8/5)/2^m = 8/5`. -/
 theorem num_D (m : Nat) : R.Eqv (R.ofQ (mq (2 ^ m)) * R.ofQ (mq 8 * invSucc (5 * 2 ^ m - 1))) (R.ofQ (mq 8 * invSucc 4)) := by
@@ -333,7 +341,7 @@ theorem num_D (m : Nat) : R.Eqv (R.ofQ (mq (2 ^ m)) * R.ofQ (mq 8 * invSucc (5 *
   refine R.eqv_trans (ofQ_mulE _ _) (R.ofQ_eqv ?_)
   generalize 2 ^ m = P at hP1 ⊢
   unfold Q.Eqv mq ofInt invSucc; simp only [mul_num, mul_den]; push_cast
-  rw [Nat.cast_sub (by omega : 1 ≤ 5 * P)]; push_cast; iring
+  rw [Int.natCast_sub (by omega : 1 ≤ 5 * P)]; push_cast; iring
 
 end Cx
 

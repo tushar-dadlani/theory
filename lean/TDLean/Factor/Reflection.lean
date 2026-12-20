@@ -199,20 +199,7 @@ theorem negPart_reflect (g : ZGraph) : negPart (reflect g) = posPart g := by
 /-- **Reduced positive fractions** `n/d`. -/
 def PosRat : Type := {p : Nat × Nat // 0 < p.1 ∧ 0 < p.2 ∧ Nat.gcd p.1 p.2 = 1}
 
-/-- A prime index in the support of `a` gives `pᵢ ∣ eval a`. -/
-theorem prime_dvd_eval {a : FactorGraph} {i : Nat} (h : 1 ≤ FactorGraph.exp a i) : nthPrime i ∣ FactorGraph.eval a := by
-  have hx : FactorGraph.Extends (FactorGraph.single i 1) a := fun j => by
-    rw [FactorGraph.exp_single]; split
-    · rename_i hj; rw [hj]; exact h
-    · exact Nat.zero_le _
-  have := (FactorGraph.extends_iff_dvd_eval _ _).mp hx
-  rwa [FactorGraph.eval_single_one] at this
-
-/-- `pᵢ ∣ eval a` ⇒ `i` is in the support of `a`. -/
-theorem exp_pos_of_dvd {a : FactorGraph} {i : Nat} (h : nthPrime i ∣ FactorGraph.eval a) : 1 ≤ FactorGraph.exp a i := by
-  rw [← FactorGraph.eval_single_one] at h
-  have := (FactorGraph.extends_iff_dvd_eval _ _).mpr h i
-  rwa [FactorGraph.exp_single, if_pos rfl] at this
+-- `prime_dvd_eval`, `exp_pos_of_dvd` and `ofNat_eval` are in `TDLean.Factor.EvaluationCore`.
 
 /-- **Disjoint supports give coprime values.** -/
 theorem coprime_of_disjoint {a b : FactorGraph} (h : ∀ i, FactorGraph.exp a i = 0 ∨ FactorGraph.exp b i = 0) :
@@ -266,9 +253,6 @@ theorem evalQ_mul (a b : ZGraph) :
 
 /-- From a fraction back to a graph. -/
 def ofQ (q : PosRat) : ZGraph := embed (FactorGraph.ofNat q.1.1) * (embed (FactorGraph.ofNat q.1.2))⁻¹
-
-theorem ofNat_eval (g : FactorGraph) : FactorGraph.ofNat (FactorGraph.eval g) = g :=
-  FactorGraph.eval_injective (FactorGraph.eval_ofNat _ (FactorGraph.eval_pos g))
 
 /-- **Graphs with integer exponents are the positive rationals.** -/
 def evalQEquiv : ZGraph ≃ PosRat where

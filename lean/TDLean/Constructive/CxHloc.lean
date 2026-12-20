@@ -12,6 +12,7 @@
 -/
 import TDLean.Constructive.CxSdec
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -75,7 +76,7 @@ theorem cconv_last_le (c c' : Nat → Nat → Int) (hc : ∀ i k, 0 ≤ c i k) (
 /-- **The local inequality** `hNum(e)·p^{2e} ≤ hDen(e)·(f_N ⋆ id)(pᵉ)`. -/
 theorem loc_h (i e : Nat) : hNum i e * (cid i e * cid i e) ≤ hDen i e * cconv fNc cid i e := by
   have hp := nthPrime_two i
-  set p : Int := (nthPrime i : Int)
+  iset p : Int := (nthPrime i : Int)
   have hp0 : 0 ≤ p := by omega
   by_cases he0 : e = 0
   · subst he0
@@ -114,7 +115,7 @@ theorem loc_h (i e : Nat) : hNum i e * (cid i e * cid i e) ≤ hDen i e * cconv 
   rw [hN, hD]
   obtain ⟨k, rfl⟩ : ∃ k, e = k + 1 := ⟨e - 1, by omega⟩
   rw [show k + 1 - 1 = k from rfl]
-  set q := p ^ k
+  iset q := p ^ k
   have hq : 0 ≤ q := Int.pow_nonneg hp0
   have hpe : p ^ (k + 1) = q * p := Int.pow_succ p k
   have hcid : cid i (k + 1) = q * p := hpe
@@ -178,7 +179,7 @@ theorem fpow_le {ε : Q} (hε0 : Q.Le 0 ε) {m : Nat} (hm : 0 < m) :
   have hnn : R.Le (R.ofQ 0) (fpow (w0e ε) m) := R.exp_nonneg _
   refine R.le_of_eqv_of_le (R.abs_of_nonneg hnn) ?_
   show R.Le (R.exp (-(R.ofQ (-(w0e ε)) * R.lnat (m - 1)))) _
-  set L := R.lnat (m - 1)
+  iset L := R.lnat (m - 1)
   have e1 : R.Eqv (-(R.ofQ (-(w0e ε)) * L)) (L + -(R.ofQ ε * L)) :=
     RE.eqv [L] (e1 := .neg (.mul (.const (-(w0e ε))) (.var 0))) (e2 := .add (.var 0) (.neg (.mul (.const ε) (.var 0))))
       fun _ => by simp only [RE.ev]; unfold w0e; qeqA
@@ -236,8 +237,8 @@ abbrev hNP (ρ M : Nat) : Int := zprod (fun i => hNl (nthPrime i) (FactorGraph.e
 theorem h_ident {ρ : Nat} (hρ : 0 < ρ) (N : Nat) :
     mulN (cconv cAbsMu cid) ρ * (RSp (Sρ ρ) ρ * hNP ρ (Mρ ρ N)) * (RSp (Sρ ρ) ρ * hNP ρ (Mρ ρ N)) * mulN hDen ρ =
       mulN hNum ρ * (FSp (Sρ ρ) ρ * Dρ ρ (Mρ ρ N)) * (FSp (Sρ ρ) ρ * Dρ ρ (Mρ ρ N)) := by
-  set M := Mρ ρ N
-  set L := ρ + M
+  iset M := Mρ ρ N
+  iset L := ρ + M
   have hst1 : ∀ i, ρ ≤ i → FactorGraph.exp (ofNat ρ) i = 0 := fun i hi => ofNat_stage hρ i hi
   have hst2 : ∀ i, M ≤ i → FactorGraph.exp (ofNat ρ) i = 0 := fun i hi => by
     have := supp_lt_Mρ (N := N) hρ i
@@ -328,11 +329,11 @@ theorem JY_le (ρ : Nat) (hρ : 0 < ρ) {m : Nat} {ε : Q} (hε0 : Q.Le 0 ε) (h
         (R.exp (R.ofQ 2 * (R.ofQ (invSucc m) * R.lnat N)) * R.ofQ C13q)) * R.exp (R.ofQ ε * R.lnat N)) *
        (R.ofQ (mq 64 * invSucc m) * ((R.exp (R.ofQ 2 * (R.ofQ (invSucc m) * R.lnat N)) * R.ofQ C13q) *
         (R.exp (R.ofQ 2 * (R.ofQ (invSucc m) * R.lnat N)) * R.ofQ C13q)) * R.exp (R.ofQ ε * R.lnat N))) * R.ofQ (hQ ρ)) := by
-  set E := R.exp (R.ofQ 2 * (R.ofQ (invSucc m) * R.lnat N)) * R.ofQ C13q
-  set X := R.exp (R.ofQ ε * R.lnat N)
-  set K := R.ofQ (mq 64 * invSucc m) * (E * E) * X
-  set B := BS (Sρ ρ) ρ
-  set w := wq ρ N hρ
+  iset E := R.exp (R.ofQ 2 * (R.ofQ (invSucc m) * R.lnat N)) * R.ofQ C13q
+  iset X := R.exp (R.ofQ ε * R.lnat N)
+  iset K := R.ofQ (mq 64 * invSucc m) * (E * E) * X
+  iset B := BS (Sρ ρ) ρ
+  iset w := wq ρ N hρ
   have hE0 : R.Le (R.ofQ 0) E := R.mul_nonneg (R.exp_nonneg _) (R.ofQ_le (ofInt_nonneg _))
   have hB0 : Q.Le 0 B := by
     unfold Q.Le; show 0 * _ ≤ RSp (Sρ ρ) ρ * 1

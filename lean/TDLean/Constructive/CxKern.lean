@@ -10,6 +10,7 @@
 import TDLean.Constructive.CxRShift
 import TDLean.Constructive.CxHardyLam
 import TDLean.Core.Ring
+import TDLean.Core.SetTac
 
 namespace TDLean.Constructive
 
@@ -121,9 +122,9 @@ theorem intI_ext_close {f : R → Cx} {M : Nat} {ω : Nat → Nat} (hf : UCI f M
       simp only [RE.ev]; unfold Q.Eqv; simp only [neg_num, neg_den]; iring
   have eR : R.Eqv (R.ofQ (Q.abs (mq (U + D) - mq U))) (R.ofQ (mq D)) := R.ofQ_eqv (mq_sub_abs U D)
   have eL : R.Eqv (R.ofQ (Q.abs (-mq U - -mq (U + D)))) (R.ofQ (mq D)) := R.ofQ_eqv (negmq_sub_abs U D)
-  set X := intI f hf qa qc
-  set Y := intI f hf qc qd
-  set Z := intI f hf qd qb
+  iset X := intI f hf qa qc
+  iset Y := intI f hf qc qd
+  iset Z := intI f hf qd qb
   have alg : Eqv (X + (Y + Z) + -Y) (X + Z) :=
     ⟨RE.eqv [X.re, Y.re, Z.re] (e1 := .add (.add (.var 0) (.add (.var 1) (.var 2))) (.neg (.var 1))) (e2 := .add (.var 0) (.var 2))
       fun _ => by simp only [RE.ev]; qeqA,

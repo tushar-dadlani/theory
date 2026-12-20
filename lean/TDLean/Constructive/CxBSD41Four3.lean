@@ -62,7 +62,7 @@ theorem fib41_scale (q : Nat → Nat → Int) {c ci : Nat} (hc : (c * ci) % 41 =
       fibZ (wQ41 q) (sg41_41 k l) 1681 ((ci * t) % 41) := by
   unfold fibZ
   refine csF41_congr fun m _ => ?_
-  beta_reduce
+  try dsimp only
   rw [sg41_scale]
   have hi := unit41_iff (s := sg41_41 k l m) hc (sg41_lt k l m) ht
   by_cases h : sg41_41 k l m = (ci * t) % 41

@@ -112,7 +112,7 @@ def QBw.cmul (k : Nat) {f : Nat → Nat} (P : QBw f) : QBw (fun S => k * f S) :=
 def QBw.mul {f g : Nat → Nat} (P : LBw f) (Q : LBw g) : QBw (fun S => f S * g S) :=
   ⟨P.c * Q.c, fun S => by
     refine Nat.le_trans (Nat.mul_le_mul (P.le S) (Q.le S)) (Nat.le_of_eq ?_)
-    generalize S + 2 = u; ring⟩
+    generalize S + 2 = u; iring⟩
 
 def QBw.const (k : Nat) : QBw (fun _ => k) := QBw.ofL (LBw.const k)
 
@@ -156,7 +156,7 @@ def qb_A0 : QBw (fun S => blen (bqA0 (fF z S) z S)) :=
 def lb_EL : LBw (fun S => blen (E1 ^ (80 * (bpL1 z S + 2)))) :=
   ((LBw.cmul (80 * blen E1) (lb_L1 z)).add (LBw.const (160 * blen E1 + 1))).mono fun S => by
     have h := blen_powW E1 (80 * (bpL1 z S + 2))
-    have e : 80 * (bpL1 z S + 2) * blen E1 = 80 * blen E1 * bpL1 z S + 160 * blen E1 := by ring
+    have e : 80 * (bpL1 z S + 2) * blen E1 = 80 * blen E1 * bpL1 z S + 160 * blen E1 := by iring
     omega
 
 def qb_C : QBw (fun S => blen (bqC (fF z S) z S)) :=
@@ -188,7 +188,7 @@ def qb_m : QBw (fun S => bqm (fF z S) z S) :=
       generalize bpa = A
       generalize eB (9 + 1) = e
       generalize E1 = E
-      exact Nat.le_of_eq (by ring)
+      exact Nat.le_of_eq (by as_aux_lemma => iring)
 
 def qb_L0 : QBw (fun S => bqL0 (fF z S) z S) :=
   ((qb_m z).add (QBw.ofL (lb_L1 z))).mono fun S => Nat.le_refl _
@@ -211,7 +211,7 @@ def qb_qLL : QBw (fun S => bpB (zK 7) S * (2 * (fF (zK 7) S + 1)) + 400 * (bqL0 
     fun S => by
       generalize bpB (zK 7) S = B
       generalize fF (zK 7) S = F
-      have : B * (2 * (F + 1)) = B * (2 * F + 2) := by ring
+      have : B * (2 * (F + 1)) = B * (2 * F + 2) := by iring
       omega
 
 theorem fF_FL (T : Nat) : FL T = fF (zK 7) (T + 6) := rfl
