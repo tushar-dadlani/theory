@@ -28,7 +28,7 @@ set_option linter.unusedSimpArgs false
 namespace Cx
 
 /-- `qrc`, then `push_cast; iring` on what is left. -/
-macro "qrcn" : tactic => `(tactic| (qrc <;> (push_cast; iring)))
+macro "qrcn" : tactic => `(tactic| (qrc <;> (push_cast <;> iring)))
 
 /-- Rational identities with `invSucc`. -/
 macro "lsq" : tactic =>
@@ -39,9 +39,11 @@ theorem lsym_nn (a : Q) : Q.Eqv (-(-a)) a := by unfold Q.Eqv; simp only [neg_num
 
 theorem lsym_z0 (y : Q) : Q.Eqv y (Q.abs 0 + y) := by
   unfold Q.Eqv; simp [Q.abs, add_num, add_den, show (0 : Q).den = 1 from rfl]
+  rw [show ((num 0).natAbs : Int) = 0 from rfl]; iring
 
 theorem lsym_z1 (y : Q) : Q.Eqv y (y + Q.abs 0) := by
   unfold Q.Eqv; simp [Q.abs, add_num, add_den, show (0 : Q).den = 1 from rfl]
+  rw [show ((num 0).natAbs : Int) = 0 from rfl]; iring
 
 /-- `Λ(s, χ₅)` as a function of `w = s/2`. -/
 abbrev lam5F : Cx → Cx := LamE 4 chi5v chi5_bd
