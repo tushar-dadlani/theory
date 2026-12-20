@@ -133,15 +133,16 @@ is unchanged. Everything that only needed the core moved to it. `Factor.Flow` an
 `Constructive` modules use `iring`, a new `iset` (`Core/SetTac.lean`) replaces Mathlib's `set`,
 and about 40 hidden uses of Mathlib lemmas (`Nat.cast_*`, `Nat.le_induction`, `Int.induction_on`,
 `List.Nodup.*`, `split_ifs`, …) became core equivalents or small private lemmas. Mathlib-only
-`set_option linter.*` lines are dropped from the Mathlib-free modules. `check_core.py`: 4,443 of
-4,527 core modules are Mathlib-free (`PureReal` and `TypeSys` all, `Constructive` 3,054 of 3,119,
-`Factor` 18 of 26, `Core` 12 of 23). What remains: the eight `Factor` bridges; `EllGoodModel` and
+`set_option linter.*` lines are dropped from the Mathlib-free modules. `check_core.py` (2026-12-20,
+after the full build): 4,449 of 4,533 core modules are Mathlib-free (`PureReal` and `TypeSys` all,
+`Constructive` 3,059 of 3,124, `Factor` 18 of 26, `Core` 13 of 24). What remains: the eight `Factor` bridges; `EllGoodModel` and
 `EllMulAlg` (statements over `CommRing`); `CxBSDpFour1`, `CxKg`, `CxBSDkFour`, `CxQ` and `CxC1b`,
 which import `Millennium` modules (62 modules sit under `CxBSDpFour1`); and the `Core` modules
 `Bridge`, `Division`, `Factorisation`, `FiniteBridge` and `PigeonholeChoiceFree`, which state
-results with Mathlib types. Status: work in progress on its own branch. The full verification
-build is not green yet, so this step is not merged into `main`; the counts above are from the import
-graph and will be re-measured once the build passes.
+results with Mathlib types. Status: the full verification build is green (13,405 jobs, 2026-12-20),
+`check_sorry.sh` is clean and declaration signatures are unchanged against `006ead15`. The same
+branch adds the first goals (`docs/GOALS.md`): the prime number theorem with an explicit error and
+Dirichlet's theorem for `q = 4`, both choice-free and Mathlib-free.
 
 ## Phases
 
