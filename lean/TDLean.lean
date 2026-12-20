@@ -6293,3 +6293,6 @@ import TDLean.Constructive.CxQPoly
 import TDLean.Goals.PNT
 import TDLean.Goals.Dirichlet
 import TDLean.Constructive.CxMertens1
+import TDLean.Constructive.CxD4Chi
+import TDLean.Constructive.CxD4Exp
+import TDLean.Constructive.CxD4Main

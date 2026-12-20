@@ -43,9 +43,13 @@ theorem d4c_mul (a b : Nat) : d4c (a * b) = d4c a * d4c b := by
   unfold d4c; rw [hm]; rw [ha, hb] at h; exact h
 
 theorem d4c_bd (n : Nat) : -1 ≤ d4c n ∧ d4c n ≤ 1 := by
-  unfold d4c; split
-  · omega
-  · split <;> omega
+  unfold d4c
+  by_cases h1 : n % 4 = 1
+  · rw [if_pos h1]; exact ⟨by decide, by decide⟩
+  · rw [if_neg h1]
+    by_cases h3 : n % 4 = 3
+    · rw [if_pos h3]; exact ⟨by decide, by decide⟩
+    · rw [if_neg h3]; exact ⟨by decide, by decide⟩
 
 theorem d4c_r1 (J : Nat) : d4c (4 * J + 1) = 1 := by unfold d4c; rw [if_pos (by omega)]
 theorem d4c_r3 (J : Nat) : d4c (4 * J + 3) = -1 := by
@@ -399,6 +403,9 @@ theorem d4L_bounds (N : Nat) : R.Le (R.ofQ (-1)) (d4L N) ∧ R.Le (d4L N) (R.ofQ
 
 /-- info: 'TDLean.Constructive.Cx.d4c_mul' depends on axioms: [propext] -/
 #guard_msgs in #print axioms d4c_mul
+
+/-- info: 'TDLean.Constructive.Cx.d4c_bd' does not depend on any axioms -/
+#guard_msgs in #print axioms d4c_bd
 
 /-- info: 'TDLean.Constructive.Cx.d4T_bounds' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms d4T_bounds

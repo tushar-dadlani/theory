@@ -1,6 +1,7 @@
 import TDLean.Constructive.CxPNTPi
 import TDLean.Constructive.CxPsi1A
 import TDLean.Constructive.CxMertens1
+import TDLean.Constructive.CxD4Main
 
 /-!
 # Goal: Dirichlet's theorem, constructively and with a count
@@ -22,9 +23,12 @@ Stated here:
 * `Statement` — the headline.
 * `Infinitude` — `∀ M, ∃ p > M` prime with `p ≡ a (mod q)`; to be closed by an edge from `Statement`
   (bounded search over `(M, N]`, `N` from the divergence of `log N / q − C`).
-* `Statement4` — **pilot milestone**: the headline for `q = 4`. Route: `L(1, χ₄) ≥ 2/3` (alternating series),
-  `−L′/L(s, χ₄) = Σ χ₄(n)Λ(n)n^{−s}` (`Cx.lamChi_logd_div`, W1367, proved), the pole of `ζ`, and
-  `Σ_{p ≤ N} log p/p = log N + O(1)`.
+* `Statement4` — **closed** (`Statement4.proof`, `C = 5`, from `Cx.d4dirichlet`): the headline for `q = 4`,
+  both classes, with `1/4` in place of `1/φ(4) = 1/2`. Elementary, with no value `L(1, χ₄)`:
+  `Σ_{n ≤ N} χ₄(n) log n/n = Σ_{p,k} χ₄(p^{k+1}) log p/p^{k+1} · T(⌊N/p^{k+1}⌋)` (`Cx.d4expand`,
+  `T(M) = Σ_{m ≤ M} χ₄(m)/m`), the left side in `[−1, 1]` (alternating, `Cx.d4L_bounds`), prime powers
+  `≤ 3` (`Cx.d4errp`), and **`2/3 ≤ T(M) ≤ 1`** (`Cx.d4T_bounds`) give `(2/3)S₃ ≤ S₁ + 4` and
+  `(2/3)S₁ ≤ S₃ + 4`; with `MertensFirst`, `S_r ≥ log N/4 − 5`.
 
 * `MertensFirst` — **closed** (`MertensFirst.proof`, `Cx.mertens1`): `|Σ_{p ≤ N} log p / p − log N| ≤ 4` for
   `N ≥ 1`, elementary through `log N! = Σ_p V_p(N) log p` (Legendre), `N log N − N ≤ log N! ≤ N log N`,
@@ -60,7 +64,7 @@ def Statement : Prop :=
 def Infinitude : Prop :=
   ∀ q a : Nat, 1 ≤ q → Nat.gcd a q = 1 → ∀ M : Nat, ∃ p : Nat, M < p ∧ isPrimeB p = true ∧ p % q = a % q
 
-/-- **Node (pilot).** The headline for `q = 4`, both classes `1` and `3`. -/
+/-- **Node (closed).** The headline for `q = 4`, both classes `1` and `3`. -/
 def Statement4 : Prop :=
   ∀ a : Nat, a % 2 = 1 → ∃ C : Nat, ∀ N : Nat,
     R.Le (R.lg (N + 1) * R.ofQ (invSucc 3) + -R.ofQ (mq C)) (mertAP 4 a N)
@@ -74,5 +78,67 @@ theorem MertensFirst.proof : MertensFirst := mertens1
 
 /-- info: 'TDLean.Goals.Dirichlet.MertensFirst.proof' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms MertensFirst.proof
+
+/-! ### `Statement4` from `Cx.d4dirichlet` -/
+
+theorem d4term_eq (r a : Nat) (ha : a % 4 = r) (p : Nat) (hp : 1 ≤ p) :
+    R.Eqv (R.ofQ (mq (ind (isPrimeB p) * ind (decide (p % 4 = r))) * invSucc (p - 1)) * R.lg p) (mertTerm 4 a (p - 1)) := by
+  unfold mertTerm
+  rw [show p - 1 + 1 = p by omega]
+  cases hpr : isPrimeB p with
+  | false =>
+    show R.Eqv (R.ofQ (mq (0 * ind (decide (p % 4 = r))) * invSucc (p - 1)) * R.lg p) (R.ofQ 0)
+    exact RE.eqv [R.lg p] (e1 := .mul (.const (mq (0 * ind (decide (p % 4 = r))) * invSucc (p - 1))) (.var 0)) (e2 := .const 0)
+      fun v => by
+        simp only [RE.ev]; unfold Q.Eqv
+        simp only [mul_num, mul_den, mq, ofInt, invSucc, Nat.zero_mul, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+          show (0 : Q).den = 1 from rfl, Int.natCast_zero, Int.zero_mul, Int.mul_zero]
+  | true =>
+    by_cases h : p % 4 = r
+    · have hb : (p % 4 == a % 4) = true := decide_eq_true (h.trans ha.symm)
+      rw [decide_eq_true h, hb]
+      show R.Eqv (R.ofQ (mq (1 * 1) * invSucc (p - 1)) * R.lg p) (R.lg p * R.ofQ (invSucc (p - 1)))
+      exact RE.eqv [R.lg p] (e1 := .mul (.const (mq (1 * 1) * invSucc (p - 1))) (.var 0))
+        (e2 := .mul (.var 0) (.const (invSucc (p - 1)))) fun v => by
+          simp only [RE.ev]; unfold Q.Eqv
+          simp only [mul_num, mul_den, mq, ofInt, invSucc, Int.natCast_mul, Int.natCast_one]; iring
+    · have hb : (p % 4 == a % 4) = false := by rw [ha]; exact beq_eq_false_iff_ne.2 h
+      rw [decide_eq_false h, hb]
+      show R.Eqv (R.ofQ (mq (1 * 0) * invSucc (p - 1)) * R.lg p) (R.ofQ 0)
+      exact RE.eqv [R.lg p] (e1 := .mul (.const (mq (1 * 0) * invSucc (p - 1))) (.var 0)) (e2 := .const 0)
+        fun v => by
+          simp only [RE.ev]; unfold Q.Eqv
+          simp only [mul_num, mul_den, mq, ofInt, invSucc, Nat.mul_zero, Int.natCast_mul, show (0 : Q).num = 0 from rfl,
+            show (0 : Q).den = 1 from rfl, Int.natCast_zero, Int.zero_mul, Int.mul_zero]
+
+/-- `S_r(N+1) = mertAP 4 a N` for `a ≡ r (mod 4)`. -/
+theorem d4bridge (r a : Nat) (ha : a % 4 = r) : ∀ N, R.Eqv (d4S r (N + 1)) (mertAP 4 a N)
+  | 0 => by
+    show R.Eqv ((R.ofQ 0 + R.ofQ (mq (ind (isPrimeB 0) * ind (decide (0 % 4 = r))) * invSucc (0 - 1)) * R.lg 0) +
+      R.ofQ (mq (ind (isPrimeB 1) * ind (decide (1 % 4 = r))) * invSucc (1 - 1)) * R.lg 1) (mertTerm 4 a 0)
+    refine R.eqv_trans ?_ (d4term_eq r a ha 1 (Nat.le_refl 1))
+    have h0 : isPrimeB 0 = false := by decide
+    rw [h0]
+    exact RE.eqv [R.lg 0, R.ofQ (mq (ind (isPrimeB 1) * ind (decide (1 % 4 = r))) * invSucc (1 - 1)) * R.lg 1]
+      (e1 := .add (.add (.const 0) (.mul (.const (mq (ind false * ind (decide (0 % 4 = r))) * invSucc (0 - 1))) (.var 0))) (.var 1))
+      (e2 := .var 1) fun v => by
+        simp only [RE.ev]; unfold Q.Eqv
+        simp only [add_num, add_den, mul_num, mul_den, mq, ofInt, invSucc, show ind false = 0 from rfl, Nat.zero_mul,
+          Int.natCast_mul, Int.natCast_add, show (0 : Q).num = 0 from rfl, show (0 : Q).den = 1 from rfl]; iring
+  | N + 1 => by
+    have ih := d4bridge r a ha N
+    show R.Eqv (d4S r (N + 1) + R.ofQ (mq (ind (isPrimeB (N + 2)) * ind (decide ((N + 2) % 4 = r))) * invSucc (N + 2 - 1)) *
+      R.lg (N + 2)) (mertAP 4 a N + mertTerm 4 a (N + 1))
+    exact R.add_respects ih (d4term_eq r a ha (N + 2) (by omega))
+
+/-- **`Statement4` is proved**, with `C = 5`. -/
+theorem Statement4.proof : Statement4 := fun a ha => ⟨5, fun N => by
+  obtain ⟨d1, d3⟩ := d4dirichlet N
+  by_cases h : a % 4 = 1
+  · exact R.le_of_le_of_eqv d1 (d4bridge 1 a h N)
+  · exact R.le_of_le_of_eqv d3 (d4bridge 3 a (by omega) N)⟩
+
+/-- info: 'TDLean.Goals.Dirichlet.Statement4.proof' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Statement4.proof
 
 end TDLean.Goals.Dirichlet
